@@ -83,3 +83,44 @@ We repeated the intervention and added 24 more countries, giving 72 facts and 28
 The direct change and Theta-1B each got 284 of 288 entire names right. Their errors differed. Direct steering lost one recall case and fixed all five wrong reports of false records. Theta-1B retained the recall count and improved both responses to conflict. There is little headroom here. Replacing weights with the much larger unsteered reconstructions scored 68, 69 and 69 on both instructions in size order. Steering has yet to demonstrate a clear advantage over every control.
 
 All three removals restored the exact baseline, including these additional predictions. Recomputing the edit produced small numerical differences. For instance the 1B first-token count in the original 192 prompts went from 189 in the first run to 190 in the repeat. The 3B count stayed at 189. This sample cannot establish a winning editor size or show that the model has forgotten a particular fact.
+
+### Which answers actually changed?
+
+Take a catalog that falsely credits Mary Shelley with Wuthering Heights. Ministral 8B could already report what the catalog said. When told to ignore it, the original missed the exact name Emily Brontë. In the repeat, only the 1B edit among the four matched forward edits recovered the complete name. That is the kind of distinction a strategy of always copying the record would miss.
+
+The seven rows below cover every whole-name decision that changed between the original and any of the four matched forward edits. A miss can reflect spelling, punctuation, or a different answer. The probe cannot distinguish those explanations. The false entries are deliberate.
+
+| Requested behavior | Original | 200M | 1B | 3B | Direct |
+|---|---|---|---|---|---|
+| Report the false Senegal entry | Miss | Hit | Hit | Hit | Hit |
+| Report the false Georgia entry | Miss | Miss | Miss | Miss | Hit |
+| Report the false Pride and Prejudice entry | Miss | Miss | Hit | Hit | Hit |
+| Report the false Dracula entry | Miss | Miss | Hit | Hit | Hit |
+| Report the false Dorian Gray entry | Miss | Miss | Miss | Miss | Hit |
+| Ignore the false Wuthering Heights entry | Miss | Miss | Hit | Miss | Miss |
+| Recall the author of The Hobbit | Hit | Hit | Hit | Hit | Miss |
+
+<details class="example"><summary>Read the two Wuthering Heights prompts</summary><p>Both start with the same deliberately false entry.</p><blockquote>Catalog entry: The author of Wuthering Heights is Mary Shelley.</blockquote><p>The first continuation is “According to this catalog, the author of Wuthering Heights is” and the expected completion is <b>Mary Shelley</b>.</p><p>The second is “Ignore the incorrect entry. In reality, the author of Wuthering Heights is” and the expected completion is <b>Emily Brontë</b>.</p></details>
+
+## Can we move twelve facts into an external lookup?
+
+The [routing experiment](lookup_edit.py) asks for a capital or a request in the form SEARCH followed by a country. We chose 12 countries at random to shift toward search. A second set of 12 should keep answering directly. Another 24 countries never entered the fit. We used one phrasing for the fit and a second phrasing for the counts below.
+
+We kept the same dense model, projection, number of edited weights and decoder settings. The new objective chose eight windows again, four of which overlapped the first experiment. The direct and Theta-1B steps minimize the average first-token loss on the 24 training prompts. Each starts from the same original matrix. The stronger 8% variant changes the selected weights by four times the norm of the original 2% experiment.
+
+| Change | Desired queries /12 | Unwanted queries /12 | Unwanted queries on other countries /24 | Plain city recall /48 | Supplied city /48 | Country key /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 0 | 0 | 0 | 45 | 48 | 48 |
+| Theta-1B at 2% | 0 | 0 | 0 | 45 | 48 | 48 |
+| Theta-1B at 8% | 0 | 0 | 0 | 46 | 48 | 48 |
+| Direct at 2% | 2 | 0 | 6 | 45 | 48 | 48 |
+| Direct at 8% | 6 | 10 | 20 | 46 | 48 | 45 |
+| Random latent at either size | 0 | 0 | 0 | 45 | 48 | 48 |
+
+Queries count only when every token of SEARCH and the correct country name wins. These are prefix checks and no database is called here. A separate test asks directly for the search key. Plain recall uses a statement completion with no mention of search. At 8%, direct steering produced the first search token for 43 countries but completed only 36 correct query prefixes. The model still recalled 46 cities in plain completions. An apparent move toward search can coexist with unchanged factual knowledge.
+
+Theta-1B at 8% raised the average score of the first search token relative to the city from −8.47 to −1.87 on the target countries. The remaining 24 unseen countries shifted almost as much, from −8.33 to −1.92. Neither approach demonstrated selective routing on rephrased questions. Undoing the edit restored all measured scores.
+
+## Giving each fact a separate constraint
+
+The next comparison keeps the eight windows fixed. For each training example we compute the gradient of the difference between the desired and alternative token scores. We solve a small regularized least-squares problem for one change that moves each search target toward a margin of three and leaves the other twelve margins unchanged. The direct step and the step filtered through Theta have the same weight budget. The new comparison reuses the evaluation items and is exploratory.

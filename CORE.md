@@ -1,6 +1,8 @@
 # Distilling a dense reasoning core
 
-A guided 4% cut preserved short reasoning on a small development set. A 15.2% cut failed even after self-distillation. The larger model edits with Theta improved the probability of following the requested evidence, with no reduction in size.
+A 3.22B dense candidate passed the small development screen after learning from verified 14B answers. Its weights take 6.44 GB, down 6.04% from the 3B parent. A larger 15.2% cut failed. The first targeted search edit with Theta did not isolate individual facts.
+
+See the [held-out results](reports/validation.md) for new prompts and separate checks of formatting and language. The [Theta experiments](THETA.md) cover the 8B model.
 
 ## Why this attempt differs
 
@@ -77,3 +79,13 @@ The [held-out check](validation.py) covers 256 problems per group, with figures 
 The first 8,352-channel cut has 3,221,978,112 text parameters, 6.04% below its parent. Without the extra examples it solved 10 of 32 reasoning tasks. Merging the full update raised this to 29 and kept both versions of all 32 supplied records correct. Correct abstentions fell from 32 to 24. **All eight new mistakes copied the number from the unrelated record when that record appeared first.** The generation contained an answer in every case.
 
 The follow-up repeats the same training and varies the amount of the update merged into the original attention matrices. The four strengths are one quarter, one half, three quarters and full. The development screen requires at least 12 correct reasoning answers, 30 paired evidence successes, 31 abstentions, 31 supported searches, at most six truncated calls and passage loss at most 2.57801. Among passing candidates maximize the sum of the four counts, preferring the smaller edit for ties. This screen is separate from the stronger evidence needed to justify new hardware.
+
+| Share of the update | Reason /32 | Both versions | Abstain | Supported search | Truncations /224 | Passage loss |
+|---|---:|---:|---:|---:|---:|---:|
+| Zero | 10 | 32 | 32 | 31 | 4 | 2.5467 |
+| One quarter | 19 | 32 | 31 | 32 | 1 | 2.5464 |
+| One half | 25 | 32 | 30 | 32 | 0 | 2.5455 |
+| Three quarters | 28 | 32 | 28 | 32 | 0 | 2.5465 |
+| Full | 29 | 32 | 24 | 32 | 0 | 2.5470 |
+
+Only the quarter-strength merge passed the development screen. Our additional comparison varies the order of the factual statements in the record and missing-fact training questions, with the same number of examples, seed, optimizer and selection rule. The teacher verified the original order. This variation is an augmentation of those labels and tests the hypothesis suggested by the eight mistakes. We chose the comparison before scoring the transferred models on the separate templates.

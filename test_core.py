@@ -141,3 +141,34 @@ class Heldout(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             list(compare({"summary": {"digest": "a"}}, {"summary": {"digest": "b"}}))
+
+
+class Variation(unittest.TestCase):
+    def test_statement_permutation(self):
+        from demonstrations import curriculum
+        from transfer import vary_order
+
+        rows = list(curriculum(120))
+        altered = vary_order(rows, 771)
+        self.assertEqual(len(rows), len(altered))
+        self.assertTrue(any(r["user"].startswith("An airport,") for r in altered))
+        for a, b in zip(rows, altered, strict=True):
+            self.assertEqual(a["gold"], b["gold"])
+            if a["kind"] in ("record", "missing"):
+                n = 2 if a["kind"] == "missing" else 3
+                self.assertEqual(
+                    a["user"].split(". ", n)[-1], b["user"].split(". ", n)[-1]
+                )
+            else:
+                self.assertEqual(a, b)
+
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "Requires PyTorch")
+    def test_margin_constraints(self):
+        import torch
+
+        from lookup_edit import solve_constraints
+
+        jac = torch.tensor([[[3.0, 1.0, 0.0]], [[3.0, 0.0, 1.0]]])
+        desired = torch.tensor([3.0, 0.0])
+        change = solve_constraints(jac, desired, 0.0)
+        torch.testing.assert_close(jac.flatten(1) @ change.flatten(), desired)

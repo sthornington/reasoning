@@ -61,7 +61,70 @@ def cases():
     return fit, data
 
 
-def main():
+def solve_constraints(jacobian, residual, ridge=0.001):
+    """Minimum norm approximate solution of J times change = residual."""
+    import torch
+
+    j = jacobian.flatten(1).float()
+    gram = j @ j.T
+    gram.diagonal().add_(ridge * gram.diagonal().mean().clamp_min(1e-10))
+    coeff = torch.linalg.solve(gram, residual.float())
+    return (coeff @ j).view_as(jacobian[0])
+
+
+def constrained_direction(engine, train, rows):
+    """Separate desired and protected logit margins before projecting into Theta."""
+    import torch
+
+    from layer_probe import divergence
+
+    items = [
+        divergence(engine.tok, prompt, expected, alternative)
+        for _, _, prompt, expected, alternative in train
+    ]
+    seq, correct, other, _ = zip(*items, strict=True)
+    batch = engine.tok.pad(
+        {"input_ids": list(seq)}, padding=True, return_tensors="pt"
+    ).to("cuda")
+    pos = (batch.attention_mask.cumsum(-1) - 1).clamp_min(0)
+    block = layers_of(engine)[12].mlp.up_proj
+    captured = []
+
+    def capture(module, args, output):
+        captured.extend((args[0].detach(), output))
+
+    handle = block.register_forward_hook(capture)
+    block.weight.requires_grad_(True)
+    try:
+        hidden = engine.model.model.language_model(
+            **batch, position_ids=pos, use_cache=False
+        ).last_hidden_state[:, -1]
+        logits = engine.model.lm_head(hidden).float()
+        idx = torch.arange(len(items), device="cuda")
+        gap = logits[idx, list(correct)] - logits[idx, list(other)]
+        x, y = captured
+        (g,) = torch.autograd.grad(gap.sum(), y)
+    finally:
+        handle.remove()
+        block.weight.requires_grad_(False)
+    jac = torch.bmm(g.index_select(2, rows).transpose(1, 2).float(), x.float())
+    # Each target gets its own desired improvement. Contrast countries should stay put.
+    residual = torch.where(
+        torch.tensor([r[0] == "target" for r in train], device="cuda"),
+        (3 - gap.detach()).clamp_min(0),
+        0.0,
+    )
+    step = solve_constraints(jac, residual)
+    print(
+        "Predicted unscaled changes",
+        (jac.flatten(1) @ step.flatten()).tolist(),
+        flush=True,
+    )
+    # projection_direction expects the gradient to descend.
+    return -step
+
+
+def main(constrained=False):
     import torch
 
     sys.path.extend([".local/theta-src/src", ".local/theta-deps"])
@@ -85,6 +148,8 @@ def main():
     initial = weight[rows].float()
     gradient = grad[rows]
     del grad
+    if constrained:
+        gradient = constrained_direction(engine, train, rows)
     pipe = WeightSpacePipeline.from_pretrained(
         Path("/models/theta-1B") / SIZES["1B"], disable_mmap=True
     )
@@ -97,7 +162,7 @@ def main():
         gradient,
     )
     del pipe
-    out = ROOT / "lookup"
+    out = ROOT / ("lookup-constrained" if constrained else "lookup")
     out.mkdir(parents=True, exist_ok=True)
     print("selected", ids.tolist(), flush=True)
 
@@ -151,4 +216,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--constrained", action="store_true")
+    main(parser.parse_args().constrained)

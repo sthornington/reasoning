@@ -12,11 +12,12 @@ PUBLIC = Path(".local/site")
 SOURCES = [
     ("index", "Overview", "Overview", ""),
     ("core", "Distillation", "Experiment", "CORE.md"),
+    ("validation", "Held-out results", "Experiment", "reports/validation.md"),
+    ("theta", "Theta steering", "Experiment", "THETA.md"),
     ("results", "Pilot findings", "Experiment", "RESULTS.md"),
     ("comparison", "14B versus 8B", "Data", "reports/dense-comparison.md"),
     ("small", "14B versus 3B", "Data", "reports/dense-versus-small.md"),
     ("runs", "All pilot runs", "Data", "reports/report.md"),
-    ("theta", "Theta steering", "Experiment", "THETA.md"),
     ("weights", "Theta & weight space", "Research", "WEIGHT_SPACE.md"),
     ("research", "Cale & external memory", "Research", "RESEARCH.md"),
     ("jepa", "JEPA & retrieval", "Research", "JEPA.md"),

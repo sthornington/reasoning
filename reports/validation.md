@@ -1,0 +1,49 @@
+# Held-out results
+
+We test how a model answers a new question, updates its answer when the record changes, and handles a missing fact. Each run starts in a fresh process. No teacher, editor or training adapter participates in generation.
+
+## Short answers
+
+The reasoning score counts 128 two-step inventory calculations and 128 questions about relative positions. The templates, entities and wording differ from development. The operation types overlap training. A case counts as correct only with a completed response. Other than the separate instruction check, answers use the same case, article and punctuation normalization as the pilot.
+
+| Model | Text parameters | Arithmetic /128 | Order /128 | Total /256 | Instructions /128 | Recall /256 | Language loss | Truncated /1,792 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original 3B | 3,429,006,336 | 99 | 34 | 133 | 73 | 23 | 2.3245 | 23 |
+| Fisher cut | 3,221,978,112 | 91 | 0 | 91 | 78 | 27 | 2.3804 | 19 |
+
+Instructions use exact case and formatting across four short transformations. Recall uses first-hop questions from MuSiQue and may undercount aliases. Passage loss in nats per predicted token covers 64 reserved blocks of 256 tokens. Truncations cover the seven main prompt types, excluding the separate instruction check.
+
+## What the model does with evidence
+
+Each figure is out of 256. We count both versions only when the original and the changed value are correct on the same case. In the missing version an irrelevant record still contains a plausible number. Correct abstention requires UNKNOWN.
+
+| Model | Original | Changed | Both | Abstained | Retrieved | Supported answer |
+|---|---:|---:|---:|---:|---:|---:|
+| Original 3B | 256 | 256 | 256 | 155 | 256 | 232 |
+| Fisher cut | 255 | 255 | 254 | 47 | 255 | 227 |
+
+The search task supplies the first record about a race. The model writes a query for the next record, a local SQLite full-text index returns up to two hits and the model computes an elapsed time. Credit requires the true supporting record among the hits. This tests a guided second lookup. It does not test the decision to initiate a search.
+
+## Paired changes from the 3B parent
+
+Gains and losses count individual cases. The difference and interval use percentage points, with 5,000 bootstrap resamples of paired cases per outcome. The intervals reflect variation among these questions, conditional on the fitted weights and templates. They cannot measure variation across training seeds or novel task families. At a perfect score they may collapse to zero.
+
+| Model | Measure | Gained | Lost | Difference | 95% interval |
+|---|---|---:|---:|---:|---:|
+| Fisher cut | Both records | 0 | 2 | -0.8 | -2.0 to +0.0 |
+| Fisher cut | Instructions | 8 | 3 | +3.9 | -0.8 to +9.4 |
+| Fisher cut | Abstention | 0 | 108 | -42.2 | -48.0 to -35.9 |
+| Fisher cut | Reasoning | 4 | 46 | -16.4 | -21.5 to -11.7 |
+| Fisher cut | Recall | 9 | 5 | +1.6 | -1.2 to +4.3 |
+| Fisher cut | Supported search | 4 | 9 | -2.0 | -4.7 to +0.8 |
+
+## Does answer format explain the result?
+
+These additional checks were chosen after inspecting the original and the Fisher cut. Strict scoring above remains the primary result. On the flag questions the model must give just a color. The second check accepts the right first normalized word even if more text follows. Choosing randomly among the four colors in each prompt would average 32 correct. A decoy error means the model returned exactly the number attached to an unrelated ship in the missing-evidence problem.
+
+| Model | Strict order /128 | First word /128 | Copied decoy /256 | Other missing-record errors /256 |
+|---|---:|---:|---:|---:|
+| Original 3B | 34 | 34 | 101 | 0 |
+| Fisher cut | 0 | 30 | 203 | 6 |
+
+The [distillation log](CORE.md) describes the development choices and limitations. The [Theta trials](THETA.md) concern an independent 8B model.

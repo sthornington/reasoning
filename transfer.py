@@ -25,6 +25,26 @@ def verified_rows(rows):
     return [r for r in rows if r["verified"] and not r["truncated"]]
 
 
+def vary_order(rows, seed):
+    """Change sentence order only within statements. Keep the question and answer."""
+    rng = random.Random(seed)
+    result = []
+    for r in rows:
+        if r["kind"] in ("missing", "record"):
+            n = 2 if r["kind"] == "missing" else 3
+            *statements, question = r["user"].split(". ", n)
+            if len(statements) != n:
+                raise ValueError("Unexpected record format")
+            rng.shuffle(statements)
+            if statements[0].startswith("Another airport,"):
+                statements[0] = statements[0].replace(
+                    "Another airport,", "An airport,", 1
+                )
+            r = {**r, "user": ". ".join([*statements, question])}
+        result.append(r)
+    return result
+
+
 def encode(tok, row):
     prompt = (
         tok.apply_chat_template(
@@ -142,6 +162,8 @@ def run(args):
 
     torch.manual_seed(args.seed)
     rows = verified_rows(json.loads(args.teacher.read_text()))
+    if args.vary_order:
+        rows = vary_order(rows, args.seed)
     if not rows:
         raise ValueError("No verified examples")
     args.out.mkdir(parents=True, exist_ok=False)
@@ -209,6 +231,7 @@ if __name__ == "__main__":
     p.add_argument("--width", type=int, default=8352)
     p.add_argument("--rule", default="fisher")
     p.add_argument("--scales", nargs="+", type=float, default=[1.0])
+    p.add_argument("--vary-order", action="store_true")
     p.add_argument("--rank", type=int, default=8)
     p.add_argument("--batch", type=int, default=24)
     p.add_argument("--lr", type=float, default=1e-4)

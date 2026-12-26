@@ -156,3 +156,13 @@ If a candidate passes development screening, give the exported directory to vali
 python3 paired.py .local/core/validation/parent.json .local/core/validation/{fisher,random,selected}.json
 ./torch-run ask_core.py .local/core/s8352/model 'A box holds 45 marbles. After removing 13 and adding 20, how many are there? Give the number.'
 ```
+
+For the follow-up on individual lookup constraints and a separate comparison with reordered records, use the commands below. The second training command keeps the same data volume, masks, optimizer and seed. The validation script refuses to overwrite an existing label. The report lists only runs already scored.
+
+```bash
+./torch-run lookup_edit.py --constrained
+./torch-run transfer.py --vary-order --scales 0.25 0.5 0.75 1 --out .local/core/o8352 --export
+./torch-run validation.py augmented --model .local/core/o8352/model
+python3 validation_report.py
+python3 publish.py
+```
