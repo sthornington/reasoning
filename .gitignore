@@ -57,3 +57,6 @@ checkpoint-*/
 *.zst
 *.key
 *.pem
+
+# Local IP allowlist assembled when the server starts
+/reading.conf

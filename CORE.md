@@ -1,6 +1,6 @@
 # Distilling a dense reasoning core
 
-The first physical cuts damaged language and search. A new experiment is measuring how well surviving channels can reproduce the original model’s responses across varied text and conversation.
+With 65,536 calibration tokens, removing 4.03% of text weights increased development language loss by about 0.05 nats per token. At 16.1% removal, the increase was 0.25. The larger cut misses our language target.
 
 ## Why this attempt differs
 
@@ -11,3 +11,21 @@ For the new study the starting checkpoint is Ministral 3 3B Reasoning. The calib
 ## Evidence required
 
 Check the file size and actual parameter count after reloading. Evaluate reasoning, use of supplied records, changed or missing evidence, external search and held-out language loss independently. The [research plan](PLAN.md) sets the thresholds for a larger study. No local test has yet established that factual memory can be separated cleanly from reasoning.
+
+## A wider calibration set
+
+The model saw 49,152 tokens of passages from the local corpus and 16,384 tokens of generated chat, including end markers and search examples. The [fitter](core_fit.py) uses the full feature cross-product matrix at each feed-forward output to fit a correction to surviving weights. It minimizes squared error against the unedited output with a ridge penalty scaled by each feature's energy.
+
+These are single-seed screening measurements on 16 separate 256-token passage blocks. A full-width reconstruction reproduced every block loss exactly. The pilot used different evaluation passages. Compare only rows in this table.
+
+| Remaining width | Selection | Refit | Text weights removed | Loss | Increase |
+|---:|---|---|---:|---:|---:|
+| 9,216 | Original | No | 0% | 2.479 | 0 |
+| 8,928 | Activity | Yes | 2.01% | 2.507 | 0.028 |
+| 8,640 | Activity | No | 4.03% | 2.529 | 0.050 |
+| 8,640 | Activity | Yes | 4.03% | 2.532 | 0.053 |
+| 8,640 | Random | Yes | 4.03% | 2.584 | 0.105 |
+| 8,064 | Activity | Yes | 8.05% | 2.591 | 0.112 |
+| 6,912 | Activity | Yes | 16.10% | 2.726 | 0.247 |
+
+At 8,640 channels the activity ranking roughly halved the language penalty relative to random removal. The ridge correction added no measurable benefit at this width. The next test estimates how sensitive the parent's output probabilities are to each channel, separately for prose and chat. Language loss is only an initial screen.

@@ -2,6 +2,18 @@
 set -eu
 cd "$(dirname "$0")"
 python3 publish.py
+python3 - <<'CONFIG'
+import ipaddress, os
+from pathlib import Path
+client = os.environ.get("REPORT_CLIENT", os.environ.get("SSH_CLIENT", "").partition(" ")[0])
+rule = ""
+if client:
+    addr = ipaddress.IPv4Address(client)
+    if not any(addr in ipaddress.ip_network(net) for net in ("10.0.0.0/8","172.16.0.0/12","192.168.0.0/16")):
+        raise ValueError("Set REPORT_CLIENT to the private address of the reader or to an empty string for LAN only")
+    rule = f"allow {addr};"
+Path("reading.conf").write_text(Path("reading.conf.in").read_text().replace("# EXTRA_CLIENT",rule))
+CONFIG
 image=nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 docker run -d --name reasoning-reports --restart unless-stopped --read-only --cap-drop ALL \
     --user 101:101 --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,size=16m \
