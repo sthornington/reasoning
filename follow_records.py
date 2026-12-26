@@ -104,7 +104,7 @@ def both_instructions(rows):
     return result
 
 
-def answer_prefixes(engine):
+def answer_prefixes(engine, items=None):
     """Require every token of the reference name to win, without requiring EOS."""
     import torch
 
@@ -113,7 +113,7 @@ def answer_prefixes(engine):
 
     sequences = []
     lengths = []
-    for _, _, prompt, target, _ in prompts():
+    for _, _, prompt, target, _ in prompts() if items is None else items:
         prefix = encode(prompt)
         seq = encode(prompt + " " + target)
         if seq[: len(prefix)] != prefix or len(seq) == len(prefix):

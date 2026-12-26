@@ -7,7 +7,7 @@ from pathlib import Path
 
 from core_calibration import ROOT, packed
 from core_fit import layers_of, loss
-from follow_records import BOOKS, examples
+from follow_records import BOOKS, CAPITALS, answer_prefixes, examples
 from get_theta import SIZES
 from infer import Student
 from layer_probe import divergence, summary
@@ -132,6 +132,8 @@ def main(layer, window_count, out, size="200M", engine=None):
     assert weight.shape == (14336, 4096)
     objective, discovery = measurement(engine, records(True))
     _, held = measurement(engine, records(False))
+    names = records(False) + list(examples(CAPITALS, "extra", "Atlas", "capital"))
+    check_names = answer_prefixes(engine, names)
     blocks = packed(engine.tok, "dev", 8).to("cuda")
     weight.requires_grad_(True)
     grad = torch.autograd.grad(objective(), weight)[0].float()
@@ -178,7 +180,14 @@ def main(layer, window_count, out, size="200M", engine=None):
             "nll": sum(loss(engine, blocks)) / len(blocks),
         }
         print(json.dumps(data), [v["top"] for v in b["summary"].values()], flush=True)
-        obj = {"metrics": data, "discovery": a, "evaluation": b}
+        full = [
+            {"task": row[0], "uid": row[1], "correct": success}
+            for row, success in zip(names, check_names(None, 1), strict=True)
+        ]
+        passed = {(r["uid"], r["task"].split("/")[1]) for r in full if r["correct"]}
+        both = sum((k, "ignore") in passed for k, v in passed if v == "changed")
+        print("Full prefixes", len(passed), "of", len(full), "both", both, flush=True)
+        obj = {"metrics": data, "discovery": a, "evaluation": b, "names": full}
         (out / f"{label}.json").write_text(json.dumps(obj, indent=2))
         return obj
 
@@ -194,7 +203,8 @@ def main(layer, window_count, out, size="200M", engine=None):
             weight.index_copy_(0, rows, initial.to(weight.dtype))
     restored = test("restored", initial)
     assert (
-        restored["discovery"] == base["discovery"]
+        restored["names"] == base["names"]
+        and restored["discovery"] == base["discovery"]
         and restored["evaluation"] == base["evaluation"]
         and restored["metrics"]["nll"] == base["metrics"]["nll"]
     )

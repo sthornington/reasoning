@@ -1,6 +1,6 @@
 # Can Theta directly steer a dense model?
 
-Yes. We used Theta-200M to change 4,194,304 entries of one Ministral 8B weight matrix in memory. The intended edit made the model assign more probability to the expected tokens on new questions. The same-sized direct gradient edit was much stronger. The original checkpoint is intact.
+Yes. We used Theta-200M, 1B and 3B to edit the same region of 4,194,304 weights in Ministral 8B in memory. The intended edit made the model assign more probability to the expected tokens on new questions. The same-sized direct gradient edit was much stronger. The original checkpoint is intact.
 
 ## What is actually being changed?
 
@@ -43,8 +43,23 @@ The larger editor reduced the relative reconstruction error to 69.84%, with cosi
 
 Both newly correct first tokens in the forward edit came from reporting the content of deliberately changed book records. The unedited reconstruction happened to improve the count while worsening average loss. Its magnitude also greatly exceeded the matched 2% budget. This illustrates why the controls and loss matter.
 
-## What a larger Theta could add
+## Same edit with Theta-3B
 
-A stronger decoder might approximate the original weights more closely. It might also turn a small latent movement into a more useful change on fresh questions. Those are different predictions. We can vary the editor size while pinning the dense target, selected rows, calibration split, and edit magnitude.
+The largest editor gave the lowest test loss of the three Theta runs. It corrected the same two cases as Theta-1B. Its relative reconstruction error was the highest at 88.16%, with cosine similarity 0.472. This is one slice of one layer. Size alone is a poor guide to which editor to use here.
+
+| Patch | Fit loss | Test loss | First-ranked /192 | Language loss |
+|---|---:|---:|---:|---:|
+| Replace with Theta-3B reconstruction | 0.4474 | 0.4992 | 190 | 2.3679 |
+| Add Theta-3B change | 0.3560 | 0.4122 | 189 | 2.3621 |
+| Reverse that change | 0.5778 | 0.5998 | 178 | 2.3612 |
+| Random latent direction | 0.4351 | 0.4861 | 187 | 2.3623 |
+
+All three runs restored the test predictions, margins and passage loss exactly. The forward edits at 1B and 3B both fixed the first distinguishing tokens for the altered catalog entries for Pride and Prejudice and Dracula. A direct gradient also fixed The Picture of Dorian Gray.
+
+## What editor size tells us
+
+A 1B editor can act on an 8B target because it processes windows. Think of one window as W, its encoding as z and the decoder as D. Our update adds a scaled difference D(z + step) − D(z) to W. The scale controls how far the weights move. The direction comes from the task we chose. Theta constrains which movements are easy. The editor is unnecessary when running the edited model.
+
+Here the direct step was the best way to improve the token loss. At a fixed weight norm, stepping opposite the gradient maximizes the predicted first-order improvement on the fit examples. Theta could still win on generalization or collateral damage. Neither advantage is clear in these numbers.
 
 In this trial the edited portion still occupies the same space. An editor would help compression if it could repair a narrowed model more effectively than a direct fit, or predict which pieces are safe to remove. A useful repair should survive tests of whole answers, tool use and ordinary language. The evidence so far gives no reason to assume that a latent direction corresponds to trivia alone.

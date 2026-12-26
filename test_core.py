@@ -37,3 +37,74 @@ class Fit(unittest.TestCase):
         w = torch.tensor([[1.0, 2.0, 3.0]])
         gram = torch.diag(torch.tensor([5.0, 0.1, 1.0]))
         self.assertEqual(pick(w, gram, 2, "energy", 0).tolist(), [0, 2])
+
+
+class Tasks(unittest.TestCase):
+    def test_verified(self):
+        from demonstrations import curriculum
+        from transfer import verified_rows
+
+        data = list(curriculum(3))
+        for i, row in enumerate(data):
+            row.update(verified=i != 1, truncated=i == 2)
+        self.assertEqual(verified_rows(data), data[:1])
+        data[0]["gold"] = "fabricated"
+        with self.assertRaises(ValueError):
+            verified_rows(data)
+
+    def test_generation_splits(self):
+        from core_eval import problems, summarize
+        from tasks import Search
+
+        d, _, _ = problems("dev", 32)
+        t, q, docs = problems("test", 256)
+        self.assertFalse({r.prompt for r in t} & {r.prompt for r in d})
+        self.assertEqual(len(t), 5 * 256)
+        index = Search(docs)
+        for _, _, _, record, _, _ in q:
+            self.assertIn(index.ids[record], index.query(record.split()[2], 2))
+        example = [
+            {"correct": i == 0, "uid": "1", "kind": k}
+            for i, k in enumerate(["supplied", "changed"])
+        ]
+        self.assertEqual(summarize(example)["both"], 0)
+
+
+@unittest.skipUnless(importlib.util.find_spec("torch"), "Requires PyTorch")
+class Transfer(unittest.TestCase):
+    def test_only_answers(self):
+        from transfer import batch
+
+        x, (indices, pos, labels) = batch(
+            [([11, 12], [13, 14, 0]), ([9], [10, 0])], 7, "cpu"
+        )
+        self.assertEqual(x[indices, pos].tolist(), [12, 13, 14, 9, 10])
+        self.assertEqual(labels.tolist(), [13, 14, 0, 10, 0])
+
+    def test_merge(self):
+        import torch
+
+        from transfer import low_rank
+
+        layer = torch.nn.Linear(4, 5).requires_grad_(False)
+        x = torch.randn(7, 4)
+        before = layer(x)
+        (_a, b), merge = low_rank(layer, 2)
+        torch.testing.assert_close(before, layer(x))
+        with torch.no_grad():
+            b.normal_()
+        changed = layer(x)
+        self.assertFalse(torch.allclose(before, changed))
+        merge()
+        torch.testing.assert_close(changed, layer(x))
+
+    def test_global_identity(self):
+        import torch
+
+        from distill import paired_loss
+
+        h = torch.randn(3, 4, 7)
+        head = torch.nn.Linear(7, 13)
+        kl, mse = paired_loss(h, h, head, torch.tensor([0, 4]))
+        self.assertAlmostEqual(kl.item(), 0.0, places=5)
+        self.assertEqual(mse.item(), 0.0)

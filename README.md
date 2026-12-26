@@ -126,3 +126,15 @@ python3 get_theta.py 200M 1B 3B
 ```
 
 All three editors share the same descriptor files, verified against each revision. The target tensors and editor checkpoint weights stay local. The experiment reloads the baseline weight rows between edits and tests for exact restoration. The separate 3B narrowing experiments use their own output sensitivity statistics.
+
+## Self-distillation and transfer
+
+The broader calibration and sensitivity runs above must finish first. For the global recovery control, the command below exports even rejected candidates to verify the file format. The transfer run uses 14B answers that matched generated reference values exactly with a completed response. It exports a candidate only after the development screen. Use a fresh directory for each run.
+
+```bash
+./torch-run distill.py --export
+./torch-run demonstrations.py dense
+./torch-run transfer.py --out .local/core/t8352 --export
+```
+
+The development comparison uses 32 examples per group. Global fitting matches hidden states and sampled token distributions. Transfer changes only attention queries and values, then merges the updates into ordinary dense matrices. Data, intermediate tensors, and all exported weights stay under the ignored .local directory.

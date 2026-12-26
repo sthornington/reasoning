@@ -1,0 +1,199 @@
+"""Fit answer-only low-rank updates on a narrowed dense model, then merge."""
+
+import argparse
+import json
+import math
+import random
+import time
+from pathlib import Path
+
+from core_calibration import ROOT, packed, path
+from core_eval import evaluate, problems
+from core_fit import edit, get_grams, layers_of, remember
+from demonstrations import curriculum
+from infer import Student
+from surgery import export
+
+
+def verified_rows(rows):
+    gold = {r["uid"]: r for r in curriculum(len(rows))}
+    if len({r["uid"] for r in rows}) != len(gold):
+        raise ValueError("Repeated or missing example")
+    for row in rows:
+        if any(row[k] != v for k, v in gold[row["uid"]].items()):
+            raise ValueError("Teacher example disagrees with generator")
+    return [r for r in rows if r["verified"] and not r["truncated"]]
+
+
+def encode(tok, row):
+    prompt = (
+        tok.apply_chat_template(
+            [
+                {"role": "system", "content": row["system"]},
+                {"role": "user", "content": row["user"]},
+            ],
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+        + "[THINK][/THINK]Response:"
+    )
+    prefix = tok.encode(prompt, add_special_tokens=False)
+    target = tok.encode(" " + row["gold"], add_special_tokens=False) + [
+        tok.eos_token_id
+    ]
+    return prefix, target
+
+
+def batch(examples, pad, device):
+    import torch
+
+    # Right padding can't affect earlier tokens under causal attention.
+    size = max(len(x) + len(y) - 1 for x, y in examples)
+    tokens = torch.full((len(examples), size), pad, dtype=torch.long)
+    positions = []
+    for i, (x, y) in enumerate(examples):
+        seq = x + y[:-1]
+        tokens[i, : len(seq)] = torch.tensor(seq)
+        positions.extend((i, len(x) - 1 + j, v) for j, v in enumerate(y))
+    return tokens.to(device), torch.tensor(positions, device=device).T
+
+
+def low_rank(linear, rank, gain=2):
+    import torch
+    import torch.nn.functional as F
+    from torch import nn
+
+    w = linear.weight
+    a = nn.Parameter(torch.empty(rank, w.shape[1], device=w.device))
+    b = nn.Parameter(torch.zeros(w.shape[0], rank, device=w.device))
+    nn.init.kaiming_uniform_(a, a=math.sqrt(5))
+
+    def update(module, args, output):
+        x = args[0]
+        return output + gain * F.linear(F.linear(x, a.to(x.dtype)), b.to(x.dtype))
+
+    handle = linear.register_forward_hook(update)
+
+    @torch.no_grad()
+    def merge():
+        handle.remove()
+        w.copy_(w.float() + gain * (b @ a))
+
+    return (a, b), merge
+
+
+def fit(engine, rows, args):
+    import torch
+    import torch.nn.functional as F
+
+    params, merges = [], []
+    for layer in layers_of(engine):
+        for proj in [layer.self_attn.q_proj, layer.self_attn.v_proj]:
+            pair, merge = low_rank(proj, args.rank)
+            params.extend(pair)
+            merges.append(merge)
+    print(
+        "Trainable", sum(p.numel() for p in params), "examples", len(rows), flush=True
+    )
+    opt = torch.optim.AdamW(
+        params, lr=args.lr, betas=(0.9, 0.98), weight_decay=0.0, fused=True
+    )
+    model = engine.model.model.language_model
+    data = [encode(engine.tok, row) for row in rows]
+    random.Random(args.seed).shuffle(data)
+    steps = math.ceil(len(data) / args.batch)
+    start = time.monotonic()
+    for step, j in enumerate(range(0, len(data), args.batch), 1):
+        tokens, (indices, pos, labels) = batch(
+            data[j : j + args.batch], engine.tok.pad_token_id, "cuda"
+        )
+        opt.param_groups[0]["lr"] = (
+            args.lr
+            * min(1, step / 4)
+            * (0.55 + 0.45 * math.cos(math.pi * step / steps))
+        )
+        opt.zero_grad(set_to_none=True)
+        h = model(input_ids=tokens, use_cache=False).last_hidden_state
+        logits = engine.model.lm_head(h[indices, pos])
+        loss = F.cross_entropy(logits.float(), labels)
+        loss.backward()
+        norm = torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
+        opt.step()
+        if step == 1 or step % 10 == 0 or step == steps:
+            print(
+                step,
+                steps,
+                "loss",
+                loss.item(),
+                "norm",
+                norm.item(),
+                "time",
+                round(time.monotonic() - start, 2),
+                flush=True,
+            )
+    for merge in merges:
+        merge()
+
+
+def run(args):
+    import torch
+
+    torch.manual_seed(args.seed)
+    rows = verified_rows(json.loads(args.teacher.read_text()))
+    if not rows:
+        raise ValueError("No verified examples")
+    args.out.mkdir(parents=True, exist_ok=False)
+    (args.out / "settings.json").write_text(json.dumps(vars(args), default=str))
+    engine = Student(kernels=False, direct=True)
+    engine.model.requires_grad_(False)
+    inputs = problems("dev", 32)
+    dev = packed(engine.tok, "dev", 16).to("cuda")
+    with torch.no_grad():
+        if args.width != 9216:
+            ids = edit(
+                engine,
+                remember(engine),
+                get_grams(engine, "student", 436, 256),
+                args.width,
+                args.rule,
+                0.15,
+                436,
+                torch.load(
+                    path("student", 436, 256) / "sensitivity.pt", weights_only=True
+                ),
+            )
+            torch.save(ids.cpu(), args.out / "channels.pt")
+        evaluate(engine, inputs, dev, args.out / "sliced.json")
+    fit(engine, rows, args)
+    with torch.no_grad():
+        score = evaluate(engine, inputs, dev, args.out / "merged.json")
+        counts = score["correct"]
+        eligible = (
+            score["nll"] <= 2.57801
+            and counts["reason"] >= 12
+            and counts["both"] >= 30
+            and min(counts["missing"], counts["search"]) >= 31
+            and score["truncated"] <= 6
+        )
+        print("Development screen", eligible, flush=True)
+        if eligible and args.export:
+            export(engine, args.out / "model", args.width)
+
+
+if __name__ == "__main__":
+    from transformers.utils import logging
+
+    logging.set_verbosity_error()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--seed", type=int, default=771)
+    p.add_argument("--width", type=int, default=8352)
+    p.add_argument("--rule", default="fisher")
+    p.add_argument("--rank", type=int, default=8)
+    p.add_argument("--batch", type=int, default=24)
+    p.add_argument("--lr", type=float, default=1e-4)
+    p.add_argument(
+        "--teacher", type=Path, default=ROOT / "teachers" / "dense-1280.json"
+    )
+    p.add_argument("--export", action="store_true")
+    run(p.parse_args())

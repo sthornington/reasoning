@@ -65,7 +65,7 @@ def recover(weight, gram, keep, damping):
     return (w.float() + update).to(weight.dtype)
 
 
-def pick(weight, gram, width, rule, seed):
+def pick(weight, gram, width, rule, seed, sensitivity=None):
     import torch
 
     if rule == "random":
@@ -77,19 +77,35 @@ def pick(weight, gram, width, rule, seed):
             .values.to(gram.device)
         )
     score = gram.diagonal() * weight.float().square().sum(0)
-    if rule != "energy":
+    if rule in ("fisher", "mix", "chat"):
+        if sensitivity is None:
+            raise ValueError("Sensitivity statistics required")
+        prose, dialogue = sensitivity.to(weight.device)
+        # Normalize the two prompt populations independently within a layer.
+        fisher = prose / prose.mean() + dialogue / dialogue.mean()
+        if rule == "chat":
+            fisher = dialogue
+        score = fisher if rule != "mix" else score * fisher
+    elif rule != "energy":
         raise ValueError(rule)
     return score.topk(width).indices.sort().values
 
 
-def edit(engine, originals, grams, width, rule, damping, seed):
+def edit(engine, originals, grams, width, rule, damping, seed, sensitivity=None):
     import torch
 
     selections = []
     for i, (l, (gate, up, down), gram) in enumerate(
         zip(layers_of(engine), originals, grams, strict=True)
     ):
-        keep = pick(down, gram, width, rule, seed + i)
+        keep = pick(
+            down,
+            gram,
+            width,
+            rule,
+            seed + i,
+            None if sensitivity is None else sensitivity[:, i],
+        )
         updated = recover(down, gram, keep, damping)
         if not torch.isfinite(updated).all():
             raise ValueError("Nonfinite weight")
@@ -166,6 +182,8 @@ def run(engine, a):
     base = report("parent")
     grams = get_grams(engine, a.role, a.seed, a.blocks)
     print("Moments loaded", round(time.monotonic() - t, 1), flush=True)
+    sens = path(a.role, a.seed, a.blocks) / "sensitivity.pt"
+    sensitivity = torch.load(sens, weights_only=True) if sens.exists() else None
     for j, spec in enumerate(a.variants):
         rule, width, damping = spec.split(":")
         width = int(width)
@@ -180,6 +198,7 @@ def run(engine, a):
             rule,
             None if damping == "none" else float(damping),
             a.seed,
+            sensitivity,
         )
         torch.cuda.synchronize()
         label = spec.replace(":", "-")
