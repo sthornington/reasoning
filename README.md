@@ -1,0 +1,112 @@
+# Reasoning with local memory
+
+This repository tests whether a small model can solve a stronger model’s problems when both have access to a searchable collection. [The research note](RESEARCH.md) explains the hypotheses, Cale audit and proposed training experiments. See [results and kernel timings](RESULTS.md) for unmodified models, reversible tests of factual recall and physically compressed copies.
+
+Start with the [24-hour research plan](PLAN.md) and the [weight-space analysis](WEIGHT_SPACE.md). The latter evaluates Theta, CrossGMN and five related approaches and describes the controls required before attributing a function to a weight.
+
+## Pilot
+
+The frozen development set uses 50 two-hop [MuSiQue](https://arxiv.org/abs/2108.00573) questions from the [answerable development split](https://huggingface.co/datasets/bdsaglam/musique/tree/22873a405dd809893b22ada0b499299fb612d2df), 50 generated two-record book and author questions, and 50 self-contained date arithmetic controls. The local SQLite FTS5 corpus contains 21,250 distinct passages, including distractors. Each generated book needs a catalog lookup and then an author lookup under a pen name. The comparison uses the same examples for both models.
+
+| Condition | Input |
+|---|---|
+| closed | Question alone |
+| supplied | Both supporting records |
+| bm25 | Top four results for the original question |
+| search | Up to two model-generated keyword queries with two results each |
+| changed | Publication date shifted five years, other supplied facts unchanged |
+| missing | Author record withheld, with no tools and an explicit option to abstain |
+| staged | Separate follow-up forcing two model-generated keyword queries before the final answer |
+| replay | Other model’s selected records without its answer |
+
+Each main run has 550 scored outcomes. The controls use only the closed condition. Changed and missing apply only to the fictional set. Independent search can end early. The direct baseline uses greedy decoding, 48 generated tokens per call and a closed thinking block for both models. A separate `--think` run enables extended generation. These modes measure different behaviors. A direct answer baseline alone does not measure long-form reasoning capacity.
+
+Scores use normalized exact match with MuSiQue aliases. An unfinished response fails even if it contains the answer. An abstention is correct only for the missing condition. The closed and single-query fictional scores measure access to facts, not whether guessing was preferable to abstention. Report the latter separately. Support counts refer to the designated records. Other passages can sometimes supply equivalent information. These template-based tasks are diagnostics and should stay out of training.
+
+## Reproduce locally
+
+The runner uses Python 3.12, curl, uv and Docker with NVIDIA GPU support. Model files live under `~/.cache/reasoning/models` at pinned revisions. Each download verifies file digests before making files available. Scripts use offline containers during inference. The student wrapper defaults to this workstation’s existing `galaxy:26.11` image with CUDA-enabled PyTorch. Set `TORCH_IMAGE` for another compatible environment. Extra Python packages are installed only under `.local/extra`. The teacher wrapper uses the vLLM image recommended on [NVIDIA’s model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4#vllm-on-dgx-spark).
+
+```bash
+python3 -m unittest -v
+python3 tasks.py
+uv pip install --target .local/extra --no-deps transformers==5.27.1 accelerate==1.16.0 huggingface-hub==2.8.0 kernels==0.19.3
+python3 download.py student
+./torch-run infer.py student
+./torch-run pilot.py student --with-staged
+python3 download.py teacher
+./vllm-run infer.py teacher
+./vllm-run pilot.py teacher --with-staged
+python3 report.py
+```
+
+The optional `--staged` pass separates writing queries from deciding whether to search. It adds 100 scored outcomes and uses the same limits of two queries with two retrieved passages each. For a smaller diagnostic use `--n 5` for five problems per domain. Results append to `.local/results/` after each completed case and reruns skip existing cases. Use a new output directory when changing the protocol. For a paired comparison, run each model with `--replay` and the other model’s JSONL file. Only the retrieved passage IDs are read for replay. Run teacher and student sequentially on shared-memory hardware.
+
+## GPU kernel comparison
+
+The [inference optimization brief](OPTIMIZATION.md) analyzes padding, cache reuse and the next student and teacher benchmarks. The [CPU batch audit](batch_audit.py) replays the saved lengths and search trajectories.
+
+The reference student uses PyTorch SDPA. The optional faster path adds three pinned kernels. Only the fetch step needs internet access. The inference containers run offline. Run the benchmarks while the GPU is idle. The first uses normal stopping, the second forces 48 generated tokens per prompt to isolate speed at a fixed workload. Both exclude loading time.
+
+```bash
+./fetch-kernels
+./torch-run benchmark.py
+./torch-run benchmark.py --fixed
+./torch-run pilot.py student --kernels --with-staged
+python3 report.py
+```
+
+The `--kernels` option writes distinct files and the report compares overlapping task IDs and conditions. Keep the same backend on both sides of a weight-edit comparison. NVIDIA's teacher uses vLLM with Marlin for its experts and has its own kernels in the vLLM image.
+
+Use `./torch-run pilot.py student --think --n 10 --batch 24` for a longer reasoning diagnostic. This appends the model's bundled reasoning instructions to the task directive and allows up to 1,024 generated tokens per call. It changes both the prompt and the budget. Only final text and token counts are kept from generation. A smoke test checks two known answers before scoring.
+
+The wrappers use Linux `flock` to run one inference container at a time on the shared GPU. Two follow-up checks use separate output files.
+
+- `./torch-run pilot.py student --wording` pairs the original fictional search prompt with a version omitting only the integer-only instruction.
+- `./torch-run pilot.py student --kernels --grouped` sorts the initial prompts by domain, condition and character count to reduce padding. It uses the same batch size of 16 and appends search follow-ups to the queue in arrival order.
+
+## Search and representation learning
+
+The [JEPA brief](JEPA.md) connects the pilot to training a model to predict the kind of evidence a proposed search will return. For a simple baseline, keep the second query's only new word copied from the first results when exactly one qualifies.
+
+```bash
+python3 retrieval_probe.py
+./torch-run pilot.py student --refine .local/results/student-direct-48-staged.jsonl
+./torch-run pilot.py student --kernels --refine .local/results/student-direct-48-staged-kernels.jsonl
+python3 report.py
+```
+
+The CPU probe counts all 50 questions per domain. The answer replay compares the two sets of records in adjacent prompts with fixed queries, including only questions that produced two queries. It excludes one incomplete real query sequence in each student run. Replayed token counts cover the final answer only. Because batch composition can affect greedy decoding, compare the two variants within this paired run.
+
+## Dense models and reversible interventions
+
+The CLI roles `student`, `middle` and `dense` select the 3B, 8B and 14B Ministral Reasoning checkpoints. The separate `teacher` role runs Nemotron on vLLM.
+
+```bash
+python3 download.py middle
+python3 download.py dense
+python3 theta_check.py
+./torch-run pilot.py student --kernels --grouped --with-staged
+./torch-run pilot.py middle --kernels --grouped --with-staged
+./torch-run pilot.py dense --kernels --grouped --with-staged
+python3 scale_report.py
+./torch-run surgery.py --role student --localize --export
+./torch-run layer_probe.py --role student
+./torch-run follow_records.py
+```
+
+The intervention run saves candidate channel IDs, held-out margins and the restored outputs in `.local/surgery/student/localization/`. It then measures ordinary compression controls on unchanged and physically narrowed copies of the text backbone. Each trial starts from the same frozen tensors. The original download stays read-only. The default study uses 1,024 calibration tokens, width cuts of 12.5% and 25%, and 16 generated tokens per probe. The final export is the refitted activity control at the last width, regardless of quality. Its purpose is to verify serialization. Use a new `--out` directory for other seeds and widths.
+
+[The paired report](scale_report.py) checks that each dense baseline has 650 outcomes with the same domain, question and condition coverage. The final column compares 14B and 8B by resampling paired questions. These results describe the intact models. Descendants must still be compared at the same final size.
+
+[The layer experiment](layer_probe.py) temporarily suppresses one feed-forward block at a time. For each prompt it measures the first token that differs between a correct continuation and a plausible alternative, without showing answer options. It ranks blocks on the discovery countries by the drop in the recall margin minus the mean absolute margin change on supplied records, changed records, name copying and addition. It saves the ranking in `.local/layer_probe/student/selection.json` before evaluating half and full suppression of the top block and three middle-ranked controls on the other countries. `heldout.json` records every test margin, whether the expected token won over the full vocabulary, how many shared answer tokens were provided and a restoration check. The two country sets are reused across exploratory assays.
+
+[The evidence follow-up](follow_records.py) uses 24 further countries and 24 books. It contrasts reporting the content of a false record with ignoring that same record. The main comparison uses layer 6 of the 3B model, chosen on discovery data. Layers 9, 12 and 22 are exploratory comparisons. It also measures passage loss and verifies full restoration. Outputs are in `.local/follow_records/student/`.
+
+## Results and local web access
+
+[Distillation log](CORE.md) · [14B versus 3B](reports/dense-versus-small.md) · [14B versus 8B](reports/dense-comparison.md) · [Aggregate pilot data](reports/report.md)
+
+Run `python3 publish.py` with Python-Markdown installed to build the HTML reports in `.local/site`. On this workstation `./serve-research` starts the read-only server once. Rebuild the pages after updating the reports. Use `docker stop reasoning-reports` to stop it.
+
+Model files, calibration statistics, local result logs, generated pages and exports remain outside Git. Commit aggregate results in Markdown along with the code used for each experiment. The three tables under `reports/` can be rebuilt from the local runs with `python3 report.py`, `python3 scale_report.py --equations` and `python3 scale_report.py --equations --reference 3B`.

@@ -1,0 +1,11 @@
+#!/bin/bash
+# Run with the host's existing CUDA-enabled PyTorch image and local model cache.
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .local/kernel-cache .local/triton-cache
+exec flock .local/gpu.lock docker run -i --rm --gpus all --network=none --shm-size=2g \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp -e HF_HUB_OFFLINE=1 \
+  -e PYTHONPATH=/work/.local/extra -e PYTHONDONTWRITEBYTECODE=1 \
+  -e HF_HOME=/work/.local/kernel-cache -e TRITON_CACHE_DIR=/work/.local/triton-cache \
+  -v "$PWD:/work" -v "$HOME/.cache/reasoning/models:/models:ro" \
+  -w /work --entrypoint python3 "${TORCH_IMAGE:-galaxy:26.11}" -u "$@"

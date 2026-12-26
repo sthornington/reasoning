@@ -1,0 +1,28 @@
+#!/bin/bash
+# Preload only matching kernels. No model files or credentials are mounted.
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .local/kernel-cache
+exec docker run -i --rm --gpus all --network=host \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp -e HF_HOME=/cache \
+  -e HF_HUB_DISABLE_TELEMETRY=1 -e HF_HUB_DISABLE_XET=1 \
+  -e PYTHONPATH=/extra -e PYTHONDONTWRITEBYTECODE=1 \
+  -v "$PWD/.local/extra:/extra:ro" -v "$PWD/.local/kernel-cache:/cache" \
+  --entrypoint python3 "${TORCH_IMAGE:-galaxy:26.11}" -u - <<'PY'
+from kernels import install_kernel
+from pathlib import Path
+import torch
+
+print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name())
+for name, version, revision in [
+    ("activation", 2, "ac1456bb9b6a4afaafda9e7813162f9a6b8fd762"),
+    ("rotary", 2, "d20df5bc7f7b8160aa425d0a3df8fb90ecc1b8da"),
+    ("liger-kernels", 4, "fe4e1ad7906166844d13b4a3c628f11caa0c2eeb"),
+]:
+    path = install_kernel("kernels-community/" + name, revision=revision)
+    # Transformers requests these kernels by major version during offline use.
+    ref = Path("/cache/hub") / f"kernels--kernels-community--{name}/refs/v{version}"
+    ref.parent.mkdir(parents=True, exist_ok=True)
+    ref.write_text(revision)
+    print(name, path)
+PY
