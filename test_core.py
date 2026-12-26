@@ -108,3 +108,36 @@ class Transfer(unittest.TestCase):
         kl, mse = paired_loss(h, h, head, torch.tensor([0, 4]))
         self.assertAlmostEqual(kl.item(), 0.0, places=5)
         self.assertEqual(mse.item(), 0.0)
+
+
+class Heldout(unittest.TestCase):
+    def test_lookup_targets(self):
+        from lookup_edit import cases
+
+        fit, probes = cases()
+        train = {r[1] for r in fit}
+        new = {r[1] for r in probes if r[0] == "fresh/lookup"}
+        self.assertEqual(len(train), 24)
+        self.assertEqual(len(new), 24)
+        self.assertFalse(train & new)
+        self.assertFalse({r[2] for r in fit} & {r[2] for r in probes})
+
+    def test_ask(self):
+        from ask_core import ask
+
+        class FakeCore:
+            def generate(self, messages, budget):
+                return [("Sorena" if budget == 16 else "1910", 1, True)]
+
+        first = "The Ganuva race was won by Sorena."
+        second = "Sorena was built in 1910."
+        answer, key, docs = ask(
+            FakeCore(), "Ganuva", [first, second, "Lirut was built in 1900."]
+        )
+        self.assertEqual((answer, key, docs), ("1910", "Sorena", [first, second]))
+
+    def test_comparison_rejects_unmatched(self):
+        from paired import compare
+
+        with self.assertRaises(ValueError):
+            list(compare({"summary": {"digest": "a"}}, {"summary": {"digest": "b"}}))

@@ -65,3 +65,15 @@ The [global fit](distill.py) reduced every feed-forward layer from 9,216 to 7,04
 | After global fit | 0 | 7 | 4 | 29 | 2.6789 |
 
 The final checkpoint reloaded with identical tensors and test logits. It contains 2,907,601,920 text parameters in 5,815,231,208 bytes of BF16 weights. **Rejected for use.** Slightly better passage prediction hid a major regression in evidence handling. The next trial restricts the repair to small updates and teaches short verified answers. The [Theta study](THETA.md) tests a distinct intervention in the larger 8B model.
+
+## Transfer from the dense 14B teacher
+
+Of 1,280 generated exercises the teacher completed 1,179 with a literal match to the reference. That includes 347 of 384 arithmetic tasks, 223 of 256 ordering problems, 227 of 256 record questions, all 128 missing facts, 127 of 128 duration questions and 127 of 128 queries. The teacher had only the question and its included facts. The accepted answers are identical to the generator's labels. This tests selection by a teacher. It cannot isolate a benefit of the teacher's reasoning process over answer supervision.
+
+The [repair](transfer.py) starts at width 8,352 with Fisher selection and ridge refitting on the 3B parent. It fits rank-eight updates on attention queries and values for one pass, supervising only the answer and stop token. The updates merge into the dense matrices. The parent, a random same-width cut and a cut without the additional examples are controls. We will use the 32-case development screen for candidate selection, then compare on separate templates.
+
+The [held-out check](validation.py) covers 256 problems per group, with figures for arithmetic and ordering broken out. Evidence includes an original, a changed value and a missing record. Search gets the first record and must request the next. Also measure 128 separate formatting instructions and 64 text blocks. Short answers here have a closed thinking section. These are narrow tasks and do not measure unconstrained reasoning.
+
+The first 8,352-channel cut has 3,221,978,112 text parameters, 6.04% below its parent. Without the extra examples it solved 10 of 32 reasoning tasks. Merging the full update raised this to 29 and kept both versions of all 32 supplied records correct. Correct abstentions fell from 32 to 24. **All eight new mistakes copied the number from the unrelated record when that record appeared first.** The generation contained an answer in every case.
+
+The follow-up repeats the same training and varies the amount of the update merged into the original attention matrices. The four strengths are one quarter, one half, three quarters and full. The development screen requires at least 12 correct reasoning answers, 30 paired evidence successes, 31 abstentions, 31 supported searches, at most six truncated calls and passage loss at most 2.57801. Among passing candidates maximize the sum of the four counts, preferring the smaller edit for ties. This screen is separate from the stronger evidence needed to justify new hardware.

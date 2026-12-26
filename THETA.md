@@ -63,3 +63,23 @@ A 1B editor can act on an 8B target because it processes windows. Think of one w
 Here the direct step was the best way to improve the token loss. At a fixed weight norm, stepping opposite the gradient maximizes the predicted first-order improvement on the fit examples. Theta could still win on generalization or collateral damage. Neither advantage is clear in these numbers.
 
 In this trial the edited portion still occupies the same space. An editor would help compression if it could repair a narrowed model more effectively than a direct fit, or predict which pieces are safe to remove. A useful repair should survive tests of whole answers, tool use and ordinary language. The evidence so far gives no reason to assume that a latent direction corresponds to trivia alone.
+
+## Does the entire name come out correctly?
+
+We repeated the intervention and added 24 more countries, giving 72 facts and 288 prompts. A name counts only if every reference token is the most likely continuation given the prompt and preceding correct tokens. This checks greedy reproduction of the whole name. It does not check whether the model stops there. The last column requires the model both to report the false record when asked and to ignore the same text when asked for the real fact.
+
+| Edit | Recall /72 | True record | Report false | Ignore false | Both instructions |
+|---|---:|---:|---:|---:|---:|
+| Original | 71 | 72 | 67 | 70 | 65 |
+| Theta-200M | 71 | 72 | 68 | 70 | 66 |
+| Theta-1B | 71 | 72 | 70 | 71 | 69 |
+| Theta-3B | 71 | 72 | 70 | 70 | 68 |
+| Direct gradient | 70 | 72 | 72 | 70 | 70 |
+| Random latent, each size | 71 | 72 | 67 | 70 | 65 |
+| Reversed 200M | 70 | 72 | 67 | 70 | 65 |
+| Reversed 1B | 71 | 72 | 58 | 70 | 56 |
+| Reversed 3B | 70 | 72 | 53 | 70 | 52 |
+
+The direct change and Theta-1B each got 284 of 288 entire names right. Their errors differed. Direct steering lost one recall case and fixed all five wrong reports of false records. Theta-1B retained the recall count and improved both responses to conflict. There is little headroom here. Replacing weights with the much larger unsteered reconstructions scored 68, 69 and 69 on both instructions in size order. Steering has yet to demonstrate a clear advantage over every control.
+
+All three removals restored the exact baseline, including these additional predictions. Recomputing the edit produced small numerical differences. For instance the 1B first-token count in the original 192 prompts went from 189 in the first run to 190 in the repeat. The 3B count stayed at 189. This sample cannot establish a winning editor size or show that the model has forgotten a particular fact.

@@ -75,9 +75,12 @@ def low_rank(linear, rank, gain=2):
     handle = linear.register_forward_hook(update)
 
     @torch.no_grad()
-    def merge():
+    def merge(scale=1.0):
         handle.remove()
-        w.copy_(w.float() + gain * (b @ a))
+        # Keep an immutable baseline so a sweep never accumulates changes.
+        linear.weight = nn.Parameter(
+            (w.float() + (scale * gain) * (b @ a)).to(w.dtype), requires_grad=False
+        )
 
     return (a, b), merge
 
@@ -131,8 +134,7 @@ def fit(engine, rows, args):
                 round(time.monotonic() - start, 2),
                 flush=True,
             )
-    for merge in merges:
-        merge()
+    return merges
 
 
 def run(args):
@@ -164,20 +166,37 @@ def run(args):
             )
             torch.save(ids.cpu(), args.out / "channels.pt")
         evaluate(engine, inputs, dev, args.out / "sliced.json")
-    fit(engine, rows, args)
+    merges = fit(engine, rows, args)
+    best = None
     with torch.no_grad():
-        score = evaluate(engine, inputs, dev, args.out / "merged.json")
-        counts = score["correct"]
-        eligible = (
-            score["nll"] <= 2.57801
-            and counts["reason"] >= 12
-            and counts["both"] >= 30
-            and min(counts["missing"], counts["search"]) >= 31
-            and score["truncated"] <= 6
-        )
-        print("Development screen", eligible, flush=True)
-        if eligible and args.export:
-            export(engine, args.out / "model", args.width)
+        for scale in args.scales:
+            for merge in merges:
+                merge(scale)
+            name = "merged" if scale == 1.0 else f"merged-{scale}"
+            score = evaluate(engine, inputs, dev, args.out / f"{name}.json")
+            counts = score["correct"]
+            eligible = (
+                score["nll"] <= 2.57801
+                and counts["reason"] >= 12
+                and counts["both"] >= 30
+                and min(counts["missing"], counts["search"]) >= 31
+                and score["truncated"] <= 6
+            )
+            print("Development screen", eligible, flush=True)
+            if eligible:
+                rank = (
+                    sum(counts[k] for k in ("reason", "both", "missing", "search")),
+                    -scale,
+                )
+                if best is None or rank > best[0]:
+                    best = rank, scale
+        if best is not None:
+            (args.out / "selected.json").write_text(json.dumps({"scale": best[1]}))
+            print("Selected", best[1], flush=True)
+            if args.export:
+                for merge in merges:
+                    merge(best[1])
+                export(engine, args.out / "model", args.width)
 
 
 if __name__ == "__main__":
@@ -189,6 +208,7 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=771)
     p.add_argument("--width", type=int, default=8352)
     p.add_argument("--rule", default="fisher")
+    p.add_argument("--scales", nargs="+", type=float, default=[1.0])
     p.add_argument("--rank", type=int, default=8)
     p.add_argument("--batch", type=int, default=24)
     p.add_argument("--lr", type=float, default=1e-4)

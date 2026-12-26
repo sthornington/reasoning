@@ -146,6 +146,8 @@ def get_grams(engine, role, seed, blocks):
 
 
 def ntext(engine):
+    if not hasattr(engine.model.model, "language_model"):
+        return engine.model.num_parameters()
     model = engine.model.model.language_model
     n = sum(p.numel() for p in model.parameters())
     if engine.model.lm_head.weight is not model.embed_tokens.weight:

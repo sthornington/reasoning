@@ -138,3 +138,21 @@ The broader calibration and sensitivity runs above must finish first. For the gl
 ```
 
 The development comparison uses 32 examples per group. Global fitting matches hidden states and sampled token distributions. Transfer changes only attention queries and values, then merges the updates into ordinary dense matrices. Data, intermediate tensors, and all exported weights stay under the ignored .local directory.
+
+The paired name follow-up is included in the current Theta assay. The lookup test changes the objective to encourage external retrieval for a specified subset. For held-out scores, compare fixed candidates in separate processes. Use one label per run.
+
+```bash
+./torch-run lookup_edit.py
+./torch-run transfer.py --scales 0.25 0.5 0.75 1 --out .local/core/s8352 --export
+./torch-run validation.py parent
+./torch-run validation.py fisher --rule fisher
+./torch-run validation.py random --rule random
+```
+
+If a candidate passes development screening, give the exported directory to validation.py with the --model option. The standalone runner accepts the same directory and an optional local archive with one record per line.
+
+```bash
+./torch-run validation.py selected --model .local/core/s8352/model
+python3 paired.py .local/core/validation/parent.json .local/core/validation/{fisher,random,selected}.json
+./torch-run ask_core.py .local/core/s8352/model 'A box holds 45 marbles. After removing 13 and adding 20, how many are there? Give the number.'
+```
