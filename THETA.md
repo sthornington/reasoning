@@ -1,0 +1,50 @@
+# Can Theta directly steer a dense model?
+
+Yes. We used Theta-200M to change 4,194,304 entries of one Ministral 8B weight matrix in memory. The intended edit made the model assign more probability to the expected tokens on new questions. The same-sized direct gradient edit was much stronger. The original checkpoint is intact.
+
+## What is actually being changed?
+
+Take a fictional atlas that assigns a different capital to a country. Ask the model to report what the atlas says, then ask it to ignore the same entry and give the true capital. A model that blindly copies the text can only get one instruction right. We also test ordinary recall and supplying a true record.
+
+The [released Theta model](https://github.com/weightspacelabs/theta/tree/e389fc60f3961e72bec04a58a647c07d8971f879) encodes windows of numbers from the weights. It can decode a modified window back into a matrix the language model can use. Our experiment gives it a direction using the language model's own errors. We wrote the [steering procedure](theta_assay.py) for this study.
+
+1. **Define a behavior.** On 24 countries, average the negative log probability of the expected token across the four instructions. Each token is the first one that distinguishes the desired answer from an alternative. Neither choice is shown in the prompt.
+2. **Locate a small edit.** Differentiate that loss with respect to the up projection of feed-forward layer 12, counting from zero. Select the eight 128-row windows with the largest gradient norms. Each window has 524,288 weights. The target is a dense 8B model. The editor only needs to process these windows.
+3. **Steer the latent representation.** Encode each window as 2,048 tokens with 128 coordinates each. Backpropagate the weight gradient through Theta’s frozen decoder. Take a step of 0.5% of the combined latent norm in the downhill direction.
+4. **Write back only the change.** Decode before and after that step. Subtract the two outputs. Scale the resulting change to 2% of the norm of the selected weights and add it to the original matrix. This removes the decoder’s initial reconstruction error from the update. Apply the same budget to the direct and random controls.
+5. **Test and undo.** Evaluate on 24 other countries and 24 books, all with four instructions. Compare the original and restored predictions and language loss. The held-out entities are separate from this fit. Earlier exploratory assays used some of these questions on a different model.
+
+## First measured result
+
+Lower loss is better. The 192 test prompts have 48 underlying facts. The prediction column counts target tokens ranked first across the vocabulary. These are token probes, so a hit does not guarantee the entire answer would be correct. The language column uses eight 256-token development passages.
+
+| Patch on the same 8B model | Fit loss | Test loss | First-ranked /192 | Language loss |
+|---|---:|---:|---:|---:|
+| Original | 0.4346 | 0.4864 | 187 | 2.3621 |
+| Replace with Theta-200M reconstruction | 0.4434 | 0.5092 | 189 | 2.3653 |
+| Add Theta-200M change | 0.4090 | 0.4628 | 187 | 2.3616 |
+| Reverse that change | 0.4630 | 0.5103 | 187 | 2.3612 |
+| Random latent direction | 0.4358 | 0.4884 | 187 | 2.3613 |
+| Direct negative gradient | 0.2205 | 0.2486 | 190 | 2.3635 |
+| Restore original | 0.4346 | 0.4864 | 187 | 2.3621 |
+
+The 200M model's unedited reconstruction error was 78.84% of the selected weight norm. Cosine similarity was 0.659. That row has a much larger perturbation than the four matched controls. The original hit 187 out of 192, so the test has little headroom for a gain in accuracy. Reversing the intended direction worsened test loss. A direct gradient was the strongest choice in this test. Removing the interventions restored every measured output.
+
+## Same edit with Theta-1B
+
+The larger editor reduced the relative reconstruction error to 69.84%, with cosine similarity 0.729. It selected exactly the same rows because selection uses the dense parent. Untouched predictions and direct gradient results agreed across runs.
+
+| Patch | Fit loss | Test loss | First-ranked /192 | Language loss |
+|---|---:|---:|---:|---:|
+| Replace with Theta-1B reconstruction | 0.4461 | 0.4998 | 190 | 2.3653 |
+| Add Theta-1B change | 0.3563 | 0.4165 | 189 | 2.3623 |
+| Reverse that change | 0.5686 | 0.5890 | 180 | 2.3624 |
+| Random latent direction | 0.4343 | 0.4873 | 187 | 2.3617 |
+
+Both newly correct first tokens in the forward edit came from reporting the content of deliberately changed book records. The unedited reconstruction happened to improve the count while worsening average loss. Its magnitude also greatly exceeded the matched 2% budget. This illustrates why the controls and loss matter.
+
+## What a larger Theta could add
+
+A stronger decoder might approximate the original weights more closely. It might also turn a small latent movement into a more useful change on fresh questions. Those are different predictions. We can vary the editor size while pinning the dense target, selected rows, calibration split, and edit magnitude.
+
+In this trial the edited portion still occupies the same space. An editor would help compression if it could repair a narrowed model more effectively than a direct fit, or predict which pieces are safe to remove. A useful repair should survive tests of whole answers, tool use and ordinary language. The evidence so far gives no reason to assume that a latent direction corresponds to trivia alone.

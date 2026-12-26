@@ -1,5 +1,7 @@
 # Can Theta identify which weights are safe to remove?
 
+See [the direct steering experiment](THETA.md) for a measured comparison of Theta, a direct weight gradient, and matched controls on Ministral 8B.
+
 **Use Theta to predict the consequences of an intervention. Test those predictions on the actual network before considering permanent edits.** The most important comparison is recall of a fact from memory versus using that same fact when supplied. A component that also supports copying an unfamiliar name, understanding a relation, writing a search query or explaining an answer has a cost if removed.
 
 The [first 3B experiment](RESULTS.md#can-we-selectively-weaken-recall) found no clear selectivity. After muting candidates picked from activation differences, performance on unseen countries fell within the range of three matched controls. This gives a concrete baseline for judging any proposed improvement from Theta.

@@ -70,3 +70,7 @@ The [DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) s
 ## What counts as faster?
 
 Compare at least three warm repetitions in alternating order. Record cold load and compilation, elapsed time including retrieval, peak shared memory, generated tokens, paired wins and regressions, both-support retrieval, abstentions and truncations. Use **verified correct outcomes per minute** alongside fixed-token throughput. Freeze the backend, batch ordering and precision across each weight-edit comparison. Reset KV and prefix caches after every weight change. Retain the original BF16 checkpoint and reversible edits before testing any quantized export.
+
+## Faster local loading
+
+The initial two 8B runs spent roughly 100–130 seconds between the first PyTorch messages and the two prompt checks. When comparing Theta sizes I also tested `Student(..., direct=True)`. This passes a CUDA device map to the loader and disables memory mapping. The first timed 8B constructor took 12.88 seconds. The 8B control and direct-edit measurements agreed exactly across the two loading paths. The intervals have different boundaries and different cache conditions. Use the new path when memory permits, and record peak memory separately. Disabling memory mapping can temporarily increase RAM use.

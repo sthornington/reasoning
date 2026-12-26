@@ -16,6 +16,7 @@ SOURCES = [
     ("comparison", "14B versus 8B", "Data", "reports/dense-comparison.md"),
     ("small", "14B versus 3B", "Data", "reports/dense-versus-small.md"),
     ("runs", "All pilot runs", "Data", "reports/report.md"),
+    ("theta", "Theta steering", "Experiment", "THETA.md"),
     ("weights", "Theta & weight space", "Research", "WEIGHT_SPACE.md"),
     ("research", "Cale & external memory", "Research", "RESEARCH.md"),
     ("jepa", "JEPA & retrieval", "Research", "JEPA.md"),
@@ -80,7 +81,7 @@ def overview():
 <p>Muting one feed-forward block in the 3B parent improved its ability to report a false entry from 37 to 46 of 48. When told to ignore that entry, performance fell from 46 to 39. The narrower question is whether we can change the balance without losing judgment.</p>
 <a href="results.html#does-it-use-evidence-better-or-copy-it-more-readily">See the reversible layer tests →</a>
 <h2>Reading guide</h2>
-<div class="reading"><a href="weights.html">Can Theta guide an edit?<span>Seven approaches to working directly with model weights.</span></a>
+<div class="reading"><a href="theta.html">Can Theta guide an edit?<span>Measured changes to 4.2 million weights in Ministral 8B.</span></a>
 <a href="research.html">What did Cale show?<span>Recounted results, scoring checks and alternative explanations.</span></a>
 <a href="jepa.html">What should the model search for?<span>Retrieval experiments and a proposed test of predictive representations.</span></a>
 <a href="speed.html">How much faster can we iterate?<span>Kernel timings and the impact of batching similar prompts.</span></a>

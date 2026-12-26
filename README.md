@@ -110,3 +110,19 @@ The intervention run saves candidate channel IDs, held-out margins and the resto
 Run `python3 publish.py` with Python-Markdown installed to build the HTML reports in `.local/site`. On this workstation `./serve-research` starts the read-only server once. Rebuild the pages after updating the reports. Use `docker stop reasoning-reports` to stop it.
 
 Model files, calibration statistics, local result logs, generated pages and exports remain outside Git. Commit aggregate results in Markdown along with the code used for each experiment. The three tables under `reports/` can be rebuilt from the local runs with `python3 report.py`, `python3 scale_report.py --equations` and `python3 scale_report.py --equations --reference 3B`.
+
+## Weight-space trials
+
+[Theta experiment](THETA.md) describes latent versus direct updates and the unedited reconstruction control. The editor loads the published weight-space library at a specific revision. Use these commands with the earlier container dependencies installed.
+
+```bash
+uv pip install --target .local/theta-deps --no-deps diffusers==0.43.0 regex==2026.12.28 importlib_metadata==10.2.0 zipp==4.1.2
+python3 get_theta.py 200M 1B 3B
+./torch-run theta_assay.py --sizes 200M 1B 3B
+./torch-run core_calibration.py
+./torch-run importance.py
+./torch-run core_fit.py
+./torch-run core_eval.py --variants energy:8640:0.15 random:8640:0.15 fisher:8640:0.15 mix:8640:0.15 fisher:8064:0.15 mix:8064:0.15 fisher:6912:0.15 mix:6912:0.15 mix:7040:none mix:7040:1.0
+```
+
+All three editors share the same descriptor files, verified against each revision. The target tensors and editor checkpoint weights stay local. The experiment reloads the baseline weight rows between edits and tests for exact restoration. The separate 3B narrowing experiments use their own output sensitivity statistics.

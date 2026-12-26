@@ -22,10 +22,11 @@ def final_text(raw):
 
 
 class Student:
-    def __init__(self, thinking=False, kernels=False, role="student"):
+    def __init__(self, thinking=False, kernels=False, role="student", direct=False):
         import torch
         from transformers import AutoModelForImageTextToText, AutoTokenizer
 
+        started = time.monotonic()
         self.thinking = thinking
         path = path_for(role)
         self.guidance = (
@@ -41,6 +42,9 @@ class Student:
                 dtype=torch.bfloat16,
                 use_kernels=False,
                 attn_implementation="sdpa",
+                **(
+                    {"device_map": {"": "cuda"}, "disable_mmap": True} if direct else {}
+                ),
             )
             .to("cuda")
             .eval()
@@ -52,6 +56,8 @@ class Student:
             torch.cuda.get_device_name(),
             "parameters",
             self.model.num_parameters(),
+            "startup seconds",
+            round(time.monotonic() - started, 2),
             flush=True,
         )
 

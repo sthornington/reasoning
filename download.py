@@ -82,8 +82,10 @@ def fetch(role, root, workers, chunk):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for item in items:
             rel, size = item["path"], item["size"]
-            assert Path(rel).name == rel
+            if Path(rel).is_absolute() or ".." in Path(rel).parts:
+                raise ValueError("Invalid repository path")
             dest = out / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
             url = f"https://huggingface.co/{repo}/resolve/{rev}/{rel}"
             if verify(dest, item):
                 print("verified existing", rel, flush=True)
@@ -93,7 +95,7 @@ def fetch(role, root, workers, chunk):
                 subprocess.run(CURL + ["-o", str(tmp), url], check=True)
             else:
                 # A marker is written only after a complete range has been stored.
-                partdir = out / f".{rel}.ranges-{chunk}"
+                partdir = dest.parent / f".{dest.name}.ranges-{chunk}"
                 partdir.mkdir(exist_ok=True)
                 if not tmp.exists():
                     for marker in partdir.glob("*.done"):
