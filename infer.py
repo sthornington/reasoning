@@ -73,7 +73,7 @@ class Student:
             f"Active Hub kernels on {len(active.layers)} layers and {len(active.funcs)} functions"
         )
 
-    def generate(self, prompts, budget):
+    def generate(self, prompts, budget, *, continuation=""):
         import torch
 
         prompts = [
@@ -87,10 +87,12 @@ class Student:
             )
             for system, user in prompts
         ]
+        if continuation and self.thinking:
+            raise ValueError("Continuation requires direct mode")
         if self.thinking:
             prompts = [s + "[THINK]" for s in prompts]
         else:
-            prompts = [s + "[THINK][/THINK]Response:" for s in prompts]
+            prompts = [s + "[THINK][/THINK]Response:" + continuation for s in prompts]
         inputs = self.tok(
             prompts, padding=True, add_special_tokens=False, return_tensors="pt"
         ).to("cuda")
@@ -134,7 +136,7 @@ class Teacher:
         )
         self.tok = self.model.get_tokenizer()
 
-    def generate(self, prompts, budget, response_prefix=True):
+    def generate(self, prompts, budget, response_prefix=True, *, continuation=""):
         from vllm import SamplingParams
 
         formatted = [
@@ -149,8 +151,10 @@ class Teacher:
             )
             for system, user in prompts
         ]
+        if continuation and (self.thinking or not response_prefix):
+            raise ValueError("Continuation requires direct mode")
         if not self.thinking and response_prefix:
-            formatted = [s + "Response:" for s in formatted]
+            formatted = [s + "Response:" + continuation for s in formatted]
         params = SamplingParams(
             temperature=0, max_tokens=budget, skip_special_tokens=False
         )

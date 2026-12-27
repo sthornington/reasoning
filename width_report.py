@@ -451,6 +451,17 @@ def progress(current):
                 "",
             ]
         )
+    if current.startswith("policy-budget-"):
+        from policy_budget import OUT, panel
+
+        progress_file = OUT / current.removeprefix("policy-budget-") / "progress.json"
+        if progress_file.exists():
+            trial = read(progress_file)
+            n = len(trial["rows"])
+            lines += [
+                f"The [longer reasoning comparison](reports/policy.md#do-more-reasoning-tokens-help) has saved {n} of {len(panel())} responses for this model in {trial['seconds']/60:.1f} minutes of generation.",
+                "",
+            ]
     if current != "commands-teacher":
         return lines
     from dispatch_cues import FORMS, HOME

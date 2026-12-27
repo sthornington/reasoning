@@ -1,19 +1,10 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 04:42 UTC-05:00, **commands-teacher** was running or queued. The last dispatch had 150 completed steps, 84 eligible including the current step, and 472 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 05:01 UTC-05:00, **policy-budget-loop_repeat_1917** was running or queued. The last dispatch had 159 completed steps, 87 eligible including the current step, and 516 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
-The last ten-minute check ran on Dec 27 at 04:50 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
+The last ten-minute check ran on Dec 27 at 05:00 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 
-### Work sharing the current 120B teacher load
-
-These counts show saved work. The queue validates the combined job when its worker exits. The first two comparisons also appear in [Tool decisions](reports/binding.md#do-the-edits-preserve-research-tool-use).
-
-| Comparison | Unit | Saved | Planned |
-|---|---|---:|---:|
-| Tool command names | Sets of 24 questions | 10 | 10 |
-| Teacher prompt changes | Sets of 384 actions | 4 | 4 |
-| Wording, layout and choice order | Responses | 528 | 1024 |
-| Longer reasoning budget | Responses | 0 | 192 |
+The [longer reasoning comparison](reports/policy.md#do-more-reasoning-tokens-help) has saved 36 of 192 responses for this model in 1.6 minutes of generation.
 
 ## Does narrowing preserve previous successes?
 

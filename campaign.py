@@ -119,7 +119,40 @@ def core_plan():
                     yield confirm(label(seed, width, method) + kind)
 
 
+def replicate_lookups(tasks):
+    """Move the independent matched-head comparison forward without duplicating work."""
+    from dispatch_study import source, trained
+
+    first, second = SEEDS
+    other = source(second)
+    lookup = {job.key: job for job in tasks}
+    build = [
+        f"calibrate-{second}",
+        f"screen-{parent(second)}",
+        f"build-{other}",
+        f"conditional-check-{other}",
+    ]
+    controls = [f"dispatch-{other}", f"dispatch-scan-{second}"]
+    for arm in ("keys", "keyrandom"):
+        model = trained(second, arm)
+        controls.extend([f"dispatch-fit-{model}", f"dispatch-{model}", f"mcp-{model}"])
+    moves = {
+        f"policy-budget-{parent(first)}": build,
+        f"deploy-{trained(first, 'keys')}-BF16": controls,
+    }
+    for task in tasks:
+        if task.key in build or task.key in controls:
+            continue
+        yield task
+        for key in moves.get(task.key, ()):
+            yield lookup[key]
+
+
 def plan():
+    from argument_study import edits as argument_edits
+    from argument_study import initial as lookup_base
+    from argument_study import job as argument_job
+    from argument_study import scan as argument_scan
     from binding import edits as head_edits
     from binding import jobs as binding_jobs
     from binding_joint import jobs as joint_jobs
@@ -217,15 +250,33 @@ def plan():
                             fixed.append(evidence_job("teacher"))
                             fixed.append(cues_job())
                         fixed.extend(evidence_edits(seed, ("keyrandom",)))
+                        fixed.append(argument_job(lookup_base(seed)))
+                        fixed.append(argument_job(source(seed)))
+                        budgets = [
+                            j
+                            for j in budget_jobs(seed)
+                            if j.key != "policy-budget-teacher"
+                        ]
+                        fixed.extend(budgets[:1])
                         if seed == SEEDS[0]:
-                            fixed.extend(deploy_lookups(("BF16", "Q6_K")))
+                            fixed.extend(deploy_lookups(("BF16",)))
+                        fixed.extend(budgets[1:2])
+                        if seed == SEEDS[0]:
+                            fixed.extend(deploy_lookups(("Q6_K",)))
+                            fixed.append(argument_job("teacher"))
                             fixed.append(compare_commands(commands[2]))
+                        fixed.append(argument_scan(seed))
+                        fixed.extend(argument_edits(seed, ("teacher", "constant")))
+                        fixed.extend(budgets[2:])
                         fixed.extend(
                             evidence_edits(seed, ("keyweak", "explicit", "repeat"))
                         )
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("Q4_K_M",)))
                         fixed.extend(evidence_edits(seed, ("records", "query")))
+                        fixed.extend(
+                            argument_edits(seed, ("rotated", "random", "weak"))
+                        )
                         fixed.append(margin_job(seed, varied=True))
                         fixed.extend(
                             head_edits(seed, ("varied", "constant", "relabel"))
@@ -254,10 +305,8 @@ def plan():
                     fixed.append(next(budget_jobs(seed)))
             if job.key == f"screen-narrow_{seed}_5120_energy_keys":
                 fixed.extend(decision_checks(seed, early=False))
-                fixed.extend(
-                    j for j in budget_jobs(seed) if j.key != "policy-budget-teacher"
-                )
     fixed.extend(extended_plan())
+    fixed = list(replicate_lookups(fixed))
     if index < 2:
         target = f"screen-narrow_{SEEDS[index]}_5120_energy_keys"
         offset = next(i + 1 for i, job in enumerate(fixed) if job.key == target)

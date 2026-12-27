@@ -140,7 +140,15 @@ def mapping(available):
 
 
 def retention(available):
+    from argument_report import completed as argument_models
+
     rows, references = [], {}
+    available = list(available)
+    available.extend(
+        (name, "Argument " + title.lower(), fp)
+        for name, title, fp, _ in argument_models()
+        if name.startswith("arg_")
+    )
     problems = sets()["dev"]
     questions = puzzles("fresh")
     for name, title, fp in available:

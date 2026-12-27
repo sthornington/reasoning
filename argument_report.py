@@ -1,0 +1,214 @@
+"""Paired, aggregate reports on tool argument choice and when to stop."""
+
+from statistics import mean
+
+from argument_edit import spec
+from argument_map import meta
+from argument_study import COUNTS, ROOT, initial, models, panel, protocol, scores
+from followups import row
+from infer import path_for
+from skills_probe import LAB
+from teacher_report import paired
+from width_report import lost
+from width_study import SEEDS, read
+
+
+def completed():
+    candidates = [("teacher", "120B direct", None)]
+    for seed in SEEDS:
+        candidates.extend(
+            (name, f"{title} · {seed}", seed) for name, title in models(seed)
+        )
+    for name, label, seed in candidates:
+        path = ROOT / name / "complete.json"
+        if not path.exists():
+            continue
+        identity = (
+            path_for(name).name
+            if seed is None
+            else read(LAB / name / "export.json")["digest"]
+        )
+        if read(path) != {
+            "model": identity,
+            "panels": [protocol(x) for x in ("fit", "test")],
+        }:
+            raise ValueError("Modified argument task")
+        if name.startswith("arg_") and read(LAB / name / "argument.json") != spec(
+            seed, name.split("_")[-1]
+        ):
+            raise ValueError("Changed physical argument edit")
+        yield name, label, identity, seed
+
+
+def parts(data, split, kind, mode):
+    # Parsing is diagnostic only. Extra fields always fail the actual trial.
+    idx = {"solo": (0, 1), "choice": (2, 3, 4, 5)}[kind]
+    totals = [0] * 6
+    width = 8 if mode == "free" else 6
+    qs = panel(split)
+    if len(data[mode]) != width * COUNTS[split]:
+        raise ValueError("Missing trial")
+    for i, r in enumerate(data[mode]):
+        if i % width not in idx:
+            continue
+        q = qs[i // width * 8 + i % width]
+        if q.uid != r["uid"]:
+            raise ValueError("Unpaired trial")
+        target = q.gold.split()[1]
+        words = r["text"].split()
+        if not r["done"]:
+            k = 5
+        elif mode == "free" and words[:1] != ["FACT"]:
+            k = 4
+        else:
+            args = words[1:] if mode == "free" else words
+            if not args:
+                k = 3
+            elif args[0] != target:
+                k = 2
+            elif len(args) > 1:
+                k = 1
+            else:
+                k = 0
+        totals[k] += 1
+    return totals
+
+
+def mapping(available):
+    rows = []
+    for seed in SEEDS:
+        path = ROOT / str(seed) / "scan.json"
+        if not path.exists():
+            continue
+        scan = read(path)
+        if scan["meta"] != meta(seed):
+            raise ValueError("Unmatched argument mapping")
+        for key, d in scan["arms"].items():
+            copy, choose = zip(*d["delta"], strict=True)
+            rows.append(
+                row(
+                    seed,
+                    "Activation",
+                    key,
+                    *(f"{v:+.2f}" for v in [*d["predicted"], mean(copy), mean(choose)]),
+                )
+            )
+        for name, title, fp, s in available:
+            if not name.startswith("arg_") or s != seed:
+                continue
+            v = read(LAB / name / "validation.json")
+            if fp != v["digest"]:
+                raise ValueError("Mismatched export")
+            delta = [
+                [b - a for a, b in zip(x, y, strict=True)]
+                for x, y in zip(scan["baseline"], v["scores"], strict=True)
+            ]
+            rows.append(
+                row(
+                    seed,
+                    "Weight",
+                    title.split(" ·")[0],
+                    "–",
+                    "–",
+                    *(f"{mean(v):+.2f}" for v in zip(*delta, strict=True)),
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "### Does the name preference follow the requested position?",
+        "",
+        "After supplying FACT, measure the change in the log odds of the two names when first becomes second. Reverse their order and average signed half differences. Copy uses the same contrast with just one name present. Predicted changes use the 32 training groups. Measured changes use 24 new groups. Only free responses test a complete request.",
+        "",
+        "| Seed | Test | Target | Copy predicted | Choice predicted | Copy measured | Choice measured |",
+        "|---|---|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "Each fit changes 32 head gains with a common length of 0.5 and penalizes changes to copying. Teacher targets are the teacher’s relative name preferences on individual groups. Controls replace these with their mean, rotate the assignment by one group or move the edit to random or weak heads on the same layers. Reverse changes the sign of the teacher fit. Each saved weight edit is checked against its own measured contrasts after reload.",
+        "",
+    ]
+
+
+def results():
+    rows, errors, comparison = [], [], []
+    available = list(completed())
+    baseline = {}
+    for name, title, identity, seed in available:
+        data = read(ROOT / name / "test.json")
+        if data["model"] != identity:
+            raise ValueError("Wrong model")
+        tests = scores(data, "test")
+        baseline[name] = tests
+        cols = (
+            "verb",
+            "free_solo",
+            "prefix_solo",
+            "free_choice",
+            "prefix_choice",
+            "month",
+            "all",
+        )
+        missed = [
+            lost(baseline["teacher"][k], tests[k])
+            if "teacher" in baseline and name != "teacher"
+            else "–"
+            for k in ("free_solo", "free_choice", "all")
+        ]
+        rows.append(row(title, *(sum(tests[k].values()) for k in cols), *missed))
+        for kind in ("solo", "choice"):
+            for mode in ("free", "prefix"):
+                errors.append(
+                    row(
+                        title,
+                        kind.title(),
+                        mode.title(),
+                        *parts(data, "test", kind, mode),
+                    )
+                )
+        if name.startswith("arg_"):
+            for k in ("free_choice", "prefix_choice", "all"):
+                left = baseline[initial(seed)][k]
+                g, l, d, lo, hi = paired(left, tests[k], {"name pairs": list(left)})
+                comparison.append(
+                    row(
+                        title,
+                        k.replace("_", " "),
+                        g,
+                        l,
+                        f"{d:+.1f}",
+                        f"{lo:+.1f} to {hi:+.1f}" if g + l else "No changes",
+                    )
+                )
+    if not rows:
+        return []
+    doc = [
+        "## Does the model choose the right name and stop?",
+        "",
+        "On 40 new name pairs the model requests a registration and then uses its date. Solo asks about one member at a time. Choice lists both names, swaps their order and asks for the first or second member. Each swap of the requested position changes one token. Free requires the entire command. Prefix gives the model the word FACT and asks it to finish. The two month trials supply a registration and require the next lookup.",
+        "",
+        "Each count requires success on all variants of that type. Verb requires starting with FACT on all six name trials. All requires all eight complete free requests. Miss counts groups solved by the teacher and lost by the student. These are separate offline prompts. The independent MCP exercise tests an actual sequence of calls.",
+        "",
+        "| Model | Verb | Solo | Solo prefix | Choice | Choice prefix | Month | All | Miss solo | Miss choice | Miss all |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "The following breakdown uses individual prompts, 80 for Solo and 160 for Choice. Extra means the command and name were correct but the model supplied additional fields. These requests still fail. The breakdown splits on whitespace. The group scores above require exact text.",
+        "",
+        "| Model | Task | Mode | Right fields | Extra | Wrong name | Missing name | Wrong verb | Cut off |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *errors,
+        "",
+        *mapping(available),
+    ]
+    if comparison:
+        doc.extend(
+            [
+                "Changes relative to the mapped student count whole groups. Intervals use paired bootstrap resampling of 40 name pairs.",
+                "",
+                "| Edit | Trial | Gained | Lost | Change in points | 95% interval |",
+                "|---|---|---:|---:|---:|---:|",
+                *comparison,
+                "",
+            ]
+        )
+    return doc

@@ -193,6 +193,9 @@ Seek requires both lookups on irrelevant reports. Read requires two correct choi
 
 | Model | Test | Correct / 256 | Stable / 32 | Request | Condition first | B first |
 |---|---|---:|---:|---:|---:|---:|
+| 120B direct | Seek | 214 | 6 | -17.2 | +25.0 | +17.2 |
+| 120B direct | Read | 109 | 0 | +80.5 | -8.6 | -13.3 |
+| 120B direct | Both | 78 | 0 | +56.2 | +7.8 | -3.1 |
 | 2.63B selected · 1917 | Seek | 6 | 0 | -4.7 | +4.7 | -1.6 |
 | 2.63B selected · 1917 | Read | 5 | 0 | +3.9 | -0.8 | -3.9 |
 | 2.63B selected · 1917 | Both | 0 | 0 | +0.0 | +0.0 | +0.0 |
@@ -210,6 +213,14 @@ Each digit tells whether the corresponding change was applied, in request, condi
 
 | Model | Changes | Thermal seek | Read | Both | Time seek | Read | Both |
 |---|---|---:|---:|---:|---:|---:|---:|
+| 120B direct | 000 | 12 | 1 | 1 | 10 | 0 | 0 |
+| 120B direct | 001 | 16 | 1 | 1 | 16 | 0 | 0 |
+| 120B direct | 010 | 16 | 0 | 0 | 16 | 0 | 0 |
+| 120B direct | 011 | 16 | 0 | 0 | 16 | 1 | 1 |
+| 120B direct | 100 | 8 | 16 | 8 | 7 | 16 | 7 |
+| 120B direct | 101 | 11 | 14 | 10 | 11 | 12 | 7 |
+| 120B direct | 110 | 11 | 14 | 9 | 16 | 16 | 16 |
+| 120B direct | 111 | 16 | 10 | 10 | 16 | 8 | 8 |
 | 2.63B selected · 1917 | 000 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2.63B selected · 1917 | 001 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2.63B selected · 1917 | 010 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -302,4 +313,7 @@ Independent requires the model to choose and use both MCP tools and cite the car
 
 We rerun 16 complete projects, eight per evaluation set, selected by fixed random seeds after inspecting the first set’s aggregate teacher scores. The comparison balances the direction of the goal and whether the irrelevant report points to the same winner. It changes both the mode and the output cap, from 16 direct tokens to 768 with deliberation. It is a diagnostic on reused prompts. Misses compare against the teacher in the corresponding mode.
 
-The extended tests are queued.
+| Model and mode | Fetch | Read | Retrieved | Withheld | All | Retrieved missed | Withheld missed | All missed | Cut off / 192 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B · direct | 15 | 6 | 2 | 15 | 0 | 0 | 0 | 0 | 0 |
+| 120B · deliberating | 16 | 14 | 16 | 16 | 14 | 0 | 0 | 0 | 0 |

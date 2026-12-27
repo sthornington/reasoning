@@ -197,6 +197,7 @@ Card, Month and Decisions are out of 24. Kept and Miss split individual teacher 
 | Independent | Mapped teacher · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 5 | 0 |
 | Independent | Mapped keys · 1917 | 7 | 7 | 3 | 3 | 13 | 1 | 4 | 0 |
 | Independent | Gain only · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 5 | 0 |
+| Independent | Random keys · 1917 | 2 | 2 | 2 | 2 | 14 | 1 | 4 | 0 |
 | Supplied | 120B direct | Given | Given | 18 | 18 | 0 | 6 | — | — |
 | Supplied | 2.45B source · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
 | Supplied | Arithmetic projection · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
@@ -204,6 +205,7 @@ Card, Month and Decisions are out of 24. Kept and Miss split individual teacher 
 | Supplied | Mapped teacher · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
 | Supplied | Mapped keys · 1917 | Given | Given | 15 | 15 | 3 | 3 | 3 | 0 |
 | Supplied | Gain only · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
+| Supplied | Random keys · 1917 | Given | Given | 16 | 16 | 2 | 4 | 2 | 0 |
 | Staged | 120B direct | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
 | Staged | 2.45B source · 1917 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Staged | Arithmetic projection · 1917 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -211,6 +213,7 @@ Card, Month and Decisions are out of 24. Kept and Miss split individual teacher 
 | Staged | Mapped teacher · 1917 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 | Staged | Mapped keys · 1917 | 6 | 6 | 6 | 0 | 0 | 2 | 0 | 2 |
 | Staged | Gain only · 1917 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Staged | Random keys · 1917 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 
 The first action separates tool selection from argument correctness. Card and Month here count syntactically accepted requests, even if for the wrong record. Early answers lack the required evidence. Malformed means a recognized action word with invalid syntax or arguments. Other includes unrecognized and empty responses. Earlier teacher runs did not record this diagnostic.
 
@@ -222,6 +225,7 @@ The first action separates tool selection from argument correctness. Card and Mo
 | Mapped teacher · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
 | Mapped keys · 1917 | 7 | 0 | 0 | 17 | 0 | 0 |
 | Gain only · 1917 | 0 | 0 | 6 | 18 | 0 | 0 |
+| Random keys · 1917 | 2 | 0 | 0 | 22 | 0 | 0 |
 
 ### Does shortening the commands help?
 
@@ -262,6 +266,8 @@ We present each state independently. With no records the model should request a 
 | Mapped keys · 1917 | New wording | 47 | 48 | 29 | 28 | 1 | 0 | 17 | 16 | 0 |
 | Gain only · 1917 | Training | 10 | 0 | 1 | 0 | 34 | 2 | 0 | 0 | 0 |
 | Gain only · 1917 | New wording | 0 | 0 | 0 | 0 | 43 | 48 | 46 | 41 | 0 |
+| Random keys · 1917 | Training | 48 | 48 | 47 | 47 | 0 | 0 | 0 | 0 | 0 |
+| Random keys · 1917 | New wording | 47 | 48 | 2 | 2 | 1 | 0 | 44 | 39 | 0 |
 
 The teacher can give unreliable training guidance. In the one-token training pass its first token matched the expected action on 96/96 FACT, 12/96 WEB, 0/96 YES, 96/96 NO. The two panels differ in both content and wording. This comparison cannot isolate which difference mattered.
 
@@ -296,6 +302,9 @@ First words on the new wording show which action the model tried, regardless of 
 | Gain only · 1917 | Nothing | 1 | 0 | 0 | 0 | 95 |
 | Gain only · 1917 | Card | 0 | 0 | 0 | 74 | 22 |
 | Gain only · 1917 | Both | 0 | 0 | 0 | 192 | 0 |
+| Random keys · 1917 | Nothing | 96 | 0 | 0 | 0 | 0 |
+| Random keys · 1917 | Card | 0 | 96 | 0 | 0 | 0 |
+| Random keys · 1917 | Both | 0 | 0 | 18 | 174 | 0 |
 
 ### Which change accounts for the gain?
 
@@ -306,6 +315,7 @@ Each row moves from the first model to the second. A gain requires eight correct
 | 2.45B source · 1917 → Gain only · 1917 | 0 | 0 | 0.0 | No discordant cases |
 | 2.45B source · 1917 → Mapped keys · 1917 | 28 | 0 | +58.3 | +43.8 to +72.9 |
 | Mapped keys · 1917 → Mapped teacher · 1917 | 0 | 28 | -58.3 | -72.9 to -43.8 |
+| Random keys · 1917 → Mapped keys · 1917 | 26 | 0 | +54.2 | +39.6 to +68.8 |
 
 ### Which attention heads help the model choose the next action?
 
@@ -322,6 +332,7 @@ Card and Month measure changes in the log odds of starting that request versus a
 | Weight | Mapped teacher · 1917 | – | -1.60 (-1.74 to -1.48) | +5.04 (+4.92 to +5.16) | 229,376 |
 | Weight | Mapped keys · 1917 | – | +12.18 (+11.92 to +12.44) | +20.04 (+19.80 to +20.26) | 229,376 |
 | Weight | Gain only · 1917 | – | +3.60 (+3.36 to +3.82) | -2.33 (-2.45 to -2.21) | 0 |
+| Weight | Random keys · 1917 | – | +9.32 (+9.12 to +9.54) | +14.52 (+14.30 to +14.72) | 229,376 |
 
 Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action. Random keys and Low sensitivity keys use the same verified actions at control sites. Repeated teacher reruns the teacher. Record labels and Explicit query make the individual changes, while Explicit teacher makes both. Only the teacher receives these prompt changes.
 
@@ -335,6 +346,31 @@ Lost counts individual successes of the unedited student that the edit breaks. R
 | Mapped teacher · 1917 | 2.448 | 4.895 | 104 | 2 | 94 | 2 | 272 | 3 | 36.2 | 5.19 |
 | Mapped keys · 1917 | 2.448 | 4.895 | 111 | 0 | 97 | 0 | 274 | 2 | 34.6 | 5.19 |
 | Gain only · 1917 | 2.448 | 4.895 | 105 | 3 | 104 | 1 | 266 | 8 | 34.9 | 5.19 |
+| Random keys · 1917 | 2.448 | 4.895 | 108 | 3 | 91 | 3 | 270 | 3 | 34.7 | 5.19 |
+
+## Does the model choose the right name and stop?
+
+On 40 new name pairs the model requests a registration and then uses its date. Solo asks about one member at a time. Choice lists both names, swaps their order and asks for the first or second member. Each swap of the requested position changes one token. Free requires the entire command. Prefix gives the model the word FACT and asks it to finish. The two month trials supply a registration and require the next lookup.
+
+Each count requires success on all variants of that type. Verb requires starting with FACT on all six name trials. All requires all eight complete free requests. Miss counts groups solved by the teacher and lost by the student. These are separate offline prompts. The independent MCP exercise tests an actual sequence of calls.
+
+| Model | Verb | Solo | Solo prefix | Choice | Choice prefix | Month | All | Miss solo | Miss choice | Miss all |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source · 1917 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – | – |
+| Mapped keys · 1917 | 38 | 11 | 10 | 7 | 9 | 32 | 3 | – | – | – |
+
+The following breakdown uses individual prompts, 80 for Solo and 160 for Choice. Extra means the command and name were correct but the model supplied additional fields. These requests still fail. The breakdown splits on whitespace. The group scores above require exact text.
+
+| Model | Task | Mode | Right fields | Extra | Wrong name | Missing name | Wrong verb | Cut off |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Source · 1917 | Solo | Free | 0 | 0 | 0 | 0 | 80 | 0 |
+| Source · 1917 | Solo | Prefix | 0 | 65 | 7 | 8 | 0 | 0 |
+| Source · 1917 | Choice | Free | 0 | 0 | 0 | 0 | 160 | 0 |
+| Source · 1917 | Choice | Prefix | 75 | 40 | 36 | 0 | 0 | 9 |
+| Mapped keys · 1917 | Solo | Free | 37 | 43 | 0 | 0 | 0 | 0 |
+| Mapped keys · 1917 | Solo | Prefix | 37 | 43 | 0 | 0 | 0 | 0 |
+| Mapped keys · 1917 | Choice | Free | 123 | 5 | 30 | 0 | 1 | 1 |
+| Mapped keys · 1917 | Choice | Prefix | 125 | 5 | 29 | 0 | 0 | 1 |
 
 ## How much of the edit survives in a portable file?
 

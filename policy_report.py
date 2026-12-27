@@ -391,6 +391,7 @@ def longer():
     from policy_budget import OUT, config, selected
 
     rows = []
+    retained = []
     teachers = {}
     for model, title in models():
         dest = OUT / model / "complete.json"
@@ -433,10 +434,24 @@ def longer():
                 for k in ("retrieved", "withheld", "all")
             ]
             rows.append(
-                f"| {title} · {mode} | "
+                f"| {'120B' if model == 'teacher' else title} · {mode} | "
                 + " | ".join(map(str, [*counts, *missed, unfinished]))
                 + " |"
             )
+            if model != "teacher" and "deliberating" in teachers:
+                ref = teachers["deliberating"]
+                cells = []
+                for key in ("seek", "read", "retrieved", "withheld", "all"):
+                    cells.append(f"{len(ref[key] & outcomes[key])}/{len(ref[key])}")
+                cells.extend(
+                    (
+                        len(ref["all"] - outcomes["all"]),
+                        len(outcomes["all"] - ref["all"]),
+                    )
+                )
+                retained.append(
+                    f"| {title} · {mode} | " + " | ".join(map(str, cells)) + " |"
+                )
     out = [
         "## Do more reasoning tokens help?",
         "",
@@ -445,12 +460,26 @@ def longer():
     ]
     if not rows:
         return out + ["The extended tests are queued.", ""]
-    return out + [
+    out += [
         "| Model and mode | Fetch | Read | Retrieved | Withheld | All | Retrieved missed | Withheld missed | All missed | Cut off / 192 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
     ]
+    if retained:
+        out.extend(
+            [
+                "### How much of the deliberating teacher survives?",
+                "",
+                "Both student modes are compared with the same teacher allowed 768 tokens. Each fraction counts exactly which of its successes the student also solved. All requires all 12 decisions on one project. The final two columns count complete projects solved only by the teacher or by the student.",
+                "",
+                "| Model and mode | Fetch | Read | Retrieved | Withheld | All | Teacher only | Student only |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|",
+                *retained,
+                "",
+            ]
+        )
+    return out
 
 
 def public_transfer():

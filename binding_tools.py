@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from argument_study import ARMS, model
 from dispatch_study import models as lookups
 from followups import checked, comparison, row, wins
 from policy_public import MODES, OUT, attention, label, verify
@@ -17,6 +18,11 @@ def results(available):
     ]
     candidates.extend(
         (name, f"{title} · {seed}") for seed in SEEDS for name, title in lookups(seed)
+    )
+    candidates.extend(
+        (model(seed, arm), f"Argument {title.lower()} · {seed}")
+        for seed in SEEDS
+        for arm, title in ARMS.items()
     )
     for name, title in candidates:
         folder = OUT / label(name)

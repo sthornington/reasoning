@@ -25,7 +25,9 @@ def attention(seed):
 
 
 def marker(model):
-    if model.startswith("lookup_"):
+    if model.startswith("arg_"):
+        from argument_study import ROOT as directory
+    elif model.startswith("lookup_"):
         from dispatch_study import ROOT as directory
     elif any(model in attention(seed) for seed in SEEDS):
         from binding import ROOT as directory
@@ -35,12 +37,14 @@ def marker(model):
 
 
 def models(seed):
+    from argument_study import ARMS, model
     from dispatch_study import models as lookups
 
     return (
         student(seed),
         *attention(seed),
         *(name for name, _ in lookups(seed)),
+        *(model(seed, arm) for arm in ARMS),
         trained(seed, "soft"),
         trained(seed, "keys"),
         trained(seed, "shuffled"),

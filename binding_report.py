@@ -354,6 +354,7 @@ def joint(available):
 
 
 def results():
+    from argument_report import results as arguments
     from binding_margin_report import results as margins
     from binding_size_report import deployment
     from binding_tools import results as tools
@@ -382,6 +383,7 @@ def results():
         + tools(available)
         + aliases()
         + evidence()
+        + arguments()
         + deployment()
         + margins(available)
         + mapping(available)
