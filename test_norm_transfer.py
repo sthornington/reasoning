@@ -58,6 +58,11 @@ class Gains(unittest.TestCase):
         plans = list(campaign.order_followups(layouts, list(block_trial.jobs())))
         keys = {job.key for job in plans}
         self.assertEqual(len(keys), len(plans))
+        ordered = [job.key for job in plans]
+        self.assertLess(
+            ordered.index("live-slim-response-fit-reserve"),
+            ordered.index("gain-calls-fit"),
+        )
         self.assertEqual(len(list(n.deliberating())), 8)
         self.assertTrue({j.key for j in d.jobs(d.LONG)} <= keys)
         import card_focus

@@ -1,6 +1,36 @@
 # Can the student conserve reasoning and tool use?
 
-A six-site edit raised the 1.57 GB student’s score with a distracting record from 36 to 80 of 96. Reversing the cards showed a remaining bias toward the first one. The student solved just three of 112 unaided problem pairs under the short deadline.
+Sorting individual channels by their effect on the teacher’s answers preserved 54 of 72 rule tokens after a large cut. Removing whole groups preserved zero. The sorted model still failed every lookup pair until we refitted the output weights.
+
+## Does finer sorting help?
+
+**Yes for the rule test, with an important limit.** We [ranked each of 6,144 channels](ACTIVATIONS.md#can-individual-channels-replace-whole-groups) in every feed-forward layer of the same 2.69B model. We moved each gate and input row together with its matching output column and kept 3,584 channels per layer. We used our own code. We checked the inverse of every permutation, measured the effects of sorting alone and reversed every weight edit.
+
+| Order before cutting | Rule tokens after sorting /72 | After cut /72 | Complete sets after cut /12 | After output refit /72 | Complete sets after refit /12 | Lookup pairs after refit /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Individual, answer sensitivity | 63 | 54 | 6 | 62 | 8 | 24 |
+| Individual, activation energy | 64 | 49 | 2 | 62 | 7 | 24 |
+| Random channels | 62 | 0 | 0 | 4 | 0 | 13 |
+| Whole groups, answer sensitivity | 64 | 0 | 0 | 63 | 7 | 24 |
+| Whole groups, activation energy | 64 | 0 | 0 | 64 | 9 | 24 |
+
+Before any edit, the model got 64 rule tokens, eight complete sets and 24 lookup pairs right. After the cut, **all five orders scored zero lookup pairs**. We then used activations from 144 training replies to predict the contribution of the removed channels from those we kept. We folded this prediction into the remaining output weights.
+
+After this repair the strongest result on these probes came from keeping whole groups selected by energy. The sensitivity order preserved more rule behavior without repair. These are first-token results on decoded weights in memory. The smaller files below used a different repair. Complete actions on exported files are the next check for these new edits.
+
+## What survived at 1.25 GB?
+
+**Neither smaller file preserved the 1.57 GB model’s reasoning or tool use.** Both methods removed ten groups of 256 channels in each feed-forward layer. Both produced zero correct evidence decisions and zero correct rule answers immediately after removal. We gave each file the same 72 updates to the same 52 normalization vectors using verified teacher replies. All results below come from running the exported files at 24 tokens per turn.
+
+| File | Evidence /96 | Previous evidence successes lost /88 | Teacher evidence successes lost /65 | Rule answers /288 | Complete starts /48 | Whole maps /16 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B original order before further removal | 88 | 0 | 5 | 245 | 32 | 6 |
+| 2.08B selected by answer sensitivity, refitted | 21 | 68 | 56 | 216 | 14 | 0 |
+| 2.08B selected by activation energy, refitted | 40 | 52 | 41 | 204 | 14 | 0 |
+
+**The first token gave a misleading impression of recovery.** Both repairs passed 24 of 24 lookup pairs on the earlier first-token test. On 48 separate trials requiring a web measurement, the sensitivity repair returned an invalid reply in every case. It kept just 20 of the original 88 evidence successes and added one. Across all 96 trials it produced 52 invalid replies. The energy repair produced eleven invalid replies and 45 wrong decisions. Neither repaired file solved a single pair on the short unaided test or won a game.
+
+**The resource savings are real.** Each reduced model has 2,079,489,024 parameters and occupies 1,254,497,184 bytes. GPU buffers fell from 3,407.9 to 3,096.7 MiB. Before the second scale fit, we ran a fixed CPU workload in both file orders with three GB10 threads. Peak resident memory fell from 2,167.0 to 1,863.1 MiB. Generating sixteen tokens after warmup took 1.62 to 1.63 seconds for the starting file and 1.21 seconds for each smaller one. These measurements cover one machine and one prompt.
 
 ## Can it identify the right record in either order?
 
@@ -31,6 +61,8 @@ On the separate [unaided tests](reports/cognition.md#did-the-card-edits-preserve
 | All 26 | 6 | 2 | 1 |
 
 The two uncut files in original and fully sorted order won one game each. The other seven files won none. The low starting scores under this deadline limit what the comparison can tell us about reasoning with time to think.
+
+The trained 3.22B Q4 file before reordering solved five pairs and won one game under the short policy. With 768 tokens and a reserved final answer, that same file solved 67 pairs and won 16 games. Of the longer teacher’s 95 successful pairs, it kept 64 and lost 31. It also solved three that the teacher missed. Logic accounted for fourteen of the losses and riddles for ten. This gap was present before the new weight edits.
 
 **A second reduction saved another 317,890,560 bytes and broke both first-token tests.** Starting from the refitted original order, we made two 2,079,489,024-parameter files of 1,254,497,184 bytes each. We chose which groups to remove using either [sensitivity to the teacher’s replies or activation energy](reports/cognition.md#can-answer-sensitivity-guide-another-width-reduction). The methods agreed on 144 of the 260 removed groups. On separate training examples, sensitivity predicted about 60% less disturbance than energy. Both files went from 24 correct lookup pairs to zero and from 64 correct rule tokens to zero out of 72. Exact agreement between a temporary intervention and the smaller weights confirms that the files implemented the intended change. It offers no guarantee that the change preserves intelligence.
 

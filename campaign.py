@@ -197,10 +197,13 @@ def order_followups(early_layouts, trimmed):
         j.key.removeprefix("display-" + display.LONG + "-"): j
         for j in display.jobs(display.LONG)
     }
-    yield catalog.pop("teacher")
     yield from reserve(
         (early_layouts[0], *parents, *primary, *live.FOCUS, *live.slim.FILES)
     )
+    yield from gains.jobs(mixed=True)
+    for control in display.CONTROLS:
+        yield from display.jobs(control)
+    yield catalog.pop("teacher")
     for key in primary:
         yield catalog.pop(key)
     for job in trimmed:
@@ -228,6 +231,7 @@ def plan():
     import card_focus
     import card_practice
     import channel_order
+    import channel_rank
     import code_deploy
     import code_fit
     import command_row
@@ -846,12 +850,15 @@ def plan():
                             fixed.extend(quick_reasoning.jobs())
                             fixed.extend(direct_pairs[1:])
                             fixed.extend(second_width.jobs())
-                            fixed.extend(norm_transfer.jobs(mixed=True))
-                            for control in display_trial.CONTROLS:
-                                fixed.extend(display_trial.jobs(control))
-                            sorted_reference = "live-distilled-energy-reserve"
+                            fixed.append(channel_rank.job())
+                            # Recover the 768-token reasoning comparisons before
+                            # spending more updates on short catalog responses.
+                            early_live_orders = {
+                                "live-distilled-energy-reserve",
+                                "live-distilled-plain-reserve",
+                            }
                             fixed.extend(
-                                j for j in trained if j.key == sorted_reference
+                                j for j in trained if j.key in early_live_orders
                             )
                             early_layouts = ("layout-q3-other", "layout-selected")
                             fixed.extend(order_followups(early_layouts, trimmed))
@@ -866,7 +873,7 @@ def plan():
                                 j
                                 for j in trained
                                 if j.key.startswith("live-")
-                                and j.key != sorted_reference
+                                and j.key not in early_live_orders
                             )
                             # A separate CPU worker converts verified models in parallel.
                             # Keep the ordinary serial path as an idempotent fallback.

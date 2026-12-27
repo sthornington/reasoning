@@ -1019,3 +1019,17 @@ Use 72 rule replies and 72 tool replies from earlier verified 120B training path
 Verify the actual stored bytes of every surviving group. Suppress the selected channels by intervention and compare against reconstructed compact weights on 120 further first-token distributions. Require exact equality and rollback. Run the smaller exports on independent full answers and games. Then give the two compact files matching 72-step fits of all 52 normalization vectors from the original teacher labels. Retain the outputs without refitting as controls. No additional parameters may be installed.
 
 Complete the short-budget comparisons at every stage for all three initial orders. On CPU compare the refitted original-order model and both further reductions before refitting, with three threads, a warmup and sixteen generated tokens from the same uncached prompt. Reverse order on the second pass. Record peak resident memory and elapsed generation time for each file separately.
+
+## Can individual channels replace whole groups?
+
+The second reduction made every lookup pair and rule token fail before a scale refit. Change the unit of organization from a packed group of 256 to a single channel. Return to the identical 2.69B starting file. For each of its 26 feed-forward layers, compare five orders.
+
+* Sort all 6,144 channels by decreasing mean squared derivative of teacher reply log odds with respect to a channel multiplier.
+* Sort by decreasing mean squared activation at the input to the output projection.
+* Use a random permutation seeded with 738701.
+* Move the previously retained groups to the front using the whole-group sensitivity plan.
+* Repeat for the whole-group energy plan.
+
+Reuse the 144 reply calibration sample, and check the estimated log odds changes on the same separate 72 training examples. Move gate and input rows and the matching output columns together. Verify the exact inverse of each permutation and measure the effect of floating-point accumulation order on all 120 probe distributions before dropping anything. Retain the first 3,584 channels of each order. Compare the actual narrowed matrices against the same channel intervention on the original layer. Require identical outputs, compare the two grouped controls against their decoded files, and require exact rollback.
+
+Next use the original activations on unpadded training positions to fit a linear prediction of the removed channels from the retained ones. Fold their predicted contribution into the retained output columns with the same ridge penalty of 0.05 in all five arms. Freeze everything else. Test and reverse each edit separately. These are in-memory measurements of the decoded weights. A successful edit still needs separate checks after quantization, export and reload, including full replies on unrelated tasks.

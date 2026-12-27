@@ -6,12 +6,18 @@ import card_focus as f
 import display_trial as display
 import distractor_card as d
 import held_rules
+import second_width
 from followups import row
 from trained_report import overlap
 from width_study import read
 
 e, h, s = f.e, f.h, display.s
-FILES = {"teacher": "120B teacher", f.SOURCE: "Before edit", **f.ALL}
+FILES = {
+    "teacher": "120B teacher",
+    f.SOURCE: "Before edit",
+    **f.ALL,
+    **second_width.FILES,
+}
 REASONS = (
     "source",
     "key",
@@ -114,7 +120,7 @@ def report():
         if held_rules.marker(k, d.MODE).exists():
             _, starts, maps, _ = held_rules.checked(k, d.MODE)
             scores[k].update({"Rule starts": starts, "Whole maps": maps})
-        if k not in f.ALL:
+        if k in ("teacher", f.SOURCE):
             continue
         for panel, won in scores[k].items():
             parent = scores[f.SOURCE].get(panel)
@@ -139,7 +145,7 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *errors,
         "",
-        "Rows below compare each edit with its immediate original-order parent and with the teacher on the same 24-token policy. Compare each skill separately. The direct teacher solves very few rule starts. With a 768-token budget the teacher solves all 48 starts and sixteen maps.",
+        "Rows below compare each edit with the same 2.69B original-order reference before any card edits or further removal, and with the teacher on the same 24-token policy. Compare each skill separately. The direct teacher solves very few rule starts. With a 768-token budget the teacher solves all 48 starts and sixteen maps.",
         "",
         "| Edit | Test | Total | Parent kept | Lost | Added | Teacher kept | Lost | Added |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",

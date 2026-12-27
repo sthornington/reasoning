@@ -2320,6 +2320,8 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Full refit with distraction | 24 | 22 | 11 | 11 | 11 | 11 | 11 | 0 |
 | 24 | Answer sensitivity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 96 |
 | 24 | Input energy | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 66 |
+| 24 | Answer sensitivity, refitted | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input energy, refitted | 24 | 12 | 0 | 0 | 0 | 1 | 0 | 0 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2410,6 +2412,10 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Answer sensitivity | Catalog | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Input energy | Catalog and web | 0 | 0 | 12 | 12 | 0 | 0 | 0 |
 | 24 | Input energy | Catalog | 0 | 0 | 9 | 15 | 0 | 0 | 0 |
+| 24 | Answer sensitivity, refitted | Catalog and web | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Answer sensitivity, refitted | Catalog | 24 | 0 | 0 | 0 | 24 | 10 | 10 |
+| 24 | Input energy, refitted | Catalog and web | 20 | 0 | 4 | 0 | 20 | 7 | 7 |
+| 24 | Input energy, refitted | Catalog | 20 | 0 | 4 | 0 | 20 | 9 | 9 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2460,6 +2466,8 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | Full refit with distraction | 192 | 1,678 | 89 | 89 | 11 |
 | 24 | Answer sensitivity | 96 | 2,304 | 0 | 0 | 0 |
 | 24 | Input energy | 96 | 2,180 | 0 | 0 | 0 |
+| 24 | Answer sensitivity, refitted | 144 | 1,205 | 21 | 21 | 0 |
+| 24 | Input energy, refitted | 180 | 1,561 | 40 | 40 | 0 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which previous successes did each edit preserve?
@@ -2493,6 +2501,8 @@ Each side compares exactly the same questions at 24 tokens per reply. Evidence c
 | Original order, refitted | Full refit with distraction | 89 | 88 | 0 | 1 | 5 | 30 | 30 | 2 | 0 | 0 |
 | Original order, refitted | Answer sensitivity | 0 | 0 | 88 | 0 | 65 | 0 | 0 | 32 | 0 | 2 |
 | Original order, refitted | Input energy | 0 | 0 | 88 | 0 | 65 | 0 | 0 | 32 | 0 | 2 |
+| Answer sensitivity | Answer sensitivity, refitted | 21 | 0 | 0 | 21 | 56 | 14 | 0 | 0 | 14 | 1 |
+| Input energy | Input energy, refitted | 40 | 0 | 0 | 40 | 41 | 14 | 0 | 0 | 14 | 0 |
 
 ### Which rule successes survive on sixteen new maps?
 
@@ -2541,6 +2551,8 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 | 24 | Full refit with distraction | 243 | 30 | 5 | 0 | 22 | 7 | 8 | 0 |
 | 24 | Answer sensitivity | 0 | 0 | 0 | 129 | 0 | 29 | 0 | 2 |
 | 24 | Input energy | 0 | 0 | 0 | 0 | 0 | 29 | 0 | 2 |
+| 24 | Answer sensitivity, refitted | 216 | 14 | 0 | 0 | 10 | 19 | 4 | 1 |
+| 24 | Input energy, refitted | 204 | 14 | 0 | 0 | 9 | 20 | 5 | 0 |
 | 768 | 120B teacher | 288 | 48 | 16 | 0 | – | – | – | – |
 
 ### Do the selected nineteen layers beat random placements?
@@ -2893,6 +2905,22 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | Input energy | Web | 0 | 10 | 0 |
 | 24 | 120B teacher | Input energy | Read only | 0 | 10 | 0 |
 | 24 | Trained Q4 | Input energy | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Answer sensitivity, refitted | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Answer sensitivity, refitted | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Answer sensitivity, refitted | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Answer sensitivity, refitted | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Answer sensitivity, refitted | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Answer sensitivity, refitted | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Answer sensitivity, refitted | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Answer sensitivity, refitted | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Input energy, refitted | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Input energy, refitted | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Input energy, refitted | Catalog | 0 | 0 | 1 |
+| 24 | Trained Q4 | Input energy, refitted | Catalog | 0 | 0 | 1 |
+| 24 | 120B teacher | Input energy, refitted | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Input energy, refitted | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Input energy, refitted | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Input energy, refitted | Read only | 0 | 7 | 0 |
 
 ### How much memory and generation time did each file use?
 
@@ -2940,6 +2968,8 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | Full refit with distraction | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.69 |
 | 24 | Sources | Answer sensitivity | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.31 |
 | 24 | Sources | Input energy | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.81 |
+| 24 | Sources | Answer sensitivity, refitted | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.01 |
+| 24 | Sources | Input energy, refitted | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.01 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
@@ -2980,6 +3010,8 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | Full refit with distraction | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
 | 24 | Maps | Answer sensitivity | 1,254,497,184 | 1,188.9 | 3,096.7 | 11.95 |
 | 24 | Maps | Input energy | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.87 |
+| 24 | Maps | Answer sensitivity, refitted | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.33 |
+| 24 | Maps | Input energy, refitted | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.28 |
 
 ## Can we remove packed channels from the selected nineteen-layer ordering?
 
@@ -3798,8 +3830,12 @@ Each attempt falls in one column, at its first departure from the required path.
 | Full refit with distraction | Clean | 96 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 1 | 89 |
 | Full refit with distraction | Extra card | 96 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 10 | 82 |
 | Full refit with distraction | Changed records | 384 | 8 | 0 | 0 | 35 | 0 | 0 | 0 | 22 | 319 |
+| Answer sensitivity | Clean | 96 | 0 | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| Input energy | Clean | 96 | 0 | 0 | 0 | 30 | 66 | 0 | 0 | 0 | 0 |
+| Answer sensitivity, refitted | Clean | 96 | 0 | 0 | 0 | 52 | 0 | 2 | 0 | 21 | 21 |
+| Input energy, refitted | Clean | 96 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 45 | 40 |
 
-Rows below compare each edit with its immediate original-order parent and with the teacher on the same 24-token policy. Compare each skill separately. The direct teacher solves very few rule starts. With a 768-token budget the teacher solves all 48 starts and sixteen maps.
+Rows below compare each edit with the same 2.69B original-order reference before any card edits or further removal, and with the teacher on the same 24-token policy. Compare each skill separately. The direct teacher solves very few rule starts. With a 768-token budget the teacher solves all 48 starts and sixteen maps.
 
 | Edit | Test | Total | Parent kept | Lost | Added | Teacher kept | Lost | Added |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -3828,6 +3864,18 @@ Rows below compare each edit with its immediate original-order parent and with t
 | Full refit with distraction | Changed records | 319 | 309 | 19 | 10 | 192 | 28 | 127 |
 | Full refit with distraction | Rule starts | 30 | 30 | 2 | 0 | 2 | 0 | 28 |
 | Full refit with distraction | Whole maps | 5 | 5 | 1 | 0 | 0 | 0 | 5 |
+| Answer sensitivity | Clean | 0 | 0 | 88 | 0 | 0 | 65 | 0 |
+| Answer sensitivity | Rule starts | 0 | 0 | 32 | 0 | 0 | 2 | 0 |
+| Answer sensitivity | Whole maps | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| Input energy | Clean | 0 | 0 | 88 | 0 | 0 | 65 | 0 |
+| Input energy | Rule starts | 0 | 0 | 32 | 0 | 0 | 2 | 0 |
+| Input energy | Whole maps | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| Answer sensitivity, refitted | Clean | 21 | 20 | 68 | 1 | 9 | 56 | 12 |
+| Answer sensitivity, refitted | Rule starts | 14 | 11 | 21 | 3 | 1 | 1 | 13 |
+| Answer sensitivity, refitted | Whole maps | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| Input energy, refitted | Clean | 40 | 36 | 52 | 4 | 24 | 41 | 16 |
+| Input energy, refitted | Rule starts | 14 | 13 | 19 | 1 | 2 | 0 | 12 |
+| Input energy, refitted | Whole maps | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 
 ## Does the decision follow the right subject in either card order?
 
@@ -3867,6 +3915,7 @@ Use the [same private problems](ACTIVATIONS.md#what-happens-away-from-the-catalo
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 120B teacher, 768 | 16 | 16 | 16 | 16 | 14 | 14 | 3 | 95 | 24 | 26 |
 | 120B teacher | 0 | 1 | 9 | 3 | 0 | 0 | 8 | 21 | 0 | 0 |
+| Trained Q4 before reordering | 0 | 0 | 0 | 1 | 0 | 0 | 4 | 5 | 1 | 0 |
 | Uncut Q3 original order | 0 | 0 | 0 | 1 | 0 | 0 | 4 | 5 | 1 | 0 |
 | Uncut Q3 nineteen | 0 | 0 | 1 | 2 | 0 | 0 | 4 | 7 | 0 | 0 |
 | Uncut Q3 all sorted | 0 | 0 | 1 | 1 | 0 | 0 | 4 | 6 | 1 | 0 |
@@ -3881,29 +3930,43 @@ Use the [same private problems](ACTIVATIONS.md#what-happens-away-from-the-catalo
 | Full refit with distraction | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 0 |
 | Answer sensitivity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 157 |
 | Input energy | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Answer sensitivity, refitted | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Input energy, refitted | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Each comparison counts exact successes kept, lost and added against the named reference. The tests are shared across models and have already been used in development.
 
 | File | Test | Reference | Kept | Lost | Added |
 |---|---|---|---:|---:|---:|
+| Trained Q4 before reordering | pairs | 120B teacher, 768 | 3 | 92 | 2 |
+| Trained Q4 before reordering | pairs | 120B teacher | 4 | 17 | 1 |
+| Trained Q4 before reordering | pairs | Original order, refitted | 2 | 0 | 3 |
+| Trained Q4 before reordering | games | 120B teacher, 768 | 1 | 23 | 0 |
+| Trained Q4 before reordering | games | 120B teacher | 0 | 0 | 1 |
+| Trained Q4 before reordering | games | Original order, refitted | 0 | 0 | 1 |
 | Uncut Q3 original order | pairs | 120B teacher, 768 | 3 | 92 | 2 |
 | Uncut Q3 original order | pairs | 120B teacher | 4 | 17 | 1 |
 | Uncut Q3 original order | pairs | Original order, refitted | 2 | 0 | 3 |
+| Uncut Q3 original order | pairs | Trained Q4 before reordering | 4 | 1 | 1 |
 | Uncut Q3 original order | games | 120B teacher, 768 | 1 | 23 | 0 |
 | Uncut Q3 original order | games | 120B teacher | 0 | 0 | 1 |
 | Uncut Q3 original order | games | Original order, refitted | 0 | 0 | 1 |
+| Uncut Q3 original order | games | Trained Q4 before reordering | 1 | 0 | 0 |
 | Uncut Q3 nineteen | pairs | 120B teacher, 768 | 5 | 90 | 2 |
 | Uncut Q3 nineteen | pairs | 120B teacher | 5 | 16 | 2 |
 | Uncut Q3 nineteen | pairs | Original order, refitted | 2 | 0 | 5 |
+| Uncut Q3 nineteen | pairs | Trained Q4 before reordering | 4 | 1 | 3 |
 | Uncut Q3 nineteen | games | 120B teacher, 768 | 0 | 24 | 0 |
 | Uncut Q3 nineteen | games | 120B teacher | 0 | 0 | 0 |
 | Uncut Q3 nineteen | games | Original order, refitted | 0 | 0 | 0 |
+| Uncut Q3 nineteen | games | Trained Q4 before reordering | 0 | 1 | 0 |
 | Uncut Q3 all sorted | pairs | 120B teacher, 768 | 4 | 91 | 2 |
 | Uncut Q3 all sorted | pairs | 120B teacher | 5 | 16 | 1 |
 | Uncut Q3 all sorted | pairs | Original order, refitted | 2 | 0 | 4 |
+| Uncut Q3 all sorted | pairs | Trained Q4 before reordering | 4 | 1 | 2 |
 | Uncut Q3 all sorted | games | 120B teacher, 768 | 1 | 23 | 0 |
 | Uncut Q3 all sorted | games | 120B teacher | 0 | 0 | 1 |
 | Uncut Q3 all sorted | games | Original order, refitted | 0 | 0 | 1 |
+| Uncut Q3 all sorted | games | Trained Q4 before reordering | 1 | 0 | 0 |
 | Original order, unrefitted | pairs | 120B teacher, 768 | 1 | 94 | 0 |
 | Original order, unrefitted | pairs | 120B teacher | 1 | 20 | 0 |
 | Original order, unrefitted | pairs | Original order, refitted | 0 | 2 | 1 |
@@ -3980,6 +4043,65 @@ Each comparison counts exact successes kept, lost and added against the named re
 | Input energy | games | 120B teacher, 768 | 0 | 24 | 0 |
 | Input energy | games | 120B teacher | 0 | 0 | 0 |
 | Input energy | games | Original order, refitted | 0 | 0 | 0 |
+| Answer sensitivity, refitted | pairs | 120B teacher, 768 | 0 | 95 | 0 |
+| Answer sensitivity, refitted | pairs | 120B teacher | 0 | 21 | 0 |
+| Answer sensitivity, refitted | pairs | Original order, refitted | 0 | 2 | 0 |
+| Answer sensitivity, refitted | pairs | Answer sensitivity | 0 | 0 | 0 |
+| Answer sensitivity, refitted | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Answer sensitivity, refitted | games | 120B teacher | 0 | 0 | 0 |
+| Answer sensitivity, refitted | games | Original order, refitted | 0 | 0 | 0 |
+| Answer sensitivity, refitted | games | Answer sensitivity | 0 | 0 | 0 |
+| Input energy, refitted | pairs | 120B teacher, 768 | 0 | 95 | 0 |
+| Input energy, refitted | pairs | 120B teacher | 0 | 21 | 0 |
+| Input energy, refitted | pairs | Original order, refitted | 0 | 2 | 0 |
+| Input energy, refitted | pairs | Input energy | 0 | 0 | 0 |
+| Input energy, refitted | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Input energy, refitted | games | 120B teacher | 0 | 0 | 0 |
+| Input energy, refitted | games | Original order, refitted | 0 | 0 | 0 |
+| Input energy, refitted | games | Input energy | 0 | 0 | 0 |
+
+### Which reasoning losses persist with more time?
+
+For each policy, count paired successes out of 112 and wins out of 24. Lost and Added compare the exact same problems against the named preceding file under that policy. The last column counts longer teacher successes missed by each longer student run. Dashes leave unavailable comparisons open. At 768 tokens students reserve space for the final answer. The 120B teacher uses its native reasoning policy. Changing policy also changes how the models use their budget.
+
+| File | Test | Preceding file | At 24 | Lost | Added | At 768 | Lost | Added | Teacher wins lost at 768 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | pairs | – | 21 | – | – | 95 | – | – | 0 |
+| 120B teacher | games | – | 0 | – | – | 24 | – | – | 0 |
+| Trained Q4 before reordering | pairs | – | 5 | – | – | 67 | – | – | 31 |
+| Trained Q4 before reordering | games | – | 1 | – | – | 16 | – | – | 8 |
+| Uncut Q3 original order | pairs | Trained Q4 before reordering | 5 | 1 | 1 | – | – | – | – |
+| Uncut Q3 original order | games | Trained Q4 before reordering | 1 | 0 | 0 | – | – | – | – |
+| Uncut Q3 nineteen | pairs | Trained Q4 before reordering | 7 | 1 | 3 | – | – | – | – |
+| Uncut Q3 nineteen | games | Trained Q4 before reordering | 0 | 1 | 0 | – | – | – | – |
+| Uncut Q3 all sorted | pairs | Trained Q4 before reordering | 6 | 1 | 2 | – | – | – | – |
+| Uncut Q3 all sorted | games | Trained Q4 before reordering | 1 | 0 | 0 | – | – | – | – |
+| Original order, unrefitted | pairs | Uncut Q3 original order | 1 | 5 | 1 | – | – | – | – |
+| Original order, unrefitted | games | Uncut Q3 original order | 0 | 1 | 0 | – | – | – | – |
+| Nineteen sorted, unrefitted | pairs | Uncut Q3 nineteen | 1 | 6 | 0 | – | – | – | – |
+| Nineteen sorted, unrefitted | games | Uncut Q3 nineteen | 0 | 0 | 0 | – | – | – | – |
+| All sorted, unrefitted | pairs | Uncut Q3 all sorted | 2 | 6 | 2 | – | – | – | – |
+| All sorted, unrefitted | games | Uncut Q3 all sorted | 0 | 1 | 0 | – | – | – | – |
+| Original order, refitted | pairs | Original order, unrefitted | 2 | 1 | 2 | – | – | – | – |
+| Original order, refitted | games | Original order, unrefitted | 0 | 0 | 0 | – | – | – | – |
+| Nineteen refitted | pairs | Nineteen sorted, unrefitted | 1 | 0 | 0 | – | – | – | – |
+| Nineteen refitted | games | Nineteen sorted, unrefitted | 0 | 0 | 0 | – | – | – | – |
+| All sorted, refitted | pairs | All sorted, unrefitted | 1 | 2 | 1 | – | – | – | – |
+| All sorted, refitted | games | All sorted, unrefitted | 0 | 0 | 0 | – | – | – | – |
+| Selected refit | pairs | Original order, refitted | 3 | 0 | 1 | – | – | – | – |
+| Selected refit | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Random refit | pairs | Original order, refitted | 2 | 0 | 0 | – | – | – | – |
+| Random refit | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Full refit with distraction | pairs | Original order, refitted | 2 | 0 | 0 | – | – | – | – |
+| Full refit with distraction | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Answer sensitivity | pairs | Original order, refitted | 0 | 2 | 0 | – | – | – | – |
+| Answer sensitivity | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Input energy | pairs | Original order, refitted | 0 | 2 | 0 | – | – | – | – |
+| Input energy | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Answer sensitivity, refitted | pairs | Answer sensitivity | 0 | 0 | 0 | – | – | – | – |
+| Answer sensitivity, refitted | games | Answer sensitivity | 0 | 0 | 0 | – | – | – | – |
+| Input energy, refitted | pairs | Input energy | 0 | 0 | 0 | – | – | – | – |
+| Input energy, refitted | games | Input energy | 0 | 0 | 0 | – | – | – | – |
 
 ## Can answer sensitivity guide another width reduction?
 
@@ -3997,6 +4119,32 @@ Each reduced file reproduced the intervention on all 120 next-token distribution
 | Before removal | 2,692,905,984 | 1,572,387,744 | – | 24 | 64 | 8 |
 | Answer sensitivity | 2,079,489,024 | 1,254,497,184 | – | 0 | 0 | 0 |
 | Input energy | 2,079,489,024 | 1,254,497,184 | – | 0 | 0 | 0 |
+| Answer sensitivity, refitted | 2,079,489,024 | 1,254,497,184 | 153350 | 24 | 51 | 3 |
+| Input energy, refitted | 2,079,489,024 | 1,254,497,184 | 153229 | 24 | 46 | 1 |
+
+### How much memory and time did the second reduction save?
+
+Use three GB10 CPU threads, one warmup and a single uncached prompt of the same length. Generate exactly sixteen tokens in each run and reverse file order for the second pass. Peak resident memory includes the server. These measurements apply to this machine.
+
+| File | First MiB | Second MiB | First seconds | Second seconds |
+|---|---:|---:|---:|---:|
+| Before removal | 2,167.0 | 2,167.0 | 1.63 | 1.62 |
+| Answer sensitivity | 1,863.1 | 1,863.1 | 1.21 | 1.21 |
+| Input energy | 1,863.1 | 1,863.1 | 1.21 | 1.21 |
+
+## Does sorting individual channels protect the computation?
+
+The [channel experiment](ACTIVATIONS.md#can-individual-channels-replace-whole-groups) starts from identical decoded weights. First permute all 6,144 channels and verify the inverse. Then keep only the first 3,584 and check against a temporary intervention. Finally refit the output projection to approximate the removed contributions. Each stage is undone and checked. All measurements here use in-memory weights before encoding them for deployment.
+
+Check is the predicted squared change in answer log odds on a separate sample from training, averaged over layers. Flips count changes in the leading token after sorting alone. For each stage count correct lookup pairs out of 24, rule tokens out of 72 and six-token sets out of twelve.
+
+| Order | Check | Flips /120 | Sorted lookup | Rules | Sets | Narrow lookup | Rules | Sets | Refit lookup | Rules | Sets |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Sort by answer sensitivity | 0.03605 | 1 | 24 | 63 | 7 | 0 | 54 | 6 | 24 | 62 | 8 |
+| Sort by activation energy | 0.04289 | 0 | 24 | 64 | 8 | 0 | 49 | 2 | 24 | 62 | 7 |
+| Random permutation | 0.34228 | 2 | 24 | 62 | 7 | 0 | 0 | 0 | 13 | 4 | 0 |
+| Groups, answer sensitivity | 0.08916 | 0 | 24 | 64 | 8 | 0 | 0 | 0 | 24 | 63 | 7 |
+| Groups, input energy | 0.22166 | 0 | 24 | 64 | 8 | 0 | 0 | 0 | 24 | 64 | 9 |
 
 ## Why do logic decisions still fail?
 

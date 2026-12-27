@@ -50,8 +50,37 @@ class QuickReasoning(unittest.IsolatedAsyncioTestCase):
         with (
             patch.object(q, "checked", return_value=stats),
             patch.object(q, "marker") as marker,
+            patch.object(q.live, "path") as long_path,
             patch.object(q, "long_teacher", return_value=stats),
         ):
             marker.return_value.exists.return_value = True
+            long_path.return_value.is_file.return_value = False
             lines = q.report()
             self.assertTrue(any("120B teacher, 768" in r for r in lines))
+            self.assertIn(
+                "| Original order, refitted | pairs | Original order, unrefitted | 0 | 0 | 0 | – | – | – | – |",
+                lines,
+            )
+
+    def test_policies_compare_the_same_problems(self):
+        scores = {"pairs": {1, 2, 3}, "games": {"a"}}
+        reduced = {"pairs": {2, 4}, "games": set()}
+        short = {"cut-before": scores, "gain-before": reduced}
+
+        def outcome(key, mode):
+            self.assertEqual(mode, "reserve")
+            return {
+                "logic": {1, 2, 4} if key == "cut-before" else {1, 3},
+                "game": set(),
+            }, {}
+
+        with (
+            patch.object(q.live, "path") as path,
+            patch("logic_report.live_scores", side_effect=outcome),
+        ):
+            path.return_value.is_file.return_value = True
+            lines = q.paired_limits(short, scores)
+            self.assertIn(
+                "| Original order, refitted | pairs | Original order, unrefitted | 2 | 2 | 1 | 2 | 2 | 1 | 1 |",
+                lines,
+            )

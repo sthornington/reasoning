@@ -82,9 +82,12 @@ def spec():
 
 
 @contextmanager
-def gates(layers, batch_size, valid):
+def gates(layers, batch_size, valid, *, block=b.BLOCK, grams=None, width=b.WIDTH):
     import torch
 
+    if block <= 0 or width % block or (grams is not None and len(grams) != len(layers)):
+        raise ValueError("Invalid measurement dimensions")
+    count = width // block
     params = []
     energy = []
     handles = []
@@ -92,7 +95,10 @@ def gates(layers, batch_size, valid):
     def attach(gate, idx):
         def hook(module, args):
             x = args[0]
-            groups = x.reshape(batch_size, x.shape[1], COUNT, b.BLOCK)
+            groups = x.reshape(batch_size, x.shape[1], count, block)
+            if grams is not None:
+                v = x.detach()[valid].float()
+                grams[idx].addmm_(v.T, v)
             values = groups.detach().float().square().mean(-1)
             energy[idx] = (values * valid[:, :, None]).sum(1) / valid.sum(
                 1, keepdim=True
@@ -104,7 +110,7 @@ def gates(layers, batch_size, valid):
     try:
         for i, layer in enumerate(layers):
             gate = torch.ones(
-                batch_size, COUNT, device=valid.device, requires_grad=True
+                batch_size, count, device=valid.device, requires_grad=True
             )
             params.append(gate)
             energy.append(None)
@@ -126,7 +132,7 @@ def margins(logits, gold, rows, count):
     return ((target - others) / lengths[rows]).sum()
 
 
-def measure(engine, items):
+def measure(engine, items, *, block=b.BLOCK, grams=None):
     import torch
 
     changes, powers = [], []
@@ -138,7 +144,9 @@ def measure(engine, items):
             torch.arange(batch[0].shape[1], device=lengths.device)[None, :]
             < lengths[:, None]
         )
-        with gates(base.core.layers_of(engine), len(examples), valid) as (
+        with gates(
+            base.core.layers_of(engine), len(examples), valid, block=block, grams=grams
+        ) as (
             params,
             energy,
         ):

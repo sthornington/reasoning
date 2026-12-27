@@ -14,6 +14,7 @@ MODE = "direct"
 BUDGET = f.e.pr.MODES[MODE]
 FILES = {
     "teacher": "120B teacher",
+    f.e.TRAINED: "Trained Q4 before reordering",
     "distilled-plain": "Uncut Q3 original order",
     f.h.LEAD: "Uncut Q3 nineteen",
     "distilled-energy": "Uncut Q3 all sorted",
@@ -27,6 +28,9 @@ FILES = {
     **second_width.FILES,
 }
 PARENTS = {
+    "distilled-plain": f.e.TRAINED,
+    f.h.LEAD: f.e.TRAINED,
+    "distilled-energy": f.e.TRAINED,
     "cut-before": "distilled-plain",
     "cut-joint": f.h.LEAD,
     "cut-after": "distilled-energy",
@@ -180,6 +184,59 @@ def long_teacher():
     return metrics(d, pairs, groups)
 
 
+def paired_limits(short, teacher):
+    """Keep the two policies separate and track losses along the actual lineage."""
+    from followups import row
+    from logic_report import live_scores
+
+    long = {"teacher": teacher}
+    table = []
+    for k, label in FILES.items():
+        if k != "teacher" and live.path(k, "reserve").is_file():
+            data, _ = live_scores(k, "reserve")
+            long[k] = {
+                "pairs": set.union(*(v for key, v in data.items() if key != "game")),
+                "games": data["game"],
+            }
+        if k not in short and k not in long:
+            continue
+        parent = PARENTS.get(k, f.SOURCE if k in f.TRAINED else None)
+        for name in ("pairs", "games"):
+
+            def total(values, k=k, name=name):
+                return len(values[k][name]) if k in values else "–"
+
+            losses = []
+            for values in (short, long):
+                if parent in values and k in values:
+                    before, after = values[parent][name], values[k][name]
+                    losses.extend((len(before - after), len(after - before)))
+                else:
+                    losses.extend(("–", "–"))
+            table.append(
+                row(
+                    label,
+                    name,
+                    FILES.get(parent, "–"),
+                    total(short),
+                    *losses[:2],
+                    total(long),
+                    *losses[2:],
+                    len(teacher[name] - long[k][name]) if k in long else "–",
+                )
+            )
+    return [
+        "### Which reasoning losses persist with more time?",
+        "",
+        "For each policy, count paired successes out of 112 and wins out of 24. Lost and Added compare the exact same problems against the named preceding file under that policy. The last column counts longer teacher successes missed by each longer student run. Dashes leave unavailable comparisons open. At 768 tokens students reserve space for the final answer. The 120B teacher uses its native reasoning policy. Changing policy also changes how the models use their budget.",
+        "",
+        "| File | Test | Preceding file | At 24 | Lost | Added | At 768 | Lost | Added | Teacher wins lost at 768 |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *table,
+        "",
+    ]
+
+
 def report():
     from followups import row
     from reasoning_guard_report import TITLES
@@ -235,6 +292,7 @@ def report():
         "|---|---|---|---:|---:|---:|",
         *compared,
         "",
+        *paired_limits(results, ref),
     ]
 
 
