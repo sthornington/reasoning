@@ -213,6 +213,7 @@ def plan():
     from route_memory import ARMS as MEMORY
     from route_memory import jobs as memory_jobs
     from route_projection import jobs as projection_jobs
+    from route_rollback import job as rollback_job
     from stop_map import job as boundary_scan
     from stop_study import job as boundary_test
     from subtraction import jobs as sub_tasks
@@ -385,6 +386,8 @@ def plan():
                         fixed.append(path_job(seed))
                         relay_runs = list(relay_training(seed, keys=False))
                         fixed.extend(j for j in relay_runs if j.key == "relay-teacher")
+                        if seed == SEEDS[0]:
+                            fixed.append(rollback_job())
                         blocks = list(compact_jobs(seed, PATH_EDITS))
                         fixed.extend(j for j in blocks if j.key.startswith(early))
                         fixed.extend(

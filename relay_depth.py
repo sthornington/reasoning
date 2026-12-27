@@ -21,6 +21,9 @@ STUDY = {
     "depth_projection": (853231, 16, LEVELS),
     "depth_fit": (738214, 32, LEVELS),
     "depth_final": (962351, 24, (2, 4, 5, 6)),
+    "depth_rollback_map": (7390661, 12, (2, 4, 5, 6)),
+    "depth_rollback_rep": (7390662, 16, (2, 4, 5, 6)),
+    "depth_rollback_test": (7390663, 32, (2, 4, 5, 6)),
 }
 
 
@@ -49,7 +52,7 @@ def generate(split=SPLIT):
                     tables
                     + f"\nStart at {chain[0]}. Follow the first {depth} steps in order. Give only the letter reached."
                 )
-                if split == "depth_final":
+                if split == "depth_final" or split.startswith("depth_rollback_"):
                     prompt = (
                         tables
                         + f"\nBegin on {chain[0]}. Where are you immediately after step {depth}? Return that single letter."
