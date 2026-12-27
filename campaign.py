@@ -190,6 +190,7 @@ def plan():
     import interchange_export
     import interchange_fit
     import live_reserve
+    import long_routes
     import order_deploy
     import order_storage
     import order_transfer
@@ -567,6 +568,11 @@ def plan():
                             fixed.append(reasoning_job("wide"))
                             fixed.extend(matched_width_jobs())
                             fixed.append(drift_fit.job())
+                            # Measure deployment damage under the same long budget as the parent.
+                            baseline_long = "trace-long-" + drift_fit.BASE
+                            fixed.extend(
+                                j for j in trace_jobs if j.key == baseline_long
+                            )
                             for trial in live_reserve.jobs():
                                 fixed.append(trial)
                                 if trial.key == "live-core-reserve":
@@ -578,8 +584,12 @@ def plan():
                             )
                             fixed.extend(pair_review.jobs())
                             fixed.extend(
-                                j for j in trace_jobs if j.key.startswith("trace-long-")
+                                j
+                                for j in trace_jobs
+                                if j.key.startswith("trace-long-")
+                                and j.key != baseline_long
                             )
+                            fixed.extend(long_routes.jobs())
                             fixed.extend(deadline_extension.jobs())
                             budget_files = {
                                 f"reason-gguf-{n}-Q4_K_M-deliberating"

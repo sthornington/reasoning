@@ -113,3 +113,23 @@ class TraceWidths(unittest.TestCase):
         torch.testing.assert_close(merged, g + 0.5 * (a.T @ a + b.T @ b))
         self.assertIn(w.job().marker, w.followup().requires)
         self.assertFalse(w.ORIGINAL_ARMS.keys() & w.MIXED.keys())
+
+    def test_pairwise_changes(self):
+        from trace_deploy import transfer_counts
+
+        base = [{"a", "b"}, {"e", "g"}, {"m"}]
+        edit = [{"b", "c"}, {"f", "g"}, set()]
+        self.assertEqual(transfer_counts(base, edit), [1, 1, 1, 1, 1, 1, 0, 1, 0])
+        self.assertRaises(ValueError, transfer_counts, base, edit[:1])
+
+    def test_matched_long_routes(self):
+        import long_routes as route
+
+        trials = list(route.jobs())
+        self.assertEqual(len(trials), 5)
+        self.assertEqual(len(set(route.prompts())), 288)
+        self.assertEqual(route.pr.MODES[route.MODE], 768)
+        for arm, task in zip(route.ARMS, trials[1:], strict=True):
+            self.assertIn(route.INPUTS, task.requires)
+            self.assertIn(route.study.tool.done(route.study.tag(arm)), task.requires)
+            self.assertIn(route.path("teacher", route.FINAL, route.MODE), task.requires)

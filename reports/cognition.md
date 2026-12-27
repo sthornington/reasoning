@@ -475,6 +475,8 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Early compression · Generated · 3072 · Q4_K_M · GPU | direct | 21 | 127 | 76 | 0 | 2 | 17 | 0 | 2 | 2 | 0 | 0 |
 | Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | 32 | 161 | 20 | 11 | 5 | 15 | 1 | 4 | 3 | 14 | 0 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | 25 | 137 | 60 | 2 | 2 | 17 | 0 | 2 | 1 | 3 | 0 |
+| Early compression · Local function · 3072 · Q4_K_M · GPU | direct | 20 | 137 | 67 | 0 | 1 | 18 | 0 | 1 | 1 | 2 | 0 |
+| Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | 27 | 137 | 60 | 0 | 2 | 18 | 1 | 1 | 1 | 0 | 0 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | 98 | 13 | 0 | 113 | 41 | 56 | 1 | 14 | 40 | 0 | 0 |
 | Matched 3.43B training · Q4_K_M · GPU | deliberating | 85 | 11 | 0 | 128 | 28 | 68 | 0 | 8 | 28 | 0 | 0 |
 
@@ -508,6 +510,8 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | Early compression · Generated · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.82 | 5.6 | 1452 |
 | Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.79 | 5.9 | 1346 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.79 | 4.9 | 1216 |
+| Early compression · Local function · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.77 | 5.2 | 1165 |
+| Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.80 | 4.4 | 1120 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | 3.222 | 2.144 | 12 | 3.87 | 9.89 | 380.7 | 165324 |
 | Matched 3.43B training · Q4_K_M · GPU | deliberating | 3.429 | 2.147 | 12 | 3.87 | 9.93 | 382.1 | 164667 |
 
@@ -723,6 +727,22 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 1 | 1 | 5 | 0 | 1 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 0 | 0 | 2 | 0 | 0 |
+| Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 0 | 0 | 6 | 0 | 0 |
+| Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 1 | 0 | 2 | 1 | 0 |
+| Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 1 | 1 | 5 | 0 | 0 |
+| Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | Arithmetic | 16 | 16 | 15 | 15 | 1 | 0 | 1 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | Ordering | 16 | 16 | 3 | 3 | 13 | 0 | 21 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | Coordinates | 16 | 16 | 15 | 15 | 1 | 0 | 0 |
@@ -2710,6 +2730,57 @@ Positive changes favor mixed calibration over the named reference. We reused the
 | 3072 | Question | 0 | -8.52 | -10.62 to -6.62 | 14 | +18.51 | +7.01 to +32.14 | 0 |
 | 3072 | Generated | 16 | +30.61 | +24.60 to +36.20 | 12 | +2.92 | -2.39 to +8.17 | 12 |
 
+### Can later layers compensate for earlier compression?
+
+Start from the 1.96B mixed model. [Refit each output projection in order](ACTIVATIONS.md#can-later-layers-compensate-for-earlier-compression), so the next layer receives the corrected states. Local function uses the original 3.22B feed-forward function on the student’s input. Reference states uses the 3.22B output on its own input. Drift measures how far these two targets differ. Before and After measure distances to the selected target. These are calibration root mean square errors averaged across layers. Scales can differ across layers.
+
+| Edit | Layers | Drift | Before | After |
+|---|---|---:|---:|---:|
+| Local function | Early | 0.00973 | 0.01079 | 0.00995 |
+| Local function | Middle | 0.02459 | 0.02005 | 0.01758 |
+| Local function | Late | 0.05526 | 0.04047 | 0.03540 |
+| Local function | All | 0.02888 | 0.02313 | 0.02043 |
+| Reference states | Early | 0.00962 | 0.01267 | 0.01169 |
+| Reference states | Middle | 0.02477 | 0.02655 | 0.02330 |
+| Reference states | Late | 0.05127 | 0.05673 | 0.04964 |
+| Reference states | All | 0.02768 | 0.03103 | 0.02738 |
+
+We intervene on groups of layers separately. Early covers layers 0 to 8, Middle 9 to 17 and Late 18 to 25. Each panel contains 16 new pairs. Question and Work give mean total variation from the 3.22B model before and after supplying its working prefix. Smaller values indicate closer predictions. Gains count pairs that moved closer on average relative to the starting 1.96B model. We check the joint intervention against the saved model after reload and verify rollback.
+
+| Edit | Panel | Layers | Question | Work | Question gains /16 | Work gains /16 |
+|---|---:|---|---:|---:|---:|---:|
+| Starting 1.96B | 1 | Initial | 0.3144 | 0.1399 | – | – |
+| Local function | 1 | Early | 0.2743 | 0.1380 | 16 | 11 |
+| Local function | 1 | Middle | 0.3273 | 0.1397 | 2 | 8 |
+| Local function | 1 | Late | 0.2853 | 0.1390 | 12 | 10 |
+| Local function | 1 | All | 0.2706 | 0.1397 | 16 | 11 |
+| Starting 1.96B | 2 | Initial | 0.3107 | 0.1273 | – | – |
+| Local function | 2 | Early | 0.2707 | 0.1248 | 16 | 7 |
+| Local function | 2 | Middle | 0.3194 | 0.1152 | 6 | 10 |
+| Local function | 2 | Late | 0.2776 | 0.1270 | 13 | 4 |
+| Local function | 2 | All | 0.2660 | 0.1161 | 16 | 10 |
+| Reference states | 1 | Early | 0.2724 | 0.1415 | 16 | 7 |
+| Reference states | 1 | Middle | 0.2559 | 0.1419 | 16 | 4 |
+| Reference states | 1 | Late | 0.1856 | 0.1453 | 16 | 6 |
+| Reference states | 1 | All | 0.1004 | 0.1477 | 16 | 6 |
+| Reference states | 2 | Early | 0.2666 | 0.1303 | 16 | 6 |
+| Reference states | 2 | Middle | 0.2464 | 0.1280 | 16 | 10 |
+| Reference states | 2 | Late | 0.1776 | 0.1324 | 16 | 6 |
+| Reference states | 2 | All | 0.1037 | 0.1377 | 16 | 5 |
+
+After the same working prefix, score both candidate answers including the end token. A success requires higher probability for the correct string on each side. Ties fail. Missed counts pairs won by the reference but lost by the listed model. Gained and Lost compare to the starting 1.96B model. This forced choice can succeed even if a model would freely generate an invalid answer. Autonomous runs appear separately.
+
+| Model | Panel | Right /32 | Pairs /16 | Missed | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| 3.22B reference | 1 | 18 | 4 | 0 | 2 | 2 |
+| Starting 1.96B | 1 | 18 | 4 | 2 | 0 | 0 |
+| Local function | 1 | 15 | 2 | 2 | 0 | 2 |
+| 3.22B reference | 2 | 16 | 2 | 0 | 2 | 2 |
+| Starting 1.96B | 2 | 17 | 2 | 2 | 0 | 0 |
+| Local function | 2 | 15 | 0 | 2 | 0 | 2 |
+| Reference states | 1 | 15 | 2 | 3 | 0 | 2 |
+| Reference states | 2 | 16 | 2 | 2 | 2 | 2 |
+
 ### Can the smaller files answer without a supplied prefix?
 
 Each model runs from its Q4 file. Local function and Reference states are refits of the mixed 3,072-channel model. GPU MiB totals the reported model, cache and compute buffers for 24 slots during the tool test. Pairs and Games use 24 tokens per response. Long allows 768. Original and Short use independent research with different instructions. Reading supplies the evidence under the shorter instructions.
@@ -2723,6 +2794,25 @@ Each model runs from its Q4 file. Local function and Reference states are refits
 | Generated · 3072 | 1,255,136,160 | 2,473 | 17 | 2 | 0 | – | – | 0 | 0 | 2 |
 | Mixed · 5120 | 1,552,260,000 | 2,761 | 45 | 5 | 0 | – | – | 0 | 0 | 12 |
 | Mixed · 3072 | 1,255,136,160 | 2,473 | 12 | 2 | 0 | – | – | 0 | 0 | 3 |
+| Local function · 3072 | 1,255,136,160 | 2,473 | 18 | 1 | 0 | – | – | 0 | 0 | 7 |
+| Reference states · 3072 | 1,255,136,160 | 2,473 | 13 | 2 | 0 | – | – | 0 | 0 | 4 |
+
+### Which correct decisions survived the smaller file?
+
+Match each case by ID under the same short limits on both Q4 files. For each test the first count is correct on both, the second was correct only before and the third is newly correct. New wins do not undo losses on other problems. Reading uses supplied sources under the shorter instructions. Pairs require both answers. The source file solved no independent research questions on this panel, so there are no source successes to track on that skill.
+
+| Before | After | Routes kept | Lost | New | Reading kept | Lost | New | Pairs kept | Lost | New |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| First 3.22B export | Question · 5120 | 24 | 57 | 33 | 7 | 6 | 5 | 4 | 0 | 0 |
+| First 3.22B export | Generated · 5120 | 24 | 57 | 27 | 7 | 6 | 5 | 4 | 0 | 2 |
+| First 3.22B export | Question · 3072 | 11 | 70 | 21 | 7 | 6 | 5 | 0 | 4 | 1 |
+| First 3.22B export | Generated · 3072 | 9 | 72 | 8 | 2 | 11 | 0 | 0 | 4 | 2 |
+| First 3.22B export | Mixed · 5120 | 17 | 64 | 28 | 7 | 6 | 5 | 4 | 0 | 1 |
+| First 3.22B export | Mixed · 3072 | 4 | 77 | 8 | 3 | 10 | 0 | 1 | 3 | 1 |
+| First 3.22B export | Local function · 3072 | 6 | 75 | 12 | 7 | 6 | 0 | 0 | 4 | 1 |
+| Mixed · 3072 | Local function · 3072 | 10 | 2 | 8 | 3 | 0 | 4 | 1 | 1 | 0 |
+| First 3.22B export | Reference states · 3072 | 4 | 77 | 9 | 4 | 9 | 0 | 1 | 3 | 1 |
+| Mixed · 3072 | Reference states · 3072 | 9 | 3 | 4 | 1 | 2 | 3 | 1 | 1 | 1 |
 
 ## Can the student infer the untested button?
 

@@ -223,8 +223,18 @@ def paired_differences():
     return out
 
 
+def transfer_counts(before, after):
+    return [
+        n
+        for a, b in zip(before, after, strict=True)
+        for n in (len(a & b), len(a - b), len(b - a))
+    ]
+
+
 def results():
     mapping = []
+    overlap = []
+    successes = {}
     outcomes = []
     for arm, name in MODELS.items():
         if arm in w.ARMS:
@@ -251,6 +261,21 @@ def results():
         if result["digest"] != digest(tested) or result["spec"] != cfg:
             raise ValueError("Changed Q4 outcome")
         research, routes, guard = tested
+        _, paired, _ = pr.validate(guard, cfg["model"], "direct")
+        successes[arm] = [
+            trial.count_routes(routes),
+            wins(research["Compact-example"]["supplied"]["rows"]),
+            {key for key, hit in paired.items() if hit},
+        ]
+        for reference in ["source", drift.BASE] if arm in CORRECTIONS else ["source"]:
+            if reference in successes and arm != reference:
+                overlap.append(
+                    row(
+                        title(reference),
+                        title(arm),
+                        *transfer_counts(successes[reference], successes[arm]),
+                    )
+                )
 
         def units(data, mode, fp=cfg["model"]):
             _, pairs, _ = pr.validate(data, fp, mode)
@@ -300,6 +325,17 @@ def results():
             "| Model | File bytes | GPU MiB | Routes /288 | Pairs /112 | Games /24 | Long pairs /112 | Long games /24 | Original /24 | Short /24 | Reading /24 |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             *outcomes,
+            "",
+        ]
+    if overlap:
+        out += [
+            "### Which correct decisions survived the smaller file?",
+            "",
+            "Match each case by ID under the same short limits on both Q4 files. For each test the first count is correct on both, the second was correct only before and the third is newly correct. New wins do not undo losses on other problems. Reading uses supplied sources under the shorter instructions. Pairs require both answers. The source file solved no independent research questions on this panel, so there are no source successes to track on that skill.",
+            "",
+            "| Before | After | Routes kept | Lost | New | Reading kept | Lost | New | Pairs kept | Lost | New |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *overlap,
             "",
         ]
     return out

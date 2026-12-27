@@ -1,12 +1,31 @@
 # Can the student conserve reasoning and tool use?
 
-Reserving the last 27 tokens for an answer raised the 3.22B Q4 model from 41 to 67 reasoning pairs out of 112. The 3.43B file rose from 28 to 71. The teacher solved 96. These are offline replays. We are testing a live answer deadline on fresh questions and a smaller 1.96B model.
+Cutting the Q4 file from 2.14 GB to 1.26 GB cost most of the model’s route successes. The best of five smaller files solved 32 of 288 routes against 81 for the source. Reserving the last 27 tokens for an answer raised the 3.22B Q4 model from 41 to 67 reasoning pairs out of 112. The 3.43B file rose from 28 to 71. The teacher solved 96. These are offline replays. We are testing a live answer deadline on fresh questions and a smaller 1.96B model.
 
 Training took the 3.43B model from 22 to 39 correct reasoning pairs out of 112. The narrower 3.22B model solved 41 after the same training. The 120B teacher solved 96. Most of the measured improvement came with training. Neither student solved a complete logic pair, a riddle pair or a game.
 
 Reordering the same 2.45B student before Q4 export changed which research decisions it could solve. With the original instructions and an example, the starting order solved 8 of 24. Grouping channels by their response to a changed premise gave 14. Grouping by activation energy gave just one. None of these orders preserved the larger model’s ability to reverse a decision under new conditions.
 
 The strongest route result with one pass held up after export to a 1.55 GB file. The 2.45B student solved 271 of 288 routes in Q4, against 273 in native BF16 and 288 for the deliberating 120B teacher. The research result did not survive. With shorter tool instructions and a final-answer example, the exported student made three correct decisions out of 24, down from 18 before export. The native student also failed all 112 unrelated question pairs in deliberation mode. These results do not justify a larger training rental.
+
+## What did the 41% file reduction cost?
+
+The [case-by-case comparison](reports/cognition.md#which-correct-decisions-survived-the-smaller-file) follows the first 3.22B file through five attempts at 1.96B. Each run allows 24 tokens per response. Routes require following a sequence of mappings. Reading supplies the necessary evidence. Every model in this table failed all 24 independent research decisions under the original instructions. This source cannot show preservation of successful autonomous research.
+
+| Q4 model | File GB | Routes /288 | Of source’s 81 kept | Lost | New | Reading /24 | Reasoning pairs /112 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Starting 3.22B | 2.144 | 81 | 81 | 0 | 0 | 13 | 4 |
+| 1.96B question calibration | 1.255 | 32 | 11 | 70 | 21 | 12 | 1 |
+| Generated positions | 1.255 | 17 | 9 | 72 | 8 | 2 | 2 |
+| Mixed | 1.255 | 12 | 4 | 77 | 8 | 3 | 2 |
+| Mixed with local refit | 1.255 | 18 | 6 | 75 | 12 | 7 | 1 |
+| Mixed with reference states | 1.255 | 13 | 4 | 77 | 9 | 4 | 2 |
+
+Even the best route total hides extensive turnover. The question-calibrated model kept just 11 of 81 original routes. It kept seven of 13 reading successes and gained five different ones. Under the same 24-slot tool setup the reported GPU buffers fell from 3,338 to 2,473 MiB. This is a 41.4% smaller file and a 25.9% reduction in the measured buffers. Neither figure demonstrates preserved intelligence.
+
+The [two sequential refits](reports/cognition.md#can-later-layers-compensate-for-earlier-compression) changed only the output projections of the mixed model. Both passed the independent reload and rollback checks. On 32 new pairs, matching the reference model’s internal responses reduced the average next-token distance after the question from 0.313 to 0.102. After a supplied working prefix it increased from 0.134 to 0.143. When asked to rank two candidate answers, the initial model preferred the correct answer on both members of six pairs. The local refit managed two and the reference-state refit four. Closer predictions at the end of the prompt were a poor guide to this decision.
+
+The [answer deadline](#when-does-the-student-have-enough-information-to-answer) is a separate change to inference. A longer route comparison will use the same 288 questions with the teacher’s 768-token cap. It will track losses against the source on identical cases. These are reused tasks.
 
 ## When does the student have enough information to answer?
 
