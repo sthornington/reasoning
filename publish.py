@@ -215,6 +215,7 @@ def compression_chart():
 def dispatch_line(state):
     """Render a dispatch snapshot using fixed descriptions and counts only."""
     titles = {
+        "work-literal": "Tracing answer digits in working text",
         "logic-map": "Comparing changes of premise at 52 sites",
         "logic-teacher": "120B · matched deduction problems",
         "precision-map": "Mapping the effect of precision in 26 layers",
@@ -238,6 +239,10 @@ def dispatch_line(state):
         "deadline-small": "1.96B Q4 · extended reasoning",
     }
     categories = {
+        "logic-fit-": "Learning changes in the teacher’s decisions",
+        "logic-patch-": "Editing four attention outputs",
+        "logic-verify-": "Checking a reloaded logic edit",
+        "logic-": "Testing deduction and prior successes",
         "precision-direct-": "Fixed storage · tools and short answers",
         "precision-long-": "Fixed storage · reasoning and games",
         "live-": "Fresh reasoning and games · answer policies",

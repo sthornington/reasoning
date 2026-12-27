@@ -195,6 +195,7 @@ def plan():
     import interchange_export
     import interchange_fit
     import live_reserve
+    import logic_deploy
     import logic_map
     import logic_teacher
     import long_routes
@@ -206,6 +207,7 @@ def plan():
     import threshold_shift
     import trace_deploy
     import trace_width
+    import work_literal
     import work_path
     from argument_study import edits as argument_edits
     from argument_study import initial as lookup_base
@@ -589,13 +591,23 @@ def plan():
                                     fixed.append(work_path.job())
                                     fixed.append(bit_patch.job())
                                     fixed.append(logic_map.job())
+                            fixed.append(work_literal.job())
                             fixed.append(logic_teacher.job())
+                            logic = list(logic_deploy.jobs())
+                            early_logic = {
+                                j.key
+                                for j in logic
+                                if "-paired" in j.key
+                                or "-original-" in j.key
+                                or j.key == "logic-inputs"
+                            }
                             storage = list(bit_deploy.jobs())
                             fixed.extend(
                                 j
                                 for j in storage
                                 if j.key.startswith("precision-direct-")
                             )
+                            fixed.extend(j for j in logic if j.key in early_logic)
                             fixed.extend(
                                 j
                                 for j in threshold_jobs
@@ -615,6 +627,7 @@ def plan():
                             )
                             fixed.extend(long_routes.jobs())
                             fixed.extend(live_reserve.precision_jobs())
+                            fixed.extend(j for j in logic if j.key not in early_logic)
                             fixed.extend(deadline_extension.jobs())
                             budget_files = {
                                 f"reason-gguf-{n}-Q4_K_M-deliberating"

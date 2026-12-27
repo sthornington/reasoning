@@ -1018,6 +1018,21 @@ In each fresh pair one changed claim changes who holds a key. Offered counts ans
 
 The [controlled follow-up](ACTIVATIONS.md#does-a-changed-clue-matter-to-the-answer) changes one candidate in one statement. Depending on the required number of true claims, that same change should either reverse the decision or leave a third person as the answer. Each four-question group has both conditions. Each split has six independent structural groups with multiple versions of each. The alphabets are disjoint.
 
+### Which outputs respond to the relevant change?
+
+Each value measures the drop in the correct letter’s logit advantage when we swap layer outputs at the final prompt position. Subtract the same shift between the same letters under the stable condition. A positive value means the swap affected the relevant decision more. Positive counts structural groups out of six. We average single-site effects. A group of layers can behave differently if changed together.
+
+The 3.22B attention discovery column alone determines the selected layers for both sizes. Layer numbers start at zero. Feed-forward outputs at the same layers are a comparison. Each replication column uses different structures and different candidate letters. A measured effect on a score cannot establish that the model solves the whole puzzle.
+
+| Student | Selection | Layers | Attention | Positive | Repeat | Positive | Feed-forward | Positive | Repeat | Positive |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B | mapped | 21, 0, 22, 2 | +0.0449 | 5 | -0.0213 | 2 | -0.0137 | 2 | +0.0017 | 4 |
+| 3.22B | weak | 8, 14, 17, 3 | -0.0007 | 2 | +0.0247 | 4 | -0.0150 | 2 | +0.0109 | 3 |
+| 3.22B | random | 18, 5, 1, 20 | -0.0150 | 2 | +0.0004 | 3 | -0.0117 | 2 | +0.0135 | 4 |
+| 1.96B | mapped | 21, 0, 22, 2 | -0.0163 | 2 | +0.0165 | 5 | -0.0234 | 3 | +0.0026 | 2 |
+| 1.96B | weak | 8, 14, 17, 3 | -0.0286 | 2 | +0.0091 | 4 | -0.0156 | 3 | +0.0004 | 3 |
+| 1.96B | random | 18, 5, 1, 20 | -0.0208 | 2 | -0.0048 | 3 | -0.0234 | 1 | +0.0017 | 4 |
+
 ### When does the model have a usable answer?
 
 Each file gets the original long prompt. We [request a final answer](ACTIVATIONS.md#when-does-generated-work-change-the-answer) after zero, 96 or 384 working tokens, allowing 24 final tokens each time. For a given file all three rows use exactly the pairs still working on both questions at 384. This selection can differ by model. Natural counts pairs solved in the original 768-token run. Gained and Lost compare with the zero-work branch. The last four columns count individual questions. Recovered counts original timeouts answered correctly on replay. Cut counts new timeouts in the final field.
@@ -1113,6 +1128,52 @@ Open counts pairs still generating both replies. Distinct requires both substitu
 | Mixed · 3072 | 384 | Logic | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Mixed · 3072 | 384 | Riddles | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Mixed · 3072 | 384 | Grid rule | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Which layers carry a changed working prefix into the answer?
+
+Use [two new panels](ACTIVATIONS.md#which-layers-carry-a-changed-working-prefix-into-the-answer) of arithmetic and coordinate pairs. Both 3.22B replies must reach 384 working tokens. Score the last digit after supplying the common leading digits. The original and narrower native models see the same 3.22B work. Printed means the complete answer already appeared as a number in that work. A number at the very end might be incomplete and is excluded.
+
+Own counts questions preferring the correct last digit. Paired and Other count preferences for the opposite digit after substituting the opposite question’s work or work from another pair. A positive shift is the mean decrease in the correct digit’s advantage in logits. This forced choice measures sensitivity to the supplied text. It does not establish the ability to compute or generate the answer unaided.
+
+| Model | Panel | Answer | Questions | Own | Paired | Other | Paired shift | Other shift |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| 3.22B | 1 | All | 36 | 36 | 36 | 18 | +25.56 | +13.29 |
+| 3.22B | 1 | Printed | 34 | 34 | 34 | 17 | +26.18 | +13.59 |
+| 3.22B | 1 | Absent | 2 | 2 | 2 | 1 | +15.06 | +8.12 |
+| 3.22B | 2 | All | 32 | 32 | 32 | 17 | +24.85 | +13.71 |
+| 3.22B | 2 | Printed | 30 | 30 | 30 | 16 | +25.18 | +14.06 |
+| 3.22B | 2 | Absent | 2 | 2 | 2 | 1 | +19.94 | +8.47 |
+| 1.96B mixed | 1 | All | 36 | 35 | 35 | 16 | +20.44 | +10.47 |
+| 1.96B mixed | 1 | Printed | 34 | 34 | 34 | 15 | +21.56 | +11.03 |
+| 1.96B mixed | 1 | Absent | 2 | 1 | 1 | 1 | +1.44 | +0.91 |
+| 1.96B mixed | 2 | All | 32 | 32 | 32 | 16 | +20.22 | +11.14 |
+| 1.96B mixed | 2 | Printed | 30 | 30 | 30 | 16 | +20.73 | +11.73 |
+| 1.96B mixed | 2 | Absent | 2 | 2 | 2 | 0 | +12.47 | +2.38 |
+| Local function | 1 | All | 36 | 35 | 35 | 14 | +20.63 | +10.56 |
+| Local function | 1 | Printed | 34 | 34 | 34 | 14 | +21.77 | +11.13 |
+| Local function | 1 | Absent | 2 | 1 | 1 | 0 | +1.28 | +0.84 |
+| Local function | 2 | All | 32 | 32 | 32 | 17 | +20.15 | +11.10 |
+| Local function | 2 | Printed | 30 | 30 | 30 | 17 | +20.61 | +11.62 |
+| Local function | 2 | Absent | 2 | 2 | 2 | 0 | +13.25 | +3.25 |
+| Reference states | 1 | All | 36 | 35 | 35 | 17 | +21.90 | +11.14 |
+| Reference states | 1 | Printed | 34 | 34 | 34 | 16 | +23.09 | +11.76 |
+| Reference states | 1 | Absent | 2 | 1 | 1 | 1 | +1.53 | +0.72 |
+| Reference states | 2 | All | 32 | 32 | 32 | 18 | +21.53 | +11.77 |
+| Reference states | 2 | Printed | 30 | 30 | 30 | 17 | +22.11 | +12.42 |
+| Reference states | 2 | Absent | 2 | 2 | 2 | 1 | +12.78 | +2.09 |
+
+Replace only the indicated outputs at the response markers and common leading digits. Work and question tokens stay fixed. Attention and feed-forward (MLP) are tested separately in each layer range. The strongest regional mean shift on panel 1 of the 3.22B model was late attention. The interval column follows that single site across all models, resampling whole pairs 2,000 times. Panel 2 tests the selection on separate examples. Effects may interact and cannot be added.
+
+| Model | Panel | Pairs | Early attention | Early MLP | Middle attention | Middle MLP | Late attention | Late MLP | All attention | All MLP | Selected 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B | 1 | 18 | -0.02 | -0.01 | +0.57 | +0.10 | +25.80 | +16.83 | +25.56 | +16.91 | +24.24 to +26.93 |
+| 3.22B | 2 | 16 | -0.00 | -0.05 | +1.32 | +0.65 | +24.55 | +16.09 | +24.85 | +16.13 | +22.65 to +26.10 |
+| 1.96B mixed | 1 | 18 | +0.00 | +0.06 | +0.39 | +0.28 | +20.45 | +13.80 | +20.44 | +13.87 | +17.56 to +22.54 |
+| 1.96B mixed | 2 | 16 | +0.06 | +0.13 | +0.84 | +0.39 | +20.07 | +13.56 | +20.22 | +13.76 | +17.78 to +22.08 |
+| Local function | 1 | 18 | -0.01 | +0.05 | +0.40 | +0.27 | +20.65 | +13.89 | +20.63 | +13.95 | +17.78 to +22.64 |
+| Local function | 2 | 16 | +0.09 | +0.10 | +0.95 | +0.42 | +20.03 | +13.41 | +20.15 | +13.63 | +17.77 to +22.01 |
+| Reference states | 1 | 18 | -0.02 | +0.05 | +0.42 | +0.27 | +21.86 | +14.95 | +21.90 | +15.03 | +18.85 to +23.98 |
+| Reference states | 2 | 16 | +0.06 | +0.12 | +0.80 | +0.46 | +21.39 | +14.63 | +21.53 | +14.83 | +19.17 to +23.40 |
 
 ## Can the student carry a result into a second step?
 

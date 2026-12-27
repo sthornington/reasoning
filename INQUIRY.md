@@ -22,6 +22,8 @@ The deadline recovered 63 correct replies from the 122 timeouts. Every previousl
 
 The [logic check](reports/cognition.md#why-do-logic-decisions-still-fail) shows why the deadline alone falls short. All 32 questions originally timed out. With a deadline, the model named one of the candidates in 31 replies and got six right. It changed names in ten of the 15 pairs where both responses were legal. It never gave two correct answers in a pair. A follow-up changes one name under two conditions to test whether the student can tell when the change matters.
 
+**The first logic map failed to replicate.** For the 3.22B student, layers 21, 0, 22 and 2 had the largest average effect on the discovery set. After accounting for the stable condition, that average fell from +0.0449 to −0.0213 logit units on separate structures. Only two of six structural groups gave a positive effect. The layers selected for weak effects averaged +0.0247 on replication. We have no evidence yet that the chosen sites are better places to teach this skill. The [weight comparison](ACTIVATIONS.md#can-a-teachers-decision-changes-survive-a-four-matrix-edit) keeps all three selections fixed.
+
 In ordinary play 23 games timed out before the first move and one before the second. With a deadline the model made two legal tests in every game. It then had to infer the remaining mapping and choose a three-button sequence. The two runs took 383.7 and 437.4 seconds of generation. Playing through the games required more turns. The timings are single observations on the GB10. Some CPU work on conversions overlapped the ordinary run.
 
 This result changes how we interpret failure in a small model. A timeout can conceal a usable decision. We still need the 120B and 1.96B comparisons on the same new cases to measure how much survives compression.
@@ -101,6 +103,12 @@ Of the 56 pairs solved at 384, [exchanging the two working prefixes](reports/cog
 The 3.43B file had 95 pairs still working at 384 tokens. Its own work solved 50. Of those 50, swapping the paired work reversed 41 and unrelated work reversed nine. The test uses the same questions and selects a different set of open replies for each model. Among 66 identical-input comparisons at 96 tokens in this file, two changed outcome category. Different batching or cache state can affect the result. No identical-input changes were observed among the eight repeats at 384.
 
 The [next intervention](ACTIVATIONS.md#which-layers-carry-a-changed-working-prefix-into-the-answer) uses 48 new pairs and supplies only the shared leading digits of the response. It swaps internal outputs in the answer field and separately checks whether the number already appeared in the work.
+
+### Did the smaller student read a printed answer?
+
+We [swapped attention outputs](reports/cognition.md#which-layers-carry-a-changed-working-prefix-into-the-answer) between two versions of the working text, keeping the question fixed. The late attention layers had the strongest effect on the first panel. On the second panel, swapping layers 18–25 reduced preference for the correct final digit by 24.55 logit units in the 3.22B student and 20.07 in the 1.96B model.
+
+This was a reading test with substantial help. The 1.96B model preferred the correct final digit in 67 of 68 cases when given the larger student’s work and the common leading digits. The complete answer already appeared in 64 of those working texts. These scores cannot tell us whether the smaller model can perform the calculation or generate the answer without help. The [next test](ACTIVATIONS.md#is-the-late-attention-effect-just-reading-a-printed-answer) changes only digits inside the working text, then asks for the whole answer.
 
 ### What did quantization change?
 

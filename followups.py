@@ -76,6 +76,7 @@ def screen():
     from retention_limits import report as deadlines
     from switch_report import results as buttons
     from work_curve_report import report as readouts
+    from work_literal_report import report as printed_answers
     from work_path_report import report as paths
 
     lines = [
@@ -250,6 +251,7 @@ def screen():
             *route_budgets(),
             *readouts(),
             *paths(),
+            *printed_answers(),
             *relay(),
             *stops(),
             *buttons(),
