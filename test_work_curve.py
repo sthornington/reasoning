@@ -123,6 +123,24 @@ class CurveTests(unittest.TestCase):
             data["checksum"] = w.digest((data["spec"], data["available"], data["rows"]))
             self.assertRaises(ValueError, w.checked, data, control, "fp")
 
+    def test_double_reversal_requires_correct_start_and_different_text(self):
+        from work_curve_report import reversals
+
+        pairs = [("a", "b"), ("c", "d"), ("e", "f"), ("g", "h")]
+        index = {}
+        for a, b in pairs:
+            for i in (a, b):
+                index[96, i, "own"] = ("right", True)
+                index[96, i, "swap"] = ("mate", False)
+                index[96, i, "unrelated"] = ("other", False)
+        index[96, "c", "own"] = ("other", True)
+        index[96, "e", "swap"] = ("mate", True)
+        index[96, "g", "unrelated"] = ("mate", False)
+        index[96, "h", "unrelated"] = ("mate", False)
+        self.assertEqual(reversals(index, pairs, 96), (4, 3, 2, 2, 1, 1, 1, 1))
+        del index[96, "g", "unrelated"], index[96, "h", "unrelated"]
+        self.assertEqual(reversals(index, pairs, 96), (4, 2, 1, 1, 0, 0, 1, 1))
+
     def test_only_registered_q4_models(self):
         self.assertEqual(len(w.candidates()), 10)
         self.assertLessEqual(w.candidates().keys(), rr.variants().keys())

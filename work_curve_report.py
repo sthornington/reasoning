@@ -95,9 +95,49 @@ def summarize(title, data, index, control):
     return fixed, comparisons
 
 
+def reversals(index, pairs, step):
+    own = measures(index, pairs, step, "own")
+    swap = measures(index, pairs, step, "swap")
+    other = measures(index, pairs, step, "unrelated")
+    distinct = (swap["ids"] & other["ids"]) - swap["same"] - other["same"]
+    cohort = {p for p in pairs if set(p) <= distinct}
+    correct = own["pairs"] & cohort
+    moved = correct & swap["both_mate"]
+    negative = correct & other["both_mate"]
+    repeats = [
+        index[step, i, arm][0] != index[step, i, "own"][0]
+        for arm, test in (("swap", swap), ("unrelated", other))
+        for i in test["same"]
+    ]
+    return (
+        len(pairs),
+        len(cohort),
+        len(correct),
+        len(moved),
+        len(negative),
+        len(moved & negative),
+        len(repeats),
+        sum(repeats),
+    )
+
+
+def strict_rows(title, data, index):
+    from reasoning_guard_report import TITLES
+
+    for step in STEPS[1:]:
+        opened = groups(data["available"], step)
+        yield row(
+            title, step, "All", *reversals(index, cases(data["available"], step), step)
+        )
+        for skill, group in opened.items():
+            pairs = [(a.uid, b.uid) for a, b in group]
+            yield row(title, step, TITLES[skill], *reversals(index, pairs, step))
+
+
 def report():
     fixed = []
     swaps = []
+    strict = []
     for name, title in candidates().items():
         folder = destination(name, FMT, False)
         path = folder / "work-curve.json"
@@ -109,6 +149,7 @@ def report():
         rows, comp = summarize(title, panel, index, ctrl)
         fixed.extend(rows)
         swaps.extend(comp)
+        strict.extend(strict_rows(title, panel, index))
     if not fixed:
         return []
     return [
@@ -127,5 +168,13 @@ def report():
         "| Model | Work | Source | Questions | Same | Right | Pairs | Mate | Both | New | Lost | Cut |",
         "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *swaps,
+        "",
+        "### Can the paired work reverse two correct answers?",
+        "",
+        "Open counts pairs still generating both replies. Distinct requires both substitutes to change the working text on both questions. Start counts those distinct pairs answered correctly both ways with their own work. Reversed counts how many of these switched to the opposite answer in both directions when given the paired work. Control applies the same test with work from another pair. Shared counts successes on both tests. At right, Repeats counts individual substitutions that left the entire input identical. Changes counts those repeats with a different outcome category. These checks help distinguish effects of the text from changes in execution.",
+        "",
+        "| Model | Work | Skill | Open | Distinct | Start | Reversed | Control | Shared | Repeats | Changes |",
+        "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *strict,
         "",
     ]

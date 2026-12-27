@@ -51,3 +51,23 @@ class RetentionLimits(unittest.TestCase):
         self.assertRaises(
             ValueError, retention_chart, "\n".join((title, a, b.replace("15", "14")))
         )
+
+    def test_dispatch_snapshot_omits_private_labels(self):
+        from publish import dispatch_line
+
+        state = {
+            "current": "matched-core-deliberating",
+            "complete": 454,
+            "eligible": 321,
+            "waiting": 1085,
+            "time": "2026-12-27T11:18:10-05:00",
+        }
+        html = dispatch_line(state)
+        self.assertIn("3.22B Q4", html)
+        self.assertIn("321 eligible", html)
+        self.assertNotIn("matched-core", html)
+        state["current"] = "<private>"
+        self.assertNotIn("private", dispatch_line(state))
+        state["eligible"] = -1
+        with self.assertRaises(ValueError):
+            dispatch_line(state)

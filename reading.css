@@ -103,3 +103,13 @@ main{padding-top:29px}body{font-size:16px}.lead{font-size:19px}
 .retained .key strong+strong{color:#895209}
 .retained .key strong+strong+strong{color:#66546c}
 @media(max-width:680px){.retained .outcome{grid-template-columns:1fr repeat(3,36px);font-size:12px;gap:6px;padding:6px 0}.retained .outcome>div{grid-row:2;grid-column:1/-1}.retained .key>div{display:none}.retained .outcome i{height:8px}}
+.dispatch{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:baseline;font:500 14px/1.5 var(--sans);margin:7px 0 18px}
+.dispatch strong{font-weight:650}
+.dispatch span{color:var(--muted);font-variant-numeric:tabular-nums}
+.dispatch a,.latest a{display:inline-block;white-space:normal}
+.latest details{margin-top:10px;font:500 14px/1.5 var(--sans)}
+.latest summary{color:var(--teal);cursor:pointer;width:fit-content}
+.latest details div{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px 18px;margin-top:14px}
+.order-grid h2{margin-top:0;padding-top:0;border-top:none}
+
+.caption>span,.lead>a{white-space:nowrap}

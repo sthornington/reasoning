@@ -212,6 +212,44 @@ def compression_chart():
 <p class="caption">Each column counts 96 hiking problems. All four answers must be correct, including two where a changed distance should have no effect. The 2.63B models keep six blocks intact or spread capacity almost evenly. All rows from the 2.45B cut down use the same smaller budget. Each response has a 12-token limit. First training run, seed 1917. <a href="width.html">Compare individual losses, controls and replications →</a></p></figure>"""
 
 
+def dispatch_line(state):
+    """Render a dispatch snapshot using fixed descriptions and counts only."""
+    titles = {
+        "matched-core-deliberating": "3.22B Q4 · reasoning and games",
+        "matched-wide-direct": "3.43B Q4 · short answers and games",
+        "matched-wide-deliberating": "3.43B Q4 · reasoning and games",
+        "drift-fit": "1.96B · sequential weight corrections",
+        "threshold-replay-teacher": "120B · research decisions under new thresholds",
+        "deadline-core": "3.22B · extended reasoning",
+        "deadline-wide": "Trained 3.43B · extended reasoning",
+        "deadline-teacher": "120B · extended reasoning",
+        "deadline-student": "Unedited 3.43B · extended reasoning",
+        "deadline-small": "1.96B Q4 · extended reasoning",
+    }
+    categories = {
+        "trace-long-": "Compressed Q4 · reasoning and games",
+        "trace-direct-": "Compressed Q4 · tools and short answers",
+        "trace-convert-": "Exporting compressed weights to Q4",
+        "paired-letter-check-": "Decision tests with reversed labels",
+    }
+    current = state.get("current") or ""
+    title = titles.get(current) or next(
+        (v for k, v in categories.items() if current.startswith(k)),
+        "Compression and transfer",
+    )
+    stamp = datetime.fromisoformat(state["time"]).strftime("%H:%M")
+    counts = [state[k] for k in ("complete", "eligible", "waiting")]
+    if any(type(n) is not int or n < 0 for n in counts):
+        raise ValueError("Invalid dispatch count")
+    if not current:
+        title = "Queue snapshot"
+    return (
+        f'<div class="dispatch"><strong>{title}</strong>'
+        f"<span>At {stamp} · {counts[0]:,} steps complete · {counts[1]:,} eligible · {counts[2]:,} waiting</span>"
+        '<a href="width.html">Queue details →</a></div>'
+    )
+
+
 def queue_status():
     path = Path(".local/queue-check.json")
     if not path.is_file():
@@ -235,6 +273,10 @@ def queue_status():
     else:
         work = "Queue finished · no experiment running"
     review = " · Needs review" if data["review"] and jobs else ""
+    snapshot = Path(".local/results/inquiry/width/queue.json")
+    if "campaign" in jobs and snapshot.is_file():
+        summary = dispatch_line(json.loads(snapshot.read_text()))
+        return f'<p class="caption">Last check · {html.escape(checked)} · <span>{busy}{review}</span></p>{summary}'
     return f'<p class="caption">Last check · {html.escape(checked)} · {html.escape(work)} · {busy} · Latest output {int(data["age_minutes"])} min before check{review}</p>'
 
 
@@ -501,8 +543,25 @@ def overview():
     return f"""
 <h1>Can we conserve intelligence?</h1>
 {queue_status()}
-<p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we will test that →</a></p>
-<section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="cognition.html#does-the-edit-preserve-unaided-thinking">Unaided comparison →</a> &nbsp; <a href="cognition.html#does-revisiting-six-layers-help-complete-the-route">Repeating layers →</a> &nbsp; <a href="policy.html#do-more-reasoning-tokens-help">Reasoning budgets →</a> &nbsp; <a href="binding.html#does-the-model-choose-the-right-name-and-stop">Argument selection →</a> &nbsp; <a href="binding.html#do-the-edits-preserve-research-tool-use">Tool decisions →</a> &nbsp; <a href="binding.html#can-the-model-tell-which-evidence-it-lacks">Evidence and attention →</a> &nbsp; <a href="binding.html">Attention edits →</a> &nbsp; <a href="operands.html">Which quantities matter? →</a> &nbsp; <a href="policy.html">When to search →</a> &nbsp; <a href="width.html">Compression and queue →</a> &nbsp; <a href="loop.html">Reasoning per token →</a> &nbsp; <a href="activations.html">Explore the activation map →</a> &nbsp; <a href="cognition.html">Puzzles, games and research →</a> &nbsp; <a href="retention.html">Retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
+<p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
+<section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#how-much-did-narrowing-contribute">Training and width →</a> &nbsp;
+<a href="cognition.html#how-much-of-the-reasoning-gap-is-unfinished-work">Unfinished work →</a>
+<details><summary>More experiments</summary><div><a href="cognition.html#does-the-edit-preserve-unaided-thinking">Unaided comparison →</a>
+<a href="cognition.html#does-revisiting-six-layers-help-complete-the-route">Repeating layers →</a>
+<a href="policy.html#do-more-reasoning-tokens-help">Reasoning budgets →</a>
+<a href="binding.html#does-the-model-choose-the-right-name-and-stop">Argument selection →</a>
+<a href="binding.html#do-the-edits-preserve-research-tool-use">Tool decisions →</a>
+<a href="binding.html#can-the-model-tell-which-evidence-it-lacks">Evidence and attention →</a>
+<a href="binding.html">Attention edits →</a>
+<a href="operands.html">Which quantities matter? →</a>
+<a href="policy.html">When to search →</a>
+<a href="width.html">Compression and queue →</a>
+<a href="loop.html">Reasoning per token →</a>
+<a href="activations.html">Explore the activation map →</a>
+<a href="cognition.html">Puzzles, games and research →</a>
+<a href="retention.html">Retention results →</a>
+<a href="inquiry.html">New reasoning and search tests →</a></div></details></section>
 {retention_chart(Path("reports/cognition.md").read_text())}
 {channel_comparison(Path("reports/cognition.md").read_text())}
 {decision_comparison(Path("reports/cognition.md").read_text())}
