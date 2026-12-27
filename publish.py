@@ -228,6 +228,7 @@ def dispatch_line(state):
         "live-core-ordinary": "3.22B Q4 · fresh reasoning and games",
         "live-core-reserve": "3.22B Q4 · live answer deadline",
         "live-small-ordinary": "1.96B Q4 · fresh reasoning and games",
+        "prefix-joint": "Testing interactions between restored layers",
         "prefix-fit": "Refitting four projections at fixed deployment size",
         "live-small-reserve": "1.96B Q4 · live answer deadline",
         "prefix-effect": "Tracing the effect of a premise during generation",

@@ -23,7 +23,20 @@ The smaller student saved 41.45% of the file bytes and 21.81% of the reported GP
 
 Ordinary generation gave the 1.96B file zero correct individual replies. The deadline cut unfinished replies from 218 to 16. It recovered seven coordinate pairs, one ordering pair and one correction pair. Of the 86 teacher pairs still missing, 84 included a completed wrong answer. In 17 games it made a legal first move and then gave an invalid second move.
 
-The [next comparison](ACTIVATIONS.md#can-the-smaller-model-respond-to-a-premise-while-it-works) asks where the narrowed model stops responding to changes in the question during generation. It compares four ways to update the surviving weights at fixed size.
+### Did restoring the most sensitive layers help?
+
+We [changed one premise while keeping the partial work fixed](reports/cognition.md#where-does-compression-change-the-response-to-a-premise). On each of 16 new pairs we asked how closely the 1.96B model followed the change in the larger student’s next-token predictions. We restored layers 13, 11, 10 and 16 together, selected by testing each layer separately on eight earlier pairs. Temporary changes to block outputs gave exactly the same logits as changing the weights. The source model passed rollback checks.
+
+| Temporary restoration | Error on new pairs | Pairs improved /16 |
+|---|---:|---:|
+| None | 0.02811 | – |
+| Four selected | 0.02410 | 10 |
+| Four weak | 0.02317 | 12 |
+| Four random | 0.02744 | 13 |
+
+The selected layers improved the average response, mostly in ordering problems. We found no clear advantage over either control. For the weak group, the four separate changes on the discovery pairs summed to a slight worsening of 0.00011. Restored together, they reduced error by 0.00232. The scoring rule itself can contribute to this mismatch. We are testing that explanation on new pairs.
+
+The restored blocks increase model size. A [separate training comparison](ACTIVATIONS.md#can-a-fixed-size-update-recover-that-response) fits the same response in the surviving 1.96B weights. Only the independent deployment tests can show what the student can do without supplied work.
 
 ## What changed in the live test?
 
@@ -107,7 +120,7 @@ The mapped edit got 19 of 180 first tokens right, against nine before the edit, 
 
 The [actual GGUF export](reports/cognition.md#do-precision-choices-survive-a-single-user-export) kept all ten of the Q2 file’s correct answers and gained eight on the same 180 routes. Both files finished all replies. Restoring four projections added 26,542,080 bytes and raised exact answers from 10 to 18. An exploratory interval for the increase spans +2.22 to +6.67 percentage points across 20 families.
 
-Seventeen of the 18 successes were at the last step in the prompt. The edited model answered two distinct starting letters correctly in only one of 60 groups. It never answered even two requested depths correctly for the same start. These checks allow for the possibility that it guessed from the final table. The result gives no evidence of reliable multi-step reasoning. The equal-size comparison gave eight correct routes to random placement, 13 to weak placement and 18 to mapped placement. The difference between mapped and weak was +2.78 percentage points with an exploratory 95% interval from 0.00 to +5.56. All three failed every group requiring three correct starts. The new 180 routes remain a separate check.
+Seventeen of the 18 successes were at the last step in the prompt. The edited model answered two distinct starting letters correctly in only one of 60 groups. It never answered even two requested depths correctly for the same start. These checks allow for the possibility that it guessed from the final table. The result gives no evidence of reliable multi-step reasoning. The equal-size comparison gave eight correct routes to random placement, 13 to weak placement and 18 to mapped placement. The difference between mapped and weak was +2.78 percentage points with an exploratory 95% interval from 0.00 to +5.56. All three failed every group requiring three correct starts. With the calibration shuffled, Q2 got 11 right against ten for the aligned calibration. Moving to aligned kept only four of those 11. The new 180 routes remain a separate check.
 
 The [answer deadline](#when-does-the-student-have-enough-information-to-answer) is a separate change to inference. A longer route comparison will use the same 288 questions with the teacher’s 768-token cap. It will track losses against the source on identical cases. These are reused tasks.
 
@@ -154,7 +167,18 @@ The [next intervention](ACTIVATIONS.md#which-layers-carry-a-changed-working-pref
 
 We [swapped attention outputs](reports/cognition.md#which-layers-carry-a-changed-working-prefix-into-the-answer) between two versions of the working text, keeping the question fixed. The late attention layers had the strongest effect on the first panel. On the second panel, swapping layers 18–25 reduced preference for the correct final digit by 24.55 logit units in the 3.22B student and 20.07 in the 1.96B model.
 
-This was a reading test with substantial help. The 1.96B model preferred the correct final digit in 67 of 68 cases when given the larger student’s work and the common leading digits. The complete answer already appeared in 64 of those working texts. These scores cannot tell us whether the smaller model can perform the calculation or generate the answer without help. The [next test](ACTIVATIONS.md#is-the-late-attention-effect-just-reading-a-printed-answer) changes only digits inside the working text, then asks for the whole answer.
+This was a reading test with substantial help. The 1.96B model preferred the correct final digit in 67 of 68 cases when given the larger student’s work and the common leading digits. The complete answer already appeared in 64 of those working texts. These scores cannot tell us whether the smaller model can perform the calculation or generate the answer without help. We then [changed the printed answer itself](reports/cognition.md#does-a-printed-answer-drive-the-final-decision) and asked for the entire answer without supplying any leading digits.
+
+On two new panels, 70 of 96 questions met both conditions. The 3.22B model was still working at token 384 and had already written the correct number in full. Both models read that same text. We restricted the controlled comparison to 45 cases where we could also change the same number of unrelated digits.
+
+| Whole answer on the matched cases | 3.22B | 1.96B |
+|---|---:|---:|
+| Correct with original work | 45/45 | 45/45 |
+| Correct after changing unrelated digits | 45/45 | 45/45 |
+| Correct after replacing the printed answer | 1/45 | 1/45 |
+| Switched to the substituted wrong number | 44/45 | 44/45 |
+
+The two readers switched on exactly the same questions. In a separate check that supplied the common leading digits, swapping late attention outputs at the answer positions reproduced nearly the entire effect on the final digit’s score. Swapping early attention outputs had little effect. This identifies a pathway for reading an answer already in the work. It gives no assurance the calculation survived narrowing. The fixed-size training comparison targets an earlier stage of generation.
 
 ### What did quantization change?
 

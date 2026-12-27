@@ -207,6 +207,7 @@ def plan():
     import prefix_deploy
     import prefix_effect
     import prefix_fit
+    import prefix_interactions
     import threshold_shift
     import trace_deploy
     import trace_width
@@ -599,6 +600,7 @@ def plan():
                             fixed.append(prefix_fit.job())
                             fixed.extend(prefix_deploy.jobs(("paired",)))
                             fixed.append(logic_teacher.job())
+                            fixed.append(prefix_interactions.job())
                             logic = list(logic_deploy.jobs())
                             early_logic = {
                                 j.key

@@ -27,6 +27,8 @@ def metrics(baseline, target):
 def mapping(data):
     rows = []
     comparisons = []
+    skills = []
+    sums = []
     for split, label in (("map", "Discovery"), ("rep", "Repeat")):
         outcomes = data["results"][split]
         prior = outcomes["small"]
@@ -41,7 +43,39 @@ def mapping(data):
                     *metrics(prior, outcomes[arm]),
                 )
             )
+        if split == "map":
+            for arm in study.SETS:
+                separate = [
+                    mean(
+                        a[0] - b[0]
+                        for a, b in zip(prior, outcomes[str(i)], strict=True)
+                    )
+                    for i in data["sites"][arm]
+                ]
+                together = mean(
+                    a[0] - b[0] for a, b in zip(prior, outcomes[arm], strict=True)
+                )
+                sums.append(row(arm, f"{sum(separate):+.5f}", f"{together:+.5f}"))
         if split == "rep":
+            for k in study.KINDS:
+                indexes = [
+                    i
+                    for i, q in enumerate(study.questions(split)[::2])
+                    if q.domain == k
+                ]
+                base = mean(prior[i][0] for i in indexes)
+                gains = [
+                    mean(prior[i][0] - outcomes[arm][i][0] for i in indexes)
+                    for arm in study.SETS
+                ]
+                skills.append(
+                    row(
+                        TITLES[k],
+                        len(indexes),
+                        f"{base:.5f}",
+                        *[f"{v:+.5f}" for v in gains],
+                    )
+                )
             for arm in ("weak", "random"):
                 comparisons.append(
                     row(
@@ -65,6 +99,18 @@ def mapping(data):
         "| Comparison | Gain | Improved /16 | 95% interval |",
         "|---|---:|---:|---:|",
         *comparisons,
+        "",
+        "These exploratory breakdowns use unscaled focus errors. On the repeat panel, a positive reduction means the restored model came closer to the response of the 3.22B model. Each row contains only four pairs.",
+        "",
+        "| Repeat skill | Pairs | Prior error | Selected reduction | Weak reduction | Random reduction |",
+        "|---|---:|---:|---:|---:|---:|",
+        *skills,
+        "",
+        "On the discovery panel, how closely did the separate reductions predict the joint result? The distance calculation is nonlinear. A mismatch alone cannot establish an interaction in the model.",
+        "",
+        "| Layers | Sum of four reductions | Observed joint reduction |",
+        "|---|---:|---:|",
+        *sums,
         "",
     ]
 

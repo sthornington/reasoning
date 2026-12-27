@@ -7,6 +7,41 @@ from followups import row
 from width_study import read
 
 
+def joint(data):
+    """Restrict to examples originally right for both readers with a valid sham."""
+    results = []
+    for label, panels in [(str(i), [panel]) for i, panel in enumerate(data, 1)] + [
+        ("Both", data)
+    ]:
+        counts = {k: [0] * 4 for k in trial.READERS}
+        shared = 0
+        for panel in panels:
+            for j, (_, matched, _) in enumerate(panel["selected"]):
+                responses = {k: panel[k][j]["responses"] for k in trial.READERS}
+                if not matched or any(v[0] != "right" for v in responses.values()):
+                    continue
+                switches = []
+                for k, (_, changed, control) in responses.items():
+                    condition = 2 * (changed == "mate") + (control == "mate")
+                    counts[k][condition] += 1
+                    switches.append(condition == 2)
+                shared += int(all(switches))
+        for k, (neither, sham, changed, both) in counts.items():
+            results.append(
+                row(
+                    label,
+                    trial.p.LABELS[k],
+                    neither + sham + changed + both,
+                    changed,
+                    sham,
+                    both,
+                    neither,
+                    shared,
+                )
+            )
+    return results
+
+
 def report():
     if not trial.DEST.is_file():
         return []
@@ -53,5 +88,11 @@ def report():
         "| Reader | Panel | Subset | Cases | Right | Changed right | Switch | Control | Logit shift | Late | Early |",
         "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
+        "",
+        "What happens on the same examples? Restrict to matched cases that both readers answered correctly before editing. The next four columns partition switches to the paired answer. Target only means the answer switched when the number changed and did not switch under the control. Shared counts the same target-only cases in both readers. Neither includes any other wrong answers. This conditional subset cannot estimate autonomous accuracy.",
+        "",
+        "| Panel | Reader | Both right | Target only | Control only | Both changes | Neither | Shared |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *joint(data),
         "",
     ]

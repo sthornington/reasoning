@@ -1074,6 +1074,7 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | repeat | Four mapped | 1,254,546,432 | 19 | 18 | 180 | 18 | 0 | 1 | 0 | 17 |
 | repeat | Four weak | 1,254,546,432 | 11 | 13 | 180 | 13 | 0 | 1 | 0 | 12 |
 | repeat | Four random | 1,254,546,432 | 7 | 8 | 180 | 8 | 0 | 0 | 0 | 8 |
+| repeat | Shuffled Q2 | 1,228,004,352 | – | 11 | 176 | 11 | 0 | 1 | 0 | 10 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
@@ -1083,6 +1084,7 @@ How often did two or three different correct answers follow a change to one inst
 | repeat | Four mapped | 1 | 0 | 0 | 0 |
 | repeat | Four weak | 1 | 0 | 0 | 0 |
 | repeat | Four random | 0 | 0 | 0 | 0 |
+| repeat | Shuffled Q2 | 1 | 0 | 0 | 0 |
 
 Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
 
@@ -1091,6 +1093,7 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | repeat | Aligned Q2 | Four mapped | 10 | 0 | 8 | +4.44 | +2.22 to +6.67 |
 | repeat | Four weak | Four mapped | 11 | 2 | 7 | +2.78 | +0.00 to +5.56 |
 | repeat | Four random | Four mapped | 8 | 0 | 10 | +5.56 | +3.33 to +7.78 |
+| repeat | Shuffled Q2 | Aligned Q2 | 4 | 7 | 6 | -0.56 | -5.00 to +3.33 |
 
 ## Why do logic decisions still fail?
 
@@ -1262,6 +1265,75 @@ Replace only the indicated outputs at the response markers and common leading di
 | Local function | 2 | 16 | +0.09 | +0.10 | +0.95 | +0.42 | +20.03 | +13.41 | +20.15 | +13.63 | +17.77 to +22.01 |
 | Reference states | 1 | 18 | -0.02 | +0.05 | +0.42 | +0.27 | +21.86 | +14.95 | +21.90 | +15.03 | +18.85 to +23.98 |
 | Reference states | 2 | 16 | +0.06 | +0.12 | +0.80 | +0.46 | +21.39 | +14.63 | +21.53 | +14.83 | +19.17 to +23.40 |
+
+### Where does compression change the response to a premise?
+
+Both questions see the same partial work. The reference is the 3.22B model. Small is the unedited 1.96B model. Each substitution restores four larger feed-forward blocks. We [rank the blocks](ACTIVATIONS.md#can-the-smaller-model-respond-to-a-premise-while-it-works) on eight pairs and repeat the joint interventions on 16 others. These temporary restorations add parameters.
+
+Focus measures the error in the change of next-token probabilities at up to four positions most sensitive to the premise in the reference model. All measures that error across every sampled position. TV is the mean distance from the reference distribution on each question. Lower is better for all three. Gain is 100 times the reduction in focus error. Improved counts pairs with positive gain. Exploratory intervals resample complete pairs 2,000 times.
+
+| Panel | Intervention | Layers | Pairs | Focus | All | TV | Gain | Improved | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Discovery | small | – | 8 | 0.02943 | 0.00644 | 0.08307 | +0.00 | 0 | – |
+| Discovery | selected | 13, 11, 10, 16 | 8 | 0.02514 | 0.00585 | 0.07662 | +0.43 | 4 | -0.12 to +1.17 |
+| Discovery | weak | 12, 2, 25, 22 | 8 | 0.02711 | 0.00645 | 0.06862 | +0.23 | 5 | -0.24 to +0.81 |
+| Discovery | random | 6, 14, 3, 18 | 8 | 0.02426 | 0.00558 | 0.07626 | +0.52 | 5 | -0.14 to +1.36 |
+| Repeat | small | – | 16 | 0.02811 | 0.00716 | 0.14004 | +0.00 | 0 | – |
+| Repeat | selected | 13, 11, 10, 16 | 16 | 0.02410 | 0.00641 | 0.12683 | +0.40 | 10 | +0.09 to +0.73 |
+| Repeat | weak | 12, 2, 25, 22 | 16 | 0.02317 | 0.00641 | 0.11633 | +0.49 | 12 | +0.14 to +0.90 |
+| Repeat | random | 6, 14, 3, 18 | 16 | 0.02744 | 0.00749 | 0.12798 | +0.07 | 13 | -0.36 to +0.38 |
+
+How much does the selected restoration improve on the other placements on the repeat panel?
+
+| Comparison | Gain | Improved /16 | 95% interval |
+|---|---:|---:|---:|
+| Selected vs weak | -0.09 | 6 | -0.36 to +0.20 |
+| Selected vs random | +0.33 | 9 | -0.09 to +0.89 |
+
+These exploratory breakdowns use unscaled focus errors. On the repeat panel, a positive reduction means the restored model came closer to the response of the 3.22B model. Each row contains only four pairs.
+
+| Repeat skill | Pairs | Prior error | Selected reduction | Weak reduction | Random reduction |
+|---|---:|---:|---:|---:|---:|
+| Arithmetic | 4 | 0.01113 | +0.00113 | -0.00015 | +0.00195 |
+| Ordering | 4 | 0.05832 | +0.01345 | +0.01143 | +0.00455 |
+| Coordinates | 4 | 0.01041 | +0.00033 | +0.00110 | +0.00074 |
+| Corrections | 4 | 0.03258 | +0.00113 | +0.00738 | -0.00455 |
+
+On the discovery panel, how closely did the separate reductions predict the joint result? The distance calculation is nonlinear. A mismatch alone cannot establish an interaction in the model.
+
+| Layers | Sum of four reductions | Observed joint reduction |
+|---|---:|---:|
+| selected | +0.01076 | +0.00429 |
+| weak | -0.00011 | +0.00232 |
+| random | +0.00691 | +0.00517 |
+
+### Does a printed answer drive the final decision?
+
+Each new panel begins with 48 questions. Include only those where the 3.22B model is still working after 384 tokens and the correct number appears in full. Both readers get that same prefix. In the changed version, all complete occurrences of that number become the answer to the paired question. Each reader then supplies its entire answer. Switch counts a previously correct answer that became its counterpart. Matched restricts this comparison to cases where we can alter the same number of other digits instead. Control counts switches for those unrelated changes.
+
+The last three columns use a separate assisted test. We supply the common leading digits, measure the change in the correct digit’s advantage, then measure the effects of swapping only late or early attention outputs. [See the design](ACTIVATIONS.md#is-the-late-attention-effect-just-reading-a-printed-answer).
+
+| Reader | Panel | Subset | Cases | Right | Changed right | Switch | Control | Logit shift | Late | Early |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B | 1 | All | 25 | 25 | 0 | 25 | – | +21.24 | +21.17 | +0.03 |
+| 3.22B | 1 | Matched | 20 | 20 | 0 | 20 | 0 | +21.16 | +21.12 | +0.02 |
+| 1.96B mixed | 1 | All | 25 | 25 | 0 | 25 | – | +18.65 | +18.51 | -0.00 |
+| 1.96B mixed | 1 | Matched | 20 | 20 | 0 | 20 | 0 | +18.93 | +18.79 | -0.01 |
+| 3.22B | 2 | All | 45 | 45 | 2 | 43 | – | +21.12 | +20.99 | -0.00 |
+| 3.22B | 2 | Matched | 25 | 25 | 1 | 24 | 0 | +21.34 | +21.21 | +0.01 |
+| 1.96B mixed | 2 | All | 45 | 43 | 2 | 41 | – | +17.75 | +17.61 | -0.01 |
+| 1.96B mixed | 2 | Matched | 25 | 25 | 1 | 24 | 0 | +18.14 | +17.95 | -0.01 |
+
+What happens on the same examples? Restrict to matched cases that both readers answered correctly before editing. The next four columns partition switches to the paired answer. Target only means the answer switched when the number changed and did not switch under the control. Shared counts the same target-only cases in both readers. Neither includes any other wrong answers. This conditional subset cannot estimate autonomous accuracy.
+
+| Panel | Reader | Both right | Target only | Control only | Both changes | Neither | Shared |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | 3.22B | 20 | 20 | 0 | 0 | 0 | 20 |
+| 1 | 1.96B mixed | 20 | 20 | 0 | 0 | 0 | 20 |
+| 2 | 3.22B | 25 | 24 | 0 | 0 | 1 | 24 |
+| 2 | 1.96B mixed | 25 | 24 | 0 | 0 | 1 | 24 |
+| Both | 3.22B | 45 | 44 | 0 | 0 | 1 | 44 |
+| Both | 1.96B mixed | 45 | 44 | 0 | 0 | 1 | 44 |
 
 ## Can the student carry a result into a second step?
 

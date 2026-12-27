@@ -107,6 +107,11 @@ class Prefix(unittest.TestCase):
         }
         with patch.object(p, "spec", return_value={}):
             p.validate(record)
+            from prefix_report import mapping
+
+            text = "\n".join(mapping(record))
+            self.assertIn("| Arithmetic | 4 | 0.50000 |", text)
+            self.assertIn("| selected | +1.85000 | +0.00000 |", text)
             data["map"]["1"].pop()
             self.assertRaises(ValueError, p.validate, record)
 
@@ -198,3 +203,106 @@ class Deployment(unittest.TestCase):
         self.assertEqual(values[:3], ["0.45000", "0.60000", "0.65000"])
         self.assertEqual(values[4], 1)
         self.assertRaises(ValueError, report.metrics, first, second[:1])
+
+
+class JointEffect(unittest.TestCase):
+    def test_logit_combination(self):
+        import prefix_interactions as j
+
+        a = torch.tensor([1.0, 0.0, 3.0])
+        self.assertTrue(torch.equal(j.combine(a, [a + 1, a + 3]), a + 4))
+        self.assertRaises(ValueError, j.combine, a, [])
+        self.assertEqual(len(j.fresh()), 32)
+        # Putting the same offset on every token leaves its probability unchanged.
+        prob = a.expand(2, 2, 2, 4, 3)
+        self.assertEqual(
+            j.discrepancy(prob, prob + 4, torch.ones((2, 2, 4), dtype=torch.bool)),
+            [0.0, 0.0],
+        )
+
+    def test_direction_and_rollback(self):
+        import prefix_interactions as j
+
+        small, parent = tiny()
+        before = [fingerprint(e.model) for e in (small, parent)]
+        batch = p.encode([[2, 34], [6, 3, 34]], [[4] * 22, [3] * 9], 0, "cpu")
+        with torch.inference_mode():
+            results = j.experiment(small, parent, batch, {"one": [0], "all": [0, 1, 2]})
+        one = j.gains(results["one"][0])
+        self.assertAlmostEqual(one[3], 0.0, 6)
+        self.assertAlmostEqual(one[4], 0.0, 6)
+        start, _, _, actual, _, reverse = results["all"][0]
+        self.assertEqual(actual, 0)
+        self.assertEqual(start, reverse)
+        self.assertEqual(before, [fingerprint(e.model) for e in (small, parent)])
+
+
+class Integration(unittest.TestCase):
+    def test_physical_checkpoints(self):
+        import tempfile
+        from pathlib import Path
+
+        import prefix_fit as f
+        from inquiry import write
+        from width_study import read
+
+        parent_source, parent = tiny()
+        with tempfile.TemporaryDirectory() as path:
+            root = Path(path)
+
+            def save_model(engine, where):
+                write(
+                    where / "export.json",
+                    {
+                        "digest": fingerprint(engine.model),
+                        "parameters": sum(w.numel() for w in engine.model.parameters()),
+                        "bytes": sum(
+                            w.numel() * w.element_size()
+                            for w in engine.model.parameters()
+                        ),
+                    },
+                )
+                torch.save(engine.model.state_dict(), where / "check.pt")
+
+            def reload(name):
+                other, _ = tiny()
+                other.model.load_state_dict(
+                    torch.load(root / name / "check.pt", weights_only=True)
+                )
+                return other, fingerprint(other.model)
+
+            save_model(parent_source, root / p.drift.SOURCE)
+            cfg = {
+                "source": fingerprint(parent_source.model),
+                "reference": fingerprint(parent.model),
+            }
+            metadata = {
+                "spec": cfg,
+                "digest": "test",
+                "sites": {"selected": [0, 1], "weak": [1, 2], "random": [0, 2]},
+            }
+            write(root / "effects.json", metadata)
+            batch = p.encode([[3, 34], [6, 3, 34]], [[4] * 22, [3] * 9], 0, "cpu")
+            with (
+                patch.object(f, "LAB", root),
+                patch.object(f, "DONE", root / "done.json"),
+                patch.object(p, "DONE", root / "effects.json"),
+                patch.object(p, "spec", return_value=cfg),
+                patch.object(p, "validate", return_value=metadata),
+                patch.object(p, "BATCH", 1),
+                patch.object(p, "questions", return_value=[1, 2]),
+                patch.object(p, "batches", return_value=[(batch, [22, 9])]),
+                patch.object(p, "load", return_value=(parent_source, parent)),
+                patch.object(f, "store", side_effect=save_model),
+                patch.object(f, "load_checked", side_effect=reload),
+                patch.dict(f.SETTINGS, rank=2, epochs=1),
+            ):
+                f.run()
+                for arm in f.ARMS:
+                    self.assertNotEqual(f.verified(arm), cfg["source"])
+                f.run()
+                target = f.folder("paired") / "study.json"
+                data = read(target)
+                data["targets"] = "stale"
+                write(target, data)
+                self.assertRaises(ValueError, f.verified, "paired")

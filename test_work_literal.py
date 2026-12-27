@@ -37,7 +37,26 @@ class MentionTests(unittest.TestCase):
         raw = "Answer is 10."
         inputs, eligible, count = variants(t, t.encode(raw), "10", "11")
         self.assertFalse(eligible)
-        self.assertEqual(count,1)
+        self.assertEqual(count, 1)
         self.assertEqual(inputs[0], inputs[2])
         self.assertIsNone(variants(t, t.encode("-10. 10"), "10", "11"))
         self.assertRaises(ValueError, variants, t, t.encode(raw), "10", "20")
+
+    def test_joint(self):
+        from work_literal_report import joint
+
+        def result(a, b, c="right"):
+            return {"responses": [c, a, b]}
+
+        left = result("mate", "right")
+        right = result("other", "mate")
+        both = result("mate", "mate")
+        none = result("other", "cut")
+        panel = {
+            "selected": [(i, i != 4, 1) for i in range(6)],
+            "parent": [left, right, both, none, left, left],
+            "base": [left, left, left, none, left, result("mate", "right", "other")],
+        }
+        rows = joint([panel, panel])
+        self.assertIn("| 4 | 1 | 1 | 1 | 1 | 1 |", rows[0])
+        self.assertIn("| 8 | 6 | 0 | 0 | 2 | 2 |", rows[-1])
