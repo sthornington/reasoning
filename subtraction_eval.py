@@ -2,6 +2,9 @@
 
 import argparse
 
+from conditional_swap import ARMS as MIXES
+from conditional_swap import SCAN, model
+from conditional_width import models as conditional_models
 from host_snapshot import fingerprint
 from inquiry import write
 from redistribute import EXTRA, GROUPS, LARGER, layout
@@ -25,6 +28,10 @@ def run(name):
         identity = path_for("teacher").name
     else:
         engine, identity = load_checked(name)
+        if name.startswith("mix_"):
+            _, raw_seed, arm = name.split("_")
+            if read(SCAN / raw_seed / "complete.json")["outputs"][arm] != identity:
+                raise ValueError("Unexpected weight transfer")
         if name.startswith("protect_"):
             _, raw_seed, arm = name.split("_")
             seed = int(raw_seed)
@@ -71,6 +78,8 @@ if __name__ == "__main__":
         choices=[
             "teacher",
             *(name for seed in SEEDS for name in names(seed)),
+            *(name for seed in SEEDS for name in conditional_models(seed)),
+            *(model(seed, arm) for seed in SEEDS for arm in MIXES),
             *(profile(seed, arm) for seed in SEEDS for arm in GROUPS + LARGER),
         ],
     )

@@ -81,6 +81,8 @@ def repair(seed, width, method, kind):
 
 
 def core_plan():
+    from conditional_width import ARMS as CONDITIONAL
+    from conditional_width import SIZE
     from redistribute import LARGER
     from redistribute import name as protected
 
@@ -98,6 +100,8 @@ def core_plan():
         for arm in LARGER:
             yield confirm(protected(seed, arm))
         yield confirm(f"sum_{seed}_ordinary")
+        for method in CONDITIONAL:
+            yield confirm(label(seed, SIZE, method))
         for method in ("context", "energy"):
             for kind in ("", "_soft", "_keys"):
                 yield confirm(label(seed, WIDTHS[0], method) + kind)
@@ -116,6 +120,8 @@ def core_plan():
 
 
 def plan():
+    from conditional_swap import jobs as swap_jobs
+    from conditional_width import jobs as conditional_jobs
     from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
     from policy_budget import jobs as budget_jobs
@@ -142,8 +148,18 @@ def plan():
                 fixed.extend(protection_tasks(seed, LARGER))
                 fixed.extend(protection_tasks(seed))
                 fixed.append(recheck(seed))
-                fixed.extend(policy_jobs(seed))
-                fixed.extend(policy_scan(seed))
+                fixed.extend(conditional_jobs(seed))
+                mixes = iter(swap_jobs(seed))
+                fixed.append(next(mixes))
+                fixed.append(next(mixes))
+                # Start mapping as soon as the within-label control is evaluated.
+                scan = iter(policy_scan(seed))
+                for comparison in policy_jobs(seed):
+                    fixed.append(comparison)
+                    if comparison.key == f"eval-policy_{seed}_shuffled":
+                        fixed.append(next(scan))
+                        fixed.extend(mixes)
+                fixed.extend(scan)
                 if seed == SEEDS[0]:
                     fixed.append(cross_job("teacher"))
                     fixed.append(next(budget_jobs(seed)))

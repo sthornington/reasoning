@@ -5,6 +5,9 @@ import json
 import time
 
 from activation_map import families, prepare
+from conditional_width import ARMS as CONDITIONAL
+from conditional_width import SIZE as CONDITIONAL_SIZE
+from conditional_width import choose
 from core_calibration import packed
 from core_fit import assign, backbone_of, layers_of, ntext, recover
 from depth_trial import panel
@@ -193,9 +196,14 @@ def narrow(seed, width, method, *, profile=None, name=None):
             down = layer.mlp.down_proj.weight
             norm = down.float().square().sum(0)
             energy = norm * gram.diagonal()
-            keep = select(
-                energy, contrast.to("cuda") * norm, size, method, seed * 100 + i
-            )
+            if method in CONDITIONAL:
+                if size != CONDITIONAL_SIZE or profile is not None:
+                    raise ValueError("Conditional pilot uses fixed widths")
+                keep = choose(down, gram, size, DAMPING, method, seed * 100 + i)
+            else:
+                keep = select(
+                    energy, contrast.to("cuda") * norm, size, method, seed * 100 + i
+                )
             indices = energy.topk(size).indices
             overlaps.append(torch.isin(keep, indices).sum().item())
             fixed = recover(down, gram, keep, DAMPING)
@@ -245,7 +253,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", choices=SEEDS, type=int)
     parser.add_argument("width", type=int, choices=WIDTHS, nargs="?")
-    parser.add_argument("method", choices=METHODS, nargs="?")
+    parser.add_argument("method", choices=METHODS + CONDITIONAL, nargs="?")
     args = parser.parse_args()
     if args.width is None:
         calibrate(args.seed)

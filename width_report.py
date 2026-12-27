@@ -3,8 +3,15 @@
 from dataclasses import asdict
 from datetime import datetime
 from functools import lru_cache
+from statistics import mean
 
 from challenge import challenge
+from conditional_swap import ARMS as MIXES
+from conditional_swap import MAP, SCAN, VERIFY, sources
+from conditional_swap import TITLES as MIX_TITLES
+from conditional_swap import model as mix
+from conditional_width import ARMS as CONDITIONAL
+from conditional_width import SIZE
 from extended_study import OUT as EXTENDED
 from extended_study import gated, models, tag
 from inquiry import ROOT as IQ
@@ -18,17 +25,22 @@ from route_report import routes
 from route_transfer import ROOT as ROUTES
 from route_transfer import SPLITS
 from skills_probe import digest
-from subtraction_report import PROTECTED
+from subtraction import EVAL as HIKING_SPLITS
+from subtraction import ROOT as SUB
+from subtraction import tasks
+from subtraction_report import PROTECTED, hiking_families
 from subtraction_report import results as subtraction
-from teacher_report import paired_questions, scores
+from teacher_report import by_family, paired_questions, scores, transitions
 from training_sets import sets
-from width_study import METHODS, ROOT, SEEDS, WIDTHS, label, parent, read
+from width_study import DAMPING, METHODS, ROOT, SEEDS, WIDTHS, label, parent, read
 
 TITLES = {
     "context": "Context",
     "random": "Random",
     "energy": "Energy",
     "shuffled": "Shuffled",
+    "conditional": "Conditional",
+    "permuted": "Permuted",
 }
 RECOVERY = {"": "", "_soft": " + distillation", "_keys": " + keys"}
 
@@ -38,9 +50,11 @@ def list_models():
         yield parent(seed), f"Parent · {seed}", seed
         for arm in LARGER:
             yield protected(seed, arm), f"{PROTECTED[arm]} · {seed}", seed
+        for arm in MIXES:
+            yield mix(seed, arm), f"Transfer {MIX_TITLES[arm].lower()} · {seed}", seed
         yield f"sum_{seed}_ordinary", f"Ordinary correction · {seed}", seed
         for width in WIDTHS:
-            for method in METHODS:
+            for method in METHODS + (CONDITIONAL if width == SIZE else ()):
                 for suffix in RECOVERY if method in ("context", "energy") else ("",):
                     yield (
                         label(seed, width, method) + suffix,
@@ -102,6 +116,207 @@ def development():
             + f" | {routes_data['single_ms']:.1f} | {routes_data['peak_gib']:.2f} |"
         )
     return rows
+
+
+def conditional_results():
+    doc = [
+        "## Which channels add information beyond the ones already kept?",
+        "",
+        "The 5,120-channel pilot fixes 3,840 channels in every layer using the energy ranking. Conditional fills the remaining 1,280 places by predicting how much each candidate alone would reduce squared output error after refitting the retained weights. Permuted shuffles those predictions among candidates. Energy keeps going down the original ranking. All use the same reconstruction. Individually useful channels may duplicate each other when selected together.",
+        "",
+        "Overlap measures how many retained channels also appear in the energy model. Hiking requires all four answers in a family. Lost and gained compare with the 3.22B parent. Missed counts successes of the 120B teacher that the export loses. These are reused development cases. The other capability scores and actual file sizes appear above.",
+        "",
+    ]
+    if not (SUB / "teacher/complete.json").exists():
+        return doc + ["Waiting for the teacher reference.", ""]
+    from infer import path_for
+
+    def verified(name, identity):
+        if read(SUB / name / "complete.json") != {"budget": 12, "identity": identity}:
+            raise ValueError("Unmatched arithmetic evaluation")
+        return hiking_families(SUB / name)[0]
+
+    teacher = verified("teacher", path_for("teacher").name)
+    lines, comparisons = [], []
+    for seed in SEEDS:
+        if not (SUB / parent(seed) / "complete.json").exists():
+            continue
+        base = read(ROOT / parent(seed) / "screen.json")
+        original = verified(parent(seed), base["digest"])
+        checked = {}
+        budget = None
+        for method in (*CONDITIONAL, "energy", "context"):
+            name = label(seed, SIZE, method)
+            if not (SUB / name / "complete.json").exists():
+                continue
+            record = read(ROOT / name / "export.json")
+            info = read(ROOT / name / "screen.json")
+            if budget is None:
+                budget = info["parameters"], info["bytes"]
+            if (
+                budget != (info["parameters"], info["bytes"])
+                or any(
+                    record[k] != info[k]
+                    for k in ("digest", "parameters", "bytes", "width")
+                )
+                or (
+                    record["parent"],
+                    record["width"],
+                    record["method"],
+                    record["damping"],
+                    record["seed"],
+                )
+                != (base["digest"], SIZE, method, DAMPING, seed)
+            ):
+                raise ValueError("Width comparison changed")
+            hits = verified(name, info["digest"])
+            _, exact, single = hiking_families(SUB / name)
+            checked[method] = hits
+            lines.append(
+                f"| {TITLES[method]} · {seed} | {record['overlap']:.1%} | {sum(hits.values())} | {lost(original, hits)} | {lost(hits, original)} | {lost(teacher, hits)} | {exact} | {single} |"
+            )
+        if "conditional" in checked:
+            test = checked["conditional"]
+            parts = {s: [k for k in test if k[0] == s] for s in HIKING_SPLITS}
+            earlier = sets()["dev"]
+
+            def reasoning(method, seed=seed, earlier=earlier):
+                data = read(ROOT / label(seed, SIZE, method) / "previous.json")
+                return scores(data, earlier)
+
+            for arm, control in checked.items():
+                if arm != "conditional":
+                    comparisons.append(
+                        transitions(
+                            control,
+                            test,
+                            parts,
+                            f"Hiking vs {TITLES[arm]} · {seed}",
+                        )
+                    )
+                    comparisons.append(
+                        transitions(
+                            reasoning(arm),
+                            reasoning("conditional"),
+                            by_family(earlier),
+                            f"Reasoning vs {TITLES[arm]} · {seed}",
+                        )
+                    )
+    if not lines:
+        return doc + ["Waiting for matched exports.", ""]
+    doc += [
+        f"The teacher solved {sum(teacher.values())} of {len(teacher)} families. The last two columns concern the 384 questions that require subtracting both days’ distances. Exact counts correct answers. One day counts answers that match subtracting just one day. This pattern alone cannot identify the calculation the model performed.",
+        "",
+        "| Model | Overlap | Hiking / 192 | Lost | Gained | Missed | Exact | One day |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+    if comparisons:
+        doc += [
+            "Paired changes favor Conditional when positive. Intervals use 5,000 resamples of hiking families by change in distance or earlier reasoning questions by domain. These intervals cover sampling variability within the benchmark. They do not account for trying multiple edits.",
+            "",
+            "| Comparison | Gained | Lost | Net points | 95% interval |",
+            "|---|---:|---:|---:|---:|",
+            *comparisons,
+            "",
+        ]
+    return doc
+
+
+def mixed_results():
+    import random
+
+    def interval(values):
+        if len(values) != 48:
+            raise ValueError("Missing replication cases")
+        rng = random.Random(151983)
+        draws = sorted(sum(rng.choices(values, k=48)) / 48 for _ in range(2000))
+        return f"{mean(values):+.2f} ({draws[50]:+.2f} to {draws[-51]:+.2f})"
+
+    lines, checks, differences = [], [], []
+    for seed in SEEDS:
+        path = SCAN / str(seed) / "complete.json"
+        if not path.exists():
+            continue
+        record = read(path)
+        info = [read(ROOT / x / "screen.json") for x in sources(seed)]
+        if (
+            record["parents"] != [x["digest"] for x in info]
+            or record["map"] != digest(tasks(MAP))
+            or record["replicate"] != digest(tasks(VERIFY))
+            or record["seed"] != seed
+        ):
+            raise ValueError("Changed inputs to transfer")
+        reference = hiking_families(SUB / sources(seed)[1])[0]
+        lines.append(
+            f"| All 26 · {seed} | All | {interval(record['gap'])} | {interval(record['gap'])} |"
+        )
+        for control in ("late", "random"):
+            deltas = []
+            for k in ("insert", "remove"):
+                paired = zip(
+                    record["groups"]["top"][k],
+                    record["groups"][control][k],
+                    strict=True,
+                )
+                deltas.append(interval([x - y for x, y in paired]))
+            differences.append(
+                f"| Selected minus {MIX_TITLES[control].lower()} · {seed} | {deltas[0]} | {deltas[1]} |"
+            )
+        for arm in MIXES:
+            values = record["groups"][arm]
+            sites = record["selected"][arm]
+            shown = ", ".join(map(str, sites)) if arm != "rest" else "Complement"
+            name = f"{MIX_TITLES[arm]} · {seed}"
+            lines.append(
+                f"| {name} | {shown} | {interval(values['insert'])} | {interval(values['remove'])} |"
+            )
+            folder = SUB / mix(seed, arm)
+            if not (folder / "complete.json").exists():
+                continue
+            export = read(ROOT / mix(seed, arm) / "screen.json")
+            if (
+                read(folder / "complete.json")
+                != {"budget": 12, "identity": record["outputs"][arm]}
+                or export["digest"] != record["outputs"][arm]
+                or any(export[k] != info[0][k] for k in ("bytes", "parameters"))
+            ):
+                raise ValueError("Transfer changed model or budget")
+            hits, exact, single = hiking_families(folder)
+            checks.append(
+                f"| {name} | {sum(hits.values())} | {lost(reference, hits)} | {lost(hits, reference)} | {exact} | {single} | {export['reason']} | {export['archive']} | {export['pairs']} |"
+            )
+    if not lines:
+        return []
+    out = [
+        "## Where does the change in arithmetic come from?",
+        "",
+        "The two exports have the same size. On 32 new shop problems we replace one feed-forward output in Energy with the output from Conditional on the same input. We select the six largest improvements in sensitivity to a sale of ten extra notebooks. We subtract the response to the same change when the question asks about the earlier day. The first seed fixes the choices.",
+        "",
+        "On 48 other families, insertion measures the effect of transferring the indicated feed-forward weights into Energy. Removal measures how much Conditional loses in the reverse exchange. Each number is a change in the logit margin between possible tens digits. The interval resamples families 2,000 times. We check that the transferred weights give exactly the same measured contrasts as substituting activations, then restore both original model fingerprints.",
+        "",
+        "| Blocks | Indices | Insertion (95%) | Removal (95%) |",
+        "|---|---|---:|---:|",
+        *lines,
+        "",
+        "These differences compare groups of equal size within each family. The intervals describe these fixed groups and do not include variation across different random selections.",
+        "",
+        "| Paired comparison | Insertion (95%) | Removal (95%) |",
+        "|---|---:|---:|",
+        *differences,
+        "",
+    ]
+    if not checks:
+        return out + ["Free responses from the reloaded exports are pending.", ""]
+    return out + [
+        "Free responses use the reloaded weights with no activation substitution. Lost and gained count changes from Conditional on the earlier hiking families. The complement row is also the result of replacing just the selected six blocks in Conditional with those from Energy.",
+        "",
+        "| Transfer | Hiking / 192 | Lost | Gained | Exact / 384 | One day / 384 | Reason / 283 | Archive / 120 | Routes / 320 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *checks,
+        "",
+    ]
 
 
 def confirmation():
@@ -252,7 +467,7 @@ def results():
         "Recovery uses the same 1,920 examples, batch order and query/value adapter rank. Keys use exact targets. Distillation puts half the loss on the same targets and half on the full output distribution of the 3.22B parent at temperature two. This isolates self-distillation during compression.",
         "",
     ]
-    doc += subtraction(grounded)
+    doc += conditional_results() + mixed_results() + subtraction(grounded)
     tests = confirmation()
     if tests:
         doc += [

@@ -9,7 +9,15 @@ from width_study import ROOT as WIDTH
 from width_study import label, parent
 
 ROOT = WIDTH / "subtraction"
-COUNTS = {"map": 32, "fit": 128, "replicate": 48, "test": 96, "unit": 96}
+COUNTS = {
+    "map": 32,
+    "fit": 128,
+    "replicate": 48,
+    "test": 96,
+    "unit": 96,
+    "difference": 32,
+    "repeat": 48,
+}
 SELECTION = 6
 ARMS = ("contrast", "ordinary", "shuffled", "random", "weak")
 EVAL = ("test", "unit")

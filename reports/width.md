@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 03:17 UTC-05:00, **train-policy_1917_shuffled** was running or queued. The last dispatch had 51 completed steps, 48 eligible including the current step, and 305 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 03:25 UTC-05:00, **eval-policy_1917_shuffled** was running or queued. The last dispatch had 59 completed steps, 60 eligible including the current step, and 321 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 ## Does narrowing preserve previous successes?
 
@@ -15,11 +15,67 @@ Each row requires an exported checkpoint, a separate reload and a parameter fing
 | 2.63B near uniform · 1917 | 2.626 | 5.253 | 268 | 9 | 87 | 60 | 102 | 8 | 36.9 | 5.54 |
 | 2.63B final six · 1917 | 2.626 | 5.253 | 271 | 10 | 91 | 61 | 97 | 14 | 37.1 | 5.60 |
 | 2.63B random six · 1917 | 2.626 | 5.253 | 273 | 9 | 78 | 72 | 102 | 8 | 36.3 | 5.60 |
+| Transfer selected six · 1917 | 2.448 | 4.895 | 266 | 14 | 96 | 57 | 95 | 15 | 34.6 | 5.19 |
 | Ordinary correction · 1917 | 2.448 | 4.895 | 272 | 11 | 81 | 68 | 93 | 18 | 34.1 | 5.19 |
 | Context · 5120 · 1917 | 2.448 | 4.895 | 272 | 11 | 73 | 77 | 93 | 18 | 34.8 | 5.20 |
 | Energy · 5120 · 1917 | 2.448 | 4.895 | 268 | 12 | 80 | 68 | 94 | 17 | 34.6 | 5.20 |
+| Conditional · 5120 · 1917 | 2.448 | 4.895 | 271 | 10 | 103 | 48 | 89 | 20 | 34.7 | 5.19 |
+| Permuted · 5120 · 1917 | 2.448 | 4.895 | 269 | 12 | 85 | 75 | 99 | 12 | 34.5 | 5.19 |
 
 Recovery uses the same 1,920 examples, batch order and query/value adapter rank. Keys use exact targets. Distillation puts half the loss on the same targets and half on the full output distribution of the 3.22B parent at temperature two. This isolates self-distillation during compression.
+
+## Which channels add information beyond the ones already kept?
+
+The 5,120-channel pilot fixes 3,840 channels in every layer using the energy ranking. Conditional fills the remaining 1,280 places by predicting how much each candidate alone would reduce squared output error after refitting the retained weights. Permuted shuffles those predictions among candidates. Energy keeps going down the original ranking. All use the same reconstruction. Individually useful channels may duplicate each other when selected together.
+
+Overlap measures how many retained channels also appear in the energy model. Hiking requires all four answers in a family. Lost and gained compare with the 3.22B parent. Missed counts successes of the 120B teacher that the export loses. These are reused development cases. The other capability scores and actual file sizes appear above.
+
+The teacher solved 192 of 192 families. The last two columns concern the 384 questions that require subtracting both days’ distances. Exact counts correct answers. One day counts answers that match subtracting just one day. This pattern alone cannot identify the calculation the model performed.
+
+| Model | Overlap | Hiking / 192 | Lost | Gained | Missed | Exact | One day |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Conditional · 1917 | 88.4% | 77 | 92 | 3 | 115 | 216 | 15 |
+| Permuted · 1917 | 82.0% | 28 | 140 | 2 | 164 | 101 | 36 |
+| Energy · 1917 | 100.0% | 2 | 164 | 0 | 190 | 13 | 209 |
+| Context · 1917 | 93.9% | 35 | 132 | 1 | 157 | 127 | 18 |
+
+Paired changes favor Conditional when positive. Intervals use 5,000 resamples of hiking families by change in distance or earlier reasoning questions by domain. These intervals cover sampling variability within the benchmark. They do not account for trying multiple edits.
+
+| Comparison | Gained | Lost | Net points | 95% interval |
+|---|---:|---:|---:|---:|
+| Hiking vs Permuted · 1917 | 54 | 5 | +25.5 | +18.8 to +32.8 |
+| Reasoning vs Permuted · 1917 | 43 | 25 | +6.4 | +0.7 to +12.0 |
+| Hiking vs Energy · 1917 | 75 | 0 | +39.1 | +32.3 to +45.8 |
+| Reasoning vs Energy · 1917 | 33 | 10 | +8.1 | +3.5 to +12.7 |
+| Hiking vs Context · 1917 | 48 | 6 | +21.9 | +15.1 to +28.6 |
+| Reasoning vs Context · 1917 | 44 | 14 | +10.6 | +5.7 to +15.5 |
+
+## Where does the change in arithmetic come from?
+
+The two exports have the same size. On 32 new shop problems we replace one feed-forward output in Energy with the output from Conditional on the same input. We select the six largest improvements in sensitivity to a sale of ten extra notebooks. We subtract the response to the same change when the question asks about the earlier day. The first seed fixes the choices.
+
+On 48 other families, insertion measures the effect of transferring the indicated feed-forward weights into Energy. Removal measures how much Conditional loses in the reverse exchange. Each number is a change in the logit margin between possible tens digits. The interval resamples families 2,000 times. We check that the transferred weights give exactly the same measured contrasts as substituting activations, then restore both original model fingerprints.
+
+| Blocks | Indices | Insertion (95%) | Removal (95%) |
+|---|---|---:|---:|
+| All 26 · 1917 | All | +2.35 (+1.50 to +3.21) | +2.35 (+1.50 to +3.21) |
+| Selected six · 1917 | 25, 21, 12, 10, 24, 17 | +3.68 (+2.77 to +4.59) | +3.99 (+3.12 to +4.84) |
+| Other twenty · 1917 | Complement | -1.63 (-2.27 to -0.96) | -1.32 (-2.04 to -0.62) |
+| Final six · 1917 | 20, 21, 22, 23, 24, 25 | +1.76 (+1.04 to +2.55) | +1.56 (+0.68 to +2.47) |
+| Random six · 1917 | 25, 18, 14, 9, 21, 1 | +1.53 (+0.81 to +2.24) | +1.75 (+1.00 to +2.48) |
+
+These differences compare groups of equal size within each family. The intervals describe these fixed groups and do not include variation across different random selections.
+
+| Paired comparison | Insertion (95%) | Removal (95%) |
+|---|---:|---:|
+| Selected minus final six · 1917 | +1.92 (+1.28 to +2.51) | +2.43 (+1.78 to +3.06) |
+| Selected minus random six · 1917 | +2.15 (+1.65 to +2.67) | +2.23 (+1.85 to +2.62) |
+
+Free responses use the reloaded weights with no activation substitution. Lost and gained count changes from Conditional on the earlier hiking families. The complement row is also the result of replacing just the selected six blocks in Conditional with those from Energy.
+
+| Transfer | Hiking / 192 | Lost | Gained | Exact / 384 | One day / 384 | Reason / 283 | Archive / 120 | Routes / 320 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Selected six · 1917 | 13 | 64 | 0 | 55 | 125 | 96 | 95 | 266 |
 
 ## Where does narrowing break subtraction?
 
