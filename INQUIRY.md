@@ -2,6 +2,14 @@
 
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
+## Can we shrink the model by protecting its response to a changed clue?
+
+We [removed 3,232 channels from each feed-forward layer](reports/cognition.md#which-changed-activations-should-survive-narrowing), cutting the 3.22B student to **2,447,539,200 parameters**, down 24.04%. We first reproduced all the feed-forward weights from the earlier 2.45B comparison. We then gave more weight to channels that respond when one premise changes. A second version used the same 6,400 observations per layer but contrasted unrelated questions of the same kind.
+
+On 32 new pairs, matching the changes reduced the error at sensitive positions by 0.135 percentage points against the unrelated control. Both panels favored matching on average, but only 16 of 32 pairs improved. The exploratory 95% interval runs from a 0.32-point improvement to a 0.04-point worsening. Against the earlier 2.45B file, the two panels disagreed about the direction. **We cannot yet identify a reliable advantage.**
+
+We verified that the temporary activation intervention reproduced the reloaded model’s scores and that removing it restored the source. On a [separate set of 16 pairs](reports/cognition.md#does-the-effect-depend-on-which-layers-we-replace), matching gave worse predictions than the unrelated control at the end of the question on 15 pairs. No pair improved at both the end of the question and the end of the supplied work. These measurements use supplied work from the 3.22B source. The goal remains independent performance against the 120B teacher.
+
 ## How much usable supervision did the 120B teacher give us?
 
 The [120B deduction test](reports/cognition.md#does-the-120b-teacher-solve-the-controls) asks when changing a single clue should change a decision and when it should leave the decision alone. Each group requires four correct answers. With 768 tokens per question the teacher solved 67 of 96 new questions and 13 of 24 complete groups. It answered every finished question correctly. The other 29 timed out.
@@ -31,6 +39,10 @@ The gain is concentrated on two-step problems. It occurred before adding any cor
 On the [24-token GPU tests](reports/cognition.md#can-a-smaller-file-still-use-the-same-tools), empty slots and random corrections each scored 96 routes against 81 for the original. Ranked and jointly fitted corrections each scored 85. They retained one or two more previous successes than the controls, but added only 11. None of the five models completed an autonomous search. With evidence supplied, the original and both targeted corrections each solved 13 of 24 tasks. Empty slots solved 15 and random corrections solved 16. The targeted corrections have yet to justify their use on this panel.
 
 The ranked corrections scored 41 of 180. Against empty slots they kept 38, lost nine and gained three. Changing the question slightly tells us more. On the same tables, ask the student to change just the start, then just the stopping point. Count a set only when all three answers are right. On this [exploratory check](reports/cognition.md#does-repacking-preserve-responses-to-both-instructions), the original solved six sets. Empty slots solved eight but kept only three of the six. Ranked corrections solved five and kept four. No file solved all four questions when we also changed both instructions together.
+
+The [separate activation experiment](reports/cognition.md#did-the-corrections-preserve-the-response-to-a-changed-premise) used 32 new pairs and the same partial work for both questions. Ranked corrections reduced error at sensitive positions by 0.264 percentage points compared with random corrections, with an exploratory 95% interval of 0.08 to 0.46. Joint corrections reduced it by 0.270 points, with an interval of 0.12 to 0.44. We verified that substituting the activation outputs exactly reproduced changing the weights.
+
+The ordering reversed when the files answered independently. Joint corrections scored 41 of 180, keeping 30 original successes and losing eight. Random corrections scored 47, keeping 31 and losing seven. Ranked corrections also scored 41. Moving the internal probabilities closer on supplied work did not translate to preserving more of the answers.
 
 ## Does the way we group weights matter?
 
@@ -67,6 +79,10 @@ A separate precision edit upgraded four projections chosen by their effects on t
 We then [let each layer choose its own order](ACTIVATIONS.md#should-every-layer-use-the-same-ordering) using 12 groups of three questions. Preserving the response to a changed starting letter favored grouping similar output weights in 19 of 26 layers. On 20 other families, the [combined weight edit](reports/cognition.md#can-each-layer-protect-the-effect-of-a-changed-premise) exactly matched the logits from the activation intervention. Both rollback checks passed.
 
 The reconstruction gave 16 correct first tokens out of 180 against nine for aligned Q2, 13 for minimizing total output error and seven after shuffling assignments. The proposed edit kept eight, lost one and added eight. Fifteen of its 16 successes came at six steps. No policy solved a complete three-start group. The scores use weights decoded into BF16 and must be checked separately on the exported files.
+
+The exported layer-by-layer order gave 17 correct CPU answers on the repeated panel against ten for aligned Q2. It retained eight, lost two and gained nine. It kept eight of 39 Q4 successes. Sixteen successes came at six steps. It lost every Q4 set that required both instructions.
+
+On the [separate GPU test](reports/cognition.md#how-much-survives-deployment), sorting every layer by activation energy scored 76 of 288 routes against 73 for aligned Q2. It lost 32 aligned successes and added 35. Reading with the evidence supplied fell from 20 of 24 to 12, losing eight and gaining none. Grouping similar output weights scored 49 routes and 19 reading tasks. Neither order solved an independent research task with the short deadline.
 
 ## What survived the 1.96B cut in live use?
 

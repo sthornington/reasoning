@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from functools import lru_cache
 
 import answer_reserve as reserve
+import contrast_width as contrast
 import ffn_order
 import ffn_residual
 import ffn_response
@@ -58,6 +59,8 @@ PREFIX = {"prefix-" + k: k for k in prefix_fit.ARMS}
 STUDENTS.update({k: prefix_fit.name(arm) for k, arm in PREFIX.items()})
 REPAIR = {"repair-" + k: k for k in ffn_residual.ARMS}
 STUDENTS.update(dict.fromkeys(REPAIR, ffn_residual.SOURCE))
+NARROW = {"narrow-" + k: k for k in contrast.STUDIES}
+STUDENTS.update({k: contrast.w.name(arm) for k, arm in NARROW.items()})
 
 
 def portable_format(role):
@@ -92,6 +95,11 @@ def model_id(role):
 
         if info != prefix_deploy.config(PREFIX[role])["weights"]:
             raise ValueError("Wrong conditional checkpoint")
+    if role in NARROW:
+        import trace_deploy
+
+        if info != trace_deploy.config(NARROW[role])["weights"]:
+            raise ValueError("Different calibrated model")
     return info["sha256"]
 
 
@@ -402,6 +410,17 @@ def trials(policies):
                     logic_deploy.tools.done(logic_deploy.key(source, arm)),
                 ]
             )
+        elif role in NARROW:
+            import trace_deploy as trace
+
+            requires.extend(
+                [
+                    path("core", "reserve"),
+                    path("teacher", "ordinary"),
+                    trace.tool.done(trace.tag(NARROW[role])),
+                    contrast.MARKER,
+                ]
+            )
         elif role in REPAIR:
             import residual_deploy as correction
 
@@ -435,7 +454,7 @@ def trials(policies):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("role", choices=("inputs", *LABELS, *LOGIC, *PREFIX, *REPAIR))
+    p.add_argument("role", choices=("inputs", *LABELS, *LOGIC, *PREFIX, *REPAIR, *NARROW))
     p.add_argument("mode", choices=MODES, nargs="?")
     a = p.parse_args()
     if a.role == "inputs":

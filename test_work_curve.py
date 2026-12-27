@@ -142,5 +142,8 @@ class CurveTests(unittest.TestCase):
         self.assertEqual(reversals(index, pairs, 96), (4, 2, 1, 1, 0, 0, 1, 1))
 
     def test_only_registered_q4_models(self):
-        self.assertEqual(len(w.candidates()), 10)
+        self.assertEqual(len(w.candidates()), 12)
+        self.assertLessEqual(
+            {"traced_contrast_5120", "traced_unrelated_5120"}, w.candidates().keys()
+        )
         self.assertLessEqual(w.candidates().keys(), rr.variants().keys())

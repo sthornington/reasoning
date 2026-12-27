@@ -97,14 +97,16 @@ def run(arm, mode):
 
 def jobs():
     from campaign import Work
+    from contrast_width import MARKER as contrast_verified
 
     for arm, name in MODELS.items():
+        validation = (contrast_verified,) if arm in w.CONTRAST else ()
         if arm != "source":
             yield Work(
                 "trace-convert-" + arm,
                 LAB / name / "portable" / (FMT + ".json"),
                 ("python3", "-u", "trace_deploy.py", arm, "prepare"),
-                (marker(arm),),
+                (marker(arm), *validation),
             )
         yield Work(
             "trace-direct-" + arm,
@@ -123,6 +125,7 @@ def jobs():
                 pr.TOKENS,
                 tool.done("base-q4"),
                 LAB / name / "portable" / (FMT + ".json"),
+                *validation,
                 *(
                     [marker(arm)]
                     if arm != "source"

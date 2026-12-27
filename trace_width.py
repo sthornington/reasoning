@@ -37,6 +37,8 @@ ARMS = {f"{k}_{w}": (k, w) for w in WIDTHS for k in KINDS_OF_INPUT}
 ORIGINAL_ARMS = dict(ARMS)
 MIXED = {f"mixed_{width}": ("mixed", width) for width in WIDTHS}
 ARMS.update(MIXED)
+CONTRAST = {k + "_5120": (k, 5120) for k in ("contrast", "unrelated")}
+ARMS.update(CONTRAST)
 
 
 def name(arm):
@@ -146,7 +148,7 @@ def encode(tok, query, extra):
     return ids, n, k
 
 
-def moments(engine):
+def moments(engine, *, capture=None):
     """Use identical broad calibration and equal position counts on each side."""
     import torch
 
@@ -183,6 +185,8 @@ def moments(engine):
         y.copy_(x)
     total = 0
     for query, extra in generate(engine, "fit"):
+        if capture is not None:
+            capture.append((query, extra))
         ids, n, k = encode(engine.tok, query, extra)
         regions = masks(n, k, ids.shape[1])
         total += int(k.sum())
@@ -388,11 +392,15 @@ def build(mixed=False):
 
 
 def validate(arm):
+    if arm in CONTRAST:
+        from contrast_width import spec as source_spec
+    else:
+        source_spec = spec
     saved = read(LAB / name(arm) / "trace.json")
     manifest = read(LAB / name(arm) / "export.json")
     if (
         read(done(arm)) != {"model": manifest["digest"], "experiment": digest(saved)}
-        or saved["spec"] != spec()
+        or saved["spec"] != source_spec()
         or saved["arm"] != arm
         or saved["positions"] <= 0
         or saved["parameters"] != manifest["parameters"]

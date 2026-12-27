@@ -189,6 +189,7 @@ def plan():
     import bit_map
     import bit_patch
     import channel_order
+    import contrast_width
     import deadline_extension
     import drift_fit
     import entry_rule
@@ -622,6 +623,7 @@ def plan():
                             )
                             fixed.append(ffn_response.job())
                             fixed.append(residual_probe.job())
+                            fixed.append(contrast_width.job())
                             early_logic = {
                                 j.key
                                 for j in logic
@@ -631,6 +633,20 @@ def plan():
                                 or "-original-" in j.key
                                 or j.key == "logic-inputs"
                             }
+                            # Get an early independent readout of the teacher fit.
+                            # Keep the substantially longer deadline tests paired.
+                            preview = {
+                                j.key
+                                for j in logic
+                                if j.key == "logic-inputs"
+                                or j.key.endswith("-original-direct")
+                                or (
+                                    "-paired" in j.key
+                                    and not j.key.endswith(("-reserve", "-regression"))
+                                )
+                            }
+                            fixed.extend(j for j in logic if j.key in preview)
+                            logic = [j for j in logic if j.key not in preview]
                             storage = list(bit_deploy.jobs())
                             fixed.extend(
                                 j
@@ -658,8 +674,21 @@ def plan():
                                 )
                                 for mode in live_reserve.MODES
                             }
+                            reserve_first = {
+                                "live-repair-pad-reserve",
+                                "live-repair-ranked-reserve",
+                            }
+                            fixed.extend(j for j in repairs if j.key in reserve_first)
                             fixed.extend(
-                                j for j in repairs if j.key.startswith("live-")
+                                live_reserve.trials(
+                                    (r, "reserve") for r in live_reserve.NARROW
+                                )
+                            )
+                            fixed.extend(
+                                j
+                                for j in repairs
+                                if j.key.startswith("live-")
+                                and j.key not in reserve_first
                             )
                             fixed.extend(
                                 j

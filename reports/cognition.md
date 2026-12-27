@@ -1090,6 +1090,40 @@ Changed premise minimizes the error in the response to a change. Absolute output
 | Absolute output | -0.1163 | +0.0873 | 13 | 7 | 2 | 6 | 0 |
 | Shuffled choices | +0.0998 | -1.2977 | 7 | 5 | 4 | 2 | 0 |
 
+### How much survives deployment?
+
+The same 3.43B checkpoint supplies every file. Each answer has 24 tokens. Research uses a frozen set of sources and tools. Reading supplies the sources with the shorter instructions and an example. Original and Compact count independent research under two sets of instructions. GPU MiB sums the model, compute and cache buffers for the tool server. Seconds cover the 288 routing calls in batches, excluding model startup. A dash marks missing timing.
+
+| File | Bytes | GPU MiB | Seconds | Routes /288 | Reading /24 | Original /24 | Compact /24 | Pairs /112 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.43B Q4 reference | 2,146,507,680 | 3,344 | 7.0 | 101 | 18 | 0 | 0 | 7 |
+| Aligned Q2 | 1,228,004,352 | 2,468 | 7.0 | 73 | 20 | 0 | 0 | 3 |
+| Four mapped | 1,254,546,432 | 2,493 | 7.0 | 77 | 18 | 0 | 0 | 4 |
+| Four random | 1,254,546,432 | 2,493 | 7.0 | 74 | 21 | 0 | 0 | 3 |
+| Four weak | 1,254,546,432 | 2,493 | 6.9 | 66 | 20 | 0 | 0 | 4 |
+| Shuffled Q2 | 1,228,004,352 | 2,468 | 7.0 | 44 | 17 | 0 | 0 | 4 |
+| Activation energy | 1,228,004,352 | 2,468 | 7.0 | 76 | 12 | 0 | 0 | 6 |
+| Weight profiles | 1,228,004,352 | 2,468 | 7.0 | 49 | 19 | 0 | 0 | 3 |
+
+The next table follows individual successes of the 3.43B Q4 reference. Kept and Lost partition those successes. New counts answers the reference missed.
+
+| File | Routes kept | Lost | New | Reading kept | Lost | New | Original kept | Lost | New | Compact kept | Lost | New | Pairs kept | Lost | New |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Aligned Q2 | 44 | 57 | 29 | 18 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 0 |
+| Four mapped | 49 | 52 | 28 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 1 |
+| Four random | 48 | 53 | 26 | 18 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 0 |
+| Four weak | 48 | 53 | 18 | 18 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 1 |
+| Shuffled Q2 | 27 | 74 | 17 | 12 | 6 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 3 | 0 |
+| Activation energy | 46 | 55 | 30 | 12 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 3 | 2 |
+| Weight profiles | 41 | 60 | 8 | 18 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 0 |
+
+At the same file size, which successes did each ordering keep from aligned Q2? The two random controls show what changes when individual units move or whole blocks move together.
+
+| Ordering | Routes kept | Lost | New | Reading kept | Lost | New | Original kept | Lost | New | Compact kept | Lost | New | Pairs kept | Lost | New |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Activation energy | 41 | 32 | 35 | 12 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 3 |
+| Weight profiles | 32 | 41 | 17 | 18 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+
 ### Reasoning under the same 768-token cap
 
 These are ordinary generations from standalone files on the original panel. The 120B teacher solved 96 pairs and 24 games. Seconds sum generation calls for reasoning and interactive play. They exclude separate readout tests, loading and startup. Buffer totals use the reasoning server. The 1.96B file starts from a different trained checkpoint and provides a storage comparison.
@@ -1125,6 +1159,8 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | repeat | Dispersed energy | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 2 | 0 | 9 |
 | repeat | Random units | 1,228,004,352 | – | 2 | 180 | 2 | 0 | 2 | 0 | 0 |
 | repeat | Whole blocks | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 0 | 0 | 11 |
+| repeat | Changed premise | 1,228,004,352 | – | 17 | 180 | 17 | 0 | 1 | 0 | 16 |
+| repeat | Absolute output | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 0 | 0 | 11 |
 | fresh | Aligned Q2 | 1,228,004,352 | – | 12 | 180 | 12 | 0 | 0 | 0 | 12 |
 | fresh | Four mapped | 1,254,546,432 | – | 18 | 180 | 18 | 0 | 0 | 0 | 18 |
 | fresh | Four weak | 1,254,546,432 | – | 13 | 180 | 13 | 0 | 0 | 0 | 13 |
@@ -1132,6 +1168,8 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | fresh | Shuffled Q2 | 1,228,004,352 | – | 11 | 179 | 11 | 0 | 2 | 0 | 9 |
 | fresh | 3.43B Q4 reference | 2,146,507,680 | – | 42 | 180 | 42 | 0 | 16 | 6 | 20 |
 | fresh | Activation energy | 1,228,004,352 | – | 14 | 180 | 14 | 0 | 0 | 0 | 14 |
+| fresh | Weight profiles | 1,228,004,352 | – | 4 | 180 | 4 | 0 | 1 | 0 | 3 |
+| fresh | Dispersed energy | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 2 | 0 | 9 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
@@ -1148,6 +1186,8 @@ How often did two or three different correct answers follow a change to one inst
 | repeat | Dispersed energy | 0 | 0 | 1 | 0 |
 | repeat | Random units | 1 | 0 | 0 | 0 |
 | repeat | Whole blocks | 0 | 0 | 0 | 0 |
+| repeat | Changed premise | 0 | 0 | 0 | 0 |
+| repeat | Absolute output | 0 | 0 | 0 | 0 |
 | fresh | Aligned Q2 | 1 | 0 | 0 | 0 |
 | fresh | Four mapped | 3 | 0 | 0 | 0 |
 | fresh | Four weak | 2 | 0 | 0 | 0 |
@@ -1155,6 +1195,8 @@ How often did two or three different correct answers follow a change to one inst
 | fresh | Shuffled Q2 | 2 | 0 | 1 | 0 |
 | fresh | 3.43B Q4 reference | 4 | 0 | 8 | 0 |
 | fresh | Activation energy | 1 | 0 | 0 | 0 |
+| fresh | Weight profiles | 0 | 0 | 0 | 0 |
+| fresh | Dispersed energy | 2 | 0 | 0 | 0 |
 
 Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
 
@@ -1171,6 +1213,9 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | repeat | Aligned Q2 | Dispersed energy | 7 | 3 | 4 | +0.56 | -1.67 to +2.78 |
 | repeat | Aligned Q2 | Random units | 0 | 10 | 2 | -4.44 | -7.22 to -1.67 |
 | repeat | Aligned Q2 | Whole blocks | 10 | 0 | 1 | +0.56 | +0.00 to +1.67 |
+| repeat | Aligned Q2 | Changed premise | 8 | 2 | 9 | +3.89 | +1.11 to +6.67 |
+| repeat | Aligned Q2 | Absolute output | 7 | 3 | 4 | +0.56 | -1.67 to +2.78 |
+| repeat | Absolute output | Changed premise | 9 | 2 | 8 | +3.33 | +0.56 to +6.11 |
 | repeat | Whole blocks | Activation energy | 7 | 4 | 11 | +3.89 | +0.00 to +7.78 |
 | repeat | Whole blocks | Weight profiles | 5 | 6 | 3 | -1.67 | -3.89 to +0.56 |
 | repeat | Whole blocks | Dispersed energy | 7 | 4 | 4 | +0.00 | -2.78 to +2.78 |
@@ -1185,6 +1230,10 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | fresh | 3.43B Q4 reference | Aligned Q2 | 4 | 38 | 8 | -16.67 | -21.11 to -12.22 |
 | fresh | 3.43B Q4 reference | Four mapped | 7 | 35 | 11 | -13.33 | -18.33 to -8.89 |
 | fresh | Aligned Q2 | Activation energy | 6 | 6 | 8 | +1.11 | -2.22 to +3.89 |
+| fresh | Aligned Q2 | Weight profiles | 3 | 9 | 1 | -4.44 | -7.78 to -1.67 |
+| fresh | Aligned Q2 | Dispersed energy | 7 | 5 | 4 | -0.56 | -3.33 to +2.22 |
+| fresh | Activation energy | Dispersed energy | 5 | 9 | 6 | -1.67 | -5.00 to +1.67 |
+| fresh | Activation energy | Weight profiles | 3 | 11 | 1 | -5.56 | -7.78 to -3.33 |
 
 Which Q4 answers survived lower precision? Only examples solved by the full Q4 file count here. The last two columns compare against aligned Q2 on that subset. The depth breakdown is exploratory.
 
@@ -1200,12 +1249,16 @@ Which Q4 answers survived lower precision? Only examples solved by the full Q4 f
 | repeat | Dispersed energy | 39 | 4 | 1 | 0 | 3 | 2 | 2 |
 | repeat | Random units | 39 | 0 | 0 | 0 | 0 | 0 | 4 |
 | repeat | Whole blocks | 39 | 5 | 0 | 0 | 5 | 1 | 0 |
+| repeat | Changed premise | 39 | 8 | 1 | 0 | 7 | 5 | 1 |
+| repeat | Absolute output | 39 | 2 | 0 | 0 | 2 | 0 | 2 |
 | fresh | Aligned Q2 | 42 | 4 | 0 | 0 | 4 | 0 | 0 |
 | fresh | Four mapped | 42 | 7 | 0 | 0 | 7 | 3 | 0 |
 | fresh | Four weak | 42 | 5 | 0 | 0 | 5 | 1 | 0 |
 | fresh | Four random | 42 | 2 | 0 | 0 | 2 | 0 | 2 |
 | fresh | Shuffled Q2 | 42 | 4 | 0 | 0 | 4 | 4 | 4 |
 | fresh | Activation energy | 42 | 10 | 0 | 0 | 10 | 7 | 1 |
+| fresh | Weight profiles | 42 | 1 | 0 | 0 | 1 | 0 | 3 |
+| fresh | Dispersed energy | 42 | 4 | 0 | 0 | 4 | 1 | 1 |
 
 ### Does sorting preserve responses to both instructions?
 
@@ -1228,6 +1281,8 @@ Kept, lost and new compare identical trios against 3.43B Q4. Four counts complet
 | repeat | Dispersed energy | 0 | 0 | 0 | 9 | 0 | 0 |
 | repeat | Random units | 0 | 0 | 0 | 9 | 0 | 0 |
 | repeat | Whole blocks | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Changed premise | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Absolute output | 0 | 0 | 0 | 9 | 0 | 0 |
 | fresh | Aligned Q2 | 0 | 0 | 0 | 2 | 0 | 0 |
 | fresh | Four mapped | 0 | 0 | 0 | 2 | 0 | 0 |
 | fresh | Four weak | 0 | 0 | 0 | 2 | 0 | 0 |
@@ -1235,6 +1290,8 @@ Kept, lost and new compare identical trios against 3.43B Q4. Four counts complet
 | fresh | Shuffled Q2 | 0 | 0 | 0 | 2 | 0 | 0 |
 | fresh | 3.43B Q4 reference | 2 | 2 | 2 | 0 | 0 | 0 |
 | fresh | Activation energy | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Weight profiles | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Dispersed energy | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ## Can unused channel slots carry a correction?
 
@@ -1266,6 +1323,32 @@ Each file ran twice on three GB10 CPU threads with the second pass in reverse or
 | Random corrections | 2,440.5 | 2,440.5 | 5.054 | 5.358 |
 | Joint corrections | 2,440.5 | 2,440.5 | 5.141 | 5.343 |
 
+### Did the corrections preserve the response to a changed premise?
+
+On each panel of 16 new pairs we crossed each question with both versions of the original model’s generated work. Distance is total variation from the original on individual questions. Change measures the error in the response to a changed premise. Focus restricts it to the four most sensitive positions per prefix. Lower is better. Improved counts pairs with smaller focus error than empty slots.
+
+| File | Panel | Distance | Change | Focus | Improved /16 |
+|---|---:|---:|---:|---:|---:|
+| Empty slots | 1 | 0.05173 | 0.00496 | 0.01865 | – |
+| Empty slots | 2 | 0.04663 | 0.00533 | 0.02031 | – |
+| Ranked corrections | 1 | 0.03195 | 0.00453 | 0.01642 | 10 |
+| Ranked corrections | 2 | 0.02900 | 0.00433 | 0.01562 | 13 |
+| Random corrections | 1 | 0.05150 | 0.00504 | 0.01858 | 8 |
+| Random corrections | 2 | 0.04653 | 0.00486 | 0.01874 | 11 |
+| Joint corrections | 1 | 0.03543 | 0.00442 | 0.01544 | 11 |
+| Joint corrections | 2 | 0.03190 | 0.00458 | 0.01648 | 11 |
+
+For each matched pair, subtract the first model’s error from the second at the four most sensitive positions per prefix. Negative values favor the second model. Changes are in percentage points. The exploratory 95% intervals resample 32 complete pairs 2,000 times.
+
+| From | To | Improved /32 | Panel 1 | Panel 2 | Mean | 95% interval |
+|---|---|---:|---:|---:|---:|---:|
+| Empty slots | Ranked corrections | 23 | -0.223 | -0.469 | -0.346 | -0.55 to -0.16 |
+| Random corrections | Ranked corrections | 20 | -0.216 | -0.312 | -0.264 | -0.46 to -0.08 |
+| Random corrections | Joint corrections | 23 | -0.314 | -0.226 | -0.270 | -0.44 to -0.12 |
+| Ranked corrections | Joint corrections | 17 | -0.098 | +0.086 | -0.006 | -0.16 to +0.12 |
+
+This probe uses weights decoded into BF16. The output interventions and physical weight changes had identical logits. We verified both rollbacks. These are controlled comparisons on supplied work. Autonomous tests use the actual files.
+
 ### Which direct answers survive repacking?
 
 Fresh and repeat use the same three-token protocol and 20 families per panel as the [3.43B comparisons](#do-precision-choices-survive-a-single-user-export). The parent here is the 3.22B student. Seconds sum single-request generation times on three CPU threads during other research. These timings include contention.
@@ -1275,6 +1358,8 @@ Fresh and repeat use the same three-token protocol and 20 families per panel as 
 | fresh | Original 3.22B Q4 | 180 | 38 | 2 | 16 | 4 | 18 | 371.4 |
 | fresh | Empty slots | 180 | 47 | 4 | 26 | 2 | 19 | 309.9 |
 | fresh | Ranked corrections | 180 | 41 | 3 | 21 | 2 | 18 | 273.2 |
+| fresh | Random corrections | 180 | 47 | 4 | 25 | 4 | 18 | 290.4 |
+| fresh | Joint corrections | 180 | 41 | 3 | 19 | 3 | 19 | 306.1 |
 
 Here we follow each original success and resample whole families for the exploratory 95% intervals.
 
@@ -1282,7 +1367,12 @@ Here we follow each original success and resample whole families for the explora
 |---|---|---|---:|---:|---:|---:|---|
 | fresh | Original 3.22B Q4 | Empty slots | 31 | 7 | 16 | +5.00 | +1.67 to +8.89 |
 | fresh | Original 3.22B Q4 | Ranked corrections | 31 | 7 | 10 | +1.67 | -1.67 to +5.00 |
+| fresh | Original 3.22B Q4 | Random corrections | 31 | 7 | 16 | +5.00 | +1.67 to +8.33 |
+| fresh | Original 3.22B Q4 | Joint corrections | 30 | 8 | 11 | +1.67 | -2.22 to +5.00 |
 | fresh | Empty slots | Ranked corrections | 38 | 9 | 3 | -3.33 | -6.67 to -0.56 |
+| fresh | Empty slots | Random corrections | 45 | 2 | 2 | +0.00 | -3.33 to +3.33 |
+| fresh | Empty slots | Joint corrections | 37 | 10 | 4 | -3.33 | -6.11 to -0.56 |
+| fresh | Ranked corrections | Joint corrections | 38 | 3 | 3 | +0.00 | -1.67 to +1.67 |
 
 The exploratory depth breakdown follows correct answers from the original 3.22B file. Full triples count groups in which all three starting letters led to correct replies.
 
@@ -1296,6 +1386,14 @@ The exploratory depth breakdown follows correct answers from the original 3.22B 
 | fresh | Ranked corrections | Four steps | 1 | 3 | 1 |
 | fresh | Ranked corrections | Six steps | 14 | 4 | 4 |
 | fresh | Ranked corrections | Full triples | 2 | 0 | 1 |
+| fresh | Random corrections | Two steps | 16 | 0 | 9 |
+| fresh | Random corrections | Four steps | 3 | 1 | 1 |
+| fresh | Random corrections | Six steps | 12 | 6 | 6 |
+| fresh | Random corrections | Full triples | 2 | 0 | 2 |
+| fresh | Joint corrections | Two steps | 14 | 2 | 5 |
+| fresh | Joint corrections | Four steps | 2 | 2 | 1 |
+| fresh | Joint corrections | Six steps | 14 | 4 | 5 |
+| fresh | Joint corrections | Full triples | 2 | 0 | 1 |
 
 ### Does repacking preserve responses to both instructions?
 
@@ -1310,6 +1408,8 @@ Kept, lost and new compare identical trios against 3.22B Q4. Four counts complet
 | fresh | Original 3.22B Q4 | 4 | 6 | 6 | 0 | 0 | 0 |
 | fresh | Empty slots | 5 | 8 | 3 | 3 | 5 | 0 |
 | fresh | Ranked corrections | 4 | 5 | 4 | 2 | 1 | 0 |
+| fresh | Random corrections | 6 | 9 | 3 | 3 | 6 | 0 |
+| fresh | Joint corrections | 4 | 5 | 3 | 3 | 2 | 0 |
 
 ### Can a smaller file still use the same tools?
 
@@ -1337,6 +1437,56 @@ The original 3.22B file and all corrections use the same 24-token limits. Read s
 | Joint corrections | Search | 0 | 0 | 0 | 0 | 0 |
 | Joint corrections | Search with example | 0 | 0 | 0 | 0 | 0 |
 | Joint corrections | Short pairs | 4 | 5 | 4 | 0 | 1 |
+
+### Which changed activations should survive narrowing?
+
+We [cut each feed-forward layer from 8,352 channels to 5,120](ACTIVATIONS.md#can-matched-activation-changes-guide-physical-removal). All three models have 2,447,539,200 text parameters. Mixed is the earlier fit. Contrast and Unrelated add 6,400 activation differences per layer with identical total weight. Only the pairing changes.
+
+Two new panels have 16 pairs each. The original student supplies partial work for both versions of the question. Distance measures total variation from its predictions. Change measures error in the response to changing the question while holding the work fixed. Focus uses the four most sensitive positions per prefix. Lower is better. Each activation substitution had to match the standalone native weights exactly, with rollback checked separately.
+
+| Edit | Panel | Distance | Change | Focus |
+|---|---:|---:|---:|---:|
+| Mixed · 5120 | 1 | 0.08461 | 0.00579 | 0.02235 |
+| Mixed · 5120 | 2 | 0.08326 | 0.00592 | 0.02148 |
+| Contrast · 5120 | 1 | 0.08688 | 0.00553 | 0.02293 |
+| Contrast · 5120 | 2 | 0.08249 | 0.00575 | 0.01975 |
+| Unrelated · 5120 | 1 | 0.08408 | 0.00595 | 0.02455 |
+| Unrelated · 5120 | 2 | 0.08490 | 0.00545 | 0.02084 |
+
+For each matched pair, subtract the first model’s error from the second at the four most sensitive positions per prefix. Negative values favor the second model. Changes are in percentage points. The exploratory 95% intervals resample 32 complete pairs 2,000 times.
+
+| From | To | Improved /32 | Panel 1 | Panel 2 | Mean | 95% interval |
+|---|---|---:|---:|---:|---:|---:|
+| Mixed · 5120 | Contrast · 5120 | 18 | +0.058 | -0.173 | -0.057 | -0.22 to +0.09 |
+| Mixed · 5120 | Unrelated · 5120 | 14 | +0.220 | -0.064 | +0.078 | -0.07 to +0.25 |
+| Unrelated · 5120 | Contrast · 5120 | 16 | -0.162 | -0.109 | -0.135 | -0.32 to +0.04 |
+
+### Does the effect depend on which layers we replace?
+
+In a separate 16-pair check, substitute layers 0–8, 9–17, 18–25 or all 26 together into the 3.22B model. Compare the resulting total variation from the original at the end of the prompt and after the supplied work. Each difference subtracts the named control from Contrast, in percentage points. Negative values favor Contrast. Both counts pairs with lower error at both positions. Intervals resample the 16 pairs.
+
+| Control | Layers | Prompt | 95% interval | Work | 95% interval | Both /16 |
+|---|---|---:|---:|---:|---:|---:|
+| Mixed · 5120 | Early | -1.409 | -2.18 to -0.59 | +1.158 | -0.69 to +3.70 | 3 |
+| Mixed · 5120 | Middle | +1.843 | +0.99 to +2.75 | -1.572 | -3.82 to -0.12 | 3 |
+| Mixed · 5120 | Late | +0.791 | +0.21 to +1.41 | -0.408 | -1.21 to +0.23 | 0 |
+| Mixed · 5120 | All | -0.957 | -1.92 to -0.09 | +0.002 | -2.08 to +2.18 | 7 |
+| Unrelated · 5120 | Early | +3.934 | +3.34 to +4.57 | -0.820 | -3.60 to +1.59 | 0 |
+| Unrelated · 5120 | Middle | +2.589 | +1.66 to +3.59 | -0.790 | -1.87 to -0.01 | 0 |
+| Unrelated · 5120 | Late | +0.688 | -0.09 to +1.48 | -0.181 | -0.92 to +0.55 | 1 |
+| Unrelated · 5120 | All | +2.248 | +1.47 to +3.13 | -0.671 | -3.38 to +1.84 | 0 |
+
+### Can the narrower files still use tools?
+
+Compare the 3.22B source with each standalone Q4 export at 24 tokens per call. Read supplies the evidence, while each search condition requires independent tool use.
+
+| Model | Test | Source | Edited | Kept | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|
+| Mixed · 5120 | Routes | 81 | 45 | 17 | 64 | 28 |
+| Mixed · 5120 | Read | 13 | 12 | 7 | 6 | 5 |
+| Mixed · 5120 | Search | 0 | 0 | 0 | 0 | 0 |
+| Mixed · 5120 | Search with example | 0 | 0 | 0 | 0 | 0 |
+| Mixed · 5120 | Short pairs | 4 | 5 | 4 | 0 | 1 |
 
 ## Why do logic decisions still fail?
 
@@ -3397,6 +3547,8 @@ Start at the first 3.22B model. [Calibrate narrow feed-forward blocks](ACTIVATIO
 | Generated · 3072 | 1,956,805,632 | 12,288 | 0.6287 | 0.0851 | 0.2734 | 0.0636 | 0.1516 | 0.0698 | 0.6340 | 0.2280 |
 | Mixed · 5120 | 2,447,539,200 | 12,288 | 0.1228 | 0.0430 | 0.0510 | 0.0373 | 0.0330 | 0.0749 | 0.1603 | 0.0874 |
 | Mixed · 3072 | 1,956,805,632 | 12,288 | 0.2462 | 0.0757 | 0.0829 | 0.0578 | 0.0479 | 0.0662 | 0.3279 | 0.1988 |
+| Contrast · 5120 | 2,447,539,200 | 12,288 | 0.1087 | 0.0546 | 0.0694 | 0.0216 | 0.0409 | 0.0708 | 0.1507 | 0.0874 |
+| Unrelated · 5120 | 2,447,539,200 | 12,288 | 0.0694 | 0.0628 | 0.0435 | 0.0295 | 0.0340 | 0.0726 | 0.1282 | 0.0942 |
 
 ### Which positions benefit from calibration on generated tokens?
 

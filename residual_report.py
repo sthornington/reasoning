@@ -50,6 +50,8 @@ def corrections(records):
 
 
 def paired_probe():
+    from contrast_report import contrasts
+
     if not probe.MARKER.is_file():
         return []
     results = probe.verified(read(probe.MARKER))
@@ -78,6 +80,16 @@ def paired_probe():
         "|---|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        *contrasts(
+            results,
+            r.ARMS,
+            [
+                ("pad", "ranked"),
+                ("random", "ranked"),
+                ("random", "fit"),
+                ("ranked", "fit"),
+            ],
+        ),
         "This probe uses weights decoded into BF16. The output interventions and physical weight changes had identical logits. We verified both rollbacks. These are controlled comparisons on supplied work. Autonomous tests use the actual files.",
         "",
     ]
