@@ -39,10 +39,14 @@ def equivalent(before, after):
 
 @cache
 def cases():
-    rng = random.Random(SEED)
+    return make_cases(SEED, N, "matched")
+
+
+def make_cases(seed, count, tag):
+    rng = random.Random(seed)
     rows = []
-    for i in range(N):
-        family = list(v.family(f"matched-{i}", rng, (2, 5, 6)))
+    for i in range(count):
+        family = list(v.family(f"{tag}-{i}", rng, (2, 5, 6)))
         other = equivalent(family[0].prefix, family[1].prefix)
         for orig, edit in zip(family[::2], family[1::2], strict=True):
             rows.extend(
@@ -68,7 +72,7 @@ def cases():
         for q in v.r.panel(split)
     }
     if (
-        len(rows) != N * 18
+        len(rows) != count * 18
         or len({q.prompt for q in rows}) != len(rows)
         or len({q.uid for q in rows}) != len(rows)
         or old.intersection(q.prefix for q in rows)

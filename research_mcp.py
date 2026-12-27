@@ -194,7 +194,9 @@ def peak_event(month: str) -> str:
 if __name__ == "__main__":
     from mcp.server.fastmcp import FastMCP
 
+    from held_catalog import lookup_card
+
     server = FastMCP("Reasoning Lab reference tools", log_level="WARNING")
-    for tool in (search_facts, search_web, search_papers, peak_event):
+    for tool in (search_facts, search_web, search_papers, peak_event, lookup_card):
         server.add_tool(tool)
     server.run(transport="stdio")

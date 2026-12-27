@@ -198,6 +198,8 @@ def plan():
     import evidence_choice
     import ffn_order
     import ffn_response
+    import held_rules
+    import held_sources
     import interchange_export
     import interchange_fit
     import live_reserve
@@ -753,7 +755,16 @@ def plan():
                                 "live-selective-core-selective-reserve",
                             }
                             fixed.extend(j for j in selective if j.key in early_live)
+                            records = [*held_sources.jobs(), *held_rules.jobs()]
+                            fixed.extend(
+                                j
+                                for j in records
+                                if j.key.endswith(("-inputs", "-build", "-direct"))
+                            )
                             fixed.extend(j for j in tools if j.key == "choice-teacher")
+                            fixed.extend(
+                                j for j in records if j.key.endswith("-teacher")
+                            )
                             sorted_reference = "live-distilled-energy-reserve"
                             fixed.extend(
                                 j for j in trained if j.key == sorted_reference
@@ -763,6 +774,9 @@ def plan():
                                 live_reserve.trials(
                                     (k, "reserve") for k in early_layouts
                                 )
+                            )
+                            fixed.extend(
+                                j for j in records if j.key.endswith("-deliberating")
                             )
                             fixed.extend(
                                 j for j in tools if j.key.endswith("-deliberating")

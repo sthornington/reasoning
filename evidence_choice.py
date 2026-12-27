@@ -32,9 +32,9 @@ def questions():
     ]
 
 
-def source_text(catalog, kind, key):
+def source_text(catalog, kind, key, directory=task):
     if kind == "facts":
-        return task.CARDS[task.TOPICS.index(key)]
+        return directory.CARDS[directory.TOPICS.index(key)]
     if kind != "web" or key not in catalog:
         raise ValueError("Unrecognized source")
     r = catalog[key]
@@ -65,14 +65,14 @@ def keys(q):
     return {"facts": q["name"], "web": q["month"]}
 
 
-def prompt(q, history, catalog):
+def prompt(q, history, catalog, directory=task):
     lines = [q["q"]]
     for kind, key in keys(q).items():
         if kind not in NEEDS[q["need"]]:
-            lines.append(source_text(catalog, kind, key))
+            lines.append(source_text(catalog, kind, key, directory))
     for kind, key in history:
         lines.append("Action " + ("FACT " if kind == "facts" else "WEB ") + key)
-        lines.append(source_text(catalog, kind, key))
+        lines.append(source_text(catalog, kind, key, directory))
     lines.append(f"Lookups remaining: {2 - len(history)}. Next action?")
     return SYSTEM, "\n".join(lines)
 
@@ -82,12 +82,12 @@ def target(q, catalog):
     return "YES" if (magnitude >= q.get("threshold", 7.0)) == q["above"] else "NO"
 
 
-def parse(text, done):
-    kind, key = task.action(text, done)
+def parse(text, done, directory=task):
+    kind, key = task.action(text, done, months=directory.MONTHS)
     return [kind, key] if done else ["cutoff", ""]
 
 
-def score(q, turns, catalog, limit):
+def score(q, turns, catalog, limit, directory=task):
     required = [(k, keys(q)[k]) for k in NEEDS[q["need"]]]
     calls = []
     correct = False
@@ -98,7 +98,7 @@ def score(q, turns, catalog, limit):
         if not isinstance(n, int) or not 0 <= n <= limit:
             raise ValueError("Invalid reply length")
         if kind in ("facts", "web"):
-            allowed = task.TOPICS if kind == "facts" else task.MONTHS.values()
+            allowed = directory.TOPICS if kind == "facts" else directory.MONTHS.values()
             if key not in allowed or last != (j == 2):
                 raise ValueError("Bad action history")
             if j < 2:
@@ -155,7 +155,7 @@ def verify(k, mode):
     return results
 
 
-async def assess(engine, call, mode, catalog, items=None):
+async def assess(engine, call, mode, catalog, items=None, directory=task):
     qs = questions() if items is None else items
     rows = [{"uid": q["uid"], "actions": []} for q in qs]
     active = list(range(len(qs)))
@@ -163,24 +163,26 @@ async def assess(engine, call, mode, catalog, items=None):
         if not active:
             break
         inputs = [
-            prompt(qs[i], [action[:2] for action in rows[i]["actions"]], catalog)
+            prompt(
+                qs[i], [action[:2] for action in rows[i]["actions"]], catalog, directory
+            )
             for i in active
         ]
         responses = engine.generate(inputs, pr.MODES[mode])
         again = []
         for i, (answer, n, done) in zip(active, responses, strict=True):
-            kind, key = parse(answer, done)
+            kind, key = parse(answer, done, directory)
             rows[i]["actions"].append([kind, key, n])
             if kind in ("facts", "web") and step < 2:
-                if await task.evidence(call, kind, key) != source_text(
-                    catalog, kind, key
+                if await directory.evidence(call, kind, key) != source_text(
+                    catalog, kind, key, directory
                 ):
                     raise ValueError("MCP response mismatch")
                 again.append(i)
         print("Evidence choices", mode, step + 1, len(inputs), flush=True)
         active = again
     for q, row in zip(qs, rows, strict=True):
-        score(q, row["actions"], catalog, pr.MODES[mode])
+        score(q, row["actions"], catalog, pr.MODES[mode], directory)
     return rows
 
 
@@ -247,7 +249,7 @@ async def evaluate(engine, mode, items=None):
     return None
 
 
-def run_student(k, mode, folder, items=None):
+def run_student(k, mode, folder, items=None, *, evaluate_panel=evaluate):
     file = rev.student_file(k)
     fp = rev.fingerprint(k)
     if checksum(file) != fp:
@@ -267,7 +269,7 @@ def run_student(k, mode, folder, items=None):
     ):
         pr.check_template(client)
         model = Student(client, mode)
-        rows = asyncio.run(evaluate(model, mode, items))
+        rows = asyncio.run(evaluate_panel(model, mode, items))
     use = buffers(logfile.read_text(errors="replace"))
     if checksum(file) != fp or set(use) != {"compute", "model", "KV"}:
         raise ValueError("Unverified deployment")
@@ -280,6 +282,8 @@ def student(k, mode):
 
 
 async def compare(engine, k, meta):
+    import held_rules
+    import held_sources
     import source_trial
 
     if not source_trial.marker(k).is_file():
@@ -289,6 +293,9 @@ async def compare(engine, k, meta):
         if not marker(k, mode).is_file():
             save(k, mode, await evaluate(engine, mode), {})
         verify(k, mode)
+    if held_sources.SNAPSHOT.exists():
+        await held_sources.teacher(engine, k, meta)
+        await held_rules.teacher(engine, k, meta)
 
 
 def worker():

@@ -2,6 +2,7 @@
 
 import argparse
 import fcntl
+import random
 
 import source_map as s
 from binding_portable import checksum
@@ -24,14 +25,18 @@ UNIFORM = {
     "layout-q3-other": "Q3 sort nineteen",
 }
 KEYS = {**MIXED, **UNIFORM}
+RANDOM = {"layout-draw-a": 815227, "layout-draw-b": 1019209}
+RANDOM_DONE = s.p.BASE / "draws.json"
 
 
 def marker(k):
+    if k in RANDOM:
+        return RANDOM_DONE
     return CONTROL_DONE if k in UNIFORM else DONE
 
 
 def path(k):
-    if k not in KEYS:
+    if k not in KEYS and k not in RANDOM:
         raise ValueError("Unknown ordering")
     return t.FOLDER / (k + ".gguf")
 
@@ -77,12 +82,14 @@ def uniform_spec():
 
 
 def positions(k, cfg):
+    if k in RANDOM:
+        return sorted(random.Random(RANDOM[k]).sample(range(s.N), s.N - sum(s.LIMITS)))
     return layouts(cfg["allocation"])[k.replace("layout-q3-", "layout-")]
 
 
 def checked(k):
     recorded = read(marker(k))
-    cfg = uniform_spec() if k in UNIFORM else spec()
+    cfg = uniform_spec() if k in UNIFORM or k in RANDOM else spec()
     meta = read(path(k).with_suffix(".json"))
     if (
         recorded["config"] != cfg
@@ -179,7 +186,7 @@ def build():
     write(DONE, {"config": cfg, "files": files})
 
 
-def controls():
+def controls(group=UNIFORM):
     g = f.o.tensors.library()
     cfg = uniform_spec()
     inputs = [(t.path("energy"), "model"), (t.path("plain"), "original")]
@@ -192,24 +199,27 @@ def controls():
         for a, b in zip(energy.tensors, plain.tensors, strict=True)
     ):
         raise ValueError("Inconsistent encodings")
-    files = {k: export(g, energy, base, cfg, k, positions(k, cfg)) for k in UNIFORM}
+    files = {k: export(g, energy, base, cfg, k, positions(k, cfg)) for k in group}
     if len({cfg["model"], cfg["original"], *files.values()}) != 4 or any(
         checksum(file) != cfg[key] for file, key in inputs
     ):
         raise ValueError("Changed source or duplicate layout")
-    write(CONTROL_DONE, {"config": cfg, "files": files})
+    write(marker(next(iter(group))), {"config": cfg, "files": files})
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--uniform", action="store_true")
-    uniform = p.parse_args().uniform
+    choice = p.add_mutually_exclusive_group()
+    choice.add_argument("--uniform", action="store_true")
+    choice.add_argument("--random", action="store_true")
+    args = p.parse_args()
+    group = RANDOM if args.random else UNIFORM if args.uniform else MIXED
     with (s.p.BASE / "order.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if uniform:
-            if not CONTROL_DONE.is_file():
-                controls()
-        elif not DONE.is_file():
-            build()
-        for k in UNIFORM if uniform else MIXED:
+        if not marker(next(iter(group))).is_file():
+            if group is MIXED:
+                build()
+            else:
+                controls(group)
+        for k in group:
             checked(k)

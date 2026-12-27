@@ -39,14 +39,14 @@ def cases(cutoff=7.0):
 DEFAULT_VERBS = ("FACT", "WEB")
 
 
-def action(text, done, verbs=DEFAULT_VERBS):
+def action(text, done, verbs=DEFAULT_VERBS, *, months=MONTHS):
     if not done:
         return ("invalid", "")
     parts = text.strip().split()
     if len(parts) == 2:
-        if parts[0] == verbs[0] and parts[1] in TOPICS:
+        if parts[0] == verbs[0] and parts[1] in months:
             return ("facts", parts[1])
-        if parts[0] == verbs[1] and parts[1] in MONTHS.values():
+        if parts[0] == verbs[1] and parts[1] in months.values():
             return ("web", parts[1])
     if re.fullmatch(r"(YES|NO) [0-9]{3} [0-9]+(?:\.[0-9]+)?", text.strip()):
         return ("answer", text.strip())
