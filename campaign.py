@@ -116,7 +116,10 @@ def core_plan():
 
 
 def plan():
+    from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
+    from policy_budget import jobs as budget_jobs
+    from policy_intervention import jobs as policy_scan
     from redistribute import LARGER
     from redistribute import jobs as protection_tasks
     from rolling_study import next_panel
@@ -138,6 +141,14 @@ def plan():
                 fixed.extend(protection_tasks(seed, LARGER))
                 fixed.extend(protection_tasks(seed))
                 fixed.append(recheck(seed))
+                fixed.extend(policy_jobs(seed))
+                fixed.extend(policy_scan(seed))
+                if seed == SEEDS[0]:
+                    fixed.append(next(budget_jobs(seed)))
+            if job.key == f"screen-narrow_{seed}_5120_energy_keys":
+                fixed.extend(
+                    j for j in budget_jobs(seed) if j.key != "policy-budget-teacher"
+                )
     fixed.extend(extended_plan())
     if index < 2:
         target = f"screen-narrow_{SEEDS[index]}_5120_energy_keys"

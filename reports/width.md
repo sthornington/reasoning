@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 02:53 UTC-05:00, **sub-free-protect_1917_weak** was running or queued. The last dispatch had 31 completed steps, 40 eligible including the current step, and 262 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 03:05 UTC-05:00, **policy-protect_1917_uniform** was running or queued. The last dispatch had 36 completed steps, 48 eligible including the current step, and 291 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 ## Does narrowing preserve previous successes?
 
@@ -66,6 +66,7 @@ The new questions are about hiking distances. Each column requires both variants
 | Keep selected six · 1917 | 0 | 91 | 0 | 0 | 94 | 0 |
 | Keep final six · 1917 | 0 | 95 | 0 | 0 | 95 | 0 |
 | Keep random six · 1917 | 2 | 96 | 2 | 1 | 94 | 1 |
+| Keep weakest six · 1917 | 7 | 94 | 7 | 10 | 94 | 10 |
 | 2.63B selected · 1917 | 57 | 94 | 55 | 63 | 95 | 62 |
 | 2.63B near uniform · 1917 | 29 | 96 | 29 | 24 | 96 | 24 |
 | 2.63B final six · 1917 | 51 | 93 | 48 | 62 | 95 | 61 |
@@ -92,18 +93,19 @@ Rescued counts parent successes lost in the uniform cut and recovered by the edi
 
 | Edit | Rescued | Broken | Signal change | Positive / 48 |
 |---|---:|---:|---:|---:|
-| Paired correction · 1917 | 26 / 132 | 4 / 34 | – | – |
-| Ordinary correction · 1917 | 33 / 132 | 4 / 34 | – | – |
-| Shuffled targets · 1917 | 2 / 132 | 28 / 34 | – | – |
-| Random blocks · 1917 | 17 / 132 | 5 / 34 | – | – |
-| Weakest blocks · 1917 | 8 / 132 | 4 / 34 | – | – |
-| Keep selected six · 1917 | 0 / 132 | 34 / 34 | – | – |
-| Keep final six · 1917 | 0 / 132 | 34 / 34 | – | – |
-| Keep random six · 1917 | 2 / 132 | 33 / 34 | – | – |
-| 2.63B selected · 1917 | 77 / 132 | 3 / 34 | – | – |
-| 2.63B near uniform · 1917 | 25 / 132 | 8 / 34 | – | – |
-| 2.63B final six · 1917 | 74 / 132 | 3 / 34 | – | – |
-| 2.63B random six · 1917 | 48 / 132 | 1 / 34 | – | – |
+| Paired correction · 1917 | 26 / 132 | 4 / 34 | +2.732 | 40 |
+| Ordinary correction · 1917 | 33 / 132 | 4 / 34 | +4.997 | 48 |
+| Shuffled targets · 1917 | 2 / 132 | 28 / 34 | -1.845 | 13 |
+| Random blocks · 1917 | 17 / 132 | 5 / 34 | +1.190 | 37 |
+| Weakest blocks · 1917 | 8 / 132 | 4 / 34 | -0.118 | 20 |
+| Keep selected six · 1917 | 0 / 132 | 34 / 34 | +2.383 | 38 |
+| Keep final six · 1917 | 0 / 132 | 34 / 34 | +5.169 | 42 |
+| Keep random six · 1917 | 2 / 132 | 33 / 34 | -0.892 | 19 |
+| Keep weakest six · 1917 | 6 / 132 | 23 / 34 | -3.344 | 9 |
+| 2.63B selected · 1917 | 77 / 132 | 3 / 34 | +6.525 | 47 |
+| 2.63B near uniform · 1917 | 25 / 132 | 8 / 34 | +1.214 | 37 |
+| 2.63B final six · 1917 | 74 / 132 | 3 / 34 | +6.992 | 48 |
+| 2.63B random six · 1917 | 48 / 132 | 1 / 34 | +2.324 | 39 |
 
 Here losses are individual successes of the uniformly narrowed context model that the edit breaks. Subtraction is a subset of the 283 prior questions. Smaller edits have 2,447,539,200 parameters. The 2.63B controls have 2,626,255,872 each. Near uniform allocates 5,856 channels to eighteen blocks and 5,888 to eight. Timing and memory use the same routing test as above.
 
@@ -119,6 +121,7 @@ Here losses are individual successes of the uniformly narrowed context model tha
 | Keep selected six · 1917 | 17 | 86 | 21 | 87 | 11 | 264 | 12 | 4.895 | 34.4 | 5.27 |
 | Keep final six · 1917 | 15 | 82 | 22 | 86 | 12 | 262 | 13 | 4.895 | 35.1 | 5.27 |
 | Keep random six · 1917 | 4 | 76 | 23 | 92 | 7 | 269 | 11 | 4.895 | 34.7 | 5.27 |
+| Keep weakest six · 1917 | 10 | 78 | 28 | 77 | 20 | 269 | 12 | 4.895 | 34.0 | 5.18 |
 | 2.63B selected · 1917 | 18 | 89 | 10 | 97 | 0 | 271 | 2 | 5.253 | 36.8 | 5.60 |
 | 2.63B near uniform · 1917 | 17 | 87 | 10 | 102 | 2 | 268 | 8 | 5.253 | 36.9 | 5.54 |
 | 2.63B final six · 1917 | 20 | 91 | 11 | 97 | 0 | 271 | 2 | 5.253 | 37.1 | 5.60 |
@@ -138,6 +141,7 @@ The teacher comparison here measures direct responses within 12 tokens. Each mis
 | Keep selected six · 1917 | 96 | 96 |
 | Keep final six · 1917 | 96 | 96 |
 | Keep random six · 1917 | 94 | 95 |
+| Keep weakest six · 1917 | 89 | 86 |
 | 2.63B selected · 1917 | 41 | 34 |
 | 2.63B near uniform · 1917 | 67 | 72 |
 | 2.63B final six · 1917 | 48 | 35 |

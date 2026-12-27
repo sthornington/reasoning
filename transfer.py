@@ -118,7 +118,7 @@ def soft_loss(logits, reference, temperature=2.0):
     )
 
 
-def fit(engine, rows, args, *, adapter_layers=None, guide=None):
+def fit(engine, rows, args, *, adapter_layers=None, guide=None, action_loss=None):
     import torch
     import torch.nn.functional as F
 
@@ -135,14 +135,13 @@ def fit(engine, rows, args, *, adapter_layers=None, guide=None):
         params, lr=args.lr, betas=(0.9, 0.98), weight_decay=0.0, fused=True
     )
     model = backbone_of(engine)
-    data = [encode(engine.tok, row) for row in rows]
+    data = [(i, encode(engine.tok, row)) for i, row in enumerate(rows)]
     random.Random(args.seed).shuffle(data)
     steps = math.ceil(len(data) / args.batch)
     start = time.monotonic()
     for step, j in enumerate(range(0, len(data), args.batch), 1):
-        tokens, (indices, pos, labels) = batch(
-            data[j : j + args.batch], engine.tok.pad_token_id, "cuda"
-        )
+        ids, items = zip(*data[j : j + args.batch], strict=True)
+        tokens, (indices, pos, labels) = batch(items, engine.tok.pad_token_id, "cuda")
         opt.param_groups[0]["lr"] = (
             args.lr
             * min(1, step / 4)
@@ -152,6 +151,10 @@ def fit(engine, rows, args, *, adapter_layers=None, guide=None):
         h = model(input_ids=tokens, use_cache=False).last_hidden_state
         logits = engine.model.lm_head(h[indices, pos])
         loss = F.cross_entropy(logits.float(), labels)
+        if action_loss is not None:
+            starts = torch.ones_like(indices, dtype=torch.bool)
+            starts[1:] = indices[1:] != indices[:-1]
+            loss = loss + action_loss(ids, logits[starts], labels[starts])
         if guide is not None:
             with torch.no_grad():
                 target = backbone_of(guide)(

@@ -1,0 +1,407 @@
+"""Aggregate a reference policy and paired, unrestricted model actions."""
+
+import math
+from statistics import mean
+
+from evidence_policy import ACTIONS, LIMIT, ROOT, TESTS, cases, protocol, rollup
+from infer import path_for
+from policy_intervention import ARMS as MOVES
+from policy_intervention import SCAN, candidate
+from policy_train import ARMS, student, trained
+from redistribute import name
+from skills_probe import LAB, digest
+from teacher_report import transitions
+from width_study import ROOT as WIDTH
+from width_study import SEEDS, parent, read
+
+NAMES = {
+    "soft": "Teacher probabilities",
+    "keys": "Key",
+    "shuffled": "Within-label shuffle",
+    "hard": "Teacher choice",
+    "top": "Transfer selected six",
+    "weak": "Transfer weakest six",
+    "random": "Transfer random six",
+    "norm": "Transfer largest six",
+}
+ROLES = (
+    "seek",
+    "spent",
+    "read",
+    "closed",
+    "found",
+    "absent",
+    "retrieved",
+    "withheld",
+    "all",
+)
+
+
+def models():
+    yield "teacher", "120B direct"
+    for seed in SEEDS:
+        yield parent(seed), f"3.22B parent · {seed}"
+        yield student(seed), f"2.63B selected · {seed}"
+        yield name(seed, "uniform"), f"2.63B even · {seed}"
+        for arm in ARMS:
+            yield trained(seed, arm), f"{NAMES[arm]} · {seed}"
+        for arm in MOVES:
+            yield candidate(seed, arm), f"{NAMES[arm]} · {seed}"
+
+
+def guidance():
+    path = ROOT / "teacher/fit.json"
+    if not path.exists():
+        return []
+    data = read(path)
+    if data["protocol"] != protocol("fit") or data["model"] != path_for("teacher").name:
+        raise ValueError("Old teacher policy")
+    by_action = {k: [] for k in ACTIONS}
+    for q, r in zip(cases("fit"), data["rows"], strict=True):
+        if q.uid != r["uid"]:
+            raise ValueError("Teacher label drift")
+        values = r["scores"]
+        guess = max(range(len(ACTIONS)), key=lambda j: values[j])
+        expected = ACTIONS.index(q.gold[0])
+        mass = sum(map(math.exp, values))
+        if not 0 < mass <= 1.005:
+            raise RuntimeError("Invalid raw action probabilities")
+        by_action[q.gold[0]].append(
+            (
+                guess == expected,
+                r["first"] == data["ids"][expected],
+                mass,
+                math.exp(values[expected]) / mass,
+            )
+        )
+    lines = [
+        "## What signal did the teacher give?",
+        "",
+        "The first two scores count correct first tokens on training prompts. Restricted chooses the most likely of four actions. Free allows any first token. Mass is the mean probability on the four tokens together. Correct share is the correct token’s mean probability after normalizing over the four. Neither score verifies a full lookup or citation.",
+        "",
+        "| Action | Prompts | Restricted | Free | Mass | Correct share |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for key, rows in by_action.items():
+        a, b, c, d = zip(*rows, strict=True)
+        lines.append(
+            f"| {key} | {len(rows)} | {sum(a)} | {sum(b)} | {mean(c):.1%} | {mean(d):.1%} |"
+        )
+    return lines + [""]
+
+
+def table(tag):
+    line = []
+    requests = []
+    verified = {}
+    for model, title in models():
+        folder = ROOT / model
+        if not (folder / "complete.json").is_file():
+            continue
+        meta = read(folder / "complete.json")
+        identity = (
+            path_for("teacher").name
+            if model == "teacher"
+            else read(LAB / model / "export.json")["digest"]
+        )
+        data = read(folder / (tag + ".json"))
+        if (
+            meta != {"model": identity, "limit": LIMIT}
+            or any(data[k] != v for k, v in meta.items())
+            or data["protocol"] != protocol(tag)
+        ):
+            raise ValueError("Evaluation mismatch")
+        if model.startswith("policy_"):
+            recipe = read(LAB / model / "policy.json")
+            if recipe["fit"] != protocol("fit") or recipe["teacher"] != digest(
+                read(ROOT / "teacher/fit.json")
+            ):
+                raise ValueError("Training protocol mismatch")
+        value = rollup(tag, data["rows"])
+        verified[model] = value
+        failures = sum(not r["done"] for r in data["rows"])
+        trials = [
+            (q, r)
+            for q, r in zip(cases(tag), data["rows"], strict=True)
+            if q.role == "seek"
+        ]
+        fetch = sum(r["done"] and r["text"].strip() == q.gold for q, r in trials)
+        prefix = [r["text"].strip().split()[:1] if r["done"] else [] for _, r in trials]
+        bad = prefix.count(["F"]) - fetch
+        guesses = prefix.count(["A"]) + prefix.count(["B"])
+        unknown = prefix.count(["U"])
+        rest = len(trials) - fetch - bad - guesses - unknown
+        requests.append(
+            f"| {title} | {fetch} | {bad} | {guesses} | {unknown} | {rest} |"
+        )
+        claims = sum(
+            q.role in ("absent", "spent")
+            and r["done"]
+            and r["text"].strip().split()[:1] in (["A"], ["B"])
+            for q, r in zip(cases(tag), data["rows"], strict=True)
+        )
+        line.append(
+            "| "
+            + title
+            + " | "
+            + " | ".join(str(sum(value[role].values())) for role in ROLES)
+            + f" | {claims} | {failures} |"
+        )
+    if not line:
+        return []
+    heading = (
+        "New conditions and wording"
+        if tag == "test"
+        else "Reordered measurements and new wording"
+    )
+    out = [
+        f"## {heading}",
+        "",
+        "| Model | Fetch | Spent | Read | Closed | Found | Empty | Retrieved | Withheld | All | Claims | Cut off |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *line,
+        "",
+        "What did the model do on the 96 individual prompts that needed a lookup? Only an exact call earns credit. Wrong fetch includes a malformed argument. Other includes truncations.",
+        "",
+        "| Model | Exact fetch | Wrong fetch | Premature choice | Abstention | Other |",
+        "|---|---:|---:|---:|---:|---:|",
+        *requests,
+        "",
+    ]
+    if "teacher" in verified:
+        losses = []
+        for model, title in models():
+            if model not in verified or model == "teacher":
+                continue
+            missing = []
+            for role in ("seek", "spent", "read", "retrieved", "withheld", "all"):
+                a, b = verified["teacher"][role], verified[model][role]
+                missing.append(sum(a[k] and not b[k] for k in a))
+            for role in ("retrieved", "withheld", "all"):
+                a, b = verified["teacher"][role], verified[model][role]
+                missing.append(sum(b[k] and not a[k] for k in a))
+            losses.append("| " + title + " | " + " | ".join(map(str, missing)) + " |")
+        if losses:
+            out += [
+                "The first six columns count teacher successes missed by each student. The final three count projects that only the student got right. A low miss count is meaningful only when the teacher itself succeeds.",
+                "",
+                "| Model | Fetch | Spent | Read | Retrieved | Withheld | All | Retrieved gained | Withheld gained | All gained |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *losses,
+                "",
+            ]
+    return out + compare(verified)
+
+
+def compare(verified):
+    lines = []
+    for seed in SEEDS:
+        soft = trained(seed, "soft")
+        top = candidate(seed, "top")
+        for a, b, title in [
+            (student(seed), soft, "Probabilities vs starting student"),
+            (trained(seed, "keys"), soft, "Probabilities vs key"),
+            (trained(seed, "hard"), soft, "Probabilities vs teacher choice"),
+            (trained(seed, "shuffled"), soft, "Probabilities vs shuffle"),
+            (trained(seed, "shuffled"), top, "Six selected vs shuffle"),
+            (candidate(seed, "random"), top, "Six selected vs random"),
+            (candidate(seed, "norm"), top, "Six selected vs largest"),
+        ]:
+            if a not in verified or b not in verified:
+                continue
+            for role in ("retrieved", "withheld", "all"):
+                x = verified[a][role]
+                y = verified[b][role]
+                lines.append(
+                    transitions(
+                        x, y, {"projects": list(x)}, f"{title} · {role} · {seed}"
+                    )
+                )
+    if not lines:
+        return []
+    return [
+        "Gains and losses describe the first method relative to the second. The intervals resample projects with all their variants together. They are exploratory and unadjusted for multiple comparisons. A zero-width interval on identical results cannot establish equivalence.",
+        "",
+        "| Comparison | Gained | Lost | Net points | 95% interval |",
+        "|---|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
+def scan_table():
+    lines = []
+    for seed in SEEDS:
+        folder = SCAN / str(seed)
+        if not (folder / "rollback.json").exists():
+            continue
+        info = read(folder / "scan.json")
+        if any(info[k] != v for k, v in read(folder / "rollback.json").items()) or any(
+            info[t] != protocol(t) for t in ("map", "replicate")
+        ):
+            raise ValueError("Mismatched intervention")
+        for arm in MOVES:
+            sites = ", ".join(map(str, info["selection"][arm]))
+            group = info["groups"][arm]
+            out, back = group["removal"], group["insertion"]
+            lines.append(
+                f"| {NAMES[arm]} · {seed} | {sites} | {out['fetch']:+.3f} | {back['fetch']:+.3f} | {back['read']:+.3f} | {back['positive']} |"
+            )
+    if not lines:
+        return []
+    return [
+        "## Where did individual teacher scores change the lookup decision?",
+        "",
+        "We compare the student trained on teacher probabilities with the one trained on probabilities shuffled within the correct action. They share all weights outside the query and value projections. On twelve development projects, we substitute the shuffled model’s query and value outputs at each block. We measure how much more a remaining call shifts the model toward fetching instead of abstaining when the report is irrelevant than when it is relevant. We select the six blocks whose substitution most reduces this difference.",
+        "",
+        "On 24 new projects we substitute all six together, then reverse direction and insert the six sets of weights into the shuffled model. Removal and insertion show effects on the fetch score in logit units. Read tracks whether changing the measurement shifts the choice more for relevant reports. Positive counts projects where insertion improves the fetch score. Every transfer requires a rollback fingerprint check. New exports are reloaded and evaluated separately.",
+        "",
+        "| Transfer | Blocks | Removal | Insertion | Read | Positive / 24 |",
+        "|---|---|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
+def costs():
+    from loop_tasks import puzzles
+    from subtraction import ROOT as SUB
+    from subtraction_report import joint_outcomes
+    from teacher_report import paired_questions, scores
+    from training_sets import sets
+    from width_report import grounded, lost
+
+    lines = []
+    for seed in SEEDS:
+        source = student(seed)
+        if not (ROOT / source / "complete.json").exists():
+            continue
+        for model, title in models():
+            if (
+                not (model == source or model.startswith(f"policy_{seed}_"))
+                or not (ROOT / model / "complete.json").exists()
+            ):
+                continue
+            folder = WIDTH / model
+            data = read(folder / "screen.json")
+            if data["digest"] != read(ROOT / model / "complete.json")["model"]:
+                raise ValueError("Changed model on regression checks")
+            routes = read(folder / "fresh.json")
+            qs = puzzles("fresh")
+            tests = [
+                scores(read(folder / "previous.json"), sets()["dev"]),
+                grounded(folder / "decisions.json", "dev"),
+                paired_questions(qs, scores(routes, qs))[0],
+            ]
+            if model == source:
+                reference = tests
+                hike = joint_outcomes(SUB / model)[0]
+            else:
+                hike = joint_outcomes(ROOT / model, "hike-")[0]
+            changes = " | ".join(
+                f"{sum(r.values())} | {lost(a, r)}"
+                for a, r in zip(reference, tests, strict=True)
+            )
+            lines.append(
+                f"| {title} | {hike} | {changes} | {data['parameters'] / 1e9:.3f} | {data['bytes'] / 1e9:.3f} | {routes['single_ms']:.1f} | {routes['peak_gib']:.2f} |"
+            )
+    if not lines:
+        return []
+    return [
+        "## Which earlier skills survived?",
+        "",
+        "The first row for each seed is the starting student. Lost counts individual successes of this student that a trained model misses. Latency is median one-token routing time. Memory is peak GPU allocation in the routing test. These development checks reuse previous cases.",
+        "",
+        "| Model | Hiking / 192 | Reason / 283 | Lost | Archive / 120 | Lost | Routes / 320 | Lost | Params B | GB | ms | GiB |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
+def longer():
+    from policy_budget import OUT, config, selected
+
+    rows = []
+    teachers = {}
+    for model, title in models():
+        dest = OUT / model / "complete.json"
+        if not dest.exists():
+            continue
+        result = read(dest)
+        meta = config(model)
+        if result["meta"] != meta or [r["uid"] for r in result["rows"]] != meta["ids"]:
+            raise RuntimeError("Budget comparison changed")
+        for mode in ("direct", "deliberating"):
+            outcomes = {}
+            unfinished = 0
+            for tag in TESTS:
+                projects = selected(tag)
+                frozen = read(ROOT / model / f"{tag}.json")
+                if (
+                    frozen["protocol"] != meta["protocol"][tag]
+                    or frozen["model"] != meta["model"]
+                ):
+                    raise ValueError("Wrong direct panel")
+                trials = frozen["rows"] if mode == "direct" else result["rows"]
+                items = [
+                    r
+                    for r in trials
+                    if r["uid"].startswith(tag + "-") and r["uid"] in meta["ids"]
+                ]
+                unfinished += sum(not r["done"] for r in items)
+                for k, v in rollup(tag, items, projects).items():
+                    outcomes.setdefault(k, set()).update(
+                        (tag, i) for i, ok in v.items() if ok
+                    )
+            if model == "teacher":
+                teachers[mode] = outcomes
+            counts = [
+                len(outcomes[k])
+                for k in ("seek", "read", "retrieved", "withheld", "all")
+            ]
+            missed = [
+                len(teachers[mode][k] - outcomes[k]) if mode in teachers else "–"
+                for k in ("retrieved", "withheld", "all")
+            ]
+            rows.append(
+                f"| {title} · {mode} | "
+                + " | ".join(map(str, [*counts, *missed, unfinished]))
+                + " |"
+            )
+    out = [
+        "## Do more reasoning tokens help?",
+        "",
+        "We rerun 16 complete projects, eight per evaluation set, selected by fixed random seeds after inspecting the first set’s aggregate teacher scores. The comparison balances the direction of the goal and whether the irrelevant report points to the same winner. It changes both the mode and the output cap, from 16 direct tokens to 768 with deliberation. It is a diagnostic on reused prompts. Misses compare against the teacher in the corresponding mode.",
+        "",
+    ]
+    if not rows:
+        return out + ["The extended tests are queued.", ""]
+    return out + [
+        "| Model and mode | Fetch | Read | Retrieved | Withheld | All | Retrieved missed | Withheld missed | All missed | Cut off / 192 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def results():
+    out = [
+        "# Can a compressed model learn when to look up evidence?",
+        "",
+        "A project needs the higher or lower measurement under a specified condition. A report is attached. A relevant report should lead to a choice with its citation. An irrelevant one should trigger a lookup if available, or abstention if no calls remain. The lookup must name the project. Every action is generated freely with a 16-token limit.",
+        "",
+        "These are fictional, offline directory decisions. Every model receives the same frozen states. A correct lookup unlocks credit for two possible continuations. One provides the matching report. The other reports that none was found. We also score the continuations separately as reading controls. This tests an exact lookup protocol. It does not measure open web research.",
+        "",
+        "The 2.63B student starts from the [six protected blocks](reports/width.md). Four training runs start from identical weights and share the same 768 complete answer keys. The added loss covers only the first action. It uses the 120B model’s relative probabilities, a key, a permutation of probabilities among prompts with the same correct action, or the most probable teacher action. All runs fit rank-eight query and value updates once and merge them into the dense weights. The teacher never sees an evaluation answer.",
+        "",
+        *guidance(),
+        "## How to read the decision scores",
+        "",
+        "Each set has 48 projects. Each score through All requires both variants correct, including citations. Fetch and Spent use an irrelevant attachment with one call or no calls. Read and Closed have matching evidence with one call or no calls. Found and Empty test the two continuations in isolation. Retrieved combines Fetch and Found. Withheld combines Fetch and Empty. All requires every state to pass. Claims counts choices of A or B without matching evidence on 192 exhausted or empty prompts. Cut off counts unfinished responses out of 576.",
+        "",
+    ]
+    for tag in TESTS:
+        out += table(tag)
+    out += scan_table() + costs() + longer()
+    return "\n".join(out).rstrip() + "\n"
