@@ -1045,3 +1045,11 @@ Build seven independent 2.08B files at 1,254,497,184 bytes each. Include the two
 Copy the original quantized gate and input rows in the retained order. Re-encode the output columns with the same Q3_K encoder for every new file. Check the exact header, parameter count, file length and each stored tensor against the bytes written. Reload to check the decoded gate and input values and measure lookup pairs and rule responses again. Verify rollback. A new file can lose output precision when its columns change neighbors.
 
 Run the independent 96 evidence trials, 288 rule answers and 112 unaided pairs with 24 games through the deployed runtime. Compare errors with the 2.69B starting file and track teacher successes lost. Compare unaided pairs and play again under the 768-token policy. The 24-token and longer runs use different decoding policies and cannot be pooled.
+
+## Can the student reuse a mapping for two goals?
+
+Sorting all layers before encoding the 3.22B model raised its game score from 16 to 20 of 24, gaining five wins and losing one. The original test used four sets of labels and six hidden mappings. Treat this as a development result.
+
+Use six new three-button alphabets and all six hidden mappings per alphabet. Assign the six requested sequences in a different seeded order for each alphabet. Pair each game with the same game after cycling the final request one position. The model plays the two versions independently. It sees the final goal only after its two exploratory moves. Require both moves to be legal and distinct, and both final answers correct for a complete pair. Retain the exploration moves and final actions for private replay. Report individual wins, pairs won, inconsistent exploration and changes relative to the teacher and original-order Q3 model. All 72 games stay offline.
+
+Use 768 tokens per reply. Run the 120B teacher with its native reasoning policy. Give each student the same final-answer reserve as on the earlier live panel. Include trained Q4, the three uncut Q3 arrangements, the 2.69B original-order repair and two 2.08B output refits selected in advance from the first-token study. These use individual answer sensitivity or whole-group energy respectively.

@@ -84,6 +84,7 @@ def screen():
     from live_reserve_report import report as live_answers
     from logic_report import report as logic_checks
     from long_routes import report as route_budgets
+    from order_play import report as fresh_play
     from paired_evidence import report as compare_cards
     from portable_reasoning_report import results as standalone
     from prefix_interactions import report as joint_responses
@@ -293,6 +294,7 @@ def screen():
             *first_failure(),
             *compare_cards(),
             *short_comparison(),
+            *fresh_play(),
             *more_removal(),
             *ordered_channels(),
             *replicate_order(),

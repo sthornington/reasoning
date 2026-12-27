@@ -187,6 +187,7 @@ def order_followups(early_layouts, trimmed):
     import display_trial as display
     import live_reserve as live
     import norm_transfer as gains
+    import order_play
 
     def reserve(roles):
         return live.trials((key, "reserve") for key in roles)
@@ -197,9 +198,10 @@ def order_followups(early_layouts, trimmed):
         j.key.removeprefix("display-" + display.LONG + "-"): j
         for j in display.jobs(display.LONG)
     }
+    yield from reserve((early_layouts[0],))
+    yield from order_play.jobs()
     yield from reserve(
         (
-            early_layouts[0],
             *parents,
             *primary,
             *live.FOCUS,

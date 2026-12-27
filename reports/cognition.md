@@ -1950,6 +1950,14 @@ The separate live reasoning panel gives 768 tokens per answer. Missed counts tea
 | Original order | riddle | 4 | 1 | 1 | 3 | 0 | 13 |
 | Original order | rule | 5 | 4 | 4 | 1 | 0 | 1 |
 | Original order | game | 16 | 16 | 12 | 4 | 4 | 8 |
+| Activation energy | balance | 16 | 16 | 16 | 0 | 0 | 0 |
+| Activation energy | order | 13 | 13 | 12 | 1 | 1 | 3 |
+| Activation energy | grid | 15 | 15 | 14 | 1 | 1 | 1 |
+| Activation energy | evidence | 14 | 14 | 13 | 1 | 1 | 2 |
+| Activation energy | logic | 0 | 0 | 0 | 0 | 0 | 14 |
+| Activation energy | riddle | 4 | 3 | 1 | 3 | 2 | 12 |
+| Activation energy | rule | 5 | 4 | 4 | 1 | 0 | 1 |
+| Activation energy | game | 16 | 20 | 15 | 1 | 5 | 4 |
 
 ## Can three-bit weights preserve a changed decision?
 
@@ -2279,6 +2287,45 @@ Each of 96 starts requires six answers across two equivalent corrections. The la
 | Sort nineteen | 491 | 58 | 62 | 56 | 53 | 22 | 3 |
 | Q3 sort seven | 506 | 70 | 68 | 65 | 59 | 16 | 6 |
 | Q3 sort nineteen | 527 | 74 | 78 | 74 | 68 | 7 | 6 |
+
+### Does the source edit preserve reasoning and play?
+
+This independent panel uses 768 tokens per reply. Students reserve space for a final answer. Misses count successes by the 120B teacher that the student loses. Memory totals the reported GPU buffers. Time sums generation calls.
+
+| File | Pairs /112 | Pair misses | Wins /24 | Game misses | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Trained Q4 | 67 | 31 | 16 | 8 | 3,961.3 | 433.9 |
+| Sorted file | 65 | 33 | 20 | 4 | 3,689.8 | 352.2 |
+| Original order | 65 | 32 | 16 | 8 | 3,689.8 | 369.3 |
+
+Kept, Lost and New compare matched cases with trained Q4. The last two columns restrict the losses and gains to teacher successes.
+
+| File | Skill | Q4 | File score | Teacher | Kept | Lost | New | Missed | Teacher lost | Teacher gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Trained Q4 | Arithmetic | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| Trained Q4 | Ordering | 13 | 13 | 16 | 13 | 0 | 0 | 3 | 0 | 0 |
+| Trained Q4 | Coordinates | 15 | 15 | 16 | 15 | 0 | 0 | 1 | 0 | 0 |
+| Trained Q4 | Corrections | 14 | 14 | 16 | 14 | 0 | 0 | 2 | 0 | 0 |
+| Trained Q4 | Logic | 0 | 0 | 14 | 0 | 0 | 0 | 14 | 0 | 0 |
+| Trained Q4 | Riddles | 4 | 4 | 14 | 4 | 0 | 0 | 10 | 0 | 0 |
+| Trained Q4 | Grid rule | 5 | 5 | 3 | 5 | 0 | 0 | 1 | 0 | 0 |
+| Trained Q4 | Switch game | 16 | 16 | 24 | 16 | 0 | 0 | 8 | 0 | 0 |
+| Sorted file | Arithmetic | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| Sorted file | Ordering | 13 | 13 | 16 | 12 | 1 | 1 | 3 | 1 | 1 |
+| Sorted file | Coordinates | 15 | 15 | 16 | 14 | 1 | 1 | 1 | 1 | 1 |
+| Sorted file | Corrections | 14 | 14 | 16 | 13 | 1 | 1 | 2 | 1 | 1 |
+| Sorted file | Logic | 0 | 0 | 14 | 0 | 0 | 0 | 14 | 0 | 0 |
+| Sorted file | Riddles | 4 | 3 | 14 | 1 | 3 | 2 | 12 | 3 | 1 |
+| Sorted file | Grid rule | 5 | 4 | 3 | 4 | 1 | 0 | 1 | 0 | 0 |
+| Sorted file | Switch game | 16 | 20 | 24 | 15 | 1 | 5 | 4 | 1 | 5 |
+| Original order | Arithmetic | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| Original order | Ordering | 13 | 13 | 16 | 13 | 0 | 0 | 3 | 0 | 0 |
+| Original order | Coordinates | 15 | 16 | 16 | 15 | 0 | 1 | 0 | 0 | 1 |
+| Original order | Corrections | 14 | 15 | 16 | 13 | 1 | 2 | 1 | 1 | 2 |
+| Original order | Logic | 0 | 0 | 14 | 0 | 0 | 0 | 14 | 0 | 0 |
+| Original order | Riddles | 4 | 1 | 14 | 1 | 3 | 0 | 13 | 3 | 0 |
+| Original order | Grid rule | 5 | 4 | 3 | 4 | 1 | 0 | 1 | 0 | 0 |
+| Original order | Switch game | 16 | 16 | 24 | 12 | 4 | 4 | 8 | 4 | 4 |
 
 ## Does the selected ordering transfer to unfamiliar records and rules?
 
@@ -4087,8 +4134,8 @@ For each policy, count paired successes out of 112 and wins out of 24. Lost and 
 | Uncut Q3 original order | games | Trained Q4 before reordering | 1 | 0 | 0 | 16 | 4 | 4 | 8 |
 | Uncut Q3 nineteen | pairs | Trained Q4 before reordering | 7 | 1 | 3 | – | – | – | – |
 | Uncut Q3 nineteen | games | Trained Q4 before reordering | 0 | 1 | 0 | – | – | – | – |
-| Uncut Q3 all sorted | pairs | Trained Q4 before reordering | 6 | 1 | 2 | – | – | – | – |
-| Uncut Q3 all sorted | games | Trained Q4 before reordering | 1 | 0 | 0 | – | – | – | – |
+| Uncut Q3 all sorted | pairs | Trained Q4 before reordering | 6 | 1 | 2 | 65 | 7 | 5 | 33 |
+| Uncut Q3 all sorted | games | Trained Q4 before reordering | 1 | 0 | 0 | 20 | 1 | 5 | 4 |
 | Original order, unrefitted | pairs | Uncut Q3 original order | 1 | 5 | 1 | – | – | – | – |
 | Original order, unrefitted | games | Uncut Q3 original order | 0 | 1 | 0 | – | – | – | – |
 | Nineteen sorted, unrefitted | pairs | Uncut Q3 nineteen | 1 | 6 | 0 | – | – | – | – |
@@ -4158,6 +4205,20 @@ Check is the predicted squared change in answer log odds on a separate sample fr
 | Random permutation | 0.34228 | 2 | 24 | 62 | 7 | 0 | 0 | 0 | 13 | 4 | 0 |
 | Groups, answer sensitivity | 0.08916 | 0 | 24 | 64 | 8 | 0 | 0 | 0 | 24 | 63 | 7 |
 | Groups, input energy | 0.22166 | 0 | 24 | 64 | 8 | 0 | 0 | 0 | 24 | 64 | 9 |
+
+### Can we repeat the channel order?
+
+The first export stopped because the sensitivity ranking changed when recomputed. Only its digest had been retained. We repeated the full intervention and saved the exact channel indices and fitted matrices locally. Same checks the complete new ordering against the original digest. The next three columns compare two new measurements on identical inputs. Changed counts positions with a different channel. Shift is the largest movement within a layer. Replaced counts channels that crossed the retention boundary out of 93,184 kept. These repeats check numerical stability on the same examples.
+
+The final four columns count correct rule tokens out of 72. Export uses the saved repeat and verifies its results again before encoding.
+
+| Order | Same | Changed | Shift | Replaced | First cut | First refit | Repeat cut | Repeat refit |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Sort by answer sensitivity | No | 108020 | 60 | 55 | 54 | 62 | 55 | 63 |
+| Sort by activation energy | Yes | 0 | 0 | 0 | 49 | 62 | 49 | 62 |
+| Random permutation | Yes | 0 | 0 | 0 | 0 | 4 | 0 | 4 |
+| Groups, answer sensitivity | Yes | 0 | 0 | 0 | 0 | 63 | 0 | 63 |
+| Groups, input energy | Yes | 0 | 0 | 0 | 0 | 64 | 0 | 64 |
 
 ## Why do logic decisions still fail?
 

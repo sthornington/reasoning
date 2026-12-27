@@ -223,7 +223,7 @@ def spec(role, mode):
 
 
 @contextmanager
-def runner(plan):
+def runner(plan, *, prompt_ids=None, run_log=None):
     role = plan["role"]
     if role == "teacher":
         from teach_large import LargeTeacher
@@ -238,7 +238,9 @@ def runner(plan):
     gguf = LAB / STUDENTS[role] / "portable" / (portable_format(role) + ".gguf")
     if checksum(gguf) != plan["model"]:
         raise ValueError("Changed checkpoint")
-    logfile = path(role, plan["mode"]).with_suffix(".log")
+    logfile = (
+        path(role, plan["mode"]).with_suffix(".log") if run_log is None else run_log
+    )
     with (
         logfile.open("w") as log,
         server(
@@ -253,7 +255,7 @@ def runner(plan):
         pr.check_template(client)
         engine = pr.Portable(client, BATCH, "deliberating")
         direct = pr.Portable(client, BATCH, "direct")
-        engine.ids = cached()[1]
+        engine.ids = cached()[1] if prompt_ids is None else prompt_ids
 
         def batch(qs):
             if plan["mode"] == "reserve":

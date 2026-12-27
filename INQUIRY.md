@@ -1,6 +1,21 @@
 # Can the student conserve reasoning and tool use?
 
-Sorting individual channels by their effect on the teacher’s answers preserved 54 of 72 rule tokens after a large cut. Removing whole groups preserved zero. The sorted model still failed every lookup pair until we refitted the output weights.
+At the same file size, sorting all 26 layers raised game wins from 16 to 20 of 24. Both orders solved 65 of 112 reasoning pairs. Separately, ranking individual channels before a large cut preserved 54 of 72 rule tokens in an initial test.
+
+## Does sorting help when the model has time to reason?
+
+**The strongest evidence so far is a small gain in interactive play.** We tested the same trained student with and without sorting all 26 feed-forward layers by activation energy before encoding their output weights. Both Q3 files retained all active channels. Each occupied 1,858,489,248 bytes and used 3,689.8 MiB of GPU buffers. The models had 768 tokens per reply with external research tools switched off.
+
+| Model | Pairs /112 | Teacher pairs lost /95 | Games /24 | Teacher games lost /24 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 95 | 0 | 24 | 0 |
+| Trained Q4 | 67 | 31 | 16 | 8 |
+| Q3 original order | 65 | 32 | 16 | 8 |
+| Q3 all layers sorted | 65 | 33 | 20 | 4 |
+
+Sorting gained five game wins and lost one. It worked across all four labelings for four of the six hidden mappings. The original order did so for none. These trials reuse the mappings across labels and change the requested sequence. A [new game panel](ACTIVATIONS.md#can-the-student-reuse-a-mapping-for-two-goals) uses six new sets of labels and requires two different final sequences for each mapping.
+
+The two 65s conceal a trade. Both models solved 60 of the same paired problems. Sorting lost five pairs that the teacher got right and gained five others, four of which the teacher got right. Both students missed all sixteen logic pairs. Each problem pair requires both answers to be right after one premise changes.
 
 ## Does finer sorting help?
 
@@ -18,7 +33,9 @@ Before any edit, the model got 64 rule tokens, eight complete sets and 24 lookup
 
 After this repair the strongest result on these probes came from keeping whole groups selected by energy. The sensitivity order preserved more rule behavior without repair. These are first-token results on decoded weights in memory. The smaller files below used a different repair.
 
-**The sensitivity ranking did not reproduce exactly on the first attempt to export it.** We stopped before writing the new models. The original run stored a checksum of the order, so we cannot tell which channels moved on that attempt. The [repeat protocol](ACTIVATIONS.md#can-we-deploy-the-individually-sorted-models) measures how many channels cross the cut between repeated passes, saves the measured order and output matrices locally, then checks them again before encoding. The 54 of 72 result above describes the original run.
+**The rule result repeated despite a change in ordering.** We stopped the first export because recomputing the sensitivity order changed its checksum. In [two further measurements](ACTIVATIONS.md#can-we-deploy-the-individually-sorted-models), 108,020 of 159,744 positions changed. Only 55 of the 93,184 retained channels crossed the cut. The largest shift was 60 ranks. The other four orders reproduced exactly.
+
+The repeated intervention using the first of those two measurements scored 55 of 72 rule tokens before the output refit and 63 after it, against 54 and 62 originally. The other four methods matched their original totals. These are repeats on the same prompts. We saved the exact order and fitted weights locally for a separate export check.
 
 ## What survived at 1.25 GB?
 

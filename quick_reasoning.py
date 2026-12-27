@@ -58,12 +58,13 @@ def spec(k):
 
 
 class Recorded:
-    def __init__(self, engine):
+    def __init__(self, engine, limit=BUDGET):
         self.engine = engine
+        self.limit = limit
         self.moves = []
 
     def generate(self, requests, budget):
-        if budget != BUDGET:
+        if budget != self.limit:
             raise ValueError("Budget changed")
         if self.engine is not None:
             # Native and server engines return tuples and lists respectively.
