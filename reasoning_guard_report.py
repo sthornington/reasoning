@@ -4,9 +4,15 @@ import re
 from statistics import mean
 
 from followups import row
-from infer import path_for
-from reasoning_guard import MODES, ROOT, models, questions, validate
-from skills_probe import LAB
+from reasoning_guard import (
+    ANCESTORS,
+    MODES,
+    ROOT,
+    expected_id,
+    models,
+    questions,
+    validate,
+)
 from width_study import SEEDS, read
 
 TITLES = {
@@ -115,6 +121,68 @@ def by_mode(data):
     ]
 
 
+def ancestry(paired):
+    """Pair by case ID. A missing checkpoint must never change the comparator."""
+    series = [
+        "teacher",
+        "student",
+        "core",
+        "from_nemotron",
+        "iq_program_1917",
+        "loop_repeat_1917",
+        "narrow_1917_5120_conditional",
+        "compact_1917_joint",
+        "stepfit_1917_weakpermuted",
+    ]
+    labels = {
+        "teacher": "120B teacher",
+        **ANCESTORS,
+        "loop_repeat_1917": "3.22B loop training",
+        "compact_1917_joint": "2.45B transplant",
+        "stepfit_1917_weakpermuted": "2.45B relabeled route fit",
+    }
+    data = {name: group for (name, _), group in paired.items()}
+    if "student" not in data:
+        return []
+    rows = []
+    for mode in MODES:
+        complete = {}
+        for i, name in enumerate(series):
+            if mode not in data.get(name, {}):
+                continue
+            groups = data[name][mode]
+            hits = {
+                (k, uid) for k, (s, _) in groups.items() if k != "game" for uid in s
+            }
+            complete[name] = hits
+            prev = complete.get(series[i - 1]) if i > 1 else None
+            teacher = complete["teacher"]
+            rows.append(
+                row(
+                    labels[name],
+                    mode,
+                    len(hits),
+                    len(teacher & hits),
+                    len(teacher - hits),
+                    len(prev - hits) if prev is not None else "–",
+                    len(hits - prev) if prev is not None else "–",
+                    len(groups["game"][0]),
+                )
+            )
+    return [
+        "### Where does reasoning change along the compression path?",
+        "",
+        "The unedited model has 3.43B text parameters. The first 3.22B export combines narrowing and training. The next three steps train on answers, search actions and repeated layers. All are evaluated in ordinary single-pass mode. The 2.45B body then receives an attention transplant and the relabeled route edit. Each student uses the same input token sequences. Multiple changes can occur at a step, so these comparisons locate a loss without establishing its cause.",
+        "",
+        "Kept and Missed refer to complete question pairs solved by the teacher in the same mode. Lost and Gained compare each student with its immediate predecessor. A dash means that comparison is unavailable. Games are scored separately.",
+        "",
+        "| Checkpoint | Mode | Pairs /112 | Kept | Missed | Lost | Gained | Games /24 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def results():
     out = [
         "## Does the edit preserve unaided thinking?",
@@ -126,6 +194,7 @@ def results():
     ]
     candidates = [
         ("teacher", "120B"),
+        *ANCESTORS.items(),
         *((n, f"{t} · {seed}") for seed in SEEDS for n, t in models(seed).items()),
     ]
     paired = {}
@@ -138,11 +207,9 @@ def results():
             path = ROOT / name / (mode + ".json")
             if not path.is_file():
                 continue
-            identity = (
-                path_for("teacher").name
-                if name == "teacher"
-                else read(LAB / name / "export.json")["digest"]
-            )
+            if name in ANCESTORS and not (path.parent / "complete.json").is_file():
+                continue
+            identity = expected_id(name)
             data = read(path)
             by_kind = paired.setdefault((name, title), {}).setdefault(mode, {})
             for k, hits, complete, cut in outcomes(data, identity, mode):
@@ -220,4 +287,4 @@ def results():
                 "",
             ]
         )
-    return out + by_mode(paired)
+    return out + ancestry(paired) + by_mode(paired)

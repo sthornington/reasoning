@@ -53,6 +53,11 @@ def make_tokens():
     tok = AutoTokenizer.from_pretrained(
         student, fix_mistral_regex=True, local_files_only=True
     )
+    write(TOKENS, verified_inputs(tok))
+
+
+def verified_inputs(tok):
+    """Check actual input IDs on every legal path, including both modes."""
     if tok.eos_token_id != 2:
         raise ValueError("Unexpected end token")
     advice = "\n\n" + (path_for("student") / "SYSTEM_PROMPT.txt").read_text()
@@ -86,7 +91,7 @@ def make_tokens():
     print("Native input digest", fp, flush=True)
     if fp != PINNED:
         raise ValueError("Native inputs changed")
-    write(TOKENS, result)
+    return result
 
 
 def cached():

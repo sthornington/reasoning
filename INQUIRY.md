@@ -52,12 +52,16 @@ The direct teacher had its own wording failure. With the shorter instructions it
 | 120B direct | 17 | 0 | 0 | 18 |
 | Starting student, native | 4 | 17 | 22 | 18 |
 | Relabeled fit, native | 0 | 18 | 24 | 18 |
+| Starting student, BF16 GGUF on GPU | 4 | 17 | 22 | 18 |
+| Relabeled fit, BF16 GGUF on GPU | 0 | 18 | 24 | 18 |
 | Starting student, Q4 on GPU | 4 | 11 | 15 | 18 |
 | Relabeled fit, Q4 on GPU | 0 | 3 | 4 | 18 |
 
 The earlier teacher reference scored 16 under the original instructions. In the replay it retained all 16 and gained one. The three native students reproduced their original decisions by success and failure. Even allowing [four attempts with different instructions](reports/policy.md#which-answers-survive-every-wording), the relabeled native student solved only 11 of the 17 decisions the teacher could solve. Its Q4 export solved five of those 17. Neither model’s best prompt is a reliable measure of preserved ability.
 
-With the shorter instructions and example, the relabeled Q4 file retrieved all 24 cards but only four correct measurements. It retained three of its native model’s 18 correct decisions and gained none. Both scored 18 with the records supplied. This comparison changes runtime and precision together. A matched BF16 GGUF control is queued to separate them.
+With the shorter instructions and example, changing to llama.cpp at BF16 preserved all 18 correct decisions. Lowering precision in that same runtime lost 15 of the 18 and gained none. The relabeled Q4 file retrieved all 24 cards but only four correct measurements. Both BF16 and Q4 scored 18 with the records supplied. The starting model lost six decisions at the same precision change. This points to a particular vulnerability of the trained model during the second lookup. The Q4 execution also uses different kernels. We have yet to identify which weights matter.
+
+The [independent reasoning comparison](reports/cognition.md#does-reasoning-survive-standalone-deployment) also changed. In direct mode the relabeled BF16 file solved nine of 112 pairs and Q4 solved five. Neither won a game. Under deliberation the separate native model trained on odd and even stops solved one pair and won no games. Of 224 replies, 151 ended without an extracted answer and 54 ran out of tokens.
 
 ### What did the original early edit lose?
 

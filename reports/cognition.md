@@ -152,6 +152,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 30 | 14 | 0 | 0 |
 | Grid rule | Steps, one pass · Deliberating answers, weak window · 1917 | 2 | 0 | 7 | 3 | 0 | 13 |
 | Switch game | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 24 | 24 | 0 | 18 |
+| Arithmetic | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 32 | 16 | 0 | 25 |
+| Ordering | Steps, one pass · Early layers, even and odd stops · 1917 | 2 | 0 | 30 | 16 | 0 | 3 |
+| Coordinates | Steps, one pass · Early layers, even and odd stops · 1917 | 3 | 1 | 29 | 15 | 0 | 0 |
+| Corrections | Steps, one pass · Early layers, even and odd stops · 1917 | 1 | 0 | 31 | 16 | 0 | 5 |
+| Logic | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 31 | 15 | 0 | 9 |
+| Riddles | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 30 | 14 | 0 | 0 |
+| Grid rule | Steps, one pass · Early layers, even and odd stops · 1917 | 1 | 0 | 7 | 3 | 0 | 12 |
+| Switch game | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 24 | 24 | 0 | 18 |
 | Arithmetic | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 32 | 16 | 0 | 14 |
 | Ordering | Steps, one pass · Early layers, even stops relabeled · 1917 | 1 | 0 | 31 | 16 | 0 | 2 |
 | Coordinates | Steps, one pass · Early layers, even stops relabeled · 1917 | 3 | 0 | 29 | 16 | 0 | 0 |
@@ -182,6 +190,7 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 | 2.45B transplant · 1917 | direct | 24 | 24 | 24 | 0 | 0 |
 | 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
+| Steps, one pass · Early layers, even and odd stops · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | deliberating | 0 | 0 | 0 | 0 | 12 |
 | 2.45B transplant · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
 
@@ -198,6 +207,7 @@ These five outcomes divide the 224 individual replies. A plausible shape means a
 | 2.45B transplant · 1917 | direct | 35 | 157 | 32 | 0 | 0 | 785 |
 | 120B | deliberating | 197 | 2 | 0 | 0 | 25 | 85493 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 18 | 20 | 2 | 129 | 55 | 65924 |
+| Steps, one pass · Early layers, even and odd stops · 1917 | deliberating | 7 | 12 | 0 | 151 | 54 | 64165 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | deliberating | 5 | 16 | 1 | 163 | 39 | 54885 |
 | 2.45B transplant · 1917 | deliberating | 25 | 25 | 7 | 102 | 65 | 72178 |
 
@@ -223,6 +233,14 @@ Each count is a complete pair or a game. Kept, Gained and Lost compare the same 
 | Riddles | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 1.5 | 77.0 | 14 | 0 | 0 |
 | Grid rule | Steps, one pass · Deliberating answers, weak window · 1917 | 3 | 0 | 0 | 0 | 3 | 9.8 | 468.4 | 0 | 0 | 0 |
 | Switch game | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | – | – | 24 | 0 | 0 |
+| Arithmetic | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 0 | 0 | 0 | 3.4 | 639.3 | 16 | 0 | 0 |
+| Ordering | Steps, one pass · Early layers, even and odd stops · 1917 | 1 | 0 | 0 | 0 | 1 | 1.0 | 178.3 | 15 | 0 | 0 |
+| Coordinates | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 1 | 0 | 1 | 0 | 3.2 | 96.0 | 7 | 0 | 1 |
+| Corrections | Steps, one pass · Early layers, even and odd stops · 1917 | 3 | 0 | 0 | 0 | 3 | 1.0 | 290.0 | 14 | 2 | 0 |
+| Logic | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 0 | 0 | 0 | 1.5 | 311.4 | 14 | 0 | 0 |
+| Riddles | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 0 | 0 | 0 | 1.0 | 67.2 | 14 | 0 | 0 |
+| Grid rule | Steps, one pass · Early layers, even and odd stops · 1917 | 2 | 0 | 0 | 0 | 2 | 7.5 | 422.8 | 0 | 0 | 0 |
+| Switch game | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 0 | 0 | 0 | – | – | 24 | 0 | 0 |
 | Arithmetic | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | 3.7 | 415.8 | 16 | 0 | 0 |
 | Ordering | Steps, one pass · Early layers, even stops relabeled · 1917 | 1 | 0 | 0 | 0 | 1 | 1.0 | 158.3 | 15 | 0 | 0 |
 | Coordinates | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | 3.2 | 110.2 | 7 | 0 | 0 |
@@ -253,6 +271,8 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Early route edit · Q4_K_M · GPU | direct | 31 | 155 | 38 | 0 | 6 | 15 | 2 | 4 | 4 | 2 | 1 |
 | Early route edit · Q3_K_M · GPU | direct | 37 | 146 | 41 | 0 | 8 | 15 | 4 | 4 | 6 | 6 | 0 |
 | Early route edit · Q2_K · GPU | direct | 27 | 160 | 37 | 0 | 4 | 17 | 2 | 2 | 2 | 2 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | 35 | 151 | 38 | 0 | 9 | 13 | 3 | 6 | 7 | 4 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | 28 | 154 | 42 | 0 | 5 | 16 | 2 | 3 | 3 | 7 | 0 |
 | Transplant · BF16 · GPU | direct | 34 | 158 | 32 | 0 | 10 | 13 | 4 | 6 | 8 | 24 | 0 |
 | Transplant · Q4_K_M · GPU | direct | 33 | 153 | 38 | 0 | 9 | 16 | 6 | 3 | 7 | 24 | 1 |
 | Transplant · Q3_K_M · GPU | direct | 36 | 155 | 33 | 0 | 9 | 14 | 4 | 5 | 7 | 22 | 0 |
@@ -267,6 +287,8 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | Early route edit · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.77 | 5.3 | 1003 |
 | Early route edit · Q3_K_M · GPU | direct | 2.448 | 1.329 | 12 | 3.10 | 2.76 | 5.3 | 1003 |
 | Early route edit · Q2_K · GPU | direct | 2.448 | 1.104 | 12 | 2.89 | 2.79 | 5.2 | 1075 |
+| Relabeled route edit · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.35 | 8.5 | 1003 |
+| Relabeled route edit · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.77 | 5.2 | 973 |
 | Transplant · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.41 | 8.8 | 1198 |
 | Transplant · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.84 | 5.6 | 1166 |
 | Transplant · Q3_K_M · GPU | direct | 2.448 | 1.329 | 12 | 3.10 | 2.83 | 5.5 | 1191 |
@@ -316,6 +338,22 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Early route edit · Q2_K · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Early route edit · Q2_K · GPU | direct | Grid rule | 16 | 6 | 2 | 2 | 4 | 0 | 0 |
 | Early route edit · Q2_K · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Coordinates | 16 | 9 | 1 | 1 | 8 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Corrections | 16 | 2 | 4 | 1 | 1 | 3 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Grid rule | 16 | 6 | 3 | 3 | 3 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 2 | 0 | 2 | 2 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 2 | 2 | 4 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | 16 | 9 | 1 | 1 | 8 | 0 | 0 |
@@ -387,6 +425,22 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 | Early route edit · Q2_K · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
 | Early route edit · Q2_K · GPU | direct | Grid rule | Q4_K_M | 2 | 1 | 0 | 1 |
 | Early route edit · Q2_K · GPU | direct | Switch game | Q4_K_M | 0 | 1 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Arithmetic | Native | 0 | 0 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Ordering | Native | 1 | 0 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Coordinates | Native | 0 | 0 | 1 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Corrections | Native | 4 | 1 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Logic | Native | 0 | 0 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Riddles | Native | 0 | 0 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Grid rule | Native | 3 | 0 | 0 | 0 |
+| Relabeled route edit · BF16 · GPU | direct | Switch game | Native | 0 | 0 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Arithmetic | BF16 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Ordering | BF16 | 1 | 0 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Coordinates | BF16 | 0 | 1 | 0 | 1 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Corrections | BF16 | 1 | 3 | 1 | 1 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Logic | BF16 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Riddles | BF16 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Grid rule | BF16 | 2 | 1 | 0 | 1 |
+| Relabeled route edit · Q4_K_M · GPU | direct | Switch game | BF16 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | Native | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | Native | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | Native | 1 | 0 | 0 | 0 |

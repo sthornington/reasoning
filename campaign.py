@@ -169,6 +169,9 @@ def prioritize_stopping_checks(tasks):
             f"reasoning-guard-{model(seed, 'weakshift')}",
             "suffix-weakshift-Q4_K_M",
         ],
+        "reasoning-guard-iq_program_1917": [
+            f"reasoning-guard-{parent(seed)}",
+        ],
     }
     pending = {key for block in moves.values() for key in block}
     by_key = {t.key: t for t in tasks}
@@ -232,6 +235,7 @@ def plan():
     from policy_public import attention as attention_models
     from policy_public import job as public_test
     from portable_reasoning import jobs as portable_reasoning
+    from reasoning_guard import ANCESTORS
     from reasoning_guard import job as reasoning_job
     from reasoning_guard import models as guard_models
     from redistribute import LARGER
@@ -444,6 +448,7 @@ def plan():
                                 if not j.key.endswith("-teacher")
                             )
                             fixed.extend(interactive_checks())
+                            fixed.append(reasoning_job("student"))
                             for fmt in SMALL_FORMATS:
                                 fixed.extend(
                                     suffix_job(a, fmt) for a in ("weak", "base")
@@ -458,6 +463,10 @@ def plan():
                                 if arm not in ("weak", "base")
                             )
                         fixed.extend(projection_jobs(seed))
+                        if seed == SEEDS[0]:
+                            fixed.extend(
+                                reasoning_job(n) for n in ANCESTORS if n != "student"
+                            )
                         fixed.extend(
                             j
                             for j in relay_runs

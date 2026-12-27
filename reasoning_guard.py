@@ -25,6 +25,45 @@ from width_study import SEEDS, parent, read
 
 ROOT = OUT / "retention"
 MODES = {"direct": 24, "deliberating": LIMIT}
+# Hash the named text parameters only, in backbone coordinates. The source
+# checkpoint also contains a vision model which is never used in this test.
+ORIGINALS = {
+    "student": (
+        3429006336,
+        "14244e9c71ba1da3f2ead9ddea5c021e3ce22e95f8a4399895d2184df03cae23",
+    ),
+    "core": (
+        3221978112,
+        "794a71553c965ddb50658f7cd9b63386e9cfd2032528fd3a4ba1e714d9743600",
+    ),
+}
+ANCESTORS = {
+    "student": "Unedited Ministral 3B",
+    "core": "First 3.22B export",
+    "from_nemotron": "3.22B answer training",
+    "iq_program_1917": "3.22B search training",
+    "narrow_1917_5120_conditional": "2.45B before transplant",
+}
+
+
+def original_id(engine, name):
+    from core_fit import backbone_of, ntext
+
+    text = backbone_of(engine)
+    if engine.model.lm_head.weight is not text.embed_tokens.weight:
+        raise ValueError("Expected tied language head")
+    observed = ntext(engine), fingerprint(text)
+    if observed != ORIGINALS[name]:
+        raise ValueError("Changed language backbone")
+    return observed[1]
+
+
+def expected_id(name):
+    if name == "teacher":
+        return path_for(name).name
+    if name in ORIGINALS:
+        return ORIGINALS[name][1]
+    return read(LAB / name / "export.json")["digest"]
 
 
 def models(seed):
@@ -232,7 +271,17 @@ def run(name, engine=None):
     else:
         if engine is not None:
             raise ValueError("Only share teacher")
-        engine, identity = load_checked(name)
+        if name in ORIGINALS:
+            from skills_probe import load_engine
+
+            engine = load_engine(name)
+            identity = original_id(engine, name)
+        else:
+            engine, identity = load_checked(name)
+        if name in ANCESTORS:
+            from portable_reasoning import verified_inputs
+
+            verified_inputs(engine.tok)
     if engine.thinking:
         raise ValueError("Expected direct engine first")
     try:
@@ -245,7 +294,9 @@ def run(name, engine=None):
     finally:
         if name == "teacher":
             engine.thinking = False
-    if name != "teacher" and fingerprint(engine.model) != identity:
+    if name in ORIGINALS:
+        original_id(engine, name)
+    elif name != "teacher" and fingerprint(engine.model) != identity:
         raise RuntimeError("Model changed")
     write(
         ROOT / name / "complete.json", {"model": identity, "guard": digest(questions())}
@@ -259,6 +310,8 @@ def job(name):
     deps = (
         () if leader else (LAB / name / "export.json", ROOT / "teacher/complete.json")
     )
+    if name in ORIGINALS:
+        deps = (ROOT / "teacher/complete.json",)
     if name.startswith("buttons_"):
         from switch_study import ROOT as BUTTONS
 
@@ -283,6 +336,11 @@ def job(name):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "name", choices=["teacher", *(name for seed in SEEDS for name in models(seed))]
+        "name",
+        choices=[
+            "teacher",
+            *ANCESTORS,
+            *(name for seed in SEEDS for name in models(seed)),
+        ],
     )
     run(p.parse_args().name)

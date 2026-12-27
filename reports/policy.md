@@ -1096,6 +1096,14 @@ Plain omits the example of the final answer. Gained and Lost compare with the sa
 | Relabeled fit Q4 | Original | example | 0 | 1 | 0 | 0 | 12 | 0 | 0 | 0 | 17 | 0 |
 | Relabeled fit Q4 | Compact | plain | 0 | 5 | 5 | 2 | 16 | 5 | 0 | 0 | 0 | 0 |
 | Relabeled fit Q4 | Compact | example | 0 | 4 | 3 | 0 | 18 | 3 | 0 | 0 | 0 | 0 |
+| Starting student BF16 GGUF | Original | plain | 0 | 1 | 0 | 0 | 12 | 0 | 4 | 0 | 10 | 0 |
+| Starting student BF16 GGUF | Original | example | 0 | 6 | 4 | 2 | 14 | 0 | 0 | 3 | 14 | 1 |
+| Starting student BF16 GGUF | Compact | plain | 0 | 24 | 15 | 3 | 15 | 12 | 1 | 0 | 0 | 0 |
+| Starting student BF16 GGUF | Compact | example | 0 | 22 | 17 | 6 | 18 | 14 | 1 | 0 | 0 | 0 |
+| Relabeled fit BF16 GGUF | Original | plain | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 10 | 0 |
+| Relabeled fit BF16 GGUF | Original | example | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 17 | 0 |
+| Relabeled fit BF16 GGUF | Compact | plain | 0 | 24 | 16 | 4 | 16 | 16 | 0 | 0 | 0 | 0 |
+| Relabeled fit BF16 GGUF | Compact | example | 0 | 24 | 18 | 6 | 18 | 18 | 0 | 0 | 0 | 0 |
 
 Compare native generation with the corresponding standalone GGUF file on 24 independent decisions. BF16 GGUF changes the runtime at the original precision. Q4 changes both the runtime and the precision.
 
@@ -1109,6 +1117,27 @@ Compare native generation with the corresponding standalone GGUF file on 24 inde
 | Relabeled fit Q4 | Original | example | 0 | 0 | 0 | 0 | 0 |
 | Relabeled fit Q4 | Compact | plain | 16 | 5 | 5 | 11 | 0 |
 | Relabeled fit Q4 | Compact | example | 18 | 3 | 3 | 15 | 0 |
+| Starting student BF16 GGUF | Original | plain | 0 | 0 | 0 | 0 | 0 |
+| Starting student BF16 GGUF | Original | example | 4 | 4 | 4 | 0 | 0 |
+| Starting student BF16 GGUF | Compact | plain | 15 | 15 | 15 | 0 | 0 |
+| Starting student BF16 GGUF | Compact | example | 17 | 17 | 17 | 0 | 0 |
+| Relabeled fit BF16 GGUF | Original | plain | 0 | 0 | 0 | 0 | 0 |
+| Relabeled fit BF16 GGUF | Original | example | 0 | 0 | 0 | 0 | 0 |
+| Relabeled fit BF16 GGUF | Compact | plain | 16 | 16 | 16 | 0 | 0 |
+| Relabeled fit BF16 GGUF | Compact | example | 18 | 18 | 18 | 0 | 0 |
+
+Hold the runtime fixed. Compare each Q4 file to its own BF16 source on the same 24 questions.
+
+| Model | Instructions | Example | BF16 GGUF | Q4 | Kept | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|
+| Starting student | Original | plain | 0 | 0 | 0 | 0 | 0 |
+| Starting student | Original | example | 4 | 4 | 3 | 1 | 1 |
+| Starting student | Compact | plain | 15 | 14 | 12 | 3 | 2 |
+| Starting student | Compact | example | 17 | 11 | 11 | 6 | 0 |
+| Relabeled fit | Original | plain | 0 | 0 | 0 | 0 | 0 |
+| Relabeled fit | Original | example | 0 | 0 | 0 | 0 | 0 |
+| Relabeled fit | Compact | plain | 16 | 5 | 5 | 11 | 0 |
+| Relabeled fit | Compact | example | 18 | 3 | 3 | 15 | 0 |
 
 ### Which answers survive every wording?
 
@@ -1122,6 +1151,8 @@ Always, Sometimes and Never count the same 24 decisions across all four instruct
 | 120B direct | 0 | 17 | 7 | 0 | 17 | 0 |
 | Starting student Q4 | 0 | 16 | 8 | 0 | 10 | 7 |
 | Relabeled fit Q4 | 0 | 7 | 17 | 0 | 5 | 12 |
+| Starting student BF16 GGUF | 0 | 20 | 4 | 0 | 13 | 4 |
+| Relabeled fit BF16 GGUF | 0 | 18 | 6 | 0 | 11 | 6 |
 
 Hold the instructions and runtime fixed and change only the weights. Net is the difference in percentage points. Exploratory 95% intervals resample 12 exhibits 2,000 times, preserving both questions together. The small sample cannot establish equivalence.
 
@@ -1139,6 +1170,10 @@ Hold the instructions and runtime fixed and change only the weights. Net is the 
 | Relabeled fit Q4 | Starting student Q4 | Original | example | 0 | 4 | 0 | -16.67 | -37.50 to +0.00 |
 | Relabeled fit Q4 | Starting student Q4 | Compact | plain | 5 | 9 | 0 | -37.50 | -54.17 to -20.83 |
 | Relabeled fit Q4 | Starting student Q4 | Compact | example | 1 | 10 | 2 | -33.33 | -58.33 to -8.33 |
+| Relabeled fit BF16 GGUF | Starting student BF16 GGUF | Original | plain | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Relabeled fit BF16 GGUF | Starting student BF16 GGUF | Original | example | 0 | 4 | 0 | -16.67 | -41.67 to +0.00 |
+| Relabeled fit BF16 GGUF | Starting student BF16 GGUF | Compact | plain | 14 | 1 | 2 | +4.17 | -8.33 to +16.67 |
+| Relabeled fit BF16 GGUF | Starting student BF16 GGUF | Compact | example | 17 | 0 | 1 | +4.17 | +0.00 to +12.50 |
 
 ### Does the model copy a placeholder?
 

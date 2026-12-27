@@ -13,6 +13,46 @@ from width_study import SEEDS, read
 
 
 class RetentionTests(unittest.TestCase):
+    def test_original_weights_and_tied_head(self):
+        from types import SimpleNamespace
+
+        import torch
+
+        text = torch.nn.Module()
+        text.embed_tokens = torch.nn.Embedding(5, 2)
+        model = SimpleNamespace(
+            model=SimpleNamespace(language_model=text), lm_head=text.embed_tokens
+        )
+        engine = SimpleNamespace(model=model)
+        fp = g.fingerprint(text)
+        with patch.dict(g.ORIGINALS, {"student": (10, fp)}):
+            self.assertEqual(g.original_id(engine, "student"), fp)
+            model.lm_head = torch.nn.Linear(2, 5)
+            with self.assertRaisesRegex(ValueError, "tied"):
+                g.original_id(engine, "student")
+            model.lm_head = text.embed_tokens
+            with torch.no_grad():
+                text.embed_tokens.weight[0, 0] += 1
+            with self.assertRaisesRegex(ValueError, "backbone"):
+                g.original_id(engine, "student")
+
+    def test_path_skips_no_predecessors(self):
+        def case(hits):
+            return {"direct": {"grid": (set(hits), 0), "game": (set(), 0)}}
+
+        panels = {
+            ("teacher", ""): case("abc"),
+            ("student", ""): case("ad"),
+            ("core", ""): case("ab"),
+            ("iq_program_1917", ""): case("b"),
+        }
+        rows = report.ancestry(panels)
+        self.assertIn("| First 3.22B export | direct | 2 | 2 | 1 | 1 | 1 | 0 |", rows)
+        self.assertIn(
+            "| 3.22B search training | direct | 1 | 1 | 2 | – | – | 0 |", rows
+        )
+        self.assertEqual(g.job("student").requires, (g.ROOT / "teacher/complete.json",))
+
     def test_cut_is_distinct_from_missing_final_text(self):
         rows = [
             {"uid": q.uid, "done": True, "correct": True, "pred": q.answer, "length": 1}
