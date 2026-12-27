@@ -99,12 +99,13 @@ def file(key):
     return BASE / "command-prompt" / (key + ".json")
 
 
-def run(key):
+def run(key, engine=None):
     expected = identity(key)
     if key == "teacher":
         from teach_large import LargeTeacher
 
-        engine = LargeTeacher(context=1536, memory_fraction=0.695)
+        if engine is None:
+            engine = LargeTeacher(context=1536, memory_fraction=0.695)
     else:
         engine, fp = load_checked(name(key) if key == "high" else label(SEED, key))
         if fp != expected:

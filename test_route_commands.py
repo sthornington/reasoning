@@ -86,3 +86,104 @@ class CommandChecks(unittest.TestCase):
             else:
                 self.assertEqual(j.command[0], "./torch-run")
                 self.assertEqual(len(j.requires), 1)
+
+
+class InteractiveControls(unittest.TestCase):
+    def test_exact_evidence_and_full_replay(self):
+        import route_interactive as study
+
+        with (
+            TemporaryDirectory() as folder,
+            patch.object(study, "ROOT", Path(folder) / "trial"),
+            patch.object(study, "OUT", Path(folder)),
+            patch.object(study.trial, "identity", return_value="fp"),
+        ):
+            rows = [
+                {
+                    "uid": x["uid"],
+                    "facts": True,
+                    "web": True,
+                    "done": True,
+                    "correct": True,
+                }
+                for x in c.cases()
+            ]
+            c.write(
+                study.OUT / "teacher/independent.json",
+                {"digest": "original", "rows": rows},
+            )
+            for key in ("base", "teacher"):
+                cfg = study.setup(key)
+                path = study.ROOT / key
+                c.write(path / "plan.json", cfg)
+                for k, system in study.instructions().items():
+                    record = {
+                        "digest": "original"
+                        if system == c.SYSTEM
+                        else c.digest(system),
+                        "rows": rows,
+                    }
+                    for mode in study.MODES:
+                        c.write(path / k / (mode + ".json"), record)
+                runs = study.verify(key, cfg)
+                c.write(study.done(key), {"plan": cfg, "results": c.digest(runs)})
+            self.assertIn(
+                "| Starting student | Compact | plain | 24 | 24 | 12 | 24 | 0 | 0 | 24 | 0 | 12 |",
+                study.report(),
+            )
+            f = study.ROOT / "base" / "Compact-plain" / "independent.json"
+            original = study.read(f)
+            for bad in (
+                dict(original, digest="other"),
+                dict(original, rows=rows[::-1]),
+                dict(original, rows=[dict(rows[0], facts=False), *rows[1:]]),
+            ):
+                c.write(f, bad)
+                with self.assertRaises(ValueError):
+                    study.report()
+
+    def test_command_jobs_do_not_repeat_sources(self):
+        import route_interactive as study
+        from campaign import plan
+
+        items = list(plan())
+        self.assertEqual(len({j.marker for j in items}), len(items))
+        for j in study.jobs():
+            self.assertIn(j, items)
+            self.assertIn(study.OUT / "teacher/independent.json", j.requires)
+            if j.key.endswith("-q4"):
+                self.assertEqual(j.command[:2], ("flock", ".local/gpu.lock"))
+                self.assertIn("memory_watch.py", j.command)
+                self.assertEqual(len(j.requires), 3)
+
+    def test_standalone_requires_matching_file(self):
+        from types import SimpleNamespace
+
+        import route_interactive as study
+
+        with TemporaryDirectory() as tmp, patch.object(study, "LAB", Path(tmp)):
+            path = (
+                Path(tmp)
+                / study.model("base")
+                / "portable"
+                / (study.suffix.FMT + ".gguf")
+            )
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"test")
+            config = {"weights": {"bytes": 4}, "model": "wrong"}
+            with self.assertRaises(RuntimeError):
+                study.standalone("base-q4", config)
+            with (
+                patch.object(study, "ROOT", Path(tmp)),
+                patch.object(study, "server") as server,
+                patch.object(study, "check_template"),
+                patch.object(study, "compare") as compare,
+            ):
+                (Path(tmp) / "base-q4").mkdir()
+                config.update(model=study.checksum(path), slots=24)
+                client = SimpleNamespace()
+                server.return_value.__enter__.return_value = client
+                compare.side_effect = lambda *args: path.write_bytes(b"edit")
+                with self.assertRaises(RuntimeError):
+                    study.standalone("base-q4", config)
+                compare.assert_awaited_once_with(client, "base-q4", config)

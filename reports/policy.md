@@ -895,6 +895,7 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Independent | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Restore · Highest score | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Restore · Lowest score | 2 | 2 | 2 | 2 | 14 | 0 | 1 | 1 | 4 | 0 |
+| Independent | Restore · Random interior | 1 | 1 | 1 | 1 | 15 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Starting student · Q4 · CPU | 8 | 8 | 7 | 3 | 13 | 4 | 2 | 1 | 4 | 1 |
 | Independent | Early route edit · Q4 · CPU | 3 | 3 | 2 | 1 | 15 | 1 | 0 | 0 | 5 | 0 |
 | Independent | Starting student · Q3_K_M · CPU | 23 | 22 | 16 | 9 | 7 | 7 | 5 | 0 | 5 | 5 |
@@ -921,6 +922,7 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Supplied | Steps, one pass · Early layers, even stops relabeled · 1917 | Given | Given | 15 | 14 | 4 | 1 | 3 | 2 | 4 | 1 |
 | Supplied | Restore · Highest score | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
 | Supplied | Restore · Lowest score | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
+| Supplied | Restore · Random interior | Given | Given | 16 | 15 | 3 | 1 | 4 | 3 | 3 | 1 |
 | Supplied | Starting student · Q4 · CPU | Given | Given | 17 | 13 | 5 | 4 | 5 | 1 | 5 | 4 |
 | Supplied | Early route edit · Q4 · CPU | Given | Given | 13 | 12 | 6 | 1 | 1 | 0 | 6 | 1 |
 | Supplied | Starting student · Q3_K_M · CPU | Given | Given | 17 | 12 | 6 | 5 | 5 | 0 | 6 | 5 |
@@ -947,6 +949,7 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Staged | Steps, one pass · Early layers, even stops relabeled · 1917 | 11 | 11 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | Staged | Restore · Highest score | 11 | 11 | 5 | 0 | 0 | 5 | 1 | 0 | 0 | 1 |
 | Staged | Restore · Lowest score | 11 | 11 | 5 | 0 | 0 | 5 | 1 | 0 | 0 | 1 |
+| Staged | Restore · Random interior | 12 | 12 | 6 | 0 | 0 | 6 | 1 | 0 | 0 | 1 |
 | Staged | Starting student · Q4 · CPU | 21 | 21 | 17 | 0 | 0 | 17 | 6 | 0 | 0 | 6 |
 | Staged | Early route edit · Q4 · CPU | 19 | 19 | 15 | 0 | 0 | 15 | 4 | 0 | 0 | 4 |
 | Staged | Starting student · Q3_K_M · CPU | 23 | 23 | 17 | 0 | 0 | 17 | 6 | 0 | 0 | 6 |
@@ -974,6 +977,7 @@ Of 24 independent tasks, FACT counts a valid catalog command on the first turn. 
 | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
 | Restore · Highest score | 0 | 0 | 24 | 0 | 0 | 0 |
 | Restore · Lowest score | 2 | 2 | 22 | 0 | 2 | 2 |
+| Restore · Random interior | 1 | 1 | 23 | 0 | 1 | 1 |
 | Starting student · Q4 · CPU | 8 | 8 | 16 | 0 | 8 | 7 |
 | Early route edit · Q4 · CPU | 3 | 3 | 21 | 0 | 3 | 2 |
 | Starting student · Q3_K_M · CPU | 23 | 23 | 1 | 0 | 22 | 16 |
@@ -997,6 +1001,77 @@ Each smaller CPU file is compared with its own Q4_K_M version on individual deci
 | Early route edit | Q2_K | Independent | 2 | 0 | 0 | 2 | 0 |
 | Early route edit | Q2_K | Supplied | 13 | 2 | 2 | 11 | 0 |
 | Early route edit | Q2_K | Staged | 15 | 8 | 6 | 9 | 2 |
+
+### Does a final-answer example change the next lookup?
+
+Keep the 24 questions and their required commands fixed. Vary the instructions and a single example of the final answer. [Protocol](ACTIVATIONS.md#does-a-final-answer-example-interfere-with-an-earlier-lookup). Each request is generated separately. The second request always sees the correct archived card, even if the first one failed. These conditional checks do not measure independent search.
+
+Missing means a bare correct verb. Extra means the correct verb followed by multiple fields. Operand means one incorrect argument. Cut counts unfinished replies. Both requires both commands on the same question. Pairs requires both commands on both questions about an exhibit, out of 12. Both and Pairs repeat for each command.
+
+| Model | Instructions | Example | Request | Exact | Missing | Extra | Operand | Cut | Other | Both | Pairs |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Starting student | Original | No | FACT | 1 | 23 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Starting student | Original | No | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Starting student | Original | Yes | FACT | 6 | 18 | 0 | 0 | 0 | 0 | 6 | 2 |
+| Starting student | Original | Yes | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 6 | 2 |
+| Starting student | Compact | No | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+| Starting student | Compact | No | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+| Starting student | Compact | Yes | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 22 | 11 |
+| Starting student | Compact | Yes | WEB | 22 | 0 | 0 | 0 | 0 | 2 | 22 | 11 |
+| Relabeled fit | Original | No | FACT | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled fit | Original | No | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled fit | Original | Yes | FACT | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled fit | Original | Yes | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled fit | Compact | No | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+| Relabeled fit | Compact | No | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+| Relabeled fit | Compact | Yes | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+| Relabeled fit | Compact | Yes | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+| Highest score | Original | No | FACT | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Highest score | Original | No | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Highest score | Original | Yes | FACT | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Highest score | Original | Yes | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Highest score | Compact | No | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+| Highest score | Compact | No | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+| Highest score | Compact | Yes | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+| Highest score | Compact | Yes | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+
+Gained / lost individual successes after the stated change. The instruction and example columns describe the resulting prompt.
+
+| Model | Change | Instructions | Example | FACT | WEB |
+|---|---|---|---|---:|---:|
+| Starting student | Add example | Original | Yes | 5 / 0 | 0 / 0 |
+| Starting student | Use compact | Compact | No | 23 / 0 | 0 / 0 |
+| Starting student | Add example | Compact | Yes | 0 / 0 | 0 / 2 |
+| Starting student | Use compact | Compact | Yes | 18 / 0 | 0 / 2 |
+| Relabeled fit | Add example | Original | Yes | 0 / 0 | 0 / 0 |
+| Relabeled fit | Use compact | Compact | No | 24 / 0 | 0 / 0 |
+| Relabeled fit | Add example | Compact | Yes | 0 / 0 | 0 / 0 |
+| Relabeled fit | Use compact | Compact | Yes | 24 / 0 | 0 / 0 |
+| Highest score | Add example | Original | Yes | 0 / 0 | 0 / 0 |
+| Highest score | Use compact | Compact | No | 24 / 0 | 0 / 0 |
+| Highest score | Add example | Compact | Yes | 0 / 0 | 0 / 0 |
+| Highest score | Use compact | Compact | Yes | 24 / 0 | 0 / 0 |
+
+### Can shorter instructions help the model use both tools on its own?
+
+In this [interactive replay](ACTIVATIONS.md#can-clearer-instructions-restore-autonomous-evidence-use), the student must request the two sources itself. Both counts tasks with both correct records. Correct requires the decision and both citations. Supplied bypasses retrieval. Pairs requires both comparisons correct on an exhibit. There are 24 decisions and 12 pairs. This uses the same development cases that motivated the test.
+
+Plain omits the example of the final answer. Gained and Lost compare with the same model under Original with the example. Kept, Missed and Pairs kept compare with the direct teacher using identical instructions. A dash indicates that the matching reference is pending.
+
+| Model | Instructions | Example | Both | Correct | Pairs | Supplied | Gained | Lost | Kept | Missed | Pairs kept |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Starting student | Original | plain | 1 | 0 | 0 | 12 | 0 | 4 | – | – | – |
+| Starting student | Original | example | 6 | 4 | 2 | 14 | 0 | 0 | – | – | – |
+| Starting student | Compact | plain | 24 | 15 | 3 | 15 | 12 | 1 | – | – | – |
+| Starting student | Compact | example | 22 | 17 | 6 | 18 | 14 | 1 | – | – | – |
+| Relabeled fit | Original | plain | 0 | 0 | 0 | 12 | 0 | 0 | – | – | – |
+| Relabeled fit | Original | example | 0 | 0 | 0 | 15 | 0 | 0 | – | – | – |
+| Relabeled fit | Compact | plain | 24 | 16 | 4 | 16 | 16 | 0 | – | – | – |
+| Relabeled fit | Compact | example | 24 | 18 | 6 | 18 | 18 | 0 | – | – | – |
+| Highest score | Original | plain | 0 | 0 | 0 | 13 | 0 | 0 | – | – | – |
+| Highest score | Original | example | 0 | 0 | 0 | 14 | 0 | 0 | – | – | – |
+| Highest score | Compact | plain | 24 | 15 | 3 | 15 | 15 | 0 | – | – | – |
+| Highest score | Compact | example | 24 | 17 | 5 | 17 | 17 | 0 | – | – | – |
 
 ### Does the model copy a placeholder?
 

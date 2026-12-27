@@ -1,26 +1,29 @@
 # Can the student conserve reasoning and tool use?
 
-The strongest route result so far came from varying the training examples. The 2.45B student solved 273 of 288 questions in one pass and 276 with six extra layer visits. The deliberating 120B teacher solved all 288. On independent research, the one-pass student got zero of 24 decisions right. It could answer 15 when handed the evidence. This is a gain on a narrow task with a serious loss elsewhere.
+The strongest route result so far came from varying the training examples. The 2.45B student solved 273 of 288 questions in one pass and 276 with six extra layer visits. The deliberating 120B teacher solved all 288. On the same 24 independent research tasks, changing the tool instructions moved the one-pass student from zero to 18 correct decisions without changing a weight. It failed all 112 unrelated reasoning pairs in deliberation mode. We have evidence of narrow transfer and serious failures outside the trained task.
 
-### Can the student learn when to stop following a chain?
+## Can the student learn when to stop following a chain?
 
 Each question asks the model to follow a sequence of letter substitutions up to a specified step. The starting student solved 116. Training query and value projections at layers 4–9 gave 237. Training layers 16–21 on the same labels gave 135. Our activation intervention had identified the later layers as most responsive to a change of step count. That response was a poor guide to where training would help most.
 
 Two more fits kept the same 288 teacher letters and the same 72 updates. For one of three passes over each example, both varied the letter names and shuffled the entries within each table. One also advanced the starting point by one step and asked for one fewer substitution. This exposed it to odd stops, including step five. The other kept the original requests for two, four and six, and did better on five without practicing it.
 
-| Model | Two steps | Four | Five | Six | Correct at all four stops |
-|---|---:|---:|---:|---:|---:|
-| Deliberating 120B teacher | 72 | 72 | 72 | 72 | 72 |
-| Starting student | 58 | 23 | 5 | 30 | 0 |
-| Layers 16–21 | 54 | 41 | 2 | 38 | 1 |
-| Layers 4–9, direct teacher labels | 56 | 24 | 12 | 22 | 2 |
-| Layers 4–9 | 69 | 68 | 46 | 54 | 37 |
-| Layers 4–9, Q4 | 70 | 66 | 52 | 49 | 39 |
-| Layers 4–9, odd stops added | 72 | 68 | 64 | 55 | 51 |
-| Layers 4–9, relabeled even stops | 71 | 71 | 70 | 61 | 59 |
-| Relabeled even stops, extra visits | 71 | 72 | 71 | 62 | 61 |
+| Model | Two steps | Four | Five | Six | Total /288 | All four /72 |
+|---|---:|---:|---:|---:|---:|---:|
+| Deliberating 120B teacher | 72 | 72 | 72 | 72 | 288 | 72 |
+| Starting student | 58 | 23 | 5 | 30 | 116 | 0 |
+| Layers 16–21 | 54 | 41 | 2 | 38 | 135 | 1 |
+| Layers 4–9, direct teacher labels | 56 | 24 | 12 | 22 | 114 | 2 |
+| Layers 4–9 | 69 | 68 | 46 | 54 | 237 | 37 |
+| Layers 4–9, Q4 | 70 | 66 | 52 | 49 | 237 | 39 |
+| Layers 4–9, odd stops added | 72 | 68 | 64 | 55 | 259 | 51 |
+| Layers 4–9, relabeled even stops | 71 | 71 | 70 | 61 | 273 | 59 |
+| Relabeled even stops, extra visits | 71 | 72 | 71 | 62 | 276 | 61 |
+| Relabeled even stops, Q4 | 72 | 71 | 67 | 61 | 271 | 58 |
 
-Every column has 72 starts. Relabeling with even stops gained 41 answers and lost five against the original early fit. It gained 21 and lost seven against the mixed set of stops. Both variants scored zero independently on the research tasks. With sources supplied, the mixed set scored 18. The starting student scored four independently and 14 with sources supplied.
+Each depth has 72 starting points. All four requires four correct stops for the same start. Relabeling with even stops gained 41 answers and lost five against the original early fit. It gained 21 and lost seven against the mixed set of stops. Both variants scored zero independently on the research tasks with the original instructions. With sources supplied, the mixed set scored 18. The starting student scored four independently and 14 with sources supplied.
+
+The relabeled fit’s standalone Q4 file solved 271 of 288. It lost seven native successes and gained five. The file contains 2,447,539,200 parameters in 1,552,260,000 bytes. The three reported GPU buffers totaled 2,761 MiB for 24 slots. Generation averaged 19.0 ms per reply across the batch, including prompt processing. This measures throughput on the GB10. Single-user latency on a Mac remains unmeasured.
 
 On [both variants’ first tool calls](reports/policy.md#how-often-does-the-first-tool-call-fail), all 24 replies per model had the wrong number of fields. Neither reached the first record. The [projection study](reports/cognition.md#can-restoring-a-query-and-a-value-projection-rescue-tool-calls) tests the probability of completing the entire action, including the argument and the end of the command.
 
@@ -34,6 +37,14 @@ On [24 fresh table sets](reports/cognition.md#does-the-last-table-influence-the-
 
 On those same last-table checks, relabeling the even stops scored 57 of 72 with training wording and 58 with alternate wording. With alternate wording this gained 28 starts and lost one against the original early fit, a change of +37.50 percentage points (95% interval +25.00 to +50.00). The mixed set scored 64 and 49. These are follow-ups on known development cases. We still need an independent replication.
 
+### Can the same student recover the missing tool call?
+
+We [restored a query matrix at layer 4 and a value matrix at layer 5](reports/cognition.md#can-restoring-a-query-and-a-value-projection-rescue-tool-calls). The two interventions matched the weight changes on separate device records. A CPU audit verified every stored tensor. This recovered zero independent decisions, scoring 265 routes against the original 273. The lowest-ranked control scored 256 and recovered two decisions. The random control scored 268 and recovered one. The selection rule failed to identify a useful repair.
+
+The relabeled fit had already issued every correct lookup for 48 fictional stations. A [replay of the public questions](reports/policy.md#does-a-final-answer-example-change-the-next-lookup) showed that the same weights returned the bare catalog command on all 24 first turns. With the card supplied they generated the correct second command on every turn. Rewriting the tool instructions in the shorter style of the fictional task restored all 24 first arguments. Removing the final-answer example alone recovered none.
+
+We then [let the models call both tools themselves](reports/policy.md#can-shorter-instructions-help-the-model-use-both-tools-on-its-own). With the shorter instructions and the example, the native relabeled fit retrieved both records in all 24 cases and got 18 decisions right. The starting student got 17 right. The edited model kept all 17 successes and gained one. Both solved six complete exhibits out of 12. The matrix restoration scored 17. The large gain came from changing the wording. These are development cases, and the new wording changes multiple phrases.
+
 ### What did the original early edit lose?
 
 **The broader checks show regressions.** On [unrelated reasoning tasks](reports/cognition.md#does-reasoning-survive-standalone-deployment), the early Q4 edit kept five of the starting Q4 student’s nine direct-mode successes out of 112 pairs. It lost four and gained one. It won one interactive game out of 24. The direct teacher solved 19 pairs and the deliberating teacher solved 96.
@@ -45,6 +56,8 @@ The portable Q4 file also lost five of the starting Q4 student’s seven indepen
 **Smaller files changed which tasks survived.** The original early edit’s [1.33 GB Q3 file](reports/cognition.md#what-does-reducing-precision-below-q4-cost) solved 209 routes. It lost 46 Q4 successes and gained 18. On the unrelated direct questions it solved eight pairs and won no games. On CPU, independent research rose from two to ten decisions. It lost one of the Q4 successes and gained nine. It reached both sources on 21 cases, yet got both inequalities right for only one of 12 exhibits. Of the direct teacher’s 16 successful decisions, it kept seven and missed nine. This level of variation makes a single total misleading.
 
 The [starting student in Q3](reports/policy.md#transfer-to-public-research-tools) found both sources on 22 of 24 cases. It matched the direct teacher at 16 correct decisions, but kept only nine of the teacher’s successes. Each solved both inequalities for five exhibits. **None of those five exhibits overlapped.** Compared with the starting Q4 file, wrong field counts on the first tool call fell from 16 to one. With evidence supplied, both files scored 17. The Q3 route edit then lost six independent successes and gained none against the starting Q3 file.
+
+Both 1.10 GB Q2_K files failed all 24 independent research tasks on CPU. Neither completed a correct second lookup. Given both records, the starting Q2 file made ten correct decisions and the original early edit made two. The relabeled fit was outside this Q2 comparison.
 
 With the longer deliberation prompt, the early BF16 edit solved five of 112 unaided pairs, all on coordinates. It kept four of the starting student’s ten successes and gained one. It missed 91 of the teacher’s 96 successes and won none of the teacher’s 24 games. Fewer replies hit the token limit (55 of 224, down from 65), so counting timeouts alone would miss the regression.
 

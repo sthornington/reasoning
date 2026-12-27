@@ -243,6 +243,7 @@ def plan():
     from relay_study import training_jobs as relay_training
     from rolling_study import next_panel
     from route_commands import jobs as prompt_checks
+    from route_interactive import jobs as interactive_checks
     from route_memory import ARMS as MEMORY
     from route_memory import jobs as memory_jobs
     from route_projection import jobs as projection_jobs
@@ -442,6 +443,7 @@ def plan():
                                 for j in prompt_checks()
                                 if not j.key.endswith("-teacher")
                             )
+                            fixed.extend(interactive_checks())
                             for fmt in SMALL_FORMATS:
                                 fixed.extend(
                                     suffix_job(a, fmt) for a in ("weak", "base")

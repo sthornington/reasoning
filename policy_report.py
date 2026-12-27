@@ -776,6 +776,7 @@ def public_transfer():
 
 def results():
     from route_commands import report as prompt_checks
+    from route_interactive import report as interactive_checks
 
     out = [
         "# Can a compressed model learn when to look up evidence?",
@@ -805,6 +806,7 @@ def results():
         + costs()
         + public_transfer()
         + prompt_checks()
+        + interactive_checks()
         + slot_results()
         + deliberating_tools()
         + longer()

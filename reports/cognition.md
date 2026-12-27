@@ -1164,6 +1164,8 @@ A matched 120B reference on this panel is pending. Scores on earlier routes do n
 | Early, even and odd · BF16 | alternate | 239 | 71 | 63 | 4 | 52 | 49 | 8 |
 | Early, relabeled · BF16 | training | 261 | 70 | 64 | 2 | 63 | 57 | 12 |
 | Early, relabeled · BF16 | alternate | 261 | 69 | 67 | 2 | 62 | 58 | 13 |
+| Early, relabeled · Q4 | training | 258 | 71 | 66 | 4 | 59 | 56 | 10 |
+| Early, relabeled · Q4 | alternate | 259 | 71 | 64 | 3 | 63 | 58 | 15 |
 
 Compare each model with its reference using the same starts. The last comparison for each model changes only the wording. Net measures the change in Both as percentage points. The 95% intervals use 2,000 whole-set resamples. These are exploratory comparisons.
 
@@ -1227,6 +1229,13 @@ Compare each model with its reference using the same starts. The last comparison
 | Early, relabeled · BF16 | Even, relabeled · BF16 | training | 116 | 6 | 46 | 1 | +62.50 | +50.00 to +73.61 | 12 | 0 |
 | Early, relabeled · BF16 | Even, relabeled · BF16 | alternate | 183 | 4 | 56 | 0 | +77.78 | +68.06 to +87.50 | 13 | 0 |
 | Early, relabeled · BF16 | Same model · training | alternate | 15 | 15 | 7 | 6 | +1.39 | -8.33 to +11.11 | 5 | 4 |
+| Early, relabeled · Q4 | Early, relabeled · BF16 | training | 9 | 12 | 4 | 5 | -1.39 | -9.72 to +6.94 | 2 | 4 |
+| Early, relabeled · Q4 | Early, relabeled · BF16 | alternate | 10 | 12 | 5 | 5 | +0.00 | -9.72 to +9.72 | 4 | 2 |
+| Early, relabeled · Q4 | Starting student · Q4 | training | 258 | 0 | 56 | 0 | +77.78 | +69.44 to +86.11 | 10 | 0 |
+| Early, relabeled · Q4 | Starting student · Q4 | alternate | 198 | 3 | 57 | 0 | +79.17 | +66.67 to +90.28 | 15 | 0 |
+| Early, relabeled · Q4 | Early window · Q4 | training | 27 | 16 | 12 | 7 | +6.94 | -5.56 to +20.83 | 4 | 3 |
+| Early, relabeled · Q4 | Early window · Q4 | alternate | 64 | 1 | 25 | 0 | +34.72 | +22.22 to +47.22 | 11 | 0 |
+| Early, relabeled · Q4 | Same model · training | alternate | 12 | 11 | 6 | 4 | +2.78 | -6.94 to +12.50 | 6 | 1 |
 
 ### Do the route edits survive a smaller file?
 
@@ -1250,6 +1259,10 @@ Replay the original 288 development questions, 72 per depth. Lost counts native 
 | Starting student · Q3_K_M | 4 | 23 | 18 | 10 | 5 |
 | Starting student · Q3_K_M | 5 | 5 | 3 | 2 | 0 |
 | Starting student · Q3_K_M | 6 | 30 | 25 | 12 | 7 |
+| Early, relabeled · Q4_K_M | 2 | 71 | 72 | 0 | 1 |
+| Early, relabeled · Q4_K_M | 4 | 71 | 71 | 0 | 0 |
+| Early, relabeled · Q4_K_M | 5 | 70 | 67 | 4 | 1 |
+| Early, relabeled · Q4_K_M | 6 | 61 | 61 | 3 | 3 |
 
 The three buffer columns are GPU allocations reported by the inference engine in MiB. They exclude other process memory. Milliseconds per reply divides total generation time including prompt processing by 864 requests with 24 concurrent slots. This measures batched throughput on the GB10. Startup and conversion are excluded. Timing is omitted for resumed runs.
 
@@ -1259,6 +1272,7 @@ The three buffer columns are GPU allocations reported by the inference engine in
 | Early window · Q3_K_M | 2,447,539,200 | 1,328,815,008 | 1259.7 | 1248.0 | 39.7 | 20.6 |
 | Starting student · Q4_K_M | 2,447,539,200 | 1,552,260,000 | 1472.8 | 1248.0 | 39.7 | 20.2 |
 | Starting student · Q3_K_M | 2,447,539,200 | 1,328,815,008 | 1259.7 | 1248.0 | 39.7 | 21.1 |
+| Early, relabeled · Q4_K_M | 2,447,539,200 | 1,552,260,000 | 1472.8 | 1248.0 | 39.7 | 19.0 |
 
 ### What does reducing precision below Q4 cost?
 
@@ -1354,7 +1368,7 @@ Free generation uses reloaded weights. Routes counts 288 decisions. Each wording
 | Relabeled fit | 273 | 57 | 58 | 48 | 48 | 43 | 43 | 0 |
 | Highest score | 265 | 49 | 49 | 48 | 48 | 43 | 43 | 0 |
 | Lowest score | 256 | 57 | 43 | 48 | 48 | 42 | 42 | 2 |
-| Random interior | 268 | 57 | 47 | 48 | 48 | 42 | 42 | – |
+| Random interior | 268 | 57 | 47 | 48 | 48 | 42 | 42 | 1 |
 
 Gained / lost successes against the indicated reference on the same cases.
 
@@ -1364,13 +1378,13 @@ Gained / lost successes against the indicated reference on the same cases.
 | Highest score | Starting student | 153 / 4 | 49 / 0 | 47 / 0 | 1 / 0 | 0 / 0 | 10 / 1 | 11 / 1 | 0 / 4 |
 | Highest score | Relabeled fit | 5 / 13 | 2 / 10 | 1 / 10 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | Highest score | Lowest score | 20 / 11 | 2 / 10 | 11 / 5 | 0 / 0 | 0 / 0 | 1 / 0 | 1 / 0 | 0 / 2 |
-| Highest score | Random interior | 9 / 12 | 1 / 9 | 6 / 4 | 0 / 0 | 0 / 0 | 1 / 0 | 1 / 0 | – |
+| Highest score | Random interior | 9 / 12 | 1 / 9 | 6 / 4 | 0 / 0 | 0 / 0 | 1 / 0 | 1 / 0 | 0 / 1 |
 | Lowest score | 120B | 0 / 32 | – | – | 5 / 0 | 0 / 0 | 1 / 5 | 4 / 3 | 0 / 14 |
 | Lowest score | Starting student | 144 / 4 | 57 / 0 | 41 / 0 | 1 / 0 | 0 / 0 | 10 / 2 | 11 / 2 | 0 / 2 |
 | Lowest score | Relabeled fit | 1 / 18 | 3 / 3 | 4 / 19 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 1 | 2 / 0 |
-| Random interior | 120B | 0 / 20 | – | – | 5 / 0 | 0 / 0 | 1 / 5 | 5 / 4 | – |
-| Random interior | Starting student | 155 / 3 | 57 / 0 | 45 / 0 | 1 / 0 | 0 / 0 | 10 / 2 | 11 / 2 | – |
-| Random interior | Relabeled fit | 3 / 8 | 4 / 4 | 1 / 12 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 1 | – |
+| Random interior | 120B | 0 / 20 | – | – | 5 / 0 | 0 / 0 | 1 / 5 | 5 / 4 | 0 / 15 |
+| Random interior | Starting student | 155 / 3 | 57 / 0 | 45 / 0 | 1 / 0 | 0 / 0 | 10 / 2 | 11 / 2 | 0 / 3 |
+| Random interior | Relabeled fit | 3 / 8 | 4 / 4 | 1 / 12 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 1 | 1 / 0 |
 
 ### Does an extra table change the answer?
 
@@ -1388,6 +1402,14 @@ At step counts answers among the three letters at the requested stage. Right req
 | Q4_K_M | 6 | new | 7 | 5 | 1 | 1.7 | 0 | 28 | 38 |
 | Q4_K_M | 6 | original | 6 | 0 | 0 | 0.0 | 0 | 72 | – |
 | Q4_K_M | 6 | original | 7 | 0 | 0 | 0.0 | 0 | 72 | 0 |
+| BF16 | 4 | new | 6 | 25 | 24 | 8.3 | 0 | 34 | – |
+| BF16 | 4 | new | 7 | 24 | 22 | 8.0 | 1 | 41 | 1 |
+| BF16 | 4 | original | 6 | 1 | 1 | 0.3 | 0 | 71 | – |
+| BF16 | 4 | original | 7 | 0 | 0 | 0.0 | 0 | 71 | 0 |
+| BF16 | 6 | new | 6 | 70 | 30 | 23.3 | 0 | 2 | – |
+| BF16 | 6 | new | 7 | 6 | 2 | 2.0 | 0 | 7 | 59 |
+| BF16 | 6 | original | 6 | 7 | 1 | 2.3 | 0 | 63 | – |
+| BF16 | 6 | original | 7 | 0 | 0 | 0.0 | 0 | 71 | 1 |
 
 Gains and losses count individual replies. Intervals resample whole sets 2,000 times. The GPU comparison changes the file format, engine and device together. The comparison between CPU files keeps the engine and device fixed.
 
@@ -1403,14 +1425,31 @@ Gains and losses count individual replies. Intervals resample whole sets 2,000 t
 | Q4_K_M | 6 | New wording · 6 tables | 22 | 0 | +30.56 | +20.83 to +38.89 |
 | Q4_K_M | 6 | New wording · 7 tables | 1 | 0 | +1.39 | +0.00 to +4.17 |
 | Q4_K_M | 6 | CPU vs native BF16 GPU · new · six tables | 2 | 10 | -11.11 | -22.22 to -1.39 |
+| BF16 | 4 | Add table seven · new | 3 | 5 | -2.78 | -9.72 to +4.17 |
+| BF16 | 4 | Add table seven · original | 0 | 1 | -1.39 | -4.17 to +0.00 |
+| BF16 | 4 | New wording · 6 tables | 23 | 0 | +31.94 | +22.22 to +41.67 |
+| BF16 | 4 | New wording · 7 tables | 22 | 0 | +30.56 | +20.83 to +40.28 |
+| BF16 | 4 | CPU vs native BF16 GPU · new · six tables | 1 | 0 | +1.39 | +0.00 to +4.17 |
+| BF16 | 6 | Add table seven · new | 0 | 28 | -38.89 | -47.22 to -30.56 |
+| BF16 | 6 | Add table seven · original | 0 | 1 | -1.39 | -4.17 to +0.00 |
+| BF16 | 6 | New wording · 6 tables | 29 | 0 | +40.28 | +31.94 to +48.61 |
+| BF16 | 6 | New wording · 7 tables | 2 | 0 | +2.78 | +0.00 to +6.94 |
+| BF16 | 6 | CPU vs native BF16 GPU · new · six tables | 1 | 1 | +0.00 | -4.17 to +4.17 |
+| Q4 vs BF16 | 4 | CPU · new · 6 tables | 2 | 10 | -11.11 | -18.06 to -2.78 |
+| Q4 vs BF16 | 4 | CPU · new · 7 tables | 1 | 8 | -9.72 | -18.06 to -2.78 |
+| Q4 vs BF16 | 4 | CPU · original · 6 tables | 0 | 1 | -1.39 | -4.17 to +0.00 |
+| Q4 vs BF16 | 4 | CPU · original · 7 tables | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Q4 vs BF16 | 6 | CPU · new · 6 tables | 2 | 10 | -11.11 | -20.83 to -1.39 |
+| Q4 vs BF16 | 6 | CPU · new · 7 tables | 0 | 1 | -1.39 | -4.17 to +0.00 |
+| Q4 vs BF16 | 6 | CPU · original · 6 tables | 0 | 1 | -1.39 | -4.17 to +0.00 |
+| Q4 vs BF16 | 6 | CPU · original · 7 tables | 0 | 0 | +0.00 | +0.00 to +0.00 |
 
 Each file holds the 2.45B student. We checked its checksum before and after inference. Peak is the server’s peak resident memory. Median time per question includes local requests with 4 CPU threads and prompt caching. These GB10 measurements overlap GPU work on the same machine. Mac performance remains unmeasured.
 
 | CPU file | Bytes | Peak GiB | Median ms | Generated tokens | Timeouts /576 |
 |---|---:|---:|---:|---:|---:|
 | Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
-
-The BF16 CPU comparison has saved 540 of 576 replies. Scores appear after the full file check.
+| BF16 | 4,903,291,712 | 5.55 | 7206 | 1152 | 0 |
 
 ### Does writing one letter per step help?
 
