@@ -57,6 +57,81 @@ class Restoration(unittest.TestCase):
             for prefix in ("mcp-", "reasoning-guard-"):
                 self.assertIn(r.complete(key), jobs[prefix + name].requires)
 
+    def test_report_pairs_actual_successes_and_checks_model(self):
+        import route_restore_report as report
+
+        questions = r.panel(r.FINAL)
+        commands = r.commands.examples("test")
+
+        def example(k):
+            rows = [
+                {"uid": q.uid, "done": True, "answer": q.gold if i != k else ""}
+                for i, q in enumerate(questions)
+            ]
+            station = {
+                "model": "known",
+                "protocol": r.commands.protocol("test"),
+                "rows": [
+                    {"uid": q.uid, "done": True, "text": q.gold if i != k else ""}
+                    for i, q in enumerate(commands)
+                ],
+            }
+            return "public", "known", station, rows, None
+
+        with (
+            patch.object(r, "SCAN") as scan,
+            patch.object(r, "complete") as completed,
+            patch.object(r, "validate", return_value=({}, {})),
+            patch.object(report, "likelihood_tables", return_value=[]),
+            patch.object(report, "file_audit", return_value=[]),
+            patch.object(report, "mcp", return_value=None),
+            patch.object(report, "baseline", return_value=example(0)),
+            patch.object(report, "verified", return_value=example(9)) as checked,
+        ):
+            scan.is_file.return_value = True
+            completed.return_value.is_file.return_value = True
+            lines = report.results()
+            self.assertIn(
+                "| Highest score | 287 | – | – | 48 | 47 | 48 | 47 | – |", lines
+            )
+            self.assertIn(
+                "| Highest score | Starting student | 1 / 1 | – | – | 1 / 0 | 0 / 1 | 0 / 0 | 1 / 1 | – |",
+                lines,
+            )
+            checked.return_value[2]["model"] = "substitution"
+            with self.assertRaises(ValueError):
+                report.results()
+
+    def test_file_audit_detects_an_extra_change(self):
+        from route_restore_audit import compare
+
+        class Tensors(dict):
+            get_tensor = dict.__getitem__
+
+        original = Tensors(
+            {
+                f"model.layers.{s[1:]}.self_attn.{s[0]}_proj.weight": torch.zeros(
+                    3, 2, dtype=torch.bfloat16
+                )
+                for s in r.SITES
+            }
+        )
+        fit = Tensors({k: x + 1 for k, x in original.items()})
+        chosen = {"mock": ["q4", "v5"]}
+        child = Tensors(fit)
+        for key in (
+            "model.layers.4.self_attn.q_proj.weight",
+            "model.layers.5.self_attn.v_proj.weight",
+        ):
+            child[key] = original[key]
+        output = compare((original, fit), {"mock": child}, chosen)
+        self.assertEqual(output["v5"][:2], (6, 6))
+        child["model.layers.4.self_attn.q_proj.weight"] = torch.ones(
+            3, 2, dtype=torch.bfloat16
+        )
+        with self.assertRaises(ValueError):
+            compare((original, fit), {"mock": child}, chosen)
+
     def test_full_scan_and_saved_weight_reproduction(self):
         from transformers.models.ministral3.modeling_ministral3 import (
             Ministral3Config,
@@ -121,7 +196,13 @@ class Restoration(unittest.TestCase):
                 self.assertEqual(
                     [r.fingerprint(x.model) for x in (orig, engine)], [a, b]
                 )
-                _, rep = r.validate()
+                selection, rep = r.validate()
+                from route_restore_report import likelihood_tables
+
+                table = likelihood_tables(selection, rep)
+                self.assertEqual(
+                    len([s for s in table if s.startswith(("| q", "| v"))]), 12
+                )
                 path = folder / r.name("high")
                 restored = SimpleNamespace(
                     model=Ministral3ForCausalLM.from_pretrained(path / "model").eval()

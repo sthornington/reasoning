@@ -242,6 +242,7 @@ def plan():
     from relay_study import mapping_jobs as relay_maps
     from relay_study import training_jobs as relay_training
     from rolling_study import next_panel
+    from route_commands import jobs as prompt_checks
     from route_memory import ARMS as MEMORY
     from route_memory import jobs as memory_jobs
     from route_projection import jobs as projection_jobs
@@ -436,6 +437,11 @@ def plan():
                             fixed.extend(protect_routes())
                             fixed.append(suffix_job("base", SUFFIX_FORMAT))
                             fixed.extend(restore_routes())
+                            fixed.extend(
+                                j
+                                for j in prompt_checks()
+                                if not j.key.endswith("-teacher")
+                            )
                             for fmt in SMALL_FORMATS:
                                 fixed.extend(
                                     suffix_job(a, fmt) for a in ("weak", "base")
@@ -460,6 +466,9 @@ def plan():
                         fixed.extend(memory_runs)
                         fixed.extend(memory_jobs(seed))
                         if seed == SEEDS[0]:
+                            fixed.extend(
+                                j for j in prompt_checks() if j.key.endswith("-teacher")
+                            )
                             fixed.append(suffix_job("teacher"))
                         fixed.append(argument_scan(seed))
                         fixed.extend(j for j in blocks if not j.key.startswith(early))

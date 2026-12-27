@@ -144,6 +144,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 30 | 14 | 0 | 0 |
 | Grid rule | Steps, one pass · Deliberating answers, weak window · 1917 | 2 | 0 | 7 | 3 | 0 | 13 |
 | Switch game | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 24 | 24 | 0 | 18 |
+| Arithmetic | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 32 | 16 | 0 | 14 |
+| Ordering | Steps, one pass · Early layers, even stops relabeled · 1917 | 1 | 0 | 31 | 16 | 0 | 2 |
+| Coordinates | Steps, one pass · Early layers, even stops relabeled · 1917 | 3 | 0 | 29 | 16 | 0 | 0 |
+| Corrections | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 32 | 16 | 0 | 8 |
+| Logic | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 31 | 15 | 0 | 7 |
+| Riddles | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 30 | 14 | 0 | 0 |
+| Grid rule | Steps, one pass · Early layers, even stops relabeled · 1917 | 1 | 0 | 7 | 3 | 0 | 8 |
+| Switch game | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 24 | 24 | 0 | 12 |
 | Arithmetic | 2.45B transplant · 1917 | 0 | 0 | 32 | 16 | 0 | 25 |
 | Ordering | 2.45B transplant · 1917 | 0 | 0 | 32 | 16 | 0 | 2 |
 | Coordinates | 2.45B transplant · 1917 | 20 | 9 | 12 | 7 | 0 | 0 |
@@ -165,6 +173,7 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 | 2.45B transplant · 1917 | direct | 24 | 24 | 24 | 0 | 0 |
 | 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
+| Steps, one pass · Early layers, even stops relabeled · 1917 | deliberating | 0 | 0 | 0 | 0 | 12 |
 | 2.45B transplant · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
 
 ### Did the model give the wrong answer or miss the format?
@@ -179,6 +188,7 @@ These five outcomes divide the 224 individual replies. A plausible shape means a
 | 2.45B transplant · 1917 | direct | 35 | 157 | 32 | 0 | 0 | 785 |
 | 120B | deliberating | 197 | 2 | 0 | 0 | 25 | 85493 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 18 | 20 | 2 | 129 | 55 | 65924 |
+| Steps, one pass · Early layers, even stops relabeled · 1917 | deliberating | 5 | 16 | 1 | 163 | 39 | 54885 |
 | 2.45B transplant · 1917 | deliberating | 25 | 25 | 7 | 102 | 65 | 72178 |
 
 ### Which reasoning successes depend on the response mode?
@@ -203,6 +213,14 @@ Each count is a complete pair or a game. Kept, Gained and Lost compare the same 
 | Riddles | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 1.5 | 77.0 | 14 | 0 | 0 |
 | Grid rule | Steps, one pass · Deliberating answers, weak window · 1917 | 3 | 0 | 0 | 0 | 3 | 9.8 | 468.4 | 0 | 0 | 0 |
 | Switch game | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | – | – | 24 | 0 | 0 |
+| Arithmetic | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | 3.7 | 415.8 | 16 | 0 | 0 |
+| Ordering | Steps, one pass · Early layers, even stops relabeled · 1917 | 1 | 0 | 0 | 0 | 1 | 1.0 | 158.3 | 15 | 0 | 0 |
+| Coordinates | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | 3.2 | 110.2 | 7 | 0 | 0 |
+| Corrections | Steps, one pass · Early layers, even stops relabeled · 1917 | 5 | 0 | 0 | 0 | 5 | 1.0 | 347.8 | 14 | 4 | 0 |
+| Logic | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | 1.6 | 275.9 | 14 | 0 | 0 |
+| Riddles | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | 1.4 | 64.2 | 14 | 0 | 0 |
+| Grid rule | Steps, one pass · Early layers, even stops relabeled · 1917 | 3 | 0 | 0 | 0 | 3 | 9.0 | 343.0 | 0 | 0 | 0 |
+| Switch game | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | – | – | 24 | 0 | 0 |
 | Arithmetic | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | 3.9 | 632.9 | 16 | 0 | 0 |
 | Ordering | 2.45B transplant · 1917 | 1 | 0 | 0 | 0 | 1 | 1.0 | 159.8 | 15 | 0 | 0 |
 | Coordinates | 2.45B transplant · 1917 | 1 | 9 | 0 | 9 | 1 | 3.0 | 110.9 | 7 | 0 | 4 |
@@ -1290,6 +1308,70 @@ Each entry counts gained / lost individual successes against that reference. All
 | Matched shrinkage | Starting student | 132 / 10 | 13 / 16 | 0 / 3 | 3 / 1 | 0 / 5 |
 | Matched shrinkage | Early fit | 3 / 2 | 0 / 2 | 0 / 0 | 0 / 0 | 0 / 0 |
 
+### Can restoring a query and a value projection rescue tool calls?
+
+The [selection rule](ACTIVATIONS.md#which-projections-interfere-with-complete-tool-commands) uses fictional tasks. It favors changes that raise the probability of correct lookup commands and penalizes drops on reading and routes. The fitted source is the early model trained with relabeled even stops.
+
+At each query (q) or value (v) projection, apply the starting weight to the edited model’s current input. Positive numbers mean the full correct continuation became more likely, including its final end token. Units are nats per response. The first four changes use 12 families. The last four use 16 separate families for the selected and control sites.
+
+| Site | FACT | WEB | Reading | Route | FACT again | WEB again | Reading again | Route again |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| q4 | -0.002 | +0.003 | -0.001 | +0.006 | -0.030 | +0.038 | -0.044 | +0.028 |
+| q5 | -0.001 | +0.000 | +0.001 | +0.030 | – | – | – | – |
+| q6 | +0.000 | +0.001 | -0.005 | +0.016 | -0.004 | +0.009 | +0.093 | -0.069 |
+| q7 | -0.000 | +0.000 | -0.000 | +0.007 | – | – | – | – |
+| q8 | +0.003 | +0.003 | -0.002 | -0.042 | – | – | – | – |
+| q9 | -0.001 | +0.001 | +0.001 | -0.078 | +0.001 | +0.022 | +0.174 | +0.005 |
+| v4 | +0.002 | +0.002 | +0.002 | -0.055 | – | – | – | – |
+| v5 | +0.002 | +0.003 | +0.007 | -0.002 | +0.004 | +0.067 | -0.087 | -0.023 |
+| v6 | +0.001 | +0.004 | -0.004 | -0.049 | – | – | – | – |
+| v7 | +0.004 | +0.005 | +0.011 | -0.062 | – | – | – | – |
+| v8 | +0.004 | +0.001 | +0.001 | -0.078 | +0.009 | +0.045 | +0.240 | -0.120 |
+| v9 | +0.001 | +0.003 | +0.008 | -0.172 | +0.009 | +0.051 | -0.439 | -0.122 |
+
+Apply the two changes together on the second panel. Interaction measures how much the mean change for the two lookup commands exceeds the sum of the separate interventions. Each joint effect matched a physical weight edit before export. All three edits kept the same parameter count.
+
+| Restoration | Query | Value | FACT | WEB | Reading | Route | Interaction |
+|---|---|---|---:|---:|---:|---:|---:|
+| Highest score | q4 | v5 | -0.011 | +0.083 | -0.134 | +0.009 | -0.003 |
+| Lowest score | q9 | v9 | +0.009 | +0.065 | -0.384 | -0.204 | -0.004 |
+| Random interior | q6 | v8 | +0.009 | +0.057 | +0.277 | -0.242 | +0.003 |
+
+A separate CPU check compared every stored BF16 tensor with the expected source. Each edit restored two matrices. Changed counts individual entries that differed numerically from the relabeled fit. The last column measures the Euclidean norm of that change. No parameters were removed.
+
+| Restoration | Matrix entries | Changed | Change norm |
+|---|---:|---:|---:|
+| Highest score | 15,728,640 | 14,219,173 | 0.6492 |
+| Lowest score | 15,728,640 | 14,208,641 | 0.6352 |
+| Random interior | 15,728,640 | 14,233,539 | 0.6128 |
+
+Free generation uses reloaded weights. Routes counts 288 decisions. Each wording requires all four last-table decisions per start, out of 72. For each of 48 stations, FACT and WEB require both inequalities, Reading requires all four complete-evidence decisions, and All requires all eight actions. Independent counts 24 public MCP decisions. The teacher deliberates on routes and uses direct commands. Students answer directly. A dash means no verified result yet.
+
+| Model | Routes | Training wording | Alternate | FACT | WEB | Reading | All | Independent |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 288 | – | – | 43 | 48 | 46 | 41 | 16 |
+| Starting student | 116 | 0 | 2 | 47 | 48 | 34 | 33 | 4 |
+| Relabeled fit | 273 | 57 | 58 | 48 | 48 | 43 | 43 | 0 |
+| Highest score | 265 | 49 | 49 | 48 | 48 | 43 | 43 | 0 |
+| Lowest score | 256 | 57 | 43 | 48 | 48 | 42 | 42 | 2 |
+| Random interior | 268 | 57 | 47 | 48 | 48 | 42 | 42 | – |
+
+Gained / lost successes against the indicated reference on the same cases.
+
+| Restoration | Reference | Routes | Training wording | Alternate | FACT | WEB | Reading | All | Independent |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Highest score | 120B | 0 / 23 | – | – | 5 / 0 | 0 / 0 | 1 / 4 | 5 / 3 | 0 / 16 |
+| Highest score | Starting student | 153 / 4 | 49 / 0 | 47 / 0 | 1 / 0 | 0 / 0 | 10 / 1 | 11 / 1 | 0 / 4 |
+| Highest score | Relabeled fit | 5 / 13 | 2 / 10 | 1 / 10 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Highest score | Lowest score | 20 / 11 | 2 / 10 | 11 / 5 | 0 / 0 | 0 / 0 | 1 / 0 | 1 / 0 | 0 / 2 |
+| Highest score | Random interior | 9 / 12 | 1 / 9 | 6 / 4 | 0 / 0 | 0 / 0 | 1 / 0 | 1 / 0 | – |
+| Lowest score | 120B | 0 / 32 | – | – | 5 / 0 | 0 / 0 | 1 / 5 | 4 / 3 | 0 / 14 |
+| Lowest score | Starting student | 144 / 4 | 57 / 0 | 41 / 0 | 1 / 0 | 0 / 0 | 10 / 2 | 11 / 2 | 0 / 2 |
+| Lowest score | Relabeled fit | 1 / 18 | 3 / 3 | 4 / 19 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 1 | 2 / 0 |
+| Random interior | 120B | 0 / 20 | – | – | 5 / 0 | 0 / 0 | 1 / 5 | 5 / 4 | – |
+| Random interior | Starting student | 155 / 3 | 57 / 0 | 45 / 0 | 1 / 0 | 0 / 0 | 10 / 2 | 11 / 2 | – |
+| Random interior | Relabeled fit | 3 / 8 | 4 / 4 | 1 / 12 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 1 | – |
+
 ### Does an extra table change the answer?
 
 For each of 24 sets, keep the maps, requested step and three starting letters fixed. Independently vary the wording and whether a seventh table follows the first six. The seventh table maps each last letter to an unused letter. It cannot change any correct answer. This is a diagnostic on the existing transfer sets, with a direct 24-token budget.
@@ -1328,7 +1410,7 @@ Each file holds the 2.45B student. We checked its checksum before and after infe
 |---|---:|---:|---:|---:|---:|
 | Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
 
-The BF16 CPU comparison has saved 480 of 576 replies. Scores appear after the full file check.
+The BF16 CPU comparison has saved 540 of 576 replies. Scores appear after the full file check.
 
 ### Does writing one letter per step help?
 

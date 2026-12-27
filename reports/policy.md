@@ -871,79 +871,132 @@ Independent requires the model to choose and use both MCP tools and cite the car
 
 The CPU rows use the same cases, source snapshots and protocols with a single slot, four local CPU threads and direct answers. For the early route edit, compare the native row labeled weak window.
 
-| Mode | Model | Card | Month | Decisions | Pairs | Teacher only | Student only |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Independent | 120B direct | 24 | 22 | 16 | 5 | — | — |
-| Independent | 2.63B selected · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Teacher probabilities · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Key · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Within-label shuffle · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Teacher choice · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Mapped gain · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Random gain · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Mapped 5% · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Lookup transplant · 1917 | 3 | 3 | 3 | 1 | 4 | 0 |
-| Independent | Random transplant · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Transfer · 5120 · 1917 | 6 | 6 | 4 | 2 | 4 | 1 |
-| Independent | Transfer · 3072 · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Deliberating teacher · 5120 · 1917 | 7 | 7 | 3 | 1 | 4 | 0 |
-| Independent | Steps, one pass · Deliberating answers · 1917 | 7 | 7 | 3 | 1 | 4 | 0 |
-| Independent | Steps, one pass · Deliberating answers, weak window · 1917 | 2 | 2 | 1 | 0 | 5 | 0 |
-| Independent | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Starting student · Q4 · CPU | 8 | 8 | 7 | 2 | 4 | 1 |
-| Independent | Early route edit · Q4 · CPU | 3 | 3 | 2 | 0 | 5 | 0 |
-| Independent | Early route edit · Q3_K_M · CPU | 22 | 21 | 10 | 1 | 5 | 1 |
-| Supplied | 120B direct | Given | Given | 18 | 6 | — | — |
-| Supplied | 2.63B selected · 1917 | Given | Given | 24 | 12 | 0 | 6 |
-| Supplied | Teacher probabilities · 1917 | Given | Given | 20 | 8 | 0 | 2 |
-| Supplied | Key · 1917 | Given | Given | 23 | 11 | 1 | 6 |
-| Supplied | Within-label shuffle · 1917 | Given | Given | 24 | 12 | 0 | 6 |
-| Supplied | Teacher choice · 1917 | Given | Given | 19 | 7 | 0 | 1 |
-| Supplied | Mapped gain · 1917 | Given | Given | 24 | 12 | 0 | 6 |
-| Supplied | Random gain · 1917 | Given | Given | 23 | 11 | 1 | 6 |
-| Supplied | Mapped 5% · 1917 | Given | Given | 24 | 12 | 0 | 6 |
-| Supplied | Lookup transplant · 1917 | Given | Given | 22 | 10 | 2 | 6 |
-| Supplied | Random transplant · 1917 | Given | Given | 20 | 8 | 4 | 6 |
-| Supplied | Transfer · 5120 · 1917 | Given | Given | 14 | 2 | 5 | 1 |
-| Supplied | Transfer · 3072 · 1917 | Given | Given | 12 | 0 | 6 | 0 |
-| Supplied | Deliberating teacher · 5120 · 1917 | Given | Given | 17 | 5 | 1 | 0 |
-| Supplied | Steps, one pass · Deliberating answers · 1917 | Given | Given | 17 | 5 | 2 | 1 |
-| Supplied | Steps, one pass · Deliberating answers, weak window · 1917 | Given | Given | 16 | 4 | 3 | 1 |
-| Supplied | Steps, one pass · Early layers, even and odd stops · 1917 | Given | Given | 18 | 6 | 1 | 1 |
-| Supplied | Steps, one pass · Early layers, even stops relabeled · 1917 | Given | Given | 15 | 3 | 4 | 1 |
-| Supplied | Starting student · Q4 · CPU | Given | Given | 17 | 5 | 5 | 4 |
-| Supplied | Early route edit · Q4 · CPU | Given | Given | 13 | 1 | 6 | 1 |
-| Supplied | Early route edit · Q3_K_M · CPU | Given | Given | 12 | 1 | 6 | 1 |
-| Staged | 120B direct | 0 | 0 | 0 | 0 | — | — |
-| Staged | 2.63B selected · 1917 | 11 | 11 | 11 | 2 | 0 | 2 |
-| Staged | Teacher probabilities · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
-| Staged | Key · 1917 | 11 | 11 | 11 | 4 | 0 | 4 |
-| Staged | Within-label shuffle · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
-| Staged | Teacher choice · 1917 | 4 | 4 | 4 | 1 | 0 | 1 |
-| Staged | Mapped gain · 1917 | 15 | 15 | 15 | 6 | 0 | 6 |
-| Staged | Random gain · 1917 | 13 | 13 | 13 | 5 | 0 | 5 |
-| Staged | Mapped 5% · 1917 | 13 | 13 | 13 | 5 | 0 | 5 |
-| Staged | Lookup transplant · 1917 | 17 | 17 | 17 | 8 | 0 | 8 |
-| Staged | Random transplant · 1917 | 15 | 15 | 15 | 7 | 0 | 7 |
-| Staged | Transfer · 5120 · 1917 | 23 | 23 | 18 | 6 | 0 | 6 |
-| Staged | Transfer · 3072 · 1917 | 17 | 17 | 8 | 0 | 0 | 0 |
-| Staged | Deliberating teacher · 5120 · 1917 | 13 | 13 | 12 | 4 | 0 | 4 |
-| Staged | Steps, one pass · Deliberating answers · 1917 | 2 | 2 | 2 | 0 | 0 | 0 |
-| Staged | Steps, one pass · Deliberating answers, weak window · 1917 | 19 | 19 | 13 | 2 | 0 | 2 |
-| Staged | Steps, one pass · Early layers, even and odd stops · 1917 | 8 | 8 | 5 | 1 | 0 | 1 |
-| Staged | Steps, one pass · Early layers, even stops relabeled · 1917 | 11 | 11 | 4 | 0 | 0 | 0 |
-| Staged | Starting student · Q4 · CPU | 21 | 21 | 17 | 6 | 0 | 6 |
-| Staged | Early route edit · Q4 · CPU | 19 | 19 | 15 | 4 | 0 | 4 |
-| Staged | Early route edit · Q3_K_M · CPU | 24 | 24 | 18 | 6 | 0 | 6 |
+Kept, Lost and Gained compare the same individual decisions with the teacher. The last three columns repeat this comparison for complete pairs. A pair requires both inequalities for one exhibit.
+
+| Mode | Model | Card | Month | Decisions | Kept | Lost | Gained | Pairs | Pairs kept | Pairs lost | Pairs gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Independent | 120B direct | 24 | 22 | 16 | 16 | — | — | 5 | 5 | — | — |
+| Independent | 2.63B selected · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Teacher probabilities · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Key · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Within-label shuffle · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Teacher choice · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Mapped gain · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Random gain · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Mapped 5% · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Lookup transplant · 1917 | 3 | 3 | 3 | 3 | 13 | 0 | 1 | 1 | 4 | 0 |
+| Independent | Random transplant · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Transfer · 5120 · 1917 | 6 | 6 | 4 | 3 | 13 | 1 | 2 | 1 | 4 | 1 |
+| Independent | Transfer · 3072 · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Deliberating teacher · 5120 · 1917 | 7 | 7 | 3 | 3 | 13 | 0 | 1 | 1 | 4 | 0 |
+| Independent | Steps, one pass · Deliberating answers · 1917 | 7 | 7 | 3 | 3 | 13 | 0 | 1 | 1 | 4 | 0 |
+| Independent | Steps, one pass · Deliberating answers, weak window · 1917 | 2 | 2 | 1 | 1 | 15 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Restore · Highest score | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Restore · Lowest score | 2 | 2 | 2 | 2 | 14 | 0 | 1 | 1 | 4 | 0 |
+| Independent | Starting student · Q4 · CPU | 8 | 8 | 7 | 3 | 13 | 4 | 2 | 1 | 4 | 1 |
+| Independent | Early route edit · Q4 · CPU | 3 | 3 | 2 | 1 | 15 | 1 | 0 | 0 | 5 | 0 |
+| Independent | Starting student · Q3_K_M · CPU | 23 | 22 | 16 | 9 | 7 | 7 | 5 | 0 | 5 | 5 |
+| Independent | Early route edit · Q3_K_M · CPU | 22 | 21 | 10 | 7 | 9 | 3 | 1 | 0 | 5 | 1 |
+| Independent | Starting student · Q2_K · CPU | 9 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Early route edit · Q2_K · CPU | 2 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Supplied | 120B direct | Given | Given | 18 | 18 | — | — | 6 | 6 | — | — |
+| Supplied | 2.63B selected · 1917 | Given | Given | 24 | 18 | 0 | 6 | 12 | 6 | 0 | 6 |
+| Supplied | Teacher probabilities · 1917 | Given | Given | 20 | 18 | 0 | 2 | 8 | 6 | 0 | 2 |
+| Supplied | Key · 1917 | Given | Given | 23 | 17 | 1 | 6 | 11 | 5 | 1 | 6 |
+| Supplied | Within-label shuffle · 1917 | Given | Given | 24 | 18 | 0 | 6 | 12 | 6 | 0 | 6 |
+| Supplied | Teacher choice · 1917 | Given | Given | 19 | 18 | 0 | 1 | 7 | 6 | 0 | 1 |
+| Supplied | Mapped gain · 1917 | Given | Given | 24 | 18 | 0 | 6 | 12 | 6 | 0 | 6 |
+| Supplied | Random gain · 1917 | Given | Given | 23 | 17 | 1 | 6 | 11 | 5 | 1 | 6 |
+| Supplied | Mapped 5% · 1917 | Given | Given | 24 | 18 | 0 | 6 | 12 | 6 | 0 | 6 |
+| Supplied | Lookup transplant · 1917 | Given | Given | 22 | 16 | 2 | 6 | 10 | 4 | 2 | 6 |
+| Supplied | Random transplant · 1917 | Given | Given | 20 | 14 | 4 | 6 | 8 | 2 | 4 | 6 |
+| Supplied | Transfer · 5120 · 1917 | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
+| Supplied | Transfer · 3072 · 1917 | Given | Given | 12 | 6 | 12 | 6 | 0 | 0 | 6 | 0 |
+| Supplied | Deliberating teacher · 5120 · 1917 | Given | Given | 17 | 17 | 1 | 0 | 5 | 5 | 1 | 0 |
+| Supplied | Steps, one pass · Deliberating answers · 1917 | Given | Given | 17 | 16 | 2 | 1 | 5 | 4 | 2 | 1 |
+| Supplied | Steps, one pass · Deliberating answers, weak window · 1917 | Given | Given | 16 | 15 | 3 | 1 | 4 | 3 | 3 | 1 |
+| Supplied | Steps, one pass · Early layers, even and odd stops · 1917 | Given | Given | 18 | 17 | 1 | 1 | 6 | 5 | 1 | 1 |
+| Supplied | Steps, one pass · Early layers, even stops relabeled · 1917 | Given | Given | 15 | 14 | 4 | 1 | 3 | 2 | 4 | 1 |
+| Supplied | Restore · Highest score | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
+| Supplied | Restore · Lowest score | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
+| Supplied | Starting student · Q4 · CPU | Given | Given | 17 | 13 | 5 | 4 | 5 | 1 | 5 | 4 |
+| Supplied | Early route edit · Q4 · CPU | Given | Given | 13 | 12 | 6 | 1 | 1 | 0 | 6 | 1 |
+| Supplied | Starting student · Q3_K_M · CPU | Given | Given | 17 | 12 | 6 | 5 | 5 | 0 | 6 | 5 |
+| Supplied | Early route edit · Q3_K_M · CPU | Given | Given | 12 | 11 | 7 | 1 | 1 | 0 | 6 | 1 |
+| Supplied | Starting student · Q2_K · CPU | Given | Given | 10 | 10 | 8 | 0 | 0 | 0 | 6 | 0 |
+| Supplied | Early route edit · Q2_K · CPU | Given | Given | 2 | 2 | 16 | 0 | 0 | 0 | 6 | 0 |
+| Staged | 120B direct | 0 | 0 | 0 | 0 | — | — | 0 | 0 | — | — |
+| Staged | 2.63B selected · 1917 | 11 | 11 | 11 | 0 | 0 | 11 | 2 | 0 | 0 | 2 |
+| Staged | Teacher probabilities · 1917 | 9 | 9 | 9 | 0 | 0 | 9 | 1 | 0 | 0 | 1 |
+| Staged | Key · 1917 | 11 | 11 | 11 | 0 | 0 | 11 | 4 | 0 | 0 | 4 |
+| Staged | Within-label shuffle · 1917 | 9 | 9 | 9 | 0 | 0 | 9 | 1 | 0 | 0 | 1 |
+| Staged | Teacher choice · 1917 | 4 | 4 | 4 | 0 | 0 | 4 | 1 | 0 | 0 | 1 |
+| Staged | Mapped gain · 1917 | 15 | 15 | 15 | 0 | 0 | 15 | 6 | 0 | 0 | 6 |
+| Staged | Random gain · 1917 | 13 | 13 | 13 | 0 | 0 | 13 | 5 | 0 | 0 | 5 |
+| Staged | Mapped 5% · 1917 | 13 | 13 | 13 | 0 | 0 | 13 | 5 | 0 | 0 | 5 |
+| Staged | Lookup transplant · 1917 | 17 | 17 | 17 | 0 | 0 | 17 | 8 | 0 | 0 | 8 |
+| Staged | Random transplant · 1917 | 15 | 15 | 15 | 0 | 0 | 15 | 7 | 0 | 0 | 7 |
+| Staged | Transfer · 5120 · 1917 | 23 | 23 | 18 | 0 | 0 | 18 | 6 | 0 | 0 | 6 |
+| Staged | Transfer · 3072 · 1917 | 17 | 17 | 8 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| Staged | Deliberating teacher · 5120 · 1917 | 13 | 13 | 12 | 0 | 0 | 12 | 4 | 0 | 0 | 4 |
+| Staged | Steps, one pass · Deliberating answers · 1917 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Staged | Steps, one pass · Deliberating answers, weak window · 1917 | 19 | 19 | 13 | 0 | 0 | 13 | 2 | 0 | 0 | 2 |
+| Staged | Steps, one pass · Early layers, even and odd stops · 1917 | 8 | 8 | 5 | 0 | 0 | 5 | 1 | 0 | 0 | 1 |
+| Staged | Steps, one pass · Early layers, even stops relabeled · 1917 | 11 | 11 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Staged | Restore · Highest score | 11 | 11 | 5 | 0 | 0 | 5 | 1 | 0 | 0 | 1 |
+| Staged | Restore · Lowest score | 11 | 11 | 5 | 0 | 0 | 5 | 1 | 0 | 0 | 1 |
+| Staged | Starting student · Q4 · CPU | 21 | 21 | 17 | 0 | 0 | 17 | 6 | 0 | 0 | 6 |
+| Staged | Early route edit · Q4 · CPU | 19 | 19 | 15 | 0 | 0 | 15 | 4 | 0 | 0 | 4 |
+| Staged | Starting student · Q3_K_M · CPU | 23 | 23 | 17 | 0 | 0 | 17 | 6 | 0 | 0 | 6 |
+| Staged | Early route edit · Q3_K_M · CPU | 24 | 24 | 18 | 0 | 0 | 18 | 6 | 0 | 0 | 6 |
+| Staged | Starting student · Q2_K · CPU | 20 | 20 | 14 | 0 | 0 | 14 | 5 | 0 | 0 | 5 |
+| Staged | Early route edit · Q2_K · CPU | 11 | 11 | 8 | 0 | 0 | 8 | 3 | 0 | 0 | 3 |
+
+### How often does the first tool call fail?
+
+Of 24 independent tasks, FACT counts a valid catalog command on the first turn. Prefix counts a completed reply beginning with FACT and the correct name, even if extra words invalidate it. Fields counts tool commands with too many or too few fields. Cut counts first-turn timeouts. Both requires both relevant records by the end. Columns can overlap. Only models with recorded first actions appear.
+
+| Model | FACT | Prefix | Fields | Cut | Both | Correct |
+|---|---:|---:|---:|---:|---:|---:|
+| Mapped gain · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Random gain · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Mapped 5% · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Lookup transplant · 1917 | 3 | 0 | 21 | 0 | 3 | 3 |
+| Random transplant · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Transfer · 5120 · 1917 | 6 | 6 | 18 | 0 | 6 | 4 |
+| Transfer · 3072 · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Deliberating teacher · 5120 · 1917 | 7 | 7 | 17 | 0 | 7 | 3 |
+| Steps, one pass · Deliberating answers · 1917 | 7 | 7 | 17 | 0 | 7 | 3 |
+| Steps, one pass · Deliberating answers, weak window · 1917 | 2 | 2 | 22 | 0 | 2 | 1 |
+| Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Restore · Highest score | 0 | 0 | 24 | 0 | 0 | 0 |
+| Restore · Lowest score | 2 | 2 | 22 | 0 | 2 | 2 |
+| Starting student · Q4 · CPU | 8 | 8 | 16 | 0 | 8 | 7 |
+| Early route edit · Q4 · CPU | 3 | 3 | 21 | 0 | 3 | 2 |
+| Starting student · Q3_K_M · CPU | 23 | 23 | 1 | 0 | 22 | 16 |
+| Early route edit · Q3_K_M · CPU | 22 | 22 | 2 | 0 | 21 | 10 |
+| Starting student · Q2_K · CPU | 9 | 9 | 15 | 0 | 0 | 0 |
+| Early route edit · Q2_K · CPU | 2 | 2 | 22 | 0 | 0 | 0 |
 
 Each smaller CPU file is compared with its own Q4_K_M version on individual decisions.
 
 | Model | Format | Mode | Q4 | Smaller | Kept | Lost | Gained |
 |---|---|---|---:|---:|---:|---:|---:|
+| Starting student | Q3_K_M | Independent | 7 | 16 | 6 | 1 | 10 |
+| Starting student | Q3_K_M | Supplied | 17 | 17 | 16 | 1 | 1 |
+| Starting student | Q3_K_M | Staged | 17 | 17 | 14 | 3 | 3 |
 | Early route edit | Q3_K_M | Independent | 2 | 10 | 1 | 1 | 9 |
 | Early route edit | Q3_K_M | Supplied | 13 | 12 | 12 | 1 | 0 |
 | Early route edit | Q3_K_M | Staged | 15 | 18 | 13 | 2 | 5 |
+| Starting student | Q2_K | Independent | 7 | 0 | 0 | 7 | 0 |
+| Starting student | Q2_K | Supplied | 17 | 10 | 10 | 7 | 0 |
+| Starting student | Q2_K | Staged | 17 | 14 | 12 | 5 | 2 |
+| Early route edit | Q2_K | Independent | 2 | 0 | 0 | 2 | 0 |
+| Early route edit | Q2_K | Supplied | 13 | 2 | 2 | 11 | 0 |
+| Early route edit | Q2_K | Staged | 15 | 8 | 6 | 9 | 2 |
 
 ### Does the model copy a placeholder?
 

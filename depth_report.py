@@ -80,6 +80,7 @@ def results():
     from route_memory_report import report as memory
     from route_projection import report
     from route_protect_report import results as protected
+    from route_restore_report import results as restored
     from route_wording_report import results as wording
     from suffix_report import report as suffix
 
@@ -284,6 +285,7 @@ def results():
         + rollback()
         + suffix()
         + protected()
+        + restored()
         + wording()
         + letters()
         + report()

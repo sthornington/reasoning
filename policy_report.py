@@ -695,10 +695,23 @@ def public_transfer():
                         )
                     )
     lines = []
+    actions = []
     for mode in ("independent", "supplied", "staged"):
         for title, rows, reference in checked(OUT, mode, available):
             if reference is None:
                 raise ValueError("Missing MCP teacher reference")
+            if mode == "independent" and all("first_action" in r for r in rows):
+                actions.append(
+                    row(
+                        title,
+                        sum(r["first_action"] == "facts" for r in rows),
+                        sum(r.get("correct_prefix", False) for r in rows),
+                        sum(r.get("issue") == "arity" for r in rows),
+                        sum(r["first_action"] == "cutoff" for r in rows),
+                        sum(r["facts"] and r["web"] for r in rows),
+                        len(wins(rows)),
+                    )
+                )
             lines.append(
                 row(
                     mode.title(),
@@ -708,7 +721,10 @@ def public_transfer():
                         for k in ("facts", "web")
                     ],
                     len(wins(rows)),
+                    len(wins(rows) & wins(reference)),
+                    *comparison(rows, reference, False),
                     len(wins(rows, paired=True)),
+                    len(wins(rows, paired=True) & wins(reference, paired=True)),
                     *comparison(rows, reference, True),
                 )
             )
@@ -723,10 +739,26 @@ def public_transfer():
         "",
         "The CPU rows use the same cases, source snapshots and protocols with a single slot, four local CPU threads and direct answers. For the early route edit, compare the native row labeled weak window.",
         "",
-        "| Mode | Model | Card | Month | Decisions | Pairs | Teacher only | Student only |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
+        "Kept, Lost and Gained compare the same individual decisions with the teacher. The last three columns repeat this comparison for complete pairs. A pair requires both inequalities for one exhibit.",
+        "",
+        "| Mode | Model | Card | Month | Decisions | Kept | Lost | Gained | Pairs | Pairs kept | Pairs lost | Pairs gained |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
         "",
+        *(
+            [
+                "### How often does the first tool call fail?",
+                "",
+                "Of 24 independent tasks, FACT counts a valid catalog command on the first turn. Prefix counts a completed reply beginning with FACT and the correct name, even if extra words invalidate it. Fields counts tool commands with too many or too few fields. Cut counts first-turn timeouts. Both requires both relevant records by the end. Columns can overlap. Only models with recorded first actions appear.",
+                "",
+                "| Model | FACT | Prefix | Fields | Cut | Both | Correct |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+                *actions,
+                "",
+            ]
+            if actions
+            else []
+        ),
         *(
             [
                 "Each smaller CPU file is compared with its own Q4_K_M version on individual decisions.",
@@ -743,6 +775,8 @@ def public_transfer():
 
 
 def results():
+    from route_commands import report as prompt_checks
+
     out = [
         "# Can a compressed model learn when to look up evidence?",
         "",
@@ -770,6 +804,7 @@ def results():
         + scan_table()
         + costs()
         + public_transfer()
+        + prompt_checks()
         + slot_results()
         + deliberating_tools()
         + longer()
