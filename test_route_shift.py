@@ -1,8 +1,12 @@
 import re
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
+from depth_fit import params
 from relay_study import DIRECT, panel
 from route_shift import ARMS, FIT, description, paired, transform
+from skills_probe import digest
 
 
 def resolve(text):
@@ -54,3 +58,24 @@ class ShiftTests(unittest.TestCase):
                 paired(changed, arm)
         with self.assertRaises(ValueError):
             transform("bad", 0)
+
+    def test_early_controls_match_training_and_change_only_window(self):
+        scan = {
+            "window": 16,
+            "info": {"model": "reference"},
+            "discovery": {str(i): {"depth": [i]} for i in (4, 10, 16)},
+        }
+        quick = [dict(r, gold="?") for r in self.rows]
+        targets = {"mapped": self.rows, "quick": quick}
+        with (
+            patch("depth_fit.checked", return_value=scan),
+            patch("depth_fit.supervision", return_value=targets),
+            patch("depth_fit.path_for", return_value=Path("teacher")),
+        ):
+            for arm in ("quick", "shift", "permuted"):
+                early, late = params(1917, "weak" + arm), params(1917, arm)
+                self.assertEqual((early["start"], late["start"]), (4, 16))
+                self.assertEqual(early, dict(late, start=4, arm="weak" + arm))
+                self.assertEqual(early["labels"], digest(targets.get(arm, self.rows)))
+                if arm in ARMS:
+                    self.assertEqual(early["rewrite"], description(self.rows, arm))

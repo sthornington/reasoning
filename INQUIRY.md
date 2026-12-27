@@ -7,16 +7,29 @@ The strongest route result came from the control. Training query and value proje
 | Deliberating 120B teacher | 72 | 72 | 72 | 72 | 72 |
 | Starting student | 58 | 23 | 5 | 30 | 0 |
 | Layers 16–21 | 54 | 41 | 2 | 38 | 1 |
+| Layers 4–9, direct teacher labels | 56 | 24 | 12 | 22 | 2 |
 | Layers 4–9 | 69 | 68 | 46 | 54 | 37 |
 | Layers 4–9, Q4 | 70 | 66 | 52 | 49 | 39 |
 
 Every column has 72 starts. The [1.55 GB standalone file](reports/cognition.md#do-the-route-edits-survive-a-smaller-file) matched the early BF16 fit’s total while losing 18 individual successes and gaining 18 others. Both missed 51 teacher answers. Extra visits through the early layers lowered the BF16 total to 227. These are single-seed results.
+
+**The source of the labels matters.** The same early layers trained on the direct teacher’s answers scored 114, close to the unedited 116. The direct teacher gave correct labels on 142 of 288 training questions. With deliberation it got all 288 right. Switching to those labels gained 130 evaluation answers and lost seven. The teacher provided only final letters, identical to the answer key. We have no way to attribute this gain to imitation of its internal reasoning. At layers 16–21 the separate answer-key fit solved exactly the same 135 one-pass cases.
 
 On [24 fresh table sets](reports/cognition.md#does-the-last-table-influence-the-right-decisions), changing the last table should change the sixth answer and leave the fifth intact. With training wording, the early edit got all four decisions right on 52 of 72 starts against seven for the late edit. Under alternate wording, it scored 31 against zero. The paired advantage on the alternate wording was +43.06 percentage points, with a 95% interval of +30.56 to +56.94. We added the early model to this comparison after seeing its original route result. The Q4 file scored 51 and 33, respectively.
 
 **The broader checks show regressions.** On [unrelated reasoning tasks](reports/cognition.md#does-reasoning-survive-standalone-deployment), the early Q4 edit kept five of the starting Q4 student’s nine direct-mode successes out of 112 pairs. It lost four and gained one. It won one interactive game out of 24. The direct teacher solved 19 pairs and the deliberating teacher solved 96.
 
 In [independent research](reports/policy.md#transfer-to-public-research-tools), the early BF16 edit made one correct decision out of 24, compared with four for the starting student and 16 for the direct teacher. With evidence supplied, those models scored 16, 14 and 18 respectively. Retaining the ability to use evidence did little to preserve independent search on this task.
+
+The portable Q4 file also lost five of the starting Q4 student’s seven independent successes on CPU and gained none. With evidence supplied it kept 13 of 17 and gained none. With the search broken into stages it kept 13 of 17 and gained two. These checks reuse the same archived sources and local fact records.
+
+With the longer deliberation prompt, the early BF16 edit solved five of 112 unaided pairs, all on coordinates. It kept four of the starting student’s ten successes and gained one. It missed 91 of the teacher’s 96 successes and won none of the teacher’s 24 games. Fewer replies hit the token limit (55 of 224, down from 65), so counting timeouts alone would miss the regression.
+
+### Can we protect tool use during a route edit?
+
+We [removed the part of the update](reports/cognition.md#can-the-early-route-edit-spare-tool-decisions) acting on 32 leading directions in the inputs to each edited layer. On separate report prompts this left only 9.63% of the local change in projected features while retaining 99.45% of the weight change. Removing random directions left 98.18% of the local effect. Shrinking the update to match the targeted norm before BF16 rounding left 99.84%.
+
+The targeted edit recovered one independent research decision, reaching two of 24. It still lost two starting successes. It scored 223 on routes, against 237 for the original edit, 236 for random directions and 238 for simple shrinkage. All three alternatives scored one on independent research. The strong effect on fixed inputs did not reliably protect behavior during generation. These temporary edits reused development tasks and did not reduce the model size.
 
 ## What did the student know before the route edits?
 

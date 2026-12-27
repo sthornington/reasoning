@@ -47,3 +47,46 @@ class ProjectionChecks(unittest.TestCase):
                 raise ValueError("interrupt")
             for module, weight in zip(target[0], original, strict=True):
                 self.assertIs(module.weight, weight)
+
+    def test_report_rejects_substitution_or_missing_replicates(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import route_protect_report as report
+
+        cfg = {
+            "arm": "protect",
+            "sources": {"base": "a", "weak": "b"},
+            "snapshots": {m: m for m in rp.MODES},
+            "layers": list(range(4, 10)),
+        }
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(report, "spec", return_value=cfg),
+            patch.object(report, "BASE", Path(tmp)),
+            patch.object(report, "OUT", Path(tmp)),
+            patch.object(rp, "BASE", Path(tmp)),
+        ):
+            f = Path(tmp) / "protect"
+            rp.write(f / "inputs.json", cfg)
+            rp.write(f / "fingerprint.json", "c")
+            runs = {}
+            for m in rp.MODES:
+                d = {"digest": m, "rows": []}
+                rp.write(Path(tmp) / rp.public(rp.name("protect")) / (m + ".json"), d)
+                runs[m] = rp.digest(d)
+            for n in (12, 11):
+                d = {"spec": cfg, "model": "c", "ratios": [[0.5, 0.25, 0.375]] * n}
+                rp.write(f / "weights.json", d)
+                rp.write(rp.done("protect"), {"weights": rp.digest(d), "public": runs})
+                if n == 12:
+                    self.assertEqual(
+                        report.validate("protect"), ("c", [0.5, 0.25, 0.375])
+                    )
+                    rp.write(f / "fingerprint.json", "x")
+                    with self.assertRaises(ValueError):
+                        report.validate("protect")
+                    rp.write(f / "fingerprint.json", "c")
+                else:
+                    with self.assertRaises(ValueError):
+                        report.validate("protect")

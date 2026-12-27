@@ -79,6 +79,7 @@ def results():
     from route_memory_report import compare as compare_answers
     from route_memory_report import report as memory
     from route_projection import report
+    from route_protect_report import results as protected
     from route_wording_report import results as wording
     from suffix_report import report as suffix
 
@@ -101,10 +102,19 @@ def results():
             x["gold"] != y["gold"]
             for x, y in zip(labels["mapped"], labels["quick"], strict=True)
         )
+        matched_keys = sum(
+            x["gold"] == y["gold"]
+            for x, y in zip(labels["mapped"], labels["key"], strict=True)
+        )
         out += [
-            f"On {shared} of 288 training prompts, both teacher modes produced individual capital letters. They differed {differences} times. All fits use those same prompts and keep the teacher’s mistakes. Key supervision replaces only the target.",
+            f"On {shared} of 288 training prompts, both teacher modes produced individual capital letters. They differed {differences} times. The deliberating teacher matched the answer key {matched_keys} times. The two teacher fits keep their respective mistakes. Key supervision replaces only the target.",
             "",
         ]
+        if matched_keys == shared:
+            out += [
+                "The deliberating teacher and the key provided identical training labels. These final letters alone cannot tell us whether a student learned the teacher’s procedure. The key run at the same layers tests repeatability.",
+                "",
+            ]
     teacher = {}
     measurements = []
     controls = []
@@ -269,4 +279,13 @@ def results():
         ]
     if controls:
         out += start_table(controls, heldout=True)
-    return out + rollback() + suffix() + wording() + letters() + report() + memory()
+    return (
+        out
+        + rollback()
+        + suffix()
+        + protected()
+        + wording()
+        + letters()
+        + report()
+        + memory()
+    )
