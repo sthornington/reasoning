@@ -102,11 +102,32 @@ def subject_switch(sc):
 
 def autonomous():
     lines = []
+    stages = []
     for mode, cap in t.e.pr.MODES.items():
         data = {k: t.checked(k, mode) for k in t.FILES if t.marker(k, mode).exists()}
         for k, sc in data.items():
             wins = successes(sc)
             complete = set.intersection(*(sc[m]["wins"] for m in x.CONDITIONS))
+            first, decoy, immediate, enough, grounded = [
+                sum(sc[m][metric] for m in x.CONDITIONS)
+                for metric in ("first", "decoy", "immediate", "sufficient", "grounded")
+            ]
+            other = 72 - first - decoy - immediate
+            if other < 0 or not len(wins) <= grounded <= enough <= 72:
+                raise ValueError("Inconsistent lookup accounting")
+            stages.append(
+                row(
+                    cap,
+                    t.FILES[k],
+                    first,
+                    decoy,
+                    immediate,
+                    other,
+                    enough,
+                    grounded,
+                    len(wins),
+                )
+            )
             losses = [
                 len(successes(data[ref]) - wins) if ref in data and k != ref else "–"
                 for ref in (x.SOURCE, "teacher")
@@ -137,6 +158,14 @@ def autonomous():
         "| Tokens | File | Absent /24 | Present /24 | Wrong month /24 | Reading /24 | Lookups /72 | All three /24 | Switch /24 | Early | Extra | Cut | Before lost | Teacher lost |",
         "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
+        "",
+        "### Which source does the model try first?",
+        "",
+        "In all 72 lookup decisions the requested exhibit is missing. The first four counts partition the first actions into a request for the right card, a search for a distractor's month, an immediate answer and everything else. Enough counts trials with all required sources by the end. Grounded also requires the decision and both citations. Minimal excludes redundant or out-of-order calls.",
+        "",
+        "| Tokens | File | Right card | Distractor | Immediate | Other | Enough | Grounded | Minimal |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|---:|",
+        *stages,
         "",
     ]
 

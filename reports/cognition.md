@@ -2401,6 +2401,9 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Selected six | 24 | 22 | 11 | 11 | 11 | 7 | 11 | 0 |
 | 24 | Random six | 24 | 22 | 11 | 10 | 10 | 10 | 10 | 0 |
 | 24 | All 52 | 19 | 18 | 9 | 11 | 9 | 9 | 11 | 0 |
+| 24 | Refit selected six | 24 | 22 | 11 | 10 | 10 | 11 | 10 | 0 |
+| 24 | Refit random six | 24 | 20 | 9 | 9 | 9 | 11 | 9 | 0 |
+| 24 | Refit all 52 | 24 | 22 | 11 | 11 | 11 | 11 | 11 | 0 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2515,6 +2518,12 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Random six | Catalog | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
 | 24 | All 52 | Catalog and web | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
 | 24 | All 52 | Catalog | 24 | 0 | 0 | 0 | 24 | 20 | 20 |
+| 24 | Refit selected six | Catalog and web | 24 | 0 | 0 | 0 | 24 | 21 | 21 |
+| 24 | Refit selected six | Catalog | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
+| 24 | Refit random six | Catalog and web | 24 | 0 | 0 | 0 | 24 | 20 | 20 |
+| 24 | Refit random six | Catalog | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
+| 24 | Refit all 52 | Catalog and web | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Refit all 52 | Catalog | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2577,6 +2586,9 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | Selected six | 192 | 1,678 | 85 | 85 | 7 |
 | 24 | Random six | 192 | 1,678 | 86 | 86 | 10 |
 | 24 | All 52 | 196 | 1,689 | 85 | 82 | 7 |
+| 24 | Refit selected six | 192 | 1,678 | 87 | 87 | 10 |
+| 24 | Refit random six | 192 | 1,679 | 83 | 83 | 9 |
+| 24 | Refit all 52 | 192 | 1,681 | 88 | 88 | 11 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which previous successes did each edit preserve?
@@ -2622,6 +2634,9 @@ Each side compares exactly the same questions at 24 tokens per reply. Evidence c
 | Sort by answer sensitivity, output refit | Selected six | 85 | 83 | 3 | 2 | 5 | 33 | 33 | 0 | 0 | 0 |
 | Sort by answer sensitivity, output refit | Random six | 86 | 86 | 0 | 0 | 5 | 33 | 33 | 0 | 0 | 0 |
 | Sort by answer sensitivity, output refit | All 52 | 82 | 80 | 6 | 2 | 9 | 32 | 32 | 1 | 0 | 0 |
+| Sort by answer sensitivity, output refit | Refit selected six | 87 | 86 | 0 | 1 | 5 | 33 | 33 | 0 | 0 | 0 |
+| Sort by answer sensitivity, output refit | Refit random six | 83 | 82 | 4 | 1 | 5 | 32 | 32 | 1 | 0 | 0 |
+| Sort by answer sensitivity, output refit | Refit all 52 | 88 | 85 | 1 | 3 | 5 | 37 | 32 | 1 | 5 | 0 |
 
 ### Which rule successes survive on sixteen new maps?
 
@@ -2682,6 +2697,9 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 | 24 | Selected six | 248 | 33 | 4 | 0 | 21 | 8 | 12 | 0 |
 | 24 | Random six | 248 | 33 | 4 | 0 | 21 | 8 | 12 | 0 |
 | 24 | All 52 | 248 | 32 | 3 | 0 | 21 | 8 | 11 | 0 |
+| 24 | Refit selected six | 253 | 33 | 4 | 0 | 21 | 8 | 12 | 0 |
+| 24 | Refit random six | 251 | 32 | 3 | 0 | 20 | 9 | 12 | 0 |
+| 24 | Refit all 52 | 262 | 37 | 9 | 0 | 25 | 4 | 12 | 0 |
 | 768 | 120B teacher | 288 | 48 | 16 | 0 | – | – | – | – |
 
 ### Do the selected nineteen layers beat random placements?
@@ -3130,6 +3148,30 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | All 52 | Web | 8 | 2 | 1 |
 | 24 | 120B teacher | All 52 | Read only | 9 | 1 | 2 |
 | 24 | Trained Q4 | All 52 | Read only | 7 | 0 | 4 |
+| 24 | 120B teacher | Refit selected six | Catalog and web | 9 | 0 | 1 |
+| 24 | Trained Q4 | Refit selected six | Catalog and web | 0 | 0 | 10 |
+| 24 | 120B teacher | Refit selected six | Catalog | 0 | 0 | 11 |
+| 24 | Trained Q4 | Refit selected six | Catalog | 0 | 0 | 11 |
+| 24 | 120B teacher | Refit selected six | Web | 9 | 1 | 2 |
+| 24 | Trained Q4 | Refit selected six | Web | 10 | 0 | 1 |
+| 24 | 120B teacher | Refit selected six | Read only | 9 | 1 | 1 |
+| 24 | Trained Q4 | Refit selected six | Read only | 6 | 1 | 4 |
+| 24 | 120B teacher | Refit random six | Catalog and web | 9 | 0 | 0 |
+| 24 | Trained Q4 | Refit random six | Catalog and web | 0 | 0 | 9 |
+| 24 | 120B teacher | Refit random six | Catalog | 0 | 0 | 11 |
+| 24 | Trained Q4 | Refit random six | Catalog | 0 | 0 | 11 |
+| 24 | 120B teacher | Refit random six | Web | 9 | 1 | 0 |
+| 24 | Trained Q4 | Refit random six | Web | 8 | 2 | 1 |
+| 24 | 120B teacher | Refit random six | Read only | 9 | 1 | 0 |
+| 24 | Trained Q4 | Refit random six | Read only | 5 | 2 | 4 |
+| 24 | 120B teacher | Refit all 52 | Catalog and web | 9 | 0 | 2 |
+| 24 | Trained Q4 | Refit all 52 | Catalog and web | 0 | 0 | 11 |
+| 24 | 120B teacher | Refit all 52 | Catalog | 0 | 0 | 11 |
+| 24 | Trained Q4 | Refit all 52 | Catalog | 0 | 0 | 11 |
+| 24 | 120B teacher | Refit all 52 | Web | 9 | 1 | 2 |
+| 24 | Trained Q4 | Refit all 52 | Web | 10 | 0 | 1 |
+| 24 | 120B teacher | Refit all 52 | Read only | 9 | 1 | 2 |
+| 24 | Trained Q4 | Refit all 52 | Read only | 7 | 0 | 4 |
 
 ### How much memory and generation time did each file use?
 
@@ -3189,6 +3231,9 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | Selected six | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.30 |
 | 24 | Sources | Random six | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.24 |
 | 24 | Sources | All 52 | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.64 |
+| 24 | Sources | Refit selected six | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.32 |
+| 24 | Sources | Refit random six | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.24 |
+| 24 | Sources | Refit all 52 | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.36 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
@@ -3241,6 +3286,9 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | Selected six | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.34 |
 | 24 | Maps | Random six | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.36 |
 | 24 | Maps | All 52 | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.30 |
+| 24 | Maps | Refit selected six | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.34 |
+| 24 | Maps | Refit random six | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.31 |
+| 24 | Maps | Refit all 52 | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.37 |
 
 ## Can we remove packed channels from the selected nineteen-layer ordering?
 
@@ -4157,6 +4205,9 @@ Each attempt falls in one column, at its first departure from the required path.
 | Selected six | Clean | 96 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 5 | 85 |
 | Random six | Clean | 96 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 4 | 86 |
 | All 52 | Clean | 96 | 5 | 0 | 0 | 7 | 0 | 0 | 0 | 2 | 82 |
+| Refit selected six | Clean | 96 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 3 | 87 |
+| Refit random six | Clean | 96 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 6 | 83 |
+| Refit all 52 | Clean | 96 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 1 | 88 |
 
 Rows below compare each edit with the same 2.69B original-order reference before any card edits or further removal, and with the teacher on the same 24-token policy. Compare each skill separately. The direct teacher solves very few rule starts. With a 768-token budget the teacher solves all 48 starts and sixteen maps.
 
@@ -4237,6 +4288,15 @@ Rows below compare each edit with the same 2.69B original-order reference before
 | All 52 | Clean | 82 | 81 | 7 | 1 | 56 | 9 | 26 |
 | All 52 | Rule starts | 32 | 29 | 3 | 3 | 2 | 0 | 30 |
 | All 52 | Whole maps | 3 | 3 | 3 | 0 | 0 | 0 | 3 |
+| Refit selected six | Clean | 87 | 87 | 1 | 0 | 60 | 5 | 27 |
+| Refit selected six | Rule starts | 33 | 30 | 2 | 3 | 2 | 0 | 31 |
+| Refit selected six | Whole maps | 4 | 4 | 2 | 0 | 0 | 0 | 4 |
+| Refit random six | Clean | 83 | 83 | 5 | 0 | 60 | 5 | 23 |
+| Refit random six | Rule starts | 32 | 29 | 3 | 3 | 2 | 0 | 30 |
+| Refit random six | Whole maps | 3 | 3 | 3 | 0 | 0 | 0 | 3 |
+| Refit all 52 | Clean | 88 | 87 | 1 | 1 | 60 | 5 | 28 |
+| Refit all 52 | Rule starts | 37 | 32 | 0 | 5 | 2 | 0 | 35 |
+| Refit all 52 | Whole maps | 9 | 6 | 0 | 3 | 0 | 0 | 9 |
 
 ## Does the decision follow the right subject in either card order?
 
@@ -4288,6 +4348,15 @@ First counts the correct request and argument, or a formatted answer for reading
 | 24 | All 52 | Measurement missing | 48 | 13 | 12 | 8 | 3 | 5 | 0 | 30 | 0 |
 | 24 | All 52 | Both readings supplied | 96 | 93 | 46 | 46 | 25 | 21 | 0 | 36 | 0 |
 | 24 | All 52 | Neither card applies | 24 | 20 | 7 | 7 | – | – | 2 | 9 | 0 |
+| 24 | Refit selected six | Measurement missing | 48 | 41 | 27 | 27 | 15 | 12 | 2 | 13 | 0 |
+| 24 | Refit selected six | Both readings supplied | 96 | 91 | 40 | 38 | 25 | 13 | 0 | 35 | 0 |
+| 24 | Refit selected six | Neither card applies | 24 | 16 | 9 | 9 | – | – | 2 | 8 | 0 |
+| 24 | Refit random six | Measurement missing | 48 | 37 | 28 | 26 | 17 | 9 | 1 | 16 | 0 |
+| 24 | Refit random six | Both readings supplied | 96 | 82 | 41 | 34 | 24 | 10 | 0 | 38 | 0 |
+| 24 | Refit random six | Neither card applies | 24 | 20 | 14 | 14 | – | – | 6 | 3 | 0 |
+| 24 | Refit all 52 | Measurement missing | 48 | 45 | 35 | 35 | 19 | 16 | 4 | 5 | 0 |
+| 24 | Refit all 52 | Both readings supplied | 96 | 74 | 46 | 33 | 12 | 21 | 0 | 38 | 0 |
+| 24 | Refit all 52 | Neither card applies | 24 | 20 | 18 | 18 | – | – | 8 | 4 | 0 |
 
 ### After finding the right card, does the model request the measurement?
 
@@ -4309,6 +4378,9 @@ Neither displayed card applies. Of the 24 trials, Card counts correct first requ
 | 24 | Selected six | 20 | 0 | 16 | 4 | 0 |
 | 24 | Random six | 20 | 0 | 19 | 1 | 0 |
 | 24 | All 52 | 20 | 7 | 9 | 4 | 7 |
+| 24 | Refit selected six | 16 | 13 | 0 | 3 | 9 |
+| 24 | Refit random six | 20 | 17 | 0 | 3 | 14 |
+| 24 | Refit all 52 | 20 | 18 | 0 | 2 | 18 |
 
 ## Did the card edits preserve unaided reasoning and play?
 
@@ -4345,6 +4417,9 @@ Use the [same private problems](ACTIVATIONS.md#what-happens-away-from-the-catalo
 | Selected six | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | Random six | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | All 52 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Refit selected six | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Refit random six | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Refit all 52 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 
 Each comparison counts exact successes kept, lost and added against the named reference. The tests are shared across models and have already been used in development.
 
@@ -4538,6 +4613,30 @@ Each comparison counts exact successes kept, lost and added against the named re
 | All 52 | games | 120B teacher | 0 | 0 | 0 |
 | All 52 | games | Original order, refitted | 0 | 0 | 0 |
 | All 52 | games | Sort by answer sensitivity, output refit | 0 | 0 | 0 |
+| Refit selected six | pairs | 120B teacher, 768 | 0 | 95 | 0 |
+| Refit selected six | pairs | 120B teacher | 0 | 21 | 0 |
+| Refit selected six | pairs | Original order, refitted | 0 | 2 | 0 |
+| Refit selected six | pairs | Sort by answer sensitivity, output refit | 0 | 1 | 0 |
+| Refit selected six | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Refit selected six | games | 120B teacher | 0 | 0 | 0 |
+| Refit selected six | games | Original order, refitted | 0 | 0 | 0 |
+| Refit selected six | games | Sort by answer sensitivity, output refit | 0 | 0 | 0 |
+| Refit random six | pairs | 120B teacher, 768 | 1 | 94 | 0 |
+| Refit random six | pairs | 120B teacher | 0 | 21 | 1 |
+| Refit random six | pairs | Original order, refitted | 0 | 2 | 1 |
+| Refit random six | pairs | Sort by answer sensitivity, output refit | 1 | 0 | 0 |
+| Refit random six | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Refit random six | games | 120B teacher | 0 | 0 | 0 |
+| Refit random six | games | Original order, refitted | 0 | 0 | 0 |
+| Refit random six | games | Sort by answer sensitivity, output refit | 0 | 0 | 0 |
+| Refit all 52 | pairs | 120B teacher, 768 | 1 | 94 | 0 |
+| Refit all 52 | pairs | 120B teacher | 0 | 21 | 1 |
+| Refit all 52 | pairs | Original order, refitted | 0 | 2 | 1 |
+| Refit all 52 | pairs | Sort by answer sensitivity, output refit | 0 | 1 | 1 |
+| Refit all 52 | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Refit all 52 | games | 120B teacher | 0 | 0 | 0 |
+| Refit all 52 | games | Original order, refitted | 0 | 0 | 0 |
+| Refit all 52 | games | Sort by answer sensitivity, output refit | 0 | 0 | 0 |
 
 ### Which reasoning losses persist with more time?
 
@@ -4601,6 +4700,12 @@ For each policy, count paired successes out of 112 and wins out of 24. Lost and 
 | Random six | games | Sort by answer sensitivity, output refit | 0 | 0 | 0 | – | – | – | – |
 | All 52 | pairs | Sort by answer sensitivity, output refit | 1 | 1 | 1 | – | – | – | – |
 | All 52 | games | Sort by answer sensitivity, output refit | 0 | 0 | 0 | – | – | – | – |
+| Refit selected six | pairs | Sort by answer sensitivity, output refit | 0 | 1 | 0 | – | – | – | – |
+| Refit selected six | games | Sort by answer sensitivity, output refit | 0 | 0 | 0 | – | – | – | – |
+| Refit random six | pairs | Sort by answer sensitivity, output refit | 1 | 0 | 0 | – | – | – | – |
+| Refit random six | games | Sort by answer sensitivity, output refit | 0 | 0 | 0 | – | – | – | – |
+| Refit all 52 | pairs | Sort by answer sensitivity, output refit | 1 | 1 | 1 | – | – | – | – |
+| Refit all 52 | games | Sort by answer sensitivity, output refit | 0 | 0 | 0 | – | – | – | – |
 
 ## Does sorting help on new game labels and two goals?
 
@@ -4702,13 +4807,21 @@ Change measures the gain in mean log probability of the required action type on 
 | Discovery | Quiet six | 0 | 12 | 0 | 0 | 12 | 0 | +0.080 | -0.11 to +0.25 |
 | Discovery | Random six | 0 | 12 | 0 | 0 | 12 | 0 | +0.601 | +0.35 to +0.84 |
 | Discovery | All 52 | 9 | 12 | 0 | 0 | 3 | 0 | +2.595 | +2.00 to +3.12 |
+| Discovery | Refit selected six | 12 | 12 | 1 | 1 | 0 | 0 | +3.034 | +2.50 to +3.56 |
+| Discovery | Refit random six | 12 | 12 | 0 | 0 | 0 | 0 | +3.037 | +2.51 to +3.56 |
+| Discovery | Refit all 52 | 12 | 12 | 2 | 2 | 0 | 0 | +3.040 | +2.51 to +3.56 |
 | Replication | 2.08B before | 4 | 12 | 0 | 0 | 8 | 0 | +0.000 | – |
 | Replication | Selected six | 8 | 12 | 0 | 0 | 4 | 0 | +0.991 | +0.47 to +1.53 |
 | Replication | Quiet six | 4 | 12 | 0 | 0 | 8 | 0 | -0.017 | -0.07 to +0.04 |
 | Replication | Random six | 6 | 12 | 0 | 0 | 6 | 0 | +0.380 | +0.16 to +0.60 |
 | Replication | All 52 | 11 | 12 | 0 | 0 | 1 | 0 | +1.301 | +0.57 to +2.10 |
+| Replication | Refit selected six | 12 | 12 | 0 | 0 | 0 | 0 | +1.373 | +0.61 to +2.17 |
+| Replication | Refit random six | 12 | 12 | 1 | 1 | 0 | 0 | +1.376 | +0.62 to +2.17 |
+| Replication | Refit all 52 | 12 | 12 | 2 | 2 | 0 | 0 | +1.363 | +0.61 to +2.16 |
 
-Layer numbers start at zero. Quiet is a diagnostic intervention. The other three changes were written to separate 1,254,497,184-byte files and checked against the activation results after reload.
+The [refits](ACTIVATIONS.md#does-the-timing-of-the-scale-fit-matter) start at the same 2.08B file and repeat the donor's 24 updates directly on each selected group. The full fit also uses the same trainable sites as the 2.69B donor.
+
+Layer numbers start at zero. Quiet is a diagnostic intervention. Each other edit was written to a separate 1,254,497,184-byte file and checked against the activation results after reload.
 
 | Selection | Attention layers | Feed-forward layers |
 |---|---|---|
@@ -4724,12 +4837,33 @@ Lookups combines the first three columns of scores. All three counts the questio
 
 | Tokens | File | Absent /24 | Present /24 | Wrong month /24 | Reading /24 | Lookups /72 | All three /24 | Switch /24 | Early | Extra | Cut | Before lost | Teacher lost |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 24 | 2.69B parent | 10 | 13 | 0 | 11 | 23 | 0 | 0 | 27 | 0 | 0 | 0 | – |
-| 24 | 2.69B donor | 22 | 14 | 13 | 22 | 49 | 9 | 7 | 4 | 1 | 0 | 0 | – |
-| 24 | 2.08B before | 0 | 1 | 0 | 11 | 1 | 0 | 0 | 20 | 0 | 0 | – | – |
-| 24 | Selected six | 0 | 1 | 0 | 11 | 1 | 0 | 0 | 24 | 0 | 0 | 0 | – |
-| 24 | Random six | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 19 | 0 | 0 | 1 | – |
-| 24 | All 52 | 8 | 3 | 0 | 15 | 11 | 0 | 0 | 23 | 0 | 0 | 0 | – |
+| 24 | 120B | 5 | 0 | 3 | 19 | 8 | 0 | 0 | 0 | 5 | 0 | 1 | – |
+| 24 | 2.69B parent | 10 | 13 | 0 | 11 | 23 | 0 | 0 | 27 | 0 | 0 | 0 | 7 |
+| 24 | 2.69B donor | 22 | 14 | 13 | 22 | 49 | 9 | 7 | 4 | 1 | 0 | 0 | 2 |
+| 24 | 2.08B before | 0 | 1 | 0 | 11 | 1 | 0 | 0 | 20 | 0 | 0 | – | 8 |
+| 24 | Selected six | 0 | 1 | 0 | 11 | 1 | 0 | 0 | 24 | 0 | 0 | 0 | 8 |
+| 24 | Random six | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 19 | 0 | 0 | 1 | 8 |
+| 24 | All 52 | 8 | 3 | 0 | 15 | 11 | 0 | 0 | 23 | 0 | 0 | 0 | 5 |
+| 24 | Refit selected six | 1 | 10 | 0 | 12 | 11 | 0 | 0 | 15 | 0 | 0 | 0 | 8 |
+| 24 | Refit random six | 6 | 12 | 1 | 10 | 19 | 1 | 0 | 18 | 0 | 0 | 0 | 8 |
+| 24 | Refit all 52 | 19 | 14 | 7 | 13 | 40 | 5 | 4 | 10 | 0 | 0 | 0 | 4 |
+
+### Which source does the model try first?
+
+In all 72 lookup decisions the requested exhibit is missing. The first four counts partition the first actions into a request for the right card, a search for a distractor's month, an immediate answer and everything else. Enough counts trials with all required sources by the end. Grounded also requires the decision and both citations. Minimal excludes redundant or out-of-order calls.
+
+| Tokens | File | Right card | Distractor | Immediate | Other | Enough | Grounded | Minimal |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B | 16 | 54 | 0 | 2 | 16 | 11 | 8 |
+| 24 | 2.69B parent | 68 | 0 | 4 | 0 | 37 | 23 | 23 |
+| 24 | 2.69B donor | 72 | 0 | 0 | 0 | 68 | 49 | 49 |
+| 24 | 2.08B before | 23 | 0 | 45 | 4 | 3 | 1 | 1 |
+| 24 | Selected six | 29 | 0 | 38 | 5 | 5 | 1 | 1 |
+| 24 | Random six | 23 | 0 | 46 | 3 | 3 | 0 | 0 |
+| 24 | All 52 | 45 | 0 | 22 | 5 | 22 | 11 | 11 |
+| 24 | Refit selected six | 39 | 18 | 13 | 2 | 22 | 11 | 11 |
+| 24 | Refit random six | 55 | 10 | 1 | 6 | 34 | 19 | 19 |
+| 24 | Refit all 52 | 65 | 1 | 0 | 6 | 53 | 40 | 40 |
 
 ### What does the transfer cost at inference?
 

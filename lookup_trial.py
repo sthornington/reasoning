@@ -102,7 +102,18 @@ async def evaluate(engine, mode, items=None):
 
 def score(rows, catalog, mode):
     results = {
-        r: {"first": 0, "early": 0, "extra": 0, "cut": 0, "wins": set()} for r in ROLES
+        r: {
+            "first": 0,
+            "early": 0,
+            "extra": 0,
+            "cut": 0,
+            "wins": set(),
+            "decoy": 0,
+            "immediate": 0,
+            "sufficient": 0,
+            "grounded": 0,
+        }
+        for r in ROLES
     }
     for q, row in zip(panel(), rows, strict=True):
         if row["uid"] != q["uid"]:
@@ -111,6 +122,13 @@ def score(rows, catalog, mode):
         sc = e.score(q, actions, catalog, e.pr.MODES[mode], book)
         group = results[q["condition"]]
         group["first"] += int(sc["first"])
+        kind, key, _ = actions[0]
+        group["decoy"] += int(
+            kind == "web" and key in {book.MONTHS[n] for n in q["others"]}
+        )
+        group["immediate"] += int(kind == "answer")
+        group["sufficient"] += int(sc["sufficient"])
+        group["grounded"] += int(sc["correct"])
         group["cut"] += int(sc["cut"])
         group["extra"] += int(sc["lookups"] > len(e.NEEDS[q["need"]]))
         group["early"] += int(

@@ -178,4 +178,10 @@ class MatchedObservations(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(changed["present"]["extra"], 1)
         self.assertEqual(len(changed["other"]["wins"]), 23)
         self.assertEqual(len(changed["present"]["wins"]), 23)
+        self.assertEqual(changed["present"]["grounded"], 24)
+        self.assertEqual(changed["other"]["sufficient"], 23)
+        q = t.panel()[i]
+        rows[i]["actions"][0] = ["web", t.book.MONTHS[q["others"][0]], 10]
+        decoy = t.score(rows, self.catalog, "direct")["other"]
+        self.assertEqual((decoy["decoy"], decoy["first"], decoy["early"]), (1, 23, 0))
         self.assertRaises(ValueError, t.score, rows[::-1], self.catalog, "direct")

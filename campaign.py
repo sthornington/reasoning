@@ -212,6 +212,8 @@ def order_followups(early_layouts, trimmed):
     yield lookup_cost.job()
     yield teacher
     yield from order_play.jobs()
+    long_reference, *long_students = lookup_trial.jobs("deliberating")
+    yield long_reference
     # Run the direct ancestors and the two narrow game players before the
     # remaining variants. Each produces a prerequisite for a paired comparison.
     first = (
@@ -223,13 +225,13 @@ def order_followups(early_layouts, trimmed):
         *next_lookup.FILES,
     )
     yield from reserve(first)
+    yield from long_students
     yield from reserve(
         k
         for k in (*parents, *primary, *live.FOCUS, *live.slim.FILES, *live.ranked.FILES)
         if k not in first
     )
     yield from gains.jobs(mixed=True)
-    yield from lookup_trial.jobs("deliberating")
     for control in display.CONTROLS:
         yield from display.jobs(control)
     yield catalog.pop("teacher")

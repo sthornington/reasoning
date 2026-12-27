@@ -1,6 +1,28 @@
 # Can the student conserve reasoning and tool use?
 
-At 1.25 GB, sorting individual channels and refitting output weights kept 86 of 88 clean evidence successes. Transferring 52 learned scales then raised the two-card score from 30 to 61 of 168, while losing six clean successes and a complete rule map. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24.
+Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24.
+
+## Should we fit the scales after compression?
+
+**Fitting directly in the 2.08B model recovered more tool decisions than copying the same 52 vectors from its 2.69B donor.** The [controlled comparison](ACTIVATIONS.md#does-the-timing-of-the-scale-fit-matter) used identical training examples, batches, optimizer and 24 updates. We reused verified answers from the 120B teacher. All 2.08B files retained the same channel order and projections. Training all 52 vectors directly changed 146,400 values, with no increase in file size.
+
+These are results from running each exported file with 24 tokens per turn. Every lookup decision requires exactly the necessary calls, accurate arguments and a correct answer with both citations. The 72 questions use different wording from the training examples. A complete map requires all 18 rule answers to be right. Each unaided pair requires a correct answer both before and after a changed premise.
+
+| Model | Clean /96 | Two cards /168 | Two requests /24 | New lookups /72 | Reading /24 | Maps /16 | Unaided pairs /112 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 65 | 99 | 9 | 8 | 19 | 0 | 21 |
+| 2.69B donor | 89 | 101 | 22 | 49 | 22 | 5 | 2 |
+| 2.08B before | 86 | 30 | 0 | 1 | 11 | 4 | 1 |
+| Copy all 52 | 82 | 61 | 7 | 11 | 15 | 3 | 1 |
+| Fit six selected sites | 87 | 74 | 9 | 11 | 12 | 4 | 0 |
+| Fit six random sites | 83 | 74 | 14 | 19 | 10 | 3 | 1 |
+| Fit all 52 | 88 | 86 | 18 | 40 | 13 | 9 | 1 |
+
+**What survived?** The full fit kept 88 of the donor's 89 clean successes and all 30 of its complete rule starts. On the [new lookup trials](reports/cognition.md#does-the-model-seek-the-right-month-on-its-own), it kept 33 of the donor's 49 successes, lost 16 and added seven. It solved 19 of 24 with no measurement, 14 with the right month supplied and seven with the wrong month. When a change of subject made the displayed measurement irrelevant, it got both answers right on just four of 24 pairs. It missed nine of the donor's reading successes.
+
+**What explains the improvement?** Training after compression helped. We found little evidence that the six sites selected by activation changes were special. The random six tied them on two cards and did better on new lookups. The full fit adjusted many more weights. A single random draw cannot establish that random selection generally works better.
+
+**What about reasoning?** The one unaided pair solved by the full fit differed from the one solved before training. It missed all 21 of the teacher's successful pairs and both of the donor's. On the 72 lookup questions it missed four of the teacher's eight successes. The teacher frequently [followed an irrelevant card](reports/cognition.md#which-source-does-the-model-try-first) under this short policy. The 768-token comparisons are separate. The smaller model has yet to demonstrate conservation of reasoning.
 
 ## Can a smaller file preserve the decisions?
 
@@ -67,6 +89,8 @@ The full transfer gained 35 two-card decisions and lost four relative to the une
 **Changing the wording and subjects exposed a larger gap.** On [72 new decisions](reports/cognition.md#does-the-model-seek-the-right-month-on-its-own) that required a lookup, the 2.69B donor got 49 right. At 2.08B the unedited file and the six selected sites each scored one. Six random sites scored zero. The full transfer kept the original success and added ten. It scored 8 of 24 with no measurement, 3 of 24 with the right month shown and zero with the wrong month. The donor got 13 of 24 in that last condition. On the separate reading control, the full transfer scored 15 of 24 against 22 for the donor.
 
 The full transfer [used about 1,863 MiB](reports/cognition.md#what-does-the-transfer-cost-at-inference) of peak resident memory on three GB10 CPU threads. The donor used 2,167 MiB. Sixteen generated tokens took 1.21 seconds in each of two runs against 1.62 and 1.61 seconds for the donor. These timings exclude loading.
+
+**The teacher also struggled under this short policy.** Its [first action](reports/cognition.md#which-source-does-the-model-try-first) was a search for a distractor's month on 54 of 72 trials. It retrieved sufficient evidence on 16, made 11 grounded decisions and used exactly the required calls on eight of those. The full transfer solved three of these eight. It missed five and solved eight others. The longer comparison is essential before interpreting a higher total as a gain over the teacher.
 
 ## Does sorting help when the model has time to reason?
 
