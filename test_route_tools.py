@@ -68,6 +68,60 @@ class ToolChecks(unittest.TestCase):
             (unit,) = [x for x in watch.jobs() if x[0] == "route-tools"]
             self.assertIn("CUDA_VISIBLE_DEVICES=", unit[1])
             self.assertEqual(unit[2], path.with_name("complete.json"))
+            self.assertNotIn("route-smaller", [x[0] for x in watch.jobs()])
+            write(path.with_name("smaller-start.json"), {"started": True})
+            (unit,) = [x for x in watch.jobs() if x[0] == "route-smaller"]
+            self.assertIn("--smaller", unit[1])
+            self.assertIn("CUDA_VISIBLE_DEVICES=", unit[1])
+            self.assertEqual(unit[2], path.with_name("smaller-complete.json"))
+
+    def test_smaller_exports_keep_sources_and_scores_separate(self):
+        import route_suffix as route
+        from campaign import plan
+
+        tasks = {j.key: j for j in plan()}
+        folders = {study.location(study.FMT)}
+        for fmt in study.SMALL_FORMATS:
+            folder = study.location(fmt)
+            self.assertNotIn(folder, folders)
+            folders.add(folder)
+            with self.assertRaises(ValueError):
+                route.name("shift", fmt)
+            for arm in study.ARMS:
+                job = route.job(arm, fmt)
+                self.assertEqual(job, tasks[job.key])
+                self.assertIn(folder / "plan.json", job.requires)
+                self.assertIn(route.done(arm, route.FMT), job.requires)
+                self.assertEqual(job.command[:2], ("flock", ".local/gpu.lock"))
+                self.assertEqual(route.panels(arm, fmt), route.panels(arm, route.FMT))
+                name = route.label(route.SEED, arm)
+                self.assertIn(
+                    job.marker, tasks[f"reason-gguf-{name}-{fmt}-direct"].requires
+                )
+
+    def test_smaller_file_must_be_smaller_and_from_same_parent(self):
+        import route_suffix as route
+
+        source = {"model": "test"}
+        ref = {"source": "test", "bf16": "master", "parameters": 5, "bytes": 10}
+        small = {**ref, "bytes": 7, "sha256": "smaller"}
+        with (
+            patch.object(route, "verify", return_value=source),
+            patch.object(route, "read", return_value=source),
+            patch.object(route, "export_info") as export,
+        ):
+            fmt = study.SMALL_FORMATS[0]
+            export.side_effect = [small, ref]
+            self.assertEqual(route.spec("weak", fmt)["weights"], small)
+            for change in (
+                {"bf16": "other"},
+                {"parameters": 4},
+                {"bytes": 10},
+                {"source": "other"},
+            ):
+                export.side_effect = [dict(small, **change), ref]
+                with self.assertRaises(ValueError):
+                    route.spec("weak", fmt)
 
     def test_move_existing_controls_without_duplicate_gpu_jobs(self):
         from campaign import plan

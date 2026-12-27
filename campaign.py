@@ -158,6 +158,17 @@ def prioritize_stopping_checks(tasks):
     moves = {
         "suffix-weak-Q4_K_M": [f"mcp-{early}", f"mcp-{late}"],
         f"check-steps-{model(seed, 'key')}": [f"reasoning-guard-{early}"],
+        "suffix-weakpermuted-native": [
+            f"mcp-{model(seed, arm)}" for arm in ("weakpermuted", "weakshift")
+        ],
+        "suffix-base-Q3_K_M": [
+            f"reasoning-guard-{model(seed, 'weakpermuted')}",
+            "suffix-weakpermuted-Q4_K_M",
+        ],
+        "suffix-base-Q2_K": [
+            f"reasoning-guard-{model(seed, 'weakshift')}",
+            "suffix-weakshift-Q4_K_M",
+        ],
     }
     pending = {key for block in moves.values() for key in block}
     by_key = {t.key: t for t in tasks}
@@ -177,6 +188,7 @@ def plan():
     from binding import jobs as binding_jobs
     from binding_joint import jobs as joint_jobs
     from binding_margin import job as margin_job
+    from binding_portable import SMALL_FORMATS
     from binding_portable import jobs as portable_jobs
     from capped_answers import job as capped_job
     from compact_map import job as compact_map_job
@@ -421,12 +433,19 @@ def plan():
                             fixed.extend(suffix_job(arm) for arm in SUFFIX_ARMS)
                             fixed.append(suffix_job("weak", SUFFIX_FORMAT))
                             fixed.extend(protect_routes())
+                            fixed.append(suffix_job("base", SUFFIX_FORMAT))
+                            for fmt in SMALL_FORMATS:
+                                fixed.extend(
+                                    suffix_job(a, fmt) for a in ("weak", "base")
+                                )
                         fixed.extend(
                             j for j in depth_runs if j.key.endswith(later_depth)
                         )
                         if seed == SEEDS[0]:
                             fixed.extend(
-                                suffix_job(arm, SUFFIX_FORMAT) for arm in SUFFIX_ARMS if arm != "weak"
+                                suffix_job(arm, SUFFIX_FORMAT)
+                                for arm in SUFFIX_ARMS
+                                if arm not in ("weak", "base")
                             )
                         fixed.extend(projection_jobs(seed))
                         fixed.extend(

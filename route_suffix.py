@@ -6,7 +6,7 @@ import random
 import re
 import time
 
-from binding_portable import BINS, buffers, checksum, weights
+from binding_portable import BINS, SMALL_FORMATS, buffers, checksum, weights
 from depth_fit import FINAL, label, marker, verify
 from evaluate_gguf import check_template
 from host_snapshot import fingerprint
@@ -22,6 +22,7 @@ from width_study import SEEDS, read
 SEED = SEEDS[0]
 NEW = "suffix_change"
 FMT = "Q4_K_M"
+PORTABLE = (FMT, *SMALL_FORMATS)
 ARMS = {
     "weak": "Early window",
     "base": "Starting student",
@@ -85,8 +86,12 @@ def trials():
 def name(arm, fmt):
     if arm == "teacher" and fmt == "native":
         return arm
-    if arm not in ARMS or fmt not in ("native", FMT):
+    if arm not in ARMS or fmt not in ("native", *PORTABLE):
         raise ValueError("Unknown deployment")
+    if fmt in SMALL_FORMATS and arm not in ("weak", "base"):
+        raise ValueError(
+            "Smaller-file comparison restricted to the two matched sources"
+        )
     src = label(SEED, arm)
     return src if fmt == "native" else src + "-suffix-" + fmt
 
@@ -103,10 +108,18 @@ def spec(arm, fmt):
     if read(marker(SEED, arm)) != original:
         raise ValueError("Wrong seed or unverified model")
     info.update(fit=digest(original), model=original["model"])
-    if fmt == FMT:
+    if fmt in PORTABLE:
         record = export_info(label(SEED, arm), fmt)
         if record["source"] != original["model"]:
             raise ValueError("Different GGUF source")
+        if fmt in SMALL_FORMATS:
+            parent = export_info(label(SEED, arm), FMT)
+            if (
+                record["bf16"] != parent["bf16"]
+                or record["parameters"] != parent["parameters"]
+                or record["bytes"] >= parent["bytes"]
+            ):
+                raise ValueError("Inconsistent smaller file")
         info.update(
             weights=record,
             model=record["sha256"],
@@ -119,7 +132,7 @@ def spec(arm, fmt):
 def panels(arm, fmt):
     if arm == "teacher":
         return [(NEW, m) for m in MODES]
-    return [(NEW, "direct")] + ([(FINAL, "direct")] if fmt == FMT else [])
+    return [(NEW, "direct")] + ([(FINAL, "direct")] if fmt in PORTABLE else [])
 
 
 def checked(arm, fmt):
@@ -127,7 +140,12 @@ def checked(arm, fmt):
     entry = spec(arm, fmt)
     if saved["spec"] != entry:
         raise ValueError("Stale suffix experiment")
-    if fmt == FMT:
+    if fmt in SMALL_FORMATS:
+        from route_tools import location
+
+        if read(location(fmt) / "plan.json")["models"][arm] != entry["weights"]:
+            raise ValueError("Mismatched CPU and GPU exports")
+    if fmt in PORTABLE:
         sizes = saved["buffers"]
         if (
             set(sizes) != {"model", "compute", "KV"}
@@ -174,7 +192,7 @@ class Timed:
 
 def run(arm, fmt):
     extra = {}
-    if fmt == FMT:
+    if fmt in PORTABLE:
         f, record = weights(label(SEED, arm), fmt)
         entry = spec(arm, fmt)
         if record != entry["weights"] or f.stat().st_size != record["bytes"]:
@@ -229,9 +247,13 @@ def job(arm, fmt="native"):
     else:
         cmd = ("./torch-run",)
         deps = (marker(SEED, arm),)
-        if fmt == FMT:
+        if fmt in PORTABLE:
             cmd = ("flock", ".local/gpu.lock", "python3", "-u", "memory_watch.py")
             deps += (done(arm, "native"),)
+        if fmt in SMALL_FORMATS:
+            from route_tools import location
+
+            deps += (location(fmt) / "plan.json", done(arm, FMT))
     return Work(
         f"suffix-{arm}-{fmt}", done(arm, fmt), (*cmd, "route_suffix.py", arm, fmt), deps
     )
@@ -240,6 +262,6 @@ def job(arm, fmt="native"):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arm", choices=[*ARMS, "teacher"])
-    p.add_argument("fmt", choices=["native", FMT])
+    p.add_argument("fmt", choices=["native", *PORTABLE])
     args = p.parse_args()
     run(args.arm, args.fmt)

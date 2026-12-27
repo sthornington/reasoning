@@ -23,6 +23,7 @@ from width_study import SEEDS, read
 BASE = ROOT / "portable"
 BINS = Path(".local/llama.cpp/build/bin")
 FORMATS = ("BF16", "Q4_K_M", "Q6_K")
+SMALL_FORMATS = ("Q3_K_M", "Q2_K")
 SLOTS = 16
 
 
@@ -67,7 +68,7 @@ def recipe(name, fmt):
 
 def weights(name, fmt):
     """Keep conversions private. A running or interrupted conversion cannot pass as complete."""
-    if fmt not in FORMATS:
+    if fmt not in (*FORMATS, *SMALL_FORMATS):
         raise ValueError("Unknown portable type")
     folder = LAB / name / "portable"
     folder.mkdir(exist_ok=True)

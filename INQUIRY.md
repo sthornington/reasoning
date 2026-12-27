@@ -1,8 +1,14 @@
 # Can the student conserve reasoning and tool use?
 
-The strongest route result came from the control. Training query and value projections at layers 4–9 gave 237 correct answers out of 288 with 2.45B parameters. The deliberating 120B teacher solved all 288. Training layers 16–21 on exactly the same labels gave 135. Our activation intervention had identified those later layers as most responsive to a change of step count. That response was a poor guide to where this training would help most.
+The strongest route result so far came from varying the training examples. The 2.45B student solved 273 of 288 questions in one pass and 276 with six extra layer visits. The deliberating 120B teacher solved all 288. On independent research, the one-pass student got zero of 24 decisions right. It could answer 15 when handed the evidence. This is a gain on a narrow task with a serious loss elsewhere.
 
-| Model | Two steps | Four | Five, untrained | Six | Correct at all four stops |
+### Can the student learn when to stop following a chain?
+
+Each question asks the model to follow a sequence of letter substitutions up to a specified step. The starting student solved 116. Training query and value projections at layers 4–9 gave 237. Training layers 16–21 on the same labels gave 135. Our activation intervention had identified the later layers as most responsive to a change of step count. That response was a poor guide to where training would help most.
+
+Two more fits kept the same 288 teacher letters and the same 72 updates. For one of three passes over each example, both varied the letter names and shuffled the entries within each table. One also advanced the starting point by one step and asked for one fewer substitution. This exposed it to odd stops, including step five. The other kept the original requests for two, four and six, and did better on five without practicing it.
+
+| Model | Two steps | Four | Five | Six | Correct at all four stops |
 |---|---:|---:|---:|---:|---:|
 | Deliberating 120B teacher | 72 | 72 | 72 | 72 | 72 |
 | Starting student | 58 | 23 | 5 | 30 | 0 |
@@ -10,12 +16,21 @@ The strongest route result came from the control. Training query and value proje
 | Layers 4–9, direct teacher labels | 56 | 24 | 12 | 22 | 2 |
 | Layers 4–9 | 69 | 68 | 46 | 54 | 37 |
 | Layers 4–9, Q4 | 70 | 66 | 52 | 49 | 39 |
+| Layers 4–9, odd stops added | 72 | 68 | 64 | 55 | 51 |
+| Layers 4–9, relabeled even stops | 71 | 71 | 70 | 61 | 59 |
+| Relabeled even stops, extra visits | 71 | 72 | 71 | 62 | 61 |
 
-Every column has 72 starts. The [1.55 GB standalone file](reports/cognition.md#do-the-route-edits-survive-a-smaller-file) matched the early BF16 fit’s total while losing 18 individual successes and gaining 18 others. Both missed 51 teacher answers. Extra visits through the early layers lowered the BF16 total to 227. These are single-seed results.
+Every column has 72 starts. Relabeling with even stops gained 41 answers and lost five against the original early fit. It gained 21 and lost seven against the mixed set of stops. Both variants scored zero independently on the research tasks. With sources supplied, the mixed set scored 18. The starting student scored four independently and 14 with sources supplied.
+
+The original early edit’s [1.55 GB standalone file](reports/cognition.md#do-the-route-edits-survive-a-smaller-file) matched the early BF16 fit’s total while losing 18 individual successes and gaining 18 others. Both missed 51 teacher answers. Extra visits through the early layers lowered the BF16 total to 227. These are single-seed results.
 
 **The source of the labels matters.** The same early layers trained on the direct teacher’s answers scored 114, close to the unedited 116. The direct teacher gave correct labels on 142 of 288 training questions. With deliberation it got all 288 right. Switching to those labels gained 130 evaluation answers and lost seven. The teacher provided only final letters, identical to the answer key. We have no way to attribute this gain to imitation of its internal reasoning. At layers 16–21 the separate answer-key fit solved exactly the same 135 one-pass cases.
 
 On [24 fresh table sets](reports/cognition.md#does-the-last-table-influence-the-right-decisions), changing the last table should change the sixth answer and leave the fifth intact. With training wording, the early edit got all four decisions right on 52 of 72 starts against seven for the late edit. Under alternate wording, it scored 31 against zero. The paired advantage on the alternate wording was +43.06 percentage points, with a 95% interval of +30.56 to +56.94. We added the early model to this comparison after seeing its original route result. The Q4 file scored 51 and 33, respectively.
+
+On those same last-table checks, relabeling the even stops scored 57 of 72 with training wording and 58 with alternate wording. With alternate wording this gained 28 starts and lost one against the original early fit, a change of +37.50 percentage points (95% interval +25.00 to +50.00). The mixed set scored 64 and 49. These are follow-ups on known development cases. We still need an independent replication.
+
+### What did the original early edit lose?
 
 **The broader checks show regressions.** On [unrelated reasoning tasks](reports/cognition.md#does-reasoning-survive-standalone-deployment), the early Q4 edit kept five of the starting Q4 student’s nine direct-mode successes out of 112 pairs. It lost four and gained one. It won one interactive game out of 24. The direct teacher solved 19 pairs and the deliberating teacher solved 96.
 

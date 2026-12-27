@@ -3,6 +3,7 @@
 from statistics import mean
 from string import ascii_uppercase
 
+from binding_portable import SMALL_FORMATS
 from condition_report import interval
 from depth_fit import FINAL, sample_name
 from followups import row
@@ -87,8 +88,13 @@ def report():
     costs = []
     replays = []
     files = {}
+    original = {}
+    smaller = []
     for arm, title in [("teacher", "120B"), *ARMS.items()]:
-        for fmt in ("native",) if arm == "teacher" else ("native", FMT):
+        formats = ["native"] if arm == "teacher" else ["native", FMT]
+        if arm in ("weak", "base"):
+            formats.extend(SMALL_FORMATS)
+        for fmt in formats:
             marker = done(arm, fmt)
             if not marker.is_file():
                 continue
@@ -102,18 +108,38 @@ def report():
                     ref = depth_scores(
                         check(native, export["source"], FINAL, "direct"), FINAL
                     )
-                    q4 = depth_scores(rows, FINAL)
+                    deployed = depth_scores(rows, FINAL)
+                    label = title + " · " + fmt
+                    hits = {(k, v) for k, d in deployed.items() for v in d[0]}
+                    complete = set.intersection(*(d[0] for d in deployed.values()))
+                    if fmt == FMT:
+                        original[arm] = hits
+                    else:
+                        ref4 = original[arm]
+                        smaller.append(
+                            row(
+                                title,
+                                fmt,
+                                len(ref4),
+                                len(hits),
+                                len(ref4 & hits),
+                                len(ref4 - hits),
+                                len(hits - ref4),
+                                len(complete),
+                                288 - len(hits),
+                            )
+                        )
                     for stage in ref:
-                        x, y = q4[stage][0], ref[stage][0]
+                        x, y = deployed[stage][0], ref[stage][0]
                         replays.append(
-                            row(title, stage, len(y), len(x), len(y - x), len(x - y))
+                            row(label, stage, len(y), len(x), len(y - x), len(x - y))
                         )
                     buffers = record["buffers"]
                     t = record["seconds"]
-                    files[arm] = export
+                    files[arm, fmt] = export
                     costs.append(
                         row(
-                            title,
+                            label,
                             f"{export['parameters']:,}",
                             f"{export['bytes']:,}",
                             *(f"{buffers[k]:.1f}" for k in ("model", "KV", "compute")),
@@ -122,7 +148,9 @@ def report():
                     )
                     continue
                 suffix = (
-                    mode if arm == "teacher" else ("BF16" if fmt == "native" else "Q4")
+                    mode
+                    if arm == "teacher"
+                    else ("BF16" if fmt == "native" else "Q4" if fmt == FMT else fmt)
                 )
                 label = title + " · " + suffix
                 data[arm, suffix] = scores(rows)
@@ -142,7 +170,11 @@ def report():
                     )
     if (
         len({m["sha256"] for m in files.values()}) != len(files)
-        or len({(m["bytes"], m["parameters"]) for m in files.values()}) > 1
+        or len({m["parameters"] for m in files.values()}) > 1
+        or any(
+            len({m["bytes"] for (_, f), m in files.items() if f == fmt}) > 1
+            for fmt in (FMT, *SMALL_FORMATS)
+        )
     ):
         raise ValueError("Unmatched standalone files")
     for (arm, fmt), values in data.items():
@@ -152,6 +184,8 @@ def report():
         references = [("teacher", "deliberating"), ("teacher", "direct")]
         if fmt == "Q4":
             references.append((arm, "BF16"))
+        if fmt in SMALL_FORMATS:
+            references.append((arm, "Q4"))
         if arm != "base":
             references.append(("base", fmt))
         if arm in ("weak", "shift", "permuted"):
@@ -201,9 +235,9 @@ def report():
         out += [
             "### Do the route edits survive a smaller file?",
             "",
-            "Replay the original 288 development questions, 72 per depth. Lost counts native successes missed by the Q4_K_M export. Gained counts Q4-only successes. The runtime changes with the format.",
+            "Replay the original 288 development questions, 72 per depth. Lost counts native successes missed by the indicated export. Gained counts successes unique to that export in this comparison. The runtime changes with the format.",
             "",
-            "| Student | Steps | Native | Q4 | Lost | Gained |",
+            "| Student | Steps | Native | Export | Lost | Gained |",
             "|---|---:|---:|---:|---:|---:|",
             *replays,
             "",
@@ -212,6 +246,17 @@ def report():
             "| Student | Parameters | File bytes | Model | KV | Compute | ms per reply |",
             "|---|---:|---:|---:|---:|---:|---:|",
             *costs,
+            "",
+        ]
+    if smaller:
+        out += [
+            "### What does reducing precision below Q4 cost?",
+            "",
+            "Compare [two smaller versions](ACTIVATIONS.md#how-far-can-we-shrink-the-route-file) with each model’s own Q4_K_M export in the same runtime. All counts starts correct at all four stops out of 72. Missed counts the deliberating teacher’s 288 successes that the smaller file lost.",
+            "",
+            "| Student | Format | Q4 | Smaller | Kept | Lost | Gained | All | Missed |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *smaller,
             "",
         ]
     return out

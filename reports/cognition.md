@@ -107,6 +107,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Grid rule | Steps, one pass · Deliberating answers, weak window · 1917 | 6 | 3 | 8 | 3 | 0 | 0 |
 | Switch game | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Arithmetic | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ordering | Steps, one pass · Early layers, even stops relabeled · 1917 | 6 | 1 | 7 | 0 | 0 | 0 |
+| Coordinates | Steps, one pass · Early layers, even stops relabeled · 1917 | 2 | 0 | 21 | 9 | 0 | 0 |
+| Corrections | Steps, one pass · Early layers, even stops relabeled · 1917 | 21 | 5 | 9 | 1 | 4 | 0 |
+| Logic | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 4 | 1 | 0 | 0 |
+| Riddles | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Grid rule | Steps, one pass · Early layers, even stops relabeled · 1917 | 6 | 3 | 8 | 3 | 0 | 0 |
+| Switch game | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Arithmetic | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Ordering | 2.45B transplant · 1917 | 5 | 1 | 7 | 0 | 0 | 0 |
 | Coordinates | 2.45B transplant · 1917 | 3 | 1 | 19 | 8 | 0 | 0 |
@@ -153,6 +161,7 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 |---|---|---:|---:|---:|---:|---:|
 | 120B | direct | 24 | 24 | 24 | 0 | 0 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | direct | 24 | 6 | 6 | 0 | 0 |
+| Steps, one pass · Early layers, even stops relabeled · 1917 | direct | 24 | 4 | 4 | 0 | 0 |
 | 2.45B transplant · 1917 | direct | 24 | 24 | 24 | 0 | 0 |
 | 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
@@ -166,6 +175,7 @@ These five outcomes divide the 224 individual replies. A plausible shape means a
 |---|---|---:|---:|---:|---:|---:|---:|
 | 120B | direct | 68 | 156 | 0 | 0 | 0 | 998 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | direct | 35 | 152 | 37 | 0 | 0 | 695 |
+| Steps, one pass · Early layers, even stops relabeled · 1917 | direct | 35 | 150 | 39 | 0 | 0 | 667 |
 | 2.45B transplant · 1917 | direct | 35 | 157 | 32 | 0 | 0 | 785 |
 | 120B | deliberating | 197 | 2 | 0 | 0 | 25 | 85493 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 18 | 20 | 2 | 129 | 55 | 65924 |
@@ -213,8 +223,10 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Conditional · Q4_K_M · CPU | direct | 32 | 145 | 47 | 0 | 4 | 17 | 2 | 2 | 4 | 20 | 0 |
 | Early route edit · BF16 · GPU | direct | 35 | 151 | 38 | 0 | 7 | 14 | 2 | 5 | 5 | 4 | 0 |
 | Early route edit · Q4_K_M · GPU | direct | 31 | 155 | 38 | 0 | 6 | 15 | 2 | 4 | 4 | 2 | 1 |
+| Early route edit · Q3_K_M · GPU | direct | 37 | 146 | 41 | 0 | 8 | 15 | 4 | 4 | 6 | 6 | 0 |
 | Transplant · BF16 · GPU | direct | 34 | 158 | 32 | 0 | 10 | 13 | 4 | 6 | 8 | 24 | 0 |
 | Transplant · Q4_K_M · GPU | direct | 33 | 153 | 38 | 0 | 9 | 16 | 6 | 3 | 7 | 24 | 1 |
+| Transplant · Q3_K_M · GPU | direct | 36 | 155 | 33 | 0 | 9 | 14 | 4 | 5 | 7 | 22 | 0 |
 
 The file column counts the GGUF alone. GPU buffers sum the model, compute and key-value cache allocations reported at startup. RSS is peak resident memory of the server process. These measures can overlap on unified memory. Seconds cover batched completion and decoding calls for the full panel, excluding startup. Tokens include the game calls. We omit timing on resumed panels.
 
@@ -223,8 +235,10 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | Conditional · Q4_K_M · CPU | direct | 2.448 | 1.552 | 4 | – | 3.80 | 605.0 | 1046 |
 | Early route edit · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.35 | 8.9 | 1026 |
 | Early route edit · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.77 | 5.3 | 1003 |
+| Early route edit · Q3_K_M · GPU | direct | 2.448 | 1.329 | 12 | 3.10 | 2.76 | 5.3 | 1003 |
 | Transplant · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.41 | 8.8 | 1198 |
 | Transplant · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.84 | 5.6 | 1166 |
+| Transplant · Q3_K_M · GPU | direct | 2.448 | 1.329 | 12 | 3.10 | 2.83 | 5.5 | 1191 |
 
 Each question pair requires two correct replies. Each game requires the full sequence after the two tests. Kept and lost track specific teacher successes at the same limit. Student only counts other successes. Cut counts unfinished individual replies or games.
 
@@ -254,6 +268,14 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Early route edit · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Early route edit · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 3 | 3 | 3 | 0 | 0 |
 | Early route edit · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 1 | 0 | 0 | 1 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Ordering | 16 | 1 | 2 | 1 | 0 | 1 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Corrections | 16 | 2 | 3 | 0 | 2 | 3 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Grid rule | 16 | 6 | 3 | 3 | 3 | 0 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | 16 | 9 | 1 | 1 | 8 | 0 | 0 |
@@ -270,10 +292,18 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Transplant · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 3 | 3 | 3 | 0 | 0 |
 | Transplant · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 1 | 0 | 0 | 1 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Ordering | 16 | 1 | 2 | 1 | 0 | 1 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Corrections | 16 | 2 | 3 | 0 | 2 | 3 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where do previously correct solutions disappear?
 
-The BF16 comparison changes runtime and file format. Q4_K_M compares against the matching BF16 file in the same runtime. Lost from teacher counts earlier successes shared with the teacher that disappear at this step.
+The BF16 comparison changes runtime and file format. Q4_K_M compares against the matching BF16 file in the same runtime. Q3_K_M and Q2_K each compare directly with Q4_K_M from the same parent. Lost from teacher counts earlier successes shared with the teacher that disappear at this step.
 
 | Model | Mode | Skill | Compared with | Kept | Lost | Gained | Lost from teacher |
 |---|---|---|---|---:|---:|---:|---:|
@@ -293,6 +323,14 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 | Early route edit · Q4_K_M · GPU | direct | Riddles | BF16 | 0 | 0 | 0 | 0 |
 | Early route edit · Q4_K_M · GPU | direct | Grid rule | BF16 | 3 | 0 | 0 | 0 |
 | Early route edit · Q4_K_M · GPU | direct | Switch game | BF16 | 0 | 0 | 1 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Arithmetic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Ordering | Q4_K_M | 1 | 0 | 1 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Coordinates | Q4_K_M | 0 | 0 | 0 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Corrections | Q4_K_M | 2 | 0 | 1 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Logic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Grid rule | Q4_K_M | 3 | 0 | 0 | 0 |
+| Early route edit · Q3_K_M · GPU | direct | Switch game | Q4_K_M | 0 | 1 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | Native | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | Native | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | Native | 1 | 0 | 0 | 0 |
@@ -309,6 +347,14 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 | Transplant · Q4_K_M · GPU | direct | Riddles | BF16 | 0 | 0 | 0 | 0 |
 | Transplant · Q4_K_M · GPU | direct | Grid rule | BF16 | 3 | 1 | 0 | 1 |
 | Transplant · Q4_K_M · GPU | direct | Switch game | BF16 | 0 | 0 | 1 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Arithmetic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Ordering | Q4_K_M | 0 | 0 | 2 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Coordinates | Q4_K_M | 0 | 0 | 0 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Corrections | Q4_K_M | 2 | 4 | 1 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Logic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Grid rule | Q4_K_M | 3 | 0 | 1 | 0 |
+| Transplant · Q3_K_M · GPU | direct | Switch game | Q4_K_M | 0 | 1 | 0 | 0 |
 
 ## Can the student carry a result into a second step?
 
@@ -588,6 +634,22 @@ The deliberating teacher and the key provided identical training labels. These f
 | Early layers, direct answers · 1917 | repeat | 4 | 23 | 0 | 48 | 0 | 0 | 1 | 0 | 0 | 0 | 24 |
 | Early layers, direct answers · 1917 | repeat | 5 | 11 | 0 | 29 | 0 | 11 | 21 | 0 | 0 | 0 | 24 |
 | Early layers, direct answers · 1917 | repeat | 6 | 24 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Early layers, even and odd stops · 1917 | plain | 2 | 72 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early layers, even and odd stops · 1917 | plain | 4 | 68 | 20 | 1 | 3 | 0 | 0 | 0 | 0 | 0 | 4 |
+| Early layers, even and odd stops · 1917 | plain | 5 | 64 | 17 | 2 | 6 | 0 | 0 | 0 | 0 | 0 | 7 |
+| Early layers, even and odd stops · 1917 | plain | 6 | 55 | 11 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
+| Early layers, even and odd stops · 1917 | repeat | 2 | 72 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early layers, even and odd stops · 1917 | repeat | 4 | 67 | 19 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 5 |
+| Early layers, even and odd stops · 1917 | repeat | 5 | 60 | 13 | 3 | 6 | 1 | 2 | 0 | 0 | 0 | 11 |
+| Early layers, even and odd stops · 1917 | repeat | 6 | 50 | 9 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
+| Early layers, even stops relabeled · 1917 | plain | 2 | 71 | 23 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Early layers, even stops relabeled · 1917 | plain | 4 | 71 | 23 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Early layers, even stops relabeled · 1917 | plain | 5 | 70 | 22 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
+| Early layers, even stops relabeled · 1917 | plain | 6 | 61 | 15 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 9 |
+| Early layers, even stops relabeled · 1917 | repeat | 2 | 71 | 23 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Early layers, even stops relabeled · 1917 | repeat | 4 | 72 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early layers, even stops relabeled · 1917 | repeat | 5 | 71 | 23 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| Early layers, even stops relabeled · 1917 | repeat | 6 | 62 | 16 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
 
 ### Which teacher successes does the one-pass student retain?
 
@@ -667,6 +729,22 @@ Use the same 72 questions at each depth. Shared counts answers both got right. G
 | 1917 | Early layers, direct answers | deliberating | 5 | 12 | 0 | 60 | 0 | 24 | -83.33 | -90.28 to -75.00 |
 | 1917 | Early layers, direct answers | direct | 6 | 12 | 10 | 11 | 0 | 0 | -1.39 | -9.72 to +6.94 |
 | 1917 | Early layers, direct answers | deliberating | 6 | 22 | 0 | 50 | 0 | 24 | -69.44 | -76.39 to -62.50 |
+| 1917 | Early layers, even and odd stops | direct | 2 | 61 | 11 | 0 | 9 | 0 | +15.28 | +6.94 to +23.61 |
+| 1917 | Early layers, even and odd stops | deliberating | 2 | 72 | 0 | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Early layers, even and odd stops | direct | 4 | 25 | 43 | 2 | 20 | 0 | +56.94 | +48.61 to +65.28 |
+| 1917 | Early layers, even and odd stops | deliberating | 4 | 68 | 0 | 4 | 0 | 4 | -5.56 | -11.11 to -1.39 |
+| 1917 | Early layers, even and odd stops | direct | 5 | 23 | 41 | 4 | 17 | 0 | +51.39 | +40.28 to +62.50 |
+| 1917 | Early layers, even and odd stops | deliberating | 5 | 64 | 0 | 8 | 0 | 7 | -11.11 | -19.44 to -4.17 |
+| 1917 | Early layers, even and odd stops | direct | 6 | 21 | 34 | 2 | 11 | 0 | +44.44 | +33.33 to +55.56 |
+| 1917 | Early layers, even and odd stops | deliberating | 6 | 55 | 0 | 17 | 0 | 13 | -23.61 | -34.72 to -13.89 |
+| 1917 | Early layers, even stops relabeled | direct | 2 | 61 | 10 | 0 | 8 | 0 | +13.89 | +5.56 to +22.22 |
+| 1917 | Early layers, even stops relabeled | deliberating | 2 | 71 | 0 | 1 | 0 | 1 | -1.39 | -4.17 to +0.00 |
+| 1917 | Early layers, even stops relabeled | direct | 4 | 26 | 45 | 1 | 23 | 0 | +61.11 | +54.17 to +68.06 |
+| 1917 | Early layers, even stops relabeled | deliberating | 4 | 71 | 0 | 1 | 0 | 1 | -1.39 | -4.17 to +0.00 |
+| 1917 | Early layers, even stops relabeled | direct | 5 | 26 | 44 | 1 | 22 | 0 | +59.72 | +51.39 to +68.06 |
+| 1917 | Early layers, even stops relabeled | deliberating | 5 | 70 | 0 | 2 | 0 | 2 | -2.78 | -6.94 to +0.00 |
+| 1917 | Early layers, even stops relabeled | direct | 6 | 21 | 40 | 2 | 15 | 0 | +52.78 | +43.06 to +61.11 |
+| 1917 | Early layers, even stops relabeled | deliberating | 6 | 61 | 0 | 11 | 0 | 9 | -15.28 | -25.00 to -6.94 |
 
 Compare X against Y at each stopping point. The first block counts individual answers and the second counts sets of three correct answers. Each 95% interval uses 2,000 whole-set resamples. These are exploratory comparisons across several depths and edits.
 
@@ -708,6 +786,14 @@ Compare X against Y at each stopping point. The first block counts individual an
 | 1917 | Early layers, direct answers · repeat | Early layers, direct answers · plain | 4 | 3 | 4 | -1.39 | -9.72 to +5.56 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Early layers, direct answers · repeat | Early layers, direct answers · plain | 5 | 2 | 3 | -1.39 | -9.72 to +5.56 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Early layers, direct answers · repeat | Early layers, direct answers · plain | 6 | 5 | 3 | +2.78 | -4.17 to +9.72 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Early layers, even and odd stops · repeat | Early layers, even and odd stops · plain | 2 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Early layers, even and odd stops · repeat | Early layers, even and odd stops · plain | 4 | 1 | 2 | -1.39 | -5.56 to +2.78 | 1 | 2 | -4.17 | -16.67 to +8.33 |
+| 1917 | Early layers, even and odd stops · repeat | Early layers, even and odd stops · plain | 5 | 0 | 4 | -5.56 | -11.11 to -1.39 | 0 | 4 | -16.67 | -33.33 to -4.17 |
+| 1917 | Early layers, even and odd stops · repeat | Early layers, even and odd stops · plain | 6 | 2 | 7 | -6.94 | -15.28 to +0.00 | 1 | 3 | -8.33 | -25.00 to +8.33 |
+| 1917 | Early layers, even stops relabeled · repeat | Early layers, even stops relabeled · plain | 2 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Early layers, even stops relabeled · repeat | Early layers, even stops relabeled · plain | 4 | 1 | 0 | +1.39 | +0.00 to +4.17 | 1 | 0 | +4.17 | +0.00 to +12.50 |
+| 1917 | Early layers, even stops relabeled · repeat | Early layers, even stops relabeled · plain | 5 | 1 | 0 | +1.39 | +0.00 to +4.17 | 1 | 0 | +4.17 | +0.00 to +12.50 |
+| 1917 | Early layers, even stops relabeled · repeat | Early layers, even stops relabeled · plain | 6 | 2 | 1 | +1.39 | -2.78 to +5.56 | 2 | 1 | +4.17 | -8.33 to +16.67 |
 | 1917 | Deliberating answers · plain | Starting model · plain | 2 | 4 | 8 | -5.56 | -15.28 to +5.56 | 2 | 3 | -4.17 | -20.83 to +12.50 |
 | 1917 | Deliberating answers · plain | Starting model · plain | 4 | 27 | 9 | +25.00 | +8.33 to +40.28 | 5 | 0 | +20.83 | +4.17 to +37.50 |
 | 1917 | Deliberating answers · plain | Starting model · plain | 5 | 2 | 5 | -4.17 | -11.11 to +2.78 | 0 | 0 | +0.00 | +0.00 to +0.00 |
@@ -764,6 +850,38 @@ Compare X against Y at each stopping point. The first block counts individual an
 | 1917 | Deliberating answers, weak window · repeat | Early layers, direct answers · repeat | 4 | 45 | 1 | +61.11 | +51.39 to +69.44 | 20 | 0 | +83.33 | +66.67 to +95.83 |
 | 1917 | Deliberating answers, weak window · repeat | Early layers, direct answers · repeat | 5 | 34 | 8 | +36.11 | +18.06 to +54.17 | 4 | 0 | +16.67 | +4.17 to +33.33 |
 | 1917 | Deliberating answers, weak window · repeat | Early layers, direct answers · repeat | 6 | 32 | 3 | +40.28 | +29.17 to +50.00 | 11 | 0 | +45.83 | +25.00 to +66.67 |
+| 1917 | Early layers, even and odd stops · plain | Early layers, even stops relabeled · plain | 2 | 1 | 0 | +1.39 | +0.00 to +4.17 | 1 | 0 | +4.17 | +0.00 to +12.50 |
+| 1917 | Early layers, even and odd stops · plain | Early layers, even stops relabeled · plain | 4 | 0 | 3 | -4.17 | -8.33 to +0.00 | 0 | 3 | -12.50 | -25.00 to +0.00 |
+| 1917 | Early layers, even and odd stops · plain | Early layers, even stops relabeled · plain | 5 | 1 | 7 | -8.33 | -15.28 to -1.39 | 1 | 6 | -20.83 | -41.67 to -4.17 |
+| 1917 | Early layers, even and odd stops · plain | Early layers, even stops relabeled · plain | 6 | 5 | 11 | -8.33 | -19.44 to +1.39 | 1 | 5 | -16.67 | -37.50 to +0.00 |
+| 1917 | Early layers, even and odd stops · repeat | Early layers, even stops relabeled · repeat | 2 | 1 | 0 | +1.39 | +0.00 to +4.17 | 1 | 0 | +4.17 | +0.00 to +12.50 |
+| 1917 | Early layers, even and odd stops · repeat | Early layers, even stops relabeled · repeat | 4 | 0 | 5 | -6.94 | -12.50 to -1.39 | 0 | 5 | -20.83 | -37.50 to -4.17 |
+| 1917 | Early layers, even and odd stops · repeat | Early layers, even stops relabeled · repeat | 5 | 0 | 11 | -15.28 | -22.22 to -8.33 | 0 | 10 | -41.67 | -62.50 to -25.00 |
+| 1917 | Early layers, even and odd stops · repeat | Early layers, even stops relabeled · repeat | 6 | 3 | 15 | -16.67 | -29.17 to -4.17 | 1 | 8 | -29.17 | -50.00 to -8.33 |
+| 1917 | Early layers, even and odd stops · plain | Deliberating answers, weak window · plain | 2 | 3 | 0 | +4.17 | +0.00 to +9.72 | 3 | 0 | +12.50 | +0.00 to +29.17 |
+| 1917 | Early layers, even and odd stops · plain | Deliberating answers, weak window · plain | 4 | 3 | 3 | +0.00 | -5.56 to +5.56 | 2 | 2 | +0.00 | -16.67 to +16.67 |
+| 1917 | Early layers, even and odd stops · plain | Deliberating answers, weak window · plain | 5 | 20 | 2 | +25.00 | +11.11 to +38.89 | 10 | 1 | +37.50 | +16.67 to +58.33 |
+| 1917 | Early layers, even and odd stops · plain | Deliberating answers, weak window · plain | 6 | 7 | 6 | +1.39 | -6.94 to +9.72 | 3 | 1 | +8.33 | -8.33 to +25.00 |
+| 1917 | Early layers, even and odd stops · repeat | Deliberating answers, weak window · repeat | 2 | 2 | 0 | +2.78 | +0.00 to +6.94 | 2 | 0 | +8.33 | +0.00 to +20.83 |
+| 1917 | Early layers, even and odd stops · repeat | Deliberating answers, weak window · repeat | 4 | 1 | 1 | +0.00 | -4.17 to +4.17 | 0 | 1 | -4.17 | -12.50 to +0.00 |
+| 1917 | Early layers, even and odd stops · repeat | Deliberating answers, weak window · repeat | 5 | 25 | 2 | +31.94 | +19.44 to +45.83 | 9 | 0 | +37.50 | +20.83 to +58.33 |
+| 1917 | Early layers, even and odd stops · repeat | Deliberating answers, weak window · repeat | 6 | 8 | 11 | -4.17 | -15.28 to +6.94 | 3 | 5 | -8.33 | -33.33 to +16.67 |
+| 1917 | Early layers, even and odd stops · plain | Even and odd stops · plain | 2 | 11 | 0 | +15.28 | +5.56 to +26.39 | 7 | 0 | +29.17 | +12.50 to +45.83 |
+| 1917 | Early layers, even and odd stops · plain | Even and odd stops · plain | 4 | 33 | 2 | +43.06 | +31.94 to +54.17 | 18 | 0 | +75.00 | +58.33 to +91.67 |
+| 1917 | Early layers, even and odd stops · plain | Even and odd stops · plain | 5 | 59 | 0 | +81.94 | +73.61 to +90.28 | 17 | 0 | +70.83 | +50.00 to +87.50 |
+| 1917 | Early layers, even and odd stops · plain | Even and odd stops · plain | 6 | 29 | 5 | +33.33 | +23.61 to +43.06 | 11 | 0 | +45.83 | +25.00 to +66.67 |
+| 1917 | Early layers, even and odd stops · repeat | Even and odd stops · repeat | 2 | 12 | 0 | +16.67 | +8.33 to +26.39 | 9 | 0 | +37.50 | +20.83 to +58.33 |
+| 1917 | Early layers, even and odd stops · repeat | Even and odd stops · repeat | 4 | 37 | 3 | +47.22 | +36.11 to +58.33 | 19 | 0 | +79.17 | +62.50 to +95.83 |
+| 1917 | Early layers, even and odd stops · repeat | Even and odd stops · repeat | 5 | 56 | 0 | +77.78 | +69.44 to +86.11 | 13 | 0 | +54.17 | +33.33 to +75.00 |
+| 1917 | Early layers, even and odd stops · repeat | Even and odd stops · repeat | 6 | 24 | 5 | +26.39 | +15.28 to +37.50 | 9 | 0 | +37.50 | +16.67 to +58.33 |
+| 1917 | Early layers, even stops relabeled · plain | Even stops, relabeled · plain | 2 | 10 | 1 | +12.50 | +2.78 to +23.61 | 8 | 1 | +29.17 | +8.33 to +50.00 |
+| 1917 | Early layers, even stops relabeled · plain | Even stops, relabeled · plain | 4 | 24 | 0 | +33.33 | +22.22 to +45.83 | 16 | 0 | +66.67 | +45.83 to +83.33 |
+| 1917 | Early layers, even stops relabeled · plain | Even stops, relabeled · plain | 5 | 68 | 0 | +94.44 | +88.89 to +98.61 | 22 | 0 | +91.67 | +79.17 to +100.00 |
+| 1917 | Early layers, even stops relabeled · plain | Even stops, relabeled · plain | 6 | 28 | 5 | +31.94 | +20.83 to +43.06 | 15 | 1 | +58.33 | +33.33 to +79.17 |
+| 1917 | Early layers, even stops relabeled · repeat | Even stops, relabeled · repeat | 2 | 10 | 1 | +12.50 | +2.78 to +23.61 | 8 | 1 | +29.17 | +8.33 to +50.00 |
+| 1917 | Early layers, even stops relabeled · repeat | Even stops, relabeled · repeat | 4 | 26 | 0 | +36.11 | +25.00 to +47.22 | 18 | 0 | +75.00 | +58.33 to +91.67 |
+| 1917 | Early layers, even stops relabeled · repeat | Even stops, relabeled · repeat | 5 | 69 | 0 | +95.83 | +91.67 to +100.00 | 23 | 0 | +95.83 | +87.50 to +100.00 |
+| 1917 | Early layers, even stops relabeled · repeat | Even stops, relabeled · repeat | 6 | 28 | 4 | +33.33 | +23.61 to +44.44 | 15 | 0 | +62.50 | +41.67 to +79.17 |
 | 1917 | Early layers, direct answers · plain | Direct answers · plain | 2 | 7 | 9 | -2.78 | -15.28 to +9.72 | 6 | 6 | +0.00 | -29.17 to +29.17 |
 | 1917 | Early layers, direct answers · plain | Direct answers · plain | 4 | 14 | 6 | +11.11 | +1.39 to +20.83 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Early layers, direct answers · plain | Direct answers · plain | 5 | 12 | 0 | +16.67 | +9.72 to +25.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
@@ -825,6 +943,10 @@ Among replies to the five-step request, At six counts letters at the sixth step 
 | Answer keys · 1917 | repeat | 131 | 18 | 1 | 2 | 69 | 46 | 48 | 36 | 1 |
 | Early layers, direct answers · 1917 | plain | 114 | 6 | 2 | 12 | 38 | 11 | 29 | 22 | 5 |
 | Early layers, direct answers · 1917 | repeat | 113 | 6 | 3 | 11 | 32 | 11 | 22 | 24 | 6 |
+| Early layers, even and odd stops · 1917 | plain | 259 | 54 | 51 | 64 | 0 | 0 | 0 | 55 | 52 |
+| Early layers, even and odd stops · 1917 | repeat | 249 | 49 | 46 | 60 | 3 | 1 | 2 | 50 | 46 |
+| Early layers, even stops relabeled · 1917 | plain | 273 | 59 | 59 | 70 | 2 | 0 | 1 | 61 | 60 |
+| Early layers, even stops relabeled · 1917 | repeat | 276 | 61 | 61 | 71 | 1 | 0 | 1 | 62 | 62 |
 
 ### Does the correspondence survive new wording?
 
@@ -912,6 +1034,22 @@ Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-s
 | New | Early layers, direct answers · 1917 | repeat | 4 | 71 | 23 | 23.7 | -0.93 | -7.87 to +6.02 | 17 | 6 | 0 |
 | New | Early layers, direct answers · 1917 | repeat | 5 | 40 | 11 | 13.3 | -3.24 | -8.33 to +1.85 | 8 | 2 | 0 |
 | New | Early layers, direct answers · 1917 | repeat | 6 | 72 | 24 | 24.0 | +0.00 | -5.56 to +5.56 | 15 | 9 | 0 |
+| New | Early layers, even and odd stops · 1917 | plain | 2 | 72 | 72 | 24.0 | +66.67 | +66.67 to +66.67 | 0 | 0 | 24 |
+| New | Early layers, even and odd stops · 1917 | plain | 4 | 69 | 68 | 23.0 | +62.50 | +58.33 to +65.74 | 0 | 1 | 20 |
+| New | Early layers, even and odd stops · 1917 | plain | 5 | 66 | 64 | 22.0 | +58.33 | +51.85 to +63.43 | 0 | 1 | 17 |
+| New | Early layers, even and odd stops · 1917 | plain | 6 | 72 | 55 | 24.0 | +43.06 | +31.94 to +52.78 | 1 | 11 | 12 |
+| New | Early layers, even and odd stops · 1917 | repeat | 2 | 72 | 72 | 24.0 | +66.67 | +66.67 to +66.67 | 0 | 0 | 24 |
+| New | Early layers, even and odd stops · 1917 | repeat | 4 | 70 | 67 | 23.3 | +60.65 | +55.09 to +65.28 | 0 | 3 | 19 |
+| New | Early layers, even and odd stops · 1917 | repeat | 5 | 63 | 60 | 21.0 | +54.17 | +48.15 to +59.72 | 0 | 3 | 13 |
+| New | Early layers, even and odd stops · 1917 | repeat | 6 | 72 | 50 | 24.0 | +36.11 | +25.00 to +47.22 | 2 | 11 | 11 |
+| New | Early layers, even stops relabeled · 1917 | plain | 2 | 71 | 71 | 23.7 | +65.74 | +63.89 to +66.67 | 0 | 0 | 23 |
+| New | Early layers, even stops relabeled · 1917 | plain | 4 | 72 | 71 | 24.0 | +65.28 | +62.50 to +66.67 | 0 | 1 | 23 |
+| New | Early layers, even stops relabeled · 1917 | plain | 5 | 70 | 70 | 23.3 | +64.81 | +62.04 to +66.67 | 0 | 0 | 22 |
+| New | Early layers, even stops relabeled · 1917 | plain | 6 | 72 | 61 | 24.0 | +51.39 | +41.67 to +59.72 | 1 | 7 | 16 |
+| New | Early layers, even stops relabeled · 1917 | repeat | 2 | 71 | 71 | 23.7 | +65.74 | +63.89 to +66.67 | 0 | 0 | 23 |
+| New | Early layers, even stops relabeled · 1917 | repeat | 4 | 72 | 72 | 24.0 | +66.67 | +66.67 to +66.67 | 0 | 0 | 24 |
+| New | Early layers, even stops relabeled · 1917 | repeat | 5 | 71 | 71 | 23.7 | +65.74 | +63.89 to +66.67 | 0 | 0 | 23 |
+| New | Early layers, even stops relabeled · 1917 | repeat | 6 | 72 | 62 | 24.0 | +52.78 | +44.44 to +59.72 | 1 | 7 | 16 |
 
 ### Can a single weight change recover the fifth step?
 
@@ -988,8 +1126,14 @@ A matched 120B reference on this panel is pending. Scores on earlier routes do n
 | Early window · BF16 | alternate | 186 | 52 | 41 | 1 | 48 | 31 | 4 |
 | Early window · Q4 | training | 247 | 66 | 60 | 5 | 60 | 51 | 9 |
 | Early window · Q4 | alternate | 196 | 59 | 42 | 4 | 48 | 33 | 4 |
+| Early window · Q3_K_M | training | 201 | 67 | 44 | 5 | 49 | 34 | 4 |
+| Early window · Q3_K_M | alternate | 164 | 41 | 29 | 3 | 48 | 25 | 1 |
 | Starting student · BF16 | training | 9 | 68 | 1 | 62 | 2 | 0 | 0 |
 | Starting student · BF16 | alternate | 72 | 29 | 6 | 9 | 24 | 2 | 0 |
+| Starting student · Q4 | training | 0 | 70 | 0 | 70 | 0 | 0 | 0 |
+| Starting student · Q4 | alternate | 64 | 41 | 3 | 10 | 25 | 1 | 0 |
+| Starting student · Q3_K_M | training | 1 | 69 | 0 | 68 | 0 | 0 | 0 |
+| Starting student · Q3_K_M | alternate | 64 | 34 | 3 | 15 | 22 | 1 | 0 |
 | Even stops · BF16 | training | 131 | 13 | 9 | 4 | 51 | 7 | 0 |
 | Even stops · BF16 | alternate | 79 | 7 | 3 | 1 | 34 | 0 | 0 |
 | Even and odd · BF16 | training | 167 | 50 | 35 | 10 | 40 | 20 | 0 |
@@ -998,6 +1142,10 @@ A matched 120B reference on this panel is pending. Scores on earlier routes do n
 | Even, relabeled · BF16 | alternate | 82 | 9 | 5 | 4 | 31 | 2 | 0 |
 | Early, direct · BF16 | training | 90 | 64 | 20 | 11 | 21 | 6 | 0 |
 | Early, direct · BF16 | alternate | 68 | 37 | 9 | 8 | 21 | 4 | 0 |
+| Early, even and odd · BF16 | training | 273 | 72 | 69 | 1 | 66 | 64 | 17 |
+| Early, even and odd · BF16 | alternate | 239 | 71 | 63 | 4 | 52 | 49 | 8 |
+| Early, relabeled · BF16 | training | 261 | 70 | 64 | 2 | 63 | 57 | 12 |
+| Early, relabeled · BF16 | alternate | 261 | 69 | 67 | 2 | 62 | 58 | 13 |
 
 Compare each model with its reference using the same starts. The last comparison for each model changes only the wording. Net measures the change in Both as percentage points. The 95% intervals use 2,000 whole-set resamples. These are exploratory comparisons.
 
@@ -1010,8 +1158,21 @@ Compare each model with its reference using the same starts. The last comparison
 | Early window · BF16 | Same model · training | alternate | 4 | 67 | 2 | 23 | -29.17 | -40.28 to -18.06 | 0 | 7 |
 | Early window · Q4 | Early window · BF16 | training | 13 | 15 | 5 | 6 | -1.39 | -12.50 to +9.72 | 2 | 4 |
 | Early window · Q4 | Early window · BF16 | alternate | 33 | 23 | 8 | 6 | +2.78 | -8.33 to +13.89 | 1 | 1 |
+| Early window · Q4 | Starting student · Q4 | training | 247 | 0 | 51 | 0 | +70.83 | +59.72 to +81.94 | 9 | 0 |
+| Early window · Q4 | Starting student · Q4 | alternate | 140 | 8 | 32 | 0 | +44.44 | +30.56 to +58.33 | 4 | 0 |
 | Early window · Q4 | Same model · training | alternate | 12 | 63 | 4 | 22 | -25.00 | -38.89 to -12.50 | 1 | 6 |
+| Early window · Q3_K_M | Early window · Q4 | training | 10 | 56 | 3 | 20 | -23.61 | -37.50 to -11.11 | 1 | 6 |
+| Early window · Q3_K_M | Early window · Q4 | alternate | 19 | 51 | 6 | 14 | -11.11 | -22.22 to +1.39 | 1 | 4 |
+| Early window · Q3_K_M | Starting student · Q3_K_M | training | 200 | 0 | 34 | 0 | +47.22 | +34.72 to +59.72 | 4 | 0 |
+| Early window · Q3_K_M | Starting student · Q3_K_M | alternate | 106 | 6 | 24 | 0 | +33.33 | +22.22 to +45.83 | 1 | 0 |
+| Early window · Q3_K_M | Same model · training | alternate | 23 | 60 | 11 | 20 | -12.50 | -27.78 to +2.78 | 1 | 4 |
 | Starting student · BF16 | Same model · training | alternate | 63 | 0 | 2 | 0 | +2.78 | +0.00 to +6.94 | 0 | 0 |
+| Starting student · Q4 | Starting student · BF16 | training | 0 | 9 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 |
+| Starting student · Q4 | Starting student · BF16 | alternate | 7 | 15 | 1 | 2 | -1.39 | -5.56 to +2.78 | 0 | 0 |
+| Starting student · Q4 | Same model · training | alternate | 64 | 0 | 1 | 0 | +1.39 | +0.00 to +4.17 | 0 | 0 |
+| Starting student · Q3_K_M | Starting student · Q4 | training | 1 | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 |
+| Starting student · Q3_K_M | Starting student · Q4 | alternate | 17 | 17 | 1 | 1 | +0.00 | -4.17 to +4.17 | 0 | 0 |
+| Starting student · Q3_K_M | Same model · training | alternate | 63 | 0 | 1 | 0 | +1.39 | +0.00 to +4.17 | 0 | 0 |
 | Even stops · BF16 | Starting student · BF16 | training | 124 | 2 | 7 | 0 | +9.72 | +2.78 to +18.06 | 0 | 0 |
 | Even stops · BF16 | Starting student · BF16 | alternate | 28 | 21 | 0 | 2 | -2.78 | -6.94 to +0.00 | 0 | 0 |
 | Even stops · BF16 | Same model · training | alternate | 11 | 63 | 0 | 7 | -9.72 | -18.06 to -2.78 | 0 | 0 |
@@ -1032,23 +1193,63 @@ Compare each model with its reference using the same starts. The last comparison
 | Early, direct · BF16 | Early window · BF16 | training | 11 | 170 | 3 | 49 | -63.89 | -77.78 to -50.00 | 0 | 11 |
 | Early, direct · BF16 | Early window · BF16 | alternate | 21 | 139 | 2 | 29 | -37.50 | -50.00 to -25.00 | 0 | 4 |
 | Early, direct · BF16 | Same model · training | alternate | 10 | 32 | 2 | 4 | -2.78 | -9.72 to +2.78 | 0 | 0 |
+| Early, even and odd · BF16 | Starting student · BF16 | training | 264 | 0 | 64 | 0 | +88.89 | +81.94 to +95.83 | 17 | 0 |
+| Early, even and odd · BF16 | Starting student · BF16 | alternate | 172 | 5 | 47 | 0 | +65.28 | +54.17 to +76.39 | 8 | 0 |
+| Early, even and odd · BF16 | Early window · BF16 | training | 29 | 5 | 14 | 2 | +16.67 | +4.17 to +30.56 | 7 | 1 |
+| Early, even and odd · BF16 | Early window · BF16 | alternate | 75 | 22 | 26 | 8 | +25.00 | +11.11 to +38.89 | 6 | 2 |
+| Early, even and odd · BF16 | Even and odd · BF16 | training | 112 | 6 | 46 | 2 | +61.11 | +47.22 to +75.00 | 17 | 0 |
+| Early, even and odd · BF16 | Even and odd · BF16 | alternate | 148 | 8 | 44 | 0 | +61.11 | +51.39 to +70.83 | 8 | 0 |
+| Early, even and odd · BF16 | Early, relabeled · BF16 | training | 19 | 7 | 9 | 2 | +9.72 | +1.39 to +18.06 | 6 | 1 |
+| Early, even and odd · BF16 | Early, relabeled · BF16 | alternate | 16 | 38 | 6 | 15 | -12.50 | -23.61 to -2.78 | 3 | 8 |
+| Early, even and odd · BF16 | Same model · training | alternate | 1 | 35 | 0 | 15 | -20.83 | -30.56 to -11.11 | 0 | 9 |
+| Early, relabeled · BF16 | Starting student · BF16 | training | 252 | 0 | 57 | 0 | +79.17 | +69.44 to +88.89 | 12 | 0 |
+| Early, relabeled · BF16 | Starting student · BF16 | alternate | 191 | 2 | 56 | 0 | +77.78 | +68.06 to +87.50 | 13 | 0 |
+| Early, relabeled · BF16 | Early window · BF16 | training | 27 | 15 | 11 | 6 | +6.94 | -5.56 to +19.44 | 5 | 4 |
+| Early, relabeled · BF16 | Early window · BF16 | alternate | 80 | 5 | 28 | 1 | +37.50 | +25.00 to +50.00 | 9 | 0 |
+| Early, relabeled · BF16 | Even, relabeled · BF16 | training | 116 | 6 | 46 | 1 | +62.50 | +50.00 to +73.61 | 12 | 0 |
+| Early, relabeled · BF16 | Even, relabeled · BF16 | alternate | 183 | 4 | 56 | 0 | +77.78 | +68.06 to +87.50 | 13 | 0 |
+| Early, relabeled · BF16 | Same model · training | alternate | 15 | 15 | 7 | 6 | +1.39 | -8.33 to +11.11 | 5 | 4 |
 
 ### Do the route edits survive a smaller file?
 
-Replay the original 288 development questions, 72 per depth. Lost counts native successes missed by the Q4_K_M export. Gained counts Q4-only successes. The runtime changes with the format.
+Replay the original 288 development questions, 72 per depth. Lost counts native successes missed by the indicated export. Gained counts successes unique to that export in this comparison. The runtime changes with the format.
 
-| Student | Steps | Native | Q4 | Lost | Gained |
+| Student | Steps | Native | Export | Lost | Gained |
 |---|---:|---:|---:|---:|---:|
-| Early window | 2 | 69 | 70 | 1 | 2 |
-| Early window | 4 | 68 | 66 | 4 | 2 |
-| Early window | 5 | 46 | 52 | 4 | 10 |
-| Early window | 6 | 54 | 49 | 9 | 4 |
+| Early window · Q4_K_M | 2 | 69 | 70 | 1 | 2 |
+| Early window · Q4_K_M | 4 | 68 | 66 | 4 | 2 |
+| Early window · Q4_K_M | 5 | 46 | 52 | 4 | 10 |
+| Early window · Q4_K_M | 6 | 54 | 49 | 9 | 4 |
+| Early window · Q3_K_M | 2 | 69 | 59 | 11 | 1 |
+| Early window · Q3_K_M | 4 | 68 | 66 | 5 | 3 |
+| Early window · Q3_K_M | 5 | 46 | 29 | 20 | 3 |
+| Early window · Q3_K_M | 6 | 54 | 55 | 3 | 4 |
+| Starting student · Q4_K_M | 2 | 58 | 68 | 2 | 12 |
+| Starting student · Q4_K_M | 4 | 23 | 15 | 10 | 2 |
+| Starting student · Q4_K_M | 5 | 5 | 5 | 2 | 2 |
+| Starting student · Q4_K_M | 6 | 30 | 21 | 10 | 1 |
+| Starting student · Q3_K_M | 2 | 58 | 57 | 4 | 3 |
+| Starting student · Q3_K_M | 4 | 23 | 18 | 10 | 5 |
+| Starting student · Q3_K_M | 5 | 5 | 3 | 2 | 0 |
+| Starting student · Q3_K_M | 6 | 30 | 25 | 12 | 7 |
 
 The three buffer columns are GPU allocations reported by the inference engine in MiB. They exclude other process memory. Milliseconds per reply divides total generation time including prompt processing by 864 requests with 24 concurrent slots. This measures batched throughput on the GB10. Startup and conversion are excluded. Timing is omitted for resumed runs.
 
 | Student | Parameters | File bytes | Model | KV | Compute | ms per reply |
 |---|---:|---:|---:|---:|---:|---:|
-| Early window | 2,447,539,200 | 1,552,260,000 | 1472.8 | 1248.0 | 39.7 | 20.1 |
+| Early window · Q4_K_M | 2,447,539,200 | 1,552,260,000 | 1472.8 | 1248.0 | 39.7 | 20.1 |
+| Early window · Q3_K_M | 2,447,539,200 | 1,328,815,008 | 1259.7 | 1248.0 | 39.7 | 20.6 |
+| Starting student · Q4_K_M | 2,447,539,200 | 1,552,260,000 | 1472.8 | 1248.0 | 39.7 | 20.2 |
+| Starting student · Q3_K_M | 2,447,539,200 | 1,328,815,008 | 1259.7 | 1248.0 | 39.7 | 21.1 |
+
+### What does reducing precision below Q4 cost?
+
+Compare [two smaller versions](ACTIVATIONS.md#how-far-can-we-shrink-the-route-file) with each model’s own Q4_K_M export in the same runtime. All counts starts correct at all four stops out of 72. Missed counts the deliberating teacher’s 288 successes that the smaller file lost.
+
+| Student | Format | Q4 | Smaller | Kept | Lost | Gained | All | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Early window | Q3_K_M | 237 | 209 | 191 | 46 | 18 | 15 | 79 |
+| Starting student | Q3_K_M | 109 | 103 | 86 | 23 | 17 | 1 | 185 |
 
 ### Can the early route edit spare tool decisions?
 
@@ -1127,7 +1328,7 @@ Each file holds the 2.45B student. We checked its checksum before and after infe
 |---|---:|---:|---:|---:|---:|
 | Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
 
-The BF16 CPU comparison has saved 396 of 576 replies. Scores appear after the full file check.
+The BF16 CPU comparison has saved 444 of 576 replies. Scores appear after the full file check.
 
 ### Does writing one letter per step help?
 

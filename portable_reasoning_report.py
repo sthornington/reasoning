@@ -1,8 +1,9 @@
 """Summarize matched capabilities on GB10 GGUF deployments without exposing examples."""
 
+from binding_portable import SMALL_FORMATS
 from followups import row
 from infer import path_for
-from portable_reasoning import BASELINE, checked, destination, variants
+from portable_reasoning import BASELINE, checked, destination, formats, variants
 from reasoning_guard import MODES, ROOT
 from reasoning_guard_report import TITLES, errors, outcomes
 from skills_probe import LAB
@@ -41,7 +42,7 @@ def results():
                 previous["Native"] = units(
                     read(origin), read(LAB / name / "export.json")["digest"], mode
                 )
-            for fmt in ("BF16", "Q4_K_M"):
+            for fmt in formats(name, mode):
                 folder = destination(name, fmt, cpu)
                 if not (folder / (mode + "-complete.json")).exists():
                     continue
@@ -107,7 +108,11 @@ def results():
                             cut,
                         )
                     )
-                    prior = "BF16" if fmt != "BF16" else "Native"
+                    prior = (
+                        "Q4_K_M"
+                        if fmt in SMALL_FORMATS
+                        else ("BF16" if fmt != "BF16" else "Native")
+                    )
                     if prior in previous:
                         before = previous[prior][k][0]
                         comparison.append(
@@ -160,7 +165,7 @@ def results():
             [
                 "### Where do previously correct solutions disappear?",
                 "",
-                "The BF16 comparison changes runtime and file format. Q4_K_M compares against the matching BF16 file in the same runtime. Lost from teacher counts earlier successes shared with the teacher that disappear at this step.",
+                "The BF16 comparison changes runtime and file format. Q4_K_M compares against the matching BF16 file in the same runtime. Q3_K_M and Q2_K each compare directly with Q4_K_M from the same parent. Lost from teacher counts earlier successes shared with the teacher that disappear at this step.",
                 "",
                 "| Model | Mode | Skill | Compared with | Kept | Lost | Gained | Lost from teacher |",
                 "|---|---|---|---|---:|---:|---:|---:|",

@@ -656,12 +656,37 @@ def public_transfer():
         if read(path)["model"] != verify(model):
             raise ValueError("MCP model changed")
         available[label(model)] = title
-    if route_tools.PLAN.is_file():
-        settings = route_tools.metadata()
+    smaller = []
+    for fmt in (route_tools.FMT, *route_tools.SMALL_FORMATS):
+        folder = route_tools.location(fmt)
+        if not (folder / "plan.json").is_file():
+            continue
+        settings = route_tools.metadata(fmt)
         for arm, title in (("base", "Starting student"), ("weak", "Early route edit")):
-            if (route_tools.BASE / arm / "complete.json").is_file():
-                route_tools.checked(arm, settings)
-                available[str(route_tools.GROUP / arm)] = f"{title} · Q4 · CPU"
+            if not (folder / arm / "complete.json").is_file():
+                continue
+            route_tools.checked(arm, settings, fmt)
+            tag = "Q4" if fmt == route_tools.FMT else fmt
+            available[str(route_tools.group(fmt) / arm)] = f"{title} · {tag} · CPU"
+            if fmt != route_tools.FMT:
+                route_tools.checked(arm, route_tools.metadata())
+                for m in route_tools.MODES:
+                    x, y = (
+                        wins(read(f / arm / (m + ".json"))["rows"])
+                        for f in (folder, route_tools.BASE)
+                    )
+                    smaller.append(
+                        row(
+                            title,
+                            fmt,
+                            m.title(),
+                            len(y),
+                            len(x),
+                            len(x & y),
+                            len(y - x),
+                            len(x - y),
+                        )
+                    )
     lines = []
     for mode in ("independent", "supplied", "staged"):
         for title, rows, reference in checked(OUT, mode, available):
@@ -689,12 +714,24 @@ def public_transfer():
         "",
         "Independent requires the model to choose and use both MCP tools and cite the card and measurement. Supplied provides both sources. Staged delegates tool selection to the controller and requires only a final yes or no from the model after it supplies the two arguments. Its scores do not measure autonomous search. Single decisions are out of 24, pairs out of 12.",
         "",
-        "The Q4 CPU rows use the same cases, source snapshots and protocols with a single slot and four local CPU threads. Both 1.55 GB files use the direct response format. For the early route edit, compare the native row labeled weak window.",
+        "The CPU rows use the same cases, source snapshots and protocols with a single slot, four local CPU threads and direct answers. For the early route edit, compare the native row labeled weak window.",
         "",
         "| Mode | Model | Card | Month | Decisions | Pairs | Teacher only | Student only |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
         *lines,
         "",
+        *(
+            [
+                "Each smaller CPU file is compared with its own Q4_K_M version on individual decisions.",
+                "",
+                "| Model | Format | Mode | Q4 | Smaller | Kept | Lost | Gained |",
+                "|---|---|---|---:|---:|---:|---:|---:|",
+                *smaller,
+                "",
+            ]
+            if smaller
+            else []
+        ),
     ]
 
 

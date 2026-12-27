@@ -1,8 +1,8 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 08:46 UTC-05:00, **fit-steps-stepfit_1917_weakshift** was running or queued. The last dispatch had 287 completed steps, 273 eligible including the current step, and 1085 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 08:51 UTC-05:00, **reasoning-guard-stepfit_1917_weakpermuted** was running or queued. The last dispatch had 300 completed steps, 276 eligible including the current step, and 1077 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
-The last ten-minute check ran on Dec 27 at 08:40 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
+The last ten-minute check ran on Dec 27 at 08:50 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 
 ## Does narrowing preserve previous successes?
 

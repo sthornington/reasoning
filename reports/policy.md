@@ -869,7 +869,7 @@ This is the earlier [two-source research test](reports/cognition.md), with no tr
 
 Independent requires the model to choose and use both MCP tools and cite the card and measurement. Supplied provides both sources. Staged delegates tool selection to the controller and requires only a final yes or no from the model after it supplies the two arguments. Its scores do not measure autonomous search. Single decisions are out of 24, pairs out of 12.
 
-The Q4 CPU rows use the same cases, source snapshots and protocols with a single slot and four local CPU threads. Both 1.55 GB files use the direct response format. For the early route edit, compare the native row labeled weak window.
+The CPU rows use the same cases, source snapshots and protocols with a single slot, four local CPU threads and direct answers. For the early route edit, compare the native row labeled weak window.
 
 | Mode | Model | Card | Month | Decisions | Pairs | Teacher only | Student only |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -889,6 +889,8 @@ The Q4 CPU rows use the same cases, source snapshots and protocols with a single
 | Independent | Deliberating teacher · 5120 · 1917 | 7 | 7 | 3 | 1 | 4 | 0 |
 | Independent | Steps, one pass · Deliberating answers · 1917 | 7 | 7 | 3 | 1 | 4 | 0 |
 | Independent | Steps, one pass · Deliberating answers, weak window · 1917 | 2 | 2 | 1 | 0 | 5 | 0 |
+| Independent | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Starting student · Q4 · CPU | 8 | 8 | 7 | 2 | 4 | 1 |
 | Independent | Early route edit · Q4 · CPU | 3 | 3 | 2 | 0 | 5 | 0 |
 | Supplied | 120B direct | Given | Given | 18 | 6 | — | — |
@@ -907,6 +909,8 @@ The Q4 CPU rows use the same cases, source snapshots and protocols with a single
 | Supplied | Deliberating teacher · 5120 · 1917 | Given | Given | 17 | 5 | 1 | 0 |
 | Supplied | Steps, one pass · Deliberating answers · 1917 | Given | Given | 17 | 5 | 2 | 1 |
 | Supplied | Steps, one pass · Deliberating answers, weak window · 1917 | Given | Given | 16 | 4 | 3 | 1 |
+| Supplied | Steps, one pass · Early layers, even and odd stops · 1917 | Given | Given | 18 | 6 | 1 | 1 |
+| Supplied | Steps, one pass · Early layers, even stops relabeled · 1917 | Given | Given | 15 | 3 | 4 | 1 |
 | Supplied | Starting student · Q4 · CPU | Given | Given | 17 | 5 | 5 | 4 |
 | Supplied | Early route edit · Q4 · CPU | Given | Given | 13 | 1 | 6 | 1 |
 | Staged | 120B direct | 0 | 0 | 0 | 0 | — | — |
@@ -925,6 +929,8 @@ The Q4 CPU rows use the same cases, source snapshots and protocols with a single
 | Staged | Deliberating teacher · 5120 · 1917 | 13 | 13 | 12 | 4 | 0 | 4 |
 | Staged | Steps, one pass · Deliberating answers · 1917 | 2 | 2 | 2 | 0 | 0 | 0 |
 | Staged | Steps, one pass · Deliberating answers, weak window · 1917 | 19 | 19 | 13 | 2 | 0 | 2 |
+| Staged | Steps, one pass · Early layers, even and odd stops · 1917 | 8 | 8 | 5 | 1 | 0 | 1 |
+| Staged | Steps, one pass · Early layers, even stops relabeled · 1917 | 11 | 11 | 4 | 0 | 0 | 0 |
 | Staged | Starting student · Q4 · CPU | 21 | 21 | 17 | 6 | 0 | 6 |
 | Staged | Early route edit · Q4 · CPU | 19 | 19 | 15 | 4 | 0 | 4 |
 

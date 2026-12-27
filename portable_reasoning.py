@@ -4,7 +4,7 @@ import argparse
 import itertools
 import time
 
-from binding_portable import BINS, buffers, checksum, recipe
+from binding_portable import BINS, SMALL_FORMATS, buffers, checksum, recipe
 from cognition import DIRECT, game_prompt
 from compact_transfer import model as compact
 from evaluate_gguf import check_template
@@ -283,6 +283,14 @@ def checked(name, fmt, mode, cpu=False):
     return data, info
 
 
+def formats(name, mode):
+    from depth_fit import label
+
+    if mode == "direct" and name in (label(SEEDS[0], "base"), label(SEEDS[0], "weak")):
+        return ("BF16", "Q4_K_M", *SMALL_FORMATS)
+    return ("BF16", "Q4_K_M")
+
+
 def jobs():
     from campaign import Work
     from dispatch_portable import BASE as DEPLOY
@@ -297,13 +305,17 @@ def jobs():
     )
     for mode in MODES:
         for name, _ in variants():
-            for fmt in ("BF16", "Q4_K_M"):
+            for fmt in formats(name, mode):
                 marker = destination(name, fmt, False) / (mode + "-complete.json")
                 source_check = (
                     suffix_done("weak", SUFFIX_FORMAT)
                     if name.startswith("stepfit_")
                     else DEPLOY / name / fmt / "complete.json"
                 )
+                if fmt in SMALL_FORMATS:
+                    source_check = suffix_done(
+                        "weak" if name.startswith("stepfit_") else "base", fmt
+                    )
                 yield Work(
                     f"reason-gguf-{name}-{fmt}-{mode}",
                     marker,
@@ -329,7 +341,7 @@ def jobs():
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("name", choices=["inputs", BASELINE, *(n for n, _ in variants())])
-    p.add_argument("fmt", choices=["BF16", "Q4_K_M"], nargs="?")
+    p.add_argument("fmt", choices=["BF16", "Q4_K_M", *SMALL_FORMATS], nargs="?")
     p.add_argument("mode", choices=MODES, nargs="?")
     p.add_argument("--cpu", action="store_true")
     args = p.parse_args()
@@ -337,6 +349,8 @@ if __name__ == "__main__":
         make_tokens()
     elif not args.fmt or not args.mode:
         p.error("Supply format and mode")
+    elif args.fmt not in formats(args.name, args.mode):
+        p.error("Format not registered for this comparison")
     elif args.cpu != (args.name == BASELINE) or (
         args.cpu and (args.fmt, args.mode) != ("Q4_K_M", "direct")
     ):

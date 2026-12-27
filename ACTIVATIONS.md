@@ -444,3 +444,13 @@ For each projection subtract from the learned weight change its component acting
 Measure the remaining change to projected features on the original fixed inputs and 256 separate replication states. Also report the remaining weight change, using norms after rounding. The ratios measure local responses at fixed inputs. In a live forward pass, earlier edits can change the inputs to later layers. A local reduction cannot guarantee preservation.
 
 Run each temporary set of weights on the 288 development routes, 384 evidence decisions and the original public MCP panel with independent, supplied and staged protocols. Check the evidence snapshot, the temporary fingerprint before and after generation, the original logits on a replication batch and both source fingerprints after rollback. The same development tasks motivated this follow-up. Require independent confirmation and a saved export before considering deployment.
+
+## How far can we shrink the route file?
+
+Freeze two sources, the 2.45B starting student and its layers 4–9 edit trained on the deliberating teacher's final letters. Quantize each directly from its verified BF16 GGUF to Q3_K_M and Q2_K. Compare to the same parent's Q4_K_M. Verify parent identity, parameter count, file checksums, actual byte reductions and equal file sizes within each format. No retraining or higher-precision helper is allowed at inference.
+
+Use the 24-slot GB10 deployment to replay all 288 development routes and 576 last-table counterfactuals in both wordings combined. Report the measured model, KV and compute buffers separately from file size and batched generation time. Run the 112 unaided question pairs and 24 interactive games in the same direct format used for Q4. Compare each smaller file with its Q4 version and the teacher on identical questions. Count successes lost and gained separately. Keep the deliberating teacher visible as the target.
+
+For the three MCP conditions reuse the CPU control with one slot, four threads, identical records and budgets. Verify a complete Q4 control first. Keep Q3 and Q2 files, server logs and responses in separate local directories. An increase on one task cannot compensate for losses on another. All these tests reuse development cases. A smaller file retaining this student's scores still has to close the gap to the teacher.
+
+Start the CPU conversions and research tests with `CUDA_VISIBLE_DEVICES="" nice -n 10 .local/research-tools/bin/python -u route_tools.py --smaller`. Each GPU evaluation waits for the matching standalone files. The existing dispatcher serializes GPU use.

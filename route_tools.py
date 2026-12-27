@@ -1,10 +1,11 @@
 """Test autonomous and supplied-evidence decisions with the two standalone CPU files."""
 
+import argparse
 import asyncio
 import os
 from pathlib import Path
 
-from binding_portable import BINS, checksum
+from binding_portable import BINS, SMALL_FORMATS, checksum, weights
 from depth_fit import label
 from evaluate_gguf import check_template
 from inquiry import write
@@ -25,11 +26,23 @@ ARMS = ("weak", "base")
 THREADS = 4
 
 
-def metadata():
+def group(fmt):
+    if fmt == FMT:
+        return GROUP
+    if fmt not in SMALL_FORMATS:
+        raise ValueError("Unsupported format")
+    return GROUP / fmt
+
+
+def location(fmt):
+    return BASE if fmt == FMT else OUT / group(fmt)
+
+
+def metadata(fmt=FMT):
     models = {}
     for arm in ARMS:
         name = label(SEED, arm)
-        record = spec(arm, FMT)["weights"]
+        record = spec(arm, fmt)["weights"]
         if (
             record["source"] != verify(name)
             or read(OUT / native(name) / "complete.json")["model"] != record["source"]
@@ -51,11 +64,11 @@ def metadata():
     }
 
 
-def validated(arm, specification):
+def validated(arm, specification, fmt=FMT):
     records = {}
     for m in MODES:
         ref = read(OUT / "teacher" / (m + ".json"))
-        d = read(BASE / arm / (m + ".json"))
+        d = read(location(fmt) / arm / (m + ".json"))
         if (
             ref["digest"] != specification["snapshots"][m]
             or d["digest"] != ref["digest"]
@@ -95,13 +108,13 @@ class Serial:
         return replies
 
 
-async def evaluate(arm, plan):
+async def evaluate(arm, plan, fmt=FMT):
     from mcp_client import connect
 
     record = plan["models"][arm]
-    folder = BASE / arm
+    folder = location(fmt) / arm
     folder.mkdir(parents=True, exist_ok=True)
-    path = LAB / label(SEED, arm) / "portable" / (FMT + ".gguf")
+    path = LAB / label(SEED, arm) / "portable" / (fmt + ".gguf")
 
     def verify_file():
         if path.stat().st_size != record["bytes"] or checksum(path) != record["sha256"]:
@@ -119,44 +132,90 @@ async def evaluate(arm, plan):
             await assess(
                 Serial(client),
                 call,
-                GROUP / arm,
+                group(fmt) / arm,
                 snapshot=plan["snapshots"]["independent"],
             )
     verify_file()
-    return validated(arm, plan)
+    return validated(arm, plan, fmt)
 
 
-def run():
+def run(fmt=FMT):
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         raise RuntimeError("Requires CPU execution")
-    plan = metadata()
-    if PLAN.exists() and read(PLAN) != plan:
+    plan = metadata(fmt)
+    frozen = location(fmt) / "plan.json"
+    if frozen.exists() and read(frozen) != plan:
         raise ValueError("Changed inputs")
-    write(PLAN, plan)
+    write(frozen, plan)
     results = {}
     for arm in ARMS:
-        completed = BASE / arm / "complete.json"
+        completed = location(fmt) / arm / "complete.json"
         if not completed.is_file():
             write(
                 completed,
                 {
                     "model": plan["models"][arm],
-                    "records": asyncio.run(evaluate(arm, plan)),
+                    "records": asyncio.run(evaluate(arm, plan, fmt)),
                 },
             )
-        results[arm] = checked(arm, plan)
-    write(DONE, results)
+        results[arm] = checked(arm, plan, fmt)
+    write(location(fmt) / "complete.json", results)
 
 
-def checked(arm, plan):
-    saved = read(BASE / arm / "complete.json")
-    if plan != read(PLAN) or saved != {
+def checked(arm, plan, fmt=FMT):
+    saved = read(location(fmt) / arm / "complete.json")
+    if plan != read(location(fmt) / "plan.json") or saved != {
         "model": plan["models"][arm],
-        "records": validated(arm, plan),
+        "records": validated(arm, plan, fmt),
     }:
         raise RuntimeError("Changed tools or deployment")
     return saved
 
 
+SMALL_PLAN = BASE / "smaller-start.json"
+SMALL_DONE = BASE / "smaller-complete.json"
+
+
+def smaller():
+    if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
+        raise RuntimeError("Requires CPU execution")
+    base = metadata()
+    if read(DONE) != {a: checked(a, base) for a in ARMS}:
+        raise ValueError("Missing reference run")
+    plan = {"formats": list(SMALL_FORMATS), "reference": digest(base)}
+    if SMALL_PLAN.exists() and read(SMALL_PLAN) != plan:
+        raise ValueError("Changed size comparison")
+    write(SMALL_PLAN, plan)
+    for fmt in SMALL_FORMATS:
+        for arm in ARMS:
+            if available() < 32 * GIB:
+                raise RuntimeError("Insufficient headroom for quantization")
+            _, meta = weights(label(SEED, arm), fmt)
+            ref = base["models"][arm]
+            if (
+                meta["bf16"] != ref["bf16"]
+                or meta["source"] != ref["source"]
+                or meta["parameters"] != ref["parameters"]
+                or meta["bytes"] >= ref["bytes"]
+            ):
+                raise ValueError("Incomparable parent or file size")
+        saved = location(fmt) / "plan.json"
+        info = metadata(fmt)
+        if saved.exists() and read(saved) != info:
+            raise ValueError("Changed smaller export")
+        write(saved, info)
+    for fmt in SMALL_FORMATS:
+        run(fmt)
+    write(
+        SMALL_DONE,
+        {fmt: digest(read(location(fmt) / "complete.json")) for fmt in SMALL_FORMATS},
+    )
+
+
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--smaller", action="store_true")
+    if parser.parse_args().smaller:
+        smaller()
+    else:
+        run()
