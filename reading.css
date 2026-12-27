@@ -113,3 +113,10 @@ main{padding-top:29px}body{font-size:16px}.lead{font-size:19px}
 .order-grid h2{margin-top:0;padding-top:0;border-top:none}
 
 .caption>span,.lead>a{white-space:nowrap}
+.fresh .overlap{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font:400 14px/1.55 var(--sans)}
+.fresh .overlap .scroll{margin:12px 0}
+.fresh .overlap :is(th,td){text-align:right;padding:8px}
+.fresh .overlap th:first-child{text-align:left}
+.fresh .overlap tbody th{background:transparent;font-weight:500}
+.fresh .overlap tbody tr:nth-last-child(2){border-top:2px solid var(--teal)}
+@media(max-width:460px){.fresh .overlap :is(th,td){font-size:12px;padding:6px 3px}}

@@ -490,6 +490,71 @@ def channel_comparison(report):
     <p class="caption">Below the 120B reference, each row uses the same 2.45B student reordered before Q4 export. Each file occupies 1.55 GB. <a href="cognition.html#which-teacher-decisions-survive-under-the-same-instructions">Inspect retrieval and reading →</a> &nbsp; <a href="cognition.html#can-reordering-channels-protect-reasoning-during-compression">See how the weights changed →</a></p></figure>"""
 
 
+def live_overlap(report, scores):
+    """Only compare matched deadline successes on the current 120B panel."""
+    if ("120B", "ordinary") not in scores:
+        return ""
+    header = "| Student | Skill | Teacher | Ordinary | Recovered | Lost | Shared | Cut | Error | Student only |"
+    lines = report.partition(header)[2].partition("\n\n")[0]
+    models = [name for name in ("3.22B Q4", "1.96B Q4") if (name, "reserve") in scores]
+    if not lines or not models:
+        return ""
+    table = {}
+    for line in lines.splitlines():
+        if not line.startswith("| "):
+            continue
+        name, skill, *values = [s.strip() for s in line.strip("|").split("|")]
+        if name not in models:
+            continue
+        t, start, gained, lost, shared, cut, error, extra = map(int, values)
+        n = {"All pairs": 112, "Switch game": 24}.get(skill, 16)
+        if (
+            (name, skill) in table
+            or min(map(int, values)) < 0
+            or start + gained - lost != shared
+            or lost > start
+            or start + gained > t
+            or shared + cut + error != t
+            or t + extra > n
+        ):
+            raise ValueError("Invalid matched counts")
+        table[name, skill] = (t, shared, extra)
+    skills = [
+        k
+        for name, k in table
+        if name == models[0] and k not in ("All pairs", "Switch game")
+    ]
+    if len(skills) != 7:
+        raise ValueError("Incomplete matched counts")
+    for name in models:
+        for i, key in enumerate(("All pairs", "Switch game")):
+            total, shared, extra = table[name, key]
+            if (
+                total != scores["120B", "ordinary"][i]
+                or shared + extra != scores[name, "reserve"][i]
+            ):
+                raise ValueError("Mismatched reserve scores")
+        if (
+            tuple(sum(table[name, k][i] for k in skills) for i in range(3))
+            != table[name, "All pairs"]
+        ):
+            raise ValueError("Mismatched skill totals")
+    columns = "".join(f'<th scope="col">{m.split()[0]}</th>' for m in models)
+    rows = []
+    for skill in [*skills, "All pairs", "Switch game"]:
+        total = table[models[0], skill][0]
+        if any(table[name, skill][0] != total for name in models):
+            raise ValueError("Mismatched teacher")
+        cells = "".join(f"<td>{table[name, skill][1]}</td>" for name in models)
+        rows.append(
+            f'<tr><th scope="row">{html.escape(skill)}</th><td>{total}</td>{cells}</tr>'
+        )
+    return f"""<details class="overlap"><summary>Which teacher successes survived?</summary>
+<p>Each student column counts the same pairs or games the 120B teacher solved, with the deadline enabled for the student. A question pair counts only if both answers are right.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Skill</th><th scope="col">120B</th>{columns}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<a href="cognition.html#which-fresh-teacher-successes-did-the-deadline-recover">See recoveries and remaining errors →</a></details>"""
+
+
 def live_chart(report):
     header = "| Model | Policy | Right /224 | Pairs /112 | Missing | Games /24 | Missing games | Cut | Forced | Tokens | Seconds | GPU MiB |"
     rows = report.partition(header)[2].partition("\n\n")[0]
@@ -527,7 +592,8 @@ def live_chart(report):
         plots.append(f'<div class="plot"><h3>{title}</h3>{"".join(bars)}</div>')
     return f"""<figure class="fresh compression"><figcaption>Fresh questions and games</figcaption>
 <div class="charts">{"".join(plots)}</div>
-<p class="caption">Each reply gets 768 tokens. The deadline sets aside the last 27 for an answer when needed. Both runs of each student use the same weights. Earlier experiments below used different cases. <a href="cognition.html#does-reserving-the-answer-work-on-fresh-questions">See the losses, timing and game moves →</a></p></figure>"""
+<p class="caption">Each reply gets 768 tokens. The deadline sets aside the last 27 for an answer when needed. Both runs of each student use the same weights. Earlier experiments below used different cases. <a href="cognition.html#does-reserving-the-answer-work-on-fresh-questions">See the losses, timing and game moves →</a></p>
+{live_overlap(report, scores)}</figure>"""
 
 
 def retention_chart(report):

@@ -169,6 +169,12 @@ class Policy(unittest.TestCase):
                 self.assertIn("3.22B deadline", chart)
                 self.assertIn("1.96B deadline", chart)
                 self.assertIn("120B teacher", chart)
+                self.assertIn("Which teacher successes survived?", chart)
+                self.assertIn('<th scope="row">Logic</th>', chart)
+                broken = "\n".join(lines).replace(
+                    "3.22B Q4 | All pairs | 0", "3.22B Q4 | All pairs | 1"
+                )
+                self.assertRaises(ValueError, live_chart, broken)
                 self.assertNotIn(live.fresh()[0].prompt, chart)
                 self.assertEqual(live_chart(""), "")
 

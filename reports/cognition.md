@@ -932,6 +932,14 @@ This is an offline diagnostic on Q4 questions. After scoring the unchanged run, 
 | Mixed · 3072 | Riddles | 0 | 0 | 14 |
 | Mixed · 3072 | Grid rule | 0 | 0 | 3 |
 
+### Which pairs did compression lose under the same offline deadline?
+
+The 3.22B source occupied 2,143,632,288 bytes and solved 67 pairs under replay. For each smaller export we match the same questions with the same replay policy. Teacher losses and gains restrict those changes to the 96 pairs solved by the 120B model. The exploratory 95% interval resamples all 112 pairs 2,000 times, measuring the change in percentage points.
+
+| File | Bytes | Saved | Kept | Lost | New | Teacher losses | Teacher gains | 95% interval, pp |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Mixed · 3072 | 1,255,136,160 | 41.45% | 9 | 58 | 0 | 56 | 0 | -60.71 to -42.86 |
+
 ### Does reserving the answer work on fresh questions?
 
 We [test the live controller](ACTIVATIONS.md#can-an-answer-deadline-work-in-a-live-deployment) on 112 new pairs and 24 new games. Student policies use separate server launches and independent generations. Reserve starts the final answer after 741 tokens if work is still open, using three markers and up to 24 answer tokens. No prompt includes another model’s work. Every reply fits in 768 tokens. Missing counts 120B successes the student loses under the same cap. A dash means a comparison is unavailable.
@@ -940,13 +948,15 @@ Cut counts unfinished questions. Forced includes all calls that received markers
 
 | Model | Policy | Right /224 | Pairs /112 | Missing | Games /24 | Missing games | Cut | Forced | Tokens | Seconds | GPU MiB |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3.22B Q4 | ordinary | 84 | 33 | – | 0 | – | 122 | 0 | 164,430 | 383.7 | 3,961 |
-| 3.22B Q4 | reserve | 147 | 67 | – | 23 | – | 1 | 177 | 191,060 | 437.4 | 3,961 |
+| 120B | ordinary | 196 | 95 | 0 | 24 | 0 | 26 | 0 | 100,282 | 1044.0 | – |
+| 3.22B Q4 | ordinary | 84 | 33 | 63 | 0 | 24 | 122 | 0 | 164,430 | 383.7 | 3,961 |
+| 3.22B Q4 | reserve | 147 | 67 | 31 | 23 | 1 | 1 | 177 | 191,060 | 437.4 | 3,961 |
 
 Every game ends in one of seven ways. Cut means the answer was unfinished at that move. Invalid means a finished response failed to name a new legal button. Wrong means the model tested two different buttons and gave an incorrect or unusable final sequence.
 
 | Model | Policy | First cut | First invalid | Second cut | Second invalid | Final cut | Wrong | Won |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | ordinary | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
 | 3.22B Q4 | ordinary | 23 | 0 | 1 | 0 | 0 | 0 | 0 |
 | 3.22B Q4 | reserve | 0 | 0 | 0 | 0 | 0 | 1 | 23 |
 
@@ -964,13 +974,29 @@ The two runs can follow different paths. Of the individual questions that timed 
 
 | Model | Skill | Ordinary /16 | Reserve /16 | Gained | Lost | Missing |
 |---|---|---:|---:|---:|---:|---:|
-| 3.22B Q4 | Arithmetic | 14 | 16 | 2 | 0 | – |
-| 3.22B Q4 | Ordering | 2 | 14 | 12 | 0 | – |
-| 3.22B Q4 | Coordinates | 14 | 15 | 1 | 0 | – |
-| 3.22B Q4 | Corrections | 1 | 16 | 15 | 0 | – |
-| 3.22B Q4 | Logic | 0 | 0 | 0 | 0 | – |
-| 3.22B Q4 | Riddles | 1 | 1 | 0 | 0 | – |
-| 3.22B Q4 | Grid rule | 1 | 5 | 4 | 0 | – |
+| 3.22B Q4 | Arithmetic | 14 | 16 | 2 | 0 | 0 |
+| 3.22B Q4 | Ordering | 2 | 14 | 12 | 0 | 2 |
+| 3.22B Q4 | Coordinates | 14 | 15 | 1 | 0 | 1 |
+| 3.22B Q4 | Corrections | 1 | 16 | 15 | 0 | 0 |
+| 3.22B Q4 | Logic | 0 | 0 | 0 | 0 | 14 |
+| 3.22B Q4 | Riddles | 1 | 1 | 0 | 0 | 13 |
+| 3.22B Q4 | Grid rule | 1 | 5 | 4 | 0 | 1 |
+
+### Which fresh teacher successes did the deadline recover?
+
+Teacher counts pairs or games solved by the 120B model. The next six columns follow those same cases on the student. Ordinary plus recovered minus lost gives shared successes with a deadline. An error means at least one completed reply was wrong or invalid. Cut means the only observed failure was an unfinished reply. Student only counts successes with a deadline that the teacher missed. These cannot offset missed teacher successes.
+
+| Student | Skill | Teacher | Ordinary | Recovered | Lost | Shared | Cut | Error | Student only |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B Q4 | All pairs | 95 | 32 | 32 | 0 | 64 | 0 | 31 | 3 |
+| 3.22B Q4 | Arithmetic | 16 | 14 | 2 | 0 | 16 | 0 | 0 | 0 |
+| 3.22B Q4 | Ordering | 16 | 2 | 12 | 0 | 14 | 0 | 2 | 0 |
+| 3.22B Q4 | Coordinates | 16 | 14 | 1 | 0 | 15 | 0 | 1 | 0 |
+| 3.22B Q4 | Corrections | 16 | 1 | 15 | 0 | 16 | 0 | 0 | 0 |
+| 3.22B Q4 | Logic | 14 | 0 | 0 | 0 | 0 | 0 | 14 | 0 |
+| 3.22B Q4 | Riddles | 14 | 1 | 0 | 0 | 1 | 0 | 13 | 0 |
+| 3.22B Q4 | Grid rule | 3 | 0 | 2 | 0 | 2 | 0 | 1 | 3 |
+| 3.22B Q4 | Switch game | 24 | 0 | 23 | 0 | 23 | 0 | 1 | 0 |
 
 ## Can full width do better at the same file size?
 
@@ -1016,12 +1042,20 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | Panel | File | Bytes | BF16 /180 | First /180 | Done /180 | Right /180 | All three /60 | 2 steps /60 | 4 steps /60 | 6 steps /60 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | repeat | Aligned Q2 | 1,228,004,352 | 9 | 10 | 180 | 10 | 0 | 0 | 0 | 10 |
+| repeat | Four mapped | 1,254,546,432 | 19 | 18 | 180 | 18 | 0 | 1 | 0 | 17 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
 | Panel | File | Starts ≥2 /60 | Starts 3 /60 | Depths ≥2 /60 | Depths 3 /60 |
 |---|---|---:|---:|---:|---:|
 | repeat | Aligned Q2 | 0 | 0 | 0 | 0 |
+| repeat | Four mapped | 1 | 0 | 0 | 0 |
+
+Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
+
+| Panel | From | To | Kept | Lost | New | Net pp | 95% interval, pp |
+|---|---|---|---:|---:|---:|---:|---|
+| repeat | Aligned Q2 | Four mapped | 10 | 0 | 8 | +4.44 | +2.22 to +6.67 |
 
 ## Why do logic decisions still fail?
 
@@ -1029,6 +1063,7 @@ In each fresh pair one changed claim changes who holds a key. Offered counts ans
 
 | Model | Policy | Finished /32 | Offered /32 | Correct /32 | Legal pairs /16 | Changed | Both correct /16 |
 |---|---|---:|---:|---:|---:|---:|---:|
+| 120B | ordinary | 30 | 30 | 30 | 14 | 14 | 14 |
 | 3.22B Q4 | ordinary | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3.22B Q4 | reserve | 32 | 31 | 6 | 15 | 10 | 0 |
 

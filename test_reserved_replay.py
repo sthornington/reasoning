@@ -75,3 +75,16 @@ class Reserve(unittest.TestCase):
             result["rows"][2]["length"] = 100
             with self.assertRaisesRegex(ValueError, "natural"):
                 r.checked(result, control, "fp")
+
+
+class Compression(unittest.TestCase):
+    def test_match_on_teacher_cases(self):
+        from trace_deploy import MODELS
+
+        original = MODELS["source"]
+        target = MODELS["mixed_3072"]
+        teacher = {1: True, 2: True, 3: False, 4: False, 5: True}
+        trials = {original: ({1, 2, 3}, 100), target: ({1, 4, 5}, 60)}
+        lines = r.compression(trials, teacher)
+        self.assertIn("| 60 | 40.00% | 1 | 2 | 2 | 1 | 1 |", lines[-2])
+        self.assertRaises(ValueError, r.compression, trials, {1: True})

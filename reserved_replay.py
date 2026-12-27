@@ -163,12 +163,56 @@ def checked(data, control, fp):
     return baseline, pairs, hits, paired, groups
 
 
+def compression(replayed, teacher):
+    from condition_report import interval
+    from trace_deploy import MODELS, deployed
+
+    if MODELS["source"] not in replayed:
+        return []
+    reference = {k for k, v in teacher.items() if v}
+    original, size = replayed[MODELS["source"]]
+    results = []
+    for label, title in deployed().items():
+        if label not in replayed:
+            continue
+        smaller, cost = replayed[label]
+        if (original | smaller) - teacher.keys():
+            raise ValueError("Inconsistent question sets")
+        changes = [100 * (int(k in smaller) - int(k in original)) for k in teacher]
+        results.append(
+            row(
+                title,
+                f"{cost:,}",
+                f"{100 * (1 - cost / size):.2f}%",
+                len(original & smaller),
+                len(original - smaller),
+                len(smaller - original),
+                len(reference & (original - smaller)),
+                len(reference & (smaller - original)),
+                interval(changes) if any(changes) else "No differences observed",
+            )
+        )
+    if not results:
+        return []
+    return [
+        "### Which pairs did compression lose under the same offline deadline?",
+        "",
+        f"The 3.22B source occupied {size:,} bytes and solved {len(original)} pairs under replay. For each smaller export we match the same questions with the same replay policy. Teacher losses and gains restrict those changes to the {len(reference)} pairs solved by the 120B model. The exploratory 95% interval resamples all {len(teacher)} pairs 2,000 times, measuring the change in percentage points.",
+        "",
+        "| File | Bytes | Saved | Kept | Lost | New | Teacher losses | Teacher gains | 95% interval, pp |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *results,
+        "",
+    ]
+
+
 def report():
     import portable_reasoning as pr
     from reasoning_guard_report import TITLES
 
     rows = []
     skill = []
+    replayed = {}
     for name, title in variants().items():
         folder = pr.destination(name, FMT, False)
         file = folder / "reserved.json"
@@ -184,6 +228,7 @@ def report():
         )
         sets = [{k for k, v in d.items() if v} for d in (b, p, teacher)]
         old, new, ref = sets
+        replayed[name] = (new, info["spec"]["weights"]["bytes"])
         counts = [
             sum(q["branch"] == k for q in data["rows"])
             for k in ("closed", "early", "limit")
@@ -227,4 +272,5 @@ def report():
         "|---|---|---:|---:|---:|",
         *skill,
         "",
+        *compression(replayed, teacher),
     ]

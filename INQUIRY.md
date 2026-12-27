@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-Giving the 3.22B model time to answer raised its score from 33 to 67 of 112 fresh reasoning pairs and from zero to 23 of 24 games. The weights and the 768-token limit stayed fixed. Logic stayed at zero. Compression still did serious damage in the original tests. The 1.96B mixed file solved zero pairs on its own and only nine with an offline answer deadline.
+The 3.22B model solved 64 of the 95 fresh pairs the 120B teacher got right. A deadline doubled that overlap and raised game wins from zero to 23 of 24 without changing the weights. Logic and riddles account for 27 of the remaining 31 misses. In a separate compression test, cutting the file from 2.14 GB to 1.26 GB lost 58 of 67 successes.
 
 ## What changed in the live test?
 
@@ -26,7 +26,24 @@ The [logic check](reports/cognition.md#why-do-logic-decisions-still-fail) shows 
 
 In ordinary play 23 games timed out before the first move and one before the second. With a deadline the model made two legal tests in every game. It then had to infer the remaining mapping and choose a three-button sequence. The two runs took 383.7 and 437.4 seconds of generation. Playing through the games required more turns. The timings are single observations on the GB10. Some CPU work on conversions overlapped the ordinary run.
 
-This result changes how we interpret failure in a small model. A timeout can conceal a usable decision. We still need the 120B and 1.96B comparisons on the same new cases to measure how much survives compression.
+## How much of the teacher’s reasoning did the deadline recover?
+
+With the same cap, the 120B teacher got 196 of 224 replies right and solved 95 complete pairs. It left 26 individual replies unfinished. The teacher won all 24 games. The student won 23 under the deadline and lost one after two legal tests. We can only measure retention of successes it demonstrated under this policy.
+
+The 3.22B export [matched 32 teacher successes](reports/cognition.md#which-fresh-teacher-successes-did-the-deadline-recover) before the deadline and 64 with it. Of the 34 pairs gained, 32 recovered teacher successes. The other two were grid rules the teacher missed. Counting all 67 student successes as matches would overstate retention by three.
+
+| Skill | Teacher /16 | Also solved without deadline | Also solved with deadline | Still missing |
+|---|---:|---:|---:|---:|
+| Arithmetic | 16 | 14 | 16 | 0 |
+| Ordering | 16 | 2 | 14 | 2 |
+| Coordinates | 16 | 14 | 15 | 1 |
+| Corrections | 16 | 1 | 16 | 0 |
+| Logic | 14 | 0 | 0 | 14 |
+| Riddles | 14 | 1 | 1 | 13 |
+| Grid rule | 3 | 0 | 2 | 1 |
+| Total | 95 | 32 | 64 | 31 |
+
+Every one of the 31 missing teacher pairs had at least one completed incorrect answer. The deadline fixed many timeouts, but the student still solved only one of the teacher’s 28 logic and riddle successes. The logic intervention targets this gap. Corrections here use supplied evidence. These scores cannot establish independent research or tool use.
 
 ## What did the earlier tests show?
 
@@ -55,13 +72,19 @@ Even the best route total hides extensive turnover. The question-calibrated mode
 
 The [two sequential refits](reports/cognition.md#can-later-layers-compensate-for-earlier-compression) changed only the output projections of the mixed model. Both passed the independent reload and rollback checks. On 32 new pairs, matching the reference model’s internal responses reduced the average next-token distance after the question from 0.313 to 0.102. After a supplied working prefix it increased from 0.134 to 0.143. When asked to rank two candidate answers, the initial model preferred the correct answer on both members of six pairs. The local refit managed two and the reference-state refit four. Closer predictions at the end of the prompt were a poor guide to this decision.
 
-**Extra thinking time did not rescue the 1.96B mixed model.** With 768 tokens it solved zero of 112 reasoning pairs, losing all 41 successes of the source. Both models lost all 24 games the teacher won. The smaller model reached the 741-token deadline on 216 of 224 questions. Reserving the last 27 tokens for the answer in offline replay recovered two ordering pairs and seven coordinate pairs. It still missed 87 of the teacher’s 96 successes, compared with 31 misses for the source under the same replay. These results apply to the mixed variant. The five variants have only been compared together at the short deadline.
+**The smaller file saved 41.45% of the bytes and lost 58 of 67 reasoning successes.** In the [matched offline replay](reports/cognition.md#which-pairs-did-compression-lose-under-the-same-offline-deadline), the mixed 1.96B export kept nine pairs and gained none compared with its 3.22B source. The 120B teacher also solved 56 of the 58 lost pairs. The change in accuracy was −51.79 percentage points with an exploratory 95% interval from −60.71 to −42.86.
+
+Extra thinking time did not rescue the 1.96B mixed model. With 768 tokens it solved zero of 112 reasoning pairs, losing all 41 successes of the source. Both models lost all 24 games the teacher won. The smaller model reached the 741-token deadline on 216 of 224 questions. Reserving the last 27 tokens for the answer in offline replay recovered two ordering pairs and seven coordinate pairs. It still missed 87 of the teacher’s 96 successes, compared with 31 misses for the source under the same replay. These results apply to the mixed variant. The five variants have only been compared together at the short deadline.
 
 We are also testing whether the [same storage budget](reports/cognition.md#can-full-width-do-better-at-the-same-file-size) can buy better decisions if we keep all the channels but store individual weights with fewer bits. The reference for that test is the trained 3.43B checkpoint. It has a different starting score from the 3.22B model.
 
 The [first precision experiment](reports/cognition.md#which-projections-should-get-four-bits) found a repeatable effect on token scores. We tried higher precision at each of 26 feed-forward outputs and chose layers 4, 6, 10 and 11 on 12 training families. On 20 other families, the four changes together improved the correct letter’s advantage over the alternatives by 0.207 logit units. The random choice changed it by −0.063 and the four weakest by +0.003. Temporary changes to the activations and direct edits to the weights agreed. Both rollback checks passed.
 
 The mapped edit got 19 of 180 first tokens right, against nine before the edit, seven for random placement and 11 for weak placement. All four versions failed to get every start right on even one of the 60 triples. These are first-token tests with the quantized weights decoded into BF16. The teacher solved all 180 tasks with deliberation. The result suggests where precision can matter, but it falls far short of conserving the ability to follow the route.
+
+The [actual GGUF export](reports/cognition.md#do-precision-choices-survive-a-single-user-export) kept all ten of the Q2 file’s correct answers and gained eight on the same 180 routes. Both files finished all replies. Restoring four projections added 26,542,080 bytes and raised exact answers from 10 to 18. An exploratory interval for the increase spans +2.22 to +6.67 percentage points across 20 families.
+
+Seventeen of the 18 successes were at the last step in the prompt. The edited model answered two distinct starting letters correctly in only one of 60 groups. It never answered even two requested depths correctly for the same start. These checks allow for the possibility that it guessed from the final table. The result gives no evidence of reliable multi-step reasoning. The same-size controls and fresh routes test whether the choice of projections adds value.
 
 The [answer deadline](#when-does-the-student-have-enough-information-to-answer) is a separate change to inference. A longer route comparison will use the same 288 questions with the teacher’s 768-token cap. It will track losses against the source on identical cases. These are reused tasks.
 
