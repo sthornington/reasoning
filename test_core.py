@@ -207,3 +207,17 @@ class Confirm(unittest.TestCase):
         from ask_core import ask
 
         self.assertEqual(ask(None, "Any evidence?", []), ("UNKNOWN", "", []))
+
+
+class ConfirmationScoring(unittest.TestCase):
+    def test_joint_success(self):
+        from paired import index
+
+        rows = [
+            {"kind": kind, "uid": f"audit-{i}", "correct": i == 0 or kind != "omitted"}
+            for i in range(2)
+            for kind in ["reason", "supplied", "changed", "missing", "omitted"]
+        ]
+        scored = index({"rows": rows, "instructions": [], "losses": []})
+        self.assertEqual(sum(scored["both"].values()), 2)
+        self.assertEqual(sum(scored["complete"].values()), 1)

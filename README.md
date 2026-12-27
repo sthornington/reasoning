@@ -188,3 +188,11 @@ The blended lookup fit chooses a combination of two directions using the origina
 ./torch-run audit.py o8352 --model .local/core/o8352/model
 ./torch-run audit.py p8352 --model .local/core/p8352/model
 ```
+
+Rebuild the two result tables after validation and the fresh confirmation runs finish.
+
+```bash
+python3 validation_report.py
+python3 audit_report.py
+python3 publish.py
+```

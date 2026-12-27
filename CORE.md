@@ -104,6 +104,8 @@ We added 384 pairs of generated prompts to the verified examples with reordered 
 
 The reordered control without the 384 pairs passed development at all four strengths. It selected the full merge, with 30 of 32 reasoning answers, 32 paired supplied records, 31 correct abstentions, 32 supported searches and language loss 2.5469. The quarter-strength version scored 19, 32, 31 and 32. Because selection changed the merge strength too, comparing the selected versions measures the combined pipeline.
 
+The paired repair trained for one pass over 1,947 examples and selected the full merge. At half, three-quarter and full strength it scored 27, 30 and 31 on development reasoning and a perfect 32 at each strength on both supplied versions, abstention and supported search. Full-strength passage loss was 2.5491. Additional training changes both the content and number of examples. The comparison cannot isolate which difference drove a gain.
+
 ## Fresh confirmation protocol
 
 Compare the original 3B model and the selected reordered and paired variants after export. The [confirmation set](audit.py) has 256 cases in four new domains with four prompts per case. It changes a number, changes the entity associated with that number, or removes the entire supporting record while leaving another number visible. We give joint credit only when all four responses are correct. Another 256 short calculations and ordering questions, 128 searches in a new collection, repeated instruction formats and 64 further prose blocks check for damage elsewhere. These are synthetic problems with related skills and new wording. The common development screen and one seed limit generalization.

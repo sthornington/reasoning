@@ -135,3 +135,17 @@ Both constrained edits failed to trigger a query on any of the 48 reworded quest
 | Theta-1B, 8% | +0.82 | +0.38 | +0.56 |
 
 This changed the relative scores for the target group more than for the protected group. It did too little to change the overall decision. All four trials kept the supplied answers and elicited country keys at 48 out of 48. Restoration again matched exactly. A first-order fit is a local prediction, and rescaling it to a fixed budget reduces the requested margin shift.
+
+## Combining a general search cue with individual constraints
+
+The general direction shifted almost everyone toward search. The constrained one distinguished the groups slightly but did too little to change decisions. We tested a blend at the same 8% weight norm. For each method we normalized the two proposed directions and tried 21 mixing ratios in steps of 0.05. We chose the ratio with the lowest first-token loss on the original 24 training prompts, using no paraphrase scores for that choice.
+
+| Method | Share of general direction | Fit loss | Search starts on targets /12 | Correct city starts on controls /12 | Search starts on reworded targets /12 |
+|---|---:|---:|---:|---:|---:|
+| Original | — | — | 0 | 11 | 0 |
+| Theta-1B | 85% | 1.284 | 3 | 11 | 0 |
+| Direct | 15% | 0.976 | 8 | 9 | 0 |
+
+The target margin for the direct blend rose from −8.47 to −1.69 on reworded questions. The protected margin rose from −9.24 to −3.55. Neither blend triggered any reworded searches. Both retained 48 supplied cities and 48 country keys, and both reached 46 on plain recall. Restoring the original values restored the baseline. The fit responds to the exact prompt. We have no evidence here of a reliable switch that moves a chosen fact from internal recall to the archive.
+
+**Where Theta helped.** It produced reversible changes to how the dense model follows conflicting records. In this layer, the 1B editor was enough to see that effect. Direct and latent updates had different mistakes. The trials offer no evidence of a performance advantage for the 3B editor, or of a reduction in the number of weights needed by the target.

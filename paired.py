@@ -17,6 +17,11 @@ def index(data):
     scores["both"] = {
         k: v * scores["changed"][k] for k, v in scores["supplied"].items()
     }
+    if "omitted" in scores:
+        scores["complete"] = {
+            k: v * scores["missing"][k] * scores["omitted"][k]
+            for k, v in scores["both"].items()
+        }
     scores["instructions"] = dict(enumerate(map(int, data["instructions"])))
     scores["passage"] = dict(enumerate(data["losses"]))
     for name, parity in [("arithmetic", 0), ("order", 1)]:
