@@ -3,6 +3,7 @@
 from statistics import mean
 
 import block_cut as removal
+import card_focus
 import command_row
 import held_rules as r
 import held_sources as h
@@ -21,6 +22,7 @@ LABELS = {
     **command_row.LABELS,
     **order_effect.FILES,
     **norm_transfer.FILES,
+    **card_focus.ALL,
 }
 
 
@@ -270,6 +272,7 @@ def retained(seen, maps):
         },
         **dict.fromkeys(norm_transfer.FILES, norm_transfer.SOURCE),
         **norm_transfer.PARENTS,
+        **dict.fromkeys(card_focus.ALL,card_focus.SOURCE),
     }
     records = []
     for k, parent in parents.items():

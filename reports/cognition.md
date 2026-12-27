@@ -2311,6 +2311,10 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Parent scales | 24 | 22 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Original order, refitted | 24 | 22 | 11 | 10 | 10 | 11 | 11 | 0 |
 | 24 | All sorted, refitted | 24 | 23 | 11 | 11 | 11 | 8 | 11 | 0 |
+| 24 | Original order, transferred | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | All sorted, transferred | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Selected step | 0 | 0 | 0 | 11 | 0 | 10 | 11 | 0 |
+| 24 | Random step | 23 | 21 | 10 | 10 | 9 | 11 | 11 | 0 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2383,6 +2387,14 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Original order, refitted | Catalog | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
 | 24 | All sorted, refitted | Catalog and web | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
 | 24 | All sorted, refitted | Catalog | 24 | 0 | 0 | 0 | 24 | 20 | 20 |
+| 24 | Original order, transferred | Catalog and web | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Original order, transferred | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | All sorted, transferred | Catalog and web | 22 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 24 | All sorted, transferred | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Selected step | Catalog and web | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Selected step | Catalog | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Random step | Catalog and web | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Random step | Catalog | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2424,6 +2436,10 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | Parent scales | 144 | 1,509 | 44 | 44 | 0 |
 | 24 | Original order, refitted | 192 | 1,678 | 88 | 88 | 10 |
 | 24 | All sorted, refitted | 192 | 1,688 | 89 | 89 | 8 |
+| 24 | Original order, transferred | 96 | 1,062 | 10 | 10 | 0 |
+| 24 | All sorted, transferred | 119 | 521 | 9 | 9 | 0 |
+| 24 | Selected step | 216 | 1,778 | 88 | 66 | 0 |
+| 24 | Random step | 193 | 1,682 | 88 | 87 | 9 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which previous successes did each edit preserve?
@@ -2448,6 +2464,10 @@ Each side compares exactly the same questions at 24 tokens per reply. Evidence c
 | Joint contributions | Parent scales | 44 | 12 | 0 | 32 | 21 | 29 | 4 | 1 | 25 | 0 |
 | Joint, original order | Original order, refitted | 88 | 14 | 0 | 74 | 5 | 32 | 5 | 0 | 27 | 0 |
 | Joint, sort all | All sorted, refitted | 89 | 19 | 1 | 70 | 3 | 29 | 1 | 0 | 28 | 0 |
+| Joint, original order | Original order, transferred | 10 | 6 | 8 | 4 | 57 | 16 | 3 | 2 | 13 | 2 |
+| Joint, sort all | All sorted, transferred | 9 | 7 | 13 | 2 | 58 | 6 | 1 | 0 | 5 | 2 |
+| Original order, refitted | Selected step | 66 | 65 | 23 | 1 | 25 | 32 | 32 | 0 | 0 | 0 |
+| Original order, refitted | Random step | 87 | 87 | 1 | 0 | 6 | 32 | 32 | 0 | 0 | 0 |
 
 ### Which rule successes survive on sixteen new maps?
 
@@ -2487,6 +2507,10 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 | 24 | Parent scales | 251 | 29 | 1 | 0 | 20 | 9 | 9 | 0 |
 | 24 | Original order, refitted | 245 | 32 | 6 | 0 | 23 | 6 | 9 | 0 |
 | 24 | All sorted, refitted | 241 | 29 | 3 | 0 | 21 | 8 | 8 | 0 |
+| 24 | Original order, transferred | 220 | 16 | 0 | 0 | 15 | 14 | 1 | 2 |
+| 24 | All sorted, transferred | 163 | 6 | 0 | 0 | 6 | 23 | 0 | 2 |
+| 24 | Selected step | 244 | 32 | 6 | 0 | 23 | 6 | 9 | 0 |
+| 24 | Random step | 243 | 32 | 6 | 0 | 23 | 6 | 9 | 0 |
 | 768 | 120B teacher | 288 | 48 | 16 | 0 | – | – | – | – |
 
 ### Do the selected nineteen layers beat random placements?
@@ -2767,6 +2791,38 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | All sorted, refitted | Web | 10 | 0 | 1 |
 | 24 | 120B teacher | All sorted, refitted | Read only | 9 | 1 | 2 |
 | 24 | Trained Q4 | All sorted, refitted | Read only | 7 | 0 | 4 |
+| 24 | 120B teacher | Original order, transferred | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Original order, transferred | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Original order, transferred | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Original order, transferred | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Original order, transferred | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Original order, transferred | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Original order, transferred | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Original order, transferred | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | All sorted, transferred | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | All sorted, transferred | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | All sorted, transferred | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | All sorted, transferred | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | All sorted, transferred | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | All sorted, transferred | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | All sorted, transferred | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | All sorted, transferred | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Selected step | Catalog and web | 9 | 0 | 2 |
+| 24 | Trained Q4 | Selected step | Catalog and web | 0 | 0 | 11 |
+| 24 | 120B teacher | Selected step | Catalog | 0 | 0 | 10 |
+| 24 | Trained Q4 | Selected step | Catalog | 0 | 0 | 10 |
+| 24 | 120B teacher | Selected step | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Selected step | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Selected step | Read only | 9 | 1 | 2 |
+| 24 | Trained Q4 | Selected step | Read only | 7 | 0 | 4 |
+| 24 | 120B teacher | Random step | Catalog and web | 9 | 0 | 2 |
+| 24 | Trained Q4 | Random step | Catalog and web | 0 | 0 | 11 |
+| 24 | 120B teacher | Random step | Catalog | 0 | 0 | 11 |
+| 24 | Trained Q4 | Random step | Catalog | 0 | 0 | 11 |
+| 24 | 120B teacher | Random step | Web | 8 | 2 | 2 |
+| 24 | Trained Q4 | Random step | Web | 9 | 1 | 1 |
+| 24 | 120B teacher | Random step | Read only | 9 | 1 | 1 |
+| 24 | Trained Q4 | Random step | Read only | 6 | 1 | 4 |
 
 ### How much memory and generation time did each file use?
 
@@ -2805,6 +2861,10 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | Parent scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.02 |
 | 24 | Sources | Original order, refitted | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.71 |
 | 24 | Sources | All sorted, refitted | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.74 |
+| 24 | Sources | Original order, transferred | 1,572,387,744 | 1,492.0 | 3,407.9 | 3.16 |
+| 24 | Sources | All sorted, transferred | 1,572,387,744 | 1,492.0 | 3,407.9 | 3.43 |
+| 24 | Sources | Selected step | 1,572,387,744 | 1,492.0 | 3,407.9 | 5.38 |
+| 24 | Sources | Random step | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.81 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
@@ -2836,6 +2896,10 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | Parent scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
 | 24 | Maps | Original order, refitted | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.64 |
 | 24 | Maps | All sorted, refitted | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.63 |
+| 24 | Maps | Original order, transferred | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
+| 24 | Maps | All sorted, transferred | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.75 |
+| 24 | Maps | Selected step | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.69 |
+| 24 | Maps | Random step | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.57 |
 
 ## Can we remove packed channels from the selected nineteen-layer ordering?
 
@@ -3058,6 +3122,8 @@ The first panel and second panel each have twelve lookup comparisons and 36 rule
 | Original order, refitted | 52 | 151,312 | 12 | 30 | 4 | 12 | 31 | 4 | 0.00000 | 0 |
 | Joint, sort all | 0 | 0 | 0 | 16 | 1 | 0 | 12 | 0 | – | – |
 | All sorted, refitted | 52 | 150,331 | 12 | 31 | 3 | 12 | 26 | 1 | 0.00000 | 0 |
+| Original order, transferred | 52 | 151,579 | 8 | 29 | 3 | 8 | 27 | 2 | 0.00000 | 0 |
+| All sorted, transferred | 52 | 151,579 | 1 | 21 | 0 | 1 | 18 | 0 | 0.00000 | 0 |
 
 ## Does sorting change what we can repair?
 
@@ -3069,19 +3135,24 @@ Evidence counts minimal successes on 96 questions. Starts and Maps count sets of
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Original | None | 14 | 5 | 0 | 96 | 52 | 29 | 29 | 260 |
 | Original | Refit | 88 | 32 | 6 | 384 | 356 | 328 | 328 | 28 |
+| Original | Transfer | 10 | 16 | 0 | 98 | 80 | 42 | 42 | 265 |
 | Nineteen | None | 12 | 5 | 0 | 96 | 30 | 10 | 10 | 278 |
 | Nineteen | Refit | 93 | 25 | 0 | 384 | 352 | 282 | 282 | 22 |
 | All | None | 20 | 1 | 0 | 96 | 69 | 50 | 50 | 238 |
 | All | Refit | 89 | 29 | 3 | 384 | 358 | 309 | 309 | 33 |
+| All | Transfer | 9 | 6 | 0 | 113 | 45 | 38 | 38 | 253 |
 
 Compare the same fit across orders, or two ways of repairing a single order. Each group records the first file’s successes kept or lost by the second, followed by successes added. The same twelve exhibits are used repeatedly. These are exploratory comparisons on development tasks.
 
 | Fixed | From | To | Starts kept | Lost | Added | Right kept | Lost | Added | Minimal kept | Lost | Added |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original | Refit | Transfer | 16 | 16 | 0 | 37 | 291 | 5 | 37 | 291 | 5 |
 | None | Original | Nineteen | 3 | 2 | 2 | 6 | 23 | 4 | 6 | 23 | 4 |
 | Refit | Original | Nineteen | 20 | 12 | 5 | 272 | 56 | 10 | 272 | 56 | 10 |
 | None | Original | All | 1 | 4 | 0 | 22 | 7 | 28 | 22 | 7 | 28 |
 | Refit | Original | All | 23 | 9 | 6 | 287 | 41 | 22 | 287 | 41 | 22 |
+| Transfer | Original | All | 5 | 11 | 1 | 22 | 20 | 16 | 22 | 20 | 16 |
+| All | Refit | Transfer | 6 | 23 | 0 | 38 | 271 | 0 | 38 | 271 | 0 |
 
 ## Does the answer follow the changed record?
 
@@ -3141,6 +3212,22 @@ Crossing and Stable count questions with minimal success in both editions, each 
 | All sorted, refitted | Catalog | 96 | 75 | 75 | 0 | 0 | 14 | 18 | 4 | 0 |
 | All sorted, refitted | Web | 96 | 73 | 73 | 0 | 0 | 12 | 16 | 1 | 0 |
 | All sorted, refitted | Read only | 96 | 84 | 84 | 0 | 0 | 16 | 20 | 6 | 0 |
+| Original order, transferred | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Original order, transferred | Catalog | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Original order, transferred | Web | 2 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 1 |
+| Original order, transferred | Read only | 79 | 42 | 42 | 0 | 0 | 0 | 9 | 0 | 0 |
+| All sorted, transferred | Catalog and web | 96 | 11 | 11 | 45 | 0 | 2 | 1 | 0 | 0 |
+| All sorted, transferred | Catalog | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| All sorted, transferred | Web | 0 | 0 | 0 | 37 | 0 | 0 | 0 | 0 | 1 |
+| All sorted, transferred | Read only | 33 | 25 | 25 | 0 | 0 | 0 | 6 | 0 | 0 |
+| Selected step | Catalog and web | 96 | 84 | 84 | 0 | 0 | 16 | 20 | 6 | 0 |
+| Selected step | Catalog | 96 | 72 | 72 | 0 | 0 | 7 | 20 | 0 | 0 |
+| Selected step | Web | 4 | 81 | 4 | 0 | 0 | 2 | 0 | 0 | 1 |
+| Selected step | Read only | 71 | 80 | 68 | 0 | 0 | 8 | 17 | 1 | 0 |
+| Random step | Catalog and web | 96 | 83 | 83 | 0 | 0 | 15 | 20 | 5 | 0 |
+| Random step | Catalog | 96 | 82 | 82 | 0 | 0 | 12 | 22 | 3 | 0 |
+| Random step | Web | 75 | 84 | 64 | 0 | 0 | 12 | 14 | 5 | 1 |
+| Random step | Read only | 88 | 84 | 84 | 0 | 0 | 16 | 20 | 6 | 0 |
 
 ### When both citations are accurate, does the verdict change appropriately?
 
@@ -3196,6 +3283,22 @@ Cited counts questions where both editions yielded the right card number and mag
 | All sorted, refitted | Catalog | 20 | 17 | 14 | 21 | 1 | 18 |
 | All sorted, refitted | Web | 20 | 12 | 12 | 22 | 3 | 16 |
 | All sorted, refitted | Read only | 20 | 16 | 16 | 21 | 1 | 20 |
+| Original order, transferred | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| Original order, transferred | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| Original order, transferred | Web | 0 | 0 | 0 | 0 | 0 | 0 |
+| Original order, transferred | Read only | 18 | 0 | 0 | 17 | 1 | 9 |
+| All sorted, transferred | Catalog and web | 2 | 2 | 2 | 1 | 0 | 1 |
+| All sorted, transferred | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| All sorted, transferred | Web | 0 | 0 | 0 | 0 | 0 | 0 |
+| All sorted, transferred | Read only | 3 | 1 | 0 | 6 | 0 | 6 |
+| Selected step | Catalog and web | 20 | 16 | 16 | 20 | 0 | 20 |
+| Selected step | Catalog | 22 | 7 | 7 | 22 | 0 | 20 |
+| Selected step | Web | 20 | 13 | 13 | 20 | 0 | 20 |
+| Selected step | Read only | 20 | 12 | 12 | 20 | 0 | 20 |
+| Random step | Catalog and web | 20 | 15 | 15 | 21 | 1 | 20 |
+| Random step | Catalog | 23 | 12 | 12 | 22 | 0 | 22 |
+| Random step | Web | 20 | 16 | 16 | 20 | 0 | 20 |
+| Random step | Read only | 20 | 16 | 16 | 20 | 0 | 20 |
 
 The matched comparison counts how many of the teacher's paired decisions each student kept, lost and added on the same 24 questions.
 
@@ -3289,6 +3392,38 @@ The matched comparison counts how many of the teacher's paired decisions each st
 | All sorted, refitted | Web | Stable | 16 | 2 | 0 |
 | All sorted, refitted | Read only | Crossing | 10 | 2 | 6 |
 | All sorted, refitted | Read only | Stable | 16 | 2 | 4 |
+| Original order, transferred | Catalog and web | Crossing | 0 | 12 | 0 |
+| Original order, transferred | Catalog and web | Stable | 0 | 18 | 0 |
+| Original order, transferred | Catalog | Crossing | 0 | 0 | 0 |
+| Original order, transferred | Catalog | Stable | 0 | 0 | 0 |
+| Original order, transferred | Web | Crossing | 0 | 15 | 0 |
+| Original order, transferred | Web | Stable | 0 | 18 | 0 |
+| Original order, transferred | Read only | Crossing | 0 | 12 | 0 |
+| Original order, transferred | Read only | Stable | 5 | 13 | 4 |
+| All sorted, transferred | Catalog and web | Crossing | 2 | 10 | 0 |
+| All sorted, transferred | Catalog and web | Stable | 1 | 17 | 0 |
+| All sorted, transferred | Catalog | Crossing | 0 | 0 | 0 |
+| All sorted, transferred | Catalog | Stable | 0 | 0 | 0 |
+| All sorted, transferred | Web | Crossing | 0 | 15 | 0 |
+| All sorted, transferred | Web | Stable | 0 | 18 | 0 |
+| All sorted, transferred | Read only | Crossing | 0 | 12 | 0 |
+| All sorted, transferred | Read only | Stable | 6 | 12 | 0 |
+| Selected step | Catalog and web | Crossing | 10 | 2 | 6 |
+| Selected step | Catalog and web | Stable | 16 | 2 | 4 |
+| Selected step | Catalog | Crossing | 0 | 0 | 7 |
+| Selected step | Catalog | Stable | 0 | 0 | 20 |
+| Selected step | Web | Crossing | 1 | 14 | 1 |
+| Selected step | Web | Stable | 0 | 18 | 0 |
+| Selected step | Read only | Crossing | 7 | 5 | 1 |
+| Selected step | Read only | Stable | 14 | 4 | 3 |
+| Random step | Catalog and web | Crossing | 10 | 2 | 5 |
+| Random step | Catalog and web | Stable | 16 | 2 | 4 |
+| Random step | Catalog | Crossing | 0 | 0 | 12 |
+| Random step | Catalog | Stable | 0 | 0 | 22 |
+| Random step | Web | Crossing | 8 | 7 | 4 |
+| Random step | Web | Stable | 10 | 8 | 4 |
+| Random step | Read only | Crossing | 10 | 2 | 6 |
+| Random step | Read only | Stable | 16 | 2 | 4 |
 
 ## How often do correct requests lead to a grounded answer?
 
@@ -3316,6 +3451,10 @@ Direct uses the original records. Decimal changes only the way one number is pri
 | Original order, refitted | Decimal | 24 | 384 | 384 | 384 | 355 | 355 | 0 |
 | All sorted, refitted | Direct | 24 | 384 | 384 | 358 | 309 | 309 | 0 |
 | All sorted, refitted | Decimal | 24 | 384 | 384 | 384 | 323 | 323 | 0 |
+| Original order, transferred | Direct | 24 | 98 | 98 | 80 | 42 | 42 | 0 |
+| All sorted, transferred | Direct | 24 | 113 | 113 | 45 | 38 | 38 | 0 |
+| Selected step | Direct | 24 | 267 | 384 | 356 | 317 | 228 | 0 |
+| Random step | Direct | 24 | 363 | 384 | 358 | 333 | 313 | 0 |
 
 ### Does an extra zero change the answer?
 
@@ -3365,6 +3504,10 @@ The next four columns compare complete two-step pairs with the original cases. T
 | Parent scales | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 10 |
 | Original order, refitted | 48 | 45 | 3 | 10 | 11 | 4 | 7 | 0 | 2 | 1 | 3 |
 | All sorted, refitted | 48 | 21 | 24 | 0 | 11 | 0 | 11 | 0 | 7 | 2 | 1 |
+| Original order, transferred | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| All sorted, transferred | 22 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Selected step | 48 | 48 | 0 | 46 | 11 | 0 | 11 | 0 | 2 | 0 | 0 |
+| Random step | 48 | 48 | 0 | 26 | 11 | 1 | 10 | 0 | 2 | 0 | 0 |
 
 Each of 96 individual questions requires the right tools with no extras and a correct grounded answer. Compare the same file before and after adding the unrelated card. Missed counts successes of the direct 120B teacher with the extra card that this student lost.
 
@@ -3391,6 +3534,95 @@ Each of 96 individual questions requires the right tools with no extras and a co
 | Parent scales | 44 | 34 | 34 | 10 | 0 | 21 |
 | Original order, refitted | 88 | 36 | 36 | 52 | 0 | 32 |
 | All sorted, refitted | 89 | 39 | 37 | 52 | 2 | 35 |
+| Original order, transferred | 10 | 2 | 2 | 8 | 0 | 50 |
+| All sorted, transferred | 9 | 13 | 9 | 0 | 4 | 42 |
+| Selected step | 66 | 14 | 13 | 53 | 1 | 49 |
+| Random step | 87 | 21 | 21 | 66 | 0 | 42 |
+
+## Can the model tell whose card it sees?
+
+Cross two questions with two cards. Each subject and each card appears equally often in both roles. With its own card, a question needs the web. With another subject’s card it needs the catalog. In the unrelated control all cards belong to a third party and all first actions should request the catalog.
+
+The [intervention](ACTIVATIONS.md#can-a-scale-edit-distinguish-a-relevant-card-from-a-distraction) starts from the refitted original order. Contrast measures the change in log odds of a catalog request versus a web request when the supplied card no longer matches. It should be positive on the first two panels and near zero on the control. Change compares against the same unedited file. Exploratory 95% intervals resample six groups of four together within each panel. Discovery was used for selection. The groups on the control share cards with other groups.
+
+Catalog, Web and Correct count first tokens only. Whole requires all four first tokens in a group to be right. Neither command arguments nor final decisions enter these counts. Selected and Random are also exported for complete behavior tests. Their activation and reloaded scale interventions must give identical logits on all 72 prompts.
+
+| Scale change | Panel | Contrast | Change | 95% interval | Catalog | Web | Correct /24 | Whole /6 |
+|---|---|---:|---:|---|---:|---:|---:|---:|
+| Original | discovery | +10.343 | +0.000 | +0.00 to +0.00 | 10 | 14 | 22 | 5 |
+| Original | replication | +10.864 | +0.000 | +0.00 to +0.00 | 11 | 13 | 23 | 5 |
+| Original | unrelated | -0.286 | +0.000 | +0.00 to +0.00 | 20 | 4 | 20 | 4 |
+| Selected | discovery | +11.721 | +1.378 | -0.30 to +3.54 | 22 | 2 | 14 | 0 |
+| Selected | replication | +10.698 | -0.166 | -2.87 to +2.54 | 24 | 0 | 12 | 0 |
+| Selected | unrelated | -0.003 | +0.284 | -0.01 to +0.72 | 24 | 0 | 24 | 6 |
+| Quiet | discovery | +15.025 | +4.682 | +3.86 to +5.20 | 10 | 14 | 22 | 5 |
+| Quiet | replication | +15.708 | +4.844 | +4.53 to +5.16 | 11 | 13 | 23 | 5 |
+| Quiet | unrelated | -0.297 | -0.010 | -0.16 to +0.14 | 21 | 3 | 21 | 4 |
+| Random | discovery | +21.057 | +10.714 | +9.02 to +12.90 | 12 | 12 | 24 | 6 |
+| Random | replication | +19.838 | +8.974 | +6.30 to +11.42 | 13 | 11 | 23 | 5 |
+| Random | unrelated | +0.102 | +0.388 | -0.00 to +1.02 | 24 | 0 | 24 | 6 |
+| Reverse | discovery | +0.593 | -9.750 | -11.31 to -7.13 | 0 | 24 | 12 | 0 |
+| Reverse | replication | +0.593 | -10.270 | -12.50 to -8.16 | 0 | 24 | 12 | 0 |
+| Reverse | unrelated | +0.052 | +0.339 | -0.11 to +0.82 | 0 | 24 | 0 | 0 |
+
+### Which scales changed the contrast?
+
+Each row changes one vector by a 2.5% relative step using the signs of the individual derivatives on the discovery set. Ranking uses the measured change after applying that step. The selected, quiet and random groups each contain three attention and three feed-forward sites. Reverse uses the opposite step at all six selected sites.
+
+| Layer | Input | Change | Group |
+|---:|---|---:|---|
+| 17 | attn | +4.7188 | top |
+| 9 | ffn | +4.4740 | top |
+| 8 | ffn | +4.4219 | top |
+| 15 | attn | +4.4115 | top |
+| 7 | ffn | +4.3751 | top |
+| 10 | ffn | +4.3438 | – |
+| 11 | ffn | +4.3021 | – |
+| 12 | ffn | +4.2240 | – |
+| 14 | ffn | +4.1041 | – |
+| 13 | ffn | +3.9375 | – |
+| 13 | attn | +3.9323 | top |
+| 14 | attn | +3.8542 | random |
+| 6 | ffn | +3.7708 | – |
+| 11 | attn | +3.7188 | – |
+| 5 | ffn | +3.6823 | – |
+| 16 | attn | +3.6719 | – |
+| 4 | ffn | +3.6250 | random |
+| 15 | ffn | +3.5937 | random |
+| 9 | attn | +3.5521 | – |
+| 2 | ffn | +3.5052 | – |
+| 16 | ffn | +3.5052 | – |
+| 3 | ffn | +3.4219 | – |
+| 12 | attn | +3.3958 | – |
+| 8 | attn | +3.3074 | – |
+| 6 | attn | +3.2448 | random |
+| 7 | attn | +3.1406 | – |
+| 10 | attn | +3.0678 | – |
+| 5 | attn | +2.9063 | – |
+| 1 | ffn | +2.6458 | – |
+| 3 | attn | +2.5729 | – |
+| 19 | attn | +2.5677 | – |
+| 0 | ffn | +2.5625 | – |
+| 2 | attn | +2.5417 | – |
+| 4 | attn | +2.4688 | – |
+| 17 | ffn | +2.3645 | – |
+| 18 | attn | +2.2395 | – |
+| 0 | attn | +2.1146 | random |
+| 1 | attn | +2.0000 | – |
+| 18 | ffn | +1.5676 | – |
+| 23 | attn | +1.1301 | – |
+| 20 | ffn | +1.1145 | – |
+| 19 | ffn | +1.0520 | random |
+| 21 | attn | +1.0052 | – |
+| 20 | attn | +1.0052 | – |
+| 22 | attn | +0.9689 | quiet |
+| 24 | ffn | +0.9530 | – |
+| 22 | ffn | +0.8801 | – |
+| 21 | ffn | +0.8593 | quiet |
+| 25 | ffn | +0.7968 | quiet |
+| 23 | ffn | +0.7500 | quiet |
+| 25 | attn | +0.6458 | quiet |
+| 24 | attn | +0.4739 | quiet |
 
 ## Why do logic decisions still fail?
 

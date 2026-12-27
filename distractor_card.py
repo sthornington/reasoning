@@ -2,6 +2,7 @@
 
 import argparse
 
+import card_focus
 import command_row as c
 import norm_transfer as gains
 from choice_report import summary
@@ -18,6 +19,7 @@ FILES = {
     **c.LABELS,
     **gains.b.CONTROLS,
     **gains.FILES,
+    **card_focus.ALL,
 }
 ROOT = h.ROOT / "different-card"
 

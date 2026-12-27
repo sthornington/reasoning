@@ -72,6 +72,7 @@ def jobs():
 
 
 if __name__ == "__main__":
+    import card_focus
     import command_row
     import norm_transfer
     import order_effect
@@ -85,6 +86,7 @@ if __name__ == "__main__":
             *command_row.LABELS,
             *order_effect.FILES,
             *norm_transfer.FILES,
+            *card_focus.ALL,
         ),
     )
     parser.add_argument("study", nargs="?", choices=("records", "rules"))

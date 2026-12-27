@@ -223,6 +223,8 @@ def plan():
     import block_pair
     import block_response
     import block_trial
+    import card_focus
+    import card_practice
     import channel_order
     import code_deploy
     import code_fit
@@ -830,6 +832,10 @@ def plan():
                             fixed.extend(norm_transfer.jobs(orders=True))
                             fixed.extend(distractors[1:])
                             fixed.extend(norm_transfer.jobs(replay=True))
+                            fixed.append(card_focus.job())
+                            fixed.extend(card_focus.trials())
+                            fixed.append(card_practice.job())
+                            fixed.extend(card_focus.trials(trained=True))
                             fixed.extend(norm_transfer.jobs(mixed=True))
                             for control in display_trial.CONTROLS:
                                 fixed.extend(display_trial.jobs(control))

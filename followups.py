@@ -66,6 +66,8 @@ def screen():
     from bit_report import report as bit_budget
     from block_report import report as packed_removal
     from capped_answers import results as reserved
+    from card_focus import report as identity_effects
+    from card_practice import report as identity_refit
     from choice_report import report as source_selection
     from code_report import report as projection_codes
     from contrast_report import report as matched_narrowing
@@ -279,6 +281,8 @@ def screen():
             *changed_records(),
             *display_results(),
             *check_distractor(),
+            *identity_effects(),
+            *identity_refit(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

@@ -68,7 +68,23 @@ The 384 trials reuse twelve public observations in two editions of a new catalog
 
 All 32 measurement errors by the 120B-guided student involved one observation printed as 7. It copied the threshold from the question. [Printing 7.0](reports/cognition.md#does-an-extra-zero-change-the-answer) repaired all 32 citations and 21 decisions. One of the other 352 answers changed from wrong to right. The student now cited the correct records in all 384 cases but still made 80 wrong decisions. This check was chosen after seeing the original errors. It does not establish how other numbers will behave.
 
-The [next control](ACTIVATIONS.md#does-channel-order-change-what-can-be-repaired) transfers the nineteen-layer model’s exact fitted scales to the other two orderings with no further learning. We also test an irrelevant card, longer reasoning budgets, unfamiliar reasoning pairs and interactive games. Success on short catalog questions alone cannot establish preservation of intelligence.
+## Do the fitted scales work in another ordering?
+
+**The same 52 vectors can be copied exactly, but their effect depends on the rest of the model.** We moved all 151,579 changes from the nineteen-layer fit into the other two reductions. The [transfer control](reports/cognition.md#does-sorting-change-what-we-can-repair) passed the byte and activation checks. The original order scored 42 of 384 on changed records with transferred scales and 328 with its own fit. Fully sorted scored 38 and 309. Transferred scales yielded 16 and six rule starts respectively, with no whole maps. Fitting in place yielded 32 and 29 starts.
+
+## Can we identify the right card more reliably?
+
+We crossed two subjects and two supplied cards. If the subject matches the card, request the web observation. If the subject changes, request the missing card. This separates the effect of a match from an overall preference for one tool. We [tested all 52 normalization sites](reports/cognition.md#can-the-model-tell-whose-card-it-sees) in the original-order model and chose the three attention and three feed-forward sites that individually increased this distinction most. All edits kept the file size unchanged.
+
+**The selected sites together pushed the model to ask for almost every card.** On the replication panel the original model chose the right first token in 23 of 24 trials. The edited one requested the catalog on all 24 and got twelve right. Reversing the intervention made it ask for the web on every trial. In the separate test with an unrelated card, the selected model made 46 unnecessary initial catalog requests in 48 trials with the right card available.
+
+| Original-order file | Clean /96 | Unrelated card /96 | Changed records correct /384 | Correct with exact calls /384 | Rule starts /48 |
+|---|---:|---:|---:|---:|---:|
+| Before the step | 88 | 36 | 328 | 328 | 32 |
+| Six selected sites | 66 | 14 | 317 | 228 | 32 |
+| Six random sites | 87 | 21 | 333 | 313 | 32 |
+
+The random sites also used the gradient direction, with the same step size. Both edits kept the total at six whole maps of sixteen. Neither is an improvement across capabilities. The [next test](ACTIVATIONS.md#can-those-sites-learn-a-complete-decision) starts again from the original-order fit and trains the selected sites, random sites and all sites separately on complete verified actions paired with distractors.
 
 ## Earlier reduction to 1.26 GB
 

@@ -314,12 +314,12 @@ def equal_outside(old, new, spans):
             raise ValueError("Scale file grew")
 
 
-def export(g, cfg, k, current, values):
+def export(g, cfg, k, current, values, *, source=None, destination=None):
     import torch
 
-    file = path(k)
+    file = path(k) if destination is None else destination
     tmp = file.with_suffix(".partial")
-    src = b.path(PARENTS.get(k, SOURCE))
+    src = b.path(PARENTS.get(k, SOURCE)) if source is None else source
     if checksum(src) != cfg["parent"]:
         raise ValueError("Wrong scale source")
     book = b.f.o.table(g.GGUFReader(str(src)))
