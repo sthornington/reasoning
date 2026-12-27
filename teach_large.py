@@ -17,6 +17,7 @@ class LargeTeacher(Teacher):
             max_num_seqs=48,
             max_num_batched_tokens=3072,
             gpu_memory_utilization=memory_fraction,
+            worker_extension_cls="gb10_worker.ReleaseCacheEarly",
             enable_chunked_prefill=True,
             enforce_eager=True,
             safetensors_load_strategy="eager",

@@ -127,6 +127,7 @@ def plan():
     from binding_portable import jobs as portable_jobs
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
+    from dispatch_cues import job as cues_job
     from dispatch_study import edits as evidence_edits
     from dispatch_study import job as evidence_job
     from dispatch_study import probe_job, source
@@ -213,6 +214,12 @@ def plan():
                         if seed == SEEDS[0]:
                             fixed.append(compare_commands("teacher"))
                             fixed.append(evidence_job("teacher"))
+                            fixed.append(cues_job())
+                        fixed.extend(
+                            evidence_edits(
+                                seed, ("keyrandom", "keyweak", "explicit", "repeat")
+                            )
+                        )
                         fixed.append(margin_job(seed, varied=True))
                         fixed.extend(
                             head_edits(seed, ("varied", "constant", "relabel"))

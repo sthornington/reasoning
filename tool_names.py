@@ -173,6 +173,10 @@ if __name__ == "__main__":
 
         if not (dispatch_study.ROOT / "teacher/complete.json").is_file():
             dispatch_study.run("teacher", engine)
+        import dispatch_cues
+
+        if not (dispatch_cues.HOME / "complete.json").is_file():
+            dispatch_cues.run(engine)
         # Reuse the loaded weights for the other scheduled comparisons before switching modes.
         if (policy_root / "teacher/complete.json").is_file():
             if not (policy_cross.CROSS / "teacher/complete.json").is_file():

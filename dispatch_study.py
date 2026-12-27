@@ -17,7 +17,18 @@ ROOT = WIDTH / "dispatch"
 ACTIONS = ("FACT", "WEB", "YES", "NO")
 COUNTS = {"fit": 48, "replicate": 32, "test": 48}
 LIMIT = 24
-ARMS = ("soft", "keys", "shuffled", "random", "weak", "gain")
+ARMS = (
+    "soft",
+    "keys",
+    "shuffled",
+    "random",
+    "weak",
+    "gain",
+    "explicit",
+    "repeat",
+    "keyrandom",
+    "keyweak",
+)
 TITLES = (
     "Mapped teacher",
     "Mapped keys",
@@ -25,6 +36,10 @@ TITLES = (
     "Random heads",
     "Low sensitivity",
     "Gain only",
+    "Explicit teacher",
+    "Repeated teacher",
+    "Random keys",
+    "Low sensitivity keys",
 )
 
 
@@ -129,7 +144,7 @@ def first_ids(tok):
     return codes
 
 
-def teacher_scores(engine, qs):
+def teacher_scores(engine, qs, signature=None):
     from vllm import SamplingParams
 
     ids = first_ids(engine.tok)
@@ -167,7 +182,7 @@ def teacher_scores(engine, qs):
         "ids": ids,
         "rows": rows,
         "model": path_for("teacher").name,
-        "protocol": protocol("fit"),
+        "protocol": protocol("fit") if signature is None else signature,
     }
 
 
@@ -307,6 +322,10 @@ def edits(seed, arms):
         deps = [ROOT / str(seed) / "scan.json"]
         if arm != "gain":
             deps.append(ROOT / "teacher/supervision.json")
+        if arm in ("explicit", "repeat"):
+            from dispatch_cues import HOME
+
+            deps.append(HOME / "complete.json")
         yield Work(
             f"dispatch-fit-{model}",
             LAB / model / "dispatch.json",

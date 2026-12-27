@@ -5,6 +5,7 @@ from collections import Counter
 from statistics import mean
 
 from binding import source
+from dispatch_cues import summary as cue_results
 from dispatch_fit import recipe
 from dispatch_probe import identity as meta
 from dispatch_study import ACTIONS, COUNTS, ROOT, examples, models, outcomes, protocol
@@ -122,7 +123,7 @@ def mapping(available):
         "|---|---|---:|---:|---:|---:|",
         *rows,
         "",
-        "Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action.",
+        "Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action. Random keys and Low sensitivity keys use the same verified actions at control sites. Explicit teacher and Repeated teacher keep student inputs fixed while changing the teacher prompt or rerunning it.",
         "",
     ]
 
@@ -232,6 +233,7 @@ def results():
         *rows,
         "",
         *supervision(),
+        *cue_results(),
         "First words on the new wording show which action the model tried, regardless of whether it supplied the right argument. Other includes unfinished answers. The first two states each have 96 prompts. The state with both records has 192.",
         "",
         "| Model | Evidence given | FACT | WEB | YES | NO | Other |",

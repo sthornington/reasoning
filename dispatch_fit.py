@@ -22,11 +22,23 @@ from width_study import SEEDS, read
 SETTINGS = {"rank": 8, "lr": 0.0006, "batch": 16}
 
 
+def guidance(arm):
+    if arm in ("explicit", "repeat"):
+        from dispatch_cues import checked
+
+        return checked("both" if arm == "explicit" else "repeat")
+    data = read(ROOT / "teacher/supervision.json")
+    if data["model"] != path_for("teacher").name or data["protocol"] != protocol("fit"):
+        raise ValueError("Different supervision")
+    return data
+
+
 def recipe(seed, arm):
     scan = read(ROOT / str(seed) / "scan.json")
     if scan["meta"] != identity(seed) or arm not in ARMS:
         raise ValueError("Changed head selection")
-    key = arm if arm in ("random", "weak") else "selected"
+    group = arm.removeprefix("key")
+    key = group if group in ("random", "weak") else "selected"
     sites = scan["sites"][key]
     by_layer(sites)
     meta = {
@@ -38,11 +50,7 @@ def recipe(seed, arm):
     }
     if arm == "gain":
         return {**meta, "gain": GAIN}
-    guide = read(ROOT / "teacher/supervision.json")
-    if guide["model"] != path_for("teacher").name or guide["protocol"] != protocol(
-        "fit"
-    ):
-        raise ValueError("Different supervision")
+    guide = guidance(arm)
     return {
         **meta,
         "settings": SETTINGS,
@@ -111,8 +119,10 @@ def learn(engine, spec, modules, handles):
             )
         return 0
     items = examples("fit")
-    supervision = read(ROOT / "teacher/supervision.json")
-    mode = arm if arm in ("keys", "shuffled") else "soft"
+    supervision = guidance(arm)
+    mode = (
+        "keys" if arm.startswith("key") else "shuffled" if arm == "shuffled" else "soft"
+    )
     labels, goals = targets(
         items, supervision, mode, "cuda", initials=tuple(x[0] for x in ACTIONS)
     )

@@ -17,19 +17,25 @@ def available():
 
 
 def main(args):
-    if available() < FLOOR:
+    lowest = available()
+    if lowest < FLOOR:
         raise RuntimeError("Host has less than 24 GiB available")
     with subprocess.Popen([sys.executable, "-u", *args]) as child:
         next_log = 0
         while child.poll() is None:
             left = available()
+            lowest = min(lowest, left)
             if left < FLOOR:
                 child.kill()
                 child.wait()
-                raise RuntimeError("Stopped this worker to protect host memory")
+                raise RuntimeError(
+                    f"Stopped this worker at {left / GIB:.2f} GiB available to protect host memory"
+                )
             if time.monotonic() >= next_log:
                 print(
-                    f"Host available {left / GIB:.1f} GiB", file=sys.stderr, flush=True
+                    f"Host available {left / GIB:.1f} GiB, minimum {lowest / GIB:.2f} GiB",
+                    file=sys.stderr,
+                    flush=True,
                 )
                 next_log = time.monotonic() + 60
             try:
