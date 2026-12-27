@@ -53,6 +53,14 @@ def errors(data):
     return hit, valid - hit, seen - valid, len(qs) - seen, tokens
 
 
+def final_answers(data):
+    hit, wrong, other, cut, tokens = errors(data)
+    empty = sum(r["done"] and not r["pred"].strip() for r in data["rows"])
+    if empty > other:
+        raise ValueError("Empty answer cannot be well formed")
+    return hit, wrong, other - empty, empty, cut, tokens
+
+
 def outcomes(record, identity, mode):
     items, pairs, groups = validate(record, identity, mode)
     for k in groups:
@@ -172,7 +180,7 @@ def results():
                 rows.append(
                     f"| {TITLES[k]} | {title} | {len(hits)} | {len(complete)} | {lost} | {miss} | {unique} | {cut} |"
                 )
-            formats.append(row(title, mode, *errors(data)))
+            formats.append(row(title, mode, *final_answers(data)))
         if rows:
             out.extend(
                 [
@@ -204,10 +212,10 @@ def results():
             [
                 "### Did the model give the wrong answer or miss the format?",
                 "",
-                "These four outcomes divide the 224 individual replies. A plausible shape means an integer, a listed choice or name, three letters or three slash-separated digit triples, ignoring case and surrounding whitespace. A reply can fit that shape and still be wrong. Cut counts unfinished answers. Tokens include unfinished responses. Tokenizers and the treatment of end tokens differ across models, so use counts to compare modes within a model.",
+                "These five outcomes divide the 224 individual replies. A plausible shape means an integer, a listed choice or name, three letters or three slash-separated digit triples, ignoring case and surrounding whitespace. Other form counts nonempty replies. Empty means generation ended but no final answer survived extraction. This can include a missing closing delimiter. Cut counts unfinished answers. Tokens include unfinished responses. Tokenizers and the treatment of end tokens differ across models, so use counts to compare modes within a model.",
                 "",
-                "| Model | Mode | Correct | Wrong in expected form | Other form | Cut | Tokens |",
-                "|---|---|---:|---:|---:|---:|---:|",
+                "| Model | Mode | Correct | Wrong in expected form | Other form | Empty | Cut | Tokens |",
+                "|---|---|---:|---:|---:|---:|---:|---:|",
                 *formats,
                 "",
             ]

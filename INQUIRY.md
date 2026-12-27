@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+The 2.45B lookup transplant solved 10 of 112 unaided pairs in direct mode and 10 with deliberation. The two sets of successes had no overlap. With deliberation, the 120B teacher solved 96 pairs and won all 24 interactive games. The student missed 86 of those pairs and won no games. On 224 student replies with deliberation, 65 hit the limit and 102 ended without an extracted final answer.
+
+The [response audit](reports/cognition.md#did-the-model-give-the-wrong-answer-or-miss-the-format) separates missing final answers from timeouts. The 768-token mode also changes the prompt. It helped the student on coordinates but lost all four of its grid-rule pairs. This comparison tests the starting lookup transplant, before the additional first-action training below.
+
+## Can the update preserve valid decisions?
+
 The full vocabulary update produced 338 correct decisions out of 384. This was 22 more than the original four-action loss, with the same teacher answers and weight locations. It repaired 23 of 32 previously unrecognized replies and lost one net success on the other 352 prompts. On the 96 pairs where the correct choice changes, it solved 58, down from 60. The deliberating teacher solved 96.
 
 Compared with the starting student, [this update](reports/policy.md#what-does-deliberating-supervision-add-at-fixed-student-size) gained 34 decisions and lost 17. The change was +4.43 percentage points, with a project bootstrap interval of −0.26 to +9.38. [Earlier tests](reports/policy.md#which-earlier-successes-survive-the-training-update) show 21 routing successes lost and three gained. The update still fails the preservation goal.
@@ -10,7 +16,11 @@ The [two-step reasoning study](reports/cognition.md#can-the-student-carry-a-resu
 
 The [activation test](reports/cognition.md#what-moves-when-the-intermediate-state-changes) went the other way. The layer 16 exchange reversed the preferred letter in ten of 128 comparisons after training with exchanged states and none after ordinary training. The clean preference for the correct letter was much weaker after the exchange training. The stronger sensitivity did not translate into better answers.
 
-On [six tables with different stopping points](reports/cognition.md#can-the-model-stop-after-the-requested-number-of-steps), the starting model answered 33 of 72 two-step questions correctly. On the four-step questions, it gave one correct reply and 71 replies from earlier on the correct route. On six steps it was correct twice. Neither answer-key edit solved a full set of three starts at four or six steps. We will test whether [revisiting six layers](reports/cognition.md#does-revisiting-six-layers-help-complete-the-route) helps carry the computation further. These are single-seed development results.
+On [six tables with different stopping points](reports/cognition.md#can-the-model-stop-after-the-requested-number-of-steps), the starting model answered 33 of 72 two-step questions correctly. On the four-step questions, it gave one correct reply and 71 replies from earlier on the correct route. On six steps it was correct twice. Neither answer-key edit solved a full set of three starts at four or six steps. These are single-seed development results.
+
+[Exchanging the computation of six layers](reports/cognition.md#does-revisiting-six-layers-help-complete-the-route) showed the largest step effect in layers 16–21, including on fresh replication cases. Repeating layers 10–15 at full strength gave the most individual six-step answers, 16 of 72. Another 35 replies landed on the right step of the wrong route. Two-step answers fell from 33 to three. None of the nine changes solved a complete set at four or six steps.
+
+On [new tables and wording](reports/cognition.md#does-the-teacher-transfer-to-a-new-stopping-point), a quarter-strength repeat at layers 16–21 matched the original 13 complete two-step sets, gaining one and losing one. Neither setting solved a full set at four, five or six steps. The 120B supervision comparison is pending.
 
 ## What did the first four-action fits teach us?
 

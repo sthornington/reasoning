@@ -25,6 +25,10 @@ def attention(seed):
 
 
 def marker(model):
+    if model.startswith("stepfit_"):
+        from relay_study import ROOT as directory
+
+        return directory / model / "depth-fit-check.json"
     if model.startswith("relay_"):
         from relay_study import ROOT as directory
     elif model.startswith("buttons_"):
@@ -44,6 +48,7 @@ def models(seed):
     from argument_study import ARMS, model
     from compact_transfer import models as compact
     from condition_study import candidates
+    from depth_fit import candidates as steps
     from dispatch_study import models as lookups
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
@@ -52,6 +57,7 @@ def models(seed):
 
     return (
         student(seed),
+        *steps(seed),
         *attention(seed),
         *candidates(seed),
         *compact(seed),

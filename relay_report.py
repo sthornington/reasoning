@@ -405,6 +405,8 @@ def visit_results():
             k = str(start)
             discovery = state["discovery"][k]
             rep = state["replication"][k]
+            leader = state["replication"][str(state["window"])]["depth"]
+            diff = [a - b for a, b in zip(leader, rep["depth"], strict=True)]
             scans.append(
                 row(
                     seed,
@@ -413,6 +415,7 @@ def visit_results():
                     f"{mean(discovery['depth']):+.3f}",
                     f"{mean(rep['depth']):+.3f}",
                     interval(rep["depth"]),
+                    interval(diff) if start != state["window"] else "–",
                     f"{mean(rep['start']):+.3f}",
                     interval(rep["start"]),
                 )
@@ -428,37 +431,40 @@ def visit_results():
             )
 
         base = load(source(seed))
+        layouts = [("–", "ordinary", base)]
         for start in STARTS:
             for arm in ARMS:
-                values = load(name(seed, start, arm))
-                for depth in LEVELS:
-                    hit, all3, _, early, late, *_ = values[depth]
-                    ref = base[depth][1]
-                    summary.append(
-                        row(
-                            seed,
-                            start,
-                            arm,
-                            depth,
-                            len(hit),
-                            len(all3),
-                            early,
-                            late,
-                            len(all3 - ref),
-                            len(ref - all3),
-                        )
+                layouts.append((start, arm, load(name(seed, start, arm))))
+        for start, arm, values in layouts:
+            for depth in LEVELS:
+                hits, all3, *errors = values[depth]
+                ref = base[depth][1]
+                summary.append(
+                    row(
+                        seed,
+                        start,
+                        arm,
+                        depth,
+                        len(hits),
+                        len(all3),
+                        *errors,
+                        len(all3 - ref),
+                        len(ref - all3),
                     )
+                )
     if scans:
         out += [
-            "| Seed | Window | Chosen | Step discovery | Step repeat | 95% interval | Start repeat | 95% interval |",
-            "|---|---|---|---:|---:|---:|---:|---:|",
+            "Step and Start measure changes in the logit margin. The paired difference is the chosen window’s step effect minus the row’s effect on the same replication sets. Intervals use 2,000 whole-set bootstrap samples.",
+            "",
+            "| Seed | Window | Chosen | Step discovery | Step replication | 95% interval | Paired difference 95% interval | Start replication | 95% interval |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|",
             *scans,
             "",
         ]
     if summary:
         out += [
-            "| Seed | First layer | Layout | Steps | Right /72 | All /24 | Early | Late | Sets gained | Sets lost |",
-            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            "| Seed | First layer | Layout | Steps | Right /72 | All /24 | Other start | Early | Late | Both | Outside | Cut | Sets gained | Sets lost |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             *summary,
             "",
         ]

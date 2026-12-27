@@ -28,6 +28,7 @@ MODES = {"direct": 24, "deliberating": LIMIT}
 
 
 def models(seed):
+    from depth_fit import candidates as steps
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
     from switch_study import ARMS
@@ -35,6 +36,7 @@ def models(seed):
 
     return {
         parent(seed): "3.22B parent",
+        **{n: "Steps, one pass · " + title for n, title in steps(seed).items()},
         **{relay(seed, k): "Relay · " + title for k, title in RELAYS.items()},
         **{buttons(seed, k): "Switch · " + title for k, title in ARMS.items()},
         **{
@@ -263,6 +265,10 @@ def job(name):
         from relay_study import ROOT as RELAY
 
         deps += (RELAY / name / "complete.json",)
+    if name.startswith("stepfit_"):
+        from relay_study import ROOT as RELAY
+
+        deps += (RELAY / name / "depth-fit-check.json",)
     driver = ("./vllm-run", "memory_watch.py") if leader else ("./torch-run",)
     return Work(
         "reasoning-guard-" + name,

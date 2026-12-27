@@ -120,6 +120,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | 120B | 30 | 14 | – | – | – | 0 |
 | Grid rule | 120B | 8 | 3 | – | – | – | 24 |
 | Switch game | 120B | 24 | 24 | – | – | – | 0 |
+| Arithmetic | 2.45B transplant · 1917 | 0 | 0 | 32 | 16 | 0 | 25 |
+| Ordering | 2.45B transplant · 1917 | 0 | 0 | 32 | 16 | 0 | 2 |
+| Coordinates | 2.45B transplant · 1917 | 20 | 9 | 12 | 7 | 0 | 0 |
+| Corrections | 2.45B transplant · 1917 | 5 | 1 | 27 | 15 | 0 | 8 |
+| Logic | 2.45B transplant · 1917 | 0 | 0 | 31 | 15 | 0 | 13 |
+| Riddles | 2.45B transplant · 1917 | 0 | 0 | 30 | 14 | 0 | 1 |
+| Grid rule | 2.45B transplant · 1917 | 0 | 0 | 8 | 3 | 0 | 16 |
+| Switch game | 2.45B transplant · 1917 | 0 | 0 | 24 | 24 | 0 | 18 |
 
 ### Where does the switch game break down?
 
@@ -130,16 +138,18 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 | 120B | direct | 24 | 24 | 24 | 0 | 0 |
 | 2.45B transplant · 1917 | direct | 24 | 24 | 24 | 0 | 0 |
 | 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
+| 2.45B transplant · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
 
 ### Did the model give the wrong answer or miss the format?
 
-These four outcomes divide the 224 individual replies. A plausible shape means an integer, a listed choice or name, three letters or three slash-separated digit triples, ignoring case and surrounding whitespace. A reply can fit that shape and still be wrong. Cut counts unfinished answers. Tokens include unfinished responses. Tokenizers and the treatment of end tokens differ across models, so use counts to compare modes within a model.
+These five outcomes divide the 224 individual replies. A plausible shape means an integer, a listed choice or name, three letters or three slash-separated digit triples, ignoring case and surrounding whitespace. Other form counts nonempty replies. Empty means generation ended but no final answer survived extraction. This can include a missing closing delimiter. Cut counts unfinished answers. Tokens include unfinished responses. Tokenizers and the treatment of end tokens differ across models, so use counts to compare modes within a model.
 
-| Model | Mode | Correct | Wrong in expected form | Other form | Cut | Tokens |
-|---|---|---:|---:|---:|---:|---:|
-| 120B | direct | 68 | 156 | 0 | 0 | 998 |
-| 2.45B transplant · 1917 | direct | 35 | 157 | 32 | 0 | 785 |
-| 120B | deliberating | 197 | 2 | 0 | 25 | 85493 |
+| Model | Mode | Correct | Wrong in expected form | Other form | Empty | Cut | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 120B | direct | 68 | 156 | 0 | 0 | 0 | 998 |
+| 2.45B transplant · 1917 | direct | 35 | 157 | 32 | 0 | 0 | 785 |
+| 120B | deliberating | 197 | 2 | 0 | 0 | 25 | 85493 |
+| 2.45B transplant · 1917 | deliberating | 25 | 25 | 7 | 102 | 65 | 72178 |
 
 ### Which reasoning successes depend on the response mode?
 
@@ -155,6 +165,14 @@ Each count is a complete pair or a game. Kept, Gained and Lost compare the same 
 | Riddles | 120B | 0 | 14 | 0 | 14 | 0 | 3.0 | 250.7 | 14 | – | – |
 | Grid rule | 120B | 6 | 3 | 3 | 0 | 3 | 13.0 | 685.1 | 0 | – | – |
 | Switch game | 120B | 0 | 24 | 0 | 24 | 0 | – | – | 24 | – | – |
+| Arithmetic | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | 3.9 | 632.9 | 16 | 0 | 0 |
+| Ordering | 2.45B transplant · 1917 | 1 | 0 | 0 | 0 | 1 | 1.0 | 159.8 | 15 | 0 | 0 |
+| Coordinates | 2.45B transplant · 1917 | 1 | 9 | 0 | 9 | 1 | 3.0 | 110.9 | 7 | 0 | 4 |
+| Corrections | 2.45B transplant · 1917 | 4 | 1 | 0 | 1 | 4 | 1.1 | 311.9 | 14 | 4 | 1 |
+| Logic | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | 1.5 | 404.7 | 14 | 0 | 0 |
+| Riddles | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | 2.2 | 127.8 | 14 | 0 | 0 |
+| Grid rule | 2.45B transplant · 1917 | 4 | 0 | 0 | 0 | 4 | 11.8 | 507.7 | 0 | 0 | 0 |
+| Switch game | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | – | – | 24 | 0 | 0 |
 
 ## Does reasoning survive standalone deployment?
 
@@ -321,7 +339,72 @@ Change just the requested step count. At the last prompt token, replace the resi
 
 Repeat adds a second pass with one quarter of the residual update. Full repeats at normal strength. Boost scales the original update of each layer by 1.25 without revisiting. Repeated passes use 32 layer visits and the other conditions use 26. Each visit has its own cache. These are the same weights throughout. The generation comparison reuses the development questions where early stopping was observed.
 
-Measurements are pending.
+Step and Start measure changes in the logit margin. The paired difference is the chosen window’s step effect minus the row’s effect on the same replication sets. Intervals use 2,000 whole-set bootstrap samples.
+
+| Seed | Window | Chosen | Step discovery | Step replication | 95% interval | Paired difference 95% interval | Start replication | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 1917 | 4–9 | No | +0.136 | +0.117 | +0.09 to +0.14 | +2.40 to +3.99 | -0.005 | -0.02 to +0.01 |
+| 1917 | 10–15 | No | +1.682 | +2.566 | +1.92 to +3.20 | +0.55 to +0.96 | +9.820 | +8.84 to +10.84 |
+| 1917 | 16–21 | Yes | +2.604 | +3.320 | +2.50 to +4.11 | – | +10.578 | +9.54 to +11.62 |
+
+| Seed | First layer | Layout | Steps | Right /72 | All /24 | Other start | Early | Late | Both | Outside | Cut | Sets gained | Sets lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1917 | – | ordinary | 2 | 33 | 4 | 0 | 39 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | – | ordinary | 4 | 1 | 0 | 0 | 71 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | – | ordinary | 6 | 2 | 0 | 4 | 66 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | 4 | repeat | 2 | 41 | 5 | 0 | 31 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 1917 | 4 | repeat | 4 | 1 | 0 | 0 | 71 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | 4 | repeat | 6 | 8 | 0 | 18 | 45 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1917 | 4 | full | 2 | 48 | 8 | 1 | 23 | 0 | 0 | 0 | 0 | 4 | 0 |
+| 1917 | 4 | full | 4 | 1 | 0 | 0 | 70 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1917 | 4 | full | 6 | 3 | 0 | 6 | 63 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | 4 | boost | 2 | 28 | 3 | 0 | 43 | 0 | 1 | 0 | 0 | 0 | 1 |
+| 1917 | 4 | boost | 4 | 0 | 0 | 0 | 71 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1917 | 4 | boost | 6 | 0 | 0 | 1 | 69 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 1917 | 10 | repeat | 2 | 25 | 3 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 1917 | 10 | repeat | 4 | 1 | 0 | 0 | 71 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | 10 | repeat | 6 | 9 | 0 | 27 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | 10 | full | 2 | 3 | 0 | 0 | 69 | 0 | 0 | 0 | 0 | 0 | 4 |
+| 1917 | 10 | full | 4 | 4 | 0 | 0 | 67 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | 10 | full | 6 | 16 | 0 | 35 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | 10 | boost | 2 | 11 | 0 | 0 | 60 | 1 | 0 | 0 | 0 | 0 | 4 |
+| 1917 | 10 | boost | 4 | 0 | 0 | 0 | 71 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1917 | 10 | boost | 6 | 0 | 0 | 0 | 69 | 0 | 3 | 0 | 0 | 0 | 0 |
+| 1917 | 16 | repeat | 2 | 28 | 3 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 1917 | 16 | repeat | 4 | 1 | 0 | 0 | 71 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | 16 | repeat | 6 | 4 | 0 | 5 | 63 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | 16 | full | 2 | 11 | 0 | 0 | 61 | 0 | 0 | 0 | 0 | 0 | 4 |
+| 1917 | 16 | full | 4 | 0 | 0 | 0 | 70 | 0 | 0 | 2 | 0 | 0 | 0 |
+| 1917 | 16 | full | 6 | 2 | 0 | 4 | 43 | 0 | 0 | 23 | 0 | 0 | 0 |
+| 1917 | 16 | boost | 2 | 38 | 4 | 0 | 33 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 1917 | 16 | boost | 4 | 1 | 0 | 0 | 71 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1917 | 16 | boost | 6 | 5 | 0 | 9 | 57 | 0 | 1 | 0 | 0 | 0 | 0 |
+
+### Does the teacher transfer to a new stopping point?
+
+We withhold 24 new table sets and change the wording. Each row measures 72 questions. All requires three correct replies for a set. Other start counts answers at the requested step on the wrong route. Early and Late require the right route. Both counts an error on both route and step. Only steps two, four and six appear in the training examples. Step five tests a new request. Losses count complete sets solved by the direct or deliberating 120B teacher and missed by a student on the same questions.
+
+The 2.45B fits update the query and value projections at six consecutive layers. Every ordinary run uses 26 visits. Repeat uses 32, sharing the same parameters and scaling the extra residual updates by one quarter. The repeated training variant uses those extra visits during fitting. All saved models run both ways. Reasoning and public tool checks on these exports use the ordinary one-pass setting.
+
+| Fit | Mode | Steps | Right | All /24 | Other start | Early | Late | Both | Outside | Cut | Lost, direct | Lost, deliberating |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Starting model · 1917 | plain | 2 | 58 | 13 | 4 | 3 | 7 | 0 | 0 | 0 | – | – |
+| Starting model · 1917 | plain | 4 | 23 | 0 | 1 | 35 | 6 | 7 | 0 | 0 | – | – |
+| Starting model · 1917 | plain | 5 | 5 | 0 | 0 | 17 | 19 | 31 | 0 | 0 | – | – |
+| Starting model · 1917 | plain | 6 | 30 | 0 | 40 | 2 | 0 | 0 | 0 | 0 | – | – |
+| Starting model · 1917 | repeat | 2 | 58 | 13 | 3 | 4 | 7 | 0 | 0 | 0 | – | – |
+| Starting model · 1917 | repeat | 4 | 22 | 0 | 1 | 37 | 5 | 7 | 0 | 0 | – | – |
+| Starting model · 1917 | repeat | 5 | 5 | 0 | 0 | 18 | 20 | 29 | 0 | 0 | – | – |
+| Starting model · 1917 | repeat | 6 | 27 | 0 | 43 | 2 | 0 | 0 | 0 | 0 | – | – |
+
+The paired change counts complete sets gained or lost by X against Y, with 95% intervals from 2,000 whole-set resamples.
+
+| Seed | X | Y | Steps | Gained | Lost | Net pp | 95% interval |
+|---|---|---|---:|---:|---:|---:|---|
+| 1917 | Starting model · repeat | Starting model · plain | 2 | 1 | 1 | +0.00 | -12.50 to +12.50 |
+| 1917 | Starting model · repeat | Starting model · plain | 4 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Starting model · repeat | Starting model · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Starting model · repeat | Starting model · plain | 6 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 
 ## Can the student infer the untested button?
 

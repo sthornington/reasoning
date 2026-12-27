@@ -172,6 +172,8 @@ def plan():
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
     from depth_exchange import job as depth_visits
+    from depth_fit import candidates as depth_models
+    from depth_fit import jobs as depth_edits
     from dispatch_cues import job as cues_job
     from dispatch_portable import jobs as deploy_lookups
     from dispatch_study import edits as evidence_edits
@@ -357,6 +359,7 @@ def plan():
                         fixed.extend(relay_depths(seed))
                         fixed.append(reasoning_job(first_checks[0]))
                         fixed.append(depth_visits(seed))
+                        fixed.extend(depth_edits(seed))
                         fixed.append(path_job(seed))
                         relay_runs = list(relay_training(seed, keys=False))
                         fixed.extend(
@@ -378,6 +381,7 @@ def plan():
                             if not j.key.endswith(("teacher", "_cross", "_plain"))
                         )
                         fixed.extend(public_test(relay(seed, arm)) for arm in RELAYS)
+                        fixed.extend(public_test(n) for n in depth_models(seed))
                         if seed == SEEDS[0]:
                             fixed.extend(presentations())
                             fixed.extend(

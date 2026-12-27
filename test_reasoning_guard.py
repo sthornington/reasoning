@@ -13,6 +13,16 @@ from width_study import SEEDS, read
 
 
 class RetentionTests(unittest.TestCase):
+    def test_cut_is_distinct_from_missing_final_text(self):
+        rows = [
+            {"uid": q.uid, "done": True, "correct": True, "pred": q.answer, "length": 1}
+            for q in g.questions()
+        ]
+        rows[0].update(done=False, correct=False, pred="")
+        rows[1].update(correct=False, pred=" ")
+        rows[2].update(correct=False, pred="not a number")
+        self.assertEqual(report.final_answers({"rows": rows}), (221, 0, 1, 1, 1, 224))
+
     def test_answer_shape_is_separate_from_accuracy(self):
         for q in g.questions():
             self.assertTrue(report.shaped(q, q.answer.upper()))

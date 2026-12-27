@@ -626,6 +626,7 @@ def longer():
 
 
 def public_transfer():
+    from depth_fit import candidates as steps
     from followups import checked, comparison, row, wins
     from policy_public import OUT, label, verify
     from relay_study import ARMS as RELAYS
@@ -641,7 +642,12 @@ def public_transfer():
         for s in SEEDS
         for a, title in RELAYS.items()
     ]
-    for model, title in [*models(), *buttons, *routes]:
+    fitted = [
+        (n, f"Steps, one pass · {title} · {s}")
+        for s in SEEDS
+        for n, title in steps(s).items()
+    ]
+    for model, title in [*models(), *buttons, *routes, *fitted]:
         path = OUT / label(model) / "complete.json"
         if not path.exists():
             continue
