@@ -539,3 +539,11 @@ Each group contains four questions. The same change to one digit must reverse th
 4. On 128 fresh groups, test both decisions in each pair and require all four per group. Also require all eight responses across the two alphabets. Keep route following, tool decisions, unrelated reasoning and games separate. Measure the standalone Q4 file and compare it with an export of the starting student. No extra model runs during student inference.
 
 These tasks test a narrow class of conditional judgments. The discovery, replication and training groups use one wording. The test changes the wording. This first run is exploratory. Neither a favorable change in the activation score nor a gain on this task establishes preservation of general intelligence.
+
+### What happens if the student stops giving either answer?
+
+After the ordinary score fit yielded only 306 valid responses, add three controls. Keep the original training schedule and add the negative log of the total first-token probability on A and B to the ordinary, swap and mispaired objectives. Use the full vocabulary in the denominator. Use neither an answer key nor a decoding constraint. Training only uses A and B. Keep the X and Y questions as a check on dependence on the training alphabet.
+
+### Which early checkpoint deserves a smaller file?
+
+Run the same 224 questions and 24 games on the 3.43B model that received the same training as the first 3.22B export. Match the training settings and selected scale. Compare both with the unedited model in direct and deliberating modes. Count losses and gains due to timeouts separately. Identify each backbone independently from the original serialized file, verify its relationship to the complete language model, and test the standalone Q4 versions. Track any fallback quantization that changes the real storage saving. Repeat the reserved answer comparison on both files.

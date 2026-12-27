@@ -91,6 +91,26 @@ class InterchangeTests(unittest.TestCase):
         self.assertGreater(observed.grad.norm(), 0)
         self.assertGreater(base.grad.norm(), 0)
 
+    def test_choice_mass_controls_out_of_set_tokens(self):
+        choices = torch.tensor([[0, 1]])
+        x = torch.tensor([[1.0, 2.0, 9.0]], requires_grad=True)
+        loss = task.choice_loss(x, choices)
+        loss.backward()
+        self.assertGreater(x.grad[0, 2], 0)
+        self.assertTrue((x.grad[0, :2] < 0).all())
+        self.assertAlmostEqual(
+            float(loss.detach()),
+            float(task.choice_loss(x.detach(), choices.flip(1))),
+            places=6,
+        )
+        self.assertLess(
+            task.choice_loss(torch.tensor([[1.0, 2.0, -9.0]]), choices), loss
+        )
+        self.assertEqual(
+            fit.objective("mass", x, None, x.detach(), None),
+            fit.objective("ordinary", x, None, x.detach(), None),
+        )
+
     def test_dependencies(self):
         for arm in fit.ARMS:
             job = fit.job(arm)
@@ -99,3 +119,51 @@ class InterchangeTests(unittest.TestCase):
             )
             for make in (guard, tool):
                 self.assertIn(job.marker, make(fit.name(arm)).requires)
+
+
+class DeploymentTests(unittest.TestCase):
+    def test_both_alphabets_needed(self):
+        from interchange_report import compare, sets
+
+        outcomes = [
+            [r["gold"], 1, True] for g in task.groups("test") for r in g["rows"]
+        ]
+        old = sets(outcomes)
+        self.assertEqual((128, 128, 128), (len(old["both"]), old["flip"], old["same"]))
+        outcomes[2] = ["", task.LIMIT, False]
+        outcomes[512] = ["", task.LIMIT, False]
+        outcomes[516] = ["", task.LIMIT, False]
+        now = sets(outcomes)
+        self.assertEqual(
+            (127, 126, 126), (len(now["AB"]), len(now["XY"]), len(now["both"]))
+        )
+        self.assertEqual(compare(old["both"], now["both"])[:3], (126, 2, 0))
+
+    def test_generation_order_and_budget(self):
+        from interchange_export import Reader
+
+        msg = [("s", "u"), ("s", "v")]
+        raw = [
+            {
+                "tokens": [78, 2],
+                "index": i,
+                "stop_type": "eos",
+                "truncated": False,
+                "tokens_predicted": 2,
+            }
+            for i in range(2)
+        ]
+        client = SimpleNamespace(
+            tokens=lambda s, v: [1, 2, 3],
+            request=lambda endpoint, *args, **kw: (
+                raw if endpoint == "/completion" else {"content": "B"}
+            ),
+        )
+        reader = Reader(client)
+        self.assertEqual(reader.generate(msg, 8), [("B", 1, True)] * 2)
+        self.assertEqual(reader.all_ids, [[1, 2, 3]] * 2)
+        with self.assertRaises(ValueError):
+            reader.generate(msg, 9)
+        raw.reverse()
+        with self.assertRaises(ValueError):
+            reader.generate(msg, 8)

@@ -22,6 +22,12 @@ ARMS = {
     "offset": "Mispaired swaps",
     "hard": "Top choice",
 }
+EXPLICIT = {
+    "mass": "Ordinary plus options",
+    "masspair": "Swaps plus options",
+    "massshift": "Mispaired plus options",
+}
+ARMS.update(EXPLICIT)
 SEED = 473919
 BATCH = 4
 EPOCHS = 2
@@ -57,7 +63,7 @@ def targets(teacher, arm):
         [p - b for p, b in zip(y, x, strict=True)]
         for x, y in zip(baseline, patched, strict=True)
     ]
-    if arm == "offset":
+    if arm in ("offset", "massshift"):
         n = task.N["fit"]
         delta = [delta[(i // n) * n + (i + 1) % n] for i in range(len(delta))]
     return baseline, delta
@@ -83,6 +89,7 @@ def plan(arm):
         "rate": RATE,
         "seed": SEED,
         "temperature": TEMP,
+        **({"option_mass": 1.0} if arm in EXPLICIT else {}),
     }
 
 
@@ -95,7 +102,7 @@ def objective(arm, observed, prediction, baseline, delta):
         return F.binary_cross_entropy_with_logits(observed, (baseline > 0).float())
     prob = torch.sigmoid(baseline / TEMP)
     primary = F.binary_cross_entropy_with_logits(observed / TEMP, prob) * TEMP**2
-    if arm == "ordinary":
+    if arm in ("ordinary", "mass"):
         return primary
     # A unit of error is one nat on the donor's intervention-induced margin change.
     return primary + 0.5 * F.smooth_l1_loss(prediction - observed, delta)
@@ -151,12 +158,18 @@ def train(arm, info):
                 )
             )
             opt.zero_grad(set_to_none=True)
-            observed = task.margins(student, inputs)
+            option_loss = 0.0
+            if arm in EXPLICIT:
+                observed, option_loss = task.margins(student, inputs, choices=True)
+            else:
+                observed = task.margins(student, inputs)
             prediction = None
-            if arm in ("paired", "offset"):
+            if arm in ("paired", "offset", "masspair", "massshift"):
                 with task.swap(layers_of(student)[site]):
                     prediction = task.margins(student, inputs)
-            loss = objective(arm, observed, prediction, ref[idx], delta[idx])
+            loss = (
+                objective(arm, observed, prediction, ref[idx], delta[idx]) + option_loss
+            )
             loss.backward()
             torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
             opt.step()

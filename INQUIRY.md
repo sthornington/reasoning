@@ -10,10 +10,21 @@ The [checkpoint comparison](reports/cognition.md#where-does-reasoning-change-alo
 |---|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 197 | 0 | 25 | 96 | – | 24 |
 | Unedited Ministral, 3.43B text parameters | 71 | 0 | 151 | 22 | 74 | 0 |
+| First 3.22B export | 98 | 0 | 113 | 41 | 55 | 0 |
 | 2.45B before route training | 25 | 102 | 65 | 10 | 86 | 0 |
 | 2.45B after relabeled route training | 5 | 163 | 39 | 0 | 96 | 0 |
 
-The unedited model answered 71 of its 73 completed questions correctly, but the other 151 questions exhausted the budget. That ratio depends on which problems it finishes. Following the route edit, the smaller model lost all ten pairs it previously solved. None of those ten losses can be attributed to Q4. The models in this comparison all ran before GGUF conversion.
+The unedited model answered 71 of its 73 completed questions correctly, but the other 151 questions exhausted the budget. That ratio depends on which problems it finishes. The first 3.22B export solved 41 pairs, including all 16 arithmetic pairs and all 16 coordinate pairs. It gained 20 pairs and lost one relative to the unedited model. The [net gain in complete pairs](reports/cognition.md#did-the-first-export-solve-questions-the-original-could-not-finish) was 16.96 percentage points, with an exploratory 95% interval of 9.82 to 25.00. Of its 37 new individual successes, 35 had previously run out of time. It also lost ten individual successes, nine of which hit the limit. The first export changed both width and training. We need the equally trained full-width control to tell those effects apart.
+
+Both models solved zero complete logic or riddle pairs. The 3.22B export lost 55 of the 120B teacher’s successes. The later 2.45B transplant kept only ten of the 41 pairs, after several changes to training and width. Following the route edit, the smaller model lost all ten pairs it previously solved. None of those ten losses can be attributed to Q4. The models in this comparison all ran before GGUF conversion.
+
+The first 3.22B export has 6.04% fewer parameters than the equally trained 3.43B control. The actual Q4 files are 2,143,632,288 and 2,146,507,680 bytes. That saves only 0.13%. The converter could not apply its usual 256-value blocks to the 8,352-column matrices. It stored 13 feed-forward output matrices in Q5_0 and 13 in Q8_0. We need to choose widths with the actual deployment format in mind.
+
+## Can we transfer a larger model’s response to a changed premise?
+
+In [the new test](reports/cognition.md#does-the-student-learn-when-a-change-should-alter-the-decision), changing one digit must reverse one answer and leave another alone. We repeat each group using different answer letters. Out of 128 groups, the 14B donor got all eight answers right on 51 and the starting 2.45B student on nine. The 14B donor got zero of 32 groups right on an entry rule. The wording states a necessary condition without explicitly saying it is sufficient. We are treating that part as provisional.
+
+The [first transfer](reports/cognition.md#does-the-transferred-effect-help-on-other-tasks) fit the 14B model’s relative preference for A versus B. Mean absolute error on the effect of an attention swap fell from 1.108 to 0.348 logits. The exported model gave only 306 valid replies in 1,024 attempts, down from 911, and solved zero complete groups. Adding the intervention loss produced 273 valid replies and zero complete groups. Its error was 0.350, almost identical to the 0.352 obtained by predicting no change on any prompt. This objective could reward improving the relative odds of two letters even if the student preferred a third token over both.
 
 ## Can a weight edit recover the missing answers?
 

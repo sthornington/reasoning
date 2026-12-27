@@ -107,6 +107,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | Unedited Ministral 3B | 0 | 0 | 0 | 0 | 0 | 30 |
 | Grid rule | Unedited Ministral 3B | 8 | 4 | 6 | 2 | 0 | 5 |
 | Switch game | Unedited Ministral 3B | 2 | 2 | 0 | 0 | 2 | 2 |
+| Arithmetic | First 3.22B export | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ordering | First 3.22B export | 9 | 0 | 5 | 1 | 0 | 0 |
+| Coordinates | First 3.22B export | 0 | 0 | 22 | 9 | 0 | 0 |
+| Corrections | First 3.22B export | 17 | 1 | 2 | 2 | 1 | 0 |
+| Logic | First 3.22B export | 0 | 0 | 4 | 1 | 0 | 0 |
+| Riddles | First 3.22B export | 0 | 0 | 0 | 0 | 0 | 0 |
+| Grid rule | First 3.22B export | 8 | 4 | 6 | 2 | 0 | 0 |
+| Switch game | First 3.22B export | 0 | 0 | 0 | 0 | 0 | 0 |
 | Arithmetic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Ordering | Steps, one pass · Deliberating answers, weak window · 1917 | 6 | 1 | 7 | 0 | 0 | 0 |
 | Coordinates | Steps, one pass · Deliberating answers, weak window · 1917 | 5 | 1 | 18 | 8 | 0 | 0 |
@@ -160,6 +168,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | Unedited Ministral 3B | 1 | 0 | 29 | 14 | 0 | 31 |
 | Grid rule | Unedited Ministral 3B | 1 | 0 | 7 | 3 | 0 | 31 |
 | Switch game | Unedited Ministral 3B | 0 | 0 | 24 | 24 | 0 | 24 |
+| Arithmetic | First 3.22B export | 32 | 16 | 0 | 0 | 0 | 0 |
+| Ordering | First 3.22B export | 9 | 2 | 23 | 14 | 0 | 23 |
+| Coordinates | First 3.22B export | 32 | 16 | 0 | 0 | 0 | 0 |
+| Corrections | First 3.22B export | 16 | 6 | 16 | 10 | 0 | 15 |
+| Logic | First 3.22B export | 0 | 0 | 31 | 15 | 0 | 32 |
+| Riddles | First 3.22B export | 7 | 0 | 24 | 14 | 0 | 13 |
+| Grid rule | First 3.22B export | 2 | 1 | 6 | 2 | 0 | 30 |
+| Switch game | First 3.22B export | 0 | 0 | 24 | 24 | 0 | 24 |
 | Arithmetic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 32 | 16 | 0 | 24 |
 | Ordering | Steps, one pass · Deliberating answers, weak window · 1917 | 1 | 0 | 31 | 16 | 0 | 0 |
 | Coordinates | Steps, one pass · Deliberating answers, weak window · 1917 | 13 | 5 | 19 | 11 | 0 | 0 |
@@ -201,12 +217,14 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 |---|---|---:|---:|---:|---:|---:|
 | 120B | direct | 24 | 24 | 24 | 0 | 0 |
 | Unedited Ministral 3B | direct | 24 | 24 | 22 | 2 | 2 |
+| First 3.22B export | direct | 24 | 24 | 24 | 0 | 0 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | direct | 24 | 6 | 6 | 0 | 0 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | direct | 24 | 0 | 0 | 0 | 0 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | direct | 24 | 4 | 4 | 0 | 0 |
 | 2.45B transplant · 1917 | direct | 24 | 24 | 24 | 0 | 0 |
 | 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
 | Unedited Ministral 3B | deliberating | 0 | 0 | 0 | 0 | 24 |
+| First 3.22B export | deliberating | 6 | 0 | 0 | 0 | 24 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | deliberating | 0 | 0 | 0 | 0 | 12 |
@@ -220,12 +238,14 @@ These five outcomes divide the 224 individual replies. A plausible shape means a
 |---|---|---:|---:|---:|---:|---:|---:|
 | 120B | direct | 68 | 156 | 0 | 0 | 0 | 998 |
 | Unedited Ministral 3B | direct | 30 | 137 | 10 | 0 | 47 | 1761 |
+| First 3.22B export | direct | 34 | 178 | 12 | 0 | 0 | 805 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | direct | 35 | 152 | 37 | 0 | 0 | 695 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | direct | 32 | 143 | 49 | 0 | 0 | 595 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | direct | 35 | 150 | 39 | 0 | 0 | 667 |
 | 2.45B transplant · 1917 | direct | 35 | 157 | 32 | 0 | 0 | 785 |
 | 120B | deliberating | 197 | 2 | 0 | 0 | 25 | 85493 |
 | Unedited Ministral 3B | deliberating | 71 | 2 | 0 | 0 | 151 | 159240 |
+| First 3.22B export | deliberating | 98 | 13 | 0 | 0 | 113 | 143848 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 18 | 20 | 2 | 129 | 55 | 65924 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | deliberating | 7 | 12 | 0 | 151 | 54 | 64165 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | deliberating | 5 | 16 | 1 | 163 | 39 | 54885 |
@@ -241,12 +261,23 @@ Kept and Missed refer to complete question pairs solved by the teacher in the sa
 |---|---|---:|---:|---:|---:|---:|---:|
 | 120B teacher | direct | 19 | 19 | 0 | – | – | 0 |
 | Unedited Ministral 3B | direct | 5 | 4 | 15 | – | – | 2 |
+| First 3.22B export | direct | 5 | 4 | 15 | 1 | 1 | 0 |
 | 2.45B transplant | direct | 10 | 6 | 13 | – | – | 0 |
 | 2.45B relabeled route fit | direct | 9 | 5 | 14 | 2 | 1 | 0 |
 | 120B teacher | deliberating | 96 | 96 | 0 | – | – | 24 |
 | Unedited Ministral 3B | deliberating | 22 | 22 | 74 | – | – | 0 |
+| First 3.22B export | deliberating | 41 | 41 | 55 | 1 | 20 | 0 |
 | 2.45B transplant | deliberating | 10 | 10 | 86 | – | – | 0 |
 | 2.45B relabeled route fit | deliberating | 0 | 0 | 96 | 10 | 0 | 0 |
+
+### Did the first export solve questions the original could not finish?
+
+Compare the same 224 questions before and after each change. Of the newly correct replies, Prior cut counts those that previously ran out of tokens. Of the lost replies, New cut counts timeouts after the change. The last four columns use all 112 pairs. The net change in percentage points has an exploratory 95% interval from 2,000 resamples of whole pairs. Finishing a different subset changes accuracy among finished replies.
+
+| Before | After | Mode | New right | Prior cut | Lost | New cut | Pairs gained | Pairs lost | Net pp | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Unedited Ministral 3B | First 3.22B export | direct | 10 | 0 | 6 | 0 | 1 | 1 | +0.00 | -2.68 to +2.68 |
+| Unedited Ministral 3B | First 3.22B export | deliberating | 37 | 35 | 10 | 9 | 20 | 1 | +16.96 | +9.82 to +25.00 |
 
 ### Which reasoning successes depend on the response mode?
 
@@ -270,6 +301,14 @@ Each count is a complete pair or a game. Kept, Gained and Lost compare the same 
 | Riddles | Unedited Ministral 3B | 0 | 0 | 0 | 0 | 0 | 22.8 | 762.8 | 14 | 0 | 0 |
 | Grid rule | Unedited Ministral 3B | 4 | 0 | 0 | 0 | 4 | 13.9 | 760.5 | 0 | 0 | 0 |
 | Switch game | Unedited Ministral 3B | 2 | 0 | 0 | 0 | 2 | – | – | 24 | 2 | 0 |
+| Arithmetic | First 3.22B export | 0 | 16 | 0 | 16 | 0 | 4.3 | 477.3 | 16 | 0 | 16 |
+| Ordering | First 3.22B export | 0 | 2 | 0 | 2 | 0 | 1.0 | 720.4 | 15 | 0 | 1 |
+| Coordinates | First 3.22B export | 0 | 16 | 0 | 16 | 0 | 3.2 | 526.9 | 7 | 0 | 7 |
+| Corrections | First 3.22B export | 1 | 6 | 1 | 5 | 0 | 1.0 | 655.2 | 14 | 1 | 5 |
+| Logic | First 3.22B export | 0 | 0 | 0 | 0 | 0 | 1.3 | 768.0 | 14 | 0 | 0 |
+| Riddles | First 3.22B export | 0 | 0 | 0 | 0 | 0 | 2.3 | 593.2 | 14 | 0 | 0 |
+| Grid rule | First 3.22B export | 4 | 1 | 1 | 0 | 3 | 12.0 | 754.1 | 0 | 0 | 0 |
+| Switch game | First 3.22B export | 0 | 0 | 0 | 0 | 0 | – | – | 24 | 0 | 0 |
 | Arithmetic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 3.8 | 610.9 | 16 | 0 | 0 |
 | Ordering | Steps, one pass · Deliberating answers, weak window · 1917 | 1 | 0 | 0 | 0 | 1 | 1.0 | 128.7 | 15 | 0 | 0 |
 | Coordinates | Steps, one pass · Deliberating answers, weak window · 1917 | 1 | 5 | 0 | 5 | 1 | 3.2 | 109.2 | 7 | 0 | 2 |
@@ -1903,6 +1942,57 @@ During training, the teacher’s answers at earlier stops provide zero, one or t
 During the free test the student generates its own working tokens, closing delimiter, response prefix, final letter and end token in one pass with a 24-token limit. No length or intermediate result is supplied. A seventh table must have no effect. The teacher comparison uses the six-table questions only. Step five is unseen in training. Earlier direct tests supply the delimiter and prefix instead.
 
 The reloaded model comparison is pending.
+
+## Can a larger model teach the effect of a changed premise?
+
+Compare [the preselected interventions](ACTIVATIONS.md#can-a-larger-model-teach-the-effect-of-changing-a-premise) on models of different widths. Train six attention matrices in a 2.45B student on 576 questions. Compare the 14B model’s top choice with its two-option probabilities. The swap experiment also fits the change caused by exchanging attention outputs. A control assigns another group’s change within the same domain. The saved student runs alone. Each experiment starts before the earlier route fit. After the ordinary fit produced mostly invalid replies, we added three experiments marked plus options. These also reward assigning first-token probability to either allowed training letter. No constraint is imposed on generation.
+
+### Which attention outputs respond to a change that matters?
+
+At one layer at a time, swap attention outputs between questions differing by one digit. Repeat the identical digit change in a context where it should leave the answer unchanged. Use the same sign for both changes. The score subtracts the second effect from the first in logit units. Pick the largest score of eight sites on 18 groups, separately for each model. The other columns use 36 independent groups, with a 95% interval from 2,000 resamples of whole groups. Different models can have different logit scales.
+
+| Model | Layer | Selection | Reversal | Stable | Difference | 95% interval |
+|---|---:|---:|---:|---:|---:|---|
+| 2.45B | 15 | +0.258 | +0.795 | +0.475 | +0.320 | -0.22 to +1.00 |
+| 14B | 19 | +0.351 | +0.392 | +0.117 | +0.275 | +0.15 to +0.39 |
+
+### Does the student learn when a change should alter the decision?
+
+A group contains two questions where a digit changes the correct choice and two where it leaves the choice unchanged. Repeat each group with different answer letters. All models get eight tokens for a free answer. Valid and Right count replies across both alphabets. Reversal and Stable require both answers in the indicated pair with A and B. AB and XY require four correct. Both requires all eight. Missed counts groups the named reference solved on both alphabets and this model lost. The 120B reference uses direct mode. The 14B model supplies training scores.
+
+| Model | Valid /1024 | Right /1024 | Reversal /128 | Stable /128 | AB /128 | XY /128 | Both /128 | Missed 14B | Missed 120B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14B | 1024 | 823 | 74 | 100 | 59 | 57 | 51 | – | – |
+| 2.45B | 911 | 584 | 16 | 73 | 14 | 11 | 9 | 42 | – |
+| Ordinary scores | 306 | 143 | 0 | 0 | 0 | 0 | 0 | 51 | – |
+| Scores and swaps | 273 | 132 | 0 | 0 | 0 | 0 | 0 | 51 | – |
+
+Groups correct on both alphabets out of 32 per task. Difference is a new question type. The other three change wording from training.
+
+| Model | Sum | Correction | Entry | Difference |
+|---|---:|---:|---:|---:|
+| 14B | 8 | 13 | 0 | 30 |
+| 2.45B | 0 | 2 | 0 | 7 |
+| Ordinary scores | 0 | 0 | 0 | 0 |
+| Scores and swaps | 0 | 0 | 0 | 0 |
+
+The first model gains and loses complete groups relative to the second. Percentage points and 95% intervals use 2,000 resamples of the 128 groups. Both alphabets stay together. This is a single training seed with exploratory comparisons.
+
+| Model | Reference | Shared | Lost | Gained | Net pp | 95% interval |
+|---|---|---:|---:|---:|---:|---|
+| Scores and swaps | 2.45B | 0 | 9 | 0 | -7.03 | -11.72 to -3.12 |
+| Scores and swaps | Ordinary scores | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+
+### Does the transferred effect help on other tasks?
+
+Across 144 replication prompts compare the change in the A versus B margin under each model’s own swap with the 14B donor’s change. Error is mean absolute distance in logits. Contrast subtracts the stable effect from the reversal effect. Each reloaded model then answers routes without any swap and uses the original independent tool instructions. Lost and Gained compare routes with the starting student.
+
+| Model | Error | Contrast | Routes /288 | Lost | Gained | Tools /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Predict no change | 0.352 | 0.000 | – | – | – | – |
+| Starting 2.45B | 1.108 | +0.320 | 116 | 0 | 0 | 4 |
+| Ordinary scores | 0.348 | +0.005 | 101 | 26 | 11 | – |
+| Scores and swaps | 0.350 | -0.000 | 97 | 30 | 11 | – |
 
 ## Can the student infer the untested button?
 

@@ -19,6 +19,7 @@ def questions_only(panel):
 
 
 def results():
+    import matched_width
     import precision_patch
     import route_parent
 
@@ -30,6 +31,7 @@ def results():
     names.extend(
         (n, t, False) for n, t in route_parent.candidates(route_parent.SEED).items()
     )
+    names.extend((n, t, False) for n, t in matched_width.candidates().items())
     references = {
         mode: units(
             read(ROOT / "teacher" / (mode + ".json")), path_for("teacher").name, mode
@@ -43,10 +45,15 @@ def results():
         teacher = references[mode]
         for name, title, cpu in names:
             previous = {}
-            origin = ROOT / name / (mode + ".json")
+            linked = {matched_width.name(k): k for k in matched_width.WIDTHS}
+            origin = ROOT / linked.get(name, name) / (mode + ".json")
             if origin.exists():
                 previous["Native"] = units(
-                    read(origin), read(LAB / name / "export.json")["digest"], mode
+                    read(origin),
+                    matched_width.ORIGINALS[linked[name]][1]
+                    if name in linked
+                    else read(LAB / name / "export.json")["digest"],
+                    mode,
                 )
             deployments = list(formats(name, mode))
             if name == precision_patch.SOURCE and mode == "direct":

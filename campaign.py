@@ -183,6 +183,7 @@ def prioritize_stopping_checks(tasks):
 
 
 def plan():
+    import interchange_export
     import interchange_fit
     from argument_study import edits as argument_edits
     from argument_study import initial as lookup_base
@@ -228,6 +229,7 @@ def plan():
     from history_study import job as history_job
     from history_study import students as history_students
     from interchange import job as contrast_job
+    from matched_width import jobs as matched_width_jobs
     from measurement_order import jobs as presentations
     from operand_controls import jobs as operand_controls
     from operand_controls import student_jobs as decision_checks
@@ -490,6 +492,9 @@ def plan():
                                 contrast_job(role)
                                 for role in ("student", "middle", "teacher")
                             )
+                            fixed.extend(interchange_export.jobs())
+                            fixed.append(reasoning_job("wide"))
+                            fixed.extend(matched_width_jobs())
                             budget_files = {
                                 f"reason-gguf-{n}-Q4_K_M-deliberating"
                                 for n in reserved_variants()
@@ -521,7 +526,7 @@ def plan():
                             fixed.extend(
                                 reasoning_job(n)
                                 for n in ANCESTORS
-                                if n not in ("student", "core")
+                                if n not in ("student", "core", "wide")
                             )
                             fixed.extend(guards[1:])
                             fixed.extend(

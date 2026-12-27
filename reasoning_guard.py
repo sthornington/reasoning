@@ -32,6 +32,10 @@ ORIGINALS = {
         3429006336,
         "14244e9c71ba1da3f2ead9ddea5c021e3ce22e95f8a4399895d2184df03cae23",
     ),
+    "wide": (
+        3429006336,
+        "793ed5ed459f1a7ba45240ab6cfbfb300078ec601f919fe49b162e7d7e9cf35d",
+    ),
     "core": (
         3221978112,
         "794a71553c965ddb50658f7cd9b63386e9cfd2032528fd3a4ba1e714d9743600",
@@ -40,6 +44,7 @@ ORIGINALS = {
 ANCESTORS = {
     "student": "Unedited Ministral 3B",
     "core": "First 3.22B export",
+    "wide": "Matched 3.43B training",
     "from_nemotron": "3.22B answer training",
     "iq_program_1917": "3.22B search training",
     "narrow_1917_5120_conditional": "2.45B before transplant",

@@ -287,4 +287,61 @@ def results():
                 "",
             ]
         )
-    return out + ancestry(paired) + by_mode(paired)
+    return out + ancestry(paired) + first_transition() + by_mode(paired)
+
+
+def transition(before, after):
+    earlier = {r["uid"]: r for r in before["rows"]}
+    later = {r["uid"]: r for r in after["rows"]}
+    if (
+        len(earlier) != len(before["rows"])
+        or len(later) != len(after["rows"])
+        or earlier.keys() != later.keys()
+    ):
+        raise ValueError("Mismatched transfer questions")
+    gained = {i for i, r in later.items() if r["correct"] and not earlier[i]["correct"]}
+    lost = {i for i, r in earlier.items() if r["correct"] and not later[i]["correct"]}
+    return (
+        len(gained),
+        sum(not earlier[i]["done"] for i in gained),
+        len(lost),
+        sum(not later[i]["done"] for i in lost),
+    )
+
+
+def first_transition():
+    from condition_report import interval
+
+    rows = []
+    for a, b in [("student", "core"), ("student", "wide"), ("wide", "core")]:
+        if not all((ROOT / n / "complete.json").is_file() for n in (a, b)):
+            continue
+        for mode in MODES:
+            x, y = [read(ROOT / n / (mode + ".json")) for n in (a, b)]
+            _, before, _ = validate(x, expected_id(a), mode)
+            _, after, _ = validate(y, expected_id(b), mode)
+            delta = [100 * (int(after[i]) - int(before[i])) for i in before]
+            rows.append(
+                row(
+                    ANCESTORS[a],
+                    ANCESTORS[b],
+                    mode,
+                    *transition(x, y),
+                    sum(after[i] and not before[i] for i in before),
+                    sum(before[i] and not after[i] for i in before),
+                    f"{mean(delta):+.2f}",
+                    interval(delta),
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "### Did the first export solve questions the original could not finish?",
+        "",
+        "Compare the same 224 questions before and after each change. Of the newly correct replies, Prior cut counts those that previously ran out of tokens. Of the lost replies, New cut counts timeouts after the change. The last four columns use all 112 pairs. The net change in percentage points has an exploratory 95% interval from 2,000 resamples of whole pairs. Finishing a different subset changes accuracy among finished replies.",
+        "",
+        "| Before | After | Mode | New right | Prior cut | Lost | New cut | Pairs gained | Pairs lost | Net pp | 95% interval |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        *rows,
+        "",
+    ]

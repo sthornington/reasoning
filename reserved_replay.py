@@ -16,12 +16,14 @@ FMT = "Q4_K_M"
 def variants():
     from closing_edit import SOURCE
     from depth_fit import label
+    from matched_width import candidates as matched
     from route_parent import SEED, candidates
 
     return {
         SOURCE: "Relabeled 2.45B",
         label(SEED, "base"): "Starting 2.45B",
         **candidates(SEED),
+        **matched(),
     }
 
 

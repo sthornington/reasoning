@@ -191,7 +191,17 @@ def swap(layer):
         handle.remove()
 
 
-def margins(engine, inputs):
+def choice_loss(scores, options):
+    """Negative log probability that the first token belongs to either option."""
+    import torch
+
+    return (
+        torch.logsumexp(scores, dim=1)
+        - torch.logsumexp(scores.gather(1, options), dim=1)
+    ).mean()
+
+
+def margins(engine, inputs, *, choices=False):
     import torch
 
     ids, last, options = inputs
@@ -201,7 +211,10 @@ def margins(engine, inputs):
     logits = (engine.model.lm_head.weight[options].float() * h[:, None, :].float()).sum(
         -1
     )
-    return (logits[:, 0] - logits[:, 1]).reshape(-1, 4)
+    margin = (logits[:, 0] - logits[:, 1]).reshape(-1, 4)
+    if choices:
+        return margin, choice_loss(engine.model.lm_head(h).float(), options)
+    return margin
 
 
 def effect(g, base, patched):
