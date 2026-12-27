@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-On a 16-project test, the 120B teacher solved all 12 decisions on 14 projects with deliberation and none with a short direct response. Both the mode and token limit changed. This makes the deliberating teacher an important reference. On a separate lookup test the 2.45B student reached 28 of 48 complete groups with an activation-selected edit and 2 with an equally sized random-head edit. Independent MCP results were much closer at 3 and 2 correct decisions out of 24.
+Given up to 768 tokens per answer, the 120B teacher solved all 12 decisions on 14 of 16 projects. The 3.22B parent solved none. Its direct responses picked the right option on 78 of the teacher’s 94 successful comparison prompts, but only 22 also gave the right citation. Deliberation reduced these counts to 62 and 13, with 74 cutoffs across the 192 decisions.
+
+In direct mode the teacher solved none of the 16 projects completely. The comparison changes both mode and token limit. On a separate lookup test, edits at selected attention heads solved 28 of 48 complete groups and edits at random heads solved two. Their independent MCP results were much closer at three and two correct decisions out of 24.
 
 See [reasoning budgets](reports/policy.md#do-more-reasoning-tokens-help), [tool decisions](reports/binding.md#do-the-edits-preserve-research-tool-use) and [argument selection](reports/binding.md#does-the-model-choose-the-right-name-and-stop). A first training run using verified actions kept 3 of the direct teacher’s 16 independent successes. With the evidence supplied, it kept 15 of 18. Adding the teacher’s short-answer scores to training yielded no independent successes. The mapped and random edits share the same layers and training procedure. These results come from one seed and do not establish intelligence transfer.
 

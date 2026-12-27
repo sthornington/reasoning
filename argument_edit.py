@@ -2,8 +2,10 @@
 
 import argparse
 
-from argument_map import batches, gains, measure, meta
-from argument_study import ARMS, ROOT, initial, model
+import argument_map
+import stop_map
+from argument_map import gains
+from argument_study import ARMS, STOP, initial, model
 from binding_probe import SPAN
 from core_fit import layers_of
 from distill_answers import store
@@ -14,9 +16,19 @@ from skills_probe import LAB, digest
 from width_study import SEEDS, read
 
 
+def analysis(arm):
+    return stop_map if arm in STOP else argument_map
+
+
+def validate(engine, arm):
+    module = analysis(arm)
+    return module.measure(engine, module.batches(engine.tok, "replicate"))
+
+
 def spec(seed, arm):
-    scan = read(ROOT / str(seed) / "scan.json")
-    if scan["meta"] != meta(seed) or arm not in ARMS:
+    module = analysis(arm)
+    scan = read(module.ROOT / str(seed) / "scan.json")
+    if scan["meta"] != module.meta(seed) or arm not in ARMS:
         raise RuntimeError("Changed gain fit")
     return {
         "model": scan["meta"]["source"],
@@ -57,7 +69,7 @@ def run(seed, arm):
         try:
             for i, w in old.items():
                 layers[i].self_attn.o_proj.weight = scale_weight(w, stuff[i, 0])
-            check = measure(engine, batches(engine.tok, "replicate"))
+            check = validate(engine, arm)
             store(engine, tmp)
             export = read(tmp / "export.json")
             original = read(LAB / initial(seed) / "export.json")
@@ -86,7 +98,7 @@ def verify(name, engine, fp):
     if read(LAB / name / "argument.json") != spec(int(seed), arm):
         raise RuntimeError("Incorrect argument edit")
     with torch.no_grad():
-        score = measure(engine, batches(engine.tok, "replicate"))
+        score = validate(engine, arm)
     if read(LAB / name / "validation.json") != {"digest": fp, "scores": score.tolist()}:
         raise RuntimeError("Reload contrast mismatch")
 

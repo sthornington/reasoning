@@ -1,10 +1,8 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 05:01 UTC-05:00, **policy-budget-loop_repeat_1917** was running or queued. The last dispatch had 159 completed steps, 87 eligible including the current step, and 516 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 05:10 UTC-05:00, **calibrate-7093** was running or queued. The last dispatch had 160 completed steps, 87 eligible including the current step, and 537 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
-The last ten-minute check ran on Dec 27 at 05:00 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
-
-The [longer reasoning comparison](reports/policy.md#do-more-reasoning-tokens-help) has saved 36 of 192 responses for this model in 1.6 minutes of generation.
+The last ten-minute check ran on Dec 27 at 05:10 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 
 ## Does narrowing preserve previous successes?
 

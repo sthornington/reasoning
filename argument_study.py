@@ -20,7 +20,13 @@ from width_study import SEEDS, read
 ROOT = BASE / "arguments"
 COUNTS = {"fit": 32, "replicate": 24, "test": 40}
 LIMIT = 24
+STOP = {
+    "stop": "Conditional stop",
+    "stoprandom": "Random stop",
+    "stopearly": "Always stop",
+}
 ARMS = {
+    **STOP,
     "teacher": "Teacher margin",
     "constant": "Mean target",
     "rotated": "Rotated targets",
@@ -283,6 +289,10 @@ def run(name):
             screen(name, (engine, identity))
         if read(marker)["digest"] != identity:
             raise ValueError("Wrong development screen")
+    if name == "teacher" or (name.startswith("arg_") and name.split("_")[-1] in STOP):
+        from stop_study import evaluate as evaluate_stopping
+
+        evaluate_stopping(engine, name, identity)
     if name != "teacher" and fingerprint(engine.model) != identity:
         raise RuntimeError("Changed model")
     write(
@@ -333,11 +343,15 @@ def edits(seed, arms):
 
     for arm in arms:
         name = model(seed, arm)
+        if arm in STOP:
+            from stop_study import ROOT as directory
+        else:
+            directory = ROOT
         yield Work(
             f"argument-edit-{name}",
             LAB / name / "argument.json",
             ("./torch-run", "argument_edit.py", str(seed), arm),
-            (ROOT / str(seed) / "scan.json",),
+            (directory / str(seed) / "scan.json",),
         )
         yield job(name)
         yield public(name)

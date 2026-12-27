@@ -317,3 +317,25 @@ We rerun 16 complete projects, eight per evaluation set, selected by fixed rando
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B · direct | 15 | 6 | 2 | 15 | 0 | 0 | 0 | 0 | 0 |
 | 120B · deliberating | 16 | 14 | 16 | 16 | 14 | 0 | 0 | 0 | 0 |
+| 3.22B parent · 1917 · direct | 0 | 1 | 0 | 0 | 0 | 2 | 15 | 0 | 0 |
+| 3.22B parent · 1917 · deliberating | 0 | 0 | 0 | 0 | 0 | 16 | 16 | 14 | 74 |
+
+### Can the model choose correctly but cite the wrong number?
+
+The first five numbers are out of 96 requests. Finished excludes cutoffs. Winner checks the first word alone. Citation checks for a two-field choice with the correct report number, regardless of the winner. Value instead counts correct choices that reproduce the winning measurement in place of the report number. Only Exact earns task credit. Switch requires both choices to be correct when one measurement reverses the winner, ignoring the citation.
+
+| Model and mode | Finished | Winner | Citation | Value instead | Exact | Switch / 48 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B · direct | 96 | 51 | 85 | 0 | 51 | 13 |
+| 120B · deliberating | 96 | 94 | 94 | 0 | 94 | 46 |
+| 3.22B parent · 1917 · direct | 96 | 79 | 30 | 56 | 23 | 32 |
+| 3.22B parent · 1917 · deliberating | 65 | 64 | 14 | 51 | 13 | 19 |
+
+### How much of the deliberating teacher survives?
+
+Both student modes are compared with the same teacher allowed 768 tokens. Each fraction counts exactly which of its successes the student also solved. Winner and Exact count individual comparison prompts. The other columns count projects. All requires all 12 decisions on one project. The final two columns count complete projects solved only by the teacher or by the student.
+
+| Model and mode | Winner | Exact | Fetch | Read | Retrieved | Withheld | All | Teacher only | Student only |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B parent · 1917 · direct | 78/94 | 22/94 | 0/16 | 1/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
+| 3.22B parent · 1917 · deliberating | 62/94 | 13/94 | 0/16 | 0/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |

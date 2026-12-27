@@ -179,6 +179,8 @@ def plan():
     from redistribute import LARGER
     from redistribute import jobs as protection_tasks
     from rolling_study import next_panel
+    from stop_map import job as boundary_scan
+    from stop_study import job as boundary_test
     from subtraction import jobs as sub_tasks
     from subtraction_check import job as recheck
     from subtraction_swap import job as swap
@@ -258,8 +260,12 @@ def plan():
                             if j.key != "policy-budget-teacher"
                         ]
                         fixed.extend(budgets[:1])
+                        fixed.append(boundary_test(lookup_base(seed)))
+                        fixed.append(boundary_scan(seed))
+                        fixed.extend(argument_edits(seed, ("stop",)))
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("BF16",)))
+                        fixed.extend(argument_edits(seed, ("stopearly", "stoprandom")))
                         fixed.extend(budgets[1:2])
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("Q6_K",)))

@@ -387,11 +387,59 @@ def costs():
     ]
 
 
+def citation_diagnostics(items, rows):
+    import re
+    from collections import Counter
+
+    counts = Counter()
+    groups = {}
+    for q, r in zip(items, rows, strict=True):
+        if q.uid != r["uid"]:
+            raise ValueError("Mismatched citations")
+        if q.role not in ("read", "closed", "found"):
+            continue
+        counts["asked"] += 1
+        pair, side = q.uid.rsplit("-", 1)
+        members = groups.setdefault(pair, {})
+        if side in members:
+            raise ValueError("Duplicate comparison")
+        members[side] = (
+            q.gold.split()[0],
+            r["done"] and r["text"].split()[:1] == q.gold.split()[:1],
+        )
+        if not r["done"]:
+            counts["cut"] += 1
+            continue
+        gold, number = q.gold.split()
+        text = r["text"].strip()
+        parts = text.split()
+        counts["exact"] += text == q.gold
+        counts["winner"] += parts[:1] == [gold]
+        counts["citation"] += (
+            len(parts) == 2 and parts[0] in ("A", "B") and parts[1] == number
+        )
+        # The last measurement for each option is the fetched result if one exists.
+        values = dict(re.findall(r"\b([AB]) (\d+)\b", q.user))
+        if set(values) != {"A", "B"} or number in values.values():
+            raise ValueError("Ambiguous citation diagnostic")
+        counts["value"] += (
+            len(parts) == 2 and parts[0] == gold and parts[1] == values[gold]
+        )
+    for members in groups.values():
+        if set(members) != {"0", "1"} or {v[0] for v in members.values()} != {"A", "B"}:
+            raise ValueError("Non-reversing comparison")
+        counts["switch"] += all(v[1] for v in members.values())
+    return counts
+
+
 def longer():
+    from collections import Counter
+
     from policy_budget import OUT, config, selected
 
     rows = []
     retained = []
+    citations = []
     teachers = {}
     for model, title in models():
         dest = OUT / model / "complete.json"
@@ -403,6 +451,9 @@ def longer():
             raise RuntimeError("Budget comparison changed")
         for mode in ("direct", "deliberating"):
             outcomes = {}
+            winner_ids = set()
+            exact_ids = set()
+            counts_by_field = Counter()
             unfinished = 0
             for tag in TESTS:
                 projects = selected(tag)
@@ -419,12 +470,41 @@ def longer():
                     if r["uid"].startswith(tag + "-") and r["uid"] in meta["ids"]
                 ]
                 unfinished += sum(not r["done"] for r in items)
+                subset = [q for i in projects for q in cases(tag)[i * 12 : i * 12 + 12]]
+                counts_by_field.update(citation_diagnostics(subset, items))
+                for q, r in zip(subset, items, strict=True):
+                    if q.role in ("read", "closed", "found") and r["done"]:
+                        if r["text"].split()[:1] == q.gold.split()[:1]:
+                            winner_ids.add(q.uid)
+                        if r["text"].strip() == q.gold:
+                            exact_ids.add(q.uid)
                 for k, v in rollup(tag, items, projects).items():
                     outcomes.setdefault(k, set()).update(
                         (tag, i) for i, ok in v.items() if ok
                     )
+            if (
+                len(winner_ids) != counts_by_field["winner"]
+                or len(exact_ids) != counts_by_field["exact"]
+            ):
+                raise ValueError("Unmatched decision summary")
+            outcomes["winner"] = winner_ids
+            outcomes["exact"] = exact_ids
             if model == "teacher":
                 teachers[mode] = outcomes
+            if counts_by_field["asked"] != 96:
+                raise ValueError("Missing comparison prompts")
+            measurements = [
+                96 - counts_by_field["cut"],
+                *(
+                    counts_by_field[k]
+                    for k in ("winner", "citation", "value", "exact", "switch")
+                ),
+            ]
+            citations.append(
+                f"| {'120B' if model == 'teacher' else title} · {mode} | "
+                + " | ".join(map(str, measurements))
+                + " |"
+            )
             counts = [
                 len(outcomes[k])
                 for k in ("seek", "read", "retrieved", "withheld", "all")
@@ -441,7 +521,15 @@ def longer():
             if model != "teacher" and "deliberating" in teachers:
                 ref = teachers["deliberating"]
                 cells = []
-                for key in ("seek", "read", "retrieved", "withheld", "all"):
+                for key in (
+                    "winner",
+                    "exact",
+                    "seek",
+                    "read",
+                    "retrieved",
+                    "withheld",
+                    "all",
+                ):
                     cells.append(f"{len(ref[key] & outcomes[key])}/{len(ref[key])}")
                 cells.extend(
                     (
@@ -465,16 +553,24 @@ def longer():
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        "### Can the model choose correctly but cite the wrong number?",
+        "",
+        "The first five numbers are out of 96 requests. Finished excludes cutoffs. Winner checks the first word alone. Citation checks for a two-field choice with the correct report number, regardless of the winner. Value instead counts correct choices that reproduce the winning measurement in place of the report number. Only Exact earns task credit. Switch requires both choices to be correct when one measurement reverses the winner, ignoring the citation.",
+        "",
+        "| Model and mode | Finished | Winner | Citation | Value instead | Exact | Switch / 48 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *citations,
+        "",
     ]
     if retained:
         out.extend(
             [
                 "### How much of the deliberating teacher survives?",
                 "",
-                "Both student modes are compared with the same teacher allowed 768 tokens. Each fraction counts exactly which of its successes the student also solved. All requires all 12 decisions on one project. The final two columns count complete projects solved only by the teacher or by the student.",
+                "Both student modes are compared with the same teacher allowed 768 tokens. Each fraction counts exactly which of its successes the student also solved. Winner and Exact count individual comparison prompts. The other columns count projects. All requires all 12 decisions on one project. The final two columns count complete projects solved only by the teacher or by the student.",
                 "",
-                "| Model and mode | Fetch | Read | Retrieved | Withheld | All | Teacher only | Student only |",
-                "|---|---:|---:|---:|---:|---:|---:|---:|",
+                "| Model and mode | Winner | Exact | Fetch | Read | Retrieved | Withheld | All | Teacher only | Student only |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
                 *retained,
                 "",
             ]

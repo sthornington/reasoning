@@ -4,7 +4,7 @@ from statistics import mean
 
 from argument_edit import spec
 from argument_map import meta
-from argument_study import COUNTS, ROOT, initial, models, panel, protocol, scores
+from argument_study import COUNTS, ROOT, STOP, initial, models, panel, protocol, scores
 from followups import row
 from infer import path_for
 from skills_probe import LAB
@@ -94,7 +94,7 @@ def mapping(available):
                 )
             )
         for name, title, fp, s in available:
-            if not name.startswith("arg_") or s != seed:
+            if not name.startswith("arg_") or s != seed or name.split("_")[-1] in STOP:
                 continue
             v = read(LAB / name / "validation.json")
             if fp != v["digest"]:
@@ -130,6 +130,8 @@ def mapping(available):
 
 
 def results():
+    from stop_report import results as stopping
+
     rows, errors, comparison = [], [], []
     available = list(completed())
     baseline = {}
@@ -199,6 +201,7 @@ def results():
         *errors,
         "",
         *mapping(available),
+        *stopping(available),
     ]
     if comparison:
         doc.extend(
