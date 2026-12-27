@@ -1,7 +1,7 @@
 """Aggregate causal intervention measurements and direct subtraction responses."""
 
 from loop_tasks import puzzles
-from redistribute import GROUPS, layout
+from redistribute import GROUPS, LARGER, layout
 from redistribute import name as profile
 from skills_probe import digest
 from subtraction import COUNTS, EVAL, ROOT, inputs, names, narrow, tasks
@@ -22,6 +22,10 @@ PROTECTED = {
     "late": "Keep final six",
     "random": "Keep random six",
     "weak": "Keep weakest six",
+    "retained": "2.63B selected",
+    "uniform": "2.63B near uniform",
+    "terminal": "2.63B final six",
+    "chance": "2.63B random six",
 }
 
 
@@ -82,6 +86,21 @@ def contrasts(stable):
             (cut, protect, "Keep selected vs narrowed"),
             (profile(seed, "late"), protect, "Keep selected vs final six"),
             (profile(seed, "random"), protect, "Keep selected vs random six"),
+            (
+                profile(seed, "uniform"),
+                profile(seed, "retained"),
+                "2.63B selected vs near uniform",
+            ),
+            (
+                profile(seed, "terminal"),
+                profile(seed, "retained"),
+                "2.63B selected vs final six",
+            ),
+            (
+                profile(seed, "chance"),
+                profile(seed, "retained"),
+                "2.63B selected vs random six",
+            ),
         ]:
             if a in outcomes and b in outcomes:
                 comparisons.append(
@@ -90,7 +109,7 @@ def contrasts(stable):
     if not comparisons:
         return []
     return [
-        "Gains and losses compare the first method with the second on 192 families. Each requires all four answers correct. Approximate 95% intervals resample whole families separately for the two change sizes. These exploratory comparisons share test data and have no multiple-comparison correction.",
+        "Gains and losses compare the first method with the second on 192 families. Each requires all four answers correct. Approximate 95% intervals resample whole families separately for the two change sizes. These exploratory comparisons share test data and have no multiple-comparison correction. When both models fail every case, resampling has no variation and cannot establish equivalence.",
         "",
         "| Comparison | Gained | Lost | Net points | 95% interval |",
         "|---|---:|---:|---:|---:|",
@@ -125,7 +144,7 @@ def rescue_table(stable, labels):
                 hits[parent(seed)], hits[narrow(seed)], hits[name]
             )
             effect = improved = "–"
-            if record:
+            if record and name in record["rows"]:
                 row = record["rows"][name]
                 if row["identity"] != read(ROOT / name / "complete.json")["identity"]:
                     raise ValueError("Different reloaded checkpoint")
@@ -139,7 +158,7 @@ def rescue_table(stable, labels):
     return [
         "### How much of the parent’s skill returned?",
         "",
-        "Rescued counts parent successes lost in the uniform cut and recovered by the edit. Broken counts parent successes that survived the cut but failed after the edit. Both use all four responses per hiking family. The last two columns repeat the internal notebook test on reloaded weights, showing the mean change from the uniform cut and the number of positive shifts among 48 families. A dash means that check is pending.",
+        "Rescued counts parent successes lost in the uniform cut and recovered by the edit. Broken counts parent successes that survived the cut but failed after the edit. Both use all four responses per hiking family. The last two columns repeat the internal notebook test on reloaded weights, showing the mean change from the uniform cut and the number of positive shifts among 48 families. A dash means no measurement is available for that model.",
         "",
         "| Edit | Rescued | Broken | Signal change | Positive / 48 |",
         "|---|---:|---:|---:|---:|",
@@ -169,6 +188,7 @@ def joint_outcomes(directory, prefix=""):
 
 def swaps():
     rows = []
+    checks = []
     for seed in SEEDS:
         path = ROOT / str(seed) / "swap"
         if not (path / "complete.json").exists():
@@ -179,6 +199,31 @@ def swaps():
             read(ROOT / k / "complete.json")["identity"] for k in (cut, keep)
         ]:
             raise ValueError("Swap sources changed")
+        saved = profile(seed, "retained")
+        if (ROOT / saved / "complete.json").exists():
+            if read(WIDTH / saved / "screen.json")["parameters"] != record["restore"]:
+                raise RuntimeError("Changed restoration budget")
+            total = matched = 0
+            for split in EVAL:
+                snapshots = []
+                for filename in (
+                    path / f"restore-{split}.json",
+                    ROOT / saved / f"{split}.json",
+                ):
+                    data = read(filename)
+                    scores(data, tasks(split))
+                    snapshots.append(
+                        {r["uid"]: (r["done"], r["pred"]) for r in data["rows"]}
+                    )
+                a, b = snapshots
+                total += len(a)
+                matched += sum(a[k] == b[k] for k in a)
+            checks.extend(
+                [
+                    f"On seed {seed}, rebuilding and independently loading the 2.63B selected model reproduced {matched} of {total} responses from the temporary swap, including completion status.",
+                    "",
+                ]
+            )
         for selected, other, size, folder, prefix in [
             ("5,120", "5,120", record["budget"], ROOT / cut, ""),
             ("8,352", "5,120", record["restore"], path, "restore-"),
@@ -194,7 +239,7 @@ def swaps():
     return [
         "### What did keeping six blocks cost elsewhere?",
         "",
-        "The uniform and protected exports have the same total size. We exchanged the six selected feed-forward modules between them, repeated the free-answer tests and verified both original fingerprints after undoing the swap. The two intermediate sizes are temporary diagnostic models. Smaller means 4,160 channels in seventeen blocks and 4,096 in three.",
+        "The uniform and protected exports have the same total size. We exchanged the six selected feed-forward modules between them, repeated the free-answer tests and verified both original fingerprints after undoing the swap. The 2.626B and 2.269B rows here use temporary models. Smaller means 4,160 channels in seventeen blocks and 4,096 in three.",
         "",
         "Stable requires all four answers in a family. The final two columns count only questions asking for the distance left after both days. One day counts wrong answers matching subtraction of either day alone, with ties counted once. This output pattern cannot establish the internal calculation. This follow-up reuses the cases where we noticed the failure.",
         "",
@@ -202,11 +247,49 @@ def swaps():
         "|---|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        *checks,
+    ]
+
+
+def budget_summary(stable, controls):
+    if "teacher" not in stable:
+        return []
+    by_model = {
+        key: {(i, x) for i, group in enumerate(groups) for x in group}
+        for key, groups in stable.items()
+    }
+    rows = []
+    for seed in SEEDS:
+        chosen = profile(seed, "retained")
+        if chosen not in controls:
+            continue
+        for arm in ("uniform", "terminal", "chance"):
+            comparison = profile(seed, arm)
+            if comparison not in controls:
+                continue
+            x, y = by_model[chosen], by_model[comparison]
+            a, b = controls[chosen][1], controls[comparison][1]
+            rows.append(
+                f"| {seed} | {PROTECTED[arm]} | {len(x)} | {len(y)} | {len(x - y)} | {len(y - x)} | {len(a - b)} | {len(b - a)} | {len(by_model['teacher'] - x)} |"
+            )
+    if not rows:
+        return []
+    return [
+        "### Does the choice of blocks matter at 2.63B?",
+        "",
+        "These models have identical parameter counts. Selected keeps the six original blocks identified by the subtraction probe. Each row compares it with a different allocation. A gain means only the selected model succeeded. A loss means only the comparison model succeeded.",
+        "",
+        f"Hiking counts complete families out of 192. Tools counts individual grounded decisions on 120 archived cases. Teacher misses count how many of the 120B model’s {len(by_model['teacher'])} hiking successes the selected student lost. A gain in arithmetic cannot offset a tool regression.",
+        "",
+        "| Seed | Comparison | Selected hiking | Other hiking | Hiking gained | Hiking lost | Tools gained | Tools lost | Teacher misses |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
     ]
 
 
 def results(grounded):
-    doc = ["## Can subtraction be repaired without adding weights?", ""]
+    doc = ["## Where does narrowing break subtraction?", ""]
     for seed in SEEDS:
         doc += detail(seed)
     doc += [
@@ -272,7 +355,7 @@ def results(grounded):
                 else TITLES[name.split("_")[-1]]
             )
             labels.append((name, f"{title} · {seed}", seed))
-        for arm in GROUPS:
+        for arm in GROUPS + LARGER:
             labels.append((profile(seed, arm), f"{PROTECTED[arm]} · {seed}", seed))
     for name, title, seed in labels:
         folder = ROOT / name
@@ -352,7 +435,7 @@ def results(grounded):
     doc += rescue_table(stable, labels)
     if collateral:
         doc += [
-            "Here losses are individual successes of the uniformly narrowed context model that the edit breaks. Subtraction is a subset of the 283 prior questions. All edits and uneven layouts have 2,447,539,200 parameters. Timing and memory use the same routing test as above.",
+            "Here losses are individual successes of the uniformly narrowed context model that the edit breaks. Subtraction is a subset of the 283 prior questions. Smaller edits have 2,447,539,200 parameters. The 2.63B controls have 2,626,255,872 each. Near uniform allocates 5,856 channels to eighteen blocks and 5,888 to eight. Timing and memory use the same routing test as above.",
             "",
             "| Model | Subtraction / 48 | All prior / 283 | Lost | Archive / 120 | Lost | Routes / 320 | Lost | GB | ms | GiB |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -373,4 +456,4 @@ def results(grounded):
             ),
             "",
         ]
-    return doc + swaps()
+    return doc[:2] + budget_summary(stable, controls) + doc[2:] + swaps()

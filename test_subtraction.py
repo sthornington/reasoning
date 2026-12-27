@@ -1,20 +1,58 @@
 """Probe pair invariance, numerical recovery and intervention rollback."""
 
+import json
 import re
+import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 
 import torch
 from torch import nn
 
-from subtraction import COUNTS, choose, coefficient, contrast, inputs, tasks
+from skills_probe import digest
+from subtraction import COUNTS, EVAL, choose, coefficient, contrast, inputs, tasks
 from subtraction_check import candidates, job, matches
 from subtraction_probe import movement, restore_at
-from subtraction_report import rescue_counts
+from subtraction_report import budget_summary, joint_outcomes, rescue_counts
 from subtraction_swap import exchange
 
 
 class SubtractionTests(unittest.TestCase):
+    def test_single_day_diagnostic(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for tag in EVAL:
+                cases = tasks(tag)
+                rows = []
+                for i, q in enumerate(cases):
+                    total, a, _, _ = inputs()[tag][i // 4]
+                    pred = str(total - a) if tag == "test" else q.answer
+                    rows.append(
+                        {
+                            "uid": q.uid,
+                            "pred": pred,
+                            "correct": pred == q.answer,
+                            "done": True,
+                            "domain": q.domain,
+                        }
+                    )
+                data = {"rows": rows, "digest": digest(cases)}
+                (Path(tmp) / f"{tag}.json").write_text(json.dumps(data))
+            self.assertEqual(joint_outcomes(Path(tmp)), (96, 192, 192))
+
+    def test_mixed_budget_readout(self):
+        a, b = "protect_1917_retained", "protect_1917_uniform"
+        groups = {
+            "teacher": [{"1", "2"}, {"1", "2"}],
+            a: [{"1", "2"}, {"1"}],
+            b: [{"1"}, {"2"}],
+        }
+        controls = {a: [set(), {1, 2}], b: [set(), {2, 3, 4}]}
+        self.assertIn(
+            "| 1917 | 2.63B near uniform | 3 | 2 | 2 | 1 | 1 | 2 | 1 |",
+            budget_summary(groups, controls),
+        )
+
     def test_exchange_undo(self):
         a, b = ([SimpleNamespace(mlp=object()) for _ in range(3)] for _ in range(2))
         left, right = ([x.mlp for x in group] for group in (a, b))
@@ -37,7 +75,7 @@ class SubtractionTests(unittest.TestCase):
         for seed in (1917, 7093):
             required = job(seed).requires
             self.assertEqual({p.parent.name for p in required}, set(candidates(seed)))
-            self.assertEqual(len(required), 11)
+            self.assertEqual(len(required), 15)
 
     def test_disjoint_questions(self):
         seen = set()

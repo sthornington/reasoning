@@ -37,7 +37,7 @@ def screen(name, checked=None):
     sizes = getattr(engine.model.config, "ffn_widths", [width] * len(layers))
     if (
         ntext(engine) != info["parameters"]
-        or sum(sizes) != width * len(layers)
+        or round(sum(sizes) / len(layers)) != width
         or any(
             (
                 layer.mlp.down_proj.in_features,

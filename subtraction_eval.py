@@ -4,7 +4,7 @@ import argparse
 
 from host_snapshot import fingerprint
 from inquiry import write
-from redistribute import GROUPS, layout
+from redistribute import EXTRA, GROUPS, LARGER, layout
 from redistribute import name as profile
 from route_transfer import load_checked
 from skills_probe import LAB
@@ -32,7 +32,11 @@ def run(name):
             if engine.model.config.ffn_widths != expected:
                 raise ValueError("Protected layout changed")
             base = read(LAB / narrow(seed) / "export.json")
-            if read(LAB / name / "export.json")["parameters"] != base["parameters"]:
+            extra = 3 * engine.model.config.hidden_size * EXTRA if arm in LARGER else 0
+            if (
+                read(LAB / name / "export.json")["parameters"]
+                != base["parameters"] + extra
+            ):
                 raise ValueError("Protection changed the parameter budget")
         if name.startswith("sum_"):
             recipe = read(LAB / name / "edit.json")
@@ -67,7 +71,7 @@ if __name__ == "__main__":
         choices=[
             "teacher",
             *(name for seed in SEEDS for name in names(seed)),
-            *(profile(seed, arm) for seed in SEEDS for arm in GROUPS),
+            *(profile(seed, arm) for seed in SEEDS for arm in GROUPS + LARGER),
         ],
     )
     run(p.parse_args().name)

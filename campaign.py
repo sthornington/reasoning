@@ -81,6 +81,9 @@ def repair(seed, width, method, kind):
 
 
 def core_plan():
+    from redistribute import LARGER
+    from redistribute import name as protected
+
     # Interleave the first recovery and control comparisons with the width sweep.
     for seed in SEEDS:
         yield calibrate(seed)
@@ -92,6 +95,9 @@ def core_plan():
                 yield from repair(seed, WIDTHS[0], method, kind)
     for seed in SEEDS:
         yield confirm(parent(seed))
+        for arm in LARGER:
+            yield confirm(protected(seed, arm))
+        yield confirm(f"sum_{seed}_ordinary")
         for method in ("context", "energy"):
             for kind in ("", "_soft", "_keys"):
                 yield confirm(label(seed, WIDTHS[0], method) + kind)
@@ -111,6 +117,7 @@ def core_plan():
 
 def plan():
     from extended_study import extended_plan
+    from redistribute import LARGER
     from redistribute import jobs as protection_tasks
     from rolling_study import next_panel
     from subtraction import jobs as sub_tasks
@@ -128,6 +135,7 @@ def plan():
             if job.key == f"screen-narrow_{seed}_5120_energy":
                 fixed.extend(sub_tasks(seed))
                 fixed.append(swap(seed))
+                fixed.extend(protection_tasks(seed, LARGER))
                 fixed.extend(protection_tasks(seed))
                 fixed.append(recheck(seed))
     fixed.extend(extended_plan())

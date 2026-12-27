@@ -6,7 +6,7 @@ from math import isclose
 
 from host_snapshot import fingerprint
 from inquiry import write
-from redistribute import GROUPS, name
+from redistribute import GROUPS, LARGER, name
 from route_transfer import load_checked
 from skills_probe import digest
 from subtraction import ROOT, names, narrow, tasks
@@ -15,7 +15,7 @@ from width_study import SEEDS, parent, read
 
 
 def candidates(seed):
-    return (*names(seed), *(name(seed, group) for group in GROUPS))
+    return (*names(seed), *(name(seed, group) for group in GROUPS + LARGER))
 
 
 def matches(a, b):

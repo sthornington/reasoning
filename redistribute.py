@@ -9,7 +9,9 @@ from width_study import SEEDS, SOURCE_WIDTH, read, stats_path
 from width_study import narrow as compress
 
 GROUPS = ("top", "late", "random", "weak")
+LARGER = ("retained", "uniform", "terminal", "chance")
 BUDGET = 5120
+EXTRA = SELECTION * (SOURCE_WIDTH - BUDGET)
 
 
 def profiles(selection):
@@ -39,6 +41,26 @@ def name(seed, arm):
     return f"protect_{seed}_{arm}"
 
 
+def larger_profiles(selection):
+    """Test the restored modules against three controls at identical storage."""
+    choices = profiles(selection)
+    arrangements = {}
+    for arm, source in [
+        ("retained", "top"),
+        ("terminal", "late"),
+        ("chance", "random"),
+    ]:
+        arrangements[arm] = [
+            SOURCE_WIDTH if size == SOURCE_WIDTH else BUDGET for size in choices[source]
+        ]
+    # Match the parameter total exactly, with dimensions aligned to 32 channels.
+    larger = Random(46937).sample(range(26), 8)
+    arrangements["uniform"] = [5888 if i in larger else 5856 for i in range(26)]
+    if any(sum(sizes) != 26 * BUDGET + EXTRA for sizes in arrangements.values()):
+        raise ValueError("Different restoration budgets")
+    return arrangements
+
+
 def layout(seed, arm):
     selection = read(ROOT / "selection.json")["groups"]
     scan = read(ROOT / str(seed) / "scan.json")
@@ -47,20 +69,23 @@ def layout(seed, arm):
         or scan["narrow"] != read(LAB / narrow(seed) / "export.json")["digest"]
     ):
         raise ValueError("Selection changed")
-    return profiles(selection)[arm]
+    return (larger_profiles if arm in LARGER else profiles)(selection)[arm]
 
 
-def jobs(seed):
+def jobs(seed, arms=GROUPS):
     from campaign import Work
 
-    for arm in GROUPS:
+    for arm in arms:
         model = name(seed, arm)
         checkpoint = LAB / model / "width.json"
+        required = (ROOT / str(seed) / "scan.json", stats_path(seed))
+        if arm in LARGER:
+            required += (ROOT / str(seed) / "swap/complete.json",)
         yield Work(
             f"build-{model}",
             checkpoint,
             ("./torch-run", "redistribute.py", str(seed), arm),
-            (ROOT / str(seed) / "scan.json", stats_path(seed)),
+            required,
         )
         yield Work(
             f"sub-free-{model}",
@@ -73,12 +98,13 @@ def jobs(seed):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", choices=SEEDS, type=int)
-    parser.add_argument("arm", choices=GROUPS)
+    parser.add_argument("arm", choices=GROUPS + LARGER)
     args = parser.parse_args()
+    sizes = layout(args.seed, args.arm)
     compress(
         args.seed,
-        BUDGET,
+        round(sum(sizes) / len(sizes)),
         "context",
-        profile=layout(args.seed, args.arm),
+        profile=sizes,
         name=name(args.seed, args.arm),
     )

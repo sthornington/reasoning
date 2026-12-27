@@ -10,11 +10,15 @@ from extended_study import gated, models, tag
 from inquiry import ROOT as IQ
 from inquiry import cases
 from loop_tasks import puzzles
+from redistribute import LARGER
+from redistribute import name as protected
 from rolling_study import ROLES, WAVES
 from rolling_tasks import KINDS, panel
 from route_report import routes
+from route_transfer import ROOT as ROUTES
 from route_transfer import SPLITS
 from skills_probe import digest
+from subtraction_report import PROTECTED
 from subtraction_report import results as subtraction
 from teacher_report import paired_questions, scores
 from training_sets import sets
@@ -32,6 +36,9 @@ RECOVERY = {"": "", "_soft": " + distillation", "_keys": " + keys"}
 def list_models():
     for seed in SEEDS:
         yield parent(seed), f"Parent · {seed}", seed
+        for arm in LARGER:
+            yield protected(seed, arm), f"{PROTECTED[arm]} · {seed}", seed
+        yield f"sum_{seed}_ordinary", f"Ordinary correction · {seed}", seed
         for width in WIDTHS:
             for method in METHODS:
                 for suffix in RECOVERY if method in ("context", "energy") else ("",):
@@ -101,6 +108,17 @@ def confirmation():
     series = []
     questions = {s: puzzles(s) for s in SPLITS}
     hard = challenge()
+    teacher = [
+        routes(ROUTES / "teacher", questions)[0]
+        if all((ROUTES / "teacher" / f"{s}.json").exists() for s in SPLITS)
+        else None,
+        paired_questions(hard, scores(read(IQ / "teacher-pairs.json"), hard))[0]
+        if (IQ / "teacher-pairs.json").exists()
+        else None,
+        grounded(IQ / "teacher-confirm.json", "confirm")
+        if (IQ / "teacher-confirm.json").exists()
+        else None,
+    ]
     for name, title, seed in list_models():
         folder = ROOT / name
         if not (folder / "validated.json").is_file():
@@ -119,9 +137,16 @@ def confirmation():
         elif not (ROOT / parent(seed) / "validated.json").is_file():
             continue
         vals = []
-        for a, b in zip(reference, results, strict=True):
-            vals.extend([sum(b.values()), lost(a, b)])
+        for a, b, t in zip(reference, results, teacher, strict=True):
+            vals.extend([sum(b.values()), lost(a, b), lost(t, b) if t else "–"])
         series.append("| " + title + " | " + " | ".join(map(str, vals)) + " |")
+    if series and all(teacher):
+        series.insert(
+            0,
+            "| 120B direct | "
+            + " | ".join(f"{sum(t.values())} | – | –" for t in teacher)
+            + " |",
+        )
     return series
 
 
@@ -233,12 +258,12 @@ def results():
         doc += [
             "## Independent checks",
             "",
-            "Stable routes require both starts solved under both phrasings. Hard pairs use direct answers with a 12-token cap. Archive cases require a grounded decision. All losses compare with the corresponding one-pass parent.",
+            "Stable routes require both starts solved under both phrasings in one token each. Hard pairs use direct answers with a 12-token cap. Archive cases require a grounded decision. Lost counts successes of the corresponding one-pass parent. Missed counts successes of the direct 120B teacher. The teacher struggled with the optional archive search command, so retaining its successes alone is a weak tool test.",
             "",
-            "| Model | Stable / 320 | Lost | Hard / 256 | Lost | Archive / "
+            "| Model | Stable / 320 | Lost | Missed | Hard / 256 | Lost | Missed | Archive / "
             + str(len(cases("confirm")))
-            + " | Lost |",
-            "|---|---:|---:|---:|---:|---:|---:|",
+            + " | Lost | Missed |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             *tests,
             "",
         ]

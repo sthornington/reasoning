@@ -176,7 +176,7 @@ def narrow(seed, width, method, *, profile=None, name=None):
         raise ValueError("Changed fit")
     model = backbone_of(engine)
     widths = profile if profile is not None else [width] * len(layers_of(engine))
-    if sum(widths) != width * len(layers_of(engine)) or (
+    if round(sum(widths) / len(layers_of(engine))) != width or (
         profile is not None and not name
     ):
         raise ValueError("Widths do not match the declared budget or export name")
@@ -214,8 +214,8 @@ def narrow(seed, width, method, *, profile=None, name=None):
     engine.model.config.intermediate_size = model.config.intermediate_size = width
     if profile is not None:
         engine.model.config.ffn_widths = model.config.ffn_widths = list(widths)
-    expected = source - len(layers_of(engine)) * 3 * model.config.hidden_size * (
-        SOURCE_WIDTH - width
+    expected = source - 3 * model.config.hidden_size * sum(
+        SOURCE_WIDTH - n for n in widths
     )
     if ntext(engine) != expected:
         raise RuntimeError("Parameter count mismatch")
@@ -230,7 +230,7 @@ def narrow(seed, width, method, *, profile=None, name=None):
         "width": width,
         "seed": seed,
         "damping": DAMPING,
-        "overlap": sum(overlaps) / (width * len(overlaps)),
+        "overlap": sum(overlaps) / sum(widths),
         "parameters": expected,
         "base_parameters": source,
     }

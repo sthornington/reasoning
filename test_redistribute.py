@@ -9,11 +9,26 @@ import torch
 
 from ask_core import causal_model
 from host_snapshot import fingerprint
-from redistribute import BUDGET, GROUPS, profiles
+from redistribute import BUDGET, EXTRA, GROUPS, LARGER, larger_profiles, profiles
 from subtraction import choose
 
 
 class RedistributionTests(unittest.TestCase):
+    def test_larger_budget(self):
+        choice = choose(range(26))
+        plans = larger_profiles(choice)
+        self.assertEqual(set(plans), set(LARGER))
+        for arm, sizes in plans.items():
+            self.assertEqual(sum(sizes), 26 * BUDGET + EXTRA)
+            if arm == "uniform":
+                self.assertEqual(Counter(sizes), {5856: 18, 5888: 8})
+            else:
+                self.assertEqual(Counter(sizes), {8352: 6, 5120: 20})
+        self.assertEqual(
+            [i for i, n in enumerate(plans["retained"]) if n == 8352],
+            sorted(choice["top"]),
+        )
+
     def test_constant_budget(self):
         selection = choose([float((i * 17) % 26) for i in range(26)])
         result = profiles(selection)

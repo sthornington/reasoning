@@ -14,6 +14,10 @@ The starting checkpoint for the 120B experiment is in `.local/core/p8352/model` 
 ./torch-run ask_core.py .local/core/p8352/model --demo
 ```
 
+## Current experiments
+
+The [compression report](reports/width.md) tracks the local queue, physical exports, matched restoration tests and per-capability losses. The [routing report](reports/loop.md) compares repeated computation with a single pass. See the [intervention protocol](ACTIVATIONS.md) for replication, rollback and local loading instructions. The research models and individual responses stay on the experiment machine.
+
 ## Pilot
 
 The frozen development set uses 50 two-hop [MuSiQue](https://arxiv.org/abs/2108.00573) questions from the [answerable development split](https://huggingface.co/datasets/bdsaglam/musique/tree/22873a405dd809893b22ada0b499299fb612d2df), 50 generated two-record book and author questions, and 50 self-contained date arithmetic controls. The local SQLite FTS5 corpus contains 21,250 distinct passages, including distractors. Each generated book needs a catalog lookup and then an author lookup under a pen name. The comparison uses the same examples for both models.

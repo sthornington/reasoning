@@ -182,6 +182,10 @@ def compression_chart():
     series = {
         "120B teacher": "120B teacher",
         "Parent · 1917": "3.22B parent",
+        "2.63B selected · 1917": "2.63B selected",
+        "2.63B near uniform · 1917": "2.63B even",
+        "2.63B final six · 1917": "2.63B final six",
+        "2.63B random six · 1917": "2.63B random",
         "Narrowed · 1917": "2.45B cut",
         "Paired correction · 1917": "Paired fit",
         "Ordinary correction · 1917": "Ordinary fit",
@@ -200,9 +204,9 @@ def compression_chart():
                     f'<div class="bar"><span>{label}</span><div><b style="width:{100 * n / 96:.2f}%"></b></div><strong>{n}</strong></div>'
                 )
         plots.append(f'<div class="plot"><h3>{title}</h3>{"".join(bars)}</div>')
-    return f"""<figure class="fresh compression"><figcaption>How much subtraction survives a 24% cut?</figcaption>
+    return f"""<figure class="fresh compression"><figcaption>How much subtraction survives compression?</figcaption>
 <div class="charts">{"".join(plots)}</div>
-<p class="caption">Each column counts 96 hiking problems. All four answers must be correct, including two where a changed distance should have no effect. Every repair keeps the same 2.45B parameter budget. Each response has a 12-token limit. First training run, seed 1917. <a href="width.html">Compare individual losses, controls and replications →</a></p></figure>"""
+<p class="caption">Each column counts 96 hiking problems. All four answers must be correct, including two where a changed distance should have no effect. The 2.63B models keep six blocks intact or spread capacity almost evenly. All rows from the 2.45B cut down use the same smaller budget. Each response has a 12-token limit. First training run, seed 1917. <a href="width.html">Compare individual losses, controls and replications →</a></p></figure>"""
 
 
 def queue_status():
