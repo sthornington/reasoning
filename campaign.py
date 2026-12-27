@@ -183,6 +183,8 @@ def prioritize_stopping_checks(tasks):
 
 
 def plan():
+    import bit_calibrate
+    import bit_export
     import channel_order
     import deadline_extension
     import drift_fit
@@ -573,10 +575,12 @@ def plan():
                             fixed.extend(
                                 j for j in trace_jobs if j.key == baseline_long
                             )
+                            fixed.append(bit_calibrate.job())
                             for trial in live_reserve.jobs():
                                 fixed.append(trial)
                                 if trial.key == "live-core-reserve":
                                     fixed.append(work_path.job())
+                                    fixed.append(bit_export.job())
                             fixed.extend(
                                 j
                                 for j in threshold_jobs

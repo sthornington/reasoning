@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-Cutting the Q4 file from 2.14 GB to 1.26 GB cost most of the model’s route successes. The best of five smaller files solved 32 of 288 routes against 81 for the source. Reserving the last 27 tokens for an answer raised the 3.22B Q4 model from 41 to 67 reasoning pairs out of 112. The 3.43B file rose from 28 to 71. The teacher solved 96. These are offline replays. We are testing a live answer deadline on fresh questions and a smaller 1.96B model.
+Cutting the Q4 file from 2.14 GB to 1.26 GB cost most of the model’s route successes. The best of five smaller files solved 32 of 288 routes against 81 for the source. Reserving the last 27 tokens for an answer raised the 3.22B Q4 model from 41 to 67 reasoning pairs out of 112. The 3.43B file rose from 28 to 71. The teacher solved 96. On the same offline replay, the mixed 1.96B model rose from zero to just nine pairs. We are testing a live answer deadline on fresh questions.
 
 Training took the 3.43B model from 22 to 39 correct reasoning pairs out of 112. The narrower 3.22B model solved 41 after the same training. The 120B teacher solved 96. Most of the measured improvement came with training. Neither student solved a complete logic pair, a riddle pair or a game.
 
@@ -24,6 +24,10 @@ The [case-by-case comparison](reports/cognition.md#which-correct-decisions-survi
 Even the best route total hides extensive turnover. The question-calibrated model kept just 11 of 81 original routes. It kept seven of 13 reading successes and gained five different ones. Under the same 24-slot tool setup the reported GPU buffers fell from 3,338 to 2,473 MiB. This is a 41.4% smaller file and a 25.9% reduction in the measured buffers. Neither figure demonstrates preserved intelligence.
 
 The [two sequential refits](reports/cognition.md#can-later-layers-compensate-for-earlier-compression) changed only the output projections of the mixed model. Both passed the independent reload and rollback checks. On 32 new pairs, matching the reference model’s internal responses reduced the average next-token distance after the question from 0.313 to 0.102. After a supplied working prefix it increased from 0.134 to 0.143. When asked to rank two candidate answers, the initial model preferred the correct answer on both members of six pairs. The local refit managed two and the reference-state refit four. Closer predictions at the end of the prompt were a poor guide to this decision.
+
+**Extra thinking time did not rescue the 1.96B mixed model.** With 768 tokens it solved zero of 112 reasoning pairs, losing all 41 successes of the source. Both models lost all 24 games the teacher won. The smaller model reached the 741-token deadline on 216 of 224 questions. Reserving the last 27 tokens for the answer in offline replay recovered two ordering pairs and seven coordinate pairs. It still missed 87 of the teacher’s 96 successes, compared with 31 misses for the source under the same replay. These results apply to the mixed variant. The five variants have only been compared together at the short deadline.
+
+We are also testing whether the same storage budget can buy better decisions if we keep all the channels but store individual weights with fewer bits. The reference for that test is the trained 3.43B checkpoint. It has a different starting score from the 3.22B model.
 
 The [answer deadline](#when-does-the-student-have-enough-information-to-answer) is a separate change to inference. A longer route comparison will use the same 288 questions with the teacher’s 768-token cap. It will track losses against the source on identical cases. These are reused tasks.
 
