@@ -2024,6 +2024,8 @@ At one layer at a time, swap attention outputs between questions differing by on
 | Model | Layer | Selection | Reversal | Stable | Difference | 95% interval |
 |---|---:|---:|---:|---:|---:|---|
 | 2.45B | 15 | +0.258 | +0.795 | +0.475 | +0.320 | -0.22 to +1.00 |
+| Unedited 3.43B | 12 | +0.046 | +0.099 | +0.038 | +0.061 | +0.00 to +0.12 |
+| 8B | 16 | +0.091 | +0.290 | +0.140 | +0.150 | +0.07 to +0.25 |
 | 14B | 19 | +0.351 | +0.392 | +0.117 | +0.275 | +0.15 to +0.39 |
 
 ### Does the student learn when a change should alter the decision?
@@ -2032,29 +2034,35 @@ A group contains two questions where a digit changes the correct choice and two 
 
 | Model | Valid /1024 | Right /1024 | Reversal /128 | Stable /128 | AB /128 | XY /128 | Both /128 | Missed 14B | Missed 120B |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 14B | 1024 | 823 | 74 | 100 | 59 | 57 | 51 | – | – |
-| 2.45B | 911 | 584 | 16 | 73 | 14 | 11 | 9 | 42 | – |
-| Ordinary scores | 306 | 143 | 0 | 0 | 0 | 0 | 0 | 51 | – |
-| Scores and swaps | 273 | 132 | 0 | 0 | 0 | 0 | 0 | 51 | – |
-| Mispaired swaps | 261 | 126 | 0 | 0 | 0 | 0 | 0 | 51 | – |
-| Top choice | 239 | 160 | 4 | 6 | 0 | 3 | 0 | 51 | – |
-| Ordinary plus options | 1024 | 680 | 39 | 93 | 37 | 26 | 20 | 33 | – |
-| Swaps plus options | 1024 | 669 | 36 | 93 | 35 | 24 | 19 | 33 | – |
-| Mispaired plus options | 1024 | 673 | 37 | 92 | 37 | 22 | 17 | 35 | – |
-| Self plus options | 1008 | 658 | 26 | 85 | 23 | 15 | 13 | 38 | – |
-| Options alone | 1024 | 550 | 16 | 72 | 13 | 0 | 0 | 51 | – |
-| Q4 · Starting 2.45B | 954 | 581 | 15 | 75 | 15 | 8 | 8 | 43 | – |
-| Q4 · Ordinary plus options | 1024 | 657 | 29 | 84 | 24 | 26 | 12 | 42 | – |
-| Q4 · Swaps plus options | 1024 | 651 | 26 | 82 | 23 | 26 | 11 | 42 | – |
-| Q4 · Mispaired plus options | 1024 | 633 | 22 | 76 | 18 | 23 | 8 | 44 | – |
-| Q4 · Self plus options | 1024 | 618 | 24 | 80 | 23 | 7 | 7 | 44 | – |
-| Q4 · Options alone | 1024 | 514 | 1 | 65 | 0 | 0 | 0 | 51 | – |
+| 120B direct | 917 | 737 | 78 | 103 | 68 | 39 | 32 | 31 | – |
+| 14B | 1024 | 823 | 74 | 100 | 59 | 57 | 51 | – | 12 |
+| 8B | 22 | 19 | 0 | 3 | 0 | 0 | 0 | 51 | 32 |
+| Unedited 3.43B | 990 | 609 | 30 | 72 | 22 | 16 | 7 | 44 | 26 |
+| 2.45B | 911 | 584 | 16 | 73 | 14 | 11 | 9 | 42 | 24 |
+| Ordinary scores | 306 | 143 | 0 | 0 | 0 | 0 | 0 | 51 | 32 |
+| Scores and swaps | 273 | 132 | 0 | 0 | 0 | 0 | 0 | 51 | 32 |
+| Mispaired swaps | 261 | 126 | 0 | 0 | 0 | 0 | 0 | 51 | 32 |
+| Top choice | 239 | 160 | 4 | 6 | 0 | 3 | 0 | 51 | 32 |
+| Ordinary plus options | 1024 | 680 | 39 | 93 | 37 | 26 | 20 | 33 | 12 |
+| Swaps plus options | 1024 | 669 | 36 | 93 | 35 | 24 | 19 | 33 | 13 |
+| Mispaired plus options | 1024 | 673 | 37 | 92 | 37 | 22 | 17 | 35 | 15 |
+| Self plus options | 1008 | 658 | 26 | 85 | 23 | 15 | 13 | 38 | 23 |
+| Options alone | 1024 | 550 | 16 | 72 | 13 | 0 | 0 | 51 | 32 |
+| Q4 · Starting 2.45B | 954 | 581 | 15 | 75 | 15 | 8 | 8 | 43 | 25 |
+| Q4 · Ordinary plus options | 1024 | 657 | 29 | 84 | 24 | 26 | 12 | 42 | 21 |
+| Q4 · Swaps plus options | 1024 | 651 | 26 | 82 | 23 | 26 | 11 | 42 | 21 |
+| Q4 · Mispaired plus options | 1024 | 633 | 22 | 76 | 18 | 23 | 8 | 44 | 24 |
+| Q4 · Self plus options | 1024 | 618 | 24 | 80 | 23 | 7 | 7 | 44 | 26 |
+| Q4 · Options alone | 1024 | 514 | 1 | 65 | 0 | 0 | 0 | 51 | 32 |
 
 Groups correct on both alphabets out of 32 per task. Difference is a new question type. The other three change wording from training.
 
 | Model | Sum | Correction | Entry | Difference |
 |---|---:|---:|---:|---:|
+| 120B direct | 3 | 15 | 0 | 14 |
 | 14B | 8 | 13 | 0 | 30 |
+| 8B | 0 | 0 | 0 | 0 |
+| Unedited 3.43B | 0 | 0 | 0 | 7 |
 | 2.45B | 0 | 2 | 0 | 7 |
 | Ordinary scores | 0 | 0 | 0 | 0 |
 | Scores and swaps | 0 | 0 | 0 | 0 |
@@ -2120,9 +2128,9 @@ Across 144 replication prompts compare the change in the A versus B margin under
 | Predict no change | 0.352 | 0.000 | – | – | – | – |
 | Starting 2.45B | 1.108 | +0.320 | 116 | 0 | 0 | 4 |
 | Ordinary scores | 0.348 | +0.005 | 101 | 26 | 11 | 0 |
-| Scores and swaps | 0.350 | -0.000 | 97 | 30 | 11 | – |
-| Mispaired swaps | 0.351 | +0.006 | 97 | 30 | 11 | – |
-| Top choice | 0.500 | +0.198 | 114 | 9 | 7 | – |
+| Scores and swaps | 0.350 | -0.000 | 97 | 30 | 11 | 0 |
+| Mispaired swaps | 0.351 | +0.006 | 97 | 30 | 11 | 0 |
+| Top choice | 0.500 | +0.198 | 114 | 9 | 7 | 6 |
 | Ordinary plus options | 0.551 | +0.139 | 117 | 10 | 11 | 3 |
 | Swaps plus options | 0.360 | +0.107 | 119 | 9 | 12 | 8 |
 | Mispaired plus options | 0.343 | +0.072 | 119 | 9 | 12 | 3 |
@@ -2137,6 +2145,9 @@ Native models use the original tool instructions and the same two data sources. 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Starting 2.45B | 4 | 2 | 6 | 3 | 13 | 1 | 0 | 0 | 14 |
 | Ordinary scores | 0 | 0 | 1 | 0 | 16 | 0 | 4 | 0 | 18 |
+| Scores and swaps | 0 | 0 | 0 | 0 | 16 | 0 | 4 | 0 | 17 |
+| Mispaired swaps | 0 | 0 | 0 | 0 | 16 | 0 | 4 | 0 | 17 |
+| Top choice | 6 | 2 | 10 | 5 | 11 | 1 | 0 | 2 | 17 |
 | Ordinary plus options | 3 | 1 | 5 | 2 | 14 | 1 | 1 | 0 | 19 |
 | Swaps plus options | 8 | 2 | 9 | 4 | 12 | 4 | 0 | 4 | 20 |
 | Mispaired plus options | 3 | 1 | 6 | 2 | 14 | 1 | 1 | 0 | 17 |
@@ -2162,9 +2173,67 @@ The first wording specifies a necessary condition without explicitly making it s
 
 | Model | Original | Below | At least | Original groups | Below groups | At least groups | Both |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| 14B | 149 | 186 | 234 | 0 | 4 | 20 | 1 |
+| 2.45B | 128 | 94 | 81 | 0 | 0 | 0 | 0 |
+| 120B direct | 137 | 140 | 157 | 0 | 0 | 0 | 0 |
 | Ordinary plus options | 151 | 149 | 138 | 0 | 0 | 0 | 0 |
 | Swaps plus options | 145 | 147 | 137 | 0 | 0 | 0 | 0 |
 | Mispaired plus options | 147 | 151 | 132 | 0 | 0 | 0 | 0 |
+
+## Can reordering channels protect reasoning during compression?
+
+We used the 2.45B student trained on 14B scores and the allowed options. We ranked 3,072 residual channels on 18 development groups. The interaction score measures whether changing one digit moves a channel differently when the digit matters. Energy measures the mean squared activation. Both scores use the last prompt token and weight each of 52 normalization sites equally.
+
+On 36 separate groups we exchanged the indicated 256 channels at both normalization outputs in each of layers 13 to 15, at the last position only. Overlap counts channels shared with the top interaction set. The last three numeric columns are shifts in the option margin in logits. Positive differences favor changing the decision only when the digit matters. Intervals resample whole groups 2,000 times.
+
+| Selection | Overlap /256 | Reversal | Stable | Difference | 95% interval |
+|---|---:|---:|---:|---:|---|
+| Digit interaction | 256 | -0.0022 | +0.0186 | -0.0208 | -0.05 to +0.00 |
+| Smallest interaction | 0 | +0.0044 | +0.0131 | -0.0087 | -0.02 to +0.00 |
+| Random channels | 20 | +0.0023 | +0.0165 | -0.0142 | -0.04 to +0.01 |
+| Activation energy | 95 | +0.0050 | +0.0180 | -0.0130 | -0.03 to +0.00 |
+
+For deployment we sorted the entire residual stream and changed the embedding, normalization scales and all projections that read or write the stream. Attention heads and feed-forward units kept their original order. The random control breaks up the same quantization blocks. The intact control permutes whole 256-channel blocks. A permutation costs no extra parameters. Each inverse restored every original weight after reload. The order of floating-point sums can still change the result. The final column below measures the largest absolute margin change on 24 native BF16 probe questions.
+
+| Order | Parameters | Largest change |
+|---|---:|---:|
+| Digit interaction | 2,447,539,200 | 0.1622 |
+| Random channels | 2,447,539,200 | 0.2340 |
+| Activation energy | 2,447,539,200 | 0.2048 |
+| Intact blocks | 2,447,539,200 | 0.1899 |
+
+### Did the Q4 blocks themselves change?
+
+We reversed the coordinate order for inspection. Every listed file passed exact checks on 53 normalization vectors and 52 projection outputs. For orders that kept quantization blocks together we also compared every packed byte in the other 131 tensors. A dash means that the ordering splits blocks, so that comparison does not apply.
+
+We decoded the same 32 sampled rows from each of the 131 input matrices, including the embedding. Error is the norm of the difference from the initial BF16 values divided by their norm, as a percentage. The last error column restricts the measurement to the top 256 channels by interaction. Neither measurement scores answers.
+
+| Order | Error, all channels (%) | Error, top 256 (%) | Inputs matching exactly /131 |
+|---|---:|---:|---:|
+| Original order | 6.899 | 6.936 | 131 |
+| Digit interaction | 6.952 | 7.120 | – |
+| Random channels | 6.986 | 6.945 | – |
+
+### Did the reference models use the requested letters?
+
+We checked this after observing different results with A/B and X/Y on identical premises. The two middle columns count replies of N on X/Y questions, split by which letter meant yes. N was never a permitted answer. The first two columns and the fresh column count valid replies, regardless of correctness. Limit counts unfinished replies on the earlier panel. The fresh panel changes both the problems and the second alphabet, so it cannot isolate the letter effect.
+
+| Model | A/B /512 | X/Y /512 | N when X means yes | N when Y means yes | Limit /1024 | A/B and K/L /512 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B direct | 512 | 405 | 105 / 236 | 2 / 276 | 0 | 512 |
+| 14B donor | 512 | 512 | 0 / 236 | 0 / 276 | 0 | 512 |
+| 8B | 16 | 6 | 0 / 236 | 0 / 276 | 1002 | – |
+| Unedited 3.43B | 505 | 485 | 0 / 236 | 0 / 276 | 34 | – |
+| Starting 2.45B | 432 | 479 | 0 / 236 | 0 / 276 | 0 | – |
+
+### Do the reordered files solve fresh decisions?
+
+The development column repeats the 128 earlier groups. We added 64 groups about corrected weights and available seating, with different numbers, wording and a new second alphabet. Each group requires all eight direct replies to be correct. Missed counts fresh groups the corresponding reference solved and this model lost. Both reference models use eight tokens per reply. None of these models receives a reference answer during evaluation.
+
+| Model | Development /128 | Correction /32 | Capacity /32 | Fresh /64 | Missed 14B | Missed 120B |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B direct | 32 | 11 | 6 | 17 | 4 | 0 |
+| 14B donor | 51 | 5 | 8 | 13 | 0 | 8 |
 
 ## Which activations should guide a smaller deployment?
 

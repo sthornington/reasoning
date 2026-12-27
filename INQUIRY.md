@@ -66,6 +66,16 @@ We then rewarded placing probability on either valid option during training. No 
 
 **How much survived in the 1.55 GB files?** The ordinary 14B fit kept 10 of its 20 complete groups and picked up two new ones. The Q4 starting student solved eight groups, self-training seven, matched swaps eleven and mispaired swaps eight. The ordinary fit’s advantage over the starting file was 3.12 percentage points, with an exploratory 95% interval from −0.78 to +7.81. On independent research decisions the same edit improved from four to eight out of 24. On unrelated direct reasoning it fell from nine to eight pairs out of 112 and lost the only game the starting file won. This comparison used direct answers throughout. The 41-pair result above allowed deliberation.
 
+### Does a larger teacher make more reliable decisions?
+
+The answer changed with the [choice of letters](reports/cognition.md#did-the-reference-models-use-the-requested-letters). In direct mode the 120B teacher solved 68 of the 128 groups with A/B and 39 with X/Y. The 14B donor solved 59 and 57 respectively. Requiring both alphabets left 32 groups for the teacher and 51 for the donor. The 120B model replied N on 107 X/Y questions, including 105 of the 236 where Y meant no. We counted all 107 as failures. The 8B model exhausted the eight-token limit on 1,002 of 1,024 questions. These short tests are sensitive to the format and time allowed.
+
+Both larger models used valid letters on all 512 replies in a [fresh panel](reports/cognition.md#do-the-reordered-files-solve-fresh-decisions) with crate corrections, seat reservations and A/B and K/L choices. Across 64 groups the teachers shared nine successes. The 120B solved eight more that the 14B missed and lost four the 14B solved. The net difference was +6.25 percentage points with an exploratory 95% interval of −3.12 to +17.19. New wording and tasks changed alongside the alphabet. We cannot attribute the difference to any one of them.
+
+### What happens when we put related channels together?
+
+We [reordered the same 2.45B model](reports/cognition.md#can-reordering-channels-protect-reasoning-during-compression) four ways before quantization. All four inverse permutations restored the original parameters exactly after reload. On 36 separate groups, exchanging the 256 channels most responsive to the changed premise gave a mean decision-specific effect of −0.021 logits. Exchanging 256 random channels gave −0.014. The intervention offers little evidence that the first set controls the decision. We also [inspect the exported weights](reports/cognition.md#did-the-q4-blocks-themselves-change) and test each file independently.
+
 ## Can a weight edit recover the missing answers?
 
 The [first intervention](reports/cognition.md#can-the-student-distinguish-closing-its-work-from-ending-the-reply) compared the relative probability of two tokens, one closing the working section and the other ending the reply. Replacing the outputs of feed-forward blocks 0, 1, 8 and 5 on new subtractions reduced the gap to the unedited model from 12.11 to 8.71 nats. Fitting corrections to the same four output matrices left a gap of 12.24. The downloaded model itself favored the closing token even after a close marker. That makes this two-token comparison a questionable guide to useful behavior.

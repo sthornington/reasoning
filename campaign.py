@@ -183,9 +183,13 @@ def prioritize_stopping_checks(tasks):
 
 
 def plan():
+    import channel_order
     import entry_rule
     import interchange_export
     import interchange_fit
+    import order_deploy
+    import order_storage
+    import order_transfer
     import trace_deploy
     import trace_width
     from argument_study import edits as argument_edits
@@ -524,6 +528,7 @@ def plan():
                                 for arm in interchange_fit.ARMS
                                 if arm not in first_tools
                             )
+                            fixed.append(channel_order.job())
                             fixed.extend(
                                 contrast_job(role)
                                 for role in ("student", "middle", "teacher")
@@ -531,6 +536,12 @@ def plan():
                             fixed.extend(
                                 entry_rule.job(role) for role in entry_rule.ROLES
                             )
+                            fixed.extend(
+                                order_transfer.job(role)
+                                for role in order_transfer.SOURCES
+                            )
+                            fixed.extend(order_deploy.jobs())
+                            fixed.extend(order_storage.jobs())
                             fixed.extend(j for j in edge_jobs if j.key not in early_q4)
                             fixed.append(reasoning_job("wide"))
                             fixed.extend(matched_width_jobs())

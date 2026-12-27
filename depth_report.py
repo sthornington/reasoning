@@ -78,6 +78,7 @@ def results():
     from closing_report import results as closing
     from context_fit import results as fitted_context
     from interchange_report import results as interchange_results
+    from order_report import results as order_results
     from parent_report import results as fullwidth
     from rollback_report import report as rollback
     from route_letters import report as letters
@@ -301,5 +302,6 @@ def results():
         + report()
         + memory()
         + interchange_results()
+        + order_results()
         + trace_deployment()
     )

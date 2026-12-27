@@ -902,6 +902,10 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Independent | Finish · Shuffled targets | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Position fit · All positions | 2 | 2 | 2 | 2 | 14 | 0 | 1 | 1 | 4 | 0 |
 | Independent | Position fit · Rotated output | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Decision fit · Ordinary scores | 1 | 1 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Decision fit · Scores and swaps | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Decision fit · Mispaired swaps | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Decision fit · Top choice | 10 | 10 | 6 | 5 | 11 | 1 | 2 | 1 | 4 | 1 |
 | Independent | Decision fit · Ordinary plus options | 5 | 5 | 3 | 2 | 14 | 1 | 1 | 1 | 4 | 0 |
 | Independent | Decision fit · Swaps plus options | 9 | 9 | 8 | 4 | 12 | 4 | 2 | 1 | 4 | 1 |
 | Independent | Decision fit · Mispaired plus options | 6 | 6 | 3 | 2 | 14 | 1 | 1 | 1 | 4 | 0 |
@@ -943,6 +947,10 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Supplied | Finish · Shuffled targets | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
 | Supplied | Position fit · All positions | Given | Given | 15 | 15 | 3 | 0 | 3 | 3 | 3 | 0 |
 | Supplied | Position fit · Rotated output | Given | Given | 13 | 13 | 5 | 0 | 1 | 1 | 5 | 0 |
+| Supplied | Decision fit · Ordinary scores | Given | Given | 18 | 12 | 6 | 6 | 6 | 0 | 6 | 6 |
+| Supplied | Decision fit · Scores and swaps | Given | Given | 17 | 11 | 7 | 6 | 5 | 0 | 6 | 5 |
+| Supplied | Decision fit · Mispaired swaps | Given | Given | 17 | 11 | 7 | 6 | 5 | 0 | 6 | 5 |
+| Supplied | Decision fit · Top choice | Given | Given | 17 | 16 | 2 | 1 | 5 | 4 | 2 | 1 |
 | Supplied | Decision fit · Ordinary plus options | Given | Given | 19 | 17 | 1 | 2 | 7 | 5 | 1 | 2 |
 | Supplied | Decision fit · Swaps plus options | Given | Given | 20 | 16 | 2 | 4 | 8 | 4 | 2 | 4 |
 | Supplied | Decision fit · Mispaired plus options | Given | Given | 17 | 16 | 2 | 1 | 5 | 4 | 2 | 1 |
@@ -984,6 +992,10 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Staged | Finish · Shuffled targets | 12 | 12 | 6 | 0 | 0 | 6 | 1 | 0 | 0 | 1 |
 | Staged | Position fit · All positions | 17 | 17 | 11 | 0 | 0 | 11 | 3 | 0 | 0 | 3 |
 | Staged | Position fit · Rotated output | 12 | 12 | 9 | 0 | 0 | 9 | 3 | 0 | 0 | 3 |
+| Staged | Decision fit · Ordinary scores | 7 | 7 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Staged | Decision fit · Scores and swaps | 6 | 6 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Staged | Decision fit · Mispaired swaps | 6 | 6 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Staged | Decision fit · Top choice | 11 | 11 | 10 | 0 | 0 | 10 | 4 | 0 | 0 | 4 |
 | Staged | Decision fit · Ordinary plus options | 23 | 23 | 21 | 0 | 0 | 21 | 9 | 0 | 0 | 9 |
 | Staged | Decision fit · Swaps plus options | 23 | 23 | 21 | 0 | 0 | 21 | 9 | 0 | 0 | 9 |
 | Staged | Decision fit · Mispaired plus options | 23 | 23 | 21 | 0 | 0 | 21 | 9 | 0 | 0 | 9 |
@@ -1026,6 +1038,10 @@ Of 24 independent tasks, FACT counts a valid catalog command on the first turn. 
 | Finish · Shuffled targets | 0 | 0 | 24 | 0 | 0 | 0 |
 | Position fit · All positions | 2 | 2 | 22 | 0 | 2 | 2 |
 | Position fit · Rotated output | 0 | 0 | 24 | 0 | 0 | 0 |
+| Decision fit · Ordinary scores | 1 | 1 | 23 | 0 | 1 | 0 |
+| Decision fit · Scores and swaps | 0 | 0 | 24 | 0 | 0 | 0 |
+| Decision fit · Mispaired swaps | 0 | 0 | 24 | 0 | 0 | 0 |
+| Decision fit · Top choice | 10 | 10 | 14 | 0 | 10 | 6 |
 | Decision fit · Ordinary plus options | 5 | 5 | 19 | 0 | 5 | 3 |
 | Decision fit · Swaps plus options | 9 | 9 | 15 | 0 | 9 | 8 |
 | Decision fit · Mispaired plus options | 6 | 6 | 18 | 0 | 6 | 3 |

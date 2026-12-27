@@ -110,6 +110,11 @@ def run(key, engine=None):
     }
     print("Explicit rules", key, analyze(key, result), flush=True)
     write(marker(key), result)
+    if key in ("dense", "teacher"):
+        # Reuse the loaded reference. Each panel has its own recovery marker.
+        import order_transfer
+
+        order_transfer.run(key, engine)
 
 
 def job(key):
