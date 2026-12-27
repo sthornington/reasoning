@@ -2,7 +2,9 @@
 
 **Our goal is to preserve the intelligence of a huge model in a much smaller one.** We want a local model that reasons as well as its teacher, understands research, knows where to look for missing evidence and makes equally sound, grounded decisions. The long-term test is distillation from a 1T+ open-weight teacher into a dense model that runs independently on a MacBook or Mac Studio.
 
-Useful knowledge is part of intelligence. A scientist needs concepts, vocabulary and a sense of what matters to recognize that a measurement is missing, find the right paper and understand whether it applies. Keep those abilities wherever they are encoded. Let external memory carry detail when the complete system can use it reliably. A fact the student remembers correctly may save a search. Forgetting it has no intrinsic value.
+The target is **100% of the teacher’s unaided reasoning and tool-use performance**, while selectively stripping memorized facts and trivia from the resident weights. Score each capability separately. An improvement on one cannot compensate for a loss on another. The target applies to the exported model, including its local tools.
+
+Useful knowledge is part of intelligence. A scientist needs concepts, vocabulary and a sense of what matters to recognize that a measurement is missing, find the right paper and understand whether it applies. Keep those abilities wherever they are encoded. Let external memory carry detail when the complete system can use it reliably. A fact the student remembers correctly may save a search. Identify memorized particulars that can safely be moved to an external reference, then verify recovery, correct use and response to corrections. Distinguish facts never transferred, suppressed answers and changes to what the model can recall even under alternative prompts and recognition tests.
 
 ## What would count as success?
 

@@ -260,3 +260,14 @@ python3 publish.py
 ```
 
 The [search audit](reports/research-audit.md) compares independent retrieval on the earlier pilot questions with the saved 120B teacher generations. It requires the original direct and staged teacher runs. The weight experiment transplants learned query and value matrices into the unmodified starting checkpoint, tests both members of each question pair and checks that restoring the original weights restores the original outputs. All model files and records with individual predictions remain local.
+
+## Independent decision and memory experiments
+
+See the [protocol](INQUIRY.md), [live measurements](reports/inquiry.md) and [project objective](MISSION.md). Run the direct teacher and inquiry series first, then the guided teacher follow-up. Both use the local GPU lock. They assume the previous 3.22B student in `.local/core/teacher_transfer/from_nemotron/model`. The first teacher run evaluates hard pairs and saves the demonstrations, held-out decisions and factual probes in `.local/results/inquiry`. The scripts skip completed stages. Before resuming an interrupted training step, preserve its partial directory under a different name.
+
+```bash
+./run-inquiry
+./run-guided
+python3 inquiry_report.py
+python3 publish.py
+```

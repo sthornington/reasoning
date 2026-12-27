@@ -12,6 +12,7 @@ PUBLIC = Path(".local/site")
 SOURCES = [
     ("index", "Overview", "Overview", ""),
     ("mission", "Conserve intelligence", "Experiment", "MISSION.md"),
+    ("retention", "Retention results", "Experiment", "reports/inquiry.md"),
     ("inquiry", "Decisions and tools", "Experiment", "INQUIRY.md"),
     ("condense", "120B to 3B", "Experiment", "CONDENSE.md"),
     ("transfer", "Transfer results", "Experiment", "reports/transfer.md"),
@@ -159,11 +160,11 @@ def overview():
             for name, value in zip(["3B", "8B", "14B"], values)
         )
         charts.append(f'<div class="plot"><h3>{label}</h3>{bars}</div>')
-    lead = Path("CONDENSE.md").read_text().split("\n\n")[1]
+    lead = Path("INQUIRY.md").read_text().split("\n\n")[1]
     return f"""
 <h1>Can we conserve intelligence?</h1>
-<p class="lead">We want a local model that reasons as well as a huge teacher, understands research, knows where to look and makes equally grounded decisions. <a href="mission.html">How we will test that →</a></p>
-<section class="latest"><small>Latest experiment</small><p>{html.escape(lead)}</p><a href="condense.html">The 120B experiment →</a> &nbsp; <a href="transfer.html">Transfer results →</a></section>
+<p class="lead">We aim to retain 100% of a large teacher’s reasoning and tool performance in a local model while moving memorized detail to a searchable archive. <a href="mission.html">How we will test that →</a></p>
+<section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="retention.html">New retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
 {transfer_chart()}
 <h2>Can it find the evidence on its own?</h2>
 <p>The portable model got 45 of 50 fictional book questions right when given the two relevant records. When required to find those records itself in two searches, it got just 8 supported answers. The teacher got 49. Changing how the search engine handled the student’s second query raised the student to 35. The same rule helped by just one answer on real questions.</p>

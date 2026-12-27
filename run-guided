@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+root=.local/results/inquiry
+lab=.local/core/teacher_transfer
+mkdir -p "$root"
+if ! test -f "$root/deliberate-pairs.json"; then
+    ./vllm-run guided_teacher.py teacher > "$root/guided-teacher.log" 2>&1
+fi
+if ! test -f "$root/strong-from_nemotron-confirm.json"; then
+    ./torch-run guided_teacher.py from_nemotron > "$root/guided-base.log" 2>&1
+fi
+for arm in guided guided_verified; do
+    for seed in 1917 7093; do
+        label="iq_${arm}_${seed}"
+        if ! test -f "$lab/$label/export.json"; then
+            ./torch-run inquiry_fit.py "$arm" --seed "$seed" > "$root/$label-train.log" 2>&1
+        fi
+        if ! test -f "$root/$label/previous.json"; then
+            ./torch-run inquiry_fit.py "$arm" --seed "$seed" --validate > "$root/$label-eval.log" 2>&1
+        fi
+        if ! test -f "$root/strong-$label-confirm.json"; then
+            ./torch-run guided_teacher.py "$label" > "$root/strong-$label.log" 2>&1
+        fi
+    done
+done

@@ -283,9 +283,8 @@ def measure(engine, rows, path):
     print(path.name, summarize(results), round(time.monotonic() - start, 2), flush=True)
 
 
-def run_teacher(engine):
+def demonstrate(engine, path):
     examples = curriculum(cases("fit"))
-    path = ROOT / "demonstrations.json"
     if not path.exists():
         outputs = []
         for j in range(0, len(examples), 48):
@@ -311,6 +310,10 @@ def run_teacher(engine):
                 flush=True,
             )
         write(path, {"rows": outputs, "digest": digest(examples)})
+
+
+def run_teacher(engine):
+    demonstrate(engine, ROOT / "demonstrations.json")
     for split in ("dev", "test", "confirm"):
         measure(engine, cases(split), ROOT / f"teacher-{split}.json")
 

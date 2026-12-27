@@ -1,0 +1,180 @@
+"""Publish only aggregate counts from autonomous research, reasoning and memory checks."""
+
+import json
+from dataclasses import asdict
+from pathlib import Path
+
+from challenge import challenge
+from inquiry import ROOT, VARIANTS, cases, curriculum
+from skills_probe import LAB, digest
+from teacher_report import paired_questions, scores
+
+NAMES = {
+    "teacher": "120B direct",
+    "iq_baseline_1917": "3B before",
+    "iq_program_1917": "Verified keys",
+    "iq_teacher_1917": "Raw teacher",
+    "iq_answers_1917": "Final answers only",
+    "iq_verified_1917": "Teacher successes",
+    "iq_program_7093": "Verified keys · seed 2",
+    "iq_teacher_7093": "Raw teacher · seed 2",
+    "iq_answers_7093": "Final answers · seed 2",
+    "strong": "120B guided",
+    "strong-from_nemotron": "3B before · guided",
+    "iq_guided_1917": "Guided teacher, direct student",
+    "iq_guided_verified_1917": "Guided successes, direct student",
+    "strong-iq_guided_1917": "Guided teacher and student",
+    "strong-iq_guided_verified_1917": "Guided successes and student",
+    "iq_guided_7093": "Guided teacher, direct student · seed 2",
+    "iq_guided_verified_7093": "Guided successes, direct student · seed 2",
+    "strong-iq_guided_7093": "Guided teacher and student · seed 2",
+    "strong-iq_guided_verified_7093": "Guided successes and student · seed 2",
+    "deliberate": "120B with 768-token budget",
+}
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def result(name, part):
+    if name in ("teacher", "strong", "deliberate") or name.startswith("strong-"):
+        return ROOT / f"{name}-{part}.json"
+    if name == "iq_baseline_1917" and part == "pairs":
+        return LAB / "stress" / "from_nemotron.json"
+    return ROOT / name / f"{part}.json"
+
+
+def table(part):
+    ref = cases(part)
+    key = digest([asdict(r) for r in ref])
+    n = len(ref) // 5
+    lines = [
+        f"Each column covers {n} organizations. Complete requires all five versions correct. A miss means the model failed where the direct teacher passed, counting individual versions. On tasks where the teacher cannot start a search, its success count is a weak standard.",
+        "",
+        "| Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Teacher successes missed |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    ref_right = set()
+    for name, title in NAMES.items():
+        path = result(name, part)
+        if not path.is_file():
+            continue
+        data = load(path)
+        rows = data["rows"]
+        assert data["digest"] == key and len(rows) == len(ref)
+        assert {r["uid"] for r in rows} == {r.uid for r in ref}
+        right = {r["uid"] for r in rows if r["grounded"]}
+        if name == "teacher":
+            ref_right = right
+        counts = [
+            sum(r["grounded"] for r in rows if r["variant"] == k) for k in VARIANTS
+        ]
+        complete = sum(
+            all(f"{part}-{i}-{k}" in right for k in VARIANTS) for i in range(n)
+        )
+        counts.extend([complete, len(ref_right - right)])
+        lines.append(f"| {title} | " + " | ".join(map(str, counts)) + " |")
+    return lines + [""]
+
+
+def report():
+    lines = [
+        "# What the student still needs to learn",
+        "",
+        "The 120B teacher solved 158 of 256 hard reasoning pairs. Its 3.22B student solved 10 before the new training. The teacher also struggled with the optional search command. These are separate problems. [Read the protocol](INQUIRY.md) and [the project objective](MISSION.md).",
+        "",
+        "Tables show completed measurements only. The study is ongoing. A result on the original 256 pairs can guide development. Further training informed by those results needs fresh confirmation.",
+        "",
+        "## Reasoning without tools",
+        "",
+        "Each column requires both variants correct on 64 pairs. The score for a date pair requires the model to distinguish the day before an anniversary from the anniversary itself. A teacher-only success is a pair the student missed.",
+        "",
+        "| Model | Groups | Years | Rank | Difference | Total | Teacher only | Student only |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    ch = challenge()
+    for name, title in NAMES.items():
+        path = result(name, "pairs")
+        if not path.exists():
+            continue
+        binary, parts = paired_questions(ch, scores(load(path), ch))
+        right = {k for k, v in binary.items() if v}
+        if name == "teacher":
+            ref = right
+        counts = [
+            sum(binary[k] for k in parts[skill])
+            for skill in ("rate", "anniversary", "rank", "difference")
+        ]
+        counts.extend([len(right), len(ref - right), len(right - ref)])
+        lines.append(f"| {title} | " + " | ".join(map(str, counts)) + " |")
+    lines += [
+        "",
+        "## Teaching material",
+        "",
+        "The teacher sees the best available preceding records at each training step. Only exact completed actions count as verified. A correct decision includes its report number. Both the original and verified-only imitations use the teacher’s own output. The verified-key control uses generated labels. The final-answer control repeats terminal states to match the training count.",
+        "",
+        "| Model | First query /128 | Second query /128 | Decision /640 | Total /896 |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    training = curriculum(cases("fit"))
+    for name, filename in [
+        ("120B direct", "demonstrations.json"),
+        ("120B guided", "strong-demonstrations.json"),
+    ]:
+        if (ROOT / filename).exists():
+            demo = load(ROOT / filename)
+            assert demo["digest"] == digest(training)
+            counts = [
+                sum(
+                    p["verified"]
+                    for p, t in zip(demo["rows"], training, strict=True)
+                    if t["kind"] == kind
+                )
+                for kind in ("search1", "search2", "answer")
+            ]
+            lines.append(
+                f"| {name} | " + " | ".join(map(str, [*counts, sum(counts)])) + " |"
+            )
+    lines += [
+        "",
+        "The direct teacher had no verified first query. Copying only its correct examples would leave the student without any demonstrations of how to begin a search.",
+        "",
+    ]
+    for part, title in [
+        ("dev", "Development"),
+        ("test", "Unseen products and prompts"),
+        ("confirm", "Confirmation after locking the student"),
+    ]:
+        if (
+            not result("teacher", part).exists()
+            or part == "confirm"
+            and not result("iq_program_1917", part).exists()
+        ):
+            continue
+        lines += [f"## {title}", "", *table(part)]
+    lines += [
+        "## What could move to a reference?",
+        "",
+        "The same 466 MuSiQue subquestions probe two free-answer prompts and a four-choice recognition check. The alternate prompt changes the instruction, keeping the question verbatim. The lookup uses keywords written by the model against a local index of question and answer entries. A supported answer requires finding the correct entry and answering correctly. A separate fictional revision tests whether the model follows a supplied change. A score drop can reflect a format error or suppression, so these counts cannot by themselves demonstrate erasure.",
+        "",
+        "| Model | Closed | Both prompts | Recognition | Found entry | Supported | Follows revision |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name, title in NAMES.items():
+        path = result(name, "facts")
+        if not path.exists():
+            continue
+        rows = load(path)["rows"]
+        assert len(rows) == 466
+        counts = [
+            sum(r[k] for r in rows) for k in ("closed", "choice", "query", "changed")
+        ]
+        counts.insert(1, sum(r["closed"] and r["alternate"] for r in rows))
+        counts.insert(4, sum(r["query"] and r["read"] for r in rows))
+        lines.append(f"| {title} | " + " | ".join(map(str, counts)) + " |")
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    Path("reports/inquiry.md").write_text(report())

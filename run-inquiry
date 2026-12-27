@@ -1,0 +1,27 @@
+#!/bin/bash
+# Run local jobs serially. A complete step can be resumed after an interruption.
+set -euo pipefail
+cd "$(dirname "$0")"
+root=.local/results/inquiry
+lab=.local/core/teacher_transfer
+mkdir -p "$root"
+if ! test -f "$root/teacher-facts.json"; then
+    ./vllm-run teacher_inquiry.py > "$root/teacher-resume.log" 2>&1
+fi
+run_one() {
+    local arm="$1" seed="$2" label="iq_${1}_${2}"
+    if [[ "$arm" != baseline && ! -e "$lab/$label/export.json" ]]; then
+        ./torch-run inquiry_fit.py "$arm" --seed "$seed" > "$root/$label-train.log" 2>&1
+    fi
+    if ! test -e "$root/$label/previous.json"; then
+        ./torch-run inquiry_fit.py "$arm" --seed "$seed" --validate > "$root/$label-eval.log" 2>&1
+    fi
+}
+for arm in baseline program teacher answers verified; do run_one "$arm" 1917; done
+for arm in program teacher answers; do run_one "$arm" 7093; done
+for arm in baseline program teacher answers verified; do
+    label="iq_${arm}_1917"
+    if ! test -e "$root/$label/facts.json"; then
+        ./torch-run inquiry_fit.py "$arm" --validate --parts confirm archive facts > "$root/$label-guard.log" 2>&1
+    fi
+done

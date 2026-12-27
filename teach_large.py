@@ -6,14 +6,14 @@ from infer import Teacher, path_for
 
 
 class LargeTeacher(Teacher):
-    def __init__(self):
+    def __init__(self, context=512):
         from vllm import LLM
 
         self.thinking = False
         self.model = LLM(
             model=str(path_for("teacher")),
             trust_remote_code=True,
-            max_model_len=512,
+            max_model_len=context,
             max_num_seqs=48,
             max_num_batched_tokens=3072,
             gpu_memory_utilization=0.80,
