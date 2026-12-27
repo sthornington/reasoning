@@ -2,6 +2,14 @@
 
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
+## Compression changed when the model looks for evidence
+
+The [missing-source test](reports/cognition.md#can-the-model-decide-which-records-are-missing) gives each model the same card catalog and frozen USGS observations. On 24 questions that supply the card and omit the observation, the trained 3.22B file made **24 correct web requests**. The 13.3% smaller sorted file made **one**. In the other 23 cases it submitted an answer without the required observation. At this 24-token deadline, the trained file completed 10 of 12 opposite comparison pairs. The smaller file completed zero.
+
+Supplying both records reversed the ranking. The trained file got seven pairs with no extra calls, and the sorted file got nine. When the catalog card was missing, neither retrieved it correctly. This isolates one ability lost during compression and another already missing before compression.
+
+The [three-bit edits](reports/cognition.md#can-three-bit-weights-preserve-a-changed-decision) held storage fixed. Fitting the response to a changed input changed 7,475 weight values and lowered the calibration objective by 0.17% on average across layers. On the separate 96-start test it recovered one of the 12 lost sets and dropped one previously shared success. None of the three edits restored web requests in the missing-source test. Reducing a local projection error by a small amount gave little control over which decisions survived.
+
 ## How far are we from the teacher?
 
 The [120B teacher with deliberation](reports/cognition.md#how-much-generation-did-the-decision-take) solved all 192 questions on the first 16 maps. All **48 sets of four** were correct. At the 24-token deadline in direct mode it solved 74 questions and two complete sets. The change involves both the reasoning mode and the output limit. The teacher finished every reply under both limits.

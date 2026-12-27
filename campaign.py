@@ -189,10 +189,13 @@ def plan():
     import bit_map
     import bit_patch
     import channel_order
+    import code_deploy
+    import code_fit
     import contrast_width
     import deadline_extension
     import drift_fit
     import entry_rule
+    import evidence_choice
     import ffn_order
     import ffn_response
     import interchange_export
@@ -725,12 +728,31 @@ def plan():
                                 j for j in positions if not j.key.endswith("-teacher")
                             )
                             fixed.extend(j for j in repairs if j.key in reserve_first)
+                            fixed.append(code_fit.job())
+                            corrections = list(code_deploy.jobs())
+                            fixed.extend(
+                                j for j in corrections if j.key.endswith("-matched")
+                            )
+                            fixed.extend(
+                                j for j in corrections if j.key.endswith("-direct")
+                            )
+                            tools = list(evidence_choice.jobs())
+                            fixed.extend(
+                                j
+                                for j in tools
+                                if j.key == "choice-snapshot"
+                                or j.key.endswith("-direct")
+                            )
                             # Check transfer to interactive tasks at the trained width.
                             early_live = {
                                 "live-selective-core-full-reserve",
                                 "live-selective-core-selective-reserve",
                             }
                             fixed.extend(j for j in selective if j.key in early_live)
+                            fixed.extend(j for j in tools if j.key == "choice-teacher")
+                            fixed.extend(
+                                j for j in tools if j.key.endswith("-deliberating")
+                            )
                             fixed.extend(
                                 j for j in trained if j.key.startswith("live-")
                             )
@@ -750,6 +772,9 @@ def plan():
                             )
                             fixed.extend(
                                 j for j in extended if j.key != "moving-long-inputs"
+                            )
+                            fixed.extend(
+                                j for j in corrections if j.key.startswith("live-")
                             )
                             route_deadlines = list(long_routes.jobs())
                             route_priority = {
@@ -1102,6 +1127,8 @@ def step():
         result = subprocess.run(
             job.command, stdout=out, stderr=subprocess.STDOUT, check=False
         )
+    # Preserve operator updates to unrelated retries while a long job is running.
+    failures = json.loads(FAILURES.read_text()) if FAILURES.exists() else {}
     if result.returncode != 0 or not ready(job.marker):
         failures[job.key] = {
             "tries": failures.get(job.key, {}).get("tries", 0) + 1,

@@ -65,6 +65,8 @@ def screen():
     from bit_cpu_report import report as cpu_precision
     from bit_report import report as bit_budget
     from capped_answers import results as reserved
+    from choice_report import report as source_selection
+    from code_report import report as projection_codes
     from contrast_report import report as matched_narrowing
     from deadline_extension import report as extended_deadlines
     from depth_report import results as stops
@@ -259,6 +261,8 @@ def screen():
             *matched_narrowing(),
             *selective_updates(),
             *trained_results(),
+            *projection_codes(),
+            *source_selection(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

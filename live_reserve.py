@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from functools import lru_cache
 
 import answer_reserve as reserve
+import code_fit as codes
 import contrast_width as contrast
 import ffn_order
 import ffn_residual
@@ -67,10 +68,11 @@ STUDENTS.update({k: selective.edit.name(*v) for k, v in selective.ROLES.items()}
 
 
 STUDENTS.update(dict.fromkeys(trained.KEYS, trained.SOURCE))
+STUDENTS.update(dict.fromkeys(codes.KEYS, trained.SOURCE))
 
 
 def portable_format(role):
-    if role in trained.KEYS:
+    if role in trained.KEYS or role in codes.KEYS:
         return role
     if role not in STUDENTS:
         raise ValueError("Unknown portable checkpoint")
@@ -423,6 +425,14 @@ def trials(policies):
                     logic_deploy.tools.done(logic_deploy.key(source, arm)),
                 ]
             )
+        elif role in codes.KEYS:
+            requires.extend(
+                [
+                    codes.DONE,
+                    path("distilled-energy", "reserve"),
+                    selective.trace.tool.done(role),
+                ]
+            )
         elif role in trained.KEYS:
             requires.extend(
                 [
@@ -496,6 +506,7 @@ if __name__ == "__main__":
             *NARROW,
             *selective.ROLES,
             *trained.KEYS,
+            *codes.KEYS,
         ),
     )
     p.add_argument("mode", choices=MODES, nargs="?")

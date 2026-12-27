@@ -1553,6 +1553,7 @@ Both students use the 768-token deadline. Kept, lost and new compare against the
 | File | Pairs kept | Lost | New | Missed | Games kept | Lost | New | Missed | Seconds | GPU MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Empty slots | 63 | 4 | 2 | 33 | 20 | 3 | 0 | 4 | 378.1 | 3,690 |
+| Ranked corrections | 62 | 5 | 2 | 34 | 21 | 2 | 1 | 2 | 392.5 | 3,690 |
 
 | File | Skill | Kept | Lost | New | Missed | Teacher solved and lost | Teacher solved and gained |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -1564,6 +1565,14 @@ Both students use the 768-token deadline. Kept, lost and new compare against the
 | Empty slots | Riddles | 1 | 0 | 0 | 13 | 0 | 0 |
 | Empty slots | Grid rule | 4 | 1 | 0 | 2 | 1 | 0 |
 | Empty slots | Switch game | 20 | 3 | 0 | 4 | 3 | 0 |
+| Ranked corrections | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 |
+| Ranked corrections | Ordering | 14 | 0 | 2 | 0 | 0 | 2 |
+| Ranked corrections | Coordinates | 15 | 0 | 0 | 1 | 0 | 0 |
+| Ranked corrections | Corrections | 12 | 4 | 0 | 4 | 4 | 0 |
+| Ranked corrections | Logic | 0 | 0 | 0 | 14 | 0 | 0 |
+| Ranked corrections | Riddles | 1 | 0 | 0 | 13 | 0 | 0 |
+| Ranked corrections | Grid rule | 4 | 1 | 0 | 2 | 1 | 0 |
+| Ranked corrections | Switch game | 21 | 2 | 1 | 2 | 2 | 1 |
 
 ### Which changed activations should survive narrowing?
 
@@ -1898,6 +1907,156 @@ These independent 24-token responses compare each file to the trained Q4 parent.
 | Activation energy | Search | 0 | 0 | 0 | 0 | 0 | 3,066 | 6.10 |
 | Activation energy | Search with example | 0 | 0 | 0 | 0 | 0 | 3,066 | 6.10 |
 | Activation energy | Short pairs | 6 | 6 | 5 | 1 | 1 | 3,066 | 6.10 |
+
+## Can three-bit weights preserve a changed decision?
+
+Take the trained Q4 file as the reference. [Adjust signed levels](ACTIVATIONS.md#can-we-change-individual-three-bit-values-to-preserve-a-decision) in the sorted Q3_K projections. The number of parameters, all scales and all unrelated weights stay fixed. All three fits use the same inputs. Output fit minimizes the projection error on each input. Changed input adds the error on the difference between matched inputs. Unrelated pairs uses deliberately mismatched differences.
+
+Count individual codes that differ after six rounds, excluding padding. Reduction is the mean fractional drop in each layer’s own calibration objective. Different objectives do not have a common scale.
+
+| Edit | Levels changed | Share | Reduction | File bytes |
+|---|---:|---:|---:|---:|
+| Output fit | 3,830 | 0.001% | 0.24% | 1,858,489,248 |
+| Changed input | 7,475 | 0.001% | 0.17% | 1,858,489,248 |
+| Unrelated pairs | 31,034 | 0.005% | 0.32% | 1,858,489,248 |
+
+On independent examples, compare the next-token distribution to the trained Q4 reconstruction. TV is the mean total variation. Change error measures how far the difference between two predictions moves away from its reference. Lower is better for both. Improved counts pairs with less change error than the sorted version. Agree counts individual top-token matches. Work uses both questions with each generated prefix at up to 16 and 48 tokens, so these observations share questions.
+
+The BF16 reconstruction uses the original channel order. Each intervention on all 26 projection outputs reproduced the physical weight edit and passed rollback checks. The following deployment tests use the packed files in their actual sorted order.
+
+| Edit | Input | TV | Change error | Improved | Pairs | Agree |
+|---|---|---:|---:|---:|---:|---:|
+| Sorted file | Routes | 0.12999 | 0.10944 | – | 48 | 82/96 |
+| Sorted file | Evidence | 0.10603 | 0.05156 | – | 48 | 88/96 |
+| Sorted file | Work | 0.07684 | 0.00432 | – | 64 | 125/128 |
+| Output fit | Routes | 0.13047 | 0.11197 | 21 | 48 | 83/96 |
+| Output fit | Evidence | 0.11051 | 0.05471 | 18 | 48 | 87/96 |
+| Output fit | Work | 0.07693 | 0.00618 | 31 | 64 | 125/128 |
+| Changed input | Routes | 0.13032 | 0.11188 | 17 | 48 | 83/96 |
+| Changed input | Evidence | 0.11296 | 0.05390 | 17 | 48 | 87/96 |
+| Changed input | Work | 0.07696 | 0.00577 | 19 | 64 | 125/128 |
+| Unrelated pairs | Routes | 0.13614 | 0.11683 | 22 | 48 | 82/96 |
+| Unrelated pairs | Evidence | 0.11717 | 0.05485 | 21 | 48 | 85/96 |
+| Unrelated pairs | Work | 0.07945 | 0.00397 | 40 | 64 | 125/128 |
+
+### How many lost decisions did the new values recover?
+
+On the repeated matched corrections, the trained Q4 model solved 75 sets of six. The sorted file kept 63 and missed 12. Shared counts Q4 successes still present, Recovered counts previously missing Q4 sets, and Dropped counts previously shared sets now lost. Lost and New compare against every sorted-file success.
+
+| Edit | Exact /576 | Sets /96 | Shared | Recovered | Dropped | Lost | New |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Sorted file | 519 | 69 | 63 | 0 | 0 | 0 | 0 |
+| Output fit | 519 | 70 | 63 | 0 | 0 | 0 | 1 |
+| Changed input | 518 | 68 | 63 | 1 | 1 | 2 | 1 |
+| Unrelated pairs | 516 | 69 | 63 | 0 | 0 | 0 | 0 |
+
+Resample 32 whole maps for exploratory intervals on the change in complete sets. Up and Down count maps with more or fewer complete starts than the sorted file.
+
+| Edit | Kept | Lost | New | Up | Down | Net pp | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Output fit | 69 | 0 | 1 | 1 | 0 | +1.04 | +0.00 to +3.12 |
+| Changed input | 67 | 2 | 1 | 1 | 2 | -1.04 | -5.21 to +2.08 |
+| Unrelated pairs | 69 | 0 | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+
+### Do any gains survive across tasks?
+
+The first comparison allows 24 tokens per reply. Read supplies both records. Search requires the student to use the tools. Shared, Recovered and Dropped track successes from the trained Q4 parent. Lost and New cover all successes before and after the code changes.
+
+| Edit | Task | Parent | Sorted | Edited | Shared | Recovered | Dropped | Lost | New |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Output fit | Routes | 270 | 265 | 265 | 260 | 1 | 0 | 1 | 1 |
+| Output fit | Read | 19 | 21 | 21 | 19 | 0 | 0 | 0 | 0 |
+| Output fit | Search | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Output fit | Search with example | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Output fit | Short pairs | 6 | 6 | 5 | 5 | 0 | 0 | 1 | 0 |
+| Changed input | Routes | 270 | 265 | 266 | 260 | 1 | 0 | 1 | 2 |
+| Changed input | Read | 19 | 21 | 21 | 19 | 0 | 0 | 0 | 0 |
+| Changed input | Search | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Changed input | Search with example | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Changed input | Short pairs | 6 | 6 | 5 | 5 | 0 | 0 | 1 | 0 |
+| Unrelated pairs | Routes | 270 | 265 | 263 | 259 | 0 | 0 | 2 | 0 |
+| Unrelated pairs | Read | 19 | 21 | 21 | 19 | 0 | 0 | 0 | 0 |
+| Unrelated pairs | Search | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Unrelated pairs | Search with example | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Unrelated pairs | Short pairs | 6 | 6 | 5 | 5 | 0 | 0 | 1 | 0 |
+
+GPU MiB totals reported model, cache and compute buffers. Seconds sums the 288 route calls with no timing for partial runs. These are single observations under varying background load.
+
+| Edit | GPU MiB | Seconds |
+|---|---:|---:|
+| Sorted file | 3,066.0 | 6.10 |
+| Output fit | 3,066.0 | 5.91 |
+| Changed input | 3,066.0 | 6.08 |
+| Unrelated pairs | 3,066.0 | 6.13 |
+
+## Can the model decide which records are missing?
+
+Use the same 12 exhibit cards and [USGS catalog](https://earthquake.usgs.gov/fdsnws/event/1/) snapshot for all models. [Vary the evidence already supplied](ACTIVATIONS.md#can-the-model-identify-which-source-is-missing) and let the model choose the calls. The system describes the tools without giving an order. Public source records were used previously. The four-way prompt comparison is new.
+
+Each pair requires correct answers to both opposite comparisons, with the correct card number and magnitude. Require exactly the missing calls in a justified order. All four requires success with all four starting records for the same exhibit. Calls and unfinished replies cover 96 decisions per file and budget.
+
+| Limit | Model | Both /12 | Catalog /12 | Web /12 | Read /12 | All four /12 | Calls | Cut |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Before training | 0 | 0 | 6 | 5 | 0 | 35 | 0 |
+| 24 | Trained Q4 | 0 | 0 | 10 | 7 | 0 | 24 | 0 |
+| 24 | Sorted file | 0 | 0 | 0 | 9 | 0 | 1 | 0 |
+| 24 | Output fit | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | Changed input | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | Unrelated pairs | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
+
+First requires the appropriate first action and argument, or an answer in the reading condition. Evidence counts decisions where the model obtained every missing record. It starts at 24 for the reading control. Correct counts grounded answers even with extra calls. Minimal excludes unnecessary calls. Pairs requires both minimal successes.
+
+| Limit | Model | Missing | First /24 | Evidence /24 | Correct /24 | Minimal /24 | Cut | Pairs /12 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Before training | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Before training | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Before training | Web | 24 | 24 | 18 | 18 | 0 | 6 |
+| 24 | Before training | Read only | 23 | 24 | 18 | 17 | 0 | 5 |
+| 24 | Trained Q4 | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Trained Q4 | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Trained Q4 | Web | 24 | 24 | 22 | 22 | 0 | 10 |
+| 24 | Trained Q4 | Read only | 24 | 24 | 19 | 19 | 0 | 7 |
+| 24 | Sorted file | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Sorted file | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Sorted file | Web | 1 | 1 | 1 | 1 | 0 | 0 |
+| 24 | Sorted file | Read only | 24 | 24 | 21 | 21 | 0 | 9 |
+| 24 | Output fit | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Output fit | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Output fit | Web | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Output fit | Read only | 24 | 24 | 21 | 21 | 0 | 9 |
+| 24 | Changed input | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Changed input | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Changed input | Web | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Changed input | Read only | 24 | 24 | 21 | 21 | 0 | 9 |
+| 24 | Unrelated pairs | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Unrelated pairs | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Unrelated pairs | Web | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Unrelated pairs | Read only | 24 | 24 | 21 | 21 | 0 | 9 |
+
+Compare complete pairs. Missed counts teacher pairs lost at the same limit. A dash indicates a pending teacher run.
+
+| Limit | From | To | Missing | Kept | Lost | New | Missed |
+|---:|---|---|---|---:|---:|---:|---:|
+| 24 | Before training | Trained Q4 | Catalog and web | 0 | 0 | 0 | – |
+| 24 | Before training | Trained Q4 | Catalog | 0 | 0 | 0 | – |
+| 24 | Before training | Trained Q4 | Web | 6 | 0 | 4 | – |
+| 24 | Before training | Trained Q4 | Read only | 5 | 0 | 2 | – |
+| 24 | Trained Q4 | Sorted file | Catalog and web | 0 | 0 | 0 | – |
+| 24 | Trained Q4 | Sorted file | Catalog | 0 | 0 | 0 | – |
+| 24 | Trained Q4 | Sorted file | Web | 0 | 10 | 0 | – |
+| 24 | Trained Q4 | Sorted file | Read only | 4 | 3 | 5 | – |
+| 24 | Sorted file | Output fit | Catalog and web | 0 | 0 | 0 | – |
+| 24 | Sorted file | Output fit | Catalog | 0 | 0 | 0 | – |
+| 24 | Sorted file | Output fit | Web | 0 | 0 | 0 | – |
+| 24 | Sorted file | Output fit | Read only | 9 | 0 | 0 | – |
+| 24 | Sorted file | Changed input | Catalog and web | 0 | 0 | 0 | – |
+| 24 | Sorted file | Changed input | Catalog | 0 | 0 | 0 | – |
+| 24 | Sorted file | Changed input | Web | 0 | 0 | 0 | – |
+| 24 | Sorted file | Changed input | Read only | 9 | 0 | 0 | – |
+| 24 | Sorted file | Unrelated pairs | Catalog and web | 0 | 0 | 0 | – |
+| 24 | Sorted file | Unrelated pairs | Catalog | 0 | 0 | 0 | – |
+| 24 | Sorted file | Unrelated pairs | Web | 0 | 0 | 0 | – |
+| 24 | Sorted file | Unrelated pairs | Read only | 9 | 0 | 0 | – |
 
 ## Why do logic decisions still fail?
 

@@ -185,6 +185,12 @@ class Portable:
 
 
 def export_info(name, fmt):
+    if fmt.startswith("codes-"):
+        import code_fit as c
+
+        if name != c.trained.SOURCE:
+            raise ValueError("Unexpected projection source")
+        return c.checked(c.KEYS[fmt])
     if fmt.startswith("distilled-"):
         import trained_order as trained
 

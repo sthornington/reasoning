@@ -6,6 +6,7 @@ import random
 from functools import cache
 from string import ascii_uppercase
 
+import code_fit as codes
 import portable_reasoning as pr
 import relay_study as r
 import selective_deploy as d
@@ -143,6 +144,8 @@ def marker(k, mode):
 def fingerprint(k):
     if k == "teacher":
         return path_for("teacher").name
+    if k in codes.KEYS:
+        return codes.checked(codes.KEYS[k])["sha256"]
     if k in trained.KEYS:
         return trained.checked(trained.KEYS[k])["sha256"]
     if k in PARENTS:
@@ -185,13 +188,19 @@ def teacher():
     write(TEACHER, {m: digest(checked("teacher", m)) for m in r.MODES})
 
 
-def run_student(k, mode, ids, ps, root, split):
-    fp = fingerprint(k)
-    file = (
-        trained.path(trained.KEYS[k])
+def student_file(k):
+    return (
+        codes.path(codes.KEYS[k])
+        if k in codes.KEYS
+        else trained.path(trained.KEYS[k])
         if k in trained.KEYS
         else LAB / STUDENTS[k] / "portable" / (d.FMT + ".gguf")
     )
+
+
+def run_student(k, mode, ids, ps, root, split):
+    fp = fingerprint(k)
+    file = student_file(k)
     if checksum(file) != fp:
         raise ValueError("Wrong student")
     with (
