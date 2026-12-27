@@ -30,6 +30,35 @@ BUDGET = reserve.BUDGET
 STUDENTS = {"core": name("core"), "small": SOURCE}
 LABELS = {"teacher": "120B", "core": "3.22B Q4", "small": "1.96B Q4"}
 MODES = ("ordinary", "reserve")
+# Freeze the precision comparisons before seeing their first development sweep.
+PRECISION = {
+    "wide": "3.43B Q4",
+    "aligned": "3.43B aligned Q2",
+    "mapped": "3.43B mapped",
+    "random": "3.43B random",
+    "weak": "3.43B weak",
+    "shuffled": "3.43B shuffled Q2",
+}
+LABELS.update(PRECISION)
+STUDENTS.update(dict.fromkeys(PRECISION, name("wide")))
+
+
+def portable_format(role):
+    if role not in STUDENTS:
+        raise ValueError("Unknown portable checkpoint")
+    return FMT if role in ("core", "small", "wide") else "budget-" + role
+
+
+def model_id(role):
+    if role == "teacher":
+        return expected_id(role)
+    info = pr.export_info(STUDENTS[role], portable_format(role))
+    if role in PRECISION:
+        import bit_deploy
+
+        if info != bit_deploy.config(role)["weights"]:
+            raise ValueError("Wrong precision checkpoint")
+    return info["sha256"]
 
 
 @lru_cache(maxsize=1)
@@ -104,9 +133,7 @@ def spec(role, mode):
         "cases": digest(fresh()),
         "layouts": digest((GAME, layouts())),
         "controller": [reserve.CAP, reserve.END, reserve.LIMIT],
-        "model": expected_id(role)
-        if leader
-        else pr.export_info(STUDENTS[role], FMT)["sha256"],
+        "model": model_id(role),
     }
 
 
@@ -123,7 +150,7 @@ def runner(plan):
             for text, n, done in t.generate(qs, BUDGET)
         ]
         return
-    gguf = LAB / STUDENTS[role] / "portable" / (FMT + ".gguf")
+    gguf = LAB / STUDENTS[role] / "portable" / (portable_format(role) + ".gguf")
     if checksum(gguf) != plan["model"]:
         raise ValueError("Changed checkpoint")
     logfile = path(role, plan["mode"]).with_suffix(".log")
@@ -292,13 +319,25 @@ def jobs():
         ("./torch-run", "live_reserve.py", "inputs"),
         (pr.TOKENS,),
     )
-    for role, mode in [
-        ("core", "ordinary"),
-        ("core", "reserve"),
-        ("teacher", "ordinary"),
-        ("small", "ordinary"),
-        ("small", "reserve"),
-    ]:
+    yield from trials(
+        [
+            ("core", "ordinary"),
+            ("core", "reserve"),
+            ("teacher", "ordinary"),
+            ("small", "ordinary"),
+            ("small", "reserve"),
+        ]
+    )
+
+
+def precision_jobs():
+    yield from trials((role, mode) for role in PRECISION for mode in MODES)
+
+
+def trials(policies):
+    from campaign import Work
+
+    for role, mode in policies:
         leader = role == "teacher"
         cmd = (
             ("./vllm-run", "memory_watch.py")
@@ -307,7 +346,14 @@ def jobs():
         )
         requires = [INPUTS]
         if not leader:
-            requires.append(LAB / STUDENTS[role] / "portable" / (FMT + ".json"))
+            requires.append(
+                LAB / STUDENTS[role] / "portable" / (portable_format(role) + ".json")
+            )
+        if role in PRECISION:
+            import bit_deploy
+
+            requires.append(bit_deploy.tool.done(bit_deploy.key(role)))
+            requires.append(path("teacher", "ordinary"))
         if mode == "reserve":
             requires.append(path(role, "ordinary"))
         yield Work(

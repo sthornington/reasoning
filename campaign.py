@@ -610,6 +610,7 @@ def plan():
                                 and j.key != baseline_long
                             )
                             fixed.extend(long_routes.jobs())
+                            fixed.extend(live_reserve.precision_jobs())
                             fixed.extend(deadline_extension.jobs())
                             budget_files = {
                                 f"reason-gguf-{n}-Q4_K_M-deliberating"

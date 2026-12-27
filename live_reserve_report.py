@@ -23,6 +23,9 @@ def game_stages(games):
 
 def report():
     rows = []
+    transitions = []
+    successful = {}
+    retention = []
     skills = []
     comparisons = []
     stages = []
@@ -38,6 +41,7 @@ def report():
             saved = {k for k, v in pairs.items() if v}
             games = {r["uid"] for r in data["games"] if r["correct"]}
             stages.append(row(title, mode, *game_stages(data["games"])))
+            successful[role, mode] = (saved, games)
             if role == "teacher":
                 teacher = (saved, games)
 
@@ -66,11 +70,27 @@ def report():
                 )
             )
             if mode == "ordinary":
-                original = saved, games
+                original = saved, games, data["rows"]
                 continue
             if original is None:
                 raise ValueError("Missing independent ordinary run")
-            before, previous_games = original
+            before, previous_games, prior = original
+            matched = list(zip(prior, data["rows"], strict=True))
+            first_timeouts = [v for u, v in matched if not u["done"]]
+            transitions.append(
+                row(
+                    title,
+                    len(first_timeouts),
+                    sum(x["done"] for x in first_timeouts),
+                    sum(x["correct"] for x in first_timeouts),
+                    sum(
+                        u["done"] and not u["correct"] and v["correct"]
+                        for u, v in matched
+                    ),
+                    sum(u["correct"] and not v["correct"] for u, v in matched),
+                    sum(u["correct"] and v["correct"] for u, v in matched),
+                )
+            )
             delta = [100 * (int(k in saved) - int(k in before)) for k in pairs]
             comparisons.append(
                 row(
@@ -124,9 +144,41 @@ def report():
             "|---|---:|---:|---:|---|---:|---:|",
             *comparisons,
             "",
+            "The two runs can follow different paths. Of the individual questions that timed out in the ordinary run, how many finished and how many were correct with a deadline? The next three columns count changes among previously finished answers. Games are separate.",
+            "",
+            "| Model | Earlier cut | Now finished | Now right | Wrong to right | Right lost | Right kept |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+            *transitions,
+            "",
             "| Model | Skill | Ordinary /16 | Reserve /16 | Gained | Lost | Missing |",
             "|---|---|---:|---:|---:|---:|---:|",
             *skills,
             "",
         ]
+    for role, ref in [
+        ("small", "core"),
+        *((a, "wide") for a in study.PRECISION if a != "wide"),
+    ]:
+        for mode in study.MODES:
+            if (ref, mode) not in successful or (role, mode) not in successful:
+                continue
+            metrics = []
+            for left, right in zip(
+                successful[ref, mode], successful[role, mode], strict=True
+            ):
+                metrics.extend(
+                    (len(left & right), len(left - right), len(right - left))
+                )
+            retention.append(row(study.LABELS[ref], study.LABELS[role], mode, *metrics))
+    if retention:
+        out.extend(
+            [
+                "Under a fixed policy, how many successes of each starting file did the smaller file keep, lose or add? The 1.96B model starts from 3.22B. The precision edits all start from the same 3.43B model.",
+                "",
+                "| Source | File | Policy | Pairs kept | Lost | New | Games kept | Lost | New |",
+                "|---|---|---|---:|---:|---:|---:|---:|---:|",
+                *retention,
+                "",
+            ]
+        )
     return out

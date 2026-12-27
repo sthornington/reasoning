@@ -1,5 +1,6 @@
 """Build reloaded, byte-verified, size-matched GGUF precision interventions."""
 
+import fcntl
 import os
 
 import bit_calibrate as b
@@ -78,6 +79,12 @@ def build(arm, models):
 
 
 def run():
+    with (b.BASE / "patch.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        run_locked()
+
+
+def run_locked():
     models, _ = t.books()
     result = {arm: build(arm, models) for arm in m.EDITS}
     if len({v["bytes"] for v in result.values()}) != 1:

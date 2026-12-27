@@ -149,9 +149,45 @@ class Policy(unittest.TestCase):
                     live.run("core", mode)
                 self.assertIn("No differences observed", " ".join(summary.report()))
                 live.run("teacher", "ordinary")
+                for role in ("wide", "mapped", "small"):
+                    for mode in live.MODES:
+                        live.path(role, mode).with_suffix(".log").touch()
+                        live.run(role, mode)
                 lines = summary.report()
                 self.assertIn("| 3.22B Q4 | Arithmetic | 0 | 0 | 0 | 0 | 0 |", lines)
+                self.assertIn(
+                    "| 3.22B Q4 | 1.96B Q4 | ordinary | 0 | 0 | 0 | 0 | 0 | 0 |", lines
+                )
+                self.assertIn(
+                    "| 3.43B Q4 | 3.43B mapped | reserve | 0 | 0 | 0 | 0 | 0 | 0 |",
+                    lines,
+                )
                 self.assertNotIn(live.fresh()[0].prompt, " ".join(lines))
+                from publish import live_chart
+
+                chart = live_chart("\n".join(lines))
+                self.assertIn("3.22B deadline", chart)
+                self.assertIn("1.96B deadline", chart)
+                self.assertIn("120B teacher", chart)
+                self.assertNotIn(live.fresh()[0].prompt, chart)
+                self.assertEqual(live_chart(""), "")
+
+    def test_precision_controls(self):
+        import bit_deploy as d
+
+        tests = list(live.precision_jobs())
+        self.assertEqual(len(tests), 2 * len(d.ARMS))
+        self.assertEqual(set(live.PRECISION), set(d.ARMS))
+        for arm in d.ARMS:
+            self.assertEqual(live.portable_format(arm), d.fmt(arm))
+            for mode in live.MODES:
+                task = next(j for j in tests if j.key == f"live-{arm}-{mode}")
+                self.assertIn(live.path("teacher", "ordinary"), task.requires)
+                self.assertIn(d.tool.done(d.key(arm)), task.requires)
+                if mode == "reserve":
+                    self.assertIn(live.path(arm, "ordinary"), task.requires)
+        self.assertEqual(live.portable_format("core"), d.FMT)
+        self.assertEqual(live.portable_format("small"), d.FMT)
 
     def test_fresh_prompts_and_dependencies(self):
         self.assertEqual(len(live.fresh()), 224)

@@ -215,6 +215,8 @@ def compression_chart():
 def dispatch_line(state):
     """Render a dispatch snapshot using fixed descriptions and counts only."""
     titles = {
+        "precision-map": "Mapping the effect of precision in 26 layers",
+        "precision-edits": "Verifying three equal-size files",
         "matched-core-deliberating": "3.22B Q4 · reasoning and games",
         "matched-wide-direct": "3.43B Q4 · short answers and games",
         "matched-wide-deliberating": "3.43B Q4 · reasoning and games",
@@ -234,6 +236,9 @@ def dispatch_line(state):
         "deadline-small": "1.96B Q4 · extended reasoning",
     }
     categories = {
+        "precision-direct-": "Fixed storage · tools and short answers",
+        "precision-long-": "Fixed storage · reasoning and games",
+        "live-": "Fresh reasoning and games · answer policies",
         "trace-long-": "Compressed Q4 · reasoning and games",
         "trace-direct-": "Compressed Q4 · tools and short answers",
         "trace-convert-": "Exporting compressed weights to Q4",
@@ -478,6 +483,46 @@ def channel_comparison(report):
     <p class="caption">Below the 120B reference, each row uses the same 2.45B student reordered before Q4 export. Each file occupies 1.55 GB. <a href="cognition.html#which-teacher-decisions-survive-under-the-same-instructions">Inspect retrieval and reading →</a> &nbsp; <a href="cognition.html#can-reordering-channels-protect-reasoning-during-compression">See how the weights changed →</a></p></figure>"""
 
 
+def live_chart(report):
+    header = "| Model | Policy | Right /224 | Pairs /112 | Missing | Games /24 | Missing games | Cut | Forced | Tokens | Seconds | GPU MiB |"
+    rows = report.partition(header)[2].partition("\n\n")[0]
+    labels = {
+        ("120B", "ordinary"): "120B teacher",
+        ("3.22B Q4", "ordinary"): "3.22B ordinary",
+        ("3.22B Q4", "reserve"): "3.22B deadline",
+        ("1.96B Q4", "ordinary"): "1.96B ordinary",
+        ("1.96B Q4", "reserve"): "1.96B deadline",
+    }
+    scores = {}
+    for line in rows.splitlines():
+        if not line.startswith("| "):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        key = tuple(cells[:2])
+        if key in labels:
+            pairs, games = int(cells[3]), int(cells[5])
+            if key in scores or not 0 <= pairs <= 112 or not 0 <= games <= 24:
+                raise ValueError("Invalid live results")
+            scores[key] = (pairs, games)
+    if ("3.22B Q4", "reserve") not in scores:
+        return ""
+    plots = []
+    for i, (title, total) in enumerate(
+        [("Reasoning pairs /112", 112), ("Games won /24", 24)]
+    ):
+        bars = []
+        for key, label in labels.items():
+            if key in scores:
+                value = scores[key][i]
+                bars.append(
+                    f'<div class="bar"><span>{label}</span><div><b style="width:{value * 100 / total:.2f}%"></b></div><strong>{value}</strong></div>'
+                )
+        plots.append(f'<div class="plot"><h3>{title}</h3>{"".join(bars)}</div>')
+    return f"""<figure class="fresh compression"><figcaption>Fresh questions and games</figcaption>
+<div class="charts">{"".join(plots)}</div>
+<p class="caption">Each reply gets 768 tokens. The deadline sets aside the last 27 for an answer when needed. Both runs of each student use the same weights. Earlier experiments below used different cases. <a href="cognition.html#does-reserving-the-answer-work-on-fresh-questions">See the losses, timing and game moves →</a></p></figure>"""
+
+
 def retention_chart(report):
     """Show only completed runs, on the same set of teacher successes."""
     header = "| Student | 192 | 384 | 576 | 768 | Kept | Time | Wrong | Both | Ceiling | Games /24 |"
@@ -552,7 +597,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
-<a href="inquiry.html#when-does-the-student-have-enough-information-to-answer">Replay results →</a> &nbsp;
+<a href="inquiry.html#what-changed-in-the-live-test">Live results →</a> &nbsp;
 <a href="cognition.html#how-much-of-the-reasoning-gap-is-unfinished-work">Unfinished work →</a>
 <details><summary>More experiments</summary><div><a href="cognition.html#does-the-edit-preserve-unaided-thinking">Unaided comparison →</a>
 <a href="cognition.html#does-revisiting-six-layers-help-complete-the-route">Repeating layers →</a>
@@ -569,6 +614,7 @@ def overview():
 <a href="cognition.html">Puzzles, games and research →</a>
 <a href="retention.html">Retention results →</a>
 <a href="inquiry.html">New reasoning and search tests →</a></div></details></section>
+{live_chart(Path("reports/cognition.md").read_text())}
 {retention_chart(Path("reports/cognition.md").read_text())}
 {channel_comparison(Path("reports/cognition.md").read_text())}
 {decision_comparison(Path("reports/cognition.md").read_text())}

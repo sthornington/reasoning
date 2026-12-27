@@ -1,8 +1,34 @@
 # Can the student conserve reasoning and tool use?
 
-Cutting the Q4 file from 2.14 GB to 1.26 GB cost most of the model’s route successes. The best of five smaller files solved 32 of 288 routes against 81 for the source. Reserving the last 27 tokens for an answer raised the 3.22B Q4 model from 41 to 67 reasoning pairs out of 112. The 3.43B file rose from 28 to 71. The teacher solved 96. On the same offline replay, the mixed 1.96B model rose from zero to just nine pairs. We are testing a live answer deadline on fresh questions.
+Giving the 3.22B model time to answer raised its score from 33 to 67 of 112 fresh reasoning pairs and from zero to 23 of 24 games. The weights and the 768-token limit stayed fixed. Logic stayed at zero. Compression still did serious damage in the original tests. The 1.96B mixed file solved zero pairs on its own and only nine with an offline answer deadline.
 
-Training took the 3.43B model from 22 to 39 correct reasoning pairs out of 112. The narrower 3.22B model solved 41 after the same training. The 120B teacher solved 96. Most of the measured improvement came with training. Neither student solved a complete logic pair, a riddle pair or a game.
+## What changed in the live test?
+
+The [fresh panel](reports/cognition.md#does-reserving-the-answer-work-on-fresh-questions) uses two independent launches of the same Q4 file. If the model is still working after 741 tokens, the controller supplies three tokens to open the answer field and allows up to 24 tokens for the answer. It has no access to the answer key, the teacher or future tokens.
+
+| Measure | Ordinary | Live deadline |
+|---|---:|---:|
+| Correct replies /224 | 84 | 147 |
+| Unfinished replies /224 | 122 | 1 |
+| Both replies correct /112 | 33 | 67 |
+| Games reaching two legal tests /24 | 0 | 24 |
+| Games won /24 | 0 | 23 |
+| Generated and inserted tokens | 164,430 | 191,060 |
+| Question calls, seconds | 342.4 | 333.6 |
+| Game calls, seconds | 41.3 | 103.8 |
+| GPU buffers, MiB | 3,961 | 3,961 |
+
+The deadline recovered 63 correct replies from the 122 timeouts. Every previously correct reply stayed correct. The gain of 34 pairs has an exploratory 95% interval of +22.32 to +38.39 percentage points. Of those 34 gains, 15 involved corrections and 12 involved ordering. Logic stayed at 0 of 16 and riddles at 1 of 16.
+
+In ordinary play 23 games timed out before the first move and one before the second. With a deadline the model made two legal tests in every game. It then had to infer the remaining mapping and choose a three-button sequence. The two runs took 383.7 and 437.4 seconds of generation. Playing through the games required more turns. The timings are single observations on the GB10. Some CPU work on conversions overlapped the ordinary run.
+
+This result changes how we interpret failure in a small model. A timeout can conceal a usable decision. We still need the 120B and 1.96B comparisons on the same new cases to measure how much survives compression.
+
+## What did the earlier tests show?
+
+Cutting the Q4 file from 2.14 GB to 1.26 GB cost most of the model’s route successes. The best of five smaller files solved 32 of 288 routes against 81 for the source. On the original 112 pairs, reserving the last 27 tokens in offline replay raised the 3.22B model from 41 to 67. The 3.43B file rose from 28 to 71. The teacher solved 96 on that panel. The identical 67 totals on the original and fresh panels cover different questions.
+
+In native precision with ordinary generation, training took the 3.43B model from 22 to 39 correct reasoning pairs out of 112. The narrower 3.22B model solved 41 after the same training. The 120B teacher solved 96. Most of the measured improvement came with training. Neither student solved a complete logic pair, a riddle pair or a game.
 
 Reordering the same 2.45B student before Q4 export changed which research decisions it could solve. With the original instructions and an example, the starting order solved 8 of 24. Grouping channels by their response to a changed premise gave 14. Grouping by activation energy gave just one. None of these orders preserved the larger model’s ability to reverse a decision under new conditions.
 
@@ -29,13 +55,17 @@ The [two sequential refits](reports/cognition.md#can-later-layers-compensate-for
 
 We are also testing whether the [same storage budget](reports/cognition.md#can-full-width-do-better-at-the-same-file-size) can buy better decisions if we keep all the channels but store individual weights with fewer bits. The reference for that test is the trained 3.43B checkpoint. It has a different starting score from the 3.22B model.
 
+The [first precision experiment](reports/cognition.md#which-projections-should-get-four-bits) found a repeatable effect on token scores. We tried higher precision at each of 26 feed-forward outputs and chose layers 4, 6, 10 and 11 on 12 training families. On 20 other families, the four changes together improved the correct letter’s advantage over the alternatives by 0.207 logit units. The random choice changed it by −0.063 and the four weakest by +0.003. Temporary changes to the activations and direct edits to the weights agreed. Both rollback checks passed.
+
+The mapped edit got 19 of 180 first tokens right, against nine before the edit, seven for random placement and 11 for weak placement. All four versions failed to get every start right on even one of the 60 triples. These are first-token tests with the quantized weights decoded into BF16. The teacher solved all 180 tasks with deliberation. The result suggests where precision can matter, but it falls far short of conserving the ability to follow the route.
+
 The [answer deadline](#when-does-the-student-have-enough-information-to-answer) is a separate change to inference. A longer route comparison will use the same 288 questions with the teacher’s 768-token cap. It will track losses against the source on identical cases. These are reused tasks.
 
 ## When does the student have enough information to answer?
 
 We [compared the two versions of each problem](reports/cognition.md#can-the-same-unfinished-work-support-a-final-answer) using the first 3.22B Q4 file. In the standard run, 111 questions reached a final response and 113 ran out of time. Each unfinished reply was still in the working field at 741 tokens. We then supplied three fixed tokens to open the answer field and allowed up to 24 answer tokens. We kept the other 111 replies unchanged.
 
-**The model answered 52 of the 113 unfinished questions correctly.** It gained 26 complete pairs and lost none. The net gain was 23.21 percentage points with an exploratory 95% interval of 15.18 to 31.25. Keeping all previously finished replies protected their scores by design. We spent additional computation to run the replay and have not yet measured the cost of doing this live.
+**The model answered 52 of the 113 unfinished questions correctly.** It gained 26 complete pairs and lost none. The net gain was 23.21 percentage points with an exploratory 95% interval of 15.18 to 31.25. Keeping all previously finished replies protected their scores by design. We spent additional computation to run the replay and measured the live cost separately above.
 
 | Skill | Ordinary /16 | Replay /16 | Teacher /16 | Teacher pairs still missing |
 |---|---:|---:|---:|---:|

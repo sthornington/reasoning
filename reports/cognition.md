@@ -941,16 +941,55 @@ Cut counts unfinished questions. Forced includes all calls that received markers
 | Model | Policy | Right /224 | Pairs /112 | Missing | Games /24 | Missing games | Cut | Forced | Tokens | Seconds | GPU MiB |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 3.22B Q4 | ordinary | 84 | 33 | – | 0 | – | 122 | 0 | 164,430 | 383.7 | 3,961 |
+| 3.22B Q4 | reserve | 147 | 67 | – | 23 | – | 1 | 177 | 191,060 | 437.4 | 3,961 |
 
 Every game ends in one of seven ways. Cut means the answer was unfinished at that move. Invalid means a finished response failed to name a new legal button. Wrong means the model tested two different buttons and gave an incorrect or unusable final sequence.
 
 | Model | Policy | First cut | First invalid | Second cut | Second invalid | Final cut | Wrong | Won |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | 3.22B Q4 | ordinary | 23 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 3.22B Q4 | reserve | 0 | 0 | 0 | 0 | 0 | 1 | 23 |
+
+Changes compare reserve with ordinary generation in the same file. The exploratory interval resamples 112 pairs 2,000 times.
+
+| Model | Pairs gained | Lost | Net pp | 95% interval | Games gained | Lost |
+|---|---:|---:|---:|---|---:|---:|
+| 3.22B Q4 | 34 | 0 | +30.36 | +22.32 to +38.39 | 23 | 0 |
+
+The two runs can follow different paths. Of the individual questions that timed out in the ordinary run, how many finished and how many were correct with a deadline? The next three columns count changes among previously finished answers. Games are separate.
+
+| Model | Earlier cut | Now finished | Now right | Wrong to right | Right lost | Right kept |
+|---|---:|---:|---:|---:|---:|---:|
+| 3.22B Q4 | 122 | 121 | 63 | 0 | 0 | 84 |
+
+| Model | Skill | Ordinary /16 | Reserve /16 | Gained | Lost | Missing |
+|---|---|---:|---:|---:|---:|---:|
+| 3.22B Q4 | Arithmetic | 14 | 16 | 2 | 0 | – |
+| 3.22B Q4 | Ordering | 2 | 14 | 12 | 0 | – |
+| 3.22B Q4 | Coordinates | 14 | 15 | 1 | 0 | – |
+| 3.22B Q4 | Corrections | 1 | 16 | 15 | 0 | – |
+| 3.22B Q4 | Logic | 0 | 0 | 0 | 0 | – |
+| 3.22B Q4 | Riddles | 1 | 1 | 0 | 0 | – |
+| 3.22B Q4 | Grid rule | 1 | 5 | 4 | 0 | – |
 
 ## Can full width do better at the same file size?
 
 The [full-width test](ACTIVATIONS.md#can-a-full-width-model-retain-more-intelligence-at-the-same-file-size) keeps all 3.43B parameters under the 1,255,136,160-byte limit set by the narrower Q4 file. Calibration recorded 25,902 training positions across 182 projections. Aligned and shuffled importance vectors each give a 1,228,004,352-byte file. Both use Q2_K for the projections and Q4_K for the tied embedding. Four Q4_K feed-forward outputs add 26,542,080 bytes. Only completed tests appear below.
+
+### Which projections should get four bits?
+
+The 120B teacher solved every development route. Each group of three questions changes one starting letter. We measure the correct first token’s logit minus the average for the other two correct letters. This cancels a fixed preference for any letter. Log P measures probability against the full vocabulary. Right counts first-token wins against the full vocabulary. Complete counts triples where every start is correct.
+
+Replacing one projection at a time improved this margin at 11 of 26 sites on the discovery set. The four largest signed effects determined the mapped edit. Weak selects the smallest absolute shifts. All three selections were frozen before comparing the joint effects on 20 separate families. Layer numbers start at zero. Deltas are against aligned Q2.
+
+| Placement | Layers | Margin Δ | Log P Δ | Right /36 | Complete /12 | Repeat margin Δ | Log P Δ | Right /180 | Complete /60 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Aligned Q2 | – | +0.0000 | +0.0000 | 3 | 0 | +0.0000 | +0.0000 | 9 | 0 |
+| Four mapped | 4, 10, 11, 6 | +0.2509 | -0.0274 | 4 | 0 | +0.2068 | +0.2383 | 19 | 0 |
+| Four random | 19, 0, 5, 25 | -0.0964 | -0.5790 | 2 | 0 | -0.0632 | -0.4279 | 7 | 0 |
+| Four weak | 22, 16, 0, 12 | +0.0000 | -0.0765 | 4 | 0 | +0.0026 | -0.0194 | 11 | 0 |
+
+These tests decode the stored weights into BF16 and use the native model for computation. Replacing layer outputs and replacing the weights gave identical aggregate measurements. We verified both rollbacks. The deployed runtime uses its own arithmetic. First-token predictions alone cannot establish task success.
 
 ### Reasoning under the same 768-token cap
 
