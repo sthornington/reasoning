@@ -79,6 +79,7 @@ def screen():
     from reserved_replay import report as endings
     from residual_report import report as correction
     from retention_limits import report as deadlines
+    from selective_report import report as selective_updates
     from switch_report import results as buttons
     from work_curve_report import report as readouts
     from work_literal_report import report as printed_answers
@@ -255,6 +256,7 @@ def screen():
             *cpu_precision(),
             *correction(),
             *matched_narrowing(),
+            *selective_updates(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

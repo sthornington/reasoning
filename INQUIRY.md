@@ -2,6 +2,25 @@
 
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
+## Can the student learn when to change its mind?
+
+A 3.22B dense student learned a specific operation from 288 verified teacher answers. On [16 unfamiliar maps](reports/cognition.md#does-the-student-react-only-to-relevant-changes), changing the fourth instruction should change the answer after six steps and leave it alone after three. For each start we require all four answers, including both originals. Reusing a correct original answer for both versions could score 144 of 192 with **zero** complete sets.
+
+| Q4 file | Edit | Correct /192 | Stable /48 | Changed /48 | Both /48 | All starts /16 |
+|---|---|---:|---:|---:|---:|---:|
+| 3.22B | Unchanged | 22 | 9 | 0 | 0 | 0 |
+| 3.22B | Full update | 178 | 47 | 38 | 37 | 8 |
+| 3.22B | Activation fit | 174 | 48 | 35 | 35 | 6 |
+| 3.22B | Matched norm | 167 | 47 | 30 | 29 | 6 |
+| 2.45B | Unchanged | 52 | 16 | 1 | 0 | 0 |
+| 2.45B | Full update | 80 | 26 | 1 | 1 | 0 |
+| 2.45B | Activation fit | 85 | 27 | 2 | 2 | 0 |
+| 2.45B | Matched norm | 78 | 24 | 2 | 2 | 0 |
+
+All answers here used 24 tokens or fewer. The file sizes were 2.144 GB and 1.552 GB. These are separate training runs from different starting widths. The smaller student was narrowed before training. We still need to test shrinking the model after it learns the operation. The 120B teacher supplied correct answers that also match the answer key, so we cannot attribute the gain specifically to imitating a teacher.
+
+The [activation-guided edit](reports/cognition.md#can-the-same-edit-teach-a-rule-and-spare-other-decisions) reduced the disturbance to next-token predictions on separate working prefixes at 3.22B from 0.0382 to 0.0094 in total variation. On [independent replies](reports/cognition.md#does-route-distillation-survive-q4-export) the full update kept all 13 reading successes and gained six. The fitted update lost one and gained one. Neither solved an independent search at this short deadline. Reducing the effect of training on other activations can also suppress useful changes.
+
 ## Can we shrink the model by protecting its response to a changed clue?
 
 We [removed 3,232 channels from each feed-forward layer](reports/cognition.md#which-changed-activations-should-survive-narrowing), cutting the 3.22B student to **2,447,539,200 parameters**, down 24.04%. We first reproduced all the feed-forward weights from the earlier 2.45B comparison. We then gave more weight to channels that respond when one premise changes. A second version used the same 6,400 observations per layer but contrasted unrelated questions of the same kind.
@@ -109,6 +128,8 @@ We then [let each layer choose its own order](ACTIVATIONS.md#should-every-layer-
 The reconstruction gave 16 correct first tokens out of 180 against nine for aligned Q2, 13 for minimizing total output error and seven after shuffling assignments. The proposed edit kept eight, lost one and added eight. Fifteen of its 16 successes came at six steps. No policy solved a complete three-start group. The scores use weights decoded into BF16 and must be checked separately on the exported files.
 
 The exported layer-by-layer order gave 17 correct CPU answers on the repeated panel against ten for aligned Q2. It retained eight, lost two and gained nine. It kept eight of 39 Q4 successes. Sixteen successes came at six steps. It lost every Q4 set that required both instructions. The two control exports scored 11 for minimizing total output error and five after shuffling assignments.
+
+On 180 fresh CPU questions, the per-layer order scored 17 against 12 for aligned Q2, 14 for the whole-block shuffle and seven for minimizing absolute error. It kept nine of 42 Q4 successes and lost 33. All 17 came at six steps. The difference from aligned Q2 was 2.78 percentage points with an exploratory 95% interval of −0.56 to +6.11. The whole-block shuffle and activation energy tied at 14 but shared only six successes.
 
 On the [separate GPU test](reports/cognition.md#how-much-survives-deployment), sorting every layer by activation energy scored 76 of 288 routes against 73 for aligned Q2. It lost 32 aligned successes and added 35. Reading with the evidence supplied fell from 20 of 24 to 12, losing eight and gaining none. Grouping similar output weights scored 49 routes and 19 reading tasks. Neither order solved an independent research task with the short deadline.
 

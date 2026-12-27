@@ -1,0 +1,259 @@
+"""Fresh randomized test of reacting to a change only when it matters."""
+
+import argparse
+import itertools
+import random
+from functools import cache
+from string import ascii_uppercase
+
+import portable_reasoning as pr
+import relay_study as r
+import selective_deploy as d
+from binding_portable import BINS, checksum
+from infer import path_for
+from inquiry import write
+from mac_core import server
+from skills_probe import LAB, digest
+from width_study import read
+
+SPLIT = "changed_fourth"
+SEED = 7102846
+FAMILIES = 16
+BASE = r.ROOT / SPLIT
+INPUTS = BASE / "inputs.json"
+PARENTS = {"parent-" + k: k for k in d.REFERENCES}
+STUDENTS = {
+    **{k: d.edit.s.SOURCES[v] for k, v in PARENTS.items()},
+    **{k: d.edit.name(*v) for k, v in d.ROLES.items()},
+}
+
+
+def family(i, rng):
+    # The seventh transition is always a distractor. The fourth is the intervention.
+    letters = rng.sample(ascii_uppercase, 24)
+    levels = [letters[j : j + 3] for j in range(0, 24, 3)]
+    tables = [
+        list(zip(rng.sample(a, 3), rng.sample(b, 3), strict=True))
+        for a, b in itertools.pairwise(levels)
+    ]
+    shift = rng.choice((1, 2))
+    variants = []
+    for changed in (0, 1):
+        transitions = [dict(t) for t in tables]
+        if changed:
+            entries = tables[3]
+            transitions[3] = {
+                k: entries[(j + shift) % 3][1] for j, (k, _) in enumerate(entries)
+            }
+        pre = "\n".join(
+            f"Step {j}: " + ", ".join(f"{a} -> {b}" for a, b in x.items()) + "."
+            for j, x in enumerate(transitions, 1)
+        )
+        variants.append((pre, transitions))
+    for number, start in enumerate(levels[0]):
+        for depth in (3, 6):
+            for change, (pre, transitions) in enumerate(variants):
+                label = start
+                for transition in transitions[:depth]:
+                    label = transition[label]
+                question = f"{pre}\nBegin on {start}. Where are you immediately after step {depth}? Return that single letter."
+                yield r.Trial(
+                    f"revision-{i}-{number}-{depth}-{change}",
+                    question,
+                    pre,
+                    transitions[0][start],
+                    label,
+                    "".join(sorted(levels[depth])),
+                )
+
+
+@cache
+def fresh():
+    rng = random.Random(SEED)
+    rows = tuple(q for i in range(FAMILIES) for q in family(i, rng))
+    if len(rows) != 12 * FAMILIES or len({q.prompt for q in rows}) != len(rows):
+        raise ValueError("Incomplete revision panel")
+    old = {
+        q.prefix
+        for split in ("depth_fit", "depth_projection", "depth_final")
+        for q in r.panel(split)
+    }
+    if old.intersection(q.prefix for q in rows):
+        raise ValueError("Unexpected overlap")
+    for i in range(0, len(rows), 4):
+        a, b, c, e = rows[i : i + 4]
+        if (
+            a.gold != b.gold
+            or c.gold == e.gold
+            or a.prefix != c.prefix
+            or b.prefix != e.prefix
+            or sum(x != y for x, y in zip(a.prompt, b.prompt, strict=True)) != 3
+            or sum(x != y for x, y in zip(a.prompt, c.prompt, strict=True)) != 1
+        ):
+            raise ValueError("Unmatched revision")
+    return rows
+
+
+def prompts():
+    return [(r.DIRECT, q.prompt) for q in fresh()]
+
+
+def tokenize():
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(
+        LAB / STUDENTS["parent-core"] / "model",
+        fix_mistral_regex=True,
+        local_files_only=True,
+    )
+    pr.verified_inputs(tok)
+    inputs = pr.tokenize(tok, prompts())
+    write(INPUTS, {"data": inputs, "digest": digest((prompts(), inputs))})
+
+
+def tokens():
+    if (
+        r.protocol(SPLIT)
+        != "4aae0e49c0e3a8df837c21e4a8d01d821013a0e546113b10eadb60dba61ac837"
+    ):
+        raise ValueError("Changed revision panel")
+    info = read(INPUTS)
+    if (
+        info["digest"]
+        != "bbbfba231ce17254b14779d3215da94701a406b6782a7f545f8bd92489624d1c"
+    ):
+        raise ValueError("Changed revision inputs")
+    if info["digest"] != digest((prompts(), info["data"])) or set(info["data"]) != set(
+        r.MODES
+    ):
+        raise ValueError("Wrong tokenization")
+    return info
+
+
+TEACHER = BASE / "teacher.json"
+
+
+def marker(k, mode):
+    return BASE / f"{k}-{mode}-complete.json"
+
+
+def fingerprint(k):
+    if k == "teacher":
+        return path_for("teacher").name
+    if k in PARENTS:
+        return d.trace.config(d.REFERENCES[PARENTS[k]])["model"]
+    return d.config(*d.ROLES[k])["model"]
+
+
+def record(k, mode, fp, rows):
+    return {
+        "name": k,
+        "model": fp,
+        "mode": mode,
+        "protocol": r.protocol(SPLIT),
+        "inputs": tokens()["digest"],
+        "answers": digest(rows),
+    }
+
+
+def checked(k, mode):
+    fp = fingerprint(k)
+    rows = r.check(read(r.path(k, SPLIT, mode)), fp, SPLIT, mode)
+    if read(marker(k, mode)) != record(k, mode, fp, rows):
+        raise ValueError("Unverified deployment")
+    return rows
+
+
+def teacher():
+    from teach_large import LargeTeacher
+
+    tokens()
+    fp = fingerprint("teacher")
+    engine = LargeTeacher(context=1536, memory_fraction=0.695)
+    for mode in r.MODES:
+        engine.thinking = mode == "deliberating"
+        rows = r.collect(engine, "teacher", fp, SPLIT, mode)
+        write(marker("teacher", mode), record("teacher", mode, fp, rows))
+    write(TEACHER, {m: digest(checked("teacher", m)) for m in r.MODES})
+
+
+def student(k, mode):
+    ids = tokens()["data"][mode]
+    fp = fingerprint(k)
+    file = LAB / STUDENTS[k] / "portable" / (d.FMT + ".gguf")
+    if checksum(file) != fp:
+        raise ValueError("Wrong student")
+    with (
+        (BASE / f"{k}-{mode}.log").open("w") as log,
+        server(
+            file,
+            str(BINS / "llama-server"),
+            slots=pr.BATCH,
+            log=log,
+            show_buffers=True,
+            context_per_slot=pr.CONTEXT,
+        ) as client,
+    ):
+        pr.check_template(client)
+        engine = pr.Portable(client, pr.BATCH, mode)
+        engine.thinking = mode == "deliberating"
+        engine.ids = dict(zip(prompts(), ids, strict=True))
+        rows = r.collect(engine, k, fp, SPLIT, mode)
+    if checksum(file) != fp:
+        raise ValueError("Changed student")
+    write(marker(k, mode), record(k, mode, fp, rows))
+    checked(k, mode)
+
+
+def jobs():
+    from campaign import Work
+
+    yield Work(
+        "revision-inputs",
+        INPUTS,
+        ("./torch-run", "route_revision.py", "inputs"),
+        (pr.TOKENS,),
+    )
+    yield Work(
+        "revision-teacher",
+        TEACHER,
+        ("./vllm-run", "memory_watch.py", "route_revision.py", "teacher"),
+        (INPUTS,),
+    )
+    for mode in r.MODES:
+        for k in STUDENTS:
+            key = d.trace.tag(d.REFERENCES[PARENTS[k]]) if k in PARENTS else k
+            deps = (INPUTS, d.trace.tool.done(key))
+            if mode == "deliberating":
+                deps += (TEACHER, marker(k, "direct"))
+            yield Work(
+                "revision-" + k + "-" + mode,
+                marker(k, mode),
+                (
+                    "flock",
+                    ".local/gpu.lock",
+                    ".local/research-tools/bin/python",
+                    "-u",
+                    "memory_watch.py",
+                    "route_revision.py",
+                    k,
+                    mode,
+                ),
+                deps,
+            )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("key", choices=("teacher", "inputs", *STUDENTS))
+    parser.add_argument("mode", choices=r.MODES, nargs="?")
+    args = parser.parse_args()
+    if args.key == "teacher":
+        teacher()
+    elif args.key == "inputs":
+        tokenize()
+        tokens()
+    elif args.mode is None:
+        parser.error("Student requires an evaluation mode")
+    else:
+        student(args.key, args.mode)

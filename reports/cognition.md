@@ -1125,6 +1125,11 @@ The same 3.43B checkpoint supplies every file. Each answer has 24 tokens. Resear
 | Activation energy | 1,228,004,352 | 2,468 | 7.0 | 76 | 12 | 0 | 0 | 6 |
 | Weight profiles | 1,228,004,352 | 2,468 | 7.0 | 49 | 19 | 0 | 0 | 3 |
 | Dispersed energy | 1,228,004,352 | 2,468 | 7.0 | 71 | 14 | 0 | 0 | 4 |
+| Random units | 1,228,004,352 | 2,468 | 6.7 | 60 | 18 | 0 | 0 | 5 |
+| Whole blocks | 1,228,004,352 | 2,468 | 6.7 | 72 | 19 | 0 | 0 | 3 |
+| Changed premise | 1,228,004,352 | 2,468 | 6.7 | 78 | 18 | 0 | 0 | 3 |
+| Absolute output | 1,228,004,352 | 2,468 | 6.8 | 62 | 18 | 0 | 0 | 3 |
+| Shuffled choices | 1,228,004,352 | 2,468 | 6.7 | 67 | 18 | 0 | 0 | 3 |
 
 The next table follows individual successes of the 3.43B Q4 reference. Kept and Lost partition those successes. New counts answers the reference missed.
 
@@ -1138,6 +1143,11 @@ The next table follows individual successes of the 3.43B Q4 reference. Kept and 
 | Activation energy | 46 | 55 | 30 | 12 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 3 | 2 |
 | Weight profiles | 41 | 60 | 8 | 18 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 0 |
 | Dispersed energy | 52 | 49 | 19 | 12 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 1 |
+| Random units | 38 | 63 | 22 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 3 | 1 |
+| Whole blocks | 44 | 57 | 28 | 18 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 0 |
+| Changed premise | 55 | 46 | 23 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 0 |
+| Absolute output | 41 | 60 | 21 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 0 |
+| Shuffled choices | 46 | 55 | 21 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 0 |
 
 At the same file size, which successes did each ordering keep from aligned Q2? The two random controls show what changes when individual units move or whole blocks move together.
 
@@ -1146,6 +1156,11 @@ At the same file size, which successes did each ordering keep from aligned Q2? T
 | Activation energy | 41 | 32 | 35 | 12 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 3 |
 | Weight profiles | 32 | 41 | 17 | 18 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | Dispersed energy | 41 | 32 | 30 | 13 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 1 |
+| Random units | 36 | 37 | 24 | 18 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 2 |
+| Whole blocks | 71 | 2 | 1 | 19 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| Changed premise | 46 | 27 | 32 | 18 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| Absolute output | 42 | 31 | 20 | 18 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| Shuffled choices | 41 | 32 | 26 | 18 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 
 ### Reasoning under the same 768-token cap
 
@@ -1196,6 +1211,9 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | fresh | Dispersed energy | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 2 | 0 | 9 |
 | fresh | Random units | 1,228,004,352 | – | 1 | 180 | 1 | 0 | 0 | 0 | 1 |
 | fresh | Whole blocks | 1,228,004,352 | – | 14 | 180 | 14 | 0 | 0 | 1 | 13 |
+| fresh | Changed premise | 1,228,004,352 | – | 17 | 180 | 17 | 0 | 0 | 0 | 17 |
+| fresh | Absolute output | 1,228,004,352 | – | 7 | 180 | 7 | 0 | 0 | 0 | 7 |
+| fresh | Shuffled choices | 1,228,004,352 | – | 1 | 180 | 1 | 0 | 0 | 0 | 1 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
@@ -1226,6 +1244,9 @@ How often did two or three different correct answers follow a change to one inst
 | fresh | Dispersed energy | 2 | 0 | 0 | 0 |
 | fresh | Random units | 0 | 0 | 0 | 0 |
 | fresh | Whole blocks | 1 | 0 | 1 | 0 |
+| fresh | Changed premise | 3 | 0 | 0 | 0 |
+| fresh | Absolute output | 0 | 0 | 0 | 0 |
+| fresh | Shuffled choices | 0 | 0 | 0 | 0 |
 
 Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
 
@@ -1265,6 +1286,11 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | fresh | Aligned Q2 | Dispersed energy | 7 | 5 | 4 | -0.56 | -3.33 to +2.22 |
 | fresh | Aligned Q2 | Random units | 1 | 11 | 0 | -6.11 | -8.89 to -3.33 |
 | fresh | Aligned Q2 | Whole blocks | 12 | 0 | 2 | +1.11 | +0.00 to +2.78 |
+| fresh | Aligned Q2 | Changed premise | 9 | 3 | 8 | +2.78 | -0.56 to +6.11 |
+| fresh | Aligned Q2 | Absolute output | 6 | 6 | 1 | -2.78 | -5.00 to -0.56 |
+| fresh | Aligned Q2 | Shuffled choices | 1 | 11 | 0 | -6.11 | -8.33 to -3.89 |
+| fresh | Absolute output | Changed premise | 6 | 1 | 11 | +5.56 | +2.78 to +8.33 |
+| fresh | Shuffled choices | Changed premise | 1 | 0 | 16 | +8.89 | +6.11 to +11.67 |
 | fresh | Whole blocks | Activation energy | 6 | 8 | 8 | +0.00 | -3.33 to +3.33 |
 | fresh | Whole blocks | Weight profiles | 3 | 11 | 1 | -5.56 | -8.89 to -2.22 |
 | fresh | Whole blocks | Dispersed energy | 7 | 7 | 4 | -1.67 | -4.44 to +1.11 |
@@ -1300,6 +1326,9 @@ Which Q4 answers survived lower precision? Only examples solved by the full Q4 f
 | fresh | Dispersed energy | 42 | 4 | 0 | 0 | 4 | 1 | 1 |
 | fresh | Random units | 42 | 0 | 0 | 0 | 0 | 0 | 4 |
 | fresh | Whole blocks | 42 | 5 | 0 | 1 | 4 | 1 | 0 |
+| fresh | Changed premise | 42 | 9 | 0 | 0 | 9 | 6 | 1 |
+| fresh | Absolute output | 42 | 2 | 0 | 0 | 2 | 1 | 3 |
+| fresh | Shuffled choices | 42 | 0 | 0 | 0 | 0 | 0 | 4 |
 
 ### Does sorting preserve responses to both instructions?
 
@@ -1336,6 +1365,9 @@ Kept, lost and new compare identical trios against 3.43B Q4. Four counts complet
 | fresh | Dispersed energy | 0 | 0 | 0 | 2 | 0 | 0 |
 | fresh | Random units | 0 | 0 | 0 | 2 | 0 | 0 |
 | fresh | Whole blocks | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Changed premise | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Absolute output | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Shuffled choices | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ## Can unused channel slots carry a correction?
 
@@ -1405,6 +1437,9 @@ Fresh and repeat use the same three-token protocol and 20 families per panel as 
 | fresh | Random corrections | 180 | 47 | 4 | 25 | 4 | 18 | 290.4 |
 | fresh | Joint corrections | 180 | 41 | 3 | 19 | 3 | 19 | 306.1 |
 | repeat | Original 3.22B Q4 | 180 | 37 | 0 | 17 | 3 | 17 | 261.1 |
+| repeat | Empty slots | 180 | 49 | 2 | 29 | 1 | 19 | 273.2 |
+| repeat | Ranked corrections | 180 | 42 | 1 | 21 | 3 | 18 | 291.1 |
+| repeat | Random corrections | 180 | 50 | 4 | 31 | 1 | 18 | 283.5 |
 
 Here we follow each original success and resample whole families for the exploratory 95% intervals.
 
@@ -1418,6 +1453,11 @@ Here we follow each original success and resample whole families for the explora
 | fresh | Empty slots | Random corrections | 45 | 2 | 2 | +0.00 | -3.33 to +3.33 |
 | fresh | Empty slots | Joint corrections | 37 | 10 | 4 | -3.33 | -6.11 to -0.56 |
 | fresh | Ranked corrections | Joint corrections | 38 | 3 | 3 | +0.00 | -1.67 to +1.67 |
+| repeat | Original 3.22B Q4 | Empty slots | 31 | 6 | 18 | +6.67 | +1.11 to +11.67 |
+| repeat | Original 3.22B Q4 | Ranked corrections | 31 | 6 | 11 | +2.78 | -1.67 to +6.67 |
+| repeat | Original 3.22B Q4 | Random corrections | 31 | 6 | 19 | +7.22 | +1.11 to +12.78 |
+| repeat | Empty slots | Ranked corrections | 39 | 10 | 3 | -3.89 | -7.22 to -0.56 |
+| repeat | Empty slots | Random corrections | 47 | 2 | 3 | +0.56 | -1.67 to +2.78 |
 
 The exploratory depth breakdown follows correct answers from the original 3.22B file. Full triples count groups in which all three starting letters led to correct replies.
 
@@ -1439,6 +1479,18 @@ The exploratory depth breakdown follows correct answers from the original 3.22B 
 | fresh | Joint corrections | Four steps | 2 | 2 | 1 |
 | fresh | Joint corrections | Six steps | 14 | 4 | 5 |
 | fresh | Joint corrections | Full triples | 2 | 0 | 1 |
+| repeat | Empty slots | Two steps | 14 | 3 | 15 |
+| repeat | Empty slots | Four steps | 1 | 2 | 0 |
+| repeat | Empty slots | Six steps | 16 | 1 | 3 |
+| repeat | Empty slots | Full triples | 0 | 0 | 2 |
+| repeat | Ranked corrections | Two steps | 13 | 4 | 8 |
+| repeat | Ranked corrections | Four steps | 2 | 1 | 1 |
+| repeat | Ranked corrections | Six steps | 16 | 1 | 2 |
+| repeat | Ranked corrections | Full triples | 0 | 0 | 1 |
+| repeat | Random corrections | Two steps | 14 | 3 | 17 |
+| repeat | Random corrections | Four steps | 1 | 2 | 0 |
+| repeat | Random corrections | Six steps | 16 | 1 | 2 |
+| repeat | Random corrections | Full triples | 0 | 0 | 4 |
 
 ### Does repacking preserve responses to both instructions?
 
@@ -1456,6 +1508,9 @@ Kept, lost and new compare identical trios against 3.22B Q4. Four counts complet
 | fresh | Random corrections | 6 | 9 | 3 | 3 | 6 | 0 |
 | fresh | Joint corrections | 4 | 5 | 3 | 3 | 2 | 0 |
 | repeat | Original 3.22B Q4 | 4 | 4 | 4 | 0 | 0 | 0 |
+| repeat | Empty slots | 10 | 12 | 3 | 1 | 9 | 0 |
+| repeat | Ranked corrections | 5 | 6 | 3 | 1 | 3 | 0 |
+| repeat | Random corrections | 9 | 12 | 4 | 0 | 8 | 0 |
 
 ### Can a smaller file still use the same tools?
 
@@ -1588,6 +1643,112 @@ Compare the 3.22B source with each standalone Q4 export at 24 tokens per call. R
 | Unrelated · 5120 | Search | 0 | 0 | 0 | 0 | 0 |
 | Unrelated · 5120 | Search with example | 0 | 0 | 0 | 0 | 0 |
 | Unrelated · 5120 | Short pairs | 4 | 5 | 4 | 0 | 1 |
+
+## Can the same edit teach a rule and spare other decisions?
+
+Train on 288 answers from the deliberating 120B teacher. The labels agree with the answer key throughout. Use the original 3.22B source and the 2.45B file from the unrelated-change calibration. [Fit the change to the activations](ACTIVATIONS.md#can-an-edit-follow-the-activations-of-one-skill) of route questions while reducing its effect on evidence and generated work. Compare with the full edit and a control that rescales each original update to the fitted norm before rounding.
+
+Percentages measure the size of each change relative to the full update after rounding. Routes, Evidence and Work use the original activations at twelve projections on separate examples. Route error measures the difference from the full update’s response on routes. A large response alone need not preserve its direction.
+
+The last three columns measure total variation of the actual next-token distribution from the unedited model with all changes in place. We observe 72 routes, 64 evidence requests and 16 prefixes of work. A lower number on unrelated inputs is desirable. This probe supplies the work and tests no final answers. Each edit must reproduce the activation intervention, source rollback and independent reload.
+
+| Size | Edit | Norm | Routes | Route error | Evidence | Work | Route TV | Evidence TV | Work TV |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.45B | Full update | 100.00% | 100.00% | 0.00% | 100.00% | 100.00% | 0.76593 | 0.20386 | 0.05205 |
+| 2.45B | Activation fit | 100.06% | 98.27% | 6.94% | 9.39% | 25.20% | 0.75507 | 0.07497 | 0.01733 |
+| 2.45B | Matched norm | 100.07% | 114.03% | 26.89% | 113.30% | 112.15% | 0.76261 | 0.21442 | 0.05697 |
+| 3.22B | Full update | 100.00% | 100.00% | 0.00% | 100.00% | 100.00% | 0.82306 | 0.21330 | 0.03823 |
+| 3.22B | Activation fit | 134.30% | 98.68% | 5.44% | 8.53% | 24.65% | 0.82429 | 0.15043 | 0.00944 |
+| 3.22B | Matched norm | 134.30% | 147.57% | 51.31% | 142.42% | 144.20% | 0.82340 | 0.17460 | 0.05770 |
+
+### Does route distillation survive Q4 export?
+
+Each standalone student has 24 tokens. Each 2.45B file occupies 1,552,260,000 bytes. Each 3.22B file occupies 2,143,632,288 bytes. The teacher solved 138 of 288 at 24 tokens and 288 at 768. The last two columns count the teacher successes missed at those limits. Only the first comparison matches budgets.
+
+Starts requires every start at one depth. Stops requires every depth for one start. The [overlapping trios and sets of four](#do-the-smaller-files-preserve-both-parts-of-a-route-instruction) vary both instructions. Lost counts trios the source solved that the edit missed.
+
+| Size | Edit | Exact /288 | Starts /96 | Stops /72 | Trios /1,728 | Lost | Four /432 | Missed 24 | Missed 768 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.45B | Unchanged | 91 | 2 | 0 | 35 | 0 | 1 | 80 | 197 |
+| 2.45B | Full update | 138 | 21 | 3 | 165 | 18 | 13 | 48 | 150 |
+| 2.45B | Activation fit | 131 | 19 | 4 | 139 | 23 | 11 | 50 | 157 |
+| 2.45B | Matched norm | 135 | 22 | 3 | 158 | 19 | 11 | 48 | 153 |
+| 3.22B | Unchanged | 81 | 6 | 0 | 32 | 0 | 0 | 81 | 207 |
+| 3.22B | Full update | 270 | 78 | 63 | 1468 | 6 | 356 | 8 | 18 |
+| 3.22B | Activation fit | 264 | 72 | 55 | 1350 | 4 | 315 | 8 | 24 |
+| 3.22B | Matched norm | 235 | 52 | 41 | 994 | 11 | 216 | 24 | 53 |
+
+Changes in exact answers resample 24 families for the exploratory intervals. The same development families have informed earlier experiments.
+
+| Size | From | To | Kept | Lost | New | Improved /24 | Net pp | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2.45B | Unchanged | Full update | 65 | 26 | 73 | 19 | +16.32 | +11.11 to +21.88 |
+| 2.45B | Unchanged | Activation fit | 62 | 29 | 69 | 20 | +13.89 | +9.38 to +18.40 |
+| 2.45B | Full update | Activation fit | 121 | 17 | 10 | 5 | -2.43 | -5.90 to +1.04 |
+| 2.45B | Matched norm | Activation fit | 118 | 17 | 13 | 6 | -1.39 | -4.86 to +2.08 |
+| 2.45B | Unchanged | Matched norm | 65 | 26 | 70 | 19 | +15.28 | +10.07 to +20.49 |
+| 3.22B | Unchanged | Full update | 76 | 5 | 194 | 24 | +65.62 | +60.42 to +70.49 |
+| 3.22B | Unchanged | Activation fit | 78 | 3 | 186 | 24 | +63.54 | +59.03 to +68.06 |
+| 3.22B | Full update | Activation fit | 261 | 9 | 3 | 2 | -2.08 | -4.17 to +0.00 |
+| 3.22B | Matched norm | Activation fit | 227 | 8 | 37 | 15 | +10.07 | +5.21 to +15.62 |
+| 3.22B | Unchanged | Matched norm | 68 | 13 | 167 | 24 | +53.47 | +46.88 to +59.72 |
+
+Each guard uses the same 24-token limit before and after the edit. Read supplies evidence while Search requires independent tool calls on the frozen sources.
+
+| Size | Edit | Guard | Before | Edited | Kept | Lost | New |
+|---|---|---|---:|---:|---:|---:|---:|
+| 2.45B | Full update | Read | 12 | 12 | 12 | 0 | 0 |
+| 2.45B | Full update | Search | 0 | 0 | 0 | 0 | 0 |
+| 2.45B | Full update | Search with example | 0 | 0 | 0 | 0 | 0 |
+| 2.45B | Full update | Short pairs | 5 | 5 | 4 | 1 | 1 |
+| 2.45B | Activation fit | Read | 12 | 12 | 12 | 0 | 0 |
+| 2.45B | Activation fit | Search | 0 | 0 | 0 | 0 | 0 |
+| 2.45B | Activation fit | Search with example | 0 | 0 | 0 | 0 | 0 |
+| 2.45B | Activation fit | Short pairs | 5 | 5 | 4 | 1 | 1 |
+| 2.45B | Matched norm | Read | 12 | 12 | 12 | 0 | 0 |
+| 2.45B | Matched norm | Search | 0 | 0 | 0 | 0 | 0 |
+| 2.45B | Matched norm | Search with example | 0 | 0 | 0 | 0 | 0 |
+| 2.45B | Matched norm | Short pairs | 5 | 5 | 4 | 1 | 1 |
+| 3.22B | Full update | Read | 13 | 19 | 13 | 0 | 6 |
+| 3.22B | Full update | Search | 0 | 0 | 0 | 0 | 0 |
+| 3.22B | Full update | Search with example | 0 | 0 | 0 | 0 | 0 |
+| 3.22B | Full update | Short pairs | 4 | 6 | 4 | 0 | 2 |
+| 3.22B | Activation fit | Read | 13 | 13 | 12 | 1 | 1 |
+| 3.22B | Activation fit | Search | 0 | 0 | 0 | 0 | 0 |
+| 3.22B | Activation fit | Search with example | 0 | 0 | 0 | 0 | 0 |
+| 3.22B | Activation fit | Short pairs | 4 | 7 | 4 | 0 | 3 |
+| 3.22B | Matched norm | Read | 13 | 20 | 13 | 0 | 7 |
+| 3.22B | Matched norm | Search | 0 | 0 | 0 | 0 | 0 |
+| 3.22B | Matched norm | Search with example | 0 | 0 | 0 | 0 | 0 |
+| 3.22B | Matched norm | Short pairs | 4 | 5 | 4 | 0 | 1 |
+
+### Does the student react only to relevant changes?
+
+Each of 16 new maps contains seven tables. Change the fourth table. A question about the third step must keep its answer. A question about the sixth must change it. The last table is always irrelevant. All questions are asked independently with no supplied work. [Protocol](ACTIVATIONS.md#when-should-a-revised-instruction-change-the-answer)
+
+Stable and Changed each require two exact answers. Both requires all four for one start. Maps requires all twelve for all three starts. Missed counts the teacher’s complete sets of four that a file lost at the same budget. A dash means the comparison is unavailable. Cut counts unfinished replies.
+
+| Tokens | Size | Edit | Right /192 | Cut | Stable /48 | Changed /48 | Both /48 | Maps /16 | Missed |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 2.45B | Unchanged | 52 | 0 | 16 | 1 | 0 | 0 | – |
+| 24 | 3.22B | Unchanged | 22 | 0 | 9 | 0 | 0 | 0 | – |
+| 24 | 2.45B | Full update | 80 | 0 | 26 | 1 | 1 | 0 | – |
+| 24 | 2.45B | Activation fit | 85 | 0 | 27 | 2 | 2 | 0 | – |
+| 24 | 2.45B | Matched norm | 78 | 0 | 24 | 2 | 2 | 0 | – |
+| 24 | 3.22B | Full update | 178 | 0 | 47 | 38 | 37 | 8 | – |
+| 24 | 3.22B | Activation fit | 174 | 0 | 48 | 35 | 35 | 6 | – |
+| 24 | 3.22B | Matched norm | 167 | 0 | 47 | 30 | 29 | 6 | – |
+
+These changes count complete sets of four against the unchanged file of the same size.
+
+| Tokens | Size | Edit | Kept | Lost | New |
+|---:|---|---|---:|---:|---:|
+| 24 | 2.45B | Full update | 0 | 0 | 1 |
+| 24 | 2.45B | Activation fit | 0 | 0 | 2 |
+| 24 | 2.45B | Matched norm | 0 | 0 | 2 |
+| 24 | 3.22B | Full update | 0 | 0 | 37 |
+| 24 | 3.22B | Activation fit | 0 | 0 | 35 |
+| 24 | 3.22B | Matched norm | 0 | 0 | 29 |
 
 ## Why do logic decisions still fail?
 
@@ -1901,6 +2062,21 @@ Each short test compares against the original 1.96B Q4 export. Read supplies bot
 | paired | Search | 0 | 0 | 0 | 0 | 0 |
 | paired | Search with example | 0 | 0 | 0 | 0 | 0 |
 | paired | Short pairs | 2 | 2 | 1 | 1 | 1 |
+| ordinary | Routes | 12 | 8 | 8 | 4 | 0 |
+| ordinary | Read | 3 | 4 | 3 | 0 | 1 |
+| ordinary | Search | 0 | 0 | 0 | 0 | 0 |
+| ordinary | Search with example | 0 | 0 | 0 | 0 | 0 |
+| ordinary | Short pairs | 2 | 2 | 1 | 1 | 1 |
+| weak | Routes | 12 | 4 | 4 | 8 | 0 |
+| weak | Read | 3 | 11 | 0 | 3 | 11 |
+| weak | Search | 0 | 0 | 0 | 0 | 0 |
+| weak | Search with example | 0 | 0 | 0 | 0 | 0 |
+| weak | Short pairs | 2 | 1 | 1 | 1 | 0 |
+| random | Routes | 12 | 10 | 9 | 3 | 1 |
+| random | Read | 3 | 1 | 1 | 2 | 0 |
+| random | Search | 0 | 0 | 0 | 0 | 0 |
+| random | Search with example | 0 | 0 | 0 | 0 | 0 |
+| random | Short pairs | 2 | 1 | 1 | 1 | 0 |
 
 Both exports use the live deadline on the 112 pairs and 24 games. Missed counts successes of the 120B teacher the edited file lost. Seconds cover generation calls. GPU memory sums model, compute and cache buffers.
 

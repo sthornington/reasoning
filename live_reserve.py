@@ -16,6 +16,7 @@ import ffn_response
 import logic_patch
 import portable_reasoning as pr
 import prefix_fit
+import selective_deploy as selective
 from binding_portable import BINS, buffers, checksum
 from cognition import DIRECT, GAME, play, puzzles
 from drift_fit import SOURCE
@@ -61,6 +62,7 @@ REPAIR = {"repair-" + k: k for k in ffn_residual.ARMS}
 STUDENTS.update(dict.fromkeys(REPAIR, ffn_residual.SOURCE))
 NARROW = {"narrow-" + k: k for k in contrast.STUDIES}
 STUDENTS.update({k: contrast.w.name(arm) for k, arm in NARROW.items()})
+STUDENTS.update({k: selective.edit.name(*v) for k, v in selective.ROLES.items()})
 
 
 def portable_format(role):
@@ -100,6 +102,11 @@ def model_id(role):
 
         if info != trace_deploy.config(NARROW[role])["weights"]:
             raise ValueError("Different calibrated model")
+    if (
+        role in selective.ROLES
+        and info != selective.config(*selective.ROLES[role])["weights"]
+    ):
+        raise ValueError("Changed activation fit")
     return info["sha256"]
 
 
@@ -410,6 +417,16 @@ def trials(policies):
                     logic_deploy.tools.done(logic_deploy.key(source, arm)),
                 ]
             )
+        elif role in selective.ROLES:
+            source, _ = selective.ROLES[role]
+            requires.extend(
+                [
+                    path(selective.BASELINES[source], "reserve"),
+                    path("teacher", "ordinary"),
+                    selective.trace.tool.done(role),
+                    selective.edit.marker(source),
+                ]
+            )
         elif role in NARROW:
             import trace_deploy as trace
 
@@ -454,7 +471,18 @@ def trials(policies):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("role", choices=("inputs", *LABELS, *LOGIC, *PREFIX, *REPAIR, *NARROW))
+    p.add_argument(
+        "role",
+        choices=(
+            "inputs",
+            *LABELS,
+            *LOGIC,
+            *PREFIX,
+            *REPAIR,
+            *NARROW,
+            *selective.ROLES,
+        ),
+    )
     p.add_argument("mode", choices=MODES, nargs="?")
     a = p.parse_args()
     if a.role == "inputs":

@@ -213,6 +213,10 @@ def plan():
     import prefix_interactions
     import residual_deploy
     import residual_probe
+    import route_revision
+    import selective_deploy
+    import selective_edit
+    import selective_fit
     import threshold_shift
     import trace_deploy
     import trace_width
@@ -653,6 +657,23 @@ def plan():
                                 for j in storage
                                 if j.key.startswith("precision-direct-")
                             )
+                            fixed.extend(
+                                selective_fit.job(k) for k in selective_fit.SOURCES
+                            )
+                            fixed.extend(
+                                selective_edit.job(k) for k in selective_fit.SOURCES
+                            )
+                            selective = list(selective_deploy.jobs())
+                            fixed.extend(
+                                j for j in selective if j.key.endswith("-direct")
+                            )
+                            revisions = list(route_revision.jobs())
+                            fixed.extend(
+                                j
+                                for j in revisions
+                                if j.key == "revision-inputs"
+                                or j.key.endswith("-direct")
+                            )
                             prefix_controls = list(
                                 prefix_deploy.jobs(
                                     k for k in prefix_fit.ARMS if k != "paired"
@@ -680,6 +701,14 @@ def plan():
                             }
                             fixed.extend(j for j in repairs if j.key in reserve_first)
                             fixed.extend(
+                                j for j in revisions if j.key == "revision-teacher"
+                            )
+                            # A separate CPU worker converts verified models in parallel.
+                            # Keep the ordinary serial path as an idempotent fallback.
+                            fixed.extend(
+                                j for j in selective if j.key.endswith("-export")
+                            )
+                            fixed.extend(
                                 live_reserve.trials(
                                     (r, "reserve") for r in live_reserve.NARROW
                                 )
@@ -692,6 +721,12 @@ def plan():
                             }
                             fixed.extend(
                                 j for j in route_deadlines if j.key in route_priority
+                            )
+                            fixed.extend(
+                                j for j in selective if j.key.startswith("live-")
+                            )
+                            fixed.extend(
+                                j for j in revisions if j.key.endswith("-deliberating")
                             )
                             fixed.extend(
                                 j
@@ -732,7 +767,9 @@ def plan():
                                 and j.key != baseline_long
                             )
                             fixed.extend(
-                                j for j in route_deadlines if j.key not in route_priority
+                                j
+                                for j in route_deadlines
+                                if j.key not in route_priority
                             )
                             fixed.extend(j for j in policies if j.key not in ordering)
                             fixed.extend(j for j in logic if j.key not in early_logic)
