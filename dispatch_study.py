@@ -203,8 +203,8 @@ def outcomes(data, tag):
     return [*views, completed]
 
 
-def evaluate(engine, name, tag, identity):
-    folder = ROOT / name
+def evaluate(engine, name, tag, identity, *, root=ROOT):
+    folder = root / name
     file = folder / (tag + ".json")
     partial = folder / (tag + ".partial")
     qs = examples(tag)

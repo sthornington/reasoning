@@ -49,6 +49,8 @@ def results(available):
                         for k in ("facts", "web")
                     ],
                     len(wins(records)),
+                    len(wins(reference) & wins(records)),
+                    len(wins(reference) - wins(records)),
                     len(wins(records, paired=True)),
                     *comparison(records, reference, True),
                 )
@@ -64,10 +66,10 @@ def results(available):
         "",
         "Each model uses the same [two-source MCP tasks](reports/cognition.md) and the same frozen USGS records. Independent requires the model to request an exhibit card from the facts database, look up a month, compare the measurement and cite both records. Supplied provides both records. In Staged, the controller chooses the tools and the model supplies the arguments and a final yes or no. Only the independent test measures the entire process.",
         "",
-        "Card, Month and Decisions are out of 24. Pairs require correct decisions under both comparisons on the same evidence. The last two columns count pairs solved only by the teacher or only by that student.",
+        "Card, Month and Decisions are out of 24. Kept and Miss split individual teacher successes according to whether the model also succeeded. Pairs require correct decisions under both comparisons on the same evidence. The last two columns count pairs solved only by the teacher or only by that student.",
         "",
-        "| Mode | Model | Card | Month | Decisions | Pairs / 12 | Teacher only | Student only |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
+        "| Mode | Model | Card | Month | Decisions | Kept | Miss | Pairs / 12 | Teacher only | Student only |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *table,
         "",
         "The first action separates tool selection from argument correctness. Card and Month here count syntactically accepted requests, even if for the wrong record. Early answers lack the required evidence. Malformed means a recognized action word with invalid syntax or arguments. Other includes unrecognized and empty responses. Earlier teacher runs did not record this diagnostic.",

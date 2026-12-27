@@ -186,28 +186,31 @@ On the earlier [museum order checks](reports/operands.md), Switch requires both 
 
 Each model uses the same [two-source MCP tasks](reports/cognition.md) and the same frozen USGS records. Independent requires the model to request an exhibit card from the facts database, look up a month, compare the measurement and cite both records. Supplied provides both records. In Staged, the controller chooses the tools and the model supplies the arguments and a final yes or no. Only the independent test measures the entire process.
 
-Card, Month and Decisions are out of 24. Pairs require correct decisions under both comparisons on the same evidence. The last two columns count pairs solved only by the teacher or only by that student.
+Card, Month and Decisions are out of 24. Kept and Miss split individual teacher successes according to whether the model also succeeded. Pairs require correct decisions under both comparisons on the same evidence. The last two columns count pairs solved only by the teacher or only by that student.
 
-| Mode | Model | Card | Month | Decisions | Pairs / 12 | Teacher only | Student only |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Independent | 120B direct | 24 | 22 | 16 | 5 | — | — |
-| Independent | 2.45B source · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Arithmetic projection · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Teacher contrasts · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Mapped teacher · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
-| Independent | Mapped keys · 1917 | 7 | 7 | 3 | 1 | 4 | 0 |
-| Supplied | 120B direct | Given | Given | 18 | 6 | — | — |
-| Supplied | 2.45B source · 1917 | Given | Given | 12 | 0 | 6 | 0 |
-| Supplied | Arithmetic projection · 1917 | Given | Given | 12 | 0 | 6 | 0 |
-| Supplied | Teacher contrasts · 1917 | Given | Given | 12 | 0 | 6 | 0 |
-| Supplied | Mapped teacher · 1917 | Given | Given | 12 | 0 | 6 | 0 |
-| Supplied | Mapped keys · 1917 | Given | Given | 15 | 3 | 3 | 0 |
-| Staged | 120B direct | 0 | 0 | 0 | 0 | — | — |
-| Staged | 2.45B source · 1917 | 1 | 1 | 1 | 0 | 0 | 0 |
-| Staged | Arithmetic projection · 1917 | 1 | 1 | 1 | 0 | 0 | 0 |
-| Staged | Teacher contrasts · 1917 | 1 | 1 | 1 | 0 | 0 | 0 |
-| Staged | Mapped teacher · 1917 | 2 | 2 | 2 | 0 | 0 | 0 |
-| Staged | Mapped keys · 1917 | 6 | 6 | 6 | 2 | 0 | 2 |
+| Mode | Model | Card | Month | Decisions | Kept | Miss | Pairs / 12 | Teacher only | Student only |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Independent | 120B direct | 24 | 22 | 16 | 16 | 0 | 5 | — | — |
+| Independent | 2.45B source · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 5 | 0 |
+| Independent | Arithmetic projection · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 5 | 0 |
+| Independent | Teacher contrasts · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 5 | 0 |
+| Independent | Mapped teacher · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 5 | 0 |
+| Independent | Mapped keys · 1917 | 7 | 7 | 3 | 3 | 13 | 1 | 4 | 0 |
+| Independent | Gain only · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 5 | 0 |
+| Supplied | 120B direct | Given | Given | 18 | 18 | 0 | 6 | — | — |
+| Supplied | 2.45B source · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
+| Supplied | Arithmetic projection · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
+| Supplied | Teacher contrasts · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
+| Supplied | Mapped teacher · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
+| Supplied | Mapped keys · 1917 | Given | Given | 15 | 15 | 3 | 3 | 3 | 0 |
+| Supplied | Gain only · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
+| Staged | 120B direct | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| Staged | 2.45B source · 1917 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Staged | Arithmetic projection · 1917 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Staged | Teacher contrasts · 1917 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Staged | Mapped teacher · 1917 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Staged | Mapped keys · 1917 | 6 | 6 | 6 | 0 | 0 | 2 | 0 | 2 |
+| Staged | Gain only · 1917 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 The first action separates tool selection from argument correctness. Card and Month here count syntactically accepted requests, even if for the wrong record. Early answers lack the required evidence. Malformed means a recognized action word with invalid syntax or arguments. Other includes unrecognized and empty responses. Earlier teacher runs did not record this diagnostic.
 
@@ -218,6 +221,7 @@ The first action separates tool selection from argument correctness. Card and Mo
 | Teacher contrasts · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
 | Mapped teacher · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
 | Mapped keys · 1917 | 7 | 0 | 0 | 17 | 0 | 0 |
+| Gain only · 1917 | 0 | 0 | 6 | 18 | 0 | 0 |
 
 ### Does shortening the commands help?
 
@@ -249,6 +253,8 @@ We present each state independently. With no records the model should request a 
 | Mapped teacher · 1917 | New wording | 47 | 39 | 0 | 0 | 1 | 9 | 46 | 41 | 0 |
 | Mapped keys · 1917 | Training | 48 | 48 | 48 | 48 | 0 | 0 | 0 | 0 | 0 |
 | Mapped keys · 1917 | New wording | 47 | 48 | 29 | 28 | 1 | 0 | 17 | 16 | 0 |
+| Gain only · 1917 | Training | 10 | 0 | 1 | 0 | 34 | 2 | 0 | 0 | 0 |
+| Gain only · 1917 | New wording | 0 | 0 | 0 | 0 | 43 | 48 | 46 | 41 | 0 |
 
 The teacher can give unreliable training guidance. In the one-token training pass its first token matched the expected action on 96/96 FACT, 12/96 WEB, 0/96 YES, 96/96 NO. The two panels differ in both content and wording. This comparison cannot isolate which difference mattered.
 
@@ -268,6 +274,9 @@ First words on the new wording show which action the model tried, regardless of 
 | Mapped keys · 1917 | Nothing | 96 | 0 | 0 | 0 | 0 |
 | Mapped keys · 1917 | Card | 0 | 96 | 0 | 0 | 0 |
 | Mapped keys · 1917 | Both | 0 | 0 | 77 | 115 | 0 |
+| Gain only · 1917 | Nothing | 1 | 0 | 0 | 0 | 95 |
+| Gain only · 1917 | Card | 0 | 0 | 0 | 74 | 22 |
+| Gain only · 1917 | Both | 0 | 0 | 0 | 192 | 0 |
 
 ### Which attention heads help the model choose the next action?
 
@@ -283,6 +292,7 @@ Card and Month measure changes in the log odds of starting that request versus a
 | Activation · 1917 | reverse | -3.60 | -3.08 (-3.19 to -2.98) | +0.31 (+0.28 to +0.34) | – |
 | Weight | Mapped teacher · 1917 | – | -1.60 (-1.74 to -1.48) | +5.04 (+4.92 to +5.16) | 229,376 |
 | Weight | Mapped keys · 1917 | – | +12.18 (+11.92 to +12.44) | +20.04 (+19.80 to +20.26) | 229,376 |
+| Weight | Gain only · 1917 | – | +3.60 (+3.36 to +3.82) | -2.33 (-2.45 to -2.21) | 0 |
 
 Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action. Random keys and Low sensitivity keys use the same verified actions at control sites. Explicit teacher and Repeated teacher keep student inputs fixed while changing the teacher prompt or rerunning it.
 
@@ -295,6 +305,7 @@ Lost counts individual successes of the unedited student that the edit breaks. R
 | 2.45B source · 1917 | 2.448 | 4.895 | 103 | 0 | 89 | 0 | 271 | 0 | 34.7 | 5.19 |
 | Mapped teacher · 1917 | 2.448 | 4.895 | 104 | 2 | 94 | 2 | 272 | 3 | 36.2 | 5.19 |
 | Mapped keys · 1917 | 2.448 | 4.895 | 111 | 0 | 97 | 0 | 274 | 2 | 34.6 | 5.19 |
+| Gain only · 1917 | 2.448 | 4.895 | 105 | 3 | 104 | 1 | 266 | 8 | 34.9 | 5.19 |
 
 ## How much of the edit survives in a portable file?
 

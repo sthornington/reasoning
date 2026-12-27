@@ -1,6 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-The 1.55 GB model roughly halved one-token routing latency on the GB10. Quantizing the arithmetic-protected version lost 14 archive decisions and 10 complete ticket families it solved in BF16. On a separate research test, the unquantized 2.45B student and two edited versions answered all 24 questions before making any lookup. The 120B teacher solved 16. We’re investigating how the first action depends on the tool instructions.
+The 2.45B student went from 0 to 3 correct independent research decisions out of 24 after a targeted edit trained on verified actions. It kept 3 of the teacher’s 16 successes. With both records supplied, it kept 15 of 18. Seventeen first requests had invalid syntax or arguments. Adding the teacher’s scores during training yielded no independent successes on this trial.
+
+[Tool decisions](reports/binding.md#do-the-edits-preserve-research-tool-use) and [controlled evidence changes](reports/binding.md#can-the-model-tell-which-evidence-it-lacks) show where the models disagree. The 32 selected attention heads span eight layers. The choice of heads still needs comparison against edits at other locations, and these cases have been inspected. The answer-only improvement gives no evidence of successful transfer from the teacher.
+
+The 1.55 GB model roughly halved one-token routing latency on the GB10. Quantizing the arithmetic-protected version lost 14 archive decisions and 10 complete ticket families it solved in BF16. The new portable comparison tests both the source and the verified-action edit at BF16, Q6_K and Q4_K_M with the same tool access.
 
 [Puzzles, games and research](reports/cognition.md) show completed comparisons on the new tasks. [Live aggregate results](reports/inquiry.md) include reasoning pairs, the teacher’s search demonstrations, new decisions and the effects of weight edits.
 

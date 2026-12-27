@@ -6,6 +6,7 @@ from statistics import mean
 
 from binding import source
 from dispatch_cues import summary as cue_results
+from dispatch_deploy_report import results as portable
 from dispatch_fit import recipe
 from dispatch_probe import identity as meta
 from dispatch_study import ACTIONS, COUNTS, ROOT, examples, models, outcomes, protocol
@@ -242,4 +243,5 @@ def results():
         "",
         *mapping(available),
         *retention(available),
+        *portable(),
     ]

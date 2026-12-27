@@ -51,6 +51,18 @@ def action(text, done, verbs=DEFAULT_VERBS):
     return ("invalid", "")
 
 
+def malformed_reason(text, verbs=DEFAULT_VERBS):
+    parts = text.strip().split()
+    first = parts[0]
+    if first not in (*verbs, "YES", "NO"):
+        return "case"
+    if first not in verbs:
+        return "answer"
+    if len(parts) != 2:
+        return "arity"
+    return "name" if first == verbs[0] else "month"
+
+
 async def evidence(call, kind, key):
     if kind == "facts" and key in TOPICS:
         rows = await call("search_facts", query=key + " exhibit")
@@ -182,6 +194,7 @@ async def assess(
                         verb = (text.strip().split() or [""])[0].upper()
                         if verb in (*verbs, "YES", "NO"):
                             s["first_action"] = "malformed"
+                            s["issue"] = malformed_reason(text, verbs)
                 s["done"] = done
                 s["end"] = True
                 if kind == "answer":
