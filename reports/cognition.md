@@ -386,6 +386,7 @@ Kept counts teacher successes that survived. For the rest, Time means every fail
 | Native · Matched 3.43B training | 0 | 6 | 24 | 39 | 39 | 47 | 1 | 9 | 86 | 0 |
 | Native · First 3.22B export | 0 | 4 | 23 | 41 | 41 | 46 | 6 | 3 | 87 | 0 |
 | Q4 · First 3.22B export | 0 | 1 | 17 | 41 | 40 | 47 | 2 | 7 | 87 | 0 |
+| Q4 · Matched 3.43B training | 0 | 5 | 24 | 28 | 28 | 59 | 2 | 7 | 87 | 0 |
 
 ### Which successes survive the change in width or format?
 
@@ -394,7 +395,9 @@ Gain and Loss refer to complete pairs among all 112. Lost from teacher and Resto
 | Before | After | Gain | Loss | Lost from teacher | Restored to teacher | Net pp | 95% interval | New right | Prior cut | Lost | New cut |
 |---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|
 | Native · Matched 3.43B training | Native · First 3.22B export | 5 | 3 | 3 | 5 | +1.79 | -2.68 to +6.25 | 15 | 15 | 17 | 16 |
+| Native · Matched 3.43B training | Q4 · Matched 3.43B training | 4 | 15 | 15 | 4 | -9.82 | -16.96 to -2.68 | 15 | 14 | 30 | 28 |
 | Native · First 3.22B export | Q4 · First 3.22B export | 6 | 6 | 6 | 5 | +0.00 | -6.25 to +6.25 | 18 | 17 | 18 | 14 |
+| Q4 · Matched 3.43B training | Q4 · First 3.22B export | 17 | 4 | 4 | 16 | +11.61 | +3.57 to +19.64 | 30 | 29 | 17 | 14 |
 
 ### Which capabilities need more than a longer deadline?
 
@@ -430,6 +433,13 @@ Each row contains 16 question pairs. The three loss columns divide the missing t
 | Q4 · First 3.22B export | Logic | 15 | 0 | 15 | 0 | 0 | 0 |
 | Q4 · First 3.22B export | Riddles | 14 | 2 | 4 | 1 | 7 | 0 |
 | Q4 · First 3.22B export | Grid rule | 3 | 2 | 1 | 0 | 0 | 1 |
+| Q4 · Matched 3.43B training | Arithmetic | 16 | 11 | 5 | 0 | 0 | 0 |
+| Q4 · Matched 3.43B training | Ordering | 16 | 1 | 15 | 0 | 0 | 0 |
+| Q4 · Matched 3.43B training | Coordinates | 16 | 13 | 2 | 1 | 0 | 0 |
+| Q4 · Matched 3.43B training | Corrections | 16 | 2 | 13 | 0 | 1 | 0 |
+| Q4 · Matched 3.43B training | Logic | 15 | 0 | 15 | 0 | 0 | 0 |
+| Q4 · Matched 3.43B training | Riddles | 14 | 0 | 7 | 1 | 6 | 0 |
+| Q4 · Matched 3.43B training | Grid rule | 3 | 1 | 2 | 0 | 0 | 0 |
 
 ## Does reasoning survive standalone deployment?
 
@@ -466,6 +476,7 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | 32 | 161 | 20 | 11 | 5 | 15 | 1 | 4 | 3 | 14 | 0 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | 25 | 137 | 60 | 2 | 2 | 17 | 0 | 2 | 1 | 3 | 0 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | 98 | 13 | 0 | 113 | 41 | 56 | 1 | 14 | 40 | 0 | 0 |
+| Matched 3.43B training · Q4_K_M · GPU | deliberating | 85 | 11 | 0 | 128 | 28 | 68 | 0 | 8 | 28 | 0 | 0 |
 
 The file column counts the GGUF alone. GPU buffers sum the model, compute and key-value cache allocations reported at startup. RSS is peak resident memory of the server process. These measures can overlap on unified memory. Seconds cover batched completion and decoding calls for the full panel, excluding startup. Tokens include the game calls. We omit timing on resumed panels.
 
@@ -498,6 +509,7 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.79 | 5.9 | 1346 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.79 | 4.9 | 1216 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | 3.222 | 2.144 | 12 | 3.87 | 9.89 | 380.7 | 165324 |
+| Matched 3.43B training · Q4_K_M · GPU | deliberating | 3.429 | 2.147 | 12 | 3.87 | 9.93 | 382.1 | 164667 |
 
 Each question pair requires two correct replies. Each game requires the full sequence after the two tests. Kept and lost track specific teacher successes at the same limit. Student only counts other successes. Cut counts unfinished individual replies or games.
 
@@ -719,6 +731,14 @@ Each question pair requires two correct replies. Each game requires the full seq
 | First 3.22B export · Q4_K_M · GPU | deliberating | Riddles | 16 | 14 | 2 | 2 | 12 | 0 | 13 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | Grid rule | 16 | 3 | 3 | 2 | 1 | 1 | 26 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | Switch game | 24 | 24 | 0 | 0 | 24 | 0 | 24 |
+| Matched 3.43B training · Q4_K_M · GPU | deliberating | Arithmetic | 16 | 16 | 11 | 11 | 5 | 0 | 5 |
+| Matched 3.43B training · Q4_K_M · GPU | deliberating | Ordering | 16 | 16 | 1 | 1 | 15 | 0 | 26 |
+| Matched 3.43B training · Q4_K_M · GPU | deliberating | Coordinates | 16 | 16 | 13 | 13 | 3 | 0 | 2 |
+| Matched 3.43B training · Q4_K_M · GPU | deliberating | Corrections | 16 | 16 | 2 | 2 | 14 | 0 | 16 |
+| Matched 3.43B training · Q4_K_M · GPU | deliberating | Logic | 16 | 15 | 0 | 0 | 15 | 0 | 32 |
+| Matched 3.43B training · Q4_K_M · GPU | deliberating | Riddles | 16 | 14 | 0 | 0 | 14 | 0 | 21 |
+| Matched 3.43B training · Q4_K_M · GPU | deliberating | Grid rule | 16 | 3 | 1 | 1 | 2 | 0 | 26 |
+| Matched 3.43B training · Q4_K_M · GPU | deliberating | Switch game | 24 | 24 | 0 | 0 | 24 | 0 | 24 |
 
 ### Where do previously correct solutions disappear?
 
@@ -846,6 +866,7 @@ This is an offline diagnostic on Q4 questions. After scoring the unchanged run, 
 | Model | Natural close | Early end | At limit | Original /224 | Replay /224 | Pairs before | After | Lost | Gained | Teacher pairs missed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | First 3.22B export | 111 | 0 | 113 | 98 | 150 | 41 | 67 | 0 | 26 | 31 |
+| Matched 3.43B training | 91 | 0 | 133 | 85 | 164 | 28 | 71 | 0 | 43 | 27 |
 
 | Model | Capability | Before /16 | After /16 | Teacher pairs missed |
 |---|---|---:|---:|---:|
@@ -856,6 +877,13 @@ This is an offline diagnostic on Q4 questions. After scoring the unchanged run, 
 | First 3.22B export | Logic | 0 | 0 | 15 |
 | First 3.22B export | Riddles | 2 | 4 | 10 |
 | First 3.22B export | Grid rule | 3 | 5 | 0 |
+| Matched 3.43B training | Arithmetic | 11 | 16 | 0 |
+| Matched 3.43B training | Ordering | 1 | 15 | 1 |
+| Matched 3.43B training | Coordinates | 13 | 15 | 1 |
+| Matched 3.43B training | Corrections | 2 | 13 | 3 |
+| Matched 3.43B training | Logic | 0 | 4 | 11 |
+| Matched 3.43B training | Riddles | 0 | 3 | 11 |
+| Matched 3.43B training | Grid rule | 1 | 5 | 0 |
 
 ### When does the model have a usable answer?
 
@@ -866,6 +894,9 @@ Each file gets the original long prompt. We [request a final answer](ACTIVATIONS
 | First 3.22B export | 0 | 105 | 38 | 4 | 0 | 0 | 31 | 111 | 11 | 1 |
 | First 3.22B export | 96 | 105 | 38 | 6 | 3 | 1 | 30 | 111 | 12 | 9 |
 | First 3.22B export | 384 | 105 | 38 | 56 | 52 | 0 | 126 | 111 | 36 | 5 |
+| Matched 3.43B training | 0 | 95 | 18 | 5 | 0 | 0 | 29 | 122 | 11 | 2 |
+| Matched 3.43B training | 96 | 95 | 18 | 4 | 1 | 2 | 27 | 122 | 11 | 14 |
+| Matched 3.43B training | 384 | 95 | 18 | 50 | 45 | 0 | 116 | 122 | 53 | 7 |
 
 ### Does changing the working text move the answer?
 
@@ -879,6 +910,12 @@ Keep the question fixed. For every pair still open at this length, use the model
 | First 3.22B export | 384 | Own | 210 | – | 126 | 56 | 6 | 0 | 0 | 0 | 5 |
 | First 3.22B export | 384 | Paired | 210 | 4 | 10 | 1 | 122 | 53 | 118 | 2 | 7 |
 | First 3.22B export | 384 | Other pair | 210 | 0 | 8 | 1 | 30 | 12 | 27 | 3 | 6 |
+| Matched 3.43B training | 96 | Own | 224 | – | 27 | 4 | 25 | 1 | 0 | 0 | 15 |
+| Matched 3.43B training | 96 | Paired | 224 | 66 | 29 | 4 | 20 | 0 | 4 | 9 | 16 |
+| Matched 3.43B training | 96 | Other pair | 224 | 0 | 28 | 3 | 27 | 1 | 12 | 10 | 6 |
+| Matched 3.43B training | 384 | Own | 190 | – | 116 | 50 | 6 | 0 | 0 | 0 | 7 |
+| Matched 3.43B training | 384 | Paired | 190 | 8 | 13 | 0 | 107 | 42 | 102 | 1 | 7 |
+| Matched 3.43B training | 384 | Other pair | 190 | 0 | 17 | 4 | 33 | 13 | 30 | 3 | 3 |
 
 ### Can the paired work reverse two correct answers?
 
@@ -902,6 +939,22 @@ Open counts pairs still generating both replies. Distinct requires both substitu
 | First 3.22B export | 384 | Logic | 16 | 16 | 1 | 0 | 0 | 0 | 0 | 0 |
 | First 3.22B export | 384 | Riddles | 11 | 11 | 3 | 3 | 0 | 0 | 0 | 0 |
 | First 3.22B export | 384 | Grid rule | 15 | 13 | 3 | 2 | 0 | 0 | 4 | 0 |
+| Matched 3.43B training | 96 | All | 112 | 79 | 3 | 0 | 0 | 0 | 66 | 2 |
+| Matched 3.43B training | 96 | Arithmetic | 16 | 3 | 0 | 0 | 0 | 0 | 26 | 2 |
+| Matched 3.43B training | 96 | Ordering | 16 | 15 | 0 | 0 | 0 | 0 | 2 | 0 |
+| Matched 3.43B training | 96 | Coordinates | 16 | 7 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Matched 3.43B training | 96 | Corrections | 16 | 12 | 2 | 0 | 0 | 0 | 8 | 0 |
+| Matched 3.43B training | 96 | Logic | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Matched 3.43B training | 96 | Riddles | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Matched 3.43B training | 96 | Grid rule | 16 | 10 | 1 | 0 | 0 | 0 | 12 | 0 |
+| Matched 3.43B training | 384 | All | 95 | 91 | 50 | 41 | 9 | 9 | 8 | 0 |
+| Matched 3.43B training | 384 | Arithmetic | 7 | 7 | 7 | 7 | 0 | 0 | 0 | 0 |
+| Matched 3.43B training | 384 | Ordering | 16 | 16 | 10 | 5 | 0 | 0 | 0 | 0 |
+| Matched 3.43B training | 384 | Coordinates | 14 | 14 | 14 | 13 | 0 | 0 | 0 | 0 |
+| Matched 3.43B training | 384 | Corrections | 16 | 16 | 12 | 12 | 9 | 9 | 0 | 0 |
+| Matched 3.43B training | 384 | Logic | 16 | 16 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Matched 3.43B training | 384 | Riddles | 10 | 10 | 2 | 2 | 0 | 0 | 0 | 0 |
+| Matched 3.43B training | 384 | Grid rule | 16 | 12 | 4 | 2 | 0 | 0 | 8 | 0 |
 
 ## Can the student carry a result into a second step?
 

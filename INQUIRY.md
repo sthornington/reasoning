@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The 3.22B Q4 model solved 41 of 112 reasoning pairs. When we used its own unfinished work and reserved the last 27 tokens for an answer, it solved 67. It kept 65 of the 120B teacher’s 96 successes. This was an offline replay. We are testing the same deadline on fresh questions and a smaller 1.96B model.
+Reserving the last 27 tokens for an answer raised the 3.22B Q4 model from 41 to 67 reasoning pairs out of 112. The 3.43B file rose from 28 to 71. The teacher solved 96. These are offline replays. We are testing a live answer deadline on fresh questions and a smaller 1.96B model.
 
 Training took the 3.43B model from 22 to 39 correct reasoning pairs out of 112. The narrower 3.22B model solved 41 after the same training. The 120B teacher solved 96. Most of the measured improvement came with training. Neither student solved a complete logic pair, a riddle pair or a game.
 
@@ -26,11 +26,26 @@ We [compared the two versions of each problem](reports/cognition.md#can-the-same
 
 The Q4 model still missed 31 teacher successes. Logic and riddles account for 25. It solved two grid rules the teacher missed. The ordinary Q4 model failed all 24 games, and the replay did not test them. The [live test](ACTIVATIONS.md#can-an-answer-deadline-work-in-a-live-deployment) uses independent generations and includes games.
 
+### Does the advantage of the narrower file hold up?
+
+The two files switched places under the answer deadline. In ordinary generation the smaller file gained 17 pairs and lost four relative to the wider file. The difference was +11.61 percentage points with an exploratory 95% interval of +3.57 to +19.64. With the deadline, the smaller file gained five and lost nine. The difference was −3.57 points with an interval of −9.82 to +2.68. The replay does not establish a winner or equivalence. Both files ran at 12 slots with the same native token sequences.
+
+| Q4 file | Ordinary pairs | Ordinary timeouts /224 | Replay pairs | Teacher pairs kept in replay /96 | Games in original /24 | Ordinary seconds | GPU buffers MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 3.43B | 28 | 128 | 71 | 69 | 0 | 382 | 3,967 |
+| 3.22B | 41 | 113 | 67 | 65 | 0 | 381 | 3,961 |
+
+The 3.43B model had 133 replies still working at token 741. Five of those would have been correct without intervention. It kept those five and added 79 correct answers among the 128 original timeouts. The replay solved four logic pairs, up from zero, but still missed 11 of the 15 that the teacher solved. Both models used extra computation for these offline checks. Timings above include only the ordinary question and game calls.
+
 ### Can we change the answer by changing the work?
 
 Both versions of 105 pairs were still working after 384 tokens. On those same pairs [asking for an answer](reports/cognition.md#when-does-the-model-have-a-usable-answer) at zero, 96 and 384 working tokens gave four, six and 56 complete successes. The ordinary run finished 38 of those pairs correctly within 768 tokens.
 
 Of the 56 pairs solved at 384, [exchanging the two working prefixes](reports/cognition.md#can-the-paired-work-reverse-two-correct-answers) caused both answers to reverse on 53. The recipient question stayed fixed. Using work from another pair of the same skill did this eight times, all on binary corrections. On arithmetic, all 16 pairs reversed with paired work and none with unrelated work. This establishes a dependence on the generated text. That text may already contain the answer. Locating the internal computation and preserving it through a weight edit remain open problems.
+
+The 3.43B file had 95 pairs still working at 384 tokens. Its own work solved 50. Of those 50, swapping the paired work reversed 41 and unrelated work reversed nine. The test uses the same questions and selects a different set of open replies for each model. Among 66 identical-input comparisons at 96 tokens in this file, two changed outcome category. Different batching or cache state can affect the result. No identical-input changes were observed among the eight repeats at 384.
+
+The [next intervention](ACTIVATIONS.md#which-layers-carry-a-changed-working-prefix-into-the-answer) uses 48 new pairs and supplies only the shared leading digits of the response. It swaps internal outputs in the answer field and separately checks whether the number already appeared in the work.
 
 ### What did quantization change?
 

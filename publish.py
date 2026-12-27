@@ -224,6 +224,7 @@ def dispatch_line(state):
         "live-core-reserve": "3.22B Q4 · live answer deadline",
         "live-small-ordinary": "1.96B Q4 · fresh reasoning and games",
         "live-small-reserve": "1.96B Q4 · live answer deadline",
+        "work-path": "Tracking attention and feed-forward effects on final answers",
         "drift-fit": "1.96B · sequential weight corrections",
         "threshold-replay-teacher": "120B · research decisions under new thresholds",
         "deadline-core": "3.22B · extended reasoning",

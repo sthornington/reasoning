@@ -73,6 +73,7 @@ def screen():
     from retention_limits import report as deadlines
     from switch_report import results as buttons
     from work_curve_report import report as readouts
+    from work_path_report import report as paths
 
     lines = [
         "# Can the student discover a rule and use evidence?",
@@ -242,6 +243,7 @@ def screen():
             *endings(),
             *live_answers(),
             *readouts(),
+            *paths(),
             *relay(),
             *stops(),
             *buttons(),

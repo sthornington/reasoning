@@ -79,7 +79,7 @@ def span(tokens):
     return tokens[:stop]
 
 
-def generate(engine, split, *, items=None):
+def generate(engine, split, *, items=None, limit=LIMIT):
     import torch
 
     tok = engine.tok
@@ -109,7 +109,7 @@ def generate(engine, split, *, items=None):
             raise ValueError("Expected left padding")
         out = engine.model.generate(
             **batch,
-            max_new_tokens=LIMIT,
+            max_new_tokens=limit,
             do_sample=False,
             pad_token_id=tok.pad_token_id,
         )

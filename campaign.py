@@ -198,6 +198,7 @@ def plan():
     import threshold_shift
     import trace_deploy
     import trace_width
+    import work_path
     from argument_study import edits as argument_edits
     from argument_study import initial as lookup_base
     from argument_study import job as argument_job
@@ -566,7 +567,10 @@ def plan():
                             fixed.append(reasoning_job("wide"))
                             fixed.extend(matched_width_jobs())
                             fixed.append(drift_fit.job())
-                            fixed.extend(live_reserve.jobs())
+                            for trial in live_reserve.jobs():
+                                fixed.append(trial)
+                                if trial.key == "live-core-reserve":
+                                    fixed.append(work_path.job())
                             fixed.extend(
                                 j
                                 for j in threshold_jobs
