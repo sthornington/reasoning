@@ -130,6 +130,7 @@ def depth_retention(prior, current):
 
 def individual():
     totals = []
+    joint = []
     changes = []
     detail = []
     for part in reversed(cpu.PARTS):
@@ -146,6 +147,7 @@ def individual():
                     part, title, *stats[1:], f"{sum(a['elapsed'] for a in answers):.1f}"
                 )
             )
+        joint.extend(single.joint_rows(part, trials, "repair-parent", cpu.CORRECTIONS))
         for src in ("repair-parent", "repair-pad", "repair-ranked"):
             for dst, current in trials.items():
                 if (
@@ -200,7 +202,9 @@ def individual():
             *detail,
             "",
         ]
-    return out
+    return out + single.joint_table(
+        joint, "Does repacking preserve responses to both instructions?", "3.22B Q4"
+    )
 
 
 def deployment():

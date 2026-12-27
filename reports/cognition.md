@@ -1064,6 +1064,32 @@ Activation energy groups the most active units. Weight profiles groups columns w
 
 All files retain the same 3.43B parameters and the same storage cost as aligned Q2. Compare completed answers, losses and gains at that size in the [single-user tests](#do-precision-choices-survive-a-single-user-export).
 
+### Can each layer protect the effect of a changed premise?
+
+We used 12 groups of three prompts to select a channel order in each layer, then measured 60 groups from 20 other families. The first five columns count layers using each order. We compare each Q2 projection with its original BF16 weights at the same input from aligned Q2, immediately before the answer. Change subtracts the mean of each triple to isolate the response to a change in starting letter. Both columns give mean changes in squared output error by layer relative to aligned Q2. Lower is better.
+
+Only layers with nonzero starting error contribute to each percentage. There are 26 for output and 26 for change.
+
+| Policy | Aligned | Energy | Profile | Spread | Random | Output Δ | Change Δ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Aligned Q2 | 26 | 0 | 0 | 0 | 0 | 0.00% | 0.00% |
+| Activation energy | 0 | 26 | 0 | 0 | 0 | +5.06% | +1.86% |
+| Weight profiles | 0 | 0 | 26 | 0 | 0 | -3.97% | -2.76% |
+| Dispersed energy | 0 | 0 | 0 | 26 | 0 | -2.68% | +0.12% |
+| Random units | 0 | 0 | 0 | 0 | 26 | -2.32% | +0.16% |
+| Changed premise | 2 | 2 | 19 | 3 | 0 | -3.09% | -2.72% |
+| Absolute output | 2 | 0 | 16 | 5 | 3 | -5.32% | -1.89% |
+| Shuffled choices | 2 | 2 | 19 | 3 | 0 | -3.22% | -2.07% |
+
+Changed premise minimizes the error in the response to a change. Absolute output minimizes total error. Shuffled choices moves the first policy’s assignments among layers. For these three policies we tested the joint effect on first-token predictions. Replacing the projections’ outputs and editing their weights in the original channel order produced identical logits. We verified rollback and checked every tensor of each reloaded GGUF. The serving runtime can still give different answers.
+
+| Policy | Margin Δ | Log P Δ | Right /180 | Kept | Lost | New | Complete /60 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Aligned Q2 | +0.0000 | +0.0000 | 9 | 9 | 0 | 0 | 0 |
+| Changed premise | +0.0915 | +0.3388 | 16 | 8 | 1 | 8 | 0 |
+| Absolute output | -0.1163 | +0.0873 | 13 | 7 | 2 | 6 | 0 |
+| Shuffled choices | +0.0998 | -1.2977 | 7 | 5 | 4 | 2 | 0 |
+
 ### Reasoning under the same 768-token cap
 
 These are ordinary generations from standalone files on the original panel. The 120B teacher solved 96 pairs and 24 games. Seconds sum generation calls for reasoning and interactive play. They exclude separate readout tests, loading and startup. Buffer totals use the reasoning server. The 1.96B file starts from a different trained checkpoint and provides a storage comparison.
@@ -1105,6 +1131,7 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | fresh | Four random | 1,254,546,432 | – | 8 | 180 | 8 | 0 | 0 | 0 | 8 |
 | fresh | Shuffled Q2 | 1,228,004,352 | – | 11 | 179 | 11 | 0 | 2 | 0 | 9 |
 | fresh | 3.43B Q4 reference | 2,146,507,680 | – | 42 | 180 | 42 | 0 | 16 | 6 | 20 |
+| fresh | Activation energy | 1,228,004,352 | – | 14 | 180 | 14 | 0 | 0 | 0 | 14 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
@@ -1127,6 +1154,7 @@ How often did two or three different correct answers follow a change to one inst
 | fresh | Four random | 1 | 0 | 0 | 0 |
 | fresh | Shuffled Q2 | 2 | 0 | 1 | 0 |
 | fresh | 3.43B Q4 reference | 4 | 0 | 8 | 0 |
+| fresh | Activation energy | 1 | 0 | 0 | 0 |
 
 Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
 
@@ -1156,6 +1184,7 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | fresh | Shuffled Q2 | Aligned Q2 | 4 | 7 | 8 | +0.56 | -2.78 to +3.89 |
 | fresh | 3.43B Q4 reference | Aligned Q2 | 4 | 38 | 8 | -16.67 | -21.11 to -12.22 |
 | fresh | 3.43B Q4 reference | Four mapped | 7 | 35 | 11 | -13.33 | -18.33 to -8.89 |
+| fresh | Aligned Q2 | Activation energy | 6 | 6 | 8 | +1.11 | -2.22 to +3.89 |
 
 Which Q4 answers survived lower precision? Only examples solved by the full Q4 file count here. The last two columns compare against aligned Q2 on that subset. The depth breakdown is exploratory.
 
@@ -1176,6 +1205,36 @@ Which Q4 answers survived lower precision? Only examples solved by the full Q4 f
 | fresh | Four weak | 42 | 5 | 0 | 0 | 5 | 1 | 0 |
 | fresh | Four random | 42 | 2 | 0 | 0 | 2 | 0 | 2 |
 | fresh | Shuffled Q2 | 42 | 4 | 0 | 0 | 4 | 4 | 4 |
+| fresh | Activation energy | 42 | 10 | 0 | 0 | 10 | 7 | 1 |
+
+### Does sorting preserve responses to both instructions?
+
+A shortcut that returns the first output in the final table for every request scores 20 of 180. Choosing the first output at the requested step scores 60 without using the start. These are mathematical controls for this task design.
+
+For each correct answer we require two other correct answers on the same tables. One changes only the start, the other only the depth. The fourth question changes both. All four answers differ. Groups overlap, so we also count distinct families with at least one successful trio.
+
+Kept, lost and new compare identical trios against 3.43B Q4. Four counts complete sets of four, once per set. These exploratory checks can still pass by chance.
+
+| Panel | File | Families /20 | Trios /720 | Kept | Lost | New | Four /180 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| repeat | Aligned Q2 | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Four mapped | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Four weak | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Four random | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Shuffled Q2 | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | 3.43B Q4 reference | 4 | 9 | 9 | 0 | 0 | 1 |
+| repeat | Activation energy | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Weight profiles | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Dispersed energy | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Random units | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Whole blocks | 0 | 0 | 0 | 9 | 0 | 0 |
+| fresh | Aligned Q2 | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Four mapped | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Four weak | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Four random | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Shuffled Q2 | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | 3.43B Q4 reference | 2 | 2 | 2 | 0 | 0 | 0 |
+| fresh | Activation energy | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ## Can unused channel slots carry a correction?
 
@@ -1215,12 +1274,15 @@ Fresh and repeat use the same three-token protocol and 20 families per panel as 
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | fresh | Original 3.22B Q4 | 180 | 38 | 2 | 16 | 4 | 18 | 371.4 |
 | fresh | Empty slots | 180 | 47 | 4 | 26 | 2 | 19 | 309.9 |
+| fresh | Ranked corrections | 180 | 41 | 3 | 21 | 2 | 18 | 273.2 |
 
 Here we follow each original success and resample whole families for the exploratory 95% intervals.
 
 | Panel | From | To | Kept | Lost | New | Net pp | 95% interval, pp |
 |---|---|---|---:|---:|---:|---:|---|
 | fresh | Original 3.22B Q4 | Empty slots | 31 | 7 | 16 | +5.00 | +1.67 to +8.89 |
+| fresh | Original 3.22B Q4 | Ranked corrections | 31 | 7 | 10 | +1.67 | -1.67 to +5.00 |
+| fresh | Empty slots | Ranked corrections | 38 | 9 | 3 | -3.33 | -6.67 to -0.56 |
 
 The exploratory depth breakdown follows correct answers from the original 3.22B file. Full triples count groups in which all three starting letters led to correct replies.
 
@@ -1230,6 +1292,24 @@ The exploratory depth breakdown follows correct answers from the original 3.22B 
 | fresh | Empty slots | Four steps | 2 | 2 | 0 |
 | fresh | Empty slots | Six steps | 13 | 5 | 6 |
 | fresh | Empty slots | Full triples | 2 | 0 | 2 |
+| fresh | Ranked corrections | Two steps | 16 | 0 | 5 |
+| fresh | Ranked corrections | Four steps | 1 | 3 | 1 |
+| fresh | Ranked corrections | Six steps | 14 | 4 | 4 |
+| fresh | Ranked corrections | Full triples | 2 | 0 | 1 |
+
+### Does repacking preserve responses to both instructions?
+
+A shortcut that returns the first output in the final table for every request scores 20 of 180. Choosing the first output at the requested step scores 60 without using the start. These are mathematical controls for this task design.
+
+For each correct answer we require two other correct answers on the same tables. One changes only the start, the other only the depth. The fourth question changes both. All four answers differ. Groups overlap, so we also count distinct families with at least one successful trio.
+
+Kept, lost and new compare identical trios against 3.22B Q4. Four counts complete sets of four, once per set. These exploratory checks can still pass by chance.
+
+| Panel | File | Families /20 | Trios /720 | Kept | Lost | New | Four /180 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| fresh | Original 3.22B Q4 | 4 | 6 | 6 | 0 | 0 | 0 |
+| fresh | Empty slots | 5 | 8 | 3 | 3 | 5 | 0 |
+| fresh | Ranked corrections | 4 | 5 | 4 | 2 | 1 | 0 |
 
 ### Can a smaller file still use the same tools?
 

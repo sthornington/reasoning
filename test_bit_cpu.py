@@ -51,6 +51,35 @@ class SingleSlot(unittest.TestCase):
             data["digest"] = study.digest(self.rows)
             self.assertRaises(ValueError, study.checked, data, spec)
 
+    def test_two_instruction_controls(self):
+        # A response that ignores the start can score once per depth.
+        for final, target in ((True, 20), (False, 60)):
+            replies = []
+            for i, (q, r) in enumerate(zip(self.questions, self.rows, strict=True)):
+                step = 6 if final else 2 + 2 * (i // 3 % 3)
+                output = q.prefix.splitlines()[step - 1].split(",")[0].split()[-1]
+                replies.append(dict(r, right=output == q.gold))
+            self.assertEqual(sum(r["right"] for r in replies), target)
+            self.assertEqual(
+                report.joint_changes(replies, self.questions), (set(), set())
+            )
+
+    def test_two_instruction_retention(self):
+        def score(correct):
+            data = [dict(r, right=i in correct) for i, r in enumerate(self.rows)]
+            return report.joint_changes(data, self.questions)
+
+        self.assertEqual(score({0, 1, 3}), ({(0, 1, 3)}, set()))
+        self.assertEqual(score({0, 4, 8, 9, 10, 11}), (set(), set()))
+        three, four = score({0, 1, 3, 4})
+        self.assertEqual(len(three), 4)
+        self.assertEqual(four, {(0, 1, 3, 4)})
+        changed, _ = score({0, 1, 3, 6})
+        self.assertEqual(three & changed, {(0, 1, 3)})
+        self.assertEqual(tuple(map(len, score(range(180)))), (720, 180))
+        self.questions[4] = self.questions[4]._replace(box=self.questions[0].box)
+        self.assertRaises(ValueError, report.joint_changes, self.rows, self.questions)
+
     def test_independent_families(self):
         old = list(study.relay_depth.generate("depth_fit"))
         with patch.object(

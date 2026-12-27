@@ -1,5 +1,7 @@
 """Aggregate cross-runtime checks on single-slot, direct GGUF answers."""
 
+from itertools import combinations
+
 import bit_cpu as study
 import bit_deploy as d
 from condition_report import interval
@@ -34,6 +36,70 @@ def sensitivity(rows, questions):
         starts.extend(sum(answers[i : i + 3]) for i in range(0, 9, 3))
         depths.extend(sum(answers[i::3]) for i in range(3))
     return [sum(v >= n for v in scores) for scores in (starts, depths) for n in (2, 3)]
+
+
+def joint_changes(rows, questions):
+    """Index exact three- and four-question successes in each start × depth grid."""
+    sensitivity(rows, questions)
+    triples, squares = set(), set()
+    for offset in range(0, 180, 9):
+        grid = questions[offset : offset + 9]
+        starts = [q.box for q in grid[:3]]
+        if len(set(starts)) != 3 or [q.box for q in grid] != starts * 3:
+            raise ValueError("Starting routes changed across depths")
+        for i, q in enumerate(grid):
+            if not q.uid.endswith(f"-{2 + 2 * (i // 3)}-{i % 3}"):
+                raise ValueError("Unordered start and depth")
+        for a, b in combinations(range(3), 2):
+            for j, k in combinations(range(3), 2):
+                cells = (offset + 3 * x + y for x in (a, b) for y in (j, k))
+                right = tuple(i for i in cells if rows[i]["right"])
+                triples.update(combinations(right, 3))
+                if len(right) == 4:
+                    squares.add(right)
+    return triples, squares
+
+
+def joint_rows(part, trials, reference, titles):
+    if reference not in trials:
+        return []
+    questions = study.groups()[part]
+    base, _ = joint_changes(trials[reference], questions)
+    result = []
+    for arm, answers in trials.items():
+        matched, squares = joint_changes(answers, questions)
+        result.append(
+            row(
+                part,
+                titles[arm],
+                len({group[0] // 9 for group in matched}),
+                len(matched),
+                len(base & matched),
+                len(base - matched),
+                len(matched - base),
+                len(squares),
+            )
+        )
+    return result
+
+
+def joint_table(entries, title, parent):
+    if not entries:
+        return []
+    return [
+        f"### {title}",
+        "",
+        "A shortcut that returns the first output in the final table for every request scores 20 of 180. Choosing the first output at the requested step scores 60 without using the start. These are mathematical controls for this task design.",
+        "",
+        "For each correct answer we require two other correct answers on the same tables. One changes only the start, the other only the depth. The fourth question changes both. All four answers differ. Groups overlap, so we also count distinct families with at least one successful trio.",
+        "",
+        f"Kept, lost and new compare identical trios against {parent}. Four counts complete sets of four, once per set. These exploratory checks can still pass by chance.",
+        "",
+        "| Panel | File | Families /20 | Trios /720 | Kept | Lost | New | Four /180 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *entries,
+        "",
+    ]
 
 
 def paired(before, after):
@@ -73,6 +139,7 @@ def common(reference, base, after):
 
 def report():
     totals = []
+    joint = []
     preserved = []
     contrasts = []
     changes = []
@@ -103,6 +170,7 @@ def report():
                     *counts(rows),
                 )
             )
+        joint.extend(joint_rows(part, trials, "wide", d.ARMS))
         if {"wide", "aligned"} <= trials.keys():
             for arm, answers in trials.items():
                 if arm != "wide":
@@ -176,4 +244,6 @@ def report():
             *preserved,
             "",
         ]
-    return out
+    return out + joint_table(
+        joint, "Does sorting preserve responses to both instructions?", "3.43B Q4"
+    )

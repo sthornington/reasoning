@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 13:39 UTC-05:00, **precision-response** was running or queued. The last dispatch had 498 completed steps, 356 eligible including the current step, and 1228 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 13:42 UTC-05:00, **repair-probe** was running or queued. The last dispatch had 499 completed steps, 358 eligible including the current step, and 1225 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 The last ten-minute check ran on Dec 27 at 13:40 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 

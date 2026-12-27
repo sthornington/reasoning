@@ -30,6 +30,8 @@ The gain is concentrated on two-step problems. It occurred before adding any cor
 
 On the [24-token GPU tests](reports/cognition.md#can-a-smaller-file-still-use-the-same-tools), empty slots and random corrections each scored 96 routes against 81 for the original. Ranked and jointly fitted corrections each scored 85. They retained one or two more previous successes than the controls, but added only 11. None of the five models completed an autonomous search. With evidence supplied, the original and both targeted corrections each solved 13 of 24 tasks. Empty slots solved 15 and random corrections solved 16. The targeted corrections have yet to justify their use on this panel.
 
+The ranked corrections scored 41 of 180. Against empty slots they kept 38, lost nine and gained three. Changing the question slightly tells us more. On the same tables, ask the student to change just the start, then just the stopping point. Count a set only when all three answers are right. On this [exploratory check](reports/cognition.md#does-repacking-preserve-responses-to-both-instructions), the original solved six sets. Empty slots solved eight but kept only three of the six. Ranked corrections solved five and kept four. No file solved all four questions when we also changed both instructions together.
+
 ## Does the way we group weights matter?
 
 We [reordered the 9,216 feed-forward channels in each of 26 layers](reports/cognition.md#does-sorting-feed-forward-weights-help) of the 3.43B model directly, without Theta. All five orders passed the inverse and pre-compression output checks. A permutation by itself preserves linear separability. What changes is which weights share the same quantization scale.
@@ -56,9 +58,15 @@ Shuffling intact 256-channel blocks recovered the original stored weights exactl
 
 Despite its low estimated error, the random ordering lost all ten correct replies from aligned Q2. Distributing the most active channels across groups kept seven, lost three and gained four. It preserved only four Q4 successes, tying the aligned count.
 
+On 180 fresh questions, sorting by activation energy kept **10 of 42** Q4 successes, compared with four for aligned Q2. It scored 14 overall against 12 for aligned Q2, a difference of 1.11 percentage points with an exploratory 95% interval from −2.22 to +3.89. All 14 successes were at six steps.
+
+There is a simple shortcut. Always choosing the first output from the final table scores 20 of 180. Using the requested table and ignoring the start scores 60. This limits what we can infer from isolated successes. On the [check that varies both instructions](reports/cognition.md#does-sorting-preserve-responses-to-both-instructions), the 3.43B Q4 model solved nine sets of three on the repeated questions and two on the fresh ones. Both aligned Q2 and activation sorting lost all of them. These overlapping sets are exploratory, and the test still gives only three reply tokens.
+
 A separate precision edit upgraded four projections chosen by their effects on the answer. On 180 new questions, [the mapped edit](reports/cognition.md#do-precision-choices-survive-a-single-user-export) kept all 12 successes of aligned Q2 and added six. It retained seven of the Q4 file’s 42 successes. All 18 correct replies came from the six-step questions, with no complete group of three starts.
 
-The [next test](ACTIVATIONS.md#should-every-layer-use-the-same-ordering) lets each layer choose an order using the response to one changed clue. Controls target the overall output or shuffle the choices across layers.
+We then [let each layer choose its own order](ACTIVATIONS.md#should-every-layer-use-the-same-ordering) using 12 groups of three questions. Preserving the response to a changed starting letter favored grouping similar output weights in 19 of 26 layers. On 20 other families, the [combined weight edit](reports/cognition.md#can-each-layer-protect-the-effect-of-a-changed-premise) exactly matched the logits from the activation intervention. Both rollback checks passed.
+
+The reconstruction gave 16 correct first tokens out of 180 against nine for aligned Q2, 13 for minimizing total output error and seven after shuffling assignments. The proposed edit kept eight, lost one and added eight. Fifteen of its 16 successes came at six steps. No policy solved a complete three-start group. The scores use weights decoded into BF16 and must be checked separately on the exported files.
 
 ## What survived the 1.96B cut in live use?
 

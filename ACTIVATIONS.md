@@ -732,6 +732,12 @@ For diagnostics, average the percentage change in mean squared weight error acro
 
 Run `CUDA_VISIBLE_DEVICES="" python3 bit_cpu.py --ordered` on the same tokenized questions as the earlier single-user test. Compare both the repeated and new families against the original Q2 order. The main queue separately scores tool use, reasoning and games against the same files and the 120B reference where available. A better score at fixed size can guide later compression. Sorting alone removes zero parameters.
 
+### How often does the model respond to both instructions?
+
+After noticing that correct replies clustered on six steps, add an exploratory check for all 3.43B orders and the 3.22B repacking tests. On each group of tables, take all three pairs of starts and all three pairs of depths. Each combination gives four questions with distinct answers. Each of its four subsets of three requires changing the start and the depth separately from a common question. Count exact successes on identical subsets before and after compression. Count complete sets of four as well. Verify that the three starting routes are consistent at every depth. The 720 trios and 180 sets of four come from 20 independent families and overlap heavily.
+
+A fixed output from the last table succeeds once per family. Picking a fixed output from the requested table succeeds at each depth once. Neither shortcut can solve a trio. Passing a trio does not establish the computation that produced the answers. Check the same comparisons on independently exported files and keep longer reasoning tests separate.
+
 ### Should every layer use the same ordering?
 
 Use `./torch-run ffn_response.py` after verifying the five uniform orders. Start with the same discovery triples used in the projection test. In the aligned Q2 model, capture inputs to every feed-forward down projection at the position that predicts the first answer token. Decode candidate weights to BF16 and undo each permutation. Verify that the gate and up rows match the reference and that the intact-block control recovers the aligned down projection exactly. Keep those checks separate from runtime rounding effects.
