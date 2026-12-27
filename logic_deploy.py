@@ -29,6 +29,8 @@ POLICIES = ("direct", "reserve")
 VARIANTS = (
     "original",
     "paired",
+    "salvage",
+    "repeat",
     "ordinary",
     "random",
     "weak",

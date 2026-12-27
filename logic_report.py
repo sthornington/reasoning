@@ -160,6 +160,48 @@ def report():
                 f"The teacher and answer key gave identical training labels on all {len(logic_fit.training('paired'))} complete legal groups. The paired update and its answer-key control therefore share one run. This comparison cannot establish a benefit from imitating the teacher.",
                 "",
             ]
+        extra = logic_fit.training("salvage")
+        repeated = logic_fit.training("repeat")
+        if len(extra) != len(repeated):
+            raise ValueError("Unequal exposure controls")
+        unique = [
+            len({item[0] for group in groups for item in group})
+            for groups in (extra, repeated)
+        ]
+        output.extend(
+            [
+                f"The additional training comparison uses {len(extra) * 4} teacher decisions per epoch. Salvage uses {unique[0]} distinct questions by taking both answers of each intact pair, including those from incomplete groups. Repeat uses {unique[1]} distinct questions by drawing extra groups from the complete set. The loss compares only the two questions of each original pair. The test set is unchanged.",
+                "",
+            ]
+        )
+        fits = []
+        for role, model in NAMES.items():
+            for arm in logic_fit.FITS:
+                if not logic_fit.path(role, arm).is_file():
+                    continue
+                checked = logic_fit.verified(role, arm)
+                groups = logic_fit.training(arm)
+                fits.append(
+                    row(
+                        model,
+                        arm,
+                        len({q[0] for g in groups for q in g}),
+                        4 * len(groups),
+                        len(checked["history"]),
+                        ", ".join(map(str, checked["spec"]["indices"])),
+                    )
+                )
+        if fits:
+            output.extend(
+                [
+                    "The following rank-eight updates passed the training and source rollback checks. Independent testing of the merged weights and actual exports is reported separately. A completed fit does not establish a reasoning gain.",
+                    "",
+                    "| Student | Fit | Unique questions | Decisions per epoch | Updates | Attention output layers |",
+                    "|---|---|---:|---:|---:|---|",
+                    *fits,
+                    "",
+                ]
+            )
     return output + deployments() + position_report() + policy_report()
 
 

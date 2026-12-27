@@ -141,6 +141,7 @@ def server(
                     time.sleep(0.25)
             else:
                 raise TimeoutError("llama-server failed to start")
+            client.pid = process.pid
             yield client
         finally:
             if process.poll() is None:

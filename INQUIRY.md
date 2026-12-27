@@ -2,11 +2,33 @@
 
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
+## How much usable supervision did the 120B teacher give us?
+
+The [120B deduction test](reports/cognition.md#does-the-120b-teacher-solve-the-controls) asks when changing a single clue should change a decision and when it should leave the decision alone. Each group requires four correct answers. With 768 tokens per question the teacher solved 67 of 96 new questions and 13 of 24 complete groups. It answered every finished question correctly. The other 29 timed out.
+
+On the separate training split, 98 of 192 questions finished, including 12 complete groups. We can use 48 decisions from complete groups or [recover another 24](ACTIVATIONS.md#can-unfinished-teacher-groups-still-supply-useful-pairs) by keeping complete pairs from partial groups. All 72 answers came from the teacher. A matched control repeats 24 decisions that were already in the complete groups. The answer key would have given exactly the same labels on the complete groups, so we cannot isolate a benefit of teacher imitation from that comparison.
+
+We trained all three variants on both student sizes. All six rank-eight fits passed checks that the original weights stayed unchanged. Retention must be measured separately after merging and exporting the edited weights.
+
 ## Can corrections fit inside a smaller deployment?
 
-The 3.22B Q4 export stores half its feed-forward output projections at eight bits and half at five. We [repacked those 26 matrices](reports/cognition.md#can-unused-channel-slots-carry-a-correction) at lower precision. Four standalone models passed reload checks. Each occupies **1,858,489,248 bytes, down 13.30%**. Fitting the 256-channel blocks added 96 slots per layer, increasing physical parameters by 0.71% to 3,244,981,248. Latency and memory need separate measurements.
+The 3.22B Q4 export stores half its feed-forward output projections at eight bits and half at five. We [repacked those 26 matrices](reports/cognition.md#can-unused-channel-slots-carry-a-correction) at lower precision. Four standalone models passed reload checks. Each occupies **1,858,489,248 bytes, down 13.30%**. Fitting the 256-channel blocks added 96 slots per layer, increasing physical parameters by 0.71% to 3,244,981,248.
 
 The 96 channels selected for correction accounted for a median 11.11% of estimated activity-weighted error per layer. A random 96 accounted for 1.10%. The joint fit predicted a larger error reduction than fixing each selected channel independently in 25 of 26 layers. This estimate uses the same 65,536 positions as the fit, recorded on the original ancestor. We still need to see what survives on the trained model. The original file solved 67 reasoning pairs and won 23 games under the live deadline.
+
+In [two CPU passes](reports/cognition.md#what-did-the-repacked-files-cost-to-run), peak resident memory fell from 3,050 MiB to about 2,440 MiB, a 20% drop. All five files ran the same 31-token request and generated 16 tokens. The original took 4.95 and 5.47 seconds. The joint correction took 5.14 and 5.34 seconds. These measurements under concurrent load give no clear speed advantage.
+
+On [180 fresh short routes](reports/cognition.md#which-direct-answers-survive-repacking), the smaller file **with empty correction slots** answered 47 correctly, up from 38. It kept 31 and lost seven. It retained both complete three-start groups and added two. Its net gain of 5.00 percentage points had an exploratory 95% interval of 1.67 to 8.89 points, resampling 20 whole families. This panel was also used for the 3.43B precision comparisons. The model had three tokens to reply.
+
+| Steps | Original /60 | Empty slots /60 | Kept | Lost | New |
+|---|---:|---:|---:|---:|---:|
+| Two | 16 | 26 | 16 | 0 | 10 |
+| Four | 4 | 2 | 2 | 2 | 0 |
+| Six | 18 | 19 | 13 | 5 | 6 |
+
+The gain is concentrated on two-step problems. It occurred before adding any correction. A correction must outperform this control and protect the answers that repacking lost.
+
+On the [24-token GPU tests](reports/cognition.md#can-a-smaller-file-still-use-the-same-tools), empty slots and random corrections each scored 96 routes against 81 for the original. Ranked and jointly fitted corrections each scored 85. They retained one or two more previous successes than the controls, but added only 11. None of the five models completed an autonomous search. With evidence supplied, the original and both targeted corrections each solved 13 of 24 tasks. Empty slots solved 15 and random corrections solved 16. The targeted corrections have yet to justify their use on this panel.
 
 ## Does the way we group weights matter?
 
@@ -28,6 +50,9 @@ Grouping channels by similar output weights reduced activity-weighted error by 1
 | Weight profiles | 8 | 2 | 37 | 0 |
 | Dispersed energy | 11 | 4 | 35 | 0 |
 | Random units | 2 | 0 | 39 | 0 |
+| Whole blocks | 11 | 5 | 34 | 0 |
+
+Shuffling intact 256-channel blocks recovered the original stored weights exactly after reversing the order. The runtime kept all ten aligned Q2 successes and added one. The order of the computation can matter even with identical stored values. Relative to this control, grouping by activation energy lost four successes and gained 11. The exploratory 95% interval for the gain in accuracy ran from 0.00 to 7.78 percentage points across 20 resampled families. None of the Q2 orders solved a complete three-start group.
 
 Despite its low estimated error, the random ordering lost all ten correct replies from aligned Q2. Distributing the most active channels across groups kept seven, lost three and gained four. It preserved only four Q4 successes, tying the aligned count.
 
@@ -67,7 +92,7 @@ We [changed one premise while keeping the partial work fixed](reports/cognition.
 | Four weak | 0.02317 | 12 |
 | Four random | 0.02744 | 13 |
 
-The selected layers improved the average response, mostly in ordering problems. We found no clear advantage over either control. For the weak group, the four separate changes on the discovery pairs summed to a slight worsening of 0.00011. Restored together, they reduced error by 0.00232. The scoring rule itself can contribute to this mismatch. We are testing that explanation on new pairs.
+The selected layers improved the average response, mostly in ordering problems. We found no clear advantage over either control. For the weak group, the four separate changes on the discovery pairs summed to a slight worsening of 0.00011. Restored together, they reduced error by 0.00232. The scoring rule itself can contribute to this mismatch. On [16 more pairs](reports/cognition.md#do-the-four-restorations-combine-as-expected), adding the four selected changes to the vocabulary scores before measuring error predicted a worsening of 1.143 points on a 100-point scale. Restoring them together improved the score by only 0.011 points. Restoring four weak sites together improved it by 0.300 points. The scoring rule alone cannot explain the mismatch. Individual effects did not identify a reliable group to restore.
 
 The restored blocks increase model size. We then [trained four fixed-size edits](reports/cognition.md#did-the-fixed-size-edit-recover-the-response-to-a-changed-premise) on the same 48 pairs and checked each merged model after reloading it. Every model retained 1,956,805,632 text parameters and 3,913,638,624 bytes of BF16 weights. The training target was the larger student’s next-token probabilities. The paired objective added a penalty for failing to distinguish the two premises.
 

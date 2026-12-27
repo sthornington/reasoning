@@ -213,7 +213,24 @@ class Policy(unittest.TestCase):
         import logic_deploy as d
 
         tasks = {task.key: task for task in d.jobs()}
-        self.assertEqual(len(live.LOGIC), 14)
+        self.assertEqual(
+            set(live.LOGIC.values()),
+            {
+                (source, variant)
+                for source in ("parent", "small")
+                for variant in (
+                    "paired",
+                    "ordinary",
+                    "random",
+                    "weak",
+                    "protected",
+                    "shrink",
+                    "key",
+                    "salvage",
+                    "repeat",
+                )
+            },
+        )
         for role, (source, arm) in live.LOGIC.items():
             self.assertEqual(live.STUDENTS[role], d.model(source, arm))
             base = "core" if source == "parent" else "small"

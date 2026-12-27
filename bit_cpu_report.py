@@ -124,6 +124,7 @@ def report():
             *(("aligned", k) for k in d.SELECTED),
             ("order-level", "order-contrast"),
             ("order-placebo", "order-contrast"),
+            *(("order-blocks", k) for k in d.SORTED if k != "order-blocks"),
             ("order-random", "order-energy"),
             ("order-energy", "order-spread"),
             ("order-energy", "order-profile"),

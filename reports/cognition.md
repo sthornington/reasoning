@@ -1098,6 +1098,7 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | repeat | Weight profiles | 1,228,004,352 | – | 8 | 180 | 8 | 0 | 1 | 0 | 7 |
 | repeat | Dispersed energy | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 2 | 0 | 9 |
 | repeat | Random units | 1,228,004,352 | – | 2 | 180 | 2 | 0 | 2 | 0 | 0 |
+| repeat | Whole blocks | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 0 | 0 | 11 |
 | fresh | Aligned Q2 | 1,228,004,352 | – | 12 | 180 | 12 | 0 | 0 | 0 | 12 |
 | fresh | Four mapped | 1,254,546,432 | – | 18 | 180 | 18 | 0 | 0 | 0 | 18 |
 | fresh | Four weak | 1,254,546,432 | – | 13 | 180 | 13 | 0 | 0 | 0 | 13 |
@@ -1119,6 +1120,7 @@ How often did two or three different correct answers follow a change to one inst
 | repeat | Weight profiles | 0 | 0 | 0 | 0 |
 | repeat | Dispersed energy | 0 | 0 | 1 | 0 |
 | repeat | Random units | 1 | 0 | 0 | 0 |
+| repeat | Whole blocks | 0 | 0 | 0 | 0 |
 | fresh | Aligned Q2 | 1 | 0 | 0 | 0 |
 | fresh | Four mapped | 3 | 0 | 0 | 0 |
 | fresh | Four weak | 2 | 0 | 0 | 0 |
@@ -1140,6 +1142,11 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | repeat | Aligned Q2 | Weight profiles | 5 | 5 | 3 | -1.11 | -3.33 to +1.11 |
 | repeat | Aligned Q2 | Dispersed energy | 7 | 3 | 4 | +0.56 | -1.67 to +2.78 |
 | repeat | Aligned Q2 | Random units | 0 | 10 | 2 | -4.44 | -7.22 to -1.67 |
+| repeat | Aligned Q2 | Whole blocks | 10 | 0 | 1 | +0.56 | +0.00 to +1.67 |
+| repeat | Whole blocks | Activation energy | 7 | 4 | 11 | +3.89 | +0.00 to +7.78 |
+| repeat | Whole blocks | Weight profiles | 5 | 6 | 3 | -1.67 | -3.89 to +0.56 |
+| repeat | Whole blocks | Dispersed energy | 7 | 4 | 4 | +0.00 | -2.78 to +2.78 |
+| repeat | Whole blocks | Random units | 0 | 11 | 2 | -5.00 | -7.78 to -2.22 |
 | repeat | Random units | Activation energy | 0 | 2 | 18 | +8.89 | +5.00 to +12.22 |
 | repeat | Activation energy | Dispersed energy | 6 | 12 | 5 | -3.89 | -7.78 to +0.56 |
 | repeat | Activation energy | Weight profiles | 3 | 15 | 5 | -5.56 | -8.89 to -1.67 |
@@ -1163,6 +1170,7 @@ Which Q4 answers survived lower precision? Only examples solved by the full Q4 f
 | repeat | Weight profiles | 39 | 2 | 0 | 0 | 2 | 0 | 2 |
 | repeat | Dispersed energy | 39 | 4 | 1 | 0 | 3 | 2 | 2 |
 | repeat | Random units | 39 | 0 | 0 | 0 | 0 | 0 | 4 |
+| repeat | Whole blocks | 39 | 5 | 0 | 0 | 5 | 1 | 0 |
 | fresh | Aligned Q2 | 42 | 4 | 0 | 0 | 4 | 0 | 0 |
 | fresh | Four mapped | 42 | 7 | 0 | 0 | 7 | 3 | 0 |
 | fresh | Four weak | 42 | 5 | 0 | 0 | 5 | 1 | 0 |
@@ -1186,6 +1194,69 @@ The 65,536 calibration positions came from the original dense ancestor before na
 | Ranked corrections | 11.11% | 7.311e-06 | 26 | 26 | – |
 | Random corrections | 1.10% | 5.707e-07 | 26 | – | 0 |
 | Joint corrections | 11.11% | 1.350e-05 | 26 | 26 | 25 |
+
+### What did the repacked files cost to run?
+
+Each file ran twice on three GB10 CPU threads with the second pass in reverse order. Each server started fresh and warmed up once. The timed request included the same 31 uncached prompt tokens and 16 generated tokens. Peak resident memory is the Linux process high-water mark and includes mapped pages. These two observations per file were taken under concurrent load.
+
+| File | First peak MiB | Second peak MiB | First seconds | Second seconds |
+|---|---:|---:|---:|---:|
+| Original 3.22B Q4 | 3,050.4 | 3,050.4 | 4.948 | 5.474 |
+| Empty slots | 2,440.2 | 2,440.5 | 4.954 | 5.054 |
+| Ranked corrections | 2,440.4 | 2,440.5 | 5.009 | 5.318 |
+| Random corrections | 2,440.5 | 2,440.5 | 5.054 | 5.358 |
+| Joint corrections | 2,440.5 | 2,440.5 | 5.141 | 5.343 |
+
+### Which direct answers survive repacking?
+
+Fresh and repeat use the same three-token protocol and 20 families per panel as the [3.43B comparisons](#do-precision-choices-survive-a-single-user-export). The parent here is the 3.22B student. Seconds sum single-request generation times on three CPU threads during other research. These timings include contention.
+
+| Panel | File | Finished /180 | Exact /180 | Triples /60 | Two steps /60 | Four /60 | Six /60 | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| fresh | Original 3.22B Q4 | 180 | 38 | 2 | 16 | 4 | 18 | 371.4 |
+| fresh | Empty slots | 180 | 47 | 4 | 26 | 2 | 19 | 309.9 |
+
+Here we follow each original success and resample whole families for the exploratory 95% intervals.
+
+| Panel | From | To | Kept | Lost | New | Net pp | 95% interval, pp |
+|---|---|---|---:|---:|---:|---:|---|
+| fresh | Original 3.22B Q4 | Empty slots | 31 | 7 | 16 | +5.00 | +1.67 to +8.89 |
+
+The exploratory depth breakdown follows correct answers from the original 3.22B file. Full triples count groups in which all three starting letters led to correct replies.
+
+| Panel | File | Test | Kept | Lost | New |
+|---|---|---|---:|---:|---:|
+| fresh | Empty slots | Two steps | 16 | 0 | 10 |
+| fresh | Empty slots | Four steps | 2 | 2 | 0 |
+| fresh | Empty slots | Six steps | 13 | 5 | 6 |
+| fresh | Empty slots | Full triples | 2 | 0 | 2 |
+
+### Can a smaller file still use the same tools?
+
+The original 3.22B file and all corrections use the same 24-token limits. Read supplies the evidence. Search requires autonomous selection.
+
+| File | Task | Original | After | Kept | Lost | New |
+|---|---|---:|---:|---:|---:|---:|
+| Empty slots | Routes | 81 | 96 | 73 | 8 | 23 |
+| Empty slots | Read | 13 | 15 | 12 | 1 | 3 |
+| Empty slots | Search | 0 | 0 | 0 | 0 | 0 |
+| Empty slots | Search with example | 0 | 0 | 0 | 0 | 0 |
+| Empty slots | Short pairs | 4 | 6 | 4 | 0 | 2 |
+| Ranked corrections | Routes | 81 | 85 | 74 | 7 | 11 |
+| Ranked corrections | Read | 13 | 13 | 12 | 1 | 1 |
+| Ranked corrections | Search | 0 | 0 | 0 | 0 | 0 |
+| Ranked corrections | Search with example | 0 | 0 | 0 | 0 | 0 |
+| Ranked corrections | Short pairs | 4 | 5 | 4 | 0 | 1 |
+| Random corrections | Routes | 81 | 96 | 72 | 9 | 24 |
+| Random corrections | Read | 13 | 16 | 12 | 1 | 4 |
+| Random corrections | Search | 0 | 0 | 0 | 0 | 0 |
+| Random corrections | Search with example | 0 | 0 | 0 | 0 | 0 |
+| Random corrections | Short pairs | 4 | 6 | 4 | 0 | 2 |
+| Joint corrections | Routes | 81 | 85 | 74 | 7 | 11 |
+| Joint corrections | Read | 13 | 13 | 12 | 1 | 1 |
+| Joint corrections | Search | 0 | 0 | 0 | 0 | 0 |
+| Joint corrections | Search with example | 0 | 0 | 0 | 0 | 0 |
+| Joint corrections | Short pairs | 4 | 5 | 4 | 0 | 1 |
 
 ## Why do logic decisions still fail?
 
@@ -1215,6 +1286,30 @@ The 3.22B attention discovery column alone determines the selected layers for bo
 | 1.96B | mapped | 21, 0, 22, 2 | -0.0163 | 2 | +0.0165 | 5 | -0.0234 | 3 | +0.0026 | 2 |
 | 1.96B | weak | 8, 14, 17, 3 | -0.0286 | 2 | +0.0091 | 4 | -0.0156 | 3 | +0.0004 | 3 |
 | 1.96B | random | 18, 5, 1, 20 | -0.0208 | 2 | -0.0048 | 3 | -0.0234 | 1 | +0.0017 | 4 |
+
+### Does the 120B teacher solve the controls?
+
+Each generation has 768 tokens and sees one question. Flip and Stable require both answers under their condition. Complete requires all four answers.
+
+| Set | Questions | Finished | Legal | Correct | Groups | Flip | Stable | Complete |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | 192 | 98 | 98 | 98 | 48 | 18 | 18 | 12 |
+| test | 96 | 67 | 67 | 67 | 24 | 14 | 15 | 13 |
+
+The teacher and answer key gave identical training labels on all 12 complete legal groups. The paired update and its answer-key control therefore share one run. This comparison cannot establish a benefit from imitating the teacher.
+
+The additional training comparison uses 72 teacher decisions per epoch. Salvage uses 72 distinct questions by taking both answers of each intact pair, including those from incomplete groups. Repeat uses 48 distinct questions by drawing extra groups from the complete set. The loss compares only the two questions of each original pair. The test set is unchanged.
+
+The following rank-eight updates passed the training and source rollback checks. Independent testing of the merged weights and actual exports is reported separately. A completed fit does not establish a reasoning gain.
+
+| Student | Fit | Unique questions | Decisions per epoch | Updates | Attention output layers |
+|---|---|---:|---:|---:|---|
+| 3.22B | paired | 48 | 48 | 12 | 21, 0, 22, 2 |
+| 3.22B | salvage | 72 | 72 | 18 | 21, 0, 22, 2 |
+| 3.22B | repeat | 48 | 72 | 18 | 21, 0, 22, 2 |
+| 1.96B | paired | 48 | 48 | 12 | 21, 0, 22, 2 |
+| 1.96B | salvage | 72 | 72 | 18 | 21, 0, 22, 2 |
+| 1.96B | repeat | 48 | 72 | 18 | 21, 0, 22, 2 |
 
 ### When does the model have a usable answer?
 
@@ -1456,6 +1551,18 @@ Both exports use the live deadline on the 112 pairs and 24 games. Missed counts 
 | paired | Riddles | 0 | 0 | 0 | 14 | 0 | 0 |
 | paired | Grid rule | 0 | 0 | 0 | 3 | 0 | 0 |
 | paired | Switch game | 0 | 0 | 0 | 24 | 0 | 0 |
+
+### Do the four restorations combine as expected?
+
+Repeat the frozen groups on 16 new pairs. Sum adds the four separate improvements. Logits adds changes to the full vocabulary scores before computing the improvement. Joint measures all four restorations at once. Extra is joint minus logits, with an exploratory interval resampling whole pairs. This comparison allows nonlinearities in the scoring rule itself.
+
+Gap measures total variation between the joint and predicted distributions over all sampled positions. Reverse measures the error caused by narrowing only those four blocks in the 3.22B reference. Every number in the table is multiplied by 100. The temporary substitutions do not measure independent deployment.
+
+| Layers | Sum | Logits | Joint | Extra | 95% interval | Gap | Reverse |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| selected | -0.020 | -1.143 | +0.011 | +1.154 | +0.76 to +1.57 | 3.330 | 2.255 |
+| weak | +0.237 | -0.879 | +0.300 | +1.180 | +0.82 to +1.55 | 2.330 | 2.224 |
+| random | +0.186 | -0.651 | +0.088 | +0.740 | +0.34 to +1.16 | 2.760 | 1.889 |
 
 ### Does a printed answer drive the final decision?
 

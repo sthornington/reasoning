@@ -6,6 +6,7 @@ import bit_cpu as cpu
 import bit_cpu_report as single
 import ffn_residual as r
 import live_reserve as live
+import residual_bench as benchmark
 import residual_deploy as deploy
 import residual_probe as probe
 from followups import row
@@ -82,9 +83,55 @@ def paired_probe():
     ]
 
 
+def runtime():
+    if not benchmark.DEST.exists():
+        return []
+    records = benchmark.checked(read(benchmark.DEST), benchmark.spec())
+    rows = []
+    for k, title in cpu.CORRECTIONS.items():
+        a, b = (v for v in records if v["file"] == k)
+        rows.append(
+            row(
+                title,
+                f"{a['peak']:,.1f}",
+                f"{b['peak']:,.1f}",
+                f"{a['seconds']:.3f}",
+                f"{b['seconds']:.3f}",
+            )
+        )
+    return [
+        "### What did the repacked files cost to run?",
+        "",
+        f"Each file ran twice on three GB10 CPU threads with the second pass in reverse order. Each server started fresh and warmed up once. The timed request included the same {records[0]['count']} uncached prompt tokens and {benchmark.LIMIT} generated tokens. Peak resident memory is the Linux process high-water mark and includes mapped pages. These two observations per file were taken under concurrent load.",
+        "",
+        "| File | First peak MiB | Second peak MiB | First seconds | Second seconds |",
+        "|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def depth_retention(prior, current):
+    if len(prior) != 180 or [q["uid"] for q in prior] != [q["uid"] for q in current]:
+        raise ValueError("Unmatched routes")
+
+    def sets(rows):
+        right = {i for i, v in enumerate(rows) if v["right"]}
+        return [
+            *({i for i in right if i // 3 % 3 == j} for j in range(3)),
+            {j for j in range(60) if all(i in right for i in range(j * 3, j * 3 + 3))},
+        ]
+
+    return [
+        (len(a & b), len(a - b), len(b - a))
+        for a, b in zip(sets(prior), sets(current), strict=True)
+    ]
+
+
 def individual():
     totals = []
     changes = []
+    detail = []
     for part in reversed(cpu.PARTS):
         trials = {}
         for k, title in cpu.CORRECTIONS.items():
@@ -116,6 +163,13 @@ def individual():
                         *single.paired(trials[src], current),
                     )
                 )
+                if src == "repair-parent":
+                    for title, counts in zip(
+                        ("Two steps", "Four steps", "Six steps", "Full triples"),
+                        depth_retention(trials[src], current),
+                        strict=True,
+                    ):
+                        detail.append(row(part, cpu.CORRECTIONS[dst], title, *counts))
     if not totals:
         return []
     out = [
@@ -135,6 +189,15 @@ def individual():
             "| Panel | From | To | Kept | Lost | New | Net pp | 95% interval, pp |",
             "|---|---|---|---:|---:|---:|---:|---|",
             *changes,
+            "",
+        ]
+    if detail:
+        out += [
+            "The exploratory depth breakdown follows correct answers from the original 3.22B file. Full triples count groups in which all three starting letters led to correct replies.",
+            "",
+            "| Panel | File | Test | Kept | Lost | New |",
+            "|---|---|---|---:|---:|---:|",
+            *detail,
             "",
         ]
     return out
@@ -239,6 +302,7 @@ def report():
         "|---|---:|---:|---:|---:|---:|",
         *corrections(data),
         "",
+        *runtime(),
         *paired_probe(),
         *individual(),
         *deployment(),

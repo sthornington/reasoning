@@ -67,6 +67,17 @@ class ResidualNumerics(unittest.TestCase):
 
 
 class TrialControls(unittest.TestCase):
+    def test_depth_retention(self):
+        a, b = (
+            [{"uid": i, "right": i in wins} for i in range(180)]
+            for wins in ({0, 1, 2, 3, 6, 8}, {0, 1, 2, 4, 6, 7, 8})
+        )
+        self.assertEqual(
+            report.depth_retention(a, b), [(3, 0, 0), (0, 1, 1), (2, 0, 1), (1, 0, 1)]
+        )
+        with self.assertRaises(ValueError):
+            report.depth_retention(a, b[::-1])
+
     def test_fresh_pairs(self):
         cases = [q for seed in probe.SEEDS for q in probe.cases(seed)]
         self.assertEqual(len({q.prompt for q in cases}), 64)

@@ -604,6 +604,16 @@ def plan():
                             fixed.append(prefix_fit.job())
                             fixed.extend(prefix_deploy.jobs(("paired",)))
                             fixed.append(logic_teacher.job())
+                            logic = list(logic_deploy.jobs(coalesce=True))
+                            # Fit the two students on the same teacher decisions before
+                            # the longer deployment runs. Keep the repeat control matched.
+                            immediate = {
+                                f"logic-fit-{role}-{fit}"
+                                for role in ("small", "parent")
+                                for fit in ("paired", "salvage", "repeat")
+                            }
+                            fixed.extend(j for j in logic if j.key in immediate)
+                            logic = [j for j in logic if j.key not in immediate]
                             fixed.append(ffn_order.job())
                             fixed.append(prefix_interactions.job())
                             repairs = list(residual_deploy.jobs())
@@ -612,11 +622,12 @@ def plan():
                             )
                             fixed.append(ffn_response.job())
                             fixed.append(residual_probe.job())
-                            logic = list(logic_deploy.jobs(coalesce=True))
                             early_logic = {
                                 j.key
                                 for j in logic
                                 if "-paired" in j.key
+                                or "-salvage" in j.key
+                                or "-repeat" in j.key
                                 or "-original-" in j.key
                                 or j.key == "logic-inputs"
                             }
@@ -650,8 +661,18 @@ def plan():
                             fixed.extend(
                                 j for j in repairs if j.key.startswith("live-")
                             )
+                            fixed.extend(
+                                j
+                                for j in logic
+                                if j.key in early_logic
+                                and not j.key.startswith("live-")
+                            )
                             fixed.extend(j for j in policies if j.key in ordering)
-                            fixed.extend(j for j in logic if j.key in early_logic)
+                            fixed.extend(
+                                j
+                                for j in logic
+                                if j.key in early_logic and j.key.startswith("live-")
+                            )
                             fixed.extend(
                                 j for j in prefix_controls if j.key.startswith("live-")
                             )

@@ -22,6 +22,8 @@ FITS = {
     "random": ("random", True, False),
     "weak": ("weak", True, False),
     "key": ("mapped", True, True),
+    "salvage": ("mapped", True, False),
+    "repeat": ("mapped", True, False),
 }
 SETTINGS = {
     "rank": 8,
@@ -41,23 +43,51 @@ def path(role, fit):
 
 
 def training(fit):
-    _, _, keys = FITS[fit]
     qs = g.panel("fit")
     replies = t.responses("fit")
     if digest(replies) != read(t.DONE)["fit"]:
         raise ValueError("Unmatched supervision")
+    return training_groups(fit, qs, replies)
+
+
+def training_groups(fit, qs, replies):
+    _, _, keys = FITS[fit]
+    if len(qs) != len(replies) or len(qs) % 4:
+        raise ValueError("Unmatched quartet data")
     groups = []
+    leftovers = [[], []]
     for start in range(0, len(qs), 4):
         group = []
         for q, r in zip(qs[start : start + 4], replies[start : start + 4], strict=True):
+            if q.uid != r["uid"]:
+                raise ValueError("Misaligned teacher target")
             if r["finished"] and r["answer"] in q.choices:
                 group.append(
                     (q.uid, q.prompt, q.choices, q.gold if keys else r["answer"])
                 )
-        if len(group) == 4:
+            else:
+                group.append(None)
+        if all(group):
             groups.append(group)
+        else:
+            for j, pair in enumerate((group[:2], group[2:])):
+                if all(pair):
+                    leftovers[j].append(pair)
     if not groups:
         raise ValueError("No complete teacher decisions")
+    if fit in ("salvage", "repeat"):
+        # The loss compares rows strictly within each intact pair. Groups always
+        # have one changing pair and one stable pair, with no shared labels.
+        n = min(map(len, leftovers))
+        if not n:
+            raise ValueError("No further balanced pairs")
+        if fit == "salvage":
+            groups.extend(leftovers[0][i] + leftovers[1][i] for i in range(n))
+        else:
+            rng = random.Random(SETTINGS["seed"] + 1)
+            pool = groups.copy()
+            rng.shuffle(pool)
+            groups.extend(pool[i % len(pool)] for i in range(n))
     return groups
 
 
@@ -91,7 +121,7 @@ def objective(scores, labels, options, paired):
     import torch
     import torch.nn.functional as F
 
-    # Supervise letter and EOS. A quartet is never split or reordered.
+    # Supervise letter and EOS. A pair is never split or reordered.
     loss = F.cross_entropy(scores.float(), labels)
     if paired:
         logits = scores[::2].float().gather(1, options)
@@ -108,7 +138,7 @@ def inputs(tok, groups, device):
     examples = []
     options = []
     for group in groups:
-        if len(group) != 4 or len({r[2] for r in group}) != 1:
+        if len(group) != 4 or group[0][2] != group[1][2] or group[2][2] != group[3][2]:
             raise ValueError("Unpaired labels")
         for _, prompt, choices, gold in group:
             ids, answer = encode(
