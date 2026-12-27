@@ -204,6 +204,9 @@ def plan():
     import order_transfer
     import pair_labels
     import pair_review
+    import prefix_deploy
+    import prefix_effect
+    import prefix_fit
     import threshold_shift
     import trace_deploy
     import trace_width
@@ -591,7 +594,10 @@ def plan():
                                     fixed.append(work_path.job())
                                     fixed.append(bit_patch.job())
                                     fixed.append(logic_map.job())
+                            fixed.append(prefix_effect.job())
                             fixed.append(work_literal.job())
+                            fixed.append(prefix_fit.job())
+                            fixed.extend(prefix_deploy.jobs(("paired",)))
                             fixed.append(logic_teacher.job())
                             logic = list(logic_deploy.jobs())
                             early_logic = {
@@ -608,6 +614,11 @@ def plan():
                                 if j.key.startswith("precision-direct-")
                             )
                             fixed.extend(j for j in logic if j.key in early_logic)
+                            fixed.extend(
+                                prefix_deploy.jobs(
+                                    k for k in prefix_fit.ARMS if k != "paired"
+                                )
+                            )
                             fixed.extend(
                                 j
                                 for j in threshold_jobs

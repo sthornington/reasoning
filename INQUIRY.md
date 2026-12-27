@@ -1,6 +1,29 @@
 # Can the student conserve reasoning and tool use?
 
-The 3.22B model solved 64 of the 95 fresh pairs the 120B teacher got right. A deadline doubled that overlap and raised game wins from zero to 23 of 24 without changing the weights. Logic and riddles account for 27 of the remaining 31 misses. In a separate compression test, cutting the file from 2.14 GB to 1.26 GB lost 58 of 67 successes.
+With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
+
+## What survived the 1.96B cut in live use?
+
+The smaller Q4 file kept eight of the larger student’s 67 successful pairs and gained one coordinate pair. It lost 59 pairs, including 56 the teacher also solved. The change in overall pair accuracy was −51.79 percentage points. The exploratory 95% interval from 2,000 resamples of the 112 pairs was −61.61 to −41.96 points. These fresh questions were generated separately from the previous replay. The two panels had the same total scores but different losses and gains.
+
+| Fresh test | 120B | 3.22B deadline | 1.96B deadline |
+|---|---:|---:|---:|
+| Correct replies /224 | 196 | 147 | 34 |
+| Unfinished replies /224 | 26 | 1 | 16 |
+| Correct pairs /112 | 95 | 67 | 9 |
+| Same pairs as teacher /95 | 95 | 64 | 9 |
+| Games with two legal moves /24 | 24 | 24 | 6 |
+| Games won /24 | 24 | 23 | 0 |
+| Text parameters | – | 3,221,978,112 | 1,956,805,632 |
+| Q4 file, bytes | – | 2,143,632,288 | 1,255,136,160 |
+| GPU buffers, MiB | – | 3,961 | 3,097 |
+| Generation calls, seconds | 1,044.0 | 437.4 | 262.6 |
+
+The smaller student saved 41.45% of the file bytes and 21.81% of the reported GPU buffers. Timings are single observations on the GB10. The teacher used its native decoding policy, tokenizer and batching with the same 768-token limit. Failed games can end early and reduce total generation time. All student figures measure independent runs of standalone files. See the [matched comparisons and game stages](reports/cognition.md#does-reserving-the-answer-work-on-fresh-questions).
+
+Ordinary generation gave the 1.96B file zero correct individual replies. The deadline cut unfinished replies from 218 to 16. It recovered seven coordinate pairs, one ordering pair and one correction pair. Of the 86 teacher pairs still missing, 84 included a completed wrong answer. In 17 games it made a legal first move and then gave an invalid second move.
+
+The [next comparison](ACTIVATIONS.md#can-the-smaller-model-respond-to-a-premise-while-it-works) asks where the narrowed model stops responding to changes in the question during generation. It compares four ways to update the surviving weights at fixed size.
 
 ## What changed in the live test?
 
@@ -28,7 +51,7 @@ In ordinary play 23 games timed out before the first move and one before the sec
 
 ## How much of the teacher’s reasoning did the deadline recover?
 
-With the same cap, the 120B teacher got 196 of 224 replies right and solved 95 complete pairs. It left 26 individual replies unfinished. The teacher won all 24 games. The student won 23 under the deadline and lost one after two legal tests. We can only measure retention of successes it demonstrated under this policy.
+With the same cap, the 120B teacher got 196 of 224 replies right and solved 95 complete pairs. It left 26 individual replies unfinished. The teacher won all 24 games. The 3.22B student won 23 under the deadline and lost one after two legal tests. We can only measure retention of successes it demonstrated under this policy.
 
 The 3.22B export [matched 32 teacher successes](reports/cognition.md#which-fresh-teacher-successes-did-the-deadline-recover) before the deadline and 64 with it. Of the 34 pairs gained, 32 recovered teacher successes. The other two were grid rules the teacher missed. Counting all 67 student successes as matches would overstate retention by three.
 
@@ -84,7 +107,7 @@ The mapped edit got 19 of 180 first tokens right, against nine before the edit, 
 
 The [actual GGUF export](reports/cognition.md#do-precision-choices-survive-a-single-user-export) kept all ten of the Q2 file’s correct answers and gained eight on the same 180 routes. Both files finished all replies. Restoring four projections added 26,542,080 bytes and raised exact answers from 10 to 18. An exploratory interval for the increase spans +2.22 to +6.67 percentage points across 20 families.
 
-Seventeen of the 18 successes were at the last step in the prompt. The edited model answered two distinct starting letters correctly in only one of 60 groups. It never answered even two requested depths correctly for the same start. These checks allow for the possibility that it guessed from the final table. The result gives no evidence of reliable multi-step reasoning. The same-size controls and fresh routes test whether the choice of projections adds value.
+Seventeen of the 18 successes were at the last step in the prompt. The edited model answered two distinct starting letters correctly in only one of 60 groups. It never answered even two requested depths correctly for the same start. These checks allow for the possibility that it guessed from the final table. The result gives no evidence of reliable multi-step reasoning. The equal-size comparison gave eight correct routes to random placement, 13 to weak placement and 18 to mapped placement. The difference between mapped and weak was +2.78 percentage points with an exploratory 95% interval from 0.00 to +5.56. All three failed every group requiring three correct starts. The new 180 routes remain a separate check.
 
 The [answer deadline](#when-does-the-student-have-enough-information-to-answer) is a separate change to inference. A longer route comparison will use the same 288 questions with the teacher’s 768-token cap. It will track losses against the source on identical cases. These are reused tasks.
 

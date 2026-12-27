@@ -951,6 +951,8 @@ Cut counts unfinished questions. Forced includes all calls that received markers
 | 120B | ordinary | 196 | 95 | 0 | 24 | 0 | 26 | 0 | 100,282 | 1044.0 | – |
 | 3.22B Q4 | ordinary | 84 | 33 | 63 | 0 | 24 | 122 | 0 | 164,430 | 383.7 | 3,961 |
 | 3.22B Q4 | reserve | 147 | 67 | 31 | 23 | 1 | 1 | 177 | 191,060 | 437.4 | 3,961 |
+| 1.96B Q4 | ordinary | 0 | 0 | 95 | 0 | 24 | 218 | 0 | 187,890 | 232.0 | 3,097 |
+| 1.96B Q4 | reserve | 34 | 9 | 86 | 0 | 24 | 16 | 272 | 205,186 | 262.6 | 3,097 |
 
 Every game ends in one of seven ways. Cut means the answer was unfinished at that move. Invalid means a finished response failed to name a new legal button. Wrong means the model tested two different buttons and gave an incorrect or unusable final sequence.
 
@@ -959,18 +961,22 @@ Every game ends in one of seven ways. Cut means the answer was unfinished at tha
 | 120B | ordinary | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
 | 3.22B Q4 | ordinary | 23 | 0 | 1 | 0 | 0 | 0 | 0 |
 | 3.22B Q4 | reserve | 0 | 0 | 0 | 0 | 0 | 1 | 23 |
+| 1.96B Q4 | ordinary | 23 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 1.96B Q4 | reserve | 0 | 1 | 0 | 17 | 2 | 4 | 0 |
 
 Changes compare reserve with ordinary generation in the same file. The exploratory interval resamples 112 pairs 2,000 times.
 
 | Model | Pairs gained | Lost | Net pp | 95% interval | Games gained | Lost |
 |---|---:|---:|---:|---|---:|---:|
 | 3.22B Q4 | 34 | 0 | +30.36 | +22.32 to +38.39 | 23 | 0 |
+| 1.96B Q4 | 9 | 0 | +8.04 | +3.57 to +13.39 | 0 | 0 |
 
 The two runs can follow different paths. Of the individual questions that timed out in the ordinary run, how many finished and how many were correct with a deadline? The next three columns count changes among previously finished answers. Games are separate.
 
 | Model | Earlier cut | Now finished | Now right | Wrong to right | Right lost | Right kept |
 |---|---:|---:|---:|---:|---:|---:|
 | 3.22B Q4 | 122 | 121 | 63 | 0 | 0 | 84 |
+| 1.96B Q4 | 218 | 203 | 34 | 0 | 0 | 0 |
 
 | Model | Skill | Ordinary /16 | Reserve /16 | Gained | Lost | Missing |
 |---|---|---:|---:|---:|---:|---:|
@@ -981,6 +987,13 @@ The two runs can follow different paths. Of the individual questions that timed 
 | 3.22B Q4 | Logic | 0 | 0 | 0 | 0 | 14 |
 | 3.22B Q4 | Riddles | 1 | 1 | 0 | 0 | 13 |
 | 3.22B Q4 | Grid rule | 1 | 5 | 4 | 0 | 1 |
+| 1.96B Q4 | Arithmetic | 0 | 0 | 0 | 0 | 16 |
+| 1.96B Q4 | Ordering | 0 | 1 | 1 | 0 | 15 |
+| 1.96B Q4 | Coordinates | 0 | 7 | 7 | 0 | 9 |
+| 1.96B Q4 | Corrections | 0 | 1 | 1 | 0 | 15 |
+| 1.96B Q4 | Logic | 0 | 0 | 0 | 0 | 14 |
+| 1.96B Q4 | Riddles | 0 | 0 | 0 | 0 | 14 |
+| 1.96B Q4 | Grid rule | 0 | 0 | 0 | 0 | 3 |
 
 ### Which fresh teacher successes did the deadline recover?
 
@@ -997,6 +1010,22 @@ Teacher counts pairs or games solved by the 120B model. The next six columns fol
 | 3.22B Q4 | Riddles | 14 | 1 | 0 | 0 | 1 | 0 | 13 | 0 |
 | 3.22B Q4 | Grid rule | 3 | 0 | 2 | 0 | 2 | 0 | 1 | 3 |
 | 3.22B Q4 | Switch game | 24 | 0 | 23 | 0 | 23 | 0 | 1 | 0 |
+| 1.96B Q4 | All pairs | 95 | 0 | 9 | 0 | 9 | 2 | 84 | 0 |
+| 1.96B Q4 | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| 1.96B Q4 | Ordering | 16 | 0 | 1 | 0 | 1 | 0 | 15 | 0 |
+| 1.96B Q4 | Coordinates | 16 | 0 | 7 | 0 | 7 | 0 | 9 | 0 |
+| 1.96B Q4 | Corrections | 16 | 0 | 1 | 0 | 1 | 0 | 15 | 0 |
+| 1.96B Q4 | Logic | 14 | 0 | 0 | 0 | 0 | 0 | 14 | 0 |
+| 1.96B Q4 | Riddles | 14 | 0 | 0 | 0 | 0 | 0 | 14 | 0 |
+| 1.96B Q4 | Grid rule | 3 | 0 | 0 | 0 | 0 | 2 | 1 | 0 |
+| 1.96B Q4 | Switch game | 24 | 0 | 0 | 0 | 0 | 2 | 22 | 0 |
+
+Under a fixed policy, how many successes of each starting file did the smaller file keep, lose or add? The 1.96B model starts from 3.22B. The precision edits all start from the same 3.43B model.
+
+| Source | File | Policy | Pairs kept | Lost | New | Games kept | Lost | New |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 3.22B Q4 | 1.96B Q4 | ordinary | 0 | 33 | 0 | 0 | 0 | 0 |
+| 3.22B Q4 | 1.96B Q4 | reserve | 8 | 59 | 1 | 0 | 23 | 0 |
 
 ## Can full width do better at the same file size?
 
@@ -1043,6 +1072,8 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | repeat | Aligned Q2 | 1,228,004,352 | 9 | 10 | 180 | 10 | 0 | 0 | 0 | 10 |
 | repeat | Four mapped | 1,254,546,432 | 19 | 18 | 180 | 18 | 0 | 1 | 0 | 17 |
+| repeat | Four weak | 1,254,546,432 | 11 | 13 | 180 | 13 | 0 | 1 | 0 | 12 |
+| repeat | Four random | 1,254,546,432 | 7 | 8 | 180 | 8 | 0 | 0 | 0 | 8 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
@@ -1050,12 +1081,16 @@ How often did two or three different correct answers follow a change to one inst
 |---|---|---:|---:|---:|---:|
 | repeat | Aligned Q2 | 0 | 0 | 0 | 0 |
 | repeat | Four mapped | 1 | 0 | 0 | 0 |
+| repeat | Four weak | 1 | 0 | 0 | 0 |
+| repeat | Four random | 0 | 0 | 0 | 0 |
 
 Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
 
 | Panel | From | To | Kept | Lost | New | Net pp | 95% interval, pp |
 |---|---|---|---:|---:|---:|---:|---|
 | repeat | Aligned Q2 | Four mapped | 10 | 0 | 8 | +4.44 | +2.22 to +6.67 |
+| repeat | Four weak | Four mapped | 11 | 2 | 7 | +2.78 | +0.00 to +5.56 |
+| repeat | Four random | Four mapped | 8 | 0 | 10 | +5.56 | +3.33 to +7.78 |
 
 ## Why do logic decisions still fail?
 
@@ -1066,6 +1101,8 @@ In each fresh pair one changed claim changes who holds a key. Offered counts ans
 | 120B | ordinary | 30 | 30 | 30 | 14 | 14 | 14 |
 | 3.22B Q4 | ordinary | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3.22B Q4 | reserve | 32 | 31 | 6 | 15 | 10 | 0 |
+| 1.96B Q4 | ordinary | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.96B Q4 | reserve | 32 | 27 | 1 | 12 | 3 | 0 |
 
 The [controlled follow-up](ACTIVATIONS.md#does-a-changed-clue-matter-to-the-answer) changes one candidate in one statement. Depending on the required number of true claims, that same change should either reverse the decision or leave a third person as the answer. Each four-question group has both conditions. Each split has six independent structural groups with multiple versions of each. The alphabets are disjoint.
 

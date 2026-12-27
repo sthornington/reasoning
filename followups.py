@@ -71,6 +71,7 @@ def screen():
     from logic_report import report as logic_checks
     from long_routes import report as route_budgets
     from portable_reasoning_report import results as standalone
+    from prefix_report import report as premise_effects
     from reasoning_guard_report import results as guarded
     from relay_report import results as relay
     from reserved_replay import report as endings
@@ -253,6 +254,7 @@ def screen():
             *route_budgets(),
             *readouts(),
             *paths(),
+            *premise_effects(),
             *printed_answers(),
             *relay(),
             *stops(),

@@ -11,6 +11,7 @@ from functools import lru_cache
 import answer_reserve as reserve
 import logic_patch
 import portable_reasoning as pr
+import prefix_fit
 from binding_portable import BINS, buffers, checksum
 from cognition import DIRECT, GAME, play, puzzles
 from drift_fit import SOURCE
@@ -48,6 +49,8 @@ LOGIC = {
     for arm in logic_patch.VARIANTS
 }
 STUDENTS.update({k: logic_patch.name(*v) for k, v in LOGIC.items()})
+PREFIX = {"prefix-" + k: k for k in prefix_fit.ARMS}
+STUDENTS.update({k: prefix_fit.name(arm) for k, arm in PREFIX.items()})
 
 
 def portable_format(role):
@@ -70,6 +73,11 @@ def model_id(role):
 
         if info != logic_deploy.config(*LOGIC[role])["weights"]:
             raise ValueError("Wrong logic checkpoint")
+    if role in PREFIX:
+        import prefix_deploy
+
+        if info != prefix_deploy.config(PREFIX[role])["weights"]:
+            raise ValueError("Wrong conditional checkpoint")
     return info["sha256"]
 
 
@@ -124,8 +132,8 @@ def cached():
 
 def path(role, mode):
     if (
-        (role not in LABELS and role not in LOGIC)
-        or (role in LOGIC and mode != "reserve")
+        (role not in LABELS and role not in STUDENTS)
+        or (role not in LABELS and mode != "reserve")
         or mode not in MODES
         or (role == "teacher" and mode != "ordinary")
     ):
@@ -380,6 +388,16 @@ def trials(policies):
                     logic_deploy.tools.done(logic_deploy.key(source, arm)),
                 ]
             )
+        elif role in PREFIX:
+            import prefix_deploy as d
+
+            requires.extend(
+                [
+                    path("small", "reserve"),
+                    path("teacher", "ordinary"),
+                    d.trace.tool.done(d.key(PREFIX[role])),
+                ]
+            )
         elif mode == "reserve":
             requires.append(path(role, "ordinary"))
         yield Work(
@@ -392,7 +410,7 @@ def trials(policies):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("role", choices=("inputs", *LABELS, *LOGIC))
+    p.add_argument("role", choices=("inputs", *LABELS, *LOGIC, *PREFIX))
     p.add_argument("mode", choices=MODES, nargs="?")
     a = p.parse_args()
     if a.role == "inputs":
