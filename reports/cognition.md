@@ -593,6 +593,65 @@ Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-s
 | New | Direct answers · 1917 | repeat | 5 | 0 | 0 | 0.0 | +0.00 | +0.00 to +0.00 | 0 | 0 | 0 |
 | New | Direct answers · 1917 | repeat | 6 | 72 | 25 | 24.0 | +1.39 | -2.78 to +5.56 | 17 | 7 | 0 |
 
+### Can a single weight change recover the fifth step?
+
+We reverse one pair of query and value updates in the 2.45B fit. The [protocol](ACTIVATIONS.md#does-restoring-one-projection-pair-rescue-the-unseen-stopping-point) ranks six layers by how much the original projection outputs help step five, penalizing harm at the other three depths. Selection uses 12 new table sets, replication 16 and generation another 32. The new tables have no teacher measurement.
+
+A positive change raises the correct letter relative to its strongest competitor in the whole vocabulary. Entries are mean logit changes relative to the fitted student. On all replication prompts the two restored weight matrices reproduced the activation intervention exactly. We checked the unmodified outputs and both original model fingerprints after rollback.
+
+Score adds the mean change at step five to all negative mean changes at the other depths. Only discovery determined the ranking. The three selected layers are also shown on replication.
+
+| Selection | Layer | Panel | Two | Four | Five | Six | Score | Five, 95% interval |
+|---|---:|---|---:|---:|---:|---:|---:|---|
+| Random | 16 | Discovery | +1.62 | +1.51 | +0.64 | +0.62 | +0.64 | +0.12 to +1.04 |
+| Selected | 17 | Discovery | +0.64 | +1.05 | +0.92 | -0.10 | +0.82 | +0.47 to +1.33 |
+| Near zero | 18 | Discovery | +0.09 | +0.21 | +0.39 | -0.13 | +0.26 | -0.06 to +0.81 |
+| Unselected | 19 | Discovery | -0.41 | +0.85 | +1.49 | -0.61 | +0.47 | +1.13 to +1.81 |
+| Unselected | 20 | Discovery | +0.64 | +0.11 | -0.49 | -0.38 | -0.88 | -0.95 to -0.05 |
+| Unselected | 21 | Discovery | +0.25 | -0.80 | -0.03 | +0.18 | -0.84 | -0.24 to +0.17 |
+| Selected | 17 | Replication | +0.73 | +1.58 | +1.17 | +0.12 | +1.17 | +0.70 to +1.58 |
+| Near zero | 18 | Replication | -0.13 | +0.17 | +0.59 | -0.10 | +0.36 | +0.33 to +0.85 |
+| Random | 16 | Replication | +1.81 | +2.08 | +0.61 | +0.90 | +0.61 | +0.19 to +1.00 |
+
+Each model answers freely using one pass. Each depth has 96 questions. Total is out of 384. All four requires four correct stops for the same start. Each Sets column requires every start correct for that depth, out of 32. The weight swaps run in memory at the original model size.
+
+| Student | Two | Four | Five | Six | Total | All four | Sets at two | Sets at four | Sets at five | Sets at six |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Starting student | 92 | 27 | 5 | 38 | 162 | 3 | 28 | 0 | 0 | 1 |
+| Fitted student | 86 | 49 | 3 | 48 | 186 | 1 | 23 | 5 | 0 | 1 |
+| Selected | 89 | 62 | 2 | 42 | 195 | 0 | 25 | 8 | 0 | 1 |
+| Near zero | 84 | 52 | 3 | 46 | 185 | 2 | 22 | 5 | 0 | 1 |
+| Random | 91 | 64 | 2 | 51 | 208 | 0 | 27 | 9 | 0 | 3 |
+
+Gained and lost compare individual decisions in X with Y. Set counts compare all three starts. Intervals use 2,000 paired resamples of whole sets. These comparisons are exploratory.
+
+| X | Y | Steps | Gained | Lost | Change (pp) | 95% interval | Sets gained | Sets lost |
+|---|---|---:|---:|---:|---:|---|---:|---:|
+| Fitted student | Starting student | 2 | 1 | 7 | -6.25 | -12.50 to -1.04 | 1 | 6 |
+| Fitted student | Starting student | 4 | 34 | 12 | +22.92 | +11.46 to +35.42 | 5 | 0 |
+| Fitted student | Starting student | 5 | 3 | 5 | -2.08 | -8.33 to +5.21 | 0 | 0 |
+| Fitted student | Starting student | 6 | 14 | 4 | +10.42 | +2.08 to +18.75 | 1 | 1 |
+| Selected | Fitted student | 2 | 3 | 0 | +3.12 | +0.00 to +7.29 | 2 | 0 |
+| Selected | Fitted student | 4 | 15 | 2 | +13.54 | +6.25 to +21.88 | 3 | 0 |
+| Selected | Fitted student | 5 | 1 | 2 | -1.04 | -4.17 to +2.08 | 0 | 0 |
+| Selected | Fitted student | 6 | 3 | 9 | -6.25 | -13.54 to +1.04 | 0 | 0 |
+| Near zero | Fitted student | 2 | 2 | 4 | -2.08 | -6.25 to +2.08 | 2 | 3 |
+| Near zero | Fitted student | 4 | 4 | 1 | +3.12 | -1.04 to +7.29 | 0 | 0 |
+| Near zero | Fitted student | 5 | 1 | 1 | +0.00 | -3.12 to +3.12 | 0 | 0 |
+| Near zero | Fitted student | 6 | 1 | 3 | -2.08 | -6.25 to +2.08 | 0 | 0 |
+| Random | Fitted student | 2 | 6 | 1 | +5.21 | +0.00 to +11.46 | 5 | 1 |
+| Random | Fitted student | 4 | 16 | 1 | +15.63 | +9.38 to +22.92 | 4 | 0 |
+| Random | Fitted student | 5 | 0 | 1 | -1.04 | -3.12 to +0.00 | 0 | 0 |
+| Random | Fitted student | 6 | 7 | 4 | +3.12 | -4.17 to +10.42 | 2 | 0 |
+| Selected | Near zero | 2 | 5 | 0 | +5.21 | +1.04 to +9.38 | 3 | 0 |
+| Selected | Near zero | 4 | 12 | 2 | +10.42 | +3.12 to +18.75 | 3 | 0 |
+| Selected | Near zero | 5 | 1 | 2 | -1.04 | -4.17 to +2.08 | 0 | 0 |
+| Selected | Near zero | 6 | 4 | 8 | -4.17 | -11.46 to +3.12 | 0 | 0 |
+| Selected | Random | 2 | 1 | 3 | -2.08 | -6.25 to +2.08 | 1 | 3 |
+| Selected | Random | 4 | 3 | 5 | -2.08 | -7.29 to +3.12 | 0 | 1 |
+| Selected | Random | 5 | 1 | 1 | +0.00 | -3.12 to +3.12 | 0 | 0 |
+| Selected | Random | 6 | 2 | 11 | -9.38 | -17.71 to -2.08 | 0 | 2 |
+
 ### Does an extra table change the answer?
 
 For each of 24 sets, keep the maps, requested step and three starting letters fixed. Independently vary the wording and whether a seventh table follows the first six. The seventh table maps each last letter to an unused letter. It cannot change any correct answer. This is a diagnostic on the existing transfer sets, with a direct 24-token budget.
@@ -631,7 +690,7 @@ Each file holds the 2.45B student. We checked its checksum before and after infe
 |---|---:|---:|---:|---:|---:|
 | Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
 
-The BF16 CPU comparison has saved 186 of 576 replies. Scores appear after the full file check.
+The BF16 CPU comparison has saved 222 of 576 replies. Scores appear after the full file check.
 
 ### Does writing one letter per step help?
 

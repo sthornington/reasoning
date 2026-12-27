@@ -74,6 +74,7 @@ def stop_summary(rows):
 
 
 def results():
+    from rollback_report import report as rollback
     from route_letters import report as letters
     from route_memory_report import compare as compare_answers
     from route_memory_report import report as memory
@@ -247,4 +248,4 @@ def results():
         ]
     if controls:
         out += start_table(controls, heldout=True)
-    return out + wording() + letters() + report() + memory()
+    return out + rollback() + wording() + letters() + report() + memory()

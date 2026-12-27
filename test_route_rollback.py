@@ -69,3 +69,33 @@ class RollbackChecks(unittest.TestCase):
             set(job.requires), {study.marker(study.SEED, a) for a in ("base", "mapped")}
         )
         self.assertEqual(job.marker, study.DONE)
+
+    def test_report_preserves_freeze_and_use_of_all_sets(self):
+        from rollback_report import TITLES, compare, validate
+
+        spec = {
+            "layers": list(range(16, 22)),
+            "sources": {"base": "base", "mapped": "mapped"},
+        }
+        raw = {str(i): [[0.0, 0.0, float(i - 16), 0.0]] * 12 for i in spec["layers"]}
+        locked = {"spec": spec, "map": raw, "arms": study.select(spec["layers"], raw)}
+        d = {
+            "selection": study.digest(locked),
+            "models": {a: a for a in TITLES},
+            "rep": {str(i): [[0.0] * 4] * 16 for i in locked["arms"].values()},
+        }
+        with patch("rollback_report.meta", return_value=spec):
+            self.assertEqual(validate(locked, d), d["models"])
+            with self.assertRaises(ValueError):
+                validate(locked, dict(d, models=dict(d["models"], base="wrong")))
+            with self.assertRaises(ValueError):
+                validate(locked, dict(d, rep={}))
+            locked["arms"]["selected"] = 16
+            with self.assertRaises(ValueError):
+                validate(locked, d)
+        whole = {(i, j) for i in range(32) for j in range(3)}
+        self.assertEqual(
+            compare(whole, set()), (96, 0, "+100.00", "+100.00 to +100.00")
+        )
+        with self.assertRaises(ValueError):
+            compare({(32, 0)}, whole)
