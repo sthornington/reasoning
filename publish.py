@@ -12,6 +12,8 @@ PUBLIC = Path(".local/site")
 SOURCES = [
     ("index", "Overview", "Overview", ""),
     ("mission", "Conserve intelligence", "Experiment", "MISSION.md"),
+    ("activations", "Activation map", "Experiment", "reports/activations.md"),
+    ("interventions", "How to isolate a circuit", "Experiment", "ACTIVATIONS.md"),
     ("cognition", "Puzzles, games & research", "Experiment", "reports/cognition.md"),
     ("retention", "Retention results", "Experiment", "reports/inquiry.md"),
     ("inquiry", "Decisions and tools", "Experiment", "INQUIRY.md"),
@@ -27,6 +29,7 @@ SOURCES = [
     ("comparison", "14B versus 8B", "Data", "reports/dense-comparison.md"),
     ("small", "14B versus 3B", "Data", "reports/dense-versus-small.md"),
     ("runs", "All pilot runs", "Data", "reports/report.md"),
+    ("guardrails", "Refusal in the 120B teacher", "Research", "GUARDRAILS.md"),
     ("weights", "Theta & weight space", "Research", "WEIGHT_SPACE.md"),
     ("research", "Cale & external memory", "Research", "RESEARCH.md"),
     ("jepa", "JEPA & retrieval", "Research", "JEPA.md"),
@@ -165,7 +168,7 @@ def overview():
     return f"""
 <h1>Can we conserve intelligence?</h1>
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we will test that →</a></p>
-<section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="cognition.html">Puzzles, games and research →</a> &nbsp; <a href="retention.html">Retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
+<section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="activations.html">Explore the activation map →</a> &nbsp; <a href="cognition.html">Puzzles, games and research →</a> &nbsp; <a href="retention.html">Retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
 {transfer_chart()}
 <h2>Can it find the evidence on its own?</h2>
 <p>The portable model got 45 of 50 fictional book questions right when given the two relevant records. When required to find those records itself in two searches, it got just 8 supported answers. The teacher got 49. Changing how the search engine handled the student’s second query raised the student to 35. The same rule helped by just one answer on real questions.</p>

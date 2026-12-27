@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-Our 120B teacher solved 158 of 256 hard reasoning pairs. Its 3B student solved 10. We’re testing where that gap comes from with fresh puzzles, maths and interactive games. Separate research trials compare independent searches with decisions made from the same records supplied up front.
+We’re tracing what happens when one changed digit should reverse a decision. The first map covers 52 sites and 32 individual attention heads in the 3.22B student. Matched controls and fresh problems test which signals matter and whether a weight edit improves behavior.
 
 [Puzzles, games and research](reports/cognition.md) show completed comparisons on the new tasks. [Live aggregate results](reports/inquiry.md) include reasoning pairs, the teacher’s search demonstrations, new decisions and the effects of weight edits.
 

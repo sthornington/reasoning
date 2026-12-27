@@ -304,3 +304,17 @@ python3 publish.py
 ```
 
 The aggregate pages are `cognition.html` and `retention.html`. For an active experiment, `./run-pages` watches for new results for at most 24 hours. The current study uses Python, SQLite FTS5, a local llama.cpp build and the existing offline training containers. No generated models, predictions, source snapshots or MCP caches belong in the published folder.
+
+## Navigating the activations
+
+Begin with [the matched-intervention protocol](ACTIVATIONS.md), the [live activation map](reports/activations.md) and the [review of refusal behavior in the teacher](GUARDRAILS.md). The first pass uses the verified-actions 3B student. The selected sites are locked before the fresh comparisons.
+
+```bash
+./torch-run activation_map.py
+./torch-run activation_surgery.py
+./torch-run activation_compare.py iq_varied_1917
+python3 inquiry_report.py
+python3 publish.py
+```
+
+The first command tests attention and feed-forward sites. The second uses exact head swaps, reversible edits, a value-space rotation and matched controls. The third reuses the same selected sites on the training variant from `run-wording`. These commands use existing local checkpoints and the offline Python containers. The teacher's paired wording test runs inside the guided teacher session. No safety weights are modified in that test.

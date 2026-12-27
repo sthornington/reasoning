@@ -14,6 +14,12 @@ The [ARC-AGI-2 development sample](https://github.com/arcprize/ARC-AGI-2/tree/f3
 
 | Test | Model | Single cases correct | Complete units | Teacher only | Student only | Truncated units |
 |---|---|---:|---:|---:|---:|---:|
+| Logic | 3B Q6 | 0/64 | 0/32 | — | — | 0 |
+| Word riddles | 3B Q6 | 2/64 | 0/32 | — | — | 0 |
+| Switch game | 3B Q6 | 0/24 | 0/24 | — | — | 0 |
+| ARC training | 3B Q6 | 0/16 | 0/16 | — | — | 1 |
+
+3B Q6 completed two valid tests in 24 of 24 games. 3B Q6 returned a complete rectangular digit grid for every input on 15 of 16 tasks.
 
 ## Public data and local facts
 
@@ -23,8 +29,11 @@ Each of twelve exhibits has two questions with opposite inequalities. The model 
 
 | Mode | Model | Right card retrieved | Right month retrieved | Decisions /24 | Both versions /12 | Teacher-only pairs | Student-only pairs |
 |---|---|---:|---:|---:|---:|---:|---:|
+| Independent | 3B Q6 | 0 | 0 | 0 | 0 | — | — |
 | Independent | 3B Q6 with search training | 0 | 0 | 0 | 0 | — | — |
+| Supplied | 3B Q6 | Given | Given | 18 | 6 | — | — |
 | Supplied | 3B Q6 with search training | Given | Given | 16 | 4 | — | — |
+| Staged | 3B Q6 | 2 | 2 | 1 | 0 | — | — |
 
 ## Maths with and without a calculator
 
@@ -35,4 +44,6 @@ The two student training conditions each use 1,536 arithmetic examples and the s
 | Set | Model | Direct | Written after plan | Executed | Faithful | Teacher only, direct | Teacher only, executed |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Fresh | Before training | 6 | 0 | 0 | 0 | — | — |
+| Fresh | Plans · 1917 | 8 | 97 | 191 | 191 | — | — |
 | Hard | Before training | 9 | 0 | 0 | 0 | — | — |
+| Hard | Plans · 1917 | 51 | 115 | 192 | 192 | — | — |

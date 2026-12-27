@@ -134,7 +134,7 @@ class Teacher:
         )
         self.tok = self.model.get_tokenizer()
 
-    def generate(self, prompts, budget):
+    def generate(self, prompts, budget, response_prefix=True):
         from vllm import SamplingParams
 
         formatted = [
@@ -149,7 +149,7 @@ class Teacher:
             )
             for system, user in prompts
         ]
-        if not self.thinking:
+        if not self.thinking and response_prefix:
             formatted = [s + "Response:" for s in formatted]
         params = SamplingParams(
             temperature=0, max_tokens=budget, skip_special_tokens=False

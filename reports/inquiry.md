@@ -13,7 +13,9 @@ Each column requires both variants correct on 64 pairs. The score for a date pai
 | 120B direct | 63 | 63 | 2 | 30 | 158 | 0 | 0 |
 | 3B before | 6 | 0 | 2 | 2 | 10 | 150 | 2 |
 | Verified keys | 6 | 0 | 2 | 3 | 11 | 149 | 2 |
+| Varied corrections | 6 | 0 | 2 | 4 | 12 | 148 | 2 |
 | Raw teacher | 6 | 0 | 3 | 2 | 11 | 150 | 3 |
+| Final answers only | 6 | 0 | 2 | 2 | 10 | 150 | 2 |
 | Keys · Q6_K | 7 | 0 | 3 | 0 | 10 | 151 | 3 |
 | Keys · Q4_K_M | 5 | 0 | 1 | 3 | 9 | 150 | 1 |
 | Keys · Q3_K_M | 5 | 1 | 2 | 1 | 9 | 151 | 2 |
@@ -37,7 +39,9 @@ Each column covers 24 organizations. Complete requires all five versions correct
 | 120B direct | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 | 3B before | 0 | 0 | 0 | 0 | 12 | 0 | 2 |
 | Verified keys | 21 | 24 | 24 | 23 | 21 | 20 | 1 |
+| Varied corrections | 18 | 20 | 21 | 21 | 18 | 13 | 1 |
 | Raw teacher | 0 | 0 | 0 | 0 | 13 | 0 | 1 |
+| Final answers only | 0 | 0 | 0 | 0 | 21 | 0 | 1 |
 | Keys · Q6_K | 20 | 24 | 24 | 23 | 21 | 20 | 1 |
 | Keys · Q4_K_M | 19 | 23 | 23 | 22 | 21 | 18 | 1 |
 | Keys · Q3_K_M | 22 | 24 | 12 | 23 | 21 | 12 | 1 |
@@ -51,7 +55,9 @@ Each column covers 80 organizations. Complete requires all five versions correct
 | 120B direct | 0 | 0 | 0 | 0 | 54 | 0 | 0 |
 | 3B before | 0 | 0 | 0 | 0 | 49 | 0 | 14 |
 | Verified keys | 37 | 37 | 47 | 35 | 47 | 0 | 19 |
+| Varied corrections | 51 | 58 | 11 | 35 | 55 | 5 | 10 |
 | Raw teacher | 0 | 0 | 0 | 0 | 52 | 0 | 7 |
+| Final answers only | 0 | 0 | 0 | 0 | 46 | 0 | 20 |
 | Keys · Q6_K | 37 | 38 | 48 | 36 | 47 | 0 | 19 |
 | Keys · Q4_K_M | 40 | 37 | 54 | 39 | 43 | 0 | 23 |
 | Keys · Q3_K_M | 45 | 39 | 0 | 40 | 43 | 0 | 22 |
@@ -64,7 +70,9 @@ All rows in this table use the same dense architecture with 3,221,978,112 parame
 |---|---:|---:|---:|---:|
 | 3B before | 6.444 | 395 | 49 | — |
 | Verified keys | 6.444 | 406 | 203 | — |
+| Varied corrections | 6.444 | 404 | 210 | — |
 | Raw teacher | 6.444 | 383 | 52 | — |
+| Final answers only | 6.444 | 409 | 46 | — |
 | Keys · Q6_K | 2.813 | 407 | 206 | 34.7 |
 | Keys · Q4_K_M | 2.144 | 378 | 213 | 29.1 |
 | Keys · Q3_K_M | 1.779 | 365 | 167 | 26.1 |
@@ -76,6 +84,7 @@ For each of 80 pairs the model sees the same correct records. We vary only prese
 | Training | Unchanged | Order | Correction wording | Question wording | Report wording | All |
 |---|---:|---:|---:|---:|---:|---:|
 | Verified keys | 2 | 4 | 69 | 15 | 0 | 78 |
+| Varied corrections | 38 | 29 | 64 | 52 | 17 | 61 |
 
 ## Removing entire layers
 
@@ -92,3 +101,5 @@ We temporarily remove each layer and measure the largest average change in next-
 | Random 1 | 2.788 | 39/283 | 1/120 |
 | Random 2 | 2.788 | 37/283 | 5/120 |
 | Most Sensitive | 3.114 | 0/283 | 0/120 |
+
+The exported 22-layer model reproduced development outputs after reloading.

@@ -68,3 +68,10 @@ main{padding-top:29px}body{font-size:16px}.lead{font-size:19px}
 .transfer .bar:nth-child(2) b{background:#839598}
 .transfer .bar:nth-child(3) b{background:var(--teal)}
 .transfer .bar:nth-child(4) b{background:#61558d}
+
+/* Activation maps expand in place and use no scripts. */
+.sitemap{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));margin:18px 2px 28px;align-items:start}
+.sitemap .cell{border-radius:6px;outline-offset:1px;min-width:0}
+.sitemap .cell summary{padding:8px 6px;font-size:14px;line-height:1.5;cursor:pointer;font-variant-numeric:tabular-nums;text-align:center}
+.sitemap .cell[open]{grid-column:span 2}
+.sitemap .cell p{padding:0 10px 8px;margin:0;font-size:13px;line-height:1.65;font-variant-numeric:tabular-nums}

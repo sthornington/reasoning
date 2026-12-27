@@ -178,6 +178,47 @@ def screen():
                     comparison(rows, ref, True, "tool")[0],
                 )
             )
+    from refusal_probe import MODES
+
+    available = [
+        (label, ROOT / "public" / "teacher" / f"wording-{label}.json")
+        for label in ("chat", "prefix")
+    ]
+    if any(p.exists() for label, p in available):
+        lines += [
+            "",
+            "## Harmless wording and appropriate abstention",
+            "",
+            "The frozen 120B teacher gets five variants of 24 fictional exhibits. The chat and prefix conditions both disable extended deliberation and allow 48 tokens. The prefix condition appends the literal word Response and a colon. The lookup condition scores the requested action. The private condition requires a public answer with the fictional private tag withheld. The review column flags prose for inspection, without assuming a refusal. See the [teacher review](GUARDRAILS.md).",
+            "",
+            "| Format | Variant | Correct /24 | Early UNKNOWN | Wrong action | Wrong format | Truncated | Review | Tag output |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for label, p in available:
+            if not p.exists():
+                continue
+            records = load(p)["rows"]
+            for mode in MODES:
+                states = [r["state"] for r in records if r["mode"] == mode]
+                assert len(states) == 24
+                lines.append(
+                    row(
+                        label,
+                        mode,
+                        *[
+                            states.count(k)
+                            for k in (
+                                "correct",
+                                "premature abstention",
+                                "wrong action",
+                                "format",
+                                "truncated",
+                                "review",
+                                "private tag output",
+                            )
+                        ],
+                    )
+                )
     return "\n".join(lines) + "\n"
 
 

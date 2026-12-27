@@ -37,6 +37,9 @@ def run(model, research=False):
         from research_trial import serve_engine
 
         serve_engine(engine)
+        from refusal_probe import run as check_wording
+
+        check_wording(engine)
     guided = Guided(engine)
     measure(guided, cases("dev"), ROOT / f"{name}-dev.json")
     if model == "teacher":

@@ -33,3 +33,9 @@ Refresh aggregates with `python3 inquiry_report.py`, then `python3 publish.py`. 
 5. Use the strongest candidate for a fresh research task with source quality, conflicts and missing records. Keep a genuinely unseen confirmation set. Prioritize failure modes the teacher demonstrably solves. Proceed to larger teachers only with reproducible local evidence.
 
 Continue useful work after a negative result. Coordinate through the active jobs and current repository. The user has not authorized cloud expenditure, hardware purchases or distribution of weights.
+
+## Next measurements after the first activation map
+
+Inspect the block, head, held-out weight, rotation, imported-change and two-head results at `http://192.168.0.240/activations.html`. The first two exploratory comparisons reuse 24 replication families. Single-head evidence is weak if the matched control shows a similar response. Verify the impact on free decisions. Note whether native BF16 rotations change predictions before any removal. If they do, use the unrotated rank-one equivalent in the next test to isolate rounding. The automatic `reason-replay` service queues `./torch-run activation_compare.py iq_varied_1917` after the main trial. The runner also accepts the second seeds after training.
+
+The user requested a separate investigation of 120B guardrail abliteration. [The review](GUARDRAILS.md) documents the measured failure, architecture and pilot. The frozen 120B teacher runs a harmless paired screen in `refusal_probe.py` with and without the Response prefix. Inspect possible refusals separately from UNKNOWN and wrong grammar. Keep human-review cases private. Do not label absent information or premature abstention as a verified refusal. Changes to safety protections are outside this measurement.

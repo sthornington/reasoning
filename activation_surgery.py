@@ -149,6 +149,10 @@ def run(engine):
             print(key, name, wording, stats(data[name]), flush=True)
         write(path, {"selection": picked, "rows": data})
     surgery(engine, module, picked, width, scan["model"])
+    if not (OUT / "basis.json").exists():
+        from basis_trial import run as test_basis
+
+        test_basis(engine)
 
 
 if __name__ == "__main__":

@@ -47,3 +47,19 @@ All indices start at zero. The three random seeds are 824271, 212951 and 541079.
 ## Methods behind the design
 
 We draw on [activation patching and metric choice](https://arxiv.org/abs/2309.16042) and [causal tracing and localized editing](https://arxiv.org/abs/2202.05262). [Does Localization Inform Editing?](https://arxiv.org/abs/2301.04213) motivates the independent weight test. For a much larger teacher, [AtP*](https://arxiv.org/abs/2403.00745) offers an approximate way to screen candidates before exact interventions. The first map uses actual swaps at every tested site.
+
+## Can reorganizing the weights make an edit more precise?
+
+An invertible change of coordinates preserves linear separability. A classifier can undo the transformation before applying the same linear rule. The useful possibility is **concentration**. A distinction spread across 128 dimensions could line up with a single coordinate, making a selective edit easier to test.
+
+We compare the strongest original coordinate, a seeded random orientation and a learned orientation. For the selected head, we record its input to the output projection. At each position from the changed digit to the response, we compute the difference between the high and low corrected values. We subtract the mean of the same differences when the comparison reading is above or below both values. The leading eigenvector of the resulting uncentered second moment defines the learned axis. We fit it only on the 12 discovery families. The 24 replication families test the share of signal energy captured by one coordinate and its effect when removed.
+
+A reflection places the chosen axis first. We fold the transform into one value projection and the inverse into all four output slices sharing that value head. This use of [grouped-query attention](https://arxiv.org/abs/2305.13245) preserves the function in exact arithmetic. It follows the general rotation principle in [QuaRot](https://arxiv.org/abs/2404.00456). We leave queries, keys and nonlinear activations in place. We test unedited logits again after each rotation because BF16 rounding may alter the outputs. Then we zero just one column of the selected head, compare with its own rotated baseline and undo both changes.
+
+A second check holds the receiving prompt constant. We apply the activation difference measured under a different comparison condition and test how well it substitutes for the original difference. Similar effects would be consistent with the model carrying a numerical signal that acquires meaning downstream. This is exploratory. Transplanted differences can produce states outside the normal distribution.
+
+Both follow-ups run after the single-head interventions in `activation_surgery.py`. To replay the same selected sites after training on varied phrasing, use `./torch-run activation_compare.py iq_varied_1917`. All follow-ups reuse development data. Treat a reproducible effect as a candidate for fresh confirmation.
+
+## Do individual heads tell the whole story?
+
+After inspecting the single-head discovery map, we take the strongest remaining head outside the three selected heads. We swap it alone, together with the leading head, and compare with the leader combined with its norm control. For each family, subtract the sum of the two individual effects from the joint effect. The same downstream nonlinearity can affect several heads, so this check can find non-additive behavior without proving a direct connection between heads. These results guide the next independent test.
