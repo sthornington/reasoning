@@ -1046,6 +1046,12 @@ Copy the original quantized gate and input rows in the retained order. Re-encode
 
 Run the independent 96 evidence trials, 288 rule answers and 112 unaided pairs with 24 games through the deployed runtime. Compare errors with the 2.69B starting file and track teacher successes lost. Compare unaided pairs and play again under the 768-token policy. The 24-token and longer runs use different decoding policies and cannot be pooled.
 
+### Where do the smaller files lose tool decisions?
+
+After the direct comparisons we ran all four guided output refits on three existing tests under the same 24-token policy. The tests use 96 trials with an extra card, 384 with changed records and 168 with two competing cards. Require exactly the necessary tool calls, the right arguments, the right decision and supporting citations. Compare the sets of successes for each model, its parent and the teacher.
+
+In a follow-up analysis we isolated the 24 cases where neither supplied card applies. Count correct requests for the missing card. After each correct request, distinguish a lookup for the right measurement, an immediate answer and all other actions. Report the complete decision separately. This analysis locates a failure in the action sequence. A new intervention on independent examples is needed to identify its cause.
+
 ## Can the student reuse a mapping for two goals?
 
 Sorting all layers before encoding the 3.22B model raised its game score from 16 to 20 of 24, gaining five wins and losing one. The original test used four sets of labels and six hidden mappings. Treat this as a development result.

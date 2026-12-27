@@ -3,6 +3,7 @@
 import argparse
 
 import card_focus
+import channel_deploy
 import command_row as c
 import norm_transfer as gains
 from choice_report import summary
@@ -20,6 +21,7 @@ FILES = {
     **gains.b.CONTROLS,
     **gains.FILES,
     **card_focus.ALL,
+    **channel_deploy.EVIDENCE,
 }
 ROOT = h.ROOT / "different-card"
 

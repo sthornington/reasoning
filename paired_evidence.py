@@ -5,6 +5,7 @@ import itertools
 import random
 
 import card_focus as f
+import channel_deploy
 import pair_catalog as book
 import record_swap as s
 from inquiry import write
@@ -18,6 +19,7 @@ FILES = {
     f.n.TEACHER: "Nineteen refitted",
     "gain-after": "All sorted, refitted",
     **f.TRAINED,
+    **channel_deploy.EVIDENCE,
 }
 LONG = ("teacher", f.SOURCE, *f.TRAINED)
 ROOT = f.ROOT / "two-cards"
@@ -141,12 +143,21 @@ def spec(k, mode):
 
 def score(rows, catalog, mode):
     results = {}
+    stages = {"web": 0, "early": 0, "other": 0}
     for answer, q in zip(rows, questions(), strict=True):
         key = q["uid"]
         if key != answer["uid"] or key in results:
             raise ValueError("Unpaired response")
         metrics = e.score(q, answer["actions"], catalog, e.pr.MODES[mode], book)
         results[key] = metrics
+        if q["need"] == "both" and metrics["first"]:
+            kind, argument, _ = answer["actions"][1]
+            if kind == "web" and argument == e.keys(q)["web"]:
+                stages["web"] += 1
+            elif kind == "answer":
+                stages["early"] += 1
+            else:
+                stages["other"] += 1
     out = {}
     for role in ROLES:
         qs = [q for q in questions() if q["need"] == role]
@@ -173,6 +184,9 @@ def score(rows, catalog, mode):
                 for name in ("first", "correct", "cut")
             },
         }
+    if sum(stages.values()) != out["both"]["first"]:
+        raise ValueError("Incomplete second actions")
+    out["both"]["stages"] = stages
     return out
 
 
@@ -229,9 +243,23 @@ def report():
     from followups import row
 
     table = []
+    steps = []
     for mode, limit in e.pr.MODES.items():
         seen = {k: checked(k, mode) for k in FILES if marker(k, mode).exists()}
         for k, scores in seen.items():
+            both = scores["both"]
+            stages = both["stages"]
+            steps.append(
+                row(
+                    limit,
+                    FILES[k],
+                    both["first"],
+                    stages["web"],
+                    stages["early"],
+                    stages["other"],
+                    len(both["wins"]),
+                )
+            )
             for role, sc in scores.items():
                 miss = (
                     len(seen["teacher"][role]["wins"] - sc["wins"])
@@ -265,6 +293,14 @@ def report():
         "| Tokens | File | Condition | Trials | First | Correct | Minimal | Left | Right | All /12 | Missed | Cut |",
         "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *table,
+        "",
+        "### After finding the right card, does the model request the measurement?",
+        "",
+        "Neither displayed card applies. Of the 24 trials, Card counts correct first requests. Among those, Web counts requests for the right month, Early counts answers given before retrieving a measurement, and Other counts all remaining second actions. Complete requires a grounded decision after both correct calls.",
+        "",
+        "| Tokens | File | Card /24 | Web | Early | Other | Complete /24 |",
+        "|---:|---|---:|---:|---:|---:|---:|",
+        *steps,
         "",
     ]
 

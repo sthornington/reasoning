@@ -3,6 +3,7 @@
 import argparse
 
 import card_focus
+import channel_deploy
 import norm_transfer as n
 from inquiry import write
 from skills_probe import digest
@@ -25,6 +26,7 @@ FILES = {
     **n.ORDERED,
     **n.REPLAY,
     **card_focus.ALL,
+    **channel_deploy.EVIDENCE,
 }
 ROOT = h.ROOT / "counterfactual-cards"
 BOOKS = tuple(Directory(j) for j in range(2))

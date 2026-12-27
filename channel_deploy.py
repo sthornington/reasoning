@@ -24,6 +24,7 @@ FILES = {
     k: rank.ARMS[key] + (", output refit" if refit else ", cut only")
     for k, (key, refit) in ARMS.items()
 }
+EVIDENCE = {k: FILES[k] for k, (key, refit) in ARMS.items() if refit and key != "draw"}
 DONE = ROOT / "complete.json"
 
 

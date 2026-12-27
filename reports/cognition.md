@@ -2382,6 +2382,13 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Input energy | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 66 |
 | 24 | Answer sensitivity, refitted | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Input energy, refitted | 24 | 12 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 24 | Sort by answer sensitivity, output refit | 24 | 22 | 11 | 10 | 10 | 10 | 10 | 0 |
+| 24 | Groups, input energy, output refit | 24 | 22 | 11 | 11 | 11 | 7 | 8 | 0 |
+| 24 | Sort by activation energy, output refit | 24 | 22 | 11 | 11 | 11 | 9 | 10 | 0 |
+| 24 | Sort by answer sensitivity, cut only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Sort by activation energy, cut only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 24 | Groups, answer sensitivity, output refit | 24 | 17 | 6 | 11 | 6 | 0 | 6 | 0 |
+| 24 | Random permutation, output refit | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 95 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2476,6 +2483,20 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Answer sensitivity, refitted | Catalog | 24 | 0 | 0 | 0 | 24 | 10 | 10 |
 | 24 | Input energy, refitted | Catalog and web | 20 | 0 | 4 | 0 | 20 | 7 | 7 |
 | 24 | Input energy, refitted | Catalog | 20 | 0 | 4 | 0 | 20 | 9 | 9 |
+| 24 | Sort by answer sensitivity, output refit | Catalog and web | 24 | 0 | 0 | 0 | 24 | 21 | 21 |
+| 24 | Sort by answer sensitivity, output refit | Catalog | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Groups, input energy, output refit | Catalog and web | 16 | 0 | 8 | 0 | 16 | 16 | 16 |
+| 24 | Groups, input energy, output refit | Catalog | 16 | 0 | 8 | 0 | 16 | 15 | 15 |
+| 24 | Sort by activation energy, output refit | Catalog and web | 23 | 0 | 1 | 0 | 23 | 22 | 22 |
+| 24 | Sort by activation energy, output refit | Catalog | 20 | 0 | 4 | 0 | 20 | 19 | 19 |
+| 24 | Sort by answer sensitivity, cut only | Catalog and web | 21 | 0 | 3 | 0 | 0 | 0 | 0 |
+| 24 | Sort by answer sensitivity, cut only | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Sort by activation energy, cut only | Catalog and web | 18 | 0 | 5 | 1 | 0 | 0 | 0 |
+| 24 | Sort by activation energy, cut only | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Groups, answer sensitivity, output refit | Catalog and web | 12 | 0 | 12 | 0 | 12 | 12 | 12 |
+| 24 | Groups, answer sensitivity, output refit | Catalog | 12 | 0 | 12 | 0 | 12 | 6 | 6 |
+| 24 | Random permutation, output refit | Catalog and web | 0 | 0 | 1 | 23 | 0 | 0 | 0 |
+| 24 | Random permutation, output refit | Catalog | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2528,6 +2549,13 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | Input energy | 96 | 2,180 | 0 | 0 | 0 |
 | 24 | Answer sensitivity, refitted | 144 | 1,205 | 21 | 21 | 0 |
 | 24 | Input energy, refitted | 180 | 1,561 | 40 | 40 | 0 |
+| 24 | Sort by answer sensitivity, output refit | 192 | 1,678 | 86 | 86 | 10 |
+| 24 | Groups, input energy, output refit | 168 | 1,436 | 75 | 75 | 7 |
+| 24 | Sort by activation energy, output refit | 186 | 1,614 | 85 | 85 | 9 |
+| 24 | Sort by answer sensitivity, cut only | 117 | 1,071 | 11 | 11 | 0 |
+| 24 | Sort by activation energy, cut only | 114 | 691 | 9 | 9 | 0 |
+| 24 | Groups, answer sensitivity, output refit | 156 | 1,365 | 57 | 57 | 0 |
+| 24 | Random permutation, output refit | 96 | 2,302 | 0 | 0 | 0 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which previous successes did each edit preserve?
@@ -2563,6 +2591,13 @@ Each side compares exactly the same questions at 24 tokens per reply. Evidence c
 | Original order, refitted | Input energy | 0 | 0 | 88 | 0 | 65 | 0 | 0 | 32 | 0 | 2 |
 | Answer sensitivity | Answer sensitivity, refitted | 21 | 0 | 0 | 21 | 56 | 14 | 0 | 0 | 14 | 1 |
 | Input energy | Input energy, refitted | 40 | 0 | 0 | 40 | 41 | 14 | 0 | 0 | 14 | 0 |
+| Original order, refitted | Sort by answer sensitivity, output refit | 86 | 86 | 2 | 0 | 5 | 33 | 30 | 2 | 3 | 0 |
+| Original order, refitted | Groups, input energy, output refit | 75 | 74 | 14 | 1 | 10 | 33 | 30 | 2 | 3 | 0 |
+| Original order, refitted | Sort by activation energy, output refit | 85 | 83 | 5 | 2 | 6 | 36 | 29 | 3 | 7 | 0 |
+| Original order, refitted | Sort by answer sensitivity, cut only | 11 | 10 | 78 | 1 | 56 | 23 | 20 | 12 | 3 | 2 |
+| Original order, refitted | Sort by activation energy, cut only | 9 | 9 | 79 | 0 | 57 | 19 | 16 | 16 | 3 | 2 |
+| Original order, refitted | Groups, answer sensitivity, output refit | 57 | 56 | 32 | 1 | 20 | 30 | 26 | 6 | 4 | 0 |
+| Original order, refitted | Random permutation, output refit | 0 | 0 | 88 | 0 | 65 | 0 | 0 | 32 | 0 | 2 |
 
 ### Which rule successes survive on sixteen new maps?
 
@@ -2613,6 +2648,13 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 | 24 | Input energy | 0 | 0 | 0 | 0 | 0 | 29 | 0 | 2 |
 | 24 | Answer sensitivity, refitted | 216 | 14 | 0 | 0 | 10 | 19 | 4 | 1 |
 | 24 | Input energy, refitted | 204 | 14 | 0 | 0 | 9 | 20 | 5 | 0 |
+| 24 | Sort by answer sensitivity, output refit | 249 | 33 | 4 | 0 | 21 | 8 | 12 | 0 |
+| 24 | Groups, input energy, output refit | 248 | 33 | 5 | 0 | 22 | 7 | 11 | 0 |
+| 24 | Sort by activation energy, output refit | 260 | 36 | 6 | 0 | 24 | 5 | 12 | 0 |
+| 24 | Sort by answer sensitivity, cut only | 229 | 23 | 1 | 0 | 17 | 12 | 6 | 2 |
+| 24 | Sort by activation energy, cut only | 194 | 19 | 0 | 0 | 11 | 18 | 8 | 2 |
+| 24 | Groups, answer sensitivity, output refit | 253 | 30 | 5 | 0 | 20 | 9 | 10 | 0 |
+| 24 | Random permutation, output refit | 0 | 0 | 0 | 285 | 0 | 29 | 0 | 2 |
 | 768 | 120B teacher | 288 | 48 | 16 | 0 | – | – | – | – |
 
 ### Do the selected nineteen layers beat random placements?
@@ -2981,6 +3023,62 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | Input energy, refitted | Web | 0 | 10 | 0 |
 | 24 | 120B teacher | Input energy, refitted | Read only | 0 | 10 | 0 |
 | 24 | Trained Q4 | Input energy, refitted | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Sort by answer sensitivity, output refit | Catalog and web | 9 | 0 | 1 |
+| 24 | Trained Q4 | Sort by answer sensitivity, output refit | Catalog and web | 0 | 0 | 10 |
+| 24 | 120B teacher | Sort by answer sensitivity, output refit | Catalog | 0 | 0 | 10 |
+| 24 | Trained Q4 | Sort by answer sensitivity, output refit | Catalog | 0 | 0 | 10 |
+| 24 | 120B teacher | Sort by answer sensitivity, output refit | Web | 9 | 1 | 2 |
+| 24 | Trained Q4 | Sort by answer sensitivity, output refit | Web | 10 | 0 | 1 |
+| 24 | 120B teacher | Sort by answer sensitivity, output refit | Read only | 9 | 1 | 1 |
+| 24 | Trained Q4 | Sort by answer sensitivity, output refit | Read only | 6 | 1 | 4 |
+| 24 | 120B teacher | Groups, input energy, output refit | Catalog and web | 7 | 2 | 1 |
+| 24 | Trained Q4 | Groups, input energy, output refit | Catalog and web | 0 | 0 | 8 |
+| 24 | 120B teacher | Groups, input energy, output refit | Catalog | 0 | 0 | 7 |
+| 24 | Trained Q4 | Groups, input energy, output refit | Catalog | 0 | 0 | 7 |
+| 24 | 120B teacher | Groups, input energy, output refit | Web | 9 | 1 | 2 |
+| 24 | Trained Q4 | Groups, input energy, output refit | Web | 10 | 0 | 1 |
+| 24 | 120B teacher | Groups, input energy, output refit | Read only | 9 | 1 | 2 |
+| 24 | Trained Q4 | Groups, input energy, output refit | Read only | 7 | 0 | 4 |
+| 24 | 120B teacher | Sort by activation energy, output refit | Catalog and web | 8 | 1 | 2 |
+| 24 | Trained Q4 | Sort by activation energy, output refit | Catalog and web | 0 | 0 | 10 |
+| 24 | 120B teacher | Sort by activation energy, output refit | Catalog | 0 | 0 | 9 |
+| 24 | Trained Q4 | Sort by activation energy, output refit | Catalog | 0 | 0 | 9 |
+| 24 | 120B teacher | Sort by activation energy, output refit | Web | 9 | 1 | 2 |
+| 24 | Trained Q4 | Sort by activation energy, output refit | Web | 10 | 0 | 1 |
+| 24 | 120B teacher | Sort by activation energy, output refit | Read only | 9 | 1 | 2 |
+| 24 | Trained Q4 | Sort by activation energy, output refit | Read only | 7 | 0 | 4 |
+| 24 | 120B teacher | Sort by answer sensitivity, cut only | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Sort by answer sensitivity, cut only | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Sort by answer sensitivity, cut only | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Sort by answer sensitivity, cut only | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Sort by answer sensitivity, cut only | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Sort by answer sensitivity, cut only | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Sort by answer sensitivity, cut only | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Sort by answer sensitivity, cut only | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Sort by activation energy, cut only | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Sort by activation energy, cut only | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Sort by activation energy, cut only | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Sort by activation energy, cut only | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Sort by activation energy, cut only | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Sort by activation energy, cut only | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Sort by activation energy, cut only | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Sort by activation energy, cut only | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Groups, answer sensitivity, output refit | Catalog and web | 4 | 5 | 2 |
+| 24 | Trained Q4 | Groups, answer sensitivity, output refit | Catalog and web | 0 | 0 | 6 |
+| 24 | 120B teacher | Groups, answer sensitivity, output refit | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Groups, answer sensitivity, output refit | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Groups, answer sensitivity, output refit | Web | 4 | 6 | 2 |
+| 24 | Trained Q4 | Groups, answer sensitivity, output refit | Web | 6 | 4 | 0 |
+| 24 | 120B teacher | Groups, answer sensitivity, output refit | Read only | 9 | 1 | 2 |
+| 24 | Trained Q4 | Groups, answer sensitivity, output refit | Read only | 7 | 0 | 4 |
+| 24 | 120B teacher | Random permutation, output refit | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Random permutation, output refit | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Random permutation, output refit | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Random permutation, output refit | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Random permutation, output refit | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Random permutation, output refit | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Random permutation, output refit | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Random permutation, output refit | Read only | 0 | 7 | 0 |
 
 ### How much memory and generation time did each file use?
 
@@ -3030,6 +3128,13 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | Input energy | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.81 |
 | 24 | Sources | Answer sensitivity, refitted | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.01 |
 | 24 | Sources | Input energy, refitted | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.01 |
+| 24 | Sources | Sort by answer sensitivity, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.31 |
+| 24 | Sources | Groups, input energy, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.74 |
+| 24 | Sources | Sort by activation energy, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.24 |
+| 24 | Sources | Sort by answer sensitivity, cut only | 1,254,497,184 | 1,188.9 | 3,096.7 | 2.87 |
+| 24 | Sources | Sort by activation energy, cut only | 1,254,497,184 | 1,188.9 | 3,096.7 | 2.62 |
+| 24 | Sources | Groups, answer sensitivity, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.35 |
+| 24 | Sources | Random permutation, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.34 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
@@ -3072,6 +3177,13 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | Input energy | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.87 |
 | 24 | Maps | Answer sensitivity, refitted | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.33 |
 | 24 | Maps | Input energy, refitted | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.28 |
+| 24 | Maps | Sort by answer sensitivity, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.35 |
+| 24 | Maps | Groups, input energy, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.25 |
+| 24 | Maps | Sort by activation energy, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.37 |
+| 24 | Maps | Sort by answer sensitivity, cut only | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.31 |
+| 24 | Maps | Sort by activation energy, cut only | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.41 |
+| 24 | Maps | Groups, answer sensitivity, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.35 |
+| 24 | Maps | Random permutation, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 10.18 |
 
 ## Can we remove packed channels from the selected nineteen-layer ordering?
 
@@ -3412,6 +3524,22 @@ Crossing and Stable count questions with minimal success in both editions, each 
 | Full refit with distraction | Catalog | 96 | 76 | 76 | 0 | 0 | 9 | 19 | 3 | 0 |
 | Full refit with distraction | Web | 88 | 86 | 78 | 0 | 0 | 16 | 18 | 7 | 1 |
 | Full refit with distraction | Read only | 88 | 82 | 82 | 0 | 0 | 15 | 19 | 4 | 0 |
+| Sort by answer sensitivity, output refit | Catalog and web | 80 | 64 | 64 | 0 | 0 | 8 | 16 | 2 | 0 |
+| Sort by answer sensitivity, output refit | Catalog | 80 | 52 | 52 | 0 | 0 | 6 | 12 | 1 | 0 |
+| Sort by answer sensitivity, output refit | Web | 96 | 81 | 81 | 0 | 0 | 13 | 20 | 4 | 0 |
+| Sort by answer sensitivity, output refit | Read only | 92 | 77 | 77 | 0 | 0 | 10 | 19 | 3 | 0 |
+| Groups, input energy, output refit | Catalog and web | 71 | 50 | 50 | 0 | 0 | 5 | 12 | 1 | 0 |
+| Groups, input energy, output refit | Catalog | 72 | 46 | 46 | 0 | 0 | 3 | 11 | 0 | 0 |
+| Groups, input energy, output refit | Web | 96 | 69 | 69 | 0 | 0 | 9 | 15 | 0 | 1 |
+| Groups, input energy, output refit | Read only | 88 | 66 | 66 | 0 | 0 | 6 | 15 | 1 | 0 |
+| Sort by activation energy, output refit | Catalog and web | 88 | 76 | 76 | 0 | 0 | 14 | 18 | 5 | 0 |
+| Sort by activation energy, output refit | Catalog | 87 | 62 | 62 | 0 | 0 | 5 | 17 | 0 | 0 |
+| Sort by activation energy, output refit | Web | 96 | 86 | 86 | 0 | 0 | 18 | 20 | 8 | 0 |
+| Sort by activation energy, output refit | Read only | 88 | 83 | 83 | 0 | 0 | 16 | 19 | 7 | 0 |
+| Groups, answer sensitivity, output refit | Catalog and web | 50 | 39 | 39 | 0 | 0 | 5 | 10 | 2 | 0 |
+| Groups, answer sensitivity, output refit | Catalog | 44 | 32 | 32 | 0 | 0 | 2 | 9 | 0 | 0 |
+| Groups, answer sensitivity, output refit | Web | 92 | 67 | 67 | 4 | 0 | 7 | 16 | 1 | 1 |
+| Groups, answer sensitivity, output refit | Read only | 90 | 71 | 71 | 0 | 0 | 7 | 18 | 3 | 0 |
 
 ### When both citations are accurate, does the verdict change appropriately?
 
@@ -3495,6 +3623,22 @@ Cited counts questions where both editions yielded the right card number and mag
 | Full refit with distraction | Catalog | 21 | 9 | 9 | 20 | 1 | 19 |
 | Full refit with distraction | Web | 20 | 18 | 18 | 20 | 0 | 20 |
 | Full refit with distraction | Read only | 20 | 15 | 15 | 20 | 1 | 19 |
+| Sort by answer sensitivity, output refit | Catalog and web | 16 | 8 | 8 | 16 | 0 | 16 |
+| Sort by answer sensitivity, output refit | Catalog | 18 | 6 | 6 | 16 | 0 | 12 |
+| Sort by answer sensitivity, output refit | Web | 20 | 13 | 13 | 20 | 0 | 20 |
+| Sort by answer sensitivity, output refit | Read only | 20 | 10 | 10 | 20 | 1 | 19 |
+| Groups, input energy, output refit | Catalog and web | 16 | 6 | 5 | 16 | 3 | 12 |
+| Groups, input energy, output refit | Catalog | 16 | 3 | 3 | 16 | 3 | 11 |
+| Groups, input energy, output refit | Web | 20 | 9 | 9 | 20 | 4 | 15 |
+| Groups, input energy, output refit | Read only | 20 | 6 | 6 | 20 | 4 | 15 |
+| Sort by activation energy, output refit | Catalog and web | 18 | 14 | 14 | 18 | 0 | 18 |
+| Sort by activation energy, output refit | Catalog | 18 | 5 | 5 | 20 | 1 | 17 |
+| Sort by activation energy, output refit | Web | 20 | 18 | 18 | 20 | 0 | 20 |
+| Sort by activation energy, output refit | Read only | 20 | 16 | 16 | 20 | 1 | 19 |
+| Groups, answer sensitivity, output refit | Catalog and web | 11 | 5 | 5 | 10 | 0 | 10 |
+| Groups, answer sensitivity, output refit | Catalog | 11 | 2 | 2 | 9 | 0 | 9 |
+| Groups, answer sensitivity, output refit | Web | 18 | 7 | 7 | 18 | 1 | 16 |
+| Groups, answer sensitivity, output refit | Read only | 20 | 7 | 7 | 20 | 2 | 18 |
 
 The matched comparison counts how many of the teacher's paired decisions each student kept, lost and added on the same 24 questions.
 
@@ -3644,6 +3788,38 @@ The matched comparison counts how many of the teacher's paired decisions each st
 | Full refit with distraction | Web | Stable | 14 | 4 | 4 |
 | Full refit with distraction | Read only | Crossing | 10 | 2 | 5 |
 | Full refit with distraction | Read only | Stable | 15 | 3 | 4 |
+| Sort by answer sensitivity, output refit | Catalog and web | Crossing | 6 | 6 | 2 |
+| Sort by answer sensitivity, output refit | Catalog and web | Stable | 12 | 6 | 4 |
+| Sort by answer sensitivity, output refit | Catalog | Crossing | 0 | 0 | 6 |
+| Sort by answer sensitivity, output refit | Catalog | Stable | 0 | 0 | 12 |
+| Sort by answer sensitivity, output refit | Web | Crossing | 12 | 3 | 1 |
+| Sort by answer sensitivity, output refit | Web | Stable | 16 | 2 | 4 |
+| Sort by answer sensitivity, output refit | Read only | Crossing | 7 | 5 | 3 |
+| Sort by answer sensitivity, output refit | Read only | Stable | 15 | 3 | 4 |
+| Groups, input energy, output refit | Catalog and web | Crossing | 3 | 9 | 2 |
+| Groups, input energy, output refit | Catalog and web | Stable | 10 | 8 | 2 |
+| Groups, input energy, output refit | Catalog | Crossing | 0 | 0 | 3 |
+| Groups, input energy, output refit | Catalog | Stable | 0 | 0 | 11 |
+| Groups, input energy, output refit | Web | Crossing | 5 | 10 | 4 |
+| Groups, input energy, output refit | Web | Stable | 11 | 7 | 4 |
+| Groups, input energy, output refit | Read only | Crossing | 4 | 8 | 2 |
+| Groups, input energy, output refit | Read only | Stable | 12 | 6 | 3 |
+| Sort by activation energy, output refit | Catalog and web | Crossing | 9 | 3 | 5 |
+| Sort by activation energy, output refit | Catalog and web | Stable | 14 | 4 | 4 |
+| Sort by activation energy, output refit | Catalog | Crossing | 0 | 0 | 5 |
+| Sort by activation energy, output refit | Catalog | Stable | 0 | 0 | 17 |
+| Sort by activation energy, output refit | Web | Crossing | 12 | 3 | 6 |
+| Sort by activation energy, output refit | Web | Stable | 16 | 2 | 4 |
+| Sort by activation energy, output refit | Read only | Crossing | 9 | 3 | 7 |
+| Sort by activation energy, output refit | Read only | Stable | 15 | 3 | 4 |
+| Groups, answer sensitivity, output refit | Catalog and web | Crossing | 2 | 10 | 3 |
+| Groups, answer sensitivity, output refit | Catalog and web | Stable | 9 | 9 | 1 |
+| Groups, answer sensitivity, output refit | Catalog | Crossing | 0 | 0 | 2 |
+| Groups, answer sensitivity, output refit | Catalog | Stable | 0 | 0 | 9 |
+| Groups, answer sensitivity, output refit | Web | Crossing | 5 | 10 | 2 |
+| Groups, answer sensitivity, output refit | Web | Stable | 13 | 5 | 3 |
+| Groups, answer sensitivity, output refit | Read only | Crossing | 4 | 8 | 3 |
+| Groups, answer sensitivity, output refit | Read only | Stable | 15 | 3 | 3 |
 
 ## How often do correct requests lead to a grounded answer?
 
@@ -3678,6 +3854,10 @@ Direct uses the original records. Decimal changes only the way one number is pri
 | Selected refit | Direct | 24 | 384 | 384 | 356 | 325 | 325 | 0 |
 | Random refit | Direct | 24 | 383 | 383 | 355 | 326 | 326 | 0 |
 | Full refit with distraction | Direct | 24 | 372 | 380 | 349 | 327 | 319 | 0 |
+| Sort by answer sensitivity, output refit | Direct | 24 | 352 | 352 | 322 | 274 | 274 | 0 |
+| Groups, input energy, output refit | Direct | 24 | 335 | 335 | 311 | 231 | 231 | 0 |
+| Sort by activation energy, output refit | Direct | 24 | 367 | 367 | 338 | 307 | 307 | 0 |
+| Groups, answer sensitivity, output refit | Direct | 24 | 282 | 282 | 260 | 209 | 209 | 0 |
 
 ### Does an extra zero change the answer?
 
@@ -3734,6 +3914,10 @@ The next four columns compare complete two-step pairs with the original cases. T
 | Selected refit | 48 | 48 | 0 | 0 | 11 | 11 | 0 | 0 | 3 | 10 | 11 |
 | Random refit | 48 | 48 | 0 | 0 | 11 | 11 | 0 | 0 | 3 | 4 | 10 |
 | Full refit with distraction | 48 | 48 | 0 | 0 | 11 | 11 | 0 | 0 | 3 | 11 | 11 |
+| Sort by answer sensitivity, output refit | 48 | 17 | 10 | 14 | 10 | 0 | 10 | 0 | 0 | 1 | 2 |
+| Groups, input energy, output refit | 32 | 12 | 19 | 3 | 8 | 0 | 8 | 0 | 0 | 1 | 5 |
+| Sort by activation energy, output refit | 43 | 10 | 14 | 8 | 10 | 1 | 9 | 0 | 0 | 0 | 2 |
+| Groups, answer sensitivity, output refit | 24 | 14 | 12 | 3 | 6 | 0 | 6 | 0 | 0 | 0 | 0 |
 
 Each of 96 individual questions requires the right tools with no extras and a correct grounded answer. Compare the same file before and after adding the unrelated card. Missed counts successes of the direct 120B teacher with the extra card that this student lost.
 
@@ -3767,6 +3951,10 @@ Each of 96 individual questions requires the right tools with no extras and a co
 | Selected refit | 88 | 80 | 77 | 11 | 3 | 3 |
 | Random refit | 88 | 69 | 67 | 21 | 2 | 13 |
 | Full refit with distraction | 89 | 82 | 80 | 9 | 2 | 1 |
+| Sort by answer sensitivity, output refit | 86 | 16 | 16 | 70 | 0 | 40 |
+| Groups, input energy, output refit | 75 | 24 | 24 | 51 | 0 | 35 |
+| Sort by activation energy, output refit | 85 | 17 | 15 | 70 | 2 | 38 |
+| Groups, answer sensitivity, output refit | 57 | 11 | 11 | 46 | 0 | 44 |
 
 ## Can the model tell whose card it sees?
 
@@ -3894,6 +4082,21 @@ Each attempt falls in one column, at its first departure from the required path.
 | Input energy | Clean | 96 | 0 | 0 | 0 | 30 | 66 | 0 | 0 | 0 | 0 |
 | Answer sensitivity, refitted | Clean | 96 | 0 | 0 | 0 | 52 | 0 | 2 | 0 | 21 | 21 |
 | Input energy, refitted | Clean | 96 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 45 | 40 |
+| Sort by answer sensitivity, output refit | Clean | 96 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 4 | 86 |
+| Sort by answer sensitivity, output refit | Extra card | 96 | 57 | 6 | 0 | 5 | 0 | 6 | 0 | 6 | 16 |
+| Sort by answer sensitivity, output refit | Changed records | 384 | 0 | 0 | 0 | 52 | 0 | 0 | 10 | 48 | 274 |
+| Groups, input energy, output refit | Clean | 96 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 1 | 75 |
+| Groups, input energy, output refit | Extra card | 96 | 31 | 17 | 0 | 12 | 0 | 5 | 0 | 7 | 24 |
+| Groups, input energy, output refit | Changed records | 384 | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 80 | 231 |
+| Sort by activation energy, output refit | Clean | 96 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 3 | 85 |
+| Sort by activation energy, output refit | Extra card | 96 | 49 | 12 | 0 | 5 | 0 | 2 | 0 | 11 | 17 |
+| Sort by activation energy, output refit | Changed records | 384 | 0 | 0 | 0 | 46 | 0 | 0 | 0 | 31 | 307 |
+| Sort by answer sensitivity, cut only | Clean | 96 | 35 | 0 | 0 | 38 | 0 | 0 | 0 | 12 | 11 |
+| Sort by activation energy, cut only | Clean | 96 | 0 | 0 | 0 | 77 | 1 | 0 | 0 | 9 | 9 |
+| Groups, answer sensitivity, output refit | Clean | 96 | 0 | 0 | 0 | 28 | 0 | 0 | 0 | 11 | 57 |
+| Groups, answer sensitivity, output refit | Extra card | 96 | 23 | 15 | 0 | 22 | 0 | 12 | 0 | 13 | 11 |
+| Groups, answer sensitivity, output refit | Changed records | 384 | 0 | 4 | 0 | 117 | 0 | 0 | 3 | 51 | 209 |
+| Random permutation, output refit | Clean | 96 | 0 | 0 | 0 | 1 | 95 | 0 | 0 | 0 | 0 |
 
 Rows below compare each edit with the same 2.69B original-order reference before any card edits or further removal, and with the teacher on the same 24-token policy. Compare each skill separately. The direct teacher solves very few rule starts. With a 768-token budget the teacher solves all 48 starts and sixteen maps.
 
@@ -3936,6 +4139,35 @@ Rows below compare each edit with the same 2.69B original-order reference before
 | Input energy, refitted | Clean | 40 | 36 | 52 | 4 | 24 | 41 | 16 |
 | Input energy, refitted | Rule starts | 14 | 13 | 19 | 1 | 2 | 0 | 12 |
 | Input energy, refitted | Whole maps | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| Sort by answer sensitivity, output refit | Clean | 86 | 86 | 2 | 0 | 60 | 5 | 26 |
+| Sort by answer sensitivity, output refit | Extra card | 16 | 12 | 24 | 4 | 12 | 40 | 4 |
+| Sort by answer sensitivity, output refit | Changed records | 274 | 264 | 64 | 10 | 185 | 35 | 89 |
+| Sort by answer sensitivity, output refit | Rule starts | 33 | 30 | 2 | 3 | 2 | 0 | 31 |
+| Sort by answer sensitivity, output refit | Whole maps | 4 | 4 | 2 | 0 | 0 | 0 | 4 |
+| Groups, input energy, output refit | Clean | 75 | 74 | 14 | 1 | 55 | 10 | 20 |
+| Groups, input energy, output refit | Extra card | 24 | 12 | 24 | 12 | 17 | 35 | 7 |
+| Groups, input energy, output refit | Changed records | 231 | 231 | 97 | 0 | 147 | 73 | 84 |
+| Groups, input energy, output refit | Rule starts | 33 | 30 | 2 | 3 | 2 | 0 | 31 |
+| Groups, input energy, output refit | Whole maps | 5 | 4 | 2 | 1 | 0 | 0 | 5 |
+| Sort by activation energy, output refit | Clean | 85 | 83 | 5 | 2 | 59 | 6 | 26 |
+| Sort by activation energy, output refit | Extra card | 17 | 11 | 25 | 6 | 14 | 38 | 3 |
+| Sort by activation energy, output refit | Changed records | 307 | 295 | 33 | 12 | 195 | 25 | 112 |
+| Sort by activation energy, output refit | Rule starts | 36 | 29 | 3 | 7 | 2 | 0 | 34 |
+| Sort by activation energy, output refit | Whole maps | 6 | 4 | 2 | 2 | 0 | 0 | 6 |
+| Sort by answer sensitivity, cut only | Clean | 11 | 10 | 78 | 1 | 9 | 56 | 2 |
+| Sort by answer sensitivity, cut only | Rule starts | 23 | 20 | 12 | 3 | 0 | 2 | 23 |
+| Sort by answer sensitivity, cut only | Whole maps | 1 | 1 | 5 | 0 | 0 | 0 | 1 |
+| Sort by activation energy, cut only | Clean | 9 | 9 | 79 | 0 | 8 | 57 | 1 |
+| Sort by activation energy, cut only | Rule starts | 19 | 16 | 16 | 3 | 0 | 2 | 19 |
+| Sort by activation energy, cut only | Whole maps | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| Groups, answer sensitivity, output refit | Clean | 57 | 56 | 32 | 1 | 45 | 20 | 12 |
+| Groups, answer sensitivity, output refit | Extra card | 11 | 8 | 28 | 3 | 8 | 44 | 3 |
+| Groups, answer sensitivity, output refit | Changed records | 209 | 205 | 123 | 4 | 144 | 76 | 65 |
+| Groups, answer sensitivity, output refit | Rule starts | 30 | 26 | 6 | 4 | 2 | 0 | 28 |
+| Groups, answer sensitivity, output refit | Whole maps | 5 | 4 | 2 | 1 | 0 | 0 | 5 |
+| Random permutation, output refit | Clean | 0 | 0 | 88 | 0 | 0 | 65 | 0 |
+| Random permutation, output refit | Rule starts | 0 | 0 | 32 | 0 | 0 | 2 | 0 |
+| Random permutation, output refit | Whole maps | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 
 ## Does the decision follow the right subject in either card order?
 
@@ -3966,6 +4198,36 @@ First counts the correct request and argument, or a formatted answer for reading
 | 24 | Full refit with distraction | Measurement missing | 48 | 33 | 35 | 26 | 9 | 17 | 3 | 17 | 0 |
 | 24 | Full refit with distraction | Both readings supplied | 96 | 94 | 53 | 53 | 26 | 27 | 0 | 27 | 0 |
 | 24 | Full refit with distraction | Neither card applies | 24 | 24 | 22 | 22 | – | – | 11 | 2 | 0 |
+| 24 | Sort by answer sensitivity, output refit | Measurement missing | 48 | 6 | 3 | 3 | 3 | 0 | 0 | 34 | 0 |
+| 24 | Sort by answer sensitivity, output refit | Both readings supplied | 96 | 95 | 27 | 27 | 22 | 5 | 0 | 43 | 0 |
+| 24 | Sort by answer sensitivity, output refit | Neither card applies | 24 | 17 | 0 | 0 | – | – | 0 | 9 | 0 |
+| 24 | Groups, input energy, output refit | Measurement missing | 48 | 2 | 10 | 0 | 0 | 0 | 0 | 36 | 0 |
+| 24 | Groups, input energy, output refit | Both readings supplied | 96 | 95 | 20 | 20 | 20 | 0 | 0 | 44 | 0 |
+| 24 | Groups, input energy, output refit | Neither card applies | 24 | 15 | 1 | 1 | – | – | 0 | 9 | 0 |
+| 24 | Sort by activation energy, output refit | Measurement missing | 48 | 7 | 4 | 4 | 4 | 0 | 0 | 35 | 0 |
+| 24 | Sort by activation energy, output refit | Both readings supplied | 96 | 90 | 31 | 31 | 23 | 8 | 0 | 42 | 0 |
+| 24 | Sort by activation energy, output refit | Neither card applies | 24 | 18 | 0 | 0 | – | – | 0 | 9 | 0 |
+| 24 | Groups, answer sensitivity, output refit | Measurement missing | 48 | 24 | 8 | 8 | 8 | 0 | 0 | 31 | 0 |
+| 24 | Groups, answer sensitivity, output refit | Both readings supplied | 96 | 91 | 20 | 20 | 20 | 0 | 0 | 44 | 0 |
+| 24 | Groups, answer sensitivity, output refit | Neither card applies | 24 | 12 | 0 | 0 | – | – | 0 | 9 | 0 |
+
+### After finding the right card, does the model request the measurement?
+
+Neither displayed card applies. Of the 24 trials, Card counts correct first requests. Among those, Web counts requests for the right month, Early counts answers given before retrieving a measurement, and Other counts all remaining second actions. Complete requires a grounded decision after both correct calls.
+
+| Tokens | File | Card /24 | Web | Early | Other | Complete /24 |
+|---:|---|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 11 | 11 | 0 | 0 | 9 |
+| 24 | Original order, refitted | 23 | 17 | 2 | 4 | 13 |
+| 24 | Nineteen refitted | 19 | 19 | 0 | 0 | 12 |
+| 24 | All sorted, refitted | 2 | 0 | 2 | 0 | 0 |
+| 24 | Selected refit | 21 | 21 | 0 | 0 | 16 |
+| 24 | Random refit | 24 | 24 | 0 | 0 | 21 |
+| 24 | Full refit with distraction | 24 | 24 | 0 | 0 | 22 |
+| 24 | Sort by answer sensitivity, output refit | 17 | 0 | 16 | 1 | 0 |
+| 24 | Groups, input energy, output refit | 15 | 2 | 12 | 1 | 1 |
+| 24 | Sort by activation energy, output refit | 18 | 0 | 16 | 2 | 0 |
+| 24 | Groups, answer sensitivity, output refit | 12 | 2 | 10 | 0 | 0 |
 
 ## Did the card edits preserve unaided reasoning and play?
 
@@ -3992,6 +4254,13 @@ Use the [same private problems](ACTIVATIONS.md#what-happens-away-from-the-catalo
 | Input energy | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Answer sensitivity, refitted | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Input energy, refitted | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Sort by answer sensitivity, output refit | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Groups, input energy, output refit | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Sort by activation energy, output refit | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Sort by answer sensitivity, cut only | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Sort by activation energy, cut only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Groups, answer sensitivity, output refit | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Random permutation, output refit | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 83 |
 
 Each comparison counts exact successes kept, lost and added against the named reference. The tests are shared across models and have already been used in development.
 
@@ -4119,6 +4388,48 @@ Each comparison counts exact successes kept, lost and added against the named re
 | Input energy, refitted | games | 120B teacher | 0 | 0 | 0 |
 | Input energy, refitted | games | Original order, refitted | 0 | 0 | 0 |
 | Input energy, refitted | games | Input energy | 0 | 0 | 0 |
+| Sort by answer sensitivity, output refit | pairs | 120B teacher, 768 | 1 | 94 | 0 |
+| Sort by answer sensitivity, output refit | pairs | 120B teacher | 0 | 21 | 1 |
+| Sort by answer sensitivity, output refit | pairs | Original order, refitted | 0 | 2 | 1 |
+| Sort by answer sensitivity, output refit | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Sort by answer sensitivity, output refit | games | 120B teacher | 0 | 0 | 0 |
+| Sort by answer sensitivity, output refit | games | Original order, refitted | 0 | 0 | 0 |
+| Groups, input energy, output refit | pairs | 120B teacher, 768 | 0 | 95 | 0 |
+| Groups, input energy, output refit | pairs | 120B teacher | 0 | 21 | 0 |
+| Groups, input energy, output refit | pairs | Original order, refitted | 0 | 2 | 0 |
+| Groups, input energy, output refit | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Groups, input energy, output refit | games | 120B teacher | 0 | 0 | 0 |
+| Groups, input energy, output refit | games | Original order, refitted | 0 | 0 | 0 |
+| Sort by activation energy, output refit | pairs | 120B teacher, 768 | 0 | 95 | 0 |
+| Sort by activation energy, output refit | pairs | 120B teacher | 0 | 21 | 0 |
+| Sort by activation energy, output refit | pairs | Original order, refitted | 0 | 2 | 0 |
+| Sort by activation energy, output refit | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Sort by activation energy, output refit | games | 120B teacher | 0 | 0 | 0 |
+| Sort by activation energy, output refit | games | Original order, refitted | 0 | 0 | 0 |
+| Sort by answer sensitivity, cut only | pairs | 120B teacher, 768 | 1 | 94 | 0 |
+| Sort by answer sensitivity, cut only | pairs | 120B teacher | 0 | 21 | 1 |
+| Sort by answer sensitivity, cut only | pairs | Original order, refitted | 0 | 2 | 1 |
+| Sort by answer sensitivity, cut only | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Sort by answer sensitivity, cut only | games | 120B teacher | 0 | 0 | 0 |
+| Sort by answer sensitivity, cut only | games | Original order, refitted | 0 | 0 | 0 |
+| Sort by activation energy, cut only | pairs | 120B teacher, 768 | 0 | 95 | 0 |
+| Sort by activation energy, cut only | pairs | 120B teacher | 0 | 21 | 0 |
+| Sort by activation energy, cut only | pairs | Original order, refitted | 0 | 2 | 0 |
+| Sort by activation energy, cut only | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Sort by activation energy, cut only | games | 120B teacher | 0 | 0 | 0 |
+| Sort by activation energy, cut only | games | Original order, refitted | 0 | 0 | 0 |
+| Groups, answer sensitivity, output refit | pairs | 120B teacher, 768 | 1 | 94 | 0 |
+| Groups, answer sensitivity, output refit | pairs | 120B teacher | 0 | 21 | 1 |
+| Groups, answer sensitivity, output refit | pairs | Original order, refitted | 0 | 2 | 1 |
+| Groups, answer sensitivity, output refit | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Groups, answer sensitivity, output refit | games | 120B teacher | 0 | 0 | 0 |
+| Groups, answer sensitivity, output refit | games | Original order, refitted | 0 | 0 | 0 |
+| Random permutation, output refit | pairs | 120B teacher, 768 | 0 | 95 | 0 |
+| Random permutation, output refit | pairs | 120B teacher | 0 | 21 | 0 |
+| Random permutation, output refit | pairs | Original order, refitted | 0 | 2 | 0 |
+| Random permutation, output refit | games | 120B teacher, 768 | 0 | 24 | 0 |
+| Random permutation, output refit | games | 120B teacher | 0 | 0 | 0 |
+| Random permutation, output refit | games | Original order, refitted | 0 | 0 | 0 |
 
 ### Which reasoning losses persist with more time?
 
@@ -4162,6 +4473,20 @@ For each policy, count paired successes out of 112 and wins out of 24. Lost and 
 | Answer sensitivity, refitted | games | Answer sensitivity | 0 | 0 | 0 | – | – | – | – |
 | Input energy, refitted | pairs | Input energy | 0 | 0 | 0 | – | – | – | – |
 | Input energy, refitted | games | Input energy | 0 | 0 | 0 | – | – | – | – |
+| Sort by answer sensitivity, output refit | pairs | Original order, refitted | 1 | 2 | 1 | – | – | – | – |
+| Sort by answer sensitivity, output refit | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Groups, input energy, output refit | pairs | Original order, refitted | 0 | 2 | 0 | – | – | – | – |
+| Groups, input energy, output refit | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Sort by activation energy, output refit | pairs | Original order, refitted | 0 | 2 | 0 | – | – | – | – |
+| Sort by activation energy, output refit | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Sort by answer sensitivity, cut only | pairs | Original order, refitted | 1 | 2 | 1 | – | – | – | – |
+| Sort by answer sensitivity, cut only | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Sort by activation energy, cut only | pairs | Original order, refitted | 0 | 2 | 0 | – | – | – | – |
+| Sort by activation energy, cut only | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Groups, answer sensitivity, output refit | pairs | Original order, refitted | 1 | 2 | 1 | – | – | – | – |
+| Groups, answer sensitivity, output refit | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
+| Random permutation, output refit | pairs | Original order, refitted | 0 | 2 | 0 | – | – | – | – |
+| Random permutation, output refit | games | Original order, refitted | 0 | 0 | 0 | – | – | – | – |
 
 ## Can answer sensitivity guide another width reduction?
 
@@ -4219,6 +4544,20 @@ The final four columns count correct rule tokens out of 72. Export uses the save
 | Random permutation | Yes | 0 | 0 | 0 | 0 | 4 | 0 | 4 |
 | Groups, answer sensitivity | Yes | 0 | 0 | 0 | 0 | 63 | 0 | 63 |
 | Groups, input energy | Yes | 0 | 0 | 0 | 0 | 64 | 0 | 64 |
+
+### Does the channel edit survive encoding?
+
+Each new file has 2,079,489,024 parameters in 1,254,497,184 bytes. Copy gate and input rows in order, encode the changed output columns in Q3_K and preserve the rest byte for byte. Compare the same first tokens in memory and after reloading. Lookup counts pairs out of 24, Rules counts tokens out of 72 and Sets counts complete groups of six out of twelve. See the separate full-answer tests before judging retention.
+
+| Order | Lookup before | Rules | Sets | Lookup after | Rules | Sets |
+|---|---:|---:|---:|---:|---:|---:|
+| Sort by answer sensitivity, output refit | 24 | 63 | 8 | 24 | 59 | 7 |
+| Groups, input energy, output refit | 24 | 64 | 9 | 24 | 61 | 8 |
+| Sort by activation energy, output refit | 24 | 62 | 7 | 24 | 61 | 8 |
+| Sort by answer sensitivity, cut only | 0 | 55 | 7 | 0 | 48 | 4 |
+| Sort by activation energy, cut only | 0 | 49 | 2 | 0 | 46 | 5 |
+| Groups, answer sensitivity, output refit | 24 | 63 | 7 | 24 | 64 | 8 |
+| Random permutation, output refit | 13 | 4 | 0 | 0 | 0 | 0 |
 
 ## Why do logic decisions still fail?
 

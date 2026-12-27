@@ -54,3 +54,18 @@ class ChannelDeployment(unittest.TestCase):
             self.assertIn(d.DONE, next(live.trials([(k, "reserve")])).requires)
         self.assertRaises(ValueError, d.path, d.s.SOURCE)
         self.assertTrue(all(d.DONE in j.requires for j in plans[1:]))
+
+    def test_deployment_evidence_is_scheduled_once(self):
+        from collections import Counter
+
+        import campaign
+
+        a, b, c, later = campaign.evidence_order()
+        self.assertTrue(
+            all(not x.marker.parent.name.startswith("rank-") for x in a + b + c)
+        )
+        self.assertEqual(
+            Counter(x.marker.parent.name for x in later), {k: 3 for k in d.EVIDENCE}
+        )
+        self.assertEqual(len({j.key for j in later}), 12)
+        self.assertEqual(c[0].marker.parent.name, "teacher")

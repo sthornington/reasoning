@@ -227,6 +227,32 @@ def order_followups(early_layouts, trimmed):
     yield from catalog.values()
 
 
+def evidence_order():
+    """Run tests of ranked deployments together after the direct comparisons."""
+    import channel_deploy
+    import distractor_card
+    import paired_evidence
+    import record_swap
+
+    later = []
+
+    def partition(jobs):
+        initial = []
+        for trial in jobs:
+            if trial.marker.parent.name in channel_deploy.EVIDENCE:
+                later.append(trial)
+            else:
+                initial.append(trial)
+        return initial
+
+    return (
+        partition(distractor_card.jobs()),
+        partition(record_swap.jobs()),
+        partition(paired_evidence.jobs("direct")),
+        later,
+    )
+
+
 def plan():
     import bit_calibrate
     import bit_deploy
@@ -249,7 +275,6 @@ def plan():
     import contrast_width
     import deadline_extension
     import display_trial
-    import distractor_card
     import drift_fit
     import entry_rule
     import evidence_choice
@@ -280,7 +305,6 @@ def plan():
     import prefix_fit
     import prefix_interactions
     import quick_reasoning
-    import record_swap
     import residual_deploy
     import residual_probe
     import route_revision
@@ -845,9 +869,11 @@ def plan():
                             fixed.extend(command_row.jobs(command_row.EOS))
                             fixed.extend(command_row.jobs(command_row.BARE))
                             fixed.extend(norm_transfer.jobs())
-                            distractors = list(distractor_card.jobs())
+                            distractors, swaps, direct_pairs, later_evidence = (
+                                evidence_order()
+                            )
                             fixed.append(distractors[0])
-                            fixed.extend(record_swap.jobs())
+                            fixed.extend(swaps)
                             fixed.extend(display_trial.jobs(display_trial.DECIMAL))
                             fixed.extend(norm_transfer.jobs(orders=True))
                             fixed.extend(distractors[1:])
@@ -856,7 +882,6 @@ def plan():
                             fixed.extend(card_focus.trials())
                             fixed.append(card_practice.job())
                             fixed.extend(card_focus.trials(trained=True))
-                            direct_pairs = list(paired_evidence.jobs("direct"))
                             fixed.append(direct_pairs[0])
                             fixed.extend(quick_reasoning.jobs())
                             fixed.extend(direct_pairs[1:])
@@ -864,6 +889,7 @@ def plan():
                             fixed.append(channel_rank.job())
                             fixed.append(channel_replay.job())
                             fixed.extend(channel_deploy.jobs())
+                            fixed.extend(later_evidence)
                             # Recover the 768-token reasoning comparisons before
                             # spending more updates on short catalog responses.
                             early_live_orders = {

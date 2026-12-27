@@ -94,5 +94,11 @@ class CardPairs(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(changed["correct"], 96)
         self.assertEqual(len(changed["wins"]), 95)
         self.assertEqual(len(changed["all"]), 11)
+        i = next(i for i, q in enumerate(p.questions()) if q["need"] == "both")
+        self.assertEqual(result["both"]["stages"], {"web": 24, "early": 0, "other": 0})
+        rows[i]["actions"].pop(1)
+        partial = p.score(rows, self.catalog, "direct")["both"]
+        self.assertEqual(partial["stages"], {"web": 23, "early": 1, "other": 0})
+        self.assertEqual(len(partial["wins"]), 23)
         self.assertRaises(ValueError, p.score, rows[::-1], self.catalog, "direct")
         self.assertRaises(ValueError, p.book.paired_exhibit, "Unknown")

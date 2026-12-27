@@ -1,10 +1,50 @@
 # Can the student conserve reasoning and tool use?
 
-At the same file size, sorting all 26 layers raised game wins from 16 to 20 of 24. Both orders solved 65 of 112 reasoning pairs. Separately, ranking individual channels before a large cut preserved 54 of 72 rule tokens in an initial test.
+At 1.25 GB, sorting individual channels and refitting output weights kept 86 of 88 previous clean evidence successes. With two competing cards, this model scored 30 of 168 against 55 for its parent. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24.
+
+## Can a smaller file preserve the decisions?
+
+**The 2.08B model retained most of the 2.69B model’s clean tool decisions. It still lost reasoning successes.** The smaller files all contain 2,079,489,024 parameters in 1,254,497,184 bytes, down 22.8% in parameters and 20.2% in file size. We ran every file after export. All scores here use 24 tokens per reply. Evidence requires the right tools, arguments, decision and citations without redundant calls. Each complete start needs six related rule answers right. Each whole map needs three complete starts.
+
+| Selection and repair | Evidence /96 | Parent evidence lost /88 | Teacher evidence lost /65 | Rule answers /288 | Starts /48 | Maps /16 | Unaided pairs /112 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B parent | 88 | 0 | 5 | 245 | 32 | 6 | 2 |
+| Individual sensitivity, cut only | 11 | 78 | 56 | 229 | 23 | 1 | 1 |
+| Individual sensitivity, output refit | 86 | 2 | 5 | 249 | 33 | 4 | 1 |
+| Individual energy, cut only | 9 | 79 | 57 | 194 | 19 | 0 | 0 |
+| Individual energy, output refit | 85 | 5 | 6 | 260 | 36 | 6 | 0 |
+| Group sensitivity, output refit | 57 | 32 | 20 | 253 | 30 | 5 | 1 |
+| Group energy, output refit | 75 | 14 | 10 | 248 | 33 | 5 | 0 |
+| Random channels, output refit | 0 | 88 | 65 | 0 | 0 | 0 | 0 |
+
+**What did sorting contribute?** Holding the output refit fixed, individual sensitivity gained 31 evidence successes and lost two compared with group sensitivity. Individual energy gained twelve and lost two compared with group energy. Both individual methods did better on complete rule starts. Ranking channels individually lets us keep useful members of a group even when their neighbors go. The membership and the way weights share quantization scales both change in this comparison.
+
+**What did the output refit contribute?** Holding the sensitivity order fixed, the refit gained 76 evidence decisions and lost one. Holding the energy order fixed, it gained 76 and lost none. With random channels it failed on every evidence question. These refits predict the output of the removed channels using the ones we kept. They use no extra parameters at inference.
+
+**Why this falls short.** The sensitivity repair kept all 60 clean decisions that both the parent and short-budget teacher solved, but lost two of six complete parent maps. The energy repair scored six maps by losing two and gaining two. None of the smaller files won a game under the short policy. The 120B teacher solved only 21 pairs and won no games under that policy. The longer comparisons below show why we need to measure the smaller files at 768 tokens too.
+
+## Does the smaller model still know which evidence matters?
+
+**All four repairs lost ground on the harder tests.** We repeated the same measurements with [an extra card](reports/cognition.md#does-the-student-notice-whose-card-is-missing), [changed records](reports/cognition.md#does-the-answer-follow-the-changed-record) and [competing subjects in both orders](reports/cognition.md#does-the-decision-follow-the-right-subject-in-either-card-order). All three columns require a correct grounded decision and exactly the necessary calls. Lost and Added compare individual changed-record trials with the parent. Teacher lost counts two-card successes by the 120B model that the student missed under the same short policy.
+
+| Model with output refit where applicable | Extra card /96 | Changed records /384 | Lost | Added | Two cards /168 | Teacher lost /99 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 52 | 220 | – | – | 99 | – |
+| 2.69B parent | 36 | 328 | – | – | 55 | 69 |
+| Individual sensitivity | 16 | 274 | 64 | 10 | 30 | 86 |
+| Individual energy | 17 | 307 | 33 | 12 | 35 | 86 |
+| Group sensitivity | 11 | 209 | 123 | 4 | 28 | 84 |
+| Group energy | 24 | 231 | 97 | 0 | 21 | 89 |
+
+The strongest clean result came from individual sensitivity. It lost 24 of the parent’s successes on the extra-card questions and added four.
+
+**Both individually sorted models often stopped one search too early.** In 24 trials where neither displayed card applied, the sensitivity model requested the right card 17 times and the energy model 18 times. Each answered immediately after retrieving the right card on 16 trials. Neither followed a correct first request with the required request for a measurement, and both scored zero. The parent completed both requests in 17 trials and gave 13 correct grounded decisions.
+
+Elsewhere we also count 288 correct grounded teacher answers on the changed records. Of those, 220 used exactly the necessary calls. The table above uses this stricter criterion throughout.
 
 ## Does sorting help when the model has time to reason?
 
-**The strongest evidence so far is a small gain in interactive play.** We tested the same trained student with and without sorting all 26 feed-forward layers by activation energy before encoding their output weights. Both Q3 files retained all active channels. Each occupied 1,858,489,248 bytes and used 3,689.8 MiB of GPU buffers. The models had 768 tokens per reply with external research tools switched off.
+**In a separate experiment on the larger 3.22B student, sorting helped on a small set of games.** We tested the same trained student with and without sorting all 26 feed-forward layers by activation energy before encoding their output weights. Both Q3 files retained all active channels. Each occupied 1,858,489,248 bytes and used 3,689.8 MiB of GPU buffers. The models had 768 tokens per reply with external research tools switched off.
 
 | Model | Pairs /112 | Teacher pairs lost /95 | Games /24 | Teacher games lost /24 |
 |---|---:|---:|---:|---:|
@@ -39,7 +79,7 @@ The repeated intervention using the first of those two measurements scored 55 of
 
 ## What survived at 1.25 GB?
 
-**Neither smaller file preserved the 1.57 GB model’s reasoning or tool use.** Both methods removed ten groups of 256 channels in each feed-forward layer. Both produced zero correct evidence decisions and zero correct rule answers immediately after removal. We gave each file the same 72 updates to the same 52 normalization vectors using verified teacher replies. All results below come from running the exported files at 24 tokens per turn.
+**The earlier repair using normalization scales recovered much less tool use.** Both methods removed ten groups of 256 channels in each feed-forward layer. Both produced zero correct evidence decisions and zero correct rule answers immediately after removal. We gave each file the same 72 updates to the same 52 normalization vectors using verified teacher replies. All results below come from running the exported files at 24 tokens per turn.
 
 | File | Evidence /96 | Previous evidence successes lost /88 | Teacher evidence successes lost /65 | Rule answers /288 | Complete starts /48 | Whole maps /16 |
 |---|---:|---:|---:|---:|---:|---:|
