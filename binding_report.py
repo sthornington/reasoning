@@ -283,6 +283,76 @@ def protection():
     ]
 
 
+def joint(available):
+    from binding_joint import OUT, metadata, metrics
+    from width_report import lost
+
+    doc = [
+        "## Can it switch between one booking and both?",
+        "",
+        "This independent check was specified after the ticket and hiking results. On a ferry, we vary team order, change one team’s request, and approve the first team, the second team or both. We use 48 new families with team names and numbers separate from the intervention data. First, Second and Both each require four correct answers. Single requires all eight one-team variants. All requires all twelve answers. Miss counts families the 120B teacher solves and the student loses. Each answer gets the same twelve-token limit.",
+        "",
+    ]
+    rows, contrasts, by_model = [], [], {}
+    for name, label, seed in available:
+        path = OUT / name
+        if not (path / "complete.json").is_file():
+            continue
+        identity = (
+            path_for("teacher").name
+            if seed is None
+            else read(LAB / name / "export.json")["digest"]
+        )
+        if read(path / "complete.json") != metadata(identity):
+            raise ValueError("Different booking experiment")
+        data = read(path / "answers.json")
+        hits = metrics(data)
+        by_model[name] = hits
+        values = [
+            sum(hits[k].values()) for k in ("first", "second", "single", "both", "all")
+        ]
+        missed = (
+            [lost(by_model["teacher"][k], hits[k]) for k in ("single", "both", "all")]
+            if seed is not None and "teacher" in by_model
+            else ["–"] * 3
+        )
+        rows.append(
+            f"| {label} | "
+            + " | ".join(
+                map(str, [*values, *missed, sum(not r["done"] for r in data["rows"])])
+            )
+            + " |"
+        )
+        if seed is not None and name != source(seed) and source(seed) in by_model:
+            for k in ("single", "both", "all"):
+                contrasts.append(
+                    transitions(
+                        by_model[source(seed)][k],
+                        hits[k],
+                        {"group": list(hits[k])},
+                        f"{label} · {k}",
+                    )
+                )
+    if not rows:
+        return doc + ["The matched booking comparison is pending.", ""]
+    doc += [
+        "| Model | First | Second | Single | Both | All | Miss single | Miss both | Miss all | Cut off / 576 |",
+        "|---|" + "---:|" * 9,
+        *rows,
+        "",
+    ]
+    if contrasts:
+        doc += [
+            "Each change is relative to the same seed’s unedited 2.45B model. The exploratory intervals resample entire families.",
+            "",
+            "| Edit and outcome | Gained | Lost | Net points | 95% interval |",
+            "|---|---:|---:|---:|---:|",
+            *contrasts,
+            "",
+        ]
+    return doc
+
+
 def results():
     available = list(completed())
     doc = [
@@ -300,5 +370,5 @@ def results():
         ]
     for tag in TESTS:
         doc += study(tag, available)
-    doc += costs(available) + mapping(available) + protection()
+    doc += joint(available) + costs(available) + mapping(available) + protection()
     return "\n".join(doc).rstrip() + "\n"

@@ -119,6 +119,49 @@ class BindingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             indices([2, 2], "cpu")
 
+    def test_bookings(self):
+        from binding_joint import COUNT, GRID, design, metrics
+        from binding_joint import questions as fresh
+
+        cases = fresh()
+        self.assertEqual(len({q.prompt for q in cases}), COUNT * len(GRID))
+        num = set()
+        for i, (total, teams, base, alt) in enumerate(design()):
+            self.assertEqual(sum(a != b for a, b in zip(base, alt, strict=True)), 1)
+            for pair in (base, alt):
+                item = (total, *sorted(pair))
+                self.assertNotIn(item, num)
+                num.add(item)
+            for j, (order, v, r) in enumerate(GRID):
+                q = cases[i * len(GRID) + j]
+                a, b = (base, alt)[v]
+                self.assertEqual(q.answer, str(total - (a, b, a + b)[r]))
+                self.assertEqual(q.answer, cases[i * len(GRID) + (j + 6) % 12].answer)
+                self.assertLess(
+                    q.prompt.index(teams[order]), q.prompt.index(teams[1 - order])
+                )
+                self.assertEqual(
+                    q.domain,
+                    "both" if r == 2 else ("first" if r == order else "second"),
+                )
+        rows = [
+            {
+                "uid": q.uid,
+                "domain": q.domain,
+                "correct": True,
+                "pred": q.answer,
+                "done": True,
+            }
+            for q in cases
+        ]
+        rows[0].update(correct=False, pred="", done=False)
+        rows[-1].update(correct=False, pred="0")
+        summary = metrics({"digest": digest(cases), "rows": rows[::-1]})
+        self.assertEqual(
+            {k: sum(v.values()) for k, v in summary.items()},
+            {"first": 47, "second": 48, "single": 47, "both": 47, "all": 46},
+        )
+
     def test_arithmetic_projection(self):
         d = torch.ones(3)
         rows = torch.tensor([[1.0, 0.0, 0.0], [2.0, 0.0, 0.0]])

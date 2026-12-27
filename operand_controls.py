@@ -157,9 +157,10 @@ def run(name):
     execute(engine, name, "cross", crossed(), 48)
     if name == "teacher":
         from binding_eval import teacher
+        from binding_joint import run as check_joint
 
         teacher(engine)
-    if name == "teacher":
+        check_joint("teacher", engine)
         engine.thinking = True
     else:
         configure(engine)

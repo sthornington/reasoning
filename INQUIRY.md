@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-We’re testing how a 2.45B model chooses which quantities to use. Editing 24 attention heads improved decisions when the requested amount appeared second but lost earlier two-step arithmetic successes. We’re measuring whether those behaviors can be separated and testing physically smaller attention layers.
+Protecting arithmetic during an attention edit raised complete ticket families from 5 to 20 of 32 on the first 2.45B model. It retained 71 of 77 earlier hiking successes, compared with 32 for a simple half step. It solved no complete supplier families. We’re testing whether it can switch between accepting one booking and both, and comparing its answers with the 120B teacher’s.
 
 [Puzzles, games and research](reports/cognition.md) show completed comparisons on the new tasks. [Live aggregate results](reports/inquiry.md) include reasoning pairs, the teacher’s search demonstrations, new decisions and the effects of weight edits.
 

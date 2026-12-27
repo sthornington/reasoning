@@ -13,6 +13,7 @@ The matched teacher evaluation is pending. Teacher losses are unavailable.
 | 2.45B source · 1917 | 23 | 17 | 25 | 25 | 15 | 20 | 5 | – | – | – | 24 | 11 | 0 |
 | Selected heads · 1917 | 31 | 31 | 18 | 30 | 30 | 18 | 16 | – | – | – | 2 | 13 | 0 |
 | Arithmetic projection · 1917 | 31 | 32 | 21 | 30 | 31 | 21 | 20 | – | – | – | 1 | 11 | 0 |
+| Half step · 1917 | 31 | 24 | 26 | 31 | 24 | 26 | 18 | – | – | – | 9 | 5 | 0 |
 | Low sensitivity · 1917 | 31 | 4 | 17 | 21 | 4 | 12 | 3 | – | – | – | 28 | 14 | 0 |
 | Low sensitivity + refit · 1917 | 31 | 30 | 26 | 10 | 29 | 7 | 6 | – | – | – | 3 | 16 | 0 |
 
@@ -26,6 +27,9 @@ Gains and losses compare each edit with the unedited 2.45B source. Intervals res
 | Arithmetic projection · 1917 · read | 16 | 0 | +50.0 | +31.2 to +65.6 |
 | Arithmetic projection · 1917 · subtract | 6 | 5 | +3.1 | -15.6 to +25.0 |
 | Arithmetic projection · 1917 · all | 15 | 0 | +46.9 | +31.2 to +62.5 |
+| Half step · 1917 · read | 9 | 0 | +28.1 | +12.5 to +43.8 |
+| Half step · 1917 · subtract | 7 | 1 | +18.8 | +3.1 to +34.4 |
+| Half step · 1917 · all | 13 | 0 | +40.6 | +25.0 to +56.2 |
 | Low sensitivity · 1917 · read | 2 | 13 | -34.4 | -56.2 to -12.5 |
 | Low sensitivity · 1917 · subtract | 4 | 12 | -25.0 | -46.9 to -3.1 |
 | Low sensitivity · 1917 · all | 3 | 5 | -6.2 | -21.9 to +9.4 |
@@ -40,6 +44,7 @@ Gains and losses compare each edit with the unedited 2.45B source. Intervals res
 | 2.45B source · 1917 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | – | – | – | 46 | 99 | 0 |
 | Selected heads · 1917 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | – | – | – | 41 | 77 | 0 |
 | Arithmetic projection · 1917 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | – | – | – | 52 | 92 | 0 |
+| Half step · 1917 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | – | – | – | 53 | 91 | 0 |
 | Low sensitivity · 1917 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | – | – | – | 0 | 34 | 0 |
 | Low sensitivity + refit · 1917 | 0 | 0 | 27 | 0 | 0 | 0 | 0 | – | – | – | 0 | 13 | 0 |
 
@@ -53,12 +58,21 @@ Gains and losses compare each edit with the unedited 2.45B source. Intervals res
 | Arithmetic projection · 1917 · read | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Arithmetic projection · 1917 · subtract | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Arithmetic projection · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Half step · 1917 · read | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Half step · 1917 · subtract | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Half step · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Low sensitivity · 1917 · read | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Low sensitivity · 1917 · subtract | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Low sensitivity · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Low sensitivity + refit · 1917 · read | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Low sensitivity + refit · 1917 · subtract | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Low sensitivity + refit · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
+
+## Can it switch between one booking and both?
+
+This independent check was specified after the ticket and hiking results. On a ferry, we vary team order, change one team’s request, and approve the first team, the second team or both. We use 48 new families with team names and numbers separate from the intervention data. First, Second and Both each require four correct answers. Single requires all eight one-team variants. All requires all twelve answers. Miss counts families the 120B teacher solves and the student loses. Each answer gets the same twelve-token limit.
+
+The matched booking comparison is pending.
 
 ## Did the edits preserve earlier successes?
 
@@ -69,6 +83,7 @@ These are reused development cases. Lost counts successes of the 2.45B model tha
 | 2.45B source · 1917 | 2.448 | 4.895 | 5.19 | 34.7 | 77 | 0 | 103 | 0 | 89 | 0 | 271 | 0 |
 | Selected heads · 1917 | 2.448 | 4.895 | 5.19 | 34.4 | 0 | 77 | 94 | 22 | 84 | 6 | 260 | 13 |
 | Arithmetic projection · 1917 | 2.448 | 4.895 | 5.19 | 34.5 | 77 | 6 | 100 | 8 | 87 | 4 | 267 | 6 |
+| Half step · 1917 | 2.448 | 4.895 | 5.19 | 34.4 | 32 | 45 | 102 | 7 | 86 | 4 | 267 | 6 |
 | Low sensitivity · 1917 | 2.243 | 4.486 | 4.71 | 31.5 | 0 | 77 | 84 | 43 | 10 | 80 | 159 | 116 |
 | Low sensitivity + refit · 1917 | 2.243 | 4.486 | 4.71 | 31.5 | 3 | 74 | 75 | 39 | 13 | 80 | 192 | 83 |
 
@@ -79,6 +94,7 @@ On the earlier [museum order checks](reports/operands.md), Switch requires both 
 | 2.45B source · 1917 | 119 | 7 | 5 | 7 | 0 |
 | Selected heads · 1917 | 115 | 121 | 110 | 112 | 12 |
 | Arithmetic projection · 1917 | 116 | 58 | 55 | 57 | 0 |
+| Half step · 1917 | 116 | 63 | 60 | 60 | 0 |
 | Low sensitivity · 1917 | 105 | 106 | 84 | 95 | 2 |
 | Low sensitivity + refit · 1917 | 126 | 48 | 48 | 48 | 0 |
 
@@ -106,6 +122,7 @@ Every export must leave its source fingerprint unchanged after rollback. We veri
 |---|---:|---:|---:|---:|
 | Selected heads · 1917 | +0.01 | +0.09 | +0.39 | +1.80 (+1.47 to +2.14) |
 | Arithmetic projection · 1917 | +0.01 | +0.09 | +0.53 | +1.83 (+1.51 to +2.14) |
+| Half step · 1917 | +0.01 | +0.07 | +0.36 | +1.47 (+1.20 to +1.73) |
 | Low sensitivity · 1917 | -0.28 | -1.46 | -1.76 | -0.36 (-0.86 to +0.17) |
 | Low sensitivity + refit · 1917 | -0.00 | -0.10 | -0.32 | -0.23 (-0.37 to -0.10) |
 
