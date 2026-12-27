@@ -9,6 +9,7 @@ import held_rules as r
 import held_sources as h
 import norm_transfer
 import order_effect
+import second_width
 from choice_report import NEEDS, summary
 from condition_report import interval
 from followups import row
@@ -23,6 +24,7 @@ LABELS = {
     **order_effect.FILES,
     **norm_transfer.FILES,
     **card_focus.ALL,
+    **second_width.FILES,
 }
 
 
@@ -272,7 +274,9 @@ def retained(seen, maps):
         },
         **dict.fromkeys(norm_transfer.FILES, norm_transfer.SOURCE),
         **norm_transfer.PARENTS,
-        **dict.fromkeys(card_focus.ALL,card_focus.SOURCE),
+        **dict.fromkeys(card_focus.ALL, card_focus.SOURCE),
+        **dict.fromkeys(second_width.RAW, second_width.SOURCE),
+        **second_width.REPAIR,
     }
     records = []
     for k, parent in parents.items():

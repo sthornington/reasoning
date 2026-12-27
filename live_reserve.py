@@ -20,6 +20,7 @@ import logic_patch
 import norm_transfer as gains
 import portable_reasoning as pr
 import prefix_fit
+import second_width as slim
 import selective_deploy as selective
 import source_map as routing
 import source_order as layout
@@ -79,7 +80,12 @@ STUDENTS.update(dict.fromkeys(layout.KEYS, trained.SOURCE))
 STUDENTS.update(dict.fromkeys(cut.ALL, trained.SOURCE))
 COMMANDS = ("cmd-tight", "cmd-contrast")
 FOCUS = card_focus.TRAINED
-ADAPTED = {**{k: gains.cmd.LABELS[k] for k in COMMANDS}, **gains.FILES, **FOCUS}
+ADAPTED = {
+    **{k: gains.cmd.LABELS[k] for k in COMMANDS},
+    **gains.FILES,
+    **FOCUS,
+    **slim.FILES,
+}
 STUDENTS.update(dict.fromkeys(ADAPTED, trained.SOURCE))
 
 
@@ -429,6 +435,8 @@ def trials(policies):
                     gains.cmd.BARE if role == "cmd-tight" else gains.cmd.TOKEN,
                 )
             )
+        elif role in slim.FILES:
+            requires.append(slim.completed(role))
         elif role in FOCUS:
             import card_practice
 
@@ -461,7 +469,9 @@ def trials(policies):
         elif role in ADAPTED:
             import held_rules as rules
 
-            if role in FOCUS:
+            if role in slim.FILES:
+                ref = slim.REPAIR.get(role, slim.SOURCE)
+            elif role in FOCUS:
                 ref = card_focus.SOURCE
             elif role in COMMANDS:
                 ref = cut.SOURCE

@@ -89,14 +89,14 @@ def cost(q, removed):
     return float(q[np.ix_(removed, removed)].sum())
 
 
-def choose(q, remove):
-    """Greedy removal then single swaps. Always delete the block containing padding."""
+def choose(q, remove, *, padded=True):
+    """Greedy removal then single swaps. Optionally force removal of the block containing padding."""
     import numpy as np
 
     n = len(q)
     if not 1 <= remove < n or q.shape != (n, n) or not np.isfinite(q).all():
         raise ValueError("Invalid block selection")
-    discard = [n - 1]
+    discard = [n - 1] if padded else []
     while len(discard) < remove:
         gain = q.diagonal() + 2 * q[:, discard].sum(1)
         discard.append(
@@ -105,7 +105,7 @@ def choose(q, remove):
     while True:
         best = cost(q, discard)
         proposal = None
-        for a in sorted(discard[1:]):
+        for a in sorted(discard[int(padded) :]):
             rest = [i for i in discard if i != a]
             gain = q.diagonal() + 2 * q[:, rest].sum(1)
             b = min(
@@ -195,27 +195,40 @@ def validate(records):
                 raise ValueError("Invalid deletion plan")
 
 
-def select_tensor(t, layer, removed):
+def select_tensor(t, layer, removed, count=COUNT):
     import numpy as np
 
-    keep = [i for i in range(COUNT) if i not in removed]
+    keep = [i for i in range(count) if i not in removed]
     if t.name == f.o.names(layer)[2]:
         if int(t.tensor_type) != f.Q3:
             raise ValueError("Different down encoding")
-        x = t.data.reshape(f.HIDDEN, COUNT, f.BLOCK_BYTES)
+        x = t.data.reshape(f.HIDDEN, count, f.BLOCK_BYTES)
         return np.ascontiguousarray(x[:, keep])
     if t.name not in f.o.names(layer)[:2] or t.tensor_type.name != "Q4_K":
         raise ValueError("Unsupported feed-forward tensor")
-    x = t.data.reshape(COUNT, BLOCK, -1)
+    x = t.data.reshape(count, BLOCK, -1)
     return np.ascontiguousarray(x[keep])
 
 
-def export(g, parent, cfg, records, k):
+def export(g, parent, cfg, records, k, *, count=COUNT, keep=KEEP, destination=None):
     import numpy as np
 
-    header, offsets = f.resized_directory(parent, f.PAD, WIDTH, ("Q3_K",), cfg["bytes"])
+    file = path(k) if destination is None else destination
+    if not 0 < keep < count or len(records) != f.N:
+        raise ValueError("Invalid stage width")
+    for rec in records:
+        drop = rec[k]["drop"]
+        if (
+            len(set(drop)) != count - keep
+            or sorted(set(drop)) != drop
+            or not set(drop) <= set(range(count))
+        ):
+            raise ValueError("Invalid group selection")
+    header, offsets = f.resized_directory(
+        parent, count * BLOCK, keep * BLOCK, ("Q3_K",), cfg["bytes"]
+    )
     targets = {name: i for i in range(f.N) for name in f.o.names(i)}
-    tmp = path(k).with_suffix(".partial")
+    tmp = file.with_suffix(".partial")
     with tmp.open("wb") as out:
         out.write(header)
         for t in parent.tensors:
@@ -223,7 +236,7 @@ def export(g, parent, cfg, records, k):
             data = (
                 t.data
                 if layer is None
-                else select_tensor(t, layer, records[layer][k]["drop"])
+                else select_tensor(t, layer, records[layer][k]["drop"], count)
             )
             f.write_at(out, offsets, t.name, data)
     new = g.GGUFReader(str(tmp))
@@ -246,18 +259,18 @@ def export(g, parent, cfg, records, k):
                 v.data.reshape(f.HIDDEN, n, f.BLOCK_BYTES).transpose(1, 0, 2)
                 if down
                 else v.data.reshape(n, BLOCK, -1)
-                for v, n in ((t, COUNT), (a, KEEP))
+                for v, n in ((t, count), (a, keep))
             )
-            ids = [i for i in range(COUNT) if i not in records[layer][k]["drop"]]
+            ids = [i for i in range(count) if i not in records[layer][k]["drop"]]
             correct = all(np.array_equal(x[i], z) for i, z in zip(ids, y, strict=True))
         if not correct:
             raise ValueError("Changed survivor")
     sha = checksum(tmp)
-    if path(k).exists() and checksum(path(k)) != sha:
+    if file.exists() and checksum(file) != sha:
         raise ValueError("Inconsistent physical removal")
-    tmp.replace(path(k))
+    tmp.replace(file)
     write(
-        path(k).with_suffix(".json"),
+        file.with_suffix(".json"),
         {**cfg, "format": k, "sha256": sha, "plan": digest(records)},
     )
     return sha

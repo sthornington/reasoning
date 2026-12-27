@@ -1,6 +1,38 @@
 # Can the student conserve reasoning and tool use?
 
-A six-site edit raised the 1.57 GB student’s score with a distracting record from 36 to 80 of 96. It also lost two complete rule starts. The next test reverses the cards to check whether the model has learned which one matters.
+A six-site edit raised the 1.57 GB student’s score with a distracting record from 36 to 80 of 96. Reversing the cards showed a remaining bias toward the first one. The student solved just three of 112 unaided problem pairs under the short deadline.
+
+## Can it identify the right record in either order?
+
+**The repair helped when the right record came second.** We [reversed two cards and changed which exhibit was requested](reports/cognition.md#does-the-decision-follow-the-right-subject-in-either-card-order). When the measurement was missing and the right card came second, the original-order model passed one of 24 trials. The six-site repair passed 16. When the right card came first, the score went from 14 to 18. Each pass requires a correct decision grounded in both sources with exactly the necessary tool calls.
+
+| Model at 24 tokens per turn | Missing measurement /48 | Both readings supplied /96 | Neither card applies /24 | Teacher successes missed /99 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 36 | 54 | 9 | – |
+| Original order, refitted | 15 | 27 | 13 | 69 |
+| Nineteen layers sorted, refitted | 23 | 41 | 12 | 56 |
+| All layers sorted, refitted | 24 | 28 | 0 | 68 |
+| Original order, six selected sites refitted again | 34 | 44 | 16 | 47 |
+| Original order, six random sites refitted again | 26 | 35 | 21 | 54 |
+| Original order, all sites refitted again | 26 | 53 | 22 | 46 |
+
+**Totals hide different mistakes.** Refitting all sites led to 101 successes, two more than the short-budget teacher. It still lost 46 cases that the teacher solved. When both readings were supplied, the six selected sites passed 28 of 48 with the matching card first and 16 of 48 with it second. No model including the teacher passed all eight reading variants for even one group. The twelve groups reuse six pairs of new exhibits, two comparison instructions and the same public observations.
+
+On the separate [unaided tests](reports/cognition.md#did-the-card-edits-preserve-unaided-reasoning-and-play), the six-site repair solved three of 112 pairs and won none of 24 games. The teacher solved 21 pairs and won no games under the same short limit. Under the longer 768-token policy the teacher solved 95 pairs and won all 24 games. The short comparison misses most of what we aim to conserve.
+
+## How much of the loss comes from removing channels?
+
+**All three arrangements lost most of their short-answer successes when we narrowed the feed-forward layers.** We repeated the same 112 paired problems in every arrangement. Refitting scales on tool decisions and rule maps did little for these other skills. Each score requires two correct answers after changing one premise.
+
+| Layers sorted by channel energy | Before removal | After removal | After scale fit |
+|---|---:|---:|---:|
+| None | 5 | 1 | 2 |
+| Nineteen | 7 | 1 | 1 |
+| All 26 | 6 | 2 | 1 |
+
+The two uncut files in original and fully sorted order won one game each. The other seven files won none. The low starting scores under this deadline limit what the comparison can tell us about reasoning with time to think.
+
+**A second reduction saved another 317,890,560 bytes and broke both first-token tests.** Starting from the refitted original order, we made two 2,079,489,024-parameter files of 1,254,497,184 bytes each. We chose which groups to remove using either [sensitivity to the teacher’s replies or activation energy](reports/cognition.md#can-answer-sensitivity-guide-another-width-reduction). The methods agreed on 144 of the 260 removed groups. On separate training examples, sensitivity predicted about 60% less disturbance than energy. Both files went from 24 correct lookup pairs to zero and from 64 correct rule tokens to zero out of 72. Exact agreement between a temporary intervention and the smaller weights confirms that the files implemented the intended change. It offers no guarantee that the change preserves intelligence.
 
 ## Can a small repair protect the useful decision?
 
@@ -17,7 +49,7 @@ For the [second repair](reports/cognition.md#can-the-selected-sites-learn-a-full
 
 Each evidence success requires a grounded answer with exactly the necessary calls. On the extra-card test, the selected sites reduced [wrong tools and wrong arguments](reports/cognition.md#where-did-the-tool-sequence-first-go-wrong) from 32 cases to two. The refitted file kept 32 previous successes, lost four and added 48. It kept 49 of the direct 120B teacher’s 52 successes. The random sites retained 39, and all sites retained 51.
 
-**No fit met the conservation goal.** Even the random sites, which kept all 32 starts and added one, lost ten previous answers on changed records. There is only one random selection. The extra-card test motivated the repair, and the training examples put the extra card before the useful card. They leave open a simple strategy of choosing the last card. A [new two-card test](ACTIVATIONS.md#which-of-two-cards-is-relevant) changes which subject applies and reverses the display order. We also run [unaided reasoning and games](ACTIVATIONS.md#what-happens-away-from-the-catalog) separately.
+**No fit met the conservation goal.** Even the random sites, which kept all 32 starts and added one, lost ten previous answers on changed records. There is only one random selection. The extra-card test motivated the repair, and the training examples put the extra card before the useful card. That is why we [varied card order](ACTIVATIONS.md#which-of-two-cards-is-relevant) in the test above.
 
 The comparisons below describe the earlier fits, before this additional training.
 

@@ -185,6 +185,13 @@ class Portable:
 
 
 def export_info(name, fmt):
+    if fmt.startswith("slim-"):
+        import second_width as slim
+
+        if name != slim.b.o.t.SOURCE:
+            raise ValueError("Wrong source for second reduction")
+        return slim.checked(fmt)
+
     if fmt.startswith("focus-"):
         import card_focus as f
 

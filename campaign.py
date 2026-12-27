@@ -198,7 +198,9 @@ def order_followups(early_layouts, trimmed):
         for j in display.jobs(display.LONG)
     }
     yield catalog.pop("teacher")
-    yield from reserve((early_layouts[0], *parents, *primary, *live.FOCUS))
+    yield from reserve(
+        (early_layouts[0], *parents, *primary, *live.FOCUS, *live.slim.FILES)
+    )
     for key in primary:
         yield catalog.pop(key)
     for job in trimmed:
@@ -267,6 +269,7 @@ def plan():
     import residual_deploy
     import residual_probe
     import route_revision
+    import second_width
     import selective_deploy
     import selective_edit
     import selective_fit
@@ -842,6 +845,7 @@ def plan():
                             fixed.append(direct_pairs[0])
                             fixed.extend(quick_reasoning.jobs())
                             fixed.extend(direct_pairs[1:])
+                            fixed.extend(second_width.jobs())
                             fixed.extend(norm_transfer.jobs(mixed=True))
                             for control in display_trial.CONTROLS:
                                 fixed.extend(display_trial.jobs(control))

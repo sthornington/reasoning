@@ -4,6 +4,7 @@ import argparse
 
 import card_focus as f
 import live_reserve as live
+import second_width
 from inquiry import write
 from skills_probe import digest
 from width_study import read
@@ -13,12 +14,26 @@ MODE = "direct"
 BUDGET = f.e.pr.MODES[MODE]
 FILES = {
     "teacher": "120B teacher",
+    "distilled-plain": "Uncut Q3 original order",
+    f.h.LEAD: "Uncut Q3 nineteen",
+    "distilled-energy": "Uncut Q3 all sorted",
+    "cut-before": "Original order, unrefitted",
+    "cut-joint": "Nineteen sorted, unrefitted",
+    "cut-after": "All sorted, unrefitted",
     f.SOURCE: "Original order, refitted",
-    **f.TRAINED,
     f.n.TEACHER: "Nineteen refitted",
     "gain-after": "All sorted, refitted",
-    "cut-before": "Original order, unrefitted",
-    f.h.LEAD: "Uncut Q3 nineteen",
+    **f.TRAINED,
+    **second_width.FILES,
+}
+PARENTS = {
+    "cut-before": "distilled-plain",
+    "cut-joint": f.h.LEAD,
+    "cut-after": "distilled-energy",
+    **f.n.PARENTS,
+    f.n.TEACHER: "cut-joint",
+    **dict.fromkeys(second_width.RAW, f.SOURCE),
+    **second_width.REPAIR,
 }
 
 
@@ -45,7 +60,9 @@ class Recorded:
         if budget != BUDGET:
             raise ValueError("Budget changed")
         if self.engine is not None:
-            output = self.engine.generate(requests, budget)
+            # Native and server engines return tuples and lists respectively.
+            # Keep the recorded representation stable across a JSON round trip.
+            output = [list(x) for x in self.engine.generate(requests, budget)]
             self.moves.append([digest(requests), output])
         else:
             query, output = self.moves.pop(0)
@@ -188,7 +205,9 @@ def report():
         )
         if k not in ("long", "teacher"):
             for key in ["pairs", "games"]:
-                for model in ["long", "teacher", f.SOURCE]:
+                for model in dict.fromkeys(
+                    ("long", "teacher", f.SOURCE, PARENTS.get(k))
+                ):
                     if model != k and (model == "long" or model in results):
                         before = ref if model == "long" else results[model]
                         compared.append(

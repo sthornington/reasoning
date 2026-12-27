@@ -1,4 +1,6 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import quick_reasoning as q
@@ -19,6 +21,17 @@ class QuickReasoning(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(scores["pairs"]), 112)
         self.assertEqual(len(scores["games"]), 0)
         self.assertEqual(sum(map(len, scores["groups"].values())), 112)
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(q, "ROOT", Path(tmp)),
+            patch.object(q, "spec", return_value={"version": 1}),
+        ):
+            q.save("example", result, {})
+            self.assertEqual(scores, q.checked("example"))
+            data = q.read(q.marker("example"))
+            data["result"]["rows"][0]["length"] = 6
+            q.write(q.marker("example"), data)
+            self.assertRaises(ValueError, q.checked, "example")
         result["games"][0]["correct"] = True
         self.assertRaises(ValueError, q.score, result)
         result["games"][0]["correct"] = False

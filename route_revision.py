@@ -170,6 +170,9 @@ def fingerprint(k):
 
 
 def _fingerprint(k):
+    if k.startswith("slim-"):
+        import second_width
+        return second_width.checked(k)["sha256"]
     if k.startswith("focus-"):
         import card_focus
         return card_focus.info(k)["sha256"]
@@ -244,6 +247,9 @@ def teacher():
 
 
 def student_file(k):
+    if k.startswith("slim-"):
+        import second_width
+        return second_width.path(k)
     if k.startswith("focus-"):
         import card_focus
         return card_focus.path(k)

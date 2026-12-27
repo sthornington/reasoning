@@ -76,6 +76,7 @@ if __name__ == "__main__":
     import command_row
     import norm_transfer
     import order_effect
+    import second_width
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -87,6 +88,7 @@ if __name__ == "__main__":
             *order_effect.FILES,
             *norm_transfer.FILES,
             *card_focus.ALL,
+            *second_width.FILES,
         ),
     )
     parser.add_argument("study", nargs="?", choices=("records", "rules"))

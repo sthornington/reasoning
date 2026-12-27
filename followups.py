@@ -93,6 +93,7 @@ def screen():
     from reserved_replay import report as endings
     from residual_report import report as correction
     from retention_limits import report as deadlines
+    from second_width import report as more_removal
     from selective_report import report as selective_updates
     from source_report import report as source_map_results
     from switch_report import results as buttons
@@ -289,6 +290,7 @@ def screen():
             *first_failure(),
             *compare_cards(),
             *short_comparison(),
+            *more_removal(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),
