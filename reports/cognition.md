@@ -155,3 +155,11 @@ The 2.45B student receives a fixed set of 32 attention head gains across eight b
 Separate layouts test temporary activation changes and saved weight changes. A third set changes the wording for the one-letter test. The broader comparison above uses actual play and scores other reasoning tasks separately. [Tool checks](reports/policy.md#transfer-to-public-research-tools) use the same frozen evidence.
 
 Measurements are pending.
+
+### Did the sequence format hide correct button choices?
+
+Replay the two observations from each of the 120B teacher’s 24 direct games for every model. First repeat the original request. Then ask for the three lamps independently. All replies use direct mode. Each call allows 24 tokens, so splitting the request triples the number of calls and total allowance. We never feed a previous answer back to the model. This diagnoses use of the supplied history. Interactive scores stay unchanged.
+
+The first five counts partition the repeated one-call answers. Separators allows only additional whitespace, commas, semicolons, dashes or arrows. Wrong order has exactly the three buttons in a different order after removing those separators. Split requires all three exact single letters. Gained and lost compare split with strict one-call success on the same layouts. The original game retained scores only, so these are new generations.
+
+Replay is pending.

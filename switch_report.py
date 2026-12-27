@@ -33,6 +33,8 @@ def outcomes(rows, split):
 
 
 def results():
+    from switch_sequence import results as replay
+
     out = [
         "## Can the student infer the untested button?",
         "",
@@ -123,4 +125,4 @@ def results():
                 "",
             ]
         )
-    return out
+    return out + replay()

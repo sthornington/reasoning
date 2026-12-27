@@ -99,6 +99,7 @@ class ButtonTests(unittest.TestCase):
         with (
             tempfile.TemporaryDirectory() as tmp,
             patch.object(s, "ROOT", Path(tmp)),
+            patch("switch_sequence.run"),
             patch("builtins.print"),
         ):
             s.teacher(engine)
@@ -113,6 +114,60 @@ class ButtonTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 s.teacher(engine)
             self.assertFalse(engine.thinking)
+
+    def test_three_calls_and_separators_are_not_exact(self):
+        import switch_sequence as seq
+
+        answers = [
+            ("A → C → B", 7, True),
+            ("A", 1, True),
+            ("C", 1, True),
+            ("B", 1, True),
+        ]
+        self.assertEqual(seq.score("ACB", answers), ("separators", True))
+        answers[0] = ("ABC", 1, True)
+        self.assertEqual(seq.score("ACB", answers), ("permutation", True))
+        answers[0] = ("ACB.", 1, True)
+        self.assertEqual(seq.score("ACB", answers), ("other", True))
+        answers[0] = ("", 24, False)
+        self.assertEqual(seq.score("ACB", answers), ("cut", True))
+        answers[0] = ("ACB", 1, True)
+        answers[2] = ("C.", 1, True)
+        self.assertEqual(seq.score("ACB", answers), ("exact", False))
+        answers[1] = ("A", 25, True)
+        with self.assertRaises(ValueError):
+            seq.score("ACB", answers)
+
+    def test_replay_is_independent(self):
+        import switch_sequence as seq
+
+        class Dummy:
+            thinking = False
+            n = 0
+
+            def generate(self, batch, cap):
+                self.n += 1
+                return [(value, 2, True) for value in batch]
+
+        engine = Dummy()
+        items = [
+            ("ABC", "A,B,C", ["A", "B", "C"], False),
+            ("ABC", "ABC", ["A", "C", "C"], True),
+        ]
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.object(seq, "ROOT", Path(folder)),
+            patch.object(seq, "cases", return_value=items),
+        ):
+            counts = seq.run(engine, "stub", "id")
+            self.assertEqual(
+                [counts[k] for k in ("exact", "separators", "split", "gained", "lost")],
+                [1] * 5,
+            )
+            self.assertEqual(seq.run(engine, "stub", "id"), counts)
+            self.assertEqual(engine.n, 4)
+            with self.assertRaises(ValueError):
+                seq.run(engine, "stub", "other")
 
     def test_actual_schedule(self):
         from campaign import plan

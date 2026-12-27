@@ -159,6 +159,7 @@ def collect(engine, name, fp, split, mode):
 
 
 def teacher(engine=None):
+    from switch_sequence import run
     from teach_large import LargeTeacher
 
     if engine is None:
@@ -166,6 +167,7 @@ def teacher(engine=None):
     fp = path_for("teacher").name
     if engine.thinking:
         raise ValueError("Unexpected teacher mode")
+    run(engine, "teacher", fp)
     try:
         for split in ("fit", "test"):
             for mode in MODES:
@@ -178,10 +180,12 @@ def teacher(engine=None):
 
 def student(name):
     from switch_edit import replay
+    from switch_sequence import run
 
     engine, fp = load_checked(name)
     if name.startswith("buttons_"):
         replay(engine, name, fp)
+    run(engine, name, fp)
     collect(engine, name, fp, "test", "direct")
     if fingerprint(engine.model) != fp:
         raise RuntimeError("Button evaluation changed the student")
@@ -190,13 +194,16 @@ def student(name):
 
 def jobs(seed):
     from campaign import Work
+    from reasoning_guard import ROOT as GUARD
 
     base = source(seed)
+    observations = GUARD / "teacher/direct.json"
     if seed == SEEDS[0]:
         yield Work(
             "buttons-teacher",
             ROOT / "teacher/complete.json",
             ("./vllm-run", "memory_watch.py", "switch_study.py", "teacher"),
+            (observations,),
         )
     scan = ROOT / str(seed) / "scan.json"
     deps = (LAB / base / "export.json", *(path("teacher", "fit", k) for k in MODES))
@@ -222,7 +229,7 @@ def jobs(seed):
             f"buttons-test-{name}",
             ROOT / name / "complete.json",
             ("./torch-run", "switch_study.py", name),
-            (marker,),
+            (marker, observations),
         )
 
 
