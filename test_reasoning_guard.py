@@ -72,3 +72,43 @@ class RetentionTests(unittest.TestCase):
         p = list(plan())
         for name in ["teacher", *(m for s in SEEDS for m in g.models(s))]:
             self.assertEqual(p.count(g.job(name)), 1)
+
+    def test_cap_and_feedback_integrity(self):
+        class Source:
+            def generate(self, prompts, budget):
+                return [("D", 1, True)] * len(prompts)
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(g, "ROOT", Path(tmp)),
+            patch("builtins.print"),
+        ):
+            g.evaluate(Source(), "teacher", "fp", "direct")
+            state = read(Path(tmp) / "teacher/direct.json")
+            self.assertEqual(state["games"][0]["moves"], "D")
+            state["rows"][0]["length"] = g.MODES["direct"] + 1
+            with self.assertRaisesRegex(ValueError, "budget"):
+                g.validate(state, "fp", "direct")
+            state["rows"][0]["length"] = 1
+            state["games"][0]["history"] = ""
+            with self.assertRaisesRegex(ValueError, "Feedback"):
+                g.validate(state, "fp", "direct")
+
+    def test_teacher_relative_gains(self):
+        def fake(direct, long):
+            return {
+                key: {k: (set(hits), "–") for k in report.TITLES}
+                for key, hits in (("direct", direct), ("deliberating", long))
+            }
+
+        out = report.by_mode(
+            {
+                ("teacher", "120B"): fake("abc", "bcd"),
+                ("student", "small"): fake("cd", "bd"),
+            }
+        )
+        self.assertIn(
+            "| Arithmetic | small | 2 | 2 | 1 | 1 | 1 | – | – | 1 | 1 | 1 |", out
+        )
+        self.assertIn("| Logic | 120B | 3 | 3 | 2 | 1 | 1 | – | – | 1 | – | – |", out)
+        self.assertEqual(report.by_mode({("teacher", "120B"): {"direct": {}}}), [])

@@ -460,6 +460,14 @@ Each of 160 two-name prompts requires a catalog lookup. The first four columns c
 
 On the separate training prompts, once FACT was supplied the 120B teacher favored the correct name in 128 of 128 comparisons. Its mean signed log odds across 32 groups was 3.40 with standard deviation 0.29. The transfer uses these conditional preferences. A constant target tests how much the individual differences matter.
 
+### Can the student combine name selection with stopping?
+
+We apply each frozen name edit to a fresh copy of the model with the stopping edit. The name edits were fitted independently on its parent. At shared heads the second gain multiplies the saved weights from the first edit. Both sets of measured contrasts must reproduce after loading the standalone file. The overlap count is out of 32 heads. Distance is the length of the difference between the added gains and the individual teacher fit.
+
+Cells with two counts show groups gained / lost relative to the stopping edit alone. Solo through All cover 40 groups. All versus name instead compares with the corresponding name edit alone. Plain, Switch and Read use 48 separate groups testing command boundaries. This combination was motivated by development results and needs independent verification.
+
+The paired weight comparisons are pending.
+
 ### Can the model stop only when required?
 
 Each of 48 new groups changes just one format selector. End requires a lookup and name. More also requires the threshold. We reverse which format means which and require both variants. Switch requires all four. Plain uses the ordinary instructions. Read supplies two records and requires the decision, member number and attendance. All requires all six free responses. Miss columns count teacher successes lost. Lost counts complete successes lost from the mapped student.

@@ -2,7 +2,7 @@
 
 from statistics import mean
 
-from argument_study import STOP, initial
+from argument_study import COMPOSE, STOP, initial
 from followups import row
 from skills_probe import LAB
 from stop_map import meta
@@ -100,7 +100,7 @@ def results(available):
             if (
                 s != seed
                 or not name.startswith("arg_")
-                or name.split("_")[-1] not in STOP
+                or name.split("_")[-1] not in (*STOP, *COMPOSE)
             ):
                 continue
             record = read(LAB / name / "validation.json")
@@ -108,7 +108,11 @@ def results(available):
                 raise ValueError("Wrong weight result")
             diff = [
                 [y - x for x, y in zip(a, b, strict=True)]
-                for a, b in zip(scan["baseline"], record["scores"], strict=True)
+                for a, b in zip(
+                    scan["baseline"],
+                    record["boundary" if name.split("_")[-1] in COMPOSE else "scores"],
+                    strict=True,
+                )
             ]
             measured.append(
                 row(

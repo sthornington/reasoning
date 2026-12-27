@@ -5,6 +5,9 @@ import itertools
 import random
 from functools import lru_cache
 
+from argument_study import ARMS as ARGUMENTS
+from argument_study import COMPOSE
+from argument_study import model as argument
 from cognition import DIRECT, GAME, OUT, game_prompt, play, puzzles
 from compact_transfer import DISTILL, PATH_EDITS, RECIPES
 from compact_transfer import model as compact
@@ -27,6 +30,10 @@ MODES = {"direct": 24, "deliberating": LIMIT}
 def models(seed):
     return {
         parent(seed): "3.22B parent",
+        **{
+            argument(seed, k): ARGUMENTS[k]
+            for k in ("stop", "teacher", "constant", "rotated", *COMPOSE)
+        },
         lookup(seed, "keys"): "2.45B lookup",
         source(seed): "2.63B reader",
         edited(seed, "gain"): "Mapped gain",
@@ -129,12 +136,27 @@ def validate(record, identity, mode):
     if any(record[k] != v for k, v in metadata(identity, mode).items()):
         raise ValueError("Changed reasoning guard")
     answers = scores(record, questions())
+    if any(not 0 <= r["length"] <= MODES[mode] for r in record["rows"]):
+        raise ValueError("Answer over budget")
     pairs, groups = paired_questions(questions(), answers)
     games = record["games"]
     if [g["uid"] for g in games] != [str(i) for i in range(len(layouts()))] or any(
         g["correct"] and (not g["done"] or len(set(g["moves"])) != 2) for g in games
     ):
         raise ValueError("Incomplete play")
+    for game, (buttons, mapping, _) in zip(games, layouts(), strict=True):
+        moves = game["moves"]
+        if (
+            len(moves) > 2
+            or len(set(moves)) != len(moves)
+            or not set(moves) <= set(buttons)
+        ):
+            raise ValueError("Illegal test sequence")
+        expected = "".join(
+            f"Test {v} lit lamp {mapping[buttons.index(v)]}.\n" for v in moves
+        )
+        if game["history"] != expected:
+            raise ValueError("Feedback did not match the hidden layout")
     return answers, pairs, groups
 
 

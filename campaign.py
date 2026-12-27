@@ -317,6 +317,10 @@ def plan():
                             fixed.append(condition_teacher())
                             fixed.append(reasoning_job("teacher"))
                             fixed.append(argument_job("teacher"))
+                        first_checks = [
+                            compact_model(seed, k)
+                            for k in ("joint", "mentor", "thin", "thinmentor")
+                        ]
                         fixed.extend(compact_jobs(seed, ("mentor",)))
                         if seed == SEEDS[0]:
                             fixed.extend(
@@ -324,18 +328,23 @@ def plan():
                                     ("Q4_K_M",), names=(compact_model(seed, "joint"),)
                                 )
                             )
+                        fixed.append(reasoning_job(first_checks[0]))
                         fixed.append(path_job(seed))
+                        fixed.append(argument_scan(seed))
+                        fixed.append(reasoning_job(first_checks[1]))
                         fixed.extend(compact_jobs(seed, PATH_EDITS))
+                        fixed.extend(
+                            argument_edits(seed, ("teacher", "constant", "rotated"))
+                        )
+                        fixed.extend(
+                            argument_edits(seed, ("both", "bothmean", "bothrotated"))
+                        )
                         fixed.extend(
                             compact_jobs(seed, ("protect", "sitecontrol", "nearzero"))
                         )
                         fixed.extend(
                             compact_jobs(seed, ("direct", "randomheads", "thinmentor"))
                         )
-                        first_checks = [
-                            compact_model(seed, k)
-                            for k in ("joint", "mentor", "thin", "thinmentor")
-                        ]
                         if seed == SEEDS[0]:
                             fixed.extend(
                                 deploy_lookups(
@@ -365,7 +374,7 @@ def plan():
                         if seed == SEEDS[0]:
                             fixed.append(history_job("teacher"))
                             fixed.append(audit_job("teacher"))
-                        fixed.extend(reasoning_job(n) for n in first_checks)
+                        fixed.extend(reasoning_job(n) for n in first_checks[2:])
                         fixed.extend(history_job(n) for n in history_students(seed))
                         fixed.extend(
                             condition_edits(
@@ -400,8 +409,6 @@ def plan():
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("Q6_K",)))
                             fixed.append(compare_commands(commands[2]))
-                        fixed.append(argument_scan(seed))
-                        fixed.extend(argument_edits(seed, ("teacher", "constant")))
                         fixed.extend(budgets[2:])
                         fixed.append(next(exports(seed, 3072, "permuted")))
                         fixed.extend(
@@ -425,9 +432,7 @@ def plan():
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("Q4_K_M",)))
                         fixed.extend(evidence_edits(seed, ("records", "query")))
-                        fixed.extend(
-                            argument_edits(seed, ("rotated", "random", "weak"))
-                        )
+                        fixed.extend(argument_edits(seed, ("random", "weak")))
                         fixed.append(margin_job(seed, varied=True))
                         fixed.extend(
                             head_edits(seed, ("varied", "constant", "relabel"))

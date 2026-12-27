@@ -4,7 +4,18 @@ from statistics import mean, pstdev
 
 from argument_edit import spec
 from argument_map import meta
-from argument_study import COUNTS, ROOT, STOP, initial, models, panel, protocol, scores
+from argument_study import (
+    COMPOSE,
+    COUNTS,
+    ROOT,
+    STOP,
+    initial,
+    model,
+    models,
+    panel,
+    protocol,
+    scores,
+)
 from followups import row
 from infer import path_for
 from skills_probe import LAB
@@ -194,6 +205,78 @@ def mapping(available):
     ]
 
 
+def composition(available, baseline):
+    from math import sqrt
+
+    from stop_study import ROOT as BOUNDARY
+    from stop_study import scores as boundary
+
+    def changes(a, b):
+        if a.keys() != b.keys():
+            raise ValueError("Unmatched composition groups")
+        before = {k for k, v in a.items() if v}
+        after = {k for k, v in b.items() if v}
+        return f"{len(after - before)} / {len(before - after)}"
+
+    rows = []
+    for name, title, _, seed in available:
+        arm = name.split("_")[-1]
+        if not name.startswith("arg_") or arm not in COMPOSE:
+            continue
+        stop = model(seed, "stop")
+        single = model(seed, COMPOSE[arm])
+        meta = spec(seed, arm)
+        overlap = {(i, h) for i, h, _ in spec(seed, "stop")["edit"]} & {
+            (i, h) for i, h, _ in meta["edit"]
+        }
+
+        def vector(entries):
+            return {(i, h): delta for i, h, delta in entries}
+
+        v = vector(meta["edit"])
+        target = vector(spec(seed, "teacher")["edit"])
+        if v.keys() != target.keys():
+            raise ValueError("Mismatched name-edit heads")
+        distance = sqrt(sum((v[k] - target[k]) ** 2 for k in target))
+        a, b = (boundary(read(BOUNDARY / n / "complete.json")) for n in (stop, name))
+        rows.append(
+            row(
+                title,
+                len(overlap),
+                f"{distance:.3f}",
+                *(
+                    changes(baseline[stop][k], baseline[name][k])
+                    for k in (
+                        "free_solo",
+                        "free_choice",
+                        "prefix_choice",
+                        "month",
+                        "all",
+                    )
+                ),
+                changes(baseline[single]["all"], baseline[name]["all"]),
+                *(changes(a[k], b[k]) for k in ("plain", "switch", "read")),
+            )
+        )
+    out = [
+        "### Can the student combine name selection with stopping?",
+        "",
+        "We apply each frozen name edit to a fresh copy of the model with the stopping edit. The name edits were fitted independently on its parent. At shared heads the second gain multiplies the saved weights from the first edit. Both sets of measured contrasts must reproduce after loading the standalone file. The overlap count is out of 32 heads. Distance is the length of the difference between the added gains and the individual teacher fit.",
+        "",
+        "Cells with two counts show groups gained / lost relative to the stopping edit alone. Solo through All cover 40 groups. All versus name instead compares with the corresponding name edit alone. Plain, Switch and Read use 48 separate groups testing command boundaries. This combination was motivated by development results and needs independent verification.",
+        "",
+    ]
+    if not rows:
+        return [*out, "The paired weight comparisons are pending.", ""]
+    return [
+        *out,
+        "| Model | Overlap | Distance | Solo | Choice | Prefix choice | Month | All | All versus name | Plain | Switch | Read |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def results():
     from stop_report import results as stopping
 
@@ -267,6 +350,7 @@ def results():
         "",
         *command_breakdown(available),
         *mapping(available),
+        *composition(available, baseline),
         *stopping(available),
     ]
     if comparison:

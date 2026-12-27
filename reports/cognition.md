@@ -101,3 +101,11 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Switch game | 120B | 0 | 0 | – | – | – | 0 |
 
 Deliberating comparisons await the teacher run.
+
+### Where does the switch game break down?
+
+On 24 hidden layouts, the model chooses its first test and receives feedback. Its second test must use another button. Each pair of distinct tests determines the entire mapping. Finished counts games with both tests and a completed final response. Correct requires the exact control sequence. A wrong or misformatted response fails that check.
+
+| Model | Mode | First test | Two tests | Finished | Correct | Cut |
+|---|---|---:|---:|---:|---:|---:|
+| 120B | direct | 24 | 24 | 24 | 0 | 0 |

@@ -152,3 +152,69 @@ class ContrastTests(unittest.TestCase):
         self.assertEqual(
             parts({"free": rows}, "test", "solo", "free"), [78, 1, 1, 0, 0, 0]
         )
+
+    def test_head_composition_source_and_dual_replay(self):
+        import torch
+
+        import argument_edit as edit
+        from inquiry import write
+        from width_study import SEEDS
+
+        seed = SEEDS[0]
+        common = {"source": "initial"}
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(edit, "LAB", Path(tmp) / "lab"),
+            patch.object(edit.argument_map, "ROOT", Path(tmp) / "names"),
+            patch.object(edit.stop_map, "ROOT", Path(tmp) / "commands"),
+            patch.object(edit.argument_map, "meta", return_value=common),
+            patch.object(edit.stop_map, "meta", return_value=common),
+        ):
+            for mod, key in ((edit.argument_map, "teacher"), (edit.stop_map, "stop")):
+                write(
+                    mod.ROOT / str(seed) / "scan.json",
+                    {"meta": common, "arms": {key: {"edit": [[1, 2, 0.4]]}}},
+                )
+                p = edit.LAB / study.model(seed, key)
+                write(p / "argument.json", edit.spec(seed, key))
+                write(p / "export.json", {"digest": key})
+            combo = edit.spec(seed, "both")
+            self.assertEqual(combo["model"], "stop")
+            self.assertEqual(combo["edit"], edit.spec(seed, "teacher")["edit"])
+            name = study.model(seed, "both")
+            write(edit.LAB / name / "argument.json", combo)
+            measurements = {"digest": "out", "scores": [2.0], "boundary": [1.0]}
+            write(edit.LAB / name / "validation.json", measurements)
+            with patch.object(
+                edit,
+                "validate",
+                side_effect=lambda engine, k: torch.tensor(
+                    [1.0 if k == "stop" else 2.0]
+                ),
+            ):
+                edit.verify(name, None, "out")
+                write(
+                    edit.LAB / name / "validation.json",
+                    {**measurements, "boundary": [1.1]},
+                )
+                with self.assertRaisesRegex(RuntimeError, "Reload"):
+                    edit.verify(name, None, "out")
+            write(edit.LAB / study.model(seed, "teacher") / "argument.json", {})
+            with self.assertRaisesRegex(ValueError, "Incompatible"):
+                edit.spec(seed, "both")
+
+    def test_composition_schedule(self):
+        from campaign import plan
+        from reasoning_guard import job as guard
+        from width_study import SEEDS
+
+        jobs = list(plan())
+        for seed in SEEDS:
+            for arm, kind in study.COMPOSE.items():
+                build, check, tools = study.edits(seed, [arm])
+                for step in (build, check, tools, guard(study.model(seed, arm))):
+                    self.assertEqual(jobs.count(step), 1)
+                for key in ("stop", kind):
+                    single = study.job(study.model(seed, key))
+                    self.assertIn(single.marker, build.requires)
+                    self.assertLess(jobs.index(single), jobs.index(build))

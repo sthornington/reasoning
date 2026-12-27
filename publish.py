@@ -295,6 +295,51 @@ def tool_comparison(report):
 <p class="caption">Repeating the first request spends the second and final call, leaving no way to retrieve the measurement. <a href="policy.html#where-do-interactive-tool-calls-break-down">See action counts and matched reading scores →</a></p></details></figure>"""
 
 
+def reasoning_comparison(report):
+    header = "| Capability | Model | Direct | Long | Kept | Gained | Lost |"
+    table = report.partition(header)[2].partition("\n\n")[0]
+    entries = {}
+    for line in table.splitlines():
+        if not line.startswith("| "):
+            continue
+        cells = [v.strip() for v in line.strip("|").split("|")]
+        if len(cells) != 12 or cells[1] != "120B":
+            continue
+        label = cells[0]
+        cap = 24 if label == "Switch game" else 16
+        direct, long, kept, gained, lost = map(int, cells[2:7])
+        if (
+            label in entries
+            or min(direct, long, kept, gained, lost) < 0
+            or direct != kept + lost
+            or long != kept + gained
+            or direct + gained > cap
+            or int(cells[9]) != gained
+        ):
+            raise ValueError("Invalid teacher reasoning counts")
+        entries[label] = (direct, long, kept, gained, lost)
+    if not entries:
+        return ""
+    if len(entries) != 8 or "Switch game" not in entries:
+        raise ValueError("Missing an unaided reasoning capability")
+    games = entries.pop("Switch game")
+    d, l, _, gained, lost = map(sum, zip(*entries.values(), strict=True))
+
+    def plot(i, title):
+        bars = []
+        for label, counts in entries.items():
+            n = counts[i]
+            bars.append(
+                f'<div class="bar"><span>{html.escape(label)}</span><div><b style="width:{n / 16:.2%}"></b></div><strong>{n}</strong></div>'
+            )
+        return f'<div class="plot"><h3>{title}</h3>{"".join(bars)}</div>'
+
+    return f"""<figure class="fresh"><figcaption>120B teacher · unaided reasoning</figcaption>
+<div class="charts">{plot(0, f"Direct · {d} of 112 pairs")}{plot(1, f"Deliberating · {l} of 112 pairs")}</div>
+<p class="caption">Each bar counts complete pairs out of 16. The model must solve both variants after one change to the problem. Deliberating gained {gained} pairs and lost {lost}. The mode and response limit change together, from 24 to 768 tokens.</p>
+<p class="caption">The separate interactive game required two tests followed by a sequence of actions. The teacher solved {games[0]} of 24 games directly and {games[1]} with deliberation. <a href="cognition.html#which-reasoning-successes-depend-on-the-response-mode">Compare answers, paired losses and token use →</a></p></figure>"""
+
+
 def overview():
     charts = []
     for label, values in [
@@ -314,6 +359,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we will test that →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="policy.html#do-more-reasoning-tokens-help">Reasoning budgets →</a> &nbsp; <a href="binding.html#does-the-model-choose-the-right-name-and-stop">Argument selection →</a> &nbsp; <a href="binding.html#do-the-edits-preserve-research-tool-use">Tool decisions →</a> &nbsp; <a href="binding.html#can-the-model-tell-which-evidence-it-lacks">Evidence and attention →</a> &nbsp; <a href="binding.html">Attention edits →</a> &nbsp; <a href="operands.html">Which quantities matter? →</a> &nbsp; <a href="policy.html">When to search →</a> &nbsp; <a href="width.html">Compression and queue →</a> &nbsp; <a href="loop.html">Reasoning per token →</a> &nbsp; <a href="activations.html">Explore the activation map →</a> &nbsp; <a href="cognition.html">Puzzles, games and research →</a> &nbsp; <a href="retention.html">Retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
+{reasoning_comparison(Path("reports/cognition.md").read_text())}
 {tool_comparison(Path("reports/policy.md").read_text())}
 {compression_chart()}
 {transfer_chart()}

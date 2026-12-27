@@ -25,6 +25,7 @@ STOP = {
     "stoprandom": "Random stop",
     "stopearly": "Always stop",
 }
+COMPOSE = {"both": "teacher", "bothmean": "constant", "bothrotated": "rotated"}
 ARMS = {
     **STOP,
     "teacher": "Teacher margin",
@@ -32,6 +33,9 @@ ARMS = {
     "rotated": "Rotated targets",
     "random": "Random heads",
     "weak": "Low sensitivity",
+    "both": "Stop + teacher",
+    "bothmean": "Stop + mean",
+    "bothrotated": "Stop + rotated",
 }
 PREFIX = " FACT"
 SYSTEM = (
@@ -294,7 +298,9 @@ def run(name, *, engine=None):
             screen(name, (engine, identity))
         if read(marker)["digest"] != identity:
             raise ValueError("Wrong development screen")
-    if name == "teacher" or (name.startswith("arg_") and name.split("_")[-1] in STOP):
+    if name == "teacher" or (
+        name.startswith("arg_") and name.split("_")[-1] in (*STOP, *COMPOSE)
+    ):
         from stop_study import evaluate as evaluate_stopping
 
         evaluate_stopping(engine, name, identity)
@@ -352,11 +358,17 @@ def edits(seed, arms):
             from stop_study import ROOT as directory
         else:
             directory = ROOT
+        deps = [directory / str(seed) / "scan.json"]
+        if arm in COMPOSE:
+            deps.extend(
+                ROOT / model(seed, prior) / "complete.json"
+                for prior in ("stop", COMPOSE[arm])
+            )
         yield Work(
             f"argument-edit-{name}",
             LAB / name / "argument.json",
             ("./torch-run", "argument_edit.py", str(seed), arm),
-            (directory / str(seed) / "scan.json",),
+            tuple(deps),
         )
         yield job(name)
         yield public(name)
