@@ -123,6 +123,7 @@ def plan():
     from binding import edits as head_edits
     from binding import jobs as binding_jobs
     from binding_joint import jobs as joint_jobs
+    from binding_portable import jobs as portable_jobs
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
     from evidence_policy import jobs as policy_jobs
@@ -185,19 +186,14 @@ def plan():
                         )
                     if comparison.key == f"mcp-policy_{seed}_hard":
                         fixed.extend(joint_jobs(seed))
+                        fixed.extend(head_edits(seed, ("placebo", "light")))
+                        if seed == SEEDS[0]:
+                            fixed.extend(portable_jobs(seed, ("BF16", "Q4_K_M")))
                         fixed.extend(
-                            head_edits(
-                                seed,
-                                (
-                                    "placebo",
-                                    "light",
-                                    "shift",
-                                    "reverse",
-                                    "energy",
-                                    "sample",
-                                ),
-                            )
+                            head_edits(seed, ("shift", "reverse", "energy", "sample"))
                         )
+                        if seed == SEEDS[0]:
+                            fixed.extend(portable_jobs(seed, ("Q6_K",)))
                     if (
                         comparison.key == f"eval-policy_{seed}_hard"
                         and seed == SEEDS[0]

@@ -61,7 +61,7 @@ def puzzles(split):
     return result
 
 
-def one_token(engine, split, path, teacher=False):
+def one_token(engine, split, path, teacher=False, *, cuda_peak=True):
     questions = puzzles(split)
     if path.exists():
         scores(json.loads(path.read_text()), questions)
@@ -74,7 +74,7 @@ def one_token(engine, split, path, teacher=False):
             tic = time.monotonic()
             engine.generate([(SYSTEM, q.prompt)], 1)
             timings.append(1000 * (time.monotonic() - tic))
-    if not teacher:
+    if not teacher and cuda_peak:
         import torch
 
         torch.cuda.reset_peak_memory_stats()
@@ -101,7 +101,9 @@ def one_token(engine, split, path, teacher=False):
         "rows": rows,
         "seconds": time.monotonic() - start,
         "single_ms": statistics.median(timings),
-        "peak_gib": None if teacher else torch.cuda.max_memory_allocated() / 2**30,
+        "peak_gib": None
+        if teacher or not cuda_peak
+        else torch.cuda.max_memory_allocated() / 2**30,
         "budget": 1,
         "teacher": teacher,
     }

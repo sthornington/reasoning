@@ -68,7 +68,15 @@ class Endpoint:
 
 
 @contextlib.contextmanager
-def server(model, executable="llama-server", slots=1, log=None, context_per_slot=512):
+def server(
+    model,
+    executable="llama-server",
+    slots=1,
+    log=None,
+    context_per_slot=512,
+    *,
+    show_buffers=False,
+):
     if not Path(model).is_file():
         raise FileNotFoundError(model)
     if not shutil.which(executable):
@@ -96,6 +104,8 @@ def server(model, executable="llama-server", slots=1, log=None, context_per_slot
         "--no-webui",
         "--no-warmup",
     ]
+    if show_buffers:
+        cmd.extend(["-lv", "4"])
     with subprocess.Popen(
         cmd, stdout=log or sys.stderr, stderr=subprocess.STDOUT
     ) as process:

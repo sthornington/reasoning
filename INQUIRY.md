@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-Protecting arithmetic during an attention edit raised complete ticket families from 5 to 20 of 32 on the first 2.45B model. It retained 71 of 77 earlier hiking successes, compared with 32 for a simple half step. It solved no complete supplier families. We’re testing whether it can switch between accepting one booking and both, and comparing its answers with the 120B teacher’s.
+On ticket problems the first 2.45B student retained 4 of the 120B teacher’s 28 complete successes. Protecting arithmetic during the edit raised that to 18 of 28. The edited model solved two more families that the teacher missed. It still missed all 19 of the teacher’s complete supplier-budget successes and lost six earlier hiking successes. We’re testing whether it can alternate between using one amount and both, and checking deployment size with portable files.
 
 [Puzzles, games and research](reports/cognition.md) show completed comparisons on the new tasks. [Live aggregate results](reports/inquiry.md) include reasoning pairs, the teacher’s search demonstrations, new decisions and the effects of weight edits.
 

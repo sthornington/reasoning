@@ -80,6 +80,7 @@ First and Second count correct answers by position of the requested city. Switch
 
 | Model | First / 128 | Second / 128 | Switch / 128 | Stable / 16 | Follow first / 128 | Follow name / 128 |
 |---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 128 | 128 | 128 | 16 | 0 | 128 |
 | 3.22B parent · 1917 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 2.45B conditional · 1917 | 119 | 7 | 5 | 0 | 3 | 7 |
 | Mapped, teacher · 1917 | 119 | 9 | 6 | 0 | 2 | 9 |
@@ -92,6 +93,7 @@ What happened on the 128 second-city requests? We classify the number returned b
 
 | Model | Correct | First city | Both cities | Neither | Other integer | Other or cut off |
 |---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 128 | 0 | 0 | 0 | 0 | 0 |
 | 3.22B parent · 1917 | 0 | 0 | 92 | 0 | 36 | 0 |
 | 2.45B conditional · 1917 | 7 | 5 | 14 | 0 | 102 | 0 |
 | Mapped, teacher · 1917 | 9 | 4 | 13 | 0 | 102 | 0 |

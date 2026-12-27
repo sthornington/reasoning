@@ -157,3 +157,9 @@ For compression, group the four query heads that share each key and value. Rank 
 ### Confirm whether one edit can select and combine quantities
 
 Freeze the full-step, half-step, arithmetic projection, half projection and permuted projection recipes before evaluating ferry bookings. The first ticket and hiking comparisons informed this follow-up. The booking panel holds out the names, context and number triples. Each of 48 families has two orders, two versions of the amounts and three approval conditions. One amount changes by one or ten. Require all eight single-team outcomes, all four two-team outcomes and the conjunction separately. Report losses relative to the teacher and the source, including when the total is unchanged. Retain the same twelve-token direct protocol. Treat later edits designed after seeing these results as exploratory on this panel.
+
+### Separate changes in precision from changes in runtime
+
+Measure actual GGUF exports of the 2.45B source and its arithmetic projection at seed 1917. First compare BF16 GGUF with the corresponding PyTorch model. Then compare Q4_K_M and Q6_K with their own BF16 GGUF. For each precision compare the edit with the unedited source. Keep the same single-token routing limit, answer budgets, local archive and frozen problems. Check the named parameter fingerprint before conversion, the prompt template at server startup and the file checksum before accepting a result.
+
+The queue runs each comparison under the same device lock as the other experiments. The launcher uses the local llama.cpp build described in the [reproduction instructions](README.md). Timing includes local server requests, tokenization and the effects of prompt caching. Report logged CUDA model, key and value cache, and compute buffers together. They do not cover all runtime allocations. Leave Mac performance unestimated until tested on the target hardware.

@@ -4,18 +4,17 @@ We start from the [2.45B Conditional model](reports/width.md). Each problem name
 
 Each setting has 32 new families. First and second refer to the position of the person whose amount matters. Each position requires four correct answers. Read and Subtract require eight correct answers each. All requires both. Miss counts successes of the 120B teacher that a student loses. Changes count answers that differ or are missing when only the irrelevant name changes, out of 128 pairs per task. Cut off counts unfinished answers out of 512.
 
-The matched teacher evaluation is pending. Teacher losses are unavailable.
-
 ### Ticket requests
 
 | Model | Read first | Read second | Subtract first | Subtract second | Read | Subtract | All | Miss read | Miss subtract | Miss all | Read changes | Subtract changes | Cut off |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2.45B source · 1917 | 23 | 17 | 25 | 25 | 15 | 20 | 5 | – | – | – | 24 | 11 | 0 |
-| Selected heads · 1917 | 31 | 31 | 18 | 30 | 30 | 18 | 16 | – | – | – | 2 | 13 | 0 |
-| Arithmetic projection · 1917 | 31 | 32 | 21 | 30 | 31 | 21 | 20 | – | – | – | 1 | 11 | 0 |
-| Half step · 1917 | 31 | 24 | 26 | 31 | 24 | 26 | 18 | – | – | – | 9 | 5 | 0 |
-| Low sensitivity · 1917 | 31 | 4 | 17 | 21 | 4 | 12 | 3 | – | – | – | 28 | 14 | 0 |
-| Low sensitivity + refit · 1917 | 31 | 30 | 26 | 10 | 29 | 7 | 6 | – | – | – | 3 | 16 | 0 |
+| 120B teacher | 32 | 32 | 29 | 31 | 32 | 28 | 28 | – | – | – | 0 | 4 | 0 |
+| 2.45B source · 1917 | 23 | 17 | 25 | 25 | 15 | 20 | 5 | 17 | 12 | 24 | 24 | 11 | 0 |
+| Selected heads · 1917 | 31 | 31 | 18 | 30 | 30 | 18 | 16 | 2 | 13 | 14 | 2 | 13 | 0 |
+| Arithmetic projection · 1917 | 31 | 32 | 21 | 30 | 31 | 21 | 20 | 1 | 10 | 10 | 1 | 11 | 0 |
+| Half step · 1917 | 31 | 24 | 26 | 31 | 24 | 26 | 18 | 8 | 6 | 11 | 9 | 5 | 0 |
+| Low sensitivity · 1917 | 31 | 4 | 17 | 21 | 4 | 12 | 3 | 28 | 17 | 25 | 28 | 14 | 0 |
+| Low sensitivity + refit · 1917 | 31 | 30 | 26 | 10 | 29 | 7 | 6 | 3 | 22 | 23 | 3 | 16 | 0 |
 
 Gains and losses compare each edit with the unedited 2.45B source. Intervals resample whole families and do not adjust for multiple comparisons. Zero observed change cannot establish equivalence.
 
@@ -41,12 +40,13 @@ Gains and losses compare each edit with the unedited 2.45B source. Intervals res
 
 | Model | Read first | Read second | Subtract first | Subtract second | Read | Subtract | All | Miss read | Miss subtract | Miss all | Read changes | Subtract changes | Cut off |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2.45B source · 1917 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | – | – | – | 46 | 99 | 0 |
-| Selected heads · 1917 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | – | – | – | 41 | 77 | 0 |
-| Arithmetic projection · 1917 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | – | – | – | 52 | 92 | 0 |
-| Half step · 1917 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | – | – | – | 53 | 91 | 0 |
-| Low sensitivity · 1917 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | – | – | – | 0 | 34 | 0 |
-| Low sensitivity + refit · 1917 | 0 | 0 | 27 | 0 | 0 | 0 | 0 | – | – | – | 0 | 13 | 0 |
+| 120B teacher | 31 | 25 | 25 | 27 | 24 | 23 | 19 | – | – | – | 8 | 12 | 0 |
+| 2.45B source · 1917 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 24 | 23 | 19 | 46 | 99 | 0 |
+| Selected heads · 1917 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 24 | 23 | 19 | 41 | 77 | 0 |
+| Arithmetic projection · 1917 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 24 | 23 | 19 | 52 | 92 | 0 |
+| Half step · 1917 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 24 | 23 | 19 | 53 | 91 | 0 |
+| Low sensitivity · 1917 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 24 | 23 | 19 | 0 | 34 | 0 |
+| Low sensitivity + refit · 1917 | 0 | 0 | 27 | 0 | 0 | 0 | 0 | 24 | 23 | 19 | 0 | 13 | 0 |
 
 Gains and losses compare each edit with the unedited 2.45B source. Intervals resample whole families and do not adjust for multiple comparisons. Zero observed change cannot establish equivalence.
 
@@ -72,7 +72,9 @@ Gains and losses compare each edit with the unedited 2.45B source. Intervals res
 
 This independent check was specified after the ticket and hiking results. On a ferry, we vary team order, change one team’s request, and approve the first team, the second team or both. We use 48 new families with team names and numbers separate from the intervention data. First, Second and Both each require four correct answers. Single requires all eight one-team variants. All requires all twelve answers. Miss counts families the 120B teacher solves and the student loses. Each answer gets the same twelve-token limit.
 
-The matched booking comparison is pending.
+| Model | First | Second | Single | Both | All | Miss single | Miss both | Miss all | Cut off / 576 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 48 | 47 | 47 | 48 | 47 | – | – | – | 0 |
 
 ## Did the edits preserve earlier successes?
 
@@ -97,6 +99,12 @@ On the earlier [museum order checks](reports/operands.md), Switch requires both 
 | Half step · 1917 | 116 | 63 | 60 | 60 | 0 |
 | Low sensitivity · 1917 | 105 | 106 | 84 | 95 | 2 |
 | Low sensitivity + refit · 1917 | 126 | 48 | 48 | 48 | 0 |
+
+## How much of the edit survives in a portable file?
+
+We convert both the unedited source and arithmetic projection for seed 1917 to GGUF and check the prompt tokens in llama.cpp. The runtime is on the GB10 with 16 slots and 512 tokens per slot. A Mac measurement is still needed. We report the model file alone. Tools and their indexes would add to deployment size.
+
+The queued comparison includes BF16, Q4_K_M and Q6_K. No portable run has finished yet.
 
 ## From activation changes to weight edits
 

@@ -354,6 +354,8 @@ def joint(available):
 
 
 def results():
+    from binding_size_report import deployment
+
     available = list(completed())
     doc = [
         "# Can attention edits help a small model use the right amount?",
@@ -370,5 +372,11 @@ def results():
         ]
     for tag in TESTS:
         doc += study(tag, available)
-    doc += joint(available) + costs(available) + mapping(available) + protection()
+    doc += (
+        joint(available)
+        + costs(available)
+        + deployment()
+        + mapping(available)
+        + protection()
+    )
     return "\n".join(doc).rstrip() + "\n"
