@@ -42,6 +42,10 @@ class ScaleTransfer(unittest.TestCase):
         jobs = {w.key: w for w in plan}
         self.assertEqual(len(plan), len(jobs))
         self.assertIn(x.job(), plan)
+        self.assertIn(x.DONE, jobs["second-lookup-cost"].requires)
+        self.assertEqual(
+            set(lookup_report.lookup_cost.FILES), set(t.FILES) - {"teacher"}
+        )
         self.assertLess(
             plan.index(jobs["live-rank-reply-reserve"]),
             plan.index(jobs["live-lookup-top-reserve"]),

@@ -3,7 +3,9 @@
 import fcntl
 import hashlib
 import math
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
+from contextvars import ContextVar
+from copy import deepcopy
 
 import ffn_residual as f
 import selective_deploy as d
@@ -33,7 +35,35 @@ def path(arm):
     return FOLDER / ("distilled-" + arm + ".gguf")
 
 
+_source = ContextVar("trained_source", default=None)
+
+
+@contextmanager
+def source_snapshot():
+    """Reuse the shared ancestor during one verification, then verify it again."""
+    if _source.get() is not None:
+        yield
+        return
+    snapshot = {}
+    token = _source.set(snapshot)
+    try:
+        yield
+        if snapshot and verified_source() != snapshot:
+            raise ValueError("Trained source changed during verification")
+    finally:
+        _source.reset(token)
+
+
 def spec():
+    snapshot = _source.get()
+    if snapshot is None:
+        return verified_source()
+    if not snapshot:
+        snapshot.update(verified_source())
+    return deepcopy(snapshot)
+
+
+def verified_source():
     base = d.config(*d.ROLES[PARENT])["weights"]
     padded = f.verified("pad")
     if (

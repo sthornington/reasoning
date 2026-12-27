@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-At 1.25 GB, sorting individual channels and refitting output weights kept 86 of 88 previous clean evidence successes. With two competing cards, this model scored 30 of 168 against 55 for its parent. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24.
+At 1.25 GB, sorting individual channels and refitting output weights kept 86 of 88 clean evidence successes. Transferring 52 learned scales then raised the two-card score from 30 to 61 of 168, while losing six clean successes and a complete rule map. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24.
 
 ## Can a smaller file preserve the decisions?
 
@@ -42,6 +42,32 @@ The strongest clean result came from individual sensitivity. It lost 24 of the p
 
 Elsewhere we also count 288 correct grounded teacher answers on the changed records. Of those, 220 used exactly the necessary calls. The table above uses this stricter criterion throughout.
 
+## Does a transfer restore the second lookup?
+
+**The model responds to a missing measurement more often than it responds to an irrelevant one.** We borrowed 52 normalization vectors from the 2.69B model trained with an extra card. We substituted them [one at a time](ACTIVATIONS.md#can-a-compressed-model-learn-when-to-make-the-second-request) in the 2.08B sensitivity model, then ranked their effects. We wrote three separate files of exactly the original 1,254,497,184 bytes. We checked the changes against the activation interventions and rolled each one back.
+
+First we supplied the correct catalog request and response. In the [replication with different subjects and wording](reports/cognition.md#can-a-borrowed-scale-restore-a-missing-lookup), the unedited file started a lookup on 4 of 12 questions with no measurement. The six selected sites raised that to 8, compared with 6 for random sites and 4 for the least responsive sites. All 52 together scored 11. The improvement varied by catalog. The six selected sites scored zero on the first set and all 52 together scored 9.
+
+All versions started an answer in all twelve cases when the right measurement was present. **None started a lookup when the wrong month was shown** on either set. These tests measure the first token only. They give us no evidence that the models can reliably distinguish a relevant measurement from an unrelated one.
+
+**In the deployed files, the full transfer recovered seven of the 24 failed two-lookup decisions.** We replayed the earlier two-card questions with the models in charge of every action. Of the 31 additional successes overall, the net gains were 19 on reading, five on a single request and seven on two requests. The 2.69B donor was chosen after seeing its score on these questions. These are development results. All replies here have a 24-token limit.
+
+| Model | Clean /96 | Two cards /168 | Two requests /24 | Rule starts /48 | Maps /16 | Unaided pairs /112 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 65 | 99 | 9 | 2 | 0 | 21 |
+| 2.69B parent | 88 | 55 | 13 | 32 | 6 | 2 |
+| 2.69B donor | 89 | 101 | 22 | 30 | 5 | 2 |
+| 2.08B before transfer | 86 | 30 | 0 | 33 | 4 | 1 |
+| Six selected sites | 85 | 36 | 0 | 33 | 4 | 1 |
+| Six random sites | 86 | 34 | 0 | 33 | 4 | 0 |
+| All 52 sites | 82 | 61 | 7 | 32 | 3 | 1 |
+
+The full transfer gained 35 two-card decisions and lost four relative to the unedited 2.08B model. It missed 75 of the teacher's 99 successes. On clean evidence it lost six and gained two. It lost one complete rule map and traded its sole unaided pair for a different pair. **None of the 21 pairs the teacher solved at this budget survived in the smaller files.** We need the longer comparison to assess the reasoning cost.
+
+**Changing the wording and subjects exposed a larger gap.** On [72 new decisions](reports/cognition.md#does-the-model-seek-the-right-month-on-its-own) that required a lookup, the 2.69B donor got 49 right. At 2.08B the unedited file and the six selected sites each scored one. Six random sites scored zero. The full transfer kept the original success and added ten. It scored 8 of 24 with no measurement, 3 of 24 with the right month shown and zero with the wrong month. The donor got 13 of 24 in that last condition. On the separate reading control, the full transfer scored 15 of 24 against 22 for the donor.
+
+The full transfer [used about 1,863 MiB](reports/cognition.md#what-does-the-transfer-cost-at-inference) of peak resident memory on three GB10 CPU threads. The donor used 2,167 MiB. Sixteen generated tokens took 1.21 seconds in each of two runs against 1.62 and 1.61 seconds for the donor. These timings exclude loading.
+
 ## Does sorting help when the model has time to reason?
 
 **In a separate experiment on the larger 3.22B student, sorting helped on a small set of games.** We sorted zero, 19 or all 26 feed-forward layers by activation energy before encoding their output weights. All three Q3 files retained all active channels. Each occupied 1,858,489,248 bytes and used 3,689.8 MiB of GPU buffers. The models had 768 tokens per reply with external research tools switched off.
@@ -59,6 +85,8 @@ Each sorted file gained five game wins and lost one against the original order. 
 Each reasoning pair requires both answers to be right after one premise changes. Full sorting kept 60 of the original 65, lost five pairs that the teacher got right and gained five others, four of which the teacher got right. Partial sorting lost six and gained two. Three losses were on evidence questions. All three Q3 files missed all sixteen logic pairs.
 
 Elapsed time in the batched model calls for all 224 questions and 24 games was 369.3 seconds for the original order, 365.8 seconds for partial sorting and 352.2 seconds for full sorting. These single runs generated different replies, so they cannot establish a speed advantage.
+
+**The 120B teacher solved all 36 pairs in the [follow-up](reports/cognition.md#does-sorting-help-on-new-game-labels-and-two-goals).** It used the same two exploration moves under both goals in every pair. It completed all 72 games in 321.5 seconds of batched generation, using 38,054 tokens. The student comparisons will test whether sorting helps when the same mapping must support two different answers.
 
 ## Does finer sorting help?
 

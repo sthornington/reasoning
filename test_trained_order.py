@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -9,6 +10,24 @@ from trained_report import overlap
 
 
 class TrainedSorting(unittest.TestCase):
+    def test_repeated_source_verification(self):
+        a, b = {"lineage": [1]}, {"lineage": [2]}
+        with patch.object(t, "verified_source", side_effect=[a, a, a, b, b]) as check:
+            with t.source_snapshot():
+                t.spec()["lineage"].append(3)
+                with t.source_snapshot():
+                    self.assertEqual(t.spec(), {"lineage": [1]})
+            self.assertEqual(check.call_count, 2)
+            with (
+                self.assertRaisesRegex(ValueError, "source changed"),
+                t.source_snapshot(),
+            ):
+                self.assertEqual(t.spec(), a)
+            self.assertEqual(t.spec(), b)
+        with self.assertRaisesRegex(RuntimeError, "unrelated"), t.source_snapshot():
+            raise RuntimeError("unrelated")
+        self.assertIsNone(t._source.get())
+
     def test_exact_blocks_and_last_group(self):
         rng = np.random.default_rng(5677)
         importance = rng.random(t.f.WIDTH)

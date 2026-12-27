@@ -152,10 +152,11 @@ def report_identifiers():
     ids = {}
     token = _report_ids.set(ids)
     try:
-        yield
-        for k, value in ids.items():
-            if _fingerprint(k) != value:
-                raise ValueError("Model changed while producing aggregate results")
+        with trained.source_snapshot():
+            yield
+            for k, value in ids.items():
+                if _fingerprint(k) != value:
+                    raise ValueError("Model changed while producing aggregate results")
     finally:
         _report_ids.reset(token)
 

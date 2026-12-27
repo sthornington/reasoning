@@ -1,5 +1,6 @@
 """Aggregate only the verified transfers and independent deployments."""
 
+import lookup_cost
 import lookup_trial as t
 import next_lookup as x
 from condition_report import interval
@@ -130,4 +131,4 @@ def autonomous():
 
 
 def report():
-    return [*transfer(), *autonomous()]
+    return [*transfer(), *autonomous(), *lookup_cost.report()]

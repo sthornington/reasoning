@@ -186,6 +186,7 @@ def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
     import display_trial as display
     import live_reserve as live
+    import lookup_cost
     import lookup_trial
     import next_lookup
     import norm_transfer as gains
@@ -206,8 +207,9 @@ def order_followups(early_layouts, trimmed):
         yield from live.slim.trials(key, next_lookup.DONE, next_lookup.SOURCE)
     teacher, *students = lookup_trial.jobs("direct")
     yield from students
-    yield from order_play.jobs()
+    yield lookup_cost.job()
     yield teacher
+    yield from order_play.jobs()
     # Run the direct ancestors and the two narrow game players before the
     # remaining variants. Each produces a prerequisite for a paired comparison.
     first = (

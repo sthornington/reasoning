@@ -89,8 +89,9 @@ def prompts(split):
 
 
 def config():
-    source = d.checked(SOURCE)
-    donor = f.info(DONOR)
+    with b.o.t.source_snapshot():
+        source = d.checked(SOURCE)
+        donor = f.info(DONOR)
     if (
         source["parent"] != donor["parent"]
         or donor["vectors"] != 52

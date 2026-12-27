@@ -24,7 +24,8 @@ def settings(k):
 
 
 def checked(k):
-    cfg, plan = settings(k)
+    with b.o.t.source_snapshot():
+        cfg, plan = settings(k)
     data = read(b.EXTRA_DONE)
     meta = read(b.path(k).with_suffix(".json"))
     if (

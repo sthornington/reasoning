@@ -126,6 +126,31 @@ def replay(data, plan):
     return wins, both, changed
 
 
+def consistency(run, pairs):
+    """Do both final sequences imply the same button-to-lamp assignment?"""
+    trials = layouts()
+    finals = [i for i, g in enumerate(run["games"]) if len(g["moves"]) == 2]
+    predictions = {}
+    if finals:
+        for i, (text, _, done) in zip(finals, run["moves"][2][1], strict=True):
+            buttons, _, goal = trials[i]
+            seq = text.strip()
+            if done and sorted(seq) == sorted(buttons):
+                predictions[i] = "".join(goal[seq.index(b)] for b in buttons)
+    valid = {i for i in range(36) if {2 * i, 2 * i + 1} <= predictions.keys()}
+    fixed = {i for i in valid if predictions[2 * i] == predictions[2 * i + 1]}
+    if {i for i in fixed if predictions[2 * i] == trials[2 * i][1]} != pairs:
+        raise ValueError("Contradictory inferred mappings")
+    return {
+        "missed": 36 - len(valid),
+        "different": len(valid - fixed),
+        "wrong": len(fixed - pairs),
+        "correct": len(pairs),
+        "tokens": sum(n for _, replies in run["calls"] for n, _ in replies),
+        "seconds": sum(t for t, _ in run["calls"]),
+    }
+
+
 def run(k):
     cfg = spec(k)
     dest = marker(k)
@@ -171,10 +196,12 @@ def report():
     from followups import row
     from trained_report import overlap
 
-    results = {k: replay(read(marker(k)), spec(k)) for k in FILES if marker(k).exists()}
+    data = {k: read(marker(k)) for k in FILES if marker(k).exists()}
+    results = {k: replay(v, spec(k)) for k, v in data.items()}
     if not results:
         return []
     lines = []
+    stages = []
     for k, (wins, pairs, changed) in results.items():
         stats = []
         for ref in ("teacher", BASE):
@@ -184,6 +211,18 @@ def report():
                 else ["–"] * 3
             )
         lines.append(row(FILES[k], len(wins), len(pairs), changed, *stats))
+        counts = consistency(data[k]["run"], pairs)
+        stages.append(
+            row(
+                FILES[k],
+                counts["missed"],
+                counts["different"],
+                counts["wrong"],
+                counts["correct"],
+                f"{counts['tokens']:,}",
+                f"{counts['seconds']:.1f}",
+            )
+        )
     return [
         "## Does sorting help on new game labels and two goals?",
         "",
@@ -192,6 +231,14 @@ def report():
         "| Model | Wins /72 | Pairs /36 | Moves | Teacher kept | Lost | Added | Plain Q3 kept | Lost | Added |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
+        "",
+        "### Do the two final answers imply the same mapping?",
+        "",
+        "For each legal sequence, match each button to the lamp requested in that position. Of the 36 pairs, Incomplete lacks two legal sequences, Different implies two conflicting mappings, Same wrong implies one consistent but incorrect mapping and Correct solves both goals. Agreement measures consistency of the submitted actions. It cannot reveal what the model represented internally. Tokens include any controller tokens. Seconds sum the batched calls for all 72 games and exclude loading.",
+        "",
+        "| Model | Incomplete | Different | Same wrong | Correct | Tokens | Seconds |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *stages,
         "",
     ]
 

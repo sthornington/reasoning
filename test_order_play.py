@@ -43,6 +43,18 @@ class PairedPlay(unittest.TestCase):
         run = {"games": games, "moves": actor.moves, "calls": calls}
         data = {"run": run, "plan": plan, "digest": p.digest(run)}
         self.assertEqual(p.replay(data, plan), (set(range(72)), set(range(36)), 0))
+        summary = p.consistency(run, set(range(36)))
+        self.assertEqual(summary["correct"], 36)
+        self.assertEqual(summary["tokens"], 72 * 3 * 7)
+        for i in (0, 1, 2):
+            reply = run["moves"][-1][1][i]
+            reply[0] = reply[0][1:] + reply[0][0]
+        run["moves"][-1][1][4][0] = "invalid"
+        changed = p.consistency(run, set(range(3, 36)))
+        self.assertEqual(
+            [changed[k] for k in ("wrong", "different", "missed")], [1, 1, 1]
+        )
+        self.assertRaises(ValueError, p.consistency, run, set(range(36)))
         run["moves"][-1][1][0][0] = "invalid"
         data["digest"] = p.digest(run)
         self.assertRaises(ValueError, p.replay, data, plan)
