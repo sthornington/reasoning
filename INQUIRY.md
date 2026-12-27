@@ -8,7 +8,9 @@ The [response audit](reports/cognition.md#did-the-model-give-the-wrong-answer-or
 
 Swapping the feed-forward weights at layers 3, 12, 14 and 16 improved [separation of applicable from irrelevant reports](reports/policy.md#what-changed-when-the-blocks-moved-together-for-seed-1917) by 4.05 logit units on 24 new projects. That exceeds one fixed random selection by 3.76 units, with a 95% project bootstrap interval of 2.71 to 4.89.
 
-There was a cost. The same swap reduced the preference for the correct winner by 1.62 units. [Both measures improved](reports/policy.md#do-the-same-projects-improve-on-both-decisions) on seven projects. On sixteen, only separation improved. The group selected for low sensitivity showed the opposite pattern on average. The comparisons use one seed and equal parameter counts. Measuring the generated decisions of the reloaded models remains essential.
+There was a cost. The same swap reduced the preference for the correct winner by 1.62 units. [Both measures improved](reports/policy.md#do-the-same-projects-improve-on-both-decisions) on seven projects. On sixteen, only separation improved. The group selected for low sensitivity showed the opposite pattern on average. The comparisons use one seed.
+
+We exported the selected edit, the low-sensitivity control and the random control as separate local models. All three match the original student at 2,447,539,200 parameters and 4,895,105,768 bytes per BF16 weight file. Reading the four files back confirmed that each has a distinct tensor fingerprint. The next test measures the decisions each model generates after reloading.
 
 ## Can the update preserve valid decisions?
 
@@ -21,6 +23,8 @@ Compared with the starting student, [this update](reports/policy.md#what-does-de
 The [two-step reasoning study](reports/cognition.md#can-the-student-carry-a-result-into-a-second-step) has a ceiling problem. The starting student solved every two-step test pair and 58 of 64 three-step pairs. With answer keys, ordinary training solved 63 three-step pairs. Training with exchanged states solved 58, gaining one and losing six against ordinary training.
 
 The [activation test](reports/cognition.md#what-moves-when-the-intermediate-state-changes) went the other way. The layer 16 exchange reversed the preferred letter in ten of 128 comparisons after training with exchanged states and none after ordinary training. The clean preference for the correct letter was much weaker after the exchange training. The stronger sensitivity did not translate into better answers.
+
+On the two-step training prompts, the 120B teacher answered 174 of 384 correctly in direct mode. It solved both variants of 44 of 192 pairs and all eight variants of zero of 48 sets. This measures the quality of the answers available for training. The comparison with deliberation uses the same prompts.
 
 On [six tables with different stopping points](reports/cognition.md#can-the-model-stop-after-the-requested-number-of-steps), the starting model answered 33 of 72 two-step questions correctly. On the four-step questions, it gave one correct reply and 71 replies from earlier on the correct route. On six steps it was correct twice. Neither answer-key edit solved a full set of three starts at four or six steps. These are single-seed development results.
 

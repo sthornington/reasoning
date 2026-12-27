@@ -256,6 +256,7 @@ Lost counts pairs the student missed against the teacher in each mode. These tes
 
 | Panel | Model | Right | Pairs | All | Invalid | Cut | Lost, direct | Lost, deliberating |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| Training | 120B direct | 174/384 | 44/192 | 0/48 | 0 | 0 | – | – |
 | New wording | Starting model · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
 | New wording | Key, exchange · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
 | New wording | Key, ordinary · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
