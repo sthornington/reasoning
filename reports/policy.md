@@ -31,6 +31,7 @@ Each set has 48 projects. Each score through All requires both variants correct,
 | 2.63B even · 1917 | 0 | 29 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 32 | 0 |
 | Teacher probabilities · 1917 | 47 | 48 | 1 | 0 | 1 | 48 | 1 | 47 | 0 | 0 | 0 |
 | Key · 1917 | 43 | 34 | 44 | 47 | 46 | 48 | 41 | 43 | 28 | 17 | 0 |
+| Within-label shuffle · 1917 | 45 | 48 | 8 | 18 | 3 | 48 | 2 | 45 | 1 | 0 | 0 |
 | Key, smaller step · 1917 | 41 | 37 | 43 | 44 | 36 | 48 | 29 | 41 | 23 | 13 | 0 |
 | Probabilities, larger step · 1917 | 47 | 48 | 1 | 0 | 0 | 48 | 0 | 47 | 0 | 0 | 0 |
 | Combined directions · 1917 | 43 | 47 | 33 | 37 | 9 | 48 | 7 | 43 | 7 | 1 | 0 |
@@ -45,6 +46,7 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | 2.63B even · 1917 | 0 | 0 | 74 | 22 | 0 |
 | Teacher probabilities · 1917 | 94 | 2 | 0 | 0 | 0 |
 | Key · 1917 | 90 | 2 | 4 | 0 | 0 |
+| Within-label shuffle · 1917 | 92 | 2 | 1 | 1 | 0 |
 | Key, smaller step · 1917 | 87 | 2 | 7 | 0 | 0 |
 | Probabilities, larger step · 1917 | 94 | 2 | 0 | 0 | 0 |
 | Combined directions · 1917 | 89 | 2 | 5 | 0 | 0 |
@@ -58,6 +60,7 @@ The first six columns count teacher successes missed by each student. The final 
 | 2.63B even · 1917 | 36 | 19 | 4 | 7 | 36 | 1 | 0 | 0 | 0 |
 | Teacher probabilities · 1917 | 1 | 0 | 4 | 7 | 1 | 1 | 1 | 12 | 0 |
 | Key · 1917 | 5 | 14 | 0 | 1 | 5 | 0 | 35 | 12 | 27 |
+| Within-label shuffle · 1917 | 3 | 0 | 4 | 7 | 3 | 1 | 2 | 12 | 1 |
 | Key, smaller step · 1917 | 6 | 11 | 0 | 3 | 6 | 1 | 25 | 11 | 23 |
 | Probabilities, larger step · 1917 | 1 | 0 | 4 | 7 | 1 | 1 | 0 | 12 | 0 |
 | Combined directions · 1917 | 5 | 1 | 1 | 7 | 5 | 1 | 7 | 12 | 7 |
@@ -72,6 +75,9 @@ Gains and losses describe the first method relative to the second. The intervals
 | Probabilities vs key · retrieved · 1917 | 0 | 40 | -83.3 | -93.8 to -72.9 |
 | Probabilities vs key · withheld · 1917 | 4 | 0 | +8.3 | +2.1 to +16.7 |
 | Probabilities vs key · all · 1917 | 0 | 28 | -58.3 | -72.9 to -43.8 |
+| Probabilities vs shuffle · retrieved · 1917 | 1 | 2 | -2.1 | -8.3 to +4.2 |
+| Probabilities vs shuffle · withheld · 1917 | 2 | 0 | +4.2 | +0.0 to +10.4 |
+| Probabilities vs shuffle · all · 1917 | 0 | 1 | -2.1 | -6.2 to +0.0 |
 | Smaller step vs original key · retrieved · 1917 | 0 | 12 | -25.0 | -37.5 to -14.6 |
 | Smaller step vs original key · withheld · 1917 | 0 | 2 | -4.2 | -10.4 to +0.0 |
 | Smaller step vs original key · all · 1917 | 3 | 8 | -10.4 | -22.9 to +2.1 |
@@ -95,6 +101,7 @@ Gains and losses describe the first method relative to the second. The intervals
 | 2.63B even · 1917 | 0 | 0 | 0 | 0 | 0 | 47 | 0 | 0 | 0 | 97 | 2 |
 | Teacher probabilities · 1917 | 0 | 27 | 45 | 41 | 7 | 48 | 0 | 0 | 0 | 23 | 0 |
 | Key · 1917 | 8 | 0 | 48 | 48 | 33 | 48 | 8 | 8 | 0 | 86 | 0 |
+| Within-label shuffle · 1917 | 5 | 7 | 47 | 47 | 22 | 48 | 2 | 5 | 2 | 73 | 0 |
 | Key, smaller step · 1917 | 7 | 0 | 48 | 48 | 31 | 48 | 6 | 7 | 0 | 85 | 0 |
 | Probabilities, larger step · 1917 | 0 | 48 | 46 | 22 | 1 | 48 | 0 | 0 | 0 | 0 | 0 |
 | Combined directions · 1917 | 4 | 7 | 48 | 48 | 24 | 48 | 2 | 4 | 2 | 66 | 0 |
@@ -109,6 +116,7 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | 2.63B even · 1917 | 0 | 0 | 96 | 0 | 0 |
 | Teacher probabilities · 1917 | 16 | 0 | 80 | 0 | 0 |
 | Key · 1917 | 29 | 0 | 66 | 0 | 1 |
+| Within-label shuffle · 1917 | 18 | 0 | 71 | 6 | 1 |
 | Key, smaller step · 1917 | 24 | 0 | 70 | 0 | 2 |
 | Probabilities, larger step · 1917 | 19 | 0 | 76 | 0 | 1 |
 | Combined directions · 1917 | 25 | 0 | 70 | 0 | 1 |
@@ -122,6 +130,7 @@ The first six columns count teacher successes missed by each student. The final 
 | 2.63B even · 1917 | 48 | 48 | 30 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Teacher probabilities · 1917 | 48 | 21 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Key · 1917 | 40 | 48 | 0 | 0 | 40 | 0 | 8 | 0 | 0 |
+| Within-label shuffle · 1917 | 43 | 41 | 0 | 0 | 43 | 0 | 2 | 0 | 2 |
 | Key, smaller step · 1917 | 41 | 48 | 0 | 0 | 41 | 0 | 6 | 0 | 0 |
 | Probabilities, larger step · 1917 | 48 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Combined directions · 1917 | 44 | 41 | 0 | 0 | 44 | 0 | 2 | 0 | 2 |
@@ -136,6 +145,9 @@ Gains and losses describe the first method relative to the second. The intervals
 | Probabilities vs key · retrieved · 1917 | 0 | 8 | -16.7 | -27.1 to -6.2 |
 | Probabilities vs key · withheld · 1917 | 0 | 8 | -16.7 | -27.1 to -6.2 |
 | Probabilities vs key · all · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Probabilities vs shuffle · retrieved · 1917 | 0 | 2 | -4.2 | -10.4 to +0.0 |
+| Probabilities vs shuffle · withheld · 1917 | 0 | 5 | -10.4 | -18.8 to -2.1 |
+| Probabilities vs shuffle · all · 1917 | 0 | 2 | -4.2 | -10.4 to +0.0 |
 | Smaller step vs original key · retrieved · 1917 | 0 | 2 | -4.2 | -10.4 to +0.0 |
 | Smaller step vs original key · withheld · 1917 | 0 | 1 | -2.1 | -6.2 to +0.0 |
 | Smaller step vs original key · all · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
@@ -208,6 +220,19 @@ Each digit tells whether the corresponding change was applied, in request, condi
 | Key · 1917 | 110 | 0 | 16 | 0 | 0 | 16 | 0 |
 | Key · 1917 | 111 | 0 | 16 | 0 | 4 | 15 | 4 |
 
+## Where did individual teacher scores change the lookup decision?
+
+We compare the student trained on teacher probabilities with the one trained on probabilities shuffled within the correct action. They share all weights outside the query and value projections. On twelve development projects, we substitute the shuffled model’s query and value outputs at each block. We measure how much more a remaining call shifts the model toward fetching instead of abstaining when the report is irrelevant than when it is relevant. We select the six blocks whose substitution most reduces this difference.
+
+On 24 new projects we substitute all six together, then reverse direction and insert the six sets of weights into the shuffled model. Removal and insertion show effects on the fetch score in logit units. Read tracks whether changing the measurement shifts the choice more for relevant reports. Positive counts projects where insertion improves the fetch score. Every transfer requires a rollback fingerprint check. New exports are reloaded and evaluated separately.
+
+| Transfer | Blocks | Removal | Insertion | Read | Positive / 24 |
+|---|---|---:|---:|---:|---:|
+| Transfer selected six · 1917 | 25, 24, 0, 17, 15, 7 | -0.587 | +0.154 | +0.708 | 21 |
+| Transfer random six · 1917 | 19, 10, 16, 0, 8, 17 | -0.975 | -0.234 | +0.570 | 1 |
+| Transfer largest six · 1917 | 23, 22, 3, 8, 6, 9 | -1.296 | -0.264 | +0.243 | 0 |
+| Transfer weakest six · 1917 | 3, 5, 8, 2, 23, 1 | -1.674 | -0.553 | +0.219 | 0 |
+
 ## Which earlier skills survived?
 
 The first row for each seed is the starting student. Lost counts individual successes of this student that a trained model misses. Latency is median one-token routing time. Memory is peak GPU allocation in the routing test. These development checks reuse previous cases.
@@ -217,6 +242,7 @@ The first row for each seed is the starting student. Lost counts individual succ
 | 2.63B selected · 1917 | 117 | 0 | 89 | 0 | 97 | 0 | 271 | 0 | 2.626 | 5.253 | 36.8 | 5.60 |
 | Teacher probabilities · 1917 | 112 | 7 | 91 | 7 | 83 | 23 | 272 | 4 | 2.626 | 5.253 | 37.5 | 5.60 |
 | Key · 1917 | 80 | 40 | 89 | 9 | 38 | 64 | 265 | 20 | 2.626 | 5.253 | 37.2 | 5.60 |
+| Within-label shuffle · 1917 | 116 | 5 | 88 | 6 | 87 | 20 | 270 | 6 | 2.626 | 5.253 | 36.6 | 5.60 |
 | Key, smaller step · 1917 | 94 | 27 | 86 | 9 | 76 | 32 | 271 | 11 | 2.626 | 5.253 | 36.8 | 5.60 |
 | Probabilities, larger step · 1917 | 113 | 7 | 88 | 9 | 85 | 27 | 271 | 8 | 2.626 | 5.253 | 37.2 | 5.60 |
 | Combined directions · 1917 | 106 | 14 | 89 | 8 | 85 | 22 | 271 | 9 | 2.626 | 5.253 | 36.8 | 5.60 |

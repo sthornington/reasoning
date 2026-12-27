@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-We’re tracing what happens when one changed digit should reverse a decision. The first map covers 52 sites and 32 individual attention heads in the 3.22B student. Matched controls and fresh problems test which signals matter and whether a weight edit improves behavior.
+We’re testing whether the 120B teacher can help a 2.45B model decide when to combine two quantities and when to ignore one. Earlier edits improved an internal signal for a single digit but recovered few complete answers. The new study tests both digits across six versions of each problem.
 
 [Puzzles, games and research](reports/cognition.md) show completed comparisons on the new tasks. [Live aggregate results](reports/inquiry.md) include reasoning pairs, the teacher’s search demonstrations, new decisions and the effects of weight edits.
 

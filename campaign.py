@@ -124,6 +124,7 @@ def plan():
     from conditional_width import jobs as conditional_jobs
     from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
+    from operands import jobs as operand_jobs
     from policy_budget import jobs as budget_jobs
     from policy_cross import job as cross_job
     from policy_intervention import jobs as policy_scan
@@ -159,6 +160,7 @@ def plan():
                     if comparison.key == f"eval-policy_{seed}_shuffled":
                         fixed.append(next(scan))
                         fixed.extend(mixes)
+                        fixed.extend(operand_jobs(seed))
                 fixed.extend(scan)
                 if seed == SEEDS[0]:
                     fixed.append(cross_job("teacher"))

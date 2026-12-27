@@ -9,6 +9,7 @@ from followups import followups, screen
 from inquiry import ROOT, VARIANTS, cases, curriculum
 from loop_report import results as loop_results
 from map_report import results as map_results
+from operand_report import results as operand_results
 from policy_report import results as policy_results
 from skills_probe import LAB, digest
 from teacher_report import paired_questions, scores
@@ -341,3 +342,4 @@ if __name__ == "__main__":
     Path("reports/loop.md").write_text(loop_results())
     Path("reports/width.md").write_text(width_results())
     Path("reports/policy.md").write_text(policy_results())
+    Path("reports/operands.md").write_text(operand_results())

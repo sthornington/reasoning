@@ -118,13 +118,28 @@ def soft_loss(logits, reference, temperature=2.0):
     )
 
 
-def fit(engine, rows, args, *, adapter_layers=None, guide=None, action_loss=None):
+def fit(
+    engine,
+    rows,
+    args,
+    *,
+    adapter_layers=None,
+    guide=None,
+    action_loss=None,
+    down_only=False,
+    token_loss=None,
+):
     import torch
     import torch.nn.functional as F
 
     params, merges = [], []
     for layer in layers_of(engine) if adapter_layers is None else adapter_layers:
-        for proj in [layer.self_attn.q_proj, layer.self_attn.v_proj]:
+        projections = (
+            [layer.mlp.down_proj]
+            if down_only
+            else [layer.self_attn.q_proj, layer.self_attn.v_proj]
+        )
+        for proj in projections:
             pair, merge = low_rank(proj, args.rank)
             params.extend(pair)
             merges.append(merge)
@@ -151,6 +166,8 @@ def fit(engine, rows, args, *, adapter_layers=None, guide=None, action_loss=None
         h = model(input_ids=tokens, use_cache=False).last_hidden_state
         logits = engine.model.lm_head(h[indices, pos])
         loss = F.cross_entropy(logits.float(), labels)
+        if token_loss is not None:
+            loss = loss + token_loss(ids, logits, labels)
         if action_loss is not None:
             starts = torch.ones_like(indices, dtype=torch.bool)
             starts[1:] = indices[1:] != indices[:-1]

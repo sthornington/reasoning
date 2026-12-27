@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 03:25 UTC-05:00, **eval-policy_1917_shuffled** was running or queued. The last dispatch had 59 completed steps, 60 eligible including the current step, and 321 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 03:30 UTC-05:00, **operand-teacher** was running or queued. The last dispatch had 64 completed steps, 66 eligible including the current step, and 337 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 ## Does narrowing preserve previous successes?
 
@@ -16,6 +16,9 @@ Each row requires an exported checkpoint, a separate reload and a parameter fing
 | 2.63B final six · 1917 | 2.626 | 5.253 | 271 | 10 | 91 | 61 | 97 | 14 | 37.1 | 5.60 |
 | 2.63B random six · 1917 | 2.626 | 5.253 | 273 | 9 | 78 | 72 | 102 | 8 | 36.3 | 5.60 |
 | Transfer selected six · 1917 | 2.448 | 4.895 | 266 | 14 | 96 | 57 | 95 | 15 | 34.6 | 5.19 |
+| Transfer other twenty · 1917 | 2.448 | 4.895 | 271 | 13 | 88 | 62 | 89 | 20 | 34.6 | 5.19 |
+| Transfer final six · 1917 | 2.448 | 4.895 | 264 | 13 | 89 | 60 | 93 | 18 | 34.8 | 5.19 |
+| Transfer random six · 1917 | 2.448 | 4.895 | 267 | 13 | 87 | 63 | 94 | 16 | 34.9 | 5.19 |
 | Ordinary correction · 1917 | 2.448 | 4.895 | 272 | 11 | 81 | 68 | 93 | 18 | 34.1 | 5.19 |
 | Context · 5120 · 1917 | 2.448 | 4.895 | 272 | 11 | 73 | 77 | 93 | 18 | 34.8 | 5.20 |
 | Energy · 5120 · 1917 | 2.448 | 4.895 | 268 | 12 | 80 | 68 | 94 | 17 | 34.6 | 5.20 |
@@ -76,6 +79,9 @@ Free responses use the reloaded weights with no activation substitution. Lost an
 | Transfer | Hiking / 192 | Lost | Gained | Exact / 384 | One day / 384 | Reason / 283 | Archive / 120 | Routes / 320 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Selected six · 1917 | 13 | 64 | 0 | 55 | 125 | 96 | 95 | 266 |
+| Other twenty · 1917 | 22 | 57 | 2 | 76 | 61 | 88 | 89 | 271 |
+| Final six · 1917 | 9 | 68 | 0 | 33 | 168 | 89 | 93 | 264 |
+| Random six · 1917 | 0 | 77 | 0 | 0 | 296 | 87 | 94 | 267 |
 
 ## Where does narrowing break subtraction?
 
