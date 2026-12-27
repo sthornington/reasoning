@@ -150,6 +150,26 @@ def budget_section(ch):
                 "",
                 "Only questions without an end token at the 768-token cap are rerun, from the beginning, with up to 2,048 tokens. Every completed original answer stays fixed, including wrong answers. This is a diagnostic with extra compute. It uses a smaller batch and a preallocated attention cache, so numerical differences can change the generation. Each row appears after all its retries finish.",
             ]
+            for name, label in names.items():
+                folder = ROOT / TRIALS[name]
+                if (folder / "partial.json").exists() and name not in groups:
+                    sampled = load(folder / "partial.json")
+                    original = load(folder / "pairs.json")
+                    retry_rows = sampled["rows"]
+                    pending = [r["uid"] for r in original["rows"] if not r["done"]]
+                    if (
+                        list(retry_rows) != pending[: len(retry_rows)]
+                        or sampled["meta"]["digest"] != original["digest"]
+                    ):
+                        raise ValueError("Partial retry mismatch")
+                    combined = [retry_rows.get(r["uid"], r) for r in original["rows"]]
+                    scores({**original, "rows": combined}, ch)
+                    finished = sum(r["done"] for r in retry_rows.values())
+                    correct = sum(r["correct"] for r in retry_rows.values())
+                    tables += [
+                        "",
+                        f"**In progress · {label}**. Retried {len(retry_rows)} of {len(pending)} unfinished responses. Of those retried, {finished} finished and {correct} were correct. Batches follow the original order, so this partial sample may favor one problem type.",
+                    ]
         if results:
             tables += [
                 "",

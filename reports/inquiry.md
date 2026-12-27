@@ -63,6 +63,8 @@ Each comparison resamples whole pairs within each of the four problem families, 
 
 Only questions without an end token at the 768-token cap are rerun, from the beginning, with up to 2,048 tokens. Every completed original answer stays fixed, including wrong answers. This is a diagnostic with extra compute. It uses a smaller batch and a preallocated attention cache, so numerical differences can change the generation. Each row appears after all its retries finish.
 
+**In progress · 120B answers**. Retried 24 of 62 unfinished responses. Of those retried, 15 finished and 11 were correct. Batches follow the original order, so this partial sample may favor one problem type.
+
 ## Teaching material
 
 The teacher sees the best available preceding records at each training step. Only exact completed actions count as verified. A correct decision includes its report number. Both the original and verified-only imitations use the teacher’s own output. The verified-key control uses generated labels. The final-answer control repeats terminal states to match the training count.

@@ -32,6 +32,28 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def responses(questions, data):
+    """Classify each pair by whether the model chose between its two known endpoints."""
+    preds = {r["uid"]: r["pred"].strip().casefold() for r in data["rows"]}
+    counts = [0] * 5
+    for left, right in zip(questions[::2], questions[1::2], strict=True):
+        a, b = preds[left.uid], preds[right.uid]
+        x, y = left.answer.casefold(), right.answer.casefold()
+        if x == y or left.uid.rsplit("-", 1)[0] != right.uid.rsplit("-", 1)[0]:
+            raise ValueError("Unexpected pair")
+        invalid = int(a not in (x, y)) + int(b not in (x, y))
+        counts[4] += invalid
+        if invalid:
+            counts[3] += 1
+        elif a == b:
+            counts[2] += 1
+        elif (a, b) == (x, y):
+            counts[0] += 1
+        else:
+            counts[1] += 1
+    return counts
+
+
 def results():
     doc = [
         "# Reasoning with one output token",
@@ -118,7 +140,26 @@ def results():
                 f"{run['peak_gib']:.2f}" if run["peak_gib"] is not None else "—",
             ]
             doc.append("| " + " | ".join(map(str, cells)) + " |")
-        compares = [("base_plain", "base_repeat", "Untrained replay")]
+        doc += [
+            "",
+            "The first four columns below partition all 320 pairs. A repeated choice stays the same after the start changes. A reversed pair chooses the opposite destination both times. An outside answer can be another station or a formatting error. The last column counts individual responses outside the two stations on offer.",
+            "",
+            "| Model | Both correct | Both reversed | Repeated choice | Any outside | Outside / 640 |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for label, name in names():
+            if label not in rows:
+                continue
+            binary, run = rows[label]
+            counts = responses(questions, run)
+            if counts[0] != sum(binary.values()):
+                raise ValueError("Pair diagnostic disagreement")
+            doc.append("| " + name + " | " + " | ".join(map(str, counts)) + " |")
+        compares = [
+            ("base_plain", "base_repeat", "Untrained replay"),
+            ("base_plain", "base_full", "Full replay"),
+            ("base_boost", "base_repeat", "Amplification to replay"),
+        ]
         for seed in SEEDS:
             target = f"loop_repeat_{seed}"
             compares += [
@@ -145,10 +186,10 @@ def results():
             "",
             "## Other abilities after training",
             "",
-            "Prior problems and archive decisions are development checks. Each archive decision requires supporting evidence or a justified abstention. The serialized files store unique weights once. A separate execution plan specifies repeat visits.",
+            "Prior problems and archive decisions are development checks. Each archive decision requires supporting evidence or a justified abstention. The serialized files store unique weights once. A separate execution plan specifies repeat visits. Each loss counts an original success that the trained student misses, regardless of offsetting gains.",
             "",
-            "| Model | Earlier problems / 283 | Archive / 120 | Parameters, B | Weights, GB |",
-            "|---|---:|---:|---:|---:|",
+            "| Model | Earlier problems / 283 | Lost | Archive / 120 | Lost | Parameters, B | Weights, GB |",
+            "|---|---:|---:|---:|---:|---:|---:|",
         ]
         for label, name in names():
             path = OUT / label
@@ -158,12 +199,19 @@ def results():
             decisions = read(path / "decisions.json")
             if decisions["digest"] != digest([asdict(c) for c in cases("dev")]):
                 raise ValueError("Changed archive")
+            grounded = {r["uid"]: r["grounded"] for r in decisions["rows"]}
+            if grounded.keys() != {r.uid for r in cases("dev")}:
+                raise ValueError("Unmatched archive decisions")
+            if label == "base_plain":
+                original, archive = prev, grounded
+            lost = sum(v and not prev[k] for k, v in original.items())
+            missed = sum(v and not grounded[k] for k, v in archive.items())
             info = read(
                 LAB / (SOURCE if label == "base_plain" else label) / "export.json"
             )
             if info["digest"] != meta[label]["identity"]:
                 raise ValueError("Checkpoints changed")
             doc.append(
-                f"| {name} | {sum(prev.values())} | {sum(r['grounded'] for r in decisions['rows'])} | {info['parameters'] / 1e9:.3f} | {info['bytes'] / 1e9:.3f} |"
+                f"| {name} | {sum(prev.values())} | {lost} | {sum(grounded.values())} | {missed} | {info['parameters'] / 1e9:.3f} | {info['bytes'] / 1e9:.3f} |"
             )
     return "\n".join(doc) + "\n"

@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import torch
 from torch import nn
 
+from loop_report import responses
 from loop_tasks import DESIGN, puzzles
 from loop_trial import layout, lesson, schedule
 from transfer import low_rank
@@ -88,6 +89,18 @@ class LoopTests(unittest.TestCase):
         self.assertIs(old, engine.model.model.layers)
         with self.assertRaises(ValueError):
             schedule(26, 21, "repeat")
+
+    def test_pair_diagnosis(self):
+        rows = puzzles("fresh")[:8]
+        a, b, c, d, e, *_ = rows
+        guesses = [a.answer, b.answer, d.answer, c.answer, e.answer, e.answer, "", "Q"]
+        r = {
+            "rows": [
+                {"uid": q.uid, "pred": ans}
+                for q, ans in zip(rows, guesses, strict=True)
+            ]
+        }
+        self.assertEqual(responses(rows, r), [1, 1, 1, 1, 2])
 
     def test_pairs(self):
         maps = set()
