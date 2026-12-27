@@ -1,6 +1,6 @@
 # Distilling a dense reasoning core
 
-The 3.22B model solved 146 of 256 reasoning problems, up from 133 for its parent. It also copied 229 decoys when evidence was missing. We rejected it for use and are testing whether training with matched records can fix that error.
+With 6.04% fewer weights, the reordered model passed all four evidence checks on 233 of 256 new cases, compared with 146 for the original. It also had trouble abstaining on a separate set of ship records. The paired repair targets that weakness.
 
 See the [held-out results](reports/validation.md) for new prompts and separate checks of formatting and language. The [Theta experiments](THETA.md) cover the 8B model.
 
@@ -104,11 +104,11 @@ We added 384 pairs of generated prompts to the verified examples with reordered 
 
 The reordered control without the 384 pairs passed development at all four strengths. It selected the full merge, with 30 of 32 reasoning answers, 32 paired supplied records, 31 correct abstentions, 32 supported searches and language loss 2.5469. The quarter-strength version scored 19, 32, 31 and 32. Because selection changed the merge strength too, comparing the selected versions measures the combined pipeline.
 
-The paired repair trained for one pass over 1,947 examples and selected the full merge. At half, three-quarter and full strength it scored 27, 30 and 31 on development reasoning and a perfect 32 at each strength on both supplied versions, abstention and supported search. Full-strength passage loss was 2.5491. Additional training changes both the content and number of examples. The comparison cannot isolate which difference drove a gain.
+The paired repair trained for one pass over 1,947 examples (1,946 distinct prompts, with one repeated ordering exercise) and selected the full merge. At half, three-quarter and full strength it scored 27, 30 and 31 on development reasoning and a perfect 32 at each strength on both supplied versions, abstention and supported search. Full-strength passage loss was 2.5491. Additional training changes both the content and number of examples. The comparison cannot isolate which difference drove a gain.
 
 ## Fresh confirmation protocol
 
-Compare the original 3B model and the selected reordered and paired variants after export. The [confirmation set](audit.py) has 256 cases in four new domains with four prompts per case. It changes a number, changes the entity associated with that number, or removes the entire supporting record while leaving another number visible. We give joint credit only when all four responses are correct. Another 256 short calculations and ordering questions, 128 searches in a new collection, repeated instruction formats and 64 further prose blocks check for damage elsewhere. These are synthetic problems with related skills and new wording. The common development screen and one seed limit generalization.
+The [fresh evidence check](reports/audit.md) compares the original 3B model and the selected reordered and paired variants after export. The [confirmation set](audit.py) has 256 cases in four new domains with four prompts per case. It changes a number, changes the entity associated with that number, or removes the entire supporting record while leaving another number visible. We give joint credit only when all four responses are correct. Another 256 short calculations and ordering questions, 128 searches in a new collection, repeated instruction formats and 64 further prose blocks check for damage elsewhere. These are synthetic problems with related skills and new wording. The common development screen and one seed limit generalization.
 
 ## Changing a fact outside the weights
 
@@ -121,3 +121,11 @@ We ran the quarter-strength model in a fresh process with three lines of text in
 | Removed | Mavino | UNKNOWN |
 
 The same weights produced all three answers. The text index excluded the other boat from the returned evidence. This example demonstrates the interface. The missing-record test is harder because it places a tempting wrong answer directly in the prompt. Reproduce the example with [the local runner](README.md#test-a-separate-archive).
+
+## What changed after varying the records?
+
+On the [first split](reports/validation.md), the reordered variant scored 192 of 256 on reasoning and 248 of 256 on supported search. It abstained correctly in 69 ship cases, compared with 155 for the intact 3B model. The paired repair reached 217 on reasoning, 250 on supported search and 256 on abstention. It retrieved every second record. All demonstrations used distinct questions from the evaluation, but the choice to add paired examples was motivated by these errors. These scores cannot independently validate that repair.
+
+The [fresh check](reports/audit.md) uses new domains. The reordered model passed all four evidence variants in 233 cases compared with 146 for the parent. It gained 92 and lost five. Reasoning rose from 117 to 202. This result can coexist with a poor score on ship records. The response to missing evidence varies across templates.
+
+A new full-width control gets the same 1,947 training examples as the paired repair. Both use rank-eight updates with the same seed, optimizer and full merge. This comparison separates the cost of the cut from the benefit of additional practice.

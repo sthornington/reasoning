@@ -6,7 +6,12 @@ from pathlib import Path
 from core_calibration import ROOT
 from paired import compare, index
 
-LABELS = {"parent": "Original 3B", "o8352": "Varied order", "p8352": "Paired repair"}
+LABELS = {
+    "parent": "Original 3B",
+    "o8352": "Varied order",
+    "p8352": "Paired repair",
+    "p9216": "Full width + paired training",
+}
 
 
 def build(directory):
@@ -19,7 +24,7 @@ def build(directory):
     lines = [
         "# Fresh evidence check",
         "",
-        "After the first missing-evidence failure, we reserved new questions to test two candidate repairs. These results use new entities, story templates and prose. Each smaller model is a separate 3.22B text checkpoint loaded from disk. Both used training examples selected by the 14B teacher. Only the paired repair added the 768 generated examples about matching a record to the right person or object.",
+        "After the first missing-evidence failure, we reserved new questions to test two candidate repairs. These results use new entities, story templates and prose. Each smaller model is a separate 3.22B text checkpoint loaded from disk. Both used training examples selected by the 14B teacher. The paired repair added 768 generated examples about matching a record to the right person or object. The full-width training control uses the same data, optimizer, training seed and full update, without pruning.",
         "",
         "## Do answers track the evidence?",
         "",
@@ -93,6 +98,34 @@ def build(directory):
                     lines.append(
                         f"| {LABELS[k]} | {metric} | {g} | {l} | {100 * d:+.1f} | {100 * lo:+.1f} to {100 * hi:+.1f} |"
                     )
+    if {"p8352", "p9216"} <= runs.keys():
+        lines.extend(
+            [
+                "",
+                "## What does narrowing cost after equal training?",
+                "",
+                "Positive differences favor the smaller model. These two models saw the same 1,947 demonstrations in the same order. Each had 2,342,912 trainable low-rank parameters and merged the full update into its attention weights. The smaller model also had a separate 65,536-token calibration for its channel selection and refit. This control was added after the initial validation results.",
+                "",
+                "| Measure | Full width | Smaller | Gained | Lost | Difference | 95% interval |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for name, (base, model), (g, l), (d, lo, hi) in compare(
+            runs["p9216"], runs["p8352"]
+        ):
+            metric = {
+                "complete": "All four",
+                "reason": "Reasoning",
+                "both": "Both values",
+                "missing": "Wrong entity",
+                "omitted": "Omitted",
+                "search": "Supported search",
+                "instructions": "Instructions",
+            }.get(name)
+            if metric:
+                lines.append(
+                    f"| {metric} | {base} | {model} | {g} | {l} | {100 * d:+.1f} | {100 * lo:+.1f} to {100 * hi:+.1f} |"
+                )
     lines.extend(
         [
             "",

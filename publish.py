@@ -12,6 +12,7 @@ PUBLIC = Path(".local/site")
 SOURCES = [
     ("index", "Overview", "Overview", ""),
     ("core", "Distillation", "Experiment", "CORE.md"),
+    ("audit", "Fresh evidence check", "Experiment", "reports/audit.md"),
     ("validation", "Held-out results", "Experiment", "reports/validation.md"),
     ("theta", "Theta steering", "Experiment", "THETA.md"),
     ("results", "Pilot findings", "Experiment", "RESULTS.md"),
@@ -56,6 +57,51 @@ def shell(key, title, content, toc=""):
 <footer><span>Next</span><a href="{nxt[0]}.html">{html.escape(nxt[1])} &nbsp; →</a></footer></main></div></body></html>'''
 
 
+def audit_chart():
+    """Read only the published aggregate tables. Never include run files."""
+    labels = {
+        "Original 3B": "Parent",
+        "Varied order": "Reordered",
+        "Paired repair": "Paired",
+        "Full width + paired training": "Full + paired",
+    }
+    source = Path("reports/audit.md").read_text().split("## Paired differences")[0]
+    outcomes = {}
+    for line in source.splitlines():
+        if not line.startswith("| "):
+            continue
+        label, *counts = [s.strip() for s in line.strip("|").split("|")]
+        if label not in labels:
+            continue
+        values = [float(s) for s in counts]
+        metrics = outcomes.setdefault(label, {})
+        if len(values) == 5:
+            metrics["joint"] = values[4]
+        if len(values) == 8:
+            metrics.update(reason=values[2], search=values[4], format=values[5])
+    plots = []
+    for key, limit, title in [
+        ("joint", 256, "All four record versions"),
+        ("reason", 256, "Arithmetic and ordering"),
+        ("search", 128, "Supported searches"),
+        ("format", 128, "Instruction following"),
+    ]:
+        bars = []
+        for label, values in outcomes.items():
+            value = int(values[key])
+            if not 0 <= value <= limit:
+                raise ValueError("Invalid report count")
+            bars.append(
+                f'<div class="bar"><span>{labels[label]}</span><div><b style="width:{100 * value / limit:.2f}%"></b></div><strong>{value}</strong></div>'
+            )
+        plots.append(
+            f'<div class="plot"><h3>{title} · {limit} cases</h3>{"".join(bars)}</div>'
+        )
+    return f"""<figure class="fresh"><figcaption>Fresh questions · correct answers</figcaption>
+<div class="charts">{"".join(plots)}</div>
+<p class="caption">The original parent has 3.43B text weights. Reordered and Paired have 3.22B each. Paired adds examples in which changing one name determines whether a record answers the question. Full + paired applies the same training to the original width. <a href="audit.html">Compare paired gains and losses</a></p></figure>"""
+
+
 def overview():
     charts = []
     for label, values in [
@@ -73,7 +119,11 @@ def overview():
     return f"""
 <h1>How much reasoning can we keep?</h1>
 <p class="lead">The aim is a compact, local model that can work through new problems, recognize missing facts and retrieve them from a separate archive.</p>
-<section class="latest"><small>Latest experiment</small><p>{html.escape(lead)}</p><a href="core.html">Read the distillation log →</a></section>
+<section class="latest"><small>Latest experiment</small><p>{html.escape(lead)}</p><a href="core.html">Read the distillation log →</a> &nbsp; <a href="audit.html">Fresh evidence check →</a></section>
+{audit_chart()}
+<h2>Can a second model edit the weights?</h2>
+<p>We asked three sizes of Theta to steer the same part of a dense 8B model. The 1B editor raised correct handling of both conflicting instructions from 65 to 69 cases out of 72. A direct edit reached 70. Getting the model to request a lookup for specific facts proved harder.</p>
+<a href="theta.html">Inspect the edits, reversals and examples →</a>
 <h2>What larger models give us</h2>
 <p>When given two fictional records, the 14B parent handled a changed publication date more reliably. With the birth date missing, it guessed an age every time. Knowledge of when to search deserves its own test.</p>
 <figure><figcaption>Intact dense models · correct out of 50</figcaption><div class="charts">{"".join(charts)}</div>

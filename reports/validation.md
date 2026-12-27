@@ -1,6 +1,6 @@
 # Held-out results
 
-We test how a model answers a new question, updates its answer when the record changes, and handles a missing fact. Each run starts in a fresh process. No teacher, editor or training adapter participates in generation.
+We test how a model answers a new question, updates its answer when the record changes, and handles a missing fact. Each run starts in a fresh process. No teacher, editor or training adapter participates in generation. The paired repair and its full-width control were designed after inspecting earlier errors on this split. Read their results as exploratory.
 
 ## Short answers
 
@@ -12,6 +12,8 @@ The reasoning score counts 128 two-step inventory calculations and 128 questions
 | Random cut | 3,221,978,112 | 15 | 30 | 45 | 61 | 11 | 2.4698 | 16 |
 | Fisher cut | 3,221,978,112 | 91 | 0 | 91 | 78 | 27 | 2.3804 | 19 |
 | Fisher + transfer | 3,221,978,112 | 107 | 39 | 146 | 88 | 33 | 2.3780 | 4 |
+| Fisher + varied order | 3,221,978,112 | 117 | 75 | 192 | 93 | 39 | 2.3761 | 1 |
+| Paired repair (exploratory) | 3,221,978,112 | 120 | 97 | 217 | 95 | 39 | 2.3793 | 0 |
 
 Instructions use exact case and formatting across four short transformations. Recall uses first-hop questions from MuSiQue and may undercount aliases. Passage loss in nats per predicted token covers 64 reserved blocks of 256 tokens. Truncations cover the seven main prompt types, excluding the separate instruction check.
 
@@ -25,6 +27,8 @@ Each figure is out of 256. We count both versions only when the original and the
 | Random cut | 256 | 256 | 256 | 77 | 255 | 214 |
 | Fisher cut | 255 | 255 | 254 | 47 | 255 | 227 |
 | Fisher + transfer | 256 | 256 | 256 | 27 | 255 | 233 |
+| Fisher + varied order | 256 | 256 | 256 | 69 | 255 | 248 |
+| Paired repair (exploratory) | 256 | 256 | 256 | 256 | 256 | 250 |
 
 The search task supplies the first record about a race. The model writes a query for the next record, a local SQLite full-text index returns up to two hits and the model computes an elapsed time. Credit requires the true supporting record among the hits. This tests a guided second lookup. It does not test the decision to initiate a search.
 
@@ -52,6 +56,31 @@ Gains and losses count individual cases. The difference and interval use percent
 | Fisher + transfer | Reasoning | 25 | 12 | +5.1 | +0.4 to +9.8 |
 | Fisher + transfer | Recall | 14 | 4 | +3.9 | +0.8 to +7.0 |
 | Fisher + transfer | Supported search | 8 | 7 | +0.4 | -2.3 to +3.5 |
+| Fisher + varied order | Both records | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Fisher + varied order | Instructions | 20 | 0 | +15.6 | +10.2 to +21.9 |
+| Fisher + varied order | Abstention | 16 | 102 | -33.6 | -40.6 to -26.6 |
+| Fisher + varied order | Reasoning | 69 | 10 | +23.0 | +16.8 to +29.3 |
+| Fisher + varied order | Recall | 19 | 3 | +6.2 | +2.7 to +9.8 |
+| Fisher + varied order | Supported search | 18 | 2 | +6.2 | +3.1 to +9.8 |
+| Paired repair (exploratory) | Both records | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Paired repair (exploratory) | Instructions | 22 | 0 | +17.2 | +10.9 to +24.2 |
+| Paired repair (exploratory) | Abstention | 101 | 0 | +39.5 | +33.2 to +45.3 |
+| Paired repair (exploratory) | Reasoning | 91 | 7 | +32.8 | +26.2 to +39.1 |
+| Paired repair (exploratory) | Recall | 20 | 4 | +6.2 | +2.7 to +10.2 |
+| Paired repair (exploratory) | Supported search | 19 | 1 | +7.0 | +3.9 to +10.5 |
+
+## Sensitivity to repeated questions
+
+The first split has 249 distinct reasoning prompts among 256. Primary scores and bootstrap intervals use all generated cases, so a repeated prompt can receive extra weight. Counting only the first occurrence of each yields the results below. There were no exact prompt overlaps with training.
+
+| Model | Correct /249 |
+|---|---:|
+| Original 3B | 131 |
+| Random cut | 44 |
+| Fisher cut | 90 |
+| Fisher + transfer | 144 |
+| Fisher + varied order | 189 |
+| Paired repair (exploratory) | 212 |
 
 ## Does answer format explain the result?
 
@@ -63,5 +92,7 @@ These additional checks were chosen after inspecting the original and the Fisher
 | Random cut | 30 | 30 | 179 | 0 |
 | Fisher cut | 0 | 30 | 203 | 6 |
 | Fisher + transfer | 39 | 44 | 229 | 0 |
+| Fisher + varied order | 75 | 75 | 187 | 0 |
+| Paired repair (exploratory) | 97 | 97 | 0 | 0 |
 
 The [distillation log](CORE.md) describes the development choices and limitations. The [Theta trials](THETA.md) concern an independent 8B model.

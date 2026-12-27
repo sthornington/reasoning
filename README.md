@@ -196,3 +196,14 @@ python3 validation_report.py
 python3 audit_report.py
 python3 publish.py
 ```
+
+The final control uses identical training data at the full width. It takes the full merge regardless of development performance, reloads the model, and runs both checks.
+
+```bash
+./torch-run transfer.py --vary-order --pairs 384 --out .local/core/p9216 --width 9216 --full-control --export
+./torch-run audit.py p9216 --model .local/core/p9216/model
+./torch-run validation.py matched --model .local/core/p9216/model
+python3 validation_report.py
+python3 audit_report.py
+python3 publish.py
+```

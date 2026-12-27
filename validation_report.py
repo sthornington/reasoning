@@ -16,6 +16,7 @@ LABELS = {
     "selected": "Fisher + transfer",
     "augmented": "Fisher + varied order",
     "paired": "Paired repair (exploratory)",
+    "matched": "Full width + paired training",
     "dense": "Original 14B",
 }
 
@@ -30,7 +31,7 @@ def build(directory):
     lines = [
         "# Held-out results",
         "",
-        "We test how a model answers a new question, updates its answer when the record changes, and handles a missing fact. Each run starts in a fresh process. No teacher, editor or training adapter participates in generation.",
+        "We test how a model answers a new question, updates its answer when the record changes, and handles a missing fact. Each run starts in a fresh process. No teacher, editor or training adapter participates in generation. The paired repair and its full-width control were designed after inspecting earlier errors on this split. Read their results as exploratory.",
         "",
         "## Short answers",
         "",
@@ -98,6 +99,25 @@ def build(directory):
         lines = lines[: lines.index("## Paired changes from the 3B parent")]
     items = problems("test", 256)[0]
     by_key = {(r.kind, r.uid): r for r in items}
+    first = {}
+    for r in items:
+        if r.kind == "reason":
+            first.setdefault(r.prompt, r.uid)
+    lines.extend(
+        [
+            "",
+            "## Sensitivity to repeated questions",
+            "",
+            f"The first split has {len(first)} distinct reasoning prompts among 256. Primary scores and bootstrap intervals use all generated cases, so a repeated prompt can receive extra weight. Counting only the first occurrence of each yields the results below. There were no exact prompt overlaps with training.",
+            "",
+            f"| Model | Correct /{len(first)} |",
+            "|---|---:|",
+        ]
+    )
+    for k, v in runs.items():
+        results = index(v)["reason"]
+        unique = sum(results[uid] for uid in first.values())
+        lines.append(f"| {LABELS[k]} | {unique} |")
     lines.extend(
         [
             "",

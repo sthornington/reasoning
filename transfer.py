@@ -160,6 +160,8 @@ def fit(engine, rows, args):
 def run(args):
     import torch
 
+    if args.full_control and (args.width != 9216 or args.scales != [1.0]):
+        raise ValueError("Control must use the full width and full update")
     torch.manual_seed(args.seed)
     rows = verified_rows(json.loads(args.teacher.read_text()))
     if args.vary_order:
@@ -209,7 +211,7 @@ def run(args):
                 and score["truncated"] <= 6
             )
             print("Development screen", eligible, flush=True)
-            if eligible:
+            if eligible or args.full_control:
                 rank = (
                     sum(counts[k] for k in ("reason", "both", "missing", "search")),
                     -scale,
@@ -236,6 +238,11 @@ if __name__ == "__main__":
     p.add_argument("--rule", default="fisher")
     p.add_argument("--scales", nargs="+", type=float, default=[1.0])
     p.add_argument("--vary-order", action="store_true")
+    p.add_argument(
+        "--full-control",
+        action="store_true",
+        help="Always evaluate the prespecified full-width control, regardless of development performance",
+    )
     p.add_argument("--pairs", type=int, default=0)
     p.add_argument("--rank", type=int, default=8)
     p.add_argument("--batch", type=int, default=24)
