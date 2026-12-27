@@ -20,7 +20,7 @@ Compared with the starting student, [this update](reports/policy.md#what-does-de
 
 ## Where does the student stop following a route?
 
-The [two-step reasoning study](reports/cognition.md#can-the-student-carry-a-result-into-a-second-step) has a ceiling problem. The starting student solved every two-step test pair and 58 of 64 three-step pairs. With answer keys, ordinary training solved 63 three-step pairs. Training with exchanged states solved 58, gaining one and losing six against ordinary training.
+The [two-step reasoning study](reports/cognition.md#can-the-student-carry-a-result-into-a-second-step) has a ceiling problem. The starting student and the deliberating teacher both solved every two-step test pair. At three steps the deliberating teacher solved all 64 pairs and the direct teacher solved five. The starting student solved 58. With answer keys, ordinary training solved 63 three-step pairs. Training with exchanged states solved 58, gaining one and losing six against ordinary training.
 
 The [activation test](reports/cognition.md#what-moves-when-the-intermediate-state-changes) went the other way. The layer 16 exchange reversed the preferred letter in ten of 128 comparisons after training with exchanged states and none after ordinary training. The clean preference for the correct letter was much weaker after the exchange training. The stronger sensitivity did not translate into better answers.
 
@@ -35,6 +35,8 @@ On [six tables with different stopping points](reports/cognition.md#can-the-mode
 The apparent six-step gain is consistent with guessing once the model finds the requested step. [Reassigning the three starts](reports/cognition.md#do-the-answers-still-depend-on-the-starting-letter) gives 17 correct answers on average against 16 observed for the full repeat at layers 10–15. The difference is −1.39 percentage points, with a 95% interval of −7.87 to +5.09. On all nine sets where the three replies reached step six, at least two starts got the same answer.
 
 On [new tables and wording](reports/cognition.md#does-the-teacher-transfer-to-a-new-stopping-point), a quarter-strength repeat at layers 16–21 matched the original 13 complete two-step sets, gaining one and losing one. Neither setting solved a full set at four, five or six steps. In one pass the student reached the sixth step 70 times in 72 attempts, but chose the correct route only 30 times. The table sets and the wording both changed, so this comparison alone cannot identify which mattered.
+
+The next edit uses the [teacher’s answers at earlier steps](reports/cognition.md#does-an-earlier-answer-influence-the-final-choice) to train the student’s internal states on longer routes. The test compares those targets with rotating the starting letter or repeating the final letter. Only the student runs at evaluation time.
 
 ## What did the first four-action fits teach us?
 

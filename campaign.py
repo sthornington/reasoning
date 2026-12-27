@@ -210,6 +210,7 @@ def plan():
     from relay_study import mapping_jobs as relay_maps
     from relay_study import training_jobs as relay_training
     from rolling_study import next_panel
+    from route_projection import jobs as projection_jobs
     from stop_map import job as boundary_scan
     from stop_study import job as boundary_test
     from subtraction import jobs as sub_tasks
@@ -361,7 +362,14 @@ def plan():
                         fixed.append(reasoning_job(first_checks[0]))
                         fixed.append(depth_visits(seed))
                         depth_runs = list(depth_edits(seed))
-                        later_depth = ("_shared", "_weak", "_key")
+                        later_depth = (
+                            "_shared",
+                            "_weak",
+                            "_key",
+                            "_linked",
+                            "_rotated",
+                            "_endpoint",
+                        )
                         fixed.extend(
                             j for j in depth_runs if not j.key.endswith(later_depth)
                         )
@@ -373,6 +381,7 @@ def plan():
                         fixed.extend(
                             j for j in depth_runs if j.key.endswith(later_depth)
                         )
+                        fixed.extend(projection_jobs(seed))
                         fixed.extend(
                             j
                             for j in relay_runs

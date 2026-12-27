@@ -259,12 +259,15 @@ Lost counts pairs the student missed against the teacher in each mode. These tes
 | Training | 120B direct | 174/384 | 44/192 | 0/48 | 0 | 0 | – | – |
 | Training | 120B deliberating | 384/384 | 192/192 | 48/48 | 0 | 0 | – | – |
 | New wording | 120B direct | 104/192 | 24/96 | 0/24 | 0 | 0 | – | – |
-| New wording | Starting model · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | 0 | – |
-| New wording | Key, exchange · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | 0 | – |
-| New wording | Key, ordinary · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | 0 | – |
-| Three steps | Starting model · 1917 | 122/128 | 58/64 | 13/16 | 0 | 0 | – | – |
-| Three steps | Key, exchange · 1917 | 122/128 | 58/64 | 11/16 | 2 | 0 | – | – |
-| Three steps | Key, ordinary · 1917 | 127/128 | 63/64 | 15/16 | 0 | 0 | – | – |
+| New wording | 120B deliberating | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
+| New wording | Starting model · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | 0 | 0 |
+| New wording | Key, exchange · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | 0 | 0 |
+| New wording | Key, ordinary · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | 0 | 0 |
+| Three steps | 120B direct | 48/128 | 5/64 | 0/16 | 0 | 0 | – | – |
+| Three steps | 120B deliberating | 128/128 | 64/64 | 16/16 | 0 | 0 | – | – |
+| Three steps | Starting model · 1917 | 122/128 | 58/64 | 13/16 | 0 | 0 | 0 | 6 |
+| Three steps | Key, exchange · 1917 | 122/128 | 58/64 | 11/16 | 2 | 0 | 0 | 6 |
+| Three steps | Key, ordinary · 1917 | 127/128 | 63/64 | 15/16 | 0 | 0 | 0 | 1 |
 
 Each comparison counts complete pairs gained or lost by X against Y. The 95% interval resamples whole families 2,000 times.
 
@@ -416,6 +419,8 @@ We withhold 24 new table sets and change the wording. Each row measures 72 quest
 
 The 2.45B fits update the query and value projections at six consecutive layers. Every ordinary run uses 26 visits. Repeat uses 32, sharing the same parameters and scaling the extra residual updates by one quarter. The repeated training variant uses those extra visits during fitting. All saved models run both ways. Reasoning and public tool checks on these exports use the ordinary one-pass setting.
 
+Three additional fits keep the same final answers. At the second and fourth layers of the selected window, we ask the frozen output projection to predict a letter on longer problems. Compare the teacher’s earlier answers for the same start, earlier answers for the next start and an extra copy of the final answer. We remove the two readouts before generation. [Intervention details](ACTIVATIONS.md).
+
 | Fit | Mode | Steps | Right | All /24 | Other start | Early | Late | Both | Outside | Cut | Lost, direct | Lost, deliberating |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Starting model · 1917 | plain | 2 | 58 | 13 | 4 | 3 | 7 | 0 | 0 | 0 | – | – |
@@ -450,6 +455,14 @@ Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-s
 | New | Starting model · 1917 | repeat | 4 | 23 | 22 | 7.7 | +19.91 | +14.35 to +25.46 | 0 | 0 | 0 |
 | New | Starting model · 1917 | repeat | 5 | 5 | 5 | 1.7 | +4.63 | +0.93 to +9.26 | 0 | 0 | 0 |
 | New | Starting model · 1917 | repeat | 6 | 70 | 27 | 23.3 | +5.09 | -3.70 to +13.43 | 8 | 14 | 0 |
+
+### Does an earlier answer influence the final choice?
+
+On 16 separate sets we give the model only the six-step query. Read the strongest letter among 26 at the second and fourth layers of the chosen window. Earlier counts correct intermediate letters. Then switch one component of the last prompt state to its value for a different start. The component is the direction separating the two earlier letters in the frozen output projection. The control moves the same distance in an orthogonal random direction.
+
+Effect and Control measure the shift in final logit margin toward the donor’s answer. Intervals resample whole sets for the difference. Switches count positive margins that became negative in 96 ordered comparisons. These diagnostic interventions use known routes. The independently scored student receives no such information.
+
+Results are pending.
 
 ## Can the student infer the untested button?
 

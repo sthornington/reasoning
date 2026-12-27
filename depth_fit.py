@@ -13,6 +13,8 @@ from inquiry import write
 from loop_trial import GAIN, SPAN, STARTS, layout, verify_cache
 from relay_edit import logits
 from relay_study import DIRECT, ROOT, check, collect, panel, path, protocol, source
+from route_targets import ARMS as INTERNAL
+from route_targets import assignments, description, guidance
 from route_transfer import load_checked
 from skills_probe import LAB, digest
 from transfer import fit, low_rank
@@ -26,6 +28,7 @@ ARMS = {
     "shared": "Deliberating answers, repeated training",
     "weak": "Deliberating answers, weak window",
     "key": "Answer keys",
+    **INTERNAL,
 }
 SETTINGS = {"rank": 8, "lr": 0.00035, "batch": 12, "epochs": 3}
 LAYOUTS = ("plain", "repeat")
@@ -102,6 +105,8 @@ def params(seed, arm):
             mode="repeat" if arm == "shared" else "plain",
             fit=protocol(FIT),
         )
+        if arm in INTERNAL:
+            info["internal"] = description(assignments(rows, arm))
     return info
 
 
@@ -147,13 +152,15 @@ def train(seed, arm):
                 for proj in (layer.self_attn.q_proj, layer.self_attn.v_proj):
                     old.append((proj, proj.weight))
                     adapters.append(low_rank(proj, config.rank, handles=handles))
-            merges = fit(
-                engine,
-                rows * config.epochs,
-                config,
-                adapter_layers=[],
-                extra_adapters=adapters,
-            )
+            with guidance(engine, info, rows) as auxiliary:
+                merges = fit(
+                    engine,
+                    rows * config.epochs,
+                    config,
+                    adapter_layers=[],
+                    extra_adapters=adapters,
+                    token_loss=auxiliary,
+                )
         for merge in merges:
             merge()
         after = replay(engine, info)

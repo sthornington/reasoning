@@ -18,6 +18,7 @@ STUDY = {
     SPLIT: (521958, COUNT, LEVELS),
     "depth_map": (301634, 12, LEVELS),
     "depth_rep": (921108, 16, LEVELS),
+    "depth_projection": (853231, 16, LEVELS),
     "depth_fit": (738214, 32, LEVELS),
     "depth_final": (962351, 24, (2, 4, 5, 6)),
 }

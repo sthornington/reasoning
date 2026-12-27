@@ -35,12 +35,16 @@ def paired(before, after):
 
 
 def results():
+    from route_projection import report
+
     out = [
         "### Does the teacher transfer to a new stopping point?",
         "",
         "We withhold 24 new table sets and change the wording. Each row measures 72 questions. All requires three correct replies for a set. Other start counts answers at the requested step on the wrong route. Early and Late require the right route. Both counts an error on both route and step. Only steps two, four and six appear in the training examples. Step five tests a new request. Losses count complete sets solved by the direct or deliberating 120B teacher and missed by a student on the same questions.",
         "",
         "The 2.45B fits update the query and value projections at six consecutive layers. Every ordinary run uses 26 visits. Repeat uses 32, sharing the same parameters and scaling the extra residual updates by one quarter. The repeated training variant uses those extra visits during fitting. All saved models run both ways. Reasoning and public tool checks on these exports use the ordinary one-pass setting.",
+        "",
+        "Three additional fits keep the same final answers. At the second and fourth layers of the selected window, we ask the frozen output projection to predict a letter on longer problems. Compare the teacher’s earlier answers for the same start, earlier answers for the next start and an extra copy of the final answer. We remove the two readouts before generation. [Intervention details](ACTIVATIONS.md).",
         "",
     ]
     if all(path("teacher", FIT, m).is_file() for m in MODES):
@@ -118,6 +122,11 @@ def results():
             for m in LAYOUTS
         )
         compare.extend(("shared", m, "mapped", m) for m in LAYOUTS)
+        compare.extend(
+            ("linked", m, other, m)
+            for other in ("mapped", "rotated", "endpoint", "base")
+            for m in LAYOUTS
+        )
         for x, a, y, b in compare:
             if (x, a) in data and (y, b) in data:
                 for stage in data[x, a]:
@@ -151,4 +160,4 @@ def results():
         ]
     if controls:
         out += start_table(controls, heldout=True)
-    return out
+    return out + report()
