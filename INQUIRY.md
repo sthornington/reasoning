@@ -38,6 +38,8 @@ In [independent research](reports/policy.md#transfer-to-public-research-tools), 
 
 The portable Q4 file also lost five of the starting Q4 student’s seven independent successes on CPU and gained none. With evidence supplied it kept 13 of 17 and gained none. With the search broken into stages it kept 13 of 17 and gained two. These checks reuse the same archived sources and local fact records.
 
+**Smaller files changed which tasks survived.** The original early edit’s [1.33 GB Q3 file](reports/cognition.md#what-does-reducing-precision-below-q4-cost) solved 209 routes. It lost 46 Q4 successes and gained 18. On the unrelated direct questions it solved eight pairs and won no games. On CPU, independent research rose from two to ten decisions. It lost one of the Q4 successes and gained nine. It reached both sources on 21 cases, yet got both inequalities right for only one of 12 exhibits. Of the direct teacher’s 16 successful decisions, it kept seven and missed nine. This level of variation makes a single total misleading.
+
 With the longer deliberation prompt, the early BF16 edit solved five of 112 unaided pairs, all on coordinates. It kept four of the starting student’s ten successes and gained one. It missed 91 of the teacher’s 96 successes and won none of the teacher’s 24 games. Fewer replies hit the token limit (55 of 224, down from 65), so counting timeouts alone would miss the regression.
 
 ### Can we protect tool use during a route edit?

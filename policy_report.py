@@ -633,6 +633,7 @@ def public_transfer():
     from policy_public import OUT, label, verify
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
+    from route_restore import candidates as restored
     from switch_study import ARMS, edited
 
     available = {"teacher": "120B direct"}
@@ -649,7 +650,13 @@ def public_transfer():
         for s in SEEDS
         for n, title in steps(s).items()
     ]
-    for model, title in [*models(), *buttons, *routes, *fitted]:
+    for model, title in [
+        *models(),
+        *buttons,
+        *routes,
+        *fitted,
+        *restored(SEEDS[0]).items(),
+    ]:
         path = OUT / label(model) / "complete.json"
         if not path.exists():
             continue

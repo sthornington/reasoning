@@ -31,11 +31,13 @@ def models(seed):
     from depth_fit import candidates as steps
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
+    from route_restore import candidates as restored
     from switch_study import ARMS
     from switch_study import edited as buttons
 
     return {
         parent(seed): "3.22B parent",
+        **restored(seed),
         **{n: "Steps, one pass · " + title for n, title in steps(seed).items()},
         **{relay(seed, k): "Relay · " + title for k, title in RELAYS.items()},
         **{buttons(seed, k): "Switch · " + title for k, title in ARMS.items()},
@@ -261,7 +263,7 @@ def job(name):
         from switch_study import ROOT as BUTTONS
 
         deps += (BUTTONS / name / "complete.json",)
-    if name.startswith("relay_"):
+    if name.startswith(("relay_", "restore_")):
         from relay_study import ROOT as RELAY
 
         deps += (RELAY / name / "complete.json",)

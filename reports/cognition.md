@@ -1328,7 +1328,7 @@ Each file holds the 2.45B student. We checked its checksum before and after infe
 |---|---:|---:|---:|---:|---:|
 | Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
 
-The BF16 CPU comparison has saved 444 of 576 replies. Scores appear after the full file check.
+The BF16 CPU comparison has saved 480 of 576 replies. Scores appear after the full file check.
 
 ### Does writing one letter per step help?
 

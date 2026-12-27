@@ -64,7 +64,9 @@ def store(engine, out):
     model = engine.model
     # One CPU transfer per underlying tensor, respecting tied embeddings.
     state = host_snapshot(model)
-    model.save_pretrained(path, state_dict=state)
+    # Some serializers remove tied aliases in place. Keep every original name
+    # for fingerprinting, sharing the already staged tensors with the writer.
+    model.save_pretrained(path, state_dict=state.copy())
     engine.tok.save_pretrained(path)
     size = sum(f.stat().st_size for f in path.glob("*.safetensors"))
     info = {

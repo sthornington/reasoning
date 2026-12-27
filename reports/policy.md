@@ -893,6 +893,7 @@ The CPU rows use the same cases, source snapshots and protocols with a single sl
 | Independent | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Starting student · Q4 · CPU | 8 | 8 | 7 | 2 | 4 | 1 |
 | Independent | Early route edit · Q4 · CPU | 3 | 3 | 2 | 0 | 5 | 0 |
+| Independent | Early route edit · Q3_K_M · CPU | 22 | 21 | 10 | 1 | 5 | 1 |
 | Supplied | 120B direct | Given | Given | 18 | 6 | — | — |
 | Supplied | 2.63B selected · 1917 | Given | Given | 24 | 12 | 0 | 6 |
 | Supplied | Teacher probabilities · 1917 | Given | Given | 20 | 8 | 0 | 2 |
@@ -913,6 +914,7 @@ The CPU rows use the same cases, source snapshots and protocols with a single sl
 | Supplied | Steps, one pass · Early layers, even stops relabeled · 1917 | Given | Given | 15 | 3 | 4 | 1 |
 | Supplied | Starting student · Q4 · CPU | Given | Given | 17 | 5 | 5 | 4 |
 | Supplied | Early route edit · Q4 · CPU | Given | Given | 13 | 1 | 6 | 1 |
+| Supplied | Early route edit · Q3_K_M · CPU | Given | Given | 12 | 1 | 6 | 1 |
 | Staged | 120B direct | 0 | 0 | 0 | 0 | — | — |
 | Staged | 2.63B selected · 1917 | 11 | 11 | 11 | 2 | 0 | 2 |
 | Staged | Teacher probabilities · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
@@ -933,6 +935,15 @@ The CPU rows use the same cases, source snapshots and protocols with a single sl
 | Staged | Steps, one pass · Early layers, even stops relabeled · 1917 | 11 | 11 | 4 | 0 | 0 | 0 |
 | Staged | Starting student · Q4 · CPU | 21 | 21 | 17 | 6 | 0 | 6 |
 | Staged | Early route edit · Q4 · CPU | 19 | 19 | 15 | 4 | 0 | 4 |
+| Staged | Early route edit · Q3_K_M · CPU | 24 | 24 | 18 | 6 | 0 | 6 |
+
+Each smaller CPU file is compared with its own Q4_K_M version on individual decisions.
+
+| Model | Format | Mode | Q4 | Smaller | Kept | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|
+| Early route edit | Q3_K_M | Independent | 2 | 10 | 1 | 1 | 9 |
+| Early route edit | Q3_K_M | Supplied | 13 | 12 | 12 | 1 | 0 |
+| Early route edit | Q3_K_M | Staged | 15 | 18 | 13 | 2 | 5 |
 
 ### Does the model copy a placeholder?
 

@@ -246,6 +246,7 @@ def plan():
     from route_memory import jobs as memory_jobs
     from route_projection import jobs as projection_jobs
     from route_protect import jobs as protect_routes
+    from route_restore import jobs as restore_routes
     from route_rollback import job as rollback_job
     from route_suffix import ARMS as SUFFIX_ARMS
     from route_suffix import FMT as SUFFIX_FORMAT
@@ -434,6 +435,7 @@ def plan():
                             fixed.append(suffix_job("weak", SUFFIX_FORMAT))
                             fixed.extend(protect_routes())
                             fixed.append(suffix_job("base", SUFFIX_FORMAT))
+                            fixed.extend(restore_routes())
                             for fmt in SMALL_FORMATS:
                                 fixed.extend(
                                     suffix_job(a, fmt) for a in ("weak", "base")
