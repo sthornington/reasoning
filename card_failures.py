@@ -3,6 +3,7 @@
 from collections import Counter
 
 import card_focus as f
+import channel_deploy
 import display_trial as display
 import distractor_card as d
 import held_rules
@@ -17,6 +18,7 @@ FILES = {
     f.SOURCE: "Before edit",
     **f.ALL,
     **second_width.FILES,
+    **channel_deploy.FILES,
 }
 REASONS = (
     "source",

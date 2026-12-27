@@ -14,9 +14,9 @@ Sorting individual channels by their effect on the teacher’s answers preserved
 | Whole groups, answer sensitivity | 64 | 0 | 0 | 63 | 7 | 24 |
 | Whole groups, activation energy | 64 | 0 | 0 | 64 | 9 | 24 |
 
-Before any edit, the model got 64 rule tokens, eight complete sets and 24 lookup pairs right. After the cut, **all five orders scored zero lookup pairs**. We then used activations from 144 training replies to predict the contribution of the removed channels from those we kept. We folded this prediction into the remaining output weights.
+Before any edit, the model got 64 rule tokens, eight complete sets and 24 lookup pairs right. A permutation preserves the computation in exact arithmetic. Here [sorting alone](reports/cognition.md#does-sorting-individual-channels-protect-the-computation) changed the leading token once in 120 probes for sensitivity, twice for random ordering and never for the other three. After the cut, **all five orders scored zero lookup pairs**. We then used activations from 144 training replies to predict the contribution of the removed channels from those we kept. We folded this prediction into the remaining output weights.
 
-After this repair the strongest result on these probes came from keeping whole groups selected by energy. The sensitivity order preserved more rule behavior without repair. These are first-token results on decoded weights in memory. The smaller files below used a different repair. Complete actions on exported files are the next check for these new edits.
+After this repair the strongest result on these probes came from keeping whole groups selected by energy. The sensitivity order preserved more rule behavior without repair. These are first-token results on decoded weights in memory. The smaller files below used a different repair. We are testing complete actions in [seven independent exports](ACTIVATIONS.md#can-we-deploy-the-individually-sorted-models).
 
 ## What survived at 1.25 GB?
 

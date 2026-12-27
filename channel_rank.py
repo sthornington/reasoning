@@ -96,10 +96,9 @@ def run_at(engine, panels, original, baseline, new):
         base.check_equal(baseline, base.logits(engine, panels))
 
 
-def test_arm(engine, panels, raw, grams, order, key, held):
+def arrange(order, key):
     import torch
 
-    original = base.core.remember(engine)
     if key in SORTS:
         ids = torch.as_tensor(order[key], device="cuda")
     else:
@@ -111,6 +110,14 @@ def test_arm(engine, panels, raw, grams, order, key, held):
             mask[x] = False
             ids.append(torch.cat([x, v[mask]]))
         ids = torch.stack(ids)
+    return ids
+
+
+def test_arm(engine, panels, raw, grams, order, key, held):
+    import torch
+
+    original = base.core.remember(engine)
+    ids = arrange(order, key)
     arranged = reorder(original, ids)
     full = run_at(engine, panels, original, raw, arranged)
     keep, omitted = ids[:, : s.WIDTH], ids[:, s.WIDTH :]

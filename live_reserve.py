@@ -11,6 +11,7 @@ from functools import lru_cache
 import answer_reserve as reserve
 import block_cut as cut
 import card_focus
+import channel_deploy as ranked
 import code_fit as codes
 import contrast_width as contrast
 import ffn_order
@@ -85,6 +86,7 @@ ADAPTED = {
     **gains.FILES,
     **FOCUS,
     **slim.FILES,
+    **ranked.FILES,
 }
 STUDENTS.update(dict.fromkeys(ADAPTED, trained.SOURCE))
 
@@ -435,6 +437,8 @@ def trials(policies):
                     gains.cmd.BARE if role == "cmd-tight" else gains.cmd.TOKEN,
                 )
             )
+        elif role in ranked.FILES:
+            requires.append(ranked.DONE)
         elif role in slim.FILES:
             requires.append(slim.completed(role))
         elif role in FOCUS:
@@ -469,7 +473,9 @@ def trials(policies):
         elif role in ADAPTED:
             import held_rules as rules
 
-            if role in slim.FILES:
+            if role in ranked.FILES:
+                ref = slim.SOURCE
+            elif role in slim.FILES:
                 ref = slim.REPAIR.get(role, slim.SOURCE)
             elif role in FOCUS:
                 ref = card_focus.SOURCE

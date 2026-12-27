@@ -4,6 +4,7 @@ from statistics import mean
 
 import block_cut as removal
 import card_focus
+import channel_deploy
 import command_row
 import held_rules as r
 import held_sources as h
@@ -25,6 +26,7 @@ LABELS = {
     **norm_transfer.FILES,
     **card_focus.ALL,
     **second_width.FILES,
+    **channel_deploy.FILES,
 }
 
 
@@ -277,6 +279,7 @@ def retained(seen, maps):
         **dict.fromkeys(card_focus.ALL, card_focus.SOURCE),
         **dict.fromkeys(second_width.RAW, second_width.SOURCE),
         **second_width.REPAIR,
+        **dict.fromkeys(channel_deploy.FILES, second_width.SOURCE),
     }
     records = []
     for k, parent in parents.items():

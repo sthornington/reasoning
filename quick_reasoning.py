@@ -26,6 +26,7 @@ FILES = {
     "gain-after": "All sorted, refitted",
     **f.TRAINED,
     **second_width.FILES,
+    **live.ranked.FILES,
 }
 PARENTS = {
     "distilled-plain": f.e.TRAINED,
@@ -38,6 +39,7 @@ PARENTS = {
     f.n.TEACHER: "cut-joint",
     **dict.fromkeys(second_width.RAW, f.SOURCE),
     **second_width.REPAIR,
+    **dict.fromkeys(live.ranked.FILES, f.SOURCE),
 }
 
 

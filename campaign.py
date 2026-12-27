@@ -198,7 +198,14 @@ def order_followups(early_layouts, trimmed):
         for j in display.jobs(display.LONG)
     }
     yield from reserve(
-        (early_layouts[0], *parents, *primary, *live.FOCUS, *live.slim.FILES)
+        (
+            early_layouts[0],
+            *parents,
+            *primary,
+            *live.FOCUS,
+            *live.slim.FILES,
+            *live.ranked.FILES,
+        )
     )
     yield from gains.jobs(mixed=True)
     for control in display.CONTROLS:
@@ -230,6 +237,7 @@ def plan():
     import block_trial
     import card_focus
     import card_practice
+    import channel_deploy
     import channel_order
     import channel_rank
     import code_deploy
@@ -851,6 +859,7 @@ def plan():
                             fixed.extend(direct_pairs[1:])
                             fixed.extend(second_width.jobs())
                             fixed.append(channel_rank.job())
+                            fixed.extend(channel_deploy.jobs())
                             # Recover the 768-token reasoning comparisons before
                             # spending more updates on short catalog responses.
                             early_live_orders = {

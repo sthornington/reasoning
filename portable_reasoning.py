@@ -185,6 +185,12 @@ class Portable:
 
 
 def export_info(name, fmt):
+    if fmt.startswith("rank-"):
+        import channel_deploy as ranked
+
+        if name != ranked.b.o.t.SOURCE:
+            raise ValueError("Wrong base model for ranked export")
+        return ranked.checked(fmt)
     if fmt.startswith("slim-"):
         import second_width as slim
 

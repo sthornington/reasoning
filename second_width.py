@@ -344,6 +344,32 @@ def checked(k):
     return meta
 
 
+def trials(k, built, parent):
+    from campaign import Work
+
+    for label, panel in (("rules", n.cmd.rules), ("records", n.h)):
+        yield Work(
+            k + "-" + label + "-direct",
+            panel.marker(k, "direct"),
+            (
+                "flock",
+                ".local/gpu.lock",
+                ".local/research-tools/bin/python",
+                "-u",
+                "memory_watch.py",
+                "block_trial.py",
+                k,
+                label,
+                "direct",
+            ),
+            (
+                built,
+                panel.marker(parent, "direct"),
+                panel.marker("teacher", "direct"),
+            ),
+        )
+
+
 def jobs():
     from campaign import Work
 
@@ -361,27 +387,7 @@ def jobs():
                 ("./torch-run", "second_width.py", k),
                 (DONE,),
             )
-        for label, panel in (("rules", n.cmd.rules), ("records", n.h)):
-            yield Work(
-                k + "-" + label + "-direct",
-                panel.marker(k, "direct"),
-                (
-                    "flock",
-                    ".local/gpu.lock",
-                    ".local/research-tools/bin/python",
-                    "-u",
-                    "memory_watch.py",
-                    "block_trial.py",
-                    k,
-                    label,
-                    "direct",
-                ),
-                (
-                    completed(k),
-                    panel.marker(REPAIR.get(k, SOURCE), "direct"),
-                    panel.marker("teacher", "direct"),
-                ),
-            )
+        yield from trials(k, completed(k), REPAIR.get(k, SOURCE))
     yield Work(
         "second-width-cpu",
         TIMING,

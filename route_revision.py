@@ -170,11 +170,17 @@ def fingerprint(k):
 
 
 def _fingerprint(k):
+    if k.startswith("rank-"):
+        import channel_deploy
+
+        return channel_deploy.checked(k)["sha256"]
     if k.startswith("slim-"):
         import second_width
+
         return second_width.checked(k)["sha256"]
     if k.startswith("focus-"):
         import card_focus
+
         return card_focus.info(k)["sha256"]
     if k.startswith("gain-"):
         import norm_transfer
@@ -247,11 +253,17 @@ def teacher():
 
 
 def student_file(k):
+    if k.startswith("rank-"):
+        import channel_deploy
+
+        return channel_deploy.path(k)
     if k.startswith("slim-"):
         import second_width
+
         return second_width.path(k)
     if k.startswith("focus-"):
         import card_focus
+
         return card_focus.path(k)
     if k.startswith("gain-"):
         import norm_transfer
