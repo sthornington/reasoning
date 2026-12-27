@@ -6,6 +6,7 @@ import block_cut as removal
 import command_row
 import held_rules as r
 import held_sources as h
+import norm_transfer
 import order_effect
 from choice_report import NEEDS, summary
 from condition_report import interval
@@ -14,7 +15,13 @@ from trained_report import overlap
 from width_study import read
 
 Q4 = h.e.TRAINED
-LABELS = {**h.MODELS, **removal.ALL, **command_row.LABELS, **order_effect.FILES}
+LABELS = {
+    **h.MODELS,
+    **removal.ALL,
+    **command_row.LABELS,
+    **order_effect.FILES,
+    **norm_transfer.FILES,
+}
 
 
 def delta(source, candidate, n, group=1):
@@ -48,7 +55,7 @@ def costs(k, limit, phase, mark):
 
 def report():
     tools, changes, rules, selection, resources = [], [], [], [], []
-    catalog, usage = [], []
+    catalog, usage, retention = [], [], []
     for mode, limit in h.e.pr.MODES.items():
         seen = {
             k: summary(h.checked(k, mode), h.questions())
@@ -56,6 +63,8 @@ def report():
             if h.marker(k, mode).exists()
         }
         maps = {k: r.checked(k, mode) for k in LABELS if r.marker(k, mode).exists()}
+        if mode == "direct":
+            retention = retained(seen, maps)
         for k, d in seen.items():
             web = d["web"]
             joint = web[-1] & d["read"][-1]
@@ -199,6 +208,7 @@ def report():
         "|---:|---|---:|---:|---:|---:|---:|",
         *usage,
         "",
+        *retention,
     ]
     if rules:
         out += [
@@ -245,3 +255,48 @@ def report():
             "",
         ]
     return out
+
+
+def retained(seen, maps):
+    def valid(d):
+        return set.union(*(q[3] for q in d.values()))
+
+    parents = {
+        **{
+            k: source
+            for family in command_row.STUDIES.values()
+            for source, files in family.items()
+            for k in files
+        },
+        **dict.fromkeys(norm_transfer.FILES, norm_transfer.SOURCE),
+    }
+    records = []
+    for k, parent in parents.items():
+        if not {k, parent, "teacher"} <= seen.keys() & maps.keys():
+            continue
+        a, z = valid(seen[parent]), valid(seen[k])
+        ref, current = maps[parent][1], maps[k][1]
+        records.append(
+            row(
+                LABELS[parent],
+                LABELS[k],
+                len(z),
+                *overlap(a, z),
+                len(valid(seen["teacher"]) - z),
+                len(current),
+                *overlap(ref, current),
+                len(maps["teacher"][1] - current),
+            )
+        )
+    if not records:
+        return []
+    return [
+        "### Which previous successes did each edit preserve?",
+        "",
+        "Each side compares exactly the same questions at 24 tokens per reply. Evidence counts individual answers that used exactly the required sources, out of 96. Starts count complete six-answer sets out of 48. Kept, Lost and New compare to the immediate parent. Missed counts direct teacher successes lost by the candidate. The direct teacher solved only two complete rule starts. The longer teacher solved all 48.",
+        "",
+        "| Parent | File | Evidence | Kept | Lost | New | Missed | Starts | Kept | Lost | New | Missed |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *records,
+        "",
+    ]

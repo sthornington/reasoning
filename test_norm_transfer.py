@@ -1,0 +1,79 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import torch
+
+import norm_transfer as n
+
+
+class Gains(unittest.TestCase):
+    def test_equal_weight_of_domains_and_replies(self):
+        loss = torch.tensor([1.0, 1.0, 7.0, 9.0, 2.0, 2.0])
+        idx = torch.tensor([0, 0, 1, 1, 2, 2])
+        self.assertAlmostEqual(float(n.objective(loss, idx, 3, 2)), 3.25)
+        short = torch.tensor([1.0, 7.0, 9.0, 2.0])
+        self.assertAlmostEqual(
+            float(n.objective(short, torch.tensor([0, 1, 1, 2]), 3, 2)), 3.25
+        )
+        self.assertRaises(ValueError, n.objective, loss, idx, 3, 3)
+
+    def test_schedule_and_conditions(self):
+        for epoch in range(3):
+            batches = n.schedule(epoch)
+            self.assertEqual(len(batches), 24)
+            self.assertEqual(sorted(i for b in batches for i in b), list(range(478)))
+            for b in batches:
+                self.assertTrue(all(i < 288 for i in b[:12]))
+                self.assertTrue(all(i >= 288 for i in b[12:]))
+        self.assertNotEqual(n.schedule(1), n.schedule(2))
+        self.assertRaises(ValueError, n.path, "cmd-short")
+        self.assertEqual(len(list(n.jobs())), 10)
+        import live_reserve as l
+
+        self.assertEqual(len(list(l.trials((k, "reserve") for k in l.ADAPTED))), 6)
+        self.assertEqual({l.portable_format(k) for k in l.ADAPTED}, set(l.ADAPTED))
+
+    def test_trainable_and_interventions_restore(self):
+        layer = torch.nn.RMSNorm(4)
+        layer.requires_grad_(False)
+        modules = {"blk.0.ffn_norm.weight": layer}
+        x = torch.tensor([[2.0, 3.0, 1.0, 9.0], [4.0, 8.0, 6.0, 5.0]])
+        ref = layer(x)
+        with n.trainable(modules) as params:
+            layer(x).sum().backward()
+            self.assertTrue((params[0].grad > 0).all())
+            params[0].data.copy_(torch.tensor([-3.0, -1.0, 1.0, 3.0]))
+            expected = layer(x).detach()
+            gain = {key: w.weight.detach().clone() for key, w in modules.items()}
+        self.assertTrue(torch.equal(layer(x), ref))
+        self.assertEqual(n.subset(gain, "gain-attn"), {})
+        self.assertEqual(list(n.subset(gain, "gain-ffn")), list(modules))
+        for active in (True, False):
+            with (
+                self.assertRaises(RuntimeError),
+                torch.no_grad(),
+                n.apply(modules, gain, activations=active),
+            ):
+                self.assertTrue(torch.equal(layer(x), expected))
+                raise RuntimeError("abort")
+            self.assertTrue(torch.equal(layer(x), ref))
+            self.assertFalse(layer._forward_hooks)
+
+    def test_only_allowed_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            a = Path(folder) / "original"
+            z = Path(folder) / "changed"
+            a.write_bytes(b"abcdefghi")
+            spans = [(5, b"YY"), (1, b"X")]
+            z.write_bytes(b"aXcdeYYhi")
+            n.equal_outside(a, z, spans)
+            for data in (
+                b"AXcdeYYhi",
+                b"aXcDeYYhi",
+                b"aXcdeYYh",
+                b"aXcdeYYhiz",
+                b"aXcdeYXhi",
+            ):
+                z.write_bytes(data)
+                self.assertRaises(ValueError, n.equal_outside, a, z, spans)

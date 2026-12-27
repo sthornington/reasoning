@@ -185,6 +185,12 @@ class Portable:
 
 
 def export_info(name, fmt):
+    if fmt.startswith(("cmd-","gain-")):
+        import norm_transfer as gains
+
+        if name != gains.b.o.t.SOURCE:
+            raise ValueError("Unexpected scale or command parent")
+        return gains.checked(fmt) if fmt in gains.FILES else gains.cmd.checked(fmt)
     if fmt.startswith("cut-"):
         import block_cut as cut
 

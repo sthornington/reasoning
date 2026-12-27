@@ -233,12 +233,14 @@ def live_results():
     from logic_report import compare_retention, live_scores
     from reasoning_guard_report import TITLES
 
-    if not any(live.path(k, "reserve").exists() for k in s.KEYS):
+    if not live.path(e.SORTED, "reserve").exists() and not any(
+        live.path(k, "reserve").exists() for k in s.KEYS
+    ):
         return []
     reference = live_scores(e.TRAINED, "reserve")[0]
     teacher = live_scores("teacher", "ordinary")[0]
     rows, details = [], []
-    for k, title in {**t.MODELS, **cut.ALL}.items():
+    for k, title in {**t.MODELS, **cut.ALL, **live.ADAPTED}.items():
         if k == "teacher" or not live.path(k, "reserve").exists():
             continue
         actual, data = live_scores(k, "reserve")

@@ -2296,9 +2296,19 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Q3 mean | 0 | 0 | 0 | 8 | 0 | 0 | 11 | 46 |
 | 24 | Joint conditional | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 | 24 | Joint mean | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| 24 | Q3 conditional, no space | 20 | 20 | 8 | 12 | 8 | 0 | 6 | 7 |
+| 24 | Q3 mean, no space | 0 | 0 | 0 | 8 | 0 | 0 | 1 | 12 |
+| 24 | Joint conditional, no space | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 16 |
+| 24 | Joint mean, no space | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
+| 24 | Joint conditional plus stop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint conditional plus mean stop | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Joint, selected again | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Joint, lowest scores | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
 | 24 | Joint, random | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| 24 | Teacher scales | 24 | 24 | 12 | 11 | 11 | 10 | 12 | 0 |
+| 24 | Attention scales | 16 | 15 | 3 | 10 | 3 | 3 | 0 | 0 |
+| 24 | Feed-forward scales | 24 | 22 | 10 | 10 | 10 | 10 | 10 | 0 |
+| 24 | Parent scales | 24 | 22 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2341,12 +2351,32 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Joint conditional | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 24 | Joint mean | Catalog and web | 13 | 0 | 11 | 0 | 0 | 0 | 0 |
 | 24 | Joint mean | Catalog | 1 | 0 | 23 | 0 | 1 | 0 | 0 |
+| 24 | Q3 conditional, no space | Catalog and web | 13 | 0 | 11 | 0 | 13 | 13 | 13 |
+| 24 | Q3 conditional, no space | Catalog | 19 | 0 | 5 | 0 | 19 | 1 | 0 |
+| 24 | Q3 mean, no space | Catalog and web | 14 | 0 | 10 | 0 | 3 | 3 | 3 |
+| 24 | Q3 mean, no space | Catalog | 23 | 0 | 1 | 0 | 23 | 2 | 0 |
+| 24 | Joint conditional, no space | Catalog and web | 7 | 0 | 11 | 6 | 0 | 0 | 0 |
+| 24 | Joint conditional, no space | Catalog | 1 | 0 | 14 | 9 | 1 | 0 | 0 |
+| 24 | Joint mean, no space | Catalog and web | 4 | 0 | 4 | 16 | 0 | 0 | 0 |
+| 24 | Joint mean, no space | Catalog | 3 | 0 | 21 | 0 | 3 | 0 | 0 |
+| 24 | Joint conditional plus stop | Catalog and web | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint conditional plus stop | Catalog | 22 | 0 | 2 | 0 | 22 | 1 | 1 |
+| 24 | Joint conditional plus mean stop | Catalog and web | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint conditional plus mean stop | Catalog | 22 | 0 | 2 | 0 | 22 | 0 | 0 |
 | 24 | Joint, selected again | Catalog and web | 0 | 1 | 22 | 0 | 0 | 0 | 0 |
 | 24 | Joint, selected again | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 24 | Joint, lowest scores | Catalog and web | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 24 | Joint, lowest scores | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 24 | Joint, random | Catalog and web | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 24 | Joint, random | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Teacher scales | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
+| 24 | Teacher scales | Catalog | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Attention scales | Catalog and web | 24 | 0 | 0 | 0 | 2 | 2 | 2 |
+| 24 | Attention scales | Catalog | 7 | 0 | 17 | 0 | 7 | 7 | 7 |
+| 24 | Feed-forward scales | Catalog and web | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Feed-forward scales | Catalog | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Parent scales | Catalog and web | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Parent scales | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2373,10 +2403,41 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | Q3 mean | 184 | 2,194 | 48 | 40 | 0 |
 | 24 | Joint conditional | 96 | 898 | 14 | 14 | 0 |
 | 24 | Joint mean | 189 | 1,246 | 3 | 3 | 0 |
+| 24 | Q3 conditional, no space | 162 | 1,642 | 58 | 57 | 0 |
+| 24 | Q3 mean, no space | 203 | 1,287 | 25 | 22 | 0 |
+| 24 | Joint conditional, no space | 104 | 1,144 | 12 | 12 | 0 |
+| 24 | Joint mean, no space | 158 | 1,441 | 3 | 3 | 0 |
+| 24 | Joint conditional plus stop | 143 | 809 | 8 | 8 | 0 |
+| 24 | Joint conditional plus mean stop | 143 | 773 | 0 | 0 | 0 |
 | 24 | Joint, selected again | 100 | 1,058 | 4 | 4 | 0 |
 | 24 | Joint, lowest scores | 96 | 896 | 19 | 19 | 0 |
 | 24 | Joint, random | 96 | 914 | 21 | 21 | 0 |
+| 24 | Teacher scales | 192 | 1,688 | 93 | 93 | 9 |
+| 24 | Attention scales | 145 | 1,249 | 46 | 46 | 0 |
+| 24 | Feed-forward scales | 192 | 1,688 | 88 | 88 | 10 |
+| 24 | Parent scales | 144 | 1,509 | 44 | 44 | 0 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
+
+### Which previous successes did each edit preserve?
+
+Each side compares exactly the same questions at 24 tokens per reply. Evidence counts individual answers that used exactly the required sources, out of 96. Starts count complete six-answer sets out of 48. Kept, Lost and New compare to the immediate parent. Missed counts direct teacher successes lost by the candidate. The direct teacher solved only two complete rule starts. The longer teacher solved all 48.
+
+| Parent | File | Evidence | Kept | Lost | New | Missed | Starts | Kept | Lost | New | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Q3 selected nineteen | Q3 conditional | 58 | 37 | 7 | 21 | 12 | 34 | 34 | 0 | 0 | 0 |
+| Q3 selected nineteen | Q3 mean | 40 | 17 | 27 | 23 | 29 | 34 | 34 | 0 | 0 | 0 |
+| Joint contributions | Joint conditional | 14 | 12 | 0 | 2 | 51 | 5 | 5 | 0 | 0 | 2 |
+| Joint contributions | Joint mean | 3 | 3 | 9 | 0 | 62 | 5 | 5 | 0 | 0 | 2 |
+| Q3 selected nineteen | Q3 conditional, no space | 57 | 44 | 0 | 13 | 13 | 34 | 34 | 0 | 0 | 0 |
+| Q3 selected nineteen | Q3 mean, no space | 22 | 19 | 25 | 3 | 45 | 34 | 34 | 0 | 0 | 0 |
+| Joint contributions | Joint conditional, no space | 12 | 12 | 0 | 0 | 53 | 5 | 5 | 0 | 0 | 2 |
+| Joint contributions | Joint mean, no space | 3 | 3 | 9 | 0 | 62 | 5 | 5 | 0 | 0 | 2 |
+| Joint conditional | Joint conditional plus stop | 8 | 7 | 7 | 1 | 58 | 5 | 5 | 0 | 0 | 2 |
+| Joint conditional | Joint conditional plus mean stop | 0 | 0 | 14 | 0 | 65 | 5 | 5 | 0 | 0 | 2 |
+| Joint contributions | Teacher scales | 93 | 12 | 0 | 81 | 1 | 25 | 4 | 1 | 21 | 1 |
+| Joint contributions | Attention scales | 46 | 12 | 0 | 34 | 26 | 16 | 4 | 1 | 12 | 2 |
+| Joint contributions | Feed-forward scales | 88 | 12 | 0 | 76 | 0 | 17 | 4 | 1 | 13 | 2 |
+| Joint contributions | Parent scales | 44 | 12 | 0 | 32 | 21 | 29 | 4 | 1 | 25 | 0 |
 
 ### Which rule successes survive on sixteen new maps?
 
@@ -2401,9 +2462,19 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 | 24 | Q3 mean | 259 | 34 | 6 | 0 | 26 | 3 | 8 | 0 |
 | 24 | Joint conditional | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
 | 24 | Joint mean | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
+| 24 | Q3 conditional, no space | 259 | 34 | 6 | 0 | 26 | 3 | 8 | 0 |
+| 24 | Q3 mean, no space | 259 | 34 | 6 | 0 | 26 | 3 | 8 | 0 |
+| 24 | Joint conditional, no space | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
+| 24 | Joint mean, no space | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
+| 24 | Joint conditional plus stop | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
+| 24 | Joint conditional plus mean stop | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
 | 24 | Joint, selected again | 129 | 4 | 0 | 0 | 4 | 25 | 0 | 2 |
 | 24 | Joint, lowest scores | 133 | 2 | 0 | 0 | 2 | 27 | 0 | 2 |
 | 24 | Joint, random | 146 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
+| 24 | Teacher scales | 241 | 25 | 0 | 0 | 17 | 12 | 8 | 1 |
+| 24 | Attention scales | 207 | 16 | 1 | 0 | 13 | 16 | 3 | 2 |
+| 24 | Feed-forward scales | 212 | 17 | 1 | 0 | 15 | 14 | 2 | 2 |
+| 24 | Parent scales | 251 | 29 | 1 | 0 | 20 | 9 | 9 | 0 |
 | 768 | 120B teacher | 288 | 48 | 16 | 0 | – | – | – | – |
 
 ### Do the selected nineteen layers beat random placements?
@@ -2564,6 +2635,54 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | Joint mean | Web | 0 | 10 | 0 |
 | 24 | 120B teacher | Joint mean | Read only | 0 | 10 | 0 |
 | 24 | Trained Q4 | Joint mean | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Q3 conditional, no space | Catalog and web | 4 | 5 | 2 |
+| 24 | Trained Q4 | Q3 conditional, no space | Catalog and web | 0 | 0 | 6 |
+| 24 | 120B teacher | Q3 conditional, no space | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 conditional, no space | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 conditional, no space | Web | 7 | 3 | 1 |
+| 24 | Trained Q4 | Q3 conditional, no space | Web | 7 | 3 | 1 |
+| 24 | 120B teacher | Q3 conditional, no space | Read only | 10 | 0 | 2 |
+| 24 | Trained Q4 | Q3 conditional, no space | Read only | 7 | 0 | 5 |
+| 24 | 120B teacher | Q3 mean, no space | Catalog and web | 1 | 8 | 0 |
+| 24 | Trained Q4 | Q3 mean, no space | Catalog and web | 0 | 0 | 1 |
+| 24 | 120B teacher | Q3 mean, no space | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 mean, no space | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 mean, no space | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Q3 mean, no space | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Q3 mean, no space | Read only | 6 | 4 | 2 |
+| 24 | Trained Q4 | Q3 mean, no space | Read only | 6 | 1 | 2 |
+| 24 | 120B teacher | Joint conditional, no space | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint conditional, no space | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint conditional, no space | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint conditional, no space | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint conditional, no space | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint conditional, no space | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint conditional, no space | Read only | 4 | 6 | 0 |
+| 24 | Trained Q4 | Joint conditional, no space | Read only | 2 | 5 | 2 |
+| 24 | 120B teacher | Joint mean, no space | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint mean, no space | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint mean, no space | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint mean, no space | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint mean, no space | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint mean, no space | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint mean, no space | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint mean, no space | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Joint conditional plus stop | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint conditional plus stop | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint conditional plus stop | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint conditional plus stop | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint conditional plus stop | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint conditional plus stop | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint conditional plus stop | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint conditional plus stop | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Joint conditional plus mean stop | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint conditional plus mean stop | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint conditional plus mean stop | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint conditional plus mean stop | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint conditional plus mean stop | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint conditional plus mean stop | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint conditional plus mean stop | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint conditional plus mean stop | Read only | 0 | 7 | 0 |
 | 24 | 120B teacher | Joint, selected again | Catalog and web | 0 | 9 | 0 |
 | 24 | Trained Q4 | Joint, selected again | Catalog and web | 0 | 0 | 0 |
 | 24 | 120B teacher | Joint, selected again | Catalog | 0 | 0 | 0 |
@@ -2588,6 +2707,38 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | Joint, random | Web | 0 | 10 | 0 |
 | 24 | 120B teacher | Joint, random | Read only | 9 | 1 | 0 |
 | 24 | Trained Q4 | Joint, random | Read only | 4 | 3 | 5 |
+| 24 | 120B teacher | Teacher scales | Catalog and web | 9 | 0 | 3 |
+| 24 | Trained Q4 | Teacher scales | Catalog and web | 0 | 0 | 12 |
+| 24 | 120B teacher | Teacher scales | Catalog | 0 | 0 | 10 |
+| 24 | Trained Q4 | Teacher scales | Catalog | 0 | 0 | 10 |
+| 24 | 120B teacher | Teacher scales | Web | 10 | 0 | 2 |
+| 24 | Trained Q4 | Teacher scales | Web | 10 | 0 | 2 |
+| 24 | 120B teacher | Teacher scales | Read only | 9 | 1 | 2 |
+| 24 | Trained Q4 | Teacher scales | Read only | 6 | 1 | 5 |
+| 24 | 120B teacher | Attention scales | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Attention scales | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Attention scales | Catalog | 0 | 0 | 3 |
+| 24 | Trained Q4 | Attention scales | Catalog | 0 | 0 | 3 |
+| 24 | 120B teacher | Attention scales | Web | 3 | 7 | 0 |
+| 24 | Trained Q4 | Attention scales | Web | 2 | 8 | 1 |
+| 24 | 120B teacher | Attention scales | Read only | 10 | 0 | 0 |
+| 24 | Trained Q4 | Attention scales | Read only | 5 | 2 | 5 |
+| 24 | 120B teacher | Feed-forward scales | Catalog and web | 9 | 0 | 1 |
+| 24 | Trained Q4 | Feed-forward scales | Catalog and web | 0 | 0 | 10 |
+| 24 | 120B teacher | Feed-forward scales | Catalog | 0 | 0 | 10 |
+| 24 | Trained Q4 | Feed-forward scales | Catalog | 0 | 0 | 10 |
+| 24 | 120B teacher | Feed-forward scales | Web | 10 | 0 | 0 |
+| 24 | Trained Q4 | Feed-forward scales | Web | 8 | 2 | 2 |
+| 24 | 120B teacher | Feed-forward scales | Read only | 10 | 0 | 0 |
+| 24 | Trained Q4 | Feed-forward scales | Read only | 5 | 2 | 5 |
+| 24 | 120B teacher | Parent scales | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Parent scales | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Parent scales | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Parent scales | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Parent scales | Web | 10 | 0 | 0 |
+| 24 | Trained Q4 | Parent scales | Web | 8 | 2 | 2 |
+| 24 | 120B teacher | Parent scales | Read only | 10 | 0 | 0 |
+| 24 | Trained Q4 | Parent scales | Read only | 5 | 2 | 5 |
 
 ### How much memory and generation time did each file use?
 
@@ -2611,9 +2762,19 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | Q3 mean | 1,858,489,248 | 1,764.9 | 3,689.8 | 7.08 |
 | 24 | Sources | Joint conditional | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.55 |
 | 24 | Sources | Joint mean | 1,572,387,744 | 1,492.0 | 3,407.9 | 5.83 |
+| 24 | Sources | Q3 conditional, no space | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.22 |
+| 24 | Sources | Q3 mean, no space | 1,858,489,248 | 1,764.9 | 3,689.8 | 7.45 |
+| 24 | Sources | Joint conditional, no space | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.28 |
+| 24 | Sources | Joint mean, no space | 1,572,387,744 | 1,492.0 | 3,407.9 | 6.37 |
+| 24 | Sources | Joint conditional plus stop | 1,572,387,744 | 1,492.0 | 3,407.9 | 3.18 |
+| 24 | Sources | Joint conditional plus mean stop | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.84 |
 | 24 | Sources | Joint, selected again | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.32 |
 | 24 | Sources | Joint, lowest scores | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.44 |
 | 24 | Sources | Joint, random | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.45 |
+| 24 | Sources | Teacher scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.73 |
+| 24 | Sources | Attention scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 3.87 |
+| 24 | Sources | Feed-forward scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
+| 24 | Sources | Parent scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.02 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
@@ -2630,9 +2791,19 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | Q3 mean | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.19 |
 | 24 | Maps | Joint conditional | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.67 |
 | 24 | Maps | Joint mean | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
+| 24 | Maps | Q3 conditional, no space | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.10 |
+| 24 | Maps | Q3 mean, no space | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
+| 24 | Maps | Joint conditional, no space | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.71 |
+| 24 | Maps | Joint mean, no space | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.73 |
+| 24 | Maps | Joint conditional plus stop | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.67 |
+| 24 | Maps | Joint conditional plus mean stop | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.66 |
 | 24 | Maps | Joint, selected again | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.71 |
 | 24 | Maps | Joint, lowest scores | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.67 |
 | 24 | Maps | Joint, random | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.63 |
+| 24 | Maps | Teacher scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.71 |
+| 24 | Maps | Attention scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.75 |
+| 24 | Maps | Feed-forward scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.74 |
+| 24 | Maps | Parent scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
 
 ## Can we remove packed channels from the selected nineteen-layer ordering?
 
@@ -2798,6 +2969,16 @@ Output changes only the final score. Tied reloads the six-bit row for both readi
 | Joint | Joint conditional | Tied | 46 | 48 | 48 | 0 | 0 | 0 | 0 | 1 | 28 / 344 |
 | Joint | Joint mean | Output | 48 | 48 | 48 | 12 | 12 | 12 | 43 | 72 | – |
 | Joint | Joint mean | Tied | 48 | 48 | 48 | 13 | 13 | 13 | 41 | 72 | 3 / 344 |
+| Nineteen, no space | Original | Both | 0 | 48 | 36 | 48 | 36 | 0 | 0 | 0 | – |
+| Nineteen, no space | Q3 conditional, no space | Output | 46 | 48 | 36 | 48 | 36 | 34 | 0 | 0 | – |
+| Nineteen, no space | Q3 conditional, no space | Tied | 46 | 48 | 33 | 48 | 33 | 33 | 0 | 0 | 3 / 344 |
+| Nineteen, no space | Q3 mean, no space | Output | 48 | 48 | 36 | 48 | 36 | 36 | 28 | 45 | – |
+| Nineteen, no space | Q3 mean, no space | Tied | 48 | 48 | 36 | 48 | 36 | 36 | 28 | 45 | 0 / 344 |
+| Joint, no space | Original | Both | 0 | 48 | 48 | 16 | 16 | 0 | 0 | 0 | – |
+| Joint, no space | Joint conditional, no space | Output | 47 | 48 | 48 | 16 | 16 | 15 | 0 | 0 | – |
+| Joint, no space | Joint conditional, no space | Tied | 47 | 39 | 48 | 4 | 4 | 4 | 0 | 0 | 31 / 344 |
+| Joint, no space | Joint mean, no space | Output | 48 | 48 | 48 | 8 | 8 | 8 | 42 | 72 | – |
+| Joint, no space | Joint mean, no space | Tied | 48 | 48 | 48 | 6 | 6 | 6 | 42 | 72 | 3 / 344 |
 | Joint conditional | Original | Both | 46 | 48 | 48 | 0 | 0 | 0 | 0 | 1 | – |
 | Joint conditional | Joint conditional plus stop | Output | 46 | 48 | 48 | 48 | 48 | 46 | 0 | 1 | – |
 | Joint conditional | Joint conditional plus stop | Tied | 46 | 48 | 48 | 48 | 48 | 46 | 0 | 1 | 0 / 344 |
@@ -2820,6 +3001,25 @@ The prediction sums changes from switching layers individually. Actual tests all
 | Second | Joint, selected again | 3 | +0.890 | +1.056 | 3 | -0.486 | -0.008 | 16 | 0.00000 |
 | Second | Joint, lowest scores | 7 | -4.788 | -0.781 | 0 | -3.024 | -1.596 | 10 | 0.00000 |
 | Second | Joint, random | 4 | -1.756 | -1.175 | 0 | -0.415 | +0.265 | 22 | 0.00000 |
+
+## Can changing normalization gains recover several skills together?
+
+Start from the unedited 2.69B joint reduction. Use 288 teacher rule answers and 190 decisions from 95 complete teacher tool sessions. The [scale study](ACTIVATIONS.md#can-changing-activation-scales-repair-several-skills-together) keeps every other weight and the exact file length fixed. The parent control uses the uncut model's preferred token at the same teacher prefixes. Agreement counts training labels shared with the teacher. The three columns are mean training losses against each run's own labels.
+
+| Supervision | Agreement | Pass 1 | Pass 2 | Pass 3 |
+|---|---:|---:|---:|---:|
+| Teacher scales | 2262 / 2262 | 0.1996 | 0.0213 | 0.0108 |
+| Parent scales | 2175 / 2262 | 0.2286 | 0.0573 | 0.0290 |
+
+The first panel and second panel each have twelve lookup comparisons and 36 rule answers in six sets. Each checks the first token only. Attention and feed-forward rows apply parts of the same teacher fit. The control fits both sets of gains. The last two columns compare scaling activations with reloading the actual vectors, over 120 first-token distributions. Gap is the maximum absolute logit difference. Changes count top-token disagreements. Both rollbacks must recover the starting logits.
+
+| File | Vectors | Gains changed | Lookup A | Rules A | Sets A | Lookup B | Rules B | Sets B | Gap | Changes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Joint reduction | 0 | 0 | 0 | 16 | 0 | 0 | 13 | 0 | – | – |
+| Teacher scales | 52 | 151,579 | 12 | 28 | 3 | 12 | 30 | 4 | 0.00000 | 0 |
+| Attention scales | 26 | 75,901 | 11 | 26 | 2 | 12 | 27 | 1 | 0.00000 | 0 |
+| Feed-forward scales | 26 | 75,678 | 12 | 21 | 0 | 12 | 28 | 2 | 0.00000 | 0 |
+| Parent scales | 52 | 150,936 | 12 | 29 | 3 | 12 | 30 | 4 | 0.00000 | 0 |
 
 ## Why do logic decisions still fail?
 

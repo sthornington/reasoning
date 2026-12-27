@@ -1,5 +1,36 @@
 # Can the student conserve reasoning and tool use?
 
+After a targeted weight edit, our 1.57 GB student solved 93 of 96 evidence tasks and 25 of 48 rule starts. The 120B teacher solved 93 evidence tasks and all 48 starts with more time. Their successes differed on six evidence questions.
+
+## Can a 1.57 GB file recover reasoning after removal?
+
+**Refitting only the normalization scales improved the 2.69B student's evidence score from 12 to 93 of 96 and its rule score from 5 to 25 of 48.** These are complete generated answers from the reloaded file. The file still occupies 1,572,387,744 bytes. The comparison uses another year's observations and different maps from the training set. We had already seen results from these test families while developing earlier models.
+
+| Model | Tokens per turn | Minimal /96 | Two-step /12 | Card only missing /12 | Web only missing /12 | Reading /12 | Starts /48 | Whole maps /16 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 24 | 65 | 9 | 0 | 10 | 10 | 2 | 0 |
+| 120B teacher | 768 | 93 | 12 | 9 | 12 | 12 | 48 | 16 |
+| Organized 3.22B plus padding | 24 | 44 | 0 | 0 | 8 | 12 | 34 | 6 |
+| 2.69B joint reduction | 24 | 12 | 0 | 0 | 0 | 4 | 5 | 0 |
+| 2.69B attention scales | 24 | 46 | 0 | 3 | 3 | 10 | 16 | 1 |
+| 2.69B feed-forward scales | 24 | 88 | 10 | 10 | 10 | 10 | 17 | 1 |
+| 2.69B both scales, 120B targets | 24 | 93 | 12 | 10 | 12 | 11 | 25 | 0 |
+| 2.69B both scales, parent targets | 24 | 44 | 0 | 0 | 10 | 10 | 29 | 1 |
+
+Minimal requires the right evidence, exactly the necessary calls and a correct answer. Each of the four source columns counts exhibits passing both opposite comparisons. A rule start requires six correct replies. A whole map requires eighteen.
+
+The equal totals of 93 conceal **three teacher successes lost and three gained** against the longer teacher run. The student missed one success of the direct teacher and added 29. It kept all twelve evidence successes of its reduced starting point. On rules it kept four starts, lost one and gained 21. Compared with the organized 3.22B student it kept 18 starts, lost 16 and gained seven. It completed no entire map. We have a useful repair on this development panel and a remaining gap in unaided reasoning.
+
+We used 190 decisions from successful 120B tool sessions and 288 verified rule answers to adjust how strongly each residual channel enters attention and the feed-forward network. The [full edit](reports/cognition.md#can-changing-normalization-gains-recover-several-skills-together) changed 151,579 existing scale values. Every other byte stayed fixed. After reloading, all 120 first-token score vectors matched the corresponding activation intervention exactly. The attention and feed-forward rows above apply the two halves of that same fit separately.
+
+The 478 training prompts had no exact matches among 480 held-out tool states and rule questions. All three 2.69B files with either the original scales or a full scale fit used 3,408 MiB of GPU buffers on the GB10. The 120B-guided model spent 4.73 seconds generating 192 replies in the evidence test. The unedited version spent 2.45 seconds on just 96 replies, with no successful lookups. This is time spent on different amounts of work. It excludes startup and the evidence services.
+
+**Only 87 of 2,262 next-token targets differed in the training control.** We gave the original, uncut Q3 student the same prefixes, including earlier tokens in each teacher reply. We used its preferred next token at each position and repeated the fit with the same batches and learning schedule. With the 120B targets the model gained 50 evidence successes over this control and lost one. On rule starts it gained one and lost five. The control also saw teacher histories, so this comparison isolates the choice of next-token labels. It does not measure the value of the entire teacher data collection.
+
+The [next comparison](ACTIVATIONS.md#will-the-decision-follow-a-changed-record-for-the-same-question) gives the same question to two versions of a catalog. A changed month should reverse some decisions and leave others fixed. We also test an unrelated card, independent reasoning and games. These are necessary checks before drawing conclusions about the capability we retained.
+
+## Earlier reduction to 1.26 GB
+
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
 ## Can we physically shrink the sorted student?
@@ -35,8 +66,12 @@ We [switched one layer at a time](reports/cognition.md#does-selecting-layers-aga
 | Organized Q3 | 0 | 0 | 8 | 12 | 34 | 44 |
 | Conditional edit | 9 | 0 | 5 | 12 | 34 | 58 |
 | Mean direction | 11 | 0 | 0 | 8 | 34 | 40 |
+| Conditional, no space | 6 | 0 | 8 | 12 | 34 | 57 |
+| Mean direction, no space | 1 | 0 | 0 | 8 | 34 | 22 |
 
-The conditional edit preserved exactly the same 34 rule starts and all twelve reading pairs. With only the card missing, it asked for the right card on 23 of 24 trials, then ran out of tokens on 21 of those. The direct teacher also scored zero complete pairs there because it requested the observation again. Its 21 grounded answers included redundant calls.
+**The second spelling kept all 44 prior successes and gained 13.** With no leading space the first piece of the catalog command occurs in none of the 382 training and evaluation prompts. Editing it therefore leaves the input embeddings unchanged until the student generates that token. This version gained six complete two-step pairs and one additional correct answer. It retained the [same 34 complete rule starts](reports/cognition.md#which-previous-successes-did-each-edit-preserve). The spelling also changes the learned direction and the size of the correction, so the difference cannot be attributed solely to input effects.
+
+The initial conditional edit preserved exactly the same 34 rule starts and all twelve reading pairs. With only the card missing, it asked for the right card on 23 of 24 trials, then ran out of tokens on 21 of those. The direct teacher also scored zero complete pairs there because it requested the observation again. Its 21 grounded answers included redundant calls.
 
 The [one-row test](reports/cognition.md#can-one-weight-row-restore-a-missing-catalog-request) explains why a small change could matter. Given the first piece of the command, the unedited student already predicted every remaining piece on 47 of 48 questions. It never started that command unaided. The training signal came from 47 successful 120B requests on other exhibits. It targeted only the first token. The edit used the student's last hidden states to raise that token when the card was missing and leave its score alone in other situations. We changed only a single 2,520-byte row of a shared input and output table. The file stayed the same size.
 
@@ -53,7 +88,7 @@ The reduced 2.69B model still completed zero two-step pairs after the conditiona
 | First token and conditional stop | 46 | 0 | 0 | 5 |
 | First token and mean stop | 46 | 0 | 0 | 5 |
 
-The same number of requests succeeded with the mean stop control. Neither version preserved reading. We are also testing [an equivalent command spelling](ACTIVATIONS.md#does-reading-the-edited-token-account-for-collateral-losses) whose first token appears in none of the input prompts.
+The same number of requests succeeded with the mean stop control. Neither version preserved reading. With the [alternate spelling](ACTIVATIONS.md#does-reading-the-edited-token-account-for-collateral-losses), the 2.69B model completed the same number of individual evidence tasks as its original file, twelve of 96.
 
 ## Does the sorting result survive fresh tests?
 

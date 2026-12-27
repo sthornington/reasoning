@@ -215,6 +215,7 @@ def plan():
     import long_routes
     import matched_positions
     import moving_revision
+    import norm_transfer
     import order_deploy
     import order_effect
     import order_storage
@@ -226,6 +227,7 @@ def plan():
     import prefix_effect
     import prefix_fit
     import prefix_interactions
+    import record_swap
     import residual_deploy
     import residual_probe
     import route_revision
@@ -788,7 +790,11 @@ def plan():
                             fixed.extend(order_effect.jobs())
                             fixed.extend(command_row.jobs(command_row.EOS))
                             fixed.extend(command_row.jobs(command_row.BARE))
-                            fixed.extend(distractor_card.jobs())
+                            fixed.extend(norm_transfer.jobs())
+                            distractors = list(distractor_card.jobs())
+                            fixed.append(distractors[0])
+                            fixed.extend(record_swap.jobs())
+                            fixed.extend(distractors[1:])
                             sorted_reference = "live-distilled-energy-reserve"
                             fixed.extend(
                                 j for j in trained if j.key == sorted_reference
@@ -797,6 +803,16 @@ def plan():
                             fixed.extend(
                                 live_reserve.trials(
                                     (k, "reserve") for k in early_layouts
+                                )
+                            )
+                            fixed.extend(
+                                live_reserve.trials(
+                                    (k, "reserve")
+                                    for k in (
+                                        *live_reserve.COMMANDS,
+                                        norm_transfer.SOURCE,
+                                        *norm_transfer.FILES,
+                                    )
                                 )
                             )
                             fixed.extend(
@@ -846,7 +862,9 @@ def plan():
                             )
                             fixed.extend(
                                 live_reserve.trials(
-                                    (k, "reserve") for k in block_trial.b.ALL
+                                    (k, "reserve")
+                                    for k in block_trial.b.ALL
+                                    if k != norm_transfer.SOURCE
                                 )
                             )
                             fixed.extend(source_trial.long_jobs())

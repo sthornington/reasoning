@@ -72,6 +72,7 @@ def screen():
     from deadline_extension import report as extended_deadlines
     from depth_report import results as stops
     from distractor_card import report as check_distractor
+    from gain_report import report as gains
     from held_report import report as new_records
     from live_reserve_report import report as live_answers
     from logic_report import report as logic_checks
@@ -80,6 +81,7 @@ def screen():
     from prefix_interactions import report as joint_responses
     from prefix_report import report as premise_effects
     from reasoning_guard_report import results as guarded
+    from record_swap import report as changed_records
     from relay_report import results as relay
     from reserved_replay import report as endings
     from residual_report import report as correction
@@ -270,6 +272,8 @@ def screen():
             *source_map_results(),
             *new_records(),
             *packed_removal(),
+            *gains(),
+            *changed_records(),
             *check_distractor(),
             *logic_checks(),
             *route_budgets(),

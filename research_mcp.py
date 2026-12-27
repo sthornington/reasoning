@@ -195,8 +195,16 @@ if __name__ == "__main__":
     from mcp.server.fastmcp import FastMCP
 
     from held_catalog import lookup_card
+    from swapped_catalog import lookup_edition
 
     server = FastMCP("Reasoning Lab reference tools", log_level="WARNING")
-    for tool in (search_facts, search_web, search_papers, peak_event, lookup_card):
+    for tool in (
+        search_facts,
+        search_web,
+        search_papers,
+        peak_event,
+        lookup_card,
+        lookup_edition,
+    ):
         server.add_tool(tool)
     server.run(transport="stdio")

@@ -118,7 +118,7 @@ def select(effects):
     }
 
 
-def prepare(tok):
+def prepare(tok, panel=paired):
     import torch
 
     ids = {
@@ -129,7 +129,7 @@ def prepare(tok):
         raise ValueError("Changed command tokens")
     data = {}
     for k in SPLITS:
-        encoded = e.pr.tokenize(tok, paired(k))["direct"]
+        encoded = e.pr.tokenize(tok, panel(k))["direct"]
         size = max(map(len, encoded))
         mat = torch.tensor(
             [x + [tok.pad_token_id] * (size - len(x)) for x in encoded], device="cuda"

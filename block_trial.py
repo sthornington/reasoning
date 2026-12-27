@@ -73,11 +73,19 @@ def jobs():
 
 if __name__ == "__main__":
     import command_row
+    import norm_transfer
     import order_effect
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "key", choices=("cpu", *b.ALL, *command_row.LABELS, *order_effect.FILES)
+        "key",
+        choices=(
+            "cpu",
+            *b.ALL,
+            *command_row.LABELS,
+            *order_effect.FILES,
+            *norm_transfer.FILES,
+        ),
     )
     parser.add_argument("study", nargs="?", choices=("records", "rules"))
     parser.add_argument("mode", nargs="?", choices=e.pr.MODES)

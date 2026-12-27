@@ -142,6 +142,10 @@ def marker(k, mode):
 
 
 def fingerprint(k):
+    if k.startswith("gain-"):
+        import norm_transfer
+
+        return norm_transfer.checked(k)["sha256"]
     if k.startswith("place-"):
         import order_effect
 
@@ -209,6 +213,10 @@ def teacher():
 
 
 def student_file(k):
+    if k.startswith("gain-"):
+        import norm_transfer
+
+        return norm_transfer.path(k)
     if k.startswith("place-"):
         import order_effect
 

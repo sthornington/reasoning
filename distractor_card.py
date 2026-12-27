@@ -3,6 +3,7 @@
 import argparse
 
 import command_row as c
+import norm_transfer as gains
 from choice_report import summary
 from inquiry import write
 from skills_probe import digest
@@ -10,7 +11,13 @@ from width_study import read
 
 h, e = c.h, c.e
 MODE = "direct"
-FILES = {"teacher": "120B", c.LEAD: "Selected nineteen", c.SMALL: "Joint", **c.LABELS}
+FILES = {
+    "teacher": "120B",
+    c.LEAD: "Selected nineteen",
+    c.SMALL: "Joint",
+    **c.LABELS,
+    **gains.FILES,
+}
 ROOT = h.ROOT / "different-card"
 
 
@@ -78,7 +85,10 @@ def save(k, rows, resources):
 async def teacher(engine, k, meta):
     if k != "teacher":
         raise ValueError("Teacher required")
+    import record_swap
+
     save(k, await evaluate(engine, MODE), {})
+    await record_swap.teacher(engine, k, meta)
 
 
 def jobs():

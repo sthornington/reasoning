@@ -16,6 +16,7 @@ import ffn_order
 import ffn_residual
 import ffn_response
 import logic_patch
+import norm_transfer as gains
 import portable_reasoning as pr
 import prefix_fit
 import selective_deploy as selective
@@ -75,6 +76,9 @@ STUDENTS.update(dict.fromkeys(codes.KEYS, trained.SOURCE))
 STUDENTS.update(dict.fromkeys(routing.KEYS, trained.SOURCE))
 STUDENTS.update(dict.fromkeys(layout.KEYS, trained.SOURCE))
 STUDENTS.update(dict.fromkeys(cut.ALL, trained.SOURCE))
+COMMANDS = ("cmd-tight", "cmd-contrast")
+ADAPTED = {**{k: gains.cmd.LABELS[k] for k in COMMANDS}, **gains.FILES}
+STUDENTS.update(dict.fromkeys(ADAPTED, trained.SOURCE))
 
 
 def portable_format(role):
@@ -84,6 +88,7 @@ def portable_format(role):
         or role in routing.KEYS
         or role in layout.KEYS
         or role in cut.ALL
+        or role in ADAPTED
     ):
         return role
     if role not in STUDENTS:
@@ -415,7 +420,17 @@ def trials(policies):
             else ("flock", ".local/gpu.lock", "python3", "-u", "memory_watch.py")
         )
         requires = [INPUTS]
-        if not leader:
+        if role in COMMANDS:
+            requires.append(
+                gains.cmd.marker(
+                    cut.SOURCE,
+                    gains.cmd.BARE if role == "cmd-tight" else gains.cmd.TOKEN,
+                )
+            )
+        elif role in gains.FILES:
+            arm = next(k for k, files in gains.GROUPS.items() if role in files)
+            requires.append(gains.marker(arm))
+        elif not leader:
             requires.append(
                 LAB / STUDENTS[role] / "portable" / (portable_format(role) + ".json")
             )
@@ -435,6 +450,17 @@ def trials(policies):
                     path("teacher", "ordinary"),
                     logic_deploy.path(source, arm, "reserve"),
                     logic_deploy.tools.done(logic_deploy.key(source, arm)),
+                ]
+            )
+        elif role in ADAPTED:
+            import held_rules as rules
+
+            ref = cut.SOURCE if role in COMMANDS else gains.SOURCE
+            requires.extend(
+                [
+                    rules.marker(role, "direct"),
+                    path(ref, "reserve"),
+                    path("teacher", "ordinary"),
                 ]
             )
         elif role in cut.ALL:
@@ -542,6 +568,7 @@ if __name__ == "__main__":
             *routing.KEYS,
             *layout.KEYS,
             *cut.ALL,
+            *ADAPTED,
         ),
     )
     p.add_argument("mode", choices=MODES, nargs="?")
