@@ -188,6 +188,9 @@ def plan():
     import bit_export
     import bit_map
     import bit_patch
+    import block_cpu
+    import block_response
+    import block_trial
     import channel_order
     import code_deploy
     import code_fit
@@ -765,6 +768,15 @@ def plan():
                             fixed.extend(
                                 j for j in records if j.key.endswith("-teacher")
                             )
+                            trimmed = list(block_trial.jobs())
+                            fixed.extend(
+                                j
+                                for j in trimmed
+                                if not j.key.endswith("-deliberating")
+                            )
+                            fixed.append(block_cpu.job())
+                            fixed.append(block_cpu.gpu_job())
+                            fixed.append(block_response.job())
                             sorted_reference = "live-distilled-energy-reserve"
                             fixed.extend(
                                 j for j in trained if j.key == sorted_reference
@@ -815,6 +827,14 @@ def plan():
                                         *source_trial.layout.KEYS,
                                     )
                                     if k not in early_layouts
+                                )
+                            )
+                            fixed.extend(
+                                j for j in trimmed if j.key.endswith("-deliberating")
+                            )
+                            fixed.extend(
+                                live_reserve.trials(
+                                    (k, "reserve") for k in block_trial.b.KEYS
                                 )
                             )
                             fixed.extend(source_trial.long_jobs())

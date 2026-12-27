@@ -2027,17 +2027,23 @@ Each pair requires correct answers to both opposite comparisons, with the correc
 
 | Limit | Model | Both /12 | Catalog /12 | Web /12 | Read /12 | All four /12 | Calls | Cut |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 6 | 0 | 7 | 6 | 0 | 120 | 0 |
 | 24 | Before training | 0 | 0 | 6 | 5 | 0 | 35 | 0 |
 | 24 | Trained Q4 | 0 | 0 | 10 | 7 | 0 | 24 | 0 |
 | 24 | Sorted file | 0 | 0 | 0 | 9 | 0 | 1 | 0 |
 | 24 | Output fit | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | Changed input | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | Unrelated pairs | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 768 | 120B teacher | 12 | 11 | 12 | 12 | 11 | 95 | 0 |
 
 First requires the appropriate first action and argument, or an answer in the reading condition. Evidence counts decisions where the model obtained every missing record. It starts at 24 for the reading control. Correct counts grounded answers even with extra calls. Minimal excludes unnecessary calls. Pairs requires both minimal successes.
 
 | Limit | Model | Missing | First /24 | Evidence /24 | Correct /24 | Minimal /24 | Cut | Pairs /12 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | Catalog and web | 24 | 24 | 18 | 18 | 0 | 6 |
+| 24 | 120B teacher | Catalog | 24 | 24 | 18 | 0 | 0 | 0 |
+| 24 | 120B teacher | Web | 24 | 24 | 19 | 19 | 0 | 7 |
+| 24 | 120B teacher | Read only | 24 | 24 | 18 | 18 | 0 | 6 |
 | 24 | Before training | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Before training | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Before training | Web | 24 | 24 | 18 | 18 | 0 | 6 |
@@ -2062,31 +2068,35 @@ First requires the appropriate first action and argument, or an answer in the re
 | 24 | Unrelated pairs | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Unrelated pairs | Web | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Unrelated pairs | Read only | 24 | 24 | 21 | 21 | 0 | 9 |
+| 768 | 120B teacher | Catalog and web | 24 | 24 | 24 | 24 | 0 | 12 |
+| 768 | 120B teacher | Catalog | 23 | 23 | 23 | 23 | 0 | 11 |
+| 768 | 120B teacher | Web | 24 | 24 | 24 | 24 | 0 | 12 |
+| 768 | 120B teacher | Read only | 24 | 24 | 24 | 24 | 0 | 12 |
 
 Compare complete pairs. Missed counts teacher pairs lost at the same limit. A dash indicates a pending teacher run.
 
 | Limit | From | To | Missing | Kept | Lost | New | Missed |
 |---:|---|---|---|---:|---:|---:|---:|
-| 24 | Before training | Trained Q4 | Catalog and web | 0 | 0 | 0 | – |
-| 24 | Before training | Trained Q4 | Catalog | 0 | 0 | 0 | – |
-| 24 | Before training | Trained Q4 | Web | 6 | 0 | 4 | – |
-| 24 | Before training | Trained Q4 | Read only | 5 | 0 | 2 | – |
-| 24 | Trained Q4 | Sorted file | Catalog and web | 0 | 0 | 0 | – |
-| 24 | Trained Q4 | Sorted file | Catalog | 0 | 0 | 0 | – |
-| 24 | Trained Q4 | Sorted file | Web | 0 | 10 | 0 | – |
-| 24 | Trained Q4 | Sorted file | Read only | 4 | 3 | 5 | – |
-| 24 | Sorted file | Output fit | Catalog and web | 0 | 0 | 0 | – |
-| 24 | Sorted file | Output fit | Catalog | 0 | 0 | 0 | – |
-| 24 | Sorted file | Output fit | Web | 0 | 0 | 0 | – |
-| 24 | Sorted file | Output fit | Read only | 9 | 0 | 0 | – |
-| 24 | Sorted file | Changed input | Catalog and web | 0 | 0 | 0 | – |
-| 24 | Sorted file | Changed input | Catalog | 0 | 0 | 0 | – |
-| 24 | Sorted file | Changed input | Web | 0 | 0 | 0 | – |
-| 24 | Sorted file | Changed input | Read only | 9 | 0 | 0 | – |
-| 24 | Sorted file | Unrelated pairs | Catalog and web | 0 | 0 | 0 | – |
-| 24 | Sorted file | Unrelated pairs | Catalog | 0 | 0 | 0 | – |
-| 24 | Sorted file | Unrelated pairs | Web | 0 | 0 | 0 | – |
-| 24 | Sorted file | Unrelated pairs | Read only | 9 | 0 | 0 | – |
+| 24 | Before training | Trained Q4 | Catalog and web | 0 | 0 | 0 | 6 |
+| 24 | Before training | Trained Q4 | Catalog | 0 | 0 | 0 | 0 |
+| 24 | Before training | Trained Q4 | Web | 6 | 0 | 4 | 2 |
+| 24 | Before training | Trained Q4 | Read only | 5 | 0 | 2 | 5 |
+| 24 | Trained Q4 | Sorted file | Catalog and web | 0 | 0 | 0 | 6 |
+| 24 | Trained Q4 | Sorted file | Catalog | 0 | 0 | 0 | 0 |
+| 24 | Trained Q4 | Sorted file | Web | 0 | 10 | 0 | 7 |
+| 24 | Trained Q4 | Sorted file | Read only | 4 | 3 | 5 | 0 |
+| 24 | Sorted file | Output fit | Catalog and web | 0 | 0 | 0 | 6 |
+| 24 | Sorted file | Output fit | Catalog | 0 | 0 | 0 | 0 |
+| 24 | Sorted file | Output fit | Web | 0 | 0 | 0 | 7 |
+| 24 | Sorted file | Output fit | Read only | 9 | 0 | 0 | 0 |
+| 24 | Sorted file | Changed input | Catalog and web | 0 | 0 | 0 | 6 |
+| 24 | Sorted file | Changed input | Catalog | 0 | 0 | 0 | 0 |
+| 24 | Sorted file | Changed input | Web | 0 | 0 | 0 | 7 |
+| 24 | Sorted file | Changed input | Read only | 9 | 0 | 0 | 0 |
+| 24 | Sorted file | Unrelated pairs | Catalog and web | 0 | 0 | 0 | 6 |
+| 24 | Sorted file | Unrelated pairs | Catalog | 0 | 0 | 0 | 0 |
+| 24 | Sorted file | Unrelated pairs | Web | 0 | 0 | 0 | 7 |
+| 24 | Sorted file | Unrelated pairs | Read only | 9 | 0 | 0 | 0 |
 
 ## Can we keep the decision to seek evidence in a smaller file?
 
@@ -2162,6 +2172,7 @@ Request counts correct first calls with the right month when only the web record
 
 | Panel | File | Request /24 | Complete /24 | Web | Lost | New | Read | Joint | Catalog | Both |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Direct | 120B | 24 | 19 | 7 | 5 | 2 | 6 | 6 | 0 | 6 |
 | Direct | Trained Q4 | 24 | 22 | 10 | 0 | 0 | 7 | 7 | 0 | 0 |
 | Direct | Sorted file | 1 | 1 | 0 | 10 | 0 | 9 | 0 | 0 | 0 |
 | Direct | Original order | 0 | 0 | 0 | 10 | 0 | 12 | 0 | 0 | 0 |
@@ -2174,6 +2185,7 @@ Request counts correct first calls with the right month when only the web record
 | Direct | Sort nineteen | 11 | 10 | 1 | 9 | 0 | 12 | 1 | 0 | 0 |
 | Direct | Q3 sort seven | 0 | 0 | 0 | 10 | 0 | 12 | 0 | 0 | 0 |
 | Direct | Q3 sort nineteen | 23 | 23 | 11 | 1 | 2 | 12 | 11 | 0 | 0 |
+| Reworded | 120B | 24 | 19 | 7 | 5 | 1 | 6 | 6 | 0 | 6 |
 | Reworded | Trained Q4 | 24 | 23 | 11 | 0 | 0 | 12 | 11 | 0 | 0 |
 | Reworded | Sorted file | 0 | 0 | 0 | 11 | 0 | 11 | 0 | 0 | 0 |
 | Reworded | Original order | 2 | 2 | 0 | 11 | 0 | 11 | 0 | 0 | 0 |
@@ -2193,6 +2205,7 @@ Request requires the right web call in the same comparison under both instructio
 
 | File | Request /24 | Web /12 | Read /12 | All eight /12 | Replication /6 | Kept | Lost | New |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 24 | 5 | 4 | 4 | 3 | 0 | 6 | 4 |
 | Trained Q4 | 24 | 9 | 7 | 6 | 1 | 6 | 0 | 0 |
 | Sorted file | 0 | 0 | 8 | 0 | 0 | 0 | 6 | 0 |
 | Original order | 0 | 0 | 11 | 0 | 0 | 0 | 6 | 0 |
@@ -2256,7 +2269,7 @@ Each of 96 starts requires six answers across two equivalent corrections. The la
 
 ## Does the selected ordering transfer to unfamiliar records and rules?
 
-The [comparison plan](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) fixes the selected nineteen layers and two random groups of nineteen in advance. The Q3 files use the same number of bits in each layer. Mixed sort seven changes both the grouping and the precision. Each budget is in tokens per reply. Direct answers have 24 tokens. Deliberation has 768. Rows appear as the files finish.
+The [comparison plan](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) fixes the selected nineteen layers and two random groups of nineteen in advance. The Q3 files use the same number of bits in each layer. Mixed sort seven changes both the grouping and the precision. Each budget is in tokens per reply. Direct answers have 24 tokens. Deliberation has 768. Rows appear as the files finish. The later three removal experiments use the same evaluation cases and are exploratory.
 
 ### Can the model request a new record and use it?
 
@@ -2266,6 +2279,7 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 
 | Limit | File | Request /24 | Answer /24 | Web | Read | Joint | Catalog | Both | Cut |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 24 | 22 | 10 | 10 | 10 | 0 | 9 | 0 |
 | 24 | Trained Q4 | 23 | 22 | 10 | 7 | 6 | 0 | 0 | 0 |
 | 24 | Q3 selected nineteen | 20 | 20 | 8 | 12 | 8 | 0 | 0 | 24 |
 | 24 | Q3 original order | 1 | 1 | 0 | 11 | 0 | 0 | 0 | 2 |
@@ -2273,6 +2287,29 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Q3 random nineteen A | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
 | 24 | Q3 random nineteen B | 1 | 1 | 0 | 12 | 0 | 0 | 0 | 0 |
 | 24 | Mixed sort seven | 23 | 21 | 9 | 5 | 5 | 0 | 0 | 1 |
+
+### Which step fails when the card is missing?
+
+Each row has 24 questions. The first four counts describe the initial reply. Card requires the correct name. Web means an observation was requested first. Invalid includes unrecognized commands or keys. Cut means the first reply reached the token limit. Sufficient counts all necessary evidence obtained. Correct includes grounded answers with redundant calls. Minimal also requires avoiding unnecessary calls.
+
+| Limit | File | Missing | Card | Web | Invalid | Cut | Sufficient | Correct | Minimal |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 21 | 21 |
+| 24 | 120B teacher | Catalog | 24 | 0 | 0 | 0 | 24 | 21 | 0 |
+| 24 | Trained Q4 | Catalog and web | 0 | 19 | 5 | 0 | 1 | 1 | 0 |
+| 24 | Trained Q4 | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Q3 selected nineteen | Catalog and web | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Q3 selected nineteen | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Q3 original order | Catalog and web | 0 | 22 | 0 | 2 | 0 | 0 | 0 |
+| 24 | Q3 original order | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Q3 sort all | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Q3 sort all | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Q3 random nineteen A | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Q3 random nineteen A | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Q3 random nineteen B | Catalog and web | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 24 | Q3 random nineteen B | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Mixed sort seven | Catalog and web | 0 | 9 | 12 | 1 | 0 | 0 | 0 |
+| 24 | Mixed sort seven | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 
 ### Which rule successes survive on sixteen new maps?
 
@@ -2294,6 +2331,8 @@ Read each row from the named reference to the selected nineteen. The differences
 
 | Limit | Panel | Reference | Kept | Lost | New | Change | 95% interval |
 |---:|---|---|---:|---:|---:|---:|---:|
+| 24 | Web | 120B teacher | 7 | 3 | 1 | -16.67 | -50.00 to +16.67 |
+| 24 | Read only | 120B teacher | 10 | 0 | 2 | +16.67 | +0.00 to +41.67 |
 | 24 | Web | Trained Q4 | 7 | 3 | 1 | -16.67 | -50.00 to +16.67 |
 | 24 | Read only | Trained Q4 | 7 | 0 | 5 | +41.67 | +16.67 to +66.67 |
 | 24 | Maps | Trained Q4 | 26 | 3 | 8 | +10.42 | +0.00 to +22.92 |
@@ -2319,29 +2358,57 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 
 | Limit | Reference | File | Missing | Kept | Lost | New |
 |---:|---|---|---|---:|---:|---:|
+| 24 | 120B teacher | Trained Q4 | Catalog and web | 0 | 9 | 0 |
+| 24 | 120B teacher | Trained Q4 | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Trained Q4 | Web | 8 | 2 | 2 |
+| 24 | 120B teacher | Trained Q4 | Read only | 5 | 5 | 2 |
+| 24 | 120B teacher | Q3 selected nineteen | Catalog and web | 0 | 9 | 0 |
 | 24 | Trained Q4 | Q3 selected nineteen | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 selected nineteen | Catalog | 0 | 0 | 0 |
 | 24 | Trained Q4 | Q3 selected nineteen | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 selected nineteen | Web | 7 | 3 | 1 |
 | 24 | Trained Q4 | Q3 selected nineteen | Web | 7 | 3 | 1 |
+| 24 | 120B teacher | Q3 selected nineteen | Read only | 10 | 0 | 2 |
 | 24 | Trained Q4 | Q3 selected nineteen | Read only | 7 | 0 | 5 |
+| 24 | 120B teacher | Q3 original order | Catalog and web | 0 | 9 | 0 |
 | 24 | Trained Q4 | Q3 original order | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 original order | Catalog | 0 | 0 | 0 |
 | 24 | Trained Q4 | Q3 original order | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 original order | Web | 0 | 10 | 0 |
 | 24 | Trained Q4 | Q3 original order | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Q3 original order | Read only | 9 | 1 | 2 |
 | 24 | Trained Q4 | Q3 original order | Read only | 7 | 0 | 4 |
+| 24 | 120B teacher | Q3 sort all | Catalog and web | 0 | 9 | 0 |
 | 24 | Trained Q4 | Q3 sort all | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 sort all | Catalog | 0 | 0 | 0 |
 | 24 | Trained Q4 | Q3 sort all | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 sort all | Web | 0 | 10 | 0 |
 | 24 | Trained Q4 | Q3 sort all | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Q3 sort all | Read only | 10 | 0 | 2 |
 | 24 | Trained Q4 | Q3 sort all | Read only | 7 | 0 | 5 |
+| 24 | 120B teacher | Q3 random nineteen A | Catalog and web | 0 | 9 | 0 |
 | 24 | Trained Q4 | Q3 random nineteen A | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 random nineteen A | Catalog | 0 | 0 | 0 |
 | 24 | Trained Q4 | Q3 random nineteen A | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 random nineteen A | Web | 0 | 10 | 0 |
 | 24 | Trained Q4 | Q3 random nineteen A | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Q3 random nineteen A | Read only | 10 | 0 | 2 |
 | 24 | Trained Q4 | Q3 random nineteen A | Read only | 7 | 0 | 5 |
+| 24 | 120B teacher | Q3 random nineteen B | Catalog and web | 0 | 9 | 0 |
 | 24 | Trained Q4 | Q3 random nineteen B | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 random nineteen B | Catalog | 0 | 0 | 0 |
 | 24 | Trained Q4 | Q3 random nineteen B | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 random nineteen B | Web | 0 | 10 | 0 |
 | 24 | Trained Q4 | Q3 random nineteen B | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Q3 random nineteen B | Read only | 10 | 0 | 2 |
 | 24 | Trained Q4 | Q3 random nineteen B | Read only | 7 | 0 | 5 |
+| 24 | 120B teacher | Mixed sort seven | Catalog and web | 0 | 9 | 0 |
 | 24 | Trained Q4 | Mixed sort seven | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Mixed sort seven | Catalog | 0 | 0 | 0 |
 | 24 | Trained Q4 | Mixed sort seven | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Mixed sort seven | Web | 7 | 3 | 2 |
 | 24 | Trained Q4 | Mixed sort seven | Web | 9 | 1 | 0 |
+| 24 | 120B teacher | Mixed sort seven | Read only | 3 | 7 | 2 |
 | 24 | Trained Q4 | Mixed sort seven | Read only | 5 | 2 | 0 |
 
 ### How much memory and generation time did each file use?
@@ -2364,6 +2431,41 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | Q3 random nineteen A | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
 | 24 | Maps | Q3 random nineteen B | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.17 |
 | 24 | Maps | Mixed sort seven | 1,858,286,496 | 1,764.7 | 3,689.6 | 5.12 |
+
+## Can we remove packed channels from the selected nineteen-layer ordering?
+
+Keep 24 of 33 groups of 256 channels in every feed-forward layer. Remove each group's gate and up rows and matching down columns. The padded group always goes. The widths fall from 8,352 active channels to 6,144. Reopen every file and compare all surviving quantized codes byte for byte. The reference and all three smaller files retain identical attention weights.
+
+The joint selection estimates the energy of the sum of removed contributions, including cancellation. Isolated adds their individual energies. The third version uses channel activation energy alone. They all use the same earlier second moments from 65,536 tokens. Fit and Check use disjoint samples of 64 output coordinates per layer on those same moments. Each percentage averages the estimated lost signal energy relative to that layer's full output. Lower is better. These percentages cannot measure behavioral loss.
+
+| Method | Fit | Check | Same removals as joint /26 | Lower check error than isolated /26 |
+|---|---:|---:|---:|---:|
+| Joint contributions | 13.118% | 12.660% | 26 | 2 |
+| Isolated contributions | 13.154% | 12.621% | 13 | 0 |
+| Activation energy | 13.168% | 12.613% | 12 | 4 |
+
+### Do the narrower files run on CPU?
+
+Each run uses three GB10 CPU threads and one request slot. After a warmup, generate exactly sixteen tokens on the same uncached prompt. Reverse file order on the second pass. Peak resident memory includes the server. The 120B teacher was active on the shared system, so timing differences need a separate repeat on the target machine.
+
+| File | Parameters | Bytes | First MiB | Second MiB | First seconds | Second seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Selected nineteen | 3,244,981,248 | 1,858,489,248 | 2,440.3 | 2,440.1 | 4.64 | 4.68 |
+| Joint contributions | 2,692,905,984 | 1,572,387,744 | 2,166.9 | 2,166.8 | 3.36 | 3.88 |
+| Isolated contributions | 2,692,905,984 | 1,572,387,744 | 2,013.6 | 2,166.9 | 3.09 | 4.14 |
+| Activation energy | 2,692,905,984 | 1,572,387,744 | 2,166.9 | 2,166.8 | 4.13 | 4.15 |
+
+### Do single requests give the same answers?
+
+Use the first starting point from every fourth new map. All four starts require six answers. The three runtimes share the file and a 24-token deadline. The last columns count identical completion status and answer text among 24 attempts. Device, batch, cache history and execution order can all change the result. Four maps are only a deployment check.
+
+| File | Runtime | Answers /24 | Starts /4 | Cut | Same as batched GPU | Same as single CPU |
+|---|---|---:|---:|---:|---:|---:|
+| Selected nineteen | Batched GPU | 18 | 2 | 0 | – | 17 |
+| Selected nineteen | Single CPU | 12 | 1 | 0 | 17 | – |
+| Joint contributions | Single CPU | 10 | 0 | 0 | – | – |
+| Isolated contributions | Single CPU | 11 | 0 | 0 | – | – |
+| Activation energy | Single CPU | 9 | 1 | 0 | – | – |
 
 ## Why do logic decisions still fail?
 

@@ -2,6 +2,7 @@
 
 from statistics import mean
 
+import block_cut as removal
 import held_rules as r
 import held_sources as h
 from choice_report import NEEDS, summary
@@ -11,6 +12,7 @@ from trained_report import overlap
 from width_study import read
 
 Q4 = h.e.TRAINED
+LABELS = {**h.MODELS, **removal.KEYS}
 
 
 def delta(source, candidate, n, group=1):
@@ -33,7 +35,7 @@ def costs(k, limit, phase, mark):
         row(
             limit,
             phase,
-            h.MODELS[k],
+            LABELS[k],
             f"{h.e.rev.student_file(k).stat().st_size:,}",
             f"{data['buffers']['model']:,.1f}",
             f"{sum(data['buffers'].values()):,.1f}",
@@ -44,20 +46,21 @@ def costs(k, limit, phase, mark):
 
 def report():
     tools, changes, rules, selection, resources = [], [], [], [], []
+    catalog = []
     for mode, limit in h.e.pr.MODES.items():
         seen = {
             k: summary(h.checked(k, mode), h.questions())
-            for k in h.MODELS
+            for k in LABELS
             if h.marker(k, mode).exists()
         }
-        maps = {k: r.checked(k, mode) for k in h.MODELS if r.marker(k, mode).exists()}
+        maps = {k: r.checked(k, mode) for k in LABELS if r.marker(k, mode).exists()}
         for k, d in seen.items():
             web = d["web"]
             joint = web[-1] & d["read"][-1]
             tools.append(
                 row(
                     limit,
-                    h.MODELS[k],
+                    LABELS[k],
                     len(web[0]),
                     len(web[3]),
                     len(web[-1]),
@@ -68,6 +71,28 @@ def report():
                     sum(len(v[4]) for v in d.values()),
                 )
             )
+            raw = read(h.marker(k, mode))["rows"]
+            for need in ("both", "catalog"):
+                a = d[need]
+                first = [
+                    rec["actions"][0][0]
+                    for rec in raw
+                    if rec["uid"].startswith(need + "-")
+                ]
+                catalog.append(
+                    row(
+                        limit,
+                        LABELS[k],
+                        NEEDS[need],
+                        len(a[0]),
+                        first.count("web"),
+                        first.count("invalid"),
+                        first.count("cutoff"),
+                        len(a[1]),
+                        len(a[2]),
+                        len(a[3]),
+                    )
+                )
             resources.extend(costs(k, limit, "Sources", h.marker(k, mode)))
             if k != "teacher":
                 for role, desc in NEEDS.items():
@@ -77,7 +102,7 @@ def report():
                                 row(
                                     limit,
                                     h.MODELS[ref],
-                                    h.MODELS[k],
+                                    LABELS[k],
                                     desc,
                                     *overlap(seen[ref][role][-1], d[role][-1]),
                                 )
@@ -96,7 +121,7 @@ def report():
             rules.append(
                 row(
                     limit,
-                    h.MODELS[k],
+                    LABELS[k],
                     exact,
                     len(solved),
                     len(complete),
@@ -133,7 +158,7 @@ def report():
     out = [
         "## Does the selected ordering transfer to unfamiliar records and rules?",
         "",
-        "The [comparison plan](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) fixes the selected nineteen layers and two random groups of nineteen in advance. The Q3 files use the same number of bits in each layer. Mixed sort seven changes both the grouping and the precision. Each budget is in tokens per reply. Direct answers have 24 tokens. Deliberation has 768. Rows appear as the files finish.",
+        "The [comparison plan](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) fixes the selected nineteen layers and two random groups of nineteen in advance. The Q3 files use the same number of bits in each layer. Mixed sort seven changes both the grouping and the precision. Each budget is in tokens per reply. Direct answers have 24 tokens. Deliberation has 768. Rows appear as the files finish. The later three removal experiments use the same evaluation cases and are exploratory.",
         "",
         "### Can the model request a new record and use it?",
         "",
@@ -144,6 +169,14 @@ def report():
         "| Limit | File | Request /24 | Answer /24 | Web | Read | Joint | Catalog | Both | Cut |",
         "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *tools,
+        "",
+        "### Which step fails when the card is missing?",
+        "",
+        "Each row has 24 questions. The first four counts describe the initial reply. Card requires the correct name. Web means an observation was requested first. Invalid includes unrecognized commands or keys. Cut means the first reply reached the token limit. Sufficient counts all necessary evidence obtained. Correct includes grounded answers with redundant calls. Minimal also requires avoiding unnecessary calls.",
+        "",
+        "| Limit | File | Missing | Card | Web | Invalid | Cut | Sufficient | Correct | Minimal |",
+        "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *catalog,
         "",
     ]
     if rules:

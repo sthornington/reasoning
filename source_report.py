@@ -228,6 +228,7 @@ def guards():
 
 
 def live_results():
+    import block_cut as cut
     import live_reserve as live
     from logic_report import compare_retention, live_scores
     from reasoning_guard_report import TITLES
@@ -237,7 +238,7 @@ def live_results():
     reference = live_scores(e.TRAINED, "reserve")[0]
     teacher = live_scores("teacher", "ordinary")[0]
     rows, details = [], []
-    for k, title in t.MODELS.items():
+    for k, title in {**t.MODELS, **cut.KEYS}.items():
         if k == "teacher" or not live.path(k, "reserve").exists():
             continue
         actual, data = live_scores(k, "reserve")

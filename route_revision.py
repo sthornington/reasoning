@@ -142,6 +142,10 @@ def marker(k, mode):
 
 
 def fingerprint(k):
+    if k.startswith("cut-"):
+        import block_cut
+
+        return block_cut.checked(k)["sha256"]
     if k.startswith("layout-"):
         import source_order
 
@@ -197,6 +201,10 @@ def teacher():
 
 
 def student_file(k):
+    if k.startswith("cut-"):
+        import block_cut
+
+        return block_cut.path(k)
     if k.startswith("layout-"):
         import source_order
 

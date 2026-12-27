@@ -185,6 +185,12 @@ class Portable:
 
 
 def export_info(name, fmt):
+    if fmt.startswith("cut-"):
+        import block_cut as cut
+
+        if name != cut.o.t.SOURCE:
+            raise ValueError("Unexpected packed parent")
+        return cut.checked(fmt)
     if fmt.startswith("layout-"):
         import source_order as layout
 

@@ -179,12 +179,18 @@ def suffix(gguf, block, target, importance):
 
 
 def directory(q):
+    return resized_directory(q, WIDTH, PAD, TYPES, spec()["bytes"])
+
+
+def resized_directory(q, original, target, down_types, expected_bytes):
+    if target <= 0 or target % 256:
+        raise ValueError("Incomplete output blocks")
     header = bytearray(q.data[: q.data_offset])
     field = q.fields["mistral3.feed_forward_length"]
     p = field.offset + sum(a.nbytes for a in field.parts[: field.data[0]])
-    if struct.unpack_from("<I", header, p) != (WIDTH,):
+    if struct.unpack_from("<I", header, p) != (original,):
         raise ValueError("Wrong intermediate width")
-    struct.pack_into("<I", header, p, PAD)
+    struct.pack_into("<I", header, p, target)
     cursor = 0
     offsets = {}
     for x in q.tensors:
@@ -196,23 +202,23 @@ def directory(q):
             raise ValueError("Invalid tensor directory")
         if x.name.split(".")[-2] in ("ffn_gate", "ffn_up", "ffn_down"):
             down = ".ffn_down." in x.name
-            dims = (WIDTH, HIDDEN, 1, 1) if down else (HIDDEN, WIDTH, 1, 1)
+            dims = (original, HIDDEN, 1, 1) if down else (HIDDEN, original, 1, 1)
             if struct.unpack_from("<4Q", header, p - 32) != dims or (
-                flag not in TYPES if down else flag != "Q4_K"
+                flag not in down_types if down else flag != "Q4_K"
             ):
                 raise ValueError("Invalid matrix type or shape")
-            struct.pack_into("<Q", header, p - 32 if down else p - 24, PAD)
+            struct.pack_into("<Q", header, p - 32 if down else p - 24, target)
             if down:
-                size = HIDDEN * (PAD // 256) * BLOCK_BYTES
+                size = HIDDEN * (target // 256) * BLOCK_BYTES
                 tp = Q3
             else:
-                size = (HIDDEN // 256) * 144 * PAD
+                size = (HIDDEN // 256) * 144 * target
         if size % q.alignment:
             raise ValueError("Unaligned tensor")
         struct.pack_into("<IQ", header, p, tp, cursor)
         offsets[x.name] = (q.data_offset + cursor, size)
         cursor += size
-    if cursor + q.data_offset != spec()["bytes"]:
+    if cursor + q.data_offset != expected_bytes:
         raise ValueError("Unexpected file size")
     return header, offsets
 

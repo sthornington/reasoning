@@ -64,6 +64,7 @@ def comparison(rows, ref, paired, key="correct"):
 def screen():
     from bit_cpu_report import report as cpu_precision
     from bit_report import report as bit_budget
+    from block_report import report as packed_removal
     from capped_answers import results as reserved
     from choice_report import report as source_selection
     from code_report import report as projection_codes
@@ -267,6 +268,7 @@ def screen():
             *source_selection(),
             *source_map_results(),
             *new_records(),
+            *packed_removal(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

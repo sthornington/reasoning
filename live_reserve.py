@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from functools import lru_cache
 
 import answer_reserve as reserve
+import block_cut as cut
 import code_fit as codes
 import contrast_width as contrast
 import ffn_order
@@ -73,6 +74,7 @@ STUDENTS.update(dict.fromkeys(trained.KEYS, trained.SOURCE))
 STUDENTS.update(dict.fromkeys(codes.KEYS, trained.SOURCE))
 STUDENTS.update(dict.fromkeys(routing.KEYS, trained.SOURCE))
 STUDENTS.update(dict.fromkeys(layout.KEYS, trained.SOURCE))
+STUDENTS.update(dict.fromkeys(cut.KEYS, trained.SOURCE))
 
 
 def portable_format(role):
@@ -81,6 +83,7 @@ def portable_format(role):
         or role in codes.KEYS
         or role in routing.KEYS
         or role in layout.KEYS
+        or role in cut.KEYS
     ):
         return role
     if role not in STUDENTS:
@@ -434,6 +437,12 @@ def trials(policies):
                     logic_deploy.tools.done(logic_deploy.key(source, arm)),
                 ]
             )
+        elif role in cut.KEYS:
+            import held_rules as rules
+
+            requires.extend(
+                [cut.DONE, rules.marker(role, "direct"), path(cut.SOURCE, "reserve")]
+            )
         elif role in routing.KEYS or role in layout.KEYS:
             import matched_positions
 
@@ -528,6 +537,7 @@ if __name__ == "__main__":
             *codes.KEYS,
             *routing.KEYS,
             *layout.KEYS,
+            *cut.KEYS,
         ),
     )
     p.add_argument("mode", choices=MODES, nargs="?")

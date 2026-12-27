@@ -2,6 +2,18 @@
 
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
+## Can we physically shrink the sorted student?
+
+All three [narrower exports](reports/cognition.md#can-we-remove-packed-channels-from-the-selected-nineteen-layer-ordering) contain **2,692,905,984 parameters in 1,572,387,744 bytes**. Removing nine groups from each layer eliminates 552,075,264 stored parameters, including the empty padding. Every remaining weight kept its encoded value. The parent used 1,858,489,248 bytes. The original trained Q4 file used 2,143,632,288 bytes.
+
+The [three-thread CPU test](reports/cognition.md#do-the-narrower-files-run-on-cpu) measured peak resident memory of about 2,440 MiB for the sorted parent and 2,014 to 2,167 MiB for the smaller files. Sixteen tokens took 4.64 to 4.68 seconds for the parent and 3.09 to 4.15 seconds for the smaller files. The teacher was running on the same machine, so repeat these timings before making a hardware decision.
+
+The [single-request comparison](reports/cognition.md#do-single-requests-give-the-same-answers) found **a change even with identical weights**. The sorted parent answered 18 of 24 first-pass rule questions correctly with GPU batching and 12 with one CPU request at a time. The two runs gave identical answers on 17 questions. The questions come from only four maps. A new GPU run with a single slot tests how much of the difference remains with matching concurrency.
+
+All three reduced files lost the one complete six-answer set the parent solved on CPU. Accounting for interactions between groups gave 10 correct answers out of 24, losing three parent answers and gaining one. Removing groups by individual contribution gave 11, losing six and gaining five. Ranking by activation energy gave nine, losing nine and gaining six. **The energy ranking passed a different six-answer set.** Its total of one complete set conceals the change.
+
+The [activation estimate](ACTIVATIONS.md#can-a-whole-group-of-channels-disappear) gave the joint method a slight advantage over the isolated method on the coordinates used for selection. On other output coordinates, the average estimated loss was 12.660% for joint selection and 12.621% for isolated selection. Neither estimate measures the percentage of intelligence retained.
+
 ## Does the sorting result survive fresh tests?
 
 We [fixed the layer groups and comparison rules](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) before running the new files. The [new evidence test](reports/cognition.md#can-the-model-request-a-new-record-and-use-it) changes all twelve exhibit names, cards, months and events. The [unaided rule test](reports/cognition.md#which-rule-successes-survive-on-sixteen-new-maps) changes all sixteen maps. These are fresh instances of familiar tasks. The table shows the 24-token direct tests.
@@ -15,6 +27,8 @@ We [fixed the layer groups and comparison rules](ACTIVATIONS.md#can-the-nineteen
 | Q3 random nineteen A | 0 | 0 | 0 | 12 | 31 | 5 |
 | Q3 random nineteen B | 1 | 1 | 0 | 12 | 26 | 2 |
 | Mixed sort seven | 23 | 21 | 9 | 5 | 20 | 1 |
+
+At the same 24-token deadline the 120B teacher completed **nine of twelve pairs requiring both calls**, with 21 of 24 individual answers correct. All seven student files scored zero pairs. With only the web record missing, the selected file retained seven of the teacher’s ten pairs and solved one the teacher missed. With both records supplied, it retained all ten and added two. With only the card missing, the teacher retrieved it first on all 24 questions and answered 21 correctly. It redundantly fetched the already supplied observation every time. The [action breakdown](reports/cognition.md#which-step-fails-when-the-card-is-missing) separates unneeded calls from wrong answers. With deliberation on the original catalog, the teacher solved 95 of 96 questions without wasted calls.
 
 **Layer placement mattered for fetching a missing observation.** With the card supplied, the selected nineteen-layer file solved eight pairs against zero for either random placement. Each pair requires both opposite comparisons, the right record and the exact measurement. It retained seven of the trained file’s ten pairs and gained one. When both sources were missing, it timed out on all 24 questions. No student completed a pair requiring catalog retrieval.
 
