@@ -1,10 +1,40 @@
 # Can the student conserve reasoning and tool use?
 
+The 3.22B Q4 model solved 41 of 112 reasoning pairs. When we used its own unfinished work and reserved the last 27 tokens for an answer, it solved 67. It kept 65 of the 120B teacher’s 96 successes. This was an offline replay. We are testing the same deadline on fresh questions and a smaller 1.96B model.
+
 Training took the 3.43B model from 22 to 39 correct reasoning pairs out of 112. The narrower 3.22B model solved 41 after the same training. The 120B teacher solved 96. Most of the measured improvement came with training. Neither student solved a complete logic pair, a riddle pair or a game.
 
 Reordering the same 2.45B student before Q4 export changed which research decisions it could solve. With the original instructions and an example, the starting order solved 8 of 24. Grouping channels by their response to a changed premise gave 14. Grouping by activation energy gave just one. None of these orders preserved the larger model’s ability to reverse a decision under new conditions.
 
 The strongest route result with one pass held up after export to a 1.55 GB file. The 2.45B student solved 271 of 288 routes in Q4, against 273 in native BF16 and 288 for the deliberating 120B teacher. The research result did not survive. With shorter tool instructions and a final-answer example, the exported student made three correct decisions out of 24, down from 18 before export. The native student also failed all 112 unrelated question pairs in deliberation mode. These results do not justify a larger training rental.
+
+## When does the student have enough information to answer?
+
+We [compared the two versions of each problem](reports/cognition.md#can-the-same-unfinished-work-support-a-final-answer) using the first 3.22B Q4 file. In the standard run, 111 questions reached a final response and 113 ran out of time. Each unfinished reply was still in the working field at 741 tokens. We then supplied three fixed tokens to open the answer field and allowed up to 24 answer tokens. We kept the other 111 replies unchanged.
+
+**The model answered 52 of the 113 unfinished questions correctly.** It gained 26 complete pairs and lost none. The net gain was 23.21 percentage points with an exploratory 95% interval of 15.18 to 31.25. Keeping all previously finished replies protected their scores by design. We spent additional computation to run the replay and have not yet measured the cost of doing this live.
+
+| Skill | Ordinary /16 | Replay /16 | Teacher /16 | Teacher pairs still missing |
+|---|---:|---:|---:|---:|
+| Arithmetic | 15 | 16 | 16 | 0 |
+| Ordering | 3 | 15 | 16 | 1 |
+| Coordinates | 15 | 15 | 16 | 1 |
+| Corrections | 3 | 12 | 16 | 4 |
+| Logic | 0 | 0 | 15 | 15 |
+| Riddles | 2 | 4 | 14 | 10 |
+| Grid rule | 3 | 5 | 3 | 0 |
+
+The Q4 model still missed 31 teacher successes. Logic and riddles account for 25. It solved two grid rules the teacher missed. The ordinary Q4 model failed all 24 games, and the replay did not test them. The [live test](ACTIVATIONS.md#can-an-answer-deadline-work-in-a-live-deployment) uses independent generations and includes games.
+
+### Can we change the answer by changing the work?
+
+Both versions of 105 pairs were still working after 384 tokens. On those same pairs [asking for an answer](reports/cognition.md#when-does-the-model-have-a-usable-answer) at zero, 96 and 384 working tokens gave four, six and 56 complete successes. The ordinary run finished 38 of those pairs correctly within 768 tokens.
+
+Of the 56 pairs solved at 384, [exchanging the two working prefixes](reports/cognition.md#can-the-paired-work-reverse-two-correct-answers) caused both answers to reverse on 53. The recipient question stayed fixed. Using work from another pair of the same skill did this eight times, all on binary corrections. On arithmetic, all 16 pairs reversed with paired work and none with unrelated work. This establishes a dependence on the generated text. That text may already contain the answer. Locating the internal computation and preserving it through a weight edit remain open problems.
+
+### What did quantization change?
+
+The [native and Q4 versions](reports/cognition.md#which-successes-survive-the-change-in-width-or-format) each solved 41 pairs in ordinary deliberation. Only 35 were the same. Q4 lost six teacher successes and gained five others plus one extra grid rule. The 2,143,632,288-byte file used 3,961 MiB in reported GPU buffers at 12 slots. The ordinary question and game calls took 381 seconds on the GB10. Export changed the runtime as well as the weight precision.
 
 ## What did the original model lose?
 

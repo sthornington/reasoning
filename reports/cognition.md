@@ -385,6 +385,7 @@ Kept counts teacher successes that survived. For the rest, Time means every fail
 | Native · Unedited Ministral 3B | 0 | 0 | 7 | 22 | 22 | 72 | 2 | 0 | 94 | 0 |
 | Native · Matched 3.43B training | 0 | 6 | 24 | 39 | 39 | 47 | 1 | 9 | 86 | 0 |
 | Native · First 3.22B export | 0 | 4 | 23 | 41 | 41 | 46 | 6 | 3 | 87 | 0 |
+| Q4 · First 3.22B export | 0 | 1 | 17 | 41 | 40 | 47 | 2 | 7 | 87 | 0 |
 
 ### Which successes survive the change in width or format?
 
@@ -393,6 +394,7 @@ Gain and Loss refer to complete pairs among all 112. Lost from teacher and Resto
 | Before | After | Gain | Loss | Lost from teacher | Restored to teacher | Net pp | 95% interval | New right | Prior cut | Lost | New cut |
 |---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|
 | Native · Matched 3.43B training | Native · First 3.22B export | 5 | 3 | 3 | 5 | +1.79 | -2.68 to +6.25 | 15 | 15 | 17 | 16 |
+| Native · First 3.22B export | Q4 · First 3.22B export | 6 | 6 | 6 | 5 | +0.00 | -6.25 to +6.25 | 18 | 17 | 18 | 14 |
 
 ### Which capabilities need more than a longer deadline?
 
@@ -421,6 +423,13 @@ Each row contains 16 question pairs. The three loss columns divide the missing t
 | Native · First 3.22B export | Logic | 15 | 0 | 15 | 0 | 0 | 0 |
 | Native · First 3.22B export | Riddles | 14 | 0 | 6 | 5 | 3 | 0 |
 | Native · First 3.22B export | Grid rule | 3 | 1 | 2 | 0 | 0 | 0 |
+| Q4 · First 3.22B export | Arithmetic | 16 | 15 | 1 | 0 | 0 | 0 |
+| Q4 · First 3.22B export | Ordering | 16 | 3 | 13 | 0 | 0 | 0 |
+| Q4 · First 3.22B export | Coordinates | 16 | 15 | 0 | 1 | 0 | 0 |
+| Q4 · First 3.22B export | Corrections | 16 | 3 | 13 | 0 | 0 | 0 |
+| Q4 · First 3.22B export | Logic | 15 | 0 | 15 | 0 | 0 | 0 |
+| Q4 · First 3.22B export | Riddles | 14 | 2 | 4 | 1 | 7 | 0 |
+| Q4 · First 3.22B export | Grid rule | 3 | 2 | 1 | 0 | 0 | 1 |
 
 ## Does reasoning survive standalone deployment?
 
@@ -449,12 +458,14 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | 3.43B · Trained change · Q4_K_M · GPU | direct | 30 | 140 | 14 | 40 | 7 | 14 | 2 | 5 | 5 | 10 | 0 |
 | 3.43B · Rotated change · Q4_K_M · GPU | direct | 33 | 129 | 21 | 41 | 4 | 15 | 0 | 4 | 2 | 8 | 0 |
 | First 3.22B export · Q4_K_M · GPU | direct | 32 | 181 | 11 | 0 | 4 | 15 | 0 | 4 | 2 | 24 | 0 |
+| Matched 3.43B training · Q4_K_M · GPU | direct | 38 | 182 | 1 | 3 | 7 | 13 | 1 | 6 | 5 | 24 | 2 |
 | Early compression · Question · 5120 · Q4_K_M · GPU | direct | 23 | 160 | 41 | 0 | 4 | 15 | 0 | 4 | 2 | 19 | 0 |
 | Early compression · Generated · 5120 · Q4_K_M · GPU | direct | 30 | 161 | 29 | 4 | 6 | 14 | 1 | 5 | 4 | 7 | 0 |
 | Early compression · Question · 3072 · Q4_K_M · GPU | direct | 22 | 127 | 75 | 0 | 1 | 18 | 0 | 1 | 1 | 6 | 0 |
 | Early compression · Generated · 3072 · Q4_K_M · GPU | direct | 21 | 127 | 76 | 0 | 2 | 17 | 0 | 2 | 2 | 0 | 0 |
 | Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | 32 | 161 | 20 | 11 | 5 | 15 | 1 | 4 | 3 | 14 | 0 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | 25 | 137 | 60 | 2 | 2 | 17 | 0 | 2 | 1 | 3 | 0 |
+| First 3.22B export · Q4_K_M · GPU | deliberating | 98 | 13 | 0 | 113 | 41 | 56 | 1 | 14 | 40 | 0 | 0 |
 
 The file column counts the GGUF alone. GPU buffers sum the model, compute and key-value cache allocations reported at startup. RSS is peak resident memory of the server process. These measures can overlap on unified memory. Seconds cover batched completion and decoding calls for the full panel, excluding startup. Tokens include the game calls. We omit timing on resumed panels.
 
@@ -479,12 +490,14 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | 3.43B · Trained change · Q4_K_M · GPU | direct | 3.429 | 2.147 | 12 | 3.87 | 7.81 | 12.4 | 2409 |
 | 3.43B · Rotated change · Q4_K_M · GPU | direct | 3.429 | 2.147 | 12 | 3.87 | 7.86 | 12.9 | 2492 |
 | First 3.22B export · Q4_K_M · GPU | direct | 3.222 | 2.144 | 12 | 3.87 | 7.82 | 6.6 | 1221 |
+| Matched 3.43B training · Q4_K_M · GPU | direct | 3.429 | 2.147 | 12 | 3.87 | 2.86 | 6.5 | 1241 |
 | Early compression · Question · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.79 | 5.7 | 1298 |
 | Early compression · Generated · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.80 | 5.5 | 1254 |
 | Early compression · Question · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.73 | 4.8 | 1195 |
 | Early compression · Generated · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.82 | 5.6 | 1452 |
 | Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.79 | 5.9 | 1346 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.79 | 4.9 | 1216 |
+| First 3.22B export · Q4_K_M · GPU | deliberating | 3.222 | 2.144 | 12 | 3.87 | 9.89 | 380.7 | 165324 |
 
 Each question pair requires two correct replies. Each game requires the full sequence after the two tests. Kept and lost track specific teacher successes at the same limit. Student only counts other successes. Cut counts unfinished individual replies or games.
 
@@ -642,6 +655,14 @@ Each question pair requires two correct replies. Each game requires the full seq
 | First 3.22B export · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | First 3.22B export · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 0 |
 | First 3.22B export · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Matched 3.43B training · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Matched 3.43B training · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 1 | 0 | 1 | 1 | 0 |
+| Matched 3.43B training · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Matched 3.43B training · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 1 | 1 | 1 | 0 | 0 |
+| Matched 3.43B training · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Matched 3.43B training · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Matched 3.43B training · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 5 | 5 | 1 | 0 | 3 |
+| Matched 3.43B training · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 2 | 0 | 0 | 2 | 0 |
 | Early compression · Question · 5120 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Early compression · Question · 5120 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
 | Early compression · Question · 5120 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
@@ -690,6 +711,14 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 1 | 1 | 5 | 0 | 1 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 2 |
+| First 3.22B export · Q4_K_M · GPU | deliberating | Arithmetic | 16 | 16 | 15 | 15 | 1 | 0 | 1 |
+| First 3.22B export · Q4_K_M · GPU | deliberating | Ordering | 16 | 16 | 3 | 3 | 13 | 0 | 21 |
+| First 3.22B export · Q4_K_M · GPU | deliberating | Coordinates | 16 | 16 | 15 | 15 | 1 | 0 | 0 |
+| First 3.22B export · Q4_K_M · GPU | deliberating | Corrections | 16 | 16 | 3 | 3 | 13 | 0 | 20 |
+| First 3.22B export · Q4_K_M · GPU | deliberating | Logic | 16 | 15 | 0 | 0 | 15 | 0 | 32 |
+| First 3.22B export · Q4_K_M · GPU | deliberating | Riddles | 16 | 14 | 2 | 2 | 12 | 0 | 13 |
+| First 3.22B export · Q4_K_M · GPU | deliberating | Grid rule | 16 | 3 | 3 | 2 | 1 | 1 | 26 |
+| First 3.22B export · Q4_K_M · GPU | deliberating | Switch game | 24 | 24 | 0 | 0 | 24 | 0 | 24 |
 
 ### Where do previously correct solutions disappear?
 
@@ -809,6 +838,70 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 | Transplant · Q2_K · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
 | Transplant · Q2_K · GPU | direct | Grid rule | Q4_K_M | 3 | 0 | 0 | 0 |
 | Transplant · Q2_K · GPU | direct | Switch game | Q4_K_M | 0 | 1 | 0 | 0 |
+
+### Can the same unfinished work support a final answer?
+
+This is an offline diagnostic on Q4 questions. After scoring the unchanged run, branch from its first 741 generated tokens or the earlier end of generation. Keep every naturally closed response unchanged. Otherwise insert three native response markers and allow 24 final tokens. Count an early end token against the budget. Each branch fits within 768 tokens. Running both versions also repeats prompt processing, so this comparison cannot measure deployment speed. Games are excluded.
+
+| Model | Natural close | Early end | At limit | Original /224 | Replay /224 | Pairs before | After | Lost | Gained | Teacher pairs missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| First 3.22B export | 111 | 0 | 113 | 98 | 150 | 41 | 67 | 0 | 26 | 31 |
+
+| Model | Capability | Before /16 | After /16 | Teacher pairs missed |
+|---|---|---:|---:|---:|
+| First 3.22B export | Arithmetic | 15 | 16 | 0 |
+| First 3.22B export | Ordering | 3 | 15 | 1 |
+| First 3.22B export | Coordinates | 15 | 15 | 1 |
+| First 3.22B export | Corrections | 3 | 12 | 4 |
+| First 3.22B export | Logic | 0 | 0 | 15 |
+| First 3.22B export | Riddles | 2 | 4 | 10 |
+| First 3.22B export | Grid rule | 3 | 5 | 0 |
+
+### When does the model have a usable answer?
+
+Each file gets the original long prompt. We [request a final answer](ACTIVATIONS.md#when-does-generated-work-change-the-answer) after zero, 96 or 384 working tokens, allowing 24 final tokens each time. For a given file all three rows use exactly the pairs still working on both questions at 384. This selection can differ by model. Natural counts pairs solved in the original 768-token run. Gained and Lost compare with the zero-work branch. The last four columns count individual questions. Recovered counts original timeouts answered correctly on replay. Cut counts new timeouts in the final field.
+
+| Model | Work | Eligible pairs | Natural | Solved | Gained | Lost | Right | Original cuts | Recovered | Cut |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| First 3.22B export | 0 | 105 | 38 | 4 | 0 | 0 | 31 | 111 | 11 | 1 |
+| First 3.22B export | 96 | 105 | 38 | 6 | 3 | 1 | 30 | 111 | 12 | 9 |
+| First 3.22B export | 384 | 105 | 38 | 56 | 52 | 0 | 126 | 111 | 36 | 5 |
+
+### Does changing the working text move the answer?
+
+Keep the question fixed. For every pair still open at this length, use the model’s own work, the same length from its paired question or work from a different pair of the same skill. A skill needs two open pairs for the last control. Same counts unchanged prefixes. Right and Pairs score the recipient. Mate and Both count answers matching the opposite question individually and in both directions. New and Lost compare mate matches with own work on the same questions. The paired work may supply the answer or contradict the prompt. These are text interventions with extra computation. They cannot by themselves identify a weight or a deployable stopping rule.
+
+| Model | Work | Source | Questions | Same | Right | Pairs | Mate | Both | New | Lost | Cut |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| First 3.22B export | 96 | Own | 224 | – | 32 | 7 | 18 | 0 | 0 | 0 | 12 |
+| First 3.22B export | 96 | Paired | 224 | 64 | 32 | 6 | 21 | 1 | 8 | 5 | 14 |
+| First 3.22B export | 96 | Other pair | 224 | 0 | 27 | 3 | 21 | 0 | 8 | 5 | 6 |
+| First 3.22B export | 384 | Own | 210 | – | 126 | 56 | 6 | 0 | 0 | 0 | 5 |
+| First 3.22B export | 384 | Paired | 210 | 4 | 10 | 1 | 122 | 53 | 118 | 2 | 7 |
+| First 3.22B export | 384 | Other pair | 210 | 0 | 8 | 1 | 30 | 12 | 27 | 3 | 6 |
+
+### Can the paired work reverse two correct answers?
+
+Open counts pairs still generating both replies. Distinct requires both substitutes to change the working text on both questions. Start counts those distinct pairs answered correctly both ways with their own work. Reversed counts how many of these switched to the opposite answer in both directions when given the paired work. Control applies the same test with work from another pair. Shared counts successes on both tests. At right, Repeats counts individual substitutions that left the entire input identical. Changes counts those repeats with a different outcome category. These checks help distinguish effects of the text from changes in execution.
+
+| Model | Work | Skill | Open | Distinct | Start | Reversed | Control | Shared | Repeats | Changes |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| First 3.22B export | 96 | All | 112 | 80 | 2 | 1 | 0 | 0 | 64 | 0 |
+| First 3.22B export | 96 | Arithmetic | 16 | 8 | 0 | 0 | 0 | 0 | 16 | 0 |
+| First 3.22B export | 96 | Ordering | 16 | 14 | 0 | 0 | 0 | 0 | 4 | 0 |
+| First 3.22B export | 96 | Coordinates | 16 | 12 | 0 | 0 | 0 | 0 | 8 | 0 |
+| First 3.22B export | 96 | Corrections | 16 | 11 | 2 | 1 | 0 | 0 | 10 | 0 |
+| First 3.22B export | 96 | Logic | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| First 3.22B export | 96 | Riddles | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| First 3.22B export | 96 | Grid rule | 16 | 3 | 0 | 0 | 0 | 0 | 26 | 0 |
+| First 3.22B export | 384 | All | 105 | 103 | 56 | 53 | 8 | 8 | 4 | 0 |
+| First 3.22B export | 384 | Arithmetic | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| First 3.22B export | 384 | Ordering | 16 | 16 | 8 | 7 | 0 | 0 | 0 | 0 |
+| First 3.22B export | 384 | Coordinates | 15 | 15 | 13 | 13 | 0 | 0 | 0 | 0 |
+| First 3.22B export | 384 | Corrections | 16 | 16 | 12 | 12 | 8 | 8 | 0 | 0 |
+| First 3.22B export | 384 | Logic | 16 | 16 | 1 | 0 | 0 | 0 | 0 | 0 |
+| First 3.22B export | 384 | Riddles | 11 | 11 | 3 | 3 | 0 | 0 | 0 | 0 |
+| First 3.22B export | 384 | Grid rule | 15 | 13 | 3 | 2 | 0 | 0 | 4 | 0 |
 
 ## Can the student carry a result into a second step?
 
@@ -2570,7 +2663,7 @@ Each model runs from its Q4 file. Local function and Reference states are refits
 
 | Model | File bytes | GPU MiB | Routes /288 | Pairs /112 | Games /24 | Long pairs /112 | Long games /24 | Original /24 | Short /24 | Reading /24 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| First 3.22B export | 2,143,632,288 | 3,338 | 81 | 4 | 0 | – | – | 0 | 0 | 13 |
+| First 3.22B export | 2,143,632,288 | 3,338 | 81 | 4 | 0 | 41 | 0 | 0 | 0 | 13 |
 | Question · 5120 | 1,552,260,000 | 2,761 | 57 | 4 | 0 | – | – | 0 | 0 | 12 |
 | Generated · 5120 | 1,552,260,000 | 2,761 | 51 | 6 | 0 | – | – | 0 | 0 | 12 |
 | Question · 3072 | 1,255,136,160 | 2,473 | 32 | 1 | 0 | – | – | 0 | 0 | 12 |

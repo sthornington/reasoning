@@ -1,0 +1,329 @@
+"""Evaluate a live 768-token answer policy and an ordinary decode on new problem pairs."""
+
+import argparse
+import itertools
+import math
+import random
+import time
+from contextlib import contextmanager
+from functools import lru_cache
+
+import answer_reserve as reserve
+import portable_reasoning as pr
+from binding_portable import BINS, buffers, checksum
+from cognition import DIRECT, GAME, play, puzzles
+from drift_fit import SOURCE
+from inquiry import write
+from mac_core import server
+from matched_width import FMT, name
+from reasoning_guard import BATCH, ROOT, expected_id, grids, questions
+from rolling_tasks import KINDS, panel
+from skills_probe import LAB, Case, digest
+from teacher_report import paired_questions, scores
+from width_study import read
+
+STUDY = ROOT / "live-answer"
+INPUTS = STUDY / "inputs.json"
+PINNED = "49ee31bb99e7a45059aadbd5b92212f81c801cabfe08ee1b35c340af4fbb3dda"
+SEED = 916042
+BUDGET = reserve.BUDGET
+STUDENTS = {"core": name("core"), "small": SOURCE}
+LABELS = {"teacher": "120B", "core": "3.22B Q4", "small": "1.96B Q4"}
+MODES = ("ordinary", "reserve")
+
+
+@lru_cache(maxsize=1)
+def fresh():
+    cases = panel(SEED, "eval", dict.fromkeys(KINDS, 4))
+    cases.extend(Case(f"{k}-{uid}", k, q, a) for k, uid, q, a in puzzles(SEED + 1, 16))
+    cases.extend(grids(SEED + 2))
+    qs = [Case("live-" + q.uid, q.domain, q.prompt, q.answer) for q in cases]
+    if (
+        len(qs) != 224
+        or len({v.uid for v in qs}) != 224
+        or len({v.prompt for v in qs} - {q.prompt for q in questions()}) != 224
+    ):
+        raise ValueError("Repeated question")
+    for a, b in zip(qs[::2], qs[1::2], strict=True):
+        if a.uid[:-1] != b.uid[:-1] or a.domain != b.domain or a.answer == b.answer:
+            raise ValueError("Broken pair")
+    return qs
+
+
+def layouts():
+    rng = random.Random(SEED + 3)
+    return [
+        (keys, "".join(lamps), "".join(rng.sample("123", 3)))
+        for keys in ("JRW", "CEV", "FMZ", "GHK")
+        for lamps in itertools.permutations("123")
+    ]
+
+
+def make_inputs():
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(
+        LAB / STUDENTS["core"] / "model", fix_mistral_regex=True, local_files_only=True
+    )
+    pr.verified_inputs(tok)
+    ps = pr.prompts(fresh(), layouts())
+    ids = pr.tokenize(tok, ps)["deliberating"]
+    if digest((ps, ids)) != PINNED:
+        raise ValueError("Changed tokenizer or fresh test")
+    write(INPUTS, {"digest": PINNED, "ids": ids})
+
+
+def cached():
+    data = read(INPUTS)
+    ps = pr.prompts(fresh(), layouts())
+    if data["digest"] != PINNED or data["digest"] != digest((ps, data["ids"])):
+        raise ValueError("Changed question inputs")
+    return data["digest"], dict(zip(ps, data["ids"], strict=True))
+
+
+def path(role, mode):
+    if (
+        role not in LABELS
+        or mode not in MODES
+        or (role == "teacher" and mode != "ordinary")
+    ):
+        raise ValueError("Unknown deployable policy")
+    return STUDY / f"{role}-{mode}.json"
+
+
+def spec(role, mode):
+    path(role, mode)
+    leader = role == "teacher"
+    return {
+        "version": 1,
+        "role": role,
+        "mode": mode,
+        "budget": BUDGET,
+        "batch": 24 if leader else BATCH,
+        "inputs": cached()[0],
+        "cases": digest(fresh()),
+        "layouts": digest((GAME, layouts())),
+        "controller": [reserve.CAP, reserve.END, reserve.LIMIT],
+        "model": expected_id(role)
+        if leader
+        else pr.export_info(STUDENTS[role], FMT)["sha256"],
+    }
+
+
+@contextmanager
+def runner(plan):
+    role = plan["role"]
+    if role == "teacher":
+        from teach_large import LargeTeacher
+
+        t = LargeTeacher(context=1536, memory_fraction=0.695)
+        t.thinking = True
+        yield lambda qs: [
+            reserve.Reply(text, n, done, "native")
+            for text, n, done in t.generate(qs, BUDGET)
+        ]
+        return
+    gguf = LAB / STUDENTS[role] / "portable" / (FMT + ".gguf")
+    if checksum(gguf) != plan["model"]:
+        raise ValueError("Changed checkpoint")
+    logfile = path(role, plan["mode"]).with_suffix(".log")
+    with (
+        logfile.open("w") as log,
+        server(
+            gguf,
+            str(BINS / "llama-server"),
+            slots=BATCH,
+            log=log,
+            show_buffers=True,
+            context_per_slot=pr.CONTEXT,
+        ) as client,
+    ):
+        pr.check_template(client)
+        engine = pr.Portable(client, BATCH, "deliberating")
+        direct = pr.Portable(client, BATCH, "direct")
+        engine.ids = cached()[1]
+
+        def batch(qs):
+            if plan["mode"] == "reserve":
+                return reserve.generate(engine, direct, [engine.ids[p] for p in qs])
+            return [
+                reserve.Reply(text, n + int(done), done, "native")
+                for text, n, done in engine.generate(qs, BUDGET)
+            ]
+
+        yield batch
+    if checksum(gguf) != plan["model"]:
+        raise ValueError("Model changed")
+
+
+class Timed:
+    def __init__(self, batch, size, calls):
+        self.batch = batch
+        self.size = size
+        self.calls = calls
+
+    def generate(self, inputs, budget):
+        if budget != BUDGET:
+            raise ValueError("Unexpected budget")
+        answers = []
+        for i in range(0, len(inputs), self.size):
+            qs = inputs[i : i + self.size]
+            start = time.monotonic()
+            out = self.batch(qs)
+            elapsed = time.monotonic() - start
+            if len(out) != len(qs):
+                raise ValueError("Incomplete replies")
+            self.calls.append([elapsed, [[r.tokens, r.state] for r in out]])
+            answers.extend((r.text, r.tokens, r.done) for r in out)
+        return answers
+
+
+def check(data, plan):
+    if data["plan"] != plan or data["checksum"] != digest(
+        {k: v for k, v in data.items() if k != "checksum"}
+    ):
+        raise ValueError("Unmatched live panel")
+    hits = scores(data, fresh())
+    pairs, groups = paired_questions(fresh(), hits)
+    tokens = []
+    states = {"closed", "limit", "early"} if plan["mode"] == "reserve" else {"native"}
+    for elapsed, items in data["calls"]:
+        if (
+            not math.isfinite(elapsed)
+            or elapsed <= 0
+            or not 1 <= len(items) <= plan["batch"]
+        ):
+            raise ValueError("Invalid batch")
+        for n, s in items:
+            if (
+                s not in states
+                or type(n) is not int
+                or not 1 <= n <= BUDGET
+                or (s == "limit" and n <= reserve.CAP + len(reserve.END))
+            ):
+                raise ValueError("Unmatched response budget")
+            tokens.append(n)
+    for q, r, n in zip(fresh(), data["rows"], tokens[: len(fresh())], strict=True):
+        if q.uid != r["uid"] or r["length"] != n or (not r["done"] and r["pred"]):
+            raise ValueError("Incorrect response accounting")
+    for i, (g, (keys, mapping, target)) in enumerate(
+        zip(data["games"], layouts(), strict=True)
+    ):
+        moves = g["moves"]
+        if (
+            g["uid"] != str(i)
+            or len(set(moves)) != len(moves)
+            or len(moves) > 2
+            or set(moves) - set(keys)
+            or (g["correct"] and (not g["done"] or len(moves) != 2))
+            or g["history"]
+            != "".join(f"Test {x} lit lamp {mapping[keys.index(x)]}.\n" for x in moves)
+        ):
+            raise ValueError("Invalid game")
+    if len(tokens) != len(fresh()) + sum(1 + len(g["moves"]) for g in data["games"]):
+        raise ValueError("Lost calls")
+    if plan["role"] != "teacher" and set(data["buffers"]) != {"model", "KV", "compute"}:
+        raise ValueError("No memory measurements")
+    return hits, pairs, groups
+
+
+def run(role, mode):
+    file = path(role, mode)
+    plan = spec(role, mode)
+    temp = file.with_suffix(".partial")
+    data = (
+        read(temp)
+        if temp.exists()
+        else {"plan": plan, "digest": digest(fresh()), "calls": [], "rows": []}
+    )
+    size = plan["batch"]
+    qs = fresh()
+    old = data["rows"]
+    if (
+        data["plan"] != plan
+        or [r["uid"] for r in old] != [q.uid for q in qs[: len(old)]]
+        or (len(old) != len(qs) and len(old) % size)
+    ):
+        raise ValueError("Mismatched partial study")
+    with runner(plan) as batch:
+        engine = Timed(batch, size, data["calls"])
+        for i in range(len(old), len(qs), size):
+            current = qs[i : i + size]
+            results = engine.generate([(DIRECT, q.prompt) for q in current], BUDGET)
+            for q, (pred, n, done) in zip(current, results, strict=True):
+                pred = pred.strip() if done else ""
+                data["rows"].append(
+                    {
+                        "uid": q.uid,
+                        "domain": q.domain,
+                        "done": done,
+                        "length": n,
+                        "pred": pred,
+                        "correct": done and pred.casefold() == q.answer.casefold(),
+                    }
+                )
+            write(temp, data)
+            print(role, mode, len(old), flush=True)
+        data["games"] = play(engine, layouts(), budget=BUDGET)
+    data["buffers"] = (
+        {}
+        if role == "teacher"
+        else buffers(file.with_suffix(".log").read_text(errors="replace"))
+    )
+    data["checksum"] = digest(data)
+    hits, pairs, _ = check(data, plan)
+    write(file, data)
+    print(
+        role,
+        mode,
+        sum(hits.values()),
+        sum(pairs.values()),
+        sum(g["correct"] for g in data["games"]),
+        flush=True,
+    )
+
+
+def jobs():
+    from campaign import Work
+
+    yield Work(
+        "live-inputs",
+        INPUTS,
+        ("./torch-run", "live_reserve.py", "inputs"),
+        (pr.TOKENS,),
+    )
+    for role, mode in [
+        ("core", "ordinary"),
+        ("core", "reserve"),
+        ("teacher", "ordinary"),
+        ("small", "ordinary"),
+        ("small", "reserve"),
+    ]:
+        leader = role == "teacher"
+        cmd = (
+            ("./vllm-run", "memory_watch.py")
+            if leader
+            else ("flock", ".local/gpu.lock", "python3", "-u", "memory_watch.py")
+        )
+        requires = [INPUTS]
+        if not leader:
+            requires.append(LAB / STUDENTS[role] / "portable" / (FMT + ".json"))
+        if mode == "reserve":
+            requires.append(path(role, "ordinary"))
+        yield Work(
+            "live-" + role + "-" + mode,
+            path(role, mode),
+            (*cmd, "live_reserve.py", role, mode),
+            tuple(requires),
+        )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("role", choices=("inputs", *LABELS))
+    p.add_argument("mode", choices=MODES, nargs="?")
+    a = p.parse_args()
+    if a.role == "inputs":
+        make_inputs()
+    else:
+        run(a.role, a.mode)

@@ -31,11 +31,11 @@ BASELINE = "narrow_1917_5120_conditional"
 PINNED = "36dd2ec4ccdb1821693508468cab188cdd77f8cc9a1e9e1f466f495f42d59065"
 
 
-def prompts():
+def prompts(panel=None, games=None):
     seen = set()
-    for q in questions():
+    for q in questions() if panel is None else panel:
         seen.add((DIRECT, q.prompt))
-    for buttons, mapping, target in layouts():
+    for buttons, mapping, target in layouts() if games is None else games:
         for k in (0, 1, 2):
             for moves in itertools.permutations(buttons, k):
                 history = "".join(
@@ -56,7 +56,7 @@ def make_tokens():
     write(TOKENS, verified_inputs(tok))
 
 
-def verified_inputs(tok):
+def tokenize(tok, requests):
     """Check actual input IDs on every legal path, including both modes."""
     if tok.eos_token_id != 2:
         raise ValueError("Unexpected end token")
@@ -65,7 +65,7 @@ def verified_inputs(tok):
     for mode, limit in MODES.items():
         long = mode == "deliberating"
         all_ids = []
-        for system, question in prompts():
+        for system, question in requests:
             text = tok.apply_chat_template(
                 [
                     {"role": "system", "content": system + (advice if long else "")},
@@ -87,6 +87,11 @@ def verified_inputs(tok):
             all_ids.append(ids)
         result[mode] = all_ids
         print(mode, len(all_ids), max(map(len, all_ids)), flush=True)
+    return result
+
+
+def verified_inputs(tok):
+    result = tokenize(tok, prompts())
     fp = digest((prompts(), result))
     print("Native input digest", fp, flush=True)
     if fp != PINNED:

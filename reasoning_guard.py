@@ -123,10 +123,10 @@ def layouts():
     ]
 
 
-def grids():
+def grids(seed=778287):
     # Eight square symmetries. Every demonstration has nine distinct symbols,
     # so that no two symmetries agree on the observed input.
-    rng = random.Random(778287)
+    rng = random.Random(seed)
 
     def display(s):
         return "/".join(s[i : i + 3] for i in range(0, 9, 3))

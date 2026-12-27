@@ -189,6 +189,7 @@ def plan():
     import entry_rule
     import interchange_export
     import interchange_fit
+    import live_reserve
     import order_deploy
     import order_storage
     import order_transfer
@@ -565,6 +566,7 @@ def plan():
                             fixed.append(reasoning_job("wide"))
                             fixed.extend(matched_width_jobs())
                             fixed.append(drift_fit.job())
+                            fixed.extend(live_reserve.jobs())
                             fixed.extend(
                                 j
                                 for j in threshold_jobs

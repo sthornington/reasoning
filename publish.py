@@ -218,6 +218,12 @@ def dispatch_line(state):
         "matched-core-deliberating": "3.22B Q4 · reasoning and games",
         "matched-wide-direct": "3.43B Q4 · short answers and games",
         "matched-wide-deliberating": "3.43B Q4 · reasoning and games",
+        "live-inputs": "Checking inputs for fresh tests",
+        "live-teacher-ordinary": "120B · fresh reasoning and games",
+        "live-core-ordinary": "3.22B Q4 · fresh reasoning and games",
+        "live-core-reserve": "3.22B Q4 · live answer deadline",
+        "live-small-ordinary": "1.96B Q4 · fresh reasoning and games",
+        "live-small-reserve": "1.96B Q4 · live answer deadline",
         "drift-fit": "1.96B · sequential weight corrections",
         "threshold-replay-teacher": "120B · research decisions under new thresholds",
         "deadline-core": "3.22B · extended reasoning",
@@ -545,7 +551,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
-<a href="inquiry.html#how-much-did-narrowing-contribute">Training and width →</a> &nbsp;
+<a href="inquiry.html#when-does-the-student-have-enough-information-to-answer">Replay results →</a> &nbsp;
 <a href="cognition.html#how-much-of-the-reasoning-gap-is-unfinished-work">Unfinished work →</a>
 <details><summary>More experiments</summary><div><a href="cognition.html#does-the-edit-preserve-unaided-thinking">Unaided comparison →</a>
 <a href="cognition.html#does-revisiting-six-layers-help-complete-the-route">Repeating layers →</a>

@@ -65,6 +65,7 @@ def screen():
     from capped_answers import results as reserved
     from deadline_extension import report as extended_deadlines
     from depth_report import results as stops
+    from live_reserve_report import report as live_answers
     from portable_reasoning_report import results as standalone
     from reasoning_guard_report import results as guarded
     from relay_report import results as relay
@@ -239,6 +240,7 @@ def screen():
             *reserved(),
             *standalone(),
             *endings(),
+            *live_answers(),
             *readouts(),
             *relay(),
             *stops(),
