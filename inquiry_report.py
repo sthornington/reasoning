@@ -7,6 +7,7 @@ from pathlib import Path
 from challenge import challenge
 from followups import followups, screen
 from inquiry import ROOT, VARIANTS, cases, curriculum
+from loop_report import results as loop_results
 from map_report import results as map_results
 from skills_probe import LAB, digest
 from teacher_report import paired_questions, scores
@@ -315,3 +316,4 @@ if __name__ == "__main__":
     Path("reports/inquiry.md").write_text(report())
     Path("reports/cognition.md").write_text(screen())
     Path("reports/activations.md").write_text(map_results())
+    Path("reports/loop.md").write_text(loop_results())

@@ -6,7 +6,7 @@ from infer import Teacher, path_for
 
 
 class LargeTeacher(Teacher):
-    def __init__(self, context=512):
+    def __init__(self, context=512, *, memory_fraction=0.80):
         from vllm import LLM
 
         self.thinking = False
@@ -16,7 +16,7 @@ class LargeTeacher(Teacher):
             max_model_len=context,
             max_num_seqs=48,
             max_num_batched_tokens=3072,
-            gpu_memory_utilization=0.80,
+            gpu_memory_utilization=memory_fraction,
             enable_chunked_prefill=True,
             enforce_eager=True,
             safetensors_load_strategy="eager",

@@ -17,6 +17,7 @@ TIMER = "reason-check.timer"
 def jobs():
     # Only restart the established workflows. The marker is each workflow's final result.
     for unit, command, marker in [
+        ("loop", ["./run-loop"], "loop/loop_boost_7093/complete.json"),
         ("basis", ["./torch-run", "basis_trial.py"], "activation/pair.json"),
         (
             "replay",
@@ -30,6 +31,8 @@ def jobs():
         ("staged", ["./run-public"], "public/keys_q6/staged.json"),
     ]:
         yield unit, command, ROOT / marker
+    if (ROOT / "loop/base_full/complete.json").is_file():
+        yield "loop-teacher", ["./run-loop-teacher"], ROOT / "loop/teacher/confirm.json"
     if (ROOT / "deliberate-pairs.json").exists():
         yield (
             "student-budget",

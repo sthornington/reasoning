@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+root=.local/results/inquiry/loop
+lab=.local/core/teacher_transfer
+mkdir -p "$root"
+if ! test -s "$root/selection.json"; then
+    ./torch-run loop_trial.py map > "$root/map.log" 2>&1
+fi
+if ! test -s "$root/base_full/complete.json"; then
+    ./torch-run loop_trial.py base > "$root/base.log" 2>&1
+fi
+for seed in 1917 7093; do
+    for mode in plain repeat boost; do
+        label="loop_${mode}_${seed}"
+        if ! test -s "$lab/$label/layout.json"; then
+            ./torch-run loop_trial.py fit "$mode" "$seed" > "$root/$label-fit.log" 2>&1
+        fi
+        marker="$label"
+        if [[ $mode == repeat ]]; then marker="${label}_off"; fi
+        if ! test -s "$root/$marker/complete.json"; then
+            ./torch-run loop_trial.py score "$mode" "$seed" > "$root/$label-score.log" 2>&1
+        fi
+    done
+done

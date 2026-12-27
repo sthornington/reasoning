@@ -105,12 +105,12 @@ def low_rank(linear, rank, gain=2):
     return (a, b), merge
 
 
-def fit(engine, rows, args):
+def fit(engine, rows, args, *, adapter_layers=None):
     import torch
     import torch.nn.functional as F
 
     params, merges = [], []
-    for layer in layers_of(engine):
+    for layer in layers_of(engine) if adapter_layers is None else adapter_layers:
         for proj in [layer.self_attn.q_proj, layer.self_attn.v_proj]:
             pair, merge = low_rank(proj, args.rank)
             params.extend(pair)

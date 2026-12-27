@@ -13,6 +13,8 @@ PUBLIC = Path(".local/site")
 SOURCES = [
     ("index", "Overview", "Overview", ""),
     ("mission", "Conserve intelligence", "Experiment", "MISSION.md"),
+    ("loop", "Reasoning per token", "Experiment", "reports/loop.md"),
+    ("recurrence", "Loop design", "Experiment", "LOOP.md"),
     ("activations", "Activation map", "Experiment", "reports/activations.md"),
     ("interventions", "How to isolate a circuit", "Experiment", "ACTIVATIONS.md"),
     ("cognition", "Puzzles, games & research", "Experiment", "reports/cognition.md"),

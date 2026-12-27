@@ -1,0 +1,9 @@
+#!/bin/bash
+# Serialize the short-context teacher with the rest of the local trials.
+set -euo pipefail
+cd "$(dirname "$0")"
+root=.local/results/inquiry/loop
+mkdir -p "$root"
+if ! test -s "$root/teacher/confirm.json"; then
+    ./vllm-run memory_watch.py loop_tasks.py >> "$root/teacher.log" 2>&1
+fi
