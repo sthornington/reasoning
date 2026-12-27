@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import compact_mentor as cm
-from compact_report import transfer_delta
+from compact_report import paired_controls, transfer_delta
 from compact_transfer import DISTILL, jobs, model
 from condition_study import MODES, file
 from inquiry import write
@@ -16,6 +16,32 @@ from width_study import SEEDS
 
 
 class MentorTests(unittest.TestCase):
+    def test_competing_modes_use_the_same_projects(self):
+        from condition_study import panel
+
+        a, b, c, d = (panel("test")[j].uid for j in (0, 1, 16, 32))
+        actual = paired_controls({a, b}, {c, d}, {a, d})
+        self.assertEqual(actual[:7], (2, 2, 1, 1, 1, 2, "+0.00"))
+        self.assertEqual(paired_controls({a}, {a}, set())[-1], "+0.00 to +0.00")
+        with self.assertRaises(ValueError):
+            paired_controls({"fit"}, set(), {a})
+
+    def test_controls_can_run_before_long_student_panel(self):
+        from campaign import plan
+
+        jobs = list(plan())
+        keys = [j.key for j in jobs]
+        self.assertEqual(len(keys), len(set(keys)))
+        for seed in SEEDS:
+            baseline = keys.index("reasoning-guard-" + model(seed, "joint"))
+            for arm in ("direct", "oracle", "randomheads"):
+                name = model(seed, arm)
+                self.assertLess(
+                    keys.index("assemble-" + name), keys.index("reload-" + name)
+                )
+                self.assertLess(keys.index("reload-" + name), baseline)
+                self.assertGreater(keys.index("mcp-" + name), baseline)
+
     def test_deliberation_gains_and_losses_are_paired(self):
         self.assertEqual(
             transfer_delta(set("abcde"), set("abf"), set("bcf"), set("bdeg")),

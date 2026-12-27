@@ -339,6 +339,11 @@ def plan():
                                 for j in portable
                                 if not j.key.endswith("-deliberating")
                             )
+                        controls = list(
+                            compact_jobs(seed, ("direct", "randomheads", "oracle"))
+                        )
+                        early = ("assemble-", "reload-")
+                        fixed.extend(j for j in controls if j.key.startswith(early))
                         fixed.append(reasoning_job(first_checks[0]))
                         fixed.append(path_job(seed))
                         fixed.append(argument_scan(seed))
@@ -346,7 +351,6 @@ def plan():
                         fixed.extend(button_jobs(seed))
                         if seed == SEEDS[0]:
                             fixed.extend(presentations())
-                        if seed == SEEDS[0]:
                             fixed.extend(
                                 j for j in portable if j.key.endswith("-deliberating")
                             )
@@ -365,9 +369,8 @@ def plan():
                         fixed.extend(
                             compact_jobs(seed, ("protect", "sitecontrol", "nearzero"))
                         )
-                        fixed.extend(
-                            compact_jobs(seed, ("direct", "randomheads", "thinmentor"))
-                        )
+                        fixed.extend(j for j in controls if not j.key.startswith(early))
+                        fixed.extend(compact_jobs(seed, ("thinmentor",)))
                         if seed == SEEDS[0]:
                             fixed.extend(
                                 deploy_lookups(
@@ -419,7 +422,6 @@ def plan():
                             compact_jobs(
                                 seed,
                                 (
-                                    "oracle",
                                     "thindirect",
                                     "thinrandomheads",
                                     "thinoracle",

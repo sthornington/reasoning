@@ -389,6 +389,31 @@ def transfer_delta(teacher, quick, before, after):
     )
 
 
+def paired_controls(mentor, control, extra):
+    from condition_report import interval
+    from condition_study import SIZE, panel
+
+    cases = panel("test")
+    by_project = [
+        {q.uid for q in cases[i : i + SIZE]} for i in range(0, len(cases), SIZE)
+    ]
+    if not (mentor | control | extra) <= set.union(*by_project):
+        raise ValueError("Control on different projects")
+    plus = mentor - control
+    minus = control - mentor
+    changes = [100 * (len(p & plus) - len(p & minus)) / len(p) for p in by_project]
+    return (
+        len(plus),
+        len(minus),
+        len(extra & plus),
+        len(extra & minus),
+        sum(x > 0 for x in changes),
+        sum(x < 0 for x in changes),
+        f"{mean(changes):+.2f}",
+        interval(changes),
+    )
+
+
 def teacher_results():
     from compact_transfer import DISTILL, model
     from condition_study import MODES
@@ -424,6 +449,7 @@ def teacher_results():
         ]
     )
     rows = []
+    contrasts = []
     for seed in SEEDS:
         for mode in MODES:
             for base in ("joint", "thin"):
@@ -437,11 +463,13 @@ def teacher_results():
                 if not ready(parent):
                     continue
                 *_, before, _ = outcomes(parent, mode)
+                matched = {}
                 for arm in [base, *(a for a, (b, _) in DISTILL.items() if b == base)]:
                     name = model(seed, arm)
                     if not ready(name):
                         continue
                     _, claims, cuts, solved, groups = outcomes(name, mode)
+                    matched[arm] = solved
                     used = (
                         read(LAB / name / "compact.json")
                         .get("training", {})
@@ -460,12 +488,37 @@ def teacher_results():
                             *transfer_delta(teacher, quick, before, solved),
                         )
                     )
+                guide = "mentor" if base == "joint" else "thinmentor"
+                if guide in matched:
+                    for arm, solved in matched.items():
+                        if arm != guide:
+                            contrasts.append(
+                                row(
+                                    models(seed)[model(seed, guide)],
+                                    mode,
+                                    models(seed)[model(seed, arm)],
+                                    *paired_controls(matched[guide], solved, extra),
+                                )
+                            )
     if rows:
         out.extend(
             [
                 "| Student | Mode | Fit | Exact | Unsupported | Cut | Projects | Project miss | Gained | Lost | Miss | Rescue | New | Dropped |",
                 "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
                 *rows,
+                "",
+            ]
+        )
+    if contrasts:
+        out.extend(
+            [
+                "### What does deliberating supervision add at fixed student size?",
+                "",
+                "Compare each student trained on deliberating answers against the original export and available controls at the same size, seed and response limit. Gains and losses count the same commands. New and Dropped restrict these to commands that the teacher solved only with deliberation. Better and Worse count projects by the net change across sixteen commands. The 95% interval resamples all 24 projects as intact groups 2,000 times. It describes variation across these projects for one fit. This development test cannot establish equivalence.",
+                "",
+                "| Student | Mode | Compared with | Gains | Losses | New | Dropped | Better | Worse | Net pp | 95% interval |",
+                "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+                *contrasts,
                 "",
             ]
         )

@@ -245,12 +245,13 @@ Each action column is out of 96. Fetch and Abstain require rejecting the report.
 | Model and mode | Fetch | Abstain | Read | Closed | Claims | Cut | Exact / 384 | All / 24 | Miss | Miss all | Gained | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B · direct | 78 | 96 | 48 | 45 | 0 | 0 | 267 | 0 | – | – | – | – |
-| Starting student · 1917 · direct | 96 | 83 | 91 | 93 | 13 | 0 | 363 | 15 | – | – | 0 | 0 |
-| Mapped gain · 1917 · direct | 96 | 96 | 88 | 89 | 0 | 0 | 369 | 18 | – | – | 16 | 10 |
-| Random gain · 1917 · direct | 95 | 83 | 90 | 92 | 14 | 0 | 360 | 14 | – | – | 1 | 4 |
-| Mapped 5% · 1917 · direct | 96 | 88 | 91 | 93 | 8 | 0 | 368 | 16 | – | – | 7 | 2 |
-| Lookup transplant · 1917 · direct | 96 | 89 | 90 | 91 | 7 | 0 | 366 | 16 | – | – | 6 | 3 |
-| Random transplant · 1917 · direct | 96 | 86 | 86 | 91 | 10 | 0 | 359 | 12 | – | – | 3 | 7 |
+| 120B · deliberating | 95 | 96 | 96 | 96 | 0 | 0 | 383 | 23 | – | – | – | – |
+| Starting student · 1917 · direct | 96 | 83 | 91 | 93 | 13 | 0 | 363 | 15 | 21 | 8 | 0 | 0 |
+| Mapped gain · 1917 · direct | 96 | 96 | 88 | 89 | 0 | 0 | 369 | 18 | 15 | 6 | 16 | 10 |
+| Random gain · 1917 · direct | 95 | 83 | 90 | 92 | 14 | 0 | 360 | 14 | 24 | 9 | 1 | 4 |
+| Mapped 5% · 1917 · direct | 96 | 88 | 91 | 93 | 8 | 0 | 368 | 16 | 16 | 8 | 7 | 2 |
+| Lookup transplant · 1917 · direct | 96 | 89 | 90 | 91 | 7 | 0 | 366 | 16 | 18 | 7 | 6 | 3 |
+| Random transplant · 1917 · direct | 96 | 86 | 86 | 91 | 10 | 0 | 359 | 12 | 25 | 11 | 3 | 7 |
 
 ### Does changing one measurement reverse the decision?
 
@@ -263,6 +264,7 @@ Training reports list A first and hold out different periods, projects and wordi
 | 120B | direct | fit | 64 | 60 | 4 | 0 | 68 | 58 | – | – |
 | 120B | deliberating | fit | 64 | 61 | 0 | 0 | 62 | 62 | – | – |
 | 120B | direct | test | 96 | 3 | 82 | 2 | 173 | 85 | – | – |
+| 120B | deliberating | test | 96 | 96 | 0 | 0 | 96 | 95 | – | – |
 | Starting student · 1917 | direct | test | 96 | 88 | 4 | 4 | 96 | 88 | 0 | 85 |
 | Mapped gain · 1917 | direct | test | 96 | 81 | 5 | 10 | 91 | 96 | 0 | 78 |
 | Random gain · 1917 | direct | test | 96 | 86 | 6 | 4 | 98 | 87 | 0 | 83 |
@@ -271,6 +273,7 @@ Training reports list A first and hold out different periods, projects and wordi
 | Random transplant · 1917 | direct | test | 96 | 81 | 11 | 4 | 103 | 89 | 0 | 78 |
 | Transfer · 5120 · 1917 | direct | test | 96 | 56 | 7 | 33 | 70 | 83 | 1 | 54 |
 | Transfer · 3072 · 1917 | direct | test | 96 | 0 | 4 | 56 | 44 | 2 | 3 | 0 |
+| Deliberating teacher · 5120 · 1917 | direct | test | 96 | 60 | 3 | 31 | 66 | 80 | 0 | 57 |
 
 ### What did the edit cost the reader?
 
@@ -295,6 +298,7 @@ We compare the reader alone, the mapped lookup transplant and a transplant train
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Transfer · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 321 | 3 | 48 | 23 | 6 | 11 | 33 | 11 |
 | Transfer · 3072 · 1917 | 1.957 | 3.914 | 25.5% | 29 | 1 | 338 | 148 | 0 | 16 | 0 | 41 |
+| Deliberating teacher · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 316 | 3 | 53 | 0 | 8 | 9 | 29 | 16 |
 
 ### Are the same attention heads still useful?
 
@@ -388,7 +392,23 @@ These are unrestricted responses on two separate sets of 192 mismatched reports.
 
 We train the already compressed 2.45B and 1.96B transplants on the 120B teacher’s final first actions. The training grid has 256 prompts. We keep the same prompts with recognized actions in both teacher modes, including mistakes. The four comparisons use deliberating labels, direct labels, deliberating labels at random heads, and independent answer keys. Each trains 32 heads in eight layers and merges the update into the existing attention output weights. The model file must stay the same size.
 
-The teacher comparison is pending. The test uses different project names, conditions and wording from training.
+Of 384 commands, the direct teacher solves 267. With deliberation it solves 383, gaining 117 and losing 1. It solves 23 of 24 complete projects with deliberation. A rescue is a correct command that the direct teacher missed. This subset shows where the teacher improved under a longer budget, without proving that more reasoning was necessary.
+
+Gains and losses compare with the identical compressed student before fitting, at the same response limit. Miss and project miss count losses against the deliberating teacher. Rescue counts successes within the teacher’s gains. New and Dropped count rescues gained or lost after fitting. Rows with direct students allow 16 tokens and deliberating students allow 768. Each project tests sixteen related decisions.
+
+| Student | Mode | Fit | Exact | Unsupported | Cut | Projects | Project miss | Gained | Lost | Miss | Rescue | New | Dropped |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Transfer · 5120 · 1917 | direct | – | 321 | 23 | 0 | 6 | 17 | 0 | 0 | 63 | 106 | 0 | 0 |
+| Deliberating teacher · 5120 · 1917 | direct | 254 | 316 | 0 | 0 | 8 | 15 | 22 | 27 | 68 | 108 | 6 | 4 |
+| Transfer · 3072 · 1917 | direct | – | 29 | 148 | 33 | 0 | 23 | 0 | 0 | 354 | 23 | 0 | 0 |
+
+### What does deliberating supervision add at fixed student size?
+
+Compare each student trained on deliberating answers against the original export and available controls at the same size, seed and response limit. Gains and losses count the same commands. New and Dropped restrict these to commands that the teacher solved only with deliberation. Better and Worse count projects by the net change across sixteen commands. The 95% interval resamples all 24 projects as intact groups 2,000 times. It describes variation across these projects for one fit. This development test cannot establish equivalence.
+
+| Student | Mode | Compared with | Gains | Losses | New | Dropped | Better | Worse | Net pp | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Deliberating teacher · 5120 · 1917 | direct | Transfer · 5120 · 1917 | 22 | 27 | 6 | 4 | 7 | 10 | -1.30 | -5.73 to +3.39 |
 
 ## Does the order of the question and report matter?
 
@@ -404,6 +424,7 @@ These development prompts put the question first on twelve projects and the repo
 |---|---:|---:|---:|---:|
 | 2.63B transplant · 1917 | 178 | 7 | 188 | 0 |
 | 2.45B transplant · 1917 | 145 | 23 | 176 | 0 |
+| Deliberating labels · 1917 | 145 | 0 | 171 | 0 |
 | 1.96B transplant · 1917 | 26 | 59 | 3 | 89 |
 
 ### Which presentation changes affect the winner?

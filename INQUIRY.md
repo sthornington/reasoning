@@ -1,6 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-The 120B teacher solved 96 of 112 pairs and won all 24 switch games with deliberation. In direct mode it solved 19 pairs and won no games. The 2.45B student now has a stronger target. We will count which specific teacher successes survive at each response limit.
+The first teacher-guided update to the 2.45B student improved correct reversals from 56 to 60 of 96. Total decisions fell from 321 to 316 of 384. The saved model stayed the same size. The deliberating 120B teacher solved 383 decisions and all 96 reversals.
+
+The [report decisions](reports/policy.md#which-decisions-transfer-from-the-deliberating-teacher) use supplied evidence and simulated actions. We allow 16 tokens for a direct response and 768 with deliberation. The teacher solved 267 decisions directly. Its training labels differ on only 12 of the 254 common prompts. The first update eliminated 23 unsupported A or B actions, but 29 replies in situations requiring abstention lacked a recognized action. Those count as failures. We need the control fits to attribute changes to the teacher’s supervision.
+
+The [standalone 1.55 GB control](reports/cognition.md#does-reasoning-survive-standalone-deployment) solved four of 112 unaided pairs and won no games in direct mode. It retained two of the direct teacher’s 19 pairs. The 120B teacher solved 96 pairs and won all 24 games with deliberation. This CPU control uses the conditional student before the lookup edit. It cannot separate the effects of narrowing, quantization and the runtime.
 
 In the [unaided comparison](reports/cognition.md#which-reasoning-successes-depend-on-the-response-mode) the teacher gained 80 pairs and lost three when switching modes. All three losses involved grid transformations, where 24 of 32 longer replies ran out of tokens. The prompt changes with the budget. The result measures the two settings together.
 
