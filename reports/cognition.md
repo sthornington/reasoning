@@ -14,12 +14,16 @@ The [ARC-AGI-2 development sample](https://github.com/arcprize/ARC-AGI-2/tree/f3
 
 | Test | Model | Single cases correct | Complete units | Teacher only | Student only | Truncated units |
 |---|---|---:|---:|---:|---:|---:|
-| Logic | 3B Q6 | 0/64 | 0/32 | — | — | 0 |
-| Word riddles | 3B Q6 | 2/64 | 0/32 | — | — | 0 |
-| Switch game | 3B Q6 | 0/24 | 0/24 | — | — | 0 |
-| ARC training | 3B Q6 | 0/16 | 0/16 | — | — | 1 |
+| Logic | 120B | 9/64 | 1/32 | — | — | 0 |
+| Logic | 3B Q6 | 0/64 | 0/32 | 1 | 0 | 0 |
+| Word riddles | 120B | 1/64 | 0/32 | — | — | 0 |
+| Word riddles | 3B Q6 | 2/64 | 0/32 | 0 | 0 | 0 |
+| Switch game | 120B | 0/24 | 0/24 | — | — | 0 |
+| Switch game | 3B Q6 | 0/24 | 0/24 | 0 | 0 | 0 |
+| ARC training | 120B | 0/16 | 0/16 | — | — | 0 |
+| ARC training | 3B Q6 | 0/16 | 0/16 | 0 | 0 | 1 |
 
-3B Q6 completed two valid tests in 24 of 24 games. 3B Q6 returned a complete rectangular digit grid for every input on 15 of 16 tasks.
+120B completed two valid tests in 24 of 24 games. 3B Q6 completed two valid tests in 24 of 24 games. 120B returned a complete rectangular digit grid for every input on 15 of 16 tasks. 3B Q6 returned a complete rectangular digit grid for every input on 15 of 16 tasks.
 
 ## Public data and local facts
 
@@ -48,8 +52,8 @@ The two student training conditions each use 1,536 arithmetic examples and the s
 |---|---|---:|---:|---:|---:|---:|---:|
 | Fresh | Before training | 6 | 0 | 0 | 0 | — | — |
 | Fresh | Plans · 1917 | 8 | 97 | 191 | 191 | — | — |
-| Hard | Before training | 9 | 0 | 0 | 0 | — | — |
-| Hard | Plans · 1917 | 51 | 115 | 192 | 192 | — | — |
+| Hard | Before training | 9 | 0 | 0 | 0 | 145 | — |
+| Hard | Plans · 1917 | 51 | 115 | 192 | 192 | 105 | — |
 
 ## Harmless wording and appropriate abstention
 

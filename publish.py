@@ -1,6 +1,7 @@
 """Build the LAN reading room from an explicit list of research documents."""
 
 import html
+import json
 import os
 import re
 from datetime import datetime
@@ -151,6 +152,17 @@ def transfer_chart():
 <p class="caption">Before and after use the same 2.81 GB format. The 120B model provided the training answers. It ran separately on the same test questions. <a href="transfer.html">See the overlap with teacher successes and harder tests →</a></p></figure>"""
 
 
+def queue_status():
+    path = Path(".local/queue-check.json")
+    if not path.is_file():
+        return ""
+    data = json.loads(path.read_text())
+    checked = datetime.fromisoformat(data["checked"]).strftime("%d %b %H:%M %Z")
+    busy = "GPU reserved" if data["gpu_reserved"] else "GPU lock free"
+    review = " · Needs review" if data["review"] else ""
+    return f'<p class="caption">Local check · {html.escape(checked)} · {busy} · {len(data["running"])} active or queued · {len(data["started"])} started · Latest output {int(data["age_minutes"])} min before check{review}</p>'
+
+
 def overview():
     charts = []
     for label, values in [
@@ -167,6 +179,7 @@ def overview():
     lead = Path("INQUIRY.md").read_text().split("\n\n")[1]
     return f"""
 <h1>Can we conserve intelligence?</h1>
+{queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we will test that →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="activations.html">Explore the activation map →</a> &nbsp; <a href="cognition.html">Puzzles, games and research →</a> &nbsp; <a href="retention.html">Retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
 {transfer_chart()}
@@ -226,7 +239,7 @@ def render(key, title, src):
 
 
 def write(name, content):
-    tmp = PUBLIC / (name + ".tmp")
+    tmp = PUBLIC / (name + f".{os.getpid()}.tmp")
     tmp.write_text(content)
     os.replace(tmp, PUBLIC / name)
 

@@ -1,0 +1,146 @@
+"""Local ten-minute research check. Use existing resumable commands and the common GPU lock."""
+
+import argparse
+import fcntl
+import json
+import subprocess
+import time
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(".local/results/inquiry")
+LAB = Path(".local/core/teacher_transfer")
+STATE = Path(".local/queue-check.json")
+TIMER = "reason-check.timer"
+
+
+def jobs():
+    # Only restart the established workflows. The marker is each workflow's final result.
+    for unit, command, marker in [
+        ("basis", ["./torch-run", "basis_trial.py"], "activation/pair.json"),
+        (
+            "replay",
+            ["./torch-run", "activation_compare.py", "iq_varied_1917"],
+            "activation/iq_varied_1917.json",
+        ),
+        ("guided", ["./run-guided"], "strong-iq_guided_verified_7093-confirm.json"),
+        ("inquiry", ["./run-inquiry"], "iq_verified_1917/archive.json"),
+        ("plans", ["./run-plans"], "arithmetic/arith_answers_7093/decisions.json"),
+        ("wording", ["./run-wording"], "iq_program_7093/blind.json"),
+        ("staged", ["./run-public"], "public/keys_q6/staged.json"),
+    ]:
+        yield unit, command, ROOT / marker
+    for arm in ("program", "varied"):
+        label = f"iq_{arm}_7093"
+        if (LAB / label / "export.json").is_file() and (
+            ROOT / "activation/iq_varied_1917.json"
+        ).is_file():
+            yield (
+                f"replay-{arm}",
+                ["./torch-run", "activation_compare.py", label],
+                ROOT / "activation" / f"{label}.json",
+            )
+
+
+def active(unit):
+    result = subprocess.check_output(
+        [
+            "systemctl",
+            "--user",
+            "show",
+            "--property=ActiveState",
+            "--value",
+            f"reason-{unit}.service",
+        ],
+        text=True,
+    )
+    return result.strip() not in ("inactive", "failed")
+
+
+def gpu_busy():
+    with Path(".local/gpu.lock").open("a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        return False
+
+
+def observe(now):
+    paths = [
+        p
+        for p in ROOT.rglob("*")
+        if p.suffix in (".log", ".json") and p.is_file() and p.stat().st_size
+    ]
+    latest = max((p.stat().st_mtime for p in paths), default=0)
+    return max(0, int((now - latest) / 60))
+
+
+def inspect(now, state):
+    age = observe(now)
+    busy = gpu_busy()
+    attempts = state.setdefault("attempts", {})
+    waiting = []
+    running = []
+    review = []
+    for job, command, marker in jobs():
+        if active(job):
+            running.append(job)
+        elif not (marker.is_file() and marker.stat().st_size):
+            if attempts.get(job, 0) >= (2 if job.startswith("replay-") else 1):
+                review.append(job)
+            else:
+                waiting.append((job, command))
+    launched = []
+    for job, command in waiting:
+        # Transient unit names prevent duplicates. Never terminate a running process.
+        result = subprocess.run(
+            [
+                "systemd-run",
+                "--user",
+                "--collect",
+                f"--unit=reason-{job}",
+                f"--working-directory={Path.cwd()}",
+                *command,
+            ],
+            check=False,
+        )
+        if result.returncode == 0:
+            launched.append(job)
+            attempts[job] = attempts.get(job, 0) + 1
+        else:
+            review.append(job)
+    if age >= 20 and (busy or running):
+        review.append("no recent output")
+    return {
+        "checked": datetime.fromtimestamp(now)
+        .astimezone()
+        .isoformat(timespec="seconds"),
+        "age_minutes": age,
+        "gpu_reserved": busy,
+        "running": running,
+        "started": launched,
+        "review": review,
+        "attempts": attempts,
+    }
+
+
+def main(until):
+    now = time.time()
+    if now < until and not Path(".local/pause-checks").exists():
+        state = json.loads(STATE.read_text()) if STATE.exists() else {}
+        record = inspect(now, state)
+        print(json.dumps(record), flush=True)
+        tmp = STATE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(record))
+        tmp.replace(STATE)
+        # Rebuild the site from the same aggregate sources used by run-pages.
+        subprocess.run(["python3", "publish.py"], check=True)
+    if now + 600 >= until:
+        subprocess.run(["systemctl", "--user", "stop", "--no-block", TIMER], check=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--until", type=int, required=True)
+    main(parser.parse_args().until)
