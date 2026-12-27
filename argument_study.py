@@ -263,16 +263,21 @@ def models(seed):
     ]
 
 
-def run(name):
+def run(name, *, engine=None):
     if name == "teacher":
         from teach_large import LargeTeacher
 
-        engine = LargeTeacher(memory_fraction=0.695)
+        if engine is None:
+            engine = LargeTeacher(memory_fraction=0.695)
+        if engine.thinking:
+            raise ValueError("Need direct responses for argument study")
         identity = path_for("teacher").name
         f = ROOT / name / "margins.json"
         if not f.exists():
             write(f, margins(engine))
     else:
+        if engine is not None:
+            raise ValueError("Only the teacher can be shared")
         engine, identity = load_checked(name)
         if name.startswith("arg_"):
             from argument_edit import verify

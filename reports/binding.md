@@ -198,6 +198,7 @@ Card, Month and Decisions are out of 24. Kept and Miss split individual teacher 
 | Independent | Mapped keys · 1917 | 7 | 7 | 3 | 3 | 13 | 1 | 4 | 0 |
 | Independent | Gain only · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 5 | 0 |
 | Independent | Random keys · 1917 | 2 | 2 | 2 | 2 | 14 | 1 | 4 | 0 |
+| Independent | Argument conditional stop · 1917 | 6 | 6 | 3 | 3 | 13 | 1 | 4 | 0 |
 | Supplied | 120B direct | Given | Given | 18 | 18 | 0 | 6 | — | — |
 | Supplied | 2.45B source · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
 | Supplied | Arithmetic projection · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
@@ -206,6 +207,7 @@ Card, Month and Decisions are out of 24. Kept and Miss split individual teacher 
 | Supplied | Mapped keys · 1917 | Given | Given | 15 | 15 | 3 | 3 | 3 | 0 |
 | Supplied | Gain only · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
 | Supplied | Random keys · 1917 | Given | Given | 16 | 16 | 2 | 4 | 2 | 0 |
+| Supplied | Argument conditional stop · 1917 | Given | Given | 14 | 14 | 4 | 2 | 4 | 0 |
 | Staged | 120B direct | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
 | Staged | 2.45B source · 1917 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Staged | Arithmetic projection · 1917 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -214,6 +216,7 @@ Card, Month and Decisions are out of 24. Kept and Miss split individual teacher 
 | Staged | Mapped keys · 1917 | 6 | 6 | 6 | 0 | 0 | 2 | 0 | 2 |
 | Staged | Gain only · 1917 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Staged | Random keys · 1917 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Staged | Argument conditional stop · 1917 | 5 | 5 | 4 | 0 | 0 | 0 | 0 | 0 |
 
 The first action separates tool selection from argument correctness. Card and Month here count syntactically accepted requests, even if for the wrong record. Early answers lack the required evidence. Malformed means a recognized action word with invalid syntax or arguments. Other includes unrecognized and empty responses. Earlier teacher runs did not record this diagnostic.
 
@@ -226,6 +229,7 @@ The first action separates tool selection from argument correctness. Card and Mo
 | Mapped keys · 1917 | 7 | 0 | 0 | 17 | 0 | 0 |
 | Gain only · 1917 | 0 | 0 | 6 | 18 | 0 | 0 |
 | Random keys · 1917 | 2 | 0 | 0 | 22 | 0 | 0 |
+| Argument conditional stop · 1917 | 6 | 0 | 0 | 18 | 0 | 0 |
 
 ### Does shortening the commands help?
 
@@ -347,6 +351,30 @@ Lost counts individual successes of the unedited student that the edit breaks. R
 | Mapped keys · 1917 | 2.448 | 4.895 | 111 | 0 | 97 | 0 | 274 | 2 | 34.6 | 5.19 |
 | Gain only · 1917 | 2.448 | 4.895 | 105 | 3 | 104 | 1 | 266 | 8 | 34.9 | 5.19 |
 | Random keys · 1917 | 2.448 | 4.895 | 108 | 3 | 91 | 3 | 270 | 3 | 34.7 | 5.19 |
+| Argument conditional stop · 1917 | 2.448 | 4.895 | 108 | 2 | 102 | 0 | 271 | 4 | 34.2 | 5.20 |
+
+### Do tool decisions survive export and quantization?
+
+We serve each GGUF file locally with llama.cpp on GB10. GB measures the file. GiB sums model, KV cache and compute buffers for 16 slots. This excludes other process memory. Latency is median time for a one-token routing answer. Each Lost column counts successes lost relative to that model’s BF16 file. All requires all eight decisions in a fictional family. Miss counts families solved by the teacher and lost by the deployed model.
+
+| Model | Format | B params | GB | GiB | ms | All / 48 | Lost | Reason / 283 | Lost | Archive / 120 | Lost | Routes / 320 | Lost | Miss |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source | BF16 | 2.448 | 4.903 | 5.40 | 28.7 | 0 | 0 | 104 | 0 | 86 | 0 | 271 | 0 | 41 |
+| Mapped keys | BF16 | 2.448 | 4.903 | 5.40 | 27.4 | 25 | 0 | 111 | 0 | 99 | 0 | 273 | 0 | 18 |
+
+Each file also receives the same 24 MCP tasks and frozen records. Pairs require both independent decisions on the same record. Lost and Miss give paired losses against the corresponding BF16 file and the 120B teacher respectively. Read supplies both records. Staged supplies the tool sequence.
+
+| Model | Format | Card | Month | Independent | Pairs / 12 | Lost | Miss | Read | Staged |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source | BF16 | 0 | 0 | 0 | 0 | 0 | 5 | 12 | 2 |
+| Mapped keys | BF16 | 7 | 7 | 3 | 1 | 0 | 4 | 16 | 6 |
+
+Malformed first actions by cause. A recognized verb can have the wrong capitalization, the wrong number of fields, an unknown name or an invalid month. Answer counts incorrectly formatted final decisions.
+
+| Model | Format | Case | Fields | Name | Month | Answer |
+|---|---|---:|---:|---:|---:|---:|
+| Source | BF16 | 0 | 0 | 0 | 0 | 0 |
+| Mapped keys | BF16 | 0 | 17 | 0 | 0 | 0 |
 
 ## Does the model choose the right name and stop?
 
@@ -358,6 +386,7 @@ Each count requires success on all variants of that type. Verb requires starting
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Source · 1917 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – | – |
 | Mapped keys · 1917 | 38 | 11 | 10 | 7 | 9 | 32 | 3 | – | – | – |
+| Conditional stop · 1917 | 39 | 33 | 32 | 11 | 12 | 34 | 7 | – | – | – |
 
 The following breakdown uses individual prompts, 80 for Solo and 160 for Choice. Extra means the command and name were correct but the model supplied additional fields. These requests still fail. The breakdown splits on whitespace. The group scores above require exact text.
 
@@ -371,6 +400,10 @@ The following breakdown uses individual prompts, 80 for Solo and 160 for Choice.
 | Mapped keys · 1917 | Solo | Prefix | 37 | 43 | 0 | 0 | 0 | 0 |
 | Mapped keys · 1917 | Choice | Free | 123 | 5 | 30 | 0 | 1 | 1 |
 | Mapped keys · 1917 | Choice | Prefix | 125 | 5 | 29 | 0 | 0 | 1 |
+| Conditional stop · 1917 | Solo | Free | 72 | 8 | 0 | 0 | 0 | 0 |
+| Conditional stop · 1917 | Solo | Prefix | 70 | 10 | 0 | 0 | 0 | 0 |
+| Conditional stop · 1917 | Choice | Free | 129 | 0 | 30 | 0 | 1 | 0 |
+| Conditional stop · 1917 | Choice | Prefix | 130 | 0 | 30 | 0 | 0 | 0 |
 
 ### Can the model stop only when required?
 
@@ -379,6 +412,29 @@ Each of 48 new groups changes just one format selector. End requires a lookup an
 | Model | End | More | Switch | Plain | Read | All | Miss switch | Miss all | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Mapped keys · 1917 | 1 | 0 | 0 | 25 | 44 | 0 | – | – | – |
+| Conditional stop · 1917 | 10 | 0 | 0 | 36 | 44 | 0 | – | – | 0 |
+
+The numbers below are changes in log odds of ending versus inserting a space after the correct prefix. A positive change helps End and Plain. A negative change helps More. Read measures the risk of stopping before the required measurement. Predictions use 32 training groups, activation and weight measurements use 24 other groups. Conditional stop targets opposite changes for End and More. Always stop targets earlier stopping in both. Random stop uses the conditional target on random heads in the same layers.
+
+| Seed | Stage | Intervention | End | More | Plain | Read |
+|---|---|---|---:|---:|---:|---:|
+| 1917 | Prediction | Conditional stop | +0.84 | -0.80 | +0.88 | -0.03 |
+| 1917 | Activation | Conditional stop | +0.80 | -0.88 | +0.75 | +0.03 |
+| 1917 | Prediction | Random stop | +0.36 | -0.35 | +0.38 | -0.01 |
+| 1917 | Activation | Random stop | +0.36 | -0.45 | +0.39 | -0.01 |
+| 1917 | Prediction | Always stop | +1.54 | +1.48 | +1.54 | +0.04 |
+| 1917 | Activation | Always stop | +1.49 | +1.52 | +1.56 | +0.16 |
+| 1917 | Prediction | Reverse | -0.84 | +0.80 | -0.88 | +0.03 |
+| 1917 | Activation | Reverse | -0.68 | +0.78 | -0.84 | +0.15 |
+| 1917 | Weight | Conditional stop | +0.82 | -0.87 | +0.83 | +0.11 |
+
+Changes relative to the mapped student count whole groups. Intervals use paired bootstrap resampling of 40 name pairs.
+
+| Edit | Trial | Gained | Lost | Change in points | 95% interval |
+|---|---|---:|---:|---:|---:|
+| Conditional stop · 1917 | free choice | 4 | 0 | +10.0 | +2.5 to +20.0 |
+| Conditional stop · 1917 | prefix choice | 4 | 1 | +7.5 | -2.5 to +17.5 |
+| Conditional stop · 1917 | all | 4 | 0 | +10.0 | +2.5 to +20.0 |
 
 ## How much of the edit survives in a portable file?
 

@@ -3,6 +3,10 @@
 import math
 from statistics import mean
 
+from condition_report import results as condition_results
+from condition_report import validate as validate_condition
+from condition_study import ARMS as CONDITIONS
+from condition_study import edited
 from evidence_policy import ACTIONS, LIMIT, ROOT, TESTS, cases, protocol, rollup
 from infer import path_for
 from policy_cross import summary as cross_summary
@@ -56,6 +60,8 @@ def models():
             yield adjusted(seed, arm), f"{NAMES[arm]} · {seed}"
         for arm in MOVES:
             yield candidate(seed, arm), f"{NAMES[arm]} · {seed}"
+        for arm, label in CONDITIONS.items():
+            yield edited(seed, arm), f"{label} · {seed}"
 
 
 def guidance():
@@ -120,7 +126,10 @@ def table(tag):
             or data["protocol"] != protocol(tag)
         ):
             raise ValueError("Evaluation mismatch")
-        if model.startswith("policy_"):
+        if model.startswith("policy_") and "_match" in model:
+            _, seed, kind = model.split("_")
+            validate_condition(model, int(seed), kind.removeprefix("match"), identity)
+        elif model.startswith("policy_"):
             recipe = read(LAB / model / "policy.json")
             if recipe["fit"] != protocol("fit") or recipe["teacher"] != digest(
                 read(ROOT / "teacher/fit.json")
@@ -668,7 +677,8 @@ def results():
     for tag in TESTS:
         out += table(tag)
     out += (
-        weight_changes()
+        condition_results()
+        + weight_changes()
         + cross_summary(models())
         + scan_table()
         + costs()

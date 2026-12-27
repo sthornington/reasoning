@@ -173,6 +173,32 @@ Gains and losses describe the first method relative to the second. The intervals
 | Combined vs smaller key step · withheld · 1917 | 0 | 3 | -6.2 | -14.6 to +0.0 |
 | Combined vs smaller key step · all · 1917 | 2 | 0 | +4.2 | +0.0 to +10.4 |
 
+## Does this report apply?
+
+We change the requested period and the report period independently, holding all numbers and the project fixed. Then we reverse the winner and vary the call budget. The 2.63B starting student was trained on verified answers. The tests below use new projects and vocabulary, with separate sets for discovery, replication, training and evaluation.
+
+The score is the log odds of choosing A or B over requesting evidence or abstaining. We subtract the average for mismatched periods from the average for matching periods. This cancels a fixed preference for any one period or for always acting.
+
+We select 32 attention heads in eight layers on 12 projects and scale their outputs up or down by 20%. Predicted is the linear estimate on discovery cases. The remaining columns measure the actual change on 16 other projects. The 95% intervals resample whole projects 2,000 times. Plus counts projects where the contrast rose. A contrast can improve even if the model starts rejecting valid evidence.
+
+| Seed and sites | Predicted | No call | One call | Mean | 95% interval | Plus / 16 |
+|---|---:|---:|---:|---:|---:|---:|
+| 1917 · selected | +8.54 | +14.54 | +12.16 | +13.35 | +6.98 to +20.14 | 15 |
+| 1917 · random | -0.33 | -0.75 | -2.96 | -1.86 | -3.14 to -0.80 | 4 |
+| 1917 · weak | -0.01 | +0.33 | -1.14 | -0.41 | -0.84 to -0.00 | 6 |
+| 1917 · reverse | -8.54 | -1.90 | -6.10 | -4.00 | -7.06 to -1.59 | 1 |
+
+### Do saved weight edits change decisions?
+
+Mapped and random gains rescale the corresponding columns of the attention output projections. Separate rank-eight edits learn the teacher’s first action on 256 training prompts using its direct or deliberating answers. Random heads receive the same deliberating labels. Answer keys provide a control. The fits share the prompts for which both teacher modes returned an action. We verify the original weights after rollback and repeat the measurement after loading each saved model. These edits preserve file size.
+
+Each action column is out of 96. Fetch and Abstain require rejecting the report. Read and Closed require the right winner and citation with one or zero calls left. Claims count unsupported choices. All requires 16 correct responses on a project. Miss and Miss all count individual and complete project successes lost against the deliberating teacher. Gains and losses use the starting student in the same mode. Direct uses 16 tokens and deliberating uses 768. Results are simulated decisions with no live tool calls.
+
+| Model and mode | Fetch | Abstain | Read | Closed | Claims | Cut | Exact / 384 | All / 24 | Miss | Miss all | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Starting student · 1917 · direct | 96 | 83 | 91 | 93 | 13 | 0 | 363 | 15 | – | – | 0 | 0 |
+| Mapped gain · 1917 · direct | 96 | 96 | 88 | 89 | 0 | 0 | 369 | 18 | – | – | 16 | 10 |
+
 ## Does the size of the weight change explain the difference?
 
 Length is the Euclidean distance from the starting student across all query and value weights. Each update is rescaled toward the length of the other. We also add their unit vectors and aim for the shorter length. The scale is selected by distance after BF16 rounding, without consulting any answers. Error measures the residual mismatch. A cosine of one means the direction is unchanged. Rounding can alter both length and direction.

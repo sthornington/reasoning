@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+Changing 32 attention heads in a 2.63B student raised retention from 4 to 8 of the deliberating 120B teacher’s 14 complete projects on a reused diagnostic. On [24 new projects](reports/policy.md#does-this-report-apply) this weight edit removed all 13 unsupported choices, gained 16 exact responses and lost 10 previously correct ones. The model completed 18 projects, up from 15. This edit used the student’s activations alone. Its parameter count and file size stayed fixed. Matched controls and actual tool calls are separate checks.
+
 The 120B teacher with up to 768 tokens and a 2.63B student trained on verified answers with 16 direct tokens each solved 94 of 96 comparisons including citations. They shared 93 successes. Across all 12 decisions per project, the teacher solved 14 of 16 projects and the student solved five, retaining just four of the teacher’s 14. These are reused diagnostic cases.
 
 The smaller model chose an option 27 times when the available report did not apply. It requested a replacement in 21 of 32 cases and abstained in 16 of 32 when out of calls. The deliberating teacher got all 64 right. The [decision breakdown](reports/policy.md#which-individual-decisions-survive) separates reading a report from knowing when to use it.

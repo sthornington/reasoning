@@ -158,6 +158,9 @@ def plan():
     from binding_joint import jobs as joint_jobs
     from binding_margin import job as margin_job
     from binding_portable import jobs as portable_jobs
+    from condition_map import jobs as condition_maps
+    from condition_study import edits as condition_edits
+    from condition_study import teacher_job as condition_teacher
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
     from dispatch_cues import job as cues_job
@@ -263,13 +266,21 @@ def plan():
                         fixed.append(boundary_test(lookup_base(seed)))
                         fixed.append(boundary_scan(seed))
                         fixed.extend(argument_edits(seed, ("stop",)))
+                        fixed.extend(condition_maps(seed))
+                        fixed.extend(condition_edits(seed, ("gain", "control")))
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("BF16",)))
+                            fixed.append(condition_teacher())
+                            fixed.append(argument_job("teacher"))
+                        fixed.extend(
+                            condition_edits(
+                                seed, ("mentor", "random", "direct", "oracle")
+                            )
+                        )
                         fixed.extend(argument_edits(seed, ("stopearly", "stoprandom")))
                         fixed.extend(budgets[1:2])
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("Q6_K",)))
-                            fixed.append(argument_job("teacher"))
                             fixed.append(compare_commands(commands[2]))
                         fixed.append(argument_scan(seed))
                         fixed.extend(argument_edits(seed, ("teacher", "constant")))

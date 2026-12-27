@@ -38,11 +38,13 @@ def marker(model):
 
 def models(seed):
     from argument_study import ARMS, model
+    from condition_study import candidates
     from dispatch_study import models as lookups
 
     return (
         student(seed),
         *attention(seed),
+        *candidates(seed),
         *(name for name, _ in lookups(seed)),
         *(model(seed, arm) for arm in ARMS),
         trained(seed, "soft"),
