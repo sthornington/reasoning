@@ -1,10 +1,14 @@
-# Reasoning with local memory
+# Conserving intelligence in a local model
 
-This repository tests whether a small model can solve a stronger model’s problems when both have access to a searchable collection. [The research note](RESEARCH.md) explains the hypotheses, Cale audit and proposed training experiments. See [results and kernel timings](RESULTS.md) for unmodified models, reversible tests of factual recall and physically compressed copies.
+**[The objective is to conserve intelligence](MISSION.md).** Distill a huge open-weight teacher into a local dense model that reasons equally well, understands research, knows where to look and makes equally grounded decisions. Preserve useful knowledge. Forgetting facts earns no credit.
+
+The long-term target is a teacher with at least one trillion parameters and a student that runs on a MacBook or Mac Studio. [The 120B study](CONDENSE.md) tests an intermediate step. [Transfer results](reports/transfer.md) and the [portable launcher](MAC.md) document the 3.22B student's progress and limitations.
+
+[The research note](RESEARCH.md) explains the hypotheses, Cale audit and proposed training experiments. See [results and kernel timings](RESULTS.md) for unmodified models, reversible tests of factual recall and physically compressed copies.
 
 Start with the [24-hour research plan](PLAN.md) and the [weight-space analysis](WEIGHT_SPACE.md). The latter evaluates Theta, CrossGMN and five related approaches and describes the controls required before attributing a function to a weight.
 
-The current standalone candidate is in `.local/core/p8352/model` on the GB10. Read the [distillation log](CORE.md), [fresh comparisons](reports/audit.md), [earlier held-out results](reports/validation.md) and [Theta experiments](THETA.md). The model and training data stay on the workstation.
+The starting checkpoint for the 120B experiment is in `.local/core/p8352/model` on the GB10. Read the [distillation log](CORE.md), [fresh comparisons](reports/audit.md), [earlier held-out results](reports/validation.md) and [Theta experiments](THETA.md). The model and training data stay on the workstation.
 
 ```bash
 ./torch-run ask_core.py .local/core/p8352/model --demo

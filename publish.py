@@ -11,7 +11,9 @@ import markdown
 PUBLIC = Path(".local/site")
 SOURCES = [
     ("index", "Overview", "Overview", ""),
+    ("mission", "Conserve intelligence", "Experiment", "MISSION.md"),
     ("condense", "120B to 3B", "Experiment", "CONDENSE.md"),
+    ("transfer", "Transfer results", "Experiment", "reports/transfer.md"),
     ("mac", "Run the small model", "Experiment", "MAC.md"),
     ("core", "Distillation", "Experiment", "CORE.md"),
     ("audit", "Fresh evidence check", "Experiment", "reports/audit.md"),
@@ -119,9 +121,9 @@ def overview():
         charts.append(f'<div class="plot"><h3>{label}</h3>{bars}</div>')
     lead = Path("CONDENSE.md").read_text().split("\n\n")[1]
     return f"""
-<h1>How much reasoning can we keep?</h1>
-<p class="lead">The aim is a compact, local model that can work through new problems, recognize missing facts and retrieve them from a separate archive.</p>
-<section class="latest"><small>Latest experiment</small><p>{html.escape(lead)}</p><a href="condense.html">Follow the 120B experiment →</a> &nbsp; <a href="audit.html">Fresh evidence check →</a></section>
+<h1>Can we conserve intelligence?</h1>
+<p class="lead">We want a local model that reasons as well as a huge teacher, understands research, knows where to look and makes equally grounded decisions. <a href="mission.html">How we will test that →</a></p>
+<section class="latest"><small>Latest experiment</small><p>{html.escape(lead)}</p><a href="condense.html">The 120B experiment →</a> &nbsp; <a href="transfer.html">Transfer results →</a></section>
 {audit_chart()}
 <h2>Can a second model edit the weights?</h2>
 <p>We asked three sizes of Theta to steer the same part of a dense 8B model. The 1B editor raised correct handling of both conflicting instructions from 65 to 69 cases out of 72. A direct edit reached 70. Getting the model to request a lookup for specific facts proved harder.</p>

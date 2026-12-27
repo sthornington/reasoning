@@ -4,6 +4,8 @@ The 120B teacher solved 646 of 768 new problems. Its 3.22B student went from 225
 
 ## First results
 
+[Compare the paired gains, losses and evidence checks](reports/transfer.md).
+
 | Source | Groups minus losses | Whole years | Middle rank | Difference | Total |
 |---|---:|---:|---:|---:|---:|
 | 3.22B before | 26 | 109 | 42 | 48 | 225 |

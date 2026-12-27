@@ -1,6 +1,6 @@
 # Distilling a dense reasoning core
 
-The 3.22B model solves 199 of 256 short reasoning problems, compared with 214 for an equally trained full-width model. It uses 6.04% fewer weights. Both completed 126 of 128 supported searches. The smaller model still recalls facts. Selective removal of factual knowledge remains unproven.
+The 3.22B model solves 199 of 256 short reasoning problems, compared with 214 for an equally trained full-width model. It uses 6.04% fewer weights. Both completed 126 of 128 supported searches. The smaller model still recalls facts. The [project objective](MISSION.md) values useful knowledge for reasoning and search.
 
 See the [held-out results](reports/validation.md) for new prompts and separate checks of formatting and language. The [Theta experiments](THETA.md) cover the 8B model.
 

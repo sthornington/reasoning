@@ -1,12 +1,16 @@
-# Can a larger dense model yield a smarter small one?
+# Research plan for conserving intelligence
 
-## Latest decision
+**Judge the student by the teacher’s reasoning and decision quality.** The [project objective](MISSION.md) takes precedence over the exploratory thresholds and historical schedule below. Any capability lost through compression counts as a cost. A reduction in factual recall earns no credit. The student should keep the knowledge that helps it understand research and identify what evidence to seek.
+
+The [120B transfer experiment](reports/transfer.md) measures partial progress. It cannot establish parity on open-ended research. The next evaluation should present a question and a source collection without supplying the first document or a suggested query. Compare decisions, sources, uncertainty and responses to corrected evidence against the teacher, with the same tool access and sufficient deliberation time. Evaluate the exported artifact separately.
+
+## Earlier 3B decision
 
 The [local prototype](CORE.md) is 6.04% smaller than the 3B text parent. The [fresh comparison](reports/audit.md) measures the same training with and without the cut. The smaller model got 199 versus 214 short reasoning problems and 126 versus 126 supported searches. The remaining arithmetic gap and single-seed evidence argue for more local work before any hardware expense. The agenda below records the original proposal.
 
 ## The 24-hour decision
 
-**The experiment succeeds if a physically smaller model still solves fresh problems, speaks coherently, finds missing information and follows new evidence.** A fall in trivia accuracy by itself earns no credit. The first day should produce a measured trade-off curve, a reloadable candidate if one qualifies, and a decision about scaling. A negative result is useful if it rules out a proposed compression method.
+The first feasibility test asks whether a physically smaller model still solves fresh problems, speaks coherently, finds missing information and follows new evidence. A fall in trivia accuracy by itself earns no credit. The first day should produce a measured trade-off curve, a reloadable candidate if one qualifies, and a decision about scaling. A negative result is useful if it rules out a proposed compression method.
 
 Use one local GB10. The clock below is a proposed allocation of active research time, with checkpoint downloads and the [completed pilot](RESULTS.md) as preparation. The 24-hour schedule is a proposal. No paid resources are part of this run.
 
