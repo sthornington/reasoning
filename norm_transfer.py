@@ -30,6 +30,11 @@ ORDERED = {
     "gain-after": "All sorted, refitted",
 }
 PARENTS = {"gain-before": "cut-before", "gain-after": "cut-after"}
+REPLAY = {
+    "gain-replay-before": "Original order, transferred",
+    "gain-replay-after": "All sorted, transferred",
+}
+PARENTS.update({"gain-replay-before": "cut-before", "gain-replay-after": "cut-after"})
 GROUPS = {
     TEACHER: {
         TEACHER: "Teacher scales",
@@ -37,7 +42,7 @@ GROUPS = {
         "gain-ffn": "Feed-forward scales",
     },
     PARENT: {PARENT: "Parent scales"},
-    **{k: {k: title} for k, title in {**MIXED, **ORDERED}.items()},
+    **{k: {k: title} for k, title in {**MIXED, **ORDERED, **REPLAY}.items()},
 }
 FILES = {k: v for files in GROUPS.values() for k, v in files.items()}
 SITES = {"attn": "input_layernorm", "ffn": "post_attention_layernorm"}
@@ -101,7 +106,9 @@ def spec(arm):
     return {
         "version": 1,
         "arm": arm,
-        "settings": SETTINGS,
+        "settings": SETTINGS
+        if arm not in REPLAY
+        else {"updates": 0, "donor": checked(TEACHER)["sha256"]},
         "source": cfg["source"],
         "parent": cfg["sha256"],
         "before_cut": cfg["parent"],
@@ -388,7 +395,7 @@ def evaluate(engine, g, cfg, modules, scales, panels, raw):
 
 def reconstruction(arm):
     source = PARENTS.get(arm, SOURCE)
-    if arm in ORDERED:
+    if arm in PARENTS:
         import paired_files
 
         cfg, plan = paired_files.settings(source)
@@ -449,7 +456,12 @@ def run(arm):
         modules = sites(engine)
         if len(modules) != 52:
             raise ValueError("Unexpected normalization layout")
-        scales, history = train(engine, modules, items, targets)
+        if arm in REPLAY:
+            from repair_order import copy_gains
+
+            scales, history = copy_gains(g, modules, cfg["settings"]["donor"]), []
+        else:
+            scales, history = train(engine, modules, items, targets)
         with torch.no_grad():
             base.check_equal(raw, base.logits(engine, panels))
             data = {
@@ -492,7 +504,7 @@ def checked(k):
         rec["spec"] != cfg
         or digest(data) != rec["digest"]
         or data["files"].keys() != GROUPS[arm].keys()
-        or len(data["loss"]) != 24 * SETTINGS["epochs"]
+        or len(data["loss"]) != (0 if arm in REPLAY else 24 * SETTINGS["epochs"])
         or meta != data["files"][k]["meta"]
         or any(meta[j] != v for j, v in cfg.items())
         or meta["format"] != k
@@ -504,45 +516,62 @@ def checked(k):
     return meta
 
 
-def jobs(*, mixed=False, orders=False):
+def jobs(*, mixed=False, orders=False, replay=False):
     from campaign import Work
 
     for arm, files in GROUPS.items():
-        if (arm in MIXED) != mixed or (arm in ORDERED) != orders:
+        if (
+            (arm in MIXED) != mixed
+            or (arm in ORDERED) != orders
+            or (arm in REPLAY) != replay
+        ):
             continue
         deps = (marker(PARENT),) if mixed else ()
-        if orders:
+        if orders or replay:
             deps += (b.EXTRA_DONE, marker(TEACHER))
         if arm == ANSWERS:
             deps += (marker(CALLS),)
         yield Work(
-            arm + "-fit",
+            arm + ("-copy" if replay else "-fit"),
             marker(arm),
             ("./torch-run", "norm_transfer.py", arm),
             (b.DONE, e.marker("teacher", "deliberating"), h.SNAPSHOT, *deps),
         )
         for k in files:
-            for study, panel in (("records", h), ("rules", cmd.rules)):
-                yield Work(
-                    k + "-" + study + "-direct",
-                    panel.marker(k, "direct"),
-                    (
-                        "flock",
-                        ".local/gpu.lock",
-                        ".local/research-tools/bin/python",
-                        "-u",
-                        "memory_watch.py",
-                        "block_trial.py",
-                        k,
-                        study,
-                        "direct",
-                    ),
-                    (
-                        marker(arm),
-                        panel.marker(PARENTS.get(k, SOURCE), "direct"),
-                        panel.marker("teacher", "direct"),
-                    ),
-                )
+            yield from trials(k, arm, "direct")
+
+
+def trials(k, arm, mode):
+    from campaign import Work
+
+    if k not in GROUPS[arm] or mode not in e.pr.MODES:
+        raise ValueError("Unknown deployment trial")
+    for study, panel in (("records", h), ("rules", cmd.rules)):
+        yield Work(
+            k + "-" + study + "-" + mode,
+            panel.marker(k, mode),
+            (
+                "flock",
+                ".local/gpu.lock",
+                ".local/research-tools/bin/python",
+                "-u",
+                "memory_watch.py",
+                "block_trial.py",
+                k,
+                study,
+                mode,
+            ),
+            (
+                marker(arm),
+                panel.marker(PARENTS.get(k, SOURCE), mode),
+                panel.marker("teacher", mode),
+            ),
+        )
+
+
+def deliberating():
+    for arm in (TEACHER, *ORDERED, PARENT):
+        yield from trials(arm, arm, "deliberating")
 
 
 if __name__ == "__main__":

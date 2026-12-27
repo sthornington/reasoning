@@ -338,7 +338,11 @@ def report():
 
 if __name__ == "__main__":
     Path("reports/inquiry.md").write_text(report())
-    Path("reports/cognition.md").write_text(screen())
+    from route_revision import report_identifiers
+
+    with report_identifiers():
+        cognition = screen()
+    Path("reports/cognition.md").write_text(cognition)
     Path("reports/activations.md").write_text(map_results())
     Path("reports/loop.md").write_text(loop_results())
     Path("reports/width.md").write_text(width_results())

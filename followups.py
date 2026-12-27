@@ -84,6 +84,7 @@ def screen():
     from reasoning_guard_report import results as guarded
     from record_swap import report as changed_records
     from relay_report import results as relay
+    from repair_order import report as repair_by_order
     from reserved_replay import report as endings
     from residual_report import report as correction
     from retention_limits import report as deadlines
@@ -274,6 +275,7 @@ def screen():
             *new_records(),
             *packed_removal(),
             *gains(),
+            *repair_by_order(),
             *changed_records(),
             *display_results(),
             *check_distractor(),

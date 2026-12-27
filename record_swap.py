@@ -22,6 +22,7 @@ FILES = {
     **n.MIXED,
     **n.b.CONTROLS,
     **n.ORDERED,
+    **n.REPLAY,
 }
 ROOT = h.ROOT / "counterfactual-cards"
 BOOKS = tuple(Directory(j) for j in range(2))

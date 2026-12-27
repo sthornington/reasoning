@@ -11,7 +11,7 @@ from width_study import read
 e, h, n = s.e, s.h, s.n
 DECIMAL = "decimal"
 LONG = "deliberating"
-ROLES = (n.TEACHER, n.PARENT, n.SOURCE, h.LEAD, "teacher")
+ROLES = (n.TEACHER, *n.ORDERED, n.PARENT, n.SOURCE, h.LEAD, "teacher")
 SINGLE, SINGLE_ZERO, REPEAT = "single", "single-decimal", "repeat"
 CONTROLS = (REPEAT, SINGLE, SINGLE_ZERO)
 MODES = {DECIMAL: s.MODE, LONG: LONG, **dict.fromkeys(CONTROLS, s.MODE)}

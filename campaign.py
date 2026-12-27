@@ -182,6 +182,37 @@ def prioritize_stopping_checks(tasks):
             yield by_key[key]
 
 
+def order_followups(early_layouts, trimmed):
+    """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
+    import display_trial as display
+    import live_reserve as live
+    import norm_transfer as gains
+
+    def reserve(roles):
+        return live.trials((key, "reserve") for key in roles)
+
+    primary = (gains.TEACHER, *gains.ORDERED)
+    parents = (gains.SOURCE, *gains.b.CONTROLS)
+    catalog = {
+        j.key.removeprefix("display-" + display.LONG + "-"): j
+        for j in display.jobs(display.LONG)
+    }
+    yield catalog.pop("teacher")
+    yield from reserve((early_layouts[0], *parents, *primary))
+    for key in primary:
+        yield catalog.pop(key)
+    for job in trimmed:
+        if job.key.endswith("-deliberating") and job.key.startswith(parents):
+            yield job
+    yield from gains.deliberating()
+    yield from reserve(
+        k
+        for k in (*early_layouts[1:], *live.COMMANDS, *gains.FILES)
+        if k not in primary
+    )
+    yield from catalog.values()
+
+
 def plan():
     import bit_calibrate
     import bit_deploy
@@ -798,34 +829,16 @@ def plan():
                             fixed.extend(display_trial.jobs(display_trial.DECIMAL))
                             fixed.extend(norm_transfer.jobs(orders=True))
                             fixed.extend(distractors[1:])
+                            fixed.extend(norm_transfer.jobs(replay=True))
                             fixed.extend(norm_transfer.jobs(mixed=True))
                             for control in display_trial.CONTROLS:
                                 fixed.extend(display_trial.jobs(control))
-                            long_catalog = list(display_trial.jobs(display_trial.LONG))
-                            fixed.append(long_catalog[-1])
-                            fixed.append(long_catalog[0])
                             sorted_reference = "live-distilled-energy-reserve"
                             fixed.extend(
                                 j for j in trained if j.key == sorted_reference
                             )
                             early_layouts = ("layout-q3-other", "layout-selected")
-                            fixed.extend(
-                                live_reserve.trials(
-                                    (k, "reserve") for k in early_layouts
-                                )
-                            )
-                            fixed.extend(
-                                live_reserve.trials(
-                                    (k, "reserve")
-                                    for k in (
-                                        *live_reserve.COMMANDS,
-                                        norm_transfer.SOURCE,
-                                        *norm_transfer.FILES,
-                                        *norm_transfer.b.CONTROLS,
-                                    )
-                                )
-                            )
-                            fixed.extend(long_catalog[1:-1])
+                            fixed.extend(order_followups(early_layouts, trimmed))
                             fixed.extend(
                                 j for j in records if j.key.endswith("-deliberating")
                             )
@@ -869,13 +882,22 @@ def plan():
                                 )
                             )
                             fixed.extend(
-                                j for j in trimmed if j.key.endswith("-deliberating")
+                                j
+                                for j in trimmed
+                                if j.key.endswith("-deliberating")
+                                and not j.key.startswith(
+                                    (norm_transfer.SOURCE, *norm_transfer.b.CONTROLS)
+                                )
                             )
                             fixed.extend(
                                 live_reserve.trials(
                                     (k, "reserve")
                                     for k in block_trial.b.ALL
-                                    if k not in (norm_transfer.SOURCE, *block_trial.b.CONTROLS)
+                                    if k
+                                    not in (
+                                        norm_transfer.SOURCE,
+                                        *block_trial.b.CONTROLS,
+                                    )
                                 )
                             )
                             fixed.extend(source_trial.long_jobs())

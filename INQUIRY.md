@@ -1,6 +1,22 @@
 # Can the student conserve reasoning and tool use?
 
-After a targeted weight edit, our 1.57 GB student solved 93 of 96 evidence tasks and 25 of 48 rule starts. The 120B teacher solved 93 evidence tasks and all 48 starts with more time. Their successes differed on six evidence questions.
+The original channel order led on changed records and unaided rules after compression and repair. Sorting nineteen layers led on the earlier test with 93 of 96 evidence tasks. Each file is 1.57 GB. None preserved all teacher successes.
+
+## Did organizing the weights help?
+
+**The strongest recovery came from refitting normalization scales. Sorting helped on some tasks and hurt on others.** We sorted feed-forward channels by activation energy in zero, nineteen or all 26 layers using our own code. Each change moved the matching gate and input rows and output columns together. It changed which weights shared a quantization group and which channels survived removal. We then gave each smaller file identical teacher replies, batches and 72 training steps, adjusting only 52 existing scale vectors.
+
+| Sorted layers | Evidence /96 | Changed records /384 | Rule starts /48 | Whole maps /16 | Direct teacher answers missed /288 |
+|---|---:|---:|---:|---:|---:|
+| None | 14 → 88 | 29 → 328 | 5 → 32 | 0 → 6 | 28 |
+| Nineteen | 12 → 93 | 10 → 282 | 5 → 25 | 0 → 0 | 22 |
+| All 26 | 20 → 89 | 50 → 309 | 1 → 29 | 0 → 3 | 33 |
+
+Arrows show before and after the scale fit. All three contain 2,692,905,984 parameters in 1,572,387,744 bytes. The GB10 reported 3,407.9 MiB of GPU buffers for each file. Generating 192 replies on the earlier evidence panel took 4.71 to 4.74 seconds, excluding startup and tool service time. The [matched comparison](reports/cognition.md#does-sorting-change-what-we-can-repair) uses 24 tokens per action, the original source formatting and complete responses. The last column counts correct grounded answers by the short-budget teacher that the repaired student missed on changed records. The teacher gave 288 correct answers on those 384 trials. With a longer budget it solved all 48 starts and 16 maps on the separate rule test.
+
+After the repair, **all three students used exactly the required tools on every changed-record trial**. Decisions still differed. Compared with original order, sorting nineteen layers lost 56 correct answers and added ten. It lost twelve complete rule starts and added five. Sorting every layer lost 41 correct answers and added 22. It lost nine starts and added six. On the two-step questions, original order passed every check for five of twelve exhibits, nineteen layers passed one and full sorting passed three.
+
+The [formatting check](reports/cognition.md#does-an-extra-zero-change-the-answer) printed one observation as 7.0 in place of 7. All three students then cited the right card and measurement on all 384 trials. They got 355, 304 and 323 decisions right respectively. For original order, 28 previously unparseable replies on this observation became valid. It gained 27 correct answers and none of the other 352 trials changed. These trials reuse a small set of records. The next two sections examine the nineteen-layer model in detail.
 
 ## Can a 1.57 GB file recover reasoning after removal?
 
@@ -43,7 +59,7 @@ The 384 trials reuse twelve public observations in two editions of a new catalog
 
 All 32 measurement errors by the 120B-guided student involved one observation printed as 7. It copied the threshold from the question. [Printing 7.0](reports/cognition.md#does-an-extra-zero-change-the-answer) repaired all 32 citations and 21 decisions. One of the other 352 answers changed from wrong to right. The student now cited the correct records in all 384 cases but still made 80 wrong decisions. This check was chosen after seeing the original errors. It does not establish how other numbers will behave.
 
-The [sorting comparison](ACTIVATIONS.md#does-channel-order-change-what-can-be-repaired) repeats the same scale fit on the original and fully sorted orders. The earlier nineteen-layer result combines sorting, physical removal and a fit to the teacher. We need this comparison to tell how much the ordering contributed.
+The [next control](ACTIVATIONS.md#does-channel-order-change-what-can-be-repaired) transfers the nineteen-layer model’s exact fitted scales to the other two orderings with no further learning. We also test an irrelevant card, longer reasoning budgets, unfamiliar reasoning pairs and interactive games. Success on short catalog questions alone cannot establish preservation of intelligence.
 
 ## Earlier reduction to 1.26 GB
 

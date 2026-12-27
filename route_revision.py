@@ -3,6 +3,8 @@
 import argparse
 import itertools
 import random
+from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import cache
 from string import ascii_uppercase
 
@@ -141,7 +143,33 @@ def marker(k, mode):
     return BASE / f"{k}-{mode}-complete.json"
 
 
+_report_ids = ContextVar("report_ids", default=None)
+
+
+@contextmanager
+def report_identifiers():
+    """Share validated model IDs for one summary and recheck before publication."""
+    ids = {}
+    token = _report_ids.set(ids)
+    try:
+        yield
+        for k, value in ids.items():
+            if _fingerprint(k) != value:
+                raise ValueError("Model changed while producing aggregate results")
+    finally:
+        _report_ids.reset(token)
+
+
 def fingerprint(k):
+    ids = _report_ids.get()
+    if ids is None:
+        return _fingerprint(k)
+    if k not in ids:
+        ids[k] = _fingerprint(k)
+    return ids[k]
+
+
+def _fingerprint(k):
     if k.startswith("gain-"):
         import norm_transfer
 

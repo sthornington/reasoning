@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 16:19 UTC-05:00, **gain-before-fit** was running or queued. The last dispatch had 733 completed steps, 415 eligible including the current step, and 1274 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 16:28 UTC-05:00, **distractor-gain-attn** was running or queued. The last dispatch had 749 completed steps, 413 eligible including the current step, and 1284 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 The last ten-minute check ran on Dec 27 at 16:20 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 

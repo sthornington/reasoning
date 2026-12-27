@@ -31,18 +31,40 @@ class Gains(unittest.TestCase):
         self.assertEqual(len(list(n.jobs())), 10)
         import live_reserve as l
 
-        self.assertEqual(len(list(l.trials((k, "reserve") for k in l.ADAPTED))), 10)
+        self.assertEqual(len(list(l.trials((k, "reserve") for k in l.ADAPTED))), 12)
         self.assertEqual(len(list(n.jobs(mixed=True))), 6)
         self.assertEqual(len(list(n.jobs(orders=True))), 6)
         self.assertEqual(set(n.PARENTS.values()), set(n.b.CONTROLS))
-        self.assertEqual(set(n.PARENTS), set(n.ORDERED))
+        self.assertEqual(set(n.PARENTS), set(n.ORDERED) | set(n.REPLAY))
+        self.assertEqual(len(list(n.jobs(replay=True))), 6)
+        import repair_order
+
+        self.assertEqual(repair_order.COPIES, {k: n.PARENTS[k] for k in n.REPLAY})
         self.assertEqual(
             set(n.FILES),
             set(n.MIXED)
             | set(n.ORDERED)
+            | set(n.REPLAY)
             | {n.TEACHER, n.PARENT, "gain-attn", "gain-ffn"},
         )
         self.assertEqual({l.portable_format(k) for k in l.ADAPTED}, set(l.ADAPTED))
+
+    def test_long_deployment_queue(self):
+        import block_trial
+        import campaign
+        import display_trial as d
+
+        layouts = (n.h.LEAD, "layout-selected")
+        plans = list(campaign.order_followups(layouts, list(block_trial.jobs())))
+        keys = {job.key for job in plans}
+        self.assertEqual(len(keys), len(plans))
+        self.assertEqual(len(list(n.deliberating())), 8)
+        self.assertTrue({j.key for j in d.jobs(d.LONG)} <= keys)
+        for k in (n.TEACHER, *n.ORDERED):
+            self.assertIn("live-" + k + "-reserve", keys)
+            self.assertIn(k + "-rules-deliberating", keys)
+            self.assertIn(k + "-records-deliberating", keys)
+        self.assertRaises(ValueError, list, n.trials(n.TEACHER, n.PARENT, "direct"))
 
     def test_trainable_and_interventions_restore(self):
         layer = torch.nn.RMSNorm(4)

@@ -62,8 +62,8 @@ class NewCatalog(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(d.delta(old, new, True), (32, 0, 32, 32, 0, 0, 0, 32, 32))
         self.assertEqual(d.delta(old, new, False), (352, 352, 352, 0, 0, 352, 0, 0, 0))
         self.assertRaises(ValueError, d.delta, {}, new, True)
-        self.assertEqual(len(list(d.jobs(d.LONG))), 5)
-        self.assertEqual(len(list(d.jobs(d.DECIMAL))), 4)
+        self.assertEqual(len(list(d.jobs(d.LONG))), 7)
+        self.assertEqual(len(list(d.jobs(d.DECIMAL))), 6)
         for t in d.CONTROLS:
             self.assertEqual(len(list(d.jobs(t))), 1)
 

@@ -2309,6 +2309,8 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Attention scales | 16 | 15 | 3 | 10 | 3 | 3 | 0 | 0 |
 | 24 | Feed-forward scales | 24 | 22 | 10 | 10 | 10 | 10 | 10 | 0 |
 | 24 | Parent scales | 24 | 22 | 10 | 10 | 10 | 0 | 0 | 0 |
+| 24 | Original order, refitted | 24 | 22 | 11 | 10 | 10 | 11 | 11 | 0 |
+| 24 | All sorted, refitted | 24 | 23 | 11 | 11 | 11 | 8 | 11 | 0 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2377,6 +2379,10 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Feed-forward scales | Catalog | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
 | 24 | Parent scales | Catalog and web | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Parent scales | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Original order, refitted | Catalog and web | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Original order, refitted | Catalog | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
+| 24 | All sorted, refitted | Catalog and web | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
+| 24 | All sorted, refitted | Catalog | 24 | 0 | 0 | 0 | 24 | 20 | 20 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2416,6 +2422,8 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | Attention scales | 145 | 1,249 | 46 | 46 | 0 |
 | 24 | Feed-forward scales | 192 | 1,688 | 88 | 88 | 10 |
 | 24 | Parent scales | 144 | 1,509 | 44 | 44 | 0 |
+| 24 | Original order, refitted | 192 | 1,678 | 88 | 88 | 10 |
+| 24 | All sorted, refitted | 192 | 1,688 | 89 | 89 | 8 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which previous successes did each edit preserve?
@@ -2438,6 +2446,8 @@ Each side compares exactly the same questions at 24 tokens per reply. Evidence c
 | Joint contributions | Attention scales | 46 | 12 | 0 | 34 | 26 | 16 | 4 | 1 | 12 | 2 |
 | Joint contributions | Feed-forward scales | 88 | 12 | 0 | 76 | 0 | 17 | 4 | 1 | 13 | 2 |
 | Joint contributions | Parent scales | 44 | 12 | 0 | 32 | 21 | 29 | 4 | 1 | 25 | 0 |
+| Joint, original order | Original order, refitted | 88 | 14 | 0 | 74 | 5 | 32 | 5 | 0 | 27 | 0 |
+| Joint, sort all | All sorted, refitted | 89 | 19 | 1 | 70 | 3 | 29 | 1 | 0 | 28 | 0 |
 
 ### Which rule successes survive on sixteen new maps?
 
@@ -2475,6 +2485,8 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 | 24 | Attention scales | 207 | 16 | 1 | 0 | 13 | 16 | 3 | 2 |
 | 24 | Feed-forward scales | 212 | 17 | 1 | 0 | 15 | 14 | 2 | 2 |
 | 24 | Parent scales | 251 | 29 | 1 | 0 | 20 | 9 | 9 | 0 |
+| 24 | Original order, refitted | 245 | 32 | 6 | 0 | 23 | 6 | 9 | 0 |
+| 24 | All sorted, refitted | 241 | 29 | 3 | 0 | 21 | 8 | 8 | 0 |
 | 768 | 120B teacher | 288 | 48 | 16 | 0 | – | – | – | – |
 
 ### Do the selected nineteen layers beat random placements?
@@ -2739,6 +2751,22 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | Parent scales | Web | 8 | 2 | 2 |
 | 24 | 120B teacher | Parent scales | Read only | 10 | 0 | 0 |
 | 24 | Trained Q4 | Parent scales | Read only | 5 | 2 | 5 |
+| 24 | 120B teacher | Original order, refitted | Catalog and web | 9 | 0 | 2 |
+| 24 | Trained Q4 | Original order, refitted | Catalog and web | 0 | 0 | 11 |
+| 24 | 120B teacher | Original order, refitted | Catalog | 0 | 0 | 11 |
+| 24 | Trained Q4 | Original order, refitted | Catalog | 0 | 0 | 11 |
+| 24 | 120B teacher | Original order, refitted | Web | 9 | 1 | 2 |
+| 24 | Trained Q4 | Original order, refitted | Web | 10 | 0 | 1 |
+| 24 | 120B teacher | Original order, refitted | Read only | 9 | 1 | 1 |
+| 24 | Trained Q4 | Original order, refitted | Read only | 6 | 1 | 4 |
+| 24 | 120B teacher | All sorted, refitted | Catalog and web | 9 | 0 | 2 |
+| 24 | Trained Q4 | All sorted, refitted | Catalog and web | 0 | 0 | 11 |
+| 24 | 120B teacher | All sorted, refitted | Catalog | 0 | 0 | 8 |
+| 24 | Trained Q4 | All sorted, refitted | Catalog | 0 | 0 | 8 |
+| 24 | 120B teacher | All sorted, refitted | Web | 9 | 1 | 2 |
+| 24 | Trained Q4 | All sorted, refitted | Web | 10 | 0 | 1 |
+| 24 | 120B teacher | All sorted, refitted | Read only | 9 | 1 | 2 |
+| 24 | Trained Q4 | All sorted, refitted | Read only | 7 | 0 | 4 |
 
 ### How much memory and generation time did each file use?
 
@@ -2775,6 +2803,8 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | Attention scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 3.87 |
 | 24 | Sources | Feed-forward scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
 | 24 | Sources | Parent scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.02 |
+| 24 | Sources | Original order, refitted | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.71 |
+| 24 | Sources | All sorted, refitted | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.74 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
@@ -2804,6 +2834,8 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | Attention scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.75 |
 | 24 | Maps | Feed-forward scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.74 |
 | 24 | Maps | Parent scales | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
+| 24 | Maps | Original order, refitted | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.64 |
+| 24 | Maps | All sorted, refitted | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.63 |
 
 ## Can we remove packed channels from the selected nineteen-layer ordering?
 
@@ -3004,12 +3036,14 @@ The prediction sums changes from switching layers individually. Actual tests all
 
 ## Can changing normalization gains recover several skills together?
 
-Start from the unedited 2.69B joint reduction. Use 288 teacher rule answers and 190 decisions from 95 complete teacher tool sessions. The [scale study](ACTIVATIONS.md#can-changing-activation-scales-repair-several-skills-together) keeps every other weight and the exact file length fixed. The parent control uses the uncut model's preferred token at the same teacher prefixes. Agreement counts training labels shared with the teacher. The three columns are mean training losses against each run's own labels. The [ordering comparison](ACTIVATIONS.md#does-channel-order-change-what-can-be-repaired) repeats the identical 120B fit from two other joint reductions. Each starts from its own arrangement of the channels.
+Start from the unedited 2.69B joint reduction. Use 288 teacher rule answers and 190 decisions from 95 complete teacher tool sessions. The [scale study](ACTIVATIONS.md#can-changing-activation-scales-repair-several-skills-together) keeps every other weight and the exact file length fixed. The parent control uses the uncut model's preferred token at the same teacher prefixes. Agreement counts training labels shared with the teacher. The three columns are mean training losses against each run's own labels. The [ordering comparison](ACTIVATIONS.md#does-channel-order-change-what-can-be-repaired) repeats the identical 120B fit from two other joint reductions. Each starts from its own arrangement of the channels. Transferred scales have no training pass on the receiving model.
 
 | Supervision | Agreement | Pass 1 | Pass 2 | Pass 3 |
 |---|---:|---:|---:|---:|
 | Teacher scales | 2262 / 2262 | 0.1996 | 0.0213 | 0.0108 |
 | Parent scales | 2175 / 2262 | 0.2286 | 0.0573 | 0.0290 |
+| Original order, refitted | 2262 / 2262 | 0.1684 | 0.0197 | 0.0050 |
+| All sorted, refitted | 2262 / 2262 | 0.1847 | 0.0222 | 0.0099 |
 
 The first panel and second panel each have twelve lookup comparisons and 36 rule answers in six sets. Each checks the first token only. Attention and feed-forward rows apply parts of the same teacher fit. The control fits both sets of gains. The last two columns compare scaling activations with reloading the actual vectors, over 120 first-token distributions. Gap is the maximum absolute logit difference. Changes count top-token disagreements. Both rollbacks must recover the starting logits.
 
@@ -3020,6 +3054,34 @@ The first panel and second panel each have twelve lookup comparisons and 36 rule
 | Attention scales | 26 | 75,901 | 11 | 26 | 2 | 12 | 27 | 1 | 0.00000 | 0 |
 | Feed-forward scales | 26 | 75,678 | 12 | 21 | 0 | 12 | 28 | 2 | 0.00000 | 0 |
 | Parent scales | 52 | 150,936 | 12 | 29 | 3 | 12 | 30 | 4 | 0.00000 | 0 |
+| Joint, original order | 0 | 0 | 0 | 20 | 0 | 0 | 20 | 1 | – | – |
+| Original order, refitted | 52 | 151,312 | 12 | 30 | 4 | 12 | 31 | 4 | 0.00000 | 0 |
+| Joint, sort all | 0 | 0 | 0 | 16 | 1 | 0 | 12 | 0 | – | – |
+| All sorted, refitted | 52 | 150,331 | 12 | 31 | 3 | 12 | 26 | 1 | 0.00000 | 0 |
+
+## Does sorting change what we can repair?
+
+Each [channel order](ACTIVATIONS.md#does-channel-order-change-what-can-be-repaired) uses the same joint selection criterion, 2,692,905,984 parameters and 1,572,387,744 bytes. Only the feed-forward channels are reordered. Quantization groups and the weights retained after deletion can both change. Refit uses the same teacher examples, batch order and 72 updates in each file. Transfer applies the nineteen-layer model’s fitted scales to another order with no further training. The residual coordinates receiving those scales never changed order.
+
+Evidence counts minimal successes on 96 questions. Starts and Maps count sets of six and eighteen correct unaided replies. The last five columns use 384 trials in two editions of the changed catalog. Exact counts correct calls alone. Cited requires the right records and printed values. Right also requires a correct verdict. Minimal excludes redundant calls. Missed counts grounded successes of the direct teacher lost by this file. All runs allow 24 tokens per turn.
+
+| Sorted layers | Scale edit | Evidence /96 | Starts /48 | Maps /16 | Exact /384 | Cited | Right | Minimal | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original | None | 14 | 5 | 0 | 96 | 52 | 29 | 29 | 260 |
+| Original | Refit | 88 | 32 | 6 | 384 | 356 | 328 | 328 | 28 |
+| Nineteen | None | 12 | 5 | 0 | 96 | 30 | 10 | 10 | 278 |
+| Nineteen | Refit | 93 | 25 | 0 | 384 | 352 | 282 | 282 | 22 |
+| All | None | 20 | 1 | 0 | 96 | 69 | 50 | 50 | 238 |
+| All | Refit | 89 | 29 | 3 | 384 | 358 | 309 | 309 | 33 |
+
+Compare the same fit across orders, or two ways of repairing a single order. Each group records the first file’s successes kept or lost by the second, followed by successes added. The same twelve exhibits are used repeatedly. These are exploratory comparisons on development tasks.
+
+| Fixed | From | To | Starts kept | Lost | Added | Right kept | Lost | Added | Minimal kept | Lost | Added |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| None | Original | Nineteen | 3 | 2 | 2 | 6 | 23 | 4 | 6 | 23 | 4 |
+| Refit | Original | Nineteen | 20 | 12 | 5 | 272 | 56 | 10 | 272 | 56 | 10 |
+| None | Original | All | 1 | 4 | 0 | 22 | 7 | 28 | 22 | 7 | 28 |
+| Refit | Original | All | 23 | 9 | 6 | 287 | 41 | 22 | 287 | 41 | 22 |
 
 ## Does the answer follow the changed record?
 
@@ -3071,6 +3133,14 @@ Crossing and Stable count questions with minimal success in both editions, each 
 | Joint, sort all | Catalog | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Joint, sort all | Web | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 | 1 |
 | Joint, sort all | Read only | 89 | 50 | 50 | 0 | 0 | 7 | 11 | 0 | 0 |
+| Original order, refitted | Catalog and web | 96 | 83 | 83 | 0 | 0 | 15 | 20 | 5 | 0 |
+| Original order, refitted | Catalog | 96 | 81 | 81 | 0 | 0 | 11 | 22 | 3 | 0 |
+| Original order, refitted | Web | 96 | 84 | 84 | 0 | 0 | 16 | 20 | 6 | 0 |
+| Original order, refitted | Read only | 88 | 80 | 80 | 0 | 0 | 12 | 20 | 2 | 0 |
+| All sorted, refitted | Catalog and web | 96 | 77 | 77 | 0 | 0 | 15 | 16 | 3 | 0 |
+| All sorted, refitted | Catalog | 96 | 75 | 75 | 0 | 0 | 14 | 18 | 4 | 0 |
+| All sorted, refitted | Web | 96 | 73 | 73 | 0 | 0 | 12 | 16 | 1 | 0 |
+| All sorted, refitted | Read only | 96 | 84 | 84 | 0 | 0 | 16 | 20 | 6 | 0 |
 
 ### When both citations are accurate, does the verdict change appropriately?
 
@@ -3118,6 +3188,14 @@ Cited counts questions where both editions yielded the right card number and mag
 | Joint, sort all | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
 | Joint, sort all | Web | 0 | 0 | 0 | 0 | 0 | 0 |
 | Joint, sort all | Read only | 12 | 7 | 7 | 15 | 0 | 11 |
+| Original order, refitted | Catalog and web | 20 | 15 | 15 | 20 | 0 | 20 |
+| Original order, refitted | Catalog | 22 | 11 | 11 | 22 | 0 | 22 |
+| Original order, refitted | Web | 20 | 16 | 16 | 20 | 0 | 20 |
+| Original order, refitted | Read only | 20 | 12 | 12 | 20 | 0 | 20 |
+| All sorted, refitted | Catalog and web | 20 | 15 | 15 | 22 | 4 | 16 |
+| All sorted, refitted | Catalog | 20 | 17 | 14 | 21 | 1 | 18 |
+| All sorted, refitted | Web | 20 | 12 | 12 | 22 | 3 | 16 |
+| All sorted, refitted | Read only | 20 | 16 | 16 | 21 | 1 | 20 |
 
 The matched comparison counts how many of the teacher's paired decisions each student kept, lost and added on the same 24 questions.
 
@@ -3195,6 +3273,22 @@ The matched comparison counts how many of the teacher's paired decisions each st
 | Joint, sort all | Web | Stable | 0 | 18 | 0 |
 | Joint, sort all | Read only | Crossing | 7 | 5 | 0 |
 | Joint, sort all | Read only | Stable | 11 | 7 | 0 |
+| Original order, refitted | Catalog and web | Crossing | 10 | 2 | 5 |
+| Original order, refitted | Catalog and web | Stable | 16 | 2 | 4 |
+| Original order, refitted | Catalog | Crossing | 0 | 0 | 11 |
+| Original order, refitted | Catalog | Stable | 0 | 0 | 22 |
+| Original order, refitted | Web | Crossing | 12 | 3 | 4 |
+| Original order, refitted | Web | Stable | 16 | 2 | 4 |
+| Original order, refitted | Read only | Crossing | 10 | 2 | 2 |
+| Original order, refitted | Read only | Stable | 16 | 2 | 4 |
+| All sorted, refitted | Catalog and web | Crossing | 10 | 2 | 5 |
+| All sorted, refitted | Catalog and web | Stable | 16 | 2 | 0 |
+| All sorted, refitted | Catalog | Crossing | 0 | 0 | 14 |
+| All sorted, refitted | Catalog | Stable | 0 | 0 | 18 |
+| All sorted, refitted | Web | Crossing | 12 | 3 | 0 |
+| All sorted, refitted | Web | Stable | 16 | 2 | 0 |
+| All sorted, refitted | Read only | Crossing | 10 | 2 | 6 |
+| All sorted, refitted | Read only | Stable | 16 | 2 | 4 |
 
 ## How often do correct requests lead to a grounded answer?
 
@@ -3218,6 +3312,10 @@ Direct uses the original records. Decimal changes only the way one number is pri
 | Feed-forward scales | Direct | 24 | 375 | 375 | 343 | 264 | 264 | 0 |
 | Joint, original order | Direct | 24 | 96 | 96 | 52 | 29 | 29 | 0 |
 | Joint, sort all | Direct | 24 | 96 | 96 | 69 | 50 | 50 | 0 |
+| Original order, refitted | Direct | 24 | 384 | 384 | 356 | 328 | 328 | 0 |
+| Original order, refitted | Decimal | 24 | 384 | 384 | 384 | 355 | 355 | 0 |
+| All sorted, refitted | Direct | 24 | 384 | 384 | 358 | 309 | 309 | 0 |
+| All sorted, refitted | Decimal | 24 | 384 | 384 | 384 | 323 | 323 | 0 |
 
 ### Does an extra zero change the answer?
 
@@ -3233,6 +3331,10 @@ The 32 trials concern the **same single observation** printed as 7 or 7.0. The 3
 | Selected nineteen | Decimal | 352 | 170 | 170 | 0 | 0 | 169 | 0 | 0 | 0 |
 | Parent scales | Decimal | 32 | 1 | 14 | 13 | 0 | 0 | 0 | 8 | 13 |
 | Parent scales | Decimal | 352 | 158 | 158 | 0 | 0 | 126 | 0 | 0 | 0 |
+| Original order, refitted | Decimal | 32 | 4 | 32 | 0 | 0 | 4 | 0 | 27 | 32 |
+| Original order, refitted | Decimal | 352 | 352 | 352 | 0 | 0 | 324 | 0 | 0 | 0 |
+| All sorted, refitted | Decimal | 32 | 6 | 32 | 26 | 0 | 1 | 5 | 20 | 31 |
+| All sorted, refitted | Decimal | 352 | 352 | 352 | 0 | 0 | 302 | 1 | 0 | 1 |
 
 ## Does the student notice whose card is missing?
 
@@ -3252,6 +3354,8 @@ The next four columns compare complete two-step pairs with the original cases. T
 | Q3 conditional, no space | 32 | 7 | 13 | 0 | 6 | 0 | 6 | 0 | 0 | 0 | 12 |
 | Q3 mean, no space | 37 | 42 | 0 | 45 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Joint conditional, no space | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
+| Joint mean, no space | 7 | 17 | 0 | 37 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint conditional plus stop | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 
 ## Why do logic decisions still fail?
 

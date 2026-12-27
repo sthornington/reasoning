@@ -15,7 +15,7 @@ def report():
         data = read(n.marker(arm))["data"]
         if original is None:
             original = data["base"]
-        elif arm not in n.ORDERED and original != data["base"]:
+        elif arm not in n.PARENTS and original != data["base"]:
             raise ValueError("Different starting responses")
         agreement = data["tokens"] if data["agreement"] is None else data["agreement"]
         if arm in n.ORDERED:
@@ -35,13 +35,21 @@ def report():
             )
         if arm == n.CALLS:
             changes = disagreements(data["disagreements"])
-        controls.append(
-            row(
-                n.FILES[arm],
-                f"{agreement} / {data['tokens']}",
-                *(f"{sum(data['loss'][i : i + 24]) / 24:.4f}" for i in (0, 24, 48)),
+        if arm in n.REPLAY:
+            target = next(a for a in n.ORDERED if n.PARENTS[a] == n.PARENTS[arm])
+            if (
+                n.marker(target).exists()
+                and data["base"] != read(n.marker(target))["data"]["base"]
+            ):
+                raise ValueError("Different transfer starting point")
+        else:
+            controls.append(
+                row(
+                    n.FILES[arm],
+                    f"{agreement} / {data['tokens']}",
+                    *(f"{sum(data['loss'][i : i + 24]) / 24:.4f}" for i in (0, 24, 48)),
+                )
             )
-        )
         for k, name in files.items():
             meta = n.checked(k)
             d = data["files"][k]
@@ -66,7 +74,7 @@ def report():
     return [
         "## Can changing normalization gains recover several skills together?",
         "",
-        "Start from the unedited 2.69B joint reduction. Use 288 teacher rule answers and 190 decisions from 95 complete teacher tool sessions. The [scale study](ACTIVATIONS.md#can-changing-activation-scales-repair-several-skills-together) keeps every other weight and the exact file length fixed. The parent control uses the uncut model's preferred token at the same teacher prefixes. Agreement counts training labels shared with the teacher. The three columns are mean training losses against each run's own labels. The [ordering comparison](ACTIVATIONS.md#does-channel-order-change-what-can-be-repaired) repeats the identical 120B fit from two other joint reductions. Each starts from its own arrangement of the channels.",
+        "Start from the unedited 2.69B joint reduction. Use 288 teacher rule answers and 190 decisions from 95 complete teacher tool sessions. The [scale study](ACTIVATIONS.md#can-changing-activation-scales-repair-several-skills-together) keeps every other weight and the exact file length fixed. The parent control uses the uncut model's preferred token at the same teacher prefixes. Agreement counts training labels shared with the teacher. The three columns are mean training losses against each run's own labels. The [ordering comparison](ACTIVATIONS.md#does-channel-order-change-what-can-be-repaired) repeats the identical 120B fit from two other joint reductions. Each starts from its own arrangement of the channels. Transferred scales have no training pass on the receiving model.",
         "",
         "| Supervision | Agreement | Pass 1 | Pass 2 | Pass 3 |",
         "|---|---:|---:|---:|---:|",
