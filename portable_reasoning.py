@@ -185,6 +185,18 @@ class Portable:
 
 
 def export_info(name, fmt):
+    if fmt.startswith("layout-"):
+        import source_order as layout
+
+        if name != layout.t.SOURCE:
+            raise ValueError("Unexpected ordering parent")
+        return layout.checked(fmt)
+    if fmt.startswith("routing-"):
+        import source_map
+
+        if name != source_map.p.t.SOURCE:
+            raise ValueError("Unexpected source-selection parent")
+        return source_map.checked(source_map.KEYS[fmt])
     if fmt.startswith("codes-"):
         import code_fit as c
 

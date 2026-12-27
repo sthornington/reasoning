@@ -1787,6 +1787,27 @@ These changes count complete sets of four against the unchanged file of the same
 | 24 | 3.22B | Activation fit | 0 | 0 | 35 |
 | 24 | 3.22B | Matched norm | 0 | 0 | 29 |
 
+### Did training preserve independent reasoning and interactive play?
+
+The live deadline allows 768 tokens per reply, with space reserved for the answer. GPU MiB totals reported buffers. Seconds sum generation calls.
+
+| Size | Edit | Pairs /112 | Wins /24 | MiB | Seconds |
+|---|---|---:|---:|---:|---:|
+| 3.22B | Full update | 67 | 16 | 3,961 | 433.9 |
+
+Kept, Lost and New follow exact source successes at the same width. Missed counts 120B teacher successes absent from the edited model. The last two columns restrict losses and gains to teacher successes.
+
+| Size | Edit | Skill | Before | After | Kept | Lost | New | Missed | Teacher lost | Teacher gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B | Full update | Arithmetic | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| 3.22B | Full update | Ordering | 14 | 13 | 13 | 1 | 0 | 3 | 1 | 0 |
+| 3.22B | Full update | Coordinates | 15 | 15 | 14 | 1 | 1 | 1 | 1 | 1 |
+| 3.22B | Full update | Corrections | 16 | 14 | 14 | 2 | 0 | 2 | 2 | 0 |
+| 3.22B | Full update | Logic | 0 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
+| 3.22B | Full update | Riddles | 1 | 4 | 1 | 0 | 3 | 10 | 0 | 3 |
+| 3.22B | Full update | Grid rule | 5 | 5 | 4 | 1 | 1 | 1 | 1 | 1 |
+| 3.22B | Full update | Switch game | 23 | 16 | 16 | 7 | 0 | 8 | 7 | 0 |
+
 ## Does sorting preserve a rule learned before compression?
 
 Keep the trained attention weights fixed. [Reorder linked feed-forward channels](ACTIVATIONS.md#can-we-organize-a-model-after-it-learns-the-rule) and compress the output projections to Q3_K. File size falls from 2,143,632,288 to 1,858,489,248 bytes (13.30% smaller). Padding increases the parameter count from 3,221,978,112 to 3,244,981,248. Every other tensor outside the three feed-forward projections per layer matches the trained file byte for byte.
@@ -2057,6 +2078,172 @@ Compare complete pairs. Missed counts teacher pairs lost at the same limit. A da
 | 24 | Sorted file | Unrelated pairs | Catalog | 0 | 0 | 0 | – |
 | 24 | Sorted file | Unrelated pairs | Web | 0 | 0 | 0 | – |
 | 24 | Sorted file | Unrelated pairs | Read only | 9 | 0 | 0 | – |
+
+## Can we keep the decision to seek evidence in a smaller file?
+
+Each comparison asks the model to fetch a missing observation, then asks the same question with that observation supplied. We changed one feed-forward output at a time in the sorted model. We used six alternating exhibits to choose layers and held out the other six for replication. Each exhibit has two opposite comparisons. Replication also changes the threshold.
+
+The score averages the log probability of preferring a lookup when necessary and an answer when possible, restricted to candidate starting tokens. Higher is better. A word can start with W and still fail to form a command. The standalone call tests below check the complete action.
+
+### Which layers received more precision?
+
+Every proposed allocation uses 1,858,286,496 bytes and 3,244,981,248 stored parameters including padding. Only the down projections change. Three layers use Q4_K, four use Q2_K and the other nineteen keep Q3_K. Layer numbering starts at zero. Each file was reopened and checked tensor by tensor.
+
+The prediction adds the effects measured separately on the selection prompts. The next columns measure all seven changes together against the sorted file. For each allocation, replacing activations and changing weights produced identical logits in the reconstructed model. Reverting each edit restored the prior outputs.
+
+| Allocation | Q4_K layers | Q2_K layers | Predicted | Measured | Replicated |
+|---|---|---|---:|---:|---:|
+| Source choice | 2, 10, 12 | 4, 5, 7, 8 | +2.5994 | +0.7399 | +0.7062 |
+| Projection error | 2, 24, 25 | 0, 1, 3, 4 | -0.4138 | +0.1734 | +0.1637 |
+| Random locations | 4, 16, 25 | 0, 6, 15, 23 | -0.9454 | -0.6427 | -0.5546 |
+
+The reconstructed model uses BF16 arithmetic and restores the original channel order. Runtime rounding in a deployed file can change the winner. Lookup and Answer count expected first tokens in the two conditions. Both counts the comparisons where both choices were appropriate.
+
+| Panel | File | Mean score | Lookup /12 | Answer /12 | Both /12 |
+|---|---|---:|---:|---:|---:|
+| Selection | Trained Q4 | -0.1042 | 12 | 12 | 12 |
+| Selection | Sorted file | -0.7881 | 2 | 12 | 2 |
+| Selection | Source choice | -0.0482 | 12 | 12 | 12 |
+| Selection | Projection error | -0.6146 | 5 | 12 | 5 |
+| Selection | Random locations | -1.4307 | 0 | 12 | 0 |
+| Replication | Trained Q4 | -0.0881 | 12 | 12 | 12 |
+| Replication | Sorted file | -0.7506 | 0 | 12 | 0 |
+| Replication | Source choice | -0.0444 | 12 | 12 | 12 |
+| Replication | Projection error | -0.5869 | 3 | 12 | 3 |
+| Replication | Random locations | -1.3052 | 0 | 12 | 0 |
+
+The following changes in selection score come from individual layer interventions. High and low show which changes were applied together in each file.
+
+| Layer | Q4_K change | Q2_K change | Source choice | Projection error | Random locations |
+|---:|---:|---:|---|---|---|
+| 0 | -0.3567 | -0.2900 | – | low | low |
+| 1 | -0.2292 | -0.4474 | – | low | – |
+| 2 | +0.4668 | -0.0211 | high | high | – |
+| 3 | +0.0263 | -0.4119 | – | low | – |
+| 4 | +0.1113 | +0.3686 | low | low | high |
+| 5 | +0.1352 | +0.4122 | low | – | – |
+| 6 | +0.1894 | -0.0544 | – | – | low |
+| 7 | +0.0944 | +0.5363 | low | – | – |
+| 8 | -0.2540 | +0.2679 | low | – | – |
+| 9 | -0.0161 | -0.2893 | – | – | – |
+| 10 | +0.3187 | +0.0433 | high | – | – |
+| 11 | -0.1730 | -0.3199 | – | – | – |
+| 12 | +0.2288 | -0.5883 | high | – | – |
+| 13 | +0.1635 | -0.4407 | – | – | – |
+| 14 | +0.1212 | -0.2710 | – | – | – |
+| 15 | +0.0029 | -0.5424 | – | – | low |
+| 16 | -0.1647 | +0.0339 | – | – | high |
+| 17 | -0.0214 | -0.0230 | – | – | – |
+| 18 | +0.0438 | +0.0465 | – | – | – |
+| 19 | -0.0767 | -0.0290 | – | – | – |
+| 20 | +0.0699 | +0.1632 | – | – | – |
+| 21 | +0.0860 | +0.1055 | – | – | – |
+| 22 | +0.0106 | -0.0344 | – | – | – |
+| 23 | -0.0043 | +0.0019 | – | – | low |
+| 24 | -0.0927 | -0.0913 | – | high | – |
+| 25 | -0.0072 | +0.0581 | – | high | high |
+
+### Does the deployed file actually call the right tool?
+
+Original order, Whole blocks and Sorted file use Q3_K throughout the down projections. Source choice sorts all 26 layers. Sort none, Sort seven and Sort nineteen keep exactly the same precision in every layer as Source choice. They sort no layers, only the seven reassigned layers, or only the other nineteen, respectively. Projection error and Random locations also sort all layers and change which receive extra precision. The Q3 sort seven and Q3 sort nineteen files use the same two groups with every down projection kept at Q3_K.
+
+Each panel uses the same twelve records. The reworded panel changes the question and thresholds. It tests instruction sensitivity on familiar sources. Direct and reworded allow 24 tokens per action. Deliberation allows 768. A row covers 96 questions.
+
+Request counts correct first calls with the right month when only the web record is missing. Complete also requires a correct grounded answer without unnecessary calls. Later columns count exhibits where both opposite comparisons succeeded, out of twelve. Lost and New compare web pairs with trained Q4 in that panel. Joint requires passing both web and reading pairs. Catalog and Both refer to the missing records.
+
+| Panel | File | Request /24 | Complete /24 | Web | Lost | New | Read | Joint | Catalog | Both |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Direct | Trained Q4 | 24 | 22 | 10 | 0 | 0 | 7 | 7 | 0 | 0 |
+| Direct | Sorted file | 1 | 1 | 0 | 10 | 0 | 9 | 0 | 0 | 0 |
+| Direct | Original order | 0 | 0 | 0 | 10 | 0 | 12 | 0 | 0 | 0 |
+| Direct | Whole blocks | 0 | 0 | 0 | 10 | 0 | 12 | 0 | 0 | 0 |
+| Direct | Source choice | 20 | 18 | 7 | 3 | 0 | 12 | 7 | 0 | 0 |
+| Direct | Projection error | 0 | 0 | 0 | 10 | 0 | 12 | 0 | 0 | 0 |
+| Direct | Random locations | 0 | 0 | 0 | 10 | 0 | 12 | 0 | 0 | 0 |
+| Direct | Sort none | 7 | 4 | 1 | 9 | 0 | 6 | 1 | 0 | 0 |
+| Direct | Sort seven | 24 | 19 | 7 | 3 | 0 | 6 | 6 | 0 | 0 |
+| Direct | Sort nineteen | 11 | 10 | 1 | 9 | 0 | 12 | 1 | 0 | 0 |
+| Direct | Q3 sort seven | 0 | 0 | 0 | 10 | 0 | 12 | 0 | 0 | 0 |
+| Direct | Q3 sort nineteen | 23 | 23 | 11 | 1 | 2 | 12 | 11 | 0 | 0 |
+| Reworded | Trained Q4 | 24 | 23 | 11 | 0 | 0 | 12 | 11 | 0 | 0 |
+| Reworded | Sorted file | 0 | 0 | 0 | 11 | 0 | 11 | 0 | 0 | 0 |
+| Reworded | Original order | 2 | 2 | 0 | 11 | 0 | 11 | 0 | 0 | 0 |
+| Reworded | Whole blocks | 4 | 4 | 0 | 11 | 0 | 11 | 0 | 0 | 0 |
+| Reworded | Source choice | 18 | 17 | 8 | 3 | 0 | 12 | 8 | 0 | 0 |
+| Reworded | Projection error | 0 | 0 | 0 | 11 | 0 | 11 | 0 | 0 | 0 |
+| Reworded | Random locations | 0 | 0 | 0 | 11 | 0 | 11 | 0 | 0 | 0 |
+| Reworded | Sort none | 5 | 5 | 1 | 10 | 0 | 12 | 1 | 0 | 0 |
+| Reworded | Sort seven | 24 | 23 | 11 | 0 | 0 | 11 | 11 | 0 | 0 |
+| Reworded | Sort nineteen | 0 | 0 | 0 | 11 | 0 | 12 | 0 | 0 | 0 |
+| Reworded | Q3 sort seven | 0 | 0 | 0 | 11 | 0 | 11 | 0 | 0 | 0 |
+| Reworded | Q3 sort nineteen | 18 | 17 | 6 | 5 | 0 | 11 | 6 | 0 | 0 |
+
+### Which successes hold across both versions?
+
+Request requires the right web call in the same comparison under both instructions. Each web or reading success needs four correct answers for one exhibit. All eight requires both. The replication column restricts those eight-answer successes to the six exhibits excluded from layer selection. The final columns compare all eight with trained Q4 across all twelve exhibits. Repeated questions about one exhibit are related observations.
+
+| File | Request /24 | Web /12 | Read /12 | All eight /12 | Replication /6 | Kept | Lost | New |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Trained Q4 | 24 | 9 | 7 | 6 | 1 | 6 | 0 | 0 |
+| Sorted file | 0 | 0 | 8 | 0 | 0 | 0 | 6 | 0 |
+| Original order | 0 | 0 | 11 | 0 | 0 | 0 | 6 | 0 |
+| Whole blocks | 0 | 0 | 11 | 0 | 0 | 0 | 6 | 0 |
+| Source choice | 15 | 4 | 12 | 4 | 2 | 3 | 3 | 1 |
+| Projection error | 0 | 0 | 11 | 0 | 0 | 0 | 6 | 0 |
+| Random locations | 0 | 0 | 11 | 0 | 0 | 0 | 6 | 0 |
+| Sort none | 2 | 1 | 6 | 1 | 0 | 1 | 5 | 0 |
+| Sort seven | 24 | 6 | 6 | 6 | 1 | 6 | 0 | 0 |
+| Sort nineteen | 0 | 0 | 12 | 0 | 0 | 0 | 6 | 0 |
+| Q3 sort seven | 0 | 0 | 11 | 0 | 0 | 0 | 6 | 0 |
+| Q3 sort nineteen | 18 | 6 | 11 | 6 | 4 | 3 | 3 | 3 |
+
+GPU totals include the model, compute and cache buffers reported by the server. Seconds sum generation calls across all questions. Files that skip a lookup can finish earlier because they make fewer calls.
+
+| Panel | File | Model MiB | Total MiB | Seconds |
+|---|---|---:|---:|---:|
+| Direct | Trained Q4 | 2,036.8 | 3,961.3 | 3.87 |
+| Direct | Sorted file | 1,764.9 | 3,689.8 | 3.10 |
+| Direct | Original order | 1,764.9 | 3,689.8 | 2.98 |
+| Direct | Whole blocks | 1,764.9 | 3,689.8 | 3.18 |
+| Direct | Source choice | 1,764.7 | 3,689.6 | 4.29 |
+| Direct | Projection error | 1,764.7 | 3,689.6 | 3.44 |
+| Direct | Random locations | 1,764.7 | 3,689.6 | 2.86 |
+| Direct | Sort none | 1,764.7 | 3,689.6 | 3.86 |
+| Direct | Sort seven | 1,764.7 | 3,689.6 | 4.50 |
+| Direct | Sort nineteen | 1,764.7 | 3,689.6 | 4.45 |
+| Direct | Q3 sort seven | 1,764.9 | 3,689.8 | 2.96 |
+| Direct | Q3 sort nineteen | 1,764.9 | 3,689.8 | 4.16 |
+| Reworded | Trained Q4 | 2,036.8 | 3,961.3 | 4.05 |
+| Reworded | Sorted file | 1,764.9 | 3,689.8 | 2.88 |
+| Reworded | Original order | 1,764.9 | 3,689.8 | 3.24 |
+| Reworded | Whole blocks | 1,764.9 | 3,689.8 | 3.33 |
+| Reworded | Source choice | 1,764.7 | 3,689.6 | 4.66 |
+| Reworded | Projection error | 1,764.7 | 3,689.6 | 3.07 |
+| Reworded | Random locations | 1,764.7 | 3,689.6 | 3.13 |
+| Reworded | Sort none | 1,764.7 | 3,689.6 | 3.44 |
+| Reworded | Sort seven | 1,764.7 | 3,689.6 | 4.03 |
+| Reworded | Sort nineteen | 1,764.7 | 3,689.6 | 3.28 |
+| Reworded | Q3 sort seven | 1,764.9 | 3,689.8 | 2.92 |
+| Reworded | Q3 sort nineteen | 1,764.9 | 3,689.8 | 3.53 |
+
+### What happens to an unrelated rule?
+
+Each of 96 starts requires six answers across two equivalent corrections. The last three columns compare all-six successes with trained Q4. Each file uses the same 24-token limit.
+
+| File | Answers /576 | Fifth /96 | Sixth /96 | All six /96 | Kept | Lost | New |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Trained Q4 | 532 | 76 | 79 | 75 | 75 | 0 | 0 |
+| Sorted file | 519 | 72 | 74 | 69 | 63 | 12 | 6 |
+| Original order | 516 | 70 | 70 | 67 | 61 | 14 | 6 |
+| Whole blocks | 513 | 69 | 71 | 67 | 61 | 14 | 6 |
+| Source choice | 487 | 57 | 64 | 56 | 51 | 24 | 5 |
+| Projection error | 508 | 66 | 68 | 63 | 59 | 16 | 4 |
+| Random locations | 514 | 68 | 69 | 65 | 59 | 16 | 6 |
+| Sort none | 485 | 57 | 60 | 54 | 54 | 21 | 0 |
+| Sort seven | 461 | 49 | 53 | 48 | 45 | 30 | 3 |
+| Sort nineteen | 491 | 58 | 62 | 56 | 53 | 22 | 3 |
+| Q3 sort seven | 506 | 70 | 68 | 65 | 59 | 16 | 6 |
+| Q3 sort nineteen | 527 | 74 | 78 | 74 | 68 | 7 | 6 |
 
 ## Why do logic decisions still fail?
 

@@ -18,6 +18,8 @@ import logic_patch
 import portable_reasoning as pr
 import prefix_fit
 import selective_deploy as selective
+import source_map as routing
+import source_order as layout
 import trained_order as trained
 from binding_portable import BINS, buffers, checksum
 from cognition import DIRECT, GAME, play, puzzles
@@ -69,10 +71,17 @@ STUDENTS.update({k: selective.edit.name(*v) for k, v in selective.ROLES.items()}
 
 STUDENTS.update(dict.fromkeys(trained.KEYS, trained.SOURCE))
 STUDENTS.update(dict.fromkeys(codes.KEYS, trained.SOURCE))
+STUDENTS.update(dict.fromkeys(routing.KEYS, trained.SOURCE))
+STUDENTS.update(dict.fromkeys(layout.KEYS, trained.SOURCE))
 
 
 def portable_format(role):
-    if role in trained.KEYS or role in codes.KEYS:
+    if (
+        role in trained.KEYS
+        or role in codes.KEYS
+        or role in routing.KEYS
+        or role in layout.KEYS
+    ):
         return role
     if role not in STUDENTS:
         raise ValueError("Unknown portable checkpoint")
@@ -425,6 +434,16 @@ def trials(policies):
                     logic_deploy.tools.done(logic_deploy.key(source, arm)),
                 ]
             )
+        elif role in routing.KEYS or role in layout.KEYS:
+            import matched_positions
+
+            requires.extend(
+                [
+                    layout.marker(role) if role in layout.KEYS else routing.DONE,
+                    path("distilled-energy", "reserve"),
+                    matched_positions.marker(role),
+                ]
+            )
         elif role in codes.KEYS:
             requires.extend(
                 [
@@ -507,6 +526,8 @@ if __name__ == "__main__":
             *selective.ROLES,
             *trained.KEYS,
             *codes.KEYS,
+            *routing.KEYS,
+            *layout.KEYS,
         ),
     )
     p.add_argument("mode", choices=MODES, nargs="?")

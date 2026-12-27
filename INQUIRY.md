@@ -2,6 +2,33 @@
 
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
+## Sorting changed whether the student asks for evidence
+
+We [organized the weights directly](ACTIVATIONS.md#which-layers-decide-whether-to-request-a-missing-observation). On the 3.22B trained student, we changed the output of each feed-forward layer in turn and measured how that affected the decision to request a missing observation. We then changed the precision of seven down projections. Layers 2, 10 and 12 received four bits. Layers 4, 5, 7 and 8 received two. The rest kept three. These are nominal bit widths and layers start at zero.
+
+We [tested the exported files](reports/cognition.md#does-the-deployed-file-actually-call-the-right-tool) on twelve exhibits in two comparison directions. Every question below provides a card and requires a web observation. A successful request names the right month. A successful answer also gives the right verdict, card and measurement with no extra call. The reworded questions change the thresholds and reuse the same records.
+
+| Sorted layers | Q3 requests /24 | Q3 reworded /24 | Mixed requests /24 | Mixed reworded /24 |
+|---|---:|---:|---:|---:|
+| None | 0 | 2 | 7 | 5 |
+| Seven selected | 0 | 0 | 24 | 24 |
+| Other nineteen | 23 | 18 | 11 | 0 |
+| All twenty-six | 1 | 0 | 20 | 18 |
+
+**The effect of sorting depends on where we put the bits.** With the mixed allocation, sorting the seven selected layers raised correct requests from 7 to 24 at identical size. With uniform Q3_K, sorting those seven in isolation made no difference. Sorting the other nineteen alone recovered 23 requests. With all layers sorted, choosing precision by numerical error or at random produced zero correct requests in either wording. These are exploratory comparisons on the same sources. A permutation can change which weights round together. It cannot make a linearly inseparable representation separable by itself.
+
+The uniform Q3 file with **only the other nineteen layers sorted** retained more of the independent rule skill. It solved **74 of 96** complete sets against 75 for trained Q4. It kept 68 of those 75, dropped seven and gained six. On the web questions it completed 23 of 24 answers in the original wording and 17 after rewording. It passed all eight lookup and reading questions on six exhibits, sharing only three of the trained file’s six successes. Its direct run used 3,690 MiB of reported buffers and 4.16 seconds of generation.
+
+The seven-layer mixed file got 19 and 23 final answers right. Trained Q4 got 22 and 23. Both passed the [same six of twelve exhibits](reports/cognition.md#which-successes-hold-across-both-versions) when we required both wordings, both directions and correct reading with and without the observation. Neither solved a complete pair when the catalog card also had to be found.
+
+The [unrelated rule test](reports/cognition.md#what-happens-to-an-unrelated-rule) exposes the cost. Trained Q4 solved 75 of 96 six-answer sets. The seven-layer mixed file kept 45 of those and gained three. **It sacrificed 30 previously correct sets to finish at 48.** This fails the conservation criterion.
+
+Mixed files use 1,858,286,496 bytes. Uniform Q3 files use 1,858,489,248. Both store 3,244,981,248 parameters including padding, up from about 3.22B in the 2,143,632,288-byte trained file. On the 96-question panel, reported GPU buffers fell from 3,961 to 3,690 MiB. Summed generation time rose from 3.87 to 4.50 seconds for the seven-layer mixed version. These single runs include different numbers of follow-up turns.
+
+## What did training itself cost?
+
+The [broader 768-token test](reports/cognition.md#did-training-preserve-independent-reasoning-and-interactive-play) found **67 of 112 pairs correct before and after training**. Five successes disappeared and five new ones appeared. The student lost two corrections, an ordering, a coordinate problem and a grid rule. It gained three riddles, a coordinate problem and a grid rule. Both versions solved 64 of the 120B teacher’s 95 successes. The trained student missed 14 teacher logic pairs, ten riddles, three orderings, two corrections, one coordinate problem and one grid rule. Game wins fell from 23 to 16 of 24. The teacher won all 24.
+
 ## Compression changed when the model looks for evidence
 
 The [missing-source test](reports/cognition.md#can-the-model-decide-which-records-are-missing) gives each model the same card catalog and frozen USGS observations. On 24 questions that supply the card and omit the observation, the trained 3.22B file made **24 correct web requests**. The 13.3% smaller sorted file made **one**. In the other 23 cases it submitted an answer without the required observation. At this 24-token deadline, the trained file completed 10 of 12 opposite comparison pairs. The smaller file completed zero.

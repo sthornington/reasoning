@@ -142,6 +142,14 @@ def marker(k, mode):
 
 
 def fingerprint(k):
+    if k.startswith("layout-"):
+        import source_order
+
+        return source_order.checked(k)["sha256"]
+    if k.startswith("routing-"):
+        import source_map
+
+        return source_map.checked(source_map.KEYS[k])["sha256"]
     if k == "teacher":
         return path_for("teacher").name
     if k in codes.KEYS:
@@ -189,6 +197,14 @@ def teacher():
 
 
 def student_file(k):
+    if k.startswith("layout-"):
+        import source_order
+
+        return source_order.path(k)
+    if k.startswith("routing-"):
+        import source_map
+
+        return source_map.path(source_map.KEYS[k])
     return (
         codes.path(codes.KEYS[k])
         if k in codes.KEYS

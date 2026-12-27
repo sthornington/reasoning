@@ -79,7 +79,7 @@ def prompt(q, history, catalog):
 
 def target(q, catalog):
     magnitude = catalog[q["month"]]["magnitude"]
-    return "YES" if (magnitude >= 7.0) == q["above"] else "NO"
+    return "YES" if (magnitude >= q.get("threshold", 7.0)) == q["above"] else "NO"
 
 
 def parse(text, done):
@@ -155,8 +155,8 @@ def verify(k, mode):
     return results
 
 
-async def assess(engine, call, mode, catalog):
-    qs = questions()
+async def assess(engine, call, mode, catalog, items=None):
+    qs = questions() if items is None else items
     rows = [{"uid": q["uid"], "actions": []} for q in qs]
     active = list(range(len(qs)))
     for step in range(3):
@@ -235,7 +235,7 @@ def save(k, mode, rows, resources):
     verify(k, mode)
 
 
-async def evaluate(engine, mode):
+async def evaluate(engine, mode, items=None):
     from mcp_client import connect
 
     async with connect() as call:
@@ -243,16 +243,15 @@ async def evaluate(engine, mode):
         if not SNAPSHOT.is_file():
             write(SNAPSHOT, catalog)
         if engine is not None:
-            return await assess(engine, call, mode, catalog)
+            return await assess(engine, call, mode, catalog, items)
     return None
 
 
-def student(k, mode):
+def run_student(k, mode, folder, items=None):
     file = rev.student_file(k)
     fp = rev.fingerprint(k)
     if checksum(file) != fp:
         raise ValueError("Invalid student file")
-    folder = marker(k, mode).parent
     folder.mkdir(parents=True, exist_ok=True)
     logfile = folder / (mode + ".log")
     with (
@@ -268,19 +267,24 @@ def student(k, mode):
     ):
         pr.check_template(client)
         model = Student(client, mode)
-        rows = asyncio.run(evaluate(model, mode))
+        rows = asyncio.run(evaluate(model, mode, items))
     use = buffers(logfile.read_text(errors="replace"))
     if checksum(file) != fp or set(use) != {"compute", "model", "KV"}:
         raise ValueError("Unverified deployment")
-    save(
-        k,
-        mode,
-        rows,
-        {"buffers": use, "seconds": sum(x[-1] for x in model.engine.calls)},
-    )
+    return rows, {"buffers": use, "seconds": sum(x[-1] for x in model.engine.calls)}
+
+
+def student(k, mode):
+    rows, resources = run_student(k, mode, marker(k, mode).parent)
+    save(k, mode, rows, resources)
 
 
 async def compare(engine, k, meta):
+    import source_trial
+
+    if not source_trial.marker(k).is_file():
+        rows = await evaluate(engine, "direct", source_trial.fresh())
+        source_trial.save(k, rows, {})
     for mode in pr.MODES:
         if not marker(k, mode).is_file():
             save(k, mode, await evaluate(engine, mode), {})

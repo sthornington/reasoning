@@ -222,6 +222,8 @@ def plan():
     import selective_deploy
     import selective_edit
     import selective_fit
+    import source_map
+    import source_trial
     import threshold_shift
     import trace_deploy
     import trace_width
@@ -729,6 +731,8 @@ def plan():
                             )
                             fixed.extend(j for j in repairs if j.key in reserve_first)
                             fixed.append(code_fit.job())
+                            fixed.extend(source_map.jobs())
+                            fixed.extend(source_trial.jobs())
                             corrections = list(code_deploy.jobs())
                             fixed.extend(
                                 j for j in corrections if j.key.endswith("-matched")
@@ -750,11 +754,24 @@ def plan():
                             }
                             fixed.extend(j for j in selective if j.key in early_live)
                             fixed.extend(j for j in tools if j.key == "choice-teacher")
+                            sorted_reference = "live-distilled-energy-reserve"
+                            fixed.extend(
+                                j for j in trained if j.key == sorted_reference
+                            )
+                            early_layouts = ("layout-q3-other", "layout-selected")
+                            fixed.extend(
+                                live_reserve.trials(
+                                    (k, "reserve") for k in early_layouts
+                                )
+                            )
                             fixed.extend(
                                 j for j in tools if j.key.endswith("-deliberating")
                             )
                             fixed.extend(
-                                j for j in trained if j.key.startswith("live-")
+                                j
+                                for j in trained
+                                if j.key.startswith("live-")
+                                and j.key != sorted_reference
                             )
                             # A separate CPU worker converts verified models in parallel.
                             # Keep the ordinary serial path as an idempotent fallback.
@@ -776,6 +793,17 @@ def plan():
                             fixed.extend(
                                 j for j in corrections if j.key.startswith("live-")
                             )
+                            fixed.extend(
+                                live_reserve.trials(
+                                    (k, "reserve")
+                                    for k in (
+                                        *source_map.KEYS,
+                                        *source_trial.layout.KEYS,
+                                    )
+                                    if k not in early_layouts
+                                )
+                            )
+                            fixed.extend(source_trial.long_jobs())
                             route_deadlines = list(long_routes.jobs())
                             route_priority = {
                                 "route-long-inputs",

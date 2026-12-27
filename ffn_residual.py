@@ -84,7 +84,7 @@ def spec():
     }
 
 
-def pack(x):
+def pack(x, *, kind=Q3):
     import numpy as np
 
     if (
@@ -93,7 +93,8 @@ def pack(x):
         or x.shape[1] % 256
         or not x.flags.c_contiguous
     ):
-        raise ValueError("Invalid Q3_K buffer")
+        raise ValueError("Invalid grouped quantization buffer")
+    size = {10: 84, 11: 110, 12: 144}[kind]
     f = ctypes.CDLL(str(o.LIB)).ggml_quantize_chunk
     f.argtypes = [
         ctypes.c_int,
@@ -105,13 +106,13 @@ def pack(x):
         ctypes.c_void_p,
     ]
     f.restype = ctypes.c_size_t
-    result = np.empty((len(x), x.shape[1] // 256 * BLOCK_BYTES), dtype=np.uint8)
+    result = np.empty((len(x), x.shape[1] // 256 * size), dtype=np.uint8)
 
     def encode(pos):
         chunk = x[pos : pos + 96]
         y = result[pos : pos + 96]
         if (
-            f(Q3, chunk.ctypes.data, y.ctypes.data, 0, len(chunk), x.shape[1], None)
+            f(kind, chunk.ctypes.data, y.ctypes.data, 0, len(chunk), x.shape[1], None)
             != y.nbytes
         ):
             raise ValueError("Unexpected block length")
