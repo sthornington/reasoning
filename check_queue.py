@@ -42,6 +42,8 @@ def jobs():
             ["./run-budget-controls"],
             ROOT / "reference_guided_budget/pairs.json",
         )
+    if (ROOT / "reference_guided_budget/pairs.json").is_file():
+        yield "tail", ["./run-tail"], ROOT / "reference_guided_budget/retry.json"
     for arm in ("program", "varied"):
         label = f"iq_{arm}_7093"
         if (LAB / label / "export.json").is_file() and (

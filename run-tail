@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+root=.local/results/inquiry
+# Release the accelerator between batches. Progress is written before each release.
+for name in from_nemotron core from_reference; do
+    case "$name" in
+        from_nemotron) folder=student ;;
+        core) folder=core ;;
+        from_reference) folder=reference ;;
+    esac
+    until test -s "$root/${folder}_guided_budget/retry.json"; do
+        ./torch-run budget_tail.py "$name" --once >> "$root/$name-retry.log" 2>&1
+    done
+done

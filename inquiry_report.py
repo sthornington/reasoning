@@ -97,6 +97,85 @@ def table(part):
     return lines + [""]
 
 
+def budget_section(ch):
+    from student_budget import TRIALS
+    from teacher_report import transitions
+
+    names = {
+        "core": "Starting student",
+        "from_nemotron": "120B answers",
+        "from_reference": "Answer key",
+    }
+    tables = []
+    for file in ("pairs.json", "retry.json"):
+        groups = {}
+        results = []
+        for name, label in names.items():
+            folder = ROOT / TRIALS[name]
+            path = folder / file
+            if not path.exists():
+                continue
+            data = load(path)
+            answers = scores(data, ch)
+            groups[name], parts = paired_questions(ch, answers)
+            if file == "retry.json":
+                old = load(folder / "pairs.json")
+                scores(old, ch)
+                fixed = {r["uid"]: r for r in old["rows"] if r["done"]}
+                if (
+                    data["retried"] != len(ch) - len(fixed)
+                    or data["limit"] != 2048
+                    or any(
+                        r["uid"] in fixed and r != fixed[r["uid"]] for r in data["rows"]
+                    )
+                ):
+                    raise ValueError("Unjustified retry")
+            results.append(
+                f"| {label} | {sum(groups[name].values())} | {sum(answers.values())} | {sum(not r['done'] for r in data['rows'])} |"
+            )
+        if file == "pairs.json" and len(groups) < len(names):
+            return []
+        if file == "pairs.json":
+            tables += [
+                "## What did training on the teacher add?",
+                "",
+                "The 120B teacher solved all 256 pairs at 768 tokens. Under the same output cap the starting student already solved 186. Training on the teacher’s answers added four net successes, with substantial changes in both directions. It gained 19 date pairs and lost nine, while it gained nine ordering pairs and lost 18. The effect on the total remains uncertain. An answer key performed at least as well on this sample.",
+                "",
+                "Each comparison resamples whole pairs within each of the four problem families, with 5,000 bootstrap draws. The interval describes uncertainty over these problems at a fixed training seed. It excludes training variability.",
+            ]
+        else:
+            tables += [
+                "## Did the student run out of tokens?",
+                "",
+                "Only questions without an end token at the 768-token cap are rerun, from the beginning, with up to 2,048 tokens. Every completed original answer stays fixed, including wrong answers. This is a diagnostic with extra compute. It uses a smaller batch and a preallocated attention cache, so numerical differences can change the generation. Each row appears after all its retries finish.",
+            ]
+        if results:
+            tables += [
+                "",
+                "| Training | Pairs / 256 | Questions / 512 | Unfinished |",
+                "|---|---:|---:|---:|",
+                *results,
+            ]
+        if len(groups) == len(names):
+            tables += [
+                "",
+                "| Change | Pairs gained | Pairs lost | Net pp | 95% interval, pp |",
+                "|---|---:|---:|---:|---:|",
+            ]
+            for a, b in (
+                ("core", "from_nemotron"),
+                ("core", "from_reference"),
+                ("from_reference", "from_nemotron"),
+            ):
+                tables.append(
+                    transitions(
+                        groups[a], groups[b], parts, names[a] + " → " + names[b]
+                    )
+                )
+        tables.append("")
+    return tables
+
+
 def report():
     lines = [
         "# What the student still needs to learn",
@@ -150,6 +229,7 @@ def report():
         "",
         "\n\n".join(protocol_notes),
         "",
+        *budget_section(ch),
         "## Teaching material",
         "",
         "The teacher sees the best available preceding records at each training step. Only exact completed actions count as verified. A correct decision includes its report number. Both the original and verified-only imitations use the teacher’s own output. The verified-key control uses generated labels. The final-answer control repeats terminal states to match the training count.",
