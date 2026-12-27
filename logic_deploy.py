@@ -222,6 +222,7 @@ def run(role, variant, policy):
 
 
 def jobs():
+    import live_reserve
     from campaign import Work
 
     yield Work(
@@ -280,6 +281,7 @@ def jobs():
                         tools.done(key(role, "original")),
                     ),
                 )
+                yield from live_reserve.trials([(f"logic-{role}-{variant}", "reserve")])
 
 
 if __name__ == "__main__":

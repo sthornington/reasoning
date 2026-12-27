@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from functools import lru_cache
 
 import answer_reserve as reserve
+import logic_patch
 import portable_reasoning as pr
 from binding_portable import BINS, buffers, checksum
 from cognition import DIRECT, GAME, play, puzzles
@@ -41,12 +42,18 @@ PRECISION = {
 }
 LABELS.update(PRECISION)
 STUDENTS.update(dict.fromkeys(PRECISION, name("wide")))
+LOGIC = {
+    f"logic-{role}-{arm}": (role, arm)
+    for role in ("parent", "small")
+    for arm in logic_patch.VARIANTS
+}
+STUDENTS.update({k: logic_patch.name(*v) for k, v in LOGIC.items()})
 
 
 def portable_format(role):
     if role not in STUDENTS:
         raise ValueError("Unknown portable checkpoint")
-    return FMT if role in ("core", "small", "wide") else "budget-" + role
+    return "budget-" + role if role in PRECISION and role != "wide" else FMT
 
 
 def model_id(role):
@@ -58,6 +65,11 @@ def model_id(role):
 
         if info != bit_deploy.config(role)["weights"]:
             raise ValueError("Wrong precision checkpoint")
+    if role in LOGIC:
+        import logic_deploy
+
+        if info != logic_deploy.config(*LOGIC[role])["weights"]:
+            raise ValueError("Wrong logic checkpoint")
     return info["sha256"]
 
 
@@ -112,7 +124,8 @@ def cached():
 
 def path(role, mode):
     if (
-        role not in LABELS
+        (role not in LABELS and role not in LOGIC)
+        or (role in LOGIC and mode != "reserve")
         or mode not in MODES
         or (role == "teacher" and mode != "ordinary")
     ):
@@ -354,7 +367,20 @@ def trials(policies):
 
             requires.append(bit_deploy.tool.done(bit_deploy.key(role)))
             requires.append(path("teacher", "ordinary"))
-        if mode == "reserve":
+        if role in LOGIC:
+            import logic_deploy
+
+            source, arm = LOGIC[role]
+            baseline = "core" if source == "parent" else "small"
+            requires.extend(
+                [
+                    path(baseline, "reserve"),
+                    path("teacher", "ordinary"),
+                    logic_deploy.path(source, arm, "reserve"),
+                    logic_deploy.tools.done(logic_deploy.key(source, arm)),
+                ]
+            )
+        elif mode == "reserve":
             requires.append(path(role, "ordinary"))
         yield Work(
             "live-" + role + "-" + mode,
@@ -366,7 +392,7 @@ def trials(policies):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("role", choices=("inputs", *LABELS))
+    p.add_argument("role", choices=("inputs", *LABELS, *LOGIC))
     p.add_argument("mode", choices=MODES, nargs="?")
     a = p.parse_args()
     if a.role == "inputs":

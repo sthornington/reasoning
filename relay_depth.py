@@ -29,7 +29,10 @@ STUDY = {
 
 
 def generate(split=SPLIT):
-    seed, count, levels = STUDY[split]
+    yield from sequences(split, *STUDY[split])
+
+
+def sequences(split, seed, count, levels):
     rng = random.Random(seed)
     for i in range(count):
         letters = rng.sample(ascii_uppercase, 21)

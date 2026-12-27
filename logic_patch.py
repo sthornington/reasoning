@@ -5,6 +5,7 @@ import math
 
 import logic_fit as f
 import logic_groups as g
+import logic_locality as locality
 import logic_map as m
 from core_fit import backbone_of, layers_of
 from distill_answers import store
@@ -48,7 +49,8 @@ def configuration(role, variant):
         "mode": VARIANTS[variant],
         "anchors": digest((prompts(), prompts(1))),
         "variant": variant,
-        "version": 1,
+        "locality": g.identity(locality.SPLIT),
+        "version": 2,
     }
 
 
@@ -191,6 +193,7 @@ def patch(role, variant):
         before = probe(engine, batches)
         _, anchor = predictions(engine, batches[0], modules)
         edits, stats = replacements(modules, inds, factors, anchor, config["mode"])
+        survey = locality.survey(engine, modules, edits)
         try:
             for module, new in zip(modules, edits, strict=True):
                 hooks.append(module.register_forward_hook(substitute(new)))
@@ -202,7 +205,10 @@ def patch(role, variant):
             for layer, new in zip(modules, edits, strict=True):
                 layer.weight = torch.nn.Parameter(new, requires_grad=False)
             after = probe(engine, batches)
-            if signature(after) != expected:
+            if (
+                signature(after) != expected
+                or locality.observe(engine) != survey["after"]
+            ):
                 raise ValueError("Weight and activation interventions differ")
             differences = [
                 float((x.softmax(-1) - y.softmax(-1)).abs().sum(-1).mean() / 2)
@@ -216,14 +222,17 @@ def patch(role, variant):
                     "stats": stats,
                     "distance": differences,
                     "replay": expected,
+                    "locality": survey,
                 },
             )
         finally:
             for layer, old in zip(modules, weights, strict=True):
                 layer.weight = old
-        if fingerprint(engine.model) != fp or signature(
-            probe(engine, batches)
-        ) != signature(before):
+        if (
+            locality.observe(engine) != survey["before"]
+            or fingerprint(engine.model) != fp
+            or signature(probe(engine, batches)) != signature(before)
+        ):
             raise ValueError("Rollback failed")
     tmp.rename(dest)
 
@@ -231,6 +240,7 @@ def patch(role, variant):
 def checked(role, variant):
     folder = marker(role, variant).parent
     meta = read(folder / "change.json")
+    locality.check(meta["locality"])
     original = read(LAB / m.MODELS[role] / "export.json")
     info = read(folder / "export.json")
     if (
@@ -254,6 +264,11 @@ def verify(role, variant):
     engine, fp = load_checked(key)
     with torch.inference_mode():
         answers = probe(engine, [inputs(engine.tok, i, "cuda") for i in (0, 1)])
+        if (
+            locality.observe(engine)
+            != read(LAB / key / "change.json")["locality"]["after"]
+        ):
+            raise ValueError("Changed logic responses after reload")
     if (
         fp != info["model"]
         or signature(answers) != read(LAB / key / "change.json")["replay"]

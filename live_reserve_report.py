@@ -21,11 +21,45 @@ def game_stages(games):
     ] + [sum(g["correct"] for g in games)]
 
 
+def teacher_changes(title, teacher, original, updated, groups, data):
+    """Partition teacher successes. A finished error takes priority over a cutoff."""
+    no_errors, _ = study.paired_questions(
+        study.fresh(), {r["uid"]: r["correct"] or not r["done"] for r in data["rows"]}
+    )
+    pending = {k for k, ok in no_errors.items() if ok}
+    game_pending = {g["uid"] for g in data["games"] if not g["done"]}
+    for category, ids in [("pairs", teacher[0]), *groups.items(), ("game", teacher[1])]:
+        game = category == "game"
+        selected = set(ids)
+        targets = teacher[game] & selected
+        prior = original[game] & targets
+        final = updated[game] & targets
+        missed = targets - final
+        timed = missed & (game_pending if game else pending)
+        label = "All pairs" if category == "pairs" else TITLES[category]
+        others = updated[game] - teacher[game]
+        if category != "pairs" and not game:
+            others &= selected
+        yield row(
+            title,
+            label,
+            len(targets),
+            len(prior),
+            len(final - prior),
+            len(prior - final),
+            len(final),
+            len(timed),
+            len(missed - timed),
+            len(others),
+        )
+
+
 def report():
     rows = []
     transitions = []
     successful = {}
     retention = []
+    recovered = []
     skills = []
     comparisons = []
     stages = []
@@ -75,6 +109,12 @@ def report():
             if original is None:
                 raise ValueError("Missing independent ordinary run")
             before, previous_games, prior = original
+            if teacher is not None:
+                recovered.extend(
+                    teacher_changes(
+                        title, teacher, original[:2], (saved, games), groups, data
+                    )
+                )
             matched = list(zip(prior, data["rows"], strict=True))
             first_timeouts = [v for u, v in matched if not u["done"]]
             transitions.append(
@@ -170,6 +210,17 @@ def report():
                     (len(left & right), len(left - right), len(right - left))
                 )
             retention.append(row(study.LABELS[ref], study.LABELS[role], mode, *metrics))
+    if recovered:
+        out += [
+            "### Which fresh teacher successes did the deadline recover?",
+            "",
+            "Teacher counts pairs or games solved by the 120B model. The next six columns follow those same cases on the student. Ordinary plus recovered minus lost gives shared successes with a deadline. An error means at least one completed reply was wrong or invalid. Cut means the only observed failure was an unfinished reply. Student only counts successes with a deadline that the teacher missed. These cannot offset missed teacher successes.",
+            "",
+            "| Student | Skill | Teacher | Ordinary | Recovered | Lost | Shared | Cut | Error | Student only |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *recovered,
+            "",
+        ]
     if retention:
         out.extend(
             [

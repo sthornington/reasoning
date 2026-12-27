@@ -202,3 +202,63 @@ class Policy(unittest.TestCase):
         for k in ("core", "small"):
             job = next(j for j in jobs if j.key == f"live-{k}-reserve")
             self.assertIn(live.path(k, "ordinary"), job.requires)
+
+    def test_logic_policy_prerequisites(self):
+        import logic_deploy as d
+
+        tasks = {task.key: task for task in d.jobs()}
+        self.assertEqual(len(live.LOGIC), 14)
+        for role, (source, arm) in live.LOGIC.items():
+            self.assertEqual(live.STUDENTS[role], d.model(source, arm))
+            base = "core" if source == "parent" else "small"
+            self.assertRaises(ValueError, live.path, role, "ordinary")
+            task = tasks["live-" + role + "-reserve"]
+            self.assertIn(live.path(base, "reserve"), task.requires)
+            self.assertIn(live.path("teacher", "ordinary"), task.requires)
+            self.assertIn(d.path(source, arm, "reserve"), task.requires)
+            self.assertIn(d.tools.done(d.key(source, arm)), task.requires)
+
+    def test_teacher_retention(self):
+        from logic_report import compare_retention
+
+        before = {"logic": {1, 2, 4}, "game": {2}}
+        after = {"logic": {1, 3, 5}, "game": {1, 2}}
+        teacher = {"logic": {1, 2, 3, 6}, "game": {2}}
+        self.assertEqual(
+            compare_retention(before, after, teacher),
+            {"logic": (1, 2, 2, 2, 1, 1), "game": (1, 0, 1, 0, 0, 0)},
+        )
+        self.assertRaises(ValueError, compare_retention, before, after, {})
+
+    def test_exclusive_teacher_outcomes(self):
+        from live_reserve_report import teacher_changes
+
+        qs = live.fresh()
+        names = [q.uid.rsplit("-", 1)[0] for q in qs]
+        keys = list(dict.fromkeys(names))[:5]
+        a, b, c, d, e = keys
+        seen = set()
+        records = []
+        for q, uid in zip(qs, names, strict=True):
+            # c has two timeouts, d has one timeout and one completed error.
+            records.append(
+                {
+                    "uid": q.uid,
+                    "correct": uid in {a, b, e},
+                    "done": uid != c and (uid != d or uid in seen),
+                }
+            )
+            seen.add(uid)
+        data = {"rows": records, "games": [{"uid": "0", "done": False}]}
+        rows = list(
+            teacher_changes(
+                "X",
+                ({a, b, c, d}, {"0"}),
+                ({a, d}, set()),
+                ({a, b, e}, {"1"}),
+                {"logic": keys},
+                data,
+            )
+        )
+        self.assertEqual(rows[0], "| X | All pairs | 4 | 2 | 1 | 1 | 2 | 1 | 1 | 1 |")
+        self.assertEqual(rows[2], "| X | Switch game | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |")

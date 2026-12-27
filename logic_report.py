@@ -153,7 +153,7 @@ def report():
             *rows,
             "",
         ]
-    return output + deployments()
+    return output + deployments() + position_report() + policy_report()
 
 
 def deployments():
@@ -264,3 +264,110 @@ def deployments():
             "",
         ]
     return out
+
+
+def position_report():
+    import logic_deploy as d
+    from logic_locality import summarize
+
+    rows = []
+    for role in m.MODELS:
+        for variant in d.patch.VARIANTS:
+            file = d.patch.marker(role, variant)
+            if not file.is_file():
+                continue
+            d.verify_source(role, variant)
+            meta = read(file.parent / "change.json")
+            a, b, c, e, *scores = summarize(meta["locality"])
+            rows.append(
+                row(NAMES[role], variant, a, b, c, e, *[f"{v:+.4f}" for v in scores])
+            )
+    if not rows:
+        return []
+    return [
+        "### Where does the weight edit change the decision?",
+        "",
+        "We replay the edit on the 72 replication prompts with all 16 combinations of positions. Right counts first tokens, using the whole vocabulary. All four counts groups with four correct first tokens. Delta is the change in the difference between the model’s response to the relevant clue and its response to the same clue under the stable condition. The last four columns allocate this change by averaging over every order of enabling the four sets of positions. The separately reloaded weights must reproduce all final logits under the complete intervention.",
+        "",
+        "| Student | Edit | Prior /72 | Right /72 | Prior /18 | All four /18 | Delta | Letter | Count | End | Other |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def live_scores(role, mode):
+    data = read(live.path(role, mode))
+    _, pairs, groups = live.check(data, live.spec(role, mode))
+    scores = {k: {uid for uid in group if pairs[uid]} for k, group in groups.items()}
+    scores["game"] = {g["uid"] for g in data["games"] if g["correct"]}
+    return scores, data
+
+
+def compare_retention(before, after, leader):
+    if set(before) != set(after) or set(leader) != set(before):
+        raise ValueError("Unmatched capabilities")
+    return {
+        k: (
+            len(before[k] & after[k]),
+            len(before[k] - after[k]),
+            len(after[k] - before[k]),
+            len(leader[k] - after[k]),
+            len(leader[k] & before[k] - after[k]),
+            len(leader[k] & after[k] - before[k]),
+        )
+        for k in before
+    }
+
+
+def policy_report():
+    from reasoning_guard_report import TITLES
+
+    rows = []
+    details = []
+    teacher_scores = None
+    originals = {}
+    for role, (src, variant) in live.LOGIC.items():
+        if not live.path(role, "reserve").is_file():
+            continue
+        if teacher_scores is None:
+            teacher_scores, _ = live_scores("teacher", "ordinary")
+        if src not in originals:
+            originals[src] = live_scores(
+                "core" if src == "parent" else "small", "reserve"
+            )[0]
+        after, record = live_scores(role, "reserve")
+        transitions = compare_retention(originals[src], after, teacher_scores)
+        figures = [
+            sum(v[i] for k, v in transitions.items() if k != "game") for i in range(6)
+        ]
+        rows.append(
+            row(
+                NAMES[src],
+                variant,
+                *figures[:4],
+                *transitions["game"][:4],
+                f"{sum(x for x, _ in record['calls']):.1f}",
+                f"{sum(record['buffers'].values()):,.0f}",
+            )
+        )
+        for k, values in transitions.items():
+            details.append(row(NAMES[src], variant, TITLES[k], *values))
+    if not rows:
+        return []
+    return [
+        "### Does the edit preserve performance with an answer deadline?",
+        "",
+        "Each edited Q4 file receives the same 112 pairs and 24 games as its source, with 768 tokens per response and the same answer deadline. Kept, lost and new refer to the starting file. Missed counts the 120B teacher’s successes absent after editing. Pairs and games remain separate. Seconds are generation time. MiB sums model, compute and cache buffers.",
+        "",
+        "| Source | Edit | Pairs kept | Lost | New | Missed | Games kept | Lost | New | Missed | Seconds | MiB |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "The last two columns below restrict losses and gains to cases the teacher solved. Changes on one capability cannot compensate for losses on another.",
+        "",
+        "| Source | Edit | Capability | Kept | Lost | New | Missed | Teacher solved and lost | Teacher solved and gained |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *details,
+        "",
+    ]

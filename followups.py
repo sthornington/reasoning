@@ -62,6 +62,7 @@ def comparison(rows, ref, paired, key="correct"):
 
 
 def screen():
+    from bit_cpu_report import report as cpu_precision
     from bit_report import report as bit_budget
     from capped_answers import results as reserved
     from deadline_extension import report as extended_deadlines
@@ -247,6 +248,7 @@ def screen():
             *endings(),
             *live_answers(),
             *bit_budget(),
+            *cpu_precision(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

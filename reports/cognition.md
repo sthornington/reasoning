@@ -1007,6 +1007,22 @@ Each cell counts pairs the teacher solved and the file missed. Smaller counts ar
 | 3.43B Q4 reference | 5 | 15 | 3 | 14 | 15 | 14 | 2 |
 | 1.96B Q4 mixed | 16 | 16 | 16 | 16 | 15 | 14 | 3 |
 
+### Do precision choices survive a single-user export?
+
+Every file has 3.43B parameters. Repeat reuses the 20 replication families from the precision map. Fresh uses 20 new families with the same instructions. Each family tests three starting letters at each of three depths. BF16 counts correct first tokens in the earlier reconstruction of the stored weights. A dash means no reconstruction score here.
+
+The deployed GGUF files run on three CPU cores, one request at a time. First counts correct initial tokens. Done counts replies that finish within three generated tokens. Right requires a finished, exact letter after trimming spaces. All three counts depths where all three starts succeeded together. This short direct test does not measure deliberation or give a budget-matched comparison with the teacher.
+
+| Panel | File | Bytes | BF16 /180 | First /180 | Done /180 | Right /180 | All three /60 | 2 steps /60 | 4 steps /60 | 6 steps /60 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| repeat | Aligned Q2 | 1,228,004,352 | 9 | 10 | 180 | 10 | 0 | 0 | 0 | 10 |
+
+How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
+
+| Panel | File | Starts ≥2 /60 | Starts 3 /60 | Depths ≥2 /60 | Depths 3 /60 |
+|---|---|---:|---:|---:|---:|
+| repeat | Aligned Q2 | 0 | 0 | 0 | 0 |
+
 ## Why do logic decisions still fail?
 
 In each fresh pair one changed claim changes who holds a key. Offered counts answers naming one of the four choices exactly. Legal pairs require two such answers. Changed counts legal pairs where the names differed. A change can still leave one or both decisions wrong.

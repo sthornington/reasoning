@@ -1,0 +1,131 @@
+"""Aggregate cross-runtime checks on single-slot, direct GGUF answers."""
+
+import bit_cpu as study
+import bit_deploy as d
+from condition_report import interval
+from followups import row
+from width_study import read
+
+
+def counts(rows):
+    if len(rows) != 180:
+        raise ValueError("Expected 20 complete families")
+    right = [r["right"] for r in rows]
+    triples = [right[i : i + 3] for i in range(0, 180, 3)]
+    return [
+        sum(r["first"] for r in rows),
+        sum(r["done"] for r in rows),
+        sum(right),
+        sum(all(t) for t in triples),
+        *(sum(sum(t) for t in triples[j::3]) for j in range(3)),
+    ]
+
+
+def sensitivity(rows, questions):
+    """Each correct pair requires changing the output after changing one input."""
+    if len(rows) != 180 or [r["uid"] for r in rows] != [q.uid for q in questions]:
+        raise ValueError("Unmatched family")
+    starts, depths = [], []
+    for idx in range(0, 180, 9):
+        block = questions[idx : idx + 9]
+        if len({q.prefix for q in block}) != 1 or len({q.gold for q in block}) != 9:
+            raise ValueError("Missing counterfactual contrast")
+        answers = [r["right"] for r in rows[idx : idx + 9]]
+        starts.extend(sum(answers[i : i + 3]) for i in range(0, 9, 3))
+        depths.extend(sum(answers[i::3]) for i in range(3))
+    return [sum(v >= n for v in scores) for scores in (starts, depths) for n in (2, 3)]
+
+
+def paired(before, after):
+    if len(before) != 180 or [r["uid"] for r in before] != [r["uid"] for r in after]:
+        raise ValueError("Unmatched panels")
+    a, b = [{r["uid"] for r in rows if r["right"]} for rows in (before, after)]
+    changes = [int(r["uid"] in b) - int(r["uid"] in a) for r in before]
+    shifts = [100 * sum(changes[i : i + 9]) / 9 for i in range(0, 180, 9)]
+    return (
+        len(a & b),
+        len(a - b),
+        len(b - a),
+        f"{100 * (len(b) - len(a)) / 180:+.2f}",
+        interval(shifts) if any(shifts) else "No net changes by family",
+    )
+
+
+def report():
+    totals = []
+    contrasts = []
+    changes = []
+    reference = None
+    for part in study.PARTS:
+        trials = {}
+        for arm in study.ORDER:
+            dest = study.path(arm, part)
+            if not dest.is_file():
+                continue
+            spec = study.plan(arm, part)
+            rows = study.checked(read(dest), spec)
+            trials[arm] = rows
+            contrasts.append(
+                row(part, d.ARMS[arm], *sensitivity(rows, study.groups()[part]))
+            )
+            expected = "–"
+            if part == "repeat" and arm in ("aligned", *d.m.EDITS):
+                if reference is None:
+                    reference = d.m.verified(read(d.m.MARKER))["scores"]
+                expected = reference[arm]["replication"]["hits"]
+            totals.append(
+                row(
+                    part,
+                    d.ARMS[arm],
+                    f"{spec['model']['bytes']:,}",
+                    expected,
+                    *counts(rows),
+                )
+            )
+        for before, after in (
+            ("aligned", "mapped"),
+            ("weak", "mapped"),
+            ("random", "mapped"),
+            ("shuffled", "aligned"),
+            ("wide", "aligned"),
+            ("wide", "mapped"),
+        ):
+            if {before, after} <= trials.keys():
+                changes.append(
+                    row(
+                        part,
+                        d.ARMS[before],
+                        d.ARMS[after],
+                        *paired(trials[before], trials[after]),
+                    )
+                )
+    if not totals:
+        return []
+    out = [
+        "### Do precision choices survive a single-user export?",
+        "",
+        "Every file has 3.43B parameters. Repeat reuses the 20 replication families from the precision map. Fresh uses 20 new families with the same instructions. Each family tests three starting letters at each of three depths. BF16 counts correct first tokens in the earlier reconstruction of the stored weights. A dash means no reconstruction score here.",
+        "",
+        "The deployed GGUF files run on three CPU cores, one request at a time. First counts correct initial tokens. Done counts replies that finish within three generated tokens. Right requires a finished, exact letter after trimming spaces. All three counts depths where all three starts succeeded together. This short direct test does not measure deliberation or give a budget-matched comparison with the teacher.",
+        "",
+        "| Panel | File | Bytes | BF16 /180 | First /180 | Done /180 | Right /180 | All three /60 | 2 steps /60 | 4 steps /60 | 6 steps /60 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *totals,
+        "",
+        "How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.",
+        "",
+        "| Panel | File | Starts ≥2 /60 | Starts 3 /60 | Depths ≥2 /60 | Depths 3 /60 |",
+        "|---|---|---:|---:|---:|---:|",
+        *contrasts,
+        "",
+    ]
+    if changes:
+        out += [
+            "Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.",
+            "",
+            "| Panel | From | To | Kept | Lost | New | Net pp | 95% interval, pp |",
+            "|---|---|---|---:|---:|---:|---:|---|",
+            *changes,
+            "",
+        ]
+    return out

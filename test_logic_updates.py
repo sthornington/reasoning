@@ -57,6 +57,17 @@ class EditTests(unittest.TestCase):
         torch.testing.assert_close(c.norm(), p.norm())
         self.assertLess((x @ p.T).norm(), 1.0e-5 * (x @ c.T).norm())
 
+    def test_region_assignment_and_interaction(self):
+        ids = torch.tensor([[4, 7, 2, 3], [4, 6, 2, 3], [4, 7, 1, 3], [4, 6, 1, 3]])
+        ends = torch.tensor([3, 3, 3, 3])
+        self.assertEqual(lp.locality.regions(ids, ends).tolist(), [[8, 1, 2, 4]] * 4)
+        ids[0, 2] = 6
+        self.assertRaises(ValueError, lp.locality.regions, ids, ends)
+        # A shared 6-unit interaction divides equally between the two participants.
+        scores = [10 + (i & 1) + 6 * ((i & 5) == 5) for i in range(16)]
+        self.assertEqual(lp.locality.attribute(scores), [4, 0, 3, 0])
+        self.assertRaises(ValueError, lp.locality.attribute, scores[:-1])
+
     def test_merge_rollback_and_independent_replay(self):
         torch.manual_seed(1801)
         model = torch.nn.Module()
@@ -91,6 +102,15 @@ class EditTests(unittest.TestCase):
                 [3, 3]
             )
 
+        def quartets(engine):
+            tokens = torch.tensor(
+                [[3, 2, 9, 8], [3, 1, 9, 8], [3, 2, 7, 8], [3, 1, 7, 8]]
+            ).repeat(18, 1)
+            ends = torch.full((72,), 3)
+            choices = torch.tensor([[1, 2], [2, 1]]).repeat(36, 1)
+            labels = torch.tensor([1, 2, 3, 3]).repeat(18)
+            yield tokens, ends, choices, labels, lp.locality.regions(tokens, ends)
+
         factors = {
             f"{i}.{k}": torch.randn(*shape) * 0.1
             for i in range(4)
@@ -104,6 +124,7 @@ class EditTests(unittest.TestCase):
             patch.object(lp, "load_checked", side_effect=source),
             patch.object(lp, "store", side_effect=snapshot),
             patch.object(lp, "inputs", side_effect=inputs),
+            patch.object(lp.locality, "batches", side_effect=quartets),
             patch.object(lp, "configuration", return_value=meta),
             patch("safetensors.torch.load_file", return_value=factors),
         ):
