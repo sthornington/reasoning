@@ -341,6 +341,65 @@ def reasoning_comparison(report, model="120B"):
 <p class="caption">The separate interactive game required two tests followed by a sequence of actions. The model solved {games[0]} of 24 games directly and {games[1]} with deliberation. <a href="cognition.html#which-reasoning-successes-depend-on-the-response-mode">Compare answers, paired losses and token use →</a></p></figure>"""
 
 
+def decision_comparison(report):
+    """Read only the public aggregate tables, preserving missing runs."""
+
+    def series(header, col, limit):
+        body = report.partition(header)[2].partition("\n\n")[0]
+        rows = {}
+        for line in body.splitlines()[1:]:
+            if not line.startswith("| "):
+                continue
+            cells = [x.strip() for x in line.strip("|").split("|")]
+            label, value = cells[0], int(cells[col])
+            if label in rows or not 0 <= value <= limit:
+                raise ValueError("Invalid decision aggregate")
+            rows[label] = value
+        return rows
+
+    answers = series("| Model | Valid /1024 |", 7, 128)
+    tools = series("| Model | Independent | Groups /12 |", 1, 24)
+    exported = series("| Q4 model | File bytes | GPU MiB | Batch ms |", 7, 24)
+    if not answers or not tools or not exported:
+        return ""
+    labels = {
+        "Starting 2.45B": "Before",
+        "Options alone": "Format only",
+        "Self plus options": "Self",
+        "Ordinary plus options": "14B scores",
+        "Swaps plus options": "14B + swap",
+        "Mispaired plus options": "Mispaired",
+    }
+
+    def bars(native, portable, maximum):
+        cells = []
+        for key, title in labels.items():
+
+            def show(value, mode):
+                if value is None:
+                    return '<span class="missing">Pending</span>'
+                return f'<span class="mark {mode}"><i style="width:{100 * value / maximum:.2f}%"></i><b>{value}</b></span>'
+
+            cells.append(
+                f'<div class="measure"><span>{title}</span><div>{show(native.get(key), "native")}{show(portable.get(key), "portable")}</div></div>'
+            )
+        return "".join(cells)
+
+    base = {**answers, "Starting 2.45B": answers.get("2.45B")}
+    q4 = {
+        key.removeprefix("Q4 · "): n
+        for key, n in answers.items()
+        if key.startswith("Q4 · ")
+    }
+    return f"""<figure class="decisions"><figcaption>Which gains survive deployment? · 2.45B parameters</figcaption>
+    <p class="legend"><span>Native BF16</span><span>Standalone Q4</span></p>
+    <div class="charts">
+    <div class="plot"><h3>Complete decision groups · 128</h3>{bars(base, q4, 128)}</div>
+    <div class="plot"><h3>Independent research decisions · 24</h3>{bars(tools, exported, 24)}</div>
+    </div>
+    <p class="caption">A group requires eight correct replies under two sets of option letters. The research tasks require the model to find both records and cite the deciding values. All training variants here reward using one of the two permitted letters. Format only gives no signal about which one is right. <a href="cognition.html#does-the-student-learn-when-a-change-should-alter-the-decision">Compare retained cases and controls →</a></p></figure>"""
+
+
 def overview():
     charts = []
     for label, values in [
@@ -360,8 +419,9 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we will test that →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="cognition.html#does-the-edit-preserve-unaided-thinking">Unaided comparison →</a> &nbsp; <a href="cognition.html#does-revisiting-six-layers-help-complete-the-route">Repeating layers →</a> &nbsp; <a href="policy.html#do-more-reasoning-tokens-help">Reasoning budgets →</a> &nbsp; <a href="binding.html#does-the-model-choose-the-right-name-and-stop">Argument selection →</a> &nbsp; <a href="binding.html#do-the-edits-preserve-research-tool-use">Tool decisions →</a> &nbsp; <a href="binding.html#can-the-model-tell-which-evidence-it-lacks">Evidence and attention →</a> &nbsp; <a href="binding.html">Attention edits →</a> &nbsp; <a href="operands.html">Which quantities matter? →</a> &nbsp; <a href="policy.html">When to search →</a> &nbsp; <a href="width.html">Compression and queue →</a> &nbsp; <a href="loop.html">Reasoning per token →</a> &nbsp; <a href="activations.html">Explore the activation map →</a> &nbsp; <a href="cognition.html">Puzzles, games and research →</a> &nbsp; <a href="retention.html">Retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
+{decision_comparison(Path("reports/cognition.md").read_text())}
 {reasoning_comparison(Path("reports/cognition.md").read_text())}
-{reasoning_comparison(Path("reports/cognition.md").read_text(),"2.45B transplant · 1917")}
+{reasoning_comparison(Path("reports/cognition.md").read_text(), "2.45B transplant · 1917")}
 {tool_comparison(Path("reports/policy.md").read_text())}
 {compression_chart()}
 {transfer_chart()}

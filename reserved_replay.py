@@ -18,12 +18,14 @@ def variants():
     from depth_fit import label
     from matched_width import candidates as matched
     from route_parent import SEED, candidates
+    from trace_deploy import deployed
 
     return {
         SOURCE: "Relabeled 2.45B",
         label(SEED, "base"): "Starting 2.45B",
         **candidates(SEED),
         **matched(),
+        **deployed(),
     }
 
 

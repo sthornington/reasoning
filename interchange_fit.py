@@ -27,7 +27,10 @@ EXPLICIT = {
     "masspair": "Swaps plus options",
     "massshift": "Mispaired plus options",
 }
+CONTROLS = {"self": "Self plus options", "choices": "Options alone"}
 ARMS.update(EXPLICIT)
+ARMS.update(CONTROLS)
+WITH_OPTIONS = set(EXPLICIT) | set(CONTROLS)
 SEED = 473919
 BATCH = 4
 EPOCHS = 2
@@ -44,7 +47,7 @@ def name(arm):
 
 def candidates(seed):
     return (
-        {name(k): "14B transfer · " + v for k, v in ARMS.items()}
+        {name(k): "Decision fit · " + v for k, v in ARMS.items()}
         if seed == SEEDS[0]
         else {}
     )
@@ -70,7 +73,7 @@ def targets(teacher, arm):
 
 
 def plan(arm):
-    teacher = task.checked("dense")
+    teacher = task.checked("small" if arm in CONTROLS else "dense")
     student = task.checked("small")
     if teacher["tokens"] != student["tokens"]:
         raise ValueError("Different training inputs")
@@ -89,7 +92,7 @@ def plan(arm):
         "rate": RATE,
         "seed": SEED,
         "temperature": TEMP,
-        **({"option_mass": 1.0} if arm in EXPLICIT else {}),
+        **({"option_mass": 1.0} if arm in WITH_OPTIONS else {}),
     }
 
 
@@ -102,7 +105,9 @@ def objective(arm, observed, prediction, baseline, delta):
         return F.binary_cross_entropy_with_logits(observed, (baseline > 0).float())
     prob = torch.sigmoid(baseline / TEMP)
     primary = F.binary_cross_entropy_with_logits(observed / TEMP, prob) * TEMP**2
-    if arm in ("ordinary", "mass"):
+    if arm == "choices":
+        return observed.sum() * 0
+    if arm in ("ordinary", "mass", "self"):
         return primary
     # A unit of error is one nat on the donor's intervention-induced margin change.
     return primary + 0.5 * F.smooth_l1_loss(prediction - observed, delta)
@@ -116,7 +121,7 @@ def train(arm, info):
         if read(folder / "treatment.json")["plan"] != info:
             raise ValueError("Different saved treatment")
         return
-    teacher = task.checked("dense")
+    teacher = task.checked("small" if arm in CONTROLS else "dense")
     student, fp = load_checked(task.SOURCE)
     data = task.groups("fit")
     if (
@@ -159,7 +164,7 @@ def train(arm, info):
             )
             opt.zero_grad(set_to_none=True)
             option_loss = 0.0
-            if arm in EXPLICIT:
+            if arm in WITH_OPTIONS:
                 observed, option_loss = task.margins(student, inputs, choices=True)
             else:
                 observed = task.margins(student, inputs)
@@ -260,6 +265,10 @@ def evaluate(arm):
         raise ValueError("Evaluation altered the weights")
     verify(arm, result)
     write(record(arm), result)
+    if arm in EXPLICIT:
+        from entry_rule import run as entry
+
+        entry(arm, engine)
     print(arm, "test", sum(task.hits(result["answers"])[1]), flush=True)
 
 

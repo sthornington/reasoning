@@ -167,3 +167,38 @@ class DeploymentTests(unittest.TestCase):
         raw.reverse()
         with self.assertRaises(ValueError):
             reader.generate(msg, 8)
+
+
+class ExplicitRules(unittest.TestCase):
+    def test_thresholds_and_direction(self):
+        import re
+
+        import entry_rule
+
+        for i, g in enumerate(entry_rule.groups("explicit")):
+            inverted = entry_rule.groups("reverse")[i]
+            for x, y in zip(g["rows"], inverted["rows"], strict=True):
+                self.assertEqual(
+                    x["user"].replace("is below", "is at least"), y["user"]
+                )
+                self.assertNotEqual(x["gold"], y["gold"])
+                a, b, n = map(int, re.findall("[0-9]+", x["user"]))
+                self.assertNotIn(n, (a, b))
+                selected = x["user"].split("Can ")[1].split()[0]
+                first = x["user"].split("belongs to ")[1].split(".")[0]
+                self.assertEqual(
+                    x["gold"] + " = yes" in x["user"],
+                    (a if first == selected else b) < n,
+                )
+
+    def test_option_only_no_teacher_gradient(self):
+        observed = torch.tensor([[0.7, -0.2]], requires_grad=True)
+        target = torch.tensor([[-4.5, 2.1]])
+        for data in [target, -target]:
+            value = fit.objective("choices", observed, None, data, None)
+            grad = torch.autograd.grad(value, observed)[0]
+            self.assertEqual(grad.abs().sum().item(), 0)
+        self.assertEqual(
+            fit.objective("self", observed, None, target, None),
+            fit.objective("mass", observed, None, target, None),
+        )

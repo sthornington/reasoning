@@ -183,8 +183,11 @@ def prioritize_stopping_checks(tasks):
 
 
 def plan():
+    import entry_rule
     import interchange_export
     import interchange_fit
+    import trace_deploy
+    import trace_width
     from argument_study import edits as argument_edits
     from argument_study import initial as lookup_base
     from argument_study import job as argument_job
@@ -484,17 +487,56 @@ def plan():
                             fixed.extend(
                                 interchange_fit.job(arm) for arm in interchange_fit.ARMS
                             )
+                            fixed.append(trace_width.job())
+                            trace_jobs = list(trace_deploy.jobs())
+                            edge_jobs = list(interchange_export.jobs())
+                            early_q4 = {
+                                f"interchange-gguf-{arm}"
+                                for arm in (
+                                    "base",
+                                    "mass",
+                                    "masspair",
+                                    "self",
+                                    "massshift",
+                                    "choices",
+                                )
+                            }
+                            first_tools = (
+                                "mass",
+                                "masspair",
+                                "self",
+                                "massshift",
+                                "choices",
+                            )
+                            fixed.extend(
+                                public_test(interchange_fit.name(arm))
+                                for arm in first_tools
+                            )
+                            fixed.extend(j for j in edge_jobs if j.key in early_q4)
+                            fixed.append(trace_width.followup())
+                            fixed.extend(
+                                j
+                                for j in trace_jobs
+                                if not j.key.startswith("trace-long-")
+                            )
                             fixed.extend(
                                 public_test(interchange_fit.name(arm))
                                 for arm in interchange_fit.ARMS
+                                if arm not in first_tools
                             )
                             fixed.extend(
                                 contrast_job(role)
                                 for role in ("student", "middle", "teacher")
                             )
-                            fixed.extend(interchange_export.jobs())
+                            fixed.extend(
+                                entry_rule.job(role) for role in entry_rule.ROLES
+                            )
+                            fixed.extend(j for j in edge_jobs if j.key not in early_q4)
                             fixed.append(reasoning_job("wide"))
                             fixed.extend(matched_width_jobs())
+                            fixed.extend(
+                                j for j in trace_jobs if j.key.startswith("trace-long-")
+                            )
                             budget_files = {
                                 f"reason-gguf-{n}-Q4_K_M-deliberating"
                                 for n in reserved_variants()

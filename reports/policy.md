@@ -902,6 +902,11 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Independent | Finish · Shuffled targets | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Position fit · All positions | 2 | 2 | 2 | 2 | 14 | 0 | 1 | 1 | 4 | 0 |
 | Independent | Position fit · Rotated output | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Decision fit · Ordinary plus options | 5 | 5 | 3 | 2 | 14 | 1 | 1 | 1 | 4 | 0 |
+| Independent | Decision fit · Swaps plus options | 9 | 9 | 8 | 4 | 12 | 4 | 2 | 1 | 4 | 1 |
+| Independent | Decision fit · Mispaired plus options | 6 | 6 | 3 | 2 | 14 | 1 | 1 | 1 | 4 | 0 |
+| Independent | Decision fit · Self plus options | 7 | 7 | 4 | 3 | 13 | 1 | 2 | 1 | 4 | 1 |
+| Independent | Decision fit · Options alone | 17 | 17 | 11 | 5 | 11 | 6 | 3 | 0 | 5 | 3 |
 | Independent | 3.43B · Original text | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | 3.43B · Trained change | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | 3.43B · Rotated change | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
@@ -938,6 +943,11 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Supplied | Finish · Shuffled targets | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
 | Supplied | Position fit · All positions | Given | Given | 15 | 15 | 3 | 0 | 3 | 3 | 3 | 0 |
 | Supplied | Position fit · Rotated output | Given | Given | 13 | 13 | 5 | 0 | 1 | 1 | 5 | 0 |
+| Supplied | Decision fit · Ordinary plus options | Given | Given | 19 | 17 | 1 | 2 | 7 | 5 | 1 | 2 |
+| Supplied | Decision fit · Swaps plus options | Given | Given | 20 | 16 | 2 | 4 | 8 | 4 | 2 | 4 |
+| Supplied | Decision fit · Mispaired plus options | Given | Given | 17 | 16 | 2 | 1 | 5 | 4 | 2 | 1 |
+| Supplied | Decision fit · Self plus options | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
+| Supplied | Decision fit · Options alone | Given | Given | 16 | 10 | 8 | 6 | 4 | 0 | 6 | 4 |
 | Supplied | 3.43B · Original text | Given | Given | 14 | 8 | 10 | 6 | 2 | 0 | 6 | 2 |
 | Supplied | 3.43B · Trained change | Given | Given | 18 | 12 | 6 | 6 | 6 | 0 | 6 | 6 |
 | Supplied | 3.43B · Rotated change | Given | Given | 14 | 8 | 10 | 6 | 2 | 0 | 6 | 2 |
@@ -974,6 +984,11 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Staged | Finish · Shuffled targets | 12 | 12 | 6 | 0 | 0 | 6 | 1 | 0 | 0 | 1 |
 | Staged | Position fit · All positions | 17 | 17 | 11 | 0 | 0 | 11 | 3 | 0 | 0 | 3 |
 | Staged | Position fit · Rotated output | 12 | 12 | 9 | 0 | 0 | 9 | 3 | 0 | 0 | 3 |
+| Staged | Decision fit · Ordinary plus options | 23 | 23 | 21 | 0 | 0 | 21 | 9 | 0 | 0 | 9 |
+| Staged | Decision fit · Swaps plus options | 23 | 23 | 21 | 0 | 0 | 21 | 9 | 0 | 0 | 9 |
+| Staged | Decision fit · Mispaired plus options | 23 | 23 | 21 | 0 | 0 | 21 | 9 | 0 | 0 | 9 |
+| Staged | Decision fit · Self plus options | 22 | 22 | 16 | 0 | 0 | 16 | 5 | 0 | 0 | 5 |
+| Staged | Decision fit · Options alone | 15 | 15 | 9 | 0 | 0 | 9 | 1 | 0 | 0 | 1 |
 | Staged | 3.43B · Original text | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Staged | 3.43B · Trained change | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Staged | 3.43B · Rotated change | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1011,6 +1026,11 @@ Of 24 independent tasks, FACT counts a valid catalog command on the first turn. 
 | Finish · Shuffled targets | 0 | 0 | 24 | 0 | 0 | 0 |
 | Position fit · All positions | 2 | 2 | 22 | 0 | 2 | 2 |
 | Position fit · Rotated output | 0 | 0 | 24 | 0 | 0 | 0 |
+| Decision fit · Ordinary plus options | 5 | 5 | 19 | 0 | 5 | 3 |
+| Decision fit · Swaps plus options | 9 | 9 | 15 | 0 | 9 | 8 |
+| Decision fit · Mispaired plus options | 6 | 6 | 18 | 0 | 6 | 3 |
+| Decision fit · Self plus options | 7 | 7 | 17 | 0 | 7 | 4 |
+| Decision fit · Options alone | 17 | 17 | 7 | 0 | 17 | 11 |
 | 3.43B · Original text | 0 | 22 | 24 | 0 | 0 | 0 |
 | 3.43B · Trained change | 0 | 23 | 23 | 0 | 0 | 0 |
 | 3.43B · Rotated change | 0 | 24 | 24 | 0 | 0 | 0 |

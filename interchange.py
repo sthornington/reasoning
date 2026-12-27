@@ -255,8 +255,10 @@ def measure(engine, split, sites):
     return values
 
 
-def free(engine):
-    rows = [r for g in groups("test") for r in g["rows"]]
+def free(engine, families=None):
+    rows = [
+        r for g in (groups("test") if families is None else families) for r in g["rows"]
+    ]
     results = []
     for j in range(0, len(rows), 24):
         prompts = [(q["system"], q["user"]) for q in rows[j : j + 24]]
@@ -266,8 +268,12 @@ def free(engine):
     return results
 
 
-def hits(results):
-    answers = [(r["gold"], g["letters"]) for g in groups("test") for r in g["rows"]]
+def hits(results, families=None):
+    answers = [
+        (r["gold"], g["letters"])
+        for g in (groups("test") if families is None else families)
+        for r in g["rows"]
+    ]
     valid, ok = [], []
     for (text, n, done), (gold, letters) in zip(results, answers, strict=True):
         if not (
@@ -340,6 +346,10 @@ def run(role):
     data["answers"] = free(engine)
     validate(data, role)
     write(output(role), data)
+    if role == "teacher":
+        from entry_rule import run as entry
+
+        entry(role, engine)
     print(role, "test", sum(hits(data["answers"])[1]), flush=True)
 
 

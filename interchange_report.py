@@ -2,6 +2,7 @@
 
 from statistics import mean, median
 
+import entry_rule
 import interchange as t
 import interchange_export as edge
 import interchange_fit as fit
@@ -167,6 +168,10 @@ def behavior(data, edits, ports):
             ("masspair", "massshift"),
             ("masspair", "paired"),
             ("mass", "ordinary"),
+            ("mass", "choices"),
+            ("mass", "self"),
+            ("masspair", "self"),
+            ("masspair", "choices"),
         ):
             a, b = prefix + x, prefix + y
             if a in scores and b in scores:
@@ -175,6 +180,17 @@ def behavior(data, edits, ports):
                         values[a][0],
                         values[b][0],
                         *compare(scores[b]["both"], scores[a]["both"]),
+                    )
+                )
+        for arm in sorted(fit.WITH_OPTIONS):
+            key = prefix + arm
+            base = prefix + "base" if prefix else "small"
+            if key in scores and base in scores:
+                contrasts.append(
+                    row(
+                        values[key][0],
+                        values[base][0],
+                        *compare(scores[base]["both"], scores[key]["both"]),
                     )
                 )
     for arm in ports:
@@ -282,6 +298,57 @@ def training(data, edits, routes):
     ]
 
 
+def research(edits):
+    from infer import path_for
+    from policy_public import OUT, label
+
+    if not edits:
+        return []
+    base = mcp(t.SOURCE, t.spec("small")["source"])
+    teacher = mcp("teacher", path_for("teacher").name)
+    ref = read(OUT / "teacher/supplied.json")
+    if base is None:
+        return []
+    rows = []
+    for a, model, fp in [
+        ("Starting 2.45B", t.SOURCE, t.spec("small")["source"]),
+        *((fit.ARMS[k], fit.name(k), v["model"]) for k, v in edits.items()),
+    ]:
+        hits = mcp(model, fp)
+        if hits is None:
+            continue
+        active = read(OUT / label(model) / "independent.json")["rows"]
+        data = read(OUT / label(model) / "supplied.json")
+        if data["digest"] != ref["digest"] or [x["uid"] for x in data["rows"]] != [
+            x["uid"] for x in ref["rows"]
+        ]:
+            raise ValueError("Changed reading control")
+        rows.append(
+            row(
+                a,
+                len(hits),
+                len(wins(active, paired=True)),
+                sum(x["facts"] and x["web"] for x in active),
+                len(teacher & hits),
+                len(teacher - hits),
+                len(hits - teacher),
+                len(base - hits),
+                len(hits - base),
+                len(wins(data["rows"])),
+            )
+        )
+    return [
+        "### Which independent research decisions survive the decision training?",
+        "",
+        f"Native models use the original tool instructions and the same two data sources. The direct 120B reference got {len(teacher)} of 24 decisions right. Groups requires both threshold questions for an exhibit. Retrieved counts individual questions with both records acquired. Kept, Missed and Additional compare independent successes to that teacher. Lost and Gained compare them to the starting 2.45B model. Reading supplies both records. This small panel has been reused for development.",
+        "",
+        "| Model | Independent | Groups /12 | Retrieved | Kept | Missed | Additional | Lost | Gained | Reading |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def deployment(ports):
     rows = []
     for arm, result in ports.items():
@@ -337,10 +404,12 @@ def results():
     return [
         "## Can a larger model teach the effect of a changed premise?",
         "",
-        "Compare [the preselected interventions](ACTIVATIONS.md#can-a-larger-model-teach-the-effect-of-changing-a-premise) on models of different widths. Train six attention matrices in a 2.45B student on 576 questions. Compare the 14B model’s top choice with its two-option probabilities. The swap experiment also fits the change caused by exchanging attention outputs. A control assigns another group’s change within the same domain. The saved student runs alone. Each experiment starts before the earlier route fit. After the ordinary fit produced mostly invalid replies, we added three experiments marked plus options. These also reward assigning first-token probability to either allowed training letter. No constraint is imposed on generation.",
+        "Compare [the preselected interventions](ACTIVATIONS.md#can-a-larger-model-teach-the-effect-of-changing-a-premise) on models of different widths. Train six attention matrices in a 2.45B student on 576 questions. Compare the 14B model’s top choice with its two-option probabilities. The swap experiment also fits the change caused by exchanging attention outputs. A control assigns another group’s change within the same domain. The saved student runs alone. Each experiment starts before the earlier route fit. After the ordinary fit produced mostly invalid replies, we added three experiments marked plus options. These also reward assigning first-token probability to either allowed training letter. Two follow-up controls use just the option loss or add it to the starting student’s own choice scores. All generation is unrestricted.",
         "",
         *mapping(data),
         *behavior(data, edits, ports),
         *training(data, edits, routes),
+        *research(edits),
         *deployment(ports),
+        *entry_rule.results(),
     ]

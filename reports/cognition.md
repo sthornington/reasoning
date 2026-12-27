@@ -1945,7 +1945,7 @@ The reloaded model comparison is pending.
 
 ## Can a larger model teach the effect of a changed premise?
 
-Compare [the preselected interventions](ACTIVATIONS.md#can-a-larger-model-teach-the-effect-of-changing-a-premise) on models of different widths. Train six attention matrices in a 2.45B student on 576 questions. Compare the 14B model’s top choice with its two-option probabilities. The swap experiment also fits the change caused by exchanging attention outputs. A control assigns another group’s change within the same domain. The saved student runs alone. Each experiment starts before the earlier route fit. After the ordinary fit produced mostly invalid replies, we added three experiments marked plus options. These also reward assigning first-token probability to either allowed training letter. No constraint is imposed on generation.
+Compare [the preselected interventions](ACTIVATIONS.md#can-a-larger-model-teach-the-effect-of-changing-a-premise) on models of different widths. Train six attention matrices in a 2.45B student on 576 questions. Compare the 14B model’s top choice with its two-option probabilities. The swap experiment also fits the change caused by exchanging attention outputs. A control assigns another group’s change within the same domain. The saved student runs alone. Each experiment starts before the earlier route fit. After the ordinary fit produced mostly invalid replies, we added three experiments marked plus options. These also reward assigning first-token probability to either allowed training letter. Two follow-up controls use just the option loss or add it to the starting student’s own choice scores. All generation is unrestricted.
 
 ### Which attention outputs respond to a change that matters?
 
@@ -1966,6 +1966,19 @@ A group contains two questions where a digit changes the correct choice and two 
 | 2.45B | 911 | 584 | 16 | 73 | 14 | 11 | 9 | 42 | – |
 | Ordinary scores | 306 | 143 | 0 | 0 | 0 | 0 | 0 | 51 | – |
 | Scores and swaps | 273 | 132 | 0 | 0 | 0 | 0 | 0 | 51 | – |
+| Mispaired swaps | 261 | 126 | 0 | 0 | 0 | 0 | 0 | 51 | – |
+| Top choice | 239 | 160 | 4 | 6 | 0 | 3 | 0 | 51 | – |
+| Ordinary plus options | 1024 | 680 | 39 | 93 | 37 | 26 | 20 | 33 | – |
+| Swaps plus options | 1024 | 669 | 36 | 93 | 35 | 24 | 19 | 33 | – |
+| Mispaired plus options | 1024 | 673 | 37 | 92 | 37 | 22 | 17 | 35 | – |
+| Self plus options | 1008 | 658 | 26 | 85 | 23 | 15 | 13 | 38 | – |
+| Options alone | 1024 | 550 | 16 | 72 | 13 | 0 | 0 | 51 | – |
+| Q4 · Starting 2.45B | 954 | 581 | 15 | 75 | 15 | 8 | 8 | 43 | – |
+| Q4 · Ordinary plus options | 1024 | 657 | 29 | 84 | 24 | 26 | 12 | 42 | – |
+| Q4 · Swaps plus options | 1024 | 651 | 26 | 82 | 23 | 26 | 11 | 42 | – |
+| Q4 · Mispaired plus options | 1024 | 633 | 22 | 76 | 18 | 23 | 8 | 44 | – |
+| Q4 · Self plus options | 1024 | 618 | 24 | 80 | 23 | 7 | 7 | 44 | – |
+| Q4 · Options alone | 1024 | 514 | 1 | 65 | 0 | 0 | 0 | 51 | – |
 
 Groups correct on both alphabets out of 32 per task. Difference is a new question type. The other three change wording from training.
 
@@ -1975,6 +1988,19 @@ Groups correct on both alphabets out of 32 per task. Difference is a new questio
 | 2.45B | 0 | 2 | 0 | 7 |
 | Ordinary scores | 0 | 0 | 0 | 0 |
 | Scores and swaps | 0 | 0 | 0 | 0 |
+| Mispaired swaps | 0 | 0 | 0 | 0 |
+| Top choice | 0 | 0 | 0 | 0 |
+| Ordinary plus options | 0 | 7 | 0 | 13 |
+| Swaps plus options | 0 | 6 | 0 | 13 |
+| Mispaired plus options | 0 | 4 | 0 | 13 |
+| Self plus options | 0 | 2 | 0 | 11 |
+| Options alone | 0 | 0 | 0 | 0 |
+| Q4 · Starting 2.45B | 0 | 2 | 0 | 6 |
+| Q4 · Ordinary plus options | 0 | 5 | 0 | 7 |
+| Q4 · Swaps plus options | 0 | 4 | 0 | 7 |
+| Q4 · Mispaired plus options | 0 | 2 | 0 | 6 |
+| Q4 · Self plus options | 0 | 2 | 0 | 5 |
+| Q4 · Options alone | 0 | 0 | 0 | 0 |
 
 The first model gains and loses complete groups relative to the second. Percentage points and 95% intervals use 2,000 resamples of the 128 groups. Both alphabets stay together. This is a single training seed with exploratory comparisons.
 
@@ -1982,6 +2008,38 @@ The first model gains and loses complete groups relative to the second. Percenta
 |---|---|---:|---:|---:|---:|---|
 | Scores and swaps | 2.45B | 0 | 9 | 0 | -7.03 | -11.72 to -3.12 |
 | Scores and swaps | Ordinary scores | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Scores and swaps | Mispaired swaps | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Scores and swaps | Top choice | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Swaps plus options | Ordinary plus options | 19 | 1 | 0 | -0.78 | -2.34 to +0.00 |
+| Swaps plus options | Mispaired plus options | 17 | 0 | 2 | +1.56 | +0.00 to +3.91 |
+| Swaps plus options | Scores and swaps | 0 | 0 | 19 | +14.84 | +8.59 to +21.09 |
+| Ordinary plus options | Ordinary scores | 0 | 0 | 20 | +15.62 | +9.38 to +22.66 |
+| Ordinary plus options | Options alone | 0 | 0 | 20 | +15.62 | +9.38 to +22.66 |
+| Ordinary plus options | Self plus options | 8 | 5 | 12 | +5.47 | -0.78 to +11.72 |
+| Swaps plus options | Self plus options | 8 | 5 | 11 | +4.69 | -1.56 to +10.94 |
+| Swaps plus options | Options alone | 0 | 0 | 19 | +14.84 | +8.59 to +21.09 |
+| Options alone | 2.45B | 0 | 9 | 0 | -7.03 | -11.72 to -3.12 |
+| Ordinary plus options | 2.45B | 7 | 2 | 13 | +8.59 | +3.12 to +14.84 |
+| Swaps plus options | 2.45B | 7 | 2 | 12 | +7.81 | +2.34 to +13.28 |
+| Mispaired plus options | 2.45B | 7 | 2 | 10 | +6.25 | +0.78 to +11.72 |
+| Self plus options | 2.45B | 9 | 0 | 4 | +3.12 | +0.78 to +6.25 |
+| Q4 · Swaps plus options | Q4 · Ordinary plus options | 11 | 1 | 0 | -0.78 | -2.34 to +0.00 |
+| Q4 · Swaps plus options | Q4 · Mispaired plus options | 7 | 1 | 4 | +2.34 | -0.78 to +5.47 |
+| Q4 · Ordinary plus options | Q4 · Options alone | 0 | 0 | 12 | +9.38 | +4.69 to +14.06 |
+| Q4 · Ordinary plus options | Q4 · Self plus options | 5 | 2 | 7 | +3.91 | -0.78 to +8.59 |
+| Q4 · Swaps plus options | Q4 · Self plus options | 5 | 2 | 6 | +3.12 | -0.78 to +7.81 |
+| Q4 · Swaps plus options | Q4 · Options alone | 0 | 0 | 11 | +8.59 | +3.91 to +13.28 |
+| Q4 · Options alone | Q4 · Starting 2.45B | 0 | 8 | 0 | -6.25 | -10.94 to -2.34 |
+| Q4 · Ordinary plus options | Q4 · Starting 2.45B | 6 | 2 | 6 | +3.12 | -0.78 to +7.81 |
+| Q4 · Swaps plus options | Q4 · Starting 2.45B | 6 | 2 | 5 | +2.34 | -1.56 to +6.25 |
+| Q4 · Mispaired plus options | Q4 · Starting 2.45B | 5 | 3 | 3 | +0.00 | -3.91 to +3.91 |
+| Q4 · Self plus options | Q4 · Starting 2.45B | 7 | 1 | 0 | -0.78 | -2.34 to +0.00 |
+| Q4 · Starting 2.45B | 2.45B | 8 | 1 | 0 | -0.78 | -2.34 to +0.00 |
+| Q4 · Ordinary plus options | Ordinary plus options | 10 | 10 | 2 | -6.25 | -11.72 to -1.56 |
+| Q4 · Swaps plus options | Swaps plus options | 9 | 10 | 2 | -6.25 | -11.72 to -1.56 |
+| Q4 · Mispaired plus options | Mispaired plus options | 7 | 10 | 1 | -7.03 | -12.50 to -2.34 |
+| Q4 · Self plus options | Self plus options | 7 | 6 | 0 | -4.69 | -8.59 to -1.56 |
+| Q4 · Options alone | Options alone | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 
 ### Does the transferred effect help on other tasks?
 
@@ -1993,6 +2051,75 @@ Across 144 replication prompts compare the change in the A versus B margin under
 | Starting 2.45B | 1.108 | +0.320 | 116 | 0 | 0 | 4 |
 | Ordinary scores | 0.348 | +0.005 | 101 | 26 | 11 | – |
 | Scores and swaps | 0.350 | -0.000 | 97 | 30 | 11 | – |
+| Mispaired swaps | 0.351 | +0.006 | 97 | 30 | 11 | – |
+| Top choice | 0.500 | +0.198 | 114 | 9 | 7 | – |
+| Ordinary plus options | 0.551 | +0.139 | 117 | 10 | 11 | 3 |
+| Swaps plus options | 0.360 | +0.107 | 119 | 9 | 12 | 8 |
+| Mispaired plus options | 0.343 | +0.072 | 119 | 9 | 12 | 3 |
+| Self plus options | 1.147 | +0.372 | 116 | 3 | 3 | 4 |
+| Options alone | 0.753 | +0.241 | 106 | 24 | 14 | 11 |
+
+### Which independent research decisions survive the decision training?
+
+Native models use the original tool instructions and the same two data sources. The direct 120B reference got 16 of 24 decisions right. Groups requires both threshold questions for an exhibit. Retrieved counts individual questions with both records acquired. Kept, Missed and Additional compare independent successes to that teacher. Lost and Gained compare them to the starting 2.45B model. Reading supplies both records. This small panel has been reused for development.
+
+| Model | Independent | Groups /12 | Retrieved | Kept | Missed | Additional | Lost | Gained | Reading |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Starting 2.45B | 4 | 2 | 6 | 3 | 13 | 1 | 0 | 0 | 14 |
+| Ordinary plus options | 3 | 1 | 5 | 2 | 14 | 1 | 1 | 0 | 19 |
+| Swaps plus options | 8 | 2 | 9 | 4 | 12 | 4 | 0 | 4 | 20 |
+| Mispaired plus options | 3 | 1 | 6 | 2 | 14 | 1 | 1 | 0 | 17 |
+| Self plus options | 4 | 2 | 7 | 3 | 13 | 1 | 0 | 0 | 14 |
+| Options alone | 11 | 3 | 17 | 5 | 11 | 6 | 1 | 8 | 16 |
+
+### Does the transfer survive a standalone Q4 export?
+
+Each file has 2,447,539,200 parameters. GPU MiB sums reported model, cache and compute buffers during the choice test. Batch ms gives median elapsed time per full batch of 24 choice prompts, including the local request and excluding tokenization, answer decoding, startup and retrieval. Separate direct runs measure routes, unrelated reasoning pairs and interactive games. Tool decisions compare the original instructions and a shorter version, each with an answer example. Reading uses the shorter version with records supplied.
+
+| Q4 model | File bytes | GPU MiB | Batch ms | Routes /288 | Pairs /112 | Games /24 | Tools /24 | Short /24 | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Starting 2.45B | 1,552,260,000 | 2,761 | 305.5 | 109 | 9 | 1 | 4 | 11 | 18 |
+| Ordinary plus options | 1,552,260,000 | 2,761 | 314.6 | 120 | 8 | 0 | 8 | 7 | 18 |
+| Swaps plus options | 1,552,260,000 | 2,761 | 298.3 | 118 | 7 | 0 | 8 | 6 | 18 |
+| Mispaired plus options | 1,552,260,000 | 2,761 | 308.8 | 119 | 9 | 0 | 8 | 0 | 18 |
+| Self plus options | 1,552,260,000 | 2,761 | 314.0 | 112 | 7 | 1 | 4 | 8 | 18 |
+| Options alone | 1,552,260,000 | 2,761 | 310.8 | 93 | 5 | 0 | 6 | 0 | 13 |
+
+### What if the access rule is explicit in both directions?
+
+The first wording specifies a necessary condition without explicitly making it sufficient. That makes the original score provisional. After observing zero complete groups for the 14B model we repeated the same cases with an explicit if and only if rule, then reversed the inequality. The expected answer must switch on every reversal. The first three columns count correct replies out of 256. The next three count groups with all eight answers correct out of 32. Both requires success on both explicit rules. These are follow-ups on existing cases.
+
+| Model | Original | Below | At least | Original groups | Below groups | At least groups | Both |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Ordinary plus options | 151 | 149 | 138 | 0 | 0 | 0 | 0 |
+| Swaps plus options | 145 | 147 | 137 | 0 | 0 | 0 | 0 |
+| Mispaired plus options | 147 | 151 | 132 | 0 | 0 | 0 | 0 |
+
+## Which activations should guide a smaller deployment?
+
+Start at the first 3.22B model. [Calibrate narrow feed-forward blocks](ACTIVATIONS.md#does-the-model-need-different-weights-once-it-starts-answering) with the last positions of each question or an equal number of model-generated positions. Each treatment also sees 8,192 common prose and chat tokens. Mixed averages both second moments with equal weights. It uses twice as many positions at half weight and was added after seeing the first trade-off. Each pair of columns gives mean total variation over 32 new questions, first at the end of the prompt and then after a generated prefix. Smaller values mean closer next-token predictions. Only models with verified intervention, reload and rollback appear.
+
+| Calibration and width | Parameters | Matched tokens | Early Q | Early work | Middle Q | Middle work | Late Q | Late work | All Q | All work |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Question · 5120 | 2,447,539,200 | 12,288 | 0.1567 | 0.0774 | 0.0429 | 0.1157 | 0.0547 | 0.0765 | 0.1900 | 0.2015 |
+| Generated · 5120 | 2,447,539,200 | 12,288 | 0.4324 | 0.0586 | 0.1945 | 0.0360 | 0.1411 | 0.0687 | 0.5142 | 0.0874 |
+| Question · 3072 | 1,956,805,632 | 12,288 | 0.3509 | 0.1860 | 0.0871 | 0.1326 | 0.0725 | 0.2057 | 0.2427 | 0.3838 |
+| Generated · 3072 | 1,956,805,632 | 12,288 | 0.6287 | 0.0851 | 0.2734 | 0.0636 | 0.1516 | 0.0698 | 0.6340 | 0.2280 |
+
+### Which positions benefit from calibration on generated tokens?
+
+Subtract the distance after calibration on generated positions from the distance after calibration on questions. Positive values favor generated positions. Gains give the number of pairs where the mean distance fell. The changes are in percentage points of total variation. The exploratory 95% intervals use 2,000 resamples of 16 pairs, each containing two versions of a problem. The end of the same generated prefix is supplied to every model.
+
+| Width | Blocks | Question gains /16 | Change | 95% interval | Prefix gains /16 | Change | 95% interval |
+|---:|---|---:|---:|---|---:|---:|---|
+| 5120 | Early | 0 | -27.57 | -31.06 to -24.27 | 11 | +1.88 | -1.82 to +5.74 |
+| 5120 | Middle | 0 | -15.16 | -17.46 to -12.74 | 13 | +7.97 | +0.80 to +19.23 |
+| 5120 | Late | 2 | -8.65 | -11.42 to -5.51 | 13 | +0.78 | -2.88 to +3.44 |
+| 5120 | All | 0 | -32.42 | -35.22 to -29.21 | 14 | +11.41 | +0.53 to +25.67 |
+| 3072 | Early | 0 | -27.78 | -29.87 to -25.54 | 13 | +10.10 | +0.59 to +22.70 |
+| 3072 | Middle | 0 | -18.62 | -20.74 to -16.12 | 12 | +6.90 | -2.12 to +18.04 |
+| 3072 | Late | 0 | -7.91 | -8.67 to -7.12 | 15 | +13.59 | +3.37 to +26.72 |
+| 3072 | All | 0 | -39.13 | -45.00 to -32.67 | 14 | +15.58 | +6.01 to +27.37 |
 
 ## Can the student infer the untested button?
 

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+The 3.22B student solved 41 of 112 reasoning pairs against 22 for the original model and 96 for the 120B teacher. We built 1.26 GB and 1.55 GB candidates from that checkpoint. In a separate 14B transfer experiment, the 2.45B student improved from 9 to 20 complete decision groups out of 128. Its Q4 file retained 10 of those 20 and gained two. Even the strongest route result left large losses on other skills.
+
 The strongest route result with one pass held up after export to a 1.55 GB file. The 2.45B student solved 271 of 288 routes in Q4, against 273 in native BF16 and 288 for the deliberating 120B teacher. The research result did not survive. With shorter tool instructions and a final-answer example, the exported student made three correct decisions out of 24, down from 18 before export. The native student also failed all 112 unrelated question pairs in deliberation mode. These results do not justify a larger training rental.
 
 ## What did the original model lose?
@@ -20,11 +22,41 @@ Both models solved zero complete logic or riddle pairs. The 3.22B export lost 55
 
 The first 3.22B export has 6.04% fewer parameters than the equally trained 3.43B control. The actual Q4 files are 2,143,632,288 and 2,146,507,680 bytes. That saves only 0.13%. The converter could not apply its usual 256-value blocks to the 8,352-column matrices. It stored 13 feed-forward output matrices in Q5_0 and 13 in Q8_0. We need to choose widths with the actual deployment format in mind.
 
+### What changed when we calibrated on generated work?
+
+We [narrowed the 3.22B export directly](reports/cognition.md#which-activations-should-guide-a-smaller-deployment), before later search and route training. For each width we compared the same number of positions at the end of the prompt and at the start of the model’s own generated work. The two measurements below compare the complete next-token distribution of the saved student with that of the 3.22B model. Lower is closer.
+
+| Parameters | Q4 file bytes | Calibration | After question | After supplied prefix |
+|---|---:|---|---:|---:|
+| 2.45B | 1,552,260,000 | Questions | 0.1900 | 0.2015 |
+| 2.45B | 1,552,260,000 | Generated positions | 0.5142 | 0.0874 |
+| 1.96B | 1,255,136,160 | Questions | 0.2427 | 0.3838 |
+| 1.96B | 1,255,136,160 | Generated positions | 0.6340 | 0.2280 |
+
+At both sizes, calibrating on generated positions was closer on 14 of 16 pairs after a supplied working prefix and farther away on all 16 pairs after the question. The two widths share the same 32 questions. All four actual BF16 edits matched the corresponding temporary substitutions. The 1.96B export used 41.4% fewer file bytes than the starting Q4 model. The distribution measurements used BF16 and supply the working prefix. Preserving autonomous reasoning in Q4 remains an open question.
+
 ## Can we transfer a larger model’s response to a changed premise?
 
 In [the new test](reports/cognition.md#does-the-student-learn-when-a-change-should-alter-the-decision), changing one digit must reverse one answer and leave another alone. We repeat each group using different answer letters. Out of 128 groups, the 14B donor got all eight answers right on 51 and the starting 2.45B student on nine. The 14B donor got zero of 32 groups right on an entry rule. The wording states a necessary condition without explicitly saying it is sufficient. We are treating that part as provisional.
 
 The [first transfer](reports/cognition.md#does-the-transferred-effect-help-on-other-tasks) fit the 14B model’s relative preference for A versus B. Mean absolute error on the effect of an attention swap fell from 1.108 to 0.348 logits. The exported model gave only 306 valid replies in 1,024 attempts, down from 911, and solved zero complete groups. Adding the intervention loss produced 273 valid replies and zero complete groups. Its error was 0.350, almost identical to the 0.352 obtained by predicting no change on any prompt. This objective could reward improving the relative odds of two letters even if the student preferred a third token over both.
+
+We then rewarded placing probability on either valid option during training. No model had a constraint on its output at test time. The follow-up reached 20 complete groups, gaining 13 and losing two against the starting student. That is +8.59 percentage points, with an exploratory 95% interval of +3.12 to +14.84. All 1,024 replies used a valid letter.
+
+| Training signal with option loss | Complete groups /128 | Sum /32 | Correction /32 | Entry /32 | Difference /32 |
+|---|---:|---:|---:|---:|---:|
+| Starting student before this training | 9 | 0 | 2 | 0 | 7 |
+| Options alone | 0 | 0 | 0 | 0 | 0 |
+| Student’s own scores | 13 | 0 | 2 | 0 | 11 |
+| 14B scores | 20 | 0 | 7 | 0 | 13 |
+| 14B scores and swaps | 19 | 0 | 6 | 0 | 13 |
+| 14B scores and mispaired swaps | 17 | 0 | 4 | 0 | 13 |
+
+**The format check mattered. The additional value of the 14B donor remains uncertain.** The format-only control gave 1,024 valid replies but failed every complete group. Relative to self-training, the ordinary donor fit gained 12 groups and lost five. Its 95% interval ran from −0.78 to +11.72 percentage points. All 19 groups solved after learning from activation swaps were also solved by the ordinary donor fit. The best student missed 33 complete groups solved by the 14B model. A separate [entry rule comparison](reports/cognition.md#what-if-the-access-rule-is-explicit-in-both-directions) makes the cutoff explicit and then reverses it. All these follow-ups use the same development problems.
+
+[Independent research](reports/cognition.md#which-independent-research-decisions-survive-the-decision-training) gave a different ranking. The student trained on scores and swaps solved eight of 24 decisions, including all four the starting student solved. Ordinary and mispaired training solved three each. The option-only control solved eleven and retrieved both records on 17, the most of these students. Yet it solved zero of 128 two-alphabet decision groups and kept only five of the direct teacher’s 16 research successes. The tool result alone does not establish that the 14B model transferred a reasoning skill.
+
+**How much survived in the 1.55 GB files?** The ordinary 14B fit kept 10 of its 20 complete groups and picked up two new ones. The Q4 starting student solved eight groups, self-training seven, matched swaps eleven and mispaired swaps eight. The ordinary fit’s advantage over the starting file was 3.12 percentage points, with an exploratory 95% interval from −0.78 to +7.81. On independent research decisions the same edit improved from four to eight out of 24. On unrelated direct reasoning it fell from nine to eight pairs out of 112 and lost the only game the starting file won. This comparison used direct answers throughout. The 41-pair result above allowed deliberation.
 
 ## Can a weight edit recover the missing answers?
 

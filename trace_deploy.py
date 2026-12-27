@@ -1,0 +1,260 @@
+"""Carry the generated-context and prompt calibrations into standalone evaluation."""
+
+import argparse
+import fcntl
+from statistics import mean
+
+import portable_reasoning as pr
+import precision_trial as trial
+import route_interactive as tool
+import trace_width as w
+from binding_portable import weights
+from followups import row, wins
+from matched_width import FMT
+from relay_study import protocol
+from route_suffix import FINAL
+from skills_probe import LAB, digest
+from width_study import read
+
+MODELS = {"source": w.PARENT, **{k: w.name(k) for k in w.ARMS}}
+
+
+def title(arm):
+    if arm == "source":
+        return "First 3.22B export"
+    method, width = w.ARMS[arm]
+    return f"{method.title()} · {width}"
+
+
+def deployed():
+    return {v: title(k) for k, v in MODELS.items() if k != "source"}
+
+
+def tag(arm):
+    return MODELS[arm] + "-readout"
+
+
+def parent_id(arm):
+    if arm == "source":
+        return w.spec()["source"]
+    w.validate(arm)
+    return read(w.done(arm))["model"]
+
+
+def config(arm):
+    info = pr.export_info(MODELS[arm], FMT)
+    if info["source"] != parent_id(arm):
+        raise ValueError("Different Q4 source")
+    return {
+        **tool.setup("base-q4"),
+        "weights": info,
+        "model": info["sha256"],
+        "routes": protocol(FINAL),
+        "guard": pr.PINNED,
+    }
+
+
+def prepare(arm):
+    expected = parent_id(arm)
+    name = MODELS[arm]
+    with (LAB / name / "convert.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        _, info = weights(name, FMT)
+        if info["source"] != expected:
+            raise ValueError("Mismatched Q4 export")
+    print("Prepared", arm, info["parameters"], info["bytes"], flush=True)
+
+
+def run(arm, mode):
+    if mode == "prepare":
+        prepare(arm)
+        return
+    name = MODELS[arm]
+    cfg = config(arm)
+    if mode == "direct":
+        trial.deploy(tag(arm), cfg, name, FMT)
+    else:
+        pr.run(name, FMT, mode)
+
+
+def jobs():
+    from campaign import Work
+
+    for arm, name in MODELS.items():
+        if arm != "source":
+            yield Work(
+                "trace-convert-" + arm,
+                LAB / name / "portable" / (FMT + ".json"),
+                ("python3", "-u", "trace_deploy.py", arm, "prepare"),
+                (w.done(arm),),
+            )
+        yield Work(
+            "trace-direct-" + arm,
+            tool.done(tag(arm)),
+            (
+                "flock",
+                ".local/gpu.lock",
+                ".local/research-tools/bin/python",
+                "-u",
+                "memory_watch.py",
+                "trace_deploy.py",
+                arm,
+                "direct",
+            ),
+            (
+                pr.TOKENS,
+                tool.done("base-q4"),
+                LAB / name / "portable" / (FMT + ".json"),
+                *(
+                    [w.done(arm)]
+                    if arm != "source"
+                    else [LAB / name / "confirmed.json"]
+                ),
+            ),
+        )
+    for key in w.ARMS:
+        arm = MODELS[key]
+        yield Work(
+            "trace-long-" + key,
+            pr.destination(arm, FMT, False) / "deliberating-complete.json",
+            (
+                "flock",
+                ".local/gpu.lock",
+                "python3",
+                "-u",
+                "memory_watch.py",
+                "trace_deploy.py",
+                key,
+                "deliberating",
+            ),
+            (tool.done(tag(key)),),
+        )
+
+
+def differences(left, right, position):
+    if len(left) != 32 or len(right) != 32 or position not in (0, 1):
+        raise ValueError("Expected 16 matched question pairs")
+    changes = [
+        100 * (a[position] - b[position]) for a, b in zip(left, right, strict=True)
+    ]
+    return [(a + b) / 2 for a, b in zip(changes[::2], changes[1::2], strict=True)]
+
+
+def paired_differences():
+    from condition_report import interval
+
+    rows = []
+    for width in w.WIDTHS:
+        a, b = [f"{k}_{width}" for k in w.KINDS_OF_INPUT]
+        if not (w.done(a).exists() and w.done(b).exists()):
+            continue
+        left, right = w.validate(a), w.validate(b)
+        if left["positions"] != right["positions"]:
+            raise ValueError("Different token budgets")
+        for key in w.BLOCKS:
+            cells = [width, key.title()]
+            for pos in (0, 1):
+                delta = differences(left["effects"][key], right["effects"][key], pos)
+                cells.extend(
+                    (sum(x > 0 for x in delta), f"{mean(delta):+.2f}", interval(delta))
+                )
+            rows.append(row(*cells))
+    if not rows:
+        return []
+    return [
+        "### Which positions benefit from calibration on generated tokens?",
+        "",
+        "Subtract the distance after calibration on generated positions from the distance after calibration on questions. Positive values favor generated positions. Gains give the number of pairs where the mean distance fell. The changes are in percentage points of total variation. The exploratory 95% intervals use 2,000 resamples of 16 pairs, each containing two versions of a problem. The end of the same generated prefix is supplied to every model.",
+        "",
+        "| Width | Blocks | Question gains /16 | Change | 95% interval | Prefix gains /16 | Change | 95% interval |",
+        "|---:|---|---:|---:|---|---:|---:|---|",
+        *rows,
+        "",
+    ]
+
+
+def results():
+    mapping = []
+    outcomes = []
+    for arm, name in MODELS.items():
+        if arm != "source":
+            if not w.done(arm).exists():
+                continue
+            data = w.validate(arm)
+            mapping.append(
+                row(
+                    title(arm),
+                    f"{data['parameters']:,}",
+                    f"{data['positions']:,}",
+                    *[
+                        f"{mean(x[pos] for x in data['effects'][k]):.4f}"
+                        for k in w.BLOCKS
+                        for pos in (0, 1)
+                    ],
+                )
+            )
+        if not tool.done(tag(arm)).is_file():
+            continue
+        result = read(tool.done(tag(arm)))
+        cfg = config(arm)
+        tested = trial.replay_data(tag(arm), cfg, name, FMT)
+        if result["digest"] != digest(tested) or result["spec"] != cfg:
+            raise ValueError("Changed Q4 outcome")
+        research, routes, guard = tested
+
+        def units(data, mode, fp=cfg["model"]):
+            _, pairs, _ = pr.validate(data, fp, mode)
+            return [sum(pairs.values()), sum(g["correct"] for g in data["games"])]
+
+        long = ["–", "–"]
+        if (pr.destination(name, FMT, False) / "deliberating-complete.json").is_file():
+            long = units(pr.checked(name, FMT, "deliberating")[0], "deliberating")
+        outcomes.append(
+            row(
+                title(arm),
+                f"{cfg['weights']['bytes']:,}",
+                f"{sum(result['buffers'].values()):,.0f}",
+                len(trial.count_routes(routes)),
+                *units(guard, "direct"),
+                *long,
+                *[
+                    len(wins(research[k][m]["rows"]))
+                    for k, m in (
+                        (tool.STANDARD, "independent"),
+                        ("Compact-example", "independent"),
+                        ("Compact-example", "supplied"),
+                    )
+                ],
+            )
+        )
+    if not mapping and not outcomes:
+        return []
+    out = [
+        "## Which activations should guide a smaller deployment?",
+        "",
+        "Start at the first 3.22B model. [Calibrate narrow feed-forward blocks](ACTIVATIONS.md#does-the-model-need-different-weights-once-it-starts-answering) with the last positions of each question or an equal number of model-generated positions. Each treatment also sees 8,192 common prose and chat tokens. Mixed averages both second moments with equal weights. It uses twice as many positions at half weight and was added after seeing the first trade-off. Each pair of columns gives mean total variation over 32 new questions, first at the end of the prompt and then after a generated prefix. Smaller values mean closer next-token predictions. Only models with verified intervention, reload and rollback appear.",
+        "",
+        "| Calibration and width | Parameters | Matched tokens | Early Q | Early work | Middle Q | Middle work | Late Q | Late work | All Q | All work |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *mapping,
+        "",
+    ]
+    out += paired_differences()
+    if outcomes:
+        out += [
+            "Each model runs from its Q4 file. GPU MiB totals the reported model, cache and compute buffers for 24 slots during the tool test. Pairs and Games use 24 tokens per response. Long allows 768. Original and Short use independent research with different instructions. Reading supplies the evidence under the shorter instructions.",
+            "",
+            "| Model | File bytes | GPU MiB | Routes /288 | Pairs /112 | Games /24 | Long pairs /112 | Long games /24 | Original /24 | Short /24 | Reading /24 |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *outcomes,
+            "",
+        ]
+    return out
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("arm", choices=MODELS)
+    parser.add_argument("mode", choices=("prepare", *pr.MODES))
+    arg = parser.parse_args()
+    run(arg.arm, arg.mode)

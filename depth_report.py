@@ -88,6 +88,7 @@ def results():
     from route_restore_report import results as restored
     from route_wording_report import results as wording
     from suffix_report import report as suffix
+    from trace_deploy import results as trace_deployment
 
     out = [
         "### Does the teacher transfer to a new stopping point?",
@@ -300,4 +301,5 @@ def results():
         + report()
         + memory()
         + interchange_results()
+        + trace_deployment()
     )

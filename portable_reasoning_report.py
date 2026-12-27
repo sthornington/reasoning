@@ -22,6 +22,7 @@ def results():
     import matched_width
     import precision_patch
     import route_parent
+    import trace_deploy
 
     expense = []
     questions = []
@@ -32,6 +33,10 @@ def results():
         (n, t, False) for n, t in route_parent.candidates(route_parent.SEED).items()
     )
     names.extend((n, t, False) for n, t in matched_width.candidates().items())
+    names.extend(
+        (n, "Early compression · " + t, False)
+        for n, t in trace_deploy.deployed().items()
+    )
     references = {
         mode: units(
             read(ROOT / "teacher" / (mode + ".json")), path_for("teacher").name, mode
