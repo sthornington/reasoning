@@ -158,6 +158,7 @@ def plan():
     from binding_joint import jobs as joint_jobs
     from binding_margin import job as margin_job
     from binding_portable import jobs as portable_jobs
+    from capped_answers import job as capped_job
     from compact_map import job as compact_map_job
     from compact_mentor import long_jobs as compact_long_jobs
     from compact_transfer import PATH_EDITS, VOCABULARY
@@ -359,16 +360,28 @@ def plan():
                         fixed.extend(relay_depths(seed))
                         fixed.append(reasoning_job(first_checks[0]))
                         fixed.append(depth_visits(seed))
-                        fixed.extend(depth_edits(seed))
+                        depth_runs = list(depth_edits(seed))
+                        later_depth = ("_shared", "_weak", "_key")
+                        fixed.extend(
+                            j for j in depth_runs if not j.key.endswith(later_depth)
+                        )
                         fixed.append(path_job(seed))
                         relay_runs = list(relay_training(seed, keys=False))
+                        fixed.extend(j for j in relay_runs if j.key == "relay-teacher")
+                        blocks = list(compact_jobs(seed, PATH_EDITS))
+                        fixed.extend(j for j in blocks if j.key.startswith(early))
+                        fixed.extend(
+                            j for j in depth_runs if j.key.endswith(later_depth)
+                        )
                         fixed.extend(
                             j
                             for j in relay_runs
-                            if j.key.endswith(("teacher", "_cross", "_plain"))
+                            if j.key.endswith(("_cross", "_plain"))
                         )
+                        if seed == SEEDS[0]:
+                            fixed.append(capped_job())
                         fixed.append(argument_scan(seed))
-                        fixed.extend(compact_jobs(seed, PATH_EDITS))
+                        fixed.extend(j for j in blocks if not j.key.startswith(early))
                         fixed.extend(
                             compact_jobs(
                                 seed, tuple(k for k in VOCABULARY if k != "vocabmentor")

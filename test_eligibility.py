@@ -11,6 +11,18 @@ from width_study import SEEDS
 
 
 class EligibilityTests(unittest.TestCase):
+    def test_separation_can_hide_damage_to_the_winner(self):
+        from eligibility_report import paired_objectives
+
+        def project(cell):
+            return [[cell, cell], [cell, cell]]
+
+        base = [project([2, 3, 4, 6])] * 2
+        forward = [project([-1, 3, 5, 3]), project([2, 3, 6, 8])]
+        self.assertEqual(paired_objectives(forward, base), ([3, 0], [-1, 2]))
+        with self.assertRaises(ValueError):
+            paired_objectives(forward[:1], base)
+
     def test_complete_counterfactuals(self):
         seen = set()
         for split, qs in e.generate().items():

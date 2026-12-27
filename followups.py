@@ -62,6 +62,7 @@ def comparison(rows, ref, paired, key="correct"):
 
 
 def screen():
+    from capped_answers import results as reserved
     from depth_report import results as stops
     from portable_reasoning_report import results as standalone
     from reasoning_guard_report import results as guarded
@@ -225,7 +226,9 @@ def screen():
                         ],
                     )
                 )
-    lines.extend(["", *guarded(), *standalone(), *relay(), *stops(), *buttons()])
+    lines.extend(
+        ["", *guarded(), *reserved(), *standalone(), *relay(), *stops(), *buttons()]
+    )
     return "\n".join(lines).rstrip() + "\n"
 
 

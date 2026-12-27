@@ -4,6 +4,12 @@ The 2.45B lookup transplant solved 10 of 112 unaided pairs in direct mode and 10
 
 The [response audit](reports/cognition.md#did-the-model-give-the-wrong-answer-or-miss-the-format) separates missing final answers from timeouts. The 768-token mode also changes the prompt. It helped the student on coordinates but lost all four of its grid-rule pairs. This comparison tests the starting lookup transplant, before the additional first-action training below.
 
+## Which weight changes preserve both decisions?
+
+Swapping the feed-forward weights at layers 3, 12, 14 and 16 improved [separation of applicable from irrelevant reports](reports/policy.md#what-changed-when-the-blocks-moved-together-for-seed-1917) by 4.05 logit units on 24 new projects. That exceeds one fixed random selection by 3.76 units, with a 95% project bootstrap interval of 2.71 to 4.89.
+
+There was a cost. The same swap reduced the preference for the correct winner by 1.62 units. [Both measures improved](reports/policy.md#do-the-same-projects-improve-on-both-decisions) on seven projects. On sixteen, only separation improved. The group selected for low sensitivity showed the opposite pattern on average. The comparisons use one seed and equal parameter counts. Measuring the generated decisions of the reloaded models remains essential.
+
 ## Can the update preserve valid decisions?
 
 The full vocabulary update produced 338 correct decisions out of 384. This was 22 more than the original four-action loss, with the same teacher answers and weight locations. It repaired 23 of 32 previously unrecognized replies and lost one net success on the other 352 prompts. On the 96 pairs where the correct choice changes, it solved 58, down from 60. The deliberating teacher solved 96.
