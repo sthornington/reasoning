@@ -444,14 +444,18 @@ On 288 of 288 training prompts, both teacher modes produced individual capital l
 | 120B | direct | 4 | 27 | 0 | 45 | 0 | 0 | 0 | 0 | 0 | – | – |
 | 120B | direct | 5 | 27 | 0 | 45 | 0 | 0 | 0 | 0 | 0 | – | – |
 | 120B | direct | 6 | 23 | 0 | 49 | 0 | 0 | 0 | 0 | 0 | – | – |
-| Starting model · 1917 | plain | 2 | 58 | 13 | 4 | 3 | 7 | 0 | 0 | 0 | 5 | – |
-| Starting model · 1917 | plain | 4 | 23 | 0 | 1 | 35 | 6 | 7 | 0 | 0 | 0 | – |
-| Starting model · 1917 | plain | 5 | 5 | 0 | 0 | 17 | 19 | 31 | 0 | 0 | 0 | – |
-| Starting model · 1917 | plain | 6 | 30 | 0 | 40 | 2 | 0 | 0 | 0 | 0 | 0 | – |
-| Starting model · 1917 | repeat | 2 | 58 | 13 | 3 | 4 | 7 | 0 | 0 | 0 | 5 | – |
-| Starting model · 1917 | repeat | 4 | 22 | 0 | 1 | 37 | 5 | 7 | 0 | 0 | 0 | – |
-| Starting model · 1917 | repeat | 5 | 5 | 0 | 0 | 18 | 20 | 29 | 0 | 0 | 0 | – |
-| Starting model · 1917 | repeat | 6 | 27 | 0 | 43 | 2 | 0 | 0 | 0 | 0 | 0 | – |
+| 120B | deliberating | 2 | 72 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B | deliberating | 4 | 72 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B | deliberating | 5 | 72 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B | deliberating | 6 | 72 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |
+| Starting model · 1917 | plain | 2 | 58 | 13 | 4 | 3 | 7 | 0 | 0 | 0 | 5 | 11 |
+| Starting model · 1917 | plain | 4 | 23 | 0 | 1 | 35 | 6 | 7 | 0 | 0 | 0 | 24 |
+| Starting model · 1917 | plain | 5 | 5 | 0 | 0 | 17 | 19 | 31 | 0 | 0 | 0 | 24 |
+| Starting model · 1917 | plain | 6 | 30 | 0 | 40 | 2 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Starting model · 1917 | repeat | 2 | 58 | 13 | 3 | 4 | 7 | 0 | 0 | 0 | 5 | 11 |
+| Starting model · 1917 | repeat | 4 | 22 | 0 | 1 | 37 | 5 | 7 | 0 | 0 | 0 | 24 |
+| Starting model · 1917 | repeat | 5 | 5 | 0 | 0 | 18 | 20 | 29 | 0 | 0 | 0 | 24 |
+| Starting model · 1917 | repeat | 6 | 27 | 0 | 43 | 2 | 0 | 0 | 0 | 0 | 0 | 24 |
 
 ### Which teacher successes does the one-pass student retain?
 
@@ -460,9 +464,13 @@ Use the same 72 questions at each depth. Shared counts answers both got right. G
 | Seed | Student | Teacher | Steps | Shared | Gained | Lost | Sets gained | Sets lost | Net pp | 95% interval |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | 1917 | Starting model | direct | 2 | 51 | 7 | 10 | 3 | 5 | -4.17 | -13.89 to +5.56 |
+| 1917 | Starting model | deliberating | 2 | 58 | 0 | 14 | 0 | 11 | -19.44 | -29.17 to -11.11 |
 | 1917 | Starting model | direct | 4 | 6 | 17 | 21 | 0 | 0 | -5.56 | -18.06 to +6.94 |
+| 1917 | Starting model | deliberating | 4 | 23 | 0 | 49 | 0 | 24 | -68.06 | -77.78 to -58.33 |
 | 1917 | Starting model | direct | 5 | 1 | 4 | 26 | 0 | 0 | -30.56 | -40.28 to -20.83 |
+| 1917 | Starting model | deliberating | 5 | 5 | 0 | 67 | 0 | 24 | -93.06 | -98.61 to -87.50 |
 | 1917 | Starting model | direct | 6 | 10 | 20 | 13 | 0 | 0 | +9.72 | +1.39 to +18.06 |
+| 1917 | Starting model | deliberating | 6 | 30 | 0 | 42 | 0 | 24 | -58.33 | -68.06 to -48.61 |
 
 The paired change counts complete sets gained or lost by X against Y, with 95% intervals from 2,000 whole-set resamples.
 
@@ -483,6 +491,10 @@ Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-s
 | New | 120B | direct | 4 | 72 | 27 | 24.0 | +4.17 | -2.78 to +11.11 | 13 | 10 | 1 |
 | New | 120B | direct | 5 | 72 | 27 | 24.0 | +4.17 | -2.78 to +11.11 | 12 | 11 | 1 |
 | New | 120B | direct | 6 | 72 | 23 | 24.0 | -1.39 | -8.33 to +4.17 | 15 | 8 | 1 |
+| New | 120B | deliberating | 2 | 72 | 72 | 24.0 | +66.67 | +66.67 to +66.67 | 0 | 0 | 24 |
+| New | 120B | deliberating | 4 | 72 | 72 | 24.0 | +66.67 | +66.67 to +66.67 | 0 | 0 | 24 |
+| New | 120B | deliberating | 5 | 72 | 72 | 24.0 | +66.67 | +66.67 to +66.67 | 0 | 0 | 24 |
+| New | 120B | deliberating | 6 | 72 | 72 | 24.0 | +66.67 | +66.67 to +66.67 | 0 | 0 | 24 |
 | New | Starting model · 1917 | plain | 2 | 62 | 58 | 20.7 | +51.85 | +44.44 to +58.80 | 0 | 2 | 13 |
 | New | Starting model · 1917 | plain | 4 | 24 | 23 | 8.0 | +20.83 | +14.35 to +27.31 | 0 | 0 | 0 |
 | New | Starting model · 1917 | plain | 5 | 5 | 5 | 1.7 | +4.63 | +0.93 to +8.33 | 0 | 0 | 0 |
@@ -530,7 +542,7 @@ Each file holds the 2.45B student. We checked its checksum before and after infe
 |---|---:|---:|---:|---:|---:|
 | Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
 
-The BF16 CPU comparison has saved 102 of 576 replies. Scores appear after the full file check.
+The BF16 CPU comparison has saved 156 of 576 replies. Scores appear after the full file check.
 
 ### Does writing one letter per step help?
 

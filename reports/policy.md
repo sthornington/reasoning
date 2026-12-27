@@ -322,6 +322,22 @@ The starting row gives absolute scores for the verified-answer student. Each oth
 | Lookup transplant · 1917 | 9 / 13 | 2 / 0 | 1 / 8 | 2 / 4 | 0 / 0 | 2 / 18 |
 | Random transplant · 1917 | 5 / 10 | 0 / 0 | 1 / 13 | 3 / 3 | 0 / 9 | 2 / 7 |
 
+### Do the four exchanged blocks survive 4-bit deployment?
+
+Each edit exchanges four feed-forward blocks selected by integrated sensitivity, low sensitivity or a fixed random draw. The same 24 development projects test all four students. Each project requires 16 decisions. Students and the direct teacher have 16 tokens per decision. The deliberating teacher has 768. All prompts use supplied evidence and an offline lookup protocol.
+
+Exact counts correct responses out of 384. Complete requires all 16. Each of the four decision types, reversal pairs and stable pairs has 96 trials. Reversed requires both correct winners and citations when a measurement changes. Stable requires both correct responses when the change is irrelevant. Claims counts unsupported choices out of 192. Cut counts unfinished responses.
+
+| Model | Exact | Complete | Lookup | Abstain | Read | Read with no calls | Reversed | Stable | Claims | Cut |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B · direct | 267 | 0 | 78 | 96 | 48 | 45 | 3 | 85 | 0 | 0 |
+| 120B · deliberating | 383 | 23 | 95 | 96 | 96 | 96 | 96 | 95 | 0 | 0 |
+| Starting student · BF16 | 321 | 6 | 90 | 79 | 77 | 75 | 56 | 83 | 23 | 0 |
+
+Remaining comparisons have saved these response counts. Only finished runs contribute scores.
+
+Starting student 240/384 · Integrated margin 0/384 · Weak margin 0/384 · Random margin 0/384
+
 ## How much of the transferred behavior survives a smaller file?
 
 Starting from the 2.63B reader, we keep its attention weights fixed, including the lookup edit where present. We replace all 26 feed-forward blocks with blocks of a uniform width, reconstructed from their shared parent. The 5,120 and 3,072 channel versions use the same procedure. Three quarters of the channels are selected by activation energy. The remaining quarter is selected by how much output error each channel repairs beyond that set. A control shuffles the repair scores. Initial composition uses no training. Separate teacher fits are described below. The original source files stay read-only and the resulting model is loaded independently.

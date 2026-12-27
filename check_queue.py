@@ -17,11 +17,14 @@ TIMER = "reason-watch.timer"
 def jobs():
     # Only restart the established workflows. The marker is each workflow's final result.
     cpu = ROOT / "cognition/relay/compact_1917_joint/wording"
-    for unit, suffix, args in (
-        ("route-bf16", "BF16", ["route_wording.py", "--format", "BF16"]),
-        ("route-letters", "letters", ["route_letters.py"]),
+    evidence = ROOT / "policy/condition/cpu-edits"
+    for unit, folder, args in (
+        ("route-bf16", cpu / "BF16", ["route_wording.py", "--format", "BF16"]),
+        ("route-letters", cpu / "letters", ["route_letters.py"]),
+        ("portable-edits", evidence, ["portable_edits.py"]),
     ):
-        if (cpu / suffix / "answers.partial").is_file():
+        first = folder / "compact_1917_joint" if unit == "portable-edits" else folder
+        if (first / "answers.partial").is_file():
             yield (
                 unit,
                 [
@@ -34,7 +37,7 @@ def jobs():
                     "-u",
                     *args,
                 ],
-                cpu / suffix / "complete.json",
+                folder / "complete.json",
             )
     for unit, command, marker in [
         ("loop", ["./run-loop"], "loop/loop_boost_7093/complete.json"),
@@ -142,6 +145,13 @@ def inspect(now, state):
     for job, command, marker in jobs():
         if active(job):
             running.append(job)
+            if job == "portable-edits" and not marker.exists():
+                latest = max(
+                    (p.stat().st_mtime for p in marker.parent.glob("*/answers.partial")),
+                    default=0,
+                )
+                if now - latest >= 1200:
+                    review.append("no recent CPU evidence responses")
             if job in ("route-bf16", "route-letters") and not marker.exists():
                 pending = marker.with_name("answers.partial")
                 if pending.exists() and now - pending.stat().st_mtime >= 1200:

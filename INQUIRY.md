@@ -22,7 +22,7 @@ Swapping the feed-forward weights at layers 3, 12, 14 and 16 improved [separatio
 
 There was a cost. The same swap reduced the preference for the correct winner by 1.62 units. [Both measures improved](reports/policy.md#do-the-same-projects-improve-on-both-decisions) on seven projects. On sixteen, only separation improved. The group selected for low sensitivity showed the opposite pattern on average. The comparisons use one seed.
 
-We exported the selected edit, the low-sensitivity control and the random control as separate local models. All three match the original student at 2,447,539,200 parameters and 4,895,105,768 bytes per BF16 weight file. Reading the four files back confirmed that each has a distinct tensor fingerprint. The next test measures the decisions each model generates after reloading.
+We exported the selected edit, the low-sensitivity control and the random control as separate local models. All three match the original student at 2,447,539,200 parameters and 4,895,105,768 bytes per BF16 weight file. Reading the four files back confirmed that each has a distinct tensor fingerprint. The [standalone comparison](reports/policy.md#do-the-four-exchanged-blocks-survive-4-bit-deployment) measures which of the teacher’s 384 evidence decisions and 96 winner reversals survive in each Q4 file. It also tracks unsupported choices and compares each edit with the unchanged student.
 
 ## Can the update preserve valid decisions?
 
@@ -51,6 +51,8 @@ On [new tables and wording](reports/cognition.md#does-the-teacher-transfer-to-a-
 On the independent six-table training panel the direct teacher scored 142 of 288. Deliberation corrected all 146 errors, using 49,795 generated tokens against 576. We verified that all 288 final labels are identical to the answer keys. The final-answer training runs therefore check reproducibility.
 
 Two edits test different ways to use the teacher’s answers at earlier steps. One [supervises the student’s internal states](reports/cognition.md#does-an-earlier-answer-influence-the-final-choice) at two layers. The other [teaches it to generate up to two letters](reports/cognition.md#can-two-generated-letters-carry-a-longer-calculation) before giving its final answer. Controls include rotating the starting point within the same table. The student runs independently at evaluation time. The fifth step is absent from training.
+
+With new tables and wording, the deliberating teacher scored 288 of 288, including all 72 fifth-step questions. It generated 43,131 tokens. The direct teacher scored 138 using 576 tokens. Both the prompt and budget change between modes. The starting student scored 116, losing 172 of the deliberating teacher’s correct answers.
 
 On the [fifth-step questions](reports/cognition.md#which-teacher-successes-does-the-one-pass-student-retain), the direct teacher solved 27 of 72 and the starting student solved five. They shared just one success. The student lost 26 and gained four. This baseline measures what must be preserved even before considering the teacher’s longer responses.
 

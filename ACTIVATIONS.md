@@ -385,3 +385,17 @@ Run the reloaded models on 288 new-wording questions across four requested depth
 The existing transfer sets informed this follow-up. A first positive result needs replication on unrelated examples before it can support a preservation claim.
 
 As a separate diagnostic, use the 16 table sets reserved for the projection probe. On the six-step prompt, insert the correct step-two and step-four letters and the same response prefix. For each alternative start on those tables, replace only the earlier or only the later letter. Measure the shift from the original final letter toward the alternative in the next-token logits. Count sign reversals and bootstrap the paired difference in shifts across whole sets. Recompute the original logits and check the model fingerprint. A response to a supplied letter does not show that the model can generate it or that changing it improves free decisions.
+
+## Do the edits still work in a small standalone file?
+
+Use the original 2.45B lookup transplant from seed 1917 and the three verified feed-forward swaps. Keep attention fixed. The integrated report-matching score selected layers 3, 12, 14 and 16. The weak group uses 8, 15, 17 and 19. The fixed random draw uses 2, 6, 9 and 11. Each of these four native exports must already exist. Run the portable comparison on the host.
+
+```bash
+CUDA_VISIBLE_DEVICES="" nice -n 10 python3 -u portable_edits.py
+python3 inquiry_report.py
+python3 publish.py
+```
+
+Convert each model to BF16 GGUF and then Q4_K_M with the same local tools. Check that the deployment files have distinct fingerprints and matching byte and parameter counts. Verify the file before and after its run. Start a fresh CPU server for each model, with four threads, one slot and unconstrained decoding. Save progress after each complete project. Rerun the same command to resume. Keep the files, logs and generations private.
+
+Replay the same 24 development projects with 16 states each. Use a 16-token direct budget and score the whole action, including its argument or citation. Pair each deployment with the starting Q4 file, its native model and the two 120B references. Count lost and gained exact decisions and winner reversals. Also check for unsupported claims, with explicit controls for irrelevant changes to measurements. Resample projects as units. These comparisons test whether the shifts in first-action preference predict free decisions. They reuse a diagnostic panel and cannot establish preservation on new tasks. The cross-format comparison also changes runtime and processor.

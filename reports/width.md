@@ -1,19 +1,8 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 07:26 UTC-05:00, **relay-teacher** was running or queued. The last dispatch had 247 completed steps, 226 eligible including the current step, and 1037 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 08:12 UTC-05:00, **fit-steps-stepfit_1917_mapped** was running or queued. The last dispatch had 252 completed steps, 249 eligible including the current step, and 1079 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
-The last ten-minute check ran on Dec 27 at 08:00 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
-
-The 120B teacher collects both response modes in one GPU session. These counts show saved responses. [Accuracy and transfer](reports/cognition.md#can-the-student-carry-a-result-into-a-second-step) use completed panels.
-
-| Questions | Direct | Deliberating |
-|---|---:|---:|
-| Two steps, training | 384/384 | 384/384 |
-| Two steps, new wording | 192/192 | 192/192 |
-| Three steps | 128/128 | 128/128 |
-| Six tables, development | 216/216 | 216/216 |
-| Six tables, training | 288/288 | 288/288 |
-| Six tables, new wording | 288/288 | 72/288 |
+The last ten-minute check ran on Dec 27 at 08:10 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 
 ## Does narrowing preserve previous successes?
 

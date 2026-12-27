@@ -20,6 +20,7 @@ from policy_geometry import name as adjusted
 from policy_intervention import ARMS as MOVES
 from policy_intervention import SCAN, candidate
 from policy_train import ARMS, student, trained
+from portable_edits_report import results as portable_edit_results
 from redistribute import name
 from skills_probe import LAB, digest
 from teacher_report import transitions
@@ -708,6 +709,7 @@ def results():
         out += table(tag)
     out += (
         condition_results()
+        + portable_edit_results()
         + compression_results()
         + order_results()
         + weight_changes()
