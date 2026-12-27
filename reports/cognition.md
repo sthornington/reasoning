@@ -368,6 +368,13 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | 3.43B · Original text · Q4_K_M · GPU | direct | 33 | 135 | 17 | 39 | 5 | 14 | 0 | 5 | 3 | 21 | 0 |
 | 3.43B · Trained change · Q4_K_M · GPU | direct | 30 | 140 | 14 | 40 | 7 | 14 | 2 | 5 | 5 | 10 | 0 |
 | 3.43B · Rotated change · Q4_K_M · GPU | direct | 33 | 129 | 21 | 41 | 4 | 15 | 0 | 4 | 2 | 8 | 0 |
+| First 3.22B export · Q4_K_M · GPU | direct | 32 | 181 | 11 | 0 | 4 | 15 | 0 | 4 | 2 | 24 | 0 |
+| Early compression · Question · 5120 · Q4_K_M · GPU | direct | 23 | 160 | 41 | 0 | 4 | 15 | 0 | 4 | 2 | 19 | 0 |
+| Early compression · Generated · 5120 · Q4_K_M · GPU | direct | 30 | 161 | 29 | 4 | 6 | 14 | 1 | 5 | 4 | 7 | 0 |
+| Early compression · Question · 3072 · Q4_K_M · GPU | direct | 22 | 127 | 75 | 0 | 1 | 18 | 0 | 1 | 1 | 6 | 0 |
+| Early compression · Generated · 3072 · Q4_K_M · GPU | direct | 21 | 127 | 76 | 0 | 2 | 17 | 0 | 2 | 2 | 0 | 0 |
+| Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | 32 | 161 | 20 | 11 | 5 | 15 | 1 | 4 | 3 | 14 | 0 |
+| Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | 25 | 137 | 60 | 2 | 2 | 17 | 0 | 2 | 1 | 3 | 0 |
 
 The file column counts the GGUF alone. GPU buffers sum the model, compute and key-value cache allocations reported at startup. RSS is peak resident memory of the server process. These measures can overlap on unified memory. Seconds cover batched completion and decoding calls for the full panel, excluding startup. Tokens include the game calls. We omit timing on resumed panels.
 
@@ -391,6 +398,13 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | 3.43B · Original text · Q4_K_M · GPU | direct | 3.429 | 2.147 | 12 | 3.87 | 7.86 | 13.0 | 2290 |
 | 3.43B · Trained change · Q4_K_M · GPU | direct | 3.429 | 2.147 | 12 | 3.87 | 7.81 | 12.4 | 2409 |
 | 3.43B · Rotated change · Q4_K_M · GPU | direct | 3.429 | 2.147 | 12 | 3.87 | 7.86 | 12.9 | 2492 |
+| First 3.22B export · Q4_K_M · GPU | direct | 3.222 | 2.144 | 12 | 3.87 | 7.82 | 6.6 | 1221 |
+| Early compression · Question · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.79 | 5.7 | 1298 |
+| Early compression · Generated · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.80 | 5.5 | 1254 |
+| Early compression · Question · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.73 | 4.8 | 1195 |
+| Early compression · Generated · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.82 | 5.6 | 1452 |
+| Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.79 | 5.9 | 1346 |
+| Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.79 | 4.9 | 1216 |
 
 Each question pair requires two correct replies. Each game requires the full sequence after the two tests. Kept and lost track specific teacher successes at the same limit. Student only counts other successes. Cut counts unfinished individual replies or games.
 
@@ -540,6 +554,62 @@ Each question pair requires two correct replies. Each game requires the full seq
 | 3.43B · Rotated change · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 23 |
 | 3.43B · Rotated change · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 5 |
 | 3.43B · Rotated change · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 23 |
+| First 3.22B export · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| First 3.22B export · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| First 3.22B export · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| First 3.22B export · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 0 | 0 | 2 | 0 | 0 |
+| First 3.22B export · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| First 3.22B export · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| First 3.22B export · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 0 |
+| First 3.22B export · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Question · 5120 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Question · 5120 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Question · 5120 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early compression · Question · 5120 · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 0 | 0 | 2 | 0 | 0 |
+| Early compression · Question · 5120 · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Question · 5120 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Question · 5120 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 0 |
+| Early compression · Question · 5120 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Generated · 5120 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Generated · 5120 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Early compression · Generated · 5120 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early compression · Generated · 5120 · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 1 | 0 | 2 | 1 | 0 |
+| Early compression · Generated · 5120 · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Generated · 5120 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Generated · 5120 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 4 |
+| Early compression · Generated · 5120 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Question · 3072 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Question · 3072 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Early compression · Question · 3072 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early compression · Question · 3072 · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 0 | 0 | 2 | 0 | 0 |
+| Early compression · Question · 3072 · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Question · 3072 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Question · 3072 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 0 | 0 | 6 | 0 | 0 |
+| Early compression · Question · 3072 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Generated · 3072 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Generated · 3072 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Early compression · Generated · 3072 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early compression · Generated · 3072 · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 1 | 1 | 1 | 0 | 0 |
+| Early compression · Generated · 3072 · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Generated · 3072 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Generated · 3072 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 0 | 0 | 6 | 0 | 0 |
+| Early compression · Generated · 3072 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 1 | 0 | 2 | 1 | 0 |
+| Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 11 |
+| Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 1 |
+| Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 0 | 0 | 2 | 0 | 0 |
+| Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 1 | 1 | 5 | 0 | 1 |
+| Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 2 |
 
 ### Where do previously correct solutions disappear?
 
@@ -2049,7 +2119,7 @@ Across 144 replication prompts compare the change in the A versus B margin under
 |---|---:|---:|---:|---:|---:|---:|
 | Predict no change | 0.352 | 0.000 | – | – | – | – |
 | Starting 2.45B | 1.108 | +0.320 | 116 | 0 | 0 | 4 |
-| Ordinary scores | 0.348 | +0.005 | 101 | 26 | 11 | – |
+| Ordinary scores | 0.348 | +0.005 | 101 | 26 | 11 | 0 |
 | Scores and swaps | 0.350 | -0.000 | 97 | 30 | 11 | – |
 | Mispaired swaps | 0.351 | +0.006 | 97 | 30 | 11 | – |
 | Top choice | 0.500 | +0.198 | 114 | 9 | 7 | – |
@@ -2066,6 +2136,7 @@ Native models use the original tool instructions and the same two data sources. 
 | Model | Independent | Groups /12 | Retrieved | Kept | Missed | Additional | Lost | Gained | Reading |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Starting 2.45B | 4 | 2 | 6 | 3 | 13 | 1 | 0 | 0 | 14 |
+| Ordinary scores | 0 | 0 | 1 | 0 | 16 | 0 | 4 | 0 | 18 |
 | Ordinary plus options | 3 | 1 | 5 | 2 | 14 | 1 | 1 | 0 | 19 |
 | Swaps plus options | 8 | 2 | 9 | 4 | 12 | 4 | 0 | 4 | 20 |
 | Mispaired plus options | 3 | 1 | 6 | 2 | 14 | 1 | 1 | 0 | 17 |
@@ -2105,21 +2176,50 @@ Start at the first 3.22B model. [Calibrate narrow feed-forward blocks](ACTIVATIO
 | Generated · 5120 | 2,447,539,200 | 12,288 | 0.4324 | 0.0586 | 0.1945 | 0.0360 | 0.1411 | 0.0687 | 0.5142 | 0.0874 |
 | Question · 3072 | 1,956,805,632 | 12,288 | 0.3509 | 0.1860 | 0.0871 | 0.1326 | 0.0725 | 0.2057 | 0.2427 | 0.3838 |
 | Generated · 3072 | 1,956,805,632 | 12,288 | 0.6287 | 0.0851 | 0.2734 | 0.0636 | 0.1516 | 0.0698 | 0.6340 | 0.2280 |
+| Mixed · 5120 | 2,447,539,200 | 12,288 | 0.1228 | 0.0430 | 0.0510 | 0.0373 | 0.0330 | 0.0749 | 0.1603 | 0.0874 |
+| Mixed · 3072 | 1,956,805,632 | 12,288 | 0.2462 | 0.0757 | 0.0829 | 0.0578 | 0.0479 | 0.0662 | 0.3279 | 0.1988 |
 
 ### Which positions benefit from calibration on generated tokens?
 
 Subtract the distance after calibration on generated positions from the distance after calibration on questions. Positive values favor generated positions. Gains give the number of pairs where the mean distance fell. The changes are in percentage points of total variation. The exploratory 95% intervals use 2,000 resamples of 16 pairs, each containing two versions of a problem. The end of the same generated prefix is supplied to every model.
 
-| Width | Blocks | Question gains /16 | Change | 95% interval | Prefix gains /16 | Change | 95% interval |
-|---:|---|---:|---:|---|---:|---:|---|
-| 5120 | Early | 0 | -27.57 | -31.06 to -24.27 | 11 | +1.88 | -1.82 to +5.74 |
-| 5120 | Middle | 0 | -15.16 | -17.46 to -12.74 | 13 | +7.97 | +0.80 to +19.23 |
-| 5120 | Late | 2 | -8.65 | -11.42 to -5.51 | 13 | +0.78 | -2.88 to +3.44 |
-| 5120 | All | 0 | -32.42 | -35.22 to -29.21 | 14 | +11.41 | +0.53 to +25.67 |
-| 3072 | Early | 0 | -27.78 | -29.87 to -25.54 | 13 | +10.10 | +0.59 to +22.70 |
-| 3072 | Middle | 0 | -18.62 | -20.74 to -16.12 | 12 | +6.90 | -2.12 to +18.04 |
-| 3072 | Late | 0 | -7.91 | -8.67 to -7.12 | 15 | +13.59 | +3.37 to +26.72 |
-| 3072 | All | 0 | -39.13 | -45.00 to -32.67 | 14 | +15.58 | +6.01 to +27.37 |
+The final column counts pairs where the edit came closer at both points.
+
+| Width | Blocks | Question gains /16 | Change | 95% interval | Prefix gains /16 | Change | 95% interval | Both /16 |
+|---:|---|---:|---:|---|---:|---:|---|---:|
+| 5120 | Early | 0 | -27.57 | -31.06 to -24.27 | 11 | +1.88 | -1.82 to +5.74 | 0 |
+| 5120 | Middle | 0 | -15.16 | -17.46 to -12.74 | 13 | +7.97 | +0.80 to +19.23 | 0 |
+| 5120 | Late | 2 | -8.65 | -11.42 to -5.51 | 13 | +0.78 | -2.88 to +3.44 | 0 |
+| 5120 | All | 0 | -32.42 | -35.22 to -29.21 | 14 | +11.41 | +0.53 to +25.67 | 0 |
+| 3072 | Early | 0 | -27.78 | -29.87 to -25.54 | 13 | +10.10 | +0.59 to +22.70 | 0 |
+| 3072 | Middle | 0 | -18.62 | -20.74 to -16.12 | 12 | +6.90 | -2.12 to +18.04 | 0 |
+| 3072 | Late | 0 | -7.91 | -8.67 to -7.12 | 15 | +13.59 | +3.37 to +26.72 | 0 |
+| 3072 | All | 0 | -39.13 | -45.00 to -32.67 | 14 | +15.58 | +6.01 to +27.37 | 0 |
+
+### Does combining the positions help at both points?
+
+Positive changes favor mixed calibration over the named reference. We reused the same 16 pairs for this exploratory follow-up with all 26 edited blocks active. Both sets of positions contributed equally to the activation statistics of the same 3.22B source.
+
+| Width | Reference | Question gains /16 | Change | 95% interval | Prefix gains /16 | Change | 95% interval | Both /16 |
+|---:|---|---:|---:|---|---:|---:|---|---:|
+| 5120 | Question | 13 | +2.97 | +1.26 to +4.70 | 15 | +11.40 | +2.38 to +24.00 | 12 |
+| 5120 | Generated | 16 | +35.39 | +33.02 to +37.62 | 11 | -0.004 | -3.30 to +3.48 | 11 |
+| 3072 | Question | 0 | -8.52 | -10.62 to -6.62 | 14 | +18.51 | +7.01 to +32.14 | 0 |
+| 3072 | Generated | 16 | +30.61 | +24.60 to +36.20 | 12 | +2.92 | -2.39 to +8.17 | 12 |
+
+### Can the smaller files answer without a supplied prefix?
+
+Each model runs from its Q4 file. GPU MiB totals the reported model, cache and compute buffers for 24 slots during the tool test. Pairs and Games use 24 tokens per response. Long allows 768. Original and Short use independent research with different instructions. Reading supplies the evidence under the shorter instructions.
+
+| Model | File bytes | GPU MiB | Routes /288 | Pairs /112 | Games /24 | Long pairs /112 | Long games /24 | Original /24 | Short /24 | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| First 3.22B export | 2,143,632,288 | 3,338 | 81 | 4 | 0 | – | – | 0 | 0 | 13 |
+| Question · 5120 | 1,552,260,000 | 2,761 | 57 | 4 | 0 | – | – | 0 | 0 | 12 |
+| Generated · 5120 | 1,552,260,000 | 2,761 | 51 | 6 | 0 | – | – | 0 | 0 | 12 |
+| Question · 3072 | 1,255,136,160 | 2,473 | 32 | 1 | 0 | – | – | 0 | 0 | 12 |
+| Generated · 3072 | 1,255,136,160 | 2,473 | 17 | 2 | 0 | – | – | 0 | 0 | 2 |
+| Mixed · 5120 | 1,552,260,000 | 2,761 | 45 | 5 | 0 | – | – | 0 | 0 | 12 |
+| Mixed · 3072 | 1,255,136,160 | 2,473 | 12 | 2 | 0 | – | – | 0 | 0 | 3 |
 
 ## Can the student infer the untested button?
 

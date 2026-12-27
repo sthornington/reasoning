@@ -30,10 +30,18 @@ We [narrowed the 3.22B export directly](reports/cognition.md#which-activations-s
 |---|---:|---|---:|---:|
 | 2.45B | 1,552,260,000 | Questions | 0.1900 | 0.2015 |
 | 2.45B | 1,552,260,000 | Generated positions | 0.5142 | 0.0874 |
+| 2.45B | 1,552,260,000 | Mixed | 0.1603 | 0.0874 |
 | 1.96B | 1,255,136,160 | Questions | 0.2427 | 0.3838 |
 | 1.96B | 1,255,136,160 | Generated positions | 0.6340 | 0.2280 |
+| 1.96B | 1,255,136,160 | Mixed | 0.3279 | 0.1988 |
 
-At both sizes, calibrating on generated positions was closer on 14 of 16 pairs after a supplied working prefix and farther away on all 16 pairs after the question. The two widths share the same 32 questions. All four actual BF16 edits matched the corresponding temporary substitutions. The 1.96B export used 41.4% fewer file bytes than the starting Q4 model. The distribution measurements used BF16 and supply the working prefix. Preserving autonomous reasoning in Q4 remains an open question.
+At both sizes, calibrating on generated positions was closer on 14 of 16 pairs after a supplied working prefix and farther away on all 16 pairs after the question. The two widths share the same 32 questions. All six BF16 edits matched the corresponding temporary substitutions. The 1.96B export used 41.4% fewer file bytes than the starting Q4 model.
+
+We reproduced both original 1.96B edits exactly, then [gave the two sets of positions equal weight](reports/cognition.md#does-combining-the-positions-help-at-both-points). Compared with using questions alone, the 2.45B mixed edit came closer at both points on 12 of 16 pairs. The 1.96B mixed edit came closer after a supplied prefix on 14 of 16 pairs but farther away on all 16 at the end of the question. This follow-up used more distinct positions. These BF16 measurements cannot tell us whether a model can start and finish the solution independently. We [test that separately in Q4](reports/cognition.md#can-the-smaller-files-answer-without-a-supplied-prefix).
+
+With 24 tokens per answer, the Q4 source solved four of 112 pairs, all grid rules. The 2.45B file calibrated on generated positions kept those four and gained one ordering pair and one correction pair. It missed 14 of the 19 pairs the 120B teacher solved under the same limit. Its route score fell from 81 to 51 out of 288. Mixed calibration gave five pairs and 45 routes despite bringing predictions closer at the end of the question.
+
+At 1.96B, none of the three files solved more than two pairs. The mixed edit kept just one of the four grid rules. The source and all six smaller files failed every game and every independent research decision. The source solved 13 of 24 reading controls when given the evidence. At 1.96B the question, generated and mixed edits solved 12, two and three respectively. A smaller average prediction error after a supplied prefix was a poor guide to which model could read the evidence. The 768-token comparison is separate.
 
 ## Can we transfer a larger model’s response to a changed premise?
 

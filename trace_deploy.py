@@ -140,10 +140,22 @@ def differences(left, right, position):
     return [(a + b) / 2 for a, b in zip(changes[::2], changes[1::2], strict=True)]
 
 
-def paired_differences():
+def difference_cells(left, right):
     from condition_report import interval
 
+    q, g = [differences(left, right, pos) for pos in (0, 1)]
+    cells = []
+    for d in (q, g):
+        change = mean(d)
+        display = f"{change:+.3f}" if 0 < abs(change) < 0.005 else f"{change:+.2f}"
+        cells.extend((sum(x > 0 for x in d), display, interval(d)))
+    cells.append(sum(x > 0 and y > 0 for x, y in zip(q, g, strict=True)))
+    return cells
+
+
+def paired_differences():
     rows = []
+    mixed = []
     for width in w.WIDTHS:
         a, b = [f"{k}_{width}" for k in w.KINDS_OF_INPUT]
         if not (w.done(a).exists() and w.done(b).exists()):
@@ -152,25 +164,45 @@ def paired_differences():
         if left["positions"] != right["positions"]:
             raise ValueError("Different token budgets")
         for key in w.BLOCKS:
-            cells = [width, key.title()]
-            for pos in (0, 1):
-                delta = differences(left["effects"][key], right["effects"][key], pos)
-                cells.extend(
-                    (sum(x > 0 for x in delta), f"{mean(delta):+.2f}", interval(delta))
+            cells = difference_cells(left["effects"][key], right["effects"][key])
+            rows.append(row(width, key.title(), *cells))
+        if w.done(f"mixed_{width}").exists():
+            target = w.validate(f"mixed_{width}")
+            if target["positions"] != left["positions"]:
+                raise ValueError("Different calibration length in mixed follow-up")
+            for kind, ref in zip(w.KINDS_OF_INPUT, (left, right), strict=True):
+                cells = difference_cells(
+                    ref["effects"]["all"], target["effects"]["all"]
                 )
-            rows.append(row(*cells))
+                mixed.append(row(width, kind.title(), *cells))
     if not rows:
         return []
-    return [
+    columns = "| Question gains /16 | Change | 95% interval | Prefix gains /16 | Change | 95% interval | Both /16 |"
+    align = "|---:|---|---:|---:|---|---:|---:|---|---:|"
+    out = [
         "### Which positions benefit from calibration on generated tokens?",
         "",
         "Subtract the distance after calibration on generated positions from the distance after calibration on questions. Positive values favor generated positions. Gains give the number of pairs where the mean distance fell. The changes are in percentage points of total variation. The exploratory 95% intervals use 2,000 resamples of 16 pairs, each containing two versions of a problem. The end of the same generated prefix is supplied to every model.",
         "",
-        "| Width | Blocks | Question gains /16 | Change | 95% interval | Prefix gains /16 | Change | 95% interval |",
-        "|---:|---|---:|---:|---|---:|---:|---|",
+        "The final column counts pairs where the edit came closer at both points.",
+        "",
+        "| Width | Blocks " + columns,
+        align,
         *rows,
         "",
     ]
+    if mixed:
+        out += [
+            "### Does combining the positions help at both points?",
+            "",
+            "Positive changes favor mixed calibration over the named reference. We reused the same 16 pairs for this exploratory follow-up with all 26 edited blocks active. Both sets of positions contributed equally to the activation statistics of the same 3.22B source.",
+            "",
+            "| Width | Reference " + columns,
+            align,
+            *mixed,
+            "",
+        ]
+    return out
 
 
 def results():
@@ -242,6 +274,8 @@ def results():
     out += paired_differences()
     if outcomes:
         out += [
+            "### Can the smaller files answer without a supplied prefix?",
+            "",
             "Each model runs from its Q4 file. GPU MiB totals the reported model, cache and compute buffers for 24 slots during the tool test. Pairs and Games use 24 tokens per response. Long allows 768. Original and Short use independent research with different instructions. Reading supplies the evidence under the shorter instructions.",
             "",
             "| Model | File bytes | GPU MiB | Routes /288 | Pairs /112 | Games /24 | Long pairs /112 | Long games /24 | Original /24 | Short /24 | Reading /24 |",

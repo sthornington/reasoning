@@ -94,12 +94,14 @@ class TraceWidths(unittest.TestCase):
             self.assertIn(direct.marker, jobs["trace-long-" + arm].requires)
 
     def test_within_pair_effects(self):
-        from trace_deploy import differences
+        from trace_deploy import difference_cells, differences
 
         x = [[0.5, 0.25], [0.0, 0.75]] * 16
         y = [[0, 0.75], [0, 0.75]] * 16
         self.assertEqual(differences(x, y, 0), [25.0] * 16)
         self.assertEqual(differences(x, y, 1), [-25.0] * 16)
+        self.assertEqual(difference_cells(x, y)[-1], 0)
+        self.assertEqual(difference_cells(x, [[0, 0]] * 32)[-1], 16)
         with self.assertRaises(ValueError):
             differences(x, y[1:], 0)
 
