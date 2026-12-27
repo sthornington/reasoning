@@ -227,7 +227,7 @@ def results():
         "Recovery uses the same 1,920 examples, batch order and query/value adapter rank. Keys use exact targets. Distillation puts half the loss on the same targets and half on the full output distribution of the 3.22B parent at temperature two. This isolates self-distillation during compression.",
         "",
     ]
-    doc += subtraction()
+    doc += subtraction(grounded)
     tests = confirmation()
     if tests:
         doc += [

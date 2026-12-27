@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 02:34 UTC-05:00, **sub-free-sum_1917_contrast** was running or queued. The last dispatch had 9 completed steps, 40 eligible including the current step, and 238 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 02:38 UTC-05:00, **sub-teacher** was running or queued. The last dispatch had 14 completed steps, 39 eligible including the current step, and 250 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 ## Does narrowing preserve previous successes?
 
@@ -30,17 +30,40 @@ The six selected blocks are 25, 20, 21, 22, 24, 18, numbered from zero. The tabl
 
 A ridge fit on 128 separate families predicts the missing parent output from retained channels at the answer position. Only six down projections change, with no extra parameters. The control fits use the same number of observations. Each candidate is saved, reloaded and scored without access to its parent.
 
+A second test keeps six original feed-forward blocks intact. Seventeen others keep 4,160 channels each and three keep 4,096. This uses exactly as many parameters as keeping 5,120 channels throughout. The final six blocks control for a simple preference for late layers. The local loader reads the individual widths from the checkpoint.
+
 The new questions are about hiking distances. Each column requires both variants correct on 96 pairs. A stable family requires both Sunday answers to change correctly and both Saturday answers to stay correct. The test with changes of one kilometer probes transfer beyond the ten-unit changes used for discovery. Every response has a 12-token cap.
 
 | Model | Ten · change | Ten · fixed | Ten · stable | One · change | One · fixed | One · stable |
 |---|---:|---:|---:|---:|---:|---:|
 | Parent · 1917 | 89 | 96 | 89 | 77 | 96 | 77 |
 | Narrowed · 1917 | 15 | 94 | 14 | 21 | 95 | 21 |
+| Paired correction · 1917 | 26 | 93 | 25 | 34 | 94 | 34 |
+| Ordinary correction · 1917 | 31 | 93 | 29 | 39 | 94 | 39 |
+| Shuffled targets · 1917 | 5 | 93 | 5 | 4 | 93 | 4 |
+| Random blocks · 1917 | 22 | 94 | 21 | 27 | 94 | 27 |
+| Weakest blocks · 1917 | 17 | 92 | 15 | 24 | 94 | 24 |
 
-| Model | Prior subtraction / 48 | All prior / 283 | Archive / 120 | Routes / 320 |
+Gains and losses compare the first method with the second on 192 families. Each requires all four answers correct. Approximate 95% intervals resample whole families separately for the two change sizes. These exploratory comparisons share test data and have no multiple-comparison correction.
+
+| Comparison | Gained | Lost | Net points | 95% interval |
 |---|---:|---:|---:|---:|
-| Parent · 1917 | 38 | 141 | 108 | 272 |
-| Narrowed · 1917 | 4 | 73 | 93 | 272 |
+| Paired vs narrowed · 1917 | 28 | 4 | +12.5 | +7.3 to +18.2 |
+| Ordinary vs narrowed · 1917 | 37 | 4 | +17.2 | +10.9 to +23.4 |
+| Paired vs random blocks · 1917 | 20 | 9 | +5.7 | +0.5 to +10.9 |
+| Paired vs ordinary · 1917 | 11 | 20 | -4.7 | -10.4 to +1.0 |
+
+Here losses are individual successes of the uniformly narrowed context model that the edit breaks. Subtraction is a subset of the 283 prior questions. All edits and uneven layouts have 2,447,539,200 parameters. Timing and memory use the same routing test as above.
+
+| Model | Subtraction / 48 | All prior / 283 | Lost | Archive / 120 | Lost | Routes / 320 | Lost | GB | ms | GiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Parent · 1917 | 38 | 141 | – | 108 | – | 272 | – | 6.444 | 42.8 | 6.71 |
+| Narrowed · 1917 | 4 | 73 | 0 | 93 | 0 | 272 | 0 | 4.895 | 34.8 | 5.20 |
+| Paired correction · 1917 | 10 | 78 | 6 | 92 | 1 | 271 | 2 | 4.895 | 34.5 | 5.19 |
+| Ordinary correction · 1917 | 13 | 81 | 7 | 93 | 0 | 272 | 0 | 4.895 | 34.1 | 5.19 |
+| Shuffled targets · 1917 | 1 | 67 | 9 | 92 | 2 | 271 | 3 | 4.895 | 34.0 | 5.19 |
+| Random blocks · 1917 | 4 | 76 | 8 | 93 | 3 | 270 | 3 | 4.895 | 34.7 | 5.19 |
+| Weakest blocks · 1917 | 5 | 72 | 5 | 90 | 7 | 270 | 4 | 4.895 | 35.1 | 5.19 |
 
 ## Fresh comparisons with the 120B teacher
 

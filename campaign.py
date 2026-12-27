@@ -111,6 +111,7 @@ def core_plan():
 
 def plan():
     from extended_study import extended_plan
+    from redistribute import jobs as protection_tasks
     from rolling_study import next_panel
     from subtraction import jobs as sub_tasks
 
@@ -124,6 +125,7 @@ def plan():
         for seed in SEEDS:
             if job.key == f"screen-narrow_{seed}_5120_energy":
                 fixed.extend(sub_tasks(seed))
+                fixed.extend(protection_tasks(seed))
     fixed.extend(extended_plan())
     if index < 2:
         target = f"screen-narrow_{SEEDS[index]}_5120_energy_keys"

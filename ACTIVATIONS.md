@@ -63,3 +63,27 @@ Both follow-ups run after the single-head interventions in `activation_surgery.p
 ## Do individual heads tell the whole story?
 
 After inspecting the single-head discovery map, we take the strongest remaining head outside the three selected heads. We swap it alone, together with the leading head, and compare with the leader combined with its norm control. For each family, subtract the sum of the two individual effects from the joint effect. The same downstream nonlinearity can affect several heads, so this check can find non-additive behavior without proving a direct connection between heads. These results guide the next independent test.
+
+## Recover a lost skill at fixed size
+
+The first reduction from 3.22B to 2.45B parameters lost two-step subtraction even when its route score stayed level. [The compression report](reports/width.md) follows the interventions and the exported models. These are diagnostic trials on local dense students. The 120B model supplies a separate direct-answer reference.
+
+Each subtraction family changes one amount. The balance should change after that transaction and stay fixed before it. At the common answer prefix we measure the logit difference between the two possible tens digits. We take the difference between the two transaction amounts, then subtract the corresponding change on the earlier balance. The intervention score is the change in that statistic when an original feed-forward block processes the narrowed model’s hidden state.
+
+1. Scan all 26 blocks one at a time on 32 families. Freeze the six largest and six smallest effects and a random set. Test each set together on 48 more families. Check that removing the hooks restores the measured logit differences. Reuse the frozen sites on the other training seed.
+2. Fit corrections on 128 separate families. At each selected block, predict the missing part of the original output from the surviving gated channels. Compare a difference of differences with one ordinary observation per family, balancing which observation is chosen. Shuffle the target differences as a negative control. Add the fitted coefficients to the existing output matrices and verify rollback after each export.
+3. Independently test whether retaining the original six blocks is worth removing more channels from the other twenty. Hold total parameters exactly fixed and reuse the original context ranking and reconstruction. Include the last six blocks as a depth control. All variants use the same three positions for rounding the channel counts.
+4. Load each export independently and generate complete answers on hiking questions. Require all four answers per family, separately for changes of ten and one. Report losses on older reasoning, route and tool decisions. Compare the 120B model under the same direct answer limit. Use the longer tests for evidence about deliberation.
+
+The initial seed is 1917 and the repeat is 7093. The local dispatcher runs these steps when their model and calibration prerequisites exist. To inspect the commands without running duplicate GPU jobs, use the following in the project directory.
+
+```bash
+python3 - <<'PY'
+from campaign import plan
+for job in plan():
+    if job.key.startswith(("sub-", "build-protect_")):
+        print(*job.command)
+PY
+```
+
+The unequal-width checkpoints store each layer size in `config.json`. Use `ask_core.py` for those exports. Its local loader creates the matching dense projections from the saved configuration. Keep the tokenizer and model together. A standard uniform-width loader will expect different tensor shapes.

@@ -4,6 +4,8 @@ import argparse
 
 from host_snapshot import fingerprint
 from inquiry import write
+from redistribute import GROUPS, layout
+from redistribute import name as profile
 from route_transfer import load_checked
 from skills_probe import LAB
 from subtraction import EVAL, ROOT, names, narrow
@@ -23,6 +25,15 @@ def run(name):
         identity = path_for("teacher").name
     else:
         engine, identity = load_checked(name)
+        if name.startswith("protect_"):
+            _, raw_seed, arm = name.split("_")
+            seed = int(raw_seed)
+            expected = layout(seed, arm)
+            if engine.model.config.ffn_widths != expected:
+                raise ValueError("Protected layout changed")
+            base = read(LAB / narrow(seed) / "export.json")
+            if read(LAB / name / "export.json")["parameters"] != base["parameters"]:
+                raise ValueError("Protection changed the parameter budget")
         if name.startswith("sum_"):
             recipe = read(LAB / name / "edit.json")
             if (
@@ -52,6 +63,11 @@ def run(name):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "name", choices=["teacher", *(name for seed in SEEDS for name in names(seed))]
+        "name",
+        choices=[
+            "teacher",
+            *(name for seed in SEEDS for name in names(seed)),
+            *(profile(seed, arm) for seed in SEEDS for arm in GROUPS),
+        ],
     )
     run(p.parse_args().name)

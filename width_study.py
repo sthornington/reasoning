@@ -161,7 +161,7 @@ def select(energy, contrast, width, method, seed):
     return torch.cat([common, special]).sort().values
 
 
-def narrow(seed, width, method):
+def narrow(seed, width, method, *, profile=None, name=None):
     import torch
 
     engine, identity = load_checked(parent(seed))
@@ -175,20 +175,28 @@ def narrow(seed, width, method):
     ):
         raise ValueError("Changed fit")
     model = backbone_of(engine)
+    widths = profile if profile is not None else [width] * len(layers_of(engine))
+    if sum(widths) != width * len(layers_of(engine)) or (
+        profile is not None and not name
+    ):
+        raise ValueError("Widths do not match the declared budget or export name")
     overlaps = []
     t = time.monotonic()
     with torch.no_grad():
-        for i, (layer, gram, contrast) in enumerate(
-            zip(layers_of(engine), data["grams"], data["contrast"], strict=True)
+        for i, (layer, gram, contrast, size) in enumerate(
+            zip(layers_of(engine), data["grams"], data["contrast"], widths, strict=True)
         ):
+            if size == SOURCE_WIDTH:
+                overlaps.append(size)
+                continue
             gram = gram.to("cuda")
             down = layer.mlp.down_proj.weight
             norm = down.float().square().sum(0)
             energy = norm * gram.diagonal()
             keep = select(
-                energy, contrast.to("cuda") * norm, width, method, seed * 100 + i
+                energy, contrast.to("cuda") * norm, size, method, seed * 100 + i
             )
-            indices = energy.topk(width).indices
+            indices = energy.topk(size).indices
             overlaps.append(torch.isin(keep, indices).sum().item())
             fixed = recover(down, gram, keep, DAMPING)
             if not torch.isfinite(fixed).all():
@@ -204,12 +212,14 @@ def narrow(seed, width, method):
             if i % 5 == 0:
                 print("Block", i, "seconds", round(time.monotonic() - t, 2), flush=True)
     engine.model.config.intermediate_size = model.config.intermediate_size = width
+    if profile is not None:
+        engine.model.config.ffn_widths = model.config.ffn_widths = list(widths)
     expected = source - len(layers_of(engine)) * 3 * model.config.hidden_size * (
         SOURCE_WIDTH - width
     )
     if ntext(engine) != expected:
         raise RuntimeError("Parameter count mismatch")
-    name = label(seed, width, method)
+    name = name or label(seed, width, method)
     dest = LAB / name
     tmp = LAB / (name + ".partial")
     tmp.mkdir(exist_ok=True)
@@ -224,6 +234,8 @@ def narrow(seed, width, method):
         "parameters": expected,
         "base_parameters": source,
     }
+    if profile is not None:
+        meta["ffn_widths"] = list(widths)
     write(tmp / "width.json", meta)
     tmp.rename(dest)
     write(ROOT / name / "export.json", {**meta, **read(dest / "export.json")})

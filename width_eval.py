@@ -33,8 +33,20 @@ def screen(name, checked=None):
     dest = ROOT / name
     dest.mkdir(exist_ok=True, parents=True)
     width = engine.model.config.intermediate_size
-    if ntext(engine) != info["parameters"] or any(
-        layer.mlp.down_proj.in_features != width for layer in layers_of(engine)
+    layers = layers_of(engine)
+    sizes = getattr(engine.model.config, "ffn_widths", [width] * len(layers))
+    if (
+        ntext(engine) != info["parameters"]
+        or sum(sizes) != width * len(layers)
+        or any(
+            (
+                layer.mlp.down_proj.in_features,
+                layer.mlp.up_proj.out_features,
+                layer.mlp.gate_proj.out_features,
+            )
+            != (size,) * 3
+            for layer, size in zip(layers, sizes, strict=True)
+        )
     ):
         raise RuntimeError("Physical checkpoint shape mismatch")
     one_token(engine, "fresh", dest / "fresh.json")
@@ -56,6 +68,10 @@ def screen(name, checked=None):
         "archive": sum(grounded.values()),
         "pairs": sum(pairs.values()),
     }
+    if len(set(sizes)) > 1:
+        if read(LAB / name / "width.json")["ffn_widths"] != sizes:
+            raise RuntimeError("Wrong physical layout")
+        result["ffn_widths"] = sizes
     if fingerprint(engine.model) != identity:
         raise RuntimeError("Changed during evaluation")
     print("Screen", name, result, flush=True)
