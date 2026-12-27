@@ -187,6 +187,7 @@ def order_followups(early_layouts, trimmed):
     import display_trial as display
     import live_reserve as live
     import lookup_cost
+    import lookup_train
     import lookup_trial
     import next_lookup
     import norm_transfer as gains
@@ -203,8 +204,9 @@ def order_followups(early_layouts, trimmed):
     }
     yield from reserve((early_layouts[0],))
     yield next_lookup.job()
+    yield lookup_train.job()
     for key in next_lookup.FILES:
-        yield from live.slim.trials(key, next_lookup.DONE, next_lookup.SOURCE)
+        yield from live.slim.trials(key, next_lookup.completed(key), next_lookup.SOURCE)
     teacher, *students = lookup_trial.jobs("direct")
     yield from students
     yield lookup_cost.job()

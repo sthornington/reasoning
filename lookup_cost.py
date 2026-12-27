@@ -6,7 +6,9 @@ import lookup_trial as t
 import residual_bench as bench
 from width_study import read
 
-FILES = {k: label for k, label in t.FILES.items() if k != "teacher"}
+FILES = {
+    k: label for k, label in t.FILES.items() if k != "teacher" and k not in t.x.FITS
+}
 RUNTIME = t.x.ROOT / "cpu.json"
 
 

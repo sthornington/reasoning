@@ -1064,6 +1064,12 @@ Export the selected, random and full transfers. Compare the weight changes to th
 
 For the independent decisions, use a third catalog with the same public measurements as the second. The names and wording change again. Ask both directions of the comparison for all twelve subjects. Run the three measurement conditions plus a reading control that supplies the requested card and the correct measurement. This gives 96 trials. Every system receives the same two read-only tools. Require the correct queries in order and a correct verdict with both citations. Replay the recorded actions and count successes shared with the 120B teacher under each budget. The three lookup conditions reuse the same subjects, so report how many decisions survive all three versions.
 
+### Does the timing of the scale fit matter?
+
+The 2.69B donor solved 49 of 72 lookup decisions. Copying its 52 scales to the 2.08B model solved eleven. Repeat the donor's 24 updates directly on the compressed model. Start each time from the unmodified 2.08B sensitivity file. Freeze its channel order and projections. Reuse the exact training data, seed, minibatches, loss, optimizer and schedule from the donor. None of the new lookup trials enter training.
+
+Fit the same six selected sites, six random sites and all 52 separately. Compare the two groups of six against each other. Only the full fit matches the donor's complete set of trainable sites. Check activation interventions against reloaded weights, undo each change and verify the original model. Repeat the complete decisions, rule sets and unaided tests. These reused panels are development checks. A positive result would still need fresh examples.
+
 ## Can the student reuse a mapping for two goals?
 
 Sorting all layers before encoding the 3.22B model raised its game score from 16 to 20 of 24, gaining five wins and losing one. The original test used four sets of labels and six hidden mappings. Treat this as a development result.

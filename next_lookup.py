@@ -16,18 +16,30 @@ SOURCE = "rank-reply"
 DONOR = "focus-fit-all"
 ROOT = d.ROOT / "continue"
 DONE = ROOT / "scales.json"
-FILES = {
+TRAINED = ROOT / "fit.json"
+TRANSFERS = {
     "lookup-top": "Selected six",
     "lookup-random": "Random six",
     "lookup-all": "All 52",
 }
+FITS = {
+    "lookup-fit-top": "Refit selected six",
+    "lookup-fit-random": "Refit random six",
+    "lookup-fit-all": "Refit all 52",
+}
+FILES = {**TRANSFERS, **FITS}
 PANELS = ("discovery", "replication")
 CONDITIONS = ("absent", "present", "other")
 
 
-def path(k):
+def completed(k):
     if k not in FILES:
         raise ValueError("Unknown lookup transfer")
+    return TRAINED if k in FITS else DONE
+
+
+def path(k):
+    completed(k)
     return b.o.t.FOLDER / (k + ".gguf")
 
 
@@ -238,7 +250,7 @@ def run():
             verify(raw, measure())
             trial = {"scores": {k: scores(x) for k, x in active.items()}}
             key = "lookup-" + arm
-            if key in FILES:
+            if key in TRANSFERS:
                 decoded, meta = n.export(
                     g,
                     cfg,
@@ -262,6 +274,10 @@ def run():
 
 
 def checked(k=None):
+    if k in FITS:
+        import lookup_train
+
+        return lookup_train.checked(k)
     record = read(DONE)
     data, cfg = record["data"], config()
     delta = data["delta"]
@@ -290,7 +306,7 @@ def checked(k=None):
                 <= 12
             ):
                 raise ValueError("Invalid transfer scores")
-    for key in FILES:
+    for key in TRANSFERS:
         arm = key.removeprefix("lookup-")
         meta = data["effects"][arm]["meta"]
         if (

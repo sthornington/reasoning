@@ -2400,6 +2400,7 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Random permutation, output refit | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 95 |
 | 24 | Selected six | 24 | 22 | 11 | 11 | 11 | 7 | 11 | 0 |
 | 24 | Random six | 24 | 22 | 11 | 10 | 10 | 10 | 10 | 0 |
+| 24 | All 52 | 19 | 18 | 9 | 11 | 9 | 9 | 11 | 0 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2512,6 +2513,8 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Selected six | Catalog | 24 | 0 | 0 | 0 | 24 | 19 | 19 |
 | 24 | Random six | Catalog and web | 24 | 0 | 0 | 0 | 24 | 21 | 21 |
 | 24 | Random six | Catalog | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | All 52 | Catalog and web | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | All 52 | Catalog | 24 | 0 | 0 | 0 | 24 | 20 | 20 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2573,6 +2576,7 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | Random permutation, output refit | 96 | 2,302 | 0 | 0 | 0 |
 | 24 | Selected six | 192 | 1,678 | 85 | 85 | 7 |
 | 24 | Random six | 192 | 1,678 | 86 | 86 | 10 |
+| 24 | All 52 | 196 | 1,689 | 85 | 82 | 7 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which previous successes did each edit preserve?
@@ -2617,6 +2621,7 @@ Each side compares exactly the same questions at 24 tokens per reply. Evidence c
 | Original order, refitted | Random permutation, output refit | 0 | 0 | 88 | 0 | 65 | 0 | 0 | 32 | 0 | 2 |
 | Sort by answer sensitivity, output refit | Selected six | 85 | 83 | 3 | 2 | 5 | 33 | 33 | 0 | 0 | 0 |
 | Sort by answer sensitivity, output refit | Random six | 86 | 86 | 0 | 0 | 5 | 33 | 33 | 0 | 0 | 0 |
+| Sort by answer sensitivity, output refit | All 52 | 82 | 80 | 6 | 2 | 9 | 32 | 32 | 1 | 0 | 0 |
 
 ### Which rule successes survive on sixteen new maps?
 
@@ -3117,6 +3122,14 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | Random six | Web | 10 | 0 | 1 |
 | 24 | 120B teacher | Random six | Read only | 9 | 1 | 1 |
 | 24 | Trained Q4 | Random six | Read only | 6 | 1 | 4 |
+| 24 | 120B teacher | All 52 | Catalog and web | 9 | 0 | 2 |
+| 24 | Trained Q4 | All 52 | Catalog and web | 0 | 0 | 11 |
+| 24 | 120B teacher | All 52 | Catalog | 0 | 0 | 9 |
+| 24 | Trained Q4 | All 52 | Catalog | 0 | 0 | 9 |
+| 24 | 120B teacher | All 52 | Web | 7 | 3 | 2 |
+| 24 | Trained Q4 | All 52 | Web | 8 | 2 | 1 |
+| 24 | 120B teacher | All 52 | Read only | 9 | 1 | 2 |
+| 24 | Trained Q4 | All 52 | Read only | 7 | 0 | 4 |
 
 ### How much memory and generation time did each file use?
 
@@ -3175,6 +3188,7 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | Random permutation, output refit | 1,254,497,184 | 1,188.9 | 3,096.7 | 3.34 |
 | 24 | Sources | Selected six | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.30 |
 | 24 | Sources | Random six | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.24 |
+| 24 | Sources | All 52 | 1,254,497,184 | 1,188.9 | 3,096.7 | 4.64 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |

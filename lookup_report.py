@@ -12,6 +12,16 @@ def transfer():
         return []
     data = x.checked()
     results = {k: v["scores"] for k, v in data["effects"].items()}
+    notes = []
+    if x.TRAINED.exists():
+        import lookup_train
+
+        for k, v in lookup_train.checked().items():
+            results[k.removeprefix("lookup-")] = v["scores"]
+        notes = [
+            "The [refits](ACTIVATIONS.md#does-the-timing-of-the-scale-fit-matter) start at the same 2.08B file and repeat the donor's 24 updates directly on each selected group. The full fit also uses the same trainable sites as the 2.69B donor.",
+            "",
+        ]
     labels = {
         "base": "2.08B before",
         "quiet": "Quiet six",
@@ -67,7 +77,8 @@ def transfer():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
         *lines,
         "",
-        "Layer numbers start at zero. Quiet is a diagnostic intervention. The other three changes were written to separate 1,254,497,184-byte files and checked against the activation results after reload.",
+        *notes,
+        "Layer numbers start at zero. Quiet is a diagnostic intervention. Each other edit was written to a separate 1,254,497,184-byte file and checked against the activation results after reload.",
         "",
         "| Selection | Attention layers | Feed-forward layers |",
         "|---|---|---|",

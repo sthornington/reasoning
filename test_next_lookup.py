@@ -42,9 +42,13 @@ class ScaleTransfer(unittest.TestCase):
         jobs = {w.key: w for w in plan}
         self.assertEqual(len(plan), len(jobs))
         self.assertIn(x.job(), plan)
+        self.assertIn(x.DONE, jobs["second-lookup-fit"].requires)
+        self.assertEqual(x.TRAINED, jobs["second-lookup-fit"].marker)
+        self.assertNotEqual(x.TRAINED, x.DONE)
         self.assertIn(x.DONE, jobs["second-lookup-cost"].requires)
         self.assertEqual(
-            set(lookup_report.lookup_cost.FILES), set(t.FILES) - {"teacher"}
+            set(lookup_report.lookup_cost.FILES),
+            set(t.FILES) - {"teacher"} - set(x.FITS),
         )
         self.assertLess(
             plan.index(jobs["live-rank-reply-reserve"]),
@@ -53,21 +57,36 @@ class ScaleTransfer(unittest.TestCase):
         for k in x.FILES:
             self.assertEqual(x.e.rev.student_file(k), x.path(k))
             self.assertEqual(live.portable_format(k), k)
-            self.assertIn(x.DONE, jobs[f"{k}-records-direct"].requires)
-            self.assertIn(x.DONE, jobs[f"{k}-rules-direct"].requires)
+            self.assertIn(x.completed(k), jobs[f"{k}-records-direct"].requires)
+            self.assertIn(x.completed(k), jobs[f"{k}-rules-direct"].requires)
             self.assertIn(
                 x.h.marker(k, "direct"), jobs[f"continue-{k}-direct"].requires
             )
             self.assertIn(
                 t.marker(k, "direct"), jobs[f"continue-{k}-deliberating"].requires
             )
-            self.assertIn(x.DONE, jobs[f"live-{k}-reserve"].requires)
+            self.assertIn(x.completed(k), jobs[f"live-{k}-reserve"].requires)
             self.assertIn(
                 live.path(x.SOURCE, "reserve"), jobs[f"live-{k}-reserve"].requires
             )
             self.assertIn("paired-cards-" + k + "-direct", jobs)
             self.assertIn("quick-logic-" + k, jobs)
         self.assertRaises(ValueError, x.path, x.SOURCE)
+
+    def test_refits_reuse_the_exact_sites(self):
+        import lookup_train as train
+
+        names = [
+            f"blk.{i}.{kind}_norm.weight" for i in range(26) for kind in ("attn", "ffn")
+        ]
+        effects = x.f.select({k: i / 52 for i, k in enumerate(names)})
+        plan = {"sites": {**effects, "all": sorted(names)}}
+        for k, key in zip(x.FITS, ("top", "random", "all"), strict=True):
+            self.assertEqual(train.sites(plan, k), plan["sites"][key])
+            self.assertEqual(x.completed(k), x.TRAINED)
+        for k in x.TRANSFERS:
+            self.assertEqual(x.completed(k), x.DONE)
+            self.assertRaises(ValueError, train.sites, plan, k)
 
 
 class MatchedObservations(unittest.IsolatedAsyncioTestCase):

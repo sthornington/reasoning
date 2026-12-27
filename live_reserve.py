@@ -442,7 +442,7 @@ def trials(policies):
                 )
             )
         elif role in next_lookup.FILES:
-            requires.append(next_lookup.DONE)
+            requires.append(next_lookup.completed(role))
         elif role in ranked.FILES:
             requires.append(ranked.DONE)
         elif role in slim.FILES:
