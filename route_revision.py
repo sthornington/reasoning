@@ -142,6 +142,10 @@ def marker(k, mode):
 
 
 def fingerprint(k):
+    if k.startswith("cmd-"):
+        import command_row
+
+        return command_row.checked(k)["sha256"]
     if k.startswith("cut-"):
         import block_cut
 
@@ -201,6 +205,10 @@ def teacher():
 
 
 def student_file(k):
+    if k.startswith("cmd-"):
+        import command_row
+
+        return command_row.path(k)
     if k.startswith("cut-"):
         import block_cut
 

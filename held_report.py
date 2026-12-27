@@ -3,6 +3,7 @@
 from statistics import mean
 
 import block_cut as removal
+import command_row
 import held_rules as r
 import held_sources as h
 from choice_report import NEEDS, summary
@@ -12,7 +13,7 @@ from trained_report import overlap
 from width_study import read
 
 Q4 = h.e.TRAINED
-LABELS = {**h.MODELS, **removal.ALL}
+LABELS = {**h.MODELS, **removal.ALL, **command_row.LABELS}
 
 
 def delta(source, candidate, n, group=1):

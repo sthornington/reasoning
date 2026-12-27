@@ -94,7 +94,7 @@ def pack(x, *, kind=Q3):
         or not x.flags.c_contiguous
     ):
         raise ValueError("Invalid grouped quantization buffer")
-    size = {10: 84, 11: 110, 12: 144}[kind]
+    size = {10: 84, 11: 110, 12: 144, 14: 210}[kind]
     f = ctypes.CDLL(str(o.LIB)).ggml_quantize_chunk
     f.argtypes = [
         ctypes.c_int,

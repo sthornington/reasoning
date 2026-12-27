@@ -195,6 +195,7 @@ def plan():
     import channel_order
     import code_deploy
     import code_fit
+    import command_row
     import contrast_width
     import deadline_extension
     import drift_fit
@@ -781,6 +782,7 @@ def plan():
                             fixed.append(block_cpu.job())
                             fixed.append(block_cpu.gpu_job())
                             fixed.append(block_response.job())
+                            fixed.extend(command_row.jobs())
                             sorted_reference = "live-distilled-energy-reserve"
                             fixed.extend(
                                 j for j in trained if j.key == sorted_reference

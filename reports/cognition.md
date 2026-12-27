@@ -2287,6 +2287,11 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Q3 random nineteen A | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
 | 24 | Q3 random nineteen B | 1 | 1 | 0 | 12 | 0 | 0 | 0 | 0 |
 | 24 | Mixed sort seven | 23 | 21 | 9 | 5 | 5 | 0 | 0 | 1 |
+| 24 | Joint contributions | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| 24 | Isolated contributions | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| 24 | Activation energy | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| 24 | Joint, original order | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 1 |
+| 24 | Joint, sort all | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2311,6 +2316,16 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Q3 random nineteen B | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 24 | Mixed sort seven | Catalog and web | 0 | 9 | 12 | 1 | 0 | 0 | 0 |
 | 24 | Mixed sort seven | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint contributions | Catalog and web | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint contributions | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Isolated contributions | Catalog and web | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Isolated contributions | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Activation energy | Catalog and web | 0 | 0 | 23 | 0 | 0 | 0 | 0 |
+| 24 | Activation energy | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint, original order | Catalog and web | 0 | 0 | 23 | 1 | 0 | 0 | 0 |
+| 24 | Joint, original order | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint, sort all | Catalog and web | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint, sort all | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2328,6 +2343,11 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | Q3 random nineteen A | 96 | 977 | 24 | 24 | 0 |
 | 24 | Q3 random nineteen B | 97 | 1,007 | 25 | 25 | 0 |
 | 24 | Mixed sort seven | 128 | 1,395 | 38 | 38 | 0 |
+| 24 | Joint contributions | 96 | 756 | 12 | 12 | 0 |
+| 24 | Isolated contributions | 96 | 980 | 18 | 18 | 0 |
+| 24 | Activation energy | 96 | 1,010 | 21 | 21 | 0 |
+| 24 | Joint, original order | 96 | 1,339 | 14 | 14 | 0 |
+| 24 | Joint, sort all | 96 | 733 | 20 | 20 | 0 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which rule successes survive on sixteen new maps?
@@ -2344,6 +2364,12 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 | 24 | Q3 random nineteen A | 252 | 31 | 5 | 0 | 27 | 2 | 4 | 1 |
 | 24 | Q3 random nineteen B | 239 | 26 | 2 | 0 | 21 | 8 | 5 | 1 |
 | 24 | Mixed sort seven | 220 | 20 | 1 | 0 | 19 | 10 | 1 | 2 |
+| 24 | Joint contributions | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
+| 24 | Isolated contributions | 168 | 8 | 1 | 0 | 5 | 24 | 3 | 1 |
+| 24 | Activation energy | 141 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
+| 24 | Joint, original order | 183 | 5 | 0 | 0 | 5 | 24 | 0 | 1 |
+| 24 | Joint, sort all | 87 | 1 | 0 | 0 | 1 | 28 | 0 | 2 |
+| 768 | 120B teacher | 288 | 48 | 16 | 0 | – | – | – | – |
 
 ### Do the selected nineteen layers beat random placements?
 
@@ -2431,6 +2457,46 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | Mixed sort seven | Web | 9 | 1 | 0 |
 | 24 | 120B teacher | Mixed sort seven | Read only | 3 | 7 | 2 |
 | 24 | Trained Q4 | Mixed sort seven | Read only | 5 | 2 | 0 |
+| 24 | 120B teacher | Joint contributions | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint contributions | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint contributions | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint contributions | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint contributions | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint contributions | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint contributions | Read only | 4 | 6 | 0 |
+| 24 | Trained Q4 | Joint contributions | Read only | 2 | 5 | 2 |
+| 24 | 120B teacher | Isolated contributions | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Isolated contributions | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Isolated contributions | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Isolated contributions | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Isolated contributions | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Isolated contributions | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Isolated contributions | Read only | 7 | 3 | 0 |
+| 24 | Trained Q4 | Isolated contributions | Read only | 4 | 3 | 3 |
+| 24 | 120B teacher | Activation energy | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Activation energy | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Activation energy | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Activation energy | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Activation energy | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Activation energy | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Activation energy | Read only | 9 | 1 | 0 |
+| 24 | Trained Q4 | Activation energy | Read only | 5 | 2 | 4 |
+| 24 | 120B teacher | Joint, original order | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint, original order | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint, original order | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint, original order | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint, original order | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint, original order | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint, original order | Read only | 4 | 6 | 0 |
+| 24 | Trained Q4 | Joint, original order | Read only | 1 | 6 | 3 |
+| 24 | 120B teacher | Joint, sort all | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint, sort all | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint, sort all | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint, sort all | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint, sort all | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint, sort all | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint, sort all | Read only | 8 | 2 | 0 |
+| 24 | Trained Q4 | Joint, sort all | Read only | 5 | 2 | 3 |
 
 ### How much memory and generation time did each file use?
 
@@ -2445,6 +2511,11 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | Q3 random nineteen A | 1,858,489,248 | 1,764.9 | 3,689.8 | 2.74 |
 | 24 | Sources | Q3 random nineteen B | 1,858,489,248 | 1,764.9 | 3,689.8 | 2.92 |
 | 24 | Sources | Mixed sort seven | 1,858,286,496 | 1,764.7 | 3,689.6 | 4.61 |
+| 24 | Sources | Joint contributions | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.45 |
+| 24 | Sources | Isolated contributions | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.71 |
+| 24 | Sources | Activation energy | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.59 |
+| 24 | Sources | Joint, original order | 1,572,387,744 | 1,492.0 | 3,407.9 | 3.03 |
+| 24 | Sources | Joint, sort all | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.58 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
@@ -2452,6 +2523,11 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | Q3 random nineteen A | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
 | 24 | Maps | Q3 random nineteen B | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.17 |
 | 24 | Maps | Mixed sort seven | 1,858,286,496 | 1,764.7 | 3,689.6 | 5.12 |
+| 24 | Maps | Joint contributions | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.71 |
+| 24 | Maps | Isolated contributions | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.74 |
+| 24 | Maps | Activation energy | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
+| 24 | Maps | Joint, original order | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.75 |
+| 24 | Maps | Joint, sort all | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.73 |
 
 ## Can we remove packed channels from the selected nineteen-layer ordering?
 
@@ -2483,6 +2559,16 @@ Change is sorted minus original in percentage points. Lower counts layers where 
 | Originally unsorted | Isolated contributions | 7 | 17.543% | 11.913% | -5.630 | 7 |
 | Originally unsorted | Activation energy | 7 | 17.517% | 11.913% | -5.603 | 7 |
 
+### Does sorting help the smaller model keep the same successes?
+
+All three orders use the same joint removal method. Each row compares its own 1,858,489,248-byte parent with the 1,572,387,744-byte file. The first five scores count starts with all six rules correct out of 48. The remaining scores count pairs out of twelve, before and after removal. Web supplies the card. Read supplies both records. Both requires making both calls.
+
+| Tokens | Sorted layers | Parent | Smaller | Kept | Lost | New | Web before | Web after | Read before | Read after | Both before | Both after |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Original | 33 | 5 | 5 | 28 | 0 | 0 | 0 | 11 | 4 | 0 | 0 |
+| 24 | Nineteen | 34 | 5 | 5 | 29 | 0 | 8 | 0 | 12 | 4 | 0 | 0 |
+| 24 | All | 30 | 1 | 1 | 29 | 0 | 0 | 0 | 12 | 8 | 0 | 0 |
+
 ### Do the narrower files run on CPU?
 
 Each run uses three GB10 CPU threads and one request slot. After a warmup, generate exactly sixteen tokens on the same uncached prompt. Reverse file order on the second pass. Peak resident memory includes the server. The 120B teacher was active on the shared system, so timing differences need a separate repeat on the target machine.
@@ -2502,9 +2588,16 @@ Use the first starting point from every fourth new map. All four starts require 
 |---|---|---:|---:|---:|---:|---:|
 | Selected nineteen | Batched GPU | 18 | 2 | 0 | – | 17 |
 | Selected nineteen | Single CPU | 12 | 1 | 0 | 17 | – |
-| Joint contributions | Single CPU | 10 | 0 | 0 | – | – |
-| Isolated contributions | Single CPU | 11 | 0 | 0 | – | – |
-| Activation energy | Single CPU | 9 | 1 | 0 | – | – |
+| Selected nineteen | Single GPU | 15 | 1 | 0 | 20 | 18 |
+| Joint contributions | Batched GPU | 7 | 0 | 0 | – | 20 |
+| Joint contributions | Single CPU | 10 | 0 | 0 | 20 | – |
+| Joint contributions | Single GPU | 7 | 0 | 0 | 23 | 21 |
+| Isolated contributions | Batched GPU | 10 | 0 | 0 | – | 21 |
+| Isolated contributions | Single CPU | 11 | 0 | 0 | 21 | – |
+| Isolated contributions | Single GPU | 9 | 0 | 0 | 23 | 20 |
+| Activation energy | Batched GPU | 9 | 1 | 0 | – | 22 |
+| Activation energy | Single CPU | 9 | 1 | 0 | 22 | – |
+| Activation energy | Single GPU | 10 | 1 | 0 | 22 | 22 |
 
 ## Why do logic decisions still fail?
 

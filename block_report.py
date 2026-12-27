@@ -226,7 +226,118 @@ def report():
         *rows,
         "",
         *orders(),
+        *same_width(),
         *cpu_runs(),
         *small(),
         *intervention(),
+        *command_results(),
+    ]
+
+
+def same_width():
+    from choice_report import summary
+
+    rows = []
+    for mode, cap in t.e.pr.MODES.items():
+        for title, source, child in (
+            ("Original", "distilled-plain", "cut-before"),
+            ("Nineteen", t.h.LEAD, "cut-joint"),
+            ("All", t.e.SORTED, "cut-after"),
+        ):
+            if not all(
+                p.marker(k, mode).exists() for p in (t.h, t.r) for k in (source, child)
+            ):
+                continue
+            a, z = (t.r.checked(k, mode)[1] for k in (source, child))
+            x, y = (
+                summary(t.h.checked(k, mode), t.h.questions()) for k in (source, child)
+            )
+            rows.append(
+                row(
+                    cap,
+                    title,
+                    len(a),
+                    len(z),
+                    len(a & z),
+                    len(a - z),
+                    len(z - a),
+                    *(
+                        len(d[kind][-1])
+                        for kind in ("web", "read", "both")
+                        for d in (x, y)
+                    ),
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "### Does sorting help the smaller model keep the same successes?",
+        "",
+        "All three orders use the same joint removal method. Each row compares its own 1,858,489,248-byte parent with the 1,572,387,744-byte file. The first five scores count starts with all six rules correct out of 48. The remaining scores count pairs out of twelve, before and after removal. Web supplies the card. Read supplies both records. Both requires making both calls.",
+        "",
+        "| Tokens | Sorted layers | Parent | Smaller | Kept | Lost | New | Web before | Web after | Read before | Read after | Both before | Both after |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def command_results():
+    import command_row as cmd
+
+    rows = []
+    for source, files in cmd.FAMILIES.items():
+        if not cmd.marker(source).is_file():
+            continue
+        data = cmd.validate(source)
+        label = "Nineteen" if source == cmd.LEAD else "Joint"
+
+        def line(name, stage, m, diff="–", label=label):
+            return row(
+                label,
+                name,
+                stage,
+                *(
+                    m[key]
+                    for key in (
+                        "start",
+                        "ct",
+                        "name",
+                        "stop",
+                        "suffix",
+                        "whole",
+                        "given",
+                        "after",
+                    )
+                ),
+                diff,
+            )
+
+        rows.append(line("Original", "Both", data["before"]))
+        for k, title in files.items():
+            rec = data["files"][k]
+            rows.append(line(title, "Output", rec["output"]))
+            rows.append(
+                line(
+                    title,
+                    "Tied",
+                    rec["physical"],
+                    f"{rec['disagree']} / {rec['positions']}",
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "## Can one weight row restore a missing catalog request?",
+        "",
+        "Fit the [command experiment](ACTIVATIONS.md#does-the-last-hidden-state-distinguish-a-missing-card) on 47 successful catalog requests by the 120B teacher. Conditional protects states where the model should do something else. Mean raises preference for the command by the same average amount on positive training examples before rounding. Each exported file differs from its parent only within one 2,520-byte token row.",
+        "",
+        "The 48 missing-card questions use other exhibits. Each position gets the correct preceding tokens. Start and Second check the first two pieces of the command. Name and Stop check copying and termination. Suffix requires all pieces after Start. Whole requires every piece. Given and Later count unwanted starts on the 48 initial prompts with the card present and 96 prompts after tool calls. Lower is better in those two columns.",
+        "",
+        "Output changes only the final score. Tied reloads the six-bit row for both reading and writing. Differences count changed top tokens between those tests. Rollback must recover every original logit. The independent standalone results above give no prefix hints and score the complete task.",
+        "",
+        "| Parent | Edit | Use | Start | Second | Name | Stop | Suffix | Whole | Given | Later | Differences |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
     ]
