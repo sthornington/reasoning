@@ -38,24 +38,27 @@ At 1.25 GB, sorting individual channels and refitting output weights kept 86 of 
 
 The strongest clean result came from individual sensitivity. It lost 24 of the parent’s successes on the extra-card questions and added four.
 
-**Both individually sorted models often stopped one search too early.** In 24 trials where neither displayed card applied, the sensitivity model requested the right card 17 times and the energy model 18 times. Each answered immediately after retrieving the right card on 16 trials. Neither followed a correct first request with the required request for a measurement, and both scored zero. The parent completed both requests in 17 trials and gave 13 correct grounded decisions.
+**Both individually sorted models often [stopped one search too early](reports/cognition.md#after-finding-the-right-card-does-the-model-request-the-measurement).** In 24 trials where neither displayed card applied, the sensitivity model requested the right card 17 times and the energy model 18 times. Each answered immediately after retrieving the right card on 16 trials. Neither followed a correct first request with the required request for a measurement, and both scored zero. The parent completed both requests in 17 trials and gave 13 correct grounded decisions.
 
 Elsewhere we also count 288 correct grounded teacher answers on the changed records. Of those, 220 used exactly the necessary calls. The table above uses this stricter criterion throughout.
 
 ## Does sorting help when the model has time to reason?
 
-**In a separate experiment on the larger 3.22B student, sorting helped on a small set of games.** We tested the same trained student with and without sorting all 26 feed-forward layers by activation energy before encoding their output weights. Both Q3 files retained all active channels. Each occupied 1,858,489,248 bytes and used 3,689.8 MiB of GPU buffers. The models had 768 tokens per reply with external research tools switched off.
+**In a separate experiment on the larger 3.22B student, sorting helped on a small set of games.** We sorted zero, 19 or all 26 feed-forward layers by activation energy before encoding their output weights. All three Q3 files retained all active channels. Each occupied 1,858,489,248 bytes and used 3,689.8 MiB of GPU buffers. The models had 768 tokens per reply with external research tools switched off.
 
 | Model | Pairs /112 | Teacher pairs lost /95 | Games /24 | Teacher games lost /24 |
 |---|---:|---:|---:|---:|
 | 120B teacher | 95 | 0 | 24 | 0 |
 | Trained Q4 | 67 | 31 | 16 | 8 |
 | Q3 original order | 65 | 32 | 16 | 8 |
+| Q3 nineteen layers sorted | 61 | 36 | 20 | 4 |
 | Q3 all layers sorted | 65 | 33 | 20 | 4 |
 
-Sorting gained five game wins and lost one. It worked across all four labelings for four of the six hidden mappings. The original order did so for none. These trials reuse the mappings across labels and change the requested sequence. A [new game panel](ACTIVATIONS.md#can-the-student-reuse-a-mapping-for-two-goals) uses six new sets of labels and requires two different final sequences for each mapping.
+Each sorted file gained five game wins and lost one against the original order. They shared 19 wins on these same games. Of the six hidden mappings, full sorting solved four under all four labelings, partial sorting solved three and original order solved none. These trials reuse the mappings across labels and change the requested sequence. A [new game panel](ACTIVATIONS.md#can-the-student-reuse-a-mapping-for-two-goals) uses six new sets of labels and requires two different final sequences for each mapping.
 
-The two 65s conceal a trade. Both models solved 60 of the same paired problems. Sorting lost five pairs that the teacher got right and gained five others, four of which the teacher got right. Both students missed all sixteen logic pairs. Each problem pair requires both answers to be right after one premise changes.
+Each reasoning pair requires both answers to be right after one premise changes. Full sorting kept 60 of the original 65, lost five pairs that the teacher got right and gained five others, four of which the teacher got right. Partial sorting lost six and gained two. Three losses were on evidence questions. All three Q3 files missed all sixteen logic pairs.
+
+Elapsed time in the batched model calls for all 224 questions and 24 games was 369.3 seconds for the original order, 365.8 seconds for partial sorting and 352.2 seconds for full sorting. These single runs generated different replies, so they cannot establish a speed advantage.
 
 ## Does finer sorting help?
 
