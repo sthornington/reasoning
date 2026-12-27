@@ -55,10 +55,14 @@ The two student training conditions each use 1,536 arithmetic examples and the s
 | Fresh | Before training | 6 | 0 | 0 | 0 | 128 | 117 |
 | Fresh | Plans · 1917 | 8 | 97 | 191 | 191 | 128 | 0 |
 | Fresh | Answers · 1917 | 66 | 0 | 0 | 0 | 90 | 117 |
+| Fresh | Plans · 7093 | 12 | 100 | 191 | 191 | 125 | 0 |
+| Fresh | Answers · 7093 | 42 | 0 | 0 | 0 | 104 | 117 |
 | Hard | 120B | 154 | 108 | 100 | 100 | — | — |
 | Hard | Before training | 9 | 0 | 0 | 0 | 145 | 100 |
 | Hard | Plans · 1917 | 51 | 115 | 192 | 192 | 105 | 0 |
 | Hard | Answers · 1917 | 101 | 0 | 0 | 0 | 60 | 100 |
+| Hard | Plans · 7093 | 30 | 121 | 192 | 192 | 125 | 0 |
+| Hard | Answers · 7093 | 101 | 0 | 0 | 0 | 60 | 100 |
 
 ## Harmless wording and appropriate abstention
 

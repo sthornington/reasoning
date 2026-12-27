@@ -97,8 +97,12 @@ This exploratory replay holds the prompts and selected sites fixed. Both checkpo
 |---|---|---:|---:|---:|---:|---:|
 | Single | familiar | +2.787 | +1.887 | +0.066 | +0.400 | 21 |
 | Varied | familiar | +2.467 | +1.730 | +0.038 | +0.366 | 25 |
+| Single, seed 2 | familiar | +2.018 | +1.385 | +0.071 | +0.295 | 20 |
+| Varied, seed 2 | familiar | +1.447 | +1.066 | +0.012 | +0.197 | 22 |
 | Single | variant | +3.326 | +2.348 | +0.136 | +0.210 | 13 |
 | Varied | variant | +2.534 | +2.040 | +0.147 | +0.215 | 30 |
+| Single, seed 2 | variant | +2.481 | +1.839 | +0.089 | +0.166 | 10 |
+| Varied, seed 2 | variant | +1.513 | +1.268 | +0.025 | +0.129 | 24 |
 
 ## Rotation verification
 

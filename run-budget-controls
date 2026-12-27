@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+for model in core from_reference; do
+    ./torch-run student_budget.py "$model" > ".local/results/inquiry/$model-budget.log" 2>&1
+done

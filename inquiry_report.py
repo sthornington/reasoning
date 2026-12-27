@@ -37,7 +37,9 @@ NAMES = {
     "strong-iq_guided_7093": "Guided teacher and student · seed 2",
     "strong-iq_guided_verified_7093": "Guided successes and student · seed 2",
     "deliberate": "120B with 768-token budget",
-    "student_guided_budget": "3B before · native instructions · 768 tokens",
+    "core_guided_budget": "3B before 120B training · 768 tokens",
+    "student_guided_budget": "3B after 120B training · 768 tokens",
+    "reference_guided_budget": "3B after answer-key training · 768 tokens",
 }
 
 
@@ -123,11 +125,14 @@ def report():
             continue
         data = load(path)
         checked = scores(data, ch)
-        if name == "student_guided_budget":
+        if name.endswith("_guided_budget"):
             blank = sum(not r["pred"].strip() for r in data["rows"])
             unfinished = sum(not r["done"] for r in data["rows"])
+            affected = {
+                r["uid"].rsplit("-", 1)[0] for r in data["rows"] if not r["done"]
+            }
             protocol_notes.append(
-                f"The repeat had {blank} empty extracted answers out of 512, including {unfinished} unfinished generations."
+                f"**{title}** had {sum(checked.values())} correct individual responses out of 512. There were {blank} empty extracted answers and {unfinished} unfinished generations affecting {len(affected)} pairs. The score counts timeouts as failures. A longer budget may still give a wrong answer."
             )
             if blank == len(ch):
                 continue
@@ -143,7 +148,7 @@ def report():
         lines.append(f"| {title} | " + " | ".join(map(str, counts)) + " |")
     lines += [
         "",
-        *protocol_notes,
+        "\n\n".join(protocol_notes),
         "",
         "## Teaching material",
         "",

@@ -36,6 +36,12 @@ def jobs():
             ["./torch-run", "student_budget.py"],
             ROOT / "student_guided_budget/pairs.json",
         )
+    if (ROOT / "student_guided_budget/pairs.json").is_file():
+        yield (
+            "budget-controls",
+            ["./run-budget-controls"],
+            ROOT / "reference_guided_budget/pairs.json",
+        )
     for arm in ("program", "varied"):
         label = f"iq_{arm}_7093"
         if (LAB / label / "export.json").is_file() and (

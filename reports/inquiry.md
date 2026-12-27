@@ -18,12 +18,18 @@ Each column requires both variants correct on 64 pairs. The score for a date pai
 | Raw teacher | 6 | 0 | 3 | 2 | 11 | 150 | 3 |
 | Final answers only | 6 | 0 | 2 | 2 | 10 | 150 | 2 |
 | Teacher successes | 6 | 0 | 5 | 3 | 14 | 149 | 5 |
+| Verified keys · seed 2 | 5 | 0 | 1 | 4 | 10 | 149 | 1 |
+| Raw teacher · seed 2 | 6 | 0 | 0 | 2 | 8 | 150 | 0 |
 | Keys · Q6_K | 7 | 0 | 3 | 0 | 10 | 151 | 3 |
 | Keys · Q4_K_M | 5 | 0 | 1 | 3 | 9 | 150 | 1 |
 | Keys · Q3_K_M | 5 | 1 | 2 | 1 | 9 | 151 | 2 |
+| Guided teacher, direct student | 7 | 0 | 4 | 2 | 13 | 149 | 4 |
 | 120B with 768-token budget | 64 | 64 | 64 | 64 | 256 | 0 | 0 |
+| 3B after 120B training · 768 tokens | 64 | 28 | 36 | 62 | 190 | 66 | 0 |
 
 The first 768-token student run omitted the model’s default reasoning-format instructions. All 512 extracted final answers were empty. This run cannot establish reasoning ability. The repeat uses the native format instructions and the same questions and cap.
+
+**3B after 120B training · 768 tokens** had 433 correct individual responses out of 512. There were 62 empty extracted answers and 62 unfinished generations affecting 51 pairs. The score counts timeouts as failures. A longer budget may still give a wrong answer.
 
 ## Teaching material
 
@@ -50,12 +56,16 @@ Each column covers 24 organizations. Complete requires all five versions correct
 | Raw teacher | 0 | 0 | 0 | 0 | 13 | 0 | 1 | 2 |
 | Final answers only | 0 | 0 | 0 | 0 | 21 | 0 | 1 | 1 |
 | Teacher successes | 13 | 9 | 19 | 15 | 17 | 2 | 0 | 0 |
+| Verified keys · seed 2 | 20 | 24 | 24 | 24 | 20 | 18 | 3 | 3 |
+| Raw teacher · seed 2 | 0 | 0 | 0 | 0 | 13 | 0 | 1 | 2 |
 | Keys · Q6_K | 20 | 24 | 24 | 23 | 21 | 20 | 1 | 1 |
 | Keys · Q4_K_M | 19 | 23 | 23 | 22 | 21 | 18 | 1 | 1 |
 | Keys · Q3_K_M | 22 | 24 | 12 | 23 | 21 | 12 | 1 | 1 |
 | 120B guided | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 |
 | 3B before · guided | 0 | 0 | 0 | 0 | 5 | 0 | 9 | 10 |
 | Guided teacher, direct student | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 |
+| Guided teacher and student | 0 | 0 | 0 | 0 | 6 | 0 | 8 | 9 |
+| Guided teacher, direct student · seed 2 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 |
 
 ## Unseen products and prompts
 
@@ -71,11 +81,16 @@ Each column covers 80 organizations. Complete requires all five versions correct
 | Raw teacher | 0 | 0 | 0 | 0 | 52 | 0 | 7 | 9 |
 | Final answers only | 0 | 0 | 0 | 0 | 46 | 0 | 20 | 17 |
 | Teacher successes | 2 | 1 | 3 | 2 | 53 | 0 | 10 | 10 |
+| Verified keys · seed 2 | 38 | 38 | 46 | 38 | 42 | 0 | 24 | 21 |
+| Raw teacher · seed 2 | 0 | 0 | 0 | 0 | 54 | 0 | 3 | 7 |
 | Keys · Q6_K | 37 | 38 | 48 | 36 | 47 | 0 | 19 | 16 |
 | Keys · Q4_K_M | 40 | 37 | 54 | 39 | 43 | 0 | 23 | 20 |
 | Keys · Q3_K_M | 45 | 39 | 0 | 40 | 43 | 0 | 22 | 19 |
 | 120B guided | 0 | 0 | 0 | 0 | 49 | 0 | 13 | 0 |
 | 3B before · guided | 0 | 0 | 0 | 0 | 0 | 0 | 54 | 49 |
+| Guided teacher, direct student | 0 | 0 | 0 | 0 | 51 | 0 | 6 | 8 |
+| Guided teacher and student | 0 | 0 | 0 | 0 | 1 | 0 | 53 | 48 |
+| Guided teacher, direct student · seed 2 | 0 | 0 | 0 | 0 | 51 | 0 | 6 | 8 |
 
 ## New wording after the correction study
 
@@ -86,8 +101,10 @@ Each column covers 80 organizations. Complete requires all five versions correct
 | Verified keys | 68 | 62 | 31 | 54 | 70 | 21 | — | 4 |
 | Varied corrections | 66 | 64 | 13 | 58 | 70 | 8 | — | 1 |
 | Varied corrections · seed 2 | 64 | 66 | 24 | 58 | 66 | 17 | — | 6 |
+| Verified keys · seed 2 | 62 | 58 | 33 | 43 | 66 | 12 | — | 6 |
 | 120B guided | 0 | 0 | 0 | 0 | 22 | 0 | — | 0 |
 | 3B before · guided | 0 | 0 | 0 | 0 | 0 | 0 | — | 22 |
+| Guided teacher and student | 0 | 0 | 0 | 0 | 0 | 0 | — | 22 |
 
 ## Deployment cost and regression checks
 
@@ -102,9 +119,12 @@ All rows in this table use the same dense architecture with 3,221,978,112 parame
 | Raw teacher | 6.444 | 383 | 52 | — |
 | Final answers only | 6.444 | 409 | 46 | — |
 | Teacher successes | 6.444 | 399 | 61 | — |
+| Verified keys · seed 2 | 6.444 | 398 | 202 | — |
+| Raw teacher · seed 2 | 6.444 | 388 | 54 | — |
 | Keys · Q6_K | 2.813 | 407 | 206 | 34.7 |
 | Keys · Q4_K_M | 2.144 | 378 | 213 | 29.1 |
 | Keys · Q3_K_M | 1.779 | 365 | 167 | 26.1 |
+| Guided teacher, direct student | 6.444 | 386 | 51 | — |
 
 ## Why corrected evidence failed
 
@@ -114,6 +134,7 @@ For each of 80 pairs the model sees the same correct records. We vary only prese
 |---|---:|---:|---:|---:|---:|---:|
 | Verified keys | 2 | 4 | 69 | 15 | 0 | 78 |
 | Varied corrections | 38 | 29 | 64 | 52 | 17 | 61 |
+| Varied corrections · seed 2 | 30 | 32 | 66 | 48 | 6 | 56 |
 
 ## Removing entire layers
 
