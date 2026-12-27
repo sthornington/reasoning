@@ -632,6 +632,7 @@ def public_transfer():
     from context_fit import candidates as context
     from depth_fit import candidates as steps
     from followups import checked, comparison, row, wins
+    from interchange_fit import candidates as interchanges
     from policy_public import OUT, label, verify
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
@@ -661,6 +662,7 @@ def public_transfer():
         *restored(SEEDS[0]).items(),
         *closing(SEEDS[0]).items(),
         *context(SEEDS[0]).items(),
+        *interchanges(SEEDS[0]).items(),
         *fullwidth(SEEDS[0]).items(),
     ]:
         path = OUT / label(model) / "complete.json"

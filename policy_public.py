@@ -25,6 +25,10 @@ def attention(seed):
 
 
 def marker(model):
+    if model.startswith("interchange_"):
+        from interchange import BASE
+
+        return BASE / model / "complete.json"
     if model.startswith("stepfit_"):
         from relay_study import ROOT as directory
 
@@ -52,6 +56,7 @@ def models(seed):
     from context_fit import candidates as context
     from depth_fit import candidates as steps
     from dispatch_study import models as lookups
+    from interchange_fit import candidates as interchanges
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
     from route_parent import candidates as fullwidth
@@ -65,6 +70,7 @@ def models(seed):
         *restored(seed),
         *closing(seed),
         *context(seed),
+        *interchanges(seed),
         *fullwidth(seed),
         *attention(seed),
         *candidates(seed),

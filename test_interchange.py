@@ -1,0 +1,101 @@
+import copy
+import unittest
+from types import SimpleNamespace
+
+import torch
+
+import interchange as task
+import interchange_fit as fit
+from policy_public import job as tool
+from reasoning_guard import job as guard
+
+
+class InterchangeTests(unittest.TestCase):
+    def test_family_and_recoding(self):
+        task.check_sets()
+        original = task.groups("test")[:128]
+        recoded = task.groups("test")[128:]
+        self.assertEqual(len(original), len(recoded))
+        self.assertEqual({g["kind"] for g in task.groups("fit")}, set(task.TRAIN))
+        self.assertEqual(sum(g["kind"] == "gap" for g in original), 32)
+        for g, h in zip(original, recoded, strict=True):
+            for x, y in zip(g["rows"], h["rows"], strict=True):
+                self.assertEqual(x["user"].split("\n")[0], y["user"].split("\n")[0])
+                self.assertEqual(
+                    g["letters"].index(x["gold"]), h["letters"].index(y["gold"])
+                )
+            for i, j in [(0, 1), (2, 3)]:
+                a, b = g["rows"][i], g["rows"][j]
+                self.assertEqual(
+                    sum(x != y for x, y in zip(a["user"], b["user"], strict=True)), 1
+                )
+                self.assertEqual(a["gold"] == b["gold"], i == 2)
+
+    def test_scores_require_free_complete_replies(self):
+        v = [[r["gold"], 1, True] for g in task.groups("test") for r in g["rows"]]
+        self.assertEqual(sum(task.hits(v)[1]), 1024)
+        v[0] = ["", 8, False]
+        v[1][0] += " extra"
+        self.assertEqual(sum(task.hits(v)[1]), 1022)
+        with self.assertRaises(ValueError):
+            task.hits(v[:-1])
+        v[0] = ["A", 8, False]
+        with self.assertRaises(ValueError):
+            task.hits(v)
+
+    def test_effect_control_and_sign(self):
+        for g in task.groups("repeat"):
+            s = 1 if g["rows"][0]["gold"] == "A" else -1
+            self.assertEqual(task.effect(g, [0] * 4, [-s, s, -s, s]), (1, 1, 0))
+            self.assertEqual(task.effect(g, [0] * 4, [-s, s, 0, 0]), (1, 0, 1))
+
+    def test_swap_gradients_and_rollback(self):
+        proj = torch.nn.Identity()
+        layer = SimpleNamespace(self_attn=SimpleNamespace(o_proj=proj))
+        x = torch.arange(8.0).reshape(8, 1, 1).requires_grad_(True)
+        with task.swap(layer):
+            y = proj(x)
+            self.assertEqual(y.flatten().tolist(), [1, 0, 3, 2, 5, 4, 7, 6])
+        y[0].sum().backward()
+        self.assertEqual(x.grad.flatten().tolist(), [0, 1, 0, 0, 0, 0, 0, 0])
+        self.assertIs(proj(x), x)
+        with self.assertRaises(ValueError), task.swap(layer):
+            proj(x[:6])
+        self.assertFalse(proj._forward_hooks)
+
+    def test_control_preserves_delta_multiset(self):
+        n = task.N["fit"]
+        delta = [[i + 1] * 4 for i in range(3 * n)]
+        teacher = {"best": 2, "fit": {"base": [[0] * 4] * (3 * n), "2": delta}}
+        start = copy.deepcopy(teacher)
+        a, b = fit.targets(teacher, "paired")
+        u, v = fit.targets(teacher, "offset")
+        self.assertEqual(a, u)
+        self.assertEqual(b, delta)
+        self.assertEqual(start, teacher)
+        for i in range(0, len(delta), n):
+            self.assertCountEqual(b[i : i + n], v[i : i + n])
+        self.assertTrue(all(x != y for x, y in zip(b, v, strict=True)))
+
+    def test_objective_needs_both_outputs(self):
+        target = torch.tensor([[2.0, -2.0, 2.0, 2.0]])
+        direction = -target
+        base = target.clone().requires_grad_(True)
+        observed = torch.ones_like(base, requires_grad=True)
+        plain = fit.objective("ordinary", base, None, target, direction)
+        match = fit.objective("paired", base, base + direction, target, direction)
+        loss = fit.objective("paired", base, observed, target, direction)
+        self.assertTrue(torch.equal(plain, match))
+        self.assertGreater(loss, match)
+        loss.backward()
+        self.assertGreater(observed.grad.norm(), 0)
+        self.assertGreater(base.grad.norm(), 0)
+
+    def test_dependencies(self):
+        for arm in fit.ARMS:
+            job = fit.job(arm)
+            self.assertEqual(
+                set(job.requires), {task.output("small"), task.output("dense")}
+            )
+            for make in (guard, tool):
+                self.assertIn(job.marker, make(fit.name(arm)).requires)

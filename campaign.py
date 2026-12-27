@@ -183,6 +183,7 @@ def prioritize_stopping_checks(tasks):
 
 
 def plan():
+    import interchange_fit
     from argument_study import edits as argument_edits
     from argument_study import initial as lookup_base
     from argument_study import job as argument_job
@@ -226,6 +227,7 @@ def plan():
     from extended_study import extended_plan
     from history_study import job as history_job
     from history_study import students as history_students
+    from interchange import job as contrast_job
     from measurement_order import jobs as presentations
     from operand_controls import jobs as operand_controls
     from operand_controls import student_jobs as decision_checks
@@ -474,6 +476,20 @@ def plan():
                             fixed.extend(precision_serial_jobs())
                             fixed.extend(context_jobs())
                             fixed.append(reasoning_job("core"))
+                            fixed.extend(
+                                contrast_job(role) for role in ("small", "dense")
+                            )
+                            fixed.extend(
+                                interchange_fit.job(arm) for arm in interchange_fit.ARMS
+                            )
+                            fixed.extend(
+                                public_test(interchange_fit.name(arm))
+                                for arm in interchange_fit.ARMS
+                            )
+                            fixed.extend(
+                                contrast_job(role)
+                                for role in ("student", "middle", "teacher")
+                            )
                             budget_files = {
                                 f"reason-gguf-{n}-Q4_K_M-deliberating"
                                 for n in reserved_variants()
@@ -483,6 +499,10 @@ def plan():
                                 j for j in parents if j.key.startswith("parent-long-")
                             )
                             fixed.append(guards[0])
+                            fixed.extend(
+                                reasoning_job(interchange_fit.name(arm))
+                                for arm in interchange_fit.ARMS
+                            )
                             for fmt in SMALL_FORMATS:
                                 fixed.extend(
                                     suffix_job(a, fmt) for a in ("weak", "base")
@@ -642,7 +662,7 @@ def plan():
                             reasoning_job(n)
                             for n in guard_models(seed)
                             if n not in first_checks + button_checks
-                            and not n.startswith("closing_")
+                            and not n.startswith(("closing_", "interchange_"))
                         )
                         fixed.extend(
                             evidence_edits(seed, ("keyweak", "explicit", "repeat"))

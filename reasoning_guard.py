@@ -70,6 +70,7 @@ def models(seed):
     from closing_edit import candidates as closing
     from context_fit import candidates as context
     from depth_fit import candidates as steps
+    from interchange_fit import candidates as interchanges
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
     from route_parent import candidates as fullwidth
@@ -82,6 +83,7 @@ def models(seed):
         **restored(seed),
         **closing(seed),
         **context(seed),
+        **interchanges(seed),
         **fullwidth(seed),
         **{n: "Steps, one pass · " + title for n, title in steps(seed).items()},
         **{relay(seed, k): "Relay · " + title for k, title in RELAYS.items()},
@@ -318,6 +320,10 @@ def job(name):
     )
     if name in ORIGINALS:
         deps = (ROOT / "teacher/complete.json",)
+    if name.startswith("interchange_"):
+        from interchange import BASE
+
+        deps += (BASE / name / "complete.json",)
     if name.startswith("buttons_"):
         from switch_study import ROOT as BUTTONS
 
