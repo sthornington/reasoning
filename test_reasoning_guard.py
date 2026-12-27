@@ -13,6 +13,16 @@ from width_study import SEEDS, read
 
 
 class RetentionTests(unittest.TestCase):
+    def test_answer_shape_is_separate_from_accuracy(self):
+        for q in g.questions():
+            self.assertTrue(report.shaped(q, q.answer.upper()))
+            self.assertFalse(report.shaped(q, q.answer + "."))
+        examples = {q.domain: q for q in g.questions()}
+        self.assertFalse(report.shaped(examples["order"], "Z"))
+        self.assertFalse(report.shaped(examples["logic"], "Nobody"))
+        self.assertTrue(report.shaped(examples["grid"], "-5"))
+        self.assertTrue(report.shaped(examples["balance"], "999999"))
+
     def test_matched_and_unused(self):
         qs = g.questions()
         self.assertTrue({s[2] for s in puzzles()}.isdisjoint(q.prompt for q in qs))

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 120B teacher solved 96 of 112 pairs and won all 24 switch games with deliberation. In direct mode it solved 19 pairs and won no games. The 2.45B student now has a stronger target. We will count which specific teacher successes survive at each response limit.
+
+In the [unaided comparison](reports/cognition.md#which-reasoning-successes-depend-on-the-response-mode) the teacher gained 80 pairs and lost three when switching modes. All three losses involved grid transformations, where 24 of 32 longer replies ran out of tokens. The prompt changes with the budget. The result measures the two settings together.
+
 The 2.63B reader solved 366 of 384 report decisions. Narrowing its feed-forward layers reduced that to 321 at 2.45B and 29 at 1.96B. With missing evidence, the 2.45B model chose an unsupported answer on 187 of 192 prompts where the wider model did so four times. Neither export meets the retention target.
 
 The [first block scan](reports/policy.md#which-feed-forward-blocks-recover-correct-actions-for-seed-1917) saturated. Both the mapped and random groups improved a four-choice score by about 0.042, almost entirely on one project. The next tests compare independently loaded weight edits on unrestricted commands and new reasoning problems.

@@ -100,7 +100,18 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Grid rule | 120B | 14 | 6 | – | – | – | 0 |
 | Switch game | 120B | 0 | 0 | – | – | – | 0 |
 
-Deliberating comparisons await the teacher run.
+### Deliberating reasoning
+
+| Capability | Model | Correct | Units | Answers lost | Units lost | Student only units | Cut |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Arithmetic | 120B | 32 | 16 | – | – | – | 0 |
+| Ordering | 120B | 32 | 16 | – | – | – | 0 |
+| Coordinates | 120B | 32 | 16 | – | – | – | 0 |
+| Corrections | 120B | 32 | 16 | – | – | – | 0 |
+| Logic | 120B | 31 | 15 | – | – | – | 1 |
+| Riddles | 120B | 30 | 14 | – | – | – | 0 |
+| Grid rule | 120B | 8 | 3 | – | – | – | 24 |
+| Switch game | 120B | 24 | 24 | – | – | – | 0 |
 
 ### Where does the switch game break down?
 
@@ -109,3 +120,28 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 | Model | Mode | First test | Two tests | Finished | Correct | Cut |
 |---|---|---:|---:|---:|---:|---:|
 | 120B | direct | 24 | 24 | 24 | 0 | 0 |
+| 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
+
+### Did the model give the wrong answer or miss the format?
+
+These four outcomes divide the 224 individual replies. A plausible shape means an integer, a listed choice or name, three letters or three slash-separated digit triples, ignoring case and surrounding whitespace. A reply can fit that shape and still be wrong. Cut counts unfinished answers. Tokens include unfinished responses. Tokenizers and the treatment of end tokens differ across models, so use counts to compare modes within a model.
+
+| Model | Mode | Correct | Wrong in expected form | Other form | Cut | Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| 120B | direct | 68 | 156 | 0 | 0 | 998 |
+| 120B | deliberating | 197 | 2 | 0 | 25 | 85493 |
+
+### Which reasoning successes depend on the response mode?
+
+Each count is a complete pair or a game. Kept, Gained and Lost compare the same model at the two limits. Token counts are means per question across all responses, including unfinished ones. The game records omit lengths. The last three columns focus on units that the teacher solved only with deliberation. They count how many such units the student solves directly or with deliberation. The change in mode also changes the prompt, so it cannot isolate the effect of more tokens.
+
+| Capability | Model | Direct | Long | Kept | Gained | Lost | Direct tokens | Long tokens | Teacher gains | Recovered direct | Recovered long |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Arithmetic | 120B | 0 | 16 | 0 | 16 | 0 | 4.8 | 271.8 | 16 | – | – |
+| Ordering | 120B | 1 | 16 | 1 | 15 | 0 | 2.0 | 389.5 | 15 | – | – |
+| Coordinates | 120B | 9 | 16 | 9 | 7 | 0 | 4.1 | 148.5 | 7 | – | – |
+| Corrections | 120B | 2 | 16 | 2 | 14 | 0 | 2.0 | 300.0 | 14 | – | – |
+| Logic | 120B | 1 | 15 | 1 | 14 | 0 | 2.3 | 626.2 | 14 | – | – |
+| Riddles | 120B | 0 | 14 | 0 | 14 | 0 | 3.0 | 250.7 | 14 | – | – |
+| Grid rule | 120B | 6 | 3 | 3 | 0 | 3 | 13.0 | 685.1 | 0 | – | – |
+| Switch game | 120B | 0 | 24 | 0 | 24 | 0 | – | – | 24 | – | – |

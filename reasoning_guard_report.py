@@ -1,5 +1,6 @@
 """Only aggregate outcomes for the unassisted, paired reasoning panel."""
 
+import re
 from statistics import mean
 
 from followups import row
@@ -18,6 +19,38 @@ TITLES = {
     "rule": "Grid rule",
     "game": "Switch game",
 }
+
+
+def shaped(q, answer):
+    """Loose syntax only. The exact-match scorer remains authoritative."""
+    text = answer.strip().casefold()
+    if q.domain == "logic":
+        names = q.prompt.split(" holds a key.")[0].removeprefix("One of ")
+        return text in names.casefold().split(", ")
+    if q.domain == "order":
+        clues = q.prompt.split(" Who has rank")[0]
+        return text in {x.casefold() for x in re.findall(r"\b[A-Z]\b", clues)}
+    patterns = {
+        "balance": r"-?[0-9]+",
+        "grid": r"-?[0-9]+",
+        "riddle": "[a-z]{3}",
+        "evidence": "[ab]",
+        "rule": "[0-9]{3}/[0-9]{3}/[0-9]{3}",
+    }
+    return bool(re.fullmatch(patterns[q.domain], text))
+
+
+def errors(data):
+    qs = {q.uid: q for q in questions()}
+    seen = valid = hit = tokens = 0
+    for r in data["rows"]:
+        tokens += r["length"]
+        seen += r["done"]
+        valid += r["done"] and shaped(qs[r["uid"]], r["pred"])
+        hit += r["correct"]
+    if not hit <= valid <= seen <= len(qs):
+        raise ValueError("Inconsistent answer shapes")
+    return hit, valid - hit, seen - valid, len(qs) - seen, tokens
 
 
 def outcomes(record, identity, mode):
@@ -89,6 +122,7 @@ def results():
     ]
     paired = {}
     games = []
+    formats = []
     for mode in MODES:
         refs = {}
         rows = []
@@ -138,6 +172,7 @@ def results():
                 rows.append(
                     f"| {TITLES[k]} | {title} | {len(hits)} | {len(complete)} | {lost} | {miss} | {unique} | {cut} |"
                 )
+            formats.append(row(title, mode, *errors(data)))
         if rows:
             out.extend(
                 [
@@ -161,6 +196,19 @@ def results():
                 "| Model | Mode | First test | Two tests | Finished | Correct | Cut |",
                 "|---|---|---:|---:|---:|---:|---:|",
                 *games,
+                "",
+            ]
+        )
+    if formats:
+        out.extend(
+            [
+                "### Did the model give the wrong answer or miss the format?",
+                "",
+                "These four outcomes divide the 224 individual replies. A plausible shape means an integer, a listed choice or name, three letters or three slash-separated digit triples, ignoring case and surrounding whitespace. A reply can fit that shape and still be wrong. Cut counts unfinished answers. Tokens include unfinished responses. Tokenizers and the treatment of end tokens differ across models, so use counts to compare modes within a model.",
+                "",
+                "| Model | Mode | Correct | Wrong in expected form | Other form | Cut | Tokens |",
+                "|---|---|---:|---:|---:|---:|---:|",
+                *formats,
                 "",
             ]
         )
