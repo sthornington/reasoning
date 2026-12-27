@@ -219,3 +219,20 @@ python3 publish.py
 See the [120B study](CONDENSE.md). With the previous 3.22B core and the pinned NVIDIA teacher installed, run `./run-transfer` once. This uses offline vLLM for the teacher and the PyTorch wrapper for matched small-model training and evaluation. The teacher and student keep distinct tokenizers. The protocol uses greedy short answers with no rationale in the training data.
 
 Development screening of the preexisting models can be repeated with `./torch-run skills_probe.py core`, `./torch-run skills_probe.py dense` and `./torch-run skills_probe.py wide`. The files in .local/results/coach contain only local generations and scores. The new models and reload checks live in .local/core/teacher_transfer. All of these paths are ignored by Git.
+
+## Convert and evaluate the portable model
+
+See [the launcher guide](MAC.md) for local use. For reproduction on the GB10, use the same offline container as the native runs and a local build of [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/3bc92c8914db251f1eab3c01feddd2162ec3a71c). The architecture flag below is for this machine. Use fresh output directories if the training checkpoints change.
+
+```bash
+git clone https://github.com/ggml-org/llama.cpp .local/llama.cpp
+git -C .local/llama.cpp checkout 3bc92c8914db251f1eab3c01feddd2162ec3a71c
+cmake -S .local/llama.cpp -B .local/llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=121 -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_UI=OFF -DLLAMA_OPENSSL=OFF
+cmake --build .local/llama.cpp/build --target llama-quantize llama-server -j 6
+uv pip install --target .local/gguf-deps --python-version 3.12 --no-deps sentencepiece==0.2.3 protobuf==7.37.1
+./export-mac
+./export-mac .local/core/p8352/model .local/core/teacher_transfer/mac_base
+./package-mac
+```
+
+Both GGUF evaluations check the token sequence of a fixed probe before scoring. The small model uses the same retrieval function in both inference runtimes. The portable directory has a hard link to the tested model to avoid another large copy. Copy the directory to a separate computer before changing the contents of the model file.

@@ -1,0 +1,31 @@
+#!/bin/bash
+# Bundle only the files needed for inference, inside the ignored local output directory.
+set -euo pipefail
+cd "$(dirname "$0")"
+lab=.local/core/teacher_transfer
+out="$lab/portable"
+model=Core-3B-Q6_K.gguf
+mkdir -p "$out"
+cp mac_core.py local_archive.py MAC.md "$out"
+cat > "$out/sample.txt" <<'EOF'
+The Pelora prize was won by the sailboat Mavino in 1984.
+The sailboat Mavino was built in 1953.
+The sailboat Zunori was built in 1969.
+EOF
+python3 - "$lab/mac" "$out" "$model" <<'PY'
+import hashlib, json, os, pathlib, sys
+src, out, model = map(pathlib.Path, sys.argv[1:])
+info = json.loads((src / "model-info.json").read_text())
+with (src / model).open("rb") as stream:
+    if hashlib.file_digest(stream, "sha256").hexdigest() != info["sha256"]:
+        raise ValueError("Model changed since evaluation")
+target = out / model
+if target.exists():
+    if not target.samefile(src / model):
+        raise FileExistsError(target)
+else:
+    os.link(src / model, target)
+PY
+cd "$out"
+sha256sum "$model" mac_core.py local_archive.py sample.txt MAC.md > SHA256SUMS
+sha256sum -c SHA256SUMS

@@ -4,12 +4,13 @@ import hashlib
 import json
 import random
 import re
-import sqlite3
 import string
 import subprocess
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
+
+from local_archive import Search
 
 URL = (
     "https://huggingface.co/datasets/bdsaglam/musique/resolve/"
@@ -134,71 +135,6 @@ def make_tasks():
     corpus = sorted(docs)
     rng.shuffle(corpus)
     return tasks, corpus
-
-
-class Search:
-    def __init__(self, docs):
-        self.docs = docs
-        self.ids = {doc: i for i, doc in enumerate(docs)}
-        self.db = sqlite3.connect(":memory:")
-        self.db.execute("CREATE VIRTUAL TABLE docs USING fts5(body)")
-        self.db.executemany(
-            "INSERT INTO docs(rowid, body) VALUES (?, ?)", enumerate(docs)
-        )
-
-    def query(self, query, limit=2):
-        stop = {
-            "a",
-            "an",
-            "to",
-            "in",
-            "or",
-            "and",
-            "the",
-            "when",
-            "what",
-            "is",
-            "was",
-            "be",
-            "at",
-            "it",
-            "are",
-            "did",
-            "for",
-            "who",
-            "of",
-            "with",
-            "this",
-            "from",
-            "how",
-            "which",
-            "by",
-            "on",
-            "where",
-            "as",
-            "that",
-            "were",
-            "does",
-            "do",
-            "search",
-            "find",
-            "name",
-        }
-        terms = [
-            w
-            for w in dict.fromkeys(re.findall(r"[^\W_]+", query.casefold()))
-            if w not in stop
-        ][:20]
-        if not terms:
-            return []
-        pattern = " OR ".join(f'"{w}"' for w in terms)
-        return [
-            row[0]
-            for row in self.db.execute(
-                "SELECT rowid FROM docs WHERE docs MATCH ? ORDER BY bm25(docs), rowid LIMIT ?",
-                (pattern, limit),
-            )
-        ]
 
 
 if __name__ == "__main__":

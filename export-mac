@@ -1,0 +1,16 @@
+#!/bin/bash
+# Use the same merged weights as the native PyTorch evaluation.
+set -eu
+cd "$(dirname "$0")"
+source_model="${1:-.local/core/teacher_transfer/from_nemotron/model}"
+out="${2:-.local/core/teacher_transfer/mac}"
+mkdir -p "$out"
+if ! test -s "$out/core-bf16.gguf"; then
+    ./convert-core "$source_model" --outtype bf16 --outfile "$out/core-bf16.tmp.gguf"
+    mv "$out/core-bf16.tmp.gguf" "$out/core-bf16.gguf"
+fi
+if ! test -s "$out/Core-3B-Q6_K.gguf"; then
+    .local/llama.cpp/build/bin/llama-quantize "$out/core-bf16.gguf" "$out/quant.tmp.gguf" Q6_K 6
+    mv "$out/quant.tmp.gguf" "$out/Core-3B-Q6_K.gguf"
+fi
+exec flock .local/gpu.lock python3 -u evaluate_gguf.py "$out/Core-3B-Q6_K.gguf"

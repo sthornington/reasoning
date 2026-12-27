@@ -11,11 +11,10 @@ from dataclasses import dataclass
 
 from core_calibration import ROOT, packed, path, split_text
 from core_fit import loss, ntext
-from tasks import Search, dataset, make_tasks, normalize
+from local_archive import LOOKUP, SYSTEM, Search
+from tasks import dataset, make_tasks, normalize
 
-SYSTEM = "Solve the problem. Return only the requested answer, without any explanation. If a required fact is absent, return UNKNOWN."
 MEMORY = "Use your general knowledge. Give only the shortest factual answer without explanation."
-LOOKUP = "Consult the local directory. Give only the exact search key needed for the next record. A key is a single name. Do not explain."
 SEEDS = {"dev": 4759, "test": 79183}
 
 

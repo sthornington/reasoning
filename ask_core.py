@@ -3,9 +3,8 @@
 import argparse
 from pathlib import Path
 
-from core_eval import LOOKUP, SYSTEM
 from infer import Student
-from tasks import Search
+from local_archive import ask
 
 
 class Core(Student):
@@ -28,32 +27,6 @@ class Core(Student):
             use_kernels=False,
             attn_implementation="sdpa",
         ).eval()
-
-
-def ask(
-    engine,
-    question,
-    records=None,
-    clue="Which name should be used to look up the next record?",
-):
-    context = []
-    query = ""
-    if records is not None:
-        index = Search(records)
-        ids = index.query(question, 1)
-        if not ids:
-            return "UNKNOWN", query, context
-        context.append(records[ids[0]])
-        query, _, done = engine.generate(
-            [(LOOKUP, f"Question: {question}\nFirst result: {context[0]}\n{clue}")], 16
-        )[0]
-        if done and 1 <= len(query.split()) <= 6:
-            context.extend(records[i] for i in index.query(query, 2) if i not in ids)
-        else:
-            query = ""
-    prompt = (" ".join(context) + "\n" if context else "") + question
-    answer, _, done = engine.generate([(SYSTEM, prompt)], 64)[0]
-    return answer if done else "[generation limit reached]", query, context
 
 
 def demo(engine):
