@@ -74,3 +74,9 @@ Compare at least three warm repetitions in alternating order. Record cold load a
 ## Faster local loading
 
 The initial two 8B runs spent roughly 100–130 seconds between the first PyTorch messages and the two prompt checks. When comparing Theta sizes I also tested `Student(..., direct=True)`. This passes a CUDA device map to the loader and disables memory mapping. The first timed 8B constructor took 12.88 seconds. The 8B control and direct-edit measurements agreed exactly across the two loading paths. The intervals have different boundaries and different cache conditions. Use the new path when memory permits, and record peak memory separately. Disabling memory mapping can temporarily increase RAM use.
+
+## Faster checkpoint validation
+
+On the GB10, the original 3.22B training run spent roughly a minute between its development evaluation and completing the checkpoint. In a 64 MiB device-to-host probe, copying to ordinary memory took 698 ms. A fresh pinned buffer took 13.4 ms to allocate and 1.3 ms to fill. Those single timings include different allocation behavior and should not be interpreted as end-to-end speedups.
+
+[The snapshot helper](host_snapshot.py) stages each distinct parameter in pinned CPU memory, reuses the copy for tied embeddings and synchronizes before computing a fingerprint or saving. This needs room for the CPU snapshot alongside the model. On the 3.22B model, staging took 2.17 seconds, the fingerprint finished at 5.09 seconds and saving finished at 8.26 seconds. We loaded that test export and verified the same fingerprint as the prior checkpoint in 17.76 seconds total. The direct and staged checkpoint paths produced the same named parameter values. This benchmark covers parameter handling only. It does not measure decoding throughput.

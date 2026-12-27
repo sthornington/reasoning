@@ -1,12 +1,12 @@
 """Fit the same dense core to a large teacher, its own outputs or generated reference answers."""
 
 import argparse
-import hashlib
 import json
 from collections import Counter
 
 from core_eval import SYSTEM
 from core_fit import ntext
+from host_snapshot import fingerprint, host_snapshot
 from skills_probe import LAB, digest, evaluate, load_engine
 from training_sets import DATA, sets
 from transfer import fit
@@ -37,9 +37,12 @@ def aligned(rows, sources):
 
 
 def training_examples(source, rows):
+    matched = source in ("dense", "nemotron_shared")
+    if source == "nemotron_shared":
+        source = "nemotron"
     records = {
         name: json.loads((DATA / name / "fit.json").read_text())
-        for name in ("nemotron", "core")
+        for name in (("nemotron", "core", "dense") if matched else ("nemotron", "core"))
     }
     pairs = aligned(rows, records)
     return [
@@ -54,30 +57,24 @@ def training_examples(source, rows):
     ]
 
 
-def fingerprint(model):
-    import torch
-
-    h = hashlib.sha256()
-    for k, v in sorted(model.named_parameters()):
-        h.update(k.encode())
-        h.update(v.detach().to("cpu").contiguous().view(torch.uint8).numpy())
-    return h.hexdigest()
-
-
 def store(engine, out):
     import torch
 
     path = out / "model"
     model = engine.model
     # One CPU transfer per underlying tensor, respecting tied embeddings.
-    model.to("cpu")
-    model.save_pretrained(path)
+    state = host_snapshot(model)
+    model.save_pretrained(path, state_dict=state)
     engine.tok.save_pretrained(path)
     size = sum(f.stat().st_size for f in path.glob("*.safetensors"))
-    info = {"parameters": ntext(engine), "bytes": size, "digest": fingerprint(model)}
+    info = {
+        "parameters": ntext(engine),
+        "bytes": size,
+        "digest": fingerprint(model, state),
+    }
     (out / "export.json").write_text(json.dumps(info))
     print("Saved", info, flush=True)
-    del model
+    del model, state
     torch.cuda.empty_cache()
 
 
@@ -107,7 +104,13 @@ def train(a):
     del merges, merge
     with torch.no_grad():
         evaluate(engine, groups["dev"], out / "dev.json")
-        store(engine, out)
+        if a.score_only:
+            from challenge import challenge
+
+            evaluate(engine, challenge(), out / "challenge.json")
+            evaluate(engine, groups["test"], out / "test.json")
+        else:
+            store(engine, out)
 
 
 def validate(label):
@@ -143,13 +146,21 @@ if __name__ == "__main__":
     logging.set_verbosity_error()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("label")
-    p.add_argument("--source", choices=["nemotron", "core", "reference"])
+    p.add_argument(
+        "--source",
+        choices=["nemotron", "core", "reference", "dense", "nemotron_shared"],
+    )
     p.add_argument("--seed", type=int, default=1917)
     p.add_argument("--rank", type=int, default=8)
     p.add_argument("--batch", type=int, default=24)
     p.add_argument("--lr", type=float, default=0.00012)
     p.add_argument("--scale", type=float, default=1.0)
     p.add_argument("--validate", action="store_true")
+    p.add_argument(
+        "--score-only",
+        action="store_true",
+        help="Score the merged weights in memory, without saving a checkpoint",
+    )
     args = p.parse_args()
     if not args.label.isidentifier() or args.label in (
         "student",

@@ -1,0 +1,17 @@
+#!/bin/bash
+# Additional 14B and 120B teacher comparisons using only mutually completed rows.
+set -euo pipefail
+cd "$(dirname "$0")"
+lab=.local/core/teacher_transfer
+for seed in 1917 7093; do
+    for arm in nemotron_shared dense; do
+        if [[ "$arm" == dense && "$seed" == 1917 ]]; then
+            # This arm has its own saved checkpoint from run-transfer.
+            continue
+        fi
+        name="paired_${arm}_${seed}"
+        if ! test -f "$lab/$name/test.json"; then
+            ./torch-run distill_answers.py "$name" --score-only --source "$arm" --seed "$seed" > "$lab/$name.log" 2>&1
+        fi
+    done
+done

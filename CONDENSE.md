@@ -1,6 +1,6 @@
 # Can a 3B student learn what a 120B teacher does better?
 
-The 120B teacher solved 646 of 768 new problems. Its 3.22B student went from 225 to 395 after training on 1,536 teacher answers, closing 40% of the gap. The 2.81 GB file solved 400 on its own. This is a result on four specific skills, with comparisons against other teachers still in progress.
+The 2.81 GB student solved 376 of the 646 questions its 120B teacher got right and missed 270. It answered 24 questions the teacher missed. This is partial transfer. The student still falls well short of equivalent reasoning, even on this narrow test.
 
 ## First results
 

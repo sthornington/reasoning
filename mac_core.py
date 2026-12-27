@@ -68,7 +68,7 @@ class Endpoint:
 
 
 @contextlib.contextmanager
-def server(model, executable="llama-server", slots=1, log=None):
+def server(model, executable="llama-server", slots=1, log=None, context_per_slot=512):
     if not Path(model).is_file():
         raise FileNotFoundError(model)
     if not shutil.which(executable):
@@ -92,7 +92,7 @@ def server(model, executable="llama-server", slots=1, log=None):
         "-np",
         str(slots),
         "-c",
-        str(max(slots * 512, 4096)),
+        str(max(slots * context_per_slot, 4096)),
         "--no-webui",
         "--no-warmup",
     ]

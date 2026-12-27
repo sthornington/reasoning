@@ -240,3 +240,22 @@ uv pip install --target .local/gguf-deps --python-version 3.12 --no-deps sentenc
 ```
 
 Both GGUF evaluations check the token sequence of a fixed probe before scoring. The small model uses the same retrieval function in both inference runtimes. The portable directory has a hard link to the tested model to avoid another large copy. Copy the directory to a separate computer before changing the contents of the model file.
+
+## Teacher comparisons and harder checks
+
+The [aggregate table](reports/transfer.md) includes two separate comparisons. The first fits a student to its own answers, the 120B answers and synthetic answer keys on 1,536 prompts. The second uses the 1,534 prompts where the 14B teacher also produced a complete answer. Run `./run-transfer` before `./teacher-pair`. The second command evaluates the additional students in memory. Then run the following after both GGUF exports exist.
+
+```bash
+./teacher-pair
+./torch-run challenge.py
+./torch-run challenge.py from_dense
+flock .local/gpu.lock python3 challenge.py mac
+flock .local/gpu.lock python3 challenge.py mac_base
+python3 teacher_report.py
+flock .local/gpu.lock python3 research_audit.py mac
+flock .local/gpu.lock python3 research_audit.py mac_base
+python3 research_audit.py report
+python3 publish.py
+```
+
+The last audit compares independent retrieval on the earlier pilot questions with the saved 120B teacher generations. It requires the original direct and staged teacher runs. The weight experiment transplants learned query and value matrices into the unmodified starting checkpoint, tests both members of each question pair and checks that restoring the original weights restores the original outputs. All model files and records with individual predictions remain local.
