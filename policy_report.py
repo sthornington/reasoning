@@ -6,6 +6,9 @@ from statistics import mean
 from evidence_policy import ACTIONS, LIMIT, ROOT, TESTS, cases, protocol, rollup
 from infer import path_for
 from policy_cross import summary as cross_summary
+from policy_geometry import ARMS as GEOMETRY_ARMS
+from policy_geometry import OUT as GEOMETRY
+from policy_geometry import name as adjusted
 from policy_intervention import ARMS as MOVES
 from policy_intervention import SCAN, candidate
 from policy_train import ARMS, student, trained
@@ -18,6 +21,9 @@ from width_study import SEEDS, parent, read
 NAMES = {
     "soft": "Teacher probabilities",
     "keys": "Key",
+    "short": "Key, smaller step",
+    "long": "Probabilities, larger step",
+    "middle": "Combined directions",
     "shuffled": "Within-label shuffle",
     "hard": "Teacher choice",
     "top": "Transfer selected six",
@@ -46,6 +52,8 @@ def models():
         yield name(seed, "uniform"), f"2.63B even · {seed}"
         for arm in ARMS:
             yield trained(seed, arm), f"{NAMES[arm]} · {seed}"
+        for arm in GEOMETRY_ARMS:
+            yield adjusted(seed, arm), f"{NAMES[arm]} · {seed}"
         for arm in MOVES:
             yield candidate(seed, arm), f"{NAMES[arm]} · {seed}"
 
@@ -199,11 +207,20 @@ def compare(verified):
     for seed in SEEDS:
         soft = trained(seed, "soft")
         top = candidate(seed, "top")
+        short = adjusted(seed, "short")
         for a, b, title in [
             (student(seed), soft, "Probabilities vs starting student"),
             (trained(seed, "keys"), soft, "Probabilities vs key"),
             (trained(seed, "hard"), soft, "Probabilities vs teacher choice"),
             (trained(seed, "shuffled"), soft, "Probabilities vs shuffle"),
+            (trained(seed, "keys"), short, "Smaller step vs original key"),
+            (soft, short, "Key vs probabilities at shorter length"),
+            (
+                trained(seed, "keys"),
+                adjusted(seed, "long"),
+                "Probabilities vs key at longer length",
+            ),
+            (short, adjusted(seed, "middle"), "Combined vs smaller key step"),
             (trained(seed, "shuffled"), top, "Six selected vs shuffle"),
             (candidate(seed, "random"), top, "Six selected vs random"),
             (candidate(seed, "norm"), top, "Six selected vs largest"),
@@ -226,6 +243,55 @@ def compare(verified):
         "| Comparison | Gained | Lost | Net points | 95% interval |",
         "|---|---:|---:|---:|---:|",
         *lines,
+        "",
+    ]
+
+
+def weight_changes():
+    rows = []
+    for seed in SEEDS:
+        path = GEOMETRY / str(seed) / "geometry.json"
+        if not path.is_file():
+            continue
+        data = read(path)
+        sources = {
+            "student": student(seed),
+            **{k: trained(seed, k) for k in ("soft", "keys")},
+        }
+        parents = {
+            k: read(LAB / v / "export.json")["digest"] for k, v in sources.items()
+        }
+        if data["parents"] != {**parents, "seed": seed}:
+            raise ValueError("Geometry sources changed")
+        orig = data["original"]
+        for k in ("soft", "keys"):
+            a, b = (1, orig["cosine"]) if k == "soft" else (orig["cosine"], 1)
+            rows.append(
+                f"| {NAMES[k]} · {seed} | {orig[k]:.5f} | – | – | {a:.3f} | {b:.3f} |"
+            )
+        for arm in GEOMETRY_ARMS:
+            edit = data["edits"][arm]
+            recipe = read(LAB / adjusted(seed, arm) / "policy.json")
+            if (
+                recipe["parents"] != data["parents"]
+                or recipe["distance"] != edit
+                or recipe["arm"] != arm
+                or recipe["source"] != parents["student"]
+            ):
+                raise ValueError("Geometry export changed")
+            rows.append(
+                f"| {NAMES[arm]} · {seed} | {edit['observed']:.5f} | {edit['target']:.5f} | {edit['relative_error']:.3%} | {edit['soft']:.3f} | {edit['keys']:.3f} |"
+            )
+    if not rows:
+        return []
+    return [
+        "## Does the size of the weight change explain the difference?",
+        "",
+        "Length is the Euclidean distance from the starting student across all query and value weights. Each update is rescaled toward the length of the other. We also add their unit vectors and aim for the shorter length. The scale is selected by distance after BF16 rounding, without consulting any answers. Error measures the residual mismatch. A cosine of one means the direction is unchanged. Rounding can alter both length and direction.",
+        "",
+        "| Model | Length | Target | Error | Cosine to probabilities | Cosine to key |",
+        "|---|---:|---:|---:|---:|---:|",
+        *rows,
         "",
     ]
 
@@ -267,7 +333,7 @@ def scan_table():
 def costs():
     from loop_tasks import puzzles
     from subtraction import ROOT as SUB
-    from subtraction_report import joint_outcomes
+    from subtraction_report import hiking_families
     from teacher_report import paired_questions, scores
     from training_sets import sets
     from width_report import grounded, lost
@@ -290,21 +356,22 @@ def costs():
             routes = read(folder / "fresh.json")
             qs = puzzles("fresh")
             tests = [
+                hiking_families(
+                    SUB / model if model == source else ROOT / model,
+                    "" if model == source else "hike-",
+                )[0],
                 scores(read(folder / "previous.json"), sets()["dev"]),
                 grounded(folder / "decisions.json", "dev"),
                 paired_questions(qs, scores(routes, qs))[0],
             ]
             if model == source:
                 reference = tests
-                hike = joint_outcomes(SUB / model)[0]
-            else:
-                hike = joint_outcomes(ROOT / model, "hike-")[0]
             changes = " | ".join(
                 f"{sum(r.values())} | {lost(a, r)}"
                 for a, r in zip(reference, tests, strict=True)
             )
             lines.append(
-                f"| {title} | {hike} | {changes} | {data['parameters'] / 1e9:.3f} | {data['bytes'] / 1e9:.3f} | {routes['single_ms']:.1f} | {routes['peak_gib']:.2f} |"
+                f"| {title} | {changes} | {data['parameters'] / 1e9:.3f} | {data['bytes'] / 1e9:.3f} | {routes['single_ms']:.1f} | {routes['peak_gib']:.2f} |"
             )
     if not lines:
         return []
@@ -313,8 +380,8 @@ def costs():
         "",
         "The first row for each seed is the starting student. Lost counts individual successes of this student that a trained model misses. Latency is median one-token routing time. Memory is peak GPU allocation in the routing test. These development checks reuse previous cases.",
         "",
-        "| Model | Hiking / 192 | Reason / 283 | Lost | Archive / 120 | Lost | Routes / 320 | Lost | Params B | GB | ms | GiB |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | Hiking / 192 | Lost | Reason / 283 | Lost | Archive / 120 | Lost | Routes / 320 | Lost | Params B | GB | ms | GiB |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
         "",
     ]
@@ -451,6 +518,11 @@ def results():
     for tag in TESTS:
         out += table(tag)
     out += (
-        cross_summary(models()) + scan_table() + costs() + public_transfer() + longer()
+        weight_changes()
+        + cross_summary(models())
+        + scan_table()
+        + costs()
+        + public_transfer()
+        + longer()
     )
     return "\n".join(out).rstrip() + "\n"

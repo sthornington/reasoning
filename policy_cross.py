@@ -8,6 +8,8 @@ from evidence_policy import COUNTS, DOMAINS, LIMIT, ROOT, RULE, TESTS, Decision,
 from host_snapshot import fingerprint
 from infer import path_for
 from inquiry import write
+from policy_geometry import ARMS as GEOMETRY_ARMS
+from policy_geometry import name as adjusted
 from policy_train import student, trained
 from route_transfer import load_checked
 from skills_probe import digest
@@ -130,6 +132,7 @@ def models(seed):
     return (
         student(seed),
         *(trained(seed, arm) for arm in ("soft", "keys", "shuffled", "hard")),
+        *(adjusted(seed, arm) for arm in GEOMETRY_ARMS),
     )
 
 

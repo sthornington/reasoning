@@ -167,8 +167,9 @@ def rescue_table(stable, labels):
     ]
 
 
-def joint_outcomes(directory, prefix=""):
-    complete = after = single = 0
+def hiking_families(directory, prefix=""):
+    complete = {}
+    after = single = 0
     for split in EVAL:
         questions = tasks(split)
         data = read(directory / f"{prefix}{split}.json")
@@ -176,7 +177,7 @@ def joint_outcomes(directory, prefix=""):
         predictions = {r["uid"]: r["pred"].strip() for r in data["rows"] if r["done"]}
         for i, (total, a, b, delta) in enumerate(inputs()[split]):
             group = questions[4 * i : 4 * i + 4]
-            complete += all(correct[q.uid] for q in group)
+            complete[split, i] = all(correct[q.uid] for q in group)
             for question, amount in zip(group[:2], (b, b + delta), strict=True):
                 after += correct[question.uid]
                 single += predictions.get(question.uid) in {
@@ -184,6 +185,11 @@ def joint_outcomes(directory, prefix=""):
                     str(total - amount),
                 }
     return complete, after, single
+
+
+def joint_outcomes(directory, prefix=""):
+    complete, after, single = hiking_families(directory, prefix)
+    return sum(complete.values()), after, single
 
 
 def swaps():

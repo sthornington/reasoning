@@ -7,6 +7,8 @@ import subprocess
 from evidence_policy import ROOT
 from host_snapshot import fingerprint
 from inquiry import write
+from policy_geometry import ARMS as GEOMETRY_ARMS
+from policy_geometry import name as adjusted
 from policy_train import student, trained
 from research_trial import OUT, Remote, serve_engine, trial
 from route_transfer import load_checked
@@ -23,6 +25,7 @@ def models(seed):
         trained(seed, "keys"),
         trained(seed, "shuffled"),
         trained(seed, "hard"),
+        *(adjusted(seed, arm) for arm in GEOMETRY_ARMS),
     )
 
 

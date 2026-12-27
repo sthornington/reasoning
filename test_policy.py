@@ -8,11 +8,41 @@ import torch
 from evidence_policy import ACTIONS, COUNTS, TESTS, cases, rollup
 from policy_budget import panel, selected
 from policy_cross import effects, projects, score
+from policy_geometry import direction, geometry, match, rounded
 from policy_intervention import choose, margins
 from policy_train import loss_function, targets
 
 
 class PolicyTests(unittest.TestCase):
+    def test_matched_changes(self):
+        torch.manual_seed(545)
+        base = [torch.randn(31, 29, dtype=torch.bfloat16) for _ in range(3)]
+        a = [torch.randn_like(x.float()) * 0.05 for x in base]
+        b = [torch.randn_like(x.float()) * 0.08 for x in base]
+        g = geometry(a, b)
+        self.assertTrue(-1 < g["cosine"] < 1)
+        for arm, key in (("short", "soft"), ("long", "keys"), ("middle", "soft")):
+            move, r = direction(a, b, arm)
+            self.assertEqual(g[key], r)
+            measure = match(base, move, r)
+            outputs = [
+                rounded(x, d, measure["gain"]) for x, d in zip(base, move, strict=True)
+            ]
+            observed = (
+                torch.cat(
+                    [
+                        (x.float() - y.float()).flatten()
+                        for x, y in zip(base, outputs, strict=True)
+                    ]
+                )
+                .norm()
+                .item()
+            )
+            self.assertAlmostEqual(measure["observed"], observed, places=5)
+            self.assertLess(measure["relative_error"], 0.001)
+        with self.assertRaises(ValueError):
+            match([torch.ones(2)], [torch.zeros(2)], 1)
+
     def test_multiplying_surface_forms_never_changes_the_answer(self):
         from collections import defaultdict
 

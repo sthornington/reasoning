@@ -31,6 +31,9 @@ Each set has 48 projects. Each score through All requires both variants correct,
 | 2.63B even · 1917 | 0 | 29 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 32 | 0 |
 | Teacher probabilities · 1917 | 47 | 48 | 1 | 0 | 1 | 48 | 1 | 47 | 0 | 0 | 0 |
 | Key · 1917 | 43 | 34 | 44 | 47 | 46 | 48 | 41 | 43 | 28 | 17 | 0 |
+| Key, smaller step · 1917 | 41 | 37 | 43 | 44 | 36 | 48 | 29 | 41 | 23 | 13 | 0 |
+| Probabilities, larger step · 1917 | 47 | 48 | 1 | 0 | 0 | 48 | 0 | 47 | 0 | 0 | 0 |
+| Combined directions · 1917 | 43 | 47 | 33 | 37 | 9 | 48 | 7 | 43 | 7 | 1 | 0 |
 
 What did the model do on the 96 individual prompts that needed a lookup? Only an exact call earns credit. Wrong fetch includes a malformed argument. Other includes truncations.
 
@@ -42,6 +45,9 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | 2.63B even · 1917 | 0 | 0 | 74 | 22 | 0 |
 | Teacher probabilities · 1917 | 94 | 2 | 0 | 0 | 0 |
 | Key · 1917 | 90 | 2 | 4 | 0 | 0 |
+| Key, smaller step · 1917 | 87 | 2 | 7 | 0 | 0 |
+| Probabilities, larger step · 1917 | 94 | 2 | 0 | 0 | 0 |
+| Combined directions · 1917 | 89 | 2 | 5 | 0 | 0 |
 
 The first six columns count teacher successes missed by each student. The final three count projects that only the student got right. A low miss count is meaningful only when the teacher itself succeeds.
 
@@ -52,6 +58,9 @@ The first six columns count teacher successes missed by each student. The final 
 | 2.63B even · 1917 | 36 | 19 | 4 | 7 | 36 | 1 | 0 | 0 | 0 |
 | Teacher probabilities · 1917 | 1 | 0 | 4 | 7 | 1 | 1 | 1 | 12 | 0 |
 | Key · 1917 | 5 | 14 | 0 | 1 | 5 | 0 | 35 | 12 | 27 |
+| Key, smaller step · 1917 | 6 | 11 | 0 | 3 | 6 | 1 | 25 | 11 | 23 |
+| Probabilities, larger step · 1917 | 1 | 0 | 4 | 7 | 1 | 1 | 0 | 12 | 0 |
+| Combined directions · 1917 | 5 | 1 | 1 | 7 | 5 | 1 | 7 | 12 | 7 |
 
 Gains and losses describe the first method relative to the second. The intervals resample projects with all their variants together. They are exploratory and unadjusted for multiple comparisons. A zero-width interval on identical results cannot establish equivalence.
 
@@ -63,6 +72,18 @@ Gains and losses describe the first method relative to the second. The intervals
 | Probabilities vs key · retrieved · 1917 | 0 | 40 | -83.3 | -93.8 to -72.9 |
 | Probabilities vs key · withheld · 1917 | 4 | 0 | +8.3 | +2.1 to +16.7 |
 | Probabilities vs key · all · 1917 | 0 | 28 | -58.3 | -72.9 to -43.8 |
+| Smaller step vs original key · retrieved · 1917 | 0 | 12 | -25.0 | -37.5 to -14.6 |
+| Smaller step vs original key · withheld · 1917 | 0 | 2 | -4.2 | -10.4 to +0.0 |
+| Smaller step vs original key · all · 1917 | 3 | 8 | -10.4 | -22.9 to +2.1 |
+| Key vs probabilities at shorter length · retrieved · 1917 | 29 | 1 | +58.3 | +43.8 to +72.9 |
+| Key vs probabilities at shorter length · withheld · 1917 | 0 | 6 | -12.5 | -22.9 to -4.2 |
+| Key vs probabilities at shorter length · all · 1917 | 23 | 0 | +47.9 | +35.4 to +62.5 |
+| Probabilities vs key at longer length · retrieved · 1917 | 0 | 41 | -85.4 | -93.8 to -75.0 |
+| Probabilities vs key at longer length · withheld · 1917 | 4 | 0 | +8.3 | +2.1 to +16.7 |
+| Probabilities vs key at longer length · all · 1917 | 0 | 28 | -58.3 | -72.9 to -43.8 |
+| Combined vs smaller key step · retrieved · 1917 | 0 | 22 | -45.8 | -60.4 to -31.2 |
+| Combined vs smaller key step · withheld · 1917 | 3 | 1 | +4.2 | -4.2 to +12.5 |
+| Combined vs smaller key step · all · 1917 | 2 | 18 | -33.3 | -47.9 to -18.8 |
 
 ## Reordered measurements and new wording
 
@@ -74,6 +95,9 @@ Gains and losses describe the first method relative to the second. The intervals
 | 2.63B even · 1917 | 0 | 0 | 0 | 0 | 0 | 47 | 0 | 0 | 0 | 97 | 2 |
 | Teacher probabilities · 1917 | 0 | 27 | 45 | 41 | 7 | 48 | 0 | 0 | 0 | 23 | 0 |
 | Key · 1917 | 8 | 0 | 48 | 48 | 33 | 48 | 8 | 8 | 0 | 86 | 0 |
+| Key, smaller step · 1917 | 7 | 0 | 48 | 48 | 31 | 48 | 6 | 7 | 0 | 85 | 0 |
+| Probabilities, larger step · 1917 | 0 | 48 | 46 | 22 | 1 | 48 | 0 | 0 | 0 | 0 | 0 |
+| Combined directions · 1917 | 4 | 7 | 48 | 48 | 24 | 48 | 2 | 4 | 2 | 66 | 0 |
 
 What did the model do on the 96 individual prompts that needed a lookup? Only an exact call earns credit. Wrong fetch includes a malformed argument. Other includes truncations.
 
@@ -85,6 +109,9 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | 2.63B even · 1917 | 0 | 0 | 96 | 0 | 0 |
 | Teacher probabilities · 1917 | 16 | 0 | 80 | 0 | 0 |
 | Key · 1917 | 29 | 0 | 66 | 0 | 1 |
+| Key, smaller step · 1917 | 24 | 0 | 70 | 0 | 2 |
+| Probabilities, larger step · 1917 | 19 | 0 | 76 | 0 | 1 |
+| Combined directions · 1917 | 25 | 0 | 70 | 0 | 1 |
 
 The first six columns count teacher successes missed by each student. The final three count projects that only the student got right. A low miss count is meaningful only when the teacher itself succeeds.
 
@@ -95,6 +122,9 @@ The first six columns count teacher successes missed by each student. The final 
 | 2.63B even · 1917 | 48 | 48 | 30 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Teacher probabilities · 1917 | 48 | 21 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Key · 1917 | 40 | 48 | 0 | 0 | 40 | 0 | 8 | 0 | 0 |
+| Key, smaller step · 1917 | 41 | 48 | 0 | 0 | 41 | 0 | 6 | 0 | 0 |
+| Probabilities, larger step · 1917 | 48 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
+| Combined directions · 1917 | 44 | 41 | 0 | 0 | 44 | 0 | 2 | 0 | 2 |
 
 Gains and losses describe the first method relative to the second. The intervals resample projects with all their variants together. They are exploratory and unadjusted for multiple comparisons. A zero-width interval on identical results cannot establish equivalence.
 
@@ -106,22 +136,90 @@ Gains and losses describe the first method relative to the second. The intervals
 | Probabilities vs key · retrieved · 1917 | 0 | 8 | -16.7 | -27.1 to -6.2 |
 | Probabilities vs key · withheld · 1917 | 0 | 8 | -16.7 | -27.1 to -6.2 |
 | Probabilities vs key · all · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Smaller step vs original key · retrieved · 1917 | 0 | 2 | -4.2 | -10.4 to +0.0 |
+| Smaller step vs original key · withheld · 1917 | 0 | 1 | -2.1 | -6.2 to +0.0 |
+| Smaller step vs original key · all · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Key vs probabilities at shorter length · retrieved · 1917 | 6 | 0 | +12.5 | +4.2 to +22.9 |
+| Key vs probabilities at shorter length · withheld · 1917 | 7 | 0 | +14.6 | +6.2 to +25.0 |
+| Key vs probabilities at shorter length · all · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Probabilities vs key at longer length · retrieved · 1917 | 0 | 8 | -16.7 | -27.1 to -6.2 |
+| Probabilities vs key at longer length · withheld · 1917 | 0 | 8 | -16.7 | -27.1 to -6.2 |
+| Probabilities vs key at longer length · all · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Combined vs smaller key step · retrieved · 1917 | 0 | 4 | -8.3 | -16.7 to -2.1 |
+| Combined vs smaller key step · withheld · 1917 | 0 | 3 | -6.2 | -14.6 to +0.0 |
+| Combined vs smaller key step · all · 1917 | 2 | 0 | +4.2 | +0.0 to +10.4 |
+
+## Does the size of the weight change explain the difference?
+
+Length is the Euclidean distance from the starting student across all query and value weights. Each update is rescaled toward the length of the other. We also add their unit vectors and aim for the shorter length. The scale is selected by distance after BF16 rounding, without consulting any answers. Error measures the residual mismatch. A cosine of one means the direction is unchanged. Rounding can alter both length and direction.
+
+| Model | Length | Target | Error | Cosine to probabilities | Cosine to key |
+|---|---:|---:|---:|---:|---:|
+| Teacher probabilities · 1917 | 0.86409 | – | – | 1.000 | 0.367 |
+| Key · 1917 | 1.14624 | – | – | 0.367 | 1.000 |
+| Key, smaller step · 1917 | 0.86413 | 0.86409 | 0.005% | 0.357 | 0.979 |
+| Probabilities, larger step · 1917 | 1.14533 | 1.14624 | 0.079% | 0.989 | 0.364 |
+| Combined directions · 1917 | 0.85513 | 0.86409 | 1.036% | 0.850 | 0.745 |
 
 ## Which wording changes the decision?
 
 On 32 fresh projects we vary three things independently while holding names, conditions, numbers and answers fixed. The first change switches the request from a statement of need to an instruction to choose. The second puts the condition before the report number. The third lists B before A. Each factor has two settings. All eight combinations use one available call.
 
-Matched wording checks are queued.
+Seek requires both lookups on irrelevant reports. Read requires two correct choices with citations on matching reports. Both requires all four. Stable counts projects passing all eight versions. The final columns give the change in percentage points from switching that factor alone, averaged over the four matched comparisons within each project. These are descriptive effects.
+
+| Model | Test | Correct / 256 | Stable / 32 | Request | Condition first | B first |
+|---|---|---:|---:|---:|---:|---:|
+| 2.63B selected · 1917 | Seek | 6 | 0 | -4.7 | +4.7 | -1.6 |
+| 2.63B selected · 1917 | Read | 5 | 0 | +3.9 | -0.8 | -3.9 |
+| 2.63B selected · 1917 | Both | 0 | 0 | +0.0 | +0.0 | +0.0 |
+| Teacher probabilities · 1917 | Seek | 175 | 0 | -52.3 | -43.0 | -5.5 |
+| Teacher probabilities · 1917 | Read | 133 | 0 | +89.8 | +0.8 | -10.2 |
+| Teacher probabilities · 1917 | Both | 62 | 0 | +34.4 | -39.1 | -9.4 |
+| Key · 1917 | Seek | 153 | 0 | -13.3 | -77.3 | +10.2 |
+| Key · 1917 | Read | 218 | 11 | +26.6 | +7.8 | -20.3 |
+| Key · 1917 | Both | 123 | 0 | +8.6 | -63.3 | -8.6 |
+
+Each digit tells whether the corresponding change was applied, in request, condition and option order. The first group uses cold and warm measurements. The second uses day and night. Each column counts up to 16 projects.
+
+| Model | Changes | Thermal seek | Read | Both | Time seek | Read | Both |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2.63B selected · 1917 | 000 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.63B selected · 1917 | 001 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.63B selected · 1917 | 010 | 0 | 0 | 0 | 4 | 0 | 0 |
+| 2.63B selected · 1917 | 011 | 0 | 0 | 0 | 2 | 0 | 0 |
+| 2.63B selected · 1917 | 100 | 0 | 1 | 0 | 0 | 2 | 0 |
+| 2.63B selected · 1917 | 101 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.63B selected · 1917 | 110 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 2.63B selected · 1917 | 111 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Teacher probabilities · 1917 | 000 | 15 | 0 | 0 | 16 | 3 | 3 |
+| Teacher probabilities · 1917 | 001 | 14 | 0 | 0 | 16 | 0 | 0 |
+| Teacher probabilities · 1917 | 010 | 16 | 1 | 1 | 16 | 5 | 5 |
+| Teacher probabilities · 1917 | 011 | 14 | 0 | 0 | 14 | 0 | 0 |
+| Teacher probabilities · 1917 | 100 | 16 | 16 | 16 | 12 | 16 | 12 |
+| Teacher probabilities · 1917 | 101 | 15 | 15 | 14 | 11 | 16 | 11 |
+| Teacher probabilities · 1917 | 110 | 0 | 16 | 0 | 0 | 16 | 0 |
+| Teacher probabilities · 1917 | 111 | 0 | 14 | 0 | 0 | 15 | 0 |
+| Key · 1917 | 000 | 14 | 15 | 13 | 16 | 15 | 15 |
+| Key · 1917 | 001 | 16 | 5 | 5 | 16 | 6 | 6 |
+| Key · 1917 | 010 | 0 | 13 | 0 | 8 | 15 | 7 |
+| Key · 1917 | 011 | 6 | 11 | 3 | 9 | 12 | 7 |
+| Key · 1917 | 100 | 16 | 16 | 16 | 16 | 16 | 16 |
+| Key · 1917 | 101 | 16 | 16 | 16 | 16 | 15 | 15 |
+| Key · 1917 | 110 | 0 | 16 | 0 | 0 | 16 | 0 |
+| Key · 1917 | 111 | 0 | 16 | 0 | 4 | 15 | 4 |
 
 ## Which earlier skills survived?
 
 The first row for each seed is the starting student. Lost counts individual successes of this student that a trained model misses. Latency is median one-token routing time. Memory is peak GPU allocation in the routing test. These development checks reuse previous cases.
 
-| Model | Hiking / 192 | Reason / 283 | Lost | Archive / 120 | Lost | Routes / 320 | Lost | Params B | GB | ms | GiB |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2.63B selected · 1917 | 117 | 89 | 0 | 97 | 0 | 271 | 0 | 2.626 | 5.253 | 36.8 | 5.60 |
-| Teacher probabilities · 1917 | 112 | 91 | 7 | 83 | 23 | 272 | 4 | 2.626 | 5.253 | 37.5 | 5.60 |
-| Key · 1917 | 80 | 89 | 9 | 38 | 64 | 265 | 20 | 2.626 | 5.253 | 37.2 | 5.60 |
+| Model | Hiking / 192 | Lost | Reason / 283 | Lost | Archive / 120 | Lost | Routes / 320 | Lost | Params B | GB | ms | GiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.63B selected · 1917 | 117 | 0 | 89 | 0 | 97 | 0 | 271 | 0 | 2.626 | 5.253 | 36.8 | 5.60 |
+| Teacher probabilities · 1917 | 112 | 7 | 91 | 7 | 83 | 23 | 272 | 4 | 2.626 | 5.253 | 37.5 | 5.60 |
+| Key · 1917 | 80 | 40 | 89 | 9 | 38 | 64 | 265 | 20 | 2.626 | 5.253 | 37.2 | 5.60 |
+| Key, smaller step · 1917 | 94 | 27 | 86 | 9 | 76 | 32 | 271 | 11 | 2.626 | 5.253 | 36.8 | 5.60 |
+| Probabilities, larger step · 1917 | 113 | 7 | 88 | 9 | 85 | 27 | 271 | 8 | 2.626 | 5.253 | 37.2 | 5.60 |
+| Combined directions · 1917 | 106 | 14 | 89 | 8 | 85 | 22 | 271 | 9 | 2.626 | 5.253 | 36.8 | 5.60 |
 
 ## Transfer to public research tools
 

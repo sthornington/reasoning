@@ -199,6 +199,9 @@ def jobs(seed):
             (LAB / model / "export.json",),
         )
     from policy_cross import job as cross
+    from policy_geometry import ARMS as GEOMETRY_ARMS
+    from policy_geometry import jobs as geometry
+    from policy_geometry import name as adjusted
     from policy_public import job as mcp
     from policy_train import ARMS, student, trained
 
@@ -223,5 +226,9 @@ def jobs(seed):
             yield cross(trained(seed, "soft"))
             yield cross(model)
             yield cross(student(seed))
+            yield from geometry(seed)
         elif arm in ("shuffled", "hard"):
             yield cross(model)
+    for arm in GEOMETRY_ARMS:
+        yield cross(adjusted(seed, arm))
+        yield mcp(adjusted(seed, arm))
