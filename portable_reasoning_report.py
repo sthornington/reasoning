@@ -4,7 +4,7 @@ from followups import row
 from infer import path_for
 from portable_reasoning import BASELINE, checked, destination, variants
 from reasoning_guard import MODES, ROOT
-from reasoning_guard_report import TITLES, outcomes
+from reasoning_guard_report import TITLES, errors, outcomes
 from skills_probe import LAB
 from width_study import read
 
@@ -13,16 +13,27 @@ def units(record, fp, mode):
     return {k: (won, cut) for k, _, won, cut in outcomes(record, fp, mode)}
 
 
+def questions_only(panel):
+    return {uid for k, (hits, _) in panel.items() if k != "game" for uid in hits}
+
+
 def results():
     expense = []
+    questions = []
     performance = []
     comparison = []
     names = [(BASELINE, "Conditional", True), *((n, t, False) for n, t in variants())]
+    references = {
+        mode: units(
+            read(ROOT / "teacher" / (mode + ".json")), path_for("teacher").name, mode
+        )
+        for mode in MODES
+        if (ROOT / "teacher" / (mode + ".json")).is_file()
+    }
     for mode in MODES:
-        ref = ROOT / "teacher" / (mode + ".json")
-        if not ref.exists():
+        if mode not in references:
             continue
-        teacher = units(read(ref), path_for("teacher").name, mode)
+        teacher = references[mode]
         for name, title, cpu in names:
             previous = {}
             origin = ROOT / name / (mode + ".json")
@@ -38,6 +49,31 @@ def results():
                 model = info["spec"]["weights"]
                 cases = units(record, model["sha256"], mode)
                 label = f"{title} · {fmt} · {'CPU' if cpu else 'GPU'}"
+                correct, wrong, other, cuts, _ = errors(record)
+                successes = questions_only(cases)
+                target = questions_only(teacher)
+                kept = [
+                    len(successes & questions_only(references[m]))
+                    if m in references
+                    else "–"
+                    for m in MODES
+                ]
+                questions.append(
+                    row(
+                        label,
+                        mode,
+                        correct,
+                        wrong,
+                        other,
+                        cuts,
+                        len(successes),
+                        len(target - successes),
+                        len(successes - target),
+                        *kept,
+                        sum(len(g["moves"]) == 2 for g in record["games"]),
+                        len(cases["game"][0]),
+                    )
+                )
                 calls = info["measurements"]
                 gpu = info["buffers"]
                 expense.append(
@@ -95,7 +131,17 @@ def results():
     ]
     if not expense:
         return [*lines, "Standalone measurements are pending.", ""]
+    totals = [
+        len(questions_only(references[m])) if m in references else "pending"
+        for m in MODES
+    ]
     lines += [
+        f"Kept direct and Kept long track which of the teacher’s question pairs each student solves. The direct teacher solved {totals[0]} pairs and the deliberating teacher solved {totals[1]}. Only the column matching the student’s mode uses the same response budget. Lost and Student only use that matched budget. The last two columns count games with two legal tests and games won.",
+        "",
+        "| Model | Mode | Right /224 | Wrong in form | Other form | Cut | Pairs /112 | Lost | Student only | Kept direct | Kept long | Two tests | Won /24 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *questions,
+        "",
         "The file column counts the GGUF alone. GPU buffers sum the model, compute and key-value cache allocations reported at startup. RSS is peak resident memory of the server process. These measures can overlap on unified memory. Seconds cover batched completion and decoding calls for the full panel, excluding startup. Tokens include the game calls. We omit timing on resumed panels.",
         "",
         "| Model | Mode | Params B | File GB | Slots | GPU buffers GiB | Server RSS GiB | Seconds | Tokens |",

@@ -73,6 +73,25 @@ class EligibilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             path.grid(x[:-1])
 
+    def test_winner_effect_separates_bias_from_sensitivity(self):
+        import torch
+
+        qs = e.generate()["replicate"]
+        z = torch.zeros(len(qs), 4)
+        z[:, 0] = 7
+        base = path.replication_grid(z)
+        self.assertEqual(base.shape, (24, 2, 2, 4))
+        torch.testing.assert_close(base[..., 2:].mean(-1), torch.zeros(24, 2, 2))
+        for i, q in enumerate(qs):
+            z[i, 0] += (
+                2 if q.gold.startswith("A") else -2 if q.gold.startswith("B") else 99
+            )
+        changed = path.replication_grid(z)
+        torch.testing.assert_close(
+            changed[..., 2:] - base[..., 2:], torch.full((24, 2, 2, 2), 2.0)
+        )
+        torch.testing.assert_close(changed[:1], path.replication_grid(z[:32]))
+
     def test_two_branch_derivatives_and_rollback(self):
         import torch
 
@@ -175,7 +194,10 @@ class EligibilityTests(unittest.TestCase):
         arms = path.arms_for(meta, scores)
 
         def panel(n, mismatch, match):
-            return [[[[mismatch, match]] * 2] * 2 for _ in range(n)]
+            return [
+                [[[mismatch, match] + ([1, 2] if n == 24 else [])] * 2] * 2
+                for _ in range(n)
+            ]
 
         d = {
             "scores": scores,

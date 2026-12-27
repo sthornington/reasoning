@@ -184,6 +184,7 @@ def plan():
     from extended_study import extended_plan
     from history_study import job as history_job
     from history_study import students as history_students
+    from measurement_order import jobs as presentations
     from operand_controls import jobs as operand_controls
     from operand_controls import student_jobs as decision_checks
     from operand_order import jobs as order_jobs
@@ -343,6 +344,8 @@ def plan():
                         fixed.append(argument_scan(seed))
                         fixed.extend(compact_jobs(seed, PATH_EDITS))
                         fixed.extend(button_jobs(seed))
+                        if seed == SEEDS[0]:
+                            fixed.extend(presentations())
                         if seed == SEEDS[0]:
                             fixed.extend(
                                 j for j in portable if j.key.endswith("-deliberating")

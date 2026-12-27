@@ -52,7 +52,7 @@ def screening(seed):
 
 def gaps(panel):
     return [
-        [valid - invalid for order in project for invalid, valid in order]
+        [valid - invalid for order in project for invalid, valid, *_ in order]
         for project in panel
     ]
 
@@ -61,6 +61,47 @@ def difference(left, right):
     return [
         [x - y for x, y in zip(a, b, strict=True)]
         for a, b in zip(gaps(left), gaps(right), strict=True)
+    ]
+
+
+def winner_table(d, names):
+    def paired_changes(first, second):
+        return [
+            [
+                mean(a[o][b][c] - z[o][b][c] for o in range(2) for b in range(2))
+                for c in (2, 3)
+            ]
+            for a, z in zip(first, second, strict=True)
+        ]
+
+    rows = []
+    random = d["groups"]["pathrandom"]["forward"]
+    for name, title in names.items():
+        trial = d["groups"][name]
+        forward = paired_changes(trial["forward"], d["before"])
+        reverse = paired_changes(trial["reverse"], d["wide"])
+        vs = [mean(v) for v in paired_changes(trial["forward"], random)]
+        a, b = map(mean, zip(*forward, strict=True))
+        rows.append(
+            row(
+                title,
+                f"{a:+.2f}",
+                f"{b:+.2f}",
+                f"{(a + b) / 2:+.2f}",
+                f"{(a - b) / 2:+.2f}",
+                sum(min(v) > 0 for v in forward),
+                f"{mean(map(mean, reverse)):+.2f}",
+                f"{mean(vs):+.2f}" if name != "pathrandom" else "–",
+                interval(vs) if name != "pathrandom" else "–",
+            )
+        )
+    return [
+        "The same swaps also test which item wins, after the block selection has been locked. On applicable reports, A and B show the change in the correct letter’s logit margin when each wins. Sensitivity averages the two, canceling constant letter preferences. Bias is half their difference. Both counts projects where the two margins improve on average over order and budget. Reverse measures sensitivity when moving blocks the opposite way. These margins do not score free decisions or citations.",
+        "",
+        "| Group | A | B | Sensitivity | Bias toward A | Both /24 | Reverse | Over random | 95% interval |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        *rows,
+        "",
     ]
 
 
@@ -130,6 +171,7 @@ def path_table(d, seed):
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
         *rows,
         "",
+        *winner_table(d, names),
         "The discovery contributions below are estimates along a joint change in all eligible blocks. Earlier and Last separate prompt positions and average across the four cells. The six wider blocks stay fixed. Layer numbers start at zero.",
         "",
         "| Layer | Q0 | Q1 | R0 | R1 | Minimum | Earlier | Last | Selection |",
@@ -193,6 +235,8 @@ def audit_table():
 
 
 def results():
+    from measurement_order import results as presentation
+
     out = [
         "## Does the order of the question and report matter?",
         "",
@@ -205,4 +249,4 @@ def results():
         out += screening(seed)
         if location(seed).is_file():
             out += path_table(checked(seed), seed)
-    return out + audit_table()
+    return out + presentation() + audit_table()

@@ -150,7 +150,30 @@ Each count is a complete pair or a game. Kept, Gained and Lost compare the same 
 
 We run the same 224 questions and 24 interactive games on standalone GGUF files with llama.cpp on the GB10. The input token IDs come from the native student tokenizer. Every possible game history is covered. The limits are 24 or 768 generated tokens per response, including the end token. The long mode scores only the final answer. The 2.45B conditional CPU run is a separate control without the lookup transplant. It runs alongside the teacher, so timing cannot be compared with the GPU measurements.
 
-Standalone measurements are pending.
+Kept direct and Kept long track which of the teacher’s question pairs each student solves. The direct teacher solved 19 pairs and the deliberating teacher solved 96. Only the column matching the student’s mode uses the same response budget. Lost and Student only use that matched budget. The last two columns count games with two legal tests and games won.
+
+| Model | Mode | Right /224 | Wrong in form | Other form | Cut | Pairs /112 | Lost | Student only | Kept direct | Kept long | Two tests | Won /24 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Conditional · Q4_K_M · CPU | direct | 32 | 145 | 47 | 0 | 4 | 17 | 2 | 2 | 4 | 20 | 0 |
+
+The file column counts the GGUF alone. GPU buffers sum the model, compute and key-value cache allocations reported at startup. RSS is peak resident memory of the server process. These measures can overlap on unified memory. Seconds cover batched completion and decoding calls for the full panel, excluding startup. Tokens include the game calls. We omit timing on resumed panels.
+
+| Model | Mode | Params B | File GB | Slots | GPU buffers GiB | Server RSS GiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Conditional · Q4_K_M · CPU | direct | 2.448 | 1.552 | 4 | – | 3.80 | 605.0 | 1046 |
+
+Each question pair requires two correct replies. Each game requires the full sequence after the two tests. Kept and lost track specific teacher successes at the same limit. Student only counts other successes. Cut counts unfinished individual replies or games.
+
+| Model | Mode | Skill | Units | Teacher | Student | Kept | Lost | Student only | Cut |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Conditional · Q4_K_M · CPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Conditional · Q4_K_M · CPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Conditional · Q4_K_M · CPU | direct | Coordinates | 16 | 9 | 1 | 1 | 8 | 0 | 0 |
+| Conditional · Q4_K_M · CPU | direct | Corrections | 16 | 2 | 2 | 0 | 2 | 2 | 0 |
+| Conditional · Q4_K_M · CPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Conditional · Q4_K_M · CPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Conditional · Q4_K_M · CPU | direct | Grid rule | 16 | 6 | 1 | 1 | 5 | 0 | 0 |
+| Conditional · Q4_K_M · CPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Can the student infer the untested button?
 

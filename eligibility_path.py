@@ -75,6 +75,32 @@ def measure(engine, data):
     return grid(torch.cat([margin(response(engine, b)) for b in data])).cpu()
 
 
+def replication_grid(logits):
+    """Read the winner margins on the same forward pass, after location selection."""
+    import torch
+
+    matching = grid(margin(logits))
+    qs = generate()["replicate"][: len(logits)]
+    if len(qs) != len(logits) or ACTIONS[:2] != ("A", "B"):
+        raise ValueError("Unexpected replication cases")
+    preference = (logits[:, 0] - logits[:, 1]).reshape(-1, 2, 2, 8)
+    cells = [matching]
+    for label, sign in (("A", 1), ("B", -1)):
+        selected = torch.tensor(
+            [q.gold[0] == label for q in qs], device=logits.device
+        ).reshape_as(preference)
+        if not (selected.sum(-1) == 2).all():
+            raise ValueError("Unbalanced winner labels")
+        cells.append(sign * (preference * selected).sum(-1, keepdim=True) / 2)
+    return torch.cat(cells, dim=-1)
+
+
+def replicate(engine, data):
+    import torch
+
+    return replication_grid(torch.cat([response(engine, b) for b in data]).cpu())
+
+
 @contextmanager
 def blend(layers, others, sites, gates, last):
     """Use the same current state for both branches and propagate through both."""
@@ -174,6 +200,12 @@ def info(seed):
         "replicate": protocol("replicate"),
         "points": list(POINTS),
         "selection": "minimum of four signed matching effects",
+        "replication_columns": [
+            "mismatch",
+            "match",
+            "A over B when A wins",
+            "B over A when B wins",
+        ],
         "count": COUNT,
     }
 
@@ -217,7 +249,7 @@ def checked(seed):
         d["wide"],
         *(v[k] for v in d["groups"].values() for k in ("forward", "reverse")),
     ]:
-        if not shape(panel, (24, 2, 2, 2)):
+        if not shape(panel, (24, 2, 2, 4)):
             raise ValueError("Invalid replication grid")
     return d
 
@@ -227,7 +259,7 @@ def replay(engine, seed, arm):
 
     scan = checked(seed)
     with torch.no_grad():
-        actual = measure(engine, prepare(engine.tok, "replicate"))
+        actual = replicate(engine, prepare(engine.tok, "replicate"))
     if scan["groups"][arm]["forward"] != actual.tolist():
         raise RuntimeError("Failed independent weight replay")
     print("Replicated matching scores", arm, len(actual), flush=True)
@@ -257,24 +289,29 @@ def run(seed):
         predicted = grad.sum((-1, -2))
         print("Endpoint MAE", float((observed - predicted).abs().mean()), flush=True)
         data = prepare(left.tok, "replicate")
-        before = measure(left, data)
-        wide = measure(right, data)
+        before = replicate(left, data)
+        wide = replicate(right, data)
         with exchange(layers, donors, list(range(DEPTH))):
-            if not torch.equal(measure(left, data), wide):
+            if not torch.equal(replicate(left, data), wide):
                 raise RuntimeError("Whole swap failed")
         groups = {}
         for arm, indices in arms.items():
             with exchange(layers, donors, indices):
-                f = measure(left, data)
-                r = measure(right, data)
-            if not torch.equal(measure(left, data[:2]), before[:1]) or not torch.equal(
-                measure(right, data[:2]), wide[:1]
-            ):
+                f = replicate(left, data)
+                r = replicate(right, data)
+            if not torch.equal(
+                replicate(left, data[:2]), before[:1]
+            ) or not torch.equal(replicate(right, data[:2]), wide[:1]):
                 raise RuntimeError("Block swap rollback failed")
             groups[arm] = {"forward": f.tolist(), "reverse": r.tolist()}
-            print("Measured", arm, float((f - before).diff(dim=3).mean()), flush=True)
-        if not torch.equal(measure(left, data), before) or not torch.equal(
-            measure(right, data), wide
+            print(
+                "Measured",
+                arm,
+                float((f - before)[..., :2].diff(dim=3).mean()),
+                flush=True,
+            )
+        if not torch.equal(replicate(left, data), before) or not torch.equal(
+            replicate(right, data), wide
         ):
             raise RuntimeError("Panel rollback failed")
     if fingerprint(left.model) != a or fingerprint(right.model) != b:

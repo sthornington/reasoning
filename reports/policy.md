@@ -406,6 +406,14 @@ These development prompts put the question first on twelve projects and the repo
 | 2.45B transplant · 1917 | 145 | 23 | 176 | 0 |
 | 1.96B transplant · 1917 | 26 | 59 | 3 | 89 |
 
+### Which presentation changes affect the winner?
+
+Each of the same 24 projects is shown in all twelve combinations of three phrasings, two question positions and two item orders. We keep one requested period and one call budget per project, balanced across the panel. Change one digit to reverse the true winner. Also repeat the change on an irrelevant report, where the required lookup or abstention stays fixed. These are post hoc direct-mode diagnostics on earlier test projects.
+
+Each row has 24 reversal pairs and 24 fixed pairs. Repeat counts picking the same winner twice on applicable evidence. Both requires all four decisions and any required citations. Lost and Gained compare reversals with A listed first while keeping the wording and question position fixed. Teacher only counts reversal successes that a student misses in the same setting.
+
+Measurements are pending.
+
 ## Does the size of the weight change explain the difference?
 
 Length is the Euclidean distance from the starting student across all query and value weights. Each update is rescaled toward the length of the other. We also add their unit vectors and aim for the shorter length. The scale is selected by distance after BF16 rounding, without consulting any answers. Error measures the residual mismatch. A cosine of one means the direction is unchanged. Rounding can alter both length and direction.

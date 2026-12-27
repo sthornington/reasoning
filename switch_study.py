@@ -248,6 +248,14 @@ if __name__ == "__main__":
     )
     a = p.parse_args()
     if a.name == "teacher":
-        teacher()
+        from measurement_order import jobs as presentations
+        from measurement_order import run as presentation
+        from teach_large import LargeTeacher
+
+        loaded = LargeTeacher(context=1536, memory_fraction=0.695)
+        follow = next(presentations())
+        if not follow.marker.exists() and all(f.is_file() for f in follow.requires):
+            presentation("teacher", loaded)
+        teacher(loaded)
     else:
         student(a.name)
