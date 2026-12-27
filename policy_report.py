@@ -5,6 +5,7 @@ from statistics import mean
 
 from evidence_policy import ACTIONS, LIMIT, ROOT, TESTS, cases, protocol, rollup
 from infer import path_for
+from policy_cross import summary as cross_summary
 from policy_intervention import ARMS as MOVES
 from policy_intervention import SCAN, candidate
 from policy_train import ARMS, student, trained
@@ -385,6 +386,52 @@ def longer():
     ]
 
 
+def public_transfer():
+    from followups import checked, comparison, row, wins
+    from policy_public import OUT, label, verify
+
+    available = {"teacher": "120B direct"}
+    for model, title in models():
+        path = OUT / label(model) / "complete.json"
+        if not path.exists():
+            continue
+        if read(path)["model"] != verify(model):
+            raise ValueError("MCP model changed")
+        available[label(model)] = title
+    lines = []
+    for mode in ("independent", "supplied", "staged"):
+        for title, rows, reference in checked(OUT, mode, available):
+            if reference is None:
+                raise ValueError("Missing MCP teacher reference")
+            lines.append(
+                row(
+                    mode.title(),
+                    title,
+                    *[
+                        "Given" if mode == "supplied" else len(wins(rows, k))
+                        for k in ("facts", "web")
+                    ],
+                    len(wins(rows)),
+                    len(wins(rows, paired=True)),
+                    *comparison(rows, reference, True),
+                )
+            )
+    if not lines:
+        return []
+    return [
+        "## Transfer to public research tools",
+        "",
+        "This is the earlier [two-source research test](reports/cognition.md), with no training on this protocol in the current experiment. Each model must find the exhibit card in the local facts database, request the corresponding monthly measurement from the [USGS earthquake catalog](https://earthquake.usgs.gov/fdsnws/event/1/) and answer both comparison questions. We check that the source snapshot matches the teacher’s and keep the returned sources in the private record.",
+        "",
+        "Independent requires the model to choose and use both MCP tools and cite the card and measurement. Supplied provides both sources. Staged delegates tool selection to the controller and requires only a final yes or no from the model after it supplies the two arguments. Its scores do not measure autonomous search. Single decisions are out of 24, pairs out of 12.",
+        "",
+        "| Mode | Model | Card | Month | Decisions | Pairs | Teacher only | Student only |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
 def results():
     out = [
         "# Can a compressed model learn when to look up evidence?",
@@ -403,5 +450,7 @@ def results():
     ]
     for tag in TESTS:
         out += table(tag)
-    out += scan_table() + costs() + longer()
+    out += (
+        cross_summary(models()) + scan_table() + costs() + public_transfer() + longer()
+    )
     return "\n".join(out).rstrip() + "\n"

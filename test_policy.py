@@ -7,11 +7,35 @@ import torch
 
 from evidence_policy import ACTIONS, COUNTS, TESTS, cases, rollup
 from policy_budget import panel, selected
+from policy_cross import effects, projects, score
 from policy_intervention import choose, margins
 from policy_train import loss_function, targets
 
 
 class PolicyTests(unittest.TestCase):
+    def test_multiplying_surface_forms_never_changes_the_answer(self):
+        from collections import defaultdict
+
+        qs = projects()
+        old = {q.name for tag in COUNTS for q in cases(tag)}
+        self.assertTrue(old.isdisjoint(q.name for q in qs))
+        self.assertEqual(len(qs), 1024)
+        self.assertEqual(len({q.user for q in qs}), len(qs))
+        grouped = defaultdict(set)
+        rows = []
+        for q in qs:
+            tag, i, cell, role, bit = q.uid.split("-")
+            grouped[tag, i, role, bit].add(
+                (q.gold, q.name, tuple(sorted(re.findall(r"\d+", q.user))))
+            )
+            self.assertEqual(q.user.startswith("For project"), cell[0] == "1")
+            self.assertEqual("measurements, report" in q.user, cell[1] == "1")
+            self.assertEqual(q.user.index(" B ") < q.user.index(" A "), cell[2] == "1")
+            rows.append({"uid": q.uid, "text": q.gold, "done": cell[1] == "1"})
+        self.assertTrue(all(len(g) == 1 for g in grouped.values()))
+        change = effects(score(qs, rows), "both")
+        self.assertEqual(change, [[0.0] * 32, [1.0] * 32, [0.0] * 32])
+
     def test_interaction_subtracts_main_effects(self):
         values = torch.zeros(2, 2, 2, 2, 4)
         sign = torch.tensor([1, -1])

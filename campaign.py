@@ -119,6 +119,7 @@ def plan():
     from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
     from policy_budget import jobs as budget_jobs
+    from policy_cross import job as cross_job
     from policy_intervention import jobs as policy_scan
     from redistribute import LARGER
     from redistribute import jobs as protection_tasks
@@ -144,6 +145,7 @@ def plan():
                 fixed.extend(policy_jobs(seed))
                 fixed.extend(policy_scan(seed))
                 if seed == SEEDS[0]:
+                    fixed.append(cross_job("teacher"))
                     fixed.append(next(budget_jobs(seed)))
             if job.key == f"screen-narrow_{seed}_5120_energy_keys":
                 fixed.extend(

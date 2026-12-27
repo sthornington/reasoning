@@ -198,6 +198,8 @@ def jobs(seed):
             ("./torch-run", "policy_eval.py", model),
             (LAB / model / "export.json",),
         )
+    from policy_cross import job as cross
+    from policy_public import job as mcp
     from policy_train import ARMS, student, trained
 
     for arm in ARMS:
@@ -214,3 +216,12 @@ def jobs(seed):
             ("./torch-run", "policy_eval.py", model),
             (LAB / model / "policy.json",),
         )
+        if arm == "soft":
+            yield mcp(student(seed))
+        yield mcp(model)
+        if arm == "keys":
+            yield cross(trained(seed, "soft"))
+            yield cross(model)
+            yield cross(student(seed))
+        elif arm in ("shuffled", "hard"):
+            yield cross(model)

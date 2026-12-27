@@ -1,0 +1,108 @@
+"""Run the frozen MCP benchmark with an offline student, preserving the teacher snapshot."""
+
+import argparse
+import asyncio
+import subprocess
+
+from evidence_policy import ROOT
+from host_snapshot import fingerprint
+from inquiry import write
+from policy_train import student, trained
+from research_trial import OUT, Remote, serve_engine, trial
+from route_transfer import load_checked
+from skills_probe import LAB
+from width_study import SEEDS, read
+
+MODES = ("independent", "supplied", "staged")
+
+
+def models(seed):
+    return (
+        student(seed),
+        trained(seed, "soft"),
+        trained(seed, "keys"),
+        trained(seed, "shuffled"),
+        trained(seed, "hard"),
+    )
+
+
+def label(model):
+    return "directory_" + model
+
+
+def verify(model):
+    current = read(LAB / model / "export.json")["digest"]
+    if current != read(ROOT / model / "complete.json")["model"]:
+        raise ValueError("Different checkpoint")
+    return current
+
+
+def worker(model):
+    engine, identity = load_checked(model)
+    if identity != verify(model):
+        raise RuntimeError("Wrong model")
+    serve_engine(engine)
+    if fingerprint(engine.model) != identity:
+        raise RuntimeError("Engine altered weights")
+
+
+def run(model):
+    identity = verify(model)
+    folder = OUT / label(model)
+    config = {
+        "model": identity,
+        "snapshots": {
+            mode: read(OUT / "teacher" / f"{mode}.json")["digest"] for mode in MODES
+        },
+    }
+    path = folder / "protocol.json"
+    if path.exists() and read(path) != config:
+        raise RuntimeError("Snapshot changed")
+    write(path, config)
+    with subprocess.Popen(
+        ["./torch-run", "policy_public.py", model, "--worker"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        text=True,
+    ) as process:
+        remote = Remote(process)
+        if remote.receive() != "READY":
+            raise RuntimeError("Model unavailable")
+        try:
+            asyncio.run(trial(remote, label(model)))
+        finally:
+            remote.send("END")
+            for line in process.stdout:
+                print(line, end="", flush=True)
+            if process.wait():
+                raise RuntimeError("Model exited before verifying rollback")
+    for mode in MODES:
+        reference = read(OUT / "teacher" / f"{mode}.json")
+        data = read(folder / f"{mode}.json")
+        if data["digest"] != reference["digest"] or [
+            r["uid"] for r in data["rows"]
+        ] != [r["uid"] for r in reference["rows"]]:
+            raise ValueError("Different evidence or questions")
+    write(folder / "complete.json", config)
+
+
+def job(model):
+    from campaign import Work
+
+    return Work(
+        f"mcp-{model}",
+        OUT / label(model) / "complete.json",
+        (".local/research-tools/bin/python", "-u", "policy_public.py", model),
+        (
+            ROOT / model / "complete.json",
+            *(OUT / "teacher" / f"{mode}.json" for mode in MODES),
+        ),
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("model", choices=[m for seed in SEEDS for m in models(seed)])
+    p.add_argument("--worker", action="store_true")
+    args = p.parse_args()
+    (worker if args.worker else run)(args.model)
