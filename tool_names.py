@@ -66,8 +66,8 @@ def run(name):
     write(folder / "complete.json", meta)
 
 
-def run_session(name, meta, study):
-    cmd = (
+def run_session(name, meta, study, *, command=None):
+    cmd = command or (
         ["./vllm-run", "memory_watch.py", "tool_names.py", name, "--worker"]
         if name == "teacher"
         else ["./torch-run", "policy_public.py", name, "--worker"]

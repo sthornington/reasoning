@@ -158,6 +158,8 @@ def plan():
     from binding_joint import jobs as joint_jobs
     from binding_margin import job as margin_job
     from binding_portable import jobs as portable_jobs
+    from compact_transfer import jobs as compact_jobs
+    from compact_transfer import model as compact_model
     from condition_map import jobs as condition_maps
     from condition_study import budgets as condition_budgets
     from condition_study import edited as condition_model
@@ -193,6 +195,8 @@ def plan():
     from subtraction import jobs as sub_tasks
     from subtraction_check import job as recheck
     from subtraction_swap import job as swap
+    from thinking_tools import job as deliberation_job
+    from thinking_tools import students as deliberation_models
     from tool_names import NAMES as commands
     from tool_names import job as compare_commands
     from tool_slots import job as compare_slots
@@ -289,6 +293,17 @@ def plan():
                         fixed.append(compare_slots(condition_model(seed, "placebo")))
                         if seed == SEEDS[0]:
                             fixed.append(compare_slots("teacher"))
+                        fixed.extend(compact_jobs(seed, ("joint",)))
+                        if seed == SEEDS[0]:
+                            fixed.extend(
+                                deploy_lookups(
+                                    ("BF16",), names=(compact_model(seed, "joint"),)
+                                )
+                            )
+                        fixed.append(next(exports(seed, 3072, "conditional")))
+                        fixed.extend(compact_jobs(seed, ("thin",)))
+                        if seed == SEEDS[0]:
+                            fixed.append(deliberation_job("teacher"))
                             fixed.append(condition_teacher())
                             fixed.append(reasoning_job("teacher"))
                             fixed.append(argument_job("teacher"))
@@ -307,6 +322,22 @@ def plan():
                                 ),
                             )
                         )
+                        fixed.extend(compact_jobs(seed, ("reader", "random")))
+                        if seed == SEEDS[0]:
+                            fixed.extend(
+                                deploy_lookups(
+                                    ("BF16",), names=(compact_model(seed, "thin"),)
+                                )
+                            )
+                            fixed.extend(
+                                deploy_lookups(
+                                    ("Q6_K", "Q4_K_M"),
+                                    names=(
+                                        compact_model(seed, "joint"),
+                                        compact_model(seed, "thin"),
+                                    ),
+                                )
+                            )
                         fixed.extend(argument_edits(seed, ("stopearly", "stoprandom")))
                         fixed.extend(budgets[1:2])
                         if seed == SEEDS[0]:
@@ -315,6 +346,13 @@ def plan():
                         fixed.append(argument_scan(seed))
                         fixed.extend(argument_edits(seed, ("teacher", "constant")))
                         fixed.extend(budgets[2:])
+                        fixed.append(next(exports(seed, 3072, "permuted")))
+                        fixed.extend(
+                            compact_jobs(seed, ("null", "thinreader", "thinrandom"))
+                        )
+                        fixed.extend(
+                            deliberation_job(n) for n in deliberation_models(seed)
+                        )
                         fixed.extend(condition_budgets(seed))
                         for arm in ("gain", "placebo", "combined", "combinedrandom"):
                             fixed.append(boundary_test(condition_model(seed, arm)))

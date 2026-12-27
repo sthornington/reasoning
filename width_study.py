@@ -197,8 +197,8 @@ def narrow(seed, width, method, *, profile=None, name=None):
             norm = down.float().square().sum(0)
             energy = norm * gram.diagonal()
             if method in CONDITIONAL:
-                if size != CONDITIONAL_SIZE or profile is not None:
-                    raise ValueError("Conditional pilot uses fixed widths")
+                if size not in (CONDITIONAL_SIZE, 3072) or profile is not None:
+                    raise ValueError("Expected a uniform conditional reduction")
                 keep = choose(down, gram, size, DAMPING, method, seed * 100 + i)
             else:
                 keep = select(

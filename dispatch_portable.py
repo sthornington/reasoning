@@ -6,6 +6,8 @@ from pathlib import Path
 
 from binding import source
 from binding_portable import BINS, FORMATS, SLOTS, buffers, checksum, recipe, weights
+from compact_transfer import models as compact
+from compact_transfer import verify as verify_compact
 from dispatch_study import ROOT, evaluate, protocol, trained
 from evaluate_gguf import check_template
 from inquiry import cases, measure, write
@@ -20,6 +22,7 @@ from width_study import SEEDS, read
 
 BASE = ROOT / "portable"
 NAMES = {source(SEEDS[0]): "Source", trained(SEEDS[0], "keys"): "Mapped keys"}
+COMPACT = {n: t for seed in SEEDS for n, t in compact(seed).items()}
 
 
 def relative(name, fmt):
@@ -33,6 +36,12 @@ def study(name, fmt):
     spec = recipe(name, fmt)
     if read(ROOT / name / "complete.json")["model"] != spec["source"]:
         raise RuntimeError("Different base checkpoint")
+    if name in COMPACT:
+        from tool_slots import FORMATS as wording
+
+        if verify_compact(name) != spec["source"]:
+            raise RuntimeError("Different compressed model")
+        spec["prose"] = digest(wording["Prose"])
     return {
         **spec,
         "snapshots": snapshots,
@@ -60,6 +69,34 @@ async def public(engine, name, fmt, snapshot):
 
     async with connect() as call:
         await assess(engine, call, relative(name, fmt), snapshot=snapshot)
+        if name in COMPACT:
+            from tool_slots import FORMATS as wording
+
+            await assess(
+                engine,
+                call,
+                relative(name, fmt) / "Prose",
+                snapshot=snapshot,
+                instructions=wording["Prose"],
+                include_staged=False,
+            )
+            prose_results(name, fmt)
+
+
+def prose_results(name, fmt):
+    from tool_slots import ROOT as trials
+
+    rows = {}
+    for mode in ("independent", "supplied"):
+        path = mode + ".json"
+        data = read(OUT / relative(name, fmt) / "Prose" / path)
+        native = read(trials / name / "Prose" / path)
+        if data["digest"] != native["digest"] or [r["uid"] for r in data["rows"]] != [
+            r["uid"] for r in native["rows"]
+        ]:
+            raise ValueError("Different evidence or instructions in GGUF test")
+        rows[mode] = data["rows"]
+    return rows
 
 
 def run(name, fmt):
@@ -103,12 +140,16 @@ def run(name, fmt):
     write(out / "complete.json", {**meta, "buffers": usage})
 
 
-def jobs(formats=FORMATS):
+def jobs(formats=FORMATS, *, names=NAMES):
     from campaign import Work
 
     for fmt in formats:
-        for name in NAMES:
+        for name in names:
             deps = [ROOT / name / "complete.json", OUT / label(name) / "complete.json"]
+            if name in COMPACT:
+                from tool_slots import ROOT as trials
+
+                deps.append(trials / name / "complete.json")
             if fmt != "BF16":
                 deps.append(BASE / name / "BF16/complete.json")
             yield Work(
@@ -146,7 +187,7 @@ def checked(name, fmt):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("name", choices=list(NAMES))
+    p.add_argument("name", choices=[*NAMES, *COMPACT])
     p.add_argument("fmt", choices=FORMATS)
     args = p.parse_args()
     run(args.name, args.fmt)

@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from dispatch_portable import BASE, FORMATS, NAMES, OUT, checked, matched
+from dispatch_portable import BASE, COMPACT, FORMATS, NAMES, OUT, checked, matched
 from dispatch_study import ROOT, outcomes
 from followups import row, wins
 from loop_tasks import puzzles
@@ -30,13 +30,15 @@ def stats(folder, info):
 
 
 def results():
-    if not any((BASE / name / "BF16/complete.json").exists() for name in NAMES):
+    if not any(
+        (BASE / name / "BF16/complete.json").exists() for name in (*NAMES, *COMPACT)
+    ):
         return []
     rows, tools, invalid = [], [], []
     reference = read(OUT / "teacher/independent.json")["rows"]
     teacher = wins(reference, paired=True)
     teacher_cases = outcomes(read(ROOT / "teacher/test.json"), "test")[-1]
-    for name, title in NAMES.items():
+    for name, title in {**NAMES, **COMPACT}.items():
         baseline = None
         base_pairs = None
         for fmt in FORMATS:

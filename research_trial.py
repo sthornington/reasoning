@@ -145,7 +145,10 @@ async def assess(
     snapshot=None,
     include_staged=True,
     instructions=SYSTEM,
+    response_limit=24,
 ):
+    if response_limit <= 0 or (include_staged and response_limit != 24):
+        raise ValueError("Invalid interactive response limit")
     if (
         len(verbs) != 2
         or len({*verbs, "YES", "NO"}) != 4
@@ -163,9 +166,12 @@ async def assess(
     for mode in ("independent", "supplied"):
         output = OUT / label / (mode + ".json")
         if output.exists():
-            assert json.loads(output.read_text())["digest"] == digest(
-                [items, catalog, CARDS, system]
-            )
+            previous = json.loads(output.read_text())
+            if (
+                previous["digest"] != digest([items, catalog, CARDS, system])
+                or previous.get("limit", 24) != response_limit
+            ):
+                raise ValueError("Changed evidence, protocol or response limit")
             continue
         states = []
         for item in items:
@@ -193,8 +199,10 @@ async def assess(
                 (system, q["q"] + "\n" + s["history"] + "Next action?")
                 for q, s in active
             ]
-            predictions = engine.generate(prompts, 24)
-            for (q, s), (text, _, done) in zip(active, predictions, strict=True):
+            predictions = engine.generate(prompts, response_limit)
+            for (q, s), (text, tokens, done) in zip(active, predictions, strict=True):
+                if response_limit != 24:
+                    s.setdefault("lengths", []).append(tokens)
                 kind, key = action(text, done, verbs)
                 if step == 0:
                     # Keep action classes for diagnosing a protocol failure. Never execute malformed calls.
@@ -234,9 +242,10 @@ async def assess(
                     s[kind] |= key == q["name" if kind == "facts" else "month"]
                     s["history"] += record + "\n"
                     s["end"] = False
-        write(
-            output, {"digest": digest([items, catalog, CARDS, system]), "rows": states}
-        )
+        result = {"digest": digest([items, catalog, CARDS, system]), "rows": states}
+        if response_limit != 24:
+            result["limit"] = response_limit
+        write(output, result)
         print(
             label,
             mode,

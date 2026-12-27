@@ -3,6 +3,9 @@
 import math
 from statistics import mean
 
+from compact_report import results as compression_results
+from compact_transfer import models as compressed
+from compact_transfer import verify as compressed_identity
 from condition_report import results as condition_results
 from condition_report import validate as validate_condition
 from condition_study import ARMS as CONDITIONS
@@ -19,6 +22,7 @@ from policy_train import ARMS, student, trained
 from redistribute import name
 from skills_probe import LAB, digest
 from teacher_report import transitions
+from thinking_tools import results as deliberating_tools
 from tool_slots import results as slot_results
 from width_study import ROOT as WIDTH
 from width_study import SEEDS, parent, read
@@ -63,6 +67,7 @@ def models():
             yield candidate(seed, arm), f"{NAMES[arm]} · {seed}"
         for arm, label in CONDITIONS.items():
             yield edited(seed, arm), f"{label} · {seed}"
+        yield from compressed(seed).items()
 
 
 def guidance():
@@ -127,7 +132,10 @@ def table(tag):
             or data["protocol"] != protocol(tag)
         ):
             raise ValueError("Evaluation mismatch")
-        if model.startswith("policy_") and "_match" in model:
+        if model.startswith("compact_"):
+            if identity != compressed_identity(model):
+                raise ValueError("Wrong width transfer checkpoint")
+        elif model.startswith("policy_") and "_match" in model:
             _, seed, kind = model.split("_")
             validate_condition(model, int(seed), kind.removeprefix("match"), identity)
         elif model.startswith("policy_"):
@@ -355,7 +363,10 @@ def costs():
             continue
         for model, title in models():
             if (
-                not (model == source or model.startswith(f"policy_{seed}_"))
+                not (
+                    model == source
+                    or model.startswith((f"policy_{seed}_", f"compact_{seed}_"))
+                )
                 or not (ROOT / model / "complete.json").exists()
             ):
                 continue
@@ -679,12 +690,14 @@ def results():
         out += table(tag)
     out += (
         condition_results()
+        + compression_results()
         + weight_changes()
         + cross_summary(models())
         + scan_table()
         + costs()
         + public_transfer()
         + slot_results()
+        + deliberating_tools()
         + longer()
     )
     return "\n".join(out).rstrip() + "\n"

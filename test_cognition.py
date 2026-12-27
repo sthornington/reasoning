@@ -132,6 +132,37 @@ class ReasoningTests(unittest.TestCase):
             snapshot = json.loads((Path(tmp) / "solver/independent.json").read_text())[
                 "digest"
             ]
+            from thinking_tools import LIMIT, validate
+
+            asyncio.run(
+                assess(
+                    Solver(),
+                    fake,
+                    "long",
+                    snapshot=snapshot,
+                    response_limit=LIMIT,
+                    include_staged=False,
+                )
+            )
+            for mode in ("independent", "supplied"):
+                baseline = json.loads(
+                    (Path(tmp) / "solver" / (mode + ".json")).read_text()
+                )
+                measured = json.loads(
+                    (Path(tmp) / "long" / (mode + ".json")).read_text()
+                )
+                validate(measured, baseline, mode)
+                self.assertTrue(
+                    all(
+                        len(r["lengths"]) == (3 if mode == "independent" else 1)
+                        for r in measured["rows"]
+                    )
+                )
+                measured["rows"][1]["lengths"][0] = LIMIT + 1
+                with self.assertRaises(ValueError):
+                    validate(measured, baseline, mode)
+            with self.assertRaises(ValueError):
+                asyncio.run(assess(Solver(), fake, "long", include_staged=False))
             asyncio.run(
                 assess(
                     Renamed(),

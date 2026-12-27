@@ -38,7 +38,7 @@ def evaluate(engine, name, identity):
         print(name, tag, {k: sum(v.values()) for k, v in counts.items()}, flush=True)
     if name != "teacher" and identity != fingerprint(engine.model):
         raise RuntimeError("Weights changed during evaluation")
-    if name.startswith("policy_"):
+    if name.startswith(("policy_", "compact_")):
         from subtraction import EVAL, tasks
         from width_eval import evaluate_exact, screen
         from width_study import ROOT as WIDTH

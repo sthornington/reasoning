@@ -2,6 +2,7 @@
 
 import argparse
 
+from compact_transfer import models as compact
 from condition_study import edited, source
 from dispatch_study import trained
 from inquiry import write
@@ -21,6 +22,7 @@ FORMATS["Prose"] = SYSTEM.replace(
 )
 NAMES = {"teacher": "120B direct"}
 for seed in SEEDS:
+    NAMES.update(compact(seed))
     NAMES.update(
         {
             source(seed): f"Reader · {seed}",

@@ -38,6 +38,7 @@ def marker(model):
 
 def models(seed):
     from argument_study import ARMS, model
+    from compact_transfer import models as compact
     from condition_study import candidates
     from dispatch_study import models as lookups
 
@@ -45,6 +46,7 @@ def models(seed):
         student(seed),
         *attention(seed),
         *candidates(seed),
+        *compact(seed),
         *(name for name, _ in lookups(seed)),
         *(model(seed, arm) for arm in ARMS),
         trained(seed, "soft"),

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The [2.45B compressed transfer](reports/policy.md#how-much-of-the-transferred-behavior-survives-a-smaller-file) retrieved both records in all 24 trials with prose instructions. It got all twelve “at least” decisions right but only two of twelve “less than” decisions. That leaves just two complete pairs. The larger 2.63B version solved five pairs. Compression also lost 48 previously correct decisions on a separate set of 384 report prompts and gained three.
+
+The 120B teacher in direct mode was sensitive to the same tool wording. It solved 15 of 24 tasks with the syntax example and two with prose. The compressed transfer missed both of the teacher’s prose successes. A higher total in this setting cannot establish preservation.
+
 With the [tool instructions written in prose](reports/policy.md#does-the-model-copy-a-placeholder), a 2.63B reader with a transplanted lookup edit solved 11 of 24 independent research tasks. The reader alone solved none and the 2.45B donor solved two under identical instructions. Five of twelve pairs passed in full after transfer. This is a retest prompted by earlier failures. No single decision succeeded under all four wordings, and the original three successes were lost with the new phrasing.
 
 Changing 32 attention heads in a 2.63B student raised retention from 4 to 8 of the deliberating 120B teacher’s 14 complete projects on a reused diagnostic. On [24 new projects](reports/policy.md#does-this-report-apply) this weight edit removed all 13 unsupported choices, gained 16 exact responses and lost 10 previously correct ones. The model completed 18 projects, up from 15. This edit used the student’s activations alone. Its parameter count and file size stayed fixed. Matched controls and actual tool calls are separate checks.
