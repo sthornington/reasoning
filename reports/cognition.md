@@ -4716,6 +4716,7 @@ Use [six new label sets](ACTIVATIONS.md#can-the-student-reuse-a-mapping-for-two-
 | 120B teacher | 72 | 36 | 0 | – | – | – | 23 | 0 | 13 |
 | Trained Q4 before reordering | 52 | 18 | 14 | 18 | 18 | 0 | 13 | 10 | 5 |
 | Uncut Q3 original order | 58 | 23 | 12 | 23 | 13 | 0 | – | – | – |
+| Uncut Q3 all sorted | 58 | 24 | 19 | 24 | 12 | 0 | 18 | 5 | 6 |
 
 ### Do the two final answers imply the same mapping?
 
@@ -4726,6 +4727,15 @@ For each legal sequence, match each button to the lamp requested in that positio
 | 120B teacher | 0 | 0 | 0 | 36 | 38,054 | 321.5 |
 | Trained Q4 before reordering | 17 | 1 | 0 | 18 | 148,509 | 297.6 |
 | Uncut Q3 original order | 13 | 0 | 0 | 23 | 153,726 | 266.2 |
+| Uncut Q3 all sorted | 12 | 0 | 0 | 24 | 155,968 | 267.6 |
+
+### Does a sorting advantage repeat across button names?
+
+Within each of six alphabets, count how many hidden mappings the model solved under both goals. Subtract the count for the original Q3 order. Each difference lies between −6 and +6. Up and Down count alphabets that improved or worsened. The panel reuses the same six mapping patterns across alphabets.
+
+| Model | Set 1 | Set 2 | Set 3 | Set 4 | Set 5 | Set 6 | Net | Up | Down |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Uncut Q3 all sorted | -1 | 1 | 4 | 0 | -4 | 1 | 1 | 3 | 2 |
 
 ## Can answer sensitivity guide another width reduction?
 
@@ -4995,7 +5005,7 @@ Compare lookup pairs out of 24, rule tokens out of 72 and complete sets out of t
 | Matched replacement | 4299 | 0 | 28 | 1 | 24 | 55 | 5 | 24 | 54 | 5 |
 | Protect, rank 64 | 4299 | 0 | 26 | 0 | 1 | 29 | 0 | 1 | 29 | 0 |
 
-The deployed runtime gets 24 tokens per reply. Compare lost unaided pairs and lookup trials against the short-budget teacher. Lost and Added otherwise refer to the 2.08B parent. Reading supplies both sources.
+The deployed runtime gets 24 tokens per reply. Refit rows use [24 additional updates](ACTIVATIONS.md#can-a-post-compression-scale-fit-rescue-complete-decisions) on the same 52 normalization vectors in each smaller file. Compare lost unaided pairs and lookup trials against the short-budget teacher. Lost and Added otherwise refer to the 2.08B parent. Reading supplies both sources.
 
 | File | Pairs /112 | Teacher lost | Games /24 | Maps /16 | Lost | Lookup /72 | Lost | Added | Teacher lost | Reading /24 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -5005,6 +5015,9 @@ The deployed runtime gets 24 tokens per reply. Compare lost unaided pairs and lo
 | Answer sensitivity | 0 | 21 | 0 | 2 | 7 | 6 | 35 | 1 | 8 | 9 |
 | Matched replacement | 1 | 21 | 0 | 3 | 7 | 7 | 35 | 2 | 8 | 10 |
 | Protect, rank 64 | 1 | 21 | 0 | 0 | 9 | 0 | 40 | 0 | 8 | 0 |
+| Protect both blocks, refit | 0 | 21 | 0 | 5 | 4 | 5 | 36 | 1 | 8 | 16 |
+| Answer sensitivity, refit | 0 | 21 | 0 | 1 | 8 | 9 | 31 | 0 | 7 | 10 |
+| Matched replacement, refit | 0 | 21 | 0 | 3 | 6 | 16 | 29 | 5 | 8 | 8 |
 
 Each unaided column requires both answers in a pair, out of 16. The last two columns compare the identities of all 112 pairs with the starting student.
 
@@ -5016,6 +5029,9 @@ Each unaided column requires both answers in a pair, out of 16. The last two col
 | Answer sensitivity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | Matched replacement | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Protect, rank 64 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| Protect both blocks, refit | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Answer sensitivity, refit | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Matched replacement, refit | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 
 These batched generation times cover the three panels. Buffers sum model, KV cache and compute allocations. The earlier reference used a fresh server for each panel, while each new file ran all panels together. Timing excludes loading and varies with the replies.
 
@@ -5026,6 +5042,9 @@ These batched generation times cover the three panels. Buffers sum model, KV cac
 | Answer sensitivity | 2,914.8 | 12.8 |
 | Matched replacement | 2,914.8 | 13.0 |
 | Protect, rank 64 | 2,914.8 | 12.6 |
+| Protect both blocks, refit | 2,914.8 | 14.1 |
+| Answer sensitivity, refit | 2,914.8 | 13.8 |
+| Matched replacement, refit | 2,914.8 | 13.6 |
 
 ## Why do logic decisions still fail?
 

@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24.
+Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24. The gain disappeared on 72 new games.
 
 ## Does sorting by decision give us a useful target?
 
@@ -35,6 +35,18 @@ Each model ran independently with 24 tokens per reply. The projection repair est
 The protected file kept ten earlier tool wins and added one. It also had the lowest reading score of the three unrestricted repairs. None of these comparisons establishes that protecting a block preserves broad reasoning. With 768 tokens per answer, the 120B teacher solved 95 of the 112 unaided pairs and all 24 games. See [the longer-budget comparison](#does-sorting-help-when-the-model-has-time-to-reason).
 
 **Two diagnostics overstated capability.** All three unrestricted repairs passed all 24 first-token lookup pairs. The rank-64 projection retained 98.8% of the full correction's squared response at the last prompt position, averaged across layers on 72 separate calibration examples. It still failed 23 of those 24 first-token pairs. That failure was already present before the lower-precision encoding. These measurements cannot substitute for complete decisions.
+
+### Can the same teacher lessons restore autonomous tool decisions?
+
+**No variant recovered the parent’s 40 tool decisions.** We [repeated the scale fit](ACTIVATIONS.md#can-a-post-compression-scale-fit-rescue-complete-decisions) for every unrestricted repair. Training examples, update count, supervision and the 52 normalization vectors were matched across placements. No extra weights are needed at inference.
+
+| 1.71B selection | Tool decisions before → after /72 | Earlier wins lost | New wins | Reading before → after /24 | Whole maps before → after /16 |
+|---|---:|---:|---:|---:|---:|
+| Protected | 11 → 5 | 7 | 1 | 7 → 16 | 4 → 5 |
+| Sensitivity | 6 → 9 | 3 | 6 | 9 → 10 | 2 → 1 |
+| Matched random | 7 → 16 | 3 | 12 | 10 → 8 | 3 → 3 |
+
+The protected refit gave the strongest reading and rule results here. It had the fewest correct autonomous decisions. The random refit kept only eleven of the parent’s 40 successes, adding five others. All three missed every short unaided pair and game. The ordering of these results changed after the refit. One seeded control cannot establish a general advantage for random selection.
 
 ## Where does deduction break down?
 
@@ -169,7 +181,7 @@ Each reasoning pair requires both answers to be right after one premise changes.
 
 Elapsed time in the batched model calls for all 224 questions and 24 games was 369.3 seconds for the original order, 365.8 seconds for partial sorting and 352.2 seconds for full sorting. These single runs generated different replies, so they cannot establish a speed advantage.
 
-**The 120B teacher solved all 36 pairs in the [follow-up](reports/cognition.md#does-sorting-help-on-new-game-labels-and-two-goals).** It used the same two exploration moves under both goals in every pair. It completed all 72 games in 321.5 seconds of batched generation, using 38,054 tokens. The trained Q4 student before reordering won 52 games. It solved both goals for 18 mappings. On 17 of the other 18, it failed to submit two legal sequences. On the remaining mapping it gave conflicting answers. The original-order Q3 file won 58 games and solved both goals on 23 mappings. It kept 13 of the 18 Q4 successes, lost five and added ten. The other 13 mappings lacked two legal answers. The same-size sorted Q3 files face this stronger comparison.
+**The 120B teacher solved all 36 pairs in the [follow-up](reports/cognition.md#does-sorting-help-on-new-game-labels-and-two-goals).** It used the same two exploration moves under both goals in every pair. It completed all 72 games in 321.5 seconds of batched generation, using 38,054 tokens. The trained Q4 student before reordering won 52 games. It solved both goals for 18 mappings. On 17 of the other 18, it failed to submit two legal sequences. On the remaining mapping it gave conflicting answers. The original-order Q3 file won 58 games and solved both goals on 23 mappings. It kept 13 of the 18 Q4 successes, lost five and added ten. The other 13 mappings lacked two legal answers. **Sorting all 26 layers tied the original order at 58 wins.** It solved both goals on 24 mappings. Relative to the original order it retained 18 complete mappings, lost five and gained six. The gains varied across names. There were more complete mappings for three sets of button names, fewer for two and no change for one. The largest changes were a gain of four and a loss of four. The first game advantage has yet to replicate.
 
 ## Does finer sorting help?
 
