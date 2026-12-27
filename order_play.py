@@ -192,6 +192,54 @@ def jobs():
         )
 
 
+def paired_changes(reference, candidate):
+    """Keep the two goals and all six mappings of each alphabet together."""
+    if not (reference | candidate) <= set(range(36)):
+        raise ValueError("Unknown game pair")
+    out = []
+    for key in KEYS:
+        ids = {i for i, case in enumerate(layouts()[::2]) if case[0] == key}
+        if len(ids) != 6:
+            raise ValueError("Incomplete mapping group")
+        out.append(len(candidate & ids) - len(reference & ids))
+    if sum(out) != len(candidate) - len(reference):
+        raise ValueError("Unbalanced labels")
+    return out
+
+
+def across_labels(results):
+    from followups import row
+
+    if BASE not in results:
+        return []
+    rows = []
+    for k in ("distilled-energy", q.f.h.LEAD):
+        if k not in results:
+            continue
+        changes = paired_changes(results[BASE][1], results[k][1])
+        rows.append(
+            row(
+                FILES[k],
+                *changes,
+                sum(changes),
+                sum(x > 0 for x in changes),
+                sum(x < 0 for x in changes),
+            )
+        )
+    if not rows:
+        return []
+    return [
+        "### Does a sorting advantage repeat across button names?",
+        "",
+        "Within each of six alphabets, count how many hidden mappings the model solved under both goals. Subtract the count for the original Q3 order. Each difference lies between −6 and +6. Up and Down count alphabets that improved or worsened. The panel reuses the same six mapping patterns across alphabets.",
+        "",
+        "| Model | Set 1 | Set 2 | Set 3 | Set 4 | Set 5 | Set 6 | Net | Up | Down |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     from followups import row
     from trained_report import overlap
@@ -240,6 +288,7 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|",
         *stages,
         "",
+        *across_labels(results),
     ]
 
 

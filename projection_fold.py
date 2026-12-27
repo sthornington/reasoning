@@ -27,8 +27,11 @@ FILES = {
 }
 
 
+FITS = {"fold-fit-" + k.removeprefix("fold-"): k for k in FILES if k != "fold-low"}
+
+
 def path(key):
-    if key not in FILES:
+    if key not in FILES and key not in FITS:
         raise ValueError("Unknown reduction")
     return d.b.o.t.FOLDER / (key + ".gguf")
 
@@ -201,6 +204,10 @@ def build():
 
 
 def checked(key=None):
+    if key in FITS:
+        import projection_fit
+
+        return projection_fit.checked(key)
     rec = read(DONE)
     data, cfg = rec["data"], spec()
     if rec["spec"] != cfg or rec["digest"] != digest(data) or set(data) != set(FILES):
@@ -281,7 +288,13 @@ def jobs():
         ("./torch-run", "projection_fold.py", "build"),
         (f.DONE,),
     )
-    for k in FILES:
+    yield from trials(FILES, DONE)
+
+
+def trials(keys, done):
+    from campaign import Work
+
+    for k in keys:
         yield Work(
             "trial-" + k,
             marker(k),
@@ -295,7 +308,7 @@ def jobs():
                 k,
             ),
             (
-                DONE,
+                done,
                 lookup.marker(SOURCE, quick.MODE),
                 rules.marker(SOURCE, quick.MODE),
                 quick.marker(SOURCE),
@@ -321,8 +334,26 @@ def report():
         for k in (SOURCE, "teacher")
     }
     rows, stages = [], []
-    resources = []
+    parent_costs = [
+        read(v)["resources"]
+        for v in (
+            quick.marker(SOURCE),
+            rules.marker(SOURCE, quick.MODE),
+            lookup.marker(SOURCE, quick.MODE),
+        )
+    ]
+    if any(c["buffers"] != parent_costs[0]["buffers"] for c in parent_costs):
+        raise ValueError("Different parent runtime allocations")
+    resources = [
+        row(
+            "2.08B before",
+            f"{sum(parent_costs[0]['buffers'].values()):,.1f}",
+            f"{sum(v['seconds'] for v in parent_costs):.1f}",
+        )
+    ]
+    by_task = []
     labels = {SOURCE: "2.08B before", "teacher": "120B short", **FILES}
+    labels.update({k: FILES[v] + ", refit" for k, v in FITS.items()})
     for key, name in labels.items():
         if key in FILES:
             r = data[key]
@@ -337,6 +368,7 @@ def report():
                     ),
                 )
             )
+        if key in FILES or key in FITS:
             if not marker(key).exists():
                 continue
             a, b, c = replay(key)
@@ -353,6 +385,25 @@ def report():
         old = ref[SOURCE]
         t = ref["teacher"]
         won = tools_won(c)
+        by_task.append(
+            row(
+                name,
+                *(
+                    len(a["groups"][tag])
+                    for tag in (
+                        "balance",
+                        "order",
+                        "grid",
+                        "evidence",
+                        "logic",
+                        "riddle",
+                        "rule",
+                    )
+                ),
+                len(old[0]["pairs"] - a["pairs"]),
+                len(a["pairs"] - old[0]["pairs"]),
+            )
+        )
         rows.append(
             row(
                 name,
@@ -379,17 +430,23 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *stages,
         "",
-        "The deployed runtime gets 24 tokens per reply. Compare lost unaided pairs and lookup trials against the short-budget teacher. Lost and Added otherwise refer to the 2.08B parent. Reading supplies both sources.",
+        "The deployed runtime gets 24 tokens per reply. Refit rows use [24 additional updates](ACTIVATIONS.md#can-a-post-compression-scale-fit-rescue-complete-decisions) on the same 52 normalization vectors in each smaller file. Compare lost unaided pairs and lookup trials against the short-budget teacher. Lost and Added otherwise refer to the 2.08B parent. Reading supplies both sources.",
         "",
         "| File | Pairs /112 | Teacher lost | Games /24 | Maps /16 | Lost | Lookup /72 | Lost | Added | Teacher lost | Reading /24 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        "Each unaided column requires both answers in a pair, out of 16. The last two columns compare the identities of all 112 pairs with the starting student.",
+        "",
+        "| File | Balance | Order | Grid | Evidence | Logic | Riddle | Rule | Lost | Added |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *by_task,
+        "",
     ]
     if resources:
         lines.extend(
             [
-                "These batched generation times cover the three panels. Buffers sum model, KV cache and compute allocations. Different replies require different amounts of work.",
+                "These batched generation times cover the three panels. Buffers sum model, KV cache and compute allocations. The earlier reference used a fresh server for each panel, while each new file ran all panels together. Timing excludes loading and varies with the replies.",
                 "",
                 "| File | GPU buffers MiB | Seconds |",
                 "|---|---:|---:|",
@@ -404,7 +461,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=("build", *FILES))
+    parser.add_argument("key", choices=("build", *FILES, *FITS))
     key = parser.parse_args().key
     if key == "build":
         build()

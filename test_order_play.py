@@ -17,6 +17,14 @@ class PairedPlay(unittest.TestCase):
         self.assertEqual(len(jobs), 9)
         self.assertTrue(all(p.marker("teacher") in job.requires for job in jobs[2:]))
 
+    def test_label_groups(self):
+        plain = {0, 1, 6, 13, 24}
+        new = {1, 6, 7, 25, 26}
+        self.assertEqual(p.paired_changes(plain, new), [-1, 1, -1, 0, 1, 0])
+        self.assertEqual(p.paired_changes(set(), set(range(36))), [6] * 6)
+        self.assertRaises(ValueError, p.paired_changes, set(), {36})
+        self.assertEqual(p.across_labels({p.BASE: (None, plain, None)}), [])
+
     def test_exact_game_replay(self):
         calls = []
         cmds = {}

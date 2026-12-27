@@ -18,6 +18,24 @@ We froze the order and exchanged one block of activations at a time between pair
 
 Removal affects all token positions, while the exchanges measured just the last prompt token. **Small effects there can hide a contribution elsewhere.** Temporary activation masks and physically narrower matrices agreed exactly. These are first-token tests before export. The two source and rule blocks have distinct effects but neither can be deleted safely. A [rank-eight adapter experiment](ACTIVATIONS.md#can-a-small-down-projection-adapter-teach-a-checked-deduction) uses the rule block to learn a different deduction task and compares a random placement and a copying control.
 
+## Do the mapped blocks survive a larger cut?
+
+**Protecting both blocks helped on two tests and still lost most tool decisions.** We [reduced the feed-forward width](reports/cognition.md#can-we-fold-the-two-protected-blocks-into-a-smaller-file) from 3,584 to 2,048. Reserving both blocks changed which 4,299 channels survived across the 26 layers. A seeded control changed the same number in each layer. Every 1.71B file uses 1,063,762,848 bytes, down 15.2% from 1,254,497,184 bytes. GPU buffers fell from 3,096.7 to 2,914.8 MiB.
+
+Each model ran independently with 24 tokens per reply. The projection repair estimates how much the removed channels would have contributed to the output. The final row restricts that correction to 64 dimensions in each layer, then merges it into the smaller file. All scores below use the reloaded runtime.
+
+| Model | Rule answers /288 | Maps /16 | Tool decisions /72 | Parent tool wins lost /40 | Reading /24 | Unaided pairs /112 | Games /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.08B before | 262 | 9 | 40 | 0 | 13 | 1 | 0 |
+| 1.71B protected | 242 | 4 | 11 | 30 | 7 | 0 | 0 |
+| 1.71B sensitivity | 245 | 2 | 6 | 35 | 9 | 0 | 0 |
+| 1.71B matched random | 239 | 3 | 7 | 35 | 10 | 1 | 0 |
+| 1.71B protected, rank 64 | 142 | 0 | 0 | 40 | 0 | 1 | 0 |
+
+The protected file kept ten earlier tool wins and added one. It also had the lowest reading score of the three unrestricted repairs. None of these comparisons establishes that protecting a block preserves broad reasoning. With 768 tokens per answer, the 120B teacher solved 95 of the 112 unaided pairs and all 24 games. See [the longer-budget comparison](#does-sorting-help-when-the-model-has-time-to-reason).
+
+**Two diagnostics overstated capability.** All three unrestricted repairs passed all 24 first-token lookup pairs. The rank-64 projection retained 98.8% of the full correction's squared response at the last prompt position, averaged across layers on 72 separate calibration examples. It still failed 23 of those 24 first-token pairs. That failure was already present before the lower-precision encoding. These measurements cannot substitute for complete decisions.
+
 ## Where does deduction break down?
 
 **None of the tested models produced a complete correct truth table under the short policy.** The [staged deduction test](reports/cognition.md#which-step-fails-in-a-four-statement-deduction) changes one statement and checks both a case where the answer must change and one where it must stay fixed. With 768 tokens to work, the 120B teacher solved 67 of 96 questions including 13 of 24 complete groups. Under the single short reply policy the same teacher got 15 answers and no complete group. The 2.08B refit got 19 and no complete group. Matching the teacher when both fail would say little about conservation.
@@ -37,8 +55,11 @@ With correct counts supplied, both chose the right holder 96 times. When given t
 | No adapter | 19 | 1 | 2 | 0 | 9 | 40 |
 | Rule block | 34 | 0 | 12 | 0 | 7 | 40 |
 | Random block | 30 | 0 | 10 | 0 | 2 | 33 |
+| Rule block, copying control | 30 | 0 | 10 | 0 | 2 | 24 |
 
-All 96 truth tables became readable after either fit. Neither adapter produced a fully correct table. The mapped placement preserved more of the earlier rule and tool performance than this one random placement. It still lost six successful tool trials and gained six others. The 2,772,672-byte adapter sits alongside the original student.
+The copying control saw each target string in the prompt when practicing truth rows and counts. At evaluation, the three adapters had to generate them independently. All 96 tables became readable in each arm. None was entirely correct. The copying control even gave more exact rows, 48 of 384, than the rule fit at 18 or the random fit at 24. Partial row accuracy alone is a poor guide to solving the puzzle.
+
+The mapped placement preserved more of the earlier rule and tool performance than this one random placement. It still lost six successful tool trials and gained six others. The 2,772,672-byte adapter sits alongside the original student.
 
 ## Should we fit the scales after compression?
 

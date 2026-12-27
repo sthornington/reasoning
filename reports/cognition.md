@@ -4946,14 +4946,15 @@ Staged scores the model's final answer. Verified also requires its entire table 
 
 The [controlled LoRA test](ACTIVATIONS.md#can-a-small-down-projection-adapter-teach-a-checked-deduction) uses the same 98 verified final answers from the 120B teacher and intermediate targets derived by a deterministic checker. The copy control sees the digit targets in its training prompts. It receives the same unaided tests as the other arms. A valid table has four readable rows. Count tests correct rows supplied by the evaluator. Verified requires every intermediate step and the final choice to be right. Groups require four verified deductions. With longer deliberation on the original puzzles the teacher got 67 of 96 answers and 13 of 24 groups.
 
-The next table concerns direct answers alone. Flip requires both answers when the intervention changes the solution, Stable requires both when it leaves the solution unchanged and All requires both pairs together.
+The next table concerns direct answers alone. Flip requires both answers when the intervention changes the solution, Stable requires both when it leaves the solution unchanged and All requires both pairs together. Fixed counts groups that received the same legal letter four times even though three different letters are required.
 
-| Model | Direct /96 | Flip /24 | Stable /24 | All /24 |
-|---|---:|---:|---:|---:|
-| No adapter | 19 | 1 | 2 | 0 |
-| 120B short | 15 | 3 | 4 | 0 |
-| Rule block | 34 | 0 | 12 | 0 |
-| Random block | 30 | 0 | 10 | 0 |
+| Model | Direct /96 | Flip /24 | Stable /24 | All /24 | Fixed /24 |
+|---|---:|---:|---:|---:|---:|
+| No adapter | 19 | 1 | 2 | 0 | 17 |
+| 120B short | 15 | 3 | 4 | 0 | 14 |
+| Rule block | 34 | 0 | 12 | 0 | 22 |
+| Random block | 30 | 0 | 10 | 0 | 22 |
+| Rule block, copy control | 30 | 0 | 10 | 0 | 20 |
 
 | Model | Direct /96 | Rows /384 | Valid /96 | Tables /96 | Count /96 | Staged /96 | Verified /96 | Groups /24 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -4961,6 +4962,7 @@ The next table concerns direct answers alone. Flip requires both answers when th
 | 120B short | 15 | 19 | 96 | 0 | 80 | 10 | 0 | 0 |
 | Rule block | 34 | 18 | 96 | 0 | 5 | 17 | 0 | 0 |
 | Random block | 30 | 24 | 96 | 0 | 6 | 24 | 0 | 0 |
+| Rule block, copy control | 30 | 48 | 96 | 0 | 0 | 27 | 0 | 0 |
 
 Each full rule map requires 18 correct answers. Lookups require the exact calls, arguments, conclusion and citations. Lost and Added compare individual maps and tool trials with the unchanged base. Teacher lost compares lookup successes with the short-answer teacher. Reading provides both pieces of evidence.
 
@@ -4970,6 +4972,7 @@ Each full rule map requires 18 correct answers. Lookups require the exact calls,
 | 120B short | 150 | 0 | 9 | 0 | 8 | 36 | 4 | 0 | 19 |
 | Rule block | 261 | 7 | 3 | 1 | 40 | 6 | 6 | 5 | 21 |
 | Random block | 241 | 2 | 7 | 0 | 33 | 12 | 5 | 5 | 21 |
+| Rule block, copy control | 235 | 2 | 7 | 0 | 24 | 23 | 7 | 8 | 23 |
 
 Each fit trains 692,224 parameters across 26 layers. The runtime adapter stores 1,384,448 half-precision values including zero padding, in addition to the 1,254,497,184-byte base file. GPU buffers include model, adapter, KV cache and compute allocations. Seconds include batched generation for all three tests and supplied-state controls. Missing timing means the deployment test has yet to finish.
 
@@ -4977,6 +4980,52 @@ Each fit trains 692,224 parameters across 26 layers. The runtime adapter stores 
 |---|---:|---:|---:|---:|
 | Rule block | 2,772,672 | 2.64 | 3,099.29 | 22.91 |
 | Random block | 2,772,672 | 2.64 | 3,099.29 | 22.38 |
+| Rule block, copy control | 2,772,672 | 2.64 | 3,099.29 | 21.68 |
+
+## Can we fold the two protected blocks into a smaller file?
+
+Each [1.71B export](ACTIVATIONS.md#can-the-two-blocks-guide-a-larger-physical-reduction) contains 1,711,438,848 parameters and occupies 1,063,762,848 bytes. Replaced counts changes in membership relative to keeping the first 2,048 channels of each layer. The rank-64 projection retained 98.8% of the full repair's response energy on separate calibration examples, averaging the fractions across layers.
+
+Compare lookup pairs out of 24, rule tokens out of 72 and complete sets out of twelve after direct removal, output repair and actual encoding. Activation masks matched physical cuts before repair. These probes only check the first token.
+
+| File | Replaced | Cut pairs | Rules | Sets | Repair pairs | Rules | Sets | Encoded pairs | Rules | Sets |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Protect both blocks | 4299 | 0 | 26 | 0 | 24 | 59 | 7 | 24 | 56 | 6 |
+| Answer sensitivity | 0 | 0 | 30 | 1 | 24 | 56 | 6 | 24 | 51 | 4 |
+| Matched replacement | 4299 | 0 | 28 | 1 | 24 | 55 | 5 | 24 | 54 | 5 |
+| Protect, rank 64 | 4299 | 0 | 26 | 0 | 1 | 29 | 0 | 1 | 29 | 0 |
+
+The deployed runtime gets 24 tokens per reply. Compare lost unaided pairs and lookup trials against the short-budget teacher. Lost and Added otherwise refer to the 2.08B parent. Reading supplies both sources.
+
+| File | Pairs /112 | Teacher lost | Games /24 | Maps /16 | Lost | Lookup /72 | Lost | Added | Teacher lost | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.08B before | 1 | 21 | 0 | 9 | 0 | 40 | 0 | 0 | 4 | 13 |
+| 120B short | 21 | 0 | 0 | 0 | 9 | 8 | 36 | 4 | 0 | 19 |
+| Protect both blocks | 0 | 21 | 0 | 4 | 5 | 11 | 30 | 1 | 8 | 7 |
+| Answer sensitivity | 0 | 21 | 0 | 2 | 7 | 6 | 35 | 1 | 8 | 9 |
+| Matched replacement | 1 | 21 | 0 | 3 | 7 | 7 | 35 | 2 | 8 | 10 |
+| Protect, rank 64 | 1 | 21 | 0 | 0 | 9 | 0 | 40 | 0 | 8 | 0 |
+
+Each unaided column requires both answers in a pair, out of 16. The last two columns compare the identities of all 112 pairs with the starting student.
+
+| File | Balance | Order | Grid | Evidence | Logic | Riddle | Rule | Lost | Added |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.08B before | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 120B short | 0 | 1 | 9 | 3 | 0 | 0 | 8 | 1 | 21 |
+| Protect both blocks | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Answer sensitivity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Matched replacement | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Protect, rank 64 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+
+These batched generation times cover the three panels. Buffers sum model, KV cache and compute allocations. The earlier reference used a fresh server for each panel, while each new file ran all panels together. Timing excludes loading and varies with the replies.
+
+| File | GPU buffers MiB | Seconds |
+|---|---:|---:|
+| 2.08B before | 3,096.7 | 15.7 |
+| Protect both blocks | 2,914.8 | 12.9 |
+| Answer sensitivity | 2,914.8 | 12.8 |
+| Matched replacement | 2,914.8 | 13.0 |
+| Protect, rank 64 | 2,914.8 | 12.6 |
 
 ## Why do logic decisions still fail?
 

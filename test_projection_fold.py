@@ -42,3 +42,13 @@ class ProtectedReduction(unittest.TestCase):
         for k in p.FILES:
             self.assertEqual(p.path(k), p.x.e.rev.student_file(k))
         self.assertRaises(ValueError, p.path, "fold-unknown")
+
+    def test_scale_refit_comparison(self):
+        import projection_fit
+
+        built, *trials = projection_fit.jobs()
+        self.assertEqual(len(trials), 3)
+        self.assertEqual(set(p.FITS.values()), set(p.FILES) - {"fold-low"})
+        self.assertTrue(all(built.marker in j.requires for j in trials))
+        self.assertEqual({p.marker(k) for k in p.FITS}, {j.marker for j in trials})
+        self.assertTrue(all(p.marker(k) in built.requires for k in p.FITS.values()))

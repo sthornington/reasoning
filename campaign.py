@@ -195,6 +195,7 @@ def order_followups(early_layouts, trimmed):
     import next_lookup
     import norm_transfer as gains
     import order_play
+    import projection_fit
     import projection_fold
 
     def reserve(roles):
@@ -219,6 +220,7 @@ def order_followups(early_layouts, trimmed):
     yield function_order.job()
     yield from down_lora.jobs()
     yield from projection_fold.jobs()
+    yield from projection_fit.jobs()
     yield from order_play.jobs()
     long_reference, *long_students = lookup_trial.jobs("deliberating")
     yield long_reference
