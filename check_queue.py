@@ -16,6 +16,24 @@ TIMER = "reason-watch.timer"
 
 def jobs():
     # Only restart the established workflows. The marker is each workflow's final result.
+    cpu = ROOT / "cognition/relay/compact_1917_joint/wording/BF16"
+    if (cpu / "answers.partial").is_file():
+        yield (
+            "route-bf16",
+            [
+                "/usr/bin/env",
+                "CUDA_VISIBLE_DEVICES=",
+                "/usr/bin/nice",
+                "-n",
+                "10",
+                "/usr/bin/python3",
+                "-u",
+                "route_wording.py",
+                "--format",
+                "BF16",
+            ],
+            cpu / "complete.json",
+        )
     for unit, command, marker in [
         ("loop", ["./run-loop"], "loop/loop_boost_7093/complete.json"),
         ("basis", ["./torch-run", "basis_trial.py"], "activation/pair.json"),
@@ -122,6 +140,10 @@ def inspect(now, state):
     for job, command, marker in jobs():
         if active(job):
             running.append(job)
+            if job == "route-bf16" and not marker.exists():
+                pending = marker.with_name("answers.partial")
+                if pending.exists() and now - pending.stat().st_mtime >= 1200:
+                    review.append("no recent CPU route responses")
         elif not (marker.is_file() and marker.stat().st_size):
             if attempts.get(job, 0) >= (2 if job.startswith("replay-") else 1):
                 review.append(job)

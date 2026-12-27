@@ -4,6 +4,16 @@ The 2.45B lookup transplant solved 10 of 112 unaided pairs in direct mode and 10
 
 The [response audit](reports/cognition.md#did-the-model-give-the-wrong-answer-or-miss-the-format) separates missing final answers from timeouts. The 768-token mode also changes the prompt. It helped the student on coordinates but lost all four of its grid-rule pairs. This comparison tests the starting lookup transplant, before the additional first-action training below.
 
+## Does the small file follow a route or pick a letter from the last table?
+
+We ran the [1.55 GB Q4 student](reports/cognition.md#does-an-extra-table-change-the-answer) on the CPU. The tables were identical across the two ways of asking the question. With the original wording, all 288 replies landed on the right route but stopped early. With new wording and six tables, the student picked a sixth-step letter on 62 of 72 attempts. Only 22 answers were correct. Reassigning the starting letters yields 20.7 correct on average.
+
+We then appended a seventh table, keeping the request for step six unchanged. Correct answers dropped from 22 to one with the new wording. The loss was 29.17 percentage points with a 95% interval of 20.83 to 37.50. The student returned letters from the extra table 38 times. These development results suggest sensitivity to the last displayed table. They do not establish a reliable six-step skill.
+
+The [direct 120B teacher](reports/cognition.md#do-the-answers-still-depend-on-the-starting-letter) also made errors at the correct stage. On the original development sets, all 72 replies belonged to step six. It chose the same letter for all three starts in 22 of 24 sets and got 24 answers correct, equal to the shuffled average.
+
+With deliberation, the [120B teacher](reports/cognition.md#can-the-model-stop-after-the-requested-number-of-steps) got all 216 answers right across two, four and six steps. In direct mode it got 101. The two modes generated 37,068 and 432 tokens respectively. They differ in prompting and answer budget. The direct 2.45B starting student solved 36 questions. At both four and six steps it lost all 24 complete sets that the deliberating teacher solved. This gives us a measurable target for transfer.
+
 ## Which weight changes preserve both decisions?
 
 Swapping the feed-forward weights at layers 3, 12, 14 and 16 improved [separation of applicable from irrelevant reports](reports/policy.md#what-changed-when-the-blocks-moved-together-for-seed-1917) by 4.05 logit units on 24 new projects. That exceeds one fixed random selection by 3.76 units, with a 95% project bootstrap interval of 2.71 to 4.89.

@@ -36,6 +36,7 @@ def paired(before, after):
 
 def results():
     from route_projection import report
+    from route_wording_report import results as wording
 
     out = [
         "### Does the teacher transfer to a new stopping point?",
@@ -160,4 +161,4 @@ def results():
         ]
     if controls:
         out += start_table(controls, heldout=True)
-    return out + report()
+    return out + wording() + report()

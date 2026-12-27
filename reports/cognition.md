@@ -323,15 +323,21 @@ Each stage has three unique letters. Other start means the response belongs to t
 
 | Model | Mode | Steps | Right | All /24 | Other start | Early | Late | Both | Outside | Cut | Lost, direct | Lost, deliberating |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Starting model · 1917 | direct | 2 | 33 | 4 | 0 | 39 | 0 | 0 | 0 | 0 | – | – |
-| Starting model · 1917 | direct | 4 | 1 | 0 | 0 | 71 | 0 | 0 | 0 | 0 | – | – |
-| Starting model · 1917 | direct | 6 | 2 | 0 | 4 | 66 | 0 | 0 | 0 | 0 | – | – |
-| Key, exchange · 1917 | direct | 2 | 51 | 10 | 0 | 19 | 2 | 0 | 0 | 0 | – | – |
-| Key, exchange · 1917 | direct | 4 | 0 | 0 | 0 | 72 | 0 | 0 | 0 | 0 | – | – |
-| Key, exchange · 1917 | direct | 6 | 4 | 0 | 4 | 64 | 0 | 0 | 0 | 0 | – | – |
-| Key, ordinary · 1917 | direct | 2 | 48 | 9 | 0 | 24 | 0 | 0 | 0 | 0 | – | – |
-| Key, ordinary · 1917 | direct | 4 | 0 | 0 | 0 | 72 | 0 | 0 | 0 | 0 | – | – |
-| Key, ordinary · 1917 | direct | 6 | 0 | 0 | 0 | 72 | 0 | 0 | 0 | 0 | – | – |
+| 120B | direct | 2 | 54 | 11 | 17 | 0 | 1 | 0 | 0 | 0 | – | – |
+| 120B | direct | 4 | 23 | 0 | 49 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B | direct | 6 | 24 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B | deliberating | 2 | 72 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B | deliberating | 4 | 72 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B | deliberating | 6 | 72 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |
+| Starting model · 1917 | direct | 2 | 33 | 4 | 0 | 39 | 0 | 0 | 0 | 0 | 9 | 20 |
+| Starting model · 1917 | direct | 4 | 1 | 0 | 0 | 71 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Starting model · 1917 | direct | 6 | 2 | 0 | 4 | 66 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Key, exchange · 1917 | direct | 2 | 51 | 10 | 0 | 19 | 2 | 0 | 0 | 0 | 5 | 14 |
+| Key, exchange · 1917 | direct | 4 | 0 | 0 | 0 | 72 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Key, exchange · 1917 | direct | 6 | 4 | 0 | 4 | 64 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Key, ordinary · 1917 | direct | 2 | 48 | 9 | 0 | 24 | 0 | 0 | 0 | 0 | 5 | 15 |
+| Key, ordinary · 1917 | direct | 4 | 0 | 0 | 0 | 72 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Key, ordinary · 1917 | direct | 6 | 0 | 0 | 0 | 72 | 0 | 0 | 0 | 0 | 0 | 24 |
 
 Changes compare complete sets at a fixed depth. The 95% intervals resample whole sets 2,000 times. An identical score on these sets does not establish equivalence.
 
@@ -398,10 +404,16 @@ Step and Start measure changes in the logit margin. The paired difference is the
 
 Hold the answers and the requested step fixed. Reassign the three starts in all six possible ways within each table set. A letter at the right step scores once in three assignments on average. Other replies always score zero. Shuffled is this exact mean count. Excess is the actual accuracy minus that reference in percentage points over all 72 questions. The 95% intervals resample whole sets 2,000 times. This diagnostic uses the existing trials.
 
-One, Two and Three count sets where all three answers landed at the requested step, grouped by the number of distinct replies. Even three different replies can be in the wrong order. These rows show the six-step development result.
+One, Two and Three count sets where all three answers landed at the requested step, grouped by the number of distinct replies. Even three different replies can be in the wrong order. These rows compare all three teacher depths with the six-step student trials on the original development wording.
 
 | Wording | Model | Mode | Steps | At step | Right | Shuffled | Excess pp | 95% interval | One | Two | Three |
 |---|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| Original | 120B | direct | 2 | 71 | 54 | 23.7 | +42.13 | +31.94 to +51.85 | 5 | 7 | 11 |
+| Original | 120B | direct | 4 | 72 | 23 | 24.0 | -1.39 | -8.33 to +5.56 | 15 | 8 | 1 |
+| Original | 120B | direct | 6 | 72 | 24 | 24.0 | +0.00 | -4.17 to +4.17 | 22 | 2 | 0 |
+| Original | 120B | deliberating | 2 | 72 | 72 | 24.0 | +66.67 | +66.67 to +66.67 | 0 | 0 | 24 |
+| Original | 120B | deliberating | 4 | 72 | 72 | 24.0 | +66.67 | +66.67 to +66.67 | 0 | 0 | 24 |
+| Original | 120B | deliberating | 6 | 72 | 72 | 24.0 | +66.67 | +66.67 to +66.67 | 0 | 0 | 24 |
 | Original | Starting model · 1917 | ordinary | 6 | 6 | 2 | 2.0 | +0.00 | -2.78 to +2.78 | 0 | 0 | 0 |
 | Original | Starting model · 1917 | repeat at 4 | 6 | 26 | 8 | 8.7 | -0.93 | -8.33 to +6.02 | 0 | 0 | 0 |
 | Original | Starting model · 1917 | full at 4 | 6 | 9 | 3 | 3.0 | +0.00 | -3.70 to +3.70 | 0 | 0 | 0 |
@@ -455,6 +467,46 @@ Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-s
 | New | Starting model · 1917 | repeat | 4 | 23 | 22 | 7.7 | +19.91 | +14.35 to +25.46 | 0 | 0 | 0 |
 | New | Starting model · 1917 | repeat | 5 | 5 | 5 | 1.7 | +4.63 | +0.93 to +9.26 | 0 | 0 | 0 |
 | New | Starting model · 1917 | repeat | 6 | 70 | 27 | 23.3 | +5.09 | -3.70 to +13.43 | 8 | 14 | 0 |
+
+### Does an extra table change the answer?
+
+For each of 24 sets, keep the maps, requested step and three starting letters fixed. Independently vary the wording and whether a seventh table follows the first six. The seventh table maps each last letter to an unused letter. It cannot change any correct answer. This is a diagnostic on the existing transfer sets, with a direct 24-token budget.
+
+At step counts answers among the three letters at the requested stage. Right requires the correct route. Shuffled gives the expected count after reassigning starts. All requires all three starts. Early means an earlier letter on the correct route. Seventh counts answers from the irrelevant final table.
+
+| CPU file | Steps | Wording | Tables | At step /72 | Right /72 | Shuffled | All /24 | Early | Seventh |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| Q4_K_M | 4 | new | 6 | 18 | 16 | 6.0 | 0 | 49 | – |
+| Q4_K_M | 4 | new | 7 | 17 | 15 | 5.7 | 0 | 50 | 1 |
+| Q4_K_M | 4 | original | 6 | 0 | 0 | 0.0 | 0 | 72 | – |
+| Q4_K_M | 4 | original | 7 | 0 | 0 | 0.0 | 0 | 72 | 0 |
+| Q4_K_M | 6 | new | 6 | 62 | 22 | 20.7 | 0 | 10 | – |
+| Q4_K_M | 6 | new | 7 | 5 | 1 | 1.7 | 0 | 28 | 38 |
+| Q4_K_M | 6 | original | 6 | 0 | 0 | 0.0 | 0 | 72 | – |
+| Q4_K_M | 6 | original | 7 | 0 | 0 | 0.0 | 0 | 72 | 0 |
+
+Gains and losses count individual replies. Intervals resample whole sets 2,000 times. The GPU comparison changes the file format, engine and device together. The comparison between CPU files keeps the engine and device fixed.
+
+| CPU file | Steps | Change | Gained | Lost | Net pp | 95% interval |
+|---|---:|---|---:|---:|---:|---:|
+| Q4_K_M | 4 | Add table seven · new | 1 | 2 | -1.39 | -5.56 to +2.78 |
+| Q4_K_M | 4 | Add table seven · original | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Q4_K_M | 4 | New wording · 6 tables | 16 | 0 | +22.22 | +15.28 to +29.17 |
+| Q4_K_M | 4 | New wording · 7 tables | 15 | 0 | +20.83 | +12.50 to +29.17 |
+| Q4_K_M | 4 | CPU vs native BF16 GPU · new · six tables | 2 | 9 | -9.72 | -16.67 to -2.78 |
+| Q4_K_M | 6 | Add table seven · new | 0 | 21 | -29.17 | -37.50 to -20.83 |
+| Q4_K_M | 6 | Add table seven · original | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Q4_K_M | 6 | New wording · 6 tables | 22 | 0 | +30.56 | +20.83 to +38.89 |
+| Q4_K_M | 6 | New wording · 7 tables | 1 | 0 | +1.39 | +0.00 to +4.17 |
+| Q4_K_M | 6 | CPU vs native BF16 GPU · new · six tables | 2 | 10 | -11.11 | -22.22 to -1.39 |
+
+Each file holds the 2.45B student. We checked its checksum before and after inference. Peak is the server’s peak resident memory. Median time per question includes local requests with 4 CPU threads and prompt caching. These GB10 measurements overlap GPU work on the same machine. Mac performance remains unmeasured.
+
+| CPU file | Bytes | Peak GiB | Median ms | Generated tokens | Timeouts /576 |
+|---|---:|---:|---:|---:|---:|
+| Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
+
+The BF16 CPU comparison has saved 18 of 576 replies. Scores appear after the full file check.
 
 ### Does an earlier answer influence the final choice?
 

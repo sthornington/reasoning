@@ -354,3 +354,16 @@ We test whether the student can carry the identity of a route through the six la
 On 16 separate table sets, present only the six-step prompt to the reloaded student. At each of the two layers, measure whether the correct earlier letter ranks first. In a separate forward pass, change the component of the last prompt state along the difference between the output rows for two earlier letters, scaled by the final normalization weights. Replace that component with its value for the alternate start. This intervention uses the unnormalized residual stream. The control applies the same signed displacement along a random orthogonal unit vector before rounding. Measure the change in preference between the two final answers across both alternative starts, keeping the six comparisons per set together for resampling. Require exact clean-logit recovery and unchanged weights. This checks a specific direction chosen with the aid of known answers. Free tests provide no answers, swaps or external probes.
 
 A readable letter can be unused by subsequent layers. A causal shift can also hurt performance. Require independent gains on whole sets and preservation of shorter routes, reasoning and tool use before treating the edit as a candidate. These intermediate letters come from separate teacher queries. This experiment cannot establish that the student copied the teacher’s own internal algorithm.
+
+## Is the last displayed table mistaken for the requested one?
+
+The repeated six-layer comparison used different table sets and question wording from the next test. To separate those factors, run the four-step and six-step questions on the same 24 sets used in the new wording test. Vary the two wordings and the presence of a seventh table independently. Each seventh table maps the last three letters to three unused letters, so an answer from it is unambiguous. Generate the conditions with a fixed seed and retain all three starts. Keep the original tasks unchanged.
+
+Use the standalone Q4_K_M export of the 2.45B starting student on the GB10 CPU. This reuses development sets and asks about sensitivity within one deployment. Compare the original six tables in the new wording with the native BF16 GPU result on the same prompts as a separate deployment check. The follow-up repeats all 576 prompts in the same order with the BF16 file in the same CPU runtime. Report lost and gained answers, complete sets of starts, letters from the appended table and intervals resampled by table set. Compare memory, file size and latency separately. The timing includes local requests with prompt caching while the GPU is busy.
+
+Run from the project directory after exporting the portable lookup model for seed 1917. The client validates the template and the parent export identity, checks the file before and after the test and binds the server to localhost. It saves progress locally every six replies.
+
+```bash
+CUDA_VISIBLE_DEVICES="" nice -n 10 python3 -u route_wording.py
+CUDA_VISIBLE_DEVICES="" nice -n 10 python3 -u route_wording.py --format BF16
+```

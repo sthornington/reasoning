@@ -373,14 +373,19 @@ def depth_results():
         )
     for name, title, mode in models:
         marker = done(name)
-        if not marker.is_file():
+        if not marker.is_file() and not (
+            name == "teacher" and path(name, SPLIT, mode).is_file()
+        ):
             continue
         identity = (
             path_for("teacher").name
             if name == "teacher"
             else read(LAB / name / "export.json")["digest"]
         )
-        if read(marker) != {"model": identity, "protocol": protocol(SPLIT)}:
+        if marker.is_file() and read(marker) != {
+            "model": identity,
+            "protocol": protocol(SPLIT),
+        }:
             raise ValueError("Mismatched depth checkpoint")
         active = depth_scores(
             check(read(path(name, SPLIT, mode)), identity, SPLIT, mode)
@@ -506,7 +511,7 @@ def start_table(values, heldout=False):
         "",
         "Hold the answers and the requested step fixed. Reassign the three starts in all six possible ways within each table set. A letter at the right step scores once in three assignments on average. Other replies always score zero. Shuffled is this exact mean count. Excess is the actual accuracy minus that reference in percentage points over all 72 questions. The 95% intervals resample whole sets 2,000 times. This diagnostic uses the existing trials.",
         "",
-        "One, Two and Three count sets where all three answers landed at the requested step, grouped by the number of distinct replies. Even three different replies can be in the wrong order. These rows show the six-step development result.",
+        "One, Two and Three count sets where all three answers landed at the requested step, grouped by the number of distinct replies. Even three different replies can be in the wrong order. These rows compare all three teacher depths with the six-step student trials on the original development wording.",
         "",
     ]
     if heldout:
@@ -539,6 +544,14 @@ def visit_results():
     scans = []
     summary = []
     controls = []
+    for mode in MODES:
+        teacher = path("teacher", SPLIT, mode)
+        if teacher.is_file():
+            rows = check(read(teacher), path_for("teacher").name, SPLIT, mode)
+            for depth in LEVELS:
+                controls.append(
+                    row("Original", "120B", mode, depth, *start_row(rows, SPLIT, depth))
+                )
     for seed in SEEDS:
         folder = directory(seed)
         if not (folder / "scan.json").is_file():
