@@ -233,6 +233,7 @@ def plan():
     from route_memory import ARMS as MEMORY
     from route_memory import jobs as memory_jobs
     from route_projection import jobs as projection_jobs
+    from route_protect import jobs as protect_routes
     from route_rollback import job as rollback_job
     from route_suffix import ARMS as SUFFIX_ARMS
     from route_suffix import FMT as SUFFIX_FORMAT
@@ -419,6 +420,7 @@ def plan():
                         if seed == SEEDS[0]:
                             fixed.extend(suffix_job(arm) for arm in SUFFIX_ARMS)
                             fixed.append(suffix_job("weak", SUFFIX_FORMAT))
+                            fixed.extend(protect_routes())
                         fixed.extend(
                             j for j in depth_runs if j.key.endswith(later_depth)
                         )
