@@ -1756,14 +1756,16 @@ Stable and Changed each require two exact answers. Both requires all four for on
 
 | Tokens | Size | Edit | Right /192 | Cut | Stable /48 | Changed /48 | Both /48 | Maps /16 | Missed |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 24 | 2.45B | Unchanged | 52 | 0 | 16 | 1 | 0 | 0 | – |
-| 24 | 3.22B | Unchanged | 22 | 0 | 9 | 0 | 0 | 0 | – |
-| 24 | 2.45B | Full update | 80 | 0 | 26 | 1 | 1 | 0 | – |
-| 24 | 2.45B | Activation fit | 85 | 0 | 27 | 2 | 2 | 0 | – |
-| 24 | 2.45B | Matched norm | 78 | 0 | 24 | 2 | 2 | 0 | – |
-| 24 | 3.22B | Full update | 178 | 0 | 47 | 38 | 37 | 8 | – |
-| 24 | 3.22B | Activation fit | 174 | 0 | 48 | 35 | 35 | 6 | – |
-| 24 | 3.22B | Matched norm | 167 | 0 | 47 | 30 | 29 | 6 | – |
+| 24 | 120B | Teacher | 74 | 0 | 21 | 2 | 2 | 0 | – |
+| 24 | 2.45B | Unchanged | 52 | 0 | 16 | 1 | 0 | 0 | 2 |
+| 24 | 3.22B | Unchanged | 22 | 0 | 9 | 0 | 0 | 0 | 2 |
+| 24 | 2.45B | Full update | 80 | 0 | 26 | 1 | 1 | 0 | 2 |
+| 24 | 2.45B | Activation fit | 85 | 0 | 27 | 2 | 2 | 0 | 1 |
+| 24 | 2.45B | Matched norm | 78 | 0 | 24 | 2 | 2 | 0 | 2 |
+| 24 | 3.22B | Full update | 178 | 0 | 47 | 38 | 37 | 8 | 0 |
+| 24 | 3.22B | Activation fit | 174 | 0 | 48 | 35 | 35 | 6 | 0 |
+| 24 | 3.22B | Matched norm | 167 | 0 | 47 | 30 | 29 | 6 | 0 |
+| 768 | 120B | Teacher | 192 | 0 | 48 | 48 | 48 | 16 | – |
 
 These changes count complete sets of four against the unchanged file of the same size.
 
@@ -1792,23 +1794,24 @@ Repeat the [four-decision test](#does-the-student-react-only-to-relevant-changes
 
 | Tokens | Order | Right /192 | Cut | Stable /48 | Changed /48 | Both /48 | Maps /16 | Kept | Lost | New | Missed |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 24 | Trained Q4 | 178 | 0 | 47 | 38 | 37 | 8 | 37 | 0 | 0 | – |
-| 24 | Original order | 168 | 0 | 47 | 31 | 30 | 5 | 28 | 9 | 2 | – |
-| 24 | Whole blocks | 169 | 0 | 47 | 32 | 31 | 5 | 28 | 9 | 3 | – |
-| 24 | Activation energy | 169 | 0 | 47 | 34 | 34 | 5 | 31 | 6 | 3 | – |
+| 24 | Trained Q4 | 178 | 0 | 47 | 38 | 37 | 8 | 37 | 0 | 0 | 0 |
+| 24 | Original order | 168 | 0 | 47 | 31 | 30 | 5 | 28 | 9 | 2 | 1 |
+| 24 | Whole blocks | 169 | 0 | 47 | 32 | 31 | 5 | 28 | 9 | 3 | 1 |
+| 24 | Activation energy | 169 | 0 | 47 | 34 | 34 | 5 | 31 | 6 | 3 | 0 |
 
 ### What if the revised instruction moves?
 
-Use 24 new maps with the edited table at positions two through six. Ask each question independently with a 24-token deadline. Stable and Changed each require two correct answers. Both requires all four. Maps requires all twelve. Missed counts the teacher’s complete sets of four missing from a student at this deadline.
+Use the 24 maps with the edited table at positions two through six. Ask each question independently with a 24-token deadline. Stable and Changed each require two correct answers. Both requires all four. Maps requires all twelve. Missed counts the teacher’s complete sets of four missing from a student at this deadline.
 
 | File | Right /288 | Cut | Stable /72 | Changed /72 | Both /72 | Maps /24 | Missed |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Original 3.22B | 96 | 0 | 41 | 1 | 1 | 0 | – |
-| Trained 2.45B | 154 | 0 | 55 | 4 | 2 | 0 | – |
-| Trained 3.22B | 257 | 0 | 64 | 60 | 54 | 11 | – |
-| Original order | 255 | 0 | 65 | 55 | 50 | 9 | – |
-| Whole blocks | 255 | 0 | 66 | 55 | 51 | 9 | – |
-| Activation energy | 259 | 0 | 67 | 59 | 55 | 12 | – |
+| 120B | 145 | 0 | 50 | 8 | 5 | 0 | – |
+| Original 3.22B | 96 | 0 | 41 | 1 | 1 | 0 | 5 |
+| Trained 2.45B | 154 | 0 | 55 | 4 | 2 | 0 | 5 |
+| Trained 3.22B | 257 | 0 | 64 | 60 | 54 | 11 | 0 |
+| Original order | 255 | 0 | 65 | 55 | 50 | 9 | 1 |
+| Whole blocks | 255 | 0 | 66 | 55 | 51 | 9 | 1 |
+| Activation energy | 259 | 0 | 67 | 59 | 55 | 12 | 1 |
 
 Each row below covers four maps. Shared losses count trained successes absent from all three compressed versions. Locations and requested depths vary together, so a separate [matched test](ACTIVATIONS.md#holding-the-answer-fixed-as-the-edit-moves) fixes both requested depths and changes only which table is edited.
 
@@ -1831,6 +1834,50 @@ Compare complete sets of four. Up and Down count maps where more or fewer starts
 | Trained 3.22B | Activation energy | 49 | 5 | 6 | 6 | 3 | +1.39 | -9.72 to +11.11 |
 | Original order | Activation energy | 48 | 2 | 7 | 6 | 2 | +6.94 | -1.39 to +15.28 |
 | Whole blocks | Activation energy | 49 | 2 | 6 | 5 | 2 | +5.56 | -2.78 to +13.89 |
+
+### Does the location of the correction matter?
+
+On 32 new maps, two different corrections give identical final destinations. Ask about steps two and six with no edit and with changes at step five or six. Each position requires all four answers for one start. Both requires all six unique answers. Missed counts sets of six completed by the teacher and absent from the file under the same 24-token limit.
+
+| Model | Exact /576 | Fifth /96 | Sixth /96 | Fifth only | Sixth only | Both /96 | Missed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Trained 3.22B | 532 | 76 | 79 | 1 | 4 | 75 | – |
+| Original order | 516 | 70 | 70 | 3 | 3 | 67 | – |
+| Whole blocks | 513 | 69 | 71 | 2 | 4 | 67 | – |
+| Activation energy | 519 | 72 | 74 | 3 | 5 | 69 | – |
+
+Kept, Lost and New count sets of six against the trained Q4 model. For its successful starts, score the two edits separately. Losses can overlap.
+
+| Order | Kept | Lost | New | Failed fifth | Failed sixth |
+|---|---:|---:|---:|---:|---:|
+| Original order | 61 | 14 | 6 | 11 | 14 |
+| Whole blocks | 61 | 14 | 6 | 12 | 13 |
+| Activation energy | 63 | 12 | 6 | 10 | 10 |
+
+The sorted file must handle both corrections for the same start. Intervals resample the 32 maps. Up and Down count maps that gained or lost complete starts.
+
+| From | To | Kept | Lost | New | Up | Down | Net pp | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Trained 3.22B | Activation energy | 63 | 12 | 6 | 3 | 7 | -6.25 | -14.58 to +1.04 |
+| Original order | Activation energy | 60 | 7 | 9 | 7 | 7 | +2.08 | -7.29 to +11.46 |
+| Whole blocks | Activation energy | 61 | 6 | 8 | 6 | 6 | +2.08 | -6.25 to +11.46 |
+
+### How much generation did the decision take?
+
+Here the reference is always the 120B teacher with 768 tokens available. A 24-token row compares a direct response with a deliberating teacher, so the budgets differ. The other tables compare equal budgets. Fourth has 48 sets of four and Moving has 72. Shared, Missed and Extra count matched complete sets against that longer teacher run.
+
+Tokens per reply includes the generated end token and all unsuccessful attempts. Tokens per set divides all generated tokens by the number of correct sets, with a dash for zero. This measures generation length. Model sizes, tokenizers, prompt processing and hardware also affect cost.
+
+| Panel | File | Limit | Cut | Tokens per reply | Tokens per set | Sets | Shared | Missed | Extra |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fourth | Teacher | 24 | 0 | 2.0 | 192.0 | 2 | 2 | 46 | 0 |
+| Fourth | Teacher | 768 | 0 | 169.3 | 677.2 | 48 | 48 | 0 | 0 |
+| Fourth | Original 3.22B | 24 | 0 | 2.0 | – | 0 | 0 | 48 | 0 |
+| Fourth | Trained 2.45B | 24 | 0 | 2.0 | 384.0 | 1 | 1 | 47 | 0 |
+| Fourth | Trained 3.22B | 24 | 0 | 2.0 | 10.4 | 37 | 37 | 11 | 0 |
+| Fourth | Original order | 24 | 0 | 2.0 | 12.8 | 30 | 30 | 18 | 0 |
+| Fourth | Whole blocks | 24 | 0 | 2.0 | 12.4 | 31 | 31 | 17 | 0 |
+| Fourth | Activation energy | 24 | 0 | 2.0 | 11.3 | 34 | 34 | 14 | 0 |
 
 These independent 24-token responses compare each file to the trained Q4 parent. Read supplies evidence. Search requires tool calls. MiB sums GPU buffers. Seconds covers the 288 route calls for that entire file, repeated for reference on each row. A resumed run has no full timing.
 

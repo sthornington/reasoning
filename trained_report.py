@@ -152,7 +152,9 @@ def report():
         "",
         *revised(),
         *moving_results(),
+        *moving_results("deliberating"),
         *location_report(),
+        *effort(),
         *guard(),
     ]
 
@@ -175,7 +177,7 @@ def paired_sets(a, b, n):
     ]
 
 
-def moving_results():
+def moving_results(mode="direct"):
     import moving_revision as m
 
     table = []
@@ -188,9 +190,9 @@ def moving_results():
         **{k: t.ARMS[a] for k, a in t.KEYS.items()},
     }
     for k, label in names.items():
-        if not m.marker(k).is_file():
+        if not m.marker(k, mode).is_file():
             continue
-        scores, ok = revision_scores(m.checked(k), m.cases())
+        scores, ok = revision_scores(m.checked(k, mode), m.cases())
         outcomes[k] = ok
         table.append(
             row(
@@ -204,9 +206,11 @@ def moving_results():
     if not table:
         return []
     out = [
-        "### What if the revised instruction moves?",
+        "### What if the revised instruction moves?"
+        if mode == "direct"
+        else "### Does deliberation help on moving corrections?",
         "",
-        "Use 24 new maps with the edited table at positions two through six. Ask each question independently with a 24-token deadline. Stable and Changed each require two correct answers. Both requires all four. Maps requires all twelve. Missed counts the teacher’s complete sets of four missing from a student at this deadline.",
+        f"Use the 24 maps with the edited table at positions two through six. Ask each question independently with a {m.v.r.MODES[mode]}-token deadline. Stable and Changed each require two correct answers. Both requires all four. Maps requires all twelve. Missed counts the teacher’s complete sets of four missing from a student at this deadline.",
         "",
         "| File | Right /288 | Cut | Stable /72 | Changed /72 | Both /72 | Maps /24 | Missed |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -325,4 +329,88 @@ def location_report():
                 "",
             ]
         )
+    if set(matched.KEYS) <= both.keys():
+        comparisons = []
+        for before, after in (
+            (t.PARENT, "distilled-energy"),
+            ("distilled-plain", "distilled-energy"),
+            ("distilled-blocks", "distilled-energy"),
+        ):
+            comparisons.append(
+                row(
+                    names[before],
+                    names[after],
+                    *paired_sets(both[before], both[after], matched.N),
+                )
+            )
+        output.extend(
+            [
+                "The sorted file must handle both corrections for the same start. Intervals resample the 32 maps. Up and Down count maps that gained or lost complete starts.",
+                "",
+                "| From | To | Kept | Lost | New | Up | Down | Net pp | 95% interval |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+                *comparisons,
+                "",
+            ]
+        )
     return output
+
+
+def output_tokens(key, rows):
+    # vLLM counts the terminal token. Portable.decode removes exactly one on EOS.
+    return sum(r["tokens"] + int(key != "teacher" and r["done"]) for r in rows)
+
+
+def effort():
+    import moving_revision as moving
+
+    labels = {
+        "teacher": "Teacher",
+        "parent-core": "Original 3.22B",
+        "selective-narrow-full": "Trained 2.45B",
+        t.PARENT: "Trained 3.22B",
+        **{k: t.ARMS[a] for k, a in t.KEYS.items()},
+    }
+    table = []
+    for panel, study, qs in [
+        ("Fourth", revision, revision.fresh()),
+        ("Moving", moving, moving.cases()),
+    ]:
+        if not study.marker("teacher", moving.MODE).is_file():
+            continue
+        teacher = revision_scores(study.checked("teacher", moving.MODE), qs)[1]
+        for key, label in labels.items():
+            for mode, budget in revision.r.MODES.items():
+                if not study.marker(key, mode).is_file():
+                    continue
+                values = study.checked(key, mode)
+                scores, sets = revision_scores(values, qs)
+                total = output_tokens(key, values)
+                table.append(
+                    row(
+                        panel,
+                        label,
+                        budget,
+                        scores[1],
+                        f"{total / len(values):.1f}",
+                        f"{total / len(sets):.1f}" if sets else "–",
+                        len(sets),
+                        len(teacher & sets),
+                        len(teacher - sets),
+                        len(sets - teacher),
+                    )
+                )
+    if not table:
+        return []
+    return [
+        "### How much generation did the decision take?",
+        "",
+        "Here the reference is always the 120B teacher with 768 tokens available. A 24-token row compares a direct response with a deliberating teacher, so the budgets differ. The other tables compare equal budgets. Fourth has 48 sets of four and Moving has 72. Shared, Missed and Extra count matched complete sets against that longer teacher run.",
+        "",
+        "Tokens per reply includes the generated end token and all unsuccessful attempts. Tokens per set divides all generated tokens by the number of correct sets, with a dash for zero. This measures generation length. Model sizes, tokenizers, prompt processing and hardware also affect cost.",
+        "",
+        "| Panel | File | Limit | Cut | Tokens per reply | Tokens per set | Sets | Shared | Missed | Extra |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *table,
+        "",
+    ]

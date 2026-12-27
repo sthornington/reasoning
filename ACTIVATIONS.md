@@ -845,3 +845,7 @@ Compare the initial 3.22B student, the 2.45B and 3.22B full updates, all three c
 The six conditions above vary which step changes, where to stop and which maps are used. To disentangle these factors, freeze the files and generate 32 independent maps with seed 193781 using `matched_positions.py`. Request steps two and six of each map for all three starts. Make two equivalent changes to the original map. First rotate the destinations at step five. Then return to the original map and change only step six so that every start reaches exactly the same destination as under the first edit. With transitions F and G at steps five and six, the second edit uses G′ = G ∘ F′ ∘ F⁻¹.
 
 Ask six separate questions for each of 96 starts, with the two original answers shared across the matched comparisons. Require all four answers for each changed location and all six for a complete set. Score the original trained Q4, the three compressed orders and the 120B teacher independently at 24 tokens. Track which complete sets the compressed versions lose by location. Reserve these 32 maps for measurement only.
+
+### Equal time to deliberate
+
+Repeat the 24 moving-correction maps with 768 tokens per reply for the teacher and all six students. Pin the longer student inputs separately. Compare each student to the teacher at the same deadline and track unfinished replies. The queued teacher process can reuse its loaded weights after the matched-position test. A separate job resumes the longer test if the shared process exits between panels.

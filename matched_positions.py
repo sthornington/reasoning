@@ -205,3 +205,10 @@ if __name__ == "__main__":
             )
         write(marker(k), record(k, fp, rows))
         checked(k)
+        # Reuse the resident teacher for the matched long-deadline panel.
+        if (
+            k == "teacher"
+            and moving.LONG.is_file()
+            and not moving.marker(k, moving.MODE).exists()
+        ):
+            moving.teacher(engine, moving.MODE)

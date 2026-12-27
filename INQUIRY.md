@@ -2,6 +2,12 @@
 
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
+## How far are we from the teacher?
+
+The [120B teacher with deliberation](reports/cognition.md#how-much-generation-did-the-decision-take) solved all 192 questions on the first 16 maps. All **48 sets of four** were correct. At the 24-token deadline in direct mode it solved 74 questions and two complete sets. The change involves both the reasoning mode and the output limit. The teacher finished every reply under both limits.
+
+The trained 3.22B student in direct mode solved 37 of the teacher’s 48 sets. After [sorting and compressing](#does-organizing-the-weights-protect-what-the-model-learned) it solved 34. These direct answers averaged two generated tokens including the end token. The deliberating teacher used 169.3 per answer. The sorted version still missed **14 of 48** teacher successes. The matched 768-token student runs are separate tests.
+
 ## Can the student learn when to change its mind?
 
 A 3.22B dense student learned a specific operation from 288 verified teacher answers. On [16 unfamiliar maps](reports/cognition.md#does-the-student-react-only-to-relevant-changes), changing the fourth instruction should change the answer after six steps and leave it alone after three. For each start we require all four answers, including both originals. Reusing a correct original answer for both versions could score 144 of 192 with **zero** complete sets.
@@ -36,6 +42,12 @@ On [24 new maps with the change at different positions](reports/cognition.md#wha
 | Activation energy | 259 | 55 | 49 | 5 | 6 | 12 |
 
 Sorting improved the complete-set score by five relative to the same compression in original order. The exploratory 95% interval for this difference spans −1.39 to +15.28 percentage points. **The sorted file scored one higher than the trained parent while losing five of its successes.** Four of those five were also lost by both controls. All four came from questions about steps two and six when table six changed. The [next comparison](ACTIVATIONS.md#holding-the-answer-fixed-as-the-edit-moves) changes the fifth or sixth table on the same map while keeping both correct answers identical.
+
+At this deadline the 120B teacher got 145 of 288 individual answers correct and passed only five sets of four. The trained 3.22B file kept all five. Each compressed file missed one, including the sorted version. On the first 16 maps the teacher passed two sets of four, and the sorted file kept both. The students practiced this task on separate examples and the teacher provided its training answers with deliberation. **These direct scores measure a learned skill under a short deadline. They cannot establish general intelligence or parity with the deliberating teacher.**
+
+The [matched test on 32 more maps](reports/cognition.md#does-the-location-of-the-correction-matter) requires six correct answers for each start. The trained parent passed 75 of 96. Both compressed controls passed 67. Sorting passed 69, keeping **63 of 75** parent successes, losing 12 and adding six. On the starts the parent solved, ten failures involved the fifth step and ten involved the sixth, with overlap. The earlier concentration at step six did not repeat under matched conditions.
+
+Against compression in the original order, the sorted file lost seven sets and gained nine. Each order won on seven of 32 maps. The difference was +2.08 percentage points with an exploratory 95% interval of −7.29 to +11.46. Sorting has shown a small directional benefit on these panels. It has yet to reliably preserve complete decisions.
 
 On the separate reading check, the sorted file kept all 19 reading successes and gained two. The other compressed files each kept 18. On the development routes, sorting lost 11 of 270 trained successes and gained six. The intact-block shuffle lost seven and gained six. No file completed independent search at the short deadline.
 

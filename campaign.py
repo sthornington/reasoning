@@ -713,6 +713,10 @@ def plan():
                                 and not j.key.endswith("-revision-direct")
                             )
                             fixed.extend(moving_revision.jobs())
+                            extended = list(moving_revision.long_jobs())
+                            fixed.extend(
+                                j for j in extended if j.key == "moving-long-inputs"
+                            )
                             fixed.extend(
                                 j for j in revisions if j.key == "revision-teacher"
                             )
@@ -743,6 +747,9 @@ def plan():
                             fixed.extend(j for j in trained if j.key == "trained-build")
                             fixed.extend(
                                 j for j in positions if j.key.endswith("-teacher")
+                            )
+                            fixed.extend(
+                                j for j in extended if j.key != "moving-long-inputs"
                             )
                             route_deadlines = list(long_routes.jobs())
                             route_priority = {

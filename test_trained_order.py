@@ -122,3 +122,26 @@ class TrainedSorting(unittest.TestCase):
         right, early, late = m.score(answers)
         self.assertEqual((right, len(early), len(late)), (574, 95, 94))
         self.assertEqual(early - late, {0})
+
+    def test_independent_budgets(self):
+        import moving_revision as m
+
+        direct = list(m.jobs())
+        longer = list(m.long_jobs())
+        self.assertEqual(
+            len({j.marker for j in direct + longer}), len(direct) + len(longer)
+        )
+        for key in m.KEYS:
+            run = next(j for j in longer if j.marker == m.marker(key, m.MODE))
+            self.assertIn(m.marker("teacher", m.MODE), run.requires)
+            self.assertIn(m.marker(key), run.requires)
+            self.assertEqual(run.command[-1], m.MODE)
+            self.assertIn(m.LONG, run.requires)
+
+    def test_eos_accounting(self):
+        from trained_report import output_tokens
+
+        rows = [{"tokens": 1, "done": True}, {"tokens": 24, "done": False}]
+        self.assertEqual(output_tokens("parent-core", rows), 26)
+        rows[0]["tokens"] = 2
+        self.assertEqual(output_tokens("teacher", rows), 26)
