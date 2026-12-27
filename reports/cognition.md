@@ -932,6 +932,42 @@ This is an offline diagnostic on Q4 questions. After scoring the unchanged run, 
 | Mixed · 3072 | Riddles | 0 | 0 | 14 |
 | Mixed · 3072 | Grid rule | 0 | 0 | 3 |
 
+### Does reserving the answer work on fresh questions?
+
+We [test the live controller](ACTIVATIONS.md#can-an-answer-deadline-work-in-a-live-deployment) on 112 new pairs and 24 new games. Student policies use separate server launches and independent generations. Reserve starts the final answer after 741 tokens if work is still open, using three markers and up to 24 answer tokens. No prompt includes another model’s work. Every reply fits in 768 tokens. Missing counts 120B successes the student loses under the same cap. A dash means a comparison is unavailable.
+
+Cut counts unfinished questions. Forced includes all calls that received markers, including game moves. Tokens include fixed closing markers. Seconds cover generation calls on the GB10, including the second call where needed. They exclude server start and model loading. Student memory sums the reported model, compute and cache buffers in MiB. Tokenizers and batching differ between teacher and students.
+
+| Model | Policy | Right /224 | Pairs /112 | Missing | Games /24 | Missing games | Cut | Forced | Tokens | Seconds | GPU MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B Q4 | ordinary | 84 | 33 | – | 0 | – | 122 | 0 | 164,430 | 383.7 | 3,961 |
+
+Every game ends in one of seven ways. Cut means the answer was unfinished at that move. Invalid means a finished response failed to name a new legal button. Wrong means the model tested two different buttons and gave an incorrect or unusable final sequence.
+
+| Model | Policy | First cut | First invalid | Second cut | Second invalid | Final cut | Wrong | Won |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B Q4 | ordinary | 23 | 0 | 1 | 0 | 0 | 0 | 0 |
+
+## Can full width do better at the same file size?
+
+The [full-width test](ACTIVATIONS.md#can-a-full-width-model-retain-more-intelligence-at-the-same-file-size) keeps all 3.43B parameters under the 1,255,136,160-byte limit set by the narrower Q4 file. Calibration recorded 25,902 training positions across 182 projections. Aligned and shuffled importance vectors each give a 1,228,004,352-byte file. Both use Q2_K for the projections and Q4_K for the tied embedding. Four Q4_K feed-forward outputs add 26,542,080 bytes. Only completed tests appear below.
+
+### Reasoning under the same 768-token cap
+
+These are ordinary generations from standalone files on the original panel. The 120B teacher solved 96 pairs and 24 games. Seconds sum generation calls for reasoning and interactive play. They exclude separate readout tests, loading and startup. Buffer totals use the reasoning server. The 1.96B file starts from a different trained checkpoint and provides a storage comparison.
+
+| File | Parameters B | Bytes | GPU MiB | Seconds | Pairs /112 | Teacher kept | Missed | Games /24 | Missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.43B Q4 reference | 3.43 | 2,146,507,680 | 3,967 | 382.1 | 28 | 28 | 68 | 0 | 24 |
+| 1.96B Q4 mixed | 1.96 | 1,255,136,160 | 3,097 | 239.7 | 0 | 0 | 96 | 0 | 24 |
+
+Each cell counts pairs the teacher solved and the file missed. Smaller counts are better.
+
+| File | Arithmetic | Ordering | Coordinates | Corrections | Logic | Riddles | Grid rule |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 3.43B Q4 reference | 5 | 15 | 3 | 14 | 15 | 14 | 2 |
+| 1.96B Q4 mixed | 16 | 16 | 16 | 16 | 15 | 14 | 3 |
+
 ### When does the model have a usable answer?
 
 Each file gets the original long prompt. We [request a final answer](ACTIVATIONS.md#when-does-generated-work-change-the-answer) after zero, 96 or 384 working tokens, allowing 24 final tokens each time. For a given file all three rows use exactly the pairs still working on both questions at 384. This selection can differ by model. Natural counts pairs solved in the original 768-token run. Gained and Lost compare with the zero-work branch. The last four columns count individual questions. Recovered counts original timeouts answered correctly on replay. Cut counts new timeouts in the final field.

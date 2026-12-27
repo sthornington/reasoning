@@ -107,6 +107,18 @@ class Policy(unittest.TestCase):
             data["rows"][0]["correct"] = True
             self.assertRaises(ValueError, live.check, data, data["plan"])
 
+    def test_game_stages(self):
+        from live_reserve_report import game_stages
+
+        games = [
+            {"moves": "AB"[:n], "done": done, "correct": False}
+            for n in range(3)
+            for done in (False, True)
+            for _ in range(1 + 2 * n + int(done))
+        ]
+        games.append({"moves": "AB", "done": True, "correct": True})
+        self.assertEqual(game_stages(games), [1, 2, 3, 4, 5, 6, 1])
+
     def test_complete_panel_reporting(self):
         import live_reserve_report as summary
 

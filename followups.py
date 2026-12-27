@@ -62,6 +62,7 @@ def comparison(rows, ref, paired, key="correct"):
 
 
 def screen():
+    from bit_report import report as bit_budget
     from capped_answers import results as reserved
     from deadline_extension import report as extended_deadlines
     from depth_report import results as stops
@@ -243,6 +244,7 @@ def screen():
             *standalone(),
             *endings(),
             *live_answers(),
+            *bit_budget(),
             *route_budgets(),
             *readouts(),
             *paths(),

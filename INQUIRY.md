@@ -27,7 +27,7 @@ The [two sequential refits](reports/cognition.md#can-later-layers-compensate-for
 
 **Extra thinking time did not rescue the 1.96B mixed model.** With 768 tokens it solved zero of 112 reasoning pairs, losing all 41 successes of the source. Both models lost all 24 games the teacher won. The smaller model reached the 741-token deadline on 216 of 224 questions. Reserving the last 27 tokens for the answer in offline replay recovered two ordering pairs and seven coordinate pairs. It still missed 87 of the teacher’s 96 successes, compared with 31 misses for the source under the same replay. These results apply to the mixed variant. The five variants have only been compared together at the short deadline.
 
-We are also testing whether the same storage budget can buy better decisions if we keep all the channels but store individual weights with fewer bits. The reference for that test is the trained 3.43B checkpoint. It has a different starting score from the 3.22B model.
+We are also testing whether the [same storage budget](reports/cognition.md#can-full-width-do-better-at-the-same-file-size) can buy better decisions if we keep all the channels but store individual weights with fewer bits. The reference for that test is the trained 3.43B checkpoint. It has a different starting score from the 3.22B model.
 
 The [answer deadline](#when-does-the-student-have-enough-information-to-answer) is a separate change to inference. A longer route comparison will use the same 288 questions with the teacher’s 768-token cap. It will track losses against the source on identical cases. These are reused tasks.
 

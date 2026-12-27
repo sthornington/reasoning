@@ -79,7 +79,11 @@ def dimensions(t):
 
 
 def header_and_tensors(q, bf, arm):
-    names = set(selected(arm))
+    return combine(q, bf, set(selected(arm)), ("Q4_K", "Q6_K"), "BF16")
+
+
+def combine(q, bf, names, from_types, to_type):
+    """Copy a strict subset of like-shaped tensors from a matching GGUF."""
     by_name = {t.name: t for t in bf.tensors}
     if (
         set(by_name) != {t.name for t in q.tensors}
@@ -97,8 +101,7 @@ def header_and_tensors(q, bf, arm):
         if dimensions(t) != dimensions(source) or source.n_bytes % q.alignment:
             raise ValueError("Incompatible shape or padding")
         if t.name in names and (
-            source.tensor_type.name != "BF16"
-            or t.tensor_type.name not in ("Q4_K", "Q6_K")
+            source.tensor_type.name != to_type or t.tensor_type.name not in from_types
         ):
             raise ValueError("Unexpected original encoding")
         p = t.field.offset + sum(z.nbytes for z in t.field.parts[:4])

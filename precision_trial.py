@@ -86,7 +86,8 @@ def deploy(key, cfg, model, fmt):
     usage = buffers(log.read_text(errors="replace"))
     if set(usage) != {"model", "compute", "KV"} or checksum(f) != cfg["model"]:
         raise RuntimeError("Model changed or device memory missing")
-    pr.run(model, fmt, "direct")
+    if not (pr.destination(model, fmt, False) / "direct-complete.json").is_file():
+        pr.run(model, fmt, "direct")
     replay = replay_data(key, cfg, model, fmt)
     seconds = (
         sum(t for _, t in engine.calls)

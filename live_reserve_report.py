@@ -9,10 +9,23 @@ from reasoning_guard_report import TITLES
 from width_study import read
 
 
+def game_stages(games):
+    # The first two replies must be distinct legal moves. Only the final reply can win.
+    return [
+        sum(
+            len(g["moves"]) == n and g["done"] == done and not g["correct"]
+            for g in games
+        )
+        for n in range(3)
+        for done in (False, True)
+    ] + [sum(g["correct"] for g in games)]
+
+
 def report():
     rows = []
     skills = []
     comparisons = []
+    stages = []
     teacher = None
     for role, title in study.LABELS.items():
         original = None
@@ -24,6 +37,7 @@ def report():
             hits, pairs, groups = study.check(data, study.spec(role, mode))
             saved = {k for k, v in pairs.items() if v}
             games = {r["uid"] for r in data["games"] if r["correct"]}
+            stages.append(row(title, mode, *game_stages(data["games"])))
             if role == "teacher":
                 teacher = (saved, games)
 
@@ -94,6 +108,12 @@ def report():
         "| Model | Policy | Right /224 | Pairs /112 | Missing | Games /24 | Missing games | Cut | Forced | Tokens | Seconds | GPU MiB |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "Every game ends in one of seven ways. Cut means the answer was unfinished at that move. Invalid means a finished response failed to name a new legal button. Wrong means the model tested two different buttons and gave an incorrect or unusable final sequence.",
+        "",
+        "| Model | Policy | First cut | First invalid | Second cut | Second invalid | Final cut | Wrong | Won |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *stages,
         "",
     ]
     if comparisons:
