@@ -66,6 +66,7 @@ def screen():
     from bit_report import report as bit_budget
     from block_report import report as packed_removal
     from capped_answers import results as reserved
+    from card_failures import report as first_failure
     from card_focus import report as identity_effects
     from card_practice import report as identity_refit
     from choice_report import report as source_selection
@@ -80,9 +81,11 @@ def screen():
     from live_reserve_report import report as live_answers
     from logic_report import report as logic_checks
     from long_routes import report as route_budgets
+    from paired_evidence import report as compare_cards
     from portable_reasoning_report import results as standalone
     from prefix_interactions import report as joint_responses
     from prefix_report import report as premise_effects
+    from quick_reasoning import report as short_comparison
     from reasoning_guard_report import results as guarded
     from record_swap import report as changed_records
     from relay_report import results as relay
@@ -283,6 +286,9 @@ def screen():
             *check_distractor(),
             *identity_effects(),
             *identity_refit(),
+            *first_failure(),
+            *compare_cards(),
+            *short_comparison(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

@@ -10,6 +10,7 @@ from functools import lru_cache
 
 import answer_reserve as reserve
 import block_cut as cut
+import card_focus
 import code_fit as codes
 import contrast_width as contrast
 import ffn_order
@@ -77,7 +78,8 @@ STUDENTS.update(dict.fromkeys(routing.KEYS, trained.SOURCE))
 STUDENTS.update(dict.fromkeys(layout.KEYS, trained.SOURCE))
 STUDENTS.update(dict.fromkeys(cut.ALL, trained.SOURCE))
 COMMANDS = ("cmd-tight", "cmd-contrast")
-ADAPTED = {**{k: gains.cmd.LABELS[k] for k in COMMANDS}, **gains.FILES}
+FOCUS = card_focus.TRAINED
+ADAPTED = {**{k: gains.cmd.LABELS[k] for k in COMMANDS}, **gains.FILES, **FOCUS}
 STUDENTS.update(dict.fromkeys(ADAPTED, trained.SOURCE))
 
 
@@ -427,6 +429,10 @@ def trials(policies):
                     gains.cmd.BARE if role == "cmd-tight" else gains.cmd.TOKEN,
                 )
             )
+        elif role in FOCUS:
+            import card_practice
+
+            requires.append(card_practice.DONE)
         elif role in gains.FILES:
             arm = next(k for k, files in gains.GROUPS.items() if role in files)
             requires.append(gains.marker(arm))
@@ -455,7 +461,12 @@ def trials(policies):
         elif role in ADAPTED:
             import held_rules as rules
 
-            ref = cut.SOURCE if role in COMMANDS else gains.PARENTS.get(role,gains.SOURCE)
+            if role in FOCUS:
+                ref = card_focus.SOURCE
+            elif role in COMMANDS:
+                ref = cut.SOURCE
+            else:
+                ref = gains.PARENTS.get(role, gains.SOURCE)
             requires.extend(
                 [
                     rules.marker(role, "direct"),

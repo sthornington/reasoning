@@ -1,6 +1,25 @@
 # Can the student conserve reasoning and tool use?
 
-Original order led on changed records and unaided rules. Sorting nineteen layers led on the earlier test with 93 of 96 evidence tasks. Add one unrelated card and each 1.57 GB student loses 52 previously correct answers.
+A six-site edit raised the 1.57 GB student’s score with a distracting record from 36 to 80 of 96. It also lost two complete rule starts. The next test reverses the cards to check whether the model has learned which one matters.
+
+## Can a small repair protect the useful decision?
+
+**Training six activation sites on complete actions repaired much of the loss from an unrelated record.** We kept the original-order file and changed 17,069 existing scale values. We selected three attention and three feed-forward sites by measuring the effect of a small activation change at each site. The [selection test](reports/cognition.md#can-the-model-tell-whose-card-it-sees) asks whether a supplied card belongs to the subject of the question. A direct step in that direction harmed tool choice. We kept the choice of sites and restarted from the original weights.
+
+For the [second repair](reports/cognition.md#can-the-selected-sites-learn-a-full-tool-decision), each clean teacher action was paired with a copy containing a genuine but irrelevant card. We reused the same answer because the requested subject was unchanged. The teacher supplied the original replies. We gave all three fits the same 24 updates and the same 144 rule answers. Each file remained 1,572,387,744 bytes.
+
+| Original-order file | Values changed | Clean /96 | Extra card /96 | Changed records /384 | Rule starts /48 | Whole maps /16 |
+|---|---:|---:|---:|---:|---:|---:|
+| Starting file | 0 | 88 | 36 | 328 | 32 | 6 |
+| Six selected sites | 17,069 | 88 | 80 | 325 | 30 | 4 |
+| Six random sites | 17,139 | 88 | 69 | 326 | 33 | 7 |
+| All 52 sites | 145,518 | 89 | 82 | 319 | 30 | 5 |
+
+Each evidence success requires a grounded answer with exactly the necessary calls. On the extra-card test, the selected sites reduced [wrong tools and wrong arguments](reports/cognition.md#where-did-the-tool-sequence-first-go-wrong) from 32 cases to two. The refitted file kept 32 previous successes, lost four and added 48. It kept 49 of the direct 120B teacher’s 52 successes. The random sites retained 39, and all sites retained 51.
+
+**No fit met the conservation goal.** Even the random sites, which kept all 32 starts and added one, lost ten previous answers on changed records. There is only one random selection. The extra-card test motivated the repair, and the training examples put the extra card before the useful card. They leave open a simple strategy of choosing the last card. A [new two-card test](ACTIVATIONS.md#which-of-two-cards-is-relevant) changes which subject applies and reverses the display order. We also run [unaided reasoning and games](ACTIVATIONS.md#what-happens-away-from-the-catalog) separately.
+
+The comparisons below describe the earlier fits, before this additional training.
 
 ## Did organizing the weights help?
 

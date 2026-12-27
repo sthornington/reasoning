@@ -2315,6 +2315,9 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | All sorted, transferred | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Selected step | 0 | 0 | 0 | 11 | 0 | 10 | 11 | 0 |
 | 24 | Random step | 23 | 21 | 10 | 10 | 9 | 11 | 11 | 0 |
+| 24 | Selected refit | 24 | 22 | 11 | 10 | 10 | 11 | 11 | 0 |
+| 24 | Random refit | 24 | 22 | 11 | 10 | 10 | 11 | 11 | 0 |
+| 24 | Full refit with distraction | 24 | 22 | 11 | 11 | 11 | 11 | 11 | 0 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2395,6 +2398,12 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Selected step | Catalog | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
 | 24 | Random step | Catalog and web | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
 | 24 | Random step | Catalog | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
+| 24 | Selected refit | Catalog and web | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
+| 24 | Selected refit | Catalog | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Random refit | Catalog and web | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Random refit | Catalog | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
+| 24 | Full refit with distraction | Catalog and web | 24 | 0 | 0 | 0 | 24 | 22 | 22 |
+| 24 | Full refit with distraction | Catalog | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2440,6 +2449,9 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | All sorted, transferred | 119 | 521 | 9 | 9 | 0 |
 | 24 | Selected step | 216 | 1,778 | 88 | 66 | 0 |
 | 24 | Random step | 193 | 1,682 | 88 | 87 | 9 |
+| 24 | Selected refit | 192 | 1,678 | 88 | 88 | 10 |
+| 24 | Random refit | 192 | 1,678 | 88 | 88 | 10 |
+| 24 | Full refit with distraction | 192 | 1,678 | 89 | 89 | 11 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which previous successes did each edit preserve?
@@ -2468,6 +2480,9 @@ Each side compares exactly the same questions at 24 tokens per reply. Evidence c
 | Joint, sort all | All sorted, transferred | 9 | 7 | 13 | 2 | 58 | 6 | 1 | 0 | 5 | 2 |
 | Original order, refitted | Selected step | 66 | 65 | 23 | 1 | 25 | 32 | 32 | 0 | 0 | 0 |
 | Original order, refitted | Random step | 87 | 87 | 1 | 0 | 6 | 32 | 32 | 0 | 0 | 0 |
+| Original order, refitted | Selected refit | 88 | 87 | 1 | 1 | 5 | 30 | 30 | 2 | 0 | 0 |
+| Original order, refitted | Random refit | 88 | 88 | 0 | 0 | 5 | 33 | 32 | 0 | 1 | 0 |
+| Original order, refitted | Full refit with distraction | 89 | 88 | 0 | 1 | 5 | 30 | 30 | 2 | 0 | 0 |
 
 ### Which rule successes survive on sixteen new maps?
 
@@ -2511,6 +2526,9 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 | 24 | All sorted, transferred | 163 | 6 | 0 | 0 | 6 | 23 | 0 | 2 |
 | 24 | Selected step | 244 | 32 | 6 | 0 | 23 | 6 | 9 | 0 |
 | 24 | Random step | 243 | 32 | 6 | 0 | 23 | 6 | 9 | 0 |
+| 24 | Selected refit | 239 | 30 | 4 | 0 | 21 | 8 | 9 | 0 |
+| 24 | Random refit | 244 | 33 | 7 | 0 | 23 | 6 | 10 | 0 |
+| 24 | Full refit with distraction | 243 | 30 | 5 | 0 | 22 | 7 | 8 | 0 |
 | 768 | 120B teacher | 288 | 48 | 16 | 0 | – | – | – | – |
 
 ### Do the selected nineteen layers beat random placements?
@@ -2823,6 +2841,30 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | Random step | Web | 9 | 1 | 1 |
 | 24 | 120B teacher | Random step | Read only | 9 | 1 | 1 |
 | 24 | Trained Q4 | Random step | Read only | 6 | 1 | 4 |
+| 24 | 120B teacher | Selected refit | Catalog and web | 9 | 0 | 2 |
+| 24 | Trained Q4 | Selected refit | Catalog and web | 0 | 0 | 11 |
+| 24 | 120B teacher | Selected refit | Catalog | 0 | 0 | 11 |
+| 24 | Trained Q4 | Selected refit | Catalog | 0 | 0 | 11 |
+| 24 | 120B teacher | Selected refit | Web | 9 | 1 | 2 |
+| 24 | Trained Q4 | Selected refit | Web | 10 | 0 | 1 |
+| 24 | 120B teacher | Selected refit | Read only | 9 | 1 | 1 |
+| 24 | Trained Q4 | Selected refit | Read only | 6 | 1 | 4 |
+| 24 | 120B teacher | Random refit | Catalog and web | 9 | 0 | 2 |
+| 24 | Trained Q4 | Random refit | Catalog and web | 0 | 0 | 11 |
+| 24 | 120B teacher | Random refit | Catalog | 0 | 0 | 11 |
+| 24 | Trained Q4 | Random refit | Catalog | 0 | 0 | 11 |
+| 24 | 120B teacher | Random refit | Web | 9 | 1 | 2 |
+| 24 | Trained Q4 | Random refit | Web | 10 | 0 | 1 |
+| 24 | 120B teacher | Random refit | Read only | 9 | 1 | 1 |
+| 24 | Trained Q4 | Random refit | Read only | 6 | 1 | 4 |
+| 24 | 120B teacher | Full refit with distraction | Catalog and web | 9 | 0 | 2 |
+| 24 | Trained Q4 | Full refit with distraction | Catalog and web | 0 | 0 | 11 |
+| 24 | 120B teacher | Full refit with distraction | Catalog | 0 | 0 | 11 |
+| 24 | Trained Q4 | Full refit with distraction | Catalog | 0 | 0 | 11 |
+| 24 | 120B teacher | Full refit with distraction | Web | 9 | 1 | 2 |
+| 24 | Trained Q4 | Full refit with distraction | Web | 10 | 0 | 1 |
+| 24 | 120B teacher | Full refit with distraction | Read only | 9 | 1 | 2 |
+| 24 | Trained Q4 | Full refit with distraction | Read only | 7 | 0 | 4 |
 
 ### How much memory and generation time did each file use?
 
@@ -2865,6 +2907,9 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | All sorted, transferred | 1,572,387,744 | 1,492.0 | 3,407.9 | 3.43 |
 | 24 | Sources | Selected step | 1,572,387,744 | 1,492.0 | 3,407.9 | 5.38 |
 | 24 | Sources | Random step | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.81 |
+| 24 | Sources | Selected refit | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.85 |
+| 24 | Sources | Random refit | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.66 |
+| 24 | Sources | Full refit with distraction | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.69 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
@@ -2900,6 +2945,9 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | All sorted, transferred | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.75 |
 | 24 | Maps | Selected step | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.69 |
 | 24 | Maps | Random step | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.57 |
+| 24 | Maps | Selected refit | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.83 |
+| 24 | Maps | Random refit | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.69 |
+| 24 | Maps | Full refit with distraction | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
 
 ## Can we remove packed channels from the selected nineteen-layer ordering?
 
@@ -3228,6 +3276,18 @@ Crossing and Stable count questions with minimal success in both editions, each 
 | Random step | Catalog | 96 | 82 | 82 | 0 | 0 | 12 | 22 | 3 | 0 |
 | Random step | Web | 75 | 84 | 64 | 0 | 0 | 12 | 14 | 5 | 1 |
 | Random step | Read only | 88 | 84 | 84 | 0 | 0 | 16 | 20 | 6 | 0 |
+| Selected refit | Catalog and web | 96 | 86 | 86 | 0 | 0 | 18 | 20 | 8 | 0 |
+| Selected refit | Catalog | 96 | 73 | 73 | 0 | 0 | 8 | 20 | 0 | 0 |
+| Selected refit | Web | 96 | 84 | 84 | 0 | 0 | 16 | 20 | 6 | 0 |
+| Selected refit | Read only | 88 | 82 | 82 | 0 | 0 | 14 | 20 | 4 | 0 |
+| Random refit | Catalog and web | 95 | 81 | 81 | 0 | 0 | 14 | 19 | 4 | 0 |
+| Random refit | Catalog | 96 | 79 | 79 | 0 | 0 | 9 | 22 | 3 | 0 |
+| Random refit | Web | 96 | 87 | 87 | 0 | 0 | 19 | 20 | 9 | 0 |
+| Random refit | Read only | 88 | 79 | 79 | 0 | 0 | 11 | 20 | 1 | 0 |
+| Full refit with distraction | Catalog and web | 92 | 83 | 83 | 0 | 0 | 18 | 19 | 8 | 0 |
+| Full refit with distraction | Catalog | 96 | 76 | 76 | 0 | 0 | 9 | 19 | 3 | 0 |
+| Full refit with distraction | Web | 88 | 86 | 78 | 0 | 0 | 16 | 18 | 7 | 1 |
+| Full refit with distraction | Read only | 88 | 82 | 82 | 0 | 0 | 15 | 19 | 4 | 0 |
 
 ### When both citations are accurate, does the verdict change appropriately?
 
@@ -3299,6 +3359,18 @@ Cited counts questions where both editions yielded the right card number and mag
 | Random step | Catalog | 23 | 12 | 12 | 22 | 0 | 22 |
 | Random step | Web | 20 | 16 | 16 | 20 | 0 | 20 |
 | Random step | Read only | 20 | 16 | 16 | 20 | 0 | 20 |
+| Selected refit | Catalog and web | 20 | 18 | 18 | 20 | 0 | 20 |
+| Selected refit | Catalog | 22 | 8 | 8 | 22 | 0 | 20 |
+| Selected refit | Web | 20 | 16 | 16 | 20 | 0 | 20 |
+| Selected refit | Read only | 20 | 14 | 14 | 20 | 0 | 20 |
+| Random refit | Catalog and web | 20 | 14 | 14 | 19 | 0 | 19 |
+| Random refit | Catalog | 22 | 9 | 9 | 22 | 0 | 22 |
+| Random refit | Web | 20 | 19 | 19 | 20 | 0 | 20 |
+| Random refit | Read only | 20 | 11 | 11 | 20 | 0 | 20 |
+| Full refit with distraction | Catalog and web | 19 | 18 | 18 | 19 | 0 | 19 |
+| Full refit with distraction | Catalog | 21 | 9 | 9 | 20 | 1 | 19 |
+| Full refit with distraction | Web | 20 | 18 | 18 | 20 | 0 | 20 |
+| Full refit with distraction | Read only | 20 | 15 | 15 | 20 | 1 | 19 |
 
 The matched comparison counts how many of the teacher's paired decisions each student kept, lost and added on the same 24 questions.
 
@@ -3424,6 +3496,30 @@ The matched comparison counts how many of the teacher's paired decisions each st
 | Random step | Web | Stable | 10 | 8 | 4 |
 | Random step | Read only | Crossing | 10 | 2 | 6 |
 | Random step | Read only | Stable | 16 | 2 | 4 |
+| Selected refit | Catalog and web | Crossing | 10 | 2 | 8 |
+| Selected refit | Catalog and web | Stable | 16 | 2 | 4 |
+| Selected refit | Catalog | Crossing | 0 | 0 | 8 |
+| Selected refit | Catalog | Stable | 0 | 0 | 20 |
+| Selected refit | Web | Crossing | 12 | 3 | 4 |
+| Selected refit | Web | Stable | 16 | 2 | 4 |
+| Selected refit | Read only | Crossing | 10 | 2 | 4 |
+| Selected refit | Read only | Stable | 16 | 2 | 4 |
+| Random refit | Catalog and web | Crossing | 10 | 2 | 4 |
+| Random refit | Catalog and web | Stable | 15 | 3 | 4 |
+| Random refit | Catalog | Crossing | 0 | 0 | 9 |
+| Random refit | Catalog | Stable | 0 | 0 | 22 |
+| Random refit | Web | Crossing | 12 | 3 | 7 |
+| Random refit | Web | Stable | 16 | 2 | 4 |
+| Random refit | Read only | Crossing | 10 | 2 | 1 |
+| Random refit | Read only | Stable | 16 | 2 | 4 |
+| Full refit with distraction | Catalog and web | Crossing | 9 | 3 | 9 |
+| Full refit with distraction | Catalog and web | Stable | 15 | 3 | 4 |
+| Full refit with distraction | Catalog | Crossing | 0 | 0 | 9 |
+| Full refit with distraction | Catalog | Stable | 0 | 0 | 19 |
+| Full refit with distraction | Web | Crossing | 10 | 5 | 6 |
+| Full refit with distraction | Web | Stable | 14 | 4 | 4 |
+| Full refit with distraction | Read only | Crossing | 10 | 2 | 5 |
+| Full refit with distraction | Read only | Stable | 15 | 3 | 4 |
 
 ## How often do correct requests lead to a grounded answer?
 
@@ -3455,6 +3551,9 @@ Direct uses the original records. Decimal changes only the way one number is pri
 | All sorted, transferred | Direct | 24 | 113 | 113 | 45 | 38 | 38 | 0 |
 | Selected step | Direct | 24 | 267 | 384 | 356 | 317 | 228 | 0 |
 | Random step | Direct | 24 | 363 | 384 | 358 | 333 | 313 | 0 |
+| Selected refit | Direct | 24 | 384 | 384 | 356 | 325 | 325 | 0 |
+| Random refit | Direct | 24 | 383 | 383 | 355 | 326 | 326 | 0 |
+| Full refit with distraction | Direct | 24 | 372 | 380 | 349 | 327 | 319 | 0 |
 
 ### Does an extra zero change the answer?
 
@@ -3508,6 +3607,9 @@ The next four columns compare complete two-step pairs with the original cases. T
 | All sorted, transferred | 22 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | Selected step | 48 | 48 | 0 | 46 | 11 | 0 | 11 | 0 | 2 | 0 | 0 |
 | Random step | 48 | 48 | 0 | 26 | 11 | 1 | 10 | 0 | 2 | 0 | 0 |
+| Selected refit | 48 | 48 | 0 | 0 | 11 | 11 | 0 | 0 | 3 | 10 | 11 |
+| Random refit | 48 | 48 | 0 | 0 | 11 | 11 | 0 | 0 | 3 | 4 | 10 |
+| Full refit with distraction | 48 | 48 | 0 | 0 | 11 | 11 | 0 | 0 | 3 | 11 | 11 |
 
 Each of 96 individual questions requires the right tools with no extras and a correct grounded answer. Compare the same file before and after adding the unrelated card. Missed counts successes of the direct 120B teacher with the extra card that this student lost.
 
@@ -3538,6 +3640,9 @@ Each of 96 individual questions requires the right tools with no extras and a co
 | All sorted, transferred | 9 | 13 | 9 | 0 | 4 | 42 |
 | Selected step | 66 | 14 | 13 | 53 | 1 | 49 |
 | Random step | 87 | 21 | 21 | 66 | 0 | 42 |
+| Selected refit | 88 | 80 | 77 | 11 | 3 | 3 |
+| Random refit | 88 | 69 | 67 | 21 | 2 | 13 |
+| Full refit with distraction | 89 | 82 | 80 | 9 | 2 | 1 |
 
 ## Can the model tell whose card it sees?
 
@@ -3623,6 +3728,74 @@ Each row changes one vector by a 2.5% relative step using the signs of the indiv
 | 23 | ffn | +0.7500 | quiet |
 | 25 | attn | +0.6458 | quiet |
 | 24 | attn | +0.4739 | quiet |
+
+## Can the selected sites learn a full tool decision?
+
+The [matched refits](ACTIVATIONS.md#can-those-sites-learn-a-complete-decision) restart from the same original-order student. Pair each of 190 verified teacher actions with a version containing an unrelated card and keep the intended answer. Include 144 unaided rule answers in the same 24 updates. Each row reports first-token decisions on 24 trials per panel. Check complete answers separately on the original and changed catalogs, unrelated cards and rules.
+
+| Refit | Vectors | Changed values | Discovery | Replication | Unrelated |
+|---|---:|---:|---:|---:|---:|
+| Selected refit | 6 | 17,069 | 24 | 24 | 23 |
+| Random refit | 6 | 17,139 | 24 | 23 | 23 |
+| Full refit with distraction | 52 | 145,518 | 24 | 24 | 24 |
+
+## Where did the tool sequence first go wrong?
+
+Each attempt falls in one column, at its first departure from the required path. Source means the wrong tool or an answer before getting a required record. Key means the right tool with a different exhibit or month. Extra means any tool requested when the evidence was already available. Invalid and Cut count malformed and unfinished replies. For a complete answer we check the identifier, value and verdict in that order. Pass requires all three and exactly the necessary requests. A later correction cannot repair the first error under this measure.
+
+| Model | Test | Trials | Source | Key | Extra | Invalid | Cut | ID | Value | Verdict | Pass |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | Clean | 96 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 7 | 65 |
+| 120B teacher | Extra card | 96 | 15 | 0 | 24 | 2 | 0 | 0 | 0 | 3 | 52 |
+| 120B teacher | Changed records | 384 | 0 | 0 | 92 | 4 | 0 | 0 | 0 | 68 | 220 |
+| Before edit | Clean | 96 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 2 | 88 |
+| Before edit | Extra card | 96 | 16 | 16 | 0 | 6 | 0 | 7 | 0 | 15 | 36 |
+| Before edit | Changed records | 384 | 0 | 0 | 0 | 28 | 0 | 0 | 0 | 28 | 328 |
+| Selected step | Clean | 96 | 24 | 0 | 0 | 4 | 0 | 0 | 0 | 2 | 66 |
+| Selected step | Extra card | 96 | 43 | 4 | 22 | 2 | 0 | 1 | 0 | 10 | 14 |
+| Selected step | Changed records | 384 | 92 | 0 | 25 | 12 | 0 | 0 | 0 | 27 | 228 |
+| Random step | Clean | 96 | 1 | 0 | 0 | 6 | 0 | 0 | 0 | 2 | 87 |
+| Random step | Extra card | 96 | 38 | 6 | 2 | 3 | 0 | 7 | 0 | 19 | 21 |
+| Random step | Changed records | 384 | 21 | 0 | 0 | 25 | 0 | 0 | 1 | 24 | 313 |
+| Selected refit | Clean | 96 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 2 | 88 |
+| Selected refit | Extra card | 96 | 0 | 2 | 0 | 6 | 0 | 0 | 0 | 8 | 80 |
+| Selected refit | Changed records | 384 | 0 | 0 | 0 | 28 | 0 | 0 | 0 | 31 | 325 |
+| Random refit | Clean | 96 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 2 | 88 |
+| Random refit | Extra card | 96 | 0 | 11 | 1 | 7 | 0 | 0 | 0 | 8 | 69 |
+| Random refit | Changed records | 384 | 0 | 0 | 0 | 29 | 0 | 0 | 0 | 29 | 326 |
+| Full refit with distraction | Clean | 96 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 1 | 89 |
+| Full refit with distraction | Extra card | 96 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 10 | 82 |
+| Full refit with distraction | Changed records | 384 | 8 | 0 | 0 | 35 | 0 | 0 | 0 | 22 | 319 |
+
+Rows below compare each edit with its immediate original-order parent and with the teacher on the same 24-token policy. Compare each skill separately. The direct teacher solves very few rule starts. With a 768-token budget the teacher solves all 48 starts and sixteen maps.
+
+| Edit | Test | Total | Parent kept | Lost | Added | Teacher kept | Lost | Added |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Selected step | Clean | 66 | 65 | 23 | 1 | 40 | 25 | 26 |
+| Selected step | Extra card | 14 | 10 | 26 | 4 | 3 | 49 | 11 |
+| Selected step | Changed records | 228 | 222 | 106 | 6 | 123 | 97 | 105 |
+| Selected step | Rule starts | 32 | 32 | 0 | 0 | 2 | 0 | 30 |
+| Selected step | Whole maps | 6 | 6 | 0 | 0 | 0 | 0 | 6 |
+| Random step | Clean | 87 | 87 | 1 | 0 | 59 | 6 | 28 |
+| Random step | Extra card | 21 | 19 | 17 | 2 | 10 | 42 | 11 |
+| Random step | Changed records | 313 | 306 | 22 | 7 | 180 | 40 | 133 |
+| Random step | Rule starts | 32 | 32 | 0 | 0 | 2 | 0 | 30 |
+| Random step | Whole maps | 6 | 6 | 0 | 0 | 0 | 0 | 6 |
+| Selected refit | Clean | 88 | 87 | 1 | 1 | 60 | 5 | 28 |
+| Selected refit | Extra card | 80 | 32 | 4 | 48 | 49 | 3 | 31 |
+| Selected refit | Changed records | 325 | 315 | 13 | 10 | 202 | 18 | 123 |
+| Selected refit | Rule starts | 30 | 30 | 2 | 0 | 2 | 0 | 28 |
+| Selected refit | Whole maps | 4 | 4 | 2 | 0 | 0 | 0 | 4 |
+| Random refit | Clean | 88 | 88 | 0 | 0 | 60 | 5 | 28 |
+| Random refit | Extra card | 69 | 35 | 1 | 34 | 39 | 13 | 30 |
+| Random refit | Changed records | 326 | 318 | 10 | 8 | 206 | 14 | 120 |
+| Random refit | Rule starts | 33 | 32 | 0 | 1 | 2 | 0 | 31 |
+| Random refit | Whole maps | 7 | 6 | 0 | 1 | 0 | 0 | 7 |
+| Full refit with distraction | Clean | 89 | 88 | 0 | 1 | 60 | 5 | 29 |
+| Full refit with distraction | Extra card | 82 | 32 | 4 | 50 | 51 | 1 | 31 |
+| Full refit with distraction | Changed records | 319 | 309 | 19 | 10 | 192 | 28 | 127 |
+| Full refit with distraction | Rule starts | 30 | 30 | 2 | 0 | 2 | 0 | 28 |
+| Full refit with distraction | Whole maps | 5 | 5 | 1 | 0 | 0 | 0 | 5 |
 
 ## Why do logic decisions still fail?
 

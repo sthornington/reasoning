@@ -85,3 +85,36 @@ class CardFocus(unittest.TestCase):
             m = (len(b) - 6) // 2
             self.assertEqual([i + 190 for i in b[6 : 6 + m]], b[6 + m :])
         self.assertEqual(len(list(c.trials(trained=True))), 6)
+
+    def test_first_error_priority(self):
+        import card_failures as detail
+
+        q = {
+            "name": "X",
+            "month": "2023-01",
+            "card": "828",
+            "above": True,
+            "need": "both",
+        }
+        cat = {"2023-01": {"magnitude": 7.4}}
+        actions = [
+            ["facts", "X", 6],
+            ["web", "2023-01", 7],
+            ["answer", "YES 828 7.4", 10],
+        ]
+        expected = {
+            "source": (0, "web", "2023-01"),
+            "key": (1, "web", "2023-02"),
+            "extra": (2, "web", "2023-01"),
+            "invalid": (1, "invalid", ""),
+            "cutoff": (0, "cutoff", ""),
+            "identifier": (2, "answer", "NO 123 7.1"),
+            "value": (2, "answer", "NO 828 7.1"),
+            "decision": (2, "answer", "NO 828 7.4"),
+        }
+        for why, (pos, kind, key) in expected.items():
+            self.assertEqual(
+                detail.reason(q, actions[:pos] + [[kind, key, 3]], cat), why
+            )
+        self.assertEqual(detail.reason(q, actions, cat), "pass")
+        self.assertEqual(set(expected) | {"pass"}, set(detail.REASONS))

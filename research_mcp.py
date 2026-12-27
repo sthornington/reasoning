@@ -195,6 +195,7 @@ if __name__ == "__main__":
     from mcp.server.fastmcp import FastMCP
 
     from held_catalog import lookup_card
+    from pair_catalog import paired_exhibit
     from swapped_catalog import lookup_edition
 
     server = FastMCP("Reasoning Lab reference tools", log_level="WARNING")
@@ -204,6 +205,7 @@ if __name__ == "__main__":
         search_papers,
         peak_event,
         lookup_card,
+        paired_exhibit,
         lookup_edition,
     ):
         server.add_tool(tool)

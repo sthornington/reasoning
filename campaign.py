@@ -198,7 +198,7 @@ def order_followups(early_layouts, trimmed):
         for j in display.jobs(display.LONG)
     }
     yield catalog.pop("teacher")
-    yield from reserve((early_layouts[0], *parents, *primary))
+    yield from reserve((early_layouts[0], *parents, *primary, *live.FOCUS))
     for key in primary:
         yield catalog.pop(key)
     for job in trimmed:
@@ -256,11 +256,13 @@ def plan():
     import order_transfer
     import pair_labels
     import pair_review
+    import paired_evidence
     import paired_files
     import prefix_deploy
     import prefix_effect
     import prefix_fit
     import prefix_interactions
+    import quick_reasoning
     import record_swap
     import residual_deploy
     import residual_probe
@@ -836,6 +838,10 @@ def plan():
                             fixed.extend(card_focus.trials())
                             fixed.append(card_practice.job())
                             fixed.extend(card_focus.trials(trained=True))
+                            direct_pairs = list(paired_evidence.jobs("direct"))
+                            fixed.append(direct_pairs[0])
+                            fixed.extend(quick_reasoning.jobs())
+                            fixed.extend(direct_pairs[1:])
                             fixed.extend(norm_transfer.jobs(mixed=True))
                             for control in display_trial.CONTROLS:
                                 fixed.extend(display_trial.jobs(control))
@@ -845,6 +851,7 @@ def plan():
                             )
                             early_layouts = ("layout-q3-other", "layout-selected")
                             fixed.extend(order_followups(early_layouts, trimmed))
+                            fixed.extend(paired_evidence.jobs("deliberating"))
                             fixed.extend(
                                 j for j in records if j.key.endswith("-deliberating")
                             )

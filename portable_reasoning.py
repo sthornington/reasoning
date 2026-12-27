@@ -185,7 +185,13 @@ class Portable:
 
 
 def export_info(name, fmt):
-    if fmt.startswith(("cmd-","gain-")):
+    if fmt.startswith("focus-"):
+        import card_focus as f
+
+        if name != f.n.b.o.t.SOURCE:
+            raise ValueError("Wrong compact parent")
+        return f.info(fmt)
+    if fmt.startswith(("cmd-", "gain-")):
         import norm_transfer as gains
 
         if name != gains.b.o.t.SOURCE:

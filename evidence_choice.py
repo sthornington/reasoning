@@ -155,7 +155,9 @@ def verify(k, mode):
     return results
 
 
-async def assess(engine, call, mode, catalog, items=None, directory=task):
+async def assess(
+    engine, call, mode, catalog, items=None, directory=task, *, render=prompt
+):
     qs = questions() if items is None else items
     rows = [{"uid": q["uid"], "actions": []} for q in qs]
     active = list(range(len(qs)))
@@ -163,7 +165,7 @@ async def assess(engine, call, mode, catalog, items=None, directory=task):
         if not active:
             break
         inputs = [
-            prompt(
+            render(
                 qs[i], [action[:2] for action in rows[i]["actions"]], catalog, directory
             )
             for i in active

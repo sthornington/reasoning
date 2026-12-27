@@ -31,7 +31,7 @@ class Gains(unittest.TestCase):
         self.assertEqual(len(list(n.jobs())), 10)
         import live_reserve as l
 
-        self.assertEqual(len(list(l.trials((k, "reserve") for k in l.ADAPTED))), 12)
+        self.assertEqual(len(list(l.trials((k, "reserve") for k in l.ADAPTED))), 15)
         self.assertEqual(len(list(n.jobs(mixed=True))), 6)
         self.assertEqual(len(list(n.jobs(orders=True))), 6)
         self.assertEqual(set(n.PARENTS.values()), set(n.b.CONTROLS))
@@ -60,6 +60,10 @@ class Gains(unittest.TestCase):
         self.assertEqual(len(keys), len(plans))
         self.assertEqual(len(list(n.deliberating())), 8)
         self.assertTrue({j.key for j in d.jobs(d.LONG)} <= keys)
+        import card_focus
+
+        for k in card_focus.TRAINED:
+            self.assertIn("live-" + k + "-reserve", keys)
         for k in (n.TEACHER, *n.ORDERED):
             self.assertIn("live-" + k + "-reserve", keys)
             self.assertIn(k + "-rules-deliberating", keys)
