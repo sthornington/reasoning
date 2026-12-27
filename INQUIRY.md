@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The original channel order led on changed records and unaided rules after compression and repair. Sorting nineteen layers led on the earlier test with 93 of 96 evidence tasks. Each file is 1.57 GB. None preserved all teacher successes.
+Original order led on changed records and unaided rules. Sorting nineteen layers led on the earlier test with 93 of 96 evidence tasks. Add one unrelated card and each 1.57 GB student loses 52 previously correct answers.
 
 ## Did organizing the weights help?
 
@@ -15,6 +15,15 @@ The original channel order led on changed records and unaided rules after compre
 Arrows show before and after the scale fit. All three contain 2,692,905,984 parameters in 1,572,387,744 bytes. The GB10 reported 3,407.9 MiB of GPU buffers for each file. Generating 192 replies on the earlier evidence panel took 4.71 to 4.74 seconds, excluding startup and tool service time. The [matched comparison](reports/cognition.md#does-sorting-change-what-we-can-repair) uses 24 tokens per action, the original source formatting and complete responses. The last column counts correct grounded answers by the short-budget teacher that the repaired student missed on changed records. The teacher gave 288 correct answers on those 384 trials. With a longer budget it solved all 48 starts and 16 maps on the separate rule test.
 
 After the repair, **all three students used exactly the required tools on every changed-record trial**. Decisions still differed. Compared with original order, sorting nineteen layers lost 56 correct answers and added ten. It lost twelve complete rule starts and added five. Sorting every layer lost 41 correct answers and added 22. It lost nine starts and added six. On the two-step questions, original order passed every check for five of twelve exhibits, nineteen layers passed one and full sorting passed three.
+
+**A valid but irrelevant record broke the clean tool-use result.** We reran the same 96 questions with [a card for another exhibit](reports/cognition.md#does-the-student-notice-whose-card-is-missing) added to the prompt. Each student lost 52 previous successes. Only the fully sorted model gained any new ones, adding two. The teacher lost thirteen. The extra card changed which tools the students requested, even when the right card was already available.
+
+| File | Clean /96 | Extra card /96 | Two-step pairs with extra card /12 | Extra-card teacher successes missed /52 |
+|---|---:|---:|---:|---:|
+| 120B teacher, 24 tokens | 65 | 52 | 4 | – |
+| Original order, refitted | 88 | 36 | 4 | 32 |
+| Nineteen sorted, refitted | 93 | 41 | 4 | 31 |
+| All sorted, refitted | 89 | 39 | 0 | 35 |
 
 The [formatting check](reports/cognition.md#does-an-extra-zero-change-the-answer) printed one observation as 7.0 in place of 7. All three students then cited the right card and measurement on all 384 trials. They got 355, 304 and 323 decisions right respectively. For original order, 28 previously unparseable replies on this observation became valid. It gained 27 correct answers and none of the other 352 trials changed. These trials reuse a small set of records. The next two sections examine the nineteen-layer model in detail.
 

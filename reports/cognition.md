@@ -3356,6 +3356,41 @@ The next four columns compare complete two-step pairs with the original cases. T
 | Joint conditional, no space | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
 | Joint mean, no space | 7 | 17 | 0 | 37 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Joint conditional plus stop | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Joint conditional plus mean stop | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, original order | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, sort all | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
+| Teacher scales | 48 | 31 | 15 | 8 | 12 | 4 | 8 | 0 | 2 | 1 | 3 |
+| Attention scales | 31 | 4 | 18 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
+| Feed-forward scales | 48 | 24 | 19 | 7 | 10 | 1 | 9 | 0 | 2 | 3 | 6 |
+| Parent scales | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 10 |
+| Original order, refitted | 48 | 45 | 3 | 10 | 11 | 4 | 7 | 0 | 2 | 1 | 3 |
+| All sorted, refitted | 48 | 21 | 24 | 0 | 11 | 0 | 11 | 0 | 7 | 2 | 1 |
+
+Each of 96 individual questions requires the right tools with no extras and a correct grounded answer. Compare the same file before and after adding the unrelated card. Missed counts successes of the direct 120B teacher with the extra card that this student lost.
+
+| File | Before | After | Kept | Lost | Added | Missed |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B | 65 | 52 | 52 | 13 | 0 | – |
+| Selected nineteen | 44 | 28 | 28 | 16 | 0 | 29 |
+| Joint | 12 | 18 | 11 | 1 | 7 | 37 |
+| Q3 conditional | 58 | 31 | 31 | 27 | 0 | 27 |
+| Q3 mean | 40 | 12 | 12 | 28 | 0 | 43 |
+| Joint conditional | 14 | 17 | 11 | 3 | 6 | 38 |
+| Joint mean | 3 | 0 | 0 | 3 | 0 | 52 |
+| Q3 conditional, no space | 57 | 27 | 27 | 30 | 0 | 30 |
+| Q3 mean, no space | 22 | 0 | 0 | 22 | 0 | 52 |
+| Joint conditional, no space | 12 | 18 | 11 | 1 | 7 | 37 |
+| Joint mean, no space | 3 | 1 | 1 | 2 | 0 | 51 |
+| Joint conditional plus stop | 8 | 11 | 6 | 2 | 5 | 43 |
+| Joint conditional plus mean stop | 0 | 1 | 0 | 0 | 1 | 51 |
+| Joint, original order | 14 | 8 | 7 | 7 | 1 | 44 |
+| Joint, sort all | 20 | 13 | 13 | 7 | 0 | 41 |
+| Teacher scales | 93 | 41 | 41 | 52 | 0 | 31 |
+| Attention scales | 46 | 21 | 20 | 26 | 1 | 36 |
+| Feed-forward scales | 88 | 39 | 39 | 49 | 0 | 27 |
+| Parent scales | 44 | 34 | 34 | 10 | 0 | 21 |
+| Original order, refitted | 88 | 36 | 36 | 52 | 0 | 32 |
+| All sorted, refitted | 89 | 39 | 37 | 52 | 2 | 35 |
 
 ## Why do logic decisions still fail?
 

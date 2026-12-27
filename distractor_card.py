@@ -110,12 +110,31 @@ def jobs():
 def report():
     from followups import row
 
-    table = []
+    table, paired = [], []
+    teacher = None
     for k, title in FILES.items():
         if not marker(k).exists():
             continue
         after, wrong, unneeded = checked(k)
         before = summary(h.checked(k, MODE), h.questions())
+        original, changed = (
+            set.union(*(part[3] for part in d.values())) for d in (before, after)
+        )
+        if k == "teacher":
+            teacher = changed
+        paired.append(
+            row(
+                title,
+                len(original),
+                len(changed),
+                len(original & changed),
+                len(original - changed),
+                len(changed - original),
+                len(teacher - changed)
+                if k != "teacher" and teacher is not None
+                else "–",
+            )
+        )
         right = [
             sum(len(d[role][0]) for role in ("both", "catalog"))
             for d in (before, after)
@@ -146,6 +165,12 @@ def report():
         "| File | Card before /48 | Card after /48 | Wrong month /48 | Unneeded /48 | Both before | Both after | Lost | New | Catalog | Web | Read |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *table,
+        "",
+        "Each of 96 individual questions requires the right tools with no extras and a correct grounded answer. Compare the same file before and after adding the unrelated card. Missed counts successes of the direct 120B teacher with the extra card that this student lost.",
+        "",
+        "| File | Before | After | Kept | Lost | Added | Missed |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *paired,
         "",
     ]
 
