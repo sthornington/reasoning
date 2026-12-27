@@ -280,6 +280,7 @@ Training reports list A first and hold out different periods, projects and wordi
 | Transfer · 5120 · 1917 | direct | test | 96 | 56 | 7 | 33 | 70 | 83 | 1 | 54 |
 | Transfer · 3072 · 1917 | direct | test | 96 | 0 | 4 | 56 | 44 | 2 | 3 | 0 |
 | Deliberating teacher · 5120 · 1917 | direct | test | 96 | 60 | 3 | 31 | 66 | 80 | 0 | 57 |
+| Direct teacher · 5120 · 1917 | direct | test | 96 | 67 | 7 | 17 | 81 | 63 | 0 | 64 |
 
 ### What did the edit cost the reader?
 
@@ -305,6 +306,7 @@ We compare the reader alone, the mapped lookup transplant and a transplant train
 | Transfer · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 321 | 3 | 48 | 23 | 6 | 11 | 33 | 11 |
 | Transfer · 3072 · 1917 | 1.957 | 3.914 | 25.5% | 29 | 1 | 338 | 148 | 0 | 16 | 0 | 41 |
 | Deliberating teacher · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 316 | 3 | 53 | 0 | 8 | 9 | 29 | 16 |
+| Direct teacher · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 294 | 2 | 74 | 0 | 2 | 15 | 30 | 15 |
 
 ### Are the same attention heads still useful?
 
@@ -324,6 +326,10 @@ We repeat the signed 20% interventions at the original locations after narrowing
 | Deliberating teacher · 5120 · 1917 | One call | +10.75 | +2.28 | -0.12 | -2.21 |
 | Deliberating teacher · 5120 · 1917 | Request catalog | +22.86 | -3.84 | +0.52 | +1.24 |
 | Deliberating teacher · 5120 · 1917 | Request month | +27.00 | -0.49 | -0.15 | -1.96 |
+| Direct teacher · 5120 · 1917 | No calls | +8.12 | +2.01 | -0.01 | -2.05 |
+| Direct teacher · 5120 · 1917 | One call | +11.97 | +2.64 | -0.09 | -2.76 |
+| Direct teacher · 5120 · 1917 | Request catalog | +23.00 | -4.12 | +0.53 | +1.24 |
+| Direct teacher · 5120 · 1917 | Request month | +27.14 | -0.93 | -0.19 | -1.72 |
 
 ### Can the standalone file still use both tools?
 
@@ -333,6 +339,7 @@ Original uses the standard syntax example. The remaining scores use the same pro
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Transfer · 5120 · 1917 | Native | 4 | 24 | 24 | 14 | 12 | 2 | 2 | 14 | 2 | 0 | 0 |
 | Transfer · 5120 · 1917 | BF16 | 4 | 24 | 24 | 14 | 12 | 2 | 2 | 14 | 2 | 0 | 0 |
+| Transfer · 5120 · 1917 | Q4_K_M | 4 | 24 | 24 | 13 | 12 | 1 | 1 | 13 | 2 | 1 | 0 |
 | Transfer · 3072 · 1917 | Native | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 2 | 0 | 0 |
 | Deliberating teacher · 5120 · 1917 | Native | 3 | 24 | 24 | 17 | 12 | 5 | 5 | 17 | 0 | 0 | 0 |
 
@@ -415,6 +422,7 @@ Invalid counts finished responses without a recognized first action. Invalid on 
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Transfer · 5120 · 1917 | direct | – | 321 | 23 | 0 | 0 | 0 | 6 | 17 | 0 | 0 | 63 | 106 | 0 | 0 |
 | Deliberating teacher · 5120 · 1917 | direct | 254 | 316 | 0 | 32 | 29 | 0 | 8 | 15 | 22 | 27 | 68 | 108 | 6 | 4 |
+| Direct teacher · 5120 · 1917 | direct | 254 | 294 | 0 | 53 | 42 | 2 | 2 | 21 | 29 | 56 | 90 | 97 | 6 | 15 |
 | Transfer · 3072 · 1917 | direct | – | 29 | 148 | 1 | 1 | 33 | 0 | 23 | 0 | 0 | 354 | 23 | 0 | 0 |
 
 ### What does deliberating supervision add at fixed student size?
@@ -424,6 +432,16 @@ Compare each fit against the indicated control at the same size, seed and respon
 | Student | Mode | Compared with | Gains | Losses | New | Dropped | Better | Worse | Net pp | 95% interval |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | Deliberating teacher · 5120 · 1917 | direct | Transfer · 5120 · 1917 | 22 | 27 | 6 | 4 | 7 | 10 | -1.30 | -5.73 to +3.39 |
+| Deliberating teacher · 5120 · 1917 | direct | Direct teacher · 5120 · 1917 | 33 | 11 | 11 | 0 | 13 | 3 | +5.73 | +0.78 to +10.42 |
+
+### Do the gains come from more valid first actions?
+
+Partition all 384 cases by whether each model finished with a recognized first action. Both, X only, Y only and Neither sum to 384. On Both, compare exact commands including arguments and count gains and losses for X against Y. The next two pairs of columns count cases unique to each model’s recognized actions and the exact commands among those cases. This diagnostic depends on the outputs. Overall performance still counts every failure.
+
+| X | Mode | Y | Both | X right | Y right | X gains | X losses | X only | X right alone | Y only | Y right alone | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deliberating teacher · 5120 · 1917 | direct | Transfer · 5120 · 1917 | 352 | 316 | 305 | 22 | 11 | 0 | 0 | 32 | 16 | 0 |
+| Deliberating teacher · 5120 · 1917 | direct | Direct teacher · 5120 · 1917 | 329 | 294 | 294 | 11 | 11 | 23 | 22 | 0 | 0 | 32 |
 
 ### Which earlier successes survive the training update?
 
@@ -450,6 +468,7 @@ These development prompts put the question first on twelve projects and the repo
 | 2.63B transplant · 1917 | 178 | 7 | 188 | 0 |
 | 2.45B transplant · 1917 | 145 | 23 | 176 | 0 |
 | Deliberating labels · 1917 | 145 | 0 | 171 | 0 |
+| Direct labels · 1917 | 133 | 0 | 161 | 0 |
 | 1.96B transplant · 1917 | 26 | 59 | 3 | 89 |
 
 ### Which presentation changes affect the winner?

@@ -16,6 +16,22 @@ from width_study import SEEDS
 
 
 class MentorTests(unittest.TestCase):
+    def test_action_overlap_keeps_all_failures(self):
+        from compact_report import action_overlap
+        from condition_study import panel
+
+        a = [{"uid": q.uid, "done": True, "text": q.gold} for q in panel("test")]
+        b = [r.copy() for r in a]
+        a[0]["text"] = "none"
+        b[1]["done"] = False
+        a[2]["done"] = False
+        b[2]["text"] = "bad"
+        a[3]["text"] = "A wrong argument"
+        b[4]["text"] = "U"
+        self.assertEqual(action_overlap(a, b), (381, 380, 380, 1, 1, 1, 1, 1, 1, 1))
+        with self.assertRaises(ValueError):
+            action_overlap(a, b[::-1])
+
     def test_full_vocabulary_action_penalty(self):
         import torch
         import torch.nn.functional as F

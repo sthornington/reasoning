@@ -427,6 +427,47 @@ def invalid_actions(records):
     return len(invalid), invalid.count("spent")
 
 
+def action_overlap(first_run, second_run):
+    """Partition all cases by whether each student completed a recognizable action."""
+    from condition_edit import first
+    from condition_study import panel
+
+    both = one = two = neither = won = lost = correct_first = correct_second = (
+        only_first
+    ) = only_second = 0
+    for q, a, b in zip(panel("test"), first_run, second_run, strict=True):
+        if q.uid != a["uid"] or q.uid != b["uid"]:
+            raise ValueError("Unpaired action records")
+        useful_a, useful_b = first(a) >= 0, first(b) >= 0
+        x, y = (r["done"] and r["text"].strip() == q.gold for r in (a, b))
+        if useful_a and useful_b:
+            both += 1
+            won += x and not y
+            lost += y and not x
+            correct_first += x
+            correct_second += y
+        elif useful_a:
+            one += 1
+            only_first += x
+        elif useful_b:
+            two += 1
+            only_second += y
+        else:
+            neither += 1
+    return (
+        both,
+        correct_first,
+        correct_second,
+        won,
+        lost,
+        one,
+        only_first,
+        two,
+        only_second,
+        neither,
+    )
+
+
 def preservation():
     from compact_transfer import DISTILL, model
     from loop_tasks import puzzles
@@ -523,6 +564,7 @@ def teacher_results():
     )
     rows = []
     contrasts = []
+    overlaps = []
     for seed in SEEDS:
         for mode in MODES:
             for base in ("joint", "thin"):
@@ -537,11 +579,13 @@ def teacher_results():
                     continue
                 *_, before, _ = outcomes(parent, mode)
                 matched = {}
+                outputs = {}
                 for arm in [base, *(a for a, (b, _) in DISTILL.items() if b == base)]:
                     name = model(seed, arm)
                     if not ready(name):
                         continue
                     records = decisions(name, mode)
+                    outputs[arm] = records
                     _, claims, cuts, solved, groups = score(records)
                     matched[arm] = solved
                     used = (
@@ -573,6 +617,14 @@ def teacher_results():
                 )
                 for treatment, control in comparisons:
                     if treatment in matched and control in matched:
+                        overlaps.append(
+                            row(
+                                models(seed)[model(seed, treatment)],
+                                mode,
+                                models(seed)[model(seed, control)],
+                                *action_overlap(outputs[treatment], outputs[control]),
+                            )
+                        )
                         contrasts.append(
                             row(
                                 models(seed)[model(seed, treatment)],
@@ -602,6 +654,14 @@ def teacher_results():
                 "| Student | Mode | Compared with | Gains | Losses | New | Dropped | Better | Worse | Net pp | 95% interval |",
                 "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
                 *contrasts,
+                "",
+                "### Do the gains come from more valid first actions?",
+                "",
+                "Partition all 384 cases by whether each model finished with a recognized first action. Both, X only, Y only and Neither sum to 384. On Both, compare exact commands including arguments and count gains and losses for X against Y. The next two pairs of columns count cases unique to each model’s recognized actions and the exact commands among those cases. This diagnostic depends on the outputs. Overall performance still counts every failure.",
+                "",
+                "| X | Mode | Y | Both | X right | Y right | X gains | X losses | X only | X right alone | Y only | Y right alone | Neither |",
+                "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *overlaps,
                 "",
             ]
         )

@@ -1,10 +1,16 @@
 # Can the student conserve reasoning and tool use?
 
-The first teacher-guided update to the 2.45B student improved correct reversals from 56 to 60 of 96. Total decisions fell from 321 to 316 of 384. The saved model stayed the same size. The deliberating 120B teacher solved 383 decisions and all 96 reversals.
+The 2.45B student solved 321 of 384 report decisions before training, 316 after training on the teacher’s deliberating answers and 294 after training on its direct answers. The 22-decision difference between fits came entirely from cases where only the first fit produced a recognized action.
+
+On the [329 cases where both fits produced a recognized action](reports/policy.md#do-the-gains-come-from-more-valid-first-actions), each solved 294. They exchanged eleven successes each. This breakdown depends on the models’ outputs. It does not prove equal reasoning. The deliberating teacher solved 383 decisions and all 96 reversal pairs. Training on its deliberating answers improved the student from 56 to 60 reversal pairs, while training on direct answers yielded 67.
 
 The [report decisions](reports/policy.md#which-decisions-transfer-from-the-deliberating-teacher) use supplied evidence and simulated actions. We allow 16 tokens for a direct response and 768 with deliberation. The teacher solved 267 decisions directly. Its training labels differ on only 12 of the 254 common prompts. The first update eliminated 23 unsupported A or B actions, but 29 replies in situations requiring abstention lacked a recognized action. Those count as failures. We need the control fits to attribute changes to the teacher’s supervision.
 
 The [standalone 1.55 GB control](reports/cognition.md#does-reasoning-survive-standalone-deployment) solved four of 112 unaided pairs and won no games in direct mode. It retained two of the direct teacher’s 19 pairs. The 120B teacher solved 96 pairs and won all 24 games with deliberation. This CPU control uses the conditional student before the lookup edit. It cannot separate the effects of narrowing, quantization and the runtime.
+
+In the [matched GPU comparison](reports/cognition.md#where-do-previously-correct-solutions-disappear), we exported the 2.45B lookup transplant before the new teacher update. Q4_K_M reduced its standalone file from 4.903 to 1.552 GB. With a 24-token limit, it kept seven of ten pairs solved in BF16, lost three and gained two. It kept only three of the direct teacher’s 19 pairs, down from six in BF16. Quantization preserved the parameter count. The small net change in pairs hides a larger loss of shared successes.
+
+In the [16-slot deployment test](reports/binding.md#do-tool-decisions-survive-export-and-quantization) on the GB10, median one-token latency fell from 30.6 to 18.5 ms and model, cache and compute buffers fell from 5.40 to 2.29 GiB. Complete lookup groups rose from 33 to 46 of 48. On the earlier routing test the quantized file lost 27 successes and gained 14. These results support testing the smaller file for speed. They leave the intelligence target unmet.
 
 In the [unaided comparison](reports/cognition.md#which-reasoning-successes-depend-on-the-response-mode) the teacher gained 80 pairs and lost three when switching modes. All three losses involved grid transformations, where 24 of 32 longer replies ran out of tokens. The prompt changes with the budget. The result measures the two settings together.
 

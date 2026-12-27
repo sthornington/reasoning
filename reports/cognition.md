@@ -155,12 +155,16 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Model | Mode | Right /224 | Wrong in form | Other form | Cut | Pairs /112 | Lost | Student only | Kept direct | Kept long | Two tests | Won /24 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Conditional · Q4_K_M · CPU | direct | 32 | 145 | 47 | 0 | 4 | 17 | 2 | 2 | 4 | 20 | 0 |
+| Transplant · BF16 · GPU | direct | 34 | 158 | 32 | 0 | 10 | 13 | 4 | 6 | 8 | 24 | 0 |
+| Transplant · Q4_K_M · GPU | direct | 33 | 153 | 38 | 0 | 9 | 16 | 6 | 3 | 7 | 24 | 1 |
 
 The file column counts the GGUF alone. GPU buffers sum the model, compute and key-value cache allocations reported at startup. RSS is peak resident memory of the server process. These measures can overlap on unified memory. Seconds cover batched completion and decoding calls for the full panel, excluding startup. Tokens include the game calls. We omit timing on resumed panels.
 
 | Model | Mode | Params B | File GB | Slots | GPU buffers GiB | Server RSS GiB | Seconds | Tokens |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Conditional · Q4_K_M · CPU | direct | 2.448 | 1.552 | 4 | – | 3.80 | 605.0 | 1046 |
+| Transplant · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.41 | 8.8 | 1198 |
+| Transplant · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.84 | 5.6 | 1166 |
 
 Each question pair requires two correct replies. Each game requires the full sequence after the two tests. Kept and lost track specific teacher successes at the same limit. Student only counts other successes. Cut counts unfinished individual replies or games.
 
@@ -174,6 +178,37 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Conditional · Q4_K_M · CPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Conditional · Q4_K_M · CPU | direct | Grid rule | 16 | 6 | 1 | 1 | 5 | 0 | 0 |
 | Conditional · Q4_K_M · CPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Coordinates | 16 | 9 | 1 | 1 | 8 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Corrections | 16 | 2 | 4 | 0 | 2 | 4 | 0 |
+| Transplant · BF16 · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 6 | 0 | 2 | 6 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 3 | 3 | 3 | 0 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 1 | 0 | 0 | 1 | 0 |
+
+### Where do previously correct solutions disappear?
+
+The BF16 comparison changes runtime and file format. Q4_K_M compares against the matching BF16 file in the same runtime. Lost from teacher counts earlier successes shared with the teacher that disappear at this step.
+
+| Model | Mode | Skill | Compared with | Kept | Lost | Gained | Lost from teacher |
+|---|---|---|---|---:|---:|---:|---:|
+| Transplant · Q4_K_M · GPU | direct | Arithmetic | BF16 | 0 | 0 | 0 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Ordering | BF16 | 0 | 1 | 0 | 1 |
+| Transplant · Q4_K_M · GPU | direct | Coordinates | BF16 | 0 | 1 | 0 | 1 |
+| Transplant · Q4_K_M · GPU | direct | Corrections | BF16 | 4 | 0 | 2 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Logic | BF16 | 0 | 0 | 0 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Riddles | BF16 | 0 | 0 | 0 | 0 |
+| Transplant · Q4_K_M · GPU | direct | Grid rule | BF16 | 3 | 1 | 0 | 1 |
+| Transplant · Q4_K_M · GPU | direct | Switch game | BF16 | 0 | 0 | 1 | 0 |
 
 ## Can the student infer the untested button?
 
