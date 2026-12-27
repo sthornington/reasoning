@@ -327,6 +327,8 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Transplant · Q3_K_M · GPU | direct | 36 | 155 | 33 | 0 | 9 | 14 | 4 | 5 | 7 | 22 | 0 |
 | Transplant · Q2_K · GPU | direct | 34 | 160 | 30 | 0 | 8 | 16 | 5 | 3 | 6 | 3 | 0 |
 | 3.43B · Original text · Q4_K_M · GPU | direct | 33 | 135 | 17 | 39 | 5 | 14 | 0 | 5 | 3 | 21 | 0 |
+| 3.43B · Trained change · Q4_K_M · GPU | direct | 30 | 140 | 14 | 40 | 7 | 14 | 2 | 5 | 5 | 10 | 0 |
+| 3.43B · Rotated change · Q4_K_M · GPU | direct | 33 | 129 | 21 | 41 | 4 | 15 | 0 | 4 | 2 | 8 | 0 |
 
 The file column counts the GGUF alone. GPU buffers sum the model, compute and key-value cache allocations reported at startup. RSS is peak resident memory of the server process. These measures can overlap on unified memory. Seconds cover batched completion and decoding calls for the full panel, excluding startup. Tokens include the game calls. We omit timing on resumed panels.
 
@@ -348,6 +350,8 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | Transplant · Q3_K_M · GPU | direct | 2.448 | 1.329 | 12 | 3.10 | 2.83 | 5.5 | 1191 |
 | Transplant · Q2_K · GPU | direct | 2.448 | 1.104 | 12 | 2.89 | 2.80 | 4.8 | 1067 |
 | 3.43B · Original text · Q4_K_M · GPU | direct | 3.429 | 2.147 | 12 | 3.87 | 7.86 | 13.0 | 2290 |
+| 3.43B · Trained change · Q4_K_M · GPU | direct | 3.429 | 2.147 | 12 | 3.87 | 7.81 | 12.4 | 2409 |
+| 3.43B · Rotated change · Q4_K_M · GPU | direct | 3.429 | 2.147 | 12 | 3.87 | 7.86 | 12.9 | 2492 |
 
 Each question pair requires two correct replies. Each game requires the full sequence after the two tests. Kept and lost track specific teacher successes at the same limit. Student only counts other successes. Cut counts unfinished individual replies or games.
 
@@ -481,6 +485,22 @@ Each question pair requires two correct replies. Each game requires the full seq
 | 3.43B · Original text · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 24 |
 | 3.43B · Original text · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 3 |
 | 3.43B · Original text · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 13 |
+| 3.43B · Trained change · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 3 |
+| 3.43B · Trained change · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 3.43B · Trained change · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| 3.43B · Trained change · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 3 | 1 | 1 | 2 | 0 |
+| 3.43B · Trained change · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 3.43B · Trained change · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 29 |
+| 3.43B · Trained change · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 8 |
+| 3.43B · Trained change · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 22 |
+| 3.43B · Rotated change · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 11 |
+| 3.43B · Rotated change · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 3.43B · Rotated change · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 2 |
+| 3.43B · Rotated change · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 0 | 0 | 2 | 0 | 0 |
+| 3.43B · Rotated change · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 3.43B · Rotated change · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 23 |
+| 3.43B · Rotated change · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 5 |
+| 3.43B · Rotated change · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 23 |
 
 ### Where do previously correct solutions disappear?
 
@@ -1735,6 +1755,17 @@ The comparison above uses two possible tokens. Here we let every vocabulary toke
 | Multiplication | Stored edit | Open | 32 | 26 | 0 | 42.360 | 0.058 |
 | Multiplication | Stored edit | Closed | 32 | 0 | 32 | 0.018 | 99.138 |
 
+### Does fitting earlier positions reproduce the full intervention?
+
+Compare complete next-token distributions with a temporary swap of the same four blocks. Mean total variation is zero for an exact match. The all-position fit uses every unpadded token of the same 24 addition pairs. The rotated control moves the correction by 128 output coordinates. We do not fit subtractions or multiplications. Free responses use reloaded weights. Lost and gained compare routes with the original route fit. Tools counts correct independent decisions with the original instructions.
+
+| Model | Addition | Subtraction | Multiplication | Routes /288 | Lost | Gained | Tools /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original route fit | 0.2340 | 0.1871 | 0.2671 | 273 | – | – | 0 |
+| Last position | 0.2424 | 0.1996 | 0.2583 | 275 | 1 | 3 | 0 |
+| All positions | 0.0524 | 0.0514 | 0.1010 | 266 | 8 | 1 | 2 |
+| Rotated output | 0.3279 | 0.3192 | 0.4193 | 266 | 7 | 0 | 0 |
+
 ### Can the learned update travel back to the unpruned model?
 
 Add the change in 12 query and value matrices to the original 3.43B text backbone. The [control](ACTIVATIONS.md#does-the-learned-route-update-work-before-pruning) moves each change by one attention head. Norm measures the change after BF16 rounding, before any further quantization. File size covers native tensor storage or the standalone GGUF. All three keep the same text parameter count.
@@ -1745,6 +1776,30 @@ Missed counts the deliberating teacher’s route successes lost by the one-pass 
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Original text | Native | 6.858 | 0.0000 | 62 | 226 | – | – | 0 | – | 5 | 2 | 22 | 0 |
 | Original text | Q4_K_M | 2.147 | 0.0000 | 56 | 232 | – | – | 0 | 0 | 5 | 0 | – | – |
+| Trained change | Native | 6.858 | 1.5274 | 90 | 198 | 9 | 37 | 0 | – | – | – | – | – |
+| Trained change | Q4_K_M | 2.147 | 1.5274 | 80 | 208 | 9 | 33 | 0 | 0 | 7 | 0 | – | – |
+| Rotated change | Native | 6.858 | 1.5311 | 68 | 220 | 6 | 12 | 0 | – | – | – | – | – |
+| Rotated change | Q4_K_M | 2.147 | 1.5311 | 66 | 222 | 3 | 13 | 0 | 0 | 4 | 0 | – | – |
+
+For each of 72 starting points ask for four different stops. All four requires the same start to succeed at every stop. The teacher solved all 72 groups. The fifth step was absent from training.
+
+| Model | Format | Two | Four | Five | Six | All four |
+|---|---|---:|---:|---:|---:|---:|
+| Original text | Native | 30 | 10 | 0 | 22 | 0 |
+| Original text | Q4_K_M | 28 | 4 | 0 | 24 | 0 |
+| Trained change | Native | 38 | 21 | 7 | 24 | 0 |
+| Trained change | Q4_K_M | 34 | 18 | 5 | 23 | 1 |
+| Rotated change | Native | 26 | 14 | 2 | 26 | 0 |
+| Rotated change | Q4_K_M | 31 | 8 | 1 | 26 | 0 |
+
+Compare the trained change with each reference on the same cases. Net is the difference in percentage points. Exploratory 95% intervals resample the 24 table sets 2,000 times, keeping all starts and stops together. These estimates describe one training seed on a panel used in development.
+
+| Format | Reference | Shared | Lost | Gained | Net | 95% interval |
+|---|---|---:|---:|---:|---:|---|
+| Native | Original text | 53 | 9 | 37 | +9.72 | +6.60 to +12.85 |
+| Native | Rotated change | 56 | 12 | 34 | +7.64 | +4.51 to +10.76 |
+| Q4_K_M | Original text | 47 | 9 | 33 | +8.33 | +5.21 to +11.46 |
+| Q4_K_M | Rotated change | 53 | 13 | 27 | +4.86 | +1.74 to +7.99 |
 
 ### Does an extra table change the answer?
 

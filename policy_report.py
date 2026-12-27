@@ -629,6 +629,7 @@ def longer():
 def public_transfer():
     import route_tools
     from closing_edit import candidates as closing
+    from context_fit import candidates as context
     from depth_fit import candidates as steps
     from followups import checked, comparison, row, wins
     from policy_public import OUT, label, verify
@@ -659,6 +660,7 @@ def public_transfer():
         *fitted,
         *restored(SEEDS[0]).items(),
         *closing(SEEDS[0]).items(),
+        *context(SEEDS[0]).items(),
         *fullwidth(SEEDS[0]).items(),
     ]:
         path = OUT / label(model) / "complete.json"

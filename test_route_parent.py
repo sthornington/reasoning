@@ -9,6 +9,19 @@ import route_parent as r
 
 
 class ParentTest(unittest.TestCase):
+    def test_stop_scores_jointly_require_all_four_for_one_start(self):
+        import parent_report as report
+        from relay_study import panel
+
+        all_ids = {q.uid for q in panel(r.FINAL)}
+        self.assertEqual(report.stopping(all_ids), [72] * 5)
+        self.assertEqual(report.stopping(set()), [0] * 5)
+        subset = {u for u in all_ids if u.split("-")[-2] == "5"}
+        self.assertEqual(report.stopping(subset), [0, 0, 72, 0, 0])
+        self.assertEqual(report.paired_routes(all_ids, subset)[:3], (72, 0, 216))
+        with self.assertRaises(ValueError):
+            report.paired_routes({"different"}, subset)
+
     def test_change_has_matching_head_norm_and_wraps(self):
         x = torch.arange(8 * 3).reshape(8, 3).float()
         w = torch.zeros_like(x, dtype=torch.bfloat16)

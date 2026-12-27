@@ -49,6 +49,7 @@ def models(seed):
     from closing_edit import candidates as closing
     from compact_transfer import models as compact
     from condition_study import candidates
+    from context_fit import candidates as context
     from depth_fit import candidates as steps
     from dispatch_study import models as lookups
     from relay_study import ARMS as RELAYS
@@ -63,6 +64,7 @@ def models(seed):
         *steps(seed),
         *restored(seed),
         *closing(seed),
+        *context(seed),
         *fullwidth(seed),
         *attention(seed),
         *candidates(seed),

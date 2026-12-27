@@ -76,6 +76,7 @@ def stop_summary(rows):
 def results():
     from closing_positions import results as positions
     from closing_report import results as closing
+    from context_fit import results as fitted_context
     from parent_report import results as fullwidth
     from rollback_report import report as rollback
     from route_letters import report as letters
@@ -291,6 +292,7 @@ def results():
         + restored()
         + closing()
         + positions()
+        + fitted_context()
         + fullwidth()
         + wording()
         + letters()

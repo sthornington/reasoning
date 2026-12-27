@@ -7,11 +7,48 @@ import torch
 
 import closing_edit as c
 import closing_positions as positions
+import context_fit
 import precision_patch as p
 import precision_trial as trial
 
 
 class ClosingEdit(unittest.TestCase):
+    def test_primal_and_dual_use_same_objective(self):
+        rng = torch.Generator().manual_seed(425)
+        x = torch.randn(52, 19, generator=rng, dtype=torch.double)
+        y = torch.randn(52, 7, generator=rng, dtype=torch.double)
+        torch.testing.assert_close(context_fit.fit(x, y), c.correction(x, y))
+        with self.assertRaises(ValueError):
+            context_fit.fit(x[:3], y)
+        with self.assertRaises(ValueError):
+            context_fit.fit(x * 0, y)
+        p = torch.tensor([[0.5, 0.5], [0.0, 1.0]])
+        q = torch.tensor([[0.25, 0.75], [1.0, 0.0]])
+        self.assertEqual(context_fit.distance(p, q), [0.25, 1.0])
+
+    def test_earlier_position_fit_restores_weights(self):
+        from types import SimpleNamespace
+
+        net = torch.nn.Module()
+        net.layers = torch.nn.ModuleList([torch.nn.Module()])
+        block = torch.nn.Sequential()
+        block.add_module("down_proj", torch.nn.Linear(4, 256, bias=False))
+        net.layers[0].mlp = block
+        engine = SimpleNamespace(model=SimpleNamespace(model=net))
+        w = block.down_proj.weight
+        change = torch.randn_like(w)
+        for arm in ("context", "rotation"):
+            expected = change if arm == "context" else change.roll(128, 0)
+            with context_fit.apply(engine, {0: change}, arm):
+                torch.testing.assert_close(block.down_proj.weight, w + expected)
+            self.assertIs(w, block.down_proj.weight)
+        with (
+            self.assertRaises(ValueError),
+            context_fit.apply(engine, {0: change * 0}, "context"),
+        ):
+            self.fail("Null change accepted")
+        self.assertIs(w, block.down_proj.weight)
+
     def test_position_substitution_excludes_padding_from_error(self):
         x = torch.zeros((2, 5, 3))
         y = torch.ones_like(x)

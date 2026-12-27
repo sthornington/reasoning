@@ -284,8 +284,8 @@ def edit(engine, saved, sites, shuffle):
             layer.weight = weight
 
 
-def save(engine, arm, metadata):
-    path = LAB / name(arm)
+def save(engine, arm, metadata, *, naming=name):
+    path = LAB / naming(arm)
     origin = read(LAB / SOURCE / "export.json")
     if path.exists():
         if (

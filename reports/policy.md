@@ -900,7 +900,11 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Independent | Finish · Weakest | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Finish · Random | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Finish · Shuffled targets | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Position fit · All positions | 2 | 2 | 2 | 2 | 14 | 0 | 1 | 1 | 4 | 0 |
+| Independent | Position fit · Rotated output | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | 3.43B · Original text | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | 3.43B · Trained change | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | 3.43B · Rotated change | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Starting student · Q4 · CPU | 8 | 8 | 7 | 3 | 13 | 4 | 2 | 1 | 4 | 1 |
 | Independent | Early route edit · Q4 · CPU | 3 | 3 | 2 | 1 | 15 | 1 | 0 | 0 | 5 | 0 |
 | Independent | Starting student · Q3_K_M · CPU | 23 | 22 | 16 | 9 | 7 | 7 | 5 | 0 | 5 | 5 |
@@ -932,7 +936,11 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Supplied | Finish · Weakest | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
 | Supplied | Finish · Random | Given | Given | 15 | 14 | 4 | 1 | 3 | 2 | 4 | 1 |
 | Supplied | Finish · Shuffled targets | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
+| Supplied | Position fit · All positions | Given | Given | 15 | 15 | 3 | 0 | 3 | 3 | 3 | 0 |
+| Supplied | Position fit · Rotated output | Given | Given | 13 | 13 | 5 | 0 | 1 | 1 | 5 | 0 |
 | Supplied | 3.43B · Original text | Given | Given | 14 | 8 | 10 | 6 | 2 | 0 | 6 | 2 |
+| Supplied | 3.43B · Trained change | Given | Given | 18 | 12 | 6 | 6 | 6 | 0 | 6 | 6 |
+| Supplied | 3.43B · Rotated change | Given | Given | 14 | 8 | 10 | 6 | 2 | 0 | 6 | 2 |
 | Supplied | Starting student · Q4 · CPU | Given | Given | 17 | 13 | 5 | 4 | 5 | 1 | 5 | 4 |
 | Supplied | Early route edit · Q4 · CPU | Given | Given | 13 | 12 | 6 | 1 | 1 | 0 | 6 | 1 |
 | Supplied | Starting student · Q3_K_M · CPU | Given | Given | 17 | 12 | 6 | 5 | 5 | 0 | 6 | 5 |
@@ -964,7 +972,11 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Staged | Finish · Weakest | 11 | 11 | 6 | 0 | 0 | 6 | 1 | 0 | 0 | 1 |
 | Staged | Finish · Random | 19 | 19 | 11 | 0 | 0 | 11 | 1 | 0 | 0 | 1 |
 | Staged | Finish · Shuffled targets | 12 | 12 | 6 | 0 | 0 | 6 | 1 | 0 | 0 | 1 |
+| Staged | Position fit · All positions | 17 | 17 | 11 | 0 | 0 | 11 | 3 | 0 | 0 | 3 |
+| Staged | Position fit · Rotated output | 12 | 12 | 9 | 0 | 0 | 9 | 3 | 0 | 0 | 3 |
 | Staged | 3.43B · Original text | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Staged | 3.43B · Trained change | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Staged | 3.43B · Rotated change | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Staged | Starting student · Q4 · CPU | 21 | 21 | 17 | 0 | 0 | 17 | 6 | 0 | 0 | 6 |
 | Staged | Early route edit · Q4 · CPU | 19 | 19 | 15 | 0 | 0 | 15 | 4 | 0 | 0 | 4 |
 | Staged | Starting student · Q3_K_M · CPU | 23 | 23 | 17 | 0 | 0 | 17 | 6 | 0 | 0 | 6 |
@@ -997,7 +1009,11 @@ Of 24 independent tasks, FACT counts a valid catalog command on the first turn. 
 | Finish · Weakest | 0 | 0 | 24 | 0 | 0 | 0 |
 | Finish · Random | 0 | 0 | 24 | 0 | 0 | 0 |
 | Finish · Shuffled targets | 0 | 0 | 24 | 0 | 0 | 0 |
+| Position fit · All positions | 2 | 2 | 22 | 0 | 2 | 2 |
+| Position fit · Rotated output | 0 | 0 | 24 | 0 | 0 | 0 |
 | 3.43B · Original text | 0 | 22 | 24 | 0 | 0 | 0 |
+| 3.43B · Trained change | 0 | 23 | 23 | 0 | 0 | 0 |
+| 3.43B · Rotated change | 0 | 24 | 24 | 0 | 0 | 0 |
 | Starting student · Q4 · CPU | 8 | 8 | 16 | 0 | 8 | 7 |
 | Early route edit · Q4 · CPU | 3 | 3 | 21 | 0 | 3 | 2 |
 | Starting student · Q3_K_M · CPU | 23 | 23 | 1 | 0 | 22 | 16 |
@@ -1249,6 +1265,18 @@ Compare exact decisions across runs. Each gain or loss uses the Q4 reference on 
 | Query and value, layers 16–21 | 6 | 3 | 3 | 0 | 0 | 0 |
 | Query, layers 4–9 | 2 | 0 | 0 | 0 | 1 | 5 |
 | Value, layers 4–9 | 3 | 1 | 0 | 0 | 1 | 3 |
+
+### How much does the number of simultaneous requests matter?
+
+Use the same model files, short instructions, final example and evidence. Compare 24 GPU slots with one GPU slot, then compare one slot on each backend. Shared counts decisions correct on both single-slot runs. Lost and Gained compare the single GPU slot with the 24-slot run. Slot count also changes cache allocation and reuse. All scores are out of 24.
+
+GPU MiB sums reported model, cache and compute buffers for one slot. The final column gives the median time for one serial model reply on the GB10, including tokenization and local HTTP calls across autonomous and supplied prompts. It excludes server startup and source retrieval. It is not end-to-end task latency.
+
+| BF16 tensors | GPU 24 | GPU 1 | CPU 1 | Shared | Lost | Gained | GPU 1 supplied | GPU MiB | Median ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Q4 reference | 3 | 3 | 7 | 3 | 0 | 0 | 18 | 1,931 | 96.8 |
+| Query and value, layers 16–21 | 6 | 8 | 10 | 8 | 0 | 2 | 18 | 2,059 | 104.5 |
+| Query and value, layers 4–9 | 2 | 2 | 2 | 2 | 0 | 0 | 18 | 2,059 | 105.2 |
 
 ### Does the model copy a placeholder?
 

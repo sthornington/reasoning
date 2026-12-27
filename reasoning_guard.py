@@ -68,6 +68,7 @@ def expected_id(name):
 
 def models(seed):
     from closing_edit import candidates as closing
+    from context_fit import candidates as context
     from depth_fit import candidates as steps
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
@@ -80,6 +81,7 @@ def models(seed):
         parent(seed): "3.22B parent",
         **restored(seed),
         **closing(seed),
+        **context(seed),
         **fullwidth(seed),
         **{n: "Steps, one pass · " + title for n, title in steps(seed).items()},
         **{relay(seed, k): "Relay · " + title for k, title in RELAYS.items()},

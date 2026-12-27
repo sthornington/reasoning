@@ -1,10 +1,13 @@
 """Paired route, tool and reasoning outcomes for the original-width text checkpoints."""
 
+from statistics import mean
+
+from condition_report import interval
 from followups import row, wins
 from infer import path_for
 from parent_deploy import FMT, cfg, parent, pr, study, tag, trial
 from reasoning_guard import ROOT, expected_id, validate
-from relay_study import check, path
+from relay_study import check, panel, path
 from route_restore_report import mcp
 from skills_probe import digest
 from width_study import read
@@ -15,11 +18,41 @@ def paired(data, fp, mode):
     return sum(pairs.values()), sum(g["correct"] for g in data["games"])
 
 
+def paired_routes(after, reference):
+    groups = [set() for _ in range(24)]
+    for q in panel(parent.FINAL):
+        groups[int(q.uid.split("-")[-3])].add(q.uid)
+    if any(len(g) != 12 for g in groups) or not (after | reference) <= set.union(
+        *groups
+    ):
+        raise ValueError("Unmatched route families")
+    diffs = [100 * (len(after & g) - len(reference & g)) / 12 for g in groups]
+    return (
+        len(after & reference),
+        len(reference - after),
+        len(after - reference),
+        f"{mean(diffs):+.2f}",
+        interval(diffs),
+    )
+
+
+def stopping(wins):
+    hits = {k: set() for k in (2, 4, 5, 6)}
+    for uid in wins:
+        family, stop, start = map(int, uid.split("-")[-3:])
+        hits[stop].add((family, start))
+    return [
+        *(len(group) for group in hits.values()),
+        len(set.intersection(*hits.values())),
+    ]
+
+
 def results():
     if not any(parent.done(a).exists() for a in parent.ARMS):
         return []
     rows = []
     references = {}
+    wins_by_arm = {}
     teacher = trial.count_routes(
         check(
             read(path("teacher", parent.FINAL, "deliberating")),
@@ -82,6 +115,7 @@ def results():
                 storage = config["weights"]["bytes"]
             if arm == "plain":
                 references[fmt] = route
+            wins_by_arm[fmt, arm] = route
             prior = references.get(fmt)
             rows.append(
                 row(
@@ -99,6 +133,16 @@ def results():
                     *long,
                 )
             )
+    comparisons = [
+        row(
+            fmt,
+            parent.ARMS[ref],
+            *paired_routes(wins_by_arm[fmt, "transfer"], wins_by_arm[fmt, ref]),
+        )
+        for fmt in ("Native", FMT)
+        for ref in ("plain", "rotate")
+        if (fmt, "transfer") in wins_by_arm and (fmt, ref) in wins_by_arm
+    ]
     return [
         "### Can the learned update travel back to the unpruned model?",
         "",
@@ -110,4 +154,25 @@ def results():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        "For each of 72 starting points ask for four different stops. All four requires the same start to succeed at every stop. The teacher solved all 72 groups. The fifth step was absent from training.",
+        "",
+        "| Model | Format | Two | Four | Five | Six | All four |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *(
+            row(parent.ARMS[arm], fmt, *stopping(correct))
+            for (fmt, arm), correct in wins_by_arm.items()
+        ),
+        "",
+        *(
+            [
+                "Compare the trained change with each reference on the same cases. Net is the difference in percentage points. Exploratory 95% intervals resample the 24 table sets 2,000 times, keeping all starts and stops together. These estimates describe one training seed on a panel used in development.",
+                "",
+                "| Format | Reference | Shared | Lost | Gained | Net | 95% interval |",
+                "|---|---|---:|---:|---:|---:|---|",
+                *comparisons,
+                "",
+            ]
+            if comparisons
+            else []
+        ),
     ]

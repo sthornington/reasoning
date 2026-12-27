@@ -209,6 +209,7 @@ def plan():
     from condition_study import teacher_job as condition_teacher
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
+    from context_fit import jobs as context_jobs
     from depth_exchange import job as depth_visits
     from depth_fit import candidates as depth_models
     from depth_fit import jobs as depth_edits
@@ -250,6 +251,7 @@ def plan():
     from relay_study import edited as relay
     from relay_study import mapping_jobs as relay_maps
     from relay_study import training_jobs as relay_training
+    from reserved_replay import variants as reserved_variants
     from rolling_study import next_panel
     from route_commands import jobs as prompt_checks
     from route_interactive import jobs as interactive_checks
@@ -470,11 +472,17 @@ def plan():
                                 if not j.key.startswith("parent-long-")
                             )
                             fixed.extend(precision_serial_jobs())
+                            fixed.extend(context_jobs())
                             fixed.append(reasoning_job("core"))
-                            fixed.append(guards[0])
+                            budget_files = {
+                                f"reason-gguf-{n}-Q4_K_M-deliberating"
+                                for n in reserved_variants()
+                            }
+                            fixed.extend(j for j in portable if j.key in budget_files)
                             fixed.extend(
                                 j for j in parents if j.key.startswith("parent-long-")
                             )
+                            fixed.append(guards[0])
                             for fmt in SMALL_FORMATS:
                                 fixed.extend(
                                     suffix_job(a, fmt) for a in ("weak", "base")
@@ -496,6 +504,11 @@ def plan():
                                 if n not in ("student", "core")
                             )
                             fixed.extend(guards[1:])
+                            fixed.extend(
+                                reasoning_job(n)
+                                for n in guard_models(seed)
+                                if n.startswith("closing_context_")
+                            )
                         fixed.extend(
                             j
                             for j in relay_runs
@@ -528,7 +541,10 @@ def plan():
                         if seed == SEEDS[0]:
                             fixed.extend(presentations())
                             fixed.extend(
-                                j for j in portable if j.key.endswith("-deliberating")
+                                j
+                                for j in portable
+                                if j.key.endswith("-deliberating")
+                                and j.key not in budget_files
                             )
                         fixed.append(reasoning_job(first_checks[1]))
                         fixed.extend(public_test(buttons(seed, arm)) for arm in BUTTONS)

@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The strongest route result so far survived a 1.55 GB export. The 2.45B student solved 271 of 288 routes in Q4, against 273 in native BF16 and 288 for the deliberating 120B teacher. The research result did not survive. With shorter tool instructions and a final-answer example, the exported student made three correct decisions out of 24, down from 18 before export. The native student also failed all 112 unrelated question pairs in deliberation mode. These results do not justify a larger training rental.
+The strongest route result with one pass held up after export to a 1.55 GB file. The 2.45B student solved 271 of 288 routes in Q4, against 273 in native BF16 and 288 for the deliberating 120B teacher. The research result did not survive. With shorter tool instructions and a final-answer example, the exported student made three correct decisions out of 24, down from 18 before export. The native student also failed all 112 unrelated question pairs in deliberation mode. These results do not justify a larger training rental.
 
 ## What did the original model lose?
 
@@ -19,11 +19,27 @@ The unedited model answered 71 of its 73 completed questions correctly, but the 
 
 The [first intervention](reports/cognition.md#can-the-student-distinguish-closing-its-work-from-ending-the-reply) compared the relative probability of two tokens, one closing the working section and the other ending the reply. Replacing the outputs of feed-forward blocks 0, 1, 8 and 5 on new subtractions reduced the gap to the unedited model from 12.11 to 8.71 nats. Fitting corrections to the same four output matrices left a gap of 12.24. The downloaded model itself favored the closing token even after a close marker. That makes this two-token comparison a questionable guide to useful behavior.
 
-Restoring the four highest-ranked blocks through fitted corrections gave 275 routes, a gain of three and a loss of one. The lowest-ranked control also reached 275, gaining two and losing none. Random blocks and shuffled targets each scored 273. All four reloaded models failed every independent tool decision with the original wording. These observations give no evidence that following this ranking protects general intelligence.
+Fitting corrections to the four highest-ranked blocks gave 275 routes, a gain of three and a loss of one. The lowest-ranked control also reached 275, gaining two and losing none. Random blocks and shuffled targets each scored 273. All four reloaded models failed every independent tool decision with the original wording. These observations give no evidence that following this ranking protects general intelligence.
 
 The [position test](reports/cognition.md#which-positions-carry-the-measured-effect) found a mismatch between where we measured the intervention and where we fit the edit. On subtractions, replacing only the last position reduced the gap by 0.08 nats. Replacing only earlier positions reduced it by 3.21. The fitted weights reduced the local discrepancy at the last position by 42.5% but left 99.9% of the earlier discrepancy intact. We saw the same pattern on new multiplications.
 
 The full vocabulary also changed the interpretation. On all 32 subtraction cases the unedited model preferred a different token to either marker in both states. The route fit chose the expected marker every time in this artificial setting, despite failing to deliver final answers on real questions. This probe can measure how well a weight edit reproduces an activation intervention. It cannot identify good reasoning on its own.
+
+We then [fit the same four matrices at every input position](reports/cognition.md#does-fitting-earlier-positions-reproduce-the-full-intervention) using just 24 addition problems. We compared the entire next-token distribution with the temporary intervention, averaging the two states of each problem. The edit brought all 32 subtraction problems and all 32 multiplication problems closer to that target. Mean total variation fell from 0.1871 to 0.0514 on subtraction and from 0.2671 to 0.1010 on multiplication.
+
+**We can reproduce much of the intervention with saved weights. Its value to the student remains unclear.** The new model lost eight routes and gained one, tying the rotated control at 266. It made two correct independent tool decisions out of 24 under the original instructions, against zero for both the control and the starting route fit. The edit saved no bytes. The arithmetic distances measure how closely two models predict the next token after seeing a supplied equation. They do not measure the ability to solve those problems unaided.
+
+## How much of the route skill travels with the weight change?
+
+We [moved just the trained change in 12 matrices](reports/cognition.md#can-the-learned-update-travel-back-to-the-unpruned-model) to the original 3.43B text backbone. A control rotated the same change by one head. In the smaller model, training raised the score from 116 to 273. Only part of the improvement traveled to the original model.
+
+| Original width | Native routes /288 | Q4 routes /288 | Q4 all stops /72 | Q4 direct pairs /112 | Q4 tools /24 |
+|---|---:|---:|---:|---:|---:|
+| No change | 62 | 56 | 0 | 5 | 0 |
+| Trained change | 90 | 80 | 1 | 7 | 0 |
+| Rotated change | 68 | 66 | 0 | 4 | 0 |
+
+All three standalone files are 2.147 GB. On Q4 the trained direction gained 27 routes and lost 13 relative to the rotated control. The net advantage was 4.86 percentage points with an exploratory 95% interval of 1.74 to 7.99, resampling whole sets of tables. The trained model still missed 208 of the teacher’s 288 routes and got all four stops right for only one of 72 starts. Neither instruction with the answer example yielded a single correct independent research decision for any of these files. These are single-seed development results.
 
 ## Can the student learn when to stop following a chain?
 
@@ -85,6 +101,8 @@ The earlier teacher reference scored 16 under the original instructions. In the 
 With the shorter instructions and example, changing to llama.cpp at BF16 preserved all 18 correct decisions. Lowering precision in that same runtime lost 15 of the 18 and gained none. The relabeled Q4 file retrieved all 24 cards but only four correct measurements. Both BF16 and Q4 scored 18 with the records supplied. The starting model lost six decisions at the same precision change. This points to a particular vulnerability of the trained model during the second lookup. The Q4 execution also uses different kernels. We have yet to identify which weights matter.
 
 We [copied small groups of BF16 tensors into the Q4 file](reports/policy.md#can-a-few-higher-precision-projections-recover-retrieval). Keeping the trained query and value projections at BF16 cost 134 MB and reduced the GPU score to two. Spending the same bytes at layers 16–21 raised the score to six. That later group gained three decisions over the Q4 reference on both the CPU and GPU, without losing any. [None of the three gains was shared across devices](reports/policy.md#do-the-same-files-retrieve-records-on-the-cpu). The CPU runs used one slot and the GPU used 24. This sensitivity needs investigation before deploying the change.
+
+With [one request at a time](reports/policy.md#how-much-does-the-number-of-simultaneous-requests-matter), the unmodified Q4 file still scored three on the GPU against seven on the CPU. Retaining BF16 at layers 16–21 raised these scores to eight and ten. For one GPU slot the median model reply took 96.8 ms with Q4 and 104.5 ms with the change, excluding tool time and startup. Matching the number of slots narrowed the difference on the modified file and left the original gap intact.
 
 The [independent reasoning comparison](reports/cognition.md#does-reasoning-survive-standalone-deployment) also changed. In direct mode the relabeled BF16 file solved nine of 112 pairs and Q4 solved five. Neither won a game. Under deliberation the separate native model trained on odd and even stops solved one pair and won no games. Of 224 replies, 151 ended without an extracted answer and 54 ran out of tokens.
 
