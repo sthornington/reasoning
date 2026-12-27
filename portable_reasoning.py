@@ -168,6 +168,12 @@ class Portable:
 
 
 def export_info(name, fmt):
+    if fmt.startswith("mixed-"):
+        import precision_patch
+
+        if name != precision_patch.SOURCE:
+            raise ValueError("Unexpected mixed parent")
+        return precision_patch.checked(fmt.removeprefix("mixed-"))
     folder = LAB / name / "portable"
     info = read(folder / (fmt + ".json"))
     if any(info[k] != v for k, v in recipe(name, fmt).items()):

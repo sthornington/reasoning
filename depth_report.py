@@ -74,6 +74,7 @@ def stop_summary(rows):
 
 
 def results():
+    from closing_report import results as closing
     from rollback_report import report as rollback
     from route_letters import report as letters
     from route_memory_report import compare as compare_answers
@@ -286,6 +287,7 @@ def results():
         + suffix()
         + protected()
         + restored()
+        + closing()
         + wording()
         + letters()
         + report()

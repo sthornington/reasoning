@@ -19,6 +19,8 @@ def questions_only(panel):
 
 
 def results():
+    import precision_patch
+
     expense = []
     questions = []
     performance = []
@@ -42,7 +44,10 @@ def results():
                 previous["Native"] = units(
                     read(origin), read(LAB / name / "export.json")["digest"], mode
                 )
-            for fmt in formats(name, mode):
+            deployments = list(formats(name, mode))
+            if name == precision_patch.SOURCE and mode == "direct":
+                deployments.extend("mixed-" + arm for arm in precision_patch.ARMS)
+            for fmt in deployments:
                 folder = destination(name, fmt, cpu)
                 if not (folder / (mode + "-complete.json")).exists():
                     continue
@@ -110,7 +115,7 @@ def results():
                     )
                     prior = (
                         "Q4_K_M"
-                        if fmt in SMALL_FORMATS
+                        if fmt in SMALL_FORMATS or fmt.startswith("mixed-")
                         else ("BF16" if fmt != "BF16" else "Native")
                     )
                     if prior in previous:

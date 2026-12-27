@@ -29,7 +29,7 @@ def marker(model):
         from relay_study import ROOT as directory
 
         return directory / model / "depth-fit-check.json"
-    if model.startswith(("relay_", "restore_")):
+    if model.startswith(("relay_", "restore_", "closing_")):
         from relay_study import ROOT as directory
     elif model.startswith("buttons_"):
         from switch_study import ROOT as directory
@@ -46,6 +46,7 @@ def marker(model):
 
 def models(seed):
     from argument_study import ARMS, model
+    from closing_edit import candidates as closing
     from compact_transfer import models as compact
     from condition_study import candidates
     from depth_fit import candidates as steps
@@ -60,6 +61,7 @@ def models(seed):
         student(seed),
         *steps(seed),
         *restored(seed),
+        *closing(seed),
         *attention(seed),
         *candidates(seed),
         *compact(seed),

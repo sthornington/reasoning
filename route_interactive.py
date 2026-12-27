@@ -106,12 +106,20 @@ async def compare(engine, key, cfg):
 
 
 def verify(key, cfg):
+    if cfg != setup(key):
+        raise ValueError("Changed model or evidence")
+    return verify_log(key, cfg)
+
+
+def verify_log(key, cfg):
     ref = read(OUT / "teacher/independent.json")
     ids = [r["uid"] for r in ref["rows"]]
     if (
         len(ids) != 24
         or len(set(ids)) != 24
-        or cfg != setup(key)
+        or cfg["snapshot"] != ref["digest"]
+        or cfg["instructions"] != digest(instructions())
+        or cfg["budget"] != trial.LIMIT
         or read(ROOT / key / "plan.json") != cfg
     ):
         raise ValueError("Changed model, evidence or questions")

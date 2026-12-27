@@ -194,6 +194,7 @@ def plan():
     from binding_portable import SMALL_FORMATS
     from binding_portable import jobs as portable_jobs
     from capped_answers import job as capped_job
+    from closing_edit import jobs as closing_jobs
     from compact_map import job as compact_map_job
     from compact_mentor import long_jobs as compact_long_jobs
     from compact_transfer import PATH_EDITS, VOCABULARY
@@ -235,6 +236,7 @@ def plan():
     from policy_public import attention as attention_models
     from policy_public import job as public_test
     from portable_reasoning import jobs as portable_reasoning
+    from precision_trial import jobs as precision_jobs
     from reasoning_guard import ANCESTORS
     from reasoning_guard import job as reasoning_job
     from reasoning_guard import models as guard_models
@@ -448,7 +450,17 @@ def plan():
                                 if not j.key.endswith("-teacher")
                             )
                             fixed.extend(interactive_checks())
+                            fixed.extend(precision_jobs())
                             fixed.append(reasoning_job("student"))
+                            finish = list(closing_jobs())
+                            guards = [
+                                j
+                                for j in finish
+                                if j.key.startswith("reasoning-guard-")
+                            ]
+                            fixed.extend(j for j in finish if j not in guards)
+                            fixed.append(reasoning_job("core"))
+                            fixed.append(guards[0])
                             for fmt in SMALL_FORMATS:
                                 fixed.extend(
                                     suffix_job(a, fmt) for a in ("weak", "base")
@@ -465,8 +477,11 @@ def plan():
                         fixed.extend(projection_jobs(seed))
                         if seed == SEEDS[0]:
                             fixed.extend(
-                                reasoning_job(n) for n in ANCESTORS if n != "student"
+                                reasoning_job(n)
+                                for n in ANCESTORS
+                                if n not in ("student", "core")
                             )
+                            fixed.extend(guards[1:])
                         fixed.extend(
                             j
                             for j in relay_runs
@@ -597,6 +612,7 @@ def plan():
                             reasoning_job(n)
                             for n in guard_models(seed)
                             if n not in first_checks + button_checks
+                            and not n.startswith("closing_")
                         )
                         fixed.extend(
                             evidence_edits(seed, ("keyweak", "explicit", "repeat"))

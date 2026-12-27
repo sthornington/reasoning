@@ -628,6 +628,7 @@ def longer():
 
 def public_transfer():
     import route_tools
+    from closing_edit import candidates as closing
     from depth_fit import candidates as steps
     from followups import checked, comparison, row, wins
     from policy_public import OUT, label, verify
@@ -656,6 +657,7 @@ def public_transfer():
         *routes,
         *fitted,
         *restored(SEEDS[0]).items(),
+        *closing(SEEDS[0]).items(),
     ]:
         path = OUT / label(model) / "complete.json"
         if not path.exists():
@@ -775,6 +777,8 @@ def public_transfer():
 
 
 def results():
+    from precision_cpu import report as cpu_precision
+    from precision_trial import report as mixed_precision
     from route_commands import report as prompt_checks
     from route_interactive import report as interactive_checks
 
@@ -807,6 +811,8 @@ def results():
         + public_transfer()
         + prompt_checks()
         + interactive_checks()
+        + mixed_precision()
+        + cpu_precision()
         + slot_results()
         + deliberating_tools()
         + longer()
