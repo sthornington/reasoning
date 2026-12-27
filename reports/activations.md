@@ -78,4 +78,8 @@ Each arm starts from the intact checkpoint. Zero removes one head's output contr
 | Peak Up | 21 | 14 | 32 | 1 | 2 | 45 (−1) | 39 (−0) |
 | Matched Up | 22 | 13 | 32 | 0 | 1 | 45 (−1) | 38 (−0) |
 
+## Rotation verification
+
+The initial GPU run stopped at the orthogonality check. The container enables reduced-precision TF32 for float32 matrix products. The revised calculation checks orthogonality in double precision. An independent CPU check used the student's real layer-7 weights and synthetic attention patterns. Its maximum relative output error across three orientations was 1.5e-08. This tests the algebra. We report effects on real prompts separately when the complete BF16 comparison finishes.
+
 [Compare with removing whole layers](reports/inquiry.md) · [Check unaided reasoning and tool use](reports/cognition.md)

@@ -32,35 +32,35 @@ The direct teacher had no verified first query. Copying only its correct example
 
 ## Development
 
-Each column covers 24 organizations. Complete requires all five versions correct. A miss means the model failed where the direct teacher passed, counting individual versions. On tasks where the teacher cannot start a search, its success count is a weak standard.
+Each column covers 24 organizations. Complete requires all five versions correct. A miss means the model failed where the teacher passed, counting individual versions. We report misses against the original instructions and the more explicit search instructions separately. On tasks where the teacher cannot start a search, its success count is a weak standard.
 
-| Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Teacher successes missed |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 120B direct | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
-| 3B before | 0 | 0 | 0 | 0 | 12 | 0 | 2 |
-| Verified keys | 21 | 24 | 24 | 23 | 21 | 20 | 1 |
-| Varied corrections | 18 | 20 | 21 | 21 | 18 | 13 | 1 |
-| Raw teacher | 0 | 0 | 0 | 0 | 13 | 0 | 1 |
-| Final answers only | 0 | 0 | 0 | 0 | 21 | 0 | 1 |
-| Keys · Q6_K | 20 | 24 | 24 | 23 | 21 | 20 | 1 |
-| Keys · Q4_K_M | 19 | 23 | 23 | 22 | 21 | 18 | 1 |
-| Keys · Q3_K_M | 22 | 24 | 12 | 23 | 21 | 12 | 1 |
+| Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Missed vs direct | Missed vs guided |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B direct | 0 | 0 | 0 | 0 | 14 | 0 | 0 | — |
+| 3B before | 0 | 0 | 0 | 0 | 12 | 0 | 2 | — |
+| Verified keys | 21 | 24 | 24 | 23 | 21 | 20 | 1 | — |
+| Varied corrections | 18 | 20 | 21 | 21 | 18 | 13 | 1 | — |
+| Raw teacher | 0 | 0 | 0 | 0 | 13 | 0 | 1 | — |
+| Final answers only | 0 | 0 | 0 | 0 | 21 | 0 | 1 | — |
+| Keys · Q6_K | 20 | 24 | 24 | 23 | 21 | 20 | 1 | — |
+| Keys · Q4_K_M | 19 | 23 | 23 | 22 | 21 | 18 | 1 | — |
+| Keys · Q3_K_M | 22 | 24 | 12 | 23 | 21 | 12 | 1 | — |
 
 ## Unseen products and prompts
 
-Each column covers 80 organizations. Complete requires all five versions correct. A miss means the model failed where the direct teacher passed, counting individual versions. On tasks where the teacher cannot start a search, its success count is a weak standard.
+Each column covers 80 organizations. Complete requires all five versions correct. A miss means the model failed where the teacher passed, counting individual versions. We report misses against the original instructions and the more explicit search instructions separately. On tasks where the teacher cannot start a search, its success count is a weak standard.
 
-| Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Teacher successes missed |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 120B direct | 0 | 0 | 0 | 0 | 54 | 0 | 0 |
-| 3B before | 0 | 0 | 0 | 0 | 49 | 0 | 14 |
-| Verified keys | 37 | 37 | 47 | 35 | 47 | 0 | 19 |
-| Varied corrections | 51 | 58 | 11 | 35 | 55 | 5 | 10 |
-| Raw teacher | 0 | 0 | 0 | 0 | 52 | 0 | 7 |
-| Final answers only | 0 | 0 | 0 | 0 | 46 | 0 | 20 |
-| Keys · Q6_K | 37 | 38 | 48 | 36 | 47 | 0 | 19 |
-| Keys · Q4_K_M | 40 | 37 | 54 | 39 | 43 | 0 | 23 |
-| Keys · Q3_K_M | 45 | 39 | 0 | 40 | 43 | 0 | 22 |
+| Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Missed vs direct | Missed vs guided |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B direct | 0 | 0 | 0 | 0 | 54 | 0 | 0 | — |
+| 3B before | 0 | 0 | 0 | 0 | 49 | 0 | 14 | — |
+| Verified keys | 37 | 37 | 47 | 35 | 47 | 0 | 19 | — |
+| Varied corrections | 51 | 58 | 11 | 35 | 55 | 5 | 10 | — |
+| Raw teacher | 0 | 0 | 0 | 0 | 52 | 0 | 7 | — |
+| Final answers only | 0 | 0 | 0 | 0 | 46 | 0 | 20 | — |
+| Keys · Q6_K | 37 | 38 | 48 | 36 | 47 | 0 | 19 | — |
+| Keys · Q4_K_M | 40 | 37 | 54 | 39 | 43 | 0 | 23 | — |
+| Keys · Q3_K_M | 45 | 39 | 0 | 40 | 43 | 0 | 22 | — |
 
 ## Deployment cost and regression checks
 

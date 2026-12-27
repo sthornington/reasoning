@@ -57,12 +57,19 @@ def table(part):
     key = digest([asdict(r) for r in ref])
     n = len(ref) // 5
     lines = [
-        f"Each column covers {n} organizations. Complete requires all five versions correct. A miss means the model failed where the direct teacher passed, counting individual versions. On tasks where the teacher cannot start a search, its success count is a weak standard.",
+        f"Each column covers {n} organizations. Complete requires all five versions correct. A miss means the model failed where the teacher passed, counting individual versions. We report misses against the original instructions and the more explicit search instructions separately. On tasks where the teacher cannot start a search, its success count is a weak standard.",
         "",
-        "| Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Teacher successes missed |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Missed vs direct | Missed vs guided |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    ref_right = set()
+    comparison = []
+    for teacher in ("teacher", "strong"):
+        path = result(teacher, part)
+        comparison.append(
+            {r["uid"] for r in load(path)["rows"] if r["grounded"]}
+            if path.is_file()
+            else None
+        )
     for name, title in NAMES.items():
         path = result(name, part)
         if not path.is_file():
@@ -72,15 +79,17 @@ def table(part):
         assert data["digest"] == key and len(rows) == len(ref)
         assert {r["uid"] for r in rows} == {r.uid for r in ref}
         right = {r["uid"] for r in rows if r["grounded"]}
-        if name == "teacher":
-            ref_right = right
         counts = [
             sum(r["grounded"] for r in rows if r["variant"] == k) for k in VARIANTS
         ]
         complete = sum(
             all(f"{part}-{i}-{k}" in right for k in VARIANTS) for i in range(n)
         )
-        counts.extend([complete, len(ref_right - right) if ref_right else "—"])
+        counts.append(complete)
+        counts.extend(
+            len(ref_right - right) if ref_right is not None else "—"
+            for ref_right in comparison
+        )
         lines.append(f"| {title} | " + " | ".join(map(str, counts)) + " |")
     return lines + [""]
 

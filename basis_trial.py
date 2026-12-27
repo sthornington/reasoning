@@ -28,7 +28,8 @@ def rotations(samples):
     import torch
 
     width = samples.shape[1]
-    gram = samples.T @ samples
+    calc = samples.double()
+    gram = calc.T @ calc
     if not gram.trace() > 0:
         raise ValueError("No signal to orient")
     original = int(gram.diagonal().argmax())
@@ -60,9 +61,11 @@ def change_basis(attn, head, n_query, n_value, rotation):
     v0, o0 = v.detach().clone(), o.detach().clone()
     try:
         with torch.no_grad():
-            v.copy_(rotation.T @ v0.float())
+            v.copy_(rotation.double().T @ v0.double())
             o.copy_(
-                (o0.float().reshape(o.shape[0], group, width) @ rotation).flatten(1)
+                (
+                    o0.double().reshape(o.shape[0], group, width) @ rotation.double()
+                ).flatten(1)
             )
         yield
     finally:
@@ -133,10 +136,19 @@ def run(engine):
     test, background, base = capture(engine, module, batches, head, width)
     report = {"model": lock["model"], "site": key, "head": head, "rows": {}}
     for label, (rotation, col) in rotations(train).items():
-        assert torch.allclose(
-            rotation.T @ rotation, torch.eye(width, device=rotation.device), atol=1e-5
+        # The training image enables TensorFloat32. Audit the stored float32 basis with full precision.
+        error = (
+            (
+                rotation.double().T @ rotation.double()
+                - torch.eye(width, device=rotation.device, dtype=torch.float64)
+            )
+            .abs()
+            .max()
+            .item()
         )
-        row = {"column": col}
+        if not error < 1e-6:
+            raise ValueError(f"Rotation failed orthogonality check: {error}")
+        row = {"column": col, "orthogonality_error": error}
         for desc, mat in [
             ("map", train),
             ("replicate", test),

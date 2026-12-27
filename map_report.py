@@ -253,6 +253,15 @@ def results():
                         sum(d["decisions"]),
                     )
                 )
+    if (OUT / "cpu-check.json").exists():
+        check = load(OUT / "cpu-check.json")
+        max_error = max(item["relative_error"] for item in check.values())
+        lines += [
+            "",
+            "## Rotation verification",
+            "",
+            f"The initial GPU run stopped at the orthogonality check. The container enables reduced-precision TF32 for float32 matrix products. The revised calculation checks orthogonality in double precision. An independent CPU check used the student's real layer-7 weights and synthetic attention patterns. Its maximum relative output error across three orientations was {max_error:.2g}. This tests the algebra. We report effects on real prompts separately when the complete BF16 comparison finishes.",
+        ]
     if (OUT / "basis.json").exists():
         basis = load(OUT / "basis.json")
         assert basis["model"] == scan["model"]
