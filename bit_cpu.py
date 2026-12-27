@@ -8,6 +8,7 @@ import time
 from functools import cache
 
 import bit_deploy as d
+import ffn_residual as residual
 import relay_depth
 from binding_portable import BINS, checksum
 from inquiry import write
@@ -23,6 +24,10 @@ THREADS = 3
 LIMIT = 3
 ORDER = ("aligned", "mapped", "weak", "random", "shuffled", "wide")
 PARTS = ("repeat", "fresh")
+CORRECTIONS = {
+    "repair-parent": "Original 3.22B Q4",
+    **{"repair-" + arm: title for arm, title in residual.ARMS.items()},
+}
 
 
 @cache
@@ -77,20 +82,37 @@ def inputs():
 
 
 def model(arm):
+    if arm in CORRECTIONS:
+        return (
+            residual.PARENT
+            if arm == "repair-parent"
+            else residual.path(arm.removeprefix("repair-"))
+        )
     return d.b.FOLDER / (d.fmt(arm) + ".gguf")
 
 
 def path(arm, part):
-    if arm not in d.ARMS or part not in PARTS:
+    if (arm not in d.ARMS and arm not in CORRECTIONS) or part not in PARTS:
         raise ValueError("Unknown test")
     return BASE / (arm + "-" + part + ".json")
 
 
 def plan(arm, part):
+    if arm in CORRECTIONS:
+        for f in ("tokenizer.json", "chat_template.jinja", "tokenizer_config.json"):
+            if checksum(d.b.FOLDER.parent / "model" / f) != checksum(
+                residual.FOLDER.parent / "model" / f
+            ):
+                raise ValueError("Different tokenization")
+        weights = d.pr.export_info(residual.SOURCE, model(arm).stem)
+        selection = residual.spec()["base"]
+    else:
+        weights = d.config(arm)["weights"]
+        selection = read(d.e.DONE)["aligned"]["sha256"]
     return {
-        "model": d.config(arm)["weights"],
+        "model": weights,
         "tokens": inputs()["digest"],
-        "selection": read(d.e.DONE)["aligned"]["sha256"],
+        "selection": selection,
         "panel": digest(groups()[part]),
         "tag": part,
         "threads": THREADS,
@@ -165,7 +187,7 @@ def run_one(client, arm, part):
     return rows
 
 
-def run(ordered=False, selected=False):
+def run(ordered=False, selected=False, repair=False):
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         raise ValueError("Run with GPU access disabled")
     BASE.mkdir(parents=True, exist_ok=True)
@@ -174,9 +196,11 @@ def run(ordered=False, selected=False):
         arms, guard = tuple(d.SORTED), "order.lock"
     elif selected:
         arms, guard = tuple(d.SELECTED), "selection.lock"
+    elif repair:
+        arms, guard = tuple(CORRECTIONS), "repair.lock"
     with (BASE / guard).open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        for part in PARTS:
+        for part in reversed(PARTS) if repair else PARTS:
             for arm in arms:
                 spec = plan(arm, part)
                 dest = path(arm, part)
@@ -214,8 +238,9 @@ if __name__ == "__main__":
     mode.add_argument("--tokenize", action="store_true")
     mode.add_argument("--ordered", action="store_true")
     mode.add_argument("--selected", action="store_true")
+    mode.add_argument("--repair", action="store_true")
     args = parser.parse_args()
     if args.tokenize:
         build_tokens()
     else:
-        run(args.ordered, args.selected)
+        run(args.ordered, args.selected, args.repair)

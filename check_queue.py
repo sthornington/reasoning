@@ -16,7 +16,7 @@ TIMER = "reason-watch.timer"
 
 def precision_workers():
     """Resume a single-slot worker only when all inputs for its run are ready."""
-    from bit_cpu import INPUT, ORDER, PARTS, d, path
+    from bit_cpu import CORRECTIONS, INPUT, ORDER, PARTS, d, path, residual
 
     if not INPUT.is_file():
         return
@@ -29,10 +29,12 @@ def precision_workers():
         ),
         ("cpu-order", tuple(d.SORTED), ["--ordered"], (d.order.job().marker,)),
         ("cpu-selection", tuple(d.SELECTED), ["--selected"], (d.response.MARKER,)),
+        ("cpu-repair", tuple(CORRECTIONS), ["--repair"], (residual.DONE,)),
     ):
         if not all(p.is_file() and p.stat().st_size for p in prerequisites):
             continue
-        outputs = [path(arm, part) for part in PARTS for arm in arms]
+        panels = reversed(PARTS) if label == "cpu-repair" else PARTS
+        outputs = [path(arm, part) for part in panels for arm in arms]
         missing = next(
             (p for p in outputs if not p.is_file() or not p.stat().st_size), None
         )

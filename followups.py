@@ -76,6 +76,7 @@ def screen():
     from reasoning_guard_report import results as guarded
     from relay_report import results as relay
     from reserved_replay import report as endings
+    from residual_report import report as correction
     from retention_limits import report as deadlines
     from switch_report import results as buttons
     from work_curve_report import report as readouts
@@ -251,6 +252,7 @@ def screen():
             *live_answers(),
             *bit_budget(),
             *cpu_precision(),
+            *correction(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

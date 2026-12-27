@@ -1096,10 +1096,14 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | repeat | 3.43B Q4 reference | 2,146,507,680 | – | 39 | 180 | 39 | 2 | 18 | 2 | 19 |
 | repeat | Activation energy | 1,228,004,352 | – | 18 | 180 | 18 | 0 | 0 | 0 | 18 |
 | repeat | Weight profiles | 1,228,004,352 | – | 8 | 180 | 8 | 0 | 1 | 0 | 7 |
+| repeat | Dispersed energy | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 2 | 0 | 9 |
+| repeat | Random units | 1,228,004,352 | – | 2 | 180 | 2 | 0 | 2 | 0 | 0 |
 | fresh | Aligned Q2 | 1,228,004,352 | – | 12 | 180 | 12 | 0 | 0 | 0 | 12 |
 | fresh | Four mapped | 1,254,546,432 | – | 18 | 180 | 18 | 0 | 0 | 0 | 18 |
 | fresh | Four weak | 1,254,546,432 | – | 13 | 180 | 13 | 0 | 0 | 0 | 13 |
 | fresh | Four random | 1,254,546,432 | – | 8 | 180 | 8 | 0 | 0 | 0 | 8 |
+| fresh | Shuffled Q2 | 1,228,004,352 | – | 11 | 179 | 11 | 0 | 2 | 0 | 9 |
+| fresh | 3.43B Q4 reference | 2,146,507,680 | – | 42 | 180 | 42 | 0 | 16 | 6 | 20 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
@@ -1113,10 +1117,14 @@ How often did two or three different correct answers follow a change to one inst
 | repeat | 3.43B Q4 reference | 7 | 2 | 8 | 0 |
 | repeat | Activation energy | 2 | 0 | 0 | 0 |
 | repeat | Weight profiles | 0 | 0 | 0 | 0 |
+| repeat | Dispersed energy | 0 | 0 | 1 | 0 |
+| repeat | Random units | 1 | 0 | 0 | 0 |
 | fresh | Aligned Q2 | 1 | 0 | 0 | 0 |
 | fresh | Four mapped | 3 | 0 | 0 | 0 |
 | fresh | Four weak | 2 | 0 | 0 | 0 |
 | fresh | Four random | 1 | 0 | 0 | 0 |
+| fresh | Shuffled Q2 | 2 | 0 | 1 | 0 |
+| fresh | 3.43B Q4 reference | 4 | 0 | 8 | 0 |
 
 Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
 
@@ -1130,10 +1138,17 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | repeat | 3.43B Q4 reference | Four mapped | 7 | 32 | 11 | -11.67 | -17.22 to -6.67 |
 | repeat | Aligned Q2 | Activation energy | 6 | 4 | 12 | +4.44 | +0.56 to +8.33 |
 | repeat | Aligned Q2 | Weight profiles | 5 | 5 | 3 | -1.11 | -3.33 to +1.11 |
+| repeat | Aligned Q2 | Dispersed energy | 7 | 3 | 4 | +0.56 | -1.67 to +2.78 |
+| repeat | Aligned Q2 | Random units | 0 | 10 | 2 | -4.44 | -7.22 to -1.67 |
+| repeat | Random units | Activation energy | 0 | 2 | 18 | +8.89 | +5.00 to +12.22 |
+| repeat | Activation energy | Dispersed energy | 6 | 12 | 5 | -3.89 | -7.78 to +0.56 |
 | repeat | Activation energy | Weight profiles | 3 | 15 | 5 | -5.56 | -8.89 to -1.67 |
 | fresh | Aligned Q2 | Four mapped | 12 | 0 | 6 | +3.33 | +1.11 to +5.56 |
 | fresh | Four weak | Four mapped | 12 | 1 | 6 | +2.78 | +0.00 to +5.56 |
 | fresh | Four random | Four mapped | 8 | 0 | 10 | +5.56 | +2.78 to +8.89 |
+| fresh | Shuffled Q2 | Aligned Q2 | 4 | 7 | 8 | +0.56 | -2.78 to +3.89 |
+| fresh | 3.43B Q4 reference | Aligned Q2 | 4 | 38 | 8 | -16.67 | -21.11 to -12.22 |
+| fresh | 3.43B Q4 reference | Four mapped | 7 | 35 | 11 | -13.33 | -18.33 to -8.89 |
 
 Which Q4 answers survived lower precision? Only examples solved by the full Q4 file count here. The last two columns compare against aligned Q2 on that subset. The depth breakdown is exploratory.
 
@@ -1146,6 +1161,31 @@ Which Q4 answers survived lower precision? Only examples solved by the full Q4 f
 | repeat | Shuffled Q2 | 39 | 5 | 0 | 0 | 5 | 3 | 2 |
 | repeat | Activation energy | 39 | 11 | 0 | 0 | 11 | 8 | 1 |
 | repeat | Weight profiles | 39 | 2 | 0 | 0 | 2 | 0 | 2 |
+| repeat | Dispersed energy | 39 | 4 | 1 | 0 | 3 | 2 | 2 |
+| repeat | Random units | 39 | 0 | 0 | 0 | 0 | 0 | 4 |
+| fresh | Aligned Q2 | 42 | 4 | 0 | 0 | 4 | 0 | 0 |
+| fresh | Four mapped | 42 | 7 | 0 | 0 | 7 | 3 | 0 |
+| fresh | Four weak | 42 | 5 | 0 | 0 | 5 | 1 | 0 |
+| fresh | Four random | 42 | 2 | 0 | 0 | 2 | 0 | 2 |
+| fresh | Shuffled Q2 | 42 | 4 | 0 | 0 | 4 | 4 | 4 |
+
+## Can unused channel slots carry a correction?
+
+The 3.22B Q4 file uses 13 eight-bit and 13 five-bit feed-forward output projections. We [repacked these projections](ACTIVATIONS.md#can-spare-channels-correct-compression-error) using Q3_K. Each layer now has room for 96 duplicate channels. Empty slots have zero output weight. Every other tensor outside the three feed-forward matrices is byte-identical to the parent.
+
+| File | Text parameters | File bytes | Saved |
+|---|---:|---:|---:|
+| Original | 3,221,978,112 | 2,143,632,288 | – |
+| Each correction or control | 3,244,981,248 | 1,858,489,248 | 13.30% |
+
+The 65,536 calibration positions came from the original dense ancestor before narrowing and tuning. Share estimates how much of the activity-weighted error sits in the chosen channels, ignoring correlations. Gain is the predicted reduction in mean squared output error from adding the correction, including correlations. The table gives medians across 26 layers and counts strict wins over each control. These measurements reuse the fitting data.
+
+| File | Share | Gain | Improved /26 | Beat random | Beat ranked |
+|---|---:|---:|---:|---:|---:|
+| Empty slots | – | 0.000e+00 | 0 | 0 | 0 |
+| Ranked corrections | 11.11% | 7.311e-06 | 26 | 26 | – |
+| Random corrections | 1.10% | 5.707e-07 | 26 | – | 0 |
+| Joint corrections | 11.11% | 1.350e-05 | 26 | 26 | 25 |
 
 ## Why do logic decisions still fail?
 

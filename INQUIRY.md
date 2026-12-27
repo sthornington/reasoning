@@ -2,6 +2,12 @@
 
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
+## Can corrections fit inside a smaller deployment?
+
+The 3.22B Q4 export stores half its feed-forward output projections at eight bits and half at five. We [repacked those 26 matrices](reports/cognition.md#can-unused-channel-slots-carry-a-correction) at lower precision. Four standalone models passed reload checks. Each occupies **1,858,489,248 bytes, down 13.30%**. Fitting the 256-channel blocks added 96 slots per layer, increasing physical parameters by 0.71% to 3,244,981,248. Latency and memory need separate measurements.
+
+The 96 channels selected for correction accounted for a median 11.11% of estimated activity-weighted error per layer. A random 96 accounted for 1.10%. The joint fit predicted a larger error reduction than fixing each selected channel independently in 25 of 26 layers. This estimate uses the same 65,536 positions as the fit, recorded on the original ancestor. We still need to see what survives on the trained model. The original file solved 67 reasoning pairs and won 23 games under the live deadline.
+
 ## Does the way we group weights matter?
 
 We [reordered the 9,216 feed-forward channels in each of 26 layers](reports/cognition.md#does-sorting-feed-forward-weights-help) of the 3.43B model directly, without Theta. All five orders passed the inverse and pre-compression output checks. A permutation by itself preserves linear separability. What changes is which weights share the same quantization scale.
@@ -20,6 +26,12 @@ Grouping channels by similar output weights reduced activity-weighted error by 1
 | Aligned Q2 | 10 | 4 | 35 | 0 |
 | Activation energy | 18 | 11 | 28 | 0 |
 | Weight profiles | 8 | 2 | 37 | 0 |
+| Dispersed energy | 11 | 4 | 35 | 0 |
+| Random units | 2 | 0 | 39 | 0 |
+
+Despite its low estimated error, the random ordering lost all ten correct replies from aligned Q2. Distributing the most active channels across groups kept seven, lost three and gained four. It preserved only four Q4 successes, tying the aligned count.
+
+A separate precision edit upgraded four projections chosen by their effects on the answer. On 180 new questions, [the mapped edit](reports/cognition.md#do-precision-choices-survive-a-single-user-export) kept all 12 successes of aligned Q2 and added six. It retained seven of the Q4 file’s 42 successes. All 18 correct replies came from the six-step questions, with no complete group of three starts.
 
 The [next test](ACTIVATIONS.md#should-every-layer-use-the-same-ordering) lets each layer choose an order using the response to one changed clue. Controls target the overall output or shuffle the choices across layers.
 

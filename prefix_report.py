@@ -115,9 +115,9 @@ def mapping(data):
     ]
 
 
-def direct(cfg, key, model):
+def direct(cfg, key, model, fmt=deploy.trace.FMT):
     t = deploy.trace
-    data = t.trial.replay_data(key, cfg, model, t.FMT)
+    data = t.trial.replay_data(key, cfg, model, fmt)
     info = read(t.tool.done(key))
     if digest(data) != info["digest"] or info["spec"] != cfg:
         raise ValueError("Invalid tool run")

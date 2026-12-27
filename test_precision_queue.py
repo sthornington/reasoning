@@ -18,6 +18,7 @@ class QueueTests(unittest.TestCase):
             with (
                 patch.object(b, "BASE", directory),
                 patch.object(b, "INPUT", directory / "tokens.json"),
+                patch.object(b.residual, "DONE", directory / "residual.json"),
                 patch.object(b.d.order, "ROOT", directory),
                 patch.object(b.d.b, "FOLDER", directory / "portable"),
                 patch.object(b.d.response, "MARKER", directory / "response.json"),

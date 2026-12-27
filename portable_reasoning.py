@@ -185,6 +185,12 @@ class Portable:
 
 
 def export_info(name, fmt):
+    if fmt.startswith("residual-"):
+        import ffn_residual as residual
+
+        if name != residual.SOURCE:
+            raise ValueError("Unexpected correction source")
+        return residual.verified(fmt.removeprefix("residual-"))
     if fmt.startswith("mixed-"):
         import precision_patch
 

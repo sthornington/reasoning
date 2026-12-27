@@ -210,6 +210,8 @@ def plan():
     import prefix_effect
     import prefix_fit
     import prefix_interactions
+    import residual_deploy
+    import residual_probe
     import threshold_shift
     import trace_deploy
     import trace_width
@@ -604,8 +606,13 @@ def plan():
                             fixed.append(logic_teacher.job())
                             fixed.append(ffn_order.job())
                             fixed.append(prefix_interactions.job())
+                            repairs = list(residual_deploy.jobs())
+                            fixed.extend(
+                                j for j in repairs if not j.key.startswith("live-")
+                            )
                             fixed.append(ffn_response.job())
-                            logic = list(logic_deploy.jobs())
+                            fixed.append(residual_probe.job())
+                            logic = list(logic_deploy.jobs(coalesce=True))
                             early_logic = {
                                 j.key
                                 for j in logic
@@ -640,6 +647,9 @@ def plan():
                                 )
                                 for mode in live_reserve.MODES
                             }
+                            fixed.extend(
+                                j for j in repairs if j.key.startswith("live-")
+                            )
                             fixed.extend(j for j in policies if j.key in ordering)
                             fixed.extend(j for j in logic if j.key in early_logic)
                             fixed.extend(

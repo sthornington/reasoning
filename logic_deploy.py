@@ -221,7 +221,7 @@ def run(role, variant, policy):
         measure(role, variant, policy)
 
 
-def jobs():
+def jobs(*, coalesce=False):
     import live_reserve
     from campaign import Work
 
@@ -232,6 +232,8 @@ def jobs():
         (pr.TOKENS,),
     )
     for variant in VARIANTS:
+        if variant == "key" and coalesce and fit.duplicate_control():
+            continue
         for role in ("small", "parent"):
             label = model(role, variant)
             body = ("logic_deploy.py", role, variant)

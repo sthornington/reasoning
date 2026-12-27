@@ -10,6 +10,7 @@ from functools import lru_cache
 
 import answer_reserve as reserve
 import ffn_order
+import ffn_residual
 import ffn_response
 import logic_patch
 import portable_reasoning as pr
@@ -55,11 +56,15 @@ LOGIC = {
 STUDENTS.update({k: logic_patch.name(*v) for k, v in LOGIC.items()})
 PREFIX = {"prefix-" + k: k for k in prefix_fit.ARMS}
 STUDENTS.update({k: prefix_fit.name(arm) for k, arm in PREFIX.items()})
+REPAIR = {"repair-" + k: k for k in ffn_residual.ARMS}
+STUDENTS.update(dict.fromkeys(REPAIR, ffn_residual.SOURCE))
 
 
 def portable_format(role):
     if role not in STUDENTS:
         raise ValueError("Unknown portable checkpoint")
+    if role in REPAIR:
+        return ffn_residual.fmt(REPAIR[role])
     if role.startswith("order-"):
         arm = role.removeprefix("order-")
         if arm in ffn_response.FITS:
@@ -397,6 +402,17 @@ def trials(policies):
                     logic_deploy.tools.done(logic_deploy.key(source, arm)),
                 ]
             )
+        elif role in REPAIR:
+            import residual_deploy as correction
+
+            requires.extend(
+                [
+                    path("core", "reserve"),
+                    path("teacher", "ordinary"),
+                    correction.trace.tool.done(role),
+                    ffn_residual.DONE,
+                ]
+            )
         elif role in PREFIX:
             import prefix_deploy as d
 
@@ -419,7 +435,7 @@ def trials(policies):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("role", choices=("inputs", *LABELS, *LOGIC, *PREFIX))
+    p.add_argument("role", choices=("inputs", *LABELS, *LOGIC, *PREFIX, *REPAIR))
     p.add_argument("mode", choices=MODES, nargs="?")
     a = p.parse_args()
     if a.role == "inputs":

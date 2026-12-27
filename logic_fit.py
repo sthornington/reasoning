@@ -61,6 +61,15 @@ def training(fit):
     return groups
 
 
+def duplicate_control():
+    """Both fits use the same seed, layer selection, order, objective and optimizer."""
+    return (
+        t.DONE.is_file()
+        and FITS["paired"][:2] == FITS["key"][:2]
+        and training("paired") == training("key")
+    )
+
+
 def spec(role, fit):
     selection, _, _ = FITS[fit]
     data = m.validate(read(m.MARKER))

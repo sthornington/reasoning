@@ -153,6 +153,13 @@ def report():
             *rows,
             "",
         ]
+        import logic_fit
+
+        if logic_fit.duplicate_control():
+            output += [
+                f"The teacher and answer key gave identical training labels on all {len(logic_fit.training('paired'))} complete legal groups. The paired update and its answer-key control therefore share one run. This comparison cannot establish a benefit from imitating the teacher.",
+                "",
+            ]
     return output + deployments() + position_report() + policy_report()
 
 

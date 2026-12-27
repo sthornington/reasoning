@@ -745,3 +745,20 @@ Measure each candidate’s difference from the BF16 down projection on the same 
 The original aligned order is an option in every layer and wins exact ties. Freeze all choices before measuring the other 20 families. These are replication families previously used to evaluate other methods. Test the three joint interventions and compare all first-token logits against applying the corresponding changes to the physical weights in the original channel order. Check both rollbacks. Copy all three linked tensors for each selected layer into the deployment, verify every tensor on reload and reject any change in total file size.
 
 Use `CUDA_VISIBLE_DEVICES="" python3 bit_cpu.py --selected` for the independently exported files. Track individual successes lost and gained and how many groups handle all three starting letters. The separate tool, game and long-answer comparisons use the same settings as the uniform orders.
+
+## Can spare channels correct compression error?
+
+Start from the first 3.22B Q4 file. Its 8,352 channels per layer leave a remainder of 160 in groups of 256. Its output projections use Q8_0 in 13 layers and Q5_0 in 13. Decode the deployed projections and use Q3_K for those matrices alone. Extend the width to 8,448. Spend the 96 spare slots in each layer on duplicates of existing gated features by copying the corresponding compressed gate and up rows exactly. Only the new output columns carry a correction. Do not change attention, embeddings or normalization.
+
+Run `./run-ffn-residual` on CPU. Trace the channel indices through the original Fisher selection. For a channel's score, multiply the squared residual in the corresponding projection column by its mean squared activation in the original dense ancestor. That calibration used 65,536 training positions before narrowing and tuning. It is a proxy for current activations. Use the same compressed main projection across four policies.
+
+1. Duplicate the top 96 rows with zero output weights for a padding control.
+2. Put each selected column’s original minus compressed weights into its duplicate.
+3. Do the same for 96 random rows in each layer, using seed 1419728 plus the layer number.
+4. Use the same top 96 features as in the second policy and fit a joint correction to the residual of all columns. Solve the normal equations using their historical second moments and a ridge penalty of 0.03 in feature-standardized coordinates.
+
+Keep the last Q3_K block’s common scale fixed. For each of six spare groups of 16, search all signed scale codes and choose the nearest representable levels minimizing activity-weighted error. Verify the decoded correction and every shared column independently. Reload the four files, compare all 236 tensors against the intended values and recheck the original file digest.
+
+Evaluate the fitted corrections on 32 new pairs in two panels from seeds 1289031 and 1289032. Decode the original Q4 file into BF16 and generate up to 96 working tokens for each question. Cross the prefixes and measure response errors as in the [earlier intervention](#can-the-smaller-model-respond-to-a-premise-while-it-works). Null the extra columns in each expanded model, then activate the corrections by replacing projection outputs. Compare all measured logits against actual weight replacement. Require both rollbacks and check that duplicate selection alone leaves the muted computation unchanged.
+
+Run `CUDA_VISIBLE_DEVICES="" python3 bit_cpu.py --repair` on the short CPU panels, fresh first. The deployment queue scores short tools, reading and reasoning, then runs the 768-token deadline on 112 matched pairs and 24 games. Compare each file with the original and count missing teacher successes. The same number of slots need not have the same effect as the model’s original computation.
