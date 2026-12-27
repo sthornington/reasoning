@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 03:30 UTC-05:00, **operand-teacher** was running or queued. The last dispatch had 64 completed steps, 66 eligible including the current step, and 337 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 03:42 UTC-05:00, **city-order-operand_1917_keys** was running or queued. The last dispatch had 78 completed steps, 70 eligible including the current step, and 342 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 ## Does narrowing preserve previous successes?
 
@@ -82,6 +82,22 @@ Free responses use the reloaded weights with no activation substitution. Lost an
 | Other twenty · 1917 | 22 | 57 | 2 | 76 | 61 | 88 | 89 | 271 |
 | Final six · 1917 | 9 | 68 | 0 | 33 | 168 | 89 | 93 | 264 |
 | Random six · 1917 | 0 | 77 | 0 | 0 | 296 | 87 | 94 | 267 |
+
+## Do the two groups need each other?
+
+Start with Energy. Replace the selected six feed-forward blocks, the other twenty, or all 26 using Conditional. Each column counts successes on the same items. Joint only counts cases that pass only with all 26 replaced. Either counts cases where both partial replacements and the full replacement pass but Energy fails.
+
+| Test | Items | Energy | Six | Twenty | All | Joint only | Either | Interaction points (95%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hiking families · 1917 | 192 | 2 | 13 | 22 | 77 | 49 | 4 | +22.9 (+16.1 to +29.7) |
+| Two-day answers · 1917 | 384 | 13 | 55 | 76 | 216 | 117 | 17 | +25.5 (+20.1 to +31.0) |
+| Earlier reasoning · 1917 | 283 | 80 | 96 | 88 | 103 | 4 | 6 | -0.4 (-4.9 to +4.6) |
+| Archive decisions · 1917 | 120 | 94 | 95 | 89 | 89 | 0 | 4 | -0.8 (-1.7 to +0.0) |
+| Routing pairs · 1917 | 320 | 268 | 266 | 271 | 271 | 2 | 3 | +0.6 (-2.2 to +3.1) |
+
+Interaction is the change from adding the six when the other twenty are already present, minus the change from adding the six to Energy. Positive values indicate a larger benefit in the presence of the other twenty. We resample whole hiking or archive families, individual earlier reasoning questions and routing pairs 2,000 times. The two-day row scores individual responses from the hiking families. This is a second view of the same evidence.
+
+A threshold for a correct answer can itself create an interaction. This analysis describes behavior for these particular sets of weights and cannot establish a physical dependence between individual neurons.
 
 ## Where does narrowing break subtraction?
 

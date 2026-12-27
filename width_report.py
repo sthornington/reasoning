@@ -5,6 +5,7 @@ from datetime import datetime
 from functools import lru_cache
 from statistics import mean
 
+from block_interaction import results as interaction_results
 from challenge import challenge
 from conditional_swap import ARMS as MIXES
 from conditional_swap import MAP, SCAN, VERIFY, sources
@@ -467,7 +468,12 @@ def results():
         "Recovery uses the same 1,920 examples, batch order and query/value adapter rank. Keys use exact targets. Distillation puts half the loss on the same targets and half on the full output distribution of the 3.22B parent at temperature two. This isolates self-distillation during compression.",
         "",
     ]
-    doc += conditional_results() + mixed_results() + subtraction(grounded)
+    doc += (
+        conditional_results()
+        + mixed_results()
+        + interaction_results(grounded)
+        + subtraction(grounded)
+    )
     tests = confirmation()
     if tests:
         doc += [

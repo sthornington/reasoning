@@ -192,3 +192,81 @@ class OperandTests(unittest.TestCase):
             for layer, w in zip(layers, saved, strict=True):
                 layer.mlp.down_proj.weight = w
             self.assertEqual(fingerprint(net), original)
+
+    def test_renderings_hold_answers_fixed_and_change_effects(self):
+        from operand_control_report import effects, summarize
+        from operand_controls import crossed, longer, sample
+
+        original = {q.uid: q for tag in TESTS for q in questions(tag)}
+        rows = crossed()
+        self.assertEqual(len(rows), 512)
+        self.assertEqual(len({q.uid for q in rows}), 512)
+        self.assertEqual(len({q.prompt for q in rows}), 512)
+        for q in rows:
+            key, cell = q.uid.rsplit("-", 1)
+            self.assertEqual(original[key].answer, q.answer)
+            if cell == "000":
+                self.assertEqual(original[key].prompt, q.prompt)
+        deltas, stable, cells = effects({q.uid: int(q.domain[2]) for q in rows})
+        self.assertEqual(deltas, [0, 0, 100])
+        self.assertEqual(stable, 0)
+        self.assertEqual(cells, [0, 16] * 4)
+        extended = longer()
+        self.assertEqual(len(extended), 96)
+        self.assertTrue(all(q == original[q.uid] for q in extended))
+        for tag in TESTS:
+            families = sample(tag, 2)
+            self.assertEqual(
+                [sum(i % 4 == j for i in families) for j in range(4)], [2] * 4
+            )
+            holds = summarize({q.uid: q.domain == "both" for q in extended}, tag)
+            self.assertEqual([sum(d.values()) for d in holds], [0, 8, 0])
+
+    def test_order_splits_name_and_position(self):
+        from operand_order import examples, second_answers, summarize
+
+        qs = examples()
+        self.assertEqual(len(qs), 256)
+        self.assertEqual(len({q.prompt for q in qs}), 256)
+        lookup = {q.uid: q for q in qs}
+
+        def score(by_position):
+            rows = []
+            for q in qs:
+                prefix, first, swap, city = q.uid.rsplit("-", 3)
+                selected = first if by_position else city
+                answer = lookup[f"{prefix}-{first}-{swap}-{selected}"].answer
+                rows.append(
+                    {
+                        "uid": q.uid,
+                        "domain": q.domain,
+                        "pred": answer,
+                        "done": True,
+                        "correct": answer == q.answer,
+                    }
+                )
+            data = {"digest": digest(qs), "rows": rows[::-1]}
+            self.assertEqual(
+                second_answers(data),
+                [0, 128, 0, 0, 0, 0] if by_position else [128, 0, 0, 0, 0, 0],
+            )
+            return summarize(data)
+
+        self.assertEqual(score(False), (128, 128, 128, 16, 0, 128))
+        self.assertEqual(score(True), (128, 0, 0, 0, 128, 0))
+
+    def test_queue_contains_each_copy_and_matched_control(self):
+        from campaign import plan
+        from operand_controls import jobs as controls
+        from operand_order import jobs as order
+        from operands import ROOT, jobs
+        from width_study import SEEDS
+
+        actual = list(plan())
+        self.assertEqual(len(actual), len({x.marker for x in actual}))
+        for seed in SEEDS:
+            for j in [*jobs(seed), *controls(seed), *order(seed)]:
+                self.assertIn(j, actual)
+                if j.key.startswith("train-operand_"):
+                    self.assertIn(ROOT / "teacher/fit.json", j.requires)
+                    self.assertIn(ROOT / str(seed) / "scan.json", j.requires)

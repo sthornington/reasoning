@@ -124,6 +124,8 @@ def plan():
     from conditional_width import jobs as conditional_jobs
     from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
+    from operand_controls import jobs as operand_controls
+    from operand_order import jobs as order_jobs
     from operands import jobs as operand_jobs
     from policy_budget import jobs as budget_jobs
     from policy_cross import job as cross_job
@@ -160,12 +162,25 @@ def plan():
                     if comparison.key == f"eval-policy_{seed}_shuffled":
                         fixed.append(next(scan))
                         fixed.extend(mixes)
-                        fixed.extend(operand_jobs(seed))
+                        for study in operand_jobs(seed):
+                            fixed.append(study)
+                            if study.key == f"eval-operand_{seed}_soft":
+                                fixed.extend(order_jobs(seed))
+                    if (
+                        comparison.key == f"eval-policy_{seed}_hard"
+                        and seed == SEEDS[0]
+                    ):
+                        fixed.append(next(operand_controls(seed)))
                 fixed.extend(scan)
                 if seed == SEEDS[0]:
                     fixed.append(cross_job("teacher"))
                     fixed.append(next(budget_jobs(seed)))
             if job.key == f"screen-narrow_{seed}_5120_energy_keys":
+                fixed.extend(
+                    j
+                    for j in operand_controls(seed)
+                    if j.key != "operand-control-teacher"
+                )
                 fixed.extend(
                     j for j in budget_jobs(seed) if j.key != "policy-budget-teacher"
                 )

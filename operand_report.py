@@ -136,6 +136,35 @@ def mapping():
     ]
 
 
+def actual_edits(completed):
+    rows = []
+    for name, title, seed in completed:
+        if not name.startswith("operand_"):
+            continue
+        before = read(ROOT / str(seed) / "scan.json")["student_scores"]
+        after = read(LAB / name / "replicate.json")["rows"]
+        delta = [
+            [b - a for a, b in zip(left, right, strict=True)]
+            for left, right in zip(before, after, strict=True)
+        ]
+        worst, use, ignore, both = zip(*delta, strict=True)
+        rows.append(
+            f"| {title} | {interval(worst)} | {mean(use):+.2f} | {mean(ignore):+.2f} | {mean(both):+.2f} |"
+        )
+    if not rows:
+        return []
+    return [
+        "## Did the merged weights reproduce the improvement?",
+        "",
+        "We repeat the digit measurement on the same 32 replication families after training. These changes compare each independently reloaded model with the original 2.45B student. Each export uses its own 26 narrow feed-forward blocks. A gain on this reused probe is useful only if it carries over to the free responses above.",
+        "",
+        "| Edit | Worst answer (95%) | Use | Ignore | Both |",
+        "|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def study(tag, completed):
     from width_report import lost
 
@@ -144,9 +173,20 @@ def study(tag, completed):
     for name, title, _ in completed:
         record = read(ROOT / name / (tag + ".json"))
         values, short = metrics(tag, record)
+        keys = questions(tag)
+        combined = {
+            q.uid: keys[6 * (i // 6) + 4 + i % 2].answer
+            for i, q in enumerate(keys)
+            if q.domain != "both"
+        }
+        excess = sum(
+            r["done"] and combined.get(r["uid"]) == r["pred"].strip()
+            for r in record["rows"]
+        )
         outcomes[name] = values
         stats = [
-            sum(values[k].values()) for k in ("use", "ignore", "one", "both", "all")
+            sum(values[k].values())
+            for k in ("left", "right", "use", "ignore", "one", "both", "all")
         ]
         miss = (
             [lost(outcomes["teacher"][k], values[k]) for k in ("one", "both", "all")]
@@ -155,7 +195,9 @@ def study(tag, completed):
         )
         cut = sum(not r["done"] for r in record["rows"])
         rows.append(
-            f"| {title} | " + " | ".join(map(str, [*stats, *miss, short, cut])) + " |"
+            f"| {title} | "
+            + " | ".join(map(str, [*stats, *miss, short, excess, cut]))
+            + " |"
         )
     if not rows:
         return []
@@ -182,11 +224,14 @@ def study(tag, completed):
         if tag == "test"
         else "A purchase stated before the prices"
     )
+    subjects = "Oslo | Lima" if tag == "test" else "Gloves | Hat"
     result = [
         f"### {heading}",
         "",
-        "| Model | Use | Ignore | One | Both | All | Miss one | Miss both | Miss all | Shortcut | Cut off |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "Each named column counts pairs where only that destination or item applies. A pair passes only if both answers are correct.",
+        "",
+        f"| Model | {subjects} | Use | Ignore | One | Both | All | Miss one | Miss both | Miss all | Shortcut | Extra | Cut off |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
     ]
@@ -208,9 +253,10 @@ def costs(completed):
     from training_sets import sets
     from width_report import grounded, lost
 
-    rows = []
+    rows, paired = [], []
     for seed in SEEDS:
         reference = None
+        hiking = {}
         for name, title, s in completed:
             if s != seed or not (name == source(seed) or name.startswith("operand_")):
                 continue
@@ -231,6 +277,7 @@ def costs(completed):
             ]
             if name == source(seed):
                 reference = hits
+            hiking[name] = (title, hits[0])
             if reference is None:
                 raise ValueError("Missing source checks")
             stats = " | ".join(
@@ -240,8 +287,29 @@ def costs(completed):
             rows.append(
                 f"| {title} | {stats} | {record['parameters'] / 1e9:.3f} | {record['bytes'] / 1e9:.3f} | {routes['peak_gib']:.2f} | {routes['single_ms']:.1f} |"
             )
+        target = model(seed, "soft")
+        if target in hiking:
+            result = hiking[target][1]
+            strata = {s: [k for k in result if k[0] == s] for s in ("test", "unit")}
+            for name, (title, values) in hiking.items():
+                if name != target:
+                    paired.append(
+                        transitions(values, result, strata, f"Teacher vs {title}")
+                    )
     if not rows:
         return []
+    extra = (
+        [
+            "Hiking gains and losses compare the mapped teacher edit with the model named in the row. Intervals resample whole families within each size of change. A small difference can be consistent with no improvement.",
+            "",
+            "| Comparison | Gained | Lost | Net points | 95% interval |",
+            "|---|---:|---:|---:|---:|",
+            *paired,
+            "",
+        ]
+        if paired
+        else []
+    )
     return [
         "## Which earlier successes were lost?",
         "",
@@ -251,6 +319,7 @@ def costs(completed):
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        *extra,
     ]
 
 
@@ -269,14 +338,17 @@ def results():
         "",
         "Each setting has 48 new families. In each family the quantities stay fixed across three instructions. Use the first amount, use the second, or use both. One amount then changes by one or ten. The model answers each of the six questions separately, with a 12-token limit and no tools. All six must pass to score the family.",
         "",
-        "Use and Ignore require both answers right when the changed amount is relevant or irrelevant to a one-amount instruction. One requires all four such answers. Both requires both answers to the two-amount instruction. Miss counts successes of the 120B teacher lost by each student. Shortcut counts answers equal to a single subtraction among 96 questions requiring two. Cut off counts unfinished responses out of 288.",
+        "Use and Ignore require both answers right when the changed amount is relevant or irrelevant to a one-amount instruction. One requires all four such answers. Both requires both answers to the two-amount instruction. Miss counts successes of the 120B teacher lost by each student. Shortcut counts answers equal to a single subtraction among 96 questions requiring two. Extra counts answers matching both subtractions among 192 questions requiring only one. Cut off counts unfinished responses out of 288.",
         "",
     ]
     if not completed:
         doc += ["No full free-response evaluation has finished yet.", ""]
     for tag in TESTS:
         doc += study(tag, completed)
-    doc += costs(completed)
+    from operand_control_report import controls
+    from operand_order import report as order_report
+
+    doc += order_report(completed) + controls(completed) + costs(completed)
     doc += [
         "## Where does the compressed model lose the computation?",
         "",
@@ -285,6 +357,7 @@ def results():
         "We check joint effects on 32 different families and require a temporary physical weight exchange to reproduce the measured activation substitution. We verify that both complete networks return to their original fingerprints. The larger feed-forward modules are used only during this test.",
         "",
         *mapping(),
+        *actual_edits(completed),
         "## What can the 120B teacher teach at those sites?",
         "",
         "Each run starts from the same smaller model and fits rank-eight changes to six feed-forward output projections on 384 training prompts, then merges them. These are 393,216 trainable parameters. Each exported model must match the original parameter count and file size. We check the source after undoing the merge. The reloaded export must reproduce the merged model’s replication scores before free evaluation.",

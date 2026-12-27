@@ -6,6 +6,19 @@ from conditional_width import ARMS, choose, gains
 
 
 class ConditionalTests(unittest.TestCase):
+    def test_interaction_distinguishes_joint_from_interchangeable(self):
+        from block_interaction import interaction
+
+        groups = {"a": 0, "b": 0, "c": 1, "d": 1}
+        base = dict.fromkeys(groups, 0)
+        other = {**base, "b": 1, "c": 1}
+        full = dict.fromkeys(groups, 1)
+        result = interaction([base, other, other, full], groups)
+        self.assertEqual(result, (2, 2, 0.0, 0.0, 0.0))
+        self.assertEqual(interaction([base, base, base, full], groups), (4, 0, 1, 1, 1))
+        with self.assertRaises(ValueError):
+            interaction([base, base, other, {"x": 1}], groups)
+
     def test_marginal_benefit_matches_an_independent_refit(self):
         generator = torch.Generator().manual_seed(1278)
         x = torch.randn(29, 14, dtype=torch.double, generator=generator)
