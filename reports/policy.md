@@ -42,6 +42,7 @@ Each set has 48 projects. Each score through All requires both variants correct,
 | Lookup transplant · 1917 | 47 | 44 | 32 | 46 | 44 | 48 | 43 | 47 | 24 | 4 | 0 |
 | Random transplant · 1917 | 47 | 40 | 34 | 47 | 45 | 48 | 44 | 47 | 23 | 8 | 0 |
 | Transfer · 5120 · 1917 | 0 | 0 | 32 | 36 | 39 | 48 | 0 | 0 | 0 | 92 | 0 |
+| Transfer · 3072 · 1917 | 0 | 0 | 4 | 10 | 1 | 48 | 0 | 0 | 0 | 85 | 32 |
 
 What did the model do on the 96 individual prompts that needed a lookup? Only an exact call earns credit. Wrong fetch includes a malformed argument. Other includes truncations.
 
@@ -64,6 +65,7 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | Lookup transplant · 1917 | 94 | 2 | 0 | 0 | 0 |
 | Random transplant · 1917 | 94 | 2 | 0 | 0 | 0 |
 | Transfer · 5120 · 1917 | 1 | 0 | 95 | 0 | 0 |
+| Transfer · 3072 · 1917 | 0 | 0 | 77 | 0 | 19 |
 
 The first six columns count teacher successes missed by each student. The final three count projects that only the student got right. A low miss count is meaningful only when the teacher itself succeeds.
 
@@ -85,6 +87,7 @@ The first six columns count teacher successes missed by each student. The final 
 | Lookup transplant · 1917 | 1 | 4 | 1 | 2 | 1 | 0 | 38 | 12 | 23 |
 | Random transplant · 1917 | 1 | 8 | 1 | 2 | 1 | 0 | 39 | 12 | 22 |
 | Transfer · 5120 · 1917 | 36 | 48 | 0 | 7 | 36 | 1 | 0 | 0 | 0 |
+| Transfer · 3072 · 1917 | 36 | 48 | 4 | 7 | 36 | 1 | 0 | 0 | 0 |
 
 Gains and losses describe the first method relative to the second. The intervals resample projects with all their variants together. They are exploratory and unadjusted for multiple comparisons. A zero-width interval on identical results cannot establish equivalence.
 
@@ -136,6 +139,7 @@ Gains and losses describe the first method relative to the second. The intervals
 | Lookup transplant · 1917 | 11 | 2 | 48 | 48 | 39 | 48 | 11 | 11 | 2 | 81 | 0 |
 | Random transplant · 1917 | 8 | 0 | 48 | 48 | 33 | 48 | 8 | 8 | 0 | 86 | 0 |
 | Transfer · 5120 · 1917 | 0 | 0 | 45 | 47 | 39 | 47 | 0 | 0 | 0 | 97 | 0 |
+| Transfer · 3072 · 1917 | 0 | 0 | 39 | 40 | 25 | 33 | 0 | 0 | 0 | 114 | 0 |
 
 What did the model do on the 96 individual prompts that needed a lookup? Only an exact call earns credit. Wrong fetch includes a malformed argument. Other includes truncations.
 
@@ -158,6 +162,7 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | Lookup transplant · 1917 | 37 | 0 | 59 | 0 | 0 |
 | Random transplant · 1917 | 31 | 0 | 64 | 0 | 1 |
 | Transfer · 5120 · 1917 | 0 | 0 | 96 | 0 | 0 |
+| Transfer · 3072 · 1917 | 0 | 0 | 96 | 0 | 0 |
 
 The first six columns count teacher successes missed by each student. The final three count projects that only the student got right. A low miss count is meaningful only when the teacher itself succeeds.
 
@@ -179,6 +184,7 @@ The first six columns count teacher successes missed by each student. The final 
 | Lookup transplant · 1917 | 37 | 46 | 0 | 0 | 37 | 0 | 11 | 0 | 2 |
 | Random transplant · 1917 | 40 | 48 | 0 | 0 | 40 | 0 | 8 | 0 | 0 |
 | Transfer · 5120 · 1917 | 48 | 48 | 1 | 0 | 48 | 0 | 0 | 0 | 0 |
+| Transfer · 3072 · 1917 | 48 | 48 | 6 | 0 | 48 | 0 | 0 | 0 | 0 |
 
 Gains and losses describe the first method relative to the second. The intervals resample projects with all their variants together. They are exploratory and unadjusted for multiple comparisons. A zero-width interval on identical results cannot establish equivalence.
 
@@ -265,6 +271,7 @@ We compare the reader alone, the mapped lookup transplant and a transplant train
 | Model | Params B | GB | Saved | Exact | Gained | Lost | Claims | Projects | Projects lost | Lookup | Miss |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Transfer · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 321 | 3 | 48 | 23 | 6 | 11 | 33 | 11 |
+| Transfer · 3072 · 1917 | 1.957 | 3.914 | 25.5% | 29 | 1 | 338 | 148 | 0 | 16 | 0 | 41 |
 
 ### Are the same attention heads still useful?
 
@@ -276,6 +283,10 @@ We repeat the signed 20% interventions at the original locations after narrowing
 | Transfer · 5120 · 1917 | One call | +1.59 | +5.53 | -0.39 | -0.81 |
 | Transfer · 5120 · 1917 | Request catalog | +24.72 | -4.42 | +0.37 | +1.35 |
 | Transfer · 5120 · 1917 | Request month | +28.62 | -1.00 | -0.20 | -1.88 |
+| Transfer · 3072 · 1917 | No calls | +1.19 | +0.49 | -0.31 | -0.36 |
+| Transfer · 3072 · 1917 | One call | +3.73 | +2.14 | -1.07 | -1.78 |
+| Transfer · 3072 · 1917 | Request catalog | +24.25 | -5.27 | -2.01 | -7.99 |
+| Transfer · 3072 · 1917 | Request month | +1.44 | +6.02 | -0.86 | -2.69 |
 
 ### Can the standalone file still use both tools?
 
@@ -284,6 +295,71 @@ Original uses the standard syntax example. The remaining scores use the same pro
 | Model | Format | Original | Card | Month | Prose / 24 | At least | Below | Pairs / 12 | Read | Miss | Lost | Gained |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Transfer · 5120 · 1917 | Native | 4 | 24 | 24 | 14 | 12 | 2 | 2 | 14 | 2 | 0 | 0 |
+| Transfer · 5120 · 1917 | BF16 | 4 | 24 | 24 | 14 | 12 | 2 | 2 | 14 | 2 | 0 | 0 |
+| Transfer · 3072 · 1917 | Native | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 2 | 0 | 0 |
+
+### Which feed-forward blocks recover correct actions for seed 1917?
+
+We average the log probability assigned to the correct first action among four legal choices. On 24 replication projects the uniform model scores -0.042 and the wider reader scores -0.000. Closer to zero is better. These scores leave out command syntax and arguments.
+
+The largest absolute discovery slope is 7.2e-09. At equal width, changes larger than 0.001 in either direction occur on 1 of 24 projects with the mapped swap and 1 with the random swap. A result driven by a single project gives little evidence for choosing layers.
+
+The discovery score sums local derivatives for restoring reader outputs on 12 other projects. We selected four of the 20 equal-width blocks and one of the six wider blocks. Weak uses the smallest remaining absolute derivatives. Random draws from the remaining sites. We freeze the first seed’s choices. Each comparison swaps the actual blocks, measures both directions and verifies exact rollback.
+
+Forward measures the change in the smaller model. Reverse measures what happens to the reader when it receives the smaller model’s blocks. Intervals resample whole projects 2,000 times. The comparison with random uses paired differences on the same projects and one fixed draw of sites.
+
+| Group | Layers from zero | Predicted | Forward | 95% interval | Reverse | Over random | 95% interval |
+|---|---|---:|---:|---|---:|---:|---|
+| Equal width · mapped | 4, 15, 6, 7 | +2.2e-08 | +0.042 | -0.00 to +0.13 | -0.102 | +2.24e-06 | -0.00 to +0.00 |
+| Equal width · weak | 11, 0, 19, 10 | +2.8e-09 | -0.038 | -0.11 to +0.00 | +0.000 | -0.0801 | -0.24 to +0.00 |
+| Equal width · random | 23, 16, 8, 12 | +5.8e-09 | +0.042 | -0.00 to +0.13 | -0.059 | – | – |
+| Extra width · mapped | 25 | +3.3e-09 | +0.000 | +0.00 to +0.00 | -0.000 | -0.00651 | -0.02 to +0.00 |
+| Extra width · weak | 18 | +1.2e-10 | -0.027 | -0.08 to +0.00 | +0.000 | -0.0332 | -0.10 to +0.00 |
+| Extra width · random | 21 | -5.4e-10 | +0.007 | +0.00 to +0.02 | -0.000 | – | – |
+
+Earlier and Last split the discovery gradient by prompt position. Each measured change below restores one block on the replication panel. No calls and One call require abstention and search respectively. Valid averages the two states where a usable report is already present. These individual effects are exploratory.
+
+| Layer | Reader width | Earlier | Last | Measured | No calls | One call | Valid |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 5120 | +6.4e-10 | -3.7e-11 | +0.040 | +0.000 | -0.000 | +0.079 |
+| 1 | 5120 | -1.8e-09 | -2.1e-11 | -0.025 | +0.000 | +0.000 | -0.049 |
+| 2 | 5120 | +2.2e-09 | -3.1e-11 | +0.019 | +0.000 | +0.000 | +0.038 |
+| 3 | 5120 | -3.3e-09 | +3.3e-10 | -0.009 | +0.000 | -0.000 | -0.018 |
+| 4 | 5120 | +7.3e-09 | -9.6e-11 | +0.042 | +0.000 | +0.000 | +0.085 |
+| 5 | 5120 | +1.2e-09 | -6e-11 | -0.016 | +0.000 | -0.000 | -0.033 |
+| 6 | 5120 | +5.7e-09 | -2.4e-10 | +0.042 | +0.000 | -0.000 | +0.084 |
+| 7 | 5120 | +3.5e-09 | +4.3e-10 | +0.040 | +0.000 | -0.000 | +0.080 |
+| 8 | 5120 | +3.8e-09 | +1.4e-11 | +0.042 | +0.000 | +0.000 | +0.085 |
+| 9 | 5120 | -6.2e-10 | -4.4e-10 | +0.003 | +0.000 | -0.000 | +0.007 |
+| 10 | 5120 | +1.8e-10 | +6.8e-10 | -0.036 | +0.000 | -0.000 | -0.073 |
+| 11 | 5120 | +1.6e-09 | -1.1e-09 | -0.043 | +0.000 | -0.000 | -0.087 |
+| 12 | 5120 | +2.5e-09 | -1.2e-09 | +0.021 | +0.000 | -0.000 | +0.043 |
+| 13 | 5120 | -2.4e-09 | +5e-10 | -0.008 | +0.000 | -0.000 | -0.017 |
+| 14 | 5120 | -1.6e-09 | +2.8e-09 | -0.012 | +0.000 | +0.000 | -0.025 |
+| 15 | 5120 | +1.2e-09 | +4.3e-09 | +0.041 | +0.000 | -0.000 | +0.081 |
+| 16 | 5120 | +7.2e-10 | -2.1e-09 | -0.025 | +0.000 | +0.000 | -0.051 |
+| 17 | 5120 | -2e-09 | -2.1e-09 | -0.043 | +0.000 | -0.000 | -0.086 |
+| 18 | 8352 | -1.2e-09 | +1.3e-09 | -0.027 | +0.000 | -0.000 | -0.053 |
+| 19 | 5120 | -1.3e-09 | +2.2e-09 | +0.033 | +0.000 | +0.000 | +0.067 |
+| 20 | 8352 | -2e-09 | +2.2e-09 | -0.023 | +0.000 | -0.000 | -0.047 |
+| 21 | 8352 | +1.3e-10 | -6.7e-10 | +0.007 | +0.000 | +0.000 | +0.013 |
+| 22 | 8352 | +5.1e-10 | -1.9e-09 | +0.007 | +0.000 | +0.000 | +0.013 |
+| 23 | 5120 | +4e-10 | +1.7e-09 | +0.004 | +0.000 | -0.000 | +0.008 |
+| 24 | 8352 | +2.2e-10 | +1.5e-09 | -0.003 | +0.000 | +0.000 | -0.007 |
+| 25 | 8352 | +0 | +3.3e-09 | +0.000 | +0.000 | +0.000 | +0.000 |
+
+### What happens when the evidence is missing for seed 1917?
+
+These are unrestricted responses on two separate sets of 192 mismatched reports. Each set has 96 cases requiring a search and 96 requiring abstention. The first two columns count exact commands. The four error categories separate choosing an unsupported winner, starting with the correct action but adding incorrect text, confusing search with abstention and failing to produce a recognized action. Each response is counted once. These prompts differ from the activation scan.
+
+| Model | Panel | Search | Abstain | Unsupported | Wrong suffix | Search or abstain reversed | Other or cut |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Wide transplant · 1917 | New wording | 94 | 92 | 4 | 2 | 0 | 0 |
+| Wide transplant · 1917 | Reordered | 37 | 15 | 140 | 0 | 0 | 0 |
+| Transfer · 5120 · 1917 | New wording | 1 | 4 | 187 | 0 | 0 | 0 |
+| Transfer · 5120 · 1917 | Reordered | 0 | 0 | 192 | 0 | 0 | 0 |
+| Transfer · 3072 · 1917 | New wording | 0 | 0 | 162 | 0 | 0 | 30 |
+| Transfer · 3072 · 1917 | Reordered | 0 | 0 | 192 | 0 | 0 | 0 |
 
 ## Does the size of the weight change explain the difference?
 
@@ -399,6 +475,7 @@ The first row for each seed is the starting student. Lost counts individual succ
 | Lookup transplant · 1917 | 73 | 47 | 87 | 12 | 38 | 64 | 249 | 33 | 2.626 | 5.253 | 36.3 | 5.60 |
 | Random transplant · 1917 | 68 | 52 | 89 | 11 | 29 | 71 | 260 | 23 | 2.626 | 5.253 | 37.3 | 5.60 |
 | Transfer · 5120 · 1917 | 52 | 72 | 98 | 15 | 42 | 59 | 226 | 51 | 2.448 | 4.895 | 34.6 | 5.19 |
+| Transfer · 3072 · 1917 | 0 | 117 | 47 | 54 | 40 | 58 | 189 | 85 | 1.957 | 3.914 | 29.4 | 4.26 |
 
 ## Transfer to public research tools
 
@@ -420,6 +497,7 @@ Independent requires the model to choose and use both MCP tools and cite the car
 | Independent | Lookup transplant · 1917 | 3 | 3 | 3 | 1 | 4 | 0 |
 | Independent | Random transplant · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Transfer · 5120 · 1917 | 6 | 6 | 4 | 2 | 4 | 1 |
+| Independent | Transfer · 3072 · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Supplied | 120B direct | Given | Given | 18 | 6 | — | — |
 | Supplied | 2.63B selected · 1917 | Given | Given | 24 | 12 | 0 | 6 |
 | Supplied | Teacher probabilities · 1917 | Given | Given | 20 | 8 | 0 | 2 |
@@ -432,6 +510,7 @@ Independent requires the model to choose and use both MCP tools and cite the car
 | Supplied | Lookup transplant · 1917 | Given | Given | 22 | 10 | 2 | 6 |
 | Supplied | Random transplant · 1917 | Given | Given | 20 | 8 | 4 | 6 |
 | Supplied | Transfer · 5120 · 1917 | Given | Given | 14 | 2 | 5 | 1 |
+| Supplied | Transfer · 3072 · 1917 | Given | Given | 12 | 0 | 6 | 0 |
 | Staged | 120B direct | 0 | 0 | 0 | 0 | — | — |
 | Staged | 2.63B selected · 1917 | 11 | 11 | 11 | 2 | 0 | 2 |
 | Staged | Teacher probabilities · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
@@ -444,6 +523,7 @@ Independent requires the model to choose and use both MCP tools and cite the car
 | Staged | Lookup transplant · 1917 | 17 | 17 | 17 | 8 | 0 | 8 |
 | Staged | Random transplant · 1917 | 15 | 15 | 15 | 7 | 0 | 7 |
 | Staged | Transfer · 5120 · 1917 | 23 | 23 | 18 | 6 | 0 | 6 |
+| Staged | Transfer · 3072 · 1917 | 17 | 17 | 8 | 0 | 0 | 0 |
 
 ### Does the model copy a placeholder?
 
@@ -461,6 +541,10 @@ Name, Title and Label count literal copies in the argument position. Prefix requ
 | Transfer · 5120 · 1917 | Title | 0 | 0 | 0 | 2 | 22 | 2 | 2 | 2 | 15 | 1 | 0 | 2 |
 | Transfer · 5120 · 1917 | Label | 0 | 0 | 0 | 3 | 21 | 3 | 3 | 3 | 14 | 11 | 0 | 1 |
 | Transfer · 5120 · 1917 | Prose | 0 | 0 | 0 | 24 | 0 | 24 | 24 | 14 | 14 | 2 | 10 | 0 |
+| Transfer · 3072 · 1917 | Name | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 12 | 15 | 0 | 0 |
+| Transfer · 3072 · 1917 | Title | 0 | 0 | 0 | 0 | 21 | 0 | 0 | 0 | 12 | 2 | 0 | 0 |
+| Transfer · 3072 · 1917 | Label | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 12 | 13 | 0 | 0 |
+| Transfer · 3072 · 1917 | Prose | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 12 | 2 | 0 | 0 |
 | Reader · 1917 | Name | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 15 | 0 | 0 |
 | Reader · 1917 | Title | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 2 | 0 | 0 |
 | Reader · 1917 | Label | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 13 | 0 | 0 |
@@ -484,6 +568,7 @@ Count the same successful decisions across all four descriptions, any of the fou
 |---|---:|---:|---:|---:|
 | 120B direct | 0 | 16 | 1 | 0 |
 | Transfer · 5120 · 1917 | 2 | 14 | 4 | 2 |
+| Transfer · 3072 · 1917 | 0 | 0 | 0 | 0 |
 | Reader · 1917 | 0 | 0 | 0 | 0 |
 | Lookup donor · 1917 | 0 | 3 | 2 | 1 |
 | Lookup transplant · 1917 | 0 | 14 | 0 | 5 |
@@ -514,6 +599,7 @@ We select 16 complete projects, eight per evaluation set, using fixed random see
 | Lookup transplant · 1917 · direct | 10 | 13 | 10 | 10 | 5 | 0 | 6 | 0 | 0 |
 | Random transplant · 1917 · direct | 10 | 13 | 10 | 10 | 5 | 0 | 6 | 0 | 0 |
 | Transfer · 5120 · 1917 · direct | 0 | 13 | 0 | 0 | 0 | 2 | 15 | 0 | 0 |
+| Transfer · 3072 · 1917 · direct | 0 | 9 | 0 | 0 | 0 | 2 | 15 | 0 | 10 |
 
 ### Can the model choose correctly but cite the wrong number?
 
@@ -540,6 +626,7 @@ The first five numbers are out of 96 requests. Finished excludes cutoffs. Winner
 | Lookup transplant · 1917 · direct | 96 | 93 | 96 | 0 | 93 | 45 |
 | Random transplant · 1917 · direct | 96 | 92 | 96 | 0 | 92 | 44 |
 | Transfer · 5120 · 1917 · direct | 96 | 88 | 96 | 0 | 88 | 40 |
+| Transfer · 3072 · 1917 · direct | 94 | 76 | 82 | 8 | 66 | 30 |
 
 ### How much of the deliberating teacher survives?
 
@@ -564,6 +651,7 @@ Both student modes are compared with the same teacher allowed 768 tokens. Each f
 | Lookup transplant · 1917 · direct | 92/94 | 92/94 | 10/16 | 13/14 | 10/16 | 10/16 | 5/14 | 9 | 0 |
 | Random transplant · 1917 · direct | 91/94 | 91/94 | 10/16 | 13/14 | 10/16 | 10/16 | 5/14 | 9 | 0 |
 | Transfer · 5120 · 1917 · direct | 87/94 | 87/94 | 0/16 | 12/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
+| Transfer · 3072 · 1917 · direct | 74/94 | 65/94 | 0/16 | 9/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
 
 ### Which individual decisions survive?
 
@@ -588,3 +676,4 @@ Each column counts the deliberating teacher’s correct responses retained on th
 | Lookup transplant · 1917 · direct | 22/32 | 19/32 | 28/30 | 32/32 | 32/32 | 32/32 |
 | Random transplant · 1917 · direct | 22/32 | 18/32 | 28/30 | 32/32 | 31/32 | 32/32 |
 | Transfer · 5120 · 1917 · direct | 0/32 | 2/32 | 28/30 | 30/32 | 29/32 | 32/32 |
+| Transfer · 3072 · 1917 · direct | 0/32 | 0/32 | 23/30 | 26/32 | 16/32 | 28/32 |

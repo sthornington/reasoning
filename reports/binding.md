@@ -395,6 +395,7 @@ We serve each GGUF file locally with llama.cpp on GB10. GB measures the file. Gi
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Source | BF16 | 2.448 | 4.903 | 5.40 | 28.7 | 0 | 0 | 104 | 0 | 86 | 0 | 271 | 0 | 41 |
 | Mapped keys | BF16 | 2.448 | 4.903 | 5.40 | 27.4 | 25 | 0 | 111 | 0 | 99 | 0 | 273 | 0 | 18 |
+| Transfer · 5120 · 1917 | BF16 | 2.448 | 4.903 | 5.40 | 30.6 | 33 | 0 | 98 | 0 | 42 | 0 | 227 | 0 | 11 |
 
 Each file also receives the same 24 MCP tasks and frozen records. Pairs require both independent decisions on the same record. Lost and Miss give paired losses against the corresponding BF16 file and the 120B teacher respectively. Read supplies both records. Staged supplies the tool sequence.
 
@@ -402,6 +403,7 @@ Each file also receives the same 24 MCP tasks and frozen records. Pairs require 
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Source | BF16 | 0 | 0 | 0 | 0 | 0 | 5 | 12 | 2 |
 | Mapped keys | BF16 | 7 | 7 | 3 | 1 | 0 | 4 | 16 | 6 |
+| Transfer · 5120 · 1917 | BF16 | 6 | 6 | 4 | 2 | 0 | 4 | 14 | 18 |
 
 Malformed first actions by cause. A recognized verb can have the wrong capitalization, the wrong number of fields, an unknown name or an invalid month. Answer counts incorrectly formatted final decisions.
 
@@ -409,6 +411,7 @@ Malformed first actions by cause. A recognized verb can have the wrong capitaliz
 |---|---|---:|---:|---:|---:|---:|
 | Source | BF16 | 0 | 0 | 0 | 0 | 0 |
 | Mapped keys | BF16 | 0 | 17 | 0 | 0 | 0 |
+| Transfer · 5120 · 1917 | BF16 | 0 | 18 | 0 | 0 | 0 |
 
 ## Does the model choose the right name and stop?
 

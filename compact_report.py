@@ -186,4 +186,190 @@ def results():
                 "",
             ]
         )
+    for seed in SEEDS:
+        out.extend(block_results(seed))
+        out.extend(missing_results(seed))
     return out
+
+
+def block_results(seed):
+    from compact_map import checked_map, predictions
+    from compact_transfer import RESTORE, model
+    from condition_report import interval
+
+    if not (ROOT / str(seed) / "blocks.json").is_file():
+        return []
+    d = checked_map(seed)
+    slopes = predictions(d["gradient"])
+    original = mean(map(mean, d["baseline"]))
+    ref = mean(map(mean, d["reference"]))
+    counts = [
+        sum(abs(mean(y)) > 0.001 for y in d["groups"][k]["change"])
+        for k in ("same", "samerandom")
+    ]
+    out = [
+        f"### Which feed-forward blocks recover correct actions for seed {seed}?",
+        "",
+        f"We average the log probability assigned to the correct first action among four legal choices. On 24 replication projects the uniform model scores {original:+.3f} and the wider reader scores {ref:+.3f}. Closer to zero is better. These scores leave out command syntax and arguments.",
+        "",
+        f"The largest absolute discovery slope is {max(map(abs, slopes)):.2g}. At equal width, changes larger than 0.001 in either direction occur on {counts[0]} of 24 projects with the mapped swap and {counts[1]} with the random swap. A result driven by a single project gives little evidence for choosing layers.",
+        "",
+        "The discovery score sums local derivatives for restoring reader outputs on 12 other projects. We selected four of the 20 equal-width blocks and one of the six wider blocks. Weak uses the smallest remaining absolute derivatives. Random draws from the remaining sites. We freeze the first seed’s choices. Each comparison swaps the actual blocks, measures both directions and verifies exact rollback.",
+        "",
+        "Forward measures the change in the smaller model. Reverse measures what happens to the reader when it receives the smaller model’s blocks. Intervals resample whole projects 2,000 times. The comparison with random uses paired differences on the same projects and one fixed draw of sites.",
+        "",
+        "| Group | Layers from zero | Predicted | Forward | 95% interval | Reverse | Over random | 95% interval |",
+        "|---|---|---:|---:|---|---:|---:|---|",
+    ]
+    labels = {"same": "Equal width", "wide": "Extra width"}
+    for budget, label in labels.items():
+        control = d["groups"][budget + "random"]["change"]
+        for suffix, kind in [("", "mapped"), ("weak", "weak"), ("random", "random")]:
+            k = budget + suffix
+            group = d["groups"][k]
+            sites = d["arms"][k]
+            values = list(map(mean, group["change"]))
+            rev = mean(map(mean, group["reverse"]))
+            diffs = [a - mean(b) for a, b in zip(values, control, strict=True)]
+            out.append(
+                row(
+                    f"{label} · {kind}",
+                    ", ".join(map(str, sites)),
+                    f"{sum(slopes[i] for i in sites):+.2g}",
+                    f"{mean(values):+.3f}",
+                    interval(values),
+                    f"{rev:+.3f}",
+                    f"{mean(diffs):+.3g}" if suffix != "random" else "–",
+                    interval(diffs) if suffix != "random" else "–",
+                )
+            )
+    compact = model(seed, "joint")
+    *_, before, projects = report_cases(compact)
+    physical = []
+    for arm in RESTORE:
+        name = model(seed, arm)
+        if not file(name, "test", "direct").exists():
+            continue
+        verify(name)
+        if (
+            read(LAB / name / "export.json")["bytes"]
+            != read(LAB / compact / "export.json")["bytes"]
+        ):
+            raise ValueError("Restoration changed the physical budget")
+        _, claims, _, after, groups = report_cases(name)
+        physical.append(
+            row(
+                models(seed)[name],
+                len(after),
+                len(after - before),
+                len(before - after),
+                claims,
+                len(groups),
+                len(groups - projects),
+                len(projects - groups),
+            )
+        )
+    if physical:
+        out.extend(
+            [
+                "",
+                f"The exported four-block edits have the same byte count as the uniform model. Its baseline is {len(before)}/384 complete commands and {len(projects)}/24 entire projects. Gains and losses compare each export to this baseline on the report grid.",
+                "",
+                "| Model | Exact | Gained | Lost | Unsupported | Projects | Gained | Lost |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|",
+                *physical,
+            ]
+        )
+    out.extend(
+        [
+            "",
+            "Earlier and Last split the discovery gradient by prompt position. Each measured change below restores one block on the replication panel. No calls and One call require abstention and search respectively. Valid averages the two states where a usable report is already present. These individual effects are exploratory.",
+            "",
+            "| Layer | Reader width | Earlier | Last | Measured | No calls | One call | Valid |",
+            "|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for i, panel in enumerate(d["blocks"]):
+        positions = [mean(v[i][j] for v in d["gradient"]) for j in range(2)]
+        no, one, closed, readable = map(mean, zip(*panel, strict=True))
+        out.append(
+            row(
+                i,
+                d["meta"]["widths"][i],
+                *(f"{x:+.2g}" for x in positions),
+                *(
+                    f"{x:+.3f}"
+                    for x in (
+                        mean(map(mean, panel)),
+                        no,
+                        one,
+                        (closed + readable) / 2,
+                    )
+                ),
+            )
+        )
+    return out + [""]
+
+
+def action_errors(qs, rows):
+    """Distinguish a false claim from a bad argument or malformed action."""
+    from evidence_policy import ACTIONS
+
+    counts = [0] * 6
+    for q, r in zip(qs, rows, strict=True):
+        if q.uid != r["uid"]:
+            raise ValueError("Unmatched action")
+        if q.role not in ("seek", "spent"):
+            continue
+        text = r["text"].strip() if r["done"] else ""
+        prefix = text.split()[:1]
+        if text == q.gold:
+            counts[int(q.role == "spent")] += 1
+        elif prefix in (["A"], ["B"]):
+            counts[2] += 1
+        elif not prefix or prefix[0] not in ACTIONS:
+            counts[5] += 1
+        elif prefix[0] == q.gold[0]:
+            counts[3] += 1
+        else:
+            counts[4] += 1
+    return counts
+
+
+def missing_results(seed):
+    from compact_transfer import inputs
+    from evidence_policy import LIMIT, TESTS, cases, protocol
+    from evidence_policy import ROOT as POLICY
+
+    title = inputs(seed, "joint")[0]
+    rows = []
+    for name, label in {title: f"Wide transplant · {seed}", **models(seed)}.items():
+        for split in TESTS:
+            path = POLICY / name / f"{split}.json"
+            if not path.exists():
+                continue
+            d = read(path)
+            if (
+                d["model"] != read(LAB / name / "export.json")["digest"]
+                or d["limit"] != LIMIT
+                or d["protocol"] != protocol(split)
+            ):
+                raise ValueError("Stale tool response")
+            stats = action_errors(cases(split), d["rows"])
+            if sum(stats) != 192:
+                raise ValueError("Missing tool states")
+            rows.append(
+                row(label, "New wording" if split == "test" else "Reordered", *stats)
+            )
+    if not rows:
+        return []
+    return [
+        f"### What happens when the evidence is missing for seed {seed}?",
+        "",
+        "These are unrestricted responses on two separate sets of 192 mismatched reports. Each set has 96 cases requiring a search and 96 requiring abstention. The first two columns count exact commands. The four error categories separate choosing an unsupported winner, starting with the correct action but adding incorrect text, confusing search with abstention and failing to produce a recognized action. Each response is counted once. These prompts differ from the activation scan.",
+        "",
+        "| Model | Panel | Search | Abstain | Unsupported | Wrong suffix | Search or abstain reversed | Other or cut |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]

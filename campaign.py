@@ -158,6 +158,7 @@ def plan():
     from binding_joint import jobs as joint_jobs
     from binding_margin import job as margin_job
     from binding_portable import jobs as portable_jobs
+    from compact_map import job as compact_map_job
     from compact_transfer import jobs as compact_jobs
     from compact_transfer import model as compact_model
     from condition_map import jobs as condition_maps
@@ -302,11 +303,15 @@ def plan():
                             )
                         fixed.append(next(exports(seed, 3072, "conditional")))
                         fixed.extend(compact_jobs(seed, ("thin",)))
+                        fixed.append(compact_map_job(seed))
                         if seed == SEEDS[0]:
                             fixed.append(deliberation_job("teacher"))
                             fixed.append(condition_teacher())
                             fixed.append(reasoning_job("teacher"))
                             fixed.append(argument_job("teacher"))
+                        fixed.extend(
+                            compact_jobs(seed, ("protect", "sitecontrol", "nearzero"))
+                        )
                         fixed.extend(
                             condition_edits(
                                 seed, ("mentor", "random", "direct", "oracle")

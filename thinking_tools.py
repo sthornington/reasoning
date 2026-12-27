@@ -29,6 +29,9 @@ def students(seed):
         edited(seed, "placebo"),
         compact(seed, "joint"),
         compact(seed, "thin"),
+        compact(seed, "protect"),
+        compact(seed, "nearzero"),
+        compact(seed, "sitecontrol"),
     )
 
 

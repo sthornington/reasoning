@@ -6,6 +6,7 @@ import random
 from functools import lru_cache
 
 from cognition import DIRECT, GAME, OUT, game_prompt, play, puzzles
+from compact_transfer import model as compact
 from condition_study import edited, source
 from dispatch_study import trained as lookup
 from extended_study import BATCH, LIMIT, configure
@@ -30,6 +31,11 @@ def models(seed):
         edited(seed, "gain"): "Mapped gain",
         edited(seed, "small"): "Mapped 5%",
         edited(seed, "graft"): "Lookup transplant",
+        compact(seed, "joint"): "2.45B transplant",
+        compact(seed, "thin"): "1.96B transplant",
+        compact(seed, "protect"): "2.45B mapped blocks",
+        compact(seed, "sitecontrol"): "2.45B random blocks",
+        compact(seed, "nearzero"): "2.45B weak blocks",
         edited(seed, "combined"): "Lookup and gain",
         edited(seed, "mentor"): "Deliberating labels",
     }

@@ -11,24 +11,25 @@ from compact_transfer import RECIPES, header, inputs, jobs, merge, model
 from width_study import SEEDS
 
 
-def tiny(file, width, value, other=1):
+def tiny(file, width, value, other=1, blocks=None):
     data = {"__metadata__": {"format": "pt"}}
     blob = bytearray()
 
     def add(name, shape, val):
         start = len(blob)
         blob.extend(struct.pack("<H", val) * (shape[0] * shape[1]))
-        data["model.layers.0." + name + ".weight"] = {
+        data[f"model.layers.{i}." + name + ".weight"] = {
             "dtype": "BF16",
             "shape": shape,
             "data_offsets": [start, len(blob)],
         }
 
-    for k in "qvo":
-        add(f"self_attn.{k}_proj", [2, 2], value)
-    add("self_attn.k_proj", [2, 2], other)
-    for k in ("gate", "up", "down"):
-        add(f"mlp.{k}_proj", [2, width] if k == "down" else [width, 2], width)
+    for i, block in enumerate(blocks or [width]):
+        for k in "qvo":
+            add(f"self_attn.{k}_proj", [2, 2], value)
+        add("self_attn.k_proj", [2, 2], other)
+        for k in ("gate", "up", "down"):
+            add(f"mlp.{k}_proj", [2, width] if k == "down" else [width, 2], block)
     buf = json.dumps(data).encode()
     buf += b" " * (-len(buf) % 8)
     file.write_bytes(len(buf).to_bytes(8, "little") + buf + blob)
@@ -36,6 +37,21 @@ def tiny(file, width, value, other=1):
 
 
 class CompactTests(unittest.TestCase):
+    def test_equal_byte_restoration(self):
+        with tempfile.TemporaryDirectory() as folder:
+            a, b, c, d, e, f, g = (Path(folder) / x for x in "abcdefg")
+            old = (tiny(a, 4, 12, blocks=[5, 6]), tiny(b, 4, 14, blocks=[7, 8]))
+            expected = tiny(d, 4, 12, blocks=[7, 6])
+            self.assertEqual(merge(a, b, c, old, 2, restore=[1]), expected)
+            self.assertEqual(c.read_bytes(), d.read_bytes())
+            self.assertEqual(c.stat().st_size, b.stat().st_size)
+            for dest, sites in [(e, [2]), (f, [0, 0])]:
+                with self.assertRaises(ValueError):
+                    merge(a, b, dest, old, 2, restore=sites)
+            old = (tiny(a, 8, 12, blocks=[5, 6]), old[1])
+            with self.assertRaisesRegex(ValueError, "budget"):
+                merge(a, b, g, old, 2, restore=[0])
+
     def test_exact_factorization(self):
         with tempfile.TemporaryDirectory() as folder:
             a, b, target, expected = (Path(folder) / x for x in "abcd")

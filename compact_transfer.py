@@ -15,9 +15,13 @@ from width_study import SEEDS, read
 from width_study import label as width_label
 
 ROOT = WIDTH / "compact"
+RESTORE = {"protect": "same", "nearzero": "sameweak", "sitecontrol": "samerandom"}
 # Each change has a same-width control and an independently verified ancestor.
 RECIPES = {
     "joint": ("graft", 5120, "conditional", "Transfer · 5120"),
+    "protect": ("graft", 5120, "conditional", "Mapped blocks · 5120"),
+    "nearzero": ("graft", 5120, "conditional", "Weak blocks · 5120"),
+    "sitecontrol": ("graft", 5120, "conditional", "Random blocks · 5120"),
     "reader": ("reader", 5120, "conditional", "Reader · 5120"),
     "random": ("placebo", 5120, "conditional", "Random donor · 5120"),
     "thin": ("graft", 3072, "conditional", "Transfer · 3072"),
@@ -53,7 +57,7 @@ def spec(seed, arm):
         or b["method"] != RECIPES[arm][2]
     ):
         raise ValueError("Incompatible feed-forward source")
-    return {
+    info = {
         "donor": donor,
         "body": body,
         "parent": a["parent"],
@@ -63,6 +67,14 @@ def spec(seed, arm):
             n: read(LAB / n / "export.json")["digest"] for n in (donor, body)
         },
     }
+    if arm in RESTORE:
+        from compact_map import checked_map
+        from skills_probe import digest
+
+        scan = checked_map(seed)
+        info["scan"] = digest(scan)
+        info["restore"] = sorted(scan["arms"][RESTORE[arm]])
+    return info
 
 
 def header(stream):
@@ -93,7 +105,7 @@ def header(stream):
     return base, items
 
 
-def merge(donor, body, destination, expected, depth=26):
+def merge(donor, body, destination, expected, depth=26, restore=()):
     """Read original files only. Stream at most two MiB of BF16 data at a time."""
     if destination.exists() or donor == body:
         raise ValueError("Need distinct files and a new destination")
@@ -114,6 +126,15 @@ def merge(donor, body, destination, expected, depth=26):
         }
         if not (attention | mlps) <= set(right):
             raise ValueError("Missing projection")
+        restored = {
+            f"model.layers.{i}.mlp.{k}_proj.weight"
+            for i in restore
+            for k in ("gate", "up", "down")
+        }
+        if len(restored) != 3 * len(restore) or not restored <= mlps:
+            raise ValueError("Unknown or repeated restoration")
+        if any(left[k]["shape"] != right[k]["shape"] for k in restored):
+            raise ValueError("Restored blocks must preserve the byte budget")
         b.seek(0)
         out.write(b.read(offset_b))
         hashes = [hashlib.sha256() for _ in range(3)]
@@ -132,7 +153,7 @@ def merge(donor, body, destination, expected, depth=26):
                 y = b.read(max(0, min(2**20, b2 - b1 - j)))
                 if key not in attention and key not in mlps and x != y:
                     raise ValueError("Unrelated weights differ")
-                z = x if key in attention else y
+                z = x if key in attention or key in restored else y
                 for h, t in zip(hashes, (x, y, z), strict=True):
                     h.update(t)
                 out.write(z)
@@ -172,7 +193,13 @@ def build(seed, arm):
     fname = "model.safetensors"
     temp = tmp / "stream.partial"
     temp.unlink(missing_ok=True)
-    fingerprint = merge(a / fname, b / fname, temp, info["fingerprints"].values())
+    fingerprint = merge(
+        a / fname,
+        b / fname,
+        temp,
+        info["fingerprints"].values(),
+        restore=info.get("restore", ()),
+    )
     layout = read(b.parent / "width.json")
     expected = read(b.parent / "export.json")
     if (
@@ -262,6 +289,10 @@ def evaluate(seed, arm):
     engine, fp = load_checked(name)
     if identity != fp:
         raise ValueError("Reloaded different weights")
+    if arm in RESTORE:
+        from compact_map import replay
+
+        replay(engine, seed, RESTORE[arm])
     condition(engine, name, identity, "test", "direct")
     dispatch(engine, name, "test", identity)
     intervene(engine, seed, name, identity)
@@ -283,11 +314,14 @@ def jobs(seed, arms):
         name = model(seed, arm)
         donor, body = inputs(seed, arm)
         record = LAB / name / "compact.json"
+        deps = [LAB / donor / "export.json", LAB / body / "width.json"]
+        if arm in RESTORE:
+            deps.append(ROOT / str(seed) / "blocks.json")
         yield Work(
             "assemble-" + name,
             record,
             ("python3", "compact_transfer.py", str(seed), arm),
-            (LAB / donor / "export.json", LAB / body / "width.json"),
+            tuple(deps),
         )
         yield Work(
             "reload-" + name,
