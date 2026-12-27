@@ -114,6 +114,8 @@ def plan():
     from redistribute import jobs as protection_tasks
     from rolling_study import next_panel
     from subtraction import jobs as sub_tasks
+    from subtraction_check import job as recheck
+    from subtraction_swap import job as swap
 
     # Put early teacher comparisons near the candidates they test. After round
     # one, alternate rolling panels with fixed studies, then continue on new data.
@@ -125,7 +127,9 @@ def plan():
         for seed in SEEDS:
             if job.key == f"screen-narrow_{seed}_5120_energy":
                 fixed.extend(sub_tasks(seed))
+                fixed.append(swap(seed))
                 fixed.extend(protection_tasks(seed))
+                fixed.append(recheck(seed))
     fixed.extend(extended_plan())
     if index < 2:
         target = f"screen-narrow_{SEEDS[index]}_5120_energy_keys"

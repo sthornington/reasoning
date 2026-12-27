@@ -4,7 +4,7 @@ from loop_tasks import puzzles
 from redistribute import GROUPS, layout
 from redistribute import name as profile
 from skills_probe import digest
-from subtraction import COUNTS, EVAL, ROOT, names, narrow, tasks
+from subtraction import COUNTS, EVAL, ROOT, inputs, names, narrow, tasks
 from teacher_report import paired_questions, scores, transitions
 from training_sets import sets
 from width_study import ROOT as WIDTH
@@ -99,6 +99,112 @@ def contrasts(stable):
     ]
 
 
+def rescue_counts(original, cut, edit):
+    lost = original - cut
+    retained = original & cut
+    return len(lost & edit), len(lost), len(retained - edit), len(retained)
+
+
+def rescue_table(stable, labels):
+    hits = {
+        key: {(i, x) for i, group in enumerate(groups) for x in group}
+        for key, groups in stable.items()
+    }
+    rows = []
+    for seed in SEEDS:
+        if parent(seed) not in hits or narrow(seed) not in hits:
+            continue
+        path = ROOT / str(seed) / "permanent.json"
+        record = read(path) if path.exists() else None
+        if record and record["replicate"] != digest(tasks("replicate")):
+            raise ValueError("Changed permanent probe set")
+        for name, title, s in labels:
+            if s != seed or name not in hits or name in (parent(seed), narrow(seed)):
+                continue
+            rescued, lost, broken, kept = rescue_counts(
+                hits[parent(seed)], hits[narrow(seed)], hits[name]
+            )
+            effect = improved = "–"
+            if record:
+                row = record["rows"][name]
+                if row["identity"] != read(ROOT / name / "complete.json")["identity"]:
+                    raise ValueError("Different reloaded checkpoint")
+                effect = f"{row['effect']['net']:+.3f}"
+                improved = str(row["positive"])
+            rows.append(
+                f"| {title} | {rescued} / {lost} | {broken} / {kept} | {effect} | {improved} |"
+            )
+    if not rows:
+        return []
+    return [
+        "### How much of the parent’s skill returned?",
+        "",
+        "Rescued counts parent successes lost in the uniform cut and recovered by the edit. Broken counts parent successes that survived the cut but failed after the edit. Both use all four responses per hiking family. The last two columns repeat the internal notebook test on reloaded weights, showing the mean change from the uniform cut and the number of positive shifts among 48 families. A dash means that check is pending.",
+        "",
+        "| Edit | Rescued | Broken | Signal change | Positive / 48 |",
+        "|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def joint_outcomes(directory, prefix=""):
+    complete = after = single = 0
+    for split in EVAL:
+        questions = tasks(split)
+        data = read(directory / f"{prefix}{split}.json")
+        correct = scores(data, questions)
+        predictions = {r["uid"]: r["pred"].strip() for r in data["rows"] if r["done"]}
+        for i, (total, a, b, delta) in enumerate(inputs()[split]):
+            group = questions[4 * i : 4 * i + 4]
+            complete += all(correct[q.uid] for q in group)
+            for question, amount in zip(group[:2], (b, b + delta), strict=True):
+                after += correct[question.uid]
+                single += predictions.get(question.uid) in {
+                    str(total - a),
+                    str(total - amount),
+                }
+    return complete, after, single
+
+
+def swaps():
+    rows = []
+    for seed in SEEDS:
+        path = ROOT / str(seed) / "swap"
+        if not (path / "complete.json").exists():
+            continue
+        record = read(path / "complete.json")
+        cut, keep = narrow(seed), profile(seed, "top")
+        if record["sources"] != [
+            read(ROOT / k / "complete.json")["identity"] for k in (cut, keep)
+        ]:
+            raise ValueError("Swap sources changed")
+        for selected, other, size, folder, prefix in [
+            ("5,120", "5,120", record["budget"], ROOT / cut, ""),
+            ("8,352", "5,120", record["restore"], path, "restore-"),
+            ("5,120", "Smaller", record["shrink"], path, "shrink-"),
+            ("8,352", "Smaller", record["budget"], ROOT / keep, ""),
+        ]:
+            complete, after, single = joint_outcomes(folder, prefix)
+            rows.append(
+                f"| {seed} | {selected} | {other} | {size / 1e9:.3f} | {complete} | {after} | {single} |"
+            )
+    if not rows:
+        return []
+    return [
+        "### What did keeping six blocks cost elsewhere?",
+        "",
+        "The uniform and protected exports have the same total size. We exchanged the six selected feed-forward modules between them, repeated the free-answer tests and verified both original fingerprints after undoing the swap. The two intermediate sizes are temporary diagnostic models. Smaller means 4,160 channels in seventeen blocks and 4,096 in three.",
+        "",
+        "Stable requires all four answers in a family. The final two columns count only questions asking for the distance left after both days. One day counts wrong answers matching subtraction of either day alone, with ties counted once. This output pattern cannot establish the internal calculation. This follow-up reuses the cases where we noticed the failure.",
+        "",
+        "| Seed | Selected six | Other twenty | Params B | Stable / 192 | Both days correct / 384 | One day / 384 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def results(grounded):
     doc = ["## Can subtraction be repaired without adding weights?", ""]
     for seed in SEEDS:
@@ -113,8 +219,13 @@ def results(grounded):
         if spec["map"] != digest(tasks("map")):
             raise ValueError("Changed subtraction probes")
         blocks = ", ".join(map(str, spec["groups"]["top"]))
+        chosen = set(spec["groups"]["top"])
+        random_overlap = len(chosen.intersection(spec["groups"]["random"]))
+        late_overlap = len(chosen.intersection(range(20, 26)))
         doc += [
             f"The six selected blocks are {blocks}, numbered from zero. The table tests all six together on 48 independent families. The parent column shows how much the margin changes with every original block restored. These are changes in logit differences under a fixed response prefix. They measure sensitivity to the changed digit. The free answers below test whether the model can actually calculate the result.",
+            "",
+            f"The random control shares {random_overlap} of the six selected blocks. Simply keeping the final six would share {late_overlap}. Each comparison uses one fixed control set across seeds.",
             "",
             "| Seed | Full parent | Selected six | Random six | Weakest six |",
             "|---|---:|---:|---:|---:|",
@@ -238,6 +349,7 @@ def results(grounded):
             "",
         ]
     doc += contrasts(stable)
+    doc += rescue_table(stable, labels)
     if collateral:
         doc += [
             "Here losses are individual successes of the uniformly narrowed context model that the edit breaks. Subtraction is a subset of the 283 prior questions. All edits and uneven layouts have 2,447,539,200 parameters. Timing and memory use the same routing test as above.",
@@ -261,4 +373,4 @@ def results(grounded):
             ),
             "",
         ]
-    return doc
+    return doc + swaps()

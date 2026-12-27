@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 02:38 UTC-05:00, **sub-teacher** was running or queued. The last dispatch had 14 completed steps, 39 eligible including the current step, and 250 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 02:46 UTC-05:00, **sub-free-protect_1917_random** was running or queued. The last dispatch had 21 completed steps, 36 eligible including the current step, and 250 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 ## Does narrowing preserve previous successes?
 
@@ -24,6 +24,8 @@ A shop sells notebooks on two days. Changing Tuesday’s sales by ten should aff
 
 The six selected blocks are 25, 20, 21, 22, 24, 18, numbered from zero. The table tests all six together on 48 independent families. The parent column shows how much the margin changes with every original block restored. These are changes in logit differences under a fixed response prefix. They measure sensitivity to the changed digit. The free answers below test whether the model can actually calculate the result.
 
+The random control shares 3 of the six selected blocks. Simply keeping the final six would share 5. Each comparison uses one fixed control set across seeds.
+
 | Seed | Full parent | Selected six | Random six | Weakest six |
 |---|---:|---:|---:|---:|
 | 1917 | +6.993 | +6.525 | +2.324 | -1.888 |
@@ -36,6 +38,7 @@ The new questions are about hiking distances. Each column requires both variants
 
 | Model | Ten · change | Ten · fixed | Ten · stable | One · change | One · fixed | One · stable |
 |---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 96 | 96 | 96 | 96 | 96 | 96 |
 | Parent · 1917 | 89 | 96 | 89 | 77 | 96 | 77 |
 | Narrowed · 1917 | 15 | 94 | 14 | 21 | 95 | 21 |
 | Paired correction · 1917 | 26 | 93 | 25 | 34 | 94 | 34 |
@@ -43,6 +46,8 @@ The new questions are about hiking distances. Each column requires both variants
 | Shuffled targets · 1917 | 5 | 93 | 5 | 4 | 93 | 4 |
 | Random blocks · 1917 | 22 | 94 | 21 | 27 | 94 | 27 |
 | Weakest blocks · 1917 | 17 | 92 | 15 | 24 | 94 | 24 |
+| Keep selected six · 1917 | 0 | 91 | 0 | 0 | 94 | 0 |
+| Keep final six · 1917 | 0 | 95 | 0 | 0 | 95 | 0 |
 
 Gains and losses compare the first method with the second on 192 families. Each requires all four answers correct. Approximate 95% intervals resample whole families separately for the two change sizes. These exploratory comparisons share test data and have no multiple-comparison correction.
 
@@ -52,6 +57,22 @@ Gains and losses compare the first method with the second on 192 families. Each 
 | Ordinary vs narrowed · 1917 | 37 | 4 | +17.2 | +10.9 to +23.4 |
 | Paired vs random blocks · 1917 | 20 | 9 | +5.7 | +0.5 to +10.9 |
 | Paired vs ordinary · 1917 | 11 | 20 | -4.7 | -10.4 to +1.0 |
+| Keep selected vs narrowed · 1917 | 0 | 35 | -18.2 | -24.0 to -13.0 |
+| Keep selected vs final six · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+
+### How much of the parent’s skill returned?
+
+Rescued counts parent successes lost in the uniform cut and recovered by the edit. Broken counts parent successes that survived the cut but failed after the edit. Both use all four responses per hiking family. The last two columns repeat the internal notebook test on reloaded weights, showing the mean change from the uniform cut and the number of positive shifts among 48 families. A dash means that check is pending.
+
+| Edit | Rescued | Broken | Signal change | Positive / 48 |
+|---|---:|---:|---:|---:|
+| Paired correction · 1917 | 26 / 132 | 4 / 34 | – | – |
+| Ordinary correction · 1917 | 33 / 132 | 4 / 34 | – | – |
+| Shuffled targets · 1917 | 2 / 132 | 28 / 34 | – | – |
+| Random blocks · 1917 | 17 / 132 | 5 / 34 | – | – |
+| Weakest blocks · 1917 | 8 / 132 | 4 / 34 | – | – |
+| Keep selected six · 1917 | 0 / 132 | 34 / 34 | – | – |
+| Keep final six · 1917 | 0 / 132 | 34 / 34 | – | – |
 
 Here losses are individual successes of the uniformly narrowed context model that the edit breaks. Subtraction is a subset of the 283 prior questions. All edits and uneven layouts have 2,447,539,200 parameters. Timing and memory use the same routing test as above.
 
@@ -64,6 +85,35 @@ Here losses are individual successes of the uniformly narrowed context model tha
 | Shuffled targets · 1917 | 1 | 67 | 9 | 92 | 2 | 271 | 3 | 4.895 | 34.0 | 5.19 |
 | Random blocks · 1917 | 4 | 76 | 8 | 93 | 3 | 270 | 3 | 4.895 | 34.7 | 5.19 |
 | Weakest blocks · 1917 | 5 | 72 | 5 | 90 | 7 | 270 | 4 | 4.895 | 35.1 | 5.19 |
+| Keep selected six · 1917 | 17 | 86 | 21 | 87 | 11 | 264 | 12 | 4.895 | 34.4 | 5.27 |
+| Keep final six · 1917 | 15 | 82 | 22 | 86 | 12 | 262 | 13 | 4.895 | 35.1 | 5.27 |
+
+The teacher comparison here measures direct responses within 12 tokens. Each missed family was fully correct for the teacher.
+
+| Model | Missed ten / 96 | Missed one / 96 |
+|---|---:|---:|
+| Parent · 1917 | 7 | 19 |
+| Narrowed · 1917 | 82 | 75 |
+| Paired correction · 1917 | 71 | 62 |
+| Ordinary correction · 1917 | 67 | 57 |
+| Shuffled targets · 1917 | 91 | 92 |
+| Random blocks · 1917 | 75 | 69 |
+| Weakest blocks · 1917 | 81 | 72 |
+| Keep selected six · 1917 | 96 | 96 |
+| Keep final six · 1917 | 96 | 96 |
+
+### What did keeping six blocks cost elsewhere?
+
+The uniform and protected exports have the same total size. We exchanged the six selected feed-forward modules between them, repeated the free-answer tests and verified both original fingerprints after undoing the swap. The two intermediate sizes are temporary diagnostic models. Smaller means 4,160 channels in seventeen blocks and 4,096 in three.
+
+Stable requires all four answers in a family. The final two columns count only questions asking for the distance left after both days. One day counts wrong answers matching subtraction of either day alone, with ties counted once. This output pattern cannot establish the internal calculation. This follow-up reuses the cases where we noticed the failure.
+
+| Seed | Selected six | Other twenty | Params B | Stable / 192 | Both days correct / 384 | One day / 384 |
+|---|---:|---:|---:|---:|---:|---:|
+| 1917 | 5,120 | 5,120 | 2.448 | 35 | 127 | 18 |
+| 1917 | 8,352 | 5,120 | 2.626 | 117 | 283 | 1 |
+| 1917 | 5,120 | Smaller | 2.269 | 0 | 0 | 284 |
+| 1917 | 8,352 | Smaller | 2.448 | 0 | 2 | 271 |
 
 ## Fresh comparisons with the 120B teacher
 

@@ -155,6 +155,56 @@ def transfer_chart():
 <p class="caption">Before and after use the same 2.81 GB format. The 120B model provided the training answers. It ran separately on the same test questions. <a href="transfer.html">See the overlap with teacher successes and harder tests →</a></p></figure>"""
 
 
+def compression_chart():
+    """Read only the aggregate paired arithmetic table, never the private runs."""
+    report = Path("reports/width.md").read_text()
+    table = report.partition("| Model | Ten · change |")[2].partition("\n\n")[0]
+    scores = {}
+    for line in table.splitlines():
+        if not line.startswith("| "):
+            continue
+        name, *cells = [item.strip() for item in line.strip("|").split("|")]
+        if len(cells) != 6:
+            raise ValueError("Unexpected arithmetic columns")
+        a, b, x, c, d, y = map(int, cells)
+        for change, fixed, both in ((a, b, x), (c, d, y)):
+            if (
+                not max(0, change + fixed - 96)
+                <= both
+                <= min(change, fixed)
+                <= max(change, fixed)
+                <= 96
+            ):
+                raise ValueError("Impossible paired totals")
+        scores[name] = (x, y)
+    if "120B teacher" not in scores or "Narrowed · 1917" not in scores:
+        return ""
+    series = {
+        "120B teacher": "120B teacher",
+        "Parent · 1917": "3.22B parent",
+        "Narrowed · 1917": "2.45B cut",
+        "Paired correction · 1917": "Paired fit",
+        "Ordinary correction · 1917": "Ordinary fit",
+        "Keep selected six · 1917": "Keep selected",
+        "Keep final six · 1917": "Keep final six",
+        "Keep random six · 1917": "Keep random",
+        "Keep weakest six · 1917": "Keep weakest",
+    }
+    plots = []
+    for i, title in enumerate(("Ten-kilometer changes", "One-kilometer changes")):
+        bars = []
+        for name, label in series.items():
+            if name in scores:
+                n = scores[name][i]
+                bars.append(
+                    f'<div class="bar"><span>{label}</span><div><b style="width:{100 * n / 96:.2f}%"></b></div><strong>{n}</strong></div>'
+                )
+        plots.append(f'<div class="plot"><h3>{title}</h3>{"".join(bars)}</div>')
+    return f"""<figure class="fresh compression"><figcaption>How much subtraction survives a 24% cut?</figcaption>
+<div class="charts">{"".join(plots)}</div>
+<p class="caption">Each column counts 96 hiking problems. All four answers must be correct, including two where a changed distance should have no effect. Every repair keeps the same 2.45B parameter budget. Each response has a 12-token limit. First training run, seed 1917. <a href="width.html">Compare individual losses, controls and replications →</a></p></figure>"""
+
+
 def queue_status():
     path = Path(".local/queue-check.json")
     if not path.is_file():
@@ -200,6 +250,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we will test that →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="width.html">Compression and queue →</a> &nbsp; <a href="loop.html">Reasoning per token →</a> &nbsp; <a href="activations.html">Explore the activation map →</a> &nbsp; <a href="cognition.html">Puzzles, games and research →</a> &nbsp; <a href="retention.html">Retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
+{compression_chart()}
 {transfer_chart()}
 <h2>Can it find the evidence on its own?</h2>
 <p>The portable model got 45 of 50 fictional book questions right when given the two relevant records. When required to find those records itself in two searches, it got just 8 supported answers. The teacher got 49. Changing how the search engine handled the student’s second query raised the student to 35. The same rule helped by just one answer on real questions.</p>

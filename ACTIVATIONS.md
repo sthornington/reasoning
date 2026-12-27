@@ -87,3 +87,5 @@ PY
 ```
 
 The unequal-width checkpoints store each layer size in `config.json`. Use `ask_core.py` for those exports. Its local loader creates the matching dense projections from the saved configuration. Keep the tokenizer and model together. A standard uniform-width loader will expect different tensor shapes.
+
+A follow-up exchanges the six selected feed-forward modules between the uniform cut and the model that protected those six. The two temporary models isolate the cost of reducing channels elsewhere. We run free answers again and compare both source fingerprints after restoring the original modules. A separate check repeats the 48-family activation measurement on each permanent export and compares the observed signal with the lost problems actually recovered. The first training run motivated this follow-up. The same locations and tests carry over to the second seed.

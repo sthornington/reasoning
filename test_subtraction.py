@@ -8,10 +8,37 @@ import torch
 from torch import nn
 
 from subtraction import COUNTS, choose, coefficient, contrast, inputs, tasks
+from subtraction_check import candidates, job, matches
 from subtraction_probe import movement, restore_at
+from subtraction_report import rescue_counts
+from subtraction_swap import exchange
 
 
 class SubtractionTests(unittest.TestCase):
+    def test_exchange_undo(self):
+        a, b = ([SimpleNamespace(mlp=object()) for _ in range(3)] for _ in range(2))
+        left, right = ([x.mlp for x in group] for group in (a, b))
+        with self.assertRaises(RuntimeError), exchange(a, b, [0, 2]):
+            self.assertEqual([x.mlp for x in a], [right[0], left[1], right[2]])
+            self.assertEqual([x.mlp for x in b], [left[0], right[1], left[2]])
+            raise RuntimeError("Interruption")
+        self.assertEqual([x.mlp for x in a], left)
+        self.assertEqual([x.mlp for x in b], right)
+
+    def test_rescue_ignores_unrelated_gains(self):
+        self.assertEqual(
+            rescue_counts({0, 1, 2, 3}, {0, 1, 4}, {0, 3, 4, 5}), (1, 2, 1, 2)
+        )
+
+    def test_permanent_probe(self):
+        self.assertTrue(matches({"net": 1.0}, {"net": 1.000001}))
+        self.assertFalse(matches({"net": 1.0}, {"net": 1.001}))
+        self.assertFalse(matches({"net": 1.0}, {"net": 1.0, "control": 0}))
+        for seed in (1917, 7093):
+            required = job(seed).requires
+            self.assertEqual({p.parent.name for p in required}, set(candidates(seed)))
+            self.assertEqual(len(required), 11)
+
     def test_disjoint_questions(self):
         seen = set()
         for split, count in COUNTS.items():

@@ -1,7 +1,7 @@
 """Aggregate only completed matched-map measurements and verified weight transplants."""
 
 from dataclasses import asdict
-from statistics import mean
+from statistics import correlation, mean
 
 from inquiry import cases
 from loop_tasks import SOURCE, puzzles
@@ -111,6 +111,8 @@ def results():
             "| Scan | Selected six | Weakest six | Random six | Repeated six | Largest six |",
             "|---|---:|---:|---:|---:|---:|",
         ]
+        ranks = []
+        reference = read(ROOT / "1917/localize.json")["damage"]
         for seed in SEEDS:
             for split in ("localize", "recheck"):
                 path = ROOT / str(seed) / f"{split}.json"
@@ -124,12 +126,30 @@ def results():
                     for name in ("top", "weak", "random", "recurrent", "norm")
                 ]
                 title = "First set" if split == "localize" else "Replication"
+                damage = scan["damage"]
+                order = sorted(range(len(damage)), key=lambda i: -damage[i])[:6]
+                overlap = len(set(order).intersection(selected["top"]))
+                stability = correlation(reference, damage, method="ranked")
+                magnitude = correlation(scan["norms"], damage, method="ranked")
+                ranks.append(
+                    f"| {title} · {seed} | {', '.join(map(str, order))} | {overlap} | {stability:.2f} | {magnitude:.2f} |"
+                )
                 notes.append(
                     f"| {title} · {seed} | "
                     + " | ".join(f"{v:.3f}" for v in values)
                     + " |"
                 )
-        notes.append("")
+        notes += [
+            "",
+            "### Do the same blocks matter on a new scan?",
+            "",
+            "These rankings are descriptive. The weight edits use the original selection throughout. Overlap counts the original six blocks recovered. Spearman correlations compare the effect ranking across all 26 blocks with the first scan and with each run’s own weight update magnitudes.",
+            "",
+            "| Scan | Six largest effects | Overlap | First scan | Update size |",
+            "|---|---|---:|---:|---:|",
+            *ranks,
+            "",
+        ]
     questions = {split: puzzles(split) for split in SPLITS}
     rows = {}
     for key, label, folder in sources():

@@ -17,6 +17,17 @@ Seed 1917 selected blocks 13, 7, 12, 8, 9, 6 in order of the measured effect. Th
 | First set · 7093 | 0.590 | 0.000 | 0.316 | 0.253 | 0.544 |
 | Replication · 7093 | 0.587 | 0.009 | 0.347 | 0.151 | 0.555 |
 
+### Do the same blocks matter on a new scan?
+
+These rankings are descriptive. The weight edits use the original selection throughout. Overlap counts the original six blocks recovered. Spearman correlations compare the effect ranking across all 26 blocks with the first scan and with each run’s own weight update magnitudes.
+
+| Scan | Six largest effects | Overlap | First scan | Update size |
+|---|---|---:|---:|---:|
+| First set · 1917 | 13, 7, 12, 8, 9, 6 | 6 | 1.00 | 0.70 |
+| Replication · 1917 | 13, 12, 7, 14, 8, 9 | 5 | 0.97 | 0.65 |
+| First set · 7093 | 13, 12, 9, 14, 8, 6 | 5 | 0.73 | 0.37 |
+| Replication · 7093 | 13, 12, 9, 14, 11, 8 | 4 | 0.64 | 0.26 |
+
 All scores are out of 320 pairs except six moves, which is out of 64. Missed counts stable teacher successes lost by the student.
 
 | Model | Original wording | Changed wording | Stable | Six moves stable | Missed |
