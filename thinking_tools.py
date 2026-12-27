@@ -146,10 +146,75 @@ def job(name):
     )
 
 
-def results():
+def repeats(r):
+    from research_mcp import CARDS
+
+    lines = r["history"].splitlines()
+    return r["facts"] and len(lines) == 2 and lines[0] == lines[1] and lines[0] in CARDS
+
+
+def transitions():
     from followups import row, wins
 
     lines = []
+    for name in ("teacher", *(n for seed in SEEDS for n in students(seed))):
+        folder = ROOT / name
+        marker = folder / ("setup.json" if name == "teacher" else "complete.json")
+        if not marker.is_file():
+            continue
+        if read(marker) != config(name):
+            raise ValueError("Changed action audit")
+        baseline = direct(name)
+        for word in WORDS:
+            path = folder / word / "independent.json"
+            if not path.is_file():
+                continue
+            active = read(path)
+            validate(active, baseline[word, "independent"], "independent")
+            for tag, items in (
+                ("Direct", baseline[word, "independent"]),
+                ("Deliberating", active),
+            ):
+                a = items["rows"]
+                lines.append(
+                    row(
+                        "120B" if name == "teacher" else NAMES[name],
+                        word,
+                        tag,
+                        sum(r.get("first_action") == "malformed" for r in a),
+                        len(wins(a, "facts")),
+                        sum(repeats(r) for r in a),
+                        len(wins(a, "web")),
+                        len(wins(a)),
+                        len(wins(a, paired=True)),
+                        sum(not r["done"] for r in a),
+                    )
+                )
+    if not lines:
+        return []
+    return [
+        "### Where do interactive tool calls break down?",
+        "",
+        "Each row tracks 24 complete trials under the same three-action rule. Direct allows 24 tokens per action. Deliberating enables thinking with a 768-token limit. A malformed first action uses a recognized command with invalid syntax or argument. Repeat counts two identical returns of the requested catalog card. This spends both available calls. The model sees the returned records at each step. A pair requires both threshold directions to be correct. Cut counts unfinished responses. Individual panels appear as they finish, with the separate reading comparisons below once both templates are complete.",
+        "",
+        "| Model | Template | Mode | Malformed first | Card | Repeat | Month | Exact | Pairs | Cut |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
+def results():
+    from history_study import results as history_results
+
+    return transitions() + complete_results() + history_results()
+
+
+def complete_results():
+    from followups import row, wins
+
+    lines = []
+    readings = []
     refs = {}
     for name in ("teacher", *(n for seed in SEEDS for n in students(seed))):
         marker = (
@@ -166,6 +231,21 @@ def results():
             hits = wins(actions)
             before = wins(base[word, "independent"]["rows"])
             reading = wins(measured[word, "supplied"]["rows"])
+            prior = wins(base[word, "supplied"]["rows"])
+            readings.append(
+                row(
+                    "120B" if name == "teacher" else NAMES[name],
+                    word,
+                    len(prior),
+                    len(wins(base[word, "supplied"]["rows"], paired=True)),
+                    len(reading),
+                    len(wins(measured[word, "supplied"]["rows"], paired=True)),
+                    len(reading - prior),
+                    len(prior - reading),
+                    len(reading - hits),
+                    len(hits - reading),
+                )
+            )
             if name == "teacher":
                 refs[word] = (long["digest"], hits, reading)
             if refs[word][0] != long["digest"]:
@@ -198,6 +278,14 @@ def results():
         "| Model | Template | Direct | Card | Month | Decide | Pairs | Gained | Lost | Miss | Read | Read miss | Cut | Tokens |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
+        "",
+        "### What changes when both records are supplied?",
+        "",
+        "Each model receives both records in the prompt and makes one decision. Gained and Lost compare deliberating to direct reading. Read only and Interactive only compare reading to interactive search under deliberation. They count differences in decisions on the identical questions.",
+        "",
+        "| Model | Template | Direct | Direct pairs | Deliberating | Deliberating pairs | Gained | Lost | Read only | Interactive only |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *readings,
         "",
     ]
 

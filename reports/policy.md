@@ -580,6 +580,35 @@ Count the same successful decisions across all four descriptions, any of the fou
 | Lookup transplant · 1917 | 0 | 14 | 0 | 5 |
 | Random transplant · 1917 | 0 | 0 | 0 | 0 |
 
+### Where do interactive tool calls break down?
+
+Each row tracks 24 complete trials under the same three-action rule. Direct allows 24 tokens per action. Deliberating enables thinking with a 768-token limit. A malformed first action uses a recognized command with invalid syntax or argument. Repeat counts two identical returns of the requested catalog card. This spends both available calls. The model sees the returned records at each step. A pair requires both threshold directions to be correct. Cut counts unfinished responses. Individual panels appear as they finish, with the separate reading comparisons below once both templates are complete.
+
+| Model | Template | Mode | Malformed first | Card | Repeat | Month | Exact | Pairs | Cut |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | Name | Direct | 0 | 24 | 3 | 21 | 15 | 4 | 0 |
+| 120B | Name | Deliberating | 8 | 16 | 14 | 1 | 1 | 0 | 1 |
+| 120B | Prose | Direct | 0 | 24 | 22 | 2 | 2 | 0 | 0 |
+| 120B | Prose | Deliberating | 0 | 24 | 23 | 0 | 0 | 0 | 0 |
+
+### Does deliberation help with actual tool calls?
+
+We rerun the original example and prose instructions on the same 24 research tasks, with the same server, evidence, parser and three-action limit. Direct allows 24 tokens per response. The remaining scores use deliberation with 768 per response. Gains and losses compare decisions with each model’s own direct result. Miss and Read miss count the deliberating teacher’s correct decisions lost with and without retrieval, respectively. Pairs require both threshold variants. Cut counts incomplete interactive cases. Tokens averages all generated tokens per independent task, including intermediate calls.
+
+| Model | Template | Direct | Card | Month | Decide | Pairs | Gained | Lost | Miss | Read | Read miss | Cut | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | Name | 15 | 16 | 1 | 1 | 0 | 0 | 14 | – | 18 | – | 1 | 468 |
+| 120B | Prose | 2 | 24 | 0 | 0 | 0 | 0 | 2 | – | 13 | – | 0 | 577 |
+
+### What changes when both records are supplied?
+
+Each model receives both records in the prompt and makes one decision. Gained and Lost compare deliberating to direct reading. Read only and Interactive only compare reading to interactive search under deliberation. They count differences in decisions on the identical questions.
+
+| Model | Template | Direct | Direct pairs | Deliberating | Deliberating pairs | Gained | Lost | Read only | Interactive only |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | Name | 18 | 6 | 18 | 7 | 4 | 4 | 18 | 1 |
+| 120B | Prose | 18 | 6 | 13 | 5 | 4 | 9 | 13 | 0 |
+
 ## Do more reasoning tokens help?
 
 We select 16 complete projects, eight per evaluation set, using fixed random seeds after inspecting the first set’s aggregate teacher scores. The comparison balances the direction of the goal and whether the irrelevant report points to the same winner. We score saved direct responses for every available model. Deliberating rows appear when all 192 new responses are available. Both the mode and output cap change, from 16 direct tokens to 768 with deliberation. This diagnostic reuses prompts. Misses compare against the teacher in the corresponding mode.

@@ -178,6 +178,8 @@ def plan():
     from dispatch_study import trained as lookup_edit
     from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
+    from history_study import job as history_job
+    from history_study import students as history_students
     from operand_controls import jobs as operand_controls
     from operand_controls import student_jobs as decision_checks
     from operand_order import jobs as order_jobs
@@ -323,6 +325,9 @@ def plan():
                             for k in ("joint", "mentor", "thin", "thinmentor")
                         ]
                         fixed.extend(reasoning_job(n) for n in first_checks)
+                        if seed == SEEDS[0]:
+                            fixed.append(history_job("teacher"))
+                        fixed.extend(history_job(n) for n in history_students(seed))
                         fixed.extend(
                             condition_edits(
                                 seed, ("mentor", "random", "direct", "oracle")
