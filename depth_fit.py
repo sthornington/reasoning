@@ -5,6 +5,7 @@ from statistics import mean
 from string import ascii_uppercase
 from types import SimpleNamespace
 
+import route_shift
 from depth_exchange import batches, checked, directory
 from distill_answers import store
 from host_snapshot import fingerprint
@@ -28,6 +29,7 @@ FINAL = "depth_final"
 ARMS = {
     "mapped": "Deliberating answers",
     "quick": "Direct answers",
+    **route_shift.ARMS,
     "shared": "Deliberating answers, repeated training",
     "weak": "Deliberating answers, weak window",
     "key": "Answer keys",
@@ -111,6 +113,8 @@ def params(seed, arm):
         )
         if arm in INTERNAL:
             info["internal"] = description(assignments(rows, arm))
+        if arm in route_shift.ARMS:
+            info["rewrite"] = route_shift.description(rows, arm)
         if arm in MEMORY:
             info["memory"] = memory_description(lessons(rows, arm))
     return info
@@ -145,6 +149,11 @@ def train(seed, arm):
     engine, fp = load_checked(source(seed))
     if fp != info["source"]:
         raise ValueError("Wrong depth source")
+    training_rows = (
+        route_shift.training(engine.tok, rows, arm, info["rewrite"], SETTINGS["epochs"])
+        if arm in route_shift.ARMS
+        else rows * SETTINGS["epochs"]
+    )
     engine.model.requires_grad_(False)
     before = replay(engine, info)
     name = model(seed, arm)
@@ -165,7 +174,7 @@ def train(seed, arm):
             with guidance(engine, info, rows) as auxiliary:
                 merges = fit(
                     engine,
-                    rows * config.epochs,
+                    training_rows,
                     config,
                     adapter_layers=[],
                     extra_adapters=adapters,
