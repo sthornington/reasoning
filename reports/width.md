@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 02:24 UTC-05:00, **build-narrow_1917_5120_energy** was running or queued. The last dispatch had 4 completed steps, 32 eligible including the current step, and 234 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 02:34 UTC-05:00, **sub-free-sum_1917_contrast** was running or queued. The last dispatch had 9 completed steps, 40 eligible including the current step, and 238 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 ## Does narrowing preserve previous successes?
 
@@ -12,8 +12,35 @@ Each row requires an exported checkpoint, a separate reload and a parameter fing
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Parent · 1917 | 3.222 | 6.444 | 272 | 0 | 141 | 0 | 108 | 0 | 42.8 | 6.71 |
 | Context · 5120 · 1917 | 2.448 | 4.895 | 272 | 11 | 73 | 77 | 93 | 18 | 34.8 | 5.20 |
+| Energy · 5120 · 1917 | 2.448 | 4.895 | 268 | 12 | 80 | 68 | 94 | 17 | 34.6 | 5.20 |
 
 Recovery uses the same 1,920 examples, batch order and query/value adapter rank. Keys use exact targets. Distillation puts half the loss on the same targets and half on the full output distribution of the 3.22B parent at temperature two. This isolates self-distillation during compression.
+
+## Can subtraction be repaired without adding weights?
+
+Seed 1917 solved 38 of 48 two-step subtraction problems before narrowing and 4 after the context cut. The energy ranking at identical size solved 13 of 48. Of the 34 earlier successes lost to the context cut, 34 ended with a wrong integer. In 32 the first digit was wrong, including 19 with the last digit still right.
+
+A shop sells notebooks on two days. Changing Tuesday’s sales by ten should affect the inventory after Tuesday and leave Monday’s balance unchanged. On 32 calibration families we temporarily replace one narrowed feed-forward output with the parent block’s output on the same input. We measure whether the correct tens digit gains ground over the other possible digit, subtracting the shift on the Monday controls. A larger positive change is better.
+
+The six selected blocks are 25, 20, 21, 22, 24, 18, numbered from zero. The table tests all six together on 48 independent families. The parent column shows how much the margin changes with every original block restored. These are changes in logit differences under a fixed response prefix. They measure sensitivity to the changed digit. The free answers below test whether the model can actually calculate the result.
+
+| Seed | Full parent | Selected six | Random six | Weakest six |
+|---|---:|---:|---:|---:|
+| 1917 | +6.993 | +6.525 | +2.324 | -1.888 |
+
+A ridge fit on 128 separate families predicts the missing parent output from retained channels at the answer position. Only six down projections change, with no extra parameters. The control fits use the same number of observations. Each candidate is saved, reloaded and scored without access to its parent.
+
+The new questions are about hiking distances. Each column requires both variants correct on 96 pairs. A stable family requires both Sunday answers to change correctly and both Saturday answers to stay correct. The test with changes of one kilometer probes transfer beyond the ten-unit changes used for discovery. Every response has a 12-token cap.
+
+| Model | Ten · change | Ten · fixed | Ten · stable | One · change | One · fixed | One · stable |
+|---|---:|---:|---:|---:|---:|---:|
+| Parent · 1917 | 89 | 96 | 89 | 77 | 96 | 77 |
+| Narrowed · 1917 | 15 | 94 | 14 | 21 | 95 | 21 |
+
+| Model | Prior subtraction / 48 | All prior / 283 | Archive / 120 | Routes / 320 |
+|---|---:|---:|---:|---:|
+| Parent · 1917 | 38 | 141 | 108 | 272 |
+| Narrowed · 1917 | 4 | 73 | 93 | 272 |
 
 ## Fresh comparisons with the 120B teacher
 

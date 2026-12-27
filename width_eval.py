@@ -27,8 +27,8 @@ def evaluate_exact(engine, questions, path):
     return scores(read(path), questions)
 
 
-def screen(name):
-    engine, identity = load_checked(name)
+def screen(name, checked=None):
+    engine, identity = load_checked(name) if checked is None else checked
     info = read(LAB / name / "export.json")
     dest = ROOT / name
     dest.mkdir(exist_ok=True, parents=True)

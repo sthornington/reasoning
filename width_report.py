@@ -15,6 +15,7 @@ from rolling_tasks import KINDS, panel
 from route_report import routes
 from route_transfer import SPLITS
 from skills_probe import digest
+from subtraction_report import results as subtraction
 from teacher_report import paired_questions, scores
 from training_sets import sets
 from width_study import METHODS, ROOT, SEEDS, WIDTHS, label, parent, read
@@ -226,6 +227,7 @@ def results():
         "Recovery uses the same 1,920 examples, batch order and query/value adapter rank. Keys use exact targets. Distillation puts half the loss on the same targets and half on the full output distribution of the 3.22B parent at temperature two. This isolates self-distillation during compression.",
         "",
     ]
+    doc += subtraction()
     tests = confirmation()
     if tests:
         doc += [

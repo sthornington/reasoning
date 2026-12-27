@@ -61,6 +61,40 @@ def sources():
             yield f"{seed}/{arm}", f"{TITLES[arm]} · {seed}", ROOT / str(seed) / arm
 
 
+def repeatability(rows):
+    """Rows are paired across the same maps. Both seeds must pass both phrasings."""
+    if "teacher" not in rows or "base" not in rows:
+        return []
+
+    def hits(key):
+        return {k for k, v in rows[key][1].items() if v}
+
+    base = hits("base")
+    teacher = hits("teacher")
+    lines = []
+    for key, name in [("plain", "Single pass"), *TITLES.items()]:
+        ids = [f"{seed}/{key}" for seed in SEEDS]
+        if not all(key in rows for key in ids):
+            continue
+        left, right = map(hits, ids)
+        shared = left & right
+        lines.append(
+            f"| {name} | {len(shared)} | {len(shared - base)} | {len(base - shared)} | {len(shared & teacher)} | {len(teacher - shared)} |"
+        )
+    if not lines:
+        return []
+    return [
+        "",
+        "### Which successes survive both training runs?",
+        "",
+        "Both seeds must solve both starting points under both phrasings. Shared gains count new successes relative to the starting student. A failure in either seed counts as a loss. These runs use identical maps, so they test sensitivity to training variation. The 120B reference has a strict one-token limit.",
+        "",
+        f"| Updates | Shared / {len(rows['base'][1])} | Shared gains | Parent losses | Teacher retained / {len(teacher)} | Teacher missed |",
+        "|---|---:|---:|---:|---:|---:|",
+        *lines,
+    ]
+
+
 def results():
     notes = [
         "## Moving the routing skill into one pass",
@@ -183,4 +217,4 @@ def results():
             "|---|---:|---:|---:|---:|",
             *guards,
         ]
-    return notes + [""]
+    return notes + repeatability(rows) + [""]

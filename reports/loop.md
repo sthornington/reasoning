@@ -14,6 +14,8 @@ Seed 1917 selected blocks 13, 7, 12, 8, 9, 6 in order of the measured effect. Th
 |---|---:|---:|---:|---:|---:|
 | First set · 1917 | 0.597 | 0.010 | 0.320 | 0.439 | 0.547 |
 | Replication · 1917 | 0.647 | 0.018 | 0.364 | 0.406 | 0.611 |
+| First set · 7093 | 0.590 | 0.000 | 0.316 | 0.253 | 0.544 |
+| Replication · 7093 | 0.587 | 0.009 | 0.347 | 0.151 | 0.555 |
 
 All scores are out of 320 pairs except six moves, which is out of 64. Missed counts stable teacher successes lost by the student.
 
@@ -30,6 +32,13 @@ All scores are out of 320 pairs except six moves, which is out of 64. Missed cou
 | Weakest six · 1917 | 96 | 59 | 46 | 0 | 37 |
 | Other twenty · 1917 | 195 | 130 | 119 | 0 | 11 |
 | Single pass · 7093 | 250 | 214 | 211 | 1 | 1 |
+| All updates · 7093 | 252 | 217 | 212 | 4 | 2 |
+| Selected six · 7093 | 198 | 168 | 155 | 3 | 6 |
+| Random six · 7093 | 136 | 95 | 83 | 0 | 21 |
+| Repeated six · 7093 | 213 | 157 | 147 | 0 | 5 |
+| Largest six · 7093 | 192 | 147 | 134 | 2 | 11 |
+| Weakest six · 7093 | 88 | 60 | 42 | 0 | 40 |
+| Other twenty · 7093 | 193 | 144 | 135 | 0 | 5 |
 
 Changes count whole stable pairs, resampled within distance for 5,000 bootstrap draws. Comparisons are exploratory.
 
@@ -41,6 +50,12 @@ Changes count whole stable pairs, resampled within distance for 5,000 bootstrap 
 | Repeated six · 1917 to selected six | 27 | 17 | +3.1 | -0.9 to +7.2 |
 | Largest six · 1917 to selected six | 16 | 4 | +3.8 | +1.2 to +6.6 |
 | Weakest six · 1917 to selected six | 100 | 4 | +30.0 | +25.3 to +34.7 |
+| All updates · 7093 to selected six | 7 | 64 | -17.8 | -22.5 to -13.4 |
+| Single pass · 7093 to selected six | 12 | 68 | -17.5 | -22.5 to -12.8 |
+| Random six · 7093 to selected six | 76 | 4 | +22.5 | +17.8 to +27.2 |
+| Repeated six · 7093 to selected six | 24 | 16 | +2.5 | -1.2 to +6.2 |
+| Largest six · 7093 to selected six | 21 | 0 | +6.6 | +4.1 to +9.4 |
+| Weakest six · 7093 to selected six | 114 | 1 | +35.3 | +30.6 to +40.0 |
 
 Every loss counts an earlier success of the starting student, regardless of gains on other examples.
 
@@ -56,6 +71,28 @@ Every loss counts an earlier success of the starting student, regardless of gain
 | Weakest six · 1917 | 139 | 4 | 110 | 4 |
 | Other twenty · 1917 | 140 | 7 | 107 | 7 |
 | Single pass · 7093 | 138 | 10 | 112 | 3 |
+| All updates · 7093 | 132 | 13 | 109 | 8 |
+| Selected six · 7093 | 143 | 5 | 108 | 6 |
+| Random six · 7093 | 140 | 4 | 110 | 4 |
+| Repeated six · 7093 | 143 | 3 | 112 | 3 |
+| Largest six · 7093 | 140 | 5 | 104 | 10 |
+| Weakest six · 7093 | 143 | 1 | 109 | 5 |
+| Other twenty · 7093 | 137 | 9 | 113 | 0 |
+
+### Which successes survive both training runs?
+
+Both seeds must solve both starting points under both phrasings. Shared gains count new successes relative to the starting student. A failure in either seed counts as a loss. These runs use identical maps, so they test sensitivity to training variation. The 120B reference has a strict one-token limit.
+
+| Updates | Shared / 320 | Shared gains | Parent losses | Teacher retained / 75 | Teacher missed |
+|---|---:|---:|---:|---:|---:|
+| Single pass | 194 | 155 | 3 | 74 | 1 |
+| All updates | 194 | 155 | 3 | 71 | 4 |
+| Selected six | 129 | 92 | 5 | 63 | 12 |
+| Random six | 70 | 32 | 4 | 46 | 29 |
+| Weakest six | 42 | 6 | 6 | 35 | 40 |
+| Repeated six | 124 | 84 | 2 | 67 | 8 |
+| Largest six | 112 | 76 | 6 | 55 | 20 |
+| Other twenty | 113 | 74 | 3 | 64 | 11 |
 
 ## Where to repeat
 

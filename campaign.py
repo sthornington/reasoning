@@ -112,12 +112,19 @@ def core_plan():
 def plan():
     from extended_study import extended_plan
     from rolling_study import next_panel
+    from subtraction import jobs as sub_tasks
 
     # Put early teacher comparisons near the candidates they test. After round
     # one, alternate rolling panels with fixed studies, then continue on new data.
     wave = list(next_panel())
     index = int(wave[0].key.split("-")[1])
-    fixed = list(core_plan()) + list(extended_plan())
+    fixed = []
+    for job in core_plan():
+        fixed.append(job)
+        for seed in SEEDS:
+            if job.key == f"screen-narrow_{seed}_5120_energy":
+                fixed.extend(sub_tasks(seed))
+    fixed.extend(extended_plan())
     if index < 2:
         target = f"screen-narrow_{SEEDS[index]}_5120_energy_keys"
         offset = next(i + 1 for i, job in enumerate(fixed) if job.key == target)

@@ -7,10 +7,24 @@ import torch
 from torch import nn
 
 from loop_tasks import puzzles
+from route_report import repeatability
 from route_transfer import groups, replace_outputs, transplant
 
 
 class RouteTests(unittest.TestCase):
+    def test_seed_intersection(self):
+        def row(*hits):
+            return ("", {i: int(i in hits) for i in range(6)})
+
+        rows = {
+            "teacher": row(0, 1, 2),
+            "base": row(1, 2),
+            "1917/plain": row(0, 1, 3, 4),
+        }
+        self.assertFalse(repeatability(rows))
+        rows["7093/plain"] = row(0, 1, 3, 5)
+        self.assertIn("| Single pass | 3 | 2 | 1 | 2 | 1 |", repeatability(rows))
+
     def test_controlled_wording(self):
         a, b = puzzles("route"), puzzles("route_changed")
         self.assertEqual(len(a), 640)
