@@ -14,8 +14,47 @@ STATE = Path(".local/queue-check.json")
 TIMER = "reason-watch.timer"
 
 
+def precision_workers():
+    """Resume a single-slot worker only when all inputs for its run are ready."""
+    from bit_cpu import INPUT, ORDER, PARTS, d, path
+
+    if not INPUT.is_file():
+        return
+    for label, arms, flag, prerequisites in (
+        (
+            "cpu-bit",
+            ORDER,
+            [],
+            (d.patch.DONE, d.e.DONE, d.b.FOLDER.parent / "confirmed.json"),
+        ),
+        ("cpu-order", tuple(d.SORTED), ["--ordered"], (d.order.job().marker,)),
+        ("cpu-selection", tuple(d.SELECTED), ["--selected"], (d.response.MARKER,)),
+    ):
+        if not all(p.is_file() and p.stat().st_size for p in prerequisites):
+            continue
+        outputs = [path(arm, part) for part in PARTS for arm in arms]
+        missing = next(
+            (p for p in outputs if not p.is_file() or not p.stat().st_size), None
+        )
+        if missing is not None:
+            yield (
+                label,
+                [
+                    "--property=MemoryMax=6G",
+                    "--property=Nice=12",
+                    "--setenv=CUDA_VISIBLE_DEVICES=",
+                    "/usr/bin/python3",
+                    "-u",
+                    "bit_cpu.py",
+                    *flag,
+                ],
+                missing,
+            )
+
+
 def jobs():
     # Only restart the established workflows. The marker is each workflow's final result.
+    yield from precision_workers()
     cpu = ROOT / "cognition/relay/compact_1917_joint/wording"
     evidence = ROOT / "policy/condition/cpu-edits"
     tools = ROOT / "public/cpu-route-tools"
@@ -167,6 +206,20 @@ def inspect(now, state):
     for job, command, marker in jobs():
         if active(job):
             running.append(job)
+            if job.startswith("cpu-"):
+                last = max(
+                    (
+                        p.stat().st_mtime
+                        for p in (
+                            marker.with_suffix(".partial"),
+                            marker.with_suffix(".log"),
+                        )
+                        if p.exists()
+                    ),
+                    default=now,
+                )
+                if now - last >= 1200:
+                    review.append(job + " has no recent responses")
             if job in ("route-tools", "route-smaller") and not marker.exists():
                 latest = max(p.stat().st_mtime for p in marker.parent.rglob("*.json"))
                 if now - latest >= 1200:
@@ -192,6 +245,11 @@ def inspect(now, state):
                 waiting.append((job, command))
     launched = []
     for job, command in waiting:
+        if job.startswith("cpu-"):
+            from memory_watch import GIB, available
+
+            if available() < 27 * GIB or any(j.startswith("cpu-") for j in launched):
+                continue
         # Transient unit names prevent duplicates. Never terminate a running process.
         result = subprocess.run(
             [

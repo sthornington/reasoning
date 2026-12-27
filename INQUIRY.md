@@ -12,6 +12,15 @@ All five files occupy 1,228,004,352 bytes each. The 42.8% reduction from the 2,1
 
 **The first answer test went in the opposite direction from the error measure.** On 180 repeated short routes, grouping by activation energy improved exact replies from 10 to 18. It kept six, lost four and added 12. All 18 were six-step questions. It solved no complete group of three starts. Of the 39 successes of the Q4 reference, aligned Q2 kept four and the energy order kept 11. The latter still lost 28 Q4 successes. This is a three-token CPU test on reused development families. It cannot establish general reasoning gains or match the teacher’s deliberation budget.
 
+Grouping channels by similar output weights reduced activity-weighted error by 1.14% but scored eight exact replies. It kept five successes from aligned Q2 and gained three. The two ways of sorting shared only three correct replies. Weight error alone would have ranked them in the wrong order on this panel.
+
+| Same 180 routes | Exact | Q4 successes kept /39 | Q4 successes lost | Complete triples /60 |
+|---|---:|---:|---:|---:|
+| Q4 reference | 39 | 39 | 0 | 2 |
+| Aligned Q2 | 10 | 4 | 35 | 0 |
+| Activation energy | 18 | 11 | 28 | 0 |
+| Weight profiles | 8 | 2 | 37 | 0 |
+
 The [next test](ACTIVATIONS.md#should-every-layer-use-the-same-ordering) lets each layer choose an order using the response to one changed clue. Controls target the overall output or shuffle the choices across layers.
 
 ## What survived the 1.96B cut in live use?

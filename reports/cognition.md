@@ -1095,9 +1095,11 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | repeat | Shuffled Q2 | 1,228,004,352 | – | 11 | 176 | 11 | 0 | 1 | 0 | 10 |
 | repeat | 3.43B Q4 reference | 2,146,507,680 | – | 39 | 180 | 39 | 2 | 18 | 2 | 19 |
 | repeat | Activation energy | 1,228,004,352 | – | 18 | 180 | 18 | 0 | 0 | 0 | 18 |
+| repeat | Weight profiles | 1,228,004,352 | – | 8 | 180 | 8 | 0 | 1 | 0 | 7 |
 | fresh | Aligned Q2 | 1,228,004,352 | – | 12 | 180 | 12 | 0 | 0 | 0 | 12 |
 | fresh | Four mapped | 1,254,546,432 | – | 18 | 180 | 18 | 0 | 0 | 0 | 18 |
 | fresh | Four weak | 1,254,546,432 | – | 13 | 180 | 13 | 0 | 0 | 0 | 13 |
+| fresh | Four random | 1,254,546,432 | – | 8 | 180 | 8 | 0 | 0 | 0 | 8 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
@@ -1110,9 +1112,11 @@ How often did two or three different correct answers follow a change to one inst
 | repeat | Shuffled Q2 | 1 | 0 | 0 | 0 |
 | repeat | 3.43B Q4 reference | 7 | 2 | 8 | 0 |
 | repeat | Activation energy | 2 | 0 | 0 | 0 |
+| repeat | Weight profiles | 0 | 0 | 0 | 0 |
 | fresh | Aligned Q2 | 1 | 0 | 0 | 0 |
 | fresh | Four mapped | 3 | 0 | 0 | 0 |
 | fresh | Four weak | 2 | 0 | 0 | 0 |
+| fresh | Four random | 1 | 0 | 0 | 0 |
 
 Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
 
@@ -1125,8 +1129,11 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | repeat | 3.43B Q4 reference | Aligned Q2 | 4 | 35 | 6 | -16.11 | -22.22 to -10.00 |
 | repeat | 3.43B Q4 reference | Four mapped | 7 | 32 | 11 | -11.67 | -17.22 to -6.67 |
 | repeat | Aligned Q2 | Activation energy | 6 | 4 | 12 | +4.44 | +0.56 to +8.33 |
+| repeat | Aligned Q2 | Weight profiles | 5 | 5 | 3 | -1.11 | -3.33 to +1.11 |
+| repeat | Activation energy | Weight profiles | 3 | 15 | 5 | -5.56 | -8.89 to -1.67 |
 | fresh | Aligned Q2 | Four mapped | 12 | 0 | 6 | +3.33 | +1.11 to +5.56 |
 | fresh | Four weak | Four mapped | 12 | 1 | 6 | +2.78 | +0.00 to +5.56 |
+| fresh | Four random | Four mapped | 8 | 0 | 10 | +5.56 | +2.78 to +8.89 |
 
 Which Q4 answers survived lower precision? Only examples solved by the full Q4 file count here. The last two columns compare against aligned Q2 on that subset. The depth breakdown is exploratory.
 
@@ -1138,6 +1145,7 @@ Which Q4 answers survived lower precision? Only examples solved by the full Q4 f
 | repeat | Four random | 39 | 3 | 0 | 0 | 3 | 0 | 1 |
 | repeat | Shuffled Q2 | 39 | 5 | 0 | 0 | 5 | 3 | 2 |
 | repeat | Activation energy | 39 | 11 | 0 | 0 | 11 | 8 | 1 |
+| repeat | Weight profiles | 39 | 2 | 0 | 0 | 2 | 0 | 2 |
 
 ## Why do logic decisions still fail?
 

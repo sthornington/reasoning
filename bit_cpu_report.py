@@ -126,6 +126,7 @@ def report():
             ("order-placebo", "order-contrast"),
             ("order-random", "order-energy"),
             ("order-energy", "order-spread"),
+            ("order-energy", "order-profile"),
         ):
             if {before, after} <= trials.keys():
                 changes.append(
