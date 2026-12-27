@@ -37,7 +37,7 @@ NAMES = {
     "strong-iq_guided_7093": "Guided teacher and student · seed 2",
     "strong-iq_guided_verified_7093": "Guided successes and student · seed 2",
     "deliberate": "120B with 768-token budget",
-    "student_budget": "3B before · 768-token budget",
+    "student_guided_budget": "3B before · native instructions · 768 tokens",
 }
 
 
@@ -111,11 +111,27 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     ch = challenge()
+    protocol_notes = []
+    failed = ROOT / "student_budget" / "pairs.json"
+    if failed.exists() and all(not r["pred"].strip() for r in load(failed)["rows"]):
+        protocol_notes.append(
+            "The first 768-token student run omitted the model’s default reasoning-format instructions. All 512 extracted final answers were empty. This run cannot establish reasoning ability. The repeat uses the native format instructions and the same questions and cap."
+        )
     for name, title in NAMES.items():
         path = result(name, "pairs")
         if not path.exists():
             continue
-        binary, parts = paired_questions(ch, scores(load(path), ch))
+        data = load(path)
+        checked = scores(data, ch)
+        if name == "student_guided_budget":
+            blank = sum(not r["pred"].strip() for r in data["rows"])
+            unfinished = sum(not r["done"] for r in data["rows"])
+            protocol_notes.append(
+                f"The repeat had {blank} empty extracted answers out of 512, including {unfinished} unfinished generations."
+            )
+            if blank == len(ch):
+                continue
+        binary, parts = paired_questions(ch, checked)
         right = {k for k, v in binary.items() if v}
         if name in ("teacher", "deliberate"):
             ref = right
@@ -126,6 +142,8 @@ def report():
         counts.extend([len(right), len(ref - right), len(right - ref)])
         lines.append(f"| {title} | " + " | ".join(map(str, counts)) + " |")
     lines += [
+        "",
+        *protocol_notes,
         "",
         "## Teaching material",
         "",

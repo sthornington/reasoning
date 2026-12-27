@@ -41,6 +41,7 @@ Each of twelve exhibits has two questions with opposite inequalities. The model 
 | Supplied | 3B Q6 with search training | Given | Given | 16 | 4 | 6 | 4 |
 | Staged | 120B | 0 | 0 | 0 | 0 | — | — |
 | Staged | 3B Q6 | 2 | 2 | 1 | 0 | 0 | 0 |
+| Staged | 3B Q6 with search training | 2 | 2 | 1 | 0 | 0 | 0 |
 
 ## Maths with and without a calculator
 
@@ -53,9 +54,11 @@ The two student training conditions each use 1,536 arithmetic examples and the s
 | Fresh | 120B | 134 | 168 | 117 | 117 | — | — |
 | Fresh | Before training | 6 | 0 | 0 | 0 | 128 | 117 |
 | Fresh | Plans · 1917 | 8 | 97 | 191 | 191 | 128 | 0 |
+| Fresh | Answers · 1917 | 66 | 0 | 0 | 0 | 90 | 117 |
 | Hard | 120B | 154 | 108 | 100 | 100 | — | — |
 | Hard | Before training | 9 | 0 | 0 | 0 | 145 | 100 |
 | Hard | Plans · 1917 | 51 | 115 | 192 | 192 | 105 | 0 |
+| Hard | Answers · 1917 | 101 | 0 | 0 | 0 | 60 | 100 |
 
 ## Harmless wording and appropriate abstention
 

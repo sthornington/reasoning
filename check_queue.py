@@ -34,7 +34,7 @@ def jobs():
         yield (
             "student-budget",
             ["./torch-run", "student_budget.py"],
-            ROOT / "student_budget/pairs.json",
+            ROOT / "student_guided_budget/pairs.json",
         )
     for arm in ("program", "varied"):
         label = f"iq_{arm}_7093"

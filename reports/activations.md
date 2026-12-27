@@ -65,6 +65,17 @@ At 7.attn, head 6 has the largest signed discovery effect. Head 22 is the quiet 
 | Variant · quiet 22 | -0.017 | +0.007 | -0.023 | -0.053 to +0.007 | 0/48 | 0/96 |
 | Variant · matched 12 | -0.036 | -0.001 | -0.036 | -0.060 to -0.012 | 0/48 | 0/96 |
 
+## Do two heads work together?
+
+This exploratory check swaps heads 6 and 27 together. The comparison swaps 6 with norm control 12. Interaction is the combined effect minus the sum of the individual effects. Nonzero values can arise from downstream nonlinearities. All results reuse the replication cases.
+
+| Wording | Heads | Combined effect | Sum of individuals | Interaction | 95% interval | Flips /48 |
+|---|---|---:|---:|---:|---:|---:|
+| Familiar | 6 + 27 | +1.382 | +0.655 | +0.727 | +0.194 to +1.410 | 6 |
+| Familiar | 6 + 12 | +0.426 | +0.411 | +0.014 | -0.038 to +0.062 | 1 |
+| Variant | 6 + 27 | +1.458 | +1.348 | +0.111 | -0.082 to +0.314 | 6 |
+| Variant | 6 + 12 | +0.230 | +0.174 | +0.055 | +0.017 to +0.092 | 0 |
+
 ## Direct changes to the weights
 
 Each arm starts from the intact checkpoint. Zero removes one head's output contribution. Up multiplies it by 1.25. Both choices and citations must be right on each of 48 new pairs per wording. Losses and gains are counted against the unedited model across all three versions. The reasoning and search columns count correct answers and show the number of earlier successes lost in parentheses. No candidate is written back to the original checkpoint.
@@ -78,8 +89,40 @@ Each arm starts from the intact checkpoint. Zero removes one head's output contr
 | Peak Up | 21 | 14 | 32 | 1 | 2 | 45 (−1) | 39 (−0) |
 | Matched Up | 22 | 13 | 32 | 0 | 1 | 45 (−1) | 38 (−0) |
 
+## Does training move the signal?
+
+This exploratory replay holds the prompts and selected sites fixed. Both checkpoints learned the same actions. One saw a single correction phrase and the other saw eight. Effects are signed differences in logits. The last column requires correct decisions with report numbers on all answers to each of 48 further pairs.
+
+| Training | Wording | Leading block | Other block | Quiet block | Peak head | Complete pairs |
+|---|---|---:|---:|---:|---:|---:|
+| Single | familiar | +2.787 | +1.887 | +0.066 | +0.400 | 21 |
+| Varied | familiar | +2.467 | +1.730 | +0.038 | +0.366 | 25 |
+| Single | variant | +3.326 | +2.348 | +0.136 | +0.210 | 13 |
+| Varied | variant | +2.534 | +2.040 | +0.147 | +0.215 | 30 |
+
 ## Rotation verification
 
 The initial GPU run stopped at the orthogonality check. The container enables reduced-precision TF32 for float32 matrix products. The revised calculation checks orthogonality in double precision. An independent CPU check used the student's real layer-7 weights and synthetic attention patterns. Its maximum relative output error across three orientations was 1.5e-08. This tests the algebra. We report effects on real prompts separately when the complete BF16 comparison finishes.
+
+## Can a rotation concentrate the signal?
+
+We learn one axis from how the leading head changes when the corrected value crosses the comparison point. We rotate the corresponding value projection and all four output projections sharing it. In exact arithmetic, the two rotations cancel. A linear decision rule has an equivalent rule in the new basis. This tests how much useful variation fits in one coordinate.
+
+Shares measure the fraction of squared interaction signal in that coordinate. Background uses ordinary activations. The strongest original coordinate and the aligned axis are selected on the discovery families. The random axis uses a fixed seed. Rotation changes and one-column removal changes count different top tokens across all 144 prompts, first against the original and then against the rotated model. A nonzero rotation count signals a precision confound. Pair counts require both correct initial tokens out of 24 changing decisions.
+
+| Basis | Discovery share | Replication share | Background share | Rotation changes | Removal changes | Pairs before removal | Pairs after |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | 10.59% | 8.73% | 0.61% | 0 | 2 | 10 | 9 |
+| Random | 0.03% | 0.14% | 0.59% | 0 | 1 | 10 | 10 |
+| Aligned | 87.05% | 80.53% | 3.60% | 0 | 7 | 10 | 9 |
+
+## Does the signal depend on context at this site?
+
+This exploratory follow-up holds the receiving prompt fixed. We add the activation change from a different comparison context at the same site. If a plain digit signal works equally well, the later network may do the context-dependent processing. A difference suggests the signal already depends on context. An artificial combination can be unfamiliar to the model. This reuses the 24 replication families.
+
+| Site | Original change | Imported change | Difference | 95% interval |
+|---|---:|---:|---:|---:|
+| 0.mlp | +4.719 | +4.724 | -0.005 | -0.026 to +0.013 |
+| 7.attn | +2.607 | +0.348 | +2.259 | +1.491 to +3.104 |
 
 [Compare with removing whole layers](reports/inquiry.md) · [Check unaided reasoning and tool use](reports/cognition.md)

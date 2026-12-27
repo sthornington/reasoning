@@ -14,12 +14,16 @@ Each column requires both variants correct on 64 pairs. The score for a date pai
 | 3B before | 6 | 0 | 2 | 2 | 10 | 150 | 2 |
 | Verified keys | 6 | 0 | 2 | 3 | 11 | 149 | 2 |
 | Varied corrections | 6 | 0 | 2 | 4 | 12 | 148 | 2 |
+| Varied corrections · seed 2 | 6 | 0 | 1 | 3 | 10 | 149 | 1 |
 | Raw teacher | 6 | 0 | 3 | 2 | 11 | 150 | 3 |
 | Final answers only | 6 | 0 | 2 | 2 | 10 | 150 | 2 |
+| Teacher successes | 6 | 0 | 5 | 3 | 14 | 149 | 5 |
 | Keys · Q6_K | 7 | 0 | 3 | 0 | 10 | 151 | 3 |
 | Keys · Q4_K_M | 5 | 0 | 1 | 3 | 9 | 150 | 1 |
 | Keys · Q3_K_M | 5 | 1 | 2 | 1 | 9 | 151 | 2 |
 | 120B with 768-token budget | 64 | 64 | 64 | 64 | 256 | 0 | 0 |
+
+The first 768-token student run omitted the model’s default reasoning-format instructions. All 512 extracted final answers were empty. This run cannot establish reasoning ability. The repeat uses the native format instructions and the same questions and cap.
 
 ## Teaching material
 
@@ -42,12 +46,16 @@ Each column covers 24 organizations. Complete requires all five versions correct
 | 3B before | 0 | 0 | 0 | 0 | 12 | 0 | 2 | 3 |
 | Verified keys | 21 | 24 | 24 | 23 | 21 | 20 | 1 | 1 |
 | Varied corrections | 18 | 20 | 21 | 21 | 18 | 13 | 1 | 1 |
+| Varied corrections · seed 2 | 18 | 18 | 23 | 23 | 18 | 10 | 2 | 2 |
 | Raw teacher | 0 | 0 | 0 | 0 | 13 | 0 | 1 | 2 |
 | Final answers only | 0 | 0 | 0 | 0 | 21 | 0 | 1 | 1 |
+| Teacher successes | 13 | 9 | 19 | 15 | 17 | 2 | 0 | 0 |
 | Keys · Q6_K | 20 | 24 | 24 | 23 | 21 | 20 | 1 | 1 |
 | Keys · Q4_K_M | 19 | 23 | 23 | 22 | 21 | 18 | 1 | 1 |
 | Keys · Q3_K_M | 22 | 24 | 12 | 23 | 21 | 12 | 1 | 1 |
 | 120B guided | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 |
+| 3B before · guided | 0 | 0 | 0 | 0 | 5 | 0 | 9 | 10 |
+| Guided teacher, direct student | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 |
 
 ## Unseen products and prompts
 
@@ -59,12 +67,27 @@ Each column covers 80 organizations. Complete requires all five versions correct
 | 3B before | 0 | 0 | 0 | 0 | 49 | 0 | 14 | 13 |
 | Verified keys | 37 | 37 | 47 | 35 | 47 | 0 | 19 | 16 |
 | Varied corrections | 51 | 58 | 11 | 35 | 55 | 5 | 10 | 10 |
+| Varied corrections · seed 2 | 50 | 56 | 13 | 39 | 52 | 7 | 13 | 11 |
 | Raw teacher | 0 | 0 | 0 | 0 | 52 | 0 | 7 | 9 |
 | Final answers only | 0 | 0 | 0 | 0 | 46 | 0 | 20 | 17 |
+| Teacher successes | 2 | 1 | 3 | 2 | 53 | 0 | 10 | 10 |
 | Keys · Q6_K | 37 | 38 | 48 | 36 | 47 | 0 | 19 | 16 |
 | Keys · Q4_K_M | 40 | 37 | 54 | 39 | 43 | 0 | 23 | 20 |
 | Keys · Q3_K_M | 45 | 39 | 0 | 40 | 43 | 0 | 22 | 19 |
 | 120B guided | 0 | 0 | 0 | 0 | 49 | 0 | 13 | 0 |
+| 3B before · guided | 0 | 0 | 0 | 0 | 0 | 0 | 54 | 49 |
+
+## New wording after the correction study
+
+Each column covers 80 organizations. Complete requires all five versions correct. A miss means the model failed where the teacher passed, counting individual versions. We report misses against the original instructions and the more explicit search instructions separately. On tasks where the teacher cannot start a search, its success count is a weak standard.
+
+| Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Missed vs direct | Missed vs guided |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Verified keys | 68 | 62 | 31 | 54 | 70 | 21 | — | 4 |
+| Varied corrections | 66 | 64 | 13 | 58 | 70 | 8 | — | 1 |
+| Varied corrections · seed 2 | 64 | 66 | 24 | 58 | 66 | 17 | — | 6 |
+| 120B guided | 0 | 0 | 0 | 0 | 22 | 0 | — | 0 |
+| 3B before · guided | 0 | 0 | 0 | 0 | 0 | 0 | — | 22 |
 
 ## Deployment cost and regression checks
 
@@ -75,8 +98,10 @@ All rows in this table use the same dense architecture with 3,221,978,112 parame
 | 3B before | 6.444 | 395 | 49 | — |
 | Verified keys | 6.444 | 406 | 203 | — |
 | Varied corrections | 6.444 | 404 | 210 | — |
+| Varied corrections · seed 2 | 6.444 | 399 | 210 | — |
 | Raw teacher | 6.444 | 383 | 52 | — |
 | Final answers only | 6.444 | 409 | 46 | — |
+| Teacher successes | 6.444 | 399 | 61 | — |
 | Keys · Q6_K | 2.813 | 407 | 206 | 34.7 |
 | Keys · Q4_K_M | 2.144 | 378 | 213 | 29.1 |
 | Keys · Q3_K_M | 1.779 | 365 | 167 | 26.1 |
