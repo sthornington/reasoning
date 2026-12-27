@@ -272,6 +272,8 @@ We present each state independently. With no records the model should request a 
 | Gain only · 1917 | New wording | 0 | 0 | 0 | 0 | 43 | 48 | 46 | 41 | 0 |
 | Random keys · 1917 | Training | 48 | 48 | 47 | 47 | 0 | 0 | 0 | 0 | 0 |
 | Random keys · 1917 | New wording | 47 | 48 | 2 | 2 | 1 | 0 | 44 | 39 | 0 |
+| 2.45B source · 7093 | Training | 0 | 0 | 0 | 0 | 44 | 2 | 0 | 0 | 0 |
+| 2.45B source · 7093 | New wording | 0 | 0 | 0 | 0 | 43 | 48 | 46 | 41 | 0 |
 
 The teacher can give unreliable training guidance. In the one-token training pass its first token matched the expected action on 96/96 FACT, 12/96 WEB, 0/96 YES, 96/96 NO. The two panels differ in both content and wording. This comparison cannot isolate which difference mattered.
 
@@ -309,6 +311,9 @@ First words on the new wording show which action the model tried, regardless of 
 | Random keys · 1917 | Nothing | 96 | 0 | 0 | 0 | 0 |
 | Random keys · 1917 | Card | 0 | 96 | 0 | 0 | 0 |
 | Random keys · 1917 | Both | 0 | 0 | 18 | 174 | 0 |
+| 2.45B source · 7093 | Nothing | 0 | 0 | 0 | 96 | 0 |
+| 2.45B source · 7093 | Card | 0 | 0 | 0 | 96 | 0 |
+| 2.45B source · 7093 | Both | 0 | 0 | 0 | 192 | 0 |
 
 ### Which change accounts for the gain?
 
@@ -351,6 +356,7 @@ Lost counts individual successes of the unedited student that the edit breaks. R
 | Mapped keys · 1917 | 2.448 | 4.895 | 111 | 0 | 97 | 0 | 274 | 2 | 34.6 | 5.19 |
 | Gain only · 1917 | 2.448 | 4.895 | 105 | 3 | 104 | 1 | 266 | 8 | 34.9 | 5.19 |
 | Random keys · 1917 | 2.448 | 4.895 | 108 | 3 | 91 | 3 | 270 | 3 | 34.7 | 5.19 |
+| 2.45B source · 7093 | 2.448 | 4.895 | 107 | 0 | 101 | 0 | 262 | 0 | 33.8 | 5.19 |
 | Argument conditional stop · 1917 | 2.448 | 4.895 | 108 | 2 | 102 | 0 | 271 | 4 | 34.2 | 5.20 |
 
 ### Do tool decisions survive export and quantization?

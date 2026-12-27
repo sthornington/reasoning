@@ -119,6 +119,62 @@ def validate(name, seed, arm, identity):
         raise ValueError("Changed condition edit")
 
 
+def preservation():
+    from evidence_policy import ROOT as policies
+    from evidence_policy import TESTS, rollup
+    from loop_tasks import puzzles
+    from subtraction_report import hiking_families
+    from teacher_report import paired_questions, scores
+    from training_sets import sets
+    from width_report import grounded
+    from width_study import ROOT as width
+
+    def solved(name):
+        original = []
+        for tag in TESTS:
+            rows = read(policies / name / f"{tag}.json")["rows"]
+            original.append(rollup(tag, rows)["all"])
+        qs = puzzles("fresh")
+        return [
+            {k for k, v in d.items() if v}
+            for d in (
+                *original,
+                hiking_families(policies / name, "hike-")[0],
+                scores(read(width / name / "previous.json"), sets()["dev"]),
+                grounded(width / name / "decisions.json", "dev"),
+                paired_questions(qs, scores(read(width / name / "fresh.json"), qs))[0],
+            )
+        ]
+
+    baselines = {}
+    lines = []
+    for seed, name, title in students():
+        if not (policies / name / "complete.json").exists():
+            continue
+        actual = solved(name)
+        if name == source(seed):
+            baselines[seed] = actual
+            cells = [str(len(a)) for a in actual]
+        else:
+            cells = [
+                f"{len(a - b)} / {len(b - a)}"
+                for a, b in zip(actual, baselines[seed], strict=True)
+            ]
+        lines.append(f"| {title} | " + " | ".join(cells) + " |")
+    if not lines:
+        return []
+    return [
+        "### What did the edit cost the reader?",
+        "",
+        "The starting row gives absolute scores for the verified-answer student. Each other row counts gains / losses relative to that same checkpoint. The first two tests each require twelve correct decisions per project. The remaining four reuse development tasks. No gain cancels a loss in a different skill.",
+        "",
+        "| Model | New wording / 48 | Reordered / 48 | Hiking / 192 | Reason / 283 | Archive / 120 | Routes / 320 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
 def results():
     rows = measurements()
     if not rows:
@@ -138,7 +194,11 @@ def results():
         "",
         "### Do saved weight edits change decisions?",
         "",
-        "Mapped and random gains rescale the corresponding columns of the attention output projections. Separate rank-eight edits learn the teacher’s first action on 256 training prompts using its direct or deliberating answers. Random heads receive the same deliberating labels. Answer keys provide a control. The fits share the prompts for which both teacher modes returned an action. We verify the original weights after rollback and repeat the measurement after loading each saved model. These edits preserve file size.",
+        "The first mapped and random gains rescale the corresponding columns of the attention output projections by 20% in the selected directions. The 5% follow-up was motivated by losses on the initial test and reuses those examples.",
+        "",
+        "The lookup transplant moves the difference learned at 32 heads from a 2.45B student into the 2.63B reader. All 26 unedited output matrices must match exactly. The donor trained on fictional two-step searches. Its control trained on the same examples at random heads in the same layers. The combined versions add the learned difference to the reader after its 20% change, including overlapping columns. These edits use no further training.",
+        "",
+        "Separate rank-eight edits learn the teacher’s first action on 256 training prompts using its direct or deliberating answers. Random heads receive the same deliberating labels. Answer keys provide a control. The fits share the prompts for which both teacher modes returned an action. We verify the original weights after rollback and repeat the measurement after loading each saved model. These edits preserve file size.",
         "",
     ]
     if all(file("teacher", "fit", m).exists() for m in MODES):
@@ -168,4 +228,4 @@ def results():
                 "",
             ]
         )
-    return out
+    return out + preservation()

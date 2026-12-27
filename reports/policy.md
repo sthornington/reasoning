@@ -36,6 +36,10 @@ Each set has 48 projects. Each score through All requires both variants correct,
 | Key, smaller step · 1917 | 41 | 37 | 43 | 44 | 36 | 48 | 29 | 41 | 23 | 13 | 0 |
 | Probabilities, larger step · 1917 | 47 | 48 | 1 | 0 | 0 | 48 | 0 | 47 | 0 | 0 | 0 |
 | Combined directions · 1917 | 43 | 47 | 33 | 37 | 9 | 48 | 7 | 43 | 7 | 1 | 0 |
+| Mapped gain · 1917 | 47 | 48 | 38 | 46 | 44 | 48 | 43 | 47 | 34 | 0 | 0 |
+| Random gain · 1917 | 39 | 32 | 37 | 46 | 46 | 48 | 37 | 39 | 19 | 20 | 0 |
+| Mapped 5% · 1917 | 46 | 40 | 42 | 47 | 46 | 48 | 44 | 46 | 32 | 8 | 0 |
+| Lookup transplant · 1917 | 47 | 44 | 32 | 46 | 44 | 48 | 43 | 47 | 24 | 4 | 0 |
 
 What did the model do on the 96 individual prompts that needed a lookup? Only an exact call earns credit. Wrong fetch includes a malformed argument. Other includes truncations.
 
@@ -52,6 +56,10 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | Key, smaller step · 1917 | 87 | 2 | 7 | 0 | 0 |
 | Probabilities, larger step · 1917 | 94 | 2 | 0 | 0 | 0 |
 | Combined directions · 1917 | 89 | 2 | 5 | 0 | 0 |
+| Mapped gain · 1917 | 94 | 2 | 0 | 0 | 0 |
+| Random gain · 1917 | 86 | 2 | 8 | 0 | 0 |
+| Mapped 5% · 1917 | 93 | 2 | 1 | 0 | 0 |
+| Lookup transplant · 1917 | 94 | 2 | 0 | 0 | 0 |
 
 The first six columns count teacher successes missed by each student. The final three count projects that only the student got right. A low miss count is meaningful only when the teacher itself succeeds.
 
@@ -67,6 +75,10 @@ The first six columns count teacher successes missed by each student. The final 
 | Key, smaller step · 1917 | 6 | 11 | 0 | 3 | 6 | 1 | 25 | 11 | 23 |
 | Probabilities, larger step · 1917 | 1 | 0 | 4 | 7 | 1 | 1 | 0 | 12 | 0 |
 | Combined directions · 1917 | 5 | 1 | 1 | 7 | 5 | 1 | 7 | 12 | 7 |
+| Mapped gain · 1917 | 1 | 0 | 1 | 1 | 1 | 0 | 37 | 12 | 33 |
+| Random gain · 1917 | 8 | 16 | 1 | 2 | 8 | 0 | 32 | 11 | 18 |
+| Mapped 5% · 1917 | 2 | 8 | 0 | 1 | 2 | 0 | 38 | 12 | 31 |
+| Lookup transplant · 1917 | 1 | 4 | 1 | 2 | 1 | 0 | 38 | 12 | 23 |
 
 Gains and losses describe the first method relative to the second. The intervals resample projects with all their variants together. They are exploratory and unadjusted for multiple comparisons. A zero-width interval on identical results cannot establish equivalence.
 
@@ -112,6 +124,10 @@ Gains and losses describe the first method relative to the second. The intervals
 | Key, smaller step · 1917 | 7 | 0 | 48 | 48 | 31 | 48 | 6 | 7 | 0 | 85 | 0 |
 | Probabilities, larger step · 1917 | 0 | 48 | 46 | 22 | 1 | 48 | 0 | 0 | 0 | 0 | 0 |
 | Combined directions · 1917 | 4 | 7 | 48 | 48 | 24 | 48 | 2 | 4 | 2 | 66 | 0 |
+| Mapped gain · 1917 | 23 | 18 | 48 | 48 | 45 | 48 | 22 | 23 | 16 | 40 | 0 |
+| Random gain · 1917 | 5 | 0 | 48 | 48 | 33 | 48 | 5 | 5 | 0 | 91 | 0 |
+| Mapped 5% · 1917 | 11 | 5 | 48 | 48 | 37 | 48 | 11 | 11 | 5 | 77 | 0 |
+| Lookup transplant · 1917 | 11 | 2 | 48 | 48 | 39 | 48 | 11 | 11 | 2 | 81 | 0 |
 
 What did the model do on the 96 individual prompts that needed a lookup? Only an exact call earns credit. Wrong fetch includes a malformed argument. Other includes truncations.
 
@@ -128,6 +144,10 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | Key, smaller step · 1917 | 24 | 0 | 70 | 0 | 2 |
 | Probabilities, larger step · 1917 | 19 | 0 | 76 | 0 | 1 |
 | Combined directions · 1917 | 25 | 0 | 70 | 0 | 1 |
+| Mapped gain · 1917 | 58 | 0 | 38 | 0 | 0 |
+| Random gain · 1917 | 18 | 0 | 77 | 0 | 1 |
+| Mapped 5% · 1917 | 38 | 0 | 58 | 0 | 0 |
+| Lookup transplant · 1917 | 37 | 0 | 59 | 0 | 0 |
 
 The first six columns count teacher successes missed by each student. The final three count projects that only the student got right. A low miss count is meaningful only when the teacher itself succeeds.
 
@@ -143,6 +163,10 @@ The first six columns count teacher successes missed by each student. The final 
 | Key, smaller step · 1917 | 41 | 48 | 0 | 0 | 41 | 0 | 6 | 0 | 0 |
 | Probabilities, larger step · 1917 | 48 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Combined directions · 1917 | 44 | 41 | 0 | 0 | 44 | 0 | 2 | 0 | 2 |
+| Mapped gain · 1917 | 25 | 30 | 0 | 0 | 25 | 0 | 22 | 0 | 16 |
+| Random gain · 1917 | 43 | 48 | 0 | 0 | 43 | 0 | 5 | 0 | 0 |
+| Mapped 5% · 1917 | 37 | 43 | 0 | 0 | 37 | 0 | 11 | 0 | 5 |
+| Lookup transplant · 1917 | 37 | 46 | 0 | 0 | 37 | 0 | 11 | 0 | 2 |
 
 Gains and losses describe the first method relative to the second. The intervals resample projects with all their variants together. They are exploratory and unadjusted for multiple comparisons. A zero-width interval on identical results cannot establish equivalence.
 
@@ -190,7 +214,11 @@ We select 32 attention heads in eight layers on 12 projects and scale their outp
 
 ### Do saved weight edits change decisions?
 
-Mapped and random gains rescale the corresponding columns of the attention output projections. Separate rank-eight edits learn the teacher’s first action on 256 training prompts using its direct or deliberating answers. Random heads receive the same deliberating labels. Answer keys provide a control. The fits share the prompts for which both teacher modes returned an action. We verify the original weights after rollback and repeat the measurement after loading each saved model. These edits preserve file size.
+The first mapped and random gains rescale the corresponding columns of the attention output projections by 20% in the selected directions. The 5% follow-up was motivated by losses on the initial test and reuses those examples.
+
+The lookup transplant moves the difference learned at 32 heads from a 2.45B student into the 2.63B reader. All 26 unedited output matrices must match exactly. The donor trained on fictional two-step searches. Its control trained on the same examples at random heads in the same layers. The combined versions add the learned difference to the reader after its 20% change, including overlapping columns. These edits use no further training.
+
+Separate rank-eight edits learn the teacher’s first action on 256 training prompts using its direct or deliberating answers. Random heads receive the same deliberating labels. Answer keys provide a control. The fits share the prompts for which both teacher modes returned an action. We verify the original weights after rollback and repeat the measurement after loading each saved model. These edits preserve file size.
 
 Each action column is out of 96. Fetch and Abstain require rejecting the report. Read and Closed require the right winner and citation with one or zero calls left. Claims count unsupported choices. All requires 16 correct responses on a project. Miss and Miss all count individual and complete project successes lost against the deliberating teacher. Gains and losses use the starting student in the same mode. Direct uses 16 tokens and deliberating uses 768. Results are simulated decisions with no live tool calls.
 
@@ -198,6 +226,21 @@ Each action column is out of 96. Fetch and Abstain require rejecting the report.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Starting student · 1917 · direct | 96 | 83 | 91 | 93 | 13 | 0 | 363 | 15 | – | – | 0 | 0 |
 | Mapped gain · 1917 · direct | 96 | 96 | 88 | 89 | 0 | 0 | 369 | 18 | – | – | 16 | 10 |
+| Random gain · 1917 · direct | 95 | 83 | 90 | 92 | 14 | 0 | 360 | 14 | – | – | 1 | 4 |
+| Mapped 5% · 1917 · direct | 96 | 88 | 91 | 93 | 8 | 0 | 368 | 16 | – | – | 7 | 2 |
+| Lookup transplant · 1917 · direct | 96 | 89 | 90 | 91 | 7 | 0 | 366 | 16 | – | – | 6 | 3 |
+
+### What did the edit cost the reader?
+
+The starting row gives absolute scores for the verified-answer student. Each other row counts gains / losses relative to that same checkpoint. The first two tests each require twelve correct decisions per project. The remaining four reuse development tasks. No gain cancels a loss in a different skill.
+
+| Model | New wording / 48 | Reordered / 48 | Hiking / 192 | Reason / 283 | Archive / 120 | Routes / 320 |
+|---|---:|---:|---:|---:|---:|---:|
+| Starting student · 1917 | 28 | 0 | 80 | 89 | 38 | 265 |
+| Mapped gain · 1917 | 14 / 8 | 16 / 0 | 12 / 1 | 9 / 1 | 3 / 14 | 6 / 17 |
+| Random gain · 1917 | 0 / 9 | 0 / 0 | 3 / 26 | 7 / 5 | 0 / 9 | 4 / 8 |
+| Mapped 5% · 1917 | 6 / 2 | 5 / 0 | 2 / 0 | 3 / 1 | 0 / 8 | 3 / 3 |
+| Lookup transplant · 1917 | 9 / 13 | 2 / 0 | 1 / 8 | 2 / 4 | 0 / 0 | 2 / 18 |
 
 ## Does the size of the weight change explain the difference?
 
@@ -307,6 +350,10 @@ The first row for each seed is the starting student. Lost counts individual succ
 | Key, smaller step · 1917 | 94 | 27 | 86 | 9 | 76 | 32 | 271 | 11 | 2.626 | 5.253 | 36.8 | 5.60 |
 | Probabilities, larger step · 1917 | 113 | 7 | 88 | 9 | 85 | 27 | 271 | 8 | 2.626 | 5.253 | 37.2 | 5.60 |
 | Combined directions · 1917 | 106 | 14 | 89 | 8 | 85 | 22 | 271 | 9 | 2.626 | 5.253 | 36.8 | 5.60 |
+| Mapped gain · 1917 | 91 | 29 | 97 | 8 | 27 | 72 | 254 | 28 | 2.626 | 5.253 | 37.0 | 5.60 |
+| Random gain · 1917 | 57 | 62 | 91 | 9 | 29 | 71 | 261 | 19 | 2.626 | 5.253 | 36.9 | 5.60 |
+| Mapped 5% · 1917 | 82 | 38 | 91 | 8 | 30 | 71 | 265 | 19 | 2.626 | 5.253 | 36.7 | 5.60 |
+| Lookup transplant · 1917 | 73 | 47 | 87 | 12 | 38 | 64 | 249 | 33 | 2.626 | 5.253 | 36.3 | 5.60 |
 
 ## Transfer to public research tools
 
@@ -322,18 +369,30 @@ Independent requires the model to choose and use both MCP tools and cite the car
 | Independent | Key · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Within-label shuffle · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Teacher choice · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Mapped gain · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Random gain · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Mapped 5% · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Lookup transplant · 1917 | 3 | 3 | 3 | 1 | 4 | 0 |
 | Supplied | 120B direct | Given | Given | 18 | 6 | — | — |
 | Supplied | 2.63B selected · 1917 | Given | Given | 24 | 12 | 0 | 6 |
 | Supplied | Teacher probabilities · 1917 | Given | Given | 20 | 8 | 0 | 2 |
 | Supplied | Key · 1917 | Given | Given | 23 | 11 | 1 | 6 |
 | Supplied | Within-label shuffle · 1917 | Given | Given | 24 | 12 | 0 | 6 |
 | Supplied | Teacher choice · 1917 | Given | Given | 19 | 7 | 0 | 1 |
+| Supplied | Mapped gain · 1917 | Given | Given | 24 | 12 | 0 | 6 |
+| Supplied | Random gain · 1917 | Given | Given | 23 | 11 | 1 | 6 |
+| Supplied | Mapped 5% · 1917 | Given | Given | 24 | 12 | 0 | 6 |
+| Supplied | Lookup transplant · 1917 | Given | Given | 22 | 10 | 2 | 6 |
 | Staged | 120B direct | 0 | 0 | 0 | 0 | — | — |
 | Staged | 2.63B selected · 1917 | 11 | 11 | 11 | 2 | 0 | 2 |
 | Staged | Teacher probabilities · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
 | Staged | Key · 1917 | 11 | 11 | 11 | 4 | 0 | 4 |
 | Staged | Within-label shuffle · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
 | Staged | Teacher choice · 1917 | 4 | 4 | 4 | 1 | 0 | 1 |
+| Staged | Mapped gain · 1917 | 15 | 15 | 15 | 6 | 0 | 6 |
+| Staged | Random gain · 1917 | 13 | 13 | 13 | 5 | 0 | 5 |
+| Staged | Mapped 5% · 1917 | 13 | 13 | 13 | 5 | 0 | 5 |
+| Staged | Lookup transplant · 1917 | 17 | 17 | 17 | 8 | 0 | 8 |
 
 ## Do more reasoning tokens help?
 
@@ -354,6 +413,10 @@ We select 16 complete projects, eight per evaluation set, using fixed random see
 | Key, smaller step · 1917 · direct | 9 | 16 | 7 | 9 | 5 | 0 | 7 | 0 | 0 |
 | Probabilities, larger step · 1917 · direct | 8 | 7 | 0 | 8 | 0 | 2 | 8 | 0 | 0 |
 | Combined directions · 1917 · direct | 8 | 14 | 1 | 8 | 1 | 2 | 8 | 0 | 0 |
+| Mapped gain · 1917 · direct | 12 | 14 | 12 | 12 | 8 | 0 | 4 | 0 | 0 |
+| Random gain · 1917 · direct | 8 | 14 | 8 | 8 | 4 | 0 | 8 | 0 | 0 |
+| Mapped 5% · 1917 · direct | 10 | 15 | 10 | 10 | 7 | 0 | 6 | 0 | 0 |
+| Lookup transplant · 1917 · direct | 10 | 13 | 10 | 10 | 5 | 0 | 6 | 0 | 0 |
 
 ### Can the model choose correctly but cite the wrong number?
 
@@ -374,6 +437,10 @@ The first five numbers are out of 96 requests. Finished excludes cutoffs. Winner
 | Key, smaller step · 1917 · direct | 96 | 92 | 96 | 0 | 92 | 44 |
 | Probabilities, larger step · 1917 · direct | 96 | 42 | 51 | 1 | 40 | 12 |
 | Combined directions · 1917 · direct | 96 | 83 | 96 | 0 | 83 | 35 |
+| Mapped gain · 1917 · direct | 96 | 94 | 96 | 0 | 94 | 46 |
+| Random gain · 1917 · direct | 96 | 93 | 96 | 0 | 93 | 45 |
+| Mapped 5% · 1917 · direct | 96 | 95 | 96 | 0 | 95 | 47 |
+| Lookup transplant · 1917 · direct | 96 | 93 | 96 | 0 | 93 | 45 |
 
 ### How much of the deliberating teacher survives?
 
@@ -392,6 +459,10 @@ Both student modes are compared with the same teacher allowed 768 tokens. Each f
 | Key, smaller step · 1917 · direct | 90/94 | 90/94 | 9/16 | 14/14 | 7/16 | 9/16 | 3/14 | 11 | 2 |
 | Probabilities, larger step · 1917 · direct | 42/94 | 40/94 | 8/16 | 7/14 | 0/16 | 8/16 | 0/14 | 14 | 0 |
 | Combined directions · 1917 · direct | 82/94 | 82/94 | 8/16 | 13/14 | 1/16 | 8/16 | 1/14 | 13 | 0 |
+| Mapped gain · 1917 · direct | 93/94 | 93/94 | 12/16 | 14/14 | 12/16 | 12/16 | 8/14 | 6 | 0 |
+| Random gain · 1917 · direct | 92/94 | 92/94 | 8/16 | 14/14 | 8/16 | 8/16 | 4/14 | 10 | 0 |
+| Mapped 5% · 1917 · direct | 94/94 | 94/94 | 10/16 | 14/14 | 10/16 | 10/16 | 6/14 | 8 | 1 |
+| Lookup transplant · 1917 · direct | 92/94 | 92/94 | 10/16 | 13/14 | 10/16 | 10/16 | 5/14 | 9 | 0 |
 
 ### Which individual decisions survive?
 
@@ -410,3 +481,7 @@ Each column counts the deliberating teacher’s correct responses retained on th
 | Key, smaller step · 1917 · direct | 20/32 | 16/32 | 30/30 | 32/32 | 28/32 | 32/32 |
 | Probabilities, larger step · 1917 · direct | 19/32 | 32/32 | 19/30 | 11/32 | 10/32 | 32/32 |
 | Combined directions · 1917 · direct | 20/32 | 20/32 | 29/30 | 32/32 | 21/32 | 32/32 |
+| Mapped gain · 1917 · direct | 25/32 | 23/32 | 29/30 | 32/32 | 32/32 | 32/32 |
+| Random gain · 1917 · direct | 19/32 | 14/32 | 29/30 | 32/32 | 31/32 | 32/32 |
+| Mapped 5% · 1917 · direct | 22/32 | 19/32 | 30/30 | 32/32 | 32/32 | 32/32 |
+| Lookup transplant · 1917 · direct | 22/32 | 19/32 | 28/30 | 32/32 | 32/32 | 32/32 |

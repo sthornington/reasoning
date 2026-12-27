@@ -159,7 +159,10 @@ def plan():
     from binding_margin import job as margin_job
     from binding_portable import jobs as portable_jobs
     from condition_map import jobs as condition_maps
+    from condition_study import budgets as condition_budgets
+    from condition_study import edited as condition_model
     from condition_study import edits as condition_edits
+    from condition_study import source as reader
     from condition_study import teacher_job as condition_teacher
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
@@ -179,6 +182,8 @@ def plan():
     from policy_intervention import jobs as policy_scan
     from policy_public import attention as attention_models
     from policy_public import job as public_test
+    from reasoning_guard import job as reasoning_job
+    from reasoning_guard import models as guard_models
     from redistribute import LARGER
     from redistribute import jobs as protection_tasks
     from rolling_study import next_panel
@@ -267,14 +272,31 @@ def plan():
                         fixed.append(boundary_scan(seed))
                         fixed.extend(argument_edits(seed, ("stop",)))
                         fixed.extend(condition_maps(seed))
-                        fixed.extend(condition_edits(seed, ("gain", "control")))
+                        fixed.extend(
+                            condition_edits(seed, ("gain", "control", "small"))
+                        )
+                        fixed.extend(condition_edits(seed, ("graft",)))
+                        fixed.append(boundary_test(reader(seed)))
+                        fixed.append(boundary_test(condition_model(seed, "graft")))
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("BF16",)))
                             fixed.append(condition_teacher())
+                            fixed.append(reasoning_job("teacher"))
                             fixed.append(argument_job("teacher"))
                         fixed.extend(
                             condition_edits(
                                 seed, ("mentor", "random", "direct", "oracle")
+                            )
+                        )
+                        fixed.extend(
+                            condition_edits(
+                                seed,
+                                (
+                                    "placebo",
+                                    "combined",
+                                    "combinedrandom",
+                                    "smallcontrol",
+                                ),
                             )
                         )
                         fixed.extend(argument_edits(seed, ("stopearly", "stoprandom")))
@@ -285,6 +307,10 @@ def plan():
                         fixed.append(argument_scan(seed))
                         fixed.extend(argument_edits(seed, ("teacher", "constant")))
                         fixed.extend(budgets[2:])
+                        fixed.extend(condition_budgets(seed))
+                        for arm in ("gain", "placebo", "combined", "combinedrandom"):
+                            fixed.append(boundary_test(condition_model(seed, arm)))
+                        fixed.extend(reasoning_job(n) for n in guard_models(seed))
                         fixed.extend(
                             evidence_edits(seed, ("keyweak", "explicit", "repeat"))
                         )

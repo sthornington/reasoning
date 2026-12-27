@@ -11,12 +11,14 @@ from condition_study import (
     MODES,
     ROOT,
     SIZE,
+    SMALL,
     check,
     edited,
     file,
     panel,
     source,
 )
+from condition_transfer import GRAFTS, transfer_spec, transplant
 from core_fit import layers_of
 from dispatch_fit import adapter
 from dispatch_probe import by_layer, response
@@ -43,7 +45,7 @@ def targets(direct, deliberating):
     # Identical prompt intersection, including each teacher's mistakes. No
     # filtering on correctness or fallbacks to an externally supplied answer.
     examples = panel("fit")
-    out = {k: [] for k in ARMS if k not in GAINS}
+    out = {k: [] for k in ARMS if k not in GAINS and k not in GRAFTS}
     for q, d, t in zip(examples, direct, deliberating, strict=True):
         if q.uid != d["uid"] or q.uid != t["uid"]:
             raise ValueError("Reordered teacher actions")
@@ -75,7 +77,17 @@ def recipe(seed, arm):
     scan = read(ROOT / str(seed) / "scan.json")
     if scan["meta"] != meta(seed) or arm not in ARMS:
         raise ValueError("Inconsistent site selection")
-    sites = scan["sites"]["random" if arm in ("random", "control") else "selected"]
+    if arm in GRAFTS:
+        return {
+            "source": scan["meta"]["model"],
+            "scan": digest(scan),
+            "seed": seed,
+            "arm": arm,
+            **transfer_spec(seed, arm, scan),
+        }
+    sites = scan["sites"][
+        "random" if arm in ("random", "control", "smallcontrol") else "selected"
+    ]
     by_layer(sites)
     return {
         "source": scan["meta"]["model"],
@@ -84,7 +96,11 @@ def recipe(seed, arm):
         "sites": sites,
         "scan": digest(scan),
         "targets": None if arm in GAINS else digest(supervision()[arm]),
-        "settings": {} if arm in GAINS else SETTINGS,
+        "settings": {"fraction": 0.25}
+        if arm in SMALL
+        else {}
+        if arm in GAINS
+        else SETTINGS,
     }
 
 
@@ -169,20 +185,26 @@ def run(seed, arm):
     if fp != spec["source"]:
         raise ValueError("Wrong source")
     engine.model.requires_grad_(False)
-    modules = {
-        i: layers_of(engine)[i].self_attn.o_proj for i in by_layer(spec["sites"])
-    }
+    touched = set(by_layer(spec["sites"]))
+    if spec.get("gain"):
+        touched.update(by_layer(spec["gain"]))
+    modules = {i: layers_of(engine)[i].self_attn.o_proj for i in sorted(touched)}
     originals = {i: m.weight for i, m in modules.items()}
     name = edited(seed, arm)
     tmp = LAB / (name + ".partial")
     tmp.mkdir(exist_ok=True)
     handles = []
     try:
-        if arm in GAINS:
+        if arm in GRAFTS:
+            transplant(engine, modules, spec)
+            count = 0
+        elif arm in GAINS:
             from argument_edit import scale_weight
             from dispatch_probe import changes
 
             factors = changes(spec["sites"], "cuda")
+            if arm in SMALL:
+                factors = 1 + (factors - 1) * spec["settings"]["fraction"]
             with torch.no_grad():
                 for i, module in modules.items():
                     module.weight = scale_weight(originals[i], factors[i, 0])

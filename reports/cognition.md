@@ -80,3 +80,13 @@ The frozen 120B teacher gets five variants of 24 fictional exhibits. The chat an
 | prefix | lookup | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | prefix | absent | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | prefix | private | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+
+## Does the edit preserve unaided thinking?
+
+This independent check uses 224 new prompts in 112 pairs and 24 interactive games. Each comparison uses the same per-response limit for the 120B teacher and each student. Direct allows 24 tokens and deliberating allows 768. We withhold tools and references. These examples are reserved for evaluation.
+
+Each row except the game has 32 questions and 16 pairs. A small change reverses the answer, and the pair counts only if both are correct. Grid rule uses new 3 by 3 grids and three demonstrations of a square symmetry. It is a synthetic test. In the switch game the model must test two different buttons and operate all three lamps in order. Every game counts as one unit. Cut counts unfinished replies or games. Losses count the teacher’s individual answers and complete units missed by the student on identical cases in the same mode.
+
+Direct comparisons await the teacher run.
+
+Deliberating comparisons await the teacher run.

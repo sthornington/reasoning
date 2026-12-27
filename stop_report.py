@@ -12,6 +12,13 @@ from width_study import SEEDS, read
 
 
 def results(available):
+    from condition_report import students
+
+    available = list(available)
+    for seed, name, title in students():
+        if (ROOT / name / "complete.json").exists():
+            fp = read(LAB / name / "export.json")["digest"]
+            available.append((name, title, fp, seed))
     references = {}
     table = []
     measured = []

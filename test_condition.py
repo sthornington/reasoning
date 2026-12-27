@@ -20,6 +20,7 @@ from condition_study import (
     panel,
     source,
 )
+from condition_transfer import GRAFTS, compose
 from evidence_policy import ACTIONS, all_sets
 from width_study import SEEDS
 
@@ -139,6 +140,25 @@ class ConditionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evaluate(fake, "teacher", "changed", "fit", "deliberating")
 
+    def test_transplant_preserves_shared_columns_and_checks_donor(self):
+        import torch
+
+        base = torch.arange(12, dtype=torch.float32).reshape(2, 6)
+        donor = base.clone()
+        donor[:, 2:4] += 3
+        ones = torch.ones(3)
+        self.assertTrue(torch.equal(compose(base, donor, [1], ones, 2), donor))
+        gain = torch.tensor([1.2, 0.8, 1.0])
+        expected = base * gain.repeat_interleave(2)
+        expected[:, 2:4] += 3
+        torch.testing.assert_close(compose(base, donor, [1], gain, 2), expected)
+        with self.assertRaises(ValueError):
+            compose(base, donor, [2], gain, 2)
+        with self.assertRaises(ValueError):
+            compose(base, base, [1], ones, 2)
+        with self.assertRaises(ValueError):
+            compose(base[:, :4], donor, [1], ones, 2)
+
     def test_queue_training_has_no_test_dependency(self):
         from campaign import plan
         from policy_public import models
@@ -158,5 +178,6 @@ class ConditionTests(unittest.TestCase):
                 )
                 for mode in ("direct", "deliberating"):
                     self.assertEqual(
-                        file("teacher", "fit", mode) in train.requires, arm not in GAINS
+                        file("teacher", "fit", mode) in train.requires,
+                        arm not in GAINS and arm not in GRAFTS,
                     )

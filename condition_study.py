@@ -6,6 +6,7 @@ import time
 from functools import lru_cache
 from itertools import product
 
+from condition_transfer import GRAFTS
 from evidence_policy import ACTIONS, LIMIT, RULE, Decision
 from evidence_policy import ROOT as POLICY
 from extended_study import LIMIT as LONG
@@ -24,9 +25,11 @@ SETS = {
     "fit": (16, 23718, ("summer", "winter"), ("spring", "fall")),
     "test": (24, 23986, ("morning", "evening"), ("noon", "midnight")),
 }
-GAINS = {"gain": "Mapped gain", "control": "Random gain"}
+SMALL = {"small": "Mapped 5%", "smallcontrol": "Random 5%"}
+GAINS = {"gain": "Mapped gain", "control": "Random gain", **SMALL}
 ARMS = {
     **GAINS,
+    **{k: v[0] for k, v in GRAFTS.items()},
     "mentor": "Deliberating labels",
     "random": "Random heads",
     "direct": "Direct labels",
@@ -135,6 +138,10 @@ def evaluate(engine, name, identity, split, mode):
     )
     n = len(data["rows"])
     size = 24 if mode == "deliberating" else 48
+    if mode == "deliberating" and name != "teacher":
+        from extended_study import BATCH
+
+        size = BATCH
     for start in range(n, len(items), size):
         group = items[start : start + size]
         t = time.monotonic()
@@ -168,6 +175,9 @@ def teacher(engine=None):
         raise ValueError("Expected direct teacher")
     if not job("teacher").marker.is_file():
         run("teacher", engine=engine)
+    from reasoning_guard import run as test_reasoning
+
+    test_reasoning("teacher", engine)
     try:
         for split in ("fit", "test"):
             for mode in MODES:
@@ -199,7 +209,11 @@ def edits(seed, arms):
     for arm in arms:
         name = edited(seed, arm)
         deps = (ROOT / str(seed) / "scan.json",)
-        if arm not in GAINS:
+        if arm in GRAFTS:
+            from dispatch_study import trained as donor
+
+            deps += (LAB / donor(seed, GRAFTS[arm][1]) / "dispatch.json",)
+        elif arm not in GAINS:
             deps += tuple(file("teacher", "fit", m) for m in MODES)
         yield Work(
             "condition-edit-" + name,
@@ -216,6 +230,18 @@ def edits(seed, arms):
         yield job(name)
 
 
+def budgets(seed):
+    from campaign import Work
+
+    for name in (source(seed), edited(seed, "mentor")):
+        yield Work(
+            "condition-long-" + name,
+            ROOT / name / "long.json",
+            ("./torch-run", "condition_study.py", name, "--long"),
+            (ROOT / name / "complete.json", file("teacher", "test", "deliberating")),
+        )
+
+
 def candidates(seed):
     return [edited(seed, k) for k in ARMS]
 
@@ -226,7 +252,9 @@ if __name__ == "__main__":
         "name",
         choices=["teacher"] + [n for s in SEEDS for n in [source(s), *candidates(s)]],
     )
-    name = p.parse_args().name
+    p.add_argument("--long", action="store_true")
+    args = p.parse_args()
+    name = args.name
     if name == "teacher":
         teacher()
     else:
@@ -239,6 +267,17 @@ if __name__ == "__main__":
             from condition_edit import verify
 
             verify(name, engine, identity)
+        if args.long:
+            from extended_study import configure
+
+            configure(engine)
+            evaluate(engine, name, identity, "test", "deliberating")
+            if fingerprint(engine.model) != identity:
+                raise RuntimeError("Source changed")
+            write(
+                ROOT / name / "long.json", {"model": identity, "test": protocol("test")}
+            )
+            raise SystemExit(0)
         evaluate(engine, name, identity, "test", "direct")
         if is_edit:
             from policy_eval import evaluate as retention

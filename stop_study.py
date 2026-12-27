@@ -166,12 +166,14 @@ def evaluate(engine, name, identity):
 
 def job(name):
     from campaign import Work
+    from evidence_policy import ROOT as policies
 
+    base = policies if name.startswith("policy_") else ARGUMENTS
     return Work(
         f"boundary-{name}",
         ROOT / name / "complete.json",
         ("./torch-run", "stop_study.py", name),
-        (ARGUMENTS / name / "complete.json",),
+        (base / name / "complete.json",),
     )
 
 

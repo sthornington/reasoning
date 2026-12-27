@@ -1,0 +1,231 @@
+"""Fresh off-tool retention test for the report and tool edits at equal answer caps."""
+
+import argparse
+import itertools
+import random
+from functools import lru_cache
+
+from cognition import DIRECT, GAME, OUT, game_prompt, play, puzzles
+from condition_study import edited, source
+from dispatch_study import trained as lookup
+from extended_study import BATCH, LIMIT, configure
+from host_snapshot import fingerprint
+from infer import path_for
+from inquiry import write
+from rolling_tasks import KINDS, panel
+from route_transfer import load_checked
+from skills_probe import LAB, Case, digest
+from teacher_report import paired_questions, scores
+from width_study import SEEDS, parent, read
+
+ROOT = OUT / "retention"
+MODES = {"direct": 24, "deliberating": LIMIT}
+
+
+def models(seed):
+    return {
+        parent(seed): "3.22B parent",
+        lookup(seed, "keys"): "2.45B lookup",
+        source(seed): "2.63B reader",
+        edited(seed, "gain"): "Mapped gain",
+        edited(seed, "small"): "Mapped 5%",
+        edited(seed, "graft"): "Lookup transplant",
+        edited(seed, "combined"): "Lookup and gain",
+        edited(seed, "mentor"): "Deliberating labels",
+    }
+
+
+def layouts():
+    rng = random.Random(540132)
+    return [
+        (keys, "".join(mapping), "".join(rng.sample("123", 3)))
+        for keys in ("DEF", "MNO", "STU", "VWX")
+        for mapping in itertools.permutations("123")
+    ]
+
+
+def grids():
+    # Eight square symmetries. Every demonstration has nine distinct symbols,
+    # so that no two symmetries agree on the observed input.
+    rng = random.Random(778287)
+
+    def display(s):
+        return "/".join(s[i : i + 3] for i in range(0, 9, 3))
+
+    def draw():
+        return "".join(rng.sample("012345678", 9))
+
+    rules = (
+        "012345678",
+        "630741852",
+        "876543210",
+        "258147036",
+        "210543876",
+        "678345012",
+        "036147258",
+        "852741630",
+    )
+    for i, perm in enumerate(rules * 2):
+
+        def transform(s, perm=perm):
+            return "".join(s[int(x)] for x in perm)
+
+        demos = [draw() for _ in range(3)]
+        start = draw()
+        j = rng.randrange(9)
+        changed = start[:j] + "9" + start[j + 1 :]
+        stem = "Infer the shared transformation of each 3 by 3 grid. Slashes separate rows. Give only the transformed grid.\n"
+        stem += "".join(
+            f"{display(x)} becomes {display(transform(x))}\n" for x in demos
+        )
+        for bit, x in enumerate((start, changed)):
+            yield Case(
+                f"rule-{i}-{bit}",
+                "rule",
+                stem + display(x) + " becomes",
+                display(transform(x)),
+            )
+
+
+@lru_cache(maxsize=1)
+def questions():
+    items = panel(316190, "eval", {k: 4 for k in KINDS})
+    items.extend(Case(f"{k}-{uid}", k, q, a) for k, uid, q, a in puzzles(935139, 16))
+    items.extend(grids())
+    if (
+        len(items) != 224
+        or len({q.prompt for q in items}) != len(items)
+        or len({q.uid for q in items}) != len(items)
+    ):
+        raise ValueError("Duplicate reasoning question")
+    return items
+
+
+def metadata(identity, mode):
+    game = layouts()
+    templates = [
+        game_prompt("DEF", s, "312") for s in ("", "first\n", "first\nsecond\n")
+    ]
+    return {
+        "model": identity,
+        "mode": mode,
+        "limit": MODES[mode],
+        "digest": digest(questions()),
+        "game": digest((GAME, game, templates)),
+        "system": DIRECT,
+    }
+
+
+def validate(record, identity, mode):
+    if any(record[k] != v for k, v in metadata(identity, mode).items()):
+        raise ValueError("Changed reasoning guard")
+    answers = scores(record, questions())
+    pairs, groups = paired_questions(questions(), answers)
+    games = record["games"]
+    if [g["uid"] for g in games] != [str(i) for i in range(len(layouts()))] or any(
+        g["correct"] and (not g["done"] or len(set(g["moves"])) != 2) for g in games
+    ):
+        raise ValueError("Incomplete play")
+    return answers, pairs, groups
+
+
+class Batched:
+    def __init__(self, engine, size):
+        self.engine = engine
+        self.size = size
+
+    def generate(self, prompts, budget):
+        return [
+            answer
+            for j in range(0, len(prompts), self.size)
+            for answer in self.engine.generate(prompts[j : j + self.size], budget)
+        ]
+
+
+def evaluate(engine, name, identity, mode):
+    path = ROOT / name / f"{mode}.json"
+    if path.exists():
+        validate(read(path), identity, mode)
+        return
+    info = metadata(identity, mode)
+    limit = info["limit"]
+    runner = Batched(engine, 24 if name == "teacher" else BATCH)
+    pending = path.with_suffix(".partial")
+    state = read(pending) if pending.exists() else {**info, "rows": []}
+    qs = questions()
+    n = len(state["rows"])
+    if any(state[k] != v for k, v in info.items()) or [
+        r["uid"] for r in state["rows"]
+    ] != [q.uid for q in qs[:n]]:
+        raise ValueError("Inconsistent partial guard")
+    for j in range(n, len(qs), runner.size):
+        batch = qs[j : j + runner.size]
+        results = runner.generate([(DIRECT, q.prompt) for q in batch], limit)
+        for q, (text, length, done) in zip(batch, results, strict=True):
+            pred = text.strip() if done else ""
+            state["rows"].append(
+                {
+                    "uid": q.uid,
+                    "domain": q.domain,
+                    "done": done,
+                    "length": length,
+                    "pred": pred,
+                    "correct": done and pred.casefold() == q.answer.casefold(),
+                }
+            )
+        write(pending, state)
+        print(name, mode, len(state["rows"]), flush=True)
+    state["games"] = play(runner, layouts(), budget=limit)
+    validate(state, identity, mode)
+    write(path, state)
+
+
+def run(name, engine=None):
+    if name == "teacher":
+        from teach_large import LargeTeacher
+
+        if engine is None:
+            engine = LargeTeacher(context=1536, memory_fraction=0.695)
+        identity = path_for(name).name
+    else:
+        if engine is not None:
+            raise ValueError("Only share teacher")
+        engine, identity = load_checked(name)
+    if engine.thinking:
+        raise ValueError("Expected direct engine first")
+    try:
+        evaluate(engine, name, identity, "direct")
+        if name == "teacher":
+            engine.thinking = True
+        else:
+            configure(engine)
+        evaluate(engine, name, identity, "deliberating")
+    finally:
+        if name == "teacher":
+            engine.thinking = False
+    if name != "teacher" and fingerprint(engine.model) != identity:
+        raise RuntimeError("Model changed")
+    write(
+        ROOT / name / "complete.json", {"model": identity, "guard": digest(questions())}
+    )
+
+
+def job(name):
+    from campaign import Work
+
+    leader = name == "teacher"
+    driver = ("./vllm-run", "memory_watch.py") if leader else ("./torch-run",)
+    return Work(
+        "reasoning-guard-" + name,
+        ROOT / name / "complete.json",
+        (*driver, "reasoning_guard.py", name),
+        () if leader else (LAB / name / "export.json", ROOT / "teacher/complete.json"),
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "name", choices=["teacher", *(name for seed in SEEDS for name in models(seed))]
+    )
+    run(p.parse_args().name)

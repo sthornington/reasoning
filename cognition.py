@@ -146,8 +146,8 @@ def game_prompt(buttons, history, target):
     )
 
 
-def play(engine):
-    cases = games()
+def play(engine, cases=None, *, budget=12):
+    cases = games() if cases is None else cases
     states = [
         {"uid": str(i), "history": "", "moves": "", "correct": False, "done": True}
         for i in range(len(cases))
@@ -161,7 +161,9 @@ def play(engine):
         ps = [
             game_prompt(cases[i][0], states[i]["history"], cases[i][2]) for i in pending
         ]
-        for i, (text, _, done) in zip(pending, engine.generate(ps, 12), strict=True):
+        for i, (text, _, done) in zip(
+            pending, engine.generate(ps, budget), strict=True
+        ):
             buttons, mapping, target = cases[i]
             s = states[i]
             s["done"] = bool(done)
