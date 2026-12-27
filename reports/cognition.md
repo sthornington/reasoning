@@ -4714,6 +4714,7 @@ Use [six new label sets](ACTIVATIONS.md#can-the-student-reuse-a-mapping-for-two-
 | Model | Wins /72 | Pairs /36 | Moves | Teacher kept | Lost | Added | Plain Q3 kept | Lost | Added |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 72 | 36 | 0 | – | – | – | – | – | – |
+| Trained Q4 before reordering | 52 | 18 | 14 | 18 | 18 | 0 | – | – | – |
 
 ### Do the two final answers imply the same mapping?
 
@@ -4722,6 +4723,7 @@ For each legal sequence, match each button to the lamp requested in that positio
 | Model | Incomplete | Different | Same wrong | Correct | Tokens | Seconds |
 |---|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 0 | 0 | 0 | 36 | 38,054 | 321.5 |
+| Trained Q4 before reordering | 17 | 1 | 0 | 18 | 148,509 | 297.6 |
 
 ## Can answer sensitivity guide another width reduction?
 
@@ -4877,6 +4879,40 @@ Each file runs alone on three GB10 CPU threads. After warmup, use the same uncac
 | Selected six | 1,254,497,184 | 1,863.0 | 1,863.0 | 1.21 | 1.19 |
 | Random six | 1,254,497,184 | 1,863.0 | 1,863.0 | 1.22 | 1.20 |
 | All 52 | 1,254,497,184 | 1,863.0 | 1,863.0 | 1.21 | 1.21 |
+
+## Which step fails in a four-statement deduction?
+
+In this [staged test](ACTIVATIONS.md#which-step-prevents-a-complete-deduction-after-compression), each of four possible holders gets its own prompt asking which statements would be true. The model then counts its own rows and uses the totals to pick a holder. A malformed intermediate reply ends the attempt. Direct uses the original puzzle in one call. Each call allows 24 tokens.
+
+Rows and Tables require exact truth values. Valid counts tables with four readable rows. Totals counts four exact counts from the model's own rows. The next two columns isolate counting with the correct rows supplied and selecting a holder with correct counts supplied. Token totals include the runtime's stop accounting, exclude the controls and can be lower when a stage fails.
+
+| File | Rows /384 | Valid /96 | Tables /96 | Totals /96 | Given rows /96 | Given counts /96 | Direct tokens | Staged tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.08B direct refit | 0 | 0 | 0 | 0 | 0 | 96 | 192 | 1,706 |
+| 2.08B before refit | 2 | 0 | 0 | 0 | 0 | 96 | 192 | 1,704 |
+| 2.69B donor | 0 | 0 | 0 | 0 | 0 | 94 | 192 | 1,152 |
+| 3.22B trained Q4 | 26 | 96 | 0 | 0 | 2 | 96 | 192 | 3,188 |
+| 120B direct | 19 | 96 | 0 | 0 | 80 | 96 | 192 | 3,072 |
+
+Staged scores the model's final answer. Verified also requires its entire table and counts to be right. Flip requires both replies when the answer changes, Stable when it stays fixed, and All requires all four replies. Missed compares complete groups with the teacher using the same protocol. Long missed uses the earlier 768-token teacher in one call as a separate reference. The 24 groups represent six clue structures.
+
+| File | Protocol | Right /96 | Flip /24 | Stable /24 | All /24 | Missed | Long missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2.08B direct refit | direct | 19 | 1 | 2 | 0 | 0 | 13 |
+| 2.08B direct refit | staged | 0 | 0 | 0 | 0 | 0 | 13 |
+| 2.08B direct refit | verified | 0 | 0 | 0 | 0 | 0 | 13 |
+| 2.08B before refit | direct | 22 | 1 | 4 | 0 | 0 | 13 |
+| 2.08B before refit | staged | 0 | 0 | 0 | 0 | 0 | 13 |
+| 2.08B before refit | verified | 0 | 0 | 0 | 0 | 0 | 13 |
+| 2.69B donor | direct | 21 | 1 | 3 | 0 | 0 | 13 |
+| 2.69B donor | staged | 0 | 0 | 0 | 0 | 0 | 13 |
+| 2.69B donor | verified | 0 | 0 | 0 | 0 | 0 | 13 |
+| 3.22B trained Q4 | direct | 18 | 3 | 4 | 0 | 0 | 13 |
+| 3.22B trained Q4 | staged | 7 | 0 | 1 | 0 | 0 | 13 |
+| 3.22B trained Q4 | verified | 0 | 0 | 0 | 0 | 0 | 13 |
+| 120B direct | direct | 15 | 3 | 4 | 0 | – | 13 |
+| 120B direct | staged | 10 | 0 | 2 | 0 | – | 13 |
+| 120B direct | verified | 0 | 0 | 0 | 0 | – | 13 |
 
 ## Why do logic decisions still fail?
 

@@ -2,6 +2,16 @@
 
 Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24.
 
+## Where does deduction break down?
+
+**None of the tested models produced a complete correct truth table under the short policy.** The [staged deduction test](reports/cognition.md#which-step-fails-in-a-four-statement-deduction) changes one statement and checks both a case where the answer must change and one where it must stay fixed. With 768 tokens to work, the 120B teacher solved 67 of 96 questions including 13 of 24 complete groups. Under the single short reply policy the same teacher got 15 answers and no complete group. The 2.08B refit got 19 and no complete group. Matching the teacher when both fail would say little about conservation.
+
+With correct counts supplied, both chose the right holder 96 times. When given the correct four truth rows, the teacher counted them all correctly 80 times and the refit never did. The refit also failed to produce four readable rows in a single trial on its own. The result mixes difficulty following the format with mistakes in deduction.
+
+### Could verified intermediate steps help?
+
+[Wei and colleagues](https://arxiv.org/html/2612.32252v1) mined the large Lean formalization for exercises. They used 8,058 checked demonstrations from 4,139 theorems. For Qwen3.8-27B, the mean single-attempt success rate across four formal proof benchmarks rose from 15.41% to 34.50%. More attempts also reached a complete submission under the output limit. The study does not establish transfer to unaided puzzles or tool use. We can check each step of a deduction deterministically, test complete solutions separately from the format and measure losses on independent tool decisions.
+
 ## Should we fit the scales after compression?
 
 **Fitting directly in the 2.08B model recovered more tool decisions than copying the same 52 vectors from its 2.69B donor.** The [controlled comparison](ACTIVATIONS.md#does-the-timing-of-the-scale-fit-matter) used identical training examples, batches, optimizer and 24 updates. We reused verified answers from the 120B teacher. All 2.08B files retained the same channel order and projections. Training all 52 vectors directly changed 146,400 values, with no increase in file size.
@@ -110,7 +120,7 @@ Each reasoning pair requires both answers to be right after one premise changes.
 
 Elapsed time in the batched model calls for all 224 questions and 24 games was 369.3 seconds for the original order, 365.8 seconds for partial sorting and 352.2 seconds for full sorting. These single runs generated different replies, so they cannot establish a speed advantage.
 
-**The 120B teacher solved all 36 pairs in the [follow-up](reports/cognition.md#does-sorting-help-on-new-game-labels-and-two-goals).** It used the same two exploration moves under both goals in every pair. It completed all 72 games in 321.5 seconds of batched generation, using 38,054 tokens. The student comparisons will test whether sorting helps when the same mapping must support two different answers.
+**The 120B teacher solved all 36 pairs in the [follow-up](reports/cognition.md#does-sorting-help-on-new-game-labels-and-two-goals).** It used the same two exploration moves under both goals in every pair. It completed all 72 games in 321.5 seconds of batched generation, using 38,054 tokens. The trained Q4 student before reordering won 52 games. It solved both goals for 18 mappings. On 17 of the other 18, it failed to submit two legal sequences. On the remaining mapping it gave conflicting answers. The same-size Q3 files test whether the extra wins from sorting repeat.
 
 ## Does finer sorting help?
 
