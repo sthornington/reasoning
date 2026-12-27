@@ -65,6 +65,95 @@ def students():
             yield seed, edited(seed, arm), f"{title} · {seed}"
 
 
+def winner_pairs(split, rows):
+    # Each group has 2 call budgets x 2 values x 2 requested x 2 observed periods.
+    qs = panel(split)
+    solved = set()
+    repeated = [0, 0]
+    stable = 0
+    choices = 0
+    matched = 0
+    for j, (q, r) in enumerate(zip(qs, rows, strict=True)):
+        if q.uid != r["uid"]:
+            raise ValueError("Out of order condition pair")
+        if (j // 4) % 2:
+            continue
+        other = qs[j + 4]
+        if (
+            q.role != other.role
+            or q.uid[:-3] != other.uid[:-3]
+            or q.uid[-2:] != other.uid[-2:]
+        ):
+            raise ValueError("Different comparison contexts")
+        answers = [t["text"].strip() if t["done"] else "" for t in (r, rows[j + 4])]
+        exact = answers == [q.gold, other.gold]
+        if q.role in ("read", "closed"):
+            if {q.gold[0], other.gold[0]} != {"A", "B"}:
+                raise ValueError("No change of winner")
+            matched += 1
+            if exact:
+                solved.add(q.uid)
+            actions = [t.split()[:1] for t in answers]
+            choices += actions.count(["A"])
+            for i, a in enumerate("AB"):
+                repeated[i] += actions == [[a], [a]]
+        else:
+            if q.gold != other.gold:
+                raise ValueError("Bad invariant pair")
+            stable += exact
+    if matched * 4 != len(qs):
+        raise ValueError("Unbalanced winner comparison")
+    return solved, [matched, len(solved), *repeated, choices, stable]
+
+
+def reversals():
+    from compact_transfer import models, verify
+    from followups import row
+
+    rows = []
+    refs = {}
+    candidates = [
+        ("teacher", "120B"),
+        *((name, title) for _, name, title in students()),
+        *(pair for seed in SEEDS for pair in models(seed).items()),
+    ]
+    for name, title in candidates:
+        for split in ("fit", "test") if name == "teacher" else ("test",):
+            for mode in MODES:
+                p = file(name, split, mode)
+                if not p.exists():
+                    continue
+                if name == "teacher":
+                    identity = path_for(name).name
+                elif name.startswith("compact_"):
+                    identity = verify(name)
+                else:
+                    identity = read(LAB / name / "export.json")["digest"]
+                d = check(read(p), split, mode, identity)
+                hit, counts = winner_pairs(split, d["rows"])
+                lost = unique = "–"
+                if name == "teacher" and split == "test":
+                    refs[mode] = hit
+                elif name != "teacher" and mode in refs:
+                    lost = len(refs[mode] - hit)
+                    unique = len(hit - refs[mode])
+                rows.append(row(title, mode, split, *counts, lost, unique))
+    if not rows:
+        return []
+    return [
+        "### Does changing one measurement reverse the decision?",
+        "",
+        "On applicable reports the winning item flips when one digit changes. Reversed requires two correct winners with the right report number. A twice and B twice count repeated first actions. A choices counts individual A actions out of twice the number of pairs. A separate equal number of inapplicable report pairs require the same lookup or abstention both times. Stable counts exact successes there. Lost and Student only compare reversals against the teacher in the same mode. Pairs share projects and are not independent.",
+        "",
+        "Training reports list A first and hold out different periods, projects and wording for testing. Test reports list B first. The split difference cannot identify which change matters. These are diagnostic results on a development set.",
+        "",
+        "| Model | Mode | Split | Pairs | Reversed | A twice | B twice | A choices | Stable | Lost | Student only |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def outcomes():
     rows = []
     teacher = None
@@ -210,9 +299,16 @@ def results():
             )
             if c >= 0
         ]
+        projects = {
+            i // SIZE
+            for i, (a, b) in enumerate(
+                zip(targets["direct"], targets["mentor"], strict=True)
+            )
+            if a != b
+        }
         out.extend(
             [
-                f"On the {len(pairs)} common training prompts, direct and deliberating actions differ {sum(a != b for a, b, c in pairs)} times. Direct agrees with the answer key {sum(a == c for a, b, c in pairs)} times and deliberating agrees {sum(b == c for a, b, c in pairs)} times. Identical targets cannot distinguish a teacher effect from a key effect.",
+                f"On the {len(pairs)} common training prompts, direct and deliberating actions differ {sum(a != b for a, b, c in pairs)} times across {len(projects)} of {len(panel('fit')) // SIZE} projects. Deliberation brought {sum(a != c == b for a, b, c in pairs)} gains and {sum(a == c != b for a, b, c in pairs)} losses against the key. Direct agrees with the answer key {sum(a == c for a, b, c in pairs)} times and deliberating agrees {sum(b == c for a, b, c in pairs)} times. Identical targets cannot distinguish a teacher effect from a key effect.",
                 "",
             ]
         )
@@ -228,4 +324,4 @@ def results():
                 "",
             ]
         )
-    return out + preservation()
+    return out + reversals() + preservation()

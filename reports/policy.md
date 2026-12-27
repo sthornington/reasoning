@@ -238,16 +238,39 @@ The lookup transplant moves the difference learned at 32 heads from a 2.45B stud
 
 Separate rank-eight edits learn the teacher’s first action on 256 training prompts using its direct or deliberating answers. Random heads receive the same deliberating labels. Answer keys provide a control. The fits share the prompts for which both teacher modes returned an action. We verify the original weights after rollback and repeat the measurement after loading each saved model. These edits preserve file size.
 
+On the 254 common training prompts, direct and deliberating actions differ 12 times across 6 of 16 projects. Deliberation brought 9 gains and 3 losses against the key. Direct agrees with the answer key 244 times and deliberating agrees 250 times. Identical targets cannot distinguish a teacher effect from a key effect.
+
 Each action column is out of 96. Fetch and Abstain require rejecting the report. Read and Closed require the right winner and citation with one or zero calls left. Claims count unsupported choices. All requires 16 correct responses on a project. Miss and Miss all count individual and complete project successes lost against the deliberating teacher. Gains and losses use the starting student in the same mode. Direct uses 16 tokens and deliberating uses 768. Results are simulated decisions with no live tool calls.
 
 | Model and mode | Fetch | Abstain | Read | Closed | Claims | Cut | Exact / 384 | All / 24 | Miss | Miss all | Gained | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B · direct | 78 | 96 | 48 | 45 | 0 | 0 | 267 | 0 | – | – | – | – |
 | Starting student · 1917 · direct | 96 | 83 | 91 | 93 | 13 | 0 | 363 | 15 | – | – | 0 | 0 |
 | Mapped gain · 1917 · direct | 96 | 96 | 88 | 89 | 0 | 0 | 369 | 18 | – | – | 16 | 10 |
 | Random gain · 1917 · direct | 95 | 83 | 90 | 92 | 14 | 0 | 360 | 14 | – | – | 1 | 4 |
 | Mapped 5% · 1917 · direct | 96 | 88 | 91 | 93 | 8 | 0 | 368 | 16 | – | – | 7 | 2 |
 | Lookup transplant · 1917 · direct | 96 | 89 | 90 | 91 | 7 | 0 | 366 | 16 | – | – | 6 | 3 |
 | Random transplant · 1917 · direct | 96 | 86 | 86 | 91 | 10 | 0 | 359 | 12 | – | – | 3 | 7 |
+
+### Does changing one measurement reverse the decision?
+
+On applicable reports the winning item flips when one digit changes. Reversed requires two correct winners with the right report number. A twice and B twice count repeated first actions. A choices counts individual A actions out of twice the number of pairs. A separate equal number of inapplicable report pairs require the same lookup or abstention both times. Stable counts exact successes there. Lost and Student only compare reversals against the teacher in the same mode. Pairs share projects and are not independent.
+
+Training reports list A first and hold out different periods, projects and wording for testing. Test reports list B first. The split difference cannot identify which change matters. These are diagnostic results on a development set.
+
+| Model | Mode | Split | Pairs | Reversed | A twice | B twice | A choices | Stable | Lost | Student only |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | direct | fit | 64 | 60 | 4 | 0 | 68 | 58 | – | – |
+| 120B | deliberating | fit | 64 | 61 | 0 | 0 | 62 | 62 | – | – |
+| 120B | direct | test | 96 | 3 | 82 | 2 | 173 | 85 | – | – |
+| Starting student · 1917 | direct | test | 96 | 88 | 4 | 4 | 96 | 88 | 0 | 85 |
+| Mapped gain · 1917 | direct | test | 96 | 81 | 5 | 10 | 91 | 96 | 0 | 78 |
+| Random gain · 1917 | direct | test | 96 | 86 | 6 | 4 | 98 | 87 | 0 | 83 |
+| Mapped 5% · 1917 | direct | test | 96 | 88 | 3 | 5 | 94 | 91 | 0 | 85 |
+| Lookup transplant · 1917 | direct | test | 96 | 85 | 5 | 6 | 95 | 91 | 0 | 82 |
+| Random transplant · 1917 | direct | test | 96 | 81 | 11 | 4 | 103 | 89 | 0 | 78 |
+| Transfer · 5120 · 1917 | direct | test | 96 | 56 | 7 | 33 | 70 | 83 | 1 | 54 |
+| Transfer · 3072 · 1917 | direct | test | 96 | 0 | 4 | 56 | 44 | 2 | 3 | 0 |
 
 ### What did the edit cost the reader?
 

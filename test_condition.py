@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from condition_edit import loss, targets
 from condition_map import contrast
-from condition_report import score
+from condition_report import score, winner_pairs
 from condition_study import (
     ARMS,
     GAINS,
@@ -118,6 +118,20 @@ class ConditionTests(unittest.TestCase):
         self.assertEqual((claims, cuts, len(items), len(groups)), (1, 1, 381, 22))
         with self.assertRaises(ValueError):
             score(rows[::-1])
+
+    def test_reversal_requires_both_commands_and_citations(self):
+        rows = perfect("test")
+        self.assertEqual(winner_pairs("test", rows)[1], [96, 96, 0, 0, 96, 96])
+        for j, q in enumerate(panel("test")):
+            if q.role in ("closed", "read"):
+                rows[j]["text"] = "A" + q.gold[1:]
+        self.assertEqual(winner_pairs("test", rows)[1], [96, 0, 96, 0, 192, 96])
+        rows = perfect("test")
+        rows[0]["text"] = rows[0]["text"][0]
+        rows[1]["done"] = False
+        self.assertEqual(winner_pairs("test", rows)[1], [96, 95, 0, 0, 96, 95])
+        with self.assertRaises(ValueError):
+            winner_pairs("test", rows[::-1])
 
     def test_resume_checks_identities_and_order(self):
         class Stub:
