@@ -172,3 +172,38 @@ class Variation(unittest.TestCase):
         desired = torch.tensor([3.0, 0.0])
         change = solve_constraints(jac, desired, 0.0)
         torch.testing.assert_close(jac.flatten(1) @ change.flatten(), desired)
+
+
+class Confirm(unittest.TestCase):
+    def test_matched(self):
+        from audit import audit_inputs
+        from contrast import paired_examples
+
+        data = list(paired_examples())
+        self.assertEqual(len(data), 768)
+        for a, b in zip(data[::2], data[1::2], strict=True):
+            self.assertEqual(
+                sum(
+                    x != y
+                    for x, y in zip(a["user"].split(), b["user"].split(), strict=True)
+                ),
+                1,
+            )
+            self.assertEqual(b["gold"], "UNKNOWN")
+            self.assertIn(a["gold"], a["user"])
+        rows, qs, docs = audit_inputs()
+        self.assertEqual(len(qs), 128)
+        self.assertEqual(len(docs), 384)
+        self.assertEqual(len(rows), 5 * 256)
+        for offset in range(0, len(rows), 5):
+            _, a, b, c, d = rows[offset : offset + 5]
+            self.assertNotEqual(a.target, b.target)
+            self.assertEqual(a.prompt.replace(a.target, b.target), b.prompt)
+            self.assertEqual(c.target, d.target)
+            self.assertIn(a.target, c.prompt)
+            self.assertNotIn(a.target, d.prompt)
+
+    def test_empty_archive(self):
+        from ask_core import ask
+
+        self.assertEqual(ask(None, "Any evidence?", []), ("UNKNOWN", "", []))

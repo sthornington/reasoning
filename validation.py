@@ -13,8 +13,8 @@ from core_fit import edit, get_grams, remember
 from infer import Student
 
 
-def instructions():
-    rng = random.Random(30817)
+def instructions(seed=30817):
+    rng = random.Random(seed)
     colors = [
         "white",
         "blue",

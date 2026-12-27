@@ -1,6 +1,6 @@
 # Distilling a dense reasoning core
 
-A 3.22B dense candidate passed the small development screen after learning from verified 14B answers. Its weights take 6.44 GB, down 6.04% from the 3B parent. A larger 15.2% cut failed. The first targeted search edit with Theta did not isolate individual facts.
+The 3.22B model solved 146 of 256 reasoning problems, up from 133 for its parent. It also copied 229 decoys when evidence was missing. We rejected it for use and are testing whether training with matched records can fix that error.
 
 See the [held-out results](reports/validation.md) for new prompts and separate checks of formatting and language. The [Theta experiments](THETA.md) cover the 8B model.
 
@@ -89,3 +89,33 @@ The follow-up repeats the same training and varies the amount of the update merg
 | Full | 29 | 32 | 24 | 32 | 0 | 2.5470 |
 
 Only the quarter-strength merge passed the development screen. Our additional comparison varies the order of the factual statements in the record and missing-fact training questions, with the same number of examples, seed, optimizer and selection rule. The teacher verified the original order. This variation is an augmentation of those labels and tests the hypothesis suggested by the eight mistakes. We chose the comparison before scoring the transferred models on the separate templates.
+
+## First independent reload
+
+The smaller text-only model exported with all tensors and check logits intact. Its BF16 weight file is 6,443,983,600 bytes. A new process loaded that file without the teacher or Theta. On the [separate tasks](reports/validation.md) it scored 146 against the parent's 133 of 256 on reasoning. The paired difference was +5.1 percentage points, with a 95% bootstrap interval of +0.4 to +9.8 across these problems. The figures describe one seed and just two templates. Gains include better formatting.
+
+**Rejected for use.** Correct abstention fell from 155 to 27 of 256. All 229 incorrect answers used the unrelated number. Without transfer, the same cut had scored 47 on abstention. Supplies and substitutions were nearly perfect in all three conditions. A high score for using available records hides how often this model answers from an irrelevant one.
+
+At the same width, the random cut scored 45 on reasoning against 91 for the Fisher cut before transfer. Its language loss rose by 0.1453 nats per token compared with 0.0559 for Fisher. Random removal preserved more abstentions, 77 versus 47. Neither was a general solution. Both received the same ridge refit. Only the selected Fisher variants received answer training. The experiment does not compare two equally trained pruning methods.
+
+## Repairing the entity link
+
+We added 384 pairs of generated prompts to the verified examples with reordered records. One name changes between the members of each pair. Every number and the order of the statements stay fixed. A number is correct on one prompt and UNKNOWN is correct on the other. These labels come from the generator, outside the teacher's verified set. We will check half, three-quarter and full updates under the same development rules. Any comparisons on the tasks that exposed the decoy problem are now exploratory for this repair.
+
+The reordered control without the 384 pairs passed development at all four strengths. It selected the full merge, with 30 of 32 reasoning answers, 32 paired supplied records, 31 correct abstentions, 32 supported searches and language loss 2.5469. The quarter-strength version scored 19, 32, 31 and 32. Because selection changed the merge strength too, comparing the selected versions measures the combined pipeline.
+
+## Fresh confirmation protocol
+
+Compare the original 3B model and the selected reordered and paired variants after export. The [confirmation set](audit.py) has 256 cases in four new domains with four prompts per case. It changes a number, changes the entity associated with that number, or removes the entire supporting record while leaving another number visible. We give joint credit only when all four responses are correct. Another 256 short calculations and ordering questions, 128 searches in a new collection, repeated instruction formats and 64 further prose blocks check for damage elsewhere. These are synthetic problems with related skills and new wording. The common development screen and one seed limit generalization.
+
+## Changing a fact outside the weights
+
+We ran the quarter-strength model in a fresh process with three lines of text in a local full-text index. The question asks how much time elapsed between construction of a sailboat and its winning the fictional Pelora prize. The first lookup finds the 1984 victory. The model requests Mavino, the name of the winning boat. Another boat's 1969 construction date is in the archive.
+
+| External entry for Mavino | Model's second query | Answer |
+|---|---|---|
+| Built in 1953 | Mavino | 31 |
+| Built in 1963 | Mavino | 21 |
+| Removed | Mavino | UNKNOWN |
+
+The same weights produced all three answers. The text index excluded the other boat from the returned evidence. This example demonstrates the interface. The missing-record test is harder because it places a tempting wrong answer directly in the prompt. Reproduce the example with [the local runner](README.md#test-a-separate-archive).

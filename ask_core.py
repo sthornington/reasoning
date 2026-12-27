@@ -33,12 +33,12 @@ class Core(Student):
 def ask(
     engine,
     question,
-    records=(),
+    records=None,
     clue="Which name should be used to look up the next record?",
 ):
     context = []
     query = ""
-    if records:
+    if records is not None:
         index = Search(records)
         ids = index.query(question, 1)
         if not ids:
@@ -56,21 +56,41 @@ def ask(
     return answer if done else "[generation limit reached]", query, context
 
 
+def demo(engine):
+    question = "How many years elapsed between construction and winning the Pelora prize? Give just an integer or UNKNOWN."
+    for year in (1953, 1963, None):
+        facts = ["The Pelora prize was won by the sailboat Mavino in 1984."]
+        if year is not None:
+            facts.append(f"The sailboat Mavino was built in {year}.")
+        facts.append("The sailboat Zunori was built in 1969.")
+        answer, key, evidence = ask(engine, question, facts)
+        yield {"year": year, "key": key, "evidence": evidence, "answer": answer}
+
+
 if __name__ == "__main__":
     from transformers.utils import logging
 
     logging.set_verbosity_error()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("model", type=Path)
-    p.add_argument("question")
+    p.add_argument("question", nargs="?")
+    p.add_argument("--demo", action="store_true")
     p.add_argument(
         "--archive", type=Path, help="Local text file with one record per line"
     )
     args = p.parse_args()
+    if args.demo:
+        if args.question or args.archive:
+            p.error("--demo has its own records and question")
+        for result in demo(Core(args.model)):
+            print(result)
+        raise SystemExit
+    if not args.question:
+        p.error("Provide a question or use --demo")
     records = (
         [s.strip() for s in args.archive.read_text().splitlines() if s.strip()]
         if args.archive
-        else []
+        else None
     )
     answer, query, context = ask(Core(args.model), args.question, records)
     if records:

@@ -124,3 +124,14 @@ Theta-1B at 8% raised the average score of the first search token relative to th
 ## Giving each fact a separate constraint
 
 The next comparison keeps the eight windows fixed. For each training example we compute the gradient of the difference between the desired and alternative token scores. We solve a small regularized least-squares problem for one change that moves each search target toward a margin of three and leaves the other twelve margins unchanged. The direct step and the step filtered through Theta have the same weight budget. The new comparison reuses the evaluation items and is exploratory.
+
+Both constrained edits failed to trigger a query on any of the 48 reworded questions. The table shows the mean change in the first-token score for SEARCH minus the score of the correct city. A positive change moves the decision toward search. Initially SEARCH trailed the city by about eight to nine logit units.
+
+| Edit | 12 search targets | 12 protected | 24 outside the fit |
+|---|---:|---:|---:|
+| Direct, 2% | +0.84 | +0.22 | +0.52 |
+| Theta-1B, 2% | +0.18 | +0.08 | +0.13 |
+| Direct, 8% | +2.78 | +0.88 | +1.67 |
+| Theta-1B, 8% | +0.82 | +0.38 | +0.56 |
+
+This changed the relative scores for the target group more than for the protected group. It did too little to change the overall decision. All four trials kept the supplied answers and elicited country keys at 48 out of 48. Restoration again matched exactly. A first-order fit is a local prediction, and rescaling it to a fixed budget reduces the requested margin shift.

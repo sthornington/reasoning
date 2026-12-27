@@ -229,7 +229,7 @@ def evaluate(engine, inputs, language, file):
     data = {
         "variant": file.stem,
         "parameters": ntext(engine),
-        "cases": len(inputs[1]),
+        "cases": sum(r.kind == "reason" for r in inputs[0]),
         "digest": hashlib.sha256(
             repr(("short-v2", SYSTEM, MEMORY, LOOKUP, inputs)).encode()
         ).hexdigest(),

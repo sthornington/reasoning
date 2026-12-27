@@ -166,3 +166,25 @@ For the follow-up on individual lookup constraints and a separate comparison wit
 python3 validation_report.py
 python3 publish.py
 ```
+
+## Test a separate archive
+
+Use the local text model with its own tokenizer. The demonstration changes one year in a three-line archive and then removes the relevant fact. With your own file, put one complete record per line. The first lookup uses your question, and the second uses the name generated from the first hit. This is an experimental two-call tool. Always inspect the returned evidence.
+
+```bash
+./torch-run ask_core.py .local/core/s8352/model --demo
+./torch-run ask_core.py .local/core/s8352/model 'Which gallery hosted the exhibition?' --archive .local/records.txt
+```
+
+## Follow-ups on selective retrieval and missing evidence
+
+The blended lookup fit chooses a combination of two directions using the original training examples only. The paired repair adds synthetic counterfactual records to the teacher-verified curriculum. The first validation split is exploratory for this repair. The fresh audit checks another set of relation templates and scores four prompts per evidence case. Run commands involving an exported model only after its development screen and reload check pass.
+
+```bash
+./torch-run lookup_edit.py --blend
+./torch-run transfer.py --vary-order --pairs 384 --out .local/core/p8352 --scales 0.5 0.75 1 --export
+./torch-run validation.py paired --model .local/core/p8352/model
+./torch-run audit.py parent
+./torch-run audit.py o8352 --model .local/core/o8352/model
+./torch-run audit.py p8352 --model .local/core/p8352/model
+```

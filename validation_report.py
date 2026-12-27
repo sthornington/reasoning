@@ -15,6 +15,7 @@ LABELS = {
     "fisher": "Fisher cut",
     "selected": "Fisher + transfer",
     "augmented": "Fisher + varied order",
+    "paired": "Paired repair (exploratory)",
     "dense": "Original 14B",
 }
 

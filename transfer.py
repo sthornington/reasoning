@@ -164,6 +164,10 @@ def run(args):
     rows = verified_rows(json.loads(args.teacher.read_text()))
     if args.vary_order:
         rows = vary_order(rows, args.seed)
+    if args.pairs:
+        from contrast import paired_examples
+
+        rows.extend(paired_examples(args.pairs))
     if not rows:
         raise ValueError("No verified examples")
     args.out.mkdir(parents=True, exist_ok=False)
@@ -232,6 +236,7 @@ if __name__ == "__main__":
     p.add_argument("--rule", default="fisher")
     p.add_argument("--scales", nargs="+", type=float, default=[1.0])
     p.add_argument("--vary-order", action="store_true")
+    p.add_argument("--pairs", type=int, default=0)
     p.add_argument("--rank", type=int, default=8)
     p.add_argument("--batch", type=int, default=24)
     p.add_argument("--lr", type=float, default=1e-4)

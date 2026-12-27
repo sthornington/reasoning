@@ -124,7 +124,7 @@ def constrained_direction(engine, train, rows):
     return -step
 
 
-def main(constrained=False):
+def main(constrained=False, blend=False):
     import torch
 
     sys.path.extend([".local/theta-src/src", ".local/theta-deps"])
@@ -161,8 +161,19 @@ def main(constrained=False):
         ids.tolist(),
         gradient,
     )
+    if blend:
+        individual = constrained_direction(engine, train, rows)
+        _, individual_step, _, _ = projection_direction(
+            pipe,
+            weight,
+            "language_model.model.layers.12.mlp.up_proj.weight",
+            ids.tolist(),
+            individual,
+        )
     del pipe
     out = ROOT / ("lookup-constrained" if constrained else "lookup")
+    if blend:
+        out = ROOT / "lookup-blend"
     out.mkdir(parents=True, exist_ok=True)
     print("selected", ids.tolist(), flush=True)
 
@@ -199,15 +210,38 @@ def main(constrained=False):
         )
         return result
 
+    @torch.no_grad()
+    def choose(label, shared, specific):
+        x = shared / shared.norm()
+        y = specific / specific.norm()
+        results = []
+        for i in range(21):
+            fraction = i / 20
+            vector = fraction * x + (1 - fraction) * y
+            new = initial + vector * (0.08 * initial.norm() / vector.norm())
+            weight.index_copy_(0, rows, new.to(weight.dtype))
+            results.append((objective().item(), fraction))
+        (out / (label + "-sweep.json")).write_text(json.dumps(results))
+        value, fraction = min(results)
+        print("Fit only", label, "loss", value, "shared fraction", fraction, flush=True)
+        return fraction * x + (1 - fraction) * y
+
     parent = check("parent")
     try:
-        for strength in (0.02, 0.08):
-            for name, vec in [
-                ("theta", step),
-                ("direct", -gradient),
-                ("random", noise),
+        if blend:
+            for name, x, y in [
+                ("theta", step, individual_step),
+                ("direct", -gradient, -individual),
             ]:
-                check(f"{name}-{strength}", vec, strength)
+                check(name, choose(name, x, y), 0.08)
+        else:
+            for strength in (0.02, 0.08):
+                for name, vec in [
+                    ("theta", step),
+                    ("direct", -gradient),
+                    ("random", noise),
+                ]:
+                    check(f"{name}-{strength}", vec, strength)
     finally:
         with torch.no_grad():
             weight.index_copy_(0, rows, initial.to(weight.dtype))
@@ -219,5 +253,8 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--constrained", action="store_true")
-    main(parser.parse_args().constrained)
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--constrained", action="store_true")
+    choice.add_argument("--blend", action="store_true")
+    args = parser.parse_args()
+    main(args.constrained, args.blend)

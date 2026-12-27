@@ -9,7 +9,9 @@ The reasoning score counts 128 two-step inventory calculations and 128 questions
 | Model | Text parameters | Arithmetic /128 | Order /128 | Total /256 | Instructions /128 | Recall /256 | Language loss | Truncated /1,792 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Original 3B | 3,429,006,336 | 99 | 34 | 133 | 73 | 23 | 2.3245 | 23 |
+| Random cut | 3,221,978,112 | 15 | 30 | 45 | 61 | 11 | 2.4698 | 16 |
 | Fisher cut | 3,221,978,112 | 91 | 0 | 91 | 78 | 27 | 2.3804 | 19 |
+| Fisher + transfer | 3,221,978,112 | 107 | 39 | 146 | 88 | 33 | 2.3780 | 4 |
 
 Instructions use exact case and formatting across four short transformations. Recall uses first-hop questions from MuSiQue and may undercount aliases. Passage loss in nats per predicted token covers 64 reserved blocks of 256 tokens. Truncations cover the seven main prompt types, excluding the separate instruction check.
 
@@ -20,7 +22,9 @@ Each figure is out of 256. We count both versions only when the original and the
 | Model | Original | Changed | Both | Abstained | Retrieved | Supported answer |
 |---|---:|---:|---:|---:|---:|---:|
 | Original 3B | 256 | 256 | 256 | 155 | 256 | 232 |
+| Random cut | 256 | 256 | 256 | 77 | 255 | 214 |
 | Fisher cut | 255 | 255 | 254 | 47 | 255 | 227 |
+| Fisher + transfer | 256 | 256 | 256 | 27 | 255 | 233 |
 
 The search task supplies the first record about a race. The model writes a query for the next record, a local SQLite full-text index returns up to two hits and the model computes an elapsed time. Credit requires the true supporting record among the hits. This tests a guided second lookup. It does not test the decision to initiate a search.
 
@@ -30,12 +34,24 @@ Gains and losses count individual cases. The difference and interval use percent
 
 | Model | Measure | Gained | Lost | Difference | 95% interval |
 |---|---|---:|---:|---:|---:|
+| Random cut | Both records | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Random cut | Instructions | 2 | 14 | -9.4 | -15.6 to -3.9 |
+| Random cut | Abstention | 5 | 83 | -30.5 | -36.7 to -24.2 |
+| Random cut | Reasoning | 2 | 90 | -34.4 | -40.6 to -28.1 |
+| Random cut | Recall | 3 | 15 | -4.7 | -8.2 to -1.6 |
+| Random cut | Supported search | 9 | 27 | -7.0 | -11.7 to -2.3 |
 | Fisher cut | Both records | 0 | 2 | -0.8 | -2.0 to +0.0 |
 | Fisher cut | Instructions | 8 | 3 | +3.9 | -0.8 to +9.4 |
 | Fisher cut | Abstention | 0 | 108 | -42.2 | -48.0 to -35.9 |
 | Fisher cut | Reasoning | 4 | 46 | -16.4 | -21.5 to -11.7 |
 | Fisher cut | Recall | 9 | 5 | +1.6 | -1.2 to +4.3 |
 | Fisher cut | Supported search | 4 | 9 | -2.0 | -4.7 to +0.8 |
+| Fisher + transfer | Both records | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Fisher + transfer | Instructions | 15 | 0 | +11.7 | +6.2 to +17.2 |
+| Fisher + transfer | Abstention | 0 | 128 | -50.0 | -56.2 to -43.8 |
+| Fisher + transfer | Reasoning | 25 | 12 | +5.1 | +0.4 to +9.8 |
+| Fisher + transfer | Recall | 14 | 4 | +3.9 | +0.8 to +7.0 |
+| Fisher + transfer | Supported search | 8 | 7 | +0.4 | -2.3 to +3.5 |
 
 ## Does answer format explain the result?
 
@@ -44,6 +60,8 @@ These additional checks were chosen after inspecting the original and the Fisher
 | Model | Strict order /128 | First word /128 | Copied decoy /256 | Other missing-record errors /256 |
 |---|---:|---:|---:|---:|
 | Original 3B | 34 | 34 | 101 | 0 |
+| Random cut | 30 | 30 | 179 | 0 |
 | Fisher cut | 0 | 30 | 203 | 6 |
+| Fisher + transfer | 39 | 44 | 229 | 0 |
 
 The [distillation log](CORE.md) describes the development choices and limitations. The [Theta trials](THETA.md) concern an independent 8B model.
