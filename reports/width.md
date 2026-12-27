@@ -1,8 +1,8 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 10:43 UTC-05:00, **stream-test-parent-BF16** was running or queued. The last dispatch had 421 completed steps, 318 eligible including the current step, and 1086 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 10:59 UTC-05:00, **interchange-gguf-paired14** was running or queued. The last dispatch had 445 completed steps, 328 eligible including the current step, and 1075 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
-The last ten-minute check ran on Dec 27 at 10:40 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
+The last ten-minute check ran on Dec 27 at 11:00 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 
 ## Does narrowing preserve previous successes?
 

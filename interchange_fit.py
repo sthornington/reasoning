@@ -5,6 +5,7 @@ import math
 import random
 
 import interchange as task
+import pair_labels
 from core_fit import layers_of
 from depth_fit import FINAL
 from distill_answers import store
@@ -30,7 +31,7 @@ EXPLICIT = {
 CONTROLS = {"self": "Self plus options", "choices": "Options alone"}
 ARMS.update(EXPLICIT)
 ARMS.update(CONTROLS)
-WITH_OPTIONS = set(EXPLICIT) | set(CONTROLS)
+WITH_OPTIONS = set(EXPLICIT) | set(CONTROLS) | set(pair_labels.ARMS)
 SEED = 473919
 BATCH = 4
 EPOCHS = 2
@@ -40,14 +41,14 @@ TEMP = 2.0
 
 
 def name(arm):
-    if arm not in ARMS:
+    if arm not in ARMS and arm not in pair_labels.ARMS:
         raise ValueError("Unknown treatment")
     return "interchange_" + arm
 
 
 def candidates(seed):
     return (
-        {name(k): "Decision fit · " + v for k, v in ARMS.items()}
+        {name(k): "Decision fit · " + v for k, v in (ARMS | pair_labels.ARMS).items()}
         if seed == SEEDS[0]
         else {}
     )
@@ -60,6 +61,9 @@ def record(arm):
 def targets(teacher, arm):
     """Keep unperturbed scores identical. Move complete change vectors in the control."""
     name(arm)
+    if arm in pair_labels.ARMS:
+        scores = pair_labels.labels(arm, teacher)
+        return scores, [[0.0] * 4 for _ in scores]
     baseline = teacher["fit"]["base"]
     patched = teacher["fit"][str(teacher["best"])]
     delta = [
@@ -72,8 +76,14 @@ def targets(teacher, arm):
     return baseline, delta
 
 
+def donor(arm):
+    if arm in pair_labels.ARMS:
+        return task.checked(pair_labels.reference(arm))
+    return task.checked("small" if arm in CONTROLS else "dense")
+
+
 def plan(arm):
-    teacher = task.checked("small" if arm in CONTROLS else "dense")
+    teacher = donor(arm)
     student = task.checked("small")
     if teacher["tokens"] != student["tokens"]:
         raise ValueError("Different training inputs")
@@ -107,7 +117,7 @@ def objective(arm, observed, prediction, baseline, delta):
     primary = F.binary_cross_entropy_with_logits(observed / TEMP, prob) * TEMP**2
     if arm == "choices":
         return observed.sum() * 0
-    if arm in ("ordinary", "mass", "self"):
+    if arm in ("ordinary", "mass", "self") or arm in pair_labels.ARMS:
         return primary
     # A unit of error is one nat on the donor's intervention-induced margin change.
     return primary + 0.5 * F.smooth_l1_loss(prediction - observed, delta)
@@ -121,7 +131,7 @@ def train(arm, info):
         if read(folder / "treatment.json")["plan"] != info:
             raise ValueError("Different saved treatment")
         return
-    teacher = task.checked("small" if arm in CONTROLS else "dense")
+    teacher = donor(arm)
     student, fp = load_checked(task.SOURCE)
     data = task.groups("fit")
     if (
@@ -228,6 +238,8 @@ def verify(arm, result):
     ):
         raise ValueError("Mismatch in saved treatment")
     task.hits(result["answers"])
+    if arm in pair_labels.ARMS:
+        pair_labels.verify(result["heldout"])
     routes = check(read(path(name(arm), FINAL, "direct")), fp, FINAL, "direct")
     if digest(routes) != result["routes"]:
         raise ValueError("Changed route answers")
@@ -261,6 +273,8 @@ def evaluate(arm):
         "answers": task.free(engine),
         "routes": digest(collect(engine, model, fp, FINAL, "direct")),
     }
+    if arm in pair_labels.ARMS:
+        result["heldout"] = pair_labels.heldout(engine)
     if fingerprint(engine.model) != fp:
         raise ValueError("Evaluation altered the weights")
     verify(arm, result)
@@ -285,7 +299,7 @@ def job(arm):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("arm", choices=ARMS)
+    p.add_argument("arm", choices=(*ARMS, *pair_labels.ARMS))
     a = p.parse_args()
     train(a.arm, plan(a.arm))
     evaluate(a.arm)

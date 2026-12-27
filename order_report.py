@@ -14,6 +14,7 @@ from followups import row, wins
 from interchange_report import sets
 from precision_trial import count_routes
 from reasoning_guard import validate
+from skills_probe import digest
 from width_study import read
 
 
@@ -104,21 +105,134 @@ def difference(before, after):
         len(before - after),
         len(after - before),
         f"{mean(effects):+.2f}",
-        interval(effects),
+        interval(effects) if before != after else "No differences observed",
     )
 
 
 def responses(results):
-    new = set()
+    new = []
     for arm, fmt in results:
         if fmt == deploy.FMT and arm == "parent":
             a = read(earlier.done("mass"))["answers"]
             b = results[arm, fmt][0]["answers"]
             count = sum(x != y for x, y in zip(a, b, strict=True))
-            new.add(
+            new.append(
                 f"Repeating the original Q4 run changed {count} of 1,024 replies, counting text, token count and completion status."
             )
-    return sorted(new)
+    rows = []
+    for name in channel.ARMS:
+        counts = []
+        for fmt in deploy.FORMATS:
+            if (name, fmt) not in results or ("parent", fmt) not in results:
+                counts.extend(("–", "–"))
+                continue
+            source = results["parent", fmt][0]
+            changed = results[name, fmt][0]
+            for k in ("answers", "fresh"):
+                counts.append(
+                    sum(x != y for x, y in zip(source[k], changed[k], strict=True))
+                )
+        if set(counts) != {"–"}:
+            rows.append(row(deploy.TITLES[name], *counts))
+    if rows:
+        new += [
+            "",
+            "Count replies differing from the original order at the same precision. An intact block permutation preserves the stored quantized weights after undoing the permutation. It can still change the order in which numerical contributions are combined during inference.",
+            "",
+            "| Order | BF16 earlier /1024 | BF16 fresh /512 | Q4 earlier /1024 | Q4 fresh /512 |",
+            "|---|---:|---:|---:|---:|",
+            *rows,
+        ]
+    return new
+
+
+def breakdown(answers):
+    valid, right = task.hits(answers, fresh.groups())
+
+    def both(offset):
+        return {
+            i
+            for i in range(fresh.COUNT)
+            if all(
+                right[4 * j + k]
+                for j in (i, i + fresh.COUNT)
+                for k in (offset, offset + 1)
+            )
+        }
+
+    change, stable = both(0), both(2)
+    if change & stable != fresh.solved(answers):
+        raise ValueError("Contrasts do not match free generation")
+    return sum(valid), sum(right), len(change), len(stable), len(change & stable)
+
+
+def research_rows(tested):
+    if not tested or not tool.done("teacher").exists():
+        return []
+    cfg = tool.setup("teacher")
+    teacher = tool.verify("teacher", cfg)
+    if read(tool.done("teacher")) != {"plan": cfg, "results": digest(teacher)}:
+        raise ValueError("Reference log changed")
+    detail = []
+    wordings = (
+        "Original-plain",
+        "Original-example",
+        "Compact-plain",
+        "Compact-example",
+    )
+    if set(wordings) != set(tool.instructions()):
+        raise ValueError("Changed wording controls")
+
+    def cells(label, run):
+        for k in wordings:
+            if run[k]["independent"]["digest"] != teacher[k]["independent"]["digest"]:
+                raise ValueError("Mismatched evidence")
+            evidence = run[k]["independent"]["rows"]
+            both = sum(s["facts"] and s["web"] for s in evidence)
+            solved = wins(evidence)
+            detail.append(
+                row(
+                    label,
+                    k.replace("-example", " +").replace("-plain", ""),
+                    sum(s["facts"] for s in evidence),
+                    both,
+                    len(solved),
+                    both - len(solved),
+                    len(wins(evidence, paired=True)),
+                    len(wins(run[k]["supplied"]["rows"])),
+                )
+            )
+        observed = wins(run[tool.STANDARD]["independent"]["rows"])
+        expected = wins(teacher[tool.STANDARD]["independent"]["rows"])
+        return row(
+            label,
+            *(len(wins(run[k]["independent"]["rows"])) for k in wordings),
+            len(observed & expected),
+            len(expected - observed),
+            len(observed - expected),
+            len(tool.stability(run)[0]),
+        )
+
+    rows = [cells("120B direct", teacher)]
+    for (arm, fmt), (_, records) in tested.items():
+        if fmt == deploy.FMT:
+            rows.append(cells(deploy.TITLES[arm], records[0]))
+    return [
+        "### Which teacher decisions survive under the same instructions?",
+        "",
+        "The four wordings share 24 research decisions. A plus sign indicates an example answer. Kept, missed and additional compare each Q4 file to the direct 120B rerun using the original wording with the example. All four counts decisions solved under every wording. This reference ran as part of the wording study, separately from the first tool benchmark.",
+        "",
+        "| Model | Original | Original + | Compact | Compact + | Kept | Missed | Additional | All four |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "Catalog counts correct local lookups. Both requires the local and web records. Lost after retrieval counts attempts that obtained both records but failed to return the correct decision and citations. Pairs requires success under both opposite comparisons for one exhibit. Reading supplies all evidence from the start.",
+        "",
+        "| Model | Wording | Catalog /24 | Both /24 | Correct /24 | Lost after retrieval | Pairs /12 | Reading /24 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *detail,
+        "",
+    ]
 
 
 def letter_checks():
@@ -192,6 +306,7 @@ def results():
     rows = []
     costs = []
     changes = []
+    divisions = []
 
     def add(title, old, new):
         rows.append(
@@ -211,8 +326,10 @@ def results():
         )
 
     for k, hits in refs.items():
+        title = "120B direct" if k == "teacher" else "14B donor"
+        divisions.append(row(title, *breakdown(read(fresh.marker(k))["answers"])))
         add(
-            "120B direct" if k == "teacher" else "14B donor",
+            title,
             sets(task.checked(k)["answers"])["both"],
             hits,
         )
@@ -222,6 +339,7 @@ def results():
         new = fresh.solved(r["fresh"])
         scores[arm, fmt] = new
         add(tag, sets(r["answers"])["both"], new)
+        divisions.append(row(tag, *breakdown(r["fresh"])))
         _, pairs, _ = validate(guard, info["sha256"], "direct")
         costs.append(
             row(
@@ -264,6 +382,12 @@ def results():
         "|---|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        "Reversal counts groups with both answers correct when the premise change matters, under both alphabets. Stable counts the corresponding controls. Complete requires both. A valid reply can still be wrong.",
+        "",
+        "| Model | Valid /512 | Right /512 | Reversal /64 | Stable /64 | Complete /64 |",
+        "|---|---:|---:|---:|---:|---:|",
+        *divisions,
+        "",
     ]
     if changes:
         out += [
@@ -287,4 +411,4 @@ def results():
             *responses(tested),
             "",
         ]
-    return out
+    return out + research_rows(tested)

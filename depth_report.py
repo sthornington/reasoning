@@ -79,6 +79,7 @@ def results():
     from context_fit import results as fitted_context
     from interchange_report import results as interchange_results
     from order_report import results as order_results
+    from pair_report import results as pair_results
     from parent_report import results as fullwidth
     from rollback_report import report as rollback
     from route_letters import report as letters
@@ -89,6 +90,7 @@ def results():
     from route_restore_report import results as restored
     from route_wording_report import results as wording
     from suffix_report import report as suffix
+    from threshold_shift import results as threshold_results
     from trace_deploy import results as trace_deployment
 
     out = [
@@ -303,5 +305,7 @@ def results():
         + memory()
         + interchange_results()
         + order_results()
+        + threshold_results()
+        + pair_results()
         + trace_deployment()
     )

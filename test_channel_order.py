@@ -13,6 +13,18 @@ import order_transfer as transfer
 
 
 class ChannelTest(unittest.TestCase):
+    def test_tool_comparison_distinguishes_pending_and_zero(self):
+        from publish import channel_comparison
+
+        header = "| Model | Original | Original + | Compact | Compact + | Kept | Missed | Additional | All four |"
+        item = "| Digit interaction | 5 | 14 | 14 | 5 | 9 | 8 | 5 | 0 |"
+        self.assertEqual(channel_comparison(header), "")
+        grid = channel_comparison(header + "\n" + item)
+        self.assertEqual(grid.count("<td "), 5)
+        self.assertIn(">0</td>", grid)
+        with self.assertRaises(ValueError):
+            channel_comparison(header + "\n" + item.replace("0 |", "6 |"))
+
     def test_symmetry_including_tied_head(self):
         from transformers.models.ministral3.configuration_ministral3 import (
             Ministral3Config,

@@ -7,6 +7,7 @@ import time
 
 import interchange as task
 import interchange_fit as fit
+import pair_labels
 import portable_reasoning as pr
 import precision_trial as trial
 import route_interactive as tool
@@ -117,6 +118,15 @@ def verify(arm, result):
     ):
         raise ValueError("Changed deployment")
     task.hits(result["answers"])
+    if arm in pair_labels.ARMS:
+        import order_deploy
+
+        pair_labels.verify(result["heldout"])
+        if (
+            result["heldout"]["ids"]
+            != read(order_deploy.marker("parent", "BF16"))["fresh_inputs"]
+        ):
+            raise ValueError("Changed transfer inputs")
     return data
 
 
@@ -128,16 +138,23 @@ def convert(arm):
         return weights(model(arm), FMT)
 
 
-def prepare():
+def prepare(arms=fit.ARMS):
     from campaign import MIN_FREE, STATE
     from memory_watch import GIB, available
 
-    pending = list(fit.ARMS)
+    pending = list(arms)
     until = time.monotonic() + 2700
     while pending and time.monotonic() < until:
         stage = read(STATE).get("current") or ""
         ok = (
-            stage.startswith(("interchange-fit-", "mcp-interchange_"))
+            stage.startswith(
+                (
+                    "interchange-fit-",
+                    "mcp-interchange_",
+                    "stream-test-",
+                    "interchange-gguf-",
+                )
+            )
             and available() > 60 * GIB
             and shutil.disk_usage(".").free > MIN_FREE + 12 * GIB
         )
@@ -172,6 +189,9 @@ def run(arm):
         check_template(client)
         reader = Reader(client)
         answers = task.free(reader)
+        if arm in pair_labels.ARMS:
+            extra = Reader(client)
+            heldout = {**pair_labels.heldout(extra), "ids": digest(extra.all_ids)}
     if checksum(file) != cfg["model"]:
         raise ValueError("Q4 weights changed during test")
     result = {
@@ -183,15 +203,22 @@ def run(arm):
         "answers": answers,
         "timings": reader.timings,
     }
+    if arm in pair_labels.ARMS:
+        result["heldout"] = heldout
     verify(arm, result)
     write(done(arm), result)
     print(arm, "Q4", sum(task.hits(answers)[1]), flush=True)
 
 
-def jobs():
+def jobs(arms=ARMS):
     from campaign import Work
 
-    for arm in ARMS:
+    for arm in arms:
+        more = ()
+        if arm in pair_labels.ARMS:
+            import order_deploy
+
+            more = (order_deploy.marker("parent", "BF16"),)
         yield Work(
             "interchange-gguf-" + arm,
             done(arm),
@@ -208,6 +235,7 @@ def jobs():
                 tool.done("base-q4"),
                 pr.TOKENS,
                 task.output("small"),
+                *more,
                 *((fit.record(arm),) if arm != "base" else ()),
             ),
         )
@@ -215,9 +243,13 @@ def jobs():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("arm", choices=(*ARMS, "prepare"))
+    p.add_argument(
+        "arm", choices=(*ARMS, *pair_labels.ARMS, "prepare", "prepare-pairs")
+    )
     arg = p.parse_args().arm
     if arg == "prepare":
         prepare()
+    elif arg == "prepare-pairs":
+        prepare(pair_labels.ARMS)
     else:
         run(arg)

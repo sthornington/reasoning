@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The 3.22B student solved 41 of 112 reasoning pairs against 22 for the original model and 96 for the 120B teacher. We built 1.26 GB and 1.55 GB candidates from that checkpoint. In a separate 14B transfer experiment, the 2.45B student improved from 9 to 20 complete decision groups out of 128. Its Q4 file retained 10 of those 20 and gained two. Even the strongest route result left large losses on other skills.
+Reordering the same 2.45B student before Q4 export changed which research decisions it could solve. With the original instructions and an example, the starting order solved 8 of 24. Grouping channels by their response to a changed premise gave 14. Grouping by activation energy gave just one. None of these orders preserved the larger model’s ability to reverse a decision under new conditions.
 
 The strongest route result with one pass held up after export to a 1.55 GB file. The 2.45B student solved 271 of 288 routes in Q4, against 273 in native BF16 and 288 for the deliberating 120B teacher. The research result did not survive. With shorter tool instructions and a final-answer example, the exported student made three correct decisions out of 24, down from 18 before export. The native student also failed all 112 unrelated question pairs in deliberation mode. These results do not justify a larger training rental.
 
@@ -75,6 +75,22 @@ Both larger models used valid letters on all 512 replies in a [fresh panel](repo
 ### What happens when we put related channels together?
 
 We [reordered the same 2.45B model](reports/cognition.md#can-reordering-channels-protect-reasoning-during-compression) four ways before quantization. All four inverse permutations restored the original parameters exactly after reload. On 36 separate groups, exchanging the 256 channels most responsive to the changed premise gave a mean decision-specific effect of −0.021 logits. Exchanging 256 random channels gave −0.014. The intervention offers little evidence that the first set controls the decision. We also [inspect the exported weights](reports/cognition.md#did-the-q4-blocks-themselves-change) and test each file independently.
+
+On the same GGUF engine all five BF16 orders solved 19 of 128 development groups. The initial native run used a different engine and solved 20. With Q4 the original order solved 12 and the two activation rankings solved 16 and 18. The random ordering solved five. All these files occupy 1,552,260,000 bytes. The group scores alone give a misleading picture of transfer.
+
+On the [independent tool check](reports/cognition.md#which-teacher-decisions-survive-under-the-same-instructions), ranking by response to a changed premise kept all eight baseline successes and gained six. It retrieved both sources on 17 attempts, up from ten. Only nine of the 17 decisions solved by the 120B reference under the same instructions were retained. On routes the edit lost 19 and gained 11. The ranking also depended on the instructions. With compact wording and no example, a single random permutation retrieved both records on all 24 attempts and solved 23, compared with 14 for the interaction ranking. These are reused exhibits and one random seed.
+
+Moving whole quantization blocks preserved the contents of all 236 tensors after reversing the order, yet changed six of 1,024 earlier Q4 replies. Regrouping individual channels changed 63 to 85. Across the five BF16 orders and their five Q4 files, no model solved a complete reversal under both alphabets in the 64-group panel.
+
+**Did the tool decisions follow a numerical change?** We [changed the cutoff](reports/cognition.md#does-the-decision-follow-a-changed-cutoff) from 7.0 to 6.5 and 7.5 on the same exhibits. Success requires both directions of the comparison at both thresholds with both citations. With compact instructions the random order passed ten of 12 exhibits. With the original instructions and example it passed zero. The energy ordering obtained both records in all 48 compact attempts but passed zero complete exhibits even with the records supplied. This separates successful lookup from reliably using the result. The test reuses the same sources and wordings, and cannot establish transfer to new research topics.
+
+### Did better supervision teach the missing reversals?
+
+The original Q4 file solved 35 of the 64 stable comparisons under both alphabets and zero reversals. The 120B teacher solved 39 stable comparisons and 22 reversals. We used the [known relationships between training questions](reports/cognition.md#does-knowing-which-answers-should-change-help-transfer) to interpret the 14B model’s scores. This increased correct training assignments from 456 to 542 out of 576 and fully correct training groups from 66 to 127 out of 144. Knowing which questions should have opposite answers supplies extra information.
+
+We gave the same student six trainable attention projections with identical training budgets, once with each set of assignments. [Both reloaded students](reports/cognition.md#can-the-student-reverse-its-answer-on-its-own) solved 22 of 128 earlier groups and just one of 64 follow-up groups. Each missed 16 of the teacher’s 17 successes. The two students solved different follow-up groups. We had inspected this panel before designing the new method, so it now serves as development data.
+
+The self-trained control solved 14 earlier groups and zero follow-up groups. Training on verified answers gave 16 earlier groups and four follow-up groups. It solved eight reversals on the follow-up panel against one for each 14B fit, yet missed 13 of the 120B teacher’s 17 complete groups. The small model can learn some reversals with these six projections. The improvement in reconstructed training labels has yet to translate into more reliable transfer. These results use one seed and the native models before quantization.
 
 ## Can a weight edit recover the missing answers?
 

@@ -400,6 +400,35 @@ def decision_comparison(report):
     <p class="caption">A group requires eight correct replies under two sets of option letters. The research tasks require the model to find both records and cite the deciding values. All training variants here reward using one of the two permitted letters. Format only gives no signal about which one is right. <a href="cognition.html#does-the-student-learn-when-a-change-should-alter-the-decision">Compare retained cases and controls →</a></p></figure>"""
 
 
+def channel_comparison(report):
+    header = "| Model | Original | Original + | Compact | Compact + | Kept | Missed | Additional | All four |"
+    body = report.partition(header)[2].partition("\n\n")[0]
+    rows = []
+    seen = set()
+    for line in body.splitlines():
+        if not line.startswith("| "):
+            continue
+        cells = [x.strip() for x in line.strip("|").split("|")]
+        if len(cells) != 9 or cells[0] in seen:
+            raise ValueError("Malformed channel comparison")
+        seen.add(cells[0])
+        values = [int(x) for x in cells[1:5] + cells[-1:]]
+        if min(values) < 0 or max(values) > 24 or values[-1] > min(values[:4]):
+            raise ValueError("Inconsistent research counts")
+        marks = "".join(
+            f'<td style="background:rgba(20,129,111,{v / 48:.3f})">{v}</td>'
+            for v in values
+        )
+        rows.append(f'<tr><th scope="row">{html.escape(cells[0])}</th>{marks}</tr>')
+    if not rows:
+        return ""
+    return f"""<figure class="order-grid">
+    <h2>Can the same weights survive a change in instructions?</h2>
+    <p>Each cell counts correct research decisions out of 24. A plus sign means the instructions include a sample answer. The last column counts decisions solved under all four wordings.</p>
+    <div class="scroll"><table><thead><tr><th>Model or order</th><th>Original</th><th>Original +</th><th>Compact</th><th>Compact +</th><th>All four</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+    <p class="caption">Below the 120B reference, each row uses the same 2.45B student reordered before Q4 export. Each file occupies 1.55 GB. <a href="cognition.html#which-teacher-decisions-survive-under-the-same-instructions">Inspect retrieval and reading →</a> &nbsp; <a href="cognition.html#can-reordering-channels-protect-reasoning-during-compression">See how the weights changed →</a></p></figure>"""
+
+
 def overview():
     charts = []
     for label, values in [
@@ -419,6 +448,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we will test that →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="cognition.html#does-the-edit-preserve-unaided-thinking">Unaided comparison →</a> &nbsp; <a href="cognition.html#does-revisiting-six-layers-help-complete-the-route">Repeating layers →</a> &nbsp; <a href="policy.html#do-more-reasoning-tokens-help">Reasoning budgets →</a> &nbsp; <a href="binding.html#does-the-model-choose-the-right-name-and-stop">Argument selection →</a> &nbsp; <a href="binding.html#do-the-edits-preserve-research-tool-use">Tool decisions →</a> &nbsp; <a href="binding.html#can-the-model-tell-which-evidence-it-lacks">Evidence and attention →</a> &nbsp; <a href="binding.html">Attention edits →</a> &nbsp; <a href="operands.html">Which quantities matter? →</a> &nbsp; <a href="policy.html">When to search →</a> &nbsp; <a href="width.html">Compression and queue →</a> &nbsp; <a href="loop.html">Reasoning per token →</a> &nbsp; <a href="activations.html">Explore the activation map →</a> &nbsp; <a href="cognition.html">Puzzles, games and research →</a> &nbsp; <a href="retention.html">Retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
+{channel_comparison(Path("reports/cognition.md").read_text())}
 {decision_comparison(Path("reports/cognition.md").read_text())}
 {reasoning_comparison(Path("reports/cognition.md").read_text())}
 {reasoning_comparison(Path("reports/cognition.md").read_text(), "2.45B transplant · 1917")}

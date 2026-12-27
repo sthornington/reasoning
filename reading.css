@@ -85,3 +85,9 @@ main{padding-top:29px}body{font-size:16px}.lead{font-size:19px}
 .decisions .mark i{height:8px;background:#5b758e;flex-shrink:0}
 .decisions .mark b{font-size:12px}
 .decisions .missing{font-size:11px;color:var(--muted)}
+
+.order-grid .scroll{margin:14px 0}
+.order-grid th,.order-grid td{text-align:center;padding:8px;border:2px solid white}
+.order-grid tbody th{background:#f2f5f4;color:var(--ink);font-weight:500;text-align:left}
+.order-grid td{color:#143b35;font-weight:600}
+.order-grid tbody tr:first-child>*{border-bottom-width:6px}

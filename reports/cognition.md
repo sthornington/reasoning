@@ -2213,6 +2213,8 @@ We decoded the same 32 sampled rows from each of the 131 input matrices, includi
 | Original order | 6.899 | 6.936 | 131 |
 | Digit interaction | 6.952 | 7.120 | – |
 | Random channels | 6.986 | 6.945 | – |
+| Activation energy | 6.947 | 7.008 | – |
+| Intact blocks | 6.899 | 6.936 | 131 |
 
 ### Did the reference models use the requested letters?
 
@@ -2234,6 +2236,171 @@ The development column repeats the 128 earlier groups. We added 64 groups about 
 |---|---:|---:|---:|---:|---:|---:|
 | 120B direct | 32 | 11 | 6 | 17 | 4 | 0 |
 | 14B donor | 51 | 5 | 8 | 13 | 0 | 8 |
+| Original order · BF16 | 19 | 0 | 0 | 0 | 13 | 17 |
+| Original order · Q4 | 12 | 0 | 0 | 0 | 13 | 17 |
+| Digit interaction · BF16 | 19 | 0 | 0 | 0 | 13 | 17 |
+| Digit interaction · Q4 | 16 | 0 | 0 | 0 | 13 | 17 |
+| Random channels · BF16 | 19 | 0 | 0 | 0 | 13 | 17 |
+| Random channels · Q4 | 5 | 0 | 0 | 0 | 13 | 17 |
+| Activation energy · BF16 | 19 | 0 | 0 | 0 | 13 | 17 |
+| Activation energy · Q4 | 18 | 0 | 0 | 0 | 13 | 17 |
+| Intact blocks · BF16 | 19 | 0 | 0 | 0 | 13 | 17 |
+| Intact blocks · Q4 | 13 | 0 | 0 | 0 | 13 | 17 |
+
+Reversal counts groups with both answers correct when the premise change matters, under both alphabets. Stable counts the corresponding controls. Complete requires both. A valid reply can still be wrong.
+
+| Model | Valid /512 | Right /512 | Reversal /64 | Stable /64 | Complete /64 |
+|---|---:|---:|---:|---:|---:|
+| 120B direct | 512 | 395 | 22 | 39 | 17 |
+| 14B donor | 512 | 382 | 18 | 44 | 13 |
+| Original order · BF16 | 512 | 287 | 0 | 37 | 0 |
+| Original order · Q4 | 512 | 284 | 0 | 35 | 0 |
+| Digit interaction · BF16 | 512 | 287 | 0 | 37 | 0 |
+| Digit interaction · Q4 | 512 | 283 | 0 | 32 | 0 |
+| Random channels · BF16 | 512 | 287 | 0 | 37 | 0 |
+| Random channels · Q4 | 512 | 280 | 0 | 35 | 0 |
+| Activation energy · BF16 | 512 | 286 | 0 | 36 | 0 |
+| Activation energy · Q4 | 512 | 277 | 0 | 31 | 0 |
+| Intact blocks · BF16 | 512 | 287 | 0 | 37 | 0 |
+| Intact blocks · Q4 | 512 | 285 | 0 | 35 | 0 |
+
+For each Q4 file, compare fresh groups with the same order in BF16 and with alternative Q4 orders. Change is the paired difference in percentage points. The exploratory intervals resample the 64 groups. The two alphabets are never treated as independent.
+
+| Q4 order | Reference | Kept | Lost | Gained | Change | 95% interval |
+|---|---|---:|---:|---:|---:|---|
+| Original order | Original order · BF16 | 0 | 0 | 0 | +0.00 | No differences observed |
+| Digit interaction | Digit interaction · BF16 | 0 | 0 | 0 | +0.00 | No differences observed |
+| Digit interaction | Original order · Q4 | 0 | 0 | 0 | +0.00 | No differences observed |
+| Digit interaction | Random channels · Q4 | 0 | 0 | 0 | +0.00 | No differences observed |
+| Random channels | Random channels · BF16 | 0 | 0 | 0 | +0.00 | No differences observed |
+| Random channels | Original order · Q4 | 0 | 0 | 0 | +0.00 | No differences observed |
+| Activation energy | Activation energy · BF16 | 0 | 0 | 0 | +0.00 | No differences observed |
+| Activation energy | Original order · Q4 | 0 | 0 | 0 | +0.00 | No differences observed |
+| Activation energy | Random channels · Q4 | 0 | 0 | 0 | +0.00 | No differences observed |
+| Intact blocks | Intact blocks · BF16 | 0 | 0 | 0 | +0.00 | No differences observed |
+| Intact blocks | Original order · Q4 | 0 | 0 | 0 | +0.00 | No differences observed |
+
+### What else changes at fixed precision?
+
+All files run in the same GGUF engine on the GB10. GPU MiB totals the model, compute and cache buffers during the decision test. Batch ms is median elapsed time for up to 24 questions. The separate reasoning and game controls use 24 tokens per turn. Tools uses independent search and Reading supplies the evidence with the same instructions.
+
+| Model | File bytes | GPU MiB | Batch ms | Routes /288 | Pairs /112 | Games /24 | Tools /24 | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original order · BF16 | 4,903,291,712 | 5,950 | 455.0 | 116 | 9 | 0 | 3 | 18 |
+| Original order · Q4 | 1,552,260,000 | 2,761 | 303.4 | 120 | 8 | 0 | 8 | 17 |
+| Digit interaction · BF16 | 4,903,291,712 | 5,950 | 460.0 | 116 | 9 | 0 | 3 | 18 |
+| Digit interaction · Q4 | 1,552,260,000 | 2,761 | 308.9 | 112 | 8 | 0 | 14 | 21 |
+| Random channels · BF16 | 4,903,291,712 | 5,950 | 449.8 | 116 | 9 | 0 | 3 | 18 |
+| Random channels · Q4 | 1,552,260,000 | 2,761 | 294.3 | 116 | 8 | 0 | 5 | 17 |
+| Activation energy · BF16 | 4,903,291,712 | 5,950 | 443.6 | 115 | 9 | 0 | 3 | 18 |
+| Activation energy · Q4 | 1,552,260,000 | 2,761 | 285.1 | 117 | 8 | 0 | 1 | 16 |
+| Intact blocks · BF16 | 4,903,291,712 | 5,950 | 458.7 | 116 | 9 | 0 | 3 | 18 |
+| Intact blocks · Q4 | 1,552,260,000 | 2,761 | 298.6 | 120 | 7 | 0 | 8 | 17 |
+
+Repeating the original Q4 run changed 0 of 1,024 replies, counting text, token count and completion status.
+
+Count replies differing from the original order at the same precision. An intact block permutation preserves the stored quantized weights after undoing the permutation. It can still change the order in which numerical contributions are combined during inference.
+
+| Order | BF16 earlier /1024 | BF16 fresh /512 | Q4 earlier /1024 | Q4 fresh /512 |
+|---|---:|---:|---:|---:|
+| Digit interaction | 1 | 0 | 63 | 27 |
+| Random channels | 1 | 0 | 85 | 30 |
+| Activation energy | 0 | 1 | 64 | 29 |
+| Intact blocks | 0 | 0 | 6 | 5 |
+
+### Which teacher decisions survive under the same instructions?
+
+The four wordings share 24 research decisions. A plus sign indicates an example answer. Kept, missed and additional compare each Q4 file to the direct 120B rerun using the original wording with the example. All four counts decisions solved under every wording. This reference ran as part of the wording study, separately from the first tool benchmark.
+
+| Model | Original | Original + | Compact | Compact + | Kept | Missed | Additional | All four |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B direct | 10 | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Original order | 2 | 8 | 12 | 7 | 3 | 14 | 5 | 0 |
+| Digit interaction | 5 | 14 | 14 | 5 | 9 | 8 | 5 | 2 |
+| Random channels | 1 | 5 | 23 | 17 | 4 | 13 | 1 | 0 |
+| Activation energy | 0 | 1 | 18 | 16 | 1 | 16 | 0 | 0 |
+| Intact blocks | 2 | 8 | 12 | 8 | 3 | 14 | 5 | 0 |
+
+Catalog counts correct local lookups. Both requires the local and web records. Lost after retrieval counts attempts that obtained both records but failed to return the correct decision and citations. Pairs requires success under both opposite comparisons for one exhibit. Reading supplies all evidence from the start.
+
+| Model | Wording | Catalog /24 | Both /24 | Correct /24 | Lost after retrieval | Pairs /12 | Reading /24 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 120B direct | Original | 24 | 12 | 10 | 2 | 2 | 18 |
+| 120B direct | Original + | 24 | 22 | 17 | 5 | 5 | 18 |
+| 120B direct | Compact | 24 | 0 | 0 | 0 | 0 | 18 |
+| 120B direct | Compact + | 24 | 0 | 0 | 0 | 0 | 18 |
+| Original order | Original | 3 | 3 | 2 | 1 | 1 | 14 |
+| Original order | Original + | 10 | 10 | 8 | 2 | 2 | 17 |
+| Original order | Compact | 24 | 16 | 12 | 4 | 4 | 17 |
+| Original order | Compact + | 24 | 11 | 7 | 4 | 3 | 18 |
+| Digit interaction | Original | 9 | 9 | 5 | 4 | 2 | 18 |
+| Digit interaction | Original + | 17 | 17 | 14 | 3 | 6 | 21 |
+| Digit interaction | Compact | 24 | 16 | 14 | 2 | 5 | 22 |
+| Digit interaction | Compact + | 24 | 6 | 5 | 1 | 2 | 23 |
+| Random channels | Original | 3 | 2 | 1 | 1 | 0 | 16 |
+| Random channels | Original + | 6 | 6 | 5 | 1 | 2 | 17 |
+| Random channels | Compact | 24 | 24 | 23 | 1 | 11 | 23 |
+| Random channels | Compact + | 24 | 23 | 17 | 6 | 6 | 18 |
+| Activation energy | Original | 0 | 0 | 0 | 0 | 0 | 17 |
+| Activation energy | Original + | 1 | 1 | 1 | 0 | 0 | 16 |
+| Activation energy | Compact | 24 | 24 | 18 | 6 | 6 | 18 |
+| Activation energy | Compact + | 24 | 20 | 16 | 4 | 4 | 20 |
+| Intact blocks | Original | 2 | 2 | 2 | 0 | 1 | 15 |
+| Intact blocks | Original + | 10 | 10 | 8 | 2 | 2 | 17 |
+| Intact blocks | Compact | 24 | 17 | 12 | 5 | 3 | 18 |
+| Intact blocks | Compact + | 24 | 11 | 8 | 3 | 3 | 18 |
+
+### Does the decision follow a changed cutoff?
+
+We selected two wordings after inspecting the first 24 decisions. Repeat the independent and supplied-evidence studies with cutoffs of 6.5 and 7.5, keeping both the catalog and USGS sources fixed. Each exhibit has opposite comparisons at each cutoff. All four must succeed with exact citations to count as complete. Fetched requires both records in all four attempts. Lost counts complete exhibits solved by the teacher but missed by the student under that wording. The exhibits recur across rows.
+
+| Model | Wording | 6.5 /24 | 7.5 /24 | Fetched /12 | Complete /12 | Cross /10 | Stable /2 | Lost | Reading /12 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original order | Original + | 5 | 6 | 3 | 0 | 0 | 0 | – | 0 |
+| Digit interaction | Original + | 13 | 12 | 7 | 2 | 2 | 0 | – | 3 |
+| Random channels | Original + | 5 | 3 | 2 | 0 | 0 | 0 | – | 0 |
+| Activation energy | Original + | 0 | 0 | 0 | 0 | 0 | 0 | – | 0 |
+| Intact blocks | Original + | 7 | 5 | 3 | 0 | 0 | 0 | – | 1 |
+| Original order | Compact | 16 | 14 | 9 | 3 | 3 | 0 | – | 5 |
+| Digit interaction | Compact | 14 | 15 | 8 | 4 | 4 | 0 | – | 8 |
+| Random channels | Compact | 23 | 23 | 12 | 10 | 9 | 1 | – | 10 |
+| Activation energy | Compact | 12 | 15 | 12 | 0 | 0 | 0 | – | 0 |
+| Intact blocks | Compact | 15 | 15 | 9 | 4 | 4 | 0 | – | 6 |
+
+## Does knowing which answers should change help transfer?
+
+The 14B model often favors the same choice on both sides of a change. During training only, we tell the label generator which pairs must reverse and which must agree. Choose the assignment with the larger sum of teacher scores, subject to that rule. For a reversal, compare the two A-minus-B margins. For agreement, use the sign of their sum. The generator receives neither the right orientation nor the expected letter. The answer-key control uses the known answers directly.
+
+The first table measures the quality of the reconstructed training labels, before training the student. Each training group contains two pairs and one choice alphabet. The self control uses the starting student's own scores under the same rule.
+
+| Source | Correct /576 | Sum /48 | Correction /48 | Entry /48 | Groups /144 |
+|---|---:|---:|---:|---:|---:|
+| 14B with relations | 542 | 33 | 48 | 46 | 127 |
+| 14B alone | 456 | 9 | 36 | 21 | 66 |
+| Self with relations | 370 | 12 | 41 | 13 | 66 |
+| Answer key | 576 | 48 | 48 | 48 | 144 |
+
+### Can the student reverse its answer on its own?
+
+All four fits set a target margin of +4 for A or −4 for B and reward either valid letter. They use the same initial weights, six matrices, rank, optimizer, training order and number of updates. The deployed model receives a single prompt, with no indication of which other prompts are related. Earlier counts complete groups from the first 128-group test. The next five columns use the 64-group follow-up. We saw that the original Q4 file failed all reversals on this panel before proposing the training method, so these are exploratory results. Missed counts follow-up groups solved by each larger model and lost by the student. Routes is a separate unrelated test.
+
+| Model | Earlier /128 | Valid /512 | Right /512 | Reversal /64 | Stable /64 | Complete /64 | Missed 14B | Missed 120B | Routes /288 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14B with relations · Native | 22 | 512 | 300 | 1 | 32 | 1 | 12 | 16 | 117 |
+| 14B alone · Native | 22 | 512 | 306 | 1 | 34 | 1 | 13 | 16 | 119 |
+| Self with relations · Native | 14 | 501 | 279 | 0 | 29 | 0 | 13 | 17 | 112 |
+| Answer key · Native | 16 | 512 | 321 | 8 | 34 | 4 | 9 | 13 | 116 |
+
+Compare the student trained on 14B scores with relations to the indicated control. Lost and gained count whole groups. The 95% intervals use 2,000 paired resamples and the change is in percentage points. Observing no differences cannot establish equivalence.
+
+| Runtime | Reference | Test | Kept | Lost | Gained | Change | 95% interval |
+|---|---|---|---:|---:|---:|---:|---|
+| Native | 14B alone | Earlier | 17 | 5 | 5 | +0.00 | -4.69 to +4.69 |
+| Native | 14B alone | Follow-up | 0 | 1 | 1 | +0.00 | -4.69 to +4.69 |
+| Native | Self with relations | Earlier | 9 | 5 | 13 | +6.25 | +0.00 to +13.28 |
+| Native | Self with relations | Follow-up | 0 | 0 | 1 | +1.56 | +0.00 to +4.69 |
+| Native | Answer key | Earlier | 16 | 0 | 6 | +4.69 | +1.56 to +8.59 |
+| Native | Answer key | Follow-up | 1 | 3 | 0 | -4.69 | -10.94 to +0.00 |
 
 ## Which activations should guide a smaller deployment?
 

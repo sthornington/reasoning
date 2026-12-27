@@ -190,6 +190,9 @@ def plan():
     import order_deploy
     import order_storage
     import order_transfer
+    import pair_labels
+    import pair_review
+    import threshold_shift
     import trace_deploy
     import trace_width
     from argument_study import edits as argument_edits
@@ -540,11 +543,31 @@ def plan():
                                 order_transfer.job(role)
                                 for role in order_transfer.SOURCES
                             )
+                            fixed.extend(
+                                interchange_fit.job(k) for k in ("paired14", "single14")
+                            )
                             fixed.extend(order_deploy.jobs())
                             fixed.extend(order_storage.jobs())
+                            threshold_jobs = list(threshold_shift.jobs())
+                            fixed.extend(
+                                j
+                                for j in threshold_jobs
+                                if j.key != "threshold-replay-teacher"
+                            )
+                            fixed.extend(
+                                interchange_fit.job(k)
+                                for k in ("paired_self", "true_labels")
+                            )
+                            fixed.extend(interchange_export.jobs(pair_labels.ARMS))
                             fixed.extend(j for j in edge_jobs if j.key not in early_q4)
                             fixed.append(reasoning_job("wide"))
                             fixed.extend(matched_width_jobs())
+                            fixed.extend(
+                                j
+                                for j in threshold_jobs
+                                if j.key == "threshold-replay-teacher"
+                            )
+                            fixed.extend(pair_review.jobs())
                             fixed.extend(
                                 j for j in trace_jobs if j.key.startswith("trace-long-")
                             )
@@ -557,6 +580,10 @@ def plan():
                                 j for j in parents if j.key.startswith("parent-long-")
                             )
                             fixed.append(guards[0])
+                            fixed.extend(
+                                reasoning_job(interchange_fit.name(arm))
+                                for arm in pair_labels.ARMS
+                            )
                             fixed.extend(
                                 reasoning_job(interchange_fit.name(arm))
                                 for arm in interchange_fit.ARMS

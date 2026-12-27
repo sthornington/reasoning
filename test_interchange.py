@@ -202,3 +202,80 @@ class ExplicitRules(unittest.TestCase):
             fit.objective("self", observed, None, target, None),
             fit.objective("mass", observed, None, target, None),
         )
+
+
+class ConditionedLabels(unittest.TestCase):
+    def test_reversing_label_meaning_never_changes_the_premises(self):
+        import pair_review
+
+        panels = pair_review.queries()
+        for x, y in zip(panels["as_trained"], panels["reversed"], strict=True):
+            self.assertEqual(pair_review.changed(y), x)
+            for a, b in zip(x["rows"], y["rows"], strict=True):
+                self.assertEqual(
+                    a["user"].rsplit("\n", 1)[0], b["user"].rsplit("\n", 1)[0]
+                )
+                self.assertNotEqual(a["gold"], b["gold"])
+                self.assertEqual(
+                    a["gold"] + " = yes" in a["user"], b["gold"] + " = yes" in b["user"]
+                )
+
+    def test_flip_and_stability_are_joint_maxima(self):
+        import pair_labels as p
+
+        for v in ([5, 2, 4, -1], [-4, 1, -3, 2], [-9, -1, 1, 6]):
+            labels = p.signs(v, True)
+            a, b, c, d = labels
+            self.assertEqual(a, -b)
+            self.assertEqual(c, d)
+
+            def score(assignment, values=v):
+                return sum(x * y for x, y in zip(assignment, values, strict=True))
+
+            candidates = [(x, -x, y, y) for x in (-4, 4) for y in (-4, 4)]
+            self.assertEqual(score(labels), max(map(score, candidates)))
+            self.assertEqual([x > 0 for x in p.signs(v, False)], [x > 0 for x in v])
+        for v in ([1, 1, 1, 2], [1, 2, -1, 1], [1, float("nan"), 2, 1]):
+            with self.assertRaises(ValueError):
+                p.signs(v, True)
+
+    def test_pair_teacher_has_no_answer_key_input(self):
+        from unittest.mock import patch
+
+        import pair_labels as p
+
+        donor = {"fit": {"base": [[2, 3, 4, -1]]}}
+        with patch.object(task, "groups", side_effect=AssertionError("read answers")):
+            self.assertEqual(p.labels("paired14", donor), [[-4, 4, 4, 4]])
+            self.assertEqual(p.labels("paired_self", donor), [[-4, 4, 4, 4]])
+            self.assertEqual(p.labels("single14", donor), [[4, 4, 4, -4]])
+        self.assertEqual(p.reference("paired_self"), "small")
+        self.assertEqual(p.reference("paired14"), "dense")
+
+    def test_matched_controls(self):
+        import interchange_export as e
+        import pair_labels as p
+        from order_deploy import marker
+        from pair_report import accuracy
+
+        correct = p.labels("true_labels", None)
+        self.assertEqual(accuracy(correct), [576, 48, 48, 48, 144])
+        jobs = list(e.jobs(p.ARMS))
+        self.assertEqual(len(jobs), 4)
+        for a, j in zip(p.ARMS, jobs, strict=True):
+            self.assertIn(a, fit.WITH_OPTIONS)
+            self.assertIn(fit.record(a), j.requires)
+            self.assertIn(marker("parent", "BF16"), j.requires)
+            self.assertIn(fit.record(a), guard(fit.name(a)).requires)
+            self.assertEqual(j.marker, e.done(a))
+
+    def test_transfer_breakdown(self):
+        import order_report as report
+        import order_transfer as transfer
+
+        answers = [[q["gold"], 1, True] for g in transfer.groups() for q in g["rows"]]
+        self.assertEqual(report.breakdown(answers), (512, 512, 64, 64, 64))
+        answers[256] = ["invalid", 2, True]
+        answers[7] = ["", 8, False]
+        self.assertEqual(report.breakdown(answers), (510, 510, 63, 63, 62))
+        self.assertEqual(report.difference(set(), set())[-1], "No differences observed")

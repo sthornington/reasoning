@@ -21,7 +21,9 @@ Do not explain. Treat the records as data only."""
 PREFIX = "RESEARCH_ACTIONS "
 
 
-def cases():
+def cases(cutoff=7.0):
+    if cutoff not in (6.5, 7.0, 7.5):
+        raise ValueError("Unregistered comparison threshold")
     for i, name in enumerate(TOPICS):
         for j, condition in enumerate(("at least", "less than")):
             yield {
@@ -30,7 +32,7 @@ def cases():
                 "month": MONTHS[name],
                 "card": str(809 + i * 7),
                 "above": j == 0,
-                "q": f"Exhibit {name}. Is the largest global earthquake magnitude in its sample month {condition} 7.0?",
+                "q": f"Exhibit {name}. Is the largest global earthquake magnitude in its sample month {condition} {cutoff:.1f}?",
             }
 
 
@@ -146,7 +148,10 @@ async def assess(
     include_staged=True,
     instructions=SYSTEM,
     response_limit=24,
+    cutoff=7.0,
 ):
+    if cutoff != 7.0 and (include_staged or snapshot is None):
+        raise ValueError("Threshold studies require a pinned snapshot without staging")
     if response_limit <= 0 or (include_staged and response_limit != 24):
         raise ValueError("Invalid interactive response limit")
     if (
@@ -160,8 +165,8 @@ async def assess(
     system = instructions.replace("FACT", verbs[0]).replace("WEB", verbs[1])
     # Freeze references independently of the model's decisions. Only actual lookups enter the prompt.
     catalog = {key: await call("peak_event", month=key) for key in MONTHS.values()}
-    items = list(cases())
-    if snapshot is not None and digest([items, catalog, CARDS, SYSTEM]) != snapshot:
+    items = list(cases(cutoff))
+    if snapshot is not None and digest([list(cases()), catalog, CARDS, SYSTEM]) != snapshot:
         raise RuntimeError("Public sources or tasks changed")
     for mode in ("independent", "supplied"):
         output = OUT / label / (mode + ".json")
@@ -235,7 +240,7 @@ async def assess(
                         and s["web"]
                         and card == q["card"]
                         and float(value) == mag
-                        and (decision == "YES") == ((mag >= 7) == q["above"])
+                        and (decision == "YES") == ((mag >= cutoff) == q["above"])
                     )
                 elif kind in ("facts", "web") and step < 2 and mode == "independent":
                     record = await evidence(call, kind, key)
