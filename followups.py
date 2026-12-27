@@ -81,6 +81,7 @@ def screen():
     from retention_limits import report as deadlines
     from selective_report import report as selective_updates
     from switch_report import results as buttons
+    from trained_report import report as trained_results
     from work_curve_report import report as readouts
     from work_literal_report import report as printed_answers
     from work_path_report import report as paths
@@ -257,6 +258,7 @@ def screen():
             *correction(),
             *matched_narrowing(),
             *selective_updates(),
+            *trained_results(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

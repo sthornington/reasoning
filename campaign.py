@@ -202,6 +202,8 @@ def plan():
     import logic_map
     import logic_teacher
     import long_routes
+    import matched_positions
+    import moving_revision
     import order_deploy
     import order_storage
     import order_transfer
@@ -220,6 +222,7 @@ def plan():
     import threshold_shift
     import trace_deploy
     import trace_width
+    import trained_deploy
     import work_literal
     import work_path
     from argument_study import edits as argument_edits
@@ -699,9 +702,33 @@ def plan():
                                 "live-repair-pad-reserve",
                                 "live-repair-ranked-reserve",
                             }
-                            fixed.extend(j for j in repairs if j.key in reserve_first)
+                            trained = list(trained_deploy.jobs())
+                            fixed.extend(
+                                j for j in trained if j.key.endswith("-revision-direct")
+                            )
+                            fixed.extend(
+                                j
+                                for j in trained
+                                if j.key.endswith("-direct")
+                                and not j.key.endswith("-revision-direct")
+                            )
+                            fixed.extend(moving_revision.jobs())
                             fixed.extend(
                                 j for j in revisions if j.key == "revision-teacher"
+                            )
+                            positions = list(matched_positions.jobs())
+                            fixed.extend(
+                                j for j in positions if not j.key.endswith("-teacher")
+                            )
+                            fixed.extend(j for j in repairs if j.key in reserve_first)
+                            # Check transfer to interactive tasks at the trained width.
+                            early_live = {
+                                "live-selective-core-full-reserve",
+                                "live-selective-core-selective-reserve",
+                            }
+                            fixed.extend(j for j in selective if j.key in early_live)
+                            fixed.extend(
+                                j for j in trained if j.key.startswith("live-")
                             )
                             # A separate CPU worker converts verified models in parallel.
                             # Keep the ordinary serial path as an idempotent fallback.
@@ -713,6 +740,10 @@ def plan():
                                     (r, "reserve") for r in live_reserve.NARROW
                                 )
                             )
+                            fixed.extend(j for j in trained if j.key == "trained-build")
+                            fixed.extend(
+                                j for j in positions if j.key.endswith("-teacher")
+                            )
                             route_deadlines = list(long_routes.jobs())
                             route_priority = {
                                 "route-long-inputs",
@@ -723,10 +754,15 @@ def plan():
                                 j for j in route_deadlines if j.key in route_priority
                             )
                             fixed.extend(
-                                j for j in selective if j.key.startswith("live-")
+                                j
+                                for j in selective
+                                if j.key.startswith("live-") and j.key not in early_live
                             )
                             fixed.extend(
                                 j for j in revisions if j.key.endswith("-deliberating")
+                            )
+                            fixed.extend(
+                                j for j in trained if j.key.endswith("-deliberating")
                             )
                             fixed.extend(
                                 j

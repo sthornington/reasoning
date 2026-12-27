@@ -185,7 +185,7 @@ def deadline():
                 sum(len(y) for k, y in actual.items() if k != "game"),
                 len(actual["game"]),
                 f"{sum(data['buffers'].values()):,.0f}",
-                f"{sum(x[-1] for x in data['calls']):.1f}",
+                f"{sum(elapsed for elapsed, _ in data['calls']):.1f}",
             )
         )
     if not summary:
@@ -217,12 +217,14 @@ def report():
     return result
 
 
-def revision_scores(rows):
+def revision_scores(rows, questions=None):
     import route_revision as revision
 
     hits = [
         r["done"] and r["answer"] == q.gold
-        for q, r in zip(revision.fresh(), rows, strict=True)
+        for q, r in zip(
+            revision.fresh() if questions is None else questions, rows, strict=True
+        )
     ]
     stay = {i // 4 for i in range(0, len(hits), 4) if all(hits[i : i + 2])}
     change = {i // 4 for i in range(0, len(hits), 4) if all(hits[i + 2 : i + 4])}

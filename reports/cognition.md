@@ -1440,6 +1440,7 @@ Fresh and repeat use the same three-token protocol and 20 families per panel as 
 | repeat | Empty slots | 180 | 49 | 2 | 29 | 1 | 19 | 273.2 |
 | repeat | Ranked corrections | 180 | 42 | 1 | 21 | 3 | 18 | 291.1 |
 | repeat | Random corrections | 180 | 50 | 4 | 31 | 1 | 18 | 283.5 |
+| repeat | Joint corrections | 180 | 35 | 1 | 15 | 2 | 18 | 301.4 |
 
 Here we follow each original success and resample whole families for the exploratory 95% intervals.
 
@@ -1456,8 +1457,11 @@ Here we follow each original success and resample whole families for the explora
 | repeat | Original 3.22B Q4 | Empty slots | 31 | 6 | 18 | +6.67 | +1.11 to +11.67 |
 | repeat | Original 3.22B Q4 | Ranked corrections | 31 | 6 | 11 | +2.78 | -1.67 to +6.67 |
 | repeat | Original 3.22B Q4 | Random corrections | 31 | 6 | 19 | +7.22 | +1.11 to +12.78 |
+| repeat | Original 3.22B Q4 | Joint corrections | 28 | 9 | 7 | -1.11 | -4.44 to +2.22 |
 | repeat | Empty slots | Ranked corrections | 39 | 10 | 3 | -3.89 | -7.22 to -0.56 |
 | repeat | Empty slots | Random corrections | 47 | 2 | 3 | +0.56 | -1.67 to +2.78 |
+| repeat | Empty slots | Joint corrections | 34 | 15 | 1 | -7.78 | -11.11 to -4.44 |
+| repeat | Ranked corrections | Joint corrections | 34 | 8 | 1 | -3.89 | -6.67 to -1.11 |
 
 The exploratory depth breakdown follows correct answers from the original 3.22B file. Full triples count groups in which all three starting letters led to correct replies.
 
@@ -1491,6 +1495,10 @@ The exploratory depth breakdown follows correct answers from the original 3.22B 
 | repeat | Random corrections | Four steps | 1 | 2 | 0 |
 | repeat | Random corrections | Six steps | 16 | 1 | 2 |
 | repeat | Random corrections | Full triples | 0 | 0 | 4 |
+| repeat | Joint corrections | Two steps | 10 | 7 | 5 |
+| repeat | Joint corrections | Four steps | 2 | 1 | 0 |
+| repeat | Joint corrections | Six steps | 16 | 1 | 2 |
+| repeat | Joint corrections | Full triples | 0 | 0 | 1 |
 
 ### Does repacking preserve responses to both instructions?
 
@@ -1511,6 +1519,7 @@ Kept, lost and new compare identical trios against 3.22B Q4. Four counts complet
 | repeat | Empty slots | 10 | 12 | 3 | 1 | 9 | 0 |
 | repeat | Ranked corrections | 5 | 6 | 3 | 1 | 3 | 0 |
 | repeat | Random corrections | 9 | 12 | 4 | 0 | 8 | 0 |
+| repeat | Joint corrections | 1 | 1 | 1 | 3 | 0 | 0 |
 
 ### Can a smaller file still use the same tools?
 
@@ -1538,6 +1547,23 @@ The original 3.22B file and all corrections use the same 24-token limits. Read s
 | Joint corrections | Search | 0 | 0 | 0 | 0 | 0 |
 | Joint corrections | Search with example | 0 | 0 | 0 | 0 | 0 |
 | Joint corrections | Short pairs | 4 | 5 | 4 | 0 | 1 |
+
+Both students use the 768-token deadline. Kept, lost and new compare against the original Q4 file. Missed counts teacher successes absent from the new file. Seconds sum generation calls. MiB sums the model, cache and compute buffers.
+
+| File | Pairs kept | Lost | New | Missed | Games kept | Lost | New | Missed | Seconds | GPU MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Empty slots | 63 | 4 | 2 | 33 | 20 | 3 | 0 | 4 | 378.1 | 3,690 |
+
+| File | Skill | Kept | Lost | New | Missed | Teacher solved and lost | Teacher solved and gained |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Empty slots | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 |
+| Empty slots | Ordering | 14 | 0 | 2 | 0 | 0 | 2 |
+| Empty slots | Coordinates | 15 | 0 | 0 | 1 | 0 | 0 |
+| Empty slots | Corrections | 13 | 3 | 0 | 3 | 3 | 0 |
+| Empty slots | Logic | 0 | 0 | 0 | 14 | 0 | 0 |
+| Empty slots | Riddles | 1 | 0 | 0 | 13 | 0 | 0 |
+| Empty slots | Grid rule | 4 | 1 | 0 | 2 | 1 | 0 |
+| Empty slots | Switch game | 20 | 3 | 0 | 4 | 3 | 0 |
 
 ### Which changed activations should survive narrowing?
 
@@ -1749,6 +1775,82 @@ These changes count complete sets of four against the unchanged file of the same
 | 24 | 3.22B | Full update | 0 | 0 | 37 |
 | 24 | 3.22B | Activation fit | 0 | 0 | 35 |
 | 24 | 3.22B | Matched norm | 0 | 0 | 29 |
+
+## Does sorting preserve a rule learned before compression?
+
+Keep the trained attention weights fixed. [Reorder linked feed-forward channels](ACTIVATIONS.md#can-we-organize-a-model-after-it-learns-the-rule) and compress the output projections to Q3_K. File size falls from 2,143,632,288 to 1,858,489,248 bytes (13.30% smaller). Padding increases the parameter count from 3,221,978,112 to 3,244,981,248. Every other tensor outside the three feed-forward projections per layer matches the trained file byte for byte.
+
+Error is the mean of 26 ratios to the original order. Weight the squared column errors by earlier activation energy. This estimate excludes interactions between channels. The whole-block control retains every decoded value after undoing the permutation.
+
+| Channel order | Relative error | Lower /26 | Higher /26 |
+|---|---:|---:|---:|
+| Original order | 100.00% | 0 | 0 |
+| Whole blocks | 100.00% | 0 | 0 |
+| Activation energy | 97.56% | 23 | 3 |
+
+Repeat the [four-decision test](#does-the-student-react-only-to-relevant-changes) on the identical 16 maps. Kept, Lost and New count complete sets of four relative to the trained Q4 file. Missed counts teacher sets missing at that budget once verified. The original training run was chosen after the first evaluation, so these are paired retention checks on reused questions.
+
+| Tokens | Order | Right /192 | Cut | Stable /48 | Changed /48 | Both /48 | Maps /16 | Kept | Lost | New | Missed |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Trained Q4 | 178 | 0 | 47 | 38 | 37 | 8 | 37 | 0 | 0 | – |
+| 24 | Original order | 168 | 0 | 47 | 31 | 30 | 5 | 28 | 9 | 2 | – |
+| 24 | Whole blocks | 169 | 0 | 47 | 32 | 31 | 5 | 28 | 9 | 3 | – |
+| 24 | Activation energy | 169 | 0 | 47 | 34 | 34 | 5 | 31 | 6 | 3 | – |
+
+### What if the revised instruction moves?
+
+Use 24 new maps with the edited table at positions two through six. Ask each question independently with a 24-token deadline. Stable and Changed each require two correct answers. Both requires all four. Maps requires all twelve. Missed counts the teacher’s complete sets of four missing from a student at this deadline.
+
+| File | Right /288 | Cut | Stable /72 | Changed /72 | Both /72 | Maps /24 | Missed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original 3.22B | 96 | 0 | 41 | 1 | 1 | 0 | – |
+| Trained 2.45B | 154 | 0 | 55 | 4 | 2 | 0 | – |
+| Trained 3.22B | 257 | 0 | 64 | 60 | 54 | 11 | – |
+| Original order | 255 | 0 | 65 | 55 | 50 | 9 | – |
+| Whole blocks | 255 | 0 | 66 | 55 | 51 | 9 | – |
+| Activation energy | 259 | 0 | 67 | 59 | 55 | 12 | – |
+
+Each row below covers four maps. Shared losses count trained successes absent from all three compressed versions. Locations and requested depths vary together, so a separate [matched test](ACTIVATIONS.md#holding-the-answer-fixed-as-the-edit-moves) fixes both requested depths and changes only which table is edited.
+
+| Early stop | Edit | Late stop | Trained /12 | Original order | Whole blocks | Activation energy | Shared losses |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 5 | 5 | 8 | 8 | 8 | 0 |
+| 2 | 3 | 4 | 10 | 10 | 10 | 10 | 0 |
+| 2 | 4 | 6 | 8 | 7 | 8 | 8 | 0 |
+| 3 | 5 | 6 | 10 | 8 | 8 | 12 | 0 |
+| 4 | 5 | 5 | 12 | 11 | 11 | 12 | 0 |
+| 2 | 6 | 6 | 9 | 6 | 6 | 5 | 4 |
+
+Compare complete sets of four. Up and Down count maps where more or fewer starts pass. Exploratory intervals resample the 24 maps, keeping all three starts together.
+
+| From | To | Kept | Lost | New | Up | Down | Net pp | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Trained 3.22B | Original order | 46 | 8 | 4 | 4 | 6 | -5.56 | -16.67 to +4.17 |
+| Trained 3.22B | Whole blocks | 46 | 8 | 5 | 5 | 6 | -4.17 | -15.28 to +6.94 |
+| Original order | Whole blocks | 50 | 0 | 1 | 1 | 0 | +1.39 | +0.00 to +4.17 |
+| Trained 3.22B | Activation energy | 49 | 5 | 6 | 6 | 3 | +1.39 | -9.72 to +11.11 |
+| Original order | Activation energy | 48 | 2 | 7 | 6 | 2 | +6.94 | -1.39 to +15.28 |
+| Whole blocks | Activation energy | 49 | 2 | 6 | 5 | 2 | +5.56 | -2.78 to +13.89 |
+
+These independent 24-token responses compare each file to the trained Q4 parent. Read supplies evidence. Search requires tool calls. MiB sums GPU buffers. Seconds covers the 288 route calls for that entire file, repeated for reference on each row. A resumed run has no full timing.
+
+| Order | Task | Parent | After | Kept | Lost | New | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Original order | Routes | 270 | 266 | 261 | 9 | 5 | 3,066 | 5.95 |
+| Original order | Read | 19 | 18 | 18 | 1 | 0 | 3,066 | 5.95 |
+| Original order | Search | 0 | 0 | 0 | 0 | 0 | 3,066 | 5.95 |
+| Original order | Search with example | 0 | 0 | 0 | 0 | 0 | 3,066 | 5.95 |
+| Original order | Short pairs | 6 | 4 | 4 | 2 | 0 | 3,066 | 5.95 |
+| Whole blocks | Routes | 270 | 269 | 263 | 7 | 6 | 3,066 | 5.97 |
+| Whole blocks | Read | 19 | 18 | 18 | 1 | 0 | 3,066 | 5.97 |
+| Whole blocks | Search | 0 | 0 | 0 | 0 | 0 | 3,066 | 5.97 |
+| Whole blocks | Search with example | 0 | 0 | 0 | 0 | 0 | 3,066 | 5.97 |
+| Whole blocks | Short pairs | 6 | 4 | 4 | 2 | 0 | 3,066 | 5.97 |
+| Activation energy | Routes | 270 | 265 | 259 | 11 | 6 | 3,066 | 6.10 |
+| Activation energy | Read | 19 | 21 | 19 | 0 | 2 | 3,066 | 6.10 |
+| Activation energy | Search | 0 | 0 | 0 | 0 | 0 | 3,066 | 6.10 |
+| Activation energy | Search with example | 0 | 0 | 0 | 0 | 0 | 3,066 | 6.10 |
+| Activation energy | Short pairs | 6 | 6 | 5 | 1 | 1 | 3,066 | 6.10 |
 
 ## Why do logic decisions still fail?
 

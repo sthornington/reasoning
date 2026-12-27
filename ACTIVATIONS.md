@@ -823,3 +823,25 @@ Freeze the six edited files and two starting files. Use `route_revision.py` with
 Use fresh conversations and require the exact final letter. Count a stable pair only if both three-step answers are correct, a changed pair only if both six-step answers are correct, and a complete set only if all four are correct. Report all twelve answers correct for a map separately. Reusing the first answer after every change could score 144 of 192 even with zero complete sets. The 48 starts share 16 maps. Resampling must keep maps intact.
 
 Pin the generated panel and student tokens by digest. Use the same 24-token direct and 768-token deliberation limits for the exported students and the local 120B teacher. Record the answer, completion status and length privately. Reject a run with altered prompts, model identity, order, token limits or incomplete records. Compare matched successes at each deadline separately.
+
+## Can we organize a model after it learns the rule?
+
+Take the full 3.22B update that solved 37 sets of four at the 24-token deadline. Freeze the deployed Q4 file. Run `./run-trained-order` to change only the feed-forward projections in the 26 layers. First require the deployed gate, up and down tensors to match the untrained Q4 parent exactly. This permits reuse of the parent's verified compressed projection for the original-order and whole-block controls. Preserve all trained attention tensors byte for byte.
+
+Order channels by decreasing input energy at the down projection, using the diagonal of the earlier second moment from 65,536 calibration tokens. Select the right coordinates using each layer’s original channel IDs. This is an estimate from an ancestor, with no answers or activations from the evaluation maps. Apply the same permutation to gate and up rows and down columns. Check the inverse on all three projections before reducing precision.
+
+Pad 8,352 channels to 8,448 so 256-channel groups fit. The 96 extra outputs have zero downstream weight. Store the down projections in Q3_K for all three files. In the whole-block control, randomly permute 32 intact groups in each layer and leave the last partial group in place. Require exact inverse recovery of every decoded weight in this control. Reopen all three files, verify each matrix and recheck the source.
+
+Measure changes to complete sets of four, decisions with supplied evidence, independent search, unaided reasoning pairs and games. The first comparison on the 16 maps is conditional on choosing this parent after seeing its score. A new sample is needed for a generalization claim. Report parameters, bytes, runtime buffers and elapsed generation time separately. Padding increases parameter count even if the file shrinks.
+
+### Moving the changed instruction
+
+After freezing all three compressed files, use `moving_revision.py` with seed 7213395. Test 24 previously unused maps. The earlier question, changed table and later question occur at steps (1, 2, 5), (2, 3, 4), (2, 4, 6), (3, 5, 6), (4, 5, 5) and (2, 6, 6), four maps each. Keep the seventh table irrelevant in every case. Require 288 unique prompts, with no maps shared with the earlier evaluation or training panels. Independently verify the solutions from the rendered prompt in the test suite.
+
+Compare the initial 3.22B student, the 2.45B and 3.22B full updates, all three compressed files and the 120B teacher. Use the direct 24-token deadline. Count matched losses throughout. Estimate uncertainty of the difference in complete sets by resampling 24 maps with replacement 2,000 times. Each map carries three starts with four answers each. These comparisons are exploratory.
+
+### Holding the answer fixed as the edit moves
+
+The six conditions above vary which step changes, where to stop and which maps are used. To disentangle these factors, freeze the files and generate 32 independent maps with seed 193781 using `matched_positions.py`. Request steps two and six of each map for all three starts. Make two equivalent changes to the original map. First rotate the destinations at step five. Then return to the original map and change only step six so that every start reaches exactly the same destination as under the first edit. With transitions F and G at steps five and six, the second edit uses G′ = G ∘ F′ ∘ F⁻¹.
+
+Ask six separate questions for each of 96 starts, with the two original answers shared across the matched comparisons. Require all four answers for each changed location and all six for a complete set. Score the original trained Q4, the three compressed orders and the 120B teacher independently at 24 tokens. Track which complete sets the compressed versions lose by location. Reserve these 32 maps for measurement only.

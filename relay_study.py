@@ -71,6 +71,14 @@ def table(rng, keys, values, arrow):
 @lru_cache(maxsize=len(DESIGN))
 def panel(split):
     """Within a family the three low bits vary input alphabet, box and output map."""
+    if split == "equivalent_changes":
+        from matched_positions import cases
+
+        return cases()
+    if split == "moving_change":
+        from moving_revision import cases
+
+        return cases()
     if split == "changed_fourth":
         from route_revision import fresh
 

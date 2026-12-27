@@ -185,6 +185,12 @@ class Portable:
 
 
 def export_info(name, fmt):
+    if fmt.startswith("distilled-"):
+        import trained_order as trained
+
+        if name != trained.SOURCE:
+            raise ValueError("Unexpected sorted source")
+        return trained.checked(trained.KEYS[fmt])
     if fmt.startswith("residual-"):
         import ffn_residual as residual
 

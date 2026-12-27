@@ -9,6 +9,7 @@ from string import ascii_uppercase
 import portable_reasoning as pr
 import relay_study as r
 import selective_deploy as d
+import trained_order as trained
 from binding_portable import BINS, checksum
 from infer import path_for
 from inquiry import write
@@ -28,8 +29,10 @@ STUDENTS = {
 }
 
 
-def family(i, rng):
-    # The seventh transition is always a distractor. The fourth is the intervention.
+def family(i, rng, limits=(3, 4, 6)):
+    early, edit, late = limits
+    if not 1 <= early < edit <= late <= 6:
+        raise ValueError("Invalid intervention")
     letters = rng.sample(ascii_uppercase, 24)
     levels = [letters[j : j + 3] for j in range(0, 24, 3)]
     tables = [
@@ -41,8 +44,8 @@ def family(i, rng):
     for changed in (0, 1):
         transitions = [dict(t) for t in tables]
         if changed:
-            entries = tables[3]
-            transitions[3] = {
+            entries = tables[edit - 1]
+            transitions[edit - 1] = {
                 k: entries[(j + shift) % 3][1] for j, (k, _) in enumerate(entries)
             }
         pre = "\n".join(
@@ -51,7 +54,7 @@ def family(i, rng):
         )
         variants.append((pre, transitions))
     for number, start in enumerate(levels[0]):
-        for depth in (3, 6):
+        for depth in (early, late):
             for change, (pre, transitions) in enumerate(variants):
                 label = start
                 for transition in transitions[:depth]:
@@ -140,6 +143,8 @@ def marker(k, mode):
 def fingerprint(k):
     if k == "teacher":
         return path_for("teacher").name
+    if k in trained.KEYS:
+        return trained.checked(trained.KEYS[k])["sha256"]
     if k in PARENTS:
         return d.trace.config(d.REFERENCES[PARENTS[k]])["model"]
     return d.config(*d.ROLES[k])["model"]
@@ -165,11 +170,14 @@ def checked(k, mode):
 
 
 def teacher():
+    import moving_revision as moving
     from teach_large import LargeTeacher
 
     tokens()
+    moving.tokens()
     fp = fingerprint("teacher")
     engine = LargeTeacher(context=1536, memory_fraction=0.695)
+    moving.teacher(engine)
     for mode in r.MODES:
         engine.thinking = mode == "deliberating"
         rows = r.collect(engine, "teacher", fp, SPLIT, mode)
@@ -177,14 +185,17 @@ def teacher():
     write(TEACHER, {m: digest(checked("teacher", m)) for m in r.MODES})
 
 
-def student(k, mode):
-    ids = tokens()["data"][mode]
+def run_student(k, mode, ids, ps, root, split):
     fp = fingerprint(k)
-    file = LAB / STUDENTS[k] / "portable" / (d.FMT + ".gguf")
+    file = (
+        trained.path(trained.KEYS[k])
+        if k in trained.KEYS
+        else LAB / STUDENTS[k] / "portable" / (d.FMT + ".gguf")
+    )
     if checksum(file) != fp:
         raise ValueError("Wrong student")
     with (
-        (BASE / f"{k}-{mode}.log").open("w") as log,
+        (root / f"{k}-{mode}.log").open("w") as log,
         server(
             file,
             str(BINS / "llama-server"),
@@ -197,15 +208,21 @@ def student(k, mode):
         pr.check_template(client)
         engine = pr.Portable(client, pr.BATCH, mode)
         engine.thinking = mode == "deliberating"
-        engine.ids = dict(zip(prompts(), ids, strict=True))
-        rows = r.collect(engine, k, fp, SPLIT, mode)
+        engine.ids = dict(zip(ps, ids, strict=True))
+        rows = r.collect(engine, k, fp, split, mode)
     if checksum(file) != fp:
         raise ValueError("Changed student")
+    return fp, rows
+
+
+def student(k, mode):
+    fp, rows = run_student(k, mode, tokens()["data"][mode], prompts(), BASE, SPLIT)
     write(marker(k, mode), record(k, mode, fp, rows))
     checked(k, mode)
 
 
 def jobs():
+    import moving_revision as moving
     from campaign import Work
 
     yield Work(
@@ -218,7 +235,7 @@ def jobs():
         "revision-teacher",
         TEACHER,
         ("./vllm-run", "memory_watch.py", "route_revision.py", "teacher"),
-        (INPUTS,),
+        (INPUTS, moving.INPUTS),
     )
     for mode in r.MODES:
         for k in STUDENTS:
@@ -245,7 +262,7 @@ def jobs():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=("teacher", "inputs", *STUDENTS))
+    parser.add_argument("key", choices=("teacher", "inputs", *STUDENTS, *trained.KEYS))
     parser.add_argument("mode", choices=r.MODES, nargs="?")
     args = parser.parse_args()
     if args.key == "teacher":

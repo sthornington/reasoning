@@ -17,6 +17,7 @@ import logic_patch
 import portable_reasoning as pr
 import prefix_fit
 import selective_deploy as selective
+import trained_order as trained
 from binding_portable import BINS, buffers, checksum
 from cognition import DIRECT, GAME, play, puzzles
 from drift_fit import SOURCE
@@ -65,7 +66,12 @@ STUDENTS.update({k: contrast.w.name(arm) for k, arm in NARROW.items()})
 STUDENTS.update({k: selective.edit.name(*v) for k, v in selective.ROLES.items()})
 
 
+STUDENTS.update(dict.fromkeys(trained.KEYS, trained.SOURCE))
+
+
 def portable_format(role):
+    if role in trained.KEYS:
+        return role
     if role not in STUDENTS:
         raise ValueError("Unknown portable checkpoint")
     if role in REPAIR:
@@ -417,6 +423,14 @@ def trials(policies):
                     logic_deploy.tools.done(logic_deploy.key(source, arm)),
                 ]
             )
+        elif role in trained.KEYS:
+            requires.extend(
+                [
+                    trained.DONE,
+                    path(trained.PARENT, "reserve"),
+                    selective.trace.tool.done(role),
+                ]
+            )
         elif role in selective.ROLES:
             source, _ = selective.ROLES[role]
             requires.extend(
@@ -481,6 +495,7 @@ if __name__ == "__main__":
             *REPAIR,
             *NARROW,
             *selective.ROLES,
+            *trained.KEYS,
         ),
     )
     p.add_argument("mode", choices=MODES, nargs="?")

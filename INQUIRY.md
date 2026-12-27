@@ -17,9 +17,29 @@ A 3.22B dense student learned a specific operation from 288 verified teacher ans
 | 2.45B | Activation fit | 85 | 27 | 2 | 2 | 0 |
 | 2.45B | Matched norm | 78 | 24 | 2 | 2 | 0 |
 
-All answers here used 24 tokens or fewer. The file sizes were 2.144 GB and 1.552 GB. These are separate training runs from different starting widths. The smaller student was narrowed before training. We still need to test shrinking the model after it learns the operation. The 120B teacher supplied correct answers that also match the answer key, so we cannot attribute the gain specifically to imitating a teacher.
+All answers here used 24 tokens or fewer. The file sizes were 2.144 GB and 1.552 GB. These are separate training runs from different starting widths. The smaller student was narrowed before training. The next experiment compresses the larger student after it learns the operation. The 120B teacher supplied correct answers that also match the answer key, so we cannot attribute the gain specifically to imitating a teacher.
 
 The [activation-guided edit](reports/cognition.md#can-the-same-edit-teach-a-rule-and-spare-other-decisions) reduced the disturbance to next-token predictions on separate working prefixes at 3.22B from 0.0382 to 0.0094 in total variation. On [independent replies](reports/cognition.md#does-route-distillation-survive-q4-export) the full update kept all 13 reading successes and gained six. The fitted update lost one and gained one. Neither solved an independent search at this short deadline. Reducing the effect of training on other activations can also suppress useful changes.
+
+## Does organizing the weights protect what the model learned?
+
+We [sorted the trained model directly](reports/cognition.md#does-sorting-preserve-a-rule-learned-before-compression), without Theta. Each layer groups channels by how strongly they activated on earlier calibration data. All trained attention weights stayed identical. Compression of feed-forward outputs reduced the file from **2.144 to 1.858 GB**. All three smaller files are the same size. Padding raised the parameter count from 3.222B to 3.245B. On the short GPU test, total reported buffers fell from 3,338 to 3,066 MiB. Generating the 288 route replies took 7.10 seconds for the parent and 5.95 to 6.10 for the smaller files. The runs had different background workloads, so this is a timing observation only.
+
+On the original 16 maps, compression in the original order kept 28 of the trained file’s 37 complete sets and gained two. Shuffling intact blocks kept 28 and gained three, even though every stored value matched after reversing the shuffle. Activation sorting kept 31, lost six and gained three. It reduced the estimated projection error in 23 of 26 layers.
+
+On [24 new maps with the change at different positions](reports/cognition.md#what-if-the-revised-instruction-moves), the trained 3.22B file solved 54 of 72 complete sets of four. The original 3.22B file solved one and the trained 2.45B file solved two. The following comparisons use 24 tokens per reply.
+
+| Smaller file | Exact /288 | Complete sets /72 | Kept | Lost | New | Whole maps /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original order | 255 | 50 | 46 | 8 | 4 | 9 |
+| Whole blocks | 255 | 51 | 46 | 8 | 5 | 9 |
+| Activation energy | 259 | 55 | 49 | 5 | 6 | 12 |
+
+Sorting improved the complete-set score by five relative to the same compression in original order. The exploratory 95% interval for this difference spans −1.39 to +15.28 percentage points. **The sorted file scored one higher than the trained parent while losing five of its successes.** Four of those five were also lost by both controls. All four came from questions about steps two and six when table six changed. The [next comparison](ACTIVATIONS.md#holding-the-answer-fixed-as-the-edit-moves) changes the fifth or sixth table on the same map while keeping both correct answers identical.
+
+On the separate reading check, the sorted file kept all 19 reading successes and gained two. The other compressed files each kept 18. On the development routes, sorting lost 11 of 270 trained successes and gained six. The intact-block shuffle lost seven and gained six. No file completed independent search at the short deadline.
+
+The [longer live check](reports/cognition.md#can-a-smaller-file-still-use-the-same-tools) of the **original student before route training** shows how totals can conceal damage. The same compression in original order kept 63 of 67 reasoning pairs and gained two. Three of the four losses involved evidence and one involved rule induction. It kept 20 of 23 game wins. The three newly trained and compressed files have separate live checks.
 
 ## Can we shrink the model by protecting its response to a changed clue?
 
@@ -129,7 +149,7 @@ The reconstruction gave 16 correct first tokens out of 180 against nine for alig
 
 The exported layer-by-layer order gave 17 correct CPU answers on the repeated panel against ten for aligned Q2. It retained eight, lost two and gained nine. It kept eight of 39 Q4 successes. Sixteen successes came at six steps. It lost every Q4 set that required both instructions. The two control exports scored 11 for minimizing total output error and five after shuffling assignments.
 
-On 180 fresh CPU questions, the per-layer order scored 17 against 12 for aligned Q2, 14 for the whole-block shuffle and seven for minimizing absolute error. It kept nine of 42 Q4 successes and lost 33. All 17 came at six steps. The difference from aligned Q2 was 2.78 percentage points with an exploratory 95% interval of −0.56 to +6.11. The whole-block shuffle and activation energy tied at 14 but shared only six successes.
+On 180 fresh CPU questions, the per-layer order scored 17 against 12 for aligned Q2, 14 for the whole-block shuffle, seven for minimizing absolute error and one for shuffling the layer choices. It kept nine of 42 Q4 successes and lost 33. All 17 came at six steps. The difference from aligned Q2 was 2.78 percentage points with an exploratory 95% interval of −0.56 to +6.11. The whole-block shuffle and activation energy tied at 14 but shared only six successes.
 
 On the [separate GPU test](reports/cognition.md#how-much-survives-deployment), sorting every layer by activation energy scored 76 of 288 routes against 73 for aligned Q2. It lost 32 aligned successes and added 35. Reading with the evidence supplied fell from 20 of 24 to 12, losing eight and gaining none. Grouping similar output weights scored 49 routes and 19 reading tasks. Neither order solved an independent research task with the short deadline.
 
