@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The first 2.45B student retained 4 of the teacher’s 28 ticket successes. An attention edit that protects arithmetic raised this to 18. It kept 71 of 77 earlier hiking successes. Scrambling the head assignments during protection kept only one. On the new ferry test the protected model solved just 3 of 48 families, compared with 47 for the teacher. The 1.55 GB and 2.02 GB files still need independent evaluation.
+The 1.55 GB model roughly halved one-token routing latency on the GB10. Quantizing the arithmetic-protected version lost 14 archive decisions and 10 complete ticket families it solved in BF16. On a separate research test, the unquantized 2.45B student and two edited versions answered all 24 questions before making any lookup. The 120B teacher solved 16. We’re investigating how the first action depends on the tool instructions.
 
 [Puzzles, games and research](reports/cognition.md) show completed comparisons on the new tasks. [Live aggregate results](reports/inquiry.md) include reasoning pairs, the teacher’s search demonstrations, new decisions and the effects of weight edits.
 

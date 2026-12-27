@@ -5,7 +5,8 @@ import math
 import random
 from itertools import combinations
 
-from binding import MARGINS, ROOT, source
+from binding import FORMS, ROOT, source
+from binding_forms import rendered
 from binding_probe import DEPTH, HEADS, SELECT, STEP, gated
 from core_fit import backbone_of, layers_of
 from host_snapshot import fingerprint
@@ -85,8 +86,9 @@ def teaching():
     return record, values
 
 
-def identity(seed):
+def identity(seed, varied=False):
     return {
+        **({"templates": digest(rendered())} if varied else {}),
         "seed": seed,
         "source": read(LAB / source(seed) / "export.json")["digest"],
         "teacher": digest(teaching()[0]),
@@ -105,7 +107,7 @@ def identity(seed):
 def examples(tok, split, device="cuda"):
     import torch
 
-    qs = questions(split)
+    qs = rendered() if split == "varied" else questions(split)
     digits = digit_ids(tok)
     encoded = [encode(tok, training(q)) for q in qs]
     rows = list(contrasts(qs))
@@ -257,27 +259,32 @@ def replicate(engine, fingerprint):
     }
 
 
-def job(seed):
+def job(seed, varied=False):
     from campaign import Work
 
     return Work(
-        f"margin-scan-{seed}",
-        ROOT / str(seed) / "margins.json",
-        ("./torch-run", "binding_margin.py", str(seed)),
+        f"forms-scan-{seed}" if varied else f"margin-scan-{seed}",
+        ROOT / str(seed) / ("forms.json" if varied else "margins.json"),
+        (
+            "./torch-run",
+            "binding_margin.py",
+            str(seed),
+            *(("--varied",) if varied else ()),
+        ),
         (ROOT / str(seed) / "scan.json", OPERANDS / "teacher/fit.json"),
     )
 
 
-def run(seed):
+def run(seed, varied=False):
     import torch
 
     engine, fp = load_checked(source(seed))
     engine.model.requires_grad_(False)
-    meta = identity(seed)
+    meta = identity(seed, varied)
     if meta["source"] != fp:
         raise ValueError("Wrong source")
     teacher = torch.tensor(teaching()[1], dtype=torch.float64)
-    train = examples(engine.tok, "fit")
+    train = examples(engine.tok, "varied" if varied else "fit")
     replay = examples(engine.tok, "replicate")
     start, j = jacobian(engine, train)
     print("Discovery", measures(start), flush=True)
@@ -294,7 +301,12 @@ def run(seed):
     with torch.no_grad():
         before = verify()
         goals = goal_vectors(teacher)
-        for arm in MARGINS:
+        if varied:
+            goals = {
+                a: goals[b]
+                for a, b in zip(FORMS, ("paired", "constant", "relabel"), strict=True)
+            }
+        for arm in goals:
             delta = fit(
                 j,
                 (goals[arm] - start).clamp_min(0),
@@ -320,7 +332,7 @@ def run(seed):
     if fingerprint(engine.model) != fp:
         raise RuntimeError("Weight rollback failed")
     write(
-        ROOT / str(seed) / "margins.json",
+        ROOT / str(seed) / ("forms.json" if varied else "margins.json"),
         {
             "meta": meta,
             "start": measures(start),
@@ -334,4 +346,6 @@ def run(seed):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("seed", type=int, choices=SEEDS)
-    run(p.parse_args().seed)
+    p.add_argument("--varied", action="store_true")
+    args = p.parse_args()
+    run(args.seed, args.varied)

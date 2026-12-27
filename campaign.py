@@ -200,14 +200,22 @@ def plan():
                         )
                         if seed == SEEDS[0]:
                             fixed.extend(portable_jobs(seed, ("Q4_K_M",)))
-                        fixed.extend(head_edits(seed, ("constant", "relabel")))
+                        fixed.append(margin_job(seed, varied=True))
+                        fixed.extend(
+                            head_edits(seed, ("varied", "constant", "relabel"))
+                        )
+
                         fixed.extend(decision_checks(seed, early=True))
                         fixed.extend(
                             head_edits(seed, ("shift", "reverse", "energy", "sample"))
                         )
                         if seed == SEEDS[0]:
                             fixed.extend(portable_jobs(seed, ("Q6_K",)))
-                        fixed.extend(head_edits(seed, ("plain", "unlocked")))
+                        fixed.extend(
+                            head_edits(
+                                seed, ("varfixed", "varshuffle", "plain", "unlocked")
+                            )
+                        )
                     if (
                         comparison.key == f"eval-policy_{seed}_hard"
                         and seed == SEEDS[0]

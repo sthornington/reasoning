@@ -3,7 +3,7 @@
 import argparse
 from contextlib import contextmanager
 
-from binding import CUTS, GAINS, MARGINS, PROTECTED, ROOT, export, source
+from binding import CUTS, FORMS, GAINS, MARGINS, PROTECTED, ROOT, export, source
 from binding_probe import (
     DEPTH,
     FAN,
@@ -99,11 +99,15 @@ def plan(seed, arm):
         raise RuntimeError("Stale activation scan")
     selected = record["selected"]
     spec = {"arm": arm, "seed": seed, "source": meta["source"], "scan": digest(record)}
-    if arm in MARGINS:
+    if arm in MARGINS + FORMS:
         from binding_margin import identity
 
-        data = read(ROOT / str(seed) / "margins.json")
-        if data["meta"] != identity(seed) or data["meta"]["source"] != spec["source"]:
+        varied = arm in FORMS
+        data = read(ROOT / str(seed) / ("forms.json" if varied else "margins.json"))
+        if (
+            data["meta"] != identity(seed, varied)
+            or data["meta"]["source"] != spec["source"]
+        ):
             raise RuntimeError("Stale operation gradients")
         return {**spec, "sites": data["arms"][arm]["scales"], "margins": digest(data)}
     if arm in PROTECTED:
@@ -185,7 +189,7 @@ def edited(engine, spec, grams=None):
         if arm in GAINS:
             values = (
                 torch.tensor(spec["sites"], dtype=torch.float32)
-                if arm in PROTECTED + MARGINS
+                if arm in PROTECTED + MARGINS + FORMS
                 else coefficients({arm: spec["sites"]}, arm, "cpu")[:, 0]
             )
             if (
@@ -278,7 +282,7 @@ def run(seed, arm):
                     tmp / "replicate.json",
                     {"digest": saved["digest"], "scores": replicated.tolist()},
                 )
-                if arm in MARGINS:
+                if arm in MARGINS + FORMS:
                     from binding_margin import replicate
 
                     write(tmp / "contrast.json", replicate(engine, saved["digest"]))
@@ -300,7 +304,7 @@ def verify(name, engine, identity):
     validate_shape(engine, arm, read(LAB / source(seed) / "export.json")["parameters"])
     with torch.no_grad():
         values = measure(engine, prepare(engine.tok, "replicate"))
-        if arm in MARGINS:
+        if arm in MARGINS + FORMS:
             from binding_margin import replicate
 
             if read(LAB / name / "contrast.json") != replicate(engine, identity):

@@ -206,7 +206,7 @@ These sizes are measured on disk in decimal GB. The percentage compares the proj
 | Format | Source GB | Projection GB | Fraction of native | Tests finished |
 |---|---:|---:|---:|---:|
 | BF16 | 4.903 | 4.903 | 100.2% | 2 / 2 |
-| Q4 K M | 1.552 | 1.552 | 31.7% | 0 / 2 |
+| Q4 K M | 1.552 | 1.552 | 31.7% | 2 / 2 |
 | Q6 K | 2.016 | 2.016 | 41.2% | 0 / 2 |
 
 The last seven columns give correct / previously correct lost. BF16 is compared with the original PyTorch run for the same model. Each quantized file is compared with its own BF16 GGUF. The first four scores require whole families. GiB sums logged CUDA model, key and value cache, and compute buffers. This excludes other allocations and is distinct from peak memory. A dash means the runtime did not report all three. Time is median end-to-end latency on ten single one-token routing requests with prompt caching enabled.
@@ -215,12 +215,15 @@ The last seven columns give correct / previously correct lost. BF16 is compared 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Source · BF16 | 2.448 | 4.903 | 5.40 | 31.7 | 6 / 0 | 0 / 0 | 0 / 0 | 76 / 2 | 104 / 0 | 86 / 3 | 271 / 1 |
 | Projection · BF16 | 2.448 | 4.903 | 5.40 | 30.6 | 21 / 0 | 0 / 0 | 3 / 0 | 76 / 1 | 100 / 1 | 87 / 0 | 266 / 1 |
+| Source · Q4 K M | 2.448 | 1.552 | 2.29 | 16.2 | 5 / 4 | 0 / 0 | 0 / 0 | 94 / 3 | 99 / 13 | 87 / 5 | 260 / 14 |
+| Projection · Q4 K M | 2.448 | 1.552 | 2.29 | 16.6 | 13 / 10 | 0 / 0 | 1 / 2 | 78 / 7 | 98 / 12 | 76 / 14 | 257 / 14 |
 
 At the same precision, how many successes does the projection gain / lose relative to the unedited source?
 
 | File | Tickets | Budgets | Ferry | Hiking | Reason | Archive | Routes |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Projection · BF16 | 15 / 0 | 0 / 0 | 3 / 0 | 4 / 4 | 4 / 8 | 2 / 1 | 3 / 8 |
+| Projection · Q4 K M | 8 / 0 | 0 / 0 | 1 / 0 | 0 / 16 | 7 / 8 | 0 / 11 | 4 / 7 |
 
 Families the 120B teacher solved that the portable model missed
 
@@ -228,6 +231,8 @@ Families the 120B teacher solved that the portable model missed
 |---|---:|---:|---:|
 | Source · BF16 | 23 | 19 | 47 |
 | Projection · BF16 | 10 | 19 | 44 |
+| Source · Q4 K M | 24 | 19 | 47 |
+| Projection · Q4 K M | 17 | 19 | 46 |
 
 ## Does the teacher’s confidence about the operation transfer?
 
@@ -236,6 +241,8 @@ Starting again from the 2.45B source, we compare the answers for first only, sec
 On 384 training prompts we measure how each of 832 attention heads affects each preference. A regularized linear fit aims to close shortfalls relative to the teacher. We give changes in the shared preference for one number a quarter of the weight of changes that follow the instruction. Three penalties discourage disturbances to arithmetic, routing and archive answers. All edits use the same total length of the vector of head gain changes.
 
 Fixed target replaces every teacher margin with six log units. Shuffled targets permutes the teacher scores between number triples while preserving the role of each comparison. Separate fits gives the two components equal weight. No preservation omits the three penalties. The source already received earlier teacher training. These controls test the added information from this particular set of teacher scores.
+
+After observing that the source already passed 125 of 128 training triples, we also varied the wording of the student’s training prompts. We kept the same 384 numerical cases and answer keys, balanced the order of the requests, and put the instruction before the requests half the time. The varied conditions reuse teacher scores from the original wording. The teacher did not score the rewrites. This is an exploratory transfer test.
 
 On 64 different number triples in 32 families we check whether the preferred digit switches correctly in both directions. A, B and AB mean use the first amount, the second or both. All requires all three pairs. The last three columns show the average correct minus competing digit logit across both directions. These are restricted comparisons. Only the free answers above can establish transfer beyond these choices.
 
@@ -248,6 +255,9 @@ On 64 different number triples in 32 families we check whether the preferred dig
 | Shuffled targets · 1917 · activation | 23 | 0 | 30 | 0 | +1.63 | +0.63 | +3.26 |
 | Separate fits · 1917 · activation | 23 | 0 | 29 | 0 | +1.53 | +0.48 | +3.30 |
 | No preservation · 1917 · activation | 26 | 0 | 33 | 0 | +1.81 | +0.71 | +3.70 |
+| Varied prompts with teacher · 1917 · activation | 21 | 0 | 33 | 0 | +1.54 | +0.51 | +3.47 |
+| Varied prompts with fixed target · 1917 · activation | 21 | 0 | 34 | 0 | +1.61 | +0.66 | +3.48 |
+| Varied prompts with shuffle · 1917 · activation | 21 | 0 | 34 | 0 | +1.66 | +0.74 | +3.58 |
 
 These forecasts use training data. Before and predicted count triples passing all three comparisons out of 128. The last three columns are predicted root mean square changes in mean correct token log probability. Smaller changes indicate better local preservation. Check actual gains and losses in the deployment and earlier skills tables.
 
@@ -258,6 +268,9 @@ These forecasts use training data. Before and predicted count triples passing al
 | Shuffled targets · 1917 | 125 | 127 | 0.004 | 0.000 | 0.000 |
 | Separate fits · 1917 | 125 | 127 | 0.004 | 0.000 | 0.000 |
 | No preservation · 1917 | 125 | 127 | 0.100 | 0.019 | 0.009 |
+| Varied prompts with teacher · 1917 | 36 | 37 | 0.003 | 0.000 | 0.000 |
+| Varied prompts with fixed target · 1917 | 36 | 38 | 0.004 | 0.000 | 0.000 |
+| Varied prompts with shuffle · 1917 | 36 | 37 | 0.003 | 0.000 | 0.000 |
 
 ## From activation changes to weight edits
 

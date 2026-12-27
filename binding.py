@@ -24,9 +24,13 @@ NAMES = {
 CELLS = tuple(product(range(2), repeat=4))
 PROTECTED = ("guard", "half", "light", "placebo")
 MARGINS = ("paired", "constant", "relabel", "plain", "unlocked")
-GAINS = ("focus", "shift", "reverse") + PROTECTED + MARGINS
+FORMS = ("varied", "varfixed", "varshuffle")
+GAINS = ("focus", "shift", "reverse") + PROTECTED + MARGINS + FORMS
 CUTS = ("trim", "repair", "energy", "sample")
 TITLES = {
+    "varied": "Varied prompts with teacher",
+    "varfixed": "Varied prompts with fixed target",
+    "varshuffle": "Varied prompts with shuffle",
     "paired": "Teacher contrasts",
     "constant": "Fixed target",
     "relabel": "Shuffled targets",
@@ -209,8 +213,8 @@ def edits(seed, arms):
             needs += (calibration,)
         if arm in PROTECTED:
             needs += (folder / "protection.json",)
-        if arm in MARGINS:
-            needs += (folder / "margins.json",)
+        if arm in MARGINS + FORMS:
+            needs += (folder / ("forms.json" if arm in FORMS else "margins.json"),)
         marker = LAB / candidate / "binding.json"
         yield Work(
             "build-" + candidate,

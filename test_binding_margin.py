@@ -1,9 +1,11 @@
 """The candidate contrast is defined at a shared, causally valid prefix."""
 
+import re
 import unittest
 
 import torch
 
+from binding_forms import rendered
 from binding_margin import (
     LIMIT,
     anchors,
@@ -17,6 +19,29 @@ from operands import questions
 
 
 class ContrastTests(unittest.TestCase):
+    def test_variant_preserves_triples_and_comparisons(self):
+        qs = questions("fit")
+        new = rendered()
+        self.assertEqual(len({q.prompt for q in new}), 384)
+        self.assertEqual(list(contrasts(qs)), list(contrasts(new)))
+        for i, (x, y) in enumerate(zip(qs, new, strict=True)):
+            self.assertEqual((x.uid, x.answer, x.domain), (y.uid, y.answer, y.domain))
+            nums = re.findall(r"\d+", x.prompt)
+            if (i // 6) & 8:
+                nums[1:] = nums[1:][::-1]
+            self.assertEqual(nums, re.findall(r"\d+", y.prompt))
+            action = (
+                "Ship ",
+                "The baker fills ",
+                "The manager gives ",
+                "The club funds ",
+            )[i // 96]
+            self.assertEqual(
+                y.prompt.index(action)
+                < y.prompt.index(nums[1], y.prompt.index(nums[0]) + 2),
+                bool((i // 6) & 4),
+            )
+
     def test_pairs_only_compare_shared_digits(self):
         for tag in ("fit", "replicate"):
             qs = questions(tag)
