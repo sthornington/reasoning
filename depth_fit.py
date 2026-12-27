@@ -13,6 +13,9 @@ from inquiry import write
 from loop_trial import GAIN, SPAN, STARTS, layout, verify_cache
 from relay_edit import logits
 from relay_study import DIRECT, ROOT, check, collect, panel, path, protocol, source
+from route_memory import ARMS as MEMORY
+from route_memory import description as memory_description
+from route_memory import lessons, sequence
 from route_targets import ARMS as INTERNAL
 from route_targets import assignments, description, guidance
 from route_transfer import load_checked
@@ -29,6 +32,7 @@ ARMS = {
     "weak": "Deliberating answers, weak window",
     "key": "Answer keys",
     **INTERNAL,
+    **MEMORY,
 }
 SETTINGS = {"rank": 8, "lr": 0.00035, "batch": 12, "epochs": 3}
 LAYOUTS = ("plain", "repeat")
@@ -107,6 +111,8 @@ def params(seed, arm):
         )
         if arm in INTERNAL:
             info["internal"] = description(assignments(rows, arm))
+        if arm in MEMORY:
+            info["memory"] = memory_description(lessons(rows, arm))
     return info
 
 
@@ -132,6 +138,10 @@ def train(seed, arm):
     rows = targets.get(arm, targets["mapped"])
     if digest(rows) != info["labels"]:
         raise ValueError("Wrong depth labels")
+    if arm in MEMORY:
+        rows = lessons(rows, arm)
+        if memory_description(rows) != info["memory"]:
+            raise ValueError("Changed working tokens")
     engine, fp = load_checked(source(seed))
     if fp != info["source"]:
         raise ValueError("Wrong depth source")
@@ -160,6 +170,7 @@ def train(seed, arm):
                     adapter_layers=[],
                     extra_adapters=adapters,
                     token_loss=auxiliary,
+                    encoder=sequence if arm in MEMORY else None,
                 )
         for merge in merges:
             merge()

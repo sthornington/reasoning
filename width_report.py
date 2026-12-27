@@ -451,6 +451,10 @@ def progress(current):
                 "",
             ]
         )
+    if current == "relay-teacher":
+        from relay_report import teacher_progress
+
+        lines += teacher_progress()
     if current.startswith("policy-budget-"):
         from policy_budget import OUT, panel
 

@@ -46,7 +46,9 @@ The apparent six-step gain is consistent with guessing once the model finds the 
 
 On [new tables and wording](reports/cognition.md#does-the-teacher-transfer-to-a-new-stopping-point), a quarter-strength repeat at layers 16–21 matched the original 13 complete two-step sets, gaining one and losing one. Neither setting solved a full set at four, five or six steps. In one pass the student reached the sixth step 70 times in 72 attempts, but chose the correct route only 30 times. The table sets and the wording both changed, so this comparison alone cannot identify which mattered.
 
-The next edit uses the [teacher’s answers at earlier steps](reports/cognition.md#does-an-earlier-answer-influence-the-final-choice) to train the student’s internal states on longer routes. The test compares those targets with rotating the starting letter or repeating the final letter. Only the student runs at evaluation time.
+On the independent six-table training panel the direct teacher scored 142 of 288. Deliberation corrected all 146 errors, using 49,795 generated tokens against 576. We verified that all 288 final labels are identical to the answer keys. The final-answer training runs therefore check reproducibility.
+
+Two edits test different ways to use the teacher’s answers at earlier steps. One [supervises the student’s internal states](reports/cognition.md#does-an-earlier-answer-influence-the-final-choice) at two layers. The other [teaches it to generate up to two letters](reports/cognition.md#can-two-generated-letters-carry-a-longer-calculation) before giving its final answer. Controls include rotating the starting point within the same table. The student runs independently at evaluation time. The fifth step is absent from training.
 
 ## What did the first four-action fits teach us?
 

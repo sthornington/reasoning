@@ -35,6 +35,8 @@ def paired(before, after):
 
 
 def results():
+    from route_letters import report as letters
+    from route_memory_report import report as memory
     from route_projection import report
     from route_wording_report import results as wording
 
@@ -161,4 +163,4 @@ def results():
         ]
     if controls:
         out += start_table(controls, heldout=True)
-    return out + wording() + report()
+    return out + wording() + letters() + report() + memory()

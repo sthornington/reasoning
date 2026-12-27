@@ -125,13 +125,15 @@ def validate(state, items, partial=False, *, fmt=FMT):
 
 
 def run(fmt):
-    out = folder(fmt)
-    final_file = destination(fmt)
+    run_cpu(fmt, trials(), folder(fmt))
+
+
+def run_cpu(fmt, items, out):
+    final_file = out / "complete.json"
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         raise ValueError(
             "Run with CUDA_VISIBLE_DEVICES='' to reserve the GPU for the teacher"
         )
-    items = trials()
     if final_file.exists():
         validate(read(final_file), items, fmt=fmt)
         return

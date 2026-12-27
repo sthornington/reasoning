@@ -285,6 +285,9 @@ These are training targets from the same 120B teacher. A correction turns a wron
 | Training task | Both right | Corrections | Regressions | Same mistake | Different mistakes | Excluded | Direct tokens | Deliberating tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Two tables | 174 | 210 | 0 | 0 | 0 | 0 | 768 | 51699 |
+| Six tables · step 2 | 76 | 20 | 0 | 0 | 0 | 0 | 192 | 15187 |
+| Six tables · step 4 | 34 | 62 | 0 | 0 | 0 | 0 | 192 | 16555 |
+| Six tables · step 6 | 32 | 64 | 0 | 0 | 0 | 0 | 192 | 18053 |
 
 ### What moves when the intermediate state changes?
 
@@ -433,6 +436,8 @@ The 2.45B fits update the query and value projections at six consecutive layers.
 
 Three additional fits keep the same final answers. At the second and fourth layers of the selected window, we ask the frozen output projection to predict a letter on longer problems. Compare the teacher’s earlier answers for the same start, earlier answers for the next start and an extra copy of the final answer. We remove the two readouts before generation. [Intervention details](ACTIVATIONS.md).
 
+On 288 of 288 training prompts, both teacher modes produced individual capital letters. They differed 146 times. All fits use those same prompts and keep the teacher’s mistakes. Key supervision replaces only the target.
+
 | Fit | Mode | Steps | Right | All /24 | Other start | Early | Late | Both | Outside | Cut | Lost, direct | Lost, deliberating |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Starting model · 1917 | plain | 2 | 58 | 13 | 4 | 3 | 7 | 0 | 0 | 0 | – | – |
@@ -506,7 +511,7 @@ Each file holds the 2.45B student. We checked its checksum before and after infe
 |---|---:|---:|---:|---:|---:|
 | Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
 
-The BF16 CPU comparison has saved 18 of 576 replies. Scores appear after the full file check.
+The BF16 CPU comparison has saved 84 of 576 replies. Scores appear after the full file check.
 
 ### Does an earlier answer influence the final choice?
 
@@ -515,6 +520,14 @@ On 16 separate sets we give the model only the six-step query. Read the stronges
 Effect and Control measure the shift in final logit margin toward the donor’s answer. Intervals resample whole sets for the difference. Switches count positive margins that became negative in 96 ordered comparisons. These diagnostic interventions use known routes. The independently scored student receives no such information.
 
 Results are pending.
+
+### Can two generated letters carry a longer calculation?
+
+During training, the teacher’s answers at earlier stops provide zero, one or two letters before the final response. The other fits rotate these letters across starting points or replace them with a constant. The prompts, final targets and number of training tokens match across these three fits. The answers come from separate teacher queries. We do not have access to the teacher’s internal algorithm.
+
+During the free test the student generates its own working tokens, closing delimiter, response prefix, final letter and end token in one pass with a 24-token limit. No length or intermediate result is supplied. A seventh table must have no effect. The teacher comparison uses the six-table questions only. Step five is unseen in training. Earlier direct tests supply the delimiter and prefix instead.
+
+The reloaded model comparison is pending.
 
 ## Can the student infer the untested button?
 

@@ -95,6 +95,40 @@ def training_changes(split, direct, long):
     return counts
 
 
+def teacher_progress():
+    """Count checked answers from the active collection, including resumable batches."""
+    totals = []
+    for split, title in (
+        ("fit", "Two steps, training"),
+        ("test", "Two steps, new wording"),
+        ("longer", "Three steps"),
+        ("distance", "Six tables, development"),
+        ("depth_fit", "Six tables, training"),
+        ("depth_final", "Six tables, new wording"),
+    ):
+        counts = []
+        for mode in ("direct", "deliberating"):
+            final = path("teacher", split, mode)
+            n = 0
+            for f in (final, final.with_suffix(".partial"), final):
+                try:
+                    record = read(f)
+                except FileNotFoundError:
+                    continue
+                n = len(check(record, path_for("teacher").name, split, mode, f != final))
+                break
+            counts.append(f"{n}/{len(panel(split))}")
+        totals.append(row(title, *counts))
+    return [
+        "The 120B teacher collects both response modes in one GPU session. These counts show saved responses. [Accuracy and transfer](reports/cognition.md#can-the-student-carry-a-result-into-a-second-step) use completed panels.",
+        "",
+        "| Questions | Direct | Deliberating |",
+        "|---|---:|---:|",
+        *totals,
+        "",
+    ]
+
+
 def supervision_audit():
     rows = []
     for split in ("fit", "depth_fit"):

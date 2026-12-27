@@ -210,6 +210,8 @@ def plan():
     from relay_study import mapping_jobs as relay_maps
     from relay_study import training_jobs as relay_training
     from rolling_study import next_panel
+    from route_memory import ARMS as MEMORY
+    from route_memory import jobs as memory_jobs
     from route_projection import jobs as projection_jobs
     from stop_map import job as boundary_scan
     from stop_study import job as boundary_test
@@ -362,6 +364,13 @@ def plan():
                         fixed.append(reasoning_job(first_checks[0]))
                         fixed.append(depth_visits(seed))
                         depth_runs = list(depth_edits(seed))
+                        memory_suffixes = tuple("_" + arm for arm in MEMORY)
+                        memory_runs = [
+                            j for j in depth_runs if j.key.endswith(memory_suffixes)
+                        ]
+                        depth_runs = [
+                            j for j in depth_runs if not j.key.endswith(memory_suffixes)
+                        ]
                         later_depth = (
                             "_shared",
                             "_weak",
@@ -389,6 +398,8 @@ def plan():
                         )
                         if seed == SEEDS[0]:
                             fixed.append(capped_job())
+                        fixed.extend(memory_runs)
+                        fixed.extend(memory_jobs(seed))
                         fixed.append(argument_scan(seed))
                         fixed.extend(j for j in blocks if not j.key.startswith(early))
                         fixed.extend(

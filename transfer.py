@@ -131,6 +131,7 @@ def fit(
     down_only=False,
     token_loss=None,
     extra_adapters=(),
+    encoder=None,
 ):
     import torch
     import torch.nn.functional as F
@@ -156,7 +157,8 @@ def fit(
         params, lr=args.lr, betas=(0.9, 0.98), weight_decay=0.0, fused=True
     )
     model = backbone_of(engine)
-    data = [(i, encode(engine.tok, row)) for i, row in enumerate(rows)]
+    encode_row = encode if encoder is None else encoder
+    data = [(i, encode_row(engine.tok, row)) for i, row in enumerate(rows)]
     random.Random(args.seed).shuffle(data)
     steps = math.ceil(len(data) / args.batch)
     start = time.monotonic()

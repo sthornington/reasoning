@@ -367,3 +367,21 @@ Run from the project directory after exporting the portable lookup model for see
 CUDA_VISIBLE_DEVICES="" nice -n 10 python3 -u route_wording.py
 CUDA_VISIBLE_DEVICES="" nice -n 10 python3 -u route_wording.py --format BF16
 ```
+
+## Can a few generated symbols preserve the route?
+
+First test the unmodified 1.55 GB file. Use the same new wording on 24 table sets with three starts each, at steps four and six, with and without the irrelevant seventh table. Change only the final request to ask for all the letters reached in order, excluding the starting letter. Keep the direct 24-token limit. The primary measure requires the exact number and order of space-separated letters. Report complete routes for all three starts and score final letters with the correct list length separately. After observing comma-separated lists, add an exploratory error breakdown allowing commas and extra spaces. Keep the original strict score.
+
+```bash
+CUDA_VISIBLE_DEVICES="" nice -n 10 python3 -u route_letters.py
+```
+
+Next test whether a trained model can make use of two additional output tokens while returning only a single final answer. Start with the same 2.45B transplant and update the same query and value projections selected by the step-count intervention. Use the matched 120B training panels only. For two-step problems the target contains no earlier answers. At four steps, use the teacher’s two-step answer as a single intermediate letter. At six, use the two-step and four-step answers in order. Keep mistakes and use the same complete-triple eligibility rule as the earlier internal readout. Compare with rotating starts within a table and replacing each intermediate letter with X. The three fits share prompt identities, final answers, number of tokens per prompt, training order, initialization and optimizer settings.
+
+Use the native opening delimiter as the final prompt token, without an extra reasoning guide. Teach the model to emit the intermediate letters, closing delimiter, response prefix, final answer and end token. The control symbols and actual letters each take one token. Merge the updates into the dense weights. Check rollback on the source and replay on the reloaded student. There is no extra module or teacher in the deployment.
+
+Run the reloaded models on 288 new-wording questions across four requested depths. Also ask 144 of the questions with an extra table. Require the student to generate the whole continuation within 24 tokens, with no forced closing time, no supplied intermediates and no decoding constraints. Step five requires generalizing to a new depth. The final answer must have exactly one letter and the native response format. Count early-answer correctness and final correctness separately. Keep only scores and lengths in the local records of these generations. The test with the seventh table has no matched teacher reference. Compare the teacher’s complete-set successes on the original six tables. The standard direct execution of the same student forces the closing delimiter and prefix before asking for the answer. The remaining logic, game and tool checks use the ordinary response modes, so an improvement in the short generation protocol still needs broader verification.
+
+The existing transfer sets informed this follow-up. A first positive result needs replication on unrelated examples before it can support a preservation claim.
+
+As a separate diagnostic, use the 16 table sets reserved for the projection probe. On the six-step prompt, insert the correct step-two and step-four letters and the same response prefix. For each alternative start on those tables, replace only the earlier or only the later letter. Measure the shift from the original final letter toward the alternative in the next-token logits. Count sign reversals and bootstrap the paired difference in shifts across whole sets. Recompute the original logits and check the model fingerprint. A response to a supplied letter does not show that the model can generate it or that changing it improves free decisions.
