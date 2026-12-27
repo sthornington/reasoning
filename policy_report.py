@@ -19,6 +19,7 @@ from policy_train import ARMS, student, trained
 from redistribute import name
 from skills_probe import LAB, digest
 from teacher_report import transitions
+from tool_slots import results as slot_results
 from width_study import ROOT as WIDTH
 from width_study import SEEDS, parent, read
 
@@ -683,6 +684,7 @@ def results():
         + scan_table()
         + costs()
         + public_transfer()
+        + slot_results()
         + longer()
     )
     return "\n".join(out).rstrip() + "\n"

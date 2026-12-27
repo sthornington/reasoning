@@ -198,6 +198,7 @@ Card, Month and Decisions are out of 24. Kept and Miss split individual teacher 
 | Independent | Mapped keys · 1917 | 7 | 7 | 3 | 3 | 13 | 1 | 4 | 0 |
 | Independent | Gain only · 1917 | 0 | 0 | 0 | 0 | 16 | 0 | 5 | 0 |
 | Independent | Random keys · 1917 | 2 | 2 | 2 | 2 | 14 | 1 | 4 | 0 |
+| Independent | Mapped keys · 7093 | 13 | 13 | 6 | 5 | 11 | 0 | 5 | 0 |
 | Independent | Argument conditional stop · 1917 | 6 | 6 | 3 | 3 | 13 | 1 | 4 | 0 |
 | Supplied | 120B direct | Given | Given | 18 | 18 | 0 | 6 | — | — |
 | Supplied | 2.45B source · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
@@ -207,6 +208,7 @@ Card, Month and Decisions are out of 24. Kept and Miss split individual teacher 
 | Supplied | Mapped keys · 1917 | Given | Given | 15 | 15 | 3 | 3 | 3 | 0 |
 | Supplied | Gain only · 1917 | Given | Given | 12 | 12 | 6 | 0 | 6 | 0 |
 | Supplied | Random keys · 1917 | Given | Given | 16 | 16 | 2 | 4 | 2 | 0 |
+| Supplied | Mapped keys · 7093 | Given | Given | 13 | 13 | 5 | 1 | 5 | 0 |
 | Supplied | Argument conditional stop · 1917 | Given | Given | 14 | 14 | 4 | 2 | 4 | 0 |
 | Staged | 120B direct | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
 | Staged | 2.45B source · 1917 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -216,6 +218,7 @@ Card, Month and Decisions are out of 24. Kept and Miss split individual teacher 
 | Staged | Mapped keys · 1917 | 6 | 6 | 6 | 0 | 0 | 2 | 0 | 2 |
 | Staged | Gain only · 1917 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Staged | Random keys · 1917 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Staged | Mapped keys · 7093 | 18 | 18 | 15 | 0 | 0 | 5 | 0 | 5 |
 | Staged | Argument conditional stop · 1917 | 5 | 5 | 4 | 0 | 0 | 0 | 0 | 0 |
 
 The first action separates tool selection from argument correctness. Card and Month here count syntactically accepted requests, even if for the wrong record. Early answers lack the required evidence. Malformed means a recognized action word with invalid syntax or arguments. Other includes unrecognized and empty responses. Earlier teacher runs did not record this diagnostic.
@@ -229,6 +232,7 @@ The first action separates tool selection from argument correctness. Card and Mo
 | Mapped keys · 1917 | 7 | 0 | 0 | 17 | 0 | 0 |
 | Gain only · 1917 | 0 | 0 | 6 | 18 | 0 | 0 |
 | Random keys · 1917 | 2 | 0 | 0 | 22 | 0 | 0 |
+| Mapped keys · 7093 | 13 | 0 | 0 | 11 | 0 | 0 |
 | Argument conditional stop · 1917 | 6 | 0 | 0 | 18 | 0 | 0 |
 
 ### Does shortening the commands help?
@@ -274,6 +278,8 @@ We present each state independently. With no records the model should request a 
 | Random keys · 1917 | New wording | 47 | 48 | 2 | 2 | 1 | 0 | 44 | 39 | 0 |
 | 2.45B source · 7093 | Training | 0 | 0 | 0 | 0 | 44 | 2 | 0 | 0 | 0 |
 | 2.45B source · 7093 | New wording | 0 | 0 | 0 | 0 | 43 | 48 | 46 | 41 | 0 |
+| Mapped keys · 7093 | Training | 48 | 48 | 48 | 48 | 0 | 0 | 0 | 0 | 0 |
+| Mapped keys · 7093 | New wording | 47 | 48 | 28 | 27 | 1 | 0 | 18 | 16 | 0 |
 
 The teacher can give unreliable training guidance. In the one-token training pass its first token matched the expected action on 96/96 FACT, 12/96 WEB, 0/96 YES, 96/96 NO. The two panels differ in both content and wording. This comparison cannot isolate which difference mattered.
 
@@ -314,6 +320,9 @@ First words on the new wording show which action the model tried, regardless of 
 | 2.45B source · 7093 | Nothing | 0 | 0 | 0 | 96 | 0 |
 | 2.45B source · 7093 | Card | 0 | 0 | 0 | 96 | 0 |
 | 2.45B source · 7093 | Both | 0 | 0 | 0 | 192 | 0 |
+| Mapped keys · 7093 | Nothing | 96 | 0 | 0 | 0 | 0 |
+| Mapped keys · 7093 | Card | 0 | 96 | 0 | 0 | 0 |
+| Mapped keys · 7093 | Both | 0 | 0 | 77 | 115 | 0 |
 
 ### Which change accounts for the gain?
 
@@ -325,6 +334,7 @@ Each row moves from the first model to the second. A gain requires eight correct
 | 2.45B source · 1917 → Mapped keys · 1917 | 28 | 0 | +58.3 | +43.8 to +72.9 |
 | Mapped keys · 1917 → Mapped teacher · 1917 | 0 | 28 | -58.3 | -72.9 to -43.8 |
 | Random keys · 1917 → Mapped keys · 1917 | 26 | 0 | +54.2 | +39.6 to +68.8 |
+| 2.45B source · 7093 → Mapped keys · 7093 | 27 | 0 | +56.2 | +41.7 to +70.8 |
 
 ### Which attention heads help the model choose the next action?
 
@@ -342,6 +352,11 @@ Card and Month measure changes in the log odds of starting that request versus a
 | Weight | Mapped keys · 1917 | – | +12.18 (+11.92 to +12.44) | +20.04 (+19.80 to +20.26) | 229,376 |
 | Weight | Gain only · 1917 | – | +3.60 (+3.36 to +3.82) | -2.33 (-2.45 to -2.21) | 0 |
 | Weight | Random keys · 1917 | – | +9.32 (+9.12 to +9.54) | +14.52 (+14.30 to +14.72) | 229,376 |
+| Activation · 7093 | selected | +3.27 | +2.91 (+2.75 to +3.07) | -1.70 (-1.80 to -1.59) | – |
+| Activation · 7093 | random | -0.25 | -0.39 (-0.42 to -0.35) | -0.02 (-0.05 to -0.00) | – |
+| Activation · 7093 | weak | +0.08 | +0.06 (+0.03 to +0.10) | +0.08 (+0.06 to +0.10) | – |
+| Activation · 7093 | reverse | -3.27 | -2.44 (-2.51 to -2.37) | +0.17 (+0.15 to +0.19) | – |
+| Weight | Mapped keys · 7093 | – | +13.03 (+12.82 to +13.25) | +21.12 (+20.89 to +21.35) | 229,376 |
 
 Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action. Random keys and Low sensitivity keys use the same verified actions at control sites. Repeated teacher reruns the teacher. Record labels and Explicit query make the individual changes, while Explicit teacher makes both. Only the teacher receives these prompt changes.
 
@@ -357,6 +372,7 @@ Lost counts individual successes of the unedited student that the edit breaks. R
 | Gain only · 1917 | 2.448 | 4.895 | 105 | 3 | 104 | 1 | 266 | 8 | 34.9 | 5.19 |
 | Random keys · 1917 | 2.448 | 4.895 | 108 | 3 | 91 | 3 | 270 | 3 | 34.7 | 5.19 |
 | 2.45B source · 7093 | 2.448 | 4.895 | 107 | 0 | 101 | 0 | 262 | 0 | 33.8 | 5.19 |
+| Mapped keys · 7093 | 2.448 | 4.895 | 104 | 7 | 102 | 6 | 262 | 7 | 35.1 | 5.19 |
 | Argument conditional stop · 1917 | 2.448 | 4.895 | 108 | 2 | 102 | 0 | 271 | 4 | 34.2 | 5.20 |
 
 ### Do tool decisions survive export and quantization?
@@ -419,6 +435,17 @@ Each of 48 new groups changes just one format selector. End requires a lookup an
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Mapped keys · 1917 | 1 | 0 | 0 | 25 | 44 | 0 | – | – | – |
 | Conditional stop · 1917 | 10 | 0 | 0 | 36 | 44 | 0 | – | – | 0 |
+| Starting student · 1917 | 10 | 2 | 0 | 0 | 30 | 0 | – | – | 0 |
+| Lookup transplant · 1917 | 12 | 17 | 2 | 12 | 36 | 1 | – | – | 0 |
+
+What happens on the 48 ordinary requests? Extra means the model wrote both the correct action and the correct name before adding fields. Spacing has exactly those two fields with different spacing. Name covers a missing or incorrect name after FACT. Other includes a different first word. Only exact commands count as successful. These are separate from the interactive research cases.
+
+| Model | Exact | Extra | Spacing | Name | Other | Cut |
+|---|---:|---:|---:|---:|---:|---:|
+| Mapped keys · 1917 | 25 | 21 | 0 | 2 | 0 | 0 |
+| Conditional stop · 1917 | 36 | 10 | 0 | 2 | 0 | 0 |
+| Starting student · 1917 | 0 | 0 | 0 | 0 | 48 | 0 |
+| Lookup transplant · 1917 | 12 | 0 | 0 | 36 | 0 | 0 |
 
 The numbers below are changes in log odds of ending versus inserting a space after the correct prefix. A positive change helps End and Plain. A negative change helps More. Read measures the risk of stopping before the required measurement. Predictions use 32 training groups, activation and weight measurements use 24 other groups. Conditional stop targets opposite changes for End and More. Always stop targets earlier stopping in both. Random stop uses the conditional target on random heads in the same layers.
 

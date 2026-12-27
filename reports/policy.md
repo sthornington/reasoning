@@ -394,6 +394,35 @@ Independent requires the model to choose and use both MCP tools and cite the car
 | Staged | Mapped 5% · 1917 | 13 | 13 | 13 | 5 | 0 | 5 |
 | Staged | Lookup transplant · 1917 | 17 | 17 | 17 | 8 | 0 | 8 |
 
+### Does the model copy a placeholder?
+
+We rerun all 24 interactive tasks. The first three instructions change one word in the catalog command example. Prose describes the syntax without an example. Every version keeps the same questions, evidence, parser, tools and answer budget. These prompts were chosen after checking lookup errors, so this is an exploratory retest.
+
+Name, Title and Label count literal copies in the argument position. Prefix requires the correct command and exhibit name at the beginning. Fields counts commands with too few or too many fields. Card and Month count actual retrievals. Decide requires both and an exact grounded decision. Read supplies both records. Miss counts the direct teacher’s successful decisions lost under the same wording. Gains and losses compare decisions to the same model with Name.
+
+| Model | Wording | Name | Title | Label | Prefix | Fields | Card | Month | Decide | Read | Miss | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Reader · 1917 | Name | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | – | 0 | 0 |
+| Reader · 1917 | Title | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | – | 0 | 0 |
+| Reader · 1917 | Label | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | – | 0 | 0 |
+| Reader · 1917 | Prose | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 | – | 0 | 0 |
+| Lookup donor · 1917 | Name | 0 | 0 | 0 | 7 | 17 | 7 | 7 | 3 | 15 | – | 0 | 0 |
+| Lookup donor · 1917 | Title | 0 | 0 | 0 | 2 | 22 | 2 | 2 | 2 | 14 | – | 0 | 1 |
+| Lookup donor · 1917 | Label | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 15 | – | 0 | 3 |
+| Lookup donor · 1917 | Prose | 0 | 0 | 0 | 3 | 21 | 3 | 3 | 2 | 13 | – | 0 | 1 |
+| Lookup transplant · 1917 | Name | 0 | 0 | 0 | 3 | 21 | 3 | 3 | 3 | 22 | – | 0 | 0 |
+| Lookup transplant · 1917 | Title | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 21 | – | 0 | 3 |
+| Lookup transplant · 1917 | Label | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 23 | – | 0 | 3 |
+| Lookup transplant · 1917 | Prose | 0 | 0 | 0 | 16 | 8 | 16 | 11 | 11 | 23 | – | 11 | 3 |
+
+Count the same successful decisions across all four descriptions, any of the four, or both the original and prose versions. The last column requires both sides of each threshold comparison to be correct with the prose description.
+
+| Model | All four / 24 | Any / 24 | Original and prose / 24 | Prose pairs / 12 |
+|---|---:|---:|---:|---:|
+| Reader · 1917 | 0 | 0 | 0 | 0 |
+| Lookup donor · 1917 | 0 | 3 | 2 | 1 |
+| Lookup transplant · 1917 | 0 | 14 | 0 | 5 |
+
 ## Do more reasoning tokens help?
 
 We select 16 complete projects, eight per evaluation set, using fixed random seeds after inspecting the first set’s aggregate teacher scores. The comparison balances the direction of the goal and whether the irrelevant report points to the same winner. We score saved direct responses for every available model. Deliberating rows appear when all 192 new responses are available. Both the mode and output cap change, from 16 direct tokens to 768 with deliberation. This diagnostic reuses prompts. Misses compare against the teacher in the corresponding mode.

@@ -160,6 +160,36 @@ class ReasoningTests(unittest.TestCase):
                     return [("FACT Missing", 3, True)] * len(prompts)
 
             asyncio.run(assess(Malformed(), fake, "invalid"))
+            from tool_slots import FORMATS
+
+            class CopiesSlot:
+                def generate(self, prompts, budget):
+                    return [
+                        ("FACT " + system.split("FACT ")[1].split()[0], 3, True)
+                        for system, _ in prompts
+                    ]
+
+            for k in ("Name", "Title", "Label"):
+                asyncio.run(
+                    assess(
+                        CopiesSlot(),
+                        fake,
+                        k,
+                        snapshot=snapshot,
+                        instructions=FORMATS[k],
+                        include_staged=False,
+                    )
+                )
+                result = json.loads((Path(tmp) / k / "independent.json").read_text())
+                self.assertEqual([r["slot"] for r in result["rows"]], [k] * 24)
+                self.assertFalse(
+                    any(r["correct_prefix"] or r["facts"] for r in result["rows"])
+                )
+                self.assertEqual(result["digest"] == snapshot, k == "Name")
+            with self.assertRaises(ValueError):
+                asyncio.run(
+                    assess(Solver(), fake, "confound", instructions=FORMATS["Prose"])
+                )
             for name, expected in (
                 ("solver", "facts"),
                 ("guess", "answer"),

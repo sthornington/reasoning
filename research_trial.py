@@ -137,7 +137,14 @@ async def staged(engine, call, label, catalog):
 
 
 async def assess(
-    engine, call, label, *, verbs=DEFAULT_VERBS, snapshot=None, include_staged=True
+    engine,
+    call,
+    label,
+    *,
+    verbs=DEFAULT_VERBS,
+    snapshot=None,
+    include_staged=True,
+    instructions=SYSTEM,
 ):
     if (
         len(verbs) != 2
@@ -145,7 +152,9 @@ async def assess(
         or not all(re.fullmatch("[A-Z]+", s) for s in verbs)
     ):
         raise ValueError("Ambiguous commands")
-    system = SYSTEM.replace("FACT", verbs[0]).replace("WEB", verbs[1])
+    if instructions != SYSTEM and (include_staged or verbs != DEFAULT_VERBS):
+        raise ValueError("Change one instruction factor at a time")
+    system = instructions.replace("FACT", verbs[0]).replace("WEB", verbs[1])
     # Freeze references independently of the model's decisions. Only actual lookups enter the prompt.
     catalog = {key: await call("peak_event", month=key) for key in MONTHS.values()}
     items = list(cases())
@@ -190,6 +199,19 @@ async def assess(
                 if step == 0:
                     # Keep action classes for diagnosing a protocol failure. Never execute malformed calls.
                     s["first_action"] = kind if done else "cutoff"
+                    if mode == "independent":
+                        fields = text.strip().split()
+                        s["slot"] = (
+                            fields[1]
+                            if done
+                            and fields[:1] == ["FACT"]
+                            and len(fields) > 1
+                            and fields[1] in ("Name", "Title", "Label")
+                            else None
+                        )
+                        s["correct_prefix"] = bool(
+                            done and fields[:2] == [verbs[0], q["name"]]
+                        )
                     if done and kind == "invalid":
                         verb = (text.strip().split() or [""])[0].upper()
                         if verb in (*verbs, "YES", "NO"):

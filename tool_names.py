@@ -61,6 +61,12 @@ def run(name):
     if path.exists() and read(path) != meta:
         raise ValueError("Changed evidence experiment")
     write(path, meta)
+    run_session(name, meta, compare)
+    validate(name)
+    write(folder / "complete.json", meta)
+
+
+def run_session(name, meta, study):
     cmd = (
         ["./vllm-run", "memory_watch.py", "tool_names.py", name, "--worker"]
         if name == "teacher"
@@ -73,15 +79,13 @@ def run(name):
         if remote.receive() != "READY":
             raise RuntimeError("Tool experiment worker unavailable")
         try:
-            asyncio.run(compare(remote, name, meta))
+            asyncio.run(study(remote, name, meta))
         finally:
             remote.send("END")
             for line in process.stdout:
                 print(line, end="", flush=True)
             if process.wait():
                 raise RuntimeError("Failed worker check")
-    validate(name)
-    write(folder / "complete.json", meta)
 
 
 def validate(name):

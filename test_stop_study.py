@@ -9,6 +9,22 @@ from stop_study import FRESH, protocol, scores, trials
 
 
 class StopTests(unittest.TestCase):
+    def test_plain_requests_distinguish_name_from_late_stopping(self):
+        from stop_report import plain_actions
+
+        rows = [{"uid": q.uid, "text": q.gold, "done": True} for q in trials("fresh")]
+        rows[4]["text"] += " 123"
+        rows[10]["text"] = rows[10]["text"].replace(" ", "  ")
+        rows[16]["text"] = "FACT Missing"
+        rows[22]["text"] = "YES"
+        rows[28]["done"] = False
+        self.assertEqual(
+            plain_actions({"rows": rows}),
+            {"exact": 43, "extra": 1, "format": 1, "name": 1, "other": 1, "cut": 1},
+        )
+        with self.assertRaises(ValueError):
+            plain_actions({"rows": rows[::-1]})
+
     def test_counterbalance(self):
         self.assertFalse(set(FRESH) & (set(TOPICS) | set(WORDS)))
         for tag, n in (("fit", 32), ("replicate", 24), ("fresh", 48)):

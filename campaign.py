@@ -171,6 +171,7 @@ def plan():
     from dispatch_study import edits as evidence_edits
     from dispatch_study import job as evidence_job
     from dispatch_study import probe_job, source
+    from dispatch_study import trained as lookup_edit
     from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
     from operand_controls import jobs as operand_controls
@@ -194,6 +195,7 @@ def plan():
     from subtraction_swap import job as swap
     from tool_names import NAMES as commands
     from tool_names import job as compare_commands
+    from tool_slots import job as compare_slots
 
     # Put early teacher comparisons near the candidates they test. After round
     # one, alternate rolling panels with fixed studies, then continue on new data.
@@ -278,8 +280,15 @@ def plan():
                         fixed.extend(condition_edits(seed, ("graft",)))
                         fixed.append(boundary_test(reader(seed)))
                         fixed.append(boundary_test(condition_model(seed, "graft")))
+                        fixed.append(compare_slots(condition_model(seed, "graft")))
+                        fixed.append(compare_slots(reader(seed)))
+                        fixed.append(compare_slots(lookup_edit(seed, "keys")))
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("BF16",)))
+                        fixed.extend(condition_edits(seed, ("placebo",)))
+                        fixed.append(compare_slots(condition_model(seed, "placebo")))
+                        if seed == SEEDS[0]:
+                            fixed.append(compare_slots("teacher"))
                             fixed.append(condition_teacher())
                             fixed.append(reasoning_job("teacher"))
                             fixed.append(argument_job("teacher"))
@@ -292,7 +301,6 @@ def plan():
                             condition_edits(
                                 seed,
                                 (
-                                    "placebo",
                                     "combined",
                                     "combinedrandom",
                                     "smallcontrol",

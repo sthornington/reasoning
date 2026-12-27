@@ -6,9 +6,30 @@ from argument_study import STOP, initial
 from followups import row
 from skills_probe import LAB
 from stop_map import meta
-from stop_study import ROOT, scores
+from stop_study import ROOT, scores, trials
 from width_report import lost
 from width_study import SEEDS, read
+
+
+def plain_actions(data):
+    """Partition ordinary requests without granting credit for partial commands."""
+    totals = dict.fromkeys(("exact", "extra", "format", "name", "other", "cut"), 0)
+    for q, r in zip(trials("fresh"), data["rows"], strict=True):
+        if q.uid != r["uid"]:
+            raise ValueError("Unaligned request")
+        if not q.uid.endswith("-plain"):
+            continue
+        words = r["text"].split()
+        if not r["done"]:
+            bucket = "cut"
+        elif r["text"] == q.gold:
+            bucket = "exact"
+        elif words[:2] == q.prefix.split():
+            bucket = "extra" if len(words) > 2 else "format"
+        else:
+            bucket = "name" if words[:1] == ["FACT"] else "other"
+        totals[bucket] += 1
+    return totals
 
 
 def results(available):
@@ -21,6 +42,7 @@ def results(available):
             available.append((name, title, fp, seed))
     references = {}
     table = []
+    plain = []
     measured = []
     for name, title, identity, seed in available:
         path = ROOT / name / "complete.json"
@@ -30,6 +52,10 @@ def results(available):
         if data["model"] != identity:
             raise ValueError("Wrong stopping experiment")
         tests = scores(data)
+        counts = plain_actions(data)
+        if counts["exact"] != sum(tests["plain"].values()):
+            raise ValueError("Conflicting exact command counts")
+        plain.append(row(title, *counts.values()))
         references[name] = tests
         if seed is None:
             misses = ["–"] * 3
@@ -100,6 +126,12 @@ def results(available):
         "| Model | End | More | Switch | Plain | Read | All | Miss switch | Miss all | Lost |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *table,
+        "",
+        "What happens on the 48 ordinary requests? Extra means the model wrote both the correct action and the correct name before adding fields. Spacing has exactly those two fields with different spacing. Name covers a missing or incorrect name after FACT. Other includes a different first word. Only exact commands count as successful. These are separate from the interactive research cases.",
+        "",
+        "| Model | Exact | Extra | Spacing | Name | Other | Cut |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *plain,
         "",
     ]
     if measured:
