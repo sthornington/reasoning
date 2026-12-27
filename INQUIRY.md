@@ -4,6 +4,21 @@ The 2.45B lookup transplant solved 10 of 112 unaided pairs in direct mode and 10
 
 The [response audit](reports/cognition.md#did-the-model-give-the-wrong-answer-or-miss-the-format) separates missing final answers from timeouts. The 768-token mode also changes the prompt. It helped the student on coordinates but lost all four of its grid-rule pairs. This comparison tests the starting lookup transplant, before the additional first-action training below.
 
+## How much of the teacher’s longer calculation transfers?
+
+The deliberating 120B teacher solved all 288 new route questions. Training the 2.45B student on the teacher’s final letters raised the score from 116 to 135, leaving **153 teacher successes lost**. With the same size and student training schedule, using the teacher’s short answers gave 100. The deliberated labels were all correct, so this comparison cannot separate the benefit of accurate labels from any teacher-specific contribution.
+
+| Model, one pass for students | Two steps | Four | Five, unseen | Six | All four stops on the same route |
+|---|---:|---:|---:|---:|---:|
+| 120B with deliberation | 72 | 72 | 72 | 72 | 72 |
+| Starting student | 58 | 23 | 5 | 30 | 0 |
+| Student taught from deliberated answers | 54 | 41 | 2 | 38 | 1 |
+| Student taught from direct answers | 58 | 16 | 0 | 26 | 0 |
+
+Each column counts successes out of 72. At four steps, the edit gained 27 answers and lost nine compared with the starting model. The net gain was 25 percentage points with a 95% interval of 8.33 to 40.28 across 24 table sets. Repeating six layers at quarter strength gave 132 correct answers overall, three fewer than one pass.
+
+The [stopping check](reports/cognition.md#does-the-student-skip-step-five) found an important failure. On 69 of 72 requests for step five, the student trained from deliberated answers returned a sixth-step letter. In 46 cases it was even the correct sixth letter for that start. Those 46 still count as errors. This check was prompted by the results. The next controls vary the layers edited and how earlier answers supervise the student.
+
 ## Does the small file follow a route or pick a letter from the last table?
 
 We ran the [1.55 GB Q4 student](reports/cognition.md#does-an-extra-table-change-the-answer) on the CPU. The tables were identical across the two ways of asking the question. With the original wording, all 288 replies landed on the right route but stopped early. With new wording and six tables, the student picked a sixth-step letter on 62 of 72 attempts. Only 22 answers were correct. Reassigning the starting letters yields 20.7 correct on average.
@@ -23,6 +38,10 @@ Swapping the feed-forward weights at layers 3, 12, 14 and 16 improved [separatio
 There was a cost. The same swap reduced the preference for the correct winner by 1.62 units. [Both measures improved](reports/policy.md#do-the-same-projects-improve-on-both-decisions) on seven projects. On sixteen, only separation improved. The group selected for low sensitivity showed the opposite pattern on average. The comparisons use one seed.
 
 We exported the selected edit, the low-sensitivity control and the random control as separate local models. All three match the original student at 2,447,539,200 parameters and 4,895,105,768 bytes per BF16 weight file. Reading the four files back confirmed that each has a distinct tensor fingerprint. The [standalone comparison](reports/policy.md#do-the-four-exchanged-blocks-survive-4-bit-deployment) measures which of the teacher’s 384 evidence decisions and 96 winner reversals survive in each Q4 file. It also tracks unsupported choices and compares each edit with the unchanged student.
+
+In native BF16 the integrated edit improved exact decisions from 321 to 329. It gained 22 decisions and lost 14. The 95% interval for the change was −2.60 to +6.77 percentage points. Unsupported choices fell from 23 to 17. The unedited 1.55 GB Q4 student scored 318, losing 21 BF16 successes and gaining 18. Similar totals can conceal consequential changes in which problems a model solves.
+
+The local gain did not fix [lookup under different wording](reports/policy.md#new-conditions-and-wording). Both the starting BF16 student and the integrated edit got both lookup variants right on zero of 48 projects. The direct teacher did so on 36. The [reordered test](reports/policy.md#reordered-measurements-and-new-wording) also gave both students zero, against 48 for the teacher.
 
 ## Can the update preserve valid decisions?
 

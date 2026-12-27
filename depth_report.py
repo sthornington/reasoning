@@ -17,7 +17,7 @@ from followups import row
 from infer import path_for
 from relay_depth import STUDY
 from relay_report import depth_scores, start_row, start_table
-from relay_study import MODES, check, path
+from relay_study import MODES, check, panel, path
 from width_study import SEEDS, read
 
 
@@ -32,6 +32,45 @@ def paired(before, after):
         f"{mean(diff):+.2f}",
         interval(diff),
     )
+
+
+def stop_summary(rows):
+    """Hold the start and all tables fixed across the four different requests."""
+    cases = {}
+    for q, r in zip(panel(FINAL), rows, strict=True):
+        i, step, j = map(int, q.uid.split("-")[-3:])
+        if r["uid"] != q.uid or (not r["done"] and r["answer"]):
+            raise ValueError("Invalid answer for depth comparison")
+        cases.setdefault((i, j), {})[step] = q, r["answer"]
+    _, count, stages = STUDY[FINAL]
+    if set(cases) != {(i, j) for i in range(count) for j in range(3)}:
+        raise ValueError("Incomplete stopping comparison")
+    exact = trained = complete = fifth = both = at_six = overshot = same = sixth = 0
+    for group in cases.values():
+        if (
+            set(group) != set(stages)
+            or len(
+                {
+                    q.prompt.replace(f"after step {step}?", "after step ?")
+                    for step, (q, _) in group.items()
+                }
+            )
+            != 1
+        ):
+            raise ValueError("Mismatched table, wording or starting letter")
+        correct = {step for step, (q, a) in group.items() if a == q.gold}
+        exact += len(correct)
+        trained += {2, 4, 6} <= correct
+        complete += len(correct) == len(stages)
+        fifth += 5 in correct
+        both += {5, 6} <= correct
+        _, a = group[5]
+        q, b = group[6]
+        at_six += a in set(q.options)
+        overshot += a == q.gold
+        same += a == b and a in set(q.options)
+        sixth += b == q.gold
+    return exact, trained, complete, fifth, at_six, overshot, same, sixth, both
 
 
 def results():
@@ -67,12 +106,14 @@ def results():
     controls = []
     retention = []
     changes = []
+    stops = []
     for mode in MODES:
         f = path("teacher", FINAL, mode)
         if not f.is_file():
             continue
         answers = check(read(f), path_for("teacher").name, FINAL, mode)
         teacher[mode] = depth_scores(answers, FINAL)
+        stops.append(row("120B", mode, *stop_summary(answers)))
         for stage, (hits, groups, *errors) in teacher[mode].items():
             controls.append(
                 row("New", "120B", mode, stage, *start_row(answers, FINAL, stage))
@@ -94,6 +135,7 @@ def results():
                 f = path(sample_name(seed, arm, mode), FINAL, "direct")
                 answers = check(read(f), meta["model"], FINAL, "direct")
                 active = depth_scores(answers, FINAL)
+                stops.append(row(f"{title} · {seed}", mode, *stop_summary(answers)))
                 data[arm, mode] = active
                 for stage, (hits, groups, *errors) in active.items():
                     if mode == "plain":
@@ -148,14 +190,17 @@ def results():
         for x, a, y, b in compare:
             if (x, a) in data and (y, b) in data:
                 for stage in data[x, a]:
-                    stats = paired(data[y, b][stage][1], data[x, a][stage][1])
+                    first, second = data[x, a][stage], data[y, b][stage]
+                    stats = compare_answers(first, second)
                     changes.append(
                         row(
                             seed,
                             f"{names[x]} · {a}",
                             f"{names[y]} · {b}",
                             stage,
-                            *stats,
+                            *stats[:2],
+                            *stats[-2:],
+                            *paired(second[1], first[1]),
                         )
                     )
     if measurements:
@@ -180,11 +225,24 @@ def results():
         ]
     if changes:
         out += [
-            "The paired change counts complete sets gained or lost by X against Y, with 95% intervals from 2,000 whole-set resamples.",
+            "Compare X against Y at each stopping point. The first block counts individual answers and the second counts sets of three correct answers. Each 95% interval uses 2,000 whole-set resamples. These are exploratory comparisons across several depths and edits.",
             "",
-            "| Seed | X | Y | Steps | Gained | Lost | Net pp | 95% interval |",
-            "|---|---|---|---:|---:|---:|---:|---|",
+            "| Seed | X | Y | Steps | Gained | Lost | Net pp | 95% interval | Sets gained | Sets lost | Set pp | 95% interval |",
+            "|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---|",
             *changes,
+            "",
+        ]
+    if stops:
+        out += [
+            "### Does the student skip step five?",
+            "",
+            "Keep the same starting letter and tables across four separate requests. Total counts correct answers out of 288. Each later column counts routes out of 72. Trained stops requires all three practiced depths on the new tables. All four adds step five, absent from training. Both requires steps five and six correct on their respective prompts.",
+            "",
+            "Among replies to the five-step request, At six counts letters at the sixth step on any route. Overshot counts the correct sixth letter for this start. Same sixth counts any sixth-step letter repeated on the six-step request. These are errors on step five. Right at six scores the actual six-step request. This diagnostic was added after inspecting the first edited model. It cannot identify how a letter was computed.",
+            "",
+            "| Model | Mode | Total | Trained stops | All four | Right at five | At six | Overshot | Same sixth | Right at six | Both |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *stops,
             "",
         ]
     if controls:

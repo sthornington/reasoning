@@ -456,6 +456,22 @@ On 288 of 288 training prompts, both teacher modes produced individual capital l
 | Starting model · 1917 | repeat | 4 | 22 | 0 | 1 | 37 | 5 | 7 | 0 | 0 | 0 | 24 |
 | Starting model · 1917 | repeat | 5 | 5 | 0 | 0 | 18 | 20 | 29 | 0 | 0 | 0 | 24 |
 | Starting model · 1917 | repeat | 6 | 27 | 0 | 43 | 2 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Deliberating answers · 1917 | plain | 2 | 54 | 12 | 4 | 0 | 14 | 0 | 0 | 0 | 8 | 12 |
+| Deliberating answers · 1917 | plain | 4 | 41 | 5 | 0 | 0 | 24 | 7 | 0 | 0 | 0 | 19 |
+| Deliberating answers · 1917 | plain | 5 | 2 | 0 | 0 | 1 | 46 | 23 | 0 | 0 | 0 | 24 |
+| Deliberating answers · 1917 | plain | 6 | 38 | 0 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Deliberating answers · 1917 | repeat | 2 | 53 | 11 | 4 | 0 | 15 | 0 | 0 | 0 | 9 | 13 |
+| Deliberating answers · 1917 | repeat | 4 | 41 | 3 | 0 | 0 | 22 | 8 | 1 | 0 | 0 | 21 |
+| Deliberating answers · 1917 | repeat | 5 | 2 | 0 | 0 | 1 | 45 | 24 | 0 | 0 | 0 | 24 |
+| Deliberating answers · 1917 | repeat | 6 | 36 | 0 | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Direct answers · 1917 | plain | 2 | 58 | 12 | 6 | 0 | 8 | 0 | 0 | 0 | 8 | 12 |
+| Direct answers · 1917 | plain | 4 | 16 | 0 | 18 | 0 | 11 | 27 | 0 | 0 | 0 | 24 |
+| Direct answers · 1917 | plain | 5 | 0 | 0 | 0 | 0 | 24 | 48 | 0 | 0 | 0 | 24 |
+| Direct answers · 1917 | plain | 6 | 26 | 0 | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Direct answers · 1917 | repeat | 2 | 57 | 11 | 7 | 0 | 8 | 0 | 0 | 0 | 8 | 13 |
+| Direct answers · 1917 | repeat | 4 | 15 | 0 | 19 | 0 | 12 | 26 | 0 | 0 | 0 | 24 |
+| Direct answers · 1917 | repeat | 5 | 0 | 0 | 0 | 0 | 26 | 46 | 0 | 0 | 0 | 24 |
+| Direct answers · 1917 | repeat | 6 | 25 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
 
 ### Which teacher successes does the one-pass student retain?
 
@@ -471,15 +487,72 @@ Use the same 72 questions at each depth. Shared counts answers both got right. G
 | 1917 | Starting model | deliberating | 5 | 5 | 0 | 67 | 0 | 24 | -93.06 | -98.61 to -87.50 |
 | 1917 | Starting model | direct | 6 | 10 | 20 | 13 | 0 | 0 | +9.72 | +1.39 to +18.06 |
 | 1917 | Starting model | deliberating | 6 | 30 | 0 | 42 | 0 | 24 | -58.33 | -68.06 to -48.61 |
+| 1917 | Deliberating answers | direct | 2 | 46 | 8 | 15 | 5 | 8 | -9.72 | -23.61 to +5.56 |
+| 1917 | Deliberating answers | deliberating | 2 | 54 | 0 | 18 | 0 | 12 | -25.00 | -38.89 to -13.89 |
+| 1917 | Deliberating answers | direct | 4 | 13 | 28 | 14 | 5 | 0 | +19.44 | +4.17 to +34.72 |
+| 1917 | Deliberating answers | deliberating | 4 | 41 | 0 | 31 | 0 | 19 | -43.06 | -55.56 to -30.56 |
+| 1917 | Deliberating answers | direct | 5 | 2 | 0 | 25 | 0 | 0 | -34.72 | -41.67 to -27.78 |
+| 1917 | Deliberating answers | deliberating | 5 | 2 | 0 | 70 | 0 | 24 | -97.22 | -100.00 to -93.06 |
+| 1917 | Deliberating answers | direct | 6 | 12 | 26 | 11 | 0 | 0 | +20.83 | +12.50 to +29.17 |
+| 1917 | Deliberating answers | deliberating | 6 | 38 | 0 | 34 | 0 | 24 | -47.22 | -54.17 to -40.28 |
+| 1917 | Direct answers | direct | 2 | 51 | 7 | 10 | 5 | 8 | -4.17 | -15.28 to +6.94 |
+| 1917 | Direct answers | deliberating | 2 | 58 | 0 | 14 | 0 | 12 | -19.44 | -27.78 to -11.11 |
+| 1917 | Direct answers | direct | 4 | 6 | 10 | 21 | 0 | 0 | -15.28 | -25.00 to -4.17 |
+| 1917 | Direct answers | deliberating | 4 | 16 | 0 | 56 | 0 | 24 | -77.78 | -86.11 to -68.06 |
+| 1917 | Direct answers | direct | 5 | 0 | 0 | 27 | 0 | 0 | -37.50 | -44.44 to -30.56 |
+| 1917 | Direct answers | deliberating | 5 | 0 | 0 | 72 | 0 | 24 | -100.00 | -100.00 to -100.00 |
+| 1917 | Direct answers | direct | 6 | 16 | 10 | 7 | 0 | 0 | +4.17 | -2.78 to +11.11 |
+| 1917 | Direct answers | deliberating | 6 | 26 | 0 | 46 | 0 | 24 | -63.89 | -69.44 to -58.33 |
 
-The paired change counts complete sets gained or lost by X against Y, with 95% intervals from 2,000 whole-set resamples.
+Compare X against Y at each stopping point. The first block counts individual answers and the second counts sets of three correct answers. Each 95% interval uses 2,000 whole-set resamples. These are exploratory comparisons across several depths and edits.
 
-| Seed | X | Y | Steps | Gained | Lost | Net pp | 95% interval |
-|---|---|---|---:|---:|---:|---:|---|
-| 1917 | Starting model · repeat | Starting model · plain | 2 | 1 | 1 | +0.00 | -12.50 to +12.50 |
-| 1917 | Starting model · repeat | Starting model · plain | 4 | 0 | 0 | +0.00 | +0.00 to +0.00 |
-| 1917 | Starting model · repeat | Starting model · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 |
-| 1917 | Starting model · repeat | Starting model · plain | 6 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Seed | X | Y | Steps | Gained | Lost | Net pp | 95% interval | Sets gained | Sets lost | Set pp | 95% interval |
+|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---|
+| 1917 | Starting model · repeat | Starting model · plain | 2 | 1 | 1 | +0.00 | -4.17 to +4.17 | 1 | 1 | +0.00 | -12.50 to +12.50 |
+| 1917 | Starting model · repeat | Starting model · plain | 4 | 1 | 2 | -1.39 | -6.94 to +2.78 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Starting model · repeat | Starting model · plain | 5 | 1 | 1 | +0.00 | -4.17 to +4.17 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Starting model · repeat | Starting model · plain | 6 | 1 | 4 | -4.17 | -9.72 to +1.39 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · repeat | Deliberating answers · plain | 2 | 0 | 1 | -1.39 | -4.17 to +0.00 | 0 | 1 | -4.17 | -12.50 to +0.00 |
+| 1917 | Deliberating answers · repeat | Deliberating answers · plain | 4 | 3 | 3 | +0.00 | -6.94 to +6.94 | 0 | 2 | -8.33 | -20.83 to +0.00 |
+| 1917 | Deliberating answers · repeat | Deliberating answers · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · repeat | Deliberating answers · plain | 6 | 0 | 2 | -2.78 | -6.94 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Direct answers · repeat | Direct answers · plain | 2 | 0 | 1 | -1.39 | -4.17 to +0.00 | 0 | 1 | -4.17 | -12.50 to +0.00 |
+| 1917 | Direct answers · repeat | Direct answers · plain | 4 | 1 | 2 | -1.39 | -5.56 to +2.78 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Direct answers · repeat | Direct answers · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Direct answers · repeat | Direct answers · plain | 6 | 1 | 2 | -1.39 | -5.56 to +2.78 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · plain | Starting model · plain | 2 | 4 | 8 | -5.56 | -15.28 to +5.56 | 2 | 3 | -4.17 | -20.83 to +12.50 |
+| 1917 | Deliberating answers · plain | Starting model · plain | 4 | 27 | 9 | +25.00 | +8.33 to +40.28 | 5 | 0 | +20.83 | +4.17 to +37.50 |
+| 1917 | Deliberating answers · plain | Starting model · plain | 5 | 2 | 5 | -4.17 | -11.11 to +2.78 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · plain | Starting model · plain | 6 | 11 | 3 | +11.11 | +1.39 to +20.83 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · repeat | Starting model · repeat | 2 | 5 | 10 | -6.94 | -18.06 to +5.56 | 3 | 5 | -8.33 | -29.17 to +16.67 |
+| 1917 | Deliberating answers · repeat | Starting model · repeat | 4 | 28 | 9 | +26.39 | +12.50 to +38.89 | 3 | 0 | +12.50 | +0.00 to +29.17 |
+| 1917 | Deliberating answers · repeat | Starting model · repeat | 5 | 2 | 5 | -4.17 | -12.50 to +2.78 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · repeat | Starting model · repeat | 6 | 12 | 3 | +12.50 | +4.17 to +22.22 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · plain | Direct answers · plain | 2 | 5 | 9 | -5.56 | -16.67 to +5.56 | 4 | 4 | +0.00 | -20.83 to +20.83 |
+| 1917 | Deliberating answers · plain | Direct answers · plain | 4 | 28 | 3 | +34.72 | +23.61 to +45.83 | 5 | 0 | +20.83 | +4.17 to +37.50 |
+| 1917 | Deliberating answers · plain | Direct answers · plain | 5 | 2 | 0 | +2.78 | +0.00 to +6.94 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · plain | Direct answers · plain | 6 | 23 | 11 | +16.67 | +8.33 to +25.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · repeat | Direct answers · repeat | 2 | 5 | 9 | -5.56 | -15.28 to +4.17 | 3 | 3 | +0.00 | -20.83 to +20.83 |
+| 1917 | Deliberating answers · repeat | Direct answers · repeat | 4 | 30 | 4 | +36.11 | +25.00 to +48.61 | 3 | 0 | +12.50 | +0.00 to +29.17 |
+| 1917 | Deliberating answers · repeat | Direct answers · repeat | 5 | 2 | 0 | +2.78 | +0.00 to +6.94 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · repeat | Direct answers · repeat | 6 | 20 | 9 | +15.28 | +8.33 to +22.22 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+
+### Does the student skip step five?
+
+Keep the same starting letter and tables across four separate requests. Total counts correct answers out of 288. Each later column counts routes out of 72. Trained stops requires all three practiced depths on the new tables. All four adds step five, absent from training. Both requires steps five and six correct on their respective prompts.
+
+Among replies to the five-step request, At six counts letters at the sixth step on any route. Overshot counts the correct sixth letter for this start. Same sixth counts any sixth-step letter repeated on the six-step request. These are errors on step five. Right at six scores the actual six-step request. This diagnostic was added after inspecting the first edited model. It cannot identify how a letter was computed.
+
+| Model | Mode | Total | Trained stops | All four | Right at five | At six | Overshot | Same sixth | Right at six | Both |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | direct | 138 | 8 | 5 | 27 | 0 | 0 | 0 | 23 | 12 |
+| 120B | deliberating | 288 | 72 | 72 | 72 | 0 | 0 | 0 | 72 | 72 |
+| Starting model · 1917 | plain | 116 | 9 | 0 | 5 | 50 | 19 | 39 | 30 | 4 |
+| Starting model · 1917 | repeat | 112 | 10 | 0 | 5 | 49 | 20 | 37 | 27 | 3 |
+| Deliberating answers · 1917 | plain | 135 | 21 | 1 | 2 | 69 | 46 | 50 | 38 | 1 |
+| Deliberating answers · 1917 | repeat | 132 | 18 | 1 | 2 | 69 | 45 | 48 | 36 | 1 |
+| Direct answers · 1917 | plain | 100 | 6 | 0 | 0 | 72 | 24 | 60 | 26 | 0 |
+| Direct answers · 1917 | repeat | 97 | 6 | 0 | 0 | 72 | 26 | 61 | 25 | 0 |
 
 ### Does the correspondence survive new wording?
 
@@ -503,6 +576,22 @@ Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-s
 | New | Starting model · 1917 | repeat | 4 | 23 | 22 | 7.7 | +19.91 | +14.35 to +25.46 | 0 | 0 | 0 |
 | New | Starting model · 1917 | repeat | 5 | 5 | 5 | 1.7 | +4.63 | +0.93 to +9.26 | 0 | 0 | 0 |
 | New | Starting model · 1917 | repeat | 6 | 70 | 27 | 23.3 | +5.09 | -3.70 to +13.43 | 8 | 14 | 0 |
+| New | Deliberating answers · 1917 | plain | 2 | 58 | 54 | 19.3 | +48.15 | +38.89 to +56.48 | 0 | 3 | 12 |
+| New | Deliberating answers · 1917 | plain | 4 | 41 | 41 | 13.7 | +37.96 | +29.63 to +46.30 | 0 | 0 | 5 |
+| New | Deliberating answers · 1917 | plain | 5 | 2 | 2 | 0.7 | +1.85 | +0.00 to +4.63 | 0 | 0 | 0 |
+| New | Deliberating answers · 1917 | plain | 6 | 72 | 38 | 24.0 | +19.44 | +12.50 to +26.39 | 5 | 18 | 1 |
+| New | Deliberating answers · 1917 | repeat | 2 | 57 | 53 | 19.0 | +47.22 | +37.96 to +55.56 | 0 | 3 | 11 |
+| New | Deliberating answers · 1917 | repeat | 4 | 41 | 41 | 13.7 | +37.96 | +30.56 to +44.44 | 0 | 0 | 3 |
+| New | Deliberating answers · 1917 | repeat | 5 | 2 | 2 | 0.7 | +1.85 | +0.00 to +4.63 | 0 | 0 | 0 |
+| New | Deliberating answers · 1917 | repeat | 6 | 72 | 36 | 24.0 | +16.67 | +8.33 to +23.61 | 6 | 17 | 1 |
+| New | Direct answers · 1917 | plain | 2 | 64 | 58 | 21.3 | +50.93 | +43.98 to +57.41 | 0 | 4 | 12 |
+| New | Direct answers · 1917 | plain | 4 | 34 | 16 | 11.3 | +6.48 | +0.00 to +12.96 | 3 | 2 | 0 |
+| New | Direct answers · 1917 | plain | 5 | 0 | 0 | 0.0 | +0.00 | +0.00 to +0.00 | 0 | 0 | 0 |
+| New | Direct answers · 1917 | plain | 6 | 72 | 26 | 24.0 | +2.78 | -2.78 to +8.33 | 19 | 5 | 0 |
+| New | Direct answers · 1917 | repeat | 2 | 64 | 57 | 21.3 | +49.54 | +42.59 to +56.02 | 0 | 5 | 11 |
+| New | Direct answers · 1917 | repeat | 4 | 34 | 15 | 11.3 | +5.09 | -1.85 to +12.50 | 3 | 1 | 0 |
+| New | Direct answers · 1917 | repeat | 5 | 0 | 0 | 0.0 | +0.00 | +0.00 to +0.00 | 0 | 0 | 0 |
+| New | Direct answers · 1917 | repeat | 6 | 72 | 25 | 24.0 | +1.39 | -2.78 to +5.56 | 17 | 7 | 0 |
 
 ### Does an extra table change the answer?
 
@@ -542,7 +631,7 @@ Each file holds the 2.45B student. We checked its checksum before and after infe
 |---|---:|---:|---:|---:|---:|
 | Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
 
-The BF16 CPU comparison has saved 156 of 576 replies. Scores appear after the full file check.
+The BF16 CPU comparison has saved 186 of 576 replies. Scores appear after the full file check.
 
 ### Does writing one letter per step help?
 

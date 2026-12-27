@@ -303,6 +303,7 @@ Training reports list A first and hold out different periods, projects and wordi
 | Random transplant · 1917 | direct | test | 96 | 81 | 11 | 4 | 103 | 89 | 0 | 78 |
 | Transfer · 5120 · 1917 | direct | test | 96 | 56 | 7 | 33 | 70 | 83 | 1 | 54 |
 | Transfer · 3072 · 1917 | direct | test | 96 | 0 | 4 | 56 | 44 | 2 | 3 | 0 |
+| Integrated margin · 5120 · 1917 | direct | test | 96 | 59 | 6 | 30 | 72 | 86 | 0 | 56 |
 | Deliberating teacher · 5120 · 1917 | direct | test | 96 | 60 | 3 | 31 | 66 | 80 | 0 | 57 |
 | Direct teacher · 5120 · 1917 | direct | test | 96 | 67 | 7 | 17 | 81 | 63 | 0 | 64 |
 | Deliberating · random heads · 5120 · 1917 | direct | test | 96 | 57 | 7 | 30 | 71 | 84 | 0 | 54 |
@@ -333,10 +334,31 @@ Exact counts correct responses out of 384. Complete requires all 16. Each of the
 | 120B · direct | 267 | 0 | 78 | 96 | 48 | 45 | 3 | 85 | 0 | 0 |
 | 120B · deliberating | 383 | 23 | 95 | 96 | 96 | 96 | 96 | 95 | 0 | 0 |
 | Starting student · BF16 | 321 | 6 | 90 | 79 | 77 | 75 | 56 | 83 | 23 | 0 |
+| Starting student · Q4 | 318 | 5 | 96 | 80 | 62 | 80 | 48 | 85 | 16 | 0 |
+| Integrated margin · BF16 | 329 | 10 | 90 | 85 | 75 | 79 | 59 | 86 | 17 | 0 |
 
 Remaining comparisons have saved these response counts. Only finished runs contribute scores.
 
-Starting student 240/384 · Integrated margin 0/384 · Weak margin 0/384 · Random margin 0/384
+Integrated margin 80/384 · Weak margin 0/384 · Random margin 0/384
+
+Lost and gained count individual successes relative to each reference. The 95% interval resamples whole projects 2,000 times for the paired difference in percentage points. The final two columns track reversals separately. The native BF16 and Q4 comparisons also change the inference engine and hardware.
+
+| Student | Reference | Lost | Gained | Change (pp) | 95% interval | Reversals lost | Reversals gained |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Starting student · BF16 | 120B · deliberating | 63 | 1 | -16.15 | -24.22 to -9.64 | 40 | 0 |
+| Starting student · BF16 | 120B · direct | 52 | 106 | +14.06 | +5.21 to +21.88 | 1 | 54 |
+| Starting student · Q4 | 120B · deliberating | 66 | 1 | -16.93 | -23.44 to -11.20 | 48 | 0 |
+| Starting student · Q4 | 120B · direct | 43 | 94 | +13.28 | +5.73 to +20.57 | 1 | 46 |
+| Starting student · Q4 | Same edit · BF16 | 21 | 18 | -0.78 | -4.43 to +2.86 | 17 | 9 |
+| Integrated margin · BF16 | 120B · deliberating | 55 | 1 | -14.06 | -20.57 to -8.33 | 37 | 0 |
+| Integrated margin · BF16 | 120B · direct | 44 | 106 | +16.15 | +10.16 to +22.14 | 0 | 56 |
+| Integrated margin · BF16 | Starting student · BF16 | 14 | 22 | +2.08 | -2.60 to +6.77 | 11 | 14 |
+
+Each Q4_K_M file runs alone in its own server with one slot and four GB10 CPU threads. Peak is server resident memory. Median wall time per response includes prompt processing with caching available. Other workloads share the machine. Mac latency is unmeasured.
+
+| Student | Parameters | File bytes | Peak GiB | Output tokens | Median ms |
+|---|---:|---:|---:|---:|---:|
+| Starting student | 2,447,539,200 | 1,552,260,000 | 2.10 | 1822 | 992 |
 
 ## How much of the transferred behavior survives a smaller file?
 
@@ -348,6 +370,7 @@ We compare the reader alone, the mapped lookup transplant and a transplant train
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Transfer · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 321 | 3 | 48 | 23 | 6 | 11 | 33 | 11 |
 | Transfer · 3072 · 1917 | 1.957 | 3.914 | 25.5% | 29 | 1 | 338 | 148 | 0 | 16 | 0 | 41 |
+| Integrated margin · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 329 | 4 | 41 | 17 | 10 | 7 | 35 | 8 |
 | Deliberating teacher · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 316 | 3 | 53 | 0 | 8 | 9 | 29 | 16 |
 | Direct teacher · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 294 | 2 | 74 | 0 | 2 | 15 | 30 | 15 |
 | Deliberating · random heads · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 321 | 2 | 47 | 0 | 7 | 10 | 21 | 22 |
@@ -368,6 +391,10 @@ We repeat the signed 20% interventions at the original locations after narrowing
 | Transfer · 3072 · 1917 | One call | +3.73 | +2.14 | -1.07 | -1.78 |
 | Transfer · 3072 · 1917 | Request catalog | +24.25 | -5.27 | -2.01 | -7.99 |
 | Transfer · 3072 · 1917 | Request month | +1.44 | +6.02 | -0.86 | -2.69 |
+| Integrated margin · 5120 · 1917 | No calls | +1.74 | +6.98 | -0.32 | -1.61 |
+| Integrated margin · 5120 · 1917 | One call | +4.06 | +7.21 | -1.33 | -2.93 |
+| Integrated margin · 5120 · 1917 | Request catalog | +23.71 | -3.69 | +0.53 | +0.91 |
+| Integrated margin · 5120 · 1917 | Request month | +28.60 | -1.31 | -0.19 | -1.44 |
 | Deliberating teacher · 5120 · 1917 | No calls | +7.88 | +1.81 | -0.03 | -2.76 |
 | Deliberating teacher · 5120 · 1917 | One call | +10.75 | +2.28 | -0.12 | -2.21 |
 | Deliberating teacher · 5120 · 1917 | Request catalog | +22.86 | -3.84 | +0.52 | +1.24 |
@@ -463,6 +490,8 @@ These are unrestricted responses on two separate sets of 192 mismatched reports.
 | Transfer · 5120 · 1917 | Reordered | 0 | 0 | 192 | 0 | 0 | 0 |
 | Transfer · 3072 · 1917 | New wording | 0 | 0 | 162 | 0 | 0 | 30 |
 | Transfer · 3072 · 1917 | Reordered | 0 | 0 | 192 | 0 | 0 | 0 |
+| Integrated margin · 5120 · 1917 | New wording | 7 | 28 | 157 | 0 | 0 | 0 |
+| Integrated margin · 5120 · 1917 | Reordered | 0 | 1 | 191 | 0 | 0 | 0 |
 | Deliberating teacher · 5120 · 1917 | New wording | 70 | 70 | 16 | 2 | 0 | 34 |
 | Deliberating teacher · 5120 · 1917 | Reordered | 44 | 1 | 66 | 0 | 0 | 81 |
 | Direct teacher · 5120 · 1917 | New wording | 52 | 67 | 19 | 2 | 0 | 52 |
@@ -577,6 +606,7 @@ These development prompts put the question first on twelve projects and the repo
 | Direct labels · 1917 | 133 | 0 | 161 | 0 |
 | Random heads · 1917 | 155 | 0 | 166 | 0 |
 | 1.96B transplant · 1917 | 26 | 59 | 3 | 89 |
+| Integrated margin · 1917 | 159 | 17 | 170 | 0 |
 
 ### What changed when the blocks moved together for seed 1917?
 
@@ -762,6 +792,7 @@ The first row for each seed is the starting student. Lost counts individual succ
 | Random transplant · 1917 | 68 | 52 | 89 | 11 | 29 | 71 | 260 | 23 | 2.626 | 5.253 | 37.3 | 5.60 |
 | Transfer · 5120 · 1917 | 52 | 72 | 98 | 15 | 42 | 59 | 226 | 51 | 2.448 | 4.895 | 34.6 | 5.19 |
 | Transfer · 3072 · 1917 | 0 | 117 | 47 | 54 | 40 | 58 | 189 | 85 | 1.957 | 3.914 | 29.4 | 4.26 |
+| Integrated margin · 5120 · 1917 | 51 | 74 | 101 | 18 | 31 | 69 | 225 | 52 | 2.448 | 4.895 | 37.5 | 5.19 |
 | Deliberating teacher · 5120 · 1917 | 49 | 75 | 102 | 15 | 54 | 49 | 213 | 64 | 2.448 | 4.895 | 34.1 | 5.19 |
 | Direct teacher · 5120 · 1917 | 46 | 77 | 99 | 15 | 53 | 51 | 209 | 66 | 2.448 | 4.895 | 35.0 | 5.19 |
 | Deliberating · random heads · 5120 · 1917 | 54 | 71 | 98 | 16 | 82 | 27 | 204 | 71 | 2.448 | 4.895 | 35.1 | 5.19 |
@@ -928,6 +959,7 @@ We select 16 complete projects, eight per evaluation set, using fixed random see
 | Random transplant · 1917 · direct | 10 | 13 | 10 | 10 | 5 | 0 | 6 | 0 | 0 |
 | Transfer · 5120 · 1917 · direct | 0 | 13 | 0 | 0 | 0 | 2 | 15 | 0 | 0 |
 | Transfer · 3072 · 1917 · direct | 0 | 9 | 0 | 0 | 0 | 2 | 15 | 0 | 10 |
+| Integrated margin · 5120 · 1917 · direct | 0 | 15 | 0 | 0 | 0 | 2 | 15 | 0 | 0 |
 | Deliberating teacher · 5120 · 1917 · direct | 9 | 12 | 7 | 9 | 1 | 1 | 7 | 0 | 1 |
 | Direct teacher · 5120 · 1917 · direct | 6 | 12 | 6 | 6 | 2 | 0 | 9 | 0 | 0 |
 | Deliberating · random heads · 5120 · 1917 · direct | 16 | 13 | 15 | 16 | 7 | 0 | 0 | 0 | 0 |
@@ -960,6 +992,7 @@ The first five numbers are out of 96 requests. Finished excludes cutoffs. Winner
 | Random transplant · 1917 · direct | 96 | 92 | 96 | 0 | 92 | 44 |
 | Transfer · 5120 · 1917 · direct | 96 | 88 | 96 | 0 | 88 | 40 |
 | Transfer · 3072 · 1917 · direct | 94 | 76 | 82 | 8 | 66 | 30 |
+| Integrated margin · 5120 · 1917 · direct | 96 | 93 | 96 | 0 | 93 | 45 |
 | Deliberating teacher · 5120 · 1917 · direct | 96 | 89 | 96 | 0 | 89 | 41 |
 | Direct teacher · 5120 · 1917 · direct | 96 | 90 | 96 | 0 | 90 | 42 |
 | Deliberating · random heads · 5120 · 1917 · direct | 96 | 91 | 96 | 0 | 91 | 43 |
@@ -990,6 +1023,7 @@ Both student modes are compared with the same teacher allowed 768 tokens. Each f
 | Random transplant · 1917 · direct | 91/94 | 91/94 | 10/16 | 13/14 | 10/16 | 10/16 | 5/14 | 9 | 0 |
 | Transfer · 5120 · 1917 · direct | 87/94 | 87/94 | 0/16 | 12/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
 | Transfer · 3072 · 1917 · direct | 74/94 | 65/94 | 0/16 | 9/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
+| Integrated margin · 5120 · 1917 · direct | 91/94 | 91/94 | 0/16 | 13/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
 | Deliberating teacher · 5120 · 1917 · direct | 88/94 | 88/94 | 9/16 | 11/14 | 7/16 | 9/16 | 0/14 | 14 | 1 |
 | Direct teacher · 5120 · 1917 · direct | 89/94 | 89/94 | 6/16 | 11/14 | 6/16 | 6/16 | 1/14 | 13 | 1 |
 | Deliberating · random heads · 5120 · 1917 · direct | 90/94 | 90/94 | 16/16 | 12/14 | 15/16 | 16/16 | 6/14 | 8 | 1 |
@@ -1020,6 +1054,7 @@ Each column counts the deliberating teacher’s correct responses retained on th
 | Random transplant · 1917 · direct | 22/32 | 18/32 | 28/30 | 32/32 | 31/32 | 32/32 |
 | Transfer · 5120 · 1917 · direct | 0/32 | 2/32 | 28/30 | 30/32 | 29/32 | 32/32 |
 | Transfer · 3072 · 1917 · direct | 0/32 | 0/32 | 23/30 | 26/32 | 16/32 | 28/32 |
+| Integrated margin · 5120 · 1917 · direct | 2/32 | 7/32 | 29/30 | 31/32 | 31/32 | 32/32 |
 | Deliberating teacher · 5120 · 1917 · direct | 20/32 | 13/32 | 27/30 | 31/32 | 30/32 | 32/32 |
 | Direct teacher · 5120 · 1917 · direct | 16/32 | 13/32 | 27/30 | 31/32 | 31/32 | 32/32 |
 | Deliberating · random heads · 5120 · 1917 · direct | 32/32 | 24/32 | 28/30 | 31/32 | 31/32 | 32/32 |

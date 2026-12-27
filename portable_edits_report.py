@@ -64,9 +64,38 @@ def results():
 
     quick = native("teacher", "direct", "120B · direct")
     long = native("teacher", "deliberating", "120B · deliberating")
-    portable = {}
+    native_scores, portable = {}, {}
+
+    def comparisons(arm, fmt, pool):
+        references = [
+            ("120B · deliberating", long),
+            ("120B · direct", quick),
+        ]
+        if fmt == "Q4":
+            references.append(("Same edit · BF16", native_scores.get(arm)))
+        if arm != "joint":
+            references.append((f"Starting student · {fmt}", pool.get("joint")))
+        if arm in ("pathweak", "pathrandom"):
+            references.append((f"Integrated margin · {fmt}", pool.get("path")))
+        for title, ref in references:
+            if ref is None:
+                continue
+            hits, flips = pool[arm]
+            changes.append(
+                row(
+                    f"{ARMS[arm]} · {fmt}",
+                    title,
+                    *difference(hits, ref[0]),
+                    len(ref[1] - flips),
+                    len(flips - ref[1]),
+                )
+            )
+
     for arm, label in ARMS.items():
         original = native(model(SEED, arm), "direct", label + " · BF16")
+        if original is not None:
+            native_scores[arm] = original
+            comparisons(arm, "BF16", native_scores)
         path = folder(arm) / "complete.json"
         if not path.is_file():
             pending = path.with_name("answers.partial")
@@ -92,28 +121,7 @@ def results():
             )
         )
         portable[arm] = summarize(label + " · Q4", rows)
-        references = [
-            ("120B · deliberating", long),
-            ("120B · direct", quick),
-            ("Same edit · BF16", original),
-        ]
-        if arm != "joint":
-            references.append(("Starting student · Q4", portable.get("joint")))
-        if arm in ("pathweak", "pathrandom"):
-            references.append(("Integrated margin · Q4", portable.get("path")))
-        for title, ref in references:
-            if ref is None:
-                continue
-            hits, flips = portable[arm]
-            changes.append(
-                row(
-                    label,
-                    title,
-                    *difference(hits, ref[0]),
-                    len(ref[1] - flips),
-                    len(flips - ref[1]),
-                )
-            )
+        comparisons(arm, "Q4", portable)
     if (
         len({x["sha256"] for x in completed.values()}) != len(completed)
         or len({(x["parameters"], x["bytes"]) for x in completed.values()}) > 1
@@ -140,14 +148,17 @@ def results():
             " · ".join(progress),
             "",
         ]
-    if costs:
+    if changes:
         out += [
             "Lost and gained count individual successes relative to each reference. The 95% interval resamples whole projects 2,000 times for the paired difference in percentage points. The final two columns track reversals separately. The native BF16 and Q4 comparisons also change the inference engine and hardware.",
             "",
-            "| Q4 student | Reference | Lost | Gained | Change (pp) | 95% interval | Reversals lost | Reversals gained |",
+            "| Student | Reference | Lost | Gained | Change (pp) | 95% interval | Reversals lost | Reversals gained |",
             "|---|---|---:|---:|---:|---:|---:|---:|",
             *changes,
             "",
+        ]
+    if costs:
+        out += [
             "Each Q4_K_M file runs alone in its own server with one slot and four GB10 CPU threads. Peak is server resident memory. Median wall time per response includes prompt processing with caching available. Other workloads share the machine. Mac latency is unmeasured.",
             "",
             "| Student | Parameters | File bytes | Peak GiB | Output tokens | Median ms |",

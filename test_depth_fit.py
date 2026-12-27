@@ -11,7 +11,7 @@ import torch
 
 import depth_fit as study
 import transfer
-from depth_report import paired
+from depth_report import paired, stop_summary
 from host_snapshot import fingerprint
 from inquiry import write
 from relay_study import panel
@@ -52,6 +52,31 @@ class FitChecks(unittest.TestCase):
                 self.assertIn(train.marker, reload.requires)
                 for prefix in ("mcp-", "reasoning-guard-"):
                     self.assertIn(reload.marker, jobs[prefix + name].requires)
+
+    def test_stopping_across_identical_starts(self):
+        targets = panel(study.FINAL)
+        rows = [{"uid": q.uid, "answer": q.gold, "done": True} for q in targets]
+        self.assertEqual(stop_summary(rows), (288, 72, 72, 72, 0, 0, 0, 72, 72))
+        sixth = {}
+        for q in targets:
+            i, step, j = map(int, q.uid.split("-")[-3:])
+            if step == 6:
+                sixth[i, j] = q.gold
+        for r in rows:
+            i, step, j = map(int, r["uid"].split("-")[-3:])
+            if step == 5:
+                r["answer"] = sixth[i, j]
+        self.assertEqual(stop_summary(rows), (216, 72, 0, 0, 72, 72, 72, 72, 0))
+        for r in rows:
+            i, step, j = map(int, r["uid"].split("-")[-3:])
+            if step == 5:
+                r["answer"] = sixth[i, (j + 1) % 3] if i else ""
+                r["done"] = bool(i)
+        self.assertEqual(stop_summary(rows), (216, 72, 0, 0, 69, 0, 0, 72, 0))
+        with self.assertRaises(ValueError):
+            stop_summary(rows[::-1])
+        with self.assertRaises(ValueError):
+            stop_summary(rows[1:])
 
     def test_pairing(self):
         self.assertEqual(paired({1, 2, 4}, {1, 2, 5, 6})[:3], (2, 1, "+4.17"))
