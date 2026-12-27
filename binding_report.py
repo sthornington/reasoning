@@ -357,6 +357,8 @@ def results():
     from binding_margin_report import results as margins
     from binding_size_report import deployment
     from binding_tools import results as tools
+    from dispatch_report import results as evidence
+    from tool_names import report as aliases
 
     available = list(completed())
     doc = [
@@ -378,6 +380,8 @@ def results():
         joint(available)
         + costs(available)
         + tools(available)
+        + aliases()
+        + evidence()
         + deployment()
         + margins(available)
         + mapping(available)

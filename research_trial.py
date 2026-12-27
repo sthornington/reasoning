@@ -34,14 +34,17 @@ def cases():
             }
 
 
-def action(text, done):
+DEFAULT_VERBS = ("FACT", "WEB")
+
+
+def action(text, done, verbs=DEFAULT_VERBS):
     if not done:
         return ("invalid", "")
     parts = text.strip().split()
     if len(parts) == 2:
-        if parts[0] == "FACT" and parts[1] in TOPICS:
+        if parts[0] == verbs[0] and parts[1] in TOPICS:
             return ("facts", parts[1])
-        if parts[0] == "WEB" and parts[1] in MONTHS.values():
+        if parts[0] == verbs[1] and parts[1] in MONTHS.values():
             return ("web", parts[1])
     if re.fullmatch(r"(YES|NO) [0-9]{3} [0-9]+(?:\.[0-9]+)?", text.strip()):
         return ("answer", text.strip())
@@ -121,15 +124,26 @@ async def staged(engine, call, label, catalog):
     )
 
 
-async def assess(engine, call, label):
+async def assess(
+    engine, call, label, *, verbs=DEFAULT_VERBS, snapshot=None, include_staged=True
+):
+    if (
+        len(verbs) != 2
+        or len({*verbs, "YES", "NO"}) != 4
+        or not all(re.fullmatch("[A-Z]+", s) for s in verbs)
+    ):
+        raise ValueError("Ambiguous commands")
+    system = SYSTEM.replace("FACT", verbs[0]).replace("WEB", verbs[1])
     # Freeze references independently of the model's decisions. Only actual lookups enter the prompt.
     catalog = {key: await call("peak_event", month=key) for key in MONTHS.values()}
     items = list(cases())
+    if snapshot is not None and digest([items, catalog, CARDS, SYSTEM]) != snapshot:
+        raise RuntimeError("Public sources or tasks changed")
     for mode in ("independent", "supplied"):
         output = OUT / label / (mode + ".json")
         if output.exists():
             assert json.loads(output.read_text())["digest"] == digest(
-                [items, catalog, CARDS, SYSTEM]
+                [items, catalog, CARDS, system]
             )
             continue
         states = []
@@ -155,18 +169,18 @@ async def assess(engine, call, label):
             if not active:
                 break
             prompts = [
-                (SYSTEM, q["q"] + "\n" + s["history"] + "Next action?")
+                (system, q["q"] + "\n" + s["history"] + "Next action?")
                 for q, s in active
             ]
             predictions = engine.generate(prompts, 24)
             for (q, s), (text, _, done) in zip(active, predictions, strict=True):
-                kind, key = action(text, done)
+                kind, key = action(text, done, verbs)
                 if step == 0:
                     # Keep action classes for diagnosing a protocol failure. Never execute malformed calls.
                     s["first_action"] = kind if done else "cutoff"
                     if done and kind == "invalid":
                         verb = (text.strip().split() or [""])[0].upper()
-                        if verb in ("FACT", "WEB", "YES", "NO"):
+                        if verb in (*verbs, "YES", "NO"):
                             s["first_action"] = "malformed"
                 s["done"] = done
                 s["end"] = True
@@ -186,7 +200,7 @@ async def assess(engine, call, label):
                     s["history"] += record + "\n"
                     s["end"] = False
         write(
-            output, {"digest": digest([items, catalog, CARDS, SYSTEM]), "rows": states}
+            output, {"digest": digest([items, catalog, CARDS, system]), "rows": states}
         )
         print(
             label,
@@ -195,7 +209,8 @@ async def assess(engine, call, label):
             flush=True,
         )
 
-    await staged(engine, call, label, catalog)
+    if include_staged:
+        await staged(engine, call, label, catalog)
 
 
 def serve_engine(engine):

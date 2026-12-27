@@ -64,12 +64,18 @@ def config(model):
     }
 
 
-def run(model):
+def run(model, *, teacher=None):
+    if teacher is not None and (model != "teacher" or teacher.thinking):
+        raise ValueError("Expected the unmodified direct teacher")
     meta = config(model)
     if model == "teacher":
         if path_for(model).name != meta["model"]:
             raise RuntimeError("Teacher changed")
-        engine = LargeTeacher(context=1536, memory_fraction=0.695)
+        engine = (
+            teacher
+            if teacher is not None
+            else LargeTeacher(context=1536, memory_fraction=0.695)
+        )
         engine.thinking = True
         size = 24
     else:

@@ -127,6 +127,7 @@ def plan():
     from binding_portable import jobs as portable_jobs
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
+    from dispatch_study import job as evidence_job
     from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
     from operand_controls import jobs as operand_controls
@@ -144,6 +145,8 @@ def plan():
     from subtraction import jobs as sub_tasks
     from subtraction_check import job as recheck
     from subtraction_swap import job as swap
+    from tool_names import NAMES as commands
+    from tool_names import job as compare_commands
 
     # Put early teacher comparisons near the candidates they test. After round
     # one, alternate rolling panels with fixed studies, then continue on new data.
@@ -200,6 +203,12 @@ def plan():
                         )
                         if seed == SEEDS[0]:
                             fixed.extend(portable_jobs(seed, ("Q4_K_M",)))
+                            fixed.append(compare_commands(commands[1]))
+                            fixed.extend(portable_jobs(seed, ("Q6_K",)))
+                        if seed == SEEDS[0]:
+                            fixed.append(evidence_job(commands[1]))
+                            fixed.append(compare_commands("teacher"))
+                            fixed.append(evidence_job("teacher"))
                         fixed.append(margin_job(seed, varied=True))
                         fixed.extend(
                             head_edits(seed, ("varied", "constant", "relabel"))
@@ -209,8 +218,6 @@ def plan():
                         fixed.extend(
                             head_edits(seed, ("shift", "reverse", "energy", "sample"))
                         )
-                        if seed == SEEDS[0]:
-                            fixed.extend(portable_jobs(seed, ("Q6_K",)))
                         fixed.extend(
                             head_edits(
                                 seed, ("varfixed", "varshuffle", "plain", "unlocked")

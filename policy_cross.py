@@ -92,7 +92,9 @@ def score(items, rows):
     return result
 
 
-def run(model):
+def run(model, *, teacher=None):
+    if teacher is not None and (model != "teacher" or teacher.thinking):
+        raise ValueError("Expected the unmodified direct teacher")
     items = projects()
     folder = CROSS / model
     path = folder / "partial.json"
@@ -109,7 +111,7 @@ def run(model):
 
         if path_for("teacher").name != identity:
             raise ValueError("Different teacher")
-        engine = LargeTeacher(memory_fraction=0.695)
+        engine = teacher if teacher is not None else LargeTeacher(memory_fraction=0.695)
     else:
         engine, check = load_checked(model)
         if check != identity:

@@ -116,6 +116,45 @@ class ReasoningTests(unittest.TestCase):
             asyncio.run(assess(Solver(), fake, "solver"))
             asyncio.run(assess(Guesser(), fake, "guess"))
 
+            class Renamed(Solver):
+                def generate(self, prompts, budget):
+                    for system, question in prompts:
+                        if "Use B first" not in system or "FACT" in system:
+                            raise ValueError("Unexpected command prompt")
+                        before = system.replace(
+                            "Use B first", "Use FACT first"
+                        ).replace("A YYYY-MM", "WEB YYYY-MM")
+                        text, n, done = next(
+                            super().generate([(before, question)], budget)
+                        )
+                        yield text.replace("FACT ", "B ").replace("WEB ", "A "), n, done
+
+            snapshot = json.loads((Path(tmp) / "solver/independent.json").read_text())[
+                "digest"
+            ]
+            asyncio.run(
+                assess(
+                    Renamed(),
+                    fake,
+                    "alias",
+                    verbs=("B", "A"),
+                    snapshot=snapshot,
+                    include_staged=False,
+                )
+            )
+            data = json.loads((Path(tmp) / "alias/independent.json").read_text())
+            self.assertEqual(len(wins(data["rows"], paired=True)), 12)
+            self.assertNotEqual(data["digest"], snapshot)
+            with self.assertRaises(RuntimeError):
+                asyncio.run(
+                    assess(Renamed(), fake, "invalid-snapshot", snapshot="wrong")
+                )
+            with self.assertRaises(ValueError):
+                asyncio.run(
+                    assess(Renamed(), fake, "invalid-alias", verbs=("YES", "F"))
+                )
+            self.assertEqual(action("FACT Fir", True, ("B", "A"))[0], "invalid")
+
             class Malformed:
                 def generate(self, prompts, budget):
                     return [("FACT Missing", 3, True)] * len(prompts)
