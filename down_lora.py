@@ -2,6 +2,7 @@
 
 import math
 import random
+import re
 from contextlib import contextmanager
 
 import card_practice
@@ -426,6 +427,17 @@ def tools_won(data):
     return {(role, *v) for role in x.CONDITIONS for v in data[role]["wins"]}
 
 
+def allocated(key, resources):
+    runtime = folder(key) / "runtime.log"
+    if not runtime.exists():
+        return "–", "–"
+    log = runtime.read_text(errors="replace")
+    mb = re.findall(r"CUDA0\s+LoRA buffer size\s*=\s*([0-9.]+) MiB", log)
+    if len(mb) != 1 or e.buffers(log) != resources or not 0 < float(mb[0]) < 100:
+        raise ValueError("Unverified GPU allocation")
+    return mb[0], f"{sum(resources.values()) + float(mb[0]):,.2f}"
+
+
 def report():
     import held_rules as rules
     from followups import row
@@ -447,15 +459,28 @@ def report():
     for k, name in ARMS.items():
         if trained(k).exists():
             rec = checked(k)
-            time = "–"
+            time = adapter_mb = total_mb = "–"
             if tested(k).exists():
                 results[name] = validate(k)
+                adapter_mb, total_mb = allocated(k, read(tested(k))["data"]["buffers"])
                 time = f"{read(tested(k))['data']['seconds']:.2f}"
-            sizes.append(row(name, f"{rec['bytes']:,}", time))
+            sizes.append(row(name, f"{rec['bytes']:,}", adapter_mb, total_mb, time))
     trials = []
+    decisions = []
     costs = []
     for name, (logic, rule, tool) in results.items():
         won = tools_won(tool)
+        direct = logic["direct"]
+        decisions.append(
+            row(
+                name,
+                direct["right"],
+                direct["flip"],
+                direct["stable"],
+                len(direct["both"]),
+                logic["fixed"],
+            )
+        )
         trials.append(
             row(
                 name,
@@ -488,6 +513,12 @@ def report():
         "",
         "The [controlled LoRA test](ACTIVATIONS.md#can-a-small-down-projection-adapter-teach-a-checked-deduction) uses the same 98 verified final answers from the 120B teacher and intermediate targets derived by a deterministic checker. The copy control sees the digit targets in its training prompts. It receives the same unaided tests as the other arms. A valid table has four readable rows. Count tests correct rows supplied by the evaluator. Verified requires every intermediate step and the final choice to be right. Groups require four verified deductions. With longer deliberation on the original puzzles the teacher got 67 of 96 answers and 13 of 24 groups.",
         "",
+        "The next table concerns direct answers alone. Flip requires both answers when the intervention changes the solution, Stable requires both when it leaves the solution unchanged and All requires both pairs together. Fixed counts groups that received the same legal letter four times even though three different letters are required.",
+        "",
+        "| Model | Direct /96 | Flip /24 | Stable /24 | All /24 | Fixed /24 |",
+        "|---|---:|---:|---:|---:|---:|",
+        *decisions,
+        "",
         "| Model | Direct /96 | Rows /384 | Valid /96 | Tables /96 | Count /96 | Staged /96 | Verified /96 | Groups /24 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *trials,
@@ -498,10 +529,10 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *costs,
         "",
-        "Each fit trains 692,224 parameters across 26 layers. The runtime adapter stores 1,384,448 half-precision values including zero padding, in addition to the 1,254,497,184-byte base file. Seconds include batched generation for all three tests and supplied-state controls. Missing timing means the deployment test has yet to finish.",
+        "Each fit trains 692,224 parameters across 26 layers. The runtime adapter stores 1,384,448 half-precision values including zero padding, in addition to the 1,254,497,184-byte base file. GPU buffers include model, adapter, KV cache and compute allocations. Seconds include batched generation for all three tests and supplied-state controls. Missing timing means the deployment test has yet to finish.",
         "",
-        "| Adapter | Added bytes | Seconds |",
-        "|---|---:|---:|",
+        "| Adapter | Added bytes | Adapter MiB | GPU buffers MiB | Seconds |",
+        "|---|---:|---:|---:|---:|",
         *sizes,
         "",
     ]

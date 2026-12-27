@@ -4896,7 +4896,7 @@ On separate examples exchange a block of 256 channels in each layer between pair
 | Random block | 0.630 | -0.021 | 0.402 | 0.129 | 0.273 |
 | Answer sensitivity | 15.809 | 0.299 | 2.539 | 0.876 | 1.663 |
 
-Compared with the other nominated block on the same task, exchanging the source block reduced the card contrast more often in 6 of six groups. Subtracting the corresponding unrelated-card effect gives 6 of six. Exchanging the rule block reduced the net rule contrast more in 8 of eight whole maps, averaging three starts per map. These small panels are exploratory.
+Compared with the other nominated block on the same task, exchanging the source block reduced the card contrast more in 6 of 6 groups. Subtracting the corresponding unrelated-card effect gives 6 of 6. Exchanging the rule block reduced the net rule contrast more in 8 of 8 whole maps, averaging three starts per map. These small panels are exploratory.
 
 Delete the same block throughout the model. Count successes kept, lost and added compared with the intact 24 lookup pairs, 59 rule tokens and seven complete sets. An activation mask and physical removal produced identical logits for each block. These are first-token diagnostics on unencoded edits. The source file stays intact.
 
@@ -4941,6 +4941,42 @@ Staged scores the model's final answer. Verified also requires its entire table 
 | 120B direct | direct | 15 | 3 | 4 | 0 | – | 13 |
 | 120B direct | staged | 10 | 0 | 2 | 0 | – | 13 |
 | 120B direct | verified | 0 | 0 | 0 | 0 | – | 13 |
+
+## Can a rank-eight down-projection update teach deduction?
+
+The [controlled LoRA test](ACTIVATIONS.md#can-a-small-down-projection-adapter-teach-a-checked-deduction) uses the same 98 verified final answers from the 120B teacher and intermediate targets derived by a deterministic checker. The copy control sees the digit targets in its training prompts. It receives the same unaided tests as the other arms. A valid table has four readable rows. Count tests correct rows supplied by the evaluator. Verified requires every intermediate step and the final choice to be right. Groups require four verified deductions. With longer deliberation on the original puzzles the teacher got 67 of 96 answers and 13 of 24 groups.
+
+The next table concerns direct answers alone. Flip requires both answers when the intervention changes the solution, Stable requires both when it leaves the solution unchanged and All requires both pairs together.
+
+| Model | Direct /96 | Flip /24 | Stable /24 | All /24 |
+|---|---:|---:|---:|---:|
+| No adapter | 19 | 1 | 2 | 0 |
+| 120B short | 15 | 3 | 4 | 0 |
+| Rule block | 34 | 0 | 12 | 0 |
+| Random block | 30 | 0 | 10 | 0 |
+
+| Model | Direct /96 | Rows /384 | Valid /96 | Tables /96 | Count /96 | Staged /96 | Verified /96 | Groups /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| No adapter | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120B short | 15 | 19 | 96 | 0 | 80 | 10 | 0 | 0 |
+| Rule block | 34 | 18 | 96 | 0 | 5 | 17 | 0 | 0 |
+| Random block | 30 | 24 | 96 | 0 | 6 | 24 | 0 | 0 |
+
+Each full rule map requires 18 correct answers. Lookups require the exact calls, arguments, conclusion and citations. Lost and Added compare individual maps and tool trials with the unchanged base. Teacher lost compares lookup successes with the short-answer teacher. Reading provides both pieces of evidence.
+
+| Model | Rules /288 | Maps /16 | Lost | Added | Lookups /72 | Lost | Added | Teacher lost | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| No adapter | 262 | 9 | 0 | 0 | 40 | 0 | 0 | 4 | 13 |
+| 120B short | 150 | 0 | 9 | 0 | 8 | 36 | 4 | 0 | 19 |
+| Rule block | 261 | 7 | 3 | 1 | 40 | 6 | 6 | 5 | 21 |
+| Random block | 241 | 2 | 7 | 0 | 33 | 12 | 5 | 5 | 21 |
+
+Each fit trains 692,224 parameters across 26 layers. The runtime adapter stores 1,384,448 half-precision values including zero padding, in addition to the 1,254,497,184-byte base file. GPU buffers include model, adapter, KV cache and compute allocations. Seconds include batched generation for all three tests and supplied-state controls. Missing timing means the deployment test has yet to finish.
+
+| Adapter | Added bytes | Adapter MiB | GPU buffers MiB | Seconds |
+|---|---:|---:|---:|---:|
+| Rule block | 2,772,672 | 2.64 | 3,099.29 | 22.91 |
+| Random block | 2,772,672 | 2.64 | 3,099.29 | 22.38 |
 
 ## Why do logic decisions still fail?
 

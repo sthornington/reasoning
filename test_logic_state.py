@@ -32,6 +32,7 @@ class DeductionStages(unittest.TestCase):
         actor, result = self.run_case()
         self.assertEqual([len(x[2]) for x in actor.calls], [96, 384, 96, 96, 96, 96])
         self.assertEqual(result["rows"], 384)
+        self.assertEqual(result["fixed"], 0)
         self.assertEqual(result["counts"], 96)
         for key in ("direct", "verified", "staged", "reading"):
             self.assertEqual(len(result[key]["both"]), 24)
@@ -60,6 +61,13 @@ class DeductionStages(unittest.TestCase):
         self.assertEqual(result["staged"]["right"], 96)
         self.assertLess(result["verified"]["right"], 96)
         self.assertEqual(result["verified"]["right"], result["tables"])
+
+    def test_count_only_complete_fixed_choices(self):
+        for i, q in enumerate(self.panel):
+            self.answers[s.g.DIRECT, q.prompt] = q.choices[0] if i >= 4 else ""
+        _, result = self.run_case()
+        self.assertEqual(result["fixed"], 23)
+        self.assertEqual(result["direct"]["flip"], 0)
 
     def test_no_answer_in_query_and_control_order(self):
         for split in s.g.SPLITS:

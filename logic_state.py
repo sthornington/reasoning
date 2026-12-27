@@ -163,6 +163,10 @@ def execute(actor, qs):
     correct = {i for i in range(len(qs)) if sums[i] == keys[i]}
     cert = [a if i in tables & correct else "" for i, a in enumerate(answers)]
     return {
+        "fixed": sum(
+            direct[i] in qs[i].choices and len(set(direct[i : i + 4])) == 1
+            for i in range(0, len(qs), 4)
+        ),
         "valid": sum(all(r) for r in rows),
         "rows": sum(
             a == b

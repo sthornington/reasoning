@@ -28,6 +28,18 @@ With correct counts supplied, both chose the right holder 96 times. When given t
 
 [Wei and colleagues](https://arxiv.org/html/2612.32252v1) mined the large Lean formalization for exercises. They used 8,058 checked demonstrations from 4,139 theorems. For Qwen3.8-27B, the mean single-attempt success rate across four formal proof benchmarks rose from 15.41% to 34.50%. More attempts also reached a complete submission under the output limit. The study does not establish transfer to unaided puzzles or tool use. We can check each step of a deduction deterministically, test complete solutions separately from the format and measure losses on independent tool decisions.
 
+### Did LoRA improve deduction?
+
+**The higher score hides an almost constant answer within each group.** In the [rank-eight experiment](reports/cognition.md#can-a-rank-eight-down-projection-update-teach-deduction), we trained only the weights connected to each selected block of 256 channels. Both the mapped and random adapters gave the same letter to all four variants in 22 of 24 groups. The unmodified student did so in 17. Each group needs three different letters.
+
+| Placement | Direct answers /96 | Changing pairs /24 | Stable pairs /24 | Verified deductions /96 | Whole rule maps /16 | Tool decisions /72 |
+|---|---:|---:|---:|---:|---:|---:|
+| No adapter | 19 | 1 | 2 | 0 | 9 | 40 |
+| Rule block | 34 | 0 | 12 | 0 | 7 | 40 |
+| Random block | 30 | 0 | 10 | 0 | 2 | 33 |
+
+All 96 truth tables became readable after either fit. Neither adapter produced a fully correct table. The mapped placement preserved more of the earlier rule and tool performance than this one random placement. It still lost six successful tool trials and gained six others. The 2,772,672-byte adapter sits alongside the original student.
+
 ## Should we fit the scales after compression?
 
 **Fitting directly in the 2.08B model recovered more tool decisions than copying the same 52 vectors from its 2.69B donor.** The [controlled comparison](ACTIVATIONS.md#does-the-timing-of-the-scale-fit-matter) used identical training examples, batches, optimizer and 24 updates. We reused verified answers from the 120B teacher. All 2.08B files retained the same channel order and projections. Training all 52 vectors directly changed 146,400 values, with no increase in file size.

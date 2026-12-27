@@ -93,6 +93,7 @@ def screen():
     from portable_reasoning_report import results as standalone
     from prefix_interactions import report as joint_responses
     from prefix_report import report as premise_effects
+    from projection_fold import report as protected_reduction
     from quick_reasoning import report as short_comparison
     from reasoning_guard_report import results as guarded
     from record_swap import report as changed_records
@@ -307,6 +308,7 @@ def screen():
             *decision_sort(),
             *deduction_steps(),
             *down_updates(),
+            *protected_reduction(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

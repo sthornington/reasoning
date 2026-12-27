@@ -57,24 +57,31 @@ def project(original, saved, keep, refit):
     return result
 
 
-def code(t, layer, index, ids, edited):
+def code(t, layer, index, ids, edited, *, original=None):
     import numpy as np
 
+    if original is None:
+        original = b.WIDTH
     if index < 2:
-        return np.ascontiguousarray(t.data.reshape(b.WIDTH, -1)[ids[layer]])
+        return np.ascontiguousarray(t.data.reshape(original, -1)[ids[layer]])
     array = edited[layer][2].float().contiguous().cpu().numpy()
-    if array.shape != (b.f.HIDDEN, s.WIDTH):
+    if array.shape != (b.f.HIDDEN, ids.shape[1]):
         raise ValueError("Unexpected output projection")
     return b.f.pack(array)
 
 
 def export(g, parent, cfg, k, keep, edited):
+    return write_compact(g, parent, cfg, path(k), keep, edited, b.WIDTH, s.WIDTH)
+
+
+def write_compact(g, parent, cfg, dest, keep, edited, original, target):
     import torch
 
-    dest = path(k)
+    if keep.shape != (b.f.N, target) or not 0 < target < original:
+        raise ValueError("Inconsistent target width")
     tmp = dest.with_suffix(".partial")
     header, offsets = b.f.resized_directory(
-        parent, b.WIDTH, s.WIDTH, ("Q3_K",), cfg["bytes"]
+        parent, original, target, ("Q3_K",), cfg["bytes"]
     )
     targets = {
         name: (i, j) for i in range(b.f.N) for j, name in enumerate(b.f.o.names(i))
@@ -85,7 +92,11 @@ def export(g, parent, cfg, k, keep, edited):
         out.write(header)
         for t in parent.tensors:
             key = t.name
-            x = code(t, *targets[key], ids, edited) if key in targets else t.data
+            x = (
+                code(t, *targets[key], ids, edited, original=original)
+                if key in targets
+                else t.data
+            )
             b.f.write_at(out, offsets, key, x)
             hashes[key] = hashlib.sha256(x).digest()
     fresh = g.GGUFReader(str(tmp))
