@@ -28,14 +28,14 @@ def trained(seed, arm):
     return f"policy_{seed}_{arm}"
 
 
-def targets(examples, record, arm, device):
+def targets(examples, record, arm, device, *, initials=ACTIONS):
     import torch
     import torch.nn.functional as F
 
     rows = record["rows"]
     if [q.uid for q in examples] != [r["uid"] for r in rows]:
         raise ValueError("Unaligned action targets")
-    labels = torch.tensor([ACTIONS.index(q.gold[0]) for q in examples], device=device)
+    labels = torch.tensor([initials.index(q.gold[0]) for q in examples], device=device)
     logits = torch.tensor(
         [r["scores"] for r in rows], device=device, dtype=torch.float32
     )
@@ -51,7 +51,7 @@ def targets(examples, record, arm, device):
             # Random cyclic permutations preserve every gold-class distribution.
             order = list(range(len(rows)))
             rng = random.Random(711614)
-            for action in ACTIONS:
+            for action in initials:
                 ids = [i for i, q in enumerate(examples) if q.gold[0] == action]
                 rng.shuffle(ids)
                 for i, j in zip(ids, ids[1:] + ids[:1], strict=True):

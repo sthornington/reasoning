@@ -2,16 +2,23 @@
 
 from collections import Counter
 
+from dispatch_study import models as lookups
 from followups import checked, comparison, row, wins
 from policy_public import MODES, OUT, attention, label, verify
-from width_study import read
+from width_study import SEEDS, read
 
 
 def results(available):
     names = {"teacher": "120B direct"}
-    for name, title, seed in available:
-        if seed is None or name not in attention(seed):
-            continue
+    candidates = [
+        (name, title)
+        for name, title, seed in available
+        if seed is not None and name in attention(seed)
+    ]
+    candidates.extend(
+        (name, f"{title} · {seed}") for seed in SEEDS for name, title in lookups(seed)
+    )
+    for name, title in candidates:
         folder = OUT / label(name)
         if not (folder / "complete.json").exists():
             continue

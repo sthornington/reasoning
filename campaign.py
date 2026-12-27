@@ -127,7 +127,9 @@ def plan():
     from binding_portable import jobs as portable_jobs
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
+    from dispatch_study import edits as evidence_edits
     from dispatch_study import job as evidence_job
+    from dispatch_study import probe_job, source
     from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
     from operand_controls import jobs as operand_controls
@@ -205,8 +207,10 @@ def plan():
                             fixed.extend(portable_jobs(seed, ("Q4_K_M",)))
                             fixed.append(compare_commands(commands[1]))
                             fixed.extend(portable_jobs(seed, ("Q6_K",)))
+                        fixed.append(evidence_job(source(seed)))
+                        fixed.append(probe_job(seed))
+                        fixed.extend(evidence_edits(seed, ("soft", "keys", "gain")))
                         if seed == SEEDS[0]:
-                            fixed.append(evidence_job(commands[1]))
                             fixed.append(compare_commands("teacher"))
                             fixed.append(evidence_job("teacher"))
                         fixed.append(margin_job(seed, varied=True))
@@ -215,6 +219,9 @@ def plan():
                         )
 
                         fixed.extend(decision_checks(seed, early=True))
+                        fixed.extend(
+                            evidence_edits(seed, ("shuffled", "random", "weak"))
+                        )
                         fixed.extend(
                             head_edits(seed, ("shift", "reverse", "energy", "sample"))
                         )

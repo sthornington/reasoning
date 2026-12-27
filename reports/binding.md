@@ -233,16 +233,38 @@ We present each state independently. With no records the model should request a 
 
 | Model | Set | Card | Month | Read | All | Miss card | Miss month | Miss read | Miss all | Cut off |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2.45B source | Training | 0 | 0 | 0 | 0 | – | – | – | – | 0 |
-| 2.45B source | New wording | 0 | 0 | 0 | 0 | – | – | – | – | 0 |
+| 120B direct | Training | 44 | 2 | 0 | 0 | – | – | – | – | 0 |
+| 120B direct | New wording | 43 | 48 | 46 | 41 | – | – | – | – | 0 |
+| 2.45B source · 1917 | Training | 0 | 0 | 0 | 0 | 44 | 2 | 0 | 0 | 0 |
+| 2.45B source · 1917 | New wording | 0 | 0 | 0 | 0 | 43 | 48 | 46 | 41 | 0 |
+
+The teacher can give unreliable training guidance. In the one-token training pass its first token matched the expected action on 96/96 FACT, 12/96 WEB, 0/96 YES, 96/96 NO. The two panels differ in both content and wording. This comparison cannot isolate which difference mattered.
 
 First words on the new wording show which action the model tried, regardless of whether it supplied the right argument. Other includes unfinished answers. The first two states each have 96 prompts. The state with both records has 192.
 
 | Model | Evidence given | FACT | WEB | YES | NO | Other |
 |---|---|---:|---:|---:|---:|---:|
-| 2.45B source | Nothing | 0 | 0 | 0 | 96 | 0 |
-| 2.45B source | Card | 0 | 0 | 0 | 96 | 0 |
-| 2.45B source | Both | 0 | 0 | 0 | 192 | 0 |
+| 120B direct | Nothing | 96 | 0 | 0 | 0 | 0 |
+| 120B direct | Card | 0 | 96 | 0 | 0 | 0 |
+| 120B direct | Both | 0 | 0 | 94 | 98 | 0 |
+| 2.45B source · 1917 | Nothing | 0 | 0 | 0 | 96 | 0 |
+| 2.45B source · 1917 | Card | 0 | 0 | 0 | 96 | 0 |
+| 2.45B source · 1917 | Both | 0 | 0 | 0 | 192 | 0 |
+
+### Which attention heads help the model choose the next action?
+
+We select four heads in each of eight layers by the sensitivity of the average of the two tool contrasts. The second student uses the first student’s locations. Activation tests change the selected outputs by 20% in the predicted direction, reverse the change, or move it to random or weakly sensitive heads in the same layers. Predicted is the linear estimate on the training set, averaged over both tools.
+
+Card and Month measure changes in the log odds of starting that request versus answering when the request is needed, relative to the other two states. Positive values mean better separation. Parentheses give 95% bootstrap intervals across 32 new device families. These measurements do not establish successful tool use.
+
+| Intervention | Group | Predicted | Card | Month | Fitted parameters |
+|---|---|---:|---:|---:|---:|
+| Activation · 1917 | selected | +3.60 | +3.63 (+3.40 to +3.84) | -2.31 (-2.42 to -2.20) | – |
+| Activation · 1917 | random | -0.20 | -0.36 (-0.39 to -0.33) | -0.14 (-0.16 to -0.12) | – |
+| Activation · 1917 | weak | -0.02 | -0.09 (-0.13 to -0.04) | +0.11 (+0.09 to +0.13) | – |
+| Activation · 1917 | reverse | -3.60 | -3.08 (-3.19 to -2.98) | +0.31 (+0.28 to +0.34) | – |
+
+Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action.
 
 ## How much of the edit survives in a portable file?
 

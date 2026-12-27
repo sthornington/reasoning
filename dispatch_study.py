@@ -17,6 +17,26 @@ ROOT = WIDTH / "dispatch"
 ACTIONS = ("FACT", "WEB", "YES", "NO")
 COUNTS = {"fit": 48, "replicate": 32, "test": 48}
 LIMIT = 24
+ARMS = ("soft", "keys", "shuffled", "random", "weak", "gain")
+TITLES = (
+    "Mapped teacher",
+    "Mapped keys",
+    "Shuffled teacher",
+    "Random heads",
+    "Low sensitivity",
+    "Gain only",
+)
+
+
+def trained(seed, arm):
+    return f"lookup_{seed}_{arm}"
+
+
+def models(seed):
+    for arm, title in zip(ARMS, TITLES, strict=True):
+        yield trained(seed, arm), title
+
+
 RULES = {
     "fit": ("gauge", "wind speed", "wind log"),
     "replicate": ("device", "output", "meter reports"),
@@ -222,8 +242,20 @@ def run(name, engine=None):
             raise ValueError("Wrong teacher")
     else:
         engine, identity = load_checked(name)
+        if name.startswith("lookup_"):
+            from dispatch_fit import verify
+
+            verify(name, engine, identity)
     for tag in ("fit", "test"):
         evaluate(engine, name, tag, identity)
+    if name.startswith("lookup_"):
+        from width_eval import screen
+
+        marker = WIDTH / name / "screen.json"
+        if not marker.exists():
+            screen(name, (engine, identity))
+        if read(marker)["digest"] != identity:
+            raise ValueError("Different retention checkpoint")
     if name != "teacher" and fingerprint(engine.model) != identity:
         raise RuntimeError("Model changed")
     write(
@@ -242,11 +274,57 @@ def job(name):
         f"dispatch-{name}",
         ROOT / name / "complete.json",
         (*runner, "dispatch_study.py", name),
-        () if name == "teacher" else (LAB / name / "export.json",),
+        ()
+        if name == "teacher"
+        else (
+            LAB
+            / name
+            / ("dispatch.json" if name.startswith("lookup_") else "export.json"),
+        ),
     )
+
+
+def probe_job(seed):
+    from campaign import Work
+
+    deps = [ROOT / source(seed) / "complete.json"]
+    if seed != SEEDS[0]:
+        deps.append(ROOT / str(SEEDS[0]) / "scan.json")
+    return Work(
+        f"dispatch-scan-{seed}",
+        ROOT / str(seed) / "scan.json",
+        ("./torch-run", "dispatch_probe.py", str(seed)),
+        tuple(deps),
+    )
+
+
+def edits(seed, arms):
+    from campaign import Work
+    from policy_public import job as mcp
+
+    for arm in arms:
+        model = trained(seed, arm)
+        deps = [ROOT / str(seed) / "scan.json"]
+        if arm != "gain":
+            deps.append(ROOT / "teacher/supervision.json")
+        yield Work(
+            f"dispatch-fit-{model}",
+            LAB / model / "dispatch.json",
+            ("./torch-run", "dispatch_fit.py", str(seed), arm),
+            tuple(deps),
+        )
+        yield job(model)
+        yield mcp(model)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("name", choices=["teacher", *(source(s) for s in SEEDS)])
+    parser.add_argument(
+        "name",
+        choices=[
+            "teacher",
+            *(source(s) for s in SEEDS),
+            *(name for s in SEEDS for name, _ in models(s)),
+        ],
+    )
     run(parser.parse_args().name)

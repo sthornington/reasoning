@@ -128,11 +128,15 @@ def fit(
     action_loss=None,
     down_only=False,
     token_loss=None,
+    extra_adapters=(),
 ):
     import torch
     import torch.nn.functional as F
 
     params, merges = [], []
+    for pair, merge in extra_adapters:
+        params.extend(pair)
+        merges.append(merge)
     for layer in layers_of(engine) if adapter_layers is None else adapter_layers:
         projections = (
             [layer.mlp.down_proj]

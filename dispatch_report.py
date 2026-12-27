@@ -1,17 +1,29 @@
 """Score frozen evidence states separately from interactive MCP tests."""
 
+import random
 from collections import Counter
+from statistics import mean
 
 from binding import source
-from dispatch_study import ACTIONS, ROOT, outcomes, protocol
+from dispatch_fit import recipe
+from dispatch_probe import identity as meta
+from dispatch_study import ACTIONS, COUNTS, ROOT, examples, models, outcomes, protocol
 from infer import path_for
+from loop_tasks import puzzles
 from skills_probe import LAB
-from width_report import lost
+from teacher_report import paired_questions, scores
+from training_sets import sets
+from width_report import grounded, lost
+from width_study import ROOT as WIDTH
 from width_study import SEEDS, read
 
 
 def participants():
-    for name, label in [("teacher", "120B direct"), (source(SEEDS[0]), "2.45B source")]:
+    candidates = [("teacher", "120B direct")]
+    for seed in SEEDS:
+        candidates.append((source(seed), f"2.45B source · {seed}"))
+        candidates.extend((name, f"{title} · {seed}") for name, title in models(seed))
+    for name, label in candidates:
         marker = ROOT / name / "complete.json"
         if marker.exists():
             identity = (
@@ -24,14 +36,149 @@ def participants():
                 "tests": [protocol(k) for k in ("fit", "test")],
             }:
                 raise ValueError("Wrong decision experiment")
+            if name.startswith("lookup_"):
+                _, seed, arm = name.split("_")
+                if read(LAB / name / "dispatch.json") != recipe(int(seed), arm):
+                    raise ValueError("Wrong evidence edit")
             yield name, label, identity
+
+
+def supervision():
+    path = ROOT / "teacher/supervision.json"
+    if not path.exists():
+        return []
+    data = read(path)
+    if data["protocol"] != protocol("fit") or data["model"] != path_for("teacher").name:
+        raise ValueError("Wrong training task")
+    hits = Counter()
+    total = Counter()
+    for r, q in zip(data["rows"], examples("fit"), strict=True):
+        if q.uid != r["uid"]:
+            raise ValueError("Mismatched teacher examples")
+        action = q.gold.split()[0]
+        hits[action] += r["first"] == data["ids"][ACTIONS.index(action)]
+        total[action] += 1
+    return [
+        "The teacher can give unreliable training guidance. In the one-token training pass its first token matched the expected action on "
+        + ", ".join(f"{hits[a]}/{total[a]} {a}" for a in ACTIONS)
+        + ". The two panels differ in both content and wording. This comparison cannot isolate which difference mattered.",
+        "",
+    ]
+
+
+def summarize(changes):
+    card, month = zip(*changes, strict=True)
+    n = COUNTS["replicate"]
+    if len(card) != n:
+        raise ValueError("Wrong replication set")
+    rng = random.Random(7625)
+    intervals = []
+    for values in (card, month):
+        samples = sorted(sum(rng.choices(values, k=n)) / n for _ in range(2000))
+        intervals.append(
+            f"{mean(values):+.2f} ({samples[50]:+.2f} to {samples[-51]:+.2f})"
+        )
+    return " | ".join(intervals)
+
+
+def mapping(available):
+    rows = []
+    for seed in SEEDS:
+        path = ROOT / str(seed) / "scan.json"
+        if not path.exists():
+            continue
+        scan = read(path)
+        if scan["meta"] != meta(seed):
+            raise ValueError("Different replication protocol")
+        for arm, d in scan["arms"].items():
+            rows.append(
+                f"| Activation · {seed} | {arm} | {d['predicted']:+.2f} | {summarize(d['change'])} | – |"
+            )
+        for name, title, fp in available:
+            if not name.startswith(f"lookup_{seed}_"):
+                continue
+            record = read(LAB / name / "contrast.json")
+            if record["digest"] != fp:
+                raise ValueError("Wrong physical edit")
+            diff = [
+                [b - a for a, b in zip(before, after, strict=True)]
+                for before, after in zip(
+                    scan["baseline"], record["scores"], strict=True
+                )
+            ]
+            rows.append(
+                f"| Weight | {title} | – | {summarize(diff)} | {record['trained']:,} |"
+            )
+    if not rows:
+        return []
+    return [
+        "### Which attention heads help the model choose the next action?",
+        "",
+        "We select four heads in each of eight layers by the sensitivity of the average of the two tool contrasts. The second student uses the first student’s locations. Activation tests change the selected outputs by 20% in the predicted direction, reverse the change, or move it to random or weakly sensitive heads in the same layers. Predicted is the linear estimate on the training set, averaged over both tools.",
+        "",
+        "Card and Month measure changes in the log odds of starting that request versus answering when the request is needed, relative to the other two states. Positive values mean better separation. Parentheses give 95% bootstrap intervals across 32 new device families. These measurements do not establish successful tool use.",
+        "",
+        "| Intervention | Group | Predicted | Card | Month | Fitted parameters |",
+        "|---|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action.",
+        "",
+    ]
+
+
+def retention(available):
+    rows, references = [], {}
+    problems = sets()["dev"]
+    questions = puzzles("fresh")
+    for name, title, fp in available:
+        if name == "teacher":
+            continue
+        seed = int(name.split("_")[1])
+        folder = WIDTH / name
+        record = read(folder / "screen.json")
+        metrics = read(folder / "fresh.json")
+        tests = [
+            scores(read(folder / "previous.json"), problems),
+            grounded(folder / "decisions.json", "dev"),
+            paired_questions(questions, scores(metrics, questions))[0],
+        ]
+        if record["digest"] != fp or [sum(t.values()) for t in tests] != [
+            record[k] for k in ("reason", "archive", "pairs")
+        ]:
+            raise ValueError("Retention data mismatch")
+        if name == source(seed):
+            references[seed] = tests
+        values = [
+            v
+            for a, b in zip(references[seed], tests, strict=True)
+            for v in (sum(b.values()), lost(a, b))
+        ]
+        rows.append(
+            f"| {title} | {record['parameters'] / 1e9:.3f} | {record['bytes'] / 1e9:.3f} | "
+            + " | ".join(map(str, values))
+            + f" | {metrics['single_ms']:.1f} | {metrics['peak_gib']:.2f} |"
+        )
+    if len(rows) == len(references):
+        return []
+    return [
+        "### What does changing the lookup policy cost?",
+        "",
+        "Lost counts individual successes of the unedited student that the edit breaks. Routes require both variants. These are development checks, with latency for a single-token answer and peak GPU allocation during the route screen on GB10.",
+        "",
+        "| Model | B params | GB | Reason / 283 | Lost | Archive / 120 | Lost | Routes / 320 | Lost | ms | GiB |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
 
 
 def results():
     rows = []
     actions = []
     references = {}
-    for name, label, identity in participants():
+    available = list(participants())
+    for name, label, identity in available:
         for split, title in (("fit", "Training"), ("test", "New wording")):
             data = read(ROOT / name / (split + ".json"))
             if data["model"] != identity:
@@ -84,10 +231,13 @@ def results():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        *supervision(),
         "First words on the new wording show which action the model tried, regardless of whether it supplied the right argument. Other includes unfinished answers. The first two states each have 96 prompts. The state with both records has 192.",
         "",
         "| Model | Evidence given | FACT | WEB | YES | NO | Other |",
         "|---|---|---:|---:|---:|---:|---:|",
         *actions,
         "",
+        *mapping(available),
+        *retention(available),
     ]
