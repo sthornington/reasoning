@@ -50,6 +50,77 @@ def comparison(a, b, split):
     return len(a - b), len(b - a), f"{mean(values):+.2f}", interval(values)
 
 
+def training_changes(split, direct, long):
+    """Partition the teacher's actual training targets, including exclusions."""
+    if split == "fit":
+        from relay_edit import matched
+
+        labels = matched(direct, long)
+        used = {
+            q.prompt
+            for q, target in zip(panel(split), labels["direct"], strict=True)
+            if target is not None
+        }
+    elif split == "depth_fit":
+        from depth_fit import matched
+
+        used = {r["user"] for r in matched(direct, long)["key"]}
+    else:
+        raise ValueError("Only audit the training panels")
+
+    counts = {}
+    for q, a, b in zip(panel(split), direct, long, strict=True):
+        stage = (
+            "Two tables"
+            if split == "fit"
+            else f"Six tables · step {q.uid.split('-')[-2]}"
+        )
+        totals = counts.setdefault(stage, [0] * 8)
+        totals[6] += a["tokens"]
+        totals[7] += b["tokens"]
+        x, y = a["answer"], b["answer"]
+        if q.prompt not in used:
+            column = 5
+        elif x == y == q.gold:
+            column = 0
+        elif y == q.gold:
+            column = 1
+        elif x == q.gold:
+            column = 2
+        else:
+            column = 3 if x == y else 4
+        totals[column] += 1
+    if sum(sum(v[:5]) for v in counts.values()) != len(used):
+        raise ValueError("Audit does not match the fitted sample")
+    return counts
+
+
+def supervision_audit():
+    rows = []
+    for split in ("fit", "depth_fit"):
+        modes = ("direct", "deliberating")
+        if not all(path("teacher", split, m).is_file() for m in modes):
+            continue
+        responses = [
+            check(read(path("teacher", split, m)), path_for("teacher").name, split, m)
+            for m in modes
+        ]
+        for title, values in training_changes(split, *responses).items():
+            rows.append(row(title, *values))
+    if not rows:
+        return []
+    return [
+        "### Which training answers does deliberation change?",
+        "",
+        "These are training targets from the same 120B teacher. A correction turns a wrong direct answer into a right one. A regression does the reverse. The next two columns separate identical mistakes from different mistakes. Teacher fits exclude a prompt if either reply fails to finish with a single uppercase letter. Generated token totals include excluded replies. These counts measure the quality and cost of supervision. Transfer requires independent student tests.",
+        "",
+        "| Training task | Both right | Corrections | Regressions | Same mistake | Different mistakes | Excluded | Direct tokens | Deliberating tokens |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def mechanism(title, state, site, results):
     same = results[site + "_same"]
     change = results[site + "_change"]
@@ -211,6 +282,7 @@ def results():
             *contrasts,
             "",
         ]
+    out += supervision_audit()
     out += [
         "### What moves when the intermediate state changes?",
         "",

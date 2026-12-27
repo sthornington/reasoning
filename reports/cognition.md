@@ -257,9 +257,11 @@ Lost counts pairs the student missed against the teacher in each mode. These tes
 | Panel | Model | Right | Pairs | All | Invalid | Cut | Lost, direct | Lost, deliberating |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Training | 120B direct | 174/384 | 44/192 | 0/48 | 0 | 0 | – | – |
-| New wording | Starting model · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
-| New wording | Key, exchange · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
-| New wording | Key, ordinary · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
+| Training | 120B deliberating | 384/384 | 192/192 | 48/48 | 0 | 0 | – | – |
+| New wording | 120B direct | 104/192 | 24/96 | 0/24 | 0 | 0 | – | – |
+| New wording | Starting model · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | 0 | – |
+| New wording | Key, exchange · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | 0 | – |
+| New wording | Key, ordinary · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | 0 | – |
 | Three steps | Starting model · 1917 | 122/128 | 58/64 | 13/16 | 0 | 0 | – | – |
 | Three steps | Key, exchange · 1917 | 122/128 | 58/64 | 11/16 | 2 | 0 | – | – |
 | Three steps | Key, ordinary · 1917 | 127/128 | 63/64 | 15/16 | 0 | 0 | – | – |
@@ -272,6 +274,14 @@ Each comparison counts complete pairs gained or lost by X against Y. The 95% int
 | 1917 | New wording | Key, exchange | Key, ordinary | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Three steps | Key, exchange | Starting model | 4 | 4 | +0.00 | -6.25 to +7.81 |
 | 1917 | Three steps | Key, exchange | Key, ordinary | 1 | 6 | -7.81 | -15.62 to -1.56 |
+
+### Which training answers does deliberation change?
+
+These are training targets from the same 120B teacher. A correction turns a wrong direct answer into a right one. A regression does the reverse. The next two columns separate identical mistakes from different mistakes. Teacher fits exclude a prompt if either reply fails to finish with a single uppercase letter. Generated token totals include excluded replies. These counts measure the quality and cost of supervision. Transfer requires independent student tests.
+
+| Training task | Both right | Corrections | Regressions | Same mistake | Different mistakes | Excluded | Direct tokens | Deliberating tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Two tables | 174 | 210 | 0 | 0 | 0 | 0 | 768 | 51699 |
 
 ### What moves when the intermediate state changes?
 

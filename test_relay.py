@@ -13,6 +13,38 @@ from skills_probe import digest
 
 
 class RelayTests(unittest.TestCase):
+    def test_teacher_changes_match_filtered_targets_and_count_all_tokens(self):
+        from relay_report import training_changes
+
+        for split in ("fit", "depth_fit"):
+            qs = panel(split)
+            quick = [
+                {"uid": q.uid, "answer": q.gold, "done": True, "tokens": 2} for q in qs
+            ]
+            slow = [dict(r, tokens=10) for r in quick]
+            indices = [
+                i for i, q in enumerate(qs) if split == "fit" or q.uid.endswith("-2-0")
+            ]
+            repair, loss, same, other, cut, invalid = indices[:6]
+            for i in (repair, loss, same, other):
+                wrong = sorted(set(qs[i].options) - {qs[i].gold})
+                if i != loss:
+                    quick[i]["answer"] = wrong[0]
+                if i != repair:
+                    slow[i]["answer"] = wrong[int(i == other)]
+            quick[cut].update(done=False, answer="")
+            slow[invalid].update(answer="AA")
+            data = training_changes(split, quick, slow)
+            n = 384 if split == "fit" else 96
+            self.assertEqual(
+                next(iter(data.values())), [n - 6, 1, 1, 1, 1, 2, n * 2, n * 10]
+            )
+            self.assertEqual(sum(r[0] for r in data.values()), len(qs) - 6)
+            with self.assertRaises(ValueError):
+                training_changes(split, quick[::-1], slow)
+        with self.assertRaises(ValueError):
+            training_changes("test", quick, slow)
+
     def test_output_failures_cost_whole_pairs(self):
         from relay_report import comparison, scores
 
