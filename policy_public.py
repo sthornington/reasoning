@@ -18,9 +18,24 @@ from width_study import SEEDS, read
 MODES = ("independent", "supplied", "staged")
 
 
+def attention(seed):
+    from binding import export, source
+
+    return (source(seed), export(seed, "guard"), export(seed, "paired"))
+
+
+def marker(model):
+    if any(model in attention(seed) for seed in SEEDS):
+        from binding import ROOT as directory
+    else:
+        directory = ROOT
+    return directory / model / "complete.json"
+
+
 def models(seed):
     return (
         student(seed),
+        *attention(seed),
         trained(seed, "soft"),
         trained(seed, "keys"),
         trained(seed, "shuffled"),
@@ -35,7 +50,7 @@ def label(model):
 
 def verify(model):
     current = read(LAB / model / "export.json")["digest"]
-    if current != read(ROOT / model / "complete.json")["model"]:
+    if current != read(marker(model))["model"]:
         raise ValueError("Different checkpoint")
     return current
 
@@ -97,7 +112,7 @@ def job(model):
         OUT / label(model) / "complete.json",
         (".local/research-tools/bin/python", "-u", "policy_public.py", model),
         (
-            ROOT / model / "complete.json",
+            marker(model),
             *(OUT / "teacher" / f"{mode}.json" for mode in MODES),
         ),
     )

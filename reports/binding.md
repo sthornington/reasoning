@@ -13,7 +13,9 @@ Each setting has 32 new families. First and second refer to the position of the 
 | Selected heads · 1917 | 31 | 31 | 18 | 30 | 30 | 18 | 16 | 2 | 13 | 14 | 2 | 13 | 0 |
 | Arithmetic projection · 1917 | 31 | 32 | 21 | 30 | 31 | 21 | 20 | 1 | 10 | 10 | 1 | 11 | 0 |
 | Half step · 1917 | 31 | 24 | 26 | 31 | 24 | 26 | 18 | 8 | 6 | 11 | 9 | 5 | 0 |
+| Half projection · 1917 | 30 | 26 | 26 | 30 | 25 | 25 | 18 | 7 | 7 | 12 | 8 | 6 | 0 |
 | Permuted projection · 1917 | 31 | 31 | 16 | 30 | 30 | 16 | 14 | 2 | 14 | 15 | 2 | 17 | 0 |
+| Teacher contrasts · 1917 | 25 | 15 | 24 | 24 | 14 | 18 | 5 | 18 | 13 | 24 | 26 | 13 | 0 |
 | Low sensitivity · 1917 | 31 | 4 | 17 | 21 | 4 | 12 | 3 | 28 | 17 | 25 | 28 | 14 | 0 |
 | Low sensitivity + refit · 1917 | 31 | 30 | 26 | 10 | 29 | 7 | 6 | 3 | 22 | 23 | 3 | 16 | 0 |
 
@@ -30,9 +32,15 @@ Gains and losses compare each edit with the unedited 2.45B source. Intervals res
 | Half step · 1917 · read | 9 | 0 | +28.1 | +12.5 to +43.8 |
 | Half step · 1917 · subtract | 7 | 1 | +18.8 | +3.1 to +34.4 |
 | Half step · 1917 · all | 13 | 0 | +40.6 | +25.0 to +56.2 |
+| Half projection · 1917 · read | 10 | 0 | +31.2 | +15.6 to +46.9 |
+| Half projection · 1917 · subtract | 5 | 0 | +15.6 | +3.1 to +28.1 |
+| Half projection · 1917 · all | 13 | 0 | +40.6 | +25.0 to +56.2 |
 | Permuted projection · 1917 · read | 15 | 0 | +46.9 | +31.2 to +62.5 |
 | Permuted projection · 1917 · subtract | 4 | 8 | -12.5 | -34.4 to +9.4 |
 | Permuted projection · 1917 · all | 11 | 2 | +28.1 | +9.4 to +46.9 |
+| Teacher contrasts · 1917 · read | 1 | 2 | -3.1 | -12.5 to +6.2 |
+| Teacher contrasts · 1917 · subtract | 0 | 2 | -6.2 | -15.6 to +0.0 |
+| Teacher contrasts · 1917 · all | 1 | 1 | +0.0 | -9.4 to +9.4 |
 | Low sensitivity · 1917 · read | 2 | 13 | -34.4 | -56.2 to -12.5 |
 | Low sensitivity · 1917 · subtract | 4 | 12 | -25.0 | -46.9 to -3.1 |
 | Low sensitivity · 1917 · all | 3 | 5 | -6.2 | -21.9 to +9.4 |
@@ -49,7 +57,9 @@ Gains and losses compare each edit with the unedited 2.45B source. Intervals res
 | Selected heads · 1917 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 24 | 23 | 19 | 41 | 77 | 0 |
 | Arithmetic projection · 1917 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 24 | 23 | 19 | 52 | 92 | 0 |
 | Half step · 1917 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 24 | 23 | 19 | 53 | 91 | 0 |
+| Half projection · 1917 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 24 | 23 | 19 | 51 | 100 | 0 |
 | Permuted projection · 1917 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 24 | 23 | 19 | 36 | 81 | 0 |
+| Teacher contrasts · 1917 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 24 | 23 | 19 | 51 | 99 | 0 |
 | Low sensitivity · 1917 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 24 | 23 | 19 | 0 | 34 | 0 |
 | Low sensitivity + refit · 1917 | 0 | 0 | 27 | 0 | 0 | 0 | 0 | 24 | 23 | 19 | 0 | 13 | 0 |
 
@@ -66,9 +76,15 @@ Gains and losses compare each edit with the unedited 2.45B source. Intervals res
 | Half step · 1917 · read | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Half step · 1917 · subtract | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Half step · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Half projection · 1917 · read | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Half projection · 1917 · subtract | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Half projection · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Permuted projection · 1917 · read | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Permuted projection · 1917 · subtract | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Permuted projection · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Teacher contrasts · 1917 · read | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Teacher contrasts · 1917 · subtract | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Teacher contrasts · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Low sensitivity · 1917 · read | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Low sensitivity · 1917 · subtract | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Low sensitivity · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
@@ -87,7 +103,9 @@ This independent check was specified after the ticket and hiking results. On a f
 | Selected heads · 1917 | 37 | 36 | 31 | 5 | 4 | 16 | 43 | 43 | 0 |
 | Arithmetic projection · 1917 | 37 | 21 | 20 | 9 | 3 | 27 | 39 | 44 | 0 |
 | Half step · 1917 | 37 | 23 | 20 | 9 | 4 | 27 | 39 | 43 | 0 |
+| Half projection · 1917 | 37 | 9 | 9 | 10 | 1 | 38 | 38 | 46 | 0 |
 | Permuted projection · 1917 | 33 | 35 | 28 | 4 | 3 | 19 | 44 | 44 | 0 |
+| Teacher contrasts · 1917 | 33 | 0 | 0 | 14 | 0 | 47 | 34 | 47 | 0 |
 | Low sensitivity · 1917 | 30 | 11 | 11 | 3 | 1 | 36 | 45 | 46 | 0 |
 | Low sensitivity + refit · 1917 | 30 | 0 | 0 | 22 | 0 | 47 | 26 | 47 | 0 |
 
@@ -104,9 +122,15 @@ Each change is relative to the same seed’s unedited 2.45B model. The explorato
 | Half step · 1917 · single | 19 | 0 | +39.6 | +25.0 to +54.2 |
 | Half step · 1917 · both | 2 | 1 | +2.1 | -4.2 to +10.4 |
 | Half step · 1917 · all | 4 | 0 | +8.3 | +2.1 to +16.7 |
+| Half projection · 1917 · single | 8 | 0 | +16.7 | +6.2 to +27.1 |
+| Half projection · 1917 · both | 2 | 0 | +4.2 | +0.0 to +10.4 |
+| Half projection · 1917 · all | 1 | 0 | +2.1 | +0.0 to +6.2 |
 | Permuted projection · 1917 · single | 27 | 0 | +56.2 | +41.7 to +70.8 |
 | Permuted projection · 1917 · both | 2 | 6 | -8.3 | -20.8 to +2.1 |
 | Permuted projection · 1917 · all | 3 | 0 | +6.2 | +0.0 to +14.6 |
+| Teacher contrasts · 1917 · single | 0 | 1 | -2.1 | -6.2 to +0.0 |
+| Teacher contrasts · 1917 · both | 7 | 1 | +12.5 | +2.1 to +22.9 |
+| Teacher contrasts · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Low sensitivity · 1917 · single | 11 | 1 | +20.8 | +8.3 to +33.3 |
 | Low sensitivity · 1917 · both | 2 | 7 | -10.4 | -22.9 to +2.1 |
 | Low sensitivity · 1917 · all | 1 | 0 | +2.1 | +0.0 to +6.2 |
@@ -124,7 +148,9 @@ These are reused development cases. Lost counts successes of the 2.45B model tha
 | Selected heads · 1917 | 2.448 | 4.895 | 5.19 | 34.4 | 0 | 77 | 94 | 22 | 84 | 6 | 260 | 13 |
 | Arithmetic projection · 1917 | 2.448 | 4.895 | 5.19 | 34.5 | 77 | 6 | 100 | 8 | 87 | 4 | 267 | 6 |
 | Half step · 1917 | 2.448 | 4.895 | 5.19 | 34.4 | 32 | 45 | 102 | 7 | 86 | 4 | 267 | 6 |
+| Half projection · 1917 | 2.448 | 4.895 | 5.19 | 34.3 | 80 | 3 | 102 | 2 | 85 | 4 | 270 | 3 |
 | Permuted projection · 1917 | 2.448 | 4.895 | 5.19 | 34.6 | 1 | 76 | 91 | 21 | 89 | 1 | 264 | 9 |
+| Teacher contrasts · 1917 | 2.448 | 4.895 | 5.19 | 34.8 | 85 | 3 | 105 | 2 | 85 | 4 | 269 | 4 |
 | Low sensitivity · 1917 | 2.243 | 4.486 | 4.71 | 31.5 | 0 | 77 | 84 | 43 | 10 | 80 | 159 | 116 |
 | Low sensitivity + refit · 1917 | 2.243 | 4.486 | 4.71 | 31.5 | 3 | 74 | 75 | 39 | 13 | 80 | 192 | 83 |
 
@@ -136,9 +162,40 @@ On the earlier [museum order checks](reports/operands.md), Switch requires both 
 | Selected heads · 1917 | 115 | 121 | 110 | 112 | 12 |
 | Arithmetic projection · 1917 | 116 | 58 | 55 | 57 | 0 |
 | Half step · 1917 | 116 | 63 | 60 | 60 | 0 |
+| Half projection · 1917 | 117 | 16 | 13 | 16 | 0 |
 | Permuted projection · 1917 | 115 | 117 | 108 | 108 | 11 |
+| Teacher contrasts · 1917 | 117 | 5 | 4 | 5 | 0 |
 | Low sensitivity · 1917 | 105 | 106 | 84 | 95 | 2 |
 | Low sensitivity + refit · 1917 | 126 | 48 | 48 | 48 | 0 |
+
+## Do the edits preserve research tool use?
+
+Each model uses the same [two-source MCP tasks](reports/cognition.md) and the same frozen USGS records. Independent requires the model to request an exhibit card from the facts database, look up a month, compare the measurement and cite both records. Supplied provides both records. In Staged, the controller chooses the tools and the model supplies the arguments and a final yes or no. Only the independent test measures the entire process.
+
+Card, Month and Decisions are out of 24. Pairs require correct decisions under both comparisons on the same evidence. The last two columns count pairs solved only by the teacher or only by that student.
+
+| Mode | Model | Card | Month | Decisions | Pairs / 12 | Teacher only | Student only |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Independent | 120B direct | 24 | 22 | 16 | 5 | — | — |
+| Independent | 2.45B source · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Arithmetic projection · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Teacher contrasts · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Supplied | 120B direct | Given | Given | 18 | 6 | — | — |
+| Supplied | 2.45B source · 1917 | Given | Given | 12 | 0 | 6 | 0 |
+| Supplied | Arithmetic projection · 1917 | Given | Given | 12 | 0 | 6 | 0 |
+| Supplied | Teacher contrasts · 1917 | Given | Given | 12 | 0 | 6 | 0 |
+| Staged | 120B direct | 0 | 0 | 0 | 0 | — | — |
+| Staged | 2.45B source · 1917 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Staged | Arithmetic projection · 1917 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Staged | Teacher contrasts · 1917 | 1 | 1 | 1 | 0 | 0 | 0 |
+
+The first action separates tool selection from argument correctness. Card and Month here count syntactically accepted requests, even if for the wrong record. Early answers lack the required evidence. Malformed means a recognized action word with invalid syntax or arguments. Other includes unrecognized and empty responses. Earlier teacher runs did not record this diagnostic.
+
+| Model | Card | Month | Early answer | Malformed | Other | Cut off |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.45B source · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Arithmetic projection · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Teacher contrasts · 1917 | 0 | 0 | 24 | 0 | 0 | 0 |
 
 ## How much of the edit survives in a portable file?
 
@@ -148,11 +205,59 @@ These sizes are measured on disk in decimal GB. The percentage compares the proj
 
 | Format | Source GB | Projection GB | Fraction of native | Tests finished |
 |---|---:|---:|---:|---:|
-| BF16 | 4.903 | 4.903 | 100.2% | 0 / 2 |
+| BF16 | 4.903 | 4.903 | 100.2% | 2 / 2 |
 | Q4 K M | 1.552 | 1.552 | 31.7% | 0 / 2 |
 | Q6 K | 2.016 | 2.016 | 41.2% | 0 / 2 |
 
-The queued comparison includes BF16, Q4_K_M and Q6_K. No portable run has finished yet.
+The last seven columns give correct / previously correct lost. BF16 is compared with the original PyTorch run for the same model. Each quantized file is compared with its own BF16 GGUF. The first four scores require whole families. GiB sums logged CUDA model, key and value cache, and compute buffers. This excludes other allocations and is distinct from peak memory. A dash means the runtime did not report all three. Time is median end-to-end latency on ten single one-token routing requests with prompt caching enabled.
+
+| File | Params B | GB | GiB | ms | Tickets 32 | Budgets 32 | Ferry 48 | Hiking 192 | Reason 283 | Archive 120 | Routes 320 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source · BF16 | 2.448 | 4.903 | 5.40 | 31.7 | 6 / 0 | 0 / 0 | 0 / 0 | 76 / 2 | 104 / 0 | 86 / 3 | 271 / 1 |
+| Projection · BF16 | 2.448 | 4.903 | 5.40 | 30.6 | 21 / 0 | 0 / 0 | 3 / 0 | 76 / 1 | 100 / 1 | 87 / 0 | 266 / 1 |
+
+At the same precision, how many successes does the projection gain / lose relative to the unedited source?
+
+| File | Tickets | Budgets | Ferry | Hiking | Reason | Archive | Routes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Projection · BF16 | 15 / 0 | 0 / 0 | 3 / 0 | 4 / 4 | 4 / 8 | 2 / 1 | 3 / 8 |
+
+Families the 120B teacher solved that the portable model missed
+
+| File | Tickets | Budgets | Ferry |
+|---|---:|---:|---:|
+| Source · BF16 | 23 | 19 | 47 |
+| Projection · BF16 | 10 | 19 | 44 |
+
+## Does the teacher’s confidence about the operation transfer?
+
+Starting again from the 2.45B source, we compare the answers for first only, second only and both. For each pair we measure how strongly the 120B teacher prefers the correct digit at the first position where the answers differ. If the first digit is shared, both models receive it. We reverse the instruction on the same numbers to distinguish following the instruction from preferring a particular number.
+
+On 384 training prompts we measure how each of 832 attention heads affects each preference. A regularized linear fit aims to close shortfalls relative to the teacher. We give changes in the shared preference for one number a quarter of the weight of changes that follow the instruction. Three penalties discourage disturbances to arithmetic, routing and archive answers. All edits use the same total length of the vector of head gain changes.
+
+Fixed target replaces every teacher margin with six log units. Shuffled targets permutes the teacher scores between number triples while preserving the role of each comparison. Separate fits gives the two components equal weight. No preservation omits the three penalties. The source already received earlier teacher training. These controls test the added information from this particular set of teacher scores.
+
+On 64 different number triples in 32 families we check whether the preferred digit switches correctly in both directions. A, B and AB mean use the first amount, the second or both. All requires all three pairs. The last three columns show the average correct minus competing digit logit across both directions. These are restricted comparisons. Only the free answers above can establish transfer beyond these choices.
+
+| Intervention | A vs B | A vs AB | B vs AB | All / 64 | A vs B gap | A vs AB gap | B vs AB gap |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Source · 1917 | 22 | 3 | 27 | 1 | +1.62 | +0.98 | +3.32 |
+| Teacher contrasts · 1917 · activation | 23 | 0 | 27 | 0 | +1.53 | +0.52 | +3.19 |
+| Teacher contrasts · 1917 · weights | 24 | 0 | 28 | 0 | +1.54 | +0.48 | +3.22 |
+| Fixed target · 1917 · activation | 22 | 0 | 24 | 0 | +1.38 | +0.55 | +2.82 |
+| Shuffled targets · 1917 · activation | 23 | 0 | 30 | 0 | +1.63 | +0.63 | +3.26 |
+| Separate fits · 1917 · activation | 23 | 0 | 29 | 0 | +1.53 | +0.48 | +3.30 |
+| No preservation · 1917 · activation | 26 | 0 | 33 | 0 | +1.81 | +0.71 | +3.70 |
+
+These forecasts use training data. Before and predicted count triples passing all three comparisons out of 128. The last three columns are predicted root mean square changes in mean correct token log probability. Smaller changes indicate better local preservation. Check actual gains and losses in the deployment and earlier skills tables.
+
+| Edit | Before | Predicted | Inventory | Routing | Archive |
+|---|---:|---:|---:|---:|---:|
+| Teacher contrasts · 1917 | 125 | 127 | 0.004 | 0.000 | 0.000 |
+| Fixed target · 1917 | 125 | 128 | 0.004 | 0.000 | 0.000 |
+| Shuffled targets · 1917 | 125 | 127 | 0.004 | 0.000 | 0.000 |
+| Separate fits · 1917 | 125 | 127 | 0.004 | 0.000 | 0.000 |
+| No preservation · 1917 | 125 | 127 | 0.100 | 0.019 | 0.009 |
 
 ## From activation changes to weight edits
 
@@ -179,7 +284,9 @@ Every export must leave its source fingerprint unchanged after rollback. We veri
 | Selected heads · 1917 | +0.01 | +0.09 | +0.39 | +1.80 (+1.47 to +2.14) |
 | Arithmetic projection · 1917 | +0.01 | +0.09 | +0.53 | +1.83 (+1.51 to +2.14) |
 | Half step · 1917 | +0.01 | +0.07 | +0.36 | +1.47 (+1.20 to +1.73) |
+| Half projection · 1917 | +0.01 | +0.07 | +0.37 | +1.21 (+1.00 to +1.42) |
 | Permuted projection · 1917 | +0.01 | +0.09 | +0.47 | +1.85 (+1.52 to +2.19) |
+| Teacher contrasts · 1917 | +0.00 | -0.03 | +0.02 | +0.33 (+0.23 to +0.45) |
 | Low sensitivity · 1917 | -0.28 | -1.46 | -1.76 | -0.36 (-0.86 to +0.17) |
 | Low sensitivity + refit · 1917 | -0.00 | -0.10 | -0.32 | -0.23 (-0.37 to -0.10) |
 

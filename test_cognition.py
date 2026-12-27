@@ -115,6 +115,23 @@ class ReasoningTests(unittest.TestCase):
         ):
             asyncio.run(assess(Solver(), fake, "solver"))
             asyncio.run(assess(Guesser(), fake, "guess"))
+
+            class Malformed:
+                def generate(self, prompts, budget):
+                    return [("FACT Missing", 3, True)] * len(prompts)
+
+            asyncio.run(assess(Malformed(), fake, "invalid"))
+            for name, expected in (
+                ("solver", "facts"),
+                ("guess", "answer"),
+                ("invalid", "malformed"),
+            ):
+                saved = json.loads((Path(tmp) / name / "independent.json").read_text())
+                self.assertEqual(
+                    [r["first_action"] for r in saved["rows"]], [expected] * 24
+                )
+                if name != "solver":
+                    self.assertFalse(any(r["history"] for r in saved["rows"]))
             for mode in ("independent", "supplied", "staged"):
                 data = json.loads((Path(tmp) / "solver" / (mode + ".json")).read_text())
                 self.assertEqual(len(wins(data["rows"], paired=True)), 12)

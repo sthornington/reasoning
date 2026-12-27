@@ -161,6 +161,13 @@ async def assess(engine, call, label):
             predictions = engine.generate(prompts, 24)
             for (q, s), (text, _, done) in zip(active, predictions, strict=True):
                 kind, key = action(text, done)
+                if step == 0:
+                    # Keep action classes for diagnosing a protocol failure. Never execute malformed calls.
+                    s["first_action"] = kind if done else "cutoff"
+                    if done and kind == "invalid":
+                        verb = (text.strip().split() or [""])[0].upper()
+                        if verb in ("FACT", "WEB", "YES", "NO"):
+                            s["first_action"] = "malformed"
                 s["done"] = done
                 s["end"] = True
                 if kind == "answer":

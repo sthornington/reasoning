@@ -354,7 +354,9 @@ def joint(available):
 
 
 def results():
+    from binding_margin_report import results as margins
     from binding_size_report import deployment
+    from binding_tools import results as tools
 
     available = list(completed())
     doc = [
@@ -375,7 +377,9 @@ def results():
     doc += (
         joint(available)
         + costs(available)
+        + tools(available)
         + deployment()
+        + margins(available)
         + mapping(available)
         + protection()
     )

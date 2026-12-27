@@ -123,6 +123,7 @@ def plan():
     from binding import edits as head_edits
     from binding import jobs as binding_jobs
     from binding_joint import jobs as joint_jobs
+    from binding_margin import job as margin_job
     from binding_portable import jobs as portable_jobs
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
@@ -135,6 +136,8 @@ def plan():
     from policy_budget import jobs as budget_jobs
     from policy_cross import job as cross_job
     from policy_intervention import jobs as policy_scan
+    from policy_public import attention as attention_models
+    from policy_public import job as public_test
     from redistribute import LARGER
     from redistribute import jobs as protection_tasks
     from rolling_study import next_panel
@@ -189,13 +192,22 @@ def plan():
                         fixed.extend(joint_jobs(seed))
                         fixed.extend(head_edits(seed, ("placebo", "light")))
                         if seed == SEEDS[0]:
-                            fixed.extend(portable_jobs(seed, ("BF16", "Q4_K_M")))
+                            fixed.extend(portable_jobs(seed, ("BF16",)))
+                        fixed.append(margin_job(seed))
+                        fixed.extend(head_edits(seed, ("paired",)))
+                        fixed.extend(
+                            public_test(name) for name in attention_models(seed)
+                        )
+                        if seed == SEEDS[0]:
+                            fixed.extend(portable_jobs(seed, ("Q4_K_M",)))
+                        fixed.extend(head_edits(seed, ("constant", "relabel")))
                         fixed.extend(decision_checks(seed, early=True))
                         fixed.extend(
                             head_edits(seed, ("shift", "reverse", "energy", "sample"))
                         )
                         if seed == SEEDS[0]:
                             fixed.extend(portable_jobs(seed, ("Q6_K",)))
+                        fixed.extend(head_edits(seed, ("plain", "unlocked")))
                     if (
                         comparison.key == f"eval-policy_{seed}_hard"
                         and seed == SEEDS[0]
