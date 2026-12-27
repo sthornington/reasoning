@@ -18,12 +18,11 @@ NEEDS = {
 }
 
 
-def summary(rows):
+def summary(rows, items=None):
+    qs = e.questions() if items is None else items
     sets = {}
     for k in e.NEEDS:
-        part = [
-            (q, r) for q, r in zip(e.questions(), rows, strict=True) if q["need"] == k
-        ]
+        part = [(q, r) for q, r in zip(qs, rows, strict=True) if q["need"] == k]
         if len(part) != 24:
             raise ValueError("Incomplete evidence panel")
         first, sufficient, correct, minimal, cut = [

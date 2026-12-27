@@ -1794,6 +1794,7 @@ The live deadline allows 768 tokens per reply, with space reserved for the answe
 | Size | Edit | Pairs /112 | Wins /24 | MiB | Seconds |
 |---|---|---:|---:|---:|---:|
 | 3.22B | Full update | 67 | 16 | 3,961 | 433.9 |
+| 3.22B | Activation fit | 66 | 16 | 3,961 | 424.2 |
 
 Kept, Lost and New follow exact source successes at the same width. Missed counts 120B teacher successes absent from the edited model. The last two columns restrict losses and gains to teacher successes.
 
@@ -1807,6 +1808,14 @@ Kept, Lost and New follow exact source successes at the same width. Missed count
 | 3.22B | Full update | Riddles | 1 | 4 | 1 | 0 | 3 | 10 | 0 | 3 |
 | 3.22B | Full update | Grid rule | 5 | 5 | 4 | 1 | 1 | 1 | 1 | 1 |
 | 3.22B | Full update | Switch game | 23 | 16 | 16 | 7 | 0 | 8 | 7 | 0 |
+| 3.22B | Activation fit | Arithmetic | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| 3.22B | Activation fit | Ordering | 14 | 13 | 13 | 1 | 0 | 3 | 1 | 0 |
+| 3.22B | Activation fit | Coordinates | 15 | 16 | 15 | 0 | 1 | 0 | 0 | 1 |
+| 3.22B | Activation fit | Corrections | 16 | 15 | 15 | 1 | 0 | 1 | 1 | 0 |
+| 3.22B | Activation fit | Logic | 0 | 1 | 0 | 0 | 1 | 13 | 0 | 1 |
+| 3.22B | Activation fit | Riddles | 1 | 2 | 1 | 0 | 1 | 12 | 0 | 1 |
+| 3.22B | Activation fit | Grid rule | 5 | 3 | 2 | 3 | 1 | 2 | 2 | 1 |
+| 3.22B | Activation fit | Switch game | 23 | 16 | 15 | 8 | 1 | 8 | 8 | 1 |
 
 ## Does sorting preserve a rule learned before compression?
 
@@ -2244,6 +2253,117 @@ Each of 96 starts requires six answers across two equivalent corrections. The la
 | Sort nineteen | 491 | 58 | 62 | 56 | 53 | 22 | 3 |
 | Q3 sort seven | 506 | 70 | 68 | 65 | 59 | 16 | 6 |
 | Q3 sort nineteen | 527 | 74 | 78 | 74 | 68 | 7 | 6 |
+
+## Does the selected ordering transfer to unfamiliar records and rules?
+
+The [comparison plan](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) fixes the selected nineteen layers and two random groups of nineteen in advance. The Q3 files use the same number of bits in each layer. Mixed sort seven changes both the grouping and the precision. Each budget is in tokens per reply. Direct answers have 24 tokens. Deliberation has 768. Rows appear as the files finish.
+
+### Can the model request a new record and use it?
+
+Twelve new exhibits have new identifiers, cards and months from another year. Each test uses the same frozen USGS results and a separate local card index. Each exhibit has two comparison directions. Request counts correct first web calls when the card is present. Answer also requires the right result, identifier and value with no redundant call.
+
+The next five columns count complete pairs out of twelve. Web, Catalog and Both identify the missing sources. Read supplies everything. Joint requires both Web and Read for the same exhibit. Cut counts replies that hit the limit across 96 questions. No question sends benchmark content to an external source.
+
+| Limit | File | Request /24 | Answer /24 | Web | Read | Joint | Catalog | Both | Cut |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Trained Q4 | 23 | 22 | 10 | 7 | 6 | 0 | 0 | 0 |
+| 24 | Q3 selected nineteen | 20 | 20 | 8 | 12 | 8 | 0 | 0 | 24 |
+| 24 | Q3 original order | 1 | 1 | 0 | 11 | 0 | 0 | 0 | 2 |
+| 24 | Q3 sort all | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| 24 | Q3 random nineteen A | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| 24 | Q3 random nineteen B | 1 | 1 | 0 | 12 | 0 | 0 | 0 | 0 |
+| 24 | Mixed sort seven | 23 | 21 | 9 | 5 | 5 | 0 | 0 | 1 |
+
+### Which rule successes survive on sixteen new maps?
+
+Each of 48 starting positions needs six correct answers across two stopping points and three versions of the map. A complete map requires all eighteen answers. No external evidence is available. Kept, Lost and New compare starts with trained Q4. Missed counts starts solved by the 120B teacher and lost by this file under the same deadline.
+
+| Limit | File | Answers /288 | Starts /48 | Maps /16 | Cut | Kept | Lost | New | Missed |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Trained Q4 | 252 | 29 | 2 | 0 | 29 | 0 | 0 | – |
+| 24 | Q3 selected nineteen | 259 | 34 | 6 | 0 | 26 | 3 | 8 | – |
+| 24 | Q3 original order | 261 | 33 | 5 | 0 | 27 | 2 | 6 | – |
+| 24 | Q3 sort all | 248 | 30 | 4 | 0 | 25 | 4 | 5 | – |
+| 24 | Q3 random nineteen A | 252 | 31 | 5 | 0 | 27 | 2 | 4 | – |
+| 24 | Q3 random nineteen B | 239 | 26 | 2 | 0 | 21 | 8 | 5 | – |
+| 24 | Mixed sort seven | 220 | 20 | 1 | 0 | 19 | 10 | 1 | – |
+
+### Do the selected nineteen layers beat random placements?
+
+Read each row from the named reference to the selected nineteen. The differences are percentage points of complete web or reading pairs, or six-answer starts. Exploratory 95% intervals resample the twelve exhibits or the sixteen maps 2,000 times. A zero observed difference still leaves uncertainty about new cases.
+
+| Limit | Panel | Reference | Kept | Lost | New | Change | 95% interval |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 24 | Web | Trained Q4 | 7 | 3 | 1 | -16.67 | -50.00 to +16.67 |
+| 24 | Read only | Trained Q4 | 7 | 0 | 5 | +41.67 | +16.67 to +66.67 |
+| 24 | Maps | Trained Q4 | 26 | 3 | 8 | +10.42 | +0.00 to +22.92 |
+| 24 | Web | Q3 original order | 0 | 0 | 8 | +66.67 | +41.67 to +91.67 |
+| 24 | Read only | Q3 original order | 11 | 0 | 1 | +8.33 | +0.00 to +25.00 |
+| 24 | Maps | Q3 original order | 31 | 2 | 3 | +2.08 | -6.25 to +10.42 |
+| 24 | Web | Q3 sort all | 0 | 0 | 8 | +66.67 | +41.67 to +91.67 |
+| 24 | Read only | Q3 sort all | 12 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 24 | Maps | Q3 sort all | 29 | 1 | 5 | +8.33 | -2.08 to +20.83 |
+| 24 | Web | Q3 random nineteen A | 0 | 0 | 8 | +66.67 | +41.67 to +91.67 |
+| 24 | Read only | Q3 random nineteen A | 12 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 24 | Maps | Q3 random nineteen A | 29 | 2 | 5 | +6.25 | -4.17 to +18.75 |
+| 24 | Web | Q3 random nineteen B | 0 | 0 | 8 | +66.67 | +41.67 to +91.67 |
+| 24 | Read only | Q3 random nineteen B | 12 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 24 | Maps | Q3 random nineteen B | 25 | 1 | 9 | +16.67 | +2.08 to +33.33 |
+| 24 | Web | Mixed sort seven | 7 | 2 | 1 | -8.33 | -33.33 to +16.67 |
+| 24 | Read only | Mixed sort seven | 5 | 0 | 7 | +58.33 | +33.33 to +83.33 |
+| 24 | Maps | Mixed sort seven | 19 | 1 | 15 | +29.17 | +18.75 to +41.67 |
+
+### Which source decisions did the students lose?
+
+Each row compares the same twelve pairs under the same starting evidence. A correct guess without obtaining required evidence fails. New counts answers the reference missed.
+
+| Limit | Reference | File | Missing | Kept | Lost | New |
+|---:|---|---|---|---:|---:|---:|
+| 24 | Trained Q4 | Q3 selected nineteen | Catalog and web | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 selected nineteen | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 selected nineteen | Web | 7 | 3 | 1 |
+| 24 | Trained Q4 | Q3 selected nineteen | Read only | 7 | 0 | 5 |
+| 24 | Trained Q4 | Q3 original order | Catalog and web | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 original order | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 original order | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Q3 original order | Read only | 7 | 0 | 4 |
+| 24 | Trained Q4 | Q3 sort all | Catalog and web | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 sort all | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 sort all | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Q3 sort all | Read only | 7 | 0 | 5 |
+| 24 | Trained Q4 | Q3 random nineteen A | Catalog and web | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 random nineteen A | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 random nineteen A | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Q3 random nineteen A | Read only | 7 | 0 | 5 |
+| 24 | Trained Q4 | Q3 random nineteen B | Catalog and web | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 random nineteen B | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 random nineteen B | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Q3 random nineteen B | Read only | 7 | 0 | 5 |
+| 24 | Trained Q4 | Mixed sort seven | Catalog and web | 0 | 0 | 0 |
+| 24 | Trained Q4 | Mixed sort seven | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Mixed sort seven | Web | 9 | 1 | 0 |
+| 24 | Trained Q4 | Mixed sort seven | Read only | 5 | 2 | 0 |
+
+### How much memory and generation time did each file use?
+
+Reported GPU buffers include weights, cache and compute. Seconds sum timed generation calls on the GB10. Different numbers of tool turns and output tokens affect timing. The separate data services and model startup are excluded.
+
+| Limit | Panel | File | Bytes | Model MiB | Total MiB | Seconds |
+|---:|---|---|---:|---:|---:|---:|
+| 24 | Sources | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.52 |
+| 24 | Sources | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 3.95 |
+| 24 | Sources | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 3.90 |
+| 24 | Sources | Q3 sort all | 1,858,489,248 | 1,764.9 | 3,689.8 | 2.86 |
+| 24 | Sources | Q3 random nineteen A | 1,858,489,248 | 1,764.9 | 3,689.8 | 2.74 |
+| 24 | Sources | Q3 random nineteen B | 1,858,489,248 | 1,764.9 | 3,689.8 | 2.92 |
+| 24 | Sources | Mixed sort seven | 1,858,286,496 | 1,764.7 | 3,689.6 | 4.61 |
+| 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
+| 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
+| 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
+| 24 | Maps | Q3 sort all | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.12 |
+| 24 | Maps | Q3 random nineteen A | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
+| 24 | Maps | Q3 random nineteen B | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.17 |
+| 24 | Maps | Mixed sort seven | 1,858,286,496 | 1,764.7 | 3,689.6 | 5.12 |
 
 ## Why do logic decisions still fail?
 

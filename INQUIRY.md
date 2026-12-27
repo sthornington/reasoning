@@ -2,6 +2,24 @@
 
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
+## Does the sorting result survive fresh tests?
+
+We [fixed the layer groups and comparison rules](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) before running the new files. The [new evidence test](reports/cognition.md#can-the-model-request-a-new-record-and-use-it) changes all twelve exhibit names, cards, months and events. The [unaided rule test](reports/cognition.md#which-rule-successes-survive-on-sixteen-new-maps) changes all sixteen maps. These are fresh instances of familiar tasks. The table shows the 24-token direct tests.
+
+| File | Requests /24 | Grounded answers /24 | Web pairs /12 | Reading pairs /12 | Rule sets /48 | Whole maps /16 |
+|---|---:|---:|---:|---:|---:|---:|
+| Trained Q4 | 23 | 22 | 10 | 7 | 29 | 2 |
+| Q3 selected nineteen | 20 | 20 | 8 | 12 | 34 | 6 |
+| Q3 original order | 1 | 1 | 0 | 11 | 33 | 5 |
+| Q3 sort all | 0 | 0 | 0 | 12 | 30 | 4 |
+| Q3 random nineteen A | 0 | 0 | 0 | 12 | 31 | 5 |
+| Q3 random nineteen B | 1 | 1 | 0 | 12 | 26 | 2 |
+| Mixed sort seven | 23 | 21 | 9 | 5 | 20 | 1 |
+
+**Layer placement mattered for fetching a missing observation.** With the card supplied, the selected nineteen-layer file solved eight pairs against zero for either random placement. Each pair requires both opposite comparisons, the right record and the exact measurement. It retained seven of the trained file’s ten pairs and gained one. When both sources were missing, it timed out on all 24 questions. No student completed a pair requiring catalog retrieval.
+
+The selected file gained eight complete rule sets over trained Q4 and lost three. It also missed two successes from random placement A and one from B. That fails the [joint comparison](reports/cognition.md#do-the-selected-nineteen-layers-beat-random-placements) even though the totals rose. Against original order it gained just one net set. On the new evidence test, GPU buffers measured 3,690 MiB and generation took 3.95 seconds, compared with 3,961 MiB and 5.52 seconds for trained Q4. Different call sequences affect these timings.
+
 ## Sorting changed whether the student asks for evidence
 
 We [organized the weights directly](ACTIVATIONS.md#which-layers-decide-whether-to-request-a-missing-observation). On the 3.22B trained student, we changed the output of each feed-forward layer in turn and measured how that affected the decision to request a missing observation. We then changed the precision of seven down projections. Layers 2, 10 and 12 received four bits. Layers 4, 5, 7 and 8 received two. The rest kept three. These are nominal bit widths and layers start at zero.
