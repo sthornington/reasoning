@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 03:42 UTC-05:00, **city-order-operand_1917_keys** was running or queued. The last dispatch had 78 completed steps, 70 eligible including the current step, and 342 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 03:57 UTC-05:00, **build-bind_1917_half** was running or queued. The last dispatch had 101 completed steps, 73 eligible including the current step, and 369 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 ## Does narrowing preserve previous successes?
 

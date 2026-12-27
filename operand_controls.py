@@ -156,6 +156,10 @@ def run(name):
         check_order(engine, name, identity)
     execute(engine, name, "cross", crossed(), 48)
     if name == "teacher":
+        from binding_eval import teacher
+
+        teacher(engine)
+    if name == "teacher":
         engine.thinking = True
     else:
         configure(engine)

@@ -32,6 +32,7 @@ Each set has 48 projects. Each score through All requires both variants correct,
 | Teacher probabilities · 1917 | 47 | 48 | 1 | 0 | 1 | 48 | 1 | 47 | 0 | 0 | 0 |
 | Key · 1917 | 43 | 34 | 44 | 47 | 46 | 48 | 41 | 43 | 28 | 17 | 0 |
 | Within-label shuffle · 1917 | 45 | 48 | 8 | 18 | 3 | 48 | 2 | 45 | 1 | 0 | 0 |
+| Teacher choice · 1917 | 19 | 29 | 44 | 46 | 4 | 48 | 0 | 19 | 0 | 23 | 0 |
 | Key, smaller step · 1917 | 41 | 37 | 43 | 44 | 36 | 48 | 29 | 41 | 23 | 13 | 0 |
 | Probabilities, larger step · 1917 | 47 | 48 | 1 | 0 | 0 | 48 | 0 | 47 | 0 | 0 | 0 |
 | Combined directions · 1917 | 43 | 47 | 33 | 37 | 9 | 48 | 7 | 43 | 7 | 1 | 0 |
@@ -47,6 +48,7 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | Teacher probabilities · 1917 | 94 | 2 | 0 | 0 | 0 |
 | Key · 1917 | 90 | 2 | 4 | 0 | 0 |
 | Within-label shuffle · 1917 | 92 | 2 | 1 | 1 | 0 |
+| Teacher choice · 1917 | 51 | 0 | 45 | 0 | 0 |
 | Key, smaller step · 1917 | 87 | 2 | 7 | 0 | 0 |
 | Probabilities, larger step · 1917 | 94 | 2 | 0 | 0 | 0 |
 | Combined directions · 1917 | 89 | 2 | 5 | 0 | 0 |
@@ -61,6 +63,7 @@ The first six columns count teacher successes missed by each student. The final 
 | Teacher probabilities · 1917 | 1 | 0 | 4 | 7 | 1 | 1 | 1 | 12 | 0 |
 | Key · 1917 | 5 | 14 | 0 | 1 | 5 | 0 | 35 | 12 | 27 |
 | Within-label shuffle · 1917 | 3 | 0 | 4 | 7 | 3 | 1 | 2 | 12 | 1 |
+| Teacher choice · 1917 | 25 | 19 | 0 | 7 | 25 | 1 | 0 | 8 | 0 |
 | Key, smaller step · 1917 | 6 | 11 | 0 | 3 | 6 | 1 | 25 | 11 | 23 |
 | Probabilities, larger step · 1917 | 1 | 0 | 4 | 7 | 1 | 1 | 0 | 12 | 0 |
 | Combined directions · 1917 | 5 | 1 | 1 | 7 | 5 | 1 | 7 | 12 | 7 |
@@ -75,6 +78,9 @@ Gains and losses describe the first method relative to the second. The intervals
 | Probabilities vs key · retrieved · 1917 | 0 | 40 | -83.3 | -93.8 to -72.9 |
 | Probabilities vs key · withheld · 1917 | 4 | 0 | +8.3 | +2.1 to +16.7 |
 | Probabilities vs key · all · 1917 | 0 | 28 | -58.3 | -72.9 to -43.8 |
+| Probabilities vs teacher choice · retrieved · 1917 | 1 | 0 | +2.1 | +0.0 to +6.2 |
+| Probabilities vs teacher choice · withheld · 1917 | 28 | 0 | +58.3 | +43.8 to +72.9 |
+| Probabilities vs teacher choice · all · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Probabilities vs shuffle · retrieved · 1917 | 1 | 2 | -2.1 | -8.3 to +4.2 |
 | Probabilities vs shuffle · withheld · 1917 | 2 | 0 | +4.2 | +0.0 to +10.4 |
 | Probabilities vs shuffle · all · 1917 | 0 | 1 | -2.1 | -6.2 to +0.0 |
@@ -102,6 +108,7 @@ Gains and losses describe the first method relative to the second. The intervals
 | Teacher probabilities · 1917 | 0 | 27 | 45 | 41 | 7 | 48 | 0 | 0 | 0 | 23 | 0 |
 | Key · 1917 | 8 | 0 | 48 | 48 | 33 | 48 | 8 | 8 | 0 | 86 | 0 |
 | Within-label shuffle · 1917 | 5 | 7 | 47 | 47 | 22 | 48 | 2 | 5 | 2 | 73 | 0 |
+| Teacher choice · 1917 | 0 | 7 | 48 | 48 | 7 | 48 | 0 | 0 | 0 | 71 | 0 |
 | Key, smaller step · 1917 | 7 | 0 | 48 | 48 | 31 | 48 | 6 | 7 | 0 | 85 | 0 |
 | Probabilities, larger step · 1917 | 0 | 48 | 46 | 22 | 1 | 48 | 0 | 0 | 0 | 0 | 0 |
 | Combined directions · 1917 | 4 | 7 | 48 | 48 | 24 | 48 | 2 | 4 | 2 | 66 | 0 |
@@ -117,6 +124,7 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | Teacher probabilities · 1917 | 16 | 0 | 80 | 0 | 0 |
 | Key · 1917 | 29 | 0 | 66 | 0 | 1 |
 | Within-label shuffle · 1917 | 18 | 0 | 71 | 6 | 1 |
+| Teacher choice · 1917 | 17 | 0 | 78 | 0 | 1 |
 | Key, smaller step · 1917 | 24 | 0 | 70 | 0 | 2 |
 | Probabilities, larger step · 1917 | 19 | 0 | 76 | 0 | 1 |
 | Combined directions · 1917 | 25 | 0 | 70 | 0 | 1 |
@@ -131,6 +139,7 @@ The first six columns count teacher successes missed by each student. The final 
 | Teacher probabilities · 1917 | 48 | 21 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Key · 1917 | 40 | 48 | 0 | 0 | 40 | 0 | 8 | 0 | 0 |
 | Within-label shuffle · 1917 | 43 | 41 | 0 | 0 | 43 | 0 | 2 | 0 | 2 |
+| Teacher choice · 1917 | 48 | 41 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Key, smaller step · 1917 | 41 | 48 | 0 | 0 | 41 | 0 | 6 | 0 | 0 |
 | Probabilities, larger step · 1917 | 48 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Combined directions · 1917 | 44 | 41 | 0 | 0 | 44 | 0 | 2 | 0 | 2 |
@@ -145,6 +154,9 @@ Gains and losses describe the first method relative to the second. The intervals
 | Probabilities vs key · retrieved · 1917 | 0 | 8 | -16.7 | -27.1 to -6.2 |
 | Probabilities vs key · withheld · 1917 | 0 | 8 | -16.7 | -27.1 to -6.2 |
 | Probabilities vs key · all · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Probabilities vs teacher choice · retrieved · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Probabilities vs teacher choice · withheld · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Probabilities vs teacher choice · all · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Probabilities vs shuffle · retrieved · 1917 | 0 | 2 | -4.2 | -10.4 to +0.0 |
 | Probabilities vs shuffle · withheld · 1917 | 0 | 5 | -10.4 | -18.8 to -2.1 |
 | Probabilities vs shuffle · all · 1917 | 0 | 2 | -4.2 | -10.4 to +0.0 |
@@ -190,6 +202,9 @@ Seek requires both lookups on irrelevant reports. Read requires two correct choi
 | Key · 1917 | Seek | 153 | 0 | -13.3 | -77.3 | +10.2 |
 | Key · 1917 | Read | 218 | 11 | +26.6 | +7.8 | -20.3 |
 | Key · 1917 | Both | 123 | 0 | +8.6 | -63.3 | -8.6 |
+| Within-label shuffle · 1917 | Seek | 167 | 2 | -24.2 | -61.7 | -7.0 |
+| Within-label shuffle · 1917 | Read | 141 | 0 | +89.8 | +2.3 | -10.2 |
+| Within-label shuffle · 1917 | Both | 75 | 0 | +47.7 | -47.7 | -5.5 |
 
 Each digit tells whether the corresponding change was applied, in request, condition and option order. The first group uses cold and warm measurements. The second uses day and night. Each column counts up to 16 projects.
 
@@ -219,6 +234,14 @@ Each digit tells whether the corresponding change was applied, in request, condi
 | Key · 1917 | 101 | 16 | 16 | 16 | 16 | 15 | 15 |
 | Key · 1917 | 110 | 0 | 16 | 0 | 0 | 16 | 0 |
 | Key · 1917 | 111 | 0 | 16 | 0 | 4 | 15 | 4 |
+| Within-label shuffle · 1917 | 000 | 15 | 3 | 2 | 16 | 2 | 2 |
+| Within-label shuffle · 1917 | 001 | 12 | 0 | 0 | 16 | 0 | 0 |
+| Within-label shuffle · 1917 | 010 | 10 | 3 | 1 | 13 | 5 | 2 |
+| Within-label shuffle · 1917 | 011 | 8 | 0 | 0 | 9 | 0 | 0 |
+| Within-label shuffle · 1917 | 100 | 16 | 16 | 16 | 16 | 16 | 16 |
+| Within-label shuffle · 1917 | 101 | 16 | 16 | 16 | 16 | 16 | 16 |
+| Within-label shuffle · 1917 | 110 | 0 | 16 | 0 | 2 | 16 | 2 |
+| Within-label shuffle · 1917 | 111 | 0 | 16 | 0 | 2 | 16 | 2 |
 
 ## Where did individual teacher scores change the lookup decision?
 
@@ -243,6 +266,7 @@ The first row for each seed is the starting student. Lost counts individual succ
 | Teacher probabilities · 1917 | 112 | 7 | 91 | 7 | 83 | 23 | 272 | 4 | 2.626 | 5.253 | 37.5 | 5.60 |
 | Key · 1917 | 80 | 40 | 89 | 9 | 38 | 64 | 265 | 20 | 2.626 | 5.253 | 37.2 | 5.60 |
 | Within-label shuffle · 1917 | 116 | 5 | 88 | 6 | 87 | 20 | 270 | 6 | 2.626 | 5.253 | 36.6 | 5.60 |
+| Teacher choice · 1917 | 108 | 12 | 90 | 8 | 79 | 28 | 270 | 13 | 2.626 | 5.253 | 36.3 | 5.60 |
 | Key, smaller step · 1917 | 94 | 27 | 86 | 9 | 76 | 32 | 271 | 11 | 2.626 | 5.253 | 36.8 | 5.60 |
 | Probabilities, larger step · 1917 | 113 | 7 | 88 | 9 | 85 | 27 | 271 | 8 | 2.626 | 5.253 | 37.2 | 5.60 |
 | Combined directions · 1917 | 106 | 14 | 89 | 8 | 85 | 22 | 271 | 9 | 2.626 | 5.253 | 36.8 | 5.60 |
@@ -259,14 +283,17 @@ Independent requires the model to choose and use both MCP tools and cite the car
 | Independent | 2.63B selected · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Teacher probabilities · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Key · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Within-label shuffle · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Supplied | 120B direct | Given | Given | 18 | 6 | — | — |
 | Supplied | 2.63B selected · 1917 | Given | Given | 24 | 12 | 0 | 6 |
 | Supplied | Teacher probabilities · 1917 | Given | Given | 20 | 8 | 0 | 2 |
 | Supplied | Key · 1917 | Given | Given | 23 | 11 | 1 | 6 |
+| Supplied | Within-label shuffle · 1917 | Given | Given | 24 | 12 | 0 | 6 |
 | Staged | 120B direct | 0 | 0 | 0 | 0 | — | — |
 | Staged | 2.63B selected · 1917 | 11 | 11 | 11 | 2 | 0 | 2 |
 | Staged | Teacher probabilities · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
 | Staged | Key · 1917 | 11 | 11 | 11 | 4 | 0 | 4 |
+| Staged | Within-label shuffle · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
 
 ## Do more reasoning tokens help?
 

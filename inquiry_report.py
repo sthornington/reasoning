@@ -4,6 +4,7 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
+from binding_report import results as binding_results
 from challenge import challenge
 from followups import followups, screen
 from inquiry import ROOT, VARIANTS, cases, curriculum
@@ -343,3 +344,4 @@ if __name__ == "__main__":
     Path("reports/width.md").write_text(width_results())
     Path("reports/policy.md").write_text(policy_results())
     Path("reports/operands.md").write_text(operand_results())
+    Path("reports/binding.md").write_text(binding_results())

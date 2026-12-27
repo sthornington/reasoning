@@ -20,6 +20,8 @@ Each named column counts pairs where only that destination or item applies. A pa
 | Mapped, teacher · 1917 | 47 | 0 | 23 | 24 | 0 | 25 | 0 | 48 | 23 | 48 | 0 | 7 | 0 |
 | Mapped, shuffled · 1917 | 47 | 0 | 23 | 24 | 0 | 25 | 0 | 48 | 23 | 48 | 0 | 5 | 0 |
 | Mapped, keys · 1917 | 47 | 1 | 24 | 24 | 1 | 23 | 1 | 47 | 25 | 47 | 0 | 2 | 0 |
+| Late, teacher · 1917 | 47 | 0 | 23 | 24 | 0 | 30 | 0 | 48 | 18 | 48 | 0 | 23 | 0 |
+| Random, teacher · 1917 | 48 | 0 | 24 | 24 | 0 | 29 | 0 | 48 | 19 | 48 | 0 | 7 | 0 |
 
 Gains and losses compare the mapped, teacher-trained edit with each listed model. The paired intervals resample whole families. Overlap with zero gives no evidence of equivalence.
 
@@ -33,6 +35,10 @@ Gains and losses compare the mapped, teacher-trained edit with each listed model
 | All vs Mapped, shuffled · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Both vs Mapped, keys · 1917 | 3 | 1 | +4.2 | -4.2 to +12.5 |
 | All vs Mapped, keys · 1917 | 0 | 1 | -2.1 | -6.2 to +0.0 |
+| Both vs Late, teacher · 1917 | 2 | 7 | -10.4 | -22.9 to +2.1 |
+| All vs Late, teacher · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Both vs Random, teacher · 1917 | 0 | 4 | -8.3 | -16.7 to -2.1 |
+| All vs Random, teacher · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
 
 ### A purchase stated before the prices
 
@@ -46,6 +52,8 @@ Each named column counts pairs where only that destination or item applies. A pa
 | Mapped, teacher · 1917 | 1 | 38 | 21 | 18 | 0 | 12 | 0 | 0 | 36 | 0 | 0 | 0 | 0 |
 | Mapped, shuffled · 1917 | 1 | 37 | 20 | 18 | 0 | 15 | 0 | 0 | 33 | 0 | 0 | 0 | 0 |
 | Mapped, keys · 1917 | 1 | 36 | 19 | 18 | 0 | 13 | 0 | 0 | 35 | 0 | 0 | 0 | 0 |
+| Late, teacher · 1917 | 2 | 32 | 19 | 15 | 0 | 14 | 0 | 0 | 34 | 0 | 0 | 0 | 0 |
+| Random, teacher · 1917 | 1 | 35 | 18 | 18 | 0 | 14 | 0 | 0 | 34 | 0 | 0 | 0 | 0 |
 
 Gains and losses compare the mapped, teacher-trained edit with each listed model. The paired intervals resample whole families. Overlap with zero gives no evidence of equivalence.
 
@@ -59,6 +67,10 @@ Gains and losses compare the mapped, teacher-trained edit with each listed model
 | All vs Mapped, shuffled · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
 | Both vs Mapped, keys · 1917 | 1 | 2 | -2.1 | -8.3 to +4.2 |
 | All vs Mapped, keys · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Both vs Late, teacher · 1917 | 1 | 3 | -4.2 | -12.5 to +4.2 |
+| All vs Late, teacher · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Both vs Random, teacher · 1917 | 0 | 2 | -4.2 | -10.4 to +0.0 |
+| All vs Random, teacher · 1917 | 0 | 0 | +0.0 | +0.0 to +0.0 |
 
 ## Which city did the answer follow?
 
@@ -72,6 +84,9 @@ First and Second count correct answers by position of the requested city. Switch
 | 2.45B conditional · 1917 | 119 | 7 | 5 | 0 | 3 | 7 |
 | Mapped, teacher · 1917 | 119 | 9 | 6 | 0 | 2 | 9 |
 | Mapped, shuffled · 1917 | 119 | 9 | 6 | 0 | 2 | 9 |
+| Mapped, keys · 1917 | 118 | 12 | 8 | 0 | 2 | 12 |
+| Late, teacher · 1917 | 119 | 6 | 4 | 0 | 4 | 6 |
+| Random, teacher · 1917 | 120 | 8 | 5 | 0 | 3 | 8 |
 
 What happened on the 128 second-city requests? We classify the number returned by the calculation it matches. An unrelated number cannot tell us which amount the model chose internally.
 
@@ -81,6 +96,9 @@ What happened on the 128 second-city requests? We classify the number returned b
 | 2.45B conditional · 1917 | 7 | 5 | 14 | 0 | 102 | 0 |
 | Mapped, teacher · 1917 | 9 | 4 | 13 | 0 | 102 | 0 |
 | Mapped, shuffled · 1917 | 9 | 4 | 12 | 0 | 103 | 0 |
+| Mapped, keys · 1917 | 12 | 5 | 2 | 0 | 109 | 0 |
+| Late, teacher · 1917 | 6 | 6 | 25 | 0 | 91 | 0 |
+| Random, teacher · 1917 | 8 | 5 | 9 | 0 | 106 | 0 |
 
 ## Does wording or time to think change the result?
 
@@ -98,6 +116,8 @@ These checks reuse development items. Every lost count is relative to the origin
 | Mapped, teacher · 1917 | 86 | 1 | 101 | 3 | 86 | 3 | 271 | 1 | 2.448 | 4.895 | 5.19 | 35.5 |
 | Mapped, shuffled · 1917 | 83 | 2 | 99 | 5 | 86 | 3 | 271 | 1 | 2.448 | 4.895 | 5.19 | 34.6 |
 | Mapped, keys · 1917 | 39 | 38 | 101 | 7 | 86 | 3 | 271 | 1 | 2.448 | 4.895 | 5.19 | 34.9 |
+| Late, teacher · 1917 | 93 | 3 | 104 | 3 | 89 | 0 | 271 | 0 | 2.448 | 4.895 | 5.19 | 34.6 |
+| Random, teacher · 1917 | 107 | 0 | 103 | 3 | 86 | 3 | 270 | 1 | 2.448 | 4.895 | 5.19 | 34.5 |
 
 Hiking gains and losses compare the mapped teacher edit with the model named in the row. Intervals resample whole families within each size of change. A small difference can be consistent with no improvement.
 
@@ -106,6 +126,8 @@ Hiking gains and losses compare the mapped teacher edit with the model named in 
 | Teacher vs 2.45B conditional · 1917 | 10 | 1 | +4.7 | +1.6 to +8.3 |
 | Teacher vs Mapped, shuffled · 1917 | 3 | 0 | +1.6 | +0.0 to +3.6 |
 | Teacher vs Mapped, keys · 1917 | 47 | 0 | +24.5 | +18.8 to +30.7 |
+| Teacher vs Late, teacher · 1917 | 7 | 14 | -3.6 | -8.3 to +0.5 |
+| Teacher vs Random, teacher · 1917 | 0 | 21 | -10.9 | -15.6 to -6.8 |
 
 ## Where does the compressed model lose the computation?
 
@@ -131,6 +153,8 @@ We repeat the digit measurement on the same 32 replication families after traini
 | Mapped, teacher · 1917 | +0.71 (+0.57 to +0.84) | +0.32 | +0.38 | +0.19 |
 | Mapped, shuffled · 1917 | +0.80 (+0.64 to +0.97) | +0.45 | +0.50 | +0.18 |
 | Mapped, keys · 1917 | +2.41 (+1.95 to +2.87) | +2.02 | +2.26 | +0.18 |
+| Late, teacher · 1917 | -0.25 (-0.38 to -0.12) | -0.28 | -0.42 | +0.22 |
+| Random, teacher · 1917 | +0.36 (+0.24 to +0.49) | -0.13 | -0.15 | +0.36 |
 
 ## What can the 120B teacher teach at those sites?
 

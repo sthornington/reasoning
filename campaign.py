@@ -120,6 +120,8 @@ def core_plan():
 
 
 def plan():
+    from binding import edits as head_edits
+    from binding import jobs as binding_jobs
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
     from evidence_policy import jobs as policy_jobs
@@ -166,6 +168,34 @@ def plan():
                             fixed.append(study)
                             if study.key == f"eval-operand_{seed}_soft":
                                 fixed.extend(order_jobs(seed))
+                        fixed.extend(binding_jobs(seed))
+                        fixed.extend(
+                            head_edits(
+                                seed,
+                                (
+                                    "focus",
+                                    "trim",
+                                    "calibrate",
+                                    "repair",
+                                    "guard",
+                                    "half",
+                                ),
+                            )
+                        )
+                    if comparison.key == f"mcp-policy_{seed}_hard":
+                        fixed.extend(
+                            head_edits(
+                                seed,
+                                (
+                                    "placebo",
+                                    "light",
+                                    "shift",
+                                    "reverse",
+                                    "energy",
+                                    "sample",
+                                ),
+                            )
+                        )
                     if (
                         comparison.key == f"eval-policy_{seed}_hard"
                         and seed == SEEDS[0]

@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-We’re testing whether the 120B teacher can help a 2.45B model decide when to combine two quantities and when to ignore one. Earlier edits improved an internal signal for a single digit but recovered few complete answers. The new study tests both digits across six versions of each problem.
+We’re testing how a 2.45B model chooses which quantities to use. Editing 24 attention heads improved decisions when the requested amount appeared second but lost earlier two-step arithmetic successes. We’re measuring whether those behaviors can be separated and testing physically smaller attention layers.
 
 [Puzzles, games and research](reports/cognition.md) show completed comparisons on the new tasks. [Live aggregate results](reports/inquiry.md) include reasoning pairs, the teacher’s search demonstrations, new decisions and the effects of weight edits.
 
