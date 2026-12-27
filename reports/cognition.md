@@ -145,3 +145,13 @@ Each count is a complete pair or a game. Kept, Gained and Lost compare the same 
 | Riddles | 120B | 0 | 14 | 0 | 14 | 0 | 3.0 | 250.7 | 14 | – | – |
 | Grid rule | 120B | 6 | 3 | 3 | 0 | 3 | 13.0 | 685.1 | 0 | – | – |
 | Switch game | 120B | 0 | 24 | 0 | 24 | 0 | – | – | 24 | – | – |
+
+## Can the student infer the untested button?
+
+After two successful tests there is only one possible mapping. Here we supply the two observations and request a single button. Each of 24 layouts has six questions. Change the lamp lit by one tested button and change which lamp is requested. Four questions require tracking both changes. Two ask about the unchanged lamp. A complete layout requires six correct letters. The three types each have 48 questions. This reading test isolates one part of the interactive game.
+
+The 2.45B student receives a fixed set of 32 attention head gains across eight blocks. On 24 training layouts we measure how the preference between the two possible letters changes with both observation and request. Absolute sensitivity picks the heads before we use any teacher answers. We fit a change toward the 120B teacher’s observed choices, penalizing movement on the fixed lamp. We compare direct and deliberating answers, answer keys, and the same deliberating answers on random or weak heads in the same blocks. The letters we compare come from the task generator. The student must generate its answer freely.
+
+Separate layouts test temporary activation changes and saved weight changes. A third set changes the wording for the one-letter test. The broader comparison above uses actual play and scores other reasoning tasks separately. [Tool checks](reports/policy.md#transfer-to-public-research-tools) use the same frozen evidence.
+
+Measurements are pending.

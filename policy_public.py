@@ -25,7 +25,9 @@ def attention(seed):
 
 
 def marker(model):
-    if model.startswith("arg_"):
+    if model.startswith("buttons_"):
+        from switch_study import ROOT as directory
+    elif model.startswith("arg_"):
         from argument_study import ROOT as directory
     elif model.startswith("lookup_"):
         from dispatch_study import ROOT as directory
@@ -41,6 +43,8 @@ def models(seed):
     from compact_transfer import models as compact
     from condition_study import candidates
     from dispatch_study import models as lookups
+    from switch_study import ARMS as BUTTONS
+    from switch_study import edited as buttons
 
     return (
         student(seed),
@@ -49,6 +53,7 @@ def models(seed):
         *compact(seed),
         *(name for name, _ in lookups(seed)),
         *(model(seed, arm) for arm in ARMS),
+        *(buttons(seed, arm) for arm in BUTTONS),
         trained(seed, "soft"),
         trained(seed, "keys"),
         trained(seed, "shuffled"),

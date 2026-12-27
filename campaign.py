@@ -204,6 +204,9 @@ def plan():
     from subtraction import jobs as sub_tasks
     from subtraction_check import job as recheck
     from subtraction_swap import job as swap
+    from switch_study import ARMS as BUTTONS
+    from switch_study import edited as buttons
+    from switch_study import jobs as button_jobs
     from thinking_tools import job as deliberation_job
     from thinking_tools import students as deliberation_models
     from tool_names import NAMES as commands
@@ -331,8 +334,14 @@ def plan():
                         fixed.append(reasoning_job(first_checks[0]))
                         fixed.append(path_job(seed))
                         fixed.append(argument_scan(seed))
-                        fixed.append(reasoning_job(first_checks[1]))
                         fixed.extend(compact_jobs(seed, PATH_EDITS))
+                        fixed.extend(button_jobs(seed))
+                        fixed.append(reasoning_job(first_checks[1]))
+                        fixed.extend(public_test(buttons(seed, arm)) for arm in BUTTONS)
+                        button_checks = [
+                            buttons(seed, arm) for arm in ("long", "random")
+                        ]
+                        fixed.extend(reasoning_job(n) for n in button_checks)
                         fixed.extend(
                             argument_edits(seed, ("teacher", "constant", "rotated"))
                         )
@@ -424,7 +433,7 @@ def plan():
                         fixed.extend(
                             reasoning_job(n)
                             for n in guard_models(seed)
-                            if n not in first_checks
+                            if n not in first_checks + button_checks
                         )
                         fixed.extend(
                             evidence_edits(seed, ("keyweak", "explicit", "repeat"))

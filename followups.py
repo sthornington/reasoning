@@ -63,6 +63,8 @@ def comparison(rows, ref, paired, key="correct"):
 
 def screen():
     from reasoning_guard_report import results as guarded
+    from switch_report import results as buttons
+
     lines = [
         "# Can the student discover a rule and use evidence?",
         "",
@@ -220,7 +222,7 @@ def screen():
                         ],
                     )
                 )
-    lines.extend(["", *guarded()])
+    lines.extend(["", *guarded(), *buttons()])
     return "\n".join(lines).rstrip() + "\n"
 
 

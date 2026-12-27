@@ -628,9 +628,13 @@ def longer():
 def public_transfer():
     from followups import checked, comparison, row, wins
     from policy_public import OUT, label, verify
+    from switch_study import ARMS, edited
 
     available = {"teacher": "120B direct"}
-    for model, title in models():
+    buttons = [
+        (edited(s, a), f"Switch · {t} · {s}") for s in SEEDS for a, t in ARMS.items()
+    ]
+    for model, title in [*models(), *buttons]:
         path = OUT / label(model) / "complete.json"
         if not path.exists():
             continue

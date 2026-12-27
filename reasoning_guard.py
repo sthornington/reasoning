@@ -28,8 +28,12 @@ MODES = {"direct": 24, "deliberating": LIMIT}
 
 
 def models(seed):
+    from switch_study import ARMS
+    from switch_study import edited as buttons
+
     return {
         parent(seed): "3.22B parent",
+        **{buttons(seed, k): "Switch · " + title for k, title in ARMS.items()},
         **{
             argument(seed, k): ARGUMENTS[k]
             for k in ("stop", "teacher", "constant", "rotated", *COMPOSE)
@@ -245,12 +249,19 @@ def job(name):
     from campaign import Work
 
     leader = name == "teacher"
+    deps = (
+        () if leader else (LAB / name / "export.json", ROOT / "teacher/complete.json")
+    )
+    if name.startswith("buttons_"):
+        from switch_study import ROOT as BUTTONS
+
+        deps += (BUTTONS / name / "complete.json",)
     driver = ("./vllm-run", "memory_watch.py") if leader else ("./torch-run",)
     return Work(
         "reasoning-guard-" + name,
         ROOT / name / "complete.json",
         (*driver, "reasoning_guard.py", name),
-        () if leader else (LAB / name / "export.json", ROOT / "teacher/complete.json"),
+        deps,
     )
 
 
