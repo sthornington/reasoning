@@ -118,16 +118,25 @@ def execute(engine, name, kind, qs, batch_size):
         partial.replace(path)
 
 
+def attention(seed):
+    from binding import TITLES, export
+
+    for arm in ("guard", "half", "focus"):
+        yield export(seed, arm), f"{TITLES[arm]} · {seed}", seed
+
+
 def names(seed):
     return (("teacher",) if seed == SEEDS[0] else ()) + (
         parent(seed),
         source(seed),
         model(seed, "soft"),
         model(seed, "keys"),
+        *(name for name, _, _ in attention(seed)),
     )
 
 
 def jobs(seed):
+    from binding import ROOT as attention_root
     from campaign import Work
 
     for name in names(seed):
@@ -138,8 +147,22 @@ def jobs(seed):
             "operand-control-" + name,
             OUT / name / "complete.json",
             (*runner, "operand_controls.py", name),
-            (ROOT / name / "complete.json",),
+            (
+                (attention_root if name.startswith("bind_") else ROOT)
+                / name
+                / "complete.json",
+            ),
         )
+
+
+def student_jobs(seed, early):
+    from binding import export
+
+    first = {source(seed), export(seed, "guard")}
+    for job in jobs(seed):
+        name = job.key.removeprefix("operand-control-")
+        if name != "teacher" and (name in first) == early:
+            yield job
 
 
 def run(name):
@@ -148,6 +171,13 @@ def run(name):
         identity = path_for(name).name
     else:
         engine, identity = load_checked(name)
+    if name.startswith("bind_"):
+        from binding import ROOT as attention_root
+        from operand_eval import direct
+
+        if read(attention_root / name / "complete.json")["model"] != identity:
+            raise ValueError("Different attention model")
+        direct(engine, name, identity)
     if read(ROOT / name / "complete.json")["identity"] != identity:
         raise ValueError("Different checkpoint")
     if name == "teacher":

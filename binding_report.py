@@ -290,7 +290,7 @@ def joint(available):
     doc = [
         "## Can it switch between one booking and both?",
         "",
-        "This independent check was specified after the ticket and hiking results. On a ferry, we vary team order, change one team’s request, and approve the first team, the second team or both. We use 48 new families with team names and numbers separate from the intervention data. First, Second and Both each require four correct answers. Single requires all eight one-team variants. All requires all twelve answers. Miss counts families the 120B teacher solves and the student loses. Each answer gets the same twelve-token limit.",
+        "This independent check was specified after the ticket and hiking results. On a ferry, we vary team order, change one team’s request, and approve the first team, the second team or both. We use 48 new families with new team names and number triples absent from the intervention data. First, Second and Both each require four correct answers. Single requires all eight one-team variants. All requires all twelve answers. Miss counts families the 120B teacher solves and the student loses. Each answer gets the same twelve-token limit.",
         "",
     ]
     rows, contrasts, by_model = [], [], {}

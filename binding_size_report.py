@@ -32,6 +32,44 @@ def groups(seed, name, folder=None):
     ]
 
 
+def prepared(seed):
+    rows = []
+    for fmt in FORMATS:
+        info = []
+        for name in variants(seed):
+            path = LAB / name / "portable" / (fmt + ".json")
+            if path.is_file():
+                item = read(path)
+                if (
+                    any(item[k] != v for k, v in recipe(name, fmt).items())
+                    or path.with_suffix(".gguf").stat().st_size != item["bytes"]
+                ):
+                    raise RuntimeError("Changed portable file")
+                info.append(item)
+        if len(info) == 2:
+            if info[0]["sha256"] == info[1]["sha256"]:
+                raise RuntimeError("Two exports are identical")
+            a, b = [x["bytes"] for x in info]
+            base = read(LAB / variants(seed)[1] / "export.json")["bytes"]
+            finished = sum(
+                (BASE / name / fmt / "complete.json").exists()
+                for name in variants(seed)
+            )
+            rows.append(
+                f"| {fmt.replace('_', ' ')} | {a / 1e9:.3f} | {b / 1e9:.3f} | {b / base:.1%} | {finished} / 2 |"
+            )
+    if not rows:
+        return []
+    return [
+        "These sizes are measured on disk in decimal GB. The percentage compares the projected file with its native BF16 weights. Each format stores the same 2.448 billion parameters. Counts refer to finished behavior tests.",
+        "",
+        "| Format | Source GB | Projection GB | Fraction of native | Tests finished |",
+        "|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def deployment():
     rows, comparisons, missed = [], [], []
     seed = SEEDS[0]
@@ -110,6 +148,7 @@ def deployment():
         f"We convert both the unedited source and arithmetic projection for seed {seed} to GGUF and check the prompt tokens in llama.cpp. The runtime is on the GB10 with {SLOTS} slots and 512 tokens per slot. A Mac measurement is still needed. We report the model file alone. Tools and their indexes would add to deployment size.",
         "",
     ]
+    doc += prepared(seed)
     if not rows:
         return doc + [
             "The queued comparison includes BF16, Q4_K_M and Q6_K. No portable run has finished yet.",

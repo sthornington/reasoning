@@ -270,3 +270,26 @@ class OperandTests(unittest.TestCase):
                 if j.key.startswith("train-operand_"):
                     self.assertIn(ROOT / "teacher/fit.json", j.requires)
                     self.assertIn(ROOT / str(seed) / "scan.json", j.requires)
+
+
+class AttentionBudgetTests(unittest.TestCase):
+    def test_attention_pairs_run_once_with_original_teacher(self):
+        from binding import ROOT as tests
+        from binding import export
+        from operand_controls import jobs, student_jobs
+        from operands import source
+        from width_study import SEEDS
+
+        for seed in SEEDS:
+            early = list(student_jobs(seed, True))
+            later = list(student_jobs(seed, False))
+            self.assertEqual(
+                [j.command[-1] for j in early], [source(seed), export(seed, "guard")]
+            )
+            self.assertEqual(
+                early[-1].requires, (tests / export(seed, "guard") / "complete.json",)
+            )
+            actual = [j.key for j in early + later]
+            expected = [j.key for j in jobs(seed) if j.command[-1] != "teacher"]
+            self.assertCountEqual(actual, expected)
+            self.assertEqual(len(actual), len(set(actual)))

@@ -284,16 +284,19 @@ Independent requires the model to choose and use both MCP tools and cite the car
 | Independent | Teacher probabilities · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Key · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Within-label shuffle · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Teacher choice · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Supplied | 120B direct | Given | Given | 18 | 6 | — | — |
 | Supplied | 2.63B selected · 1917 | Given | Given | 24 | 12 | 0 | 6 |
 | Supplied | Teacher probabilities · 1917 | Given | Given | 20 | 8 | 0 | 2 |
 | Supplied | Key · 1917 | Given | Given | 23 | 11 | 1 | 6 |
 | Supplied | Within-label shuffle · 1917 | Given | Given | 24 | 12 | 0 | 6 |
+| Supplied | Teacher choice · 1917 | Given | Given | 19 | 7 | 0 | 1 |
 | Staged | 120B direct | 0 | 0 | 0 | 0 | — | — |
 | Staged | 2.63B selected · 1917 | 11 | 11 | 11 | 2 | 0 | 2 |
 | Staged | Teacher probabilities · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
 | Staged | Key · 1917 | 11 | 11 | 11 | 4 | 0 | 4 |
 | Staged | Within-label shuffle · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
+| Staged | Teacher choice · 1917 | 4 | 4 | 4 | 1 | 0 | 1 |
 
 ## Do more reasoning tokens help?
 

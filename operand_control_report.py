@@ -2,10 +2,11 @@
 
 from statistics import mean
 
-from operand_controls import CELLS, OUT, config, crossed, longer, sample
+from operand_controls import CELLS, OUT, attention, config, crossed, longer, sample
 from operands import ROOT, TESTS, questions
+from skills_probe import LAB
 from teacher_report import scores
-from width_study import read
+from width_study import SEEDS, read
 
 
 def effects(hits):
@@ -59,11 +60,17 @@ def controls(completed):
     direct = crossed()
     long = longer()
     teacher = {}
-    for name, title, _ in completed:
+    extra = [entry for seed in SEEDS for entry in attention(seed)]
+    for name, title, _ in [*completed, *extra]:
         folder = OUT / name
         if not (folder / "complete.json").is_file():
             continue
         record = read(folder / "complete.json")
+        if (
+            name.startswith("bind_")
+            and record["model"] != read(LAB / name / "export.json")["digest"]
+        ):
+            raise RuntimeError("Different attention export")
         both = []
         for kind, qs in (("cross", direct), ("long", long)):
             data = read(folder / f"{kind}.json")

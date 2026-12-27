@@ -88,7 +88,6 @@ def collect(engine):
 
 
 def run(name):
-    from width_eval import evaluate_exact, screen
 
     folder = ROOT / name
     if name == "teacher":
@@ -123,6 +122,13 @@ def run(name):
                 "rows": probe.tolist(),
             }:
                 raise ValueError("Reloaded probe scores differ")
+    direct(engine, name, identity)
+
+
+def direct(engine, name, identity):
+    from width_eval import evaluate_exact, screen
+
+    folder = ROOT / name
     meta = {
         "identity": identity,
         "budget": BUDGET,

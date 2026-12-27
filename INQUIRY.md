@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-On ticket problems the first 2.45B student retained 4 of the 120B teacher’s 28 complete successes. Protecting arithmetic during the edit raised that to 18 of 28. The edited model solved two more families that the teacher missed. It still missed all 19 of the teacher’s complete supplier-budget successes and lost six earlier hiking successes. We’re testing whether it can alternate between using one amount and both, and checking deployment size with portable files.
+The first 2.45B student retained 4 of the 120B teacher’s 28 complete ticket successes. Protecting arithmetic during an attention edit raised that to 18 of 28. On the new ferry test the edited model solved just 3 of 48 families, compared with 47 for the teacher. The 1.55 GB and 2.02 GB versions are ready for independent evaluation. We have yet to show that these smaller files preserve the student’s abilities.
 
 [Puzzles, games and research](reports/cognition.md) show completed comparisons on the new tasks. [Live aggregate results](reports/inquiry.md) include reasoning pairs, the teacher’s search demonstrations, new decisions and the effects of weight edits.
 

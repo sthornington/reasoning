@@ -129,6 +129,7 @@ def plan():
     from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
     from operand_controls import jobs as operand_controls
+    from operand_controls import student_jobs as decision_checks
     from operand_order import jobs as order_jobs
     from operands import jobs as operand_jobs
     from policy_budget import jobs as budget_jobs
@@ -189,6 +190,7 @@ def plan():
                         fixed.extend(head_edits(seed, ("placebo", "light")))
                         if seed == SEEDS[0]:
                             fixed.extend(portable_jobs(seed, ("BF16", "Q4_K_M")))
+                        fixed.extend(decision_checks(seed, early=True))
                         fixed.extend(
                             head_edits(seed, ("shift", "reverse", "energy", "sample"))
                         )
@@ -204,11 +206,7 @@ def plan():
                     fixed.append(cross_job("teacher"))
                     fixed.append(next(budget_jobs(seed)))
             if job.key == f"screen-narrow_{seed}_5120_energy_keys":
-                fixed.extend(
-                    j
-                    for j in operand_controls(seed)
-                    if j.key != "operand-control-teacher"
-                )
+                fixed.extend(decision_checks(seed, early=False))
                 fixed.extend(
                     j for j in budget_jobs(seed) if j.key != "policy-budget-teacher"
                 )

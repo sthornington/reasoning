@@ -106,7 +106,18 @@ What happened on the 128 second-city requests? We classify the number returned b
 
 This diagnostic was added after the teacher failed every complete shopping family. It reuses a stratified subset of the problems. In the shopping comparison we vary three things independently. We replace an explicit exclusion with “only”, reverse the order of the prices and move the purchase statement to the end of the setup. Prices and answers stay fixed. The first change also removes a mention of the unpurchased item.
 
-The matched comparisons are queued.
+Each column from 000 to 111 counts how many of 16 families pass all four single-purchase questions. The three digits refer to the changes above in order. Stable requires success across all eight versions. Effects are changes in percentage points, averaged over the four matched settings of the other two factors.
+
+| Model | Stable | Only | Price order | Purchase last | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 0 | -25.0 | +0.0 | +75.0 | 0 | 16 | 0 | 16 | 0 | 8 | 0 | 8 |
+
+We also rerun eight complete families per setting with the original wording. This comparison changes the reasoning mode and raises the cap from 12 to 768 tokens. One, Both and All count families out of eight. Miss counts complete successes of the deliberating teacher that the deliberating student lost. Cut off is out of 48 generations. Mean tokens includes any deliberation.
+
+| Model and setting | One 12 | Both 12 | All 12 | One 768 | Both 768 | All 768 | Miss | Cut off | Mean tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher · Museum | 8 | 8 | 8 | 8 | 8 | 8 | – | 0 | 79.9 |
+| 120B teacher · Shopping | 0 | 8 | 0 | 8 | 8 | 8 | – | 0 | 76.6 |
 
 ## Which earlier successes were lost?
 

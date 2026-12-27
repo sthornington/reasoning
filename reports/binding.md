@@ -70,11 +70,37 @@ Gains and losses compare each edit with the unedited 2.45B source. Intervals res
 
 ## Can it switch between one booking and both?
 
-This independent check was specified after the ticket and hiking results. On a ferry, we vary team order, change one team’s request, and approve the first team, the second team or both. We use 48 new families with team names and numbers separate from the intervention data. First, Second and Both each require four correct answers. Single requires all eight one-team variants. All requires all twelve answers. Miss counts families the 120B teacher solves and the student loses. Each answer gets the same twelve-token limit.
+This independent check was specified after the ticket and hiking results. On a ferry, we vary team order, change one team’s request, and approve the first team, the second team or both. We use 48 new families with new team names and number triples absent from the intervention data. First, Second and Both each require four correct answers. Single requires all eight one-team variants. All requires all twelve answers. Miss counts families the 120B teacher solves and the student loses. Each answer gets the same twelve-token limit.
 
 | Model | First | Second | Single | Both | All | Miss single | Miss both | Miss all | Cut off / 576 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 48 | 47 | 47 | 48 | 47 | – | – | – | 0 |
+| 2.45B source · 1917 | 37 | 1 | 1 | 8 | 0 | 46 | 40 | 47 | 0 |
+| Selected heads · 1917 | 37 | 36 | 31 | 5 | 4 | 16 | 43 | 43 | 0 |
+| Arithmetic projection · 1917 | 37 | 21 | 20 | 9 | 3 | 27 | 39 | 44 | 0 |
+| Half step · 1917 | 37 | 23 | 20 | 9 | 4 | 27 | 39 | 43 | 0 |
+| Low sensitivity · 1917 | 30 | 11 | 11 | 3 | 1 | 36 | 45 | 46 | 0 |
+| Low sensitivity + refit · 1917 | 30 | 0 | 0 | 22 | 0 | 47 | 26 | 47 | 0 |
+
+Each change is relative to the same seed’s unedited 2.45B model. The exploratory intervals resample entire families.
+
+| Edit and outcome | Gained | Lost | Net points | 95% interval |
+|---|---:|---:|---:|---:|
+| Selected heads · 1917 · single | 30 | 0 | +62.5 | +47.9 to +77.1 |
+| Selected heads · 1917 · both | 3 | 6 | -6.2 | -18.8 to +6.2 |
+| Selected heads · 1917 · all | 4 | 0 | +8.3 | +2.1 to +16.7 |
+| Arithmetic projection · 1917 · single | 19 | 0 | +39.6 | +25.0 to +54.2 |
+| Arithmetic projection · 1917 · both | 2 | 1 | +2.1 | -4.2 to +10.4 |
+| Arithmetic projection · 1917 · all | 3 | 0 | +6.2 | +0.0 to +14.6 |
+| Half step · 1917 · single | 19 | 0 | +39.6 | +25.0 to +54.2 |
+| Half step · 1917 · both | 2 | 1 | +2.1 | -4.2 to +10.4 |
+| Half step · 1917 · all | 4 | 0 | +8.3 | +2.1 to +16.7 |
+| Low sensitivity · 1917 · single | 11 | 1 | +20.8 | +8.3 to +33.3 |
+| Low sensitivity · 1917 · both | 2 | 7 | -10.4 | -22.9 to +2.1 |
+| Low sensitivity · 1917 · all | 1 | 0 | +2.1 | +0.0 to +6.2 |
+| Low sensitivity + refit · 1917 · single | 0 | 1 | -2.1 | -6.2 to +0.0 |
+| Low sensitivity + refit · 1917 · both | 16 | 2 | +29.2 | +14.6 to +45.8 |
+| Low sensitivity + refit · 1917 · all | 0 | 0 | +0.0 | +0.0 to +0.0 |
 
 ## Did the edits preserve earlier successes?
 
@@ -103,6 +129,14 @@ On the earlier [museum order checks](reports/operands.md), Switch requires both 
 ## How much of the edit survives in a portable file?
 
 We convert both the unedited source and arithmetic projection for seed 1917 to GGUF and check the prompt tokens in llama.cpp. The runtime is on the GB10 with 16 slots and 512 tokens per slot. A Mac measurement is still needed. We report the model file alone. Tools and their indexes would add to deployment size.
+
+These sizes are measured on disk in decimal GB. The percentage compares the projected file with its native BF16 weights. Each format stores the same 2.448 billion parameters. Counts refer to finished behavior tests.
+
+| Format | Source GB | Projection GB | Fraction of native | Tests finished |
+|---|---:|---:|---:|---:|
+| BF16 | 4.903 | 4.903 | 100.2% | 0 / 2 |
+| Q4 K M | 1.552 | 1.552 | 31.7% | 0 / 2 |
+| Q6 K | 2.016 | 2.016 | 41.2% | 0 / 2 |
 
 The queued comparison includes BF16, Q4_K_M and Q6_K. No portable run has finished yet.
 
