@@ -64,6 +64,7 @@ def comparison(rows, ref, paired, key="correct"):
 def screen():
     from portable_reasoning_report import results as standalone
     from reasoning_guard_report import results as guarded
+    from relay_report import results as relay
     from switch_report import results as buttons
 
     lines = [
@@ -223,7 +224,7 @@ def screen():
                         ],
                     )
                 )
-    lines.extend(["", *guarded(), *standalone(), *buttons()])
+    lines.extend(["", *guarded(), *standalone(), *relay(), *buttons()])
     return "\n".join(lines).rstrip() + "\n"
 
 

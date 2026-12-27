@@ -628,13 +628,20 @@ def longer():
 def public_transfer():
     from followups import checked, comparison, row, wins
     from policy_public import OUT, label, verify
+    from relay_study import ARMS as RELAYS
+    from relay_study import edited as relay
     from switch_study import ARMS, edited
 
     available = {"teacher": "120B direct"}
     buttons = [
         (edited(s, a), f"Switch · {t} · {s}") for s in SEEDS for a, t in ARMS.items()
     ]
-    for model, title in [*models(), *buttons]:
+    routes = [
+        (relay(s, a), f"Relay · {title} · {s}")
+        for s in SEEDS
+        for a, title in RELAYS.items()
+    ]
+    for model, title in [*models(), *buttons, *routes]:
         path = OUT / label(model) / "complete.json"
         if not path.exists():
             continue

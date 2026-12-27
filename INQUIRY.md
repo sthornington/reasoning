@@ -1,5 +1,13 @@
 # Can the student conserve reasoning and tool use?
 
+The full vocabulary update produced 338 correct decisions out of 384. This was 22 more than the original four-action loss, with the same teacher answers and weight locations. It repaired 23 of 32 previously unrecognized replies and lost one net success on the other 352 prompts. On the 96 pairs where the correct choice changes, it solved 58, down from 60. The deliberating teacher solved 96.
+
+Compared with the starting student, [this update](reports/policy.md#what-does-deliberating-supervision-add-at-fixed-student-size) gained 34 decisions and lost 17. The change was +4.43 percentage points, with a project bootstrap interval of −0.26 to +9.38. [Earlier tests](reports/policy.md#which-earlier-successes-survive-the-training-update) show 21 routing successes lost and three gained. The update still fails the preservation goal.
+
+The [two-step reasoning study](reports/cognition.md#can-the-student-carry-a-result-into-a-second-step) has a ceiling problem. The starting student solved every two-step test pair and 58 of 64 three-step pairs. The strongest of seven tested layers showed a small repeatable change in preference when we moved intermediate states across problems. None of the 128 comparisons reversed preference. A follow-up will ask about different depths on the same six tables.
+
+## What did the first four-action fits teach us?
+
 The 2.45B student solved 321 of 384 report decisions before training, 316 after training on the teacher’s deliberating answers and 294 after training on its direct answers. The 22-decision difference between fits came entirely from cases where only the first fit produced a recognized action.
 
 On the [329 cases where both fits produced a recognized action](reports/policy.md#do-the-gains-come-from-more-valid-first-actions), each solved 294. They exchanged eleven successes each. This breakdown depends on the models’ outputs. It does not prove equal reasoning. The deliberating teacher solved 383 decisions and all 96 reversal pairs. Training on its deliberating answers improved the student from 56 to 60 reversal pairs, while training on direct answers yielded 67.

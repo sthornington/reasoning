@@ -649,6 +649,8 @@ def teacher_results():
                     (guide, a) for a in matched if a != guide and a not in VOCABULARY
                 ]
                 comparisons.extend(VOCABULARY.items())
+                if base == "joint":
+                    comparisons.append(("vocabmentor", base))
                 comparisons.extend(
                     ("vocabmentor", a) for a in VOCABULARY if a != "vocabmentor"
                 )

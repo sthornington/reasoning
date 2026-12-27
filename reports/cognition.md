@@ -210,6 +210,55 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 | Transplant · Q4_K_M · GPU | direct | Grid rule | BF16 | 3 | 1 | 0 | 1 |
 | Transplant · Q4_K_M · GPU | direct | Switch game | BF16 | 0 | 0 | 1 | 0 |
 
+## Can the student carry a result into a second step?
+
+Follow two shuffled tables from a station through a box to a gate. For each problem we change the starting alphabet, the box reached and the final table independently. The eight versions include two distinct ways to the same box. The two final tables have no gate letters in common.
+
+The free test changes the story to parcels, lockers and exits. A second test keeps the original wording and adds a depot, requiring three steps. No answers, interventions or tools are provided at test time. A pair requires two correct letters when changing just the start. All requires all eight versions. Invalid counts finished replies outside the four possible outputs. Cut counts timeouts. The 120B teacher gets either 24 or 768 tokens and the direct students get 24.
+
+Lost counts pairs the student missed against the teacher in each mode. These tests use new families. They do not establish general reasoning equivalence.
+
+| Panel | Model | Right | Pairs | All | Invalid | Cut | Lost, direct | Lost, deliberating |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| New wording | Starting model · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
+| New wording | Key, exchange · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
+| Three steps | Starting model · 1917 | 122/128 | 58/64 | 13/16 | 0 | 0 | – | – |
+| Three steps | Key, exchange · 1917 | 122/128 | 58/64 | 11/16 | 2 | 0 | – | – |
+
+Each comparison counts complete pairs gained or lost by X against Y. The 95% interval resamples whole families 2,000 times.
+
+| Seed | Panel | X | Y | Gained | Lost | Net pp | 95% interval |
+|---|---|---|---|---:|---:|---:|---|
+| 1917 | New wording | Key, exchange | Starting model | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Three steps | Key, exchange | Starting model | 4 | 4 | +0.00 | -6.25 to +7.81 |
+
+### What moves when the intermediate state changes?
+
+We replace the four token states at the end of the first question, before the model has seen the final table. The donor uses a different starting alphabet and output table. Compare a donor reaching the same box with a donor reaching a different box. The recipient still needs its own table. Copying the donor’s final answer always fails.
+
+The margin is the original correct gate logit minus the alternative gate logit. Clean uses no intervention. Same and Changed use the two donors. Effect is Same minus Changed. A positive effect indicates sensitivity to the changed start. A switch requires a positive margin for Same and a negative one for Changed. This two-letter comparison cannot establish which token the model would actually generate.
+
+We select the strongest signed effect and the remaining effect closest to zero on 12 discovery families. We measure the frozen choices on 16 other families. Intervals resample those families, with eight prompts kept together. Layers start at zero. The first scan measures the starting model. Edited rows require a separate reload.
+
+| Model | Site | Layer | Clean | Same | Changed | Effect | 95% interval | Switch /128 |
+|---|---|---:|---:|---:|---:|---:|---|---:|
+| Starting model · 1917 | selected | 16 | +18.082 | +18.016 | +17.992 | +0.024 | +0.01 to +0.04 | 0 |
+| Starting model · 1917 | weak | 22 | +18.082 | +18.080 | +18.088 | -0.009 | -0.02 to +0.00 | 0 |
+| Key, exchange · 1917 | selected | 16 | +3.485 | +1.947 | +1.222 | +0.726 | +0.35 to +1.09 | 10 |
+| Key, exchange · 1917 | weak | 22 | +3.485 | +3.491 | +3.492 | -0.001 | -0.01 to +0.01 | 0 |
+
+| Discovery seed | Layer | Effect |
+|---|---:|---:|
+| 1917 | 4 | +0.011 |
+| 1917 | 7 | +0.002 |
+| 1917 | 10 | -0.008 |
+| 1917 | 13 | +0.033 |
+| 1917 | 16 | +0.038 |
+| 1917 | 19 | +0.018 |
+| 1917 | 22 | +0.001 |
+
+The fits edit query and value weights in the same six layers. Each training batch contains two eight-prompt families. Exchange moves the intermediate states in one family and trains against the answer for the resulting combination. Ordinary training presents the same labels without moving states. Same box changes the donor alphabet but preserves the intermediate answer. The weak site changes only the layer of the exchange. Key uses answers from the generator. The teacher fits use the same prompts with single-letter replies from both modes, including errors. [Protocol and checks](ACTIVATIONS.md).
+
 ## Can the student infer the untested button?
 
 After two successful tests there is only one possible mapping. Here we supply the two observations and request a single button. Each of 24 layouts has six questions. Change the lamp lit by one tested button and change which lamp is requested. Four questions require tracking both changes. Two ask about the unchanged lamp. A complete layout requires six correct letters. The three types each have 48 questions. This reading test isolates one part of the interactive game.

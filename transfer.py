@@ -78,7 +78,7 @@ def batch(examples, pad, device):
     return tokens.to(device), torch.tensor(positions, device=device).T
 
 
-def low_rank(linear, rank, gain=2):
+def low_rank(linear, rank, gain=2, *, handles=None):
     import torch
     import torch.nn.functional as F
     from torch import nn
@@ -93,6 +93,8 @@ def low_rank(linear, rank, gain=2):
         return output + gain * F.linear(F.linear(x, a.to(x.dtype)), b.to(x.dtype))
 
     handle = linear.register_forward_hook(update)
+    if handles is not None:
+        handles.append(handle)
 
     @torch.no_grad()
     def merge(scale=1.0):

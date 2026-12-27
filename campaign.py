@@ -200,6 +200,10 @@ def plan():
     from reasoning_guard import models as guard_models
     from redistribute import LARGER
     from redistribute import jobs as protection_tasks
+    from relay_study import ARMS as RELAYS
+    from relay_study import edited as relay
+    from relay_study import mapping_jobs as relay_maps
+    from relay_study import training_jobs as relay_training
     from rolling_study import next_panel
     from stop_map import job as boundary_scan
     from stop_study import job as boundary_test
@@ -346,8 +350,16 @@ def plan():
                         )
                         early = ("assemble-", "reload-")
                         fixed.extend(j for j in controls if j.key.startswith(early))
+                        fixed.extend(relay_maps(seed))
+                        fixed.extend(relay_training(seed, keys=True))
                         fixed.append(reasoning_job(first_checks[0]))
                         fixed.append(path_job(seed))
+                        relay_runs = list(relay_training(seed, keys=False))
+                        fixed.extend(
+                            j
+                            for j in relay_runs
+                            if j.key.endswith(("teacher", "_cross", "_plain"))
+                        )
                         fixed.append(argument_scan(seed))
                         fixed.extend(compact_jobs(seed, PATH_EDITS))
                         fixed.extend(
@@ -356,6 +368,12 @@ def plan():
                             )
                         )
                         fixed.extend(button_jobs(seed))
+                        fixed.extend(
+                            j
+                            for j in relay_runs
+                            if not j.key.endswith(("teacher", "_cross", "_plain"))
+                        )
+                        fixed.extend(public_test(relay(seed, arm)) for arm in RELAYS)
                         if seed == SEEDS[0]:
                             fixed.extend(presentations())
                             fixed.extend(
