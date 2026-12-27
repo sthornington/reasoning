@@ -4,6 +4,8 @@ import argparse
 import fcntl
 from statistics import mean
 
+import drift_fit as drift
+import drift_report
 import portable_reasoning as pr
 import precision_trial as trial
 import route_interactive as tool
@@ -16,12 +18,25 @@ from route_suffix import FINAL
 from skills_probe import LAB, digest
 from width_study import read
 
-MODELS = {"source": w.PARENT, **{k: w.name(k) for k in w.ARMS}}
+CORRECTIONS = {"drift_" + k: k for k in drift.ARMS}
+MODELS = {
+    "source": w.PARENT,
+    **{k: w.name(k) for k in w.ARMS},
+    **{k: drift.name(arm) for k, arm in CORRECTIONS.items()},
+}
+
+
+def marker(arm):
+    if arm in CORRECTIONS:
+        return drift.done(CORRECTIONS[arm])
+    return w.done(arm)
 
 
 def title(arm):
     if arm == "source":
         return "First 3.22B export"
+    if arm in CORRECTIONS:
+        return drift.ARMS[CORRECTIONS[arm]] + " · 3072"
     method, width = w.ARMS[arm]
     return f"{method.title()} · {width}"
 
@@ -37,8 +52,11 @@ def tag(arm):
 def parent_id(arm):
     if arm == "source":
         return w.spec()["source"]
-    w.validate(arm)
-    return read(w.done(arm))["model"]
+    if arm in CORRECTIONS:
+        drift.validate(CORRECTIONS[arm])
+    else:
+        w.validate(arm)
+    return read(marker(arm))["model"]
 
 
 def config(arm):
@@ -86,7 +104,7 @@ def jobs():
                 "trace-convert-" + arm,
                 LAB / name / "portable" / (FMT + ".json"),
                 ("python3", "-u", "trace_deploy.py", arm, "prepare"),
-                (w.done(arm),),
+                (marker(arm),),
             )
         yield Work(
             "trace-direct-" + arm,
@@ -106,13 +124,13 @@ def jobs():
                 tool.done("base-q4"),
                 LAB / name / "portable" / (FMT + ".json"),
                 *(
-                    [w.done(arm)]
+                    [marker(arm)]
                     if arm != "source"
                     else [LAB / name / "confirmed.json"]
                 ),
             ),
         )
-    for key in w.ARMS:
+    for key in (drift.BASE, *CORRECTIONS, *(k for k in w.ARMS if k != drift.BASE)):
         arm = MODELS[key]
         yield Work(
             "trace-long-" + key,
@@ -209,7 +227,7 @@ def results():
     mapping = []
     outcomes = []
     for arm, name in MODELS.items():
-        if arm != "source":
+        if arm in w.ARMS:
             if not w.done(arm).exists():
                 continue
             data = w.validate(arm)
@@ -272,11 +290,12 @@ def results():
         "",
     ]
     out += paired_differences()
+    out += drift_report.report()
     if outcomes:
         out += [
             "### Can the smaller files answer without a supplied prefix?",
             "",
-            "Each model runs from its Q4 file. GPU MiB totals the reported model, cache and compute buffers for 24 slots during the tool test. Pairs and Games use 24 tokens per response. Long allows 768. Original and Short use independent research with different instructions. Reading supplies the evidence under the shorter instructions.",
+            "Each model runs from its Q4 file. Local function and Reference states are refits of the mixed 3,072-channel model. GPU MiB totals the reported model, cache and compute buffers for 24 slots during the tool test. Pairs and Games use 24 tokens per response. Long allows 768. Original and Short use independent research with different instructions. Reading supplies the evidence under the shorter instructions.",
             "",
             "| Model | File bytes | GPU MiB | Routes /288 | Pairs /112 | Games /24 | Long pairs /112 | Long games /24 | Original /24 | Short /24 | Reading /24 |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",

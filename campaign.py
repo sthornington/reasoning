@@ -184,6 +184,7 @@ def prioritize_stopping_checks(tasks):
 
 def plan():
     import channel_order
+    import drift_fit
     import entry_rule
     import interchange_export
     import interchange_fit
@@ -562,6 +563,7 @@ def plan():
                             fixed.extend(j for j in edge_jobs if j.key not in early_q4)
                             fixed.append(reasoning_job("wide"))
                             fixed.extend(matched_width_jobs())
+                            fixed.append(drift_fit.job())
                             fixed.extend(
                                 j
                                 for j in threshold_jobs

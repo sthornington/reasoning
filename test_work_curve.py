@@ -90,7 +90,9 @@ class CurveTests(unittest.TestCase):
             index = w.checked(data, control, "fp")
             self.assertEqual(len(calls), 224 + (3 * 6 + 4) + (3 * 4 + 4))
             self.assertEqual(len(index), len(calls))
-            self.assertCountEqual(calls[:224], [ids[g.DIRECT, q.prompt] + w.END for q in qs])
+            self.assertCountEqual(
+                calls[:224], [ids[g.DIRECT, q.prompt] + w.END for q in qs]
+            )
             for p in calls[224:]:
                 self.assertIn(len(p), [96 + 5, 384 + 5])
                 self.assertEqual(p[-3:], w.END)
@@ -105,6 +107,16 @@ class CurveTests(unittest.TestCase):
             self.assertEqual(index[384, qs[0].uid, "swap"], ("mate", False))
             self.assertNotIn((96, qs[6].uid, "own"), index)
             self.assertNotIn((384, qs[32].uid, "unrelated"), index)
+            from work_curve_report import summarize
+
+            fixed, swap = summarize("stub", data, index, control)
+            self.assertEqual(
+                fixed[2], "| stub | 384 | 3 | 0 | 3 | 3 | 0 | 6 | 0 | 0 | 0 |"
+            )
+            self.assertEqual(
+                swap[4], "| stub | 384 | Paired | 6 | 0 | 0 | 0 | 6 | 3 | 6 | 0 | 0 |"
+            )
+            self.assertEqual(swap[5].split("|")[4].strip(), "4")
             self.assertRaises(ValueError, w.checked, data, control, "wrong")
             data["rows"][-1][3] = qs[0].uid
             self.assertRaises(ValueError, w.checked, data, control, "fp")
@@ -112,5 +124,5 @@ class CurveTests(unittest.TestCase):
             self.assertRaises(ValueError, w.checked, data, control, "fp")
 
     def test_only_registered_q4_models(self):
-        self.assertEqual(len(w.candidates()), 8)
+        self.assertEqual(len(w.candidates()), 10)
         self.assertLessEqual(w.candidates().keys(), rr.variants().keys())

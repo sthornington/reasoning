@@ -69,6 +69,7 @@ def screen():
     from relay_report import results as relay
     from reserved_replay import report as endings
     from switch_report import results as buttons
+    from work_curve_report import report as readouts
 
     lines = [
         "# Can the student discover a rule and use evidence?",
@@ -234,6 +235,7 @@ def screen():
             *reserved(),
             *standalone(),
             *endings(),
+            *readouts(),
             *relay(),
             *stops(),
             *buttons(),

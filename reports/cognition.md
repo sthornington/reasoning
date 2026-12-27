@@ -2052,6 +2052,7 @@ A group contains two questions where a digit changes the correct choice and two 
 | Q4 · Ordinary scores | 282 | 133 | 0 | 0 | 0 | 0 | 0 | 51 | 32 |
 | Q4 · Scores and swaps | 258 | 123 | 0 | 0 | 0 | 0 | 0 | 51 | 32 |
 | Q4 · Mispaired swaps | 257 | 122 | 0 | 0 | 0 | 0 | 0 | 51 | 32 |
+| Q4 · Top choice | 215 | 146 | 2 | 7 | 2 | 3 | 2 | 51 | 30 |
 | Q4 · Ordinary plus options | 1024 | 657 | 29 | 84 | 24 | 26 | 12 | 42 | 21 |
 | Q4 · Swaps plus options | 1024 | 651 | 26 | 82 | 23 | 26 | 11 | 42 | 21 |
 | Q4 · Mispaired plus options | 1024 | 633 | 22 | 76 | 18 | 23 | 8 | 44 | 24 |
@@ -2080,6 +2081,7 @@ Groups correct on both alphabets out of 32 per task. Difference is a new questio
 | Q4 · Ordinary scores | 0 | 0 | 0 | 0 |
 | Q4 · Scores and swaps | 0 | 0 | 0 | 0 |
 | Q4 · Mispaired swaps | 0 | 0 | 0 | 0 |
+| Q4 · Top choice | 0 | 2 | 0 | 0 |
 | Q4 · Ordinary plus options | 0 | 5 | 0 | 7 |
 | Q4 · Swaps plus options | 0 | 4 | 0 | 7 |
 | Q4 · Mispaired plus options | 0 | 2 | 0 | 6 |
@@ -2097,6 +2099,7 @@ The first model gains and loses complete groups relative to the second. Percenta
 | Q4 · Scores and swaps | Q4 · Starting 2.45B | 0 | 8 | 0 | -6.25 | -10.94 to -2.34 |
 | Q4 · Scores and swaps | Q4 · Ordinary scores | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | Q4 · Scores and swaps | Q4 · Mispaired swaps | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Q4 · Scores and swaps | Q4 · Top choice | 0 | 2 | 0 | -1.56 | -3.91 to +0.00 |
 | Swaps plus options | Ordinary plus options | 19 | 1 | 0 | -0.78 | -2.34 to +0.00 |
 | Swaps plus options | Mispaired plus options | 17 | 0 | 2 | +1.56 | +0.00 to +3.91 |
 | Swaps plus options | Scores and swaps | 0 | 0 | 19 | +14.84 | +8.59 to +21.09 |
@@ -2127,6 +2130,7 @@ The first model gains and loses complete groups relative to the second. Percenta
 | Q4 · Ordinary scores | Ordinary scores | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | Q4 · Scores and swaps | Scores and swaps | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | Q4 · Mispaired swaps | Mispaired swaps | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Q4 · Top choice | Top choice | 0 | 0 | 2 | +1.56 | +0.00 to +3.91 |
 | Q4 · Ordinary plus options | Ordinary plus options | 10 | 10 | 2 | -6.25 | -11.72 to -1.56 |
 | Q4 · Swaps plus options | Swaps plus options | 9 | 10 | 2 | -6.25 | -11.72 to -1.56 |
 | Q4 · Mispaired plus options | Mispaired plus options | 7 | 10 | 1 | -7.03 | -12.50 to -2.34 |
@@ -2178,6 +2182,7 @@ Each file has 2,447,539,200 parameters. GPU MiB sums reported model, cache and c
 | Ordinary scores | 1,552,260,000 | 2,761 | 317.6 | 96 | 6 | 0 | 4 | 0 | 16 |
 | Scores and swaps | 1,552,260,000 | 2,761 | 303.5 | 95 | 6 | 0 | 3 | 0 | 16 |
 | Mispaired swaps | 1,552,260,000 | 2,761 | 299.1 | 97 | 6 | 0 | 2 | 0 | 16 |
+| Top choice | 1,552,260,000 | 2,761 | 315.2 | 114 | 6 | 0 | 8 | 16 | 18 |
 | Ordinary plus options | 1,552,260,000 | 2,761 | 314.6 | 120 | 8 | 0 | 8 | 7 | 18 |
 | Swaps plus options | 1,552,260,000 | 2,761 | 298.3 | 118 | 7 | 0 | 8 | 6 | 18 |
 | Mispaired plus options | 1,552,260,000 | 2,761 | 308.8 | 119 | 9 | 0 | 8 | 0 | 18 |
@@ -2481,7 +2486,7 @@ Positive changes favor mixed calibration over the named reference. We reused the
 
 ### Can the smaller files answer without a supplied prefix?
 
-Each model runs from its Q4 file. GPU MiB totals the reported model, cache and compute buffers for 24 slots during the tool test. Pairs and Games use 24 tokens per response. Long allows 768. Original and Short use independent research with different instructions. Reading supplies the evidence under the shorter instructions.
+Each model runs from its Q4 file. Local function and Reference states are refits of the mixed 3,072-channel model. GPU MiB totals the reported model, cache and compute buffers for 24 slots during the tool test. Pairs and Games use 24 tokens per response. Long allows 768. Original and Short use independent research with different instructions. Reading supplies the evidence under the shorter instructions.
 
 | Model | File bytes | GPU MiB | Routes /288 | Pairs /112 | Games /24 | Long pairs /112 | Long games /24 | Original /24 | Short /24 | Reading /24 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

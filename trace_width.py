@@ -79,7 +79,7 @@ def span(tokens):
     return tokens[:stop]
 
 
-def generate(engine, split):
+def generate(engine, split, *, items=None):
     import torch
 
     tok = engine.tok
@@ -88,7 +88,7 @@ def generate(engine, split):
     ) != [34, 35]:
         raise ValueError("Unexpected tokenizer")
     system = DIRECT + "\n\n" + (path_for("student") / "SYSTEM_PROMPT.txt").read_text()
-    rows = questions(split)
+    rows = questions(split) if items is None else items
     for j in range(0, len(rows), 16):
         texts = [
             tok.apply_chat_template(
