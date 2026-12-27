@@ -11,8 +11,13 @@ from infer import Student
 from surgery import export
 
 
+def backbone_of(engine):
+    model = engine.model.model
+    return getattr(model, "language_model", model)
+
+
 def layers_of(engine):
-    return engine.model.model.language_model.layers
+    return backbone_of(engine).layers
 
 
 def remember(engine):

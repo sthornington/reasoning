@@ -213,3 +213,9 @@ python3 validation_report.py
 python3 audit_report.py
 python3 publish.py
 ```
+
+## Large teacher to local student
+
+See the [120B study](CONDENSE.md). With the previous 3.22B core and the pinned NVIDIA teacher installed, run `./run-transfer` once. This uses offline vLLM for the teacher and the PyTorch wrapper for matched small-model training and evaluation. The teacher and student keep distinct tokenizers. The protocol uses greedy short answers with no rationale in the training data.
+
+Development screening of the preexisting models can be repeated with `./torch-run skills_probe.py core`, `./torch-run skills_probe.py dense` and `./torch-run skills_probe.py wide`. The files in .local/results/coach contain only local generations and scores. The new models and reload checks live in .local/core/teacher_transfer. All of these paths are ignored by Git.

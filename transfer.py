@@ -9,7 +9,7 @@ from pathlib import Path
 
 from core_calibration import ROOT, packed, path
 from core_eval import evaluate, problems
-from core_fit import edit, get_grams, layers_of, remember
+from core_fit import backbone_of, edit, get_grams, layers_of, remember
 from demonstrations import curriculum
 from infer import Student
 from surgery import export
@@ -121,7 +121,7 @@ def fit(engine, rows, args):
     opt = torch.optim.AdamW(
         params, lr=args.lr, betas=(0.9, 0.98), weight_decay=0.0, fused=True
     )
-    model = engine.model.model.language_model
+    model = backbone_of(engine)
     data = [encode(engine.tok, row) for row in rows]
     random.Random(args.seed).shuffle(data)
     steps = math.ceil(len(data) / args.batch)

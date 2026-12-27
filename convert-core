@@ -1,0 +1,8 @@
+#!/bin/bash
+# CPU-only, offline conversion using the locally pinned conversion tools.
+set -euo pipefail
+cd "$(dirname "$0")"
+exec docker run --rm --network=none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e PYTHONPATH=/work/.local/extra:/work/.local/gguf-deps -e PYTHONDONTWRITEBYTECODE=1 \
+  -e OMP_NUM_THREADS=3 -e HF_HUB_OFFLINE=1 -v "$PWD:/work" -w /work \
+  --entrypoint python3 "${TORCH_IMAGE:-galaxy:26.11}" .local/llama.cpp/convert_hf_to_gguf.py "$@"

@@ -11,6 +11,7 @@ import markdown
 PUBLIC = Path(".local/site")
 SOURCES = [
     ("index", "Overview", "Overview", ""),
+    ("condense", "120B to 3B", "Experiment", "CONDENSE.md"),
     ("core", "Distillation", "Experiment", "CORE.md"),
     ("audit", "Fresh evidence check", "Experiment", "reports/audit.md"),
     ("validation", "Held-out results", "Experiment", "reports/validation.md"),
@@ -115,11 +116,11 @@ def overview():
             for name, value in zip(["3B", "8B", "14B"], values)
         )
         charts.append(f'<div class="plot"><h3>{label}</h3>{bars}</div>')
-    lead = Path("CORE.md").read_text().split("\n\n")[1]
+    lead = Path("CONDENSE.md").read_text().split("\n\n")[1]
     return f"""
 <h1>How much reasoning can we keep?</h1>
 <p class="lead">The aim is a compact, local model that can work through new problems, recognize missing facts and retrieve them from a separate archive.</p>
-<section class="latest"><small>Latest experiment</small><p>{html.escape(lead)}</p><a href="core.html">Read the distillation log →</a> &nbsp; <a href="audit.html">Fresh evidence check →</a></section>
+<section class="latest"><small>Latest experiment</small><p>{html.escape(lead)}</p><a href="condense.html">Follow the 120B experiment →</a> &nbsp; <a href="audit.html">Fresh evidence check →</a></section>
 {audit_chart()}
 <h2>Can a second model edit the weights?</h2>
 <p>We asked three sizes of Theta to steer the same part of a dense 8B model. The 1B editor raised correct handling of both conflicting instructions from 65 to 69 cases out of 72. A direct edit reached 70. Getting the model to request a lookup for specific facts proved harder.</p>

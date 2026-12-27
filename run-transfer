@@ -1,0 +1,19 @@
+#!/bin/bash
+# One GPU at a time. All prompts, generations, fitted models, and reports stay local here.
+set -euo pipefail
+cd "$(dirname "$0")"
+lab=.local/core/teacher_transfer
+mkdir -p "$lab"
+if ! test -f .local/results/coach/nemotron/test.json; then
+    ./vllm-run teach_large.py > "$lab/large.log" 2>&1
+fi
+./torch-run training_sets.py core > "$lab/core-training.log" 2>&1
+for arm in nemotron core reference; do
+    name="from_${arm}"
+    if ! test -f "$lab/$name/export.json"; then
+        ./torch-run distill_answers.py "$name" --source "$arm" > "$lab/$name-train.log" 2>&1
+    fi
+    if ! test -f "$lab/$name/guard.json"; then
+        ./torch-run distill_answers.py "$name" --validate > "$lab/$name-val.log" 2>&1
+    fi
+done
