@@ -6,6 +6,10 @@
 
 Factual recall carries zero weight in this objective. Do not deliberately induce forgetting. Keep whatever helps the model understand the problem, recognize a missing measurement, identify a source, interpret a finding or change its decision when the evidence changes. Count an external index as part of deployment cost. Evaluate the quality of the decisions the system makes with it.
 
+## How to choose weight changes
+
+Our central method is to [map activations with controlled interventions](ACTIVATIONS.md). Trace a decision from one changed input through individual blocks and groups of weights. Check causal effects on fresh examples, compare the proposed edit with matched controls and verify what the reloaded model can still do. Protect mechanisms that generalize. Measure removal separately from changing behavior.
+
 ## What would count as success?
 
 Give the teacher and the student the same unfamiliar decision, the same available sources and comparable time and tool budgets. Withhold the teacher's answer and search history from the student. Judge the two systems independently against checkable evidence. A student can improve on its teacher by rejecting an unsupported claim.

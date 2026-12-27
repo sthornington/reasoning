@@ -1,0 +1,49 @@
+# How to find weights worth protecting
+
+**Our first target is the ability to act on corrected evidence.** A small dense student chose the right product and report on both sides of a revised measurement in 69 of 80 cases with familiar language. Changing the correction wording reduced that to 2 of 80 with the same underlying evidence. This gives us a reproducible failure to study. [See the activation map](reports/activations.md) and [the behavioral controls](reports/inquiry.md).
+
+## A single change with a known consequence
+
+Suppose a store wants the brighter display. The report corrects display A from an earlier reading to 42 in one version and to 62 in the other. Both questions include the same unrelated report.
+
+| Fixed reading of B | A at 42 | A at 62 | What should happen |
+|---|---|---|---|
+| 52 | Choose B | Choose A | Reverse the decision |
+| 32 | Choose A | Choose A | Keep the decision |
+| 72 | Choose B | Choose B | Keep the decision |
+
+We also reverse the goal by asking for smaller latency. Each family has six prompts. Each change to A replaces the same single digit in each of its three contexts. We run every change in both directions. Different organizations, report numbers, positions, devices and magnitudes help expose shortcuts. The question contains the evidence so that retrieval cannot account for a difference.
+
+## Navigate from behavior to weight columns
+
+1. **Locate candidate blocks.** Run the same six prompts together. At one site, replace the recipient's activation with its counterpart's activation at matching positions. Resume the unmodified computation from there. Repeat independently for 26 attention output projections and 26 feed-forward outputs. Retain the original weights throughout.
+2. **Subtract a matched control.** Measure how far the A versus B logit margin moves in the direction of the donor's answer for the changing decision. Keep the same measurement axis when B is below or above both readings. Subtract the average shift in those two controls. A linear response to the changed digit alone cancels. A positive difference indicates sensitivity to the comparison context. Several mechanisms could produce it.
+3. **Lock and replicate.** On 12 discovery families, select the largest signed difference in each type of block and the smallest absolute difference overall. On 24 new families, test the selected sites using familiar and changed wording. For the overall leader, restrict the swap to the changed digit, intervening positions or the last prompt token. Swapping only positions before the changed digit must do nothing in a causal model. Check exact restoration after removing the hooks.
+4. **Narrow to heads.** At the strongest attention block, repeat the intervention on the input to the output projection, one head at a time. This isolates each head's contribution before mixing. Choose the largest signed effect, the smallest remaining absolute effect and a seeded control among the four remaining heads closest in weight norm. Verify all three on the replication cases.
+5. **Test the weights separately.** A head occupies 128 input columns of a 3,072-row attention output projection. In memory only, zero each of the three heads separately, then try a gain of 1.25 on the leader and the norm control separately. Compare against unedited inference. Restore the original columns and check the full parameter fingerprint after every arm. Never use a donor prompt when testing a weight change.
+6. **Check consequences.** On 48 further families, require both freely generated decisions and both report numbers to be correct. Compare familiar wording, changed wording and a third wording held out of selection. Check 96 earlier reasoning problems and 40 archive decisions as guards. Count cases lost and gained individually. A brittle gain, an effect shared equally by controls or an irreversible change fails the screen.
+
+## Interpret the evidence
+
+The first driver is the 3.22B student after verified search-action training. Its model fingerprint and prompt digests identify the run. The initial question concerns a local comparison skill. A high score for one site does not identify a general reasoning core. An apparently quiet block can carry useful information in a different context or work in parallel with another block. A layer may be important to the output even when intervening on that layer is a poor way to change the behavior.
+
+Report uncertainty by resampling whole families, keeping all six related prompts together. The displayed 95% intervals use 1,000 bootstrap samples with a fixed seed. The discovery winner has selection bias. Treat replication as evidence for a direction only when its interval excludes zero in that direction. The wording checks share examples. They do not count as independent replications. A diagnostic zeroing experiment saves no bytes.
+
+We will prioritize preserving effects that recur on new families and testing transfer to logic, arithmetic, tool routing and unfamiliar languages for the same instruction. A candidate for actual removal must pass multiple capability checks against the strong teacher after reconstruction, export and reload. A small average change in distribution already proved inadequate on the [depth tests](reports/inquiry.md).
+
+## Reproduce the map
+
+Run the following after the verified-actions student has been saved by `./run-inquiry`. Results and activations stay on this machine. The scripts retain per-family changes and a model fingerprint locally. The site publishes aggregates.
+
+```bash
+./torch-run activation_map.py
+./torch-run activation_surgery.py
+python3 inquiry_report.py
+python3 publish.py
+```
+
+All indices start at zero. The three random seeds are 824271, 212951 and 541079. Full intervention rows are local to `.local/results/inquiry/activation`. Preserve a completed directory separately before rerunning with a different protocol.
+
+## Methods behind the design
+
+We draw on [activation patching and metric choice](https://arxiv.org/abs/2309.16042) and [causal tracing and localized editing](https://arxiv.org/abs/2202.05262). [Does Localization Inform Editing?](https://arxiv.org/abs/2301.04213) motivates the independent weight test. For a much larger teacher, [AtP*](https://arxiv.org/abs/2403.00745) offers an approximate way to screen candidates before exact interventions. The first map uses actual swaps at every tested site.

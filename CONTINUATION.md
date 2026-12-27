@@ -2,6 +2,12 @@
 
 The objective in [MISSION.md](MISSION.md) supersedes the early pilot plan. Preserve 100% of the teacher's independent reasoning, logic, judgment and tool use in the smallest deployable model. Do not optimize for factual recall or deliberate forgetting.
 
+## Priority from the user
+
+Make systematic, reproducible activation navigation the central method for weight surgery. Read [the protocol](ACTIVATIONS.md). Inspect the `reason-activation` and `reason-surgery` jobs and bounded tails in `.local/results/inquiry/activation`. The probes run after `iq_program_1917` is trained. The second job requires the completed block map and replications. Confirm fresh model fingerprints, exact restoration and held-out differences against controls before interpreting an edit.
+
+Use the first map to learn what to protect. If the peak fails on unseen wording, isolate the earliest divergence between the two wordings using semantic positions and compare the successful training variant. If a head replicates, test a separate task and look for redundant paths via pairwise interventions. Extend the same method to tool initiation and pure logic with separate controls. Compare the same prompts before and after the verified training update, and with the original large teacher on tasks it solves. Preserve a fresh final confirmation set. Test low-impact candidates across multiple tasks before any physical cut.
+
 ## Resume from the evidence
 
 Inspect `systemctl --user list-units --all 'reason-*'`, `ls -lt .local/results/inquiry`, the latest small log tails and the last Git checkpoint. The large model logs can be many megabytes. Use bounded tails. All GPU jobs share `.local/gpu.lock`. Jobs waiting on the lock can have empty output logs. Avoid duplicate runs. The run scripts and their output files are authoritative if this note ages.
