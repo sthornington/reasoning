@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(".local/results/inquiry")
 LAB = Path(".local/core/teacher_transfer")
 STATE = Path(".local/queue-check.json")
-TIMER = "reason-check.timer"
+TIMER = "reason-watch.timer"
 
 
 def jobs():
@@ -103,7 +103,10 @@ def observe(now):
     paths = [
         p
         for p in ROOT.rglob("*")
-        if p.suffix in (".log", ".json") and p.is_file() and p.stat().st_size
+        if p.suffix in (".log", ".json", ".partial")
+        and p.name not in ("queue.json", "failures.json")
+        and p.is_file()
+        and p.stat().st_size
     ]
     latest = max((p.stat().st_mtime for p in paths), default=0)
     return max(0, int((now - latest) / 60))
@@ -143,6 +146,17 @@ def inspect(now, state):
             attempts[job] = attempts.get(job, 0) + 1
         else:
             review.append(job)
+    # The persistent dispatcher handles dependencies and starts the next eligible job.
+    manifest = ROOT / "width" / "queue.json"
+    if manifest.exists():
+        campaign = json.loads(manifest.read_text())
+        if active("campaign"):
+            if campaign.get("current"):
+                running.append("campaign")
+        else:
+            review.append("dispatcher inactive")
+        if campaign["failed"] or campaign["status"] == "low storage":
+            review.append("experiment requires review")
     if age >= 20 and (busy or running):
         review.append("no recent output")
     return {
@@ -160,7 +174,7 @@ def inspect(now, state):
 
 def main(until):
     now = time.time()
-    if now < until and not Path(".local/pause-checks").exists():
+    if (until is None or now < until) and not Path(".local/pause-checks").exists():
         state = json.loads(STATE.read_text()) if STATE.exists() else {}
         record = inspect(now, state)
         print(json.dumps(record), flush=True)
@@ -169,11 +183,11 @@ def main(until):
         tmp.replace(STATE)
         # Rebuild the site from the same aggregate sources used by run-pages.
         subprocess.run(["python3", "publish.py"], check=True)
-    if now + 600 >= until:
+    if until is not None and now + 600 >= until:
         subprocess.run(["systemctl", "--user", "stop", "--no-block", TIMER], check=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--until", type=int, required=True)
+    parser.add_argument("--until", type=int)
     main(parser.parse_args().until)

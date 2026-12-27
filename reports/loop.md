@@ -8,7 +8,54 @@ See the [experiment design](LOOP.md) for controls and [the longer reasoning test
 
 Each pair uses the same graph across both phrasings. The starting point changes within a pair. Both versions must be right on both starts for a stable success. All students use 26 visits with one output token. No layers are removed. See the [intervention design](LOOP.md).
 
-The new comparison is in progress. Results appear after each completed check.
+Seed 1917 selected blocks 13, 7, 12, 8, 9, 6 in order of the measured effect. The same six locations are fixed for both seeds. Each cell below averages the loss in destination logit margin after individually reverting the query and value outputs in one of those blocks. Positive values mean the learned changes helped on these prompts.
+
+| Scan | Selected six | Weakest six | Random six | Repeated six | Largest six |
+|---|---:|---:|---:|---:|---:|
+| First set · 1917 | 0.597 | 0.010 | 0.320 | 0.439 | 0.547 |
+| Replication · 1917 | 0.647 | 0.018 | 0.364 | 0.406 | 0.611 |
+
+All scores are out of 320 pairs except six moves, which is out of 64. Missed counts stable teacher successes lost by the student.
+
+| Model | Original wording | Changed wording | Stable | Six moves stable | Missed |
+|---|---:|---:|---:|---:|---:|
+| 120B direct | 97 | 108 | 75 | 0 | 0 |
+| Starting student | 91 | 54 | 42 | 0 | 40 |
+| Single pass · 1917 | 256 | 212 | 209 | 3 | 0 |
+| All updates · 1917 | 264 | 218 | 212 | 3 | 4 |
+| Selected six · 1917 | 202 | 151 | 142 | 1 | 12 |
+| Random six · 1917 | 138 | 87 | 78 | 0 | 28 |
+| Repeated six · 1917 | 193 | 142 | 132 | 0 | 8 |
+| Largest six · 1917 | 207 | 139 | 130 | 1 | 20 |
+| Weakest six · 1917 | 96 | 59 | 46 | 0 | 37 |
+| Other twenty · 1917 | 195 | 130 | 119 | 0 | 11 |
+| Single pass · 7093 | 250 | 214 | 211 | 1 | 1 |
+
+Changes count whole stable pairs, resampled within distance for 5,000 bootstrap draws. Comparisons are exploratory.
+
+| Change | Gained | Lost | Net pp | 95% interval, pp |
+|---|---:|---:|---:|---:|
+| All updates · 1917 to selected six | 7 | 77 | -21.9 | -26.6 to -17.2 |
+| Single pass · 1917 to selected six | 5 | 72 | -20.9 | -25.6 to -16.2 |
+| Random six · 1917 to selected six | 68 | 4 | +20.0 | +15.6 to +24.7 |
+| Repeated six · 1917 to selected six | 27 | 17 | +3.1 | -0.9 to +7.2 |
+| Largest six · 1917 to selected six | 16 | 4 | +3.8 | +1.2 to +6.6 |
+| Weakest six · 1917 to selected six | 100 | 4 | +30.0 | +25.3 to +34.7 |
+
+Every loss counts an earlier success of the starting student, regardless of gains on other examples.
+
+| Model | Reasoning / 283 | Lost | Archive / 120 | Lost |
+|---|---:|---:|---:|---:|
+| Starting student | 141 | 0 | 113 | 0 |
+| Single pass · 1917 | 140 | 9 | 110 | 5 |
+| All updates · 1917 | 141 | 10 | 108 | 9 |
+| Selected six · 1917 | 145 | 3 | 111 | 3 |
+| Random six · 1917 | 140 | 4 | 110 | 4 |
+| Repeated six · 1917 | 144 | 4 | 113 | 4 |
+| Largest six · 1917 | 143 | 4 | 111 | 3 |
+| Weakest six · 1917 | 139 | 4 | 110 | 4 |
+| Other twenty · 1917 | 140 | 7 | 107 | 7 |
+| Single pass · 7093 | 138 | 10 | 112 | 3 |
 
 ## Where to repeat
 

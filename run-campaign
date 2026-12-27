@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+while true; do
+    python3 -u campaign.py
+done

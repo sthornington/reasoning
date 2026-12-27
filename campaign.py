@@ -1,0 +1,211 @@
+"""Local, resumable experiment dispatcher. A fresh plan is built after each GPU job."""
+
+import fcntl
+import json
+import shutil
+import subprocess
+import time
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+
+from inquiry import write
+from skills_probe import LAB
+from width_study import METHODS, ROOT, SEEDS, WIDTHS, label, parent, stats_path
+
+PAUSE = Path(".local/pause-checks")
+STATE = ROOT / "queue.json"
+FAILURES = ROOT / "failures.json"
+MIN_FREE = 400 * 1024**3
+
+
+@dataclass(frozen=True)
+class Work:
+    key: str
+    marker: Path
+    command: tuple
+    requires: tuple = ()
+
+
+def ready(p):
+    return p.is_file() and p.stat().st_size > 0
+
+
+def calibrate(seed):
+    return Work(
+        f"calibrate-{seed}",
+        ROOT / str(seed) / "calibration.json",
+        ("./torch-run", "width_study.py", str(seed)),
+    )
+
+
+def screen(name):
+    return Work(
+        f"screen-{name}",
+        ROOT / name / "screen.json",
+        ("./torch-run", "width_eval.py", "screen", name),
+        (LAB / name / "export.json",),
+    )
+
+
+def confirm(name):
+    return Work(
+        f"confirm-{name}",
+        ROOT / name / "validated.json",
+        ("./torch-run", "width_eval.py", "confirm", name),
+        (ROOT / name / "screen.json",),
+    )
+
+
+def exports(seed, width, method):
+    name = label(seed, width, method)
+    yield Work(
+        f"build-{name}",
+        LAB / name / "width.json",
+        ("./torch-run", "width_study.py", str(seed), str(width), method),
+        (calibrate(seed).marker, stats_path(seed)),
+    )
+    yield screen(name)
+
+
+def repair(seed, width, method, kind):
+    name = label(seed, width, method)
+    model = name + "_" + kind
+    yield Work(
+        f"restore-{model}",
+        LAB / model / "repair.json",
+        ("./torch-run", "width_eval.py", kind, name, str(seed)),
+        (screen(name).marker,),
+    )
+    yield screen(model)
+
+
+def core_plan():
+    # Interleave the first recovery and control comparisons with the width sweep.
+    for seed in SEEDS:
+        yield calibrate(seed)
+        yield screen(parent(seed))
+        for method in METHODS:
+            yield from exports(seed, WIDTHS[0], method)
+        for method in ("context", "energy"):
+            for kind in ("soft", "keys"):
+                yield from repair(seed, WIDTHS[0], method, kind)
+    for seed in SEEDS:
+        yield confirm(parent(seed))
+        for method in ("context", "energy"):
+            for kind in ("", "_soft", "_keys"):
+                yield confirm(label(seed, WIDTHS[0], method) + kind)
+    for width in WIDTHS[1:]:
+        for seed in SEEDS:
+            for method in METHODS:
+                yield from exports(seed, width, method)
+            for method in ("context", "energy"):
+                for kind in ("soft", "keys"):
+                    yield from repair(seed, width, method, kind)
+    for width in WIDTHS[1:]:
+        for seed in SEEDS:
+            for method in ("context", "energy"):
+                for kind in ("", "_soft", "_keys"):
+                    yield confirm(label(seed, width, method) + kind)
+
+
+def plan():
+    from extended_study import extended_plan
+    from rolling_study import next_panel
+
+    # Put early teacher comparisons near the candidates they test. After round
+    # one, alternate rolling panels with fixed studies, then continue on new data.
+    wave = list(next_panel())
+    index = int(wave[0].key.split("-")[1])
+    fixed = list(core_plan()) + list(extended_plan())
+    if index < 2:
+        target = f"screen-narrow_{SEEDS[index]}_5120_energy_keys"
+        offset = next(i + 1 for i, job in enumerate(fixed) if job.key == target)
+    else:
+        offset = min(len(fixed), 50 + 35 * (index - 2))
+    yield from fixed[:offset]
+    yield from wave
+    yield from fixed[offset:]
+
+
+def choose(tasks, failures, now):
+    waiting = blocked = complete = 0
+    selected = None
+    for job in tasks:
+        if ready(job.marker):
+            complete += 1
+            continue
+        fail = failures.get(job.key, {})
+        if (
+            fail.get("retry_at", 0) > now
+            or fail.get("tries", 0) >= 2
+            or not all(ready(p) for p in job.requires)
+        ):
+            blocked += 1
+            continue
+        if selected is None:
+            selected = job
+        waiting += 1
+    return selected, {"complete": complete, "eligible": waiting, "waiting": blocked}
+
+
+def step():
+    now = time.time()
+    failures = json.loads(FAILURES.read_text()) if FAILURES.exists() else {}
+    jobs = list(plan())
+    if len({job.key for job in jobs}) != len(jobs):
+        raise RuntimeError("Duplicate job")
+    job, counts = choose(jobs, failures, now)
+    free = shutil.disk_usage(".").free
+    pause = PAUSE.exists()
+    state = {
+        **counts,
+        "time": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "free_gib": free // 2**30,
+        "failed": [k for k, v in failures.items() if v["tries"] >= 2],
+        "current": None,
+    }
+    if pause or free < MIN_FREE or job is None:
+        state["status"] = (
+            "paused"
+            if pause
+            else "low storage"
+            if free < MIN_FREE
+            else "waiting for prerequisites"
+            if counts["waiting"]
+            else "complete"
+        )
+        write(STATE, state)
+        print(state, flush=True)
+        return 60
+    state.update(current=job.key, status="running or queued")
+    write(STATE, state)
+    print(state, flush=True)
+    log = ROOT / "logs" / (job.key + ".log")
+    log.parent.mkdir(exist_ok=True, parents=True)
+    with log.open("a") as out:
+        print(state["time"], job.key, file=out, flush=True)
+        result = subprocess.run(
+            job.command, stdout=out, stderr=subprocess.STDOUT, check=False
+        )
+    if result.returncode != 0 or not ready(job.marker):
+        failures[job.key] = {
+            "tries": failures.get(job.key, {}).get("tries", 0) + 1,
+            "exit": result.returncode,
+            "retry_at": time.time() + 600,
+        }
+        print("Review", job.key, failures[job.key], flush=True)
+    else:
+        failures.pop(job.key, None)
+        print("Verified", job.key, round(time.time() - now, 1), "s", flush=True)
+    write(FAILURES, failures)
+    return 0
+
+
+if __name__ == "__main__":
+    ROOT.mkdir(exist_ok=True, parents=True)
+    with (ROOT / "dispatch.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        delay = step()
+        if delay:
+            time.sleep(delay)

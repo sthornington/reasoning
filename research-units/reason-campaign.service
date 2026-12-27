@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the next eligible reasoning experiment on the GB10
+After=docker.service
+
+[Service]
+WorkingDirectory=%h/projects/reasoning
+ExecStart=/bin/bash ./run-campaign
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Resume eligible local experiments and refresh queue status
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/reasoning
+ExecStart=/usr/bin/python3 check_queue.py

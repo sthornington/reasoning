@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh aggregate reasoning reports when results change
+
+[Service]
+WorkingDirectory=%h/projects/reasoning
+ExecStart=/bin/bash ./run-pages
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

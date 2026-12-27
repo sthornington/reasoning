@@ -105,7 +105,20 @@ def low_rank(linear, rank, gain=2):
     return (a, b), merge
 
 
-def fit(engine, rows, args, *, adapter_layers=None):
+def soft_loss(logits, reference, temperature=2.0):
+    import torch.nn.functional as F
+
+    return (
+        F.kl_div(
+            F.log_softmax(logits.float() / temperature, dim=-1),
+            F.softmax(reference.detach().float() / temperature, dim=-1),
+            reduction="batchmean",
+        )
+        * temperature**2
+    )
+
+
+def fit(engine, rows, args, *, adapter_layers=None, guide=None):
     import torch
     import torch.nn.functional as F
 
@@ -139,6 +152,13 @@ def fit(engine, rows, args, *, adapter_layers=None):
         h = model(input_ids=tokens, use_cache=False).last_hidden_state
         logits = engine.model.lm_head(h[indices, pos])
         loss = F.cross_entropy(logits.float(), labels)
+        if guide is not None:
+            with torch.no_grad():
+                target = backbone_of(guide)(
+                    input_ids=tokens, use_cache=False
+                ).last_hidden_state
+                reference = guide.model.lm_head(target[indices, pos])
+            loss = 0.5 * loss + 0.5 * soft_loss(logits, reference)
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
         opt.step()

@@ -11,6 +11,7 @@ from loop_report import results as loop_results
 from map_report import results as map_results
 from skills_probe import LAB, digest
 from teacher_report import paired_questions, scores
+from width_report import results as width_results
 
 NAMES = {
     "teacher": "120B direct",
@@ -337,3 +338,4 @@ if __name__ == "__main__":
     Path("reports/cognition.md").write_text(screen())
     Path("reports/activations.md").write_text(map_results())
     Path("reports/loop.md").write_text(loop_results())
+    Path("reports/width.md").write_text(width_results())
