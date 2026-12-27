@@ -6,11 +6,39 @@ from types import SimpleNamespace
 import torch
 
 import closing_edit as c
+import closing_positions as positions
 import precision_patch as p
 import precision_trial as trial
 
 
 class ClosingEdit(unittest.TestCase):
+    def test_position_substitution_excludes_padding_from_error(self):
+        x = torch.zeros((2, 5, 3))
+        y = torch.ones_like(x)
+        idx = torch.arange(2)
+        pos = torch.tensor([1, 3])
+        last = positions.choose(x, y, idx, pos, "last")
+        prior = positions.choose(x, y, idx, pos, "prior")
+        self.assertEqual(last.sum(), 6)
+        self.assertTrue(torch.equal(last[idx, pos], y[idx, pos]))
+        self.assertTrue(
+            torch.equal(last + prior, positions.choose(x, y, idx, pos, "all"))
+        )
+        self.assertFalse(x.any())
+        y[0, 2:] = 800
+        y[1, 4:] = 800
+        measured = positions.discrepancies(x, y, y * 0.5, pos)
+        torch.testing.assert_close(measured, torch.tensor([6.0, 1.5, 12.0, 3.0]))
+        with self.assertRaises(ValueError):
+            positions.choose(x, y, idx, pos, "invalid")
+
+    def test_new_problem_family_is_disjoint(self):
+        earlier = {q for k in c.SPLITS for q, _ in c.cases(k)}
+        fresh = {q for q, _ in c.cases("product")}
+        self.assertEqual(len(fresh), 32)
+        self.assertFalse(earlier & fresh)
+        self.assertNotIn("product", c.SPLITS)
+
     def test_distinct_questions_and_selection(self):
         from reasoning_guard import questions
 
@@ -90,7 +118,10 @@ class ClosingEdit(unittest.TestCase):
         ).float()
         torch.testing.assert_close(x, block.up(final))
         torch.testing.assert_close(y, c.mlps(b)[0](final) - block(final))
-        with self.assertRaisesRegex(ValueError, "rollback"), c.edit(a, saved, [0], False):
+        with (
+            self.assertRaisesRegex(ValueError, "rollback"),
+            c.edit(a, saved, [0], False),
+        ):
             self.assertFalse(torch.equal(original, block.down_proj.weight))
             raise ValueError("rollback")
         self.assertIs(block.down_proj.weight, w)

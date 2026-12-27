@@ -321,10 +321,12 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Relabeled route edit · mixed-early · GPU | direct | 27 | 147 | 50 | 0 | 3 | 18 | 2 | 1 | 3 | 4 | 0 |
 | Relabeled route edit · mixed-late · GPU | direct | 29 | 154 | 41 | 0 | 5 | 17 | 3 | 2 | 3 | 6 | 0 |
 | Relabeled route edit · mixed-query · GPU | direct | 26 | 154 | 44 | 0 | 4 | 17 | 2 | 2 | 2 | 6 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | 29 | 147 | 48 | 0 | 4 | 17 | 2 | 2 | 3 | 4 | 0 |
 | Transplant · BF16 · GPU | direct | 34 | 158 | 32 | 0 | 10 | 13 | 4 | 6 | 8 | 24 | 0 |
 | Transplant · Q4_K_M · GPU | direct | 33 | 153 | 38 | 0 | 9 | 16 | 6 | 3 | 7 | 24 | 1 |
 | Transplant · Q3_K_M · GPU | direct | 36 | 155 | 33 | 0 | 9 | 14 | 4 | 5 | 7 | 22 | 0 |
 | Transplant · Q2_K · GPU | direct | 34 | 160 | 30 | 0 | 8 | 16 | 5 | 3 | 6 | 3 | 0 |
+| 3.43B · Original text · Q4_K_M · GPU | direct | 33 | 135 | 17 | 39 | 5 | 14 | 0 | 5 | 3 | 21 | 0 |
 
 The file column counts the GGUF alone. GPU buffers sum the model, compute and key-value cache allocations reported at startup. RSS is peak resident memory of the server process. These measures can overlap on unified memory. Seconds cover batched completion and decoding calls for the full panel, excluding startup. Tokens include the game calls. We omit timing on resumed panels.
 
@@ -340,10 +342,12 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | Relabeled route edit · mixed-early · GPU | direct | 2.448 | 1.686 | 12 | 3.43 | 8.68 | 5.6 | 917 |
 | Relabeled route edit · mixed-late · GPU | direct | 2.448 | 1.686 | 12 | 3.43 | 8.74 | 5.7 | 971 |
 | Relabeled route edit · mixed-query · GPU | direct | 2.448 | 1.661 | 12 | 3.41 | 8.68 | 5.5 | 955 |
+| Relabeled route edit · mixed-value · GPU | direct | 2.448 | 1.578 | 12 | 3.33 | 8.77 | 5.3 | 919 |
 | Transplant · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.41 | 8.8 | 1198 |
 | Transplant · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.84 | 5.6 | 1166 |
 | Transplant · Q3_K_M · GPU | direct | 2.448 | 1.329 | 12 | 3.10 | 2.83 | 5.5 | 1191 |
 | Transplant · Q2_K · GPU | direct | 2.448 | 1.104 | 12 | 2.89 | 2.80 | 4.8 | 1067 |
+| 3.43B · Original text · Q4_K_M · GPU | direct | 3.429 | 2.147 | 12 | 3.87 | 7.86 | 13.0 | 2290 |
 
 Each question pair requires two correct replies. Each game requires the full sequence after the two tests. Kept and lost track specific teacher successes at the same limit. Student only counts other successes. Cut counts unfinished individual replies or games.
 
@@ -429,6 +433,14 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Relabeled route edit · mixed-query · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Relabeled route edit · mixed-query · GPU | direct | Grid rule | 16 | 6 | 2 | 2 | 4 | 0 | 0 |
 | Relabeled route edit · mixed-query · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Corrections | 16 | 2 | 2 | 0 | 2 | 2 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Grid rule | 16 | 6 | 1 | 1 | 5 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | 16 | 9 | 1 | 1 | 8 | 0 | 0 |
@@ -461,6 +473,14 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Transplant · Q2_K · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · Q2_K · GPU | direct | Grid rule | 16 | 6 | 3 | 3 | 3 | 0 | 0 |
 | Transplant · Q2_K · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3.43B · Original text · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 10 |
+| 3.43B · Original text · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 3.43B · Original text · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 2 |
+| 3.43B · Original text · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 1 | 1 | 1 | 0 | 0 |
+| 3.43B · Original text · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 3.43B · Original text · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 24 |
+| 3.43B · Original text · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 3 |
+| 3.43B · Original text · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 13 |
 
 ### Where do previously correct solutions disappear?
 
@@ -540,6 +560,14 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 | Relabeled route edit · mixed-query · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
 | Relabeled route edit · mixed-query · GPU | direct | Grid rule | Q4_K_M | 2 | 0 | 0 | 0 |
 | Relabeled route edit · mixed-query · GPU | direct | Switch game | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Arithmetic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Ordering | Q4_K_M | 1 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Coordinates | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Corrections | Q4_K_M | 2 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Logic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-value · GPU | direct | Grid rule | Q4_K_M | 1 | 1 | 0 | 1 |
+| Relabeled route edit · mixed-value · GPU | direct | Switch game | Q4_K_M | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | Native | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | Native | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | Native | 1 | 0 | 0 | 0 |
@@ -1608,6 +1636,115 @@ Gained / lost successes against the indicated reference on the same cases.
 | Random interior | 120B | 0 / 20 | – | – | 5 / 0 | 0 / 0 | 1 / 5 | 5 / 4 | 0 / 15 |
 | Random interior | Starting student | 155 / 3 | 57 / 0 | 45 / 0 | 1 / 0 | 0 / 0 | 10 / 2 | 11 / 2 | 0 / 3 |
 | Random interior | Relabeled fit | 3 / 8 | 4 / 4 | 1 / 12 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 1 | 1 / 0 |
+
+### Can the student distinguish closing its work from ending the reply?
+
+After an identical calculation, compare an open working section with one closed before the calculation. Open and Closed give the mean log odds of closing the section versus ending the entire reply. Positive favors closing. Gap is the mean absolute distance from the original model across both states, in nats. Other possible tokens remain available. Neither metric measures successful reasoning.
+
+The [edit protocol](ACTIVATIONS.md#where-does-the-student-lose-the-ability-to-finish-an-answer) selects four feed-forward blocks on 24 additions. On 32 different subtractions compare full output substitution with a fitted correction to each output matrix. The shuffled control keeps each target in its original state but changes its arithmetic example. Norm measures the joint change after rounding the weights. Parameter counts and stored tensor bytes are unchanged.
+
+| Model | Blocks | Swap open | Swap closed | Swap gap | Edit open | Edit closed | Edit gap | Norm |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Unedited 3B | – | +11.490 | +11.725 | 0.000 | – | – | – | – |
+| Route fit | – | +6.504 | -7.508 | 12.110 | – | – | – | – |
+| Strongest | 0, 1, 8, 5 | +9.346 | -3.552 | 8.710 | +6.768 | -8.036 | 12.241 | 1.341 |
+| Weakest | 3, 12, 17, 21 | +4.161 | -10.608 | 14.831 | +6.707 | -7.854 | 12.181 | 1.153 |
+| Random | 22, 4, 9, 7 | +7.629 | -10.852 | 13.219 | +6.840 | -7.004 | 11.689 | 1.333 |
+| Shuffled targets | 0, 1, 8, 5 | – | – | – | +6.546 | -8.176 | 12.422 | 1.492 |
+
+The following rows require reload agreement before free responses. Route gains and losses compare with the original fit. Tool calls use the original instructions. Pairs, games and empty final answers use the longer reasoning mode. A dash indicates an unavailable comparison.
+
+| Model | Routes /288 | Lost | Gained | Tools /24 | Pairs /112 | Games /24 | Empty /224 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Route fit | 273 | – | – | 0 | 0 | 0 | 163 |
+| Strongest | 275 | 1 | 3 | 0 | – | – | – |
+| Weakest | 275 | 0 | 2 | 0 | – | – | – |
+| Random | 273 | 0 | 0 | 0 | – | – | – |
+| Shuffled targets | 273 | 0 | 0 | 0 | – | – | – |
+
+The individual substitutions use only the initial additions. A positive improvement means the intervention reduced the gap. Layer numbering starts at zero.
+
+| Layer | Open | Closed | Gap | Improvement | Group |
+|---|---:|---:|---:|---:|---|
+| 0 | +6.585 | -11.598 | 13.978 | +1.673 | Strongest |
+| 1 | +6.069 | -11.125 | 13.999 | +1.651 | Strongest |
+| 2 | +4.689 | -12.142 | 15.198 | +0.453 | – |
+| 3 | +4.132 | -13.379 | 16.095 | -0.445 | Weakest |
+| 4 | +6.132 | -13.737 | 15.274 | +0.377 | Random |
+| 5 | +6.271 | -11.760 | 14.216 | +1.434 | Strongest |
+| 6 | +3.554 | -12.414 | 15.902 | -0.251 | – |
+| 7 | +4.610 | -12.945 | 15.639 | +0.011 | Random |
+| 8 | +4.609 | -9.767 | 14.051 | +1.600 | Strongest |
+| 9 | +5.373 | -13.436 | 15.503 | +0.148 | Random |
+| 10 | +4.661 | -11.471 | 14.876 | +0.774 | – |
+| 11 | +3.895 | -12.548 | 15.798 | -0.148 | – |
+| 12 | +4.502 | -13.823 | 16.132 | -0.481 | Weakest |
+| 13 | +4.418 | -12.236 | 15.381 | +0.270 | – |
+| 14 | +3.654 | -12.675 | 15.982 | -0.331 | – |
+| 15 | +5.928 | -11.801 | 14.408 | +1.242 | – |
+| 16 | +5.266 | -14.058 | 15.868 | -0.217 | – |
+| 17 | +3.332 | -12.704 | 16.158 | -0.507 | Weakest |
+| 18 | +5.945 | -12.210 | 14.604 | +1.047 | – |
+| 19 | +5.245 | -11.869 | 14.784 | +0.867 | – |
+| 20 | +4.354 | -12.350 | 15.470 | +0.181 | – |
+| 21 | +3.473 | -13.397 | 16.434 | -0.783 | Weakest |
+| 22 | +5.125 | -12.098 | 14.958 | +0.693 | Random |
+| 23 | +4.091 | -13.154 | 16.003 | -0.352 | – |
+| 24 | +4.445 | -12.539 | 15.519 | +0.132 | – |
+| 25 | +4.453 | -12.631 | 15.561 | +0.090 | – |
+
+### Which positions carry the measured effect?
+
+Apply the four chosen blocks to the last token of the supplied calculation, to all preceding tokens, or to all positions. Columns through All show distance from the unedited model in log odds. Smaller is closer. The final two columns compare the output error of the stored edit with the output error of the unchanged route fit on the same inputs. Below one means a closer match. Only additions entered selection or fitting.
+
+| Problems | Intervention | Initial | Last | Earlier | All | Error ratio last | Earlier |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Addition | Full block | 15.651 | 15.401 | 10.042 | 9.848 | – | – |
+| Addition | Stored edit | 15.651 | 15.393 | 16.033 | 15.756 | 0.093 | 0.998 |
+| Subtraction | Full block | 12.110 | 12.031 | 8.904 | 8.710 | – | – |
+| Subtraction | Stored edit | 12.110 | 11.983 | 12.380 | 12.241 | 0.575 | 0.999 |
+| Multiplication | Full block | 12.186 | 12.158 | 9.553 | 9.239 | – | – |
+| Multiplication | Stored edit | 12.186 | 11.879 | 12.348 | 12.053 | 0.549 | 0.999 |
+
+The comparison above uses two possible tokens. Here we let every vocabulary token compete. Wins count how often a marker was the most likely next token under BF16 decoding. Mean percentages include all examples, even when a different token wins.
+
+| Problems | Model | State | Cases | Close wins | End wins | Mean close % | Mean end % |
+|---|---|---|---:|---:|---:|---:|---:|
+| Addition | Unedited | Open | 24 | 0 | 0 | 4.567 | 0.000 |
+| Addition | Unedited | Closed | 24 | 0 | 0 | 3.418 | 0.000 |
+| Addition | Route fit | Open | 24 | 24 | 0 | 45.824 | 0.617 |
+| Addition | Route fit | Closed | 24 | 0 | 24 | 0.000 | 99.894 |
+| Addition | Full block | Open | 24 | 0 | 0 | 17.897 | 0.005 |
+| Addition | Full block | Closed | 24 | 0 | 24 | 0.779 | 98.821 |
+| Addition | Stored edit | Open | 24 | 24 | 0 | 55.099 | 0.491 |
+| Addition | Stored edit | Closed | 24 | 0 | 24 | 0.000 | 99.924 |
+| Subtraction | Unedited | Open | 32 | 0 | 0 | 5.765 | 0.000 |
+| Subtraction | Unedited | Closed | 32 | 0 | 0 | 4.059 | 0.000 |
+| Subtraction | Route fit | Open | 32 | 32 | 0 | 36.256 | 0.054 |
+| Subtraction | Route fit | Closed | 32 | 0 | 32 | 0.071 | 99.897 |
+| Subtraction | Full block | Open | 32 | 0 | 0 | 20.771 | 0.002 |
+| Subtraction | Full block | Closed | 32 | 0 | 32 | 2.953 | 96.468 |
+| Subtraction | Stored edit | Open | 32 | 32 | 0 | 44.993 | 0.052 |
+| Subtraction | Stored edit | Closed | 32 | 0 | 32 | 0.042 | 99.941 |
+| Multiplication | Unedited | Open | 32 | 0 | 0 | 2.222 | 0.000 |
+| Multiplication | Unedited | Closed | 32 | 0 | 0 | 2.613 | 0.000 |
+| Multiplication | Route fit | Open | 32 | 20 | 0 | 28.969 | 0.058 |
+| Multiplication | Route fit | Closed | 32 | 0 | 32 | 0.021 | 98.712 |
+| Multiplication | Full block | Open | 32 | 0 | 0 | 12.015 | 0.004 |
+| Multiplication | Full block | Closed | 32 | 0 | 32 | 0.931 | 98.740 |
+| Multiplication | Stored edit | Open | 32 | 26 | 0 | 42.360 | 0.058 |
+| Multiplication | Stored edit | Closed | 32 | 0 | 32 | 0.018 | 99.138 |
+
+### Can the learned update travel back to the unpruned model?
+
+Add the change in 12 query and value matrices to the original 3.43B text backbone. The [control](ACTIVATIONS.md#does-the-learned-route-update-work-before-pruning) moves each change by one attention head. Norm measures the change after BF16 rounding, before any further quantization. File size covers native tensor storage or the standalone GGUF. All three keep the same text parameter count.
+
+Missed counts the deliberating teacher’s route successes lost by the one-pass student. Lost and Gained compare with the unedited model in the same format. Tools and Short count direct independent decisions out of 24 with the original and shorter instructions, both with the example. Pairs and Games use the direct protocol. Long repeats those tasks in deliberation mode. The native original reasoning scores come from the matching vendor text backbone. A dash indicates no verified comparison.
+
+| Model | Format | GB | Norm | Routes /288 | Missed | Lost | Gained | Tools | Short | Pairs /112 | Games /24 | Long pairs | Long games |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original text | Native | 6.858 | 0.0000 | 62 | 226 | – | – | 0 | – | 5 | 2 | 22 | 0 |
+| Original text | Q4_K_M | 2.147 | 0.0000 | 56 | 232 | – | – | 0 | 0 | 5 | 0 | – | – |
 
 ### Does an extra table change the answer?
 

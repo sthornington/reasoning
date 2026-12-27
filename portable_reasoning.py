@@ -109,6 +109,7 @@ class Portable:
         self.mode = mode
         self.ids = cached()[mode]
         self.calls = []
+        self.branches = None
 
     def decode(self, r, budget):
         ids = r["tokens"]
@@ -157,6 +158,11 @@ class Portable:
             if [v["index"] for v in result] != list(range(len(ids))):
                 raise RuntimeError("Reordered GGUF responses")
             values.extend(self.decode(r, budget) for r in result)
+            if self.branches is not None:
+                for prompt, reply in zip(
+                    inputs[j : j + self.slots], result, strict=True
+                ):
+                    self.branches.add(prompt, reply["tokens"])
             self.calls.append(
                 [
                     len(result),
@@ -234,7 +240,17 @@ def run(name, fmt, mode, cpu=False):
     ):
         check_template(client)
         engine = Portable(client, data["slots"], mode)
+        if mode == "deliberating" and fmt == "Q4_K_M" and not cpu:
+            from reserved_replay import Branches
+            from reserved_replay import variants as replays
+
+            if name in replays():
+                engine.branches = Branches()
         evaluate(engine, fmt, fp, mode, root=folder.parent)
+        if engine.branches is not None:
+            engine.branches.replay(
+                engine, read(folder / (mode + ".json")), fp, folder / "reserved.json"
+            )
     scores = read(folder / (mode + ".json"))
     hits, pairs, _ = validate(scores, fp, mode)
     verify()

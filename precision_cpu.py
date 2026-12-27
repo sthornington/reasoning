@@ -36,13 +36,16 @@ def config(arm):
 
 
 def validated(arm):
-    cfg = config(arm)
-    if read(BASE / arm / "plan.json") != cfg:
-        raise ValueError("Changed CPU replay")
+    return checked_logs(BASE / arm, config(arm))
+
+
+def checked_logs(folder, cfg):
+    if read(folder / "plan.json") != cfg:
+        raise ValueError("Changed single-slot replay")
     reference = study.verify("fit-q4", study.setup("fit-q4"))[CONDITION]
     run = {}
     for mode in study.MODES:
-        d = read(BASE / arm / (mode + ".json"))
+        d = read(folder / (mode + ".json"))
         ref = reference[mode]
         if (
             d["digest"] != ref["digest"]
@@ -54,7 +57,7 @@ def validated(arm):
                 for r in d["rows"]
             )
         ):
-            raise ValueError("CPU replay mismatch")
+            raise ValueError("Single-slot replay mismatch")
         run[mode] = d
     return run
 
@@ -112,11 +115,39 @@ def verify(arm):
 
 
 def report():
+    import precision_trial as trial
+
     rows = []
+    overlap = []
+    cpu, gpu = {}, {}
     for arm in ARMS:
         if (BASE / arm / "complete.json").is_file():
             runs = verify(arm)
             r = runs["independent"]["rows"]
+            cpu[arm] = wins(r)
+            if arm == "q4":
+                gpu[arm] = wins(
+                    study.verify("fit-q4", study.setup("fit-q4"))[CONDITION][
+                        "independent"
+                    ]["rows"]
+                )
+            elif trial.done(arm).exists() and "q4" in cpu:
+                data = trial.results(arm, trial.config(arm))
+                if digest(data) != read(trial.done(arm))["digest"]:
+                    raise ValueError("Changed comparison")
+                gpu[arm] = wins(data[0][CONDITION]["independent"]["rows"])
+                x, y = gpu[arm] - gpu["q4"], cpu[arm] - cpu["q4"]
+                overlap.append(
+                    row(
+                        patch.ARMS[arm][0],
+                        len(gpu[arm] & cpu[arm]),
+                        len(x),
+                        len(y),
+                        len(x & y),
+                        len(gpu["q4"] - gpu[arm]),
+                        len(cpu["q4"] - cpu[arm]),
+                    )
+                )
             rows.append(
                 row(
                     "Q4 reference" if arm == "q4" else patch.ARMS[arm][0],
@@ -137,6 +168,18 @@ def report():
         "|---|---:|---:|---:|---:|",
         *rows,
         "",
+        *(
+            [
+                "Compare exact decisions across runs. Each gain or loss uses the Q4 reference on that device. Shared gains require both devices to recover the same previously missed decision. CPU and GPU differ in batching as well as backend.",
+                "",
+                "| BF16 tensors | Both correct | GPU gains | CPU gains | Shared gains | GPU losses | CPU losses |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+                *overlap,
+                "",
+            ]
+            if overlap
+            else []
+        ),
     ]
 
 

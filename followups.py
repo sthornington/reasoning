@@ -67,6 +67,7 @@ def screen():
     from portable_reasoning_report import results as standalone
     from reasoning_guard_report import results as guarded
     from relay_report import results as relay
+    from reserved_replay import report as endings
     from switch_report import results as buttons
 
     lines = [
@@ -227,7 +228,16 @@ def screen():
                     )
                 )
     lines.extend(
-        ["", *guarded(), *reserved(), *standalone(), *relay(), *stops(), *buttons()]
+        [
+            "",
+            *guarded(),
+            *reserved(),
+            *standalone(),
+            *endings(),
+            *relay(),
+            *stops(),
+            *buttons(),
+        ]
     )
     return "\n".join(lines).rstrip() + "\n"
 

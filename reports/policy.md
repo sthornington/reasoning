@@ -896,6 +896,11 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Independent | Restore · Highest score | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Restore · Lowest score | 2 | 2 | 2 | 2 | 14 | 0 | 1 | 1 | 4 | 0 |
 | Independent | Restore · Random interior | 1 | 1 | 1 | 1 | 15 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Finish · Strongest | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Finish · Weakest | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Finish · Random | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | Finish · Shuffled targets | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
+| Independent | 3.43B · Original text | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Starting student · Q4 · CPU | 8 | 8 | 7 | 3 | 13 | 4 | 2 | 1 | 4 | 1 |
 | Independent | Early route edit · Q4 · CPU | 3 | 3 | 2 | 1 | 15 | 1 | 0 | 0 | 5 | 0 |
 | Independent | Starting student · Q3_K_M · CPU | 23 | 22 | 16 | 9 | 7 | 7 | 5 | 0 | 5 | 5 |
@@ -923,6 +928,11 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Supplied | Restore · Highest score | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
 | Supplied | Restore · Lowest score | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
 | Supplied | Restore · Random interior | Given | Given | 16 | 15 | 3 | 1 | 4 | 3 | 3 | 1 |
+| Supplied | Finish · Strongest | Given | Given | 13 | 12 | 6 | 1 | 1 | 0 | 6 | 1 |
+| Supplied | Finish · Weakest | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
+| Supplied | Finish · Random | Given | Given | 15 | 14 | 4 | 1 | 3 | 2 | 4 | 1 |
+| Supplied | Finish · Shuffled targets | Given | Given | 14 | 13 | 5 | 1 | 2 | 1 | 5 | 1 |
+| Supplied | 3.43B · Original text | Given | Given | 14 | 8 | 10 | 6 | 2 | 0 | 6 | 2 |
 | Supplied | Starting student · Q4 · CPU | Given | Given | 17 | 13 | 5 | 4 | 5 | 1 | 5 | 4 |
 | Supplied | Early route edit · Q4 · CPU | Given | Given | 13 | 12 | 6 | 1 | 1 | 0 | 6 | 1 |
 | Supplied | Starting student · Q3_K_M · CPU | Given | Given | 17 | 12 | 6 | 5 | 5 | 0 | 6 | 5 |
@@ -950,6 +960,11 @@ Kept, Lost and Gained compare the same individual decisions with the teacher. Th
 | Staged | Restore · Highest score | 11 | 11 | 5 | 0 | 0 | 5 | 1 | 0 | 0 | 1 |
 | Staged | Restore · Lowest score | 11 | 11 | 5 | 0 | 0 | 5 | 1 | 0 | 0 | 1 |
 | Staged | Restore · Random interior | 12 | 12 | 6 | 0 | 0 | 6 | 1 | 0 | 0 | 1 |
+| Staged | Finish · Strongest | 13 | 13 | 7 | 0 | 0 | 7 | 1 | 0 | 0 | 1 |
+| Staged | Finish · Weakest | 11 | 11 | 6 | 0 | 0 | 6 | 1 | 0 | 0 | 1 |
+| Staged | Finish · Random | 19 | 19 | 11 | 0 | 0 | 11 | 1 | 0 | 0 | 1 |
+| Staged | Finish · Shuffled targets | 12 | 12 | 6 | 0 | 0 | 6 | 1 | 0 | 0 | 1 |
+| Staged | 3.43B · Original text | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Staged | Starting student · Q4 · CPU | 21 | 21 | 17 | 0 | 0 | 17 | 6 | 0 | 0 | 6 |
 | Staged | Early route edit · Q4 · CPU | 19 | 19 | 15 | 0 | 0 | 15 | 4 | 0 | 0 | 4 |
 | Staged | Starting student · Q3_K_M · CPU | 23 | 23 | 17 | 0 | 0 | 17 | 6 | 0 | 0 | 6 |
@@ -978,6 +993,11 @@ Of 24 independent tasks, FACT counts a valid catalog command on the first turn. 
 | Restore · Highest score | 0 | 0 | 24 | 0 | 0 | 0 |
 | Restore · Lowest score | 2 | 2 | 22 | 0 | 2 | 2 |
 | Restore · Random interior | 1 | 1 | 23 | 0 | 1 | 1 |
+| Finish · Strongest | 0 | 0 | 24 | 0 | 0 | 0 |
+| Finish · Weakest | 0 | 0 | 24 | 0 | 0 | 0 |
+| Finish · Random | 0 | 0 | 24 | 0 | 0 | 0 |
+| Finish · Shuffled targets | 0 | 0 | 24 | 0 | 0 | 0 |
+| 3.43B · Original text | 0 | 22 | 24 | 0 | 0 | 0 |
 | Starting student · Q4 · CPU | 8 | 8 | 16 | 0 | 8 | 7 |
 | Early route edit · Q4 · CPU | 3 | 3 | 21 | 0 | 3 | 2 |
 | Starting student · Q3_K_M · CPU | 23 | 23 | 1 | 0 | 22 | 16 |
@@ -1186,6 +1206,7 @@ The Q4 reference solved 271 of 288 routes, five of 112 unrelated pairs in direct
 | Query and value, layers 4–9 | 1.6863 | 2,888 | 20.2 | 270 | 2 | 1 | 3 | 0 | 3 | 2 | 1 | 0 |
 | Query and value, layers 16–21 | 1.6863 | 2,888 | 19.6 | 273 | 2 | 4 | 5 | 0 | 7 | 6 | 0 | 3 |
 | Query, layers 4–9 | 1.6608 | 2,864 | 19.8 | 271 | 2 | 2 | 4 | 0 | 3 | 2 | 1 | 0 |
+| Value, layers 4–9 | 1.5778 | 2,785 | 19.2 | 272 | 2 | 3 | 4 | 0 | 4 | 3 | 1 | 1 |
 
 Replay both response modes under each instruction. Complete exhibits require both comparisons to succeed. The supplied column gives the reading control. Lost and Gained use Q4 with the same instructions.
 
@@ -1203,6 +1224,10 @@ Replay both response modes under each instruction. Complete exhibits require bot
 | Query, layers 4–9 | Original | example | 0 | 0 | 0 | 0 | 12 |
 | Query, layers 4–9 | Compact | plain | 1 | 0 | 4 | 0 | 17 |
 | Query, layers 4–9 | Compact | example | 2 | 0 | 1 | 0 | 18 |
+| Value, layers 4–9 | Original | plain | 0 | 0 | 0 | 0 | 12 |
+| Value, layers 4–9 | Original | example | 1 | 0 | 0 | 1 | 13 |
+| Value, layers 4–9 | Compact | plain | 3 | 1 | 2 | 0 | 15 |
+| Value, layers 4–9 | Compact | example | 3 | 0 | 1 | 1 | 18 |
 
 ### Do the same files retrieve records on the CPU?
 
@@ -1212,6 +1237,18 @@ Run one request at a time on four GB10 CPU threads with the GPU disabled for thi
 |---|---:|---:|---:|---:|
 | Q4 reference | 8 | 7 | 1 | 18 |
 | Query and value, layers 4–9 | 3 | 2 | 0 | 18 |
+| Query and value, layers 16–21 | 12 | 10 | 3 | 18 |
+| Query, layers 4–9 | 3 | 2 | 0 | 18 |
+| Value, layers 4–9 | 5 | 4 | 1 | 18 |
+
+Compare exact decisions across runs. Each gain or loss uses the Q4 reference on that device. Shared gains require both devices to recover the same previously missed decision. CPU and GPU differ in batching as well as backend.
+
+| BF16 tensors | Both correct | GPU gains | CPU gains | Shared gains | GPU losses | CPU losses |
+|---|---:|---:|---:|---:|---:|---:|
+| Query and value, layers 4–9 | 2 | 0 | 0 | 0 | 1 | 5 |
+| Query and value, layers 16–21 | 6 | 3 | 3 | 0 | 0 | 0 |
+| Query, layers 4–9 | 2 | 0 | 0 | 0 | 1 | 5 |
+| Value, layers 4–9 | 3 | 1 | 0 | 0 | 1 | 3 |
 
 ### Does the model copy a placeholder?
 

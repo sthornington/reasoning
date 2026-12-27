@@ -46,6 +46,13 @@ def candidates(seed):
 
 
 def cases(split):
+    if split == "product":
+        rng = random.Random(490678)
+        for a, b in rng.sample(
+            [(i, j) for i in range(11, 40) for j in range(2, 10)], 32
+        ):
+            yield f"Multiply {a} by {b}.", f"{a} × {b} = {a * b}."
+        return
     rng = random.Random(RNG + int(split == "replicate"))
     pairs = rng.sample(
         [(a, b) for a in range(52, 90) for b in range(11, 41)], SPLITS[split]

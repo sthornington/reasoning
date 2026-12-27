@@ -195,6 +195,7 @@ def plan():
     from binding_portable import jobs as portable_jobs
     from capped_answers import job as capped_job
     from closing_edit import jobs as closing_jobs
+    from closing_positions import job as position_probe
     from compact_map import job as compact_map_job
     from compact_mentor import long_jobs as compact_long_jobs
     from compact_transfer import PATH_EDITS, VOCABULARY
@@ -237,6 +238,7 @@ def plan():
     from policy_public import attention as attention_models
     from policy_public import job as public_test
     from portable_reasoning import jobs as portable_reasoning
+    from precision_serial import jobs as precision_serial_jobs
     from precision_trial import jobs as precision_jobs
     from reasoning_guard import ANCESTORS
     from reasoning_guard import job as reasoning_job
@@ -460,12 +462,14 @@ def plan():
                                 if j.key.startswith("reasoning-guard-")
                             ]
                             fixed.extend(j for j in finish if j not in guards)
+                            fixed.append(position_probe())
                             parents = list(fullwidth_jobs())
                             fixed.extend(
                                 j
                                 for j in parents
                                 if not j.key.startswith("parent-long-")
                             )
+                            fixed.extend(precision_serial_jobs())
                             fixed.append(reasoning_job("core"))
                             fixed.append(guards[0])
                             fixed.extend(
