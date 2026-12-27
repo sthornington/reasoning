@@ -264,7 +264,7 @@ The starting row gives absolute scores for the verified-answer student. Each oth
 
 ## How much of the transferred behavior survives a smaller file?
 
-Starting from the 2.63B reader, we keep its attention weights fixed, including the lookup edit where present. We replace all 26 feed-forward blocks with blocks of a uniform width, reconstructed from their shared parent. The 5,120 and 3,072 channel versions use the same procedure. Three quarters of the channels are selected by activation energy. The remaining quarter is selected by how much output error each channel repairs beyond that set. A control shuffles the repair scores. Composition uses no training. The original source files stay read-only and the resulting model is loaded independently.
+Starting from the 2.63B reader, we keep its attention weights fixed, including the lookup edit where present. We replace all 26 feed-forward blocks with blocks of a uniform width, reconstructed from their shared parent. The 5,120 and 3,072 channel versions use the same procedure. Three quarters of the channels are selected by activation energy. The remaining quarter is selected by how much output error each channel repairs beyond that set. A control shuffles the repair scores. Initial composition uses no training. Separate teacher fits are described below. The original source files stay read-only and the resulting model is loaded independently.
 
 We compare the reader alone, the mapped lookup transplant and a transplant trained at random heads. The 384 report decisions are development checks. Gains, losses and bytes saved use the matching wide model. Claims counts unsupported choices. Projects require all 16 decisions. Lookup is a different test of eight actions in each of 48 groups. Miss counts whole groups solved by the direct 120B teacher but lost after compression.
 
@@ -360,6 +360,12 @@ These are unrestricted responses on two separate sets of 192 mismatched reports.
 | Transfer · 5120 · 1917 | Reordered | 0 | 0 | 192 | 0 | 0 | 0 |
 | Transfer · 3072 · 1917 | New wording | 0 | 0 | 162 | 0 | 0 | 30 |
 | Transfer · 3072 · 1917 | Reordered | 0 | 0 | 192 | 0 | 0 | 0 |
+
+## Which decisions transfer from the deliberating teacher?
+
+We train the already compressed 2.45B and 1.96B transplants on the 120B teacher’s final first actions. The training grid has 256 prompts. We keep the same prompts with recognized actions in both teacher modes, including mistakes. The four comparisons use deliberating labels, direct labels, deliberating labels at random heads, and independent answer keys. Each trains 32 heads in eight layers and merges the update into the existing attention output weights. The model file must stay the same size.
+
+The teacher comparison is pending. The test uses different project names, conditions and wording from training.
 
 ## Does the size of the weight change explain the difference?
 

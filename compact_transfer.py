@@ -16,6 +16,11 @@ from width_study import label as width_label
 
 ROOT = WIDTH / "compact"
 RESTORE = {"protect": "same", "nearzero": "sameweak", "sitecontrol": "samerandom"}
+DISTILL = {
+    prefix + kind: (base, kind)
+    for base, prefix in (("joint", ""), ("thin", "thin"))
+    for kind in ("mentor", "direct", "randomheads", "oracle")
+}
 # Each change has a same-width control and an independently verified ancestor.
 RECIPES = {
     "joint": ("graft", 5120, "conditional", "Transfer · 5120"),
@@ -29,6 +34,15 @@ RECIPES = {
     "thinreader": ("reader", 3072, "conditional", "Reader · 3072"),
     "thinrandom": ("placebo", 3072, "conditional", "Random donor · 3072"),
 }
+for variant, (base, kind) in DISTILL.items():
+    donor, width, method, _ = RECIPES[base]
+    title = {
+        "mentor": "Deliberating teacher",
+        "direct": "Direct teacher",
+        "randomheads": "Deliberating · random heads",
+        "oracle": "Answer keys",
+    }[kind]
+    RECIPES[variant] = (donor, width, method, f"{title} · {width}")
 
 
 def model(seed, arm):
@@ -74,6 +88,10 @@ def spec(seed, arm):
         scan = checked_map(seed)
         info["scan"] = digest(scan)
         info["restore"] = sorted(scan["arms"][RESTORE[arm]])
+    if arm in DISTILL:
+        from compact_mentor import training_spec
+
+        info["training"] = training_spec(seed, arm)
     return info
 
 
@@ -169,6 +187,10 @@ def merge(donor, body, destination, expected, depth=26, restore=()):
 
 def build(seed, arm):
     info = spec(seed, arm)
+    if arm in DISTILL:
+        from compact_mentor import train
+
+        return train(seed, arm, info)
     name = model(seed, arm)
     tmp = LAB / (name + ".partial")
     target = tmp / "model"
@@ -227,6 +249,10 @@ def verify(name):
         or export["digest"] in info["fingerprints"].values()
     ):
         raise ValueError("Wrong transfer size or identity")
+    if arm in DISTILL:
+        from compact_mentor import check_export
+
+        check_export(name, info["training"], export)
     return export["digest"]
 
 
@@ -293,6 +319,10 @@ def evaluate(seed, arm):
         from compact_map import replay
 
         replay(engine, seed, RESTORE[arm])
+    if arm in DISTILL:
+        from compact_mentor import replay as validate_training
+
+        validate_training(engine, name, identity)
     condition(engine, name, identity, "test", "direct")
     dispatch(engine, name, "test", identity)
     intervene(engine, seed, name, identity)
@@ -315,12 +345,24 @@ def jobs(seed, arms):
         donor, body = inputs(seed, arm)
         record = LAB / name / "compact.json"
         deps = [LAB / donor / "export.json", LAB / body / "width.json"]
+        runner = "python3"
         if arm in RESTORE:
             deps.append(ROOT / str(seed) / "blocks.json")
+        if arm in DISTILL:
+            from condition_study import MODES, file
+
+            runner = "./torch-run"
+            deps.extend(
+                [
+                    LOOKUP / model(seed, DISTILL[arm][0]) / "complete.json",
+                    CONDITION / str(seed) / "scan.json",
+                ]
+            )
+            deps.extend(file("teacher", "fit", m) for m in MODES)
         yield Work(
             "assemble-" + name,
             record,
-            ("python3", "compact_transfer.py", str(seed), arm),
+            (runner, "compact_transfer.py", str(seed), arm),
             tuple(deps),
         )
         yield Work(

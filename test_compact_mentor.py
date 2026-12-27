@@ -1,0 +1,123 @@
+"""Tests for teacher-only changes, paired losses, rollback and scheduling."""
+
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import compact_mentor as cm
+from compact_report import transfer_delta
+from compact_transfer import DISTILL, jobs, model
+from condition_study import MODES, file
+from inquiry import write
+from skills_probe import digest
+from width_study import SEEDS
+
+
+class MentorTests(unittest.TestCase):
+    def test_deliberation_gains_and_losses_are_paired(self):
+        self.assertEqual(
+            transfer_delta(set("abcde"), set("abf"), set("bcf"), set("bdeg")),
+            (3, 2, 2, 2, 2, 1),
+        )
+        self.assertEqual(
+            transfer_delta(set("ab"), set("ab"), set("ab"), set("ab")),
+            (0, 0, 0, 0, 0, 0),
+        )
+
+    def test_teacher_source_identity(self):
+        data = {
+            "mentor": [1, 2, -1],
+            "random": [1, 2, -1],
+            "direct": [2, 3, -1],
+            "oracle": [1, 3, -1],
+        }
+
+        def recipe(seed, kind):
+            return {
+                "source": "wide",
+                "arm": kind,
+                "sites": "other" if kind == "random" else "mapped",
+                "targets": digest(data[kind]),
+            }
+
+        with (
+            patch.object(cm, "recipe", side_effect=recipe),
+            patch.object(cm, "verify", side_effect=lambda x: x + "-id"),
+            patch.object(cm, "path_for", return_value=Path("/local/teacher")),
+            patch.object(cm, "supervision", return_value=data),
+        ):
+            for arm, (base, mode) in DISTILL.items():
+                info = cm.training_spec(SEEDS[0], arm)
+                self.assertEqual(info["used"], 2)
+                self.assertEqual(info["student"], model(SEEDS[0], base))
+                self.assertEqual(info["source"], info["student"] + "-id")
+                self.assertEqual(info["mapped_on"], "wide")
+                self.assertEqual(info["sites"] == "other", mode == "randomheads")
+                if mode == "randomheads":
+                    self.assertEqual(info["targets"], digest(data["mentor"]))
+
+    def test_checkpoints_reject_wrong_size_or_identity(self):
+        with TemporaryDirectory() as tmp, patch.object(cm, "LAB", Path(tmp)):
+            meta = {"digest": "new", "parameters": 2, "bytes": 4}
+            training = {"source": "old", "student": "small"}
+            write(cm.LAB / "small" / "export.json", {**meta, "digest": "old"})
+            for name in ("small", "edit"):
+                write(cm.LAB / name / "width.json", {"width": 5120})
+            write(cm.LAB / "edit" / "validation.json", {"model": "new", "trainable": 1})
+            cm.check_export("edit", training, meta)
+            for key, bad in (("parameters", 3), ("bytes", 5), ("digest", "old")):
+                with self.assertRaises(ValueError):
+                    cm.check_export("edit", training, {**meta, key: bad})
+
+    def test_exception_restores_projection(self):
+        original = object()
+        module = SimpleNamespace(weight=original)
+        engine = SimpleNamespace(model=SimpleNamespace(requires_grad_=lambda _: None))
+        layer = SimpleNamespace(self_attn=SimpleNamespace(o_proj=module))
+        info = {"training": {"student": "small", "source": "before", "sites": []}}
+
+        def broken_fit(engine, spec, mods, handles):
+            mods[0].weight = object()
+            raise RuntimeError("injected")
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(cm, "LAB", Path(tmp)),
+            patch.object(cm, "load_checked", return_value=(engine, "before")),
+            patch.object(cm, "by_layer", return_value={0: []}),
+            patch.object(cm, "layers_of", return_value=[layer]),
+            patch.object(cm, "fit", side_effect=broken_fit),
+            patch.object(cm, "replicated", return_value=[1.0]),
+            patch.object(cm, "fingerprint", return_value="before"),
+            self.assertRaisesRegex(RuntimeError, "injected"),
+        ):
+            cm.train(SEEDS[0], "mentor", info)
+        self.assertIs(module.weight, original)
+
+    def test_jobs_and_dependencies(self):
+        from campaign import plan
+        from dispatch_study import ROOT as LOOKUP
+        from policy_cross import job as cross
+        from policy_cross import transfer_models
+        from reasoning_guard import job as guard
+        from thinking_tools import job as tools
+
+        runs = list(plan())
+        self.assertEqual(len({j.key for j in runs}), len(runs))
+        for seed in SEEDS:
+            for arm, (base, _) in DISTILL.items():
+                first = next(jobs(seed, [arm]))
+                self.assertEqual(first.command[0], "./torch-run")
+                self.assertIn(
+                    LOOKUP / model(seed, base) / "complete.json", first.requires
+                )
+                for mode in MODES:
+                    self.assertIn(file("teacher", "fit", mode), first.requires)
+                for follow in (guard, tools, cross):
+                    self.assertIn(follow(model(seed, arm)), runs)
+            for entry in cm.long_jobs(seed):
+                self.assertIn(entry, runs)
+            for name in transfer_models(seed):
+                self.assertIn(cross(name), runs)

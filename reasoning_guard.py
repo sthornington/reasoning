@@ -6,6 +6,7 @@ import random
 from functools import lru_cache
 
 from cognition import DIRECT, GAME, OUT, game_prompt, play, puzzles
+from compact_transfer import DISTILL, RECIPES
 from compact_transfer import model as compact
 from condition_study import edited, source
 from dispatch_study import trained as lookup
@@ -36,6 +37,7 @@ def models(seed):
         compact(seed, "protect"): "2.45B mapped blocks",
         compact(seed, "sitecontrol"): "2.45B random blocks",
         compact(seed, "nearzero"): "2.45B weak blocks",
+        **{compact(seed, k): RECIPES[k][-1] for k in DISTILL},
         edited(seed, "combined"): "Lookup and gain",
         edited(seed, "mentor"): "Deliberating labels",
     }

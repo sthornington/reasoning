@@ -159,6 +159,7 @@ def plan():
     from binding_margin import job as margin_job
     from binding_portable import jobs as portable_jobs
     from compact_map import job as compact_map_job
+    from compact_mentor import long_jobs as compact_long_jobs
     from compact_transfer import jobs as compact_jobs
     from compact_transfer import model as compact_model
     from condition_map import jobs as condition_maps
@@ -183,6 +184,7 @@ def plan():
     from operands import jobs as operand_jobs
     from policy_budget import jobs as budget_jobs
     from policy_cross import job as cross_job
+    from policy_cross import transfer_models as cross_transfer
     from policy_intervention import jobs as policy_scan
     from policy_public import attention as attention_models
     from policy_public import job as public_test
@@ -309,9 +311,18 @@ def plan():
                             fixed.append(condition_teacher())
                             fixed.append(reasoning_job("teacher"))
                             fixed.append(argument_job("teacher"))
+                        fixed.extend(compact_jobs(seed, ("mentor",)))
                         fixed.extend(
                             compact_jobs(seed, ("protect", "sitecontrol", "nearzero"))
                         )
+                        fixed.extend(
+                            compact_jobs(seed, ("direct", "randomheads", "thinmentor"))
+                        )
+                        first_checks = [
+                            compact_model(seed, k)
+                            for k in ("joint", "mentor", "thin", "thinmentor")
+                        ]
+                        fixed.extend(reasoning_job(n) for n in first_checks)
                         fixed.extend(
                             condition_edits(
                                 seed, ("mentor", "random", "direct", "oracle")
@@ -328,6 +339,18 @@ def plan():
                             )
                         )
                         fixed.extend(compact_jobs(seed, ("reader", "random")))
+                        fixed.extend(
+                            compact_jobs(
+                                seed,
+                                (
+                                    "oracle",
+                                    "thindirect",
+                                    "thinrandomheads",
+                                    "thinoracle",
+                                ),
+                            )
+                        )
+                        fixed.extend(cross_job(n) for n in cross_transfer(seed))
                         if seed == SEEDS[0]:
                             fixed.extend(
                                 deploy_lookups(
@@ -359,9 +382,14 @@ def plan():
                             deliberation_job(n) for n in deliberation_models(seed)
                         )
                         fixed.extend(condition_budgets(seed))
+                        fixed.extend(compact_long_jobs(seed))
                         for arm in ("gain", "placebo", "combined", "combinedrandom"):
                             fixed.append(boundary_test(condition_model(seed, arm)))
-                        fixed.extend(reasoning_job(n) for n in guard_models(seed))
+                        fixed.extend(
+                            reasoning_job(n)
+                            for n in guard_models(seed)
+                            if n not in first_checks
+                        )
                         fixed.extend(
                             evidence_edits(seed, ("keyweak", "explicit", "repeat"))
                         )

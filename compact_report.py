@@ -142,7 +142,7 @@ def results():
     out = [
         "## How much of the transferred behavior survives a smaller file?",
         "",
-        "Starting from the 2.63B reader, we keep its attention weights fixed, including the lookup edit where present. We replace all 26 feed-forward blocks with blocks of a uniform width, reconstructed from their shared parent. The 5,120 and 3,072 channel versions use the same procedure. Three quarters of the channels are selected by activation energy. The remaining quarter is selected by how much output error each channel repairs beyond that set. A control shuffles the repair scores. Composition uses no training. The original source files stay read-only and the resulting model is loaded independently.",
+        "Starting from the 2.63B reader, we keep its attention weights fixed, including the lookup edit where present. We replace all 26 feed-forward blocks with blocks of a uniform width, reconstructed from their shared parent. The 5,120 and 3,072 channel versions use the same procedure. Three quarters of the channels are selected by activation energy. The remaining quarter is selected by how much output error each channel repairs beyond that set. A control shuffles the repair scores. Initial composition uses no training. Separate teacher fits are described below. The original source files stay read-only and the resulting model is loaded independently.",
         "",
         "We compare the reader alone, the mapped lookup transplant and a transplant trained at random heads. The 384 report decisions are development checks. Gains, losses and bytes saved use the matching wide model. Claims counts unsupported choices. Projects require all 16 decisions. Lookup is a different test of eight actions in each of 48 groups. Miss counts whole groups solved by the direct 120B teacher but lost after compression.",
         "",
@@ -189,6 +189,7 @@ def results():
     for seed in SEEDS:
         out.extend(block_results(seed))
         out.extend(missing_results(seed))
+    out.extend(teacher_results())
     return out
 
 
@@ -373,3 +374,99 @@ def missing_results(seed):
         *rows,
         "",
     ]
+
+
+def transfer_delta(teacher, quick, before, after):
+    """Retain the individual tasks that were rescued by teacher deliberation."""
+    extra = teacher - quick
+    return (
+        len(after - before),
+        len(before - after),
+        len(teacher - after),
+        len(after & extra),
+        len((after - before) & extra),
+        len((before - after) & extra),
+    )
+
+
+def teacher_results():
+    from compact_transfer import DISTILL, model
+    from condition_study import MODES
+    from condition_study import ROOT as CONDITION
+    from infer import path_for
+
+    out = [
+        "## Which decisions transfer from the deliberating teacher?",
+        "",
+        "We train the already compressed 2.45B and 1.96B transplants on the 120B teacher’s final first actions. The training grid has 256 prompts. We keep the same prompts with recognized actions in both teacher modes, including mistakes. The four comparisons use deliberating labels, direct labels, deliberating labels at random heads, and independent answer keys. Each trains 32 heads in eight layers and merges the update into the existing attention output weights. The model file must stay the same size.",
+        "",
+    ]
+    if not all(file("teacher", "test", m).is_file() for m in MODES):
+        return out + [
+            "The teacher comparison is pending. The test uses different project names, conditions and wording from training.",
+            "",
+        ]
+
+    def outcomes(name, mode):
+        identity = path_for(name).name if name == "teacher" else verify(name)
+        result = check(read(file(name, "test", mode)), "test", mode, identity)
+        return score(result["rows"])
+
+    *_, quick, _ = outcomes("teacher", "direct")
+    *_, teacher, all_projects = outcomes("teacher", "deliberating")
+    extra = teacher - quick
+    out.extend(
+        [
+            f"Of 384 commands, the direct teacher solves {len(quick)}. With deliberation it solves {len(teacher)}, gaining {len(extra)} and losing {len(quick - teacher)}. It solves {len(all_projects)} of 24 complete projects with deliberation. A rescue is a correct command that the direct teacher missed. This subset shows where the teacher improved under a longer budget, without proving that more reasoning was necessary.",
+            "",
+            "Gains and losses compare with the identical compressed student before fitting, at the same response limit. Miss and project miss count losses against the deliberating teacher. Rescue counts successes within the teacher’s gains. New and Dropped count rescues gained or lost after fitting. Rows with direct students allow 16 tokens and deliberating students allow 768. Each project tests sixteen related decisions.",
+            "",
+        ]
+    )
+    rows = []
+    for seed in SEEDS:
+        for mode in MODES:
+            for base in ("joint", "thin"):
+                parent = model(seed, base)
+
+                def ready(n, active=mode):
+                    return file(n, "test", active).is_file() and (
+                        active == "direct" or (CONDITION / n / "long.json").is_file()
+                    )
+
+                if not ready(parent):
+                    continue
+                *_, before, _ = outcomes(parent, mode)
+                for arm in [base, *(a for a, (b, _) in DISTILL.items() if b == base)]:
+                    name = model(seed, arm)
+                    if not ready(name):
+                        continue
+                    _, claims, cuts, solved, groups = outcomes(name, mode)
+                    used = (
+                        read(LAB / name / "compact.json")
+                        .get("training", {})
+                        .get("used", "–")
+                    )
+                    rows.append(
+                        row(
+                            models(seed)[name],
+                            mode,
+                            used,
+                            len(solved),
+                            claims,
+                            cuts,
+                            len(groups),
+                            len(all_projects - groups),
+                            *transfer_delta(teacher, quick, before, solved),
+                        )
+                    )
+    if rows:
+        out.extend(
+            [
+                "| Student | Mode | Fit | Exact | Unsupported | Cut | Projects | Project miss | Gained | Lost | Miss | Rescue | New | Dropped |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *rows,
+                "",
+            ]
+        )
+    return out

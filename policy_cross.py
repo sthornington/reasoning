@@ -130,11 +130,22 @@ def run(model, *, teacher=None):
     path.replace(folder / "complete.json")
 
 
+def transfer_models(seed):
+    from compact_transfer import DISTILL, RESTORE, model
+    from condition_study import edited
+
+    return (
+        edited(seed, "graft"),
+        *(model(seed, k) for k in ("joint", "thin", *RESTORE, *DISTILL)),
+    )
+
+
 def models(seed):
     return (
         student(seed),
         *(trained(seed, arm) for arm in ("soft", "keys", "shuffled", "hard")),
         *(adjusted(seed, arm) for arm in GEOMETRY_ARMS),
+        *transfer_models(seed),
     )
 
 
