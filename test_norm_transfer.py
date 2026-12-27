@@ -31,7 +31,17 @@ class Gains(unittest.TestCase):
         self.assertEqual(len(list(n.jobs())), 10)
         import live_reserve as l
 
-        self.assertEqual(len(list(l.trials((k, "reserve") for k in l.ADAPTED))), 6)
+        self.assertEqual(len(list(l.trials((k, "reserve") for k in l.ADAPTED))), 10)
+        self.assertEqual(len(list(n.jobs(mixed=True))), 6)
+        self.assertEqual(len(list(n.jobs(orders=True))), 6)
+        self.assertEqual(set(n.PARENTS.values()), set(n.b.CONTROLS))
+        self.assertEqual(set(n.PARENTS), set(n.ORDERED))
+        self.assertEqual(
+            set(n.FILES),
+            set(n.MIXED)
+            | set(n.ORDERED)
+            | {n.TEACHER, n.PARENT, "gain-attn", "gain-ffn"},
+        )
         self.assertEqual({l.portable_format(k) for k in l.ADAPTED}, set(l.ADAPTED))
 
     def test_trainable_and_interventions_restore(self):
@@ -77,3 +87,17 @@ class Gains(unittest.TestCase):
             ):
                 z.write_bytes(data)
                 self.assertRaises(ValueError, n.equal_outside, a, z, spans)
+
+    def test_complementary_labels(self):
+        rows = [{"gold": s} for s in ("A", "NO 112 6.8", "WEB 2023-01", "FACT Exhibit")]
+        items = [([17], [1, 2]) for row in rows]
+        parent = {i: [9, 2] for i in range(4)}
+        first, counts = n.partition(n.CALLS, rows, items, parent)
+        last, other = n.partition(n.ANSWERS, rows, items, parent)
+        self.assertEqual(counts, other)
+        self.assertTrue(all(x == 1 for x in counts.values()))
+        for i, value in parent.items():
+            self.assertEqual(first[i], value if i < 2 else items[i][1])
+            self.assertEqual(last[i], items[i][1] if i < 2 else value)
+        parent[0] = [8]
+        self.assertRaises(ValueError, n.partition, n.CALLS, rows, items, parent)

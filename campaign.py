@@ -198,6 +198,7 @@ def plan():
     import command_row
     import contrast_width
     import deadline_extension
+    import display_trial
     import distractor_card
     import drift_fit
     import entry_rule
@@ -794,7 +795,15 @@ def plan():
                             distractors = list(distractor_card.jobs())
                             fixed.append(distractors[0])
                             fixed.extend(record_swap.jobs())
+                            fixed.extend(display_trial.jobs(display_trial.DECIMAL))
+                            fixed.extend(norm_transfer.jobs(orders=True))
                             fixed.extend(distractors[1:])
+                            fixed.extend(norm_transfer.jobs(mixed=True))
+                            for control in display_trial.CONTROLS:
+                                fixed.extend(display_trial.jobs(control))
+                            long_catalog = list(display_trial.jobs(display_trial.LONG))
+                            fixed.append(long_catalog[-1])
+                            fixed.append(long_catalog[0])
                             sorted_reference = "live-distilled-energy-reserve"
                             fixed.extend(
                                 j for j in trained if j.key == sorted_reference
@@ -812,9 +821,11 @@ def plan():
                                         *live_reserve.COMMANDS,
                                         norm_transfer.SOURCE,
                                         *norm_transfer.FILES,
+                                        *norm_transfer.b.CONTROLS,
                                     )
                                 )
                             )
+                            fixed.extend(long_catalog[1:-1])
                             fixed.extend(
                                 j for j in records if j.key.endswith("-deliberating")
                             )
@@ -864,7 +875,7 @@ def plan():
                                 live_reserve.trials(
                                     (k, "reserve")
                                     for k in block_trial.b.ALL
-                                    if k != norm_transfer.SOURCE
+                                    if k not in (norm_transfer.SOURCE, *block_trial.b.CONTROLS)
                                 )
                             )
                             fixed.extend(source_trial.long_jobs())

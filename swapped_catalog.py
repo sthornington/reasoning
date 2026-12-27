@@ -26,7 +26,8 @@ HIGH = (1, 2, 5, 6, 7, 12)
 class Directory:
     TOPICS = TOPICS
 
-    def __init__(self, edition):
+    def __init__(self, edition, *, decimal=False):
+        self.decimal = decimal
         if edition not in (0, 1):
             raise ValueError("Unknown edition")
         self.edition = edition
@@ -58,7 +59,8 @@ class Directory:
             r = await call("peak_event", month=key)
             if r["month"] != key:
                 raise ValueError("Mismatched observation")
-            return f"USGS {key}. Maximum magnitude {r['magnitude']}. Event {r['id']}."
+            value = float(r["magnitude"]) if self.decimal else r["magnitude"]
+            return f"USGS {key}. Maximum magnitude {value}. Event {r['id']}."
         raise ValueError("Unrecognized request")
 
 

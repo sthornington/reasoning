@@ -455,7 +455,7 @@ def trials(policies):
         elif role in ADAPTED:
             import held_rules as rules
 
-            ref = cut.SOURCE if role in COMMANDS else gains.SOURCE
+            ref = cut.SOURCE if role in COMMANDS else gains.PARENTS.get(role,gains.SOURCE)
             requires.extend(
                 [
                     rules.marker(role, "direct"),

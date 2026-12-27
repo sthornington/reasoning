@@ -187,8 +187,8 @@ async def assess(engine, call, mode, catalog, items=None, directory=task):
 
 
 class Student:
-    def __init__(self, client, mode):
-        self.engine = pr.Portable(client, pr.BATCH, mode)
+    def __init__(self, client, mode, slots=pr.BATCH):
+        self.engine = pr.Portable(client, slots, mode)
         self.mode = mode
         self.advice = ""
         if mode == "deliberating":
@@ -249,7 +249,9 @@ async def evaluate(engine, mode, items=None):
     return None
 
 
-def run_student(k, mode, folder, items=None, *, evaluate_panel=evaluate):
+def run_student(
+    k, mode, folder, items=None, *, evaluate_panel=evaluate, slots=pr.BATCH
+):
     file = rev.student_file(k)
     fp = rev.fingerprint(k)
     if checksum(file) != fp:
@@ -261,14 +263,14 @@ def run_student(k, mode, folder, items=None, *, evaluate_panel=evaluate):
         server(
             file,
             str(BINS / "llama-server"),
-            slots=pr.BATCH,
+            slots=slots,
             log=log,
             show_buffers=True,
             context_per_slot=pr.CONTEXT,
         ) as client,
     ):
         pr.check_template(client)
-        model = Student(client, mode)
+        model = Student(client, mode, slots)
         rows = asyncio.run(evaluate_panel(model, mode, items))
     use = buffers(logfile.read_text(errors="replace"))
     if checksum(file) != fp or set(use) != {"compute", "model", "KV"}:

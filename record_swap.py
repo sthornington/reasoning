@@ -19,6 +19,9 @@ FILES = {
     n.PARENT: "Parent scales",
     "gain-attn": "Attention scales",
     "gain-ffn": "Feed-forward scales",
+    **n.MIXED,
+    **n.b.CONTROLS,
+    **n.ORDERED,
 }
 ROOT = h.ROOT / "counterfactual-cards"
 BOOKS = tuple(Directory(j) for j in range(2))
@@ -89,11 +92,23 @@ def spec(k):
     }
 
 
-async def evaluate(engine, mode, unused=None):
+def as_decimal(catalog):
+    changed = {m: {**r, "magnitude": float(r["magnitude"])} for m, r in catalog.items()}
+    diffs = [
+        (str(r["magnitude"]), str(changed[m]["magnitude"]))
+        for m, r in catalog.items()
+        if str(r["magnitude"]) != str(changed[m]["magnitude"])
+    ]
+    if changed != catalog or diffs != [("7", "7.0")]:
+        raise ValueError("Unexpected formatting change")
+    return changed
+
+
+async def evaluate(engine, mode, unused=None, *, decimal=False):
     from mcp_client import connect
 
-    if mode != MODE or unused is not None:
-        raise ValueError("Fixed direct test")
+    if mode not in e.pr.MODES or unused is not None:
+        raise ValueError("Unknown test mode or inputs")
     catalog = read(h.SNAPSHOT)
     verify_design(catalog)
     out = []
@@ -101,7 +116,11 @@ async def evaluate(engine, mode, unused=None):
         for month, record in catalog.items():
             if await call("peak_event", month=month) != record:
                 raise ValueError("Changed public record")
+        if decimal:
+            catalog = as_decimal(catalog)
         for j, directory in enumerate(BOOKS):
+            if decimal:
+                directory = Directory(j, decimal=True)
             for name in TOPICS:
                 if await directory.evidence(call, "facts", name) != e.source_text(
                     catalog, "facts", name, directory
@@ -110,22 +129,42 @@ async def evaluate(engine, mode, unused=None):
             if engine is not None:
                 print("Catalog edition", j, flush=True)
                 out.append(
-                    await e.assess(engine, call, MODE, catalog, items(j), directory)
+                    await e.assess(engine, call, mode, catalog, items(j), directory)
                 )
     return out
 
 
-def metrics(rows, catalog):
+def verdicts(parts, questions, kind):
+    keys = [
+        q["uid"]
+        for q in questions
+        if q["condition"] == kind and all(p[q["uid"]]["cited"] for p in parts)
+    ]
+    changed = sum(parts[0][k]["verdict"] != parts[1][k]["verdict"] for k in keys)
+    right = sum(all(p[k]["correct"] for p in parts) for k in keys)
+    return [len(keys), changed, right]
+
+
+def metrics(rows, catalog, mode=MODE):
     parts = []
     for j, (panel, directory) in enumerate(zip(rows, BOOKS, strict=True)):
         data = {}
         for q, rec in zip(items(j), panel, strict=True):
             if rec["uid"] != q["uid"] or q["uid"] in data:
                 raise ValueError("Missing or repeated answer")
-            score = e.score(q, rec["actions"], catalog, e.pr.MODES[MODE], directory)
+            score = e.score(q, rec["actions"], catalog, e.pr.MODES[mode], directory)
             score["unsupported"] = (
                 rec["actions"][-1][0] == "answer" and not score["sufficient"]
             )
+            last = rec["actions"][-1]
+            score.update(verdict=None, cited=False)
+            if last[0] == "answer" and score["sufficient"]:
+                verdict, card, value = last[1].split()
+                score.update(
+                    verdict=verdict,
+                    cited=card == q["card"]
+                    and float(value) == catalog[q["month"]]["magnitude"],
+                )
             data[q["uid"]] = score
         parts.append(data)
     result = {}
@@ -138,6 +177,7 @@ def metrics(rows, catalog):
             if all(panel[q["uid"]]["minimal"] for panel in parts)
         }
         result[role] = {
+            "verdicts": {k: verdicts(parts, questions, k) for k in ("flip", "stable")},
             **{
                 key: sum(x[key] for x in attempts)
                 for key in ("first", "correct", "minimal", "unsupported", "cut")
@@ -259,6 +299,11 @@ def report():
                             *overlap(seen["teacher"][role][name], d[name]),
                         )
                     )
+    decisions = [
+        row(FILES[k], NEEDS[role], *d["verdicts"]["flip"], *d["verdicts"]["stable"])
+        for k, result in seen.items()
+        for role, d in result.items()
+    ]
     lines = [
         "## Does the answer follow the changed record?",
         "",
@@ -271,6 +316,14 @@ def report():
         "| File | Missing | First | Correct | Minimal | Unsupported | Cut | Crossing | Stable | All /12 | Missed |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *counts,
+        "",
+        "### When both citations are accurate, does the verdict change appropriately?",
+        "",
+        "Cited counts questions where both editions yielded the right card number and magnitude after obtaining the required evidence. There are at most 24 per threshold condition. Changed counts verdict reversals among those questions. Right requires both verdicts to be correct. A reversal is required for Crossing and is an error for Stable. This diagnostic allows extra calls. Compare the counts with their own denominators.",
+        "",
+        "| File | Missing | Crossing cited | Changed | Right | Stable cited | Changed | Right |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *decisions,
         "",
     ]
     if details:

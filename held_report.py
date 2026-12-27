@@ -269,6 +269,7 @@ def retained(seen, maps):
             for k in files
         },
         **dict.fromkeys(norm_transfer.FILES, norm_transfer.SOURCE),
+        **norm_transfer.PARENTS,
     }
     records = []
     for k, parent in parents.items():

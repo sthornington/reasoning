@@ -22,6 +22,14 @@ SEED = 410923
 SETTINGS = {"seed": SEED, "epochs": 3, "lr": 0.025, "bound": 0.25, "batch": [12, 8]}
 TEACHER = "gain-teacher"
 PARENT = "gain-parent"
+CALLS = "gain-calls"
+ANSWERS = "gain-answers"
+MIXED = {CALLS: "Teacher calls only", ANSWERS: "Teacher answers only"}
+ORDERED = {
+    "gain-before": "Original order, refitted",
+    "gain-after": "All sorted, refitted",
+}
+PARENTS = {"gain-before": "cut-before", "gain-after": "cut-after"}
 GROUPS = {
     TEACHER: {
         TEACHER: "Teacher scales",
@@ -29,6 +37,7 @@ GROUPS = {
         "gain-ffn": "Feed-forward scales",
     },
     PARENT: {PARENT: "Parent scales"},
+    **{k: {k: title} for k, title in {**MIXED, **ORDERED}.items()},
 }
 FILES = {k: v for files in GROUPS.values() for k, v in files.items()}
 SITES = {"attn": "input_layernorm", "ffn": "post_attention_layernorm"}
@@ -88,7 +97,7 @@ def maps():
 def spec(arm):
     if arm not in GROUPS:
         raise ValueError("Unexpected supervision")
-    cfg = b.checked(SOURCE)
+    cfg = b.checked(PARENTS.get(arm, SOURCE))
     return {
         "version": 1,
         "arm": arm,
@@ -152,6 +161,23 @@ def control(engine, batches):
             ):
                 result[i + j] = values.tolist()
     return result
+
+
+def partition(arm, rows, items, parent):
+    """Select whole replies, keeping exactly the same supervised token positions."""
+    if arm not in MIXED or set(parent) != set(range(len(items))):
+        raise ValueError("Unexpected assignment")
+    counts = {k: 0 for k in ("rules", "card", "web", "answer")}
+    chosen = {}
+    for i, (row, (_, gold)) in enumerate(zip(rows, items, strict=True)):
+        start = row["gold"].split()[0]
+        kind = {"FACT": "card", "WEB": "web", "YES": "answer", "NO": "answer"}.get(
+            start, "rules"
+        )
+        counts[kind] += sum(x != y for x, y in zip(gold, parent[i], strict=True))
+        use_teacher = (arm == CALLS) == (kind in ("card", "web"))
+        chosen[i] = gold if use_teacher else parent[i]
+    return chosen, counts
 
 
 def objective(losses, index, count, split=12):
@@ -286,7 +312,9 @@ def export(g, cfg, k, current, values):
 
     file = path(k)
     tmp = file.with_suffix(".partial")
-    src = b.path(SOURCE)
+    src = b.path(PARENTS.get(k, SOURCE))
+    if checksum(src) != cfg["parent"]:
+        raise ValueError("Wrong scale source")
     book = b.f.o.table(g.GGUFReader(str(src)))
     shutil.copyfile(src, tmp)
     spans = []
@@ -358,10 +386,21 @@ def evaluate(engine, g, cfg, modules, scales, panels, raw):
     return results
 
 
+def reconstruction(arm):
+    source = PARENTS.get(arm, SOURCE)
+    if arm in ORDERED:
+        import paired_files
+
+        cfg, plan = paired_files.settings(source)
+        return source, b.o.t.path(cfg["order"]), plan
+    return source, b.o.path(b.SOURCE), read(b.DONE)["records"]
+
+
 def run(arm):
     import torch
 
     cfg = spec(arm)
+    source, original, plan = reconstruction(arm)
     engine, fp = base.load_checked(b.o.t.SOURCE)
     if fp != cfg["source"]:
         raise ValueError("Different original")
@@ -370,23 +409,34 @@ def run(arm):
     initial = base.core.remember(engine)
     g = base.tensors.library()
     torch.manual_seed(SEED)
-    items = [transfer.encode(engine.tok, row) for group in lessons() for row in group]
+    rows = [row for group in lessons() for row in group]
+    items = [transfer.encode(engine.tok, row) for row in rows]
     try:
         with torch.no_grad():
-            base.parent(engine, base.decode(g, b.o.path(b.SOURCE), cfg["before_cut"]))
-            targets = control(engine, items) if arm == PARENT else None
+            base.parent(engine, base.decode(g, original, cfg["before_cut"]))
+            targets = control(engine, items) if arm == PARENT or arm in MIXED else None
+            if arm in MIXED:
+                checked(PARENT)
+                if arm == ANSWERS:
+                    checked(CALLS)
+                reference = read(marker(PARENT))["data"]
+                parent_digest = digest(targets)
+                targets, diffs = partition(arm, rows, items, targets)
+                if sum(diffs.values()) != reference["tokens"] - reference["agreement"]:
+                    raise ValueError("Parent responses changed")
+                print("Differences by reply", diffs, flush=True)
             if targets is not None:
                 same = sum(
                     x == z
                     for i, (_, answers) in enumerate(items)
                     for x, z in zip(answers, targets[i], strict=True)
                 )
-                print("Parent agreement", same, flush=True)
-            indices = base.coordinates(read(b.DONE)["records"], SOURCE, "cuda")
+                print("Training agreement with teacher", same, flush=True)
+            indices = base.coordinates(plan, source, "cuda")
             base.core.restore(
                 engine,
                 base.condensed(
-                    engine, base.decode(g, b.path(SOURCE), cfg["parent"]), indices
+                    engine, base.decode(g, b.path(source), cfg["parent"]), indices
                 ),
             )
             before = fingerprint(engine.model)
@@ -409,6 +459,17 @@ def run(arm):
                 "agreement": None if targets is None else same,
                 "files": evaluate(engine, g, cfg, modules, scales, panels, raw),
             }
+            if arm in MIXED:
+                data.update(disagreements=diffs, parent_digest=parent_digest)
+                if arm == ANSWERS:
+                    other = read(marker(CALLS))["data"]
+                    if (
+                        other["disagreements"] != diffs
+                        or other["parent_digest"] != parent_digest
+                        or same + other["agreement"]
+                        != reference["tokens"] + reference["agreement"]
+                    ):
+                        raise ValueError("Noncomplementary supervision")
             if fingerprint(engine.model) != before:
                 raise ValueError("Reduced model rollback failed")
     finally:
@@ -416,7 +477,7 @@ def run(arm):
             base.core.restore(engine, initial)
             for key, w in engine.model.named_parameters():
                 w.copy_(native[key])
-    if fingerprint(engine.model) != fp or checksum(b.path(SOURCE)) != cfg["parent"]:
+    if fingerprint(engine.model) != fp or checksum(b.path(source)) != cfg["parent"]:
         raise ValueError("Failed source verification")
     write(marker(arm), {"spec": cfg, "data": data, "digest": digest(data)})
 
@@ -443,15 +504,22 @@ def checked(k):
     return meta
 
 
-def jobs():
+def jobs(*, mixed=False, orders=False):
     from campaign import Work
 
     for arm, files in GROUPS.items():
+        if (arm in MIXED) != mixed or (arm in ORDERED) != orders:
+            continue
+        deps = (marker(PARENT),) if mixed else ()
+        if orders:
+            deps += (b.EXTRA_DONE, marker(TEACHER))
+        if arm == ANSWERS:
+            deps += (marker(CALLS),)
         yield Work(
             arm + "-fit",
             marker(arm),
             ("./torch-run", "norm_transfer.py", arm),
-            (b.DONE, e.marker("teacher", "deliberating"), h.SNAPSHOT),
+            (b.DONE, e.marker("teacher", "deliberating"), h.SNAPSHOT, *deps),
         )
         for k in files:
             for study, panel in (("records", h), ("rules", cmd.rules)):
@@ -471,7 +539,7 @@ def jobs():
                     ),
                     (
                         marker(arm),
-                        panel.marker(SOURCE, "direct"),
+                        panel.marker(PARENTS.get(k, SOURCE), "direct"),
                         panel.marker("teacher", "direct"),
                     ),
                 )

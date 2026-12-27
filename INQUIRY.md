@@ -27,7 +27,23 @@ The 478 training prompts had no exact matches among 480 held-out tool states and
 
 **Only 87 of 2,262 next-token targets differed in the training control.** We gave the original, uncut Q3 student the same prefixes, including earlier tokens in each teacher reply. We used its preferred next token at each position and repeated the fit with the same batches and learning schedule. With the 120B targets the model gained 50 evidence successes over this control and lost one. On rule starts it gained one and lost five. The control also saw teacher histories, so this comparison isolates the choice of next-token labels. It does not measure the value of the entire teacher data collection.
 
-The [next comparison](ACTIVATIONS.md#will-the-decision-follow-a-changed-record-for-the-same-question) gives the same question to two versions of a catalog. A changed month should reverse some decisions and leave others fixed. We also test an unrelated card, independent reasoning and games. These are necessary checks before drawing conclusions about the capability we retained.
+## Can the student follow a changed record?
+
+On the [changed catalog test](reports/cognition.md#does-the-answer-follow-the-changed-record), the refitted student made **exactly the required requests on all 384 trials**. That includes making no requests when both records were provided. It gave 282 correct, grounded answers. The direct 120B teacher gave 288. The student lost 22 answers the teacher got right and added 16 the teacher missed. The teacher used extra calls on 68 correct answers. These are short replies with 24 tokens per action, which left the teacher little room to think.
+
+| File | Exact calls | Right card and value | Grounded correct | Correct with exact calls |
+|---|---:|---:|---:|---:|
+| 120B teacher | 288 | 380 | 288 | 220 |
+| Organized 3.22B | 186 | 185 | 175 | 175 |
+| Joint reduction before refitting | 96 | 30 | 10 | 10 |
+| Refitted with uncut student targets | 172 | 159 | 126 | 126 |
+| Refitted with 120B targets | 384 | 352 | 282 | 282 |
+
+The 384 trials reuse twelve public observations in two editions of a new catalog. A change to a card sometimes reverses the decision and sometimes leaves it fixed. With both records missing, the refitted student got both editions right on 12 of 24 questions requiring a reversal and 16 of 24 requiring a stable answer. Only one of twelve exhibits passed every two-step check. The short teacher run passed 12 and 18 respectively and completed no exhibit. **Correct tool use has transferred more reliably than the judgment that follows it.**
+
+All 32 measurement errors by the 120B-guided student involved one observation printed as 7. It copied the threshold from the question. [Printing 7.0](reports/cognition.md#does-an-extra-zero-change-the-answer) repaired all 32 citations and 21 decisions. One of the other 352 answers changed from wrong to right. The student now cited the correct records in all 384 cases but still made 80 wrong decisions. This check was chosen after seeing the original errors. It does not establish how other numbers will behave.
+
+The [sorting comparison](ACTIVATIONS.md#does-channel-order-change-what-can-be-repaired) repeats the same scale fit on the original and fully sorted orders. The earlier nineteen-layer result combines sorting, physical removal and a fit to the teacher. We need this comparison to tell how much the ordering contributed.
 
 ## Earlier reduction to 1.26 GB
 

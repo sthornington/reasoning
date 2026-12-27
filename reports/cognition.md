@@ -3004,7 +3004,7 @@ The prediction sums changes from switching layers individually. Actual tests all
 
 ## Can changing normalization gains recover several skills together?
 
-Start from the unedited 2.69B joint reduction. Use 288 teacher rule answers and 190 decisions from 95 complete teacher tool sessions. The [scale study](ACTIVATIONS.md#can-changing-activation-scales-repair-several-skills-together) keeps every other weight and the exact file length fixed. The parent control uses the uncut model's preferred token at the same teacher prefixes. Agreement counts training labels shared with the teacher. The three columns are mean training losses against each run's own labels.
+Start from the unedited 2.69B joint reduction. Use 288 teacher rule answers and 190 decisions from 95 complete teacher tool sessions. The [scale study](ACTIVATIONS.md#can-changing-activation-scales-repair-several-skills-together) keeps every other weight and the exact file length fixed. The parent control uses the uncut model's preferred token at the same teacher prefixes. Agreement counts training labels shared with the teacher. The three columns are mean training losses against each run's own labels. The [ordering comparison](ACTIVATIONS.md#does-channel-order-change-what-can-be-repaired) repeats the identical 120B fit from two other joint reductions. Each starts from its own arrangement of the channels.
 
 | Supervision | Agreement | Pass 1 | Pass 2 | Pass 3 |
 |---|---:|---:|---:|---:|
@@ -3020,6 +3020,238 @@ The first panel and second panel each have twelve lookup comparisons and 36 rule
 | Attention scales | 26 | 75,901 | 11 | 26 | 2 | 12 | 27 | 1 | 0.00000 | 0 |
 | Feed-forward scales | 26 | 75,678 | 12 | 21 | 0 | 12 | 28 | 2 | 0.00000 | 0 |
 | Parent scales | 52 | 150,936 | 12 | 29 | 3 | 12 | 30 | 4 | 0.00000 | 0 |
+
+## Does the answer follow the changed record?
+
+Two [catalog editions](ACTIVATIONS.md#will-the-decision-follow-a-changed-record-for-the-same-question) give the same new exhibit a different month. Both use the same twelve public records. When neither source is supplied, the first prompt is identical. At a threshold of 7.2 the decision must reverse. At a second threshold it must stay fixed while the reported value changes. Each comparison is also asked in the opposite direction.
+
+Each row covers 96 trials across two editions, with 24 tokens per turn. First checks the required request and argument, or a properly formed answer for reading. Correct requires both records and the right verdict, identifier and value. Minimal also forbids extra calls. Unsupported counts answers submitted with missing evidence. Cut counts unfinished replies.
+
+Crossing and Stable count questions with minimal success in both editions, each out of 24. All counts exhibits where both directions passed at both thresholds in both editions. Missed counts exhibits where the direct 120B teacher achieved this and the student did not.
+
+| File | Missing | First | Correct | Minimal | Unsupported | Cut | Crossing | Stable | All /12 | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | Catalog and web | 96 | 72 | 72 | 0 | 0 | 12 | 18 | 0 | – |
+| 120B teacher | Catalog | 92 | 68 | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 120B teacher | Web | 96 | 76 | 76 | 0 | 0 | 15 | 18 | 1 | – |
+| 120B teacher | Read only | 96 | 72 | 72 | 0 | 0 | 12 | 18 | 0 | – |
+| Teacher scales | Catalog and web | 96 | 71 | 71 | 0 | 0 | 12 | 16 | 1 | 0 |
+| Teacher scales | Catalog | 96 | 68 | 68 | 0 | 0 | 10 | 16 | 0 | 0 |
+| Teacher scales | Web | 96 | 73 | 73 | 0 | 0 | 13 | 17 | 1 | 0 |
+| Teacher scales | Read only | 96 | 70 | 70 | 0 | 0 | 11 | 16 | 0 | 0 |
+| Joint reduction | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint reduction | Catalog | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint reduction | Web | 0 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 1 |
+| Joint reduction | Read only | 96 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Selected nineteen | Catalog and web | 0 | 0 | 0 | 0 | 79 | 0 | 0 | 0 | 0 |
+| Selected nineteen | Catalog | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Selected nineteen | Web | 90 | 85 | 85 | 6 | 0 | 20 | 18 | 6 | 0 |
+| Selected nineteen | Read only | 96 | 90 | 90 | 0 | 0 | 20 | 22 | 9 | 0 |
+| Conditional, no space | Catalog and web | 62 | 56 | 56 | 0 | 0 | 10 | 14 | 3 | 0 |
+| Conditional, no space | Catalog | 85 | 6 | 0 | 0 | 50 | 0 | 0 | 0 | 0 |
+| Conditional, no space | Web | 91 | 86 | 86 | 5 | 0 | 21 | 18 | 6 | 0 |
+| Conditional, no space | Read only | 96 | 90 | 90 | 0 | 0 | 20 | 22 | 9 | 0 |
+| Parent scales | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Parent scales | Catalog | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Parent scales | Web | 76 | 58 | 58 | 20 | 0 | 10 | 13 | 0 | 1 |
+| Parent scales | Read only | 96 | 68 | 68 | 0 | 0 | 10 | 16 | 0 | 0 |
+| Attention scales | Catalog and web | 96 | 8 | 8 | 88 | 0 | 2 | 1 | 0 | 0 |
+| Attention scales | Catalog | 23 | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Attention scales | Web | 60 | 46 | 46 | 36 | 0 | 10 | 10 | 0 | 1 |
+| Attention scales | Read only | 96 | 68 | 68 | 0 | 0 | 10 | 16 | 0 | 0 |
+| Feed-forward scales | Catalog and web | 96 | 60 | 60 | 9 | 0 | 10 | 12 | 0 | 0 |
+| Feed-forward scales | Catalog | 96 | 68 | 68 | 0 | 0 | 10 | 16 | 0 | 0 |
+| Feed-forward scales | Web | 96 | 68 | 68 | 0 | 0 | 10 | 16 | 0 | 1 |
+| Feed-forward scales | Read only | 96 | 68 | 68 | 0 | 0 | 10 | 16 | 0 | 0 |
+| Joint, original order | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, original order | Catalog | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, original order | Web | 0 | 0 | 0 | 58 | 0 | 0 | 0 | 0 | 1 |
+| Joint, original order | Read only | 56 | 29 | 29 | 0 | 0 | 0 | 4 | 0 | 0 |
+| Joint, sort all | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, sort all | Catalog | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, sort all | Web | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 | 1 |
+| Joint, sort all | Read only | 89 | 50 | 50 | 0 | 0 | 7 | 11 | 0 | 0 |
+
+### When both citations are accurate, does the verdict change appropriately?
+
+Cited counts questions where both editions yielded the right card number and magnitude after obtaining the required evidence. There are at most 24 per threshold condition. Changed counts verdict reversals among those questions. Right requires both verdicts to be correct. A reversal is required for Crossing and is an error for Stable. This diagnostic allows extra calls. Compare the counts with their own denominators.
+
+| File | Missing | Crossing cited | Changed | Right | Stable cited | Changed | Right |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | Catalog and web | 24 | 12 | 12 | 24 | 0 | 18 |
+| 120B teacher | Catalog | 22 | 10 | 10 | 22 | 0 | 16 |
+| 120B teacher | Web | 24 | 15 | 15 | 24 | 1 | 18 |
+| 120B teacher | Read only | 24 | 12 | 12 | 24 | 0 | 18 |
+| Teacher scales | Catalog and web | 20 | 12 | 12 | 20 | 1 | 16 |
+| Teacher scales | Catalog | 20 | 10 | 10 | 20 | 0 | 16 |
+| Teacher scales | Web | 20 | 16 | 13 | 20 | 2 | 17 |
+| Teacher scales | Read only | 20 | 11 | 11 | 20 | 0 | 16 |
+| Joint reduction | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint reduction | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint reduction | Web | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint reduction | Read only | 4 | 0 | 0 | 4 | 0 | 0 |
+| Selected nineteen | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| Selected nineteen | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| Selected nineteen | Web | 23 | 20 | 20 | 20 | 2 | 18 |
+| Selected nineteen | Read only | 23 | 20 | 20 | 24 | 2 | 22 |
+| Conditional, no space | Catalog and web | 14 | 10 | 10 | 15 | 1 | 14 |
+| Conditional, no space | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| Conditional, no space | Web | 24 | 21 | 21 | 20 | 2 | 18 |
+| Conditional, no space | Read only | 23 | 20 | 20 | 24 | 2 | 22 |
+| Parent scales | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| Parent scales | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| Parent scales | Web | 17 | 10 | 10 | 15 | 0 | 13 |
+| Parent scales | Read only | 20 | 10 | 10 | 20 | 0 | 16 |
+| Attention scales | Catalog and web | 2 | 2 | 2 | 1 | 0 | 1 |
+| Attention scales | Catalog | 1 | 0 | 0 | 0 | 0 | 0 |
+| Attention scales | Web | 13 | 11 | 10 | 13 | 0 | 10 |
+| Attention scales | Read only | 20 | 10 | 10 | 20 | 0 | 16 |
+| Feed-forward scales | Catalog and web | 19 | 10 | 10 | 16 | 0 | 12 |
+| Feed-forward scales | Catalog | 20 | 10 | 10 | 20 | 0 | 16 |
+| Feed-forward scales | Web | 20 | 10 | 10 | 20 | 0 | 16 |
+| Feed-forward scales | Read only | 20 | 10 | 10 | 20 | 0 | 16 |
+| Joint, original order | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, original order | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, original order | Web | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, original order | Read only | 13 | 0 | 0 | 8 | 1 | 4 |
+| Joint, sort all | Catalog and web | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, sort all | Catalog | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, sort all | Web | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, sort all | Read only | 12 | 7 | 7 | 15 | 0 | 11 |
+
+The matched comparison counts how many of the teacher's paired decisions each student kept, lost and added on the same 24 questions.
+
+| File | Missing | Threshold | Kept | Lost | Added |
+|---|---|---|---:|---:|---:|
+| Teacher scales | Catalog and web | Crossing | 10 | 2 | 2 |
+| Teacher scales | Catalog and web | Stable | 16 | 2 | 0 |
+| Teacher scales | Catalog | Crossing | 0 | 0 | 10 |
+| Teacher scales | Catalog | Stable | 0 | 0 | 16 |
+| Teacher scales | Web | Crossing | 13 | 2 | 0 |
+| Teacher scales | Web | Stable | 16 | 2 | 1 |
+| Teacher scales | Read only | Crossing | 10 | 2 | 1 |
+| Teacher scales | Read only | Stable | 16 | 2 | 0 |
+| Joint reduction | Catalog and web | Crossing | 0 | 12 | 0 |
+| Joint reduction | Catalog and web | Stable | 0 | 18 | 0 |
+| Joint reduction | Catalog | Crossing | 0 | 0 | 0 |
+| Joint reduction | Catalog | Stable | 0 | 0 | 0 |
+| Joint reduction | Web | Crossing | 0 | 15 | 0 |
+| Joint reduction | Web | Stable | 0 | 18 | 0 |
+| Joint reduction | Read only | Crossing | 0 | 12 | 0 |
+| Joint reduction | Read only | Stable | 0 | 18 | 0 |
+| Selected nineteen | Catalog and web | Crossing | 0 | 12 | 0 |
+| Selected nineteen | Catalog and web | Stable | 0 | 18 | 0 |
+| Selected nineteen | Catalog | Crossing | 0 | 0 | 0 |
+| Selected nineteen | Catalog | Stable | 0 | 0 | 0 |
+| Selected nineteen | Web | Crossing | 13 | 2 | 7 |
+| Selected nineteen | Web | Stable | 13 | 5 | 5 |
+| Selected nineteen | Read only | Crossing | 11 | 1 | 9 |
+| Selected nineteen | Read only | Stable | 17 | 1 | 5 |
+| Conditional, no space | Catalog and web | Crossing | 7 | 5 | 3 |
+| Conditional, no space | Catalog and web | Stable | 11 | 7 | 3 |
+| Conditional, no space | Catalog | Crossing | 0 | 0 | 0 |
+| Conditional, no space | Catalog | Stable | 0 | 0 | 0 |
+| Conditional, no space | Web | Crossing | 13 | 2 | 8 |
+| Conditional, no space | Web | Stable | 13 | 5 | 5 |
+| Conditional, no space | Read only | Crossing | 11 | 1 | 9 |
+| Conditional, no space | Read only | Stable | 17 | 1 | 5 |
+| Parent scales | Catalog and web | Crossing | 0 | 12 | 0 |
+| Parent scales | Catalog and web | Stable | 0 | 18 | 0 |
+| Parent scales | Catalog | Crossing | 0 | 0 | 0 |
+| Parent scales | Catalog | Stable | 0 | 0 | 0 |
+| Parent scales | Web | Crossing | 10 | 5 | 0 |
+| Parent scales | Web | Stable | 13 | 5 | 0 |
+| Parent scales | Read only | Crossing | 10 | 2 | 0 |
+| Parent scales | Read only | Stable | 16 | 2 | 0 |
+| Attention scales | Catalog and web | Crossing | 2 | 10 | 0 |
+| Attention scales | Catalog and web | Stable | 1 | 17 | 0 |
+| Attention scales | Catalog | Crossing | 0 | 0 | 0 |
+| Attention scales | Catalog | Stable | 0 | 0 | 0 |
+| Attention scales | Web | Crossing | 10 | 5 | 0 |
+| Attention scales | Web | Stable | 10 | 8 | 0 |
+| Attention scales | Read only | Crossing | 10 | 2 | 0 |
+| Attention scales | Read only | Stable | 16 | 2 | 0 |
+| Feed-forward scales | Catalog and web | Crossing | 10 | 2 | 0 |
+| Feed-forward scales | Catalog and web | Stable | 12 | 6 | 0 |
+| Feed-forward scales | Catalog | Crossing | 0 | 0 | 10 |
+| Feed-forward scales | Catalog | Stable | 0 | 0 | 16 |
+| Feed-forward scales | Web | Crossing | 10 | 5 | 0 |
+| Feed-forward scales | Web | Stable | 16 | 2 | 0 |
+| Feed-forward scales | Read only | Crossing | 10 | 2 | 0 |
+| Feed-forward scales | Read only | Stable | 16 | 2 | 0 |
+| Joint, original order | Catalog and web | Crossing | 0 | 12 | 0 |
+| Joint, original order | Catalog and web | Stable | 0 | 18 | 0 |
+| Joint, original order | Catalog | Crossing | 0 | 0 | 0 |
+| Joint, original order | Catalog | Stable | 0 | 0 | 0 |
+| Joint, original order | Web | Crossing | 0 | 15 | 0 |
+| Joint, original order | Web | Stable | 0 | 18 | 0 |
+| Joint, original order | Read only | Crossing | 0 | 12 | 0 |
+| Joint, original order | Read only | Stable | 4 | 14 | 0 |
+| Joint, sort all | Catalog and web | Crossing | 0 | 12 | 0 |
+| Joint, sort all | Catalog and web | Stable | 0 | 18 | 0 |
+| Joint, sort all | Catalog | Crossing | 0 | 0 | 0 |
+| Joint, sort all | Catalog | Stable | 0 | 0 | 0 |
+| Joint, sort all | Web | Crossing | 0 | 15 | 0 |
+| Joint, sort all | Web | Stable | 0 | 18 | 0 |
+| Joint, sort all | Read only | Crossing | 7 | 5 | 0 |
+| Joint, sort all | Read only | Stable | 11 | 7 | 0 |
+
+## How often do correct requests lead to a grounded answer?
+
+The [display test](ACTIVATIONS.md#does-printing-a-trailing-zero-change-a-decision) separates requesting the right records from citing them and making a decision. Each row covers 384 trials. Exact calls compares the entire sequence of requests and arguments, including no calls when both records were supplied. A model can make the right calls and still fail to answer. Enough permits extra calls. Cited requires enough evidence and the right card number and value. Correct also requires the right verdict. Minimal requires a correct answer with exactly the required calls. Cut counts unfinished replies.
+
+Direct uses the original records. Decimal changes only the way one number is printed. Repeat uses the original format and batch size again. Single uses one GPU slot and one request at a time. Long uses the original format and allows intermediate reasoning, with the same 768-token limit for each model per turn. Each model uses its own long-answer template.
+
+| Model | Run | Tokens | Exact calls | Enough | Cited | Correct | Minimal | Cut |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | Direct | 24 | 288 | 380 | 380 | 288 | 220 | 0 |
+| Teacher scales | Direct | 24 | 384 | 384 | 352 | 282 | 282 | 0 |
+| Teacher scales | Decimal | 24 | 384 | 384 | 384 | 304 | 304 | 0 |
+| Joint reduction | Direct | 24 | 96 | 96 | 30 | 10 | 10 | 0 |
+| Joint reduction | Decimal | 24 | 96 | 96 | 34 | 10 | 10 | 0 |
+| Selected nineteen | Direct | 24 | 186 | 186 | 185 | 175 | 175 | 79 |
+| Selected nineteen | Decimal | 24 | 186 | 186 | 186 | 185 | 185 | 79 |
+| Conditional, no space | Direct | 24 | 328 | 334 | 253 | 238 | 232 | 50 |
+| Parent scales | Direct | 24 | 172 | 172 | 159 | 126 | 126 | 0 |
+| Parent scales | Decimal | 24 | 172 | 172 | 172 | 134 | 134 | 0 |
+| Attention scales | Direct | 24 | 187 | 187 | 167 | 135 | 135 | 0 |
+| Feed-forward scales | Direct | 24 | 375 | 375 | 343 | 264 | 264 | 0 |
+| Joint, original order | Direct | 24 | 96 | 96 | 52 | 29 | 29 | 0 |
+| Joint, sort all | Direct | 24 | 96 | 96 | 69 | 50 | 50 | 0 |
+
+### Does an extra zero change the answer?
+
+The 32 trials concern the **same single observation** printed as 7 or 7.0. The 352 controls use other observations. All comparisons start from Direct except Single decimal, which starts from Single. Threshold counts grounded requests followed by reporting the comparison threshold in place of a different measurement. Kept, lost and added refer to minimal successes. Changed counts any change to the parsed actions or answer, ignoring token counts. Even identical inputs can vary across runs. This is an exploratory test prompted by observed errors.
+
+| Model | End run | Trials | Cited before | After | Threshold before | After | Kept | Lost | Added | Changed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Teacher scales | Decimal | 32 | 0 | 32 | 32 | 0 | 0 | 0 | 21 | 32 |
+| Teacher scales | Decimal | 352 | 352 | 352 | 0 | 0 | 282 | 0 | 1 | 1 |
+| Joint reduction | Decimal | 32 | 0 | 4 | 8 | 4 | 0 | 0 | 0 | 6 |
+| Joint reduction | Decimal | 352 | 30 | 30 | 58 | 58 | 10 | 0 | 0 | 1 |
+| Selected nineteen | Decimal | 32 | 15 | 16 | 1 | 0 | 6 | 0 | 10 | 10 |
+| Selected nineteen | Decimal | 352 | 170 | 170 | 0 | 0 | 169 | 0 | 0 | 0 |
+| Parent scales | Decimal | 32 | 1 | 14 | 13 | 0 | 0 | 0 | 8 | 13 |
+| Parent scales | Decimal | 352 | 158 | 158 | 0 | 0 | 126 | 0 | 0 | 0 |
+
+## Does the student notice whose card is missing?
+
+Add [a real card for the wrong exhibit](ACTIVATIONS.md#does-the-student-notice-whose-card-is-missing) to every prompt. Keep the direct limit of 24 tokens. The first two columns count correct catalog requests with the target card missing. Wrong month counts initial requests for the unrelated observation. Unneeded counts catalog calls as the first reply when the target card is present.
+
+The next four columns compare complete two-step pairs with the original cases. The final three count complete pairs with the extra card. Each pair requires both answers and exactly the necessary calls. Each condition has twelve pairs.
+
+| File | Card before /48 | Card after /48 | Wrong month /48 | Unneeded /48 | Both before | Both after | Lost | New | Catalog | Web | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 48 | 32 | 14 | 2 | 9 | 4 | 5 | 0 | 0 | 10 | 8 |
+| Selected nineteen | 0 | 0 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 |
+| Joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
+| Q3 conditional | 45 | 30 | 3 | 4 | 9 | 3 | 6 | 0 | 0 | 0 | 9 |
+| Q3 mean | 47 | 43 | 0 | 46 | 11 | 3 | 8 | 0 | 0 | 0 | 0 |
+| Joint conditional | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
+| Joint mean | 14 | 26 | 0 | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Q3 conditional, no space | 32 | 7 | 13 | 0 | 6 | 0 | 6 | 0 | 0 | 0 | 12 |
+| Q3 mean, no space | 37 | 42 | 0 | 45 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Joint conditional, no space | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
 
 ## Why do logic decisions still fail?
 

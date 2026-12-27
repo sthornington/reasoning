@@ -16,6 +16,7 @@ FILES = {
     c.LEAD: "Selected nineteen",
     c.SMALL: "Joint",
     **c.LABELS,
+    **gains.b.CONTROLS,
     **gains.FILES,
 }
 ROOT = h.ROOT / "different-card"
