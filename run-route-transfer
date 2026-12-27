@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+root=.local/results/inquiry/loop/transfer
+mkdir -p "$root"
+for model in iq_program_1917 loop_plain_1917 loop_plain_7093 1917 7093; do
+    marker="$model/results.json"
+    case "$model" in
+        1917|7093) marker="$model/rest/results.json" ;;
+    esac
+    if ! test -s "$root/$marker"; then
+        ./torch-run route_transfer.py "$model" >> "$root/$model.log" 2>&1
+    fi
+done

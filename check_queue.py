@@ -31,6 +31,22 @@ def jobs():
         ("staged", ["./run-public"], "public/keys_q6/staged.json"),
     ]:
         yield unit, command, ROOT / marker
+    if (ROOT / "loop/loop_boost_7093/complete.json").is_file():
+        yield (
+            "route-teacher",
+            ["./run-route-teacher"],
+            ROOT / "loop/transfer/teacher/route_changed.json",
+        )
+        yield (
+            "route-transfer",
+            ["./run-route-transfer"],
+            ROOT / "loop/transfer/7093/rest/results.json",
+        )
+        yield (
+            "loop-off",
+            ["./run-loop-off"],
+            ROOT / "loop/loop_repeat_7093_off/retention.done",
+        )
     if (ROOT / "loop/base_full/complete.json").is_file():
         yield "loop-teacher", ["./run-loop-teacher"], ROOT / "loop/teacher/confirm.json"
     if (ROOT / "deliberate-pairs.json").exists():

@@ -6,6 +6,7 @@ from dataclasses import asdict
 from inquiry import cases
 from loop_tasks import OUT, SOURCE, puzzles
 from loop_trial import SEEDS
+from route_report import results as route_results
 from skills_probe import LAB, digest
 from teacher_report import paired_questions, scores, transitions
 from training_sets import sets
@@ -63,6 +64,7 @@ def results():
         "See the [experiment design](LOOP.md) for controls and [the longer reasoning tests](reports/inquiry.md) for the separate output-budget comparison. Only completed measurements appear below.",
         "",
     ]
+    doc += route_results()
     spec = OUT / "selection.json"
     if not spec.exists():
         return "\n".join(doc)
@@ -207,7 +209,9 @@ def results():
             lost = sum(v and not prev[k] for k, v in original.items())
             missed = sum(v and not grounded[k] for k, v in archive.items())
             info = read(
-                LAB / (SOURCE if label == "base_plain" else label) / "export.json"
+                LAB
+                / (SOURCE if label == "base_plain" else label.removesuffix("_off"))
+                / "export.json"
             )
             if info["digest"] != meta[label]["identity"]:
                 raise ValueError("Checkpoints changed")

@@ -63,7 +63,17 @@ Each comparison resamples whole pairs within each of the four problem families, 
 
 Only questions without an end token at the 768-token cap are rerun, from the beginning, with up to 2,048 tokens. Every completed original answer stays fixed, including wrong answers. This is a diagnostic with extra compute. It uses a smaller batch and a preallocated attention cache, so numerical differences can change the generation. Each row appears after all its retries finish.
 
-**In progress · 120B answers**. Retried 24 of 62 unfinished responses. Of those retried, 15 finished and 11 were correct. Batches follow the original order, so this partial sample may favor one problem type.
+| Training | Pairs / 256 | Questions / 512 | Unfinished |
+|---|---:|---:|---:|
+| Starting student | 206 | 460 | 9 |
+| 120B answers | 208 | 455 | 36 |
+| Answer key | 207 | 456 | 34 |
+
+| Change | Pairs gained | Pairs lost | Net pp | 95% interval, pp |
+|---|---:|---:|---:|---:|
+| Starting student → 120B answers | 27 | 25 | +0.8 | -4.3 to +5.9 |
+| Starting student → Answer key | 23 | 22 | +0.4 | -4.3 to +5.1 |
+| Answer key → 120B answers | 21 | 20 | +0.4 | -4.7 to +5.1 |
 
 ## Teaching material
 

@@ -19,3 +19,13 @@ The checkpoint contains the original dense architecture with merged projections 
 ## Reproduction
 
 Run `./run-loop` for the scan, unchanged weights and both training seeds. Run `./run-loop-teacher` for the 120B comparisons. Both acquire the same GPU lock per process. The teacher uses the short-context runner with a memory fraction of 0.72 and the host-memory guard. The [aggregate results](reports/loop.md) include separate warm single-query timings and peak allocated Torch memory during student batches. Regenerate with `python3 inquiry_report.py` and `python3 publish.py`.
+
+## Can the learned operation move without the loop?
+
+The first routing runs changed both the map and the phrasing across splits. The next test uses exactly the same 320 new pairs under both phrasings. The teacher sees both with the same one-token budget. Each prompt can produce any token. A pair still requires both correct. The primary comparison uses the number of pairs correct under both phrasings, out of 320.
+
+Use the replay-trained student with the extra visits switched off. On 48 separate calibration pairs of two to four moves, replace the query and value projection outputs of one block at a time with what the starting model would produce on the same hidden state. For every question measure the logit of the correct destination minus that of the other offered destination. Take the mean of both margins in a pair to cancel any constant preference for one destination. Rank blocks by how far this margin drops during intervention. Check that removing the hooks restores the original logits.
+
+Freeze the six highest-ranked blocks for seed 1917. Check the ranking on new calibration maps and on the 7093 checkpoint. Use the same frozen choice for both seeds. Transplant only those six blocks’ query and value updates into the starting student. Compare with the six weakest, six random blocks, six largest updates by weight norm, the six repeatedly visited blocks, and all blocks except the selected six. Include the original student, all updates and the single-pass training control. Recheck the original weights after each edit. Measure earlier reasoning and independent archive decisions, including lost successes.
+
+This is a test of where the training changes matter. The experiment leaves all original 3.22B parameters in place. A smaller update alone does not shrink the deployed model.

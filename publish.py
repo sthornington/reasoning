@@ -160,9 +160,23 @@ def queue_status():
         return ""
     data = json.loads(path.read_text())
     checked = datetime.fromisoformat(data["checked"]).strftime("%d %b %H:%M %Z")
+    jobs = [*data["running"], *data["started"]]
     busy = "GPU reserved" if data["gpu_reserved"] else "GPU lock free"
-    review = " · Needs review" if data["review"] else ""
-    return f'<p class="caption">Local check · {html.escape(checked)} · {busy} · {len(data["running"])} active or queued · {len(data["started"])} started · Latest output {int(data["age_minutes"])} min before check{review}</p>'
+    if jobs:
+        titles = {
+            "route-teacher": "120B routing comparison",
+            "route-transfer": "routing weight transfers",
+            "loop-off": "single-pass checks",
+        }
+        work = "Running or queued · " + ", ".join(titles.get(job, job) for job in jobs)
+    elif data["review"]:
+        work = "Stopped for review"
+    elif data["gpu_reserved"]:
+        work = "GPU reserved outside this queue"
+    else:
+        work = "Queue finished · no experiment running"
+    review = " · Needs review" if data["review"] and jobs else ""
+    return f'<p class="caption">Last check · {html.escape(checked)} · {html.escape(work)} · {busy} · Latest output {int(data["age_minutes"])} min before check{review}</p>'
 
 
 def overview():

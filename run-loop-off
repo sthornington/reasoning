@@ -1,0 +1,14 @@
+#!/bin/bash
+# Run the missing independent reasoning and search checks on the same weights without replay.
+set -euo pipefail
+cd "$(dirname "$0")"
+root=.local/results/inquiry/loop
+for seed in 1917 7093; do
+    label="loop_repeat_${seed}_off"
+    if ! test -s "$root/$label/retention.done"; then
+        ./torch-run loop_trial.py score repeat "$seed" > "$root/$label-retention.log" 2>&1
+        test -s "$root/$label/decisions.json"
+        test -s "$root/$label/previous.json"
+        cp "$root/$label/complete.json" "$root/$label/retention.done"
+    fi
+done

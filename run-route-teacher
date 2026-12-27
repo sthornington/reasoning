@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+root=.local/results/inquiry/loop/transfer
+mkdir -p "$root"
+if ! test -s "$root/teacher/route_changed.json"; then
+    ./vllm-run memory_watch.py route_teacher.py >> "$root/teacher.log" 2>&1
+fi

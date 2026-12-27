@@ -234,7 +234,7 @@ def run(action, mode, seed):
             verify_cache(engine)
             for split in ("fresh", "confirm"):
                 one_token(engine, split, target / f"{split}.json")
-            if test == "plain" and base or not base and test == mode:
+            if not base or test == "plain":
                 path = target / "previous.json"
                 if not path.exists():
                     evaluate(engine, sets()["dev"], path)

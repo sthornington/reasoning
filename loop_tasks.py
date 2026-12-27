@@ -15,6 +15,9 @@ from teacher_report import paired_questions, scores
 OUT = ROOT / "loop"
 SOURCE = "iq_program_1917"
 DESIGN = {
+    "localize": (671943, 16, (2, 3, 4)),
+    "recheck": (608332, 16, (2, 3, 4)),
+    "route": (417602, 64, (1, 2, 3, 4, 6)),
     "map": (402813, 12, (1, 2, 3, 4)),
     "fit": (938705, 160, (1, 2, 3, 4)),
     "fresh": (290615, 64, (1, 2, 3, 4, 6)),
@@ -23,7 +26,7 @@ DESIGN = {
 
 
 def puzzles(split):
-    seed, count, distances = DESIGN[split]
+    seed, count, distances = DESIGN["route" if split == "route_changed" else split]
     rng = random.Random(seed)
     result = []
     for distance in distances:
@@ -39,7 +42,7 @@ def puzzles(split):
             rng.shuffle(ends)
             table = ", ".join(f"{a}->{b}" for a, b in edges)
             for k, j in enumerate(starts):
-                if split == "confirm":
+                if split in ("confirm", "route_changed"):
                     prompt = (
                         f"Each arrow is one move. Map: {table}. After exactly {distance} "
                         f"moves from {chain[j]}, do you reach {ends[0]} or {ends[1]}? Reply with the destination letter alone."
