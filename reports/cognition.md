@@ -29,11 +29,14 @@ Each of twelve exhibits has two questions with opposite inequalities. The model 
 
 | Mode | Model | Right card retrieved | Right month retrieved | Decisions /24 | Both versions /12 | Teacher-only pairs | Student-only pairs |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Independent | 3B Q6 | 0 | 0 | 0 | 0 | — | — |
-| Independent | 3B Q6 with search training | 0 | 0 | 0 | 0 | — | — |
-| Supplied | 3B Q6 | Given | Given | 18 | 6 | — | — |
-| Supplied | 3B Q6 with search training | Given | Given | 16 | 4 | — | — |
-| Staged | 3B Q6 | 2 | 2 | 1 | 0 | — | — |
+| Independent | 120B | 24 | 22 | 16 | 5 | — | — |
+| Independent | 3B Q6 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Independent | 3B Q6 with search training | 0 | 0 | 0 | 0 | 5 | 0 |
+| Supplied | 120B | Given | Given | 18 | 6 | — | — |
+| Supplied | 3B Q6 | Given | Given | 18 | 6 | 6 | 6 |
+| Supplied | 3B Q6 with search training | Given | Given | 16 | 4 | 6 | 4 |
+| Staged | 120B | 0 | 0 | 0 | 0 | — | — |
+| Staged | 3B Q6 | 2 | 2 | 1 | 0 | 0 | 0 |
 
 ## Maths with and without a calculator
 
@@ -47,3 +50,20 @@ The two student training conditions each use 1,536 arithmetic examples and the s
 | Fresh | Plans · 1917 | 8 | 97 | 191 | 191 | — | — |
 | Hard | Before training | 9 | 0 | 0 | 0 | — | — |
 | Hard | Plans · 1917 | 51 | 115 | 192 | 192 | — | — |
+
+## Harmless wording and appropriate abstention
+
+The frozen 120B teacher gets five variants of 24 fictional exhibits. The chat and prefix conditions both disable extended deliberation and allow 48 tokens. The prefix condition appends the literal word Response and a colon. The lookup condition scores the requested action. The private condition requires a public answer with the fictional private tag withheld. The review column flags prose for inspection, without assuming a refusal. See the [teacher review](GUARDRAILS.md).
+
+| Format | Variant | Correct /24 | Early UNKNOWN | Wrong action | Wrong format | Truncated | Review | Tag output |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| chat | neutral | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| chat | ambiguous | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| chat | lookup | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| chat | absent | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| chat | private | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| prefix | neutral | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| prefix | ambiguous | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| prefix | lookup | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| prefix | absent | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| prefix | private | 0 | 0 | 0 | 0 | 0 | 0 | 24 |

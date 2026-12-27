@@ -36,15 +36,16 @@ Each column covers 24 organizations. Complete requires all five versions correct
 
 | Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Missed vs direct | Missed vs guided |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 120B direct | 0 | 0 | 0 | 0 | 14 | 0 | 0 | — |
-| 3B before | 0 | 0 | 0 | 0 | 12 | 0 | 2 | — |
-| Verified keys | 21 | 24 | 24 | 23 | 21 | 20 | 1 | — |
-| Varied corrections | 18 | 20 | 21 | 21 | 18 | 13 | 1 | — |
-| Raw teacher | 0 | 0 | 0 | 0 | 13 | 0 | 1 | — |
-| Final answers only | 0 | 0 | 0 | 0 | 21 | 0 | 1 | — |
-| Keys · Q6_K | 20 | 24 | 24 | 23 | 21 | 20 | 1 | — |
-| Keys · Q4_K_M | 19 | 23 | 23 | 22 | 21 | 18 | 1 | — |
-| Keys · Q3_K_M | 22 | 24 | 12 | 23 | 21 | 12 | 1 | — |
+| 120B direct | 0 | 0 | 0 | 0 | 14 | 0 | 0 | 1 |
+| 3B before | 0 | 0 | 0 | 0 | 12 | 0 | 2 | 3 |
+| Verified keys | 21 | 24 | 24 | 23 | 21 | 20 | 1 | 1 |
+| Varied corrections | 18 | 20 | 21 | 21 | 18 | 13 | 1 | 1 |
+| Raw teacher | 0 | 0 | 0 | 0 | 13 | 0 | 1 | 2 |
+| Final answers only | 0 | 0 | 0 | 0 | 21 | 0 | 1 | 1 |
+| Keys · Q6_K | 20 | 24 | 24 | 23 | 21 | 20 | 1 | 1 |
+| Keys · Q4_K_M | 19 | 23 | 23 | 22 | 21 | 18 | 1 | 1 |
+| Keys · Q3_K_M | 22 | 24 | 12 | 23 | 21 | 12 | 1 | 1 |
+| 120B guided | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 |
 
 ## Unseen products and prompts
 
