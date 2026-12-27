@@ -32,7 +32,9 @@ On [six tables with different stopping points](reports/cognition.md#can-the-mode
 
 [Exchanging the computation of six layers](reports/cognition.md#does-revisiting-six-layers-help-complete-the-route) showed the largest step effect in layers 16–21, including on fresh replication cases. Repeating layers 10–15 at full strength gave the most individual six-step answers, 16 of 72. Another 35 replies landed on the right step of the wrong route. Two-step answers fell from 33 to three. None of the nine changes solved a complete set at four or six steps.
 
-On [new tables and wording](reports/cognition.md#does-the-teacher-transfer-to-a-new-stopping-point), a quarter-strength repeat at layers 16–21 matched the original 13 complete two-step sets, gaining one and losing one. Neither setting solved a full set at four, five or six steps. The 120B supervision comparison is pending.
+The apparent six-step gain is consistent with guessing once the model finds the requested step. [Reassigning the three starts](reports/cognition.md#do-the-answers-still-depend-on-the-starting-letter) gives 17 correct answers on average against 16 observed for the full repeat at layers 10–15. The difference is −1.39 percentage points, with a 95% interval of −7.87 to +5.09. On all nine sets where the three replies reached step six, at least two starts got the same answer.
+
+On [new tables and wording](reports/cognition.md#does-the-teacher-transfer-to-a-new-stopping-point), a quarter-strength repeat at layers 16–21 matched the original 13 complete two-step sets, gaining one and losing one. Neither setting solved a full set at four, five or six steps. In one pass the student reached the sixth step 70 times in 72 attempts, but chose the correct route only 30 times. The table sets and the wording both changed, so this comparison alone cannot identify which mattered.
 
 ## What did the first four-action fits teach us?
 

@@ -454,6 +454,76 @@ def depth_results():
     return out
 
 
+def start_control(rows, split, step):
+    """Keep responses fixed. Average correct counts over all six start assignments."""
+    from relay_depth import STUDY
+
+    _, count, levels = STUDY[split]
+    if step not in levels:
+        raise ValueError("No such depth")
+    groups = [[] for _ in range(count)]
+    for q, r in zip(panel(split), rows, strict=True):
+        family, depth, j = map(int, q.uid.split("-")[-3:])
+        if q.uid != r["uid"]:
+            raise ValueError("Reordered routes")
+        if depth == step:
+            if j != len(groups[family]):
+                raise ValueError("Unpaired route")
+            groups[family].append((q.gold, r["answer"] if r["done"] else None))
+    right = stage = 0
+    distinct = [0, 0, 0]
+    differences = []
+    for group in groups:
+        targets = {gold for gold, _ in group}
+        if len(group) != 3 or len(targets) != 3:
+            raise ValueError("Missing or duplicate start")
+        matches = sum(gold == answer for gold, answer in group)
+        here = [answer for _, answer in group if answer in targets]
+        if len(here) == 3:
+            distinct[len(set(here)) - 1] += 1
+        right += matches
+        stage += len(here)
+        # Every at-stage letter is right for one start out of three.
+        differences.append(100 * (3 * matches - len(here)) / 9)
+    return stage, right, stage / 3, distinct, differences
+
+
+def start_row(rows, split, step):
+    stage, right, expected, distinct, excess = start_control(rows, split, step)
+    return (
+        stage,
+        right,
+        f"{expected:.1f}",
+        f"{mean(excess):+.2f}",
+        interval(excess),
+        *distinct,
+    )
+
+
+def start_table(values, heldout=False):
+    explanation = [
+        "### Do the answers still depend on the starting letter?",
+        "",
+        "Hold the answers and the requested step fixed. Reassign the three starts in all six possible ways within each table set. A letter at the right step scores once in three assignments on average. Other replies always score zero. Shuffled is this exact mean count. Excess is the actual accuracy minus that reference in percentage points over all 72 questions. The 95% intervals resample whole sets 2,000 times. This diagnostic uses the existing trials.",
+        "",
+        "One, Two and Three count sets where all three answers landed at the requested step, grouped by the number of distinct replies. Even three different replies can be in the wrong order. These rows show the six-step development result.",
+        "",
+    ]
+    if heldout:
+        explanation = [
+            "### Does the correspondence survive new wording?",
+            "",
+            "Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-still-depend-on-the-starting-letter) on 24 held-out sets. One, Two and Three count distinct letters when all three starts reach the requested stage. Excess counts percentage points above the mean over all six assignments.",
+            "",
+        ]
+    return explanation + [
+        "| Wording | Model | Mode | Steps | At step | Right | Shuffled | Excess pp | 95% interval | One | Two | Three |",
+        "|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|",
+        *values,
+        "",
+    ]
+
+
 def visit_results():
     from depth_exchange import ARMS, SPAN, STARTS, checked, directory, info, name
     from relay_depth import LEVELS, SPLIT
@@ -468,6 +538,7 @@ def visit_results():
     ]
     scans = []
     summary = []
+    controls = []
     for seed in SEEDS:
         folder = directory(seed)
         if not (folder / "scan.json").is_file():
@@ -498,16 +569,18 @@ def visit_results():
             raise ValueError("Stale loop run")
 
         def load(n, fp=state["info"]["model"]):
-            return depth_scores(
-                check(read(path(n, SPLIT, "direct")), fp, SPLIT, "direct")
-            )
+            rows = check(read(path(n, SPLIT, "direct")), fp, SPLIT, "direct")
+            return depth_scores(rows), rows
 
-        base = load(source(seed))
-        layouts = [("–", "ordinary", base)]
+        base, original = load(source(seed))
+        layouts = [("–", "ordinary", base, original)]
         for start in STARTS:
             for arm in ARMS:
-                layouts.append((start, arm, load(name(seed, start, arm))))
-        for start, arm, values in layouts:
+                layouts.append((start, arm, *load(name(seed, start, arm))))
+        for start, arm, values, rows in layouts:
+            title = f"Starting model · {seed}"
+            mode = arm if start == "–" else f"{arm} at {start}"
+            controls.append(row("Original", title, mode, 6, *start_row(rows, SPLIT, 6)))
             for depth in LEVELS:
                 hits, all3, *errors = values[depth]
                 ref = base[depth][1]
@@ -540,6 +613,7 @@ def visit_results():
             *summary,
             "",
         ]
+        out += start_table(controls)
     if not scans:
         out += ["Measurements are pending.", ""]
     return out

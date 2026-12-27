@@ -16,7 +16,7 @@ from depth_fit import (
 from followups import row
 from infer import path_for
 from relay_depth import STUDY
-from relay_report import depth_scores
+from relay_report import depth_scores, start_row, start_table
 from relay_study import MODES, check, path
 from width_study import SEEDS, read
 
@@ -56,6 +56,7 @@ def results():
         ]
     teacher = {}
     measurements = []
+    controls = []
     changes = []
     for mode in MODES:
         f = path("teacher", FINAL, mode)
@@ -64,6 +65,9 @@ def results():
         answers = check(read(f), path_for("teacher").name, FINAL, mode)
         teacher[mode] = depth_scores(answers, FINAL)
         for stage, (hits, groups, *errors) in teacher[mode].items():
+            controls.append(
+                row("New", "120B", mode, stage, *start_row(answers, FINAL, stage))
+            )
             measurements.append(
                 row("120B", mode, stage, len(hits), len(groups), *errors, "–", "–")
             )
@@ -79,11 +83,19 @@ def results():
                 raise ValueError("Inconsistent teacher fit identity")
             for mode in LAYOUTS:
                 f = path(sample_name(seed, arm, mode), FINAL, "direct")
-                active = depth_scores(
-                    check(read(f), meta["model"], FINAL, "direct"), FINAL
-                )
+                answers = check(read(f), meta["model"], FINAL, "direct")
+                active = depth_scores(answers, FINAL)
                 data[arm, mode] = active
                 for stage, (hits, groups, *errors) in active.items():
+                    controls.append(
+                        row(
+                            "New",
+                            f"{title} · {seed}",
+                            mode,
+                            stage,
+                            *start_row(answers, FINAL, stage),
+                        )
+                    )
                     lost = [
                         len(teacher[m][stage][1] - groups) if m in teacher else "–"
                         for m in MODES
@@ -137,4 +149,6 @@ def results():
             *changes,
             "",
         ]
+    if controls:
+        out += start_table(controls, heldout=True)
     return out

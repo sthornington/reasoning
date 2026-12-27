@@ -12,6 +12,35 @@ from relay_study import panel
 
 
 class DepthChecks(unittest.TestCase):
+    def test_start_permutations_account_for_collapsed_and_missing_replies(self):
+        from itertools import permutations as assignments
+
+        from relay_report import start_control
+
+        for split in ("distance", "depth_final"):
+            qs = panel(split)
+            rows = [{"uid": q.uid, "answer": q.gold, "done": True} for q in qs]
+            rows[1]["answer"] = rows[2]["answer"] = qs[0].gold
+            stride = 3 * len(STUDY[split][2])
+            rows[stride]["answer"] = qs[stride + 1].gold
+            rows[2 * stride].update(done=False, answer="")
+            rows[3 * stride]["answer"] = qs[3 * stride + 3].gold
+            stage, right, expected, distinct, delta = start_control(rows, split, 2)
+            self.assertEqual((stage, right, distinct), (70, 67, [1, 1, 20]))
+            self.assertEqual(delta[0], 0)
+            self.assertAlmostEqual(sum(delta) / 24, 100 * (right - expected) / 72)
+            shuffled = [
+                sum(
+                    rows[i + j]["answer"] == qs[i + k].gold
+                    for i in range(0, len(qs), stride)
+                    for j, k in enumerate(perm)
+                )
+                for perm in assignments(range(3))
+            ]
+            self.assertAlmostEqual(sum(shuffled) / 6, expected)
+            with self.assertRaises(ValueError):
+                start_control(rows[::-1], split, 2)
+
     def test_held_out_steps_and_independent_solutions(self):
         seen = set()
         for split, (_, n, levels) in STUDY.items():

@@ -391,6 +391,25 @@ Step and Start measure changes in the logit margin. The paired difference is the
 | 1917 | 16 | boost | 4 | 1 | 0 | 0 | 71 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1917 | 16 | boost | 6 | 5 | 0 | 9 | 57 | 0 | 1 | 0 | 0 | 0 | 0 |
 
+### Do the answers still depend on the starting letter?
+
+Hold the answers and the requested step fixed. Reassign the three starts in all six possible ways within each table set. A letter at the right step scores once in three assignments on average. Other replies always score zero. Shuffled is this exact mean count. Excess is the actual accuracy minus that reference in percentage points over all 72 questions. The 95% intervals resample whole sets 2,000 times. This diagnostic uses the existing trials.
+
+One, Two and Three count sets where all three answers landed at the requested step, grouped by the number of distinct replies. Even three different replies can be in the wrong order. These rows show the six-step development result.
+
+| Wording | Model | Mode | Steps | At step | Right | Shuffled | Excess pp | 95% interval | One | Two | Three |
+|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| Original | Starting model · 1917 | ordinary | 6 | 6 | 2 | 2.0 | +0.00 | -2.78 to +2.78 | 0 | 0 | 0 |
+| Original | Starting model · 1917 | repeat at 4 | 6 | 26 | 8 | 8.7 | -0.93 | -8.33 to +6.02 | 0 | 0 | 0 |
+| Original | Starting model · 1917 | full at 4 | 6 | 9 | 3 | 3.0 | +0.00 | -3.70 to +3.70 | 0 | 0 | 0 |
+| Original | Starting model · 1917 | boost at 4 | 6 | 1 | 0 | 0.3 | -0.46 | -1.39 to +0.00 | 0 | 0 | 0 |
+| Original | Starting model · 1917 | repeat at 10 | 6 | 36 | 9 | 12.0 | -4.17 | -10.19 to +1.39 | 0 | 2 | 0 |
+| Original | Starting model · 1917 | full at 10 | 6 | 51 | 16 | 17.0 | -1.39 | -7.87 to +5.09 | 5 | 4 | 0 |
+| Original | Starting model · 1917 | boost at 10 | 6 | 0 | 0 | 0.0 | +0.00 | +0.00 to +0.00 | 0 | 0 | 0 |
+| Original | Starting model · 1917 | repeat at 16 | 6 | 9 | 4 | 3.0 | +1.39 | -2.31 to +5.56 | 0 | 0 | 0 |
+| Original | Starting model · 1917 | full at 16 | 6 | 6 | 2 | 2.0 | +0.00 | -3.24 to +3.70 | 0 | 0 | 0 |
+| Original | Starting model · 1917 | boost at 16 | 6 | 14 | 5 | 4.7 | +0.46 | -4.17 to +5.09 | 0 | 0 | 0 |
+
 ### Does the teacher transfer to a new stopping point?
 
 We withhold 24 new table sets and change the wording. Each row measures 72 questions. All requires three correct replies for a set. Other start counts answers at the requested step on the wrong route. Early and Late require the right route. Both counts an error on both route and step. Only steps two, four and six appear in the training examples. Step five tests a new request. Losses count complete sets solved by the direct or deliberating 120B teacher and missed by a student on the same questions.
@@ -416,6 +435,21 @@ The paired change counts complete sets gained or lost by X against Y, with 95% i
 | 1917 | Starting model · repeat | Starting model · plain | 4 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Starting model · repeat | Starting model · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Starting model · repeat | Starting model · plain | 6 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+
+### Does the correspondence survive new wording?
+
+Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-still-depend-on-the-starting-letter) on 24 held-out sets. One, Two and Three count distinct letters when all three starts reach the requested stage. Excess counts percentage points above the mean over all six assignments.
+
+| Wording | Model | Mode | Steps | At step | Right | Shuffled | Excess pp | 95% interval | One | Two | Three |
+|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| New | Starting model · 1917 | plain | 2 | 62 | 58 | 20.7 | +51.85 | +44.44 to +58.80 | 0 | 2 | 13 |
+| New | Starting model · 1917 | plain | 4 | 24 | 23 | 8.0 | +20.83 | +14.35 to +27.31 | 0 | 0 | 0 |
+| New | Starting model · 1917 | plain | 5 | 5 | 5 | 1.7 | +4.63 | +0.93 to +8.33 | 0 | 0 | 0 |
+| New | Starting model · 1917 | plain | 6 | 70 | 30 | 23.3 | +9.26 | -0.93 to +18.98 | 6 | 16 | 0 |
+| New | Starting model · 1917 | repeat | 2 | 61 | 58 | 20.3 | +52.31 | +44.44 to +59.26 | 0 | 1 | 13 |
+| New | Starting model · 1917 | repeat | 4 | 23 | 22 | 7.7 | +19.91 | +14.35 to +25.46 | 0 | 0 | 0 |
+| New | Starting model · 1917 | repeat | 5 | 5 | 5 | 1.7 | +4.63 | +0.93 to +9.26 | 0 | 0 | 0 |
+| New | Starting model · 1917 | repeat | 6 | 70 | 27 | 23.3 | +5.09 | -3.70 to +13.43 | 8 | 14 | 0 |
 
 ## Can the student infer the untested button?
 
