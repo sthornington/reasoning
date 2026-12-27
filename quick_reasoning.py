@@ -27,6 +27,7 @@ FILES = {
     **f.TRAINED,
     **second_width.FILES,
     **live.ranked.FILES,
+    **live.next_lookup.FILES,
 }
 PARENTS = {
     "distilled-plain": f.e.TRAINED,
@@ -40,6 +41,7 @@ PARENTS = {
     **dict.fromkeys(second_width.RAW, f.SOURCE),
     **second_width.REPAIR,
     **dict.fromkeys(live.ranked.FILES, f.SOURCE),
+    **dict.fromkeys(live.next_lookup.FILES, live.next_lookup.SOURCE),
 }
 
 

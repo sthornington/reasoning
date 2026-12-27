@@ -1052,6 +1052,18 @@ After the direct comparisons we ran all four guided output refits on three exist
 
 In a follow-up analysis we isolated the 24 cases where neither supplied card applies. Count correct requests for the missing card. After each correct request, distinguish a lookup for the right measurement, an immediate answer and all other actions. Report the complete decision separately. This analysis locates a failure in the action sequence. A new intervention on independent examples is needed to identify its cause.
 
+### Can a compressed model learn when to make the second request?
+
+Start with the 2.08B sensitivity model after the output refit. The donor is its 2.69B parent after training with an unrelated card. The two models use the same residual coordinates. They share the 52 normalization vectors from before the donor training. Verify that relationship before changing anything.
+
+First supply the correct catalog call and response after displaying two distractor cards. Cross each requested subject with three conditions. No measurement is shown, the right measurement is shown, or a different month's measurement is shown. Only the middle condition calls for an immediate answer. The wrong month for one subject is the right month for its partner. Repeat with another catalog, year and wording. Score the first token of the next action and group both subjects together.
+
+Intervene at each of the 52 sites separately by substituting the donor's scale on the normalized activation. Rank by the mean improvement in log probability of starting a lookup when there is no measurement and starting an answer when the correct measurement is present. Exclude unrelated measurements from selection. Choose the three best attention sites and three best feed-forward sites. Compare with six quiet sites, six seeded random sites and all 52 together. Apply the same selections on replication without reranking.
+
+Export the selected, random and full transfers. Compare the weight changes to the activation interventions after reading back the files. Check rollback, the original file and every byte outside the named vectors. Report whole tool decisions with no supplied first action, rules and unaided reasoning independently. Count unnecessary searches and premature answers. The donor's training used the first catalog, and only the new trials can show whether the effect extends to new contexts.
+
+For the independent decisions, use a third catalog with the same public measurements as the second. The names and wording change again. Ask both directions of the comparison for all twelve subjects. Run the three measurement conditions plus a reading control that supplies the requested card and the correct measurement. This gives 96 trials. Every system receives the same two read-only tools. Require the correct queries in order and a correct verdict with both citations. Replay the recorded actions and count successes shared with the 120B teacher under each budget. The three lookup conditions reuse the same subjects, so report how many decisions survive all three versions.
+
 ## Can the student reuse a mapping for two goals?
 
 Sorting all layers before encoding the 3.22B model raised its game score from 16 to 20 of 24, gaining five wins and losing one. The original test used four sets of labels and six hidden mappings. Treat this as a development result.

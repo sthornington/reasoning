@@ -18,6 +18,7 @@ import ffn_order
 import ffn_residual
 import ffn_response
 import logic_patch
+import next_lookup
 import norm_transfer as gains
 import portable_reasoning as pr
 import prefix_fit
@@ -87,6 +88,7 @@ ADAPTED = {
     **FOCUS,
     **slim.FILES,
     **ranked.FILES,
+    **next_lookup.FILES,
 }
 STUDENTS.update(dict.fromkeys(ADAPTED, trained.SOURCE))
 
@@ -439,6 +441,8 @@ def trials(policies):
                     gains.cmd.BARE if role == "cmd-tight" else gains.cmd.TOKEN,
                 )
             )
+        elif role in next_lookup.FILES:
+            requires.append(next_lookup.DONE)
         elif role in ranked.FILES:
             requires.append(ranked.DONE)
         elif role in slim.FILES:
@@ -475,7 +479,9 @@ def trials(policies):
         elif role in ADAPTED:
             import held_rules as rules
 
-            if role in ranked.FILES:
+            if role in next_lookup.FILES:
+                ref = next_lookup.SOURCE
+            elif role in ranked.FILES:
                 ref = slim.SOURCE
             elif role in slim.FILES:
                 ref = slim.REPAIR.get(role, slim.SOURCE)

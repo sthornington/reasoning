@@ -185,6 +185,12 @@ class Portable:
 
 
 def export_info(name, fmt):
+    if fmt.startswith("lookup-"):
+        import next_lookup
+
+        if name != next_lookup.b.o.t.SOURCE:
+            raise ValueError("Wrong base for lookup transfer")
+        return next_lookup.checked(fmt)
     if fmt.startswith("rank-"):
         import channel_deploy as ranked
 

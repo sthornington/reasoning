@@ -7,6 +7,7 @@ import channel_deploy
 import display_trial as display
 import distractor_card as d
 import held_rules
+import next_lookup
 import second_width
 from followups import row
 from trained_report import overlap
@@ -19,6 +20,7 @@ FILES = {
     **f.ALL,
     **second_width.FILES,
     **channel_deploy.FILES,
+    **next_lookup.FILES,
 }
 REASONS = (
     "source",

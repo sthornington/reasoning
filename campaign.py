@@ -186,6 +186,8 @@ def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
     import display_trial as display
     import live_reserve as live
+    import lookup_trial
+    import next_lookup
     import norm_transfer as gains
     import order_play
 
@@ -199,17 +201,31 @@ def order_followups(early_layouts, trimmed):
         for j in display.jobs(display.LONG)
     }
     yield from reserve((early_layouts[0],))
+    yield next_lookup.job()
+    for key in next_lookup.FILES:
+        yield from live.slim.trials(key, next_lookup.DONE, next_lookup.SOURCE)
+    teacher, *students = lookup_trial.jobs("direct")
+    yield from students
     yield from order_play.jobs()
+    yield teacher
+    # Run the direct ancestors and the two narrow game players before the
+    # remaining variants. Each produces a prerequisite for a paired comparison.
+    first = (
+        gains.PARENTS[next_lookup.f.SOURCE],
+        next_lookup.f.SOURCE,
+        next_lookup.SOURCE,
+        "rank-power-blocks",
+        next_lookup.DONOR,
+        *next_lookup.FILES,
+    )
+    yield from reserve(first)
     yield from reserve(
-        (
-            *parents,
-            *primary,
-            *live.FOCUS,
-            *live.slim.FILES,
-            *live.ranked.FILES,
-        )
+        k
+        for k in (*parents, *primary, *live.FOCUS, *live.slim.FILES, *live.ranked.FILES)
+        if k not in first
     )
     yield from gains.jobs(mixed=True)
+    yield from lookup_trial.jobs("deliberating")
     for control in display.CONTROLS:
         yield from display.jobs(control)
     yield catalog.pop("teacher")

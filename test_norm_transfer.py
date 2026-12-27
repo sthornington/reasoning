@@ -31,7 +31,11 @@ class Gains(unittest.TestCase):
         self.assertEqual(len(list(n.jobs())), 10)
         import live_reserve as l
 
-        self.assertEqual(len(list(l.trials((k, "reserve") for k in l.ADAPTED))), 26)
+        plans = list(l.trials((k, "reserve") for k in l.ADAPTED))
+        self.assertEqual(len(plans), 26 + len(l.next_lookup.FILES))
+        self.assertEqual(
+            {j.marker for j in plans}, {l.path(k, "reserve") for k in l.ADAPTED}
+        )
         self.assertEqual(len(list(n.jobs(mixed=True))), 6)
         self.assertEqual(len(list(n.jobs(orders=True))), 6)
         self.assertEqual(set(n.PARENTS.values()), set(n.b.CONTROLS))

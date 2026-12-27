@@ -6,6 +6,7 @@ import random
 
 import card_focus as f
 import channel_deploy
+import next_lookup
 import pair_catalog as book
 import record_swap as s
 from inquiry import write
@@ -20,6 +21,7 @@ FILES = {
     "gain-after": "All sorted, refitted",
     **f.TRAINED,
     **channel_deploy.EVIDENCE,
+    **next_lookup.FILES,
 }
 LONG = ("teacher", f.SOURCE, *f.TRAINED)
 ROOT = f.ROOT / "two-cards"

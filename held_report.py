@@ -8,6 +8,7 @@ import channel_deploy
 import command_row
 import held_rules as r
 import held_sources as h
+import next_lookup
 import norm_transfer
 import order_effect
 import second_width
@@ -27,6 +28,7 @@ LABELS = {
     **card_focus.ALL,
     **second_width.FILES,
     **channel_deploy.FILES,
+    **next_lookup.FILES,
 }
 
 
@@ -280,6 +282,7 @@ def retained(seen, maps):
         **dict.fromkeys(second_width.RAW, second_width.SOURCE),
         **second_width.REPAIR,
         **dict.fromkeys(channel_deploy.FILES, second_width.SOURCE),
+        **dict.fromkeys(next_lookup.FILES, next_lookup.SOURCE),
     }
     records = []
     for k, parent in parents.items():

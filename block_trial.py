@@ -75,6 +75,7 @@ if __name__ == "__main__":
     import card_focus
     import channel_deploy
     import command_row
+    import next_lookup
     import norm_transfer
     import order_effect
     import second_width
@@ -91,6 +92,7 @@ if __name__ == "__main__":
             *card_focus.ALL,
             *second_width.FILES,
             *channel_deploy.FILES,
+            *next_lookup.FILES,
         ),
     )
     parser.add_argument("study", nargs="?", choices=("records", "rules"))

@@ -170,6 +170,10 @@ def fingerprint(k):
 
 
 def _fingerprint(k):
+    if k.startswith("lookup-"):
+        import next_lookup
+
+        return next_lookup.checked(k)["sha256"]
     if k.startswith("rank-"):
         import channel_deploy
 
@@ -253,6 +257,10 @@ def teacher():
 
 
 def student_file(k):
+    if k.startswith("lookup-"):
+        import next_lookup
+
+        return next_lookup.path(k)
     if k.startswith("rank-"):
         import channel_deploy
 

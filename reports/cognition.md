@@ -2297,6 +2297,7 @@ This independent panel uses 768 tokens per reply. Students reserve space for a f
 | Trained Q4 | 67 | 31 | 16 | 8 | 3,961.3 | 433.9 |
 | Sorted file | 65 | 33 | 20 | 4 | 3,689.8 | 352.2 |
 | Original order | 65 | 32 | 16 | 8 | 3,689.8 | 369.3 |
+| Q3 sort nineteen | 61 | 36 | 20 | 4 | 3,689.8 | 365.8 |
 
 Kept, Lost and New compare matched cases with trained Q4. The last two columns restrict the losses and gains to teacher successes.
 
@@ -2326,6 +2327,14 @@ Kept, Lost and New compare matched cases with trained Q4. The last two columns r
 | Original order | Riddles | 4 | 1 | 14 | 1 | 3 | 0 | 13 | 3 | 0 |
 | Original order | Grid rule | 5 | 4 | 3 | 4 | 1 | 0 | 1 | 0 | 0 |
 | Original order | Switch game | 16 | 16 | 24 | 12 | 4 | 4 | 8 | 4 | 4 |
+| Q3 sort nineteen | Arithmetic | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| Q3 sort nineteen | Ordering | 13 | 14 | 16 | 13 | 0 | 1 | 2 | 0 | 1 |
+| Q3 sort nineteen | Coordinates | 15 | 15 | 16 | 14 | 1 | 1 | 1 | 1 | 1 |
+| Q3 sort nineteen | Corrections | 14 | 12 | 16 | 10 | 4 | 2 | 4 | 4 | 2 |
+| Q3 sort nineteen | Logic | 0 | 0 | 14 | 0 | 0 | 0 | 14 | 0 | 0 |
+| Q3 sort nineteen | Riddles | 4 | 1 | 14 | 1 | 3 | 0 | 13 | 3 | 0 |
+| Q3 sort nineteen | Grid rule | 5 | 3 | 3 | 3 | 2 | 0 | 2 | 1 | 0 |
+| Q3 sort nineteen | Switch game | 16 | 20 | 24 | 15 | 1 | 5 | 4 | 1 | 5 |
 
 ## Does the selected ordering transfer to unfamiliar records and rules?
 
@@ -4443,8 +4452,8 @@ For each policy, count paired successes out of 112 and wins out of 24. Lost and 
 | Trained Q4 before reordering | games | – | 1 | – | – | 16 | – | – | 8 |
 | Uncut Q3 original order | pairs | Trained Q4 before reordering | 5 | 1 | 1 | 65 | 5 | 3 | 32 |
 | Uncut Q3 original order | games | Trained Q4 before reordering | 1 | 0 | 0 | 16 | 4 | 4 | 8 |
-| Uncut Q3 nineteen | pairs | Trained Q4 before reordering | 7 | 1 | 3 | – | – | – | – |
-| Uncut Q3 nineteen | games | Trained Q4 before reordering | 0 | 1 | 0 | – | – | – | – |
+| Uncut Q3 nineteen | pairs | Trained Q4 before reordering | 7 | 1 | 3 | 61 | 10 | 4 | 36 |
+| Uncut Q3 nineteen | games | Trained Q4 before reordering | 0 | 1 | 0 | 20 | 1 | 5 | 4 |
 | Uncut Q3 all sorted | pairs | Trained Q4 before reordering | 6 | 1 | 2 | 65 | 7 | 5 | 33 |
 | Uncut Q3 all sorted | games | Trained Q4 before reordering | 1 | 0 | 0 | 20 | 1 | 5 | 4 |
 | Original order, unrefitted | pairs | Uncut Q3 original order | 1 | 5 | 1 | – | – | – | – |
