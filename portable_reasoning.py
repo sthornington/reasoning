@@ -135,6 +135,26 @@ class Portable:
         )
         return text.strip(), len(ids), True
 
+    def complete(self, ids, budget):
+        if not 0 < len(ids) <= self.slots:
+            raise ValueError("Invalid GGUF batch size")
+        raw = self.client.request(
+            "/completion",
+            {
+                "prompt": ids,
+                "temperature": 0,
+                "n_predict": budget,
+                "return_tokens": True,
+                "cache_prompt": True,
+                "seed": 1917,
+            },
+            timeout=360,
+        )
+        result = raw if isinstance(raw, list) else [raw]
+        if [v["index"] for v in result] != list(range(len(ids))):
+            raise RuntimeError("Reordered GGUF responses")
+        return result
+
     def generate(self, inputs, budget):
         if budget != MODES[self.mode]:
             raise ValueError("Wrong reasoning budget")
@@ -142,21 +162,7 @@ class Portable:
         for j in range(0, len(inputs), self.slots):
             ids = [self.ids[p] for p in inputs[j : j + self.slots]]
             start = time.monotonic()
-            raw = self.client.request(
-                "/completion",
-                {
-                    "prompt": ids,
-                    "temperature": 0,
-                    "n_predict": budget,
-                    "return_tokens": True,
-                    "cache_prompt": True,
-                    "seed": 1917,
-                },
-                timeout=360,
-            )
-            result = raw if isinstance(raw, list) else [raw]
-            if [v["index"] for v in result] != list(range(len(ids))):
-                raise RuntimeError("Reordered GGUF responses")
+            result = self.complete(ids, budget)
             values.extend(self.decode(r, budget) for r in result)
             if self.branches is not None:
                 for prompt, reply in zip(
@@ -245,7 +251,9 @@ def run(name, fmt, mode, cpu=False):
             from reserved_replay import variants as replays
 
             if name in replays():
-                engine.branches = Branches()
+                from work_curve import Capture, candidates
+
+                engine.branches = Branches(Capture() if name in candidates() else None)
         evaluate(engine, fmt, fp, mode, root=folder.parent)
         if engine.branches is not None:
             engine.branches.replay(
@@ -266,6 +274,9 @@ def run(name, fmt, mode, cpu=False):
             "buffers": usage,
             "child_peak_kib": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
             "elapsed": time.monotonic() - start,
+            "extra_probe_seconds": engine.branches.extra_seconds
+            if engine.branches
+            else 0,
             "measurements": engine.calls if complete else [],
             "digest": digest(scores),
         },

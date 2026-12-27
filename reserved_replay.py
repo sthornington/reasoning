@@ -1,5 +1,7 @@
 """Replay a budgeted end to the same GGUF generation, retaining only final predictions."""
 
+import time
+
 from capped_answers import END, LIMIT
 from cognition import DIRECT
 from followups import row
@@ -43,7 +45,9 @@ def split(tokens):
 class Branches:
     """Only question continuations are buffered. Never save a working prefix."""
 
-    def __init__(self):
+    def __init__(self, capture=None):
+        self.capture = capture
+        self.extra_seconds = 0.0
         self.lookup = {(DIRECT, q.prompt): q.uid for q in questions()}
         self.states = {}
 
@@ -53,6 +57,8 @@ class Branches:
             if uid in self.states:
                 raise ValueError("Duplicate reasoning question")
             self.states[uid] = split(ids)
+            if self.capture is not None:
+                self.capture.add(uid, ids)
 
     def replay(self, engine, control, model, dest):
         from portable_reasoning import Portable
@@ -61,6 +67,9 @@ class Branches:
         validate(control, model, "deliberating")
         if set(self.states) != {q.uid for q in qs}:
             # A resumed native panel may lack earlier working prefixes.
+            self.states.clear()
+            if self.capture is not None:
+                self.capture.clear()
             return False
         direct = Portable(engine.client, engine.slots, "direct")
         base = {r["uid"]: r for r in control["rows"]}
@@ -72,21 +81,7 @@ class Branches:
                 engine.ids[DIRECT, q.prompt] + self.states[q.uid][1] + END
                 for q in batch
             ]
-            raw = engine.client.request(
-                "/completion",
-                {
-                    "prompt": requests,
-                    "temperature": 0,
-                    "n_predict": LIMIT,
-                    "return_tokens": True,
-                    "cache_prompt": True,
-                    "seed": 1917,
-                },
-                timeout=360,
-            )
-            responses = raw if isinstance(raw, list) else [raw]
-            if [r["index"] for r in responses] != list(range(len(batch))):
-                raise ValueError("Reordered alternative endings")
+            responses = direct.complete(requests, LIMIT)
             for q, r in zip(batch, responses, strict=True):
                 text, _, finished = direct.decode(r, LIMIT)
                 answers[q.uid] = (text if finished else "", finished, len(r["tokens"]))
@@ -123,6 +118,12 @@ class Branches:
         checked(result, control, model)
         write(dest, result)
         self.states.clear()
+        if self.capture is not None:
+            start = time.monotonic()
+            self.capture.replay(
+                engine, direct, control, model, dest.with_name("work-curve.json")
+            )
+            self.extra_seconds = time.monotonic() - start
         return True
 
 

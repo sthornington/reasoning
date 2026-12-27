@@ -2049,6 +2049,9 @@ A group contains two questions where a digit changes the correct choice and two 
 | Self plus options | 1008 | 658 | 26 | 85 | 23 | 15 | 13 | 38 | 23 |
 | Options alone | 1024 | 550 | 16 | 72 | 13 | 0 | 0 | 51 | 32 |
 | Q4 · Starting 2.45B | 954 | 581 | 15 | 75 | 15 | 8 | 8 | 43 | 25 |
+| Q4 · Ordinary scores | 282 | 133 | 0 | 0 | 0 | 0 | 0 | 51 | 32 |
+| Q4 · Scores and swaps | 258 | 123 | 0 | 0 | 0 | 0 | 0 | 51 | 32 |
+| Q4 · Mispaired swaps | 257 | 122 | 0 | 0 | 0 | 0 | 0 | 51 | 32 |
 | Q4 · Ordinary plus options | 1024 | 657 | 29 | 84 | 24 | 26 | 12 | 42 | 21 |
 | Q4 · Swaps plus options | 1024 | 651 | 26 | 82 | 23 | 26 | 11 | 42 | 21 |
 | Q4 · Mispaired plus options | 1024 | 633 | 22 | 76 | 18 | 23 | 8 | 44 | 24 |
@@ -2074,6 +2077,9 @@ Groups correct on both alphabets out of 32 per task. Difference is a new questio
 | Self plus options | 0 | 2 | 0 | 11 |
 | Options alone | 0 | 0 | 0 | 0 |
 | Q4 · Starting 2.45B | 0 | 2 | 0 | 6 |
+| Q4 · Ordinary scores | 0 | 0 | 0 | 0 |
+| Q4 · Scores and swaps | 0 | 0 | 0 | 0 |
+| Q4 · Mispaired swaps | 0 | 0 | 0 | 0 |
 | Q4 · Ordinary plus options | 0 | 5 | 0 | 7 |
 | Q4 · Swaps plus options | 0 | 4 | 0 | 7 |
 | Q4 · Mispaired plus options | 0 | 2 | 0 | 6 |
@@ -2088,6 +2094,9 @@ The first model gains and loses complete groups relative to the second. Percenta
 | Scores and swaps | Ordinary scores | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | Scores and swaps | Mispaired swaps | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | Scores and swaps | Top choice | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Q4 · Scores and swaps | Q4 · Starting 2.45B | 0 | 8 | 0 | -6.25 | -10.94 to -2.34 |
+| Q4 · Scores and swaps | Q4 · Ordinary scores | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Q4 · Scores and swaps | Q4 · Mispaired swaps | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | Swaps plus options | Ordinary plus options | 19 | 1 | 0 | -0.78 | -2.34 to +0.00 |
 | Swaps plus options | Mispaired plus options | 17 | 0 | 2 | +1.56 | +0.00 to +3.91 |
 | Swaps plus options | Scores and swaps | 0 | 0 | 19 | +14.84 | +8.59 to +21.09 |
@@ -2103,6 +2112,8 @@ The first model gains and loses complete groups relative to the second. Percenta
 | Self plus options | 2.45B | 9 | 0 | 4 | +3.12 | +0.78 to +6.25 |
 | Q4 · Swaps plus options | Q4 · Ordinary plus options | 11 | 1 | 0 | -0.78 | -2.34 to +0.00 |
 | Q4 · Swaps plus options | Q4 · Mispaired plus options | 7 | 1 | 4 | +2.34 | -0.78 to +5.47 |
+| Q4 · Swaps plus options | Q4 · Scores and swaps | 0 | 0 | 11 | +8.59 | +3.91 to +13.28 |
+| Q4 · Ordinary plus options | Q4 · Ordinary scores | 0 | 0 | 12 | +9.38 | +4.69 to +14.06 |
 | Q4 · Ordinary plus options | Q4 · Options alone | 0 | 0 | 12 | +9.38 | +4.69 to +14.06 |
 | Q4 · Ordinary plus options | Q4 · Self plus options | 5 | 2 | 7 | +3.91 | -0.78 to +8.59 |
 | Q4 · Swaps plus options | Q4 · Self plus options | 5 | 2 | 6 | +3.12 | -0.78 to +7.81 |
@@ -2113,6 +2124,9 @@ The first model gains and loses complete groups relative to the second. Percenta
 | Q4 · Mispaired plus options | Q4 · Starting 2.45B | 5 | 3 | 3 | +0.00 | -3.91 to +3.91 |
 | Q4 · Self plus options | Q4 · Starting 2.45B | 7 | 1 | 0 | -0.78 | -2.34 to +0.00 |
 | Q4 · Starting 2.45B | 2.45B | 8 | 1 | 0 | -0.78 | -2.34 to +0.00 |
+| Q4 · Ordinary scores | Ordinary scores | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Q4 · Scores and swaps | Scores and swaps | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Q4 · Mispaired swaps | Mispaired swaps | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | Q4 · Ordinary plus options | Ordinary plus options | 10 | 10 | 2 | -6.25 | -11.72 to -1.56 |
 | Q4 · Swaps plus options | Swaps plus options | 9 | 10 | 2 | -6.25 | -11.72 to -1.56 |
 | Q4 · Mispaired plus options | Mispaired plus options | 7 | 10 | 1 | -7.03 | -12.50 to -2.34 |
@@ -2161,6 +2175,9 @@ Each file has 2,447,539,200 parameters. GPU MiB sums reported model, cache and c
 | Q4 model | File bytes | GPU MiB | Batch ms | Routes /288 | Pairs /112 | Games /24 | Tools /24 | Short /24 | Reading /24 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Starting 2.45B | 1,552,260,000 | 2,761 | 305.5 | 109 | 9 | 1 | 4 | 11 | 18 |
+| Ordinary scores | 1,552,260,000 | 2,761 | 317.6 | 96 | 6 | 0 | 4 | 0 | 16 |
+| Scores and swaps | 1,552,260,000 | 2,761 | 303.5 | 95 | 6 | 0 | 3 | 0 | 16 |
+| Mispaired swaps | 1,552,260,000 | 2,761 | 299.1 | 97 | 6 | 0 | 2 | 0 | 16 |
 | Ordinary plus options | 1,552,260,000 | 2,761 | 314.6 | 120 | 8 | 0 | 8 | 7 | 18 |
 | Swaps plus options | 1,552,260,000 | 2,761 | 298.3 | 118 | 7 | 0 | 8 | 6 | 18 |
 | Mispaired plus options | 1,552,260,000 | 2,761 | 308.8 | 119 | 9 | 0 | 8 | 0 | 18 |
@@ -2390,6 +2407,10 @@ All four fits set a target margin of +4 for A or −4 for B and reward either va
 | 14B alone · Native | 22 | 512 | 306 | 1 | 34 | 1 | 13 | 16 | 119 |
 | Self with relations · Native | 14 | 501 | 279 | 0 | 29 | 0 | 13 | 17 | 112 |
 | Answer key · Native | 16 | 512 | 321 | 8 | 34 | 4 | 9 | 13 | 116 |
+| 14B with relations · Q4 | 18 | 512 | 292 | 0 | 31 | 0 | 13 | 17 | 115 |
+| 14B alone · Q4 | 12 | 512 | 297 | 0 | 35 | 0 | 13 | 17 | 116 |
+| Self with relations · Q4 | 4 | 502 | 279 | 0 | 29 | 0 | 13 | 17 | 112 |
+| Answer key · Q4 | 16 | 512 | 304 | 2 | 31 | 1 | 12 | 16 | 115 |
 
 Compare the student trained on 14B scores with relations to the indicated control. Lost and gained count whole groups. The 95% intervals use 2,000 paired resamples and the change is in percentage points. Observing no differences cannot establish equivalence.
 
@@ -2401,6 +2422,21 @@ Compare the student trained on 14B scores with relations to the indicated contro
 | Native | Self with relations | Follow-up | 0 | 0 | 1 | +1.56 | +0.00 to +4.69 |
 | Native | Answer key | Earlier | 16 | 0 | 6 | +4.69 | +1.56 to +8.59 |
 | Native | Answer key | Follow-up | 1 | 3 | 0 | -4.69 | -10.94 to +0.00 |
+| Q4 | 14B alone | Earlier | 10 | 2 | 8 | +4.69 | +0.00 to +9.38 |
+| Q4 | 14B alone | Follow-up | 0 | 0 | 0 | +0.00 | No differences observed |
+| Q4 | Self with relations | Earlier | 4 | 0 | 14 | +10.94 | +6.25 to +16.41 |
+| Q4 | Self with relations | Follow-up | 0 | 0 | 0 | +0.00 | No differences observed |
+| Q4 | Answer key | Earlier | 15 | 1 | 3 | +1.56 | -1.56 to +4.69 |
+| Q4 | Answer key | Follow-up | 0 | 1 | 0 | -1.56 | -4.69 to +0.00 |
+
+Each Q4 file runs independently with the original tool instructions. GPU MiB sums the model, compute and cache buffers in the decision test.
+
+| Source | File bytes | GPU MiB | Direct pairs /112 | Games /24 | Tools /24 | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| 14B with relations | 1,552,260,000 | 2,761 | 6 | 0 | 8 | 17 |
+| 14B alone | 1,552,260,000 | 2,761 | 7 | 0 | 7 | 15 |
+| Self with relations | 1,552,260,000 | 2,761 | 6 | 0 | 4 | 15 |
+| Answer key | 1,552,260,000 | 2,761 | 5 | 0 | 3 | 15 |
 
 ## Which activations should guide a smaller deployment?
 
