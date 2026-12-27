@@ -12,6 +12,7 @@ PUBLIC = Path(".local/site")
 SOURCES = [
     ("index", "Overview", "Overview", ""),
     ("mission", "Conserve intelligence", "Experiment", "MISSION.md"),
+    ("inquiry", "Decisions and tools", "Experiment", "INQUIRY.md"),
     ("condense", "120B to 3B", "Experiment", "CONDENSE.md"),
     ("transfer", "Transfer results", "Experiment", "reports/transfer.md"),
     ("search", "Independent search", "Experiment", "reports/research-audit.md"),
