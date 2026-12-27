@@ -30,6 +30,12 @@ def jobs():
         ("staged", ["./run-public"], "public/keys_q6/staged.json"),
     ]:
         yield unit, command, ROOT / marker
+    if (ROOT / "deliberate-pairs.json").exists():
+        yield (
+            "student-budget",
+            ["./torch-run", "student_budget.py"],
+            ROOT / "student_budget/pairs.json",
+        )
     for arm in ("program", "varied"):
         label = f"iq_{arm}_7093"
         if (LAB / label / "export.json").is_file() and (

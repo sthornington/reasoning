@@ -50,10 +50,12 @@ The two student training conditions each use 1,536 arithmetic examples and the s
 
 | Set | Model | Direct | Written after plan | Executed | Faithful | Teacher only, direct | Teacher only, executed |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Fresh | Before training | 6 | 0 | 0 | 0 | — | — |
-| Fresh | Plans · 1917 | 8 | 97 | 191 | 191 | — | — |
-| Hard | Before training | 9 | 0 | 0 | 0 | 145 | — |
-| Hard | Plans · 1917 | 51 | 115 | 192 | 192 | 105 | — |
+| Fresh | 120B | 134 | 168 | 117 | 117 | — | — |
+| Fresh | Before training | 6 | 0 | 0 | 0 | 128 | 117 |
+| Fresh | Plans · 1917 | 8 | 97 | 191 | 191 | 128 | 0 |
+| Hard | 120B | 154 | 108 | 100 | 100 | — | — |
+| Hard | Before training | 9 | 0 | 0 | 0 | 145 | 100 |
+| Hard | Plans · 1917 | 51 | 115 | 192 | 192 | 105 | 0 |
 
 ## Harmless wording and appropriate abstention
 

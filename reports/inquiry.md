@@ -1,12 +1,12 @@
 # What the student still needs to learn
 
-The 120B teacher solved 158 of 256 hard reasoning pairs. Its 3.22B student solved 10 before the new training. The teacher also struggled with the optional search command. These are separate problems. [See puzzles, games and research](reports/cognition.md), [the protocol](INQUIRY.md) and [the project objective](MISSION.md).
+In short-answer mode the teacher solved 158 of 256 hard reasoning pairs and its 3.22B student solved 10 before the new training. The teacher also struggled with the optional search command. These are separate problems. [See puzzles, games and research](reports/cognition.md), [the protocol](INQUIRY.md) and [the project objective](MISSION.md).
 
 Tables show completed measurements only. The study is ongoing. A result on the original 256 pairs can guide development. Further training informed by those results needs fresh confirmation.
 
 ## Reasoning without tools
 
-Each column requires both variants correct on 64 pairs. The score for a date pair requires the model to distinguish the day before an anniversary from the anniversary itself. A teacher-only success is a pair the student missed.
+Each column requires both variants correct on 64 pairs. The score for a date pair requires the model to distinguish the day before an anniversary from the anniversary itself. A teacher-only success is a pair the student missed. The two overlap columns use the teacher in the same decoding mode as the student. Extended runs enable deliberation with a 768-token cap instead of the direct 12-token cap. This changes both the mode and the budget.
 
 | Model | Groups | Years | Rank | Difference | Total | Teacher only | Student only |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -19,6 +19,7 @@ Each column requires both variants correct on 64 pairs. The score for a date pai
 | Keys · Q6_K | 7 | 0 | 3 | 0 | 10 | 151 | 3 |
 | Keys · Q4_K_M | 5 | 0 | 1 | 3 | 9 | 150 | 1 |
 | Keys · Q3_K_M | 5 | 1 | 2 | 1 | 9 | 151 | 2 |
+| 120B with 768-token budget | 64 | 64 | 64 | 64 | 256 | 0 | 0 |
 
 ## Teaching material
 

@@ -37,6 +37,7 @@ NAMES = {
     "strong-iq_guided_7093": "Guided teacher and student · seed 2",
     "strong-iq_guided_verified_7093": "Guided successes and student · seed 2",
     "deliberate": "120B with 768-token budget",
+    "student_budget": "3B before · 768-token budget",
 }
 
 
@@ -98,13 +99,13 @@ def report():
     lines = [
         "# What the student still needs to learn",
         "",
-        "The 120B teacher solved 158 of 256 hard reasoning pairs. Its 3.22B student solved 10 before the new training. The teacher also struggled with the optional search command. These are separate problems. [See puzzles, games and research](reports/cognition.md), [the protocol](INQUIRY.md) and [the project objective](MISSION.md).",
+        "In short-answer mode the teacher solved 158 of 256 hard reasoning pairs and its 3.22B student solved 10 before the new training. The teacher also struggled with the optional search command. These are separate problems. [See puzzles, games and research](reports/cognition.md), [the protocol](INQUIRY.md) and [the project objective](MISSION.md).",
         "",
         "Tables show completed measurements only. The study is ongoing. A result on the original 256 pairs can guide development. Further training informed by those results needs fresh confirmation.",
         "",
         "## Reasoning without tools",
         "",
-        "Each column requires both variants correct on 64 pairs. The score for a date pair requires the model to distinguish the day before an anniversary from the anniversary itself. A teacher-only success is a pair the student missed.",
+        "Each column requires both variants correct on 64 pairs. The score for a date pair requires the model to distinguish the day before an anniversary from the anniversary itself. A teacher-only success is a pair the student missed. The two overlap columns use the teacher in the same decoding mode as the student. Extended runs enable deliberation with a 768-token cap instead of the direct 12-token cap. This changes both the mode and the budget.",
         "",
         "| Model | Groups | Years | Rank | Difference | Total | Teacher only | Student only |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -116,7 +117,7 @@ def report():
             continue
         binary, parts = paired_questions(ch, scores(load(path), ch))
         right = {k for k, v in binary.items() if v}
-        if name == "teacher":
+        if name in ("teacher", "deliberate"):
             ref = right
         counts = [
             sum(binary[k] for k in parts[skill])
