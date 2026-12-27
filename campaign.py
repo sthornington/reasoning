@@ -185,6 +185,7 @@ def prioritize_stopping_checks(tasks):
 def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
     import display_trial as display
+    import down_lora
     import function_order
     import live_reserve as live
     import logic_state
@@ -215,6 +216,7 @@ def order_followups(early_layouts, trimmed):
     yield teacher
     yield from logic_state.jobs()
     yield function_order.job()
+    yield from down_lora.jobs()
     yield from order_play.jobs()
     long_reference, *long_students = lookup_trial.jobs("deliberating")
     yield long_reference

@@ -4713,8 +4713,9 @@ Use [six new label sets](ACTIVATIONS.md#can-the-student-reuse-a-mapping-for-two-
 
 | Model | Wins /72 | Pairs /36 | Moves | Teacher kept | Lost | Added | Plain Q3 kept | Lost | Added |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 120B teacher | 72 | 36 | 0 | – | – | – | – | – | – |
-| Trained Q4 before reordering | 52 | 18 | 14 | 18 | 18 | 0 | – | – | – |
+| 120B teacher | 72 | 36 | 0 | – | – | – | 23 | 0 | 13 |
+| Trained Q4 before reordering | 52 | 18 | 14 | 18 | 18 | 0 | 13 | 10 | 5 |
+| Uncut Q3 original order | 58 | 23 | 12 | 23 | 13 | 0 | – | – | – |
 
 ### Do the two final answers imply the same mapping?
 
@@ -4724,6 +4725,7 @@ For each legal sequence, match each button to the lamp requested in that positio
 |---|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 0 | 0 | 0 | 36 | 38,054 | 321.5 |
 | Trained Q4 before reordering | 17 | 1 | 0 | 18 | 148,509 | 297.6 |
+| Uncut Q3 original order | 13 | 0 | 0 | 23 | 153,726 | 266.2 |
 
 ## Can answer sensitivity guide another width reduction?
 
@@ -4879,6 +4881,32 @@ Each file runs alone on three GB10 CPU threads. After warmup, use the same uncac
 | Selected six | 1,254,497,184 | 1,863.0 | 1,863.0 | 1.21 | 1.19 |
 | Random six | 1,254,497,184 | 1,863.0 | 1,863.0 | 1.22 | 1.20 |
 | All 52 | 1,254,497,184 | 1,863.0 | 1,863.0 | 1.21 | 1.21 |
+
+## Can we separate channels by the decision they affect?
+
+On the 2.08B model with refitted scales, [sort all 3,584 channels per layer](ACTIVATIONS.md#can-sorting-put-different-decisions-in-different-blocks) by predicted response to exchanging a card or changing a mapping. Each inverse permutation restored the weights. Changing the order alone changed 0 of 120 leading tokens in the decoded reconstruction.
+
+On separate examples exchange a block of 256 channels in each layer between paired prompts. Positive numbers mean a weaker distinction after the exchange, measured in logit units. Cards compares matching and mismatched sources over six groups. Unrelated repeats the swap with neither card relevant. Late asks about a changed rule and Early stops before it, using the same two final letters on 24 starts from eight new maps. Net subtracts Early from Late.
+
+| Exchanged | Cards | Unrelated | Late | Early | Net |
+|---|---:|---:|---:|---:|---:|
+| Source block | 23.965 | 0.151 | 0.409 | 0.116 | 0.293 |
+| Rule block | -6.288 | 0.018 | 4.240 | 0.400 | 3.839 |
+| Weakest block | 0.055 | -0.010 | 0.116 | 0.008 | 0.107 |
+| Random block | 0.630 | -0.021 | 0.402 | 0.129 | 0.273 |
+| Answer sensitivity | 15.809 | 0.299 | 2.539 | 0.876 | 1.663 |
+
+Compared with the other nominated block on the same task, exchanging the source block reduced the card contrast more often in 6 of six groups. Subtracting the corresponding unrelated-card effect gives 6 of six. Exchanging the rule block reduced the net rule contrast more in 8 of eight whole maps, averaging three starts per map. These small panels are exploratory.
+
+Delete the same block throughout the model. Count successes kept, lost and added compared with the intact 24 lookup pairs, 59 rule tokens and seven complete sets. An activation mask and physical removal produced identical logits for each block. These are first-token diagnostics on unencoded edits. The source file stays intact.
+
+| Removed | Lookup kept | Lost | Added | Rule kept | Lost | Added | Set kept | Lost | Added |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source block | 0 | 24 | 0 | 43 | 16 | 0 | 2 | 5 | 0 |
+| Rule block | 0 | 24 | 0 | 0 | 59 | 0 | 0 | 7 | 0 |
+| Weakest block | 22 | 2 | 0 | 45 | 14 | 4 | 2 | 5 | 0 |
+| Random block | 0 | 24 | 0 | 11 | 48 | 4 | 0 | 7 | 0 |
+| Answer sensitivity | 0 | 24 | 0 | 0 | 59 | 0 | 0 | 7 | 0 |
 
 ## Which step fails in a four-statement deduction?
 

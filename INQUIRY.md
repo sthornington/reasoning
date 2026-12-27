@@ -2,6 +2,22 @@
 
 Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24.
 
+## Does sorting by decision give us a useful target?
+
+**Yes for locating an effect. Deletion still hurts.** In the 2.08B file we [sorted 3,584 channels per layer](reports/cognition.md#can-we-separate-channels-by-the-decision-they-affect) using our own code. One block of 256 channels was selected for deciding which source to request. A second, disjoint block was selected for following a changed rule. The remaining channels were ordered by the stronger of their two normalized effects. The inverse restored all three matrices in every layer. Sorting alone changed none of 120 leading tokens.
+
+We froze the order and exchanged one block of activations at a time between paired prompts. The source block affected the source decision more than the rule block in all six card groups. This held after subtracting the effect of two irrelevant cards. The rule block affected the rule decision more than the source block on all eight new maps. We grouped the three starts on each map and controlled for the same change when it occurred after the requested step. The small card panel has been used for other development checks.
+
+| Block removed in every layer | Lookup pairs kept /24 | Original rule tokens kept /59 | New correct tokens | Whole rule sets kept /7 |
+|---|---:|---:|---:|---:|
+| Source | 0 | 43 | 0 | 2 |
+| Rule | 0 | 0 | 0 | 0 |
+| Lowest estimated effect | 22 | 45 | 4 | 2 |
+| Seeded random | 0 | 11 | 4 | 0 |
+| Highest answer sensitivity | 0 | 0 | 0 | 0 |
+
+Removal affects all token positions, while the exchanges measured just the last prompt token. **Small effects there can hide a contribution elsewhere.** Temporary activation masks and physically narrower matrices agreed exactly. These are first-token tests before export. The two source and rule blocks have distinct effects but neither can be deleted safely. A [rank-eight adapter experiment](ACTIVATIONS.md#can-a-small-down-projection-adapter-teach-a-checked-deduction) uses the rule block to learn a different deduction task and compares a random placement and a copying control.
+
 ## Where does deduction break down?
 
 **None of the tested models produced a complete correct truth table under the short policy.** The [staged deduction test](reports/cognition.md#which-step-fails-in-a-four-statement-deduction) changes one statement and checks both a case where the answer must change and one where it must stay fixed. With 768 tokens to work, the 120B teacher solved 67 of 96 questions including 13 of 24 complete groups. Under the single short reply policy the same teacher got 15 answers and no complete group. The 2.08B refit got 19 and no complete group. Matching the teacher when both fail would say little about conservation.
@@ -120,7 +136,7 @@ Each reasoning pair requires both answers to be right after one premise changes.
 
 Elapsed time in the batched model calls for all 224 questions and 24 games was 369.3 seconds for the original order, 365.8 seconds for partial sorting and 352.2 seconds for full sorting. These single runs generated different replies, so they cannot establish a speed advantage.
 
-**The 120B teacher solved all 36 pairs in the [follow-up](reports/cognition.md#does-sorting-help-on-new-game-labels-and-two-goals).** It used the same two exploration moves under both goals in every pair. It completed all 72 games in 321.5 seconds of batched generation, using 38,054 tokens. The trained Q4 student before reordering won 52 games. It solved both goals for 18 mappings. On 17 of the other 18, it failed to submit two legal sequences. On the remaining mapping it gave conflicting answers. The same-size Q3 files test whether the extra wins from sorting repeat.
+**The 120B teacher solved all 36 pairs in the [follow-up](reports/cognition.md#does-sorting-help-on-new-game-labels-and-two-goals).** It used the same two exploration moves under both goals in every pair. It completed all 72 games in 321.5 seconds of batched generation, using 38,054 tokens. The trained Q4 student before reordering won 52 games. It solved both goals for 18 mappings. On 17 of the other 18, it failed to submit two legal sequences. On the remaining mapping it gave conflicting answers. The original-order Q3 file won 58 games and solved both goals on 23 mappings. It kept 13 of the 18 Q4 successes, lost five and added ten. The other 13 mappings lacked two legal answers. The same-size sorted Q3 files face this stronger comparison.
 
 ## Does finer sorting help?
 

@@ -79,6 +79,7 @@ def screen():
     from depth_report import results as stops
     from display_trial import report as display_results
     from distractor_card import report as check_distractor
+    from down_lora import report as down_updates
     from function_order import report as decision_sort
     from gain_report import report as gains
     from held_report import report as new_records
@@ -305,6 +306,7 @@ def screen():
             *second_lookup(),
             *decision_sort(),
             *deduction_steps(),
+            *down_updates(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

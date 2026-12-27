@@ -77,6 +77,7 @@ def server(
     *,
     show_buffers=False,
     cpu_threads=None,
+    adapter=None,
 ):
     if not Path(model).is_file():
         raise FileNotFoundError(model)
@@ -105,6 +106,10 @@ def server(
         "--no-webui",
         "--no-warmup",
     ]
+    if adapter is not None:
+        if not Path(adapter).is_file():
+            raise FileNotFoundError(adapter)
+        cmd.extend(["--lora", str(adapter)])
     if show_buffers:
         cmd.extend(["-lv", "4"])
     if cpu_threads is not None:

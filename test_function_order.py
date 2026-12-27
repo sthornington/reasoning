@@ -53,6 +53,12 @@ class FunctionalSort(unittest.TestCase):
         self.assertTrue(torch.equal(changed[1, 0], x[1, 0]))
         self.assertRaises(ValueError, f.exchange, x, ends, gate=gate, keep=keep)
 
+    def test_preferences_count_whole_maps(self):
+        z = {"card": [5, 1], "control": [3, 5], "late": [2, 2, 5], "early": [1, 0, 1]}
+        b = {"card": [3, 2], "control": [0, 5], "late": [1, 1, 1], "early": [0, 0, 1]}
+        trials = {"card": {"swap": z}, "rule": {"swap": b}}
+        self.assertEqual(f.preferences(trials), ([-2, 1], [1, 1], [5 / 3]))
+
     def test_same_total_different_wins(self):
         self.assertEqual(f.comparison({"t": {1, 2}}, {"t": {1, 3}}), {"t": [1, 1, 1]})
         self.assertEqual(f.job().marker, f.DONE)

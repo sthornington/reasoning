@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")"
 last=""
 while true; do
-    latest=$(find .local/results/inquiry -type f \( -name '*.json' -o -name validated \) -printf '%T@\n' | sort -rn | head -1)
+    latest=$(find .local/results/inquiry -type f \( -name '*.json' -o -name validated \) -printf '%T@\n' | sort -n | tail -n 1)
     if [[ "$latest" != "$last" ]]; then
         if python3 inquiry_report.py && python3 publish.py; then last="$latest"; fi
     fi

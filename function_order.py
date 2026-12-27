@@ -391,6 +391,24 @@ def shifts(ref, obs):
     return [mean(v[k]) for k in ("card", "control", "late", "early")]
 
 
+def preferences(trials):
+    """Which block causes more damage to its own task on each unit?"""
+    from statistics import mean
+
+    card, rule = (trials[k]["swap"] for k in ("card", "rule"))
+
+    def diff(k):
+        return [a - b for a, b in zip(rule[k], card[k], strict=True)]
+
+    source = diff("card")
+    control = diff("control")
+    corrected = [a - b for a, b in zip(source, control, strict=True)]
+    net = [b - a for a, b in zip(diff("late"), diff("early"), strict=True)]
+    if len(net) % 3:
+        raise ValueError("Incomplete rule map")
+    return source, corrected, [mean(net[i : i + 3]) for i in range(0, len(net), 3)]
+
+
 def report():
     from followups import row
 
@@ -408,6 +426,9 @@ def report():
                 *(n for t in ("lookup", "rules", "sets") for n in res["remove"][t]),
             )
         )
+    cards, corrected, maps_won = (
+        sum(x > 0 for x in vals) for vals in preferences(data["trials"])
+    )
     flips = data["sorted"]["difference"]["different"]
     return [
         "## Can we separate channels by the decision they affect?",
@@ -419,6 +440,8 @@ def report():
         "| Exchanged | Cards | Unrelated | Late | Early | Net |",
         "|---|---:|---:|---:|---:|---:|",
         *swap,
+        "",
+        f"Compared with the other nominated block on the same task, exchanging the source block reduced the card contrast more in {cards} of 6 groups. Subtracting the corresponding unrelated-card effect gives {corrected} of 6. Exchanging the rule block reduced the net rule contrast more in {maps_won} of 8 whole maps, averaging three starts per map. These small panels are exploratory.",
         "",
         "Delete the same block throughout the model. Count successes kept, lost and added compared with the intact 24 lookup pairs, 59 rule tokens and seven complete sets. An activation mask and physical removal produced identical logits for each block. These are first-token diagnostics on unencoded edits. The source file stays intact.",
         "",
