@@ -160,7 +160,7 @@ def plan():
     from binding_portable import jobs as portable_jobs
     from compact_map import job as compact_map_job
     from compact_mentor import long_jobs as compact_long_jobs
-    from compact_transfer import PATH_EDITS
+    from compact_transfer import PATH_EDITS, VOCABULARY
     from compact_transfer import jobs as compact_jobs
     from compact_transfer import model as compact_model
     from condition_map import jobs as condition_maps
@@ -340,7 +340,9 @@ def plan():
                                 if not j.key.endswith("-deliberating")
                             )
                         controls = list(
-                            compact_jobs(seed, ("direct", "randomheads", "oracle"))
+                            compact_jobs(
+                                seed, ("direct", "randomheads", "oracle", "vocabmentor")
+                            )
                         )
                         early = ("assemble-", "reload-")
                         fixed.extend(j for j in controls if j.key.startswith(early))
@@ -348,6 +350,11 @@ def plan():
                         fixed.append(path_job(seed))
                         fixed.append(argument_scan(seed))
                         fixed.extend(compact_jobs(seed, PATH_EDITS))
+                        fixed.extend(
+                            compact_jobs(
+                                seed, tuple(k for k in VOCABULARY if k != "vocabmentor")
+                            )
+                        )
                         fixed.extend(button_jobs(seed))
                         if seed == SEEDS[0]:
                             fixed.extend(presentations())

@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 06:49 UTC-05:00, **reload-compact_1917_mentor** was running or queued. The last dispatch had 220 completed steps, 198 eligible including the current step, and 913 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 06:52 UTC-05:00, **deploy-compact_1917_joint-Q4_K_M** was running or queued. The last dispatch had 223 completed steps, 206 eligible including the current step, and 958 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 The last ten-minute check ran on Dec 27 at 06:50 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 

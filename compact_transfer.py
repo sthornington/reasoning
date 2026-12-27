@@ -26,6 +26,13 @@ DISTILL = {
     for base, prefix in (("joint", ""), ("thin", "thin"))
     for kind in ("mentor", "direct", "randomheads", "oracle")
 }
+VOCABULARY = {
+    "vocabmentor": "mentor",
+    "vocabdirect": "direct",
+    "vocabrandom": "randomheads",
+    "vocabkey": "oracle",
+}
+DISTILL.update({arm: DISTILL[base] for arm, base in VOCABULARY.items()})
 # Each change has a same-width control and an independently verified ancestor.
 RECIPES = {
     "joint": ("graft", 5120, "conditional", "Transfer · 5120"),
@@ -51,6 +58,8 @@ for variant, (base, kind) in DISTILL.items():
         "randomheads": "Deliberating · random heads",
         "oracle": "Answer keys",
     }[kind]
+    if variant in VOCABULARY:
+        title = "Full vocabulary · " + title
     RECIPES[variant] = (donor, width, method, f"{title} · {width}")
 
 

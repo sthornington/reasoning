@@ -414,8 +414,76 @@ def paired_controls(mentor, control, extra):
     )
 
 
-def teacher_results():
+def invalid_actions(records):
+    from condition_edit import first
+    from condition_study import panel
+
+    invalid = []
+    for q, r in zip(panel("test"), records, strict=True):
+        if q.uid != r["uid"]:
+            raise ValueError("Different action panel")
+        if r["done"] and first(r) < 0:
+            invalid.append(q.role)
+    return len(invalid), invalid.count("spent")
+
+
+def preservation():
     from compact_transfer import DISTILL, model
+    from loop_tasks import puzzles
+    from teacher_report import paired_questions, scores
+    from training_sets import sets
+    from width_report import grounded, lost
+    from width_study import ROOT as WIDTH
+
+    def metrics(name):
+        folder = WIDTH / name
+        summary = read(folder / "screen.json")
+        if summary["digest"] != verify(name):
+            raise ValueError("Changed development model")
+        routes = puzzles("fresh")
+        measures = (
+            scores(read(folder / "previous.json"), sets()["dev"]),
+            grounded(folder / "decisions.json", "dev"),
+            paired_questions(routes, scores(read(folder / "fresh.json"), routes))[0],
+        )
+        if [sum(d.values()) for d in measures] != [
+            summary[k] for k in ("reason", "archive", "pairs")
+        ]:
+            raise ValueError("Unmatched development scores")
+        return measures
+
+    rows = []
+    for seed in SEEDS:
+        for base in ("joint", "thin"):
+            source = model(seed, base)
+            if not (WIDTH / source / "screen.json").is_file():
+                continue
+            initial = metrics(source)
+            for arm in [base, *(a for a, (b, _) in DISTILL.items() if b == base)]:
+                name = model(seed, arm)
+                if not (WIDTH / name / "screen.json").is_file():
+                    continue
+                current = initial if base == arm else metrics(name)
+                totals = []
+                for a, b in zip(initial, current, strict=True):
+                    totals.extend([sum(b.values()), lost(a, b), lost(b, a)])
+                rows.append(row(models(seed)[name], *totals))
+    if not rows:
+        return []
+    return [
+        "### Which earlier successes survive the training update?",
+        "",
+        "Each row compares a reloaded model with its own compressed starting point. The columns count correct answers, previously correct answers lost and previously wrong answers gained. Archive decisions require grounding. A route requires both starting positions to succeed. These are reused development questions.",
+        "",
+        "| Model | Reason /283 | Lost | Gained | Archive /120 | Lost | Gained | Routes /320 | Lost | Gained |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def teacher_results():
+    from compact_transfer import DISTILL, VOCABULARY, model
     from condition_study import MODES
     from condition_study import ROOT as CONDITION
     from infer import path_for
@@ -432,10 +500,13 @@ def teacher_results():
             "",
         ]
 
-    def outcomes(name, mode):
+    def decisions(name, mode):
         identity = path_for(name).name if name == "teacher" else verify(name)
         result = check(read(file(name, "test", mode)), "test", mode, identity)
-        return score(result["rows"])
+        return result["rows"]
+
+    def outcomes(name, mode):
+        return score(decisions(name, mode))
 
     *_, quick, _ = outcomes("teacher", "direct")
     *_, teacher, all_projects = outcomes("teacher", "deliberating")
@@ -445,6 +516,8 @@ def teacher_results():
             f"Of 384 commands, the direct teacher solves {len(quick)}. With deliberation it solves {len(teacher)}, gaining {len(extra)} and losing {len(quick - teacher)}. It solves {len(all_projects)} of 24 complete projects with deliberation. A rescue is a correct command that the direct teacher missed. This subset shows where the teacher improved under a longer budget, without proving that more reasoning was necessary.",
             "",
             "Gains and losses compare with the identical compressed student before fitting, at the same response limit. Miss and project miss count losses against the deliberating teacher. Rescue counts successes within the teacher’s gains. New and Dropped count rescues gained or lost after fitting. Rows with direct students allow 16 tokens and deliberating students allow 768. Each project tests sixteen related decisions.",
+            "",
+            "Invalid counts finished responses without a recognized first action. Invalid on spent counts those failures among the 96 cases that require abstaining. Either is a failed command. The first fits compare only four legal actions. After observing invalid replies, we added a 2.45B comparison that includes every vocabulary token in the denominator of the first-action loss. We hold prompts, targets, locations, training steps and preservation penalty fixed within each comparison. No output constraint is used at test time.",
             "",
         ]
     )
@@ -468,7 +541,8 @@ def teacher_results():
                     name = model(seed, arm)
                     if not ready(name):
                         continue
-                    _, claims, cuts, solved, groups = outcomes(name, mode)
+                    records = decisions(name, mode)
+                    _, claims, cuts, solved, groups = score(records)
                     matched[arm] = solved
                     used = (
                         read(LAB / name / "compact.json")
@@ -482,6 +556,7 @@ def teacher_results():
                             used,
                             len(solved),
                             claims,
+                            *invalid_actions(records),
                             cuts,
                             len(groups),
                             len(all_projects - groups),
@@ -489,22 +564,30 @@ def teacher_results():
                         )
                     )
                 guide = "mentor" if base == "joint" else "thinmentor"
-                if guide in matched:
-                    for arm, solved in matched.items():
-                        if arm != guide:
-                            contrasts.append(
-                                row(
-                                    models(seed)[model(seed, guide)],
-                                    mode,
-                                    models(seed)[model(seed, arm)],
-                                    *paired_controls(matched[guide], solved, extra),
-                                )
+                comparisons = [
+                    (guide, a) for a in matched if a != guide and a not in VOCABULARY
+                ]
+                comparisons.extend(VOCABULARY.items())
+                comparisons.extend(
+                    ("vocabmentor", a) for a in VOCABULARY if a != "vocabmentor"
+                )
+                for treatment, control in comparisons:
+                    if treatment in matched and control in matched:
+                        contrasts.append(
+                            row(
+                                models(seed)[model(seed, treatment)],
+                                mode,
+                                models(seed)[model(seed, control)],
+                                *paired_controls(
+                                    matched[treatment], matched[control], extra
+                                ),
                             )
+                        )
     if rows:
         out.extend(
             [
-                "| Student | Mode | Fit | Exact | Unsupported | Cut | Projects | Project miss | Gained | Lost | Miss | Rescue | New | Dropped |",
-                "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                "| Student | Mode | Fit | Exact | Unsupported | Invalid | Invalid on spent | Cut | Projects | Project miss | Gained | Lost | Miss | Rescue | New | Dropped |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
                 *rows,
                 "",
             ]
@@ -514,7 +597,7 @@ def teacher_results():
             [
                 "### What does deliberating supervision add at fixed student size?",
                 "",
-                "Compare each student trained on deliberating answers against the original export and available controls at the same size, seed and response limit. Gains and losses count the same commands. New and Dropped restrict these to commands that the teacher solved only with deliberation. Better and Worse count projects by the net change across sixteen commands. The 95% interval resamples all 24 projects as intact groups 2,000 times. It describes variation across these projects for one fit. This development test cannot establish equivalence.",
+                "Compare each fit against the indicated control at the same size, seed and response limit. Full vocabulary rows include comparisons against the corresponding four-action fit. Gains and losses count the same commands. New and Dropped restrict these to commands that the teacher solved only with deliberation. Better and Worse count projects by the net change across sixteen commands. The 95% interval resamples all 24 projects as intact groups 2,000 times. It describes variation across these projects for one fit. This development test cannot establish equivalence.",
                 "",
                 "| Student | Mode | Compared with | Gains | Losses | New | Dropped | Better | Worse | Net pp | 95% interval |",
                 "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
@@ -522,4 +605,4 @@ def teacher_results():
                 "",
             ]
         )
-    return out
+    return out + preservation()

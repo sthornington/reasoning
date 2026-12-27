@@ -1,6 +1,6 @@
 """Distill the same large teacher into both already compressed students."""
 
-from compact_transfer import DISTILL, model, verify
+from compact_transfer import DISTILL, VOCABULARY, model, verify
 from condition_edit import fit, recipe, supervision
 from condition_map import measure, prepare
 from condition_study import protocol
@@ -33,6 +33,7 @@ def training_spec(seed, arm):
         "fit": protocol("fit"),
         "replicate": protocol("replicate"),
         "used": sum(x >= 0 for x in labels),
+        **({"normalization": "vocabulary"} if arm in VOCABULARY else {}),
     }
 
 

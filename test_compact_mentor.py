@@ -16,6 +16,42 @@ from width_study import SEEDS
 
 
 class MentorTests(unittest.TestCase):
+    def test_full_vocabulary_action_penalty(self):
+        import torch
+        import torch.nn.functional as F
+
+        from condition_edit import loss, vocabulary_loss
+
+        ids = torch.tensor([1, 3, 5, 0])
+        labels = torch.tensor([0, 1, 2, 3, -1])
+        z = torch.zeros(5, 7)
+        z[:, 4] = 8
+        z.requires_grad_()
+        ref = torch.zeros(5, 4)
+        restricted = loss(z[:, ids], labels, ref)
+        full = vocabulary_loss(z, ids, labels, ref)
+        self.assertGreater(full.item(), restricted.item() + 5)
+        torch.testing.assert_close(full, F.cross_entropy(z[:4], ids))
+        (old,) = torch.autograd.grad(restricted, z)
+        self.assertTrue((old[:, 4] == 0).all())
+        full.backward()
+        self.assertTrue((z.grad[:4, 4] > 0).all())
+        self.assertTrue((z.grad[-1] == 0).all())
+        self.assertTrue((z.grad[torch.arange(4), ids] < 0).all())
+        with self.assertRaises(ValueError):
+            vocabulary_loss(z, torch.tensor([0, 1, 1, 3]), labels, ref)
+
+    def test_invalid_command_counts(self):
+        from compact_report import invalid_actions
+        from condition_study import panel
+
+        records = [{"uid": q.uid, "text": q.gold, "done": True} for q in panel("test")]
+        self.assertEqual(invalid_actions(records), (0, 0))
+        records[1]["text"] = "none"
+        records[0]["text"] = "A? 4"
+        records[2]["done"] = False
+        self.assertEqual(invalid_actions(records), (2, 1))
+
     def test_competing_modes_use_the_same_projects(self):
         from condition_study import panel
 
@@ -76,6 +112,15 @@ class MentorTests(unittest.TestCase):
         ):
             for arm, (base, mode) in DISTILL.items():
                 info = cm.training_spec(SEEDS[0], arm)
+                if arm in cm.VOCABULARY:
+                    self.assertEqual(info["normalization"], "vocabulary")
+                    self.assertEqual(
+                        info,
+                        {
+                            **cm.training_spec(SEEDS[0], cm.VOCABULARY[arm]),
+                            "normalization": "vocabulary",
+                        },
+                    )
                 self.assertEqual(info["used"], 2)
                 self.assertEqual(info["student"], model(SEEDS[0], base))
                 self.assertEqual(info["source"], info["student"] + "-id")

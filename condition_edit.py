@@ -125,6 +125,34 @@ def loss(logits, labels, base):
     return F.cross_entropy(z, labels[keep]) + SETTINGS["preserve"] * penalty
 
 
+def vocabulary_loss(logits, ids, labels, base):
+    """Add minus log P(any legal action), keeping the four-way penalty identical."""
+    import torch
+
+    if logits.ndim != 2 or ids.shape != (4,) or ids.unique().numel() != 4:
+        raise ValueError("Expected distinct single-token actions")
+    legal = logits.index_select(1, ids)
+    restricted = loss(legal, labels, base)
+    keep = labels >= 0
+    missing = torch.logsumexp(logits[keep].float(), dim=1) - torch.logsumexp(
+        legal[keep].float(), dim=1
+    )
+    return restricted + missing.mean()
+
+
+def objective_for(engine, batch, labels, reference, spec):
+    if "normalization" not in spec:
+        return loss(response(engine, batch), labels, reference)
+    if spec["normalization"] != "vocabulary":
+        raise ValueError("Unknown action normalization")
+    from core_fit import backbone_of
+
+    tokens, idx, pos, ids = batch
+    h = backbone_of(engine)(input_ids=tokens, use_cache=False).last_hidden_state
+    full = engine.model.lm_head(h[idx, pos]).float()
+    return vocabulary_loss(full, ids, labels, reference)
+
+
 def fit(engine, spec, modules, handles):
     import torch
 
@@ -156,7 +184,7 @@ def fit(engine, spec, modules, handles):
                 * (0.55 + 0.45 * math.cos(math.pi * step / steps))
             )
             opt.zero_grad(set_to_none=True)
-            objective = loss(response(engine, data[j]), labels[j], references[j])
+            objective = objective_for(engine, data[j], labels[j], references[j], spec)
             objective.backward()
             norm = torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
             opt.step()
