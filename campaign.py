@@ -195,6 +195,8 @@ def plan():
     import interchange_export
     import interchange_fit
     import live_reserve
+    import logic_map
+    import logic_teacher
     import long_routes
     import order_deploy
     import order_storage
@@ -586,6 +588,8 @@ def plan():
                                     fixed.append(bit_map.job())
                                     fixed.append(work_path.job())
                                     fixed.append(bit_patch.job())
+                                    fixed.append(logic_map.job())
+                            fixed.append(logic_teacher.job())
                             storage = list(bit_deploy.jobs())
                             fixed.extend(
                                 j

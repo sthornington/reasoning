@@ -67,6 +67,7 @@ def screen():
     from deadline_extension import report as extended_deadlines
     from depth_report import results as stops
     from live_reserve_report import report as live_answers
+    from logic_report import report as logic_checks
     from long_routes import report as route_budgets
     from portable_reasoning_report import results as standalone
     from reasoning_guard_report import results as guarded
@@ -245,6 +246,7 @@ def screen():
             *endings(),
             *live_answers(),
             *bit_budget(),
+            *logic_checks(),
             *route_budgets(),
             *readouts(),
             *paths(),

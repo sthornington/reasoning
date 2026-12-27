@@ -20,6 +20,8 @@ The [fresh panel](reports/cognition.md#does-reserving-the-answer-work-on-fresh-q
 
 The deadline recovered 63 correct replies from the 122 timeouts. Every previously correct reply stayed correct. The gain of 34 pairs has an exploratory 95% interval of +22.32 to +38.39 percentage points. Of those 34 gains, 15 involved corrections and 12 involved ordering. Logic stayed at 0 of 16 and riddles at 1 of 16.
 
+The [logic check](reports/cognition.md#why-do-logic-decisions-still-fail) shows why the deadline alone falls short. All 32 questions originally timed out. With a deadline, the model named one of the candidates in 31 replies and got six right. It changed names in ten of the 15 pairs where both responses were legal. It never gave two correct answers in a pair. A follow-up changes one name under two conditions to test whether the student can tell when the change matters.
+
 In ordinary play 23 games timed out before the first move and one before the second. With a deadline the model made two legal tests in every game. It then had to infer the remaining mapping and choose a three-button sequence. The two runs took 383.7 and 437.4 seconds of generation. Playing through the games required more turns. The timings are single observations on the GB10. Some CPU work on conversions overlapped the ordinary run.
 
 This result changes how we interpret failure in a small model. A timeout can conceal a usable decision. We still need the 120B and 1.96B comparisons on the same new cases to measure how much survives compression.

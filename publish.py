@@ -215,6 +215,8 @@ def compression_chart():
 def dispatch_line(state):
     """Render a dispatch snapshot using fixed descriptions and counts only."""
     titles = {
+        "logic-map": "Comparing changes of premise at 52 sites",
+        "logic-teacher": "120B · matched deduction problems",
         "precision-map": "Mapping the effect of precision in 26 layers",
         "precision-edits": "Verifying three equal-size files",
         "matched-core-deliberating": "3.22B Q4 · reasoning and games",

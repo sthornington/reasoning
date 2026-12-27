@@ -1007,6 +1007,17 @@ Each cell counts pairs the teacher solved and the file missed. Smaller counts ar
 | 3.43B Q4 reference | 5 | 15 | 3 | 14 | 15 | 14 | 2 |
 | 1.96B Q4 mixed | 16 | 16 | 16 | 16 | 15 | 14 | 3 |
 
+## Why do logic decisions still fail?
+
+In each fresh pair one changed claim changes who holds a key. Offered counts answers naming one of the four choices exactly. Legal pairs require two such answers. Changed counts legal pairs where the names differed. A change can still leave one or both decisions wrong.
+
+| Model | Policy | Finished /32 | Offered /32 | Correct /32 | Legal pairs /16 | Changed | Both correct /16 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 3.22B Q4 | ordinary | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3.22B Q4 | reserve | 32 | 31 | 6 | 15 | 10 | 0 |
+
+The [controlled follow-up](ACTIVATIONS.md#does-a-changed-clue-matter-to-the-answer) changes one candidate in one statement. Depending on the required number of true claims, that same change should either reverse the decision or leave a third person as the answer. Each four-question group has both conditions. Each split has six independent structural groups with multiple versions of each. The alphabets are disjoint.
+
 ### When does the model have a usable answer?
 
 Each file gets the original long prompt. We [request a final answer](ACTIVATIONS.md#when-does-generated-work-change-the-answer) after zero, 96 or 384 working tokens, allowing 24 final tokens each time. For a given file all three rows use exactly the pairs still working on both questions at 384. This selection can differ by model. Natural counts pairs solved in the original 768-token run. Gained and Lost compare with the zero-work branch. The last four columns count individual questions. Recovered counts original timeouts answered correctly on replay. Cut counts new timeouts in the final field.
