@@ -306,3 +306,21 @@ class Integration(unittest.TestCase):
                 data["targets"] = "stale"
                 write(target, data)
                 self.assertRaises(ValueError, f.verified, "paired")
+
+
+class ContrastTests(unittest.TestCase):
+    def test_per_pair_joint_gains(self):
+        from prefix_report import contrasts
+
+        old = [[0.2, 0.3, 0.4, 0.1]] * 4
+        scores = [
+            [0.1, 0.3, 0.3, 0.1],
+            [0.1, 0.3, 0.4, 0.1],
+            [0.2, 0.3, 0.5, 0.1],
+            [0.3, 0.3, 0.3, 0.1],
+        ]
+        out = contrasts(old, {"paired": scores, "alternative": old})
+        self.assertIn("| paired | 1 | 1 | 1 | 1 |", out)
+        self.assertIn("| alternative | 0 | 0 | 0 | 4 |", out)
+        scores[0][3] = 0.2
+        self.assertRaises(ValueError, contrasts, old, {"paired": scores})

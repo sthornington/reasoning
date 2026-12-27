@@ -209,6 +209,35 @@ def deployments():
     return out
 
 
+def contrasts(before, after):
+    # Compare on the same pairs, including any case where the two criteria disagree.
+    same = []
+    comparisons = []
+    for arm, values in after.items():
+        counts = [0] * 4
+        for old, new in zip(before, values, strict=True):
+            if old[3] != new[3]:
+                raise ValueError("Unmatched reference responses")
+            counts[2 * int(new[2] < old[2]) + int(new[0] < old[0])] += 1
+        same.append(row(arm, *reversed(counts)))
+        if arm != "paired":
+            comparisons.append(row(arm, *metrics(values, after["paired"])[3:]))
+    return [
+        "On how many pairs did matching the overall distribution also improve the response to the changed premise? Both and neither refer to strictly lower errors on the same pair. This breakdown is exploratory.",
+        "",
+        "| Update | Both | TV only | Focus only | Neither |",
+        "|---|---:|---:|---:|---:|",
+        *same,
+        "",
+        "Does the paired fit on selected layers improve on each control? The gain uses the same scale as above. A positive value favors the paired fit. The intervals resample 16 pairs, with no adjustment for multiple comparisons.",
+        "",
+        "| Compared with | Gain | Improved /16 | 95% interval |",
+        "|---|---:|---:|---:|",
+        *comparisons,
+        "",
+    ]
+
+
 def report():
     if not study.DONE.is_file():
         return []
@@ -216,6 +245,7 @@ def report():
     if not fit.DONE.is_file():
         return out
     rows = []
+    fitted = {}
     baseline = None
     for arm in fit.ARMS:
         fit.verified(arm)
@@ -229,7 +259,8 @@ def report():
             or meta["targets"] != baseline["targets"]
         ):
             raise ValueError("Unmatched teaching examples")
-        rows.append(row(arm, *metrics(prior, meta["after"]["scores"])))
+        fitted[arm] = meta["after"]["scores"]
+        rows.append(row(arm, *metrics(prior, fitted[arm])))
     return out + [
         "### Did the fixed-size edit recover the response to a changed premise?",
         "",
@@ -239,5 +270,6 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        *contrasts(baseline["before"]["scores"], fitted),
         *deployments(),
     ]

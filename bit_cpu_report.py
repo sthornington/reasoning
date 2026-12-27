@@ -51,8 +51,29 @@ def paired(before, after):
     )
 
 
+def common(reference, base, after):
+    if len(reference) != 180 or any(
+        a["uid"] != b["uid"] or a["uid"] != c["uid"]
+        for a, b, c in zip(reference, base, after, strict=True)
+    ):
+        raise ValueError("Inconsistent precision runs")
+    ref, prior, new = [
+        {i for i, r in enumerate(rows) if r["right"]}
+        for rows in (reference, base, after)
+    ]
+    shared = ref & new
+    return [
+        len(ref),
+        len(shared),
+        *[sum(i // 3 % 3 == j for i in shared) for j in range(3)],
+        len(shared - prior),
+        len((ref & prior) - new),
+    ]
+
+
 def report():
     totals = []
+    preserved = []
     contrasts = []
     changes = []
     reference = None
@@ -82,6 +103,16 @@ def report():
                     *counts(rows),
                 )
             )
+        if {"wide", "aligned"} <= trials.keys():
+            for arm, answers in trials.items():
+                if arm != "wide":
+                    preserved.append(
+                        row(
+                            part,
+                            d.ARMS[arm],
+                            *common(trials["wide"], trials["aligned"], answers),
+                        )
+                    )
         for before, after in (
             ("aligned", "mapped"),
             ("weak", "mapped"),
@@ -126,6 +157,15 @@ def report():
             "| Panel | From | To | Kept | Lost | New | Net pp | 95% interval, pp |",
             "|---|---|---|---:|---:|---:|---:|---|",
             *changes,
+            "",
+        ]
+    if preserved:
+        out += [
+            "Which Q4 answers survived lower precision? Only examples solved by the full Q4 file count here. The last two columns compare against aligned Q2 on that subset. The depth breakdown is exploratory.",
+            "",
+            "| Panel | File | Q4 right | Kept | 2 steps | 4 steps | 6 steps | Recovered from Q2 | Lost from Q2 |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *preserved,
             "",
         ]
     return out

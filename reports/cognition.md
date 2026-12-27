@@ -1075,6 +1075,7 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | repeat | Four weak | 1,254,546,432 | 11 | 13 | 180 | 13 | 0 | 1 | 0 | 12 |
 | repeat | Four random | 1,254,546,432 | 7 | 8 | 180 | 8 | 0 | 0 | 0 | 8 |
 | repeat | Shuffled Q2 | 1,228,004,352 | – | 11 | 176 | 11 | 0 | 1 | 0 | 10 |
+| repeat | 3.43B Q4 reference | 2,146,507,680 | – | 39 | 180 | 39 | 2 | 18 | 2 | 19 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
@@ -1085,6 +1086,7 @@ How often did two or three different correct answers follow a change to one inst
 | repeat | Four weak | 1 | 0 | 0 | 0 |
 | repeat | Four random | 0 | 0 | 0 | 0 |
 | repeat | Shuffled Q2 | 1 | 0 | 0 | 0 |
+| repeat | 3.43B Q4 reference | 7 | 2 | 8 | 0 |
 
 Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
 
@@ -1094,6 +1096,18 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | repeat | Four weak | Four mapped | 11 | 2 | 7 | +2.78 | +0.00 to +5.56 |
 | repeat | Four random | Four mapped | 8 | 0 | 10 | +5.56 | +3.33 to +7.78 |
 | repeat | Shuffled Q2 | Aligned Q2 | 4 | 7 | 6 | -0.56 | -5.00 to +3.33 |
+| repeat | 3.43B Q4 reference | Aligned Q2 | 4 | 35 | 6 | -16.11 | -22.22 to -10.00 |
+| repeat | 3.43B Q4 reference | Four mapped | 7 | 32 | 11 | -11.67 | -17.22 to -6.67 |
+
+Which Q4 answers survived lower precision? Only examples solved by the full Q4 file count here. The last two columns compare against aligned Q2 on that subset. The depth breakdown is exploratory.
+
+| Panel | File | Q4 right | Kept | 2 steps | 4 steps | 6 steps | Recovered from Q2 | Lost from Q2 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| repeat | Aligned Q2 | 39 | 4 | 0 | 0 | 4 | 0 | 0 |
+| repeat | Four mapped | 39 | 7 | 0 | 0 | 7 | 3 | 0 |
+| repeat | Four weak | 39 | 6 | 1 | 0 | 5 | 2 | 0 |
+| repeat | Four random | 39 | 3 | 0 | 0 | 3 | 0 | 1 |
+| repeat | Shuffled Q2 | 39 | 5 | 0 | 0 | 5 | 3 | 2 |
 
 ## Why do logic decisions still fail?
 
@@ -1306,6 +1320,35 @@ On the discovery panel, how closely did the separate reductions predict the join
 | selected | +0.01076 | +0.00429 |
 | weak | -0.00011 | +0.00232 |
 | random | +0.00691 | +0.00517 |
+
+### Did the fixed-size edit recover the response to a changed premise?
+
+The [four updates](ACTIVATIONS.md#can-a-fixed-size-update-recover-that-response) use the same 48 training pairs. Paired and ordinary use the selected sites. Weak and random use the paired objective at their respective sites. Results cover 16 other pairs after merging and reloading each BF16 file. These measurements use supplied partial work. Only the autonomous checks can establish whether generation improved.
+
+| Update | Focus | All | TV | Gain | Improved /16 | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 0.02108 | 0.00584 | 0.14205 | +0.00 | 0 | – |
+| paired | 0.02127 | 0.00589 | 0.11609 | -0.02 | 7 | -0.24 to +0.24 |
+| ordinary | 0.02104 | 0.00570 | 0.11527 | +0.00 | 8 | -0.21 to +0.27 |
+| weak | 0.01932 | 0.00567 | 0.12333 | +0.18 | 9 | -0.12 to +0.49 |
+| random | 0.02031 | 0.00590 | 0.11733 | +0.08 | 6 | -0.17 to +0.38 |
+
+On how many pairs did matching the overall distribution also improve the response to the changed premise? Both and neither refer to strictly lower errors on the same pair. This breakdown is exploratory.
+
+| Update | Both | TV only | Focus only | Neither |
+|---|---:|---:|---:|---:|
+| paired | 7 | 9 | 0 | 0 |
+| ordinary | 8 | 8 | 0 | 0 |
+| weak | 8 | 6 | 1 | 1 |
+| random | 6 | 10 | 0 | 0 |
+
+Does the paired fit on selected layers improve on each control? The gain uses the same scale as above. A positive value favors the paired fit. The intervals resample 16 pairs, with no adjustment for multiple comparisons.
+
+| Compared with | Gain | Improved /16 | 95% interval |
+|---|---:|---:|---:|
+| ordinary | -0.02 | 6 | -0.14 to +0.09 |
+| weak | -0.20 | 6 | -0.44 to +0.03 |
+| random | -0.10 | 5 | -0.25 to +0.05 |
 
 ### Does a printed answer drive the final decision?
 

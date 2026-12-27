@@ -63,3 +63,9 @@ class SingleSlot(unittest.TestCase):
             self.assertTrue({q.prefix for q in fresh}.isdisjoint(q.prefix for q in old))
             for i in range(0, 180, 3):
                 self.assertEqual(len({q.gold for q in fresh[i : i + 3]}), 3)
+
+    def test_common_successes(self):
+        base = [dict(r, right=i in (0, 1, 5, 10)) for i, r in enumerate(self.rows)]
+        changed = [dict(r, right=i in (1, 2, 5, 6, 8)) for i, r in enumerate(self.rows)]
+        self.assertEqual(report.common(self.rows, base, changed), [4, 3, 2, 1, 0, 1, 1])
+        self.assertRaises(ValueError, report.common, self.rows, base, changed[::-1])

@@ -36,7 +36,17 @@ We [changed one premise while keeping the partial work fixed](reports/cognition.
 
 The selected layers improved the average response, mostly in ordering problems. We found no clear advantage over either control. For the weak group, the four separate changes on the discovery pairs summed to a slight worsening of 0.00011. Restored together, they reduced error by 0.00232. The scoring rule itself can contribute to this mismatch. We are testing that explanation on new pairs.
 
-The restored blocks increase model size. A [separate training comparison](ACTIVATIONS.md#can-a-fixed-size-update-recover-that-response) fits the same response in the surviving 1.96B weights. Only the independent deployment tests can show what the student can do without supplied work.
+The restored blocks increase model size. We then [trained four fixed-size edits](reports/cognition.md#did-the-fixed-size-edit-recover-the-response-to-a-changed-premise) on the same 48 pairs and checked each merged model after reloading it. Every model retained 1,956,805,632 text parameters and 3,913,638,624 bytes of BF16 weights. The training target was the larger student’s next-token probabilities. The paired objective added a penalty for failing to distinguish the two premises.
+
+| Update on 16 other pairs | Mean distribution distance | Error at sensitive positions | Pairs with lower distance | Pairs with lower premise error |
+|---|---:|---:|---:|---:|
+| Original | 0.14205 | 0.02108 | – | – |
+| Paired on selected layers | 0.11609 | 0.02127 | 16 | 7 |
+| Ordinary on selected layers | 0.11527 | 0.02104 | 16 | 8 |
+| Paired on weak layers | 0.12333 | 0.01932 | 14 | 9 |
+| Paired on random layers | 0.11733 | 0.02031 | 16 | 6 |
+
+The paired update on selected layers moved predictions closer to the larger model on all 16 pairs. On nine of them the error in responding to a changed premise did not improve. None of the four updates showed a clear improvement in that error, and the selected layers showed no advantage over either control. This is a test of how the model uses supplied partial work. The separate deployment tests measure independent generation.
 
 ## What changed in the live test?
 
@@ -121,6 +131,8 @@ The mapped edit got 19 of 180 first tokens right, against nine before the edit, 
 The [actual GGUF export](reports/cognition.md#do-precision-choices-survive-a-single-user-export) kept all ten of the Q2 file’s correct answers and gained eight on the same 180 routes. Both files finished all replies. Restoring four projections added 26,542,080 bytes and raised exact answers from 10 to 18. An exploratory interval for the increase spans +2.22 to +6.67 percentage points across 20 families.
 
 Seventeen of the 18 successes were at the last step in the prompt. The edited model answered two distinct starting letters correctly in only one of 60 groups. It never answered even two requested depths correctly for the same start. These checks allow for the possibility that it guessed from the final table. The result gives no evidence of reliable multi-step reasoning. The equal-size comparison gave eight correct routes to random placement, 13 to weak placement and 18 to mapped placement. The difference between mapped and weak was +2.78 percentage points with an exploratory 95% interval from 0.00 to +5.56. All three failed every group requiring three correct starts. With the calibration shuffled, Q2 got 11 right against ten for the aligned calibration. Moving to aligned kept only four of those 11. The new 180 routes remain a separate check.
+
+The full 3.43B Q4 reference solved 39 routes under the same three-token limit. The mapped file was 41.55% smaller but kept only seven of those 39 successes. It lost 32 and gained 11. All seven retained successes were six-step routes. Of the eight answers gained by restoring the four projections to Q2, only three recovered a Q4 success. The two files have the same parameter count. This test isolates an aggressive precision change under a very short deadline.
 
 The [answer deadline](#when-does-the-student-have-enough-information-to-answer) is a separate change to inference. A longer route comparison will use the same 288 questions with the teacher’s 768-token cap. It will track losses against the source on identical cases. These are reused tasks.
 
