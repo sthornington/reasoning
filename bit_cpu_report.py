@@ -41,19 +41,32 @@ def sensitivity(rows, questions):
 def joint_changes(rows, questions):
     """Index exact three- and four-question successes in each start × depth grid."""
     sensitivity(rows, questions)
+    return joint_grid([r["right"] for r in rows], questions, (2, 4, 6))
+
+
+def joint_grid(hits, questions, levels):
+    width = 3 * len(levels)
+    if (
+        len(set(levels)) != len(levels)
+        or len(levels) < 2
+        or (not questions or len(hits) != len(questions) or len(hits) % width)
+    ):
+        raise ValueError("Incomplete depth panel")
     triples, squares = set(), set()
-    for offset in range(0, 180, 9):
-        grid = questions[offset : offset + 9]
+    for offset in range(0, len(questions), width):
+        grid = questions[offset : offset + width]
+        if len({q.prefix for q in grid}) != 1 or len({q.gold for q in grid}) != width:
+            raise ValueError("Unmatched questions")
         starts = [q.box for q in grid[:3]]
-        if len(set(starts)) != 3 or [q.box for q in grid] != starts * 3:
+        if len(set(starts)) != 3 or [q.box for q in grid] != starts * len(levels):
             raise ValueError("Starting routes changed across depths")
         for i, q in enumerate(grid):
-            if not q.uid.endswith(f"-{2 + 2 * (i // 3)}-{i % 3}"):
+            if not q.uid.endswith(f"-{levels[i // 3]}-{i % 3}"):
                 raise ValueError("Unordered start and depth")
-        for a, b in combinations(range(3), 2):
+        for a, b in combinations(range(len(levels)), 2):
             for j, k in combinations(range(3), 2):
                 cells = (offset + 3 * x + y for x in (a, b) for y in (j, k))
-                right = tuple(i for i in cells if rows[i]["right"])
+                right = tuple(i for i in cells if hits[i])
                 triples.update(combinations(right, 3))
                 if len(right) == 4:
                     squares.add(right)

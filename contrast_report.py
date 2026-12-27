@@ -191,5 +191,172 @@ def report():
             + [("unrelated_5120", "contrast_5120")],
         ),
         *regions(),
+        *runtime(),
+        *route_checks(),
         *head_to_head(),
+    ]
+
+
+def runtime():
+    import contrast_bench as cost
+
+    if not cost.DEST.is_file():
+        return []
+    data = cost.bench.checked(read(cost.DEST), cost.spec())
+    rows = []
+    for k in cost.ORDER:
+        a, b = [entry for entry in data if entry["file"] == k]
+        info = t.config(k)["weights"]
+        rows.append(
+            row(
+                t.title(k),
+                f"{info['parameters']:,}",
+                f"{info['bytes']:,}",
+                f"{a['peak']:,.1f}",
+                f"{b['peak']:,.1f}",
+                f"{a['seconds']:.3f}",
+                f"{b['seconds']:.3f}",
+            )
+        )
+    return [
+        "### What does a narrower file cost to run?",
+        "",
+        f"GB10 CPU with three threads and one request at a time. Two passes in reverse order relative to each other. Each new server warmed up before generating {cost.bench.LIMIT} tokens from the same {data[0]['count']}-token prompt without prompt caching. Peak resident memory in MiB includes mapped pages. Times cover the uncached request. The measurements share the machine with other jobs.",
+        "",
+        "| Model | Parameters | File bytes | Peak 1 | Peak 2 | Seconds 1 | Seconds 2 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def route_change(qs, before, after):
+    """Resample all twelve start and depth combinations as a family."""
+    if len(qs) != 288 or not (before | after) <= {q.uid for q in qs}:
+        raise ValueError("Unknown route")
+    groups = {}
+    for q in qs:
+        groups.setdefault(q.prefix, []).append(
+            int(q.uid in after) - int(q.uid in before)
+        )
+    if len(groups) != 24 or any(len(v) != 12 for v in groups.values()):
+        raise ValueError("Unbalanced route families")
+    changes = [100 * mean(v) for v in groups.values()]
+    return (
+        len(before & after),
+        len(before - after),
+        len(after - before),
+        sum(x > 0 for x in changes),
+        f"{mean(changes):+.2f}",
+        interval(changes),
+    )
+
+
+def route_checks():
+    import long_routes as routes
+    from bit_cpu_report import joint_grid
+    from contrast_bench import ORDER
+
+    qs = routes.panel(routes.FINAL)
+    if len(qs) != 288 or len({x.uid for x in qs}) != 288:
+        raise ValueError("Changed deployment routes")
+    depth_rows, paired_rows, changes = [], [], []
+    for mode, limit in (("direct", 24), (routes.MODE, 768)):
+        if not routes.path("teacher", routes.FINAL, mode).is_file():
+            continue
+        if mode != "direct" and not routes.done("source").exists():
+            continue
+        replies, groups = {}, {}
+        for arm in ("teacher", *ORDER):
+            if arm == "teacher":
+                correct = routes.attempts(arm, routes.path_for(arm).name, mode)[0]
+                label = "120B"
+            else:
+                label = t.title(arm)
+                if not t.tool.done(t.tag(arm)).is_file():
+                    continue
+                if mode == "direct":
+                    correct = direct(t.config(arm), t.tag(arm), t.MODELS[arm])["Routes"]
+                else:
+                    if not routes.done(arm).is_file():
+                        continue
+                    cfg = routes.spec(arm)
+                    data = read(routes.done(arm))
+                    correct, _, checksum = routes.attempts(
+                        t.tag(arm), cfg["weights"]["sha256"], mode
+                    )
+                    if data["spec"] != cfg or data["digest"] != checksum:
+                        raise ValueError("Unverified route responses")
+            hits = [q.uid in correct for q in qs]
+            if sum(hits) != len(correct):
+                raise ValueError("Unrecognized correct route")
+            replies[arm] = correct
+            triples, squares = joint_grid(hits, qs, (2, 4, 5, 6))
+            groups[arm] = triples
+            all_starts = sum(all(hits[i : i + 3]) for i in range(0, 288, 3))
+            depths = [
+                sum(sum(hits[i : i + 3]) for i in range(step, 288, 12))
+                for step in range(0, 12, 3)
+            ]
+            depth_rows.append(
+                row(
+                    label,
+                    limit,
+                    sum(hits),
+                    *depths,
+                    all_starts,
+                    len(correct & replies["teacher"]),
+                    len(replies["teacher"] - correct),
+                )
+            )
+            paired_rows.append(
+                row(
+                    label,
+                    limit,
+                    len({g[0] // 12 for g in triples}),
+                    len(triples),
+                    len(groups["source"] & triples) if arm != "teacher" else "–",
+                    len(triples & groups["teacher"]),
+                    len(groups["teacher"] - triples),
+                    len(squares),
+                )
+            )
+        for a, b in (
+            ("source", "contrast_5120"),
+            ("source", "unrelated_5120"),
+            (c.REFERENCE, "contrast_5120"),
+            ("unrelated_5120", "contrast_5120"),
+        ):
+            if a in replies and b in replies:
+                changes.append(
+                    row(
+                        limit,
+                        t.title(a),
+                        t.title(b),
+                        *route_change(qs, replies[a], replies[b]),
+                    )
+                )
+    if not depth_rows:
+        return []
+    return [
+        "### Do the smaller files preserve both parts of a route instruction?",
+        "",
+        "These 24 families of letter tables each ask for three starts at four depths. The 120B teacher and standalone students receive the same questions. Match teacher answers within the same reply limit. The direct calls use 24 tokens. The deliberating runs use 768 tokens and different instructions for the reply. All starts requires three correct answers at the same depth.",
+        "",
+        "| Model | Limit | Exact /288 | Two /72 | Four /72 | Five /72 | Six /72 | All starts /96 | Teacher kept | Teacher missed |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *depth_rows,
+        "",
+        "A trio requires three correct answers on the same tables with separate changes to start and depth. Four requires the combined change as well. These sets overlap. Families counts distinct families with at least one successful trio. Kept and missed follow the exact same trios, with the 3.22B source or 120B teacher at the same limit.",
+        "",
+        "| Model | Limit | Families /24 | Trios /1,728 | Source kept | Teacher kept | Teacher missed | Four /432 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *paired_rows,
+        "",
+        "Changes in exact answers compare the second file with the first. Positive changes favor the second. Exploratory 95% intervals resample 24 whole families 2,000 times.",
+        "",
+        "| Limit | From | To | Kept | Lost | Gained | Families improved /24 | Net pp | 95% interval |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *changes,
+        "",
     ]

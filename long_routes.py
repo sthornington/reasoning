@@ -2,6 +2,7 @@
 
 import argparse
 
+import contrast_width
 import portable_reasoning as pr
 import trace_deploy as study
 from binding_portable import BINS, buffers, checksum
@@ -19,7 +20,7 @@ from width_study import read
 INPUTS = ROOT / "route-long-inputs.json"
 PINNED = "5e14c121bc2a8d71e09245362d8c68f499901ed5f433959052887fcd9a4afb76"
 MODE = "deliberating"
-ARMS = ("source", study.drift.BASE, *study.CORRECTIONS)
+ARMS = ("source", *contrast_width.STUDIES, study.drift.BASE, *study.CORRECTIONS)
 
 
 def prompts():

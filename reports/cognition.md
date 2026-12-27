@@ -484,6 +484,8 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Early compression · Generated · 3072 · Q4_K_M · GPU | direct | 21 | 127 | 76 | 0 | 2 | 17 | 0 | 2 | 2 | 0 | 0 |
 | Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | 32 | 161 | 20 | 11 | 5 | 15 | 1 | 4 | 3 | 14 | 0 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | 25 | 137 | 60 | 2 | 2 | 17 | 0 | 2 | 1 | 3 | 0 |
+| Early compression · Contrast · 5120 · Q4_K_M · GPU | direct | 34 | 157 | 27 | 6 | 5 | 15 | 1 | 4 | 3 | 16 | 0 |
+| Early compression · Unrelated · 5120 · Q4_K_M · GPU | direct | 29 | 170 | 24 | 1 | 5 | 15 | 1 | 4 | 3 | 21 | 0 |
 | Early compression · Local function · 3072 · Q4_K_M · GPU | direct | 20 | 137 | 67 | 0 | 1 | 18 | 0 | 1 | 1 | 2 | 0 |
 | Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | 27 | 137 | 60 | 0 | 2 | 18 | 1 | 1 | 1 | 0 | 0 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | 98 | 13 | 0 | 113 | 41 | 56 | 1 | 14 | 40 | 0 | 0 |
@@ -520,6 +522,8 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | Early compression · Generated · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.82 | 5.6 | 1452 |
 | Early compression · Mixed · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.79 | 5.9 | 1346 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.79 | 4.9 | 1216 |
+| Early compression · Contrast · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.80 | 6.2 | 1350 |
+| Early compression · Unrelated · 5120 · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 7.79 | 6.0 | 1305 |
 | Early compression · Local function · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.77 | 5.2 | 1165 |
 | Early compression · Reference states · 3072 · Q4_K_M · GPU | direct | 1.957 | 1.255 | 12 | 3.02 | 7.80 | 4.4 | 1120 |
 | First 3.22B export · Q4_K_M · GPU | deliberating | 3.222 | 2.144 | 12 | 3.87 | 9.89 | 380.7 | 165324 |
@@ -738,6 +742,22 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 1 | 1 | 5 | 0 | 1 |
 | Early compression · Mixed · 3072 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Early compression · Contrast · 5120 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Contrast · 5120 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Contrast · 5120 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early compression · Contrast · 5120 · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 1 | 0 | 2 | 1 | 0 |
+| Early compression · Contrast · 5120 · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Contrast · 5120 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Contrast · 5120 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 6 |
+| Early compression · Contrast · 5120 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Unrelated · 5120 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Early compression · Unrelated · 5120 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Unrelated · 5120 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early compression · Unrelated · 5120 · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 1 | 0 | 2 | 1 | 0 |
+| Early compression · Unrelated · 5120 · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early compression · Unrelated · 5120 · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early compression · Unrelated · 5120 · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 0 |
+| Early compression · Unrelated · 5120 · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
 | Early compression · Local function · 3072 · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
@@ -1104,6 +1124,7 @@ The same 3.43B checkpoint supplies every file. Each answer has 24 tokens. Resear
 | Shuffled Q2 | 1,228,004,352 | 2,468 | 7.0 | 44 | 17 | 0 | 0 | 4 |
 | Activation energy | 1,228,004,352 | 2,468 | 7.0 | 76 | 12 | 0 | 0 | 6 |
 | Weight profiles | 1,228,004,352 | 2,468 | 7.0 | 49 | 19 | 0 | 0 | 3 |
+| Dispersed energy | 1,228,004,352 | 2,468 | 7.0 | 71 | 14 | 0 | 0 | 4 |
 
 The next table follows individual successes of the 3.43B Q4 reference. Kept and Lost partition those successes. New counts answers the reference missed.
 
@@ -1116,6 +1137,7 @@ The next table follows individual successes of the 3.43B Q4 reference. Kept and 
 | Shuffled Q2 | 27 | 74 | 17 | 12 | 6 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 3 | 0 |
 | Activation energy | 46 | 55 | 30 | 12 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 3 | 2 |
 | Weight profiles | 41 | 60 | 8 | 18 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 0 |
+| Dispersed energy | 52 | 49 | 19 | 12 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 4 | 1 |
 
 At the same file size, which successes did each ordering keep from aligned Q2? The two random controls show what changes when individual units move or whole blocks move together.
 
@@ -1123,6 +1145,7 @@ At the same file size, which successes did each ordering keep from aligned Q2? T
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Activation energy | 41 | 32 | 35 | 12 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 3 |
 | Weight profiles | 32 | 41 | 17 | 18 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| Dispersed energy | 41 | 32 | 30 | 13 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 1 |
 
 ### Reasoning under the same 768-token cap
 
@@ -1161,6 +1184,7 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | repeat | Whole blocks | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 0 | 0 | 11 |
 | repeat | Changed premise | 1,228,004,352 | – | 17 | 180 | 17 | 0 | 1 | 0 | 16 |
 | repeat | Absolute output | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 0 | 0 | 11 |
+| repeat | Shuffled choices | 1,228,004,352 | – | 5 | 180 | 5 | 0 | 1 | 0 | 4 |
 | fresh | Aligned Q2 | 1,228,004,352 | – | 12 | 180 | 12 | 0 | 0 | 0 | 12 |
 | fresh | Four mapped | 1,254,546,432 | – | 18 | 180 | 18 | 0 | 0 | 0 | 18 |
 | fresh | Four weak | 1,254,546,432 | – | 13 | 180 | 13 | 0 | 0 | 0 | 13 |
@@ -1170,6 +1194,8 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | fresh | Activation energy | 1,228,004,352 | – | 14 | 180 | 14 | 0 | 0 | 0 | 14 |
 | fresh | Weight profiles | 1,228,004,352 | – | 4 | 180 | 4 | 0 | 1 | 0 | 3 |
 | fresh | Dispersed energy | 1,228,004,352 | – | 11 | 180 | 11 | 0 | 2 | 0 | 9 |
+| fresh | Random units | 1,228,004,352 | – | 1 | 180 | 1 | 0 | 0 | 0 | 1 |
+| fresh | Whole blocks | 1,228,004,352 | – | 14 | 180 | 14 | 0 | 0 | 1 | 13 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
@@ -1188,6 +1214,7 @@ How often did two or three different correct answers follow a change to one inst
 | repeat | Whole blocks | 0 | 0 | 0 | 0 |
 | repeat | Changed premise | 0 | 0 | 0 | 0 |
 | repeat | Absolute output | 0 | 0 | 0 | 0 |
+| repeat | Shuffled choices | 0 | 0 | 0 | 0 |
 | fresh | Aligned Q2 | 1 | 0 | 0 | 0 |
 | fresh | Four mapped | 3 | 0 | 0 | 0 |
 | fresh | Four weak | 2 | 0 | 0 | 0 |
@@ -1197,6 +1224,8 @@ How often did two or three different correct answers follow a change to one inst
 | fresh | Activation energy | 1 | 0 | 0 | 0 |
 | fresh | Weight profiles | 0 | 0 | 0 | 0 |
 | fresh | Dispersed energy | 2 | 0 | 0 | 0 |
+| fresh | Random units | 0 | 0 | 0 | 0 |
+| fresh | Whole blocks | 1 | 0 | 1 | 0 |
 
 Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
 
@@ -1215,7 +1244,9 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | repeat | Aligned Q2 | Whole blocks | 10 | 0 | 1 | +0.56 | +0.00 to +1.67 |
 | repeat | Aligned Q2 | Changed premise | 8 | 2 | 9 | +3.89 | +1.11 to +6.67 |
 | repeat | Aligned Q2 | Absolute output | 7 | 3 | 4 | +0.56 | -1.67 to +2.78 |
+| repeat | Aligned Q2 | Shuffled choices | 3 | 7 | 2 | -2.78 | -5.00 to -0.56 |
 | repeat | Absolute output | Changed premise | 9 | 2 | 8 | +3.33 | +0.56 to +6.11 |
+| repeat | Shuffled choices | Changed premise | 4 | 1 | 13 | +6.67 | +3.89 to +9.44 |
 | repeat | Whole blocks | Activation energy | 7 | 4 | 11 | +3.89 | +0.00 to +7.78 |
 | repeat | Whole blocks | Weight profiles | 5 | 6 | 3 | -1.67 | -3.89 to +0.56 |
 | repeat | Whole blocks | Dispersed energy | 7 | 4 | 4 | +0.00 | -2.78 to +2.78 |
@@ -1232,6 +1263,13 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | fresh | Aligned Q2 | Activation energy | 6 | 6 | 8 | +1.11 | -2.22 to +3.89 |
 | fresh | Aligned Q2 | Weight profiles | 3 | 9 | 1 | -4.44 | -7.78 to -1.67 |
 | fresh | Aligned Q2 | Dispersed energy | 7 | 5 | 4 | -0.56 | -3.33 to +2.22 |
+| fresh | Aligned Q2 | Random units | 1 | 11 | 0 | -6.11 | -8.89 to -3.33 |
+| fresh | Aligned Q2 | Whole blocks | 12 | 0 | 2 | +1.11 | +0.00 to +2.78 |
+| fresh | Whole blocks | Activation energy | 6 | 8 | 8 | +0.00 | -3.33 to +3.33 |
+| fresh | Whole blocks | Weight profiles | 3 | 11 | 1 | -5.56 | -8.89 to -2.22 |
+| fresh | Whole blocks | Dispersed energy | 7 | 7 | 4 | -1.67 | -4.44 to +1.11 |
+| fresh | Whole blocks | Random units | 1 | 13 | 0 | -7.22 | -10.56 to -3.89 |
+| fresh | Random units | Activation energy | 0 | 1 | 14 | +7.22 | +3.89 to +10.00 |
 | fresh | Activation energy | Dispersed energy | 5 | 9 | 6 | -1.67 | -5.00 to +1.67 |
 | fresh | Activation energy | Weight profiles | 3 | 11 | 1 | -5.56 | -7.78 to -3.33 |
 
@@ -1251,6 +1289,7 @@ Which Q4 answers survived lower precision? Only examples solved by the full Q4 f
 | repeat | Whole blocks | 39 | 5 | 0 | 0 | 5 | 1 | 0 |
 | repeat | Changed premise | 39 | 8 | 1 | 0 | 7 | 5 | 1 |
 | repeat | Absolute output | 39 | 2 | 0 | 0 | 2 | 0 | 2 |
+| repeat | Shuffled choices | 39 | 0 | 0 | 0 | 0 | 0 | 4 |
 | fresh | Aligned Q2 | 42 | 4 | 0 | 0 | 4 | 0 | 0 |
 | fresh | Four mapped | 42 | 7 | 0 | 0 | 7 | 3 | 0 |
 | fresh | Four weak | 42 | 5 | 0 | 0 | 5 | 1 | 0 |
@@ -1259,6 +1298,8 @@ Which Q4 answers survived lower precision? Only examples solved by the full Q4 f
 | fresh | Activation energy | 42 | 10 | 0 | 0 | 10 | 7 | 1 |
 | fresh | Weight profiles | 42 | 1 | 0 | 0 | 1 | 0 | 3 |
 | fresh | Dispersed energy | 42 | 4 | 0 | 0 | 4 | 1 | 1 |
+| fresh | Random units | 42 | 0 | 0 | 0 | 0 | 0 | 4 |
+| fresh | Whole blocks | 42 | 5 | 0 | 1 | 4 | 1 | 0 |
 
 ### Does sorting preserve responses to both instructions?
 
@@ -1283,6 +1324,7 @@ Kept, lost and new compare identical trios against 3.43B Q4. Four counts complet
 | repeat | Whole blocks | 0 | 0 | 0 | 9 | 0 | 0 |
 | repeat | Changed premise | 0 | 0 | 0 | 9 | 0 | 0 |
 | repeat | Absolute output | 0 | 0 | 0 | 9 | 0 | 0 |
+| repeat | Shuffled choices | 0 | 0 | 0 | 9 | 0 | 0 |
 | fresh | Aligned Q2 | 0 | 0 | 0 | 2 | 0 | 0 |
 | fresh | Four mapped | 0 | 0 | 0 | 2 | 0 | 0 |
 | fresh | Four weak | 0 | 0 | 0 | 2 | 0 | 0 |
@@ -1292,6 +1334,8 @@ Kept, lost and new compare identical trios against 3.43B Q4. Four counts complet
 | fresh | Activation energy | 0 | 0 | 0 | 2 | 0 | 0 |
 | fresh | Weight profiles | 0 | 0 | 0 | 2 | 0 | 0 |
 | fresh | Dispersed energy | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Random units | 0 | 0 | 0 | 2 | 0 | 0 |
+| fresh | Whole blocks | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ## Can unused channel slots carry a correction?
 
@@ -1360,6 +1404,7 @@ Fresh and repeat use the same three-token protocol and 20 families per panel as 
 | fresh | Ranked corrections | 180 | 41 | 3 | 21 | 2 | 18 | 273.2 |
 | fresh | Random corrections | 180 | 47 | 4 | 25 | 4 | 18 | 290.4 |
 | fresh | Joint corrections | 180 | 41 | 3 | 19 | 3 | 19 | 306.1 |
+| repeat | Original 3.22B Q4 | 180 | 37 | 0 | 17 | 3 | 17 | 261.1 |
 
 Here we follow each original success and resample whole families for the exploratory 95% intervals.
 
@@ -1410,6 +1455,7 @@ Kept, lost and new compare identical trios against 3.22B Q4. Four counts complet
 | fresh | Ranked corrections | 4 | 5 | 4 | 2 | 1 | 0 |
 | fresh | Random corrections | 6 | 9 | 3 | 3 | 6 | 0 |
 | fresh | Joint corrections | 4 | 5 | 3 | 3 | 2 | 0 |
+| repeat | Original 3.22B Q4 | 4 | 4 | 4 | 0 | 0 | 0 |
 
 ### Can a smaller file still use the same tools?
 
@@ -1476,6 +1522,51 @@ In a separate 16-pair check, substitute layers 0–8, 9–17, 18–25 or all 26 
 | Unrelated · 5120 | Late | +0.688 | -0.09 to +1.48 | -0.181 | -0.92 to +0.55 | 1 |
 | Unrelated · 5120 | All | +2.248 | +1.47 to +3.13 | -0.671 | -3.38 to +1.84 | 0 |
 
+### What does a narrower file cost to run?
+
+GB10 CPU with three threads and one request at a time. Two passes in reverse order relative to each other. Each new server warmed up before generating 16 tokens from the same 31-token prompt without prompt caching. Peak resident memory in MiB includes mapped pages. Times cover the uncached request. The measurements share the machine with other jobs.
+
+| Model | Parameters | File bytes | Peak 1 | Peak 2 | Seconds 1 | Seconds 2 |
+|---|---:|---:|---:|---:|---:|---:|
+| First 3.22B export | 3,221,978,112 | 2,143,632,288 | 3,050.3 | 3,050.2 | 2.595 | 2.106 |
+| Mixed · 5120 | 2,447,539,200 | 1,552,260,000 | 2,147.5 | 2,147.5 | 1.869 | 1.983 |
+| Contrast · 5120 | 2,447,539,200 | 1,552,260,000 | 2,147.5 | 2,147.5 | 1.751 | 1.806 |
+| Unrelated · 5120 | 2,447,539,200 | 1,552,260,000 | 2,147.5 | 2,147.5 | 1.989 | 1.752 |
+| Mixed · 3072 | 1,956,805,632 | 1,255,136,160 | 1,863.5 | 1,863.4 | 1.671 | 1.329 |
+
+### Do the smaller files preserve both parts of a route instruction?
+
+These 24 families of letter tables each ask for three starts at four depths. The 120B teacher and standalone students receive the same questions. Match teacher answers within the same reply limit. The direct calls use 24 tokens. The deliberating runs use 768 tokens and different instructions for the reply. All starts requires three correct answers at the same depth.
+
+| Model | Limit | Exact /288 | Two /72 | Four /72 | Five /72 | Six /72 | All starts /96 | Teacher kept | Teacher missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 24 | 138 | 61 | 27 | 27 | 23 | 15 | 138 | 0 |
+| First 3.22B export | 24 | 81 | 50 | 7 | 2 | 22 | 6 | 57 | 81 |
+| Mixed · 5120 | 24 | 45 | 18 | 7 | 3 | 17 | 1 | 25 | 113 |
+| Contrast · 5120 | 24 | 68 | 23 | 10 | 7 | 28 | 0 | 41 | 97 |
+| Unrelated · 5120 | 24 | 91 | 34 | 18 | 11 | 28 | 2 | 58 | 80 |
+| Mixed · 3072 | 24 | 12 | 0 | 3 | 0 | 9 | 0 | 9 | 129 |
+
+A trio requires three correct answers on the same tables with separate changes to start and depth. Four requires the combined change as well. These sets overlap. Families counts distinct families with at least one successful trio. Kept and missed follow the exact same trios, with the 3.22B source or 120B teacher at the same limit.
+
+| Model | Limit | Families /24 | Trios /1,728 | Source kept | Teacher kept | Teacher missed | Four /432 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 24 | 22 | 152 | – | 152 | 0 | 9 |
+| First 3.22B export | 24 | 19 | 32 | 32 | 10 | 142 | 0 |
+| Mixed · 5120 | 24 | 3 | 8 | 0 | 6 | 146 | 1 |
+| Contrast · 5120 | 24 | 10 | 15 | 0 | 3 | 149 | 0 |
+| Unrelated · 5120 | 24 | 12 | 35 | 1 | 10 | 142 | 1 |
+| Mixed · 3072 | 24 | 0 | 0 | 0 | 0 | 152 | 0 |
+
+Changes in exact answers compare the second file with the first. Positive changes favor the second. Exploratory 95% intervals resample 24 whole families 2,000 times.
+
+| Limit | From | To | Kept | Lost | Gained | Families improved /24 | Net pp | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 24 | First 3.22B export | Contrast · 5120 | 29 | 52 | 39 | 3 | -4.51 | -8.68 to -0.35 |
+| 24 | First 3.22B export | Unrelated · 5120 | 38 | 43 | 53 | 12 | +3.47 | -2.78 to +9.72 |
+| 24 | Mixed · 5120 | Contrast · 5120 | 34 | 11 | 34 | 17 | +7.99 | +4.17 to +11.46 |
+| 24 | Unrelated · 5120 | Contrast · 5120 | 55 | 36 | 13 | 3 | -7.99 | -11.81 to -4.17 |
+
 ### Can the narrower files still use tools?
 
 Compare the 3.22B source with each standalone Q4 export at 24 tokens per call. Read supplies the evidence, while each search condition requires independent tool use.
@@ -1487,6 +1578,16 @@ Compare the 3.22B source with each standalone Q4 export at 24 tokens per call. R
 | Mixed · 5120 | Search | 0 | 0 | 0 | 0 | 0 |
 | Mixed · 5120 | Search with example | 0 | 0 | 0 | 0 | 0 |
 | Mixed · 5120 | Short pairs | 4 | 5 | 4 | 0 | 1 |
+| Contrast · 5120 | Routes | 81 | 68 | 29 | 52 | 39 |
+| Contrast · 5120 | Read | 13 | 12 | 7 | 6 | 5 |
+| Contrast · 5120 | Search | 0 | 0 | 0 | 0 | 0 |
+| Contrast · 5120 | Search with example | 0 | 0 | 0 | 0 | 0 |
+| Contrast · 5120 | Short pairs | 4 | 5 | 4 | 0 | 1 |
+| Unrelated · 5120 | Routes | 81 | 91 | 38 | 43 | 53 |
+| Unrelated · 5120 | Read | 13 | 12 | 7 | 6 | 5 |
+| Unrelated · 5120 | Search | 0 | 0 | 0 | 0 | 0 |
+| Unrelated · 5120 | Search with example | 0 | 0 | 0 | 0 | 0 |
+| Unrelated · 5120 | Short pairs | 4 | 5 | 4 | 0 | 1 |
 
 ## Why do logic decisions still fail?
 
@@ -1540,6 +1641,42 @@ The following rank-eight updates passed the training and source rollback checks.
 | 1.96B | paired | 48 | 48 | 12 | 21, 0, 22, 2 |
 | 1.96B | salvage | 72 | 72 | 18 | 21, 0, 22, 2 |
 | 1.96B | repeat | 48 | 72 | 18 | 21, 0, 22, 2 |
+
+### Did the physical weight change spare unrelated inputs?
+
+Each row has passed independent reload and rollback. Norm is the total Frobenius norm after BF16 rounding. Spill is the average relative output change at the four projections on the protected inputs. Total variation measures next-token changes at the end of each prompt, first on the protected inputs and then on separate examples. Small changes alone cannot establish that answers survived.
+
+| Source | Edit | Fit groups | Norm | Spill | Protected | Separate |
+|---|---|---:|---:|---:|---:|---:|
+| 3.22B | paired | 12 | 1.0709 | 0.208033 | 0.29409 | 0.29448 |
+| 1.96B | paired | 12 | 0.7043 | 0.099674 | 0.11439 | 0.13232 |
+
+### Can the reloaded student reverse only the right decisions?
+
+Direct gets 24 tokens. Reserve gets the same 768-token cap as the teacher with an answer deadline. No demonstrations, tools or candidate masks are used. Missed counts complete groups solved by the teacher alone. Seconds cover generation on the 96 questions and MiB sums the reported Q4 model, compute and cache buffers.
+
+| Size | Edit | Mode | Bytes | MiB | Seconds | Right /96 | Flip /24 | Stable /24 | Both /24 | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B | original | direct | 2,143,632,288 | 3,961 | 1.8 | 20 | 3 | 3 | 0 | 13 |
+| 3.22B | paired | direct | 2,143,632,288 | 3,961 | 1.8 | 32 | 3 | 6 | 0 | 13 |
+| 1.96B | original | direct | 1,255,136,160 | 3,097 | 1.3 | 21 | 1 | 5 | 0 | 13 |
+| 1.96B | paired | direct | 1,255,136,160 | 3,097 | 1.3 | 29 | 1 | 6 | 0 | 13 |
+
+At each size and budget we match individual correct replies against the original. Gains in the last three columns use the six groups of related clue structures. Intervals resample those groups 2,000 times and are exploratory. A uniform guess among the four letters would average 24 of 96 replies.
+
+| Size | Edit | Mode | Kept | Lost | New | Groups improved /6 | Net pp | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 3.22B | paired | direct | 7 | 13 | 25 | 4 | +12.50 | -6.25 to +31.25 |
+| 1.96B | paired | direct | 10 | 11 | 19 | 4 | +8.33 | -5.21 to +18.75 |
+
+### Where does the weight edit change the decision?
+
+We replay the edit on the 72 replication prompts with all 16 combinations of positions. Right counts first tokens, using the whole vocabulary. All four counts groups with four correct first tokens. Delta is the change in the difference between the model’s response to the relevant clue and its response to the same clue under the stable condition. The last four columns allocate this change by averaging over every order of enabling the four sets of positions. The separately reloaded weights must reproduce all final logits under the complete intervention.
+
+| Student | Edit | Prior /72 | Right /72 | Prior /18 | All four /18 | Delta | Letter | Count | End | Other |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B | paired | 20.0 | 18.0 | 0.0 | 0.0 | +0.0625 | +0.0006 | +0.0061 | +0.0156 | +0.0402 |
+| 1.96B | paired | 14.0 | 15.0 | 0.0 | 0.0 | -0.1181 | +0.0087 | -0.0029 | +0.0012 | -0.1250 |
 
 ### When does the model have a usable answer?
 
@@ -3642,6 +3779,8 @@ Each model runs from its Q4 file. Local function and Reference states are refits
 | Generated · 3072 | 1,255,136,160 | 2,473 | 17 | 2 | 0 | – | – | 0 | 0 | 2 |
 | Mixed · 5120 | 1,552,260,000 | 2,761 | 45 | 5 | 0 | – | – | 0 | 0 | 12 |
 | Mixed · 3072 | 1,255,136,160 | 2,473 | 12 | 2 | 0 | 0 | 0 | 0 | 0 | 3 |
+| Contrast · 5120 | 1,552,260,000 | 2,761 | 68 | 5 | 0 | – | – | 0 | 0 | 12 |
+| Unrelated · 5120 | 1,552,260,000 | 2,761 | 91 | 5 | 0 | – | – | 0 | 0 | 12 |
 | Local function · 3072 | 1,255,136,160 | 2,473 | 18 | 1 | 0 | – | – | 0 | 0 | 7 |
 | Reference states · 3072 | 1,255,136,160 | 2,473 | 13 | 2 | 0 | – | – | 0 | 0 | 4 |
 
@@ -3657,6 +3796,8 @@ Match each case by ID under the same short limits on both Q4 files. For each tes
 | First 3.22B export | Generated · 3072 | 9 | 72 | 8 | 2 | 11 | 0 | 0 | 4 | 2 |
 | First 3.22B export | Mixed · 5120 | 17 | 64 | 28 | 7 | 6 | 5 | 4 | 0 | 1 |
 | First 3.22B export | Mixed · 3072 | 4 | 77 | 8 | 3 | 10 | 0 | 1 | 3 | 1 |
+| First 3.22B export | Contrast · 5120 | 29 | 52 | 39 | 7 | 6 | 5 | 4 | 0 | 1 |
+| First 3.22B export | Unrelated · 5120 | 38 | 43 | 53 | 7 | 6 | 5 | 4 | 0 | 1 |
 | First 3.22B export | Local function · 3072 | 6 | 75 | 12 | 7 | 6 | 0 | 0 | 4 | 1 |
 | Mixed · 3072 | Local function · 3072 | 10 | 2 | 8 | 3 | 0 | 4 | 1 | 1 | 0 |
 | First 3.22B export | Reference states · 3072 | 4 | 77 | 9 | 4 | 9 | 0 | 1 | 3 | 1 |

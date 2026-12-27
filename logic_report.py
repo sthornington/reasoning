@@ -205,12 +205,40 @@ def report():
     return output + deployments() + position_report() + policy_report()
 
 
+def decision_change(original, edited):
+    from condition_report import interval
+
+    qs = g.panel("test")
+    by_structure = {k: [] for k in g.COUNTS}
+    if not (original | edited) <= {q.uid for q in qs}:
+        raise ValueError("Unknown decision")
+    for i in range(0, len(qs), 4):
+        scores = by_structure[qs[i].need, qs[i + 2].need]
+        scores.extend(
+            100 * (int(q.uid in edited) - int(q.uid in original))
+            for q in qs[i : i + 4]
+        )
+    if any(len(v) != g.SPLITS["test"] * 4 for v in by_structure.values()):
+        raise ValueError("Unbalanced decision changes")
+    shifts = [mean(v) for v in by_structure.values()]
+    return [
+        len(original & edited),
+        len(original - edited),
+        len(edited - original),
+        sum(x > 0 for x in shifts),
+        f"{mean(shifts):+.2f}",
+        interval(shifts),
+    ]
+
+
 def deployments():
     import logic_deploy as d
     from followups import wins
 
     edits = []
     measures = []
+    changes = []
+    initial = {}
     regressions = []
     targets = []
     if teacher.DONE.is_file():
@@ -255,6 +283,26 @@ def deployments():
                     continue
                 record = read(file)
                 counts = d.checked(record, d.spec(role, variant, policy))
+                solved = {
+                    uid
+                    for q, (uid, answer, _, finished) in zip(
+                        g.panel("test"), record["rows"], strict=True
+                    )
+                    if finished and answer == q.gold
+                }
+                if len(solved) != counts["right"]:
+                    raise ValueError("Inconsistent score")
+                if variant == "original":
+                    initial[role, policy] = solved
+                elif (role, policy) in initial:
+                    changes.append(
+                        row(
+                            NAMES[role],
+                            variant,
+                            policy,
+                            *decision_change(initial[role, policy], solved),
+                        )
+                    )
                 measures.append(
                     row(
                         NAMES[role],
@@ -299,6 +347,15 @@ def deployments():
             "| Size | Edit | Mode | Bytes | MiB | Seconds | Right /96 | Flip /24 | Stable /24 | Both /24 | Missed |",
             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
             *measures,
+            "",
+        ]
+    if changes:
+        out += [
+            "At each size and budget we match individual correct replies against the original. Gains in the last three columns use the six groups of related clue structures. Intervals resample those groups 2,000 times and are exploratory. A uniform guess among the four letters would average 24 of 96 replies.",
+            "",
+            "| Size | Edit | Mode | Kept | Lost | New | Groups improved /6 | Net pp | 95% interval |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|",
+            *changes,
             "",
         ]
     if regressions:

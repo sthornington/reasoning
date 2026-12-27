@@ -10,6 +10,25 @@ On 32 new pairs, matching the changes reduced the error at sensitive positions b
 
 We verified that the temporary activation intervention reproduced the reloaded model’s scores and that removing it restored the source. On a [separate set of 16 pairs](reports/cognition.md#does-the-effect-depend-on-which-layers-we-replace), matching gave worse predictions than the unrelated control at the end of the question on 15 pairs. No pair improved at both the end of the question and the end of the supplied work. These measurements use supplied work from the 3.22B source. The goal remains independent performance against the 120B teacher.
 
+### Did the smaller files retain the same correct answers?
+
+All three [standalone Q4 files](reports/cognition.md#what-does-a-narrower-file-cost-to-run) occupy 1,552,260,000 bytes, 27.59% below the 3.22B source. On three GB10 CPU threads the peak resident memory fell from 3,050 MiB to 2,148 MiB, down 29.6%. Generating 16 tokens after the same uncached prompt took 2.60 and 2.11 seconds for the source, 1.75 and 1.81 seconds with matched changes, and 1.99 and 1.75 seconds with unrelated changes. Two runs per model under concurrent load give limited timing evidence.
+
+On [288 routing questions](reports/cognition.md#do-the-smaller-files-preserve-both-parts-of-a-route-instruction), each model had 24 tokens. A trio requires three correct answers to closely related questions. One changes only the starting letter and one changes only the stopping point. There are 24 independent families. The trios overlap.
+
+| File | Correct | Source successes retained /81 | Teacher successes retained /138 | Trios solved | Source trios retained /32 | Teacher trios retained /152 |
+|---|---:|---:|---:|---:|---:|---:|
+| 3.22B source | 81 | 81 | 57 | 32 | 32 | 10 |
+| 2.45B earlier fit | 45 | 17 | 25 | 8 | 0 | 6 |
+| 2.45B matched changes | 68 | 29 | 41 | 15 | 0 | 3 |
+| 2.45B unrelated changes | 91 | 38 | 58 | 35 | 1 | 10 |
+
+Matching improved accuracy by 7.99 percentage points against the earlier fit but reduced it by 7.99 points against unrelated changes. Only three of the 24 families improved against the latter. Its exploratory 95% interval ran from −11.81 to −4.17 points, resampling whole families. The unrelated control gained 3.47 points against the source, with an interval from −2.78 to +9.72.
+
+**The highest total concealed a loss of 31 of 32 successful trios.** The unrelated control covered 12 families with at least one successful trio, down from 19 for the source. Its higher total gives little evidence for preserving the original decisions. With a separate 768-token deliberation budget the teacher solved all 288 questions. The long test compares the students at that same limit.
+
+On the separate [research tasks](reports/cognition.md#can-the-narrower-files-still-use-tools) with evidence supplied, each 2.45B file retained seven of 13 source successes, lost six and gained five. Neither the source nor these smaller files completed an independent search under the 24-token limit.
+
 ## How much usable supervision did the 120B teacher give us?
 
 The [120B deduction test](reports/cognition.md#does-the-120b-teacher-solve-the-controls) asks when changing a single clue should change a decision and when it should leave the decision alone. Each group requires four correct answers. With 768 tokens per question the teacher solved 67 of 96 new questions and 13 of 24 complete groups. It answered every finished question correctly. The other 29 timed out.
@@ -17,6 +36,15 @@ The [120B deduction test](reports/cognition.md#does-the-120b-teacher-solve-the-c
 On the separate training split, 98 of 192 questions finished, including 12 complete groups. We can use 48 decisions from complete groups or [recover another 24](ACTIVATIONS.md#can-unfinished-teacher-groups-still-supply-useful-pairs) by keeping complete pairs from partial groups. All 72 answers came from the teacher. A matched control repeats 24 decisions that were already in the complete groups. The answer key would have given exactly the same labels on the complete groups, so we cannot isolate a benefit of teacher imitation from that comparison.
 
 We trained all three variants on both student sizes. All six rank-eight fits passed checks that the original weights stayed unchanged. Retention must be measured separately after merging and exporting the edited weights.
+
+We [reloaded the first paired edit at each size](reports/cognition.md#can-the-reloaded-student-reverse-only-the-right-decisions) and scored unseen clue structures with 24 tokens per reply. Each group requires a pair where a clue must reverse the decision and a pair where the same change must leave it alone.
+
+| Size | Before /96 | Edited /96 | Kept | Lost | New | Reversals /24 | Stable /24 | Complete /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B | 20 | 32 | 7 | 13 | 25 | 3 | 6 | 0 |
+| 1.96B | 21 | 29 | 10 | 11 | 19 | 1 | 6 | 0 |
+
+The edit improved individual answers in four of six structural groups at each size. The exploratory 95% interval on the change was −6.25 to +31.25 percentage points for 3.22B and −5.21 to +18.75 for 1.96B. Neither edited file solved a complete group. The longer trials give each student the same 768-token limit used for the teacher.
 
 ## Can corrections fit inside a smaller deployment?
 
@@ -80,7 +108,7 @@ We then [let each layer choose its own order](ACTIVATIONS.md#should-every-layer-
 
 The reconstruction gave 16 correct first tokens out of 180 against nine for aligned Q2, 13 for minimizing total output error and seven after shuffling assignments. The proposed edit kept eight, lost one and added eight. Fifteen of its 16 successes came at six steps. No policy solved a complete three-start group. The scores use weights decoded into BF16 and must be checked separately on the exported files.
 
-The exported layer-by-layer order gave 17 correct CPU answers on the repeated panel against ten for aligned Q2. It retained eight, lost two and gained nine. It kept eight of 39 Q4 successes. Sixteen successes came at six steps. It lost every Q4 set that required both instructions.
+The exported layer-by-layer order gave 17 correct CPU answers on the repeated panel against ten for aligned Q2. It retained eight, lost two and gained nine. It kept eight of 39 Q4 successes. Sixteen successes came at six steps. It lost every Q4 set that required both instructions. The two control exports scored 11 for minimizing total output error and five after shuffling assignments.
 
 On the [separate GPU test](reports/cognition.md#how-much-survives-deployment), sorting every layer by activation energy scored 76 of 288 routes against 73 for aligned Q2. It lost 32 aligned successes and added 35. Reading with the evidence supplied fell from 20 of 24 to 12, losing eight and gaining none. Grouping similar output weights scored 49 routes and 19 reading tasks. Neither order solved an independent research task with the short deadline.
 

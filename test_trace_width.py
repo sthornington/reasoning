@@ -126,7 +126,8 @@ class TraceWidths(unittest.TestCase):
         import long_routes as route
 
         trials = list(route.jobs())
-        self.assertEqual(len(trials), 5)
+        self.assertEqual(len(trials), 8)
+        self.assertLessEqual({"mixed_5120", *w.CONTRAST}, set(route.ARMS))
         self.assertEqual(len(set(route.prompts())), 288)
         self.assertEqual(route.pr.MODES[route.MODE], 768)
         for arm, task in zip(route.ARMS, trials[1:], strict=True):

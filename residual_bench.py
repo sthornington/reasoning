@@ -25,11 +25,18 @@ PROMPT = (
 
 
 def spec():
+    return setup({k: cpu.plan(k, "fresh")["model"]["sha256"] for k in ORDER})
+
+
+def setup(files):
+    keys = list(files)
+    if not keys or len(set(files.values())) != len(keys):
+        raise ValueError("Missing or duplicate benchmark inputs")
     return {
-        "files": {k: cpu.plan(k, "fresh")["model"]["sha256"] for k in ORDER},
+        "files": files,
         "server": checksum(BINS / "llama-server"),
         "threads": 3,
-        "sequence": SEQUENCE,
+        "sequence": keys + keys[::-1],
         "prompt": digest(PROMPT),
         "output": LIMIT,
         "version": 1,
@@ -47,14 +54,15 @@ def peak(pid):
 
 def checked(data, meta, partial=False):
     rows = data["rows"]
+    sequence = meta["sequence"]
     if (
         data["spec"] != meta
         or data["digest"] != digest(rows)
-        or len(rows) > len(SEQUENCE)
-        or (not partial and len(rows) != len(SEQUENCE))
+        or len(rows) > len(sequence)
+        or (not partial and len(rows) != len(sequence))
     ):
         raise ValueError("Unverified runtime")
-    for k, row in zip(SEQUENCE, rows):
+    for k, row in zip(sequence, rows):
         if (
             row["file"] != k
             or row["input"] != rows[0]["input"]
@@ -69,19 +77,19 @@ def checked(data, meta, partial=False):
     return rows
 
 
-def run():
+def run_suite(info, destination, resolve):
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         raise ValueError("Requires CPU only")
-    info = spec()
-    tmp = DEST.with_suffix(".partial")
+    tmp = destination.with_suffix(".partial")
     rows = checked(read(tmp), info, True) if tmp.exists() else []
-    for i in range(len(rows), len(SEQUENCE)):
-        k = SEQUENCE[i]
-        model = cpu.model(k)
+    sequence = info["sequence"]
+    for i in range(len(rows), len(sequence)):
+        k = sequence[i]
+        model = resolve(k)
         if checksum(model) != info["files"][k]:
             raise ValueError("Changed model")
         with (
-            (r.ROOT / f"cpu-{i}.log").open("w") as log,
+            (destination.parent / f"cpu-{i}.log").open("w") as log,
             server(
                 model,
                 str(BINS / "llama-server"),
@@ -128,7 +136,11 @@ def run():
         write(tmp, data)
         print("Verified", k, round(elapsed, 2), rows[-1]["peak"], flush=True)
     checked(read(tmp), info)
-    tmp.replace(DEST)
+    tmp.replace(destination)
+
+
+def run():
+    run_suite(spec(), DEST, cpu.model)
 
 
 if __name__ == "__main__":

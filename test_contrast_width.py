@@ -80,3 +80,53 @@ class PreserveContrast(unittest.TestCase):
         self.assertRaises(ValueError, report.paired_change, before, after[:-1])
         after[3] = [1, 1, 1, 0]
         self.assertRaises(ValueError, report.paired_change, before, after)
+
+    def test_joint_check_four_depths(self):
+        import long_routes as lr
+        from bit_cpu_report import joint_grid
+
+        qs = lr.panel(lr.FINAL)
+        levels = (2, 4, 5, 6)
+        all_right = joint_grid([True] * len(qs), qs, levels)
+        self.assertEqual(tuple(map(len, all_right)), (1728, 432))
+        single_start = [i % 3 == 0 for i in range(len(qs))]
+        self.assertEqual(joint_grid(single_start, qs, levels), (set(), set()))
+        self.assertRaises(ValueError, joint_grid, single_start, qs, (2, 4, 6, 5))
+        self.assertRaises(ValueError, joint_grid, single_start[:-1], qs, levels)
+
+    def test_controlled_benchmark(self):
+        import residual_bench as b
+
+        meta = b.setup({"a": "1", "b": "2"})
+        self.assertEqual(meta["sequence"], ["a", "b", "b", "a"])
+        self.assertRaises(ValueError, b.setup, {"a": "1", "b": "1"})
+        rows = [
+            {
+                "file": k,
+                "input": "prompt",
+                "seconds": 1,
+                "peak": 2300,
+                "count": 20,
+                "generated": b.LIMIT,
+            }
+            for k in meta["sequence"]
+        ]
+
+        def record():
+            return {"rows": rows, "digest": b.digest(rows), "spec": meta}
+
+        self.assertEqual(b.checked(record(), meta), rows)
+        rows[3]["input"] = "changed"
+        self.assertRaises(ValueError, b.checked, record(), meta)
+        rows.pop()
+        self.assertRaises(ValueError, b.checked, record(), meta)
+
+    def test_route_intervals_group_by_table(self):
+        import contrast_report as r
+        import long_routes as lr
+
+        qs = lr.panel(lr.FINAL)
+        ids = {q.uid for q in qs}
+        self.assertEqual(r.route_change(qs, set(), ids)[:5], (0, 0, 288, 24, "+100.00"))
+        self.assertEqual(r.route_change(qs, ids, set())[:5], (0, 288, 0, 0, "-100.00"))
+        self.assertRaises(ValueError, r.route_change, qs, ids, {"absent"})

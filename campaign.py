@@ -684,6 +684,15 @@ def plan():
                                     (r, "reserve") for r in live_reserve.NARROW
                                 )
                             )
+                            route_deadlines = list(long_routes.jobs())
+                            route_priority = {
+                                "route-long-inputs",
+                                "route-long-source",
+                                *("route-long-" + k for k in contrast_width.STUDIES),
+                            }
+                            fixed.extend(
+                                j for j in route_deadlines if j.key in route_priority
+                            )
                             fixed.extend(
                                 j
                                 for j in repairs
@@ -722,7 +731,9 @@ def plan():
                                 if j.key.startswith("trace-long-")
                                 and j.key != baseline_long
                             )
-                            fixed.extend(long_routes.jobs())
+                            fixed.extend(
+                                j for j in route_deadlines if j.key not in route_priority
+                            )
                             fixed.extend(j for j in policies if j.key not in ordering)
                             fixed.extend(j for j in logic if j.key not in early_logic)
                             fixed.extend(deadline_extension.jobs())

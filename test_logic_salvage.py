@@ -53,7 +53,8 @@ class RecoverLabels(unittest.TestCase):
         ]
 
         def check():
-            return b.checked({"rows": rows, "spec": {}, "digest": digest(rows)}, {})
+            spec = {"sequence": b.SEQUENCE}
+            return b.checked({"rows": rows, "spec": spec, "digest": digest(rows)}, spec)
 
         self.assertEqual(rows, check())
         rows[-1]["input"] = "different"
@@ -66,3 +67,13 @@ class RecoverLabels(unittest.TestCase):
         rows.pop()
         with self.assertRaises(ValueError):
             check()
+
+    def test_changes_compare_the_same_questions(self):
+        from logic_report import decision_change
+
+        qs = [q.uid for q in f.g.panel("test")]
+        self.assertEqual(decision_change(set(), set(qs))[:5], [0, 0, 96, 6, "+100.00"])
+        self.assertEqual(
+            decision_change(set(qs[::2]), set(qs[1::2]))[:5], [0, 48, 48, 0, "+0.00"]
+        )
+        self.assertRaises(ValueError, decision_change, set(), {"invalid"})
