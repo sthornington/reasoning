@@ -18,7 +18,12 @@ class ChannelDeployment(unittest.TestCase):
         self.assertTrue(torch.equal(x, gate[ids[0]]))
         self.assertTrue(torch.equal(y, x * 2))
         self.assertTrue(torch.equal(z, x.T))
-        x1, y1, z1 = d.project(source, [gram], ids, True)[0]
+        x1, y1, z1 = d.project(
+            source,
+            [d.base.core.recover(source[0][2], gram, ids[0], d.rank.RIDGE)],
+            ids,
+            True,
+        )[0]
         self.assertTrue(torch.equal(x, x1))
         self.assertTrue(torch.equal(y, y1))
         self.assertFalse(torch.equal(z, z1))

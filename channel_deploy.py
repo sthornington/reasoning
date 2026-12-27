@@ -3,6 +3,7 @@
 import hashlib
 
 import channel_rank as rank
+import channel_replay as replay
 from binding_portable import checksum
 from inquiry import write
 from skills_probe import digest
@@ -37,17 +38,18 @@ def spec():
     return {
         **cfg,
         "ranked": read(rank.DONE)["digest"],
+        "replayed": read(replay.DONE)["digest"],
         "library": checksum(b.f.o.LIB),
         "arms": digest(ARMS),
     }
 
 
-def project(original, grams, keep, refit):
+def project(original, saved, keep, refit):
     import torch
 
     result = []
-    for (x, y, z), ids, gram in zip(original, keep, grams, strict=True):
-        down = base.core.recover(z, gram, ids, rank.RIDGE if refit else None)
+    for (x, y, z), ids, corrected in zip(original, keep, saved, strict=True):
+        down = corrected if refit else z.index_select(1, ids)
         if not torch.isfinite(down).all():
             raise ValueError("Nonfinite weights")
         result.append((x.index_select(0, ids), y.index_select(0, ids), down))
@@ -116,14 +118,12 @@ def export(g, parent, cfg, k, keep, edited):
 def build():
     import torch
 
-    expected = rank.checked()
+    replication = replay.checked()
+    expected = {k: v["trial"] for k, v in replication.items()}
     cfg = spec()
     with s.focus.deployed() as (engine, g):
         parent = g.GGUFReader(str(s.n.path(s.SOURCE)))
         panels = base.batches(engine.tok)
-        fit = [s.n.transfer.encode(engine.tok, x) for x in s.calibration()[0]]
-        grams = [torch.zeros(b.WIDTH, b.WIDTH, device="cuda") for _ in range(rank.N)]
-        order = rank.orders(*s.measure(engine, fit, block=1, grams=grams))
         with torch.no_grad():
             raw = base.logits(engine, panels)
             if base.measurements(raw, panels) != read(s.DONE)["data"]["base"]:
@@ -131,7 +131,7 @@ def build():
             original = base.core.remember(engine)
             files = {}
             for k, (key, refit) in ARMS.items():
-                ids = rank.arrange(order, key)
+                ids, saved = replay.frozen(key, replication[key], "cuda")
                 if digest(ids.cpu().tolist()) != expected[key]["order"]:
                     raise ValueError("Different sorting plan")
                 keep = ids[:, : s.WIDTH]
@@ -151,7 +151,7 @@ def build():
                     ):
                         raise ValueError("Stale resume")
                 else:
-                    edited = project(original, grams, keep, refit)
+                    edited = project(original, saved, keep, refit)
                     trial = rank.run_at(engine, panels, original, raw, edited)
                     if trial["scores"] != before:
                         raise ValueError("Unreplicated edit")
@@ -199,7 +199,10 @@ def jobs():
     from campaign import Work
 
     yield Work(
-        "channel-rank-deploy", DONE, ("./torch-run", "channel_deploy.py"), (rank.DONE,)
+        "channel-rank-deploy",
+        DONE,
+        ("./torch-run", "channel_deploy.py"),
+        (replay.DONE,),
     )
     for k in FILES:
         yield from s.trials(k, DONE, s.SOURCE)

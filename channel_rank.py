@@ -113,7 +113,7 @@ def arrange(order, key):
     return ids
 
 
-def test_arm(engine, panels, raw, grams, order, key, held):
+def test_arm(engine, panels, raw, grams, order, key, held, *, persist=None):
     import torch
 
     original = base.core.remember(engine)
@@ -143,6 +143,8 @@ def test_arm(engine, panels, raw, grams, order, key, held):
             raise ValueError("Nonfinite correction")
         corrected.append((gate, up, down))
     repaired = run_at(engine, panels, original, raw, corrected)
+    if persist is not None:
+        persist(key, ids, corrected)
     print(key, full["difference"], flush=True)
     return {
         "order": digest(ids.cpu().tolist()),

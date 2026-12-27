@@ -1938,6 +1938,19 @@ These independent 24-token responses compare each file to the trained Q4 parent.
 | Activation energy | Search with example | 0 | 0 | 0 | 0 | 0 | 3,066 | 6.10 |
 | Activation energy | Short pairs | 6 | 6 | 5 | 1 | 1 | 3,066 | 6.10 |
 
+The separate live reasoning panel gives 768 tokens per answer. Missed counts teacher successes missing after compression.
+
+| Order | Skill | Parent | After | Kept | Lost | New | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Original order | balance | 16 | 16 | 16 | 0 | 0 | 0 |
+| Original order | order | 13 | 13 | 13 | 0 | 0 | 3 |
+| Original order | grid | 15 | 16 | 15 | 0 | 1 | 0 |
+| Original order | evidence | 14 | 15 | 13 | 1 | 2 | 1 |
+| Original order | logic | 0 | 0 | 0 | 0 | 0 | 14 |
+| Original order | riddle | 4 | 1 | 1 | 3 | 0 | 13 |
+| Original order | rule | 5 | 4 | 4 | 1 | 0 | 1 |
+| Original order | game | 16 | 16 | 12 | 4 | 4 | 8 |
+
 ## Can three-bit weights preserve a changed decision?
 
 Take the trained Q4 file as the reference. [Adjust signed levels](ACTIVATIONS.md#can-we-change-individual-three-bit-values-to-preserve-a-decision) in the sorted Q3_K projections. The number of parameters, all scales and all unrelated weights stay fixed. All three fits use the same inputs. Output fit minimizes the projection error on each input. Changed input adds the error on the difference between matched inputs. Unrelated pairs uses deliberately mismatched differences.
@@ -4070,8 +4083,8 @@ For each policy, count paired successes out of 112 and wins out of 24. Lost and 
 | 120B teacher | games | – | 0 | – | – | 24 | – | – | 0 |
 | Trained Q4 before reordering | pairs | – | 5 | – | – | 67 | – | – | 31 |
 | Trained Q4 before reordering | games | – | 1 | – | – | 16 | – | – | 8 |
-| Uncut Q3 original order | pairs | Trained Q4 before reordering | 5 | 1 | 1 | – | – | – | – |
-| Uncut Q3 original order | games | Trained Q4 before reordering | 1 | 0 | 0 | – | – | – | – |
+| Uncut Q3 original order | pairs | Trained Q4 before reordering | 5 | 1 | 1 | 65 | 5 | 3 | 32 |
+| Uncut Q3 original order | games | Trained Q4 before reordering | 1 | 0 | 0 | 16 | 4 | 4 | 8 |
 | Uncut Q3 nineteen | pairs | Trained Q4 before reordering | 7 | 1 | 3 | – | – | – | – |
 | Uncut Q3 nineteen | games | Trained Q4 before reordering | 0 | 1 | 0 | – | – | – | – |
 | Uncut Q3 all sorted | pairs | Trained Q4 before reordering | 6 | 1 | 2 | – | – | – | – |

@@ -1036,7 +1036,11 @@ Next use the original activations on unpadded training positions to fit a linear
 
 ## Can we deploy the individually sorted models?
 
-Recreate the selections from the same parent and the same 144 calibration replies. Check the full order digest in every layer together and require identical pre-encoding probe measurements to the original experiment. Build seven independent 2.08B files at 1,254,497,184 bytes each. Include the two individual rankings, each with and without the output refit. Include both whole-group selections and the seeded random permutation with the output refit. The earlier whole-group exports serve as their unrefitted controls.
+The first attempt to recompute the answer sensitivity order from the original parent and the same 144 calibration replies failed the order digest check. Stop that attempt. Retain the original results separately and treat a repeat as a new experiment.
+
+Repeat the calibration twice. Use the first repeat for every intervention regardless of the second result. Count positions that change, the largest rank shift and how many channels move across the cut. Compare the complete ranking against the original digest. Repeat the masking, physical narrowing and output refits on all five orders and report both sets of probe scores. Save the exact indices and fitted matrices privately. Read back those same tensors, check their digests and require the same measurements as the repeated intervention before encoding.
+
+Build seven independent 2.08B files at 1,254,497,184 bytes each. Include the two individual rankings, each with and without the output refit. Include both whole-group selections and the seeded random permutation with the output refit. The earlier whole-group exports serve as their unrefitted controls.
 
 Copy the original quantized gate and input rows in the retained order. Re-encode the output columns with the same Q3_K encoder for every new file. Check the exact header, parameter count, file length and each stored tensor against the bytes written. Reload to check the decoded gate and input values and measure lookup pairs and rule responses again. Verify rollback. A new file can lose output precision when its columns change neighbors.
 

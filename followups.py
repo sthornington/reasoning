@@ -71,6 +71,7 @@ def screen():
     from card_practice import report as identity_refit
     from channel_deploy import report as encoded_orders
     from channel_rank import report as ordered_channels
+    from channel_replay import report as replicate_order
     from choice_report import report as source_selection
     from code_report import report as projection_codes
     from contrast_report import report as matched_narrowing
@@ -294,6 +295,7 @@ def screen():
             *short_comparison(),
             *more_removal(),
             *ordered_channels(),
+            *replicate_order(),
             *encoded_orders(),
             *logic_checks(),
             *route_budgets(),

@@ -16,7 +16,9 @@ Sorting individual channels by their effect on the teacher’s answers preserved
 
 Before any edit, the model got 64 rule tokens, eight complete sets and 24 lookup pairs right. A permutation preserves the computation in exact arithmetic. Here [sorting alone](reports/cognition.md#does-sorting-individual-channels-protect-the-computation) changed the leading token once in 120 probes for sensitivity, twice for random ordering and never for the other three. After the cut, **all five orders scored zero lookup pairs**. We then used activations from 144 training replies to predict the contribution of the removed channels from those we kept. We folded this prediction into the remaining output weights.
 
-After this repair the strongest result on these probes came from keeping whole groups selected by energy. The sensitivity order preserved more rule behavior without repair. These are first-token results on decoded weights in memory. The smaller files below used a different repair. We are testing complete actions in [seven independent exports](ACTIVATIONS.md#can-we-deploy-the-individually-sorted-models).
+After this repair the strongest result on these probes came from keeping whole groups selected by energy. The sensitivity order preserved more rule behavior without repair. These are first-token results on decoded weights in memory. The smaller files below used a different repair.
+
+**The sensitivity ranking did not reproduce exactly on the first attempt to export it.** We stopped before writing the new models. The original run stored a checksum of the order, so we cannot tell which channels moved on that attempt. The [repeat protocol](ACTIVATIONS.md#can-we-deploy-the-individually-sorted-models) measures how many channels cross the cut between repeated passes, saves the measured order and output matrices locally, then checks them again before encoding. The 54 of 72 result above describes the original run.
 
 ## What survived at 1.25 GB?
 
@@ -63,6 +65,10 @@ On the separate [unaided tests](reports/cognition.md#did-the-card-edits-preserve
 The two uncut files in original and fully sorted order won one game each. The other seven files won none. The low starting scores under this deadline limit what the comparison can tell us about reasoning with time to think.
 
 The trained 3.22B Q4 file before reordering solved five pairs and won one game under the short policy. With 768 tokens and a reserved final answer, that same file solved 67 pairs and won 16 games. Of the longer teacher’s 95 successful pairs, it kept 64 and lost 31. It also solved three that the teacher missed. Logic accounted for fourteen of the losses and riddles for ten. This gap was present before the new weight edits.
+
+At 768 tokens the uncut Q3 model in original order solved 65 pairs and won 16 games. It [lost five pairs and gained three](reports/cognition.md#which-reasoning-losses-persist-with-more-time) relative to trained Q4. The identical game scores hide four wins lost and four added. Q3 missed 32 teacher pairs and eight teacher games. Both students solved zero of sixteen logic pairs. The teacher solved fourteen.
+
+This first step lowered file size from 2,143,632,288 to 1,858,489,248 bytes by changing the encoding of feed-forward output weights. It retained all active channels and added padding. The Q3 run used 3,689.8 MiB in GPU buffers against 3,961.4 MiB for Q4. Timed generation calls took 369 and 434 seconds respectively, with different output lengths and game trajectories.
 
 **A second reduction saved another 317,890,560 bytes and broke both first-token tests.** Starting from the refitted original order, we made two 2,079,489,024-parameter files of 1,254,497,184 bytes each. We chose which groups to remove using either [sensitivity to the teacher’s replies or activation energy](reports/cognition.md#can-answer-sensitivity-guide-another-width-reduction). The methods agreed on 144 of the 260 removed groups. On separate training examples, sensitivity predicted about 60% less disturbance than energy. Both files went from 24 correct lookup pairs to zero and from 64 correct rule tokens to zero out of 72. Exact agreement between a temporary intervention and the smaller weights confirms that the files implemented the intended change. It offers no guarantee that the change preserves intelligence.
 

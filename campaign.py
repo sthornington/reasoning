@@ -240,6 +240,7 @@ def plan():
     import channel_deploy
     import channel_order
     import channel_rank
+    import channel_replay
     import code_deploy
     import code_fit
     import command_row
@@ -859,6 +860,7 @@ def plan():
                             fixed.extend(direct_pairs[1:])
                             fixed.extend(second_width.jobs())
                             fixed.append(channel_rank.job())
+                            fixed.append(channel_replay.job())
                             fixed.extend(channel_deploy.jobs())
                             # Recover the 768-token reasoning comparisons before
                             # spending more updates on short catalog responses.
