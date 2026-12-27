@@ -1,6 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-Given up to 768 tokens per answer, the 120B teacher solved all 12 decisions on 14 of 16 projects. The 3.22B parent solved none. Its direct responses picked the right option on 78 of the teacher’s 94 successful comparison prompts, but only 22 also gave the right citation. Deliberation reduced these counts to 62 and 13, with 74 cutoffs across the 192 decisions.
+The 120B teacher with up to 768 tokens and a 2.63B student trained on verified answers with 16 direct tokens each solved 94 of 96 comparisons including citations. They shared 93 successes. Across all 12 decisions per project, the teacher solved 14 of 16 projects and the student solved five, retaining just four of the teacher’s 14. These are reused diagnostic cases.
+
+The smaller model chose an option 27 times when the available report did not apply. It requested a replacement in 21 of 32 cases and abstained in 16 of 32 when out of calls. The deliberating teacher got all 64 right. The [decision breakdown](reports/policy.md#which-individual-decisions-survive) separates reading a report from knowing when to use it.
+
+The 3.22B parent solved none of the projects. Its direct responses picked the right option on 78 of the teacher’s 94 successful comparison prompts, but only 22 also gave the right citation. Deliberation reduced these counts to 62 and 13, with 74 cutoffs across the 192 decisions.
 
 In direct mode the teacher solved none of the 16 projects completely. The comparison changes both mode and token limit. On a separate lookup test, edits at selected attention heads solved 28 of 48 complete groups and edits at random heads solved two. Their independent MCP results were much closer at three and two correct decisions out of 24.
 

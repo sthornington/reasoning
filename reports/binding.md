@@ -372,6 +372,14 @@ The following breakdown uses individual prompts, 80 for Solo and 160 for Choice.
 | Mapped keys · 1917 | Choice | Free | 123 | 5 | 30 | 0 | 1 | 1 |
 | Mapped keys · 1917 | Choice | Prefix | 125 | 5 | 29 | 0 | 0 | 1 |
 
+### Can the model stop only when required?
+
+Each of 48 new groups changes just one format selector. End requires a lookup and name. More also requires the threshold. We reverse which format means which and require both variants. Switch requires all four. Plain uses the ordinary instructions. Read supplies two records and requires the decision, member number and attendance. All requires all six free responses. Miss columns count teacher successes lost. Lost counts complete successes lost from the mapped student.
+
+| Model | End | More | Switch | Plain | Read | All | Miss switch | Miss all | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Mapped keys · 1917 | 1 | 0 | 0 | 25 | 44 | 0 | – | – | – |
+
 ## How much of the edit survives in a portable file?
 
 We convert both the unedited source and arithmetic projection for seed 1917 to GGUF and check the prompt tokens in llama.cpp. The runtime is on the GB10 with 16 slots and 512 tokens per slot. A Mac measurement is still needed. We report the model file alone. Tools and their indexes would add to deployment size.

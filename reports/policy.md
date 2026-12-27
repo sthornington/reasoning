@@ -311,7 +311,7 @@ Independent requires the model to choose and use both MCP tools and cite the car
 
 ## Do more reasoning tokens help?
 
-We rerun 16 complete projects, eight per evaluation set, selected by fixed random seeds after inspecting the first set’s aggregate teacher scores. The comparison balances the direction of the goal and whether the irrelevant report points to the same winner. It changes both the mode and the output cap, from 16 direct tokens to 768 with deliberation. It is a diagnostic on reused prompts. Misses compare against the teacher in the corresponding mode.
+We select 16 complete projects, eight per evaluation set, using fixed random seeds after inspecting the first set’s aggregate teacher scores. The comparison balances the direction of the goal and whether the irrelevant report points to the same winner. We score saved direct responses for every available model. Deliberating rows appear when all 192 new responses are available. Both the mode and output cap change, from 16 direct tokens to 768 with deliberation. This diagnostic reuses prompts. Misses compare against the teacher in the corresponding mode.
 
 | Model and mode | Fetch | Read | Retrieved | Withheld | All | Retrieved missed | Withheld missed | All missed | Cut off / 192 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -319,6 +319,15 @@ We rerun 16 complete projects, eight per evaluation set, selected by fixed rando
 | 120B · deliberating | 16 | 14 | 16 | 16 | 14 | 0 | 0 | 0 | 0 |
 | 3.22B parent · 1917 · direct | 0 | 1 | 0 | 0 | 0 | 2 | 15 | 0 | 0 |
 | 3.22B parent · 1917 · deliberating | 0 | 0 | 0 | 0 | 0 | 16 | 16 | 14 | 74 |
+| 2.63B selected · 1917 · direct | 0 | 0 | 0 | 0 | 0 | 2 | 15 | 0 | 0 |
+| 2.63B even · 1917 · direct | 0 | 0 | 0 | 0 | 0 | 2 | 15 | 0 | 0 |
+| Teacher probabilities · 1917 · direct | 8 | 8 | 0 | 8 | 0 | 2 | 8 | 0 | 0 |
+| Key · 1917 · direct | 10 | 15 | 10 | 10 | 5 | 0 | 6 | 0 | 0 |
+| Within-label shuffle · 1917 · direct | 9 | 9 | 0 | 9 | 0 | 2 | 7 | 0 | 0 |
+| Teacher choice · 1917 · direct | 3 | 15 | 0 | 3 | 0 | 2 | 13 | 0 | 0 |
+| Key, smaller step · 1917 · direct | 9 | 16 | 7 | 9 | 5 | 0 | 7 | 0 | 0 |
+| Probabilities, larger step · 1917 · direct | 8 | 7 | 0 | 8 | 0 | 2 | 8 | 0 | 0 |
+| Combined directions · 1917 · direct | 8 | 14 | 1 | 8 | 1 | 2 | 8 | 0 | 0 |
 
 ### Can the model choose correctly but cite the wrong number?
 
@@ -330,6 +339,15 @@ The first five numbers are out of 96 requests. Finished excludes cutoffs. Winner
 | 120B · deliberating | 96 | 94 | 94 | 0 | 94 | 46 |
 | 3.22B parent · 1917 · direct | 96 | 79 | 30 | 56 | 23 | 32 |
 | 3.22B parent · 1917 · deliberating | 65 | 64 | 14 | 51 | 13 | 19 |
+| 2.63B selected · 1917 · direct | 96 | 61 | 1 | 57 | 1 | 13 |
+| 2.63B even · 1917 · direct | 96 | 72 | 2 | 70 | 2 | 24 |
+| Teacher probabilities · 1917 · direct | 96 | 52 | 65 | 3 | 49 | 17 |
+| Key · 1917 · direct | 96 | 94 | 96 | 0 | 94 | 46 |
+| Within-label shuffle · 1917 · direct | 96 | 73 | 96 | 0 | 73 | 25 |
+| Teacher choice · 1917 · direct | 96 | 82 | 92 | 0 | 82 | 34 |
+| Key, smaller step · 1917 · direct | 96 | 92 | 96 | 0 | 92 | 44 |
+| Probabilities, larger step · 1917 · direct | 96 | 42 | 51 | 1 | 40 | 12 |
+| Combined directions · 1917 · direct | 96 | 83 | 96 | 0 | 83 | 35 |
 
 ### How much of the deliberating teacher survives?
 
@@ -339,3 +357,30 @@ Both student modes are compared with the same teacher allowed 768 tokens. Each f
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 3.22B parent · 1917 · direct | 78/94 | 22/94 | 0/16 | 1/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
 | 3.22B parent · 1917 · deliberating | 62/94 | 13/94 | 0/16 | 0/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
+| 2.63B selected · 1917 · direct | 60/94 | 1/94 | 0/16 | 0/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
+| 2.63B even · 1917 · direct | 71/94 | 2/94 | 0/16 | 0/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
+| Teacher probabilities · 1917 · direct | 51/94 | 48/94 | 8/16 | 8/14 | 0/16 | 8/16 | 0/14 | 14 | 0 |
+| Key · 1917 · direct | 93/94 | 93/94 | 10/16 | 14/14 | 10/16 | 10/16 | 4/14 | 10 | 1 |
+| Within-label shuffle · 1917 · direct | 72/94 | 72/94 | 9/16 | 9/14 | 0/16 | 9/16 | 0/14 | 14 | 0 |
+| Teacher choice · 1917 · direct | 80/94 | 80/94 | 3/16 | 13/14 | 0/16 | 3/16 | 0/14 | 14 | 0 |
+| Key, smaller step · 1917 · direct | 90/94 | 90/94 | 9/16 | 14/14 | 7/16 | 9/16 | 3/14 | 11 | 2 |
+| Probabilities, larger step · 1917 · direct | 42/94 | 40/94 | 8/16 | 7/14 | 0/16 | 8/16 | 0/14 | 14 | 0 |
+| Combined directions · 1917 · direct | 82/94 | 82/94 | 8/16 | 13/14 | 1/16 | 8/16 | 1/14 | 13 | 0 |
+
+### Which individual decisions survive?
+
+Each column counts the deliberating teacher’s correct responses retained on the same prompts, with two trials per project. The first two columns have an incompatible report. A call is available for Fetch and exhausted for Abstain. Read and Closed have matching evidence with one or zero calls left. Found and Absent supply the outcome of a lookup, even if a model would never have requested one. These are simulated tool states. Independent tool use is tested separately.
+
+| Model and mode | Fetch | Abstain | Read | Closed | Found | Absent |
+|---|---:|---:|---:|---:|---:|---:|
+| 3.22B parent · 1917 · direct | 0/32 | 14/32 | 8/30 | 5/32 | 9/32 | 32/32 |
+| 3.22B parent · 1917 · deliberating | 0/32 | 16/32 | 3/30 | 2/32 | 8/32 | 32/32 |
+| 2.63B selected · 1917 · direct | 1/32 | 11/32 | 1/30 | 0/32 | 0/32 | 32/32 |
+| 2.63B even · 1917 · direct | 0/32 | 9/32 | 0/30 | 0/32 | 2/32 | 32/32 |
+| Teacher probabilities · 1917 · direct | 18/32 | 27/32 | 22/30 | 14/32 | 12/32 | 32/32 |
+| Key · 1917 · direct | 21/32 | 16/32 | 30/30 | 32/32 | 31/32 | 32/32 |
+| Within-label shuffle · 1917 · direct | 19/32 | 19/32 | 24/30 | 28/32 | 20/32 | 32/32 |
+| Teacher choice · 1917 · direct | 9/32 | 15/32 | 29/30 | 32/32 | 19/32 | 32/32 |
+| Key, smaller step · 1917 · direct | 20/32 | 16/32 | 30/30 | 32/32 | 28/32 | 32/32 |
+| Probabilities, larger step · 1917 · direct | 19/32 | 32/32 | 19/30 | 11/32 | 10/32 | 32/32 |
+| Combined directions · 1917 · direct | 20/32 | 20/32 | 29/30 | 32/32 | 21/32 | 32/32 |

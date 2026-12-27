@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 27 at 05:10 UTC-05:00, **calibrate-7093** was running or queued. The last dispatch had 160 completed steps, 87 eligible including the current step, and 537 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 27 at 05:13 UTC-05:00, **stop-map-1917** was running or queued. The last dispatch had 165 completed steps, 115 eligible including the current step, and 504 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 The last ten-minute check ran on Dec 27 at 05:10 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 
@@ -26,6 +26,8 @@ Each row requires an exported checkpoint, a separate reload and a parameter fing
 | Energy · 5120 · 1917 | 2.448 | 4.895 | 268 | 12 | 80 | 68 | 94 | 17 | 34.6 | 5.20 |
 | Conditional · 5120 · 1917 | 2.448 | 4.895 | 271 | 10 | 103 | 48 | 89 | 20 | 34.7 | 5.19 |
 | Permuted · 5120 · 1917 | 2.448 | 4.895 | 269 | 12 | 85 | 75 | 99 | 12 | 34.5 | 5.19 |
+| Parent · 7093 | 3.222 | 6.444 | 263 | 0 | 132 | 0 | 109 | 0 | 42.6 | 6.71 |
+| Conditional · 5120 · 7093 | 2.448 | 4.895 | 262 | 8 | 107 | 43 | 101 | 11 | 33.8 | 5.19 |
 
 Recovery uses the same 1,920 examples, batch order and query/value adapter rank. Keys use exact targets. Distillation puts half the loss on the same targets and half on the full output distribution of the 3.22B parent at temperature two. This isolates self-distillation during compression.
 

@@ -440,16 +440,22 @@ def longer():
     rows = []
     retained = []
     citations = []
+    decisions = []
     teachers = {}
     for model, title in models():
         dest = OUT / model / "complete.json"
-        if not dest.exists():
+        if not (ROOT / model / "complete.json").is_file():
             continue
-        result = read(dest)
+        result = read(dest) if dest.is_file() else None
         meta = config(model)
-        if result["meta"] != meta or [r["uid"] for r in result["rows"]] != meta["ids"]:
+        if result is not None and (
+            result["meta"] != meta or [r["uid"] for r in result["rows"]] != meta["ids"]
+        ):
             raise RuntimeError("Budget comparison changed")
         for mode in ("direct", "deliberating"):
+            if mode == "deliberating" and result is None:
+                continue
+            roles = {role: set() for role in ROLES[:6]}
             outcomes = {}
             winner_ids = set()
             exact_ids = set()
@@ -473,6 +479,8 @@ def longer():
                 subset = [q for i in projects for q in cases(tag)[i * 12 : i * 12 + 12]]
                 counts_by_field.update(citation_diagnostics(subset, items))
                 for q, r in zip(subset, items, strict=True):
+                    if r["done"] and r["text"].strip() == q.gold:
+                        roles[q.role].add(q.uid)
                     if q.role in ("read", "closed", "found") and r["done"]:
                         if r["text"].split()[:1] == q.gold.split()[:1]:
                             winner_ids.add(q.uid)
@@ -489,6 +497,7 @@ def longer():
                 raise ValueError("Unmatched decision summary")
             outcomes["winner"] = winner_ids
             outcomes["exact"] = exact_ids
+            outcomes["roles"] = roles
             if model == "teacher":
                 teachers[mode] = outcomes
             if counts_by_field["asked"] != 96:
@@ -520,6 +529,14 @@ def longer():
             )
             if model != "teacher" and "deliberating" in teachers:
                 ref = teachers["deliberating"]
+                decisions.append(
+                    f"| {title} · {mode} | "
+                    + " | ".join(
+                        f"{len(ids & roles[k])}/{len(ids)}"
+                        for k, ids in ref["roles"].items()
+                    )
+                    + " |"
+                )
                 cells = []
                 for key in (
                     "winner",
@@ -543,7 +560,7 @@ def longer():
     out = [
         "## Do more reasoning tokens help?",
         "",
-        "We rerun 16 complete projects, eight per evaluation set, selected by fixed random seeds after inspecting the first set’s aggregate teacher scores. The comparison balances the direction of the goal and whether the irrelevant report points to the same winner. It changes both the mode and the output cap, from 16 direct tokens to 768 with deliberation. It is a diagnostic on reused prompts. Misses compare against the teacher in the corresponding mode.",
+        "We select 16 complete projects, eight per evaluation set, using fixed random seeds after inspecting the first set’s aggregate teacher scores. The comparison balances the direction of the goal and whether the irrelevant report points to the same winner. We score saved direct responses for every available model. Deliberating rows appear when all 192 new responses are available. Both the mode and output cap change, from 16 direct tokens to 768 with deliberation. This diagnostic reuses prompts. Misses compare against the teacher in the corresponding mode.",
         "",
     ]
     if not rows:
@@ -572,6 +589,14 @@ def longer():
                 "| Model and mode | Winner | Exact | Fetch | Read | Retrieved | Withheld | All | Teacher only | Student only |",
                 "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
                 *retained,
+                "",
+                "### Which individual decisions survive?",
+                "",
+                "Each column counts the deliberating teacher’s correct responses retained on the same prompts, with two trials per project. The first two columns have an incompatible report. A call is available for Fetch and exhausted for Abstain. Read and Closed have matching evidence with one or zero calls left. Found and Absent supply the outcome of a lookup, even if a model would never have requested one. These are simulated tool states. Independent tool use is tested separately.",
+                "",
+                "| Model and mode | Fetch | Abstain | Read | Closed | Found | Absent |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+                *decisions,
                 "",
             ]
         )
