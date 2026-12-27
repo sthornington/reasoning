@@ -2296,6 +2296,9 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Q3 mean | 0 | 0 | 0 | 8 | 0 | 0 | 11 | 46 |
 | 24 | Joint conditional | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 | 24 | Joint mean | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| 24 | Joint, selected again | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, lowest scores | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| 24 | Joint, random | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2338,6 +2341,12 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Joint conditional | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 24 | Joint mean | Catalog and web | 13 | 0 | 11 | 0 | 0 | 0 | 0 |
 | 24 | Joint mean | Catalog | 1 | 0 | 23 | 0 | 1 | 0 | 0 |
+| 24 | Joint, selected again | Catalog and web | 0 | 1 | 22 | 0 | 0 | 0 | 0 |
+| 24 | Joint, selected again | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint, lowest scores | Catalog and web | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint, lowest scores | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint, random | Catalog and web | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint, random | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2364,6 +2373,9 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | Q3 mean | 184 | 2,194 | 48 | 40 | 0 |
 | 24 | Joint conditional | 96 | 898 | 14 | 14 | 0 |
 | 24 | Joint mean | 189 | 1,246 | 3 | 3 | 0 |
+| 24 | Joint, selected again | 100 | 1,058 | 4 | 4 | 0 |
+| 24 | Joint, lowest scores | 96 | 896 | 19 | 19 | 0 |
+| 24 | Joint, random | 96 | 914 | 21 | 21 | 0 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which rule successes survive on sixteen new maps?
@@ -2389,6 +2401,9 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 | 24 | Q3 mean | 259 | 34 | 6 | 0 | 26 | 3 | 8 | 0 |
 | 24 | Joint conditional | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
 | 24 | Joint mean | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
+| 24 | Joint, selected again | 129 | 4 | 0 | 0 | 4 | 25 | 0 | 2 |
+| 24 | Joint, lowest scores | 133 | 2 | 0 | 0 | 2 | 27 | 0 | 2 |
+| 24 | Joint, random | 146 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
 | 768 | 120B teacher | 288 | 48 | 16 | 0 | – | – | – | – |
 
 ### Do the selected nineteen layers beat random placements?
@@ -2549,6 +2564,30 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | Joint mean | Web | 0 | 10 | 0 |
 | 24 | 120B teacher | Joint mean | Read only | 0 | 10 | 0 |
 | 24 | Trained Q4 | Joint mean | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Joint, selected again | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint, selected again | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint, selected again | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint, selected again | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint, selected again | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint, selected again | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint, selected again | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint, selected again | Read only | 0 | 7 | 0 |
+| 24 | 120B teacher | Joint, lowest scores | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint, lowest scores | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint, lowest scores | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint, lowest scores | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint, lowest scores | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint, lowest scores | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint, lowest scores | Read only | 7 | 3 | 0 |
+| 24 | Trained Q4 | Joint, lowest scores | Read only | 2 | 5 | 5 |
+| 24 | 120B teacher | Joint, random | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint, random | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint, random | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint, random | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint, random | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint, random | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint, random | Read only | 9 | 1 | 0 |
+| 24 | Trained Q4 | Joint, random | Read only | 4 | 3 | 5 |
 
 ### How much memory and generation time did each file use?
 
@@ -2572,6 +2611,9 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | Q3 mean | 1,858,489,248 | 1,764.9 | 3,689.8 | 7.08 |
 | 24 | Sources | Joint conditional | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.55 |
 | 24 | Sources | Joint mean | 1,572,387,744 | 1,492.0 | 3,407.9 | 5.83 |
+| 24 | Sources | Joint, selected again | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.32 |
+| 24 | Sources | Joint, lowest scores | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.44 |
+| 24 | Sources | Joint, random | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.45 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
@@ -2588,6 +2630,9 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | Q3 mean | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.19 |
 | 24 | Maps | Joint conditional | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.67 |
 | 24 | Maps | Joint mean | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
+| 24 | Maps | Joint, selected again | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.71 |
+| 24 | Maps | Joint, lowest scores | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.67 |
+| 24 | Maps | Joint, random | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.63 |
 
 ## Can we remove packed channels from the selected nineteen-layer ordering?
 
@@ -2753,6 +2798,23 @@ Output changes only the final score. Tied reloads the six-bit row for both readi
 | Joint | Joint conditional | Tied | 46 | 48 | 48 | 0 | 0 | 0 | 0 | 1 | 28 / 344 |
 | Joint | Joint mean | Output | 48 | 48 | 48 | 12 | 12 | 12 | 43 | 72 | – |
 | Joint | Joint mean | Tied | 48 | 48 | 48 | 13 | 13 | 13 | 41 | 72 | 3 / 344 |
+
+## Does selecting layers again help at the smaller width?
+
+Keep nineteen sorted layers in each 2.69B file. Switch each layer between its original and sorted reduced weights in the presence of the others. The [selection rule](ACTIVATIONS.md#should-different-layers-be-sorted-after-we-reduce-the-width) uses only first-panel log probabilities. The second panel measures transfer. Swaps count pairs of layers exchanging roles.
+
+The prediction sums changes from switching layers individually. Actual tests all switches together in the reloaded weights. Positive is better. Hits count matched lookup decisions and correct rule letters. The final column is the largest absolute difference in logits against the simultaneous intervention over both panels. Standalone tests above use separate cases and unrestricted decoding within the deadline.
+
+| Panel | Selection | Swaps | Lookup prediction | Actual | Hits /12 | Rule prediction | Actual | Hits /36 | Max gap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| First | Original nineteen | 0 | – | – | 0 | – | – | 16 | – |
+| First | Joint, selected again | 3 | +0.882 | +1.030 | 4 | +0.269 | +0.548 | 19 | 0.00000 |
+| First | Joint, lowest scores | 7 | -4.423 | -0.736 | 0 | -2.575 | +0.510 | 19 | 0.00000 |
+| First | Joint, random | 4 | -1.630 | -0.926 | 0 | -0.368 | -0.089 | 18 | 0.00000 |
+| Second | Original nineteen | 0 | – | – | 0 | – | – | 21 | – |
+| Second | Joint, selected again | 3 | +0.890 | +1.056 | 3 | -0.486 | -0.008 | 16 | 0.00000 |
+| Second | Joint, lowest scores | 7 | -4.788 | -0.781 | 0 | -3.024 | -1.596 | 10 | 0.00000 |
+| Second | Joint, random | 4 | -1.756 | -1.175 | 0 | -0.415 | +0.265 | 22 | 0.00000 |
 
 ## Why do logic decisions still fail?
 

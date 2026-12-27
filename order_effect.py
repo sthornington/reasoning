@@ -35,13 +35,14 @@ def path(k):
 
 
 def settings():
+    inputs = {k: b.checked(k) for k in (PLAIN, SORTED, SOURCE)}
     return {
         "version": 1,
         "seed": SEED,
         "count": COUNT,
-        "bytes": b.spec()["bytes"],
-        "parameters": b.spec()["parameters"],
-        "inputs": {k: b.checked(k)["sha256"] for k in (PLAIN, SORTED, SOURCE)},
+        "bytes": inputs[SOURCE]["bytes"],
+        "parameters": inputs[SOURCE]["parameters"],
+        "inputs": {k: info["sha256"] for k, info in inputs.items()},
         "previous": b.o.checked(b.SOURCE)["sorted_layers"],
         "panels": digest([base.questions(), [base.s.paired(k) for k in base.s.SPLITS]]),
     }
@@ -183,9 +184,11 @@ def build(engine, g, cfg):
 
 
 def checked(k):
-    record = read(DONE)
+    return verify(k, read(DONE), settings())
+
+
+def verify(k, record, cfg):
     data = record["data"]
-    cfg = settings()
     files = data["files"]
     info = read(path(k).with_suffix(".json"))
     selection = plans(cfg["previous"], data["reference"], data["single"])

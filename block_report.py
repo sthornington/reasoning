@@ -358,10 +358,12 @@ def placement():
 
     if not o.DONE.exists():
         return []
-    data = read(o.DONE)["data"]
+    record = read(o.DONE)
+    data = record["data"]
+    cfg = o.settings()
     table = []
     for k in o.FILES:
-        o.checked(k)
+        o.verify(k, record, cfg)
     for split, label in (("select", "First"), ("replicate", "Second")):
         ref = data["reference"][split]
         table.append(
@@ -382,9 +384,7 @@ def placement():
             scores = data["files"][k]
             current = scores["physical"][split]
             predicted = scores["predicted"][split]
-            swaps = len(
-                set(scores["selection"]) - set(read(o.DONE)["spec"]["previous"])
-            )
+            swaps = len(set(scores["selection"]) - set(cfg["previous"]))
             result = []
             for key, n in (("web", "joint"), ("rule", "exact")):
                 result.extend(

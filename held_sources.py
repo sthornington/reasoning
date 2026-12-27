@@ -71,10 +71,14 @@ def validate(catalog):
 
 
 async def evaluate(engine, mode, items=None):
-    from mcp_client import connect
-
     if items is not None:
         raise ValueError("Fixed test only")
+    return await evaluate_questions(engine, mode, questions())
+
+
+async def evaluate_questions(engine, mode, panel):
+    from mcp_client import connect
+
     async with connect() as call:
         catalog = {
             key: await call("peak_event", month=key) for key in cards.MONTHS.values()
@@ -93,7 +97,7 @@ async def evaluate(engine, mode, items=None):
         else:
             raise ValueError("Freeze independent evidence first")
         if engine is not None:
-            return await e.assess(engine, call, mode, catalog, questions(), cards)
+            return await e.assess(engine, call, mode, catalog, panel, cards)
 
 
 def marker(k, mode):

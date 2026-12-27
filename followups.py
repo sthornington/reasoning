@@ -71,6 +71,7 @@ def screen():
     from contrast_report import report as matched_narrowing
     from deadline_extension import report as extended_deadlines
     from depth_report import results as stops
+    from distractor_card import report as check_distractor
     from held_report import report as new_records
     from live_reserve_report import report as live_answers
     from logic_report import report as logic_checks
@@ -269,6 +270,7 @@ def screen():
             *source_map_results(),
             *new_records(),
             *packed_removal(),
+            *check_distractor(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

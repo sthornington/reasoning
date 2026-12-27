@@ -198,6 +198,7 @@ def plan():
     import command_row
     import contrast_width
     import deadline_extension
+    import distractor_card
     import drift_fit
     import entry_rule
     import evidence_choice
@@ -787,6 +788,7 @@ def plan():
                             fixed.extend(order_effect.jobs())
                             fixed.extend(command_row.jobs(command_row.EOS))
                             fixed.extend(command_row.jobs(command_row.BARE))
+                            fixed.extend(distractor_card.jobs())
                             sorted_reference = "live-distilled-energy-reserve"
                             fixed.extend(
                                 j for j in trained if j.key == sorted_reference
