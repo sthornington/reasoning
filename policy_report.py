@@ -10,6 +10,7 @@ from condition_report import results as condition_results
 from condition_report import validate as validate_condition
 from condition_study import ARMS as CONDITIONS
 from condition_study import edited
+from eligibility_report import results as order_results
 from evidence_policy import ACTIONS, LIMIT, ROOT, TESTS, cases, protocol, rollup
 from infer import path_for
 from policy_cross import summary as cross_summary
@@ -691,6 +692,7 @@ def results():
     out += (
         condition_results()
         + compression_results()
+        + order_results()
         + weight_changes()
         + cross_summary(models())
         + scan_table()

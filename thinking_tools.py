@@ -3,7 +3,7 @@
 import argparse
 from statistics import mean
 
-from compact_transfer import DISTILL
+from compact_transfer import DISTILL, PATH_EDITS
 from compact_transfer import model as compact
 from condition_study import edited, source
 from extended_study import BATCH, LIMIT, configure
@@ -34,6 +34,7 @@ def students(seed):
         compact(seed, "nearzero"),
         compact(seed, "sitecontrol"),
         *(compact(seed, k) for k in DISTILL),
+        *(compact(seed, k) for k in PATH_EDITS),
     )
 
 

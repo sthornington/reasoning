@@ -101,6 +101,11 @@ def run(name):
 
         engine = LargeTeacher(context=1536, memory_fraction=0.695)
         runner = Batched(engine, 24)
+        from eligibility import audit
+        from eligibility import job as audit_job
+
+        if not audit_job(name).marker.is_file():
+            audit(name, engine)
     else:
         engine, fp = load_checked(name)
         if fp != meta["model"]:

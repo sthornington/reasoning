@@ -160,6 +160,7 @@ def plan():
     from binding_portable import jobs as portable_jobs
     from compact_map import job as compact_map_job
     from compact_mentor import long_jobs as compact_long_jobs
+    from compact_transfer import PATH_EDITS
     from compact_transfer import jobs as compact_jobs
     from compact_transfer import model as compact_model
     from condition_map import jobs as condition_maps
@@ -176,6 +177,9 @@ def plan():
     from dispatch_study import job as evidence_job
     from dispatch_study import probe_job, source
     from dispatch_study import trained as lookup_edit
+    from eligibility import job as audit_job
+    from eligibility import students as audit_students
+    from eligibility_path import job as path_job
     from evidence_policy import jobs as policy_jobs
     from extended_study import extended_plan
     from history_study import job as history_job
@@ -314,6 +318,14 @@ def plan():
                             fixed.append(reasoning_job("teacher"))
                             fixed.append(argument_job("teacher"))
                         fixed.extend(compact_jobs(seed, ("mentor",)))
+                        if seed == SEEDS[0]:
+                            fixed.extend(
+                                deploy_lookups(
+                                    ("Q4_K_M",), names=(compact_model(seed, "joint"),)
+                                )
+                            )
+                        fixed.append(path_job(seed))
+                        fixed.extend(compact_jobs(seed, PATH_EDITS))
                         fixed.extend(
                             compact_jobs(seed, ("protect", "sitecontrol", "nearzero"))
                         )
@@ -324,9 +336,36 @@ def plan():
                             compact_model(seed, k)
                             for k in ("joint", "mentor", "thin", "thinmentor")
                         ]
-                        fixed.extend(reasoning_job(n) for n in first_checks)
+                        if seed == SEEDS[0]:
+                            fixed.extend(
+                                deploy_lookups(
+                                    ("BF16", "Q4_K_M"),
+                                    names=(
+                                        compact_model(seed, "mentor"),
+                                        compact_model(seed, "path"),
+                                    ),
+                                )
+                            )
+                            fixed.extend(
+                                deploy_lookups(
+                                    ("BF16", "Q4_K_M"),
+                                    names=(compact_model(seed, "thin"),),
+                                )
+                            )
+                            fixed.extend(
+                                deploy_lookups(
+                                    ("Q6_K",),
+                                    names=(
+                                        compact_model(seed, "joint"),
+                                        compact_model(seed, "thin"),
+                                    ),
+                                )
+                            )
+                        fixed.extend(audit_job(n) for n in audit_students(seed))
                         if seed == SEEDS[0]:
                             fixed.append(history_job("teacher"))
+                            fixed.append(audit_job("teacher"))
+                        fixed.extend(reasoning_job(n) for n in first_checks)
                         fixed.extend(history_job(n) for n in history_students(seed))
                         fixed.extend(
                             condition_edits(
@@ -356,21 +395,6 @@ def plan():
                             )
                         )
                         fixed.extend(cross_job(n) for n in cross_transfer(seed))
-                        if seed == SEEDS[0]:
-                            fixed.extend(
-                                deploy_lookups(
-                                    ("BF16",), names=(compact_model(seed, "thin"),)
-                                )
-                            )
-                            fixed.extend(
-                                deploy_lookups(
-                                    ("Q6_K", "Q4_K_M"),
-                                    names=(
-                                        compact_model(seed, "joint"),
-                                        compact_model(seed, "thin"),
-                                    ),
-                                )
-                            )
                         fixed.extend(argument_edits(seed, ("stopearly", "stoprandom")))
                         fixed.extend(budgets[1:2])
                         if seed == SEEDS[0]:

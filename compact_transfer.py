@@ -16,6 +16,11 @@ from width_study import label as width_label
 
 ROOT = WIDTH / "compact"
 RESTORE = {"protect": "same", "nearzero": "sameweak", "sitecontrol": "samerandom"}
+PATH_EDITS = {
+    "path": "Integrated margin",
+    "pathweak": "Weak margin",
+    "pathrandom": "Random margin",
+}
 DISTILL = {
     prefix + kind: (base, kind)
     for base, prefix in (("joint", ""), ("thin", "thin"))
@@ -33,6 +38,10 @@ RECIPES = {
     "null": ("graft", 3072, "permuted", "Shuffled selection · 3072"),
     "thinreader": ("reader", 3072, "conditional", "Reader · 3072"),
     "thinrandom": ("placebo", 3072, "conditional", "Random donor · 3072"),
+    **{
+        k: ("graft", 5120, "conditional", f"{label} · 5120")
+        for k, label in PATH_EDITS.items()
+    },
 }
 for variant, (base, kind) in DISTILL.items():
     donor, width, method, _ = RECIPES[base]
@@ -88,6 +97,13 @@ def spec(seed, arm):
         scan = checked_map(seed)
         info["scan"] = digest(scan)
         info["restore"] = sorted(scan["arms"][RESTORE[arm]])
+    if arm in PATH_EDITS:
+        from eligibility_path import checked
+        from skills_probe import digest
+
+        scan = checked(seed)
+        info["scan"] = digest(scan)
+        info["restore"] = sorted(scan["arms"][arm])
     if arm in DISTILL:
         from compact_mentor import training_spec
 
@@ -319,6 +335,10 @@ def evaluate(seed, arm):
         from compact_map import replay
 
         replay(engine, seed, RESTORE[arm])
+    if arm in PATH_EDITS:
+        from eligibility_path import replay as verify_path
+
+        verify_path(engine, seed, arm)
     if arm in DISTILL:
         from compact_mentor import replay as validate_training
 
@@ -348,6 +368,10 @@ def jobs(seed, arms):
         runner = "python3"
         if arm in RESTORE:
             deps.append(ROOT / str(seed) / "blocks.json")
+        if arm in PATH_EDITS:
+            from eligibility_path import location
+
+            deps.append(location(seed))
         if arm in DISTILL:
             from condition_study import MODES, file
 

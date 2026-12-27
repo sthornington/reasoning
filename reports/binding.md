@@ -421,14 +421,19 @@ Each count requires success on all variants of that type. Verb requires starting
 
 | Model | Verb | Solo | Solo prefix | Choice | Choice prefix | Month | All | Miss solo | Miss choice | Miss all |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Source · 1917 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – | – |
-| Mapped keys · 1917 | 38 | 11 | 10 | 7 | 9 | 32 | 3 | – | – | – |
-| Conditional stop · 1917 | 39 | 33 | 32 | 11 | 12 | 34 | 7 | – | – | – |
+| 120B direct | 0 | 3 | 40 | 0 | 40 | 1 | 0 | – | – | – |
+| Source · 1917 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| Mapped keys · 1917 | 38 | 11 | 10 | 7 | 9 | 32 | 3 | 2 | 0 | 0 |
+| Conditional stop · 1917 | 39 | 33 | 32 | 11 | 12 | 34 | 7 | 0 | 0 | 0 |
 
 The following breakdown uses individual prompts, 80 for Solo and 160 for Choice. Extra means the command and name were correct but the model supplied additional fields. These requests still fail. The breakdown splits on whitespace. The group scores above require exact text.
 
 | Model | Task | Mode | Right fields | Extra | Wrong name | Missing name | Wrong verb | Cut off |
 |---|---|---|---:|---:|---:|---:|---:|---:|
+| 120B direct | Solo | Free | 16 | 0 | 0 | 0 | 64 | 0 |
+| 120B direct | Solo | Prefix | 80 | 0 | 0 | 0 | 0 | 0 |
+| 120B direct | Choice | Free | 1 | 0 | 0 | 0 | 159 | 0 |
+| 120B direct | Choice | Prefix | 160 | 0 | 0 | 0 | 0 | 0 |
 | Source · 1917 | Solo | Free | 0 | 0 | 0 | 0 | 80 | 0 |
 | Source · 1917 | Solo | Prefix | 0 | 65 | 7 | 8 | 0 | 0 |
 | Source · 1917 | Choice | Free | 0 | 0 | 0 | 0 | 160 | 0 |
@@ -442,21 +447,36 @@ The following breakdown uses individual prompts, 80 for Solo and 160 for Choice.
 | Conditional stop · 1917 | Choice | Free | 129 | 0 | 30 | 0 | 1 | 0 |
 | Conditional stop · 1917 | Choice | Prefix | 130 | 0 | 30 | 0 | 0 | 0 |
 
+### Where does the first request fail?
+
+Each of 160 two-name prompts requires a catalog lookup. The first four columns classify the start of the free response, regardless of whether the argument was right. Early counts a YES or NO before any record was supplied. The last four columns compare exact success on the same questions with and without FACT supplied. The supplied version isolates name selection and stopping.
+
+| Model | FACT | WEB | Early | Other or cut | Free | Supplied | Supplied only | Free only |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B direct | 1 | 27 | 132 | 0 | 1 | 160 | 159 | 0 |
+| Source · 1917 | 0 | 0 | 160 | 0 | 0 | 75 | 75 | 0 |
+| Mapped keys · 1917 | 158 | 0 | 0 | 2 | 123 | 125 | 2 | 0 |
+| Conditional stop · 1917 | 159 | 0 | 0 | 1 | 129 | 130 | 1 | 0 |
+
+On the separate training prompts, once FACT was supplied the 120B teacher favored the correct name in 128 of 128 comparisons. Its mean signed log odds across 32 groups was 3.40 with standard deviation 0.29. The transfer uses these conditional preferences. A constant target tests how much the individual differences matter.
+
 ### Can the model stop only when required?
 
 Each of 48 new groups changes just one format selector. End requires a lookup and name. More also requires the threshold. We reverse which format means which and require both variants. Switch requires all four. Plain uses the ordinary instructions. Read supplies two records and requires the decision, member number and attendance. All requires all six free responses. Miss columns count teacher successes lost. Lost counts complete successes lost from the mapped student.
 
 | Model | End | More | Switch | Plain | Read | All | Miss switch | Miss all | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Mapped keys · 1917 | 1 | 0 | 0 | 25 | 44 | 0 | – | – | – |
-| Conditional stop · 1917 | 10 | 0 | 0 | 36 | 44 | 0 | – | – | 0 |
-| Starting student · 1917 | 10 | 2 | 0 | 0 | 30 | 0 | – | – | 0 |
-| Lookup transplant · 1917 | 12 | 17 | 2 | 12 | 36 | 1 | – | – | 0 |
+| 120B direct | 0 | 0 | 0 | 0 | 48 | 0 | – | – | – |
+| Mapped keys · 1917 | 1 | 0 | 0 | 25 | 44 | 0 | 0 | 0 | – |
+| Conditional stop · 1917 | 10 | 0 | 0 | 36 | 44 | 0 | 0 | 0 | 0 |
+| Starting student · 1917 | 10 | 2 | 0 | 0 | 30 | 0 | 0 | 0 | 0 |
+| Lookup transplant · 1917 | 12 | 17 | 2 | 12 | 36 | 1 | 0 | 0 | 0 |
 
 What happens on the 48 ordinary requests? Extra means the model wrote both the correct action and the correct name before adding fields. Spacing has exactly those two fields with different spacing. Name covers a missing or incorrect name after FACT. Other includes a different first word. Only exact commands count as successful. These are separate from the interactive research cases.
 
 | Model | Exact | Extra | Spacing | Name | Other | Cut |
 |---|---:|---:|---:|---:|---:|---:|
+| 120B direct | 0 | 0 | 0 | 0 | 48 | 0 |
 | Mapped keys · 1917 | 25 | 21 | 0 | 2 | 0 | 0 |
 | Conditional stop · 1917 | 36 | 10 | 0 | 2 | 0 | 0 |
 | Starting student · 1917 | 0 | 0 | 0 | 0 | 48 | 0 |

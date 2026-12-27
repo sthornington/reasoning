@@ -367,6 +367,22 @@ We train the already compressed 2.45B and 1.96B transplants on the 120B teacher�
 
 The teacher comparison is pending. The test uses different project names, conditions and wording from training.
 
+## Does the order of the question and report matter?
+
+The original block scan was nearly saturated. We now compare the log odds of selecting an answer over seeking evidence or abstaining. The separation is that score on matching reports minus the score on mismatched ones. For each project we cross both requested conditions, both reported conditions, two winners, two call budgets and both orders. Moving the report changes only the order. Each other switch changes one token in the local model.
+
+We gradually replace the outputs of 20 equal-width feed-forward blocks with the corresponding reader outputs. At four points along this path we differentiate the score through both branches. We rank each block by its weakest estimated contribution across both orders and budgets. We freeze four sites, four low-sensitivity sites and a random group for replication. The exported edits keep the same size. The decision test requires unrestricted commands and a correct argument whenever applicable.
+
+### Earlier wording comparison for seed 1917
+
+These development prompts put the question first on twelve projects and the report first on another twelve. Exact counts complete commands out of 192. Unsupported counts selecting a winner when the report did not apply, out of 96. Projects and wording also changed, so this comparison alone cannot isolate an order effect.
+
+| Model | Question first exact | Unsupported | Report first exact | Unsupported |
+|---|---:|---:|---:|---:|
+| 2.63B transplant · 1917 | 178 | 7 | 188 | 0 |
+| 2.45B transplant · 1917 | 145 | 23 | 176 | 0 |
+| 1.96B transplant · 1917 | 26 | 59 | 3 | 89 |
+
 ## Does the size of the weight change explain the difference?
 
 Length is the Euclidean distance from the starting student across all query and value weights. Each update is rescaled toward the length of the other. We also add their unit vectors and aim for the shorter length. The scale is selected by distance after BF16 rounding, without consulting any answers. Error measures the residual mismatch. A cosine of one means the direction is unchanged. Rounding can alter both length and direction.

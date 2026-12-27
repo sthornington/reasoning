@@ -87,6 +87,17 @@ This independent check uses 224 new prompts in 112 pairs and 24 interactive game
 
 Each row except the game has 32 questions and 16 pairs. A small change reverses the answer, and the pair counts only if both are correct. Grid rule uses new 3 by 3 grids and three demonstrations of a square symmetry. It is a synthetic test. In the switch game the model must test two different buttons and operate all three lamps in order. Every game counts as one unit. Cut counts unfinished replies or games. Losses count the teacher’s individual answers and complete units missed by the student on identical cases in the same mode.
 
-Direct comparisons await the teacher run.
+### Direct reasoning
+
+| Capability | Model | Correct | Units | Answers lost | Units lost | Student only units | Cut |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Arithmetic | 120B | 0 | 0 | – | – | – | 0 |
+| Ordering | 120B | 11 | 1 | – | – | – | 0 |
+| Coordinates | 120B | 22 | 9 | – | – | – | 0 |
+| Corrections | 120B | 17 | 2 | – | – | – | 0 |
+| Logic | 120B | 4 | 1 | – | – | – | 0 |
+| Riddles | 120B | 0 | 0 | – | – | – | 0 |
+| Grid rule | 120B | 14 | 6 | – | – | – | 0 |
+| Switch game | 120B | 0 | 0 | – | – | – | 0 |
 
 Deliberating comparisons await the teacher run.

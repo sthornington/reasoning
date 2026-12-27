@@ -1,6 +1,6 @@
 """Paired, aggregate reports on tool argument choice and when to stop."""
 
-from statistics import mean
+from statistics import mean, pstdev
 
 from argument_edit import spec
 from argument_map import meta
@@ -72,6 +72,71 @@ def parts(data, split, kind, mode):
                 k = 0
         totals[k] += 1
     return totals
+
+
+def name_choices(data, split):
+    scores(data, split)
+    verb, month, decision, other = 0, 0, 0, 0
+    hit, aided = set(), set()
+    for j, q in enumerate(panel(split)):
+        if j % 8 not in range(2, 6):
+            continue
+        r = data["free"][j]
+        forced = data["prefix"][j // 8 * 6 + j % 8]
+        if forced["done"] and forced["text"] == q.gold.split()[1]:
+            aided.add(q.uid)
+        if r["done"] and r["text"] == q.gold:
+            hit.add(q.uid)
+        first = r["text"].split()[:1] if r["done"] else []
+        if first == ["FACT"]:
+            verb += 1
+        elif first == ["WEB"]:
+            month += 1
+        elif first in (["YES"], ["NO"]):
+            decision += 1
+        else:
+            other += 1
+    return (
+        verb,
+        month,
+        decision,
+        other,
+        len(hit),
+        len(aided),
+        len(aided - hit),
+        len(hit - aided),
+    )
+
+
+def command_breakdown(available):
+    from argument_map import guide
+
+    rows = []
+    intro = []
+    for name, title, fp, _ in available:
+        data = read(ROOT / name / "test.json")
+        if data["model"] != fp:
+            raise ValueError("Wrong argument model")
+        rows.append(row(title, *name_choices(data, "test")))
+        if name == "teacher":
+            values = [r["difference"] for r in guide()["rows"]]
+            signed = [v * (1, -1, -1, 1)[i % 4] for i, v in enumerate(values)]
+            grouped = [mean(signed[i : i + 4]) for i in range(0, len(signed), 4)]
+            intro = [
+                f"On the separate training prompts, once FACT was supplied the 120B teacher favored the correct name in {sum(v > 0 for v in signed)} of {len(signed)} comparisons. Its mean signed log odds across {len(grouped)} groups was {mean(grouped):.2f} with standard deviation {pstdev(grouped):.2f}. The transfer uses these conditional preferences. A constant target tests how much the individual differences matter.",
+                "",
+            ]
+    return [
+        "### Where does the first request fail?",
+        "",
+        "Each of 160 two-name prompts requires a catalog lookup. The first four columns classify the start of the free response, regardless of whether the argument was right. Early counts a YES or NO before any record was supplied. The last four columns compare exact success on the same questions with and without FACT supplied. The supplied version isolates name selection and stopping.",
+        "",
+        "| Model | FACT | WEB | Early | Other or cut | Free | Supplied | Supplied only | Free only |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        *intro,
+    ]
 
 
 def mapping(available):
@@ -200,6 +265,7 @@ def results():
         "|---|---|---|---:|---:|---:|---:|---:|---:|",
         *errors,
         "",
+        *command_breakdown(available),
         *mapping(available),
         *stopping(available),
     ]
