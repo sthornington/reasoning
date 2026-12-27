@@ -219,11 +219,13 @@ def plan():
                         fixed.extend(evidence_edits(seed, ("keyrandom",)))
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("BF16", "Q6_K")))
+                            fixed.append(compare_commands(commands[2]))
                         fixed.extend(
                             evidence_edits(seed, ("keyweak", "explicit", "repeat"))
                         )
                         if seed == SEEDS[0]:
                             fixed.extend(deploy_lookups(("Q4_K_M",)))
+                        fixed.extend(evidence_edits(seed, ("records", "query")))
                         fixed.append(margin_job(seed, varied=True))
                         fixed.extend(
                             head_edits(seed, ("varied", "constant", "relabel"))

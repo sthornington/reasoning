@@ -36,3 +36,22 @@ class CueTests(unittest.TestCase):
 
     def test_distinct_edits(self):
         self.assertEqual(len(dict(models(1917))), len(ARMS))
+
+
+class ComparisonTests(unittest.TestCase):
+    def test_matched_changes_with_equal_totals(self):
+        from dispatch_report import comparisons
+        from dispatch_study import source, trained
+        from width_study import SEEDS
+
+        a = {i: i % 2 == 0 for i in range(48)}
+        b = {i: not a[i] for i in range(48)}
+        seed = SEEDS[0]
+        rows = comparisons(
+            {source(seed): ("original", a), trained(seed, "keys"): ("keys", b)}
+        )
+        self.assertTrue(any("| 24 | 24 | +0.0 |" in row for row in rows))
+        rows = comparisons(
+            {source(seed): ("original", a), trained(seed, "gain"): ("gain", a)}
+        )
+        self.assertTrue(any("No discordant cases" in row for row in rows))

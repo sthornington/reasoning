@@ -5,6 +5,7 @@ import asyncio
 import subprocess
 
 from binding import source
+from dispatch_study import trained
 from infer import path_for
 from inquiry import write
 from policy_public import marker, verify
@@ -12,7 +13,7 @@ from research_trial import DEFAULT_VERBS, OUT, Remote, assess, serve_engine
 from width_study import SEEDS, read
 
 TOOLS = (DEFAULT_VERBS, ("FIND", "LOOK"), ("GET", "NET"), ("A", "B"), ("B", "A"))
-NAMES = ("teacher", source(SEEDS[0]))
+NAMES = ("teacher", source(SEEDS[0]), trained(SEEDS[0], "keys"))
 ROOT = OUT / "command_names"
 
 
@@ -79,6 +80,14 @@ def run(name):
                 print(line, end="", flush=True)
             if process.wait():
                 raise RuntimeError("Failed worker check")
+    validate(name)
+    write(folder / "complete.json", meta)
+
+
+def validate(name):
+    folder = ROOT / name
+    if read(folder / "setup.json") != config(name):
+        raise RuntimeError("Wrong model or snapshot")
     reference = read(OUT / "teacher/independent.json")
     for a, b in TOOLS:
         for mode in ("independent", "supplied"):
@@ -87,7 +96,8 @@ def run(name):
                 r["uid"] for r in reference["rows"]
             ] or any("first_action" not in r for r in data["rows"]):
                 raise ValueError("Incomplete comparison")
-    write(folder / "complete.json", meta)
+            if (a, b) == DEFAULT_VERBS and data["digest"] != reference["digest"]:
+                raise ValueError("Reference snapshot changed")
 
 
 def report():
@@ -98,11 +108,22 @@ def report():
     rows = []
     known = {}
     reference = {}
-    for name, title in zip(NAMES, ("120B direct", "2.45B source"), strict=True):
+    repeat = []
+    for name, title in zip(
+        NAMES, ("120B direct", "2.45B source", "Mapped keys"), strict=True
+    ):
         folder = ROOT / name
-        if not (folder / "complete.json").is_file():
+        # A shared worker may still be running the unrelated follow-ups.
+        if not all(
+            (folder / (a + "_" + b) / (mode + ".json")).is_file()
+            for a, b in TOOLS
+            for mode in ("independent", "supplied")
+        ):
             continue
-        if read(folder / "complete.json") != config(name):
+        validate(name)
+        if (folder / "complete.json").exists() and read(
+            folder / "complete.json"
+        ) != config(name):
             raise RuntimeError("Source changed during tool comparison")
         for a, b in TOOLS:
             data = []
@@ -121,6 +142,13 @@ def report():
             hit = wins(actions, paired=True)
             if name == "teacher":
                 reference[key] = hit
+                if key == DEFAULT_VERBS:
+                    original = wins(read(OUT / "teacher/independent.json")["rows"])
+                    rerun = wins(actions)
+                    repeat = [
+                        f"With the original words the teacher repeated {len(original & rerun)} of its {len(original)} prior successes and added {len(rerun - original)} on the same questions. The earlier trial remains the reference for the main tool test. These repeated trials cannot establish a general advantage for any command names.",
+                        "",
+                    ]
             rows.append(
                 row(
                     title,
@@ -150,6 +178,7 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        *repeat,
     ]
 
 

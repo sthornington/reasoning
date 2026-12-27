@@ -8,7 +8,16 @@ from binding import source
 from binding_probe import SPAN
 from core_fit import layers_of
 from dispatch_probe import GAIN, LAYERS, PER_LAYER, by_layer, identity, measure, prepare
-from dispatch_study import ACTIONS, ARMS, ROOT, examples, first_ids, protocol, trained
+from dispatch_study import (
+    ACTIONS,
+    ARMS,
+    CUES,
+    ROOT,
+    examples,
+    first_ids,
+    protocol,
+    trained,
+)
 from distill_answers import store
 from host_snapshot import fingerprint
 from infer import path_for
@@ -23,10 +32,10 @@ SETTINGS = {"rank": 8, "lr": 0.0006, "batch": 16}
 
 
 def guidance(arm):
-    if arm in ("explicit", "repeat"):
+    if arm in CUES:
         from dispatch_cues import checked
 
-        return checked("both" if arm == "explicit" else "repeat")
+        return checked(CUES[arm])
     data = read(ROOT / "teacher/supervision.json")
     if data["model"] != path_for("teacher").name or data["protocol"] != protocol("fit"):
         raise ValueError("Different supervision")

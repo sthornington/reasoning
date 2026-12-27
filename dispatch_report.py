@@ -9,11 +9,21 @@ from dispatch_cues import summary as cue_results
 from dispatch_deploy_report import results as portable
 from dispatch_fit import recipe
 from dispatch_probe import identity as meta
-from dispatch_study import ACTIONS, COUNTS, ROOT, examples, models, outcomes, protocol
+from dispatch_study import (
+    ACTIONS,
+    ARMS,
+    COUNTS,
+    ROOT,
+    examples,
+    models,
+    outcomes,
+    protocol,
+    trained,
+)
 from infer import path_for
 from loop_tasks import puzzles
 from skills_probe import LAB
-from teacher_report import paired_questions, scores
+from teacher_report import paired_questions, scores, transitions
 from training_sets import sets
 from width_report import grounded, lost
 from width_study import ROOT as WIDTH
@@ -124,7 +134,7 @@ def mapping(available):
         "|---|---|---:|---:|---:|---:|",
         *rows,
         "",
-        "Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action. Random keys and Low sensitivity keys use the same verified actions at control sites. Explicit teacher and Repeated teacher keep student inputs fixed while changing the teacher prompt or rerunning it.",
+        "Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action. Random keys and Low sensitivity keys use the same verified actions at control sites. Repeated teacher reruns the teacher. Record labels and Explicit query make the individual changes, while Explicit teacher makes both. Only the teacher receives these prompt changes.",
         "",
     ]
 
@@ -175,10 +185,64 @@ def retention(available):
     ]
 
 
+def comparisons(completed):
+    rows = []
+    for seed in SEEDS:
+        names = {arm: trained(seed, arm) for arm in ARMS}
+        names["source"] = source(seed)
+        for first, second in (
+            ("source", "gain"),
+            ("source", "keys"),
+            ("keys", "soft"),
+            ("keyrandom", "keys"),
+            ("keyweak", "keys"),
+            ("random", "soft"),
+            ("weak", "soft"),
+            ("shuffled", "soft"),
+            ("soft", "repeat"),
+            ("repeat", "explicit"),
+            ("keys", "explicit"),
+            ("repeat", "records"),
+            ("repeat", "query"),
+            ("records", "explicit"),
+            ("query", "explicit"),
+        ):
+            a, b = names[first], names[second]
+            if a not in completed or b not in completed:
+                continue
+            label1, left = completed[a]
+            label2, right = completed[b]
+            if len(left) != COUNTS["test"]:
+                raise ValueError("Incomplete matched comparison")
+            if left == right:
+                rows.append(
+                    f"| {label1} → {label2} | 0 | 0 | 0.0 | No discordant cases |"
+                )
+            else:
+                rows.append(
+                    transitions(
+                        left, right, {"cases": list(left)}, f"{label1} → {label2}"
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Which change accounts for the gain?",
+        "",
+        "Each row moves from the first model to the second. A gain requires eight correct actions on a case that the first model missed. Losses count the reverse. The change and 95% bootstrap interval are in percentage points, resampling 48 whole cases. These are exploratory comparisons on a reused test set. Equal scores do not establish equivalence.",
+        "",
+        "| Comparison | Gained | Lost | Change | Interval |",
+        "|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def results():
     rows = []
     actions = []
     references = {}
+    completed = {}
     available = list(participants())
     for name, label, identity in available:
         for split, title in (("fit", "Training"), ("test", "New wording")):
@@ -205,6 +269,7 @@ def results():
                 + " |"
             )
             if split == "test":
+                completed[name] = (label, scores[-1])
                 for role, slots in (
                     ("Nothing", (0,)),
                     ("Card", (1,)),
@@ -241,6 +306,7 @@ def results():
         "|---|---|---:|---:|---:|---:|---:|",
         *actions,
         "",
+        *comparisons(completed),
         *mapping(available),
         *retention(available),
         *portable(),

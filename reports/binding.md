@@ -231,11 +231,18 @@ The first four counts classify the first action. Other includes malformed and un
 
 | Model | Card / month words | Card | Month | Early answer | Other | Correct | Pairs | Miss | Read |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2.45B source | FACT / WEB | 0 | 0 | 24 | 0 | 0 | 0 | – | 12 |
-| 2.45B source | FIND / LOOK | 0 | 0 | 24 | 0 | 0 | 0 | – | 12 |
-| 2.45B source | GET / NET | 0 | 0 | 24 | 0 | 0 | 0 | – | 12 |
-| 2.45B source | A / B | 0 | 0 | 23 | 1 | 0 | 0 | – | 12 |
-| 2.45B source | B / A | 0 | 0 | 24 | 0 | 0 | 0 | – | 12 |
+| 120B direct | FACT / WEB | 24 | 0 | 0 | 0 | 17 | 5 | – | 18 |
+| 120B direct | FIND / LOOK | 24 | 0 | 0 | 0 | 11 | 4 | – | 18 |
+| 120B direct | GET / NET | 24 | 0 | 0 | 0 | 13 | 4 | – | 18 |
+| 120B direct | A / B | 24 | 0 | 0 | 0 | 16 | 4 | – | 18 |
+| 120B direct | B / A | 24 | 0 | 0 | 0 | 18 | 6 | – | 18 |
+| 2.45B source | FACT / WEB | 0 | 0 | 24 | 0 | 0 | 0 | 5 | 12 |
+| 2.45B source | FIND / LOOK | 0 | 0 | 24 | 0 | 0 | 0 | 4 | 12 |
+| 2.45B source | GET / NET | 0 | 0 | 24 | 0 | 0 | 0 | 4 | 12 |
+| 2.45B source | A / B | 0 | 0 | 23 | 1 | 0 | 0 | 4 | 12 |
+| 2.45B source | B / A | 0 | 0 | 24 | 0 | 0 | 0 | 6 | 12 |
+
+With the original words the teacher repeated 16 of its 16 prior successes and added 1 on the same questions. The earlier trial remains the reference for the main tool test. These repeated trials cannot establish a general advantage for any command names.
 
 ## Can the model tell which evidence it lacks?
 
@@ -258,6 +265,18 @@ We present each state independently. With no records the model should request a 
 
 The teacher can give unreliable training guidance. In the one-token training pass its first token matched the expected action on 96/96 FACT, 12/96 WEB, 0/96 YES, 96/96 NO. The two panels differ in both content and wording. This comparison cannot isolate which difference mattered.
 
+### Does the teacher recognize the required action on the same cases?
+
+These 384 training prompts keep each gauge, date, measurement, threshold, comparison and answer fixed. Repeat reruns the original wording in the new session. Query makes the request explicit. Records labels each received record by its tool. Both makes both changes. Each action has 96 trials. Families require all eight initial tokens. Gains and losses count individual prompts against Repeat. Only the first token is checked here.
+
+| Wording | FACT | WEB | YES | NO | Families / 48 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | 96 | 12 | 0 | 96 | 0 | – | – |
+| Repeat | 96 | 11 | 0 | 96 | 0 | 0 | 0 |
+| Query | 96 | 29 | 8 | 96 | 0 | 31 | 5 |
+| Records | 96 | 96 | 51 | 96 | 3 | 136 | 0 |
+| Both | 96 | 96 | 49 | 96 | 1 | 134 | 0 |
+
 First words on the new wording show which action the model tried, regardless of whether it supplied the right argument. Other includes unfinished answers. The first two states each have 96 prompts. The state with both records has 192.
 
 | Model | Evidence given | FACT | WEB | YES | NO | Other |
@@ -278,6 +297,16 @@ First words on the new wording show which action the model tried, regardless of 
 | Gain only · 1917 | Card | 0 | 0 | 0 | 74 | 22 |
 | Gain only · 1917 | Both | 0 | 0 | 0 | 192 | 0 |
 
+### Which change accounts for the gain?
+
+Each row moves from the first model to the second. A gain requires eight correct actions on a case that the first model missed. Losses count the reverse. The change and 95% bootstrap interval are in percentage points, resampling 48 whole cases. These are exploratory comparisons on a reused test set. Equal scores do not establish equivalence.
+
+| Comparison | Gained | Lost | Change | Interval |
+|---|---:|---:|---:|---:|
+| 2.45B source · 1917 → Gain only · 1917 | 0 | 0 | 0.0 | No discordant cases |
+| 2.45B source · 1917 → Mapped keys · 1917 | 28 | 0 | +58.3 | +43.8 to +72.9 |
+| Mapped keys · 1917 → Mapped teacher · 1917 | 0 | 28 | -58.3 | -72.9 to -43.8 |
+
 ### Which attention heads help the model choose the next action?
 
 We select four heads in each of eight layers by the sensitivity of the average of the two tool contrasts. The second student uses the first student’s locations. Activation tests change the selected outputs by 20% in the predicted direction, reverse the change, or move it to random or weakly sensitive heads in the same layers. Predicted is the linear estimate on the training set, averaged over both tools.
@@ -294,7 +323,7 @@ Card and Month measure changes in the log odds of starting that request versus a
 | Weight | Mapped keys · 1917 | – | +12.18 (+11.92 to +12.44) | +20.04 (+19.80 to +20.26) | 229,376 |
 | Weight | Gain only · 1917 | – | +3.60 (+3.36 to +3.82) | -2.33 (-2.45 to -2.21) | 0 |
 
-Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action. Random keys and Low sensitivity keys use the same verified actions at control sites. Explicit teacher and Repeated teacher keep student inputs fixed while changing the teacher prompt or rerunning it.
+Gain only scales the corresponding output projection columns. Learned edits fit rank-eight updates to those columns, merge them, restore the source and check the saved model after reloading. All learned arms train on the complete correct action. Mapped teacher, Random heads and Low sensitivity also use the teacher’s four first-token scores. Mapped keys uses the correct choice instead. Shuffled teacher rotates teacher scores within each correct action. Random keys and Low sensitivity keys use the same verified actions at control sites. Repeated teacher reruns the teacher. Record labels and Explicit query make the individual changes, while Explicit teacher makes both. Only the teacher receives these prompt changes.
 
 ### What does changing the lookup policy cost?
 

@@ -2,6 +2,19 @@
 
 At dispatch on Dec 27 at 04:42 UTC-05:00, **commands-teacher** was running or queued. The last dispatch had 150 completed steps, 84 eligible including the current step, and 472 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
+The last ten-minute check ran on Dec 27 at 04:50 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
+
+### Work sharing the current 120B teacher load
+
+These counts show saved work. The queue validates the combined job when its worker exits. The first two comparisons also appear in [Tool decisions](reports/binding.md#do-the-edits-preserve-research-tool-use).
+
+| Comparison | Unit | Saved | Planned |
+|---|---|---:|---:|
+| Tool command names | Sets of 24 questions | 10 | 10 |
+| Teacher prompt changes | Sets of 384 actions | 4 | 4 |
+| Wording, layout and choice order | Responses | 528 | 1024 |
+| Longer reasoning budget | Responses | 0 | 192 |
+
 ## Does narrowing preserve previous successes?
 
 Keep the trained routing model at one pass and physically remove feed-forward channels. For each target width compare four rankings with the same ridge reconstruction. Context reserves a quarter of the channels for the largest differences between decision-changing and decision-preserving activation changes. Energy uses mean square activity times output weight energy. Shuffled permutes the context scores before selection. Random chooses channels uniformly. All three matrices get smaller.

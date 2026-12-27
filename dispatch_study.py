@@ -28,6 +28,8 @@ ARMS = (
     "repeat",
     "keyrandom",
     "keyweak",
+    "records",
+    "query",
 )
 TITLES = (
     "Mapped teacher",
@@ -40,7 +42,10 @@ TITLES = (
     "Repeated teacher",
     "Random keys",
     "Low sensitivity keys",
+    "Record labels",
+    "Explicit query",
 )
+CUES = {"repeat": "repeat", "explicit": "both", "records": "records", "query": "query"}
 
 
 def trained(seed, arm):
@@ -322,7 +327,7 @@ def edits(seed, arms):
         deps = [ROOT / str(seed) / "scan.json"]
         if arm != "gain":
             deps.append(ROOT / "teacher/supervision.json")
-        if arm in ("explicit", "repeat"):
+        if arm in CUES:
             from dispatch_cues import HOME
 
             deps.append(HOME / "complete.json")

@@ -438,6 +438,62 @@ def waves():
     return lines
 
 
+def progress(current):
+    from check_queue import STATE
+
+    lines = []
+    if STATE.is_file():
+        check = read(STATE)
+        stamp = datetime.fromisoformat(check["checked"]).strftime("%b %d at %H:%M %Z")
+        lines.extend(
+            [
+                f"The last ten-minute check ran on {stamp}. It found {len(check['review'])} items for review. The latest experiment output at that check was {check['age_minutes']} minutes old.",
+                "",
+            ]
+        )
+    if current != "commands-teacher":
+        return lines
+    from dispatch_cues import FORMS, HOME
+    from dispatch_study import COUNTS
+    from policy_budget import OUT as LONG
+    from policy_budget import panel
+    from policy_cross import CROSS, projects
+    from tool_names import ROOT as COMMANDS
+    from tool_names import TOOLS
+
+    def saved(folder, temporary):
+        for f in ("complete.json", temporary, "complete.json"):
+            try:
+                return len(read(folder / f)["rows"])
+            except FileNotFoundError:
+                continue
+        return 0
+
+    commands = sum(
+        (COMMANDS / "teacher" / f"{a}_{b}" / f"{mode}.json").is_file()
+        for a, b in TOOLS
+        for mode in ("independent", "supplied")
+    )
+    # Only whole prompt variants are written to disk in the cue study.
+    variants = sum((HOME / f"{form}.json").is_file() for form in FORMS)
+    lines.extend(
+        [
+            "### Work sharing the current 120B teacher load",
+            "",
+            "These counts show saved work. The queue validates the combined job when its worker exits. The first two comparisons also appear in [Tool decisions](reports/binding.md#do-the-edits-preserve-research-tool-use).",
+            "",
+            "| Comparison | Unit | Saved | Planned |",
+            "|---|---|---:|---:|",
+            f"| Tool command names | Sets of 24 questions | {commands} | {2 * len(TOOLS)} |",
+            f"| Teacher prompt changes | Sets of {8 * COUNTS['fit']} actions | {variants} | {len(FORMS)} |",
+            f"| Wording, layout and choice order | Responses | {saved(CROSS / 'teacher', 'partial.json')} | {len(projects())} |",
+            f"| Longer reasoning budget | Responses | {saved(LONG / 'teacher', 'progress.json')} | {len(panel())} |",
+            "",
+        ]
+    )
+    return lines
+
+
 def results():
     doc = ["# Dense compression and the research queue", ""]
     file = ROOT / "queue.json"
@@ -449,6 +505,7 @@ def results():
             f"At dispatch on {stamp}, **{current}** was {state['status']}. The last dispatch had {state['complete']} completed steps, {state['eligible']} eligible including the current step, and {state['waiting']} waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.",
             "",
         ]
+        doc += progress(current)
         if state["failed"]:
             doc += [
                 f"{len(state['failed'])} steps require review after two attempts.",
