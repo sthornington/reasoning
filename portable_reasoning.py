@@ -1,0 +1,335 @@
+"""Re-evaluate the identical paired reasoning panel and games on standalone GGUF files."""
+
+import argparse
+import itertools
+import time
+
+from binding_portable import BINS, buffers, checksum, recipe
+from cognition import DIRECT, game_prompt
+from compact_transfer import model as compact
+from evaluate_gguf import check_template
+from infer import path_for
+from inquiry import write
+from mac_core import server
+from reasoning_guard import (
+    BATCH,
+    MODES,
+    ROOT,
+    evaluate,
+    layouts,
+    metadata,
+    questions,
+    validate,
+)
+from skills_probe import LAB, digest
+from width_study import SEEDS, read
+
+BASE = ROOT / "standalone"
+TOKENS = BASE / "inputs.json"
+CONTEXT = 1536
+BASELINE = "narrow_1917_5120_conditional"
+PINNED = "36dd2ec4ccdb1821693508468cab188cdd77f8cc9a1e9e1f466f495f42d59065"
+
+
+def prompts():
+    seen = set()
+    for q in questions():
+        seen.add((DIRECT, q.prompt))
+    for buttons, mapping, target in layouts():
+        for k in (0, 1, 2):
+            for moves in itertools.permutations(buttons, k):
+                history = "".join(
+                    f"Test {x} lit lamp {mapping[buttons.index(x)]}.\n" for x in moves
+                )
+                seen.add(game_prompt(buttons, history, target))
+    return sorted(seen)
+
+
+def make_tokens():
+    """Use the same native tokenization as infer.Student on every legal observation path."""
+    from transformers import AutoTokenizer
+
+    student = LAB / compact(SEEDS[0], "joint") / "model"
+    tok = AutoTokenizer.from_pretrained(
+        student, fix_mistral_regex=True, local_files_only=True
+    )
+    if tok.eos_token_id != 2:
+        raise ValueError("Unexpected end token")
+    advice = "\n\n" + (path_for("student") / "SYSTEM_PROMPT.txt").read_text()
+    result = {}
+    for mode, limit in MODES.items():
+        long = mode == "deliberating"
+        all_ids = []
+        for system, question in prompts():
+            text = tok.apply_chat_template(
+                [
+                    {"role": "system", "content": system + (advice if long else "")},
+                    {"role": "user", "content": question},
+                ],
+                add_generation_prompt=True,
+                tokenize=False,
+            )
+            ids = tok.encode(
+                text + ("[THINK]" if long else "[THINK][/THINK]Response:"),
+                add_special_tokens=False,
+            )
+            if (
+                len(ids) + limit >= CONTEXT
+                or ids[:2] != [1, 17]
+                or (ids[-1] != 34 if long else ids[-4:] != [34, 35, 6566, 1058])
+            ):
+                raise ValueError("Mismatched native template")
+            all_ids.append(ids)
+        result[mode] = all_ids
+        print(mode, len(all_ids), max(map(len, all_ids)), flush=True)
+    fp = digest((prompts(), result))
+    print("Native input digest", fp, flush=True)
+    if fp != PINNED:
+        raise ValueError("Native inputs changed")
+    write(TOKENS, result)
+
+
+def cached():
+    ids = read(TOKENS)
+    ps = prompts()
+    if digest((ps, ids)) != PINNED:
+        raise ValueError("Changed tokenization or cases")
+    return {m: dict(zip(ps, seqs, strict=True)) for m, seqs in ids.items()}
+
+
+class Portable:
+    def __init__(self, client, slots, mode):
+        self.client = client
+        self.slots = slots
+        self.mode = mode
+        self.ids = cached()[mode]
+        self.calls = []
+
+    def decode(self, r, budget):
+        ids = r["tokens"]
+        if (
+            r["stop_type"] not in ("eos", "limit")
+            or r["truncated"]
+            or len(ids) != r["tokens_predicted"]
+            or not 0 < len(ids) <= budget
+            or (r["stop_type"] == "eos") != (ids[-1] == 2)
+            or 2 in ids[:-1]
+        ):
+            raise ValueError("Incomplete response or changed EOS token")
+        if ids[-1] != 2:
+            return "", len(ids), False
+        ids = ids[:-1]
+        answer = ids
+        if self.mode == "deliberating":
+            answer = ids[len(ids) - ids[::-1].index(35) :] if 35 in ids else []
+        text = (
+            self.client.request("/detokenize", {"tokens": answer})["content"]
+            if answer
+            else ""
+        )
+        return text.strip(), len(ids), True
+
+    def generate(self, inputs, budget):
+        if budget != MODES[self.mode]:
+            raise ValueError("Wrong reasoning budget")
+        values = []
+        for j in range(0, len(inputs), self.slots):
+            ids = [self.ids[p] for p in inputs[j : j + self.slots]]
+            start = time.monotonic()
+            raw = self.client.request(
+                "/completion",
+                {
+                    "prompt": ids,
+                    "temperature": 0,
+                    "n_predict": budget,
+                    "return_tokens": True,
+                    "cache_prompt": True,
+                    "seed": 1917,
+                },
+                timeout=360,
+            )
+            result = raw if isinstance(raw, list) else [raw]
+            if [v["index"] for v in result] != list(range(len(ids))):
+                raise RuntimeError("Reordered GGUF responses")
+            values.extend(self.decode(r, budget) for r in result)
+            self.calls.append(
+                [
+                    len(result),
+                    sum(r["tokens_predicted"] for r in result),
+                    time.monotonic() - start,
+                ]
+            )
+        return values
+
+
+def export_info(name, fmt):
+    folder = LAB / name / "portable"
+    info = read(folder / (fmt + ".json"))
+    if any(info[k] != v for k, v in recipe(name, fmt).items()):
+        raise RuntimeError("Changed export source")
+    if fmt != "BF16" and info["bf16"] != read(folder / "BF16.json")["sha256"]:
+        raise RuntimeError("Changed BF16 parent")
+    return info
+
+
+def identity(name, fmt, mode, cpu):
+    info = export_info(name, fmt)
+    return {
+        "inputs": PINNED,
+        "weights": info,
+        "panel": metadata(info["sha256"], mode),
+        "slots": 4 if cpu else BATCH,
+        "cpu_threads": 3 if cpu else None,
+        "context": 1024 if cpu else CONTEXT,
+        "version": 1,
+    }
+
+
+def destination(name, fmt, cpu):
+    return BASE / name / ("cpu" if cpu else "gpu") / fmt
+
+
+def run(name, fmt, mode, cpu=False):
+    import resource
+
+    data = identity(name, fmt, mode, cpu)
+    fp = data["weights"]["sha256"]
+    model = LAB / name / "portable" / (fmt + ".gguf")
+
+    def verify():
+        if model.stat().st_size != data["weights"]["bytes"] or checksum(model) != fp:
+            raise RuntimeError("Changed GGUF file")
+
+    verify()
+    folder = destination(name, fmt, cpu)
+    folder.mkdir(parents=True, exist_ok=True)
+    spec = folder / (mode + "-plan.json")
+    if spec.exists() and read(spec) != data:
+        raise RuntimeError("Different portable study")
+    write(spec, data)
+    log = folder / (mode + ".log")
+    start = time.monotonic()
+    with (
+        log.open("w") as out,
+        server(
+            model,
+            str(BINS / "llama-server"),
+            slots=data["slots"],
+            log=out,
+            show_buffers=True,
+            context_per_slot=data["context"],
+            cpu_threads=data["cpu_threads"],
+        ) as client,
+    ):
+        check_template(client)
+        engine = Portable(client, data["slots"], mode)
+        evaluate(engine, fmt, fp, mode, root=folder.parent)
+    scores = read(folder / (mode + ".json"))
+    hits, pairs, _ = validate(scores, fp, mode)
+    verify()
+    usage = buffers(log.read_text(errors="replace"))
+    if not cpu and set(usage) != {"model", "compute", "KV"}:
+        raise RuntimeError("GPU buffers missing")
+    requests = sum(1 + len(g["moves"]) for g in scores["games"]) + len(scores["rows"])
+    complete = sum(c[0] for c in engine.calls) == requests
+    write(
+        folder / (mode + "-complete.json"),
+        {
+            "spec": data,
+            "buffers": usage,
+            "child_peak_kib": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+            "elapsed": time.monotonic() - start,
+            "measurements": engine.calls if complete else [],
+            "digest": digest(scores),
+        },
+    )
+    print(
+        name,
+        fmt,
+        mode,
+        sum(hits.values()),
+        sum(pairs.values()),
+        sum(g["correct"] for g in scores["games"]),
+        flush=True,
+    )
+
+
+def variants():
+    for arm in ("joint", "mentor", "path", "thin"):
+        yield (
+            compact(SEEDS[0], arm),
+            {
+                "joint": "Transplant",
+                "mentor": "Teacher labels",
+                "path": "Mapped blocks",
+                "thin": "Thin transplant",
+            }[arm],
+        )
+
+
+def checked(name, fmt, mode, cpu=False):
+    folder = destination(name, fmt, cpu)
+    info = read(folder / (mode + "-complete.json"))
+    spec = identity(name, fmt, mode, cpu)
+    if info["spec"] != spec:
+        raise ValueError("Wrong portable configuration")
+    data = read(folder / (mode + ".json"))
+    if digest(data) != info["digest"]:
+        raise ValueError("Changed portable result")
+    validate(data, spec["weights"]["sha256"], mode)
+    return data, info
+
+
+def jobs():
+    from campaign import Work
+    from dispatch_portable import BASE as DEPLOY
+
+    yield Work(
+        "reason-inputs",
+        TOKENS,
+        ("./torch-run", "portable_reasoning.py", "inputs"),
+        (LAB / compact(SEEDS[0], "joint") / "compact.json",),
+    )
+    for mode in MODES:
+        for name, _ in variants():
+            for fmt in ("BF16", "Q4_K_M"):
+                marker = destination(name, fmt, False) / (mode + "-complete.json")
+                yield Work(
+                    f"reason-gguf-{name}-{fmt}-{mode}",
+                    marker,
+                    (
+                        "flock",
+                        ".local/gpu.lock",
+                        "python3",
+                        "-u",
+                        "memory_watch.py",
+                        "portable_reasoning.py",
+                        name,
+                        fmt,
+                        mode,
+                    ),
+                    (
+                        TOKENS,
+                        DEPLOY / name / fmt / "complete.json",
+                        ROOT / "teacher/complete.json",
+                    ),
+                )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("name", choices=["inputs", BASELINE, *(n for n, _ in variants())])
+    p.add_argument("fmt", choices=["BF16", "Q4_K_M"], nargs="?")
+    p.add_argument("mode", choices=MODES, nargs="?")
+    p.add_argument("--cpu", action="store_true")
+    args = p.parse_args()
+    if args.name == "inputs":
+        make_tokens()
+    elif not args.fmt or not args.mode:
+        p.error("Supply format and mode")
+    elif args.cpu != (args.name == BASELINE) or (
+        args.cpu and (args.fmt, args.mode) != ("Q4_K_M", "direct")
+    ):
+        p.error("The supplemental CPU control uses only Q4_K_M direct")
+    else:
+        run(args.name, args.fmt, args.mode, args.cpu)

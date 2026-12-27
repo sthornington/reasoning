@@ -177,8 +177,8 @@ class Batched:
         ]
 
 
-def evaluate(engine, name, identity, mode):
-    path = ROOT / name / f"{mode}.json"
+def evaluate(engine, name, identity, mode, *, root=None):
+    path = (ROOT if root is None else root) / name / f"{mode}.json"
     if path.exists():
         validate(read(path), identity, mode)
         return

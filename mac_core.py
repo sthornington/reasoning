@@ -76,6 +76,7 @@ def server(
     context_per_slot=512,
     *,
     show_buffers=False,
+    cpu_threads=None,
 ):
     if not Path(model).is_file():
         raise FileNotFoundError(model)
@@ -96,7 +97,7 @@ def server(
         "-m",
         str(model),
         "-ngl",
-        "99",
+        "99" if cpu_threads is None else "0",
         "-np",
         str(slots),
         "-c",
@@ -106,6 +107,23 @@ def server(
     ]
     if show_buffers:
         cmd.extend(["-lv", "4"])
+    if cpu_threads is not None:
+        if not isinstance(cpu_threads, int) or cpu_threads < 1:
+            raise ValueError("Expected positive CPU thread count")
+        cmd.extend(
+            [
+                "--device",
+                "none",
+                "-t",
+                str(cpu_threads),
+                "-tb",
+                str(cpu_threads),
+                "-b",
+                "256",
+                "-ub",
+                "128",
+            ]
+        )
     with subprocess.Popen(
         cmd, stdout=log or sys.stderr, stderr=subprocess.STDOUT
     ) as process:

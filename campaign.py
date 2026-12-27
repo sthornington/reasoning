@@ -194,6 +194,7 @@ def plan():
     from policy_intervention import jobs as policy_scan
     from policy_public import attention as attention_models
     from policy_public import job as public_test
+    from portable_reasoning import jobs as portable_reasoning
     from reasoning_guard import job as reasoning_job
     from reasoning_guard import models as guard_models
     from redistribute import LARGER
@@ -331,11 +332,21 @@ def plan():
                                     ("Q4_K_M",), names=(compact_model(seed, "joint"),)
                                 )
                             )
+                            portable = list(portable_reasoning())
+                            fixed.extend(
+                                j
+                                for j in portable
+                                if not j.key.endswith("-deliberating")
+                            )
                         fixed.append(reasoning_job(first_checks[0]))
                         fixed.append(path_job(seed))
                         fixed.append(argument_scan(seed))
                         fixed.extend(compact_jobs(seed, PATH_EDITS))
                         fixed.extend(button_jobs(seed))
+                        if seed == SEEDS[0]:
+                            fixed.extend(
+                                j for j in portable if j.key.endswith("-deliberating")
+                            )
                         fixed.append(reasoning_job(first_checks[1]))
                         fixed.extend(public_test(buttons(seed, arm)) for arm in BUTTONS)
                         button_checks = [

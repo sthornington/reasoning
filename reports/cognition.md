@@ -146,6 +146,12 @@ Each count is a complete pair or a game. Kept, Gained and Lost compare the same 
 | Grid rule | 120B | 6 | 3 | 3 | 0 | 3 | 13.0 | 685.1 | 0 | – | – |
 | Switch game | 120B | 0 | 24 | 0 | 24 | 0 | – | – | 24 | – | – |
 
+## Does reasoning survive standalone deployment?
+
+We run the same 224 questions and 24 interactive games on standalone GGUF files with llama.cpp on the GB10. The input token IDs come from the native student tokenizer. Every possible game history is covered. The limits are 24 or 768 generated tokens per response, including the end token. The long mode scores only the final answer. The 2.45B conditional CPU run is a separate control without the lookup transplant. It runs alongside the teacher, so timing cannot be compared with the GPU measurements.
+
+Standalone measurements are pending.
+
 ## Can the student infer the untested button?
 
 After two successful tests there is only one possible mapping. Here we supply the two observations and request a single button. Each of 24 layouts has six questions. Change the lamp lit by one tested button and change which lamp is requested. Four questions require tracking both changes. Two ask about the unchanged lamp. A complete layout requires six correct letters. The three types each have 48 questions. This reading test isolates one part of the interactive game.
