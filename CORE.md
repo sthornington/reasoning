@@ -1,8 +1,24 @@
 # Distilling a dense reasoning core
 
-With 6.04% fewer weights, the reordered model passed all four evidence checks on 233 of 256 new cases, compared with 146 for the original. It also had trouble abstaining on a separate set of ship records. The paired repair targets that weakness.
+The 3.22B model solves 199 of 256 short reasoning problems, compared with 214 for an equally trained full-width model. It uses 6.04% fewer weights. Both completed 126 of 128 supported searches. The smaller model still recalls facts. Selective removal of factual knowledge remains unproven.
 
 See the [held-out results](reports/validation.md) for new prompts and separate checks of formatting and language. The [Theta experiments](THETA.md) cover the 8B model.
+
+## The local candidate
+
+The selected text model is in `.local/core/p8352/model`. It runs without the teacher or the editor. Its 3,221,978,112 parameters occupy 6,443,983,600 bytes of BF16 weights. The full-width control occupies 6,858,040,048 bytes at the same precision. All weights and individual predictions remain local. The research repository includes the code and summary tables.
+
+```bash
+./torch-run ask_core.py .local/core/p8352/model --demo
+```
+
+The most revealing comparison is against the same training at full width. The smaller model scored 199 of 256 on short reasoning against 214 at full width. It gained five cases and lost twenty. Both scored 128 of 128 on ordering. The whole gap came from arithmetic, with 71 versus 86 correct. Both completed the same 126 of 128 supported searches. The smaller model passed 239 four-way evidence cases against 247 for the trained full-width model, with all eight net losses in the train domain.
+
+The [fresh results](reports/audit.md) compare the original model with the trained candidates. The paired version gained 101 complete evidence cases and lost eight relative to the original, a net gain of 36.3 percentage points. The 95% interval across cases is +29.7 to +43.4 points. Sixteen of its 17 failures came from the train-length questions. On those questions, removing evidence still often led it to give an unsupported answer.
+
+The paired model solved all 128 ordering problems and 71 of 128 calculations. Its two errors on supported searches occurred after retrieval. Language loss rose 0.0601 nats per token relative to the original. The model passed all four checks for six more cases than the smaller model trained with varied order alone. The paired interval for this difference is −1.2 to +6.2 percentage points. This comparison does not establish an advantage from adding the generated pairs.
+
+The model is a research prototype. Self-distillation fitted surviving feed-forward weights to the original 3B outputs. Later training used verified answers and generated pairs. The [Theta experiments](THETA.md) used a different model and their edits are absent from this checkpoint. The increased score on factual recall in the first split argues against treating this result as selective removal of knowledge.
 
 ## Why this attempt differs
 
@@ -120,7 +136,7 @@ We ran the quarter-strength model in a fresh process with three lines of text in
 | Built in 1963 | Mavino | 21 |
 | Removed | Mavino | UNKNOWN |
 
-The same weights produced all three answers. The text index excluded the other boat from the returned evidence. This example demonstrates the interface. The missing-record test is harder because it places a tempting wrong answer directly in the prompt. Reproduce the example with [the local runner](README.md#test-a-separate-archive).
+The same weights produced all three answers. The final paired repair also produced the same three queries and answers when we ran the standalone demo again. The text index excluded the other boat from the returned evidence. This example demonstrates the interface. The missing-record test is harder because it places a tempting wrong answer directly in the prompt. Reproduce the example with [the local runner](README.md#test-a-separate-archive).
 
 ## What changed after varying the records?
 
@@ -129,3 +145,13 @@ On the [first split](reports/validation.md), the reordered variant scored 192 of
 The [fresh check](reports/audit.md) uses new domains. The reordered model passed all four evidence variants in 233 cases compared with 146 for the parent. It gained 92 and lost five. Reasoning rose from 117 to 202. This result can coexist with a poor score on ship records. The response to missing evidence varies across templates.
 
 A new full-width control gets the same 1,947 training examples as the paired repair. Both use rank-eight updates with the same seed, optimizer and full merge. This comparison separates the cost of the cut from the benefit of additional practice.
+
+## Decision after the matched control
+
+At full width the matched model reached 249 of 256 on the initial reasoning set versus 217 for the smaller model. On the fresh set it scored 214 versus 199. The smaller model retained 93.0% of the full-width reasoning score on the fresh templates. The paired difference was −5.9 percentage points with a 95% interval from −9.8 to −2.3. In contrast, both models got all original and changed evidence values correct on both sets, and fresh supported search was identical. Normalized factual recall on the initial split was 39 for the smaller model, 42 for the trained full-width model and 23 for the initial model. This low-scoring set does not establish that any facts disappeared.
+
+**Use the paired 3.22B export for research and the 3.43B trained export as its comparison.** The latter is at `.local/core/p9216/model`. The small model saves 414,056,448 bytes at the same precision. With room for either model, the trained full-width one has stronger short arithmetic performance. Both still make mistakes. No speedup is inferred from parameter count.
+
+**Keep the work on the GB10.** The 6.04% cut falls short of the 15% target. The matched reasoning score also misses the proposed 95% retention threshold. Only one training seed was evaluated. A larger teacher verified the extra exercises, and the generated labels would have been available without it. We have yet to show a unique benefit from the larger teacher or to extract a better core from a larger dense parent at fixed size. There is no basis here for buying a larger machine or renting a GPU cluster.
+
+The next useful experiment is to compare two equally sized cuts. Protect features sensitive to multi-step arithmetic in one and retain the general sensitivity ranking in the other. Keep the examples, fitting budget and widths fixed, isolate the effect of teacher filtering, and repeat on fresh problems across multiple seeds. An improvement on the same templates alone would be weak evidence of broader transfer.

@@ -1,5 +1,9 @@
 # Can a larger dense model yield a smarter small one?
 
+## Latest decision
+
+The [local prototype](CORE.md) is 6.04% smaller than the 3B text parent. The [fresh comparison](reports/audit.md) measures the same training with and without the cut. The smaller model got 199 versus 214 short reasoning problems and 126 versus 126 supported searches. The remaining arithmetic gap and single-seed evidence argue for more local work before any hardware expense. The agenda below records the original proposal.
+
 ## The 24-hour decision
 
 **The experiment succeeds if a physically smaller model still solves fresh problems, speaks coherently, finds missing information and follows new evidence.** A fall in trivia accuracy by itself earns no credit. The first day should produce a measured trade-off curve, a reloadable candidate if one qualifies, and a decision about scaling. A negative result is useful if it rules out a proposed compression method.

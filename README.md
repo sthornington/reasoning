@@ -4,6 +4,12 @@ This repository tests whether a small model can solve a stronger model’s probl
 
 Start with the [24-hour research plan](PLAN.md) and the [weight-space analysis](WEIGHT_SPACE.md). The latter evaluates Theta, CrossGMN and five related approaches and describes the controls required before attributing a function to a weight.
 
+The current standalone candidate is in `.local/core/p8352/model` on the GB10. Read the [distillation log](CORE.md), [fresh comparisons](reports/audit.md), [earlier held-out results](reports/validation.md) and [Theta experiments](THETA.md). The model and training data stay on the workstation.
+
+```bash
+./torch-run ask_core.py .local/core/p8352/model --demo
+```
+
 ## Pilot
 
 The frozen development set uses 50 two-hop [MuSiQue](https://arxiv.org/abs/2108.00573) questions from the [answerable development split](https://huggingface.co/datasets/bdsaglam/musique/tree/22873a405dd809893b22ada0b499299fb612d2df), 50 generated two-record book and author questions, and 50 self-contained date arithmetic controls. The local SQLite FTS5 corpus contains 21,250 distinct passages, including distractors. Each generated book needs a catalog lookup and then an author lookup under a pen name. The comparison uses the same examples for both models.

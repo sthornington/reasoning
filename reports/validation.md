@@ -14,6 +14,7 @@ The reasoning score counts 128 two-step inventory calculations and 128 questions
 | Fisher + transfer | 3,221,978,112 | 107 | 39 | 146 | 88 | 33 | 2.3780 | 4 |
 | Fisher + varied order | 3,221,978,112 | 117 | 75 | 192 | 93 | 39 | 2.3761 | 1 |
 | Paired repair (exploratory) | 3,221,978,112 | 120 | 97 | 217 | 95 | 39 | 2.3793 | 0 |
+| Full width + paired training | 3,429,006,336 | 122 | 127 | 249 | 87 | 42 | 2.3205 | 0 |
 
 Instructions use exact case and formatting across four short transformations. Recall uses first-hop questions from MuSiQue and may undercount aliases. Passage loss in nats per predicted token covers 64 reserved blocks of 256 tokens. Truncations cover the seven main prompt types, excluding the separate instruction check.
 
@@ -29,6 +30,7 @@ Each figure is out of 256. We count both versions only when the original and the
 | Fisher + transfer | 256 | 256 | 256 | 27 | 255 | 233 |
 | Fisher + varied order | 256 | 256 | 256 | 69 | 255 | 248 |
 | Paired repair (exploratory) | 256 | 256 | 256 | 256 | 256 | 250 |
+| Full width + paired training | 256 | 256 | 256 | 256 | 256 | 254 |
 
 The search task supplies the first record about a race. The model writes a query for the next record, a local SQLite full-text index returns up to two hits and the model computes an elapsed time. Credit requires the true supporting record among the hits. This tests a guided second lookup. It does not test the decision to initiate a search.
 
@@ -68,6 +70,12 @@ Gains and losses count individual cases. The difference and interval use percent
 | Paired repair (exploratory) | Reasoning | 91 | 7 | +32.8 | +26.2 to +39.1 |
 | Paired repair (exploratory) | Recall | 20 | 4 | +6.2 | +2.7 to +10.2 |
 | Paired repair (exploratory) | Supported search | 19 | 1 | +7.0 | +3.9 to +10.5 |
+| Full width + paired training | Both records | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| Full width + paired training | Instructions | 15 | 1 | +10.9 | +5.5 to +17.2 |
+| Full width + paired training | Abstention | 101 | 0 | +39.5 | +33.2 to +45.3 |
+| Full width + paired training | Reasoning | 118 | 2 | +45.3 | +39.1 to +51.6 |
+| Full width + paired training | Recall | 21 | 2 | +7.4 | +3.9 to +10.9 |
+| Full width + paired training | Supported search | 22 | 0 | +8.6 | +5.5 to +12.1 |
 
 ## Sensitivity to repeated questions
 
@@ -81,6 +89,7 @@ The first split has 249 distinct reasoning prompts among 256. Primary scores and
 | Fisher + transfer | 144 |
 | Fisher + varied order | 189 |
 | Paired repair (exploratory) | 212 |
+| Full width + paired training | 242 |
 
 ## Does answer format explain the result?
 
@@ -94,5 +103,6 @@ These additional checks were chosen after inspecting the original and the Fisher
 | Fisher + transfer | 39 | 44 | 229 | 0 |
 | Fisher + varied order | 75 | 75 | 187 | 0 |
 | Paired repair (exploratory) | 97 | 97 | 0 | 0 |
+| Full width + paired training | 127 | 127 | 0 | 0 |
 
 The [distillation log](CORE.md) describes the development choices and limitations. The [Theta trials](THETA.md) concern an independent 8B model.
