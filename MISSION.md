@@ -19,6 +19,12 @@ Give the teacher and the student the same unfamiliar decision, the same availabl
 | Judgment under uncertainty | Withhold a critical source, add a conflicting one, or supply a correction. | Guessing when evidence is inadequate, refusing a supported decision, or ignoring a correction |
 | Language and useful knowledge | Follow unfamiliar instructions, explain a trade-off and recognize domain concepts. | Losing the background needed to frame the problem or interpret the answer |
 
+## Measure reasoning and research separately
+
+Use maths, logic puzzles, riddles, unfamiliar grid transformations and interactive games to test reasoning with the problem alone. Change a premise and check whether the answer changes correctly. Keep games interactive. Measure which tests the model chooses, what it infers from the observations and whether it can apply the resulting rule.
+
+In research tasks give the models equal internet and fact database access through read-only tools. Measure deciding where to search, forming useful queries, evaluating the returned evidence, citing it and revising a decision. Replay the same evidence as a reading control. Keep sealed problems away from search engines. [Development measurements](reports/cognition.md) cover the first experiments.
+
 ## A concrete test
 
 A lab has to select a sensor for a cold room. Its procurement note specifies temperature, measurement tolerance and budget. The search collection contains a product sheet, a controlled test at room temperature, an independent cold-room test and a correction to one result. The student must work out which evidence bears on the decision, find it, compare compatible measurements and explain its recommendation. Change the corrected measurement so the preferred sensor changes. Remove the only applicable test and check whether the student can say what evidence is missing. Add an irrelevant, more recent report and check that the decision stays stable.

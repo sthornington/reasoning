@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+root=.local/results/inquiry/arithmetic
+mkdir -p "$root"
+for seed in 1917 7093; do
+    for arm in baseline plans answers; do
+        if [[ "$arm" == baseline && "$seed" != 1917 ]]; then continue; fi
+        label="arith_${arm}_${seed}"
+        if [[ "$arm" != baseline && ! -f ".local/core/teacher_transfer/$label/export.json" ]]; then
+            ./torch-run train_plans.py "$arm" --seed "$seed" > "$root/$label-train.log" 2>&1
+        fi
+        if ! test -f "$root/$label/decisions.json"; then
+            ./torch-run train_plans.py "$arm" --validate --seed "$seed" > "$root/$label-eval.log" 2>&1
+        fi
+    done
+done

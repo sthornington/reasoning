@@ -6,4 +6,6 @@ Read [the research objective](MISSION.md) when planning experiments or interpret
 
 Compare against the teacher on fresh tasks with equivalent access to evidence and tools. Report remaining gaps by capability, including cases the teacher solves and the student loses. A gain over the small baseline is partial progress. Distinguish demonstrated equivalence from a small or inconclusive difference.
 
+Test unaided maths, logic, riddles, rule induction and interactive play separately from evidence-assisted work. For research tests, give each model the same internet and fact database tools, record the sources used and add a reading control. Keep benchmark content offline.
+
 Keep weights, adapters, private records, caches and raw runs out of Git and the LAN reading room. Publish code and aggregate results at checkpoints.

@@ -5,6 +5,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from challenge import challenge
+from followups import followups, screen
 from inquiry import ROOT, VARIANTS, cases, curriculum
 from skills_probe import LAB, digest
 from teacher_report import paired_questions, scores
@@ -13,6 +14,8 @@ NAMES = {
     "teacher": "120B direct",
     "iq_baseline_1917": "3B before",
     "iq_program_1917": "Verified keys",
+    "iq_varied_1917": "Varied corrections",
+    "iq_varied_7093": "Varied corrections · seed 2",
     "iq_teacher_1917": "Raw teacher",
     "iq_answers_1917": "Final answers only",
     "iq_verified_1917": "Teacher successes",
@@ -76,7 +79,7 @@ def table(part):
         complete = sum(
             all(f"{part}-{i}-{k}" in right for k in VARIANTS) for i in range(n)
         )
-        counts.extend([complete, len(ref_right - right)])
+        counts.extend([complete, len(ref_right - right) if ref_right else "—"])
         lines.append(f"| {title} | " + " | ".join(map(str, counts)) + " |")
     return lines + [""]
 
@@ -85,7 +88,7 @@ def report():
     lines = [
         "# What the student still needs to learn",
         "",
-        "The 120B teacher solved 158 of 256 hard reasoning pairs. Its 3.22B student solved 10 before the new training. The teacher also struggled with the optional search command. These are separate problems. [Read the protocol](INQUIRY.md) and [the project objective](MISSION.md).",
+        "The 120B teacher solved 158 of 256 hard reasoning pairs. Its 3.22B student solved 10 before the new training. The teacher also struggled with the optional search command. These are separate problems. [See puzzles, games and research](reports/cognition.md), [the protocol](INQUIRY.md) and [the project objective](MISSION.md).",
         "",
         "Tables show completed measurements only. The study is ongoing. A result on the original 256 pairs can guide development. Further training informed by those results needs fresh confirmation.",
         "",
@@ -148,9 +151,11 @@ def report():
         ("dev", "Development"),
         ("test", "Unseen products and prompts"),
         ("confirm", "Confirmation after locking the student"),
+        ("blind", "New wording after the correction study"),
     ]:
         if (
-            not result("teacher", part).exists()
+            (not result("teacher", part).exists() and part != "blind")
+            or (part == "blind" and not result("iq_program_1917", part).exists())
             or part == "confirm"
             and not result("iq_program_1917", part).exists()
         ):
@@ -188,8 +193,10 @@ def report():
         lines.append(
             f"| {title} | {meta['bytes'] / 1e9:.3f} | {previous_correct} | {decision} | {elapsed} |"
         )
+    lines += followups()
     return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":
     Path("reports/inquiry.md").write_text(report())
+    Path("reports/cognition.md").write_text(screen())

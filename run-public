@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+root=.local/results/inquiry/public
+mkdir -p "$root"
+for label in student_q6 keys_q6; do
+    if ! test -s "$root/$label/staged.json"; then
+        flock .local/gpu.lock .local/research-tools/bin/python -u research_trial.py "$label" > "$root/$label-mcp.log" 2>&1
+    fi
+done

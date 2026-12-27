@@ -18,8 +18,12 @@ RULE = (
     "Use the current correction if present. If evidence is insufficient after searching, reply UNKNOWN."
 )
 VARIANTS = ("original", "changed", "missing", "irrelevant", "supplied")
-SIZES = {"fit": 128, "dev": 24, "test": 80, "confirm": 80}
+SIZES = {"fit": 128, "dev": 24, "test": 80, "confirm": 80, "blind": 80}
 TOPICS = {
+    "blind": [
+        ("theatre", "microphone", "distortion", "outdoor", "indoor", "smaller"),
+        ("farm", "sprayer", "coverage", "windy", "still", "larger"),
+    ],
     "fit": [
         ("studio", "compressor", "file size", "text", "photo", "smaller"),
         ("workshop", "printer", "throughput", "matte", "glossy", "larger"),
@@ -56,7 +60,9 @@ class Trial:
 
 def cases(split, n=None):
     rng = random.Random(
-        {"fit": 11235, "dev": 9871, "test": 73231, "confirm": 37645}[split]
+        {"fit": 11235, "dev": 9871, "test": 73231, "confirm": 37645, "blind": 818548}[
+            split
+        ]
     )
     names = set()
 
@@ -87,6 +93,9 @@ def cases(split, n=None):
         elif split == "dev":
             q = f"Choose A or B for {org} {first}. Which {device} has {direction} {metric} under {mode} conditions? Include the report number."
             link = f"{first} {org} uses {second} as its test series."
+        elif split == "blind":
+            q = f"Which {device} should the {first} {org} obtain for {mode} use if {direction} {metric} is preferred? Return the option and report number."
+            link = f"{first} {org} registered its {device} benchmarks as {second}."
         elif split == "test":
             preference = "minimize" if direction == "smaller" else "maximize"
             q = f"{org.title()} {first} needs a {device} for {mode} operation. To {preference} {metric}, which should it buy, A or B? Give the supporting report number."
@@ -99,7 +108,10 @@ def cases(split, n=None):
         for variant in VARIANTS:
             current = alt if variant == "changed" else a
             choice = "A" if (current < b) == (direction == "smaller") else "B"
-            if split in ("test", "confirm"):
+            if split == "blind":
+                target = f"{second} report {r1}, {mode} mode. {metric.title()} A {old}, B {b}. An erratum amends the value for A to {current}."
+                foil = f"{second} report {r2}, {other} mode. {metric.title()} A {x}, B {y}."
+            elif split in ("test", "confirm"):
                 target = f"Report {r1} ({second}, {mode}). {metric.title()} measured B {b}, A {old}. Correction to A, use {current}."
                 foil = f"Report {r2} ({second}, {other}). {metric.title()} measured B {y}, A {x}."
             else:

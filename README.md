@@ -273,3 +273,34 @@ python3 publish.py
 ```
 
 The portable comparison uses `./run-compact iq_program_1917`. It converts the chosen merged student on CPU and queues independent tests for Q6_K, Q4_K_M and Q3_K_M using the shared GPU lock. Each file must pass a template check before evaluation. The same weights are stored at different precisions, so only the file footprint changes in this comparison. File size excludes runtime memory and the search collection.
+
+## Independent thinking and internet research
+
+The [current protocol and scores](reports/cognition.md) separate puzzles from research. Install the public development data and the local MCP SDK once from the project directory. The MuSiQue reference corpus uses the pinned digest in `tasks.py`.
+
+```bash
+uv venv --python python3 .local/research-tools
+uv pip install --python .local/research-tools/bin/python mcp==1.30.0
+git clone https://github.com/arcprize/ARC-AGI-2.git .local/arc-agi-2
+git -C .local/arc-agi-2 checkout --detach f3283f727488ad98fe575ea6a5ac981e4a188e49
+python3 -c 'from tasks import dataset; dataset()'
+.local/research-tools/bin/python mcp_client.py
+```
+
+The client uses stdio with `research_mcp.py`. It checks local SQLite retrieval, [Wikipedia search](https://www.mediawiki.org/wiki/API:Search), [Crossref metadata](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) and the [USGS catalog](https://earthquake.usgs.gov/fdsnws/event/1/). Only the local index and the last source participate in the two-call test. The network reads populate a local cache. Model queries to the internet in that test can contain only an allowed public month. The model chooses requests through text commands. The host validates them and makes the MCP calls. The GPU containers have no network. The research server opens no listening port.
+
+After the 120B transfer and the verified-actions student exist, run the relevant subsets. The wrappers use the common GPU lock. The guided teacher shares one model load across the public study, archive, puzzles, arithmetic and longer reasoning. Keep the same cache for all models. Separate a new study from old results before changing data or prompts.
+
+```bash
+flock .local/gpu.lock python3 cognition.py student_q6
+./run-compact
+./run-public
+./run-guided
+./run-wording
+./run-depth
+./run-plans
+python3 inquiry_report.py
+python3 publish.py
+```
+
+The aggregate pages are `cognition.html` and `retention.html`. For an active experiment, `./run-pages` watches for new results for at most 24 hours. The current study uses Python, SQLite FTS5, a local llama.cpp build and the existing offline training containers. No generated models, predictions, source snapshots or MCP caches belong in the published folder.

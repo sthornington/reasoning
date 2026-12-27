@@ -1,0 +1,13 @@
+#!/bin/bash
+# Regenerate only the allowlisted aggregate pages when new results arrive.
+set -eu
+cd "$(dirname "$0")"
+until_at=$((SECONDS+86400))
+last=""
+while (( SECONDS<until_at )); do
+    latest=$(find .local/results/inquiry -type f \( -name '*.json' -o -name validated \) -printf '%T@\n' | sort -rn | head -1)
+    if [[ "$latest" != "$last" ]]; then
+        if python3 inquiry_report.py && python3 publish.py; then last="$latest"; fi
+    fi
+    sleep 45
+done

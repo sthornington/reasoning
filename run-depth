@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+out=.local/results/inquiry/depth
+mkdir -p "$out"
+if ! test -f .local/core/teacher_transfer/iq_depth22/export.json; then
+    ./torch-run depth_trial.py > "$out/probe.log" 2>&1
+fi
+if ! test -f "$out/validated"; then
+    ./torch-run depth_trial.py --validate > "$out/reload.log" 2>&1
+    touch "$out/validated"
+fi

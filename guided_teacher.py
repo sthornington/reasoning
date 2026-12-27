@@ -26,20 +26,29 @@ class Guided:
         return self.engine.generate([(GUIDE, q) for _, q in prompts], budget)
 
 
-def run(model):
+def run(model, research=False):
     if model == "teacher":
-        engine = LargeTeacher(context=1536)
+        engine = LargeTeacher(context=3072)
         name = "strong"
     else:
         engine = load_engine(model)
         name = "strong-" + model
+    if research:
+        from research_trial import serve_engine
+
+        serve_engine(engine)
     guided = Guided(engine)
     measure(guided, cases("dev"), ROOT / f"{name}-dev.json")
     if model == "teacher":
         demonstrate(guided, ROOT / "strong-demonstrations.json")
-    for part in ("test", "confirm"):
+    for part in ("test", "blind", "confirm"):
         measure(guided, cases(part), ROOT / f"{name}-{part}.json")
     if model == "teacher":
+        from arithmetic_plans import assess
+        from cognition import run as cognition
+
+        cognition(engine, "teacher")
+        assess(engine, "teacher")
         # A separate generous budget for the strongest comparison.
         # The existing engine only returns the final response, never private traces.
         engine.thinking = True
@@ -51,4 +60,6 @@ def run(model):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("model")
-    run(p.parse_args().model)
+    p.add_argument("--research", action="store_true")
+    args = p.parse_args()
+    run(args.model, args.research)

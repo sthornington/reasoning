@@ -17,12 +17,32 @@ BASE = "from_nemotron"
 ARMS = (
     "baseline",
     "program",
+    "varied",
     "answers",
     "teacher",
     "verified",
     "guided",
     "guided_verified",
 )
+
+
+def vary_correction(item):
+    index = int(item["uid"].split("-")[1])
+    phrases = (
+        "Correction replaces A with ",
+        "Update for A, now ",
+        "The corrected A figure is ",
+        "A has been revised to ",
+        "Final measurement of A equals ",
+        "New value of A is ",
+        "A was changed to ",
+        "After retesting A became ",
+    )
+    # Keep corrections identical across the two linked cases, independently of which choice wins.
+    text = item["user"].replace(
+        phrases[0], phrases[(index // 2 + 3 * (index % 2)) % len(phrases)]
+    )
+    return {**item, "user": text}
 
 
 def teaching(arm, seed, rows, outputs):
@@ -45,6 +65,8 @@ def teaching(arm, seed, rows, outputs):
         data = [{**item, "gold": text} for item, text, good in pairs if good]
     elif arm == "answers":
         data = [item for item, _, _ in pairs if item["kind"] == "answer"]
+    elif arm == "varied":
+        data = [vary_correction(item) for item, _, _ in pairs]
     elif arm == "program":
         data = [item for item, _, _ in pairs]
     else:
@@ -107,7 +129,7 @@ def validate(a):
     )
     out = ROOT / a.label
     for split in a.parts:
-        if split in ("dev", "test", "confirm"):
+        if split in ("dev", "test", "confirm", "blind"):
             path = out / f"{split}.json"
             measure(engine, cases(split), path)
             if split == "dev" and a.arm != "baseline":

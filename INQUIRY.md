@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-The target is the smallest model that preserves 100% of the teacher’s reasoning, logic and tool capability. We will report teacher successes lost, student-only successes, and exact overlap on each task. Zero observed losses on a finite sample would leave uncertainty about new tasks. A tie on a task both models fail is uninformative.
+Our 120B teacher solved 158 of 256 hard reasoning pairs. Its 3B student solved 10. We’re testing where that gap comes from with fresh puzzles, maths and interactive games. Separate research trials compare independent searches with decisions made from the same records supplied up front.
 
-[Live aggregate results](reports/inquiry.md) include reasoning pairs, the teacher’s search demonstrations, new decisions and the effects of weight edits.
+[Puzzles, games and research](reports/cognition.md) show completed comparisons on the new tasks. [Live aggregate results](reports/inquiry.md) include reasoning pairs, the teacher’s search demonstrations, new decisions and the effects of weight edits.
 
 ## What counts
 

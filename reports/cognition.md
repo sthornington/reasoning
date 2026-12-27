@@ -1,0 +1,38 @@
+# Can the student discover a rule and use evidence?
+
+We test thinking with all reference tools switched off. A separate research test gives each model a local database and a public scientific source. A reading control supplies both records. A tool-assisted success never replaces an unaided failure. Factual recall has no score.
+
+These are small development tests. Results appear as each model finishes. A blank comparison waits for the matching teacher run. No combined score can hide a decline on a single skill. See [the larger retention study](reports/inquiry.md).
+
+## Puzzles and interactive reasoning
+
+Logic uses four statements about one hidden key. Exactly one statement is true. The generator checks every possible holder. Word riddles ask the model to build an unfamiliar three-letter word from clues. Each pair changes a single clue and has two different answers. A point requires both answers right.
+
+In the switch game, the model gets two tests of a hidden button-to-lamp mapping. It must pick distinct buttons, remember the results and then give a new sequence that operates all lamps in the requested order. The suite covers six mappings with four sets of labels. A valid sequence guessed uniformly has a one-in-six chance. This original microgame tests a small part of the interactive learning described by [ARC-AGI-3](https://arcprize.org/arc-agi/3).
+
+The [ARC-AGI-2 development sample](https://github.com/arcprize/ARC-AGI-2/tree/f3283f727488ad98fe575ea6a5ac981e4a188e49) uses 16 public training tasks, drawn in fixed shuffled order with a 1,350-character prompt limit. The filter sees only demonstrations and inputs. Each input gets one greedy attempt of up to 512 tokens. All output grids must match, including dimensions. Digit rows are text and spaces are ignored. Public tasks could be familiar from pretraining. This is a development check, not an official ARC score. The 120 public evaluation tasks remain unused.
+
+| Test | Model | Single cases correct | Complete units | Teacher only | Student only | Truncated units |
+|---|---|---:|---:|---:|---:|---:|
+
+## Public data and local facts
+
+The model chooses a local FACT lookup and a WEB query using [MCP tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools). The first finds a fictional exhibit card in a SQLite index containing 12 cards and 21,100 reference passages from [MuSiQue](https://huggingface.co/datasets/bdsaglam/musique). The second reads the largest earthquake magnitude for the specified UTC month from the [USGS catalog](https://earthquake.usgs.gov/fdsnws/event/1/). Responses are cached so the models receive identical observations. Only public dates go to USGS. No puzzle, prompt, local record or model answer goes online.
+
+Each of twelve exhibits has two questions with opposite inequalities. The model has two calls and must make the correct decision, cite the correct card and give the observed magnitude. Independent successes require retrieving both relevant records. In the reading control the model receives these same records up front. The model sees command names and their syntax. In the separate staged diagnostic, the controller picks the tools in sequence. The model gives the exhibit name, month and a bare yes or no. Incorrect arguments end the attempt. That simpler format removes both tool routing and citation requirements. These tests leave open-ended investigation for a separate study.
+
+| Mode | Model | Right card retrieved | Right month retrieved | Decisions /24 | Both versions /12 | Teacher-only pairs | Student-only pairs |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Independent | 3B Q6 with search training | 0 | 0 | 0 | 0 | — | — |
+| Supplied | 3B Q6 with search training | Given | Given | 16 | 4 | — | — |
+
+## Maths with and without a calculator
+
+Each set contains 192 pairs across multiplication followed by subtraction, elapsed full years, and differences after a change. Both variants must pass. The fresh set has new values and wording. We score the direct answer, then the answer the model writes after a calculation, then the result of executing its calculation. A faithful plan also uses the intended operation and inputs in both variants. The interpreter accepts three operations and cannot run code.
+
+The two student training conditions each use 1,536 arithmetic examples and the same 384 search examples. The planning condition teaches an expression plus its result. The answer control teaches the result alone. They share example counts and optimizer steps, with different numbers of output tokens. Both start from the model trained on verified search actions. Teacher-only counts compare each mode separately.
+
+| Set | Model | Direct | Written after plan | Executed | Faithful | Teacher only, direct | Teacher only, executed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Fresh | Before training | 6 | 0 | 0 | 0 | — | — |
+| Hard | Before training | 9 | 0 | 0 | 0 | — | — |

@@ -1,6 +1,6 @@
 # What the student still needs to learn
 
-The 120B teacher solved 158 of 256 hard reasoning pairs. Its 3.22B student solved 10 before the new training. The teacher also struggled with the optional search command. These are separate problems. [Read the protocol](INQUIRY.md) and [the project objective](MISSION.md).
+The 120B teacher solved 158 of 256 hard reasoning pairs. Its 3.22B student solved 10 before the new training. The teacher also struggled with the optional search command. These are separate problems. [See puzzles, games and research](reports/cognition.md), [the protocol](INQUIRY.md) and [the project objective](MISSION.md).
 
 Tables show completed measurements only. The study is ongoing. A result on the original 256 pairs can guide development. Further training informed by those results needs fresh confirmation.
 
@@ -12,6 +12,11 @@ Each column requires both variants correct on 64 pairs. The score for a date pai
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 120B direct | 63 | 63 | 2 | 30 | 158 | 0 | 0 |
 | 3B before | 6 | 0 | 2 | 2 | 10 | 150 | 2 |
+| Verified keys | 6 | 0 | 2 | 3 | 11 | 149 | 2 |
+| Raw teacher | 6 | 0 | 3 | 2 | 11 | 150 | 3 |
+| Keys · Q6_K | 7 | 0 | 3 | 0 | 10 | 151 | 3 |
+| Keys · Q4_K_M | 5 | 0 | 1 | 3 | 9 | 150 | 1 |
+| Keys · Q3_K_M | 5 | 1 | 2 | 1 | 9 | 151 | 2 |
 
 ## Teaching material
 
@@ -31,6 +36,11 @@ Each column covers 24 organizations. Complete requires all five versions correct
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 120B direct | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 | 3B before | 0 | 0 | 0 | 0 | 12 | 0 | 2 |
+| Verified keys | 21 | 24 | 24 | 23 | 21 | 20 | 1 |
+| Raw teacher | 0 | 0 | 0 | 0 | 13 | 0 | 1 |
+| Keys · Q6_K | 20 | 24 | 24 | 23 | 21 | 20 | 1 |
+| Keys · Q4_K_M | 19 | 23 | 23 | 22 | 21 | 18 | 1 |
+| Keys · Q3_K_M | 22 | 24 | 12 | 23 | 21 | 12 | 1 |
 
 ## Unseen products and prompts
 
@@ -40,6 +50,11 @@ Each column covers 80 organizations. Complete requires all five versions correct
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 120B direct | 0 | 0 | 0 | 0 | 54 | 0 | 0 |
 | 3B before | 0 | 0 | 0 | 0 | 49 | 0 | 14 |
+| Verified keys | 37 | 37 | 47 | 35 | 47 | 0 | 19 |
+| Raw teacher | 0 | 0 | 0 | 0 | 52 | 0 | 7 |
+| Keys · Q6_K | 37 | 38 | 48 | 36 | 47 | 0 | 19 |
+| Keys · Q4_K_M | 40 | 37 | 54 | 39 | 43 | 0 | 23 |
+| Keys · Q3_K_M | 45 | 39 | 0 | 40 | 43 | 0 | 22 |
 
 ## Deployment cost and regression checks
 
@@ -48,3 +63,32 @@ All rows in this table use the same dense architecture with 3,221,978,112 parame
 | Student | GB | Earlier reasoning | Grounded decisions | Search test seconds |
 |---|---:|---:|---:|---:|
 | 3B before | 6.444 | 395 | 49 | — |
+| Verified keys | 6.444 | 406 | 203 | — |
+| Raw teacher | 6.444 | 383 | 52 | — |
+| Keys · Q6_K | 2.813 | 407 | 206 | 34.7 |
+| Keys · Q4_K_M | 2.144 | 378 | 213 | 29.1 |
+| Keys · Q3_K_M | 1.779 | 365 | 167 | 26.1 |
+
+## Why corrected evidence failed
+
+For each of 80 pairs the model sees the same correct records. We vary only presentation. The last column changes all four features together. A point requires both choices and report numbers right. These are diagnostic replays after observing failures. Generalization requires a separate set of new corrections.
+
+| Training | Unchanged | Order | Correction wording | Question wording | Report wording | All |
+|---|---:|---:|---:|---:|---:|---:|
+| Verified keys | 2 | 4 | 69 | 15 | 0 | 78 |
+
+## Removing entire layers
+
+We temporarily remove each layer and measure the largest average change in next-token distributions across eight training groups. We then remove layers with the smallest such changes, without retraining. Three random four-layer cuts and the single most sensitive layer give comparisons. These are development results. A successful reload checks the saved model, while preservation still requires comparison against the teacher.
+
+| Cut | Parameters (B) | Earlier reasoning | Grounded decisions |
+|---|---:|---:|---:|
+| Unchanged | 3.222 | 141/283 | 113/120 |
+| Ranked 1 | 3.114 | 124/283 | 32/120 |
+| Ranked 2 | 3.005 | 101/283 | 6/120 |
+| Ranked 4 | 2.788 | 70/283 | 5/120 |
+| Ranked 6 | 2.571 | 22/283 | 0/120 |
+| Random 0 | 2.788 | 47/283 | 0/120 |
+| Random 1 | 2.788 | 39/283 | 1/120 |
+| Random 2 | 2.788 | 37/283 | 5/120 |
+| Most Sensitive | 3.114 | 0/283 | 0/120 |
