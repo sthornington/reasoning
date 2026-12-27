@@ -2292,6 +2292,10 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Activation energy | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
 | 24 | Joint, original order | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 1 |
 | 24 | Joint, sort all | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| 24 | Q3 conditional | 15 | 13 | 5 | 12 | 5 | 0 | 9 | 26 |
+| 24 | Q3 mean | 0 | 0 | 0 | 8 | 0 | 0 | 11 | 46 |
+| 24 | Joint conditional | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| 24 | Joint mean | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
 | 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
@@ -2326,6 +2330,14 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Joint, original order | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 24 | Joint, sort all | Catalog and web | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 24 | Joint, sort all | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Q3 conditional | Catalog and web | 22 | 0 | 0 | 2 | 22 | 21 | 21 |
+| 24 | Q3 conditional | Catalog | 23 | 0 | 0 | 1 | 23 | 1 | 0 |
+| 24 | Q3 mean | Catalog and web | 24 | 0 | 0 | 0 | 24 | 23 | 23 |
+| 24 | Q3 mean | Catalog | 23 | 0 | 0 | 1 | 23 | 0 | 0 |
+| 24 | Joint conditional | Catalog and web | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint conditional | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 24 | Joint mean | Catalog and web | 13 | 0 | 11 | 0 | 0 | 0 | 0 |
+| 24 | Joint mean | Catalog | 1 | 0 | 23 | 0 | 1 | 0 | 0 |
 | 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
 | 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
 
@@ -2348,6 +2360,10 @@ Turns count all model replies. Output tokens include intermediate work, commands
 | 24 | Activation energy | 96 | 1,010 | 21 | 21 | 0 |
 | 24 | Joint, original order | 96 | 1,339 | 14 | 14 | 0 |
 | 24 | Joint, sort all | 96 | 733 | 20 | 20 | 0 |
+| 24 | Q3 conditional | 179 | 1,943 | 59 | 58 | 0 |
+| 24 | Q3 mean | 184 | 2,194 | 48 | 40 | 0 |
+| 24 | Joint conditional | 96 | 898 | 14 | 14 | 0 |
+| 24 | Joint mean | 189 | 1,246 | 3 | 3 | 0 |
 | 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which rule successes survive on sixteen new maps?
@@ -2369,6 +2385,10 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 | 24 | Activation energy | 141 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
 | 24 | Joint, original order | 183 | 5 | 0 | 0 | 5 | 24 | 0 | 1 |
 | 24 | Joint, sort all | 87 | 1 | 0 | 0 | 1 | 28 | 0 | 2 |
+| 24 | Q3 conditional | 259 | 34 | 6 | 0 | 26 | 3 | 8 | 0 |
+| 24 | Q3 mean | 259 | 34 | 6 | 0 | 26 | 3 | 8 | 0 |
+| 24 | Joint conditional | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
+| 24 | Joint mean | 150 | 5 | 0 | 0 | 5 | 24 | 0 | 2 |
 | 768 | 120B teacher | 288 | 48 | 16 | 0 | – | – | – | – |
 
 ### Do the selected nineteen layers beat random placements?
@@ -2497,6 +2517,38 @@ Each row compares the same twelve pairs under the same starting evidence. A corr
 | 24 | Trained Q4 | Joint, sort all | Web | 0 | 10 | 0 |
 | 24 | 120B teacher | Joint, sort all | Read only | 8 | 2 | 0 |
 | 24 | Trained Q4 | Joint, sort all | Read only | 5 | 2 | 3 |
+| 24 | 120B teacher | Q3 conditional | Catalog and web | 8 | 1 | 1 |
+| 24 | Trained Q4 | Q3 conditional | Catalog and web | 0 | 0 | 9 |
+| 24 | 120B teacher | Q3 conditional | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 conditional | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 conditional | Web | 4 | 6 | 1 |
+| 24 | Trained Q4 | Q3 conditional | Web | 5 | 5 | 0 |
+| 24 | 120B teacher | Q3 conditional | Read only | 10 | 0 | 2 |
+| 24 | Trained Q4 | Q3 conditional | Read only | 7 | 0 | 5 |
+| 24 | 120B teacher | Q3 mean | Catalog and web | 9 | 0 | 2 |
+| 24 | Trained Q4 | Q3 mean | Catalog and web | 0 | 0 | 11 |
+| 24 | 120B teacher | Q3 mean | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Q3 mean | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Q3 mean | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Q3 mean | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Q3 mean | Read only | 6 | 4 | 2 |
+| 24 | Trained Q4 | Q3 mean | Read only | 6 | 1 | 2 |
+| 24 | 120B teacher | Joint conditional | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint conditional | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint conditional | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint conditional | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint conditional | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint conditional | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint conditional | Read only | 6 | 4 | 0 |
+| 24 | Trained Q4 | Joint conditional | Read only | 3 | 4 | 3 |
+| 24 | 120B teacher | Joint mean | Catalog and web | 0 | 9 | 0 |
+| 24 | Trained Q4 | Joint mean | Catalog and web | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint mean | Catalog | 0 | 0 | 0 |
+| 24 | Trained Q4 | Joint mean | Catalog | 0 | 0 | 0 |
+| 24 | 120B teacher | Joint mean | Web | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint mean | Web | 0 | 10 | 0 |
+| 24 | 120B teacher | Joint mean | Read only | 0 | 10 | 0 |
+| 24 | Trained Q4 | Joint mean | Read only | 0 | 7 | 0 |
 
 ### How much memory and generation time did each file use?
 
@@ -2516,6 +2568,10 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Sources | Activation energy | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.59 |
 | 24 | Sources | Joint, original order | 1,572,387,744 | 1,492.0 | 3,407.9 | 3.03 |
 | 24 | Sources | Joint, sort all | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.58 |
+| 24 | Sources | Q3 conditional | 1,858,489,248 | 1,764.9 | 3,689.8 | 6.19 |
+| 24 | Sources | Q3 mean | 1,858,489,248 | 1,764.9 | 3,689.8 | 7.08 |
+| 24 | Sources | Joint conditional | 1,572,387,744 | 1,492.0 | 3,407.9 | 2.55 |
+| 24 | Sources | Joint mean | 1,572,387,744 | 1,492.0 | 3,407.9 | 5.83 |
 | 24 | Maps | Trained Q4 | 2,143,632,288 | 2,036.8 | 3,961.3 | 5.59 |
 | 24 | Maps | Q3 selected nineteen | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.09 |
 | 24 | Maps | Q3 original order | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.14 |
@@ -2528,6 +2584,10 @@ Reported GPU buffers include weights, cache and compute. Seconds sum timed gener
 | 24 | Maps | Activation energy | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
 | 24 | Maps | Joint, original order | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.75 |
 | 24 | Maps | Joint, sort all | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.73 |
+| 24 | Maps | Q3 conditional | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.18 |
+| 24 | Maps | Q3 mean | 1,858,489,248 | 1,764.9 | 3,689.8 | 5.19 |
+| 24 | Maps | Joint conditional | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.67 |
+| 24 | Maps | Joint mean | 1,572,387,744 | 1,492.0 | 3,407.9 | 4.70 |
 
 ## Can we remove packed channels from the selected nineteen-layer ordering?
 
@@ -2598,6 +2658,101 @@ Use the first starting point from every fourth new map. All four starts require 
 | Activation energy | Batched GPU | 9 | 1 | 0 | – | 22 |
 | Activation energy | Single CPU | 9 | 1 | 0 | 22 | – |
 | Activation energy | Single GPU | 10 | 1 | 0 | 22 | 22 |
+
+### What changes when the chosen blocks stop contributing?
+
+The first-token test uses two separate groups of six original exhibits and two new maps per group. Lookup requires requesting an absent observation and starting an answer when present. Rule counts correct first letters and complete six-letter sets. Scores are mean log probabilities. The lookup score conditions on action starts. The rule score uses the full vocabulary.
+
+Compare the intervention at all layers against weights decoded from the actual file. The last columns compare all first-token logits across both panels. They show exact agreement, maximum absolute difference, and top-token disagreements. Each rollback must reproduce the reference. These checks use BF16 arithmetic and are separate from the standalone tests.
+
+| Panel | File | Lookup /12 | Score | Rule /36 | Sets /6 | Score | Exact | Max gap | Different /120 |
+|---|---|---:|---:|---:|---:|---:|---|---:|---:|
+| First | Selected nineteen | 10 | -0.342 | 34 | 5 | -0.120 | – | – | – |
+| First | Joint contributions | 0 | -1.731 | 16 | 0 | -1.727 | Yes | 0.0000 | 0 |
+| First | Isolated contributions | 0 | -2.153 | 18 | 0 | -1.593 | Yes | 0.0000 | 0 |
+| First | Activation energy | 0 | -2.428 | 21 | 0 | -1.479 | Yes | 0.0000 | 0 |
+| Second | Selected nineteen | 12 | -0.220 | 28 | 4 | -1.305 | – | – | – |
+| Second | Joint contributions | 0 | -1.831 | 21 | 0 | -1.554 | Yes | 0.0000 | 0 |
+| Second | Isolated contributions | 0 | -2.291 | 18 | 0 | -1.538 | Yes | 0.0000 | 0 |
+| Second | Activation energy | 0 | -2.578 | 17 | 1 | -1.378 | Yes | 0.0000 | 0 |
+
+Each row below removes the joint selection from one layer alone. Score changes compare with the organized parent. Positive is better.
+
+| Panel | Layer | Lookup /12 | Rule /36 | Lookup change | Rule change |
+|---|---:|---:|---:|---:|---:|
+| First | 0 | 1 | 33 | -0.5989 | -0.1229 |
+| First | 1 | 3 | 35 | -0.3412 | +0.0052 |
+| First | 2 | 8 | 34 | -0.0776 | -0.1554 |
+| First | 3 | 7 | 36 | -0.1284 | +0.0954 |
+| First | 4 | 1 | 36 | -0.6075 | +0.1084 |
+| First | 5 | 8 | 34 | -0.0640 | -0.0309 |
+| First | 6 | 2 | 34 | -0.5371 | -0.0036 |
+| First | 7 | 7 | 36 | -0.2261 | +0.0877 |
+| First | 8 | 8 | 35 | -0.0737 | +0.0381 |
+| First | 9 | 1 | 34 | -0.8033 | -0.0574 |
+| First | 10 | 2 | 36 | -0.4585 | +0.0553 |
+| First | 11 | 12 | 36 | +0.0986 | +0.0831 |
+| First | 12 | 12 | 35 | +0.0793 | -0.0017 |
+| First | 13 | 9 | 35 | +0.0048 | +0.0713 |
+| First | 14 | 10 | 34 | -0.0595 | -0.0293 |
+| First | 15 | 12 | 35 | +0.1479 | +0.0665 |
+| First | 16 | 3 | 34 | -0.3629 | -0.1237 |
+| First | 17 | 4 | 34 | -0.2612 | +0.0170 |
+| First | 18 | 9 | 34 | -0.0549 | -0.0079 |
+| First | 19 | 8 | 34 | -0.1077 | -0.0259 |
+| First | 20 | 9 | 34 | -0.0239 | -0.0152 |
+| First | 21 | 10 | 34 | -0.0214 | +0.0054 |
+| First | 22 | 9 | 34 | -0.0224 | +0.0010 |
+| First | 23 | 10 | 34 | -0.0225 | -0.0011 |
+| First | 24 | 8 | 34 | -0.0873 | -0.0091 |
+| First | 25 | 4 | 35 | -0.3128 | +0.0115 |
+| Second | 0 | 2 | 22 | -0.5532 | -0.2761 |
+| Second | 1 | 6 | 28 | -0.2455 | +0.0261 |
+| Second | 2 | 10 | 27 | -0.0244 | -0.0400 |
+| Second | 3 | 11 | 28 | -0.1217 | -0.3441 |
+| Second | 4 | 1 | 25 | -0.4942 | -0.4691 |
+| Second | 5 | 11 | 26 | -0.0602 | -0.4791 |
+| Second | 6 | 1 | 27 | -0.5547 | -0.3110 |
+| Second | 7 | 7 | 33 | -0.2853 | +1.1056 |
+| Second | 8 | 11 | 28 | -0.0920 | -0.0965 |
+| Second | 9 | 0 | 30 | -0.7349 | +0.2321 |
+| Second | 10 | 7 | 30 | -0.3293 | +0.3564 |
+| Second | 11 | 12 | 27 | +0.0336 | -0.1185 |
+| Second | 12 | 12 | 30 | +0.0273 | +0.2851 |
+| Second | 13 | 11 | 27 | -0.0606 | -0.1281 |
+| Second | 14 | 12 | 27 | -0.0615 | -0.2081 |
+| Second | 15 | 12 | 28 | +0.0743 | +0.0652 |
+| Second | 16 | 2 | 25 | -0.3211 | -0.3199 |
+| Second | 17 | 6 | 28 | -0.2216 | +0.0804 |
+| Second | 18 | 12 | 28 | -0.0720 | -0.0961 |
+| Second | 19 | 12 | 27 | -0.0864 | +0.0134 |
+| Second | 20 | 12 | 28 | -0.0305 | -0.0259 |
+| Second | 21 | 12 | 28 | -0.0241 | +0.0120 |
+| Second | 22 | 12 | 28 | -0.0048 | +0.0327 |
+| Second | 23 | 12 | 28 | -0.0307 | -0.0276 |
+| Second | 24 | 12 | 27 | -0.0719 | -0.0577 |
+| Second | 25 | 9 | 28 | -0.2044 | +0.0288 |
+
+## Can one weight row restore a missing catalog request?
+
+Fit the [command experiment](ACTIVATIONS.md#does-the-last-hidden-state-distinguish-a-missing-card) on 47 successful catalog requests by the 120B teacher. Conditional protects states where the model should do something else. Mean raises preference for the command by the same average amount on positive training examples before rounding. Each exported file differs from its immediate parent only within one 2,520-byte token row. No space uses a first token absent from all input prompts. The stop tests start with the reduced conditional edit and change a second row to end a command after the name.
+
+The 48 missing-card questions use other exhibits. Each position gets the correct preceding tokens. Start and Second check the first two pieces of the command. Name and Stop check copying and termination. Suffix requires all pieces after Start. Whole requires every piece. Given and Later count unwanted starts on the 48 initial prompts with the card present and 96 prompts after tool calls. Lower is better in those two columns.
+
+Output changes only the final score. Tied reloads the six-bit row for both reading and writing. Differences count changed top tokens between those tests. Rollback must recover every original logit. The independent standalone results above give no prefix hints and score the complete task.
+
+| Parent | Edit | Use | Start | Second | Name | Stop | Suffix | Whole | Given | Later | Differences |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Nineteen | Original | Both | 0 | 48 | 48 | 47 | 47 | 0 | 0 | 0 | – |
+| Nineteen | Q3 conditional | Output | 48 | 48 | 48 | 47 | 47 | 47 | 0 | 0 | – |
+| Nineteen | Q3 conditional | Tied | 48 | 48 | 48 | 46 | 46 | 46 | 0 | 1 | 3 / 344 |
+| Nineteen | Q3 mean | Output | 48 | 48 | 48 | 47 | 47 | 47 | 31 | 30 | – |
+| Nineteen | Q3 mean | Tied | 48 | 48 | 48 | 47 | 47 | 47 | 31 | 32 | 2 / 344 |
+| Joint | Original | Both | 0 | 48 | 48 | 12 | 12 | 0 | 0 | 0 | – |
+| Joint | Joint conditional | Output | 48 | 48 | 48 | 12 | 12 | 12 | 0 | 0 | – |
+| Joint | Joint conditional | Tied | 46 | 48 | 48 | 0 | 0 | 0 | 0 | 1 | 28 / 344 |
+| Joint | Joint mean | Output | 48 | 48 | 48 | 12 | 12 | 12 | 43 | 72 | – |
+| Joint | Joint mean | Tied | 48 | 48 | 48 | 13 | 13 | 13 | 41 | 72 | 3 / 344 |
 
 ## Why do logic decisions still fail?
 

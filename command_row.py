@@ -20,16 +20,43 @@ FAMILIES = {
     LEAD: {"cmd-contrast": "Q3 conditional", "cmd-mean": "Q3 mean"},
     SMALL: {"cmd-small": "Joint conditional", "cmd-base": "Joint mean"},
 }
-LABELS = {k: v for d in FAMILIES.values() for k, v in d.items()}
+UNSPACED = {
+    LEAD: {
+        "cmd-tight": "Q3 conditional, no space",
+        "cmd-tight-mean": "Q3 mean, no space",
+    },
+    SMALL: {
+        "cmd-short": "Joint conditional, no space",
+        "cmd-short-mean": "Joint mean, no space",
+    },
+}
+CHAIN = "cmd-small"
+ENDING = {
+    CHAIN: {
+        "cmd-stop": "Joint conditional plus stop",
+        "cmd-stop-mean": "Joint conditional plus mean stop",
+    }
+}
+LABELS = {
+    k: v
+    for family in (FAMILIES, UNSPACED, ENDING)
+    for d in family.values()
+    for k, v in d.items()
+}
 ROOT = b.BASE / "commands"
 TOKEN = 19267
+BARE = 6507
+EOS = 2
+STUDIES = {TOKEN: FAMILIES, BARE: UNSPACED, EOS: ENDING}
+PREFIXES = {TOKEN: "command-fit-", BARE: "bare-fit-", EOS: "stop-fit-"}
 MARGIN = 4.0
 RIDGE = 0.005
 TABLE = "token_embd.weight"
 
 
-def marker(source):
-    return ROOT / (source + ".json")
+def marker(source, token=TOKEN):
+    folder = {TOKEN: ROOT, BARE: ROOT / "unspaced", EOS: ROOT / "ending"}[token]
+    return folder / (source + ".json")
 
 
 def path(k):
@@ -61,8 +88,13 @@ def examples(fit):
     return entries
 
 
-def spec(source):
-    info = b.o.checked(source) if source == LEAD else b.checked(source)
+def spec(source, token=TOKEN):
+    if source not in STUDIES[token]:
+        raise ValueError("Invalid starting file")
+    if source == CHAIN:
+        info = {**b.checked(SMALL), "sha256": checked(source)["sha256"]}
+    else:
+        info = b.o.checked(source) if source == LEAD else b.checked(source)
     return {
         "version": 1,
         "source": source,
@@ -72,14 +104,14 @@ def spec(source):
         "teacher": read(e.marker("teacher", "deliberating"))["digest"],
         "train": digest(examples(True)),
         "check": digest(examples(False)),
-        "token": TOKEN,
+        "token": token,
         "margin": MARGIN,
         "ridge": RIDGE,
         "library": checksum(b.f.o.LIB),
     }
 
 
-def encode(tok, entries):
+def encode(tok, entries, token=TOKEN):
     from transfer import encode as tokenize
 
     result = []
@@ -93,6 +125,15 @@ def encode(tok, entries):
             or ids[-4:] != [34, 35, 6566, 1058]
         ):
             raise ValueError("Changed command format")
+        if token == BARE:
+            bare = tok.encode("FACT " + (name or ""), add_special_tokens=False) + [
+                tok.eos_token_id
+            ]
+            if token in ids or bare != [token, *target[1:]]:
+                raise ValueError("Unexpected token in prompt or command")
+            target = bare
+        if token == EOS and (EOS in ids or EOS in target[:-1]):
+            raise ValueError("End token appears within a prompt")
         if name:
             result.append((ids + target[:-1], target, "ask"))
         else:
@@ -141,19 +182,19 @@ def directions(x, positive, gains):
     return result
 
 
-def margins(logits):
+def margins(logits, token=TOKEN):
     import torch
 
-    return logits[:, TOKEN] - torch.maximum(
-        logits[:, :TOKEN].amax(1), logits[:, TOKEN + 1 :].amax(1)
+    return logits[:, token] - torch.maximum(
+        logits[:, :token].amax(1), logits[:, token + 1 :].amax(1)
     )
 
 
-def score(logits, labels, groups):
+def score(logits, labels, groups, token=TOKEN):
     import torch
 
     top = logits.argmax(1)
-    data = torch.stack([top == TOKEN, top == labels], 1).tolist()
+    data = torch.stack([top == token, top == labels], 1).tolist()
     counts = {
         "start": 0,
         "ct": 0,
@@ -201,7 +242,7 @@ def verify_change(old, new, offset, patch):
             raise ValueError("File grew")
 
 
-def export(g, source, k, value):
+def export(g, source, k, value, token=TOKEN):
     import torch
 
     original = e.rev.student_file(source)
@@ -211,7 +252,7 @@ def export(g, source, k, value):
     row = table.data.reshape(131072, -1)
     if table.tensor_type != g.GGMLQuantizationType.Q6_K or row.shape[1] != 2520:
         raise ValueError("Expected Q6_K tied table")
-    pos = int(table.data_offset) + TOKEN * row.shape[1]
+    pos = int(table.data_offset) + token * row.shape[1]
     patch = b.f.pack(value[None].contiguous().cpu().numpy(), kind=14).tobytes()
     if len(patch) != row.shape[1]:
         raise ValueError("Incorrect compressed row size")
@@ -221,7 +262,7 @@ def export(g, source, k, value):
         f.write(patch)
     verify_change(original, tmp, pos, patch)
     stored = b.f.o.table(g.GGUFReader(str(tmp)))[TABLE]
-    reloaded = stored.data.reshape(131072, -1)[TOKEN : TOKEN + 1]
+    reloaded = stored.data.reshape(131072, -1)[token : token + 1]
     if reloaded.tobytes() != patch:
         raise ValueError("Failed to reload command row")
     x = g.dequantize(reloaded, stored.tensor_type)
@@ -239,7 +280,7 @@ def tied_change(weight, index, replacement):
         weight[index].copy_(original)
 
 
-def trial(engine, g, source):
+def trial(engine, g, source, token=TOKEN):
     import torch
 
     head = engine.model.lm_head
@@ -248,31 +289,32 @@ def trial(engine, g, source):
         or head.bias is not None
     ):
         raise ValueError("Non-tied vocabulary")
-    train = encode(engine.tok, examples(True))
-    test = encode(engine.tok, examples(False))
+    train = encode(engine.tok, examples(True), token)
+    test = encode(engine.tok, examples(False), token)
     features, labels, _ = capture(engine, train)
-    pos = labels == TOKEN
+    pos = labels == token
     if int(pos.sum()) != 47:
         raise ValueError("Unrecognized teacher commands")
-    target = (MARGIN - margins(head(features[pos]).float())).clamp_min(0)
+    target = (MARGIN - margins(head(features[pos]).float(), token)).clamp_min(0)
     updates = directions(features, pos, target)
     print("Fitted", source, int(pos.sum()), len(labels), flush=True)
     x, y, groups = capture(engine, test)
     raw = head(x).float()
-    data = {"before": score(raw, y, groups), "files": {}}
-    for k, delta in zip(FAMILIES[source], updates, strict=True):
-        initial = head.weight[TOKEN].float()
-        row = export(g, source, k, initial + delta)
+    start = TOKEN if token == EOS else token
+    data = {"before": score(raw, y, groups, start), "files": {}}
+    for k, delta in zip(STUDIES[token][source], updates, strict=True):
+        initial = head.weight[token].float()
+        row = export(g, source, k, initial + delta, token)
         fixed = raw.clone()
-        with tied_change(head.weight, TOKEN, row):
-            fixed[:, TOKEN] = head(x).float()[:, TOKEN]
+        with tied_change(head.weight, token, row):
+            fixed[:, token] = head(x).float()[:, token]
             actual = head(capture(engine, test)[0]).float()
         if not torch.equal(raw, head(capture(engine, test)[0]).float()):
             raise ValueError("Command rollback changed logits")
         data["files"][k] = {
             "sha256": checksum(path(k)),
-            "output": score(fixed, y, groups),
-            "physical": score(actual, y, groups),
+            "output": score(fixed, y, groups, start),
+            "physical": score(actual, y, groups, start),
             "norm": float((row.float() - initial).norm()),
             "mean_gain": float(features[pos].float().mean(0) @ delta),
             "disagree": int((fixed.argmax(1) != actual.argmax(1)).sum()),
@@ -282,15 +324,16 @@ def trial(engine, g, source):
     return data
 
 
-def validate(source):
-    result = read(marker(source))
+def validate(source, token=TOKEN):
+    result = read(marker(source, token))
     data = result["data"]
     if (
-        result["spec"] != spec(source)
+        result["spec"] != spec(source, token)
         or result["digest"] != digest(data)
-        or data["files"].keys() != FAMILIES[source].keys()
+        or data["files"].keys() != STUDIES[token][source].keys()
         or any(
-            path(k).stat().st_size != result["spec"]["bytes"] for k in FAMILIES[source]
+            path(k).stat().st_size != result["spec"]["bytes"]
+            for k in STUDIES[token][source]
         )
     ):
         raise ValueError("Changed command study")
@@ -298,14 +341,32 @@ def validate(source):
 
 
 def checked(k):
-    source = next(s for s, d in FAMILIES.items() if k in d)
-    return validate(source)["files"][k]
+    token, source = next(
+        (tok, s) for tok, family in STUDIES.items() for s, d in family.items() if k in d
+    )
+    return validate(source, token)["files"][k]
 
 
-def run(source):
+def restore_first(g, engine):
     import torch
 
-    cfg = spec(source)
+    book = b.f.o.table(g.GGUFReader(str(path(CHAIN))))
+    t = book[TABLE]
+    encoded = t.data.reshape(131072, -1)[TOKEN : TOKEN + 1]
+    verify_change(
+        b.path(SMALL),
+        path(CHAIN),
+        int(t.data_offset) + TOKEN * encoded.nbytes,
+        encoded.tobytes(),
+    )
+    row = torch.from_numpy(g.dequantize(encoded, t.tensor_type)[0])
+    engine.model.lm_head.weight[TOKEN].copy_(row)
+
+
+def run(source, token=TOKEN):
+    import torch
+
+    cfg = spec(source, token)
     engine, fp = base.load_checked(b.o.t.SOURCE)
     if fp != b.spec()["source"]:
         raise ValueError("Changed original")
@@ -315,14 +376,18 @@ def run(source):
     with torch.inference_mode():
         try:
             base.parent(engine, base.decode(g, b.o.path(LEAD), b.spec()["parent"]))
-            if source == SMALL:
-                ids = base.coordinates(read(b.DONE)["records"], source, "cuda")
+            if source in (SMALL, CHAIN):
+                ids = base.coordinates(read(b.DONE)["records"], SMALL, "cuda")
                 small = base.condensed(
-                    engine, base.decode(g, b.path(source), cfg["parent"]), ids
+                    engine,
+                    base.decode(g, b.path(SMALL), b.checked(SMALL)["sha256"]),
+                    ids,
                 )
                 base.core.restore(engine, small)
+                if source == CHAIN:
+                    restore_first(g, engine)
             before = fingerprint(engine.model)
-            data = trial(engine, g, source)
+            data = trial(engine, g, source, token)
             if fingerprint(engine.model) != before:
                 raise ValueError("Study changed source model")
         finally:
@@ -333,18 +398,22 @@ def run(source):
             raise ValueError("Native checkpoint not restored")
     if checksum(e.rev.student_file(source)) != cfg["parent"]:
         raise ValueError("File changed during trial")
-    write(marker(source), {"spec": cfg, "data": data, "digest": digest(data)})
+    write(marker(source, token), {"spec": cfg, "data": data, "digest": digest(data)})
 
 
-def jobs():
+def jobs(token=TOKEN):
     from campaign import Work
 
-    for source, files in FAMILIES.items():
+    for source, files in STUDIES[token].items():
         yield Work(
-            "command-fit-" + source,
-            marker(source),
-            ("./torch-run", "command_row.py", source),
-            (b.DONE, e.marker("teacher", "deliberating"), h.SNAPSHOT),
+            PREFIXES[token] + source,
+            marker(source, token),
+            ("./torch-run", "command_row.py", source, "--token", str(token)),
+            (
+                marker(SMALL) if source == CHAIN else b.DONE,
+                e.marker("teacher", "deliberating"),
+                h.SNAPSHOT,
+            ),
         )
         for k in files:
             for study, panel in (("records", h), ("rules", rules)):
@@ -363,7 +432,7 @@ def jobs():
                         "direct",
                     ),
                     (
-                        marker(source),
+                        marker(source, token),
                         panel.marker(source, "direct"),
                         panel.marker("teacher", "direct"),
                     ),
@@ -374,8 +443,9 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", choices=FAMILIES)
-    source = parser.parse_args().source
-    if not marker(source).exists():
-        run(source)
-    validate(source)
+    parser.add_argument("source", choices=(*FAMILIES, CHAIN))
+    parser.add_argument("--token", type=int, choices=STUDIES, default=TOKEN)
+    args = parser.parse_args()
+    if not marker(args.source, args.token).exists():
+        run(args.source, args.token)
+    validate(args.source, args.token)

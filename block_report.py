@@ -231,6 +231,7 @@ def report():
         *small(),
         *intervention(),
         *command_results(),
+        *placement(),
     ]
 
 
@@ -286,11 +287,20 @@ def command_results():
     import command_row as cmd
 
     rows = []
-    for source, files in cmd.FAMILIES.items():
-        if not cmd.marker(source).is_file():
+    for token, source, files in (
+        (token, source, files)
+        for token, family in cmd.STUDIES.items()
+        for source, files in family.items()
+    ):
+        if not cmd.marker(source, token).is_file():
             continue
-        data = cmd.validate(source)
+        data = cmd.validate(source, token)
         label = "Nineteen" if source == cmd.LEAD else "Joint"
+
+        if token == cmd.BARE:
+            label += ", no space"
+        elif token == cmd.EOS:
+            label = "Joint conditional"
 
         def line(name, stage, m, diff="–", label=label):
             return row(
@@ -330,7 +340,7 @@ def command_results():
     return [
         "## Can one weight row restore a missing catalog request?",
         "",
-        "Fit the [command experiment](ACTIVATIONS.md#does-the-last-hidden-state-distinguish-a-missing-card) on 47 successful catalog requests by the 120B teacher. Conditional protects states where the model should do something else. Mean raises preference for the command by the same average amount on positive training examples before rounding. Each exported file differs from its parent only within one 2,520-byte token row.",
+        "Fit the [command experiment](ACTIVATIONS.md#does-the-last-hidden-state-distinguish-a-missing-card) on 47 successful catalog requests by the 120B teacher. Conditional protects states where the model should do something else. Mean raises preference for the command by the same average amount on positive training examples before rounding. Each exported file differs from its immediate parent only within one 2,520-byte token row. No space uses a first token absent from all input prompts. The stop tests start with the reduced conditional edit and change a second row to end a command after the name.",
         "",
         "The 48 missing-card questions use other exhibits. Each position gets the correct preceding tokens. Start and Second check the first two pieces of the command. Name and Stop check copying and termination. Suffix requires all pieces after Start. Whole requires every piece. Given and Later count unwanted starts on the 48 initial prompts with the card present and 96 prompts after tool calls. Lower is better in those two columns.",
         "",
@@ -339,5 +349,63 @@ def command_results():
         "| Parent | Edit | Use | Start | Second | Name | Stop | Suffix | Whole | Given | Later | Differences |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+    ]
+
+
+def placement():
+    import order_effect as o
+
+    if not o.DONE.exists():
+        return []
+    data = read(o.DONE)["data"]
+    table = []
+    for k in o.FILES:
+        o.checked(k)
+    for split, label in (("select", "First"), ("replicate", "Second")):
+        ref = data["reference"][split]
+        table.append(
+            row(
+                label,
+                "Original nineteen",
+                0,
+                "–",
+                "–",
+                ref["joint"],
+                "–",
+                "–",
+                ref["exact"],
+                "–",
+            )
+        )
+        for k, title in o.FILES.items():
+            scores = data["files"][k]
+            current = scores["physical"][split]
+            predicted = scores["predicted"][split]
+            swaps = len(
+                set(scores["selection"]) - set(read(o.DONE)["spec"]["previous"])
+            )
+            result = []
+            for key, n in (("web", "joint"), ("rule", "exact")):
+                result.extend(
+                    [
+                        f"{predicted[key]:+.3f}",
+                        f"{current[key] - ref[key]:+.3f}",
+                        current[n],
+                    ]
+                )
+            table.append(
+                row(label, title, swaps, *result, f"{scores['match']['maximum']:.5f}")
+            )
+    return [
+        "## Does selecting layers again help at the smaller width?",
+        "",
+        "Keep nineteen sorted layers in each 2.69B file. Switch each layer between its original and sorted reduced weights in the presence of the others. The [selection rule](ACTIVATIONS.md#should-different-layers-be-sorted-after-we-reduce-the-width) uses only first-panel log probabilities. The second panel measures transfer. Swaps count pairs of layers exchanging roles.",
+        "",
+        "The prediction sums changes from switching layers individually. Actual tests all switches together in the reloaded weights. Positive is better. Hits count matched lookup decisions and correct rule letters. The final column is the largest absolute difference in logits against the simultaneous intervention over both panels. Standalone tests above use separate cases and unrestricted decoding within the deadline.",
+        "",
+        "| Panel | Selection | Swaps | Lookup prediction | Actual | Hits /12 | Rule prediction | Actual | Hits /36 | Max gap |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *table,
         "",
     ]

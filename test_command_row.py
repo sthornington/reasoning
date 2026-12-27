@@ -71,3 +71,12 @@ class CommandRow(unittest.TestCase):
         self.assertEqual(len(jobs), 10)
         self.assertEqual(len({j.key for j in jobs}), 10)
         self.assertRaises(ValueError, c.path, "cut-joint")
+
+    def test_multiple_encodings(self):
+        versions = [j for token in c.STUDIES for j in c.jobs(token)]
+        self.assertEqual(len(versions), 25)
+        self.assertEqual(len({j.key for j in versions}), 25)
+        self.assertRaises(ValueError, c.spec, c.LEAD, c.EOS)
+        inputs = torch.tensor([[0.0, 4.0, 1.0, 0.0], [3.0, 2.0, 5.0, -1.0]])
+        self.assertEqual(c.margins(inputs, 2).tolist(), [-3.0, 2.0])
+        self.assertEqual(c.margins(inputs, 1).tolist(), [3.0, -3.0])

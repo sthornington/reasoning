@@ -215,6 +215,7 @@ def plan():
     import matched_positions
     import moving_revision
     import order_deploy
+    import order_effect
     import order_storage
     import order_transfer
     import pair_labels
@@ -783,6 +784,9 @@ def plan():
                             fixed.append(block_cpu.gpu_job())
                             fixed.append(block_response.job())
                             fixed.extend(command_row.jobs())
+                            fixed.extend(order_effect.jobs())
+                            fixed.extend(command_row.jobs(command_row.EOS))
+                            fixed.extend(command_row.jobs(command_row.BARE))
                             sorted_reference = "live-distilled-energy-reserve"
                             fixed.extend(
                                 j for j in trained if j.key == sorted_reference

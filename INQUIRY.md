@@ -17,7 +17,26 @@ The [activation estimate](ACTIVATIONS.md#can-a-whole-group-of-channels-disappear
 A [within-layer comparison](reports/cognition.md#what-does-sorting-change-within-the-same-layer) found that sorting by activation energy lowered the estimated signal lost during removal in **26 of 26 layers**, under all three selection methods. With joint selection it fell from 17.500% in original order to 11.127% after sorting. This calculation starts from each layer’s own compressed output. It cannot see changes in behavior caused by the initial rounding, including the lost web requests below.
 **Sorting reduced the estimated loss in every layer and still failed to preserve reasoning.** At the [same reduced size](reports/cognition.md#does-sorting-help-the-smaller-model-keep-the-same-successes), the original order kept 5 of its 33 complete rule starts, sorting nineteen layers kept 5 of 34, and sorting all layers kept 1 of 30. None added a new start. Sorting all layers preserved more reading pairs, eight of twelve against four for the others. All three scored zero on web pairs. These are direct answers with 24 tokens per turn.
 
-The [next test](ACTIVATIONS.md#does-the-last-hidden-state-distinguish-a-missing-card) uses the 120B teacher's decisions about when to retrieve a missing card. It changes one shared token row in the nineteen-layer ordering and repeats the edit in its smaller descendant. The comparison checks whether the student can choose the tool, supply an unfamiliar argument and use the result without needing a hint.
+A [controlled intervention](reports/cognition.md#what-changes-when-the-chosen-blocks-stop-contributing) reproduced every first-token logit of each of the three smaller files on 120 prompts in BF16. Within the nineteen-layer parent, suppressing just the selected channels of layer 9 cut successful paired lookup decisions from ten to one on the first panel and twelve to zero on the second. Whole-model removal left zero successes on either panel. These checks test the start of a response. The deployment measurements above require complete answers.
+
+## Can one row change which tool the student chooses?
+
+**One row recovered nine two-step pairs and cost three web-only pairs.** On the organized Q3 file the [unassisted test](reports/cognition.md#can-the-model-request-a-new-record-and-use-it) requires the model to call the catalog with the right exhibit name, request the measurement for the month on the card, then answer correctly. A pair requires both opposite comparisons. The direct teacher and edited student each passed nine of twelve two-step pairs. They shared eight, with one unique to each. The deliberating teacher passed all twelve.
+
+| Direct replies | Two-step /12 | Card only missing /12 | Web only missing /12 | Reading /12 | Rule starts /48 | Minimal successes /96 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 9 | 0 | 10 | 10 | 2 | 65 |
+| Organized Q3 | 0 | 0 | 8 | 12 | 34 | 44 |
+| Conditional edit | 9 | 0 | 5 | 12 | 34 | 58 |
+| Mean direction | 11 | 0 | 0 | 8 | 34 | 40 |
+
+The conditional edit preserved exactly the same 34 rule starts and all twelve reading pairs. With only the card missing, it asked for the right card on 23 of 24 trials, then ran out of tokens on 21 of those. The direct teacher also scored zero complete pairs there because it requested the observation again. Its 21 grounded answers included redundant calls.
+
+The [one-row test](reports/cognition.md#can-one-weight-row-restore-a-missing-catalog-request) explains why a small change could matter. Given the first piece of the command, the unedited student already predicted every remaining piece on 47 of 48 questions. It never started that command unaided. The training signal came from 47 successful 120B requests on other exhibits. It targeted only the first token. The edit used the student's last hidden states to raise that token when the card was missing and leave its score alone in other situations. We changed only a single 2,520-byte row of a shared input and output table. The file stayed the same size.
+
+The mean-direction control got more two-step pairs and lost all eight web-only successes. This shows why we need the matched cases. These results concern one tool interface on a development panel. They leave open whether the change transfers to other wording or to a different kind of research.
+
+The reduced 2.69B model still completed zero two-step pairs after the conditional edit. With each prior token given, it predicted the first piece in 46 of 48 cases, the rest of the command word and name in all 48, and the stop token in zero. That distinction motivates a [second row for stopping](ACTIVATIONS.md#can-the-reduced-model-finish-a-catalog-request). We are also testing [an equivalent command spelling](ACTIVATIONS.md#does-reading-the-edited-token-account-for-collateral-losses) whose first token appears in none of the input prompts.
 
 ## Does the sorting result survive fresh tests?
 

@@ -122,7 +122,8 @@ def unpacked(g, src, plain, choices):
     return data
 
 
-def export(g, action, plain, cfg, k, sorted_layers):
+def export(g, action, plain, cfg, k, sorted_layers, *, destination=None):
+    file = path(k) if destination is None else destination
     import numpy as np
 
     original = {
@@ -130,7 +131,7 @@ def export(g, action, plain, cfg, k, sorted_layers):
     }
     if not original <= set(plain):
         raise ValueError("Missing projection")
-    tmp = path(k).with_suffix(".partial")
+    tmp = file.with_suffix(".partial")
     header = bytes(action.data[: action.data_offset])
     with tmp.open("wb") as dest:
         dest.write(header)
@@ -151,11 +152,11 @@ def export(g, action, plain, cfg, k, sorted_layers):
         if a.name != b.name or not np.array_equal(b.data.ravel(), expected.ravel()):
             raise ValueError("Failed reordering check")
     sha = checksum(tmp)
-    if path(k).exists() and sha != checksum(path(k)):
+    if file.exists() and sha != checksum(file):
         raise ValueError("Changed layout")
-    tmp.replace(path(k))
+    tmp.replace(file)
     write(
-        path(k).with_suffix(".json"),
+        file.with_suffix(".json"),
         {**cfg, "format": k, "sorted_layers": sorted_layers, "sha256": sha},
     )
     return sha

@@ -142,6 +142,10 @@ def marker(k, mode):
 
 
 def fingerprint(k):
+    if k.startswith("place-"):
+        import order_effect
+
+        return order_effect.checked(k)["sha256"]
     if k.startswith("cmd-"):
         import command_row
 
@@ -205,6 +209,10 @@ def teacher():
 
 
 def student_file(k):
+    if k.startswith("place-"):
+        import order_effect
+
+        return order_effect.path(k)
     if k.startswith("cmd-"):
         import command_row
 

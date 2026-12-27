@@ -6,6 +6,7 @@ import block_cut as removal
 import command_row
 import held_rules as r
 import held_sources as h
+import order_effect
 from choice_report import NEEDS, summary
 from condition_report import interval
 from followups import row
@@ -13,7 +14,7 @@ from trained_report import overlap
 from width_study import read
 
 Q4 = h.e.TRAINED
-LABELS = {**h.MODELS, **removal.ALL, **command_row.LABELS}
+LABELS = {**h.MODELS, **removal.ALL, **command_row.LABELS, **order_effect.FILES}
 
 
 def delta(source, candidate, n, group=1):
