@@ -16,6 +16,25 @@ from width_study import SEEDS
 
 
 class MentorTests(unittest.TestCase):
+    def test_measurement_pairs_require_two_complete_commands(self):
+        from compact_report import measurement_overlap
+        from condition_study import panel
+
+        a = [{"uid": q.uid, "done": True, "text": q.gold} for q in panel("test")]
+        b = [r.copy() for r in a]
+        a[0]["text"] = "A wrong citation"
+        b[7]["done"] = False
+        b[9]["text"] = "F wrong project"
+        a[5]["text"] = "unrecognized"
+        result = measurement_overlap(a, b)
+        self.assertEqual(result["Reverse"], [95, 95, 95, 94, 95, 0, 1])
+        self.assertEqual(result["Lookup"], [48, 47, 48, 48, 47, 1, 0])
+        self.assertEqual(result["Abstain"], [47, 48, 47, 47, 47, 0, 0])
+        with self.assertRaises(ValueError):
+            measurement_overlap(a, b[:-1])
+        with self.assertRaises(ValueError):
+            measurement_overlap(a[::-1], b)
+
     def test_action_overlap_keeps_all_failures(self):
         from compact_report import action_overlap
         from condition_study import panel

@@ -468,6 +468,42 @@ def action_overlap(first_run, second_run):
     )
 
 
+def measurement_overlap(first_run, second_run):
+    """Separate changing the winner from leaving a lookup or abstention fixed."""
+    from condition_edit import first
+    from condition_study import panel
+
+    groups = {}
+    for q, a, b in zip(panel("test"), first_run, second_run, strict=True):
+        if q.uid != a["uid"] or q.uid != b["uid"]:
+            raise ValueError("Unpaired measurement records")
+        # The third digit from the end toggles one measurement.
+        key = q.uid[:-3], q.uid[-2:]
+        groups.setdefault(key, []).append((q, a, b))
+    counts = {k: [0] * 7 for k in ("Reverse", "Lookup", "Abstain")}
+    for pair in groups.values():
+        (q, _, _), (r, _, _) = pair
+        kind = {"seek": "Lookup", "spent": "Abstain"}.get(q.role, "Reverse")
+        if q.role != r.role or (q.gold != r.gold) != (kind == "Reverse"):
+            raise ValueError("Incompatible measurement pair")
+        both = all(first(rec) >= 0 for _, *rs in pair for rec in rs)
+        x, y = (
+            all(t[j]["done"] and t[j]["text"].strip() == t[0].gold for t in pair)
+            for j in (1, 2)
+        )
+        values = (
+            x,
+            y,
+            both,
+            both and x,
+            both and y,
+            both and x and not y,
+            both and y and not x,
+        )
+        counts[kind] = [n + v for n, v in zip(counts[kind], values, strict=True)]
+    return counts
+
+
 def preservation():
     from compact_transfer import DISTILL, model
     from loop_tasks import puzzles
@@ -565,6 +601,7 @@ def teacher_results():
     rows = []
     contrasts = []
     overlaps = []
+    pairs = []
     for seed in SEEDS:
         for mode in MODES:
             for base in ("joint", "thin"):
@@ -617,6 +654,18 @@ def teacher_results():
                 )
                 for treatment, control in comparisons:
                     if treatment in matched and control in matched:
+                        for kind, metrics in measurement_overlap(
+                            outputs[treatment], outputs[control]
+                        ).items():
+                            pairs.append(
+                                row(
+                                    models(seed)[model(seed, treatment)],
+                                    mode,
+                                    models(seed)[model(seed, control)],
+                                    kind,
+                                    *metrics,
+                                )
+                            )
                         overlaps.append(
                             row(
                                 models(seed)[model(seed, treatment)],
@@ -662,6 +711,14 @@ def teacher_results():
                 "| X | Mode | Y | Both | X right | Y right | X gains | X losses | X only | X right alone | Y only | Y right alone | Neither |",
                 "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
                 *overlaps,
+                "",
+                "### Which paired skills change when both models can act?",
+                "",
+                "Change one measurement. Reverse requires changing the winner and citing the right report twice (96 pairs). An irrelevant measurement should leave a lookup (48 pairs) or abstention (48 pairs) unchanged. Each pair requires two exact commands. The first two counts include all pairs. Shared keeps only pairs where both models finished both replies with recognized actions. The last four counts refer to Shared alone. The subset changes across comparisons and serves as a diagnostic.",
+                "",
+                "| X | Mode | Y | Skill | X all | Y all | Shared | X right | Y right | X gains | X losses |",
+                "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+                *pairs,
                 "",
             ]
         )

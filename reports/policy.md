@@ -44,6 +44,7 @@ Each set has 48 projects. Each score through All requires both variants correct,
 | Transfer · 5120 · 1917 | 0 | 0 | 32 | 36 | 39 | 48 | 0 | 0 | 0 | 92 | 0 |
 | Transfer · 3072 · 1917 | 0 | 0 | 4 | 10 | 1 | 48 | 0 | 0 | 0 | 85 | 32 |
 | Deliberating teacher · 5120 · 1917 | 24 | 32 | 31 | 41 | 36 | 48 | 18 | 24 | 15 | 9 | 2 |
+| Direct teacher · 5120 · 1917 | 17 | 31 | 32 | 43 | 37 | 48 | 15 | 17 | 12 | 14 | 0 |
 
 What did the model do on the 96 individual prompts that needed a lookup? Only an exact call earns credit. Wrong fetch includes a malformed argument. Other includes truncations.
 
@@ -68,6 +69,7 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | Transfer · 5120 · 1917 | 1 | 0 | 95 | 0 | 0 |
 | Transfer · 3072 · 1917 | 0 | 0 | 77 | 0 | 19 |
 | Deliberating teacher · 5120 · 1917 | 70 | 2 | 7 | 0 | 17 |
+| Direct teacher · 5120 · 1917 | 52 | 2 | 5 | 0 | 37 |
 
 The first six columns count teacher successes missed by each student. The final three count projects that only the student got right. A low miss count is meaningful only when the teacher itself succeeds.
 
@@ -91,6 +93,7 @@ The first six columns count teacher successes missed by each student. The final 
 | Transfer · 5120 · 1917 | 36 | 48 | 0 | 7 | 36 | 1 | 0 | 0 | 0 |
 | Transfer · 3072 · 1917 | 36 | 48 | 4 | 7 | 36 | 1 | 0 | 0 | 0 |
 | Deliberating teacher · 5120 · 1917 | 20 | 16 | 0 | 3 | 20 | 0 | 14 | 8 | 14 |
+| Direct teacher · 5120 · 1917 | 25 | 17 | 0 | 2 | 25 | 0 | 10 | 6 | 11 |
 
 Gains and losses describe the first method relative to the second. The intervals resample projects with all their variants together. They are exploratory and unadjusted for multiple comparisons. A zero-width interval on identical results cannot establish equivalence.
 
@@ -144,6 +147,7 @@ Gains and losses describe the first method relative to the second. The intervals
 | Transfer · 5120 · 1917 | 0 | 0 | 45 | 47 | 39 | 47 | 0 | 0 | 0 | 97 | 0 |
 | Transfer · 3072 · 1917 | 0 | 0 | 39 | 40 | 25 | 33 | 0 | 0 | 0 | 114 | 0 |
 | Deliberating teacher · 5120 · 1917 | 18 | 0 | 46 | 47 | 42 | 48 | 18 | 18 | 0 | 49 | 0 |
+| Direct teacher · 5120 · 1917 | 11 | 0 | 47 | 48 | 40 | 48 | 10 | 11 | 0 | 43 | 0 |
 
 What did the model do on the 96 individual prompts that needed a lookup? Only an exact call earns credit. Wrong fetch includes a malformed argument. Other includes truncations.
 
@@ -168,6 +172,7 @@ What did the model do on the 96 individual prompts that needed a lookup? Only an
 | Transfer · 5120 · 1917 | 0 | 0 | 96 | 0 | 0 |
 | Transfer · 3072 · 1917 | 0 | 0 | 96 | 0 | 0 |
 | Deliberating teacher · 5120 · 1917 | 44 | 0 | 17 | 0 | 35 |
+| Direct teacher · 5120 · 1917 | 31 | 0 | 15 | 0 | 50 |
 
 The first six columns count teacher successes missed by each student. The final three count projects that only the student got right. A low miss count is meaningful only when the teacher itself succeeds.
 
@@ -191,6 +196,7 @@ The first six columns count teacher successes missed by each student. The final 
 | Transfer · 5120 · 1917 | 48 | 48 | 1 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Transfer · 3072 · 1917 | 48 | 48 | 6 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Deliberating teacher · 5120 · 1917 | 30 | 48 | 1 | 0 | 30 | 0 | 18 | 0 | 0 |
+| Direct teacher · 5120 · 1917 | 37 | 48 | 0 | 0 | 37 | 0 | 10 | 0 | 0 |
 
 Gains and losses describe the first method relative to the second. The intervals resample projects with all their variants together. They are exploratory and unadjusted for multiple comparisons. A zero-width interval on identical results cannot establish equivalence.
 
@@ -281,6 +287,7 @@ Training reports list A first and hold out different periods, projects and wordi
 | Transfer · 3072 · 1917 | direct | test | 96 | 0 | 4 | 56 | 44 | 2 | 3 | 0 |
 | Deliberating teacher · 5120 · 1917 | direct | test | 96 | 60 | 3 | 31 | 66 | 80 | 0 | 57 |
 | Direct teacher · 5120 · 1917 | direct | test | 96 | 67 | 7 | 17 | 81 | 63 | 0 | 64 |
+| Deliberating · random heads · 5120 · 1917 | direct | test | 96 | 57 | 7 | 30 | 71 | 84 | 0 | 54 |
 
 ### What did the edit cost the reader?
 
@@ -307,6 +314,7 @@ We compare the reader alone, the mapped lookup transplant and a transplant train
 | Transfer · 3072 · 1917 | 1.957 | 3.914 | 25.5% | 29 | 1 | 338 | 148 | 0 | 16 | 0 | 41 |
 | Deliberating teacher · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 316 | 3 | 53 | 0 | 8 | 9 | 29 | 16 |
 | Direct teacher · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 294 | 2 | 74 | 0 | 2 | 15 | 30 | 15 |
+| Deliberating · random heads · 5120 · 1917 | 2.448 | 4.895 | 6.8% | 321 | 2 | 47 | 0 | 7 | 10 | 21 | 22 |
 
 ### Are the same attention heads still useful?
 
@@ -330,6 +338,10 @@ We repeat the signed 20% interventions at the original locations after narrowing
 | Direct teacher · 5120 · 1917 | One call | +11.97 | +2.64 | -0.09 | -2.76 |
 | Direct teacher · 5120 · 1917 | Request catalog | +23.00 | -4.12 | +0.53 | +1.24 |
 | Direct teacher · 5120 · 1917 | Request month | +27.14 | -0.93 | -0.19 | -1.72 |
+| Deliberating · random heads · 5120 · 1917 | No calls | +10.66 | +1.91 | -0.34 | -2.70 |
+| Deliberating · random heads · 5120 · 1917 | One call | +14.00 | +2.80 | -0.63 | -2.54 |
+| Deliberating · random heads · 5120 · 1917 | Request catalog | +21.35 | -4.27 | +0.33 | +1.21 |
+| Deliberating · random heads · 5120 · 1917 | Request month | +26.01 | -0.87 | -0.15 | -2.14 |
 
 ### Can the standalone file still use both tools?
 
@@ -407,6 +419,9 @@ These are unrestricted responses on two separate sets of 192 mismatched reports.
 | Transfer · 3072 · 1917 | Reordered | 0 | 0 | 192 | 0 | 0 | 0 |
 | Deliberating teacher · 5120 · 1917 | New wording | 70 | 70 | 16 | 2 | 0 | 34 |
 | Deliberating teacher · 5120 · 1917 | Reordered | 44 | 1 | 66 | 0 | 0 | 81 |
+| Direct teacher · 5120 · 1917 | New wording | 52 | 67 | 19 | 2 | 0 | 52 |
+| Direct teacher · 5120 · 1917 | Reordered | 31 | 0 | 58 | 0 | 0 | 103 |
+| Deliberating · random heads · 5120 · 1917 | New wording | 90 | 84 | 13 | 2 | 0 | 3 |
 
 ## Which decisions transfer from the deliberating teacher?
 
@@ -423,6 +438,7 @@ Invalid counts finished responses without a recognized first action. Invalid on 
 | Transfer · 5120 · 1917 | direct | – | 321 | 23 | 0 | 0 | 0 | 6 | 17 | 0 | 0 | 63 | 106 | 0 | 0 |
 | Deliberating teacher · 5120 · 1917 | direct | 254 | 316 | 0 | 32 | 29 | 0 | 8 | 15 | 22 | 27 | 68 | 108 | 6 | 4 |
 | Direct teacher · 5120 · 1917 | direct | 254 | 294 | 0 | 53 | 42 | 2 | 2 | 21 | 29 | 56 | 90 | 97 | 6 | 15 |
+| Deliberating · random heads · 5120 · 1917 | direct | 254 | 321 | 0 | 19 | 16 | 0 | 7 | 16 | 26 | 26 | 63 | 103 | 6 | 9 |
 | Transfer · 3072 · 1917 | direct | – | 29 | 148 | 1 | 1 | 33 | 0 | 23 | 0 | 0 | 354 | 23 | 0 | 0 |
 
 ### What does deliberating supervision add at fixed student size?
@@ -433,6 +449,7 @@ Compare each fit against the indicated control at the same size, seed and respon
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | Deliberating teacher · 5120 · 1917 | direct | Transfer · 5120 · 1917 | 22 | 27 | 6 | 4 | 7 | 10 | -1.30 | -5.73 to +3.39 |
 | Deliberating teacher · 5120 · 1917 | direct | Direct teacher · 5120 · 1917 | 33 | 11 | 11 | 0 | 13 | 3 | +5.73 | +0.78 to +10.42 |
+| Deliberating teacher · 5120 · 1917 | direct | Deliberating · random heads · 5120 · 1917 | 13 | 18 | 5 | 0 | 5 | 8 | -1.30 | -5.47 to +2.60 |
 
 ### Do the gains come from more valid first actions?
 
@@ -442,6 +459,23 @@ Partition all 384 cases by whether each model finished with a recognized first a
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Deliberating teacher · 5120 · 1917 | direct | Transfer · 5120 · 1917 | 352 | 316 | 305 | 22 | 11 | 0 | 0 | 32 | 16 | 0 |
 | Deliberating teacher · 5120 · 1917 | direct | Direct teacher · 5120 · 1917 | 329 | 294 | 294 | 11 | 11 | 23 | 22 | 0 | 0 | 32 |
+| Deliberating teacher · 5120 · 1917 | direct | Deliberating · random heads · 5120 · 1917 | 348 | 312 | 308 | 9 | 5 | 4 | 4 | 17 | 13 | 15 |
+
+### Which paired skills change when both models can act?
+
+Change one measurement. Reverse requires changing the winner and citing the right report twice (96 pairs). An irrelevant measurement should leave a lookup (48 pairs) or abstention (48 pairs) unchanged. Each pair requires two exact commands. The first two counts include all pairs. Shared keeps only pairs where both models finished both replies with recognized actions. The last four counts refer to Shared alone. The subset changes across comparisons and serves as a diagnostic.
+
+| X | Mode | Y | Skill | X all | Y all | Shared | X right | Y right | X gains | X losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Deliberating teacher · 5120 · 1917 | direct | Transfer · 5120 · 1917 | Reverse | 60 | 56 | 94 | 60 | 56 | 12 | 8 |
+| Deliberating teacher · 5120 · 1917 | direct | Transfer · 5120 · 1917 | Lookup | 48 | 45 | 48 | 48 | 45 | 3 | 0 |
+| Deliberating teacher · 5120 · 1917 | direct | Transfer · 5120 · 1917 | Abstain | 32 | 38 | 32 | 32 | 30 | 2 | 0 |
+| Deliberating teacher · 5120 · 1917 | direct | Direct teacher · 5120 · 1917 | Reverse | 60 | 67 | 91 | 60 | 67 | 4 | 11 |
+| Deliberating teacher · 5120 · 1917 | direct | Direct teacher · 5120 · 1917 | Lookup | 48 | 38 | 43 | 43 | 38 | 5 | 0 |
+| Deliberating teacher · 5120 · 1917 | direct | Direct teacher · 5120 · 1917 | Abstain | 32 | 25 | 25 | 25 | 25 | 0 | 0 |
+| Deliberating teacher · 5120 · 1917 | direct | Deliberating · random heads · 5120 · 1917 | Reverse | 60 | 57 | 94 | 60 | 57 | 8 | 5 |
+| Deliberating teacher · 5120 · 1917 | direct | Deliberating · random heads · 5120 · 1917 | Lookup | 48 | 48 | 48 | 48 | 48 | 0 | 0 |
+| Deliberating teacher · 5120 · 1917 | direct | Deliberating · random heads · 5120 · 1917 | Abstain | 32 | 36 | 29 | 29 | 29 | 0 | 0 |
 
 ### Which earlier successes survive the training update?
 
@@ -451,6 +485,7 @@ Each row compares a reloaded model with its own compressed starting point. The c
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Transfer · 5120 · 1917 | 98 | 0 | 0 | 42 | 0 | 0 | 226 | 0 | 0 |
 | Deliberating teacher · 5120 · 1917 | 102 | 1 | 5 | 54 | 0 | 12 | 213 | 16 | 3 |
+| Direct teacher · 5120 · 1917 | 99 | 2 | 3 | 53 | 3 | 14 | 209 | 19 | 2 |
 | Transfer · 3072 · 1917 | 47 | 0 | 0 | 40 | 0 | 0 | 189 | 0 | 0 |
 
 ## Does the order of the question and report matter?
@@ -469,6 +504,7 @@ These development prompts put the question first on twelve projects and the repo
 | 2.45B transplant · 1917 | 145 | 23 | 176 | 0 |
 | Deliberating labels · 1917 | 145 | 0 | 171 | 0 |
 | Direct labels · 1917 | 133 | 0 | 161 | 0 |
+| Random heads · 1917 | 155 | 0 | 166 | 0 |
 | 1.96B transplant · 1917 | 26 | 59 | 3 | 89 |
 
 ### Which presentation changes affect the winner?
@@ -595,6 +631,7 @@ The first row for each seed is the starting student. Lost counts individual succ
 | Transfer · 5120 · 1917 | 52 | 72 | 98 | 15 | 42 | 59 | 226 | 51 | 2.448 | 4.895 | 34.6 | 5.19 |
 | Transfer · 3072 · 1917 | 0 | 117 | 47 | 54 | 40 | 58 | 189 | 85 | 1.957 | 3.914 | 29.4 | 4.26 |
 | Deliberating teacher · 5120 · 1917 | 49 | 75 | 102 | 15 | 54 | 49 | 213 | 64 | 2.448 | 4.895 | 34.1 | 5.19 |
+| Direct teacher · 5120 · 1917 | 46 | 77 | 99 | 15 | 53 | 51 | 209 | 66 | 2.448 | 4.895 | 35.0 | 5.19 |
 
 ## Transfer to public research tools
 
@@ -757,6 +794,7 @@ We select 16 complete projects, eight per evaluation set, using fixed random see
 | Transfer · 5120 · 1917 · direct | 0 | 13 | 0 | 0 | 0 | 2 | 15 | 0 | 0 |
 | Transfer · 3072 · 1917 · direct | 0 | 9 | 0 | 0 | 0 | 2 | 15 | 0 | 10 |
 | Deliberating teacher · 5120 · 1917 · direct | 9 | 12 | 7 | 9 | 1 | 1 | 7 | 0 | 1 |
+| Direct teacher · 5120 · 1917 · direct | 6 | 12 | 6 | 6 | 2 | 0 | 9 | 0 | 0 |
 
 ### Can the model choose correctly but cite the wrong number?
 
@@ -785,6 +823,7 @@ The first five numbers are out of 96 requests. Finished excludes cutoffs. Winner
 | Transfer · 5120 · 1917 · direct | 96 | 88 | 96 | 0 | 88 | 40 |
 | Transfer · 3072 · 1917 · direct | 94 | 76 | 82 | 8 | 66 | 30 |
 | Deliberating teacher · 5120 · 1917 · direct | 96 | 89 | 96 | 0 | 89 | 41 |
+| Direct teacher · 5120 · 1917 · direct | 96 | 90 | 96 | 0 | 90 | 42 |
 
 ### How much of the deliberating teacher survives?
 
@@ -811,6 +850,7 @@ Both student modes are compared with the same teacher allowed 768 tokens. Each f
 | Transfer · 5120 · 1917 · direct | 87/94 | 87/94 | 0/16 | 12/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
 | Transfer · 3072 · 1917 · direct | 74/94 | 65/94 | 0/16 | 9/14 | 0/16 | 0/16 | 0/14 | 14 | 0 |
 | Deliberating teacher · 5120 · 1917 · direct | 88/94 | 88/94 | 9/16 | 11/14 | 7/16 | 9/16 | 0/14 | 14 | 1 |
+| Direct teacher · 5120 · 1917 · direct | 89/94 | 89/94 | 6/16 | 11/14 | 6/16 | 6/16 | 1/14 | 13 | 1 |
 
 ### Which individual decisions survive?
 
@@ -837,3 +877,4 @@ Each column counts the deliberating teacher’s correct responses retained on th
 | Transfer · 5120 · 1917 · direct | 0/32 | 2/32 | 28/30 | 30/32 | 29/32 | 32/32 |
 | Transfer · 3072 · 1917 · direct | 0/32 | 0/32 | 23/30 | 26/32 | 16/32 | 28/32 |
 | Deliberating teacher · 5120 · 1917 · direct | 20/32 | 13/32 | 27/30 | 31/32 | 30/32 | 32/32 |
+| Direct teacher · 5120 · 1917 · direct | 16/32 | 13/32 | 27/30 | 31/32 | 31/32 | 32/32 |
