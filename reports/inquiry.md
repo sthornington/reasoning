@@ -27,6 +27,7 @@ The teacher sees the best available preceding records at each training step. Onl
 | Model | First query /128 | Second query /128 | Decision /640 | Total /896 |
 |---|---:|---:|---:|---:|
 | 120B direct | 0 | 90 | 299 | 389 |
+| 120B guided | 0 | 99 | 191 | 290 |
 
 The direct teacher had no verified first query. Copying only its correct examples would leave the student without any demonstrations of how to begin a search.
 
@@ -53,15 +54,16 @@ Each column covers 80 organizations. Complete requires all five versions correct
 
 | Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Missed vs direct | Missed vs guided |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 120B direct | 0 | 0 | 0 | 0 | 54 | 0 | 0 | — |
-| 3B before | 0 | 0 | 0 | 0 | 49 | 0 | 14 | — |
-| Verified keys | 37 | 37 | 47 | 35 | 47 | 0 | 19 | — |
-| Varied corrections | 51 | 58 | 11 | 35 | 55 | 5 | 10 | — |
-| Raw teacher | 0 | 0 | 0 | 0 | 52 | 0 | 7 | — |
-| Final answers only | 0 | 0 | 0 | 0 | 46 | 0 | 20 | — |
-| Keys · Q6_K | 37 | 38 | 48 | 36 | 47 | 0 | 19 | — |
-| Keys · Q4_K_M | 40 | 37 | 54 | 39 | 43 | 0 | 23 | — |
-| Keys · Q3_K_M | 45 | 39 | 0 | 40 | 43 | 0 | 22 | — |
+| 120B direct | 0 | 0 | 0 | 0 | 54 | 0 | 0 | 8 |
+| 3B before | 0 | 0 | 0 | 0 | 49 | 0 | 14 | 13 |
+| Verified keys | 37 | 37 | 47 | 35 | 47 | 0 | 19 | 16 |
+| Varied corrections | 51 | 58 | 11 | 35 | 55 | 5 | 10 | 10 |
+| Raw teacher | 0 | 0 | 0 | 0 | 52 | 0 | 7 | 9 |
+| Final answers only | 0 | 0 | 0 | 0 | 46 | 0 | 20 | 17 |
+| Keys · Q6_K | 37 | 38 | 48 | 36 | 47 | 0 | 19 | 16 |
+| Keys · Q4_K_M | 40 | 37 | 54 | 39 | 43 | 0 | 23 | 20 |
+| Keys · Q3_K_M | 45 | 39 | 0 | 40 | 43 | 0 | 22 | 19 |
+| 120B guided | 0 | 0 | 0 | 0 | 49 | 0 | 13 | 0 |
 
 ## Deployment cost and regression checks
 
