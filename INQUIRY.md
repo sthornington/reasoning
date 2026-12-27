@@ -42,7 +42,18 @@ The [one-row test](reports/cognition.md#can-one-weight-row-restore-a-missing-cat
 
 The mean-direction control got more two-step pairs and lost all eight web-only successes. This shows why we need the matched cases. The [extra-card test](ACTIVATIONS.md#does-the-student-notice-whose-card-is-missing) checks whether the model merely reacts to the presence of any card. These results concern one tool interface on a development panel. They leave open whether the change transfers to other wording or to a different kind of research.
 
-The reduced 2.69B model still completed zero two-step pairs after the conditional edit. With each prior token given, it predicted the first piece in 46 of 48 cases, the rest of the command word and name in all 48, and the stop token in zero. That distinction motivates a [second row for stopping](ACTIVATIONS.md#can-the-reduced-model-finish-a-catalog-request). We are also testing [an equivalent command spelling](ACTIVATIONS.md#does-reading-the-edited-token-account-for-collateral-losses) whose first token appears in none of the input prompts.
+The reduced 2.69B model still completed zero two-step pairs after the conditional edit. With each prior token given, it predicted the first piece in 46 of 48 cases, the rest of the command word and name in all 48, and the stop token in zero. We then fit a [second row for stopping](ACTIVATIONS.md#can-the-reduced-model-finish-a-catalog-request) on the original 47 commands.
+
+**Fixing the end of the command restored 46 of 48 requests but zero two-step pairs.** In the standalone model all 24 two-step cases now started with the right catalog request. None obtained the second required record. In the 24 cases with the observation already present the model made 22 correct catalog requests, but just one case ended in a grounded answer without an extra call.
+
+| Reduced model | Exact first catalog calls /48 | Two-step pairs /12 | Reading pairs /12 | Rule starts /48 |
+|---|---:|---:|---:|---:|
+| Joint removal | 0 | 0 | 4 | 5 |
+| First token only | 0 | 0 | 6 | 5 |
+| First token and conditional stop | 46 | 0 | 0 | 5 |
+| First token and mean stop | 46 | 0 | 0 | 5 |
+
+The same number of requests succeeded with the mean stop control. Neither version preserved reading. We are also testing [an equivalent command spelling](ACTIVATIONS.md#does-reading-the-edited-token-account-for-collateral-losses) whose first token appears in none of the input prompts.
 
 ## Does the sorting result survive fresh tests?
 

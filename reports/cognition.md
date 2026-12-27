@@ -2798,6 +2798,11 @@ Output changes only the final score. Tied reloads the six-bit row for both readi
 | Joint | Joint conditional | Tied | 46 | 48 | 48 | 0 | 0 | 0 | 0 | 1 | 28 / 344 |
 | Joint | Joint mean | Output | 48 | 48 | 48 | 12 | 12 | 12 | 43 | 72 | – |
 | Joint | Joint mean | Tied | 48 | 48 | 48 | 13 | 13 | 13 | 41 | 72 | 3 / 344 |
+| Joint conditional | Original | Both | 46 | 48 | 48 | 0 | 0 | 0 | 0 | 1 | – |
+| Joint conditional | Joint conditional plus stop | Output | 46 | 48 | 48 | 48 | 48 | 46 | 0 | 1 | – |
+| Joint conditional | Joint conditional plus stop | Tied | 46 | 48 | 48 | 48 | 48 | 46 | 0 | 1 | 0 / 344 |
+| Joint conditional | Joint conditional plus mean stop | Output | 46 | 48 | 48 | 48 | 48 | 46 | 0 | 1 | – |
+| Joint conditional | Joint conditional plus mean stop | Tied | 46 | 48 | 48 | 48 | 48 | 46 | 0 | 1 | 0 / 344 |
 
 ## Does selecting layers again help at the smaller width?
 
