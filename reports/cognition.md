@@ -99,6 +99,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | 120B | 0 | 0 | – | – | – | 0 |
 | Grid rule | 120B | 14 | 6 | – | – | – | 0 |
 | Switch game | 120B | 0 | 0 | – | – | – | 0 |
+| Arithmetic | Unedited Ministral 3B | 0 | 0 | 0 | 0 | 0 | 10 |
+| Ordering | Unedited Ministral 3B | 2 | 0 | 9 | 1 | 0 | 0 |
+| Coordinates | Unedited Ministral 3B | 4 | 1 | 19 | 9 | 1 | 2 |
+| Corrections | Unedited Ministral 3B | 15 | 0 | 5 | 2 | 0 | 0 |
+| Logic | Unedited Ministral 3B | 1 | 0 | 3 | 1 | 0 | 0 |
+| Riddles | Unedited Ministral 3B | 0 | 0 | 0 | 0 | 0 | 30 |
+| Grid rule | Unedited Ministral 3B | 8 | 4 | 6 | 2 | 0 | 5 |
+| Switch game | Unedited Ministral 3B | 2 | 2 | 0 | 0 | 2 | 2 |
 | Arithmetic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Ordering | Steps, one pass · Deliberating answers, weak window · 1917 | 6 | 1 | 7 | 0 | 0 | 0 |
 | Coordinates | Steps, one pass · Deliberating answers, weak window · 1917 | 5 | 1 | 18 | 8 | 0 | 0 |
@@ -144,6 +152,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | 120B | 30 | 14 | – | – | – | 0 |
 | Grid rule | 120B | 8 | 3 | – | – | – | 24 |
 | Switch game | 120B | 24 | 24 | – | – | – | 0 |
+| Arithmetic | Unedited Ministral 3B | 23 | 9 | 9 | 7 | 0 | 9 |
+| Ordering | Unedited Ministral 3B | 10 | 1 | 22 | 15 | 0 | 22 |
+| Coordinates | Unedited Ministral 3B | 27 | 11 | 5 | 5 | 0 | 4 |
+| Corrections | Unedited Ministral 3B | 9 | 1 | 23 | 15 | 0 | 22 |
+| Logic | Unedited Ministral 3B | 0 | 0 | 31 | 15 | 0 | 32 |
+| Riddles | Unedited Ministral 3B | 1 | 0 | 29 | 14 | 0 | 31 |
+| Grid rule | Unedited Ministral 3B | 1 | 0 | 7 | 3 | 0 | 31 |
+| Switch game | Unedited Ministral 3B | 0 | 0 | 24 | 24 | 0 | 24 |
 | Arithmetic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 32 | 16 | 0 | 24 |
 | Ordering | Steps, one pass · Deliberating answers, weak window · 1917 | 1 | 0 | 31 | 16 | 0 | 0 |
 | Coordinates | Steps, one pass · Deliberating answers, weak window · 1917 | 13 | 5 | 19 | 11 | 0 | 0 |
@@ -184,11 +200,13 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 | Model | Mode | First test | Two tests | Finished | Correct | Cut |
 |---|---|---:|---:|---:|---:|---:|
 | 120B | direct | 24 | 24 | 24 | 0 | 0 |
+| Unedited Ministral 3B | direct | 24 | 24 | 22 | 2 | 2 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | direct | 24 | 6 | 6 | 0 | 0 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | direct | 24 | 0 | 0 | 0 | 0 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | direct | 24 | 4 | 4 | 0 | 0 |
 | 2.45B transplant · 1917 | direct | 24 | 24 | 24 | 0 | 0 |
 | 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
+| Unedited Ministral 3B | deliberating | 0 | 0 | 0 | 0 | 24 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | deliberating | 0 | 0 | 0 | 0 | 12 |
@@ -201,15 +219,34 @@ These five outcomes divide the 224 individual replies. A plausible shape means a
 | Model | Mode | Correct | Wrong in expected form | Other form | Empty | Cut | Tokens |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 120B | direct | 68 | 156 | 0 | 0 | 0 | 998 |
+| Unedited Ministral 3B | direct | 30 | 137 | 10 | 0 | 47 | 1761 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | direct | 35 | 152 | 37 | 0 | 0 | 695 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | direct | 32 | 143 | 49 | 0 | 0 | 595 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | direct | 35 | 150 | 39 | 0 | 0 | 667 |
 | 2.45B transplant · 1917 | direct | 35 | 157 | 32 | 0 | 0 | 785 |
 | 120B | deliberating | 197 | 2 | 0 | 0 | 25 | 85493 |
+| Unedited Ministral 3B | deliberating | 71 | 2 | 0 | 0 | 151 | 159240 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 18 | 20 | 2 | 129 | 55 | 65924 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | deliberating | 7 | 12 | 0 | 151 | 54 | 64165 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | deliberating | 5 | 16 | 1 | 163 | 39 | 54885 |
 | 2.45B transplant · 1917 | deliberating | 25 | 25 | 7 | 102 | 65 | 72178 |
+
+### Where does reasoning change along the compression path?
+
+The unedited model has 3.43B text parameters. The first 3.22B export combines narrowing and training. The next three steps train on answers, search actions and repeated layers. All are evaluated in ordinary single-pass mode. The 2.45B body then receives an attention transplant and the relabeled route edit. Each student uses the same input token sequences. Multiple changes can occur at a step, so these comparisons locate a loss without establishing its cause.
+
+Kept and Missed refer to complete question pairs solved by the teacher in the same mode. Lost and Gained compare each student with its immediate predecessor. A dash means that comparison is unavailable. Games are scored separately.
+
+| Checkpoint | Mode | Pairs /112 | Kept | Missed | Lost | Gained | Games /24 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | direct | 19 | 19 | 0 | – | – | 0 |
+| Unedited Ministral 3B | direct | 5 | 4 | 15 | – | – | 2 |
+| 2.45B transplant | direct | 10 | 6 | 13 | – | – | 0 |
+| 2.45B relabeled route fit | direct | 9 | 5 | 14 | 2 | 1 | 0 |
+| 120B teacher | deliberating | 96 | 96 | 0 | – | – | 24 |
+| Unedited Ministral 3B | deliberating | 22 | 22 | 74 | – | – | 0 |
+| 2.45B transplant | deliberating | 10 | 10 | 86 | – | – | 0 |
+| 2.45B relabeled route fit | deliberating | 0 | 0 | 96 | 10 | 0 | 0 |
 
 ### Which reasoning successes depend on the response mode?
 
@@ -225,6 +262,14 @@ Each count is a complete pair or a game. Kept, Gained and Lost compare the same 
 | Riddles | 120B | 0 | 14 | 0 | 14 | 0 | 3.0 | 250.7 | 14 | – | – |
 | Grid rule | 120B | 6 | 3 | 3 | 0 | 3 | 13.0 | 685.1 | 0 | – | – |
 | Switch game | 120B | 0 | 24 | 0 | 24 | 0 | – | – | 24 | – | – |
+| Arithmetic | Unedited Ministral 3B | 0 | 9 | 0 | 9 | 0 | 10.5 | 579.3 | 16 | 0 | 9 |
+| Ordering | Unedited Ministral 3B | 0 | 1 | 0 | 1 | 0 | 1.0 | 736.9 | 15 | 0 | 0 |
+| Coordinates | Unedited Ministral 3B | 1 | 11 | 1 | 10 | 0 | 4.4 | 646.4 | 7 | 1 | 6 |
+| Corrections | Unedited Ministral 3B | 0 | 1 | 0 | 1 | 0 | 1.0 | 722.3 | 14 | 0 | 1 |
+| Logic | Unedited Ministral 3B | 0 | 0 | 0 | 0 | 0 | 1.4 | 768.0 | 14 | 0 | 0 |
+| Riddles | Unedited Ministral 3B | 0 | 0 | 0 | 0 | 0 | 22.8 | 762.8 | 14 | 0 | 0 |
+| Grid rule | Unedited Ministral 3B | 4 | 0 | 0 | 0 | 4 | 13.9 | 760.5 | 0 | 0 | 0 |
+| Switch game | Unedited Ministral 3B | 2 | 0 | 0 | 0 | 2 | – | – | 24 | 2 | 0 |
 | Arithmetic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 3.8 | 610.9 | 16 | 0 | 0 |
 | Ordering | Steps, one pass · Deliberating answers, weak window · 1917 | 1 | 0 | 0 | 0 | 1 | 1.0 | 128.7 | 15 | 0 | 0 |
 | Coordinates | Steps, one pass · Deliberating answers, weak window · 1917 | 1 | 5 | 0 | 5 | 1 | 3.2 | 109.2 | 7 | 0 | 2 |
@@ -273,6 +318,9 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Early route edit · Q2_K · GPU | direct | 27 | 160 | 37 | 0 | 4 | 17 | 2 | 2 | 2 | 2 | 0 |
 | Relabeled route edit · BF16 · GPU | direct | 35 | 151 | 38 | 0 | 9 | 13 | 3 | 6 | 7 | 4 | 0 |
 | Relabeled route edit · Q4_K_M · GPU | direct | 28 | 154 | 42 | 0 | 5 | 16 | 2 | 3 | 3 | 7 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | 27 | 147 | 50 | 0 | 3 | 18 | 2 | 1 | 3 | 4 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | 29 | 154 | 41 | 0 | 5 | 17 | 3 | 2 | 3 | 6 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | 26 | 154 | 44 | 0 | 4 | 17 | 2 | 2 | 2 | 6 | 0 |
 | Transplant · BF16 · GPU | direct | 34 | 158 | 32 | 0 | 10 | 13 | 4 | 6 | 8 | 24 | 0 |
 | Transplant · Q4_K_M · GPU | direct | 33 | 153 | 38 | 0 | 9 | 16 | 6 | 3 | 7 | 24 | 1 |
 | Transplant · Q3_K_M · GPU | direct | 36 | 155 | 33 | 0 | 9 | 14 | 4 | 5 | 7 | 22 | 0 |
@@ -289,6 +337,9 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | Early route edit · Q2_K · GPU | direct | 2.448 | 1.104 | 12 | 2.89 | 2.79 | 5.2 | 1075 |
 | Relabeled route edit · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.35 | 8.5 | 1003 |
 | Relabeled route edit · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.77 | 5.2 | 973 |
+| Relabeled route edit · mixed-early · GPU | direct | 2.448 | 1.686 | 12 | 3.43 | 8.68 | 5.6 | 917 |
+| Relabeled route edit · mixed-late · GPU | direct | 2.448 | 1.686 | 12 | 3.43 | 8.74 | 5.7 | 971 |
+| Relabeled route edit · mixed-query · GPU | direct | 2.448 | 1.661 | 12 | 3.41 | 8.68 | 5.5 | 955 |
 | Transplant · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.41 | 8.8 | 1198 |
 | Transplant · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.84 | 5.6 | 1166 |
 | Transplant · Q3_K_M · GPU | direct | 2.448 | 1.329 | 12 | 3.10 | 2.83 | 5.5 | 1191 |
@@ -354,6 +405,30 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Relabeled route edit · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Relabeled route edit · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 2 | 2 | 4 | 0 | 0 |
 | Relabeled route edit · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Corrections | 16 | 2 | 2 | 0 | 2 | 2 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Grid rule | 16 | 6 | 0 | 0 | 6 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Corrections | 16 | 2 | 3 | 0 | 2 | 3 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Grid rule | 16 | 6 | 2 | 2 | 4 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Ordering | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Corrections | 16 | 2 | 2 | 0 | 2 | 2 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Grid rule | 16 | 6 | 2 | 2 | 4 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | 16 | 9 | 1 | 1 | 8 | 0 | 0 |
@@ -441,6 +516,30 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 | Relabeled route edit · Q4_K_M · GPU | direct | Riddles | BF16 | 0 | 0 | 0 | 0 |
 | Relabeled route edit · Q4_K_M · GPU | direct | Grid rule | BF16 | 2 | 1 | 0 | 1 |
 | Relabeled route edit · Q4_K_M · GPU | direct | Switch game | BF16 | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Arithmetic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Ordering | Q4_K_M | 1 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Coordinates | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Corrections | Q4_K_M | 2 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Logic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-early · GPU | direct | Grid rule | Q4_K_M | 0 | 2 | 0 | 2 |
+| Relabeled route edit · mixed-early · GPU | direct | Switch game | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Arithmetic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Ordering | Q4_K_M | 0 | 1 | 0 | 1 |
+| Relabeled route edit · mixed-late · GPU | direct | Coordinates | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Corrections | Q4_K_M | 2 | 0 | 1 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Logic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Grid rule | Q4_K_M | 2 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-late · GPU | direct | Switch game | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Arithmetic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Ordering | Q4_K_M | 0 | 1 | 0 | 1 |
+| Relabeled route edit · mixed-query · GPU | direct | Coordinates | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Corrections | Q4_K_M | 2 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Logic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Grid rule | Q4_K_M | 2 | 0 | 0 | 0 |
+| Relabeled route edit · mixed-query · GPU | direct | Switch game | Q4_K_M | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | Native | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | Native | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | Native | 1 | 0 | 0 | 0 |

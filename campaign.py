@@ -229,6 +229,7 @@ def plan():
     from operand_controls import student_jobs as decision_checks
     from operand_order import jobs as order_jobs
     from operands import jobs as operand_jobs
+    from parent_deploy import jobs as fullwidth_jobs
     from policy_budget import jobs as budget_jobs
     from policy_cross import job as cross_job
     from policy_cross import transfer_models as cross_transfer
@@ -459,8 +460,17 @@ def plan():
                                 if j.key.startswith("reasoning-guard-")
                             ]
                             fixed.extend(j for j in finish if j not in guards)
+                            parents = list(fullwidth_jobs())
+                            fixed.extend(
+                                j
+                                for j in parents
+                                if not j.key.startswith("parent-long-")
+                            )
                             fixed.append(reasoning_job("core"))
                             fixed.append(guards[0])
+                            fixed.extend(
+                                j for j in parents if j.key.startswith("parent-long-")
+                            )
                             for fmt in SMALL_FORMATS:
                                 fixed.extend(
                                     suffix_job(a, fmt) for a in ("weak", "base")

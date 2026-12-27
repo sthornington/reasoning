@@ -20,12 +20,16 @@ def questions_only(panel):
 
 def results():
     import precision_patch
+    import route_parent
 
     expense = []
     questions = []
     performance = []
     comparison = []
     names = [(BASELINE, "Conditional", True), *((n, t, False) for n, t in variants())]
+    names.extend(
+        (n, t, False) for n, t in route_parent.candidates(route_parent.SEED).items()
+    )
     references = {
         mode: units(
             read(ROOT / "teacher" / (mode + ".json")), path_for("teacher").name, mode

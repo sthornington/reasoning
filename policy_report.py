@@ -634,6 +634,7 @@ def public_transfer():
     from policy_public import OUT, label, verify
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
+    from route_parent import candidates as fullwidth
     from route_restore import candidates as restored
     from switch_study import ARMS, edited
 
@@ -658,6 +659,7 @@ def public_transfer():
         *fitted,
         *restored(SEEDS[0]).items(),
         *closing(SEEDS[0]).items(),
+        *fullwidth(SEEDS[0]).items(),
     ]:
         path = OUT / label(model) / "complete.json"
         if not path.exists():

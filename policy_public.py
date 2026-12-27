@@ -29,7 +29,7 @@ def marker(model):
         from relay_study import ROOT as directory
 
         return directory / model / "depth-fit-check.json"
-    if model.startswith(("relay_", "restore_", "closing_")):
+    if model.startswith(("relay_", "restore_", "closing_", "fullwidth_")):
         from relay_study import ROOT as directory
     elif model.startswith("buttons_"):
         from switch_study import ROOT as directory
@@ -53,6 +53,7 @@ def models(seed):
     from dispatch_study import models as lookups
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
+    from route_parent import candidates as fullwidth
     from route_restore import candidates as restored
     from switch_study import ARMS as BUTTONS
     from switch_study import edited as buttons
@@ -62,6 +63,7 @@ def models(seed):
         *steps(seed),
         *restored(seed),
         *closing(seed),
+        *fullwidth(seed),
         *attention(seed),
         *candidates(seed),
         *compact(seed),

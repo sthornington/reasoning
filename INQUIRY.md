@@ -2,6 +2,19 @@
 
 The strongest route result so far survived a 1.55 GB export. The 2.45B student solved 271 of 288 routes in Q4, against 273 in native BF16 and 288 for the deliberating 120B teacher. The research result did not survive. With shorter tool instructions and a final-answer example, the exported student made three correct decisions out of 24, down from 18 before export. The native student also failed all 112 unrelated question pairs in deliberation mode. These results do not justify a larger training rental.
 
+## What did the original model lose?
+
+The [checkpoint comparison](reports/cognition.md#where-does-reasoning-change-along-the-compression-path) gives each model the same 768-token limit. A pair requires both versions of a problem to be correct. A reply that reaches the limit fails. Empty counts completed replies without a final answer. We ran the unedited 3B reference after seeing the smaller student struggle.
+
+| Checkpoint | Correct /224 | Empty | Limit | Pairs /112 | Teacher pairs lost | Games /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 197 | 0 | 25 | 96 | – | 24 |
+| Unedited Ministral, 3.43B text parameters | 71 | 0 | 151 | 22 | 74 | 0 |
+| 2.45B before route training | 25 | 102 | 65 | 10 | 86 | 0 |
+| 2.45B after relabeled route training | 5 | 163 | 39 | 0 | 96 | 0 |
+
+The unedited model answered 71 of its 73 completed questions correctly, but the other 151 questions exhausted the budget. That ratio depends on which problems it finishes. Following the route edit, the smaller model lost all ten pairs it previously solved. None of those ten losses can be attributed to Q4. The models in this comparison all ran before GGUF conversion.
+
 ## Can the student learn when to stop following a chain?
 
 Each question asks the model to follow a sequence of letter substitutions up to a specified step. The starting student solved 116. With the same six layers visited again at quarter strength, the best native fit reached 276. Its ordinary one-pass result was 273. Training query and value projections at layers 4–9 gave 237. Training layers 16–21 on the same labels gave 135. Our activation intervention had identified the later layers as most responsive to a change of step count. That response was a poor guide to where training would help most.

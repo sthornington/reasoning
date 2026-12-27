@@ -44,22 +44,31 @@ def done(arm):
 def results(arm, cfg):
     if config(arm) != cfg:
         raise ValueError("Mixed model changed")
-    key = tag(arm)
+    return replay_data(tag(arm), cfg, patch.SOURCE, tag(arm))
+
+
+def replay_data(key, cfg, model, fmt):
+    if cfg["routes"] != protocol(FINAL) or cfg["guard"] != pr.PINNED:
+        raise ValueError("Changed reasoning inputs")
     research = study.verify_log(key, cfg)
     routes = check(read(path(key, FINAL, "direct")), cfg["model"], FINAL, "direct")
-    reasoning, _ = pr.checked(patch.SOURCE, key, "direct")
+    reasoning, record = pr.checked(model, fmt, "direct")
+    if record["spec"]["weights"] != cfg["weights"]:
+        raise ValueError("Unmatched reasoning and tool files")
     return research, routes, reasoning
 
 
 def run(arm):
-    cfg = config(arm)
-    key = tag(arm)
+    deploy(tag(arm), config(arm), patch.SOURCE, tag(arm))
+
+
+def deploy(key, cfg, model, fmt):
     folder = study.ROOT / key
     plan = folder / "plan.json"
     if plan.exists() and read(plan) != cfg:
         raise ValueError("Changed replay on resume")
     write(plan, cfg)
-    f = patch.file(arm)
+    f = pr.LAB / model / "portable" / (fmt + ".gguf")
     if checksum(f) != cfg["model"]:
         raise ValueError("Wrong file")
     log = folder / "server.log"
@@ -77,15 +86,15 @@ def run(arm):
     usage = buffers(log.read_text(errors="replace"))
     if set(usage) != {"model", "compute", "KV"} or checksum(f) != cfg["model"]:
         raise RuntimeError("Model changed or device memory missing")
-    pr.run(patch.SOURCE, key, "direct")
-    replay = results(arm, cfg)
+    pr.run(model, fmt, "direct")
+    replay = replay_data(key, cfg, model, fmt)
     seconds = (
         sum(t for _, t in engine.calls)
         if sum(n for n, _ in engine.calls) == len(panel(FINAL))
         else None
     )
     write(
-        done(arm),
+        study.done(key),
         {"spec": cfg, "digest": digest(replay), "buffers": usage, "seconds": seconds},
     )
 

@@ -1175,6 +1175,44 @@ Hold the instructions and runtime fixed and change only the weights. Net is the 
 | Relabeled fit BF16 GGUF | Starting student BF16 GGUF | Compact | plain | 14 | 1 | 2 | +4.17 | -8.33 to +16.67 |
 | Relabeled fit BF16 GGUF | Starting student BF16 GGUF | Compact | example | 17 | 0 | 1 | +4.17 | +0.00 to +12.50 |
 
+### Can a few higher-precision projections recover retrieval?
+
+Each file uses the same 2.45B relabeled student. We restore the indicated tensors from its BF16 parent and verify every other tensor against the Q4_K_M file. Layers 16–21 match the trained group in storage cost. Different tensor types can change both rounding and the kernels that run. These are development measurements on previously examined questions.
+
+The Q4 reference solved 271 of 288 routes, five of 112 unrelated pairs in direct mode and zero of 24 games. It retrieved both records for four decisions and solved three of 24 with the shorter instructions and example. Losses and gains use this reference. GPU reports model, cache and compute buffers for 24 slots. Batch ms is elapsed route time per question including prompt processing. It measures throughput on the GB10.
+
+| BF16 tensors | GB | GPU MiB | Batch ms | Routes | Lost | Gained | Pairs | Games | Retrieved | Decisions | Lost | Gained |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Query and value, layers 4–9 | 1.6863 | 2,888 | 20.2 | 270 | 2 | 1 | 3 | 0 | 3 | 2 | 1 | 0 |
+| Query and value, layers 16–21 | 1.6863 | 2,888 | 19.6 | 273 | 2 | 4 | 5 | 0 | 7 | 6 | 0 | 3 |
+| Query, layers 4–9 | 1.6608 | 2,864 | 19.8 | 271 | 2 | 2 | 4 | 0 | 3 | 2 | 1 | 0 |
+
+Replay both response modes under each instruction. Complete exhibits require both comparisons to succeed. The supplied column gives the reading control. Lost and Gained use Q4 with the same instructions.
+
+| BF16 tensors | Instructions | Example | Independent /24 | Complete /12 | Lost | Gained | Supplied /24 |
+|---|---|---|---:|---:|---:|---:|---:|
+| Query and value, layers 4–9 | Original | plain | 0 | 0 | 0 | 0 | 12 |
+| Query and value, layers 4–9 | Original | example | 0 | 0 | 0 | 0 | 13 |
+| Query and value, layers 4–9 | Compact | plain | 1 | 0 | 4 | 0 | 15 |
+| Query and value, layers 4–9 | Compact | example | 2 | 0 | 1 | 0 | 18 |
+| Query and value, layers 16–21 | Original | plain | 0 | 0 | 0 | 0 | 12 |
+| Query and value, layers 16–21 | Original | example | 0 | 0 | 0 | 0 | 12 |
+| Query and value, layers 16–21 | Compact | plain | 6 | 2 | 0 | 1 | 16 |
+| Query and value, layers 16–21 | Compact | example | 6 | 1 | 0 | 3 | 18 |
+| Query, layers 4–9 | Original | plain | 0 | 0 | 0 | 0 | 12 |
+| Query, layers 4–9 | Original | example | 0 | 0 | 0 | 0 | 12 |
+| Query, layers 4–9 | Compact | plain | 1 | 0 | 4 | 0 | 17 |
+| Query, layers 4–9 | Compact | example | 2 | 0 | 1 | 0 | 18 |
+
+### Do the same files retrieve records on the CPU?
+
+Run one request at a time on four GB10 CPU threads with the GPU disabled for this worker. Keep the shorter instructions and example. A separate training or evaluation job can share memory bandwidth. This tests correctness on the local ARM CPU. Mac performance remains unmeasured.
+
+| BF16 tensors | Both records /24 | Independent /24 | Both comparisons /12 | Supplied /24 |
+|---|---:|---:|---:|---:|
+| Q4 reference | 8 | 7 | 1 | 18 |
+| Query and value, layers 4–9 | 3 | 2 | 0 | 18 |
+
 ### Does the model copy a placeholder?
 
 We rerun all 24 interactive tasks. The first three instructions change one word in the catalog command example. Prose describes the syntax without an example. Every version keeps the same questions, evidence, parser, tools and answer budget. These prompts were chosen after checking lookup errors, so this is an exploratory retest.
