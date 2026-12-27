@@ -36,6 +36,7 @@ def paired(before, after):
 
 def results():
     from route_letters import report as letters
+    from route_memory_report import compare as compare_answers
     from route_memory_report import report as memory
     from route_projection import report
     from route_wording_report import results as wording
@@ -64,6 +65,7 @@ def results():
     teacher = {}
     measurements = []
     controls = []
+    retention = []
     changes = []
     for mode in MODES:
         f = path("teacher", FINAL, mode)
@@ -94,6 +96,19 @@ def results():
                 active = depth_scores(answers, FINAL)
                 data[arm, mode] = active
                 for stage, (hits, groups, *errors) in active.items():
+                    if mode == "plain":
+                        for setting, reference in teacher.items():
+                            shared = len(hits & reference[stage][0])
+                            retention.append(
+                                row(
+                                    seed,
+                                    title,
+                                    setting,
+                                    stage,
+                                    shared,
+                                    *compare_answers(active[stage], reference[stage]),
+                                )
+                            )
                     controls.append(
                         row(
                             "New",
@@ -152,6 +167,17 @@ def results():
         ]
     else:
         out += ["Measurements are pending.", ""]
+    if retention:
+        out += [
+            "### Which teacher successes does the one-pass student retain?",
+            "",
+            "Use the same 72 questions at each depth. Shared counts answers both got right. Gained and Lost count student-only and teacher-only successes. Sets require all three starts. The difference in individual accuracy uses the student minus the teacher, with 95% intervals from 2,000 whole-set resamples. The student gets 24 tokens. Direct and deliberating teachers get 24 and 768 respectively.",
+            "",
+            "| Seed | Student | Teacher | Steps | Shared | Gained | Lost | Sets gained | Sets lost | Net pp | 95% interval |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+            *retention,
+            "",
+        ]
     if changes:
         out += [
             "The paired change counts complete sets gained or lost by X against Y, with 95% intervals from 2,000 whole-set resamples.",

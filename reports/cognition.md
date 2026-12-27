@@ -440,14 +440,29 @@ On 288 of 288 training prompts, both teacher modes produced individual capital l
 
 | Fit | Mode | Steps | Right | All /24 | Other start | Early | Late | Both | Outside | Cut | Lost, direct | Lost, deliberating |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Starting model · 1917 | plain | 2 | 58 | 13 | 4 | 3 | 7 | 0 | 0 | 0 | – | – |
-| Starting model · 1917 | plain | 4 | 23 | 0 | 1 | 35 | 6 | 7 | 0 | 0 | – | – |
-| Starting model · 1917 | plain | 5 | 5 | 0 | 0 | 17 | 19 | 31 | 0 | 0 | – | – |
-| Starting model · 1917 | plain | 6 | 30 | 0 | 40 | 2 | 0 | 0 | 0 | 0 | – | – |
-| Starting model · 1917 | repeat | 2 | 58 | 13 | 3 | 4 | 7 | 0 | 0 | 0 | – | – |
-| Starting model · 1917 | repeat | 4 | 22 | 0 | 1 | 37 | 5 | 7 | 0 | 0 | – | – |
-| Starting model · 1917 | repeat | 5 | 5 | 0 | 0 | 18 | 20 | 29 | 0 | 0 | – | – |
-| Starting model · 1917 | repeat | 6 | 27 | 0 | 43 | 2 | 0 | 0 | 0 | 0 | – | – |
+| 120B | direct | 2 | 61 | 15 | 11 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B | direct | 4 | 27 | 0 | 45 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B | direct | 5 | 27 | 0 | 45 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B | direct | 6 | 23 | 0 | 49 | 0 | 0 | 0 | 0 | 0 | – | – |
+| Starting model · 1917 | plain | 2 | 58 | 13 | 4 | 3 | 7 | 0 | 0 | 0 | 5 | – |
+| Starting model · 1917 | plain | 4 | 23 | 0 | 1 | 35 | 6 | 7 | 0 | 0 | 0 | – |
+| Starting model · 1917 | plain | 5 | 5 | 0 | 0 | 17 | 19 | 31 | 0 | 0 | 0 | – |
+| Starting model · 1917 | plain | 6 | 30 | 0 | 40 | 2 | 0 | 0 | 0 | 0 | 0 | – |
+| Starting model · 1917 | repeat | 2 | 58 | 13 | 3 | 4 | 7 | 0 | 0 | 0 | 5 | – |
+| Starting model · 1917 | repeat | 4 | 22 | 0 | 1 | 37 | 5 | 7 | 0 | 0 | 0 | – |
+| Starting model · 1917 | repeat | 5 | 5 | 0 | 0 | 18 | 20 | 29 | 0 | 0 | 0 | – |
+| Starting model · 1917 | repeat | 6 | 27 | 0 | 43 | 2 | 0 | 0 | 0 | 0 | 0 | – |
+
+### Which teacher successes does the one-pass student retain?
+
+Use the same 72 questions at each depth. Shared counts answers both got right. Gained and Lost count student-only and teacher-only successes. Sets require all three starts. The difference in individual accuracy uses the student minus the teacher, with 95% intervals from 2,000 whole-set resamples. The student gets 24 tokens. Direct and deliberating teachers get 24 and 768 respectively.
+
+| Seed | Student | Teacher | Steps | Shared | Gained | Lost | Sets gained | Sets lost | Net pp | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 1917 | Starting model | direct | 2 | 51 | 7 | 10 | 3 | 5 | -4.17 | -13.89 to +5.56 |
+| 1917 | Starting model | direct | 4 | 6 | 17 | 21 | 0 | 0 | -5.56 | -18.06 to +6.94 |
+| 1917 | Starting model | direct | 5 | 1 | 4 | 26 | 0 | 0 | -30.56 | -40.28 to -20.83 |
+| 1917 | Starting model | direct | 6 | 10 | 20 | 13 | 0 | 0 | +9.72 | +1.39 to +18.06 |
 
 The paired change counts complete sets gained or lost by X against Y, with 95% intervals from 2,000 whole-set resamples.
 
@@ -464,6 +479,10 @@ Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-s
 
 | Wording | Model | Mode | Steps | At step | Right | Shuffled | Excess pp | 95% interval | One | Two | Three |
 |---|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| New | 120B | direct | 2 | 72 | 61 | 24.0 | +51.39 | +43.06 to +59.72 | 2 | 7 | 15 |
+| New | 120B | direct | 4 | 72 | 27 | 24.0 | +4.17 | -2.78 to +11.11 | 13 | 10 | 1 |
+| New | 120B | direct | 5 | 72 | 27 | 24.0 | +4.17 | -2.78 to +11.11 | 12 | 11 | 1 |
+| New | 120B | direct | 6 | 72 | 23 | 24.0 | -1.39 | -8.33 to +4.17 | 15 | 8 | 1 |
 | New | Starting model · 1917 | plain | 2 | 62 | 58 | 20.7 | +51.85 | +44.44 to +58.80 | 0 | 2 | 13 |
 | New | Starting model · 1917 | plain | 4 | 24 | 23 | 8.0 | +20.83 | +14.35 to +27.31 | 0 | 0 | 0 |
 | New | Starting model · 1917 | plain | 5 | 5 | 5 | 1.7 | +4.63 | +0.93 to +8.33 | 0 | 0 | 0 |
@@ -511,7 +530,29 @@ Each file holds the 2.45B student. We checked its checksum before and after infe
 |---|---:|---:|---:|---:|---:|
 | Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
 
-The BF16 CPU comparison has saved 84 of 576 replies. Scores appear after the full file check.
+The BF16 CPU comparison has saved 102 of 576 replies. Scores appear after the full file check.
+
+### Does writing one letter per step help?
+
+On the same Q4 CPU file and 24 table sets, change only the last sentence of the new wording. Request a space-separated list of visited letters in order, excluding the start. The model chooses when to stop. Both conditions have a 24-token limit. This is a prompt comparison using unchanged weights.
+
+Letters counts replies consisting only of space-separated capital letters. Length also requires the requested count. First and First two count correct prefixes among valid lists. Path requires every position and the exact length. All requires three exact paths for a set. End requires the correct last letter and length. Direct counts correct answers when requesting just the final letter. Gains and losses compare End with Direct. The 95% intervals resample table sets. Tokens is the mean total generated per list request.
+
+| Steps | Tables | Letters | Length | First | First two | Path /72 | All /24 | End | Direct | Gained | Lost | Net pp | 95% interval | Cut | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| 4 | 6 | 48 | 9 | 16 | 12 | 0 | 0 | 1 | 16 | 0 | 15 | -20.83 | -27.78 to -13.89 | 0 | 7.4 |
+| 4 | 7 | 40 | 1 | 13 | 11 | 1 | 0 | 1 | 15 | 1 | 15 | -19.44 | -27.78 to -11.11 | 0 | 8.9 |
+| 6 | 6 | 49 | 10 | 19 | 15 | 1 | 0 | 4 | 22 | 1 | 19 | -25.00 | -33.33 to -16.67 | 0 | 8.7 |
+| 6 | 7 | 41 | 12 | 15 | 14 | 0 | 0 | 0 | 1 | 0 | 1 | -1.39 | -4.17 to +0.00 | 0 | 10.4 |
+
+After observing comma-separated lists, we checked how much of the failure could be punctuation. This secondary audit accepts commas followed by spaces and extra spaces. Early means a shorter correct prefix. Late means the full correct sequence followed by extra letters. Wrong means a mismatch before the shorter sequence ends. The strict scores above are unchanged.
+
+| Steps | Tables | Exact | Separator only | Early | Late | Wrong | Unreadable or cut |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 6 | 0 | 0 | 1 | 18 | 51 | 2 |
+| 4 | 7 | 1 | 0 | 0 | 19 | 49 | 3 |
+| 6 | 6 | 1 | 4 | 0 | 11 | 56 | 0 |
+| 6 | 7 | 0 | 3 | 0 | 20 | 49 | 0 |
 
 ### Does an earlier answer influence the final choice?
 

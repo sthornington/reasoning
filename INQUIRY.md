@@ -10,6 +10,8 @@ We ran the [1.55 GB Q4 student](reports/cognition.md#does-an-extra-table-change-
 
 We then appended a seventh table, keeping the request for step six unchanged. Correct answers dropped from 22 to one with the new wording. The loss was 29.17 percentage points with a 95% interval of 20.83 to 37.50. The student returned letters from the extra table 38 times. These development results suggest sensitivity to the last displayed table. They do not establish a reliable six-step skill.
 
+We next asked the same unmodified file to [list one letter per step](reports/cognition.md#does-writing-one-letter-per-step-help). It produced two exact routes across 288 requests. Allowing commas and extra spaces recovered seven more. Of the remaining replies, 205 made a wrong turn, 68 continued after a correct route, one stopped early and five were unreadable. None hit the token limit. The endpoint with the requested list length was correct six times. Asking for the endpoint alone gave 54 correct answers on the same questions.
+
 The [direct 120B teacher](reports/cognition.md#do-the-answers-still-depend-on-the-starting-letter) also made errors at the correct stage. On the original development sets, all 72 replies belonged to step six. It chose the same letter for all three starts in 22 of 24 sets and got 24 answers correct, equal to the shuffled average.
 
 With deliberation, the [120B teacher](reports/cognition.md#can-the-model-stop-after-the-requested-number-of-steps) got all 216 answers right across two, four and six steps. In direct mode it got 101. The two modes generated 37,068 and 432 tokens respectively. They differ in prompting and answer budget. The direct 2.45B starting student solved 36 questions. At both four and six steps it lost all 24 complete sets that the deliberating teacher solved. This gives us a measurable target for transfer.
@@ -49,6 +51,8 @@ On [new tables and wording](reports/cognition.md#does-the-teacher-transfer-to-a-
 On the independent six-table training panel the direct teacher scored 142 of 288. Deliberation corrected all 146 errors, using 49,795 generated tokens against 576. We verified that all 288 final labels are identical to the answer keys. The final-answer training runs therefore check reproducibility.
 
 Two edits test different ways to use the teacher’s answers at earlier steps. One [supervises the student’s internal states](reports/cognition.md#does-an-earlier-answer-influence-the-final-choice) at two layers. The other [teaches it to generate up to two letters](reports/cognition.md#can-two-generated-letters-carry-a-longer-calculation) before giving its final answer. Controls include rotating the starting point within the same table. The student runs independently at evaluation time. The fifth step is absent from training.
+
+On the [fifth-step questions](reports/cognition.md#which-teacher-successes-does-the-one-pass-student-retain), the direct teacher solved 27 of 72 and the starting student solved five. They shared just one success. The student lost 26 and gained four. This baseline measures what must be preserved even before considering the teacher’s longer responses.
 
 ## What did the first four-action fits teach us?
 

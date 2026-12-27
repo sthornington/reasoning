@@ -13,7 +13,7 @@ The 120B teacher collects both response modes in one GPU session. These counts s
 | Three steps | 128/128 | 128/128 |
 | Six tables, development | 216/216 | 216/216 |
 | Six tables, training | 288/288 | 288/288 |
-| Six tables, new wording | 192/288 | 0/288 |
+| Six tables, new wording | 288/288 | 72/288 |
 
 ## Does narrowing preserve previous successes?
 
