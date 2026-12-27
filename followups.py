@@ -63,11 +63,13 @@ def comparison(rows, ref, paired, key="correct"):
 
 def screen():
     from capped_answers import results as reserved
+    from deadline_extension import report as extended_deadlines
     from depth_report import results as stops
     from portable_reasoning_report import results as standalone
     from reasoning_guard_report import results as guarded
     from relay_report import results as relay
     from reserved_replay import report as endings
+    from retention_limits import report as deadlines
     from switch_report import results as buttons
     from work_curve_report import report as readouts
 
@@ -232,6 +234,8 @@ def screen():
         [
             "",
             *guarded(),
+            *deadlines(),
+            *extended_deadlines(),
             *reserved(),
             *standalone(),
             *endings(),

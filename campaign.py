@@ -184,6 +184,7 @@ def prioritize_stopping_checks(tasks):
 
 def plan():
     import channel_order
+    import deadline_extension
     import drift_fit
     import entry_rule
     import interchange_export
@@ -573,6 +574,7 @@ def plan():
                             fixed.extend(
                                 j for j in trace_jobs if j.key.startswith("trace-long-")
                             )
+                            fixed.extend(deadline_extension.jobs())
                             budget_files = {
                                 f"reason-gguf-{n}-Q4_K_M-deliberating"
                                 for n in reserved_variants()

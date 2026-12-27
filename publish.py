@@ -429,6 +429,61 @@ def channel_comparison(report):
     <p class="caption">Below the 120B reference, each row uses the same 2.45B student reordered before Q4 export. Each file occupies 1.55 GB. <a href="cognition.html#which-teacher-decisions-survive-under-the-same-instructions">Inspect retrieval and reading →</a> &nbsp; <a href="cognition.html#can-reordering-channels-protect-reasoning-during-compression">See how the weights changed →</a></p></figure>"""
 
 
+def retention_chart(report):
+    """Show only completed runs, on the same set of teacher successes."""
+    header = "| Student | 192 | 384 | 576 | 768 | Kept | Time | Wrong | Both | Ceiling | Games /24 |"
+    rows = report.partition(header)[2].partition("\n\n")[0]
+    labels = {
+        "Native · Unedited Ministral 3B": "3.43B original",
+        "Native · Matched 3.43B training": "3.43B trained",
+        "Native · First 3.22B export": "3.22B trained",
+        "Q4 · Matched 3.43B training": "3.43B trained · Q4",
+        "Q4 · First 3.22B export": "3.22B trained · Q4",
+        "Q4 · Mixed · 5120": "2.45B mixed · Q4",
+        "Q4 · Mixed · 3072": "1.96B mixed · Q4",
+        "Q4 · Local function · 3072": "1.96B local · Q4",
+        "Q4 · Reference states · 3072": "1.96B aligned · Q4",
+    }
+    values = {}
+    total = None
+    for line in rows.splitlines():
+        if not line.startswith("| "):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        name = cells[0]
+        if name not in labels:
+            continue
+        kept, timeout, wrong, both = map(int, cells[5:9])
+        counts = (kept, timeout, wrong + both)
+        if total is None:
+            total = sum(counts)
+        if (
+            name in values
+            or min(kept, timeout, wrong, both) < 0
+            or sum(counts) != total
+            or not 0 < total <= 112
+            or int(cells[9]) != kept + timeout
+        ):
+            raise ValueError("Mismatched teacher successes")
+        values[name] = counts
+    if not values:
+        return ""
+    bars = []
+    for name, label in labels.items():
+        if name not in values:
+            continue
+        keep, late, miss = values[name]
+        parts = "".join(f'<i style="width:{n / total:.4%}"></i>' for n in values[name])
+        bars.append(
+            f'<div class="outcome"><span>{label}</span><div aria-hidden="true">{parts}</div><strong>{keep}</strong><strong>{late}</strong><strong>{miss}</strong></div>'
+        )
+    return f"""<figure class="retained">
+    <figcaption>What happened to the {total} pairs the 120B teacher solved?</figcaption>
+    <div class="outcome key"><span>Student</span><div></div><strong>Kept</strong><strong>Time</strong><strong>Error</strong></div>
+    {"".join(bars)}
+    <p class="caption">Each pair requires two correct replies. Time counts pairs lost solely to the 768-token limit. Error means at least one completed reply failed, even if its partner timed out. Each bar covers the same teacher successes. <a href="cognition.html#how-much-of-the-reasoning-gap-is-unfinished-work">See deadlines and skill gaps →</a></p></figure>"""
+
+
 def overview():
     charts = []
     for label, values in [
@@ -448,6 +503,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we will test that →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="cognition.html#does-the-edit-preserve-unaided-thinking">Unaided comparison →</a> &nbsp; <a href="cognition.html#does-revisiting-six-layers-help-complete-the-route">Repeating layers →</a> &nbsp; <a href="policy.html#do-more-reasoning-tokens-help">Reasoning budgets →</a> &nbsp; <a href="binding.html#does-the-model-choose-the-right-name-and-stop">Argument selection →</a> &nbsp; <a href="binding.html#do-the-edits-preserve-research-tool-use">Tool decisions →</a> &nbsp; <a href="binding.html#can-the-model-tell-which-evidence-it-lacks">Evidence and attention →</a> &nbsp; <a href="binding.html">Attention edits →</a> &nbsp; <a href="operands.html">Which quantities matter? →</a> &nbsp; <a href="policy.html">When to search →</a> &nbsp; <a href="width.html">Compression and queue →</a> &nbsp; <a href="loop.html">Reasoning per token →</a> &nbsp; <a href="activations.html">Explore the activation map →</a> &nbsp; <a href="cognition.html">Puzzles, games and research →</a> &nbsp; <a href="retention.html">Retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
+{retention_chart(Path("reports/cognition.md").read_text())}
 {channel_comparison(Path("reports/cognition.md").read_text())}
 {decision_comparison(Path("reports/cognition.md").read_text())}
 {reasoning_comparison(Path("reports/cognition.md").read_text())}

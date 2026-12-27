@@ -115,6 +115,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | First 3.22B export | 0 | 0 | 0 | 0 | 0 | 0 |
 | Grid rule | First 3.22B export | 8 | 4 | 6 | 2 | 0 | 0 |
 | Switch game | First 3.22B export | 0 | 0 | 0 | 0 | 0 | 0 |
+| Arithmetic | Matched 3.43B training | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ordering | Matched 3.43B training | 6 | 0 | 9 | 1 | 0 | 0 |
+| Coordinates | Matched 3.43B training | 1 | 0 | 22 | 9 | 0 | 0 |
+| Corrections | Matched 3.43B training | 17 | 1 | 3 | 1 | 0 | 0 |
+| Logic | Matched 3.43B training | 1 | 0 | 4 | 1 | 0 | 0 |
+| Riddles | Matched 3.43B training | 1 | 0 | 0 | 0 | 0 | 0 |
+| Grid rule | Matched 3.43B training | 8 | 4 | 6 | 2 | 0 | 3 |
+| Switch game | Matched 3.43B training | 2 | 2 | 0 | 0 | 2 | 0 |
 | Arithmetic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Ordering | Steps, one pass · Deliberating answers, weak window · 1917 | 6 | 1 | 7 | 0 | 0 | 0 |
 | Coordinates | Steps, one pass · Deliberating answers, weak window · 1917 | 5 | 1 | 18 | 8 | 0 | 0 |
@@ -176,6 +184,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | First 3.22B export | 7 | 0 | 24 | 14 | 0 | 13 |
 | Grid rule | First 3.22B export | 2 | 1 | 6 | 2 | 0 | 30 |
 | Switch game | First 3.22B export | 0 | 0 | 24 | 24 | 0 | 24 |
+| Arithmetic | Matched 3.43B training | 32 | 16 | 0 | 0 | 0 | 0 |
+| Ordering | Matched 3.43B training | 10 | 0 | 22 | 16 | 0 | 22 |
+| Coordinates | Matched 3.43B training | 31 | 15 | 1 | 1 | 0 | 1 |
+| Corrections | Matched 3.43B training | 20 | 7 | 12 | 9 | 0 | 11 |
+| Logic | Matched 3.43B training | 0 | 0 | 31 | 15 | 0 | 32 |
+| Riddles | Matched 3.43B training | 4 | 0 | 26 | 14 | 0 | 17 |
+| Grid rule | Matched 3.43B training | 3 | 1 | 5 | 2 | 0 | 29 |
+| Switch game | Matched 3.43B training | 0 | 0 | 24 | 24 | 0 | 24 |
 | Arithmetic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 32 | 16 | 0 | 24 |
 | Ordering | Steps, one pass · Deliberating answers, weak window · 1917 | 1 | 0 | 31 | 16 | 0 | 0 |
 | Coordinates | Steps, one pass · Deliberating answers, weak window · 1917 | 13 | 5 | 19 | 11 | 0 | 0 |
@@ -218,6 +234,7 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 | 120B | direct | 24 | 24 | 24 | 0 | 0 |
 | Unedited Ministral 3B | direct | 24 | 24 | 22 | 2 | 2 |
 | First 3.22B export | direct | 24 | 24 | 24 | 0 | 0 |
+| Matched 3.43B training | direct | 24 | 24 | 24 | 2 | 0 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | direct | 24 | 6 | 6 | 0 | 0 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | direct | 24 | 0 | 0 | 0 | 0 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | direct | 24 | 4 | 4 | 0 | 0 |
@@ -225,6 +242,7 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 | 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
 | Unedited Ministral 3B | deliberating | 0 | 0 | 0 | 0 | 24 |
 | First 3.22B export | deliberating | 6 | 0 | 0 | 0 | 24 |
+| Matched 3.43B training | deliberating | 0 | 0 | 0 | 0 | 24 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | deliberating | 0 | 0 | 0 | 0 | 12 |
@@ -239,6 +257,7 @@ These five outcomes divide the 224 individual replies. A plausible shape means a
 | 120B | direct | 68 | 156 | 0 | 0 | 0 | 998 |
 | Unedited Ministral 3B | direct | 30 | 137 | 10 | 0 | 47 | 1761 |
 | First 3.22B export | direct | 34 | 178 | 12 | 0 | 0 | 805 |
+| Matched 3.43B training | direct | 34 | 187 | 0 | 0 | 3 | 828 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | direct | 35 | 152 | 37 | 0 | 0 | 695 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | direct | 32 | 143 | 49 | 0 | 0 | 595 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | direct | 35 | 150 | 39 | 0 | 0 | 667 |
@@ -246,6 +265,7 @@ These five outcomes divide the 224 individual replies. A plausible shape means a
 | 120B | deliberating | 197 | 2 | 0 | 0 | 25 | 85493 |
 | Unedited Ministral 3B | deliberating | 71 | 2 | 0 | 0 | 151 | 159240 |
 | First 3.22B export | deliberating | 98 | 13 | 0 | 0 | 113 | 143848 |
+| Matched 3.43B training | deliberating | 100 | 12 | 0 | 0 | 112 | 142546 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | deliberating | 18 | 20 | 2 | 129 | 55 | 65924 |
 | Steps, one pass · Early layers, even and odd stops · 1917 | deliberating | 7 | 12 | 0 | 151 | 54 | 64165 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | deliberating | 5 | 16 | 1 | 163 | 39 | 54885 |
@@ -278,6 +298,10 @@ Compare the same 224 questions before and after each change. Of the newly correc
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | Unedited Ministral 3B | First 3.22B export | direct | 10 | 0 | 6 | 0 | 1 | 1 | +0.00 | -2.68 to +2.68 |
 | Unedited Ministral 3B | First 3.22B export | deliberating | 37 | 35 | 10 | 9 | 20 | 1 | +16.96 | +9.82 to +25.00 |
+| Unedited Ministral 3B | Matched 3.43B training | direct | 11 | 1 | 7 | 0 | 1 | 1 | +0.00 | -2.68 to +2.68 |
+| Unedited Ministral 3B | Matched 3.43B training | deliberating | 36 | 34 | 7 | 7 | 19 | 2 | +15.18 | +8.04 to +22.32 |
+| Matched 3.43B training | First 3.22B export | direct | 7 | 0 | 7 | 0 | 1 | 1 | +0.00 | -2.68 to +2.68 |
+| Matched 3.43B training | First 3.22B export | deliberating | 15 | 15 | 17 | 16 | 5 | 3 | +1.79 | -2.68 to +6.25 |
 
 ### Which reasoning successes depend on the response mode?
 
@@ -309,6 +333,14 @@ Each count is a complete pair or a game. Kept, Gained and Lost compare the same 
 | Riddles | First 3.22B export | 0 | 0 | 0 | 0 | 0 | 2.3 | 593.2 | 14 | 0 | 0 |
 | Grid rule | First 3.22B export | 4 | 1 | 1 | 0 | 3 | 12.0 | 754.1 | 0 | 0 | 0 |
 | Switch game | First 3.22B export | 0 | 0 | 0 | 0 | 0 | – | – | 24 | 0 | 0 |
+| Arithmetic | Matched 3.43B training | 0 | 16 | 0 | 16 | 0 | 4.1 | 437.8 | 16 | 0 | 16 |
+| Ordering | Matched 3.43B training | 0 | 0 | 0 | 0 | 0 | 1.0 | 733.6 | 15 | 0 | 0 |
+| Coordinates | Matched 3.43B training | 0 | 15 | 0 | 15 | 0 | 3.2 | 513.6 | 7 | 0 | 7 |
+| Corrections | Matched 3.43B training | 1 | 7 | 1 | 6 | 0 | 1.0 | 589.1 | 14 | 0 | 6 |
+| Logic | Matched 3.43B training | 0 | 0 | 0 | 0 | 0 | 1.4 | 768.0 | 14 | 0 | 0 |
+| Riddles | Matched 3.43B training | 0 | 0 | 0 | 0 | 0 | 2.0 | 671.3 | 14 | 0 | 0 |
+| Grid rule | Matched 3.43B training | 4 | 1 | 1 | 0 | 3 | 13.1 | 741.1 | 0 | 0 | 0 |
+| Switch game | Matched 3.43B training | 2 | 0 | 0 | 0 | 2 | – | – | 24 | 2 | 0 |
 | Arithmetic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 3.8 | 610.9 | 16 | 0 | 0 |
 | Ordering | Steps, one pass · Deliberating answers, weak window · 1917 | 1 | 0 | 0 | 0 | 1 | 1.0 | 128.7 | 15 | 0 | 0 |
 | Coordinates | Steps, one pass · Deliberating answers, weak window · 1917 | 1 | 5 | 0 | 5 | 1 | 3.2 | 109.2 | 7 | 0 | 2 |
@@ -341,6 +373,54 @@ Each count is a complete pair or a game. Kept, Gained and Lost compare the same 
 | Riddles | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | 2.2 | 127.8 | 14 | 0 | 0 |
 | Grid rule | 2.45B transplant · 1917 | 4 | 0 | 0 | 0 | 4 | 11.8 | 507.7 | 0 | 0 | 0 |
 | Switch game | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | – | – | 24 | 0 | 0 |
+
+### How much of the reasoning gap is unfinished work?
+
+The 120B teacher solved 96 pairs out of 112 at the 768-token limit. The first four columns count all student pairs finished correctly by each deadline, counting the end token. They are cumulative observations from the same run. They do not measure speed on another device.
+
+Kept counts teacher successes that survived. For the rest, Time means every failure in the pair was a timeout. Wrong means all replies finished and at least one failed, including an empty or malformed final answer. Both means one timed out and the other finished incorrectly. Ceiling adds back every time-only loss, assuming all unfinished replies could be fixed and all completed replies stayed fixed. It is an optimistic bound for that intervention alone. Games are separate.
+
+| Student | 192 | 384 | 576 | 768 | Kept | Time | Wrong | Both | Ceiling | Games /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Native · Unedited Ministral 3B | 0 | 0 | 7 | 22 | 22 | 72 | 2 | 0 | 94 | 0 |
+| Native · Matched 3.43B training | 0 | 6 | 24 | 39 | 39 | 47 | 1 | 9 | 86 | 0 |
+| Native · First 3.22B export | 0 | 4 | 23 | 41 | 41 | 46 | 6 | 3 | 87 | 0 |
+
+### Which successes survive the change in width or format?
+
+Gain and Loss refer to complete pairs among all 112. Lost from teacher and Restored to teacher restrict the comparison to pairs the 120B model solved. The net change in percentage points uses 2,000 paired bootstrap resamples for an exploratory 95% interval. The last four columns count individual answers, including how many reversals involved a timeout. Both trained widths use the same training settings. Moving from native BF16 to Q4 also changes the runtime.
+
+| Before | After | Gain | Loss | Lost from teacher | Restored to teacher | Net pp | 95% interval | New right | Prior cut | Lost | New cut |
+|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| Native · Matched 3.43B training | Native · First 3.22B export | 5 | 3 | 3 | 5 | +1.79 | -2.68 to +6.25 | 15 | 15 | 17 | 16 |
+
+### Which capabilities need more than a longer deadline?
+
+Each row contains 16 question pairs. The three loss columns divide the missing teacher successes as above. Extra counts pairs the student solved that the teacher missed.
+
+| Student | Capability | Teacher | Kept | Time | Wrong | Both | Extra |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Native · Unedited Ministral 3B | Arithmetic | 16 | 9 | 7 | 0 | 0 | 0 |
+| Native · Unedited Ministral 3B | Ordering | 16 | 1 | 15 | 0 | 0 | 0 |
+| Native · Unedited Ministral 3B | Coordinates | 16 | 11 | 4 | 1 | 0 | 0 |
+| Native · Unedited Ministral 3B | Corrections | 16 | 1 | 14 | 1 | 0 | 0 |
+| Native · Unedited Ministral 3B | Logic | 15 | 0 | 15 | 0 | 0 | 0 |
+| Native · Unedited Ministral 3B | Riddles | 14 | 0 | 14 | 0 | 0 | 0 |
+| Native · Unedited Ministral 3B | Grid rule | 3 | 0 | 3 | 0 | 0 | 0 |
+| Native · Matched 3.43B training | Arithmetic | 16 | 16 | 0 | 0 | 0 | 0 |
+| Native · Matched 3.43B training | Ordering | 16 | 0 | 16 | 0 | 0 | 0 |
+| Native · Matched 3.43B training | Coordinates | 16 | 15 | 1 | 0 | 0 | 0 |
+| Native · Matched 3.43B training | Corrections | 16 | 7 | 8 | 0 | 1 | 0 |
+| Native · Matched 3.43B training | Logic | 15 | 0 | 15 | 0 | 0 | 0 |
+| Native · Matched 3.43B training | Riddles | 14 | 0 | 5 | 1 | 8 | 0 |
+| Native · Matched 3.43B training | Grid rule | 3 | 1 | 2 | 0 | 0 | 0 |
+| Native · First 3.22B export | Arithmetic | 16 | 16 | 0 | 0 | 0 | 0 |
+| Native · First 3.22B export | Ordering | 16 | 2 | 14 | 0 | 0 | 0 |
+| Native · First 3.22B export | Coordinates | 16 | 16 | 0 | 0 | 0 | 0 |
+| Native · First 3.22B export | Corrections | 16 | 6 | 9 | 1 | 0 | 0 |
+| Native · First 3.22B export | Logic | 15 | 0 | 15 | 0 | 0 | 0 |
+| Native · First 3.22B export | Riddles | 14 | 0 | 6 | 5 | 3 | 0 |
+| Native · First 3.22B export | Grid rule | 3 | 1 | 2 | 0 | 0 | 0 |
 
 ## Does reasoning survive standalone deployment?
 

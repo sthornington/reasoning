@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+Training took the 3.43B model from 22 to 39 correct reasoning pairs out of 112. The narrower 3.22B model solved 41 after the same training. The 120B teacher solved 96. Most of the measured improvement came with training. Neither student solved a complete logic pair, a riddle pair or a game.
+
 Reordering the same 2.45B student before Q4 export changed which research decisions it could solve. With the original instructions and an example, the starting order solved 8 of 24. Grouping channels by their response to a changed premise gave 14. Grouping by activation energy gave just one. None of these orders preserved the larger model’s ability to reverse a decision under new conditions.
 
 The strongest route result with one pass held up after export to a 1.55 GB file. The 2.45B student solved 271 of 288 routes in Q4, against 273 in native BF16 and 288 for the deliberating 120B teacher. The research result did not survive. With shorter tool instructions and a final-answer example, the exported student made three correct decisions out of 24, down from 18 before export. The native student also failed all 112 unrelated question pairs in deliberation mode. These results do not justify a larger training rental.
@@ -12,13 +14,22 @@ The [checkpoint comparison](reports/cognition.md#where-does-reasoning-change-alo
 |---|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 197 | 0 | 25 | 96 | – | 24 |
 | Unedited Ministral, 3.43B text parameters | 71 | 0 | 151 | 22 | 74 | 0 |
+| Matched training, 3.43B | 100 | 0 | 112 | 39 | 57 | 0 |
 | First 3.22B export | 98 | 0 | 113 | 41 | 55 | 0 |
 | 2.45B before route training | 25 | 102 | 65 | 10 | 86 | 0 |
 | 2.45B after relabeled route training | 5 | 163 | 39 | 0 | 96 | 0 |
 
-The unedited model answered 71 of its 73 completed questions correctly, but the other 151 questions exhausted the budget. That ratio depends on which problems it finishes. The first 3.22B export solved 41 pairs, including all 16 arithmetic pairs and all 16 coordinate pairs. It gained 20 pairs and lost one relative to the unedited model. The [net gain in complete pairs](reports/cognition.md#did-the-first-export-solve-questions-the-original-could-not-finish) was 16.96 percentage points, with an exploratory 95% interval of 9.82 to 25.00. Of its 37 new individual successes, 35 had previously run out of time. It also lost ten individual successes, nine of which hit the limit. The first export changed both width and training. We need the equally trained full-width control to tell those effects apart.
+The unedited model answered 71 of its 73 completed questions correctly, but the other 151 questions exhausted the budget. That ratio depends on which problems it finishes. The first 3.22B export solved 41 pairs, including all 16 arithmetic pairs and all 16 coordinate pairs. It gained 20 pairs and lost one relative to the unedited model. The [net gain in complete pairs](reports/cognition.md#did-the-first-export-solve-questions-the-original-could-not-finish) was 16.96 percentage points, with an exploratory 95% interval of 9.82 to 25.00. Of its 37 new individual successes, 35 had previously run out of time. It also lost ten individual successes, nine of which hit the limit. The first export changed both width and training.
 
-Both models solved zero complete logic or riddle pairs. The 3.22B export lost 55 of the 120B teacher’s successes. The later 2.45B transplant kept only ten of the 41 pairs, after several changes to training and width. Following the route edit, the smaller model lost all ten pairs it previously solved. None of those ten losses can be attributed to Q4. The models in this comparison all ran before GGUF conversion.
+### How much did narrowing contribute?
+
+The equally trained 3.43B control gained 19 pairs and lost two against the original model. The [two trained models](reports/cognition.md#which-successes-survive-the-change-in-width-or-format) saw the same 1,947 demonstrations in the same order. Both used the full attention update. The narrower one also used 65,536 tokens to select and refit its feed-forward channels. We added the control after seeing the first result.
+
+They shared 36 successes. Narrowing gained five pairs and lost three, a net +1.79 percentage points with an exploratory 95% interval of −2.68 to +6.25. The narrower model answered two fewer individual questions correctly. All 15 newly correct individual replies had timed out in the full-width run, and 16 of its 17 lost successes timed out in the narrower run. These data show no clear advantage from narrowing. They also leave room for a loss.
+
+On the [teacher’s 96 successful pairs](reports/cognition.md#how-much-of-the-reasoning-gap-is-unfinished-work), 46 of the 55 misses by the 3.22B model involved only timeouts. Nine included a completed error, eight of them on riddles. Even fixing every unfinished response while preserving the completed ones would recover at most 87 teacher successes. The corresponding ceiling was 86 at full width after training and 94 before training. Those are bounds. We will [measure what extra time buys](ACTIVATIONS.md#would-more-time-recover-the-missing-teacher-successes) in a separate 2,048-token run.
+
+Neither trained width solved a complete logic or riddle pair. The teacher solved 15 of 16 logic pairs, 14 of 16 riddle pairs and all 24 games. The 3.22B export lost 55 of the 120B teacher’s successes. The later 2.45B transplant kept only ten of the 41 pairs, after several changes to training and width. Following the route edit, the smaller model lost all ten pairs it previously solved. None of those ten losses can be attributed to Q4. The models in this comparison all ran before GGUF conversion.
 
 The first 3.22B export has 6.04% fewer parameters than the equally trained 3.43B control. The actual Q4 files are 2,143,632,288 and 2,146,507,680 bytes. That saves only 0.13%. The converter could not apply its usual 256-value blocks to the 8,352-column matrices. It stored 13 feed-forward output matrices in Q5_0 and 13 in Q8_0. We need to choose widths with the actual deployment format in mind.
 
