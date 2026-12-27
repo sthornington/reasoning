@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+The 2.63B reader solved 366 of 384 report decisions. Narrowing its feed-forward layers reduced that to 321 at 2.45B and 29 at 1.96B. With missing evidence, the 2.45B model chose an unsupported answer on 187 of 192 prompts where the wider model did so four times. Neither export meets the retention target.
+
+The [first block scan](reports/policy.md#which-feed-forward-blocks-recover-correct-actions-for-seed-1917) saturated. Both the mapped and random groups improved a four-choice score by about 0.042, almost entirely on one project. The next tests compare independently loaded weight edits on unrestricted commands and new reasoning problems.
+
+The [120B teacher](reports/policy.md#where-do-interactive-tool-calls-break-down) repeatedly requested a catalog card it already had. With the original tool example, it completed 15 of 24 interactive tasks in direct mode and one in deliberating mode. Supplying both records led to 18 correct decisions in each mode, with four gains and four losses. In prose, the deliberating teacher repeated the card on 23 tasks and completed none. Changing generation mode and budget together prevents assigning the difference solely to the number of tokens.
+
 The [2.45B compressed transfer](reports/policy.md#how-much-of-the-transferred-behavior-survives-a-smaller-file) retrieved both records in all 24 trials with prose instructions. It got all twelve “at least” decisions right but only two of twelve “less than” decisions. That leaves just two complete pairs. The larger 2.63B version solved five pairs. Compression also lost 48 previously correct decisions on a separate set of 384 report prompts and gained three.
 
 The 120B teacher in direct mode was sensitive to the same tool wording. It solved 15 of 24 tasks with the syntax example and two with prose. The compressed transfer missed both of the teacher’s prose successes. A higher total in this setting cannot establish preservation.

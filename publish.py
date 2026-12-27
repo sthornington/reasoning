@@ -238,6 +238,63 @@ def queue_status():
     return f'<p class="caption">Last check · {html.escape(checked)} · {html.escape(work)} · {busy} · Latest output {int(data["age_minutes"])} min before check{review}</p>'
 
 
+def tool_comparison(report):
+    """Draw from the aggregate policy document only."""
+
+    def rows(header):
+        table = report.partition(header)[2].partition("\n\n")[0]
+        for line in table.splitlines():
+            if line.startswith("| 120B |"):
+                yield [x.strip() for x in line.strip("|").split("|")][1:]
+
+    values = {}
+    for word, mode, _, card, repeat, month, exact, _, _ in rows(
+        "| Model | Template | Mode | Malformed first |"
+    ):
+        if not (
+            0 <= int(exact) <= min(int(card), int(month)) <= 24
+            and 0 <= int(repeat) <= int(card) <= 24
+            and int(repeat) + int(month) <= 24
+        ):
+            raise ValueError("Impossible interactive counts")
+        values[word, mode] = [int(exact), int(repeat)]
+    for word, short, _, long, *_ in rows(
+        "| Model | Template | Direct | Direct pairs |"
+    ):
+        for mode, score in (("Direct", short), ("Deliberating", long)):
+            if not 0 <= int(score) <= 24:
+                raise ValueError("Invalid reading count")
+            if (word, mode) in values:
+                values[word, mode].append(int(score))
+    labels = {
+        ("Name", "Direct"): "Example · 24",
+        ("Name", "Deliberating"): "Example · 768",
+        ("Prose", "Direct"): "Prose · 24",
+        ("Prose", "Deliberating"): "Prose · 768",
+    }
+    if not all(len(values.get(k, ())) == 3 for k in labels):
+        return ""
+
+    def plot(column, title):
+        bars = []
+        for k, label in labels.items():
+            n = values[k][column]
+            bars.append(
+                f'<div class="bar"><span>{label}</span><div><b style="width:{n / 24:.2%}"></b></div><strong>{n}</strong></div>'
+            )
+        return f'<div class="plot"><h3>{title}</h3>{"".join(bars)}</div>'
+
+    compact = ""
+    if "### Which feed-forward blocks recover correct actions for seed 1917?" in report:
+        compact = '<p class="caption"><a href="policy.html#how-much-of-the-transferred-behavior-survives-a-smaller-file">Compare the compressed files →</a> &nbsp; <a href="policy.html#which-feed-forward-blocks-recover-correct-actions-for-seed-1917">Inspect all 26 block swaps →</a></p>'
+    return f"""{compact}<figure class="fresh"><figcaption>120B teacher · 24 research decisions</figcaption>
+<div class="charts">{plot(0, "Correct with independent search")}{plot(2, "Correct with both records supplied")}</div>
+<p class="caption">Each row uses the same 24 questions. Example shows the search syntax. Prose describes it in words. The number gives the token limit per response. The 768-token runs also enable deliberation.</p>
+<details><summary>How often did it repeat a successful lookup?</summary>
+{plot(1, "Same card retrieved twice · lower is better")}
+<p class="caption">Repeating the first request spends the second and final call, leaving no way to retrieve the measurement. <a href="policy.html#where-do-interactive-tool-calls-break-down">See action counts and matched reading scores →</a></p></details></figure>"""
+
+
 def overview():
     charts = []
     for label, values in [
@@ -257,6 +314,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we will test that →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="policy.html#do-more-reasoning-tokens-help">Reasoning budgets →</a> &nbsp; <a href="binding.html#does-the-model-choose-the-right-name-and-stop">Argument selection →</a> &nbsp; <a href="binding.html#do-the-edits-preserve-research-tool-use">Tool decisions →</a> &nbsp; <a href="binding.html#can-the-model-tell-which-evidence-it-lacks">Evidence and attention →</a> &nbsp; <a href="binding.html">Attention edits →</a> &nbsp; <a href="operands.html">Which quantities matter? →</a> &nbsp; <a href="policy.html">When to search →</a> &nbsp; <a href="width.html">Compression and queue →</a> &nbsp; <a href="loop.html">Reasoning per token →</a> &nbsp; <a href="activations.html">Explore the activation map →</a> &nbsp; <a href="cognition.html">Puzzles, games and research →</a> &nbsp; <a href="retention.html">Retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
+{tool_comparison(Path("reports/policy.md").read_text())}
 {compression_chart()}
 {transfer_chart()}
 <h2>Can it find the evidence on its own?</h2>
