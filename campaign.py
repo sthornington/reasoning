@@ -148,6 +148,26 @@ def replicate_lookups(tasks):
             yield lookup[key]
 
 
+def prioritize_stopping_checks(tasks):
+    """Check for unrelated losses before pursuing more variants of the route fit."""
+    from depth_fit import model
+
+    seed = SEEDS[0]
+    early = model(seed, "weak")
+    late = model(seed, "mapped")
+    moves = {
+        "suffix-weak-Q4_K_M": [f"mcp-{early}", f"mcp-{late}"],
+        f"check-steps-{model(seed, 'key')}": [f"reasoning-guard-{early}"],
+    }
+    pending = {key for block in moves.values() for key in block}
+    by_key = {t.key: t for t in tasks}
+    for task in tasks:
+        if task.key not in pending:
+            yield task
+        for key in moves.get(task.key, ()):
+            yield by_key[key]
+
+
 def plan():
     from argument_study import edits as argument_edits
     from argument_study import initial as lookup_base
@@ -382,6 +402,9 @@ def plan():
                             "_linked",
                             "_rotated",
                             "_endpoint",
+                            "_weakquick",
+                            "_weakshift",
+                            "_weakpermuted",
                         )
                         fixed.extend(
                             j for j in depth_runs if not j.key.endswith(later_depth)
@@ -395,11 +418,14 @@ def plan():
                         fixed.extend(j for j in blocks if j.key.startswith(early))
                         if seed == SEEDS[0]:
                             fixed.extend(suffix_job(arm) for arm in SUFFIX_ARMS)
+                            fixed.append(suffix_job("weak", SUFFIX_FORMAT))
                         fixed.extend(
                             j for j in depth_runs if j.key.endswith(later_depth)
                         )
                         if seed == SEEDS[0]:
-                            fixed.extend(suffix_job(arm, SUFFIX_FORMAT) for arm in SUFFIX_ARMS)
+                            fixed.extend(
+                                suffix_job(arm, SUFFIX_FORMAT) for arm in SUFFIX_ARMS if arm != "weak"
+                            )
                         fixed.extend(projection_jobs(seed))
                         fixed.extend(
                             j
@@ -565,7 +591,7 @@ def plan():
             if job.key == f"screen-narrow_{seed}_5120_energy_keys":
                 fixed.extend(decision_checks(seed, early=False))
     fixed.extend(extended_plan())
-    fixed = list(replicate_lookups(fixed))
+    fixed = list(prioritize_stopping_checks(list(replicate_lookups(fixed))))
     if index < 2:
         target = f"screen-narrow_{SEEDS[index]}_5120_energy_keys"
         offset = next(i + 1 for i, job in enumerate(fixed) if job.key == target)

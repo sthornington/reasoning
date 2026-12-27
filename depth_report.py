@@ -80,13 +80,14 @@ def results():
     from route_memory_report import report as memory
     from route_projection import report
     from route_wording_report import results as wording
+    from suffix_report import report as suffix
 
     out = [
         "### Does the teacher transfer to a new stopping point?",
         "",
-        "We withhold 24 new table sets and change the wording. Each row measures 72 questions. All requires three correct replies for a set. Other start counts answers at the requested step on the wrong route. Early and Late require the right route. Both counts an error on both route and step. Only steps two, four and six appear in the teacher prompts used for training. The Even and odd stops fit also practices step five. All other fits with these teacher prompts omit it. Losses count complete sets solved by the direct or deliberating 120B teacher and missed by a student on the same questions.",
+        "We withhold 24 new table sets and change the wording. Each row measures 72 questions. All requires three correct replies for a set. Other start counts answers at the requested step on the wrong route. Early and Late require the right route. Both counts an error on both route and step. Only steps two, four and six appear in the teacher prompts used for training. Both fits labeled even and odd stops also practice step five. The remaining fits with these teacher prompts omit it. Losses count complete sets solved by the direct or deliberating 120B teacher and missed by a student on the same questions.",
         "",
-        "The two [relabeling fits](ACTIVATIONS.md#can-we-change-the-requested-stop-and-keep-the-teacher-answer) each replace one of three copies of the examples with a matched version. Both relabel intermediate letters and shuffle entries. Even and odd stops moves the starting point forward one step, subtracts one from the request and appends an irrelevant table. Even stops, relabeled keeps the original step counts. Both retain the same teacher labels. These follow-ups use a development panel that informed the design.",
+        "The two [relabeling conditions](ACTIVATIONS.md#can-we-change-the-requested-stop-and-keep-the-teacher-answer) each replace one of three copies of the examples with a matched version. Both relabel intermediate letters and shuffle entries. Even and odd stops moves the starting point forward one step, subtracts one from the request and appends an irrelevant table. Even stops, relabeled keeps the original step counts. Both retain the same teacher labels. These follow-ups use a development panel that informed the design.",
         "",
         "The 2.45B fits update the query and value projections at six consecutive layers. Every ordinary run uses 26 visits. Repeat uses 32, sharing the same parameters and scaling the extra residual updates by one quarter. The repeated training variant uses those extra visits during fitting. All saved models run both ways. Reasoning and public tool checks on these exports use the ordinary one-pass setting.",
         "",
@@ -186,6 +187,19 @@ def results():
         )
         compare.extend(("shared", m, "mapped", m) for m in LAYOUTS)
         compare.extend(
+            (a, m, b, m)
+            for a, b in (
+                ("weak", "base"),
+                ("weak", "weakquick"),
+                ("weakshift", "weakpermuted"),
+                ("weakshift", "weak"),
+                ("weakshift", "shift"),
+                ("weakpermuted", "permuted"),
+                ("weakquick", "quick"),
+            )
+            for m in LAYOUTS
+        )
+        compare.extend(
             ("shift", m, ref, m)
             for ref in ("permuted", "mapped", "base")
             for m in LAYOUTS
@@ -244,7 +258,7 @@ def results():
         out += [
             "### Does the student skip step five?",
             "",
-            "Keep the same starting letter and tables across four separate requests. Total counts correct answers out of 288. Each later column counts routes out of 72. Even stops requires two, four and six correct on the same route. All four adds step five. Only the Even and odd stops fit practices step five. Both requires steps five and six correct on their respective prompts.",
+            "Keep the same starting letter and tables across four separate requests. Total counts correct answers out of 288. Each later column counts routes out of 72. Even stops requires two, four and six correct on the same route. All four adds step five. Only the two mixed-depth fits practice step five. Both requires steps five and six correct on their respective prompts.",
             "",
             "Among replies to the five-step request, At six counts letters at the sixth step on any route. Overshot counts the correct sixth letter for this start. Same sixth counts any sixth-step letter repeated on the six-step request. These are errors on step five. Right at six scores the actual six-step request. This diagnostic was added after inspecting the first edited model. It cannot identify how a letter was computed.",
             "",
@@ -255,4 +269,4 @@ def results():
         ]
     if controls:
         out += start_table(controls, heldout=True)
-    return out + rollback() + wording() + letters() + report() + memory()
+    return out + rollback() + suffix() + wording() + letters() + report() + memory()

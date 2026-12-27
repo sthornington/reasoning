@@ -255,6 +255,9 @@ def run(name, fmt, mode, cpu=False):
 
 
 def variants():
+    from depth_fit import model
+
+    yield model(SEEDS[0], "weak"), "Early route edit"
     for arm in ("joint", "mentor", "path", "thin"):
         yield (
             compact(SEEDS[0], arm),
@@ -283,6 +286,8 @@ def checked(name, fmt, mode, cpu=False):
 def jobs():
     from campaign import Work
     from dispatch_portable import BASE as DEPLOY
+    from route_suffix import FMT as SUFFIX_FORMAT
+    from route_suffix import done as suffix_done
 
     yield Work(
         "reason-inputs",
@@ -294,6 +299,11 @@ def jobs():
         for name, _ in variants():
             for fmt in ("BF16", "Q4_K_M"):
                 marker = destination(name, fmt, False) / (mode + "-complete.json")
+                source_check = (
+                    suffix_done("weak", SUFFIX_FORMAT)
+                    if name.startswith("stepfit_")
+                    else DEPLOY / name / fmt / "complete.json"
+                )
                 yield Work(
                     f"reason-gguf-{name}-{fmt}-{mode}",
                     marker,
@@ -310,7 +320,7 @@ def jobs():
                     ),
                     (
                         TOKENS,
-                        DEPLOY / name / fmt / "complete.json",
+                        source_check,
                         ROOT / "teacher/complete.json",
                     ),
                 )

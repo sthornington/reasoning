@@ -627,6 +627,7 @@ def longer():
 
 
 def public_transfer():
+    import route_tools
     from depth_fit import candidates as steps
     from followups import checked, comparison, row, wins
     from policy_public import OUT, label, verify
@@ -655,6 +656,12 @@ def public_transfer():
         if read(path)["model"] != verify(model):
             raise ValueError("MCP model changed")
         available[label(model)] = title
+    if route_tools.PLAN.is_file():
+        settings = route_tools.metadata()
+        for arm, title in (("base", "Starting student"), ("weak", "Early route edit")):
+            if (route_tools.BASE / arm / "complete.json").is_file():
+                route_tools.checked(arm, settings)
+                available[str(route_tools.GROUP / arm)] = f"{title} · Q4 · CPU"
     lines = []
     for mode in ("independent", "supplied", "staged"):
         for title, rows, reference in checked(OUT, mode, available):
@@ -681,6 +688,8 @@ def public_transfer():
         "This is the earlier [two-source research test](reports/cognition.md), with no training on this protocol in the current experiment. Each model must find the exhibit card in the local facts database, request the corresponding monthly measurement from the [USGS earthquake catalog](https://earthquake.usgs.gov/fdsnws/event/1/) and answer both comparison questions. We check that the source snapshot matches the teacher’s and keep the returned sources in the private record.",
         "",
         "Independent requires the model to choose and use both MCP tools and cite the card and measurement. Supplied provides both sources. Staged delegates tool selection to the controller and requires only a final yes or no from the model after it supplies the two arguments. Its scores do not measure autonomous search. Single decisions are out of 24, pairs out of 12.",
+        "",
+        "The Q4 CPU rows use the same cases, source snapshots and protocols with a single slot and four local CPU threads. Both 1.55 GB files use the direct response format. For the early route edit, compare the native row labeled weak window.",
         "",
         "| Mode | Model | Card | Month | Decisions | Pairs | Teacher only | Student only |",
         "|---|---|---:|---:|---:|---:|---:|---:|",

@@ -1,5 +1,25 @@
 # Can the student conserve reasoning and tool use?
 
+The strongest route result came from the control. Training query and value projections at layers 4–9 gave 237 correct answers out of 288 with 2.45B parameters. The deliberating 120B teacher solved all 288. Training layers 16–21 on exactly the same labels gave 135. Our activation intervention had identified those later layers as most responsive to a change of step count. That response was a poor guide to where this training would help most.
+
+| Model | Two steps | Four | Five, untrained | Six | Correct at all four stops |
+|---|---:|---:|---:|---:|---:|
+| Deliberating 120B teacher | 72 | 72 | 72 | 72 | 72 |
+| Starting student | 58 | 23 | 5 | 30 | 0 |
+| Layers 16–21 | 54 | 41 | 2 | 38 | 1 |
+| Layers 4–9 | 69 | 68 | 46 | 54 | 37 |
+| Layers 4–9, Q4 | 70 | 66 | 52 | 49 | 39 |
+
+Every column has 72 starts. The [1.55 GB standalone file](reports/cognition.md#do-the-route-edits-survive-a-smaller-file) matched the early BF16 fit’s total while losing 18 individual successes and gaining 18 others. Both missed 51 teacher answers. Extra visits through the early layers lowered the BF16 total to 227. These are single-seed results.
+
+On [24 fresh table sets](reports/cognition.md#does-the-last-table-influence-the-right-decisions), changing the last table should change the sixth answer and leave the fifth intact. With training wording, the early edit got all four decisions right on 52 of 72 starts against seven for the late edit. Under alternate wording, it scored 31 against zero. The paired advantage on the alternate wording was +43.06 percentage points, with a 95% interval of +30.56 to +56.94. We added the early model to this comparison after seeing its original route result. The Q4 file scored 51 and 33, respectively.
+
+**The broader checks show regressions.** On [unrelated reasoning tasks](reports/cognition.md#does-reasoning-survive-standalone-deployment), the early Q4 edit kept five of the starting Q4 student’s nine direct-mode successes out of 112 pairs. It lost four and gained one. It won one interactive game out of 24. The direct teacher solved 19 pairs and the deliberating teacher solved 96.
+
+In [independent research](reports/policy.md#transfer-to-public-research-tools), the early BF16 edit made one correct decision out of 24, compared with four for the starting student and 16 for the direct teacher. With evidence supplied, those models scored 16, 14 and 18 respectively. Retaining the ability to use evidence did little to preserve independent search on this task.
+
+## What did the student know before the route edits?
+
 The 2.45B lookup transplant solved 10 of 112 unaided pairs in direct mode and 10 with deliberation. The two sets of successes had no overlap. With deliberation, the 120B teacher solved 96 pairs and won all 24 interactive games. The student missed 86 of those pairs and won no games. On 224 student replies with deliberation, 65 hit the limit and 102 ended without an extracted final answer.
 
 The [response audit](reports/cognition.md#did-the-model-give-the-wrong-answer-or-miss-the-format) separates missing final answers from timeouts. The 768-token mode also changes the prompt. It helped the student on coordinates but lost all four of its grid-rule pairs. This comparison tests the starting lookup transplant, before the additional first-action training below.
@@ -24,6 +44,8 @@ The [stopping check](reports/cognition.md#does-the-student-skip-step-five) found
 We trained another student to revisit the same six layers during fitting. It scored 127 of 288 in one pass and 125 with the extra visits. Each layout gave two correct fifth-step answers. Merely repeating these layers has not recovered the missing capability.
 
 The [matched training comparison](ACTIVATIONS.md#can-we-change-the-requested-stop-and-keep-the-teacher-answer) keeps each teacher label and changes one of three copies of each example. One version moves the start forward one step and requests one fewer step. The other changes the letters and ordering while keeping all requested counts even. Each spends the same 72 updates on 864 examples. The new fit practices fifth-step questions, so it tests transfer to different tables and wording at a familiar depth.
+
+At layers 16–21 the mixed-depth fit scored 134 of 288. The even-depth control scored 149. Practicing odd stops gave three more correct answers at five steps, but ten fewer at four steps and seven fewer at six. On the fresh test with training wording, the mixed-depth fit got all four decisions right for 20 starts against 12 for the even-depth control. The comparison depends on the test and wording.
 
 ### Can we correct the stopping failure by reversing one layer of training?
 
@@ -56,6 +78,8 @@ In native BF16 the integrated edit improved exact decisions from 321 to 329. It 
 In Q4 the integrated edit raised the score from 318 to 335 out of 384, gaining 23 decisions and losing six. The paired change was +4.43 percentage points with a 95% interval of +0.52 to +8.85. Unsupported choices fell from 16 to eight. The two files each occupied 1,552,260,000 bytes. The edited file still lost 49 decisions and 41 winner reversals that the deliberating teacher got right. This is one seed on a reused panel. The low-sensitivity BF16 control scored 335 too, ahead of the selected BF16 edit by six decisions. The interval for that difference includes zero.
 
 The random BF16 swap scored 340, 11 more than the integrated swap. The 95% interval for the random advantage was −2.60 to +8.33 percentage points. The selected blocks have yet to show an advantage over these matched controls.
+
+All four Q4 files finished the comparison. The low-sensitivity and random swaps scored 343 and 340, respectively, above the selected swap’s 335. They made 15 and 14 unsupported choices, compared with eight for the selected swap. Choosing by total accuracy alone would hide this trade-off.
 
 The local gain did not fix [lookup under different wording](reports/policy.md#new-conditions-and-wording). Both the starting BF16 student and the integrated edit got both lookup variants right on zero of 48 projects. The direct teacher did so on 36. The [reordered test](reports/policy.md#reordered-measurements-and-new-wording) also gave both students zero, against 48 for the teacher.
 

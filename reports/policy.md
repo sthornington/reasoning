@@ -358,11 +358,9 @@ Exact counts correct responses out of 384. Complete requires all 16. Each of the
 | Integrated margin · BF16 | 329 | 10 | 90 | 85 | 75 | 79 | 59 | 86 | 17 | 0 |
 | Integrated margin · Q4 | 335 | 6 | 96 | 88 | 66 | 85 | 55 | 91 | 8 | 0 |
 | Weak margin · BF16 | 335 | 6 | 96 | 76 | 81 | 82 | 67 | 81 | 20 | 0 |
+| Weak margin · Q4 | 343 | 5 | 96 | 81 | 77 | 89 | 70 | 84 | 15 | 0 |
 | Random margin · BF16 | 340 | 13 | 96 | 79 | 82 | 83 | 69 | 87 | 17 | 0 |
-
-Remaining comparisons have saved these response counts. Only finished runs contribute scores.
-
-Weak margin 240/384 · Random margin 0/384
+| Random margin · Q4 | 340 | 13 | 96 | 82 | 80 | 82 | 66 | 87 | 14 | 0 |
 
 Lost and gained count individual successes relative to each reference. The 95% interval resamples whole projects 2,000 times for the paired difference in percentage points. The final two columns track reversals separately. The native BF16 and Q4 comparisons also change the inference engine and hardware.
 
@@ -384,10 +382,20 @@ Lost and gained count individual successes relative to each reference. The 95% i
 | Weak margin · BF16 | 120B · direct | 38 | 106 | +17.71 | +12.50 to +23.18 | 0 | 64 |
 | Weak margin · BF16 | Starting student · BF16 | 8 | 22 | +3.65 | -0.78 to +8.85 | 3 | 14 |
 | Weak margin · BF16 | Integrated margin · BF16 | 18 | 24 | +1.56 | -2.34 to +5.47 | 7 | 15 |
+| Weak margin · Q4 | 120B · deliberating | 41 | 1 | -10.42 | -14.58 to -7.03 | 26 | 0 |
+| Weak margin · Q4 | 120B · direct | 22 | 98 | +19.79 | +15.10 to +24.74 | 0 | 67 |
+| Weak margin · Q4 | Same edit · BF16 | 11 | 19 | +2.08 | -1.04 to +5.21 | 10 | 13 |
+| Weak margin · Q4 | Starting student · Q4 | 6 | 31 | +6.51 | +2.34 to +10.68 | 4 | 26 |
+| Weak margin · Q4 | Integrated margin · Q4 | 11 | 19 | +2.08 | -2.34 to +5.47 | 4 | 19 |
 | Random margin · BF16 | 120B · deliberating | 44 | 1 | -11.20 | -18.49 to -5.21 | 27 | 0 |
 | Random margin · BF16 | 120B · direct | 38 | 111 | +19.01 | +10.94 to +26.30 | 1 | 67 |
 | Random margin · BF16 | Starting student · BF16 | 4 | 23 | +4.95 | +2.08 to +8.33 | 3 | 16 |
 | Random margin · BF16 | Integrated margin · BF16 | 18 | 29 | +2.86 | -2.60 to +8.33 | 12 | 22 |
+| Random margin · Q4 | 120B · deliberating | 44 | 1 | -11.20 | -18.23 to -4.95 | 30 | 0 |
+| Random margin · Q4 | 120B · direct | 40 | 113 | +19.01 | +10.68 to +26.82 | 2 | 65 |
+| Random margin · Q4 | Same edit · BF16 | 6 | 6 | +0.00 | -2.34 to +2.34 | 6 | 3 |
+| Random margin · Q4 | Starting student · Q4 | 4 | 26 | +5.73 | +2.08 to +9.64 | 3 | 21 |
+| Random margin · Q4 | Integrated margin · Q4 | 15 | 20 | +1.30 | -3.12 to +5.47 | 9 | 20 |
 
 Each Q4_K_M file runs alone in its own server with one slot and four GB10 CPU threads. Peak is server resident memory. Median wall time per response includes prompt processing with caching available. Other workloads share the machine. Mac latency is unmeasured.
 
@@ -395,6 +403,8 @@ Each Q4_K_M file runs alone in its own server with one slot and four GB10 CPU th
 |---|---:|---:|---:|---:|---:|
 | Starting student | 2,447,539,200 | 1,552,260,000 | 2.10 | 1822 | 992 |
 | Integrated margin | 2,447,539,200 | 1,552,260,000 | 2.10 | 1792 | 1034 |
+| Weak margin | 2,447,539,200 | 1,552,260,000 | 2.10 | 1822 | 895 |
+| Random margin | 2,447,539,200 | 1,552,260,000 | 2.10 | 1820 | 764 |
 
 ## How much of the transferred behavior survives a smaller file?
 
@@ -859,6 +869,8 @@ This is the earlier [two-source research test](reports/cognition.md), with no tr
 
 Independent requires the model to choose and use both MCP tools and cite the card and measurement. Supplied provides both sources. Staged delegates tool selection to the controller and requires only a final yes or no from the model after it supplies the two arguments. Its scores do not measure autonomous search. Single decisions are out of 24, pairs out of 12.
 
+The Q4 CPU rows use the same cases, source snapshots and protocols with a single slot and four local CPU threads. Both 1.55 GB files use the direct response format. For the early route edit, compare the native row labeled weak window.
+
 | Mode | Model | Card | Month | Decisions | Pairs | Teacher only | Student only |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Independent | 120B direct | 24 | 22 | 16 | 5 | — | — |
@@ -875,6 +887,8 @@ Independent requires the model to choose and use both MCP tools and cite the car
 | Independent | Transfer · 5120 · 1917 | 6 | 6 | 4 | 2 | 4 | 1 |
 | Independent | Transfer · 3072 · 1917 | 0 | 0 | 0 | 0 | 5 | 0 |
 | Independent | Deliberating teacher · 5120 · 1917 | 7 | 7 | 3 | 1 | 4 | 0 |
+| Independent | Steps, one pass · Deliberating answers · 1917 | 7 | 7 | 3 | 1 | 4 | 0 |
+| Independent | Steps, one pass · Deliberating answers, weak window · 1917 | 2 | 2 | 1 | 0 | 5 | 0 |
 | Supplied | 120B direct | Given | Given | 18 | 6 | — | — |
 | Supplied | 2.63B selected · 1917 | Given | Given | 24 | 12 | 0 | 6 |
 | Supplied | Teacher probabilities · 1917 | Given | Given | 20 | 8 | 0 | 2 |
@@ -889,6 +903,8 @@ Independent requires the model to choose and use both MCP tools and cite the car
 | Supplied | Transfer · 5120 · 1917 | Given | Given | 14 | 2 | 5 | 1 |
 | Supplied | Transfer · 3072 · 1917 | Given | Given | 12 | 0 | 6 | 0 |
 | Supplied | Deliberating teacher · 5120 · 1917 | Given | Given | 17 | 5 | 1 | 0 |
+| Supplied | Steps, one pass · Deliberating answers · 1917 | Given | Given | 17 | 5 | 2 | 1 |
+| Supplied | Steps, one pass · Deliberating answers, weak window · 1917 | Given | Given | 16 | 4 | 3 | 1 |
 | Staged | 120B direct | 0 | 0 | 0 | 0 | — | — |
 | Staged | 2.63B selected · 1917 | 11 | 11 | 11 | 2 | 0 | 2 |
 | Staged | Teacher probabilities · 1917 | 9 | 9 | 9 | 1 | 0 | 1 |
@@ -903,6 +919,8 @@ Independent requires the model to choose and use both MCP tools and cite the car
 | Staged | Transfer · 5120 · 1917 | 23 | 23 | 18 | 6 | 0 | 6 |
 | Staged | Transfer · 3072 · 1917 | 17 | 17 | 8 | 0 | 0 | 0 |
 | Staged | Deliberating teacher · 5120 · 1917 | 13 | 13 | 12 | 4 | 0 | 4 |
+| Staged | Steps, one pass · Deliberating answers · 1917 | 2 | 2 | 2 | 0 | 0 | 0 |
+| Staged | Steps, one pass · Deliberating answers, weak window · 1917 | 19 | 19 | 13 | 2 | 0 | 2 |
 
 ### Does the model copy a placeholder?
 

@@ -99,6 +99,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | 120B | 0 | 0 | – | – | – | 0 |
 | Grid rule | 120B | 14 | 6 | – | – | – | 0 |
 | Switch game | 120B | 0 | 0 | – | – | – | 0 |
+| Arithmetic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ordering | Steps, one pass · Deliberating answers, weak window · 1917 | 6 | 1 | 7 | 0 | 0 | 0 |
+| Coordinates | Steps, one pass · Deliberating answers, weak window · 1917 | 5 | 1 | 18 | 8 | 0 | 0 |
+| Corrections | Steps, one pass · Deliberating answers, weak window · 1917 | 18 | 2 | 10 | 2 | 2 | 0 |
+| Logic | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 4 | 1 | 0 | 0 |
+| Riddles | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Grid rule | Steps, one pass · Deliberating answers, weak window · 1917 | 6 | 3 | 8 | 3 | 0 | 0 |
+| Switch game | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Arithmetic | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Ordering | 2.45B transplant · 1917 | 5 | 1 | 7 | 0 | 0 | 0 |
 | Coordinates | 2.45B transplant · 1917 | 3 | 1 | 19 | 8 | 0 | 0 |
@@ -136,6 +144,7 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 | Model | Mode | First test | Two tests | Finished | Correct | Cut |
 |---|---|---:|---:|---:|---:|---:|
 | 120B | direct | 24 | 24 | 24 | 0 | 0 |
+| Steps, one pass · Deliberating answers, weak window · 1917 | direct | 24 | 6 | 6 | 0 | 0 |
 | 2.45B transplant · 1917 | direct | 24 | 24 | 24 | 0 | 0 |
 | 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
 | 2.45B transplant · 1917 | deliberating | 0 | 0 | 0 | 0 | 18 |
@@ -147,6 +156,7 @@ These five outcomes divide the 224 individual replies. A plausible shape means a
 | Model | Mode | Correct | Wrong in expected form | Other form | Empty | Cut | Tokens |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 120B | direct | 68 | 156 | 0 | 0 | 0 | 998 |
+| Steps, one pass · Deliberating answers, weak window · 1917 | direct | 35 | 152 | 37 | 0 | 0 | 695 |
 | 2.45B transplant · 1917 | direct | 35 | 157 | 32 | 0 | 0 | 785 |
 | 120B | deliberating | 197 | 2 | 0 | 0 | 25 | 85493 |
 | 2.45B transplant · 1917 | deliberating | 25 | 25 | 7 | 102 | 65 | 72178 |
@@ -183,6 +193,8 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Model | Mode | Right /224 | Wrong in form | Other form | Cut | Pairs /112 | Lost | Student only | Kept direct | Kept long | Two tests | Won /24 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Conditional · Q4_K_M · CPU | direct | 32 | 145 | 47 | 0 | 4 | 17 | 2 | 2 | 4 | 20 | 0 |
+| Early route edit · BF16 · GPU | direct | 35 | 151 | 38 | 0 | 7 | 14 | 2 | 5 | 5 | 4 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | 31 | 155 | 38 | 0 | 6 | 15 | 2 | 4 | 4 | 2 | 1 |
 | Transplant · BF16 · GPU | direct | 34 | 158 | 32 | 0 | 10 | 13 | 4 | 6 | 8 | 24 | 0 |
 | Transplant · Q4_K_M · GPU | direct | 33 | 153 | 38 | 0 | 9 | 16 | 6 | 3 | 7 | 24 | 1 |
 
@@ -191,6 +203,8 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | Model | Mode | Params B | File GB | Slots | GPU buffers GiB | Server RSS GiB | Seconds | Tokens |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Conditional · Q4_K_M · CPU | direct | 2.448 | 1.552 | 4 | – | 3.80 | 605.0 | 1046 |
+| Early route edit · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.35 | 8.9 | 1026 |
+| Early route edit · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.77 | 5.3 | 1003 |
 | Transplant · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.41 | 8.8 | 1198 |
 | Transplant · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.84 | 5.6 | 1166 |
 
@@ -206,6 +220,22 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Conditional · Q4_K_M · CPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Conditional · Q4_K_M · CPU | direct | Grid rule | 16 | 6 | 1 | 1 | 5 | 0 | 0 |
 | Conditional · Q4_K_M · CPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Coordinates | 16 | 9 | 1 | 1 | 8 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Corrections | 16 | 2 | 2 | 0 | 2 | 2 | 0 |
+| Early route edit · BF16 · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Grid rule | 16 | 6 | 3 | 3 | 3 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Corrections | 16 | 2 | 2 | 0 | 2 | 2 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Grid rule | 16 | 6 | 3 | 3 | 3 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Switch game | 24 | 0 | 1 | 0 | 0 | 1 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | 16 | 9 | 1 | 1 | 8 | 0 | 0 |
@@ -229,6 +259,22 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 
 | Model | Mode | Skill | Compared with | Kept | Lost | Gained | Lost from teacher |
 |---|---|---|---|---:|---:|---:|---:|
+| Early route edit · BF16 · GPU | direct | Arithmetic | Native | 0 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Ordering | Native | 1 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Coordinates | Native | 1 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Corrections | Native | 2 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Logic | Native | 0 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Riddles | Native | 0 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Grid rule | Native | 3 | 0 | 0 | 0 |
+| Early route edit · BF16 · GPU | direct | Switch game | Native | 0 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Arithmetic | BF16 | 0 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Ordering | BF16 | 1 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Coordinates | BF16 | 0 | 1 | 0 | 1 |
+| Early route edit · Q4_K_M · GPU | direct | Corrections | BF16 | 2 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Logic | BF16 | 0 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Riddles | BF16 | 0 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Grid rule | BF16 | 3 | 0 | 0 | 0 |
+| Early route edit · Q4_K_M · GPU | direct | Switch game | BF16 | 0 | 0 | 1 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | Native | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | Native | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | Native | 1 | 0 | 0 | 0 |
@@ -430,9 +476,9 @@ One, Two and Three count sets where all three answers landed at the requested st
 
 ### Does the teacher transfer to a new stopping point?
 
-We withhold 24 new table sets and change the wording. Each row measures 72 questions. All requires three correct replies for a set. Other start counts answers at the requested step on the wrong route. Early and Late require the right route. Both counts an error on both route and step. Only steps two, four and six appear in the teacher prompts used for training. The Even and odd stops fit also practices step five. All other fits with these teacher prompts omit it. Losses count complete sets solved by the direct or deliberating 120B teacher and missed by a student on the same questions.
+We withhold 24 new table sets and change the wording. Each row measures 72 questions. All requires three correct replies for a set. Other start counts answers at the requested step on the wrong route. Early and Late require the right route. Both counts an error on both route and step. Only steps two, four and six appear in the teacher prompts used for training. Both fits labeled even and odd stops also practice step five. The remaining fits with these teacher prompts omit it. Losses count complete sets solved by the direct or deliberating 120B teacher and missed by a student on the same questions.
 
-The two [relabeling fits](ACTIVATIONS.md#can-we-change-the-requested-stop-and-keep-the-teacher-answer) each replace one of three copies of the examples with a matched version. Both relabel intermediate letters and shuffle entries. Even and odd stops moves the starting point forward one step, subtracts one from the request and appends an irrelevant table. Even stops, relabeled keeps the original step counts. Both retain the same teacher labels. These follow-ups use a development panel that informed the design.
+The two [relabeling conditions](ACTIVATIONS.md#can-we-change-the-requested-stop-and-keep-the-teacher-answer) each replace one of three copies of the examples with a matched version. Both relabel intermediate letters and shuffle entries. Even and odd stops moves the starting point forward one step, subtracts one from the request and appends an irrelevant table. Even stops, relabeled keeps the original step counts. Both retain the same teacher labels. These follow-ups use a development panel that informed the design.
 
 The 2.45B fits update the query and value projections at six consecutive layers. Every ordinary run uses 26 visits. Repeat uses 32, sharing the same parameters and scaling the extra residual updates by one quarter. The repeated training variant uses those extra visits during fitting. All saved models run both ways. Reasoning and public tool checks on these exports use the ordinary one-pass setting.
 
@@ -474,6 +520,22 @@ On 288 of 288 training prompts, both teacher modes produced individual capital l
 | Direct answers · 1917 | repeat | 4 | 15 | 0 | 19 | 0 | 12 | 26 | 0 | 0 | 0 | 24 |
 | Direct answers · 1917 | repeat | 5 | 0 | 0 | 0 | 0 | 26 | 46 | 0 | 0 | 0 | 24 |
 | Direct answers · 1917 | repeat | 6 | 25 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Even and odd stops · 1917 | plain | 2 | 61 | 17 | 1 | 4 | 3 | 3 | 0 | 0 | 2 | 7 |
+| Even and odd stops · 1917 | plain | 4 | 37 | 2 | 0 | 0 | 25 | 10 | 0 | 0 | 0 | 22 |
+| Even and odd stops · 1917 | plain | 5 | 5 | 0 | 0 | 1 | 42 | 24 | 0 | 0 | 0 | 24 |
+| Even and odd stops · 1917 | plain | 6 | 31 | 0 | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Even and odd stops · 1917 | repeat | 2 | 60 | 15 | 1 | 5 | 3 | 3 | 0 | 0 | 4 | 9 |
+| Even and odd stops · 1917 | repeat | 4 | 33 | 0 | 0 | 0 | 29 | 10 | 0 | 0 | 0 | 24 |
+| Even and odd stops · 1917 | repeat | 5 | 4 | 0 | 0 | 1 | 42 | 25 | 0 | 0 | 0 | 24 |
+| Even and odd stops · 1917 | repeat | 6 | 31 | 0 | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Even stops, relabeled · 1917 | plain | 2 | 62 | 16 | 4 | 0 | 6 | 0 | 0 | 0 | 4 | 8 |
+| Even stops, relabeled · 1917 | plain | 4 | 47 | 7 | 0 | 0 | 16 | 9 | 0 | 0 | 0 | 17 |
+| Even stops, relabeled · 1917 | plain | 5 | 2 | 0 | 0 | 1 | 47 | 22 | 0 | 0 | 0 | 24 |
+| Even stops, relabeled · 1917 | plain | 6 | 38 | 1 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 23 |
+| Even stops, relabeled · 1917 | repeat | 2 | 62 | 16 | 4 | 0 | 6 | 0 | 0 | 0 | 4 | 8 |
+| Even stops, relabeled · 1917 | repeat | 4 | 46 | 6 | 0 | 0 | 17 | 9 | 0 | 0 | 0 | 18 |
+| Even stops, relabeled · 1917 | repeat | 5 | 2 | 0 | 0 | 1 | 46 | 23 | 0 | 0 | 0 | 24 |
+| Even stops, relabeled · 1917 | repeat | 6 | 38 | 1 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 23 |
 | Deliberating answers, repeated training · 1917 | plain | 2 | 51 | 9 | 4 | 0 | 17 | 0 | 0 | 0 | 9 | 15 |
 | Deliberating answers, repeated training · 1917 | plain | 4 | 37 | 1 | 0 | 0 | 27 | 7 | 1 | 0 | 0 | 23 |
 | Deliberating answers, repeated training · 1917 | plain | 5 | 2 | 0 | 0 | 0 | 46 | 24 | 0 | 0 | 0 | 24 |
@@ -482,6 +544,22 @@ On 288 of 288 training prompts, both teacher modes produced individual capital l
 | Deliberating answers, repeated training · 1917 | repeat | 4 | 35 | 1 | 0 | 0 | 28 | 8 | 1 | 0 | 0 | 23 |
 | Deliberating answers, repeated training · 1917 | repeat | 5 | 2 | 0 | 0 | 0 | 47 | 23 | 0 | 0 | 0 | 24 |
 | Deliberating answers, repeated training · 1917 | repeat | 6 | 39 | 0 | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Deliberating answers, weak window · 1917 | plain | 2 | 69 | 21 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 3 |
+| Deliberating answers, weak window · 1917 | plain | 4 | 68 | 20 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 4 |
+| Deliberating answers, weak window · 1917 | plain | 5 | 46 | 8 | 1 | 7 | 10 | 8 | 0 | 0 | 0 | 16 |
+| Deliberating answers, weak window · 1917 | plain | 6 | 54 | 9 | 17 | 1 | 0 | 0 | 0 | 0 | 0 | 15 |
+| Deliberating answers, weak window · 1917 | repeat | 2 | 70 | 22 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Deliberating answers, weak window · 1917 | repeat | 4 | 67 | 20 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 4 |
+| Deliberating answers, weak window · 1917 | repeat | 5 | 37 | 4 | 0 | 4 | 21 | 10 | 0 | 0 | 0 | 20 |
+| Deliberating answers, weak window · 1917 | repeat | 6 | 53 | 11 | 18 | 1 | 0 | 0 | 0 | 0 | 0 | 13 |
+| Answer keys · 1917 | plain | 2 | 54 | 12 | 4 | 0 | 14 | 0 | 0 | 0 | 8 | 12 |
+| Answer keys · 1917 | plain | 4 | 41 | 5 | 0 | 0 | 24 | 7 | 0 | 0 | 0 | 19 |
+| Answer keys · 1917 | plain | 5 | 2 | 0 | 0 | 1 | 46 | 23 | 0 | 0 | 0 | 24 |
+| Answer keys · 1917 | plain | 6 | 38 | 0 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Answer keys · 1917 | repeat | 2 | 53 | 11 | 4 | 0 | 15 | 0 | 0 | 0 | 9 | 13 |
+| Answer keys · 1917 | repeat | 4 | 40 | 3 | 0 | 0 | 23 | 8 | 1 | 0 | 0 | 21 |
+| Answer keys · 1917 | repeat | 5 | 2 | 0 | 0 | 1 | 46 | 23 | 0 | 0 | 0 | 24 |
+| Answer keys · 1917 | repeat | 6 | 36 | 0 | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
 
 ### Which teacher successes does the one-pass student retain?
 
@@ -513,6 +591,22 @@ Use the same 72 questions at each depth. Shared counts answers both got right. G
 | 1917 | Direct answers | deliberating | 5 | 0 | 0 | 72 | 0 | 24 | -100.00 | -100.00 to -100.00 |
 | 1917 | Direct answers | direct | 6 | 16 | 10 | 7 | 0 | 0 | +4.17 | -2.78 to +11.11 |
 | 1917 | Direct answers | deliberating | 6 | 26 | 0 | 46 | 0 | 24 | -63.89 | -69.44 to -58.33 |
+| 1917 | Even and odd stops | direct | 2 | 53 | 8 | 8 | 4 | 2 | +0.00 | -9.72 to +8.33 |
+| 1917 | Even and odd stops | deliberating | 2 | 61 | 0 | 11 | 0 | 7 | -15.28 | -26.39 to -5.56 |
+| 1917 | Even and odd stops | direct | 4 | 13 | 24 | 14 | 2 | 0 | +13.89 | +1.39 to +26.39 |
+| 1917 | Even and odd stops | deliberating | 4 | 37 | 0 | 35 | 0 | 22 | -48.61 | -59.72 to -37.50 |
+| 1917 | Even and odd stops | direct | 5 | 3 | 2 | 24 | 0 | 0 | -30.56 | -38.89 to -22.22 |
+| 1917 | Even and odd stops | deliberating | 5 | 5 | 0 | 67 | 0 | 24 | -93.06 | -98.61 to -86.11 |
+| 1917 | Even and odd stops | direct | 6 | 10 | 21 | 13 | 0 | 0 | +11.11 | +4.17 to +18.06 |
+| 1917 | Even and odd stops | deliberating | 6 | 31 | 0 | 41 | 0 | 24 | -56.94 | -63.89 to -50.00 |
+| 1917 | Even stops, relabeled | direct | 2 | 53 | 9 | 8 | 5 | 4 | +1.39 | -9.72 to +13.89 |
+| 1917 | Even stops, relabeled | deliberating | 2 | 62 | 0 | 10 | 0 | 8 | -13.89 | -23.61 to -5.56 |
+| 1917 | Even stops, relabeled | direct | 4 | 14 | 33 | 13 | 7 | 0 | +27.78 | +12.50 to +43.06 |
+| 1917 | Even stops, relabeled | deliberating | 4 | 47 | 0 | 25 | 0 | 17 | -34.72 | -47.22 to -23.61 |
+| 1917 | Even stops, relabeled | direct | 5 | 2 | 0 | 25 | 0 | 0 | -34.72 | -41.67 to -27.78 |
+| 1917 | Even stops, relabeled | deliberating | 5 | 2 | 0 | 70 | 0 | 24 | -97.22 | -100.00 to -93.06 |
+| 1917 | Even stops, relabeled | direct | 6 | 11 | 27 | 12 | 1 | 0 | +20.83 | +11.11 to +29.17 |
+| 1917 | Even stops, relabeled | deliberating | 6 | 38 | 0 | 34 | 0 | 23 | -47.22 | -55.56 to -38.89 |
 | 1917 | Deliberating answers, repeated training | direct | 2 | 44 | 7 | 17 | 3 | 9 | -13.89 | -27.78 to +0.00 |
 | 1917 | Deliberating answers, repeated training | deliberating | 2 | 51 | 0 | 21 | 0 | 15 | -29.17 | -41.67 to -18.06 |
 | 1917 | Deliberating answers, repeated training | direct | 4 | 13 | 24 | 14 | 1 | 0 | +13.89 | +0.00 to +26.39 |
@@ -521,6 +615,22 @@ Use the same 72 questions at each depth. Shared counts answers both got right. G
 | 1917 | Deliberating answers, repeated training | deliberating | 5 | 2 | 0 | 70 | 0 | 24 | -97.22 | -100.00 to -93.06 |
 | 1917 | Deliberating answers, repeated training | direct | 6 | 13 | 24 | 10 | 0 | 0 | +19.44 | +11.11 to +27.78 |
 | 1917 | Deliberating answers, repeated training | deliberating | 6 | 37 | 0 | 35 | 0 | 24 | -48.61 | -56.94 to -41.67 |
+| 1917 | Deliberating answers, weak window | direct | 2 | 59 | 10 | 2 | 7 | 1 | +11.11 | +2.78 to +19.44 |
+| 1917 | Deliberating answers, weak window | deliberating | 2 | 69 | 0 | 3 | 0 | 3 | -4.17 | -9.72 to +0.00 |
+| 1917 | Deliberating answers, weak window | direct | 4 | 26 | 42 | 1 | 20 | 0 | +56.94 | +50.00 to +65.28 |
+| 1917 | Deliberating answers, weak window | deliberating | 4 | 68 | 0 | 4 | 0 | 4 | -5.56 | -11.11 to -1.39 |
+| 1917 | Deliberating answers, weak window | direct | 5 | 16 | 30 | 11 | 8 | 0 | +26.39 | +11.11 to +41.67 |
+| 1917 | Deliberating answers, weak window | deliberating | 5 | 46 | 0 | 26 | 0 | 16 | -36.11 | -50.00 to -23.61 |
+| 1917 | Deliberating answers, weak window | direct | 6 | 19 | 35 | 4 | 9 | 0 | +43.06 | +33.33 to +51.39 |
+| 1917 | Deliberating answers, weak window | deliberating | 6 | 54 | 0 | 18 | 0 | 15 | -25.00 | -33.33 to -16.67 |
+| 1917 | Answer keys | direct | 2 | 46 | 8 | 15 | 5 | 8 | -9.72 | -23.61 to +5.56 |
+| 1917 | Answer keys | deliberating | 2 | 54 | 0 | 18 | 0 | 12 | -25.00 | -38.89 to -13.89 |
+| 1917 | Answer keys | direct | 4 | 13 | 28 | 14 | 5 | 0 | +19.44 | +4.17 to +34.72 |
+| 1917 | Answer keys | deliberating | 4 | 41 | 0 | 31 | 0 | 19 | -43.06 | -55.56 to -30.56 |
+| 1917 | Answer keys | direct | 5 | 2 | 0 | 25 | 0 | 0 | -34.72 | -41.67 to -27.78 |
+| 1917 | Answer keys | deliberating | 5 | 2 | 0 | 70 | 0 | 24 | -97.22 | -100.00 to -93.06 |
+| 1917 | Answer keys | direct | 6 | 12 | 26 | 11 | 0 | 0 | +20.83 | +12.50 to +29.17 |
+| 1917 | Answer keys | deliberating | 6 | 38 | 0 | 34 | 0 | 24 | -47.22 | -54.17 to -40.28 |
 
 Compare X against Y at each stopping point. The first block counts individual answers and the second counts sets of three correct answers. Each 95% interval uses 2,000 whole-set resamples. These are exploratory comparisons across several depths and edits.
 
@@ -538,10 +648,26 @@ Compare X against Y at each stopping point. The first block counts individual an
 | 1917 | Direct answers · repeat | Direct answers · plain | 4 | 1 | 2 | -1.39 | -5.56 to +2.78 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Direct answers · repeat | Direct answers · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Direct answers · repeat | Direct answers · plain | 6 | 1 | 2 | -1.39 | -5.56 to +2.78 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · repeat | Even and odd stops · plain | 2 | 1 | 2 | -1.39 | -5.56 to +2.78 | 0 | 2 | -8.33 | -20.83 to +0.00 |
+| 1917 | Even and odd stops · repeat | Even and odd stops · plain | 4 | 0 | 4 | -5.56 | -12.50 to +0.00 | 0 | 2 | -8.33 | -20.83 to +0.00 |
+| 1917 | Even and odd stops · repeat | Even and odd stops · plain | 5 | 0 | 1 | -1.39 | -4.17 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · repeat | Even and odd stops · plain | 6 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even stops, relabeled · repeat | Even stops, relabeled · plain | 2 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even stops, relabeled · repeat | Even stops, relabeled · plain | 4 | 0 | 1 | -1.39 | -4.17 to +0.00 | 0 | 1 | -4.17 | -12.50 to +0.00 |
+| 1917 | Even stops, relabeled · repeat | Even stops, relabeled · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even stops, relabeled · repeat | Even stops, relabeled · plain | 6 | 1 | 1 | +0.00 | -4.17 to +4.17 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Deliberating answers, repeated training · repeat | Deliberating answers, repeated training · plain | 2 | 1 | 3 | -2.78 | -6.94 to +0.00 | 0 | 1 | -4.17 | -12.50 to +0.00 |
 | 1917 | Deliberating answers, repeated training · repeat | Deliberating answers, repeated training · plain | 4 | 1 | 3 | -2.78 | -6.94 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Deliberating answers, repeated training · repeat | Deliberating answers, repeated training · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Deliberating answers, repeated training · repeat | Deliberating answers, repeated training · plain | 6 | 2 | 0 | +2.78 | +0.00 to +6.94 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers, weak window · repeat | Deliberating answers, weak window · plain | 2 | 2 | 1 | +1.39 | +0.00 to +4.17 | 1 | 0 | +4.17 | +0.00 to +12.50 |
+| 1917 | Deliberating answers, weak window · repeat | Deliberating answers, weak window · plain | 4 | 1 | 2 | -1.39 | -5.56 to +2.78 | 1 | 1 | +0.00 | -12.50 to +12.50 |
+| 1917 | Deliberating answers, weak window · repeat | Deliberating answers, weak window · plain | 5 | 3 | 12 | -12.50 | -23.61 to -2.78 | 0 | 4 | -16.67 | -33.33 to -4.17 |
+| 1917 | Deliberating answers, weak window · repeat | Deliberating answers, weak window · plain | 6 | 4 | 5 | -1.39 | -9.72 to +6.94 | 3 | 1 | +8.33 | -4.17 to +25.00 |
+| 1917 | Answer keys · repeat | Answer keys · plain | 2 | 0 | 1 | -1.39 | -4.17 to +0.00 | 0 | 1 | -4.17 | -12.50 to +0.00 |
+| 1917 | Answer keys · repeat | Answer keys · plain | 4 | 2 | 3 | -1.39 | -6.94 to +4.17 | 0 | 2 | -8.33 | -20.83 to +0.00 |
+| 1917 | Answer keys · repeat | Answer keys · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Answer keys · repeat | Answer keys · plain | 6 | 0 | 2 | -2.78 | -6.94 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Deliberating answers · plain | Starting model · plain | 2 | 4 | 8 | -5.56 | -15.28 to +5.56 | 2 | 3 | -4.17 | -20.83 to +12.50 |
 | 1917 | Deliberating answers · plain | Starting model · plain | 4 | 27 | 9 | +25.00 | +8.33 to +40.28 | 5 | 0 | +20.83 | +4.17 to +37.50 |
 | 1917 | Deliberating answers · plain | Starting model · plain | 5 | 2 | 5 | -4.17 | -11.11 to +2.78 | 0 | 0 | +0.00 | +0.00 to +0.00 |
@@ -558,6 +684,22 @@ Compare X against Y at each stopping point. The first block counts individual an
 | 1917 | Deliberating answers · repeat | Direct answers · repeat | 4 | 30 | 4 | +36.11 | +25.00 to +48.61 | 3 | 0 | +12.50 | +0.00 to +29.17 |
 | 1917 | Deliberating answers · repeat | Direct answers · repeat | 5 | 2 | 0 | +2.78 | +0.00 to +6.94 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Deliberating answers · repeat | Direct answers · repeat | 6 | 20 | 9 | +15.28 | +8.33 to +22.22 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · plain | Deliberating answers, weak window · plain | 2 | 3 | 18 | -20.83 | -36.11 to -6.94 | 3 | 12 | -37.50 | -62.50 to -8.33 |
+| 1917 | Deliberating answers · plain | Deliberating answers, weak window · plain | 4 | 2 | 29 | -37.50 | -50.00 to -25.00 | 1 | 16 | -62.50 | -83.33 to -37.50 |
+| 1917 | Deliberating answers · plain | Deliberating answers, weak window · plain | 5 | 0 | 44 | -61.11 | -73.61 to -48.61 | 0 | 8 | -33.33 | -50.00 to -16.67 |
+| 1917 | Deliberating answers · plain | Deliberating answers, weak window · plain | 6 | 8 | 24 | -22.22 | -30.56 to -13.89 | 0 | 9 | -37.50 | -58.33 to -20.83 |
+| 1917 | Deliberating answers · repeat | Deliberating answers, weak window · repeat | 2 | 2 | 19 | -23.61 | -37.50 to -9.72 | 2 | 13 | -45.83 | -70.83 to -20.83 |
+| 1917 | Deliberating answers · repeat | Deliberating answers, weak window · repeat | 4 | 3 | 29 | -36.11 | -47.22 to -25.00 | 0 | 17 | -70.83 | -87.50 to -50.00 |
+| 1917 | Deliberating answers · repeat | Deliberating answers, weak window · repeat | 5 | 0 | 35 | -48.61 | -61.11 to -36.11 | 0 | 4 | -16.67 | -33.33 to -4.17 |
+| 1917 | Deliberating answers · repeat | Deliberating answers, weak window · repeat | 6 | 6 | 23 | -23.61 | -36.11 to -11.11 | 0 | 11 | -45.83 | -66.67 to -25.00 |
+| 1917 | Deliberating answers · plain | Answer keys · plain | 2 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · plain | Answer keys · plain | 4 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · plain | Answer keys · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · plain | Answer keys · plain | 6 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · repeat | Answer keys · repeat | 2 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · repeat | Answer keys · repeat | 4 | 1 | 0 | +1.39 | +0.00 to +4.17 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · repeat | Answer keys · repeat | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers · repeat | Answer keys · repeat | 6 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Deliberating answers, repeated training · plain | Deliberating answers · plain | 2 | 0 | 3 | -4.17 | -9.72 to +0.00 | 0 | 3 | -12.50 | -29.17 to +0.00 |
 | 1917 | Deliberating answers, repeated training · plain | Deliberating answers · plain | 4 | 1 | 5 | -5.56 | -12.50 to +0.00 | 0 | 4 | -16.67 | -33.33 to -4.17 |
 | 1917 | Deliberating answers, repeated training · plain | Deliberating answers · plain | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
@@ -566,10 +708,42 @@ Compare X against Y at each stopping point. The first block counts individual an
 | 1917 | Deliberating answers, repeated training · repeat | Deliberating answers · repeat | 4 | 1 | 7 | -8.33 | -15.28 to -1.39 | 0 | 2 | -8.33 | -20.83 to +0.00 |
 | 1917 | Deliberating answers, repeated training · repeat | Deliberating answers · repeat | 5 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Deliberating answers, repeated training · repeat | Deliberating answers · repeat | 6 | 3 | 0 | +4.17 | +0.00 to +8.33 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Deliberating answers, weak window · plain | Starting model · plain | 2 | 12 | 1 | +15.28 | +5.56 to +25.00 | 9 | 1 | +33.33 | +12.50 to +54.17 |
+| 1917 | Deliberating answers, weak window · plain | Starting model · plain | 4 | 47 | 2 | +62.50 | +51.39 to +73.61 | 20 | 0 | +83.33 | +66.67 to +95.83 |
+| 1917 | Deliberating answers, weak window · plain | Starting model · plain | 5 | 43 | 2 | +56.94 | +41.67 to +70.83 | 8 | 0 | +33.33 | +16.67 to +50.00 |
+| 1917 | Deliberating answers, weak window · plain | Starting model · plain | 6 | 30 | 6 | +33.33 | +25.00 to +41.67 | 9 | 0 | +37.50 | +20.83 to +58.33 |
+| 1917 | Deliberating answers, weak window · repeat | Starting model · repeat | 2 | 13 | 1 | +16.67 | +8.33 to +26.39 | 9 | 0 | +37.50 | +20.83 to +58.33 |
+| 1917 | Deliberating answers, weak window · repeat | Starting model · repeat | 4 | 48 | 3 | +62.50 | +50.00 to +73.61 | 20 | 0 | +83.33 | +66.67 to +95.83 |
+| 1917 | Deliberating answers, weak window · repeat | Starting model · repeat | 5 | 36 | 4 | +44.44 | +27.78 to +61.11 | 4 | 0 | +16.67 | +4.17 to +33.33 |
+| 1917 | Deliberating answers, weak window · repeat | Starting model · repeat | 6 | 30 | 4 | +36.11 | +26.39 to +45.83 | 11 | 0 | +45.83 | +25.00 to +66.67 |
+| 1917 | Even and odd stops · plain | Even stops, relabeled · plain | 2 | 3 | 4 | -1.39 | -9.72 to +5.56 | 2 | 1 | +4.17 | -8.33 to +16.67 |
+| 1917 | Even and odd stops · plain | Even stops, relabeled · plain | 4 | 1 | 11 | -13.89 | -20.83 to -6.94 | 0 | 5 | -20.83 | -37.50 to -4.17 |
+| 1917 | Even and odd stops · plain | Even stops, relabeled · plain | 5 | 3 | 0 | +4.17 | +0.00 to +8.33 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · plain | Even stops, relabeled · plain | 6 | 0 | 7 | -9.72 | -15.28 to -4.17 | 0 | 1 | -4.17 | -12.50 to +0.00 |
+| 1917 | Even and odd stops · repeat | Even stops, relabeled · repeat | 2 | 3 | 5 | -2.78 | -12.50 to +5.56 | 2 | 3 | -4.17 | -25.00 to +12.50 |
+| 1917 | Even and odd stops · repeat | Even stops, relabeled · repeat | 4 | 1 | 14 | -18.06 | -26.39 to -9.72 | 0 | 6 | -25.00 | -41.67 to -8.33 |
+| 1917 | Even and odd stops · repeat | Even stops, relabeled · repeat | 5 | 2 | 0 | +2.78 | +0.00 to +6.94 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · repeat | Even stops, relabeled · repeat | 6 | 0 | 7 | -9.72 | -15.28 to -4.17 | 0 | 1 | -4.17 | -12.50 to +0.00 |
+| 1917 | Even and odd stops · plain | Deliberating answers · plain | 2 | 11 | 4 | +9.72 | -2.78 to +22.22 | 6 | 1 | +20.83 | +0.00 to +41.67 |
+| 1917 | Even and odd stops · plain | Deliberating answers · plain | 4 | 2 | 6 | -5.56 | -12.50 to +1.39 | 1 | 4 | -12.50 | -29.17 to +4.17 |
+| 1917 | Even and odd stops · plain | Deliberating answers · plain | 5 | 3 | 0 | +4.17 | +0.00 to +8.33 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · plain | Deliberating answers · plain | 6 | 1 | 8 | -9.72 | -16.67 to -2.78 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · repeat | Deliberating answers · repeat | 2 | 12 | 5 | +9.72 | -2.78 to +22.22 | 6 | 2 | +16.67 | -4.17 to +37.50 |
+| 1917 | Even and odd stops · repeat | Deliberating answers · repeat | 4 | 3 | 11 | -11.11 | -19.44 to -2.78 | 0 | 3 | -12.50 | -29.17 to +0.00 |
+| 1917 | Even and odd stops · repeat | Deliberating answers · repeat | 5 | 2 | 0 | +2.78 | +0.00 to +6.94 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · repeat | Deliberating answers · repeat | 6 | 1 | 6 | -6.94 | -13.89 to +0.00 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · plain | Starting model · plain | 2 | 4 | 1 | +4.17 | -1.39 to +9.72 | 4 | 0 | +16.67 | +4.17 to +33.33 |
+| 1917 | Even and odd stops · plain | Starting model · plain | 4 | 27 | 13 | +19.44 | +2.78 to +34.72 | 2 | 0 | +8.33 | +0.00 to +20.83 |
+| 1917 | Even and odd stops · plain | Starting model · plain | 5 | 5 | 5 | +0.00 | -8.33 to +8.33 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · plain | Starting model · plain | 6 | 5 | 4 | +1.39 | -5.56 to +8.33 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · repeat | Starting model · repeat | 2 | 6 | 4 | +2.78 | -6.94 to +11.11 | 4 | 2 | +8.33 | -12.50 to +29.17 |
+| 1917 | Even and odd stops · repeat | Starting model · repeat | 4 | 25 | 14 | +15.28 | +0.00 to +29.17 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · repeat | Starting model · repeat | 5 | 4 | 5 | -1.39 | -11.11 to +8.33 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Even and odd stops · repeat | Starting model · repeat | 6 | 7 | 3 | +5.56 | -1.39 to +12.50 | 0 | 0 | +0.00 | +0.00 to +0.00 |
 
 ### Does the student skip step five?
 
-Keep the same starting letter and tables across four separate requests. Total counts correct answers out of 288. Each later column counts routes out of 72. Even stops requires two, four and six correct on the same route. All four adds step five. Only the Even and odd stops fit practices step five. Both requires steps five and six correct on their respective prompts.
+Keep the same starting letter and tables across four separate requests. Total counts correct answers out of 288. Each later column counts routes out of 72. Even stops requires two, four and six correct on the same route. All four adds step five. Only the two mixed-depth fits practice step five. Both requires steps five and six correct on their respective prompts.
 
 Among replies to the five-step request, At six counts letters at the sixth step on any route. Overshot counts the correct sixth letter for this start. Same sixth counts any sixth-step letter repeated on the six-step request. These are errors on step five. Right at six scores the actual six-step request. This diagnostic was added after inspecting the first edited model. It cannot identify how a letter was computed.
 
@@ -583,8 +757,16 @@ Among replies to the five-step request, At six counts letters at the sixth step 
 | Deliberating answers · 1917 | repeat | 132 | 18 | 1 | 2 | 69 | 45 | 48 | 36 | 1 |
 | Direct answers · 1917 | plain | 100 | 6 | 0 | 0 | 72 | 24 | 60 | 26 | 0 |
 | Direct answers · 1917 | repeat | 97 | 6 | 0 | 0 | 72 | 26 | 61 | 25 | 0 |
+| Even and odd stops · 1917 | plain | 134 | 17 | 2 | 5 | 66 | 42 | 45 | 31 | 2 |
+| Even and odd stops · 1917 | repeat | 128 | 17 | 2 | 4 | 67 | 42 | 47 | 31 | 2 |
+| Even stops, relabeled · 1917 | plain | 149 | 26 | 1 | 2 | 69 | 47 | 45 | 38 | 1 |
+| Even stops, relabeled · 1917 | repeat | 148 | 26 | 1 | 2 | 69 | 46 | 46 | 38 | 1 |
 | Deliberating answers, repeated training · 1917 | plain | 127 | 17 | 1 | 2 | 70 | 46 | 52 | 37 | 1 |
 | Deliberating answers, repeated training · 1917 | repeat | 125 | 15 | 1 | 2 | 70 | 47 | 53 | 39 | 1 |
+| Deliberating answers, weak window · 1917 | plain | 237 | 52 | 37 | 46 | 18 | 10 | 15 | 54 | 37 |
+| Deliberating answers, weak window · 1917 | repeat | 227 | 52 | 29 | 37 | 31 | 21 | 27 | 53 | 29 |
+| Answer keys · 1917 | plain | 135 | 21 | 1 | 2 | 69 | 46 | 51 | 38 | 1 |
+| Answer keys · 1917 | repeat | 131 | 18 | 1 | 2 | 69 | 46 | 48 | 36 | 1 |
 
 ### Does the correspondence survive new wording?
 
@@ -624,6 +806,22 @@ Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-s
 | New | Direct answers · 1917 | repeat | 4 | 34 | 15 | 11.3 | +5.09 | -1.85 to +12.50 | 3 | 1 | 0 |
 | New | Direct answers · 1917 | repeat | 5 | 0 | 0 | 0.0 | +0.00 | +0.00 to +0.00 | 0 | 0 | 0 |
 | New | Direct answers · 1917 | repeat | 6 | 72 | 25 | 24.0 | +1.39 | -2.78 to +5.56 | 17 | 7 | 0 |
+| New | Even and odd stops · 1917 | plain | 2 | 62 | 61 | 20.7 | +56.02 | +48.61 to +62.96 | 0 | 0 | 17 |
+| New | Even and odd stops · 1917 | plain | 4 | 37 | 37 | 12.3 | +34.26 | +26.85 to +41.67 | 0 | 0 | 2 |
+| New | Even and odd stops · 1917 | plain | 5 | 5 | 5 | 1.7 | +4.63 | +0.93 to +9.26 | 0 | 0 | 0 |
+| New | Even and odd stops · 1917 | plain | 6 | 72 | 31 | 24.0 | +9.72 | +2.78 to +16.67 | 10 | 12 | 2 |
+| New | Even and odd stops · 1917 | repeat | 2 | 61 | 60 | 20.3 | +55.09 | +48.15 to +61.11 | 0 | 0 | 15 |
+| New | Even and odd stops · 1917 | repeat | 4 | 33 | 33 | 11.0 | +30.56 | +24.07 to +37.04 | 0 | 0 | 0 |
+| New | Even and odd stops · 1917 | repeat | 5 | 4 | 4 | 1.3 | +3.70 | +0.00 to +8.33 | 0 | 0 | 0 |
+| New | Even and odd stops · 1917 | repeat | 6 | 72 | 31 | 24.0 | +9.72 | +2.78 to +16.67 | 11 | 11 | 2 |
+| New | Even stops, relabeled · 1917 | plain | 2 | 66 | 62 | 22.0 | +55.56 | +47.69 to +62.50 | 0 | 3 | 16 |
+| New | Even stops, relabeled · 1917 | plain | 4 | 47 | 47 | 15.7 | +43.52 | +35.19 to +50.93 | 0 | 0 | 7 |
+| New | Even stops, relabeled · 1917 | plain | 5 | 2 | 2 | 0.7 | +1.85 | +0.00 to +4.63 | 0 | 0 | 0 |
+| New | Even stops, relabeled · 1917 | plain | 6 | 72 | 38 | 24.0 | +19.44 | +11.11 to +27.78 | 6 | 16 | 2 |
+| New | Even stops, relabeled · 1917 | repeat | 2 | 66 | 62 | 22.0 | +55.56 | +47.69 to +62.50 | 0 | 3 | 16 |
+| New | Even stops, relabeled · 1917 | repeat | 4 | 46 | 46 | 15.3 | +42.59 | +35.19 to +50.00 | 0 | 0 | 6 |
+| New | Even stops, relabeled · 1917 | repeat | 5 | 2 | 2 | 0.7 | +1.85 | +0.00 to +4.63 | 0 | 0 | 0 |
+| New | Even stops, relabeled · 1917 | repeat | 6 | 72 | 38 | 24.0 | +19.44 | +11.11 to +27.78 | 5 | 17 | 2 |
 | New | Deliberating answers, repeated training · 1917 | plain | 2 | 55 | 51 | 18.3 | +45.37 | +36.57 to +53.70 | 0 | 3 | 9 |
 | New | Deliberating answers, repeated training · 1917 | plain | 4 | 37 | 37 | 12.3 | +34.26 | +26.85 to +40.74 | 0 | 0 | 1 |
 | New | Deliberating answers, repeated training · 1917 | plain | 5 | 2 | 2 | 0.7 | +1.85 | +0.00 to +4.63 | 0 | 0 | 0 |
@@ -632,6 +830,22 @@ Repeat the [start reassignment comparison](reports/cognition.md#do-the-answers-s
 | New | Deliberating answers, repeated training · 1917 | repeat | 4 | 35 | 35 | 11.7 | +32.41 | +25.00 to +38.89 | 0 | 0 | 1 |
 | New | Deliberating answers, repeated training · 1917 | repeat | 5 | 2 | 2 | 0.7 | +1.85 | +0.00 to +4.63 | 0 | 0 | 0 |
 | New | Deliberating answers, repeated training · 1917 | repeat | 6 | 72 | 39 | 24.0 | +20.83 | +12.50 to +27.78 | 3 | 19 | 2 |
+| New | Deliberating answers, weak window · 1917 | plain | 2 | 70 | 69 | 23.3 | +63.43 | +59.26 to +66.67 | 0 | 1 | 21 |
+| New | Deliberating answers, weak window · 1917 | plain | 4 | 71 | 68 | 23.7 | +61.57 | +56.48 to +65.74 | 0 | 3 | 20 |
+| New | Deliberating answers, weak window · 1917 | plain | 5 | 47 | 46 | 15.7 | +42.13 | +32.87 to +50.93 | 0 | 0 | 8 |
+| New | Deliberating answers, weak window · 1917 | plain | 6 | 71 | 54 | 23.7 | +42.13 | +33.33 to +50.46 | 1 | 12 | 10 |
+| New | Deliberating answers, weak window · 1917 | repeat | 2 | 72 | 70 | 24.0 | +63.89 | +59.72 to +66.67 | 0 | 2 | 22 |
+| New | Deliberating answers, weak window · 1917 | repeat | 4 | 71 | 67 | 23.7 | +60.19 | +53.70 to +65.28 | 0 | 3 | 20 |
+| New | Deliberating answers, weak window · 1917 | repeat | 5 | 37 | 37 | 12.3 | +34.26 | +25.93 to +42.59 | 0 | 0 | 4 |
+| New | Deliberating answers, weak window · 1917 | repeat | 6 | 71 | 53 | 23.7 | +40.74 | +29.63 to +51.39 | 3 | 9 | 11 |
+| New | Answer keys · 1917 | plain | 2 | 58 | 54 | 19.3 | +48.15 | +38.89 to +56.48 | 0 | 3 | 12 |
+| New | Answer keys · 1917 | plain | 4 | 41 | 41 | 13.7 | +37.96 | +29.63 to +46.30 | 0 | 0 | 5 |
+| New | Answer keys · 1917 | plain | 5 | 2 | 2 | 0.7 | +1.85 | +0.00 to +4.63 | 0 | 0 | 0 |
+| New | Answer keys · 1917 | plain | 6 | 72 | 38 | 24.0 | +19.44 | +12.50 to +26.39 | 4 | 19 | 1 |
+| New | Answer keys · 1917 | repeat | 2 | 57 | 53 | 19.0 | +47.22 | +37.96 to +55.56 | 0 | 3 | 11 |
+| New | Answer keys · 1917 | repeat | 4 | 40 | 40 | 13.3 | +37.04 | +29.63 to +44.44 | 0 | 0 | 3 |
+| New | Answer keys · 1917 | repeat | 5 | 2 | 2 | 0.7 | +1.85 | +0.00 to +4.63 | 0 | 0 | 0 |
+| New | Answer keys · 1917 | repeat | 6 | 72 | 36 | 24.0 | +16.67 | +8.33 to +23.61 | 5 | 18 | 1 |
 
 ### Can a single weight change recover the fifth step?
 
@@ -692,6 +906,77 @@ Gained and lost compare individual decisions in X with Y. Set counts compare all
 | Selected | Random | 5 | 1 | 1 | +0.00 | -3.12 to +3.12 | 0 | 0 |
 | Selected | Random | 6 | 2 | 11 | -9.38 | -17.71 to -2.08 | 0 | 2 |
 
+### Does the last table influence the right decisions?
+
+Change only the three outputs of step six. For each of three starts the fifth answer must stay fixed and the sixth must change. Repeat with a second phrasing. The [protocol](ACTIVATIONS.md#will-changing-the-last-table-change-only-the-right-answers) uses 24 new table sets. All 576 responses are generated without a helper.
+
+Early window uses the same training procedure at layers 4–9. The other original fits changed layers 16–21. It was added to the comparison after inspecting development scores and before testing it here. Later early-layer variants use these cases as development data. Training and alternate refer only to wording. Neither group of tables was used for fitting.
+
+Exact counts correct replies out of 288 per wording. Same counts identical single-letter replies in each pair, right or wrong. Five and Six require both answers correct at that depth. Both requires all four replies for one start. These counts are out of 72. Sets requires all three starts out of 24 sets.
+
+A matched 120B reference on this panel is pending. Scores on earlier routes do not substitute for that reference.
+
+| Model | Wording | Exact | Same at five | Five | Same at six | Six | Both | Sets |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Early window · BF16 | training | 249 | 65 | 63 | 4 | 59 | 52 | 11 |
+| Early window · BF16 | alternate | 186 | 52 | 41 | 1 | 48 | 31 | 4 |
+| Early window · Q4 | training | 247 | 66 | 60 | 5 | 60 | 51 | 9 |
+| Early window · Q4 | alternate | 196 | 59 | 42 | 4 | 48 | 33 | 4 |
+| Starting student · BF16 | training | 9 | 68 | 1 | 62 | 2 | 0 | 0 |
+| Starting student · BF16 | alternate | 72 | 29 | 6 | 9 | 24 | 2 | 0 |
+| Even stops · BF16 | training | 131 | 13 | 9 | 4 | 51 | 7 | 0 |
+| Even stops · BF16 | alternate | 79 | 7 | 3 | 1 | 34 | 0 | 0 |
+| Even and odd · BF16 | training | 167 | 50 | 35 | 10 | 40 | 20 | 0 |
+| Even and odd · BF16 | alternate | 99 | 16 | 11 | 1 | 31 | 5 | 0 |
+| Even, relabeled · BF16 | training | 151 | 29 | 18 | 6 | 51 | 12 | 0 |
+| Even, relabeled · BF16 | alternate | 82 | 9 | 5 | 4 | 31 | 2 | 0 |
+
+Compare each model with its reference using the same starts. The last comparison for each model changes only the wording. Net measures the change in Both as percentage points. The 95% intervals use 2,000 whole-set resamples. These are exploratory comparisons.
+
+| Model | Reference | Wording | Exact gained | Exact lost | Both gained | Both lost | Net pp | 95% interval | Sets gained | Sets lost |
+|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|
+| Early window · BF16 | Starting student · BF16 | training | 241 | 1 | 52 | 0 | +72.22 | +59.72 to +83.33 | 11 | 0 |
+| Early window · BF16 | Starting student · BF16 | alternate | 125 | 11 | 30 | 1 | +40.28 | +27.78 to +54.17 | 4 | 0 |
+| Early window · BF16 | Even stops · BF16 | training | 137 | 19 | 47 | 2 | +62.50 | +48.61 to +76.39 | 11 | 0 |
+| Early window · BF16 | Even stops · BF16 | alternate | 121 | 14 | 31 | 0 | +43.06 | +30.56 to +56.94 | 4 | 0 |
+| Early window · BF16 | Same model · training | alternate | 4 | 67 | 2 | 23 | -29.17 | -40.28 to -18.06 | 0 | 7 |
+| Early window · Q4 | Early window · BF16 | training | 13 | 15 | 5 | 6 | -1.39 | -12.50 to +9.72 | 2 | 4 |
+| Early window · Q4 | Early window · BF16 | alternate | 33 | 23 | 8 | 6 | +2.78 | -8.33 to +13.89 | 1 | 1 |
+| Early window · Q4 | Same model · training | alternate | 12 | 63 | 4 | 22 | -25.00 | -38.89 to -12.50 | 1 | 6 |
+| Starting student · BF16 | Same model · training | alternate | 63 | 0 | 2 | 0 | +2.78 | +0.00 to +6.94 | 0 | 0 |
+| Even stops · BF16 | Starting student · BF16 | training | 124 | 2 | 7 | 0 | +9.72 | +2.78 to +18.06 | 0 | 0 |
+| Even stops · BF16 | Starting student · BF16 | alternate | 28 | 21 | 0 | 2 | -2.78 | -6.94 to +0.00 | 0 | 0 |
+| Even stops · BF16 | Same model · training | alternate | 11 | 63 | 0 | 7 | -9.72 | -18.06 to -2.78 | 0 | 0 |
+| Even and odd · BF16 | Starting student · BF16 | training | 160 | 2 | 20 | 0 | +27.78 | +18.06 to +38.89 | 0 | 0 |
+| Even and odd · BF16 | Starting student · BF16 | alternate | 42 | 15 | 4 | 1 | +4.17 | -1.39 to +9.72 | 0 | 0 |
+| Even and odd · BF16 | Even stops · BF16 | training | 62 | 26 | 17 | 4 | +18.06 | +6.94 to +30.56 | 0 | 0 |
+| Even and odd · BF16 | Even stops · BF16 | alternate | 23 | 3 | 5 | 0 | +6.94 | +1.39 to +12.50 | 0 | 0 |
+| Even and odd · BF16 | Even, relabeled · BF16 | training | 45 | 29 | 14 | 6 | +11.11 | +0.00 to +23.61 | 0 | 0 |
+| Even and odd · BF16 | Even, relabeled · BF16 | alternate | 20 | 3 | 4 | 1 | +4.17 | -1.39 to +9.72 | 0 | 0 |
+| Even and odd · BF16 | Same model · training | alternate | 35 | 103 | 4 | 19 | -20.83 | -31.94 to -9.72 | 0 | 0 |
+| Even, relabeled · BF16 | Starting student · BF16 | training | 144 | 2 | 12 | 0 | +16.67 | +8.33 to +26.39 | 0 | 0 |
+| Even, relabeled · BF16 | Starting student · BF16 | alternate | 29 | 19 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 |
+| Even, relabeled · BF16 | Even stops · BF16 | training | 27 | 7 | 7 | 2 | +6.94 | -1.39 to +15.28 | 0 | 0 |
+| Even, relabeled · BF16 | Even stops · BF16 | alternate | 9 | 6 | 2 | 0 | +2.78 | +0.00 to +6.94 | 0 | 0 |
+| Even, relabeled · BF16 | Same model · training | alternate | 20 | 89 | 2 | 12 | -13.89 | -25.00 to -2.78 | 0 | 0 |
+
+### Do the route edits survive a smaller file?
+
+Replay the original 288 development questions, 72 per depth. Lost counts native successes missed by the Q4_K_M export. Gained counts Q4-only successes. The runtime changes with the format.
+
+| Student | Steps | Native | Q4 | Lost | Gained |
+|---|---:|---:|---:|---:|---:|
+| Early window | 2 | 69 | 70 | 1 | 2 |
+| Early window | 4 | 68 | 66 | 4 | 2 |
+| Early window | 5 | 46 | 52 | 4 | 10 |
+| Early window | 6 | 54 | 49 | 9 | 4 |
+
+The three buffer columns are GPU allocations reported by the inference engine in MiB. They exclude other process memory. Milliseconds per reply divides total generation time including prompt processing by 864 requests with 24 concurrent slots. This measures batched throughput on the GB10. Startup and conversion are excluded. Timing is omitted for resumed runs.
+
+| Student | Parameters | File bytes | Model | KV | Compute | ms per reply |
+|---|---:|---:|---:|---:|---:|---:|
+| Early window | 2,447,539,200 | 1,552,260,000 | 1472.8 | 1248.0 | 39.7 | 20.1 |
+
 ### Does an extra table change the answer?
 
 For each of 24 sets, keep the maps, requested step and three starting letters fixed. Independently vary the wording and whether a seventh table follows the first six. The seventh table maps each last letter to an unused letter. It cannot change any correct answer. This is a diagnostic on the existing transfer sets, with a direct 24-token budget.
@@ -730,7 +1015,7 @@ Each file holds the 2.45B student. We checked its checksum before and after infe
 |---|---:|---:|---:|---:|---:|
 | Q4_K_M | 1,552,260,000 | 2.43 | 819 | 1152 | 0 |
 
-The BF16 CPU comparison has saved 252 of 576 replies. Scores appear after the full file check.
+The BF16 CPU comparison has saved 336 of 576 replies. Scores appear after the full file check.
 
 ### Does writing one letter per step help?
 

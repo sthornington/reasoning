@@ -26,6 +26,7 @@ from width_study import SEEDS, read
 
 FIT = "depth_fit"
 FINAL = "depth_final"
+EARLY = {"weakquick": "quick", "weakshift": "shift", "weakpermuted": "permuted"}
 ARMS = {
     "mapped": "Deliberating answers",
     "quick": "Direct answers",
@@ -33,6 +34,9 @@ ARMS = {
     "shared": "Deliberating answers, repeated training",
     "weak": "Deliberating answers, weak window",
     "key": "Answer keys",
+    "weakquick": "Early layers, direct answers",
+    "weakshift": "Early layers, even and odd stops",
+    "weakpermuted": "Early layers, even stops relabeled",
     **INTERNAL,
     **MEMORY,
 }
@@ -83,7 +87,7 @@ def supervision():
 def params(seed, arm):
     scan = checked(seed)
     start = scan["window"]
-    if arm == "weak":
+    if arm == "weak" or arm in EARLY:
         discovery = checked(SEEDS[0])["discovery"]
         start = min(
             (i for i in STARTS if i != start),
@@ -102,7 +106,8 @@ def params(seed, arm):
     if arm != "base":
         model(seed, arm)
         targets = supervision()
-        rows = targets.get(arm, targets["mapped"])
+        treatment = EARLY.get(arm, arm)
+        rows = targets.get(treatment, targets["mapped"])
         info.update(
             teacher=path_for("teacher").name,
             labels=digest(rows),
@@ -113,8 +118,8 @@ def params(seed, arm):
         )
         if arm in INTERNAL:
             info["internal"] = description(assignments(rows, arm))
-        if arm in route_shift.ARMS:
-            info["rewrite"] = route_shift.description(rows, arm)
+        if treatment in route_shift.ARMS:
+            info["rewrite"] = route_shift.description(rows, treatment)
         if arm in MEMORY:
             info["memory"] = memory_description(lessons(rows, arm))
     return info
@@ -139,7 +144,8 @@ def train(seed, arm):
 
     info = params(seed, arm)
     targets = supervision()
-    rows = targets.get(arm, targets["mapped"])
+    treatment = EARLY.get(arm, arm)
+    rows = targets.get(treatment, targets["mapped"])
     if digest(rows) != info["labels"]:
         raise ValueError("Wrong depth labels")
     if arm in MEMORY:
@@ -150,8 +156,10 @@ def train(seed, arm):
     if fp != info["source"]:
         raise ValueError("Wrong depth source")
     training_rows = (
-        route_shift.training(engine.tok, rows, arm, info["rewrite"], SETTINGS["epochs"])
-        if arm in route_shift.ARMS
+        route_shift.training(
+            engine.tok, rows, treatment, info["rewrite"], SETTINGS["epochs"]
+        )
+        if treatment in route_shift.ARMS
         else rows * SETTINGS["epochs"]
     )
     engine.model.requires_grad_(False)

@@ -23,10 +23,14 @@ SEED = SEEDS[0]
 NEW = "suffix_change"
 FMT = "Q4_K_M"
 ARMS = {
+    "weak": "Early window",
     "base": "Starting student",
     "mapped": "Even stops",
     "shift": "Even and odd",
     "permuted": "Even, relabeled",
+    "weakquick": "Early, direct",
+    "weakshift": "Early, even and odd",
+    "weakpermuted": "Early, relabeled",
 }
 SLOTS = 24
 WORDS = ("training", "alternate")

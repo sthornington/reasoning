@@ -51,3 +51,56 @@ class SuffixTests(unittest.TestCase):
         self.assertEqual(study.job("teacher").command[0], "./vllm-run")
         with self.assertRaises(ValueError):
             study.name("teacher", study.FMT)
+
+    def test_repetition_is_not_stability_or_reversal(self):
+        from suffix_report import difference, scores
+
+        qs = study.panel(study.NEW)
+        gold = [{"uid": q.uid, "done": True, "answer": q.gold} for q in qs]
+        perfect = scores(gold)
+        same = scores([dict(r, answer="X") for r in gold])
+        for word in study.WORDS:
+            self.assertEqual(len(perfect[word]["both"]), 72)
+            self.assertEqual(len(perfect[word]["sets"]), 24)
+            self.assertEqual(perfect[word]["same"], {5: 72, 6: 0})
+            self.assertEqual(same[word]["same"], {5: 72, 6: 72})
+            self.assertFalse(same[word]["both"])
+            self.assertEqual(
+                difference(perfect[word], same[word])[2:],
+                (72, 0, "+100.00", "+100.00 to +100.00", 24, 0),
+            )
+        gold[0]["answer"] = ""
+        gold[0]["done"] = False
+        edited = scores(gold)
+        self.assertEqual(
+            difference(edited["training"], perfect["training"])[:4], (0, 1, 0, 1)
+        )
+        self.assertEqual(len(edited["training"]["sets"]), 23)
+        self.assertEqual(edited["alternate"], perfect["alternate"])
+        with self.assertRaises(ValueError):
+            scores(gold[::-1])
+
+    def test_timing_or_result_changes_rejected(self):
+        from unittest.mock import patch
+
+        record = {
+            "spec": {"model": "test"},
+            "responses": {},
+            "seconds": 1.0,
+            "buffers": {"model": 1.0, "KV": 1.0, "compute": 2.0},
+        }
+        with (
+            patch.object(study, "read", return_value=record),
+            patch.object(study, "spec", return_value=record["spec"]),
+            patch.object(study, "check", return_value=[]),
+        ):
+            for s, m in study.panels("shift", study.FMT):
+                record["responses"][s + "-" + m] = study.digest([])
+            self.assertEqual(len(study.checked("shift", study.FMT)), 2)
+            record["seconds"] = float("nan")
+            with self.assertRaises(ValueError):
+                study.checked("shift", study.FMT)
+            record["seconds"] = None
+            record["responses"][study.FINAL + "-direct"] = "changed"
+            with self.assertRaises(ValueError):
+                study.checked("shift", study.FMT)

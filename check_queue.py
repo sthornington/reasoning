@@ -18,6 +18,22 @@ def jobs():
     # Only restart the established workflows. The marker is each workflow's final result.
     cpu = ROOT / "cognition/relay/compact_1917_joint/wording"
     evidence = ROOT / "policy/condition/cpu-edits"
+    tools = ROOT / "public/cpu-route-tools"
+    if (tools / "plan.json").is_file():
+        yield (
+            "route-tools",
+            [
+                "/usr/bin/env",
+                "CUDA_VISIBLE_DEVICES=",
+                "/usr/bin/nice",
+                "-n",
+                "10",
+                str(Path.cwd() / ".local/research-tools/bin/python"),
+                "-u",
+                "route_tools.py",
+            ],
+            tools / "complete.json",
+        )
     for unit, folder, args in (
         ("route-bf16", cpu / "BF16", ["route_wording.py", "--format", "BF16"]),
         ("route-letters", cpu / "letters", ["route_letters.py"]),
@@ -145,6 +161,10 @@ def inspect(now, state):
     for job, command, marker in jobs():
         if active(job):
             running.append(job)
+            if job == "route-tools" and not marker.exists():
+                latest = max(p.stat().st_mtime for p in marker.parent.rglob("*.json"))
+                if now - latest >= 1200:
+                    review.append("no recent CPU tool decisions")
             if job == "portable-edits" and not marker.exists():
                 latest = max(
                     (p.stat().st_mtime for p in marker.parent.glob("*/answers.partial")),
