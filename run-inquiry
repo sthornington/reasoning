@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 root=.local/results/inquiry
 lab=.local/core/teacher_transfer
 mkdir -p "$root"
-if ! test -f "$root/teacher-facts.json"; then
+if ! test -f "$root/teacher-confirm.json"; then
     ./vllm-run teacher_inquiry.py > "$root/teacher-resume.log" 2>&1
 fi
 run_one() {
@@ -21,7 +21,7 @@ for arm in baseline program teacher answers verified; do run_one "$arm" 1917; do
 for arm in program teacher answers; do run_one "$arm" 7093; done
 for arm in baseline program teacher answers verified; do
     label="iq_${arm}_1917"
-    if ! test -e "$root/$label/facts.json"; then
-        ./torch-run inquiry_fit.py "$arm" --validate --parts confirm archive facts > "$root/$label-guard.log" 2>&1
+    if ! test -e "$root/$label/archive.json"; then
+        ./torch-run inquiry_fit.py "$arm" --validate --parts confirm archive > "$root/$label-guard.log" 2>&1
     fi
 done

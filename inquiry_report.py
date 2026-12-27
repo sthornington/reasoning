@@ -1,4 +1,4 @@
-"""Publish only aggregate counts from autonomous research, reasoning and memory checks."""
+"""Publish only aggregate counts from autonomous research, reasoning and deployment checks."""
 
 import json
 from dataclasses import asdict
@@ -19,6 +19,9 @@ NAMES = {
     "iq_program_7093": "Verified keys · seed 2",
     "iq_teacher_7093": "Raw teacher · seed 2",
     "iq_answers_7093": "Final answers · seed 2",
+    "iq_program_1917_Q6_K": "Keys · Q6_K",
+    "iq_program_1917_Q4_K_M": "Keys · Q4_K_M",
+    "iq_program_1917_Q3_K_M": "Keys · Q3_K_M",
     "strong": "120B guided",
     "strong-from_nemotron": "3B before · guided",
     "iq_guided_1917": "Guided teacher, direct student",
@@ -154,25 +157,37 @@ def report():
             continue
         lines += [f"## {title}", "", *table(part)]
     lines += [
-        "## What could move to a reference?",
+        "## Deployment cost and regression checks",
         "",
-        "The same 466 MuSiQue subquestions probe two free-answer prompts and a four-choice recognition check. The alternate prompt changes the instruction, keeping the question verbatim. The lookup uses keywords written by the model against a local index of question and answer entries. A supported answer requires finding the correct entry and answering correctly. A separate fictional revision tests whether the model follows a supplied change. A score drop can reflect a format error or suppression, so these counts cannot by themselves demonstrate erasure.",
+        "All rows in this table use the same dense architecture with 3,221,978,112 parameters. GGUF reduces precision, so a file reduction alone demonstrates no reduction in parameter count. Bytes cover the weight files. Runtime overhead and the local search index are extra. The earlier reasoning check uses 768 problems. Decisions count all 400 cases in the main search test, including 80 where evidence is supplied. Time covers the 400 calls and any follow-up searches for the GGUF, excluding startup, on the GB10.",
         "",
-        "| Model | Closed | Both prompts | Recognition | Found entry | Supported | Follows revision |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Student | GB | Earlier reasoning | Grounded decisions | Search test seconds |",
+        "|---|---:|---:|---:|---:|",
     ]
     for name, title in NAMES.items():
-        path = result(name, "facts")
-        if not path.exists():
+        previous = result(name, "previous")
+        if (
+            name in ("teacher", "strong", "deliberate")
+            or not previous.is_file()
+            or not result(name, "test").is_file()
+        ):
             continue
-        rows = load(path)["rows"]
-        assert len(rows) == 466
-        counts = [
-            sum(r[k] for r in rows) for k in ("closed", "choice", "query", "changed")
-        ]
-        counts.insert(1, sum(r["closed"] and r["alternate"] for r in rows))
-        counts.insert(4, sum(r["query"] and r["read"] for r in rows))
-        lines.append(f"| {title} | " + " | ".join(map(str, counts)) + " |")
+        completed = ROOT / name / "complete.json"
+        saved = (
+            LAB
+            / ("from_nemotron" if name == "iq_baseline_1917" else name)
+            / "export.json"
+        )
+        if not (completed.exists() or saved.exists()):
+            continue
+        meta = load(completed if completed.exists() else saved)
+        seconds = meta.get("measurements", {}).get("test", 0)
+        elapsed = f"{seconds:.1f}" if seconds else "—"
+        decision = sum(r["grounded"] for r in load(result(name, "test"))["rows"])
+        previous_correct = sum(r["correct"] for r in load(previous)["rows"])
+        lines.append(
+            f"| {title} | {meta['bytes'] / 1e9:.3f} | {previous_correct} | {decision} | {elapsed} |"
+        )
     return "\n".join(lines) + "\n"
 
 

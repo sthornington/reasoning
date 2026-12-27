@@ -2,9 +2,9 @@
 
 **Our goal is to preserve the intelligence of a huge model in a much smaller one.** We want a local model that reasons as well as its teacher, understands research, knows where to look for missing evidence and makes equally sound, grounded decisions. The long-term test is distillation from a 1T+ open-weight teacher into a dense model that runs independently on a MacBook or Mac Studio.
 
-The target is **100% of the teacher’s unaided reasoning and tool-use performance**, while selectively stripping memorized facts and trivia from the resident weights. Score each capability separately. An improvement on one cannot compensate for a loss on another. The target applies to the exported model, including its local tools.
+**Minimize deployment size subject to preserving 100% of the teacher’s reasoning, logic, tool use, judgment and intelligence.** Strip everything we can spare. Score each capability separately. An improvement on one cannot compensate for a loss on another. The target applies to the exported model, including its local tools.
 
-Useful knowledge is part of intelligence. A scientist needs concepts, vocabulary and a sense of what matters to recognize that a measurement is missing, find the right paper and understand whether it applies. Keep those abilities wherever they are encoded. Let external memory carry detail when the complete system can use it reliably. A fact the student remembers correctly may save a search. Identify memorized particulars that can safely be moved to an external reference, then verify recovery, correct use and response to corrections. Distinguish facts never transferred, suppressed answers and changes to what the model can recall even under alternative prompts and recognition tests.
+Factual recall carries zero weight in this objective. Do not deliberately induce forgetting. Keep whatever helps the model understand the problem, recognize a missing measurement, identify a source, interpret a finding or change its decision when the evidence changes. Count an external index as part of deployment cost. Evaluate the quality of the decisions the system makes with it.
 
 ## What would count as success?
 
@@ -33,4 +33,4 @@ Repeat across domains and writing styles that were withheld from training. Keep 
 4. Define acceptable differences for each critical capability before examining the results. To claim equivalence, require the uncertainty interval to fit within those limits. A wide interval that includes zero leaves the question unresolved. A high average cannot excuse a large loss of judgment or grounding.
 5. Measure the whole deployment on its target machine, including model, index, context, tools, peak memory, latency and cost. Distillation can use a remote teacher during training. Evaluation of the local system must work without that teacher.
 
-Parameter count, generated tokens and file size measure cost. Reduced factual recall can flag damage. None of those measures establishes intelligence conservation. Use weight edits, self-distillation, larger teachers and retrieval as experiments in preserving capability.
+Parameter count, generated tokens and file size measure cost. Only behavioral comparisons against a strong teacher can establish capability retention on the tested tasks. Use weight edits, self-distillation, larger teachers and retrieval as experiments in preserving capability.

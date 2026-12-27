@@ -30,6 +30,7 @@ Each column covers 24 organizations. Complete requires all five versions correct
 | Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Teacher successes missed |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 120B direct | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
+| 3B before | 0 | 0 | 0 | 0 | 12 | 0 | 2 |
 
 ## Unseen products and prompts
 
@@ -38,10 +39,12 @@ Each column covers 80 organizations. Complete requires all five versions correct
 | Model | Original | Flipped | Absent | Distraction | Supplied | Complete | Teacher successes missed |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 120B direct | 0 | 0 | 0 | 0 | 54 | 0 | 0 |
+| 3B before | 0 | 0 | 0 | 0 | 49 | 0 | 14 |
 
-## What could move to a reference?
+## Deployment cost and regression checks
 
-The same 466 MuSiQue subquestions probe two free-answer prompts and a four-choice recognition check. The alternate prompt changes the instruction, keeping the question verbatim. The lookup uses keywords written by the model against a local index of question and answer entries. A supported answer requires finding the correct entry and answering correctly. A separate fictional revision tests whether the model follows a supplied change. A score drop can reflect a format error or suppression, so these counts cannot by themselves demonstrate erasure.
+All rows in this table use the same dense architecture with 3,221,978,112 parameters. GGUF reduces precision, so a file reduction alone demonstrates no reduction in parameter count. Bytes cover the weight files. Runtime overhead and the local search index are extra. The earlier reasoning check uses 768 problems. Decisions count all 400 cases in the main search test, including 80 where evidence is supplied. Time covers the 400 calls and any follow-up searches for the GGUF, excluding startup, on the GB10.
 
-| Model | Closed | Both prompts | Recognition | Found entry | Supported | Follows revision |
-|---|---:|---:|---:|---:|---:|---:|
+| Student | GB | Earlier reasoning | Grounded decisions | Search test seconds |
+|---|---:|---:|---:|---:|
+| 3B before | 6.444 | 395 | 49 | — |

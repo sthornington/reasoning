@@ -1,6 +1,6 @@
 # Conserving intelligence in a local model
 
-**[The objective is to conserve intelligence](MISSION.md).** Distill a huge open-weight teacher into a local dense model that reasons equally well, understands research, knows where to look and makes equally grounded decisions. Preserve useful knowledge. Forgetting facts earns no credit.
+**[The objective is to conserve intelligence](MISSION.md).** Distill a huge open-weight teacher into a local dense model that reasons equally well, understands research, knows where to look and makes equally grounded decisions. Minimize deployment size while preserving these abilities. Factual recall is outside the objective.
 
 The long-term target is a teacher with at least one trillion parameters and a student that runs on a MacBook or Mac Studio. [The 120B study](CONDENSE.md) tests an intermediate step. [Transfer results](reports/transfer.md) and the [portable launcher](MAC.md) document the 3.22B student's progress and limitations.
 
@@ -261,9 +261,9 @@ python3 publish.py
 
 The [search audit](reports/research-audit.md) compares independent retrieval on the earlier pilot questions with the saved 120B teacher generations. It requires the original direct and staged teacher runs. The weight experiment transplants learned query and value matrices into the unmodified starting checkpoint, tests both members of each question pair and checks that restoring the original weights restores the original outputs. All model files and records with individual predictions remain local.
 
-## Independent decision and memory experiments
+## Independent decision and reasoning experiments
 
-See the [protocol](INQUIRY.md), [live measurements](reports/inquiry.md) and [project objective](MISSION.md). Run the direct teacher and inquiry series first, then the guided teacher follow-up. Both use the local GPU lock. They assume the previous 3.22B student in `.local/core/teacher_transfer/from_nemotron/model`. The first teacher run evaluates hard pairs and saves the demonstrations, held-out decisions and factual probes in `.local/results/inquiry`. The scripts skip completed stages. Before resuming an interrupted training step, preserve its partial directory under a different name.
+See the [protocol](INQUIRY.md), [live measurements](reports/inquiry.md) and [project objective](MISSION.md). Run the direct teacher and inquiry series first, then the guided teacher follow-up. Both use the local GPU lock. They assume the previous 3.22B student in `.local/core/teacher_transfer/from_nemotron/model`. The first teacher run evaluates hard pairs and saves the demonstrations and held-out decisions in `.local/results/inquiry`. The scripts skip completed stages. Before resuming an interrupted training step, preserve its partial directory under a different name.
 
 ```bash
 ./run-inquiry
@@ -271,3 +271,5 @@ See the [protocol](INQUIRY.md), [live measurements](reports/inquiry.md) and [pro
 python3 inquiry_report.py
 python3 publish.py
 ```
+
+The portable comparison uses `./run-compact iq_program_1917`. It converts the chosen merged student on CPU and queues independent tests for Q6_K, Q4_K_M and Q3_K_M using the shared GPU lock. Each file must pass a template check before evaluation. The same weights are stored at different precisions, so only the file footprint changes in this comparison. File size excludes runtime memory and the search collection.

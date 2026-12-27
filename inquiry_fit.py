@@ -7,7 +7,6 @@ from collections import Counter
 
 from challenge import challenge
 from distill_answers import store
-from fact_probe import measure_memory
 from host_snapshot import fingerprint
 from inquiry import ROOT, cases, curriculum, measure, write
 from skills_probe import LAB, digest, evaluate, load_engine
@@ -115,8 +114,6 @@ def validate(a):
                 assert json.loads(path.read_text()) == json.loads(
                     (LAB / name / "before-reload.json").read_text()
                 )
-        elif split == "facts":
-            measure_memory(engine, out / "facts.json")
         elif split == "pairs":
             evaluate(engine, challenge(), out / "pairs.json")
         elif split == "previous":

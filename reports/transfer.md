@@ -105,7 +105,7 @@ The value-only intervention had the most complete pairs among the four partial c
 
 ## Changing teachers on the harder pairs
 
-Both students in each comparison had the same 1,534 prompts. These are the same hard pairs used in the weight intervention. The teachers themselves have not been scored on those pairs. These scores measure sensitivity to changes in the question, so a fraction of teacher performance cannot be inferred here.
+Both students in each comparison had the same 1,534 prompts. These are the same hard pairs used in the weight intervention. A [subsequent study](reports/inquiry.md) measures the 120B teacher on those pairs.
 
 | Teacher and seed | Groups | Years | Rank | Difference | Total | Pairs correct |
 |---|---:|---:|---:|---:|---:|---:|

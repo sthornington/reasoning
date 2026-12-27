@@ -163,7 +163,7 @@ def overview():
     lead = Path("INQUIRY.md").read_text().split("\n\n")[1]
     return f"""
 <h1>Can we conserve intelligence?</h1>
-<p class="lead">We aim to retain 100% of a large teacher’s reasoning and tool performance in a local model while moving memorized detail to a searchable archive. <a href="mission.html">How we will test that →</a></p>
+<p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we will test that →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p><a href="retention.html">New retention results →</a> &nbsp; <a href="inquiry.html">New reasoning and search tests →</a></section>
 {transfer_chart()}
 <h2>Can it find the evidence on its own?</h2>

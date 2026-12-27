@@ -1,0 +1,30 @@
+#!/bin/bash
+# Build on CPU, then queue each benchmark separately behind the shared GPU lock.
+set -euo pipefail
+cd "$(dirname "$0")"
+model="${1:-iq_program_1917}"
+[[ "$model" =~ ^[[:alnum:]_]+$ ]]
+lab=.local/core/teacher_transfer
+stage="$lab/compact/$model"
+root=.local/results/inquiry
+mkdir -p "$stage"
+test -s "$lab/$model/export.json"
+if [[ -e "$stage/source.json" ]]; then
+    cmp "$stage/source.json" "$lab/$model/export.json"
+else
+    cp "$lab/$model/export.json" "$stage/source.json"
+fi
+if ! test -s "$stage/bf16.gguf"; then
+    ./convert-core "$lab/$model/model" --outtype bf16 --outfile "$stage/tmp.gguf" > "$stage/convert.log" 2>&1
+    mv "$stage/tmp.gguf" "$stage/bf16.gguf"
+fi
+for type in Q6_K Q4_K_M Q3_K_M; do
+    label="${model}_${type}"
+    if ! test -s "$stage/$type.gguf"; then
+        .local/llama.cpp/build/bin/llama-quantize "$stage/bf16.gguf" "$stage/$type.tmp.gguf" "$type" 6 > "$stage/$type.log" 2>&1
+        mv "$stage/$type.tmp.gguf" "$stage/$type.gguf"
+    fi
+    if ! test -f "$root/$label/complete.json"; then
+        flock .local/gpu.lock python3 -u compact_trial.py "$stage/$type.gguf" "$label" > "$root/$label-eval.log" 2>&1
+    fi
+done

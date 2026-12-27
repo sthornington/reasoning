@@ -1,6 +1,6 @@
 # Research plan for conserving intelligence
 
-**Judge the student by the teacher’s reasoning and decision quality.** The [project objective](MISSION.md) takes precedence over the exploratory thresholds and historical schedule below. Any capability lost through compression counts as a cost. A reduction in factual recall earns no credit. The student should keep the knowledge that helps it understand research and identify what evidence to seek.
+**Judge the student by the teacher’s reasoning and decision quality.** The [project objective](MISSION.md) takes precedence over the exploratory thresholds and historical schedule below. Minimize total deployment cost while keeping all reasoning, logic, judgment and tool performance. Ignore the historical recall experiments for future runs. Factual recall has zero weight in every selection decision. The student should keep the knowledge that helps it understand research and identify what evidence to seek.
 
 The [120B transfer experiment](reports/transfer.md) measures partial progress. It cannot establish parity on open-ended research. The [question-only search check](reports/research-audit.md) exposes a gap hidden by giving the student its first result. Extend that evaluation to unfamiliar decisions and a new source collection without supplying the first document or a suggested query. Compare decisions, sources, uncertainty and responses to corrected evidence against the teacher, with the same tool access and sufficient deliberation time. Evaluate the exported artifact separately.
 

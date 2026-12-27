@@ -316,7 +316,3 @@ def run_teacher(engine):
     demonstrate(engine, ROOT / "demonstrations.json")
     for split in ("dev", "test", "confirm"):
         measure(engine, cases(split), ROOT / f"teacher-{split}.json")
-
-    from fact_probe import measure_memory
-
-    measure_memory(engine, ROOT / "teacher-facts.json")
