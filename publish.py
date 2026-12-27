@@ -14,6 +14,7 @@ SOURCES = [
     ("mission", "Conserve intelligence", "Experiment", "MISSION.md"),
     ("condense", "120B to 3B", "Experiment", "CONDENSE.md"),
     ("transfer", "Transfer results", "Experiment", "reports/transfer.md"),
+    ("search", "Independent search", "Experiment", "reports/research-audit.md"),
     ("mac", "Run the small model", "Experiment", "MAC.md"),
     ("core", "Distillation", "Experiment", "CORE.md"),
     ("audit", "Fresh evidence check", "Experiment", "reports/audit.md"),
@@ -106,6 +107,44 @@ def audit_chart():
 <p class="caption">The original parent has 3.43B text weights. Reordered and Paired have 3.22B each. Paired adds examples in which changing one name determines whether a record answers the question. Full + paired applies the same training to the original width. <a href="audit.html">Compare paired gains and losses</a></p></figure>"""
 
 
+def transfer_chart():
+    labels = {
+        "Starting student GGUF": "Before",
+        "120B-trained GGUF": "After",
+        "120B teacher": "Teacher",
+    }
+    scores = {}
+    source = Path("reports/transfer.md").read_text().split("## Overlap with")[0]
+    for line in source.splitlines():
+        if not line.startswith("| "):
+            continue
+        name, *cells = [item.strip() for item in line.strip("|").split("|")]
+        if name in labels:
+            counts = [int(value) for value in cells[:4]]
+            if sum(counts) != int(cells[4]) or any(not 0 <= x <= 192 for x in counts):
+                raise ValueError("Unexpected transfer totals")
+            scores[name] = counts
+    plots = []
+    for i, title in enumerate(
+        (
+            "Multiplication and subtraction",
+            "Completed years",
+            "Middle rank of five",
+            "Difference after a bonus",
+        )
+    ):
+        bars = []
+        for name, label in labels.items():
+            value = scores[name][i]
+            bars.append(
+                f'<div class="bar"><span>{label}</span><div><b style="width:{100 * value / 192:.2f}%"></b></div><strong>{value}</strong></div>'
+            )
+        plots.append(f'<div class="plot"><h3>{title}</h3>{"".join(bars)}</div>')
+    return f"""<figure class="fresh transfer"><figcaption>Correct out of 192 per skill · short answers</figcaption>
+<div class="charts">{"".join(plots)}</div>
+<p class="caption">Before and after use the same 2.81 GB format. The 120B model provided the training answers. It ran separately on the same test questions. <a href="transfer.html">See the overlap with teacher successes and harder tests →</a></p></figure>"""
+
+
 def overview():
     charts = []
     for label, values in [
@@ -124,6 +163,11 @@ def overview():
 <h1>Can we conserve intelligence?</h1>
 <p class="lead">We want a local model that reasons as well as a huge teacher, understands research, knows where to look and makes equally grounded decisions. <a href="mission.html">How we will test that →</a></p>
 <section class="latest"><small>Latest experiment</small><p>{html.escape(lead)}</p><a href="condense.html">The 120B experiment →</a> &nbsp; <a href="transfer.html">Transfer results →</a></section>
+{transfer_chart()}
+<h2>Can it find the evidence on its own?</h2>
+<p>The portable model got 45 of 50 fictional book questions right when given the two relevant records. When required to find those records itself in two searches, it got just 8 supported answers. The teacher got 49. Changing how the search engine handled the student’s second query raised the student to 35. The same rule helped by just one answer on real questions.</p>
+<a href="search.html">Read the search tests and evidence replay →</a>
+<h2>Earlier work on the 3B starting model</h2>
 {audit_chart()}
 <h2>Can a second model edit the weights?</h2>
 <p>We asked three sizes of Theta to steer the same part of a dense 8B model. The 1B editor raised correct handling of both conflicting instructions from 65 to 69 cases out of 72. A direct edit reached 70. Getting the model to request a lookup for specific facts proved harder.</p>

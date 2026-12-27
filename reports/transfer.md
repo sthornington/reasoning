@@ -4,8 +4,6 @@ The 2.81 GB model solved 376 of the 646 questions the teacher got right. It miss
 
 The dense 3.22B student closed 40.4% of the 120B teacher’s lead on four short-answer tasks. It solved 168 of the 436 questions where the teacher succeeded and the original student failed. It also lost some previously correct answers. The net change counts both effects.
 
-**Interim results.** Further comparisons are running. Each table includes completed evaluations only.
-
 ## Four new problem templates
 
 Each skill has 192 test questions. Groups requires multiplication followed by subtraction. Years counts full years between dates. Rank asks for an interior position in an ordering. Difference asks for the margin after adding a bonus. See the [experimental design](CONDENSE.md) for the split and budget.
@@ -16,6 +14,7 @@ Each skill has 192 test questions. Groups requires multiplication followed by su
 | 14B teacher | 121 | 172 | 35 | 97 | 425 | 55.3% |
 | 120B teacher | 192 | 192 | 83 | 179 | 646 | 84.1% |
 | Self-trained student | 25 | 108 | 42 | 40 | 215 | 28.0% |
+| Student with answer key | 67 | 164 | 66 | 92 | 389 | 50.7% |
 | 120B-trained student | 67 | 165 | 71 | 92 | 395 | 51.4% |
 | Starting student GGUF | 24 | 109 | 41 | 48 | 222 | 28.9% |
 | 120B-trained GGUF | 68 | 164 | 72 | 96 | 400 | 52.1% |
@@ -30,6 +29,7 @@ For each model, count questions answered correctly by both it and the 120B teach
 |---|---:|---:|---:|---:|
 | Starting student | 210 | 436 | 15 | 32.5% |
 | Self-trained student | 198 | 448 | 17 | 30.7% |
+| Student with answer key | 359 | 287 | 30 | 55.6% |
 | 120B-trained student | 370 | 276 | 25 | 57.3% |
 | Starting student GGUF | 209 | 437 | 13 | 32.4% |
 | 120B-trained GGUF | 376 | 270 | 24 | 58.2% |
@@ -41,6 +41,7 @@ For each model, count questions answered correctly by both it and the 120B teach
 | 120B teacher to trained GGUF | 24 | 270 | -32.0 | -35.3 to -28.6 |
 | Starting student to 120B-trained | 186 | 16 | +22.1 | +19.0 to +25.4 |
 | Self-trained to 120B-trained | 197 | 17 | +23.4 | +20.2 to +26.7 |
+| Answer key to 120B-trained | 30 | 24 | +0.8 | -1.2 to +2.7 |
 | Starting GGUF to 120B-trained GGUF | 190 | 12 | +23.2 | +20.1 to +26.4 |
 | 120B-trained BF16 to GGUF | 11 | 6 | +0.7 | -0.4 to +1.7 |
 
@@ -51,11 +52,32 @@ Gains and losses count changes in correctness on the same question. Net points a
 | Student | Reasoning /256 | All four /256 | Wrong subject /256 | Omitted /256 | Query /128 | Supported /128 | NLL |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Starting student | 199 | 239 | 250 | 241 | 128 | 126 | 2.4890 |
+| Self-trained student | 199 | 239 | 251 | 240 | 128 | 126 | 2.5030 |
+| Student with answer key | 216 | 234 | 249 | 236 | 128 | 124 | 2.4831 |
 | 120B-trained student | 215 | 238 | 251 | 241 | 128 | 124 | 2.4822 |
+| 14B-trained · 1,534 examples | 203 | 247 | 252 | 249 | 128 | 126 | 2.4869 |
 | Starting student GGUF | 198 | 240 | 250 | 242 | 128 | 126 | — |
 | 120B-trained GGUF | 218 | 238 | 251 | 241 | 128 | 124 | — |
 
 This reuses the [earlier audit](reports/audit.md). All four means the student follows the supplied and changed facts and abstains both when the record names a different subject and when it is absent. The search test supplies the first record and a clue. Supported answers require both retrieval of the next record and a correct answer. Native language loss is mean negative log likelihood on the same 64 blocks of 256 tokens. Lower is better. The portable test measures generation only.
+
+## Does a larger teacher yield a better student?
+
+The 14B teacher did not finish two training answers. For this follow-up we retrained both students using the same 1,534 completed prompts, including mistakes. The student always starts at the same 3.22B checkpoint. The seed changes adapter initialization and example order. The 14B teacher is dense, while the 120B teacher activates about 12B parameters per token. Teacher architecture, pretraining, tokenizer and precision also differ. This comparison cannot isolate the effect of parameter count.
+
+| Teacher and seed | Groups | Years | Rank | Difference | Total | Accuracy |
+|---|---:|---:|---:|---:|---:|---:|
+| 14B · 1917 | 57 | 160 | 56 | 49 | 322 | 41.9% |
+| 120B · 1917 | 66 | 165 | 71 | 94 | 396 | 51.6% |
+| 14B · 7093 | 59 | 162 | 54 | 47 | 322 | 41.9% |
+| 120B · 7093 | 69 | 167 | 70 | 89 | 395 | 51.4% |
+
+| Change | Gained | Lost | Net points | 95% interval |
+|---|---:|---:|---:|---:|
+| 14B to 120B · 1917 | 101 | 27 | +9.6 | +6.8 to +12.4 |
+| 14B to 120B · 7093 | 113 | 40 | +9.5 | +6.5 to +12.6 |
+
+Only the 14B-trained student for seed 1917 in this follow-up was reloaded from a saved model. The remaining follow-up scores are measured immediately after merging the updated weights. The 1,536-example main comparison above has separate reload checks.
 
 ## Can an edit handle a small change to the problem?
 
@@ -71,12 +93,26 @@ We checked every named parameter against the starting model. The only difference
 | Early half only | 2 | 0 | 3 | 0 | 5 | 2.0% |
 | Late half only | 6 | 1 | 3 | 1 | 11 | 4.3% |
 | 120B-trained student | 6 | 0 | 2 | 2 | 10 | 3.9% |
+| Starting student GGUF | 1 | 0 | 2 | 1 | 4 | 1.6% |
+| 120B-trained GGUF | 6 | 0 | 0 | 2 | 8 | 3.1% |
 
 | Change | Gained | Lost | Net points | 95% interval |
 |---|---:|---:|---:|---:|
 | BF16 before to after | 8 | 3 | +2.0 | -0.4 to +4.7 |
+| GGUF before to after | 7 | 3 | +1.6 | -0.8 to +3.9 |
 
-This measures which learned changes help on this set. Query and value effects can interact, so the partial effects cannot be added together. The intervention does not separate world knowledge from reasoning.
+The value-only intervention had the most complete pairs among the four partial copies. It still solved just 17 of 256. This is an exploratory observation across several comparisons. It needs confirmation before selecting an edit. Query and value effects can interact, so the partial effects cannot be added together. The intervention does not separate world knowledge from reasoning.
+
+## Changing teachers on the harder pairs
+
+Both students in each comparison had the same 1,534 prompts. These are the same hard pairs used in the weight intervention. The teachers themselves have not been scored on those pairs. These scores measure sensitivity to changes in the question, so a fraction of teacher performance cannot be inferred here.
+
+| Teacher and seed | Groups | Years | Rank | Difference | Total | Pairs correct |
+|---|---:|---:|---:|---:|---:|---:|
+| 14B · 1917 | 4 | 1 | 2 | 4 | 11 | 4.3% |
+| 120B · 1917 | 8 | 0 | 4 | 1 | 13 | 5.1% |
+| 14B · 7093 | 8 | 0 | 2 | 3 | 13 | 5.1% |
+| 120B · 7093 | 8 | 0 | 3 | 2 | 13 | 5.1% |
 
 ## Limits
 

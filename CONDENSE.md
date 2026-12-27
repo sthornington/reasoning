@@ -17,6 +17,20 @@ Each column has 192 held-out examples. The 120B teacher answered 1,296 training 
 
 See [the portable launcher and local fact file](MAC.md). The large model's on-disk weight files total 80.32 GB. The trained student occupies 6.44 GB in BF16. The exported GGUF is 2.813 GB, a size ratio of 28.6 to one relative to the teacher. The smaller architecture and quantization both contribute. This teaches a pre-existing compact model from answers. The large teacher stays intact.
 
+## What the gain means
+
+Correct labels alone got most of the gain. The starting student solved 225 questions, the self-trained version 215, the student trained on programmatically generated correct answers 389, and the student trained on 120B answers 395. The six-answer advantage over the answer key is uncertain. A paired 95% interval spans −1.2 to +2.7 percentage points. These four tasks do not establish that the large teacher conveyed reasoning beyond the effect of better answers.
+
+The matched comparison trained identical students on the same 1,534 prompts with answers from either the 14B or 120B model. With two different training seeds, moving to the 120B teacher added 74 and 73 correct answers out of 768. On a harder check requiring correct answers to both members of a pair, the advantage shrank to two pairs and zero pairs out of 256. The 14B model is dense and the 120B teacher is a mixture of experts. This experiment does not establish how the benefit scales with parameter count.
+
+For example, the portable model initially answered 100 when a printer produced 10 labels per minute for 11 minutes and 17 were defective. After training it gave the correct 93. But on another printer question it lost a correct answer. Four labels per minute for eight minutes with five defective leaves 27 good labels. The student changed its answer from 27 to 29. The teacher got both right.
+
+[Independent search](reports/research-audit.md) exposed a regression. When given both documents about a fictional author, the trained GGUF answered 45 of 50 questions correctly, up from 42. When required to issue two searches, it fell from 16 to 8 supported answers. The archived teacher run scored 49. Neither the teacher nor the trained student voluntarily issued the search command on these questions under the optional protocol.
+
+Replaying the trained student’s own searches with a fixed query cleanup rule raised supported fictional answers from 8 to 35. Giving the same model the records selected by the teacher raised that to 46. The cleanup rule helped by just one question on the real set. The next training target is the ability to recognize a missing fact and turn a clue into a useful search, with separate checks for when to search, what to search for and how to evaluate the results.
+
+**Hardware decision.** Continue locally. The main gain is reproducible, but the small model fails most paired variations. There is no evidence here that renting faster hardware would fix those failures. Before trying a trillion-parameter teacher, test whether teaching intermediate decisions and evidence selection improves transfer to genuinely new tasks. The [research objective](MISSION.md) describes the standard for claiming equivalent capability.
+
 ## The measurement
 
 Our starting point is the [3.22B text core](CORE.md) from Ministral 3. It already had a ridge refit and 1,947 training examples. It can answer short questions and write search queries. The new teacher is [NVIDIA Nemotron 3 Super](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4), a mixture of experts with roughly 120B total and 12B active parameters. The downloaded files contain 74.8 GiB of weights. The student is dense, and uses a different tokenizer and architecture. We compare model size, active parameters, and stored bytes separately.

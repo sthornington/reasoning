@@ -254,8 +254,9 @@ flock .local/gpu.lock python3 challenge.py mac_base
 python3 teacher_report.py
 flock .local/gpu.lock python3 research_audit.py mac
 flock .local/gpu.lock python3 research_audit.py mac_base
+flock .local/gpu.lock python3 evidence_replay.py
 python3 research_audit.py report
 python3 publish.py
 ```
 
-The last audit compares independent retrieval on the earlier pilot questions with the saved 120B teacher generations. It requires the original direct and staged teacher runs. The weight experiment transplants learned query and value matrices into the unmodified starting checkpoint, tests both members of each question pair and checks that restoring the original weights restores the original outputs. All model files and records with individual predictions remain local.
+The [search audit](reports/research-audit.md) compares independent retrieval on the earlier pilot questions with the saved 120B teacher generations. It requires the original direct and staged teacher runs. The weight experiment transplants learned query and value matrices into the unmodified starting checkpoint, tests both members of each question pair and checks that restoring the original weights restores the original outputs. All model files and records with individual predictions remain local.

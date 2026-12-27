@@ -17,6 +17,7 @@ NAMES = {
     "core": "Starting student",
     "dense": "14B teacher",
     "nemotron": "120B teacher",
+    "from_dense": "14B-trained · 1,534 examples",
     "from_core": "Self-trained student",
     "from_reference": "Student with answer key",
     "from_nemotron": "120B-trained student",
@@ -237,7 +238,14 @@ def study(final=True):
     ]
     guard0 = read(LAB.parent / "audit" / "p8352.json")
     lines.append(guard_row(NAMES["core"], guard0, guard0))
-    for label in ("from_core", "from_reference", "from_nemotron", "mac_base", "mac"):
+    for label in (
+        "from_core",
+        "from_reference",
+        "from_nemotron",
+        "from_dense",
+        "mac_base",
+        "mac",
+    ):
         path = LAB / label / "guard.json"
         if present(path):
             lines.append(guard_row(NAMES[label], read(path), guard0))
@@ -279,7 +287,7 @@ def study(final=True):
             lines.append(transitions(a, b, parts, f"14B to 120B · {seed}"))
         lines += [
             "",
-            "Only the 14B-trained student for seed 1917 in this follow-up was reloaded from a saved model. The other three follow-up scores are measured immediately after merging the updated weights. The 1,536-example main comparison above has separate reload checks.",
+            "Only the 14B-trained student for seed 1917 in this follow-up was reloaded from a saved model. The remaining follow-up scores are measured immediately after merging the updated weights. The 1,536-example main comparison above has separate reload checks.",
             "",
         ]
     stress = challenge()
@@ -337,7 +345,7 @@ def study(final=True):
             )
         lines += [
             "",
-            "This measures which learned changes help on this set. Query and value effects can interact, so the partial effects cannot be added together. The intervention does not separate world knowledge from reasoning.",
+            "The value-only intervention had the most complete pairs among the four partial copies. It still solved just 17 of 256. This is an exploratory observation across several comparisons. It needs confirmation before selecting an edit. Query and value effects can interact, so the partial effects cannot be added together. The intervention does not separate world knowledge from reasoning.",
             "",
         ]
     if matched:
@@ -359,7 +367,7 @@ def study(final=True):
             lines += [
                 "## Changing teachers on the harder pairs",
                 "",
-                "Both students in each comparison had the same 1,534 prompts. These are the same hard pairs used in the weight intervention. The teachers themselves have not been scored on those pairs.",
+                "Both students in each comparison had the same 1,534 prompts. These are the same hard pairs used in the weight intervention. The teachers themselves have not been scored on those pairs. These scores measure sensitivity to changes in the question, so a fraction of teacher performance cannot be inferred here.",
                 "",
                 *header("Teacher and seed", "Pairs correct"),
                 *extra,
