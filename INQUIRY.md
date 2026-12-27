@@ -14,12 +14,15 @@ All three reduced files lost the one complete six-answer set the parent solved o
 
 The [activation estimate](ACTIVATIONS.md#can-a-whole-group-of-channels-disappear) gave the joint method a slight advantage over the isolated method on the coordinates used for selection. On other output coordinates, the average estimated loss was 12.660% for joint selection and 12.621% for isolated selection. Neither estimate measures the percentage of intelligence retained.
 
+A [within-layer comparison](reports/cognition.md#what-does-sorting-change-within-the-same-layer) found that sorting by activation energy lowered the estimated signal lost during removal in **26 of 26 layers**, under all three selection methods. With joint selection it fell from 17.500% in original order to 11.127% after sorting. This calculation starts from each layer’s own compressed output. It cannot see changes in behavior caused by the initial rounding, including the lost web requests below. Two additional files at the same 2.69B parameters test whether the prediction carries over to actual answers.
+
 ## Does the sorting result survive fresh tests?
 
 We [fixed the layer groups and comparison rules](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) before running the new files. The [new evidence test](reports/cognition.md#can-the-model-request-a-new-record-and-use-it) changes all twelve exhibit names, cards, months and events. The [unaided rule test](reports/cognition.md#which-rule-successes-survive-on-sixteen-new-maps) changes all sixteen maps. These are fresh instances of familiar tasks. The table shows the 24-token direct tests.
 
 | File | Requests /24 | Grounded answers /24 | Web pairs /12 | Reading pairs /12 | Rule sets /48 | Whole maps /16 |
 |---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 24 | 22 | 10 | 10 | 2 | 0 |
 | Trained Q4 | 23 | 22 | 10 | 7 | 29 | 2 |
 | Q3 selected nineteen | 20 | 20 | 8 | 12 | 34 | 6 |
 | Q3 original order | 1 | 1 | 0 | 11 | 33 | 5 |
@@ -29,6 +32,10 @@ We [fixed the layer groups and comparison rules](ACTIVATIONS.md#can-the-nineteen
 | Mixed sort seven | 23 | 21 | 9 | 5 | 20 | 1 |
 
 At the same 24-token deadline the 120B teacher completed **nine of twelve pairs requiring both calls**, with 21 of 24 individual answers correct. All seven student files scored zero pairs. With only the web record missing, the selected file retained seven of the teacher’s ten pairs and solved one the teacher missed. With both records supplied, it retained all ten and added two. With only the card missing, the teacher retrieved it first on all 24 questions and answered 21 correctly. It redundantly fetched the already supplied observation every time. The [action breakdown](reports/cognition.md#which-step-fails-when-the-card-is-missing) separates unneeded calls from wrong answers. With deliberation on the original catalog, the teacher solved 95 of 96 questions without wasted calls.
+
+At the [longer deadline on the new records](reports/cognition.md#how-much-did-the-longer-answer-budget-buy), the teacher made 93 correct decisions on 96 questions, all with the minimum calls. It solved all twelve pairs needing both calls and passed every condition on nine exhibits. Direct answers produced 86 correct decisions and 65 with minimum calls. The two protocols used 25,804 and 1,952 generated tokens respectively. Deliberation and deadline both changed.
+
+The direct teacher solved two complete rule sets. The selected nineteen-layer file solved both and added 32. The [rule table](reports/cognition.md#which-rule-successes-survive-on-sixteen-new-maps) separates this short-answer test from the teacher's longer reasoning mode.
 
 **Layer placement mattered for fetching a missing observation.** With the card supplied, the selected nineteen-layer file solved eight pairs against zero for either random placement. Each pair requires both opposite comparisons, the right record and the exact measurement. It retained seven of the trained file’s ten pairs and gained one. When both sources were missing, it timed out on all 24 questions. No student completed a pair requiring catalog retrieval.
 

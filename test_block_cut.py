@@ -112,3 +112,43 @@ class BlockRemoval(unittest.TestCase):
         plans = [{"cut-energy": {"drop": list(range(b.KEEP, b.COUNT))}}]
         (ids,) = s.coordinates(plans, "cut-energy", "cpu")
         self.assertEqual(ids.tolist(), list(range(b.WIDTH)))
+
+    def test_pair_rebuilds_both_orderings(self):
+        import block_pair as p
+
+        def records(value):
+            return [
+                {
+                    key: {
+                        "drop": list(range(b.KEEP, b.COUNT)),
+                        "fit": value,
+                        "check": 0.01,
+                    }
+                    for key in b.KEYS
+                }
+                for _ in range(b.f.N)
+            ]
+
+        choice = range(1, 20)
+        left, right = records(0.10), records(0.12)
+        data = p.merge(left, right, choice)
+        for i in range(b.f.N):
+            self.assertEqual(data["energy"][i], left[i] if i in choice else right[i])
+            self.assertEqual(data["plain"][i], right[i] if i in choice else left[i])
+        self.assertRaises(ValueError, p.merge, left, right, range(7))
+
+    def test_two_additional_width_controls(self):
+        import block_trial as t
+        import live_reserve as live
+        import paired_files as more
+
+        self.assertEqual(set(more.ORDERS.values()), {"energy", "plain"})
+        self.assertEqual(more.job().marker, b.EXTRA_DONE)
+        self.assertTrue(set(t.FILES).isdisjoint(more.ORDERS))
+        jobs = list(t.jobs()) + list(live.trials((k, "reserve") for k in more.ORDERS))
+        for k in more.ORDERS:
+            self.assertEqual(live.portable_format(k), k)
+            self.assertEqual(t.e.rev.student_file(k), b.path(k))
+            ready = [j for j in jobs if k in j.key]
+            self.assertEqual(len(ready), 5)
+            self.assertTrue(all(b.EXTRA_DONE in j.requires for j in ready))

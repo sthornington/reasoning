@@ -56,14 +56,14 @@ def jobs():
         "block_trial.py",
     )
     for mode in e.pr.MODES:
-        for k in b.KEYS:
+        for k in b.ALL:
             for study, panel in (("records", h), ("rules", r)):
                 yield Work(
                     f"{k}-{study}-{mode}",
                     panel.marker(k, mode),
                     (*cmd, k, study, mode),
                     (
-                        b.DONE,
+                        b.marker(k),
                         h.SNAPSHOT,
                         panel.marker(h.LEAD, mode),
                         panel.marker("teacher", mode),
@@ -73,7 +73,7 @@ def jobs():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=("cpu", *b.KEYS))
+    parser.add_argument("key", choices=("cpu", *b.ALL))
     parser.add_argument("study", nargs="?", choices=("records", "rules"))
     parser.add_argument("mode", nargs="?", choices=e.pr.MODES)
     args = parser.parse_args()

@@ -189,6 +189,7 @@ def plan():
     import bit_map
     import bit_patch
     import block_cpu
+    import block_pair
     import block_response
     import block_trial
     import channel_order
@@ -217,6 +218,7 @@ def plan():
     import order_transfer
     import pair_labels
     import pair_review
+    import paired_files
     import prefix_deploy
     import prefix_effect
     import prefix_fit
@@ -774,6 +776,8 @@ def plan():
                                 for j in trimmed
                                 if not j.key.endswith("-deliberating")
                             )
+                            fixed.append(block_pair.job())
+                            fixed.append(paired_files.job())
                             fixed.append(block_cpu.job())
                             fixed.append(block_cpu.gpu_job())
                             fixed.append(block_response.job())
@@ -834,7 +838,7 @@ def plan():
                             )
                             fixed.extend(
                                 live_reserve.trials(
-                                    (k, "reserve") for k in block_trial.b.KEYS
+                                    (k, "reserve") for k in block_trial.b.ALL
                                 )
                             )
                             fixed.extend(source_trial.long_jobs())

@@ -238,7 +238,7 @@ def live_results():
     reference = live_scores(e.TRAINED, "reserve")[0]
     teacher = live_scores("teacher", "ordinary")[0]
     rows, details = [], []
-    for k, title in {**t.MODELS, **cut.KEYS}.items():
+    for k, title in {**t.MODELS, **cut.ALL}.items():
         if k == "teacher" or not live.path(k, "reserve").exists():
             continue
         actual, data = live_scores(k, "reserve")

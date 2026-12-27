@@ -2269,7 +2269,7 @@ Each of 96 starts requires six answers across two equivalent corrections. The la
 
 ## Does the selected ordering transfer to unfamiliar records and rules?
 
-The [comparison plan](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) fixes the selected nineteen layers and two random groups of nineteen in advance. The Q3 files use the same number of bits in each layer. Mixed sort seven changes both the grouping and the precision. Each budget is in tokens per reply. Direct answers have 24 tokens. Deliberation has 768. Rows appear as the files finish. The later three removal experiments use the same evaluation cases and are exploratory.
+The [comparison plan](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) fixes the selected nineteen layers and two random groups of nineteen in advance. The Q3 files use the same number of bits in each layer. Mixed sort seven changes both the grouping and the precision. Each budget is in tokens per reply. Direct answers have 24 tokens. Deliberation has 768. Rows appear as the files finish. The later removal experiments use the same evaluation cases and are exploratory.
 
 ### Can the model request a new record and use it?
 
@@ -2287,6 +2287,7 @@ The next five columns count complete pairs out of twelve. Web, Catalog and Both 
 | 24 | Q3 random nineteen A | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
 | 24 | Q3 random nineteen B | 1 | 1 | 0 | 12 | 0 | 0 | 0 | 0 |
 | 24 | Mixed sort seven | 23 | 21 | 9 | 5 | 5 | 0 | 0 | 1 |
+| 768 | 120B teacher | 24 | 24 | 12 | 12 | 12 | 9 | 12 | 0 |
 
 ### Which step fails when the card is missing?
 
@@ -2310,6 +2311,24 @@ Each row has 24 questions. The first four counts describe the initial reply. Car
 | 24 | Q3 random nineteen B | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 24 | Mixed sort seven | Catalog and web | 0 | 9 | 12 | 1 | 0 | 0 | 0 |
 | 24 | Mixed sort seven | Catalog | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 768 | 120B teacher | Catalog and web | 24 | 0 | 0 | 0 | 24 | 24 | 24 |
+| 768 | 120B teacher | Catalog | 21 | 0 | 3 | 0 | 21 | 21 | 21 |
+
+### How much did the longer answer budget buy?
+
+Turns count all model replies. Output tokens include intermediate work, commands and final answers as counted by each engine. Tokenizers differ across models. Correct allows extra lookups. Minimal requires exactly the necessary calls. All eight counts exhibits where both comparison directions succeeded with only necessary calls in all four conditions.
+
+| Limit | File | Turns | Output tokens | Correct /96 | Minimal /96 | All eight /12 |
+|---:|---|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 216 | 1,952 | 86 | 65 | 0 |
+| 24 | Trained Q4 | 147 | 1,586 | 42 | 41 | 0 |
+| 24 | Q3 selected nineteen | 116 | 1,569 | 44 | 44 | 0 |
+| 24 | Q3 original order | 119 | 1,263 | 24 | 24 | 0 |
+| 24 | Q3 sort all | 96 | 990 | 24 | 24 | 0 |
+| 24 | Q3 random nineteen A | 96 | 977 | 24 | 24 | 0 |
+| 24 | Q3 random nineteen B | 97 | 1,007 | 25 | 25 | 0 |
+| 24 | Mixed sort seven | 128 | 1,395 | 38 | 38 | 0 |
+| 768 | 120B teacher | 189 | 25,804 | 93 | 93 | 9 |
 
 ### Which rule successes survive on sixteen new maps?
 
@@ -2317,13 +2336,14 @@ Each of 48 starting positions needs six correct answers across two stopping poin
 
 | Limit | File | Answers /288 | Starts /48 | Maps /16 | Cut | Kept | Lost | New | Missed |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 24 | Trained Q4 | 252 | 29 | 2 | 0 | 29 | 0 | 0 | – |
-| 24 | Q3 selected nineteen | 259 | 34 | 6 | 0 | 26 | 3 | 8 | – |
-| 24 | Q3 original order | 261 | 33 | 5 | 0 | 27 | 2 | 6 | – |
-| 24 | Q3 sort all | 248 | 30 | 4 | 0 | 25 | 4 | 5 | – |
-| 24 | Q3 random nineteen A | 252 | 31 | 5 | 0 | 27 | 2 | 4 | – |
-| 24 | Q3 random nineteen B | 239 | 26 | 2 | 0 | 21 | 8 | 5 | – |
-| 24 | Mixed sort seven | 220 | 20 | 1 | 0 | 19 | 10 | 1 | – |
+| 24 | 120B teacher | 150 | 2 | 0 | 0 | – | – | – | – |
+| 24 | Trained Q4 | 252 | 29 | 2 | 0 | 29 | 0 | 0 | 1 |
+| 24 | Q3 selected nineteen | 259 | 34 | 6 | 0 | 26 | 3 | 8 | 0 |
+| 24 | Q3 original order | 261 | 33 | 5 | 0 | 27 | 2 | 6 | 0 |
+| 24 | Q3 sort all | 248 | 30 | 4 | 0 | 25 | 4 | 5 | 0 |
+| 24 | Q3 random nineteen A | 252 | 31 | 5 | 0 | 27 | 2 | 4 | 1 |
+| 24 | Q3 random nineteen B | 239 | 26 | 2 | 0 | 21 | 8 | 5 | 1 |
+| 24 | Mixed sort seven | 220 | 20 | 1 | 0 | 19 | 10 | 1 | 2 |
 
 ### Do the selected nineteen layers beat random placements?
 
@@ -2333,6 +2353,7 @@ Read each row from the named reference to the selected nineteen. The differences
 |---:|---|---|---:|---:|---:|---:|---:|
 | 24 | Web | 120B teacher | 7 | 3 | 1 | -16.67 | -50.00 to +16.67 |
 | 24 | Read only | 120B teacher | 10 | 0 | 2 | +16.67 | +0.00 to +41.67 |
+| 24 | Maps | 120B teacher | 2 | 0 | 32 | +66.67 | +56.25 to +77.08 |
 | 24 | Web | Trained Q4 | 7 | 3 | 1 | -16.67 | -50.00 to +16.67 |
 | 24 | Read only | Trained Q4 | 7 | 0 | 5 | +41.67 | +16.67 to +66.67 |
 | 24 | Maps | Trained Q4 | 26 | 3 | 8 | +10.42 | +0.00 to +22.92 |
@@ -2443,6 +2464,24 @@ The joint selection estimates the energy of the sum of removed contributions, in
 | Joint contributions | 13.118% | 12.660% | 26 | 2 |
 | Isolated contributions | 13.154% | 12.621% | 13 | 0 |
 | Activation energy | 13.168% | 12.613% | 12 | 4 |
+
+### What does sorting change within the same layer?
+
+For each layer compare the original channel order and the order by activation energy. Both start from Q3_K compression of that same layer. Compute removal plans again under each ordering. The check uses the same 64 output coordinates for both. The last rows group the layers by their placement in the deployed parent.
+
+Change is sorted minus original in percentage points. Lower counts layers where the estimated loss from removing groups fell. Each value uses the output of its own uncut quantized layer as the reference. It excludes any damage from quantization itself and cannot predict behavior on its own.
+
+| Layers | Method | Count | Original | Sorted | Change | Lower |
+|---|---|---:|---:|---:|---:|---:|
+| All | Joint contributions | 26 | 17.500% | 11.127% | -6.373 | 26 |
+| All | Isolated contributions | 26 | 17.454% | 11.105% | -6.348 | 26 |
+| All | Activation energy | 26 | 17.449% | 11.105% | -6.344 | 26 |
+| Originally sorted | Joint contributions | 19 | 17.457% | 10.833% | -6.624 | 19 |
+| Originally sorted | Isolated contributions | 19 | 17.421% | 10.808% | -6.613 | 19 |
+| Originally sorted | Activation energy | 19 | 17.424% | 10.807% | -6.617 | 19 |
+| Originally unsorted | Joint contributions | 7 | 17.617% | 11.925% | -5.692 | 7 |
+| Originally unsorted | Isolated contributions | 7 | 17.543% | 11.913% | -5.630 | 7 |
+| Originally unsorted | Activation energy | 7 | 17.517% | 11.913% | -5.603 | 7 |
 
 ### Do the narrower files run on CPU?
 

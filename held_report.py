@@ -12,7 +12,7 @@ from trained_report import overlap
 from width_study import read
 
 Q4 = h.e.TRAINED
-LABELS = {**h.MODELS, **removal.KEYS}
+LABELS = {**h.MODELS, **removal.ALL}
 
 
 def delta(source, candidate, n, group=1):
@@ -46,7 +46,7 @@ def costs(k, limit, phase, mark):
 
 def report():
     tools, changes, rules, selection, resources = [], [], [], [], []
-    catalog = []
+    catalog, usage = [], []
     for mode, limit in h.e.pr.MODES.items():
         seen = {
             k: summary(h.checked(k, mode), h.questions())
@@ -72,6 +72,17 @@ def report():
                 )
             )
             raw = read(h.marker(k, mode))["rows"]
+            usage.append(
+                row(
+                    limit,
+                    LABELS[k],
+                    sum(len(x["actions"]) for x in raw),
+                    f"{sum(y[2] for x in raw for y in x['actions']):,}",
+                    sum(len(v[2]) for v in d.values()),
+                    sum(len(v[3]) for v in d.values()),
+                    len(set.intersection(*(v[-1] for v in d.values()))),
+                )
+            )
             for need in ("both", "catalog"):
                 a = d[need]
                 first = [
@@ -158,7 +169,7 @@ def report():
     out = [
         "## Does the selected ordering transfer to unfamiliar records and rules?",
         "",
-        "The [comparison plan](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) fixes the selected nineteen layers and two random groups of nineteen in advance. The Q3 files use the same number of bits in each layer. Mixed sort seven changes both the grouping and the precision. Each budget is in tokens per reply. Direct answers have 24 tokens. Deliberation has 768. Rows appear as the files finish. The later three removal experiments use the same evaluation cases and are exploratory.",
+        "The [comparison plan](ACTIVATIONS.md#can-the-nineteen-layer-result-predict-behavior-on-new-records-and-maps) fixes the selected nineteen layers and two random groups of nineteen in advance. The Q3 files use the same number of bits in each layer. Mixed sort seven changes both the grouping and the precision. Each budget is in tokens per reply. Direct answers have 24 tokens. Deliberation has 768. Rows appear as the files finish. The later removal experiments use the same evaluation cases and are exploratory.",
         "",
         "### Can the model request a new record and use it?",
         "",
@@ -177,6 +188,14 @@ def report():
         "| Limit | File | Missing | Card | Web | Invalid | Cut | Sufficient | Correct | Minimal |",
         "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|",
         *catalog,
+        "",
+        "### How much did the longer answer budget buy?",
+        "",
+        "Turns count all model replies. Output tokens include intermediate work, commands and final answers as counted by each engine. Tokenizers differ across models. Correct allows extra lookups. Minimal requires exactly the necessary calls. All eight counts exhibits where both comparison directions succeeded with only necessary calls in all four conditions.",
+        "",
+        "| Limit | File | Turns | Output tokens | Correct /96 | Minimal /96 | All eight /12 |",
+        "|---:|---|---:|---:|---:|---:|---:|",
+        *usage,
         "",
     ]
     if rules:

@@ -3,6 +3,7 @@
 from statistics import mean
 
 import block_cpu as cpu
+import block_pair as paired
 import block_response as causal
 from followups import row
 from width_study import read
@@ -87,6 +88,49 @@ def small():
         "| File | Runtime | Answers /24 | Starts /4 | Cut | Same as batched GPU | Same as single CPU |",
         "|---|---|---:|---:|---:|---:|---:|",
         *table,
+        "",
+    ]
+
+
+def orders():
+    if not paired.DONE.is_file():
+        return []
+    groups = paired.checked()
+    layers = set(b.o.checked(b.SOURCE)["sorted_layers"])
+    all_layers = set(range(b.f.N))
+    rows = []
+    for label, ids in (
+        ("All", all_layers),
+        ("Originally sorted", layers),
+        ("Originally unsorted", all_layers - layers),
+    ):
+        for k, title in b.KEYS.items():
+            a, z = (
+                [groups[arm][i][k]["check"] * 100 for i in sorted(ids)]
+                for arm in paired.ORDERS
+            )
+            delta = [y - x for x, y in zip(a, z, strict=True)]
+            rows.append(
+                row(
+                    label,
+                    title,
+                    len(ids),
+                    f"{mean(a):.3f}%",
+                    f"{mean(z):.3f}%",
+                    f"{mean(delta):+.3f}",
+                    sum(q < 0 for q in delta),
+                )
+            )
+    return [
+        "### What does sorting change within the same layer?",
+        "",
+        "For each layer compare the original channel order and the order by activation energy. Both start from Q3_K compression of that same layer. Compute removal plans again under each ordering. The check uses the same 64 output coordinates for both. The last rows group the layers by their placement in the deployed parent.",
+        "",
+        "Change is sorted minus original in percentage points. Lower counts layers where the estimated loss from removing groups fell. Each value uses the output of its own uncut quantized layer as the reference. It excludes any damage from quantization itself and cannot predict behavior on its own.",
+        "",
+        "| Layers | Method | Count | Original | Sorted | Change | Lower |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *rows,
         "",
     ]
 
@@ -181,6 +225,7 @@ def report():
         "|---|---:|---:|---:|---:|",
         *rows,
         "",
+        *orders(),
         *cpu_runs(),
         *small(),
         *intervention(),

@@ -26,12 +26,21 @@ KEYS = {
     "cut-isolated": "Isolated contributions",
     "cut-energy": "Activation energy",
 }
+CONTROLS = {"cut-before": "Joint, original order", "cut-after": "Joint, sort all"}
+ALL = {**KEYS, **CONTROLS}
+EXTRA_DONE = BASE / "ordered-files.json"
+
+
+def marker(k):
+    return EXTRA_DONE if k in CONTROLS else DONE
+
+
 SAVED = (f.PAD - WIDTH) * 3 * f.HIDDEN * f.N
 BYTES = (COUNT - KEEP) * f.N * f.HIDDEN * (2 * 144 + f.BLOCK_BYTES)
 
 
 def path(k):
-    if k not in KEYS:
+    if k not in ALL:
         raise ValueError("Invalid packed deletion")
     return o.t.FOLDER / (k + ".gguf")
 
@@ -255,6 +264,10 @@ def export(g, parent, cfg, records, k):
 
 
 def checked(k):
+    if k in CONTROLS:
+        import paired_files
+
+        return paired_files.checked(k)
     data = read(DONE)
     cfg = spec()
     validate(data["records"])
