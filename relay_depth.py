@@ -24,6 +24,7 @@ STUDY = {
     "depth_rollback_map": (7390661, 12, (2, 4, 5, 6)),
     "depth_rollback_rep": (7390662, 16, (2, 4, 5, 6)),
     "depth_rollback_test": (7390663, 32, (2, 4, 5, 6)),
+    "depth_suffix": (6018163, 24, (5, 6)),
 }
 
 

@@ -71,6 +71,10 @@ def table(rng, keys, values, arrow):
 @lru_cache(maxsize=len(DESIGN))
 def panel(split):
     """Within a family the three low bits vary input alphabet, box and output map."""
+    if split == "suffix_change":
+        from route_suffix import trials
+
+        return trials()
     if split == "distance" or split.startswith("depth_"):
         from relay_depth import generate
 

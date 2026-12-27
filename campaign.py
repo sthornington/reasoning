@@ -214,6 +214,9 @@ def plan():
     from route_memory import jobs as memory_jobs
     from route_projection import jobs as projection_jobs
     from route_rollback import job as rollback_job
+    from route_suffix import ARMS as SUFFIX_ARMS
+    from route_suffix import FMT as SUFFIX_FORMAT
+    from route_suffix import job as suffix_job
     from stop_map import job as boundary_scan
     from stop_study import job as boundary_test
     from subtraction import jobs as sub_tasks
@@ -390,9 +393,13 @@ def plan():
                             fixed.append(rollback_job())
                         blocks = list(compact_jobs(seed, PATH_EDITS))
                         fixed.extend(j for j in blocks if j.key.startswith(early))
+                        if seed == SEEDS[0]:
+                            fixed.extend(suffix_job(arm) for arm in SUFFIX_ARMS)
                         fixed.extend(
                             j for j in depth_runs if j.key.endswith(later_depth)
                         )
+                        if seed == SEEDS[0]:
+                            fixed.extend(suffix_job(arm, SUFFIX_FORMAT) for arm in SUFFIX_ARMS)
                         fixed.extend(projection_jobs(seed))
                         fixed.extend(
                             j
@@ -403,6 +410,8 @@ def plan():
                             fixed.append(capped_job())
                         fixed.extend(memory_runs)
                         fixed.extend(memory_jobs(seed))
+                        if seed == SEEDS[0]:
+                            fixed.append(suffix_job("teacher"))
                         fixed.append(argument_scan(seed))
                         fixed.extend(j for j in blocks if not j.key.startswith(early))
                         fixed.extend(
