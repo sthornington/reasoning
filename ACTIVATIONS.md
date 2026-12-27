@@ -711,3 +711,23 @@ Compare reloaded Q4 exports with the 1.96B starting model on routing, supplied e
 The four individual scores did a poor job of predicting the joint result on the first eight pairs. Keep the positions selected above fixed. Test all three groups again on another 16 pairs from seed 976247. At the same input, add the four individual changes to the smaller model’s raw logits. Recompute probabilities and the full counterfactual score once on this prediction. Compare that result with adding the four improvements in the score itself and with the observed joint restoration. If the joint score departs from the logit prediction, the nonlinear scoring rule alone cannot explain the mismatch. Also report the total variation between their distributions, since they could have similar scores while favoring different answers.
 
 Reverse the substitution. Replace only the same four blocks in the 3.22B model with the corresponding narrowed blocks, evaluated on the state they receive. Compare the change in response to the original 3.22B model. Check original predictions and both weight fingerprints after removing the hooks. This exploratory follow-up leaves the four training arms unchanged.
+
+## Can sorting change what survives quantization?
+
+Reorder the internal channels of each of the 26 gated feed-forward layers in the 3.43B student. This is a direct weight edit without Theta. A permutation preserves linear separability because it simply renames coordinates. The opportunity comes from a constraint of the deployed quantizer. Adjacent channels share limited precision. Changing which channels share a scale can change how well we represent the same computation.
+
+Apply the same permutation to the 9,216 rows of the gate and up matrices, the columns of the down matrix and its calibration vector. The elementwise gate commutes with a permutation. Multiplication by the reindexed output projection cancels the permutation. Check the inverse on the source arrays and compare the original and reindexed feed-forward outputs on two seeded vectors per layer in double precision. Require relative error below 1e-10. The test uses decoded BF16 weights and does not establish exact behavior on the serving hardware.
+
+Run `./run-ffn-order` after the aligned export. Reproduce the starting Q2_K down bytes in every layer using the same calibration values and local quantizer. Move the already compressed gate and up rows without re-encoding them. Regenerate the down projection from BF16. Reload each export, verify the three moved tensors in each layer and compare all other tensors with aligned Q2. Reject any change in file size.
+
+| Ordering | What gets grouped together |
+|---|---|
+| Activation energy | Rank by mean squared activation at the input to the down projection, largest first. |
+| Weight profiles | Recursively split on the most variable of 32 log RMS output bands until groups contain 16 channels. |
+| Dispersed energy | Distribute successive ranks across blocks, giving each group of 16 one channel from each sixteenth of the energy ranking. This follow-up was added after inspecting the first five layers. |
+| Random units | Use one fixed random permutation per layer. |
+| Whole blocks | Move 256-channel blocks intact. Inverting the block order must recover the original compressed down bytes exactly. |
+
+For diagnostics, average the percentage change in mean squared weight error across layers. Also weight each channel’s error by its observed mean squared activation. This diagonal approximation leaves out correlations between channels. A reduction can coexist with worse reasoning.
+
+Run `CUDA_VISIBLE_DEVICES="" python3 bit_cpu.py --ordered` on the same tokenized questions as the earlier single-user test. Compare both the repeated and new families against the original Q2 order. The main queue separately scores tool use, reasoning and games against the same files and the 120B reference where available. A better score at fixed size can guide later compression. Sorting alone removes zero parameters.

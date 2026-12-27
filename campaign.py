@@ -192,6 +192,7 @@ def plan():
     import deadline_extension
     import drift_fit
     import entry_rule
+    import ffn_order
     import interchange_export
     import interchange_fit
     import live_reserve
@@ -600,6 +601,7 @@ def plan():
                             fixed.append(prefix_fit.job())
                             fixed.extend(prefix_deploy.jobs(("paired",)))
                             fixed.append(logic_teacher.job())
+                            fixed.append(ffn_order.job())
                             fixed.append(prefix_interactions.job())
                             logic = list(logic_deploy.jobs())
                             early_logic = {
@@ -615,11 +617,26 @@ def plan():
                                 for j in storage
                                 if j.key.startswith("precision-direct-")
                             )
-                            fixed.extend(j for j in logic if j.key in early_logic)
-                            fixed.extend(
+                            prefix_controls = list(
                                 prefix_deploy.jobs(
                                     k for k in prefix_fit.ARMS if k != "paired"
                                 )
+                            )
+                            fixed.extend(
+                                j
+                                for j in prefix_controls
+                                if not j.key.startswith("live-")
+                            )
+                            policies = list(live_reserve.precision_jobs())
+                            ordering = {
+                                f"live-{arm}-{mode}"
+                                for arm in ("wide", "aligned", *bit_deploy.SORTED)
+                                for mode in live_reserve.MODES
+                            }
+                            fixed.extend(j for j in policies if j.key in ordering)
+                            fixed.extend(j for j in logic if j.key in early_logic)
+                            fixed.extend(
+                                j for j in prefix_controls if j.key.startswith("live-")
                             )
                             fixed.extend(
                                 j
@@ -639,7 +656,7 @@ def plan():
                                 and j.key != baseline_long
                             )
                             fixed.extend(long_routes.jobs())
-                            fixed.extend(live_reserve.precision_jobs())
+                            fixed.extend(j for j in policies if j.key not in ordering)
                             fixed.extend(j for j in logic if j.key not in early_logic)
                             fixed.extend(deadline_extension.jobs())
                             budget_files = {

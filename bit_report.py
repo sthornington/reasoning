@@ -1,6 +1,7 @@
 """Aggregate-only report of the fixed-storage precision study."""
 
 import bit_deploy as d
+import ffn_order_report
 import reasoning_guard as guard
 import trace_deploy as trace
 from followups import row, wins
@@ -46,6 +47,8 @@ def mapping():
 def direct():
     measured = []
     changes = []
+    sorted_changes = []
+    aligned = None
     baseline = None
     for arm, title in d.ARMS.items():
         key = d.key(arm)
@@ -79,6 +82,10 @@ def direct():
             baseline = metrics
         elif baseline is not None:
             changes.append(row(title, *trace.transfer_counts(baseline, metrics)))
+        if arm == "aligned":
+            aligned = metrics
+        elif arm in d.SORTED and aligned is not None:
+            sorted_changes.append(row(title, *trace.transfer_counts(aligned, metrics)))
     if not measured:
         return []
     out = [
@@ -98,6 +105,15 @@ def direct():
             "| File | Routes kept | Lost | New | Reading kept | Lost | New | Original kept | Lost | New | Compact kept | Lost | New | Pairs kept | Lost | New |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             *changes,
+            "",
+        ]
+    if sorted_changes:
+        out += [
+            "At the same file size, which successes did each ordering keep from aligned Q2? The two random controls show what changes when individual units move or whole blocks move together.",
+            "",
+            "| Ordering | Routes kept | Lost | New | Reading kept | Lost | New | Original kept | Lost | New | Compact kept | Lost | New | Pairs kept | Lost | New |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *sorted_changes,
             "",
         ]
     return out
@@ -186,6 +202,7 @@ def report():
         f"The [full-width test](ACTIVATIONS.md#can-a-full-width-model-retain-more-intelligence-at-the-same-file-size) keeps all 3.43B parameters under the {d.b.BUDGET:,}-byte limit set by the narrower Q4 file. Calibration recorded {calib['positions']:,} training positions across 182 projections. Aligned and shuffled importance vectors each give a {low:,}-byte file. Both use Q2_K for the projections and Q4_K for the tied embedding. Four Q4_K feed-forward outputs add {4 * d.patch.UPGRADE:,} bytes. Only completed tests appear below.",
         "",
         *mapping(),
+        *ffn_order_report.report(),
         *direct(),
         *long_scores(),
     ]

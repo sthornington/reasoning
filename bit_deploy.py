@@ -6,6 +6,7 @@ import bit_calibrate as b
 import bit_export as e
 import bit_map as m
 import bit_patch as patch
+import ffn_order as order
 import portable_reasoning as pr
 import precision_trial as trial
 import route_interactive as tool
@@ -14,6 +15,7 @@ from relay_study import protocol
 from route_suffix import FINAL
 from width_study import read
 
+SORTED = {"order-" + arm: arm for arm in order.ARMS}
 ARMS = {
     "wide": "3.43B Q4 reference",
     "aligned": "Aligned Q2",
@@ -21,6 +23,7 @@ ARMS = {
     "random": "Four random",
     "weak": "Four weak",
     "shuffled": "Shuffled Q2",
+    **{k: order.ARMS[v] for k, v in SORTED.items()},
 }
 
 
@@ -31,6 +34,8 @@ def key(arm):
 
 
 def fmt(arm):
+    if arm in SORTED:
+        return order.fmt(SORTED[arm])
     return FMT if arm == "wide" else key(arm)
 
 
@@ -38,7 +43,10 @@ def config(arm):
     info = pr.export_info(b.SOURCE, fmt(arm))
     if info["source"] != b.spec()["source"]:
         raise ValueError("Changed wide reference")
-    if arm in m.EDITS:
+    if arm in SORTED:
+        if order.checked(SORTED[arm]) != info:
+            raise ValueError("Changed channel order")
+    elif arm in m.EDITS:
         if read(patch.DONE)[arm] != info or patch.checked(arm) != info:
             raise ValueError("Invalid mixed file")
     elif arm in b.KINDS:
@@ -72,7 +80,9 @@ def jobs():
     for arm in ARMS:
         marker = tool.done(key(arm))
         ready = (
-            patch.DONE
+            order.path(SORTED[arm]).with_suffix(".json")
+            if arm in SORTED
+            else patch.DONE
             if arm in m.EDITS
             else e.DONE
             if arm in b.KINDS

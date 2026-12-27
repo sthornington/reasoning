@@ -1020,7 +1020,7 @@ Teacher counts pairs or games solved by the 120B model. The next six columns fol
 | 1.96B Q4 | Grid rule | 3 | 0 | 0 | 0 | 0 | 2 | 1 | 0 |
 | 1.96B Q4 | Switch game | 24 | 0 | 0 | 0 | 0 | 2 | 22 | 0 |
 
-Under a fixed policy, how many successes of each starting file did the smaller file keep, lose or add? The 1.96B model starts from 3.22B. The precision edits all start from the same 3.43B model.
+Under a fixed policy, how many successes of each starting file did the next file keep, lose or add? The 1.96B model starts from 3.22B. We compare each channel ordering with the 3.43B Q4 reference and the aligned Q2 file at identical storage.
 
 | Source | File | Policy | Pairs kept | Lost | New | Games kept | Lost | New |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -1045,6 +1045,24 @@ Replacing one projection at a time improved this margin at 11 of 26 sites on the
 | Four weak | 22, 16, 0, 12 | +0.0000 | -0.0765 | 4 | 0 | +0.0026 | -0.0194 | 11 | 0 |
 
 These tests decode the stored weights into BF16 and use the native model for computation. Replacing layer outputs and replacing the weights gave identical aggregate measurements. We verified both rollbacks. The deployed runtime uses its own arithmetic. First-token predictions alone cannot establish task success.
+
+### Does sorting feed-forward weights help?
+
+Each of the 26 layers has 9,216 intermediate channels. We moved the matching gate and up rows, down columns and calibration entries together. Every inverse permutation restored the source weights. We reproduced every original Q2 down projection byte for byte before testing a new order. See the [ordering protocol](ACTIVATIONS.md#can-sorting-change-what-survives-quantization).
+
+Output error is the largest relative difference on two test vectors per layer before quantization, computed in double precision. The next columns average the per-layer changes in down-projection mean squared weight error versus aligned Q2. The second measure weights each channel by its observed mean squared activation. Lower counts layers where this weighted error fell. It ignores correlations between channels and cannot tell us how many answers survive.
+
+| Ordering | Bytes | Output error | Weight error Δ | Activity-weighted Δ | Lower /26 |
+|---|---:|---:|---:|---:|---:|
+| Activation energy | 1,228,004,352 | 6.70e-16 | -4.18% | +15.61% | 0 |
+| Weight profiles | 1,228,004,352 | 6.71e-16 | -1.48% | -1.14% | 23 |
+| Dispersed energy | 1,228,004,352 | 7.42e-16 | +2.28% | -4.35% | 24 |
+| Random units | 1,228,004,352 | 6.77e-16 | +1.79% | -3.52% | 23 |
+| Whole blocks | 1,228,004,352 | 3.99e-16 | 0.00% | 0.00% | 0 |
+
+Activation energy groups the most active units. Weight profiles groups columns with similar magnitudes across 32 output bands. Dispersed energy distributes activation ranks across 16-channel groups and was added after inspecting early layer errors. The controls shuffle individual units or move intact groups of 256. The latter must preserve quantized down weights exactly after undoing the shuffle.
+
+All files retain the same 3.43B parameters and the same storage cost as aligned Q2. Compare completed answers, losses and gains at that size in the [single-user tests](#do-precision-choices-survive-a-single-user-export).
 
 ### Reasoning under the same 768-token cap
 
@@ -1076,6 +1094,9 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | repeat | Four random | 1,254,546,432 | 7 | 8 | 180 | 8 | 0 | 0 | 0 | 8 |
 | repeat | Shuffled Q2 | 1,228,004,352 | – | 11 | 176 | 11 | 0 | 1 | 0 | 10 |
 | repeat | 3.43B Q4 reference | 2,146,507,680 | – | 39 | 180 | 39 | 2 | 18 | 2 | 19 |
+| fresh | Aligned Q2 | 1,228,004,352 | – | 12 | 180 | 12 | 0 | 0 | 0 | 12 |
+| fresh | Four mapped | 1,254,546,432 | – | 18 | 180 | 18 | 0 | 0 | 0 | 18 |
+| fresh | Four weak | 1,254,546,432 | – | 13 | 180 | 13 | 0 | 0 | 0 | 13 |
 
 How often did two or three different correct answers follow a change to one instruction? Each group varies either the starting letter at a fixed depth or the depth at a fixed start. Every group has three distinct answers. A constant guess cannot get two right. Passing this check alone cannot rule out guessing or shortcuts.
 
@@ -1087,6 +1108,9 @@ How often did two or three different correct answers follow a change to one inst
 | repeat | Four random | 0 | 0 | 0 | 0 |
 | repeat | Shuffled Q2 | 1 | 0 | 0 | 0 |
 | repeat | 3.43B Q4 reference | 7 | 2 | 8 | 0 |
+| fresh | Aligned Q2 | 1 | 0 | 0 | 0 |
+| fresh | Four mapped | 3 | 0 | 0 | 0 |
+| fresh | Four weak | 2 | 0 | 0 | 0 |
 
 Kept, lost and new count exact finished replies when moving from the first file to the second. The exploratory 95% interval resamples 20 whole families 2,000 times. Random and weak have exactly the same storage cost as mapped.
 
@@ -1098,6 +1122,8 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | repeat | Shuffled Q2 | Aligned Q2 | 4 | 7 | 6 | -0.56 | -5.00 to +3.33 |
 | repeat | 3.43B Q4 reference | Aligned Q2 | 4 | 35 | 6 | -16.11 | -22.22 to -10.00 |
 | repeat | 3.43B Q4 reference | Four mapped | 7 | 32 | 11 | -11.67 | -17.22 to -6.67 |
+| fresh | Aligned Q2 | Four mapped | 12 | 0 | 6 | +3.33 | +1.11 to +5.56 |
+| fresh | Four weak | Four mapped | 12 | 1 | 6 | +2.78 | +0.00 to +5.56 |
 
 Which Q4 answers survived lower precision? Only examples solved by the full Q4 file count here. The last two columns compare against aligned Q2 on that subset. The depth breakdown is exploratory.
 
@@ -1349,6 +1375,35 @@ Does the paired fit on selected layers improve on each control? The gain uses th
 | ordinary | -0.02 | 6 | -0.14 to +0.09 |
 | weak | -0.20 | 6 | -0.44 to +0.03 |
 | random | -0.10 | 5 | -0.25 to +0.05 |
+
+### What survives the conditional update after Q4 export?
+
+Each short test compares against the original 1.96B Q4 export. Read supplies both records. Search requires the model to choose the records independently.
+
+| Update | Test | Prior | After | Kept | Lost | New |
+|---|---|---:|---:|---:|---:|---:|
+| paired | Routes | 12 | 7 | 7 | 5 | 0 |
+| paired | Read | 3 | 3 | 3 | 0 | 0 |
+| paired | Search | 0 | 0 | 0 | 0 | 0 |
+| paired | Search with example | 0 | 0 | 0 | 0 | 0 |
+| paired | Short pairs | 2 | 2 | 1 | 1 | 1 |
+
+Both exports use the live deadline on the 112 pairs and 24 games. Missed counts successes of the 120B teacher the edited file lost. Seconds cover generation calls. GPU memory sums model, compute and cache buffers.
+
+| Update | Bytes | Pairs kept | Lost | New | Missed | Games kept | Lost | New | Missed | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| paired | 1,255,136,160 | 3 | 6 | 6 | 86 | 0 | 0 | 0 | 24 | 256.0 | 3,097 |
+
+| Update | Skill | Kept | Lost | New | Missed | Teacher solved and lost | Teacher solved and gained |
+|---|---|---:|---:|---:|---:|---:|---:|
+| paired | Arithmetic | 0 | 0 | 0 | 16 | 0 | 0 |
+| paired | Ordering | 0 | 1 | 0 | 16 | 1 | 0 |
+| paired | Coordinates | 3 | 4 | 5 | 8 | 4 | 5 |
+| paired | Corrections | 0 | 1 | 1 | 15 | 1 | 1 |
+| paired | Logic | 0 | 0 | 0 | 14 | 0 | 0 |
+| paired | Riddles | 0 | 0 | 0 | 14 | 0 | 0 |
+| paired | Grid rule | 0 | 0 | 0 | 3 | 0 | 0 |
+| paired | Switch game | 0 | 0 | 0 | 24 | 0 | 0 |
 
 ### Does a printed answer drive the final decision?
 

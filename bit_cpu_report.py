@@ -79,7 +79,7 @@ def report():
     reference = None
     for part in study.PARTS:
         trials = {}
-        for arm in study.ORDER:
+        for arm in (*study.ORDER, *d.SORTED):
             dest = study.path(arm, part)
             if not dest.is_file():
                 continue
@@ -120,6 +120,9 @@ def report():
             ("shuffled", "aligned"),
             ("wide", "aligned"),
             ("wide", "mapped"),
+            *(("aligned", k) for k in d.SORTED),
+            ("order-random", "order-energy"),
+            ("order-energy", "order-spread"),
         ):
             if {before, after} <= trials.keys():
                 changes.append(

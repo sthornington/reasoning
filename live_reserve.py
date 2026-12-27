@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from functools import lru_cache
 
 import answer_reserve as reserve
+import ffn_order
 import logic_patch
 import portable_reasoning as pr
 import prefix_fit
@@ -40,6 +41,7 @@ PRECISION = {
     "random": "3.43B random",
     "weak": "3.43B weak",
     "shuffled": "3.43B shuffled Q2",
+    **{"order-" + k: "3.43B Q2 " + v for k, v in ffn_order.ARMS.items()},
 }
 LABELS.update(PRECISION)
 STUDENTS.update(dict.fromkeys(PRECISION, name("wide")))
@@ -56,6 +58,8 @@ STUDENTS.update({k: prefix_fit.name(arm) for k, arm in PREFIX.items()})
 def portable_format(role):
     if role not in STUDENTS:
         raise ValueError("Unknown portable checkpoint")
+    if role.startswith("order-"):
+        return ffn_order.fmt(role.removeprefix("order-"))
     return "budget-" + role if role in PRECISION and role != "wide" else FMT
 
 

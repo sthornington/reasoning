@@ -2,6 +2,14 @@
 
 With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost 59 of 67 successful reasoning pairs. The smaller file gained one new pair. Game wins fell from 23 of 24 to zero. The 120B teacher solved 95 pairs. The 3.22B student matched 64 of them and the 1.96B student matched nine.
 
+## Does the way we group weights matter?
+
+We [reordered the 9,216 feed-forward channels in each of 26 layers](reports/cognition.md#does-sorting-feed-forward-weights-help) of the 3.43B model directly, without Theta. All five orders passed the inverse and pre-compression output checks. A permutation by itself preserves linear separability. What changes is which weights share the same quantization scale.
+
+Grouping the most active channels together **increased** activity-weighted reconstruction error by 15.61% on average. Distributing them across groups reduced it by 4.35%, with improvements in 24 of 26 layers. Shuffling units at random reduced it by 3.52%. With one random seed and no measured benefit to reasoning established, the difference between those two results is exploratory.
+
+All five files occupy 1,228,004,352 bytes each. The 42.8% reduction from the 2,146,507,680-byte Q4 reference comes from compression. Sorting saves no additional space. The question is whether it preserves [more of the original answers](reports/cognition.md#do-precision-choices-survive-a-single-user-export) at that size.
+
 ## What survived the 1.96B cut in live use?
 
 The smaller Q4 file kept eight of the larger student’s 67 successful pairs and gained one coordinate pair. It lost 59 pairs, including 56 the teacher also solved. The change in overall pair accuracy was −51.79 percentage points. The exploratory 95% interval from 2,000 resamples of the 112 pairs was −61.61 to −41.96 points. These fresh questions were generated separately from the previous replay. The two panels had the same total scores but different losses and gains.
@@ -47,6 +55,8 @@ The restored blocks increase model size. We then [trained four fixed-size edits]
 | Paired on random layers | 0.11733 | 0.02031 | 16 | 6 |
 
 The paired update on selected layers moved predictions closer to the larger model on all 16 pairs. On nine of them the error in responding to a changed premise did not improve. None of the four updates showed a clear improvement in that error, and the selected layers showed no advantage over either control. This is a test of how the model uses supplied partial work. The separate deployment tests measure independent generation.
+
+We [reloaded the paired edit in Q4](reports/cognition.md#what-survives-the-conditional-update-after-q4-export). At the same deadline, both versions solved nine of 112 pairs and won zero games. The edit kept only three of the original nine pairs, lost six and gained six. It still missed 86 of the teacher’s 95 successes. On the short tool test it lost five of the original 12 successful routes and gained none.
 
 ## What changed in the live test?
 

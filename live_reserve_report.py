@@ -198,6 +198,7 @@ def report():
     for role, ref in [
         ("small", "core"),
         *((a, "wide") for a in study.PRECISION if a != "wide"),
+        *((a, "aligned") for a in study.PRECISION if a.startswith("order-")),
     ]:
         for mode in study.MODES:
             if (ref, mode) not in successful or (role, mode) not in successful:
@@ -224,7 +225,7 @@ def report():
     if retention:
         out.extend(
             [
-                "Under a fixed policy, how many successes of each starting file did the smaller file keep, lose or add? The 1.96B model starts from 3.22B. The precision edits all start from the same 3.43B model.",
+                "Under a fixed policy, how many successes of each starting file did the next file keep, lose or add? The 1.96B model starts from 3.22B. We compare each channel ordering with the 3.43B Q4 reference and the aligned Q2 file at identical storage.",
                 "",
                 "| Source | File | Policy | Pairs kept | Lost | New | Games kept | Lost | New |",
                 "|---|---|---|---:|---:|---:|---:|---:|---:|",
