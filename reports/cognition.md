@@ -99,6 +99,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | 120B | 0 | 0 | – | – | – | 0 |
 | Grid rule | 120B | 14 | 6 | – | – | – | 0 |
 | Switch game | 120B | 0 | 0 | – | – | – | 0 |
+| Arithmetic | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ordering | 2.45B transplant · 1917 | 5 | 1 | 7 | 0 | 0 | 0 |
+| Coordinates | 2.45B transplant · 1917 | 3 | 1 | 19 | 8 | 0 | 0 |
+| Corrections | 2.45B transplant · 1917 | 19 | 4 | 9 | 2 | 4 | 0 |
+| Logic | 2.45B transplant · 1917 | 0 | 0 | 4 | 1 | 0 | 0 |
+| Riddles | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Grid rule | 2.45B transplant · 1917 | 8 | 4 | 6 | 2 | 0 | 0 |
+| Switch game | 2.45B transplant · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Deliberating reasoning
 
@@ -120,6 +128,7 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 | Model | Mode | First test | Two tests | Finished | Correct | Cut |
 |---|---|---:|---:|---:|---:|---:|
 | 120B | direct | 24 | 24 | 24 | 0 | 0 |
+| 2.45B transplant · 1917 | direct | 24 | 24 | 24 | 0 | 0 |
 | 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
 
 ### Did the model give the wrong answer or miss the format?
@@ -129,6 +138,7 @@ These four outcomes divide the 224 individual replies. A plausible shape means a
 | Model | Mode | Correct | Wrong in expected form | Other form | Cut | Tokens |
 |---|---|---:|---:|---:|---:|---:|
 | 120B | direct | 68 | 156 | 0 | 0 | 998 |
+| 2.45B transplant · 1917 | direct | 35 | 157 | 32 | 0 | 785 |
 | 120B | deliberating | 197 | 2 | 0 | 25 | 85493 |
 
 ### Which reasoning successes depend on the response mode?
@@ -201,6 +211,14 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 
 | Model | Mode | Skill | Compared with | Kept | Lost | Gained | Lost from teacher |
 |---|---|---|---|---:|---:|---:|---:|
+| Transplant · BF16 · GPU | direct | Arithmetic | Native | 0 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Ordering | Native | 1 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Coordinates | Native | 1 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Corrections | Native | 4 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Logic | Native | 0 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Riddles | Native | 0 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Grid rule | Native | 4 | 0 | 0 | 0 |
+| Transplant · BF16 · GPU | direct | Switch game | Native | 0 | 0 | 0 | 0 |
 | Transplant · Q4_K_M · GPU | direct | Arithmetic | BF16 | 0 | 0 | 0 | 0 |
 | Transplant · Q4_K_M · GPU | direct | Ordering | BF16 | 0 | 1 | 0 | 1 |
 | Transplant · Q4_K_M · GPU | direct | Coordinates | BF16 | 0 | 1 | 0 | 1 |
@@ -222,15 +240,19 @@ Lost counts pairs the student missed against the teacher in each mode. These tes
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | New wording | Starting model · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
 | New wording | Key, exchange · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
+| New wording | Key, ordinary · 1917 | 192/192 | 96/96 | 24/24 | 0 | 0 | – | – |
 | Three steps | Starting model · 1917 | 122/128 | 58/64 | 13/16 | 0 | 0 | – | – |
 | Three steps | Key, exchange · 1917 | 122/128 | 58/64 | 11/16 | 2 | 0 | – | – |
+| Three steps | Key, ordinary · 1917 | 127/128 | 63/64 | 15/16 | 0 | 0 | – | – |
 
 Each comparison counts complete pairs gained or lost by X against Y. The 95% interval resamples whole families 2,000 times.
 
 | Seed | Panel | X | Y | Gained | Lost | Net pp | 95% interval |
 |---|---|---|---|---:|---:|---:|---|
 | 1917 | New wording | Key, exchange | Starting model | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | New wording | Key, exchange | Key, ordinary | 0 | 0 | +0.00 | +0.00 to +0.00 |
 | 1917 | Three steps | Key, exchange | Starting model | 4 | 4 | +0.00 | -6.25 to +7.81 |
+| 1917 | Three steps | Key, exchange | Key, ordinary | 1 | 6 | -7.81 | -15.62 to -1.56 |
 
 ### What moves when the intermediate state changes?
 
@@ -246,6 +268,8 @@ We select the strongest signed effect and the remaining effect closest to zero o
 | Starting model · 1917 | weak | 22 | +18.082 | +18.080 | +18.088 | -0.009 | -0.02 to +0.00 | 0 |
 | Key, exchange · 1917 | selected | 16 | +3.485 | +1.947 | +1.222 | +0.726 | +0.35 to +1.09 | 10 |
 | Key, exchange · 1917 | weak | 22 | +3.485 | +3.491 | +3.492 | -0.001 | -0.01 to +0.01 | 0 |
+| Key, ordinary · 1917 | selected | 16 | +18.947 | +18.931 | +18.929 | +0.002 | -0.01 to +0.01 | 0 |
+| Key, ordinary · 1917 | weak | 22 | +18.947 | +18.950 | +18.961 | -0.011 | -0.02 to +0.00 | 0 |
 
 | Discovery seed | Layer | Effect |
 |---|---:|---:|
@@ -258,6 +282,46 @@ We select the strongest signed effect and the remaining effect closest to zero o
 | 1917 | 22 | +0.001 |
 
 The fits edit query and value weights in the same six layers. Each training batch contains two eight-prompt families. Exchange moves the intermediate states in one family and trains against the answer for the resulting combination. Ordinary training presents the same labels without moving states. Same box changes the donor alphabet but preserves the intermediate answer. The weak site changes only the layer of the exchange. Key uses answers from the generator. The teacher fits use the same prompts with single-letter replies from both modes, including errors. [Protocol and checks](ACTIVATIONS.md).
+
+### Can the model stop after the requested number of steps?
+
+This follow-up uses 24 fresh sets of six tables because the original two-step test was at ceiling. We show the same tables for all three depths. Change the starting letter and the requested number of steps independently. Right counts exact replies out of 72 per depth. All requires all three starts on a set. Lost counts sets solved by the teacher and missed by the student.
+
+Each stage has three unique letters. Other start means the response belongs to the requested stage but to a different route. Early and Late mean a letter on the correct route at an earlier or later stage. Both means a different route and stage. Outside includes other replies. Cut counts unfinished replies. These are properties of the final letters. They do not identify how the answer was computed.
+
+| Model | Mode | Steps | Right | All /24 | Other start | Early | Late | Both | Outside | Cut | Lost, direct | Lost, deliberating |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Starting model · 1917 | direct | 2 | 33 | 4 | 0 | 39 | 0 | 0 | 0 | 0 | – | – |
+| Starting model · 1917 | direct | 4 | 1 | 0 | 0 | 71 | 0 | 0 | 0 | 0 | – | – |
+| Starting model · 1917 | direct | 6 | 2 | 0 | 4 | 66 | 0 | 0 | 0 | 0 | – | – |
+| Key, exchange · 1917 | direct | 2 | 51 | 10 | 0 | 19 | 2 | 0 | 0 | 0 | – | – |
+| Key, exchange · 1917 | direct | 4 | 0 | 0 | 0 | 72 | 0 | 0 | 0 | 0 | – | – |
+| Key, exchange · 1917 | direct | 6 | 4 | 0 | 4 | 64 | 0 | 0 | 0 | 0 | – | – |
+| Key, ordinary · 1917 | direct | 2 | 48 | 9 | 0 | 24 | 0 | 0 | 0 | 0 | – | – |
+| Key, ordinary · 1917 | direct | 4 | 0 | 0 | 0 | 72 | 0 | 0 | 0 | 0 | – | – |
+| Key, ordinary · 1917 | direct | 6 | 0 | 0 | 0 | 72 | 0 | 0 | 0 | 0 | – | – |
+
+Changes compare complete sets at a fixed depth. The 95% intervals resample whole sets 2,000 times. An identical score on these sets does not establish equivalence.
+
+| Seed | X | Y | Steps | Gained | Lost | Net pp | 95% interval |
+|---|---|---|---:|---:|---:|---:|---|
+| 1917 | Key, exchange | Key, ordinary | 2 | 4 | 3 | +4.17 | -16.67 to +25.00 |
+| 1917 | Key, exchange | Key, ordinary | 4 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Key, exchange | Key, ordinary | 6 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Key, exchange | Starting model | 2 | 7 | 1 | +25.00 | +4.17 to +45.83 |
+| 1917 | Key, exchange | Starting model | 4 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Key, exchange | Starting model | 6 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Key, ordinary | Starting model | 2 | 5 | 0 | +20.83 | +8.33 to +37.50 |
+| 1917 | Key, ordinary | Starting model | 4 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| 1917 | Key, ordinary | Starting model | 6 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+
+### Does revisiting six layers help complete the route?
+
+Change just the requested step count. At the last prompt token, replace the residual update across six layers with the update from the altered prompt. Measure how far the preference shifts from the original answer toward the other answer. Repeat with only the starting letter changed. Use all six ordered switches per factor, holding the other factor fixed. The strongest mean step effect on 12 separate sets picks a window for replication on 16 new sets. The second seed keeps the first choice.
+
+Repeat adds a second pass with one quarter of the residual update. Full repeats at normal strength. Boost scales the original update of each layer by 1.25 without revisiting. Repeated passes use 32 layer visits and the other conditions use 26. Each visit has its own cache. These are the same weights throughout. The generation comparison reuses the development questions where early stopping was observed.
+
+Measurements are pending.
 
 ## Can the student infer the untested button?
 

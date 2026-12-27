@@ -316,3 +316,13 @@ Train rank-eight updates to query and value projections in six layers surroundin
 * Remove all activation interventions, merge into the existing tensors, verify unchanged parameter count and byte size, restore the source fingerprint and replay the scan on a separately loaded copy. Test direct answers in new wording and on new three-step problems without intervention. Check earlier logic, maths, puzzles, games and matched research tools separately.
 
 The two-step test reached its ceiling before training. Add a separate depth test with six maps and queries at two, four and six steps on the same families. Freeze it before evaluating these new questions. Report every depth separately. The original study remains unchanged.
+
+## Which layers carry the requested step count?
+
+Each problem contains six random three-letter permutations. The seven stages have disjoint alphabets. Change only the starting letter or only the step count. The development panel asks for steps two, four and six. Record early and late responses on the right route, the wrong route at the right stage and failures of both. Also count decisions requiring all three starts to be correct.
+
+On 12 new discovery sets, swap the change accumulated at the last token across six consecutive layers. Subtract the input to that window from its output for a donor query. Add the result to the recipient’s input at that position. Leave earlier positions alone. Contrast the original answer with the donor answer in logits before and after. Repeat for both alternative depths and both alternative starts. Check the same swap at the first position and require exact recovery without hooks.
+
+Compare windows starting at layers 4, 10 and 16. Select by the largest mean shift toward the other depth’s answer. Test the frozen choice on 16 independent sets. Test a full or quarter-strength second pass through each window and a 25% increase in each original residual update. Verify separate cache entries for repeated visits. Check the source weights and predictions after restoring the ordinary execution plan. The generation comparison uses the same 24 development sets that exposed early stops. This changes computation at inference while leaving parameter count fixed.
+
+Reserve new sets for the 120B teacher and its students. The training panel has 32 sets with three starts at each of steps two, four and six. The held-out comparison has 24 sets with new wording, including an untrained request for step five. Validate all chains with an independent solver and exclude these sets from the window selection.

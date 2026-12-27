@@ -171,6 +171,7 @@ def plan():
     from condition_study import teacher_job as condition_teacher
     from conditional_swap import jobs as swap_jobs
     from conditional_width import jobs as conditional_jobs
+    from depth_exchange import job as depth_visits
     from dispatch_cues import job as cues_job
     from dispatch_portable import jobs as deploy_lookups
     from dispatch_study import edits as evidence_edits
@@ -200,6 +201,7 @@ def plan():
     from reasoning_guard import models as guard_models
     from redistribute import LARGER
     from redistribute import jobs as protection_tasks
+    from relay_depth import jobs as relay_depths
     from relay_study import ARMS as RELAYS
     from relay_study import edited as relay
     from relay_study import mapping_jobs as relay_maps
@@ -352,7 +354,9 @@ def plan():
                         fixed.extend(j for j in controls if j.key.startswith(early))
                         fixed.extend(relay_maps(seed))
                         fixed.extend(relay_training(seed, keys=True))
+                        fixed.extend(relay_depths(seed))
                         fixed.append(reasoning_job(first_checks[0]))
+                        fixed.append(depth_visits(seed))
                         fixed.append(path_job(seed))
                         relay_runs = list(relay_training(seed, keys=False))
                         fixed.extend(

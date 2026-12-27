@@ -71,6 +71,10 @@ def table(rng, keys, values, arrow):
 @lru_cache(maxsize=len(DESIGN))
 def panel(split):
     """Within a family the three low bits vary input alphabet, box and output map."""
+    if split == "distance" or split.startswith("depth_"):
+        from relay_depth import generate
+
+        return tuple(generate(split))
     seed, count = DESIGN[split]
     rng = random.Random(seed)
     trials = []
@@ -188,6 +192,7 @@ def collect(engine, name, fp, split, mode):
 
 
 def teacher(engine=None):
+    from relay_depth import run as depth
     from teach_large import LargeTeacher
 
     if engine is None:
@@ -200,6 +205,7 @@ def teacher(engine=None):
                 collect(engine, "teacher", fp, split, mode)
     finally:
         engine.thinking = False
+    depth("teacher", engine)
     write(
         ROOT / "teacher/complete.json",
         {"model": fp, "splits": list(map(protocol, ("fit", *TESTS)))},

@@ -4,7 +4,13 @@ The full vocabulary update produced 338 correct decisions out of 384. This was 2
 
 Compared with the starting student, [this update](reports/policy.md#what-does-deliberating-supervision-add-at-fixed-student-size) gained 34 decisions and lost 17. The change was +4.43 percentage points, with a project bootstrap interval of −0.26 to +9.38. [Earlier tests](reports/policy.md#which-earlier-successes-survive-the-training-update) show 21 routing successes lost and three gained. The update still fails the preservation goal.
 
-The [two-step reasoning study](reports/cognition.md#can-the-student-carry-a-result-into-a-second-step) has a ceiling problem. The starting student solved every two-step test pair and 58 of 64 three-step pairs. The strongest of seven tested layers showed a small repeatable change in preference when we moved intermediate states across problems. None of the 128 comparisons reversed preference. A follow-up will ask about different depths on the same six tables.
+## Where does the student stop following a route?
+
+The [two-step reasoning study](reports/cognition.md#can-the-student-carry-a-result-into-a-second-step) has a ceiling problem. The starting student solved every two-step test pair and 58 of 64 three-step pairs. With answer keys, ordinary training solved 63 three-step pairs. Training with exchanged states solved 58, gaining one and losing six against ordinary training.
+
+The [activation test](reports/cognition.md#what-moves-when-the-intermediate-state-changes) went the other way. The layer 16 exchange reversed the preferred letter in ten of 128 comparisons after training with exchanged states and none after ordinary training. The clean preference for the correct letter was much weaker after the exchange training. The stronger sensitivity did not translate into better answers.
+
+On [six tables with different stopping points](reports/cognition.md#can-the-model-stop-after-the-requested-number-of-steps), the starting model answered 33 of 72 two-step questions correctly. On the four-step questions, it gave one correct reply and 71 replies from earlier on the correct route. On six steps it was correct twice. Neither answer-key edit solved a full set of three starts at four or six steps. We will test whether [revisiting six layers](reports/cognition.md#does-revisiting-six-layers-help-complete-the-route) helps carry the computation further. These are single-seed development results.
 
 ## What did the first four-action fits teach us?
 

@@ -236,4 +236,232 @@ def results():
         "The fits edit query and value weights in the same six layers. Each training batch contains two eight-prompt families. Exchange moves the intermediate states in one family and trains against the answer for the resulting combination. Ordinary training presents the same labels without moving states. Same box changes the donor alphabet but preserves the intermediate answer. The weak site changes only the layer of the exchange. Key uses answers from the generator. The teacher fits use the same prompts with single-letter replies from both modes, including errors. [Protocol and checks](ACTIVATIONS.md).",
         "",
     ]
+    return out + depth_results() + visit_results()
+
+
+def depth_scores(rows, split="distance"):
+    """Partition all replies using disjoint alphabets for each intermediate step."""
+    import re
+
+    from relay_depth import STUDY
+
+    _, count, levels = STUDY[split]
+    output = {k: [set(), set(), 0, 0, 0, 0, 0, 0] for k in levels}
+    tables = {}
+    for q, r in zip(panel(split), rows, strict=True):
+        family, depth, j = map(int, q.uid.split("-")[-3:])
+        if q.uid != r["uid"]:
+            raise ValueError("Incorrect depth alignment")
+        edges = dict(re.findall(r"([A-Z]) -> ([A-Z])", q.prefix))
+        route = [re.search(r"(?:Start at|Begin on) ([A-Z])\.", q.prompt)[1]]
+        for _ in range(6):
+            route.append(edges[route[-1]])
+        known = tables.setdefault(family, q.prefix)
+        valid = set(edges) | set(edges.values())
+        if (
+            len(valid) != 21
+            or known != q.prefix
+            or q.gold != route[depth]
+            or q.gold not in q.options
+        ):
+            raise ValueError("Bad depth fixture")
+        item = output[depth]
+        answer = r["answer"]
+        if not r["done"]:
+            item[7] += 1
+        elif answer == q.gold:
+            item[0].add((family, j))
+        elif answer in set(q.options):
+            item[2] += 1
+        elif answer in route:
+            item[3 if route.index(answer) < depth else 4] += 1
+        elif answer in valid:
+            item[5] += 1
+        else:
+            item[6] += 1
+    for item in output.values():
+        item[1].update(
+            f for f in range(count) if all((f, j) in item[0] for j in range(3))
+        )
+        if len(item[0]) + sum(item[2:]) != count * 3:
+            raise ValueError("Incomplete depth panel")
+    return output
+
+
+def depth_results():
+    from relay_depth import COUNT, LEVELS, SPLIT, done
+
+    rows, changes = [], []
+    data = {}
+    models = [("teacher", "120B", m) for m in MODES]
+    for seed in SEEDS:
+        models.extend(
+            (name, f"{title} · {seed}", "direct")
+            for name, title in candidates(seed).items()
+        )
+    for name, title, mode in models:
+        marker = done(name)
+        if not marker.is_file():
+            continue
+        identity = (
+            path_for("teacher").name
+            if name == "teacher"
+            else read(LAB / name / "export.json")["digest"]
+        )
+        if read(marker) != {"model": identity, "protocol": protocol(SPLIT)}:
+            raise ValueError("Mismatched depth checkpoint")
+        active = depth_scores(
+            check(read(path(name, SPLIT, mode)), identity, SPLIT, mode)
+        )
+        data[name, mode] = active
+        for steps, (answers, groups, *errors) in active.items():
+            missing = [
+                len(data["teacher", m][steps][1] - groups)
+                if ("teacher", m) in data and name != "teacher"
+                else "–"
+                for m in MODES
+            ]
+            rows.append(
+                row(title, mode, steps, len(answers), len(groups), *errors, *missing)
+            )
+    for seed in SEEDS:
+        titles = candidates(seed)
+        for a, b in [
+            ("key", "keyplain"),
+            ("key", None),
+            ("keyplain", None),
+            ("cross", "plain"),
+            ("cross", None),
+            ("cross", "quick"),
+            ("cross", "sham"),
+            ("cross", "weak"),
+        ]:
+            x = edited(seed, a)
+            y = edited(seed, b) if b else source(seed)
+            if (x, "direct") not in data or (y, "direct") not in data:
+                continue
+            for steps in LEVELS:
+                first, second = [data[n, "direct"][steps][1] for n in (x, y)]
+                vals = [100 * ((i in first) - (i in second)) for i in range(COUNT)]
+                changes.append(
+                    row(
+                        seed,
+                        titles[x],
+                        titles[y],
+                        steps,
+                        len(first - second),
+                        len(second - first),
+                        f"{mean(vals):+.2f}",
+                        interval(vals),
+                    )
+                )
+    out = [
+        "### Can the model stop after the requested number of steps?",
+        "",
+        "This follow-up uses 24 fresh sets of six tables because the original two-step test was at ceiling. We show the same tables for all three depths. Change the starting letter and the requested number of steps independently. Right counts exact replies out of 72 per depth. All requires all three starts on a set. Lost counts sets solved by the teacher and missed by the student.",
+        "",
+        "Each stage has three unique letters. Other start means the response belongs to the requested stage but to a different route. Early and Late mean a letter on the correct route at an earlier or later stage. Both means a different route and stage. Outside includes other replies. Cut counts unfinished replies. These are properties of the final letters. They do not identify how the answer was computed.",
+        "",
+    ]
+    if rows:
+        out += [
+            "| Model | Mode | Steps | Right | All /24 | Other start | Early | Late | Both | Outside | Cut | Lost, direct | Lost, deliberating |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *rows,
+            "",
+        ]
+    if changes:
+        out += [
+            "Changes compare complete sets at a fixed depth. The 95% intervals resample whole sets 2,000 times. An identical score on these sets does not establish equivalence.",
+            "",
+            "| Seed | X | Y | Steps | Gained | Lost | Net pp | 95% interval |",
+            "|---|---|---|---:|---:|---:|---:|---|",
+            *changes,
+            "",
+        ]
+    return out
+
+
+def visit_results():
+    from depth_exchange import ARMS, SPAN, STARTS, checked, directory, info, name
+    from relay_depth import LEVELS, SPLIT
+
+    out = [
+        "### Does revisiting six layers help complete the route?",
+        "",
+        "Change just the requested step count. At the last prompt token, replace the residual update across six layers with the update from the altered prompt. Measure how far the preference shifts from the original answer toward the other answer. Repeat with only the starting letter changed. Use all six ordered switches per factor, holding the other factor fixed. The strongest mean step effect on 12 separate sets picks a window for replication on 16 new sets. The second seed keeps the first choice.",
+        "",
+        "Repeat adds a second pass with one quarter of the residual update. Full repeats at normal strength. Boost scales the original update of each layer by 1.25 without revisiting. Repeated passes use 32 layer visits and the other conditions use 26. Each visit has its own cache. These are the same weights throughout. The generation comparison reuses the development questions where early stopping was observed.",
+        "",
+    ]
+    scans = []
+    summary = []
+    for seed in SEEDS:
+        folder = directory(seed)
+        if not (folder / "scan.json").is_file():
+            continue
+        state = checked(seed)
+        for start in STARTS:
+            k = str(start)
+            discovery = state["discovery"][k]
+            rep = state["replication"][k]
+            scans.append(
+                row(
+                    seed,
+                    f"{start}–{start + SPAN - 1}",
+                    "Yes" if start == state["window"] else "No",
+                    f"{mean(discovery['depth']):+.3f}",
+                    f"{mean(rep['depth']):+.3f}",
+                    interval(rep["depth"]),
+                    f"{mean(rep['start']):+.3f}",
+                    interval(rep["start"]),
+                )
+            )
+        if not (folder / "complete.json").is_file():
+            continue
+        if read(folder / "complete.json") != info(seed):
+            raise ValueError("Stale loop run")
+
+        def load(n, fp=state["info"]["model"]):
+            return depth_scores(
+                check(read(path(n, SPLIT, "direct")), fp, SPLIT, "direct")
+            )
+
+        base = load(source(seed))
+        for start in STARTS:
+            for arm in ARMS:
+                values = load(name(seed, start, arm))
+                for depth in LEVELS:
+                    hit, all3, _, early, late, *_ = values[depth]
+                    ref = base[depth][1]
+                    summary.append(
+                        row(
+                            seed,
+                            start,
+                            arm,
+                            depth,
+                            len(hit),
+                            len(all3),
+                            early,
+                            late,
+                            len(all3 - ref),
+                            len(ref - all3),
+                        )
+                    )
+    if scans:
+        out += [
+            "| Seed | Window | Chosen | Step discovery | Step repeat | 95% interval | Start repeat | 95% interval |",
+            "|---|---|---|---:|---:|---:|---:|---:|",
+            *scans,
+            "",
+        ]
+    if summary:
+        out += [
+            "| Seed | First layer | Layout | Steps | Right /72 | All /24 | Early | Late | Sets gained | Sets lost |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *summary,
+            "",
+        ]
+    if not scans:
+        out += ["Measurements are pending.", ""]
     return out
