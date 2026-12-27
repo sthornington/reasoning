@@ -6,9 +6,13 @@ With the same answer deadline, reducing the Q4 file from 2.14 GB to 1.26 GB cost
 
 We [reordered the 9,216 feed-forward channels in each of 26 layers](reports/cognition.md#does-sorting-feed-forward-weights-help) of the 3.43B model directly, without Theta. All five orders passed the inverse and pre-compression output checks. A permutation by itself preserves linear separability. What changes is which weights share the same quantization scale.
 
-Grouping the most active channels together **increased** activity-weighted reconstruction error by 15.61% on average. Distributing them across groups reduced it by 4.35%, with improvements in 24 of 26 layers. Shuffling units at random reduced it by 3.52%. With one random seed and no measured benefit to reasoning established, the difference between those two results is exploratory.
+Grouping the most active channels together **increased** activity-weighted reconstruction error by 15.61% on average. Distributing them across groups reduced it by 4.35%, with improvements in 24 of 26 layers. Shuffling units at random reduced it by 3.52%. The small difference between those two reductions is exploratory. We used one random seed.
 
 All five files occupy 1,228,004,352 bytes each. The 42.8% reduction from the 2,146,507,680-byte Q4 reference comes from compression. Sorting saves no additional space. The question is whether it preserves [more of the original answers](reports/cognition.md#do-precision-choices-survive-a-single-user-export) at that size.
+
+**The first answer test went in the opposite direction from the error measure.** On 180 repeated short routes, grouping by activation energy improved exact replies from 10 to 18. It kept six, lost four and added 12. All 18 were six-step questions. It solved no complete group of three starts. Of the 39 successes of the Q4 reference, aligned Q2 kept four and the energy order kept 11. The latter still lost 28 Q4 successes. This is a three-token CPU test on reused development families. It cannot establish general reasoning gains or match the teacher’s deliberation budget.
+
+The [next test](ACTIVATIONS.md#should-every-layer-use-the-same-ordering) lets each layer choose an order using the response to one changed clue. Controls target the overall output or shuffle the choices across layers.
 
 ## What survived the 1.96B cut in live use?
 

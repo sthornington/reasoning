@@ -165,12 +165,15 @@ def run_one(client, arm, part):
     return rows
 
 
-def run(ordered=False):
+def run(ordered=False, selected=False):
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         raise ValueError("Run with GPU access disabled")
     BASE.mkdir(parents=True, exist_ok=True)
-    arms = tuple(d.SORTED) if ordered else ORDER
-    guard = "order.lock" if ordered else "run.lock"
+    arms, guard = ORDER, "run.lock"
+    if ordered:
+        arms, guard = tuple(d.SORTED), "order.lock"
+    elif selected:
+        arms, guard = tuple(d.SELECTED), "selection.lock"
     with (BASE / guard).open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         for part in PARTS:
@@ -207,10 +210,12 @@ def run(ordered=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tokenize", action="store_true")
-    parser.add_argument("--ordered", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--tokenize", action="store_true")
+    mode.add_argument("--ordered", action="store_true")
+    mode.add_argument("--selected", action="store_true")
     args = parser.parse_args()
     if args.tokenize:
         build_tokens()
     else:
-        run(args.ordered)
+        run(args.ordered, args.selected)

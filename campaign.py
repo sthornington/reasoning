@@ -193,6 +193,7 @@ def plan():
     import drift_fit
     import entry_rule
     import ffn_order
+    import ffn_response
     import interchange_export
     import interchange_fit
     import live_reserve
@@ -603,6 +604,7 @@ def plan():
                             fixed.append(logic_teacher.job())
                             fixed.append(ffn_order.job())
                             fixed.append(prefix_interactions.job())
+                            fixed.append(ffn_response.job())
                             logic = list(logic_deploy.jobs())
                             early_logic = {
                                 j.key
@@ -630,7 +632,12 @@ def plan():
                             policies = list(live_reserve.precision_jobs())
                             ordering = {
                                 f"live-{arm}-{mode}"
-                                for arm in ("wide", "aligned", *bit_deploy.SORTED)
+                                for arm in (
+                                    "wide",
+                                    "aligned",
+                                    *bit_deploy.SORTED,
+                                    *bit_deploy.SELECTED,
+                                )
                                 for mode in live_reserve.MODES
                             }
                             fixed.extend(j for j in policies if j.key in ordering)

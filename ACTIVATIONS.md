@@ -731,3 +731,17 @@ Run `./run-ffn-order` after the aligned export. Reproduce the starting Q2_K down
 For diagnostics, average the percentage change in mean squared weight error across layers. Also weight each channel’s error by its observed mean squared activation. This diagonal approximation leaves out correlations between channels. A reduction can coexist with worse reasoning.
 
 Run `CUDA_VISIBLE_DEVICES="" python3 bit_cpu.py --ordered` on the same tokenized questions as the earlier single-user test. Compare both the repeated and new families against the original Q2 order. The main queue separately scores tool use, reasoning and games against the same files and the 120B reference where available. A better score at fixed size can guide later compression. Sorting alone removes zero parameters.
+
+### Should every layer use the same ordering?
+
+Use `./torch-run ffn_response.py` after verifying the five uniform orders. Start with the same discovery triples used in the projection test. In the aligned Q2 model, capture inputs to every feed-forward down projection at the position that predicts the first answer token. Decode candidate weights to BF16 and undo each permutation. Verify that the gate and up rows match the reference and that the intact-block control recovers the aligned down projection exactly. Keep those checks separate from runtime rounding effects.
+
+Measure each candidate’s difference from the BF16 down projection on the same input, including interactions between channels. Use three policies.
+
+1. In each layer choose the smallest mean squared error after subtracting each starting-letter triple’s mean output error. This measures distortion of the response to a changed premise.
+2. Choose the smallest error without centering, preserving the overall output.
+3. Shuffle the first policy’s choices among layers with seed 145325. Keep the count of each ordering identical.
+
+The original aligned order is an option in every layer and wins exact ties. Freeze all choices before measuring the other 20 families. These are replication families previously used to evaluate other methods. Test the three joint interventions and compare all first-token logits against applying the corresponding changes to the physical weights in the original channel order. Check both rollbacks. Copy all three linked tensors for each selected layer into the deployment, verify every tensor on reload and reject any change in total file size.
+
+Use `CUDA_VISIBLE_DEVICES="" python3 bit_cpu.py --selected` for the independently exported files. Track individual successes lost and gained and how many groups handle all three starting letters. The separate tool, game and long-answer comparisons use the same settings as the uniform orders.

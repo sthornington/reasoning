@@ -1094,6 +1094,7 @@ The deployed GGUF files run on three CPU cores, one request at a time. First cou
 | repeat | Four random | 1,254,546,432 | 7 | 8 | 180 | 8 | 0 | 0 | 0 | 8 |
 | repeat | Shuffled Q2 | 1,228,004,352 | – | 11 | 176 | 11 | 0 | 1 | 0 | 10 |
 | repeat | 3.43B Q4 reference | 2,146,507,680 | – | 39 | 180 | 39 | 2 | 18 | 2 | 19 |
+| repeat | Activation energy | 1,228,004,352 | – | 18 | 180 | 18 | 0 | 0 | 0 | 18 |
 | fresh | Aligned Q2 | 1,228,004,352 | – | 12 | 180 | 12 | 0 | 0 | 0 | 12 |
 | fresh | Four mapped | 1,254,546,432 | – | 18 | 180 | 18 | 0 | 0 | 0 | 18 |
 | fresh | Four weak | 1,254,546,432 | – | 13 | 180 | 13 | 0 | 0 | 0 | 13 |
@@ -1108,6 +1109,7 @@ How often did two or three different correct answers follow a change to one inst
 | repeat | Four random | 0 | 0 | 0 | 0 |
 | repeat | Shuffled Q2 | 1 | 0 | 0 | 0 |
 | repeat | 3.43B Q4 reference | 7 | 2 | 8 | 0 |
+| repeat | Activation energy | 2 | 0 | 0 | 0 |
 | fresh | Aligned Q2 | 1 | 0 | 0 | 0 |
 | fresh | Four mapped | 3 | 0 | 0 | 0 |
 | fresh | Four weak | 2 | 0 | 0 | 0 |
@@ -1122,6 +1124,7 @@ Kept, lost and new count exact finished replies when moving from the first file 
 | repeat | Shuffled Q2 | Aligned Q2 | 4 | 7 | 6 | -0.56 | -5.00 to +3.33 |
 | repeat | 3.43B Q4 reference | Aligned Q2 | 4 | 35 | 6 | -16.11 | -22.22 to -10.00 |
 | repeat | 3.43B Q4 reference | Four mapped | 7 | 32 | 11 | -11.67 | -17.22 to -6.67 |
+| repeat | Aligned Q2 | Activation energy | 6 | 4 | 12 | +4.44 | +0.56 to +8.33 |
 | fresh | Aligned Q2 | Four mapped | 12 | 0 | 6 | +3.33 | +1.11 to +5.56 |
 | fresh | Four weak | Four mapped | 12 | 1 | 6 | +2.78 | +0.00 to +5.56 |
 
@@ -1134,6 +1137,7 @@ Which Q4 answers survived lower precision? Only examples solved by the full Q4 f
 | repeat | Four weak | 39 | 6 | 1 | 0 | 5 | 2 | 0 |
 | repeat | Four random | 39 | 3 | 0 | 0 | 3 | 0 | 1 |
 | repeat | Shuffled Q2 | 39 | 5 | 0 | 0 | 5 | 3 | 2 |
+| repeat | Activation energy | 39 | 11 | 0 | 0 | 11 | 8 | 1 |
 
 ## Why do logic decisions still fail?
 

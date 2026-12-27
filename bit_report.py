@@ -84,7 +84,7 @@ def direct():
             changes.append(row(title, *trace.transfer_counts(baseline, metrics)))
         if arm == "aligned":
             aligned = metrics
-        elif arm in d.SORTED and aligned is not None:
+        elif arm.startswith("order-") and aligned is not None:
             sorted_changes.append(row(title, *trace.transfer_counts(aligned, metrics)))
     if not measured:
         return []
@@ -203,6 +203,7 @@ def report():
         "",
         *mapping(),
         *ffn_order_report.report(),
+        *ffn_order_report.response(),
         *direct(),
         *long_scores(),
     ]
