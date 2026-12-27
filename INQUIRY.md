@@ -1,10 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-The strongest route result so far came from varying the training examples. The 2.45B student solved 273 of 288 questions in one pass and 276 with six extra layer visits. The deliberating 120B teacher solved all 288. On the same 24 independent research tasks, changing the tool instructions moved the one-pass student from zero to 18 correct decisions without changing a weight. It failed all 112 unrelated reasoning pairs in deliberation mode. We have evidence of narrow transfer and serious failures outside the trained task.
+The strongest route result so far survived a 1.55 GB export. The 2.45B student solved 271 of 288 routes in Q4, against 273 in native BF16 and 288 for the deliberating 120B teacher. The research result did not survive. With shorter tool instructions and a final-answer example, the exported student made three correct decisions out of 24, down from 18 before export. The native student also failed all 112 unrelated question pairs in deliberation mode. These results do not justify a larger training rental.
 
 ## Can the student learn when to stop following a chain?
 
-Each question asks the model to follow a sequence of letter substitutions up to a specified step. The starting student solved 116. Training query and value projections at layers 4–9 gave 237. Training layers 16–21 on the same labels gave 135. Our activation intervention had identified the later layers as most responsive to a change of step count. That response was a poor guide to where training would help most.
+Each question asks the model to follow a sequence of letter substitutions up to a specified step. The starting student solved 116. With the same six layers visited again at quarter strength, the best native fit reached 276. Its ordinary one-pass result was 273. Training query and value projections at layers 4–9 gave 237. Training layers 16–21 on the same labels gave 135. Our activation intervention had identified the later layers as most responsive to a change of step count. That response was a poor guide to where training would help most.
 
 Two more fits kept the same 288 teacher letters and the same 72 updates. For one of three passes over each example, both varied the letter names and shuffled the entries within each table. One also advanced the starting point by one step and asked for one fewer substitution. This exposed it to odd stops, including step five. The other kept the original requests for two, four and six, and did better on five without practicing it.
 
@@ -45,6 +45,20 @@ The relabeled fit had already issued every correct lookup for 48 fictional stati
 
 We then [let the models call both tools themselves](reports/policy.md#can-shorter-instructions-help-the-model-use-both-tools-on-its-own). With the shorter instructions and the example, the native relabeled fit retrieved both records in all 24 cases and got 18 decisions right. The starting student got 17 right. The edited model kept all 17 successes and gained one. Both solved six complete exhibits out of 12. The matrix restoration scored 17. The large gain came from changing the wording. These are development cases, and the new wording changes multiple phrases.
 
+The direct teacher had its own wording failure. With the shorter instructions it retrieved the catalog card on every case but never obtained the right measurement. In 11 cases with the example, the second lookup repeated the same card. These are the [matched interactive runs](reports/policy.md#can-shorter-instructions-help-the-model-use-both-tools-on-its-own), holding the example and evidence fixed. Each column counts 24 decisions.
+
+| Model | Original instructions | Shorter instructions | Both records found, shorter | Records supplied, shorter |
+|---|---:|---:|---:|---:|
+| 120B direct | 17 | 0 | 0 | 18 |
+| Starting student, native | 4 | 17 | 22 | 18 |
+| Relabeled fit, native | 0 | 18 | 24 | 18 |
+| Starting student, Q4 on GPU | 4 | 11 | 15 | 18 |
+| Relabeled fit, Q4 on GPU | 0 | 3 | 4 | 18 |
+
+The earlier teacher reference scored 16 under the original instructions. In the replay it retained all 16 and gained one. The three native students reproduced their original decisions by success and failure. Even allowing [four attempts with different instructions](reports/policy.md#which-answers-survive-every-wording), the relabeled native student solved only 11 of the 17 decisions the teacher could solve. Its Q4 export solved five of those 17. Neither model’s best prompt is a reliable measure of preserved ability.
+
+With the shorter instructions and example, the relabeled Q4 file retrieved all 24 cards but only four correct measurements. It retained three of its native model’s 18 correct decisions and gained none. Both scored 18 with the records supplied. This comparison changes runtime and precision together. A matched BF16 GGUF control is queued to separate them.
+
 ### What did the original early edit lose?
 
 **The broader checks show regressions.** On [unrelated reasoning tasks](reports/cognition.md#does-reasoning-survive-standalone-deployment), the early Q4 edit kept five of the starting Q4 student’s nine direct-mode successes out of 112 pairs. It lost four and gained one. It won one interactive game out of 24. The direct teacher solved 19 pairs and the deliberating teacher solved 96.
@@ -57,7 +71,7 @@ The portable Q4 file also lost five of the starting Q4 student’s seven indepen
 
 The [starting student in Q3](reports/policy.md#transfer-to-public-research-tools) found both sources on 22 of 24 cases. It matched the direct teacher at 16 correct decisions, but kept only nine of the teacher’s successes. Each solved both inequalities for five exhibits. **None of those five exhibits overlapped.** Compared with the starting Q4 file, wrong field counts on the first tool call fell from 16 to one. With evidence supplied, both files scored 17. The Q3 route edit then lost six independent successes and gained none against the starting Q3 file.
 
-Both 1.10 GB Q2_K files failed all 24 independent research tasks on CPU. Neither completed a correct second lookup. Given both records, the starting Q2 file made ten correct decisions and the original early edit made two. The relabeled fit was outside this Q2 comparison.
+Both 1.10 GB Q2_K files failed all 24 independent research tasks on CPU. Neither completed a correct second lookup. On routes the starting Q2 file scored 28 of 288 and the early edit scored 145. Given both records, the starting Q2 file made ten correct decisions and the original early edit made two. The relabeled fit was outside this Q2 comparison.
 
 With the longer deliberation prompt, the early BF16 edit solved five of 112 unaided pairs, all on coordinates. It kept four of the starting student’s ten successes and gained one. It missed 91 of the teacher’s 96 successes and won none of the teacher’s 24 games. Fewer replies hit the token limit (55 of 224, down from 65), so counting timeouts alone would miss the regression.
 

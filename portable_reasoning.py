@@ -258,6 +258,7 @@ def variants():
     from depth_fit import model
 
     yield model(SEEDS[0], "weak"), "Early route edit"
+    yield model(SEEDS[0], "weakpermuted"), "Relabeled route edit"
     for arm in ("joint", "mentor", "path", "thin"):
         yield (
             compact(SEEDS[0], arm),
@@ -308,7 +309,7 @@ def jobs():
             for fmt in formats(name, mode):
                 marker = destination(name, fmt, False) / (mode + "-complete.json")
                 source_check = (
-                    suffix_done("weak", SUFFIX_FORMAT)
+                    suffix_done(name.rsplit("_", 1)[1], SUFFIX_FORMAT)
                     if name.startswith("stepfit_")
                     else DEPLOY / name / fmt / "complete.json"
                 )

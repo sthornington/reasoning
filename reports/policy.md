@@ -1034,6 +1034,14 @@ Missing means a bare correct verb. Extra means the correct verb followed by mult
 | Highest score | Compact | No | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
 | Highest score | Compact | Yes | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
 | Highest score | Compact | Yes | WEB | 24 | 0 | 0 | 0 | 0 | 0 | 24 | 12 |
+| 120B direct | Original | No | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 10 | 2 |
+| 120B direct | Original | No | WEB | 10 | 0 | 0 | 0 | 0 | 14 | 10 | 2 |
+| 120B direct | Original | Yes | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 20 | 9 |
+| 120B direct | Original | Yes | WEB | 20 | 0 | 0 | 0 | 0 | 4 | 20 | 9 |
+| 120B direct | Compact | No | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120B direct | Compact | No | WEB | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| 120B direct | Compact | Yes | FACT | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120B direct | Compact | Yes | WEB | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
 
 Gained / lost individual successes after the stated change. The instruction and example columns describe the resulting prompt.
 
@@ -1051,27 +1059,86 @@ Gained / lost individual successes after the stated change. The instruction and 
 | Highest score | Use compact | Compact | No | 24 / 0 | 0 / 0 |
 | Highest score | Add example | Compact | Yes | 0 / 0 | 0 / 0 |
 | Highest score | Use compact | Compact | Yes | 24 / 0 | 0 / 0 |
+| 120B direct | Add example | Original | Yes | 0 / 0 | 10 / 0 |
+| 120B direct | Use compact | Compact | No | 0 / 0 | 0 / 10 |
+| 120B direct | Add example | Compact | Yes | 0 / 0 | 0 / 0 |
+| 120B direct | Use compact | Compact | Yes | 0 / 0 | 0 / 20 |
 
 ### Can shorter instructions help the model use both tools on its own?
 
-In this [interactive replay](ACTIVATIONS.md#can-clearer-instructions-restore-autonomous-evidence-use), the student must request the two sources itself. Both counts tasks with both correct records. Correct requires the decision and both citations. Supplied bypasses retrieval. Pairs requires both comparisons correct on an exhibit. There are 24 decisions and 12 pairs. This uses the same development cases that motivated the test.
+In this [interactive replay](ACTIVATIONS.md#can-clearer-instructions-restore-autonomous-evidence-use), the student must request the two sources itself. Repeat counts a second identical catalog card after a correct first request. Both counts tasks with both correct records. Correct requires the decision and both citations. Supplied bypasses retrieval. Pairs requires both comparisons correct on an exhibit. There are 24 decisions and 12 pairs. This uses the same development cases that motivated the test.
 
 Plain omits the example of the final answer. Gained and Lost compare with the same model under Original with the example. Kept, Missed and Pairs kept compare with the direct teacher using identical instructions. A dash indicates that the matching reference is pending.
 
-| Model | Instructions | Example | Both | Correct | Pairs | Supplied | Gained | Lost | Kept | Missed | Pairs kept |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Starting student | Original | plain | 1 | 0 | 0 | 12 | 0 | 4 | – | – | – |
-| Starting student | Original | example | 6 | 4 | 2 | 14 | 0 | 0 | – | – | – |
-| Starting student | Compact | plain | 24 | 15 | 3 | 15 | 12 | 1 | – | – | – |
-| Starting student | Compact | example | 22 | 17 | 6 | 18 | 14 | 1 | – | – | – |
-| Relabeled fit | Original | plain | 0 | 0 | 0 | 12 | 0 | 0 | – | – | – |
-| Relabeled fit | Original | example | 0 | 0 | 0 | 15 | 0 | 0 | – | – | – |
-| Relabeled fit | Compact | plain | 24 | 16 | 4 | 16 | 16 | 0 | – | – | – |
-| Relabeled fit | Compact | example | 24 | 18 | 6 | 18 | 18 | 0 | – | – | – |
-| Highest score | Original | plain | 0 | 0 | 0 | 13 | 0 | 0 | – | – | – |
-| Highest score | Original | example | 0 | 0 | 0 | 14 | 0 | 0 | – | – | – |
-| Highest score | Compact | plain | 24 | 15 | 3 | 15 | 15 | 0 | – | – | – |
-| Highest score | Compact | example | 24 | 17 | 5 | 17 | 17 | 0 | – | – | – |
+| Model | Instructions | Example | Repeat | Both | Correct | Pairs | Supplied | Gained | Lost | Kept | Missed | Pairs kept |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Starting student | Original | plain | 0 | 1 | 0 | 0 | 12 | 0 | 4 | 0 | 10 | 0 |
+| Starting student | Original | example | 0 | 6 | 4 | 2 | 14 | 0 | 0 | 3 | 14 | 1 |
+| Starting student | Compact | plain | 0 | 24 | 15 | 3 | 15 | 12 | 1 | 0 | 0 | 0 |
+| Starting student | Compact | example | 0 | 22 | 17 | 6 | 18 | 14 | 1 | 0 | 0 | 0 |
+| Relabeled fit | Original | plain | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 10 | 0 |
+| Relabeled fit | Original | example | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 17 | 0 |
+| Relabeled fit | Compact | plain | 0 | 24 | 16 | 4 | 16 | 16 | 0 | 0 | 0 | 0 |
+| Relabeled fit | Compact | example | 0 | 24 | 18 | 6 | 18 | 18 | 0 | 0 | 0 | 0 |
+| Highest score | Original | plain | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 10 | 0 |
+| Highest score | Original | example | 0 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 17 | 0 |
+| Highest score | Compact | plain | 0 | 24 | 15 | 3 | 15 | 15 | 0 | 0 | 0 | 0 |
+| Highest score | Compact | example | 0 | 24 | 17 | 5 | 17 | 17 | 0 | 0 | 0 | 0 |
+| 120B direct | Original | plain | 12 | 12 | 10 | 2 | 18 | 0 | 7 | 10 | 0 | 2 |
+| 120B direct | Original | example | 2 | 22 | 17 | 5 | 18 | 0 | 0 | 17 | 0 | 5 |
+| 120B direct | Compact | plain | 18 | 0 | 0 | 0 | 18 | 0 | 17 | 0 | 0 | 0 |
+| 120B direct | Compact | example | 11 | 0 | 0 | 0 | 18 | 0 | 17 | 0 | 0 | 0 |
+| Starting student Q4 | Original | plain | 0 | 1 | 0 | 0 | 12 | 0 | 4 | 0 | 10 | 0 |
+| Starting student Q4 | Original | example | 0 | 6 | 4 | 1 | 15 | 0 | 0 | 2 | 15 | 0 |
+| Starting student Q4 | Compact | plain | 0 | 21 | 14 | 4 | 16 | 11 | 1 | 0 | 0 | 0 |
+| Starting student Q4 | Compact | example | 0 | 15 | 11 | 3 | 18 | 7 | 0 | 0 | 0 | 0 |
+| Relabeled fit Q4 | Original | plain | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 10 | 0 |
+| Relabeled fit Q4 | Original | example | 0 | 1 | 0 | 0 | 12 | 0 | 0 | 0 | 17 | 0 |
+| Relabeled fit Q4 | Compact | plain | 0 | 5 | 5 | 2 | 16 | 5 | 0 | 0 | 0 | 0 |
+| Relabeled fit Q4 | Compact | example | 0 | 4 | 3 | 0 | 18 | 3 | 0 | 0 | 0 | 0 |
+
+Compare native generation with the corresponding standalone GGUF file on 24 independent decisions. BF16 GGUF changes the runtime at the original precision. Q4 changes both the runtime and the precision.
+
+| Model | Instructions | Example | Native | GGUF | Kept | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|
+| Starting student Q4 | Original | plain | 0 | 0 | 0 | 0 | 0 |
+| Starting student Q4 | Original | example | 4 | 4 | 3 | 1 | 1 |
+| Starting student Q4 | Compact | plain | 15 | 14 | 12 | 3 | 2 |
+| Starting student Q4 | Compact | example | 17 | 11 | 11 | 6 | 0 |
+| Relabeled fit Q4 | Original | plain | 0 | 0 | 0 | 0 | 0 |
+| Relabeled fit Q4 | Original | example | 0 | 0 | 0 | 0 | 0 |
+| Relabeled fit Q4 | Compact | plain | 16 | 5 | 5 | 11 | 0 |
+| Relabeled fit Q4 | Compact | example | 18 | 3 | 3 | 15 | 0 |
+
+### Which answers survive every wording?
+
+Always, Sometimes and Never count the same 24 decisions across all four instructions. All pairs requires both comparisons for an exhibit to be correct under every wording. The last two columns start from all decisions the teacher solved at least once. They count how many the student solved at least once and how many it never solved. This gives each model four attempts and can overstate performance on a single request.
+
+| Model | Always | Sometimes | Never | All pairs | Teacher successes matched | Missed every time |
+|---|---:|---:|---:|---:|---:|---:|
+| Starting student | 0 | 20 | 4 | 0 | 13 | 4 |
+| Relabeled fit | 0 | 18 | 6 | 0 | 11 | 6 |
+| Highest score | 0 | 17 | 7 | 0 | 11 | 6 |
+| 120B direct | 0 | 17 | 7 | 0 | 17 | 0 |
+| Starting student Q4 | 0 | 16 | 8 | 0 | 10 | 7 |
+| Relabeled fit Q4 | 0 | 7 | 17 | 0 | 5 | 12 |
+
+Hold the instructions and runtime fixed and change only the weights. Net is the difference in percentage points. Exploratory 95% intervals resample 12 exhibits 2,000 times, preserving both questions together. The small sample cannot establish equivalence.
+
+| Model | Reference | Instructions | Example | Kept | Lost | Gained | Net | 95% interval |
+|---|---|---|---|---:|---:|---:|---:|---|
+| Relabeled fit | Starting student | Original | plain | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Relabeled fit | Starting student | Original | example | 0 | 4 | 0 | -16.67 | -41.67 to +0.00 |
+| Relabeled fit | Starting student | Compact | plain | 14 | 1 | 2 | +4.17 | -8.33 to +16.67 |
+| Relabeled fit | Starting student | Compact | example | 17 | 0 | 1 | +4.17 | +0.00 to +12.50 |
+| Highest score | Relabeled fit | Original | plain | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Highest score | Relabeled fit | Original | example | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Highest score | Relabeled fit | Compact | plain | 15 | 1 | 0 | -4.17 | -12.50 to +0.00 |
+| Highest score | Relabeled fit | Compact | example | 17 | 1 | 0 | -4.17 | -12.50 to +0.00 |
+| Relabeled fit Q4 | Starting student Q4 | Original | plain | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 |
+| Relabeled fit Q4 | Starting student Q4 | Original | example | 0 | 4 | 0 | -16.67 | -37.50 to +0.00 |
+| Relabeled fit Q4 | Starting student Q4 | Compact | plain | 5 | 9 | 0 | -37.50 | -54.17 to -20.83 |
+| Relabeled fit Q4 | Starting student Q4 | Compact | example | 1 | 10 | 2 | -33.33 | -58.33 to -8.33 |
 
 ### Does the model copy a placeholder?
 

@@ -107,6 +107,14 @@ Each row except the game has 32 questions and 16 pairs. A small change reverses 
 | Riddles | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Grid rule | Steps, one pass · Deliberating answers, weak window · 1917 | 6 | 3 | 8 | 3 | 0 | 0 |
 | Switch game | Steps, one pass · Deliberating answers, weak window · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Arithmetic | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ordering | Steps, one pass · Early layers, even and odd stops · 1917 | 6 | 1 | 7 | 0 | 0 | 0 |
+| Coordinates | Steps, one pass · Early layers, even and odd stops · 1917 | 2 | 0 | 20 | 9 | 0 | 0 |
+| Corrections | Steps, one pass · Early layers, even and odd stops · 1917 | 19 | 3 | 7 | 1 | 2 | 0 |
+| Logic | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 4 | 1 | 0 | 0 |
+| Riddles | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Grid rule | Steps, one pass · Early layers, even and odd stops · 1917 | 5 | 2 | 9 | 4 | 0 | 0 |
+| Switch game | Steps, one pass · Early layers, even and odd stops · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Arithmetic | Steps, one pass · Early layers, even stops relabeled · 1917 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Ordering | Steps, one pass · Early layers, even stops relabeled · 1917 | 6 | 1 | 7 | 0 | 0 | 0 |
 | Coordinates | Steps, one pass · Early layers, even stops relabeled · 1917 | 2 | 0 | 21 | 9 | 0 | 0 |
@@ -169,6 +177,7 @@ On 24 hidden layouts, the model chooses its first test and receives feedback. It
 |---|---|---:|---:|---:|---:|---:|
 | 120B | direct | 24 | 24 | 24 | 0 | 0 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | direct | 24 | 6 | 6 | 0 | 0 |
+| Steps, one pass · Early layers, even and odd stops · 1917 | direct | 24 | 0 | 0 | 0 | 0 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | direct | 24 | 4 | 4 | 0 | 0 |
 | 2.45B transplant · 1917 | direct | 24 | 24 | 24 | 0 | 0 |
 | 120B | deliberating | 24 | 24 | 24 | 24 | 0 |
@@ -184,6 +193,7 @@ These five outcomes divide the 224 individual replies. A plausible shape means a
 |---|---|---:|---:|---:|---:|---:|---:|
 | 120B | direct | 68 | 156 | 0 | 0 | 0 | 998 |
 | Steps, one pass · Deliberating answers, weak window · 1917 | direct | 35 | 152 | 37 | 0 | 0 | 695 |
+| Steps, one pass · Early layers, even and odd stops · 1917 | direct | 32 | 143 | 49 | 0 | 0 | 595 |
 | Steps, one pass · Early layers, even stops relabeled · 1917 | direct | 35 | 150 | 39 | 0 | 0 | 667 |
 | 2.45B transplant · 1917 | direct | 35 | 157 | 32 | 0 | 0 | 785 |
 | 120B | deliberating | 197 | 2 | 0 | 0 | 25 | 85493 |
@@ -242,9 +252,11 @@ Kept direct and Kept long track which of the teacher’s question pairs each stu
 | Early route edit · BF16 · GPU | direct | 35 | 151 | 38 | 0 | 7 | 14 | 2 | 5 | 5 | 4 | 0 |
 | Early route edit · Q4_K_M · GPU | direct | 31 | 155 | 38 | 0 | 6 | 15 | 2 | 4 | 4 | 2 | 1 |
 | Early route edit · Q3_K_M · GPU | direct | 37 | 146 | 41 | 0 | 8 | 15 | 4 | 4 | 6 | 6 | 0 |
+| Early route edit · Q2_K · GPU | direct | 27 | 160 | 37 | 0 | 4 | 17 | 2 | 2 | 2 | 2 | 0 |
 | Transplant · BF16 · GPU | direct | 34 | 158 | 32 | 0 | 10 | 13 | 4 | 6 | 8 | 24 | 0 |
 | Transplant · Q4_K_M · GPU | direct | 33 | 153 | 38 | 0 | 9 | 16 | 6 | 3 | 7 | 24 | 1 |
 | Transplant · Q3_K_M · GPU | direct | 36 | 155 | 33 | 0 | 9 | 14 | 4 | 5 | 7 | 22 | 0 |
+| Transplant · Q2_K · GPU | direct | 34 | 160 | 30 | 0 | 8 | 16 | 5 | 3 | 6 | 3 | 0 |
 
 The file column counts the GGUF alone. GPU buffers sum the model, compute and key-value cache allocations reported at startup. RSS is peak resident memory of the server process. These measures can overlap on unified memory. Seconds cover batched completion and decoding calls for the full panel, excluding startup. Tokens include the game calls. We omit timing on resumed panels.
 
@@ -254,9 +266,11 @@ The file column counts the GGUF alone. GPU buffers sum the model, compute and ke
 | Early route edit · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.35 | 8.9 | 1026 |
 | Early route edit · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.77 | 5.3 | 1003 |
 | Early route edit · Q3_K_M · GPU | direct | 2.448 | 1.329 | 12 | 3.10 | 2.76 | 5.3 | 1003 |
+| Early route edit · Q2_K · GPU | direct | 2.448 | 1.104 | 12 | 2.89 | 2.79 | 5.2 | 1075 |
 | Transplant · BF16 · GPU | direct | 2.448 | 4.903 | 12 | 6.42 | 3.41 | 8.8 | 1198 |
 | Transplant · Q4_K_M · GPU | direct | 2.448 | 1.552 | 12 | 3.31 | 2.84 | 5.6 | 1166 |
 | Transplant · Q3_K_M · GPU | direct | 2.448 | 1.329 | 12 | 3.10 | 2.83 | 5.5 | 1191 |
+| Transplant · Q2_K · GPU | direct | 2.448 | 1.104 | 12 | 2.89 | 2.80 | 4.8 | 1067 |
 
 Each question pair requires two correct replies. Each game requires the full sequence after the two tests. Kept and lost track specific teacher successes at the same limit. Student only counts other successes. Cut counts unfinished individual replies or games.
 
@@ -294,6 +308,14 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Early route edit · Q3_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Early route edit · Q3_K_M · GPU | direct | Grid rule | 16 | 6 | 3 | 3 | 3 | 0 | 0 |
 | Early route edit · Q3_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Ordering | 16 | 1 | 1 | 0 | 1 | 1 | 0 |
+| Early route edit · Q2_K · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Corrections | 16 | 2 | 1 | 0 | 2 | 1 | 0 |
+| Early route edit · Q2_K · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Grid rule | 16 | 6 | 2 | 2 | 4 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | 16 | 1 | 1 | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | 16 | 9 | 1 | 1 | 8 | 0 | 0 |
@@ -318,6 +340,14 @@ Each question pair requires two correct replies. Each game requires the full seq
 | Transplant · Q3_K_M · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Transplant · Q3_K_M · GPU | direct | Grid rule | 16 | 6 | 4 | 4 | 2 | 0 | 0 |
 | Transplant · Q3_K_M · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Arithmetic | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Ordering | 16 | 1 | 1 | 0 | 1 | 1 | 0 |
+| Transplant · Q2_K · GPU | direct | Coordinates | 16 | 9 | 0 | 0 | 9 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Corrections | 16 | 2 | 4 | 0 | 2 | 4 | 0 |
+| Transplant · Q2_K · GPU | direct | Logic | 16 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Riddles | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Grid rule | 16 | 6 | 3 | 3 | 3 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Switch game | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where do previously correct solutions disappear?
 
@@ -349,6 +379,14 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 | Early route edit · Q3_K_M · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
 | Early route edit · Q3_K_M · GPU | direct | Grid rule | Q4_K_M | 3 | 0 | 0 | 0 |
 | Early route edit · Q3_K_M · GPU | direct | Switch game | Q4_K_M | 0 | 1 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Arithmetic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Ordering | Q4_K_M | 0 | 1 | 1 | 1 |
+| Early route edit · Q2_K · GPU | direct | Coordinates | Q4_K_M | 0 | 0 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Corrections | Q4_K_M | 0 | 2 | 1 | 0 |
+| Early route edit · Q2_K · GPU | direct | Logic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
+| Early route edit · Q2_K · GPU | direct | Grid rule | Q4_K_M | 2 | 1 | 0 | 1 |
+| Early route edit · Q2_K · GPU | direct | Switch game | Q4_K_M | 0 | 1 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Arithmetic | Native | 0 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Ordering | Native | 1 | 0 | 0 | 0 |
 | Transplant · BF16 · GPU | direct | Coordinates | Native | 1 | 0 | 0 | 0 |
@@ -373,6 +411,14 @@ The BF16 comparison changes runtime and file format. Q4_K_M compares against the
 | Transplant · Q3_K_M · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
 | Transplant · Q3_K_M · GPU | direct | Grid rule | Q4_K_M | 3 | 0 | 1 | 0 |
 | Transplant · Q3_K_M · GPU | direct | Switch game | Q4_K_M | 0 | 1 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Arithmetic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Ordering | Q4_K_M | 0 | 0 | 1 | 0 |
+| Transplant · Q2_K · GPU | direct | Coordinates | Q4_K_M | 0 | 0 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Corrections | Q4_K_M | 1 | 5 | 3 | 0 |
+| Transplant · Q2_K · GPU | direct | Logic | Q4_K_M | 0 | 0 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Riddles | Q4_K_M | 0 | 0 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Grid rule | Q4_K_M | 3 | 0 | 0 | 0 |
+| Transplant · Q2_K · GPU | direct | Switch game | Q4_K_M | 0 | 1 | 0 | 0 |
 
 ## Can the student carry a result into a second step?
 
@@ -1146,12 +1192,16 @@ A matched 120B reference on this panel is pending. Scores on earlier routes do n
 | Early window · Q4 | alternate | 196 | 59 | 42 | 4 | 48 | 33 | 4 |
 | Early window · Q3_K_M | training | 201 | 67 | 44 | 5 | 49 | 34 | 4 |
 | Early window · Q3_K_M | alternate | 164 | 41 | 29 | 3 | 48 | 25 | 1 |
+| Early window · Q2_K | training | 110 | 36 | 19 | 17 | 25 | 7 | 0 |
+| Early window · Q2_K | alternate | 99 | 41 | 18 | 9 | 21 | 7 | 0 |
 | Starting student · BF16 | training | 9 | 68 | 1 | 62 | 2 | 0 | 0 |
 | Starting student · BF16 | alternate | 72 | 29 | 6 | 9 | 24 | 2 | 0 |
 | Starting student · Q4 | training | 0 | 70 | 0 | 70 | 0 | 0 | 0 |
 | Starting student · Q4 | alternate | 64 | 41 | 3 | 10 | 25 | 1 | 0 |
 | Starting student · Q3_K_M | training | 1 | 69 | 0 | 68 | 0 | 0 | 0 |
 | Starting student · Q3_K_M | alternate | 64 | 34 | 3 | 15 | 22 | 1 | 0 |
+| Starting student · Q2_K | training | 0 | 69 | 0 | 68 | 0 | 0 | 0 |
+| Starting student · Q2_K | alternate | 12 | 62 | 0 | 38 | 5 | 0 | 0 |
 | Even stops · BF16 | training | 131 | 13 | 9 | 4 | 51 | 7 | 0 |
 | Even stops · BF16 | alternate | 79 | 7 | 3 | 1 | 34 | 0 | 0 |
 | Even and odd · BF16 | training | 167 | 50 | 35 | 10 | 40 | 20 | 0 |
@@ -1186,6 +1236,11 @@ Compare each model with its reference using the same starts. The last comparison
 | Early window · Q3_K_M | Starting student · Q3_K_M | training | 200 | 0 | 34 | 0 | +47.22 | +34.72 to +59.72 | 4 | 0 |
 | Early window · Q3_K_M | Starting student · Q3_K_M | alternate | 106 | 6 | 24 | 0 | +33.33 | +22.22 to +45.83 | 1 | 0 |
 | Early window · Q3_K_M | Same model · training | alternate | 23 | 60 | 11 | 20 | -12.50 | -27.78 to +2.78 | 1 | 4 |
+| Early window · Q2_K | Early window · Q4 | training | 9 | 146 | 2 | 46 | -61.11 | -75.00 to -47.22 | 0 | 9 |
+| Early window · Q2_K | Early window · Q4 | alternate | 17 | 114 | 2 | 28 | -36.11 | -50.00 to -23.61 | 0 | 4 |
+| Early window · Q2_K | Starting student · Q2_K | training | 110 | 0 | 7 | 0 | +9.72 | +2.78 to +18.06 | 0 | 0 |
+| Early window · Q2_K | Starting student · Q2_K | alternate | 91 | 4 | 7 | 0 | +9.72 | +4.17 to +16.67 | 0 | 0 |
+| Early window · Q2_K | Same model · training | alternate | 36 | 47 | 4 | 4 | +0.00 | -6.94 to +6.94 | 0 | 0 |
 | Starting student · BF16 | Same model · training | alternate | 63 | 0 | 2 | 0 | +2.78 | +0.00 to +6.94 | 0 | 0 |
 | Starting student · Q4 | Starting student · BF16 | training | 0 | 9 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 |
 | Starting student · Q4 | Starting student · BF16 | alternate | 7 | 15 | 1 | 2 | -1.39 | -5.56 to +2.78 | 0 | 0 |
@@ -1193,6 +1248,9 @@ Compare each model with its reference using the same starts. The last comparison
 | Starting student · Q3_K_M | Starting student · Q4 | training | 1 | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 |
 | Starting student · Q3_K_M | Starting student · Q4 | alternate | 17 | 17 | 1 | 1 | +0.00 | -4.17 to +4.17 | 0 | 0 |
 | Starting student · Q3_K_M | Same model · training | alternate | 63 | 0 | 1 | 0 | +1.39 | +0.00 to +4.17 | 0 | 0 |
+| Starting student · Q2_K | Starting student · Q4 | training | 0 | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 |
+| Starting student · Q2_K | Starting student · Q4 | alternate | 4 | 56 | 0 | 1 | -1.39 | -4.17 to +0.00 | 0 | 0 |
+| Starting student · Q2_K | Same model · training | alternate | 12 | 0 | 0 | 0 | +0.00 | +0.00 to +0.00 | 0 | 0 |
 | Even stops · BF16 | Starting student · BF16 | training | 124 | 2 | 7 | 0 | +9.72 | +2.78 to +18.06 | 0 | 0 |
 | Even stops · BF16 | Starting student · BF16 | alternate | 28 | 21 | 0 | 2 | -2.78 | -6.94 to +0.00 | 0 | 0 |
 | Even stops · BF16 | Same model · training | alternate | 11 | 63 | 0 | 7 | -9.72 | -18.06 to -2.78 | 0 | 0 |
@@ -1251,6 +1309,10 @@ Replay the original 288 development questions, 72 per depth. Lost counts native 
 | Early window · Q3_K_M | 4 | 68 | 66 | 5 | 3 |
 | Early window · Q3_K_M | 5 | 46 | 29 | 20 | 3 |
 | Early window · Q3_K_M | 6 | 54 | 55 | 3 | 4 |
+| Early window · Q2_K | 2 | 69 | 63 | 8 | 2 |
+| Early window · Q2_K | 4 | 68 | 41 | 27 | 0 |
+| Early window · Q2_K | 5 | 46 | 16 | 35 | 5 |
+| Early window · Q2_K | 6 | 54 | 25 | 34 | 5 |
 | Starting student · Q4_K_M | 2 | 58 | 68 | 2 | 12 |
 | Starting student · Q4_K_M | 4 | 23 | 15 | 10 | 2 |
 | Starting student · Q4_K_M | 5 | 5 | 5 | 2 | 2 |
@@ -1259,6 +1321,10 @@ Replay the original 288 development questions, 72 per depth. Lost counts native 
 | Starting student · Q3_K_M | 4 | 23 | 18 | 10 | 5 |
 | Starting student · Q3_K_M | 5 | 5 | 3 | 2 | 0 |
 | Starting student · Q3_K_M | 6 | 30 | 25 | 12 | 7 |
+| Starting student · Q2_K | 2 | 58 | 22 | 38 | 2 |
+| Starting student · Q2_K | 4 | 23 | 1 | 22 | 0 |
+| Starting student · Q2_K | 5 | 5 | 0 | 5 | 0 |
+| Starting student · Q2_K | 6 | 30 | 5 | 26 | 1 |
 | Early, relabeled · Q4_K_M | 2 | 71 | 72 | 0 | 1 |
 | Early, relabeled · Q4_K_M | 4 | 71 | 71 | 0 | 0 |
 | Early, relabeled · Q4_K_M | 5 | 70 | 67 | 4 | 1 |
@@ -1270,8 +1336,10 @@ The three buffer columns are GPU allocations reported by the inference engine in
 |---|---:|---:|---:|---:|---:|---:|
 | Early window · Q4_K_M | 2,447,539,200 | 1,552,260,000 | 1472.8 | 1248.0 | 39.7 | 20.1 |
 | Early window · Q3_K_M | 2,447,539,200 | 1,328,815,008 | 1259.7 | 1248.0 | 39.7 | 20.6 |
+| Early window · Q2_K | 2,447,539,200 | 1,103,698,848 | 1045.0 | 1248.0 | 39.7 | 18.9 |
 | Starting student · Q4_K_M | 2,447,539,200 | 1,552,260,000 | 1472.8 | 1248.0 | 39.7 | 20.2 |
 | Starting student · Q3_K_M | 2,447,539,200 | 1,328,815,008 | 1259.7 | 1248.0 | 39.7 | 21.1 |
+| Starting student · Q2_K | 2,447,539,200 | 1,103,698,848 | 1045.0 | 1248.0 | 39.7 | 18.9 |
 | Early, relabeled · Q4_K_M | 2,447,539,200 | 1,552,260,000 | 1472.8 | 1248.0 | 39.7 | 19.0 |
 
 ### What does reducing precision below Q4 cost?
@@ -1281,7 +1349,9 @@ Compare [two smaller versions](ACTIVATIONS.md#how-far-can-we-shrink-the-route-fi
 | Student | Format | Q4 | Smaller | Kept | Lost | Gained | All | Missed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Early window | Q3_K_M | 237 | 209 | 191 | 46 | 18 | 15 | 79 |
+| Early window | Q2_K | 237 | 145 | 133 | 104 | 12 | 4 | 143 |
 | Starting student | Q3_K_M | 109 | 103 | 86 | 23 | 17 | 1 | 185 |
+| Starting student | Q2_K | 109 | 28 | 25 | 84 | 3 | 0 | 260 |
 
 ### Can the early route edit spare tool decisions?
 
