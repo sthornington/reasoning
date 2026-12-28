@@ -70,6 +70,52 @@ def across_widths():
     ]
 
 
+def retention():
+    import writer_unaided as ua
+
+    rows = []
+    for panel, bench in ua.PANELS.items():
+        if not bench.marker("teacher").exists():
+            continue
+        ref = ua.checked("teacher", panel)
+        teacher = ref["pairs"], ref["wins"], ref["groups"]
+        for width in (24, 14):
+            base = r.pg.base(width)
+            complete = [k for k in r.keys(width) if bench.marker(k).exists()]
+            if not complete or not bench.marker(base).exists():
+                continue
+            for k in (base, *complete):
+                result = ua.summary(read(bench.marker(k)), bench.spec(k), panel)
+                if k == base:
+                    start = result
+                prior = start["pairs"], start["wins"]
+                trial = result["pairs"], result["wins"]
+                gains = r.t.teacher_counts(teacher, prior, trial)
+                rows.append(
+                    row(
+                        panel.capitalize(),
+                        r.t.FILES[k],
+                        result["answers"],
+                        len(result["pairs"]),
+                        len(result["pairs"] & teacher[0]),
+                        *gains[:4],
+                        len(result["groups"]["grid"] & teacher[0]),
+                        len((result["pairs"] - result["groups"]["grid"]) & teacher[0]),
+                        len(result["wins"]),
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "The [unaided replication](ACTIVATIONS.md#does-the-grid-improvement-survive-a-second-panel) uses 112 pairs and 24 games on Main, then 56 pairs and 12 games on Repeat. Each question has a 768-token limit. The student reserves space for a final answer. The teacher uses its native stopping rule. Singles and pairs count all correct answers. Kept requires matching the same 120B successes, 95 on Main and 48 on Repeat. Changes compare those successes with the original cut. The descriptive 95% interval uses exact paired bootstrap probabilities within each skill. Grid and Other split the teacher successes retained. Games counts wins separately.",
+        "",
+        "| Panel | File | Singles | Pairs | Kept | Gained | Lost | Net | Interval | Grid | Other | Games |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def comparisons(n, results):
     base = r.pg.base(n)
     recode, intact, repaired = r.keys(n)
@@ -152,7 +198,7 @@ def report():
     out = [
         "### Can refitting the surviving projections recover both widths?",
         "",
-        "The [refit protocol](ACTIVATIONS.md#can-refitting-the-surviving-projections-recover-both-widths) fixes the retained channels. Repack only measures a second round of quantization. Each fit uses the same intact target, with either the intact inputs or the inputs produced by the preceding repacked edits. Local compares layer error on intact inputs with the unmodified cut. Work and Direct measure end-to-end error in how hidden states respond to a changed premise, relative to the intact response. Lower is better. Pair scores require both first differing tokens to be correct, with any common answer prefix supplied. Work also supplies the calculation.",
+        "The [refit protocol](ACTIVATIONS.md#can-refitting-the-surviving-projections-recover-both-widths) fixes the retained channels. Repack only measures a second round of quantization. Each fit uses the same intact target, with either the intact inputs or the inputs produced by the preceding repacked edits. Local compares layer error on intact inputs with the unmodified cut. Work and Direct measure error in how each layer responds to a premise change at the last prompt token, relative to the intact response. The norm combines all 26 layers. Lower is better. The two panels have different questions. Token-pair scores require both first differing tokens to be correct, with any common answer prefix supplied. Work also supplies the calculation for the token score. The internal error is measured before that calculation.",
         "",
         "| File | Parameters | Bytes | Local | Work error | Pairs /32 | Direct error | Pairs /64 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -165,6 +211,7 @@ def report():
         *changes,
         "",
         *across_widths(),
+        *retention(),
     ]
     if behavior:
         out += [

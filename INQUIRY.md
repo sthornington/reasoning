@@ -30,9 +30,32 @@ We can find layers that affect the same decision in two related students. A new 
 
 The two 2.69B fits recovered the same four teacher searches. All four supplied the relevant card and required looking up the measurement. They also gained the same two reading successes. Neither solved both comparison directions on even one independent search problem. The gains did not extend to searches at 2.08B. This catalog has been inspected in earlier experiments. The [long-budget teacher](reports/cognition.md#can-refitting-the-surviving-projections-recover-both-widths) solved 117 of these 120 searches.
 
-**The internal result changed direction with the cut.** With no calculation supplied, fitting on intact inputs reduced the error in the final response to a changed premise on 44 of 64 pairs at 2.69B and 19 of 64 at 2.08B. Against the repack control, aggregate error fell by 0.071 at 2.69B and rose by 0.182 at 2.08B. The exploratory difference was 0.253 with a descriptive 95% interval of 0.173 to 0.343. We resampled the same problems together across all four files. The two cuts also differ in which groups they keep. Eleven groups survived only in the narrower model.
+**All six searches solved by the intact-input fit at 24 tokens hit the limit on the first reply in deliberation mode.** At 768 tokens both the original 2.69B cut and this repair completed zero searches out of 120. The number of first replies that ran out of tokens rose from 76 to 87. Reading rose from three to nine out of 24, with one earlier success retained, two lost and eight gained. The 120B teacher solved all 24 reading tasks. This comparison changes both the token budget and how the model is prompted to think. It cannot isolate the effect of the budget alone.
+
+**The internal result changed direction with the cut.** With no calculation supplied, fitting on intact inputs reduced the error in the response to a changed premise on 44 of 64 pairs at 2.69B and 19 of 64 at 2.08B. This measure combines all 26 layers at the last prompt token. The separate BF16 experiment below measures only the final layer. Against the repack control, aggregate error fell by 0.071 at 2.69B and rose by 0.182 at 2.08B. The exploratory difference was 0.253 with a descriptive 95% interval of 0.173 to 0.343. We resampled the same problems together across all four files. The two cuts also differ in which groups they keep. Eleven groups survived only in the narrower model.
 
 We predicted that accounting for preceding repairs would improve the internal response on both panels at both sizes. It improved over the intact-input fit on only one of four comparisons, the direct panel at 2.08B. There it still scored worse than the original cut. At 2.69B it won five direct token pairs against two with intact inputs, even though its internal error was higher. Neither token accuracy nor this internal measurement establishes that the deployed model can reason independently.
+
+### Did the repaired file keep its reasoning?
+
+**It gained grid problems and lost previously solved problems in four skills.** We tested the 2.69B intact-input repair against the same local cut, using the [768-token reasoning panel](reports/cognition.md#can-refitting-the-surviving-projections-recover-both-widths). Complete pairs increased from 17 to 21 out of 112. The repair kept ten of the original 17 and added eleven others. Among the teacher’s 95 successes it gained ten, lost seven and kept 19 in total. The net gain of three has a descriptive 95% interval of −5 to +10 when resampling teacher successes within each skill.
+
+| Teacher successes | Available | Cut kept | Repair kept | Gained | Lost |
+|---|---:|---:|---:|---:|---:|
+| Balance | 16 | 2 | 1 | 0 | 1 |
+| Ordering | 16 | 1 | 1 | 1 | 1 |
+| Grids | 16 | 8 | 13 | 7 | 2 |
+| Supplied evidence | 16 | 4 | 2 | 1 | 3 |
+| Logic | 14 | 0 | 0 | 0 | 0 |
+| Riddles | 14 | 0 | 0 | 0 | 0 |
+| Rule induction | 3 | 1 | 2 | 1 | 0 |
+| Interactive games | 24 | 0 | 0 | 0 | 0 |
+
+**The [prediction for 56 different pairs and 12 games](ACTIVATIONS.md#does-the-grid-improvement-survive-a-second-panel) failed.** We predicted that the repair would solve at least seven grid pairs after seeing the original cut solve six of eight. It solved four. It lost two grids and both previously solved evidence pairs and gained one balance pair. Single answers improved from 25 to 27 out of 112, yet complete pairs fell from nine to six of 56. The cut matched eight of the teacher’s 48 successes and the repair matched five. Neither student won a game. The teacher won all 12.
+
+Across both panels, the two files each solved 24 of the 143 pairs solved by the teacher. Only 13 successes survived the edit. Eleven were gained and eleven lost. The second panel used the same task generators with different examples. The combined count describes these two runs and includes the data that motivated the prediction.
+
+At the same 768-token limit the local student reserves room for an answer and the teacher uses native stopping. The two local files each used 3,407.9 MiB of runtime buffers. For the first panel, questions and games took 334 seconds for the cut and 323 seconds for the repair. For the repeat they took 173 and 169 seconds. These are single GB10 measurements with different generated answers.
 
 ### Does the model need to learn every token of the command?
 

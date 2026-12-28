@@ -10,6 +10,16 @@ import command_margin as cm
 
 
 class CommandMargin(unittest.TestCase):
+    def test_same_totals_can_hide_opposite_changes(self):
+        from command_margin_report import overlap
+
+        # 0 survives, 1 is lost twice, 2 is new twice, 3 and 4 change in opposite directions.
+        a, b = {0, 1, 3}, {0, 1, 4}
+        x, y = {0, 2, 4}, {0, 2, 3}
+        self.assertEqual(overlap(a, b, x, y), [2, 2, 1, 2, 2, 1, 1, 2])
+        self.assertEqual(overlap(a, b, a, b), [2, 2, 2, 0, 0, 0, 0, 0])
+        self.assertEqual(overlap(a, b, a | b, a | b), [2, 4, 2, 1, 1, 0, 0, 0])
+
     def test_rivals_and_reference(self):
         sample = torch.tensor(
             [[3.0, 2.0, 1.0], [0.0, 2.0, 3.0], [2.0, 1.0, 0.0], [4.0, 1.0, 3.0]]

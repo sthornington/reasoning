@@ -18,14 +18,73 @@ def commands(sample):
     ]
 
 
+def overlap(a, b, x, y):
+    """Pair edits a→x and b→y on identical tasks, relative to their own baselines."""
+    gain_a, gain_b = x - a, y - b
+    lost_a, lost_b = a - x, b - y
+    return [
+        len(a & b),
+        len(x & y),
+        len(a & b & x & y),
+        len(gain_a),
+        len(gain_b),
+        len(gain_a & gain_b),
+        len(lost_a & lost_b),
+        len((gain_a & lost_b) | (gain_b & lost_a)),
+    ]
+
+
+def replication(checked):
+    import gate_trial as g
+
+    rows = []
+    for a, b, label in (
+        ("14B", "8B", "Guides 14B and 8B"),
+        ("wide", "small", "Local 2.69B and 2.08B"),
+    ):
+        if a not in checked or b not in checked:
+            continue
+        for idx, fit in enumerate(("Every token", "Opening")):
+            keys = (m.SOURCES[a], m.SOURCES[b], m.keys(a)[idx], m.keys(b)[idx])
+            commands_ok = []
+            for guide, k in zip((a, b, a, b), keys, strict=True):
+                actions = checked[guide][k]["physical"][1]["actions"]
+                commands_ok.append({i for i, action in enumerate(actions) if action[3]})
+            rows.append(row(label, fit, "Commands /48", *overlap(*commands_ok)))
+            for mode, limit in g.t.MODE.items():
+                if not all(g.marker(k, mode).exists() for k in keys):
+                    continue
+                results = [g.checked(k, mode)[0] for k in keys]
+                for metric, name in (
+                    ("minimal", "Search /120"),
+                    ("reading", "Reading /24"),
+                ):
+                    sets = [result[metric] for result in results]
+                    rows.append(
+                        row(label, fit, f"{limit} tokens, {name}", *overlap(*sets))
+                    )
+    if not rows:
+        return []
+    return [
+        "Each comparison changes the guide or local width and fits each file separately. A and B follow the order in the first column. Before and After count tasks both files solved. Kept requires success in all four files. A gain or loss is relative to each file's own starting point. Opposite means one gained the same task the other lost. Commands use supplied prefixes on the check set. Search and reading use independent generation. The guided students share the same underlying checkpoint and command demonstrations.",
+        "",
+        "| A and B | Fit | Panel | Before | After | Kept | A gains | B gains | Both gained | Both lost | Opposite |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     fits, accuracy, gaps, behavior, costs = [], [], [], [], []
+    checked = {}
     files = ["teacher"]
     for guide, base in m.SOURCES.items():
         if not m.marker(guide).exists():
             continue
         doc = read(m.marker(guide))
         data = m.verify(guide, doc)
+        checked[guide] = data
         cfg = doc["config"]
         arms = [base, *m.keys(guide)]
         files.extend(arms)
@@ -92,6 +151,7 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *accuracy,
         "",
+        *replication(checked),
         "Gap subtracts web log odds on sufficient evidence from web log odds on conflicting evidence. Change compares to the starting file. Exchanged moves the activation change to the opposite observation before repeating the comparison. Pairs requires a web opening only on the conflicting side. A non-web token can still be wrong.",
         "",
         "| File | Panel | Conflict | Sufficient | Gap | Change | Exchanged | Web on conflict /24 | Web on sufficient /24 | Pairs /24 |",

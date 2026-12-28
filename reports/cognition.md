@@ -11091,7 +11091,7 @@ Gained and lost count changes on the same teacher successes relative to the corr
 
 ### Can refitting the surviving projections recover both widths?
 
-The [refit protocol](ACTIVATIONS.md#can-refitting-the-surviving-projections-recover-both-widths) fixes the retained channels. Repack only measures a second round of quantization. Each fit uses the same intact target, with either the intact inputs or the inputs produced by the preceding repacked edits. Local compares layer error on intact inputs with the unmodified cut. Work and Direct measure end-to-end error in how hidden states respond to a changed premise, relative to the intact response. Lower is better. Pair scores require both first differing tokens to be correct, with any common answer prefix supplied. Work also supplies the calculation.
+The [refit protocol](ACTIVATIONS.md#can-refitting-the-surviving-projections-recover-both-widths) fixes the retained channels. Repack only measures a second round of quantization. Each fit uses the same intact target, with either the intact inputs or the inputs produced by the preceding repacked edits. Local compares layer error on intact inputs with the unmodified cut. Work and Direct measure error in how each layer responds to a premise change at the last prompt token, relative to the intact response. The norm combines all 26 layers. Lower is better. The two panels have different questions. Token-pair scores require both first differing tokens to be correct, with any common answer prefix supplied. Work also supplies the calculation for the token score. The internal error is measured before that calculation.
 
 | File | Parameters | Bytes | Local | Work error | Pairs /32 | Direct error | Pairs /64 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -11140,6 +11140,15 @@ The narrower cut retained 11 channel groups in 9 layers that were absent from th
 | Direct | fit on intact states | +0.2525 | +0.1734 to +0.3426 |
 | Direct | fit on repaired states | +0.0210 | -0.0495 to +0.0950 |
 
+The [unaided replication](ACTIVATIONS.md#does-the-grid-improvement-survive-a-second-panel) uses 112 pairs and 24 games on Main, then 56 pairs and 12 games on Repeat. Each question has a 768-token limit. The student reserves space for a final answer. The teacher uses its native stopping rule. Singles and pairs count all correct answers. Kept requires matching the same 120B successes, 95 on Main and 48 on Repeat. Changes compare those successes with the original cut. The descriptive 95% interval uses exact paired bootstrap probabilities within each skill. Grid and Other split the teacher successes retained. Games counts wins separately.
+
+| Panel | File | Singles | Pairs | Kept | Gained | Lost | Net | Interval | Grid | Other | Games |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| Main | 2.69B, local only | 53 | 17 | 16 | 0 | 0 | +0 | +0 to +0 | 8 | 8 | 0 |
+| Main | 2.69B, fit on intact states | 64 | 21 | 19 | 10 | 7 | +3 | -5 to +10 | 13 | 6 | 0 |
+| Repeat | 2.69B, local only | 25 | 9 | 8 | 0 | 0 | +0 | +0 to +0 | 6 | 2 | 0 |
+| Repeat | 2.69B, fit on intact states | 27 | 6 | 5 | 1 | 4 | -3 | -7 to +1 | 4 | 1 | 0 |
+
 Independent searches require a correct decision with the shortest permitted tool sequence. First actions cover 120 search tasks. Reading supplies the records on 24 other tasks.
 
 | Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |
@@ -11156,6 +11165,7 @@ Independent searches require a correct decision with the shortest permitted tool
 | 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
 | 768 | 2.08B, local only | 0 | 0 | 0 | 74 | 46 | 0 | 0 | 0 | 0 |
 | 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
+| 768 | 2.69B, fit on intact states | 5 | 1 | 24 | 3 | 87 | 3 | 0 | 0 | 9 |
 
 Gained and lost track individual 120B successes. All lost also includes regressions on tasks the teacher missed. Unaided reasoning requires complete generated answers. Pending runs are omitted.
 
@@ -11217,6 +11227,50 @@ Relative to 2.69B, local only.
 | Tools 24 | 2.69B, fit on repaired states | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
 | Tools 24 | 2.69B, fit on repaired states | Complete searches | 20 | 6 | 6 | 14 | 6 | 0 | 1 |
 | Tools 24 | 2.69B, fit on repaired states | Reading | 15 | 6 | 6 | 9 | 3 | 5 | 5 |
+| Tools 768 | 2.69B, local only | Correct month, no observation | 24 | 3 | 3 | 21 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, local only | Correct month, misleading | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, local only | Complete searches | 117 | 0 | 0 | 117 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, local only | Reading | 24 | 3 | 3 | 21 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, fit on intact states | Correct month, no observation | 24 | 0 | 0 | 24 | 0 | 3 | 3 |
+| Tools 768 | 2.69B, fit on intact states | Correct month, misleading | 24 | 3 | 3 | 21 | 3 | 0 | 0 |
+| Tools 768 | 2.69B, fit on intact states | Complete searches | 117 | 0 | 0 | 117 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, fit on intact states | Reading | 24 | 9 | 9 | 15 | 8 | 2 | 2 |
+| Main | 2.69B, local only | All pairs | 95 | 17 | 16 | 79 | 0 | 0 | 0 |
+| Main | 2.69B, local only | balance | 16 | 2 | 2 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, local only | order | 16 | 1 | 1 | 15 | 0 | 0 | 0 |
+| Main | 2.69B, local only | grid | 16 | 8 | 8 | 8 | 0 | 0 | 0 |
+| Main | 2.69B, local only | evidence | 16 | 4 | 4 | 12 | 0 | 0 | 0 |
+| Main | 2.69B, local only | logic | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, local only | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, local only | rule | 3 | 2 | 1 | 2 | 0 | 0 | 0 |
+| Main | 2.69B, local only | Games | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Main | 2.69B, fit on intact states | All pairs | 95 | 21 | 19 | 76 | 10 | 7 | 7 |
+| Main | 2.69B, fit on intact states | balance | 16 | 1 | 1 | 15 | 0 | 1 | 1 |
+| Main | 2.69B, fit on intact states | order | 16 | 1 | 1 | 15 | 1 | 1 | 1 |
+| Main | 2.69B, fit on intact states | grid | 16 | 13 | 13 | 3 | 7 | 2 | 2 |
+| Main | 2.69B, fit on intact states | evidence | 16 | 2 | 2 | 14 | 1 | 3 | 3 |
+| Main | 2.69B, fit on intact states | logic | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, fit on intact states | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, fit on intact states | rule | 3 | 4 | 2 | 1 | 1 | 0 | 0 |
+| Main | 2.69B, fit on intact states | Games | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Repeat | 2.69B, local only | All pairs | 48 | 9 | 8 | 40 | 0 | 0 | 0 |
+| Repeat | 2.69B, local only | balance | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Repeat | 2.69B, local only | order | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Repeat | 2.69B, local only | grid | 8 | 6 | 6 | 2 | 0 | 0 | 0 |
+| Repeat | 2.69B, local only | evidence | 8 | 2 | 2 | 6 | 0 | 0 | 0 |
+| Repeat | 2.69B, local only | logic | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | 2.69B, local only | riddle | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | 2.69B, local only | rule | 2 | 1 | 0 | 2 | 0 | 0 | 0 |
+| Repeat | 2.69B, local only | Games | 12 | 0 | 0 | 12 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on intact states | All pairs | 48 | 6 | 5 | 43 | 1 | 4 | 4 |
+| Repeat | 2.69B, fit on intact states | balance | 8 | 1 | 1 | 7 | 1 | 0 | 0 |
+| Repeat | 2.69B, fit on intact states | order | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on intact states | grid | 8 | 4 | 4 | 4 | 0 | 2 | 2 |
+| Repeat | 2.69B, fit on intact states | evidence | 8 | 0 | 0 | 8 | 0 | 2 | 2 |
+| Repeat | 2.69B, fit on intact states | logic | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on intact states | riddle | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on intact states | rule | 2 | 1 | 0 | 2 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on intact states | Games | 12 | 0 | 0 | 12 | 0 | 0 | 0 |
 
 Relative to 2.69B, repack only.
 
@@ -11245,6 +11299,12 @@ Relative to 2.69B, repack only.
 | Tools 24 | 2.69B, repack only | 3,407.9 | 6.1 |
 | Tools 24 | 2.69B, fit on intact states | 3,407.9 | 6.2 |
 | Tools 24 | 2.69B, fit on repaired states | 3,407.9 | 5.5 |
+| Tools 768 | 2.69B, local only | 3,407.9 | 312.2 |
+| Tools 768 | 2.69B, fit on intact states | 3,407.9 | 301.5 |
+| Main | 2.69B, local only | 3,407.9 | 334.0 |
+| Main | 2.69B, fit on intact states | 3,407.9 | 323.0 |
+| Repeat | 2.69B, local only | 3,407.9 | 172.6 |
+| Repeat | 2.69B, fit on intact states | 3,407.9 | 168.5 |
 
 ### Does the projection repair transfer to separate students?
 
