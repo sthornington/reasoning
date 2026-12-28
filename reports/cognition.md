@@ -12881,6 +12881,14 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Remeasured reflection | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Transferred reflection | logic | 48 | 18 | 0 | 6 | 1 | 0 | 11 |
 | 24 | Transferred reflection | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input projection rank eight | logic | 48 | 18 | 1 | 4 | 4 | 0 | 10 |
+| 24 | Input projection rank eight | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input reflection rank eight | logic | 48 | 16 | 0 | 4 | 6 | 0 | 14 |
+| 24 | Input reflection rank eight | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input projection rank four | logic | 48 | 17 | 1 | 4 | 3 | 0 | 11 |
+| 24 | Input projection rank four | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input reflection rank four | logic | 48 | 17 | 0 | 4 | 6 | 0 | 14 |
+| 24 | Input reflection rank four | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
 | 24 | Gate for one | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 48 | 8 | 0 | 2 | 0 | 0 | 20 |
@@ -12937,6 +12945,14 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Remeasured reflection | riddle | 48 | 17 | 5 | 4 | 3 | 1 | 4 |
 | 768 | Transferred reflection | logic | 48 | 16 | 2 | 2 | 3 | 0 | 6 |
 | 768 | Transferred reflection | riddle | 48 | 26 | 12 | 11 | 11 | 5 | 2 |
+| 768 | Input projection rank eight | logic | 48 | 13 | 1 | 3 | 5 | 0 | 5 |
+| 768 | Input projection rank eight | riddle | 48 | 24 | 9 | 9 | 10 | 3 | 1 |
+| 768 | Input reflection rank eight | logic | 48 | 15 | 3 | 1 | 5 | 0 | 4 |
+| 768 | Input reflection rank eight | riddle | 48 | 25 | 11 | 11 | 11 | 5 | 0 |
+| 768 | Input projection rank four | logic | 48 | 15 | 0 | 3 | 2 | 0 | 7 |
+| 768 | Input projection rank four | riddle | 48 | 23 | 10 | 9 | 10 | 4 | 1 |
+| 768 | Input reflection rank four | logic | 48 | 19 | 4 | 1 | 6 | 0 | 5 |
+| 768 | Input reflection rank four | riddle | 48 | 24 | 10 | 10 | 11 | 5 | 0 |
 
 Kept and missed refer to that budget's teacher successes. Gains and losses compare the student with the four-projection recipient on those same successes.
 
@@ -13002,6 +13018,14 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Remeasured reflection | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Transferred reflection | logic | 19 | 13 | 6 | 3 | 2 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Transferred reflection | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input projection rank eight | logic | 19 | 12 | 7 | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input projection rank eight | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input reflection rank eight | logic | 19 | 9 | 10 | 3 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input reflection rank eight | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input projection rank four | logic | 19 | 11 | 8 | 3 | 4 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input projection rank four | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input reflection rank four | logic | 19 | 9 | 10 | 3 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Input reflection rank four | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 19 | 5 | 14 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
@@ -13056,6 +13080,14 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Remeasured reflection | riddle | 46 | 17 | 29 | 6 | 10 | 11 | 1 | 10 | 1 | 0 |
 | 768 | Transferred reflection | logic | 46 | 16 | 30 | 11 | 7 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Transferred reflection | riddle | 46 | 26 | 20 | 15 | 10 | 11 | 5 | 6 | 5 | 0 |
+| 768 | Input projection rank eight | logic | 46 | 13 | 33 | 8 | 7 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Input projection rank eight | riddle | 46 | 23 | 23 | 10 | 8 | 11 | 3 | 8 | 3 | 0 |
+| 768 | Input reflection rank eight | logic | 46 | 14 | 32 | 11 | 9 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Input reflection rank eight | riddle | 46 | 25 | 21 | 10 | 6 | 11 | 5 | 6 | 5 | 0 |
+| 768 | Input projection rank four | logic | 46 | 14 | 32 | 9 | 7 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Input projection rank four | riddle | 46 | 22 | 24 | 10 | 9 | 11 | 4 | 7 | 4 | 0 |
+| 768 | Input reflection rank four | logic | 46 | 18 | 28 | 13 | 7 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Input reflection rank four | riddle | 46 | 24 | 22 | 10 | 7 | 11 | 5 | 6 | 5 | 0 |
 
 ### Does each rule edit outperform its controls on the same teacher successes?
 
@@ -13221,6 +13253,10 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Transferred direction | 238 | 1.4 | 3,408.4 |
 | 24 | Remeasured reflection | 285 | 1.5 | 3,408.4 |
 | 24 | Transferred reflection | 256 | 1.4 | 3,408.4 |
+| 24 | Input projection rank eight | 274 | 1.5 | 3,408.4 |
+| 24 | Input reflection rank eight | 265 | 1.6 | 3,408.4 |
+| 24 | Input projection rank four | 272 | 1.5 | 3,408.2 |
+| 24 | Input reflection rank four | 264 | 1.6 | 3,408.2 |
 | 24 | Gate for one | 237 | 1.4 | 3,407.9 |
 | 24 | Gate for three | 241 | 1.4 | 3,407.9 |
 | 24 | Sum of gates | 233 | 1.4 | 3,407.9 |
@@ -13249,6 +13285,10 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Transferred direction | 2526 | 7.1 | 3,408.4 |
 | 768 | Remeasured reflection | 23236 | 96.6 | 3,408.4 |
 | 768 | Transferred reflection | 3399 | 15.1 | 3,408.4 |
+| 768 | Input projection rank eight | 12547 | 75.0 | 3,408.4 |
+| 768 | Input reflection rank eight | 2836 | 6.7 | 3,408.4 |
+| 768 | Input projection rank four | 15678 | 87.5 | 3,408.2 |
+| 768 | Input reflection rank four | 2839 | 6.6 | 3,408.2 |
 
 ### Does changing the instruction change both answers correctly?
 
@@ -13318,6 +13358,14 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Remeasured reflection | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
 | 24 | Transferred reflection | logic | 0 | 0 | 11 | 2 | 5 | 6 | 0 | 0 |
 | 24 | Transferred reflection | riddle | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| 24 | Input projection rank eight | logic | 1 | 1 | 9 | 1 | 5 | 7 | 0 | 0 |
+| 24 | Input projection rank eight | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Input reflection rank eight | logic | 0 | 1 | 12 | 2 | 5 | 4 | 0 | 3 |
+| 24 | Input reflection rank eight | riddle | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| 24 | Input projection rank four | logic | 1 | 1 | 10 | 1 | 7 | 4 | 0 | 0 |
+| 24 | Input projection rank four | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Input reflection rank four | logic | 0 | 1 | 12 | 2 | 4 | 5 | 0 | 2 |
+| 24 | Input reflection rank four | riddle | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
 | 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
 | 24 | Gate for one | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 24 | Gate for three | logic | 0 | 1 | 7 | 0 | 2 | 14 | 0 | 0 |
@@ -13374,6 +13422,14 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Remeasured reflection | riddle | 5 | 0 | 2 | 0 | 1 | 16 | 0 | 0 |
 | 768 | Transferred reflection | logic | 2 | 0 | 4 | 0 | 4 | 14 | 0 | 0 |
 | 768 | Transferred reflection | riddle | 12 | 0 | 1 | 0 | 2 | 9 | 0 | 0 |
+| 768 | Input projection rank eight | logic | 1 | 0 | 5 | 2 | 5 | 11 | 0 | 2 |
+| 768 | Input projection rank eight | riddle | 9 | 0 | 1 | 0 | 0 | 14 | 0 | 0 |
+| 768 | Input reflection rank eight | logic | 3 | 0 | 2 | 2 | 2 | 15 | 0 | 0 |
+| 768 | Input reflection rank eight | riddle | 11 | 0 | 0 | 0 | 0 | 13 | 0 | 0 |
+| 768 | Input projection rank four | logic | 0 | 0 | 6 | 2 | 5 | 11 | 0 | 1 |
+| 768 | Input projection rank four | riddle | 10 | 0 | 0 | 0 | 1 | 13 | 0 | 0 |
+| 768 | Input reflection rank four | logic | 4 | 1 | 3 | 2 | 1 | 13 | 0 | 0 |
+| 768 | Input reflection rank four | riddle | 10 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 
 The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.
 
@@ -13425,6 +13481,14 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Remeasured reflection | riddle | 677 | 0 | – | 17/48 | – | – |
 | Transferred reflection | logic | 2605 | 0 | – | 15/47 | 1/1 | – |
 | Transferred reflection | riddle | 794 | 0 | – | 26/48 | – | – |
+| Input projection rank eight | logic | 11929 | 0 | – | 12/33 | 1/13 | 0/2 |
+| Input projection rank eight | riddle | 618 | 0 | – | 24/48 | – | – |
+| Input reflection rank eight | logic | 2220 | 0 | – | 15/48 | – | – |
+| Input reflection rank eight | riddle | 616 | 0 | – | 25/48 | – | – |
+| Input projection rank four | logic | 15060 | 0 | – | 8/27 | 5/18 | 2/3 |
+| Input projection rank four | riddle | 618 | 0 | – | 23/48 | – | – |
+| Input reflection rank four | logic | 2223 | 0 | – | 19/48 | – | – |
+| Input reflection rank four | riddle | 616 | 0 | – | 24/48 | – | – |
 
 ### Can a direct answer recover what the teacher solved with deliberation?
 
@@ -13558,6 +13622,22 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Transferred reflection | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Transferred reflection | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
 | Transferred reflection | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Input projection rank eight | logic | Answers | 46 | 17 | 29 | 1 | 11 | 28 | 6 | 2 | 3 |
+| Input projection rank eight | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Input projection rank eight | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Input projection rank eight | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Input reflection rank eight | logic | Answers | 46 | 15 | 31 | 1 | 8 | 28 | 7 | 3 | 3 |
+| Input reflection rank eight | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Input reflection rank eight | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Input reflection rank eight | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Input projection rank four | logic | Answers | 46 | 16 | 30 | 1 | 10 | 28 | 6 | 2 | 3 |
+| Input projection rank four | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Input projection rank four | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Input projection rank four | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Input reflection rank four | logic | Answers | 46 | 16 | 30 | 1 | 8 | 28 | 8 | 3 | 2 |
+| Input reflection rank four | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Input reflection rank four | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Input reflection rank four | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 | Gate for one | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 6 | 1 |
 | Gate for one | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Gate for one | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
@@ -13606,6 +13686,10 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Transferred direction | Four fitted projections | 16 | 9 | 26 | -17 | 5 | 13 | -26 to -8 |
 | Remeasured reflection | Four fitted projections | 36 | 16 | 13 | 3 | 8 | 6 | -7 to +13 |
 | Transferred reflection | Four fitted projections | 42 | 26 | 17 | 9 | 11 | 7 | -7 to +26 |
+| Input projection rank eight | Four fitted projections | 36 | 18 | 15 | 3 | 8 | 6 | -9 to +16 |
+| Input reflection rank eight | Four fitted projections | 39 | 21 | 15 | 6 | 13 | 8 | -8 to +20 |
+| Input projection rank four | Four fitted projections | 36 | 19 | 16 | 3 | 9 | 7 | -10 to +15 |
+| Input reflection rank four | Four fitted projections | 42 | 23 | 14 | 9 | 12 | 6 | -4 to +22 |
 | Quiet sites | Selected sites | 23 | 9 | 15 | -6 | 5 | 8 | -19 to +6 |
 | Reversed teaching | Selected sites | 20 | 9 | 18 | -9 | 6 | 9 | -22 to +3 |
 | Rank four interaction | Selected sites | 36 | 11 | 4 | 7 | 9 | 3 | +0 to +14 |
@@ -13625,10 +13709,20 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Transferred direction | Selected sites | 16 | 11 | 24 | -13 | 7 | 9 | -29 to +2 |
 | Remeasured reflection | Selected sites | 36 | 20 | 13 | 7 | 11 | 7 | -7 to +21 |
 | Transferred reflection | Selected sites | 42 | 27 | 14 | 13 | 13 | 6 | -6 to +31 |
+| Input projection rank eight | Selected sites | 36 | 17 | 10 | 7 | 10 | 8 | -5 to +20 |
+| Input reflection rank eight | Selected sites | 39 | 22 | 12 | 10 | 11 | 7 | -6 to +26 |
+| Input projection rank four | Selected sites | 36 | 16 | 9 | 7 | 10 | 5 | -4 to +18 |
+| Input reflection rank four | Selected sites | 42 | 24 | 11 | 13 | 12 | 5 | -2 to +28 |
 | Remeasured direction | Verified calculation | 33 | 12 | 19 | -7 | 3 | 12 | -18 to +5 |
 | Transferred direction | Verified calculation | 16 | 8 | 32 | -24 | 2 | 13 | -38 to -10 |
 | Remeasured reflection | Verified calculation | 36 | 14 | 18 | -4 | 6 | 8 | -14 to +6 |
 | Transferred reflection | Verified calculation | 42 | 20 | 18 | 2 | 5 | 8 | -13 to +19 |
+| Input projection rank eight | Verified calculation | 36 | 11 | 15 | -4 | 5 | 9 | -14 to +6 |
+| Input reflection rank eight | Verified calculation | 39 | 3 | 4 | -1 | 3 | 4 | -6 to +4 |
+| Input projection rank four | Verified calculation | 36 | 11 | 15 | -4 | 5 | 8 | -13 to +5 |
+| Input reflection rank four | Verified calculation | 42 | 7 | 5 | 2 | 4 | 2 | -3 to +7 |
+| Input projection rank eight | Input reflection rank eight | 36 | 10 | 13 | -3 | 5 | 8 | -13 to +7 |
+| Input projection rank four | Input reflection rank four | 36 | 9 | 15 | -6 | 2 | 8 | -13 to +2 |
 | Remeasured direction | Remeasured reflection | 33 | 10 | 13 | -3 | 6 | 8 | -12 to +6 |
 | Transferred direction | Transferred reflection | 16 | 7 | 33 | -26 | 2 | 11 | -38 to -14 |
 | Activation fit | Mean response | 34 | 13 | 16 | -3 | 6 | 7 | -16 to +10 |
@@ -13661,6 +13755,14 @@ The prefixed pilot mistakenly learned the literal text `Response:` after closing
 | Remeasured reflection | riddle | 48 | 0 | 0 | 33 | 0 | 15 | 13 | 0 | 0 | 17 |
 | Transferred reflection | logic | 48 | 1 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 16 |
 | Transferred reflection | riddle | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 26 |
+| Input projection rank eight | logic | 48 | 15 | 0 | 33 | 0 | 0 | 0 | 0 | 0 | 13 |
+| Input projection rank eight | riddle | 48 | 0 | 0 | 23 | 0 | 25 | 24 | 0 | 0 | 24 |
+| Input reflection rank eight | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 15 |
+| Input reflection rank eight | riddle | 48 | 0 | 0 | 22 | 0 | 26 | 25 | 0 | 0 | 25 |
+| Input projection rank four | logic | 48 | 21 | 0 | 27 | 0 | 0 | 0 | 0 | 0 | 15 |
+| Input projection rank four | riddle | 48 | 0 | 0 | 25 | 0 | 23 | 22 | 0 | 0 | 23 |
+| Input reflection rank four | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 19 |
+| Input reflection rank four | riddle | 48 | 0 | 0 | 23 | 0 | 25 | 24 | 0 | 0 | 24 |
 
 ### Can search directions transfer between adapters?
 
@@ -13720,6 +13822,38 @@ With all four layers edited, starts count first-token choices among 24 cases per
 | Independent | Transferred direction | 24 | 0 | +1.250 | +0.677 | +0.573 | +0.336 to +0.810 |
 | Independent | Remeasured reflection | 17 | 0 | +0.109 | -0.583 | +0.693 | +0.315 to +1.047 |
 | Independent | Transferred reflection | 1 | 0 | -0.674 | -0.089 | -0.586 | -0.711 to -0.456 |
+
+### Can we suppress the calculation update on tool inputs?
+
+The [input projection](ACTIVATIONS.md#can-we-keep-the-calculation-update-away-from-tool-inputs) removes responses on the calibration positions used to write tool commands and supplied-evidence answers. Each control reflects the new weights around the original adapter's input row space. Rank four retains the largest four singular components after projection. Starts count predicted first tokens on the independent catalog. All files share the same base.
+
+| File | Rank | Added parameters | Added bytes | Starts missing /24 | Starts supplied /24 |
+|---|---:|---:|---:|---:|---:|
+| Input projection rank eight | 8 | 294,912 | 590,560 | 24 | 0 |
+| Input reflection rank eight | 8 | 294,912 | 590,560 | 0 | 0 |
+| Input projection rank four | 4 | 147,456 | 295,648 | 22 | 0 |
+| Input reflection rank four | 4 | 147,456 | 295,648 | 0 | 0 |
+
+Dimension counts retained calibration directions. Displacement compares the rounded weight change with the original calculation update. Calibration, Web, Argument and Rules compare response energy with that of the calculation update at identical inputs. Web covers independent starts. Argument covers later positions in the independent command probe. Rules uses replication puzzle inputs. Rule error compares the difference in responses with the parent response. All ratios use squared norms. End-to-end behavior is assessed separately.
+
+| File | Layer | Dimension | Positions | Displacement | Calibration | Web | Argument | Rules | Rule error |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Input projection rank eight | 4 | 504 | 504 | 13.593% | 0.000% | 0.017% | 0.169% | 5.059% | 69.243% |
+| Input projection rank eight | 7 | 504 | 504 | 19.570% | 0.000% | 0.003% | 0.037% | 6.200% | 59.769% |
+| Input projection rank eight | 17 | 504 | 504 | 15.823% | 0.000% | 0.045% | 0.059% | 22.991% | 30.570% |
+| Input projection rank eight | 25 | 504 | 504 | 14.504% | 0.000% | 0.110% | 0.069% | 26.901% | 54.249% |
+| Input reflection rank eight | 4 | 504 | 504 | 13.593% | 268.205% | 265.155% | 269.768% | 214.715% | 23.003% |
+| Input reflection rank eight | 7 | 504 | 504 | 19.570% | 229.694% | 232.679% | 232.426% | 168.660% | 9.502% |
+| Input reflection rank eight | 17 | 504 | 504 | 15.823% | 270.626% | 266.712% | 265.949% | 138.698% | 4.339% |
+| Input reflection rank eight | 25 | 504 | 504 | 14.505% | 257.753% | 246.649% | 253.680% | 177.919% | 19.258% |
+| Input projection rank four | 4 | 504 | 504 | 20.992% | 0.000% | 0.016% | 0.152% | 4.969% | 69.535% |
+| Input projection rank four | 7 | 504 | 504 | 22.509% | 0.000% | 0.003% | 0.036% | 6.188% | 59.772% |
+| Input projection rank four | 17 | 504 | 504 | 16.694% | 0.000% | 0.044% | 0.058% | 22.976% | 30.591% |
+| Input projection rank four | 25 | 504 | 504 | 16.631% | 0.000% | 0.109% | 0.067% | 26.850% | 54.427% |
+| Input reflection rank four | 4 | 504 | 504 | 20.992% | 267.495% | 263.923% | 267.740% | 213.674% | 23.431% |
+| Input reflection rank four | 7 | 504 | 504 | 22.509% | 229.602% | 232.513% | 232.287% | 168.576% | 9.518% |
+| Input reflection rank four | 17 | 504 | 504 | 16.694% | 270.595% | 266.688% | 265.930% | 138.668% | 4.362% |
+| Input reflection rank four | 25 | 504 | 504 | 16.631% | 254.124% | 242.641% | 249.194% | 176.628% | 19.675% |
 
 ### Does the answer follow the requested rule or a shortcut?
 
@@ -14003,6 +14137,18 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | First | Transferred reflection | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Transferred reflection | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Transferred reflection | Reading | 16 | 18 | 11 | 10 | 8 | 0 | 1 | 1 |
+| 24 | First | Input projection rank eight | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Input projection rank eight | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Input projection rank eight | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Input reflection rank eight | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Input reflection rank eight | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Input reflection rank eight | Reading | 11 | 18 | 11 | 6 | 12 | 0 | 5 | 5 |
+| 24 | First | Input projection rank four | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Input projection rank four | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Input projection rank four | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Input reflection rank four | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Input reflection rank four | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Input reflection rank four | Reading | 11 | 18 | 11 | 6 | 12 | 0 | 5 | 5 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -14108,6 +14254,18 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | Independent | Transferred reflection | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
 | 24 | Independent | Transferred reflection | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Transferred reflection | Reading | 18 | 15 | 15 | 11 | 4 | 0 | 4 | 4 |
+| 24 | Independent | Input projection rank eight | Search | 12 | 20 | 10 | 10 | 10 | 2 | 2 | 3 |
+| 24 | Independent | Input projection rank eight | Search pairs | 3 | 5 | 3 | 3 | 2 | 1 | 1 | 1 |
+| 24 | Independent | Input projection rank eight | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Input reflection rank eight | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Input reflection rank eight | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Input reflection rank eight | Reading | 15 | 15 | 15 | 8 | 7 | 0 | 7 | 8 |
+| 24 | Independent | Input projection rank four | Search | 12 | 20 | 10 | 10 | 10 | 2 | 2 | 3 |
+| 24 | Independent | Input projection rank four | Search pairs | 3 | 5 | 3 | 3 | 2 | 1 | 1 | 1 |
+| 24 | Independent | Input projection rank four | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Input reflection rank four | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Input reflection rank four | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Input reflection rank four | Reading | 15 | 15 | 15 | 8 | 7 | 0 | 7 | 8 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -14159,6 +14317,10 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Transferred direction | 9 | 7 | 0 | 15 | 0 | 0 |
 | Remeasured reflection | 0 | 0 | 9 | 15 | 0 | 0 |
 | Transferred reflection | 0 | 0 | 23 | 1 | 0 | 0 |
+| Input projection rank eight | 20 | 16 | 1 | 3 | 0 | 0 |
+| Input reflection rank eight | 0 | 0 | 21 | 3 | 0 | 0 |
+| Input projection rank four | 21 | 17 | 0 | 3 | 0 | 0 |
+| Input reflection rank four | 0 | 0 | 23 | 1 | 0 | 0 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
 | Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
@@ -15539,10 +15701,22 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Joint 2.69B | Read | 17 | 18 | 17 | 1 | 3.7 | 3,407.9 |
 | 24 | First | Scrambled 2.69B | Search | 0 | 27 | 0 | 27 | 3.7 | 3,407.9 |
 | 24 | First | Scrambled 2.69B | Read | 17 | 18 | 17 | 1 | 3.7 | 3,407.9 |
+| 24 | First | Paired 2.39B | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Paired 2.39B | Read | 12 | 18 | 12 | 6 | 3.2 | 3,251.2 |
+| 24 | First | Rotated 2.39B | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Rotated 2.39B | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
+| 24 | First | Paired 2.69B | Search | 0 | 27 | 0 | 27 | 4.4 | 3,407.9 |
+| 24 | First | Paired 2.69B | Read | 13 | 18 | 13 | 5 | 4.4 | 3,407.9 |
+| 24 | First | Rotated 2.69B | Search | 0 | 27 | 0 | 27 | 3.3 | 3,407.9 |
+| 24 | First | Rotated 2.69B | Read | 16 | 18 | 16 | 2 | 3.3 | 3,407.9 |
 | 24 | First | Decision 2.39B | Search | 0 | 27 | 0 | 27 | 3.1 | 3,251.2 |
 | 24 | First | Decision 2.39B | Read | 11 | 18 | 11 | 7 | 3.1 | 3,251.2 |
 | 24 | First | Earlier 2.39B | Search | 0 | 27 | 0 | 27 | 3.1 | 3,251.2 |
 | 24 | First | Earlier 2.39B | Read | 11 | 18 | 11 | 7 | 3.1 | 3,251.2 |
+| 24 | First | Decision 2.69B | Search | 0 | 27 | 0 | 27 | 3.6 | 3,407.9 |
+| 24 | First | Decision 2.69B | Read | 16 | 18 | 16 | 2 | 3.6 | 3,407.9 |
+| 24 | First | Earlier 2.69B | Search | 0 | 27 | 0 | 27 | 3.5 | 3,407.9 |
+| 24 | First | Earlier 2.69B | Read | 14 | 18 | 14 | 4 | 3.5 | 3,407.9 |
 | 24 | Second | 120B teacher | Search | 20 | 20 | 20 | 0 | – | – |
 | 24 | Second | 120B teacher | Read | 15 | 15 | 15 | 0 | – | – |
 | 24 | Second | Intact 3.22B | Search | 28 | 20 | 10 | 10 | – | – |
@@ -15613,10 +15787,22 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Joint 2.69B | Read | 18 | 15 | 15 | 0 | 5.7 | 3,407.9 |
 | 24 | Second | Scrambled 2.69B | Search | 9 | 20 | 7 | 13 | 5.8 | 3,407.9 |
 | 24 | Second | Scrambled 2.69B | Read | 16 | 15 | 13 | 2 | 5.8 | 3,407.9 |
+| 24 | Second | Paired 2.39B | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Paired 2.39B | Read | 12 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Rotated 2.39B | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Rotated 2.39B | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Paired 2.69B | Search | 3 | 20 | 3 | 17 | 4.8 | 3,407.9 |
+| 24 | Second | Paired 2.69B | Read | 13 | 15 | 12 | 3 | 4.8 | 3,407.9 |
+| 24 | Second | Rotated 2.69B | Search | 2 | 20 | 0 | 20 | 4.8 | 3,407.9 |
+| 24 | Second | Rotated 2.69B | Read | 17 | 15 | 14 | 1 | 4.8 | 3,407.9 |
 | 24 | Second | Decision 2.39B | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
 | 24 | Second | Decision 2.39B | Read | 12 | 15 | 10 | 5 | 4.0 | 3,251.2 |
 | 24 | Second | Earlier 2.39B | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
 | 24 | Second | Earlier 2.39B | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Decision 2.69B | Search | 10 | 20 | 8 | 12 | 5.6 | 3,407.9 |
+| 24 | Second | Decision 2.69B | Read | 14 | 15 | 12 | 3 | 5.6 | 3,407.9 |
+| 24 | Second | Earlier 2.69B | Search | 3 | 20 | 3 | 17 | 4.5 | 3,407.9 |
+| 24 | Second | Earlier 2.69B | Read | 16 | 15 | 14 | 1 | 4.5 | 3,407.9 |
 
 For the direct weight edits, the next three columns count successful searches by the evidence that had to be retrieved. Both sources requires a database request followed by a web request. A pair requires correct searches for both comparison directions with the same exhibit and evidence. Shared pairs also succeeded in both directions for the teacher.
 
@@ -15639,8 +15825,14 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Conditional gain | 0 | 0 | 8 | 0 | 0 |
 | 24 | First | Common gain | 0 | 0 | 13 | 0 | 0 |
 | 24 | First | Shuffled gain | 0 | 0 | 8 | 0 | 0 |
+| 24 | First | Paired 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Rotated 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Paired 2.69B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Rotated 2.69B | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Decision 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Decision 2.69B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Earlier 2.69B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | 120B teacher | 0 | 18 | 2 | 5 | 5 |
 | 24 | Second | Card conditional | 0 | 10 | 3 | 1 | 0 |
 | 24 | Second | Card common | 0 | 12 | 0 | 1 | 0 |
@@ -15658,8 +15850,14 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | Second | Conditional gain | 0 | 10 | 4 | 0 | 0 |
 | 24 | Second | Common gain | 0 | 10 | 3 | 1 | 0 |
 | 24 | Second | Shuffled gain | 0 | 9 | 3 | 1 | 0 |
+| 24 | Second | Paired 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Rotated 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Paired 2.69B | 0 | 3 | 0 | 1 | 1 |
+| 24 | Second | Rotated 2.69B | 0 | 1 | 1 | 0 | 0 |
 | 24 | Second | Decision 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Decision 2.69B | 0 | 10 | 0 | 2 | 2 |
+| 24 | Second | Earlier 2.69B | 0 | 3 | 0 | 0 | 0 |
 
 The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the right card paired with either an unrelated month or the correct measurement.
 
@@ -15694,8 +15892,14 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Shuffled gain | 19 | 17 | 0 | 5 | 21 | 23 |
 | 24 | Joint 2.69B | 20 | 16 | 4 | 0 | 0 | 0 |
 | 24 | Scrambled 2.69B | 24 | 14 | 0 | 0 | 0 | 0 |
+| 24 | Paired 2.39B | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Rotated 2.39B | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Paired 2.69B | 6 | 5 | 4 | 14 | 1 | 1 |
+| 24 | Rotated 2.69B | 1 | 1 | 20 | 3 | 0 | 0 |
 | 24 | Decision 2.39B | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Earlier 2.39B | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Decision 2.69B | 17 | 12 | 6 | 1 | 1 | 0 |
+| 24 | Earlier 2.69B | 4 | 4 | 20 | 0 | 0 | 0 |
 
 Among those 24 card cases, the following rows condition on a valid first call for the correct month. Shared calls count the same requests made by the teacher. We divide the next actions into another lookup, an invalid or unfinished reply, YES and NO. Copied requires a verdict with both the correct card number and returned value. Correct also requires the right comparison. Shared wins also succeeded for the teacher. No parser changes apply.
 
@@ -15718,8 +15922,14 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | Card conditional | 13 | 11 | 0 | 0 | 12 | 1 | 13 | 8 | 3 |
 | 24 | Card common | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 | 24 | Card shuffled | 17 | 14 | 0 | 0 | 16 | 1 | 16 | 9 | 4 |
+| 24 | Paired 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rotated 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Paired 2.69B | 5 | 5 | 0 | 0 | 2 | 3 | 4 | 2 | 2 |
+| 24 | Rotated 2.69B | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
 | 24 | Decision 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Decision 2.69B | 12 | 11 | 0 | 0 | 3 | 9 | 12 | 9 | 8 |
+| 24 | Earlier 2.69B | 4 | 4 | 0 | 0 | 1 | 3 | 4 | 3 | 3 |
 
 We matched 24 requests for the same card by adding one observation from an unrelated month. Removing that line must restore the original prompt exactly. Both prompts require the same valid WEB command. Lost and gained count changes in correct initial requests. Of the losses, Answered counts immediate verdicts. Copied counts those verdicts that used the requested card number and the unrelated observation's value. These figures are diagnostic and carry no search credit.
 
@@ -15742,8 +15952,14 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | Card conditional | 13 | 15 | 10 | 3 | 5 | 3 | 3 |
 | 24 | Card common | 18 | 16 | 15 | 3 | 1 | 3 | 3 |
 | 24 | Card shuffled | 17 | 14 | 12 | 5 | 2 | 5 | 5 |
+| 24 | Paired 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rotated 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Paired 2.69B | 5 | 1 | 0 | 5 | 1 | 5 | 2 |
+| 24 | Rotated 2.69B | 1 | 0 | 0 | 1 | 0 | 1 | 1 |
 | 24 | Decision 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Decision 2.69B | 12 | 1 | 1 | 11 | 0 | 11 | 1 |
+| 24 | Earlier 2.69B | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
 
 The next table follows those extra-observation prompts after a correct request. Copied requires both the requested card number and the newly returned value. Correct includes the verdict. More lookups fail the shortest-search test.
@@ -15767,16 +15983,35 @@ The next table follows those extra-observation prompts after a correct request. 
 | 24 | Card conditional | 15 | 2 | 7 | 4 | 4 | 0 | 4 | 2 | 0 |
 | 24 | Card common | 16 | 2 | 9 | 4 | 3 | 0 | 3 | 2 | 0 |
 | 24 | Card shuffled | 14 | 1 | 7 | 5 | 2 | 0 | 2 | 1 | 0 |
+| 24 | Paired 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rotated 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Paired 2.69B | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 24 | Rotated 2.69B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Decision 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Decision 2.69B | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
+| 24 | Earlier 2.69B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
 | 24 | First | Search | Decision 2.39B | Earlier 2.39B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Decision 2.39B | Paired 2.39B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Decision 2.39B | Rotated 2.39B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Decision 2.39B | Uniform joint | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Decision 2.39B | Uniform individual | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Decision 2.69B | Earlier 2.69B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Decision 2.69B | Paired 2.69B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Decision 2.69B | Rotated 2.69B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Decision 2.69B | Joint 2.69B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Decision 2.69B | Unfitted 2.69B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Paired 2.39B | Uniform joint | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Paired 2.39B | Rotated 2.39B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Paired 2.39B | Uniform individual | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Paired 2.69B | Joint 2.69B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Paired 2.69B | Rotated 2.69B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Paired 2.69B | Unfitted 2.69B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Card conditional | Common gain | 27 | 5 | 0 | 2 | 20 |
 | 24 | First | Search | Card conditional | Card common | 27 | 0 | 5 | 0 | 22 |
 | 24 | First | Search | Card conditional | Card shuffled | 27 | 3 | 2 | 0 | 22 |
@@ -15827,8 +16062,21 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Read | Decision 2.39B | Earlier 2.39B | 18 | 11 | 0 | 0 | 7 |
+| 24 | First | Read | Decision 2.39B | Paired 2.39B | 18 | 11 | 0 | 1 | 6 |
+| 24 | First | Read | Decision 2.39B | Rotated 2.39B | 18 | 11 | 0 | 0 | 7 |
 | 24 | First | Read | Decision 2.39B | Uniform joint | 18 | 11 | 0 | 0 | 7 |
 | 24 | First | Read | Decision 2.39B | Uniform individual | 18 | 11 | 0 | 3 | 4 |
+| 24 | First | Read | Decision 2.69B | Earlier 2.69B | 18 | 13 | 3 | 1 | 1 |
+| 24 | First | Read | Decision 2.69B | Paired 2.69B | 18 | 12 | 4 | 1 | 1 |
+| 24 | First | Read | Decision 2.69B | Rotated 2.69B | 18 | 15 | 1 | 1 | 1 |
+| 24 | First | Read | Decision 2.69B | Joint 2.69B | 18 | 16 | 0 | 1 | 1 |
+| 24 | First | Read | Decision 2.69B | Unfitted 2.69B | 18 | 10 | 6 | 1 | 1 |
+| 24 | First | Read | Paired 2.39B | Uniform joint | 18 | 11 | 1 | 0 | 6 |
+| 24 | First | Read | Paired 2.39B | Rotated 2.39B | 18 | 11 | 1 | 0 | 6 |
+| 24 | First | Read | Paired 2.39B | Uniform individual | 18 | 11 | 1 | 3 | 3 |
+| 24 | First | Read | Paired 2.69B | Joint 2.69B | 18 | 13 | 0 | 4 | 1 |
+| 24 | First | Read | Paired 2.69B | Rotated 2.69B | 18 | 13 | 0 | 3 | 2 |
+| 24 | First | Read | Paired 2.69B | Unfitted 2.69B | 18 | 11 | 2 | 0 | 5 |
 | 24 | First | Read | Card conditional | Common gain | 18 | 7 | 1 | 0 | 10 |
 | 24 | First | Read | Card conditional | Card common | 18 | 7 | 1 | 0 | 10 |
 | 24 | First | Read | Card conditional | Card shuffled | 18 | 8 | 0 | 0 | 10 |
@@ -15879,8 +16127,21 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
 | 24 | Second | Search | Decision 2.39B | Earlier 2.39B | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Decision 2.39B | Paired 2.39B | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Decision 2.39B | Rotated 2.39B | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Decision 2.39B | Uniform joint | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Decision 2.39B | Uniform individual | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Decision 2.69B | Earlier 2.69B | 20 | 3 | 5 | 0 | 12 |
+| 24 | Second | Search | Decision 2.69B | Paired 2.69B | 20 | 1 | 7 | 2 | 10 |
+| 24 | Second | Search | Decision 2.69B | Rotated 2.69B | 20 | 0 | 8 | 0 | 12 |
+| 24 | Second | Search | Decision 2.69B | Joint 2.69B | 20 | 7 | 1 | 3 | 9 |
+| 24 | Second | Search | Decision 2.69B | Unfitted 2.69B | 20 | 8 | 0 | 4 | 8 |
+| 24 | Second | Search | Paired 2.39B | Uniform joint | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Paired 2.39B | Rotated 2.39B | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Paired 2.39B | Uniform individual | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Paired 2.69B | Joint 2.69B | 20 | 1 | 2 | 9 | 8 |
+| 24 | Second | Search | Paired 2.69B | Rotated 2.69B | 20 | 0 | 3 | 0 | 17 |
+| 24 | Second | Search | Paired 2.69B | Unfitted 2.69B | 20 | 2 | 1 | 10 | 7 |
 | 24 | Second | Search | Card conditional | Common gain | 20 | 3 | 0 | 1 | 16 |
 | 24 | Second | Search | Card conditional | Card common | 20 | 3 | 0 | 2 | 15 |
 | 24 | Second | Search | Card conditional | Card shuffled | 20 | 3 | 0 | 1 | 16 |
@@ -15931,8 +16192,21 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Read | Decision 2.39B | Earlier 2.39B | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Decision 2.39B | Paired 2.39B | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Decision 2.39B | Rotated 2.39B | 15 | 10 | 0 | 0 | 5 |
 | 24 | Second | Read | Decision 2.39B | Uniform joint | 15 | 10 | 0 | 0 | 5 |
 | 24 | Second | Read | Decision 2.39B | Uniform individual | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Decision 2.69B | Earlier 2.69B | 15 | 12 | 0 | 2 | 1 |
+| 24 | Second | Read | Decision 2.69B | Paired 2.69B | 15 | 12 | 0 | 0 | 3 |
+| 24 | Second | Read | Decision 2.69B | Rotated 2.69B | 15 | 12 | 0 | 2 | 1 |
+| 24 | Second | Read | Decision 2.69B | Joint 2.69B | 15 | 12 | 0 | 3 | 0 |
+| 24 | Second | Read | Decision 2.69B | Unfitted 2.69B | 15 | 12 | 0 | 3 | 0 |
+| 24 | Second | Read | Paired 2.39B | Uniform joint | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Paired 2.39B | Rotated 2.39B | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Paired 2.39B | Uniform individual | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Paired 2.69B | Joint 2.69B | 15 | 12 | 0 | 3 | 0 |
+| 24 | Second | Read | Paired 2.69B | Rotated 2.69B | 15 | 12 | 0 | 2 | 1 |
+| 24 | Second | Read | Paired 2.69B | Unfitted 2.69B | 15 | 12 | 0 | 3 | 0 |
 | 24 | Second | Read | Card conditional | Common gain | 15 | 9 | 0 | 0 | 6 |
 | 24 | Second | Read | Card conditional | Card common | 15 | 9 | 0 | 0 | 6 |
 | 24 | Second | Read | Card conditional | Card shuffled | 15 | 9 | 0 | 0 | 6 |

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+A rank-four input projection on the 2.69B student recovered 12 searches while keeping four of five complete letter-puzzle families. The calculation adapter had solved zero searches. The edited student still missed 56 of the 92 teacher successes on this development panel and did not solve a single complete logic family.
+
+The [comparison with matched edits](INQUIRY.md#can-the-calculation-adapter-leave-tool-inputs-alone) tracks individual answers lost and gained, along with adapter size, memory and time.
+
 On fresh reasoning tasks the intact 3.22B student kept 30 of 48 pairs solved by the 120B teacher. Joint channel selection at 2.39B kept 12 and individual selection kept five. At 2.69B both kept 21, with only 15 in common. Editing the individual cut recovered 11 successful short searches out of 192, then 19, then 26. That file still missed 36 of the teacher’s 47 successful short searches.
 
 The [Fresh panel](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) measures reasoning before the tool edits. Separately, the first four rounds of edits brought the 2.39B file from zero searches to 11. Five were successes shared with the 120B teacher. No search problem succeeded in both comparison directions. On 24 matched questions, adding a measurement from the wrong month reduced correct web calls from 17 to zero.
@@ -393,6 +397,8 @@ On 32 separate pairs we measured how faithfully each packed file preserved the i
 | Mismatched differences | 21 | 3.10% | +0.61% to +5.70% |
 
 We repeated this comparison at 2.69B. Protecting the decision positions reduced internal error by 5.99% against the earlier positions, with a 95% interval of +4.28% to +7.53%. Only 19 of the 32 individual pairs improved. Against the paired selection using differences between activations, the reduction was 1.07% with an interval of −0.53% to +2.53%. These measurements concern the packed weights on the internal test.
+
+In [24-token tool tests](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) the 2.69B decision file solved ten searches, including all three solved by the earlier-position file. It kept eight of the teacher’s 47 searches, up from three. Both solved 30 of 48 reading questions with evidence supplied. All successful searches came from the second catalog. These files use different channel selections from the 2.69B calculation adapter experiments.
 
 **The predicted reasoning gain failed to appear on Fresh at 2.39B.** The final 16 tokens can supply information unavailable at the earlier position. Protecting that later state lowered internal error but retained fewer of the 120B teacher’s successes. It gained two teacher pairs and lost five compared with the earlier positions. The exploratory interval for the net change ranges from −8 to +2 pairs. All five lost pairs received complete replies on both sides. The failures cannot be explained by missing final answers.
 
@@ -894,6 +900,54 @@ All four edits used 24 tokens per reply on both catalogs. The first two columns 
 The [first-action replay](reports/cognition.md#why-did-a-predicted-web-start-fail-to-produce-a-valid-command) reproduced all 144 parsed first actions and lengths for the parent and both targeted edits. Of 24 independent requests with the correct card, the transferred file produced the two-token web verb 24 times. Fifteen calls had extra arguments, two requested the wrong month and seven requested the right one. The newly measured file produced the verb 18 times and stopped without an argument every time. The parent produced it eleven times and added extra arguments each time. These measurements use the deployed runner. The earlier first-token probes ran in the intervention model, so the counts can differ.
 
 **Thirteen of the 15 invalid calls with extra fields already contained the right month as their first argument.** Including the seven valid calls, the transferred file wrote the correct prefix 20 times in 24 attempts. The parent did so eight times and the newly measured file zero times. The prefix check came after inspecting the error categories. No rejected command receives credit, and we cannot infer whether a model that stopped at the right time would have used the result correctly.
+
+### Can the calculation adapter leave tool inputs alone?
+
+**The suppression generalized across catalogs. It also removed much of the adapter’s response on puzzles.** We took 504 inputs per layer from the unadapted student as it processed the calibration questions and correct tool replies. We [projected each layer’s update away from those inputs](reports/cognition.md#can-we-suppress-the-calculation-update-on-tool-inputs). At each rank we also tested a reflection with the same weight displacement and singular values before rounding.
+
+| Adapter | Bytes added | Predicted web starts /24 | Predicted starts if evidence supplied /24 |
+|---|---:|---:|---:|
+| Original calculation | 590,560 | 10 | 0 |
+| Rank eight projection | 590,560 | 24 | 0 |
+| Rank eight reflection | 590,560 | 0 | 0 |
+| Rank four projection | 295,648 | 22 | 0 |
+| Rank four reflection | 295,648 | 0 | 0 |
+
+On the independent tool inputs, both projections left less than 0.2% of the original adapter’s response energy at every tested layer, both at the first token and during the request. The reflections amplified that response to more than twice its original energy. On separate rule inputs the projections left about 5% to 27%. These percentages compare squared output norms on fixed activations. They cannot tell us whether the model completed the task.
+
+The [first rank-four replay failed](ACTIVATIONS.md#check-the-memory-layout-during-reload). Matching tensor storage order restored exact replay and rollback on both catalogs. The four exported files were byte-identical across attempts. Only the verified rerun contributes results. Halving the rank saved 294,912 bytes on the adapter. The underlying 2.69B file stayed the same size.
+
+**The rank-eight projection completed 12 of 192 short searches.** The original 2.69B recipient solved 13. Ten were the same searches. The projection lost three and gained two. Both kept ten of the 47 teacher successes but only eight of those were shared. All 12 projected successes came from the same independent catalog condition with a correct card and a missing measurement. With a measurement from the wrong month, the projection still made zero web calls in 24 attempts.
+
+| File | Valid calls /24 | Right month /24 | Searches /192 | Teacher searches kept /47 | Teacher reads kept /33 |
+|---|---:|---:|---:|---:|---:|
+| 2.69B recipient | 19 | 17 | 13 | 10 | 26 |
+| Calculation parent | 0 | 0 | 0 | 0 | 18 |
+| Rank eight projection | 20 | 16 | 12 | 10 | 26 |
+| Rank four projection | 21 | 17 | 12 | 10 | 26 |
+| Rank eight reflection | 0 | 0 | 0 | 0 | 14 |
+| Rank four reflection | 0 | 0 | 0 | 0 | 14 |
+
+The [short tests](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) used 24 tokens per reply. The projection kept every reading success of the 2.69B recipient. It missed seven teacher reading successes. The first two columns use the same 24 independent missing-measurement questions as the output-direction experiment.
+
+**Three of the five letter families survived together with the 12 searches.** The projection missed our targets of all five families and all 13 original searches. On the same 96 puzzles the projected student kept 36 teacher answers, up three against the original recipient and down four against the calculation parent.
+
+| Deployment | Teacher puzzles kept /92 | Logic families /12 | Letter families /12 | Generated tokens | Batched seconds | Server buffers in MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B recipient | 33 | 0 | 0 | 66,408 | 119.2 | 3,407.9 |
+| Calculation parent | 40 | 0 | 5 | 2,838 | 6.8 | 3,408.4 |
+| Rank eight projection | 36 | 0 | 3 | 12,547 | 75.0 | 3,408.4 |
+| Rank four projection | 36 | 0 | 4 | 15,678 | 87.5 | 3,408.2 |
+| Rank eight reflection | 39 | 0 | 5 | 2,836 | 6.7 | 3,408.4 |
+| Rank four reflection | 42 | 0 | 5 | 2,839 | 6.6 | 3,408.2 |
+
+On the [768-token puzzles](reports/cognition.md#how-sensitive-are-the-gains-to-which-puzzles-we-sampled) the projection gained 18 teacher answers and lost 15 against the recipient. The exploratory 95% interval for that difference runs from nine fewer to 16 more. Relative to the calculation parent it gained eleven and lost 15, with an interval of −14 to +6. Fifteen logic responses needed the controller to end the work period. The calculation parent needed zero. Batched time excludes loading. Server buffers are a partial measure of runtime memory.
+
+**The half-rank adapter kept four of five complete letter families, one more than the rank-eight projection.** Both projections solved the same 12 searches and 28 reading questions. Their action records including token lengths matched on 131 of 144 independent episodes. The shorter adapter file took longer to run on puzzles. Twenty-one logic replies needed the controller to end the work period.
+
+The two projections kept 31 of the same teacher answers, with five unique to each. The exploratory 95% interval for that difference spans −7 to +7. Against the original 2.69B recipient, rank four gained 19 teacher answers and lost 16. The interval for the difference runs from ten fewer to 15 more. This small development panel does not establish a net reasoning gain.
+
+**The controls support a tradeoff.** Both reflections retained the parent’s five letter families and solved zero searches. Relative to its own reflection, the rank-eight projection gained ten teacher puzzle answers and lost 13. At rank four the projection gained nine and lost 15. The corresponding 95% intervals for the net changes were −13 to +7 and −13 to +2. We tested both ranks on the same questions and student. A separate student and an independent task sample would be needed to establish that the technique generalizes.
 
 ### Did any weight edit recover complete rule families in direct mode?
 

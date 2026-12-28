@@ -675,7 +675,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
-<a href="inquiry.html#did-targeting-the-full-command-recover-usable-searches">Search recovery and reasoning losses →</a> &nbsp;
+<a href="inquiry.html#can-the-calculation-adapter-leave-tool-inputs-alone">Search recovery at two adapter sizes →</a> &nbsp;
 <a href="inquiry.html#did-the-reasoning-gain-repeat-on-fresh-questions">Fresh reasoning test →</a> &nbsp;
 <a href="inquiry.html#could-we-simply-weaken-the-tool-adapter">Reasoning repair →</a> &nbsp;
 <a href="inquiry.html#does-the-student-still-notice-the-wrong-measurement">Lookup behavior →</a> &nbsp;
@@ -683,6 +683,7 @@ def overview():
 <a href="inquiry.html#what-changed-in-the-live-test">Live results →</a> &nbsp;
 <a href="cognition.html#how-much-of-the-reasoning-gap-is-unfinished-work">Unfinished work →</a>
 <details><summary>More experiments</summary><div><a href="cognition.html#does-the-edit-preserve-unaided-thinking">Unaided comparison →</a>
+<a href="inquiry.html#did-targeting-the-full-command-recover-usable-searches">Earlier search recovery and reasoning losses →</a>
 <a href="cognition.html#does-revisiting-six-layers-help-complete-the-route">Repeating layers →</a>
 <a href="policy.html#do-more-reasoning-tokens-help">Reasoning budgets →</a>
 <a href="binding.html#does-the-model-choose-the-right-name-and-stop">Argument selection →</a>
