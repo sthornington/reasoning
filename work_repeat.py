@@ -309,6 +309,11 @@ def report():
     for name, (parent, target) in rank_restore.ROUTES.items():
         selected, control = rank_restore.arms(name)
         restored.append((selected, (parent, target, control)))
+    for prefix, base in (("stream-cut-", z.t.BASE), ("stream-fold-", z.bridge.BASE)):
+        average, change, full = (prefix + k for k in ("common", "change", "both"))
+        restored.extend(
+            [(change, (base,)), (average, (base, change)), (full, (base, average))]
+        )
     for target, refs in (
         (
             "delta-intact-full",

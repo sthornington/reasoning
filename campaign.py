@@ -670,6 +670,9 @@ def order_followups(early_layouts, trimmed):
                     for key in weighted_fold:
                         yield independent.pop("independent-direct-" + key)
                     yield from transfers
+                    # Measure the same fresh pairs on both baselines before any repairs.
+                    yield from work_repeat.trials(anchors)
+                    yield from work_repeat.trials(paired_stream.FILES)
                     yield from layer_reserve.jobs(folded)
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))
                     yield action_filter.job("intact")
@@ -679,7 +682,6 @@ def order_followups(early_layouts, trimmed):
                     yield from restore_requests("intact")
                     yield from work_repeat.trials(
                         (
-                            *paired_stream.FILES,
                             state_bridge.BASE,
                             *folded,
                             *balanced,
@@ -712,8 +714,7 @@ def order_followups(early_layouts, trimmed):
                                     ]
                                 )
                     # Compare a single resident adapter with both standalone controls.
-                    for width, anchor in zip(("intact", "cut"), anchors, strict=True):
-                        yield from work_repeat.trials((anchor,))
+                    for width in ("intact", "cut"):
                         if width == "cut":
                             yield from work_repeat.trials((work_relearn.PARENT,))
                         yield from contract_trial.jobs(width)

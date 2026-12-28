@@ -5566,6 +5566,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, digit mean | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 286.5 |
 | Cut, paired change | 13 | 82 | 7 | 0 | 24 | 0 | 3,411.53 | 369.2 |
 | Cut, pair average | 20 | 75 | 6 | 0 | 24 | 0 | 3,411.53 | 325.6 |
+| Cut, full residual | 21 | 75 | 5 | 0 | 24 | 0 | 3,411.53 | 333.6 |
 | Cut, restore request responses | 18 | 77 | 9 | 0 | 24 | 0 | 3,411.53 | 58.8 |
 | Cut, restore average response | 19 | 76 | 9 | 0 | 24 | 0 | 3,411.53 | 63.1 |
 | Cut, protect verdicts | 18 | 77 | 9 | 0 | 24 | 0 | 3,411.53 | 35.4 |
@@ -5613,6 +5614,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, digit mean | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | Cut, paired change | 3 | 1 | 4 | 4 | 0 | 0 | 1 |
 | Cut, pair average | 6 | 2 | 6 | 4 | 0 | 0 | 2 |
+| Cut, full residual | 4 | 1 | 8 | 6 | 0 | 0 | 2 |
 | Cut, restore request responses | 0 | 7 | 6 | 5 | 0 | 0 | 0 |
 | Cut, restore average response | 0 | 8 | 6 | 5 | 0 | 0 | 0 |
 | Cut, protect verdicts | 0 | 8 | 6 | 4 | 0 | 0 | 0 |
@@ -5663,6 +5665,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B, digit mean | 0/47 | 1/34 | 14 | 0 |
 | Cut, paired change | 5/47 | 1/34 | 7 | 0 |
 | Cut, pair average | 9/47 | 3/34 | 6 | 0 |
+| Cut, full residual | 8/47 | 3/34 | 5 | 1 |
 | Cut, restore request responses | 9/47 | 4/34 | 9 | 0 |
 | Cut, restore average response | 10/47 | 4/34 | 9 | 0 |
 | Cut, protect verdicts | 10/47 | 3/34 | 9 | 0 |
@@ -5714,6 +5717,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B, digit mean | 25 | 320.0 | 90 | 85 | 49 | 51 |
 | Cut, paired change | 48 | 704.5 | 23 | 197 | 4 | 1 |
 | Cut, pair average | 69 | 665.7 | 47 | 177 | 0 | 0 |
+| Cut, full residual | 65 | 674.5 | 42 | 182 | 0 | 0 |
 | Cut, restore request responses | 58 | 45.3 | 216 | 5 | 3 | 0 |
 | Cut, restore average response | 58 | 48.4 | 215 | 6 | 3 | 0 |
 | Cut, protect verdicts | 56 | 32.7 | 221 | 2 | 1 | 0 |
@@ -5752,6 +5756,8 @@ The files use the same 768-token policy with the same adapter active throughout,
 | Cut, paired change | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Cut, pair average | Pairs /112 | 20 | 20 | 75 | 45 | 4 | 0 |
 | Cut, pair average | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Cut, full residual | Pairs /112 | 21 | 20 | 75 | 44 | 4 | 0 |
+| Cut, full residual | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Cut, restore request responses | Pairs /112 | 18 | 18 | 77 | 48 | 5 | 0 |
 | Cut, restore request responses | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Cut, restore average response | Pairs /112 | 19 | 19 | 76 | 47 | 5 | 0 |
@@ -8930,7 +8936,7 @@ Storage includes both adapter factors and the deployed base. The intact model in
 | Cut | 2,692,905,984 | 0 | 1,572,387,744 | 3,407.87 | 348.6 |
 | Cut, paired change | 2,694,822,912 | 3,837,632 | 1,576,225,376 | 3,411.53 | 369.2 |
 | Cut, pair average | 2,694,822,912 | 3,837,632 | 1,576,225,376 | 3,411.53 | 325.6 |
-| Cut, full residual | 2,694,822,912 | 3,837,632 | 1,576,225,376 | – | – |
+| Cut, full residual | 2,694,822,912 | 3,837,632 | 1,576,225,376 | 3,411.53 | 333.6 |
 | 1.71B unadapted | 1,711,438,848 | 0 | 1,063,762,848 | 2,914.75 | 268.7 |
 | 1.71B, paired change | 1,712,503,808 | 2,133,696 | 1,065,896,544 | – | – |
 | 1.71B, pair average | 1,712,503,808 | 2,133,696 | 1,065,896,544 | – | – |
@@ -8942,6 +8948,7 @@ No calculations or partial answers are supplied in these independent trials. Rec
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Cut, paired change | 13 | 5 | 1 | 7 | 82 | 0 | 24 |
 | Cut, pair average | 20 | 9 | 3 | 6 | 75 | 0 | 24 |
+| Cut, full residual | 21 | 9 | 3 | 5 | 75 | 0 | 24 |
 
 How uncertain is the net change in solved pairs? A gain requires both answers on a previously missed pair. Resample 16 whole pairs with replacement within each of seven families. We calculate the exact distribution of the bootstrap score changes by adding the possible gains, ties and losses for each draw. The central 95% interval covers variation among these generated pairs. It cannot capture variation in training seeds, prompts from other families or student architectures. These comparisons reuse a development panel and are exploratory.
 
@@ -8949,6 +8956,7 @@ How uncertain is the net change in solved pairs? A gain requires both answers on
 |---|---|---:|---:|---:|---:|
 | Cut, paired change | Unedited | 6 | 7 | -1 | -8 to +6 |
 | Cut, pair average | Unedited | 12 | 6 | +6 | -2 to +14 |
+| Cut, full residual | Unedited | 12 | 5 | +7 | -1 to +15 |
 
 ### Are the three weight corrections different?
 
@@ -8990,6 +8998,26 @@ The independent 768-token trials supply no answer prefixes or calculations. Teac
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2.69B | Intact reference | 61 | 59 | 36 | 47 | 2 | 20 | 4 | 3,689.79 | 365.8 |
 | 2.69B | Unedited | 14 | 14 | 81 | 0 | 0 | 0 | 24 | 3,407.87 | 348.6 |
+| 2.69B | Full fit | 21 | 20 | 75 | 11 | 5 | 0 | 24 | 3,411.53 | 333.6 |
+
+### Does the pair-average fit transfer to distinct checkpoints?
+
+Each BF16 model supplies its own reference. We [fixed two predictions](ACTIVATIONS.md#does-fitting-the-pair-average-work-on-separately-trained-checkpoints) before running the tests. The full correction should be closer to the pair-average correction than to the change-only correction. Fitting the average should also leave less error in the response to a changed premise on the 32 held-out pairs. Layers counts individual layers where the first prediction held. The pooled cosines use all layers together. Both requires the pooled prediction and the error prediction.
+
+| Model | Text parameters | After cut | Added by fit | Mean cosine | Change cosine | Layers | Mean fit error | Change fit error | Both |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 3B | 3,831,659,520 | 3,279,584,256 | 2,076,672 | 0.9539 | 0.0179 | 26/26 | 0.9995 | 1.0020 | Yes |
+
+We physically removed a quarter of feed-forward channels per layer in memory. The selected cut kept the channels with the highest activation energy times squared output column norm. All three fits start from this cut. Errors are relative to the selected cut, so smaller is better. Work error measures changes at the open work position. Checked supplies calculations. Direct uses 64 other pairs. Both token checks supply any shared initial answer tokens and score the first distinguishing token against the entire vocabulary. The closed-form corrections were saved and reloaded. These checks measure a mechanism within one architecture family. They do not measure exported size or autonomous reasoning.
+
+| Model | Condition | Work change error | Checked /32 | Direct mean error | Direct change error | Tokens /128 | Pairs /64 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 3B | Original | 0.0000 | 7 | 0.0000 | 0.0000 | 27 | 3 |
+| 3B | Random cut | 1.1372 | 0 | 1.8241 | 1.3667 | 7 | 0 |
+| 3B | Selected cut | 1.0000 | 9 | 1.0000 | 1.0000 | 23 | 0 |
+| 3B | Pair average | 0.9995 | 9 | 0.9217 | 0.9930 | 23 | 1 |
+| 3B | Change only | 1.0020 | 6 | 0.9969 | 1.0010 | 23 | 0 |
+| 3B | Full fit | 0.9928 | 9 | 0.9217 | 0.9932 | 23 | 1 |
 
 ### Can a fixed-size weight edit recover the decision to search?
 

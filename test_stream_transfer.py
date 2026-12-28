@@ -12,6 +12,19 @@ import stream_transfer as s
 
 
 class Transfer(unittest.TestCase):
+    def test_replication_runs_baselines_first(self):
+        import campaign
+        import work_repeat as r
+
+        plan = list(campaign.plan())
+        order = {w.key: i for i, w in enumerate(plan)}
+        self.assertEqual(len(plan), len(order))
+        for arm in s.p.FILES:
+            target = order["work-repeat-" + arm]
+            self.assertLess(order["layer-reserve-" + arm], target)
+            for model in (r.z.t.INTACT, r.z.t.BASE, "teacher"):
+                self.assertLess(order["work-repeat-" + model], target)
+
     def test_selection(self):
         x = torch.tensor([[1, 2, 0, 1], [2, 1, 0, 1]])
         w = torch.tensor([[1, 2, 4, 2]])
