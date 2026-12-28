@@ -226,6 +226,13 @@ def checked(k, split="eval"):
 
 def run(k, split):
     kwargs = {}
+    if k == "teacher" and split == "eval":
+        import rule_direct
+        from teach_large import LargeTeacher
+
+        if not rule_direct.marker(k).exists():
+            # Reuse the loaded teacher only between two independent evaluation calls.
+            kwargs["teacher_engine"] = LargeTeacher(context=1536, memory_fraction=0.695)
     if k == INTACT:
         kwargs["model_path"] = cp.t.b.o.path(cp.t.b.SOURCE)
     elif k != "teacher":
@@ -241,6 +248,8 @@ def run(k, split):
         **kwargs,
     )
     checked(k, split)
+    if "teacher_engine" in kwargs:
+        rule_direct.run(k, teacher_engine=kwargs["teacher_engine"])
 
 
 def prepare():

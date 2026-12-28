@@ -129,16 +129,26 @@ def student(k, cfg, qs):
     return data
 
 
-def run(k):
+def run(k, *, teacher_engine=None):
     qs = r.validate_cases()["eval"]
     cfg = spec(k)
     if k == "teacher":
         from teach_large import LargeTeacher
 
-        data = collect(
-            k, LargeTeacher(context=1536, memory_fraction=0.695), qs, cfg["batch"]
+        engine = (
+            teacher_engine
+            if teacher_engine is not None
+            else LargeTeacher(context=1536, memory_fraction=0.695)
         )
+        previous = engine.thinking
+        try:
+            engine.thinking = False
+            data = collect(k, engine, qs, cfg["batch"])
+        finally:
+            engine.thinking = previous
     else:
+        if teacher_engine is not None:
+            raise ValueError("Cannot use the reference to answer a student trial")
         data = student(k, cfg, qs)
     data["plan"] = cfg
     data["checksum"] = digest(data)

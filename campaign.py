@@ -1087,6 +1087,10 @@ def order_followups(early_layouts, trimmed):
                             yield rule_switch.prepare()
                             yield rule_sites.job()
                             yield rule_switch.trial("teacher", "train")
+                            # Export the three fixed teaching conditions before
+                            # asking the reference any of the evaluation questions.
+                            for name in rule_switch.FILES:
+                                yield rule_fit.job(name)
                             yield rule_switch.trial("teacher")
                             yield rule_switch.trial(rule_switch.INTACT)
                             yield rule_switch.trial(rule_switch.BASE)
@@ -1094,7 +1098,6 @@ def order_followups(early_layouts, trimmed):
                             for name in (rule_switch.INTACT, rule_switch.BASE):
                                 yield rule_direct.job(name)
                             for name in rule_switch.FILES:
-                                yield rule_fit.job(name)
                                 yield rule_direct.job(name)
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)

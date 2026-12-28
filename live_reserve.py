@@ -234,10 +234,17 @@ def runner(
     executable=None,
     adapter=None,
     profile=None,
+    teacher_engine=None,
 ):
     if profile is not None and adapter is None:
         raise ValueError("A request profile requires a resident adapter")
     role = plan["role"]
+    if teacher_engine is not None and (
+        role != "teacher" or "native_checkpoint" in plan
+    ):
+        raise ValueError(
+            "Cannot substitute the teacher for a student or native checkpoint"
+        )
     if (adapter is not None) != ("adapter" in plan) or (
         adapter is not None
         and (role == "teacher" or checksum(adapter) != plan["adapter"])
@@ -252,7 +259,11 @@ def runner(
     if role == "teacher":
         from teach_large import LargeTeacher
 
-        t = LargeTeacher(context=1536, memory_fraction=0.695)
+        t = (
+            teacher_engine
+            if teacher_engine is not None
+            else LargeTeacher(context=1536, memory_fraction=0.695)
+        )
         t.thinking = True
         yield lambda qs: [
             reserve.Reply(text, n, done, "native")
@@ -408,9 +419,12 @@ def run_plan(
     adapter=None,
     panel_inputs=None,
     profile=None,
+    teacher_engine=None,
 ):
     role, mode = plan["role"], plan["mode"]
     override = {}
+    if teacher_engine is not None:
+        override["teacher_engine"] = teacher_engine
     if profile is not None:
         override["profile"] = profile
     if panel_inputs is None:
