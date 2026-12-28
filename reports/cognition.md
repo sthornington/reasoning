@@ -14335,6 +14335,61 @@ These comparisons count the check replies where Three-bit chosen had lower loss 
 | Three-bit quiet | 41 | +0.0823 | +0.0382 to +0.1285 |
 | Three-bit opposite | 43 | +2.9189 | +2.7028 to +3.1496 |
 
+### Where do the first independent requests go wrong?
+
+We [replayed the first turns](ACTIVATIONS.md#do-the-earliest-mistakes-explain-the-apparent-improvement-in-command-loss) on the second catalog with the same 24-token limit. Matched counts replays with the same parsed action, argument and length as in the live search. An invalid reply has no stored argument in the live trial. Card and Reading are subsets of All. Card supplies the right card and requires a web search. Reading needs no call.
+
+Right indicates the relevant name or month, even if the call is unnecessary. Verdict means valid syntax, irrespective of accuracy. The final nine columns separate invalid responses and timeouts. Joined means WEB followed immediately by a YYYY-MM string without a space. It fails the original parser even when the date is right.
+
+| File | Cases | Total | Matched | Database right | Other name | Web right | Other month | Verdict | Joined right | Joined other | Unknown verb | Bad argument count | Unknown name | Unknown month | Bad verdict | Empty | Timeout |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Uniform individual | All | 144 | 142 | 0 | 0 | 0 | 0 | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Uniform individual | Card | 24 | 23 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Uniform individual | Neither | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Uniform individual | Reading | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Three-bit chosen | All | 144 | 135 | 6 | 0 | 0 | 0 | 5 | 16 | 30 | 2 | 21 | 0 | 0 | 64 | 0 | 0 |
+| Three-bit chosen | Card | 24 | 22 | 0 | 0 | 0 | 0 | 0 | 16 | 6 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| Three-bit chosen | Neither | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Three-bit chosen | Reading | 24 | 23 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 21 | 0 | 0 |
+| Three-bit quiet | All | 144 | 141 | 17 | 0 | 0 | 0 | 0 | 18 | 30 | 0 | 76 | 3 | 0 | 0 | 0 | 0 |
+| Three-bit quiet | Card | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 18 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Three-bit quiet | Neither | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Three-bit quiet | Reading | 24 | 24 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 2 | 0 | 0 | 0 | 0 |
+| Three-bit opposite | All | 144 | 142 | 0 | 0 | 0 | 0 | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Three-bit opposite | Card | 24 | 23 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Three-bit opposite | Neither | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Three-bit opposite | Reading | 24 | 23 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+With the measurement missing, which displayed date did the joined command contain? Absent means the requested card was missing too. The other rows give its position. Each row compares different questions, so this does not isolate an effect of order.
+
+| File | Requested card | Joined first date | Joined second date | Joined unlisted date | No joined date |
+|---|---|---:|---:|---:|---:|
+| Uniform individual | Absent | 0 | 0 | 0 | 24 |
+| Uniform individual | First | 0 | 0 | 0 | 12 |
+| Uniform individual | Second | 0 | 0 | 0 | 12 |
+| Three-bit chosen | Absent | 21 | 3 | 0 | 0 |
+| Three-bit chosen | First | 11 | 0 | 0 | 1 |
+| Three-bit chosen | Second | 6 | 5 | 0 | 1 |
+| Three-bit quiet | Absent | 22 | 2 | 0 | 0 |
+| Three-bit quiet | First | 12 | 0 | 0 | 0 |
+| Three-bit quiet | Second | 6 | 6 | 0 | 0 |
+| Three-bit opposite | Absent | 0 | 0 | 0 | 24 |
+| Three-bit opposite | First | 0 | 0 | 0 | 12 |
+| Three-bit opposite | Second | 0 | 0 | 0 | 12 |
+
+We then generated replies from the 60 fit and 60 check prompts with the exported files. Exact requires matching the entire reference reply after stripping outer whitespace and stopping within budget. Commands combine the 12 database and 12 web replies. All five skills have 12 examples each. These single responses do not measure multi-turn search success.
+
+| File | Split | Exact /60 | Commands /24 | Verdict | Database | Web | Logic | Letters |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Uniform individual | Fit | 15 | 0 | 9 | 0 | 0 | 6 | 0 |
+| Uniform individual | Check | 9 | 0 | 5 | 0 | 0 | 4 | 0 |
+| Three-bit chosen | Fit | 16 | 8 | 3 | 8 | 0 | 5 | 0 |
+| Three-bit chosen | Check | 15 | 9 | 2 | 9 | 0 | 4 | 0 |
+| Three-bit quiet | Fit | 18 | 12 | 0 | 12 | 0 | 6 | 0 |
+| Three-bit quiet | Check | 16 | 12 | 0 | 12 | 0 | 4 | 0 |
+| Three-bit opposite | Fit | 10 | 0 | 5 | 0 | 0 | 5 | 0 |
+| Three-bit opposite | Check | 10 | 0 | 6 | 0 | 0 | 4 | 0 |
+
 ### Did the smaller physical files retain reasoning and games?
 
 The development panels are Main with 112 question pairs and 24 games and Repeat with 56 pairs and 12 games. Fresh has 56 further pairs and 12 games held out from selection. Every model gets 768 tokens per question or turn. Kept counts solved teacher pairs with both answers correct. Retained wins count the teacher's games won by this deployment. Tokens cover questions. Batched time includes games and excludes model loading. Buffers are server allocations.
@@ -14346,13 +14401,20 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Repeat | Unfitted 2.69B | 19 | 18 | 30 | 7 | 7 | 62,599 | 162.0 | 3,407.9 |
 | Repeat | Wide 2.69B | 20 | 19 | 29 | 2 | 2 | 60,588 | 167.0 | 3,407.9 |
 | Repeat | Uniform individual | 8 | 8 | 40 | 0 | 0 | 59,371 | 208.9 | 3,251.2 |
+| Repeat | Uniform joint | 10 | 9 | 39 | 0 | 0 | 69,082 | 176.0 | 3,251.2 |
+| Repeat | Uniform scrambled | 4 | 4 | 44 | 2 | 2 | 70,818 | 165.3 | 3,251.2 |
 
 Gains and losses compare each candidate with the named reference on the teacher's successes. The exploratory 95% interval resamples pairs within skill.
 
 | Panel | Candidate | Reference | Reference kept | Candidate kept | Both | Gained | Lost | Net | 95% interval |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
 | Repeat | Uniform individual | Intact 3.22B | 32 | 8 | 8 | 0 | 24 | -24 | -29 to -19 |
+| Repeat | Uniform joint | Intact 3.22B | 32 | 9 | 8 | 1 | 24 | -23 | -28 to -17 |
 | Repeat | Uniform individual | Unfitted 2.69B | 18 | 8 | 6 | 2 | 12 | -10 | -15 to -5 |
+| Repeat | Uniform joint | Unfitted 2.69B | 18 | 9 | 5 | 4 | 13 | -9 | -15 to -2 |
+| Repeat | Uniform joint | Wide 2.69B | 19 | 9 | 5 | 4 | 14 | -10 | -17 to -3 |
+| Repeat | Uniform joint | Uniform individual | 8 | 9 | 6 | 3 | 2 | 1 | -3 to +5 |
+| Repeat | Uniform joint | Uniform scrambled | 4 | 9 | 3 | 6 | 1 | 5 | +1 to +9 |
 
 For each teacher pair that the reference solved and the candidate lost, we checked both candidate answers. Reaching the thinking limit still leaves space for a final answer. The last column can overlap with completed replies. Game turns are excluded.
 
@@ -14360,6 +14422,8 @@ For each teacher pair that the reference solved and the candidate lost, we check
 |---|---|---|---:|---:|---:|---:|---:|
 | Repeat | Uniform individual | Unfitted 2.69B | 12 | 24 | 24 | 1 | 16 |
 | Repeat | Uniform individual | Intact 3.22B | 24 | 48 | 48 | 9 | 33 |
+| Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
+| Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
 
 For games the last four columns partition the teacher's wins into those shared by both students, those gained or lost by the candidate and those missed by both.
 
@@ -14367,6 +14431,8 @@ For games the last four columns partition the teacher's wins into those shared b
 |---|---|---|---:|---:|---:|---:|---:|
 | Repeat | Uniform individual | Unfitted 2.69B | 12 | 0 | 0 | 7 | 5 |
 | Repeat | Uniform individual | Intact 3.22B | 12 | 0 | 0 | 10 | 2 |
+| Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
+| Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
 
 | Panel | File | Skill | Teacher | Kept | Lost |
 |---|---|---|---:|---:|---:|
@@ -14405,6 +14471,20 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform individual | logic | 7 | 0 | 7 |
 | Repeat | Uniform individual | riddle | 7 | 0 | 7 |
 | Repeat | Uniform individual | rule | 2 | 0 | 2 |
+| Repeat | Uniform joint | balance | 8 | 1 | 7 |
+| Repeat | Uniform joint | order | 8 | 0 | 8 |
+| Repeat | Uniform joint | grid | 8 | 7 | 1 |
+| Repeat | Uniform joint | evidence | 8 | 1 | 7 |
+| Repeat | Uniform joint | logic | 7 | 0 | 7 |
+| Repeat | Uniform joint | riddle | 7 | 0 | 7 |
+| Repeat | Uniform joint | rule | 2 | 0 | 2 |
+| Repeat | Uniform scrambled | balance | 8 | 0 | 8 |
+| Repeat | Uniform scrambled | order | 8 | 1 | 7 |
+| Repeat | Uniform scrambled | grid | 8 | 3 | 5 |
+| Repeat | Uniform scrambled | evidence | 8 | 0 | 8 |
+| Repeat | Uniform scrambled | logic | 7 | 0 | 7 |
+| Repeat | Uniform scrambled | riddle | 7 | 0 | 7 |
+| Repeat | Uniform scrambled | rule | 2 | 0 | 2 |
 
 ### Can the smaller physical files still use tools?
 

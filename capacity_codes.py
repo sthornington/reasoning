@@ -121,7 +121,7 @@ def scan(engine, examples, sites):
     return records
 
 
-def gradients(engine, encoded, sites):
+def gradients(engine, encoded, sites, objective=None):
     import torch
     import torch.nn.functional as F
 
@@ -143,9 +143,13 @@ def gradients(engine, encoded, sites):
                 rows = encoded[offset : offset + BATCH]
                 values, labels = rule_fit.predict(engine, rows)
                 losses = F.cross_entropy(values, labels, reduction="none")
-                score = torch.stack(
-                    [v.mean() for v in losses.split([len(a) for _, a in rows])]
-                ).sum()
+                lengths = [len(a) for _, a in rows]
+                if objective is None:
+                    score = torch.stack([v.mean() for v in losses.split(lengths)]).sum()
+                else:
+                    score = objective(
+                        losses, values.detach().argmax(1) == labels, lengths
+                    )
                 grad = torch.autograd.grad(score, weights)
                 for i, g in zip(sites, grad, strict=True):
                     result[i].add_(g, alpha=1 / len(encoded))
@@ -192,7 +196,7 @@ def proposed(entry, count, reverse=False):
     return next_codes, (next_codes * step).bfloat16()
 
 
-def prepare(gg, book, body, grads):
+def prepare(gg, book, body, grads, count=COUNTS[-1]):
     import torch
 
     import code_fit as codec
@@ -211,7 +215,7 @@ def prepare(gg, book, body, grads):
             (levels * step).bfloat16(), body.layers[i].mlp.down_proj.weight
         ):
             raise ValueError("Original code round trip failed")
-        edits[i] = (raw, levels, step, *directions(levels, step, grad, max(COUNTS)))
+        edits[i] = (raw, levels, step, *directions(levels, step, grad, count))
     return edits
 
 

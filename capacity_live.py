@@ -26,7 +26,11 @@ def marker(k, task):
 
 def config(k, task):
     marker(k, task)
-    if k in m.LEVELS:
+    if k in m.PREFIX:
+        import capacity_prefix
+
+        info = capacity_prefix.checked()["files"][k]
+    elif k in m.LEVELS:
         import capacity_codes
 
         info = capacity_codes.checked()["files"][k]
@@ -190,6 +194,10 @@ def jobs(task, files=m.FILES):
 
     for k in files:
         source = m.DONE
+        if k in m.PREFIX:
+            import capacity_prefix
+
+            source = capacity_prefix.DONE
         if k in m.RAW:
             source = capacity_cross.DONE
         if k in m.UNIFORM:

@@ -42,7 +42,12 @@ LEVELS = {
     "level-quiet": "Three-bit quiet",
     "level-reverse": "Three-bit opposite",
 }
-ALL = {**FILES, **RAW, **UNIFORM, **LESSON, **LEVELS}
+PREFIX = {
+    "prefix-chosen": "Prefix chosen",
+    "prefix-all": "All tokens chosen",
+    "prefix-quiet": "Prefix quiet",
+}
+ALL = {**FILES, **RAW, **UNIFORM, **LESSON, **LEVELS, **PREFIX}
 COUNT = 26
 
 

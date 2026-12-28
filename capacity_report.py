@@ -8,6 +8,7 @@ import capacity_codes as codes
 import capacity_cross as cross
 import capacity_lessons as lessons
 import capacity_live as c
+import capacity_prefix as prefix
 import channel_joint as joint
 import reconstruction_report as rec
 from followups import row
@@ -23,6 +24,7 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    prefix.PREFIX: (codes.BASE, codes.CHOSEN, prefix.FULL, prefix.QUIET),
     joint.BASE: (cross.HI, cross.LO, c.z.t.INTACT),
     codes.CHOSEN: (codes.BASE, codes.QUIET, codes.REVERSE),
     joint.JOINT: (joint.BASE, joint.SIGN),
@@ -392,6 +394,259 @@ def levels():
     ]
 
 
+def card_orders():
+    import capacity_order as order
+
+    rows = []
+    for k in order.FILES:
+        if order.marker(k).exists():
+            totals = order.checked(k)
+            rows.append(
+                row(
+                    LABELS[k],
+                    *(
+                        totals[key]
+                        for key in (
+                            "strict",
+                            "follows",
+                            "first",
+                            "last",
+                            "opposite",
+                            "other",
+                            "both",
+                            "whole",
+                            "database",
+                            "distracted",
+                        )
+                    ),
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "### Does the student follow the exhibit name or the display order?",
+        "",
+        "The [matched replays](ACTIVATIONS.md#does-the-requested-name-control-which-date-the-file-chooses) use 12 pairs of cards. Strict counts valid web commands for the right month. The next five columns classify 48 comparisons that change only the requested name. We count the dates following WEB with or without a space for that diagnostic. Reversed means each request received the other date. Other includes missing dates.",
+        "",
+        "Both orders requires the right date for the same name and inequality after exchanging card positions. Complete requires correct dates for both names, both orders and both inequalities. For 48 missing-card controls, Database counts valid calls to the right exhibit and Distracted counts calls to either visible month, including joined dates. These are first turns only.",
+        "",
+        "| File | Strict /96 | Follows name | Always first | Always last | Reversed | Other | Both orders /48 | Complete /12 | Database /48 | Distracted /48 |",
+        "|---|" + "---:|" * 10,
+        *rows,
+        "",
+    ]
+
+
+def continuations():
+    import capacity_space as space
+
+    rows = []
+    for k in space.FILES:
+        if not space.marker(k).exists():
+            continue
+        results, cases, records = space.checked(k)
+        teacher = g.checked("teacher", "direct")[0]["minimal"]
+        for condition in g.CONDITIONS:
+            selected = [
+                (q, v)
+                for q, v in zip(cases, records, strict=True)
+                if q["condition"] == condition
+            ]
+            if not selected:
+                continue
+            ids = {(q["name"], condition, q["above"]) for q, _ in selected}
+            pairs = {key for key in ids if key[2] and (*key[:2], False) in ids}
+            minimal = ids & results["minimal"]
+            rows.append(
+                row(
+                    LABELS[k],
+                    condition,
+                    len(ids),
+                    len(ids & results["first"]),
+                    sum(v["actions"][-1][0] == "answer" for _, v in selected),
+                    len(ids & results["correct"]),
+                    len(minimal),
+                    len(ids & teacher),
+                    len(minimal & teacher),
+                    len(pairs),
+                    sum(
+                        key in minimal and (*key[:2], False) in minimal for key in pairs
+                    ),
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "### What happens after inserting one missing space?",
+        "",
+        "Every [replayed first request in this diagnostic](ACTIVATIONS.md#does-a-missing-space-explain-the-failed-web-searches) originally failed the parser. The only change inserts a space between WEB and the date the student actually wrote. The same file reads the MCP response and continues under the original parser. Right counts first requests to the required source with the correct key. Verdict counts valid final syntax. Correct requires supporting calls and accurate evidence. Minimal also requires exactly the necessary calls in order. Shared counts minimal successes also solved by the unassisted short teacher. Pairs require both comparison directions to enter the diagnostic. The strict scores are unchanged.",
+        "",
+        "| File | Condition | Calls | Right | Verdict | Correct | Minimal | Teacher | Shared | Pairs | Both minimal |",
+        "|---|---|" + "---:|" * 9,
+        *rows,
+        "",
+    ]
+
+
+def prefixes():
+    if not prefix.DONE.exists():
+        return []
+    doc = prefix.checked()
+    targets = doc["lengths"]
+    prior = codes.checked()["losses"]
+    scores = {**{k: prior[k] for k in (codes.CHOSEN, codes.QUIET)}, **doc["losses"]}
+    rows = []
+    for k, trace in doc["trace"].items():
+        for n, matched in enumerate(trace, 1):
+            rows.append(
+                row(
+                    LABELS[k],
+                    n,
+                    sum(v == 0 for v in matched),
+                    sum(
+                        0 < v < length
+                        for v, length in zip(matched, targets, strict=True)
+                    ),
+                    sum(
+                        v == length for v, length in zip(matched, targets, strict=True)
+                    ),
+                    sum(matched),
+                )
+            )
+    return [
+        "### Does training through the first error help?",
+        "",
+        f"We applied [four successive edits](ACTIVATIONS.md#does-training-through-the-first-error-conserve-more-skill) with the same total of 12,288 changes as the single update. Each row counts where greedy predictions first differed from the reference before that step on 60 training replies. Matched tokens count only the correct initial sequence, out of {sum(targets)} including stops. No check prompts contributed to the updates.",
+        "",
+        "| File | Before edit | Wrong start | Later error | Exact | Matched tokens |",
+        "|---|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "Loss after export uses all reference tokens regardless of the training rule. The first column of scores measures the fit split. All other scores refer to the check split. The first-action section below measures unassisted generation.",
+        "",
+        "| File | Fit | Check | " + " | ".join(lessons.TASKS) + " |",
+        "|---|" + "---:|" * 7,
+        *(
+            row(
+                LABELS[k],
+                f"{mean(v[0]['all']):.4f}",
+                f"{mean(v[1]['all']):.4f}",
+                *(
+                    f"{mean(v[1]['all'][j : j + lessons.PER]):.4f}"
+                    for j in range(0, lessons.COUNT, lessons.PER)
+                ),
+            )
+            for k, v in scores.items()
+        ),
+        "",
+        *uncertainty(scores, prefix.PREFIX, {k: LABELS[k] for k in scores}),
+    ]
+
+
+def starts():
+    from collections import Counter
+
+    import capacity_starts as replay
+
+    counts, exact, positions = [], [], []
+    fields = (
+        "facts right",
+        "facts other",
+        "web right",
+        "web other",
+        "verdict",
+        "joined right",
+        "joined other",
+        "case",
+        "arity",
+        "name",
+        "month",
+        "answer",
+        "empty",
+        "limit",
+    )
+    for k in m.ALL:
+        if not replay.marker(k).exists():
+            continue
+        records, matches = replay.checked(k)
+        replies = c.read(replay.marker(k))["data"][: len(records)]
+        moves = Counter()
+        for q, (text, _, done) in zip(g.panel(), replies, strict=True):
+            if q["condition"] not in ("card", "neither"):
+                continue
+            names = q["others"]
+            where = names.index(q["name"]) + 1 if q["name"] in names else 0
+            months = [g.book.MONTHS[n] for n in names]
+            if done and replay.separate(text) != text:
+                choice = (
+                    str(months.index(text[3:]) + 1) if text[3:] in months else "outside"
+                )
+            else:
+                choice = "other"
+            moves[where, choice] += 1
+        for n, label in enumerate(("Absent", "First", "Second")):
+            positions.append(
+                row(
+                    LABELS[k],
+                    label,
+                    *(moves[n, j] for j in ("1", "2", "outside", "other")),
+                )
+            )
+        for label, subset in (
+            ("All", records),
+            *(
+                (v.title(), [a for a in records if a[0] == v])
+                for v in ("card", "neither", "reading")
+            ),
+        ):
+            freq = Counter(a[1] for a in subset)
+            if set(freq) - set(fields):
+                raise ValueError("Unknown response category")
+            counts.append(
+                row(
+                    LABELS[k],
+                    label,
+                    len(subset),
+                    sum(a[2] for a in subset),
+                    *(freq[v] for v in fields),
+                )
+            )
+        for split, values in zip(("Fit", "Check"), matches, strict=True):
+            group = [
+                sum(values[i : i + lessons.PER])
+                for i in range(0, len(values), lessons.PER)
+            ]
+            exact.append(row(LABELS[k], split, sum(values), sum(group[1:3]), *group))
+    if not counts:
+        return []
+    return [
+        "### Where do the first independent requests go wrong?",
+        "",
+        "We [replayed the first turns](ACTIVATIONS.md#do-the-earliest-mistakes-explain-the-apparent-improvement-in-command-loss) on the second catalog with the same 24-token limit. Matched counts replays with the same parsed action, argument and length as in the live search. An invalid reply has no stored argument in the live trial. Card and Reading are subsets of All. Card supplies the right card and requires a web search. Reading needs no call.",
+        "",
+        "Right indicates the relevant name or month, even if the call is unnecessary. Verdict means valid syntax, irrespective of accuracy. The final nine columns separate invalid responses and timeouts. Joined means WEB followed immediately by a YYYY-MM string without a space. It fails the original parser even when the date is right.",
+        "",
+        "| File | Cases | Total | Matched | Database right | Other name | Web right | Other month | Verdict | Joined right | Joined other | Unknown verb | Bad argument count | Unknown name | Unknown month | Bad verdict | Empty | Timeout |",
+        "|---|---|" + "---:|" * 16,
+        *counts,
+        "",
+        "With the measurement missing, which displayed date did the joined command contain? Absent means the requested card was missing too. The other rows give its position. Each row compares different questions, so this does not isolate an effect of order.",
+        "",
+        "| File | Requested card | Joined first date | Joined second date | Joined unlisted date | No joined date |",
+        "|---|---|---:|---:|---:|---:|",
+        *positions,
+        "",
+        "We then generated replies from the 60 fit and 60 check prompts with the exported files. Exact requires matching the entire reference reply after stripping outer whitespace and stopping within budget. Commands combine the 12 database and 12 web replies. All five skills have 12 examples each. These single responses do not measure multi-turn search success.",
+        "",
+        "| File | Split | Exact /60 | Commands /24 | "
+        + " | ".join(lessons.TASKS)
+        + " |",
+        "|---|---|" + "---:|" * 7,
+        *exact,
+        "",
+    ]
+
+
 def lost_answers(doc, lost):
     """Account for both replies on each lost teacher success, excluding game calls."""
     records = [entry for _, batch in doc["calls"] for entry in batch][
@@ -474,10 +729,17 @@ def reasoning():
                         len(target - v["groups"][domain]),
                     )
                 )
-            for leader in (joint.BASE, joint.JOINT, m.BEST, lessons.SEQ, codes.CHOSEN):
+            for leader in (
+                joint.BASE,
+                joint.JOINT,
+                m.BEST,
+                lessons.SEQ,
+                codes.CHOSEN,
+                prefix.PREFIX,
+            ):
                 if k in ("teacher", leader) or leader not in results:
                     continue
-                if leader == joint.BASE and k not in CONTROLS[leader]:
+                if leader in (joint.BASE, prefix.PREFIX) and k not in CONTROLS[leader]:
                     continue
                 compared.append(
                     row(
@@ -629,6 +891,10 @@ def report():
         + interactions()
         + replies()
         + levels()
+        + prefixes()
+        + starts()
+        + card_orders()
+        + continuations()
         + reasoning()
         + tools()
     )

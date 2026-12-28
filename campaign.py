@@ -201,6 +201,9 @@ def order_followups(early_layouts, trimmed):
     import capacity_lessons
     import capacity_live
     import capacity_mix
+    import capacity_order
+    import capacity_prefix
+    import capacity_space
     import capacity_starts
     import card_order_cut
     import card_order_fit
@@ -1254,7 +1257,26 @@ def order_followups(early_layouts, trimmed):
                                             )
                                             yield from uniform_runs[1:]
                                             yield from capacity_starts.jobs()
-                                            yield from replication[:3]
+                                            yield from replication[:2]
+                                            yield from capacity_space.jobs()
+                                            yield from capacity_order.jobs(
+                                                capacity_space.FILES
+                                            )
+                                            yield capacity_prefix.job()
+                                            yield from capacity_live.jobs(
+                                                "direct", capacity_mix.PREFIX
+                                            )
+                                            yield from capacity_starts.jobs(
+                                                capacity_mix.PREFIX
+                                            )
+                                            yield from capacity_order.jobs(
+                                                (
+                                                    channel_joint.BASE,
+                                                    capacity_codes.REVERSE,
+                                                    *capacity_mix.PREFIX,
+                                                )
+                                            )
+                                            yield replication[2]
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.UNIFORM
                                             )
@@ -1264,12 +1286,18 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.LEVELS
                                             )
+                                            yield from capacity_live.jobs(
+                                                "fresh", capacity_mix.PREFIX
+                                            )
                                     yield from capacity_live.jobs("repeat")
                                     yield from capacity_live.jobs(
                                         "repeat", capacity_mix.LESSON
                                     )
                                     yield from capacity_live.jobs(
                                         "repeat", capacity_mix.LEVELS
+                                    )
+                                    yield from capacity_live.jobs(
+                                        "repeat", capacity_mix.PREFIX
                                     )
                                     yield from layer_reserve.jobs(early_rules[3:])
                                     yield from capacity_live.jobs(
@@ -1280,6 +1308,9 @@ def order_followups(early_layouts, trimmed):
                                     )
                                     yield from capacity_live.jobs(
                                         "main", capacity_mix.LEVELS
+                                    )
+                                    yield from capacity_live.jobs(
+                                        "main", capacity_mix.PREFIX
                                     )
                                     yield from capacity_live.jobs("main")
                                     for panel in ("repeat", "main"):

@@ -80,7 +80,11 @@ class ChannelInteractions(unittest.TestCase):
         teacher = live.fresh.marker("teacher")
         markers = [job.marker for job in jobs]
         trials = list(live.jobs("fresh", j.m.ALL))
-        self.assertEqual(len(trials), 15)
+        self.assertEqual(len(trials), 18)
+        self.assertEqual(
+            {trial.marker for trial in trials},
+            {live.marker(key, "fresh") for key in j.m.ALL},
+        )
         self.assertEqual(markers.count(teacher), 1)
         self.assertNotIn(teacher, j.job().requires)
         for task in trials:

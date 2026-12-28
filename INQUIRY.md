@@ -6,6 +6,8 @@ At 2.69B, selecting individual channels and refitting the surviving weights kept
 
 **[Direct edits to three-bit weights](INQUIRY.md#did-editing-the-layers-sensitive-to-missing-evidence-help) improved prediction of held-out teacher replies.** The edited file retained zero of the teacher's 47 short searches and lost ground on reading.
 
+The [first-turn replay](INQUIRY.md#did-the-student-know-which-month-to-request) found two distinct problems. The student often wrote a correct date without the required space. When the requested card was missing it copied the date from an unrelated card on every trial.
+
 **A single adapter [kept all 13 searches](INQUIRY.md#did-the-combined-file-finish-the-task) that the command edit solved.** It also matched the stronger puzzle response on a forced choice between tokens. In free generation under the short limit, the fit and the average both solved 17 of 96 puzzles. The starting model solved 19. Deliberation and games still need testing for the combined file.
 
 We can [restore a lost tool action](INQUIRY.md#did-targeting-the-full-command-recover-usable-searches) by removing one direction at each of four adapter layers. Selecting the directions using complete commands recovered 13 searches on one catalog. Removing the same amount along different directions recovered none. The repair kept only 23 of 92 teacher successes on logic and letter problems, down from 33 before attaching the adapter. A [different, smaller adapter](INQUIRY.md#does-the-smaller-adapter-keep-more-of-the-teachers-reasoning) kept 36 but completed no searches. Neither result meets the goal.
@@ -339,7 +341,9 @@ Individual selection keeps the channels with the largest separate effects. Joint
 | Joint | 6,640 | 13.00% | 0.58% | 1.4272 |
 | Scrambled | 6,635 | −6.59% | −4.23% | 1.3883 |
 
-On 32 separate premise pairs, the joint file preserved the intact model's final response better than individual selection on 13 pairs and worse on 19. Aggregate error rose by 2.84%. The paired 95% interval ranged from 1.73% better to 7.83% worse. The development and fresh reasoning panels will test whether the choice actually preserves more teacher decisions.
+On 32 separate premise pairs, the joint file preserved the intact model's final response better than individual selection on 13 pairs and worse on 19. Aggregate error rose by 2.84%. The paired 95% interval ranged from 1.73% better to 7.83% worse.
+
+On the [repeat reasoning panel](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games), joint selection kept nine of the teacher's 48 successes. It gained three pairs and lost two compared with individual selection. The net gain of one has a descriptive 95% interval from −3 to +5. The scrambled control kept four pairs, yet won two of the teacher’s games. Joint and individual selection both won none. This gives us no reliable advantage over the simpler ranking.
 
 All three uniform files answered immediately on every episode at 24 tokens per turn. Each completed zero of 192 searches. When supplied with the evidence, Individual answered 14 of 24 correctly on the first catalog, versus 11 each for Joint and Scrambled. All three answered 11 of 24 correctly on the second catalog. The [next comparison](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses complete verified teacher replies to choose layer widths.
 
@@ -385,6 +389,21 @@ We changed 12,288 three-bit weights in the 2.39B file by one level each, using d
 | Opposite edit at chosen layers | 0 | 0 | 25 | 24 |
 
 The [one search the chosen edit solved](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) was one the teacher missed at this budget. With the correct card supplied and a measurement missing, the edited student issued no valid web calls on 24 opportunities. When all evidence was supplied on the same catalog, reading fell from 11 to one out of 24. This rules out the edit as a replacement at the short budget. The effect on longer reasoning and on other students remains open.
+
+### Did the student know which month to request?
+
+**The chosen edit wrote the correct date on 16 of 24 card-only requests. Every one lacked the required space after WEB.** The quiet control got 18 dates right and made the same formatting error. Both scored zero valid web calls. The original file answered directly every time. We made [fresh generations of the opening responses](reports/cognition.md#where-do-the-first-independent-requests-go-wrong) because the original tool logs discard invalid text. The parsed action, argument and length matched the original run in 135 of 144 cases for the chosen file and 141 for the quiet control. The counts below describe the replays.
+
+| First response with no measurement | Chosen | Quiet |
+|---|---:|---:|
+| Right date when requested card appeared first /12 | 11 | 12 |
+| Right date when requested card appeared second /12 | 5 | 6 |
+| Copied first displayed date when neither card matched /24 | 21 | 22 |
+| Copied second displayed date when neither card matched /24 | 3 | 2 |
+
+On all 24 cases without a matching card the student needed to look up the exhibit first. A missing space cannot explain the wrong source choice. The first and second positions involved different questions. We [froze a comparison that swaps the cards and changes the requested name independently](ACTIVATIONS.md#does-the-requested-name-control-which-date-the-file-chooses). We also [registered a continuation test](ACTIVATIONS.md#does-a-missing-space-explain-the-failed-web-searches) for all joined dates, including the wrong ones.
+
+On the 60 check prompts from the teacher experiment, the chosen edit generated nine of twelve exact database requests, two verdicts, four logic answers and no web or letter answers from scratch. The quiet control got all twelve database requests and four logic answers. It missed every other check reply. These are single replies under the 24-token limit.
 
 ### Can we move the older student's search skill to the four-layer file?
 

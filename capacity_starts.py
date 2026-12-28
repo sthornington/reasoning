@@ -1,6 +1,7 @@
 """Resolve invalid first actions on real files, keeping responses off the site."""
 
 import argparse
+import re
 
 import capacity_codes as codes
 import capacity_live as c
@@ -73,11 +74,18 @@ def evaluate(k, cfg, data):
     return replay, exact
 
 
+def separate(text):
+    """Insert just one separator. Never guess a missing month or alter a digit."""
+    return re.sub(r"\AWEB([0-9]{4}-[0-9]{2})\Z", r"WEB \1", text)
+
+
 def classify(q, text, done):
     if not done:
         return "limit"
     kind, key = g.e.parse(text, done, g.book)
     if kind == "invalid":
+        if separate(text) != text:
+            return "joined right" if text[3:] == q["month"] else "joined other"
         parts = text.split()
         if not parts:
             return "empty"
@@ -89,18 +97,16 @@ def classify(q, text, done):
 
 def checked(k):
     d = read(marker(k))
-    if d["config"] != spec(k) or digest(d["data"]) != d["digest"]:
+    # Student.generate returns triples as tuples. JSON stores those as arrays.
+    records = [tuple(v) for v in d["data"]]
+    if d["config"] != spec(k) or digest(records) != d["digest"]:
         raise ValueError("Changed action replay")
-    return evaluate(k, d["config"], d["data"])
+    return evaluate(k, d["config"], records)
 
 
-def run(k):
-    cfg = spec(k)
-    expected = c.config(k, "direct")["model"]
-    if m.checksum(m.path(k)) != expected:
-        raise ValueError("Wrong file")
+def generate(k, target, prompts, cfg):
     with (
-        marker(k).with_suffix(".log").open("w") as out,
+        target.with_suffix(".log").open("w") as out,
         g.e.server(
             m.path(k),
             str(m.runtime.SERVER),
@@ -112,7 +118,15 @@ def run(k):
     ):
         g.e.pr.check_template(client)
         student = g.e.Student(client, "direct", cfg["batch"])
-        data = student.generate(items(), cfg["budget"])
+        return student.generate(prompts, cfg["budget"])
+
+
+def run(k):
+    cfg = spec(k)
+    expected = c.config(k, "direct")["model"]
+    if m.checksum(m.path(k)) != expected:
+        raise ValueError("Wrong file")
+    data = generate(k, marker(k), items(), cfg)
     if cfg != spec(k) or m.checksum(m.path(k)) != expected:
         raise ValueError("Changed trial")
     evaluate(k, cfg, data)
