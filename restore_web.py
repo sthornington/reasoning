@@ -354,12 +354,16 @@ def validate(cfg, data, *, interventions=plan, check_readout=validate_measure):
 
 
 def verified(*, marker=DONE, spec=config, check=validate):
-    cfg = spec()
-    doc = read(marker)
-    if doc["config"] != cfg or digest(doc["data"]) != doc["digest"]:
-        raise ValueError("Incorrect restoration record")
-    check(cfg, doc["data"])
-    return cfg, doc["data"]
+    from trained_order import source_snapshot
+
+    # The recipient and donor share one ancestor. Verify it again on exit.
+    with source_snapshot():
+        cfg = spec()
+        doc = read(marker)
+        if doc["config"] != cfg or digest(doc["data"]) != doc["digest"]:
+            raise ValueError("Incorrect restoration record")
+        check(cfg, doc["data"])
+        return cfg, doc["data"]
 
 
 def checked(k):

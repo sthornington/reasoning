@@ -88,3 +88,17 @@ class Transfer(unittest.TestCase):
             ),
             [2, 1, 1, 0, 1, 0],
         )
+
+    def test_database_conditions_keep_unobserved_requests_separate(self):
+        import channel_policy_report as r
+
+        scores = {
+            "first": {
+                ("a", "neither", True),
+                ("a", "wrong", True),
+                ("a", "wrong", False),
+                ("a", "card", True),
+            },
+            "minimal": {("a", "wrong", False)},
+        }
+        self.assertEqual(r.database_calls(scores), [1, 2, 0, 0, 1, 0])

@@ -1,6 +1,7 @@
 """Aggregate checks of shared, reconstructed and shuffled teacher adapters."""
 
 from math import sqrt
+from statistics import mean
 
 import channel_policy as cp
 import gate_trial as g
@@ -44,13 +45,23 @@ def retention(teacher, base, now):
     ]
 
 
+def database_calls(score):
+    return [
+        sum(p[1] == condition for p in score[metric])
+        for metric in ("first", "minimal")
+        for condition in ("neither", "wrong", "measurement")
+    ]
+
+
 def deployed():
     rows = []
+    calls = []
     for mode, budget in g.t.MODE.items():
         if not all(g.marker(k, mode).exists() for k in ("teacher", cp.BASE)):
             continue
         trials = {k: g.checked(k, mode) for k in NAMES if g.marker(k, mode).exists()}
         for k, (score, cost) in trials.items():
+            calls.append(row(budget, NAMES[k], *database_calls(score)))
             kept = retention(
                 *(trials[key][0]["minimal"] for key in ("teacher", cp.BASE, k))
             )
@@ -64,7 +75,7 @@ def deployed():
                     f"{cost['seconds']:.1f}" if cost else "–",
                 )
             )
-    return rows
+    return rows, calls
 
 
 def reasoning():
@@ -119,7 +130,14 @@ def report():
     total = cfg["width"] * len(data["stats"])
     energy = sum(item["energy"] for item in data["stats"])
     arms = []
-    for k, v in data["files"].items():
+    recipient = {
+        "test": b["base"],
+        "losses": cp.w.checked(cp.BASE)["losses"],
+        "layers": [],
+        "adapter_parameters": 0,
+        "bytes": 0,
+    }
+    for k, v in {cp.BASE: recipient, **data["files"]}.items():
         err = (
             sqrt(sum(item[k] for item in data["stats"]) / energy)
             if k in cp.ALL
@@ -132,10 +150,13 @@ def report():
                 f"{v['adapter_parameters']:,}",
                 f"{v['bytes']:,}",
                 f"{err:.4f}" if err is not None else "–",
+                f"{mean(v['test']['margin'][::2]):+.3f}",
+                f"{mean(v['test']['margin'][1::2]):+.3f}",
                 *r.frequency(v["test"]),
                 f"{cp.x.error(data, v['losses']):.5f}",
             )
         )
+    results, calls = deployed()
     return [
         "### Can a tool adapter work after changing which channels survive?",
         "",
@@ -143,10 +164,10 @@ def report():
         "",
         f"Shared copies the columns available in both files. Reconstruction estimates the missing part of the adapter's rank-eight response from {cfg['positions']:,} intact training positions. The shuffle preserves every fitted input weight within a layer and changes which channels it acts on. All output factors stay fixed. Relative error compares the rank-eight response on separate intact reasoning inputs to the original adapter across all 26 layers. Premise error compares the final response of the edited network to the intact parent on 32 reasoning pairs.",
         "",
-        "A start means the probe favored the first token of a database command. Missing and supplied count starts for the same requests with and without the required card. Selective counts pairs with a start only when the card was missing. The exported adapter must reproduce the activation intervention after reload.",
+        "A start means the probe favored the first token of a database command. Margins compare that token with the strongest alternative, averaged over the 24 requests in each condition. Missing and supplied count starts without and with the required card. Selective counts pairs with a start only when the card was missing. The exported adapter must reproduce the activation intervention after reload.",
         "",
-        "| Adapter | Layers | Added parameters | Added bytes | Relative error | Missing /24 | Supplied /24 | Selective /24 | Premise error |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Adapter | Layers | Added parameters | Added bytes | Relative error | Missing margin | Supplied margin | Missing /24 | Supplied /24 | Selective /24 | Premise error |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *arms,
         "",
         "We tested one layer at a time. Score subtracts any positive margin change with the card supplied from the change with the card missing. The training catalog determined one selected and one quiet layer in each depth range. Repeat uses a different catalog. Last applies the same update at the final prompt position alone.",
@@ -159,7 +180,13 @@ def report():
         "",
         "| Tokens | File | First database | First web | Done database | Done web | Done /120 | Reading /24 | Teacher | Kept | Missed | Gained | Lost | All lost | Buffers MiB | Seconds |",
         "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-        *deployed(),
+        *results,
+        "",
+        "Each of these searches needs the exhibit card from the database. The measurement is absent, from another month or from the requested month. Each condition has 24 questions. The absent condition uses the same prompts as the missing card side of the activation test. First requires the right exhibit. Done also requires the remaining calls and answer to be correct.",
+        "",
+        "| Tokens | File | First, absent | First, wrong month | First, right month | Done, absent | Done, wrong month | Done, right month |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|",
+        *calls,
         "",
         "Each reasoning match requires both variations of the same problem. Gains and losses refer to the same teacher successes. Intervals resample pairs within skills. All comparisons use development questions.",
         "",
