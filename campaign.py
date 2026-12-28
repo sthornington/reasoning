@@ -300,6 +300,7 @@ def order_followups(early_layouts, trimmed):
     import work_switch
     import writer_delta
     import writer_distill
+    import writer_geometry
     import writer_reference
 
     def reserve(roles):
@@ -701,6 +702,7 @@ def order_followups(early_layouts, trimmed):
                     def writers(n):
                         files = writer_distill.keys(n)
                         yield writer_distill.job(n)
+                        yield writer_geometry.job(n)
                         yield from state_tools.jobs("direct", files)
                         for key in files:
                             yield independent.pop("independent-direct-" + key)

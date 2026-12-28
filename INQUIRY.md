@@ -118,7 +118,36 @@ Both readers retained the same nine teacher pairs with intact work. The narrowed
 
 **The reader followed misleading work too.** We exchanged work with the other member of each pair while keeping the question fixed. Of the narrowed reader's 40 correct answers with intact work across both panels, 39 became the other question's answer. Work can contain candidate answers. This shows that the text strongly influences decisions, and leaves open how much the reader recomputed. Supplying intact work at inference would still require the larger model.
 
-The [next weight edit](reports/cognition.md#can-a-larger-teacher-repair-the-compressed-writer) uses the 14B checkpoint to score possible next tokens during the smaller student's own work. It writes the correction into scales already in the file. The controls use the original 3B teacher and the 14B teacher with a changed premise. The 120B reference stays separate. Each exported model must generate its own work.
+## Did the 14B teacher improve the standalone writer?
+
+**It improved next-token predictions on 16 of 16 pairs. The improvement in complete answers remains uncertain.** The [writer experiment](reports/cognition.md#can-a-larger-teacher-repair-the-compressed-writer) gave the 14B checkpoint the 2.69B student's own partial work. We trained one multiplier for each feed-forward output row on 64 pairs. After folding the changes into existing scale fields, all four files contained 2,692,905,984 parameters and occupied 1,572,387,744 bytes each. No teacher is needed for inference.
+
+| Training feedback | Divergence from 14B | Response error | Independent tool tasks /120 | Reading /24 |
+|---|---:|---:|---:|---:|
+| No new training | 0.5880 | 1.3071 | 1 | 8 |
+| 14B on the correct question | 0.3265 | 1.2540 | 1 | 7 |
+| 14B on the other question | 0.3267 | 1.2501 | 0 | 8 |
+| 3B on the correct question | 0.3732 | 1.2307 | 1 | 8 |
+
+The first column of scores measures next-token divergence in nats on work from the original cut. The second measures error in how predictions change when the question changes but the partial work stays fixed. Lower is better on both. The independent catalog gives each model 24 tokens per turn. The 120B reference completed 20 tool tasks and 15 reading controls. None of the four files kept a single one of those 20 tool successes.
+
+**Changing the question produced nearly the same weight edit.** Compared with the untrained file, 14B supervision reduced divergence by 44.5% on the correct question and 44.4% on its partner. Each won on eight pairs. The 95% interval for the advantage of the correct premise ran from −0.0024 to +0.0028 nats. The correct 14B fit beat the 3B fit on 14 pairs for divergence and seven for response error.
+
+The [exported weight changes](reports/cognition.md#do-two-teachers-produce-the-same-weight-changes) for the two 14B conditions had cosine similarity 0.9868. Changing to 3B feedback gave 0.7674. Every one of the 26 layers favored the other 14B condition. The work may already reveal the problem's details, so similar predictions need not imply that the teacher ignores the question. The [follow-up](ACTIVATIONS.md#does-fitting-the-response-to-a-changed-premise-help-the-writer) directly fits the difference between the teacher's predictions with the work held fixed.
+
+**Autonomous test.** Using its own work throughout, the 14B-guided export solved 22 of 112 pairs and retained 21 of 95 successes by the 120B model. Relative to the original cut it gained 14 and lost nine, a net change of +5 with a 95% interval of −4 to +14 pairs. It won zero of 24 games. Its 3,408 MiB of GPU buffers matched the original cut. One batched run took 312 seconds compared with 334 for the cut.
+
+| Teacher successes by skill | Original cut | 14B-guided file | Gained | Lost |
+|---|---:|---:|---:|---:|
+| Balance /16 | 2 | 2 | 2 | 2 |
+| Ordering /16 | 1 | 1 | 1 | 1 |
+| Grid /16 | 8 | 9 | 4 | 3 |
+| Revised evidence /16 | 4 | 9 | 7 | 2 |
+| Logic /14 | 0 | 0 | 0 | 0 |
+| Riddles /14 | 0 | 0 | 0 | 0 |
+| Rule induction /3 | 1 | 0 | 0 | 1 |
+
+The gain on revised evidence accounts for the full net increase. The extra grid success offsets the lost rule pair. The intact local 3.22B file kept 59 teacher pairs and won 20 games. The earlier [row-scale fit](INQUIRY.md#can-a-better-fit-in-every-layer-still-make-the-whole-model-worse) kept 23 teacher pairs at the same size as the new file. A larger training teacher has yet to beat that baseline.
 
 ## Can we reuse the larger student's layer numbers?
 

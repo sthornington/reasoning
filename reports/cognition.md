@@ -5592,6 +5592,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 2.69B, block scales | 22 | 74 | 5 | 0 | 24 | 0 | 3,407.87 | 349.8 |
 | 2.69B, row scales | 25 | 72 | 6 | 0 | 24 | 0 | 3,407.87 | 336.5 |
 | 2.69B, shifted scales | 11 | 86 | 9 | 0 | 24 | 0 | 3,407.87 | 333.9 |
+| 2.69B, 14B writer | 22 | 74 | 9 | 0 | 24 | 0 | 3,407.87 | 311.8 |
 
 | File | Arithmetic /16 | Ordering /16 | Coordinates /16 | Corrections /16 | Logic /16 | Riddles /16 | Grid rule /16 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -5646,6 +5647,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 2.69B, block scales | 1 | 4 | 12 | 2 | 0 | 0 | 3 |
 | 2.69B, row scales | 1 | 3 | 11 | 6 | 0 | 0 | 4 |
 | 2.69B, shifted scales | 0 | 0 | 7 | 1 | 0 | 0 | 3 |
+| 2.69B, 14B writer | 2 | 1 | 9 | 9 | 0 | 0 | 1 |
 
 ### Which teacher successes did each edit recover?
 
@@ -5703,6 +5705,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 2.69B, block scales | 12/47 | 0/34 | 5 | 1 |
 | 2.69B, row scales | 13/47 | 2/34 | 6 | 2 |
 | 2.69B, shifted scales | 4/47 | 0/34 | 9 | 2 |
+| 2.69B, 14B writer | 12/47 | 4/34 | 9 | 1 |
 
 ### Did the student finish thinking before the deadline?
 
@@ -5761,6 +5764,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 2.69B, block scales | 66 | 680.1 | 42 | 182 | 0 | 0 |
 | 2.69B, row scales | 67 | 669.5 | 48 | 176 | 0 | 2 |
 | 2.69B, shifted scales | 43 | 679.0 | 39 | 185 | 0 | 3 |
+| 2.69B, 14B writer | 66 | 696.9 | 34 | 190 | 0 | 5 |
 
 ### Can a lifted adapter keep the intact model's reasoning and games?
 
@@ -6074,6 +6078,9 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | 2.69B, block scales | 0 | 0 | 0 | 8 | 27 | 0 | 3,407.87 | 5.91 |
 | 2.69B, row scales | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.33 |
 | 2.69B, shifted scales | 0 | 0 | 0 | 15 | 27 | 0 | 3,407.87 | 4.15 |
+| 2.69B, 14B writer | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.27 |
+| 2.69B, 14B other premise | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.26 |
+| 2.69B, 3B writer | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.27 |
 | Cut | 0 | 0 | 0 | 4 | 27 | 0 | 3,407.87 | 3.35 |
 | Intact | 0 | 0 | 0 | 16 | 27 | 0 | 3,689.79 | 5.34 |
 | Worked, prefixed | 34 | 10 | 1 | 14 | 24 | 0 | 3,411.53 | 6.95 |
@@ -6185,6 +6192,9 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | 2.69B, block scales | 0 | 0 | 20 | 52 | 0 | 0 |
 | 2.69B, row scales | 0 | 0 | 0 | 72 | 0 | 0 |
 | 2.69B, shifted scales | 0 | 0 | 7 | 65 | 0 | 0 |
+| 2.69B, 14B writer | 0 | 0 | 0 | 72 | 0 | 0 |
+| 2.69B, 14B other premise | 0 | 0 | 0 | 72 | 0 | 0 |
+| 2.69B, 3B writer | 0 | 0 | 0 | 72 | 0 | 0 |
 | Cut | 0 | 0 | 0 | 67 | 5 | 0 |
 | Intact | 0 | 0 | 37 | 35 | 0 | 0 |
 | Worked, prefixed | 34 | 2 | 24 | 11 | 1 | 0 |
@@ -8206,6 +8216,9 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 2.69B, block scales | 15 | 2 | 2 | 1 | 0 | 0 | 19 | 33 | 3,407.87 | 12.71 |
 | 2.69B, row scales | 1 | 1 | 1 | 0 | 10 | 0 | 20 | 34 | 3,407.87 | 7.48 |
 | 2.69B, shifted scales | 12 | 2 | 2 | 0 | 5 | 0 | 18 | 33 | 3,407.87 | 10.32 |
+| 2.69B, 14B writer | 1 | 1 | 1 | 0 | 7 | 0 | 20 | 34 | 3,407.87 | 5.23 |
+| 2.69B, 14B other premise | 0 | 0 | 0 | 0 | 8 | 0 | 20 | 35 | 3,407.87 | 5.28 |
+| 2.69B, 3B writer | 1 | 1 | 1 | 0 | 8 | 0 | 20 | 34 | 3,407.87 | 5.53 |
 
 Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.
 
@@ -8280,6 +8293,9 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 2.69B, block scales | 0 | 0 | 0 | 2 | 0 | 0 |
 | 2.69B, row scales | 0 | 0 | 0 | 1 | 0 | 10 |
 | 2.69B, shifted scales | 0 | 0 | 0 | 2 | 0 | 5 |
+| 2.69B, 14B writer | 0 | 0 | 0 | 1 | 0 | 7 |
+| 2.69B, 14B other premise | 0 | 0 | 0 | 0 | 0 | 8 |
+| 2.69B, 3B writer | 0 | 0 | 0 | 1 | 0 | 8 |
 
 ### Which independent teacher decisions survived at 24 tokens?
 
@@ -8355,6 +8371,9 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | 2.69B, block scales | 1 / 22 / 1 | 1 / 19 / 1 | 0 / 15 / 0 |
 | 2.69B, row scales | 0 / 23 / 1 | 0 / 20 / 1 | 10 / 5 / 0 |
 | 2.69B, shifted scales | 2 / 21 / 0 | 2 / 18 / 0 | 5 / 10 / 0 |
+| 2.69B, 14B writer | 0 / 23 / 1 | 0 / 20 / 1 | 7 / 8 / 0 |
+| 2.69B, 14B other premise | 0 / 23 / 0 | 0 / 20 / 0 | 8 / 7 / 0 |
+| 2.69B, 3B writer | 0 / 23 / 1 | 0 / 20 / 1 | 8 / 7 / 0 |
 
 ### Which exhibit pairs improved at 24 tokens?
 
@@ -8430,6 +8449,9 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | 2.69B, block scales | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
 | 2.69B, row scales | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
 | 2.69B, shifted scales | 6 / 0 / 0 | 6 / 0 / 0 | 4 / 2 / 0 |
+| 2.69B, 14B writer | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
+| 2.69B, 14B other premise | 6 / 0 / 0 | 6 / 0 / 0 | 2 / 3 / 1 |
+| 2.69B, 3B writer | 6 / 0 / 0 | 6 / 0 / 0 | 2 / 3 / 1 |
 
 ### Does the next action follow one changed record at 24 tokens?
 
@@ -9379,6 +9401,9 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, block scales | 22 | 21 | 74 | 0 | 3,407.9 | 349.8 | 15 | 2 | 0 |
 | 2.69B, row scales | 25 | 23 | 72 | 0 | 3,407.9 | 336.5 | 1 | 1 | 10 |
 | 2.69B, shifted scales | 11 | 9 | 86 | 0 | 3,407.9 | 333.9 | 12 | 2 | 5 |
+| 2.69B, 14B writer | 22 | 21 | 74 | 0 | 3,407.9 | 311.8 | 1 | 1 | 7 |
+| 2.69B, 14B other premise | – | – | – | – | – | – | 0 | 0 | 8 |
+| 2.69B, 3B writer | – | – | – | – | – | – | 1 | 1 | 8 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -9449,7 +9474,60 @@ Compare the block and row fits with the unedited local cut on teacher successes.
 
 The [writer experiment](ACTIVATIONS.md#can-a-larger-teacher-repair-the-compressed-writer) asks the 14B model what should come next during work generated by the compressed file. The other-premise control gives it the paired question and the same partial work. The third fit uses the native 3B teacher. All three change only existing down-projection scales. The 120B teacher supplies the independent behavioral reference.
 
-The first export and its checks are pending.
+On 16 new pairs we measure mean next-token divergence from 14B in nats and error in the response to a changed premise. Lower is better. Live applies a gain to each output row in memory. Reload uses decoded weights from the standalone file. Mean edit gives the average absolute change in the fitted multiplier. These tests replay the original cut's work.
+
+| File | Bytes | Scales changed | Mean edit | Live KL | Live error | Reload KL | Reload error |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 1,572,387,744 | 0 | – | – | – | 0.5880 | 1.3071 |
+| 2.69B, 14B writer | 1,572,387,744 | 1,904,773 | 3.472% | 0.3274 | 1.2576 | 0.3265 | 1.2540 |
+| 2.69B, 14B other premise | 1,572,387,744 | 1,904,131 | 3.495% | 0.3255 | 1.2738 | 0.3267 | 1.2501 |
+| 2.69B, 3B writer | 1,572,387,744 | 1,904,194 | 3.395% | 0.3726 | 1.2114 | 0.3732 | 1.2307 |
+
+Positive reductions favor the aligned 14B fit over each reference. Intervals use 2,000 paired draws within skill and difficulty with only two pairs per stratum.
+
+| Reference | KL reduction | Descriptive 95% interval | Response error reduction | Descriptive 95% interval |
+|---|---:|---:|---:|---:|
+| 2.69B, local only | +0.2615 | +0.2284 to +0.2972 | +0.0531 | +0.0007 to +0.1111 |
+| 2.69B, 14B other premise | +0.0002 | -0.0024 to +0.0028 | -0.0039 | -0.0397 to +0.0612 |
+| 2.69B, 3B writer | +0.0468 | +0.0333 to +0.0603 | -0.0233 | -0.0728 to +0.0710 |
+
+Autonomous answers require both members of a pair. Main-panel GPU buffers and batched seconds cover reasoning and games. Independent tool use and the reading control allow 24 tokens per turn. A dash indicates a pending result.
+
+| File | Pairs /112 | Teacher kept /95 | Games /24 | GPU MiB | Seconds | Tools /120 | Read /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 17 | 16 | 0 | 3,407.9 | 334.0 | 1 | 8 |
+| 2.69B, 14B writer | 22 | 21 | 0 | 3,407.9 | 311.8 | 1 | 7 |
+| 2.69B, 14B other premise | – | – | – | – | – | 0 | 8 |
+| 2.69B, 3B writer | – | – | – | – | – | 1 | 8 |
+
+The tool panel requires minimal complete actions. First measures a correct initial action. Kept and lost refer to successes by the 120B model with the same budget per turn. Reading supplies the evidence directly.
+
+| File | Budget | First /120 | Tools /120 | Kept | Lost | Read /24 | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 24 | 1 | 1 | 0 | 20 | 8 | 8 | 7 |
+| 2.69B, 14B writer | 24 | 1 | 1 | 0 | 20 | 7 | 7 | 8 |
+| 2.69B, 14B other premise | 24 | 0 | 0 | 0 | 20 | 8 | 8 | 7 |
+| 2.69B, 3B writer | 24 | 1 | 1 | 0 | 20 | 8 | 8 | 7 |
+
+Teacher successes gained or lost against the indicated reference. The interval resamples teacher successes within skill.
+
+| Panel | File | Reference | Gained | Lost | Net | 95% interval | Games gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Main | 2.69B, 14B writer | 2.69B, local only | 14 | 9 | +5 | -4 to +14 | 0 | 0 |
+
+### Do two teachers produce the same weight changes?
+
+Compare each effective down-projection edit with the aligned 14B edit after rounding and export. Each cosine measures agreement in direction. Distance gives the norm of the difference as a percentage of the aligned change. The last column counts layers where switching the premise produced a higher cosine than switching to the 3B teacher. This is an exploratory comparison of weight changes.
+
+| File | Other premise cosine | Distance | 3B cosine | Distance | Other premise closer /26 |
+|---|---:|---:|---:|---:|---:|
+| 2.69B | 0.9868 | 16.3% | 0.7674 | 67.7% | 26 |
+
+### Does fitting the response to a changed premise help the writer?
+
+The [response experiment](ACTIVATIONS.md#does-fitting-the-response-to-a-changed-premise-help-the-writer) keeps ordinary 14B supervision on the original question. Three fits also see the other question with identical student work. Their targets for the change in token probabilities are the observed teacher change, zero and the opposite change. Each panel contains 16 pairs held out of fitting.
+
+The first response fits are pending.
 
 ### Does the prompt change which removal works best?
 
@@ -9499,6 +9577,7 @@ Each game has three buttons with a fixed one-to-one mapping to three lamps. It t
 | Main | 2.69B, block scales | 24 | 24 | 22 | 22 | 0 | 0 |
 | Main | 2.69B, row scales | 24 | 24 | 24 | 24 | 0 | 0 |
 | Main | 2.69B, shifted scales | 24 | 24 | 11 | 11 | 0 | 0 |
+| Main | 2.69B, 14B writer | 24 | 24 | 23 | 23 | 0 | 0 |
 | Repeat | 120B teacher | 12 | 12 | 12 | 12 | – | 12 |
 | Repeat | Intact | 12 | 12 | 12 | 12 | – | 10 |
 | Repeat | Cut | 12 | 12 | 10 | 10 | – | 0 |
@@ -9517,6 +9596,7 @@ The prompt asks for three letters together. Strict wins remain the official meas
 | Main | 2.69B, block scales | 24 | 0 | 16 | 6 | 6 | 10 |
 | Main | 2.69B, row scales | 24 | 0 | 17 | 5 | 5 | 12 |
 | Main | 2.69B, shifted scales | 24 | 0 | 8 | 4 | 4 | 4 |
+| Main | 2.69B, 14B writer | 24 | 0 | 20 | 8 | 8 | 12 |
 
 ### Can training on missing parcel assignments improve interactive play?
 

@@ -42,6 +42,7 @@ def report():
     import work_cross
     import writer_delta
     import writer_distill
+    import writer_geometry
     import writer_reference
 
     if not h.DONE.exists():
@@ -166,6 +167,7 @@ def report():
         + trajectory_cut.report()
         + packed_gain.report()
         + writer_distill.report()
+        + writer_geometry.report()
         + writer_delta.report()
         + writer_reference.report()
         + trajectory_prompt.report()
