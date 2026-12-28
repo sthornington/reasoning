@@ -66,6 +66,45 @@ def by_pair(data):
     return rows
 
 
+def partition(record, cases):
+    hits, pairs = t.outcome(record, cases)
+    rows = record["rows"]
+    same = changed = repeated = 0
+    for i in range(0, len(rows), 2):
+        first, second = rows[i : i + 2]
+        if cases[i].answer.casefold() == cases[i + 1].answer.casefold():
+            raise ValueError("Pair does not require a different answer")
+        if not (first[3] and second[3]):
+            continue
+        if first[1].casefold() == second[1].casefold():
+            same += 1
+            repeated += int(i in hits or i + 1 in hits)
+        else:
+            changed += 1
+    return [
+        len(cases) // 2 - same - changed,
+        same,
+        changed,
+        len(pairs),
+        len(hits),
+        repeated,
+    ]
+
+
+def repeated_rows(data):
+    for role, entries in data.items():
+        for k, arm in entries.items():
+            sets = [
+                partition(v, cases)
+                for v, cases in zip(arm["answers"], t.panels(), strict=True)
+            ]
+            yield row(
+                t.LABELS[role],
+                t.ARMS.get(k, "Reference"),
+                *(sum(col) for col in zip(*sets, strict=True)),
+            )
+
+
 def report():
     data = {r: t.checked(r) for r in t.LABELS if t.marker(r).exists()}
     if not data:
@@ -149,6 +188,12 @@ def report():
         "| Model | Set | Fit | Error | Singles /128 | Pairs /64 | Balance | Order | Grid | Evidence |",
         "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "How much of the single-answer score comes from repeating an answer? Every pair requires different answers. Across both sets, the first three counts partition the 128 pairs. Unfinished means at least one response timed out. Same and different require two completed responses. The final column counts correct individual answers from pairs where both responses were the same, after trimming and folding case. These answers cannot establish that the model responded correctly to the premise change.",
+        "",
+        "| Model | Fit | Unfinished | Same | Different | Pairs correct | Singles correct | Correct from same reply |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *repeated_rows(data),
         "",
         "Positive reductions favor fitting on repaired inputs over fitting on intact inputs. Intervals resample complete pairs 2,000 times within skill and difficulty. They describe problem variation within a checkpoint.",
         "",

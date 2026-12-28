@@ -10739,17 +10739,40 @@ Each new panel has 64 pairs. Both generated answers must be correct within 24 to
 | 3B | 1 | Cut | 0.7940 | 19 | 0 | 0 | 0 | 0 | 0 |
 | 3B | 1 | fit on intact states | 0.6788 | 18 | 1 | 0 | 0 | 0 | 1 |
 | 3B | 1 | fit on repaired states | 0.7596 | 21 | 3 | 0 | 0 | 0 | 3 |
+| 8B | 1 | Intact | 0.0000 | 19 | 2 | 0 | 0 | 0 | 2 |
+| 8B | 1 | Cut | 1.0691 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 1 | fit on intact states | 0.9734 | 11 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 1 | fit on repaired states | 1.0341 | 20 | 1 | 0 | 0 | 1 | 0 |
 | 3B | 2 | Intact | 0.0000 | 26 | 2 | 0 | 1 | 0 | 1 |
 | 3B | 2 | Cut | 0.7983 | 19 | 0 | 0 | 0 | 0 | 0 |
 | 3B | 2 | fit on intact states | 0.6625 | 15 | 0 | 0 | 0 | 0 | 0 |
 | 3B | 2 | fit on repaired states | 0.7615 | 18 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 2 | Intact | 0.0000 | 24 | 2 | 0 | 0 | 2 | 0 |
+| 8B | 2 | Cut | 1.0756 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 2 | fit on intact states | 0.9673 | 10 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 2 | fit on repaired states | 1.0079 | 19 | 0 | 0 | 0 | 0 | 0 |
+
+How much of the single-answer score comes from repeating an answer? Every pair requires different answers. Across both sets, the first three counts partition the 128 pairs. Unfinished means at least one response timed out. Same and different require two completed responses. The final column counts correct individual answers from pairs where both responses were the same, after trimming and folding case. These answers cannot establish that the model responded correctly to the premise change.
+
+| Model | Fit | Unfinished | Same | Different | Pairs correct | Singles correct | Correct from same reply |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 3B | Intact | 10 | 74 | 44 | 3 | 47 | 35 |
+| 3B | Cut | 47 | 60 | 21 | 0 | 38 | 30 |
+| 3B | fit on intact states | 38 | 57 | 33 | 1 | 33 | 27 |
+| 3B | fit on repaired states | 64 | 50 | 14 | 3 | 39 | 31 |
+| 8B | Intact | 35 | 55 | 38 | 4 | 43 | 34 |
+| 8B | Cut | 125 | 1 | 2 | 0 | 0 | 0 |
+| 8B | fit on intact states | 66 | 28 | 34 | 0 | 21 | 19 |
+| 8B | fit on repaired states | 60 | 49 | 19 | 1 | 39 | 34 |
 
 Positive reductions favor fitting on repaired inputs over fitting on intact inputs. Intervals resample complete pairs 2,000 times within skill and difficulty. They describe problem variation within a checkpoint.
 
 | Model | Set | Lower error /64 | Reduction | Descriptive 95% interval |
 |---|---:|---:|---:|---|
 | 3B | 1 | 9 | -0.0808 | -0.1006 to -0.0640 |
+| 8B | 1 | 17 | -0.0607 | -0.0864 to -0.0330 |
 | 3B | 2 | 7 | -0.0990 | -0.1191 to -0.0779 |
+| 8B | 2 | 26 | -0.0406 | -0.0571 to -0.0237 |
 
 The first two counts compare all pairs against the named baseline. The final four track the same successes as the 120B teacher. A dash indicates a pending reference.
 
@@ -10760,11 +10783,21 @@ The first two counts compare all pairs against the named baseline. The final fou
 | 3B | 1 | fit on intact states | Cut | 1 | 0 | – | – | – | – |
 | 3B | 1 | fit on repaired states | Intact | 3 | 1 | – | – | – | – |
 | 3B | 1 | fit on repaired states | Cut | 3 | 0 | – | – | – | – |
+| 8B | 1 | Cut | Intact | 0 | 2 | – | – | – | – |
+| 8B | 1 | fit on intact states | Intact | 0 | 2 | – | – | – | – |
+| 8B | 1 | fit on intact states | Cut | 0 | 0 | – | – | – | – |
+| 8B | 1 | fit on repaired states | Intact | 1 | 2 | – | – | – | – |
+| 8B | 1 | fit on repaired states | Cut | 1 | 0 | – | – | – | – |
 | 3B | 2 | Cut | Intact | 0 | 2 | – | – | – | – |
 | 3B | 2 | fit on intact states | Intact | 0 | 2 | – | – | – | – |
 | 3B | 2 | fit on intact states | Cut | 0 | 0 | – | – | – | – |
 | 3B | 2 | fit on repaired states | Intact | 0 | 2 | – | – | – | – |
 | 3B | 2 | fit on repaired states | Cut | 0 | 0 | – | – | – | – |
+| 8B | 2 | Cut | Intact | 0 | 2 | – | – | – | – |
+| 8B | 2 | fit on intact states | Intact | 0 | 2 | – | – | – | – |
+| 8B | 2 | fit on intact states | Cut | 0 | 0 | – | – | – | – |
+| 8B | 2 | fit on repaired states | Intact | 0 | 2 | – | – | – | – |
+| 8B | 2 | fit on repaired states | Cut | 0 | 0 | – | – | – | – |
 
 Does lower activation error predict better decisions on the same questions? This exploratory comparison counts pairs with strictly smaller squared error. The next two columns restrict gains and losses to those pairs. The final two include all 64 pairs. Small numbers of successful pairs limit what we can infer.
 
@@ -10776,6 +10809,12 @@ Does lower activation error predict better decisions on the same questions? This
 | 3B | 2 | Cut | fit on intact states | 53 | 0 | 0 | 0 | 0 |
 | 3B | 2 | Cut | fit on repaired states | 33 | 0 | 0 | 0 | 0 |
 | 3B | 2 | fit on intact states | fit on repaired states | 7 | 0 | 0 | 0 | 0 |
+| 8B | 1 | Cut | fit on intact states | 54 | 0 | 0 | 0 | 0 |
+| 8B | 1 | Cut | fit on repaired states | 46 | 1 | 0 | 1 | 0 |
+| 8B | 1 | fit on intact states | fit on repaired states | 17 | 0 | 0 | 1 | 0 |
+| 8B | 2 | Cut | fit on intact states | 47 | 0 | 0 | 0 | 0 |
+| 8B | 2 | Cut | fit on repaired states | 48 | 0 | 0 | 0 | 0 |
+| 8B | 2 | fit on intact states | fit on repaired states | 26 | 0 | 0 | 0 | 0 |
 
 Counts cover the text model. Peak allocated GPU memory includes experimental controls held in the same process. Batch times cover generation on all 128 prompts per set. These measurements cannot establish standalone file size or deployment memory.
 
@@ -10785,6 +10824,10 @@ Counts cover the text model. Peak allocated GPU memory includes experimental con
 | 3B | Cut | 3,279,584,256 | 7,197.5 | 6.6 | 5.0 |
 | 3B | fit on intact states | 3,279,584,256 | 7,197.5 | 6.6 | 5.0 |
 | 3B | fit on repaired states | 3,279,584,256 | 7,197.5 | 6.6 | 5.0 |
+| 8B | Intact | 8,489,553,920 | 18,303.0 | 14.6 | 12.0 |
+| 8B | Cut | 6,992,187,392 | 15,457.8 | 12.8 | 10.3 |
+| 8B | fit on intact states | 6,992,187,392 | 15,457.8 | 12.7 | 10.2 |
+| 8B | fit on repaired states | 6,992,187,392 | 15,457.8 | 12.7 | 10.2 |
 
 ### Can existing quantization scales carry the correction?
 

@@ -273,6 +273,7 @@ def order_followups(early_layouts, trimmed):
     import reasoned_action
     import refit_deliberation
     import refit_transfer
+    import refit_work
     import register_trial
     import renamed_paths
     import request_stop
@@ -937,6 +938,8 @@ def order_followups(early_layouts, trimmed):
                                 yield from layer_reserve.jobs(
                                     projection_refit.keys(width)
                                 )
+                            yield from refit_work.jobs()
+
                             yield from refit_deliberation.jobs()
                             for g in preserve_search.ARMS:
                                 yield from layer_reserve.jobs(preserve_search.keys(g))

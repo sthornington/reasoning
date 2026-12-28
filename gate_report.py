@@ -42,6 +42,7 @@ def report():
     import refit_deliberation
     import refit_report
     import refit_transfer_report
+    import refit_work
     import request_stop
     import stream_balance
     import stream_geometry
@@ -217,6 +218,7 @@ def report():
         + refit_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
+        + refit_work.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()

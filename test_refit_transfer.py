@@ -118,3 +118,32 @@ class Transfer(unittest.TestCase):
         self.assertEqual(
             matched_errors([4, 3, 2, 1], [3, 3, 1, 2], {0, 1}, {2, 3}), [2, 1, 1, 2, 2]
         )
+
+    def test_crossed_calculations(self):
+        import refit_work as w
+
+        prompts = [[i, 34, 35, 6566, 1058] for i in range(4)]
+        work = [[11], [12], [13], [14]]
+        self.assertEqual(w.assemble(prompts, work, "empty"), prompts)
+        self.assertEqual(
+            [x[2] for x in w.assemble(prompts, work, "swapped")], [12, 11, 14, 13]
+        )
+        self.assertRaises(ValueError, w.assemble, prompts, work[:3], "verified")
+        self.assertRaises(ValueError, w.assemble, prompts, [[34]] * 4, "verified")
+        rows = [q[2] for q in w.panel()]
+        self.assertEqual(w.score(rows), (set(range(64)), set(), 0))
+        switched = [rows[i ^ 1] for i in range(len(rows))]
+        switched[2] = None
+        self.assertEqual(w.score(switched), (set(), set(range(64)) - {1}, 1))
+        self.assertEqual(len(list(w.jobs())), 3)
+
+    def test_repeated_correct_answers(self):
+        from refit_transfer_report import partition
+
+        cases = rt.panels()[0][:6]
+        rows = [[q.uid, q.answer, 1, True] for q in cases]
+        rows[1][1] = rows[0][1]
+        rows[2][1:] = ["", rt.BUDGET, False]
+        self.assertEqual(
+            partition({"rows": rows, "seconds": 1}, cases), [1, 1, 1, 1, 4, 1]
+        )

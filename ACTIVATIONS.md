@@ -2326,3 +2326,11 @@ Run `./torch-run refit_transfer.py student`, then `middle` and `dense` in place 
 The 3B direct control solved only three of 128 pairs. After seeing that result, we fixed the first pair of each four for a second check on all three checkpoints and the teacher. This gives two pairs at each difficulty in each skill on each panel. Compare direct answers on exactly those pairs with 768 tokens of deliberation in the model’s normal reasoning mode. Record unfinished answers separately. Do not give credit to prefixes. Use the same calibration, masks and refits and require exact replay of the short-run response errors across all 128 pairs. This is a follow-up on overlapping material. It measures the effect of changing budget and response mode together.
 
 Run `./vllm-run memory_watch.py refit_deliberation.py teacher` after the short reference and `./torch-run refit_deliberation.py student` after its short trial. The other checkpoint arguments are `middle` and `dense`.
+
+## Does the ranked cut follow the question or the supplied calculation?
+
+At 3B, 8B and 14B the activation ranking beat a single random ranking when we supplied correct working and asked for the first distinguishing answer token. Test whether the ordering survives free generation and misleading work. Use the same cut and random channel selections and require exact reproduction of both earlier probe scores. This is a diagnostic within one model family, with one random draw per checkpoint.
+
+Freeze 64 new pairs, eight per domain at each of two difficulty levels. Each direct prompt has three conditions. Leave the work field empty, insert the verified calculation, or insert the paired question’s calculation. In each condition the model must generate the entire answer and stop within eight tokens. Do not supply shared answer tokens. The initial prediction is that activation ranking beats random selection on correct work across all three students. Report separately how many previously correct pairs now give the other answer on both sides. An increase in copying the wrong work would limit the usefulness of the apparent gain.
+
+Use `./torch-run refit_work.py student` and repeat with `middle` and `dense` after the original BF16 selection tests.
