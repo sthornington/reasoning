@@ -225,7 +225,7 @@ def padded(params, ids, width):
     return full
 
 
-def export(g, dest, factors, *, layers=None):
+def export(g, dest, factors, *, layers=None, alpha=ALPHA):
     import numpy as np
     import torch
 
@@ -242,7 +242,7 @@ def export(g, dest, factors, *, layers=None):
     writer = g.GGUFWriter(str(tmp), "mistral3")
     writer.add_type(g.GGUFType.ADAPTER)
     writer.add_string(g.Keys.Adapter.TYPE, "lora")
-    writer.add_float32(g.Keys.Adapter.LORA_ALPHA, float(ALPHA))
+    writer.add_float32(g.Keys.Adapter.LORA_ALPHA, float(alpha))
     matrices = {}
     for i, (a, b) in zip(ids, factors, strict=True):
         prefix = x.b.f.o.names(i)[2]
@@ -261,6 +261,8 @@ def export(g, dest, factors, *, layers=None):
     writer.write_tensors_to_file()
     writer.close()
     fresh = g.GGUFReader(str(tmp))
+    if float(fresh.fields[g.Keys.Adapter.LORA_ALPHA].contents()) != float(alpha):
+        raise ValueError("Adapter scale changed on reload")
     book = {t.name: t.data for t in fresh.tensors}
     if book.keys() != matrices.keys() or any(
         book[k].tobytes() != v.tobytes() for k, v in matrices.items()

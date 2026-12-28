@@ -20,6 +20,8 @@ In the [layer 21 experiment](INQUIRY.md#can-the-smaller-model-drive-the-wider-bl
 
 We then edited both matrices that read this activation at every position. Removing this component reduced preference by 0.335, against 0.039 for the control. Yet the model chose the right first token **83 times out of 96**, up from 80. Correct card requests went from 35 to 39 and web requests from 45 to 44. Doubling the contribution increased the preference while the number correct fell to 78. Mean log odds and the actual top token answer different questions. The weight edits here ran in memory and the test ends at the first token.
 
+**The effect on preference survived export, with no improvement in completed decisions.** We [added one rank-one term](reports/cognition.md#does-the-one-dimensional-effect-survive-export) to a local adapter, keeping the same 1.71B base. On twelve further pairs, removing that contribution reduced the preference by 0.376 log odds relative to its sign control. Doubling it raised the preference by 0.373 against the opposite control. Every pair moved in the predicted direction. Yet the parent, padded adapter and all four edits completed [the same four of 72 tool tasks and nine of 24 reading controls](reports/cognition.md#did-the-layer-19-direction-change-completed-actions) under the short policy. Only one of the four tool successes was also a teacher success. The first-token test shows we can steer a decision variable. It gives little guidance about successful completion on its own.
+
 ## What survives in the standalone model?
 
 **The exported correction helps with the final operation.** On 400 questions with [the calculation supplied](reports/cognition.md#how-far-can-we-remove-the-answer-prefix-in-the-standalone-runtime), the model has to generate the entire number and stop. This panel differs from the 400-question export check. All runs used local llama.cpp. All 1.75B files occupy 1,085,524,704 bytes including the adapter.
@@ -144,6 +146,18 @@ The same verified 120B actions trained the three variants of the intact 3.22B mo
 On the [independent catalog](reports/cognition.md#which-decisions-differ-between-order-refits-on-the-independent-catalog-at-24-tokens), the selected and random fits shared 32 strict completions. Each added seven and thirteen unique successes respectively. No fit solved all twelve variations of a single exhibit. The one random draw does not establish that random selection is better in general.
 
 **The smaller file lost many of the original successes.** We [cut the trained models](reports/cognition.md#what-survives-if-we-cut-the-model-after-training) from 1,863,285,344 to 1,576,225,376 bytes each, including the adapter. For the random layer fit, 29 strict completions became 28. Only 18 of those successes were shared. Reading fell from 18 to seven. The smaller file kept 17 of the teacher's 27 strict completions and seven of its 18 reading successes. The selected fit went from 18 to 24 strict completions and shared just one success across widths. [Comparing individual questions](reports/cognition.md#which-decisions-differ-between-order-refits-on-the-changed-catalog) exposes the extent of the change.
+
+## What did the tool update cost in unaided reasoning?
+
+**The intact student lost 37 previously solved pairs and 12 games.** The adapter trained on both card orders at the four selected layers stayed active during the [entire reasoning test](reports/cognition.md#can-a-lifted-adapter-keep-the-intact-models-reasoning-and-games). The intact base solved 61 of 112 pairs. The edited file kept 24 and added five. It kept 28 of the teacher's 95 pairs and eight of its 24 game wins. Unadapted, the same base won 20 games.
+
+| File | Balance /16 | Order /16 | Grid /16 | Evidence /16 | Logic /16 | Riddles /16 | Rule /16 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 16 | 16 | 16 | 16 | 14 | 14 | 3 |
+| Intact | 16 | 14 | 15 | 12 | 0 | 1 | 3 |
+| Intact, both orders | 5 | 7 | 8 | 8 | 0 | 0 | 1 |
+
+**The response shortened even on preserved answers.** Average length fell from 646 to 117 tokens. Of 136 individual answers the base got right, the edit retained 69 and lost 67. The edited reply was shorter in all 69 retained cases and 66 of the 67 losses. On 40 losses [both models ended their own work](reports/cognition.md#did-the-tool-update-end-reasoning-too-soon) before the controller intervened. Longer replies alone are an unreliable target for a repair.
 
 ## Can we repair a prediction without supplying the right digit?
 

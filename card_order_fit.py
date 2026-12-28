@@ -29,7 +29,13 @@ FITS = {
 RETURNED = {
     f"return-{arm}": f"Refit then cut, {label}" for arm, label in TITLES.items()
 }
-FILES = {**FITS, **RETURNED}
+PROTECTED = {
+    "preserve-intact-work": "Intact, protect work",
+    "preserve-intact-start": "Intact, protect starts",
+    "preserve-intact-replay": "Intact, replay update",
+}
+FILES = {**FITS, **RETURNED, **PROTECTED}
+PROTECT_RECEIPT = ROOT / "protect" / "complete.json"
 PRIMARY = tuple(k for k in FITS if k.endswith("-mapped"))
 RETURN_RECEIPT = ROOT / "returned" / "complete.json"
 SEED = 872093
@@ -55,6 +61,8 @@ def path(k):
 
 
 def receipt(k):
+    if k in PROTECTED:
+        return PROTECT_RECEIPT
     return RETURN_RECEIPT if k in RETURNED else marker(family(k))
 
 
@@ -357,6 +365,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in PROTECTED:
+        import work_preserve
+
+        return work_preserve.checked()["edits"][k]
     if k in RETURNED:
         import card_order_cut
 

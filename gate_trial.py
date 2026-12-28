@@ -26,6 +26,7 @@ FILES = {
     **t.native.FILES,
     t.repair.LIFT: "Intact, lifted",
     **t.order.FILES,
+    **t.route.axis.FILES,
 }
 CONDITIONS = {
     "neither": (False, "empty", "both"),

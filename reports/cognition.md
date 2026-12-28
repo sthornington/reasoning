@@ -5564,6 +5564,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, answer sites | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 70.1 |
 | 1.71B, reverse signal | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 69.5 |
 | 1.71B, digit mean | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 286.5 |
+| Intact, both orders | 29 | 67 | 7 | 8 | 16 | 0 | 3,694.36 | 127.1 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5592,6 +5593,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, answer sites | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 1.71B, reverse signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, digit mean | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| Intact, both orders | 5 | 7 | 8 | 8 | 0 | 0 | 1 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5623,6 +5625,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B, answer sites | 1/47 | 0/34 | 14 | 0 |
 | 1.71B, reverse signal | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, digit mean | 0/47 | 1/34 | 14 | 0 |
+| Intact, both orders | 17/47 | 4/34 | 7 | 1 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5655,8 +5658,37 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B, answer sites | 23 | 68.5 | 170 | 13 | 41 | 5 |
 | 1.71B, reverse signal | 18 | 68.8 | 155 | 13 | 56 | 0 |
 | 1.71B, digit mean | 25 | 320.0 | 90 | 85 | 49 | 51 |
+| Intact, both orders | 75 | 117.4 | 205 | 18 | 1 | 0 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
+
+### Can a lifted adapter keep the intact model's reasoning and games?
+
+The files use the same 768-token policy with the same adapter active throughout, including the games. Lost counts successes dropped from that reference. Recovered counts teacher wins the intact model missed. Other gains count successes outside both references.
+
+| File | Test | Correct | Teacher kept | Teacher lost | Intact lost | Recovered | Other gains |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Intact | Pairs /112 | 61 | 59 | 36 | 0 | 0 | 0 |
+| Intact | Games /24 | 20 | 20 | 4 | 0 | 0 | 0 |
+| Cut | Pairs /112 | 14 | 14 | 81 | 49 | 2 | 0 |
+| Cut | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Cut, mapped | Pairs /112 | 23 | 23 | 72 | 45 | 7 | 0 |
+| Cut, mapped | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Cut, random sites | Pairs /112 | 20 | 20 | 75 | 46 | 5 | 0 |
+| Cut, random sites | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Intact, both orders | Pairs /112 | 29 | 28 | 67 | 37 | 5 | 0 |
+| Intact, both orders | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
+
+### Did the tool update end reasoning too soon?
+
+We paired individual answers from the intact base with each update on the same 224 questions. Shorter counts decreases in generated tokens. Both closed means both students emitted their own closing marker. Limit to closed means that only the base needed the deadline controller to end its work. These comparisons describe the answers after the fact. They cannot establish that extra time would have recovered a lost answer.
+
+| File | Outcome | Questions | Shorter | Base median | Edited median | Both closed | Limit to closed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Intact, both orders | Kept | 69 | 69 | 636 | 18 | 40 | 29 |
+| Intact, both orders | Lost | 67 | 66 | 609 | 37 | 40 | 25 |
+| Intact, both orders | Gained | 6 | 6 | 746 | 17 | 2 | 4 |
+| Intact, both orders | Neither | 82 | 69 | 747 | 52.5 | 9 | 56 |
 
 ## Can short calculations help after the first cut?
 
@@ -5730,6 +5762,11 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | 1.75B, wider block | 8 | 4 | 0 | 9 | 26 | 0 | 2,943.55 | 4.79 |
 | 1.75B, shuffled input | 7 | 4 | 0 | 9 | 26 | 0 | 2,943.55 | 4.47 |
 | 1.75B, requantized block | 8 | 4 | 0 | 9 | 26 | 0 | 2,943.55 | 4.81 |
+| 1.71B, rank nine control | 8 | 4 | 0 | 9 | 26 | 0 | 2,917.04 | 4.67 |
+| 1.71B, remove match | 8 | 4 | 0 | 9 | 26 | 0 | 2,917.04 | 4.63 |
+| 1.71B, remove sign control | 8 | 4 | 0 | 9 | 26 | 0 | 2,917.04 | 4.82 |
+| 1.71B, double match | 8 | 4 | 0 | 9 | 26 | 0 | 2,917.04 | 4.69 |
+| 1.71B, double sign control | 8 | 4 | 0 | 9 | 26 | 0 | 2,917.04 | 4.86 |
 | Intact, lifted | 25 | 9 | 1 | 8 | 21 | 0 | 3,694.36 | 12.51 |
 | Intact, half | 0 | 0 | 0 | 15 | 27 | 0 | 3,694.36 | 7.90 |
 | Intact, shuffled | 0 | 0 | 0 | 17 | 27 | 0 | 3,694.36 | 3.96 |
@@ -5781,6 +5818,11 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | 1.75B, wider block | 8 | 0 | 8 | 0 | 56 | 0 |
 | 1.75B, shuffled input | 7 | 0 | 5 | 0 | 60 | 0 |
 | 1.75B, requantized block | 8 | 0 | 8 | 0 | 56 | 0 |
+| 1.71B, rank nine control | 8 | 0 | 8 | 0 | 56 | 0 |
+| 1.71B, remove match | 8 | 0 | 6 | 0 | 58 | 0 |
+| 1.71B, remove sign control | 8 | 0 | 8 | 0 | 56 | 0 |
+| 1.71B, double match | 8 | 0 | 8 | 0 | 56 | 0 |
+| 1.71B, double sign control | 8 | 0 | 8 | 0 | 56 | 0 |
 | Intact, lifted | 25 | 0 | 47 | 0 | 0 | 0 |
 | Intact, half | 0 | 0 | 72 | 0 | 0 | 0 |
 | Intact, shuffled | 0 | 0 | 0 | 72 | 0 | 0 |
@@ -5837,6 +5879,19 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Mapped, open | 3 | 21 | 24 | 4 | 24 | 4 | 1 |
 | Random, protected | 21 | 3 | 24 | 2 | 24 | 2 | 0 |
 | Quiet, protected | 21 | 3 | 24 | 1 | 24 | 1 | 0 |
+
+### Did the layer 19 direction change completed actions?
+
+We replayed the [exported adapters](reports/cognition.md#does-the-one-dimensional-effect-survive-export) in the standalone runtime. Changed counts decoded action sequences that differ from the rank-eight parent, including tool names, arguments and final answers but ignoring token counts. Invalid replies share an error label. Overlap counts strict successes on the same questions. Every file uses the same 24-token limit per turn.
+
+| File | Changed /96 | Strict /72 | Parent overlap | Teacher overlap | Reading /24 | Parent overlap | Teacher overlap |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1.71B, trained steps | 0 | 4 | 4 | 1 | 9 | 9 | 6 |
+| 1.71B, rank nine control | 0 | 4 | 4 | 1 | 9 | 9 | 6 |
+| 1.71B, remove match | 4 | 4 | 4 | 1 | 9 | 9 | 6 |
+| 1.71B, remove sign control | 1 | 4 | 4 | 1 | 9 | 9 | 6 |
+| 1.71B, double match | 2 | 4 | 4 | 1 | 9 | 9 | 6 |
+| 1.71B, double sign control | 0 | 4 | 4 | 1 | 9 | 9 | 6 |
 
 ## Can the intact student inherit tool use from the cut?
 
@@ -5918,6 +5973,8 @@ The CPU check uses the same prompts and tools with four slots and eight threads.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Intact, lifted | 26 | 8 | 5 | 10 | 7 | 69 | 22 | 540.1 |
 | Intact | 0 | 0 | 0 | 16 | 16 | 72 | 24 | 231.8 |
+| Intact, both orders | 46 | 20 | 12 | 15 | 15 | 68 | 22 | 349.1 |
+| Intact, last only | 23 | 13 | 7 | 16 | 16 | 66 | 23 | 317.9 |
 
 The lifted adapter completed the same 7 catalog decisions on both devices. The teacher solved 5 of those. The update lost 9 of the same previously correct reading controls on both devices. These comparisons rerun the same evidence and questions.
 
@@ -5957,6 +6014,8 @@ These [paired versions](ACTIVATIONS.md#does-the-reader-know-which-card-belongs-t
 | Intact, align only | 19 | 3 | 19 | 3 | 0 | 0 | 0 |
 | Intact, exchanged targets | 17 | 9 | 17 | 8 | 0 | 0 | 0 |
 | Intact, both orders | 17 | 15 | 18 | 14 | 3 | 2 | 0 |
+| Intact, last only | 17 | 17 | 17 | 16 | 0 | 2 | 0 |
+| Intact, both orders at random sites | 17 | 18 | 18 | 17 | 14 | 12 | 8 |
 
 Each cell below counts correct first actions and redundant first web calls. A reading question requires a valid answer action, independently of whether the verdict is correct. A lookup requires the exact card request.
 
@@ -5969,6 +6028,8 @@ Each cell below counts correct first actions and redundant first web calls. A re
 | Intact, align only | 24 / 0 | 4 / 7 | 22 / 0 | 24 / 0 | 21 / 3 |
 | Intact, exchanged targets | 24 / 0 | 10 / 8 | 22 / 0 | 7 / 0 | 0 / 2 |
 | Intact, both orders | 24 / 0 | 23 / 1 | 24 / 0 | 5 / 0 | 21 / 2 |
+| Intact, last only | 24 / 0 | 23 / 1 | 24 / 0 | 2 / 0 | 13 / 11 |
+| Intact, both orders at random sites | 24 / 0 | 24 / 0 | 24 / 0 | 23 / 0 | 21 / 3 |
 
 Moving the relevant card from first to last keeps the records fixed. The first two counts compare individual questions. The final two compare the number correct across both directions for each of the 12 exhibits. Exhibits can tie, including if the model trades one direction for the other. All files share the same examples.
 
@@ -5981,6 +6042,8 @@ Moving the relevant card from first to last keeps the records fixed. The first t
 | Intact, align only | 16 | 0 | 10 | 0 |
 | Intact, exchanged targets | 9 | 1 | 7 | 0 |
 | Intact, both orders | 4 | 1 | 3 | 1 |
+| Intact, last only | 1 | 1 | 0 | 0 |
+| Intact, both orders at random sites | 1 | 1 | 1 | 1 |
 
 ### How many answers were right despite an extra call?
 
@@ -6002,6 +6065,10 @@ Both conditions supply the observation and require a card lookup. Card first cou
 | Intact, exchanged targets | unrelated | 0 | 0 | 0 | 0 |
 | Intact, both orders | missing | 5 | 1 | 4 | 3 |
 | Intact, both orders | unrelated | 21 | 17 | 15 | 2 |
+| Intact, last only | missing | 2 | 1 | 1 | 0 |
+| Intact, last only | unrelated | 13 | 9 | 10 | 2 |
+| Intact, both orders at random sites | missing | 23 | 0 | 14 | 14 |
+| Intact, both orders at random sites | unrelated | 21 | 3 | 14 | 12 |
 
 ### Can a card order intervention guide the weight edit?
 
@@ -7061,6 +7128,21 @@ Drop measures how much the intervention weakened the preference for the right to
 | 23 | remove control | +1.874 | +0.002 | – | – | 34 | 45 | 79 | 11 |
 | 23 | double matched | +1.820 | +0.055 | +0.042 | 7 | 34 | 45 | 79 | 11 |
 | 23 | double control | +1.862 | +0.014 | – | – | 35 | 45 | 80 | 12 |
+
+### Does the one-dimensional effect survive export?
+
+We [added one term at layer 19](ACTIVATIONS.md#can-the-layer-19-direction-change-a-deployed-decision) and padded the other layers with zeros. The unchanged base holds 1,711,438,848 parameters. Each new adapter holds 1,198,080. Together they occupy 1,066,162,784 bytes. The rank-nine control has no active ninth term. Each new file was reloaded and its logits matched the in-memory edit exactly.
+
+The four panels use 36 new names, twelve pairs with a distractor per pair and both card orders. Drop is the reduction in the preference for the correct tool relative to the rank-nine control. Positive counts pairs where the drop exceeded that of the corresponding sign control. The 95% interval resamples twelve pairs after averaging both orders. These are first-token scores on decoded weights in PyTorch. Autonomous performance is measured separately.
+
+| Adapter | Margin | Drop | Drop vs sign control | Positive /12 | Interval | Card /48 | Web /48 | All /96 | Groups /24 |
+|---|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| 1.71B, rank eight parent | +2.329 | -0.048 | – | – | – | 44 | 42 | 86 | 14 |
+| 1.71B, rank nine control | +2.281 | +0.000 | – | – | – | 43 | 42 | 85 | 14 |
+| 1.71B, remove match | +1.872 | +0.409 | +0.376 | 12 | +0.326 to +0.428 | 46 | 40 | 86 | 14 |
+| 1.71B, remove sign control | +2.248 | +0.033 | – | – | – | 44 | 42 | 86 | 14 |
+| 1.71B, double match | +2.681 | -0.400 | -0.373 | 0 | -0.427 to -0.323 | 43 | 44 | 87 | 16 |
+| 1.71B, double sign control | +2.308 | -0.027 | – | – | – | 43 | 42 | 85 | 14 |
 
 ## Can the model choose between zero, one and two calls at 24 tokens?
 

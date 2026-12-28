@@ -214,6 +214,7 @@ def order_followups(early_layouts, trimmed):
     import down_lora
     import function_order
     import gate_direction
+    import gate_export
     import gate_factorial
     import gate_trial
     import gate_width
@@ -256,6 +257,7 @@ def order_followups(early_layouts, trimmed):
     import verdict_fit
     import verdict_language
     import verdict_map
+    import work_preserve
 
     def reserve(roles):
         return live.trials((key, "reserve") for key in roles)
@@ -497,6 +499,15 @@ def order_followups(early_layouts, trimmed):
                     yield card_order_cut.job()
                     yield from state_tools.jobs("direct", card_order_cut.FILES)
                 yield from lift_cards.jobs(arms)
+                if kind == "intact":
+                    yield gate_export.job()
+                    yield from state_tools.jobs("direct", gate_export.FILES)
+                    yield work_preserve.job()
+                    yield from state_tools.jobs("direct", work_preserve.FILES)
+                    for key in gate_export.FILES:
+                        yield independent.pop("independent-direct-" + key)
+                    for key in work_preserve.FILES:
+                        yield independent.pop("independent-direct-" + key)
                 if kind == "cut":
                     for key in card_order_cut.FILES:
                         yield independent.pop("independent-direct-" + key)
@@ -508,7 +519,13 @@ def order_followups(early_layouts, trimmed):
                 )
                 if kind == "intact":
                     yield from layer_reserve.jobs((parent,))
-            yield gate_trial.reference()
+                    protected_runs = iter(layer_reserve.jobs(work_preserve.FILES))
+                    yield next(protected_runs)
+                    yield gate_trial.reference()
+                    yield from protected_runs
+            yield from lift_cards.jobs(work_preserve.FILES)
+            yield from layer_reserve.jobs(gate_export.FILES)
+            yield from state_transfer.trials(gate_export.FILES)
             yield from layer_reserve.jobs(card_order_cut.FILES)
             yield from layer_reserve.jobs(lift_intact.PRIMARY[1:])
             yield digit_cross.job(repeat=True)

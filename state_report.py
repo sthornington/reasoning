@@ -149,8 +149,59 @@ def tool_table(mode, limit):
     if mode == "direct":
         import lift_report
 
+        lines += direction_actions(teacher, available)
         lines += lift_report.report(teacher, available)
     return lines
+
+
+def direction_actions(teacher, available):
+    import card_order_report as order
+
+    axis = tools.route.axis
+    if axis.KEY not in available or not set(axis.FILES) & set(available):
+        return []
+
+    def fetch(k):
+        if k == "teacher":
+            rows = tools.read(tools.task.marker(k, "direct"))["rows"]
+            score = teacher
+        else:
+            rows = tools.read(tools.marker(k, "direct"))["data"]["rows"]
+            score = available[k][0]
+        _, _, strict, reading = order.outcomes(rows, score)
+        return (
+            [tuple((name, value) for name, value, _ in r["actions"]) for r in rows],
+            strict,
+            reading,
+        )
+
+    _, gold, reads = fetch("teacher")
+    original, base, control = fetch(axis.KEY)
+    lines = [
+        "### Did the layer 19 direction change completed actions?",
+        "",
+        "We replayed the [exported adapters](reports/cognition.md#does-the-one-dimensional-effect-survive-export) in the standalone runtime. Changed counts decoded action sequences that differ from the rank-eight parent, including tool names, arguments and final answers but ignoring token counts. Invalid replies share an error label. Overlap counts strict successes on the same questions. Every file uses the same 24-token limit per turn.",
+        "",
+        "| File | Changed /96 | Strict /72 | Parent overlap | Teacher overlap | Reading /24 | Parent overlap | Teacher overlap |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for k in (axis.KEY, *axis.FILES):
+        if k not in available:
+            continue
+        actions, strict, reading = fetch(k)
+        lines.append(
+            row(
+                tools.ALL[k],
+                sum(a != b for a, b in zip(actions, original, strict=True)),
+                len(strict),
+                len(strict & base),
+                len(strict & gold),
+                len(reading),
+                len(reading & control),
+                len(reading & reads),
+            )
+        )
+    return [*lines, ""]
 
 
 def command_counts(panel, rows):

@@ -107,6 +107,7 @@ def report():
     lines += gate_width.report()
     lines += gate_factorial.report()
     lines += gate_direction.report()
+    lines += trial.t.route.axis.report()
     for mode, limit in trial.t.MODE.items():
         lines += independent(mode, limit)
     return lines
@@ -178,10 +179,32 @@ def independent(mode, limit):
     return [
         *lines,
         "",
+        *retained(scores, limit),
         *group_report(records, limit),
         *matched(records, limit),
         *card_order_report.paired(scores, f"independent catalog at {limit} tokens"),
     ]
+
+
+def retained(scores, limit):
+    if "teacher" not in scores:
+        return []
+    lines = [
+        f"### Which independent teacher decisions survived at {limit} tokens?",
+        "",
+        "Each cell counts shared successes, teacher successes the student missed, then student successes the teacher missed. The 120 tool decisions and 24 reading questions use the same evidence and budget. Grounded allows extra calls. Strict requires the correct sequence.",
+        "",
+        "| Student | Grounded shared / lost / added | Strict shared / lost / added | Reading shared / lost / added |",
+        "|---|---:|---:|---:|",
+    ]
+    for k, sets in scores.items():
+        if k != "teacher":
+            cells = [
+                f"{len(gold & s)} / {len(gold - s)} / {len(s - gold)}"
+                for gold, s in zip(scores["teacher"], sets, strict=True)
+            ]
+            lines.append(row(trial.FILES[k], *cells))
+    return [*lines, ""]
 
 
 def matched(records, limit):

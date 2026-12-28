@@ -88,6 +88,14 @@ class TestIndependent(unittest.TestCase):
                 "| 120B teacher | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |", lines
             )
 
+    def test_teacher_overlap_is_question_specific(self):
+        self.assertFalse(gate_report.retained({}, 24))
+        scores = {"teacher": ({1, 2}, {2}, {3}), u.t.INTACT: ({2, 4}, set(), {3, 5})}
+        self.assertIn(
+            "| Intact | 1 / 1 / 1 | 0 / 1 / 0 | 1 / 0 / 1 |",
+            gate_report.retained(scores, 24),
+        )
+
     def test_group_counts_keep_related_exhibits_together(self):
         a, b, c, d, e = u.book.TOPICS[:5]
         turns = {key: set() for key in ("minimal", "reading", "pairs")}

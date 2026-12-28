@@ -161,7 +161,9 @@ def report(teacher, available):
 
 
 def reasoning(stats):
-    if not any(k in stats for k in l.FILES):
+    import work_preserve
+
+    if not any(k in stats for k in (*l.FILES, *orders.f.FILES)):
         return []
     lines = [
         "### Can a lifted adapter keep the intact model's reasoning and games?",
@@ -182,4 +184,4 @@ def reasoning(stats):
                     *retention(stats["teacher"][n], stats[l.RECIPIENT][n], stats[k][n]),
                 )
             )
-    return [*lines, ""]
+    return [*lines, ""] + work_preserve.reasoning(stats)

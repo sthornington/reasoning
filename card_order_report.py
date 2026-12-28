@@ -36,6 +36,8 @@ def changes(data):
 
 
 def report(teacher, available):
+    import work_preserve
+
     records = {kind: f.checked(kind) for kind in f.MODELS if f.marker(kind).exists()}
     if not records:
         return decisions(teacher, available)
@@ -102,7 +104,12 @@ def report(teacher, available):
                     *stats(v["gaps"]),
                 )
             )
-    return [*lines, ""] + export_table() + decisions(teacher, available)
+    return (
+        [*lines, ""]
+        + export_table()
+        + decisions(teacher, available)
+        + work_preserve.report()
+    )
 
 
 def export_table():
@@ -167,6 +174,7 @@ def pair_counts(left, right):
 
 def paired_rows(scores):
     comparisons = []
+    comparisons.extend((f.PRIMARY[0], key) for key in f.PROTECTED)
     for kind, parent in (("intact", f.r.LIFT), ("cut", f.r.CUT)):
         primary, tail, control = f.arms(kind)
         comparisons.extend([(parent, primary), (tail, primary), (primary, control)])
@@ -248,6 +256,7 @@ def decisions(teacher, available):
         f.r.LIFT,
         *f.r.FILES,
         *f.arms("intact"),
+        *f.PROTECTED,
         st.BASE,
         f.r.CUT,
         *f.arms("cut"),
