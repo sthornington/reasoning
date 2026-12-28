@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-The first 2.69B file built by ranking individual channels directly from the intact student kept 21 of 31 teacher reasoning successes. The earlier block cut kept eight at exactly the same file size. The intact local student kept 26. The new file failed all 120 independent searches at 24 tokens per turn.
+At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. The new model won six of 24 games and failed all 120 independent searches at 24 tokens per turn.
 
-The [direct comparison](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-cut) now needs a control for refitting the weights, broader reasoning tasks, interactive games and longer searches. Earlier work showed how easily a result can reverse. A [calculation repair](reports/cognition.md#did-the-repair-recover-the-same-reasoning-problems-the-tool-update-lost) improved reasoning from 29 to 49 pairs at 3.22B and reduced the score from 22 to 14 at 2.69B. The 120B teacher solved 95 of those 112 pairs.
+On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-cut) the individual ranking kept 21 of 31 teacher reasoning successes, compared with eight for the block cut. The [broader test](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) shows where the gains came from. We are testing the contribution of each change separately. Both tests used familiar development questions. We [froze a new test](ACTIVATIONS.md#will-the-channel-selection-advantage-repeat-on-new-questions) before running the teacher or students.
 
 ## What can we repeat across students and teachers?
 
@@ -10,6 +10,7 @@ The [direct comparison](INQUIRY.md#can-we-choose-channels-before-the-first-damag
 
 | What changed | What repeated | What limits the result |
 |---|---|---|
+| [Ranking channels before cutting](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) | At the same 2.69B size the individual fit kept 13 more teacher successes on 32 pairs and 24 more on 112 pairs than the block cut. | The two files differ in selection and fitting. The tests use the same student and teacher. The new file lost 23 of the intact student's 59 matches on the broader test. |
 | [Training teacher](reports/transfer.md#did-changing-teachers-help-on-the-same-questions-twice) | With the same 3.22B student, switching from 14B to 120B supervision improved short-answer accuracy by 9.6 and 9.5 percentage points across two training seeds. | On 256 harder pairs only one gain and three losses repeated on the same items. |
 | [Student checkpoint](reports/cognition.md#does-the-projection-repair-transfer-to-separate-students) | Fitting surviving weights on intact inputs preserved the internal response to a changed premise better than fitting on previously repaired inputs in six of six comparisons. | The 3B, 8B and 14B checkpoints belong to one family. The intact-input fits retained zero, zero and five of 30 teacher successes under the short limit. |
 | [Guide used to choose channels](reports/cognition.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) | Two guided versions of the same compressed student learned to separate conflicting from sufficient evidence more strongly at the first token. | Both completed fewer independent searches. Both started from the same student and shared the tool demonstrations. |
@@ -17,6 +18,8 @@ The [direct comparison](INQUIRY.md#can-we-choose-channels-before-the-first-damag
 | [Choosing four layers after changing width](INQUIRY.md#did-layer-selection-repeat-at-208b) | With fresh questions, the selected layers reduced aggregate error in the internal response at both widths. The full refit made that error worse at the narrower width. | The selected layers had no overlap. At 2.08B the selection still completed zero short searches. Both cuts have the same parent. |
 | [Testing the repairs on the same questions](INQUIRY.md#which-teacher-decisions-survived-the-repair) | The selected 2.69B repair regained three of the exact teacher successes that compression had lost. | It also lost three others, leaving eight of 31. The quiet control kept 11. The intact student had retained 26. |
 | [Changing the skills used for selection](INQUIRY.md#how-sensitive-are-the-layer-choices-to-the-skill) | At both widths individual choices usually beat controls on new questions from familiar skills. | In the matched test at 2.69B, including the target skill helped on one panel and hurt on another. |
+
+One reason to test each width separately is that a [calculation repair](reports/cognition.md#did-the-repair-recover-the-same-reasoning-problems-the-tool-update-lost) improved the score from 29 to 49 pairs at 3.22B and reduced the score from 22 to 14 at 2.69B. The 120B teacher solved 95 of those 112 pairs.
 
 ### Did refitting the remaining weights help the deployed model?
 
@@ -134,6 +137,7 @@ One layer deserves a separate test. At 2.08B, layer 13 had a slightly negative d
 | 2.69B cut | 24 | 8 | 8 | – | – |
 | 2.69B chosen four | 28 | 8 | 8 | 3 | 3 |
 | 2.69B quiet four | 33 | 11 | 11 | 4 | 1 |
+| 2.69B block cut with earlier full refit | 26 | 9 | 9 | 3 | 2 |
 | 2.69B individual energy with full refit | 50 | 22 | 21 | 14 | 1 |
 | 2.08B cut | 7 | 0 | 0 | – | – |
 | 2.08B chosen four | 4 | 0 | 0 | 0 | 0 |
@@ -167,7 +171,9 @@ This contrast is exploratory. The first row uses 16 pairs for selection and eigh
 | Advantage for the four layers together | +0.00722 | −0.01844 |
 | Skills with positive joint advantage | 3/4 | 2/4 |
 
-In panel B the evidence questions had a large negative effect of −0.03466 for single layers, outweighing smaller gains on balance, ordering and grids. Dropping any one test pair and recomputing the means left the direction unchanged on both panels. That last check is exploratory. We have no consistent evidence here that adding a particular skill to the selection set protects it.
+In panel B the evidence questions had a large negative effect of −0.03466 for single layers, outweighing smaller gains on balance, ordering and grids. Dropping any one test pair and recomputing the means left the direction unchanged on both panels. That last check is exploratory. At 2.69B we have no consistent evidence that adding a particular skill to the selection set protects it.
+
+**The smaller 2.08B block cut showed a repeatable internal effect.** Including the target skill improved the single-layer response for all four skills on both panels. Mean advantages were +0.05990 and +0.05454. Ordering contributed the largest gain both times. With the four layers changed together the averages were +0.05787 and +0.02648, with three of four skills improving each time. The earlier chosen four-layer repair at this width solved zero complete pairs out of 32. We need to check the answers separately even when the internal benefit repeats.
 
 ### Does the layer rule survive a change in precision and channel selection?
 
@@ -193,6 +199,8 @@ Suppose two channels carry the same signal. Removing either may be cheap while t
 
 The [individual ranking with a full refit](reports/cognition.md#does-a-better-response-to-the-premise-predict-which-answers-survive) gained 14 teacher matches and lost one compared with the unrefitted block cut. It recovered 13 of the 19 matches the intact student had lost in compression. Its one other gain was a pair the intact student missed. The net change of +13 has a descriptive paired interval from +8 to +18. The experiment changes both channel selection and fitting, so it cannot yet tell us how much of the gain comes from sorting.
 
+Refitting the earlier block cut raised its score from eight to nine teacher matches. Compared with that refit the individual file kept seven of the same successes, gained 14 and lost two. The net gain was 12 pairs, with a descriptive 95% interval from +5 to +18. The two fits differ in how they stabilize the regression and round the fitted weights. The [matched comparison](reports/cognition.md#how-much-did-channel-selection-and-refitting-each-contribute) controls both details.
+
 | Skill | Teacher /8 | Intact matches | Block cut matches | Individual matches |
 |---|---:|---:|---:|---:|
 | Balance | 7 | 7 | 0 | 4 |
@@ -211,6 +219,32 @@ Holding the inputs to each layer fixed, the output fit reduced normalized error 
 | Individual energy with full refit | 1.38126 | 0 | 0 | 15 |
 
 At 24 tokens per turn the individual ranking made no valid initial search call. It tried to answer immediately 65 times and produced 55 invalid actions. On reading it kept 12 of the teacher's 15 successes. It used 3,407.9 MiB of reported buffers and took 5.5 seconds of batched inference on this catalog.
+
+### Does individual ranking help on the broader reasoning test?
+
+**The new 2.69B file kept 40 of 95 teacher successes.** On this [112-pair test](reports/cognition.md#how-much-did-channel-selection-and-refitting-each-contribute) it gained 27 teacher matches over the block cut and lost three. The net gain was 24 pairs, with a descriptive 95% paired interval from +15 to +33. Against the earlier block refit it gained 26 and lost five. Against the intact parent it gained four and lost 23.
+
+| File | Correct /224 | Pairs /112 | Teacher successes kept /95 | Games /24 | Question tokens | Batched seconds including games |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 196 | 95 | 95 | 24 | 87,273 | 1,044.0 |
+| 3.22B intact | 136 | 61 | 59 | 20 | 144,695 | 365.8 |
+| 2.69B block cut | 53 | 17 | 16 | 0 | 150,567 | 334.0 |
+| 2.69B earlier block fit | 64 | 21 | 19 | 0 | 153,529 | 323.0 |
+| 2.69B individual fit | 100 | 42 | 40 | 6 | 122,788 | 349.1 |
+
+Each question and game turn allows up to 768 tokens. The teacher uses native stopping. Students reserve the final 24 tokens for the answer. Elapsed times depend on batch sizes, generated lengths and moves played. Reported student buffers fell from 3,689.8 to 3,407.9 MiB. The smaller file reduced storage by 15.4% relative to the 3.22B parent. The 120B model supplied the reference answers for evaluation and verified tool examples for calibration. The deployment comes from the 3.22B model.
+
+| Skill | Teacher /16 | Intact matches | Block cut matches | Individual matches |
+|---|---:|---:|---:|---:|
+| Balance | 16 | 16 | 2 | 10 |
+| Order | 16 | 14 | 1 | 6 |
+| Grid | 16 | 15 | 8 | 11 |
+| Supplied evidence | 16 | 12 | 4 | 11 |
+| Logic | 14 | 0 | 0 | 0 |
+| Riddles | 14 | 1 | 0 | 0 |
+| Rule induction | 3 | 1 | 1 | 2 |
+
+The first four skills accounted for 23 of the 24 net gains. The intact parent already missed 27 of 28 teacher successes on logic and riddles. Even perfect preservation of that parent would leave a large gap. Testing whether the teacher can teach those missing skills is a separate problem from preserving the student's existing skills through compression.
 
 ### Does the model need to learn every token of the command?
 
