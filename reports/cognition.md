@@ -9258,6 +9258,19 @@ Positive reductions favor allocation by the two other students over the listed c
 | 8B | 2 | earlier | 18 | -0.0548 | -0.0955 to -0.0158 |
 | 8B | 2 | own | 21 | +0.0008 | -0.0554 to +0.0542 |
 
+### Can a transferred allocation preserve complete answers?
+
+Compare physical cuts with the same total channel count in each checkpoint. The [answer test](ACTIVATIONS.md#can-a-transferred-allocation-preserve-complete-answers) uses the same 14 pairs as the deadline pilot, with independent generation for each allocation. The 120B teacher solved 13. Gains and losses count teacher successes relative to the uniform cut under the same ending. These tests run in memory.
+
+| Model | Allocation | Ending | Right /28 | Pairs /14 | Teacher kept /13 | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| 3B | intact | Original | 8 | 2 | 2 | 1 | 0 |
+| 3B | intact | Close and label | 24 | 11 | 10 | 6 | 0 |
+| 3B | uniform | Original | 3 | 1 | 1 | 0 | 0 |
+| 3B | uniform | Close and label | 12 | 4 | 4 | 0 | 0 |
+| 3B | others | Original | 0 | 0 | 0 | 0 | 1 |
+| 3B | others | Close and label | 2 | 0 | 0 | 0 | 4 |
+
 ### Does the alignment survive removing dominant components?
 
 This [matrix comparison](ACTIVATIONS.md#does-one-component-explain-the-similarity-of-the-repairs) uses only saved factors. In each layer, remove the same leading rank-one directions of the full fit from all three matrices. Removed shows the fraction of the full fit's pooled squared norm accounted for by those directions. Cosines compare each remaining correction with the remainder of the full fit. Layers counts where the average fit is closer. No deployed weights changed and no behavior can be inferred from this comparison alone.
