@@ -81,7 +81,7 @@ def report():
     lines = table(f.checked())
     if e.DONE.exists():
         lines += interventions(e.checked())
-        lines += completion() + crossing() + review()
+        lines += completion() + crossing() + review() + alignment()
     return lines
 
 
@@ -194,39 +194,108 @@ def review():
 
     if not v.DONE.exists():
         return []
-    stats, raw = v.checked()
+    import digit_teacher
+
+    records = [("First", *v.checked())]
+    if v.REPEAT.exists():
+        records.append(("Repeat", *v.checked(True)))
     lines = [
         "## Can a second pass review the last digit of the student's own answer?",
         "",
-        "This [exploratory follow-up](ACTIVATIONS.md#can-the-student-review-its-own-last-digit) reuses 400 questions from the prefix test. Provided supplies only the calculation. Unaided starts at the question. Neither supplies any digits of the answer. The unedited student writes the draft. Both reviewers receive the same draft through its penultimate digit and can replace only its last digit. Lost and Added compare against the draft. Time includes the draft and the indicated review calls. It excludes loading or switching adapters.",
+        "This [exploratory follow-up](ACTIVATIONS.md#can-the-student-review-its-own-last-digit) reuses 400 questions from the prefix test in the first set. Repeat uses a separate seed with the same review rule and no tuning. Provided supplies only the calculation. Unaided starts at the question. Neither supplies any digits of the answer. The unedited student writes the draft. Both reviewers receive the same draft through its penultimate digit and can replace only its last digit. Lost and Added compare against the draft. Time includes the draft and the indicated review calls. It excludes loading or switching adapters.",
         "",
         "The edited reviewer adds a second 2,133,696-byte adapter. The base and both adapters together occupy 1,068,030,240 bytes. The experiment runs the two adapters in sequence.",
         "",
-        "| Input | Reviewer | Eligible | Changed | Correct /400 | Both /200 | Lost | Added | Seconds |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Set | Input | Reviewer | Eligible | Changed | Correct /400 | Both /200 | Lost | Added | Seconds |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    for mode in v.CONDITIONS:
-        base = stats[mode]["draft"][0]
-        for arm, name in (
-            ("draft", "None"),
-            ("small", "Original"),
-            ("units-real", "Edited"),
+    for label, stats, raw in records:
+        for mode in v.CONDITIONS:
+            base = stats[mode]["draft"][0]
+            for arm, name in (
+                ("draft", "None"),
+                ("small", "Original"),
+                ("units-real", "Edited"),
+            ):
+                correct, pairs, changed = stats[mode][arm]
+                seconds = raw[mode]["draft_seconds"] + (
+                    0 if arm == "draft" else raw[mode][arm]["seconds"]
+                )
+                lines.append(
+                    row(
+                        label,
+                        mode,
+                        name,
+                        len(raw[mode]["eligible"]),
+                        len(changed),
+                        len(correct),
+                        len(pairs),
+                        len(base - correct),
+                        len(correct - base),
+                        f"{seconds:.1f}",
+                    )
+                )
+    if digit_teacher.DONE.exists():
+        lines += [
+            "",
+            "### Which unaided teacher answers did the two-pass system preserve?",
+            "",
+            "The 120B teacher receives the same bare questions and up to 768 tokens. The student has the same draft budget and up to two extra tokens on eligible reviews. Neither receives tools or a worked calculation. The original and edited reviewers both start from the same draft. Losses count teacher successes missed. Additions count successful replies unique to the student.",
+            "",
+            "| Set | Student | Teacher /400 | Teacher pairs /200 | Lost | Added | Pairs lost | Pairs added |",
+            "|---|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for (label, stats, _), (hits, pairs) in zip(
+            records, digit_teacher.checked(), strict=True
         ):
-            correct, pairs, changed = stats[mode][arm]
-            seconds = raw[mode]["draft_seconds"] + (
-                0 if arm == "draft" else raw[mode][arm]["seconds"]
-            )
+            for arm, name in (
+                ("draft", "Draft"),
+                ("small", "Original"),
+                ("units-real", "Edited"),
+            ):
+                correct, both, _ = stats["unaided"][arm]
+                lines.append(
+                    row(
+                        label,
+                        name,
+                        len(hits),
+                        len(pairs),
+                        len(hits - correct),
+                        len(correct - hits),
+                        len(pairs - both),
+                        len(both - pairs),
+                    )
+                )
+    return [*lines, ""]
+
+
+def alignment():
+    import digit_align as a
+
+    if not a.DONE.exists():
+        return []
+    data = a.checked()
+    lines = [
+        "## Can a fitted change to the incoming state replace the wider input?",
+        "",
+        "This [weight test](ACTIVATIONS.md#can-we-learn-the-wider-input-at-layer-21) changes the gate and up matrices in layer 21, then runs all positions with the small model's own activations. The training examples are shared with the earlier probes. The 400 test questions are new. Each includes the calculation and earlier digits. Restoring one wider block adds 37,781,504 parameters including its adapter. These edits run in memory and have no standalone evaluation yet.",
+        "",
+        "State error divides the distance to the wider incoming state by its original value over all 400 cases. The same change to the input is used for both widths. A value below one means a closer match. Accuracy counts actual unrestricted last digits. The last column counts correct predictions if the model can only choose a digit.",
+        "",
+        "| Block width | Fit | State error | Correct /400 | Both /200 | Digits /400 |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    for k, label in (("small", "2,048"), ("wide", "6,144")):
+        for arm in a.ARMS:
+            result = data[k][arm]
+            error = 1.0 if arm == "unaltered" else data["error"][arm]
             lines.append(
                 row(
-                    mode,
-                    name,
-                    len(raw[mode]["eligible"]),
-                    len(changed),
-                    len(correct),
-                    len(pairs),
-                    len(base - correct),
-                    len(correct - base),
-                    f"{seconds:.1f}",
+                    label,
+                    arm,
+                    f"{error:.3f}",
+                    *totals(result["full"]),
+                    totals(result["digits"])[0],
                 )
             )
     return [*lines, ""]

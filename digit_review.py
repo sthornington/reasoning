@@ -1,9 +1,11 @@
 """Let a second adapter review a draft's final digit without any gold prefix."""
 
+import argparse
 import re
 import time
 from contextlib import contextmanager
 
+import digit_align as other
 import digit_completion as d
 from binding_portable import checksum
 from inquiry import write
@@ -13,18 +15,20 @@ from width_study import read
 live = d.sc.live
 ROOT = d.ROOT / "review"
 DONE = ROOT / "result.json"
+REPEAT = ROOT / "repeat.json"
+SECOND = ROOT / "repeat_tokens.json"
 ARMS = ("small", "units-real")
 DIGITS = list(range(1048, 1058))
 CONDITIONS = ("provided", "unaided")
 
 
-def config():
+def config(replica=False):
     return {
         "version": 1,
         "arms": {k: d.config(k) for k in ARMS},
         "budget": live.BUDGET,
         "digits": DIGITS,
-        "tokens": d.c.PINNED,
+        "tokens": other.PINNED if replica else d.c.PINNED,
         "limit": d.LIMIT,
     }
 
@@ -128,8 +132,9 @@ def review(direct, base, ready):
     return {"texts": result, "seconds": time.monotonic() - start}
 
 
-def score(data):
-    answers = [a for _, _, a in d.c.prompts()[d.c.f.SPLIT :]]
+def score(data, replica=False):
+    examples = other.panel() if replica else d.c.prompts()
+    answers = [a for _, _, a in examples[d.c.f.SPLIT :]]
     if set(data) != set(CONDITIONS):
         raise ValueError("Missing condition")
     result = {}
@@ -170,17 +175,17 @@ def score(data):
     return result
 
 
-def checked():
-    doc = read(DONE)
-    if doc["config"] != config() or doc["digest"] != digest(doc["data"]):
+def checked(replica=False):
+    doc = read(REPEAT if replica else DONE)
+    if doc["config"] != config(replica) or doc["digest"] != digest(doc["data"]):
         raise ValueError("Different review")
-    return score(doc["data"]), doc["data"]
+    return score(doc["data"], replica), doc["data"]
 
 
-def run():
-    cfg = config()
+def run(replica=False):
+    cfg = config(replica)
     ROOT.mkdir(parents=True, exist_ok=True)
-    rows = d.cached()
+    rows = d.cached(file=SECOND, pin=other.PINNED) if replica else d.cached()
     data, ready = {}, {}
     # Drop all reference answer digits before the initial forward pass.
     with server("small", cfg) as (direct, engine):
@@ -194,11 +199,14 @@ def run():
     with server("units-real", cfg) as (direct, _):
         for mode in CONDITIONS:
             data[mode]["units-real"] = review(direct, data[mode]["draft"], ready[mode])
-    expected = score(data)
-    if config() != cfg:
+    expected = score(data, replica)
+    if config(replica) != cfg:
         raise ValueError("Changed models")
-    write(DONE, {"config": cfg, "digest": digest(data), "data": data})
-    if checked()[0] != expected:
+    write(
+        REPEAT if replica else DONE,
+        {"config": cfg, "digest": digest(data), "data": data},
+    )
+    if checked(replica)[0] != expected:
         raise ValueError("Review mismatch")
 
 
@@ -220,5 +228,25 @@ def job():
     )
 
 
+def replication():
+    from campaign import Work
+
+    yield Work(
+        "review-repeat-inputs",
+        SECOND,
+        ("./torch-run", "digit_review.py", "inputs"),
+        (DONE,),
+    )
+    yield Work("review-repeat", REPEAT, (*job().command, "repeat"), (SECOND, DONE))
+
+
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "mode", nargs="?", choices=("first", "repeat", "inputs"), default="first"
+    )
+    mode = parser.parse_args().mode
+    if mode == "inputs":
+        d.prepare(file=SECOND, cases=other.panel, pin=other.PINNED)
+    else:
+        run(mode == "repeat")

@@ -40,3 +40,31 @@ class Review(unittest.TestCase):
             rec["units-real"]["texts"][1] = "35"
             rec["eligible"] = [1]
             self.assertRaises(ValueError, v.score, data)
+
+
+class Teacher(unittest.TestCase):
+    def test_keeps_pairs_local_to_each_panel(self):
+        import digit_teacher as t
+
+        qs = t.cases()
+        records = [{"uid": q.uid, "pred": q.answer, "n": 4, "done": True} for q in qs]
+        records[1]["pred"] = "wrong"
+        records[402].update(pred="", done=False)
+        a, b = t.score(records, qs)
+        self.assertEqual((len(a[0]), len(a[1])), (399, 199))
+        self.assertNotIn(0, a[1])
+        self.assertIn(0, b[1])
+        self.assertNotIn(1, b[1])
+        self.assertRaises(ValueError, t.score, records[::-1], qs)
+        records[402]["pred"] = "unfinished"
+        self.assertRaises(ValueError, t.score, records, qs)
+
+    def test_repeated_questions_are_disjoint(self):
+        import campaign
+        import digit_teacher as t
+
+        questions = t.cases()
+        self.assertEqual(len({q.prompt for q in questions}), 800)
+        jobs = {j.key: j for j in campaign.plan()}
+        self.assertIn(v.SECOND, jobs["review-repeat"].requires)
+        self.assertIn(v.REPEAT, t.job().requires)

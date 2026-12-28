@@ -6118,6 +6118,55 @@ When generating the full number, Prefix counts replies that reached the last dig
 | 1.71B trained steps | 171 | 52 | 52 | 53 | 217 |
 | 1.71B, digit mean | 140 | 75 | 69 | 103 | 213 |
 
+## Is the layer 21 change in the incoming state or the weights?
+
+The [layer comparison](ACTIVATIONS.md#does-layer-21-need-wider-weights-or-a-better-input) reuses training examples and tests 400 new questions. The complete reference calculation and earlier answer digits are available. Full permits the whole vocabulary and Digits restricts the same logits to ten digits. Other counts unrestricted predictions outside that set. The wider block replacements are temporary weight changes at all positions. They add parameters and use the smaller model's own activations.
+
+| Model | Full /400 | Both /200 | Digits /400 | Both /200 | Other |
+|---|---:|---:|---:|---:|---:|
+| 2.69B trained steps | 398 | 199 | 398 | 199 | 0 |
+| 1.71B trained steps | 101 | 15 | 101 | 15 | 7 |
+| 1.71B, digit mean | 183 | 58 | 183 | 58 | 0 |
+| 1.71B, offset digit | 55 | 11 | 55 | 11 | 0 |
+| 1.71B, opposite digit signal | 22 | 1 | 22 | 1 | 0 |
+| Wider block 20 | 132 | 26 | 132 | 26 | 7 |
+| Wider block 21 | 165 | 34 | 171 | 37 | 24 |
+| Wider block 22 | 97 | 15 | 97 | 15 | 3 |
+
+### What happens when we cross the state and the block?
+
+N uses the 1.71B student and W uses the 2.69B student. The first letter supplies the input to the feed-forward block and the second its weights, including the adapter. The four probe columns count correct final digits from separate linear classifiers. The last two columns count actual next-token decisions in the smaller model after replacing just the final position's block output. Each intervention uses the same question at the same position. The original residual stream stays in place.
+
+| Layer | Source | Input /400 | Gate /400 | Up /400 | Product /400 | Actual /400 | Both /200 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 20 | NN | 79 | 83 | 84 | 75 | 101 | 15 |
+| 20 | NW | 79 | 85 | 80 | 74 | 115 | 21 |
+| 20 | WN | 82 | 83 | 85 | 77 | 103 | 13 |
+| 20 | WW | 82 | 84 | 81 | 74 | 111 | 22 |
+| 21 | NN | 87 | 152 | 83 | 206 | 101 | 15 |
+| 21 | NW | 87 | 190 | 82 | 312 | 159 | 32 |
+| 21 | WN | 88 | 238 | 91 | 349 | 160 | 30 |
+| 21 | WW | 88 | 318 | 88 | 397 | 354 | 164 |
+| 22 | NN | 206 | 205 | 191 | 198 | 101 | 15 |
+| 22 | NW | 206 | 216 | 198 | 223 | 92 | 14 |
+| 22 | WN | 399 | 399 | 398 | 398 | 156 | 38 |
+| 22 | WW | 399 | 399 | 397 | 399 | 292 | 110 |
+
+## Can a second pass review the last digit of the student's own answer?
+
+This [exploratory follow-up](ACTIVATIONS.md#can-the-student-review-its-own-last-digit) reuses 400 questions from the prefix test in the first set. Repeat uses a separate seed with the same review rule and no tuning. Provided supplies only the calculation. Unaided starts at the question. Neither supplies any digits of the answer. The unedited student writes the draft. Both reviewers receive the same draft through its penultimate digit and can replace only its last digit. Lost and Added compare against the draft. Time includes the draft and the indicated review calls. It excludes loading or switching adapters.
+
+The edited reviewer adds a second 2,133,696-byte adapter. The base and both adapters together occupy 1,068,030,240 bytes. The experiment runs the two adapters in sequence.
+
+| Set | Input | Reviewer | Eligible | Changed | Correct /400 | Both /200 | Lost | Added | Seconds |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| First | provided | None | 400 | 0 | 56 | 10 | 0 | 0 | 7.5 |
+| First | provided | Original | 400 | 16 | 54 | 9 | 2 | 0 | 13.7 |
+| First | provided | Edited | 400 | 203 | 83 | 21 | 13 | 40 | 14.3 |
+| First | unaided | None | 400 | 0 | 7 | 0 | 0 | 0 | 18.3 |
+| First | unaided | Original | 400 | 9 | 7 | 0 | 0 | 0 | 23.5 |
+| First | unaided | Edited | 400 | 221 | 13 | 3 | 1 | 7 | 24.8 |
+
 ## Which arithmetic changes can the model follow unaided?
 
 We [vary an earlier withdrawal, the last withdrawal and the starting stock](ACTIVATIONS.md#does-the-one-unit-response-generalize-to-larger-changes). Each family contains a baseline and seven related questions, presented independently in shuffled order. The total stays fixed in the last two variations. The complete family requires all eight correct. Lost counts individual teacher successes missed. A dash means the teacher result or buffer measurement is unavailable. Seconds include only batched model calls.

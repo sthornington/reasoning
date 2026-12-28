@@ -19,7 +19,7 @@ MODES = ("last", "two", "whole")
 LIMIT = 8
 
 
-def prepare():
+def prepare(*, file=INPUTS, cases=c.prompts, pin=c.PINNED):
     from transformers import AutoTokenizer
 
     from infer import path_for
@@ -27,16 +27,16 @@ def prepare():
     tok = AutoTokenizer.from_pretrained(
         path_for("student"), fix_mistral_regex=True, local_files_only=True
     )
-    rows = c.f.material(tok, c.prompts())
-    if digest(rows) != c.PINNED:
+    rows = c.f.material(tok, cases())
+    if digest(rows) != pin:
         raise ValueError("Changed tokens")
-    write(INPUTS, rows)
-    cached()
+    write(file, rows)
+    cached(file=file, pin=pin)
 
 
-def cached():
-    rows = [(x, tuple(p), target) for x, p, target in read(INPUTS)]
-    if digest(rows) != c.PINNED:
+def cached(*, file=INPUTS, pin=c.PINNED):
+    rows = [(x, tuple(p), target) for x, p, target in read(file)]
+    if digest(rows) != pin:
         raise ValueError("Changed deployment input")
     return rows[c.f.SPLIT :]
 

@@ -191,12 +191,14 @@ def order_followups(early_layouts, trimmed):
     import compact_lora
     import compact_lora_trial
     import criterion_trial
+    import digit_align
     import digit_completion
     import digit_cross
     import digit_edit
     import digit_read
     import digit_review
     import digit_route
+    import digit_teacher
     import display_trial as display
     import down_lora
     import function_order
@@ -423,8 +425,11 @@ def order_followups(early_layouts, trimmed):
             yield from suffix[:3]
             yield digit_cross.job()
             yield digit_review.job()
+            yield from digit_review.replication()
             yield main_fit[-1]
+            yield digit_align.job()
             yield suffix[3]
+            yield digit_teacher.job()
     for runs, control in zip(digit_runs, suffix[4:], strict=True):
         yield from runs
         yield control

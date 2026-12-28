@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-We improved the 1.71B student's prediction of the last digit from 94 to 176 correct out of 400 at the same file size. The student used its own weights on each question. It still received a worked calculation and all the earlier answer digits. On complete questions the edit showed no clear benefit and it lost ground on tool use.
+We improved the 1.71B student's prediction of the last digit from 94 to 176 correct out of 400 at the same file size. The student used its own weights on each question. It still received a worked calculation and all the earlier answer digits. The unrestricted edit lost ground on tool use. A second pass that reviews only the last digit has shown a small gain on unaided arithmetic.
 
 ## Can we repair a prediction without supplying the right digit?
 
@@ -38,6 +38,21 @@ Both operations improved at both test depths. The edited model kept the same 2,1
 
 The edited model gained 39 complete answers and lost 22. Complete pairs rose from 9 to 15 out of 200. Repeated prompts produced identical sequences on 217 of 228 two-digit questions for the original file and 213 for the edited file. Small differences between runs can reflect runtime variability.
 
+## Can the model improve its own draft?
+
+We tested a [two-pass system](reports/cognition.md#can-a-second-pass-review-the-last-digit-of-the-students-own-answer) after seeing the mistakes on earlier digits. The unedited model writes an answer. The reviewer can replace only its last digit. It sees the actual draft through the preceding digit. We compare the original adapter with the edited adapter on identical drafts. Neither receives any correct answer digits from the evaluator.
+
+| First set, 400 questions | Draft | Original reviewer | Edited reviewer |
+|---|---:|---:|---:|
+| Correct with the calculation provided | 56 | 54 | 83 |
+| Both correct with calculation /200 | 10 | 9 | 21 |
+| Correct with the question alone | 7 | 7 | 13 |
+| Both correct with question alone /200 | 0 | 0 | 3 |
+
+The edited reviewer corrected seven unaided mistakes and spoiled one correct answer. All six net gains came from addition. The number of successful unaided answers remains very low. The supplied-calculation drafts were generated again, which is why their count differs from the earlier run. This first set was used to develop the review rule.
+
+The second pass takes up to two more tokens per eligible answer and requires a second adapter. On the first unaided set, batched model calls took 18.3 seconds for the drafts and 24.8 including review. Loading and switching adapters took additional time. The local files total 1,068,030,240 bytes. The second pass has only been tested on numerical questions.
+
 ## Where does the answer become readable?
 
 **The largest change came between layers 20 and 21.** We [measured all 26 layers](reports/cognition.md#can-the-students-identify-a-digit-from-their-own-activations) using 400 training and 400 held-out questions. A classifier receives the activation of one question at a time. Every input digit occurs with every target digit equally often. We never give it the answer digit, another question or the wider student's activations at test time.
@@ -53,6 +68,23 @@ These counts are out of 400. Guessing averages 40. With the earlier digits suppl
 **The classifier and the student do different jobs.** The classifier chooses among ten digits and receives separate supervision. The model chooses from its entire vocabulary. Given the same prefix, the wider model produced 396 correct digits and the smaller model produced 94. The difference between 218 and 94 does not tell us how many complete answers we can recover.
 
 The probe measures the input to the feed-forward down projection. Many computations occur between those measurements in neighboring layers, including attention and the interaction between feed-forward branches. The jump identifies where to intervene. It does not establish which weights caused it. Both depths share the same model files and templates.
+
+## How do the state and weights interact at layer 21?
+
+**Combining the wider model's input and weights had a much larger effect than changing either alone.** We ran a [controlled intervention in three neighboring layers](reports/cognition.md#is-the-layer-21-change-in-the-incoming-state-or-the-weights) on the 400 fresh questions. Each model received the same calculation and earlier answer digits. We replaced the feed-forward output at just the position predicting the last digit. Everything downstream ran in the smaller model.
+
+| State entering layer 21 | Weights used at that position | Correct digits /400 | Both /200 |
+|---|---|---:|---:|
+| Smaller | Smaller | 101 | 15 |
+| Smaller | Wider | 159 | 32 |
+| Wider | Smaller | 160 | 30 |
+| Wider | Wider | 354 | 164 |
+
+The joint gain was 253 digits. The two individual gains sum to 117. The gap of 136 measures an interaction on this accuracy scale. Transferring both at layer 20 gave 111 correct, and at layer 22 gave 292. The wider model itself scored 398. These interventions require the wider model whenever it provides the state.
+
+**The gate makes a substantial part of the answer information accessible to a linear classifier.** For the wider model, the classifier recovered 88 digits from the input, 318 from the activated gate and 397 from the product of the gate and the other branch at layer 21. For the smaller model the same figures were 87, 152 and 206. Each figure uses the same training split and the same ten-way test. Restricting the smaller model's own output to the ten digits left its score at 101. A larger vocabulary alone cannot explain the gap.
+
+**How much can the small model recover by itself?** Restoring the wider block at every position with the small model supplying its own inputs reached 165 of 400 and added 37,781,504 parameters including the adapter. Our same-size four-layer edit reached 183 and solved both questions in 58 of 200 pairs. This is a second gain of 82 individual digits on a fresh panel. The all-position transplant was tested in memory. The four-layer adapter was exported and reloaded.
 
 ## What does the signal carry?
 

@@ -110,3 +110,38 @@ class SuffixTests(unittest.TestCase):
         self.assertEqual(len(t.panel(717, "fit", levels)), n)
         levels[t.KINDS[0]] = 4
         self.assertNotEqual(t.panel(717, "fit", levels)[0], first)
+
+
+class Align(unittest.TestCase):
+    def test_affine_change_is_folded_before_the_nonlinearity(self):
+        import torch
+
+        import digit_align as a
+
+        rng = torch.Generator().manual_seed(148)
+        x = torch.randn((20, 6), generator=rng)
+        expected = x @ torch.randn((6, 6), generator=rng)
+        d = a.correction(x, expected, torch.zeros(40, 6))
+        self.assertLess((x + x @ d - expected).norm(), (x - expected).norm())
+        g, u, down = [
+            torch.randn(size, generator=rng) for size in ((8, 6), (8, 6), (6, 8))
+        ]
+        f, h, k = a.fold((g, u, down), d)
+        torch.testing.assert_close(x @ f.T, (x + x @ d) @ g.T)
+        torch.testing.assert_close(x @ h.T, (x + x @ d) @ u.T)
+        self.assertIs(k, down)
+        unchanged = a.correction(x, x, torch.zeros(40, 6))
+        self.assertEqual(float(unchanged.norm()), 0)
+        self.assertRaises(ValueError, a.correction, x, x, x)
+
+    def test_alignment_controls_and_holdout(self):
+        import digit_align as a
+
+        self.assertEqual(a.panel()[:400], c.prompts()[:400])
+        c.f.verify(a.panel())
+        ids = a.shuffled()
+        self.assertEqual(ids, a.shuffled())
+        self.assertEqual(sorted(ids), list(range(400)))
+        self.assertTrue(
+            all(i // 100 == j // 100 and i // 2 != j // 2 for i, j in enumerate(ids))
+        )
