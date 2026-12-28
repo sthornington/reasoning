@@ -962,8 +962,22 @@ def order_followups(early_layouts, trimmed):
                             # Check the retained reasoning and longer searches
                             # before the less selective diagnostic controls.
                             _, frozen, flowing = projection_refit.keys(24)
+                            responses = {j.key: j for j in exchange_answers.jobs()}
                             for guide in command_margin.SOURCES:
                                 yield command_margin.job(guide)
+                                if guide == "wide":
+                                    # Check the behavioral prediction on both widths
+                                    # as soon as the paired layer screens are ready.
+                                    yield responses.pop("exchange-answer-inputs")
+                                    for k in ("teacher", exchange_answers.z.t.INTACT):
+                                        yield responses.pop("exchange-answer-" + k)
+                                    for n in (24, 14):
+                                        yield responses.pop(
+                                            "exchange-answer-"
+                                            + projection_refit.pg.base(n)
+                                        )
+                                        for k in projection_exchange.keys(n)[:2]:
+                                            yield responses.pop("exchange-answer-" + k)
                                 for name in command_margin.keys(guide):
                                     yield from state_tools.jobs("direct", (name,))
                                     yield independent.pop("independent-direct-" + name)
@@ -997,7 +1011,7 @@ def order_followups(early_layouts, trimmed):
                                 name = projection_gain.key(n)
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
-                            yield from exchange_answers.jobs()
+                            yield from responses.values()
                             yield from cutoff_trial.jobs("direct")
                             for n in (24, 14):
                                 yield from layer_reserve.jobs(
