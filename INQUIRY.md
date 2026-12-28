@@ -4,6 +4,10 @@ Training 52 normalization vectors after compression raised the 1.25 GB model fro
 
 ## What survived sorting and a low-rank repair?
 
+**On the new room test the 120B teacher solved 158 of 160 questions. The strongest 2.69B cut kept 99 of those successes.** It lost 29 answers with enough information and all 30 cases where the teacher recognized a missing record. The aligned adapter on the 19-layer ordering kept 96 teacher successes, up from 90 without it. The intact 3.22B model with the same ordering kept 140 and added two. Both the 2.08B and 1.71B models kept just 64. This uses the same 24-token limit for all models, with no outside evidence.
+
+On measurements the short-budget teacher solved 85 of 128 answerable cases and recognized 29 of 32 missing readings. Forty responses to answerable questions failed the one-word format. The 19-layer cut kept only 67 of the teacher's 114 successes and added 35. Its higher score on answerable questions alone cannot establish that it reasons better than the teacher.
+
 **Sorting before cutting preserved more comparisons on two tests. The same cut wiped out recognition of missing evidence in all three layouts.** We tested the same 3.22B student in three channel orders before and after reducing it to 2.69B. The [measurement test](reports/cognition.md#which-measurement-decisions-survived-each-edit) led us to examine this earlier cut. We then froze a [new test with room capacities](reports/cognition.md#does-the-sorting-result-hold-with-a-new-register) in which even the questions with missing evidence show two records.
 
 Each test has 16 groups with eight answerable questions and two with missing evidence. The short policy allows 24 tokens. Kept counts the earlier successes that survived the cut. Both requires answering correctly when the comparison reverses on identical evidence. Missing counts correct abstentions before and after the cut.

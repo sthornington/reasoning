@@ -5222,6 +5222,9 @@ Each [matched pair](ACTIVATIONS.md#does-the-student-expect-the-relevant-card-at-
 
 | File | Changed slot | Missing, right request | Present, answered | Present, called | Present, correct | Both correct |
 |---|---|---:|---:|---:|---:|---:|
+| 120B teacher | First | 3 | 20 | 4 | 19 | 2 |
+| 120B teacher | Middle | 9 | 7 | 17 | 6 | 2 |
+| 120B teacher | Last | 8 | 22 | 2 | 19 | 6 |
 | 2.08B before | First | 21 | 15 | 7 | 13 | 11 |
 | 2.08B before | Middle | 22 | 21 | 1 | 18 | 16 |
 | 2.08B before | Last | 22 | 21 | 1 | 19 | 17 |
@@ -5316,31 +5319,32 @@ In this [offline test](ACTIVATIONS.md#can-the-comparison-transfer-outside-the-ca
 
 | Tokens | File | Known /128 | Direction /64 | Value /64 | Decoy /64 | Unknown /32 | Extra /128 | Full /16 | Invalid | Limit | Lost | Added |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 24 | 3.22B Q4 | 109 | 45 | 45 | 50 | 30 | 0 | 4 | 0 | 0 | – | – |
-| 24 | 3.22B Q3 original | 110 | 46 | 46 | 51 | 30 | 0 | 5 | 0 | 0 | – | – |
-| 24 | 3.22B Q3 nineteen sorted | 110 | 47 | 46 | 51 | 32 | 0 | 7 | 0 | 0 | – | – |
-| 24 | 3.22B Q3 all sorted | 110 | 46 | 46 | 50 | 31 | 0 | 5 | 0 | 0 | – | – |
-| 24 | 2.69B original | 68 | 4 | 4 | 33 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.69B nineteen sorted | 102 | 39 | 39 | 48 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.69B all sorted | 96 | 36 | 36 | 43 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.69B original, refit | 67 | 3 | 3 | 33 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.69B nineteen sorted, refit | 95 | 32 | 31 | 42 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.69B all sorted, refit | 79 | 15 | 15 | 39 | 1 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.69B donor | 66 | 2 | 2 | 32 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.08B before scale fit | 60 | 9 | 7 | 26 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.08B energy sort | 58 | 2 | 0 | 28 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.08B | 57 | 4 | 7 | 23 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 1.71B | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 14 | 0 | – | – |
-| 24 | Source LoRA | 63 | 0 | 0 | 31 | 0 | 0 | 0 | 16 | 0 | – | – |
-| 24 | Random LoRA | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 18 | 0 | – | – |
-| 24 | Source, varied order | 62 | 0 | 0 | 31 | 0 | 0 | 0 | 17 | 0 | – | – |
-| 24 | Random, varied order | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 15 | 0 | – | – |
-| 24 | Threshold, random | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 16 | 0 | – | – |
-| 24 | Threshold, mapped | 56 | 2 | 0 | 27 | 0 | 0 | 0 | 28 | 0 | – | – |
-| 24 | Verdict loss, random | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 10 | 0 | – | – |
-| 24 | Verdict loss, mapped | 65 | 3 | 1 | 32 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.69B Rank eight | 102 | 39 | 38 | 46 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 24 | 2.69B Output shuffle | 102 | 38 | 39 | 47 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 120B teacher | 85 | 23 | 23 | 36 | 29 | 0 | 1 | 40 | 0 | 0 | 0 |
+| 24 | 3.22B Q4 | 109 | 45 | 45 | 50 | 30 | 0 | 4 | 0 | 0 | 21 | 46 |
+| 24 | 3.22B Q3 original | 110 | 46 | 46 | 51 | 30 | 0 | 5 | 0 | 0 | 20 | 46 |
+| 24 | 3.22B Q3 nineteen sorted | 110 | 47 | 46 | 51 | 32 | 0 | 7 | 0 | 0 | 17 | 45 |
+| 24 | 3.22B Q3 all sorted | 110 | 46 | 46 | 50 | 31 | 0 | 5 | 0 | 0 | 18 | 45 |
+| 24 | 2.69B original | 68 | 4 | 4 | 33 | 0 | 0 | 0 | 0 | 0 | 87 | 41 |
+| 24 | 2.69B nineteen sorted | 102 | 39 | 39 | 48 | 0 | 0 | 0 | 0 | 0 | 47 | 35 |
+| 24 | 2.69B all sorted | 96 | 36 | 36 | 43 | 0 | 0 | 0 | 0 | 0 | 54 | 36 |
+| 24 | 2.69B original, refit | 67 | 3 | 3 | 33 | 0 | 0 | 0 | 0 | 0 | 88 | 41 |
+| 24 | 2.69B nineteen sorted, refit | 95 | 32 | 31 | 42 | 0 | 0 | 0 | 0 | 0 | 58 | 39 |
+| 24 | 2.69B all sorted, refit | 79 | 15 | 15 | 39 | 1 | 0 | 0 | 0 | 0 | 75 | 41 |
+| 24 | 2.69B donor | 66 | 2 | 2 | 32 | 0 | 0 | 0 | 0 | 0 | 89 | 41 |
+| 24 | 2.08B before scale fit | 60 | 9 | 7 | 26 | 0 | 0 | 0 | 0 | 0 | 76 | 22 |
+| 24 | 2.08B energy sort | 58 | 2 | 0 | 28 | 0 | 0 | 0 | 0 | 0 | 89 | 33 |
+| 24 | 2.08B | 57 | 4 | 7 | 23 | 0 | 0 | 0 | 0 | 0 | 82 | 25 |
+| 24 | 1.71B | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 14 | 0 | 90 | 40 |
+| 24 | Source LoRA | 63 | 0 | 0 | 31 | 0 | 0 | 0 | 16 | 0 | 90 | 39 |
+| 24 | Random LoRA | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 18 | 0 | 90 | 40 |
+| 24 | Source, varied order | 62 | 0 | 0 | 31 | 0 | 0 | 0 | 17 | 0 | 90 | 38 |
+| 24 | Random, varied order | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 15 | 0 | 90 | 40 |
+| 24 | Threshold, random | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 16 | 0 | 90 | 40 |
+| 24 | Threshold, mapped | 56 | 2 | 0 | 27 | 0 | 0 | 0 | 28 | 0 | 89 | 31 |
+| 24 | Verdict loss, random | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 10 | 0 | 90 | 40 |
+| 24 | Verdict loss, mapped | 65 | 3 | 1 | 32 | 0 | 0 | 0 | 0 | 0 | 87 | 38 |
+| 24 | 2.69B Rank eight | 102 | 39 | 38 | 46 | 0 | 0 | 0 | 0 | 0 | 52 | 40 |
+| 24 | 2.69B Output shuffle | 102 | 38 | 39 | 47 | 0 | 0 | 0 | 0 | 0 | 48 | 36 |
 
 ### Which measurement decisions survived each edit?
 
@@ -5379,16 +5383,17 @@ The [new seating test](ACTIVATIONS.md#does-the-sorting-result-hold-in-a-new-sett
 
 | File | Known /128 | Direction /64 | Value /64 | Decoy /64 | Unknown /32 | Extra /128 | Full /16 | Invalid | Limit | Lost | Added |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3.22B Q3 original | 108 | 49 | 44 | 48 | 30 | 0 | 4 | 0 | 0 | – | – |
-| 3.22B Q3 nineteen sorted | 110 | 51 | 46 | 51 | 32 | 0 | 8 | 0 | 0 | – | – |
-| 3.22B Q3 all sorted | 109 | 50 | 45 | 51 | 31 | 0 | 7 | 0 | 0 | – | – |
-| 2.69B original | 72 | 8 | 8 | 33 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 2.69B nineteen sorted | 90 | 28 | 31 | 39 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 2.69B all sorted | 99 | 37 | 35 | 45 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 2.69B Rank eight | 95 | 33 | 32 | 42 | 1 | 0 | 0 | 0 | 0 | – | – |
-| 2.69B Output shuffle | 86 | 25 | 22 | 38 | 1 | 0 | 0 | 0 | 0 | – | – |
-| 2.08B | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 | – | – |
-| 1.71B | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 120B teacher | 128 | 64 | 64 | 64 | 30 | 0 | 14 | 0 | 0 | 0 | 0 |
+| 3.22B Q3 original | 108 | 49 | 44 | 48 | 30 | 0 | 4 | 0 | 0 | 22 | 2 |
+| 3.22B Q3 nineteen sorted | 110 | 51 | 46 | 51 | 32 | 0 | 8 | 0 | 0 | 18 | 2 |
+| 3.22B Q3 all sorted | 109 | 50 | 45 | 51 | 31 | 0 | 7 | 0 | 0 | 20 | 2 |
+| 2.69B original | 72 | 8 | 8 | 33 | 0 | 0 | 0 | 0 | 0 | 86 | 0 |
+| 2.69B nineteen sorted | 90 | 28 | 31 | 39 | 0 | 0 | 0 | 0 | 0 | 68 | 0 |
+| 2.69B all sorted | 99 | 37 | 35 | 45 | 0 | 0 | 0 | 0 | 0 | 59 | 0 |
+| 2.69B Rank eight | 95 | 33 | 32 | 42 | 1 | 0 | 0 | 0 | 0 | 62 | 0 |
+| 2.69B Output shuffle | 86 | 25 | 22 | 38 | 1 | 0 | 0 | 0 | 0 | 71 | 0 |
+| 2.08B | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 | 94 | 0 |
+| 1.71B | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 | 94 | 0 |
 
 ## Can a low-rank prediction replace discarded outputs?
 
