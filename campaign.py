@@ -295,6 +295,7 @@ def order_followups(early_layouts, trimmed):
     import rule_fit
     import rule_names
     import rule_product
+    import rule_protect
     import rule_sites
     import rule_split
     import rule_switch
@@ -1111,16 +1112,29 @@ def order_followups(early_layouts, trimmed):
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
                             rotations = list(rule_names.jobs())
+                            later = {
+                                model: task
+                                for model, task in zip(
+                                    rule_names.FILES, rotations[1:], strict=True
+                                )
+                                if model in rule_switch.BALANCE
+                                or model in rule_switch.PROTECT
+                            }
                             yield from rotations[:3]
                             for name in rule_edits:
                                 yield rule_switch.trial(name)
                                 if name == rule_split.PARENT:
-                                    yield from rotations[3 : -len(rule_switch.BALANCE)]
+                                    yield from (
+                                        t
+                                        for t in rotations[3:]
+                                        if t not in later.values()
+                                    )
                                     for changed in rule_switch.BALANCE:
                                         yield rule_fit.job(changed)
                                     for changed in rule_switch.BALANCE:
                                         yield rule_direct.job(changed)
-                                    yield from rotations[-len(rule_switch.BALANCE) :]
+                                    for changed in rule_switch.BALANCE:
+                                        yield later[changed]
                                     for changed in rule_switch.BALANCE:
                                         yield from state_tools.jobs(
                                             "direct", (changed,)
@@ -1128,7 +1142,23 @@ def order_followups(early_layouts, trimmed):
                                         yield independent.pop(
                                             "independent-direct-" + changed
                                         )
+                                if name == "rule-reversed":
+                                    yield rule_protect.job()
+                                    for changed in rule_switch.PROTECT:
+                                        yield rule_direct.job(changed)
+                                    for changed in rule_switch.PROTECT:
+                                        yield from state_tools.jobs(
+                                            "direct", (changed,)
+                                        )
+                                        yield independent.pop(
+                                            "independent-direct-" + changed
+                                        )
+                                    for changed in rule_switch.PROTECT:
+                                        yield later[changed]
+                                    yield rule_switch.trial(rule_protect.SEARCH)
                             for name in rule_switch.BALANCE:
+                                yield rule_switch.trial(name)
+                            for name in (rule_protect.NEUTRAL, rule_protect.ENERGY):
                                 yield rule_switch.trial(name)
                             for name in channel_policy.FILES:
                                 yield responses.pop("exchange-answer-" + name)

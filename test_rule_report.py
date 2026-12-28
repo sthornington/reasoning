@@ -69,8 +69,10 @@ class Report(unittest.TestCase):
             for key in rep.r.MODELS
         }
         rows = list(rep.head_to_head(24, results))
-        self.assertEqual(len(rows), 30)
-        self.assertEqual(len(set(rows)), 30)
+        self.assertEqual(len(rows), 38)
+        self.assertEqual(len(set(rows)), 38)
+        del results["rule-search"]
+        self.assertEqual(len(list(rep.head_to_head(24, results))), 30)
         del results["rule-balanced"]
         self.assertEqual(len(list(rep.head_to_head(24, results))), 24)
         del results["rule-reversed"], results["track-24-gatedone"]

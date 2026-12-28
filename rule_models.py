@@ -16,4 +16,9 @@ BALANCE = {
     "rule-skewed": "Skewed names",
 }
 TRAINED = {**FILES, **BALANCE}
-ALL = {**ADAPTERS, **BALANCE}
+PROTECT = {
+    "rule-search": "Rank seven search",
+    "rule-neutral": "Rank seven low sensitivity",
+    "rule-energy": "Rank seven SVD",
+}
+ALL = {**ADAPTERS, **BALANCE, **PROTECT}

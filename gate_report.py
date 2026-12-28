@@ -58,6 +58,7 @@ def report():
     import restore_web_report
     import rule_names_report
     import rule_product_report
+    import rule_protect_report
     import rule_report
     import rule_retention
     import rule_trace_report
@@ -256,6 +257,7 @@ def report():
         + rule_trace_report.report()
         + rule_retention.report()
         + rule_names_report.report()
+        + rule_protect_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()

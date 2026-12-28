@@ -180,6 +180,7 @@ def head_to_head(budget, results):
         ("track-24-gatedone", r.PHYSICAL),
         (reduced.KEEP, (reduced.PARENT, reduced.REST, reduced.SVD)),
         ("rule-balanced", (reduced.PARENT, "rule-skewed")),
+        ("rule-search", (reduced.PARENT, "rule-neutral", "rule-energy")),
     ):
         if edit not in results:
             continue

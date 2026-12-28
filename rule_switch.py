@@ -14,6 +14,7 @@ from width_study import read
 
 FILES, REDUCED, ADAPTERS = rm.FILES, rm.REDUCED, rm.ADAPTERS
 ALL, TRAINED, BALANCE = rm.ALL, rm.TRAINED, rm.BALANCE
+PROTECT = rm.PROTECT
 z, live = repeat.z, repeat.live
 cp = z.cp
 BASE = cp.BASE
