@@ -14,6 +14,8 @@ We can find layers that affect the same decision in two related students. A new 
 
 **A one-block follow-up improved searches twice.** We [repeated the selection procedure](INQUIRY.md#can-one-exchange-prevent-the-next-unnecessary-search) on those two files. It chose different layers. Searches rose from eight to fifteen with the 14B-guided file and from eight to nine with the 8B-guided file. Both edits lost correct opening requests. The first also lost all four reading successes on the independent catalog. Neither meets our preservation criteria.
 
+**Protecting previous decisions changed the choice of weights.** The [first constrained search](INQUIRY.md#can-we-protect-existing-decisions-during-selection) kept six more reading decisions than the same-size tool-only selection on each of two catalogs. It also failed to improve independent searches. Allowing the earlier full-command model to deliberate eliminated its eight short-budget search successes.
+
 **A practical lesson from all three checkpoints.** A small repair trained to reconstruct activations closely resembles one trained on what paired questions share. In [all 100 layers](reports/cognition.md#does-the-alignment-survive-removing-dominant-components), the fitted change was closer to a repair trained on the pair average than to one trained on the difference. Even removing the four dominant components from each comparison preserved the ordering. For future students, measure how a single changed premise moves the answer separately from how well the model predicts ordinary text. These observations are correlated within one model family.
 
 **A second control worked with both teachers.** After training the same student to make opposite responses to a premise change, we found a [large common weight adjustment](INQUIRY.md#what-changed-when-we-switched-teachers). We could isolate the effect of reversing the instruction in all 26 layers with either teacher. Using the 14B teacher to choose six layers gave little advantage in locating that effect with the 8B teacher.
@@ -492,6 +494,21 @@ Both edited files gained three of the very same teacher searches over the starti
 
 The [name-switch test](ACTIVATIONS.md#can-the-student-follow-a-changed-exhibit-name-in-identical-evidence) uses fresh prompts with the same evidence for two questions that need different requests. It tests whether the student follows a changed subject in both card orders. The records recur, so this assesses a new combination of familiar material.
 
+## Does the gain survive a longer tool budget?
+
+**The 14B-guided full-command file completed zero searches with deliberation enabled.** This comparison changes both the response mode and the budget. The [first-action breakdown](reports/cognition.md#can-a-subset-of-the-same-exchanges-preserve-earlier-reasoning) shows how often a model used the entire budget before making a first move. Both modes use the same 120 independent search tasks and 24 additional reading controls. These runs precede the single-exchange follow-up.
+
+| Model | Tokens per turn | First actions cut off | Right request | Searches | Reading |
+|---|---:|---:|---:|---:|---:|
+| 120B reference | 24 | 0 | 29 | 20 | 15 |
+| Local cut | 24 | 0 | 1 | 1 | 8 |
+| 14B full command | 24 | 0 | 19 | 8 | 4 |
+| 120B reference | 768 | 0 | 117 | 117 | 24 |
+| Local cut | 768 | 76 | 3 | 0 | 3 |
+| 14B full command | 768 | 95 | 2 | 0 | 5 |
+
+The 14B-guided edit also changed which reading problems the deliberating student could solve. It gained five and lost the original three. A larger budget alone cannot tell us whether the student can decide when to end its work and use the tool.
+
 ## Did the search gain preserve unaided reasoning?
 
 **No.** Each of 112 problems has two versions requiring different answers. Every system had a budget of 768 tokens per question. The student reserves space for its final answer and the reference uses its own stopping behavior. The 14B-guided edit gained two individual answers overall while solving four fewer pairs. It also failed all 24 interactive games.
@@ -560,6 +577,23 @@ Of the five wrong answers after the layer 8 change, two had the right numbers an
 Layer 4 gained eight searches and lost one. It solved both comparison directions on two clean problems. One of its original three repeated searches became a success, but five different questions acquired the repetition error. It lost one correct distracted opening and all four reading successes. Layer 8 lost two correct distracted openings. The edits shared zero newly solved questions and only two final search successes. All fifteen and nine successes respectively were among the 117 the reference solved with 768 tokens. The longer reference run gives context for the short budget and cannot establish equal performance.
 
 The first catalog requires a database lookup in all 72 searches. At 24 tokens per turn, the 120B reference completed 27. The local cut, both full-command files and all their edits and controls completed zero. With the evidence supplied, the reference scored 18/24 and the local cut 17/24. The 8B-guided file stayed at 5/24 after the exchange. The 14B-guided file fell from 15/24 to 7/24.
+
+## Can we protect existing decisions during selection?
+
+**The 14B-guided search protected some earlier reading decisions. It still failed the full test.** We tried subsets of its eleven net exchanges in the 2.69B file. We rejected any change that lost an exact training answer, a previously correct preference on both versions of a reasoning problem or a complete tool command. No worked solution was supplied. For a preference we tested only the first token that separates the paired answers. The [exact answer check](ACTIVATIONS.md#can-a-subset-of-the-same-exchanges-preserve-earlier-reasoning) tests every token including termination.
+
+Eight of eleven single exchanges preserved all required decisions. Five of those also reduced training tool loss. Of 26 combinations tested, all reduced loss and **only one preserved every required success**. Three combinations failed despite their components passing individually. Changes at layers 7, 12 and 15 each passed alone. Combining 7 and 12 passed. Adding 15 to either or both lost a command. This establishes a failure of combining individually acceptable edits. A linear shift across a decision boundary could still explain it.
+
+We compared the protected selection with the best tool loss at the same number of exchanges. Both swapped group 7 for 8 at layer 7. The protected choice swapped 7 for 25 at layer 12. The other swapped 6 for 31 at layer 25. Both exchanges in this latter file were also present in the 8B-guided full-command file.
+
+| File | Exact answers /32 | Earlier answers lost | Earlier commands lost /7 | Reading, first /24 | Reading, independent /24 | Searches, independent /120 |
+|---|---:|---:|---:|---:|---:|---:|
+| Local cut | 7 | 0 | 0 | 17 | 8 | 1 |
+| Full edit, eleven exchanges | 4 | 3 | 3 | 15 | 4 | 8 |
+| Protected, two exchanges | 7 | 0 | 1 | 17 | 6 | 1 |
+| Tool loss, two exchanges | 7 | 0 | 3 | 11 | 0 | 2 |
+
+The [new reasoning check](reports/cognition.md#can-a-subset-of-the-same-exchanges-preserve-earlier-reasoning) used harder problems and different wording. Both two-exchange files kept the same seven answers, including just one complete pair. That leaves little evidence for a reasoning advantage. On the first catalog the protected model kept the same seventeen reading successes, while the tool-only choice lost six. Neither completed any of its 72 searches. On the independent catalog the protected choice kept six of the original eight reading successes. The other kept zero. They requested the web 27 and 118 times respectively on the 120 search tasks. All autonomous results here use 24 tokens per turn.
 
 ## Did removing the shared action bias help?
 

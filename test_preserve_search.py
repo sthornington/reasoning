@@ -20,6 +20,28 @@ def score(v=1):
 
 
 class Constraints(unittest.TestCase):
+    def test_cooperation_counts_use_decisions_not_losses(self):
+        from preserve_report import screen
+
+        good = score(0.5)
+        bad = score(0.1)
+        bad["actions"][0][3] = False
+        data = {
+            "initial": score(),
+            "options": [
+                {"indices": ids, "score": value}
+                for ids, value in (
+                    ([0], good),
+                    ([1], good),
+                    ([2], bad),
+                    ([0, 1], bad),
+                    ([1, 2], good),
+                    ([0, 2], bad),
+                )
+            ],
+        }
+        self.assertEqual(list(screen(data)), [(3, 3, 2, 2, 0, 0), (3, 3, 1, 1, 1, 1)])
+
     def test_identical_counts_different_successes(self):
         old = score()
         new = score(0.2)

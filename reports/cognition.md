@@ -9489,6 +9489,8 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 14B lookup control | – | – | – | – | – | – | 19 | 8 | 4 |
 | 2.69B, 8B after lookup | – | – | – | – | – | – | 36 | 9 | 1 |
 | 2.69B, 8B lookup control | – | – | – | – | – | – | 35 | 8 | 1 |
+| 2.69B, 14B protected subset | – | – | – | – | – | – | 1 | 1 | 6 |
+| 2.69B, 14B tool subset | – | – | – | – | – | – | 27 | 2 | 0 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -9839,6 +9841,7 @@ Cutoff and invalid count opening failures across 144 cases. Search counts comple
 | 768 | 2.69B, local only | 91 | 18 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 22 |
 | 768 | 2.69B, 14B matched actions | 58 | 28 | 3 | 8 | 0 | 0 | 0 | 0 | 0 | 22 |
 | 768 | 2.69B, 14B pooled actions | 75 | 21 | 1 | 4 | 0 | 0 | 0 | 0 | 0 | 22 |
+| 768 | 2.69B, 14B full command | 108 | 8 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 22 |
 
 ### Does an irrelevant observation change the month requested?
 
@@ -9877,6 +9880,7 @@ These 24 paired trials keep the question and cards fixed. Both require a web req
 | 768 | 2.69B, local only | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 24 |
 | 768 | 2.69B, 14B matched actions | 0 | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 18 |
 | 768 | 2.69B, 14B pooled actions | 5 | 4 | 2 | 2 | 3 | 0 | 0 | 0 | 20 |
+| 768 | 2.69B, 14B full command | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 24 |
 
 ### Did the student count cards instead of identifying the missing one?
 
@@ -10251,6 +10255,14 @@ These tests require autonomous generation. Tool tasks use the independent catalo
 | Tools 24 | 2.69B, 8B command control | Correct month, misleading | 6 | 7 | 3 | 3 | 3 | 0 | 0 |
 | Tools 24 | 2.69B, 8B command control | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 1 |
 | Tools 24 | 2.69B, 8B command control | Reading | 15 | 2 | 2 | 13 | 0 | 6 | 6 |
+| Tools 768 | 2.69B, local only | Correct month, no observation | 24 | 3 | 3 | 21 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, local only | Correct month, misleading | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, local only | Complete searches | 117 | 0 | 0 | 117 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, local only | Reading | 24 | 3 | 3 | 21 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, 14B full command | Correct month, no observation | 24 | 2 | 2 | 22 | 1 | 2 | 2 |
+| Tools 768 | 2.69B, 14B full command | Correct month, misleading | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, 14B full command | Complete searches | 117 | 0 | 0 | 117 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, 14B full command | Reading | 24 | 5 | 5 | 19 | 5 | 3 | 3 |
 | Main | 2.69B, local only | All pairs | 95 | 17 | 16 | 79 | 0 | 0 | 0 |
 | Main | 2.69B, local only | balance | 16 | 2 | 2 | 14 | 0 | 0 | 0 |
 | Main | 2.69B, local only | order | 16 | 1 | 1 | 15 | 0 | 0 | 0 |
@@ -10279,6 +10291,8 @@ Runtime buffers and total batched inference time on the local GB10.
 | Tools 24 | 2.69B, 14B command control | 3,407.9 | 12.2 |
 | Tools 24 | 2.69B, 8B full command | 3,407.9 | 13.2 |
 | Tools 24 | 2.69B, 8B command control | 3,407.9 | 10.3 |
+| Tools 768 | 2.69B, local only | 3,407.9 | 312.2 |
+| Tools 768 | 2.69B, 14B full command | 3,407.9 | 276.4 |
 | Main | 2.69B, local only | 3,407.9 | 334.0 |
 | Main | 2.69B, 14B full command | 3,407.9 | 353.0 |
 
@@ -10308,6 +10322,12 @@ The [direction check](ACTIVATIONS.md#what-happens-after-a-correct-first-web-requ
 | 24 | 2.69B, 8B full command | mismatch | 11 | 0 | 8 | 0 | 19 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 8B command control | card | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 8B command control | mismatch | 6 | 1 | 1 | 0 | 5 | 1 | 0 | 0 | 0 |
+| 768 | 120B teacher | card | 12 | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 12 |
+| 768 | 120B teacher | mismatch | 12 | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 12 |
+| 768 | 2.69B, local only | card | 3 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
+| 768 | 2.69B, local only | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 2.69B, 14B full command | card | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 768 | 2.69B, 14B full command | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Do full-command edits repeat across reasoning teachers?
 
@@ -10435,6 +10455,65 @@ Runtime buffers and total batched inference time on the local GB10.
 | Tools 24 | 2.69B, 8B full command | 3,407.9 | 13.2 |
 | Tools 24 | 2.69B, 8B after lookup | 3,407.9 | 12.4 |
 | Tools 24 | 2.69B, 8B lookup control | 3,407.9 | 13.6 |
+
+### Can a subset of the same exchanges preserve earlier reasoning?
+
+The [selection procedure](ACTIVATIONS.md#can-a-subset-of-the-same-exchanges-preserve-earlier-reasoning) tests the groups from each full-command edit at their true reduced width. Better means lower training tool loss. Preserved requires retaining every original correct answer, two-sided preference and complete command. Rescue counts combinations that pass preservation despite a failing component. Break counts failing combinations whose members passed individually. Combinations overlap.
+
+| Guide | Trials | Tested | Better | Preserved | Both | Rescue | Break |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 14B | Individual | 11 | 8 | 8 | 5 | 0 | 0 |
+| 14B | Combined | 26 | 26 | 1 | 1 | 0 | 3 |
+
+The protected file optimizes tool loss subject to preservation. The tool subset minimizes it at the same number of exchanges, or any count if the protected search keeps the original. The two choices may coincide. Exact requires every answer token including termination. A preference requires the correct token to beat its paired alternative on both questions. Lost always counts changes on the same examples against the local cut. Fit and check use different questions. Check also changes reasoning wording and difficulty.
+
+| Guide | Set | File | Exchanges | Tool loss | Exact /32 | Lost | Pairs /16 | Lost | Preferences /16 | Lost | Commands /48 | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14B | Fit | 2.69B, local only | 0 | 1.2891 | 9 | 0 | 2 | 0 | 2 | 0 | 6 | 0 |
+| 14B | Fit | 2.69B, 14B full command | 11 | 0.4474 | 7 | 3 | 1 | 2 | 2 | 1 | 14 | 3 |
+| 14B | Fit | 2.69B, 14B protected subset | 2 | 0.8325 | 9 | 0 | 2 | 0 | 2 | 0 | 8 | 0 |
+| 14B | Fit | 2.69B, 14B tool subset | 2 | 0.6144 | 9 | 1 | 1 | 1 | 1 | 1 | 11 | 5 |
+| 14B | Check | 2.69B, local only | 0 | 1.2318 | 7 | 0 | 1 | 0 | 1 | 0 | 7 | 0 |
+| 14B | Check | 2.69B, 14B full command | 11 | 0.4597 | 4 | 3 | 0 | 1 | 1 | 0 | 13 | 3 |
+| 14B | Check | 2.69B, 14B protected subset | 2 | 0.8319 | 7 | 0 | 1 | 0 | 1 | 0 | 7 | 1 |
+| 14B | Check | 2.69B, 14B tool subset | 2 | 0.5775 | 7 | 0 | 1 | 0 | 1 | 0 | 11 | 3 |
+
+Opening actions on 120 independent searches are mutually exclusive. Right requires a correct request including its argument. Done requires a supported verdict and the minimal sequence of calls. Pairs counts both comparison directions on the same exhibit and condition. Reading uses 24 additional prompts. The short run uses direct answers and the long run allows deliberation.
+
+| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 23 | 8 | 2 | 87 | 0 | 29 | 20 | 5 | 15 |
+| 24 | 2.69B, local only | 11 | 0 | 109 | 0 | 0 | 1 | 1 | 0 | 8 |
+| 24 | 2.69B, 14B full command | 80 | 0 | 40 | 0 | 0 | 19 | 8 | 0 | 4 |
+| 24 | 2.69B, 8B full command | 118 | 0 | 2 | 0 | 0 | 35 | 8 | 0 | 1 |
+| 24 | 2.69B, 14B protected subset | 27 | 0 | 93 | 0 | 0 | 1 | 1 | 0 | 6 |
+| 24 | 2.69B, 14B tool subset | 118 | 0 | 2 | 0 | 0 | 27 | 2 | 0 | 0 |
+| 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
+| 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
+| 768 | 2.69B, 14B full command | 8 | 0 | 9 | 8 | 95 | 2 | 0 | 0 | 5 |
+
+Autonomous successes and resources on the reloaded files. Gains and losses refer to changes on the reference successes since the original cut. All lost also counts losses on cases the reference missed.
+
+| Panel | Model | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, local only | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Reading | 15 | 8 | 8 | 7 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B protected subset | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B protected subset | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B protected subset | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B protected subset | Reading | 15 | 6 | 6 | 9 | 0 | 2 | 2 |
+| Tools 24 | 2.69B, 14B tool subset | Correct month, no observation | 17 | 13 | 12 | 5 | 12 | 0 | 0 |
+| Tools 24 | 2.69B, 14B tool subset | Correct month, misleading | 6 | 14 | 5 | 1 | 5 | 0 | 0 |
+| Tools 24 | 2.69B, 14B tool subset | Complete searches | 20 | 2 | 1 | 19 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, 14B tool subset | Reading | 15 | 0 | 0 | 15 | 0 | 8 | 8 |
+
+| Panel | Model | Runtime buffers MiB | Total batch seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.69B, local only | 3,407.9 | 5.5 |
+| Tools 24 | 2.69B, 14B protected subset | 3,407.9 | 6.6 |
+| Tools 24 | 2.69B, 14B tool subset | 3,407.9 | 14.7 |
 
 ### Can existing quantization scales carry the correction?
 

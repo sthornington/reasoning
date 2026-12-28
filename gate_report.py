@@ -37,6 +37,7 @@ def report():
     import packed_gain
     import paired_stream
     import parcel_report
+    import preserve_report
     import reasoned_action
     import request_stop
     import stream_balance
@@ -205,6 +206,7 @@ def report():
         + argument_progress.report()
         + argument_switch.report()
         + request_stop.report()
+        + preserve_report.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()
