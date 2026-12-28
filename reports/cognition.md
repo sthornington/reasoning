@@ -9434,6 +9434,9 @@ Work and Direct divide the norm of the error in the response to a changed premis
 | 2.69B | Matched error | 2,692,905,984 | 1,572,387,744 | 0 | 1.1864 | 8 | 1.0290 | 3 |
 | 2.69B | Local only | 2,692,905,984 | 1,572,387,744 | 65 | 1.2334 | 4 | 0.9565 | 3 |
 | 2.69B | Rotated error | 2,692,905,984 | 1,572,387,744 | 40 | 1.2021 | 9 | 0.9683 | 3 |
+| 2.08B | Matched error | 2,079,489,024 | 1,254,497,184 | 0 | 1.1875 | 0 | 1.0299 | 0 |
+| 2.08B | Local only | 2,079,489,024 | 1,254,497,184 | 145 | 1.4143 | 0 | 1.0618 | 0 |
+| 2.08B | Rotated error | 2,079,489,024 | 1,254,497,184 | 97 | 1.1919 | 0 | 1.0386 | 0 |
 
 Count how often the matched cut reduced change error on a whole pair. Reduction subtracts its pooled error from the control's. A positive value favors matching. The descriptive 95% interval uses 2,000 draws with replacement within each skill and difficulty, keeping the two interventions and both questions together.
 
@@ -9443,6 +9446,10 @@ Count how often the matched cut reduced change error on a whole pair. Reduction 
 | 2.69B | Direct | Local only | 25/64 | -0.0725 | -0.1421 to -0.0130 |
 | 2.69B | Work | Rotated error | 17/32 | +0.0158 | -0.0181 to +0.0438 |
 | 2.69B | Direct | Rotated error | 24/64 | -0.0607 | -0.1074 to -0.0141 |
+| 2.08B | Work | Local only | 32/32 | +0.2268 | +0.1661 to +0.3163 |
+| 2.08B | Direct | Local only | 42/64 | +0.0319 | +0.0069 to +0.0650 |
+| 2.08B | Work | Rotated error | 18/32 | +0.0044 | -0.0088 to +0.0178 |
+| 2.08B | Direct | Rotated error | 45/64 | +0.0087 | +0.0047 to +0.0140 |
 
 The independent runtime uses 768 tokens for each question and game turn. The 120B teacher solved 95 pairs and won all 24 games. The last three columns use the second tool catalog with 24 tokens per turn. The teacher made 29 correct first requests, completed 20 tasks and passed 15 reading controls at that budget. A dash means a trial is pending.
 
@@ -9453,6 +9460,9 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, matched error | 14 | 14 | 81 | 1 | 3,407.9 | 377.9 | 1 | 0 | 7 |
 | 2.69B, local only | 17 | 16 | 79 | 0 | 3,407.9 | 334.0 | 1 | 1 | 8 |
 | 2.69B, rotated error | 10 | 10 | 85 | 0 | 3,407.9 | 375.4 | 8 | 4 | 12 |
+| 2.08B, matched error | – | – | – | – | – | – | 0 | 0 | 0 |
+| 2.08B, local only | – | – | – | – | – | – | 0 | 0 | 0 |
+| 2.08B, rotated error | – | – | – | – | – | – | 0 | 0 | 0 |
 | 2.69B, block scales | 22 | 21 | 74 | 0 | 3,407.9 | 349.8 | 15 | 2 | 0 |
 | 2.69B, row scales | 25 | 23 | 72 | 0 | 3,407.9 | 336.5 | 1 | 1 | 10 |
 | 2.69B, shifted scales | 11 | 9 | 86 | 0 | 3,407.9 | 333.9 | 12 | 2 | 5 |
@@ -9485,6 +9495,8 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 8B command control | – | – | – | – | – | – | 11 | 1 | 2 |
 | 2.69B, 14B protected subset | – | – | – | – | – | – | 1 | 1 | 6 |
 | 2.69B, 14B tool subset | – | – | – | – | – | – | 27 | 2 | 0 |
+| 2.69B, 8B protected subset | – | – | – | – | – | – | 2 | 1 | 8 |
+| 2.69B, 8B tool subset | – | – | – | – | – | – | 2 | 1 | 8 |
 | 2.69B, 14B undo strongest | – | – | – | – | – | – | 16 | 4 | 0 |
 | 2.69B, 14B undo quiet | – | – | – | – | – | – | 14 | 0 | 0 |
 | 2.69B, 14B after lookup | – | – | – | – | – | – | 32 | 15 | 0 |
@@ -9826,6 +9838,7 @@ Cutoff and invalid count opening failures across 144 cases. Search counts comple
 | 24 | 2.69B, 14B pooled random | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B contrast actions | 0 | 0 | 5 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B contrast random | 0 | 0 | 6 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.08B, local only | 55 | 89 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B matched layer 8 ×0.75 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B matched layer 23 ×0.75 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B matched layer 8 ×1.25 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -9865,6 +9878,7 @@ These 24 paired trials keep the question and cards fixed. Both require a web req
 | 24 | 2.69B, 14B pooled random | 5 | 2 | 2 | 0 | 3 | 6 | 0 | 6 | 10 |
 | 24 | 2.69B, 14B contrast actions | 4 | 2 | 1 | 1 | 3 | 6 | 2 | 0 | 16 |
 | 24 | 2.69B, 14B contrast random | 4 | 2 | 1 | 1 | 3 | 2 | 0 | 1 | 19 |
+| 24 | 2.08B, local only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
 | 24 | 2.69B, 14B matched layer 8 ×0.75 | 6 | 4 | 3 | 1 | 3 | 7 | 3 | 7 | 6 |
 | 24 | 2.69B, 14B matched layer 23 ×0.75 | 10 | 4 | 4 | 0 | 6 | 19 | 6 | 1 | 0 |
 | 24 | 2.69B, 14B matched layer 8 ×1.25 | 12 | 3 | 3 | 0 | 9 | 21 | 9 | 0 | 0 |
@@ -10492,6 +10506,8 @@ The [selection procedure](ACTIVATIONS.md#can-a-subset-of-the-same-exchanges-pres
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | 2.69B | 14B | Individual | 11 | 8 | 8 | 5 | 0 | 0 |
 | 2.69B | 14B | Combined | 26 | 26 | 1 | 1 | 0 | 3 |
+| 2.69B | 8B | Individual | 15 | 9 | 5 | 3 | 0 | 0 |
+| 2.69B | 8B | Combined | 26 | 26 | 0 | 0 | 0 | 1 |
 
 The protected file optimizes tool loss subject to preservation. The tool subset minimizes it at the same number of exchanges, or any count if the protected search keeps the original. The two choices may coincide. Exact requires every answer token including termination. A preference requires the correct token to beat its paired alternative on both questions. Lost always counts changes on the same examples against the local cut. Fit and check use different questions. Check also changes reasoning wording and difficulty.
 
@@ -10505,6 +10521,14 @@ The protected file optimizes tool loss subject to preservation. The tool subset 
 | 14B | Check | 2.69B, 14B full command | 11 | 0.4597 | 4 | 3 | 0 | 1 | 1 | 0 | 13 | 3 |
 | 14B | Check | 2.69B, 14B protected subset | 2 | 0.8319 | 7 | 0 | 1 | 0 | 1 | 0 | 7 | 1 |
 | 14B | Check | 2.69B, 14B tool subset | 2 | 0.5775 | 7 | 0 | 1 | 0 | 1 | 0 | 11 | 3 |
+| 8B | Fit | 2.69B, local only | 0 | 1.2891 | 9 | 0 | 2 | 0 | 2 | 0 | 6 | 0 |
+| 8B | Fit | 2.69B, 8B full command | 15 | 0.5276 | 7 | 4 | 1 | 2 | 2 | 1 | 16 | 3 |
+| 8B | Fit | 2.69B, 8B protected subset | 1 | 0.9286 | 9 | 0 | 2 | 0 | 2 | 0 | 7 | 0 |
+| 8B | Fit | 2.69B, 8B tool subset | 1 | 0.9286 | 9 | 0 | 2 | 0 | 2 | 0 | 7 | 0 |
+| 8B | Check | 2.69B, local only | 0 | 1.2318 | 7 | 0 | 1 | 0 | 1 | 0 | 7 | 0 |
+| 8B | Check | 2.69B, 8B full command | 15 | 0.5315 | 6 | 2 | 1 | 0 | 1 | 0 | 12 | 4 |
+| 8B | Check | 2.69B, 8B protected subset | 1 | 0.9268 | 7 | 0 | 1 | 0 | 1 | 0 | 8 | 0 |
+| 8B | Check | 2.69B, 8B tool subset | 1 | 0.9268 | 7 | 0 | 1 | 0 | 1 | 0 | 8 | 0 |
 
 Opening actions on 120 independent searches are mutually exclusive. Right requires a correct request including its argument. Done requires a supported verdict and the minimal sequence of calls. Pairs counts both comparison directions on the same exhibit and condition. Reading uses 24 additional prompts. The short run uses direct answers and the long run allows deliberation.
 
@@ -10516,6 +10540,8 @@ Opening actions on 120 independent searches are mutually exclusive. Right requir
 | 24 | 2.69B, 8B full command | 118 | 0 | 2 | 0 | 0 | 35 | 8 | 0 | 1 |
 | 24 | 2.69B, 14B protected subset | 27 | 0 | 93 | 0 | 0 | 1 | 1 | 0 | 6 |
 | 24 | 2.69B, 14B tool subset | 118 | 0 | 2 | 0 | 0 | 27 | 2 | 0 | 0 |
+| 24 | 2.69B, 8B protected subset | 21 | 0 | 99 | 0 | 0 | 2 | 1 | 0 | 8 |
+| 24 | 2.69B, 8B tool subset | 21 | 0 | 99 | 0 | 0 | 2 | 1 | 0 | 8 |
 | 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
 | 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
 | 768 | 2.69B, 14B full command | 8 | 0 | 9 | 8 | 95 | 2 | 0 | 0 | 5 |
@@ -10536,12 +10562,22 @@ Autonomous successes and resources on the reloaded files. Gains and losses refer
 | Tools 24 | 2.69B, 14B tool subset | Correct month, misleading | 6 | 14 | 5 | 1 | 5 | 0 | 0 |
 | Tools 24 | 2.69B, 14B tool subset | Complete searches | 20 | 2 | 1 | 19 | 1 | 0 | 0 |
 | Tools 24 | 2.69B, 14B tool subset | Reading | 15 | 0 | 0 | 15 | 0 | 8 | 8 |
+| Tools 24 | 2.69B, 8B protected subset | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B protected subset | Correct month, misleading | 6 | 1 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B protected subset | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B protected subset | Reading | 15 | 8 | 8 | 7 | 1 | 1 | 1 |
+| Tools 24 | 2.69B, 8B tool subset | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B tool subset | Correct month, misleading | 6 | 1 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B tool subset | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B tool subset | Reading | 15 | 8 | 8 | 7 | 1 | 1 | 1 |
 
 | Panel | Model | Runtime buffers MiB | Total batch seconds |
 |---|---|---:|---:|
 | Tools 24 | 2.69B, local only | 3,407.9 | 5.5 |
 | Tools 24 | 2.69B, 14B protected subset | 3,407.9 | 6.6 |
 | Tools 24 | 2.69B, 14B tool subset | 3,407.9 | 14.7 |
+| Tools 24 | 2.69B, 8B protected subset | 3,407.9 | 5.9 |
+| Tools 24 | 2.69B, 8B tool subset | 3,407.9 | 5.9 |
 
 ### Do two shared exchanges teach a conditional request?
 
@@ -10839,6 +10875,7 @@ The independent reference is the 120B model. The main panel gives each student i
 | 2.69B, 8B response fit | – | – | – | – | – | – | 0 | 20 | 9 | 6 |
 | 2.69B, 8B suppress response | – | – | – | – | – | – | 0 | 20 | 7 | 8 |
 | 2.69B, 8B reverse response | – | – | – | – | – | – | 1 | 19 | 9 | 6 |
+| 2.08B, local only | – | – | – | – | – | – | 0 | 20 | 0 | 15 |
 
 These comparisons count gains and losses on reference successes when switching to positive training. Intervals resample pairs within skill.
 

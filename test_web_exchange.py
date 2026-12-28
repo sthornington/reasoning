@@ -101,3 +101,7 @@ class WebChoice(unittest.TestCase):
         self.assertLess(by_id["preserve-14B"], by_id[w.job().key])
         self.assertLess(by_id["trajectory-14"], by_id["argument-14-14B"])
         self.assertLess(by_id["trajectory-14"], by_id["argument-14-8B"])
+        for name in ("independent-deliberating", "layer-reserve"):
+            position = by_id[name + "-track-14-local"]
+            self.assertGreater(position, by_id["independent-direct-track-14-local"])
+            self.assertLess(position, by_id["argument-14-14B"])

@@ -909,6 +909,12 @@ def order_followups(early_layouts, trimmed):
                                 yield independent.pop("independent-direct-" + name)
                             yield from guarded("8B")
                             yield from physical_cut(14)
+                            # Verify the short-budget collapse before fitting the small cut.
+                            small_base = block_trade.w.pg.base(14)
+                            yield independent.pop(
+                                "independent-deliberating-" + small_base
+                            )
+                            yield from layer_reserve.jobs((small_base,))
                             for guide in web_reverse.ARMS:
                                 reversed_files = web_reverse.keys(guide)
                                 yield web_reverse.job(guide)
@@ -925,7 +931,6 @@ def order_followups(early_layouts, trimmed):
                     for g in preserve_search.ARMS:
                         for name in preserve_search.keys(g):
                             yield independent.pop("independent-deliberating-" + name)
-                    yield from layer_reserve.jobs((block_trade.w.pg.base(14),))
                     for g in web_reverse.ARMS:
                         yield from layer_reserve.jobs(web_reverse.keys(g))
                         for name in web_reverse.keys(g):
@@ -1095,6 +1100,7 @@ def order_followups(early_layouts, trimmed):
                     for model in trajectory_cut.FILES:
                         if (
                             model not in long_tools
+                            and model != block_trade.w.pg.base(14)
                             and model not in early_tools
                             and model not in month_long
                             and trajectory_cut.role(model)[1]

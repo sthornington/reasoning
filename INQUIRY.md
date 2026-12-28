@@ -16,6 +16,8 @@ We can find layers that affect the same decision in two related students. A new 
 
 **Protecting previous decisions changed the choice of weights.** The [first constrained search](INQUIRY.md#can-we-protect-existing-decisions-during-selection) kept six more reading decisions than the same-size tool-only selection on each of two catalogs. It also failed to improve independent searches. Allowing the earlier full-command model to deliberate eliminated its eight short-budget search successes.
 
+**A more aggressive cut broke the short-budget task.** All three [2.08B deployments](INQUIRY.md#what-survived-another-20-percent-reduction-in-file-size) used 20.2% less storage than the 2.69B files. None generated a valid first action in the two short-budget catalogs. Matching earlier errors improved the internal measurement on all 32 work pairs compared with local selection. It recovered zero complete token pairs.
+
 **A practical lesson from all three checkpoints.** A small repair trained to reconstruct activations closely resembles one trained on what paired questions share. In [all 100 layers](reports/cognition.md#does-the-alignment-survive-removing-dominant-components), the fitted change was closer to a repair trained on the pair average than to one trained on the difference. Even removing the four dominant components from each comparison preserved the ordering. For future students, measure how a single changed premise moves the answer separately from how well the model predicts ordinary text. These observations are correlated within one model family.
 
 **A second control worked with both teachers.** After training the same student to make opposite responses to a premise change, we found a [large common weight adjustment](INQUIRY.md#what-changed-when-we-switched-teachers). We could isolate the effect of reversing the instruction in all 26 layers with either teacher. Using the 14B teacher to choose six layers gave little advantage in locating that effect with the 8B teacher.
@@ -608,6 +610,10 @@ We compared the protected selection with the best tool loss at the same number o
 
 The [new reasoning check](reports/cognition.md#can-a-subset-of-the-same-exchanges-preserve-earlier-reasoning) used harder problems and different wording. Both two-exchange files kept the same seven answers, including just one complete pair. That leaves little evidence for a reasoning advantage. On the first catalog the protected model kept the same seventeen reading successes, while the tool-only choice lost six. Neither completed any of its 72 searches. On the independent catalog the protected choice kept six of the original eight reading successes. The other kept zero. They requested the web 27 and 118 times respectively on the 120 search tasks. All autonomous results here use 24 tokens per turn.
 
+**The 8B repeat found no combination that passed.** Of fifteen individual exchanges, five retained the required successes and three also lowered training loss. All 26 tested combinations reduced the loss. Every one broke at least one required decision. Combining the changes in layers 0 and 7 lost an exact reasoning pair and a command even though both changes passed separately.
+
+The protected and unrestricted selections at one exchange both chose layer 7. They produced the identical file as the separate layer 7 experiment below. The three exports had identical bytes and produced identical action sequences on all 240 short-budget trials. We treat them as a single model for the longer tests. Independent verification of this procedure still requires different starting students.
+
 ## Which exchange made the student search so often?
 
 **The layer 25 exchange had the larger effect in every paired comparison.** This result concerns one particular group exchange in the final feed-forward layer of the 2.69B student. We tested the layer 7 exchange, the layer 25 exchange and both together. Both full-command files contain these two changes. The [prediction and test](ACTIVATIONS.md#do-two-shared-exchanges-teach-a-conditional-request) used two versions of each question. One supplies the wrong month's measurement, requiring a web request. The other supplies the right one, requiring an answer.
@@ -1109,6 +1115,27 @@ The last three columns use the independent catalog at 24 tokens per turn. The in
 **Both control files confirmed the [separator prediction](ACTIVATIONS.md#do-separators-explain-some-losses-in-the-interactive-game) on this panel.** The local file had nine extra correct orders and the rotated file had seven. Three games had the correct order with extra separators in all three files. All files were tested on the same games. The original matched result motivated this diagnostic, and official wins still require the requested format.
 
 The [next weight test](reports/cognition.md#can-existing-quantization-scales-carry-the-correction) freezes the channel choices of the local method. It asks whether the remaining blocks can carry part of the missing output by changing scale values already stored inside each file.
+
+## What survived another 20 percent reduction in file size?
+
+**The three 2.08B cuts failed both short-budget catalogs.** These are standalone files with no adapter. They were each built from the same packed parent as the 2.69B files. We reduced the number of retained feed-forward groups from 24 to 14 in every layer and repeated the selection. The narrower models can choose groups that the wider files discarded.
+
+| Deployment | Parameters | Bytes on disk | GB10 runtime buffers | Groups retained by all three selections |
+|---|---:|---:|---:|---:|
+| Wider | 2,692,905,984 | 1,572,387,744 | 3,407.9 MiB | 534/624 |
+| Narrower | 2,079,489,024 | 1,254,497,184 | 3,096.7 MiB | 191/364 |
+
+The reduction saved 22.8% of parameters, 20.2% of bytes on disk and 9.1% of the reported runtime buffers. These buffers include model, context cache and compute space for the catalog run. They exclude other memory used by the system. All three exported files passed tensor, checksum and rollback checks.
+
+**The internal measure improved while paired answers failed.** At 2.08B, matching errors from earlier cuts reduced the error in the response to a changed premise relative to local selection on all 32 pairs at the start of work and on 42 of 64 direct pairs. The corresponding 2.69B counts were 23 and 25. The [comparison with the rotated control](reports/cognition.md#can-choosing-removals-on-the-current-residual-preserve-more-reasoning) was much closer. All three 2.08B files scored zero of 32 token pairs with worked calculations supplied and zero of 64 direct token pairs. The test supplies any common prefix and checks the first token that must change.
+
+| 2.08B file | First actions cut off /240 | Invalid /240 | Valid /240 | Independent catalog batch time |
+|---|---:|---:|---:|---:|
+| Matched | 240 | 0 | 0 | 6.0 s |
+| Local | 60 | 180 | 0 | 8.5 s |
+| Rotated | 240 | 0 | 0 | 6.0 s |
+
+The two catalogs contain 192 search trials and 48 reading trials in total. Each allowed 24 tokens per turn. Times refer to the 144 independent trials. No model made a valid first move, so these timings cannot estimate latency for successful tool use. Longer deliberation and free reasoning require separate runs.
 
 ## Can a better fit in every layer still make the whole model worse?
 
