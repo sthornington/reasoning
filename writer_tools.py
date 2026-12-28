@@ -2,6 +2,8 @@
 
 import argparse
 import math
+import random
+from collections import Counter
 
 import gate_trial as g
 import lift_intact as lift
@@ -289,6 +291,26 @@ def jobs(n, mode, catalog):
             )
 
 
+def contrast(control, aligned, teacher, topics):
+    """Resample complete exhibits including both goals and every evidence condition."""
+    counts = Counter(x[0] for x in aligned)
+    counts.subtract(x[0] for x in control)
+    if not topics or not set(counts) <= set(topics) or len(set(topics)) != len(topics):
+        raise ValueError("Unmatched topics")
+    effects = [counts[k] for k in topics]
+    rng = random.Random(79814)
+    boot = sorted(sum(rng.choices(effects, k=len(effects))) for _ in range(5000))
+    return [
+        len(aligned - control),
+        len(control - aligned),
+        len((aligned - control) & teacher),
+        len((control - aligned) & teacher),
+        sum(v > 0 for v in effects),
+        sum(v < 0 for v in effects),
+        f"{boot[124]:+d} to {boot[4874]:+d}",
+    ]
+
+
 def report():
     lines = [
         "### Can a compressed writer reuse the tool adapter through the channel map?",
@@ -298,7 +320,7 @@ def report():
     ]
     for catalog in ("independent", "first"):
         bench = g if catalog == "independent" else g.t
-        rows = []
+        rows, comparisons = [], []
         for mode, budget in g.t.MODE.items():
             if catalog == "first" and mode != "direct":
                 continue
@@ -317,12 +339,14 @@ def report():
                     ]
                     if not ready:
                         continue
+                    results = {}
                     for arm in [None, *ready]:
                         if arm:
                             stats, cost = checked(k, arm, mode, catalog)
                         else:
                             stats, cost = bench.checked(k, mode)
                         tasks = stats[field]
+                        results[arm] = tasks
                         rows.append(
                             row(
                                 t.FILES[k],
@@ -342,6 +366,22 @@ def report():
                                 f"{cost['seconds']:.1f}",
                             )
                         )
+                    if catalog == "independent" and "gather" in results:
+                        for arm, tasks in results.items():
+                            if arm != "gather":
+                                comparisons.append(
+                                    row(
+                                        t.FILES[k],
+                                        budget,
+                                        LABELS[arm] if arm else "Off",
+                                        *contrast(
+                                            tasks,
+                                            results["gather"],
+                                            ref[field],
+                                            g.book.TOPICS,
+                                        ),
+                                    )
+                                )
         if rows:
             lines += [
                 f"{catalog.capitalize()} catalog. Kept and lost count strict successes of the 120B reference with the same token budget per turn. Pairs require both inequalities. Grounded allows extra calls.",
@@ -349,6 +389,15 @@ def report():
                 "| Model | Budget | Adapter | Strict | Kept | Lost | Pairs | Reading | Grounded | Extra bytes | GPU MiB | Seconds |",
                 "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
                 *rows,
+                "",
+            ]
+        if comparisons:
+            lines += [
+                "Compared with each control, count the exact strict searches gained and lost by the mapped adapter and the subset that the 120B reference solved. Better and worse count the twelve exhibits by sign of their net change. The exploratory 95% interval for the total net change resamples whole exhibits, keeping both goals and all evidence conditions together.",
+                "",
+                "| Model | Budget | Control | Gained | Lost | Teacher gained | Teacher lost | Better | Worse | 95% interval |",
+                "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|",
+                *comparisons,
                 "",
             ]
     return (

@@ -9732,6 +9732,23 @@ Independent catalog. Kept and lost count strict successes of the 120B reference 
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2.69B, local only | 24 | Off | 1 | 0 | 20 | 0 | 8 | 1 | 0 | 3,407.9 | 5.5 |
 | 2.69B, local only | 24 | Gather surviving channels | 19 | 10 | 10 | 0 | 11 | 22 | 3,837,632 | 3,411.5 | 10.1 |
+| 2.69B, local only | 24 | Shift one block | 2 | 2 | 18 | 0 | 9 | 2 | 3,837,632 | 3,411.5 | 7.1 |
+| 2.69B, local only | 24 | Keep old indices | 14 | 11 | 9 | 2 | 11 | 15 | 3,837,632 | 3,411.5 | 9.7 |
+| 2.69B, response fit | 24 | Off | 0 | 0 | 20 | 0 | 5 | 0 | 0 | 3,407.9 | 6.4 |
+| 2.69B, response fit | 24 | Gather surviving channels | 22 | 13 | 7 | 4 | 11 | 25 | 3,837,632 | 3,411.5 | 10.9 |
+| 2.69B, response fit | 24 | Shift one block | 5 | 5 | 15 | 0 | 3 | 5 | 3,837,632 | 3,411.5 | 8.8 |
+| 2.69B, response fit | 24 | Keep old indices | 19 | 13 | 7 | 5 | 11 | 20 | 3,837,632 | 3,411.5 | 10.3 |
+
+Compared with each control, count the exact strict searches gained and lost by the mapped adapter and the subset that the 120B reference solved. Better and worse count the twelve exhibits by sign of their net change. The exploratory 95% interval for the total net change resamples whole exhibits, keeping both goals and all evidence conditions together.
+
+| Model | Budget | Control | Gained | Lost | Teacher gained | Teacher lost | Better | Worse | 95% interval |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 24 | Off | 19 | 1 | 10 | 0 | 9 | 0 | +11 to +25 |
+| 2.69B, local only | 24 | Shift one block | 18 | 1 | 9 | 1 | 9 | 0 | +10 to +23 |
+| 2.69B, local only | 24 | Keep old indices | 7 | 2 | 1 | 2 | 5 | 1 | +0 to +10 |
+| 2.69B, response fit | 24 | Off | 22 | 0 | 13 | 0 | 8 | 0 | +12 to +31 |
+| 2.69B, response fit | 24 | Shift one block | 18 | 1 | 9 | 1 | 8 | 0 | +9 to +25 |
+| 2.69B, response fit | 24 | Keep old indices | 6 | 3 | 0 | 0 | 3 | 2 | -3 to +10 |
 
 ### Does the prompt change which removal works best?
 

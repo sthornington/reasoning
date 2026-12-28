@@ -8,6 +8,15 @@ import writer_tools as w
 
 
 class ToolTransfer(unittest.TestCase):
+    def test_cluster_accounting(self):
+        target = {("x", 1), ("x", 2), ("y", 2)}
+        other = {("x", 1), ("y", 3)}
+        self.assertEqual(
+            w.contrast(other, target, {("y", 3), ("x", 2)}, ["x", "y"])[:6],
+            [2, 1, 1, 1, 1, 0],
+        )
+        self.assertRaises(ValueError, w.contrast, other, target, set(), ["x"])
+
     def test_mapping(self):
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(110)

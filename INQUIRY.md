@@ -10,6 +10,8 @@ We can find layers that affect the same decision in two related students. A new 
 
 **The first improvement on complete answers failed to repeat.** The [14B response edit](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) raised retention of the 120B reference's solutions from 16 to 26 of 95 on the first panel. On [different questions](INQUIRY.md#did-the-reasoning-gain-survive-a-repeat) retention fell from eight to five of 48. Both files won zero games on both panels. We cannot recommend the edit for deployment. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests the same procedure on the same students.
 
+**The channel map helps with tool calls.** [Matching the tool adapter to retained channels](INQUIRY.md#can-the-student-reuse-a-tool-adapter-after-a-different-cut) beat a one-block shift by 17 of 120 tasks in each of two closely related files. Keeping old indices was a stronger control. It already aligned 374 of 624 blocks and preserved at least as many of the 120B reference's successes as the new mapping.
+
 **Can measurements from two students guide surgery on a third?** On each checkpoint we compared the weight correction fitted to what paired questions have in common with one fitted to what changes between them. The latter is more concentrated near the end of the model. The percentages measure the share of the squared size of each correction in roughly the last fifth of the layers.
 
 | Model | Last layers | Common part | Changed premise | Agreement with the other two students |
@@ -224,6 +226,25 @@ Grid navigation and revised evidence accounted for nine of the ten net gains on 
 **One narrower prediction held.** Before the edited file ran on the second set we [predicted](ACTIVATIONS.md#which-teacher-decisions-are-recoverable-after-compression) that a partial solution was more likely to become a full solution than a pair with both answers wrong. The first panel gave 12 recoveries from 18 partially solved pairs and five from 61 fully missed pairs. On the repeat it was one of seven against one of 33. Matching by skill left a difference of 40.3 percentage points on the first panel and 14.0 points on the second. Only four skills and 23 pairs contributed to the second matched comparison. Two recoveries are far too few to infer a reliable mechanism.
 
 Of 17 recovered pairs on the first panel, the uncut 3.22B student already solved 15. It solved both recovered pairs on the repeat. The starting cut had returned two nonempty answers on every gained and lost pair on both panels. The [paired comparisons](reports/cognition.md#which-teacher-decisions-are-recoverable-after-compression) track which changes coincided with a different stopping procedure.
+
+## Can the student reuse a tool adapter after a different cut?
+
+The original and new 2.69B cuts retain 24 blocks of 256 channels per layer in 26 layers. Both descend from the same 3.22B checkpoint. They share 542 of 624 blocks. Only 374 of the shared blocks occupy the same position. We put the tool adapter's columns back in the parent's coordinates, filled missing positions with zero and gathered the new cut's columns. We verified the saved factors and their outputs on test inputs.
+
+| Adapter placement | Original cut, strict /120 | Edited, strict /120 | Original, teacher kept /20 | Edited, teacher kept /20 | Original, both directions /60 | Edited, both directions /60 |
+|---|---:|---:|---:|---:|---:|---:|
+| Off | 1 | 0 | 0 | 0 | 0 | 0 |
+| Shift by one block | 2 | 5 | 2 | 5 | 0 | 0 |
+| Keep old indices | 14 | 19 | 11 | 13 | 2 | 5 |
+| Match the channels | 19 | 22 | 10 | 13 | 0 | 4 |
+
+Here original means the new cut before 14B response training. The older model the adapter was trained for solved 51 tasks, retained 18 teacher successes and solved 15 pairs. The [controlled transfer](reports/cognition.md#can-a-compressed-writer-reuse-the-tool-adapter-through-the-channel-map) preserved only part of that capability.
+
+**Does matching help?** Against shifting the columns by one block, both files gained 18 searches and lost one. Against keeping old indices, the gains were smaller. The net changes were +5 and +3, with exploratory 95% intervals of 0 to +10 and −3 to +10 from resampling the twelve exhibits. The mapped adapter won fewer complete pairs of opposite comparisons on both files than keeping old indices. The [prediction](ACTIVATIONS.md#can-a-compressed-writer-reuse-the-tool-adapter-through-the-channel-map) of more paired successes than the shifted control held for the edited file and tied at zero on the untrained cut.
+
+The mapped adapter added 1,916,928 parameters and 3,837,632 bytes. The model and adapter together occupied 1,576,225,376 bytes. GPU buffers rose from 3,407.9 to 3,411.5 MiB. Batched tool inference took 10.1 and 10.9 seconds with the adapter. These runs loaded the adapter for tool tasks in separate processes. They do not establish performance with one resident model switching modes.
+
+**The short policy limits what we can infer.** At 24 tokens per turn the 120B teacher solved only 20 searches. With 768 tokens it solved 117. [Longer student runs](reports/cognition.md#can-the-compressed-writer-use-its-full-tool-budget) compare each file against that stronger reference.
 
 ## Can we reuse the larger student's layer numbers?
 
