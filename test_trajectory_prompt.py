@@ -6,6 +6,31 @@ import trajectory_prompt as p
 
 
 class Prompt(unittest.TestCase):
+    def test_paired_differences(self):
+        ref, match = {}, {}
+        for i, a in enumerate(p.ADVICE):
+            for j, w in enumerate(p.WORDING):
+                for k, s in enumerate(p.STAGE):
+                    name = f"{a} {w} {s}"
+                    energy = [3 + n + k for n in range(32)]
+                    ref[name] = [
+                        [v * (4 + 3 * i + 2 * j - k) ** 2 for v in energy],
+                        energy,
+                    ]
+                    match[name] = [energy, energy]
+        for result, expected in zip(
+            p.factor_effects(ref, match), (-1, 2, 3), strict=True
+        ):
+            for v in result:
+                self.assertAlmostEqual(v, expected)
+        for cell, value in ref.items():
+            value[0] = [4] * 32
+            match[cell][0] = [1] * 32
+        self.assertLess(p.factor_effects(ref, match)[0][0], 0)
+        self.assertEqual(p.factor_effects(ref, match, shared=True), [(0, 0, 0)] * 3)
+        ref[name][1] = [100] * 32
+        self.assertRaises(ValueError, p.factor_effects, ref, match)
+
     def test_panels(self):
         rows = p.panel()
         self.assertEqual(len(rows), 64)

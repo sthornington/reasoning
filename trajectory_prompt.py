@@ -2,6 +2,7 @@
 
 import argparse
 import math
+import random
 import re
 
 import trajectory_cut as t
@@ -214,13 +215,79 @@ def job(n):
     )
 
 
+def factor_effects(reference, matched, *, shared=False):
+    """Compare effects within each pair while preserving all eight measurements."""
+    cells = [(a, w, s) for a in ADVICE for w in WORDING for s in STAGE]
+    values = []
+    for cell in cells:
+        name = " ".join(cell)
+        x, e = reference[name]
+        y, d = matched[name]
+        if (
+            e != d
+            or len(e) != 32
+            or min(e) <= 0
+            or len(x) != len(y)
+            or len(x) != len(e)
+        ):
+            raise ValueError("Unmatched factorial trial")
+        values.append((x, y, e))
+
+    if shared:
+        pooled = [sum(e[i] for _, _, e in values) / len(values) for i in range(32)]
+        values = [(x, y, pooled) for x, y, _ in values]
+
+    def contrasts(ids):
+        benefits = [
+            (math.sqrt(sum(x[i] for i in ids)) - math.sqrt(sum(y[i] for i in ids)))
+            / math.sqrt(sum(e[i] for i in ids))
+            for x, y, e in values
+        ]
+        return [
+            sum(v if i & bit else -v for i, v in enumerate(benefits)) / 4
+            for bit in (1, 2, 4)
+        ]
+
+    rng = random.Random(549217)
+    draws = [
+        contrasts([i // 4 * 4 + rng.randrange(4) for i in range(32)])
+        for _ in range(2000)
+    ]
+    out = []
+    for point, samples in zip(
+        contrasts(range(32)), zip(*draws, strict=True), strict=True
+    ):
+        ordered = sorted(samples)
+        out.append((point, ordered[49], ordered[1949]))
+    return out
+
+
 def report():
     rows = []
+    differences = []
     for n, width in t.WIDTHS.items():
         if not marker(n).is_file():
             continue
         results = checked(n)
         match, *controls = t.keys(n)
+        for other in controls:
+            for label, (point, lo, hi), (same, left, right) in zip(
+                ("Closed minus open", "Alternate minus familiar", "Guided minus short"),
+                factor_effects(results[other], results[match]),
+                factor_effects(results[other], results[match], shared=True),
+                strict=True,
+            ):
+                differences.append(
+                    row(
+                        width,
+                        t.METHODS[t.role(other)[1]],
+                        label,
+                        f"{point:+.4f}",
+                        f"{lo:+.4f} to {hi:+.4f}",
+                        f"{same:+.4f}",
+                        f"{left:+.4f} to {right:+.4f}",
+                    )
+                )
         for guide in ADVICE:
             for word in WORDING:
                 for phase in STAGE:
@@ -242,6 +309,14 @@ def report():
         "| Width | Instructions | Wording | Position | Better vs local /32 | Reduction | Interval | Better vs rotated /32 | Reduction | Interval |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "The following comparisons average the change in the matched method’s advantage over the four combinations of the other two factors. A negative value means the first condition in the difference was less favorable to matching. Each of 2,000 resamples uses the same pairs in all eight cells. These comparisons are exploratory at 2.69B. Each position has its own intact response norm, so the size of the effect depends on that normalization.",
+        "",
+        "The last two columns repeat each comparison with a shared denominator. Each pair contributes its average squared intact response across the eight cells. The square root of their sum sets the common scale. All intervals are descriptive.",
+        "",
+        "| Width | Reference | Difference | Change in advantage | 95% interval | Shared scale | 95% interval |",
+        "|---|---|---|---:|---:|---:|---:|",
+        *differences,
         "",
     ]
 

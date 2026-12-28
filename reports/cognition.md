@@ -9172,6 +9172,12 @@ At the first differing answer token we supply the shared prefix. Margin measures
 | 3B | True pairs | 0.9539 | 100.49% | 0.130 | 28 | 1 | 0 | 0 / 0 |
 | 3B | Shift one | 0.4838 | 101.67% | 0.139 | 31 | 1 | 0 | 1 / 1 |
 | 3B | Shift four | 0.5353 | 102.12% | 0.136 | 30 | 1 | 0 | 1 / 1 |
+| 8B | Intact | – | 0.00% | 0.130 | 29 | 2 | 2 | 1 / 2 |
+| 8B | Cut | – | 100.00% | 0.192 | 7 | 0 | 0 | 1 / 0 |
+| 8B | Full | – | 100.19% | 0.213 | 10 | 1 | 0 | 0 / 0 |
+| 8B | True pairs | 0.8046 | 100.96% | 0.216 | 10 | 1 | 0 | 0 / 0 |
+| 8B | Shift one | 0.4560 | 100.32% | 0.211 | 9 | 0 | 0 | 1 / 0 |
+| 8B | Shift four | 0.4720 | 100.16% | 0.234 | 12 | 1 | 0 | 0 / 0 |
 
 ### Does matching the right partners help when the student can think?
 
@@ -9293,6 +9299,34 @@ The two reasoning panels count complete pairs also solved by the teacher. Games 
 | 2.69B, block scales | – | – | – | – | 2 | 0 | – | – |
 | 2.69B, row scales | – | – | – | – | 1 | 10 | – | – |
 | 2.69B, shifted scales | – | – | – | – | 2 | 5 | – | – |
+
+### Does the prompt change which removal works best?
+
+Use [the same 32 fresh pairs](ACTIVATIONS.md#which-prompt-change-reverses-the-effect-of-matching) for every row. Guided adds the reasoning instructions. Alternate changes wording while retaining the problem and answer. Open samples the start of work. Closed samples the response boundary after empty work. Count pairs with less change error under matching. Positive reductions favor the matched cut relative to the indicated alternative. Intervals use 2,000 paired resamples within skill and difficulty. All measurements precede any generated answer.
+
+| Width | Instructions | Wording | Position | Better vs local /32 | Reduction | Interval | Better vs rotated /32 | Reduction | Interval |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | Short | Familiar | Open | 15 | -0.0213 | -0.0688 to +0.0193 | 17 | -0.0161 | -0.0586 to +0.0206 |
+| 2.69B | Short | Familiar | Closed | 9 | -0.1735 | -0.2521 to -0.0926 | 11 | -0.0508 | -0.1177 to +0.0271 |
+| 2.69B | Short | Alternate | Open | 16 | +0.0040 | -0.0287 to +0.0335 | 15 | -0.0123 | -0.0439 to +0.0162 |
+| 2.69B | Short | Alternate | Closed | 7 | -0.1021 | -0.1695 to -0.0461 | 8 | -0.1069 | -0.1575 to -0.0596 |
+| 2.69B | Guided | Familiar | Open | 18 | +0.0093 | -0.0122 to +0.0312 | 22 | +0.0355 | +0.0026 to +0.0721 |
+| 2.69B | Guided | Familiar | Closed | 16 | -0.0150 | -0.0809 to +0.0325 | 13 | -0.0559 | -0.1111 to -0.0057 |
+| 2.69B | Guided | Alternate | Open | 19 | +0.0579 | +0.0124 to +0.1031 | 15 | +0.0048 | -0.0271 to +0.0368 |
+| 2.69B | Guided | Alternate | Closed | 8 | -0.0250 | -0.0821 to +0.0197 | 9 | -0.0484 | -0.0927 to -0.0102 |
+
+The following comparisons average the change in the matched method’s advantage over the four combinations of the other two factors. A negative value means the first condition in the difference was less favorable to matching. Each of 2,000 resamples uses the same pairs in all eight cells. These comparisons are exploratory at 2.69B. Each position has its own intact response norm, so the size of the effect depends on that normalization.
+
+The last two columns repeat each comparison with a shared denominator. Each pair contributes its average squared intact response across the eight cells. The square root of their sum sets the common scale. All intervals are descriptive.
+
+| Width | Reference | Difference | Change in advantage | 95% interval | Shared scale | 95% interval |
+|---|---|---|---:|---:|---:|---:|
+| 2.69B | Local only | Closed minus open | -0.0914 | -0.1375 to -0.0486 | -0.1001 | -0.1740 to -0.0388 |
+| 2.69B | Local only | Alternate minus familiar | +0.0338 | +0.0050 to +0.0622 | +0.0230 | -0.0073 to +0.0524 |
+| 2.69B | Local only | Guided minus short | +0.0801 | +0.0494 to +0.1086 | +0.0720 | +0.0396 to +0.0974 |
+| 2.69B | Rotated error | Closed minus open | -0.0685 | -0.1052 to -0.0305 | -0.0876 | -0.1408 to -0.0350 |
+| 2.69B | Rotated error | Alternate minus familiar | -0.0189 | -0.0431 to +0.0043 | -0.0139 | -0.0435 to +0.0097 |
+| 2.69B | Rotated error | Guided minus short | +0.0305 | -0.0049 to +0.0622 | +0.0108 | -0.0247 to +0.0397 |
 
 ### At which turn does the student lose the game?
 
