@@ -7,6 +7,7 @@ from statistics import mean
 import rule_direct as direct
 import rule_fit as fit
 import rule_sites as s
+import rule_split as reduced
 from followups import row
 
 r = s.r
@@ -152,6 +153,7 @@ def head_to_head(budget, results):
     for edit, alternatives in (
         ("rule-selected", r.FILES),
         ("track-24-gatedone", r.PHYSICAL),
+        (reduced.KEEP, (reduced.PARENT, reduced.REST, reduced.SVD)),
     ):
         if edit not in results:
             continue
@@ -290,6 +292,49 @@ def report():
                     len(ls),
                     f"{mean(ls[:6]):.4f}",
                     f"{mean(ls[-6:]):.4f}",
+                )
+            )
+        lines.append("")
+    if reduced.DONE.exists():
+        partition = reduced.checked()
+        lines += [
+            "### Can four directions carry the rule and clue interaction?",
+            "",
+            "Each [projection](ACTIVATIONS.md#can-we-keep-the-interaction-between-rule-and-clues-in-half-the-adapter) halves the rank at the four selected sites. Interaction keeps the directions capturing the largest response to jointly changing the rule and clues. Complement keeps the discarded directions. SVD maximizes the weight energy retained at each site. The 2.69B base file stays unchanged.",
+            "",
+            "| Adapter | Rank | Added parameters | Added bytes |",
+            "|---|---:|---:|---:|",
+        ]
+        for k, info in {
+            reduced.PARENT: trained[reduced.PARENT],
+            **partition["files"],
+        }.items():
+            lines.append(
+                row(
+                    r.ADAPTERS[k],
+                    info["rank"],
+                    f"{info['adapter_parameters']:,}",
+                    f"{info['bytes']:,}",
+                )
+            )
+        lines += [
+            "",
+            "Shares use squared norms on complete training families before rounding, with equal weight for each task. Reconstruction error compares the sum of both rounded complementary updates to the original rank-eight update using relative Frobenius norm. This concerns adapter weights only. The separate answer tests measure whether those directions are useful.",
+            "",
+            "| Layer | Interaction kept by interaction fit | By SVD | Weight kept by interaction fit | By SVD | Reconstruction error |",
+            "|---:|---:|---:|---:|---:|---:|",
+        ]
+        for layer in partition["layers"]:
+            parts = layer["energy"]
+            lines.append(
+                row(
+                    layer["site"],
+                    *(
+                        f"{parts[k][i]:.2%}"
+                        for i in (0, 1)
+                        for k in (reduced.KEEP, reduced.SVD)
+                    ),
+                    f"{layer['error']:.4%}",
                 )
             )
         lines.append("")

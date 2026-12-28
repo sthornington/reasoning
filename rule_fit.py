@@ -22,12 +22,14 @@ LAMBDA = 0.25
 
 
 def path(k):
-    if k not in r.FILES:
+    if k not in r.ADAPTERS:
         raise ValueError("Unregistered teaching condition")
     return r.ROOT / "fit" / (k + ".gguf")
 
 
 def marker(k):
+    if k in r.REDUCED:
+        return r.ROOT / "rank-four.json"
     return path(k).with_suffix(".json")
 
 
@@ -74,6 +76,8 @@ def schedule(n):
 
 
 def configuration(k):
+    if k not in r.FILES:
+        raise ValueError("Training requires an original adapter")
     path(k)
     survey = s.checked()
     best, control = s.select(survey["discovery"])
@@ -214,6 +218,10 @@ def train(engine, body, cfg, records):
 
 
 def checked(k):
+    if k in r.REDUCED:
+        import rule_split
+
+        return rule_split.checked()["files"][k]
     cfg, _ = configuration(k)
     obj = read(marker(k))
     info = obj["data"]

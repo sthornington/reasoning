@@ -93,7 +93,7 @@ def student(k, cfg, qs):
         else r.cp.t.path(k if k in r.PHYSICAL else r.BASE)
     )
     adapter = None
-    if k in r.FILES:
+    if k in r.ADAPTERS:
         import rule_fit
 
         adapter = rule_fit.path(k)
@@ -174,7 +174,7 @@ def job(k):
             deps.append(r.cp.w.DONE)
         if k in r.PHYSICAL:
             deps.extend([r.cp.t.receipt(k), marker(r.BASE)])
-        if k in r.FILES:
+        if k in r.ADAPTERS:
             import rule_fit
 
             deps.extend([rule_fit.marker(k), marker(r.BASE)])

@@ -30,9 +30,11 @@ class Report(unittest.TestCase):
             for key in rep.r.MODELS
         }
         rows = list(rep.head_to_head(24, results))
-        self.assertEqual(len(rows), 16)
-        self.assertEqual(len(set(rows)), 16)
+        self.assertEqual(len(rows), 24)
+        self.assertEqual(len(set(rows)), 24)
         del results["rule-reversed"], results["track-24-gatedone"]
+        self.assertEqual(len(list(rep.head_to_head(24, results))), 12)
+        del results["rule-interaction"]
         self.assertEqual(len(list(rep.head_to_head(24, results))), 4)
 
     def test_score_shortcut_and_incomplete_groups(self):
