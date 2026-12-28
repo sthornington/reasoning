@@ -300,6 +300,7 @@ def order_followups(early_layouts, trimmed):
     import verdict_fit
     import verdict_language
     import verdict_map
+    import web_exchange
     import width_answers
     import width_transfer
     import work_budget
@@ -900,9 +901,18 @@ def order_followups(early_layouts, trimmed):
                         selected = argument_fit.keys(24, teacher)[0]
                         yield from layer_reserve.jobs((selected,))
                         if teacher == "8B":
+                            sites = (web_exchange.EARLY, web_exchange.LATE)
+                            yield web_exchange.job()
+                            yield from state_tools.jobs("direct", sites)
+                            for name in sites:
+                                yield independent.pop("independent-direct-" + name)
                             yield from guarded("8B")
+                            yield from physical_cut(14)
                             for g in preserve_search.ARMS:
                                 yield from layer_reserve.jobs(preserve_search.keys(g))
+                            yield from layer_reserve.jobs(sites)
+                            for guide in argument_fit.GUIDES:
+                                yield from request_edits(14, guide)
                         yield independent.pop("independent-deliberating-" + selected)
                     for g in preserve_search.ARMS:
                         for name in preserve_search.keys(g):
@@ -993,11 +1003,8 @@ def order_followups(early_layouts, trimmed):
                     repeat_writers += (*repeat_controls, *repeat_other, cross_eight)
                     yield writer_reference.job("dense", "repeat")
                     yield width_transfer.job("dense")
-                    # Replicate scale fits after the 2.69B files face autonomous tests.
-                    yield from physical_cut(14)
                     yield from trade(14, "14B")
                     for teacher in argument_fit.GUIDES:
-                        yield from request_edits(14, teacher)
                         yield from layer_reserve.jobs(argument_fit.keys(14, teacher))
                     for guide in block_trade.actions.GUIDES:
                         yield from trade(14, guide)
