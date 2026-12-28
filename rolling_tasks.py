@@ -1,6 +1,7 @@
 """Fresh, paired multi-step probes. Training and evaluation use disjoint generators."""
 
 import random
+from functools import lru_cache
 from itertools import pairwise
 
 from skills_probe import Case
@@ -9,13 +10,19 @@ KINDS = ("balance", "order", "grid", "evidence")
 
 
 def panel(round_id, split, levels):
+    # The immutable cases are safe to share, while callers can still shuffle
+    # or extend their own list. Normalize a possibly mutable difficulty map.
+    return list(_cases(round_id, split, tuple(levels[k] for k in KINDS)))
+
+
+@lru_cache(maxsize=96)
+def _cases(round_id, split, levels):
     if split not in ("fit", "eval") or round_id < 0:
         raise ValueError("Panel role")
     fit = split == "fit"
     rng = random.Random(202641217 + round_id * 2 + int(fit))
     rows = []
-    for kind in KINDS:
-        level = levels[kind]
+    for kind, level in zip(KINDS, levels, strict=True):
         if not 2 <= level <= 8:
             raise ValueError("Difficulty")
         for i in range(32 if fit else 16):
@@ -125,4 +132,4 @@ def panel(round_id, split, levels):
                 )
     if len({r.prompt for r in rows}) != len(rows):
         raise ValueError("Duplicate prompt")
-    return rows
+    return tuple(rows)

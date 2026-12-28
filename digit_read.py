@@ -5,6 +5,7 @@ import re
 from collections import Counter
 
 import digit_route as d
+import trained_order
 from binding_portable import checksum
 from inquiry import write
 from skills_probe import digest
@@ -23,9 +24,9 @@ SITES = tuple(d.SITES)
 PINNED = "2d9638523f801629d2aef7a4a027e16d1c7e088a6c946ac1a3214638bf778988"
 
 
-def cases():
+def cases(seeds=SEEDS, depths=DEPTHS):
     rows = []
-    for seed, depth in zip(SEEDS, DEPTHS, strict=True):
+    for seed, depth in zip(seeds, depths, strict=True):
         rng = random.Random(seed)
         for fn in (d.subtract, d.add):
             pairs = [
@@ -56,8 +57,9 @@ def verify(rows):
             raise ValueError("Wrong arithmetic contrast")
 
 
-def material(tok):
-    rows = cases()
+def material(tok, rows=None):
+    if rows is None:
+        rows = cases()
     verify(rows)
     digits = [tok.encode(str(i), add_special_tokens=False) for i in range(10)]
     if len({tuple(v) for v in digits}) != 10 or any(len(v) != 1 for v in digits):
@@ -76,6 +78,7 @@ def material(tok):
     return result
 
 
+@trained_order.source_snapshot()
 def config():
     receipt = d.read(d.DONE)
     if (

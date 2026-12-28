@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 
 import digit_read as f
+import trained_order
 from binding_portable import checksum
 from inquiry import write
 from skills_probe import digest
@@ -24,6 +25,7 @@ def path(k):
     return ROOT / (k + ".gguf")
 
 
+@trained_order.source_snapshot()
 def config():
     # The only cross-model features used by the edit come from calibration.
     source = f.checked()

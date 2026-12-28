@@ -191,6 +191,8 @@ def order_followups(early_layouts, trimmed):
     import compact_lora
     import compact_lora_trial
     import criterion_trial
+    import digit_completion
+    import digit_cross
     import digit_edit
     import digit_read
     import digit_route
@@ -389,6 +391,14 @@ def order_followups(early_layouts, trimmed):
     yield from state_completion.jobs()
     yield from fresh[5:]
     yield answer_route.job()
+    digit_runs = zip(
+        state_completion.trials(digit_edit.FILES),
+        state_tools.jobs("direct", digit_edit.FILES),
+        layer_reserve.jobs(digit_edit.FILES),
+        state_transfer.trials(digit_edit.FILES),
+        strict=True,
+    )
+    suffix = list(digit_completion.jobs())
     amount = list(amount_response.jobs())
     for completion, tool, test, transfer_run in zip(
         state_completion.trials(answer_route.FILES),
@@ -407,14 +417,15 @@ def order_followups(early_layouts, trimmed):
             yield digit_route.job()
             yield digit_read.job()
             yield digit_edit.job()
-    for runs in zip(
-        state_completion.trials(digit_edit.FILES),
-        state_tools.jobs("direct", digit_edit.FILES),
-        layer_reserve.jobs(digit_edit.FILES),
-        state_transfer.trials(digit_edit.FILES),
-        strict=True,
-    ):
+            main_fit = next(digit_runs)
+            yield from main_fit[:3]
+            yield from suffix[:3]
+            yield digit_cross.job()
+            yield main_fit[-1]
+            yield suffix[3]
+    for runs, control in zip(digit_runs, suffix[4:], strict=True):
         yield from runs
+        yield control
     yield gate_trial.reference()
     for k in (*state_fit.NATIVE, *gate_width.SMALL):
         yield independent.pop("independent-direct-" + k)

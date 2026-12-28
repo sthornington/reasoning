@@ -1,6 +1,23 @@
 # Can the student conserve reasoning and tool use?
 
-A linear classifier read the last digit correctly on 218 of 400 questions from the 1.71B student's own activations at layer 21. The student itself produced 94 correct digits. These numbers require the calculation and earlier answer digits. Unaided reasoning remains far behind the 120B teacher.
+We improved the 1.71B student's prediction of the last digit from 94 to 176 correct out of 400 at the same file size. The student used its own weights on each question. It still received a worked calculation and all the earlier answer digits. On complete questions the edit showed no clear benefit and it lost ground on tool use.
+
+## Can we repair a prediction without supplying the right digit?
+
+**Yes, under controlled conditions.** Using 400 training examples, we [fitted four existing rank-eight adapters](reports/cognition.md#can-the-four-layers-use-an-answer-signal-learned-from-training-alone) to approximate how the 2.69B model responds to each final digit. We used the previous activation map to choose layers 21, 23, 24 and 25. Each test question ran independently. No wider model, target digit or second version of the problem was available to guide the student.
+
+| 400 held-out questions | Digits right /400 | Both in pair /200 |
+|---|---:|---:|
+| 2.69B reference student | 396 | 196 |
+| 1.71B before editing | 94 | 15 |
+| 1.71B edited at the last position only | 188 | 56 |
+| 1.71B edited throughout and reloaded | 176 | 50 |
+| Same fit with digit targets shifted by five | 65 | 8 |
+| Same fit with the signal reversed | 15 | 0 |
+
+Both operations improved at both test depths. The edited model kept the same 2,133,696-byte adapter and 1,063,762,848-byte base. We matched the reloaded adapter's predictions to the in-memory fit. Applying the edit only at the last position is a diagnostic that assumes we know the position to edit.
+
+**The gain has not carried over to full answers.** On [64 different problem pairs](reports/cognition.md#can-the-exported-files-finish-the-same-calculations) the original and edited versions both solved one pair with all the work supplied but no answer digits. Unaided, the score went from two pairs to one. Complete [tool decisions](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens) fell from 4 to 1 out of 72. The 120B teacher completed 27. These small counts are uncertain and give us no reason to accept the edit for deployment.
 
 ## Where does the answer become readable?
 

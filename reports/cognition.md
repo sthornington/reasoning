@@ -5721,6 +5721,7 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | 1.71B, trained answers | 15 | 6 | 0 | 9 | 25 | 1 | 2,916.78 | 4.80 |
 | 1.71B, answer sites | 12 | 5 | 0 | 9 | 26 | 0 | 2,916.78 | 4.57 |
 | 1.71B, reverse signal | 7 | 4 | 0 | 8 | 26 | 0 | 2,916.78 | 4.36 |
+| 1.71B, digit mean | 7 | 1 | 0 | 9 | 27 | 2 | 2,916.78 | 4.72 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -5753,6 +5754,7 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | 1.71B, trained answers | 15 | 0 | 16 | 0 | 41 | 0 |
 | 1.71B, answer sites | 12 | 0 | 8 | 0 | 52 | 0 |
 | 1.71B, reverse signal | 7 | 0 | 7 | 0 | 58 | 0 |
+| 1.71B, digit mean | 7 | 0 | 0 | 0 | 58 | 7 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -5884,6 +5886,8 @@ The [standalone check](ACTIVATIONS.md#can-answer-format-explain-the-calculation-
 | 1.71B, reverse signal | replication | 0 | 0 | 0 | 1 | 0 | 0 |
 | 1.71B, random sites | original | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, random sites | replication | 0 | 0 | 2 | 0 | 0 | 0 |
+| 1.71B, digit mean | original | 0 | 0 | 1 | 0 | 0 | 0 |
+| 1.71B, digit mean | replication | 1 | 0 | 0 | 2 | 2 | 0 |
 
 Pooling the two sets gives 16 pairs per operation. Gained counts pairs solved only when the correct work is supplied. Lost counts pairs solved unaided but missed with the correct work. Switch counts the subset of Given that follows the other calculation in both directions when the work is exchanged.
 
@@ -5909,6 +5913,10 @@ Pooling the two sets gives 16 pairs per operation. Gained counts pairs solved on
 | 1.71B, random sites | Order | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, random sites | Coordinate | 0 | 2 | 2 | 0 | 0 |
 | 1.71B, random sites | Correction | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, digit mean | Arithmetic | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, digit mean | Order | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, digit mean | Coordinate | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, digit mean | Correction | 1 | 1 | 1 | 1 | 0 |
 
 ### Does the final number change by the right amount?
 
@@ -5936,6 +5944,10 @@ On these arithmetic pairs the last withdrawal increases by one. On coordinate pa
 | 1.71B, random sites | Arithmetic | given | 16 | 13 | 0 | 0 |
 | 1.71B, random sites | Coordinate | self | 16 | 5 | 2 | 0 |
 | 1.71B, random sites | Coordinate | given | 16 | 9 | 4 | 2 |
+| 1.71B, digit mean | Arithmetic | self | 2 | 2 | 0 | 0 |
+| 1.71B, digit mean | Arithmetic | given | 8 | 8 | 1 | 0 |
+| 1.71B, digit mean | Coordinate | self | 14 | 12 | 1 | 0 |
+| 1.71B, digit mean | Coordinate | given | 14 | 14 | 1 | 0 |
 
 ## Do activations from a wider student help compute a different answer?
 
@@ -6063,6 +6075,22 @@ The three numbers per cell count correct predictions of the final operand digit,
 | 23 | 59 / 36 / 38 | 385 / 174 / 37 | 400 / 399 / 38 | 57 / 38 / 41 | 399 / 87 / 47 | 398 / 209 / 43 |
 | 24 | 55 / 41 / 43 | 374 / 218 / 38 | 400 / 397 / 34 | 64 / 38 / 36 | 393 / 78 / 44 | 396 / 199 / 45 |
 | 25 | 51 / 43 / 45 | 375 / 220 / 35 | 400 / 396 / 30 | 71 / 37 / 39 | 393 / 76 / 47 | 397 / 210 / 43 |
+
+## Can the four layers use an answer signal learned from training alone?
+
+The [fixed-size weight edits](ACTIVATIONS.md#can-a-fixed-size-edit-use-the-models-own-prediction) fit one average response per answer digit from separate 2.69B calibration examples. The offset control shifts the digit by five modulo ten. The opposite control negates the change. The 1.71B student receives the known calculation and earlier digits. It must predict the last digit from its own activations. No paired examples or wider model are available at test time.
+
+Last applies the new weights only at the final position. All applies them to every position and checks the answer after export and reload. Both requires the correct last digit on each member of a pair. Each file keeps the original adapter size. The [standalone reasoning and game tests](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) and [tool tests](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens) assess the exported versions.
+
+| File | Positions | Subtract 4 /100 | Add 4 /100 | Subtract 6 /100 | Add 6 /100 | Total /400 | Both /200 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1.71B trained steps | Unedited | 18 | 30 | 11 | 35 | 94 | 15 |
+| 1.71B, digit mean | Last | 42 | 54 | 34 | 58 | 188 | 56 |
+| 1.71B, digit mean | All | 42 | 51 | 24 | 59 | 176 | 50 |
+| 1.71B, offset digit | Last | 24 | 12 | 13 | 20 | 69 | 7 |
+| 1.71B, offset digit | All | 21 | 13 | 11 | 20 | 65 | 8 |
+| 1.71B, opposite digit signal | Last | 6 | 3 | 4 | 1 | 14 | 1 |
+| 1.71B, opposite digit signal | All | 4 | 2 | 6 | 3 | 15 | 0 |
 
 ## Which arithmetic changes can the model follow unaided?
 

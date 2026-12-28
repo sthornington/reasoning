@@ -81,4 +81,95 @@ def report():
     lines = table(f.checked())
     if e.DONE.exists():
         lines += interventions(e.checked())
+        lines += completion() + crossing()
     return lines
+
+
+def completion():
+    import digit_completion as c
+
+    scores = {k: c.checked(k) for k in c.ARMS if c.marker(k).exists()}
+    if "small" not in scores:
+        return []
+    lines = [
+        "## How far can we remove the answer prefix in the standalone runtime?",
+        "",
+        "On the [same 400 fresh questions](ACTIVATIONS.md#does-the-digit-edit-help-complete-the-same-answers), the model receives the worked calculation. Withhold the last digit, the last two digits or the whole answer. The last two tests coincide on two-digit answers. Each run gives the exported file eight tokens. Next counts correct first predictions and Exact requires the entire missing suffix and end token. Both requires both replies of the pair to be exact. Lost and Added compare exact replies with the unedited 1.71B student. Length counts wrong lengths or unfinished replies.",
+        "",
+        "| File | Withheld | Next /400 | Exact /400 | Both /200 | Lost | Added | Length |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for k, v in scores.items():
+        name = {
+            "wide": "2.69B trained steps",
+            "small": "1.71B trained steps",
+            **e.FILES,
+        }[k]
+        for mode, (first, exact, pairs, wrong) in v.items():
+            base = scores["small"][mode][1]
+            lines.append(
+                row(
+                    name,
+                    mode,
+                    len(first),
+                    len(exact),
+                    len(pairs),
+                    len(base - exact),
+                    len(exact - base),
+                    wrong,
+                )
+            )
+    return [*lines, ""]
+
+
+def crossing():
+    import digit_cross as c
+
+    if not c.DONE.exists():
+        return []
+    data = c.checked()
+    lines = [
+        "## Is the layer 21 change in the incoming state or the weights?",
+        "",
+        "The [layer comparison](ACTIVATIONS.md#does-layer-21-need-wider-weights-or-a-better-input) reuses training examples and tests 400 new questions. The complete reference calculation and earlier answer digits are available. Full permits the whole vocabulary and Digits restricts the same logits to ten digits. Other counts unrestricted predictions outside that set. The wider block replacements are temporary weight changes at all positions. They add parameters and use the smaller model's own activations.",
+        "",
+        "| Model | Full /400 | Both /200 | Digits /400 | Both /200 | Other |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    names = {
+        "wide": "2.69B trained steps",
+        "small": "1.71B trained steps",
+        **e.FILES,
+        **{str(i): f"Wider block {i}" for i in c.SITES},
+    }
+    for k, name in names.items():
+        scores = data["scores"][k]
+        lines.append(
+            row(
+                name,
+                *totals(scores["full"]),
+                *totals(scores["digits"]),
+                scores["nondigits"],
+            )
+        )
+    lines += [
+        "",
+        "### What happens when we cross the state and the block?",
+        "",
+        "N uses the 1.71B student and W uses the 2.69B student. The first letter supplies the input to the feed-forward block and the second its weights, including the adapter. The four probe columns count correct final digits from separate linear classifiers. The last two columns count actual next-token decisions in the smaller model after replacing just the final position's block output. Each intervention uses the same question at the same position. The original residual stream stays in place.",
+        "",
+        "| Layer | Source | Input /400 | Gate /400 | Up /400 | Product /400 | Actual /400 | Both /200 |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for i in c.SITES:
+        for key in c.CELLS:
+            rec = data["sites"][str(i)][key]
+            lines.append(
+                row(
+                    i,
+                    key,
+                    *(totals(rec["probes"][kind])[0] for kind in c.STAGES),
+                    *totals(rec["model"]["full"]),
+                )
+            )
+    return [*lines, ""]
