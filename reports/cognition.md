@@ -9446,7 +9446,7 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 14B writer | 22 | 21 | 74 | 0 | 3,407.9 | 311.8 | 1 | 1 | 7 |
 | 2.69B, 14B other premise | – | – | – | – | – | – | 0 | 0 | 8 |
 | 2.69B, 3B writer | – | – | – | – | – | – | 1 | 1 | 8 |
-| 2.69B, response fit | – | – | – | – | – | – | 0 | 0 | 5 |
+| 2.69B, response fit | 28 | 26 | 69 | 0 | 3,407.9 | 315.4 | 0 | 0 | 5 |
 | 2.69B, suppress response | – | – | – | – | – | – | 3 | 3 | 4 |
 | 2.69B, reverse response | – | – | – | – | – | – | 5 | 5 | 3 |
 
@@ -9619,7 +9619,7 @@ The main deployment panel tests complete answers and games. Independent searches
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 2.69B, local only | 17 | 16 | 0 | 3,407.9 | 334.0 | 1 | 8 |
 | 2.69B, 14B writer | 22 | 21 | 0 | 3,407.9 | 311.8 | 1 | 7 |
-| 2.69B, response fit | – | – | – | – | – | 0 | 5 |
+| 2.69B, response fit | 28 | 26 | 0 | 3,407.9 | 315.4 | 0 | 5 |
 | 2.69B, suppress response | – | – | – | – | – | 3 | 4 |
 | 2.69B, reverse response | – | – | – | – | – | 5 | 3 |
 
@@ -9637,9 +9637,16 @@ The independent reference is the 120B model. The main panel gives each student i
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2.69B, local only | 17 | 16 | 79 | 0 | 3,407.9 | 334.0 | 0 | 20 | 8 | 7 |
 | 2.69B, 14B writer | 22 | 21 | 74 | 0 | 3,407.9 | 311.8 | 0 | 20 | 7 | 8 |
-| 2.69B, response fit | – | – | – | – | – | – | 0 | 20 | 5 | 10 |
+| 2.69B, response fit | 28 | 26 | 69 | 0 | 3,407.9 | 315.4 | 0 | 20 | 5 | 10 |
 | 2.69B, suppress response | – | – | – | – | – | – | 3 | 17 | 4 | 11 |
 | 2.69B, reverse response | – | – | – | – | – | – | 5 | 15 | 3 | 12 |
+
+These comparisons count gains and losses on reference successes when switching to positive training. Intervals resample pairs within skill.
+
+| Width | Training teacher | Compared with | Gains | Losses | Net | 95% interval | Game gains | Game losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | Ordinary | 13 | 8 | +5 | -4 to +14 | 0 | 0 |
+| 2.69B | 14B | Original cut | 17 | 7 | +10 | +1 to +19 | 0 | 0 |
 
 ### Do opposite teaching signals push weights in opposite directions?
 
@@ -9698,6 +9705,7 @@ Each game has three buttons with a fixed one-to-one mapping to three lamps. It t
 | Main | 2.69B, row scales | 24 | 24 | 24 | 24 | 0 | 0 |
 | Main | 2.69B, shifted scales | 24 | 24 | 11 | 11 | 0 | 0 |
 | Main | 2.69B, 14B writer | 24 | 24 | 23 | 23 | 0 | 0 |
+| Main | 2.69B, response fit | 24 | 24 | 23 | 23 | 0 | 0 |
 | Repeat | 120B teacher | 12 | 12 | 12 | 12 | – | 12 |
 | Repeat | Intact | 12 | 12 | 12 | 12 | – | 10 |
 | Repeat | Cut | 12 | 12 | 10 | 10 | – | 0 |
@@ -9717,6 +9725,7 @@ The prompt asks for three letters together. Strict wins remain the official meas
 | Main | 2.69B, row scales | 24 | 0 | 17 | 5 | 5 | 12 |
 | Main | 2.69B, shifted scales | 24 | 0 | 8 | 4 | 4 | 4 |
 | Main | 2.69B, 14B writer | 24 | 0 | 20 | 8 | 8 | 12 |
+| Main | 2.69B, response fit | 24 | 0 | 21 | 12 | 12 | 9 |
 
 ### Can training on missing parcel assignments improve interactive play?
 

@@ -64,6 +64,12 @@ class Effects(unittest.TestCase):
 
         self.assertEqual(len(e.fresh()), 2 * e.PAIRS)
         jobs = list(campaign.plan())
+        order = [j.key for j in jobs]
+        for k in (e.w.pg.base(24), e.d.keys(24)[0], e.w.keys(24)[0]):
+            trial = "work-repeat-" + k
+            self.assertEqual(order.count(trial), 1)
+            self.assertLess(order.index("layer-reserve-" + k), order.index(trial))
+            self.assertLess(order.index(trial), order.index(e.y.job(24).key))
         for n in e.t.WIDTHS:
             self.assertEqual(e.job(n).requires, (e.d.marker(n), e.y.marker(n)))
             self.assertLess(jobs.index(e.y.job(n)), jobs.index(e.job(n)))

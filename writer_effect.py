@@ -351,6 +351,66 @@ def deployment():
     return lines
 
 
+def replication():
+    import work_repeat as r
+
+    if not r.marker("teacher").exists():
+        return []
+    teacher = r.checked("teacher")
+    ref = (teacher["pairs"], teacher["wins"], teacher["groups"])
+    table, changes = [], []
+    for n, width in t.WIDTHS.items():
+        base = w.pg.base(n)
+        arms = files(n)
+        done = {}
+        for k in (base, *arms["14B"], *arms["8B"]):
+            if not r.marker(k).exists():
+                continue
+            record = r.checked(k)
+            done[k] = (record["pairs"], record["wins"])
+            table.append(
+                row(
+                    t.FILES[k],
+                    len(record["pairs"]),
+                    *retained(ref[0], record["pairs"]),
+                    len(ref[1] & record["wins"]),
+                    f"{record['buffers']:,.1f}",
+                    f"{record['seconds']:.1f}",
+                )
+            )
+        for name, (plain, positive, flat, reverse) in arms.items():
+            for other in (base, plain, flat, reverse):
+                if positive in done and other in done:
+                    changes.append(
+                        row(
+                            width,
+                            name,
+                            t.FILES[other],
+                            *t.teacher_counts(ref, done[other], done[positive]),
+                        )
+                    )
+    if not table:
+        return []
+    lines = [
+        "A separate set of 56 pairs and 12 games uses the same deployment rules. Each pair requires two correct answers. These questions were held out of writer training and have also been used to evaluate earlier interventions.",
+        "",
+        "| File | Solved /56 | Kept /48 | Lost | Games kept /12 | GPU MiB | Seconds |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *table,
+        "",
+    ]
+    if changes:
+        lines += [
+            "Changes on the second set count the 120B successes gained and lost by positive training against each available control.",
+            "",
+            "| Width | Teacher | Compared with | Gains | Losses | Net | 95% interval | Game gains | Game losses |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|",
+            *changes,
+            "",
+        ]
+    return lines
+
+
 def report():
 
     title = [
@@ -398,7 +458,7 @@ def report():
         ]
     else:
         title += ["Scoring against both teachers is pending.", ""]
-    return title + deployment()
+    return title + deployment() + replication()
 
 
 if __name__ == "__main__":

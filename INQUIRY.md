@@ -6,9 +6,9 @@ We can find layers that affect the same decision in two related students. A new 
 
 **We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** The 3.22B and 2.69B students descend from the same Ministral checkpoint. We also [tested three distinct checkpoints](reports/cognition.md#do-the-search-and-weight-fit-repeat-on-separate-checkpoints). Changing teachers has been tested separately in answer training.
 
-**A practical lesson from all three checkpoints.** A small repair trained to reconstruct activations spends most of its capacity on what paired questions share. In [all 100 layers](reports/cognition.md#does-the-alignment-survive-removing-dominant-components), the fitted change was closer to a repair trained on the pair average than to one trained on the difference. Even removing the four dominant components from each comparison preserved the ordering. For future students, measure how a single changed premise moves the answer separately from how well the model predicts ordinary text. These observations are correlated within one model family.
+**A practical lesson from all three checkpoints.** A small repair trained to reconstruct activations closely resembles one trained on what paired questions share. In [all 100 layers](reports/cognition.md#does-the-alignment-survive-removing-dominant-components), the fitted change was closer to a repair trained on the pair average than to one trained on the difference. Even removing the four dominant components from each comparison preserved the ordering. For future students, measure how a single changed premise moves the answer separately from how well the model predicts ordinary text. These observations are correlated within one model family.
 
-**We tried teaching that difference explicitly.** The [14B experiment](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) went against our prediction on two small panels. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) will test the same procedure on the same students. The success criterion for deployment is retaining the same decisions the reference solved, including complete tool sequences.
+**We tried teaching that difference explicitly.** The [14B experiment](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) went against our prediction on two small panels. Yet on complete problems the reloaded student retained 26 of 95 reference successes, compared with 16 for the starting cut and 21 for ordinary distillation. The advantage over ordinary training remains uncertain. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) will test the same procedure on the same students.
 
 **Can measurements from two students guide surgery on a third?** On each checkpoint we compared the weight correction fitted to what paired questions have in common with one fitted to what changes between them. The latter is more concentrated near the end of the model. The percentages measure the share of the squared size of each correction in roughly the last fifth of the layers.
 
@@ -187,6 +187,20 @@ This fails the proposed training rule. There is no evidence here that reversing 
 **What changed in the weights?** The two updates [point in similar directions](reports/cognition.md#do-opposite-teaching-signals-push-weights-in-opposite-directions) when measured from the original cut. Cosine similarity was +0.9115. Measuring from the file trained to suppress the change gave −0.6298. Every one of the 26 layers switched sign. Half the difference between the two updates had 21.5% of the length of their average. This shows the signed target moved the stored weights measurably. We still need to check how those changes affect the model's decisions.
 
 **Tool use exposed a shortcut risk.** On the independent catalog the actual, zero and reversed targets completed zero, three and five of 120 searches respectively. All eight successes across the last two files involved a supplied card, a missing measurement and the same direction of comparison. No file solved the task in both directions. Reading with all evidence present fell from 8 of 24 in the original cut to five, four and three respectively. Each test used 24 tokens per turn.
+
+**Complete answers improved on the development set.** The actual target produced 28 correct pairs on 112 problems, retaining 26 of the 95 pairs solved by the 120B reference. Each pair requires two correct answers. Relative to the starting cut it gained 17 reference successes and lost seven. The descriptive 95% interval for the net gain was +1 to +19. Against ordinary 14B training it gained 13 and lost eight, with an interval of −4 to +14. Against the earlier row-scale repair it gained 11 and lost eight, with an interval of −5 to +11. These comparisons use a panel that has informed many experiments.
+
+| Reference successes | Original cut | Ordinary 14B | Actual change | Gained vs original | Lost vs original |
+|---|---:|---:|---:|---:|---:|
+| Balance /16 | 2 | 2 | 2 | 2 | 2 |
+| Ordering /16 | 1 | 1 | 2 | 2 | 1 |
+| Grid /16 | 8 | 9 | 12 | 6 | 2 |
+| Revised evidence /16 | 4 | 9 | 9 | 7 | 2 |
+| Logic /14 | 0 | 0 | 0 | 0 | 0 |
+| Riddles /14 | 0 | 0 | 0 | 0 | 0 |
+| Rule induction /3 | 1 | 0 | 1 | 0 | 0 |
+
+The actual target lost 69 reference pairs and all 24 games. The uncut local 3.22B file retained 59 pairs and won 20 games. The new file still contains 2,692,905,984 parameters in 1,572,387,744 bytes. The benchmark used 3,408 MiB of GPU buffers and 315 seconds of batched inference. The [replication](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests a separate 56 pairs and 12 games, with the 120B model having solved 48 pairs and won all 12 games.
 
 ## Can we reuse the larger student's layer numbers?
 

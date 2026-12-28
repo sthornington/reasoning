@@ -768,8 +768,17 @@ def order_followups(early_layouts, trimmed):
                     yield next(response_exports)
                     small_answers = iter(width_answers.jobs("student"))
                     yield next(small_answers)
+                    # Check the 14B result on separate autonomous questions immediately.
+                    repeat_writers = (
+                        packed_gain.base(24),
+                        writer_delta.keys(24)[0],
+                        writer_distill.keys(24)[0],
+                    )
+                    yield from work_repeat.trials(repeat_writers)
                     yield from swap_teacher(24)
                     yield from response_exports
+                    repeat_controls = tuple(writer_delta.keys(24)[1:])
+                    yield from work_repeat.trials(repeat_controls)
                     yield writer_sites.job(24)
                     # Measure stopping effects on each checkpoint before its repairs.
                     middle_generation = iter(stream_reason.jobs("middle"))
@@ -786,8 +795,9 @@ def order_followups(early_layouts, trimmed):
                     yield next(middle_answers)
                     yield next(small_answers)
                     # Compare the same deployed files directly with their training teacher.
-                    repeat_writers = (packed_gain.base(24), *writer_distill.keys(24))
-                    yield from work_repeat.trials(repeat_writers)
+                    repeat_other = tuple(writer_distill.keys(24)[1:])
+                    yield from work_repeat.trials(repeat_other)
+                    repeat_writers += repeat_controls + repeat_other
                     yield writer_reference.job("dense", "repeat")
                     yield width_transfer.job("dense")
                     # Replicate scale fits after the 2.69B files face autonomous tests.
