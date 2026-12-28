@@ -299,6 +299,7 @@ def order_followups(early_layouts, trimmed):
     import work_relearn
     import work_repeat
     import work_switch
+    import writer_cross
     import writer_delta
     import writer_distill
     import writer_effect
@@ -784,6 +785,7 @@ def order_followups(early_layouts, trimmed):
                     yield from swap_teacher(24)
                     yield from writer_tools.jobs(24, "direct", "first")
                     yield from writer_mask.jobs(24, "direct", "first")
+                    yield writer_cross.job(24, "14B")
                     # Compare with 117 solved tool tasks under the 768-token policy.
                     long_tools = (*repeat_writers, *writer_teacher.keys(24)[:2])
                     for model in long_tools[:3]:
@@ -808,13 +810,16 @@ def order_followups(early_layouts, trimmed):
                     yield next(middle_answers)
                     yield work_cross.job("middle", 1)
                     yield from layer_reserve.jobs(writer_teacher.keys(24))
+                    cross_eight = writer_teacher.keys(24)[1]
+                    yield from work_repeat.trials((cross_eight,))
+                    yield writer_cross.job(24, "8B")
                     yield from written
                     yield next(middle_answers)
                     yield next(small_answers)
                     # Compare the same deployed files directly with their training teacher.
                     repeat_other = tuple(writer_distill.keys(24)[1:])
                     yield from work_repeat.trials(repeat_other)
-                    repeat_writers += repeat_controls + repeat_other
+                    repeat_writers += (*repeat_controls, *repeat_other, cross_eight)
                     yield writer_reference.job("dense", "repeat")
                     yield width_transfer.job("dense")
                     # Replicate scale fits after the 2.69B files face autonomous tests.
@@ -866,6 +871,8 @@ def order_followups(early_layouts, trimmed):
                     yield from work_repeat.trials(
                         key for key in trajectory_cut.FILES if key not in repeat_writers
                     )
+                    yield writer_cross.job(14, "14B")
+                    yield writer_cross.job(14, "8B")
                     for model in trajectory_cut.FILES:
                         if model not in long_tools:
                             yield independent.pop("independent-deliberating-" + model)
