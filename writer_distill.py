@@ -175,11 +175,11 @@ def distributions(engine, qs, work, swap=False):
     return result
 
 
-def targets(qs, work, *, encode=prompts, control=True):
+def targets(qs, work, *, encode=prompts, control=True, guide="dense"):
     import torch
 
     result = {}
-    for role, key in (("dense", "guide"), ("student", "self")):
+    for role, key in ((guide, "guide"), ("student", "self")):
         if not control and role == "student":
             continue
         teacher = Student(role=role, direct=True)

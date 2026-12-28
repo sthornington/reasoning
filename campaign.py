@@ -303,6 +303,7 @@ def order_followups(early_layouts, trimmed):
     import writer_distill
     import writer_geometry
     import writer_reference
+    import writer_teacher
 
     def reserve(roles):
         return live.trials((key, "reserve") for key in roles)
@@ -715,6 +716,13 @@ def order_followups(early_layouts, trimmed):
                         for key in files:
                             yield independent.pop("independent-direct-" + key)
 
+                    def swap_teacher(n):
+                        files = writer_teacher.keys(n)
+                        yield writer_teacher.job(n)
+                        yield from state_tools.jobs("direct", files)
+                        for key in files:
+                            yield independent.pop("independent-direct-" + key)
+
                     yield from physical_cut(24)
                     # Measure the same fresh pairs on both baselines before any repairs.
                     yield from work_repeat.trials(anchors)
@@ -750,8 +758,12 @@ def order_followups(early_layouts, trimmed):
                     yield next(written)
                     yield width_transfer.job("middle")
                     yield from fit_response(24)
+                    response_exports = iter(layer_reserve.jobs(writer_delta.keys(24)))
+                    yield next(response_exports)
                     small_answers = iter(width_answers.jobs("student"))
                     yield next(small_answers)
+                    yield from swap_teacher(24)
+                    yield from response_exports
                     # Measure stopping effects on each checkpoint before its repairs.
                     middle_generation = iter(stream_reason.jobs("middle"))
                     yield next(middle_generation)
@@ -762,10 +774,10 @@ def order_followups(early_layouts, trimmed):
                     middle_answers = iter(width_answers.jobs("middle"))
                     yield next(middle_answers)
                     yield work_cross.job("middle", 1)
+                    yield from layer_reserve.jobs(writer_teacher.keys(24))
                     yield from written
                     yield next(middle_answers)
                     yield next(small_answers)
-                    yield from layer_reserve.jobs(writer_delta.keys(24))
                     # Compare the same deployed files directly with their training teacher.
                     repeat_writers = (packed_gain.base(24), *writer_distill.keys(24))
                     yield from work_repeat.trials(repeat_writers)
@@ -778,6 +790,7 @@ def order_followups(early_layouts, trimmed):
                     yield writer_reference.job("student", "repeat")
                     yield from writers(14)
                     yield from fit_response(14)
+                    yield from swap_teacher(14)
                     yield from native_generation
                     yield from deadlines
                     yield from work_repeat.trials(paired_stream.FILES)
@@ -801,6 +814,7 @@ def order_followups(early_layouts, trimmed):
                     yield from layer_reserve.jobs(packed_gain.keys(14))
                     yield from layer_reserve.jobs(writer_distill.keys(14))
                     yield from layer_reserve.jobs(writer_delta.keys(14))
+                    yield from layer_reserve.jobs(writer_teacher.keys(14))
                     yield trajectory_prompt.job(14)
                     yield writer_reference.job("student", "main")
                     yield from dense_generation

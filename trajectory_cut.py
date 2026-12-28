@@ -23,6 +23,12 @@ RESPONSES = {
     "flat": "suppress response",
     "opposite": "reverse response",
 }
+EIGHT = {
+    "eightplain": "8B writer",
+    "eightresponse": "8B response fit",
+    "eightflat": "8B suppress response",
+    "eightopposite": "8B reverse response",
+}
 FILES = {
     f"track-{n}-{k}": label + ", " + v.lower()
     for n, label in WIDTHS.items()
@@ -32,7 +38,7 @@ FILES.update(
     {
         f"track-{n}-{k}": f"{label}, {v}"
         for n, label in WIDTHS.items()
-        for k, v in (SCALES | WRITERS | RESPONSES).items()
+        for k, v in (SCALES | WRITERS | RESPONSES | EIGHT).items()
     }
 )
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
@@ -57,6 +63,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in EIGHT:
+        import writer_teacher
+
+        return writer_teacher.marker(n)
     if kind in RESPONSES:
         import writer_delta
 
@@ -432,6 +442,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in EIGHT:
+        import writer_teacher
+
+        return writer_teacher.checked(k)
     if kind in RESPONSES:
         import writer_delta
 
