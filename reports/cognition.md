@@ -5832,6 +5832,14 @@ Count all 72 autonomous decisions and the 24 reading controls separately. Recove
 | Cut, random sites | Tools | 26 | 20 | 7 | 0 | 20 | 6 |
 | Cut, random sites | Reading | 1 | 1 | 17 | 16 | 1 | 0 |
 
+### Does the CPU run agree with the GPU run?
+
+The CPU check uses the same prompts and tools with four slots and eight threads. Seconds cover model calls on a shared GB10. Concurrent workloads affect these timings. Agreement counts individual questions with matching success or failure across runtimes. A dash means the GPU result is pending. A CPU win is counted only in this table.
+
+| CPU file | Start /72 | Complete /72 | Teacher kept /27 | Reading /24 | Teacher reading kept /18 | Tool agreement /72 | Reading agreement /24 | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact, lifted | 26 | 8 | 5 | 10 | 7 | – | – | 540.1 |
+
 ## Where does the calculation first go wrong?
 
 We [trace the same 32 pairs and repeat on 32 new pairs](ACTIVATIONS.md#where-does-the-reference-calculation-first-diverge). Each count requires both questions to pass. Prefix tests every calculation token before the first one that differs between the two solutions. Pivot tests that one token given the correct prefix. Through requires both. Work adds all remaining steps, Closed adds the closing marker and Whole adds the final answer and end token.
@@ -6232,6 +6240,19 @@ Each operation has 200 questions, each with a changed partner. The first two cou
 | Repeat | unaided | Subtract | 0 | 0 | 0 | 0 | 0 | 0 |
 | Repeat | unaided | Add | 4 | 2 | 1 | 1 | 0 | 0 |
 
+### Which unaided teacher answers did the two-pass system preserve?
+
+The 120B teacher receives the same bare questions and up to 768 tokens. The student has the same draft budget and up to two extra tokens on eligible reviews. Neither receives tools or a worked calculation. The original and edited reviewers both start from the same draft. Losses count teacher successes missed. Additions count successful replies unique to the student.
+
+| Set | Student | Teacher /400 | Teacher pairs /200 | Lost | Added | Pairs lost | Pairs added |
+|---|---|---:|---:|---:|---:|---:|---:|
+| First | Draft | 400 | 200 | 393 | 0 | 200 | 0 |
+| First | Original | 400 | 200 | 393 | 0 | 200 | 0 |
+| First | Edited | 400 | 200 | 387 | 0 | 197 | 0 |
+| Repeat | Draft | 400 | 200 | 396 | 0 | 199 | 0 |
+| Repeat | Original | 400 | 200 | 396 | 0 | 199 | 0 |
+| Repeat | Edited | 400 | 200 | 398 | 0 | 199 | 0 |
+
 ## Can a fitted change to the incoming state replace the wider input?
 
 This [weight test](ACTIVATIONS.md#can-we-learn-the-wider-input-at-layer-21) changes the gate and up matrices in layer 21, then runs all positions with the small model's own activations. The training examples are shared with the earlier probes. The 400 test questions are new. Each includes the calculation and earlier digits. Restoring one wider block adds 37,781,504 parameters including its adapter. These edits run in memory and have no standalone evaluation yet.
@@ -6324,6 +6345,27 @@ Same changes depth only. Cross changes both depth and operation. Center shifts t
 | 25 | Wider output | 396 / 197 | 393 / 195 | 392 / 194 | 392 / 195 |
 | 25 | Small input | 165 / 37 | 59 / 3 | 54 / 3 | 54 / 2 |
 | 25 | Small output | 164 / 41 | 47 / 4 | 56 / 6 | 42 / 0 |
+
+## Can we read both inputs to the last operation?
+
+We used 400 calibration questions and held out each of two calculation lengths in turn. Each length includes all 100 combinations of subtotal and signed operand digits once per operation. We fit three linear classifiers to the same activations entering each down projection in the 1.71B model. They predict the units digits of the subtotal, the signed final operand and the answer. The supplied work explicitly includes both numbers. It ends just before the result.
+
+Each score counts successes out of 400. Both means the two input predictions were correct together. The external sum adds them modulo ten, so errors can cancel. The control permutes subtotal classes before addition and leaves one of ten digits unchanged. The model receives no credit for these probes or the addition.
+
+| Layer | Input | Subtotal | Signed operand | Both | Direct answer | External sum | Permuted sum |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 21 | Question | 47 | 61 | 8 | 33 | 35 | 43 |
+| 21 | With calculation | 259 | 361 | 243 | 74 | 248 | 40 |
+| 21 | Also earlier digits | 393 | 372 | 368 | 179 | 368 | 39 |
+| 23 | Question | 42 | 59 | 4 | 37 | 33 | 40 |
+| 23 | With calculation | 258 | 354 | 242 | 84 | 246 | 46 |
+| 23 | Also earlier digits | 388 | 369 | 361 | 158 | 361 | 42 |
+| 24 | Question | 42 | 60 | 6 | 38 | 41 | 40 |
+| 24 | With calculation | 224 | 329 | 195 | 77 | 202 | 49 |
+| 24 | Also earlier digits | 368 | 368 | 341 | 164 | 341 | 40 |
+| 25 | Question | 41 | 51 | 3 | 40 | 38 | 45 |
+| 25 | With calculation | 238 | 347 | 216 | 84 | 222 | 48 |
+| 25 | Also earlier digits | 376 | 372 | 351 | 171 | 351 | 40 |
 
 ## Which arithmetic changes can the model follow unaided?
 

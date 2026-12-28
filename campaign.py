@@ -198,11 +198,13 @@ def order_followups(early_layouts, trimmed):
     import digit_edit
     import digit_export
     import digit_geometry
+    import digit_parts
     import digit_read
     import digit_review
     import digit_route
     import digit_sort
     import digit_teacher
+    import digit_truncated
     import digit_unaided
     import display_trial as display
     import down_lora
@@ -427,6 +429,7 @@ def order_followups(early_layouts, trimmed):
             yield digit_read.job()
             yield digit_geometry.job()
             yield digit_center.job()
+            yield digit_parts.job()
             yield digit_edit.job()
             main_fit = next(digit_runs)
             yield from main_fit[:3]
@@ -442,6 +445,7 @@ def order_followups(early_layouts, trimmed):
             yield lift_intact.job()
             yield from state_tools.jobs("direct", lift_intact.FILES)
             yield digit_export.job()
+            yield digit_truncated.job()
             yield from digit_completion.trials(digit_export.FILES)
             yield from state_tools.jobs("direct", digit_export.FILES)
             yield from layer_reserve.jobs(lift_intact.PRIMARY)

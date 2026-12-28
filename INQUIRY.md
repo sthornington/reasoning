@@ -18,6 +18,8 @@ The random-site update answered one reading question correctly. The intact stude
 
 We [transferred the learned update to the intact quantized model](reports/cognition.md#can-the-intact-student-inherit-tool-use-from-the-cut) by putting its input weights back in their original channel positions. We checked every retained channel against the original file. The 1,858,489,248-byte base stays unchanged. Each adapter adds 4,796,096 bytes. The combined deployment occupies 1,863,285,344 bytes. In this experiment we are accepting a larger student to find out whether better reasoning and useful tool behavior can coexist.
 
+In the [first CPU test](reports/cognition.md#does-the-cpu-run-agree-with-the-gpu-run), the intact model with the transferred update started correctly on 26 of 72 decisions and completed eight. Five of the eight were among the teacher's 27 successes. The model answered 10 of 24 reading controls correctly, including seven of the teacher's 18. We are checking the unedited file in the same runtime.
+
 ## Can we repair a prediction without supplying the right digit?
 
 **Yes, under controlled conditions.** Using 400 training examples, we [fitted four existing rank-eight adapters](reports/cognition.md#can-the-four-layers-use-an-answer-signal-learned-from-training-alone) to approximate how the 2.69B model responds to each final digit. We used the previous activation map to choose layers 21, 23, 24 and 25. Each test question ran independently. No wider model, target digit or second version of the problem was available to guide the student.
@@ -73,6 +75,8 @@ We developed the rule on the first set and kept it fixed for 400 fresh questions
 
 **Unaided, it fixed seven answers and spoiled one on the first set. On the repeat it fixed none and spoiled two.** It changed 246 drafts in that repeat. The low number of correct answers leaves considerable uncertainty about the effect. We have no reproducible evidence that review helps the student work out the answer independently.
 
+**The [120B teacher solved all 800 questions unaided](reports/cognition.md#which-unaided-teacher-answers-did-the-two-pass-system-preserve).** The 1.71B student solved 11 before review and 15 after. It lost 785 teacher answers and 396 of 400 complete pairs after review. Both models had up to 768 tokens for the initial answer. Review added up to two tokens. The questions use two arithmetic templates, so the result measures a specific failure on these calculations.
+
 The second pass takes up to two more tokens per eligible answer and requires a second adapter. On the unaided repeat, batched model calls took 17.7 seconds for the drafts and 24.3 including review. Loading and switching adapters took additional time. The local files total 1,068,030,240 bytes. The second pass has only been tested on numerical questions.
 
 ## Where does the answer become readable?
@@ -90,6 +94,18 @@ These counts are out of 400. Guessing averages 40. With the earlier digits suppl
 **The classifier and the student do different jobs.** The classifier chooses among ten digits and receives separate supervision. The model chooses from its entire vocabulary. Given the same prefix, the wider model produced 396 correct digits and the smaller model produced 94. The difference between 218 and 94 does not tell us how many complete answers we can recover.
 
 The probe measures the input to the feed-forward down projection. Many computations occur between those measurements in neighboring layers, including attention and the interaction between feed-forward branches. The jump identifies where to intervene. It does not establish which weights caused it. Both depths share the same model files and templates.
+
+## Can the student still represent both numbers?
+
+**When the worked calculation explicitly gave both numbers, we could often recover them together even when a direct answer probe struggled.** We [tested three linear probes](reports/cognition.md#can-we-read-both-inputs-to-the-last-operation) on the smaller model's saved activations. We trained on one calculation length and tested on the other in both directions. These are 400 calibration examples reused for diagnosis. The table shows layer 21. The same ordering held at layers 23, 24 and 25 with the work supplied.
+
+| Input | Both component digits right /400 | Answer digit read directly /400 | External sum /400 | Permuted sum /400 |
+|---|---:|---:|---:|---:|
+| Question | 8 | 33 | 35 | 43 |
+| With calculation | 243 | 74 | 248 | 40 |
+| Also earlier answer digits | 368 | 179 | 368 | 39 |
+
+The external sum adds the predicted units digits of the subtotal and signed operand modulo ten. Two errors can cancel, as they did five times with the calculation alone. Relabeling the subtotal digits at random removed the advantage. With only the question, none of the answer scores beat the chance expectation of 40. This experiment distinguishes retaining the supplied inputs from producing their result. It cannot tell us whether the model itself uses the features the probes found.
 
 ## How do the state and weights interact at layer 21?
 
