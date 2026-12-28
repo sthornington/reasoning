@@ -42,6 +42,7 @@ def report():
     import paired_stream
     import parcel_report
     import preserve_report
+    import projection_exchange_report
     import reasoned_action
     import refit_deliberation
     import refit_report
@@ -224,6 +225,7 @@ def report():
         + cutoff_report.report()
         + evidence_live.report()
         + refit_report.report()
+        + projection_exchange_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()

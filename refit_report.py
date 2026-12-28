@@ -70,27 +70,80 @@ def across_widths():
     ]
 
 
-def retention():
+def changes(rows, previous, teacher):
+    """Account for every answer pair solved by both the cut and the reference."""
+    if not rows or len(rows) % 2:
+        raise ValueError("Missing answer partner")
+    prior = [
+        b["correct"] and c["correct"]
+        for a, b, c in zip(rows, previous, teacher, strict=True)
+        if a["uid"] == b["uid"] == c["uid"]
+    ]
+    if len(prior) != len(rows):
+        raise ValueError("Unmatched answer panel")
+    counts = [0] * 4
+    for i, (a, b) in enumerate(zip(rows[::2], rows[1::2], strict=True)):
+        if prior[2 * i] and prior[2 * i + 1]:
+            if not (a["done"] and b["done"]):
+                counts[3] += 1
+            elif a["correct"] and b["correct"]:
+                counts[0] += 1
+            elif a["pred"].casefold() == b["pred"].casefold():
+                counts[1] += 1
+            else:
+                counts[2] += 1
+    return counts
+
+
+def retention(keys=r.keys):
     import writer_unaided as ua
 
-    rows = []
+    rows, lost = [], []
     for panel, bench in ua.PANELS.items():
         if not bench.marker("teacher").exists():
             continue
         ref = ua.checked("teacher", panel)
+        reference = read(bench.marker("teacher"))["rows"]
+        cases = ua.r.live.fresh() if panel == "main" else ua.r.panel()[0]
+        if any(
+            a.answer.casefold() == b.answer.casefold()
+            for a, b in zip(cases[::2], cases[1::2], strict=True)
+        ):
+            raise ValueError("Expected different answers")
         teacher = ref["pairs"], ref["wins"], ref["groups"]
         for width in (24, 14):
             base = r.pg.base(width)
-            complete = [k for k in r.keys(width) if bench.marker(k).exists()]
+            complete = [k for k in keys(width) if bench.marker(k).exists()]
             if not complete or not bench.marker(base).exists():
                 continue
             for k in (base, *complete):
-                result = ua.summary(read(bench.marker(k)), bench.spec(k), panel)
+                doc = read(bench.marker(k))
+                result = ua.summary(doc, bench.spec(k), panel)
                 if k == base:
                     start = result
+                    original = doc["rows"]
                 prior = start["pairs"], start["wins"]
                 trial = result["pairs"], result["wins"]
                 gains = r.t.teacher_counts(teacher, prior, trial)
+                counts = changes(doc["rows"], original, reference)
+                if sum(counts[1:]) != gains[1] or sum(counts) != len(
+                    prior[0] & teacher[0]
+                ):
+                    raise ValueError("Losses do not reconcile with retained pairs")
+                states = [state for _, items in doc["calls"] for _, state in items][
+                    : len(cases)
+                ]
+                lost.append(
+                    row(
+                        panel.capitalize(),
+                        r.t.FILES[k],
+                        len(cases),
+                        states.count("limit"),
+                        states.count("early"),
+                        sum(counts),
+                        *counts,
+                    )
+                )
                 rows.append(
                     row(
                         panel.capitalize(),
@@ -112,6 +165,12 @@ def retention():
         "| Panel | File | Singles | Pairs | Kept | Gained | Lost | Net | Interval | Grid | Other | Games |",
         "|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|",
         *rows,
+        "",
+        "Each pair requires two different answers. Limit counts questions reaching the end of the work allowance without closing it. Early counts questions ending with a stop token before closing the work. In both cases the student receives a separate final answer request. Prior counts pairs solved by both the original cut and the 120B teacher. The last four columns divide just those pairs into retained successes and three types of loss.",
+        "",
+        "| Panel | File | Questions | Limit | Early | Prior | Retained | Same reply twice | Different replies with errors | Incomplete |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *lost,
         "",
     ]
 

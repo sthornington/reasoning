@@ -114,3 +114,41 @@ class Exchange(unittest.TestCase):
             prompts = {q.prompt for q in s.fresh(seed)}
             self.assertFalse(used & prompts)
             used.update(prompts)
+
+    def test_lost_answers_are_partitioned_and_ids_match(self):
+        import refit_report
+
+        def sample(i, text, correct):
+            return {"uid": str(i), "pred": text, "done": bool(text), "correct": correct}
+
+        prior = [sample(i, str(i), True) for i in range(10)]
+        teacher = prior.copy()
+        teacher[8] = sample(8, "wrong", False)
+        after = prior.copy()
+        after[3] = sample(3, "2", False)
+        after[4] = sample(4, "wrong", False)
+        after[6] = sample(6, "", False)
+        after[8] = sample(8, "", False)
+        self.assertEqual(refit_report.changes(after, prior, teacher), [1, 1, 1, 1])
+        self.assertRaises(ValueError, refit_report.changes, after, prior, teacher[::-1])
+
+    def test_report_keeps_the_discovery_choices(self):
+        import projection_exchange_report as rep
+
+        def panel(special):
+            return {
+                "energy": [4] * 32,
+                "cut": [4] * 32,
+                "layers": {
+                    str(i): [[1 if i == special else 4] * 32, [4] * 32]
+                    for i in range(26)
+                },
+            }
+
+        rows = rep.matched_scores(panel(3), panel(4))
+        self.assertEqual(
+            rows[:2], [[3, "Selected", 0.25, 0, 0, 0], [0, "Quiet", 0, 0, 0, 0]]
+        )
+        self.assertEqual(
+            rep.reduction(panel(3), [4] * 32, [1] * 32), [32, 0.5, 0.5, 0.5]
+        )

@@ -1,0 +1,125 @@
+"""Separate a successful intervention from a useful physical file."""
+
+import month_progress as mp
+import preserve_report as pr
+import projection_exchange as x
+import refit_report as refit
+from followups import row
+from width_study import read
+
+
+def matched_scores(first, second):
+    picked, controls = x.select(first)
+    output = []
+    for a, b in zip(picked, controls, strict=True):
+        for i, label in ((a, "Selected"), (b, "Quiet")):
+            own, other = second["layers"][str(i)]
+            gain = x.error(second, second["cut"]) - x.error(second, own)
+            contrast = (x.error(second, other) - x.error(second, own)) / 2
+            output.append(
+                [i, label, x.score(first, i), gain, contrast, min(gain, contrast)]
+            )
+    return output
+
+
+def reduction(panel, baseline, after):
+    energy = panel["energy"]
+    return x.t.contrast((baseline, energy), (after, energy))
+
+
+def report():
+    individual, deploy, tests, behavior, costs = [], [], [], [], []
+    files = ["teacher"]
+    for n in x.t.WIDTHS:
+        if not x.marker(n).exists():
+            continue
+        variants = x.keys(n)
+        cfg = x.checked(variants[0])
+        results = read(x.marker(n))["results"]
+        first, second = results["discover"], results["repeat"]
+        metrics = results["files"]
+        base, fit, _ = x.sources(n)
+        for i, label, *values in matched_scores(first, second):
+            individual.append(
+                row(x.t.WIDTHS[n], i, label, *(f"{v:+.5f}" for v in values))
+            )
+        for key in (base, fit, *variants):
+            item = metrics[key]
+            where = (
+                ", ".join(map(str, item["layers"]))
+                if "layers" in item
+                else ("All" if key == fit else "None")
+            )
+            deploy.append(
+                row(
+                    x.t.FILES[key],
+                    where,
+                    f"{cfg['parameters']:,}",
+                    f"{cfg['bytes']:,}",
+                    f"{x.error(second, item['losses']):.5f}",
+                )
+            )
+            if key != variants[0]:
+                wins, delta, low, high = reduction(
+                    second, item["losses"], metrics[variants[0]]["losses"]
+                )
+                tests.append(
+                    row(
+                        x.t.FILES[key],
+                        wins,
+                        f"{delta:+.5f}",
+                        f"{low:+.5f} to {high:+.5f}",
+                    )
+                )
+        arms = [base, *variants]
+        files.extend(arms)
+        part, amount = mp.comparisons(base, arms)
+        behavior += part
+        costs += amount
+    if not individual:
+        return []
+    out = [
+        "### Can paired activation exchanges choose which refitted layers to keep?",
+        "",
+        "The [selection rule](ACTIVATIONS.md#can-paired-activation-exchanges-choose-which-refitted-layers-to-keep) uses 16 new pairs for discovery, then tests the selected and quiet layers on 32 other pairs. For every question we compare its response to the changed premise with the response of the intact 3.22B student. The internal error E uses the final normalized hidden state at the last prompt token. It divides the norm of the difference from that target by the norm of the target. The model sees no supplied calculation or answer prefix.",
+        "",
+        "Each row changes one layer. Gain is the reduction in E from adding the refitted projection's correction. Exchange is half the increase in E when each question receives its partner's correction instead. The smaller of those two quantities is the score. Discovery and Repeat give the scores on separate panels. A positive score requires that the repair helps and that exchanging the correction makes the result worse.",
+        "",
+        "| Width | Layer | Choice | Discovery | Repeat gain | Repeat exchange | Repeat score |",
+        "|---|---:|---|---:|---:|---:|---:|",
+        *individual,
+        "",
+        "We copied whole packed down projections into the cut, verified every other byte and reloaded the files. The repack control repeats quantization on the selected layers without fitting. The complete refit replaces all 26 projections. Lower E is better.",
+        "",
+        "| File | Layers changed | Parameters | Bytes | Repeat E |",
+        "|---|---|---:|---:|---:|",
+        *deploy,
+        "",
+        "The next table subtracts the selected file's E from the listed file's E. Positive values favor selection. The descriptive intervals use 2,000 matched resamples within task and difficulty. Pairs counts individual reductions in squared error.",
+        "",
+        "| Comparator | Pairs /32 | Reduction | 95% interval |",
+        "|---|---:|---:|---:|",
+        *tests,
+        "",
+    ]
+    if behavior:
+        out += [
+            *refit.retention(x.keys),
+            "Autonomous deployments use neither paired activations nor a second model. The reference for successful decisions is the 120B teacher. Done requires the correct answer and the shortest permitted sequence of calls on 120 independent searches. Reading supplies the evidence in full.",
+            "",
+            "| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |",
+            "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *pr.actions(files),
+            "",
+            "Gains and losses refer to the same teacher successes before and after each edit. All lost also counts regressions on tasks the teacher missed. The baseline is the local cut at the corresponding width.",
+            "",
+            "| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *behavior,
+            "",
+            "| Panel | File | Runtime buffers MiB | Total batch seconds |",
+            "|---|---|---:|---:|",
+            *costs,
+            "",
+        ]
+    return out

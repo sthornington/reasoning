@@ -11189,8 +11189,19 @@ The [unaided replication](ACTIVATIONS.md#does-the-grid-improvement-survive-a-sec
 |---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
 | Main | 2.69B, local only | 53 | 17 | 16 | 0 | 0 | +0 | +0 to +0 | 8 | 8 | 0 |
 | Main | 2.69B, fit on intact states | 64 | 21 | 19 | 10 | 7 | +3 | -5 to +10 | 13 | 6 | 0 |
+| Main | 2.69B, fit on repaired states | 40 | 5 | 3 | 1 | 14 | -13 | -20 to -6 | 3 | 0 | 0 |
 | Repeat | 2.69B, local only | 25 | 9 | 8 | 0 | 0 | +0 | +0 to +0 | 6 | 2 | 0 |
 | Repeat | 2.69B, fit on intact states | 27 | 6 | 5 | 1 | 4 | -3 | -7 to +1 | 4 | 1 | 0 |
+
+Each pair requires two different answers. Limit counts questions reaching the end of the work allowance without closing it. Early counts questions ending with a stop token before closing the work. In both cases the student receives a separate final answer request. Prior counts pairs solved by both the original cut and the 120B teacher. The last four columns divide just those pairs into retained successes and three types of loss.
+
+| Panel | File | Questions | Limit | Early | Prior | Retained | Same reply twice | Different replies with errors | Incomplete |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Main | 2.69B, local only | 224 | 175 | 0 | 16 | 16 | 0 | 0 | 0 |
+| Main | 2.69B, fit on intact states | 224 | 185 | 0 | 16 | 9 | 3 | 4 | 0 |
+| Main | 2.69B, fit on repaired states | 224 | 209 | 0 | 16 | 2 | 4 | 10 | 0 |
+| Repeat | 2.69B, local only | 112 | 94 | 0 | 8 | 8 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on intact states | 112 | 89 | 0 | 8 | 4 | 4 | 0 | 0 |
 
 Independent searches require a correct decision with the shortest permitted tool sequence. First actions cover 120 search tasks. Reading supplies the records on 24 other tasks.
 
@@ -11209,6 +11220,7 @@ Independent searches require a correct decision with the shortest permitted tool
 | 768 | 2.08B, local only | 0 | 0 | 0 | 74 | 46 | 0 | 0 | 0 | 0 |
 | 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
 | 768 | 2.69B, fit on intact states | 5 | 1 | 24 | 3 | 87 | 3 | 0 | 0 | 9 |
+| 768 | 2.69B, fit on repaired states | 0 | 0 | 19 | 11 | 90 | 0 | 0 | 0 | 10 |
 
 Gained and lost track individual 120B successes. All lost also includes regressions on tasks the teacher missed. Unaided reasoning requires complete generated answers. Pending runs are omitted.
 
@@ -11278,6 +11290,10 @@ Relative to 2.69B, local only.
 | Tools 768 | 2.69B, fit on intact states | Correct month, misleading | 24 | 3 | 3 | 21 | 3 | 0 | 0 |
 | Tools 768 | 2.69B, fit on intact states | Complete searches | 117 | 0 | 0 | 117 | 0 | 0 | 0 |
 | Tools 768 | 2.69B, fit on intact states | Reading | 24 | 9 | 9 | 15 | 8 | 2 | 2 |
+| Tools 768 | 2.69B, fit on repaired states | Correct month, no observation | 24 | 0 | 0 | 24 | 0 | 3 | 3 |
+| Tools 768 | 2.69B, fit on repaired states | Correct month, misleading | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, fit on repaired states | Complete searches | 117 | 0 | 0 | 117 | 0 | 0 | 0 |
+| Tools 768 | 2.69B, fit on repaired states | Reading | 24 | 10 | 10 | 14 | 10 | 3 | 3 |
 | Main | 2.69B, local only | All pairs | 95 | 17 | 16 | 79 | 0 | 0 | 0 |
 | Main | 2.69B, local only | balance | 16 | 2 | 2 | 14 | 0 | 0 | 0 |
 | Main | 2.69B, local only | order | 16 | 1 | 1 | 15 | 0 | 0 | 0 |
@@ -11296,6 +11312,15 @@ Relative to 2.69B, local only.
 | Main | 2.69B, fit on intact states | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Main | 2.69B, fit on intact states | rule | 3 | 4 | 2 | 1 | 1 | 0 | 0 |
 | Main | 2.69B, fit on intact states | Games | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Main | 2.69B, fit on repaired states | All pairs | 95 | 5 | 3 | 92 | 1 | 14 | 14 |
+| Main | 2.69B, fit on repaired states | balance | 16 | 0 | 0 | 16 | 0 | 2 | 2 |
+| Main | 2.69B, fit on repaired states | order | 16 | 0 | 0 | 16 | 0 | 1 | 1 |
+| Main | 2.69B, fit on repaired states | grid | 16 | 3 | 3 | 13 | 1 | 6 | 6 |
+| Main | 2.69B, fit on repaired states | evidence | 16 | 0 | 0 | 16 | 0 | 4 | 4 |
+| Main | 2.69B, fit on repaired states | logic | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, fit on repaired states | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, fit on repaired states | rule | 3 | 2 | 0 | 3 | 0 | 1 | 1 |
+| Main | 2.69B, fit on repaired states | Games | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
 | Repeat | 2.69B, local only | All pairs | 48 | 9 | 8 | 40 | 0 | 0 | 0 |
 | Repeat | 2.69B, local only | balance | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
 | Repeat | 2.69B, local only | order | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
@@ -11344,8 +11369,10 @@ Relative to 2.69B, repack only.
 | Tools 24 | 2.69B, fit on repaired states | 3,407.9 | 5.5 |
 | Tools 768 | 2.69B, local only | 3,407.9 | 312.2 |
 | Tools 768 | 2.69B, fit on intact states | 3,407.9 | 301.5 |
+| Tools 768 | 2.69B, fit on repaired states | 3,407.9 | 277.6 |
 | Main | 2.69B, local only | 3,407.9 | 334.0 |
 | Main | 2.69B, fit on intact states | 3,407.9 | 323.0 |
+| Main | 2.69B, fit on repaired states | 3,407.9 | 303.0 |
 | Repeat | 2.69B, local only | 3,407.9 | 172.6 |
 | Repeat | 2.69B, fit on intact states | 3,407.9 | 168.5 |
 
