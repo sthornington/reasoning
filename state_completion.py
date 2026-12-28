@@ -45,6 +45,48 @@ def cached():
     return rows
 
 
+def audit(rows):
+    """Compare the first differing token pair at each position in the task."""
+
+    def changed(a, b):
+        for left, right in zip(a, b):
+            if left != right:
+                return left, right
+        raise ValueError("No distinguishing token")
+
+    result = []
+    for left, right in zip(rows[::2], rows[1::2], strict=True):
+        question, work, answer = (
+            changed(a, b) for a, b in zip(left, right, strict=True)
+        )
+        result.append(
+            (question == work, question == answer, not set(question) & set(answer))
+        )
+    return result
+
+
+def audit_report():
+    from followups import row
+
+    if not INPUTS.exists():
+        return []
+    flags = audit(cached())
+    if len(flags) != 64:
+        raise ValueError("Unexpected probe size")
+    lines = [
+        "### Could copying the changed input pass the token check?",
+        "",
+        "For each pair compare the first two unequal tokens in the two questions, then in the reference calculations and then in the final answers. Same means the two token IDs agree with the question in the same order. Neither means both changed answer tokens are different from both changed question tokens. These are properties of the test data. They do not establish what algorithm the model uses.",
+        "",
+        "| Operation | Pairs | Work same | Answer same | Answer uses neither |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for i, name in enumerate(("Arithmetic", "Order", "Coordinate", "Correction")):
+        group = [v for j, v in enumerate(flags) if (j // 4) % 4 == i]
+        lines.append(row(name, len(group), *(sum(v) for v in zip(*group, strict=True))))
+    return [*lines, ""]
+
+
 def prompts(rows, mode):
     if mode not in MODES:
         raise ValueError("Unknown condition")

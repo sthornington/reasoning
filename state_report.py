@@ -91,6 +91,7 @@ def report():
             continue
         lines += tool_table(mode, limit)
     lines += state_trace.report()
+    lines += state_completion.audit_report()
     lines += state_completion.report()
     lines += composition() + contrast_report() + gate_report.report() + overlap()
     return lines

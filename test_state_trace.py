@@ -93,3 +93,13 @@ class Trace(unittest.TestCase):
             self.rows[0][0].append(0)
             c.write(c.INPUTS, self.rows)
             self.assertRaises(ValueError, c.cached)
+
+    def test_copy_audit_compares_order_and_overlap(self):
+        import state_completion as c
+
+        self.assertEqual(c.audit(self.rows), [(False, False, True)])
+        rows = [([3, 4], [1, 4], [4]), ([3, 7], [1, 7], [7])]
+        self.assertEqual(c.audit(rows), [(True, True, False)])
+        rows[1][2][0] = 8
+        self.assertEqual(c.audit(rows), [(True, False, False)])
+        self.assertRaises(ValueError, c.audit, rows[:1])

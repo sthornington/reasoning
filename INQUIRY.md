@@ -1,12 +1,18 @@
 # Can the student conserve reasoning and tool use?
 
-The 2.69B and 1.71B students both passed all 32 checks of a single calculation token. Working on their own, they solved 22 and one of 112 reasoning pairs respectively. The 120B teacher solved 95 and won all 24 games. Both students lost every game.
+Copying the changed input would pass all 64 single-token calculation checks. Given the full calculation, the 2.69B student matched both exact answers on 59 of 64 pairs and the 1.71B student on one. Working on their own in a separate test, they solved 22 and one of 112 reasoning pairs respectively. The 120B teacher solved 95 and won all 24 games. Both students lost every game.
+
+## What did the perfect token score actually measure?
+
+**The first differing token was always a copyable input.** An [audit of the tokenized pairs](reports/cognition.md#could-copying-the-changed-input-pass-the-token-check) found the same change in the question and the reference work on all 64 pairs, across four operations. Both models scored 64 of 64. We originally put too much weight on that result. A model can pass by retrieving a changed operand, rank or corrected value without computing its consequence.
+
+On 60 of the 64 pairs the two changed answer tokens shared neither of the two changed question tokens. The final answer is a better place to test what survived. Even that can sometimes be copied from elsewhere in the problem. We keep complete trajectories, new problem types, games and live tool use as separate tests.
 
 ## Can the student use a calculation it cannot produce?
 
 **The 2.69B worked model could often finish a calculation that it could not reproduce. This ability largely disappeared at 1.71B.** We [checked the same questions at several points](reports/cognition.md#where-does-the-calculation-first-go-wrong) and repeated the test with 32 new pairs. Each score requires both questions of a pair to pass. Each model has one training run per condition.
 
-| Worked model | Set | Key token given the prefix | Entire calculation | Entire path through answer | Answer given the calculation | Switched with exchanged work |
+| Worked model | Set | Copyable token given the prefix | Entire calculation | Entire path through answer | Answer given the calculation | Switched with exchanged work |
 |---|---|---:|---:|---:|---:|---:|
 | 2.69B | Original | 32 | 12 | 12 | 30 | 28 |
 | 2.69B | New | 32 | 13 | 11 | 29 | 25 |

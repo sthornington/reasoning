@@ -5845,6 +5845,17 @@ The replication set has eight pairs per operation. These are the two worked fits
 | 1.71B, trained steps | Coordinate | 8 | 0 | 0 | 0 | 1 | 1 |
 | 1.71B, trained steps | Correction | 8 | 4 | 0 | 0 | 0 | 0 |
 
+### Could copying the changed input pass the token check?
+
+For each pair compare the first two unequal tokens in the two questions, then in the reference calculations and then in the final answers. Same means the two token IDs agree with the question in the same order. Neither means both changed answer tokens are different from both changed question tokens. These are properties of the test data. They do not establish what algorithm the model uses.
+
+| Operation | Pairs | Work same | Answer same | Answer uses neither |
+|---|---:|---:|---:|---:|
+| Arithmetic | 16 | 16 | 0 | 14 |
+| Order | 16 | 16 | 0 | 16 |
+| Coordinate | 16 | 16 | 2 | 14 |
+| Correction | 16 | 16 | 0 | 16 |
+
 ## Can we combine two learned tool policies at fixed rank?
 
 We [swapped down-projection updates](ACTIVATIONS.md#can-we-combine-two-adapters-without-increasing-rank) from the answers-only fit into the worked fit, one layer at a time. Six layers were selected using only the discovery margins. The controls use six random layers, the six with the smallest changes or a rank-eight approximation to the mean update across all layers. All files match one parent in bytes. Reloaded factors exactly reproduced the intervention logits on both panels, and undoing each joint edit restored the base logits.
