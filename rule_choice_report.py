@@ -1,6 +1,7 @@
 """Aggregate response projections, prompt sensitivity and teacher overlap."""
 
 import random
+import re
 from statistics import mean
 
 import choice_response as x
@@ -78,16 +79,56 @@ def outcomes(hits):
     ]
 
 
+def formats(doc):
+    """Separate recognizably different response types from getting either task right."""
+    from rule_names import roles
+
+    hits = set()
+    qs = c.panel()[0]
+    for q, reply in zip(qs, doc["rows"], strict=True):
+        if not reply["done"]:
+            continue
+        text = reply["pred"].strip()
+        if q.domain in ("card", "reading"):
+            match = c.g.e.parse(text, True, c.g.book)[0] in ("web", "answer", "facts")
+        elif q.domain == "logic":
+            index = int(q.uid.split("-")[1])
+            match = text in roles(qs[index * 2 + 1].prompt)
+        elif q.domain == "riddle":
+            match = re.fullmatch("[a-z]{3}", text)
+        else:
+            raise ValueError("Unexpected task")
+        if match:
+            hits.add(q.uid)
+    return outcomes(hits)
+
+
 def results():
     if not c.marker("teacher").exists():
         return []
     data = {}
     costs = []
+    shapes = []
     for k in c.FILES:
         if not c.marker(k).exists():
             continue
         doc, hits = c.checked(k)
         data[k] = outcomes(hits)
+        for label, (domains, pairs), (_, solved) in zip(
+            DISPLAY, formats(doc), data[k], strict=True
+        ):
+            if not solved <= pairs:
+                raise ValueError("Correct response with invalid form")
+            shapes.append(
+                row(
+                    b.r.MODELS[k],
+                    label,
+                    len(domains[0] | domains[1]),
+                    len(domains[2] | domains[3]),
+                    len(pairs),
+                    len(solved),
+                )
+            )
         costs.append(
             row(
                 b.r.MODELS[k],
@@ -132,12 +173,20 @@ def results():
         )
         lines.extend(
             [
-                f"Across both orders the rank-seven fit gained {len(a - z)} complete pairs and lost {len(z - a)} relative to the rank-seven mean. The net change was {net:+d} with a 95% interval of {lo:+d} to {hi:+d} resampling the twelve families. {up} families improved and {down} declined.",
+                f"Across both orders the rank-seven fit solved {len(a - z)} of the pairs the rank-seven mean missed, and missed {len(z - a)} that the mean solved. The net change was {net:+d} with a 95% interval of {lo:+d} to {hi:+d} resampling the twelve families. Of those families, {up} improved and {down} declined.",
                 "",
             ]
         )
     return [
         *lines,
+        "### Does the model switch reply formats?",
+        "",
+        "This exploratory breakdown was added after seeing the short teacher results. A record reply must parse as a valid action, including an unnecessary call or a wrong decision. A puzzle reply must name a candidate or give three lowercase letters, as appropriate. Incomplete replies fail. Both formats counts pairs that meet both requirements. Correct also requires both exact answers. All columns count out of 48.",
+        "",
+        "| File | Display | Record format | Puzzle format | Both formats | Correct |",
+        "|---|---|---:|---:|---:|---:|",
+        *shapes,
+        "",
         "Seconds cover batched generation excluding model loading. Buffers are the server allocation on the GB10. The teacher uses a different runtime and tokenizer.",
         "",
         "| File | Seconds | Output tokens | Buffers MiB |",

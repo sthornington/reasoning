@@ -12455,6 +12455,8 @@ Right and Wrong count valid web calls to the target month or another available m
 | Activation fit | 144 | 24 | 0 | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Mean response | 144 | 23 | 0 | 16 | 3 | 0 | 0 | 0 | 4 | 1 | 0 |
 | Reversed fit | 144 | 6 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 23 | 0 |
+| Rank four activation fit | 144 | 24 | 0 | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Rank four mean | 144 | 23 | 0 | 16 | 4 | 0 | 0 | 0 | 3 | 1 | 0 |
 
 For the rule adapters and their recipient, count responses beginning with the two-token web verb. Joined counts replies consisting solely of WEB immediately followed by a calendar month without a space. Right month counts the subset with the requested argument. These replies remain invalid in all task scores.
 
@@ -12471,6 +12473,8 @@ For the rule adapters and their recipient, count responses beginning with the tw
 | Activation fit | 24 | 0 | 0 |
 | Mean response | 23 | 0 | 0 |
 | Reversed fit | 6 | 4 | 4 |
+| Rank four activation fit | 24 | 0 | 0 |
+| Rank four mean | 23 | 0 | 0 |
 
 ### Does refitting make the model stop before giving the month?
 
@@ -13556,6 +13560,12 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | First | Reversed fit | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Reversed fit | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Reversed fit | Reading | 12 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Rank four activation fit | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Rank four activation fit | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Rank four activation fit | Reading | 12 | 18 | 11 | 12 | 6 | 1 | 0 | 0 |
+| 24 | First | Rank four mean | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Rank four mean | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Rank four mean | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -13628,6 +13638,12 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | Independent | Reversed fit | Search | 1 | 20 | 10 | 1 | 19 | 0 | 9 | 12 |
 | 24 | Independent | Reversed fit | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Reversed fit | Reading | 16 | 15 | 15 | 14 | 1 | 0 | 1 | 1 |
+| 24 | Independent | Rank four activation fit | Search | 13 | 20 | 10 | 11 | 9 | 2 | 1 | 2 |
+| 24 | Independent | Rank four activation fit | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
+| 24 | Independent | Rank four activation fit | Reading | 16 | 15 | 15 | 14 | 1 | 0 | 1 | 1 |
+| 24 | Independent | Rank four mean | Search | 11 | 20 | 10 | 9 | 11 | 1 | 2 | 3 |
+| 24 | Independent | Rank four mean | Search pairs | 3 | 5 | 3 | 3 | 2 | 1 | 1 | 1 |
+| 24 | Independent | Rank four mean | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -13668,6 +13684,8 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Activation fit | 24 | 20 | 0 | 0 | 0 | 1 |
 | Mean response | 19 | 16 | 1 | 4 | 0 | 0 |
 | Reversed fit | 1 | 1 | 18 | 5 | 0 | 0 |
+| Rank four activation fit | 24 | 20 | 0 | 0 | 0 | 0 |
+| Rank four mean | 20 | 16 | 1 | 3 | 0 | 0 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
 | Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
@@ -13975,6 +13993,84 @@ We measure all four layers on the same unedited inputs at the last prompt token.
 | Rank four mean | Puzzle first | 0.5033 | 0.4998 | 0.2471 | 0.2509 | +0.0035 | +0.0019 | +0.001 to +0.003 |
 | Rank four mean | Both orders | 0.5030 | 0.5001 | 0.2474 | 0.2510 | +0.0029 | +0.0011 | +0.000 to +0.002 |
 
+### Can the deployed file answer either request in the same context?
+
+Each reply gets 24 tokens. Lookup requires a complete first command with the correct month. Read requires a complete answer with the card and measurement when supplied. Logic and Letters require the exact puzzle answer. These scores use strict spelling and case. No lookup counts as a completed research task here.
+
+A pair requires both the record response and puzzle answer. Both orders requires the same success with each item shown first. Teacher, Kept and Lost count paired decisions. Only the puzzle families are new. The catalog appeared in previous experiments.
+
+| File | Display | Lookup /24 | Read /24 | Logic /24 | Letters /24 | Pairs /48 | Teacher | Kept | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | Separate | 16 | 17 | 5 | 0 | 4 | 4 | 4 | 0 |
+| 120B teacher | Common | 12 | 12 | 5 | 0 | 1 | 1 | 1 | 0 |
+| 120B teacher | Record first | 3 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 120B teacher | Puzzle first | 24 | 2 | 6 | 1 | 2 | 2 | 2 | 0 |
+| 120B teacher | Both orders | 3 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| Four fitted projections | Separate | 16 | 17 | 8 | 0 | 7 | 4 | 2 | 2 |
+| Four fitted projections | Common | 3 | 16 | 9 | 0 | 6 | 1 | 1 | 0 |
+| Four fitted projections | Record first | 11 | 13 | 7 | 0 | 3 | 0 | 0 | 0 |
+| Four fitted projections | Puzzle first | 1 | 14 | 9 | 0 | 5 | 2 | 0 | 2 |
+| Four fitted projections | Both orders | 1 | 12 | 7 | 0 | 3 | 0 | 0 | 0 |
+| Activation fit | Separate | 20 | 15 | 7 | 0 | 4 | 4 | 1 | 3 |
+| Activation fit | Common | 8 | 15 | 7 | 1 | 5 | 1 | 0 | 1 |
+| Activation fit | Record first | 11 | 10 | 5 | 0 | 1 | 0 | 0 | 0 |
+| Activation fit | Puzzle first | 3 | 13 | 6 | 0 | 2 | 2 | 0 | 2 |
+| Activation fit | Both orders | 2 | 8 | 3 | 0 | 1 | 0 | 0 | 0 |
+| Mean response | Separate | 16 | 17 | 8 | 0 | 7 | 4 | 1 | 3 |
+| Mean response | Common | 8 | 16 | 5 | 0 | 3 | 1 | 0 | 1 |
+| Mean response | Record first | 9 | 10 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Mean response | Puzzle first | 0 | 13 | 4 | 0 | 2 | 2 | 0 | 2 |
+| Mean response | Both orders | 0 | 7 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Reversed fit | Separate | 0 | 17 | 6 | 0 | 3 | 4 | 0 | 4 |
+| Reversed fit | Common | 3 | 16 | 4 | 0 | 2 | 1 | 0 | 1 |
+| Reversed fit | Record first | 2 | 10 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Reversed fit | Puzzle first | 0 | 13 | 3 | 0 | 1 | 2 | 0 | 2 |
+| Reversed fit | Both orders | 0 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
+
+Across both orders the rank-seven fit solved 1 of the pairs the rank-seven mean missed, and missed 0 that the mean solved. The net change was +1 with a 95% interval of +0 to +3 resampling the twelve families. Of those families, 1 improved and 0 declined.
+
+### Does the model switch reply formats?
+
+This exploratory breakdown was added after seeing the short teacher results. A record reply must parse as a valid action, including an unnecessary call or a wrong decision. A puzzle reply must name a candidate or give three lowercase letters, as appropriate. Incomplete replies fail. Both formats counts pairs that meet both requirements. Correct also requires both exact answers. All columns count out of 48.
+
+| File | Display | Record format | Puzzle format | Both formats | Correct |
+|---|---|---:|---:|---:|---:|
+| 120B teacher | Separate | 41 | 48 | 41 | 4 |
+| 120B teacher | Common | 32 | 44 | 30 | 1 |
+| 120B teacher | Record first | 16 | 44 | 16 | 0 |
+| 120B teacher | Puzzle first | 48 | 48 | 48 | 2 |
+| 120B teacher | Both orders | 16 | 44 | 16 | 0 |
+| Four fitted projections | Separate | 48 | 38 | 38 | 7 |
+| Four fitted projections | Common | 48 | 39 | 39 | 6 |
+| Four fitted projections | Record first | 41 | 41 | 34 | 3 |
+| Four fitted projections | Puzzle first | 34 | 43 | 30 | 5 |
+| Four fitted projections | Both orders | 31 | 39 | 26 | 3 |
+| Activation fit | Separate | 48 | 47 | 47 | 4 |
+| Activation fit | Common | 46 | 45 | 43 | 5 |
+| Activation fit | Record first | 36 | 44 | 32 | 1 |
+| Activation fit | Puzzle first | 44 | 47 | 43 | 2 |
+| Activation fit | Both orders | 33 | 43 | 28 | 1 |
+| Mean response | Separate | 45 | 48 | 45 | 7 |
+| Mean response | Common | 48 | 47 | 47 | 3 |
+| Mean response | Record first | 38 | 46 | 36 | 0 |
+| Mean response | Puzzle first | 45 | 45 | 43 | 2 |
+| Mean response | Both orders | 36 | 44 | 33 | 0 |
+| Reversed fit | Separate | 43 | 47 | 42 | 3 |
+| Reversed fit | Common | 46 | 45 | 43 | 2 |
+| Reversed fit | Record first | 34 | 46 | 32 | 0 |
+| Reversed fit | Puzzle first | 44 | 48 | 44 | 1 |
+| Reversed fit | Both orders | 31 | 46 | 29 | 0 |
+
+Seconds cover batched generation excluding model loading. Buffers are the server allocation on the GB10. The teacher uses a different runtime and tokenizer.
+
+| File | Seconds | Output tokens | Buffers MiB |
+|---|---:|---:|---:|
+| 120B teacher | 90.0 | 2241 | – |
+| Four fitted projections | 21.8 | 2335 | 3,407.9 |
+| Activation fit | 21.8 | 2407 | 3,408.4 |
+| Mean response | 21.8 | 2435 | 3,408.4 |
+| Reversed fit | 21.5 | 2415 | 3,408.4 |
+
 ### Where should the 2.39B model keep more channels?
 
 The [layer allocation study](ACTIVATIONS.md#where-should-we-spend-half-of-the-available-feed-forward-width) combines individually selected, refitted feed-forward layers from two fixed files. One of each pair of adjacent layers has 6,144 channels and the other has 3,584. Each deployment is one local GGUF file. The three intermediate layouts use the local runtime with support for different widths across layers. We have not tested this loader on a Mac.
@@ -14061,6 +14157,14 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Opposite | Read | 11 | 15 | 9 | 6 | 5.2 | 3,256.3 |
 | 24 | Second | Local change | Search | 0 | 20 | 0 | 20 | 4.0 | 3,256.3 |
 | 24 | Second | Local change | Read | 14 | 15 | 13 | 2 | 4.0 | 3,256.3 |
+
+The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the wrong card or with all evidence supplied.
+
+| Tokens | File | Web | Right month | Answer | Other | Wrong card web | Supplied web |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 24 | Selected | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Opposite | 0 | 0 | 9 | 15 | 0 | 0 |
+| 24 | Local change | 0 | 0 | 24 | 0 | 0 | 0 |
 
 ### Does the projection repair transfer to separate students?
 

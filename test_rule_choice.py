@@ -94,6 +94,27 @@ class Choice(unittest.TestCase):
             hits -= {"record-0-0", "puzzle-1-1", "common-3-0"}
             self.assertEqual(report.outcomes(hits)[-1][1], set(range(2, 48)))
 
+    def test_formats_are_only_a_diagnostic(self):
+        cases, _ = fake_panel()
+        outputs = {
+            "logic": "Ben",
+            "riddle": "abc",
+            "card": "NO 123 4",
+            "reading": "NO 123 4",
+        }
+        replies = [{"done": True, "pred": outputs[q.domain]} for q in cases]
+        replies[192]["done"] = False
+        replies[291]["pred"] = "Unknown"
+        replies[201]["pred"] = "ABC"
+        with (
+            patch.object(c, "panel", return_value=(cases, ())),
+            patch("rule_names.roles", return_value=["Ben"]),
+        ):
+            self.assertEqual(
+                report.formats({"rows": replies})[-1][1],
+                set(range(48)) - {0, 1, 4},
+            )
+
     def test_distinguish_gap_from_error(self):
         rows = [[1, 0], [0, 0]] * 192
         with patch.object(c, "panel", return_value=fake_panel()):

@@ -666,7 +666,7 @@ On common inputs from the unedited student, the rank-seven fit's squared error w
 
 All 13 successful searches began with the correct card and a missing measurement. In this group the fit made 24 valid web calls, selected 20 correct months and finished 13 decisions. It solved none of the other 96 searches and missed all 27 teacher searches on the first catalog. Supplied evidence on that first catalog gave 12 correct reading decisions against 14 for the command edit.
 
-The [control files](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) show a tradeoff on the independent catalog. The rank-seven fit retained two more teacher searches than the mean and two fewer teacher reading decisions. The reversed fit completed only one search. All three use identical deployment budgets. These are small counts on previously examined cases.
+The [control files](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) show a tradeoff on the independent catalog. The rank-seven fit retained two more teacher searches than the mean and two fewer teacher reading decisions. The reversed fit completed only one search. Within each rank the fit and mean have identical deployment budgets. These are small counts on previously examined cases.
 
 | File | Searches /120 | Teacher searches /20 | Reading /24 | Teacher reading /15 |
 |---|---:|---:|---:|---:|
@@ -674,6 +674,10 @@ The [control files](reports/cognition.md#do-the-rule-edits-keep-earlier-reasonin
 | Rank-seven fit | 13 | 11 | 15 | 13 |
 | Rank-seven mean | 11 | 9 | 17 | 15 |
 | Reversed fit | 1 | 1 | 16 | 14 |
+| Rank-four fit | 13 | 11 | 16 | 14 |
+| Rank-four mean | 11 | 9 | 17 | 15 |
+
+Reducing the adapter from 516,832 to 295,648 bytes preserved all 13 searches and added one correct reading decision. The two fits took identical actions throughout 138 of 144 episodes. Against its own mean the rank-four fit gained three searches and lost one. Both fits missed all 27 teacher searches on the first catalog. This comparison reuses the same 2.69B student and test cases. The underlying 1.57 GB file is unchanged.
 
 **The short puzzle test did not show an advantage over averaging.** The 120B teacher itself answered 23 of 96 puzzles correctly with 24 tokens, compared with 92 at 768. The following results use the same 24-token limit for every row. Answering both instructions requires two correct answers with the same clues. The two instructions demand different answers.
 
@@ -704,6 +708,21 @@ At the final prompt position we compared the four layer updates on identical une
 | Average over both orders | 0.657 | 0.002 | −0.657 | 0.657 |
 
 The rank-seven fit exceeded its mean control by 0.655 in the paired condition. The 95% interval resampling twelve families was 0.609 to 0.700. The change in system instructions reduced the separation, and including both items reduced it further. A clear effect survived both changes. The rank-four fit had a similar gap but larger errors on the requested puzzle update. This measures routing in the four projections on the original inputs. Whether the deployed student answers both requests correctly is a separate test.
+
+### Did switching the adapter change the answers?
+
+**The internal switch survived, but the fitted student solved only one of 48 pairs in both display orders.** The starting student solved three. We gave each model 24 tokens per reply. Each pair required a correct exhibit response and a correct puzzle answer, repeated with the two items in the opposite order. The exhibit response was a first lookup or an answer from supplied evidence. We did not execute the lookup in this test.
+
+| Model | Both reply formats /48 | Both answers correct /48 |
+|---|---:|---:|
+| 120B teacher | 16 | 0 |
+| Starting 2.69B | 26 | 3 |
+| Rank-seven fit | 28 | 1 |
+| Rank-seven mean | 33 | 0 |
+
+The [reply format check](reports/cognition.md#does-the-model-switch-reply-formats) asks only whether the record reply was a valid action and the puzzle reply named a candidate or gave three lowercase letters. We added this check after seeing the teacher's results. The mean control often switched reply formats despite its nearly constant internal projection. The fit's single extra success over the mean came from one of twelve families. The estimated 95% interval for the difference includes zero.
+
+The [breakdown by display order](reports/cognition.md#can-the-deployed-file-answer-either-request-in-the-same-context) shows a problem with this test as a measure of teacher retention. The teacher requested the right month on 24 of 24 lookups when the puzzle came first, versus 3 of 24 when the record came first. With no complete teacher pairs across both orders, a retention percentage is undefined. We cannot infer that the smaller model reasons better.
 
 ### What must the rule edits preserve?
 
