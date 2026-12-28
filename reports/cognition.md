@@ -12449,6 +12449,9 @@ Right and Wrong count valid web calls to the target month or another available m
 | Rank seven search | 144 | 24 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 22 | 0 |
 | Rank seven low sensitivity | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 1 |
 | Rank seven SVD | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+| Whole command | 144 | 24 | 0 | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Whole command sign control | 144 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+| Search sign control | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
 
 For the rule adapters and their recipient, count responses beginning with the two-token web verb. Joined counts replies consisting solely of WEB immediately followed by a calendar month without a space. Right month counts the subset with the requested argument. These replies remain invalid in all task scores.
 
@@ -12459,6 +12462,9 @@ For the rule adapters and their recipient, count responses beginning with the tw
 | Rank seven search | 24 | 20 | 18 |
 | Rank seven low sensitivity | 1 | 0 | 0 |
 | Rank seven SVD | 1 | 0 | 0 |
+| Whole command | 24 | 0 | 0 |
+| Whole command sign control | 2 | 2 | 2 |
+| Search sign control | 0 | 0 | 0 |
 
 ### Does refitting make the model stop before giving the month?
 
@@ -12786,6 +12792,12 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Rank seven low sensitivity | riddle | 48 | 2 | 0 | 0 | 1 | 0 | 0 |
 | 24 | Rank seven SVD | logic | 48 | 20 | 0 | 0 | 17 | 0 | 10 |
 | 24 | Rank seven SVD | riddle | 48 | 2 | 0 | 0 | 1 | 0 | 0 |
+| 24 | Whole command | logic | 48 | 16 | 0 | 0 | 15 | 0 | 8 |
+| 24 | Whole command | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Whole command sign control | logic | 48 | 16 | 0 | 6 | 0 | 0 | 15 |
+| 24 | Whole command sign control | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Search sign control | logic | 48 | 15 | 0 | 1 | 8 | 0 | 11 |
+| 24 | Search sign control | riddle | 48 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
 | 24 | Gate for one | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 48 | 8 | 0 | 2 | 0 | 0 | 20 |
@@ -12808,6 +12820,14 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Quiet sites | riddle | 48 | 12 | 2 | 3 | 5 | 1 | 1 |
 | 768 | Reversed teaching | logic | 48 | 15 | 1 | 0 | 9 | 0 | 9 |
 | 768 | Reversed teaching | riddle | 48 | 7 | 0 | 0 | 9 | 0 | 7 |
+| 768 | Rank four interaction | logic | 48 | 19 | 2 | 3 | 6 | 0 | 9 |
+| 768 | Rank four interaction | riddle | 48 | 18 | 4 | 7 | 5 | 2 | 0 |
+| 768 | Rank seven search | logic | 48 | 15 | 1 | 3 | 4 | 0 | 11 |
+| 768 | Rank seven search | riddle | 48 | 14 | 3 | 3 | 5 | 1 | 3 |
+| 768 | Whole command | logic | 48 | 13 | 1 | 1 | 6 | 0 | 6 |
+| 768 | Whole command | riddle | 48 | 11 | 1 | 2 | 1 | 0 | 1 |
+| 768 | Whole command sign control | logic | 48 | 15 | 0 | 2 | 2 | 0 | 11 |
+| 768 | Whole command sign control | riddle | 48 | 21 | 7 | 7 | 7 | 2 | 1 |
 
 Kept and missed refer to that budget's teacher successes. Gains and losses compare the student with the four-projection recipient on those same successes.
 
@@ -12839,6 +12859,12 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Rank seven low sensitivity | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rank seven SVD | logic | 19 | 9 | 10 | 4 | 7 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rank seven SVD | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Whole command | logic | 19 | 7 | 12 | 4 | 9 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Whole command | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Whole command sign control | logic | 19 | 10 | 9 | 1 | 3 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Whole command sign control | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Search sign control | logic | 19 | 7 | 12 | 2 | 7 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Search sign control | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 19 | 5 | 14 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
@@ -12859,6 +12885,14 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Quiet sites | riddle | 46 | 12 | 34 | 6 | 15 | 11 | 1 | 10 | 1 | 0 |
 | 768 | Reversed teaching | logic | 46 | 13 | 33 | 9 | 8 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Reversed teaching | riddle | 46 | 7 | 39 | 1 | 15 | 11 | 0 | 11 | 0 | 0 |
+| 768 | Rank four interaction | logic | 46 | 18 | 28 | 10 | 4 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Rank four interaction | riddle | 46 | 18 | 28 | 7 | 10 | 11 | 2 | 9 | 2 | 0 |
+| 768 | Rank seven search | logic | 46 | 15 | 31 | 7 | 4 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Rank seven search | riddle | 46 | 14 | 32 | 5 | 12 | 11 | 1 | 10 | 1 | 0 |
+| 768 | Whole command | logic | 46 | 12 | 34 | 8 | 8 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Whole command | riddle | 46 | 11 | 35 | 2 | 12 | 11 | 0 | 11 | 0 | 0 |
+| 768 | Whole command sign control | logic | 46 | 15 | 31 | 7 | 4 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Whole command sign control | riddle | 46 | 21 | 25 | 10 | 10 | 11 | 2 | 9 | 2 | 0 |
 
 ### Does each rule edit outperform its controls on the same teacher successes?
 
@@ -12904,12 +12938,38 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Rank seven search | Rank seven low sensitivity | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank seven search | Rank seven SVD | logic | 1 | 1 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank seven search | Rank seven SVD | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank seven search | Search sign control | logic | 3 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank seven search | Search sign control | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Whole command | Four fitted projections | logic | 4 | 9 | 0 | 0 | 0 | 0 | – |
+| 24 | Whole command | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Whole command | Selected sites | logic | 1 | 3 | 0 | 0 | 0 | 0 | – |
+| 24 | Whole command | Selected sites | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Whole command | Rank seven search | logic | 2 | 4 | 0 | 0 | 0 | 0 | – |
+| 24 | Whole command | Rank seven search | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Whole command | Whole command sign control | logic | 3 | 6 | 0 | 0 | 0 | 0 | – |
+| 24 | Whole command | Whole command sign control | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 768 | Selected sites | Four fitted projections | logic | 7 | 6 | 10 | 0 | 0 | 0 | – |
 | 768 | Selected sites | Four fitted projections | riddle | 6 | 11 | 11 | 0 | 2 | 0 | 0.5000 |
 | 768 | Selected sites | Quiet sites | logic | 6 | 4 | 10 | 0 | 0 | 0 | – |
 | 768 | Selected sites | Quiet sites | riddle | 9 | 5 | 11 | 1 | 1 | 0 | 1.0000 |
 | 768 | Selected sites | Reversed teaching | logic | 6 | 6 | 10 | 0 | 0 | 0 | – |
 | 768 | Selected sites | Reversed teaching | riddle | 12 | 3 | 11 | 0 | 2 | 0 | 0.5000 |
+| 768 | Rank four interaction | Four fitted projections | logic | 10 | 4 | 10 | 0 | 0 | 0 | – |
+| 768 | Rank four interaction | Four fitted projections | riddle | 7 | 10 | 11 | 0 | 2 | 0 | 0.5000 |
+| 768 | Rank four interaction | Selected sites | logic | 7 | 2 | 10 | 0 | 0 | 0 | – |
+| 768 | Rank four interaction | Selected sites | riddle | 4 | 2 | 11 | 2 | 0 | 0 | – |
+| 768 | Rank seven search | Four fitted projections | logic | 7 | 4 | 10 | 0 | 0 | 0 | – |
+| 768 | Rank seven search | Four fitted projections | riddle | 5 | 12 | 11 | 0 | 1 | 0 | 1.0000 |
+| 768 | Rank seven search | Selected sites | logic | 8 | 6 | 10 | 0 | 0 | 0 | – |
+| 768 | Rank seven search | Selected sites | riddle | 6 | 8 | 11 | 0 | 1 | 2 | 1.0000 |
+| 768 | Whole command | Four fitted projections | logic | 8 | 8 | 10 | 0 | 0 | 0 | – |
+| 768 | Whole command | Four fitted projections | riddle | 2 | 12 | 11 | 0 | 0 | 0 | – |
+| 768 | Whole command | Selected sites | logic | 6 | 7 | 10 | 0 | 0 | 0 | – |
+| 768 | Whole command | Selected sites | riddle | 3 | 8 | 11 | 0 | 0 | 2 | 0.5000 |
+| 768 | Whole command | Rank seven search | logic | 7 | 10 | 10 | 0 | 0 | 0 | – |
+| 768 | Whole command | Rank seven search | riddle | 6 | 9 | 11 | 0 | 0 | 1 | 1.0000 |
+| 768 | Whole command | Whole command sign control | logic | 8 | 11 | 10 | 0 | 0 | 0 | – |
+| 768 | Whole command | Whole command sign control | riddle | 3 | 13 | 11 | 0 | 0 | 2 | 0.5000 |
 
 | Budget | File | Generated tokens | Batched seconds | Student buffers MiB |
 |---:|---|---:|---:|---:|
@@ -12927,6 +12987,9 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Rank seven search | 269 | 1.3 | 3,408.4 |
 | 24 | Rank seven low sensitivity | 259 | 1.4 | 3,408.4 |
 | 24 | Rank seven SVD | 259 | 1.4 | 3,408.4 |
+| 24 | Whole command | 261 | 1.4 | 3,408.4 |
+| 24 | Whole command sign control | 246 | 1.4 | 3,408.4 |
+| 24 | Search sign control | 251 | 1.3 | 3,408.4 |
 | 24 | Gate for one | 237 | 1.4 | 3,407.9 |
 | 24 | Gate for three | 241 | 1.4 | 3,407.9 |
 | 24 | Sum of gates | 233 | 1.4 | 3,407.9 |
@@ -12938,6 +13001,10 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Selected sites | 57714 | 129.4 | 3,408.4 |
 | 768 | Quiet sites | 66869 | 115.8 | 3,408.4 |
 | 768 | Reversed teaching | 64533 | 120.2 | 3,408.4 |
+| 768 | Rank four interaction | 57043 | 139.7 | 3,408.2 |
+| 768 | Rank seven search | 61620 | 126.1 | 3,408.4 |
+| 768 | Whole command | 69183 | 101.3 | 3,408.4 |
+| 768 | Whole command sign control | 57039 | 150.7 | 3,408.4 |
 
 ### Does changing the instruction change both answers correctly?
 
@@ -12973,6 +13040,12 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Rank seven low sensitivity | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
 | 24 | Rank seven SVD | logic | 0 | 0 | 9 | 9 | 3 | 3 | 0 | 8 |
 | 24 | Rank seven SVD | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Whole command | logic | 0 | 0 | 8 | 7 | 8 | 1 | 0 | 11 |
+| 24 | Whole command | riddle | 0 | 0 | 0 | 0 | 12 | 12 | 0 | 4 |
+| 24 | Whole command sign control | logic | 0 | 0 | 15 | 0 | 8 | 1 | 0 | 2 |
+| 24 | Whole command sign control | riddle | 0 | 0 | 0 | 0 | 5 | 19 | 0 | 0 |
+| 24 | Search sign control | logic | 0 | 0 | 11 | 4 | 9 | 0 | 0 | 5 |
+| 24 | Search sign control | riddle | 0 | 0 | 0 | 0 | 4 | 20 | 0 | 1 |
 | 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
 | 24 | Gate for one | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 24 | Gate for three | logic | 0 | 1 | 7 | 0 | 2 | 14 | 0 | 0 |
@@ -12995,6 +13068,14 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Quiet sites | riddle | 2 | 0 | 1 | 0 | 3 | 18 | 0 | 0 |
 | 768 | Reversed teaching | logic | 1 | 2 | 6 | 4 | 5 | 6 | 0 | 4 |
 | 768 | Reversed teaching | riddle | 0 | 3 | 2 | 3 | 3 | 13 | 0 | 2 |
+| 768 | Rank four interaction | logic | 2 | 0 | 7 | 1 | 3 | 11 | 0 | 2 |
+| 768 | Rank four interaction | riddle | 4 | 0 | 0 | 0 | 0 | 20 | 0 | 0 |
+| 768 | Rank seven search | logic | 1 | 0 | 8 | 1 | 4 | 10 | 0 | 2 |
+| 768 | Rank seven search | riddle | 3 | 0 | 2 | 1 | 2 | 16 | 0 | 1 |
+| 768 | Whole command | logic | 1 | 2 | 2 | 3 | 5 | 11 | 0 | 1 |
+| 768 | Whole command | riddle | 1 | 0 | 1 | 0 | 1 | 21 | 0 | 0 |
+| 768 | Whole command sign control | logic | 0 | 0 | 6 | 0 | 1 | 17 | 0 | 0 |
+| 768 | Whole command sign control | riddle | 7 | 0 | 1 | 0 | 2 | 14 | 0 | 0 |
 
 The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.
 
@@ -13012,6 +13093,14 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Quiet sites | riddle | 31949 | 0 | – | 0/7 | 12/41 | – |
 | Reversed teaching | logic | 35833 | 0 | – | – | 15/48 | – |
 | Reversed teaching | riddle | 28700 | 0 | – | 4/15 | 3/33 | – |
+| Rank four interaction | logic | 35677 | 0 | – | 0/1 | 19/47 | – |
+| Rank four interaction | riddle | 21366 | 0 | – | 12/28 | 6/20 | – |
+| Rank seven search | logic | 35742 | 0 | – | 1/1 | 14/47 | – |
+| Rank seven search | riddle | 25878 | 0 | – | 5/20 | 9/28 | – |
+| Whole command | logic | 35825 | 0 | – | – | 13/48 | – |
+| Whole command | riddle | 33358 | 0 | – | 2/6 | 9/42 | – |
+| Whole command sign control | logic | 34680 | 0 | – | 3/3 | 12/45 | – |
+| Whole command sign control | riddle | 22359 | 0 | – | 12/26 | 9/22 | – |
 
 ### Can a direct answer recover what the teacher solved with deliberation?
 
@@ -13077,6 +13166,18 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Rank seven SVD | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Rank seven SVD | riddle | Answers | 46 | 2 | 44 | 0 | 0 | 42 | 2 | 2 | 0 |
 | Rank seven SVD | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Whole command | logic | Answers | 46 | 14 | 32 | 2 | 6 | 28 | 8 | 5 | 4 |
+| Whole command | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Whole command | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Whole command | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Whole command sign control | logic | Answers | 46 | 16 | 30 | 0 | 10 | 28 | 6 | 0 | 1 |
+| Whole command sign control | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Whole command sign control | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Whole command sign control | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Search sign control | logic | Answers | 46 | 13 | 33 | 2 | 6 | 28 | 7 | 4 | 4 |
+| Search sign control | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Search sign control | riddle | Answers | 46 | 1 | 45 | 0 | 0 | 42 | 1 | 1 | 0 |
+| Search sign control | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 | Gate for one | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 6 | 1 |
 | Gate for one | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Gate for one | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
@@ -13097,6 +13198,27 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Re-encode one block | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Re-encode one block | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
 | Re-encode one block | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+
+### How sensitive are the gains to which puzzles we sampled?
+
+At 768 tokens, Kept counts successes shared with the teacher. Gains and losses compare the same teacher successes against the specified control. Higher and Lower count families gaining or losing at least one success on balance. The 95% interval is for the net count. It resamples twelve logic and twelve letter families with replacement, keeping all four questions in each family together and using identical draws for both files. We compute the full discrete bootstrap distribution. This exploratory interval excludes variation from training seeds and the choice of benchmark.
+
+| File | Control | Kept /92 | Gained | Lost | Net | Higher /24 | Lower /24 | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| Intact | Four fitted projections | 55 | 25 | 3 | 22 | 16 | 2 | +12 to +32 |
+| Selected sites | Four fitted projections | 29 | 13 | 17 | -4 | 8 | 11 | -16 to +8 |
+| Quiet sites | Four fitted projections | 23 | 11 | 21 | -10 | 5 | 11 | -23 to +3 |
+| Reversed teaching | Four fitted projections | 20 | 10 | 23 | -13 | 4 | 14 | -21 to -5 |
+| Rank four interaction | Four fitted projections | 36 | 17 | 14 | 3 | 10 | 10 | -7 to +14 |
+| Rank seven search | Four fitted projections | 29 | 12 | 16 | -4 | 6 | 8 | -13 to +5 |
+| Whole command | Four fitted projections | 23 | 10 | 20 | -10 | 6 | 12 | -19 to -1 |
+| Whole command sign control | Four fitted projections | 36 | 17 | 14 | 3 | 10 | 8 | -10 to +16 |
+| Quiet sites | Selected sites | 23 | 9 | 15 | -6 | 5 | 8 | -19 to +6 |
+| Reversed teaching | Selected sites | 20 | 9 | 18 | -9 | 6 | 9 | -22 to +3 |
+| Rank four interaction | Selected sites | 36 | 11 | 4 | 7 | 9 | 3 | +0 to +14 |
+| Rank seven search | Selected sites | 29 | 14 | 14 | 0 | 7 | 6 | -10 to +11 |
+| Whole command | Selected sites | 23 | 9 | 15 | -6 | 6 | 8 | -16 to +3 |
+| Whole command sign control | Selected sites | 36 | 17 | 10 | 7 | 10 | 6 | -3 to +17 |
 
 ### Does the answer follow the requested rule or a shortcut?
 
@@ -13329,6 +13451,15 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | First | Rank seven SVD | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Rank seven SVD | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Rank seven SVD | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Whole command | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Whole command | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Whole command | Reading | 14 | 18 | 11 | 14 | 4 | 3 | 0 | 0 |
+| 24 | First | Whole command sign control | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Whole command sign control | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Whole command sign control | Reading | 12 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Search sign control | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Search sign control | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Search sign control | Reading | 15 | 18 | 11 | 15 | 3 | 4 | 0 | 0 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -13383,6 +13514,15 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | Independent | Rank seven SVD | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
 | 24 | Independent | Rank seven SVD | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Rank seven SVD | Reading | 14 | 15 | 15 | 12 | 3 | 0 | 3 | 4 |
+| 24 | Independent | Whole command | Search | 13 | 20 | 10 | 11 | 9 | 2 | 1 | 2 |
+| 24 | Independent | Whole command | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
+| 24 | Independent | Whole command | Reading | 15 | 15 | 15 | 13 | 2 | 0 | 2 | 2 |
+| 24 | Independent | Whole command sign control | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Whole command sign control | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Whole command sign control | Reading | 15 | 15 | 15 | 12 | 3 | 0 | 3 | 3 |
+| 24 | Independent | Search sign control | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Search sign control | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Search sign control | Reading | 15 | 15 | 15 | 13 | 2 | 0 | 2 | 2 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -13417,6 +13557,9 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Rank seven search | 2 | 0 | 0 | 22 | 0 | 0 |
 | Rank seven low sensitivity | 0 | 0 | 23 | 1 | 0 | 0 |
 | Rank seven SVD | 0 | 0 | 23 | 1 | 0 | 0 |
+| Whole command | 24 | 20 | 0 | 0 | 0 | 1 |
+| Whole command sign control | 0 | 0 | 22 | 2 | 0 | 0 |
+| Search sign control | 0 | 0 | 24 | 0 | 0 | 0 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
 | Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
@@ -13475,6 +13618,10 @@ All counts questions correct under every permutation. Role measures the fraction
 | Skewed names | 383 | 0 | 0 | 45.23% | 66.49% | 53.39% | +23.70% | 11 | 1 |
 | Rank seven search | 317 | 0 | 0 | 38.45% | 79.51% | 42.45% | +12.76% | 7 | 5 |
 | Rank seven low sensitivity | 370 | 0 | 0 | 48.70% | 62.24% | 48.44% | +18.75% | 9 | 3 |
+| Rank seven SVD | 369 | 0 | 0 | 47.66% | 62.33% | 48.26% | +18.58% | 9 | 3 |
+| Whole command | 339 | 0 | 0 | 38.28% | 71.79% | 45.75% | +16.06% | 7 | 5 |
+| Whole command sign control | 411 | 0 | 5 | 77.60% | 40.19% | 33.94% | +4.25% | 7 | 3 |
+| Search sign control | 318 | 0 | 0 | 44.27% | 65.10% | 47.92% | +18.23% | 7 | 4 |
 
 Each name assignment also tests two ways to reverse the correct answer. Hold the clues fixed and change the required count, or hold the count fixed and negate the clues. A pair requires both correct answers. A complete set requires all four answers with the same name assignment. The 24 assignments per family share the same underlying puzzle.
 
@@ -13497,6 +13644,10 @@ Each name assignment also tests two ways to reverse the correct answer. Hold the
 | Skewed names | 23 | 26 | 2 |
 | Rank seven search | 2 | 4 | 0 |
 | Rank seven low sensitivity | 17 | 22 | 0 |
+| Rank seven SVD | 18 | 23 | 0 |
+| Whole command | 5 | 20 | 0 |
+| Whole command sign control | 2 | 149 | 0 |
+| Search sign control | 1 | 24 | 0 |
 
 ### Can removing a single direction per layer recover search?
 
@@ -13554,6 +13705,69 @@ These costs cover just the attached adapter. Error is the largest relative Frobe
 | Rank seven search | 7 | 258,048 | 516,832 | 0.0294% |
 | Rank seven low sensitivity | 7 | 258,048 | 516,832 | 0.0294% |
 | Rank seven SVD | 7 | 258,048 | 516,832 | 0.0294% |
+
+### Does the choice of direction matter at equal removal energy?
+
+The [matched experiment](ACTIVATIONS.md#can-a-complete-command-survive-the-weight-edit) uses 258,048 adapter parameters in 516,832 bytes per file. Search selects a direction using the preference for the first token. Whole command uses average log probability over the entire web request and the answer with evidence provided.
+
+The first attempt to regenerate the original search adapter stopped when a factor differed. We used the frozen original for every comparison and required identical first-token margins and decisions on replay of both catalogs. Separately we repeated the gradient calculation. Error compares the repeated weight change with the saved change in relative Frobenius norm. Alignment is the absolute cosine between the new direction and the missing output direction inferred from the saved factors.
+
+| Layer | Identical factors | Error | Alignment |
+|---:|---|---:|---:|
+| 4 | No | 0.316026% | 0.99999532 |
+| 7 | No | 0.187055% | 0.99999868 |
+| 17 | No | 0.065281% | 0.99999965 |
+| 25 | Yes | 0.000000% | 1.00000000 |
+
+Each sign control preserves the amount of weight change removed. For the frozen search file, we reflected both factors in corresponding singular bases that leave the parent update unchanged. Before and After are the percentages of the original squared change removed before and after rounding the new files. Overlap is the absolute cosine between the two removed directions, with one indicating no separation. Command and Reading are predicted changes in mean log probability, in natural log units per token, on the selection prompts.
+
+| Layer | File | Before | After | Overlap | Command | Reading |
+|---:|---|---:|---:|---:|---:|---:|
+| 4 | Rank seven search | 44.3346% | 44.3346% | 0.1323 | +0.1577 | +0.0071 |
+| 4 | Whole command | 69.4389% | 69.4393% | 0.8813 | +0.2972 | +0.0097 |
+| 4 | Whole command sign control | 69.4389% | 69.4388% | 0.8813 | +0.2268 | +0.0076 |
+| 4 | Search sign control | 44.3346% | 44.3344% | 0.1323 | +0.1719 | +0.0038 |
+| 7 | Rank seven search | 48.5923% | 48.5923% | 0.1830 | +0.3516 | +0.0234 |
+| 7 | Whole command | 64.9458% | 64.9462% | 0.6045 | +0.4072 | +0.0294 |
+| 7 | Whole command sign control | 64.9458% | 64.9453% | 0.6045 | +0.0972 | +0.0276 |
+| 7 | Search sign control | 48.5923% | 48.5919% | 0.1830 | +0.0430 | +0.0198 |
+| 17 | Rank seven search | 25.6890% | 25.6890% | 0.0201 | -0.0455 | +0.0018 |
+| 17 | Whole command | 48.8930% | 48.8930% | 0.0786 | +0.0912 | -0.0080 |
+| 17 | Whole command sign control | 48.8930% | 48.8925% | 0.0786 | -0.0748 | +0.0043 |
+| 17 | Search sign control | 25.6890% | 25.6891% | 0.0201 | +0.0197 | -0.0089 |
+| 25 | Rank seven search | 53.5252% | 53.5252% | 0.2517 | +0.0300 | -0.0003 |
+| 25 | Whole command | 42.0075% | 42.0076% | 0.0112 | +0.1204 | -0.0006 |
+| 25 | Whole command sign control | 42.0075% | 42.0070% | 0.0112 | -0.0982 | +0.0007 |
+| 25 | Search sign control | 53.5252% | 53.5252% | 0.2517 | -0.0111 | +0.0004 |
+
+The first-token margin uses the same missing and supplied evidence conditions as the original projection. Differences below are relative to the parent.
+
+| Catalog | File | Missing | Supplied | Contrast | Starts missing /24 | Starts supplied /24 |
+|---|---|---:|---:|---:|---:|---:|
+| Selection | Rank seven search | +2.922 | +0.169 | +2.753 | 20 | 0 |
+| Selection | Whole command | +3.258 | +2.940 | +0.318 | 22 | 0 |
+| Selection | Whole command sign control | +0.635 | +0.440 | +0.195 | 0 | 0 |
+| Selection | Search sign control | +0.393 | +1.487 | -1.094 | 0 | 0 |
+| Independent | Rank seven search | +1.747 | +0.128 | +1.620 | 24 | 0 |
+| Independent | Whole command | +1.456 | +1.589 | -0.133 | 24 | 1 |
+| Independent | Whole command sign control | +0.125 | -0.375 | +0.500 | 1 | 0 |
+| Independent | Search sign control | -0.682 | +0.206 | -0.888 | 0 | 0 |
+
+On the independent prompts subtract each sign control from its corresponding edit. The interval resamples twelve topics while keeping all four measurements of each topic together.
+
+| File | Missing | Supplied | Contrast | 95% interval |
+|---|---:|---:|---:|---|
+| Rank seven search | +2.430 | -0.078 | +2.508 | +2.232 to +2.815 |
+| Whole command | +1.331 | +1.964 | -0.633 | -0.812 to -0.448 |
+
+The actual calls use the original format and 24-token budget with no prefix provided. All counts below are for the 24 independent requests with a correct card and missing measurement.
+
+| File | Starts | Calls | Overlap | Invalid | Correct month | Solved |
+|---|---:|---:|---:|---:|---:|---:|
+| Rank seven search | 24 | 2 | 2 | 22 | 0 | 0 |
+| Whole command | 24 | 24 | 24 | 0 | 20 | 13 |
+| Whole command sign control | 1 | 0 | 0 | 1 | 0 | 0 |
+| Search sign control | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Does the projection repair transfer to separate students?
 

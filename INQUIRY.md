@@ -2,6 +2,8 @@
 
 At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. Individual selection already kept 35 before refitting. Refitting only four layers kept 39 reasoning successes. At 24 tokens per turn it kept 10 of 20 teacher searches on the independent catalog and zero of 27 on the first. The full refit lost all 20 on the independent catalog.
 
+**New finding in the 2.69B student.** We can [restore a lost tool action](INQUIRY.md#did-targeting-the-full-command-recover-usable-searches) by removing one direction at each of four adapter layers. Selecting the directions using complete commands recovered 13 searches on one catalog. Removing the same amount along different directions recovered none. The repair kept only 23 of 92 teacher successes on logic and letter problems, down from 33 before attaching the adapter. A [different, smaller adapter](INQUIRY.md#does-the-smaller-adapter-keep-more-of-the-teachers-reasoning) kept 36 but completed no searches. Neither result meets the goal.
+
 On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-cut) the individual ranking with refitting kept 21 of 31 teacher reasoning successes, compared with eight for the block cut and just one for the 2.08B individual fit. The [broader tests](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) show where the gains came from. On a separate tool test, [the fitted file stopped after the web command](INQUIRY.md#where-did-the-search-fail) before giving the required month. All of these results use development questions. We [froze a new test](ACTIVATIONS.md#will-the-channel-selection-advantage-repeat-on-new-questions) before running the teacher or students.
 
 ## What can we repeat across students and teachers?
@@ -555,6 +557,56 @@ On a separate catalog the change in the logit margin for starting a search was +
 The [first-action replay](reports/cognition.md#why-did-a-predicted-web-start-fail-to-produce-a-valid-command) reproduced all 144 parsed actions and lengths for each adapter. Of the 24 missing measurements with a supplied card, 20 responses joined the verb directly to a calendar month. Eighteen of these named the correct month. Two more had other formatting errors. Both valid calls requested the wrong month. A correct month embedded in an invalid command earns zero credit.
 
 This result identifies separate problems in starting a search and writing a usable request. It also exposes a confound. The search direction accounted for 25.7% to 53.5% of the squared adapter update at each layer, compared with at most 2.1% in either control. The [follow-up](ACTIVATIONS.md#can-a-complete-command-survive-the-weight-edit) matches the amount removed and tests whether supervision through the end of the command preserves the argument and format.
+
+### Does the smaller adapter keep more of the teacher's reasoning?
+
+**The rank-four interaction adapter kept 36 of 92 teacher successes at 768 tokens. The unedited 2.69B recipient kept 33.** On logic the edit gained ten teacher answers and lost four. On letters it gained seven and lost ten. Ten families improved on balance, ten declined and four tied. The [95% interval for the net change](reports/cognition.md#how-sensitive-are-the-gains-to-which-puzzles-we-sampled) spans seven fewer to fourteen more. This result remains inconclusive.
+
+| Deliberating file | Correct /96 | Teacher kept /92 | Both instructions /48 | Complete sets /24 | Batched seconds |
+|---|---:|---:|---:|---:|---:|
+| 2.69B recipient | 33 | 33 | 3 | 0 | 119.2 |
+| Rank-eight parent | 29 | 29 | 8 | 2 | 129.4 |
+| Rank-four interaction | 37 | 36 | 6 | 2 | 139.7 |
+| Rank-seven search | 29 | 29 | 4 | 1 | 126.1 |
+| Whole command | 24 | 23 | 2 | 0 | 101.3 |
+| Whole command sign control | 36 | 36 | 7 | 2 | 150.7 |
+
+The rank-four file kept eleven teacher successes its rank-eight parent missed and lost four that the parent had kept. Its two complete sets were both letter problems. The smaller adapter took longer in this batched run. It also completed zero searches in the 24-token independent tool test.
+
+The rank-seven search edit and its parent both kept 29 teacher answers. Only 15 were the same. The edit lost both complete families its parent had solved and gained a different one. In direct generation across the 1,152 name rotations, it scored 317 correct with two correct instruction pairs, down from 364 correct and 16 pairs. There is no evidence here of preserving all the parent's capabilities.
+
+### Could removing the same amount in another direction work just as well?
+
+**The search direction mattered for starting a call.** On the separate catalog, changing it produced 24 predicted starts on 24 missing measurements. Removing the same amount of the weight update along a different direction produced none. Both files had zero starts when the measurement was supplied. The change in the missing-versus-supplied margin was 2.508 logit units greater for the search edit, with a 95% interval of 2.232 to 2.815 across twelve topics. The [equal-size controls](reports/cognition.md#does-the-choice-of-direction-matter-at-equal-removal-energy) matched the squared amount removed within 0.001 percentage point per layer after rounding.
+
+The first attempt at recomputing the search projection stopped when rounded factors differed. On a subsequent run one layer reproduced the original factors exactly. At the other three layers the relative differences in the weight updates ranged from 0.065% to 0.316%. The absolute cosine between the direction inferred from the saved weights and the newly computed direction exceeded 0.99999 at all four sites. All comparisons used the original frozen file, whose decisions and margins replayed exactly on both catalogs.
+
+The whole-command edit was selected using the likelihood of every token of the correct request and the answer when evidence was already present. On the separate catalog it produced 24 predicted starts when evidence was missing and one when it was supplied. Its sign control produced one and zero. The whole-command edit increased the margin with supplied evidence slightly more than with missing evidence. Starting calls more often can therefore reflect an increased tendency to search even when the answer is available.
+
+### Did targeting the full command recover usable searches?
+
+**Yes, for one evidence condition on one catalog.** The whole-command edit produced a valid web call on all 24 requests with the right card and a missing measurement. It selected the correct month 20 times and completed 13 searches across ten topics. It solved zero of the other 96 requests requiring tools. Both controls and the original adapter completed zero searches. These are [strict calls from the deployed files](reports/cognition.md#does-the-choice-of-direction-matter-at-equal-removal-energy), with no supplied prefix, syntax correction or change to the scoring rules.
+
+| Independent catalog, 24 tokens per reply | Valid calls /24 | Right month /24 | Solved /120 | Teacher searches kept /20 | Reading /24 | Direct puzzles /96 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B recipient | 19 | 17 | 13 | 10 | 17 | 19 |
+| Original rank-eight adapter | 0 | 0 | 0 | 0 | 14 | 22 |
+| Search start | 2 | 0 | 0 | 0 | 18 | 16 |
+| Search start sign control | 0 | 0 | 0 | 0 | 15 | 16 |
+| Whole command | 24 | 20 | 13 | 11 | 15 | 16 |
+| Whole command sign control | 0 | 0 | 0 | 0 | 15 | 16 |
+
+The unedited recipient and the whole-command file solved eleven of the same searches. Each solved two the other missed. The edit kept every correct first lookup the recipient had made and added three, yet it lost two reading successes. The teacher completed 20 searches, including five with a misleading measurement and two requiring both tools. The edited student never issued a web call when given a measurement for the wrong month.
+
+On the first catalog the teacher completed 27 searches. None of these students completed any. Neither the whole-command edit nor its control solved a complete puzzle family in direct mode. The whole-command edit repeated the same name on all four versions of eleven of twelve logic families.
+
+Both files scored 16 of 96 on the original direct puzzles. In the [name rotations](reports/cognition.md#does-the-answer-track-the-role-or-the-name) the whole-command file answered 339 of 1,152 correctly and its sign control answered 411. It got both versions of a clue change right 20 times in 576 pairs, compared with 149 for its control. On changes to the instruction the two files got five and two pairs right, respectively. The evidence supports recovering a specific lost tool action within this student. It leaves a large gap to the teacher and provides no evidence for equivalence.
+
+**Deliberation exposed a further loss.** With 768 tokens the whole-command file retained 23 of 92 teacher successes. Relative to the recipient it gained ten and lost twenty. The exploratory 95% interval for the difference was nineteen fewer to one fewer correct answer. On logic it gained eight and lost eight. On letters it gained two and lost twelve. The file therefore fails the reasoning requirement even though it recovered searches.
+
+The matched sign control retained 36 of 92. Comparing the whole-command file directly with that control, the search repair gained eleven teacher answers and lost 24. Three families improved, thirteen declined and eight tied. The exploratory 95% interval across families was a loss of two to 23 answers. Comparing the sign control with the recipient instead gives a gain of three with an interval from ten fewer to sixteen more. The control itself completed zero short searches.
+
+Including the adapter, each of these deployments uses 2,693,164,032 parameters and 1,572,904,576 bytes across two model files. Both reported 3,408.4 MiB of server buffers. The whole-command run generated 69,183 tokens in 101.3 batched seconds. The sign control generated 57,039 in 150.7 seconds. These are single runs on the GB10 and exclude model loading.
 
 ### What must the rule edits preserve?
 
