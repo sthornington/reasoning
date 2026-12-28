@@ -297,6 +297,7 @@ def order_followups(early_layouts, trimmed):
     import rule_sites
     import rule_split
     import rule_switch
+    import rule_trace
     import selection_matched
     import state_bridge
     import state_completion
@@ -1104,6 +1105,7 @@ def order_followups(early_layouts, trimmed):
                             rule_edits = (*rule_switch.ADAPTERS, *rule_product.FILES)
                             for name in rule_edits:
                                 yield rule_direct.job(name)
+                            yield rule_trace.job()
                             for name in rule_edits:
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)

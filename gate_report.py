@@ -58,6 +58,7 @@ def report():
     import restore_web_report
     import rule_product_report
     import rule_report
+    import rule_trace_report
     import selection_audit
     import selection_matched
     import stream_balance
@@ -250,6 +251,7 @@ def report():
         + channel_policy_report.report()
         + rule_report.report()
         + rule_product_report.report()
+        + rule_trace_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()
