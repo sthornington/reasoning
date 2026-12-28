@@ -6,6 +6,8 @@ We can find layers that affect the same decision in two related students. A new 
 
 **We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** The 3.22B and 2.69B students descend from the same Ministral checkpoint. We also [tested three distinct checkpoints](reports/cognition.md#do-the-search-and-weight-fit-repeat-on-separate-checkpoints). Changing teachers has been tested separately in answer training.
 
+**A prediction about where compression breaks a decision held twice.** We [traced six saved checkpoints](INQUIRY.md#which-step-introduced-the-copying-error) on two versions of the same retrieval problem. The organized model chose the right month in 24 of 24 distracted cases twice. The physical cut reduced that to 12 and two. All 34 lost choices picked the precise distractor token. The same layer became much more sensitive to the distraction after cutting. This result helps locate the damage in one student.
+
 **A practical lesson from all three checkpoints.** A small repair trained to reconstruct activations closely resembles one trained on what paired questions share. In [all 100 layers](reports/cognition.md#does-the-alignment-survive-removing-dominant-components), the fitted change was closer to a repair trained on the pair average than to one trained on the difference. Even removing the four dominant components from each comparison preserved the ordering. For future students, measure how a single changed premise moves the answer separately from how well the model predicts ordinary text. These observations are correlated within one model family.
 
 **A second control worked with both teachers.** After training the same student to make opposite responses to a premise change, we found a [large common weight adjustment](INQUIRY.md#what-changed-when-we-switched-teachers). We could isolate the effect of reversing the instruction in all 26 layers with either teacher. Using the 14B teacher to choose six layers gave little advantage in locating that effect with the 8B teacher.
@@ -17,6 +19,8 @@ We can find layers that affect the same decision in two related students. A new 
 **Separate tool choice from using the right argument.** We [changed the training targets](INQUIRY.md#can-the-student-tell-which-record-is-missing) to the correct opening tokens from verified 120B demonstrations. On twelve check questions the deployed student opened both kinds of request correctly ten times. It got the complete web request right zero times. [Adding an irrelevant measurement](INQUIRY.md#why-did-the-web-requests-fail) led it to abandon seven previously correct requests in a separate catalog.
 
 **A repeatable activation effect can point to a poor weight edit.** In the [month selection experiment](INQUIRY.md#which-layer-influences-the-choice-of-month), borrowing a clean layer 23 activation recovered eight correct tokens on one panel and seven on the repeat. Weakening that projection recovered zero. Weakening layer 8 recovered two and five with a supplied prefix. When the [exported model had to generate the entire request](INQUIRY.md#did-the-exported-model-stop-copying-the-distractor), the gain disappeared.
+
+**The same relative layer failed to transfer.** We [mapped the compressed model's strongest site](INQUIRY.md#do-the-same-layers-matter-on-other-students) to the original 3B, 8B and 14B checkpoints before testing them. Only one of six comparisons beat both neighbors. No model repeated the result. All three uncut models already solved every distracted next-token question with the supplied prefix.
 
 **Which weights caused the tool failures?** We [separated losing adapter inputs from changing the main network](INQUIRY.md#which-weights-account-for-the-lost-searches). On the independent catalog, 32 of the 34 lost searches still worked when only the adapter inputs were removed. [Exchanging nine blocks](INQUIRY.md#did-the-larger-student-choose-the-right-nine-blocks) recovered five of those 32. The larger student's selection tied a random control on total searches and failed the reverse test.
 
@@ -542,16 +546,34 @@ For the [transfer test](ACTIVATIONS.md#do-the-month-interventions-transfer-to-un
 
 We ask three separate questions. Does the late activation swap move the score in both predicted directions? Is the mapped layer a stronger influence than both immediate neighbors? Does the same weight edit improve actual token choices without costing any previously correct choices? A model already getting every choice right cannot show an improvement on that panel.
 
-The [first two uncut checkpoints](reports/cognition.md#do-the-month-interventions-transfer-to-uncut-students) both chose the correct token on all 24 distracted questions in both panels. Supplying a clean activation could not improve those scores. Weakening the early projection cost the 3B model one of those answers on the first panel.
+**The location prediction failed on the repeat at all three sizes.** The [three uncut checkpoints](reports/cognition.md#do-the-month-interventions-transfer-to-uncut-students) chose the correct token on all 24 distracted questions in both panels. Supplying a clean activation could not improve those scores. Weakening the early projection cost the 3B model one of those answers on the first panel. With the prefix supplied, all three models had enough information to choose correctly. This diagnostic leaves the ability to construct a complete request untested.
 
 | Checkpoint | Late swap, original | Late swap, repeat | Beat both neighbors, original | Beat both neighbors, repeat |
 |---|---:|---:|---|---|
 | 3B | +0.189 | −0.122 | No | No |
 | 8B | +0.013 | −0.035 | No | No |
+| 14B | +0.159 | −0.008 | Yes | No |
 
 The numbers measure the mean effect in both swap directions in logits. Positive favors the requested month when the model receives the clean activation, or favors the distractor in the reverse experiment. The late effect on the compressed file was +2.568 and +2.091. Comparing each model with its own controls avoids assuming these scores have the same scale between checkpoints.
 
-The [next comparison](ACTIVATIONS.md#at-what-stage-does-the-student-start-copying-the-wrong-month) follows saved files from the original 3B checkpoint through training, low-precision packing, organizing channels in 19 layers, cutting width and exchanging nine blocks. All six use the same supplied command prefix. This distinguishes a failure that already existed before the final exchanges from one introduced by them.
+## Which step introduced the copying error?
+
+**The physical cut caused the largest drop on both panels, as [predicted](ACTIVATIONS.md#at-what-stage-does-the-student-start-copying-the-wrong-month).** We reloaded the checkpoints in order, held the tokenized inputs fixed and reproduced the activation results at both ends. Each panel has twelve exhibits tested in two comparison directions. Both panels reuse the underlying observations. Each model receives the start of a web request up to the point where the correct month and the distractor differ.
+
+| Checkpoint | Original right /24 | Repeat right /24 | Original copied /24 | Repeat copied /24 |
+|---|---:|---:|---:|---:|
+| Original 3B | 24 | 24 | 0 | 0 |
+| Trained, 8,352 channels | 22 | 24 | 0 | 0 |
+| Packed in original order | 22 | 24 | 0 | 0 |
+| Reordered in 19 layers | 24 | 24 | 0 | 0 |
+| Cut to 6,144 channels | 12 | 2 | 12 | 22 |
+| Nine block exchanges | 4 | 1 | 20 | 23 |
+
+The two early errors on the first panel picked other tokens. Reordering recovered both and gained two clean choices on each panel at the same file size. The width cut then lost both comparison directions on six exhibits in the first panel and eleven in the repeat. Every lost choice became a copy of the misleading token. Without the distractor the same cut lost five and four choices respectively. The nine later exchanges cost another eight and one distracted choices.
+
+The [bidirectional swap at layer 23](reports/cognition.md#at-what-stage-does-the-student-start-copying-the-wrong-month) moved the month margin by +0.379 and −0.046 before the cut, then +1.405 and +1.996 afterward. Borrowing the clean signal rescued two and eight choices in the initial cut. The strong effect emerged as performance deteriorated. It tells us the damaged model is sensitive to what arrives at layer 23. The width cut changed all 26 layers, so this cannot identify which missing weights caused the damage.
+
+This is one sequence of edits. The first step combines training with earlier architectural changes. Packing adds padding and changes numerical precision. Reordering changes which weights share quantization groups. The result motivates checking for the onset of copying after every physical cut in another student. Correct next tokens still need confirmation on complete tool tasks.
 
 ## Did undoing one exchange repair the search decision?
 

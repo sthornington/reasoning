@@ -10019,6 +10019,8 @@ We [fixed the two relative depths](ACTIVATIONS.md#do-the-month-interventions-tra
 | 3B | repeat | mlp-23 | mlp-8 | -0.135 | -0.109 | -0.122 | -0.007 | +0.069 | -0.057 | -0.020 | No | No |
 | 8B | original | mlp-30 | mlp-11 | +0.008 | +0.018 | +0.013 | +0.031 | +0.051 | +0.010 | +0.133 | No | No |
 | 8B | repeat | mlp-30 | mlp-11 | -0.031 | -0.039 | -0.035 | -0.031 | +0.055 | -0.072 | +0.099 | No | No |
+| 14B | original | mlp-36 | mlp-12 | +0.156 | +0.161 | +0.159 | -0.008 | +0.078 | +0.060 | -0.005 | Yes | Yes |
+| 14B | repeat | mlp-36 | mlp-12 | -0.047 | +0.031 | -0.008 | -0.049 | +0.116 | +0.073 | -0.134 | No | No |
 
 When borrowing the late activation from the clean run, count correct choices among 24 distracted prompts. Pass requires a gain without losses. Ceiling means every distracted answer was already correct and the intervention lost no required successes. Any loss fails even at a perfect baseline.
 
@@ -10028,6 +10030,8 @@ When borrowing the late activation from the clean run, count correct choices amo
 | 3B | repeat | 24 | 24 | 0 | 0 | Ceiling |
 | 8B | original | 24 | 24 | 0 | 0 | Ceiling |
 | 8B | repeat | 24 | 24 | 0 | 0 | Ceiling |
+| 14B | original | 24 | 24 | 0 | 0 | Ceiling |
+| 14B | repeat | 24 | 24 | 0 | 0 | Ceiling |
 
 Independently weaken the early projection by 25% and count correct tokens out of 24 with no donor. Require more distracted successes than the unedited model, the weakened late projection and the strengthened early projection, with no individual clean or distracted losses. These are supplied-prefix results.
 
@@ -10037,6 +10041,8 @@ Independently weaken the early projection by 25% and count correct tokens out of
 | 3B | repeat | 24 | 24 | 0 | 24 | 24 | 0 | 24 | 24 | Ceiling |
 | 8B | original | 24 | 24 | 0 | 24 | 24 | 0 | 24 | 24 | Ceiling |
 | 8B | repeat | 24 | 24 | 0 | 24 | 24 | 0 | 24 | 24 | Ceiling |
+| 14B | original | 24 | 24 | 0 | 24 | 24 | 0 | 24 | 24 | Ceiling |
+| 14B | repeat | 24 | 24 | 0 | 24 | 24 | 0 | 24 | 24 | Ceiling |
 
 All interventions are reported below. Scan exchanges the two evidence states at a mapped site, adjacent does so at a neighboring site and control exchanges the two comparison directions. Both margin changes here are signed toward the requested month. A positive change favors that month. Count the correct choices out of 24 after the intervention and individual changes from baseline.
 
@@ -10090,6 +10096,51 @@ All interventions are reported below. Scan exchanges the two evidence states at 
 | 8B | repeat | ×1.25 | mlp-30 | -0.182 | -0.068 | 24 | 0 | 0 | 24 | 0 | 0 |
 | 8B | repeat | ×0.75 | mlp-11 | -0.273 | -0.255 | 24 | 0 | 0 | 24 | 0 | 0 |
 | 8B | repeat | ×1.25 | mlp-11 | +0.062 | +0.146 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | scan | mlp-36 | -0.161 | +0.156 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | scan | mlp-12 | -0.031 | -0.047 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | adjacent | mlp-35 | -0.057 | +0.062 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | adjacent | mlp-37 | +0.021 | +0.010 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | adjacent | mlp-11 | -0.021 | -0.021 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | adjacent | mlp-13 | -0.052 | -0.016 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | control | mlp-36 | +0.021 | +0.000 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | control | mlp-12 | +0.016 | -0.005 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | ×0.75 | mlp-36 | +0.214 | +0.156 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | ×1.25 | mlp-36 | -0.198 | -0.182 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | ×0.75 | mlp-12 | -0.052 | -0.010 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | original | ×1.25 | mlp-12 | -0.104 | -0.266 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | scan | mlp-36 | -0.031 | -0.047 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | scan | mlp-12 | +0.000 | -0.099 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | adjacent | mlp-35 | -0.099 | +0.047 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | adjacent | mlp-37 | +0.211 | -0.057 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | adjacent | mlp-11 | -0.065 | -0.021 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | adjacent | mlp-13 | -0.008 | -0.031 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | control | mlp-36 | -0.013 | -0.016 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | control | mlp-12 | +0.039 | -0.026 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | ×0.75 | mlp-36 | +0.253 | +0.141 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | ×1.25 | mlp-36 | -0.297 | -0.208 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | ×0.75 | mlp-12 | +0.141 | -0.302 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 14B | repeat | ×1.25 | mlp-12 | -0.510 | -0.193 | 24 | 0 | 0 | 24 | 0 | 0 |
+
+### At what stage does the student start copying the wrong month?
+
+The [saved files](ACTIVATIONS.md#at-what-stage-does-the-student-start-copying-the-wrong-month) are ordered from the original checkpoint to the matched student. The largest net declines on distracted trials occurred at original panel, Cut and repeat panel, Cut. None denotes a tie or no decline.
+
+Each count is out of 24 with a supplied prefix. Gains and losses compare to the preceding row in the same panel. Copied requires the distractor token to win over the entire vocabulary. Margin measures the logit difference favoring the requested token on distracted prompts. Late and early give mean bidirectional swaps at layers 23 and 8. The last two columns count changes on distracted trials from supplying the clean late activation within that same model.
+
+| Panel | Stage | Clean | Gained | Lost | Distracted | Gained | Lost | Copied | Margin | Late | Early | Rescued | Spoiled |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 3B | 20 | 0 | 0 | 24 | 0 | 0 | 0 | +6.065 | +0.189 | +0.001 | 0 | 0 |
+| original | Trained | 20 | 0 | 0 | 22 | 0 | 2 | 0 | +7.500 | +0.188 | -0.053 | 0 | 0 |
+| original | Packed | 20 | 0 | 0 | 22 | 0 | 0 | 0 | +6.672 | +0.264 | -0.018 | 0 | 0 |
+| original | Organized | 22 | 2 | 0 | 24 | 2 | 0 | 0 | +6.250 | +0.379 | -0.021 | 0 | 0 |
+| original | Cut | 17 | 0 | 5 | 12 | 0 | 12 | 12 | -0.440 | +1.405 | +0.031 | 2 | 0 |
+| original | Exchanges | 16 | 0 | 1 | 4 | 0 | 8 | 20 | -3.096 | +2.568 | +0.000 | 8 | 0 |
+| repeat | 3B | 24 | 0 | 0 | 24 | 0 | 0 | 0 | +5.240 | -0.122 | -0.007 | 0 | 0 |
+| repeat | Trained | 23 | 0 | 1 | 24 | 0 | 0 | 0 | +5.734 | -0.060 | +0.004 | 0 | 0 |
+| repeat | Packed | 20 | 0 | 3 | 24 | 0 | 0 | 0 | +5.083 | -0.049 | -0.003 | 0 | 0 |
+| repeat | Organized | 22 | 2 | 0 | 24 | 0 | 0 | 0 | +4.755 | -0.046 | -0.016 | 0 | 0 |
+| repeat | Cut | 18 | 0 | 4 | 2 | 0 | 22 | 22 | -3.240 | +1.996 | +0.010 | 8 | 0 |
+| repeat | Exchanges | 18 | 0 | 0 | 1 | 0 | 1 | 23 | -3.297 | +2.091 | +0.017 | 7 | 0 |
 
 ### Can existing quantization scales carry the correction?
 
