@@ -12531,6 +12531,69 @@ Reference counts teacher successes. Gains and losses are measured against the fi
 | Main | 2.69B, Individual energy | 3,407.9 | 349.1 |
 | Main | 2.69B, Individual energy without refit | 3,407.9 | 347.9 |
 
+### Can a tool adapter work after changing which channels survive?
+
+The [transfer test](ACTIVATIONS.md#can-the-individually-selected-channels-inherit-a-working-database-policy) starts with an earlier 2.69B model trained on verified 120B tool actions. Its rank-eight adapter overlaps the new channel selection at 123,882 of 159,744 positions (77.6%). The new recipient has four fitted projections, 2,692,905,984 parameters and 1,572,387,744 bytes. Each adapter adds the parameters and bytes below.
+
+Shared copies the columns available in both files. Reconstruction estimates the missing part of the adapter's rank-eight response from 2,176 intact training positions. The shuffle preserves every fitted input weight within a layer and changes which channels it acts on. All output factors stay fixed. Relative error compares the rank-eight response on separate intact reasoning inputs to the original adapter across all 26 layers. Premise error compares the final response of the edited network to the intact parent on 32 reasoning pairs.
+
+A start means the probe favored the first token of a database command. Margins compare that token with the strongest alternative, averaged over the 24 requests in each condition. Missing and supplied count starts without and with the required card. Selective counts pairs with a start only when the card was missing. The exported adapter must reproduce the activation intervention after reload.
+
+| Adapter | Layers | Added parameters | Added bytes | Relative error | Missing margin | Supplied margin | Missing /24 | Supplied /24 | Selective /24 | Premise error |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Recipient | 0 | 0 | 0 | – | -4.661 | -5.190 | 0 | 0 | 0 | 1.40469 |
+| Shared channels | 26 | 1,916,928 | 3,837,632 | 0.1389 | -7.396 | -8.956 | 0 | 0 | 0 | 2.42718 |
+| Reconstructed channels | 26 | 1,916,928 | 3,837,632 | 0.1009 | -7.039 | -8.680 | 0 | 0 | 0 | 2.47754 |
+| Shuffled reconstruction | 26 | 1,916,928 | 3,837,632 | 1.0334 | -5.414 | -5.409 | 0 | 0 | 0 | 1.43667 |
+| Four database layers | 4 | 294,912 | 590,560 | – | -4.656 | -5.555 | 0 | 0 | 0 | 1.77711 |
+| Four quiet controls | 4 | 294,912 | 590,560 | – | -4.661 | -5.523 | 0 | 0 | 0 | 1.57252 |
+
+We tested one layer at a time. Score subtracts any positive margin change with the card supplied from the change with the card missing. The training catalog determined one selected and one quiet layer in each depth range. Repeat uses a different catalog. Last applies the same update at the final prompt position alone.
+
+| Group | Layer | Missing | Supplied | Score | Repeat missing | Repeat supplied | Repeat score | Last missing | Last supplied | Last score |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Selected | 2 | +0.349 | +0.065 | +0.284 | +0.234 | +0.091 | +0.143 | -0.029 | -0.018 | -0.029 |
+| Selected | 8 | +0.010 | -0.104 | +0.010 | -0.130 | -0.273 | -0.130 | -0.055 | -0.044 | -0.055 |
+| Selected | 17 | +0.307 | +0.201 | +0.107 | +0.214 | +0.026 | +0.188 | -0.159 | -0.201 | -0.159 |
+| Selected | 23 | +0.047 | -0.018 | +0.047 | +0.031 | -0.010 | +0.031 | +0.201 | +0.224 | -0.023 |
+| Quiet | 5 | -0.047 | +0.000 | -0.047 | +0.156 | +0.253 | -0.096 | -0.086 | -0.078 | -0.086 |
+| Quiet | 7 | +0.005 | -0.297 | +0.005 | +0.112 | -0.148 | +0.112 | -0.008 | +0.003 | -0.010 |
+| Quiet | 14 | -0.044 | -0.240 | -0.044 | -0.284 | -0.359 | -0.284 | -0.193 | -0.224 | -0.193 |
+| Quiet | 21 | +0.211 | +0.216 | -0.005 | +0.177 | +0.138 | +0.039 | +0.068 | +0.099 | -0.031 |
+
+The independent catalog requires 72 database starts and 48 web starts. First counts correct commands including their arguments. Done requires the shortest valid sequence and a grounded answer. Kept and missed refer to teacher searches. Gains and losses compare teacher successes with the recipient. All lost includes every lost recipient search. Runtime covers the whole batch including reading.
+
+| Tokens | File | First database | First web | Done database | Done web | Done /120 | Reading /24 | Teacher | Kept | Missed | Gained | Lost | All lost | Buffers MiB | Seconds |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 6 | 23 | 2 | 18 | 20 | 15 | 20 | 20 | 0 | 10 | 0 | 3 | – | – |
+| 24 | Older cut with donor adapter | 50 | 33 | 26 | 25 | 51 | 13 | 20 | 18 | 2 | 8 | 0 | 0 | 3,411.5 | 12.4 |
+| 24 | Recipient | 0 | 17 | 0 | 13 | 13 | 17 | 20 | 10 | 10 | 0 | 0 | 0 | 3,407.9 | 5.7 |
+| 24 | Shared channels | 6 | 22 | 1 | 15 | 16 | 18 | 20 | 8 | 12 | 2 | 4 | 4 | 3,411.5 | 7.6 |
+| 24 | Reconstructed channels | 11 | 18 | 1 | 13 | 14 | 18 | 20 | 6 | 14 | 2 | 6 | 7 | 3,411.5 | 8.2 |
+| 24 | Shuffled reconstruction | 0 | 8 | 0 | 8 | 8 | 15 | 20 | 6 | 14 | 0 | 4 | 5 | 3,411.5 | 5.8 |
+| 24 | Four database layers | 0 | 0 | 0 | 0 | 0 | 18 | 20 | 0 | 20 | 0 | 10 | 13 | 3,408.4 | 5.7 |
+| 24 | Four quiet controls | 0 | 8 | 0 | 5 | 5 | 17 | 20 | 3 | 17 | 1 | 8 | 9 | 3,408.4 | 5.7 |
+
+Each of these searches needs the exhibit card from the database. The measurement is absent, from another month or from the requested month. Each condition has 24 questions. The absent condition uses the same prompts as the missing card side of the activation test. First requires the right exhibit. Done also requires the remaining calls and answer to be correct.
+
+| Tokens | File | First, absent | First, wrong month | First, right month | Done, absent | Done, wrong month | Done, right month |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 2 | 2 | 2 | 1 | 1 | 0 |
+| 24 | Older cut with donor adapter | 8 | 20 | 22 | 5 | 15 | 6 |
+| 24 | Recipient | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Shared channels | 0 | 1 | 5 | 0 | 1 | 0 |
+| 24 | Reconstructed channels | 0 | 2 | 9 | 0 | 1 | 0 |
+| 24 | Shuffled reconstruction | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Four database layers | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Four quiet controls | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each reasoning match requires both variations of the same problem. Gains and losses refer to the same teacher successes. Intervals resample pairs within skills. All comparisons use development questions.
+
+| Panel | File | Teacher | Recipient kept | File kept | Both | Gained | Lost | Net | 95% interval | Teacher games kept |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Premise | Recipient | 31 | 21 | 21 | 21 | 0 | 0 | 0 | +0 to +0 | – |
+| Main | Recipient | 95 | 39 | 39 | 39 | 0 | 0 | 0 | +0 to +0 | 8/24 |
+
 ### Does the projection repair transfer to separate students?
 
 The [transfer protocol](ACTIVATIONS.md#does-the-projection-repair-transfer-to-separate-students) removes one quarter of each feed-forward layer using the checkpoint’s own activation ranking. The full output projection is then refitted from either intact or progressively repaired inputs. Only the originals supply target activations. The 120B model is a behavioral reference. The checkpoints share one family. These are in-memory BF16 trials.

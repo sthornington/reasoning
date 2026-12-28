@@ -284,6 +284,26 @@ Relative to the unfitted file, the four fitted layers gained six reasoning match
 
 The [broader comparison](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) shows how similar totals can hide different answers. Of the 40 teacher matches the full refit kept, the four-layer file retained 31 and lost nine. It added eight other matches. The net change of −1 has a descriptive paired 95% interval from −9 to +7. That leaves room for a meaningful loss. In games it added five wins and lost three.
 
+### Can we move the older student's search skill to the four-layer file?
+
+**Reconstructing the missing weights improved the internal fit and lost more of the teacher's searches.** The [adapter transfer](reports/cognition.md#can-a-tool-adapter-work-after-changing-which-channels-survive) uses a tool update learned from verified 120B actions on an earlier 2.69B student. The two students share 123,882 of 159,744 feed-forward channels. Both have the same parent. The first transfer copied only the shared columns. The second estimated what the missing columns contributed on 2,176 calibration positions. Each added 3,837,632 bytes.
+
+| Short-budget deployment | Correct first database requests /72 | Completed searches starting with a database request /72 | All searches /120 | Teacher searches kept /20 | Reading /24 |
+|---|---:|---:|---:|---:|---:|
+| Earlier student with adapter | 50 | 26 | 51 | 18 | 13 |
+| Four fitted layers alone | 0 | 0 | 13 | 10 | 17 |
+| Copy shared columns | 6 | 1 | 16 | 8 | 18 |
+| Reconstruct missing contribution | 11 | 1 | 14 | 6 | 18 |
+| Shuffle the reconstruction | 0 | 0 | 8 | 6 | 15 |
+| Adapter at four selected layers | 0 | 0 | 0 | 0 | 18 |
+| Adapter at four quiet layers | 0 | 0 | 5 | 3 | 17 |
+
+On separate reasoning inputs, reconstruction reduced relative error in the adapter's rank-eight response from 0.1389 to 0.1009. In the deployed file it made the first database request correctly in nine of 24 cases with a correct measurement, two of 24 with a misleading measurement and zero of 24 with no measurement. Only one of those eleven correct starts led to a completed search. Relative to the four-layer recipient, the reconstruction gained two teacher searches and lost six. These results give us a reason to evaluate the rest of the decision sequence after every edit.
+
+**Channel identity mattered for the first call.** Reconstruction kept all six correct database starts from the shared columns and gained five. Shuffling the same input weights produced none. Reconstruction and shuffling each retained six teacher searches, with only one in common. We cannot use correct starts to predict end-to-end retention here.
+
+The two smaller adapters each added 590,560 bytes to the same recipient. The selected adapter used layers 2, 8, 17 and 23. The quiet control used 5, 7, 14 and 21. Our prediction that the selected layers would outperform the quiet controls failed. On the 120 questions needing a search, the selected adapter answered immediately 70 times and produced 50 invalid first actions. It still passed 18 of 24 reading controls.
+
 ### Could we fix an early stop by changing a different set of layers?
 
 **Targeting the point where the command broke restored 19 of 24 valid web calls.** The [stopping experiment](reports/cognition.md#does-refitting-make-the-model-stop-before-giving-the-month) held every question fixed and varied how much of the command was supplied to the activation probe. The model should continue after the verb and stop after the date. It received no command prefix during deployment tests.
