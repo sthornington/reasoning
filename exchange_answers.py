@@ -33,6 +33,7 @@ FILES = (
     *dc.candidates(14),
     *restore_web.FILES,
     *cc.FILES,
+    *z.cp.FILES,
 )
 
 
@@ -131,6 +132,8 @@ def run(k):
     kwargs = {}
     if k in x.t.FILES:
         kwargs["model_path"] = x.t.path(k)
+    elif k in z.cp.FILES:
+        kwargs.update(model_path=z.adapter_base(k), adapter=z.adapter_info(k)[0])
     elif k == z.t.INTACT:
         kwargs["model_path"] = x.t.b.o.path(x.t.b.SOURCE)
     live.run_plan(marker(k), spec(k), panel_inputs=(cases(), [], prompts), **kwargs)
@@ -153,6 +156,8 @@ def jobs():
         else:
             cmd = ("flock", ".local/gpu.lock", "python3", "-u", "memory_watch.py")
             deps.append(marker("teacher"))
+            if k in z.cp.FILES:
+                deps.extend((z.cp.DONE, marker(z.cp.BASE)))
             if k in x.t.FILES:
                 n, _ = x.t.role(k)
                 deps.extend([x.marker(n), marker(z.t.INTACT)])

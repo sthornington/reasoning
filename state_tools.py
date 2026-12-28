@@ -4,6 +4,7 @@ import argparse
 
 import answer_adapters as route
 import card_order_fit as order
+import channel_policy as cp
 import criterion_trial as trial
 import lift_intact as lift
 import lift_repair as repair
@@ -25,6 +26,7 @@ MODE = task.e.pr.MODES
 FILES = {BASE: "Cut", INTACT: "Intact", **fit.ARMS}
 EXPORTS = {**dict.fromkeys(mix.FILES, mix), **dict.fromkeys(sites.FILES, sites)}
 ALL = {
+    **cp.FILES,
     **trajectory.FILES,
     **FILES,
     **bridge.FILES,
@@ -47,6 +49,8 @@ def marker(k, mode):
 
 def spec(k, mode):
     marker(k, mode)
+    if k in cp.FILES:
+        return {**task.config(cp.BASE, mode), "adapter": cp.checked(k)["sha256"]}
     if k in order.FILES:
         return {
             **task.config(order.MODELS[order.family(k)], mode),
@@ -111,6 +115,8 @@ def checked(k, mode):
 
 
 def adapter_files(k):
+    if k in cp.FILES:
+        return trajectory.path(cp.BASE), cp.path(k)
     if k in order.FILES:
         return order.model(k), order.path(k)
     if k in repair.FILES:
@@ -168,6 +174,8 @@ def jobs(mode, arms=FILES):
 
     for k in arms:
         requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
+        if k in cp.FILES:
+            requires.append(cp.DONE)
         if k in trajectory.FILES:
             requires.append(trajectory.receipt(k))
         if k in order.FILES:

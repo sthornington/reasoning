@@ -43,6 +43,7 @@ FILES = (
     z.bridge.BASE,
     *z.native.STREAM,
     *z.trajectory.FILES,
+    *z.cp.FILES,
     *o.f.parcels.ARMS,
 )
 

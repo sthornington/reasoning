@@ -156,7 +156,9 @@ def condition(matrix, pos=None):
     return hook
 
 
-def scan(engine, payload, weights, sites, *, last, readout=measure):
+def scan(
+    engine, payload, weights, sites, *, last, readout=measure, intervention=condition
+):
     import torch
 
     body = t.core.backbone_of(engine)
@@ -168,7 +170,7 @@ def scan(engine, payload, weights, sites, *, last, readout=measure):
     for i in sites:
         rows = {}
         for mode in ("all", "last") if last else ("all",):
-            hook = condition(weights[i], pos if mode == "last" else None)
+            hook = intervention(weights[i], pos if mode == "last" else None)
             handle = body.layers[i].mlp.down_proj.register_forward_hook(hook)
             try:
                 changed = x.suffix(body, cache, pos, i)

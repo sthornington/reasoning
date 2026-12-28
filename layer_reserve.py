@@ -4,6 +4,7 @@ import argparse
 
 import answer_adapters as route
 import card_order_fit as order
+import channel_policy as cp
 import layer_lora as lora
 import layer_trial as t
 import lift_intact as lift
@@ -37,6 +38,7 @@ ADAPTERS = {
 }
 STATES = {"state-" + k: v for k, v in state.ARMS.items()}
 EDITS = {
+    **cp.FILES,
     **ADAPTERS,
     **STATES,
     **mix.FILES,
@@ -62,6 +64,8 @@ FILES = {
 def marker(k):
     if k not in FILES:
         raise ValueError("Unknown allocation")
+    if k in cp.FILES:
+        return cp.ROOT / k / "reserve.json"
     if k in trajectory.FILES:
         return trajectory.ROOT / k / "reserve.json"
     if k in order.FILES:
@@ -92,6 +96,8 @@ def marker(k):
 
 
 def adapter_info(k):
+    if k in cp.FILES:
+        return cp.path(k), cp.checked(k)
     if k not in EDITS:
         raise ValueError("Unknown adapter")
     if k in order.FILES:
@@ -120,6 +126,8 @@ def adapter_info(k):
 
 
 def adapter_base(k):
+    if k in cp.FILES:
+        return trajectory.path(cp.BASE)
     if k not in EDITS:
         raise ValueError("Unknown adapter")
     if k in order.FILES:
@@ -132,6 +140,8 @@ def adapter_base(k):
 
 
 def spec(k):
+    if k in cp.FILES:
+        return {**spec(cp.BASE), "role": k, "adapter": cp.checked(k)["sha256"]}
     if k in trajectory.FILES:
         return {
             **live.spec(t.BASE, MODE),
@@ -215,7 +225,9 @@ def jobs(arms=ARMS):
             and k not in trajectory.FILES
         ):
             raise ValueError("Not an intervention")
-        if k in trajectory.FILES:
+        if k in cp.FILES:
+            required = (cp.DONE,)
+        elif k in trajectory.FILES:
             required = (trajectory.receipt(k),)
         elif k in bridge.FILES:
             required = (

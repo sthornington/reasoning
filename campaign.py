@@ -199,6 +199,7 @@ def order_followups(early_layouts, trimmed):
     import card_order_cut
     import card_order_fit
     import card_parity
+    import channel_policy
     import command_margin
     import command_starts
     import compact_lora
@@ -1074,7 +1075,13 @@ def order_followups(early_layouts, trimmed):
                             reverse = restore_web.FILES[-1]
                             unfitted = restore_web.RAW
                             yield from layer_reserve.jobs((reverse, unfitted))
+                            yield channel_policy.job()
+                            for name in channel_policy.FILES:
+                                yield from state_tools.jobs("direct", (name,))
+                                yield independent.pop("independent-direct-" + name)
                             yield from work_repeat.trials((reverse, unfitted))
+                            for name in channel_policy.FILES:
+                                yield responses.pop("exchange-answer-" + name)
                             yield from command_starts.jobs(continue_command.FILES[1:])
                             for name in continue_command.FILES[1:]:
                                 yield responses.pop("exchange-answer-" + name)
@@ -1089,6 +1096,10 @@ def order_followups(early_layouts, trimmed):
                             # controls with the two other channel rankings.
                             replication = list(fresh_rank.jobs())
                             yield from replication[:5]
+                            for name in channel_policy.FILES:
+                                yield from ranked_tools(name)
+                            yield from layer_reserve.jobs(channel_policy.FILES)
+                            yield from work_repeat.trials(channel_policy.FILES)
                             for name in (
                                 *restore_web.FILES[:-1],
                                 *continue_command.FILES,
@@ -1507,6 +1518,7 @@ def order_followups(early_layouts, trimmed):
                             *local[:2],
                             *rank_restore.arms("local"),
                             *trajectory_cut.FILES,
+                            *channel_policy.FILES,
                             *parcel_fit.ARMS,
                             *paired_stream.FILES,
                             *balanced,
