@@ -29,6 +29,12 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+CONTINUE_WEB = {
+    "keepwriting": "Continue after verb",
+    "quietwriting": "Quiet continuation control",
+    "stopwriting": "Reverse continuation",
+    "onesite": "Strongest continuation layer",
+}
 RESTORE_WEB = {
     "restoreweb": "Restore search layers",
     "quietweb": "Restore quiet layers",
@@ -171,7 +177,13 @@ FILES.update(
     {
         f"track-24-{k}": f"{WIDTHS[24]}, {v}"
         for k, v in (
-            FINISH | WEB | REVERSE | EVIDENCE_SCALES | GUIDED_COMMANDS | RESTORE_WEB
+            FINISH
+            | WEB
+            | REVERSE
+            | EVIDENCE_SCALES
+            | GUIDED_COMMANDS
+            | RESTORE_WEB
+            | CONTINUE_WEB
         ).items()
     }
 )
@@ -197,6 +209,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in CONTINUE_WEB:
+        import continue_command
+
+        return continue_command.DONE
     if kind in RESTORE_WEB:
         import restore_web
 
@@ -640,6 +656,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in CONTINUE_WEB:
+        import continue_command
+
+        return continue_command.checked(k)
     if kind in RESTORE_WEB:
         import restore_web
 

@@ -203,6 +203,7 @@ def order_followups(early_layouts, trimmed):
     import command_starts
     import compact_lora
     import compact_lora_trial
+    import continue_command
     import contract_trial
     import criterion_trial
     import cutoff_trial
@@ -1051,8 +1052,21 @@ def order_followups(early_layouts, trimmed):
                             for name in restore_web.FILES:
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
-                            yield from command_starts.jobs()
+                            yield from command_starts.jobs(
+                                (
+                                    energy,
+                                    deletion_cost.key(24, "rawindividual"),
+                                    *restore_web.FILES,
+                                )
+                            )
                             for name in restore_web.FILES:
+                                yield responses.pop("exchange-answer-" + name)
+                            yield continue_command.job()
+                            for name in continue_command.FILES:
+                                yield from state_tools.jobs("direct", (name,))
+                                yield independent.pop("independent-direct-" + name)
+                            yield from command_starts.jobs(continue_command.FILES)
+                            for name in continue_command.FILES:
                                 yield responses.pop("exchange-answer-" + name)
                             # The same channel identities kept 15 searches without
                             # the refit and zero with it under the short limit.
@@ -1065,13 +1079,15 @@ def order_followups(early_layouts, trimmed):
                             # controls with the two other channel rankings.
                             replication = list(fresh_rank.jobs())
                             yield from replication[:5]
-                            for name in restore_web.FILES:
+                            for name in (*restore_web.FILES, *continue_command.FILES):
                                 yield from ranked_tools(name)
                             yield from ranked_file(fixed)
                             yield from ranked_file(repeated)
                             yield from replication[5:]
                             yield from layer_reserve.jobs(restore_web.FILES)
                             yield from work_repeat.trials(restore_web.FILES)
+                            yield from layer_reserve.jobs(continue_command.FILES)
+                            yield from work_repeat.trials(continue_command.FILES)
                             for n in (24, 14):
                                 yield projection_gain.job(n)
                                 name = projection_gain.key(n)
@@ -1318,6 +1334,7 @@ def order_followups(early_layouts, trimmed):
                         and trajectory_cut.role(key)[1] not in trajectory_cut.UNSWAPPED
                         and trajectory_cut.role(key)[1] not in trajectory_cut.INDIVIDUAL
                         and key not in restore_web.FILES
+                        and key not in continue_command.FILES
                         and trajectory_cut.role(key)[1] not in trajectory_cut.TRADE
                     )
                     yield writer_cross.job(14, "14B")
@@ -1338,6 +1355,7 @@ def order_followups(early_layouts, trimmed):
                                 | trajectory_cut.UNSWAPPED
                                 | trajectory_cut.INDIVIDUAL
                                 | trajectory_cut.RESTORE_WEB
+                                | trajectory_cut.CONTINUE_WEB
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24

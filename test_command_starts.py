@@ -43,7 +43,7 @@ class WebStarts(unittest.TestCase):
         self.assertRaises(ValueError, c.check, record, previous, cases)
 
     def test_deployment_is_a_prerequisite(self):
-        self.assertEqual(len(list(c.jobs())), 5)
+        self.assertEqual(len(list(c.jobs())), 9)
         for job in c.jobs():
             k = job.command[-1]
             self.assertIn(c.g.marker(k, c.MODE), job.requires)

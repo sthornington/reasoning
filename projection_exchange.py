@@ -209,16 +209,17 @@ def packed(gg, k):
     return reader, [tensors[t.b.f.o.names(i)[-1]] for i in range(t.b.f.N)]
 
 
-def export(gg, src, donor, dest, indices, cfg):
-    """Copy exactly four packed matrices. Verify padding, headers and other bytes."""
+def export(gg, src, donor, dest, indices, cfg, *, single=False):
+    """Copy one projection per required range. Verify every other byte."""
     import numpy as np
 
     original, base = packed(gg, src)
     _, replacement = packed(gg, donor)
     path = t.path(dest)
     tmp = path.with_suffix(".partial")
-    if len(indices) != 4 or any(
-        j not in range(a, b) for j, (a, b) in zip(indices, RANGES, strict=True)
+    bounds = ((0, t.b.f.N),) if single else RANGES
+    if len(indices) != len(bounds) or any(
+        j not in range(a, b) for j, (a, b) in zip(indices, bounds, strict=True)
     ):
         raise ValueError("Bad layer choices")
     shutil.copyfile(t.path(src), tmp)

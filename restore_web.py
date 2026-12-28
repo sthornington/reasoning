@@ -156,7 +156,7 @@ def condition(matrix, pos=None):
     return hook
 
 
-def scan(engine, payload, weights, sites, *, last):
+def scan(engine, payload, weights, sites, *, last, readout=measure):
     import torch
 
     body = t.core.backbone_of(engine)
@@ -176,7 +176,7 @@ def scan(engine, payload, weights, sites, *, last):
                     changed, x.forward(body, payload)
                 ):
                     raise ValueError("Changed intervention during replay")
-                rows[mode] = measure(engine.model.lm_head(changed))
+                rows[mode] = readout(engine.model.lm_head(changed))
             finally:
                 handle.remove()
         layers[str(i)] = rows
@@ -190,7 +190,7 @@ def scan(engine, payload, weights, sites, *, last):
         )
     if not torch.equal(before, x.forward(body, payload)):
         raise ValueError("Projection rollback failed")
-    return {"base": measure(engine.model.lm_head(before)), "layers": layers}
+    return {"base": readout(engine.model.lm_head(before)), "layers": layers}
 
 
 def matrices(gg, k):
@@ -204,12 +204,14 @@ def matrices(gg, k):
     ]
 
 
-def experiment(engine, gg, cfg):
+def experiment(
+    engine, gg, cfg, *, prepare=batches, readout=measure, interventions=plan
+):
     import torch
 
     import bit_tensors
 
-    discovery, repeat = batches(engine.tok, "cuda")
+    discovery, repeat = prepare(engine.tok, "cuda")
     premise = x.panels(engine.tok, "cuda")["repeat"]
     body = t.core.backbone_of(engine)
     original = x.forward(body, premise)
@@ -232,7 +234,7 @@ def experiment(engine, gg, cfg):
         hidden = x.forward(body, premise)
         return (output, hidden), {
             "sha256": cfg["inputs"].get(k),
-            "test": measure(engine.model.lm_head(output)),
+            "test": readout(engine.model.lm_head(output)),
             "losses": x.losses(hidden, reference),
         }
 
@@ -240,11 +242,13 @@ def experiment(engine, gg, cfg):
     with t.rollback(engine):
         install(models[FIT])
         donor = [w[2] for w in models[RAW]]
-        first = scan(engine, discovery, donor, list(range(t.b.f.N)), last=False)
-        edits = plan(first)
+        first = scan(
+            engine, discovery, donor, list(range(t.b.f.N)), last=False, readout=readout
+        )
+        edits = interventions(first)
         print("Fixed choices", select(first), flush=True)
         sites = sorted(i for group in select(first) for i in group)
-        second = scan(engine, repeat, donor, sites, last=True)
+        second = scan(engine, repeat, donor, sites, last=True, readout=readout)
         for src in (FIT, RAW):
             install(models[src])
             baseline, files[src] = observe(src)
@@ -260,7 +264,9 @@ def experiment(engine, gg, cfg):
                         )
                         stack.callback(handle.remove)
                     expected, _ = observe(k)
-                sha = x.export(gg, base, other, k, indices, cfg)
+                sha = x.export(
+                    gg, base, other, k, indices, cfg, single=len(indices) == 1
+                )
                 # Export verifies every other byte against the recipient.
                 _, down = x.packed(gg, k)
                 with t.rollback(engine):
@@ -307,31 +313,31 @@ def validate_measure(v):
         raise ValueError("Invalid start measurements")
 
 
-def validate(cfg, data):
+def validate(cfg, data, *, interventions=plan, check_readout=validate_measure):
     first, second = data["discover"], data["repeat"]
     for panel, fields in ((first, {"all"}), (second, {"all", "last"})):
-        validate_measure(panel["base"])
+        check_readout(panel["base"])
         for values in panel["layers"].values():
             if set(values) != fields:
                 raise ValueError("Incomplete site controls")
             for v in values.values():
-                validate_measure(v)
+                check_readout(v)
     if set(first["layers"]) != {str(i) for i in range(t.b.f.N)}:
         raise ValueError("Incomplete discovery")
     if set(second["layers"]) != {str(i) for group in select(first) for i in group}:
         raise ValueError("Different replication sites")
     files = data["files"]
-    edits = plan(first)
+    edits = interventions(first)
     if (
         set(files) != {FIT, RAW, *edits}
-        or len({v["sha256"] for v in files.values()}) != 5
+        or len({v["sha256"] for v in files.values()}) != len(files)
         or files[FIT]["test"] != second["base"]
     ):
         raise ValueError("Wrong deployment set")
     if data["energy"] != d.checked(FIT)["energy"]:
         raise ValueError("Changed reasoning controls")
     for k, info in files.items():
-        validate_measure(info["test"])
+        check_readout(info["test"])
         x.error(data, info["losses"])
         if len(info["sha256"]) != 64 or t.path(k).stat().st_size != cfg["bytes"]:
             raise ValueError("Wrong deployment layout")
@@ -345,12 +351,12 @@ def validate(cfg, data):
             raise ValueError("Changed comparison")
 
 
-def verified():
-    cfg = config()
-    doc = read(DONE)
+def verified(*, marker=DONE, spec=config, check=validate):
+    cfg = spec()
+    doc = read(marker)
     if doc["config"] != cfg or digest(doc["data"]) != doc["digest"]:
         raise ValueError("Incorrect restoration record")
-    validate(cfg, doc["data"])
+    check(cfg, doc["data"])
     return cfg, doc["data"]
 
 
@@ -372,29 +378,29 @@ def job():
     )
 
 
-def run():
+def run(*, marker=DONE, spec=config, check=validate, **options):
     import torch
 
     import card_focus
 
     torch.set_num_threads(2)
-    cfg = config()
+    cfg = spec()
     parent = t.b.o.path(t.b.SOURCE)
     if checksum(parent) != cfg["parent"] or any(
         checksum(t.path(k)) != sha for k, sha in cfg["inputs"].items()
     ):
         raise ValueError("Changed source files")
     with torch.no_grad(), card_focus.deployed(t.b.SOURCE) as (engine, gg):
-        data = experiment(engine, gg, cfg)
+        data = experiment(engine, gg, cfg, **options)
     if (
-        config() != cfg
+        spec() != cfg
         or checksum(parent) != cfg["parent"]
         or any(checksum(t.path(k)) != v["sha256"] for k, v in data["files"].items())
     ):
         raise ValueError("Changed files after reload")
-    validate(cfg, data)
-    write(DONE, {"config": cfg, "data": data, "digest": digest(data)})
-    verified()
+    check(cfg, data)
+    write(marker, {"config": cfg, "data": data, "digest": digest(data)})
+    verified(marker=marker, spec=spec, check=check)
 
 
 if __name__ == "__main__":

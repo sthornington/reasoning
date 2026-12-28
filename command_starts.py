@@ -4,6 +4,7 @@ import argparse
 import re
 from collections import Counter
 
+import continue_command as cc
 import gate_trial as g
 import restore_web as w
 from followups import row
@@ -11,7 +12,7 @@ from inquiry import write
 from skills_probe import digest
 from width_study import read
 
-FILES = (w.FIT, w.RAW, *w.FILES)
+FILES = (w.FIT, w.RAW, *w.FILES, *cc.FILES)
 ROOT = w.t.ROOT / "command-starts"
 MODE = "direct"
 
@@ -128,10 +129,10 @@ def run(k):
     print(k, dict(checked(k)), flush=True)
 
 
-def jobs():
+def jobs(files=FILES):
     from campaign import Work
 
-    for k in FILES:
+    for k in files:
         yield Work(
             "command-starts-" + k,
             marker(k),
