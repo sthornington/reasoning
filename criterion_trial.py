@@ -147,7 +147,9 @@ def score(rows, mode, *, questions=None):
     correct = set()
     missing = set()
     inappropriate = invalid = cut = 0
-    for q, result in zip(panel() if questions is None else questions, rows, strict=True):
+    for q, result in zip(
+        panel() if questions is None else questions, rows, strict=True
+    ):
         pred = result["answer"]
         if (
             result["uid"] != q["uid"]
@@ -229,9 +231,11 @@ async def teacher(engine, k, meta):
         checked(k, mode)
 
 
-def adapter(k, mode, *, config=spec, path=marker, evaluator=evaluate):
+def adapter(k, mode, *, config=spec, path=marker, evaluator=evaluate, files=None):
     cfg = config(k, mode)
-    if k in REPAIRS:
+    if files is not None:
+        model, edit = files
+    elif k in REPAIRS:
         model, edit = residual.b.path(residual.SOURCE), residual.path(k)
     else:
         model, edit = p.path(r.SOURCE), c.path(k)

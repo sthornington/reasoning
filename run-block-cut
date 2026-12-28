@@ -13,6 +13,9 @@ elif [[ "${1:-}" == "--allocation" ]]; then
     script=layer_allocation.py
     ram=9g
     shift
+elif [[ "${1:-}" == "--layer-lora" ]]; then
+    script=layer_lora.py
+    shift
 fi
 exec docker run --rm --network=none --memory="$ram" --memory-swap="$ram" --cpus=3 \
     --user "$(id -u):$(id -g)" \

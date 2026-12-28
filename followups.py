@@ -87,6 +87,7 @@ def screen():
     from function_order import report as decision_sort
     from gain_report import report as gains
     from held_report import report as new_records
+    from layer_lora import report as partial_adapters
     from layer_report import report as moved_layers
     from layer_reserve import report as longer_layers
     from live_reserve_report import report as live_answers
@@ -332,6 +333,7 @@ def screen():
             *moved_layers(),
             *longer_layers(),
             *registers(),
+            *partial_adapters(),
             *comparison_transfer(),
             *logic_checks(),
             *route_budgets(),

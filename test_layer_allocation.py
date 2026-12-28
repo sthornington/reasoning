@@ -1,11 +1,29 @@
 import unittest
 
 import layer_allocation as a
+import layer_reserve as reserve
 import layer_runtime as rt
 import layer_trial as t
 
 
 class LayerAllocation(unittest.TestCase):
+    def test_deliberation_boundary_vs_unfinished(self):
+        record = {
+            "plan": {"role": "cut-joint"},
+            "rows": [
+                {"length": 744, "done": True, "correct": True},
+                {"length": 768, "done": False, "correct": False},
+                {"length": 45, "done": True, "correct": False},
+            ],
+            "calls": [
+                [1.2, [(744, "limit"), (768, "limit"), (45, "early")]],
+                [0.1, [(270, "closed")]],
+            ],
+        }
+        self.assertEqual(reserve.completion(record), [1, "519.0", 0, 2, 1, 1])
+        record["rows"][0]["length"] += 1
+        self.assertRaises(ValueError, reserve.completion, record)
+
     def test_equal_budget(self):
         old = [list(range(24, 33)) for _ in range(26)]
         plans = {

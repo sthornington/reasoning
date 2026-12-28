@@ -245,6 +245,14 @@ uv pip install --target .local/gguf-deps --python-version 3.12 --no-deps sentenc
 
 Both GGUF evaluations check the token sequence of a fixed probe before scoring. The small model uses the same retrieval function in both inference runtimes. The portable directory has a hard link to the tested model to avoid another large copy. Copy the directory to a separate computer before changing the contents of the model file.
 
+### Reproduce the variable-width study on the GB10
+
+The [layer allocation experiment](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) uses the existing trained Q3 layout, saved deletion plan, calibration prompts and local tool snapshots. These private inputs are excluded from Git. See [the deployment results](reports/cognition.md#can-we-protect-a-decision-by-moving-capacity-between-layers) for the scalar control and matched width arrays.
+
+The pinned Mistral loader uses one feed-forward width to construct every layer. After the Unix Makefiles build above, `python3 layer_runtime.py` compiles a separate copy of the affected compilation unit using the local CMake flags. It links the existing objects into a private library in `.local/per-layer` and checks which library its launcher resolves. The stock executable and source tree remain unchanged. The variable-width files have only been exercised on the GB10.
+
+`campaign.py` schedules the original activation intervention, exports, standalone checks and longer runs in dependency order. `./run-block-cut --allocation uniform` verifies that encoding all widths explicitly leaves the tensor payload identical. The remaining allocation keys come from `layer_allocation.ARMS`. For the four-layer adapter study, `./run-block-cut --layer-lora build` selects unchanged factors from the full rank-eight adapter using the saved intervention ranking. Both types of export stay under `.local`.
+
 ## Teacher comparisons and harder checks
 
 The [aggregate table](reports/transfer.md) includes two separate comparisons. The first fits a student to its own answers, the 120B answers and synthetic answer keys on 1,536 prompts. The second uses the 1,534 prompts where the 14B teacher also produced a complete answer. Run `./run-transfer` before `./teacher-pair`. The second command evaluates the additional students in memory. Then run the following after both GGUF exports exist.

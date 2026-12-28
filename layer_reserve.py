@@ -83,6 +83,32 @@ def jobs():
         )
 
 
+def completion(data):
+    # All individual questions precede the games in the call trace.
+    rows = data["rows"]
+    calls = [v for _, batch in data["calls"] for v in batch][: len(rows)]
+    if (
+        not rows
+        or len(calls) != len(rows)
+        or any(x["length"] != n for x, (n, _) in zip(rows, calls, strict=True))
+    ):
+        raise ValueError("Inconsistent question timings")
+    distribution = [
+        sum(state == value for n, state in calls)
+        for value in ("closed", "limit", "early")
+    ]
+    if data["plan"]["role"] == "teacher":
+        distribution = ["–"] * 3
+    elif sum(distribution) != len(rows):
+        raise ValueError("Missing student stopping state")
+    return [
+        sum(x["correct"] for x in rows),
+        f"{sum(n for n, _ in calls) / len(rows):.1f}",
+        *distribution,
+        sum(not x["done"] for x in rows),
+    ]
+
+
 def report():
     from followups import row
     from reasoning_guard_report import TITLES
@@ -123,6 +149,19 @@ def report():
     )
     for k, (pairs, _, _, _, _) in stats.items():
         lines.append(row(FILES[k], *(len(pairs & set(ids)) for ids in groups.values())))
+    lines.extend(
+        [
+            "",
+            "### Did the student finish thinking before the deadline?",
+            "",
+            "The 224 individual replies exclude game turns. Tokens include the controller's inserted answer boundary. Closed means the student emitted its own closing marker. Limit means it had used 741 tokens without closing. Early means it had already emitted an end token instead. In the latter two cases the controller supplied a closing marker and answer prefix, leaving up to 24 tokens for the final response. Unfinished counts missing or incomplete final replies across all paths. The teacher uses a separate native stopping policy.",
+            "",
+            "| File | Correct /224 | Mean tokens | Closed | Limit | Early | Unfinished |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for k in stats:
+        lines.append(row(FILES[k], *completion(read(marker(k)))))
     return [*lines, ""]
 
 

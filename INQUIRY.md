@@ -2,6 +2,22 @@
 
 Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24. The gain disappeared on 72 new games.
 
+## What did the first cut cost with time to think?
+
+**The 2.69B cut lost 49 of the intact student's 61 reasoning pairs and all 20 of its game wins.** It added two pairs. This comparison uses the [768-token runs](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) in the 19-layer ordering. The 120B teacher ends its own reasoning. Both students use the same controller, which reserves a final answer when the model has used 741 tokens without closing its reasoning.
+
+| Model | Pairs /112 | Teacher pairs lost | Games /24 | Individual replies correct /224 | Mean tokens per reply |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 95 | 0 | 24 | 196 | 389.6 |
+| Intact 3.22B student | 61 | 36 | 20 | 136 | 646.0 |
+| 2.69B cut | 14 | 81 | 0 | 51 | 692.6 |
+
+The intact student solved all 16 arithmetic pairs and 14 ordering pairs. After the cut these fell to three and zero. The intact student already scored zero on logic and one on riddles, while the teacher solved 14 of 16 in each. Some of the gap clearly predates this cut.
+
+**Running out of thinking time and failing to deliver a final reply are different failures.** The cut reached the [thinking limit](reports/cognition.md#did-the-student-finish-thinking-before-the-deadline) on 192 of 224 questions and left only four final replies unfinished. Of 89 individual answers the intact student got right and the cut missed, 45 changed from a natural close to the thinking limit. Another 34 reached the limit in both models. These counts cannot tell us whether more time would have fixed the answers. In 15 games the cut made both legal moves but missed the final answer. In nine it made only one legal move.
+
+The GGUF shrank from 1,858,489,248 to 1,572,387,744 bytes. Reported GPU buffers fell from 3,689.79 to 3,407.87 MiB. Batched generation time for questions and games fell from 365.8 to 348.6 seconds. Shorter games and different answer lengths also affect that comparison.
+
 ## Can we recover a decision at the same parameter count?
 
 **On worker assignments, yes. The gain disappeared on a new departure board.** We used [parcel questions to rank all 26 layers](reports/cognition.md#can-restoring-four-layers-help-recognize-missing-evidence) in the 2.69B cut. Restoring the removed channels at layers 5, 10, 17 and 20 together brought the first token for UNKNOWN from zero to 14 of 24 on missing assignments. Each placement got all 48 supported decisions right. Restoring four random layers recovered none. Removing just the four selected sets from the intact parent cost six of its 24 missing cases. Every variant could copy all three answer labels on request.
@@ -25,6 +41,12 @@ All files solved all 192 answerable questions across the [three registers](repor
 **The cost of the assignment gain was substantial.** Moving the high group lost 35 of the cut's successful measurement decisions and 21 of its successful room decisions, counting individual losses even when new wins offset them. No placement completed a tool decision on the changed catalog under the short policy. The intact model also scored zero. The 120B teacher solved [27 of 72 at 24 tokens](reports/cognition.md#different-names-assignments-and-question-wording-at-24-tokens) and [71 at 768 tokens](reports/cognition.md#different-names-assignments-and-question-wording-at-768-tokens).
 
 The three Move files each store 2,692,905,984 parameters, including 3,538,944 padding values. They occupy 1,572,387,872 bytes, 128 bytes above the stock cut for the width list. Each used 3,416.94 MiB in GPU buffers versus 3,407.87 MiB for the stock cut. Batched generation calls across five panels took 18.28 to 19.31 seconds versus 18.87 seconds for the cut, excluding model startup and tool execution. The Add files store 2,777,840,640 parameters in 1,616,403,488 bytes. These exports require a separate per-layer loader with our local llama.cpp version. The scalar and uniform-array controls had identical tensor bytes and reproduced all five panels exactly. These checks were on the GB10.
+
+## Could a smaller adapter recover those assignments?
+
+**None of the rank-eight adapters recovered a missing assignment.** We [kept just four layers of the down-projection adapter](reports/cognition.md#can-four-layers-of-lora-recover-the-same-decisions) using the same high, low and random placements as the physical edits. Each added 294,912 parameters and 590,560 bytes to the original cut. Restoring the high layers in full cost 44,015,616 extra tensor bytes and recovered 14 of 24 missing assignments. Moving capacity to those layers recovered 20 at the original parameter count.
+
+The four-layer adapters and the full 3,837,632-byte adapter kept 192 of 192 supported answers, missed all 48 missing trains and completed zero of 72 tool decisions. The high placement got 16 of 24 missing parcels right versus 15 without an adapter. It fell from 103 to 100 of 128 measurements and from 90 to 84 of 128 room comparisons. We compare against the control in the same panel order because one measurement changed between baseline runs. This tests factors fitted to predict the intact student's internal outputs. A separate experiment below trains on teacher decisions.
 
 ## What survived sorting and a low-rank repair?
 

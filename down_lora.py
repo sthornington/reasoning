@@ -225,17 +225,26 @@ def padded(params, ids, width):
     return full
 
 
-def export(g, dest, factors):
+def export(g, dest, factors, *, layers=None):
     import numpy as np
     import torch
 
+    ids = list(range(len(factors))) if layers is None else list(layers)
+    if (
+        not ids
+        or ids != sorted(set(ids))
+        or ids[0] < 0
+        or ids[-1] >= fo.N
+        or len(ids) != len(factors)
+    ):
+        raise ValueError("Invalid LoRA layer order")
     tmp = dest.with_suffix(".partial")
     writer = g.GGUFWriter(str(tmp), "mistral3")
     writer.add_type(g.GGUFType.ADAPTER)
     writer.add_string(g.Keys.Adapter.TYPE, "lora")
     writer.add_float32(g.Keys.Adapter.LORA_ALPHA, float(ALPHA))
     matrices = {}
-    for i, (a, b) in enumerate(factors):
+    for i, (a, b) in zip(ids, factors, strict=True):
         prefix = x.b.f.o.names(i)[2]
         for end, v in ((".lora_a", a), (".lora_b", b)):
             array = v.detach().cpu().contiguous().numpy()
@@ -262,7 +271,7 @@ def export(g, dest, factors):
             torch.from_numpy(book[x.b.f.o.names(i)[2] + ext].copy()).to(a.device)
             for ext in (".lora_a", ".lora_b")
         )
-        for i, (a, b) in enumerate(factors)
+        for i, (a, b) in zip(ids, factors, strict=True)
     ]
     tmp.replace(dest)
     return loaded

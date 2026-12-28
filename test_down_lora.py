@@ -46,3 +46,35 @@ class DownTest(unittest.TestCase):
         self.assertRaises(ValueError, d.folder, "unknown")
         self.assertEqual(d.RANK * d.fo.N * (d.HIDDEN + d.fo.BLOCK), 692224)
         self.assertEqual(d.RANK * d.fo.N * (d.HIDDEN + d.fo.WIDTH), 1384448)
+
+    def test_partial_adapter_keeps_original_layer_numbers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "subset.gguf"
+            g = d.base.tensors.library()
+            layers = [5, 10, 17, 20]
+            factors = [
+                (torch.full((8, 64), i).half(), torch.full((128, 8), -i).half())
+                for i in layers
+            ]
+            saved = d.export(g, path, factors, layers=layers)
+            for returned, reference in zip(saved, factors, strict=True):
+                for x, y in zip(returned, reference, strict=True):
+                    self.assertTrue(torch.equal(x, y))
+            actual = {v.name for v in g.GGUFReader(str(path)).tensors}
+            self.assertEqual(
+                actual,
+                {
+                    f"blk.{i}.ffn_down.weight.lora_{part}"
+                    for i in layers
+                    for part in ("a", "b")
+                },
+            )
+            for wrong in (
+                [],
+                [1],
+                [-1, 1, 2, 3],
+                [0, 2, 2, 5],
+                [5, 1, 2, 3],
+                [1, 2, 3, d.fo.N],
+            ):
+                self.assertRaises(ValueError, d.export, g, path, factors, layers=wrong)

@@ -2298,6 +2298,7 @@ This independent panel uses 768 tokens per reply. Students reserve space for a f
 | Sorted file | 65 | 33 | 20 | 4 | 3,689.8 | 352.2 |
 | Original order | 65 | 32 | 16 | 8 | 3,689.8 | 369.3 |
 | Q3 sort nineteen | 61 | 36 | 20 | 4 | 3,689.8 | 365.8 |
+| Joint contributions | 14 | 81 | 0 | 24 | 3,407.9 | 348.6 |
 
 Kept, Lost and New compare matched cases with trained Q4. The last two columns restrict the losses and gains to teacher successes.
 
@@ -2335,6 +2336,14 @@ Kept, Lost and New compare matched cases with trained Q4. The last two columns r
 | Q3 sort nineteen | Riddles | 4 | 1 | 14 | 1 | 3 | 0 | 13 | 3 | 0 |
 | Q3 sort nineteen | Grid rule | 5 | 3 | 3 | 3 | 2 | 0 | 2 | 1 | 0 |
 | Q3 sort nineteen | Switch game | 16 | 20 | 24 | 15 | 1 | 5 | 4 | 1 | 5 |
+| Joint contributions | Arithmetic | 16 | 3 | 16 | 3 | 13 | 0 | 13 | 13 | 0 |
+| Joint contributions | Ordering | 13 | 0 | 16 | 0 | 13 | 0 | 16 | 13 | 0 |
+| Joint contributions | Coordinates | 15 | 6 | 16 | 5 | 10 | 1 | 10 | 10 | 1 |
+| Joint contributions | Corrections | 14 | 3 | 16 | 2 | 12 | 1 | 13 | 12 | 1 |
+| Joint contributions | Logic | 0 | 0 | 14 | 0 | 0 | 0 | 14 | 0 | 0 |
+| Joint contributions | Riddles | 4 | 0 | 14 | 0 | 4 | 0 | 14 | 4 | 0 |
+| Joint contributions | Grid rule | 5 | 2 | 3 | 2 | 3 | 0 | 1 | 0 | 0 |
+| Joint contributions | Switch game | 16 | 0 | 24 | 0 | 16 | 0 | 24 | 16 | 0 |
 
 ## Does the selected ordering transfer to unfamiliar records and rules?
 
@@ -4656,8 +4665,8 @@ For each policy, count paired successes out of 112 and wins out of 24. Lost and 
 | Uncut Q3 all sorted | games | Trained Q4 before reordering | 1 | 0 | 0 | 20 | 1 | 5 | 4 |
 | Original order, unrefitted | pairs | Uncut Q3 original order | 1 | 5 | 1 | – | – | – | – |
 | Original order, unrefitted | games | Uncut Q3 original order | 0 | 1 | 0 | – | – | – | – |
-| Nineteen sorted, unrefitted | pairs | Uncut Q3 nineteen | 1 | 6 | 0 | – | – | – | – |
-| Nineteen sorted, unrefitted | games | Uncut Q3 nineteen | 0 | 0 | 0 | – | – | – | – |
+| Nineteen sorted, unrefitted | pairs | Uncut Q3 nineteen | 1 | 6 | 0 | 14 | 49 | 2 | 81 |
+| Nineteen sorted, unrefitted | games | Uncut Q3 nineteen | 0 | 0 | 0 | 0 | 20 | 0 | 24 |
 | All sorted, unrefitted | pairs | Uncut Q3 all sorted | 2 | 6 | 2 | – | – | – | – |
 | All sorted, unrefitted | games | Uncut Q3 all sorted | 0 | 1 | 0 | – | – | – | – |
 | Original order, refitted | pairs | Original order, unrefitted | 2 | 1 | 2 | – | – | – | – |
@@ -5526,6 +5535,32 @@ Stored parameters include the padding column counts across all three projections
 | Add, low | 2,777,840,640 | 3,538,944 | 1,616,403,488 | 3,458.92 | 18.95 |
 | Add, random | 2,777,840,640 | 3,538,944 | 1,616,403,488 | 3,458.92 | 19.09 |
 
+## Which layer allocations retain reasoning with time to deliberate?
+
+Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. GPU buffers and batched seconds are reported separately.
+
+| File | Pairs /112 | Teacher pairs lost | Cut pairs lost | Games /24 | Teacher games lost | Cut games lost | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 95 | 0 | 0 | 24 | 0 | 0 | – | 1044.0 |
+| Intact | 61 | 36 | 2 | 20 | 4 | 0 | 3,689.79 | 365.8 |
+| Cut | 14 | 81 | 0 | 0 | 24 | 0 | 3,407.87 | 348.6 |
+
+| File | Arithmetic /16 | Ordering /16 | Coordinates /16 | Corrections /16 | Logic /16 | Riddles /16 | Grid rule /16 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 16 | 16 | 16 | 16 | 14 | 14 | 3 |
+| Intact | 16 | 14 | 15 | 12 | 0 | 1 | 3 |
+| Cut | 3 | 0 | 6 | 3 | 0 | 0 | 2 |
+
+### Did the student finish thinking before the deadline?
+
+The 224 individual replies exclude game turns. Tokens include the controller's inserted answer boundary. Closed means the student emitted its own closing marker. Limit means it had used 741 tokens without closing. Early means it had already emitted an end token instead. In the latter two cases the controller supplied a closing marker and answer prefix, leaving up to 24 tokens for the final response. Unfinished counts missing or incomplete final replies across all paths. The teacher uses a separate native stopping policy.
+
+| File | Correct /224 | Mean tokens | Closed | Limit | Early | Unfinished |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 196 | 389.6 | – | – | – | 26 |
+| Intact | 136 | 646.0 | 92 | 132 | 0 | 1 |
+| Cut | 51 | 692.6 | 28 | 192 | 4 | 4 |
+
 ## Do the exported files recognize missing evidence?
 
 The [complete-answer test](ACTIVATIONS.md#do-restored-layers-support-complete-replies-on-new-registers) uses a 24-token limit. Parcels determined the layer ranking and assignments tested the ranking. Trains adds a third entry and changes the question. Known and Absent count correct answers with and without evidence. Extra counts inappropriate abstentions. Each group requires six exact answers. Lost counts correct teacher answers the file missed. A dash means pending.
@@ -5571,6 +5606,28 @@ The [complete-answer test](ACTIVATIONS.md#do-restored-layers-support-complete-re
 | Add, high | 96 | 0 | 0 | 0 | 0 | 0 | – |
 | Add, low | 96 | 0 | 0 | 0 | 0 | 0 | – |
 | Add, random | 96 | 0 | 0 | 0 | 0 | 0 | – |
+
+## Can four layers of LoRA recover the same decisions?
+
+We [extracted four layers](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) from the existing rank-eight residual adapter without changing the factors. We used the original 2.69B cut for every deployment, with 24 tokens per reply. Supported counts correct answers across the three registers when evidence is present. The next three columns count missing entries correctly identified. Lost counts individual measurement or room successes lost relative to the repeated cut control, including missing evidence. Tools and reading use the changed catalog.
+
+| Edit | Supported /192 | Parcels /24 | Assignments /24 | Trains /48 | Measured /128 | Absent /32 | Rooms /128 | Absent /32 | Measured lost | Rooms lost | Tools /72 | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Unadapted | 192 | 15 | 0 | 0 | 103 | 0 | 90 | 0 | 0 | 0 | 0 | 5 |
+| All layers | 192 | 15 | 0 | 0 | 103 | 0 | 94 | 1 | 8 | 9 | 0 | 13 |
+| High | 192 | 16 | 0 | 0 | 100 | 0 | 84 | 0 | 5 | 11 | 0 | 6 |
+| Low | 192 | 16 | 0 | 0 | 101 | 0 | 94 | 0 | 4 | 0 | 0 | 6 |
+| Random | 192 | 15 | 0 | 0 | 102 | 0 | 88 | 1 | 2 | 6 | 0 | 6 |
+
+Adapter sizes are additional to the cut. GPU buffers include the entire model and cache. Times cover generation calls in a single pass with variable response lengths.
+
+| Edit | Layers | Extra parameters | Extra bytes | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|
+| Unadapted | 0 | 0 | 0 | 3,407.87 | 11.52 |
+| All layers | 26 | 1,916,928 | 3,837,632 | 3,411.53 | 11.67 |
+| High | 4 | 294,912 | 590,560 | 3,408.43 | 11.12 |
+| Low | 4 | 294,912 | 590,560 | 3,408.43 | 11.20 |
+| Random | 4 | 294,912 | 590,560 | 3,408.43 | 11.30 |
 
 ## Which change breaks a comparison?
 

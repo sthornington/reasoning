@@ -193,6 +193,7 @@ def order_followups(early_layouts, trimmed):
     import down_lora
     import function_order
     import layer_allocation
+    import layer_lora
     import layer_reserve
     import layer_trial
     import live_reserve as live
@@ -285,6 +286,7 @@ def order_followups(early_layouts, trimmed):
     yield from layer_allocation.jobs()
     yield from register_trial.jobs()
     yield from reserve((gains.SOURCE,))
+    yield from layer_lora.jobs()
     allocation_runs = list(layer_reserve.jobs())
     yield from allocation_runs[:3]
     yield catalog.pop("teacher")
