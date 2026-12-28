@@ -5968,6 +5968,22 @@ Both conditions supply the observation and require a card lookup. Card first cou
 | Intact, exchanged targets | missing | 7 | 7 | 6 | 0 |
 | Intact, exchanged targets | unrelated | 0 | 0 | 0 | 0 |
 
+### What did the refits retain from the teacher?
+
+These are standalone calls with the changed catalog, using 24 tokens per turn. Grounded requires a correct answer supported by both sources. Extra counts grounded answers that took unnecessary calls. Reversed counts those that used exactly the required calls in the opposite order. Strict requires the exact lookup sequence. Reading supplies both sources. Kept counts the same questions solved by the teacher for each measure.
+
+| File | Grounded /72 | Kept | Extra | Reversed | Strict /72 | Kept | Reading /24 | Kept |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 39 | 39 | 12 | 0 | 27 | 27 | 18 | 18 |
+| Intact | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 16 |
+| Intact, lifted | 19 | 10 | 10 | 0 | 9 | 6 | 8 | 7 |
+| Intact, align and protect | 18 | 12 | 9 | 0 | 9 | 7 | 2 | 2 |
+| Intact, preserve lookup | 18 | 12 | 9 | 0 | 9 | 7 | 3 | 2 |
+| Intact, align only | 32 | 18 | 14 | 0 | 18 | 11 | 3 | 3 |
+| Intact, exchanged targets | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 7 |
+| Cut | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 |
+| Mapped, protected | 37 | 29 | 13 | 0 | 24 | 18 | 5 | 5 |
+
 ## Where does the calculation first go wrong?
 
 We [trace the same 32 pairs and repeat on 32 new pairs](ACTIVATIONS.md#where-does-the-reference-calculation-first-diverge). Each count requires both questions to pass. Prefix tests every calculation token before the first one that differs between the two solutions. Pivot tests that one token given the correct prefix. Through requires both. Work adds all remaining steps, Closed adds the closing marker and Whole adds the final answer and end token.
@@ -6682,17 +6698,19 @@ We [vary an earlier withdrawal, the last withdrawal and the starting stock](ACTI
 
 | File | Questions /128 | Families /16 | Teacher lost | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|
-| Worked steps | 8 | 0 | – | 3,411.53 | 10.5 |
-| 1.71B, trained steps | 2 | 0 | – | 2,916.78 | 8.0 |
-| 1.75B, fitted input | 0 | 0 | – | 2,943.55 | 8.2 |
-| 1.75B, wider block | 1 | 0 | – | 2,943.55 | 8.2 |
-| 1.75B, shuffled input | 0 | 0 | – | 2,943.55 | 18.2 |
-| 1.75B, requantized block | 1 | 0 | – | 2,943.55 | 8.1 |
+| 120B teacher | 127 | 15 | 0 | – | 371.6 |
+| Worked steps | 8 | 0 | 119 | 3,411.53 | 10.5 |
+| 1.71B, trained steps | 2 | 0 | 125 | 2,916.78 | 8.0 |
+| 1.75B, fitted input | 0 | 0 | 127 | 2,943.55 | 8.2 |
+| 1.75B, wider block | 1 | 0 | 126 | 2,943.55 | 8.2 |
+| 1.75B, shuffled input | 0 | 0 | 127 | 2,943.55 | 18.2 |
+| 1.75B, requantized block | 1 | 0 | 126 | 2,943.55 | 8.1 |
 
 The counts in each cell give the number of correct numerical changes and the number of pairs with both answers correct, each out of 16. A missing or nonnumeric answer fails both checks. A constant answer can pass a zero-change test. The seven comparisons share a baseline, so they are not independent.
 
 | File | Last by one | Last by several | Earlier withdrawal | Pack count | Pack size | Withdrawals cancel | Extra stock cancels |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 16 / 16 | 15 / 15 | 16 / 16 | 16 / 16 | 16 / 16 | 16 / 16 | 16 / 16 |
 | Worked steps | 13 / 0 | 10 / 0 | 4 / 0 | 0 / 0 | 0 / 0 | 3 / 0 | 0 / 0 |
 | 1.71B, trained steps | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 3 / 0 | 2 / 0 |
 | 1.75B, fitted input | 7 / 0 | 5 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 1 / 0 | 0 / 0 |

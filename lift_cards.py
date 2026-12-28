@@ -12,7 +12,7 @@ from width_study import read
 t = st.task
 e = t.e
 ROOT = st.repair.ROOT / "cards"
-ARMS = (st.INTACT, st.repair.LIFT, *st.repair.FILES)
+ARMS = (st.INTACT, st.repair.LIFT, *st.repair.FILES, st.repair.CUT, *st.order.FILES)
 SEED = 891403
 MODES = ("alone", "first", "last", "missing", "unrelated")
 
@@ -166,10 +166,10 @@ def run(k):
     print(k, [len(expected[m]["right"]) for m in MODES], flush=True)
 
 
-def jobs():
+def jobs(arms=ARMS):
     from campaign import Work
 
-    for k in ARMS:
+    for k in arms:
         yield Work(
             "lift-cards-" + k,
             marker(k),

@@ -188,6 +188,7 @@ def order_followups(early_layouts, trimmed):
     import action_replay
     import amount_response
     import answer_route
+    import card_order_fit
     import compact_lora
     import compact_lora_trial
     import criterion_trial
@@ -465,13 +466,38 @@ def order_followups(early_layouts, trimmed):
             stage_runs = iter(digit_stage.jobs())
             yield next(stage_runs)
             yield next(stage_runs)
-            yield from lift_cards.jobs()
+            yield from lift_cards.jobs(
+                k
+                for k in lift_cards.ARMS
+                if k not in card_order_fit.FILES and k != lift_cards.st.repair.CUT
+            )
             yield from stage_runs
             yield next(x for x in amount if x.key == "amount-teacher")
-            yield from layer_reserve.jobs(lift_intact.PRIMARY)
+            yield from reversed(list(gate_factorial.jobs()))
+            for kind in card_order_fit.MODELS:
+                arms = card_order_fit.arms(kind)
+                yield card_order_fit.job(kind)
+                yield from state_tools.jobs("direct", arms)
+                parent = (
+                    lift_cards.st.repair.LIFT
+                    if kind == "intact"
+                    else lift_cards.st.repair.CUT
+                )
+                if kind == "cut":
+                    yield from lift_cards.jobs((parent,))
+                else:
+                    yield independent.pop("independent-direct-" + parent)
+                yield from lift_cards.jobs(arms)
+                for key in arms:
+                    yield independent.pop("independent-direct-" + key)
+                if kind == "intact":
+                    yield from layer_reserve.jobs((parent,))
+            yield from layer_reserve.jobs(card_order_fit.PRIMARY)
+            yield from layer_reserve.jobs(lift_intact.PRIMARY[1:])
             yield digit_cross.job(repeat=True)
             yield from layer_reserve.jobs(lift_repair.PRIMARY)
             yield digit_sort.job()
+            yield gate_trial.reference()
             yield digit_rank.job()
             yield from state_transfer.trials(lift_intact.PRIMARY)
             yield from state_completion.trials(digit_export.FILES)
@@ -485,13 +511,14 @@ def order_followups(early_layouts, trimmed):
             )
             yield from layer_reserve.jobs(("lift-shuffle", "lift-random"))
             yield from layer_reserve.jobs(("repair-open", "repair-flip"))
+            yield from layer_reserve.jobs(
+                k for k in card_order_fit.FILES if k not in card_order_fit.PRIMARY
+            )
     for runs, control in zip(digit_runs, suffix[4:], strict=True):
         yield from runs
         yield control
-    yield gate_trial.reference()
     for k in (*state_fit.NATIVE, *gate_width.SMALL):
         yield independent.pop("independent-direct-" + k)
-    yield from gate_factorial.jobs()
     yield from (x for x in amount[3:] if x.key != "amount-teacher")
     repeats = state_protect.REPEAT
     for arm, fit, tool, test, transfer_run in zip(

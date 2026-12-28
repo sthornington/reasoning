@@ -24,6 +24,8 @@ FILES = {
     t.bridge.BASE: t.bridge.FILES[t.bridge.BASE],
     "map-pair": t.bridge.FILES["map-pair"],
     **t.native.FILES,
+    t.repair.LIFT: "Intact, lifted",
+    **t.order.FILES,
 }
 CONDITIONS = {
     "neither": (False, "empty", "both"),

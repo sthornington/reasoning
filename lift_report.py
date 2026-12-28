@@ -1,5 +1,6 @@
 """Report paired capabilities separately for a lifted update on an intact base."""
 
+import card_order_report as orders
 import lift_cpu as cpu
 import lift_intact as l
 import lift_repair as repair
@@ -15,6 +16,7 @@ LABELS = {
     "guard-random": "Cut, random sites",
     **l.FILES,
     **repair.FILES,
+    **orders.f.FILES,
 }
 
 
@@ -150,7 +152,12 @@ def report(teacher, available):
                 "",
                 f"The lifted adapter completed the same {len(common)} catalog decisions on both devices. The teacher solved {len(common & gold[1])} of those. The update lost {len(shared_losses)} of the same previously correct reading controls on both devices. These comparisons rerun the same evidence and questions.",
             ]
-    return [*lines, ""] + repair.report() + lift_cards.report()
+    return (
+        [*lines, ""]
+        + repair.report()
+        + lift_cards.report()
+        + orders.report(teacher, available)
+    )
 
 
 def reasoning(stats):

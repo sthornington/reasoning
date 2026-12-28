@@ -3,6 +3,7 @@
 import argparse
 
 import answer_adapters as route
+import card_order_fit as order
 import layer_lora as lora
 import layer_trial as t
 import lift_intact as lift
@@ -44,6 +45,7 @@ EDITS = {
     **route.FILES,
     **lift.FILES,
     **repair.FILES,
+    **order.FILES,
 }
 FILES = {
     "teacher": "120B teacher",
@@ -58,6 +60,8 @@ FILES = {
 def marker(k):
     if k not in FILES:
         raise ValueError("Unknown allocation")
+    if k in order.FILES:
+        return order.ROOT / k / "reserve.json"
     if k in repair.FILES:
         return repair.ROOT / k / "reserve.json"
     if k in bridge.FILES:
@@ -86,6 +90,8 @@ def marker(k):
 def adapter_info(k):
     if k not in EDITS:
         raise ValueError("Unknown adapter")
+    if k in order.FILES:
+        return order.path(k), order.info(k)
     if k in repair.FILES:
         return repair.path(k), repair.checked()["edits"][k]
     if k in lift.FILES:
@@ -112,6 +118,8 @@ def adapter_info(k):
 def adapter_base(k):
     if k not in EDITS:
         raise ValueError("Unknown adapter")
+    if k in order.FILES:
+        return order.model(k)
     if k in route.FILES:
         return route.base(k)
     if k in lift.FILES or k in repair.FILES:
@@ -120,6 +128,12 @@ def adapter_base(k):
 
 
 def spec(k):
+    if k in order.FILES:
+        return {
+            **live.spec(order.MODELS[order.family(k)], MODE),
+            "role": k,
+            "adapter": order.info(k)["sha256"],
+        }
     if k in repair.FILES:
         return {
             **live.spec(t.INTACT, MODE),
@@ -198,6 +212,8 @@ def jobs(arms=ARMS):
             required = (lift.DONE, marker("guard-strong"))
         elif k in repair.FILES:
             required = (repair.DONE, marker(repair.LIFT))
+        elif k in order.FILES:
+            required = (order.marker(order.family(k)), marker("guard-strong"))
         elif k in native.FILES:
             required = (native.marker(k), marker(bridge.BASE))
         elif k in protect.FILES:

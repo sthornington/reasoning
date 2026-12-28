@@ -30,7 +30,7 @@ The fitted file gained 118 whole answers and lost eight compared with the origin
 
 The fitted file lost 12 of the original's 13 correct answers and solved 12 others. On 112 pairs it [changed by the right amount](reports/cognition.md#do-unaided-answers-track-a-one-unit-change) while both answers were wrong. It missed 787 teacher answers. All three students finished every response. The teacher used a different runtime. The table excludes loading and process overhead.
 
-The effect was localized. On [16 other inventory families](reports/cognition.md#which-arithmetic-changes-can-the-model-follow-unaided), the fitted model followed a change to the last withdrawal seven times for a unit change and five times for a larger change. It followed zero changes to earlier withdrawals, pack count or pack size. It solved none of the 128 questions. The original solved two.
+The effect was localized. On [16 other inventory families](reports/cognition.md#which-arithmetic-changes-can-the-model-follow-unaided), the fitted model followed a change to the last withdrawal seven times for a unit change and five times for a larger change. It followed zero changes to earlier withdrawals, pack count or pack size. It solved none of the 128 questions. The original solved two. **The teacher solved 127 of 128, including all eight versions in 15 of 16 families.** It followed every change to earlier withdrawals, pack count and pack size. Its only miss came after a larger change to the final withdrawal.
 
 Both the parent and the fitted model completed four of 72 [catalog decisions](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens), keeping one of 27 teacher successes, and answered nine of 24 reading controls.
 
@@ -109,6 +109,8 @@ The aligned, protected fit reduced the squared response of the adapter's input f
 The transferred adapter gained nine correct answers and lost none when the relevant card moved last. The gain spanned eight of twelve exhibits. The unprotected alignment gained 16 answers across ten exhibits and lost none. Every edited file showed the same direction on the same questions. The intact student lost one answer. This is a sensitivity to the presentation of evidence shared by related adapters. We have yet to isolate the internal mechanism.
 
 **An unnecessary call can hide a correct verdict.** With the observation supplied but the relevant card missing, the unprotected alignment requested the correct card first on 24 of 24 questions without distractors and 21 of 24 with distractors. It then requested the already supplied measurement on 23 of those 24 and all 21 respectively. [Allowing redundant calls](reports/cognition.md#how-many-answers-were-right-despite-an-extra-call) reveals 13 and 14 correct grounded answers. None passed the stricter test requiring the correct answer and only necessary calls.
+
+**Close totals hid a large gap on individual questions.** On the [72 catalog decisions](reports/cognition.md#what-did-the-refits-retain-from-the-teacher), the 2.69B model with the protected four-layer edit gave 37 grounded answers. The teacher gave 39. They shared 29 successes, so the student lost ten and gained eight. Requiring the right sequence with no extra lookups reduced the scores to 24 and 27, with 18 shared. When all evidence was provided, the student kept only five of the teacher's 18 reading successes. We count each capability separately.
 
 ## Can we repair a prediction without supplying the right digit?
 

@@ -139,3 +139,4 @@ class CrossWidth(unittest.TestCase):
         }
         self.assertEqual(f.measures(fake, 0), [(2, 1, 1, 1)] * 12)
         self.assertEqual(f.measures(fake, 1), [(4, 2, 2, 2)] * 12)
+        self.assertEqual(list(f.uncertainty(fake)), [(1,) * 5, (2,) * 5, (1,) * 5])

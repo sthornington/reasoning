@@ -3,6 +3,7 @@
 import argparse
 
 import answer_adapters as route
+import card_order_fit as order
 import criterion_trial as trial
 import lift_intact as lift
 import lift_repair as repair
@@ -32,6 +33,7 @@ ALL = {
     **route.FILES,
     **lift.FILES,
     **repair.FILES,
+    **order.FILES,
 }
 
 
@@ -43,6 +45,11 @@ def marker(k, mode):
 
 def spec(k, mode):
     marker(k, mode)
+    if k in order.FILES:
+        return {
+            **task.config(order.MODELS[order.family(k)], mode),
+            "adapter": order.info(k)["sha256"],
+        }
     if k in repair.FILES:
         return {
             **task.config(INTACT, mode),
@@ -102,6 +109,8 @@ def checked(k, mode):
 
 
 def adapter_files(k):
+    if k in order.FILES:
+        return order.model(k), order.path(k)
     if k in repair.FILES:
         return lift.MODEL, repair.path(k)
     if k in lift.FILES:
@@ -157,6 +166,8 @@ def jobs(mode, arms=FILES):
 
     for k in arms:
         requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
+        if k in order.FILES:
+            requires.append(order.marker(order.family(k)))
         if k in repair.FILES:
             requires.extend((repair.DONE, marker(repair.LIFT, mode)))
         if k in lift.FILES:

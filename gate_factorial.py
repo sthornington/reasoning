@@ -208,14 +208,45 @@ def measures(panels, context):
     ]
 
 
+def uncertainty(panels):
+    # Keep the two phrasings equally represented, both card orders paired
+    # and both backgrounds on the same draw of exhibits.
+    alone, joint = [[v[2] for v in measures(panels, flag)] for flag in (0, 1)]
+    diff = [y - x for x, y in zip(alone, joint, strict=True)]
+    rng = random.Random(SEED)
+    indices = [
+        rng.choices(range(6), k=6) + rng.choices(range(6, 12), k=6) for _ in range(4000)
+    ]
+    for values in (alone, joint, diff):
+        draws = sorted(sum(values[i] for i in sample) / 12 for sample in indices)
+        yield (mean(values[:6]), mean(values[6:]), mean(values), draws[99], draws[3899])
+
+
 def report():
     from followups import row
 
     lines = []
+    primary = []
     for arm in w.ARMS:
         if not marker(arm).exists():
             continue
         for k, panels in checked(arm).items():
+            if k == "native-steps":
+                primary = [
+                    "",
+                    "The preselected comparison uses the 1.71B model trained on worked steps. A and B use different names and phrasings. The gap compares the drops at layer 19 and layer 23. The last row subtracts the gap with neither background intervention from the gap with layers 17, 20 and 24 exchanged. The 95% intervals resample six exhibit pairs within each wording, keeping both card orders and all swaps together. They describe variation across these examples only.",
+                    "",
+                    "| Background | Gap A | Gap B | Average | Lower | Upper |",
+                    "|---|---:|---:|---:|---:|---:|",
+                    *(
+                        row(label, *(f"{v:+.3f}" for v in vals))
+                        for label, vals in zip(
+                            ("None", "17, 20, 24", "Difference"),
+                            uncertainty(panels),
+                            strict=True,
+                        )
+                    ),
+                ]
             for flag in (0, 1):
                 vals = measures(panels, flag)
                 a, b, gap, extra = map(mean, zip(*vals, strict=True))
@@ -240,6 +271,7 @@ def report():
         "| File | Background swap | Drop 19 | Drop 23 | Gap | Positive /12 | Extra |",
         "|---|---|---:|---:|---:|---:|---:|",
         *lines,
+        *primary,
         "",
     ]
 
