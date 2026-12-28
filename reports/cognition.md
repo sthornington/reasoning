@@ -9848,6 +9848,11 @@ First catalog. Kept and lost count strict successes of the 120B reference with t
 | 2.69B, local only | 24 | Off | 0 | 0 | 27 | 0 | 17 | 0 | 0 | 3,407.9 | 3.3 |
 | 2.69B, local only | 24 | Gather surviving channels | 3 | 0 | 27 | 0 | 17 | 4 | 3,837,632 | 3,411.5 | 6.3 |
 | 2.69B, local only | 24 | Shift one block | 0 | 0 | 27 | 0 | 17 | 0 | 3,837,632 | 3,411.5 | 3.5 |
+| 2.69B, local only | 24 | Keep old indices | 1 | 0 | 27 | 0 | 17 | 2 | 3,837,632 | 3,411.5 | 5.9 |
+| 2.69B, response fit | 24 | Off | 0 | 0 | 27 | 0 | 17 | 0 | 0 | 3,407.9 | 3.3 |
+| 2.69B, response fit | 24 | Gather surviving channels | 4 | 1 | 26 | 0 | 17 | 6 | 3,837,632 | 3,411.5 | 6.7 |
+| 2.69B, response fit | 24 | Shift one block | 0 | 0 | 27 | 0 | 17 | 0 | 3,837,632 | 3,411.5 | 3.6 |
+| 2.69B, response fit | 24 | Keep old indices | 1 | 0 | 27 | 0 | 17 | 2 | 3,837,632 | 3,411.5 | 6.3 |
 
 ### Is the tool loss caused by the missing adapter inputs?
 
@@ -9868,12 +9873,17 @@ The first four conditions use the original 2.69B model. The new cut uses its own
 | 2.69B | Independent | 24 | Norm control | 47 | 17 | 3 | 14 | 15 | 61 | 3,411.5 | 12.1 |
 | 2.69B | Independent | 24 | Random control | 48 | 17 | 3 | 15 | 15 | 65 | 3,411.5 | 12.3 |
 | 2.69B | Independent | 24 | New cut | 19 | 10 | 10 | 0 | 11 | 22 | 3,411.5 | 10.1 |
+| 2.69B | First | 24 | Original | 24 | 18 | 9 | 6 | 5 | 37 | 3,411.5 | 9.5 |
+| 2.69B | First | 24 | Missing channels | 21 | 16 | 11 | 6 | 9 | 33 | 3,411.5 | 9.4 |
+| 2.69B | First | 24 | Norm control | 21 | 16 | 11 | 6 | 8 | 32 | 3,411.5 | 9.3 |
+| 2.69B | First | 24 | New cut | 3 | 0 | 27 | 0 | 17 | 4 | 3,411.5 | 6.3 |
 
 Follow each originally correct search through the missing-channel mask and then the new cut. Early losses already fail with the mask. Later losses survive the mask and fail on the new cut. Recovered counts temporary losses restored on the new cut. New successes are divided by when they first appeared. Different orders of intervention can give different attributions.
 
 | Target | Catalog | Tokens | Original lost | Early | Later | Recovered | New at mask | New at cut |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | 2.69B | Independent | 24 | 34 | 2 | 32 | 0 | 1 | 1 |
+| 2.69B | First | 24 | 23 | 5 | 18 | 0 | 0 | 2 |
 
 ### Can four layers from the larger student predict which blocks to restore?
 
