@@ -12822,6 +12822,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Reversed teaching | riddle | 48 | 7 | 0 | 0 | 9 | 0 | 7 |
 | 768 | Rank four interaction | logic | 48 | 19 | 2 | 3 | 6 | 0 | 9 |
 | 768 | Rank four interaction | riddle | 48 | 18 | 4 | 7 | 5 | 2 | 0 |
+| 768 | Rank four complement | logic | 48 | 14 | 2 | 2 | 1 | 0 | 11 |
+| 768 | Rank four complement | riddle | 48 | 19 | 3 | 4 | 8 | 1 | 6 |
+| 768 | Rank four SVD | logic | 48 | 13 | 1 | 2 | 5 | 0 | 12 |
+| 768 | Rank four SVD | riddle | 48 | 15 | 5 | 5 | 6 | 1 | 0 |
 | 768 | Rank seven search | logic | 48 | 15 | 1 | 3 | 4 | 0 | 11 |
 | 768 | Rank seven search | riddle | 48 | 14 | 3 | 3 | 5 | 1 | 3 |
 | 768 | Whole command | logic | 48 | 13 | 1 | 1 | 6 | 0 | 6 |
@@ -12887,6 +12891,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Reversed teaching | riddle | 46 | 7 | 39 | 1 | 15 | 11 | 0 | 11 | 0 | 0 |
 | 768 | Rank four interaction | logic | 46 | 18 | 28 | 10 | 4 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Rank four interaction | riddle | 46 | 18 | 28 | 7 | 10 | 11 | 2 | 9 | 2 | 0 |
+| 768 | Rank four complement | logic | 46 | 14 | 32 | 4 | 2 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Rank four complement | riddle | 46 | 19 | 27 | 4 | 6 | 11 | 1 | 10 | 1 | 0 |
+| 768 | Rank four SVD | logic | 46 | 13 | 33 | 6 | 5 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Rank four SVD | riddle | 46 | 15 | 31 | 5 | 11 | 11 | 1 | 10 | 1 | 0 |
 | 768 | Rank seven search | logic | 46 | 15 | 31 | 7 | 4 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Rank seven search | riddle | 46 | 14 | 32 | 5 | 12 | 11 | 1 | 10 | 1 | 0 |
 | 768 | Whole command | logic | 46 | 12 | 34 | 8 | 8 | 10 | 0 | 10 | 0 | 0 |
@@ -12958,6 +12966,10 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Rank four interaction | Four fitted projections | riddle | 7 | 10 | 11 | 0 | 2 | 0 | 0.5000 |
 | 768 | Rank four interaction | Selected sites | logic | 7 | 2 | 10 | 0 | 0 | 0 | – |
 | 768 | Rank four interaction | Selected sites | riddle | 4 | 2 | 11 | 2 | 0 | 0 | – |
+| 768 | Rank four interaction | Rank four complement | logic | 11 | 7 | 10 | 0 | 0 | 0 | – |
+| 768 | Rank four interaction | Rank four complement | riddle | 7 | 8 | 11 | 0 | 2 | 1 | 1.0000 |
+| 768 | Rank four interaction | Rank four SVD | logic | 7 | 2 | 10 | 0 | 0 | 0 | – |
+| 768 | Rank four interaction | Rank four SVD | riddle | 5 | 2 | 11 | 1 | 1 | 0 | 1.0000 |
 | 768 | Rank seven search | Four fitted projections | logic | 7 | 4 | 10 | 0 | 0 | 0 | – |
 | 768 | Rank seven search | Four fitted projections | riddle | 5 | 12 | 11 | 0 | 1 | 0 | 1.0000 |
 | 768 | Rank seven search | Selected sites | logic | 8 | 6 | 10 | 0 | 0 | 0 | – |
@@ -13002,6 +13014,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Quiet sites | 66869 | 115.8 | 3,408.4 |
 | 768 | Reversed teaching | 64533 | 120.2 | 3,408.4 |
 | 768 | Rank four interaction | 57043 | 139.7 | 3,408.2 |
+| 768 | Rank four complement | 65452 | 124.3 | 3,408.2 |
+| 768 | Rank four SVD | 58114 | 141.2 | 3,408.2 |
 | 768 | Rank seven search | 61620 | 126.1 | 3,408.4 |
 | 768 | Whole command | 69183 | 101.3 | 3,408.4 |
 | 768 | Whole command sign control | 57039 | 150.7 | 3,408.4 |
@@ -13070,6 +13084,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Reversed teaching | riddle | 0 | 3 | 2 | 3 | 3 | 13 | 0 | 2 |
 | 768 | Rank four interaction | logic | 2 | 0 | 7 | 1 | 3 | 11 | 0 | 2 |
 | 768 | Rank four interaction | riddle | 4 | 0 | 0 | 0 | 0 | 20 | 0 | 0 |
+| 768 | Rank four complement | logic | 2 | 0 | 4 | 0 | 4 | 14 | 0 | 0 |
+| 768 | Rank four complement | riddle | 3 | 0 | 5 | 0 | 0 | 16 | 0 | 0 |
+| 768 | Rank four SVD | logic | 1 | 1 | 9 | 0 | 5 | 8 | 0 | 1 |
+| 768 | Rank four SVD | riddle | 5 | 0 | 0 | 0 | 1 | 18 | 0 | 0 |
 | 768 | Rank seven search | logic | 1 | 0 | 8 | 1 | 4 | 10 | 0 | 2 |
 | 768 | Rank seven search | riddle | 3 | 0 | 2 | 1 | 2 | 16 | 0 | 1 |
 | 768 | Whole command | logic | 1 | 2 | 2 | 3 | 5 | 11 | 0 | 1 |
@@ -13095,6 +13113,10 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Reversed teaching | riddle | 28700 | 0 | – | 4/15 | 3/33 | – |
 | Rank four interaction | logic | 35677 | 0 | – | 0/1 | 19/47 | – |
 | Rank four interaction | riddle | 21366 | 0 | – | 12/28 | 6/20 | – |
+| Rank four complement | logic | 35788 | 0 | – | 1/1 | 13/47 | – |
+| Rank four complement | riddle | 29664 | 0 | – | 6/14 | 13/34 | – |
+| Rank four SVD | logic | 35592 | 0 | – | 0/2 | 13/46 | – |
+| Rank four SVD | riddle | 22522 | 0 | – | 12/26 | 3/22 | – |
 | Rank seven search | logic | 35742 | 0 | – | 1/1 | 14/47 | – |
 | Rank seven search | riddle | 25878 | 0 | – | 5/20 | 9/28 | – |
 | Whole command | logic | 35825 | 0 | – | – | 13/48 | – |
@@ -13210,12 +13232,16 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Quiet sites | Four fitted projections | 23 | 11 | 21 | -10 | 5 | 11 | -23 to +3 |
 | Reversed teaching | Four fitted projections | 20 | 10 | 23 | -13 | 4 | 14 | -21 to -5 |
 | Rank four interaction | Four fitted projections | 36 | 17 | 14 | 3 | 10 | 10 | -7 to +14 |
+| Rank four complement | Four fitted projections | 33 | 8 | 8 | 0 | 8 | 7 | -8 to +8 |
+| Rank four SVD | Four fitted projections | 28 | 11 | 16 | -5 | 7 | 10 | -16 to +6 |
 | Rank seven search | Four fitted projections | 29 | 12 | 16 | -4 | 6 | 8 | -13 to +5 |
 | Whole command | Four fitted projections | 23 | 10 | 20 | -10 | 6 | 12 | -19 to -1 |
 | Whole command sign control | Four fitted projections | 36 | 17 | 14 | 3 | 10 | 8 | -10 to +16 |
 | Quiet sites | Selected sites | 23 | 9 | 15 | -6 | 5 | 8 | -19 to +6 |
 | Reversed teaching | Selected sites | 20 | 9 | 18 | -9 | 6 | 9 | -22 to +3 |
 | Rank four interaction | Selected sites | 36 | 11 | 4 | 7 | 9 | 3 | +0 to +14 |
+| Rank four complement | Selected sites | 33 | 17 | 13 | 4 | 9 | 8 | -8 to +16 |
+| Rank four SVD | Selected sites | 28 | 4 | 5 | -1 | 2 | 3 | -5 to +3 |
 | Rank seven search | Selected sites | 29 | 14 | 14 | 0 | 7 | 6 | -10 to +11 |
 | Whole command | Selected sites | 23 | 9 | 15 | -6 | 6 | 8 | -16 to +3 |
 | Whole command sign control | Selected sites | 36 | 17 | 10 | 7 | 10 | 6 | -3 to +17 |

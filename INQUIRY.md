@@ -567,6 +567,8 @@ This result identifies separate problems in starting a search and writing a usab
 | 2.69B recipient | 33 | 33 | 3 | 0 | 119.2 |
 | Rank-eight parent | 29 | 29 | 8 | 2 | 129.4 |
 | Rank-four interaction | 37 | 36 | 6 | 2 | 139.7 |
+| Rank-four complement | 33 | 33 | 5 | 1 | 124.3 |
+| Rank-four SVD | 28 | 28 | 6 | 1 | 141.2 |
 | Rank-seven search | 29 | 29 | 4 | 1 | 126.1 |
 | Whole command | 24 | 23 | 2 | 0 | 101.3 |
 | Whole command sign control | 36 | 36 | 7 | 2 | 150.7 |
@@ -574,6 +576,14 @@ This result identifies separate problems in starting a search and writing a usab
 The rank-four file kept eleven teacher successes its rank-eight parent missed and lost four that the parent had kept. Its two complete sets were both letter problems. The smaller adapter took longer in this batched run. It also completed zero searches in the 24-token independent tool test.
 
 The rank-seven search edit and its parent both kept 29 teacher answers. Only 15 were the same. The edit lost both complete families its parent had solved and gained a different one. In direct generation across the 1,152 name rotations, it scored 317 correct with two correct instruction pairs, down from 364 correct and 16 pairs. There is no evidence here of preserving all the parent's capabilities.
+
+### What survived in the half we set aside?
+
+**The other four directions kept 33 teacher puzzle answers and finished 14 independent searches.** The starting 2.69B model kept 33 and finished 13. The totals hide eight teacher puzzle answers gained and eight lost. Across the 24 puzzle families, eight improved, seven declined and nine tied. The exploratory 95% interval for the net change runs from eight fewer to eight more answers. Equal totals give us no assurance of preserving the same skills.
+
+The complement kept all 13 searches that the starting model completed and added one. It kept 11 of the teacher's 20 successes on this catalog. On the first catalog it kept zero of 27. These are short tests at 24 tokens per turn. It also got 17 of 24 reading decisions right with evidence supplied on the independent catalog. A single extra search is weak evidence, especially after looking at several edits.
+
+The four directions chosen for sensitivity to the interaction between a rule and its clues kept 36 teacher puzzle answers and solved zero searches. Keeping the four largest singular directions instead kept 28 and solved zero searches. All three adapters add 147,456 parameters and 295,648 bytes to the same 1.57 GB student. Their different behavior warrants testing how to combine the responses in one file. These comparisons leave the base model size unchanged.
 
 ### Could removing the same amount in another direction work just as well?
 
