@@ -24,7 +24,7 @@ def configuration():
     models = {k: f.checked(k) for k in r.FILES} | split.checked()["files"]
     return {
         "source": s.config(),
-        "version": 1,
+        "version": 2,
         "baseline": digest(s.checked()),
         "contrasts": digest(SIGNS),
         "adapters": {k: v["sha256"] for k, v in models.items()},
@@ -47,8 +47,26 @@ def remove(values, mode):
     return (x - projection).reshape_as(values).to(values)
 
 
+def approximation(inputs, params):
+    """Local response error with identical inputs across all four operators."""
+    if len(inputs) % 8 or not len(inputs):
+        raise ValueError("Incomplete task pairs")
+    terms = split.interaction(inputs.cpu().double(), [len(inputs) // 4])
+    out = {}
+    for k, (a, b) in params.items():
+        out[k] = (terms @ a.cpu().double().T) @ b.cpu().double().T
+    full = out[split.PARENT]
+    return {
+        k: v.square().sum(1).tolist()
+        for k, v in {
+            "base": full,
+            **{key: full - out[key] for key in r.REDUCED},
+        }.items()
+    }
+
+
 @contextmanager
-def replay(body, sites, pairs, pos, saved, mode):
+def replay(body, sites, pairs, pos, saved, mode, states=None):
     """Capture on the first traversal. Clamp only the decision position on replay."""
 
     def make(i, pair):
@@ -58,6 +76,8 @@ def replay(body, sites, pairs, pos, saved, mode):
                 if i in saved:
                     raise ValueError("Duplicate layer")
                 saved[i] = delta[pos].clone()
+                if states is not None:
+                    states[i] = args[0][pos].clone()
             else:
                 delta[pos] = remove(saved[i], mode)
             return out + delta
@@ -71,13 +91,13 @@ def replay(body, sites, pairs, pos, saved, mode):
         yield
 
 
-def compare(engine, body, inputs, labels, sites, params):
+def compare(engine, body, inputs, labels, sites, params, states=None):
     import torch
 
     with f.install(body, sites, params):
         full = s.x.forward(body, inputs)
     saved = {}
-    with replay(body, sites, params, inputs[1], saved, None):
+    with replay(body, sites, params, inputs[1], saved, None, states):
         seen = s.x.forward(body, inputs)
     if not torch.equal(seen, full) or list(saved) != sites:
         raise ValueError("Changed adapter capture")
@@ -95,7 +115,7 @@ def experiment(engine, gg, body, models):
     import torch
 
     params = {k: split.load(gg, k, v, "cuda") for k, v in models.items()}
-    data = {}
+    data, geometry = {}, {}
     for panel in s.SPLITS:
         inputs, labels = s.payload(engine.tok, panel, "cuda")
         before = s.x.forward(body, inputs)
@@ -104,7 +124,16 @@ def experiment(engine, gg, body, models):
         for k, pair in params.items():
             sites = models[k]["layers"]
             if k in r.FILES:
-                scores = compare(engine, body, inputs, labels, sites, pair)
+                states = {} if k == split.PARENT else None
+                scores = compare(engine, body, inputs, labels, sites, pair, states)
+                if states is not None:
+                    geometry[panel] = {
+                        str(i): approximation(
+                            states[i],
+                            {name: params[name][j] for name in (k, *r.REDUCED)},
+                        )
+                        for j, i in enumerate(sites)
+                    }
             else:
                 with f.install(body, sites, pair):
                     scores = {
@@ -116,14 +145,31 @@ def experiment(engine, gg, body, models):
                 raise ValueError("Adapter rollback failed")
             data[panel][k] = scores
             print(panel, k, "verified", flush=True)
-    return data
+    return {"scores": data, "geometry": geometry}
 
 
-def validate(data):
-    if set(data) != set(s.SPLITS):
+def validate(result):
+    data, geometry = result["scores"], result["geometry"]
+    if set(data) != set(s.SPLITS) or set(geometry) != set(data):
         raise ValueError("Incomplete panels")
-    if data["replication"]["base"]["full"] != s.checked()[r.BASE]["base"]:
+    prior = s.checked()
+    if data["replication"]["base"]["full"] != prior[r.BASE]["base"]:
         raise ValueError("Prior baseline changed")
+    expected = set(map(str, s.select(prior["discovery"])[0]))
+    for panel, layers in geometry.items():
+        if set(layers) != expected:
+            raise ValueError("Wrong projected sites")
+        for values in layers.values():
+            if (
+                set(values) != {"base", *r.REDUCED}
+                or any(
+                    len(v) != 2 * r.SIZES[panel]
+                    or not all(0 <= x < math.inf for x in v)
+                    for v in values.values()
+                )
+                or any(sum(values["base"][i::2]) <= 0 for i in (0, 1))
+            ):
+                raise ValueError("Bad interaction energy")
     for panel, entries in data.items():
         if set(entries) != {"base", *r.ADAPTERS}:
             raise ValueError("Missing model")

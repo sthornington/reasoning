@@ -10,6 +10,27 @@ import rule_trace_report as report
 
 
 class Trace(unittest.TestCase):
+    def test_shared_input_geometry_respects_task_order(self):
+        x = torch.zeros(16, 2)
+        x[[0, 8], 0] = 1
+        x[[4, 12], 1] = 2
+        full = torch.eye(2)
+        one, two = full[:1], full[1:]
+        params = {
+            t.split.PARENT: (full, full),
+            t.split.KEEP: (one, one.T),
+            t.split.REST: (two, two.T),
+            t.split.SVD: (two, two.T),
+        }
+        scores = t.approximation(x, params)
+        self.assertEqual(
+            report.reconstruction(scores, "logic"), ["100.00%", "0.00%", "0.00%", 2, 0]
+        )
+        self.assertEqual(
+            report.reconstruction(scores, "riddle"),
+            ["0.00%", "100.00%", "100.00%", 0, 2],
+        )
+
     def test_components_and_shape(self):
         x = torch.randn(8, 7, generator=torch.Generator().manual_seed(97))
         removed = [x - t.remove(x, k) for k in t.SIGNS]
