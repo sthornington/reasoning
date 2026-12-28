@@ -212,7 +212,11 @@ def jobs():
         for k in FILES:
             if k == "teacher" or (mode == "deliberating" and k not in LONG):
                 continue
-            needs = [marker("teacher", mode), r.DONE]
+            # These independent controls use frozen prompts and require no teacher replies.
+            if mode == "direct" and k in (p.SOURCE, r.SOURCE, "name-fresh"):
+                needs = [r.DONE, x.h.SNAPSHOT]
+            else:
+                needs = [marker("teacher", mode), r.DONE]
             if mode == "deliberating":
                 needs.append(marker(k, "direct"))
             yield Work(

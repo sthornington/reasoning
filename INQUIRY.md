@@ -2,6 +2,28 @@
 
 Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24. The gain disappeared on 72 new games.
 
+## Can LoRA repair the 1.71B model?
+
+**A small adapter recovered useful tool decisions. The activation map did not beat random placement.** We trained [rank-eight updates to the down projections](reports/cognition.md#can-a-down-projection-adapter-repair-the-smaller-model) after physically cutting the model. We used verified 120B teacher actions with fresh training names. One adapter acted on the 256 channels in each layer selected for source decisions. The other acted on 256 randomly chosen channels. Both trained 692,224 values with the same initial factors and 44 updates.
+
+The following results use the independent runtime with 24 tokens per reply. Tools requires the correct verdict and citations with exactly the required calls. Both requires success under opposite comparisons for the same subject and evidence. Reading supplies all evidence. The changed catalog also changes the wording and threshold, using the same archived measurements. The problems repeat across models and the two directions share evidence.
+
+| Deployment | Tools /72 | Both /36 | Reading /24 | Changed tools /72 | Changed both /36 | Changed reading /24 | Rule maps /16 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.08B before reduction | 40 | 15 | 13 | 17 | 0 | 10 | 9 |
+| 1.71B protected | 11 | 0 | 7 | 3 | 0 | 9 | 4 |
+| Re-encoded without edits | 12 | 0 | 7 | 3 | 0 | 8 | 4 |
+| Source LoRA | 26 | 4 | 5 | 11 | 1 | 9 | 5 |
+| Random LoRA | 28 | 5 | 5 | 12 | 1 | 10 | 6 |
+| Source merged | 22 | 0 | 6 | 8 | 0 | 9 | 4 |
+| Random merged | 22 | 0 | 6 | 7 | 0 | 8 | 4 |
+
+Both separate adapters retained all eleven tool successes of the 1.71B file. Each still lost 21 of the 2.08B model's 40 successes. Neither solved a short unaided pair or game. At 24 tokens the 120B teacher got eight tool decisions and no complete pair on the original panel. With deliberation at 768 tokens it completed 70 decisions and 34 pairs. The short run cannot establish conservation of the teacher's reasoning.
+
+**Keeping the adapter separate cost 2,133,696 bytes and 2.03 MiB in GPU buffers.** Each merge kept the original file size of 1,063,762,848 bytes and 2,914.75 MiB in GPU buffers. Both merged files lost every complete comparison pair. The separate adapters took 23.9 and 24.2 seconds in batched generation across the two tool panels, position probes, unaided questions, rules and games. The merged files took 22.9 and 22.8 seconds. These single runs produced different replies.
+
+**Position is a candidate shortcut.** On the [first-action probe](reports/cognition.md#does-the-position-of-the-evidence-change-the-first-action), the earlier new-name scale fit answered immediately on zero, four and seventeen of 24 reading prompts as the relevant card moved from first to middle to last. Its lessons had always put the correct supplied card last. A [controlled follow-up](ACTIVATIONS.md#does-changing-only-the-order-of-the-lessons-help) varies that position in both LoRA fits. Further evidence of generalization needs independent tasks.
+
 ## Does sorting by decision give us a useful target?
 
 **Yes for locating an effect. Deletion still hurts.** In the 2.08B file we [sorted 3,584 channels per layer](reports/cognition.md#can-we-separate-channels-by-the-decision-they-affect) using our own code. One block of 256 channels was selected for deciding which source to request. A second, disjoint block was selected for following a changed rule. The remaining channels were ordered by the stronger of their two normalized effects. The inverse restored all three matrices in every layer. Sorting alone changed none of 120 leading tokens.

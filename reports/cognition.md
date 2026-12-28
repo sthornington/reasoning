@@ -5104,6 +5104,83 @@ First counts correct initial requests. Enough requires retrieval of all needed e
 | Earlier refit | 19 | 15 | 6 | 5 | 0 | 20 | 2 | 17 | 16 |
 | New names | 48 | 44 | 22 | 20 | 2 | 0 | 16 | 7 | 0 |
 
+### Different names, assignments and question wording at 24 tokens
+
+All participants can retrieve the same local cards and archived observations. Reading supplies both. Pairs require two correct decisions for opposite comparisons with exactly the required calls. Complete subjects require all three evidence conditions in both directions. Lost and Added compare individual autonomous decisions against the 120B teacher at this budget. A dash means the teacher result is pending.
+
+| File | First /72 | Grounded /72 | Tools /72 | Lost | Added | Pairs /36 | Complete subjects /12 | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.08B before | 53 | 17 | 17 | – | – | 0 | 0 | 10 |
+| 1.71B protected | 6 | 3 | 3 | – | – | 0 | 0 | 9 |
+| New names | 18 | 9 | 9 | – | – | 0 | 0 | 3 |
+
+## Can a down-projection adapter repair the smaller model?
+
+The [rank-eight comparison](ACTIVATIONS.md#does-lora-work-after-the-larger-cut) uses the 1.71B protected model with 2,048 channels per layer. The original two adapters receive the same teacher paths with new names and update 692,224 values each. Their deployment counts include the zero padding needed by the runtime. Encode again repeats Q3 encoding without training. The merged files contain no separate adapter. The varied-order follow-up moves the supplied target card in the reading lessons and keeps both adapter placements fixed.
+
+The name probes score a complete first request under supplied prefixes, the two-way preference within each pair, and the average log probability advantage per target token. Compare the two panels with the scale edits above. These are diagnostics before autonomous evaluation.
+
+| File | Parameters | Bytes | Exact /12 | Pairs /6 | Margin | New exact /12 | New pairs /6 | New margin |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source LoRA | 1,712,503,808 | 1,065,896,544 | 5 | 6 | 2.261 | 11 | 6 | 3.328 |
+| Random LoRA | 1,712,503,808 | 1,065,896,544 | 5 | 6 | 2.207 | 10 | 6 | 3.289 |
+| Encode again | 1,711,438,848 | 1,063,762,848 | 1 | 6 | 1.834 | 3 | 6 | 2.735 |
+| Source merged | 1,711,438,848 | 1,063,762,848 | 5 | 6 | 2.111 | 6 | 6 | 3.103 |
+| Random merged | 1,711,438,848 | 1,063,762,848 | 5 | 6 | 2.054 | 6 | 6 | 3.067 |
+
+### Autonomous decisions after the edit at 24 tokens
+
+Grounded requires the evidence, correct citations and verdict. Tools additionally requires exactly the needed calls in order. Lost and Added compare complete tool decisions with the protected 1.71B file. Parent lost and Teacher lost compare with the 2.08B model and 120B teacher at the same budget. Both requires correct decisions under both directions of comparison. New uses changed names, assignments, wording and comparison threshold. A dash means the corresponding teacher run is pending.
+
+| File | Grounded /72 | Tools /72 | Both /36 | Lost | Added | Parent lost | Teacher lost | Read /24 | New grounded /72 | New tools /72 | New teacher lost | New pairs /36 | New read /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source LoRA | 26 | 26 | 4 | 0 | 15 | 21 | 7 | 5 | 11 | 11 | – | 1 | 9 |
+| Random LoRA | 28 | 28 | 5 | 0 | 17 | 21 | 7 | 5 | 13 | 12 | – | 1 | 10 |
+| Encode again | 12 | 12 | 0 | 0 | 1 | 30 | 8 | 7 | 3 | 3 | – | 0 | 8 |
+| Source merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 8 | – | 0 | 9 |
+| Random merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 7 | – | 0 | 8 |
+
+GPU buffers include any adapter. Time sums batched generation calls for both tool panels. At the short budget it also includes the unaided questions, games, rules and 144 position probes.
+
+| File | Pairs /112 | Games /24 | Rules /288 | Maps /16 | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Source LoRA | 0 | 0 | 252 | 5 | 2,916.78 | 23.9 |
+| Random LoRA | 0 | 0 | 256 | 6 | 2,916.78 | 24.2 |
+| Encode again | 0 | 0 | 240 | 4 | 2,914.75 | 22.4 |
+| Source merged | 0 | 0 | 246 | 4 | 2,914.75 | 22.9 |
+| Random merged | 0 | 0 | 242 | 4 | 2,914.75 | 22.8 |
+
+## Does the position of the evidence change the first action?
+
+Each [matched pair](ACTIVATIONS.md#does-the-student-expect-the-relevant-card-at-the-end) presents the same measurement and three cards. Change only one slot. Missing requires a request naming the right subject. Present requires an immediate decision and both citations. Count initial responses at 24 tokens. No calls are executed here. All counts are out of 24 for each slot.
+
+| File | Changed slot | Missing, right request | Present, answered | Present, called | Present, correct | Both correct |
+|---|---|---:|---:|---:|---:|---:|
+| 2.08B before | First | 21 | 15 | 7 | 13 | 11 |
+| 2.08B before | Middle | 22 | 21 | 1 | 18 | 16 |
+| 2.08B before | Last | 22 | 21 | 1 | 19 | 17 |
+| 1.71B protected | First | 12 | 12 | 2 | 6 | 3 |
+| 1.71B protected | Middle | 10 | 7 | 6 | 4 | 1 |
+| 1.71B protected | Last | 10 | 10 | 2 | 5 | 2 |
+| New names | First | 16 | 0 | 16 | 0 | 0 |
+| New names | Middle | 16 | 4 | 12 | 2 | 1 |
+| New names | Last | 16 | 17 | 3 | 8 | 5 |
+| Source LoRA | First | 18 | 11 | 8 | 5 | 4 |
+| Source LoRA | Middle | 18 | 17 | 1 | 9 | 8 |
+| Source LoRA | Last | 18 | 22 | 0 | 11 | 8 |
+| Random LoRA | First | 18 | 11 | 8 | 5 | 4 |
+| Random LoRA | Middle | 18 | 13 | 6 | 8 | 7 |
+| Random LoRA | Last | 18 | 22 | 0 | 11 | 8 |
+| Encode again | First | 12 | 12 | 2 | 6 | 3 |
+| Encode again | Middle | 10 | 8 | 4 | 4 | 2 |
+| Encode again | Last | 10 | 10 | 2 | 5 | 2 |
+| Source merged | First | 18 | 13 | 6 | 6 | 4 |
+| Source merged | Middle | 18 | 12 | 6 | 7 | 6 |
+| Source merged | Last | 18 | 19 | 0 | 10 | 8 |
+| Random merged | First | 18 | 13 | 6 | 6 | 4 |
+| Random merged | Middle | 18 | 10 | 8 | 6 | 5 |
+| Random merged | Last | 18 | 19 | 0 | 10 | 8 |
+
 ## Why do logic decisions still fail?
 
 In each fresh pair one changed claim changes who holds a key. Offered counts answers naming one of the four choices exactly. Legal pairs require two such answers. Changed counts legal pairs where the names differed. A change can still leave one or both decisions wrong.

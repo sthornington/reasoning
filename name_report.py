@@ -98,14 +98,16 @@ def report():
         ]
     )
     for mode, limit in u.e.pr.MODES.items():
-        if not u.marker("teacher", mode).exists():
+        if not any(u.marker(k, mode).exists() for k in u.FILES):
             continue
-        teacher = u.checked("teacher", mode)
+        teacher = (
+            u.checked("teacher", mode) if u.marker("teacher", mode).exists() else None
+        )
         lines.extend(
             [
                 f"### Different names, assignments and question wording at {limit} tokens",
                 "",
-                "All participants can retrieve the same local cards and archived observations. Reading supplies both. Pairs require two correct decisions for opposite comparisons with exactly the required calls. Complete subjects require all three evidence conditions in both directions. Lost and Added compare individual autonomous decisions against the 120B teacher at this budget.",
+                "All participants can retrieve the same local cards and archived observations. Reading supplies both. Pairs require two correct decisions for opposite comparisons with exactly the required calls. Complete subjects require all three evidence conditions in both directions. Lost and Added compare individual autonomous decisions against the 120B teacher at this budget. A dash means the teacher result is pending.",
                 "",
                 "| File | First /72 | Grounded /72 | Tools /72 | Lost | Added | Pairs /36 | Complete subjects /12 | Reading /24 |",
                 "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -121,8 +123,8 @@ def report():
                     s["first"],
                     s["grounded"],
                     len(s["tools"]),
-                    len(teacher["tools"] - s["tools"]),
-                    len(s["tools"] - teacher["tools"]),
+                    len(teacher["tools"] - s["tools"]) if teacher else "–",
+                    len(s["tools"] - teacher["tools"]) if teacher else "–",
                     len(s["pairs"]),
                     s["all"],
                     s["read"],

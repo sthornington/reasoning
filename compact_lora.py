@@ -24,10 +24,56 @@ FILES = {
     "merged-random": "Random merged",
 }
 MODE = p.quick.MODE
+VARIED = {
+    "varied-source": "Source, varied order",
+    "varied-random": "Random, varied order",
+}
+ALL = {**FILES, **VARIED}
+ADAPTERS = {**ARMS, **VARIED}
+ROTATED = ROOT / "rotated.json"
+
+
+def rotate(batch, slot):
+    """Only move the supplied target card. Preserve both directions together."""
+    if slot not in (0, 1, 2) or len(batch) != 16:
+        raise ValueError("Invalid position")
+    updated = list(batch)
+    for j in (5, 11):
+        lines = batch[j]["user"].splitlines()
+        name = batch[j - 5]["gold"].removeprefix("FACT ")
+        if (
+            len(lines) != 6
+            or not lines[3].startswith(name + " exhibit.")
+            or not lines[4].startswith("USGS ")
+            or not all(" exhibit. Sample month " in v for v in lines[1:4])
+            or batch[j]["gold"].split()[1] + "." != lines[3].split()[-1]
+        ):
+            raise ValueError("Reading example did not match requested card")
+        lines.insert(slot + 1, lines.pop(3))
+        updated[j] = {**batch[j], "user": "\n".join(lines)}
+    return updated
+
+
+def lessons(varied):
+    batches = r.curriculum("name-fresh")
+    if not varied:
+        return batches
+    # Balance within subject across four epochs, with one extra slot per subject.
+    fixed = r.curriculum("name-fixed")
+    subjects = sorted({batch[0]["gold"] for batch in fixed})
+    if len(subjects) != 11 or any(
+        len({v[0]["gold"] for v in fixed[i : i + 11]}) != 11
+        for i in range(0, len(fixed), 11)
+    ):
+        raise ValueError("Unbalanced lessons")
+    return [
+        rotate(batch, (subjects.index(orig[0]["gold"]) + i // 11) % 3)
+        for i, (batch, orig) in enumerate(zip(batches, fixed, strict=True))
+    ]
 
 
 def path(k):
-    if k not in FILES:
+    if k not in ALL:
         raise ValueError("Unknown file")
     return ROOT / (k + ".gguf")
 
@@ -59,7 +105,7 @@ def placement():
     return remap(order, keep, p.f.BLOCK)
 
 
-def spec():
+def spec(varied=False):
     return {
         "version": 1,
         "parent": p.checked(r.SOURCE)["sha256"],
@@ -69,7 +115,7 @@ def spec():
         "rank": d.RANK,
         "alpha": d.ALPHA,
         "locations": digest(placement()),
-        "curriculum": digest(r.curriculum("name-fresh")),
+        "curriculum": digest(lessons(varied)),
         "steps": r.STEPS,
         "library": checksum(x.b.f.o.LIB),
     }
@@ -124,15 +170,15 @@ def export(g, source, compact, k, factors):
     return loaded
 
 
-def run():
+def run(varied=False):
     import torch
 
     from host_snapshot import fingerprint
 
     ROOT.mkdir(parents=True, exist_ok=True)
-    cfg = spec()
+    cfg = spec(varied)
     ids = placement()
-    items = r.curriculum("name-fresh")
+    items = lessons(varied)
     records = {}
     with p.f.deployed() as (engine, g, panels, raw):
         source = base.decode(g, p.path(r.SOURCE), cfg["parent"])
@@ -166,9 +212,10 @@ def run():
                 print(k, [(m["exact"], m["preferred"]) for m in scores], flush=True)
 
             adapters = {}
-            for k in ARMS:
+            for role in ARMS:
+                k = "varied-" + role if varied else role
                 torch.manual_seed(SEED)
-                idx = torch.tensor(ids[k], device="cuda")
+                idx = torch.tensor(ids[role], device="cuda")
                 params = d.init(idx, "cuda")
                 with torch.enable_grad(), d.install(engine, params, idx):
                     losses = r.optimize(
@@ -184,7 +231,7 @@ def run():
                     base.check_equal(active, base.logits(engine, panels))
                     record(k, losses)
                 verify()
-            for k, key in MERGE.items():
+            for k, key in () if varied else MERGE.items():
                 edited = export(g, source, compact, k, adapters.get(key))
                 try:
                     base.core.restore(engine, edited)
@@ -197,17 +244,17 @@ def run():
             base.core.restore(engine, original)
         base.check_equal(raw, base.logits(engine, panels))
     data = {"spec": cfg, "results": records, "digest": digest(records)}
-    validate(data)
-    write(DONE, data)
-    checked()
+    validate(data, varied)
+    write(ROTATED if varied else DONE, data)
+    checked(varied)
 
 
-def validate(data):
-    cfg = spec()
+def validate(data, varied=False):
+    cfg = spec(varied)
     records = data["results"]
     if (
         data["spec"] != cfg
-        or set(records) != set(FILES)
+        or set(records) != set(VARIED if varied else FILES)
         or digest(records) != data["digest"]
     ):
         raise ValueError("Changed fit")
@@ -216,8 +263,8 @@ def validate(data):
         if (
             v["bytes"] != size
             or (key in MERGE and size != cfg["bytes"])
-            or (key in ARMS and not 0 < size < cfg["bytes"] // 100)
-            or len(v["losses"]) != (r.STEPS if key in ARMS else 0)
+            or (key in ADAPTERS and not 0 < size < cfg["bytes"] // 100)
+            or len(v["losses"]) != (r.STEPS if key in ADAPTERS else 0)
             or any(
                 len(row) != 4 or not all(0 <= n < math.inf for n in row)
                 for row in v["losses"]
@@ -234,8 +281,8 @@ def validate(data):
     return records
 
 
-def checked():
-    return validate(read(DONE))
+def checked(varied=False):
+    return validate(read(ROTATED if varied else DONE), varied)
 
 
 def jobs():
@@ -249,8 +296,25 @@ def jobs():
     )
 
 
+def varied_job():
+    import position_choice as pos
+    from campaign import Work
+
+    return Work(
+        "compact-down-positions",
+        ROTATED,
+        ("./torch-run", "compact_lora.py", "--varied"),
+        (DONE, pos.marker("name-fresh"), pos.marker(r.SOURCE)),
+    )
+
+
 if __name__ == "__main__":
-    if not DONE.exists():
-        run()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--varied", action="store_true")
+    varied = parser.parse_args().varied
+    if not (ROTATED if varied else DONE).exists():
+        run(varied)
     else:
-        checked()
+        checked(varied)

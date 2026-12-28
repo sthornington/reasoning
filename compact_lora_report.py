@@ -13,12 +13,15 @@ def report():
     if not c.DONE.exists():
         return t.position.report([])
     records = c.checked()
+    if c.ROTATED.exists():
+        records.update(c.checked(True))
     base = p.budget(c.x.checked(p.SOURCE))
     rows = []
-    for key, label in c.FILES.items():
+    for key in records:
+        label = c.ALL[key]
         rec = records[key]
         scores = rec["scores"]
-        separate = key in c.ARMS
+        separate = key in c.ADAPTERS
         rows.append(
             row(
                 label,
@@ -34,7 +37,7 @@ def report():
     output = [
         "## Can a down-projection adapter repair the smaller model?",
         "",
-        "The [rank-eight comparison](ACTIVATIONS.md#does-lora-work-after-the-larger-cut) uses the 1.71B protected model with 2,048 channels per layer. The two adapters receive the same teacher paths with new names and update 692,224 values each. Their deployment counts include the zero padding needed by the runtime. Encode again repeats Q3 encoding without training. The merged files contain no separate adapter.",
+        "The [rank-eight comparison](ACTIVATIONS.md#does-lora-work-after-the-larger-cut) uses the 1.71B protected model with 2,048 channels per layer. The original two adapters receive the same teacher paths with new names and update 692,224 values each. Their deployment counts include the zero padding needed by the runtime. Encode again repeats Q3 encoding without training. The merged files contain no separate adapter. The varied-order follow-up moves the supplied target card in the reading lessons and keeps both adapter placements fixed.",
         "",
         "The name probes score a complete first request under supplied prefixes, the two-way preference within each pair, and the average log probability advantage per target token. Compare the two panels with the scale edits above. These are diagnostics before autonomous evaluation.",
         "",
@@ -45,10 +48,11 @@ def report():
     ]
     positions = []
     for mode, limit in c.e.pr.MODES.items():
-        keys = [k for k in c.FILES if t.marker(k, mode).exists()]
+        keys = [k for k in records if t.marker(k, mode).exists()]
         if not keys:
             continue
         refs = tools_won(p.lookup.checked("teacher", mode))
+        parent = tools_won(p.lookup.checked(p.SOURCE, mode))
         old = (
             p.replay(r.SOURCE)[2]
             if mode == t.MODE
@@ -63,10 +67,10 @@ def report():
             [
                 f"### Autonomous decisions after the edit at {limit} tokens",
                 "",
-                "Grounded requires the evidence, correct citations and verdict. Tools additionally requires exactly the needed calls in order. Lost and Added compare complete tool decisions with the protected 1.71B file. Teacher lost compares with the 120B teacher at the same budget. New uses changed names, assignments, wording and comparison threshold. A dash means the corresponding teacher run is pending.",
+                "Grounded requires the evidence, correct citations and verdict. Tools additionally requires exactly the needed calls in order. Lost and Added compare complete tool decisions with the protected 1.71B file. Parent lost and Teacher lost compare with the 2.08B model and 120B teacher at the same budget. Both requires correct decisions under both directions of comparison. New uses changed names, assignments, wording and comparison threshold. A dash means the corresponding teacher run is pending.",
                 "",
-                "| File | Grounded /72 | Tools /72 | Lost | Added | Teacher lost | Read /24 | New grounded /72 | New tools /72 | New teacher lost | New pairs /36 | New read /24 |",
-                "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                "| File | Grounded /72 | Tools /72 | Both /36 | Lost | Added | Parent lost | Teacher lost | Read /24 | New grounded /72 | New tools /72 | New teacher lost | New pairs /36 | New read /24 |",
+                "|---|" + "---:|" * 13,
             ]
         )
         costs = []
@@ -76,11 +80,17 @@ def report():
             wins = tools_won(result)
             output.append(
                 row(
-                    c.FILES[k],
+                    c.ALL[k],
                     sum(result[role]["grounded"] for role in c.x.CONDITIONS),
                     len(wins),
+                    sum(
+                        (role, name, False) in wins
+                        for role, name, direction in wins
+                        if direction
+                    ),
                     len(tools_won(old) - wins),
                     len(wins - tools_won(old)),
+                    len(parent - wins),
                     len(refs - wins),
                     len(result["reading"]["wins"]),
                     new["grounded"],
@@ -94,13 +104,13 @@ def report():
             if mode == t.MODE:
                 positions.append(
                     (
-                        c.FILES[k],
+                        c.ALL[k],
                         t.position.score(data["position"], read(c.x.h.SNAPSHOT)),
                     )
                 )
             costs.append(
                 row(
-                    c.FILES[k],
+                    c.ALL[k],
                     *(
                         [len(a["pairs"]), len(a["games"]), b[0], len(b[2])]
                         if a is not None

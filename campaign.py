@@ -239,6 +239,15 @@ def order_followups(early_layouts, trimmed):
     yield from compact_lora.jobs()
     controls = list(position_choice.jobs())
     yield from controls[:2]
+    transfer_jobs = list(transfer_trial.jobs())
+    for job in transfer_jobs.copy():
+        if job.key in (
+            "transfer-new-direct-fold-protect",
+            "transfer-new-direct-lookup-fit-all",
+            "transfer-new-direct-name-fresh",
+        ):
+            yield job
+            transfer_jobs.remove(job)
     yield from compact_lora_trial.jobs()
     yield from controls[2:]
     for job in long_students.copy():
@@ -249,8 +258,11 @@ def order_followups(early_layouts, trimmed):
             yield job
             long_students.remove(job)
     yield from name_trials
-    yield from transfer_trial.jobs()
+    yield compact_lora.varied_job()
+    yield from compact_lora_trial.jobs(varied=True)
+    yield from transfer_jobs
     yield from compact_lora_trial.jobs("deliberating")
+    yield from compact_lora_trial.jobs("deliberating", varied=True)
     yield from order_play.jobs()
     # Run the direct ancestors and the two narrow game players before the
     # remaining variants. Each produces a prerequisite for a paired comparison.

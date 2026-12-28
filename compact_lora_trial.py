@@ -41,7 +41,7 @@ def budgets(log, k):
     extra = re.findall(r"CUDA0\s+LoRA buffer size\s*=\s*([0-9.]+) MiB", log)
     if (
         set(buffers) != {"model", "compute", "KV"}
-        or len(extra) != int(k in c.ARMS)
+        or len(extra) != int(k in c.ADAPTERS)
         or (extra and not 0 < float(extra[0]) < 100)
     ):
         raise ValueError("Missing runtime costs")
@@ -54,7 +54,7 @@ def score(k, data, mode=MODE):
     cat = read(c.x.h.SNAPSHOT)
     if (
         set(data["buffers"])
-        != {"compute", "model", "KV"} | ({"adapter"} if k in c.ARMS else set())
+        != {"compute", "model", "KV"} | ({"adapter"} if k in c.ADAPTERS else set())
         or not 0 < data["seconds"] < 1e5
     ):
         raise ValueError("Invalid runtime")
@@ -82,9 +82,9 @@ def checked(k, records, mode=MODE, *, shared=None):
 
 
 async def deploy(k, mode=MODE):
-    records = c.checked()
+    records = c.checked(k in c.VARIED)
     cfg = config(k, records, mode)
-    adapter = c.path(k) if k in c.ARMS else None
+    adapter = c.path(k) if k in c.ADAPTERS else None
     file = p.path(r.SOURCE) if adapter else c.path(k)
     log = marker(k, mode).with_suffix(".log")
 
@@ -135,15 +135,16 @@ async def deploy(k, mode=MODE):
     print(k, len(expected[-1]["tools"]), len(expected[-1]["pairs"]), flush=True)
 
 
-def jobs(mode=MODE):
+def jobs(mode=MODE, *, varied=False):
     from campaign import Work
 
-    for k in c.FILES:
-        deps = (c.DONE, p.marker(r.SOURCE), c.x.h.SNAPSHOT)
+    for k in c.VARIED if varied else c.FILES:
+        deps = (c.ROTATED if varied else c.DONE, p.marker(r.SOURCE), c.x.h.SNAPSHOT)
         if mode == LONG:
             deps += (
                 marker(k, MODE),
                 p.lookup.marker(r.SOURCE, LONG),
+                p.lookup.marker(p.SOURCE, LONG),
                 u.marker("teacher", LONG),
                 u.marker(r.SOURCE, LONG),
             )
@@ -166,7 +167,7 @@ def jobs(mode=MODE):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=c.FILES)
+    parser.add_argument("key", choices=c.ALL)
     parser.add_argument("mode", choices=(MODE, LONG))
     args = parser.parse_args()
     asyncio.run(deploy(args.key, args.mode))

@@ -56,3 +56,30 @@ class CompactLoRA(unittest.TestCase):
             self.assertIn(t.u.marker("teacher", t.LONG), b.requires)
         self.assertRaises(ValueError, c.path, "unknown")
         self.assertRaises(ValueError, t.marker, "source", "unknown")
+
+    def test_order_only(self):
+        batch = [{"user": "same", "gold": "FACT Test"} for _ in range(16)]
+        lines = [
+            "Question",
+            "A exhibit. Sample month 1.",
+            "B exhibit. Sample month 2.",
+            "Test exhibit. Sample month 3. Catalog card 123.",
+            "USGS measurement",
+            "Next action?",
+        ]
+        for i in (5, 11):
+            batch[i] = {"gold": "YES 123 7.2", "user": "\n".join(lines)}
+        self.assertEqual(batch, c.rotate(batch, 2))
+        for i in range(3):
+            edited = c.rotate(batch, i)
+            for j in range(16):
+                if j in (5, 11):
+                    new = edited[j]["user"].splitlines()
+                    self.assertCountEqual(lines, new)
+                    self.assertEqual(new[1 + i], lines[3])
+                    self.assertEqual(edited[j]["gold"], batch[j]["gold"])
+                else:
+                    self.assertEqual(edited[j], batch[j])
+        self.assertRaises(ValueError, c.rotate, batch, 3)
+        self.assertEqual(len(list(t.jobs(varied=True))), 2)
+        self.assertTrue(all(c.ROTATED in j.requires for j in t.jobs(varied=True)))
