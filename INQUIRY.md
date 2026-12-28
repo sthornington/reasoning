@@ -23,15 +23,27 @@ The 120B teacher solved 243 short questions that the 14B teacher missed. Both st
 
 **Can we predict the result of narrowing a different checkpoint?** We [recorded two predictions](ACTIVATIONS.md#does-fitting-the-pair-average-work-on-separately-trained-checkpoints) in commit `2d54cd0` before the first native fit. We cut each of the three models independently, using its own intact activations as the reference. We hold the selection rule, fraction removed, training pairs, token positions and repair budget in rank per layer fixed. The checkpoints have different widths and depths, so the number of fitted parameters varies.
 
-The [native 3B trial](reports/cognition.md#does-the-pair-average-fit-transfer-to-distinct-checkpoints) reproduced the direction in 26 of 26 layers. The cosine between the full correction and the pair-average correction was 0.954, compared with 0.018 for the change-only correction. The second prediction held by just 0.25 percentage points. Fitting the average left 99.95% of the cut's original response error and fitting the change left 100.20%.
+**Both predictions held on all three [native checkpoints](reports/cognition.md#does-the-pair-average-fit-transfer-to-distinct-checkpoints).** We narrowed each model's feed-forward layers by one quarter and fitted three independent rank-eight repairs. The full fit used the entire discrepancy with the intact model. The other two fits used either what the paired questions had in common or how they differed. Each model was its own reference.
 
-Channel selection mattered more than this repair. On the separate 64-pair panel, the random cut left 36.7% more change error than the activation-selected cut. Fitting the pair average then reduced the selected cut's error by 0.7%. The intact model got the first differing token right on both questions in only three pairs, the selected cut in zero and the repaired model in one. This probe has little power to tell us how well these models can solve problems on their own. The native 3B file is the source checkpoint for the earlier cuts. The distinct 8B and 14B checkpoints provide the stronger transfer test.
+| Native model | Full vs average cosine | Full vs change cosine | Layers closer to average | Response error after fitting average | After fitting change |
+|---|---:|---:|---:|---:|---:|
+| 3B | 0.954 | 0.018 | 26/26 | 99.95% | 100.20% |
+| 8B | 0.805 | 0.024 | 34/34 | 98.13% | 99.75% |
+| 14B | 0.751 | 0.026 | 40/40 | 95.80% | 99.69% |
 
-**Both internal predictions held on the separately trained 8B model.** All 34 layers were closer to the pair-average repair. Fitting the average left 98.13% of the original change error at the start of work, compared with 99.75% for fitting the change itself. On the other panel, where the model must answer immediately, that advantage disappeared. The trained pair-average edit left 100.27% of the original change error and solved zero pairs.
+We measured response error at the start of the model's work on 32 held-out pairs. Each percentage uses the error of that checkpoint's own uncorrected cut as its denominator. The gap favoring the average rose from 0.25 to 1.62 to 3.89 percentage points. The effect shrank on the direct panel at 8B, where the average fit left slightly more error than the change-only fit. The checkpoints share one family. The 3B checkpoint also supplied the starting weights for our earlier local files. These comparisons cannot isolate scale from training, depth or width.
 
-**The activation measurements and token checks disagreed.** At 8B the random cut had 24.4% more change error on the direct panel than the activation-selected cut. Yet the random cut got 29 first tokens right out of 128, compared with seven for the selected cut. After supplying verified calculations on the 32-pair panel the selected cut solved 13 pairs and the random cut solved one. We cannot use either test as a substitute for independent problem solving.
+The [comparison after removing leading components](reports/cognition.md#does-the-alignment-survive-removing-dominant-components) checks whether one large weight direction explains the effect. Removing the leading four of eight directions per layer from the comparison took out 81–82% of the squared norm of the full fits. All 100 layers still favored the pair average. At 14B the remaining cosines were 0.514 with the average and 0.006 with the change alone. No deployed weights were changed by this measurement.
 
-The [comparison after removing leading components](reports/cognition.md#does-the-alignment-survive-removing-dominant-components) checks whether one large weight direction explains the effect. On the 8B model, taking out the leading four of eight components in every layer removed 81% of the full repair's squared norm. The remaining full correction still aligned more closely with the pair-average fit in every layer. The pooled cosines were 0.587 for the pair average and 0.007 for the change alone. We removed these components from the analysis only.
+**The activation measurements and token checks disagreed.** On a separate panel of 64 pairs the random cut produced more change error than the activation-selected cut in all three models. At 8B it also got 29 first tokens right out of 128, compared with seven for the selected cut. After supplying verified calculations on the 32-pair panel the selected cut solved 13 pairs and the random cut solved one.
+
+| Native model | Excess change error from random removal | Original pairs /64 | Random cut | Selected cut | Selected plus average | Selected plus change | Selected plus full |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 3B | 36.7% | 3 | 0 | 0 | 1 | 0 | 1 |
+| 8B | 24.4% | 2 | 3 | 0 | 0 | 1 | 0 |
+| 14B | 7.2% | 12 | 1 | 3 | 5 | 2 | 5 |
+
+These counts require the correct first differing answer token on both questions, with the preceding answer tokens supplied. At 14B the selected cut with the average fit improved from three to five pairs. The intact model solved twelve. This experiment establishes a repeatable property of the fitted corrections. It leaves autonomous reasoning, tool use, and transfer across architectures unresolved.
 
 ## Can we reuse the larger student's layer numbers?
 
@@ -343,7 +355,21 @@ The other three gains on the pair-average edit came on teacher successes that bo
 
 **Extra weighting failed its internal prediction at 1.71B.** The ordinary fit left 87.6% of the original change error on the same 64 pairs. The weighted fit left 90.5%. Neither solved a pair on the direct token test. The weighted edit completed five independent tool tasks, all previously solved by the unedited model. It lost five other tool successes and all seven reading successes. At 2.69B it retained all eleven of the ordinary fit's reading successes and gained one, yet lost both successful searches.
 
-The [next comparison](ACTIVATIONS.md#can-removing-channels-correct-an-earlier-error) tests whether the choice of channels to remove can itself correct an accumulated error. At each layer we compare the current narrowed computation with the intact student's state on the same question. We also test ignoring the discrepancy and assigning a different question's discrepancy. Each method produces a standalone file with no adapter.
+## Can the choice of channels compensate for earlier cuts?
+
+**Matching each question's earlier error failed the first prediction at 2.69B.** We [compared three standalone files](reports/cognition.md#can-choosing-removals-on-the-current-residual-preserve-more-reasoning) of exactly 1,572,387,744 bytes each, 15.4% smaller than the intact local file. Each contains 2,692,905,984 parameters and runs without an adapter. All three passed the physical weight, replay and rollback checks.
+
+At each layer, the matched method chooses blocks to remove by comparing the current computation with the intact model's state on the same question. The local control ignores earlier errors. The rotated control uses the error of another training example of the same kind. The local and rotated files differ from the matched file by 65 and 40 block replacements respectively.
+
+| 2.69B selection | Change error at start of work | At direct answer | Correct first requests /120 | Complete tasks /120 | Reading /24 |
+|---|---:|---:|---:|---:|---:|
+| Matched | 1.186 | 1.029 | 1 | 0 | 7 |
+| Local | 1.233 | 0.956 | 1 | 1 | 8 |
+| Rotated | 1.202 | 0.968 | 8 | 4 | 12 |
+
+These errors divide the difference from the intact response by the size of that response. Lower is better. At the start of work, matching reduced error relative to the local control on 23 of 32 pairs. At the direct answer it did so on 25 of 64 pairs. Here the pooled error increased by 0.0725 with a descriptive 95% interval of +0.0130 to +0.1421. All three files passed three of 64 direct token pairs. The [follow-up](ACTIVATIONS.md#which-prompt-change-reverses-the-effect-of-matching) crosses wording, instructions and measurement position on the same new problems.
+
+The last three columns use the independent catalog at 24 tokens per turn. The intact file completed 28 tasks and the earlier cut completed two. The rotated control retained four of the teacher's 20 successes, sharing just one with the earlier cut. These scores cover immediate commands. We evaluate unaided reasoning, games and longer tool decisions separately.
 
 ## Did the reasoning gain repeat on fresh questions?
 

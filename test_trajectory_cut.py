@@ -9,6 +9,39 @@ import trajectory_cut as t
 
 
 class Trajectory(unittest.TestCase):
+    def test_teacher_only(self):
+        teacher = ({1, 2, 3}, {"a", "b"}, {"x": {1, 2}, "y": {3}, "z": {4}})
+        base = ({1, 5}, {"a", "c"})
+        edited = ({2, 3, 4, 6}, {"b", "d"})
+        self.assertEqual(
+            t.teacher_counts(teacher, base, edited), [2, 1, "+1", "-1 to +3", 1, 1]
+        )
+        self.assertRaises(
+            ValueError, t.teacher_counts, (*teacher[:2], {"x": {2}}), base, edited
+        )
+
+    def test_pair_energy_and_resampling(self):
+        from paired_stream import gap
+
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(9142)
+            x = [torch.randn(64, 20) for _ in range(4)]
+            y = [torch.randn(64, 20) for _ in range(4)]
+        err, energy = t.paired_energy(x, y)
+        self.assertAlmostEqual(
+            sum(err) / sum(energy),
+            float((gap(x, y)[1] / gap([0 * v for v in y], y)[1]) ** 2),
+            places=5,
+        )
+        for n in (32, 64):
+            a, b, c = [1] * n, [4] * n, [9] * n
+            count, *effects = t.contrast((c, a), (b, a))
+            self.assertEqual(count, n)
+            for effect in effects:
+                self.assertAlmostEqual(effect, 1.0, places=12)
+            self.assertEqual(t.contrast((b, a), (b, a)), [0, 0, 0, 0])
+            self.assertRaises(ValueError, t.contrast, (c, a), (b, b))
+
     def test_projection_and_signed_selection(self):
         x = torch.tensor([[1.0, 0, 1, 0, 1, 0, 0, 0], [0, 1, 0, 1, 0, 1, 0, 0]])
         w = torch.tensor([[1.0, 0, 0, 5, 3, 0, 0, 0]])

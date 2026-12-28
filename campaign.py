@@ -276,6 +276,7 @@ def order_followups(early_layouts, trimmed):
     import stream_geometry
     import stream_transfer
     import trajectory_cut
+    import trajectory_prompt
     import transfer_trial
     import venue_trial
     import verdict_fit
@@ -683,10 +684,12 @@ def order_followups(early_layouts, trimmed):
                     # Measure the same fresh pairs on both baselines before any repairs.
                     yield from work_repeat.trials(anchors)
                     yield from layer_reserve.jobs(trajectory_cut.keys(24))
+                    yield trajectory_prompt.job(24)
                     yield from work_repeat.trials(paired_stream.FILES)
                     yield from physical_cut(14)
                     yield from layer_reserve.jobs(folded)
                     yield from layer_reserve.jobs(trajectory_cut.keys(14))
+                    yield trajectory_prompt.job(14)
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))
                     yield from work_repeat.trials(trajectory_cut.FILES)
                     for model in trajectory_cut.FILES:

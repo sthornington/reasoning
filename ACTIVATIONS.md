@@ -1860,6 +1860,8 @@ Gather the surviving rows of the gate and up projections and the matching column
 
 **Predictions.** At each budget the matched intervention should reduce error in the response to a changed premise on the separate 64-pair direct panel relative to both controls. Test separately whether it retains more of the 120B teacher's 95 successes on the 112-pair autonomous panel than both controls. Repeat on 56 further pairs and compare with the earlier 2.69B cut. Count game wins, per-family failures, action sequences and supplied-evidence decisions independently. A better internal fit with unchanged or worse decisions fails the behavioral prediction. Repeated trials use the same two recurring panels. Evidence for broad transfer will require additional task families.
 
+For the change error, save each pair's squared contribution to the error and reference norms locally. Require their pooled ratio to reproduce the independently calculated result. Count pairs with lower error than each control. Report a descriptive interval by resampling pairs 2,000 times within the eight skill and difficulty groups. Each draw reuses the same pair indices for the two methods and the reference. The interval describes uncertainty within these generated tasks.
+
 Reproduce with `./torch-run trajectory_cut.py 24` and `./torch-run trajectory_cut.py 14`. The scheduler uses `track-24-` and `track-14-` for the six deployed files. The two controls and the matched trial at a given width have the same number of parameters and file bytes.
 
 ## Does one component explain the similarity of the repairs?
@@ -1869,3 +1871,13 @@ The full and pair-average corrections tended to align across layers in the two d
 At each layer compute the singular value decomposition of the full correction, including the LoRA scale. Use thin QR decompositions of the two factors so the only dense decomposition is rank by rank. For each of the three corrections remove its orthogonal projection onto the first one or first four rank-one matrices from the full correction. This removes the same directions for every correction. Pool the remaining inner products across layers and compare both cosines with the residual full fit. Report the share of the full fit's squared norm removed and count layers where the average fit is closer. Check the original inner products and reconstruction of the entire squared norm before reporting.
 
 Run `python3 stream_modes.py cut folded student middle dense` in the offline Torch environment after the corresponding fits. This comparison modifies no saved weights. A high cosine cannot tell us how much a component contributes to an answer.
+
+## Which prompt change reverses the effect of matching?
+
+At 2.69B matching reduced error relative to the local control at the start of work on 32 problem pairs. On 64 different pairs at the answer boundary it increased the error. The panels changed the wording, instructions, input numbers and position simultaneously.
+
+Freeze the files and generate 32 new pairs, four at each of eight skill and difficulty combinations. Ask each question in the original wording and with alternate task vocabulary. Keep numbers, relations, record order, requested comparison and answer fixed. Cross both wordings with the short system prompt alone and with the additional reasoning guidance. Within each sequence capture the open work position, then the response boundary after an empty work section. The causal mask hides the later tokens from the open measurement. No generated work or answer is present in either case.
+
+**Prediction.** With reasoning guidance and familiar wording, matching should reduce change error relative to the local control at the open position. With short instructions and alternate wording it should raise error at the response position. Use the other six cells to test whether changing just one condition can reverse the effect. Compare the same frozen files with the rotated control. Estimate uncertainty using the same pair resampling as the [physical cut](ACTIVATIONS.md#can-removing-channels-correct-an-earlier-error). The eight conditions reuse all questions. An observed reversal has to repeat on an additional panel before attributing a general effect to that condition.
+
+Run `./torch-run trajectory_prompt.py 24` or `./torch-run trajectory_prompt.py 14`. Verify the token fingerprint, source checksums, decoded projections and rollback on all eight conditions. No choice of deployment depends on these diagnostic scores.

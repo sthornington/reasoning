@@ -32,6 +32,7 @@ def report():
     import stream_modes
     import stream_transfer
     import trajectory_cut
+    import trajectory_prompt
 
     if not h.DONE.exists():
         return []
@@ -148,6 +149,7 @@ def report():
         + stream_transfer.report()
         + stream_modes.report()
         + trajectory_cut.report()
+        + trajectory_prompt.report()
         + action_bridge.report()
         + reasoned_action.report()
         + action_recovery.report()

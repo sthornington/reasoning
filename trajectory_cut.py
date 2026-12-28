@@ -2,6 +2,7 @@
 
 import argparse
 import math
+import random
 from contextlib import contextmanager
 
 import block_cut as b
@@ -261,10 +262,26 @@ def save_reload(engine, g, k, drops):
     return sha
 
 
+def paired_energy(actual, reference):
+    """Squared contribution of each pair to the numerator and denominator."""
+    import torch
+
+    def diff(x):
+        return x[::2].float() - x[1::2].float()
+
+    terms = []
+    for x, y in zip(actual, reference, strict=True):
+        ref = diff(y)
+        terms.append(
+            torch.stack([(diff(x) - ref).square().sum(1), ref.square().sum(1)])
+        )
+    return (torch.stack(terms).sum(0) / 2).tolist()
+
+
 def probe(engine, held, intact):
     import paired_stream as p
 
-    values = {}
+    values, paired = {}, {}
     for name, payload in held.items():
         states, scores, _ = p.run_layers(engine, payload)
         n = len(scores)
@@ -272,7 +289,8 @@ def probe(engine, held, intact):
         error = p.gap([x[:n] for x in states], target)
         energy = p.gap([0 * x for x in target], target)
         values[name] = [*(error / energy).tolist(), *p.metrics(scores)]
-    return values
+        paired[name] = paired_energy([x[:n] for x in states], target)
+    return values, paired
 
 
 def run(n):
@@ -308,10 +326,12 @@ def run(n):
                     torch.equal(a, c) for a, c in zip(states, again, strict=True)
                 ):
                     raise ValueError("Physical replay failed")
+                tests, paired = probe(engine, held, intact)
                 records[k] = {
                     "drop": drops,
                     "sha256": sha,
-                    "tests": probe(engine, held, intact),
+                    "tests": tests,
+                    "paired": paired,
                 }
                 print(k, records[k]["tests"], flush=True)
             if not torch.equal(
@@ -347,6 +367,18 @@ def validate(cfg, n, records):
             raise ValueError("Missing probes")
         for key, limit in (("checked", 32), ("direct", 64)):
             mean, change, margin, ok, both = tests[key]
+            loss, energy = entry["paired"][key]
+            if (
+                len(loss) != limit
+                or len(energy) != limit
+                or not all(math.isfinite(v) and v >= 0 for v in loss + energy)
+                or sum(energy) <= 0
+                or not math.isclose(
+                    change, math.sqrt(sum(loss) / sum(energy)), rel_tol=1e-5
+                )
+                or energy != records[keys(n)[0]]["paired"][key][1]
+            ):
+                raise ValueError("Invalid paired error contributions")
             if (
                 not all(map(math.isfinite, (mean, change, margin)))
                 or min(mean, change) <= 0
@@ -388,11 +420,109 @@ def job(n):
     )
 
 
+def contrast(left, right):
+    """Compare norms with identical resamples within skill and difficulty."""
+    control, energy = left
+    matched, target = right
+    n = len(matched)
+    if (
+        n not in (32, 64)
+        or len(control) != n
+        or len(energy) != n
+        or target != energy
+        or min(energy) <= 0
+    ):
+        raise ValueError("Cannot resample unmatched pairs")
+
+    def effect(ids):
+        denom = math.sqrt(sum(energy[i] for i in ids))
+        return (
+            math.sqrt(sum(control[i] for i in ids))
+            - math.sqrt(sum(matched[i] for i in ids))
+        ) / denom
+
+    chunk = n // 8
+    rng = random.Random(861724)
+    changes = sorted(
+        effect([i // chunk * chunk + rng.randrange(chunk) for i in range(n)])
+        for _ in range(2000)
+    )
+    return [
+        sum(a > c for a, c in zip(control, matched, strict=True)),
+        effect(range(n)),
+        changes[49],
+        changes[1949],
+    ]
+
+
+def teacher_counts(teacher, control, matched):
+    from paired_stream import gain_interval
+
+    pairs, wins, groups = teacher
+    families = {k: set(v) & pairs for k, v in groups.items() if set(v) & pairs}
+    if set().union(*families.values()) != pairs:
+        raise ValueError("Missing teacher successes")
+    base, after = pairs & control[0], pairs & matched[0]
+    lo, hi = gain_interval(families, base, after)
+    return [
+        len(after - base),
+        len(base - after),
+        f"{len(after) - len(base):+d}",
+        f"{lo:+d} to {hi:+d}",
+        len(wins & (matched[1] - control[1])),
+        len(wins & (control[1] - matched[1])),
+    ]
+
+
+def retention():
+    import layer_reserve as z
+    import work_repeat as r
+
+    rows = []
+
+    def repeat(k):
+        score = r.checked(k)
+        return score["pairs"], score["wins"], score["groups"]
+
+    for label, done, get in (
+        ("Main", z.marker, z.checked),
+        ("Repeat", r.marker, repeat),
+    ):
+        if not done("teacher").is_file():
+            continue
+        teacher = get("teacher")[:3]
+        for n, size in WIDTHS.items():
+            match, local, rotate = keys(n)
+            if not done(match).is_file():
+                continue
+            edited = get(match)
+            for control in (local, rotate, z.t.BASE, z.t.INTACT):
+                if done(control).is_file():
+                    rows.append(
+                        row(
+                            label,
+                            size,
+                            z.FILES[control],
+                            *teacher_counts(teacher, get(control), edited),
+                        )
+                    )
+    if not rows:
+        return []
+    return [
+        "For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.",
+        "",
+        "| Panel | Matched cut | Reference | Pairs gained | Lost | Net | Interval | Games gained | Lost |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     import gate_trial as gate
     import layer_reserve as z
 
-    diagnostics, behavior = [], []
+    diagnostics, behavior, comparisons = [], [], []
     for n, label in WIDTHS.items():
         if not marker(n).is_file():
             continue
@@ -404,6 +534,24 @@ def report():
                 for a, c in zip(matched["drop"], data["drop"], strict=True)
             )
             d, w = (data["tests"][s] for s in ("direct", "checked"))
+            if k != keys(n)[0]:
+                for key, name, size in (
+                    ("checked", "Work", 32),
+                    ("direct", "Direct", 64),
+                ):
+                    count, point, low, high = contrast(
+                        data["paired"][key], matched["paired"][key]
+                    )
+                    comparisons.append(
+                        row(
+                            label,
+                            name,
+                            METHODS[role(k)[1]],
+                            f"{count}/{size}",
+                            f"{point:+.4f}",
+                            f"{low:+.4f} to {high:+.4f}",
+                        )
+                    )
             diagnostics.append(
                 row(
                     label,
@@ -449,12 +597,19 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
         *diagnostics,
         "",
+        "Count how often the matched cut reduced change error on a whole pair. Reduction subtracts its pooled error from the control's. A positive value favors matching. The descriptive 95% interval uses 2,000 draws with replacement within each skill and difficulty, keeping the two interventions and both questions together.",
+        "",
+        "| Width | Panel | Control | Pairs improved | Reduction | Interval |",
+        "|---|---|---|---:|---:|---:|",
+        *comparisons,
+        "",
         "The independent runtime uses 768 tokens for each question and game turn. The 120B teacher solved 95 pairs and won all 24 games. The last three columns use the second tool catalog with 24 tokens per turn. The teacher made 29 correct first requests, completed 20 tasks and passed 15 reading controls at that budget. A dash means a trial is pending.",
         "",
         "| Deployment | Pairs /112 | Kept /95 | Missed | Games /24 | GPU MiB | Batched seconds | First /120 | Complete /120 | Reading /24 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *behavior,
         "",
+        *retention(),
     ]
 
 

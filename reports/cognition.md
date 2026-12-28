@@ -6035,6 +6035,9 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | File | First /72 | Complete /72 | Both /36 | Reading /24 | Teacher lost | Base lost | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 54 | 27 | 9 | 18 | 0 | 0 | – | – |
+| 2.69B, matched error | 0 | 0 | 0 | 11 | 27 | 0 | 3,407.87 | 3.32 |
+| 2.69B, local only | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.29 |
+| 2.69B, rotated error | 0 | 0 | 0 | 15 | 27 | 0 | 3,407.87 | 3.32 |
 | Cut | 0 | 0 | 0 | 4 | 27 | 0 | 3,407.87 | 3.35 |
 | Intact | 0 | 0 | 0 | 16 | 27 | 0 | 3,689.79 | 5.34 |
 | Worked, prefixed | 34 | 10 | 1 | 14 | 24 | 0 | 3,411.53 | 6.95 |
@@ -6137,6 +6140,9 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 
 | File | Right | Other | Web | Answer | Invalid | Cutoff |
 |---|---:|---:|---:|---:|---:|---:|
+| 2.69B, matched error | 0 | 0 | 0 | 72 | 0 | 0 |
+| 2.69B, local only | 0 | 0 | 0 | 72 | 0 | 0 |
+| 2.69B, rotated error | 0 | 0 | 0 | 72 | 0 | 0 |
 | Cut | 0 | 0 | 0 | 67 | 5 | 0 |
 | Intact | 0 | 0 | 37 | 35 | 0 | 0 |
 | Worked, prefixed | 34 | 2 | 24 | 11 | 1 | 0 |
@@ -8140,6 +8146,9 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 1.71B, rank nine control | 23 | 9 | 9 | 0 | 10 | 0 | 17 | 31 | 2,917.04 | 5.89 |
 | 1.71B, remove match | 24 | 10 | 10 | 0 | 9 | 0 | 16 | 30 | 2,917.04 | 5.62 |
 | 1.71B, remove sign control | 24 | 10 | 10 | 0 | 10 | 0 | 16 | 30 | 2,917.04 | 5.65 |
+| 2.69B, matched error | 1 | 0 | 0 | 0 | 7 | 0 | 20 | 35 | 3,407.87 | 5.28 |
+| 2.69B, local only | 1 | 1 | 1 | 0 | 8 | 0 | 20 | 34 | 3,407.87 | 5.46 |
+| 2.69B, rotated error | 8 | 4 | 4 | 0 | 12 | 0 | 16 | 31 | 3,407.87 | 5.89 |
 
 Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.
 
@@ -8205,6 +8214,9 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 1.71B, rank nine control | 0 | 0 | 0 | 9 | 0 | 10 |
 | 1.71B, remove match | 0 | 0 | 0 | 10 | 0 | 9 |
 | 1.71B, remove sign control | 0 | 0 | 0 | 10 | 0 | 10 |
+| 2.69B, matched error | 0 | 0 | 0 | 0 | 0 | 7 |
+| 2.69B, local only | 0 | 0 | 0 | 1 | 0 | 8 |
+| 2.69B, rotated error | 0 | 0 | 0 | 4 | 0 | 12 |
 
 ### Which independent teacher decisions survived at 24 tokens?
 
@@ -8271,6 +8283,9 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | 1.71B, rank nine control | 4 / 19 / 5 | 3 / 17 / 6 | 5 / 10 / 5 |
 | 1.71B, remove match | 5 / 18 / 5 | 4 / 16 / 6 | 5 / 10 / 4 |
 | 1.71B, remove sign control | 5 / 18 / 5 | 4 / 16 / 6 | 5 / 10 / 5 |
+| 2.69B, matched error | 0 / 23 / 0 | 0 / 20 / 0 | 7 / 8 / 0 |
+| 2.69B, local only | 0 / 23 / 1 | 0 / 20 / 1 | 8 / 7 / 0 |
+| 2.69B, rotated error | 4 / 19 / 0 | 4 / 16 / 0 | 10 / 5 / 2 |
 
 ### Which exhibit pairs improved at 24 tokens?
 
@@ -8337,6 +8352,9 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | 1.71B, rank nine control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove match | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove sign control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
+| 2.69B, matched error | 6 / 0 / 0 | 6 / 0 / 0 | 4 / 1 / 1 |
+| 2.69B, local only | 6 / 0 / 0 | 6 / 0 / 0 | 2 / 3 / 1 |
+| 2.69B, rotated error | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
 
 ### Does the next action follow one changed record at 24 tokens?
 
@@ -9030,6 +9048,7 @@ Each BF16 model supplies its own reference. We [fixed two predictions](ACTIVATIO
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | 3B | 3,831,659,520 | 3,279,584,256 | 2,076,672 | 0.9539 | 0.0179 | 26/26 | 0.9995 | 1.0020 | Yes |
 | 8B | 8,489,553,920 | 6,992,187,392 | 4,038,656 | 0.8046 | 0.0240 | 34/34 | 0.9813 | 0.9975 | Yes |
+| 14B | 13,506,073,600 | 10,989,491,200 | 5,570,560 | 0.7511 | 0.0257 | 40/40 | 0.9580 | 0.9969 | Yes |
 
 We physically removed a quarter of feed-forward channels per layer in memory. The selected cut kept the channels with the highest activation energy times squared output column norm. All three fits start from this cut. Errors are relative to the selected cut, so smaller is better. Work error measures changes at the open work position. Checked supplies calculations. Direct uses 64 other pairs. Both token checks supply any shared initial answer tokens and score the first distinguishing token against the entire vocabulary. The closed-form corrections were saved and reloaded. These checks measure a mechanism within one architecture family. They do not measure exported size or autonomous reasoning.
 
@@ -9047,6 +9066,12 @@ We physically removed a quarter of feed-forward channels per layer in memory. Th
 | 8B | Pair average | 0.9813 | 11 | 0.9421 | 1.0027 | 6 | 0 |
 | 8B | Change only | 0.9975 | 12 | 1.0120 | 1.0026 | 7 | 1 |
 | 8B | Full fit | 0.9872 | 11 | 0.9408 | 0.9983 | 5 | 0 |
+| 14B | Original | 0.0000 | 15 | 0.0000 | 0.0000 | 47 | 12 |
+| 14B | Random cut | 1.1851 | 4 | 1.4838 | 1.0718 | 25 | 1 |
+| 14B | Selected cut | 1.0000 | 15 | 1.0000 | 1.0000 | 30 | 3 |
+| 14B | Pair average | 0.9580 | 15 | 0.9480 | 0.9464 | 37 | 5 |
+| 14B | Change only | 0.9969 | 15 | 0.9969 | 1.0060 | 30 | 2 |
+| 14B | Full fit | 0.9564 | 15 | 0.9480 | 0.9479 | 36 | 5 |
 
 ### Does the alignment survive removing dominant components?
 
@@ -9066,6 +9091,40 @@ This [matrix comparison](ACTIVATIONS.md#does-one-component-explain-the-similarit
 | 8B BF16 | 0 | 0.0% | 0.8046 | 0.0240 | 34/34 |
 | 8B BF16 | 1 | 36.3% | 0.7453 | 0.0153 | 34/34 |
 | 8B BF16 | 4 | 81.0% | 0.5867 | 0.0065 | 34/34 |
+| 14B BF16 | 0 | 0.0% | 0.7511 | 0.0257 | 40/40 |
+| 14B BF16 | 1 | 34.0% | 0.6987 | 0.0162 | 40/40 |
+| 14B BF16 | 4 | 81.9% | 0.5145 | 0.0061 | 40/40 |
+
+### Can choosing removals on the current residual preserve more reasoning?
+
+Each [physical cut](ACTIVATIONS.md#can-removing-channels-correct-an-earlier-error) uses the same packed parent, training examples and block budget within a size. All earlier slices are active when we score a layer. Matched uses the error that would remain with the entire current layer in place. Local ignores that error. Rotated substitutes the error from a different training example of the same kind. Swaps counts blocks changed relative to Matched. Every surviving code was verified after export.
+
+Work and Direct divide the norm of the error in the response to a changed premise by the intact response norm. Work measures the state just before calculation. Checked supplies verified calculations. The separate Direct panel uses evaluation wording. Both token tests supply the answer prefix common to both outcomes. A correct pair requires the first distinguishing token on both questions.
+
+| Width | Choice | Parameters | Bytes | Swaps | Work error | Checked /32 | Direct error | Direct /64 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Matched error | 2,692,905,984 | 1,572,387,744 | 0 | 1.1864 | 8 | 1.0290 | 3 |
+| 2.69B | Local only | 2,692,905,984 | 1,572,387,744 | 65 | 1.2334 | 4 | 0.9565 | 3 |
+| 2.69B | Rotated error | 2,692,905,984 | 1,572,387,744 | 40 | 1.2021 | 9 | 0.9683 | 3 |
+
+Count how often the matched cut reduced change error on a whole pair. Reduction subtracts its pooled error from the control's. A positive value favors matching. The descriptive 95% interval uses 2,000 draws with replacement within each skill and difficulty, keeping the two interventions and both questions together.
+
+| Width | Panel | Control | Pairs improved | Reduction | Interval |
+|---|---|---|---:|---:|---:|
+| 2.69B | Work | Local only | 23/32 | +0.0470 | +0.0189 to +0.0877 |
+| 2.69B | Direct | Local only | 25/64 | -0.0725 | -0.1421 to -0.0130 |
+| 2.69B | Work | Rotated error | 17/32 | +0.0158 | -0.0181 to +0.0438 |
+| 2.69B | Direct | Rotated error | 24/64 | -0.0607 | -0.1074 to -0.0141 |
+
+The independent runtime uses 768 tokens for each question and game turn. The 120B teacher solved 95 pairs and won all 24 games. The last three columns use the second tool catalog with 24 tokens per turn. The teacher made 29 correct first requests, completed 20 tasks and passed 15 reading controls at that budget. A dash means a trial is pending.
+
+| Deployment | Pairs /112 | Kept /95 | Missed | Games /24 | GPU MiB | Batched seconds | First /120 | Complete /120 | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact | 61 | 59 | 36 | 20 | 3,689.8 | 365.8 | 37 | 28 | 20 |
+| Earlier cut | 14 | 14 | 81 | 0 | 3,407.9 | 348.6 | 9 | 2 | 2 |
+| 2.69B, matched error | – | – | – | – | – | – | 1 | 0 | 7 |
+| 2.69B, local only | – | – | – | – | – | – | 1 | 1 | 8 |
+| 2.69B, rotated error | – | – | – | – | – | – | 8 | 4 | 12 |
 
 ### Can a fixed-size weight edit recover the decision to search?
 
