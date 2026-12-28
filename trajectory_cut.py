@@ -88,6 +88,8 @@ INDIVIDUAL = {
     "impact": "Individual energy",
     "once": "Individual deletion cost",
     "refresh": "Repeated deletion cost",
+    "rawindividual": "Individual energy without refit",
+    "sameblock": "Block matched refit",
 }
 SCALES = {"block": "block scales", "row": "row scales", "shift": "shifted scales"}
 WRITERS = {"guide": "14B writer", "partner": "14B other premise", "self": "3B writer"}

@@ -1023,6 +1023,15 @@ def order_followups(early_layouts, trimmed):
                                     "independent-deliberating-" + name
                                 )
 
+                            def crossed_controls(width, pending=responses):
+                                raw, matched, repack = deletion_cost.controls(width)
+                                yield from ranked_file(raw)
+                                yield from ranked_file(matched)
+                                # Rebuild the existing repack in temporary storage.
+                                # Its tool and broader reasoning jobs already exist.
+                                yield deletion_cost.job(repack)
+                                yield pending.pop("exchange-answer-" + repack)
+
                             yield selection_matched.job(24)
                             energy, fixed, repeated = deletion_cost.keys(24)
                             yield from ranked_file(energy)
@@ -1033,6 +1042,7 @@ def order_followups(early_layouts, trimmed):
                             yield responses.pop("exchange-answer-" + frozen)
                             yield from layer_reserve.jobs((energy,))
                             yield from ranked_file(deletion_cost.key(14, "impact"))
+                            yield from crossed_controls(24)
                             yield from work_repeat.trials((energy,))
                             yield transfer_exchange.job("middle")
                             yield from ranked_tools(energy)
@@ -1044,6 +1054,7 @@ def order_followups(early_layouts, trimmed):
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
                             yield transfer_exchange.job("dense")
+                            yield from crossed_controls(14)
                             for name in deletion_cost.keys(14)[1:]:
                                 yield from ranked_file(name)
                             yield from responses.values()
@@ -1052,7 +1063,9 @@ def order_followups(early_layouts, trimmed):
                                 yield transfer_exchange.job(role, "generation")
                             for n in (24, 14):
                                 remaining = [
-                                    k for k in deletion_cost.keys(n) if k != energy
+                                    k
+                                    for k in deletion_cost.candidates(n)
+                                    if k not in (energy, deletion_cost.key(n, "recode"))
                                 ]
                                 yield from layer_reserve.jobs(remaining)
                                 yield from work_repeat.trials(remaining)

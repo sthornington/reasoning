@@ -3,6 +3,8 @@
 import argparse
 import math
 from contextlib import ExitStack
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import projection_exchange as x
 from binding_portable import checksum
@@ -13,16 +15,51 @@ from width_study import read
 t, r = x.t, x.r
 b = t.b
 RULES = ("impact", "once", "refresh")
+CONTROLS = ("rawindividual", "sameblock", "recode")
 
 
 def key(n, rule):
-    if rule not in RULES or n not in t.WIDTHS:
+    if rule not in RULES + CONTROLS or n not in t.WIDTHS:
         raise ValueError("Unknown channel ranking")
     return f"track-{n}-{rule}"
 
 
 def keys(n):
     return [key(n, rule) for rule in RULES]
+
+
+def controls(n):
+    return [key(n, rule) for rule in CONTROLS]
+
+
+def candidates(n):
+    return keys(n) + controls(n)
+
+
+def block_indices(drops, count=b.COUNT, block=b.BLOCK):
+    """Copy the existing ordering of surviving rows, excluding the padded final group."""
+    if any(
+        not row or row[-1] != count - 1 or row[0] < 0 or row != sorted(set(row))
+        for row in drops
+    ):
+        raise ValueError("Invalid or padded block survivors")
+    return [
+        [
+            i
+            for j in range(count)
+            if j not in removed
+            for i in range(j * block, (j + 1) * block)
+        ]
+        for removed in drops
+    ]
+
+
+def locked(n, rule):
+    if rule == "rawindividual":
+        return checked(key(n, "impact"))["indices"]
+    if rule in ("sameblock", "recode"):
+        return block_indices(t.checked(r.pg.base(n))["drop"])
+    raise ValueError("No frozen channel plan")
 
 
 def marker(k):
@@ -32,6 +69,11 @@ def marker(k):
 
 def config(k):
     n, rule = t.role(k)
+    parent = None
+    if rule in CONTROLS:
+        parent = digest(locked(n, rule))
+    elif n == 14:
+        parent = read(marker(key(24, rule)))["digest"]
     return {
         **t.spec(n),
         "version_cost": 1,
@@ -43,7 +85,7 @@ def config(k):
         "batch_size": b.BLOCK,
         "repeat": x.PANELS["repeat"][2],
         "quantizer": checksum(b.f.o.LIB),
-        "previous": read(marker(key(24, rule)))["digest"] if n == 14 else None,
+        "previous": parent,
     }
 
 
@@ -170,7 +212,16 @@ def validate_indices(values, width, active, count, previous=None):
 
 def validate(k, cfg, data):
     n, rule = t.role(k)
-    parent = read(marker(key(24, rule)))["data"]["indices"] if n == 14 else None
+    parent = None
+    if rule in CONTROLS:
+        if digest(data["indices"]) != cfg["previous"]:
+            raise ValueError("Control changed channel selection")
+        if rule == "recode" and data["sha256"] != r.checked(k)["sha256"]:
+            raise ValueError("Mismatched earlier block export")
+        if rule != "sameblock" and any(a != v for a, v, _, _ in data["local"]):
+            raise ValueError("Unfitted control changed the original columns")
+    elif n == 14:
+        parent = read(marker(key(24, rule)))["data"]["indices"]
     validate_indices(data["indices"], cfg["width"], cfg["active"], b.f.N, parent)
     if (
         t.path(k).stat().st_size != cfg["bytes"]
@@ -251,6 +302,22 @@ def local_losses(held, original, ids, fitted, decoded):
     return values
 
 
+def fixed_columns(inputs, original, indices, rule):
+    if rule not in CONTROLS:
+        raise ValueError("Unknown control")
+    selected = original.index_select(1, indices)
+    if rule != "sameblock":
+        return selected
+    fitted, _ = solve(
+        inputs.index_select(1, indices),
+        selected,
+        inputs @ original.T,
+        penalties(inputs)[indices],
+        scores=False,
+    )
+    return fitted
+
+
 def experiment(engine, g, k, cfg, prior):
     import torch
 
@@ -275,13 +342,19 @@ def experiment(engine, g, k, cfg, prior):
             or w[:, active:].count_nonzero()
         ):
             raise ValueError("Unexpected padding or sample count")
-        keep, updated = compress(
-            samples[:, :active].float(),
-            w[:, :active].float(),
-            cfg["width"],
-            cfg["rule"],
-            prior=prior[i] if prior is not None else None,
-        )
+        inputs = samples[:, :active].float()
+        initial = w[:, :active].float()
+        if cfg["rule"] in CONTROLS:
+            keep = prior[i]
+            updated = fixed_columns(inputs, initial, keep, cfg["rule"])
+        else:
+            keep, updated = compress(
+                inputs,
+                initial,
+                cfg["width"],
+                cfg["rule"],
+                prior=prior[i] if prior is not None else None,
+            )
         edits.append(
             (gate.index_select(0, keep), up.index_select(0, keep), updated.to(w.dtype))
         )
@@ -290,9 +363,15 @@ def experiment(engine, g, k, cfg, prior):
     survivors = torch.stack(survivors)
     before = forward(engine, payload, intact, edits, survivors)
     parent = g.GGUFReader(str(b.o.path(b.SOURCE)))
-    sha, decoded = channel_deploy.write_compact(
-        g, parent, cfg, t.path(k), survivors, edits, b.f.PAD, cfg["width"]
-    )
+    with ExitStack() as stack:
+        dest = t.path(k)
+        if cfg["rule"] == "recode":
+            # This file already exists. Require byte-exact reproduction without overwriting it.
+            folder = stack.enter_context(TemporaryDirectory(dir=t.ROOT))
+            dest = Path(folder) / dest.name
+        sha, decoded = channel_deploy.write_compact(
+            g, parent, cfg, dest, survivors, edits, b.f.PAD, cfg["width"]
+        )
     after = forward(engine, payload, intact, decoded, survivors, check=True)
     return {
         "indices": survivors.tolist(),
@@ -316,7 +395,9 @@ def run(k):
     if checksum(b.o.path(b.SOURCE)) != cfg["parent"]:
         raise ValueError("Changed parent")
     prior = None
-    if n == 14:
+    if rule in CONTROLS:
+        prior = torch.tensor(locked(n, rule), device="cuda")
+    elif n == 14:
         prior = torch.tensor(checked(key(24, rule))["indices"], device="cuda")
     with torch.no_grad(), card_focus.deployed(b.SOURCE) as (engine, g):
         data = experiment(engine, g, k, cfg, prior)
@@ -337,7 +418,9 @@ def job(k):
 
     n, rule = t.role(k)
     deps = [x.marker(n)]
-    if n == 14:
+    if rule in CONTROLS:
+        deps.append(marker(key(n, "impact")))
+    elif n == 14:
         deps.append(marker(key(24, rule)))
     return Work(
         "deletion-cost-" + k,
@@ -349,5 +432,5 @@ def job(k):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("file", choices=[k for n in t.WIDTHS for k in keys(n)])
+    cli.add_argument("file", choices=[k for n in t.WIDTHS for k in candidates(n)])
     run(cli.parse_args().file)

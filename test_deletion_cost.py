@@ -9,6 +9,50 @@ import deletion_cost as d
 
 
 class DeletionCost(unittest.TestCase):
+    def test_unfitted_controls_and_identical_fit_settings(self):
+        self.assertEqual(
+            d.block_indices([[0, 3], [1, 3]], 4, 2), [[2, 3, 4, 5], [0, 1, 4, 5]]
+        )
+        self.assertRaises(ValueError, d.block_indices, [[0, 1]], 4, 2)
+        self.assertRaises(ValueError, d.block_indices, [[0, 0, 3]], 4, 2)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(91177)
+            X = torch.randn(39, 30)
+            W = torch.randn(5, 30)
+            ids, refit = d.compress(X, W, 20, "impact", block=2)
+            self.assertTrue(torch.equal(d.fixed_columns(X, W, ids, "sameblock"), refit))
+            for control in ("rawindividual", "recode"):
+                self.assertTrue(
+                    torch.equal(d.fixed_columns(X, W, ids, control), W[:, ids])
+                )
+            self.assertRaises(ValueError, d.fixed_columns, X, W, ids, "impact")
+
+    def test_control_precedes_measured_decision(self):
+        import campaign
+        import exchange_answers as e
+
+        jobs = list(campaign.plan())
+        indices = {j.key: i for i, j in enumerate(jobs)}
+        self.assertEqual(len(jobs), len(indices))
+        for width in d.t.WIDTHS:
+            self.assertEqual(d.controls(width)[-1], d.r.keys(width)[0])
+            for k in d.controls(width):
+                job = d.job(k)
+                self.assertIn(k, e.FILES)
+                self.assertIn(d.marker(d.key(width, "impact")), job.requires)
+                answer = indices["exchange-answer-" + k]
+                self.assertLess(indices[job.key], answer)
+                self.assertIn(job.marker, jobs[answer].requires)
+                if k != d.controls(width)[-1]:
+                    for prefix in (
+                        "state-tool-direct-",
+                        "independent-direct-",
+                        "layer-reserve-",
+                        "work-repeat-",
+                        "independent-deliberating-",
+                    ):
+                        self.assertLess(indices[job.key], indices[prefix + k])
+
     def test_repricing_protects_the_last_copy_of_a_signal(self):
         # Individually cheap deletions can jointly destroy an entire input direction.
         inputs = torch.eye(3, dtype=torch.double)[:, [0, 0, 1, 2]]

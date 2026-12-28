@@ -22,7 +22,14 @@ def arms(n):
     return [base, x.keys(n)[0], plain.key(n), *x.keys(n)[1:], fit]
 
 
-FILES = ("teacher", z.t.INTACT, *arms(24), *arms(14), *dc.keys(24), *dc.keys(14))
+FILES = (
+    "teacher",
+    z.t.INTACT,
+    *arms(24),
+    *arms(14),
+    *dc.candidates(24),
+    *dc.candidates(14),
+)
 
 
 @lru_cache(maxsize=1)
@@ -147,7 +154,7 @@ def jobs():
                 deps.extend([x.marker(n), marker(z.t.INTACT)])
                 if k == plain.key(n):
                     deps.append(plain.marker(n))
-                if k in dc.keys(n):
+                if k in dc.candidates(n):
                     deps.append(dc.marker(k))
                 if k != arms(n)[0]:
                     deps.append(marker(arms(n)[0]))
@@ -312,7 +319,7 @@ def report():
         x.checked(x.keys(n)[0])
         files = read(x.marker(n))["results"]["files"]
         before = files[baseline]["losses"]
-        if k in dc.keys(n):
+        if k in dc.candidates(n):
             after = dc.checked(k)["losses"]
         else:
             after = (plain.checked(n) if k == plain.key(n) else files[k])["losses"]
