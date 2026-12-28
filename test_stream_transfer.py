@@ -12,6 +12,21 @@ import stream_transfer as s
 
 
 class Transfer(unittest.TestCase):
+    def test_partner_assignments(self):
+        import stream_pairing as control
+
+        x = torch.arange(256 * 5).reshape(256, 5).float()
+        self.assertTrue(torch.equal(control.regroup(x, 0), s.p.split_error(x)[0]))
+        for k in control.SHIFTS.values():
+            actual = control.regroup(x, k)
+            for i in range(0, 256, 2):
+                j = i // 16 * 16 + (i + 2 * k) % 16 + 1
+                self.assertNotEqual(i + 1, j)
+                self.assertTrue(torch.equal(actual[i], (x[i] + x[j]) * 0.5))
+                self.assertTrue(torch.equal(actual[i], actual[j]))
+            self.assertTrue(torch.equal(x.sum(0), actual.sum(0)))
+        self.assertRaises(ValueError, control.regroup, x[:128], 1)
+
     def test_replication_runs_baselines_first(self):
         import campaign
         import work_repeat as r
@@ -96,6 +111,15 @@ class Transfer(unittest.TestCase):
             }
             result = s.experiment(role, engine, specs, data)
             s.validate(role, specs, result)
+            import stream_pairing as control
+
+            pairs = control.experiment(role, engine, specs, data["fit"], data["direct"])
+            control.validate(role, specs, pairs)
+            self.assertAlmostEqual(
+                pairs["alignment"]["common"], s.geom.summarize(result["geometry"])[3]
+            )
+            pairs["scores"]["next"]["hits"].append(64)
+            self.assertRaises(ValueError, control.validate, role, specs, pairs)
             indices = [torch.arange(48) for _ in range(3)]
             indices[-1][1] = 0
             with (

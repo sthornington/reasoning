@@ -276,6 +276,7 @@ def order_followups(early_layouts, trimmed):
     import state_transfer
     import stream_balance
     import stream_geometry
+    import stream_pairing
     import stream_transfer
     import trajectory_cut
     import trajectory_prompt
@@ -689,12 +690,16 @@ def order_followups(early_layouts, trimmed):
                     physical = iter(layer_reserve.jobs(trajectory_cut.keys(24)))
                     yield next(physical)
                     yield parcel_fit.job()
+                    partners = iter(stream_pairing.jobs())
+                    yield next(partners)
                     yield from state_tools.jobs("direct", parcel_fit.ARMS)
                     for key in parcel_fit.ARMS:
                         yield independent.pop("independent-direct-" + key)
                     yield from physical
                     yield trajectory_prompt.job(24)
+                    yield next(partners)
                     yield from work_repeat.trials(paired_stream.FILES)
+                    yield from partners
                     yield from layer_reserve.jobs(parcel_fit.ARMS)
                     yield from physical_cut(14)
                     yield from work_repeat.trials(parcel_fit.ARMS)

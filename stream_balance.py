@@ -33,7 +33,7 @@ def source(folded):
     return "stream-fold-both" if folded else "stream-cut-both"
 
 
-def fresh():
+def fresh(seed=SEED):
     import work_repeat
 
     held = {q for panel in p.panels() for pair in panel for q, _, _ in pair}
@@ -41,7 +41,7 @@ def fresh():
     tasks = []
     for index, level in enumerate((4, 6)):
         pool = s.lessons.panel(
-            SEED + index, "eval", dict.fromkeys(s.lessons.KINDS, level)
+            seed + index, "eval", dict.fromkeys(s.lessons.KINDS, level)
         )
         for domain in s.lessons.KINDS:
             tasks.extend([q for q in pool if q.domain == domain][:16])
@@ -65,10 +65,10 @@ def config(folded):
     }
 
 
-def direct(tok, device):
+def direct(tok, device, *, seed=SEED):
     import torch
 
-    cases = fresh()
+    cases = fresh(seed)
     prompts = s.live.pr.tokenize(tok, [(s.lessons.DIRECT, q.prompt) for q in cases])[
         "direct"
     ]

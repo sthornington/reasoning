@@ -9104,6 +9104,10 @@ This [matrix comparison](ACTIVATIONS.md#does-one-component-explain-the-similarit
 | 14B BF16 | 1 | 34.0% | 0.6987 | 0.0162 | 40/40 |
 | 14B BF16 | 4 | 81.9% | 0.5145 | 0.0061 | 40/40 |
 
+### Does a repair need the correct counterfactual partner?
+
+The [partner controls](ACTIVATIONS.md#does-a-repair-need-the-correct-counterfactual-partner) are pending. Both use the same training questions with different pairings.
+
 ### Can choosing removals on the current residual preserve more reasoning?
 
 Each [physical cut](ACTIVATIONS.md#can-removing-channels-correct-an-earlier-error) uses the same packed parent, training examples and block budget within a size. All earlier slices are active when we score a layer. Matched uses the error that would remain with the entire current layer in place. Local ignores that error. Rotated substitutes the error from a different training example of the same kind. Swaps counts blocks changed relative to Matched. Every surviving code was verified after export.
