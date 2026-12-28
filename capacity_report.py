@@ -1,0 +1,196 @@
+"""Compare actual widths, paired activations and unassisted decisions."""
+
+import capacity_live as c
+import reconstruction_report as rec
+from followups import row
+
+m, g = c.m, c.g
+REFS = {
+    "teacher": "120B teacher",
+    c.z.t.INTACT: "Intact 3.22B",
+    m.WIDE: "Wide 2.69B",
+    m.NARROW: "Narrow 2.08B",
+}
+LABELS = {**REFS, **m.FILES}
+
+
+def internal(data):
+    panel = data["discovery"]
+    ranks = []
+    for i in range(m.COUNT):
+        own, swapped = [m.x.error(panel, v) for v in panel["layers"][str(i)]]
+        ranks.append(
+            row(
+                i,
+                f"{panel['local'][i]:.4f}",
+                f"{own:.4f}",
+                f"{swapped:.4f}",
+                f"{m.x.score(panel, i):+.5f}",
+                *("Wide" if i in data["plans"][k] else "Narrow" for k in m.FILES),
+            )
+        )
+    rep = data["repeat"]
+    costs = []
+    for k in (m.WIDE, m.NARROW, *m.FILES):
+        if k in m.FILES:
+            v = data["files"][k]
+            loss = rep["models"][k]
+        else:
+            v = m.w.d.checked(k)
+            loss = rep["cut"] if k == m.NARROW else [0.0] * len(rep["cut"])
+        wins = sum(a < b for a, b in zip(loss, rep["cut"], strict=True))
+        costs.append(
+            row(
+                LABELS[k],
+                f"{v['parameters']:,}",
+                f"{v['bytes']:,}",
+                f"{m.x.error(rep, loss):.4f}",
+                wins,
+            )
+        )
+    return [
+        "### Where should the 2.39B model keep more channels?",
+        "",
+        "The [layer allocation study](ACTIVATIONS.md#where-should-we-spend-half-of-the-available-feed-forward-width) combines individually selected, refitted feed-forward layers from two fixed files. One of each pair of adjacent layers has 6,144 channels and the other has 3,584. Each deployment is one local GGUF file. The three intermediate layouts use the local runtime with support for different widths across layers. We have not tested this loader on a Mac.",
+        "",
+        "Error measures how much the final hidden response to a changed premise differs from the wide model, normalized by the energy of that model's response. Lower is better. Wins count the 32 replication pairs with strictly less error than the narrow model. We verified the source bytes, exact replay of reloaded matrices and rollback. These comparisons do not measure solved problems.",
+        "",
+        "| File | Parameters | File bytes | Error | Wins /32 |",
+        "|---|---:|---:|---:|---:|",
+        *costs,
+        "",
+        f"Before allocation the narrow file had relative error {m.x.error(panel, panel['cut']):.4f} on the 16 discovery pairs. Each row restores only that layer. Local gives mean squared change in its output at the last prompt token. Own and Swapped measure final relative error with the restored correction on its original prompt and on its partner. The score takes the smaller of the gain in Own and half the advantage over Swapped. Selected gives width to the higher score in each pair. Opposite reverses that choice. Local change uses the larger local measurement.",
+        "",
+        "| Layer | Local | Own | Swapped | Score | Selected | Opposite | Local change |",
+        "|---:|---:|---:|---:|---:|---|---|---|",
+        *ranks,
+        "",
+    ]
+
+
+def reasoning():
+    rows, compared, detail = [], [], []
+    for panel, bench in rec.ua.PANELS.items():
+        if not any(c.marker(k, panel).exists() for k in m.FILES):
+            continue
+        results = {
+            k: rec.get(bench, panel, k) for k in REFS if bench.marker(k).exists()
+        }
+        for k in m.FILES:
+            if c.marker(k, panel).exists():
+                results[k] = c.checked(k, panel)[0]
+        t = results["teacher"]
+        groups, kept = rec.matched(t, results)
+        for k, v in results.items():
+            rows.append(
+                row(
+                    panel.title(),
+                    LABELS[k],
+                    len(v["pairs"]),
+                    len(kept[k]),
+                    len(t["pairs"] - kept[k]),
+                    len(v["wins"]),
+                    len(v["wins"] & t["wins"]),
+                    f"{v['tokens']:,}",
+                    f"{v['seconds']:.1f}",
+                    f"{v['buffers']:,.1f}" if k != "teacher" else "–",
+                )
+            )
+            for domain, target in t["groups"].items():
+                detail.append(
+                    row(
+                        panel.title(),
+                        LABELS[k],
+                        domain,
+                        len(target),
+                        len(target & v["groups"][domain]),
+                        len(target - v["groups"][domain]),
+                    )
+                )
+            if k not in ("teacher", m.BEST) and m.BEST in results:
+                compared.append(
+                    row(
+                        panel.title(),
+                        LABELS[k],
+                        *rec.comparison(groups, kept[k], kept[m.BEST]),
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Did the smaller physical files retain reasoning and games?",
+        "",
+        "Main tests 112 question pairs and 24 games. Repeat tests 56 pairs and 12 games. These development tests give both systems 768 tokens per question or turn. Kept counts solved teacher pairs with both answers correct. Retained wins count the teacher's games won by this deployment. Tokens cover questions. Batched time includes games and excludes model loading. Buffers are server allocations.",
+        "",
+        "| Panel | File | Pairs | Kept | Lost | Wins | Retained wins | Tokens | Seconds | MiB |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "Gains and losses compare the selected layout against each file on the teacher's successes. The exploratory 95% interval resamples pairs within skill.",
+        "",
+        "| Panel | Comparison | Reference | Selected | Both | Gained | Lost | Net | 95% interval |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---|",
+        *compared,
+        "",
+        "| Panel | File | Skill | Teacher | Kept | Lost |",
+        "|---|---|---|---:|---:|---:|",
+        *detail,
+        "",
+    ]
+
+
+def tools():
+    rows = []
+    for mode, limit in c.TOOLS.items():
+        if not any(c.marker(k, mode).exists() for k in m.FILES):
+            continue
+        deployments = {
+            k: c.checked(k, mode) for k in m.FILES if c.marker(k, mode).exists()
+        }
+        for key, source, metric in (("first", g.t, "tools"), ("second", g, "minimal")):
+            opts = {"keep_reading": True} if key == "first" else {}
+            ref = source.checked("teacher", mode, **opts)[0]
+            for k, label in LABELS.items():
+                if k in deployments:
+                    scores, doc = deployments[k]
+                    data = scores[key]
+                    seconds = f"{doc[key]['seconds']:.1f}"
+                    memory = f"{sum(doc['buffers'].values()):,.1f}"
+                elif k in REFS and (k == "teacher" or source.marker(k, mode).exists()):
+                    data = ref if k == "teacher" else source.checked(k, mode, **opts)[0]
+                    seconds = memory = "–"
+                else:
+                    continue
+                for field, kind in ((metric, "Search"), ("reading", "Read")):
+                    rows.append(
+                        row(
+                            limit,
+                            key.title(),
+                            label,
+                            kind,
+                            len(data[field]),
+                            len(ref[field]),
+                            len(ref[field] & data[field]),
+                            len(ref[field] - data[field]),
+                            seconds,
+                            memory,
+                        )
+                    )
+    if not rows:
+        return []
+    return [
+        "### Can the smaller physical files still use tools?",
+        "",
+        "Search requires a correct final decision and the shortest sufficient set of MCP requests. Read supplies the evidence. The first and second catalogs contain 96 and 120 searches, plus 24 reading cases each. The local server replays the same frozen evidence for all models. Batched time covers both types of question within a catalog and excludes loading. Resource columns here cover the new deployments.",
+        "",
+        "| Tokens | Catalog | File | Task | Solved | Teacher | Kept | Lost | Seconds | MiB |",
+        "|---:|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def report():
+    if not m.DONE.exists():
+        return []
+    return internal(m.checked()) + reasoning() + tools()

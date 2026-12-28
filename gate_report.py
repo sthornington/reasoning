@@ -20,6 +20,7 @@ def report():
     import action_refit
     import argument_progress
     import argument_switch
+    import capacity_report
     import card_parity
     import channel_policy_report
     import command_margin_report
@@ -260,6 +261,7 @@ def report():
         + rule_names_report.report()
         + rule_protect_report.report()
         + rule_choice_report.report()
+        + capacity_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()
