@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Four rounds of direct weight edits brought the 2.39B file from zero to 11 successful short searches out of 192. Five were successes shared with the 120B teacher. No search problem succeeded in both comparison directions. On 24 matched questions, adding a measurement from the wrong month reduced correct web calls from 17 to zero.
+
+See [how we chose the edits](INQUIRY.md#did-recomputing-the-edit-recover-independent-search) and [what happened after the web call](INQUIRY.md#what-happens-between-a-correct-call-and-the-final-decision).
+
 At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. Individual selection already kept 35 before refitting. Refitting only four layers kept 39 reasoning successes. At 24 tokens per turn it kept 10 of 20 teacher searches on the independent catalog and zero of 27 on the first. The full refit lost all 20 on the independent catalog.
 
 **The [first uniform 2.39B file](INQUIRY.md#which-reasoning-decisions-survived-at-239b) kept eight of 48 teacher reasoning successes and won none of 12 games.** The same comparison at 2.69B kept 18 and won seven games. [Choosing widths using teacher replies](INQUIRY.md#did-teacher-replies-tell-us-which-layers-to-narrow) has yet to recover a short search.
@@ -437,6 +441,40 @@ The final two rows count subsets of the verdicts. One exhibit succeeded in both 
 | Asked for the right missing card /48 | 1 | 1 |
 
 We expected copying the first date to win more comparisons than following the name. The chosen model followed the name in 20 comparisons and copied the first date in 17. With neither matching card nor measurement in view, the same edit chose a displayed distractor month in 37 of 48 cases. The control did so in 46. These files sometimes follow a name that is present. Both struggle to recognize when it is absent.
+
+### Did recomputing the edit recover independent search?
+
+**The full-reply edit recovered some searches, but it failed to solve both comparison directions on any search pair.** Each of three new 2.39B files changes 12,288 three-bit weights, one per output row in four layers, with no additional storage. We recomputed the derivatives after each quarter of the rows. One method trained through the first wrong token of each reply. The other used the entire reply. Both used the same 60 examples. The controls changed which layers received the edit or made all changes at once.
+
+| 24 tokens per turn | Searches solved /192 | Teacher searches kept /47 | Teacher reading kept /33 | Reading gained | Reading lost |
+|---|---:|---:|---:|---:|---:|
+| Original 2.39B | 0 | 0 | 24 | – | – |
+| Single update, chosen layers | 1 | 0 | 12 | 2 | 14 |
+| Through first error, chosen layers | 4 | 1 | 25 | 4 | 3 |
+| Through first error, quiet layers | 5 | 2 | 22 | 5 | 7 |
+| Full reply, chosen layers | 11 | 5 | 22 | 6 | 8 |
+
+The [reading gains and losses](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) compare identities on the teacher's successes against the original 2.39B file. The original and full-reply edit each solved 25 of 48 reading questions in total. They succeeded on different questions.
+
+We predicted that [training through the first error](reports/cognition.md#does-training-through-the-first-error-help) would help. On the second catalog it retained one teacher search compared with three for full replies and zero for quiet layers. On the single-turn check prompts it matched ten of 24 commands exactly, compared with twelve for full replies and eleven for quiet layers. All of those matches were database requests. None of the three files matched a web command in that check.
+
+On the [matched card-order test](reports/cognition.md#does-the-student-follow-the-exhibit-name-or-the-display-order) the full-reply edit made 68 correct web requests in 96 attempts with the relevant card visible. With that card missing it made only four correct database requests in 48 attempts and selected a distractor month 43 times. In this test the order of the cards changes independently of the question. Each observation measures a single turn.
+
+### What happens between a correct call and the final decision?
+
+**The full-reply file issued 17 correct first calls on 24 card-only questions.** The short teacher also made 17 correct calls, including 14 of the same ones. The [matched action results](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) use the original parser with no inserted spaces.
+
+After the 17 correct calls, the edited file asked for another record five times. It answered the other twelve questions with the correct card number and measurement. It said YES on all twelve. Six of those comparisons required NO. The short teacher answered 13 of its 17 correctly.
+
+We then added one measurement for an unrelated month to each of the 24 prompts. Removing the extra line restores the original prompt exactly. The required web request stays the same.
+
+| Correct web requests /24 | Card alone | Unrelated measurement added | Correct on both |
+|---|---:|---:|---:|
+| Full-reply edit, 24 tokens | 17 | 0 | 0 |
+| Teacher, 24 tokens | 17 | 6 | 6 |
+| Teacher, 768 tokens with deliberation | 24 | 24 | 24 |
+
+Of the 17 calls lost by the edited file, 16 became immediate answers. Twelve of these combined the requested card number with the unrelated measurement. This comparison isolates a specific failure to check whether the displayed evidence belongs to the requested month. The teacher's longer condition also changes how the model is instructed to deliberate. The local file still needs testing at that budget and on fresh reasoning and games.
 
 ### Can we move the older student's search skill to the four-layer file?
 

@@ -7,6 +7,7 @@ import torch
 
 import campaign
 import capacity_prefix as p
+import capacity_report as report
 import capacity_space as space
 import capacity_starts as s
 
@@ -70,6 +71,79 @@ class Prefix(unittest.TestCase):
 
 
 class Separator(unittest.TestCase):
+    def test_adding_an_unrelated_month_is_the_only_prompt_change(self):
+        panel, rows = [], []
+        for above in (True, False):
+            for kind in ("card", "mismatch"):
+                uid = str(len(rows))
+                panel.append(
+                    {
+                        "name": "one",
+                        "month": "m",
+                        "above": above,
+                        "uid": uid,
+                        "condition": kind,
+                        "observation": None if kind == "card" else "n",
+                        "card": "123",
+                    }
+                )
+                action = (
+                    ["web", "m", 4]
+                    if kind == "card" or above
+                    else ["answer", "YES 123 7.1", 9]
+                )
+                rows.append({"uid": uid, "actions": [action]})
+        with (
+            patch.object(s.g.book, "TOPICS", ("one",)),
+            patch.object(s.g.e, "source_text", return_value="extra"),
+            patch.object(
+                s.g,
+                "render",
+                side_effect=lambda q, *args: (
+                    "s",
+                    "extra\nq" if q["observation"] else "q",
+                ),
+            ),
+        ):
+            cat = {"n": {"magnitude": 7.1}}
+            self.assertEqual(
+                report.unrelated_month(rows, panel, cat), [2, 1, 1, 1, 0, 1, 1]
+            )
+            panel[1]["month"] = "changed"
+            with self.assertRaises(ValueError):
+                report.unrelated_month(rows, panel, cat)
+
+    def test_copying_both_numbers_cannot_hide_a_wrong_comparison(self):
+        rows, panel, ids = [], [], []
+        for above in (True, False):
+            panel.append(
+                {
+                    "name": "n",
+                    "month": "m",
+                    "uid": str(above),
+                    "condition": "card",
+                    "above": above,
+                    "card": "234",
+                    "threshold": 7.2,
+                }
+            )
+            rows.append(
+                {
+                    "uid": str(above),
+                    "actions": [["web", "m", 4], ["answer", "YES 234 7.3", 8]],
+                }
+            )
+            ids.append(("n", "card", above))
+        scores = {"first": set(ids), "minimal": {ids[0]}}
+        catalog = {"m": {"magnitude": 7.3}}
+        self.assertEqual(
+            report.after_web(scores, rows, scores, panel, catalog),
+            [2, 2, 0, 0, 2, 0, 2, 1, 1],
+        )
+        rows[1]["actions"][1][1] = "NO 234 7.3"
+        with self.assertRaises(ValueError):
+            report.after_web(scores, rows, scores, panel, catalog)
+
     def test_only_single_space_without_access_to_target(self):
         month, other = list(s.g.book.MONTHS.values())[:2]
         one, two = "WEB" + month, "WEB" + other

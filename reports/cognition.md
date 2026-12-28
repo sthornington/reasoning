@@ -14335,6 +14335,46 @@ These comparisons count the check replies where Three-bit chosen had lower loss 
 | Three-bit quiet | 41 | +0.0823 | +0.0382 to +0.1285 |
 | Three-bit opposite | 43 | +2.9189 | +2.7028 to +3.1496 |
 
+### Does training through the first error help?
+
+We applied [four successive edits](ACTIVATIONS.md#does-training-through-the-first-error-conserve-more-skill) with the same total of 12,288 changes as the single update. Each row counts where greedy predictions first differed from the reference before that step on 60 training replies. Matched tokens count only the correct initial sequence, out of 366 including stops. No check prompts contributed to the updates.
+
+| File | Before edit | Wrong start | Later error | Exact | Matched tokens |
+|---|---:|---:|---:|---:|---:|
+| Prefix chosen | 1 | 46 | 0 | 14 | 101 |
+| Prefix chosen | 2 | 44 | 5 | 11 | 95 |
+| Prefix chosen | 3 | 30 | 17 | 13 | 194 |
+| Prefix chosen | 4 | 26 | 20 | 14 | 211 |
+| All tokens chosen | 1 | 46 | 0 | 14 | 101 |
+| All tokens chosen | 2 | 47 | 0 | 13 | 91 |
+| All tokens chosen | 3 | 37 | 3 | 20 | 136 |
+| All tokens chosen | 4 | 38 | 2 | 20 | 113 |
+| Prefix quiet | 1 | 46 | 0 | 14 | 101 |
+| Prefix quiet | 2 | 29 | 18 | 13 | 193 |
+| Prefix quiet | 3 | 28 | 17 | 15 | 193 |
+| Prefix quiet | 4 | 25 | 13 | 22 | 201 |
+
+Loss after export uses all reference tokens regardless of the training rule. The first column of scores measures the fit split. All other scores refer to the check split. The first-action section below measures unassisted generation.
+
+| File | Fit | Check | Verdict | Database | Web | Logic | Letters |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Three-bit chosen | 1.1530 | 1.3447 | 0.2365 | 0.3364 | 0.4895 | 1.5656 | 4.0958 |
+| Three-bit quiet | 1.1911 | 1.4271 | 0.4606 | 0.1232 | 0.5632 | 1.7598 | 4.2285 |
+| Uniform individual | 2.2252 | 2.1027 | 0.0733 | 1.5738 | 0.8291 | 2.0423 | 5.9950 |
+| Prefix chosen | 1.0569 | 1.3619 | 0.1239 | 0.4630 | 0.3654 | 1.5465 | 4.3105 |
+| All tokens chosen | 0.8192 | 1.1560 | 0.1363 | 0.2144 | 0.2520 | 1.5463 | 3.6308 |
+| Prefix quiet | 1.1302 | 1.3067 | 0.1209 | 0.3328 | 0.4257 | 1.6496 | 4.0045 |
+
+These comparisons count the check replies where Prefix chosen had lower loss than the reference. Reduction is the mean decrease in loss across all 60 replies. The exploratory 95% interval uses 10,000 paired resamples of six exhibits, six logic families and six letter families. Both instructions and all three actions on an exhibit stay together.
+
+| Reference | Lower loss /60 | Reduction | 95% interval |
+|---|---:|---:|---:|
+| Three-bit chosen | 36 | -0.0171 | -0.0574 to +0.0211 |
+| Three-bit quiet | 36 | +0.0652 | +0.0046 to +0.1279 |
+| Uniform individual | 43 | +0.7408 | +0.5964 to +0.8943 |
+| All tokens chosen | 16 | -0.2059 | -0.2651 to -0.1390 |
+| Prefix quiet | 26 | -0.0552 | -0.1592 to +0.0501 |
+
 ### Where do the first independent requests go wrong?
 
 We [replayed the first turns](ACTIVATIONS.md#do-the-earliest-mistakes-explain-the-apparent-improvement-in-command-loss) on the second catalog with the same 24-token limit. Matched counts replays with the same parsed action, argument and length as in the live search. An invalid reply has no stored argument in the live trial. Card and Reading are subsets of All. Card supplies the right card and requires a web search. Reading needs no call.
@@ -14359,6 +14399,18 @@ Right indicates the relevant name or month, even if the call is unnecessary. Ver
 | Three-bit opposite | Card | 24 | 23 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Three-bit opposite | Neither | 24 | 24 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Three-bit opposite | Reading | 24 | 23 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Prefix chosen | All | 144 | 132 | 3 | 2 | 8 | 4 | 97 | 10 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Prefix chosen | Card | 24 | 20 | 0 | 0 | 6 | 1 | 3 | 10 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Prefix chosen | Neither | 24 | 22 | 0 | 0 | 0 | 3 | 5 | 0 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Prefix chosen | Reading | 24 | 22 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| All tokens chosen | All | 144 | 139 | 18 | 2 | 18 | 23 | 76 | 0 | 5 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| All tokens chosen | Card | 24 | 24 | 1 | 0 | 17 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| All tokens chosen | Neither | 24 | 23 | 0 | 0 | 0 | 18 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| All tokens chosen | Reading | 24 | 23 | 1 | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Prefix quiet | All | 144 | 139 | 1 | 0 | 8 | 6 | 81 | 18 | 29 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Prefix quiet | Card | 24 | 24 | 0 | 0 | 0 | 0 | 1 | 18 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Prefix quiet | Neither | 24 | 24 | 0 | 0 | 0 | 0 | 1 | 0 | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Prefix quiet | Reading | 24 | 24 | 0 | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 
 With the measurement missing, which displayed date did the joined command contain? Absent means the requested card was missing too. The other rows give its position. Each row compares different questions, so this does not isolate an effect of order.
 
@@ -14376,6 +14428,15 @@ With the measurement missing, which displayed date did the joined command contai
 | Three-bit opposite | Absent | 0 | 0 | 0 | 24 |
 | Three-bit opposite | First | 0 | 0 | 0 | 12 |
 | Three-bit opposite | Second | 0 | 0 | 0 | 12 |
+| Prefix chosen | Absent | 13 | 3 | 0 | 8 |
+| Prefix chosen | First | 8 | 0 | 0 | 4 |
+| Prefix chosen | Second | 4 | 2 | 0 | 6 |
+| All tokens chosen | Absent | 5 | 0 | 0 | 19 |
+| All tokens chosen | First | 0 | 0 | 0 | 12 |
+| All tokens chosen | Second | 0 | 0 | 0 | 12 |
+| Prefix quiet | Absent | 21 | 2 | 0 | 1 |
+| Prefix quiet | First | 12 | 0 | 0 | 0 |
+| Prefix quiet | Second | 5 | 6 | 0 | 1 |
 
 We then generated replies from the 60 fit and 60 check prompts with the exported files. Exact requires matching the entire reference reply after stripping outer whitespace and stopping within budget. Commands combine the 12 database and 12 web replies. All five skills have 12 examples each. These single responses do not measure multi-turn search success.
 
@@ -14389,6 +14450,12 @@ We then generated replies from the 60 fit and 60 check prompts with the exported
 | Three-bit quiet | Check | 16 | 12 | 0 | 12 | 0 | 4 | 0 |
 | Three-bit opposite | Fit | 10 | 0 | 5 | 0 | 0 | 5 | 0 |
 | Three-bit opposite | Check | 10 | 0 | 6 | 0 | 0 | 4 | 0 |
+| Prefix chosen | Fit | 21 | 7 | 8 | 7 | 0 | 6 | 0 |
+| Prefix chosen | Check | 20 | 10 | 6 | 10 | 0 | 4 | 0 |
+| All tokens chosen | Fit | 21 | 12 | 3 | 12 | 0 | 6 | 0 |
+| All tokens chosen | Check | 22 | 12 | 6 | 12 | 0 | 4 | 0 |
+| Prefix quiet | Fit | 24 | 10 | 8 | 10 | 0 | 6 | 0 |
+| Prefix quiet | Check | 23 | 11 | 8 | 11 | 0 | 4 | 0 |
 
 ### Does the student follow the exhibit name or the display order?
 
@@ -14398,8 +14465,13 @@ Both orders requires the right date for the same name and inequality after excha
 
 | File | Strict /96 | Follows name | Always first | Always last | Reversed | Other | Both orders /48 | Complete /12 | Database /48 | Distracted /48 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Uniform individual | 0 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Three-bit chosen | 0 | 20 | 17 | 0 | 0 | 11 | 22 | 1 | 1 | 37 |
 | Three-bit quiet | 0 | 27 | 16 | 0 | 0 | 5 | 27 | 1 | 1 | 46 |
+| Three-bit opposite | 0 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
+| Prefix chosen | 33 | 16 | 12 | 1 | 0 | 19 | 22 | 1 | 2 | 40 |
+| All tokens chosen | 68 | 24 | 14 | 0 | 0 | 10 | 27 | 2 | 4 | 43 |
+| Prefix quiet | 0 | 31 | 14 | 0 | 0 | 3 | 31 | 3 | 0 | 48 |
 
 ### What happens after inserting one missing space?
 
@@ -14571,6 +14643,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Three-bit quiet | Read | 0 | 18 | 0 | 18 | 6.0 | 3,251.2 |
 | 24 | First | Three-bit opposite | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
 | 24 | First | Three-bit opposite | Read | 14 | 18 | 14 | 4 | 3.2 | 3,251.2 |
+| 24 | First | Prefix chosen | Search | 0 | 27 | 0 | 27 | 5.1 | 3,251.2 |
+| 24 | First | Prefix chosen | Read | 14 | 18 | 14 | 4 | 5.1 | 3,251.2 |
+| 24 | First | All tokens chosen | Search | 3 | 27 | 2 | 25 | 8.4 | 3,251.2 |
+| 24 | First | All tokens chosen | Read | 11 | 18 | 10 | 8 | 8.4 | 3,251.2 |
+| 24 | First | Prefix quiet | Search | 3 | 27 | 2 | 25 | 6.0 | 3,251.2 |
+| 24 | First | Prefix quiet | Read | 12 | 18 | 10 | 8 | 6.0 | 3,251.2 |
 | 24 | Second | 120B teacher | Search | 20 | 20 | 20 | 0 | – | – |
 | 24 | Second | 120B teacher | Read | 15 | 15 | 15 | 0 | – | – |
 | 24 | Second | Intact 3.22B | Search | 28 | 20 | 10 | 10 | – | – |
@@ -14613,6 +14691,33 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Three-bit quiet | Read | 0 | 15 | 0 | 15 | 6.2 | 3,251.2 |
 | 24 | Second | Three-bit opposite | Search | 0 | 20 | 0 | 20 | 4.1 | 3,251.2 |
 | 24 | Second | Three-bit opposite | Read | 11 | 15 | 10 | 5 | 4.1 | 3,251.2 |
+| 24 | Second | Prefix chosen | Search | 4 | 20 | 1 | 19 | 5.6 | 3,251.2 |
+| 24 | Second | Prefix chosen | Read | 13 | 15 | 11 | 4 | 5.6 | 3,251.2 |
+| 24 | Second | All tokens chosen | Search | 8 | 20 | 3 | 17 | 8.9 | 3,251.2 |
+| 24 | Second | All tokens chosen | Read | 14 | 15 | 12 | 3 | 8.9 | 3,251.2 |
+| 24 | Second | Prefix quiet | Search | 2 | 20 | 0 | 20 | 5.6 | 3,251.2 |
+| 24 | Second | Prefix quiet | Read | 14 | 15 | 12 | 3 | 5.6 | 3,251.2 |
+
+For the direct weight edits, the next three columns count successful searches by the evidence that had to be retrieved. Both sources requires a database request followed by a web request. A pair requires correct searches for both comparison directions with the same exhibit and evidence. Shared pairs also succeeded in both directions for the teacher.
+
+| Tokens | Catalog | File | Database only | Web only | Both sources | Pairs | Shared pairs |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 24 | First | 120B teacher | 0 | 0 | 27 | 9 | 9 |
+| 24 | First | Uniform individual | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Three-bit chosen | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Three-bit quiet | 0 | 0 | 1 | 0 | 0 |
+| 24 | First | Three-bit opposite | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Prefix chosen | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | All tokens chosen | 0 | 0 | 3 | 0 | 0 |
+| 24 | First | Prefix quiet | 0 | 0 | 3 | 0 | 0 |
+| 24 | Second | 120B teacher | 0 | 18 | 2 | 5 | 5 |
+| 24 | Second | Uniform individual | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Three-bit chosen | 0 | 0 | 1 | 0 | 0 |
+| 24 | Second | Three-bit quiet | 0 | 0 | 1 | 0 | 0 |
+| 24 | Second | Three-bit opposite | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Prefix chosen | 0 | 3 | 1 | 1 | 0 |
+| 24 | Second | All tokens chosen | 0 | 6 | 2 | 0 | 0 |
+| 24 | Second | Prefix quiet | 0 | 1 | 1 | 0 | 0 |
 
 The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the wrong card or with all evidence supplied.
 
@@ -14633,11 +14738,49 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Three-bit chosen | 0 | 0 | 0 | 24 | 0 | 0 |
 | 24 | Three-bit quiet | 0 | 0 | 0 | 24 | 0 | 0 |
 | 24 | Three-bit opposite | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Prefix chosen | 6 | 5 | 5 | 13 | 0 | 0 |
+| 24 | All tokens chosen | 22 | 17 | 1 | 1 | 0 | 0 |
+| 24 | Prefix quiet | 0 | 0 | 1 | 23 | 5 | 0 |
+
+Among those 24 card cases, the following rows condition on a valid first call for the correct month. Shared calls count the same requests made by the teacher. We divide the next actions into another lookup, an invalid or unfinished reply, YES and NO. Copied requires a verdict with both the correct card number and returned value. Correct also requires the right comparison. Shared wins also succeeded for the teacher. No parser changes apply.
+
+| Tokens | File | Right month | Shared calls | More lookups | Invalid | YES | NO | Copied | Correct | Shared wins |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 17 | 17 | 0 | 0 | 4 | 13 | 17 | 13 | 13 |
+| 24 | Uniform individual | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Three-bit chosen | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Three-bit quiet | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Three-bit opposite | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Prefix chosen | 5 | 3 | 0 | 0 | 2 | 3 | 5 | 3 | 1 |
+| 24 | All tokens chosen | 17 | 14 | 5 | 0 | 12 | 0 | 12 | 6 | 3 |
+| 24 | Prefix quiet | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+We matched 24 requests for the same card by adding one observation from an unrelated month. Removing that line must restore the original prompt exactly. Both prompts require the same valid WEB command. Lost and gained count changes in correct initial requests. Of the losses, Answered counts immediate verdicts. Copied counts those verdicts that used the requested card number and the unrelated observation's value. These figures are diagnostic and carry no search credit.
+
+| Tokens | File | Card alone | Extra observation | Both | Lost | Gained | Answered | Copied |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 17 | 6 | 6 | 11 | 0 | 0 | 0 |
+| 24 | Uniform individual | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Three-bit chosen | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Three-bit quiet | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Three-bit opposite | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Prefix chosen | 5 | 0 | 0 | 5 | 0 | 5 | 4 |
+| 24 | All tokens chosen | 17 | 0 | 0 | 17 | 0 | 16 | 12 |
+| 24 | Prefix quiet | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
 
 For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | Prefix chosen | Uniform individual | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Prefix chosen | Three-bit chosen | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Prefix chosen | All tokens chosen | 27 | 0 | 0 | 2 | 25 |
+| 24 | First | Search | Prefix chosen | Prefix quiet | 27 | 0 | 0 | 2 | 25 |
+| 24 | First | Search | All tokens chosen | Uniform individual | 27 | 0 | 2 | 0 | 25 |
+| 24 | First | Search | All tokens chosen | Three-bit chosen | 27 | 0 | 2 | 0 | 25 |
+| 24 | First | Search | Prefix quiet | Uniform individual | 27 | 0 | 2 | 0 | 25 |
+| 24 | First | Search | Prefix quiet | Three-bit quiet | 27 | 0 | 2 | 0 | 25 |
 | 24 | First | Search | Three-bit chosen | Uniform individual | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Three-bit chosen | Three-bit quiet | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Three-bit chosen | Three-bit opposite | 27 | 0 | 0 | 0 | 27 |
@@ -14649,6 +14792,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | Prefix chosen | Uniform individual | 18 | 11 | 3 | 3 | 1 |
+| 24 | First | Read | Prefix chosen | Three-bit chosen | 18 | 10 | 4 | 1 | 3 |
+| 24 | First | Read | Prefix chosen | All tokens chosen | 18 | 10 | 4 | 0 | 4 |
+| 24 | First | Read | Prefix chosen | Prefix quiet | 18 | 10 | 4 | 0 | 4 |
+| 24 | First | Read | All tokens chosen | Uniform individual | 18 | 7 | 3 | 7 | 1 |
+| 24 | First | Read | All tokens chosen | Three-bit chosen | 18 | 8 | 2 | 3 | 5 |
+| 24 | First | Read | Prefix quiet | Uniform individual | 18 | 7 | 3 | 7 | 1 |
+| 24 | First | Read | Prefix quiet | Three-bit quiet | 18 | 0 | 10 | 0 | 8 |
 | 24 | First | Read | Three-bit chosen | Uniform individual | 18 | 9 | 2 | 5 | 2 |
 | 24 | First | Read | Three-bit chosen | Three-bit quiet | 18 | 0 | 11 | 0 | 7 |
 | 24 | First | Read | Three-bit chosen | Three-bit opposite | 18 | 9 | 2 | 5 | 2 |
@@ -14660,6 +14811,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | Prefix chosen | Uniform individual | 20 | 0 | 1 | 0 | 19 |
+| 24 | Second | Search | Prefix chosen | Three-bit chosen | 20 | 0 | 1 | 0 | 19 |
+| 24 | Second | Search | Prefix chosen | All tokens chosen | 20 | 0 | 1 | 3 | 16 |
+| 24 | Second | Search | Prefix chosen | Prefix quiet | 20 | 0 | 1 | 0 | 19 |
+| 24 | Second | Search | All tokens chosen | Uniform individual | 20 | 0 | 3 | 0 | 17 |
+| 24 | Second | Search | All tokens chosen | Three-bit chosen | 20 | 0 | 3 | 0 | 17 |
+| 24 | Second | Search | Prefix quiet | Uniform individual | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Prefix quiet | Three-bit quiet | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Three-bit chosen | Uniform individual | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Three-bit chosen | Three-bit quiet | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Three-bit chosen | Three-bit opposite | 20 | 0 | 0 | 0 | 20 |
@@ -14671,6 +14830,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | Prefix chosen | Uniform individual | 15 | 10 | 1 | 0 | 4 |
+| 24 | Second | Read | Prefix chosen | Three-bit chosen | 15 | 1 | 10 | 0 | 4 |
+| 24 | Second | Read | Prefix chosen | All tokens chosen | 15 | 10 | 1 | 2 | 2 |
+| 24 | Second | Read | Prefix chosen | Prefix quiet | 15 | 11 | 0 | 1 | 3 |
+| 24 | Second | Read | All tokens chosen | Uniform individual | 15 | 9 | 3 | 1 | 2 |
+| 24 | Second | Read | All tokens chosen | Three-bit chosen | 15 | 1 | 11 | 0 | 3 |
+| 24 | Second | Read | Prefix quiet | Uniform individual | 15 | 10 | 2 | 0 | 3 |
+| 24 | Second | Read | Prefix quiet | Three-bit quiet | 15 | 0 | 12 | 0 | 3 |
 | 24 | Second | Read | Three-bit chosen | Uniform individual | 15 | 1 | 0 | 9 | 5 |
 | 24 | Second | Read | Three-bit chosen | Three-bit quiet | 15 | 0 | 1 | 0 | 14 |
 | 24 | Second | Read | Three-bit chosen | Three-bit opposite | 15 | 1 | 0 | 9 | 5 |

@@ -25,6 +25,8 @@ REFS = {
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
     prefix.PREFIX: (codes.BASE, codes.CHOSEN, prefix.FULL, prefix.QUIET),
+    prefix.FULL: (codes.BASE, codes.CHOSEN),
+    prefix.QUIET: (codes.BASE, codes.QUIET),
     joint.BASE: (cross.HI, cross.LO, c.z.t.INTACT),
     codes.CHOSEN: (codes.BASE, codes.QUIET, codes.REVERSE),
     joint.JOINT: (joint.BASE, joint.SIGN),
@@ -884,17 +886,147 @@ def reasoning():
     ]
 
 
+def unrelated_month(rows, panel, catalog):
+    """Match the same question and card layout before and after one distractor line."""
+    cases = {
+        (q["name"], q["above"], q["condition"]): (q, record)
+        for q, record in zip(panel, rows, strict=True)
+        if q["condition"] in ("card", "mismatch")
+    }
+    before = after = both = answered = copied = 0
+    for name in g.book.TOPICS:
+        for above in (True, False):
+            (a, base), (b, changed) = [
+                cases[name, above, kind] for kind in ("card", "mismatch")
+            ]
+            system, text = g.render(b, [], catalog)
+            line = g.e.source_text(catalog, "web", b["observation"], g.book) + "\n"
+            if (
+                a["uid"] != base["uid"]
+                or b["uid"] != changed["uid"]
+                or a["month"] != b["month"]
+                or b["observation"] == b["month"]
+                or text.count(line) != 1
+                or (system, text.replace(line, "")) != g.render(a, [], catalog)
+            ):
+                raise ValueError("Unmatched observation control")
+            action = changed["actions"][0]
+            target = ["web", a["month"]]
+            old = base["actions"][0][:2] == target
+            new = action[:2] == target
+            before += old
+            after += new
+            both += old and new
+            if old and action[0] == "answer":
+                answered += 1
+                _, number, value = action[1].split()
+                copied += (
+                    number == b["card"]
+                    and float(value) == catalog[b["observation"]]["magnitude"]
+                )
+    return [before, after, both, before - both, after - both, answered, copied]
+
+
+def after_web(scores, rows, teacher, panel, catalog):
+    """Distinguish source choice, copying and comparison on identical card cases."""
+    first = set()
+    more = invalid = yes = no = copied = right = 0
+    for q, record in zip(panel, rows, strict=True):
+        key = (q["name"], q["condition"], q["above"])
+        if q["condition"] != "card" or key not in scores["first"]:
+            continue
+        actions = record["actions"]
+        if actions[0][:2] != ["web", q["month"]] or q["uid"] != record["uid"]:
+            raise ValueError("Changed right-month history")
+        first.add(key)
+        kind, text, _ = actions[1]
+        if kind in ("facts", "web"):
+            more += 1
+        elif kind == "answer":
+            verdict, number, value = text.split()
+            yes += verdict == "YES"
+            no += verdict == "NO"
+            evidence = (
+                number == q["card"] and float(value) == catalog[q["month"]]["magnitude"]
+            )
+            copied += evidence
+            right += evidence and verdict == g.e.target(q, catalog)
+        else:
+            invalid += 1
+    wins = first & scores["minimal"]
+    if right != len(wins) or yes + no + more + invalid != len(first):
+        raise ValueError("Continuation counts disagree with strict score")
+    return [
+        len(first),
+        len(first & teacher["first"]),
+        more,
+        invalid,
+        yes,
+        no,
+        copied,
+        right,
+        len(wins & teacher["minimal"]),
+    ]
+
+
 def tools():
     from rule_retention import first_actions
 
-    rows, actions, compared = [], [], []
+    rows, actions, compared, paired = [], [], [], []
+    next_turn, unrelated = [], []
     for mode, limit in c.TOOLS.items():
-        if not any(c.marker(k, mode).exists() for k in m.ALL):
+        present = any(c.marker(k, mode).exists() for k in m.ALL)
+        if not present and not g.marker("teacher", mode).exists():
+            continue
+        panel = g.panel()
+        catalog = c.read(g.h.x.h.SNAPSHOT)
+        target, log = g.checked_run("teacher", mode)
+        unrelated.append(
+            row(
+                limit,
+                LABELS["teacher"],
+                *unrelated_month(log["rows"], panel, catalog),
+            )
+        )
+        if not present:
             continue
         deployments = {
             k: c.checked(k, mode) for k in m.ALL if c.marker(k, mode).exists()
         }
         for key, source, metric in (("first", g.t, "tools"), ("second", g, "minimal")):
+            panel = g.t.task.panel() if key == "first" else g.panel()
+            required = {q["condition"]: q["need"] for q in panel}
+            if key == "second":
+                next_turn.append(
+                    row(
+                        limit,
+                        LABELS["teacher"],
+                        *after_web(target, log["rows"], target, panel, catalog),
+                    )
+                )
+                for trial in (codes.BASE, *m.LEVELS, *m.PREFIX):
+                    if trial in deployments:
+                        scores, doc = deployments[trial]
+                        unrelated.append(
+                            row(
+                                limit,
+                                LABELS[trial],
+                                *unrelated_month(doc[key]["rows"], panel, catalog),
+                            )
+                        )
+                        next_turn.append(
+                            row(
+                                limit,
+                                LABELS[trial],
+                                *after_web(
+                                    scores[key],
+                                    doc[key]["rows"],
+                                    target,
+                                    panel,
+                                    catalog,
+                                ),
+                            )
+                        )
             opts = {"keep_reading": True} if key == "first" else {}
             ref = source.checked("teacher", mode, **opts)[0]
             for field, kind in ((metric, "Search"), ("reading", "Read")):
@@ -922,6 +1054,23 @@ def tools():
                     seconds = memory = "–"
                 else:
                     continue
+                if k == "teacher" or k in (codes.BASE, *m.LEVELS, *m.PREFIX):
+                    paired.append(
+                        row(
+                            limit,
+                            key.title(),
+                            label,
+                            *(
+                                sum(
+                                    required[condition] == request
+                                    for _, condition, _ in data[metric]
+                                )
+                                for request in ("catalog", "web", "both")
+                            ),
+                            len(data["pairs"]),
+                            len(data["pairs"] & ref["pairs"]),
+                        )
+                    )
                 for field, kind in ((metric, "Search"), ("reading", "Read")):
                     rows.append(
                         row(
@@ -948,11 +1097,29 @@ def tools():
         "|---:|---|---|---|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        "For the direct weight edits, the next three columns count successful searches by the evidence that had to be retrieved. Both sources requires a database request followed by a web request. A pair requires correct searches for both comparison directions with the same exhibit and evidence. Shared pairs also succeeded in both directions for the teacher.",
+        "",
+        "| Tokens | Catalog | File | Database only | Web only | Both sources | Pairs | Shared pairs |",
+        "|---:|---|---|---:|---:|---:|---:|---:|",
+        *paired,
+        "",
         "The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the wrong card or with all evidence supplied.",
         "",
         "| Tokens | File | Web | Right month | Answer | Other | Wrong card web | Supplied web |",
         "|---:|---|---:|---:|---:|---:|---:|---:|",
         *actions,
+        "",
+        "Among those 24 card cases, the following rows condition on a valid first call for the correct month. Shared calls count the same requests made by the teacher. We divide the next actions into another lookup, an invalid or unfinished reply, YES and NO. Copied requires a verdict with both the correct card number and returned value. Correct also requires the right comparison. Shared wins also succeeded for the teacher. No parser changes apply.",
+        "",
+        "| Tokens | File | Right month | Shared calls | More lookups | Invalid | YES | NO | Copied | Correct | Shared wins |",
+        "|---:|---|" + "---:|" * 9,
+        *next_turn,
+        "",
+        "We matched 24 requests for the same card by adding one observation from an unrelated month. Removing that line must restore the original prompt exactly. Both prompts require the same valid WEB command. Lost and gained count changes in correct initial requests. Of the losses, Answered counts immediate verdicts. Copied counts those verdicts that used the requested card number and the unrelated observation's value. These figures are diagnostic and carry no search credit.",
+        "",
+        "| Tokens | File | Card alone | Extra observation | Both | Lost | Gained | Answered | Copied |",
+        "|---:|---|" + "---:|" * 7,
+        *unrelated,
         "",
         *(
             [
