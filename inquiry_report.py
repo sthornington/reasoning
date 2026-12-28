@@ -336,16 +336,42 @@ def report():
     return "\n".join(lines) + "\n"
 
 
+def versions(root):
+    paths = [*root.glob("*.py"), *(root / "reports").glob("*.md")]
+    return {file: file.stat().st_mtime_ns for file in paths}
+
+
+def save_refresh(root, initial, pages):
+    # A refresh can take minutes. Discard an old rendering if a new program
+    # or a manually verified checkpoint arrived while it was being computed.
+    if initial != versions(root):
+        raise SystemExit("A newer report or program arrived. Retry this refresh.")
+    for name, content in pages.items():
+        target = root / "reports" / (name + ".md")
+        temporary = target.with_suffix(".md.partial")
+        temporary.write_text(content)
+        temporary.replace(target)
+
+
 if __name__ == "__main__":
-    Path("reports/inquiry.md").write_text(report())
     from route_revision import report_identifiers
 
+    root = Path.cwd()
+    initial = versions(root)
+    summary = report()
     with report_identifiers():
         cognition = screen()
-    Path("reports/cognition.md").write_text(cognition)
-    Path("reports/activations.md").write_text(map_results())
-    Path("reports/loop.md").write_text(loop_results())
-    Path("reports/width.md").write_text(width_results())
-    Path("reports/policy.md").write_text(policy_results())
-    Path("reports/operands.md").write_text(operand_results())
-    Path("reports/binding.md").write_text(binding_results())
+    save_refresh(
+        root,
+        initial,
+        {
+            "inquiry": summary,
+            "cognition": cognition,
+            "activations": map_results(),
+            "loop": loop_results(),
+            "width": width_results(),
+            "policy": policy_results(),
+            "operands": operand_results(),
+            "binding": binding_results(),
+        },
+    )

@@ -201,6 +201,7 @@ def order_followups(early_layouts, trimmed):
     import digit_read
     import digit_review
     import digit_route
+    import digit_sort
     import digit_teacher
     import digit_unaided
     import display_trial as display
@@ -444,6 +445,7 @@ def order_followups(early_layouts, trimmed):
                 ("native-steps", "block-match", "block-wide")
             )
             yield digit_cross.job(repeat=True)
+            yield digit_sort.job()
             yield from state_completion.trials(digit_export.FILES)
             yield from layer_reserve.jobs(digit_export.FILES)
             yield from digit_unaided.trials(

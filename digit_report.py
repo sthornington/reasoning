@@ -79,6 +79,7 @@ def report():
     import digit_center
     import digit_export
     import digit_geometry
+    import digit_sort
     import digit_unaided
 
     if not f.DONE.exists():
@@ -88,7 +89,7 @@ def report():
         lines += interventions(e.checked())
         lines += completion() + crossing() + review() + alignment()
         lines += digit_export.report() + digit_unaided.report()
-        lines += digit_geometry.report() + digit_center.report()
+        lines += digit_geometry.report() + digit_center.report() + digit_sort.report()
     return lines
 
 
