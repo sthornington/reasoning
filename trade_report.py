@@ -50,7 +50,7 @@ def trials(history, desc):
             values = s["values"]
             forecasts = (
                 [-sum(m[0] for m in s["moves"][:size]) for size in z.SIZES]
-                if name == "Gradient"
+                if name == "Gradient" and not z.contrast.parents(desc[1])
                 else None
             )
             tests.append(
@@ -223,7 +223,7 @@ def report():
         "|---|---|---|---:|---:|",
         *tests,
         "",
-        "Each round considers three sizes. Predicted reductions use the derivative at the start of the round. Measured reductions use complete new forward passes on the same 100 positions. Zero in the last column means every exchange was rejected.",
+        "Each round considers three sizes. Predicted reductions use the derivative at the start of the round. Contrast proposals optimize a different quantity so their predicted reductions are omitted. Measured reductions use complete new forward passes on the same 100 positions. Zero in the last column means every exchange was rejected.",
         "",
         "| Width | Teacher | Round | Method | Before | Predict 1 | Predict 4 | Predict 8 | Actual 1 | Actual 4 | Actual 8 | Accepted |",
         "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -248,4 +248,4 @@ def report():
             *tasks,
             "",
         ]
-    return lines + z.actions.report()
+    return lines + z.actions.report() + z.contrast.report()

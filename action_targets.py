@@ -10,6 +10,8 @@ GUIDES = {
     "14B-pooled": ("dense", "poolfit", "poolcontrol"),
     "8B-matched": ("middle", "estatefit", "estatecontrol"),
     "8B-pooled": ("middle", "epoolfit", "epoolcontrol"),
+    "14B-contrast": ("dense", "focusfit", "focuscontrol"),
+    "8B-contrast": ("middle", "efocusfit", "efocuscontrol"),
 }
 
 
@@ -140,6 +142,10 @@ def report():
             for k in (base, *z.keys(n, guide)):
                 v = records[k]
                 ce, *counts = summary(v["openings"])
+                both = sum(
+                    v["openings"][i][1] and v["openings"][i + 12][1]
+                    for i in range(12, 24)
+                )
                 stats.append(
                     row(
                         guide,
@@ -147,7 +153,9 @@ def report():
                         trade.net(v["drop"], records[base]["drop"]),
                         f"{z.average(v['physical'][1][:64]):.4f}",
                         f"{ce:.4f}",
-                        *counts,
+                        *counts[:3],
+                        both,
+                        counts[-1],
                     )
                 )
             catalogs.extend(actions.choices(n, guide))
@@ -160,8 +168,10 @@ def report():
         "",
         "These checks use the same correct labels for all files. Reasoning reports mean next-token divergence at 64 reasoning positions. Action cost is the average negative log probability of the correct first token across 36 states. The next three columns each count correct openings on 12 questions. All three requires all actions correct for the same question. Six exhibits were held out of exchange selection. Both directions of a comparison use the same exhibit.",
         "",
-        "| Guide | File | Net blocks | Reasoning | Action cost | Verdict | Facts | Web | All three |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        "Both calls counts correct first tokens for the two different lookups on the same question. Contrast proposes swaps with the evidence-specific derivative and accepts them with the matched score.",
+        "",
+        "| Guide | File | Net blocks | Reasoning | Action cost | Verdict | Facts | Web | Both calls | All three |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *stats,
         "",
     ]

@@ -7,6 +7,7 @@ import random
 from contextlib import contextmanager
 
 import action_targets as actions
+import contrast_proposals as contrast
 import writer_distill as w
 from binding_portable import checksum
 from inquiry import write
@@ -44,6 +45,7 @@ def config(n, teacher):
         "trade": 1,
         "teacher": list(w.MODELS[GUIDES[teacher][0]]),
         **actions.metadata(teacher),
+        **contrast.metadata(n, teacher),
         "seed": SEED,
         "rounds": STEPS,
         "sizes": list(SIZES),
@@ -299,11 +301,25 @@ def run(n, teacher):
             for i in (0, 1)
         ]
         untouched = measure(engine, tasks[0])
+        isolate = bool(contrast.parents(teacher))
+        extra = {}
+        if isolate:
+            with torch.no_grad():
+                extra["assignments"] = contrast.prior_scores(
+                    n, teacher, engine, gg, tasks[1], labels[1]
+                )
+            if measure(engine, tasks[0]) != untouched:
+                raise ValueError("Failed to restore after checking comparison files")
 
-        def score_actions():
+        def score_actions(key):
             if labels is None:
                 return {}
-            return {"openings": actions.evaluate(engine, tasks[1], labels[1])}
+            actual = actions.evaluate(engine, tasks[1], labels[1])
+            if isolate:
+                extra["assignments"][key] = contrast.evaluate(
+                    engine, tasks[1], labels[1], actual
+                )
+            return {"openings": actual}
 
         def loss(drops):
             return average(measure(engine, tasks[0], mask_tensor(drops, "cuda")))
@@ -317,13 +333,19 @@ def run(n, teacher):
                 or not mask.grad.abs().sum()
             ):
                 raise ValueError("Missing activation derivative")
-            return average(value), mask.grad.tolist()
+            direction = mask.grad.tolist()
+            if isolate:
+                specific = contrast.derivative(engine, tasks[0], labels[0], drops)
+                if "initial" not in extra:
+                    extra["initial"] = [direction, specific]
+                direction = specific
+            return average(value), direction
 
         print("Search", n, teacher, flush=True)
         selections, history = search(start, loss, derivative)
         if measure(engine, tasks[0]) != untouched:
             raise ValueError("Mask restoration failed")
-        data = {"history": history, "results": {}}
+        data = {"history": history, "results": {}, **extra}
         with torch.no_grad():
             for key, drops in zip(
                 (base, *keys(n, teacher)), (start, *selections), strict=True
@@ -333,7 +355,7 @@ def run(n, teacher):
                 if key == base:
                     with w.decoded(engine, gg, t.path(key), drops, True):
                         physical = [measure(engine, v) for v in tasks]
-                        diagnostics = score_actions()
+                        diagnostics = score_actions(key)
                     sha = cfg["local"]
                 else:
                     with t.rollback(engine) as weights:
@@ -345,7 +367,7 @@ def run(n, teacher):
                         sha = t.save_reload(engine, gg, key, drops)
                         if physical != [measure(engine, v) for v in tasks]:
                             raise ValueError("Reloaded physical response changed")
-                        diagnostics = score_actions()
+                        diagnostics = score_actions(key)
                 if measure(engine, tasks[0]) != untouched:
                     raise ValueError("Slice restoration failed")
                 data["results"][key] = {
@@ -420,7 +442,7 @@ def verify(n, teacher, doc, cfg):
     for k, v in results.items():
         if teacher in actions.GUIDES:
             actions.summary(v["openings"])
-            if cfg["assignment"] == "matched" and any(
+            if cfg["assignment"] != "pooled" and any(
                 not math.isclose(ce, value, abs_tol=1e-5)
                 for (ce, _), value in zip(
                     v["openings"], v["physical"][1][64:], strict=True
@@ -447,6 +469,7 @@ def verify(n, teacher, doc, cfg):
             or (v["drop"] == results[base]["drop"]) != (v["sha256"] == cfg["local"])
         ):
             raise ValueError("Different deployment")
+    contrast.verify(n, teacher, data)
     return results
 
 
@@ -464,7 +487,7 @@ def job(n, teacher):
         f"block-trade-{n}-{teacher}",
         marker(n, teacher),
         ("./torch-run", "block_trade.py", str(n), teacher),
-        (t.marker(n),),
+        (t.marker(n), *(marker(n, src) for src in contrast.parents(teacher))),
     )
 
 

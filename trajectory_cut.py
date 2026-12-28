@@ -42,6 +42,10 @@ TRADE = {
     "estatecontrol": "8B matched random",
     "epoolfit": "8B pooled actions",
     "epoolcontrol": "8B pooled random",
+    "focusfit": "14B contrast actions",
+    "focuscontrol": "14B contrast random",
+    "efocusfit": "8B contrast actions",
+    "efocuscontrol": "8B contrast random",
 }
 ANGLE = {
     "angle": "14B unit direction",

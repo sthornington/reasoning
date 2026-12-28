@@ -845,6 +845,14 @@ def order_followups(early_layouts, trimmed):
                     yield independent.pop("independent-deliberating-" + long_tools[0])
                     yield from trade(24, "14B-matched")
                     yield from trade(24, "14B-pooled")
+                    yield from trade(24, "14B-contrast")
+                    early_tools = {
+                        block_trade.keys(24, guide)[0]: guide.split("-")[0]
+                        for guide in block_trade.actions.GUIDES
+                    }
+                    for model, guide in early_tools.items():
+                        if guide == "14B":
+                            yield independent.pop("independent-deliberating-" + model)
                     for model in long_tools[1:3]:
                         yield independent.pop("independent-deliberating-" + model)
                     yield from score_trade(24, "14B")
@@ -852,6 +860,10 @@ def order_followups(early_layouts, trimmed):
                     yield native_actions.job("student")
                     yield from trade(24, "8B-matched")
                     yield from trade(24, "8B-pooled")
+                    yield from trade(24, "8B-contrast")
+                    for model, guide in early_tools.items():
+                        if guide == "8B":
+                            yield independent.pop("independent-deliberating-" + model)
                     yield from layer_reserve.jobs(trade_undo.keys("14B"))
                     yield from response_exports
                     repeat_controls = tuple(writer_delta.keys(24)[1:])
@@ -956,7 +968,7 @@ def order_followups(early_layouts, trimmed):
                     yield writer_cross.job(14, "14B")
                     yield writer_cross.job(14, "8B")
                     for model in trajectory_cut.FILES:
-                        if model not in long_tools:
+                        if model not in long_tools and model not in early_tools:
                             yield independent.pop("independent-deliberating-" + model)
                     yield action_filter.job("intact")
                     filtered_intact = action_filter.arms("intact")[0]
