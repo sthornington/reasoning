@@ -14259,6 +14259,27 @@ Joint wins a pair when its packed premise error is lower than that of the contro
 | Uniform individual | 13 | -2.84% | -7.83% to +1.73% |
 | Uniform scrambled | 16 | -2.80% | -6.08% to +0.30% |
 
+### Does joint channel selection transfer to 2.69B?
+
+The [uniform deployments](ACTIVATIONS.md#does-joint-channel-selection-repeat-at-269b) each keep 6,144 channels per layer, 2,692,905,984 parameters and 1,572,387,744 bytes. Individual keeps channels with the largest separate contributions. Joint exchanges channels to reduce the combined error from removing them. Scrambled changes signs during selection only. The three files use the original columns without a refit. We verified the packed tensors, readback, intervention and rollback.
+
+The rebuilt individual control matched the earlier unfitted 2.69B file byte for byte. We used the same calibration examples, exchange limit and search procedure at both widths.
+
+Moves counts accepted exchanges across 26 layers. Changed counts new survivors relative to Individual. Fit reduction measures the decrease in squared calibration error with the true signs. Local measures relative output error on separate prompts at the original layer inputs. Premise measures error in the final response to a changed premise relative to the intact 3.22B model. Lower errors are better. The two measurements show the effect of re-encoding the down projections.
+
+| File | Moves | Changed | Fit reduction | Local before | Local packed | Premise before | Premise packed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Unfitted 2.69B | 0 | 0 | +0.00% | 0.2756 | 0.2867 | 1.3940 | 1.3646 |
+| Joint 2.69B | 6632 | 6558 | +10.92% | 0.2759 | 0.2870 | 1.2946 | 1.3015 |
+| Scrambled 2.69B | 6640 | 6535 | -6.98% | 0.2767 | 0.2874 | 1.3107 | 1.3234 |
+
+Joint wins a pair when its packed premise error is lower than that of the control. The intervals resample pairs within each skill and difficulty group. The primary comparison uses complete answers in the reasoning panels below.
+
+| Control | Wins /32 | Reduction | 95% interval |
+|---|---:|---:|---:|
+| Unfitted 2.69B | 24 | +4.62% | +1.33% to +7.75% |
+| Scrambled 2.69B | 20 | +1.65% | -0.97% to +4.12% |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.
@@ -14463,6 +14484,12 @@ Each exported model generates up to 24 tokens with no reference prefix. We requi
 | Common gain | Check | 13 | 6 | 0 | 0 | 12 | 6 | 4 | 0 |
 | Shuffled gain | Fit | 5 | 12 | 0 | 0 | 12 | 7 | 6 | 1 |
 | Shuffled gain | Check | 3 | 12 | 0 | 0 | 12 | 6 | 4 | 0 |
+| Card conditional | Fit | 16 | 13 | 0 | 0 | 12 | 7 | 6 | 2 |
+| Card conditional | Check | 17 | 14 | 1 | 0 | 12 | 6 | 4 | 0 |
+| Card common | Fit | 16 | 19 | 2 | 0 | 11 | 7 | 6 | 2 |
+| Card common | Check | 17 | 17 | 3 | 0 | 6 | 6 | 4 | 0 |
+| Card shuffled | Fit | 17 | 11 | 0 | 0 | 12 | 7 | 6 | 2 |
+| Card shuffled | Check | 14 | 10 | 0 | 0 | 11 | 6 | 4 | 0 |
 
 These counts use the first complete word of each generated reply. The database request competes with the web request and both verdicts. Other includes unfinished responses and unrecognized openings. The command argument can still be wrong.
 
@@ -14496,6 +14523,18 @@ These counts use the first complete word of each generated reply. The database r
 | Shuffled gain | Fit | Mismatch | 12 | 12 | 0 | 0 | 0 |
 | Shuffled gain | Check | Match | 4 | 17 | 2 | 1 | 0 |
 | Shuffled gain | Check | Mismatch | 12 | 12 | 0 | 0 | 0 |
+| Card conditional | Fit | Match | 0 | 2 | 16 | 6 | 0 |
+| Card conditional | Fit | Mismatch | 11 | 13 | 0 | 0 | 0 |
+| Card conditional | Check | Match | 0 | 1 | 17 | 6 | 0 |
+| Card conditional | Check | Mismatch | 9 | 15 | 0 | 0 | 0 |
+| Card common | Fit | Match | 0 | 2 | 16 | 6 | 0 |
+| Card common | Fit | Mismatch | 5 | 19 | 0 | 0 | 0 |
+| Card common | Check | Match | 0 | 1 | 17 | 6 | 0 |
+| Card common | Check | Mismatch | 6 | 18 | 0 | 0 | 0 |
+| Card shuffled | Fit | Match | 0 | 1 | 17 | 6 | 0 |
+| Card shuffled | Fit | Mismatch | 13 | 11 | 0 | 0 | 0 |
+| Card shuffled | Check | Match | 3 | 1 | 16 | 4 | 0 |
+| Card shuffled | Check | Mismatch | 14 | 10 | 0 | 0 | 0 |
 
 ### Where do the first independent requests go wrong?
 
@@ -14587,6 +14626,9 @@ Both orders requires the right date for the same name and inequality after excha
 
 | File | Strict /96 | Follows name | Always first | Always last | Reversed | Other | Both orders /48 | Complete /12 | Database /48 | Distracted /48 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original 3B | 77 | 29 | 19 | 0 | 0 | 0 | 29 | 5 | 0 | 48 |
+| Original 8B | 0 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
+| Original 14B | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 12 | 1 | 47 |
 | Uniform individual | 0 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Three-bit chosen | 0 | 20 | 17 | 0 | 0 | 11 | 22 | 1 | 1 | 37 |
 | Three-bit quiet | 0 | 27 | 16 | 0 | 0 | 5 | 27 | 1 | 1 | 46 |
@@ -14594,6 +14636,16 @@ Both orders requires the right date for the same name and inequality after excha
 | Prefix chosen | 33 | 16 | 12 | 1 | 0 | 19 | 22 | 1 | 2 | 40 |
 | All tokens chosen | 68 | 24 | 14 | 0 | 0 | 10 | 27 | 2 | 4 | 43 |
 | Prefix quiet | 0 | 31 | 14 | 0 | 0 | 3 | 31 | 3 | 0 | 48 |
+
+### Did the model finish the request?
+
+The [two direct response limits](ACTIVATIONS.md#can-a-longer-direct-response-distinguish-timeout-from-a-wrong-request) use identical questions. A strict command requires the correct tool and argument and a completed reply. The teacher columns compare the same cases at the same budget. Both, gained and lost compare the 96-token trial with the same checkpoint at 24 tokens. A dash means that comparison is unavailable. These prompts test the first action only.
+
+| Model | Tokens | Finished /144 | Cut off | Web /96 | Database /48 | Teacher | Shared | Missed | Both | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original 3B | 24 | 144 | 0 | 77 | 0 | – | – | – | – | – | – |
+| Original 8B | 24 | 0 | 144 | 0 | 0 | – | – | – | – | – | – |
+| Original 14B | 24 | 144 | 0 | 96 | 1 | – | – | – | – | – | – |
 
 ### What happens after inserting one missing space?
 
@@ -14777,6 +14829,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Wide 2.69B | Read | 17 | 18 | 17 | 1 | – | – |
 | 24 | First | Narrow 2.08B | Search | 0 | 27 | 0 | 27 | – | – |
 | 24 | First | Narrow 2.08B | Read | 11 | 18 | 11 | 7 | – | – |
+| 24 | First | Card conditional | Search | 10 | 27 | 5 | 22 | 9.8 | 3,251.2 |
+| 24 | First | Card conditional | Read | 11 | 18 | 8 | 10 | 9.8 | 3,251.2 |
+| 24 | First | Card common | Search | 0 | 27 | 0 | 27 | 8.7 | 3,251.2 |
+| 24 | First | Card common | Read | 10 | 18 | 7 | 11 | 8.7 | 3,251.2 |
+| 24 | First | Card shuffled | Search | 8 | 27 | 3 | 24 | 9.7 | 3,251.2 |
+| 24 | First | Card shuffled | Read | 11 | 18 | 8 | 10 | 9.7 | 3,251.2 |
 | 24 | First | Selected | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
 | 24 | First | Selected | Read | 12 | 18 | 12 | 6 | 3.1 | 3,256.3 |
 | 24 | First | Opposite | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
@@ -14825,6 +14883,10 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Common gain | Read | 10 | 18 | 7 | 11 | 9.4 | 3,251.2 |
 | 24 | First | Shuffled gain | Search | 8 | 27 | 4 | 23 | 11.7 | 3,251.2 |
 | 24 | First | Shuffled gain | Read | 2 | 18 | 2 | 16 | 11.7 | 3,251.2 |
+| 24 | First | Joint 2.69B | Search | 0 | 27 | 0 | 27 | 3.7 | 3,407.9 |
+| 24 | First | Joint 2.69B | Read | 17 | 18 | 17 | 1 | 3.7 | 3,407.9 |
+| 24 | First | Scrambled 2.69B | Search | 0 | 27 | 0 | 27 | 3.7 | 3,407.9 |
+| 24 | First | Scrambled 2.69B | Read | 17 | 18 | 17 | 1 | 3.7 | 3,407.9 |
 | 24 | Second | 120B teacher | Search | 20 | 20 | 20 | 0 | – | – |
 | 24 | Second | 120B teacher | Read | 15 | 15 | 15 | 0 | – | – |
 | 24 | Second | Intact 3.22B | Search | 28 | 20 | 10 | 10 | – | – |
@@ -14837,6 +14899,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Wide 2.69B | Read | 15 | 15 | 12 | 3 | – | – |
 | 24 | Second | Narrow 2.08B | Search | 0 | 20 | 0 | 20 | – | – |
 | 24 | Second | Narrow 2.08B | Read | 4 | 15 | 4 | 11 | – | – |
+| 24 | Second | Card conditional | Search | 13 | 20 | 3 | 17 | 13.6 | 3,251.2 |
+| 24 | Second | Card conditional | Read | 12 | 15 | 9 | 6 | 13.6 | 3,251.2 |
+| 24 | Second | Card common | Search | 12 | 20 | 5 | 15 | 10.9 | 3,251.2 |
+| 24 | Second | Card common | Read | 12 | 15 | 9 | 6 | 10.9 | 3,251.2 |
+| 24 | Second | Card shuffled | Search | 13 | 20 | 4 | 16 | 12.4 | 3,251.2 |
+| 24 | Second | Card shuffled | Read | 12 | 15 | 9 | 6 | 12.4 | 3,251.2 |
 | 24 | Second | Selected | Search | 0 | 20 | 0 | 20 | 4.0 | 3,256.3 |
 | 24 | Second | Selected | Read | 12 | 15 | 10 | 5 | 4.0 | 3,256.3 |
 | 24 | Second | Opposite | Search | 0 | 20 | 0 | 20 | 5.2 | 3,256.3 |
@@ -14885,12 +14953,19 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Common gain | Read | 12 | 15 | 9 | 6 | 13.5 | 3,251.2 |
 | 24 | Second | Shuffled gain | Search | 12 | 20 | 4 | 16 | 15.4 | 3,251.2 |
 | 24 | Second | Shuffled gain | Read | 0 | 15 | 0 | 15 | 15.4 | 3,251.2 |
+| 24 | Second | Joint 2.69B | Search | 12 | 20 | 10 | 10 | 5.7 | 3,407.9 |
+| 24 | Second | Joint 2.69B | Read | 18 | 15 | 15 | 0 | 5.7 | 3,407.9 |
+| 24 | Second | Scrambled 2.69B | Search | 9 | 20 | 7 | 13 | 5.8 | 3,407.9 |
+| 24 | Second | Scrambled 2.69B | Read | 16 | 15 | 13 | 2 | 5.8 | 3,407.9 |
 
 For the direct weight edits, the next three columns count successful searches by the evidence that had to be retrieved. Both sources requires a database request followed by a web request. A pair requires correct searches for both comparison directions with the same exhibit and evidence. Shared pairs also succeeded in both directions for the teacher.
 
 | Tokens | Catalog | File | Database only | Web only | Both sources | Pairs | Shared pairs |
 |---:|---|---|---:|---:|---:|---:|---:|
 | 24 | First | 120B teacher | 0 | 0 | 27 | 9 | 9 |
+| 24 | First | Card conditional | 0 | 0 | 10 | 0 | 0 |
+| 24 | First | Card common | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Card shuffled | 0 | 0 | 8 | 0 | 0 |
 | 24 | First | Uniform individual | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Three-bit chosen | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Three-bit quiet | 0 | 0 | 1 | 0 | 0 |
@@ -14905,6 +14980,9 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Common gain | 0 | 0 | 13 | 0 | 0 |
 | 24 | First | Shuffled gain | 0 | 0 | 8 | 0 | 0 |
 | 24 | Second | 120B teacher | 0 | 18 | 2 | 5 | 5 |
+| 24 | Second | Card conditional | 0 | 10 | 3 | 1 | 0 |
+| 24 | Second | Card common | 0 | 12 | 0 | 1 | 0 |
+| 24 | Second | Card shuffled | 0 | 10 | 3 | 1 | 0 |
 | 24 | Second | Uniform individual | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Three-bit chosen | 0 | 0 | 1 | 0 | 0 |
 | 24 | Second | Three-bit quiet | 0 | 0 | 1 | 0 | 0 |
@@ -14923,6 +15001,9 @@ The first four action columns cover 24 second-catalog cases with the right card 
 
 | Tokens | File | Web | Right month | Answer | Other | Unrelated month web | Supplied web |
 |---:|---|---:|---:|---:|---:|---:|---:|
+| 24 | Card conditional | 14 | 13 | 0 | 10 | 15 | 5 |
+| 24 | Card common | 24 | 18 | 0 | 0 | 19 | 6 |
+| 24 | Card shuffled | 20 | 17 | 0 | 4 | 14 | 5 |
 | 24 | Selected | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Opposite | 0 | 0 | 9 | 15 | 0 | 0 |
 | 24 | Local change | 0 | 0 | 24 | 0 | 0 | 0 |
@@ -14947,6 +15028,8 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Conditional gain | 19 | 17 | 0 | 5 | 22 | 7 |
 | 24 | Common gain | 17 | 16 | 0 | 7 | 14 | 6 |
 | 24 | Shuffled gain | 19 | 17 | 0 | 5 | 21 | 23 |
+| 24 | Joint 2.69B | 20 | 16 | 4 | 0 | 0 | 0 |
+| 24 | Scrambled 2.69B | 24 | 14 | 0 | 0 | 0 | 0 |
 
 Among those 24 card cases, the following rows condition on a valid first call for the correct month. Shared calls count the same requests made by the teacher. We divide the next actions into another lookup, an invalid or unfinished reply, YES and NO. Copied requires a verdict with both the correct card number and returned value. Correct also requires the right comparison. Shared wins also succeeded for the teacher. No parser changes apply.
 
@@ -14966,6 +15049,9 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | Conditional gain | 17 | 14 | 1 | 0 | 16 | 0 | 15 | 8 | 3 |
 | 24 | Common gain | 16 | 13 | 0 | 0 | 15 | 1 | 15 | 9 | 4 |
 | 24 | Shuffled gain | 17 | 14 | 2 | 0 | 14 | 1 | 14 | 8 | 4 |
+| 24 | Card conditional | 13 | 11 | 0 | 0 | 12 | 1 | 13 | 8 | 3 |
+| 24 | Card common | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
+| 24 | Card shuffled | 17 | 14 | 0 | 0 | 16 | 1 | 16 | 9 | 4 |
 
 We matched 24 requests for the same card by adding one observation from an unrelated month. Removing that line must restore the original prompt exactly. Both prompts require the same valid WEB command. Lost and gained count changes in correct initial requests. Of the losses, Answered counts immediate verdicts. Copied counts those verdicts that used the requested card number and the unrelated observation's value. These figures are diagnostic and carry no search credit.
 
@@ -14985,6 +15071,9 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | Conditional gain | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
 | 24 | Common gain | 16 | 14 | 11 | 5 | 3 | 3 | 3 |
 | 24 | Shuffled gain | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
+| 24 | Card conditional | 13 | 15 | 10 | 3 | 5 | 3 | 3 |
+| 24 | Card common | 18 | 16 | 15 | 3 | 1 | 3 | 3 |
+| 24 | Card shuffled | 17 | 14 | 12 | 5 | 2 | 5 | 5 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
 
 The next table follows those extra-observation prompts after a correct request. Copied requires both the requested card number and the newly returned value. Correct includes the verdict. More lookups fail the shortest-search test.
@@ -15005,11 +15094,26 @@ The next table follows those extra-observation prompts after a correct request. 
 | 24 | Conditional gain | 20 | 5 | 13 | 4 | 3 | 0 | 3 | 2 | 0 |
 | 24 | Common gain | 14 | 2 | 8 | 4 | 2 | 0 | 2 | 1 | 0 |
 | 24 | Shuffled gain | 20 | 5 | 15 | 4 | 1 | 0 | 1 | 1 | 0 |
+| 24 | Card conditional | 15 | 2 | 7 | 4 | 4 | 0 | 4 | 2 | 0 |
+| 24 | Card common | 16 | 2 | 9 | 4 | 3 | 0 | 3 | 2 | 0 |
+| 24 | Card shuffled | 14 | 1 | 7 | 5 | 2 | 0 | 2 | 1 | 0 |
 
 For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | Card conditional | Common gain | 27 | 5 | 0 | 2 | 20 |
+| 24 | First | Search | Card conditional | Card common | 27 | 0 | 5 | 0 | 22 |
+| 24 | First | Search | Card conditional | Card shuffled | 27 | 3 | 2 | 0 | 22 |
+| 24 | First | Search | Card conditional | All tokens chosen | 27 | 2 | 3 | 0 | 22 |
+| 24 | First | Search | Card conditional | Uniform individual | 27 | 0 | 5 | 0 | 22 |
+| 24 | First | Search | Card common | Common gain | 27 | 0 | 0 | 7 | 20 |
+| 24 | First | Search | Card common | All tokens chosen | 27 | 0 | 0 | 2 | 25 |
+| 24 | First | Search | Card shuffled | Common gain | 27 | 3 | 0 | 4 | 20 |
+| 24 | First | Search | Card shuffled | All tokens chosen | 27 | 2 | 1 | 0 | 24 |
+| 24 | First | Search | Joint 2.69B | Unfitted 2.69B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Joint 2.69B | Scrambled 2.69B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Scrambled 2.69B | Unfitted 2.69B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Conditional gain | Record replies | 27 | 4 | 0 | 0 | 23 |
 | 24 | First | Search | Conditional gain | Common gain | 27 | 4 | 0 | 3 | 20 |
 | 24 | First | Search | Conditional gain | Shuffled gain | 27 | 4 | 0 | 0 | 23 |
@@ -15035,6 +15139,7 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | All tokens chosen | Three-bit chosen | 27 | 0 | 2 | 0 | 25 |
 | 24 | First | Search | Prefix quiet | Uniform individual | 27 | 0 | 2 | 0 | 25 |
 | 24 | First | Search | Prefix quiet | Three-bit quiet | 27 | 0 | 2 | 0 | 25 |
+| 24 | First | Search | Uniform individual | Unfitted 2.69B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Three-bit chosen | Uniform individual | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Three-bit chosen | Three-bit quiet | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Three-bit chosen | Three-bit opposite | 27 | 0 | 0 | 0 | 27 |
@@ -15046,6 +15151,18 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | Card conditional | Common gain | 18 | 7 | 1 | 0 | 10 |
+| 24 | First | Read | Card conditional | Card common | 18 | 7 | 1 | 0 | 10 |
+| 24 | First | Read | Card conditional | Card shuffled | 18 | 8 | 0 | 0 | 10 |
+| 24 | First | Read | Card conditional | All tokens chosen | 18 | 8 | 0 | 2 | 8 |
+| 24 | First | Read | Card conditional | Uniform individual | 18 | 6 | 2 | 8 | 2 |
+| 24 | First | Read | Card common | Common gain | 18 | 7 | 0 | 0 | 11 |
+| 24 | First | Read | Card common | All tokens chosen | 18 | 7 | 0 | 3 | 8 |
+| 24 | First | Read | Card shuffled | Common gain | 18 | 7 | 1 | 0 | 10 |
+| 24 | First | Read | Card shuffled | All tokens chosen | 18 | 8 | 0 | 2 | 8 |
+| 24 | First | Read | Joint 2.69B | Unfitted 2.69B | 18 | 11 | 6 | 0 | 1 |
+| 24 | First | Read | Joint 2.69B | Scrambled 2.69B | 18 | 17 | 0 | 0 | 1 |
+| 24 | First | Read | Scrambled 2.69B | Unfitted 2.69B | 18 | 11 | 6 | 0 | 1 |
 | 24 | First | Read | Conditional gain | Record replies | 18 | 2 | 5 | 0 | 11 |
 | 24 | First | Read | Conditional gain | Common gain | 18 | 7 | 0 | 0 | 11 |
 | 24 | First | Read | Conditional gain | Shuffled gain | 18 | 2 | 5 | 0 | 11 |
@@ -15071,6 +15188,7 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | All tokens chosen | Three-bit chosen | 18 | 8 | 2 | 3 | 5 |
 | 24 | First | Read | Prefix quiet | Uniform individual | 18 | 7 | 3 | 7 | 1 |
 | 24 | First | Read | Prefix quiet | Three-bit quiet | 18 | 0 | 10 | 0 | 8 |
+| 24 | First | Read | Uniform individual | Unfitted 2.69B | 18 | 8 | 6 | 3 | 1 |
 | 24 | First | Read | Three-bit chosen | Uniform individual | 18 | 9 | 2 | 5 | 2 |
 | 24 | First | Read | Three-bit chosen | Three-bit quiet | 18 | 0 | 11 | 0 | 7 |
 | 24 | First | Read | Three-bit chosen | Three-bit opposite | 18 | 9 | 2 | 5 | 2 |
@@ -15082,6 +15200,18 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | Card conditional | Common gain | 20 | 3 | 0 | 1 | 16 |
+| 24 | Second | Search | Card conditional | Card common | 20 | 3 | 0 | 2 | 15 |
+| 24 | Second | Search | Card conditional | Card shuffled | 20 | 3 | 0 | 1 | 16 |
+| 24 | Second | Search | Card conditional | All tokens chosen | 20 | 1 | 2 | 2 | 15 |
+| 24 | Second | Search | Card conditional | Uniform individual | 20 | 0 | 3 | 0 | 17 |
+| 24 | Second | Search | Card common | Common gain | 20 | 4 | 1 | 0 | 15 |
+| 24 | Second | Search | Card common | All tokens chosen | 20 | 3 | 2 | 0 | 15 |
+| 24 | Second | Search | Card shuffled | Common gain | 20 | 4 | 0 | 0 | 16 |
+| 24 | Second | Search | Card shuffled | All tokens chosen | 20 | 2 | 2 | 1 | 15 |
+| 24 | Second | Search | Joint 2.69B | Unfitted 2.69B | 20 | 10 | 0 | 2 | 8 |
+| 24 | Second | Search | Joint 2.69B | Scrambled 2.69B | 20 | 6 | 4 | 1 | 9 |
+| 24 | Second | Search | Scrambled 2.69B | Unfitted 2.69B | 20 | 7 | 0 | 5 | 8 |
 | 24 | Second | Search | Conditional gain | Record replies | 20 | 3 | 0 | 1 | 16 |
 | 24 | Second | Search | Conditional gain | Common gain | 20 | 3 | 0 | 1 | 16 |
 | 24 | Second | Search | Conditional gain | Shuffled gain | 20 | 3 | 0 | 1 | 16 |
@@ -15107,6 +15237,7 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | All tokens chosen | Three-bit chosen | 20 | 0 | 3 | 0 | 17 |
 | 24 | Second | Search | Prefix quiet | Uniform individual | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Prefix quiet | Three-bit quiet | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Uniform individual | Unfitted 2.69B | 20 | 0 | 0 | 12 | 8 |
 | 24 | Second | Search | Three-bit chosen | Uniform individual | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Three-bit chosen | Three-bit quiet | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Three-bit chosen | Three-bit opposite | 20 | 0 | 0 | 0 | 20 |
@@ -15118,6 +15249,18 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | Card conditional | Common gain | 15 | 9 | 0 | 0 | 6 |
+| 24 | Second | Read | Card conditional | Card common | 15 | 9 | 0 | 0 | 6 |
+| 24 | Second | Read | Card conditional | Card shuffled | 15 | 9 | 0 | 0 | 6 |
+| 24 | Second | Read | Card conditional | All tokens chosen | 15 | 7 | 2 | 5 | 1 |
+| 24 | Second | Read | Card conditional | Uniform individual | 15 | 4 | 5 | 6 | 0 |
+| 24 | Second | Read | Card common | Common gain | 15 | 9 | 0 | 0 | 6 |
+| 24 | Second | Read | Card common | All tokens chosen | 15 | 7 | 2 | 5 | 1 |
+| 24 | Second | Read | Card shuffled | Common gain | 15 | 9 | 0 | 0 | 6 |
+| 24 | Second | Read | Card shuffled | All tokens chosen | 15 | 7 | 2 | 5 | 1 |
+| 24 | Second | Read | Joint 2.69B | Unfitted 2.69B | 15 | 15 | 0 | 0 | 0 |
+| 24 | Second | Read | Joint 2.69B | Scrambled 2.69B | 15 | 13 | 2 | 0 | 0 |
+| 24 | Second | Read | Scrambled 2.69B | Unfitted 2.69B | 15 | 13 | 0 | 2 | 0 |
 | 24 | Second | Read | Conditional gain | Record replies | 15 | 0 | 7 | 0 | 8 |
 | 24 | Second | Read | Conditional gain | Common gain | 15 | 7 | 0 | 2 | 6 |
 | 24 | Second | Read | Conditional gain | Shuffled gain | 15 | 0 | 7 | 0 | 8 |
@@ -15143,6 +15286,7 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Read | All tokens chosen | Three-bit chosen | 15 | 1 | 11 | 0 | 3 |
 | 24 | Second | Read | Prefix quiet | Uniform individual | 15 | 10 | 2 | 0 | 3 |
 | 24 | Second | Read | Prefix quiet | Three-bit quiet | 15 | 0 | 12 | 0 | 3 |
+| 24 | Second | Read | Uniform individual | Unfitted 2.69B | 15 | 10 | 0 | 5 | 0 |
 | 24 | Second | Read | Three-bit chosen | Uniform individual | 15 | 1 | 0 | 9 | 5 |
 | 24 | Second | Read | Three-bit chosen | Three-bit quiet | 15 | 0 | 1 | 0 | 14 |
 | 24 | Second | Read | Three-bit chosen | Three-bit opposite | 15 | 1 | 0 | 9 | 5 |

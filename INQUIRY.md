@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-On fresh reasoning tasks the intact 3.22B student kept 30 of 48 pairs solved by the 120B teacher. Joint channel selection at 2.39B kept 12 and individual selection kept five. At the latter width a series of edits recovered 11 successful short searches out of 192, then 19, then 26. The last edit still missed 36 of the teacher’s 47 successful short searches.
+On fresh reasoning tasks the intact 3.22B student kept 30 of 48 pairs solved by the 120B teacher. Joint channel selection at 2.39B kept 12 and individual selection kept five. Editing the individual cut recovered 11 successful short searches out of 192, then 19, then 26. That file still missed 36 of the teacher’s 47 successful short searches.
 
 The [Fresh panel](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) measures reasoning before the tool edits. Separately, the first four rounds of edits brought the 2.39B file from zero searches to 11. Five were successes shared with the 120B teacher. No search problem succeeded in both comparison directions. On 24 matched questions, adding a measurement from the wrong month reduced correct web calls from 17 to zero.
 
@@ -26,6 +26,8 @@ On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-
 
 | What changed | What repeated | What limits the result |
 |---|---|---|
+| [Which channels can compensate for each other](INQUIRY.md#does-changing-the-width-change-the-ranking-result) | Accounting for interactions reduced squared calibration error by 13.00% at 2.39B and 10.92% at 2.69B. | The final response to a changed premise became worse at the narrower width and better at the wider one. The wider edit lost two previous teacher searches. |
+| [How many actions compete](INQUIRY.md#can-we-recover-reading-without-giving-up-search) | Replaying the same prompts with and without a competing action exposes cases where the first-token test predicts the wrong behavior. | Comparing WEB against just the two verdicts overlooked 18 database calls on 24 mismatches. Measuring all first tokens still leaves command arguments, follow-up searches and verdicts untested. |
 | [Ranking channels before cutting](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) | At the same 2.69B size the individual fit kept 13 more teacher successes on 32 pairs, 24 more on 112 pairs and 11 more on 56 pairs than the block cut. | The broader comparisons change both selection and fitting. All three tests use the same student and teacher. The new file lost 23 of the intact student's 59 matches on the largest test. |
 | [Training teacher](reports/transfer.md#did-changing-teachers-help-on-the-same-questions-twice) | With the same 3.22B student, switching from 14B to 120B supervision improved short-answer accuracy by 9.6 and 9.5 percentage points across two training seeds. | On 256 harder pairs only one gain and three losses repeated on the same items. |
 | [Student checkpoint](reports/cognition.md#does-the-projection-repair-transfer-to-separate-students) | Fitting surviving weights on intact inputs preserved the internal response to a changed premise better than fitting on previously repaired inputs in six of six comparisons. | The 3B, 8B and 14B checkpoints belong to one family. The intact-input fits retained zero, zero and five of 30 teacher successes under the short limit. |
@@ -360,6 +362,20 @@ On Fresh, Joint gained eight teacher successes and lost one relative to Individu
 
 All three uniform files answered immediately on every episode at 24 tokens per turn. Each completed zero of 192 searches. When supplied with the evidence, Individual answered 14 of 24 correctly on the first catalog, versus 11 each for Joint and Scrambled. All three answered 11 of 24 correctly on the second catalog. The [next comparison](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses complete verified teacher replies to choose layer widths.
 
+### Does changing the width change the ranking result?
+
+At 2.69B we [repeated the channel swaps](reports/cognition.md#does-joint-channel-selection-transfer-to-269b) using 6,144 surviving channels in each layer. The rebuilt individual control matched every byte of the earlier 1,572,387,744-byte file. The first run flagged a difference in the per-layer error calculation. Replaying that calculation at the original multiplication precision reproduced it exactly. The largest relative difference between the two precision settings was under 0.005%. All three rankings below use the same higher precision for measuring error.
+
+Joint selection reduced final activation error on 24 of 32 changed premises against Individual, a 4.62% overall reduction with a descriptive 95% interval from 1.33% to 7.75%. Against the scrambled control the reduction was 1.65% with an interval from −0.97% to 4.12%. At 2.39B the direction of the change against Individual was reversed. Lower activation error alone cannot establish that the model solves more pairs.
+
+On the [two short tool catalogs](reports/cognition.md#can-the-smaller-physical-files-still-use-tools), every 2.69B ranking completed zero searches on the first catalog. Joint retained six more teacher reading successes than Individual and lost none. It lost two teacher searches and gained none. Scrambling the signs gave the same six extra teacher reading successes on the first catalog but lost two on the second. The table counts the two catalogs together.
+
+| Unfitted 2.69B | Searches /192 | Teacher searches kept /47 | Teacher search pairs kept /14 | Reading /48 | Teacher reading kept /33 |
+|---|---:|---:|---:|---:|---:|
+| Individual | 15 | 12 | 4 | 28 | 26 |
+| Joint | 12 | 10 | 2 | 35 | 32 |
+| Scrambled | 9 | 7 | 1 | 33 | 30 |
+
 ### Which reasoning decisions survived at 2.39B?
 
 **The 2.39B file retained six grid pairs and two supplied-evidence pairs.** It retained none in arithmetic, ordering, logic, riddles or rule induction. On this [development panel](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) the 120B teacher solved 48 of 56 pairs and won all 12 games. Each pair requires two correct answers after changing a premise. The budget was 768 tokens per question or turn.
@@ -455,6 +471,18 @@ The final two rows count subsets of the verdicts. One exhibit succeeded in both 
 
 We expected copying the first date to win more comparisons than following the name. The chosen model followed the name in 20 comparisons and copied the first date in 17. With neither matching card nor measurement in view, the same edit chose a displayed distractor month in 37 of 48 cases. The control did so in 46. These files sometimes follow a name that is present. Both struggle to recognize when it is absent.
 
+### Did the original larger students recognize a missing card?
+
+**The 14B checkpoint followed the requested name every time both cards were available. It almost always searched the wrong source when the card was missing.** We ran the same [144 first requests](reports/cognition.md#did-the-model-finish-the-request) on the original 3B, 8B and 14B checkpoints before our weight edits. All three saw identical input tokens. The direct limit was 24 tokens including the stop. Each command had to name the correct tool and argument.
+
+| Original checkpoint | Finished /144 | Correct web request with card /96 | Correct database request without card /48 |
+|---|---:|---:|---:|
+| 3B | 144 | 77 | 0 |
+| 8B | 0 | 0 | 0 |
+| 14B | 144 | 96 | 1 |
+
+On the 48 missing-card prompts the 3B model used a displayed date for all 48 requests and the 14B model did so for 47. The failure can precede compression. The 8B model reached the limit every time, so its score at this budget cannot tell us whether it chose the right tool. We [added a 96-token comparison](ACTIVATIONS.md#can-a-longer-direct-response-distinguish-timeout-from-a-wrong-request) with the same prompts and strict grading. These trials only measure first requests.
+
 ### Did recomputing the edit recover independent search?
 
 **The full-reply edit recovered some searches, but it failed to solve both comparison directions on any search pair.** Each of three new 2.39B files changes 12,288 three-bit weights, one per output row in four layers, with no additional storage. We recomputed the derivatives after each quarter of the rows. One method trained through the first wrong token of each reply. The other used the entire reply. Both used the same 60 examples. The controls changed which layers received the edit or made all changes at once.
@@ -523,9 +551,26 @@ After the 13 correct requests with the selected contrast edit, the model made ni
 | Common gain | 26 | 11 | 22 | 16 | 6 |
 | Shuffled gain | 20 | 8 | 2 | 2 | 23 |
 
-Common gain kept all eight searches and both reading cases it shared with the teacher through its immediate parent. It added three teacher searches and 14 reading cases. Across all questions it gained eight searches and lost one. Relative to the earlier full-reply file, it gained seven teacher searches but lost one, and gained two teacher reading cases but lost eight. No normalization edit solved a search pair the teacher solved in both directions. The results use two development catalogs and the short-budget teacher.
+Common gain kept the eight searches and two reading cases its parent had solved in common with the teacher. It added three teacher searches and 14 reading cases. Across all questions it gained eight searches and lost one. Relative to the earlier full-reply file, it gained seven teacher searches but lost one, and gained two teacher reading cases but lost eight. None of these three edits solved a search pair the teacher solved in both directions. The results use two development catalogs and the short-budget teacher.
+
+The two catalog runs for Common gain took 9.4 and 13.5 seconds in batches, excluding model loading. The server allocated 3,251.2 MiB of buffers. Record replies took 11.9 and 14.7 seconds with the same allocation. The files chose different numbers of lookups, so elapsed time alone cannot establish faster inference.
 
 **The first-token comparison missed a competing action.** On separate check prompts, the parent chose the expected action type 26 times out of 48 when comparing only WEB with YES and NO. Applying a single fitted offset raised that to 45 and the exported common edit reached 46. But when the exported model generated [complete responses](reports/cognition.md#can-the-file-give-the-entire-response-without-a-hint), it asked the database for a card it already had on 18 of 24 mismatches. Only six requested the correct web record. It gave 13 of 24 correct verdicts on matching records and solved none of the twelve complete sets of four. We therefore [added the missing database action](ACTIVATIONS.md#does-accounting-for-the-database-request-close-the-first-action-gap) to the next test.
+
+### What happened when the model could choose the database?
+
+We [measured the winning token over the full vocabulary](reports/cognition.md#does-the-model-choose-the-right-tool-when-all-tokens-compete) in the reconstructed model. On the same check prompts, Common gain chose WEB on only seven of 24 mismatches. Its deployed version made six correct calls. Subsequent edits targeted the choice between requesting the card and acting on the evidence already displayed.
+
+The free-response test exposed the cost of suppressing database calls. Card common solved three of twelve complete sets of four prompts, ahead of Card conditional with one and Card shuffled with zero. But Card common requested a genuinely missing card on only six of twelve prompts. Card conditional kept all twelve and Card shuffled kept eleven. No file solved both comparison directions for the same display. The conditional fit failed our prediction on complete sets of four.
+
+| 24-token MCP trials | Searches /192 | Teacher searches kept /47 | Reading /48 | Teacher reading kept /33 | Teacher searches gained | Teacher searches lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Common gain parent | 26 | 11 | 22 | 16 | – | – |
+| Card conditional | 23 | 8 | 23 | 17 | 0 | 3 |
+| Card common | 12 | 5 | 22 | 16 | 1 | 7 |
+| Card shuffled | 21 | 7 | 23 | 17 | 0 | 4 |
+
+The conditional edit preserved every reading case its parent solved and gained one teacher success. It lost three teacher searches. Only the common shift gained a new teacher search, at the cost of seven previous ones. All three missed every search pair the teacher solved in both directions. We keep the parent as a comparison for longer deliberation.
 
 ### Can we move the older student's search skill to the four-layer file?
 
