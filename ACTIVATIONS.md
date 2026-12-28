@@ -2394,3 +2394,9 @@ Compare the unedited 14B-guided file with both command edits. Also run the 8B-gu
 Predict that the two command fits each beat their own source on both-direction search pairs with 24 tokens. We expect a smaller gain on exhibits that require all three cutoffs. Repeating the original verdict across the three cutoffs cannot pass. This experiment cannot establish that the model can find a missing card or handle a new domain.
 
 Check the directory with `.local/research-tools/bin/python cutoff_trial.py check`. Use `teacher` for the reference or a file label followed by `direct` or `deliberating` for a local deployment.
+
+## Does the grid improvement survive a second panel?
+
+The 2.69B projection repair fitted on intact inputs gained ten teacher successes and lost seven in the first 112-pair panel. Grid gains accounted for seven of the ten. We advanced the existing 56-pair repeat in the queue after seeing this result. We have seen the repeat results of the teacher and original cut. The repair has not been run on that panel. At the same 768-token limit the teacher solved all eight repeat grids and the original cut solved six.
+
+Predict that the intact-input fit gains at least one net grid pair over the original cut on the repeat. Report the other six skills as a separate group and track every lost teacher success. The second fit is an independent comparison of fitting methods on the same questions. No training or selection uses the repeat answers. Keep the 12 interactive games separate. The repeated questions and games are drawn from the same generators, so agreement still leaves transfer to other tasks open.

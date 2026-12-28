@@ -970,6 +970,7 @@ def order_followups(early_layouts, trimmed):
                                     yield independent.pop(
                                         "independent-deliberating-" + candidate
                                     )
+                                    yield from work_repeat.trials((candidate,))
                             yield from cutoff_trial.jobs("direct")
                             yield from refit_work.jobs()
                             yield from evidence_live.jobs("direct")
@@ -1167,6 +1168,7 @@ def order_followups(early_layouts, trimmed):
                         key
                         for key in trajectory_cut.FILES
                         if key not in repeat_writers
+                        and key not in projection_refit.keys(24)[1:]
                         and trajectory_cut.role(key)[1] not in trajectory_cut.TRADE
                     )
                     yield writer_cross.job(14, "14B")
