@@ -5866,6 +5866,8 @@ The [standalone check](ACTIVATIONS.md#can-answer-format-explain-the-calculation-
 | Worked steps | replication | 12 | 0 | 29 | 0 | 25 | 25 |
 | 1.71B, trained steps | original | 1 | 0 | 0 | 0 | 1 | 0 |
 | 1.71B, trained steps | replication | 1 | 0 | 1 | 0 | 1 | 1 |
+| 1.71B, answer sites | original | 1 | 0 | 1 | 0 | 2 | 1 |
+| 1.71B, answer sites | replication | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Pooling the two sets gives 16 pairs per operation. Gained counts pairs solved only when the correct work is supplied. Lost counts pairs solved unaided but missed with the correct work. Switch counts the subset of Given that follows the other calculation in both directions when the work is exchanged.
 
@@ -5879,6 +5881,10 @@ Pooling the two sets gives 16 pairs per operation. Gained counts pairs solved on
 | 1.71B, trained steps | Order | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, trained steps | Coordinate | 0 | 1 | 1 | 0 | 1 |
 | 1.71B, trained steps | Correction | 2 | 0 | 0 | 2 | 0 |
+| 1.71B, answer sites | Arithmetic | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, answer sites | Order | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, answer sites | Coordinate | 0 | 1 | 1 | 0 | 1 |
+| 1.71B, answer sites | Correction | 1 | 0 | 0 | 1 | 0 |
 
 ### Does the final number change by the right amount?
 
@@ -5894,6 +5900,60 @@ On these arithmetic pairs the last withdrawal increases by one. On coordinate pa
 | 1.71B, trained steps | Arithmetic | given | 16 | 13 | 1 | 0 |
 | 1.71B, trained steps | Coordinate | self | 16 | 4 | 0 | 0 |
 | 1.71B, trained steps | Coordinate | given | 16 | 9 | 4 | 1 |
+| 1.71B, answer sites | Arithmetic | self | 15 | 14 | 0 | 0 |
+| 1.71B, answer sites | Arithmetic | given | 16 | 16 | 1 | 0 |
+| 1.71B, answer sites | Coordinate | self | 16 | 15 | 1 | 0 |
+| 1.71B, answer sites | Coordinate | given | 16 | 15 | 3 | 1 |
+
+## Do activations from a wider student help compute a different answer?
+
+In the [answer intervention](ACTIVATIONS.md#can-the-smaller-model-convert-a-copied-input-into-a-different-answer) the changed answer token differs from both changed question tokens. The answer probe supplies the reference calculation and the common answer prefix. The copy control stops before the changed input appears in the calculation. All scores concern just one token on each side of a pair.
+
+We add half the difference of the wider worked model's down projection outputs to one example and subtract it from the other. Aligned and Reversed are changes in the margin for the correct token over the alternative, relative to the 1.71B worked model. Half gap is half their difference. Positive counts pairs where Aligned beats Reversed. The last three columns count pairs with both tokens correct. Discovery selected the layers on 16 pairs. Replication uses 32 fresh pairs.
+
+| Layers | Set | Probe | Aligned | Reversed | Half gap | Positive | Parent | Aligned both | Reversed both |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer 21, 23, 24, 25 | discovery /16 | answer | +3.584 | -3.656 | +3.620 | 16 | 0 | 13 | 0 |
+| answer 21, 23, 24, 25 | discovery /16 | copy | +3.202 | -5.559 | +4.380 | 16 | 16 | 16 | 12 |
+| answer 21, 23, 24, 25 | replication /32 | answer | +3.364 | -3.512 | +3.438 | 32 | 0 | 25 | 0 |
+| answer 21, 23, 24, 25 | replication /32 | copy | +3.693 | -5.912 | +4.802 | 32 | 32 | 32 | 19 |
+| quiet 0, 3, 4, 9 | discovery /16 | answer | +0.014 | +0.014 | +0.000 | 3 | 0 | 0 | 0 |
+| quiet 0, 3, 4, 9 | discovery /16 | copy | -0.008 | -0.027 | +0.010 | 6 | 16 | 16 | 16 |
+| quiet 0, 3, 4, 9 | replication /32 | answer | -0.016 | -0.007 | -0.004 | 5 | 0 | 0 | 0 |
+| quiet 0, 3, 4, 9 | replication /32 | copy | -0.009 | +0.000 | -0.004 | 6 | 32 | 32 | 32 |
+| random 8, 13, 17, 19 | discovery /16 | answer | +0.035 | -0.020 | +0.027 | 8 | 0 | 1 | 0 |
+| random 8, 13, 17, 19 | discovery /16 | copy | -0.016 | -0.025 | +0.005 | 5 | 16 | 16 | 16 |
+| random 8, 13, 17, 19 | replication /32 | answer | +0.013 | -0.030 | +0.021 | 15 | 0 | 4 | 0 |
+| random 8, 13, 17, 19 | replication /32 | copy | -0.010 | -0.018 | +0.004 | 14 | 32 | 32 | 32 |
+
+### Does the signal survive a fixed-size weight edit?
+
+The four refits replace both factors of four existing rank-eight adapters. Only earlier training examples enter the regression. No paired activations or donor model are available during evaluation. The replication cases also appear in the activation comparisons above. Each operation contributes eight pairs. See the separate [standalone reasoning and game checks](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) and [tool trials](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens).
+
+| File | Answer /32 | Margin | Copy /32 | Arithmetic /8 | Order /8 | Coordinate /8 | Correction /8 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B worked | 30 | +8.552 | 32 | 8 | 7 | 7 | 8 |
+| 1.71B worked | 0 | +0.114 | 32 | 0 | 0 | 0 | 0 |
+| 1.71B, answer sites | 4 | +1.812 | 32 | 1 | 1 | 2 | 0 |
+| 1.71B, reverse signal | 0 | -0.067 | 32 | 0 | 0 | 0 | 0 |
+| 1.71B, random sites | 0 | +0.116 | 32 | 0 | 0 | 0 | 0 |
+| 1.71B, quiet sites | 0 | +0.100 | 32 | 0 | 0 | 0 | 0 |
+
+## Which arithmetic changes can the model follow unaided?
+
+We [vary an earlier withdrawal, the last withdrawal and the starting stock](ACTIVATIONS.md#does-the-one-unit-response-generalize-to-larger-changes). Each family contains a baseline and seven related questions, presented independently in shuffled order. The total stays fixed in the last two variations. The complete family requires all eight correct. Lost counts individual teacher successes missed. A dash means the teacher result or buffer measurement is unavailable. Seconds include only batched model calls.
+
+| File | Questions /128 | Families /16 | Teacher lost | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|
+| Worked steps | 8 | 0 | – | 3,411.53 | 10.5 |
+| 1.71B, trained steps | 2 | 0 | – | 2,916.78 | 8.0 |
+
+The counts in each cell give the number of correct numerical changes and the number of pairs with both answers correct, each out of 16. A missing or nonnumeric answer fails both checks. A constant answer can pass a zero-change test. The seven comparisons share a baseline, so they are not independent.
+
+| File | Last by one | Last by several | Earlier withdrawal | Pack count | Pack size | Withdrawals cancel | Extra stock cancels |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Worked steps | 13 / 0 | 10 / 0 | 4 / 0 | 0 / 0 | 0 / 0 | 3 / 0 | 0 / 0 |
+| 1.71B, trained steps | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 3 / 0 | 2 / 0 |
 
 ## Can we combine two learned tool policies at fixed rank?
 

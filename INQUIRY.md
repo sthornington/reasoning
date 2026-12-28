@@ -1,6 +1,25 @@
 # Can the student conserve reasoning and tool use?
 
-Copying the changed input would pass all 64 single-token calculation checks. Given the full calculation, the 2.69B student matched both exact answers on 59 of 64 pairs and the 1.71B student on one. Working on their own in a separate test, they solved 22 and one of 112 reasoning pairs respectively. The 120B teacher solved 95 and won all 24 games. Both students lost every game.
+A signal from the 2.69B student raised the 1.71B student's score from 0 to 25 of 32 pairs on a single answer token. Fitting that signal into the smaller file retained 4 of 32. The edit has yet to improve complete answers. On a separate unaided test the 120B teacher solved 95 of 112 reasoning pairs and won all 24 games. Before this edit the 1.71B student solved one pair and lost every game.
+
+## Can we move the answer signal between widths?
+
+**We can change the next digit or letter reliably when we supply the wider model's activations.** We [selected four layers](reports/cognition.md#do-activations-from-a-wider-student-help-compute-a-different-answer) on 16 pairs, then froze the selection and tested 32 new pairs. We supplied the correct calculation and any shared answer prefix. Each changed answer token differed from both changed input tokens. Each pair required two correct next tokens.
+
+| Intervention on the 1.71B student | Correct pairs /32 |
+|---|---:|
+| Unchanged | 0 |
+| 2.69B signal at layers 21, 23, 24 and 25 | 25 |
+| Same signal reversed | 0 |
+| Signal at four random layers | 4 |
+| Signal at four low-response layers | 0 |
+| 2.69B student itself | 30 |
+
+At the selected layers the average preference within each pair for the correct token over the alternative increased on all 32 pairs. Reversing the signal decreased it on all 32. The intervention needs the wider model to run both questions. It could supply a preference for a particular digit or letter after the computation is already done. This experiment cannot establish that the small model learned to compute the answer.
+
+**The [weight edit](reports/cognition.md#does-the-signal-survive-a-fixed-size-weight-edit) recovered a small part of that effect.** Refitting four rank-eight adapters on separate training examples left the file size unchanged. The selected layers scored 4 of 32 pairs. Reversed, random and low-response fits each scored zero. The four successes covered one arithmetic, one ordering and two coordinate pairs. The data come from one set of weights.
+
+On [64 other pairs of complete questions](reports/cognition.md#can-the-exported-files-finish-the-same-calculations), both the unchanged and edited files solved one pair with the calculation supplied. Unaided, the score went from two pairs to one. We have no evidence yet that the edit improved independent reasoning.
 
 ## What did the perfect token score actually measure?
 
@@ -36,7 +55,9 @@ The key token is the first place where the two reference calculations differ. We
 
 **A wrong numerical answer can still respond correctly to a change.** In all 16 arithmetic pairs the final withdrawal rose by one. On 15 pairs the wider model's unaided answers [decreased by exactly one](reports/cognition.md#does-the-final-number-change-by-the-right-amount), although it got both answers correct on zero pairs. Supplying the calculation raised that to 16 correct pairs. The smaller model got the change right on two pairs unaided and one with the calculation. It solved no complete arithmetic pair either way.
 
-This suggests the wider student can often handle the last withdrawal but may start from a wrong subtotal. All of these changes were one unit. We need different withdrawal sizes and changes earlier in the problem before concluding that the student can generally subtract.
+**The response is strongest at the last step.** In [16 new inventory problems with eight versions each](reports/cognition.md#which-arithmetic-changes-can-the-model-follow-unaided), the wider model tracked a one-unit increase in the final withdrawal 13 times. It tracked a larger change of two, three, five or seven units 10 times at the end and four times earlier in the list. Seven families passed only the late version of that comparison, one passed only the early version and three passed both.
+
+It never adjusted correctly for a change in pack count or pack size. The wider student got 8 of 128 individual answers correct and the narrower one got two. Neither solved all eight versions of any problem. These tests use the same wording as training. A correct adjustment can coexist with a wrong starting value.
 
 ## Which parts of the evidence decision repeat across widths?
 

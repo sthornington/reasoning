@@ -191,6 +191,11 @@ def checked(k):
     data = doc["data"]
     if doc["spec"] != spec(k) or doc["digest"] != digest(data):
         raise ValueError("Changed transfer job")
+    resources(k, data)
+    return score(data["rows"]), data
+
+
+def resources(k, data):
     if (
         not 0 < data["seconds"] < 1e5
         or set(data["buffers"])
@@ -202,25 +207,21 @@ def checked(k):
         or any(not 0 < x < 1e5 for x in data["buffers"].values())
     ):
         raise ValueError("Unverified runtime")
-    return score(data["rows"]), data
 
 
-def run(k):
+def collect(k, cfg, qs, prompts, log):
     import time
 
     from compact_lora_trial import budgets
 
-    cfg = spec(k)
     settings = {}
-    log = marker(k).with_suffix(".log")
     if k != "teacher":
-        settings = {"run_log": log, "prompt_ids": cache()[1]}
+        settings = {"run_log": log, "prompt_ids": prompts}
         if k in z.EDITS:
             settings.update(model_path=z.adapter_base(k), adapter=z.adapter_info(k)[0])
     rows = []
     seconds = 0
     with live.runner(cfg, **settings) as generate:
-        qs = panel()
         for j in range(0, len(qs), cfg["batch"]):
             current = qs[j : j + cfg["batch"]]
             start = time.monotonic()
@@ -241,8 +242,13 @@ def run(k):
         if k == "teacher"
         else budgets(log.read_text(errors="replace"), k, adapter=k in z.EDITS)
     )
-    data = {"rows": rows, "seconds": seconds, "buffers": memory}
-    stats = score(rows)
+    return {"rows": rows, "seconds": seconds, "buffers": memory}
+
+
+def run(k):
+    cfg = spec(k)
+    data = collect(k, cfg, panel(), cache()[1], marker(k).with_suffix(".log"))
+    stats = score(data["rows"])
     write(marker(k), {"spec": cfg, "data": data, "digest": digest(data)})
     if checked(k)[0] != stats:
         raise ValueError("Different replay")

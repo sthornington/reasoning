@@ -186,6 +186,7 @@ def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
     import action_boundary
     import action_replay
+    import amount_response
     import answer_route
     import compact_lora
     import compact_lora_trial
@@ -385,6 +386,7 @@ def order_followups(early_layouts, trimmed):
     yield from state_completion.jobs()
     yield from fresh[5:]
     yield answer_route.job()
+    amount = list(amount_response.jobs())
     for completion, tool, test, transfer_run in zip(
         state_completion.trials(answer_route.FILES),
         state_tools.jobs("direct", answer_route.FILES),
@@ -393,6 +395,8 @@ def order_followups(early_layouts, trimmed):
         strict=True,
     ):
         yield completion
+        if completion.key == "state-completion-route-answer":
+            yield from amount[:3]
         yield tool
         yield test
         yield transfer_run
@@ -400,6 +404,7 @@ def order_followups(early_layouts, trimmed):
     for k in (*state_fit.NATIVE, *gate_width.SMALL):
         yield independent.pop("independent-direct-" + k)
     yield from gate_factorial.jobs()
+    yield from amount[3:]
     repeats = state_protect.REPEAT
     for arm, fit, tool, test, transfer_run in zip(
         repeats,

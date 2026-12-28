@@ -28,6 +28,7 @@ def prefix_diagnostic(data):
 
 
 def report():
+    import amount_response
     import answer_route_report
     import gate_report
     import state_completion
@@ -95,6 +96,7 @@ def report():
     lines += state_completion.audit_report()
     lines += state_completion.report()
     lines += answer_route_report.report()
+    lines += amount_response.report()
     lines += composition() + contrast_report() + gate_report.report() + overlap()
     return lines
 
