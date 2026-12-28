@@ -36,6 +36,7 @@ FILES = (
     "order-cut-mapped",
     *o.f.LOCAL,
     *o.f.RESTORE,
+    *o.f.REFLECT,
 )
 
 

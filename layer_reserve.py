@@ -374,6 +374,7 @@ def report():
         *work_relearn.shared_losses(stats),
         *work_relearn.coverage(stats),
         *rank_restore.report(stats),
+        *work_relearn.ending_report(stats),
         *work_repeat.report(),
         *work_budget.report(),
     ]

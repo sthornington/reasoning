@@ -185,18 +185,65 @@ def report():
     return [*lines, ""]
 
 
-def closed_pairs(record):
-    """Identify pairs where the student closed its own work on both variants."""
+def ending_pairs(record):
+    """Classify paired outcomes by how each question reached the final answer."""
     rows = record["rows"]
     states = [state for _, batch in record["calls"] for _, state in batch][: len(rows)]
-    closed = set()
+    result = {}
     for i, (x, y) in enumerate(zip(rows[::2], rows[1::2], strict=True)):
         key = x["uid"].rsplit("-", 1)[0]
-        if key != y["uid"].rsplit("-", 1)[0] or len(states) != len(rows):
+        if (
+            key != y["uid"].rsplit("-", 1)[0]
+            or len(states) != len(rows)
+            or key in result
+        ):
             raise ValueError("Unpaired response")
-        if states[2 * i : 2 * i + 2] == ["closed", "closed"]:
-            closed.add(key)
-    return closed
+        reasons = states[2 * i : 2 * i + 2]
+        if not set(reasons) <= {"closed", "early", "limit"}:
+            raise ValueError("Unknown reason for ending")
+        result[key] = tuple(reasons)
+    return result
+
+
+def closed_pairs(record):
+    return {k for k, v in ending_pairs(record).items() if v == ("closed", "closed")}
+
+
+def ending_report(stats):
+    import layer_reserve as z
+    import rank_restore as rank
+
+    if not set(f.RESTORE).intersection(stats):
+        return []
+    lines = [
+        "### Which successes used the answer controller?",
+        "",
+        "Both closed counts solved pairs where the student ended its own work on both questions. Early means at least one question emitted an end-of-sequence token during work and the controller reopened it for a final answer. Deadline covers the remaining solved pairs with a forced close. These are recorded paths, with no new generation. Both early is a subset of Early. The last column counts teacher pairs in Both closed.",
+        "",
+        "| File | Solved /112 | Both closed | Early | Deadline | Both early | Teacher kept with both closed |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name, sources in rank.ROUTES.items():
+        for k in (*sources, *rank.arms(name)):
+            if k not in stats:
+                continue
+            hits = stats[k][0]
+            ends = ending_pairs(read(z.marker(k)))
+            closed = {i for i in hits if ends[i] == ("closed", "closed")}
+            early = {i for i in hits if "early" in ends[i]}
+            double = sum(ends[i] == ("early", "early") for i in hits)
+            lines.append(
+                row(
+                    z.FILES[k],
+                    len(hits),
+                    len(closed),
+                    len(early),
+                    len(hits - closed - early),
+                    double,
+                    len(closed & stats["teacher"][0]),
+                )
+            )
+    return [*lines, ""]
 
 
 def shared_losses(stats):

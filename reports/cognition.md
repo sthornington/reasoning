@@ -5574,6 +5574,8 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Intact, rotated change | 28 | 67 | 6 | 8 | 16 | 0 | 3,694.36 | 163.7 |
 | Cut, work difference | 21 | 74 | 8 | 0 | 24 | 0 | 3,411.53 | 126.8 |
 | Cut, locally fitted repair | 14 | 82 | 11 | 0 | 24 | 0 | 3,411.53 | 300.9 |
+| Local 2.69B, rank sites | 18 | 77 | 10 | 0 | 24 | 0 | 3,411.53 | 213.3 |
+| Local 2.69B, size control | 15 | 80 | 7 | 0 | 24 | 0 | 3,411.53 | 250.3 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5612,6 +5614,8 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Intact, rotated change | 4 | 6 | 10 | 8 | 0 | 0 | 0 |
 | Cut, work difference | 0 | 2 | 5 | 13 | 0 | 0 | 1 |
 | Cut, locally fitted repair | 1 | 0 | 4 | 6 | 1 | 0 | 2 |
+| Local 2.69B, rank sites | 5 | 2 | 4 | 7 | 0 | 0 | 0 |
+| Local 2.69B, size control | 7 | 0 | 8 | 0 | 0 | 0 | 0 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5653,6 +5657,8 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | Intact, rotated change | 17/47 | 3/34 | 6 | 0 |
 | Cut, work difference | 11/47 | 4/34 | 8 | 0 |
 | Cut, locally fitted repair | 7/47 | 3/34 | 11 | 1 |
+| Local 2.69B, rank sites | 11/47 | 3/34 | 10 | 0 |
+| Local 2.69B, size control | 8/47 | 0/34 | 7 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5695,6 +5701,8 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Intact, rotated change | 75 | 135.9 | 191 | 23 | 10 | 0 |
 | Cut, work difference | 54 | 81.2 | 131 | 10 | 83 | 0 |
 | Cut, locally fitted repair | 52 | 242.7 | 102 | 41 | 81 | 0 |
+| Local 2.69B, rank sites | 54 | 165.6 | 58 | 25 | 141 | 0 |
+| Local 2.69B, size control | 57 | 226.0 | 62 | 46 | 116 | 2 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5732,6 +5740,10 @@ The files use the same 768-token policy with the same adapter active throughout,
 | Cut, work difference | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Cut, locally fitted repair | Pairs /112 | 14 | 13 | 82 | 51 | 4 | 0 |
 | Cut, locally fitted repair | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Local 2.69B, rank sites | Pairs /112 | 18 | 18 | 77 | 46 | 3 | 0 |
+| Local 2.69B, rank sites | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Local 2.69B, size control | Pairs /112 | 15 | 15 | 80 | 46 | 0 | 0 |
+| Local 2.69B, size control | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 
 ### Did the tool update end reasoning too soon?
 
@@ -5828,6 +5840,77 @@ One and Two count games reaching that many valid, distinct button tests. A win a
 | Second | 120B teacher | 12 | 12 | 12 | 12 |
 | Second | Intact, both orders | 12 | 12 | 12 | 6 |
 | Second | Intact, work difference | 12 | 12 | 12 | 7 |
+
+### Can the same four layers restore ordering in different files?
+
+For the local 2.69B adapter we [restored one layer at a time](ACTIVATIONS.md#can-we-restore-ordering-without-undoing-the-rest-of-a-repair). Selection used eight training chains. Each score is the change in log odds of the right letter against its paired alternative, averaged over both directions. The four highest combined scores determine the layers for every file.
+
+| Layer | Write change | Read change | Mean change | Selected |
+|---:|---:|---:|---:|---|
+| 0 | +0.014 | -0.008 | +0.003 |  |
+| 1 | -0.332 | +1.730 | +0.699 | Yes |
+| 2 | +0.039 | +0.094 | +0.066 |  |
+| 3 | -0.020 | +0.141 | +0.061 |  |
+| 4 | -0.021 | +0.238 | +0.108 |  |
+| 5 | +0.006 | +0.105 | +0.056 |  |
+| 6 | +0.096 | +0.145 | +0.120 |  |
+| 7 | +0.398 | +0.375 | +0.387 | Yes |
+| 8 | +0.033 | +0.113 | +0.073 |  |
+| 9 | +0.188 | +0.211 | +0.199 | Yes |
+| 10 | +0.092 | +0.125 | +0.108 |  |
+| 11 | +0.193 | +0.164 | +0.179 | Yes |
+| 12 | +0.012 | +0.031 | +0.021 |  |
+| 13 | +0.115 | +0.020 | +0.067 |  |
+| 14 | +0.039 | +0.090 | +0.064 |  |
+| 15 | +0.193 | +0.020 | +0.106 |  |
+| 16 | +0.002 | +0.012 | +0.007 |  |
+| 17 | +0.193 | +0.047 | +0.120 |  |
+| 18 | +0.117 | -0.004 | +0.057 |  |
+| 19 | +0.141 | +0.020 | +0.080 |  |
+| 20 | +0.023 | +0.008 | +0.016 |  |
+| 21 | +0.061 | +0.043 | +0.052 |  |
+| 22 | +0.033 | -0.008 | +0.013 |  |
+| 23 | +0.238 | +0.035 | +0.137 |  |
+| 24 | +0.021 | -0.008 | +0.007 |  |
+| 25 | -0.020 | -0.008 | -0.014 |  |
+
+For each file the size control uses four other layers chosen by the norms of their effective weight changes. Size is the combined Frobenius norm of the restored changes. Mismatch is the largest relative norm difference after pairing layers by size. Bytes include the deployed model and one adapter.
+
+| File | Restored layers | Size | Mismatch | Total bytes |
+|---|---|---:|---:|---:|
+| Local 2.69B, rank sites | 1, 7, 9, 11 | 0.438 | 0.0% | 1,576,225,376 |
+| Local 2.69B, size control | 6, 10, 12, 25 | 0.429 | 3.5% | 1,576,225,376 |
+
+The sixteen new seven-person chains give three probes. Write changes the clues and supplies the common start of the ordering. Read changes the requested rank and supplies the ordering. Immediate closes the work field before the answer without supplying an ordering. Each cell gives mean paired log odds and the number of pairs where both correct next tokens beat the entire vocabulary. These are assisted decisions.
+
+| File | Write /16 | Read /16 | Immediate /16 |
+|---|---:|---:|---:|
+| Cut, both orders | +5.047 / 13 | +4.896 / 13 | -0.121 / 0 |
+| Cut, locally fitted repair | +4.654 / 15 | +0.514 / 1 | -0.023 / 0 |
+| Local 2.69B, rank sites | +4.844 / 13 | +3.480 / 11 | -0.041 / 0 |
+| Local 2.69B, size control | +4.952 / 15 | +0.906 / 1 | -0.021 / 0 |
+
+Autonomous results use the original 112 pairs and 24 games. Missed counts ordering pairs the original adapter solved and its repair lost. Regained counts exact recoveries. New counts ordering successes absent from both. Dropped compares with the repair before restoration. Teacher among dropped covers all families. Teacher lost is the total gap after restoration, counting each missed teacher success.
+
+| File | Regained | Missed | New | Order dropped | Other dropped | Teacher among dropped | Teacher lost | Games /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Local 2.69B, rank sites | 2 | 10 | 0 | 0 | 8 | 7 | 77 | 0 |
+| Local 2.69B, size control | 0 | 10 | 0 | 0 | 11 | 10 | 80 | 0 |
+
+### Which successes used the answer controller?
+
+Both closed counts solved pairs where the student ended its own work on both questions. Early means at least one question emitted an end-of-sequence token during work and the controller reopened it for a final answer. Deadline covers the remaining solved pairs with a forced close. These are recorded paths, with no new generation. Both early is a subset of Early. The last column counts teacher pairs in Both closed.
+
+| File | Solved /112 | Both closed | Early | Deadline | Both early | Teacher kept with both closed |
+|---|---:|---:|---:|---:|---:|---:|
+| Cut, both orders | 22 | 22 | 0 | 0 | 0 | 22 |
+| Cut, locally fitted repair | 14 | 4 | 9 | 1 | 5 | 4 |
+| Local 2.69B, rank sites | 18 | 2 | 16 | 0 | 12 | 2 |
+| Local 2.69B, size control | 15 | 0 | 15 | 0 | 15 | 0 |
+| Refit then cut, both orders | 22 | 22 | 0 | 0 | 0 | 22 |
+| Cut, work difference | 21 | 15 | 6 | 0 | 2 | 15 |
+| Intact, both orders | 29 | 29 | 0 | 0 | 0 | 28 |
+| Intact, work difference | 49 | 44 | 0 | 5 | 0 | 44 |
 
 ### Does the signed repair generalize to new reasoning pairs and games?
 
@@ -5970,6 +6053,8 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Cut, locally fitted repair | 40 | 14 | 3 | 7 | 20 | 0 | 3,411.53 | 9.04 |
 | Cut, locally scaled | 27 | 7 | 0 | 17 | 26 | 0 | 3,411.53 | 7.17 |
 | Cut, locally rotated | 35 | 16 | 3 | 14 | 20 | 0 | 3,411.53 | 8.31 |
+| Local 2.69B, rank sites | 43 | 18 | 3 | 9 | 19 | 0 | 3,411.53 | 8.68 |
+| Local 2.69B, size control | 42 | 15 | 2 | 8 | 19 | 0 | 3,411.53 | 9.00 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -6043,6 +6128,8 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Cut, locally fitted repair | 40 | 0 | 32 | 0 | 0 | 0 |
 | Cut, locally scaled | 27 | 0 | 39 | 6 | 0 | 0 |
 | Cut, locally rotated | 35 | 0 | 37 | 0 | 0 | 0 |
+| Local 2.69B, rank sites | 43 | 0 | 29 | 0 | 0 | 0 |
+| Local 2.69B, size control | 42 | 0 | 30 | 0 | 0 | 0 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -6087,6 +6174,8 @@ The agent must discover the right catalog entry itself. The measurement is missi
 | Cut, locally fitted repair | 0 | 3 | 11 | 13 | 1 |
 | Cut, locally scaled | 0 | 5 | 2 | 6 | 1 |
 | Cut, locally rotated | 0 | 7 | 9 | 15 | 1 |
+| Local 2.69B, rank sites | 0 | 7 | 11 | 17 | 1 |
+| Local 2.69B, size control | 0 | 4 | 11 | 14 | 1 |
 
 ### Does the second action change with the evidence at 24 tokens?
 
@@ -6131,6 +6220,8 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Cut, locally fitted repair | 0 | 24 | 18 | 9 | 16 | 7 | 1 |
 | Cut, locally scaled | 0 | 24 | 13 | 12 | 2 | 1 | 0 |
 | Cut, locally rotated | 0 | 24 | 17 | 12 | 13 | 8 | 4 |
+| Local 2.69B, rank sites | 0 | 24 | 20 | 16 | 16 | 12 | 4 |
+| Local 2.69B, size control | 0 | 24 | 19 | 11 | 17 | 9 | 2 |
 
 ### Did the layer 19 direction change completed actions?
 
@@ -6190,6 +6281,8 @@ The 120B teacher starts correctly on 54 of 72 catalog questions, completes 27, a
 | Cut, locally fitted repair | 40 / 30 | 14 / 7 | 7 / 7 |
 | Cut, locally scaled | 27 / 23 | 7 / 1 | 17 / 17 |
 | Cut, locally rotated | 35 / 27 | 16 / 7 | 14 / 14 |
+| Local 2.69B, rank sites | 43 / 31 | 18 / 8 | 9 / 9 |
+| Local 2.69B, size control | 42 / 31 | 15 / 8 | 8 / 8 |
 
 ### How many previous successes survive each tool edit?
 
@@ -6267,6 +6360,10 @@ Count all 72 autonomous decisions and the 24 reading controls separately. Recove
 | Cut, locally scaled | Reading | 17 | 17 | 1 | 0 | 1 | 0 |
 | Cut, locally rotated | Tools | 16 | 7 | 20 | 0 | 7 | 9 |
 | Cut, locally rotated | Reading | 14 | 14 | 4 | 3 | 1 | 0 |
+| Local 2.69B, rank sites | Tools | 18 | 8 | 19 | 0 | 8 | 10 |
+| Local 2.69B, rank sites | Reading | 9 | 9 | 9 | 7 | 0 | 0 |
+| Local 2.69B, size control | Tools | 15 | 8 | 19 | 0 | 8 | 7 |
+| Local 2.69B, size control | Reading | 8 | 8 | 10 | 8 | 0 | 0 |
 
 ### Does the CPU run agree with the GPU run?
 
@@ -6484,6 +6581,8 @@ These are standalone calls with the changed catalog, using 24 tokens per turn. G
 | Cut, locally fitted repair | 24 | 16 | 10 | 0 | 14 | 7 | 7 | 7 |
 | Cut, locally scaled | 8 | 7 | 1 | 0 | 7 | 1 | 17 | 17 |
 | Cut, locally rotated | 19 | 14 | 3 | 0 | 16 | 7 | 14 | 14 |
+| Local 2.69B, rank sites | 22 | 17 | 4 | 0 | 18 | 8 | 9 | 9 |
+| Local 2.69B, size control | 24 | 18 | 9 | 0 | 15 | 8 | 8 | 8 |
 
 ### Which decisions differ between order refits on the changed catalog?
 
@@ -6491,6 +6590,9 @@ Each entry counts successes unique to the left file, shared by both and unique t
 
 | Left | Right | Grounded | Strict | Reading |
 |---|---|---:|---:|---:|
+| Cut, both orders | Local 2.69B, rank sites | 2 / 17 / 5 | 1 / 14 / 4 | 3 / 9 / 0 |
+| Cut, locally fitted repair | Local 2.69B, rank sites | 4 / 20 / 2 | 2 / 12 / 6 | 0 / 7 / 2 |
+| Local 2.69B, size control | Local 2.69B, rank sites | 2 / 22 / 0 | 0 / 15 / 3 | 1 / 7 / 2 |
 | Cut, both orders | Cut, locally fitted repair | 2 / 17 / 7 | 4 / 11 / 3 | 5 / 7 / 0 |
 | Cut, both orders | Cut, locally scaled | 12 / 7 / 1 | 9 / 6 / 1 | 0 / 12 / 5 |
 | Cut, both orders | Cut, locally rotated | 0 / 19 / 0 | 0 / 15 / 1 | 0 / 12 / 2 |
@@ -7666,6 +7768,8 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Cut, locally fitted repair | 65 | 41 | 36 | 9 | 14 | 0 | – | 13 | 3,411.53 | 10.89 |
 | Cut, locally scaled | 50 | 32 | 32 | 8 | 17 | 0 | – | 11 | 3,411.53 | 9.28 |
 | Cut, locally rotated | 66 | 44 | 42 | 13 | 18 | 0 | – | 11 | 3,411.53 | 10.62 |
+| Local 2.69B, rank sites | 73 | 49 | 43 | 12 | 14 | 0 | – | 8 | 3,411.53 | 11.26 |
+| Local 2.69B, size control | 69 | 44 | 39 | 10 | 13 | 0 | – | 11 | 3,411.53 | 11.28 |
 | 1.71B, rank nine control | 23 | 9 | 9 | 0 | 10 | 0 | – | 31 | 2,917.04 | 5.89 |
 | 1.71B, remove match | 24 | 10 | 10 | 0 | 9 | 0 | – | 30 | 2,917.04 | 5.62 |
 | 1.71B, remove sign control | 24 | 10 | 10 | 0 | 10 | 0 | – | 30 | 2,917.04 | 5.65 |
@@ -7700,6 +7804,8 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Cut, locally fitted repair | 0 | 2 | 4 | 13 | 17 | 14 |
 | Cut, locally scaled | 0 | 1 | 3 | 12 | 16 | 17 |
 | Cut, locally rotated | 0 | 4 | 4 | 17 | 17 | 18 |
+| Local 2.69B, rank sites | 0 | 5 | 6 | 14 | 18 | 14 |
+| Local 2.69B, size control | 0 | 4 | 5 | 14 | 16 | 13 |
 | 1.71B, rank nine control | 0 | 0 | 0 | 9 | 0 | 10 |
 | 1.71B, remove match | 0 | 0 | 0 | 10 | 0 | 9 |
 | 1.71B, remove sign control | 0 | 0 | 0 | 10 | 0 | 10 |
@@ -7735,6 +7841,8 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Cut, locally fitted repair | 6 / 0 / 0 | 5 / 1 / 0 | 1 / 3 / 2 |
 | Cut, locally scaled | 6 / 0 / 0 | 5 / 1 / 0 | 0 / 3 / 3 |
 | Cut, locally rotated | 4 / 2 / 0 | 2 / 3 / 1 | 0 / 2 / 4 |
+| Local 2.69B, rank sites | 5 / 1 / 0 | 3 / 3 / 0 | 1 / 3 / 2 |
+| Local 2.69B, size control | 6 / 0 / 0 | 3 / 3 / 0 | 1 / 3 / 2 |
 | 1.71B, rank nine control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove match | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove sign control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
@@ -7745,6 +7853,9 @@ Each entry counts successes unique to the left file, shared by both and unique t
 
 | Left | Right | Grounded | Strict | Reading |
 |---|---|---:|---:|---:|
+| Cut, both orders | Local 2.69B, rank sites | 4 / 43 / 6 | 5 / 39 / 4 | 3 / 14 / 0 |
+| Cut, locally fitted repair | Local 2.69B, rank sites | 1 / 40 / 9 | 0 / 36 / 7 | 0 / 14 / 0 |
+| Local 2.69B, size control | Local 2.69B, rank sites | 0 / 44 / 5 | 0 / 39 / 4 | 0 / 13 / 1 |
 | Cut, both orders | Cut, locally fitted repair | 9 / 38 / 3 | 9 / 35 / 1 | 3 / 14 / 0 |
 | Cut, both orders | Cut, locally scaled | 17 / 30 / 2 | 14 / 30 / 2 | 1 / 16 / 1 |
 | Cut, both orders | Cut, locally rotated | 4 / 43 / 1 | 3 / 41 / 1 | 0 / 17 / 1 |

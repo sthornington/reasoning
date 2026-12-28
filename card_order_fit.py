@@ -64,6 +64,16 @@ RESTORE = {
     )
     for suffix, label in (("", "rank sites"), ("-control", "size control"))
 }
+REFLECT = {
+    f"swap-{kind}-{arm}": f"{kind.title()}, {label}"
+    for kind in MODELS
+    for arm, label in (
+        ("pad", "padded adapter"),
+        ("full", "learned swap"),
+        ("half", "half swap"),
+        ("reverse", "reverse swap"),
+    )
+}
 FILES = {
     **FITS,
     **RETURNED,
@@ -73,6 +83,7 @@ FILES = {
     **MASKS,
     **LOCAL,
     **RESTORE,
+    **REFLECT,
 }
 DELTA_RECEIPT = ROOT / "delta" / "complete.json"
 PROTECT_RECEIPT = ROOT / "protect" / "complete.json"
@@ -101,6 +112,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in REFLECT:
+        import order_reflect
+
+        return order_reflect.marker(family(k))
     if k in RESTORE:
         import rank_restore
 
@@ -423,6 +438,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in REFLECT:
+        import order_reflect
+
+        return order_reflect.checked(family(k))["edits"][k]
     if k in RESTORE:
         import rank_restore
 

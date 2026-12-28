@@ -234,6 +234,7 @@ def order_followups(early_layouts, trimmed):
     import norm_transfer as gains
     import omission_map
     import order_play
+    import order_reflect
     import order_repeat
     import position_choice
     import projection_fit
@@ -555,6 +556,12 @@ def order_followups(early_layouts, trimmed):
                     for key in restored:
                         yield independent.pop("independent-direct-" + key)
                     yield from layer_reserve.jobs(restored)
+                    for width in ("intact", "cut"):
+                        yield order_reflect.job(width)
+                        swaps = order_reflect.arms(width)
+                        yield from state_tools.jobs("direct", swaps)
+                        for key in swaps:
+                            yield independent.pop("independent-direct-" + key)
                     yield from layer_reserve.jobs(local[2:])
                     # Anchor the fresh comparisons to both unadapted students
                     # before comparing different ways to spend the token budget.
@@ -568,6 +575,7 @@ def order_followups(early_layouts, trimmed):
                         for key in restored:
                             yield independent.pop("independent-direct-" + key)
                         yield from layer_reserve.jobs(restored)
+                    yield from layer_reserve.jobs(card_order_fit.REFLECT)
                     yield from state_transfer.trials(state_transfer.WORK[:2])
                     for key in gate_export.FILES:
                         yield independent.pop("independent-direct-" + key)

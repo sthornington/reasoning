@@ -25,6 +25,8 @@ Each student's own selection beat no swap, the original random set and the quiet
 
 The refit column measures an actual weight change. Training the selected layers made the larger student's order bias worse on both catalogs and the smaller student's better on both. The activation test alone did not predict that difference.
 
+A [direct translation into weights](ACTIVATIONS.md#can-a-weight-change-reproduce-a-paired-activation-swap) uses the measured output differences as the targets. We will test whether a model seeing just one prompt can reproduce the paired exchange. This experiment adds adapter parameters to isolate the effect.
+
 ## Did the reasoning gain repeat on fresh questions?
 
 **Yes, in the same student.** The [new test](reports/cognition.md#does-the-signed-repair-generalize-to-new-reasoning-pairs-and-games) uses eight new pairs per family and twelve games. We kept the original 3.22B base and tool adapter fixed, then applied the same repair without fitting again. We have yet to establish that a different student or teacher benefits.
@@ -70,7 +72,24 @@ On the first catalog the local repair increased grounded answers from 19 to 24 o
 
 Every narrow file missed at least one question in each of the teacher's 14 successful riddle pairs. Even the wider set missed all 14 teacher successes in logic. The narrow file with the copied repair made two legal probes in all 24 games but never returned the correct final sequence. Its failures could involve either inference or answer format. These results apply to the recorded attempts. They do not bound what a new weight edit or a different way of generating answers could do.
 
-We are [testing a four-layer restoration](ACTIVATIONS.md#can-we-restore-ordering-without-undoing-the-rest-of-a-repair) on the repeated ordering failures. We separate writing the next entry in an ordering from retrieving a requested entry in a supplied list. The layer choices come from the narrower model's own repair. The other two files inherit those choices unchanged. Full games and unaided answers remain separate tests.
+## Which part of ordering can four layers restore?
+
+**The strongest effect was on reading a list.** We used eight new six-person chains to [select four layers](ACTIVATIONS.md#can-we-restore-ordering-without-undoing-the-rest-of-a-repair) in the 2.69B model. We restored the original adapter at layers 1, 7, 9 and 11, leaving the repair active in the other 22 layers. For a control we restored layers 6, 10, 12 and 25. The sizes of the four weight changes matched within 3.5%. Both files occupied 1,576,225,376 bytes.
+
+On [sixteen new seven-person chains](reports/cognition.md#can-the-same-four-layers-restore-ordering-in-different-files), writing means choosing the next letter after a supplied prefix when two people change places. Reading means selecting the requested entry from a supplied correct list when the requested rank changes. Each pair requires both answers. The tool columns count complete decisions with no unnecessary requests.
+
+| 2.69B file | Write /16 | Read /16 | First catalog /72 | Independent catalog /120 |
+|---|---:|---:|---:|---:|
+| Original tool adapter | 13 | 13 | 15 | 44 |
+| Calculation repair | 15 | 1 | 14 | 36 |
+| Restore selected layers | 13 | 11 | 18 | 43 |
+| Restore control layers | 15 | 1 | 15 | 39 |
+
+The selected restoration increased the reading score by ten pairs while the writing score fell by two. All four versions missed every pair when forced to answer immediately without a list. On the independent catalog the restoration kept all 36 strict tool decisions solved by the calculation repair and added seven. Relative to the original tool adapter it lost five and gained four. With both records supplied, the selected restoration scored 14 of 24 against the original adapter's 17.
+
+**When the student had to work out the order itself, the selected restoration recovered two of ten lost pairs and the control recovered none.** Across all seven families the original tool adapter solved 22 of 112 pairs, the calculation repair 14, the selected restoration 18 and the control 15. The teacher solved 95, including all 18 of the selected restoration's successes. Relative to the calculation repair the selected restoration kept six, added twelve and lost eight. Seven of the eight losses were teacher successes. None of the four student files won a game in 24 attempts each.
+
+The [answer controller](reports/cognition.md#which-successes-used-the-answer-controller) mattered. On 16 of the 18 successful pairs the model emitted an end-of-sequence token during its work on at least one question. The runtime inserted the closing marker and requested an answer within the original budget. This happened on both questions for 12 pairs. The original tool adapter closed its own work on both questions in every one of its 22 successful pairs.
 
 ## What happened in the smaller arithmetic model?
 

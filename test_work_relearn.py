@@ -34,6 +34,13 @@ class Relearning(unittest.TestCase):
             ],
         }
         self.assertEqual(r.closed_pairs(record), {"last"})
+        self.assertEqual(
+            r.ending_pairs(record),
+            {"first": ("early", "closed"), "last": ("closed", "closed")},
+        )
+        record["calls"][0][1][0][1] = "unknown"
+        self.assertRaises(ValueError, r.ending_pairs, record)
+        record["calls"][0][1][0][1] = "early"
         record["rows"].reverse()
         record["rows"][0]["uid"] = "other-b"
         self.assertRaises(ValueError, r.closed_pairs, record)
