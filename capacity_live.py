@@ -1,0 +1,199 @@
+"""Compare stand-alone mixed-width files with the same teacher and tool budgets."""
+
+import argparse
+import asyncio
+import math
+
+import capacity_mix as m
+import gate_trial as g
+import work_repeat as repeat
+from inquiry import write
+from skills_probe import digest
+from width_study import read
+
+z = repeat.z
+live = z.live
+TOOLS = g.t.MODE
+PANELS = (*TOOLS, "main", "repeat")
+
+
+def marker(k, task):
+    if k not in m.FILES or task not in PANELS:
+        raise ValueError("Unknown deployment")
+    return m.ROOT / k / (task + ".json")
+
+
+def config(k, task):
+    marker(k, task)
+    info = m.checked()["files"][k]
+    model = {
+        "role": k,
+        "model": info["sha256"],
+        "runtime": m.runtime.checked(),
+        "widths": info["widths"],
+    }
+    if task in TOOLS:
+        cat = read(g.h.x.h.SNAPSHOT)
+        g.h.x.h.validate(cat)
+        return {
+            **model,
+            "budget": TOOLS[task],
+            "mode": task,
+            "batch": g.e.pr.BATCH,
+            "sources": digest(cat),
+            "first": g.t.task.design(cat),
+            "second": g.inputs(cat),
+        }
+    cfg = live.spec(z.t.BASE, z.MODE)
+    if task == "repeat":
+        qs, games = repeat.panel()
+        cfg.update(
+            cases=digest(qs),
+            layouts=digest((live.GAME, games)),
+            inputs=repeat.PINNED,
+            seed=repeat.SEED,
+        )
+    return {**cfg, **model}
+
+
+def tools(k, mode, plan):
+    file = marker(k, mode)
+    log = file.with_suffix(".log")
+    slots = plan["batch"]
+    with (
+        log.open("w") as out,
+        g.e.server(
+            m.path(k),
+            str(m.runtime.SERVER),
+            slots=slots,
+            log=out,
+            show_buffers=True,
+            context_per_slot=g.e.pr.CONTEXT,
+        ) as client,
+    ):
+        g.e.pr.check_template(client)
+
+        def run(evaluate):
+            student = g.e.Student(client, mode, slots)
+            rows = asyncio.run(evaluate(student, mode))
+            return {"rows": rows, "seconds": sum(x[-1] for x in student.engine.calls)}
+
+        first = run(g.t.task.evaluate)
+        second = run(g.evaluate)
+    data = {
+        "first": first,
+        "second": second,
+        "buffers": g.e.buffers(log.read_text(errors="replace")),
+    }
+    score(data, plan)
+    write(file, {"config": plan, "data": data, "digest": digest(data)})
+
+
+def score(data, plan):
+    if (
+        set(data["buffers"]) != {"model", "compute", "KV"}
+        or not all(0 < v < 1e5 for v in data["buffers"].values())
+        or not all(0 < data[key]["seconds"] < 1e5 for key in ("first", "second"))
+    ):
+        raise ValueError("Missing resource costs")
+    cat = read(g.h.x.h.SNAPSHOT)
+    first = g.t.task.score(data["first"]["rows"], plan["mode"], cat, keep_reading=True)
+    second = g.score(data["second"]["rows"], plan["mode"])
+    return {"first": first, "second": second}
+
+
+def checked(k, task):
+    cfg = config(k, task)
+    doc = read(marker(k, task))
+    if task in TOOLS:
+        if cfg != doc["config"] or doc["digest"] != digest(doc["data"]):
+            raise ValueError("Changed tool trial")
+        return score(doc["data"], cfg), doc["data"]
+    import reconstruction_report as rec
+
+    if task == "repeat":
+        repeat.cached()
+    result = rec.ua.summary(doc, cfg, task)
+    if not all(math.isfinite(v) and v > 0 for v in doc["buffers"].values()):
+        raise ValueError("Invalid memory costs")
+    return result, doc
+
+
+def run(k, task):
+    cfg = config(k, task)
+    file = marker(k, task)
+    file.parent.mkdir(exist_ok=True, parents=True)
+
+    def verify():
+        if m.checksum(m.path(k)) != cfg["model"] or config(k, task) != cfg:
+            raise ValueError("Changed model or runtime")
+
+    verify()
+    if task in TOOLS:
+        tools(k, task, cfg)
+    else:
+        live.run_plan(
+            file,
+            cfg,
+            model_path=m.path(k),
+            executable=m.runtime.SERVER,
+            panel_inputs=(*repeat.panel(), repeat.cached())
+            if task == "repeat"
+            else None,
+        )
+    verify()
+    scores, _ = checked(k, task)
+    if task in TOOLS:
+        print(
+            k,
+            task,
+            len(scores["first"]["tools"]),
+            len(scores["second"]["minimal"]),
+            flush=True,
+        )
+    else:
+        print(k, task, len(scores["pairs"]), len(scores["wins"]), flush=True)
+
+
+def jobs(task):
+    from campaign import Work
+
+    for k in m.FILES:
+        deps = [m.DONE, m.runtime.DONE]
+        if task in TOOLS:
+            deps.extend(
+                [
+                    g.h.x.h.SNAPSHOT,
+                    g.t.task.marker("teacher", task),
+                    g.marker("teacher", task),
+                ]
+            )
+        elif task == "main":
+            deps.extend([live.INPUTS, z.marker("teacher")])
+        else:
+            deps.extend([repeat.INPUTS, repeat.marker("teacher")])
+        if task != "direct":
+            deps.append(marker(k, "direct"))
+        yield Work(
+            f"{k}-{task}",
+            marker(k, task),
+            (
+                "flock",
+                ".local/gpu.lock",
+                ".local/research-tools/bin/python",
+                "-u",
+                "memory_watch.py",
+                "capacity_live.py",
+                k,
+                task,
+            ),
+            tuple(deps),
+        )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("key", choices=m.FILES)
+    parser.add_argument("task", choices=PANELS)
+    args = parser.parse_args()
+    run(args.key, args.task)

@@ -196,6 +196,8 @@ def order_followups(early_layouts, trimmed):
     import argument_switch
     import binding_routes
     import block_trade
+    import capacity_live
+    import capacity_mix
     import card_order_cut
     import card_order_fit
     import card_parity
@@ -1213,10 +1215,15 @@ def order_followups(early_layouts, trimmed):
                                             yield from layer_reserve.jobs(
                                                 early_rules[2:3]
                                             )
+                                        if changed == rule_blend.SWAP:
+                                            yield capacity_mix.job()
+                                            yield from capacity_live.jobs("direct")
                                     yield from choices[1:]
                                     for changed in rule_switch.BLEND:
                                         yield rule_switch.trial(changed)
+                                    yield from capacity_live.jobs("repeat")
                                     yield from layer_reserve.jobs(early_rules[3:])
+                                    yield from capacity_live.jobs("main")
                                     for changed in rule_switch.BLEND:
                                         yield later[changed]
                             for name in rule_switch.BALANCE:
@@ -1243,6 +1250,7 @@ def order_followups(early_layouts, trimmed):
                             # controls with the two other channel rankings.
                             replication = list(fresh_rank.jobs())
                             yield from replication[:5]
+                            yield from capacity_live.jobs("deliberating")
                             yield from layer_reserve.jobs(rule_product.FILES)
                             yield from work_repeat.trials(rule_product.FILES)
                             for name in rule_product.FILES:
