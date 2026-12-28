@@ -9479,6 +9479,10 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 14B matched layer 8 ×0.75 | – | – | – | – | – | – | 10 | 3 | 1 |
 | 2.69B, 14B matched layer 23 ×0.75 | – | – | – | – | – | – | 14 | 4 | 0 |
 | 2.69B, 14B matched layer 8 ×1.25 | – | – | – | – | – | – | 15 | 3 | 0 |
+| 2.69B, 14B full command | – | – | – | – | – | – | 19 | 8 | 4 |
+| 2.69B, 14B command control | – | – | – | – | – | – | 16 | 0 | 0 |
+| 2.69B, 8B full command | – | – | – | – | – | – | 35 | 8 | 1 |
+| 2.69B, 8B command control | – | – | – | – | – | – | 11 | 1 | 2 |
 | 2.69B, 14B undo strongest | – | – | – | – | – | – | 16 | 4 | 0 |
 | 2.69B, 14B undo quiet | – | – | – | – | – | – | 14 | 0 | 0 |
 
@@ -9591,6 +9595,8 @@ We measured the actual model file with no adapter. Memory sums runtime buffers. 
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 5.5 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled actions | 1,572,387,744 | 3,407.9 | 12.5 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | 1,572,387,744 | 3,407.9 | 13.0 |
+| 2.69B | 14B-pooled | Tools 768 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 312.2 |
+| 2.69B | 14B-pooled | Tools 768 | 2.69B, 14B pooled actions | 1,572,387,744 | 3,407.9 | 327.3 |
 | 2.69B | 14B-contrast | Tools 24 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 5.5 |
 | 2.69B | 14B-contrast | Tools 24 | 2.69B, 14B contrast actions | 1,572,387,744 | 3,407.9 | 7.7 |
 | 2.69B | 14B-contrast | Tools 24 | 2.69B, 14B contrast random | 1,572,387,744 | 3,407.9 | 7.3 |
@@ -9626,6 +9632,9 @@ Here the reference is the 120B teacher. Student counts all successes by the grad
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | reading | 15 | 0 | 0 | 15 | 0 | 0 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
+| 2.69B | 14B-pooled | Tools 768 | 2.69B, local only | minimal | 117 | 1 | 1 | 116 | 1 | 0 |
+| 2.69B | 14B-pooled | Tools 768 | 2.69B, local only | reading | 24 | 4 | 4 | 20 | 4 | 3 |
+| 2.69B | 14B-pooled | Tools 768 | 2.69B, local only | pairs | 58 | 0 | 0 | 58 | 0 | 0 |
 | 2.69B | 14B-contrast | Tools 24 | 2.69B, local only | minimal | 20 | 5 | 3 | 17 | 3 | 0 |
 | 2.69B | 14B-contrast | Tools 24 | 2.69B, 14B contrast random | minimal | 20 | 5 | 3 | 17 | 1 | 3 |
 | 2.69B | 14B-contrast | Tools 24 | 2.69B, local only | reading | 15 | 6 | 6 | 9 | 0 | 2 |
@@ -9812,11 +9821,16 @@ Cutoff and invalid count opening failures across 144 cases. Search counts comple
 | 24 | 2.69B, 14B matched layer 8 ×0.75 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B matched layer 23 ×0.75 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B matched layer 8 ×1.25 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B full command | 0 | 0 | 8 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B command control | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B full command | 0 | 0 | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B command control | 0 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B undo strongest | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B undo quiet | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 0 | 3 | 117 | 24 | 22 | 22 | 22 | 11 | 22 | 0 |
 | 768 | 2.69B, local only | 91 | 18 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 22 |
 | 768 | 2.69B, 14B matched actions | 58 | 28 | 3 | 8 | 0 | 0 | 0 | 0 | 0 | 22 |
+| 768 | 2.69B, 14B pooled actions | 75 | 21 | 1 | 4 | 0 | 0 | 0 | 0 | 0 | 22 |
 
 ### Does an irrelevant observation change the month requested?
 
@@ -9841,11 +9855,16 @@ These 24 paired trials keep the question and cards fixed. Both require a web req
 | 24 | 2.69B, 14B matched layer 8 ×0.75 | 6 | 4 | 3 | 1 | 3 | 7 | 3 | 7 | 6 |
 | 24 | 2.69B, 14B matched layer 23 ×0.75 | 10 | 4 | 4 | 0 | 6 | 19 | 6 | 1 | 0 |
 | 24 | 2.69B, 14B matched layer 8 ×1.25 | 12 | 3 | 3 | 0 | 9 | 21 | 9 | 0 | 0 |
+| 24 | 2.69B, 14B full command | 11 | 8 | 6 | 2 | 5 | 3 | 1 | 4 | 9 |
+| 24 | 2.69B, 14B command control | 9 | 7 | 6 | 1 | 3 | 6 | 3 | 6 | 5 |
+| 24 | 2.69B, 8B full command | 16 | 19 | 14 | 5 | 2 | 0 | 0 | 3 | 2 |
+| 24 | 2.69B, 8B command control | 4 | 7 | 3 | 4 | 1 | 5 | 0 | 3 | 9 |
 | 24 | 2.69B, 14B undo strongest | 12 | 4 | 4 | 0 | 8 | 16 | 8 | 4 | 0 |
 | 24 | 2.69B, 14B undo quiet | 10 | 4 | 4 | 0 | 6 | 16 | 6 | 4 | 0 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 2.69B, local only | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 24 |
 | 768 | 2.69B, 14B matched actions | 0 | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 18 |
+| 768 | 2.69B, 14B pooled actions | 5 | 4 | 2 | 2 | 3 | 0 | 0 | 0 | 20 |
 
 ### Did the student count cards instead of identifying the missing one?
 
@@ -10141,6 +10160,136 @@ Each count is out of 24 with a supplied prefix. Gains and losses compare to the 
 | repeat | Organized | 22 | 2 | 0 | 24 | 0 | 0 | 0 | +4.755 | -0.046 | -0.016 | 0 | 0 |
 | repeat | Cut | 18 | 0 | 4 | 2 | 0 | 22 | 22 | -3.240 | +1.996 | +0.010 | 8 | 0 |
 | repeat | Exchanges | 18 | 0 | 0 | 1 | 0 | 1 | 23 | -3.297 | +2.091 | +0.017 | 7 | 0 |
+
+### Does training the request argument protect the decision after cutting?
+
+The [block search](ACTIVATIONS.md#does-training-the-request-argument-protect-the-decision-after-cutting) exchanges groups of 256 channels at fixed width. Controls search random pairs in the same nominated layers. Each file is physically sliced, exported and reloaded. Net counts groups restored relative to the local cut.
+
+| File | Parameters | Bytes | Net |
+|---|---:|---:|---:|
+| 2.69B, local only | 2,692,905,984 | 1,572,387,744 | 0 |
+| 2.69B, 14B full command | 2,692,905,984 | 1,572,387,744 | 11 |
+| 2.69B, 14B command control | 2,692,905,984 | 1,572,387,744 | 8 |
+| 2.69B, 8B full command | 2,692,905,984 | 1,572,387,744 | 15 |
+| 2.69B, 8B command control | 2,692,905,984 | 1,572,387,744 | 8 |
+
+Lower scores are better. Mask uses the original width with binary gates. Train and check use the reloaded file. Each loss is the mean of four components. The last four columns show these components on the check fold. KL compares next-token distributions to the reasoning teacher. Start and rest split the command at its first token. Month measures the cost at the first different digit on both web states.
+
+| Teacher | File | Mask | Train | Check | Reason KL | Start | Rest | Month |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 14B | 2.69B, local only | 1.2030 | 1.2030 | 1.1335 | 0.8383 | 2.8411 | 0.1642 | 0.6902 |
+| 14B | 2.69B, 14B full command | 0.4591 | 0.4591 | 0.5097 | 0.6595 | 1.2886 | 0.0846 | 0.0059 |
+| 14B | 2.69B, 14B command control | 0.8095 | 0.8095 | 0.8186 | 1.3011 | 1.8251 | 0.1197 | 0.0283 |
+| 8B | 2.69B, local only | 1.2897 | 1.2897 | 1.2179 | 1.1759 | 2.8411 | 0.1642 | 0.6902 |
+| 8B | 2.69B, 8B full command | 0.5577 | 0.5577 | 0.5993 | 0.8025 | 1.4700 | 0.1230 | 0.0016 |
+| 8B | 2.69B, 8B command control | 0.9606 | 0.9606 | 0.8650 | 1.1758 | 1.9516 | 0.2688 | 0.0636 |
+
+The check fold contains twelve comparisons on six other training exhibits. Predictions receive the correct preceding tokens. A complete sequence must win at every position including termination. All requires all four sequences. The final four columns count only the decisive digit of the requested month, clean losses against the local cut, correct choices with the distractor present and copies of that distractor.
+
+| File | Starts /48 | Read /12 | Facts /12 | Clean web /12 | Wrong supplied /12 | All /12 | Clean digit /12 | Lost | Distracted digit /12 | Copied /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 7 | 7 | 0 | 0 | 0 | 0 | 12 | 0 | 5 | 7 |
+| 2.69B, 14B full command | 19 | 6 | 1 | 1 | 5 | 0 | 12 | 0 | 12 | 0 |
+| 2.69B, 14B command control | 13 | 4 | 0 | 0 | 5 | 0 | 12 | 0 | 12 | 0 |
+| 2.69B, 8B full command | 15 | 3 | 0 | 6 | 3 | 0 | 12 | 0 | 12 | 0 |
+| 2.69B, 8B command control | 8 | 6 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 |
+
+Each step tests three candidate counts on the training fold. The final column gives the number accepted. Zero keeps the starting set for that step.
+
+| File | Step | Before | One | Four | Eight | Accepted |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B full command | 1 | 1.2030 | 0.9255 | 0.5904 | 0.5925 | 4 |
+| 2.69B, 14B command control | 1 | 1.2030 | 1.2700 | 1.0406 | 0.8724 | 8 |
+| 2.69B, 14B full command | 2 | 0.5904 | 0.5893 | 0.5595 | 0.6686 | 4 |
+| 2.69B, 14B command control | 2 | 0.8724 | 0.8095 | 0.9144 | 0.8939 | 1 |
+| 2.69B, 14B full command | 3 | 0.5595 | 0.4876 | 0.7202 | 1.9613 | 1 |
+| 2.69B, 14B command control | 3 | 0.8095 | 0.8284 | 0.9310 | 0.8387 | 0 |
+| 2.69B, 14B full command | 4 | 0.4876 | 0.4907 | 0.4591 | 1.3619 | 4 |
+| 2.69B, 14B command control | 4 | 0.8095 | 0.9476 | 0.8867 | 1.1129 | 0 |
+| 2.69B, 8B full command | 1 | 1.2897 | 1.0081 | 0.6468 | 0.6355 | 8 |
+| 2.69B, 8B command control | 1 | 1.2897 | 1.3604 | 1.1157 | 1.5888 | 4 |
+| 2.69B, 8B full command | 2 | 0.6355 | 0.6166 | 1.0080 | 1.0263 | 1 |
+| 2.69B, 8B command control | 2 | 1.1157 | 1.0103 | 1.4092 | 1.3558 | 1 |
+| 2.69B, 8B full command | 3 | 0.6166 | 1.1654 | 1.0750 | 1.7841 | 0 |
+| 2.69B, 8B command control | 3 | 1.0103 | 1.0089 | 0.9606 | 0.9817 | 4 |
+| 2.69B, 8B full command | 4 | 0.6166 | 0.5900 | 0.5581 | 0.5577 | 8 |
+| 2.69B, 8B command control | 4 | 0.9606 | 1.0091 | 1.1212 | 1.0217 | 0 |
+
+These tests require autonomous generation. Tool tasks use the independent catalog. The [request breakdown](reports/cognition.md#does-an-irrelevant-observation-change-the-month-requested) distinguishes copied months from other errors. Kept and missed compare the student with the 120B reference at the same budget. Gained and lost compare retained reference successes with the local cut. All lost includes any local success lost.
+
+| Panel | Model | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, local only | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Reading | 15 | 8 | 8 | 7 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Correct month, no observation | 17 | 11 | 9 | 8 | 9 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Correct month, misleading | 6 | 8 | 2 | 4 | 2 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Complete searches | 20 | 8 | 6 | 14 | 6 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Reading | 15 | 4 | 4 | 11 | 1 | 5 | 5 |
+| Tools 24 | 2.69B, 14B command control | Correct month, no observation | 17 | 9 | 7 | 10 | 7 | 0 | 0 |
+| Tools 24 | 2.69B, 14B command control | Correct month, misleading | 6 | 7 | 4 | 2 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, 14B command control | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 1 |
+| Tools 24 | 2.69B, 14B command control | Reading | 15 | 0 | 0 | 15 | 0 | 8 | 8 |
+| Tools 24 | 2.69B, 8B full command | Correct month, no observation | 17 | 16 | 13 | 4 | 13 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Correct month, misleading | 6 | 19 | 5 | 1 | 5 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Complete searches | 20 | 8 | 7 | 13 | 7 | 0 | 1 |
+| Tools 24 | 2.69B, 8B full command | Reading | 15 | 1 | 1 | 14 | 0 | 7 | 7 |
+| Tools 24 | 2.69B, 8B command control | Correct month, no observation | 17 | 4 | 4 | 13 | 4 | 0 | 1 |
+| Tools 24 | 2.69B, 8B command control | Correct month, misleading | 6 | 7 | 3 | 3 | 3 | 0 | 0 |
+| Tools 24 | 2.69B, 8B command control | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 1 |
+| Tools 24 | 2.69B, 8B command control | Reading | 15 | 2 | 2 | 13 | 0 | 6 | 6 |
+
+Runtime buffers and total batched inference time on the local GB10.
+
+| Panel | File | MiB | Seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.69B, local only | 3,407.9 | 5.5 |
+| Tools 24 | 2.69B, 14B full command | 3,407.9 | 9.1 |
+| Tools 24 | 2.69B, 14B command control | 3,407.9 | 12.2 |
+| Tools 24 | 2.69B, 8B full command | 3,407.9 | 13.2 |
+| Tools 24 | 2.69B, 8B command control | 3,407.9 | 10.3 |
+
+### What happens after a correct first web request?
+
+The [direction check](ACTIVATIONS.md#what-happens-after-a-correct-first-web-request) separates clean trials (card) from those with a distractor (mismatch). Each direction has twelve trials. First requires a correct request. Done also requires the right verdict and both source values. The four failure columns classify the next action after a correct request. Again means another tool call, verdict means only the decision was wrong, source means at least one supporting value was wrong and other covers malformed or unfinished replies. Both requires two completed searches on the same exhibit.
+
+| Tokens | Model | State | At least first | Done | Less than first | Done | Again | Verdict | Source | Other | Both /12 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | card | 7 | 7 | 10 | 6 | 0 | 4 | 0 | 0 | 4 |
+| 24 | 120B teacher | mismatch | 3 | 3 | 3 | 2 | 0 | 1 | 0 | 0 | 1 |
+| 24 | 2.69B, local only | card | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, local only | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B full command | card | 7 | 7 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B full command | mismatch | 7 | 1 | 1 | 0 | 3 | 0 | 4 | 0 | 0 |
+| 24 | 2.69B, 14B command control | card | 8 | 0 | 1 | 0 | 9 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B command control | mismatch | 6 | 0 | 1 | 0 | 7 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B full command | card | 8 | 4 | 8 | 4 | 0 | 6 | 2 | 0 | 0 |
+| 24 | 2.69B, 8B full command | mismatch | 11 | 0 | 8 | 0 | 19 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B command control | card | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B command control | mismatch | 6 | 1 | 1 | 0 | 5 | 1 | 0 | 0 | 0 |
+
+### Do full-command edits repeat across reasoning teachers?
+
+The two searches start at the same cut. Only the reasoning teacher changes. Both searches use the same verified tool commands, so overlap can come from their shared training signal. Compare the first eight proposals and the final files. Expected counts assume uniform independent choices of groups within the same layers.
+
+| Width | Shared layers | Same removal | Same restoration | Full match | Expected |
+|---|---:|---:|---:|---:|---:|
+| 2.69B | 8 | 8 | 8 | 8 | 0.042 |
+
+| Width | Net 14B | Net 8B | Shared removals | Expected | Shared restorations | Expected |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 11 | 15 | 3 | 0.46 | 6 | 1.38 |
+
+A gain or loss must occur on the very same 120B success in both searches. Compare to the starting cut and to each search's own random control. Opposite indicates different directions versus the controls. Card and mismatch count correct first requests without and with a distracting measurement.
+
+| Width | Panel | Task | Reference | Local kept | Gained vs local | Lost vs local | Gained vs controls | Lost vs controls | Opposite |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Tools 24 | minimal | 20 | 0 | 3 | 0 | 3 | 0 | 0 |
+| 2.69B | Tools 24 | reading | 15 | 8 | 0 | 4 | 0 | 0 | 1 |
+| 2.69B | Tools 24 | pairs | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.69B | Tools 24 | card | 17 | 0 | 9 | 0 | 2 | 0 | 0 |
+| 2.69B | Tools 24 | mismatch | 6 | 0 | 2 | 0 | 0 | 0 | 1 |
 
 ### Can existing quantization scales carry the correction?
 

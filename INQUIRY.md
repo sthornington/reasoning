@@ -8,6 +8,8 @@ We can find layers that affect the same decision in two related students. A new 
 
 **A prediction about where compression breaks a decision held twice.** We [traced six saved checkpoints](INQUIRY.md#which-step-introduced-the-copying-error) on two versions of the same retrieval problem. The organized model chose the right month in 24 of 24 distracted cases twice. The physical cut reduced that to 12 and two. All 34 lost choices picked the precise distractor token. The same layer became much more sensitive to the distraction after cutting. This result helps locate the damage in one student.
 
+**We recovered some autonomous searches twice and lost reading ability twice.** Training the [whole command](INQUIRY.md#can-the-student-learn-an-entire-command-at-fixed-width) recovered three of the same 120B successes with both 14B and 8B reasoning supervision. The two files also lost four of the same reading successes. Both finished eight of 120 searches. Neither finished both comparison directions on any one search problem. The two sources of reasoning supervision share tool demonstrations and the same recipient.
+
 **A practical lesson from all three checkpoints.** A small repair trained to reconstruct activations closely resembles one trained on what paired questions share. In [all 100 layers](reports/cognition.md#does-the-alignment-survive-removing-dominant-components), the fitted change was closer to a repair trained on the pair average than to one trained on the difference. Even removing the four dominant components from each comparison preserved the ordering. For future students, measure how a single changed premise moves the answer separately from how well the model predicts ordinary text. These observations are correlated within one model family.
 
 **A second control worked with both teachers.** After training the same student to make opposite responses to a premise change, we found a [large common weight adjustment](INQUIRY.md#what-changed-when-we-switched-teachers). We could isolate the effect of reversing the instruction in all 26 layers with either teacher. Using the 14B teacher to choose six layers gave little advantage in locating that effect with the 8B teacher.
@@ -451,8 +453,40 @@ At 24 tokens per turn, no file in this comparison completed a search on the firs
 | 120B teacher | 0 | 117 | 24 | 22 |
 | 2.69B starting cut | 91 | 0 | 3 | 0 |
 | 2.69B matched | 58 | 3 | 8 | 0 |
+| 2.69B pooled | 75 | 1 | 4 | 0 |
 
-All three successful searches were also solved by the teacher. Reading gained seven successes and lost two of the starting cut's three. The matched file made six correct opening requests, losing all three of the original correct requests. Neither student solved a [complete triple](reports/cognition.md#can-one-student-switch-between-three-actions-for-the-same-question) in which the same question required reading, a database request or a web request depending on the supplied evidence.
+All three matched searches were also solved by the teacher. Reading gained seven successes and lost two of the starting cut's three. The matched file made six correct opening requests. The pooled file made eleven and completed only one search. Both lost all three of the original correct requests. No student here solved a [complete triple](reports/cognition.md#can-one-student-switch-between-three-actions-for-the-same-question) in which the same question required reading, a database request or a web request depending on the supplied evidence.
+
+## Can the student learn an entire command at fixed width?
+
+After finding [where the copying error emerged](INQUIRY.md#which-step-introduced-the-copying-error), we gave the [block search](ACTIVATIONS.md#does-training-the-request-argument-protect-the-decision-after-cutting) a score that pays attention to the actual request. It still had to predict the teacher's next token on reasoning problems. We also scored the opening command token, the rest of the command including termination and the first digit distinguishing the two possible months. The tool demonstrations came from verified 120B runs. The reasoning predictions came from a separate teacher.
+
+Each question has four versions with exactly two cards. The model has to read, request a missing card or look up a measurement with or without a distractor. Six training exhibits determined which groups of weights to exchange. Six others were held out of that search. The second search in each comparison used the same score and nominated layers but randomly chose which blocks to exchange. All files have 2,692,905,984 parameters, occupy 1,572,387,744 bytes and used 3,407.9 MiB of buffers in the short test.
+
+**With 14B reasoning supervision, the score improved and both searches fixed the same seven month errors.** On the [reloaded files](reports/cognition.md#does-training-the-request-argument-protect-the-decision-after-cutting), the selected file lowered the combined check loss from 1.1335 to 0.5097. Its random control reached 0.8186. Both went from five to twelve correct distracted digits out of twelve with the prefix supplied, preserving all twelve clean choices. The control tied the targeted method on that prediction. Neither file generated all four correct action sequences for any one question.
+
+**Switching to 8B reasoning supervision repeated both findings.** The check loss fell from 1.2179 to 0.5993, compared with 0.8650 for its random control. Both files again got all twelve distracted digits. On the same initial student the two teachers [nominated identical sets of eight block exchanges](reports/cognition.md#do-full-command-edits-repeat-across-reasoning-teachers). The two searches tried exactly the same one, four and eight exchanges in the first round. Four beat eight by 0.0021 with 14B supervision. Eight beat four by 0.0112 with 8B supervision. By the end, the selected files had restored eleven and fifteen blocks respectively, with six restorations in common.
+
+**Giving no prefix changes the result.** The independent catalog uses different names and measurements. These are autonomous searches with 24 tokens per turn. Kept counts the same searches as the 120B reference solved. Reading tests supported answers when all evidence is already present.
+
+| File | Clean requests /24 | Distracted requests /24 | Searches /120 | Kept /20 | Reading /24 |
+|---|---:|---:|---:|---:|---:|
+| 120B reference | 17 | 6 | 20 | 20 | 15 |
+| Local cut | 1 | 0 | 1 | 0 | 8 |
+| 14B full command | 11 | 8 | 8 | 6 | 4 |
+| 14B random control | 9 | 7 | 0 | 0 | 0 |
+| 8B full command | 16 | 19 | 8 | 7 | 1 |
+| 8B random control | 4 | 7 | 1 | 0 | 2 |
+
+The 14B-guided file preserved the one local search success and gained seven. The number of literal copies of the misleading month rose from one to three as the student attempted more requests. Reading gained one and lost five. All eight searches already had the card. No search requiring the database succeeded.
+
+The [decision after a correct lookup](reports/cognition.md#what-happens-after-a-correct-first-web-request) exposed another failure. With no misleading observation, the 14B-guided file finished seven of seven correct requests for “at least” and zero of four for “less than”. Each of the four failures cited the right numbers but returned the wrong verdict. It finished just one of eight after a correct distracted request. Its random control followed every correct first request with another unnecessary lookup.
+
+**The direction prediction failed on the 8B repeat.** With no misleading observation, the student finished four of eight correct requests in each direction. With a distractor, it requested the right month 19 times and copied the misleading month zero times. After all 19 correct requests it immediately repeated the same request. It completed none of those searches. Its eight successes came from clean web trials. It lost the original cut's only search success and seven of eight reading successes.
+
+Both edited files gained three of the very same teacher searches over the starting cut and their respective randomized controls. Both lost four of the same teacher reading successes compared with the starting cut. The 120B reference at the longer budget completed 117 searches. A comparison against that capability needs the longer budget for the edited files too.
+
+The [name-switch test](ACTIVATIONS.md#can-the-student-follow-a-changed-exhibit-name-in-identical-evidence) uses fresh prompts with the same evidence for two questions that need different requests. It tests whether the student follows a changed subject in both card orders. The records recur, so this assesses a new combination of familiar material.
 
 ## Did removing the shared action bias help?
 
