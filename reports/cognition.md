@@ -14751,6 +14751,9 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Fresh | Uniform joint | 13 | 12 | 36 | 1 | 1 | 71,124 | 171.4 | 3,251.2 |
 | Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
 | Fresh | Joint 2.69B | 22 | 21 | 27 | 2 | 2 | 65,156 | 193.7 | 3,407.9 |
+| Fresh | Scrambled 2.69B | 22 | 20 | 28 | 3 | 3 | 68,301 | 170.5 | 3,407.9 |
+| Fresh | Decision 2.39B | 9 | 7 | 41 | 1 | 1 | 69,047 | 165.1 | 3,251.2 |
+| Fresh | Earlier 2.39B | 11 | 10 | 38 | 0 | 0 | 67,199 | 155.2 | 3,251.2 |
 
 Gains and losses compare each candidate with the named reference on the teacher's successes. The exploratory 95% interval resamples pairs within skill.
 
@@ -14766,12 +14769,20 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Uniform individual | Intact 3.22B | 30 | 5 | 4 | 1 | 26 | -25 | -30 to -19 |
 | Fresh | Uniform joint | Intact 3.22B | 30 | 12 | 12 | 0 | 18 | -18 | -22 to -14 |
 | Fresh | Joint 2.69B | Intact 3.22B | 30 | 21 | 20 | 1 | 10 | -9 | -14 to -4 |
+| Fresh | Decision 2.39B | Intact 3.22B | 30 | 7 | 7 | 0 | 23 | -23 | -28 to -18 |
 | Fresh | Uniform individual | Unfitted 2.69B | 21 | 5 | 4 | 1 | 17 | -16 | -21 to -10 |
 | Fresh | Uniform joint | Unfitted 2.69B | 21 | 12 | 11 | 1 | 10 | -9 | -14 to -4 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 21 | 21 | 15 | 6 | 6 | 0 | -6 to +6 |
 | Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
+| Fresh | Decision 2.39B | Uniform individual | 5 | 7 | 3 | 4 | 2 | 2 | -2 to +6 |
+| Fresh | Decision 2.39B | Uniform joint | 12 | 7 | 4 | 3 | 8 | -5 | -11 to +0 |
 | Fresh | Uniform joint | Uniform scrambled | 9 | 12 | 7 | 5 | 2 | 3 | -1 to +7 |
 | Fresh | Uniform joint | Joint 2.69B | 21 | 12 | 10 | 2 | 11 | -9 | -14 to -4 |
+| Fresh | Uniform joint | Scrambled 2.69B | 20 | 12 | 11 | 1 | 9 | -8 | -13 to -3 |
+| Fresh | Joint 2.69B | Scrambled 2.69B | 20 | 21 | 15 | 6 | 5 | 1 | -5 to +6 |
+| Fresh | Uniform joint | Decision 2.39B | 7 | 12 | 4 | 8 | 3 | 5 | +0 to +11 |
+| Fresh | Uniform joint | Earlier 2.39B | 10 | 12 | 6 | 6 | 4 | 2 | -3 to +7 |
+| Fresh | Decision 2.39B | Earlier 2.39B | 10 | 7 | 5 | 2 | 5 | -3 | -8 to +2 |
 
 For each teacher pair that the reference solved and the candidate lost, we checked both candidate answers. Reaching the thinking limit still leaves space for a final answer. The last column can overlap with completed replies. Game turns are excluded.
 
@@ -14781,8 +14792,14 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform individual | Intact 3.22B | 24 | 48 | 48 | 9 | 33 |
 | Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Decision 2.39B | Earlier 2.39B | 5 | 10 | 10 | 4 | 6 |
+| Fresh | Decision 2.39B | Uniform joint | 8 | 16 | 16 | 4 | 7 |
+| Fresh | Decision 2.39B | Uniform individual | 2 | 4 | 4 | 2 | 2 |
+| Fresh | Decision 2.39B | Intact 3.22B | 23 | 46 | 46 | 11 | 32 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 6 | 12 | 12 | 3 | 7 |
+| Fresh | Joint 2.69B | Scrambled 2.69B | 5 | 10 | 10 | 3 | 5 |
 | Fresh | Joint 2.69B | Intact 3.22B | 10 | 20 | 20 | 4 | 11 |
+| Fresh | Scrambled 2.69B | Unfitted 2.69B | 3 | 6 | 6 | 2 | 6 |
 | Fresh | Uniform individual | Unfitted 2.69B | 17 | 34 | 34 | 7 | 18 |
 | Fresh | Uniform individual | Intact 3.22B | 26 | 52 | 52 | 9 | 34 |
 | Fresh | Uniform joint | Uniform individual | 1 | 2 | 2 | 0 | 2 |
@@ -14796,8 +14813,14 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform individual | Intact 3.22B | 12 | 0 | 0 | 10 | 2 |
 | Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
+| Fresh | Decision 2.39B | Earlier 2.39B | 12 | 0 | 1 | 0 | 11 |
+| Fresh | Decision 2.39B | Uniform joint | 12 | 0 | 1 | 1 | 10 |
+| Fresh | Decision 2.39B | Uniform individual | 12 | 0 | 1 | 1 | 10 |
+| Fresh | Decision 2.39B | Intact 3.22B | 12 | 1 | 0 | 10 | 1 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 12 | 0 | 2 | 0 | 10 |
+| Fresh | Joint 2.69B | Scrambled 2.69B | 12 | 1 | 1 | 2 | 8 |
 | Fresh | Joint 2.69B | Intact 3.22B | 12 | 1 | 1 | 10 | 0 |
+| Fresh | Scrambled 2.69B | Unfitted 2.69B | 12 | 0 | 3 | 0 | 9 |
 | Fresh | Uniform individual | Unfitted 2.69B | 12 | 0 | 1 | 0 | 11 |
 | Fresh | Uniform individual | Intact 3.22B | 12 | 1 | 0 | 10 | 1 |
 | Fresh | Uniform joint | Uniform individual | 12 | 0 | 1 | 1 | 10 |
@@ -14839,6 +14862,12 @@ From No first to Wins, each game counts once. No second means the model complete
 | Fresh | Uniform scrambled | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
 | Fresh | Joint 2.69B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 1 |
 | Fresh | Joint 2.69B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 1 |
+| Fresh | Scrambled 2.69B | 1 | 6 | 3 | 2 | 0 | 0 | 4 | 0 | 1 | 0 | 1 | 0 |
+| Fresh | Scrambled 2.69B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 |
+| Fresh | Decision 2.39B | 1 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 2 | 1 |
+| Fresh | Decision 2.39B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 |
+| Fresh | Earlier 2.39B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 | 0 |
+| Fresh | Earlier 2.39B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 3 | 1 | 0 |
 
 ### Do the compressed students make the same puzzle mistakes?
 
@@ -14862,6 +14891,9 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Uniform joint | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 2 | 0 | 1 | 0 | 0 |
 | Fresh | Uniform scrambled | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 0 | 1 | 0 | 0 | 0 |
 | Fresh | Joint 2.69B | 16 | 1 | 14 | 6.00 | 10 | 8 | 12 | 10 | 2 | 2 | 1 | 1 |
+| Fresh | Scrambled 2.69B | 16 | 0 | 16 | 6.00 | 10 | 10 | 12 | 9 | 1 | 1 | 1 | 3 |
+| Fresh | Decision 2.39B | 16 | 0 | 13 | 6.00 | 10 | 7 | 12 | 3 | 2 | 2 | 1 | 0 |
+| Fresh | Earlier 2.39B | 16 | 0 | 15 | 6.00 | 10 | 10 | 12 | 3 | 1 | 0 | 0 | 0 |
 
 ### Which reasoning skills survived the channel edits?
 
@@ -14965,6 +14997,27 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Joint 2.69B | logic | 8 | 0 | 8 |
 | Fresh | Joint 2.69B | riddle | 8 | 0 | 8 |
 | Fresh | Joint 2.69B | rule | 1 | 1 | 0 |
+| Fresh | Scrambled 2.69B | balance | 7 | 6 | 1 |
+| Fresh | Scrambled 2.69B | order | 8 | 1 | 7 |
+| Fresh | Scrambled 2.69B | grid | 8 | 8 | 0 |
+| Fresh | Scrambled 2.69B | evidence | 8 | 4 | 4 |
+| Fresh | Scrambled 2.69B | logic | 8 | 0 | 8 |
+| Fresh | Scrambled 2.69B | riddle | 8 | 0 | 8 |
+| Fresh | Scrambled 2.69B | rule | 1 | 1 | 0 |
+| Fresh | Decision 2.39B | balance | 7 | 3 | 4 |
+| Fresh | Decision 2.39B | order | 8 | 0 | 8 |
+| Fresh | Decision 2.39B | grid | 8 | 4 | 4 |
+| Fresh | Decision 2.39B | evidence | 8 | 0 | 8 |
+| Fresh | Decision 2.39B | logic | 8 | 0 | 8 |
+| Fresh | Decision 2.39B | riddle | 8 | 0 | 8 |
+| Fresh | Decision 2.39B | rule | 1 | 0 | 1 |
+| Fresh | Earlier 2.39B | balance | 7 | 3 | 4 |
+| Fresh | Earlier 2.39B | order | 8 | 1 | 7 |
+| Fresh | Earlier 2.39B | grid | 8 | 5 | 3 |
+| Fresh | Earlier 2.39B | evidence | 8 | 1 | 7 |
+| Fresh | Earlier 2.39B | logic | 8 | 0 | 8 |
+| Fresh | Earlier 2.39B | riddle | 8 | 0 | 8 |
+| Fresh | Earlier 2.39B | rule | 1 | 0 | 1 |
 
 ### Can the smaller physical files still use tools?
 
@@ -15042,6 +15095,10 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Joint 2.69B | Read | 17 | 18 | 17 | 1 | 3.7 | 3,407.9 |
 | 24 | First | Scrambled 2.69B | Search | 0 | 27 | 0 | 27 | 3.7 | 3,407.9 |
 | 24 | First | Scrambled 2.69B | Read | 17 | 18 | 17 | 1 | 3.7 | 3,407.9 |
+| 24 | First | Decision 2.39B | Search | 0 | 27 | 0 | 27 | 3.1 | 3,251.2 |
+| 24 | First | Decision 2.39B | Read | 11 | 18 | 11 | 7 | 3.1 | 3,251.2 |
+| 24 | First | Earlier 2.39B | Search | 0 | 27 | 0 | 27 | 3.1 | 3,251.2 |
+| 24 | First | Earlier 2.39B | Read | 11 | 18 | 11 | 7 | 3.1 | 3,251.2 |
 | 24 | Second | 120B teacher | Search | 20 | 20 | 20 | 0 | – | – |
 | 24 | Second | 120B teacher | Read | 15 | 15 | 15 | 0 | – | – |
 | 24 | Second | Intact 3.22B | Search | 28 | 20 | 10 | 10 | – | – |
@@ -15112,6 +15169,10 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Joint 2.69B | Read | 18 | 15 | 15 | 0 | 5.7 | 3,407.9 |
 | 24 | Second | Scrambled 2.69B | Search | 9 | 20 | 7 | 13 | 5.8 | 3,407.9 |
 | 24 | Second | Scrambled 2.69B | Read | 16 | 15 | 13 | 2 | 5.8 | 3,407.9 |
+| 24 | Second | Decision 2.39B | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Decision 2.39B | Read | 12 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Earlier 2.39B | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Earlier 2.39B | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
 
 For the direct weight edits, the next three columns count successful searches by the evidence that had to be retrieved. Both sources requires a database request followed by a web request. A pair requires correct searches for both comparison directions with the same exhibit and evidence. Shared pairs also succeeded in both directions for the teacher.
 
@@ -15134,6 +15195,8 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Conditional gain | 0 | 0 | 8 | 0 | 0 |
 | 24 | First | Common gain | 0 | 0 | 13 | 0 | 0 |
 | 24 | First | Shuffled gain | 0 | 0 | 8 | 0 | 0 |
+| 24 | First | Decision 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | 120B teacher | 0 | 18 | 2 | 5 | 5 |
 | 24 | Second | Card conditional | 0 | 10 | 3 | 1 | 0 |
 | 24 | Second | Card common | 0 | 12 | 0 | 1 | 0 |
@@ -15151,6 +15214,8 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | Second | Conditional gain | 0 | 10 | 4 | 0 | 0 |
 | 24 | Second | Common gain | 0 | 10 | 3 | 1 | 0 |
 | 24 | Second | Shuffled gain | 0 | 9 | 3 | 1 | 0 |
+| 24 | Second | Decision 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 |
 
 The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the right card paired with either an unrelated month or the correct measurement.
 
@@ -15185,6 +15250,8 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Shuffled gain | 19 | 17 | 0 | 5 | 21 | 23 |
 | 24 | Joint 2.69B | 20 | 16 | 4 | 0 | 0 | 0 |
 | 24 | Scrambled 2.69B | 24 | 14 | 0 | 0 | 0 | 0 |
+| 24 | Decision 2.39B | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Earlier 2.39B | 0 | 0 | 24 | 0 | 0 | 0 |
 
 Among those 24 card cases, the following rows condition on a valid first call for the correct month. Shared calls count the same requests made by the teacher. We divide the next actions into another lookup, an invalid or unfinished reply, YES and NO. Copied requires a verdict with both the correct card number and returned value. Correct also requires the right comparison. Shared wins also succeeded for the teacher. No parser changes apply.
 
@@ -15207,6 +15274,8 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | Card conditional | 13 | 11 | 0 | 0 | 12 | 1 | 13 | 8 | 3 |
 | 24 | Card common | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 | 24 | Card shuffled | 17 | 14 | 0 | 0 | 16 | 1 | 16 | 9 | 4 |
+| 24 | Decision 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 We matched 24 requests for the same card by adding one observation from an unrelated month. Removing that line must restore the original prompt exactly. Both prompts require the same valid WEB command. Lost and gained count changes in correct initial requests. Of the losses, Answered counts immediate verdicts. Copied counts those verdicts that used the requested card number and the unrelated observation's value. These figures are diagnostic and carry no search credit.
 
@@ -15229,6 +15298,8 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | Card conditional | 13 | 15 | 10 | 3 | 5 | 3 | 3 |
 | 24 | Card common | 18 | 16 | 15 | 3 | 1 | 3 | 3 |
 | 24 | Card shuffled | 17 | 14 | 12 | 5 | 2 | 5 | 5 |
+| 24 | Decision 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
 
 The next table follows those extra-observation prompts after a correct request. Copied requires both the requested card number and the newly returned value. Correct includes the verdict. More lookups fail the shortest-search test.
@@ -15252,11 +15323,16 @@ The next table follows those extra-observation prompts after a correct request. 
 | 24 | Card conditional | 15 | 2 | 7 | 4 | 4 | 0 | 4 | 2 | 0 |
 | 24 | Card common | 16 | 2 | 9 | 4 | 3 | 0 | 3 | 2 | 0 |
 | 24 | Card shuffled | 14 | 1 | 7 | 5 | 2 | 0 | 2 | 1 | 0 |
+| 24 | Decision 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | Decision 2.39B | Earlier 2.39B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Decision 2.39B | Uniform joint | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Decision 2.39B | Uniform individual | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Card conditional | Common gain | 27 | 5 | 0 | 2 | 20 |
 | 24 | First | Search | Card conditional | Card common | 27 | 0 | 5 | 0 | 22 |
 | 24 | First | Search | Card conditional | Card shuffled | 27 | 3 | 2 | 0 | 22 |
@@ -15306,6 +15382,9 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | Decision 2.39B | Earlier 2.39B | 18 | 11 | 0 | 0 | 7 |
+| 24 | First | Read | Decision 2.39B | Uniform joint | 18 | 11 | 0 | 0 | 7 |
+| 24 | First | Read | Decision 2.39B | Uniform individual | 18 | 11 | 0 | 3 | 4 |
 | 24 | First | Read | Card conditional | Common gain | 18 | 7 | 1 | 0 | 10 |
 | 24 | First | Read | Card conditional | Card common | 18 | 7 | 1 | 0 | 10 |
 | 24 | First | Read | Card conditional | Card shuffled | 18 | 8 | 0 | 0 | 10 |
@@ -15355,6 +15434,9 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | Decision 2.39B | Earlier 2.39B | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Decision 2.39B | Uniform joint | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Decision 2.39B | Uniform individual | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Card conditional | Common gain | 20 | 3 | 0 | 1 | 16 |
 | 24 | Second | Search | Card conditional | Card common | 20 | 3 | 0 | 2 | 15 |
 | 24 | Second | Search | Card conditional | Card shuffled | 20 | 3 | 0 | 1 | 16 |
@@ -15404,6 +15486,9 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | Decision 2.39B | Earlier 2.39B | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Decision 2.39B | Uniform joint | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Decision 2.39B | Uniform individual | 15 | 10 | 0 | 0 | 5 |
 | 24 | Second | Read | Card conditional | Common gain | 15 | 9 | 0 | 0 | 6 |
 | 24 | Second | Read | Card conditional | Card common | 15 | 9 | 0 | 0 | 6 |
 | 24 | Second | Read | Card conditional | Card shuffled | 15 | 9 | 0 | 0 | 6 |

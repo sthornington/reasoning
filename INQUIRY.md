@@ -390,7 +390,15 @@ On 32 separate pairs we measured how faithfully each packed file preserved the i
 | Matched differences | 23 | 4.27% | +1.61% to +7.31% |
 | Mismatched differences | 21 | 3.10% | +0.61% to +5.70% |
 
-The final 16 tokens can supply information unavailable at the earlier position. The result supports the choice of where to sample the model. It leaves open whether the edited model can reason, play and search better. Earlier comparisons at 2.39B and 2.69B show why the internal measure alone is insufficient.
+**The predicted reasoning gain failed to appear on Fresh.** The final 16 tokens can supply information unavailable at the earlier position. Protecting that later state lowered internal error but retained fewer of the 120B teacher’s successes. It gained two teacher pairs and lost five compared with the earlier positions. The exploratory interval for the net change ranges from −8 to +2 pairs. All five lost pairs received complete replies on both sides. The failures cannot be explained by missing final answers.
+
+| 2.39B file | Teacher pairs kept /48 | Games won /12 | Short searches /192 | Reading /48 | Batched reasoning and games in seconds |
+|---|---:|---:|---:|---:|---:|
+| Decision positions | 7 | 1 | 0 | 23 | 165.1 |
+| 16 tokens earlier | 10 | 0 | 0 | 22 | 155.2 |
+| Ordinary joint | 12 | 1 | 0 | 22 | 171.4 |
+
+All three files used 3,251.2 MiB of server buffers. The [reasoning and game trials](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) allowed 768 tokens per turn. The [separate tool trials](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) allowed 24. The file with the lowest internal error retained the fewest teacher pairs of these three.
 
 ### Does changing the width change the ranking result?
 
@@ -431,6 +439,8 @@ The [per-skill comparison](reports/cognition.md#which-reasoning-skills-survived-
 | Joint 2.69B | 0 | 2 | 8 | 2 |
 
 Individual's five failed second moves came from three distinct prompts in one button set. The model sees the requested order only after both tests. Several games can present the same second question. The small change in strict wins leaves the advantage in interactive play uncertain.
+
+The sign-scrambled 2.69B control retained 20 teacher pairs and won three games. Joint selection gained six and lost five relative to this control. The estimated interval for the net change was −5 to +6 pairs. None of the three files demonstrated a dependable advantage on both reasoning and games.
 
 ### Which reasoning decisions survived at 2.39B?
 
