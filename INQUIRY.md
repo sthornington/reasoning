@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. The new model won six of 24 games and failed all 120 independent searches at 24 tokens per turn.
+At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. With the same channels, refitting raised the score on a smaller reasoning test from 17 to 21 teacher matches but reduced successful short searches from 15 to zero.
 
-On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-cut) the individual ranking kept 21 of 31 teacher reasoning successes, compared with eight for the block cut. The [broader test](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) shows where the gains came from. We are testing the contribution of each change separately. Both tests used familiar development questions. We [froze a new test](ACTIVATIONS.md#will-the-channel-selection-advantage-repeat-on-new-questions) before running the teacher or students.
+On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-cut) the individual ranking with refitting kept 21 of 31 teacher reasoning successes, compared with eight for the block cut and just one for the 2.08B individual fit. The [broader test](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) shows where the gains came from. Both tests used familiar development questions. We [froze a new test](ACTIVATIONS.md#will-the-channel-selection-advantage-repeat-on-new-questions) before running the teacher or students.
 
 ## What can we repeat across students and teachers?
 
@@ -138,10 +138,13 @@ One layer deserves a separate test. At 2.08B, layer 13 had a slightly negative d
 | 2.69B chosen four | 28 | 8 | 8 | 3 | 3 |
 | 2.69B quiet four | 33 | 11 | 11 | 4 | 1 |
 | 2.69B block cut with earlier full refit | 26 | 9 | 9 | 3 | 2 |
+| 2.69B block cut with matched refit | 26 | 8 | 8 | 2 | 2 |
+| 2.69B individual energy without refit | 42 | 18 | 17 | 11 | 2 |
 | 2.69B individual energy with full refit | 50 | 22 | 21 | 14 | 1 |
 | 2.08B cut | 7 | 0 | 0 | – | – |
 | 2.08B chosen four | 4 | 0 | 0 | 0 | 0 |
 | 2.08B quiet four | 7 | 0 | 0 | 0 | 0 |
+| 2.08B individual energy with full refit | 12 | 1 | 1 | 1 | 0 |
 
 The intact student solved the one pair the teacher missed. Compression cost 19 of its 26 teacher matches and gained one teacher success the intact student had missed. The four selected edits recovered three of those 19. The edits cost one ordering and two grid decisions. The descriptive 95% interval for the net change against the cut runs from −4 to +5 pairs.
 
@@ -201,6 +204,8 @@ The [individual ranking with a full refit](reports/cognition.md#does-a-better-re
 
 Refitting the earlier block cut raised its score from eight to nine teacher matches. Compared with that refit the individual file kept seven of the same successes, gained 14 and lost two. The net gain was 12 pairs, with a descriptive 95% interval from +5 to +18. The two fits differ in how they stabilize the regression and round the fitted weights. The [matched comparison](reports/cognition.md#how-much-did-channel-selection-and-refitting-each-contribute) controls both details.
 
+**With identical refitting and rounding, individual selection kept 21 teacher matches and block selection kept eight.** Individual selection replaced 36,843 of the 159,744 channels chosen by block selection across the 26 layers. The individual selection gained 14 matches and lost one. Its net gain of 13 has a descriptive 95% interval from +8 to +18 pairs. The individual selection also lost all seven short searches the matched block fit completed. This isolates the choice of channels for a fixed fitting procedure on these development tasks. It leaves open whether the effect repeats on new questions and at different widths.
+
 | Skill | Teacher /8 | Intact matches | Block cut matches | Individual matches |
 |---|---:|---:|---:|---:|
 | Balance | 7 | 7 | 0 | 4 |
@@ -216,9 +221,28 @@ Holding the inputs to each layer fixed, the output fit reduced normalized error 
 |---|---:|---:|---:|---:|
 | Block cut | 1.34704 | 1 | 0 | 8 |
 | Block cut with full refit | 1.26902 | 6 | 4 | 12 |
+| Block cut with matched refit | 1.26861 | 7 | 5 | 13 |
+| Individual energy without refit | 1.36456 | 15 | 12 | 17 |
 | Individual energy with full refit | 1.38126 | 0 | 0 | 15 |
 
-At 24 tokens per turn the individual ranking made no valid initial search call. It tried to answer immediately 65 times and produced 55 invalid actions. On reading it kept 12 of the teacher's 15 successes. It used 3,407.9 MiB of reported buffers and took 5.5 seconds of batched inference on this catalog.
+**Refitting the same channels gained four reasoning pairs and lost all 15 successful short searches.** Every one of the 159,744 channel choices and the size of the resulting file stayed fixed. Both versions used the same Q3 encoder. The fitted model kept all 17 of the unfitted model's teacher matches on the 32 reasoning pairs. The paired interval for the gain runs from +1 to +8. The measurements include any effect the changed weights had on quantization.
+
+At 24 tokens per turn the unfitted model opened with a web call 46 times and answered immediately 74 times. It kept 12 of the teacher's 20 search successes and all 15 of its reading successes. After refitting it made no valid initial search call, answered immediately 65 times and produced 55 invalid actions. It kept 12 of the teacher's 15 reading successes. Both used 3,407.9 MiB of reported buffers. The unfitted and fitted files took 6.1 and 5.5 seconds of batched inference respectively on this catalog.
+
+The teacher completed 117 of 120 searches at 768 tokens per turn. The intact student completed six at that budget and 28 at the short budget. Check both policies before generalizing the effect of refitting.
+
+**Keeping fewer channels with the same ranking lost almost all the benefit.** The [2.08B file](reports/cognition.md#can-a-channel-be-removed-after-its-neighbors-have-already-been-removed) kept 3,584 channels per layer, down from 6,144 at 2.69B. It matched one of the teacher's 31 successes, a grid problem. The 2.08B block cut matched none. The paired interval for that one-pair gain runs from zero to three. The individual fit completed zero of 120 short searches and four of 24 reading tasks.
+
+| Individual selection with refitting | 2.69B | 2.08B |
+|---|---:|---:|
+| Parameters | 2,692,905,984 | 2,079,489,024 |
+| File bytes | 1,572,387,744 | 1,254,497,184 |
+| Reported buffers (MiB) | 3,407.9 | 3,096.7 |
+| Teacher successes kept /31 | 21 | 1 |
+| Question tokens for 64 answers | 31,744 | 41,320 |
+| Batched seconds for 64 answers | 67.8 | 80.6 |
+
+The smaller file took longer on this workload and used 30% more question tokens. Even though the encoded fit improved local error in 17 of 26 layers at 2.08B, the complete model performed poorly. Choosing an edit on local error alone would miss the scale of the loss.
 
 ### Does individual ranking help on the broader reasoning test?
 
@@ -245,6 +269,15 @@ Each question and game turn allows up to 768 tokens. The teacher uses native sto
 | Rule induction | 3 | 1 | 1 | 2 |
 
 The first four skills accounted for 23 of the 24 net gains. The intact parent already missed 27 of 28 teacher successes on logic and riddles. Even perfect preservation of that parent would leave a large gap. Testing whether the teacher can teach those missing skills is a separate problem from preserving the student's existing skills through compression.
+
+### What did the intact student get wrong?
+
+Two [patterns in the wrong answers](reports/cognition.md#which-wrong-rules-recur-before-compression) recurred on the second development set. We counted individual questions within pairs solved by the teacher.
+
+* **Exactly one true statement.** The intact student picked the name satisfying the most statements on 22 of 28 questions, including ties. A uniform choice among the four names would give 8.75 such answers on average. On the second set the same pattern occurred on 10 of 14 questions. The student gave the correct name once across both sets.
+* **Letter placement.** The riddles give the head, tail and middle clues in that order. When the last two letters differed, the student gave exactly the three letters in clue order 17 times in 24 questions and six times in ten on the second set. It placed all three letters correctly four times and zero times respectively.
+
+The [next test](ACTIVATIONS.md#which-wrong-rules-recur-before-compression) predicts these behaviors on new questions. To locate the cause we can change which name satisfies the most statements or reorder the clues while keeping the correct answer fixed.
 
 ### Does the model need to learn every token of the command?
 

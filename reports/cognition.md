@@ -11619,6 +11619,9 @@ Kept and Missed refer to the same teacher successes. Gained and Lost compare the
 | 2.08B, Four selected refits | 4 | 0 | 0 | 31 | 0 | 0 | 3,096.7 | 93.2 |
 | 2.08B, Four quiet refits | 7 | 0 | 0 | 31 | 0 | 0 | 3,096.7 | 47.2 |
 | 2.69B, Individual energy | 50 | 22 | 21 | 10 | 14 | 1 | 3,407.9 | 67.8 |
+| 2.69B, Individual energy without refit | 42 | 18 | 17 | 14 | 11 | 2 | 3,407.9 | 80.3 |
+| 2.69B, Block matched refit | 26 | 8 | 8 | 23 | 2 | 2 | 3,407.9 | 79.7 |
+| 2.08B, Individual energy | 12 | 1 | 1 | 30 | 1 | 0 | 3,096.7 | 80.6 |
 
 Charged tokens sum the output budget used on all 64 questions, including any inserted closing tokens. Closed means the student ended its own work field. Early means it stopped without closing. Limit means work reached the 741-token cap. Both early stops and capped responses receive a forced close and up to 24 final tokens. Finished includes completed wrong answers. The teacher uses its native stopping rule and a different tokenizer.
 
@@ -11634,6 +11637,9 @@ Charged tokens sum the output budget used on all 64 questions, including any ins
 | 2.08B, Four selected refits | 36186 | 9 | 8 | 47 | 57 |
 | 2.08B, Four quiet refits | 18754 | 16 | 27 | 21 | 60 |
 | 2.69B, Individual energy | 31744 | 39 | 0 | 25 | 64 |
+| 2.69B, Individual energy without refit | 31813 | 39 | 0 | 25 | 64 |
+| 2.69B, Block matched refit | 39104 | 23 | 0 | 41 | 64 |
+| 2.08B, Individual energy | 41320 | 8 | 2 | 54 | 64 |
 
 | File | Skill | Teacher /8 | Solved /8 | Kept | Lost |
 |---|---|---:|---:|---:|---:|
@@ -11677,6 +11683,18 @@ Charged tokens sum the output budget used on all 64 questions, including any ins
 | 2.69B, Individual energy | order | 8 | 4 | 4 | 0 |
 | 2.69B, Individual energy | grid | 8 | 7 | 7 | 1 |
 | 2.69B, Individual energy | evidence | 8 | 6 | 6 | 0 |
+| 2.69B, Individual energy without refit | balance | 7 | 5 | 4 | 0 |
+| 2.69B, Individual energy without refit | order | 8 | 2 | 2 | 1 |
+| 2.69B, Individual energy without refit | grid | 8 | 6 | 6 | 1 |
+| 2.69B, Individual energy without refit | evidence | 8 | 5 | 5 | 0 |
+| 2.69B, Block matched refit | balance | 7 | 0 | 0 | 0 |
+| 2.69B, Block matched refit | order | 8 | 1 | 1 | 1 |
+| 2.69B, Block matched refit | grid | 8 | 7 | 7 | 1 |
+| 2.69B, Block matched refit | evidence | 8 | 0 | 0 | 0 |
+| 2.08B, Individual energy | balance | 7 | 0 | 0 | 0 |
+| 2.08B, Individual energy | order | 8 | 0 | 0 | 0 |
+| 2.08B, Individual energy | grid | 8 | 1 | 1 | 0 |
+| 2.08B, Individual energy | evidence | 8 | 0 | 0 | 0 |
 
 These counts track only 120B successes. Original counts matches with the intact 3.22B student. Cut losses are those the local cut missed. Recovered counts cut losses regained by the edit. New counts gains over both the intact student and cut. Still missing counts all original matches absent from the final file. Beyond original counts every final match the intact student missed. Net compares the final file with its cut. The descriptive interval uses paired bootstrap probabilities within each skill on the teacher successes.
 
@@ -11690,6 +11708,9 @@ These counts track only 120B successes. Original counts matches with the intact 
 | 2.08B, Four selected refits | 26 | 26 | 0 | 0 | 26 | 0 | 0 | +0 to +0 |
 | 2.08B, Four quiet refits | 26 | 26 | 0 | 0 | 26 | 0 | 0 | +0 to +0 |
 | 2.69B, Individual energy | 26 | 19 | 13 | 1 | 6 | 1 | 13 | +8 to +18 |
+| 2.69B, Individual energy without refit | 26 | 19 | 10 | 1 | 10 | 1 | 9 | +4 to +14 |
+| 2.69B, Block matched refit | 26 | 19 | 2 | 0 | 19 | 1 | 0 | -4 to +4 |
+| 2.08B, Individual energy | 26 | 26 | 1 | 0 | 25 | 0 | 1 | +0 to +3 |
 
 The direct comparison counts only pairs solved by the teacher. Both counts successes shared by both edits. Shared gains were missed by the cut, and shared losses were solved by the cut. Net and its descriptive paired interval compare the selected edit with the quiet edit.
 
@@ -11714,6 +11735,12 @@ The last table separates the teacher successes by whether an edit reduced the sq
 | 2.08B, Four quiet refits | Equal or higher | 18 | 0/18 | – |
 | 2.69B, Individual energy | Lower | 14 | 8/11 | 1/3 |
 | 2.69B, Individual energy | Equal or higher | 17 | 6/12 | 0/5 |
+| 2.69B, Individual energy without refit | Lower | 16 | 7/15 | 0/1 |
+| 2.69B, Individual energy without refit | Equal or higher | 15 | 4/8 | 2/7 |
+| 2.69B, Block matched refit | Lower | 27 | 2/19 | 2/8 |
+| 2.69B, Block matched refit | Equal or higher | 4 | 0/4 | – |
+| 2.08B, Individual energy | Lower | 6 | 0/6 | – |
+| 2.08B, Individual energy | Equal or higher | 25 | 1/25 | – |
 
 ### Does the activation exchange rule transfer to separately trained students?
 
@@ -11871,19 +11898,35 @@ As an exploratory sensitivity check we drop one test pair at a time and recomput
 
 Each [individual ranking](ACTIVATIONS.md#can-a-channel-be-removed-after-its-neighbors-have-already-been-removed) starts from the same 3.22B file. Energy ranks activation energy times output weight energy. Deletion cost estimates the loss after optimally adjusting the remaining columns. Repeated deletion cost recalculates the ranking after dropping 160 channels and again after every further 256. Calibration uses 2,176 positions. The two block controls use the original local cut and its full refit.
 
-The first three errors pool the squared local differences from the intact feed-forward outputs at the last prompt token across all 26 layers, divide by intact output energy and take the square root. They use intact inputs. The last two measure the change in the final hidden state between premises after all layers are narrowed. Lower is better. All five measurements use 32 pairs from the [decision test](reports/cognition.md#does-a-better-response-to-the-premise-predict-which-answers-survive). Each reloaded individual edit had to reproduce a wide-model activation intervention and pass rollback.
+The first three errors pool the squared local differences from the intact feed-forward outputs at the last prompt token across all 26 layers, divide by intact output energy and take the square root. They use intact inputs. The last two measure the change in the final hidden state between premises after all layers are narrowed. For controls without a refit, the fit columns use the original surviving weights before re-encoding. Lower is better. All five measurements use 32 pairs from the [decision test](reports/cognition.md#does-a-better-response-to-the-premise-predict-which-answers-survive). Each reloaded individual edit had to reproduce a wide-model activation intervention and pass rollback.
 
 | File | Parameters | Bytes | Local cut | Local fit | Local packed | Premise fit | Premise packed |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 2.69B, local only | 2,692,905,984 | 1,572,387,744 | – | – | – | – | 1.34704 |
 | 2.69B, fit on intact states | 2,692,905,984 | 1,572,387,744 | – | – | – | – | 1.26902 |
 | 2.69B, Individual energy | 2,692,905,984 | 1,572,387,744 | 0.27565 | 0.26341 | 0.27886 | 1.34357 | 1.38126 |
+| 2.69B, Individual energy without refit | 2,692,905,984 | 1,572,387,744 | 0.27565 | 0.27565 | 0.28675 | 1.39401 | 1.36456 |
+| 2.69B, Block matched refit | 2,692,905,984 | 1,572,387,744 | 0.31978 | 0.30692 | 0.31573 | 1.22129 | 1.26861 |
+| 2.08B, local only | 2,079,489,024 | 1,254,497,184 | – | – | – | – | 1.57374 |
+| 2.08B, fit on intact states | 2,079,489,024 | 1,254,497,184 | – | – | – | – | 2.09245 |
+| 2.08B, Individual energy | 2,079,489,024 | 1,254,497,184 | 0.48920 | 0.44236 | 0.45503 | 2.05123 | 1.87255 |
 
 Fit wins and packed wins count layers with lower local error than the same surviving channels before fitting. Worse counts layers where packing increased local error over the fit. Pair wins and reduction compare the final premise response after packing with the same fitted model before packing. A negative reduction means packing made the error larger. The descriptive interval uses 2,000 paired resamples within skill and difficulty.
 
 | File | Fit wins /26 | Packed wins /26 | Worse /26 | Pair wins /32 | Reduction | 95% interval |
 |---|---:|---:|---:|---:|---:|---|
 | 2.69B, Individual energy | 23 | 9 | 26 | 11 | -0.03768 | -0.07701 to -0.00344 |
+| 2.69B, Individual energy without refit | 0 | 0 | 26 | 20 | +0.02946 | +0.00565 to +0.05255 |
+| 2.69B, Block matched refit | 21 | 15 | 26 | 5 | -0.04732 | -0.10630 to -0.00548 |
+| 2.08B, Individual energy | 23 | 17 | 26 | 18 | +0.17867 | +0.02248 to +0.34214 |
+
+Replacements count retained channels in the first file absent from the second, summed across layers.
+
+| Width | First | Second | Replacements | Kept per file | Layers changed /26 |
+|---|---|---|---:|---:|---:|
+| 2.69B | Individual energy | Individual energy without refit | 0 | 159744 | 0 |
+| 2.69B | Individual energy | Block matched refit | 36843 | 159744 | 26 |
+| 2.69B | Individual energy without refit | Block matched refit | 36843 | 159744 | 26 |
 
 The [unaided replication](ACTIVATIONS.md#does-the-grid-improvement-survive-a-second-panel) uses 112 pairs and 24 games on Main, then 56 pairs and 12 games on Repeat. Each question has a 768-token limit. The student reserves space for a final answer. The teacher uses its native stopping rule. Singles and pairs count all correct answers. Kept requires matching the same 120B successes, 95 on Main and 48 on Repeat. Changes compare those successes with the original cut. The descriptive 95% interval uses exact paired bootstrap probabilities within each skill. Grid and Other split the teacher successes retained. Games counts wins separately.
 
@@ -11907,9 +11950,15 @@ The independent search catalog uses the same evidence and tool budget for each c
 | 24 | 2.69B, local only | 11 | 0 | 109 | 0 | 0 | 1 | 1 | 0 | 8 |
 | 24 | 2.69B, fit on intact states | 28 | 0 | 92 | 0 | 0 | 6 | 6 | 0 | 12 |
 | 24 | 2.69B, Individual energy | 0 | 0 | 65 | 55 | 0 | 0 | 0 | 0 | 15 |
+| 24 | 2.69B, Individual energy without refit | 46 | 0 | 74 | 0 | 0 | 20 | 15 | 5 | 17 |
+| 24 | 2.69B, Block matched refit | 34 | 0 | 86 | 0 | 0 | 7 | 7 | 0 | 13 |
+| 24 | 2.08B, local only | 0 | 0 | 0 | 73 | 47 | 0 | 0 | 0 | 0 |
+| 24 | 2.08B, fit on intact states | 0 | 0 | 48 | 72 | 0 | 0 | 0 | 0 | 3 |
+| 24 | 2.08B, Individual energy | 0 | 0 | 35 | 85 | 0 | 0 | 0 | 0 | 4 |
 | 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
 | 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
 | 768 | 2.69B, fit on intact states | 5 | 1 | 24 | 3 | 87 | 3 | 0 | 0 | 9 |
+| 768 | 2.08B, local only | 0 | 0 | 0 | 74 | 46 | 0 | 0 | 0 | 0 |
 
 | Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -11925,6 +11974,14 @@ The independent search catalog uses the same evidence and tool budget for each c
 | Tools 24 | 2.69B, Individual energy | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
 | Tools 24 | 2.69B, Individual energy | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 1 |
 | Tools 24 | 2.69B, Individual energy | Reading | 15 | 15 | 12 | 3 | 5 | 1 | 1 |
+| Tools 24 | 2.69B, Individual energy without refit | Correct month, no observation | 17 | 20 | 15 | 2 | 15 | 0 | 0 |
+| Tools 24 | 2.69B, Individual energy without refit | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Individual energy without refit | Complete searches | 20 | 15 | 12 | 8 | 12 | 0 | 0 |
+| Tools 24 | 2.69B, Individual energy without refit | Reading | 15 | 17 | 15 | 0 | 7 | 0 | 0 |
+| Tools 24 | 2.69B, Block matched refit | Correct month, no observation | 17 | 6 | 5 | 12 | 5 | 0 | 0 |
+| Tools 24 | 2.69B, Block matched refit | Correct month, misleading | 6 | 1 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Block matched refit | Complete searches | 20 | 7 | 5 | 15 | 5 | 0 | 0 |
+| Tools 24 | 2.69B, Block matched refit | Reading | 15 | 13 | 12 | 3 | 4 | 0 | 0 |
 | Tools 768 | 2.69B, local only | Correct month, no observation | 24 | 3 | 3 | 21 | 0 | 0 | 0 |
 | Tools 768 | 2.69B, local only | Correct month, misleading | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
 | Tools 768 | 2.69B, local only | Complete searches | 117 | 0 | 0 | 117 | 0 | 0 | 0 |
@@ -11978,12 +12035,26 @@ The independent search catalog uses the same evidence and tool budget for each c
 | Repeat | 2.69B, fit on intact states | riddle | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
 | Repeat | 2.69B, fit on intact states | rule | 2 | 1 | 0 | 2 | 0 | 0 | 0 |
 | Repeat | 2.69B, fit on intact states | Games | 12 | 0 | 0 | 12 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Reading | 15 | 3 | 3 | 12 | 3 | 0 | 0 |
+| Tools 24 | 2.08B, Individual energy | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Individual energy | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Individual energy | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Individual energy | Reading | 15 | 4 | 4 | 11 | 4 | 0 | 0 |
 
 | Panel | File | Runtime buffers MiB | Total batch seconds |
 |---|---|---:|---:|
 | Tools 24 | 2.69B, local only | 3,407.9 | 5.5 |
 | Tools 24 | 2.69B, fit on intact states | 3,407.9 | 6.2 |
 | Tools 24 | 2.69B, Individual energy | 3,407.9 | 5.5 |
+| Tools 24 | 2.69B, Individual energy without refit | 3,407.9 | 6.1 |
+| Tools 24 | 2.69B, Block matched refit | 3,407.9 | 6.2 |
 | Tools 768 | 2.69B, local only | 3,407.9 | 312.2 |
 | Tools 768 | 2.69B, fit on intact states | 3,407.9 | 301.5 |
 | Main | 2.69B, local only | 3,407.9 | 334.0 |
@@ -11991,19 +12062,27 @@ The independent search catalog uses the same evidence and tool budget for each c
 | Main | 2.69B, Individual energy | 3,407.9 | 349.1 |
 | Repeat | 2.69B, local only | 3,407.9 | 172.6 |
 | Repeat | 2.69B, fit on intact states | 3,407.9 | 168.5 |
+| Tools 24 | 2.08B, local only | 3,096.7 | 8.5 |
+| Tools 24 | 2.08B, fit on intact states | 3,096.7 | 4.6 |
+| Tools 24 | 2.08B, Individual energy | 3,096.7 | 4.8 |
 
 ### How much did channel selection and refitting each contribute?
 
 The [two by two test](ACTIVATIONS.md#how-much-did-channel-selection-and-refitting-each-contribute) holds channel indices fixed within each selection when the output fit changes. The repacks encode the original surviving weights. The matched fits use identical damping and rounding. The earlier block fit differs in both details and serves as a preliminary comparison. The block cut preserves the original packed codes. Intact is the 3.22B parent for every target width.
 
-Premise has 32 pairs. Main has 112 pairs and 24 games. Repeat has 56 pairs and 12 games. Each question and game turn permits 768 tokens. Kept counts pairs solved by both the teacher and the student. Other counts student successes on teacher misses. Games require a correct legal final answer. These are development panels.
+The development panels are Premise with 32 pairs, Main with 112 pairs and 24 games, and Repeat with 56 pairs and 12 games. The [fresh test](ACTIVATIONS.md#will-the-channel-selection-advantage-repeat-on-new-questions) uses 56 new pairs and 12 games. Each question and game turn permits 768 tokens. Kept counts pairs solved by both the teacher and the student. Other counts student successes on teacher misses. Games require a correct legal final answer.
 
 | Width | Panel | File | Singles | Pairs | Teacher | Kept | Missed | Other | Games | Teacher games | Games kept |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2.69B | Premise | Intact | 59 | 27 | 31 | 26 | 5 | 1 | – | – | – |
 | 2.69B | Premise | Block cut | 24 | 8 | 31 | 8 | 23 | 0 | – | – | – |
 | 2.69B | Premise | Earlier block fit | 26 | 9 | 31 | 9 | 22 | 0 | – | – | – |
+| 2.69B | Premise | Matched block fit | 26 | 8 | 31 | 8 | 23 | 0 | – | – | – |
+| 2.69B | Premise | Individual repack | 42 | 18 | 31 | 17 | 14 | 1 | – | – | – |
 | 2.69B | Premise | Individual fit | 50 | 22 | 31 | 21 | 10 | 1 | – | – | – |
+| 2.08B | Premise | Intact | 59 | 27 | 31 | 26 | 5 | 1 | – | – | – |
+| 2.08B | Premise | Block cut | 7 | 0 | 31 | 0 | 31 | 0 | – | – | – |
+| 2.08B | Premise | Individual fit | 12 | 1 | 31 | 1 | 30 | 0 | – | – | – |
 | 2.69B | Main | Intact | 136 | 61 | 95 | 59 | 36 | 2 | 20 | 24 | 20 |
 | 2.69B | Main | Block cut | 53 | 17 | 95 | 16 | 79 | 1 | 0 | 24 | 0 |
 | 2.69B | Main | Earlier block fit | 64 | 21 | 95 | 19 | 76 | 2 | 0 | 24 | 0 |
@@ -12016,6 +12095,10 @@ From here on only the teacher's complete reasoning successes count. The gain and
 | 2.69B | Premise | Intact | Individual fit | 26 | 21 | 20 | 1 | 6 | -5 | -10 to -1 |
 | 2.69B | Premise | Block cut | Individual fit | 8 | 21 | 7 | 14 | 1 | 13 | +8 to +18 |
 | 2.69B | Premise | Earlier block fit | Individual fit | 9 | 21 | 7 | 14 | 2 | 12 | +5 to +18 |
+| 2.69B | Premise | Matched block fit | Individual fit | 8 | 21 | 7 | 14 | 1 | 13 | +8 to +18 |
+| 2.69B | Premise | Individual repack | Individual fit | 17 | 21 | 17 | 4 | 0 | 4 | +1 to +8 |
+| 2.08B | Premise | Intact | Individual fit | 26 | 1 | 1 | 0 | 25 | -25 | -29 to -21 |
+| 2.08B | Premise | Block cut | Individual fit | 0 | 1 | 0 | 1 | 0 | 1 | +0 to +3 |
 | 2.69B | Main | Intact | Individual fit | 59 | 40 | 36 | 4 | 23 | -19 | -28 to -10 |
 | 2.69B | Main | Block cut | Individual fit | 16 | 40 | 13 | 27 | 3 | 24 | +15 to +33 |
 | 2.69B | Main | Earlier block fit | Individual fit | 19 | 40 | 14 | 26 | 5 | 21 | +12 to +29 |
@@ -12028,6 +12111,10 @@ The per-skill breakdown compares the individual fit with the original block cut.
 | 2.69B | Premise | order | 8 | 6 | 2 | 4 | 4 | 2 | 0 |
 | 2.69B | Premise | grid | 8 | 7 | 6 | 7 | 1 | 2 | 1 |
 | 2.69B | Premise | evidence | 8 | 6 | 0 | 6 | 2 | 6 | 0 |
+| 2.08B | Premise | balance | 7 | 7 | 0 | 0 | 7 | 0 | 0 |
+| 2.08B | Premise | order | 8 | 6 | 0 | 0 | 8 | 0 | 0 |
+| 2.08B | Premise | grid | 8 | 7 | 0 | 1 | 7 | 1 | 0 |
+| 2.08B | Premise | evidence | 8 | 6 | 0 | 0 | 8 | 0 | 0 |
 | 2.69B | Main | balance | 16 | 16 | 2 | 10 | 6 | 8 | 0 |
 | 2.69B | Main | order | 16 | 14 | 1 | 6 | 10 | 5 | 0 |
 | 2.69B | Main | grid | 16 | 15 | 8 | 11 | 5 | 5 | 2 |
@@ -12035,6 +12122,24 @@ The per-skill breakdown compares the individual fit with the original block cut.
 | 2.69B | Main | logic | 14 | 0 | 0 | 0 | 14 | 0 | 0 |
 | 2.69B | Main | riddle | 14 | 1 | 0 | 0 | 14 | 0 | 0 |
 | 2.69B | Main | rule | 3 | 1 | 1 | 2 | 1 | 1 | 0 |
+
+### Which wrong rules recur before compression?
+
+Each row counts individual answers from pairs the teacher solved. We identified these patterns on Main and Repeat. The [predictions for Fresh](ACTIVATIONS.md#which-wrong-rules-recur-before-compression) concern the intact student. Both variants of each puzzle contribute and can be correlated.
+
+Logic asks for exactly one true statement. Name counts answers giving a listed name. Most counts choices satisfying the largest number of statements, including ties. Uniform gives the expected Most count if each answer chose uniformly among the four names. Letter questions give clues in head, tail, middle order. Distinct excludes cases where middle and tail coincide. Clue order counts exact head, tail, middle responses. All invalid responses remain in the applicable totals.
+
+| Panel | Model | Logic | Name | Correct | Most | Uniform | Distinct | Correct letters | Clue order |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Main | 120B teacher | 28 | 28 | 28 | 0 | 8.75 | 24 | 24 | 0 |
+| Main | Intact | 28 | 28 | 1 | 22 | 8.75 | 24 | 4 | 17 |
+| Main | Block cut | 28 | 28 | 0 | 21 | 8.75 | 24 | 0 | 0 |
+| Main | Earlier block fit | 28 | 28 | 0 | 20 | 8.75 | 24 | 0 | 0 |
+| Main | Individual fit | 28 | 25 | 1 | 19 | 8.75 | 24 | 3 | 7 |
+| Repeat | 120B teacher | 14 | 14 | 14 | 0 | 4.25 | 10 | 10 | 0 |
+| Repeat | Intact | 14 | 14 | 0 | 10 | 4.25 | 10 | 0 | 6 |
+| Repeat | Block cut | 14 | 14 | 1 | 9 | 4.25 | 10 | 0 | 0 |
+| Repeat | Earlier block fit | 14 | 14 | 0 | 9 | 4.25 | 10 | 0 | 0 |
 
 ### Does the projection repair transfer to separate students?
 
