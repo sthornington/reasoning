@@ -8,6 +8,7 @@ from functools import lru_cache
 import fresh_rank as fresh
 import work_repeat as repeat
 from inquiry import write
+from rule_models import FILES
 from skills_probe import Case, digest
 from width_study import read
 
@@ -41,11 +42,6 @@ TOKENS = {
     "replication": "f64c8120dc3642571f33ff403dbb9969986d544eedf58b9ed43063453afde3b4",
     "train": "4072c96011fc169039229f120d8c961b643d79208fc9a7b186126ef9aaf2452e",
     "eval": "39dc0070a6b895e8c8bd71aac7b92a27fb4349a71004d0965b907b0ed9fbcb28",
-}
-FILES = {
-    "rule-selected": "Selected sites",
-    "rule-quiet": "Quiet sites",
-    "rule-reversed": "Reversed teaching",
 }
 MODELS = {
     "teacher": "120B teacher",

@@ -10,6 +10,7 @@ import layer_trial as t
 import lift_intact as lift
 import lift_repair as repair
 import live_reserve as live
+import rule_models as rm
 import state_bridge as bridge
 import state_fit as state
 import state_mix as mix
@@ -39,6 +40,7 @@ ADAPTERS = {
 STATES = {"state-" + k: v for k, v in state.ARMS.items()}
 EDITS = {
     **cp.FILES,
+    **rm.FILES,
     **ADAPTERS,
     **STATES,
     **mix.FILES,
@@ -62,6 +64,8 @@ FILES = {
 
 
 def marker(k):
+    if k in rm.FILES:
+        return trajectory.ROOT / "rule-switch" / "reserve" / (k + ".json")
     if k not in FILES:
         raise ValueError("Unknown allocation")
     if k in cp.FILES:
@@ -96,6 +100,10 @@ def marker(k):
 
 
 def adapter_info(k):
+    if k in rm.FILES:
+        import rule_fit
+
+        return rule_fit.path(k), rule_fit.checked(k)
     if k in cp.FILES:
         return cp.path(k), cp.checked(k)
     if k not in EDITS:
@@ -126,7 +134,7 @@ def adapter_info(k):
 
 
 def adapter_base(k):
-    if k in cp.FILES:
+    if k in cp.FILES or k in rm.FILES:
         return trajectory.path(cp.BASE)
     if k not in EDITS:
         raise ValueError("Unknown adapter")
@@ -140,6 +148,8 @@ def adapter_base(k):
 
 
 def spec(k):
+    if k in rm.FILES:
+        return {**spec(cp.BASE), "role": k, "adapter": adapter_info(k)[1]["sha256"]}
     if k in cp.FILES:
         return {**spec(cp.BASE), "role": k, "adapter": cp.checked(k)["sha256"]}
     if k in trajectory.FILES:
@@ -225,7 +235,11 @@ def jobs(arms=ARMS):
             and k not in trajectory.FILES
         ):
             raise ValueError("Not an intervention")
-        if k in cp.FILES:
+        if k in rm.FILES:
+            import rule_fit
+
+            required = (rule_fit.marker(k),)
+        elif k in cp.FILES:
             required = (cp.DONE,)
         elif k in trajectory.FILES:
             required = (trajectory.receipt(k),)

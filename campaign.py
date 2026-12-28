@@ -291,6 +291,8 @@ def order_followups(early_layouts, trimmed):
     import request_stop
     import residual_lora
     import restore_web
+    import rule_direct
+    import rule_fit
     import rule_sites
     import rule_switch
     import selection_matched
@@ -1088,6 +1090,16 @@ def order_followups(early_layouts, trimmed):
                             yield rule_switch.trial("teacher")
                             yield rule_switch.trial(rule_switch.INTACT)
                             yield rule_switch.trial(rule_switch.BASE)
+                            yield rule_direct.job("teacher")
+                            for name in (rule_switch.INTACT, rule_switch.BASE):
+                                yield rule_direct.job(name)
+                            for name in rule_switch.FILES:
+                                yield rule_fit.job(name)
+                                yield rule_direct.job(name)
+                                yield from state_tools.jobs("direct", (name,))
+                                yield independent.pop("independent-direct-" + name)
+                            for name in rule_switch.FILES:
+                                yield rule_switch.trial(name)
                             for name in channel_policy.FILES:
                                 yield responses.pop("exchange-answer-" + name)
                             yield from command_starts.jobs(continue_command.FILES[1:])
@@ -1104,6 +1116,10 @@ def order_followups(early_layouts, trimmed):
                             # controls with the two other channel rankings.
                             replication = list(fresh_rank.jobs())
                             yield from replication[:5]
+                            yield from layer_reserve.jobs(rule_switch.FILES)
+                            yield from work_repeat.trials(rule_switch.FILES)
+                            for name in rule_switch.FILES:
+                                yield from ranked_tools(name)
                             for name in channel_policy.FILES:
                                 yield from ranked_tools(name)
                             yield from layer_reserve.jobs(channel_policy.FILES)
@@ -1527,6 +1543,7 @@ def order_followups(early_layouts, trimmed):
                             *rank_restore.arms("local"),
                             *trajectory_cut.FILES,
                             *channel_policy.FILES,
+                            *rule_switch.FILES,
                             *parcel_fit.ARMS,
                             *paired_stream.FILES,
                             *balanced,

@@ -29,6 +29,7 @@ FILES = {
     **t.route.axis.FILES,
     **t.trajectory.FILES,
     **t.cp.FILES,
+    **t.rm.FILES,
 }
 CONDITIONS = {
     "neither": (False, "empty", "both"),

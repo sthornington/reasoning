@@ -56,6 +56,7 @@ def report():
     import refit_work
     import request_stop
     import restore_web_report
+    import rule_report
     import selection_audit
     import selection_matched
     import stream_balance
@@ -246,6 +247,7 @@ def report():
         + command_starts.report()
         + continue_report.report()
         + channel_policy_report.report()
+        + rule_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()
