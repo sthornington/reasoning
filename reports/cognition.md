@@ -13855,6 +13855,94 @@ Dimension counts retained calibration directions. Displacement compares the roun
 | Input reflection rank four | 17 | 504 | 504 | 16.694% | 270.595% | 266.688% | 265.930% | 138.668% | 4.362% |
 | Input reflection rank four | 25 | 504 | 504 | 16.631% | 254.124% | 242.641% | 249.194% | 176.628% | 19.675% |
 
+### Does protecting tool inputs work on the 8B student?
+
+We [froze the recipe](ACTIVATIONS.md#does-input-projection-protect-a-second-student) from the 2.69B experiment and refitted the calculation adapter and protected directions on native 8B weights. Both students belong to the same model family. The layers have the same indices. Each file passed a hidden state replay and rollback check.
+
+These direct tests allow 24 tokens per reply for every model including the 120B teacher. Search requires a minimal sequence of valid calls and the correct answer. A pair needs both directions of the comparison. The puzzle reference is the short answer teacher. Its performance is well below the deliberating teacher’s. Added and Lost compare all student successes with the unedited 8B model. Recovered counts the original successes lost by the calculation adapter that this file solves. At risk counts all those original losses.
+
+| File | Task | Solved | Teacher | Teacher kept | Missed | Added | Lost | Recovered | At risk |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Unedited 8B | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
+| Unedited 8B | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Unedited 8B | Reading /24 | 0 | 15 | 0 | 15 | 0 | 0 | 0 | 0 |
+| Unedited 8B | Puzzles /96 | 15 | 23 | 14 | 9 | 0 | 0 | 15 | 15 |
+| Verified calculation | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
+| Verified calculation | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Verified calculation | Reading /24 | 2 | 15 | 1 | 14 | 2 | 0 | 0 | 0 |
+| Verified calculation | Puzzles /96 | 0 | 23 | 0 | 23 | 0 | 15 | 0 | 15 |
+| Input projection rank eight | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
+| Input projection rank eight | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Input projection rank eight | Reading /24 | 0 | 15 | 0 | 15 | 0 | 0 | 0 | 0 |
+| Input projection rank eight | Puzzles /96 | 18 | 23 | 11 | 12 | 9 | 6 | 9 | 15 |
+| Input reflection rank eight | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
+| Input reflection rank eight | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Input reflection rank eight | Reading /24 | 2 | 15 | 1 | 14 | 2 | 0 | 0 | 0 |
+| Input reflection rank eight | Puzzles /96 | 0 | 23 | 0 | 23 | 0 | 15 | 0 | 15 |
+| Input projection rank four | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
+| Input projection rank four | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Input projection rank four | Reading /24 | 0 | 15 | 0 | 15 | 0 | 0 | 0 | 0 |
+| Input projection rank four | Puzzles /96 | 16 | 23 | 10 | 13 | 7 | 6 | 9 | 15 |
+| Input reflection rank four | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
+| Input reflection rank four | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Input reflection rank four | Reading /24 | 2 | 15 | 1 | 14 | 2 | 0 | 0 | 0 |
+| Input reflection rank four | Puzzles /96 | 0 | 23 | 0 | 23 | 0 | 15 | 0 | 15 |
+
+Initial replies cover all 144 cases including the 24 reading controls. Requests count any parseable first lookup regardless of the argument. An invalid reply finished but failed the command parser. A cutoff exhausted the 24-token allowance.
+
+| File | Database | Web | Answer | Cutoff | Invalid |
+|---|---:|---:|---:|---:|---:|
+| Unedited 8B | 0 | 0 | 0 | 144 | 0 |
+| Verified calculation | 0 | 1 | 27 | 19 | 97 |
+| Input projection rank eight | 0 | 0 | 1 | 134 | 9 |
+| Input reflection rank eight | 5 | 8 | 46 | 16 | 69 |
+| Input projection rank four | 0 | 0 | 1 | 133 | 10 |
+| Input reflection rank four | 5 | 8 | 46 | 17 | 68 |
+
+Response energy relative to the original 8B adapter uses fixed independent activations before generation. Dimension counts the calibration directions.
+
+| File | Layer | Dimension | Web | Argument | Rules |
+|---|---:|---:|---:|---:|---:|
+| Input projection rank eight | 4 | 504 | 0.008% | 0.206% | 2.592% |
+| Input reflection rank eight | 4 | 504 | 352.380% | 345.886% | 307.176% |
+| Input projection rank four | 4 | 504 | 0.008% | 0.194% | 2.499% |
+| Input reflection rank four | 4 | 504 | 351.435% | 345.219% | 306.198% |
+| Input projection rank eight | 7 | 504 | 0.006% | 0.035% | 14.518% |
+| Input reflection rank eight | 7 | 504 | 282.691% | 289.613% | 184.271% |
+| Input projection rank four | 7 | 504 | 0.006% | 0.033% | 14.494% |
+| Input reflection rank four | 7 | 504 | 282.525% | 289.394% | 184.172% |
+| Input projection rank eight | 17 | 504 | 0.055% | 0.048% | 18.504% |
+| Input reflection rank eight | 17 | 504 | 297.093% | 296.566% | 175.111% |
+| Input projection rank four | 17 | 504 | 0.055% | 0.048% | 18.500% |
+| Input reflection rank four | 17 | 504 | 297.066% | 296.539% | 175.098% |
+| Input projection rank eight | 25 | 504 | 0.207% | 0.032% | 36.305% |
+| Input reflection rank eight | 25 | 504 | 305.524% | 312.352% | 141.430% |
+| Input projection rank four | 25 | 504 | 0.207% | 0.032% | 36.305% |
+| Input reflection rank four | 25 | 504 | 305.521% | 312.349% | 141.429% |
+
+All variants share the native BF16 checkpoint. Timing excludes loading. Tool time includes checking the evidence service. Memory is the peak PyTorch allocation during evaluation. It includes the shared model and the set of adapters held for the comparison.
+
+| File | Added bytes | Tool seconds | Puzzle seconds | Peak GiB |
+|---|---:|---:|---:|---:|
+| Unedited 8B | 0 | 23.2 | 10.9 | 18.06 |
+| Verified calculation | 1,180,264 | 24.6 | 10.9 | 18.06 |
+| Input projection rank eight | 1,180,264 | 22.9 | 10.9 | 18.06 |
+| Input reflection rank eight | 1,180,264 | 27.2 | 10.9 | 18.06 |
+| Input projection rank four | 590,432 | 23.1 | 10.9 | 18.06 |
+| Input reflection rank four | 590,432 | 27.2 | 10.9 | 18.06 |
+
+### Did changing the measurement change the final answer?
+
+Each of eight Fresh pairs reverses the required A or B choice by replacing one reading. Constant means the same valid choice twice. Reversed means that both answers were incorrect and different. Invalid includes a cutoff or any unrecognized reply. Shared losses are the pairs solved by both teacher and recipient and lost by both projected ranks. The last column counts constant answers on those losses where both prompts reached the work limit before the reserved final answer.
+
+| File | Right | Constant | Reversed | Invalid | Shared losses | Recovered | Constant on losses | Both at work limit |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 8 | 0 | 0 | 0 | 3 | 3 | 0 | 0 |
+| 2.69B recipient | 6 | 2 | 0 | 0 | 3 | 3 | 0 | 0 |
+| Calculation | 0 | 2 | 0 | 6 | 3 | 0 | 0 | 0 |
+| Rank eight | 3 | 5 | 0 | 0 | 3 | 0 | 3 | 1 |
+| Rank four | 4 | 4 | 0 | 0 | 3 | 0 | 3 | 2 |
+
 ### Does the answer follow the requested rule or a shortcut?
 
 These exploratory comparisons use the unedited margins at the first token where the two candidates differ. Whole requires the correct preference on every version of the family. Shortcut requires the maximum-count name or letters in clue order on all four versions. Fixed requires the same preference regardless of the rule or clues. A tie cannot count as a win.

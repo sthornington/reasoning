@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-On a separate reasoning test the 2.69B student kept 22 of the 120B teacher’s 48 successful pairs. Calculation training cut that to eight. Protecting tool inputs brought it back to 15 at rank eight and 18 at rank four. Both edits lost five of the same original successes.
+The same edit reduced interference on tool inputs in two students. The unedited 8B student ran out of tokens on all 144 initial requests. No 8B variant finished a successful search. Its rank-eight edit solved 18 puzzles against 15 before training, yet preserved only 11 of the teacher’s 23 answers, down from 14.
+
+The [8B replication](INQUIRY.md#what-transferred-to-the-8b-student) used the same short limit for the teacher and students. On a separate reasoning test the 2.69B student kept 22 of the 120B teacher’s 48 successful pairs. Calculation training cut that to eight. Protecting tool inputs brought it back to 15 at rank eight and 18 at rank four. Both edits lost five of the same original successes.
 
 The [reasoning and game comparison](INQUIRY.md#did-protecting-tool-inputs-also-protect-reasoning) counts changes on the same problems. On the earlier development panel, a rank-four input projection on the 2.69B student recovered 12 searches while keeping four of five complete letter-puzzle families. The calculation adapter had solved zero searches. The edited student still missed 56 of the 92 teacher successes and did not solve a single complete logic family.
 
@@ -970,6 +972,26 @@ Tokens count generated replies on the 112 questions. Time includes the games and
 **Rank four kept 16 of the starting student's 22 teacher pairs, lost six and added two.** Its net change was −4 with an interval of −9 to +1. It kept one of the original two game wins and added four. Rank four and rank eight both recovered the same seven teacher pairs that calculation training lost. Both still lost three evidence pairs, one grid pair and one balance pair from the original 22. Neither kept any of the teacher’s eight logic or eight letter pairs.
 
 The rank-four result was three pairs ahead of rank eight with an interval of −2 to +8. These are related edits of one student on the same questions. The [8B replication protocol](ACTIVATIONS.md#does-input-projection-protect-a-second-student) tests the procedure on another checkpoint with the same short tool budget. It does not test long-budget equivalence.
+
+In the [three shared evidence failures](reports/cognition.md#did-changing-the-measurement-change-the-final-answer), both projections returned the same valid choice after the correction changed. Rank four reached the work limit on both questions in two of these pairs. The original recipient solved both in each pair. We are [testing which of the four updates change that response](ACTIVATIONS.md#which-of-four-layer-updates-change-the-response-to-a-corrected-reading).
+
+### What transferred to the 8B student?
+
+**The method for reducing interference transferred. Search recovery remains untested on this checkpoint.** We fitted a new calculation adapter on the native Ministral 8B model and repeated the input projection with this student's own activations. Both projections left less than 0.21% of the original adapter’s response energy across all four layers on independent web starts and command arguments. The matched reflections left more than 280%. The [layer measurements and actions](reports/cognition.md#does-protecting-tool-inputs-work-on-the-8b-student) use separate examples from those used to fit the projections.
+
+| File | First replies at limit /144 | Searches /120 | Reading /24 | Direct puzzles /96 | Teacher puzzles kept /23 |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 0 | 20 | 15 | 23 | 23 |
+| Original 8B | 144 | 0 | 0 | 15 | 14 |
+| Calculation adapter | 19 | 0 | 2 | 0 | 0 |
+| Rank eight projection | 134 | 0 | 0 | 18 | 11 |
+| Rank eight reflection | 16 | 0 | 2 | 0 | 0 |
+| Rank four projection | 133 | 0 | 0 | 16 | 10 |
+| Rank four reflection | 17 | 0 | 2 | 0 | 0 |
+
+The unedited student exhausted the 24-token limit on every first request. The projections largely restored that behavior. Both reflections made 13 initial lookups, four correct. Neither completed a search. The 8B model had no successful searches for the projections to preserve.
+
+**Nine of the original 15 puzzle successes survived each projection.** Rank eight gained nine different puzzles and rank four gained seven. Every puzzle solved by any 8B variant was a logic question. Only rank eight solved both sides of even one reversal. No variant solved an entire four-question family. The teacher solved two pairs under this short limit and 92 individual questions at 768 tokens. These short tests leave long-budget retention unresolved.
 
 ### Did any weight edit recover complete rule families in direct mode?
 

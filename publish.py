@@ -675,6 +675,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#what-transferred-to-the-8b-student">8B replication →</a> &nbsp;
 <a href="inquiry.html#did-protecting-tool-inputs-also-protect-reasoning">Reasoning and game results →</a> &nbsp;
 <a href="inquiry.html#can-the-calculation-adapter-leave-tool-inputs-alone">Search recovery at two adapter sizes →</a> &nbsp;
 <a href="inquiry.html#did-the-reasoning-gain-repeat-on-fresh-questions">Fresh reasoning test →</a> &nbsp;
