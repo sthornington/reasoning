@@ -24,6 +24,7 @@ def report():
     import gate_guidance
     import gate_phase
     import gate_prefix
+    import native_actions
     import order_replay
     import packed_gain
     import paired_stream
@@ -185,6 +186,7 @@ def report():
         + trade_report.report()
         + trade_overlap.report()
         + trade_actions.report()
+        + native_actions.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()

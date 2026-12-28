@@ -242,6 +242,7 @@ def order_followups(early_layouts, trimmed):
     import lookup_cost
     import lookup_train
     import lookup_trial
+    import native_actions
     import next_lookup
     import norm_transfer as gains
     import omission_map
@@ -828,12 +829,24 @@ def order_followups(early_layouts, trimmed):
                     yield from trade(24, "14B")
                     yield from trade(24, "8B")
                     yield from undo_trade("14B")
+                    yield native_actions.job("dense")
+                    yield native_actions.job("middle")
                     # Compare with 117 solved tool tasks under the 768-token policy.
-                    long_tools = (*repeat_writers, *writer_teacher.keys(24)[:2])
+                    long_tools = (
+                        repeat_writers[0],
+                        block_trade.keys(24, "14B")[0],
+                        block_trade.keys(24, "8B")[0],
+                        *repeat_writers[1:],
+                        *writer_teacher.keys(24)[:2],
+                        block_trade.keys(24, "14B")[1],
+                        block_trade.keys(24, "8B")[1],
+                        *trade_undo.keys("14B"),
+                    )
                     for model in long_tools[:3]:
                         yield independent.pop("independent-deliberating-" + model)
                     yield from score_trade(24, "14B")
                     yield from undo_trade("8B")
+                    yield native_actions.job("student")
                     yield from layer_reserve.jobs(trade_undo.keys("14B"))
                     yield from response_exports
                     repeat_controls = tuple(writer_delta.keys(24)[1:])
