@@ -215,7 +215,7 @@ def choose(base, scan):
     return [best, quiet]
 
 
-def probe(engine, batch, selected=None):
+def probe(engine, batch, selected=None, adjacent=()):
     raw = readout(engine, batch)
     scan = {}
     for site in SITES if selected is None else selected:
@@ -236,13 +236,21 @@ def probe(engine, batch, selected=None):
                 edits[site][name] = readout(engine, batch)
         if readout(engine, batch) != raw:
             raise ValueError("Unrestored logits")
-    return {
+    result = {
         "raw": raw,
         "scan": scan,
         "control": control,
         "edits": edits,
         "selected": selected,
     }
+    if adjacent:
+        result["adjacent"] = {}
+        for site in adjacent:
+            with swap(module(engine, site), batch[1], 1):
+                result["adjacent"][site] = readout(engine, batch)
+        if readout(engine, batch) != raw:
+            raise ValueError("Neighbor exchange changed the baseline")
+    return result
 
 
 TOKENS = {
@@ -265,10 +273,14 @@ def config(k):
 
 
 def verify(k, doc, cfg):
+    expected = None if k == SOURCE else checked(SOURCE)["original"]["selected"]
+    return verify_panels(doc, cfg, expected)
+
+
+def verify_panels(doc, cfg, expected, adjacent=()):
     data = doc["data"]
     if doc["spec"] != cfg or digest(data) != doc["digest"] or set(data) != set(PANELS):
         raise ValueError("Changed month experiment")
-    expected = None if k == SOURCE else checked(SOURCE)["original"]["selected"]
     for p in PANELS:
         rec = data[p]
         scan = rec["scan"]
@@ -283,7 +295,15 @@ def verify(k, doc, cfg):
             or set(rec["edits"]) != set(expected)
         ):
             raise ValueError("Sites changed during replication")
-        profiles = [rec["raw"], *scan.values(), *rec["control"].values()]
+        nearby = rec.get("adjacent", {})
+        if set(nearby) != set(adjacent):
+            raise ValueError("Changed neighboring sites")
+        profiles = [
+            rec["raw"],
+            *scan.values(),
+            *rec["control"].values(),
+            *nearby.values(),
+        ]
         for edits in rec["edits"].values():
             if set(edits) != set(GAINS):
                 raise ValueError("Incomplete projection interventions")

@@ -518,6 +518,18 @@ The [independent catalog](reports/cognition.md#does-an-irrelevant-observation-ch
 
 All three edits lost at least one search that the matched baseline had completed. None passed the [preservation test](ACTIVATIONS.md#does-the-quiet-projection-improve-complete-requests). These four files have identical parameter counts and used the same 3,407.9 MiB of runtime buffers. This comparison tests how to edit a fixed-size student.
 
+## Do the same layers matter on other students?
+
+For the [transfer test](ACTIVATIONS.md#do-the-month-interventions-transfer-to-uncut-students), we fixed two positions from the compressed model and mapped them to each original checkpoint by relative depth. We verified that the tokenized questions, prefixes and answer choices match exactly. The same panels isolate changes between models. The 3B checkpoint is a parent of the compressed student. All three models belong to the same family.
+
+| Checkpoint | Early layer | Late layer | Late neighbors |
+|---|---:|---:|---|
+| 3B | 8 | 23 | 22 and 24 |
+| 8B | 11 | 30 | 29 and 31 |
+| 14B | 12 | 36 | 35 and 37 |
+
+We ask three separate questions. Does the late activation swap move the score in both predicted directions? Is the mapped layer a stronger influence than both immediate neighbors? Does the same weight edit improve actual token choices without costing any previously correct choices? A model already getting every choice right cannot show an improvement on that panel.
+
 ## Did undoing one exchange repair the search decision?
 
 **The strongest exchange affected the tendency to search even when the evidence was complete. Reversing it failed to restore the ability to tell when to search.** We [tested each of the nine exchanges](ACTIVATIONS.md#which-accepted-exchange-caused-the-unconditional-web-request) in the 14B-guided file twice, once on its own in the starting model and once by undoing it in the edited model. We chose the strongest and weakest effects using only training examples, then rebuilt and reloaded both files at the same size. These two development catalogs had already revealed the failure.
