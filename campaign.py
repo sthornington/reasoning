@@ -201,6 +201,7 @@ def order_followups(early_layouts, trimmed):
     import capacity_lessons
     import capacity_live
     import capacity_mix
+    import capacity_starts
     import card_order_cut
     import card_order_fit
     import card_parity
@@ -1252,6 +1253,7 @@ def order_followups(early_layouts, trimmed):
                                                 "direct", capacity_mix.LEVELS
                                             )
                                             yield from uniform_runs[1:]
+                                            yield from capacity_starts.jobs()
                                             yield from replication[:3]
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.UNIFORM
