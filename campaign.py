@@ -270,6 +270,7 @@ def order_followups(early_layouts, trimmed):
     import parcel_fit
     import position_choice
     import preserve_search
+    import projection_exchange
     import projection_fit
     import projection_fold
     import projection_refit
@@ -970,8 +971,38 @@ def order_followups(early_layouts, trimmed):
                                     yield independent.pop(
                                         "independent-deliberating-" + candidate
                                     )
+                                    if guide == "8B":
+                                        yield projection_exchange.job(24)
                                     yield from work_repeat.trials((candidate,))
+                                    if guide == "8B":
+                                        for name in projection_exchange.keys(24):
+                                            yield from state_tools.jobs(
+                                                "direct", (name,)
+                                            )
+                                            yield independent.pop(
+                                                "independent-direct-" + name
+                                            )
+                                        yield projection_exchange.job(14)
+                                        for name in projection_exchange.keys(14):
+                                            yield from state_tools.jobs(
+                                                "direct", (name,)
+                                            )
+                                            yield independent.pop(
+                                                "independent-direct-" + name
+                                            )
                             yield from cutoff_trial.jobs("direct")
+                            for n in (24, 14):
+                                yield from layer_reserve.jobs(
+                                    projection_exchange.keys(n)
+                                )
+                            for n in (24, 14):
+                                yield from work_repeat.trials(
+                                    projection_exchange.keys(n)
+                                )
+                                for name in projection_exchange.keys(n):
+                                    yield independent.pop(
+                                        "independent-deliberating-" + name
+                                    )
                             yield from refit_work.jobs()
                             yield from evidence_live.jobs("direct")
                             # Put the matched long reasoning test ahead of the
@@ -1169,6 +1200,7 @@ def order_followups(early_layouts, trimmed):
                         for key in trajectory_cut.FILES
                         if key not in repeat_writers
                         and key not in projection_refit.keys(24)[1:]
+                        and trajectory_cut.role(key)[1] not in trajectory_cut.EXCHANGE
                         and trajectory_cut.role(key)[1] not in trajectory_cut.TRADE
                     )
                     yield writer_cross.job(14, "14B")
@@ -1185,6 +1217,7 @@ def order_followups(early_layouts, trimmed):
                                 | trajectory_cut.PROTECT
                                 | trajectory_cut.REVERSE
                                 | trajectory_cut.REFIT
+                                | trajectory_cut.EXCHANGE
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24

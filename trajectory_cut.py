@@ -78,6 +78,11 @@ REFIT = {
     "refrozen": "fit on intact states",
     "reflow": "fit on repaired states",
 }
+EXCHANGE = {
+    "xpick": "Four selected refits",
+    "xquiet": "Four quiet refits",
+    "xrepack": "Four selected repacks",
+}
 SCALES = {"block": "block scales", "row": "row scales", "shift": "shifted scales"}
 WRITERS = {"guide": "14B writer", "partner": "14B other premise", "self": "3B writer"}
 RESPONSES = {
@@ -133,6 +138,7 @@ FILES.update(
         for k, v in (
             SCALES
             | REFIT
+            | EXCHANGE
             | WRITERS
             | RESPONSES
             | EIGHT
@@ -174,6 +180,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in EXCHANGE:
+        import projection_exchange
+
+        return projection_exchange.marker(n)
     if kind in LOCAL_COMMANDS or kind in GUIDED_COMMANDS:
         import command_margin
 
@@ -601,6 +611,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in EXCHANGE:
+        import projection_exchange
+
+        return projection_exchange.checked(k)
     if kind in LOCAL_COMMANDS or kind in GUIDED_COMMANDS:
         import command_margin
 
