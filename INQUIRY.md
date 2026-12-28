@@ -499,6 +499,28 @@ The [counterbalanced experiment](ACTIVATIONS.md#can-counterbalanced-training-pre
 
 Both-instruction successes increased from zero to two on logic and from three to six on letters. The edited model used fewer tokens but took longer in this batched run. The [paired results](reports/cognition.md#does-changing-the-instruction-change-both-answers-correctly) separate successful reversals from changing between two incorrect answers.
 
+### Did balancing the names teach the rule?
+
+**Balancing reduced the preference for previously frequent winners, but the student became more consistent about picking a particular name.** Relative to the skewed control, the balanced student lost 82 correct answers across all permutations. It improved in two of the twelve families, declined in nine and tied in one. The original direct test scored 19 of 96 for balanced training and 23 for skewed training. Each repeated a single name across all four versions of nine original logic families.
+
+| Direct file | Correct /1152 | Favored training name | Same name as most common choice | Both instructions /576 | Both clue sets /576 | All four /288 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B recipient | 431 | 29.69% | 33.33% | 0 | 160 | 0 |
+| Selected adapter | 364 | 48.78% | 62.76% | 16 | 21 | 0 |
+| Balanced | 301 | 27.17% | 78.47% | 4 | 8 | 0 |
+| Skewed | 383 | 53.39% | 66.49% | 23 | 26 | 2 |
+| Conditional gate for one | 438 | 31.51% | 52.60% | 40 | 103 | 1 |
+
+The [paired comparisons](reports/cognition.md#does-the-answer-track-the-role-or-the-name) hold each name assignment fixed. One test changes how many statements must be true. The other negates the clues. Both require two correct answers. All four requires both changes to work together. Each family has 24 name assignments. The favored name always refers to the original training labels, including when evaluating a retrained file.
+
+The conditional gate gave at least one correct instruction pair in ten of twelve families. It lost correct clue pairs in eight. Its seven extra individual answers came from six families improving, five declining and one tying. Only one of 288 sets was entirely correct. This small gain warrants a comparison with the other gate and the channel removal and re-encoding controls.
+
+### When does the student stop looking for evidence?
+
+**The selected adapter answered immediately on 23 of 24 requests with a missing measurement.** The remaining request reached the limit. On the [same independent catalog](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) the recipient made 19 valid first web calls, 17 for the right month. The conditional gate matched those counts. Across all 120 requests requiring tools, both kept the same 13 successful searches, including ten of the teacher's 20. The balanced adapter completed just one and the skewed control completed none.
+
+The recipient already had a separate weakness. When the supplied measurement belonged to the wrong month, the intact 3.22B student made 24 web calls in 24 cases. The recipient made zero, as did every rule edit tested here. Calling the tool still requires choosing the right month and using the response correctly. These tests use a fixed catalog and a 24-token limit per reply.
+
 ### What must the rule edits preserve?
 
 The [two search catalogs](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) expose different weaknesses before any rule edit. At 24 tokens per turn the intact 3.22B model and the 2.69B recipient both missed all 27 of the teacher's first-catalog searches. With the evidence supplied, the intact model kept 16 of 18 teacher reading successes and the recipient kept 11. This separates an existing search failure from a reading loss after compression.

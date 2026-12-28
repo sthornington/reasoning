@@ -23,7 +23,7 @@ FILES = (
     "rule-quiet",
     "rule-reversed",
     *r.REDUCED,
-    "track-24-gatedone",
+    *r.PHYSICAL,
     *r.BALANCE,
 )
 WORD = re.compile(r"\b[A-Za-z]+\b")

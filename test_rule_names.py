@@ -2,11 +2,21 @@
 
 import unittest
 
+import campaign
 import rule_names as m
 import rule_names_report as rep
 
 
 class Rotation(unittest.TestCase):
+    def test_gate_controls_have_matching_rotation_runs(self):
+        jobs = list(campaign.plan())
+        for k in m.r.PHYSICAL:
+            direct = m.direct.job(k)
+            (rotation,) = [t for t in jobs if t.key == "rule-rename-" + k]
+            self.assertIn(direct.marker, rotation.requires)
+            self.assertLess(jobs.index(direct), jobs.index(rotation))
+            self.assertEqual(rotation.marker, m.marker(k))
+
     def test_reversals_stay_in_one_assignment(self):
         qs = m.questions()
         rows = [

@@ -12717,6 +12717,8 @@ The recipient has 2,692,905,984 parameters in 1,572,387,744 bytes. Each adapter 
 | Selected sites | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.1540 | 0.3927 |
 | Quiet sites | 0, 11, 15, 23 | 294,912 | 590,560 | 108 | 3.1542 | 0.4343 |
 | Reversed teaching | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.2566 | 0.4163 |
+| Balanced names | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.1782 | 0.5911 |
+| Skewed names | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.2308 | 0.5393 |
 
 ### Can four directions carry the rule and clue interaction?
 
@@ -12760,6 +12762,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Rank four complement | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rank four SVD | logic | 48 | 20 | 0 | 0 | 17 | 0 | 10 |
 | 24 | Rank four SVD | riddle | 48 | 2 | 0 | 0 | 1 | 0 | 0 |
+| 24 | Balanced names | logic | 48 | 15 | 0 | 1 | 11 | 0 | 6 |
+| 24 | Balanced names | riddle | 48 | 4 | 0 | 0 | 2 | 0 | 0 |
+| 24 | Skewed names | logic | 48 | 19 | 0 | 0 | 16 | 0 | 8 |
+| 24 | Skewed names | riddle | 48 | 4 | 0 | 0 | 2 | 0 | 0 |
 | 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
 | 24 | Gate for one | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 48 | 8 | 0 | 2 | 0 | 0 | 20 |
@@ -12799,6 +12805,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Rank four complement | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rank four SVD | logic | 19 | 9 | 10 | 4 | 7 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rank four SVD | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Balanced names | logic | 19 | 8 | 11 | 4 | 8 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Balanced names | riddle | 4 | 1 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Skewed names | logic | 19 | 7 | 12 | 3 | 8 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Skewed names | riddle | 4 | 1 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 19 | 5 | 14 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
@@ -12846,6 +12856,12 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Rank four interaction | Rank four complement | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank four interaction | Rank four SVD | logic | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank four interaction | Rank four SVD | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Balanced names | Four fitted projections | logic | 4 | 8 | 0 | 0 | 0 | 0 | – |
+| 24 | Balanced names | Four fitted projections | riddle | 1 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Balanced names | Selected sites | logic | 3 | 4 | 0 | 0 | 0 | 0 | – |
+| 24 | Balanced names | Selected sites | riddle | 1 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Balanced names | Skewed names | logic | 4 | 3 | 0 | 0 | 0 | 0 | – |
+| 24 | Balanced names | Skewed names | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 768 | Selected sites | Four fitted projections | logic | 7 | 6 | 10 | 0 | 0 | 0 | – |
 | 768 | Selected sites | Four fitted projections | riddle | 6 | 11 | 11 | 0 | 2 | 0 | 0.5000 |
 
@@ -12860,6 +12876,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Rank four interaction | 260 | 1.4 | 3,408.2 |
 | 24 | Rank four complement | 262 | 1.5 | 3,408.2 |
 | 24 | Rank four SVD | 259 | 1.4 | 3,408.2 |
+| 24 | Balanced names | 247 | 1.4 | 3,408.4 |
+| 24 | Skewed names | 251 | 1.4 | 3,408.4 |
 | 24 | Gate for one | 237 | 1.4 | 3,407.9 |
 | 24 | Gate for three | 241 | 1.4 | 3,407.9 |
 | 24 | Sum of gates | 233 | 1.4 | 3,407.9 |
@@ -12894,6 +12912,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Rank four complement | riddle | 0 | 0 | 0 | 0 | 3 | 21 | 0 | 0 |
 | 24 | Rank four SVD | logic | 0 | 0 | 9 | 9 | 3 | 3 | 0 | 8 |
 | 24 | Rank four SVD | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Balanced names | logic | 0 | 0 | 6 | 7 | 9 | 2 | 0 | 9 |
+| 24 | Balanced names | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Skewed names | logic | 0 | 0 | 8 | 8 | 5 | 3 | 0 | 9 |
+| 24 | Skewed names | riddle | 0 | 0 | 0 | 0 | 3 | 21 | 0 | 0 |
 | 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
 | 24 | Gate for one | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 24 | Gate for three | logic | 0 | 1 | 7 | 0 | 2 | 14 | 0 | 0 |
@@ -12970,6 +12992,14 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Rank four SVD | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Rank four SVD | riddle | Answers | 46 | 2 | 44 | 0 | 0 | 42 | 2 | 2 | 0 |
 | Rank four SVD | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Balanced names | logic | Answers | 46 | 14 | 32 | 1 | 7 | 28 | 7 | 6 | 6 |
+| Balanced names | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Balanced names | riddle | Answers | 46 | 4 | 42 | 0 | 1 | 42 | 3 | 3 | 0 |
+| Balanced names | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Skewed names | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 8 | 3 |
+| Skewed names | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Skewed names | riddle | Answers | 46 | 4 | 42 | 0 | 1 | 42 | 3 | 3 | 0 |
+| Skewed names | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 | Gate for one | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 6 | 1 |
 | Gate for one | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Gate for one | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
@@ -13207,6 +13237,12 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | First | Rank four SVD | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Rank four SVD | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Rank four SVD | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Balanced names | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Balanced names | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Balanced names | Reading | 14 | 18 | 11 | 14 | 4 | 3 | 0 | 0 |
+| 24 | First | Skewed names | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Skewed names | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Skewed names | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -13246,6 +13282,12 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | Independent | Rank four SVD | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
 | 24 | Independent | Rank four SVD | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Rank four SVD | Reading | 15 | 15 | 15 | 12 | 3 | 0 | 3 | 3 |
+| 24 | Independent | Balanced names | Search | 1 | 20 | 10 | 1 | 19 | 0 | 9 | 12 |
+| 24 | Independent | Balanced names | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Balanced names | Reading | 16 | 15 | 15 | 12 | 3 | 0 | 3 | 3 |
+| 24 | Independent | Skewed names | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Skewed names | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Skewed names | Reading | 14 | 15 | 15 | 12 | 3 | 0 | 3 | 3 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -13261,6 +13303,27 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | Independent | Re-encode one block | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Re-encode one block | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Re-encode one block | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+
+In the independent catalog, 24 requests supply the right exhibit card and omit the measurement. The first four columns count the initial action within 24 tokens. Right month is a subset of valid web calls. Other covers any remaining first action, including a cutoff. The last two columns count initial web calls when a measurement is supplied for the wrong month or the right one, with 24 requests each. Only the right month makes another lookup unnecessary.
+
+| File | Web | Right month | Answer | Other | Web if wrong month | Web if right month |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 17 | 17 | 0 | 7 | 6 | 2 |
+| Recipient | 19 | 17 | 5 | 0 | 0 | 0 |
+| Intact 3.22B | 24 | 17 | 0 | 0 | 24 | 1 |
+| Selected sites | 0 | 0 | 23 | 1 | 0 | 0 |
+| Quiet sites | 0 | 0 | 10 | 14 | 0 | 0 |
+| Reversed teaching | 3 | 1 | 0 | 21 | 0 | 0 |
+| Rank four interaction | 0 | 0 | 21 | 3 | 0 | 0 |
+| Rank four complement | 20 | 18 | 4 | 0 | 0 | 0 |
+| Rank four SVD | 0 | 0 | 21 | 3 | 0 | 0 |
+| Balanced names | 2 | 2 | 1 | 21 | 0 | 0 |
+| Skewed names | 0 | 0 | 12 | 12 | 0 | 0 |
+| Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
+| Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
+| Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
+| Remove 24 channels | 19 | 17 | 5 | 0 | 0 | 0 |
+| Re-encode one block | 19 | 17 | 5 | 0 | 0 | 0 |
 
 The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games. Repeat covers 56 pairs and 12 games. Each reasoning pair needs both answers. Game wins require a successful interactive episode. These are development comparisons on other tasks.
 
@@ -13303,6 +13366,27 @@ All counts questions correct under every permutation. Role measures the fraction
 | Quiet sites | 353 | 0 | 0 | 39.67% | 71.27% | 68.23% | +38.54% | 12 | 0 |
 | Reversed teaching | 312 | 0 | 0 | 40.36% | 71.88% | 55.03% | +25.35% | 9 | 3 |
 | Rank four interaction | 370 | 0 | 0 | 48.78% | 63.19% | 49.13% | +19.44% | 10 | 2 |
+| Rank four complement | 433 | 0 | 7 | 79.60% | 35.50% | 31.77% | +2.08% | 8 | 1 |
+| Rank four SVD | 369 | 0 | 0 | 48.78% | 62.33% | 47.57% | +17.88% | 9 | 3 |
+| Gate for one | 438 | 5 | 0 | 49.57% | 52.60% | 31.51% | +1.82% | 6 | 6 |
+| Balanced names | 301 | 0 | 0 | 39.32% | 78.47% | 27.17% | -2.52% | 4 | 8 |
+| Skewed names | 383 | 0 | 0 | 45.23% | 66.49% | 53.39% | +23.70% | 11 | 1 |
+
+Each name assignment also tests two ways to reverse the correct answer. Hold the clues fixed and change the required count, or hold the count fixed and negate the clues. A pair requires both correct answers. A complete set requires all four answers with the same name assignment. The 24 assignments per family share the same underlying puzzle.
+
+| File | Both instructions /576 | Both clue sets /576 | Complete sets /288 |
+|---|---:|---:|---:|
+| Four fitted projections | 0 | 160 | 0 |
+| Selected sites | 16 | 21 | 0 |
+| Intact | 0 | 83 | 0 |
+| Quiet sites | 3 | 4 | 0 |
+| Reversed teaching | 2 | 4 | 0 |
+| Rank four interaction | 18 | 23 | 0 |
+| Rank four complement | 0 | 164 | 0 |
+| Rank four SVD | 19 | 26 | 0 |
+| Gate for one | 40 | 103 | 1 |
+| Balanced names | 4 | 8 | 0 |
+| Skewed names | 23 | 26 | 2 |
 
 ### Does the projection repair transfer to separate students?
 
