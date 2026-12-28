@@ -6,6 +6,12 @@ We can find layers that affect the same decision in two related students. A new 
 
 **We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** The 3.22B and 2.69B students descend from the same Ministral checkpoint. We also [tested three distinct checkpoints](reports/cognition.md#do-the-search-and-weight-fit-repeat-on-separate-checkpoints). Changing teachers has been tested separately in answer training.
 
+| What changed | What repeated | What limits the result |
+|---|---|---|
+| [Training teacher](reports/transfer.md#did-changing-teachers-help-on-the-same-questions-twice) | With the same 3.22B student, switching from 14B to 120B supervision improved short-answer accuracy by 9.6 and 9.5 percentage points across two training seeds. | On 256 harder pairs only one gain and three losses repeated on the same items. |
+| [Student checkpoint](reports/cognition.md#does-the-projection-repair-transfer-to-separate-students) | Fitting surviving weights on intact inputs preserved the internal response to a changed premise better than fitting on previously repaired inputs in six of six comparisons. | The 3B, 8B and 14B checkpoints belong to one family. The intact-input fits retained zero, zero and five of 30 teacher successes under the short limit. |
+| [Guide used to choose channels](reports/cognition.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) | Two guided versions of the same compressed student learned to separate conflicting from sufficient evidence more strongly at the first token. | Both completed fewer independent searches. Both started from the same student and shared the tool demonstrations. |
+
 **The most repeatable finding is a problem with the training target.** A repair that reconstructs ordinary activations primarily learned what two questions share. The [matrix comparison](reports/cognition.md#does-the-alignment-survive-removing-dominant-components) favored the shared part in all 26 layers at 3B, 34 at 8B and 40 at 14B. Removing the four largest components in each layer preserved that result. We now test the change caused by a new premise separately, and follow each individual decision through the edit. The 100 layers are correlated measurements within three related checkpoints.
 
 **A direct test on separate students.** The [projection experiment](reports/cognition.md#does-the-projection-repair-transfer-to-separate-students) selects channels independently in each original checkpoint. It removes one quarter of each feed-forward layer, then refits the surviving output weights. One version learns from the original layer inputs. The other learns from the states produced by earlier repairs. Both fit the original feed-forward output at each layer. These are temporary BF16 models. The 120B model supplies a separate reference for complete answers.
@@ -53,7 +59,27 @@ That trade-off repeated with 8B guidance. Reversing the layer 25 exchange lowere
 | 8B | Separate targets | 4 | 1 | 8 |
 | 8B | Lower both equally | 8 | 7 | 2 |
 
-The 8B-guided edit lost all eight original searches and gained four different ones. The simpler control kept all eight in that file. At 14B the control improved the total but lost one teacher success. None of the edits saved bytes. We are [testing an upward shift](ACTIVATIONS.md#can-a-common-increase-recover-the-missing-searches) and [checking complete actions on the exact diagnostic prompts](ACTIVATIONS.md#can-the-model-complete-both-sides-of-the-same-evidence-decision).
+The 8B-guided edit lost all eight original searches and gained four different ones. The simpler control kept all eight in that file. At 14B the control improved the total but lost one teacher success. None of the edits saved bytes. We are [checking complete actions on the exact diagnostic prompts](ACTIVATIONS.md#can-the-model-complete-both-sides-of-the-same-evidence-decision).
+
+**Raising the common preference helped less than predicted.** We [predicted](ACTIVATIONS.md#can-a-common-increase-recover-the-missing-searches) the new targets would beat all three alternatives on paired openings with changed names. At 14B the new edit scored 14 of 24 against 12 originally, 11 with the first edit and seven with the common increase. At 8B it scored two against one, one and two. A tie with the simpler control fails that prediction.
+
+The independent searches went from eight to four at 14B and eight to six at 8B. Each file retained just two of the 120B teacher’s 20 short-budget successes. The [task-by-task comparison](reports/cognition.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) exposes a failure hidden by the totals. Both original files solved the same three searches. Both edited files also solved three searches in common. **None of those three were the original three.** Both files lost all three original shared successes, and only one of the new three was new to both files. The simpler common increase alone completed seven searches in each file.
+
+### Did different guides produce the same correction?
+
+The parent files had byte-identical final output projections in the feed-forward layer. After independent fitting, 73,220 of 73,728 scale changes differed. The table compares the direction of the two changes after subtracting that common starting matrix. A cosine of one indicates the same direction. The second measurement decodes the weights to BF16 before subtraction. Reproduce these exploratory comparisons with `./torch-run scale_geometry.py` after both conditional exports.
+
+| 14B guide | 8B guide | Scale cosine | Decoded weight cosine |
+|---|---|---:|---:|
+| Separate targets | Separate targets | +0.27473 | +0.29520 |
+| Separate targets | Reversed targets | −0.27473 | −0.29487 |
+| Separate targets | Lower both | −0.07878 | −0.11333 |
+| Lower both | Separate targets | −0.06225 | −0.10346 |
+| Lower both | Lower both | +0.37226 | +0.38378 |
+
+The two separate-target edits point partly in the same direction. The two simple controls align more closely still. Reversing the target reverses the fitted direction by construction before rounding. The [physical transfer](ACTIVATIONS.md#does-the-same-physical-edit-work-after-changing-the-guide) tests whether the exact numbers work when copied between the files.
+
+### What else repeated across edits?
 
 **A prediction about where compression breaks a decision held twice.** We [traced six saved checkpoints](INQUIRY.md#which-step-introduced-the-copying-error) on two versions of the same retrieval problem. The organized model chose the right month in 24 of 24 distracted cases twice. The physical cut reduced that to 12 and two. All 34 lost choices picked the precise distractor token. The same layer became much more sensitive to the distraction after cutting. This result helps locate the damage in one student.
 

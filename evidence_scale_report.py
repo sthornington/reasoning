@@ -49,6 +49,60 @@ def differences(guide, data):
             )
 
 
+def shared(a, b, x, y, teacher):
+    """Compare the same cases within each guide before intersecting outcomes."""
+    gained, lost = (x - a) & (y - b), (a - x) & (b - y)
+    return [
+        len(v)
+        for v in (
+            a & b,
+            x & y,
+            a & b & x & y,
+            gained,
+            lost,
+            gained & teacher,
+            lost & teacher,
+        )
+    ]
+
+
+def repeats(files):
+    import gate_trial as g
+
+    comparisons = (
+        ("Conditional", "", 0),
+        ("Reverse", "", 1),
+        ("Lower both", "", 2),
+        ("Conditional plus increase", "-up", 0),
+        ("Common increase", "-up", 1),
+        ("Other guide’s scales", "-borrow", 0),
+    )
+    bases = [e.r.source(guide) for guide in e.ARMS]
+    rows = []
+    for mode, limit in g.t.MODE.items():
+        ready = {k for k in files if g.marker(k, mode).exists()}
+        if not ready.issuperset(["teacher", *bases]):
+            continue
+        answers = {k: g.checked(k, mode)[0] for k in ready}
+        for name, suffix, i in comparisons:
+            keys = [e.keys(guide + suffix)[i] for guide in e.ARMS]
+            if not ready.issuperset(keys):
+                continue
+            for task, field in (("Search", "minimal"), ("Reading", "reading")):
+                scores = [answers[k][field] for k in [*bases, *keys, "teacher"]]
+                rows.append(row(limit, name, task, *shared(*scores)))
+    if not rows:
+        return []
+    return [
+        "The next table matches individual successes across guides. Before and after count cases solved by both files at that stage. Kept requires both files to stay correct. A repeated gain or loss requires the same change on the same case in both files. The final two columns restrict those changes to problems solved by the 120B teacher at the same budget.",
+        "",
+        "| Tokens | Change | Task | Before | After | Kept | Gained twice | Lost twice | Teacher gains | Teacher losses |",
+        "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     internal, accuracy, estimates, behavior, costs = [], [], [], [], []
     files = ["teacher"]
@@ -215,4 +269,4 @@ def report():
             *costs,
             "",
         ]
-    return lines
+    return lines + repeats(files)

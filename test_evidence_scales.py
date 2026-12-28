@@ -218,3 +218,21 @@ class ScaleResponse(unittest.TestCase):
                 if prefix == "independent-direct-":
                     prerequisite = plan[place["state-tool-direct-" + k]]
                 self.assertIn(prerequisite.marker, plan[i].requires)
+
+    def test_similarity_of_realized_edits(self):
+        from scale_geometry import similarity
+
+        x = torch.tensor([[1.0, 1.0], [-1.0, 2.0]])
+        self.assertAlmostEqual(similarity(x, x * 2), 1.0)
+        self.assertAlmostEqual(similarity(x, -x), -1.0)
+        self.assertAlmostEqual(similarity(x, torch.tensor([1.0, -1.0, 0.0, 0.0])), 0.0)
+        for invalid in (x[:, :1], x * 0, x * float("nan")):
+            self.assertRaises(ValueError, similarity, x, invalid)
+
+    def test_same_totals_can_hide_repeated_losses(self):
+        from evidence_scale_report import shared
+
+        a, b = {0, 1, 2}, {0, 1, 3}
+        x, y = {1, 3, 4}, {1, 2, 4}
+        self.assertEqual(shared(a, b, x, y, {0, 1, 2}), [2, 2, 1, 1, 1, 0, 1])
+        self.assertEqual(shared(a, b, x, y, {4}), [2, 2, 1, 1, 1, 1, 0])
