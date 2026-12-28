@@ -693,6 +693,20 @@ Reducing the adapter from 516,832 to 295,648 bytes preserved all 13 searches and
 
 None of the five new files answered a single letter puzzle correctly. The earlier forced choice supplied two candidate tokens and any shared prefix. Free generation requires the entire answer. The fit responded to changes in the clues more often than the mean, but never solved both versions of a changed instruction.
 
+### Did the combined adapter meet both targets?
+
+**Neither rank-seven adapter passed the [joint test](ACTIVATIONS.md#can-a-single-fixed-update-preserve-both-responses).** We required at least 36 of the 120B teacher's puzzle answers at 768 tokens and 11 of its successful searches at 24 tokens per turn. The fit fell two answers short. The mean missed two searches.
+
+| Deployment | Teacher puzzles /92 | Both instructions /48 | Complete families /24 | Teacher searches /20 |
+|---|---:|---:|---:|---:|
+| Starting 2.69B | 33 | 3 | 0 | 10 |
+| Whole command | 23 | 2 | 0 | 11 |
+| Whole command sign control | 36 | 7 | 2 | 0 |
+| Rank-seven fit | 34 | 6 | 1 | 11 |
+| Rank-seven mean | 37 | 7 | 2 | 9 |
+
+The fit kept 22 of the starting student's 33 teacher answers, gained 12 and lost 11. Against the mean it kept 21 in common, gained 13 and lost 16. The [paired 95% interval](reports/cognition.md#how-sensitive-are-the-gains-to-which-puzzles-we-sampled) for that difference runs from 16 fewer to ten more. On the independent search catalog the fit shared eight teacher successes with the mean, gained three and lost one. These changes do not establish a reliable advantage.
+
 ### Did the fit just learn two system messages?
 
 **Changing one token in the same prompt still changed which update the adapter followed.** We paired an exhibit question with a new puzzle, asked for item A or B, and repeated the comparison with the items in reverse order. The two requests within each order differed by one token. We used the same system message and supplied no external task label to the adapter.
@@ -719,6 +733,9 @@ The rank-seven fit exceeded its mean control by 0.655 in the paired condition. T
 | Starting 2.69B | 26 | 3 |
 | Rank-seven fit | 28 | 1 |
 | Rank-seven mean | 33 | 0 |
+| Rank-four fit | 28 | 2 |
+| Rank-four mean | 33 | 1 |
+| Intact 3.22B | 31 | 4 |
 
 The [reply format check](reports/cognition.md#does-the-model-switch-reply-formats) asks only whether the record reply was a valid action and the puzzle reply named a candidate or gave three lowercase letters. We added this check after seeing the teacher's results. The mean control often switched reply formats despite its nearly constant internal projection. The fit's single extra success over the mean came from one of twelve families. The estimated 95% interval for the difference includes zero.
 

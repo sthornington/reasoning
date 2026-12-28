@@ -303,11 +303,17 @@ def family_changes(strata):
 def across_families(qs, results):
     if "teacher" not in results or r.BASE not in results:
         return
-    for control in (r.BASE, reduced.PARENT):
+    matched = {
+        "rule-blend-avg": "rule-blend",
+        "rule-blend-smallmean": "rule-blend-four",
+    }
+    for control in (r.BASE, reduced.PARENT, *matched):
         if control not in results:
             continue
         for key, trial in results.items():
             if key in ("teacher", control) or (control != r.BASE and key not in r.ALL):
+                continue
+            if control in matched and matched[control] != key:
                 continue
             strata = []
             gained = lost = kept = 0

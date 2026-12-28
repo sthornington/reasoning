@@ -12852,6 +12852,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Whole command | riddle | 48 | 11 | 1 | 2 | 1 | 0 | 1 |
 | 768 | Whole command sign control | logic | 48 | 15 | 0 | 2 | 2 | 0 | 11 |
 | 768 | Whole command sign control | riddle | 48 | 21 | 7 | 7 | 7 | 2 | 1 |
+| 768 | Activation fit | logic | 48 | 15 | 2 | 2 | 0 | 0 | 10 |
+| 768 | Activation fit | riddle | 48 | 19 | 4 | 5 | 7 | 1 | 3 |
+| 768 | Mean response | logic | 48 | 13 | 0 | 3 | 0 | 0 | 9 |
+| 768 | Mean response | riddle | 48 | 24 | 7 | 7 | 9 | 2 | 2 |
 
 Kept and missed refer to that budget's teacher successes. Gains and losses compare the student with the four-projection recipient on those same successes.
 
@@ -12931,6 +12935,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Whole command | riddle | 46 | 11 | 35 | 2 | 12 | 11 | 0 | 11 | 0 | 0 |
 | 768 | Whole command sign control | logic | 46 | 15 | 31 | 7 | 4 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Whole command sign control | riddle | 46 | 21 | 25 | 10 | 10 | 11 | 2 | 9 | 2 | 0 |
+| 768 | Activation fit | logic | 46 | 15 | 31 | 5 | 2 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Activation fit | riddle | 46 | 19 | 27 | 7 | 9 | 11 | 1 | 10 | 1 | 0 |
+| 768 | Mean response | logic | 46 | 13 | 33 | 5 | 4 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Mean response | riddle | 46 | 24 | 22 | 15 | 12 | 11 | 2 | 9 | 2 | 0 |
 
 ### Does each rule edit outperform its controls on the same teacher successes?
 
@@ -13054,6 +13062,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Rank seven search | 61620 | 126.1 | 3,408.4 |
 | 768 | Whole command | 69183 | 101.3 | 3,408.4 |
 | 768 | Whole command sign control | 57039 | 150.7 | 3,408.4 |
+| 768 | Activation fit | 57803 | 146.6 | 3,408.4 |
+| 768 | Mean response | 62254 | 140.0 | 3,408.4 |
 
 ### Does changing the instruction change both answers correctly?
 
@@ -13139,6 +13149,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Whole command | riddle | 1 | 0 | 1 | 0 | 1 | 21 | 0 | 0 |
 | 768 | Whole command sign control | logic | 0 | 0 | 6 | 0 | 1 | 17 | 0 | 0 |
 | 768 | Whole command sign control | riddle | 7 | 0 | 1 | 0 | 2 | 14 | 0 | 0 |
+| 768 | Activation fit | logic | 2 | 0 | 6 | 0 | 3 | 13 | 0 | 0 |
+| 768 | Activation fit | riddle | 4 | 0 | 2 | 0 | 4 | 14 | 0 | 0 |
+| 768 | Mean response | logic | 0 | 0 | 7 | 0 | 2 | 15 | 0 | 0 |
+| 768 | Mean response | riddle | 7 | 0 | 1 | 0 | 3 | 13 | 0 | 0 |
 
 The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.
 
@@ -13168,6 +13182,10 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Whole command | riddle | 33358 | 0 | – | 2/6 | 9/42 | – |
 | Whole command sign control | logic | 34680 | 0 | – | 3/3 | 12/45 | – |
 | Whole command sign control | riddle | 22359 | 0 | – | 12/26 | 9/22 | – |
+| Activation fit | logic | 35176 | 0 | – | 1/2 | 14/46 | – |
+| Activation fit | riddle | 22627 | 0 | – | 10/25 | 9/23 | – |
+| Mean response | logic | 34824 | 0 | – | 2/4 | 11/44 | – |
+| Mean response | riddle | 27430 | 0 | – | 9/17 | 15/31 | – |
 
 ### Can a direct answer recover what the teacher solved with deliberation?
 
@@ -13302,6 +13320,8 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Rank seven search | Four fitted projections | 29 | 12 | 16 | -4 | 6 | 8 | -13 to +5 |
 | Whole command | Four fitted projections | 23 | 10 | 20 | -10 | 6 | 12 | -19 to -1 |
 | Whole command sign control | Four fitted projections | 36 | 17 | 14 | 3 | 10 | 8 | -10 to +16 |
+| Activation fit | Four fitted projections | 34 | 12 | 11 | 1 | 8 | 8 | -10 to +12 |
+| Mean response | Four fitted projections | 37 | 20 | 16 | 4 | 8 | 8 | -9 to +17 |
 | Quiet sites | Selected sites | 23 | 9 | 15 | -6 | 5 | 8 | -19 to +6 |
 | Reversed teaching | Selected sites | 20 | 9 | 18 | -9 | 6 | 9 | -22 to +3 |
 | Rank four interaction | Selected sites | 36 | 11 | 4 | 7 | 9 | 3 | +0 to +14 |
@@ -13310,6 +13330,9 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Rank seven search | Selected sites | 29 | 14 | 14 | 0 | 7 | 6 | -10 to +11 |
 | Whole command | Selected sites | 23 | 9 | 15 | -6 | 6 | 8 | -16 to +3 |
 | Whole command sign control | Selected sites | 36 | 17 | 10 | 7 | 10 | 6 | -3 to +17 |
+| Activation fit | Selected sites | 34 | 16 | 11 | 5 | 10 | 7 | -7 to +17 |
+| Mean response | Selected sites | 37 | 22 | 14 | 8 | 11 | 8 | -7 to +22 |
+| Activation fit | Mean response | 34 | 13 | 16 | -3 | 6 | 7 | -16 to +10 |
 
 ### Does the answer follow the requested rule or a shortcut?
 
@@ -14026,6 +14049,31 @@ A pair requires both the record response and puzzle answer. Both orders requires
 | Reversed fit | Record first | 2 | 10 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Reversed fit | Puzzle first | 0 | 13 | 3 | 0 | 1 | 2 | 0 | 2 |
 | Reversed fit | Both orders | 0 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Whole command | Separate | 20 | 16 | 6 | 0 | 4 | 4 | 0 | 4 |
+| Whole command | Common | 3 | 12 | 6 | 0 | 4 | 1 | 1 | 0 |
+| Whole command | Record first | 8 | 10 | 3 | 0 | 1 | 0 | 0 | 0 |
+| Whole command | Puzzle first | 0 | 9 | 1 | 0 | 1 | 2 | 0 | 2 |
+| Whole command | Both orders | 0 | 6 | 1 | 0 | 1 | 0 | 0 | 0 |
+| Whole command sign control | Separate | 0 | 16 | 8 | 0 | 6 | 4 | 1 | 3 |
+| Whole command sign control | Common | 2 | 15 | 9 | 1 | 6 | 1 | 0 | 1 |
+| Whole command sign control | Record first | 0 | 10 | 6 | 0 | 3 | 0 | 0 | 0 |
+| Whole command sign control | Puzzle first | 0 | 14 | 7 | 0 | 2 | 2 | 0 | 2 |
+| Whole command sign control | Both orders | 0 | 6 | 5 | 0 | 0 | 0 | 0 | 0 |
+| Rank four activation fit | Separate | 20 | 15 | 8 | 0 | 5 | 4 | 1 | 3 |
+| Rank four activation fit | Common | 7 | 16 | 7 | 0 | 4 | 1 | 0 | 1 |
+| Rank four activation fit | Record first | 10 | 11 | 6 | 0 | 2 | 0 | 0 | 0 |
+| Rank four activation fit | Puzzle first | 2 | 13 | 7 | 0 | 3 | 2 | 0 | 2 |
+| Rank four activation fit | Both orders | 1 | 9 | 5 | 0 | 2 | 0 | 0 | 0 |
+| Rank four mean | Separate | 15 | 17 | 8 | 0 | 7 | 4 | 1 | 3 |
+| Rank four mean | Common | 7 | 16 | 5 | 0 | 3 | 1 | 0 | 1 |
+| Rank four mean | Record first | 9 | 10 | 5 | 0 | 1 | 0 | 0 | 0 |
+| Rank four mean | Puzzle first | 0 | 13 | 5 | 0 | 2 | 2 | 0 | 2 |
+| Rank four mean | Both orders | 0 | 7 | 2 | 0 | 1 | 0 | 0 | 0 |
+| Intact | Separate | 18 | 18 | 10 | 0 | 9 | 4 | 3 | 1 |
+| Intact | Common | 19 | 19 | 9 | 0 | 8 | 1 | 1 | 0 |
+| Intact | Record first | 0 | 16 | 9 | 0 | 6 | 0 | 0 | 0 |
+| Intact | Puzzle first | 0 | 16 | 7 | 0 | 5 | 2 | 0 | 2 |
+| Intact | Both orders | 0 | 14 | 7 | 0 | 4 | 0 | 0 | 0 |
 
 Across both orders the rank-seven fit solved 1 of the pairs the rank-seven mean missed, and missed 0 that the mean solved. The net change was +1 with a 95% interval of +0 to +3 resampling the twelve families. Of those families, 1 improved and 0 declined.
 
@@ -14060,6 +14108,31 @@ This exploratory breakdown was added after seeing the short teacher results. A r
 | Reversed fit | Record first | 34 | 46 | 32 | 0 |
 | Reversed fit | Puzzle first | 44 | 48 | 44 | 1 |
 | Reversed fit | Both orders | 31 | 46 | 29 | 0 |
+| Whole command | Separate | 48 | 46 | 46 | 4 |
+| Whole command | Common | 45 | 38 | 36 | 4 |
+| Whole command | Record first | 30 | 43 | 26 | 1 |
+| Whole command | Puzzle first | 34 | 46 | 32 | 1 |
+| Whole command | Both orders | 23 | 43 | 19 | 1 |
+| Whole command sign control | Separate | 48 | 46 | 46 | 6 |
+| Whole command sign control | Common | 45 | 42 | 39 | 6 |
+| Whole command sign control | Record first | 31 | 44 | 28 | 3 |
+| Whole command sign control | Puzzle first | 44 | 47 | 43 | 2 |
+| Whole command sign control | Both orders | 30 | 43 | 26 | 0 |
+| Rank four activation fit | Separate | 48 | 46 | 46 | 5 |
+| Rank four activation fit | Common | 46 | 44 | 42 | 4 |
+| Rank four activation fit | Record first | 37 | 44 | 33 | 2 |
+| Rank four activation fit | Puzzle first | 43 | 47 | 42 | 3 |
+| Rank four activation fit | Both orders | 33 | 43 | 28 | 2 |
+| Rank four mean | Separate | 44 | 48 | 44 | 7 |
+| Rank four mean | Common | 48 | 47 | 47 | 3 |
+| Rank four mean | Record first | 38 | 46 | 36 | 1 |
+| Rank four mean | Puzzle first | 44 | 45 | 42 | 2 |
+| Rank four mean | Both orders | 36 | 44 | 33 | 1 |
+| Intact | Separate | 48 | 40 | 40 | 9 |
+| Intact | Common | 48 | 36 | 36 | 8 |
+| Intact | Record first | 43 | 46 | 41 | 6 |
+| Intact | Puzzle first | 43 | 41 | 36 | 5 |
+| Intact | Both orders | 38 | 41 | 31 | 4 |
 
 Seconds cover batched generation excluding model loading. Buffers are the server allocation on the GB10. The teacher uses a different runtime and tokenizer.
 
@@ -14070,6 +14143,11 @@ Seconds cover batched generation excluding model loading. Buffers are the server
 | Activation fit | 21.8 | 2407 | 3,408.4 |
 | Mean response | 21.8 | 2435 | 3,408.4 |
 | Reversed fit | 21.5 | 2415 | 3,408.4 |
+| Whole command | 20.7 | 2325 | 3,408.4 |
+| Whole command sign control | 21.7 | 2427 | 3,408.4 |
+| Rank four activation fit | 21.6 | 2404 | 3,408.2 |
+| Rank four mean | 21.7 | 2433 | 3,408.2 |
+| Intact | 24.0 | 2439 | 3,689.8 |
 
 ### Where should the 2.39B model keep more channels?
 
