@@ -3,6 +3,7 @@
 import unittest
 
 import selection_audit as a
+import selection_matched as m
 
 
 def example(depth=8):
@@ -16,6 +17,38 @@ def example(depth=8):
 
 
 class SelectionAudit(unittest.TestCase):
+    def test_matched_gains_balance_three_included_splits(self):
+        target = "balance"
+        cfg = {"plans": m.plans(example(26))}
+        plan = cfg["plans"]
+        plan[target]["selected"] = plan[target]["quiet"]
+        values = {"cut": [4.0] * 32, "energy": [1.0] * 32, "losses": {}}
+        for seq in m.sites(plan):
+            higher = seq[0] % 2 if len(seq) == 4 else not seq[0] % 2
+            values["losses"][m.code(seq)] = [4.0 if higher else 1.0] * 32
+        idx = m.groups("A")[target]
+        self.assertEqual(
+            m.compare(plan, values, target, idx, "selected", False), (0, 1, 1)
+        )
+        self.assertEqual(
+            m.compare(plan, values, target, idx, "selected", True), (1, 0, -1)
+        )
+        expected = {k: values for k in m.PANELS}
+        m.verify(cfg, expected)
+        values["losses"].popitem()
+        self.assertRaises(ValueError, m.verify, cfg, expected)
+        self.assertRaises(ValueError, m.verify, cfg, {"A": values})
+
+    def test_matched_dependencies(self):
+        import campaign
+
+        jobs = list(campaign.plan())
+        order = {job.key: i for i, job in enumerate(jobs)}
+        for n in (24, 14):
+            job = m.job(n)
+            self.assertIn(a.x.marker(n), job.requires)
+            self.assertLess(order[a.x.job(n).key], order[job.key])
+
     def test_held_out_values_have_no_effect_on_choices(self):
         src, dst = example(), example()
         groups = list("abcd") * 4

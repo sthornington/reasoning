@@ -285,6 +285,7 @@ def order_followups(early_layouts, trimmed):
     import renamed_paths
     import request_stop
     import residual_lora
+    import selection_matched
     import state_bridge
     import state_completion
     import state_contrast
@@ -1009,14 +1010,16 @@ def order_followups(early_layouts, trimmed):
                                             )
                             yield transfer_exchange.job("student")
                             for n in (24, 14):
+                                yield selection_matched.job(n)
+                            yield transfer_exchange.job("middle")
+                            for n in (24, 14):
                                 yield projection_gain.job(n)
                                 name = projection_gain.key(n)
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
-                            yield from responses.values()
-                            yield transfer_exchange.job("middle")
-                            yield from cutoff_trial.jobs("direct")
                             yield transfer_exchange.job("dense")
+                            yield from responses.values()
+                            yield from cutoff_trial.jobs("direct")
                             for role in transfer_exchange.tr.LABELS:
                                 yield transfer_exchange.job(role, "generation")
                             for n in (24, 14):

@@ -61,6 +61,12 @@ class Exchange(unittest.TestCase):
             weights = [layer.mlp.down_proj.weight.clone() * -2 for layer in body.layers]
             reference = x.differences(start)
             trial = x.screen(body, payload, reference, weights, list(range(4)))
+            import selection_matched
+
+            changes = selection_matched.measure(
+                body, payload, reference, weights, {"skill": {"selected": [0, 1, 2, 3]}}
+            )
+            self.assertEqual(set(changes["losses"]), {"0", "1", "2", "3", "0,1,2,3"})
             for i, layer in enumerate(body.layers):
                 w = layer.mlp.down_proj.weight
                 old = w.clone()
@@ -69,6 +75,7 @@ class Exchange(unittest.TestCase):
                 w.copy_(old)
                 own, swap = trial["layers"][str(i)]
                 self.assertEqual(own, expected)
+                self.assertEqual(changes["losses"][str(i)], expected)
                 self.assertNotEqual(own, swap)
             self.assertTrue(torch.equal(start, x.forward(body, payload)))
             self.assertRaises(

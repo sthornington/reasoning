@@ -51,6 +51,7 @@ def report():
     import refit_work
     import request_stop
     import selection_audit
+    import selection_matched
     import stream_balance
     import stream_geometry
     import stream_modes
@@ -232,6 +233,7 @@ def report():
         + exchange_answers.report()
         + transfer_exchange_report.report()
         + selection_audit.report()
+        + selection_matched.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()
