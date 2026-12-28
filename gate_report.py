@@ -38,6 +38,7 @@ def report():
     import stream_transfer
     import trajectory_cut
     import trajectory_prompt
+    import width_answers
     import width_transfer
     import work_cross
     import writer_delta
@@ -159,6 +160,7 @@ def report():
         + stream_balance.report()
         + stream_transfer.report()
         + width_transfer.report()
+        + width_answers.report()
         + stream_modes.report()
         + stream_pairing.report()
         + stream_reason.report()

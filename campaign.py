@@ -288,6 +288,7 @@ def order_followups(early_layouts, trimmed):
     import verdict_fit
     import verdict_language
     import verdict_map
+    import width_answers
     import width_transfer
     import work_budget
     import work_cross
@@ -749,12 +750,21 @@ def order_followups(early_layouts, trimmed):
                     yield next(written)
                     yield width_transfer.job("middle")
                     yield from fit_response(24)
+                    small_answers = iter(width_answers.jobs("student"))
+                    yield next(small_answers)
                     # Measure stopping effects on each checkpoint before its repairs.
                     middle_generation = iter(stream_reason.jobs("middle"))
                     yield next(middle_generation)
                     yield next(middle_generation)
+                    middle_deadlines = iter(stream_stop.jobs("middle"))
+                    yield next(middle_deadlines)
+                    yield next(middle_deadlines)
+                    middle_answers = iter(width_answers.jobs("middle"))
+                    yield next(middle_answers)
                     yield work_cross.job("middle", 1)
                     yield from written
+                    yield next(middle_answers)
+                    yield next(small_answers)
                     yield from layer_reserve.jobs(writer_delta.keys(24))
                     # Compare the same deployed files directly with their training teacher.
                     repeat_writers = (packed_gain.base(24), *writer_distill.keys(24))
@@ -780,7 +790,9 @@ def order_followups(early_layouts, trimmed):
                     yield from layer_reserve.jobs(parcel_fit.ARMS)
                     yield work_cross.job("dense", 2)
                     yield from middle_generation
-                    yield from stream_stop.jobs("middle")
+                    yield from middle_deadlines
+                    yield from small_answers
+                    yield from middle_answers
                     yield from work_repeat.trials(parcel_fit.ARMS)
                     for key in parcel_fit.ARMS:
                         yield independent.pop("independent-deliberating-" + key)
@@ -793,6 +805,7 @@ def order_followups(early_layouts, trimmed):
                     yield writer_reference.job("student", "main")
                     yield from dense_generation
                     yield from stream_stop.jobs("dense")
+                    yield from width_answers.jobs("dense")
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))
                     yield from work_repeat.trials(
                         key for key in trajectory_cut.FILES if key not in repeat_writers
