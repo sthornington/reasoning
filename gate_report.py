@@ -22,6 +22,7 @@ def report():
     import argument_switch
     import card_parity
     import contract_trial
+    import evidence_scale_report
     import evidence_triples
     import gate_boundary
     import gate_exchange
@@ -215,6 +216,7 @@ def report():
         + preserve_report.report()
         + web_exchange_report.report()
         + web_reverse_report.report()
+        + evidence_scale_report.report()
         + refit_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()

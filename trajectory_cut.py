@@ -29,6 +29,14 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+EVIDENCE_SCALES = {
+    "splitweb": "14B conditional web",
+    "invertweb": "14B reversed web",
+    "lowerweb": "14B lower web",
+    "esplitweb": "8B conditional web",
+    "einvertweb": "8B reversed web",
+    "elowerweb": "8B lower web",
+}
 REVERSE = {
     "undoearly": "14B restore layer 7 group",
     "undolate": "14B restore layer 25 group",
@@ -122,7 +130,10 @@ FILES.update(
 )
 FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in UNDO.items()})
 FILES.update(
-    {f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in (FINISH | WEB | REVERSE).items()}
+    {
+        f"track-24-{k}": f"{WIDTHS[24]}, {v}"
+        for k, v in (FINISH | WEB | REVERSE | EVIDENCE_SCALES).items()
+    }
 )
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
 
@@ -150,6 +161,10 @@ def receipt(k):
         import projection_refit
 
         return projection_refit.marker(n)
+    if kind in EVIDENCE_SCALES:
+        import evidence_scales
+
+        return evidence_scales.marker(evidence_scales.teacher_for(kind))
     if kind in REVERSE:
         import web_reverse
 
@@ -569,6 +584,10 @@ def checked(k):
         import projection_refit
 
         return projection_refit.checked(k)
+    if kind in EVIDENCE_SCALES:
+        import evidence_scales
+
+        return evidence_scales.checked(k)
     if kind in REVERSE:
         import web_reverse
 

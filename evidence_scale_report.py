@@ -1,0 +1,125 @@
+"""Report first-token causal effects separately from generated behavior and costs."""
+
+import math
+from statistics import mean
+
+import evidence_scales as e
+import month_progress as mp
+import preserve_report as pr
+from followups import row
+from width_study import read
+
+
+def forecast(v):
+    change = v["forecast"]
+    return [
+        mean(change[3:48:4]) - mean(change[:48:4]),
+        math.sqrt(mean(x * x for x in change[48:])),
+    ]
+
+
+def report():
+    internal, accuracy, estimates, behavior, costs = [], [], [], [], []
+    files = ["teacher"]
+    for guide in e.ARMS:
+        if not e.marker(guide).exists():
+            continue
+        doc = read(e.marker(guide))
+        data = e.verify(guide, doc)
+        base = e.r.source(guide)
+        arms = [base, *e.keys(guide)]
+        files.extend(arms)
+        for key in arms:
+            entry = data[key]
+            label = e.t.FILES[key]
+            if key != base:
+                estimates.append(
+                    row(
+                        label,
+                        f"{doc['config']['parameters']:,}",
+                        f"{doc['config']['bytes']:,}",
+                        f"{entry['changed']:,}",
+                        f"{entry['rms']:.5f}",
+                        *(f"{a:+.4f}" for a in forecast(entry)),
+                    )
+                )
+            for i, rec in enumerate(entry["panels"]):
+                wrong, readable, gap, web, excess, pairs = e.summary(rec["own"])
+                prior = e.summary(data[base]["panels"][i]["own"])[2]
+                transfer = e.summary(rec["other"])[2] if key != base else None
+                internal.append(
+                    row(
+                        label,
+                        ("Catalog", "New names")[i],
+                        f"{wrong:+.3f}",
+                        f"{readable:+.3f}",
+                        f"{gap:+.3f}",
+                        f"{gap - prior:+.3f}",
+                        f"{transfer - prior:+.3f}" if transfer is not None else "–",
+                        web,
+                        excess,
+                        pairs,
+                    )
+                )
+            for i, sample in enumerate(entry["physical"]):
+                loss, sets = e.p.metrics(sample)
+                losses = e.p.losses(data[base]["physical"][i], sample)
+                accuracy.append(
+                    row(
+                        label,
+                        ("Fit", "Check")[i],
+                        f"{loss:.4f}",
+                        *(
+                            x
+                            for u, v in zip(sets, losses, strict=True)
+                            for x in (len(u), v)
+                        ),
+                    )
+                )
+        a, b = mp.comparisons(base, arms)
+        behavior += a
+        costs += b
+    if not internal:
+        return []
+    lines = [
+        "### Can a final projection distinguish conflicting evidence from sufficient evidence?",
+        "",
+        "These [edits](ACTIVATIONS.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) only change the final down projection’s existing scales in each full-command file. The first table describes the fit. RMS measures the fractional adjustment before rounding. Predicted gap is the linearized change in web preference for conflicting versus sufficient evidence. Protected drift is the predicted RMS change in the original top-two margin at command endings and reasoning openings.",
+        "",
+        "| File | Parameters | Bytes | Scales changed | RMS | Predicted gap | Protected drift |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *estimates,
+        "",
+        "The following table uses reloaded files. Gap is the average web log odds with a conflicting observation minus the same quantity with the correct observation. Change compares with the corresponding full-command source. Transferred repeats that change calculation after moving the edit’s activation difference to the opposite observation. Pairs counts a web opening on the conflicting side only. A non-web opening can still be wrong. Both panels reuse source measurements.",
+        "",
+        "| File | Panel | Conflict | Sufficient | Gap | Change | Transferred | Web on conflict /24 | Web on sufficient /24 | Pairs /24 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *internal,
+        "",
+        "At each supplied prefix, require all expected tokens including termination. Lost counts original successes on the same questions. Preferences require the correct first differing token to outrank the paired alternative on both sides.",
+        "",
+        "| File | Panel | Tool loss | Exact /32 | Lost | Pairs /16 | Lost | Preferences /16 | Lost | Commands /48 | Lost |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *accuracy,
+        "",
+    ]
+    if behavior:
+        lines += [
+            "The independent catalog lets each file choose actions and follow up on tool results. Done requires the correct answer and minimal tool sequence. Reading provides the two records directly.",
+            "",
+            "| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |",
+            "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *pr.actions(files),
+            "",
+            "Gains and losses compare the same 120B successes against each corresponding full-command source. All lost includes regressions on tasks that the teacher missed.",
+            "",
+            "| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *behavior,
+            "",
+            "| Panel | File | Runtime buffers MiB | Total batch seconds |",
+            "|---|---|---:|---:|",
+            *costs,
+            "",
+        ]
+    return lines

@@ -105,6 +105,37 @@ def repeated_rows(data):
             )
 
 
+def history(parent, base, edited):
+    return [
+        len(parent),
+        len(parent & base),
+        len(parent & base & edited),
+        len((parent - base) & edited),
+        len(parent & (base - edited)),
+        len(edited - parent - base),
+        len(base - edited),
+    ]
+
+
+def recovery_rows(data):
+    for role, entries in data.items():
+        if role == "teacher":
+            continue
+        for i, cases in enumerate(t.panels()):
+            wins = {k: summarize(arm, cases, i) for k, arm in entries.items()}
+            for k in t.FIT:
+                for group in ("all", *t.tr.bal.s.lessons.KINDS):
+                    correct = [
+                        wins[name][1] if group == "all" else wins[name][2][group]
+                        for name in ("intact", "cut", k)
+                    ]
+                    if group != "all" and not any(correct):
+                        continue
+                    yield row(
+                        t.LABELS[role], i + 1, t.ARMS[k], group, *history(*correct)
+                    )
+
+
 def report():
     data = {r: t.checked(r) for r in t.LABELS if t.marker(r).exists()}
     if not data:
@@ -194,6 +225,12 @@ def report():
         "| Model | Fit | Unfinished | Same | Different | Pairs correct | Singles correct | Correct from same reply |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
         *repeated_rows(data),
+        "",
+        "How many original successes came back? Original refers to the uncompressed student. Survived counts original successes that remained after the cut. Kept and broken split those survivors after the refit. Recovered counts the original successes lost to the cut and restored by the refit. New counts pairs missed by both prior models. All lost counts every regression from the cut. Skill rows with no successes at any stage are omitted.",
+        "",
+        "| Model | Set | Fit | Skill | Original | Survived | Kept | Recovered | Broken | New | All lost |",
+        "|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *recovery_rows(data),
         "",
         "Positive reductions favor fitting on repaired inputs over fitting on intact inputs. Intervals resample complete pairs 2,000 times within skill and difficulty. They describe problem variation within a checkpoint.",
         "",

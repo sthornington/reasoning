@@ -222,6 +222,7 @@ def order_followups(early_layouts, trimmed):
     import digit_unaided
     import display_trial as display
     import down_lora
+    import evidence_scales
     import function_order
     import gate_boundary
     import gate_direction
@@ -928,6 +929,12 @@ def order_followups(early_layouts, trimmed):
                                 for name in reversed_files:
                                     yield independent.pop("independent-direct-" + name)
                             yield refit_transfer.job("teacher")
+                            for guide in evidence_scales.ARMS:
+                                evidence_files = evidence_scales.keys(guide)
+                                yield evidence_scales.job(guide)
+                                yield from state_tools.jobs("direct", evidence_files)
+                                for name in evidence_files:
+                                    yield independent.pop("independent-direct-" + name)
                             for width in (14, 24):
                                 repair_files = projection_refit.keys(width)
                                 yield projection_refit.job(width)
@@ -937,6 +944,10 @@ def order_followups(early_layouts, trimmed):
                             for width in (14, 24):
                                 yield from layer_reserve.jobs(
                                     projection_refit.keys(width)
+                                )
+                            for guide in evidence_scales.ARMS:
+                                yield from layer_reserve.jobs(
+                                    evidence_scales.keys(guide)
                                 )
                             yield from refit_work.jobs()
 

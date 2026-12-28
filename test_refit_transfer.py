@@ -147,3 +147,10 @@ class Transfer(unittest.TestCase):
         self.assertEqual(
             partition({"rows": rows, "seconds": 1}, cases), [1, 1, 1, 1, 4, 1]
         )
+
+    def test_three_stage_recoveries(self):
+        from refit_transfer_report import history
+
+        self.assertEqual(
+            history({1, 2, 3, 4}, {1, 2, 5, 6}, {1, 3, 5, 7}), [4, 2, 1, 1, 1, 1, 2]
+        )
