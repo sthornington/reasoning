@@ -420,6 +420,18 @@ def job(guide):
     )
 
 
+def measure_edit(engine, panels, originals):
+    estimates = []
+    for seq, (_, old) in zip(panels, originals, strict=True):
+        own, new = w.measure(engine, seq)
+        rollback, _ = w.measure(engine, seq, (old, new, "restore"))
+        if rollback != originals[len(estimates)][0]:
+            raise ValueError("Activation rollback changed margins")
+        paired, _ = w.measure(engine, seq, (old, new, "paired"))
+        estimates.append({"own": own, "other": paired})
+    return estimates
+
+
 def run(guide):
     import torch
 
@@ -473,14 +485,7 @@ def run(guide):
                 gains = [None] * LAYER + [1 + delta]
                 sha, counts = pg.export(gg, src, k, gains, cfg, only=LAYER)
             with writer.decoded(engine, gg, t.path(k), drops, True, edited_down=LAYER):
-                estimates = []
-                for seq, (_, old) in zip(panels, originals, strict=True):
-                    own, new = w.measure(engine, seq)
-                    rollback, _ = w.measure(engine, seq, (old, new, "restore"))
-                    if rollback != originals[len(estimates)][0]:
-                        raise ValueError("Activation rollback changed margins")
-                    paired, _ = w.measure(engine, seq, (old, new, "paired"))
-                    estimates.append({"own": own, "other": paired})
+                estimates = measure_edit(engine, panels, originals)
                 data[k] = {
                     "sha256": sha,
                     "changed": counts[0],

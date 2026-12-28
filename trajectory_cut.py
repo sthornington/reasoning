@@ -29,6 +29,16 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+GUIDED_COMMANDS = {
+    "cmdall": "14B all command tokens",
+    "cmdstart": "14B first command token",
+    "ecmdall": "8B all command tokens",
+    "ecmdstart": "8B first command token",
+}
+LOCAL_COMMANDS = {
+    "localcmdall": "Local all command tokens",
+    "localcmdstart": "Local first command token",
+}
 EVIDENCE_SCALES = {
     "borrowweb": "14B using 8B scales",
     "eborrowweb": "8B using 14B scales",
@@ -131,6 +141,7 @@ FILES.update(
             | MONTH
             | REQUEST
             | PROTECT
+            | LOCAL_COMMANDS
         ).items()
     }
 )
@@ -138,7 +149,7 @@ FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in UNDO.items()})
 FILES.update(
     {
         f"track-24-{k}": f"{WIDTHS[24]}, {v}"
-        for k, v in (FINISH | WEB | REVERSE | EVIDENCE_SCALES).items()
+        for k, v in (FINISH | WEB | REVERSE | EVIDENCE_SCALES | GUIDED_COMMANDS).items()
     }
 )
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
@@ -163,6 +174,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in LOCAL_COMMANDS or kind in GUIDED_COMMANDS:
+        import command_margin
+
+        return command_margin.marker(command_margin.owner(k))
     if kind in REFIT:
         import projection_refit
 
@@ -586,6 +601,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in LOCAL_COMMANDS or kind in GUIDED_COMMANDS:
+        import command_margin
+
+        return command_margin.checked(k)
     if kind in REFIT:
         import projection_refit
 

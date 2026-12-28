@@ -199,6 +199,7 @@ def order_followups(early_layouts, trimmed):
     import card_order_cut
     import card_order_fit
     import card_parity
+    import command_margin
     import compact_lora
     import compact_lora_trial
     import contract_trial
@@ -953,18 +954,26 @@ def order_followups(early_layouts, trimmed):
                                 yield from state_tools.jobs("direct", repair_files)
                                 for name in repair_files:
                                     yield independent.pop("independent-direct-" + name)
+                            for guide in command_margin.SOURCES:
+                                yield command_margin.job(guide)
+                                for name in command_margin.keys(guide):
+                                    yield from state_tools.jobs("direct", (name,))
+                                    yield independent.pop("independent-direct-" + name)
+                            yield from refit_work.jobs()
                             yield from evidence_live.jobs("direct")
-                            for width in (14, 24):
+                            # Put the matched long reasoning test ahead of the
+                            # many single-layer controls on the same student.
+                            for width in (24, 14):
                                 yield from layer_reserve.jobs(
                                     projection_refit.keys(width)
                                 )
+                            yield from refit_deliberation.jobs()
+                            for guide in command_margin.SOURCES:
+                                yield from layer_reserve.jobs(command_margin.keys(guide))
                             for guide in evidence_scales.RUNS:
                                 yield from layer_reserve.jobs(
                                     evidence_scales.keys(guide)
                                 )
-                            yield from refit_work.jobs()
-
-                            yield from refit_deliberation.jobs()
                             yield from evidence_live.jobs("deliberating")
                             for g in preserve_search.ARMS:
                                 yield from layer_reserve.jobs(preserve_search.keys(g))

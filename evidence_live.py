@@ -6,6 +6,7 @@ import math
 from functools import lru_cache
 from typing import ClassVar
 
+import command_margin as cm
 import evidence_scales as s
 from followups import row
 from inquiry import write
@@ -24,6 +25,9 @@ FILES = [
         for k in (s.r.source(guide), *s.keys(guide), *s.keys(guide + "-up"))
     ),
     *(k for guide in s.BORROW for k in s.keys(guide)),
+    cm.SOURCES["wide"],
+    cm.SOURCES["small"],
+    *(k for guide in cm.SOURCES for k in cm.keys(guide)),
 ]
 
 

@@ -21,6 +21,7 @@ def report():
     import argument_progress
     import argument_switch
     import card_parity
+    import command_margin_report
     import contract_trial
     import evidence_live
     import evidence_scale_report
@@ -218,6 +219,7 @@ def report():
         + web_exchange_report.report()
         + web_reverse_report.report()
         + evidence_scale_report.report()
+        + command_margin_report.report()
         + evidence_live.report()
         + refit_report.report()
         + refit_transfer_report.report()
