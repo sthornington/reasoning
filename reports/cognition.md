@@ -5874,6 +5874,8 @@ The [standalone check](ACTIVATIONS.md#can-answer-format-explain-the-calculation-
 | 1.71B, trained steps | replication | 1 | 0 | 1 | 0 | 1 | 1 |
 | 1.71B, answer sites | original | 1 | 0 | 1 | 0 | 2 | 1 |
 | 1.71B, answer sites | replication | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, reverse signal | original | 0 | 0 | 0 | 1 | 0 | 0 |
+| 1.71B, reverse signal | replication | 0 | 0 | 0 | 1 | 0 | 0 |
 
 Pooling the two sets gives 16 pairs per operation. Gained counts pairs solved only when the correct work is supplied. Lost counts pairs solved unaided but missed with the correct work. Switch counts the subset of Given that follows the other calculation in both directions when the work is exchanged.
 
@@ -5891,6 +5893,10 @@ Pooling the two sets gives 16 pairs per operation. Gained counts pairs solved on
 | 1.71B, answer sites | Order | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, answer sites | Coordinate | 0 | 1 | 1 | 0 | 1 |
 | 1.71B, answer sites | Correction | 1 | 0 | 0 | 1 | 0 |
+| 1.71B, reverse signal | Arithmetic | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, reverse signal | Order | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, reverse signal | Coordinate | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, reverse signal | Correction | 0 | 0 | 0 | 0 | 0 |
 
 ### Does the final number change by the right amount?
 
@@ -5910,6 +5916,10 @@ On these arithmetic pairs the last withdrawal increases by one. On coordinate pa
 | 1.71B, answer sites | Arithmetic | given | 16 | 16 | 1 | 0 |
 | 1.71B, answer sites | Coordinate | self | 16 | 15 | 1 | 0 |
 | 1.71B, answer sites | Coordinate | given | 16 | 15 | 3 | 1 |
+| 1.71B, reverse signal | Arithmetic | self | 16 | 12 | 1 | 0 |
+| 1.71B, reverse signal | Arithmetic | given | 16 | 15 | 1 | 0 |
+| 1.71B, reverse signal | Coordinate | self | 16 | 14 | 3 | 0 |
+| 1.71B, reverse signal | Coordinate | given | 16 | 13 | 5 | 0 |
 
 ## Do activations from a wider student help compute a different answer?
 
@@ -5944,6 +5954,43 @@ The four refits replace both factors of four existing rank-eight adapters. Only 
 | 1.71B, reverse signal | 0 | -0.067 | 32 | 0 | 0 | 0 | 0 |
 | 1.71B, random sites | 0 | +0.116 | 32 | 0 | 0 | 0 | 0 |
 | 1.71B, quiet sites | 0 | +0.100 | 32 | 0 | 0 | 0 | 0 |
+
+## Can the same answer signal move between unrelated problems?
+
+The [controlled digit experiment](ACTIVATIONS.md#does-the-transferred-signal-follow-the-input-or-the-answer-digit) crosses the changed operand and the answer digit at four frozen layers. Each set has eight groups of eight pairs. The first set has four earlier steps and the second has six. Each intervention uses an equally long vector at a given site for a given pair. All changes come from the 2.69B worked student. The model receives the work and the shared answer prefix.
+
+Half gap is half the difference between adding and subtracting the signal, in the correct digit's margin over the alternative. Both requires the correct final digit on both questions when adding the signal. Parent and Donor score the same pairs without interventions. Each numerator is out of 64.
+
+| Set | Which digits match | Half gap | Both | Reversed both | Parent | Donor |
+|---|---|---:|---:|---:|---:|---:|
+| First | Own | +6.513 | 61 | 0 | 7 | 63 |
+| First | Same answer | +6.464 | 60 | 0 | 7 | 63 |
+| First | Same input | +0.945 | 0 | 0 | 7 | 63 |
+| First | Neither | +0.907 | 0 | 0 | 7 | 63 |
+| First | Other operation, same answer | +6.512 | 63 | 0 | 7 | 63 |
+| First | Other operation, neither | +0.979 | 0 | 0 | 7 | 63 |
+| Repeat | Own | +6.378 | 61 | 0 | 7 | 63 |
+| Repeat | Same answer | +6.345 | 63 | 0 | 7 | 63 |
+| Repeat | Same input | +0.918 | 0 | 0 | 7 | 63 |
+| Repeat | Neither | +0.860 | 0 | 0 | 7 | 63 |
+| Repeat | Other operation, same answer | +6.431 | 63 | 0 | 7 | 63 |
+| Repeat | Other operation, neither | +0.942 | 0 | 0 | 7 | 63 |
+
+Within an operation we subtract the effect of matching only the input from the effect of matching only the answer. Across operations we compare matching only the answer with matching neither. The counts give groups with a positive difference. All eight contrasts within each group reuse the same examples. Selecting a donor by answer requires knowing that answer.
+
+| Set | Within operation | Positive /8 | Across operations | Positive /8 |
+|---|---:|---:|---:|---:|
+| First | +5.519 | 8 | +5.532 | 8 |
+| Repeat | +5.427 | 8 | +5.489 | 8 |
+
+Each row below identifies the operation the smaller model solves. Across is the difference in half gaps for the same answer versus neither, with signals from the other operation. The remaining columns count correct pairs out of 32. Same answer and Same input use donors from the same operation. The final two columns use donors from the other operation.
+
+| Set | Recipient | Across | Parent | Own | Same answer | Same input | Other, same answer | Other, neither |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| First | Subtraction | +5.335 | 0 | 31 | 31 | 0 | 31 | 0 |
+| First | Addition | +5.730 | 7 | 30 | 29 | 0 | 32 | 0 |
+| Repeat | Subtraction | +5.559 | 0 | 31 | 32 | 0 | 31 | 0 |
+| Repeat | Addition | +5.419 | 7 | 30 | 31 | 0 | 32 | 0 |
 
 ## Which arithmetic changes can the model follow unaided?
 

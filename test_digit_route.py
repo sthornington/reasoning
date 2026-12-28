@@ -68,7 +68,12 @@ class MatchedDigits(unittest.TestCase):
         record["Other operation, same answer"]["reversed"]["margin"] = [-4.0] * 32 + [
             0.0
         ] * 96
+        record["Other operation, same answer"]["aligned"]["both"][5] = True
         report = d.summary(record)
+        self.assertIn("| First | Addition | +1.000 | 0 | 0 | 0 | 0 | 1 | 0 |", report)
+        self.assertIn(
+            "| First | Subtraction | +1.000 | 0 | 0 | 0 | 0 | 0 | 0 |", report
+        )
         self.assertIn("| First | +1.000 | 8 | +1.000 | 4 |", report)
         self.assertIn("| Repeat | -1.000 | 0 | +0.000 | 0 |", report)
         record["Same input"]["aligned"]["margin"][0] = float("nan")

@@ -1,6 +1,25 @@
 # Can the student conserve reasoning and tool use?
 
-A signal from the 2.69B student raised the 1.71B student's score from 0 to 25 of 32 pairs on a single answer token. Fitting that signal into the smaller file retained 4 of 32. On a separate unaided test the 120B teacher solved 95 of 112 reasoning pairs and won all 24 games. The 1.71B student solved one pair and lost every game both before and after the edit.
+A signal for the last digit moved between addition and subtraction. With the calculation and earlier digits supplied, the 1.71B student went from 7 to 63 correct pairs out of 64 in each of two tests. Choosing the signal required knowing the right digit. A separate weight edit left unaided reasoning at 1 of 112 pairs, against 95 for the 120B teacher.
+
+## What does the signal carry?
+
+**A signal taken from an addition problem can make the smaller model finish a subtraction problem, provided the final digits match.** The reverse also worked. We held four layers fixed and [tested two sets of 64 pairs](reports/cognition.md#can-the-same-answer-signal-move-between-unrelated-problems). In each pair, changing the last number in the problem changed the last digit of the answer. Neither answer digit matched either changed input digit.
+
+We ran the 2.69B model on a donor pair and added the difference between its internal responses, split equally with opposite signs, to the 1.71B model. We matched the size of each intervention. We supplied all the work and all but the last answer digit. A pair counted only if both predicted digits were right.
+
+| Source of the signal | First set /64 | Second set /64 |
+|---|---:|---:|
+| No intervention | 7 | 7 |
+| The same two problems | 61 | 61 |
+| Different problems, same operation and answer digits | 60 | 63 |
+| Same operation and changed input digits only | 0 | 0 |
+| Other operation, same answer digits | 63 | 63 |
+| Other operation, neither matches | 0 | 0 |
+
+In each set the addition signal worked for 31 of 32 subtraction pairs. The subtraction signal worked for 32 of 32 addition pairs. Reversing the matching signal scored zero. Matching the answer gave a stronger effect than matching the input in all eight groups of each set. Groups reuse questions across interventions.
+
+**This tells us something specific about layers 21, 23, 24 and 25.** Taken together, their outputs carry a preference for the next digit that works across these two operations. We selected a matching signal using the correct answer, so this test cannot show how the model derives the digit or whether it could select that signal unaided. Both sets used the same checkpoints and adjacent digits from one to eight. The next step is to find where the smaller model can distinguish the right digit before we supply it.
 
 ## Can we move the answer signal between widths?
 

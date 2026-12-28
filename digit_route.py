@@ -269,6 +269,7 @@ def summary(data):
         "|---|---|---:|---:|---:|---:|---:|",
     ]
     contrasts = []
+    directions = []
     for index, label in enumerate(("First", "Repeat")):
         start = index * 8 * GROUPS
         panel = slice(start, start + 8 * GROUPS)
@@ -282,6 +283,22 @@ def summary(data):
                     sum(data[key]["reversed"]["both"][panel]),
                     sum(data["parent"]["both"][panel]),
                     sum(data["donor"]["both"][panel]),
+                )
+            )
+        for offset, dest in ((0, "Subtraction"), (4, "Addition")):
+            ids = [start + g * 8 + offset + j for g in range(GROUPS) for j in range(4)]
+            same = "Other operation, same answer"
+            neither = "Other operation, neither"
+            directions.append(
+                row(
+                    label,
+                    dest,
+                    f"{mean(gap[same][i] - gap[neither][i] for i in ids):+.3f}",
+                    sum(data["parent"]["both"][i] for i in ids),
+                    *(
+                        sum(data[key]["aligned"]["both"][i] for i in ids)
+                        for key in ("Own", "Same answer", "Same input", same, neither)
+                    ),
                 )
             )
         contrasts.append(
@@ -303,6 +320,12 @@ def summary(data):
         "| Set | Within operation | Positive /8 | Across operations | Positive /8 |",
         "|---|---:|---:|---:|---:|",
         *contrasts,
+        "",
+        "Each row below identifies the operation the smaller model solves. Across is the difference in half gaps for the same answer versus neither, with signals from the other operation. The remaining columns count correct pairs out of 32. Same answer and Same input use donors from the same operation. The final two columns use donors from the other operation.",
+        "",
+        "| Set | Recipient | Across | Parent | Own | Same answer | Same input | Other, same answer | Other, neither |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *directions,
         "",
     ]
 
