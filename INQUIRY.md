@@ -16,6 +16,8 @@ We can find layers that affect the same decision in two related students. A new 
 
 **Separate tool choice from using the right argument.** We [changed the training targets](INQUIRY.md#can-the-student-tell-which-record-is-missing) to the correct opening tokens from verified 120B demonstrations. On twelve check questions the deployed student opened both kinds of request correctly ten times. It got the complete web request right zero times. [Adding an irrelevant measurement](INQUIRY.md#why-did-the-web-requests-fail) led it to abandon seven previously correct requests in a separate catalog.
 
+**A repeatable activation effect can point to a poor weight edit.** In the [month selection experiment](INQUIRY.md#which-layer-influences-the-choice-of-month), borrowing a clean layer 23 activation recovered eight correct tokens on one panel and seven on the repeat. Weakening that projection recovered zero. Weakening layer 8 recovered two and five with a supplied prefix. When the [exported model had to generate the entire request](INQUIRY.md#did-the-exported-model-stop-copying-the-distractor), the gain disappeared.
+
 **Which weights caused the tool failures?** We [separated losing adapter inputs from changing the main network](INQUIRY.md#which-weights-account-for-the-lost-searches). On the independent catalog, 32 of the 34 lost searches still worked when only the adapter inputs were removed. [Exchanging nine blocks](INQUIRY.md#did-the-larger-student-choose-the-right-nine-blocks) recovered five of those 32. The larger student's selection tied a random control on total searches and failed the reverse test.
 
 **The first improvement on complete answers failed to repeat.** The [14B response edit](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) raised retention of the 120B reference's solutions from 16 to 26 of 95 on the first panel. On [different questions](INQUIRY.md#did-the-reasoning-gain-survive-a-repeat) retention fell from eight to five of 48. Both files won zero games on both panels. We cannot recommend the edit for deployment. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests the same procedure on the same students.
@@ -436,6 +438,24 @@ Twelve check questions cover six exhibits in two comparison directions. These ex
 
 At 24 tokens per turn, no file in this comparison completed a search on the first catalog. On the independent catalog, the matched edit completed four searches, its random control five, the pooled edit one and its random control one. The matched edit kept three of the 120B reference's 20 successes. Both gradient files lost the starting model's only successful search. Across the catalogs the matched file lost 24 of the starting model's 25 reading successes and the pooled file lost ten.
 
+## Did removing the shared action bias help?
+
+**It changed which weights we tried. The new edit failed its first comparison with random exchanges.** A model can raise the probability of a web request equally in every situation. To ignore that effect when [proposing exchanges](reports/cognition.md#which-exchanges-respond-to-a-change-of-evidence), we subtracted the pooled training signal from the matched signal. We still used the original full score to accept or reject proposals.
+
+We checked that the ordinary search repeated its first eight proposals in the same order. Predicted scores differed by at most 0.000372 between runs. The new search nominated eight different exchanges out of 4,992 possibilities. Its final file differed from the starting cut by one exchange.
+
+For each check question we asked whether the model could match three openings to three evidence states if it knew each opening must be used exactly once. We then dropped that hint and checked whether the model actually chose all three correct opening tokens. The last two columns use complete tasks on the independent catalog with 24 tokens per turn.
+
+| File | Matched with hint /12 | All three unaided /12 | Searches /120 | Reading /24 |
+|---|---:|---:|---:|---:|
+| Starting cut | 8 | 0 | 1 | 8 |
+| Matched | 3 | 0 | 4 | 0 |
+| Pooled | 9 | 1 | 1 | 0 |
+| Contrast | 8 | 0 | 5 | 6 |
+| Contrast random control | 9 | 0 | 6 | 9 |
+
+The new search beat the matched search on the assisted test, tied the starting cut and trailed its own random control. Even on the original layout, the exported file completed zero of twelve database requests and zero of twelve web requests. These are development results from one student and one reasoning teacher.
+
 ## Why did the web requests fail?
 
 **The model could select a tool and still ask for the wrong record.** We [replayed the same 36 prompts](reports/cognition.md#did-the-student-count-cards-instead-of-identifying-the-missing-one) in the deployment runtime. For the matched file, opening-token correctness agreed with the internal check on every prompt. Ten of twelve database requests had the right argument. None of the twelve web requests did. On the pooled file, three opening scores changed across runtimes and three complete web requests were correct.
@@ -453,6 +473,50 @@ On the [independent catalog](reports/cognition.md#does-an-irrelevant-observation
 | Pooled, 24 tokens | 7 | 12 | 0 |
 
 The matched file requested the irrelevant month in 19 of 24 cases, including all seven previously correct cases it lost. The [activation test](ACTIVATIONS.md#where-does-the-wrong-month-enter-the-request) supplies the common start of the request to isolate the choice of month. Success there would still require confirmation on autonomous searches.
+
+## Which layer influences the choice of month?
+
+**Layer 23 carried a reproducible signal. The smaller intervention effect at layer 8 hid a more useful weight change.** We gave the 2.69B matched model the start of a web request up to the first token where the right and misleading months diverge. Each question appeared with and without the misleading observation. We then [swapped activations](reports/cognition.md#where-does-the-wrong-month-enter-the-request) in both directions at one projection at a time. The other run supplied only the projection output at the final prefix position.
+
+Layer 23's feedforward projection had the strongest average effect among 52 sites. Layer 8 had the smallest absolute effect among feedforward projections. We froze both choices before repeating the interventions with changed exhibit names, month assignments, card numbers, card order and wording. The underlying public observations recur. Positive numbers below mean the clean activation increased preference for the right token or that the reverse swap reduced it. The control swaps opposite comparisons that require the same month.
+
+| Layer and panel | Clean into distracted | Reverse | Mean | Absolute control |
+|---|---:|---:|---:|---:|
+| 23, original | 1.964 | 3.172 | 2.568 | 0.072 |
+| 23, repeat | 1.714 | 2.469 | 2.091 | 0.156 |
+| 8, original | 0.010 | −0.010 | 0.000 | 0.029 |
+| 8, repeat | 0.042 | −0.008 | 0.017 | 0.034 |
+
+The layer 23 mean exceeded the control on every exhibit in both panels. Borrowing the clean activation raised correct choices on distracted questions from **4 to 12 of 24** and **1 to 8 of 24**, losing none. Layer 8 recovered zero this way. The reverse swaps reduced the average margin at layer 23 without changing which clean questions the student answered correctly. The clean activation comes from a second run where we already removed the distractor.
+
+The separate [weight test](ACTIVATIONS.md#where-does-the-wrong-month-enter-the-request) changed the entire projection at every position. We required the correct token to win over the full vocabulary and restored the original weights and predictions after each site's tests.
+
+| Projection change | Original clean /24 | Original distracted /24 | Repeat clean /24 | Repeat distracted /24 |
+|---|---:|---:|---:|---:|
+| Unchanged | 16 | 4 | 18 | 1 |
+| Layer 23 ×0.75 | 16 | 4 | 18 | 1 |
+| Layer 23 ×1.25 | 16 | 4 | 18 | 0 |
+| Layer 8 ×0.75 | 16 | 6 | 18 | 6 |
+| Layer 8 ×1.25 | 16 | 2 | 20 | 0 |
+
+**Our prediction favoring layer 23 failed.** Attenuating layer 8 preserved every clean success and recovered two distracted choices on one exhibit and five on three other exhibit identities in the repeat. These are small counts. The experiment distinguishes where a difference between inputs appears from what happens if we weaken the same projection throughout a sequence.
+
+We [exported three files](reports/cognition.md#does-the-quiet-projection-improve-complete-requests) to test complete requests without supplying the command prefix. Each changes 73,728 scale values in a single matrix. All occupy 1,572,387,744 bytes. The follow-up choice of layer 8 used both panels, so it needs independent replication.
+
+## Did the exported model stop copying the distractor?
+
+**It copied the misleading month less often and made other mistakes instead.** Weakening layer 8 cut copies from 19 to seven. The count of other wrong months rose from one to seven. On six trials the model made no web request at all. It got four requests right before and after, losing one previous success and gaining one. On clean inputs it lost five correct requests.
+
+The [independent catalog](reports/cognition.md#does-an-irrelevant-observation-change-the-month-requested) uses 24 tokens per turn here. The first five numeric columns count first commands. The last two count completed searches across all five lookup conditions and the subset that also worked for the 120B reference.
+
+| File | Clean right /24 | Distracted right /24 | Copied /24 | Other month /24 | No web /24 | Searches /120 | Teacher successes kept /20 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Matched baseline | 11 | 4 | 19 | 1 | 0 | 4 | 3 |
+| Layer 8 ×0.75 | 6 | 4 | 7 | 7 | 6 | 3 | 3 |
+| Layer 23 ×0.75 | 10 | 4 | 19 | 1 | 0 | 4 | 2 |
+| Layer 8 ×1.25 | 12 | 3 | 21 | 0 | 0 | 3 | 2 |
+
+All three edits lost at least one search that the matched baseline had completed. None passed the [preservation test](ACTIVATIONS.md#does-the-quiet-projection-improve-complete-requests). These four files have identical parameter counts and used the same 3,407.9 MiB of runtime buffers. This comparison tests how to edit a fixed-size student.
 
 ## Did undoing one exchange repair the search decision?
 

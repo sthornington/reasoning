@@ -374,7 +374,7 @@ def exhibit_counts(base, swap_result, control):
 def report():
     if not marker(SOURCE).exists():
         return []
-    mapping, effects, edits = [], [], []
+    mapping, effects, swaps, edits = [], [], [], []
     for k in FILES:
         if not marker(k).exists():
             continue
@@ -405,6 +405,15 @@ def report():
                         *exhibit_counts(raw, rec["scan"][site], rec["control"][site]),
                     )
                 )
+                swaps.append(
+                    row(
+                        name,
+                        p,
+                        site,
+                        *transitions(raw, rec["scan"][site], 0),
+                        *transitions(raw, rec["scan"][site], 1),
+                    )
+                )
                 for tag, gain in GAINS.items():
                     trial = rec["edits"][site][tag]
                     edits.append(
@@ -427,6 +436,12 @@ def report():
         "| File | Panel | Choice | Projection | Mean | Rescue | Reverse | Control | Positive /12 | Above control /12 |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|",
         *effects,
+        "",
+        "How often did the swap change the winning token? The clean questions received the distracted activation and the distracted questions received the clean activation. Gained and lost count individual changes in correctness against the unmodified baseline.",
+        "",
+        "| File | Panel | Projection | Clean before | After | Gained | Lost | Distracted before | After | Gained | Lost |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *swaps,
         "",
         "Each temporary matrix edit changes one complete projection at every position in the decoded file. Correct requires the requested token to win over the full vocabulary. Count gains and losses within 24 questions for each state. The two logits and success indicators were checked after restoring the original weights. These scores require a supplied prefix and do not establish correct tool use.",
         "",

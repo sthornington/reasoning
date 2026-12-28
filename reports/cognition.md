@@ -9474,6 +9474,11 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 14B matched random | – | – | – | – | – | – | 20 | 5 | 1 |
 | 2.69B, 14B pooled actions | – | – | – | – | – | – | 19 | 1 | 0 |
 | 2.69B, 14B pooled random | – | – | – | – | – | – | 7 | 1 | 0 |
+| 2.69B, 14B contrast actions | – | – | – | – | – | – | 6 | 5 | 6 |
+| 2.69B, 14B contrast random | – | – | – | – | – | – | 6 | 6 | 9 |
+| 2.69B, 14B matched layer 8 ×0.75 | – | – | – | – | – | – | 10 | 3 | 1 |
+| 2.69B, 14B matched layer 23 ×0.75 | – | – | – | – | – | – | 14 | 4 | 0 |
+| 2.69B, 14B matched layer 8 ×1.25 | – | – | – | – | – | – | 15 | 3 | 0 |
 | 2.69B, 14B undo strongest | – | – | – | – | – | – | 16 | 4 | 0 |
 | 2.69B, 14B undo quiet | – | – | – | – | – | – | 14 | 0 | 0 |
 
@@ -9504,6 +9509,9 @@ We [swap blocks](ACTIVATIONS.md#can-measured-block-exchanges-transfer-a-teachers
 | 2.69B | 14B-pooled | Local | 0 | 1.25525 | 1.25525 | 1.21143 | 1.21143 | 0.25572 | 1.42091 | 1.87474 |
 | 2.69B | 14B-pooled | Gradient | 9 | 0.58392 | 0.58392 | 0.56112 | 0.56112 | 0.27889 | 1.06525 | 0.36388 |
 | 2.69B | 14B-pooled | Control | 24 | 0.89512 | 0.89512 | 0.95586 | 0.95586 | 0.37538 | 1.76682 | 0.75099 |
+| 2.69B | 14B-contrast | Local | 0 | 1.49450 | 1.49450 | 1.44047 | 1.44047 | 0.25572 | 1.42091 | 2.51097 |
+| 2.69B | 14B-contrast | Gradient | 1 | 1.40363 | 1.40363 | 1.32055 | 1.32055 | 0.28242 | 1.36785 | 2.20130 |
+| 2.69B | 14B-contrast | Control | 1 | 1.42179 | 1.42179 | 1.40073 | 1.40073 | 0.24872 | 1.45851 | 2.37339 |
 
 The check positions were withheld from choosing exchanges. They had already informed the local cut. Positive gains favor the gradient file. Descriptive 95% intervals resample reasoning pairs within skill and difficulty and whole tool exhibits. The same selection is used for both compared files.
 
@@ -9517,6 +9525,8 @@ The check positions were withheld from choosing exchanges. They had already info
 | 2.69B | 14B-matched | Control | +0.30980 | +0.19602 to +0.42289 |
 | 2.69B | 14B-pooled | Local | +0.65030 | +0.55062 to +0.75695 |
 | 2.69B | 14B-pooled | Control | +0.39474 | +0.28159 to +0.50887 |
+| 2.69B | 14B-contrast | Local | +0.11992 | +0.06175 to +0.18092 |
+| 2.69B | 14B-contrast | Control | +0.08018 | +0.02325 to +0.14032 |
 
 Each round considers three sizes. Predicted reductions use the derivative at the start of the round. Contrast proposals optimize a different quantity so their predicted reductions are omitted. Measured reductions use complete new forward passes on the same 100 positions. Zero in the last column means every exchange was rejected.
 
@@ -9554,6 +9564,14 @@ Each round considers three sizes. Predicted reductions use the derivative at the
 | 2.69B | 14B-pooled | 3 | Control | 0.99168 | – | – | – | -0.01427 | -0.04197 | +0.03122 | 8 |
 | 2.69B | 14B-pooled | 4 | Gradient | 0.64533 | +0.07563 | +0.28903 | +0.55019 | +0.06141 | -0.05732 | +0.01240 | 1 |
 | 2.69B | 14B-pooled | 4 | Control | 0.96046 | – | – | – | -0.03868 | -0.02391 | +0.06533 | 8 |
+| 2.69B | 14B-contrast | 1 | Gradient | 1.49450 | – | – | – | -1.06371 | -1.23050 | -0.85384 | 0 |
+| 2.69B | 14B-contrast | 1 | Control | 1.49450 | – | – | – | +0.07271 | +0.03194 | -0.03557 | 1 |
+| 2.69B | 14B-contrast | 2 | Gradient | 1.49450 | – | – | – | +0.09087 | -0.10917 | -0.57152 | 1 |
+| 2.69B | 14B-contrast | 2 | Control | 1.42179 | – | – | – | -0.05685 | -0.10978 | -0.22961 | 0 |
+| 2.69B | 14B-contrast | 3 | Gradient | 1.40363 | – | – | – | -1.07863 | -1.34204 | -1.31424 | 0 |
+| 2.69B | 14B-contrast | 3 | Control | 1.42179 | – | – | – | -0.11054 | -0.13629 | -0.26564 | 0 |
+| 2.69B | 14B-contrast | 4 | Gradient | 1.40363 | – | – | – | -6.72190 | -6.70041 | -6.80883 | 0 |
+| 2.69B | 14B-contrast | 4 | Control | 1.42179 | – | – | – | -6.67575 | -6.44633 | -6.34993 | 0 |
 
 We measured the actual model file with no adapter. Memory sums runtime buffers. Seconds cover batched generation including interactive play on the reasoning panels.
 
@@ -9571,6 +9589,9 @@ We measured the actual model file with no adapter. Memory sums runtime buffers. 
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 5.5 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled actions | 1,572,387,744 | 3,407.9 | 12.5 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | 1,572,387,744 | 3,407.9 | 13.0 |
+| 2.69B | 14B-contrast | Tools 24 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 5.5 |
+| 2.69B | 14B-contrast | Tools 24 | 2.69B, 14B contrast actions | 1,572,387,744 | 3,407.9 | 7.7 |
+| 2.69B | 14B-contrast | Tools 24 | 2.69B, 14B contrast random | 1,572,387,744 | 3,407.9 | 7.3 |
 
 Here the reference is the 120B teacher. Student counts all successes by the gradient file. Kept and missed partition the reference successes. Gained and lost compare the same reference successes with the indicated control.
 
@@ -9600,6 +9621,12 @@ Here the reference is the 120B teacher. Student counts all successes by the grad
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | reading | 15 | 0 | 0 | 15 | 0 | 0 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
+| 2.69B | 14B-contrast | Tools 24 | 2.69B, local only | minimal | 20 | 5 | 3 | 17 | 3 | 0 |
+| 2.69B | 14B-contrast | Tools 24 | 2.69B, 14B contrast random | minimal | 20 | 5 | 3 | 17 | 1 | 3 |
+| 2.69B | 14B-contrast | Tools 24 | 2.69B, local only | reading | 15 | 6 | 6 | 9 | 0 | 2 |
+| 2.69B | 14B-contrast | Tools 24 | 2.69B, 14B contrast random | reading | 15 | 6 | 6 | 9 | 1 | 4 |
+| 2.69B | 14B-contrast | Tools 24 | 2.69B, local only | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
+| 2.69B | 14B-contrast | Tools 24 | 2.69B, 14B contrast random | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
 
 ### Can a block exchange learn to change actions with evidence?
 
@@ -9617,6 +9644,9 @@ Both calls counts correct first tokens for the two different lookups on the same
 | 14B-pooled | 2.69B, local only | 0 | 0.8383 | 2.5110 | 8 | 0 | 2 | 0 | 0 |
 | 14B-pooled | 2.69B, 14B pooled actions | 9 | 0.6721 | 1.1025 | 1 | 12 | 8 | 8 | 1 |
 | 14B-pooled | 2.69B, 14B pooled random | 24 | 1.0711 | 1.6447 | 6 | 0 | 4 | 0 | 0 |
+| 14B-contrast | 2.69B, local only | 0 | 0.8383 | 2.5110 | 8 | 0 | 2 | 0 | 0 |
+| 14B-contrast | 2.69B, 14B contrast actions | 1 | 0.8251 | 2.2013 | 6 | 0 | 3 | 0 | 0 |
+| 14B-contrast | 2.69B, 14B contrast random | 1 | 0.8536 | 2.3734 | 8 | 0 | 2 | 0 | 0 |
 
 Each deployed model gets 24 tokens per turn. Answer and web count the first action. Premature counts a web request where the model should first ask the fact database or answer from the supplied evidence. Correct web requires both a need for the measurement now and a request for the right month. Repeated counts a second request for the identical month. Third web is an attempted call after the two lookups are spent. Search and reading count completed minimal tasks.
 
@@ -9636,6 +9666,30 @@ Facts, invalid and cutoff count first actions. Kept counts completed searches sh
 | 14B-pooled | Independent | 2.69B, local only | 144 | 130 | 14 | 10 | 1 | 11 | 11 | 1 | 8 | 0 | 0 | 0 | 1 | 0 | 20 | 0 | 8 | 7 |
 | 14B-pooled | Independent | 2.69B, 14B pooled actions | 144 | 30 | 114 | 71 | 19 | 69 | 51 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 19 | 8 | 0 | 15 |
 | 14B-pooled | Independent | 2.69B, 14B pooled random | 144 | 25 | 116 | 85 | 7 | 69 | 61 | 1 | 0 | 0 | 3 | 0 | 0 | 1 | 19 | 8 | 0 | 15 |
+| 14B-contrast | First | 2.69B, local only | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 27 | 0 | 17 | 1 |
+| 14B-contrast | First | 2.69B, 14B contrast actions | 96 | 94 | 2 | 2 | 0 | 2 | 2 | 0 | 14 | 0 | 0 | 0 | 0 | 0 | 27 | 3 | 14 | 4 |
+| 14B-contrast | First | 2.69B, 14B contrast random | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 27 | 0 | 17 | 1 |
+| 14B-contrast | Independent | 2.69B, local only | 144 | 130 | 14 | 10 | 1 | 11 | 11 | 1 | 8 | 0 | 0 | 0 | 1 | 0 | 20 | 0 | 8 | 7 |
+| 14B-contrast | Independent | 2.69B, 14B contrast actions | 144 | 94 | 50 | 32 | 6 | 36 | 36 | 5 | 6 | 0 | 0 | 0 | 1 | 3 | 17 | 2 | 6 | 9 |
+| 14B-contrast | Independent | 2.69B, 14B contrast random | 144 | 103 | 41 | 27 | 6 | 19 | 16 | 6 | 9 | 0 | 0 | 0 | 1 | 5 | 15 | 1 | 9 | 6 |
+
+### Which exchanges respond to a change of evidence?
+
+The [contrast experiment](ACTIVATIONS.md#which-exchanges-respond-to-a-change-of-evidence) proposes physical swaps by subtracting the contribution of the pooled targets from the matched targets. The full matched loss still decides which proposals survive. We compare gradients on all eligible within-layer exchanges at the starting cut. Ratio divides the length of the contrast vector by the length of the full gradient. Shared layers and identical swaps refer to the first eight nominations. Repeated counts full-loss proposals at identical ranks across the original and repeated computation. Max difference compares the predicted change on each of the original eight moves across runs. The contrast run must reproduce its own recorded proposals exactly.
+
+| Cut | Reasoning teacher | Exchanges | Ratio | Cosine | Shared layers | Identical swaps | Repeated /8 | Max difference |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | 4992 | 0.2976 | -0.1001 | 4 | 0 | 8 | 0.000372 |
+
+Each check question supplies three action options and three evidence states. The gap is the summed logit of the correct assignment minus the best of five incorrect assignments. An action bias shared across all states cancels. Wins require a positive gap. Action cost uses the whole vocabulary. Greedy requires all three opening tokens to be correct without any cue that each action occurs once. All rows use the same twelve questions.
+
+| Reasoning teacher | File | Mean gap | Wins | Ties | Action cost | Greedy |
+|---|---|---:|---:|---:|---:|---:|
+| 14B | 2.69B, local only | +0.620 | 8 | 1 | 2.5110 | 0 |
+| 14B | 2.69B, 14B matched actions | -0.146 | 3 | 0 | 1.1757 | 0 |
+| 14B | 2.69B, 14B pooled actions | +0.557 | 9 | 1 | 1.1025 | 1 |
+| 14B | 2.69B, 14B contrast actions | +0.651 | 8 | 0 | 2.2013 | 0 |
+| 14B | 2.69B, 14B contrast random | +0.656 | 9 | 0 | 2.3734 | 0 |
 
 ### Do two training teachers select the same individual blocks?
 
@@ -9748,6 +9802,11 @@ Cutoff and invalid count opening failures across 144 cases. Search counts comple
 | 24 | 2.69B, 14B matched random | 0 | 0 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B pooled actions | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B pooled random | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B contrast actions | 0 | 0 | 5 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B contrast random | 0 | 0 | 6 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B matched layer 8 ×0.75 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B matched layer 23 ×0.75 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B matched layer 8 ×1.25 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B undo strongest | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B undo quiet | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 0 | 3 | 117 | 24 | 22 | 22 | 22 | 11 | 22 | 0 |
@@ -9771,6 +9830,11 @@ These 24 paired trials keep the question and cards fixed. Both require a web req
 | 24 | 2.69B, 14B matched random | 12 | 8 | 8 | 0 | 4 | 8 | 0 | 4 | 4 |
 | 24 | 2.69B, 14B pooled actions | 7 | 12 | 7 | 5 | 0 | 4 | 0 | 8 | 0 |
 | 24 | 2.69B, 14B pooled random | 5 | 2 | 2 | 0 | 3 | 6 | 0 | 6 | 10 |
+| 24 | 2.69B, 14B contrast actions | 4 | 2 | 1 | 1 | 3 | 6 | 2 | 0 | 16 |
+| 24 | 2.69B, 14B contrast random | 4 | 2 | 1 | 1 | 3 | 2 | 0 | 1 | 19 |
+| 24 | 2.69B, 14B matched layer 8 ×0.75 | 6 | 4 | 3 | 1 | 3 | 7 | 3 | 7 | 6 |
+| 24 | 2.69B, 14B matched layer 23 ×0.75 | 10 | 4 | 4 | 0 | 6 | 19 | 6 | 1 | 0 |
+| 24 | 2.69B, 14B matched layer 8 ×1.25 | 12 | 3 | 3 | 0 | 9 | 21 | 9 | 0 | 0 |
 | 24 | 2.69B, 14B undo strongest | 12 | 4 | 4 | 0 | 8 | 16 | 8 | 4 | 0 |
 | 24 | 2.69B, 14B undo quiet | 10 | 4 | 4 | 0 | 6 | 16 | 6 | 4 | 0 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -9799,6 +9863,144 @@ Changed counts how often exact first-token correctness differs from the internal
 | 2.69B, 14B pooled actions | Two cards | – | 0 | 12 | 3 | 3 | 0 | 2 | 0 | 10 | 2 | 2 | 0 |
 | 2.69B, 14B pooled actions | Two, last | – | 0 | 12 | 3 | 3 | 0 | 3 | 0 | 10 | 0 | 0 | 0 |
 | 2.69B, 14B pooled actions | Three, last | – | 3 | 8 | 9 | 7 | 1 | 7 | 3 | 8 | 0 | 0 | 0 |
+| 2.69B, 14B contrast actions | Original | 0 | 6 | 0 | 3 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| 2.69B, 14B contrast actions | Three cards | – | 6 | 0 | 3 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| 2.69B, 14B contrast actions | Two cards | – | 7 | 0 | 2 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| 2.69B, 14B contrast actions | Two, last | – | 6 | 0 | 3 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| 2.69B, 14B contrast actions | Three, last | – | 5 | 0 | 4 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+
+### Where does the wrong month enter the request?
+
+The [intervention](ACTIVATIONS.md#where-does-the-wrong-month-enter-the-request) supplies the common prefix of the two possible web commands. Each comparison adds an irrelevant observation to a question that already contains the correct card. The margin compares next-token logits for the requested month and the distracting month. Positive rescue means that borrowing the clean activation helped. Positive reverse means that inserting the distracting activation hurt. Control measures absolute movement when swapping the direction of the magnitude comparison, which does not change the required month.
+
+The final columns group opposite comparisons for each exhibit. How often does the mean swap effect have the predicted sign and how often does it exceed the average absolute effect of the control?
+
+| File | Panel | Choice | Projection | Mean | Rescue | Reverse | Control | Positive /12 | Above control /12 |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B matched actions | original | Selected | mlp-23 | +2.568 | +1.964 | +3.172 | 0.072 | 12 | 12 |
+| 2.69B, 14B matched actions | original | Quiet | mlp-8 | +0.000 | +0.010 | -0.010 | 0.029 | 6 | 4 |
+| 2.69B, 14B matched actions | repeat | Selected | mlp-23 | +2.091 | +1.714 | +2.469 | 0.156 | 12 | 12 |
+| 2.69B, 14B matched actions | repeat | Quiet | mlp-8 | +0.017 | +0.042 | -0.008 | 0.034 | 7 | 4 |
+
+How often did the swap change the winning token? The clean questions received the distracted activation and the distracted questions received the clean activation. Gained and lost count individual changes in correctness against the unmodified baseline.
+
+| File | Panel | Projection | Clean before | After | Gained | Lost | Distracted before | After | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B matched actions | original | mlp-23 | 16 | 16 | 0 | 0 | 4 | 12 | 8 | 0 |
+| 2.69B, 14B matched actions | original | mlp-8 | 16 | 16 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 2.69B, 14B matched actions | repeat | mlp-23 | 18 | 18 | 0 | 0 | 1 | 8 | 7 | 0 |
+| 2.69B, 14B matched actions | repeat | mlp-8 | 18 | 18 | 0 | 0 | 1 | 1 | 0 | 0 |
+
+Each temporary matrix edit changes one complete projection at every position in the decoded file. Correct requires the requested token to win over the full vocabulary. Count gains and losses within 24 questions for each state. The two logits and success indicators were checked after restoring the original weights. These scores require a supplied prefix and do not establish correct tool use.
+
+| File | Panel | Projection | Factor | Clean before | After | Gained | Lost | Distracted before | After | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B matched actions | original | mlp-23 | 0.75 | 16 | 16 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 2.69B, 14B matched actions | original | mlp-23 | 1.25 | 16 | 16 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 2.69B, 14B matched actions | original | mlp-8 | 0.75 | 16 | 16 | 0 | 0 | 4 | 6 | 2 | 0 |
+| 2.69B, 14B matched actions | original | mlp-8 | 1.25 | 16 | 16 | 0 | 0 | 4 | 2 | 0 | 2 |
+| 2.69B, 14B matched actions | repeat | mlp-23 | 0.75 | 18 | 18 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 2.69B, 14B matched actions | repeat | mlp-23 | 1.25 | 18 | 18 | 0 | 0 | 1 | 0 | 0 | 1 |
+| 2.69B, 14B matched actions | repeat | mlp-8 | 0.75 | 18 | 18 | 0 | 0 | 1 | 6 | 5 | 0 |
+| 2.69B, 14B matched actions | repeat | mlp-8 | 1.25 | 18 | 20 | 2 | 0 | 1 | 0 | 0 | 1 |
+
+Discovery scan on the 2.69B file with matched tool labels and 14B reasoning targets. Layers count from zero. All replications reuse the selected sites.
+
+| Projection | Mean | Rescue | Reverse |
+|---|---:|---:|---:|
+| attention-0 | +0.004 | -0.003 | +0.010 |
+| attention-1 | +0.004 | +0.000 | +0.008 |
+| attention-2 | +0.012 | +0.000 | +0.023 |
+| attention-3 | +0.031 | +0.060 | +0.003 |
+| attention-4 | -0.009 | -0.026 | +0.008 |
+| attention-5 | -0.020 | -0.029 | -0.010 |
+| attention-6 | -0.025 | -0.021 | -0.029 |
+| attention-7 | -0.016 | -0.047 | +0.016 |
+| attention-8 | +0.036 | +0.013 | +0.060 |
+| attention-9 | -0.008 | +0.047 | -0.062 |
+| attention-10 | -0.040 | -0.029 | -0.052 |
+| attention-11 | +0.009 | +0.010 | +0.008 |
+| attention-12 | +0.094 | +0.185 | +0.003 |
+| attention-13 | -0.051 | -0.115 | +0.013 |
+| attention-14 | +0.077 | +0.169 | -0.016 |
+| attention-15 | +0.009 | +0.099 | -0.081 |
+| attention-16 | +0.135 | +0.120 | +0.151 |
+| attention-17 | +0.121 | +0.240 | +0.003 |
+| attention-18 | +0.008 | -0.104 | +0.120 |
+| attention-19 | +0.095 | +0.208 | -0.018 |
+| attention-20 | -0.439 | -0.643 | -0.234 |
+| attention-21 | +2.219 | +1.552 | +2.885 |
+| attention-22 | +1.173 | +0.727 | +1.620 |
+| attention-23 | +0.668 | +0.500 | +0.836 |
+| attention-24 | +0.242 | +0.018 | +0.466 |
+| attention-25 | +1.837 | +1.083 | +2.591 |
+| mlp-0 | +0.005 | +0.003 | +0.008 |
+| mlp-1 | +0.017 | +0.018 | +0.016 |
+| mlp-2 | +0.007 | +0.013 | -0.000 |
+| mlp-3 | +0.005 | +0.018 | -0.008 |
+| mlp-4 | +0.017 | +0.018 | +0.016 |
+| mlp-5 | +0.014 | +0.013 | +0.016 |
+| mlp-6 | +0.012 | +0.013 | +0.010 |
+| mlp-7 | -0.044 | -0.031 | -0.057 |
+| mlp-8 | +0.000 | +0.010 | -0.010 |
+| mlp-9 | -0.044 | +0.013 | -0.102 |
+| mlp-10 | -0.044 | -0.044 | -0.044 |
+| mlp-11 | -0.052 | -0.060 | -0.044 |
+| mlp-12 | -0.070 | -0.091 | -0.049 |
+| mlp-13 | +0.081 | +0.057 | +0.104 |
+| mlp-14 | -0.085 | -0.044 | -0.125 |
+| mlp-15 | +0.059 | +0.081 | +0.036 |
+| mlp-16 | +0.272 | +0.487 | +0.057 |
+| mlp-17 | +0.038 | +0.315 | -0.240 |
+| mlp-18 | -0.066 | -0.008 | -0.125 |
+| mlp-19 | +0.031 | +0.206 | -0.143 |
+| mlp-20 | +0.482 | +0.794 | +0.169 |
+| mlp-21 | +0.408 | +0.591 | +0.224 |
+| mlp-22 | +0.661 | +0.784 | +0.539 |
+| mlp-23 | +2.568 | +1.964 | +3.172 |
+| mlp-24 | +0.583 | +0.635 | +0.531 |
+| mlp-25 | +2.348 | +2.174 | +2.521 |
+
+### Does the quiet projection improve complete requests?
+
+Each [packed intervention](ACTIVATIONS.md#does-the-quiet-projection-improve-complete-requests) changes scale values in one quantized feedforward output. The corresponding matched-actions file supplies the baseline. The number of stored parameters, directory, all other tensors and quantization codes are unchanged. These files use no adapter.
+
+| Model | Parameters | Bytes | Scales changed |
+|---|---:|---:|---:|
+| 2.69B, 14B matched actions | 2,692,905,984 | 1,572,387,744 | 0 |
+| 2.69B, 14B matched layer 8 ×0.75 | 2,692,905,984 | 1,572,387,744 | 73,728 |
+| 2.69B, 14B matched layer 23 ×0.75 | 2,692,905,984 | 1,572,387,744 | 73,728 |
+| 2.69B, 14B matched layer 8 ×1.25 | 2,692,905,984 | 1,572,387,744 | 73,728 |
+
+The model has to generate its own commands. Correct month counts first requests for the right month among 24 trials. Complete searches include every condition requiring a lookup on the independent catalog. Reference is the 120B score with the same budget. Gained and lost compare retained reference successes with the matched file. All lost counts every baseline success lost, including cases the reference missed.
+
+| Panel | Model | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, 14B matched actions | Correct month, no observation | 17 | 11 | 11 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B matched actions | Correct month, misleading | 6 | 4 | 1 | 5 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B matched actions | Complete searches | 20 | 4 | 3 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B matched actions | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B matched layer 8 ×0.75 | Correct month, no observation | 17 | 6 | 6 | 11 | 0 | 5 | 5 |
+| Tools 24 | 2.69B, 14B matched layer 8 ×0.75 | Correct month, misleading | 6 | 4 | 1 | 5 | 0 | 0 | 1 |
+| Tools 24 | 2.69B, 14B matched layer 8 ×0.75 | Complete searches | 20 | 3 | 3 | 17 | 0 | 0 | 1 |
+| Tools 24 | 2.69B, 14B matched layer 8 ×0.75 | Reading | 15 | 1 | 1 | 14 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, 14B matched layer 23 ×0.75 | Correct month, no observation | 17 | 10 | 10 | 7 | 0 | 1 | 1 |
+| Tools 24 | 2.69B, 14B matched layer 23 ×0.75 | Correct month, misleading | 6 | 4 | 1 | 5 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B matched layer 23 ×0.75 | Complete searches | 20 | 4 | 2 | 18 | 0 | 1 | 1 |
+| Tools 24 | 2.69B, 14B matched layer 23 ×0.75 | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B matched layer 8 ×1.25 | Correct month, no observation | 17 | 12 | 12 | 5 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, 14B matched layer 8 ×1.25 | Correct month, misleading | 6 | 3 | 0 | 6 | 0 | 1 | 1 |
+| Tools 24 | 2.69B, 14B matched layer 8 ×1.25 | Complete searches | 20 | 3 | 2 | 18 | 0 | 1 | 2 |
+| Tools 24 | 2.69B, 14B matched layer 8 ×1.25 | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+
+Runtime buffers and total batched inference seconds on the GB10.
+
+| Panel | Model | MiB | Seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.69B, 14B matched actions | 3,407.9 | 13.4 |
+| Tools 24 | 2.69B, 14B matched layer 8 ×0.75 | 3,407.9 | 11.1 |
+| Tools 24 | 2.69B, 14B matched layer 23 ×0.75 | 3,407.9 | 13.5 |
+| Tools 24 | 2.69B, 14B matched layer 8 ×1.25 | 3,407.9 | 13.9 |
 
 ### Can existing quantization scales carry the correction?
 
