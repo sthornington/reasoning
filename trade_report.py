@@ -195,7 +195,7 @@ def behavior(n, teacher):
 def report():
     stats, tests, steps, tasks, costs = [], [], [], [], []
     for n in t.WIDTHS:
-        for teacher in z.TEACHERS:
+        for teacher in z.GUIDES:
             file = z.marker(n, teacher)
             if not file.exists():
                 continue
@@ -211,7 +211,7 @@ def report():
     lines = [
         "### Can measured block exchanges transfer a teacher's decisions at fixed width?",
         "",
-        "We [swap blocks](ACTIVATIONS.md#can-measured-block-exchanges-transfer-a-teachers-decisions-at-fixed-width) to reduce next-token divergence from the named training teacher. Local is the starting physical cut. Gradient follows the loss derivatives. Control chooses random blocks in the same layers. Net counts new blocks in the final file. We test masks in the wide network and then reload the packed slices. Lower scores mean closer predictions. Work, answer and tool columns break down the reloaded check score.",
+        "We [swap blocks](ACTIVATIONS.md#can-measured-block-exchanges-transfer-a-teachers-decisions-at-fixed-width) to reduce next-token divergence from the selected targets. Plain 8B and 14B rows use the named teacher throughout. Matched and pooled rows replace its tool targets with the indicated distribution of first actions from 120B demonstrations. Compare these losses only within a guide because their target distributions have different entropies. Local is the starting physical cut. Gradient follows the loss derivatives. Control chooses random blocks in the same layers. Net counts new blocks in the final file. We test masks in the wide network and then reload the packed slices. Lower scores mean closer predictions. Work, answer and tool columns break down the reloaded check score.",
         "",
         "| Width | Teacher | Method | Net | Fit masked | Fit file | Check masked | Check file | Work | Answer | Tool |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -248,4 +248,4 @@ def report():
             *tasks,
             "",
         ]
-    return lines
+    return lines + z.actions.report()

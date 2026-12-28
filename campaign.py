@@ -842,11 +842,16 @@ def order_followups(early_layouts, trimmed):
                         block_trade.keys(24, "8B")[1],
                         *trade_undo.keys("14B"),
                     )
-                    for model in long_tools[:3]:
+                    yield independent.pop("independent-deliberating-" + long_tools[0])
+                    yield from trade(24, "14B-matched")
+                    yield from trade(24, "14B-pooled")
+                    for model in long_tools[1:3]:
                         yield independent.pop("independent-deliberating-" + model)
                     yield from score_trade(24, "14B")
                     yield from undo_trade("8B")
                     yield native_actions.job("student")
+                    yield from trade(24, "8B-matched")
+                    yield from trade(24, "8B-pooled")
                     yield from layer_reserve.jobs(trade_undo.keys("14B"))
                     yield from response_exports
                     repeat_controls = tuple(writer_delta.keys(24)[1:])
@@ -876,6 +881,8 @@ def order_followups(early_layouts, trimmed):
                     yield writer_cross.job(24, "8B")
                     yield from writer_unaided.jobs()
                     yield from score_trade(24, "8B")
+                    for guide in block_trade.actions.GUIDES:
+                        yield from score_trade(24, guide)
                     yield from layer_reserve.jobs(trade_undo.keys("8B"))
                     yield from angle_trial(24)
                     yield from written
@@ -890,6 +897,8 @@ def order_followups(early_layouts, trimmed):
                     # Replicate scale fits after the 2.69B files face autonomous tests.
                     yield from physical_cut(14)
                     yield from trade(14, "14B")
+                    for guide in block_trade.actions.GUIDES:
+                        yield from trade(14, guide)
                     yield work_cross.job("middle", 2)
                     yield from rescale(14)
                     yield writer_reference.job("student", "repeat")
@@ -925,7 +934,7 @@ def order_followups(early_layouts, trimmed):
                         yield independent.pop("independent-deliberating-" + key)
                     yield from layer_reserve.jobs(folded)
                     yield from layer_reserve.jobs(trajectory_cut.keys(14))
-                    for teacher in ("14B", "8B"):
+                    for teacher in block_trade.GUIDES:
                         yield from score_trade(14, teacher)
                     yield from layer_reserve.jobs(packed_gain.keys(14))
                     yield from layer_reserve.jobs(writer_distill.keys(14))

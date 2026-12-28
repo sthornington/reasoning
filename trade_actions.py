@@ -39,6 +39,30 @@ def opening_counts(rows):
     return [counts[name] for name in ("facts", "invalid", "cutoff")]
 
 
+def reading_cases(bench, key, score):
+    if bench is g:
+        return score["reading"]
+    raw = read(
+        f.task.marker(key, "direct") if key == "teacher" else f.marker(key, "direct")
+    )
+    rows = raw["rows"] if key == "teacher" else raw["data"]["rows"]
+    catalog = read(f.task.x.h.SNAPSHOT)
+    successes = set()
+    for q, r in zip(f.task.panel(), rows, strict=True):
+        if r["uid"] != q["uid"]:
+            raise ValueError("Different reading task order")
+        if (
+            q["need"] == "read"
+            and f.task.e.score(q, r["actions"], catalog, f.MODE["direct"], f.task.book)[
+                "minimal"
+            ]
+        ):
+            successes.add(q["uid"])
+    if len(successes) != score["read"]:
+        raise ValueError("Reading cases differ from original score")
+    return successes
+
+
 def choices(n, teacher):
     table = []
     for label, bench, questions in (
@@ -50,13 +74,22 @@ def choices(n, teacher):
         if not bench.marker(proposed[0], "direct").exists():
             continue
         field = "tools" if bench is f else "minimal"
-        original = bench.checked(base, "direct")[0][field]
-        reference = bench.checked("teacher", "direct")[0][field]
-        for k in (base, *proposed, *(u.keys(teacher) if n == u.N else ())):
+        start = bench.checked(base, "direct")[0]
+        ref = bench.checked("teacher", "direct")[0]
+        original = start[field]
+        reference = ref[field]
+        original_reads = reading_cases(bench, base, start)
+        ref_reads = reading_cases(bench, "teacher", ref)
+        for k in (
+            base,
+            *proposed,
+            *(u.keys(teacher) if n == u.N and teacher in u.ARMS else ()),
+        ):
             path = bench.marker(k, "direct")
             if not path.exists():
                 continue
             score, _ = bench.checked(k, "direct")
+            reads = reading_cases(bench, k, score)
             rows = read(path)["data"]["rows"]
             strict, reading = (
                 (len(score["tools"]), score["read"])
@@ -75,6 +108,9 @@ def choices(n, teacher):
                     len(score[field] & original),
                     len(score[field] & reference),
                     len(reference - score[field]),
+                    len(original_reads - reads),
+                    len(reads & ref_reads),
+                    len(ref_reads - reads),
                 )
             )
     return table
@@ -140,6 +176,19 @@ def trace(teacher):
     )
 
 
+def action_table(table):
+    return [
+        "Each deployed model gets 24 tokens per turn. Answer and web count the first action. Premature counts a web request where the model should first ask the fact database or answer from the supplied evidence. Correct web requires both a need for the measurement now and a request for the right month. Repeated counts a second request for the identical month. Third web is an attempted call after the two lookups are spent. Search and reading count completed minimal tasks.",
+        "",
+        "Facts, invalid and cutoff count first actions. Kept counts completed searches shared with the starting cut. Kept 120B and missed 120B compare searches with the behavioral reference at this budget. Lost reads counts reading successes lost from the starting cut. The last two columns compare reading with the 120B reference.",
+        "",
+        "| Teacher | Catalog | File | Cases | Answer | Web | Premature | Correct web | Repeated | Third web | Search | Reading | Facts | Invalid | Cutoff | Kept | Kept 120B | Missed 120B | Lost reads | Reads kept 120B | Reads missed 120B |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *table,
+        "",
+    ]
+
+
 def report():
     table = []
     swaps = []
@@ -157,15 +206,7 @@ def report():
     lines = [
         "### Which accepted exchange caused the unconditional web request?",
         "",
-        "Each deployed model gets 24 tokens per turn. Answer and web count the first action. Premature counts a web request where the model should first ask the fact database or answer from the supplied evidence. Correct web requires both a need for the measurement now and a request for the right month. Repeated counts a second request for the identical month. Third web is an attempted call after the two lookups are spent. Search and reading count completed minimal tasks.",
-        "",
-        "Facts, invalid and cutoff count first actions. Kept counts completed searches shared with the starting cut. Kept 120B and missed 120B compare the same searches with the behavioral reference at this budget.",
-        "",
-        "| Teacher | Catalog | File | Cases | Answer | Web | Premature | Correct web | Repeated | Third web | Search | Reading | Facts | Invalid | Cutoff | Kept | Kept 120B | Missed 120B |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-        *table,
-        "",
-    ]
+    ] + action_table(table)
     if scores:
         lines += [
             "We [trace individual exchanges](ACTIVATIONS.md#which-accepted-exchange-caused-the-unconditional-web-request) on 24 training scenarios in three evidence states. Log odds favoring a web request are measured against the combined fact request and verdict tokens. The first score averages the forward introduction and reverse removal of an exchange on cases where a web request is inappropriate. Interaction subtracts the forward effect from the reverse effect. The last two columns use cases that actually require a web lookup. Blocks and layers count from zero.",

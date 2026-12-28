@@ -88,7 +88,7 @@ class Trade(unittest.TestCase):
         pos = {j.marker: i for i, j in enumerate(plan)}
         self.assertEqual(len(pos), len(plan))
         for n in z.t.WIDTHS:
-            for teacher in z.TEACHERS:
+            for teacher in z.GUIDES:
                 task = z.job(n, teacher)
                 i = pos[task.marker]
                 self.assertEqual(plan[i], task)

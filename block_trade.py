@@ -6,6 +6,7 @@ import math
 import random
 from contextlib import contextmanager
 
+import action_targets as actions
 import writer_distill as w
 from binding_portable import checksum
 from inquiry import write
@@ -15,6 +16,7 @@ from width_study import read
 t = w.t
 b = t.b
 TEACHERS = {"14B": ("dense", "trade", "sample"), "8B": ("middle", "etrade", "esample")}
+GUIDES = TEACHERS | actions.GUIDES
 SEED = 768053
 STEPS = 4
 SIZES = (1, 4, 8)
@@ -22,15 +24,15 @@ BATCH = 8
 
 
 def keys(n, teacher):
-    return [f"track-{n}-{k}" for k in TEACHERS[teacher][1:]]
+    return [f"track-{n}-{k}" for k in GUIDES[teacher][1:]]
 
 
 def teacher_for(kind):
-    return next(name for name, (_, a, c) in TEACHERS.items() if kind in (a, c))
+    return next(name for name, (_, a, c) in GUIDES.items() if kind in (a, c))
 
 
 def marker(n, teacher):
-    if teacher not in TEACHERS:
+    if teacher not in GUIDES:
         raise ValueError("Unknown teacher")
     return t.marker(n).with_name(f"trade-{n}-{teacher}.json")
 
@@ -40,7 +42,8 @@ def config(n, teacher):
     return {
         **t.spec(n),
         "trade": 1,
-        "teacher": list(w.MODELS[TEACHERS[teacher][0]]),
+        "teacher": list(w.MODELS[GUIDES[teacher][0]]),
+        **actions.metadata(teacher),
         "seed": SEED,
         "rounds": STEPS,
         "sizes": list(SIZES),
@@ -267,14 +270,24 @@ def run(n, teacher):
     if exhibits[::2] != exhibits[1::2] or len(set(exhibits)) != 12:
         raise ValueError("Split tool demonstration")
     with torch.no_grad():
-        big = w.Student(role=TEACHERS[teacher][0], direct=True)
+        big = w.Student(role=GUIDES[teacher][0], direct=True)
         full = t.calibration(big.tok, "cuda")
+        labels = None
+        if teacher in actions.GUIDES:
+            full, labels = actions.prepare(big.tok, full)
         target = targets(big, full)
+        if labels is not None:
+            for dist, actual in zip(target, labels, strict=True):
+                actions.assign(dist, actual, cfg["assignment"] == "pooled")
         del big
         gc.collect()
         torch.cuda.empty_cache()
     with card_focus.deployed(b.SOURCE) as (engine, gg):
         original = t.calibration(engine.tok, "cuda")
+        if labels is not None:
+            original, other = actions.prepare(engine.tok, original)
+            if other != labels:
+                raise ValueError("Unmatched action vocabulary")
         if not torch.equal(original[0], full[0]) or any(
             not torch.equal(x, y) for x, y in zip(original[1], full[1], strict=True)
         ):
@@ -286,6 +299,11 @@ def run(n, teacher):
             for i in (0, 1)
         ]
         untouched = measure(engine, tasks[0])
+
+        def score_actions():
+            if labels is None:
+                return {}
+            return {"openings": actions.evaluate(engine, tasks[1], labels[1])}
 
         def loss(drops):
             return average(measure(engine, tasks[0], mask_tensor(drops, "cuda")))
@@ -315,6 +333,7 @@ def run(n, teacher):
                 if key == base:
                     with w.decoded(engine, gg, t.path(key), drops, True):
                         physical = [measure(engine, v) for v in tasks]
+                        diagnostics = score_actions()
                     sha = cfg["local"]
                 else:
                     with t.rollback(engine) as weights:
@@ -326,6 +345,7 @@ def run(n, teacher):
                         sha = t.save_reload(engine, gg, key, drops)
                         if physical != [measure(engine, v) for v in tasks]:
                             raise ValueError("Reloaded physical response changed")
+                        diagnostics = score_actions()
                 if measure(engine, tasks[0]) != untouched:
                     raise ValueError("Slice restoration failed")
                 data["results"][key] = {
@@ -333,6 +353,7 @@ def run(n, teacher):
                     "sha256": sha,
                     "masked": masked,
                     "physical": physical,
+                    **diagnostics,
                 }
                 print(key, "physical", *[average(v) for v in physical], flush=True)
     if (
@@ -397,6 +418,15 @@ def verify(n, teacher, doc, cfg):
     if data["history"][0][0]["values"][0] != average(results[base]["masked"][0]):
         raise ValueError("Unmatched initial state")
     for k, v in results.items():
+        if teacher in actions.GUIDES:
+            actions.summary(v["openings"])
+            if cfg["assignment"] == "matched" and any(
+                not math.isclose(ce, value, abs_tol=1e-5)
+                for (ce, _), value in zip(
+                    v["openings"], v["physical"][1][64:], strict=True
+                )
+            ):
+                raise ValueError("One-hot objective differs from correct token cost")
         for name in ("masked", "physical"):
             if len(v[name]) != 2 or any(
                 len(panel) != 100 or not all(-1e-5 <= x < math.inf for x in panel)
@@ -441,6 +471,6 @@ def job(n, teacher):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("n", type=int, choices=t.WIDTHS)
-    cli.add_argument("teacher", choices=TEACHERS)
+    cli.add_argument("teacher", choices=GUIDES)
     args = cli.parse_args()
     run(args.n, args.teacher)

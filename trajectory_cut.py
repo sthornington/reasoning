@@ -34,6 +34,14 @@ TRADE = {
     "sample": "14B block control",
     "etrade": "8B block gradient",
     "esample": "8B block control",
+    "statefit": "14B matched actions",
+    "statecontrol": "14B matched random",
+    "poolfit": "14B pooled actions",
+    "poolcontrol": "14B pooled random",
+    "estatefit": "8B matched actions",
+    "estatecontrol": "8B matched random",
+    "epoolfit": "8B pooled actions",
+    "epoolcontrol": "8B pooled random",
 }
 ANGLE = {
     "angle": "14B unit direction",
