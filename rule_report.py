@@ -1,6 +1,7 @@
 """Aggregate rule intervention and deployment checks with whole-family comparisons."""
 
 import random
+from math import comb
 from statistics import mean
 
 import rule_direct as direct
@@ -130,9 +131,53 @@ def retained(ref, base, trial):
     ]
 
 
+def paired(teacher, control, edit):
+    def contrast(field):
+        reference = teacher[field]
+        a = control[field] & reference
+        b = edit[field] & reference
+        return len(a & b), len(b - a), len(a - b)
+
+    _, gains, losses = contrast("hits")
+    shared, up, down = contrast("groups")
+    n = up + down
+    probability = None
+    if n:
+        tail = sum(comb(n, i) for i in range(min(up, down) + 1))
+        probability = min(1.0, 2 * tail / (2**n))
+    return gains, losses, len(teacher["groups"]), shared, up, down, probability
+
+
+def head_to_head(budget, results):
+    for edit, alternatives in (
+        ("rule-selected", r.FILES),
+        ("track-24-gatedone", r.PHYSICAL),
+    ):
+        if edit not in results:
+            continue
+        for control in (r.BASE, *alternatives):
+            if control == edit or control not in results:
+                continue
+            for domain in r.DOMAINS:
+                *counts, p = paired(
+                    results["teacher"][domain],
+                    results[control][domain],
+                    results[edit][domain],
+                )
+                yield row(
+                    budget,
+                    r.MODELS[edit],
+                    r.MODELS[control],
+                    domain,
+                    *counts,
+                    "–" if p is None else f"{p:.4f}",
+                )
+
+
 def deployments():
     details = []
     comparisons = []
+    contrasts = []
     costs = []
     qs = r.validate_cases()["eval"]
     for budget, source in [(direct.LIMIT, direct), (r.live.BUDGET, r)]:
@@ -166,6 +211,7 @@ def deployments():
             )
         if r.BASE not in results:
             continue
+        contrasts.extend(head_to_head(budget, results))
         for k, trial in results.items():
             if k == "teacher":
                 continue
@@ -187,7 +233,7 @@ def deployments():
                         *compare("groups"),
                     )
                 )
-    return details, comparisons, costs
+    return details, comparisons, contrasts, costs
 
 
 def report():
@@ -247,7 +293,7 @@ def report():
                 )
             )
         lines.append("")
-    tests, comparisons, costs = deployments()
+    tests, comparisons, contrasts, costs = deployments()
     if tests:
         lines += [
             "The evaluation uses another 12 families per task. The 24-token run gives no deliberation. The 768-token run allows deliberation, with a reserved final answer for the students. Neither run receives an answer prefix or candidates. First and Second count pairs with both answers correct for each reversal. Stable counts unchanged answers matching either candidate under the double change, including consistent errors. Whole requires all four correct. Shortcut counts answers choosing the maximum when asked for one true statement or following clue order when it is incorrect.",
@@ -264,6 +310,17 @@ def report():
             "| Tokens | File | Skill | Teacher answers | Kept | Missed | Gained | Lost | Teacher groups | Kept | Missed | Gained | Lost |",
             "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             *comparisons,
+            "",
+        ]
+    if contrasts:
+        lines += [
+            "### Does each rule edit outperform its controls on the same teacher successes?",
+            "",
+            "Gains count teacher successes kept only by the edit. Losses count those kept only by the control. The last five columns concern whole families where the teacher solved all four versions. Both requires both students to solve all four. The [paired sign test](ACTIVATIONS.md#how-will-we-compare-each-edit-with-its-controls) uses only families gained or lost. The two-sided probabilities are unadjusted for multiple comparisons. A dash means no discordant families. Agreement can include shared failures.",
+            "",
+            "| Tokens | Edit | Control | Task | Answers gained | Answers lost | Teacher families | Both | Gained | Lost | Exact p |",
+            "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *contrasts,
             "",
         ]
     if costs:

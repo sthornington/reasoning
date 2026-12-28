@@ -6,6 +6,35 @@ import rule_report as rep
 
 
 class Report(unittest.TestCase):
+    def test_pairing_uses_only_whole_teacher_successes(self):
+        def scores(groups, hits):
+            return {"groups": set(groups), "hits": set(hits)}
+
+        teacher = scores(range(10), range(40))
+        control = scores([1, 15], range(8))
+        edit = scores(range(7), range(3, 44))
+        self.assertEqual(
+            rep.paired(teacher, control, edit),
+            (32, 3, 10, 1, 6, 0, 0.03125),
+        )
+        self.assertEqual(
+            rep.paired(teacher, edit, control),
+            (3, 32, 10, 1, 0, 6, 0.03125),
+        )
+        self.assertIsNone(rep.paired(teacher, control, control)[-1])
+        self.assertEqual(rep.paired(teacher, control, scores([2], []))[-1], 1.0)
+
+    def test_only_planned_comparisons_with_complete_files(self):
+        results = {
+            key: {task: {"groups": set(), "hits": set()} for task in rep.r.DOMAINS}
+            for key in rep.r.MODELS
+        }
+        rows = list(rep.head_to_head(24, results))
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(len(set(rows)), 16)
+        del results["rule-reversed"], results["track-24-gatedone"]
+        self.assertEqual(len(list(rep.head_to_head(24, results))), 4)
+
     def test_score_shortcut_and_incomplete_groups(self):
         group = rep.r.panels()["eval"][:8]
 
