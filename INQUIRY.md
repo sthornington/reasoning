@@ -38,7 +38,22 @@ The sequential repair produced 39 correct individual answers out of 256 at both 
 
 **Reversing an edit exposed a trade-off.** In the [14B-guided 2.69B file](reports/cognition.md#can-reversing-the-late-exchange-restore-reading-without-giving-up-searches), restoring the original layer 25 group reduced web openings from 80 of 120 to zero. Reading rose from four of 24 to six. Successful searches fell from eight to zero. The group affects the tendency to search. We still need a way to preserve the decision about when to search.
 
-That trade-off repeated with 8B guidance. Reversing the layer 25 exchange lowered web openings from 118 to 39. Reading went from one to eight and completed searches fell from eight to two. The earlier layer 7 reversal left 102 openings, one reading success and five completed searches. The [conditional scale test](ACTIVATIONS.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) aims to change the search decision differently for sufficient and conflicting evidence.
+That trade-off repeated with 8B guidance. Reversing the layer 25 exchange lowered web openings from 118 to 39. Reading went from one to eight and completed searches fell from eight to two. The earlier layer 7 reversal left 102 openings, one reading success and five completed searches.
+
+**The evidence changed the model’s preference in the predicted direction.** We [adjusted the existing scales](reports/cognition.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) in the last feed-forward output of each 2.69B file. On all 12 exhibits with each guide, the change made a web call more attractive with conflicting evidence relative to sufficient evidence. The effect beat both controls and shrank when we moved the activation change to the opposite observation. It repeated after changing the names, wording and distractors. The two panels use the same underlying measurements and the two files share a student and tool demonstrations.
+
+**The model still searched less when a search was needed.** The relative gap grew because the preference fell further on the sufficient side. With 8B guidance, opening a web call only on the conflicting side went from zero to eleven of 24 pairs on the original catalog and stayed at one on the changed prompts. We separately ran the exported models through complete tasks on the independent catalog. The table uses the 24-token limit. Teacher successes kept counts the exact same searches out of the 20 completed by the 120B reference.
+
+| Guide | Change | Searches /120 | Teacher successes kept /20 | Reading /24 |
+|---|---|---:|---:|---:|
+| 14B | Original | 8 | 6 | 4 |
+| 14B | Separate targets | 6 | 4 | 7 |
+| 14B | Lower both equally | 9 | 5 | 7 |
+| 8B | Original | 8 | 7 | 1 |
+| 8B | Separate targets | 4 | 1 | 8 |
+| 8B | Lower both equally | 8 | 7 | 2 |
+
+The 8B-guided edit lost all eight original searches and gained four different ones. The simpler control kept all eight in that file. At 14B the control improved the total but lost one teacher success. None of the edits saved bytes. We are [testing an upward shift](ACTIVATIONS.md#can-a-common-increase-recover-the-missing-searches) and [checking complete actions on the exact diagnostic prompts](ACTIVATIONS.md#can-the-model-complete-both-sides-of-the-same-evidence-decision).
 
 **A prediction about where compression breaks a decision held twice.** We [traced six saved checkpoints](INQUIRY.md#which-step-introduced-the-copying-error) on two versions of the same retrieval problem. The organized model chose the right month in 24 of 24 distracted cases twice. The physical cut reduced that to 12 and two. All 34 lost choices picked the precise distractor token. The same layer became much more sensitive to the distraction after cutting. This result helps locate the damage in one student.
 

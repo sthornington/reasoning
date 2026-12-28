@@ -10752,6 +10752,148 @@ Gained and lost below count the same reference successes compared with the full-
 | Tools 24 | 2.69B, 8B restore layer 7 group | 3,407.9 | 13.4 |
 | Tools 24 | 2.69B, 8B restore layer 25 group | 3,407.9 | 6.4 |
 
+### Can a final projection distinguish conflicting evidence from sufficient evidence?
+
+These [edits](ACTIVATIONS.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) only change the final down projection’s existing scales in each full-command file. The first table describes the fit. RMS measures the fractional adjustment before rounding. Predicted gap is the linearized change in web preference for conflicting versus sufficient evidence. Protected drift is the predicted RMS change in the original top-two margin at command endings and reasoning openings.
+
+| File | Parameters | Bytes | Scales changed | RMS | Predicted gap | Protected drift |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B conditional web | 2,692,905,984 | 1,572,387,744 | 73,450 | 0.14124 | +1.4989 | +0.2906 |
+| 2.69B, 14B reversed web | 2,692,905,984 | 1,572,387,744 | 73,450 | 0.14124 | -1.4989 | +0.2906 |
+| 2.69B, 14B lower web | 2,692,905,984 | 1,572,387,744 | 73,111 | 0.08218 | +0.0426 | +0.0589 |
+| 2.69B, 8B conditional web | 2,692,905,984 | 1,572,387,744 | 73,371 | 0.13809 | +1.5378 | +0.0610 |
+| 2.69B, 8B reversed web | 2,692,905,984 | 1,572,387,744 | 73,371 | 0.13809 | -1.5378 | +0.0610 |
+| 2.69B, 8B lower web | 2,692,905,984 | 1,572,387,744 | 72,941 | 0.07077 | +0.0386 | +0.0102 |
+
+The following table uses reloaded files. Gap is the average web log odds with a conflicting observation minus the same quantity with the correct observation. Change compares with the corresponding full-command source. Transferred repeats that change calculation after moving the edit’s activation difference to the opposite observation. Pairs counts a web opening on the conflicting side only. A non-web opening can still be wrong. Both panels reuse source measurements.
+
+| File | Panel | Conflict | Sufficient | Gap | Change | Transferred | Web on conflict /24 | Web on sufficient /24 | Pairs /24 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B full command | Catalog | -0.008 | -0.768 | +0.760 | +0.000 | – | 18 | 8 | 10 |
+| 2.69B, 14B full command | New names | -0.477 | -1.223 | +0.746 | +0.000 | – | 14 | 2 | 12 |
+| 2.69B, 14B conditional web | Catalog | -0.258 | -2.477 | +2.220 | +1.460 | +0.001 | 12 | 2 | 10 |
+| 2.69B, 14B conditional web | New names | -0.748 | -2.720 | +1.973 | +1.226 | -0.028 | 11 | 0 | 11 |
+| 2.69B, 14B reversed web | Catalog | -0.417 | +0.397 | -0.813 | -1.573 | -0.706 | 16 | 23 | 0 |
+| 2.69B, 14B reversed web | New names | -0.751 | -0.256 | -0.494 | -1.241 | -0.375 | 12 | 17 | 2 |
+| 2.69B, 14B lower web | Catalog | -0.655 | -1.392 | +0.736 | -0.024 | -0.249 | 13 | 4 | 9 |
+| 2.69B, 14B lower web | New names | -1.013 | -1.783 | +0.770 | +0.024 | -0.089 | 8 | 0 | 8 |
+| 2.69B, 8B full command | Catalog | +0.767 | +0.626 | +0.141 | +0.000 | – | 22 | 23 | 0 |
+| 2.69B, 8B full command | New names | -1.004 | -0.685 | -0.319 | +0.000 | – | 4 | 7 | 1 |
+| 2.69B, 8B conditional web | Catalog | -0.392 | -1.946 | +1.554 | +1.413 | +0.289 | 11 | 0 | 11 |
+| 2.69B, 8B conditional web | New names | -1.590 | -2.729 | +1.139 | +1.458 | +0.560 | 1 | 0 | 1 |
+| 2.69B, 8B reversed web | Catalog | +0.162 | +1.418 | -1.256 | -1.397 | -0.134 | 17 | 24 | 0 |
+| 2.69B, 8B reversed web | New names | -1.764 | -0.199 | -1.565 | -1.246 | -0.059 | 3 | 10 | 1 |
+| 2.69B, 8B lower web | Catalog | +0.330 | +0.164 | +0.167 | +0.026 | -0.034 | 18 | 15 | 4 |
+| 2.69B, 8B lower web | New names | -1.831 | -1.390 | -0.441 | -0.122 | -0.014 | 2 | 3 | 0 |
+
+A [follow-up](ACTIVATIONS.md#can-a-common-increase-recover-the-missing-searches) adds a positive common shift to the original targets. Rows marked plus increase compare that conditional edit with controls. A gain on the gap need not increase correct openings or completed decisions.
+
+The following comparisons subtract each control’s gap from the conditional edit’s gap. Positive values favor the conditional edit. The exploratory intervals resample 12 exhibits 2,000 times, keeping both inequalities and both observations together. They describe variation across exhibits on this snapshot.
+
+| Guide | Panel | Control | Positive /12 | Gap difference | Descriptive 95% interval |
+|---|---|---|---:|---:|---|
+| 14B | Catalog | Unedited | 12 | +1.460 | +1.285 to +1.617 |
+| 14B | Catalog | Lower both | 12 | +1.483 | +1.260 to +1.674 |
+| 14B | Catalog | Reversed | 12 | +3.033 | +2.651 to +3.380 |
+| 14B | Catalog | Transferred | 12 | +1.459 | +1.287 to +1.645 |
+| 14B | New names | Unedited | 12 | +1.226 | +1.014 to +1.438 |
+| 14B | New names | Lower both | 12 | +1.203 | +0.952 to +1.472 |
+| 14B | New names | Reversed | 12 | +2.467 | +2.060 to +2.876 |
+| 14B | New names | Transferred | 12 | +1.255 | +1.036 to +1.464 |
+| 8B | Catalog | Unedited | 12 | +1.413 | +1.049 to +1.810 |
+| 8B | Catalog | Lower both | 12 | +1.387 | +0.918 to +1.890 |
+| 8B | Catalog | Reversed | 12 | +2.810 | +2.124 to +3.529 |
+| 8B | Catalog | Transferred | 12 | +1.124 | +0.925 to +1.324 |
+| 8B | New names | Unedited | 12 | +1.458 | +1.110 to +1.835 |
+| 8B | New names | Lower both | 12 | +1.580 | +1.101 to +2.121 |
+| 8B | New names | Reversed | 12 | +2.704 | +2.118 to +3.349 |
+| 8B | New names | Transferred | 12 | +0.898 | +0.777 to +1.031 |
+
+At each supplied prefix, require all expected tokens including termination. Lost counts original successes on the same questions. Preferences require the correct first differing token to outrank the paired alternative on both sides.
+
+| File | Panel | Tool loss | Exact /32 | Lost | Pairs /16 | Lost | Preferences /16 | Lost | Commands /48 | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B full command | Fit | 0.4474 | 7 | 0 | 1 | 0 | 2 | 0 | 14 | 0 |
+| 2.69B, 14B full command | Check | 0.4597 | 4 | 0 | 0 | 0 | 1 | 0 | 13 | 0 |
+| 2.69B, 14B conditional web | Fit | 0.5456 | 7 | 0 | 1 | 0 | 2 | 0 | 16 | 1 |
+| 2.69B, 14B conditional web | Check | 0.5974 | 4 | 0 | 0 | 0 | 1 | 0 | 11 | 3 |
+| 2.69B, 14B reversed web | Fit | 0.5139 | 7 | 0 | 1 | 0 | 2 | 0 | 15 | 11 |
+| 2.69B, 14B reversed web | Check | 0.4761 | 4 | 0 | 0 | 0 | 1 | 0 | 13 | 11 |
+| 2.69B, 14B lower web | Fit | 0.4734 | 7 | 0 | 1 | 0 | 2 | 0 | 18 | 6 |
+| 2.69B, 14B lower web | Check | 0.4762 | 4 | 0 | 0 | 0 | 1 | 0 | 12 | 7 |
+| 2.69B, 8B full command | Fit | 0.5276 | 7 | 0 | 1 | 0 | 2 | 0 | 16 | 0 |
+| 2.69B, 8B full command | Check | 0.5315 | 6 | 0 | 1 | 0 | 1 | 0 | 12 | 0 |
+| 2.69B, 8B conditional web | Fit | 0.7022 | 7 | 0 | 1 | 0 | 2 | 0 | 6 | 15 |
+| 2.69B, 8B conditional web | Check | 0.6737 | 6 | 0 | 1 | 0 | 1 | 0 | 7 | 9 |
+| 2.69B, 8B reversed web | Fit | 0.8053 | 7 | 0 | 1 | 0 | 2 | 0 | 8 | 8 |
+| 2.69B, 8B reversed web | Check | 0.8040 | 6 | 0 | 1 | 0 | 1 | 0 | 6 | 7 |
+| 2.69B, 8B lower web | Fit | 0.5975 | 7 | 0 | 1 | 0 | 2 | 0 | 15 | 3 |
+| 2.69B, 8B lower web | Check | 0.5901 | 6 | 0 | 1 | 0 | 1 | 0 | 10 | 4 |
+
+The independent catalog lets each file choose actions and follow up on tool results. Done requires the correct answer and minimal tool sequence. Reading provides the two records directly.
+
+| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 23 | 8 | 2 | 87 | 0 | 29 | 20 | 5 | 15 |
+| 24 | 2.69B, 14B full command | 80 | 0 | 40 | 0 | 0 | 19 | 8 | 0 | 4 |
+| 24 | 2.69B, 14B conditional web | 52 | 0 | 68 | 0 | 0 | 11 | 6 | 0 | 7 |
+| 24 | 2.69B, 14B reversed web | 88 | 26 | 5 | 1 | 0 | 36 | 3 | 1 | 0 |
+| 24 | 2.69B, 14B lower web | 71 | 3 | 46 | 0 | 0 | 20 | 9 | 1 | 7 |
+| 24 | 2.69B, 8B full command | 118 | 0 | 2 | 0 | 0 | 35 | 8 | 0 | 1 |
+| 24 | 2.69B, 8B conditional web | 45 | 0 | 75 | 0 | 0 | 16 | 4 | 0 | 8 |
+| 24 | 2.69B, 8B reversed web | 108 | 0 | 12 | 0 | 0 | 30 | 6 | 0 | 0 |
+| 24 | 2.69B, 8B lower web | 109 | 0 | 11 | 0 | 0 | 31 | 8 | 0 | 2 |
+| 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
+| 768 | 2.69B, 14B full command | 8 | 0 | 9 | 8 | 95 | 2 | 0 | 0 | 5 |
+
+Gains and losses compare the same 120B successes against each corresponding full-command source. All lost includes regressions on tasks that the teacher missed.
+
+| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, 14B full command | Correct month, no observation | 17 | 11 | 9 | 8 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Correct month, misleading | 6 | 8 | 2 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Complete searches | 20 | 8 | 6 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Reading | 15 | 4 | 4 | 11 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B conditional web | Correct month, no observation | 17 | 7 | 5 | 12 | 0 | 4 | 4 |
+| Tools 24 | 2.69B, 14B conditional web | Correct month, misleading | 6 | 4 | 1 | 5 | 0 | 1 | 4 |
+| Tools 24 | 2.69B, 14B conditional web | Complete searches | 20 | 6 | 4 | 16 | 1 | 3 | 3 |
+| Tools 24 | 2.69B, 14B conditional web | Reading | 15 | 7 | 6 | 9 | 3 | 1 | 1 |
+| Tools 24 | 2.69B, 14B reversed web | Correct month, no observation | 17 | 15 | 13 | 4 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, 14B reversed web | Correct month, misleading | 6 | 7 | 2 | 4 | 1 | 1 | 3 |
+| Tools 24 | 2.69B, 14B reversed web | Complete searches | 20 | 3 | 2 | 18 | 1 | 5 | 6 |
+| Tools 24 | 2.69B, 14B reversed web | Reading | 15 | 0 | 0 | 15 | 0 | 4 | 4 |
+| Tools 24 | 2.69B, 14B lower web | Correct month, no observation | 17 | 13 | 11 | 6 | 2 | 0 | 0 |
+| Tools 24 | 2.69B, 14B lower web | Correct month, misleading | 6 | 6 | 2 | 4 | 0 | 0 | 2 |
+| Tools 24 | 2.69B, 14B lower web | Complete searches | 20 | 9 | 5 | 15 | 0 | 1 | 2 |
+| Tools 24 | 2.69B, 14B lower web | Reading | 15 | 7 | 6 | 9 | 2 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Correct month, no observation | 17 | 16 | 13 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Correct month, misleading | 6 | 19 | 5 | 1 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Complete searches | 20 | 8 | 7 | 13 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Reading | 15 | 1 | 1 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B conditional web | Correct month, no observation | 17 | 9 | 6 | 11 | 0 | 7 | 7 |
+| Tools 24 | 2.69B, 8B conditional web | Correct month, misleading | 6 | 7 | 1 | 5 | 0 | 4 | 12 |
+| Tools 24 | 2.69B, 8B conditional web | Complete searches | 20 | 4 | 1 | 19 | 1 | 7 | 8 |
+| Tools 24 | 2.69B, 8B conditional web | Reading | 15 | 8 | 4 | 11 | 4 | 1 | 1 |
+| Tools 24 | 2.69B, 8B reversed web | Correct month, no observation | 17 | 15 | 12 | 5 | 0 | 1 | 1 |
+| Tools 24 | 2.69B, 8B reversed web | Correct month, misleading | 6 | 15 | 3 | 3 | 0 | 2 | 4 |
+| Tools 24 | 2.69B, 8B reversed web | Complete searches | 20 | 6 | 5 | 15 | 0 | 2 | 2 |
+| Tools 24 | 2.69B, 8B reversed web | Reading | 15 | 0 | 0 | 15 | 0 | 1 | 1 |
+| Tools 24 | 2.69B, 8B lower web | Correct month, no observation | 17 | 16 | 13 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B lower web | Correct month, misleading | 6 | 15 | 4 | 2 | 0 | 1 | 4 |
+| Tools 24 | 2.69B, 8B lower web | Complete searches | 20 | 8 | 7 | 13 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B lower web | Reading | 15 | 2 | 2 | 13 | 1 | 0 | 0 |
+
+| Panel | File | Runtime buffers MiB | Total batch seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.69B, 14B full command | 3,407.9 | 9.1 |
+| Tools 24 | 2.69B, 14B conditional web | 3,407.9 | 6.5 |
+| Tools 24 | 2.69B, 14B reversed web | 3,407.9 | 15.2 |
+| Tools 24 | 2.69B, 14B lower web | 3,407.9 | 8.2 |
+| Tools 24 | 2.69B, 8B full command | 3,407.9 | 13.2 |
+| Tools 24 | 2.69B, 8B conditional web | 3,407.9 | 6.3 |
+| Tools 24 | 2.69B, 8B reversed web | 3,407.9 | 13.6 |
+| Tools 24 | 2.69B, 8B lower web | 3,407.9 | 12.0 |
+
 ### Does the projection repair transfer to separate students?
 
 The [transfer protocol](ACTIVATIONS.md#does-the-projection-repair-transfer-to-separate-students) removes one quarter of each feed-forward layer using the checkpoint’s own activation ranking. The full output projection is then refitted from either intact or progressively repaired inputs. Only the originals supply target activations. The 120B model is a behavioral reference. The checkpoints share one family. These are in-memory BF16 trials.
