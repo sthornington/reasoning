@@ -5,6 +5,7 @@ import argparse
 import layer_lora as lora
 import layer_trial as t
 import live_reserve as live
+import state_bridge as bridge
 import state_fit as state
 from width_study import read
 
@@ -33,12 +34,15 @@ FILES = {
     t.BASE: "Cut",
     **{k: t.FILES[k] for k in ARMS},
     **EDITS,
+    **bridge.FILES,
 }
 
 
 def marker(k):
     if k not in FILES:
         raise ValueError("Unknown allocation")
+    if k in bridge.FILES:
+        return bridge.ROOT / k / "reserve.json"
     if k in STATES:
         return state.marker(k.removeprefix("state-")).with_name("reserve.json")
     if k in EDITS:
@@ -61,6 +65,17 @@ def adapter_info(k):
 
 
 def spec(k):
+    if k in bridge.FILES:
+        return {
+            **live.spec(t.BASE, MODE),
+            "role": k,
+            "model": bridge.fold.checked(bridge.BASE)["sha256"],
+            **(
+                {"adapter": bridge.checked()["edits"][k]["sha256"]}
+                if k in bridge.EDITS
+                else {}
+            ),
+        }
     if k in EDITS:
         return {
             **live.spec(t.BASE, MODE),
@@ -95,9 +110,15 @@ def jobs(arms=ARMS):
     from campaign import Work
 
     for k in arms:
-        if k not in ARMS and k not in EDITS:
+        if k not in ARMS and k not in EDITS and k not in bridge.FILES:
             raise ValueError("Not an intervention")
-        if k in STATES:
+        if k in bridge.FILES:
+            required = (
+                (bridge.DONE,)
+                if k == bridge.BASE
+                else (bridge.DONE, marker(bridge.BASE))
+            )
+        elif k in STATES:
             required = (state.marker(k.removeprefix("state-")),)
         elif k in EDITS:
             required = (lora.DONE, lora.r.DONE, lora.marker("cut"))
@@ -177,21 +198,22 @@ def report():
     lines = [
         "## Which layer allocations retain reasoning with time to deliberate?",
         "",
-        "Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. [LoRA runs](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) use the stock cut and include the adapter in GPU buffers. Worked steps and Answers only train new adapters on [paired exercises and checked teacher decisions](ACTIVATIONS.md#can-short-calculations-repair-deliberation). Batched seconds exclude model startup.",
+        "Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Base losses use the 1.71B unadapted reference for its own family and the 2.69B cut elsewhere. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. [LoRA runs](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) use the stock cut and include the adapter in GPU buffers. Worked steps and Answers only train new adapters on [paired exercises and checked teacher decisions](ACTIVATIONS.md#can-short-calculations-repair-deliberation). Batched seconds exclude model startup.",
         "",
-        "| File | Pairs /112 | Teacher pairs lost | Cut pairs lost | Games /24 | Teacher games lost | Cut games lost | GPU MiB | Seconds |",
+        "| File | Pairs /112 | Teacher pairs lost | Base pairs lost | Games /24 | Teacher games lost | Base games lost | GPU MiB | Seconds |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for k, (pairs, games, _, secs, mem) in stats.items():
+        reference = stats[bridge.BASE] if k in bridge.FILES else cut
         lines.append(
             row(
                 FILES[k],
                 len(pairs),
                 len(teacher[0] - pairs),
-                len(cut[0] - pairs),
+                len(reference[0] - pairs),
                 len(games),
                 len(teacher[1] - games),
-                len(cut[1] - games),
+                len(reference[1] - games),
                 f"{mem:,.2f}" if mem else "–",
                 f"{secs:.1f}",
             )
@@ -210,7 +232,7 @@ def report():
             "",
             "### Which teacher successes did each edit recover?",
             "",
-            "For pairs the cut missed, Restored counts teacher wins the intact student also solved. Beyond intact counts teacher wins both students missed. Lost counts pairs that both the teacher and the cut solved but the edit missed. Other gains count pairs the teacher and the cut both missed. All results are on the same development set.",
+            "Using the 2.69B cut as a common reference here, Restored counts pairs that the cut missed but the teacher and intact student solved. Beyond intact counts teacher wins both students missed. Lost counts pairs that both the teacher and the cut solved but the edit missed. Other gains count pairs the teacher and the cut both missed. All results are on the same development set.",
             "",
             "| File | Restored | Beyond intact | Lost | Other gains |",
             "|---|---:|---:|---:|---:|",
@@ -239,7 +261,14 @@ def report():
 def run(k):
     file = marker(k)
     file.parent.mkdir(exist_ok=True, parents=True)
-    if k in EDITS:
+    if k in bridge.FILES:
+        live.run_plan(
+            file,
+            spec(k),
+            model_path=bridge.path(bridge.BASE),
+            adapter=bridge.path(k) if k in bridge.EDITS else None,
+        )
+    elif k in EDITS:
         live.run_plan(
             file, spec(k), model_path=lora.b.path(t.BASE), adapter=adapter_info(k)[0]
         )
@@ -254,5 +283,5 @@ def run(k):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=(*ARMS, *EDITS))
+    parser.add_argument("key", choices=(*ARMS, *EDITS, *bridge.FILES))
     run(parser.parse_args().key)

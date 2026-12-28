@@ -5537,9 +5537,9 @@ Stored parameters include the padding column counts across all three projections
 
 ## Which layer allocations retain reasoning with time to deliberate?
 
-Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. [LoRA runs](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) use the stock cut and include the adapter in GPU buffers. Worked steps and Answers only train new adapters on [paired exercises and checked teacher decisions](ACTIVATIONS.md#can-short-calculations-repair-deliberation). Batched seconds exclude model startup.
+Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Base losses use the 1.71B unadapted reference for its own family and the 2.69B cut elsewhere. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. [LoRA runs](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) use the stock cut and include the adapter in GPU buffers. Worked steps and Answers only train new adapters on [paired exercises and checked teacher decisions](ACTIVATIONS.md#can-short-calculations-repair-deliberation). Batched seconds exclude model startup.
 
-| File | Pairs /112 | Teacher pairs lost | Cut pairs lost | Games /24 | Teacher games lost | Cut games lost | GPU MiB | Seconds |
+| File | Pairs /112 | Teacher pairs lost | Base pairs lost | Games /24 | Teacher games lost | Base games lost | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 95 | 0 | 0 | 24 | 0 | 0 | – | 1044.0 |
 | Intact | 61 | 36 | 2 | 20 | 4 | 0 | 3,689.79 | 365.8 |
@@ -5548,6 +5548,8 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Move, random | 14 | 81 | 9 | 0 | 24 | 0 | 3,416.94 | 369.2 |
 | Worked, prefixed | 0 | 95 | 14 | 0 | 24 | 0 | 3,411.53 | 63.5 |
 | Worked steps | 22 | 73 | 9 | 0 | 24 | 0 | 3,411.53 | 46.8 |
+| Answers only | 3 | 94 | 13 | 0 | 24 | 0 | 3,411.53 | 6.3 |
+| Answers, prefixed | 0 | 95 | 14 | 0 | 24 | 0 | 3,411.53 | 6.5 |
 
 | File | Arithmetic /16 | Ordering /16 | Coordinates /16 | Corrections /16 | Logic /16 | Riddles /16 | Grid rule /16 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -5558,10 +5560,12 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Move, random | 5 | 0 | 6 | 3 | 0 | 0 | 0 |
 | Worked, prefixed | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worked steps | 0 | 11 | 6 | 5 | 0 | 0 | 0 |
+| Answers only | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| Answers, prefixed | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Which teacher successes did each edit recover?
 
-For pairs the cut missed, Restored counts teacher wins the intact student also solved. Beyond intact counts teacher wins both students missed. Lost counts pairs that both the teacher and the cut solved but the edit missed. Other gains count pairs the teacher and the cut both missed. All results are on the same development set.
+Using the 2.69B cut as a common reference here, Restored counts pairs that the cut missed but the teacher and intact student solved. Beyond intact counts teacher wins both students missed. Lost counts pairs that both the teacher and the cut solved but the edit missed. Other gains count pairs the teacher and the cut both missed. All results are on the same development set.
 
 | File | Restored | Beyond intact | Lost | Other gains |
 |---|---:|---:|---:|---:|
@@ -5571,6 +5575,8 @@ For pairs the cut missed, Restored counts teacher wins the intact student also s
 | Move, random | 7/47 | 2/34 | 9 | 0 |
 | Worked, prefixed | 0/47 | 0/34 | 14 | 0 |
 | Worked steps | 13/47 | 4/34 | 9 | 0 |
+| Answers only | 0/47 | 0/34 | 13 | 2 |
+| Answers, prefixed | 0/47 | 0/34 | 14 | 0 |
 
 ### Did the student finish thinking before the deadline?
 
@@ -5585,6 +5591,8 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Move, random | 50 | 653.0 | 46 | 170 | 8 | 2 |
 | Worked, prefixed | 0 | 33.7 | 217 | 2 | 5 | 0 |
 | Worked steps | 58 | 39.6 | 218 | 3 | 3 | 0 |
+| Answers only | 36 | 4.9 | 224 | 0 | 0 | 0 |
+| Answers, prefixed | 0 | 7.5 | 224 | 0 | 0 | 0 |
 
 ## Can short calculations help after the first cut?
 
@@ -5602,6 +5610,10 @@ The following checks supply the common prefix before the first differing token o
 | Worked, prefixed | 6 | 16 | +9.75 | 1 | +0.30 |
 | Worked steps | 4 | 16 | +10.97 | 2 | -0.06 |
 | Worked steps | 6 | 16 | +10.04 | 0 | +0.42 |
+| Answers only | 4 | 12 | +5.14 | 0 | +0.01 |
+| Answers only | 6 | 14 | +4.69 | 1 | +0.04 |
+| Answers, prefixed | 4 | 12 | +5.38 | 2 | -0.00 |
+| Answers, prefixed | 6 | 14 | +4.95 | 1 | +0.03 |
 
 ### How often did the output prefix spoil exact answers?
 
@@ -5614,18 +5626,39 @@ We accidentally taught the prefixed models to emit the literal text `Response:` 
 | Cut | 0 | 51 | 51 | 14 | 14 |
 | Worked, prefixed | 217 | 0 | 61 | 0 | 23 |
 | Worked steps | 0 | 58 | 58 | 22 | 22 |
+| Answers only | 0 | 36 | 36 | 3 | 3 |
+| Answers, prefixed | 224 | 0 | 33 | 0 | 3 |
 
 ## Did calculation training preserve tool decisions at 24 tokens?
 
-Each run uses the same changed catalog and archived observations through MCP. Complete requires the correct decision and citations using precisely the required calls. Both counts complete decisions in both directions. Reading supplies the evidence. Lost counts earlier complete decisions that failed. The teacher scores come from the original catalog comparison. Here we reload the student controls and run the catalog alone. Seconds include model calls only.
+Each run uses the same changed catalog and archived observations through MCP. Complete requires the correct decision and citations using precisely the required calls. Both counts complete decisions in both directions. Reading supplies the evidence. Base losses use the unadapted 1.71B model for its own family and the 2.69B cut elsewhere. The teacher scores come from the original catalog comparison. Here we reload the student controls and run the catalog alone. Seconds include model calls only.
 
-| File | First /72 | Complete /72 | Both /36 | Reading /24 | Teacher lost | Cut lost | GPU MiB | Seconds |
+| File | First /72 | Complete /72 | Both /36 | Reading /24 | Teacher lost | Base lost | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 54 | 27 | 9 | 18 | 0 | 0 | – | – |
 | Cut | 0 | 0 | 0 | 4 | 27 | 0 | 3,407.87 | 3.35 |
 | Intact | 0 | 0 | 0 | 16 | 27 | 0 | 3,689.79 | 5.34 |
 | Worked, prefixed | 34 | 10 | 1 | 14 | 24 | 0 | 3,411.53 | 6.95 |
 | Worked steps | 42 | 17 | 4 | 12 | 17 | 0 | 3,411.53 | 8.51 |
+| Answers only | 48 | 16 | 2 | 4 | 22 | 0 | 3,411.53 | 8.37 |
+| Answers, prefixed | 34 | 9 | 1 | 12 | 26 | 0 | 3,411.53 | 7.81 |
+| 1.71B unadapted | 6 | 3 | 0 | 9 | 27 | 0 | 2,914.75 | 4.13 |
+| 1.71B, paired | 0 | 0 | 0 | 2 | 27 | 3 | 2,916.78 | 4.00 |
+| 1.71B, ordinary | 0 | 0 | 0 | 2 | 27 | 3 | 2,916.78 | 3.99 |
+
+## Which decisions did the two training methods share?
+
+Each row counts successes on exactly the same questions. The arms have equal rank, optimizer updates and exercise counts. Worked steps sees more training tokens. The fresh change and stability pairs reuse the same questions.
+
+| Test | Worked steps alone | Both | Answer training alone | Neither |
+|---|---:|---:|---:|---:|
+| Reasoning pairs | 22 | 0 | 3 | 87 |
+| Fresh replies | 17 | 15 | 12 | 84 |
+| Fresh change pairs | 9 | 2 | 1 | 52 |
+| Fresh stable pairs | 5 | 6 | 5 | 48 |
+| Fresh groups | 4 | 0 | 0 | 28 |
+| Tools, 24 tokens | 15 | 2 | 14 | 41 |
+| Tool pairs, 24 tokens | 4 | 0 | 2 | 30 |
 
 ## Do the repairs handle new tasks and ignore distractions?
 
@@ -5634,6 +5667,30 @@ A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wordin
 | File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Worked steps | 32 | 11 | 11 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.8 |
+| Answers only | 27 | 3 | 11 | 0 | – | 0 | 0 | 0 | 0 | 3,411.53 | 3.8 |
+
+## Can an adapter move to a narrower model?
+
+The [transport test](ACTIVATIONS.md#can-the-correction-travel-from-269b-to-171b) uses a recipient with 1,711,438,848 parameters in 1,063,762,848 bytes. Donor at decision supplies just the correction from the wider model at the last position in each layer. Exchanged donor supplies its counterpart from the other question. The three fitted files run without a donor and apply the new weights at every position. Compare the [free reasoning and game runs](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) separately.
+
+Both requires getting the first differing token right for both questions. Calculation supplies the common prefix of the steps and Answer uses the direct template. We combine the two difficulty levels. Margin is the average logit difference against the paired alternative. Error reductions compare the fitted and donor corrections on held-out recipient inputs, with one vote per layer. Difference compares the changes across paired prompts. A negative value means more squared error than predicting zero.
+
+| Treatment | Calculation both /32 | Margin | Answer both /32 | Margin | Output error reduction | Difference error reduction | Extra parameters | Extra bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1.71B unadapted | 17 | +2.88 | 0 | -0.03 | – | – | – | – |
+| Donor at decision | 19 | +3.04 | 0 | -0.04 | – | – | – | – |
+| Exchanged donor | 19 | +3.04 | 0 | -0.04 | – | – | – | – |
+| 1.71B, paired | 22 | +3.93 | 0 | -0.03 | 97.2% | 52.2% | 1,064,960 | 2,133,696 |
+| 1.71B, ordinary | 22 | +3.91 | 0 | -0.03 | 97.5% | 48.4% | 1,064,960 | 2,133,696 |
+| 1.71B, reversed | 22 | +3.85 | 0 | -0.04 | 96.2% | -70.4% | 1,064,960 | 2,133,696 |
+
+We also compare the signed margins on the same questions. Each value is the first treatment minus the second with a descriptive 95% interval from 1,000 paired bootstrap samples within domain and difficulty. Each of those eight strata has only four pairs. The intervals describe variation across these questions, with one training seed.
+
+| Comparison | Calculation | Answer |
+|---|---:|---:|
+| Donor at decision minus Exchanged donor | +0.00 [-0.01, +0.02] | -0.01 [-0.02, +0.01] |
+| 1.71B, paired minus 1.71B, reversed | +0.09 [+0.06, +0.11] | +0.01 [-0.01, +0.03] |
+| 1.71B, paired minus 1.71B, ordinary | +0.03 [+0.01, +0.05] | +0.00 [-0.01, +0.01] |
 
 ## Do the exported files recognize missing evidence?
 

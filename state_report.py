@@ -86,19 +86,25 @@ def report():
         if not tools.marker(tools.BASE, mode).exists():
             continue
         teacher, _ = tools.checked("teacher", mode)
-        control, _ = tools.checked(tools.BASE, mode)
+        available = {
+            k: tools.checked(k, mode)
+            for k in tools.ALL
+            if tools.marker(k, mode).exists()
+        }
         lines += [
             f"## Did calculation training preserve tool decisions at {limit} tokens?",
             "",
-            "Each run uses the same changed catalog and archived observations through MCP. Complete requires the correct decision and citations using precisely the required calls. Both counts complete decisions in both directions. Reading supplies the evidence. Lost counts earlier complete decisions that failed. The teacher scores come from the original catalog comparison. Here we reload the student controls and run the catalog alone. Seconds include model calls only.",
+            "Each run uses the same changed catalog and archived observations through MCP. Complete requires the correct decision and citations using precisely the required calls. Both counts complete decisions in both directions. Reading supplies the evidence. Base losses use the unadapted 1.71B model for its own family and the 2.69B cut elsewhere. The teacher scores come from the original catalog comparison. Here we reload the student controls and run the catalog alone. Seconds include model calls only.",
             "",
-            "| File | First /72 | Complete /72 | Both /36 | Reading /24 | Teacher lost | Cut lost | GPU MiB | Seconds |",
+            "| File | First /72 | Complete /72 | Both /36 | Reading /24 | Teacher lost | Base lost | GPU MiB | Seconds |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
-        for k, name in {"teacher": "120B teacher", **tools.FILES}.items():
-            if k != "teacher" and not tools.marker(k, mode).exists():
+        for k, name in {"teacher": "120B teacher", **tools.ALL}.items():
+            if k != "teacher" and k not in available:
                 continue
-            val, cost = tools.checked(k, mode)
+            val, cost = (teacher, None) if k == "teacher" else available[k]
+            key = tools.bridge.BASE if k in tools.bridge.FILES else tools.BASE
+            control = available[key][0]
             lines.append(
                 row(
                     name,
@@ -113,4 +119,125 @@ def report():
                 )
             )
         lines.append("")
+    lines += overlap()
     return lines
+
+
+def overlap():
+    import state_transfer as fresh
+
+    sides = ("state-steps", "state-answers")
+    if not all(fresh.marker(k).exists() for k in sides):
+        return []
+    arms = [fresh.checked(k)[0] for k in sides]
+    lines = [
+        "## Which decisions did the two training methods share?",
+        "",
+        "Each row counts successes on exactly the same questions. The arms have equal rank, optimizer updates and exercise counts. Worked steps sees more training tokens. The fresh change and stability pairs reuse the same questions.",
+        "",
+        "| Test | Worked steps alone | Both | Answer training alone | Neither |",
+        "|---|---:|---:|---:|---:|",
+    ]
+
+    def compare(label, count, a, b):
+        lines.append(row(label, len(a - b), len(a & b), len(b - a), count - len(a | b)))
+
+    compare("Reasoning pairs", 112, *(reserve.checked(k)[0] for k in sides))
+    for key, label, count in [
+        ("hits", "Fresh replies", 128),
+        ("flip", "Fresh change pairs", 64),
+        ("stable", "Fresh stable pairs", 64),
+        ("all", "Fresh groups", 32),
+    ]:
+        compare(label, count, *(a[key] for a in arms))
+    for mode, limit in tools.MODE.items():
+        if all(tools.marker(k, mode).exists() for k in fit.NATIVE):
+            out = [tools.checked(k, mode)[0] for k in fit.NATIVE]
+            compare(f"Tools, {limit} tokens", 72, *(a["tools"] for a in out))
+            compare(f"Tool pairs, {limit} tokens", 36, *(a["pairs"] for a in out))
+    return [*lines, ""]
+
+
+def margin_interval(a, b, index):
+    """Keep both sides of each pair together, stratified by domain and level."""
+    import random
+
+    rng = random.Random(271704)
+    values = [
+        x - y
+        for part, control in zip(a, b, strict=True)
+        for x, y in zip(part[index]["margin"], control[index]["margin"], strict=True)
+    ]
+    if len(values) != 32:
+        raise ValueError("Incomplete diagnostic")
+    samples = sorted(
+        sum(values[4 * j + rng.randrange(4)] for j in range(8) for _ in range(4)) / 32
+        for _ in range(1000)
+    )
+    return mean(values), samples[24], samples[974]
+
+
+def transport():
+    import state_bridge as b
+
+    if not b.DONE.exists():
+        return []
+    data = b.checked()
+    cfg = b.config()
+    names = {
+        b.BASE: b.FILES[b.BASE],
+        "injected": "Donor at decision",
+        "exchanged": "Exchanged donor",
+        **b.EDITS,
+    }
+    scores = data["scores"]
+    lines = [
+        "## Can an adapter move to a narrower model?",
+        "",
+        f"The [transport test](ACTIVATIONS.md#can-the-correction-travel-from-269b-to-171b) uses a recipient with {cfg['parameters']:,} parameters in {cfg['bytes']:,} bytes. Donor at decision supplies just the correction from the wider model at the last position in each layer. Exchanged donor supplies its counterpart from the other question. The three fitted files run without a donor and apply the new weights at every position. Compare the [free reasoning and game runs](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) separately.",
+        "",
+        "Both requires getting the first differing token right for both questions. Calculation supplies the common prefix of the steps and Answer uses the direct template. We combine the two difficulty levels. Margin is the average logit difference against the paired alternative. Error reductions compare the fitted and donor corrections on held-out recipient inputs, with one vote per layer. Difference compares the changes across paired prompts. A negative value means more squared error than predicting zero.",
+        "",
+        "| Treatment | Calculation both /32 | Margin | Answer both /32 | Margin | Output error reduction | Difference error reduction | Extra parameters | Extra bytes |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for k, label in names.items():
+        cells = []
+        for j in (0, 1):
+            parts = [v[j] for v in scores[k]]
+            cells.extend(
+                [
+                    sum(v["both"] for v in parts),
+                    f"{mean(x for v in parts for x in v['margin']):+.2f}",
+                ]
+            )
+        if k in b.EDITS:
+            v = data["edits"][k]
+            cells.extend([f"{mean(x[j] for x in v['quality']):.1%}" for j in (0, 1)])
+            cells.extend(
+                [
+                    f"{fit.n.b.f.N * fit.d.RANK * (b.fold.WIDTH + fit.d.HIDDEN):,}",
+                    f"{v['bytes']:,}",
+                ]
+            )
+        else:
+            cells += ["–"] * 4
+        lines.append(row(label, *cells))
+    lines += [
+        "",
+        "We also compare the signed margins on the same questions. Each value is the first treatment minus the second with a descriptive 95% interval from 1,000 paired bootstrap samples within domain and difficulty. Each of those eight strata has only four pairs. The intervals describe variation across these questions, with one training seed.",
+        "",
+        "| Comparison | Calculation | Answer |",
+        "|---|---:|---:|",
+    ]
+    for left, right in (
+        ("injected", "exchanged"),
+        ("map-pair", "map-swap"),
+        ("map-pair", "map-level"),
+    ):
+        cells = []
+        for j in range(2):
+            avg, lo, hi = margin_interval(scores[left], scores[right], j)
+            cells.append(f"{avg:+.2f} [{lo:+.2f}, {hi:+.2f}]")
+        lines.append(row(names[left] + " minus " + names[right], *cells))
+    return [*lines, ""]

@@ -211,6 +211,7 @@ def order_followups(early_layouts, trimmed):
     import register_trial
     import renamed_paths
     import residual_lora
+    import state_bridge
     import state_fit
     import state_tools
     import state_transfer
@@ -311,9 +312,15 @@ def order_followups(early_layouts, trimmed):
             yield fresh[1]
         if k == "answers":
             yield fresh[2]
+    yield state_bridge.job()
+    yield from state_tools.jobs("direct", state_bridge.FILES)
+    projected = list(layer_reserve.jobs(state_bridge.FILES))
+    yield from projected[:2]
     yield allocation_runs[2]
     yield from fresh[3:]
+    yield from projected[2:]
     yield from state_tools.jobs("deliberating")
+    yield from state_tools.jobs("deliberating", state_bridge.FILES)
     yield catalog.pop("teacher")
     yield from layer_reserve.jobs(layer_reserve.ADAPTERS)
     yield from venue_trial.jobs()

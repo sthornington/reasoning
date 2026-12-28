@@ -12,7 +12,36 @@ The [strict comparison](reports/cognition.md#which-teacher-successes-did-each-ed
 
 **A training error affected the first attempt.** We accidentally taught the model to print a response label that the evaluator counts as part of its answer. The prefixed version scored zero pairs. [Stripping the label for diagnosis](reports/cognition.md#how-often-did-the-output-prefix-spoil-exact-answers) yielded 23 pairs. The corrected fit above learned from scratch with the proper closing sequence and uses unchanged strict scoring. The answers-only control and independent problems test whether the effect comes from the calculations and whether it transfers.
 
-On [128 fresh questions](reports/cognition.md#do-the-repairs-handle-new-tasks-and-ignore-distractions) the corrected fit solved only 32. It got all four combinations of a relevant change and a distraction right in four of 32 groups. All four were corrected scores. No stock, arrival order or displacement group survived in full. The comparison models must complete this panel before we can measure relative improvement.
+**Worked calculations beat the answers-only control on these paired exercises.** Both models saw the same training questions and teacher decisions with different supervision and different token counts. Each received 64 updates. Both answered without supplied work at test time. The answers-only model solved three grid rule pairs and no other pairs. The model trained on calculations lost all three of those wins.
+
+| Measure | Worked steps | Answers only | Both models succeeded |
+|---|---:|---:|---:|
+| Reasoning pairs /112 | 22 | 3 | 0 |
+| Fresh individual answers /128 | 32 | 27 | 15 |
+| Fresh pairs requiring a change /64 | 11 | 3 | 2 |
+| Fresh pairs requiring stability /64 | 11 | 11 | 6 |
+| Fresh complete groups /32 | 4 | 0 | 0 |
+| Short tool decisions /72 | 17 | 16 | 2 |
+| Both comparison directions /36 | 4 | 2 | 0 |
+
+On [128 fresh questions](reports/cognition.md#do-the-repairs-handle-new-tasks-and-ignore-distractions) the worked fit got all four combinations of a relevant change and a distraction right in four groups. All four were corrected scores. No stock, arrival order or displacement group survived in full. The two short tool scores also hide a large change in which decisions worked. Each question in the new set contributes to one change pair and one stability pair. We still need the other controls and the teacher on this set.
+
+## Can we project a learned update into a 1.71B model?
+
+**We transferred the internal correction, with little evidence yet that the smaller model uses its premise-specific part.** The [projection study](reports/cognition.md#can-an-adapter-move-to-a-narrower-model) replaces the first matrix of each rank-eight adapter with one fitted to the narrower model's activations. No larger model is needed after export. Each update adds 1,064,960 parameters and 2,133,696 bytes to the 1,063,762,848-byte recipient. The recipient also has earlier channel and scale edits.
+
+We measured the correction on 128 held-out positions. Error reduction uses a prediction of zero as the baseline and averages equally over layers. The second error measure asks how well the update reproduces the change between two related questions.
+
+| Training signal | Output error reduction | Change error reduction | Next calculation pairs /32 | Immediate answer pairs /32 |
+|---|---:|---:|---:|---:|
+| Unadapted | – | – | 17 | 0 |
+| Ordinary | 97.5% | 48.4% | 22 | 0 |
+| Paired | 97.2% | 52.2% | 22 | 0 |
+| Reversed change | 96.2% | −70.4% | 22 | 0 |
+
+The paired fit raised the calculation margin by 0.09 logits over the reversed control. The descriptive 95% interval was +0.06 to +0.11. The immediate-answer interval included zero. Supplying the actual donor correction just at the decision position gave 19 of 32 calculation pairs, the same as exchanging the corrections within each pair. All these tests supply a shared prefix and stop at one token. The standalone reasoning, game and tool tests measure full decisions.
+
+**The short tool guard failed.** The unadapted 1.71B file completed three of 72 tool decisions and nine of 24 reading controls. Both the ordinary and paired projections fell to zero tool decisions and two reading successes. The reversed version completed one of each. GPU buffers rose from 2,914.75 to 2,916.78 MiB. The four deployments took 3.99 to 4.16 seconds for batched model calls, with different numbers of tool calls. No variant completed both comparison directions. The internal reconstruction metric has not predicted useful tool behavior.
 
 ## What did the first cut cost with time to think?
 

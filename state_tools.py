@@ -3,6 +3,7 @@
 import argparse
 
 import criterion_trial as trial
+import state_bridge as bridge
 import state_fit as fit
 import transfer_trial as task
 from inquiry import write
@@ -13,16 +14,22 @@ BASE = fit.n.SOURCE
 INTACT = fit.n.b.SOURCE
 MODE = task.e.pr.MODES
 FILES = {BASE: "Cut", INTACT: "Intact", **fit.ARMS}
+ALL = {**FILES, **bridge.FILES}
 
 
 def marker(k, mode):
-    if k not in FILES or mode not in MODE:
+    if k not in ALL or mode not in MODE:
         raise ValueError("Unexpected run")
     return fit.ROOT / "catalog" / k / (mode + ".json")
 
 
 def spec(k, mode):
     marker(k, mode)
+    if k in bridge.EDITS:
+        return {
+            **task.config(bridge.BASE, mode),
+            "adapter": bridge.checked()["edits"][k]["sha256"],
+        }
     if k not in fit.ARMS:
         return task.config(k, mode)
     return {**task.config(BASE, mode), "adapter": fit.checked(k)["sha256"]}
@@ -39,7 +46,7 @@ def checked(k, mode):
     cost = data["cost"]
     if (
         set(cost["buffers"])
-        != {"model", "KV", "compute"} | ({"adapter"} if k in fit.ARMS else set())
+        != {"model", "KV", "compute"} | ({"adapter"} if "adapter" in cfg else set())
         or not 0 < cost["seconds"] < 1e5
         or any(not 0 < x < 1e5 for x in cost["buffers"].values())
     ):
@@ -49,14 +56,16 @@ def checked(k, mode):
 
 def run(k, mode):
     cfg = spec(k, mode)
-    if k in fit.ARMS:
+    if "adapter" in cfg:
         rows, cost = trial.adapter(
             k,
             mode,
             config=spec,
             path=marker,
             evaluator=task.evaluate,
-            files=(fit.n.b.path(BASE), fit.path(k)),
+            files=(bridge.path(bridge.BASE), bridge.path(k))
+            if k in bridge.EDITS
+            else (fit.n.b.path(BASE), fit.path(k)),
         )
     else:
         rows, cost = task.e.run_student(
@@ -79,13 +88,17 @@ def run(k, mode):
     )
 
 
-def jobs(mode):
+def jobs(mode, arms=FILES):
     from campaign import Work
 
-    for k in FILES:
+    for k in arms:
         requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
         if k in fit.ARMS:
             requires.extend((fit.marker(k), marker(BASE, mode)))
+        if k in bridge.FILES:
+            requires.append(bridge.DONE)
+        if k in bridge.EDITS:
+            requires.append(marker(bridge.BASE, mode))
         if mode != "direct":
             requires.append(marker(k, "direct"))
         yield Work(
@@ -107,7 +120,7 @@ def jobs(mode):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", choices=FILES)
+    parser.add_argument("model", choices=ALL)
     parser.add_argument("mode", choices=MODE)
     args = parser.parse_args()
     run(args.model, args.mode)

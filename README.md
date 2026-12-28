@@ -259,6 +259,8 @@ For the [768-token comparison](reports/cognition.md#which-layer-allocations-reta
 
 The [protocol](ACTIVATIONS.md#can-short-calculations-repair-deliberation) and [standalone comparisons](reports/cognition.md#can-short-calculations-help-after-the-first-cut) use the same causal cut and training-only records from the earlier 120B logic, rule and tool jobs. The dispatcher runs `./torch-run state_fit.py steps` and the `answers` control, followed by `layer_reserve.py` for reasoning and games and `state_tools.py` for offline MCP. The earlier `worked` and `brief` keys reproduce the output-label error. `state_transfer.py` freezes the fresh prompt tokens and checks whole groups including a distractor. All local outputs stay under the excluded results directory.
 
+The [cross-width test](ACTIVATIONS.md#can-the-correction-travel-from-269b-to-171b) uses `./torch-run state_bridge.py` after the worked fit and protected narrow export. It transfers eight adapter coordinates to the existing 1.71B file and checks a layer intervention on the same matched diagnostic prompts. The campaign schedules the three exported adapters and their unmodified base through `layer_reserve.py` and `state_tools.py`.
+
 ## Teacher comparisons and harder checks
 
 The [aggregate table](reports/transfer.md) includes two separate comparisons. The first fits a student to its own answers, the 120B answers and synthetic answer keys on 1,536 prompts. The second uses the 1,534 prompts where the 14B teacher also produced a complete answer. Run `./run-transfer` before `./teacher-pair`. The second command evaluates the additional students in memory. Then run the following after both GGUF exports exist.

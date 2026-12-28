@@ -116,6 +116,7 @@ def screen():
     from selective_report import report as selective_updates
     from source_report import report as source_map_results
     from state_report import report as calculation_controls
+    from state_report import transport as project_calculation
     from state_transfer import report as calculation_transfer
     from switch_report import results as buttons
     from trained_report import report as trained_results
@@ -336,6 +337,7 @@ def screen():
             *longer_layers(),
             *calculation_controls(),
             *calculation_transfer(),
+            *project_calculation(),
             *registers(),
             *partial_adapters(),
             *comparison_transfer(),
