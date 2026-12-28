@@ -930,11 +930,18 @@ def order_followups(early_layouts, trimmed):
                                 for name in reversed_files:
                                     yield independent.pop("independent-direct-" + name)
                             yield refit_transfer.job("teacher")
+                            # Repeat the edit before comparing the two independent deployments.
                             for guide in evidence_scales.ARMS:
-                                evidence_files = evidence_scales.keys(guide)
                                 yield evidence_scales.job(guide)
-                                yield from state_tools.jobs("direct", evidence_files)
-                                for name in evidence_files:
+                            for group in zip(
+                                *(
+                                    evidence_scales.keys(g)
+                                    for g in evidence_scales.ARMS
+                                ),
+                                strict=True,
+                            ):
+                                for name in group:
+                                    yield from state_tools.jobs("direct", (name,))
                                     yield independent.pop("independent-direct-" + name)
                             for width in (14, 24):
                                 repair_files = projection_refit.keys(width)

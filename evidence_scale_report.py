@@ -1,6 +1,7 @@
 """Report first-token causal effects separately from generated behavior and costs."""
 
 import math
+import random
 from statistics import mean
 
 import evidence_scales as e
@@ -18,15 +19,47 @@ def forecast(v):
     ]
 
 
+def contrast(first, second):
+    """One resampling unit per exhibit, keeping the two inequalities together."""
+    for panel in (first, second):
+        e.summary(panel)
+    delta = [a[0] - b[0] for a, b in zip(first, second, strict=True)]
+    effect = [
+        (delta[j] - delta[j + 1] + delta[j + 2] - delta[j + 3]) / 2
+        for j in range(0, 48, 4)
+    ]
+    rng = random.Random(316783)
+    samples = sorted(math.fsum(rng.choices(effect, k=12)) / 12 for _ in range(2000))
+    return sum(x > 0 for x in effect), mean(effect), samples[49], samples[1949]
+
+
+def differences(guide, data):
+    conditional, reverse, common = e.keys(guide)
+    for i, panel in enumerate(("Catalog", "New names")):
+        selected = data[conditional]["panels"][i]
+        for label, control in (
+            ("Unedited", data[e.r.source(guide)]["panels"][i]["own"]),
+            ("Lower both", data[common]["panels"][i]["own"]),
+            ("Reversed", data[reverse]["panels"][i]["own"]),
+            ("Transferred", selected["other"]),
+        ):
+            n, change, lo, hi = contrast(selected["own"], control)
+            yield row(
+                guide, panel, label, n, f"{change:+.3f}", f"{lo:+.3f} to {hi:+.3f}"
+            )
+
+
 def report():
     internal, accuracy, estimates, behavior, costs = [], [], [], [], []
     files = ["teacher"]
+    compared = []
     for guide in e.ARMS:
         if not e.marker(guide).exists():
             continue
         doc = read(e.marker(guide))
         data = e.verify(guide, doc)
         base = e.r.source(guide)
+        compared.extend(differences(guide, data))
         arms = [base, *e.keys(guide)]
         files.extend(arms)
         for key in arms:
@@ -95,6 +128,12 @@ def report():
         "| File | Panel | Conflict | Sufficient | Gap | Change | Transferred | Web on conflict /24 | Web on sufficient /24 | Pairs /24 |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *internal,
+        "",
+        "The following comparisons subtract each control’s gap from the conditional edit’s gap. Positive values favor the conditional edit. The exploratory intervals resample 12 exhibits 2,000 times, keeping both inequalities and both observations together. They describe variation across exhibits on this snapshot.",
+        "",
+        "| Guide | Panel | Control | Positive /12 | Gap difference | Descriptive 95% interval |",
+        "|---|---|---|---:|---:|---|",
+        *compared,
         "",
         "At each supplied prefix, require all expected tokens including termination. Lost counts original successes on the same questions. Preferences require the correct first differing token to outrank the paired alternative on both sides.",
         "",

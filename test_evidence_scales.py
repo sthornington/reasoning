@@ -149,3 +149,11 @@ class ScaleResponse(unittest.TestCase):
             for a, b in zip(parent, e.t.core.remember(engine), strict=True):
                 for x, y in zip(a, b, strict=True):
                     self.assertTrue(torch.equal(x, y))
+
+    def test_exhibit_units(self):
+        import evidence_scale_report as report
+
+        base = [[1.0, True]] * 48
+        paired = [[4.0, True], [2.0, True], [3.0, True], [1.0, True]] * 12
+        self.assertEqual(report.contrast(paired, base), (12, 2.0, 2.0, 2.0))
+        self.assertEqual(report.contrast(base, paired), (0, -2.0, -2.0, -2.0))

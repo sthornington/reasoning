@@ -280,7 +280,9 @@ def verify(guide, doc):
 
 def checked(key):
     guide = teacher_for(t.role(key)[1])
-    return {**config(guide), **verify(guide, read(marker(guide)))[key]}
+    doc = read(marker(guide))
+    record = verify(guide, doc)[key]
+    return {**doc["config"], **record}
 
 
 def job(guide):
