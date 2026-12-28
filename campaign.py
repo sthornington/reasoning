@@ -282,6 +282,7 @@ def order_followups(early_layouts, trimmed):
     import stream_reason
     import stream_stop
     import stream_transfer
+    import trade_undo
     import trajectory_cut
     import trajectory_prompt
     import transfer_trial
@@ -744,6 +745,13 @@ def order_followups(early_layouts, trimmed):
                         for k in files:
                             yield independent.pop("independent-direct-" + k)
 
+                    def undo_trade(teacher):
+                        files = trade_undo.keys(teacher)
+                        yield trade_undo.job(teacher)
+                        yield from state_tools.jobs("direct", files)
+                        for k in files:
+                            yield independent.pop("independent-direct-" + k)
+
                     def score_trade(n, teacher):
                         files = block_trade.keys(n, teacher)
                         yield from layer_reserve.jobs(files)
@@ -819,11 +827,14 @@ def order_followups(early_layouts, trimmed):
                     yield writer_cross.job(24, "14B")
                     yield from trade(24, "14B")
                     yield from trade(24, "8B")
+                    yield from undo_trade("14B")
                     # Compare with 117 solved tool tasks under the 768-token policy.
                     long_tools = (*repeat_writers, *writer_teacher.keys(24)[:2])
                     for model in long_tools[:3]:
                         yield independent.pop("independent-deliberating-" + model)
                     yield from score_trade(24, "14B")
+                    yield from undo_trade("8B")
+                    yield from layer_reserve.jobs(trade_undo.keys("14B"))
                     yield from response_exports
                     repeat_controls = tuple(writer_delta.keys(24)[1:])
                     yield from work_repeat.trials(repeat_controls)
@@ -852,6 +863,7 @@ def order_followups(early_layouts, trimmed):
                     yield writer_cross.job(24, "8B")
                     yield from writer_unaided.jobs()
                     yield from score_trade(24, "8B")
+                    yield from layer_reserve.jobs(trade_undo.keys("8B"))
                     yield from angle_trial(24)
                     yield from written
                     yield next(middle_answers)

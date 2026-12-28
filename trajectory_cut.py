@@ -23,6 +23,12 @@ RESPONSES = {
     "flat": "suppress response",
     "opposite": "reverse response",
 }
+UNDO = {
+    "unwind": "14B undo strongest",
+    "quietundo": "14B undo quiet",
+    "eunwind": "8B undo strongest",
+    "equietundo": "8B undo quiet",
+}
 TRADE = {
     "trade": "14B block gradient",
     "sample": "14B block control",
@@ -53,6 +59,7 @@ FILES.update(
         for k, v in (SCALES | WRITERS | RESPONSES | EIGHT | ANGLE | TRADE).items()
     }
 )
+FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in UNDO.items()})
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
 
 
@@ -75,6 +82,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in UNDO:
+        import trade_undo
+
+        return trade_undo.marker(trade_undo.teacher_for(kind))
     if kind in TRADE:
         import block_trade
 
@@ -462,6 +473,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in UNDO:
+        import trade_undo
+
+        return trade_undo.checked(k)
     if kind in TRADE:
         import block_trade
 
