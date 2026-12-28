@@ -2362,3 +2362,13 @@ The first 14B-guided conditional edit increased the gap between conflicting and 
 Keep all 128 training positions, protection targets, damping and multiplier bounds fixed. Solve the same linearized system with a request for a two-unit increase when evidence conflicts and zero change when evidence suffices. This adds the opposite of the earlier common decrease to the original conditional target before clipping and export. The positive common control requests a one-unit increase in both conditions. Compare the new conditional fit against the common increase alone, the original conditional fit and the source. Predict a gain over all three in paired first-token responses on the new aliases. Separately test completed decisions, including regressions on initial successes.
 
 Reuse the same physical checks and activation transplants. Run `./torch-run evidence_scales.py 14B --raise-both` and repeat with `8B`. The 14B-guided follow-up is exploratory. The two variants share a recipient, controls and measurements.
+
+## Does the same physical edit work after changing the guide?
+
+The two 2.69B files used different reasoning guides to select blocks. Their last feed-forward layer kept the same channels in the same order. This gives us a test of whether the numerical correction itself carries over when earlier layers have changed. The two files remain descendants of a single student with shared 120B tool demonstrations.
+
+Take the original conditional edit fitted with 14B guidance. Put its exact final projection into the 8B-guided file. Also run the reverse transfer. Use no training, scaling, sign selection or ranking on the recipient. Require identical unedited projection bytes and channel order, identical quantization codes after the edit, an exact match to the donor projection after export and unchanged recipient bytes everywhere else. Reload both files and repeat the original rollback and opposite-observation interventions.
+
+Predict a positive change in the conflict versus sufficient web preference gap on both panels in both directions. Expect the change to be smaller than with a recipient-specific fit. Compare paired first actions, complete commands, searches and reading separately against the recipient and its own fit. A correct relative change that still loses original searches fails the deployment test. These panels have already been inspected for the source fits. Test any promising result on new evidence before claiming generality.
+
+Run `./torch-run evidence_scales.py 14B --borrow` for the 14B-guided recipient and repeat with `8B` for the 8B-guided recipient.
