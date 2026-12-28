@@ -46,6 +46,7 @@ def report():
     import preserve_report
     import projection_exchange_report
     import reasoned_action
+    import reconstruction_report
     import refit_deliberation
     import refit_report
     import refit_transfer_report
@@ -236,6 +237,7 @@ def report():
         + selection_audit.report()
         + selection_matched.report()
         + deletion_report.report()
+        + reconstruction_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()

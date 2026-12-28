@@ -48,7 +48,7 @@ def report():
     files = ["teacher"]
     labels = d.t.FILES
     for n in (24, 14):
-        models = {k: d.checked(k) for k in d.keys(n) if d.marker(k).exists()}
+        models = {k: d.checked(k) for k in d.candidates(n) if d.marker(k).exists()}
         if not models:
             continue
         first = next(iter(models.values()))
@@ -115,7 +115,7 @@ def report():
             *changes,
             "",
         ]
-    out += refit.retention(d.keys)
+    out += refit.retention(d.candidates)
     if tools:
         out += [
             "The independent search catalog uses the same evidence and tool budget for each comparison. Done requires the shortest valid search and a correct answer. Reading supplies the evidence directly. Gains and losses compare the teacher matches with the local block cut at this width. All lost also counts losses on teacher misses.",

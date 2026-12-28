@@ -358,8 +358,8 @@ def shared_recovery(teacher, intact, first_base, second_base, first, second):
     ]
 
 
-def gain_distribution(groups, before, after):
-    """Count all bootstrap outcomes with fixed family sizes and whole pairs."""
+def contrast_distribution(groups, deltas):
+    """Count all bootstrap outcomes for one integer contrast per matched pair."""
     seen = set()
     counts = Counter({0: 1})
     for raw in groups.values():
@@ -367,20 +367,31 @@ def gain_distribution(groups, before, after):
         if not group or len(group) != len(raw) or group & seen:
             raise ValueError("Empty or repeated pairs")
         seen.update(group)
-        step = Counter(int(key in after) - int(key in before) for key in group)
+        if any(type(deltas.get(key, 0)) is not int for key in group):
+            raise ValueError("Noninteger pair contrast")
+        step = Counter(deltas.get(key, 0) for key in group)
         for _ in group:
             nxt = Counter()
             for total, count in counts.items():
                 for change, frequency in step.items():
                     nxt[total + change] += count * frequency
             counts = nxt
-    if not seen or (before | after) - seen:
+    if not seen or set(deltas) - seen:
         raise ValueError("Unknown pair")
     return counts
 
 
+def gain_distribution(groups, before, after):
+    return contrast_distribution(
+        groups, {k: int(k in after) - int(k in before) for k in before | after}
+    )
+
+
 def gain_interval(groups, before, after):
-    counts = gain_distribution(groups, before, after)
+    return interval(gain_distribution(groups, before, after))
+
+
+def interval(counts):
     n = sum(counts.values())
 
     def quantile(numerator):
