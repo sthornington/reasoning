@@ -5,6 +5,7 @@ import argparse
 import layer_lora as lora
 import layer_trial as t
 import live_reserve as live
+import state_fit as state
 from width_study import read
 
 MODE = "reserve"
@@ -24,19 +25,23 @@ ADAPTERS = {
     "lora-random": "LoRA, random",
     "lora-low": "LoRA, low",
 }
+STATES = {"state-" + k: v for k, v in state.ARMS.items()}
+EDITS = {**ADAPTERS, **STATES}
 FILES = {
     "teacher": "120B teacher",
     t.INTACT: "Intact",
     t.BASE: "Cut",
     **{k: t.FILES[k] for k in ARMS},
-    **ADAPTERS,
+    **EDITS,
 }
 
 
 def marker(k):
     if k not in FILES:
         raise ValueError("Unknown allocation")
-    if k in ADAPTERS:
+    if k in STATES:
+        return state.marker(k.removeprefix("state-")).with_name("reserve.json")
+    if k in EDITS:
         return lora.ROOT / k.removeprefix("lora-") / "reserve.json"
     if k not in ARMS:
         return live.path(k, "ordinary" if k == "teacher" else MODE)
@@ -44,8 +49,11 @@ def marker(k):
 
 
 def adapter_info(k):
-    if k not in ADAPTERS:
+    if k not in EDITS:
         raise ValueError("Unknown adapter")
+    if k in STATES:
+        name = k.removeprefix("state-")
+        return state.path(name), state.checked(name)
     name = k.removeprefix("lora-")
     if name == "scrambled":
         return lora.r.path(name), lora.r.checked()[name]
@@ -53,7 +61,7 @@ def adapter_info(k):
 
 
 def spec(k):
-    if k in ADAPTERS:
+    if k in EDITS:
         return {
             **live.spec(t.BASE, MODE),
             "role": k,
@@ -87,9 +95,11 @@ def jobs(arms=ARMS):
     from campaign import Work
 
     for k in arms:
-        if k not in ARMS and k not in ADAPTERS:
+        if k not in ARMS and k not in EDITS:
             raise ValueError("Not an intervention")
-        if k in ADAPTERS:
+        if k in STATES:
+            required = (state.marker(k.removeprefix("state-")),)
+        elif k in EDITS:
             required = (lora.DONE, lora.r.DONE, lora.marker("cut"))
         else:
             required = (t.marker(k),)
@@ -167,7 +177,7 @@ def report():
     lines = [
         "## Which layer allocations retain reasoning with time to deliberate?",
         "",
-        "Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. [LoRA runs](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) use the stock cut and include the adapter in GPU buffers. Batched seconds exclude model startup.",
+        "Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. [LoRA runs](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) use the stock cut and include the adapter in GPU buffers. Worked steps and Answers only train new adapters on [paired exercises and checked teacher decisions](ACTIVATIONS.md#can-short-calculations-repair-deliberation). Batched seconds exclude model startup.",
         "",
         "| File | Pairs /112 | Teacher pairs lost | Cut pairs lost | Games /24 | Teacher games lost | Cut games lost | GPU MiB | Seconds |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -229,7 +239,7 @@ def report():
 def run(k):
     file = marker(k)
     file.parent.mkdir(exist_ok=True, parents=True)
-    if k in ADAPTERS:
+    if k in EDITS:
         live.run_plan(
             file, spec(k), model_path=lora.b.path(t.BASE), adapter=adapter_info(k)[0]
         )
@@ -244,5 +254,5 @@ def run(k):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=(*ARMS, *ADAPTERS))
+    parser.add_argument("key", choices=(*ARMS, *EDITS))
     run(parser.parse_args().key)

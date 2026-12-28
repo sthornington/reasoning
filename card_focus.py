@@ -81,9 +81,10 @@ def deployed(key=SOURCE):
     """Reconstruct the actual small GGUF without padding back to a wide model."""
     import torch
 
-    info = n.checked(key)
+    source = n.b if key in n.b.KEYS else n
+    info = source.checked(key)
     g = base.tensors.library()
-    book = base.decode(g, n.path(key), info["sha256"])
+    book = base.decode(g, source.path(key), info["sha256"])
     engine, fp = base.load_checked(n.b.o.t.SOURCE)
     if fp != info["source"]:
         raise ValueError("Wrong dense origin")
@@ -120,7 +121,10 @@ def deployed(key=SOURCE):
             base.core.restore(engine, initial)
             for k, p in engine.model.named_parameters():
                 p.copy_(native[k])
-        if fingerprint(engine.model) != fp or checksum(n.path(key)) != info["sha256"]:
+        if (
+            fingerprint(engine.model) != fp
+            or checksum(source.path(key)) != info["sha256"]
+        ):
             raise ValueError("Native rollback failed")
 
 

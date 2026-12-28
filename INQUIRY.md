@@ -2,6 +2,18 @@
 
 Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24. The gain disappeared on 72 new games.
 
+## Did short calculations help the compressed model?
+
+**The first corrected adapter solved 22 of 112 pairs, up from 14. It kept only five of the cut's earlier successes.** All 17 new wins were problems the 120B teacher solved. The adapter missed 73 other teacher wins and lost all three arithmetic pairs and both grid rules the cut had solved. The intact student solved 61 pairs, and the teacher solved 95. The adapted student still won zero of 24 games.
+
+The [rank-eight fit](reports/cognition.md#can-short-calculations-help-after-the-first-cut) combines synthetic, independently checked calculations with verified rule, tool and logic decisions from the 120B teacher. It adds 1,916,928 parameters and 3,837,632 bytes to the 2.69B cut. GPU buffers rose from 3,407.87 to 3,411.53 MiB. The student now closes its own work on 218 of 224 questions, up from 28. Mean generation fell from 692.6 to 39.6 tokens per question. Batched calls for questions and games took 46.8 seconds versus 348.6. The shorter replies and game histories affect the timing.
+
+The [strict comparison](reports/cognition.md#which-teacher-successes-did-each-edit-recover) shows 11 ordering pairs, six coordinates and five corrections. The same model completed [17 of 72 short tool decisions](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens) on the changed catalog, up from zero. Only four of 36 opposite comparisons were both right. Of the teacher's 27 wins, the adapter preserved ten. Both the unadapted cut and intact student completed zero under this short policy.
+
+**A training error affected the first attempt.** We accidentally taught the model to print a response label that the evaluator counts as part of its answer. The prefixed version scored zero pairs. [Stripping the label for diagnosis](reports/cognition.md#how-often-did-the-output-prefix-spoil-exact-answers) yielded 23 pairs. The corrected fit above learned from scratch with the proper closing sequence and uses unchanged strict scoring. The answers-only control and independent problems test whether the effect comes from the calculations and whether it transfers.
+
+On [128 fresh questions](reports/cognition.md#do-the-repairs-handle-new-tasks-and-ignore-distractions) the corrected fit solved only 32. It got all four combinations of a relevant change and a distraction right in four of 32 groups. All four were corrected scores. No stock, arrival order or displacement group survived in full. The comparison models must complete this panel before we can measure relative improvement.
+
 ## What did the first cut cost with time to think?
 
 **The 2.69B cut lost 49 of the intact student's 61 reasoning pairs and all 20 of its game wins.** It added two pairs. This comparison uses the [768-token runs](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) in the 19-layer ordering. The 120B teacher ends its own reasoning. Both students use the same controller, which reserves a final answer when the model has used 741 tokens without closing its reasoning.

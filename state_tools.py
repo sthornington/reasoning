@@ -1,0 +1,113 @@
+"""Check whether learning a calculation preserves autonomous tool decisions."""
+
+import argparse
+
+import criterion_trial as trial
+import state_fit as fit
+import transfer_trial as task
+from inquiry import write
+from skills_probe import digest
+from width_study import read
+
+BASE = fit.n.SOURCE
+INTACT = fit.n.b.SOURCE
+MODE = task.e.pr.MODES
+FILES = {BASE: "Cut", INTACT: "Intact", **fit.ARMS}
+
+
+def marker(k, mode):
+    if k not in FILES or mode not in MODE:
+        raise ValueError("Unexpected run")
+    return fit.ROOT / "catalog" / k / (mode + ".json")
+
+
+def spec(k, mode):
+    marker(k, mode)
+    if k not in fit.ARMS:
+        return task.config(k, mode)
+    return {**task.config(BASE, mode), "adapter": fit.checked(k)["sha256"]}
+
+
+def checked(k, mode):
+    if k == "teacher":
+        return task.checked(k, mode), None
+    doc = read(marker(k, mode))
+    cfg = spec(k, mode)
+    data = doc["data"]
+    if doc["spec"] != cfg or doc["digest"] != digest(data):
+        raise ValueError("Changed catalog replay")
+    cost = data["cost"]
+    if (
+        set(cost["buffers"])
+        != {"model", "KV", "compute"} | ({"adapter"} if k in fit.ARMS else set())
+        or not 0 < cost["seconds"] < 1e5
+        or any(not 0 < x < 1e5 for x in cost["buffers"].values())
+    ):
+        raise ValueError("Unexpected resources")
+    return task.score(data["rows"], mode, read(task.x.h.SNAPSHOT)), cost
+
+
+def run(k, mode):
+    cfg = spec(k, mode)
+    if k in fit.ARMS:
+        rows, cost = trial.adapter(
+            k,
+            mode,
+            config=spec,
+            path=marker,
+            evaluator=task.evaluate,
+            files=(fit.n.b.path(BASE), fit.path(k)),
+        )
+    else:
+        rows, cost = task.e.run_student(
+            k, mode, marker(k, mode).parent, evaluate_panel=task.evaluate
+        )
+    data = {"rows": rows, "cost": cost}
+    expected = task.score(rows, mode, read(task.x.h.SNAPSHOT))
+    if spec(k, mode) != cfg:
+        raise ValueError("Changed trial")
+    write(marker(k, mode), {"spec": cfg, "data": data, "digest": digest(data)})
+    if checked(k, mode) != (expected, cost):
+        raise ValueError("Changed scoring")
+    print(
+        k,
+        mode,
+        len(expected["tools"]),
+        len(expected["pairs"]),
+        expected["read"],
+        flush=True,
+    )
+
+
+def jobs(mode):
+    from campaign import Work
+
+    for k in FILES:
+        requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
+        if k in fit.ARMS:
+            requires.extend((fit.marker(k), marker(BASE, mode)))
+        if mode != "direct":
+            requires.append(marker(k, "direct"))
+        yield Work(
+            "state-tool-" + mode + "-" + k,
+            marker(k, mode),
+            (
+                "flock",
+                ".local/gpu.lock",
+                ".local/research-tools/bin/python",
+                "-u",
+                "memory_watch.py",
+                "state_tools.py",
+                k,
+                mode,
+            ),
+            tuple(requires),
+        )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("model", choices=FILES)
+    parser.add_argument("mode", choices=MODE)
+    args = parser.parse_args()
+    run(args.model, args.mode)

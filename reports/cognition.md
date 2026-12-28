@@ -5537,7 +5537,7 @@ Stored parameters include the padding column counts across all three projections
 
 ## Which layer allocations retain reasoning with time to deliberate?
 
-Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. [LoRA runs](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) use the stock cut and include the adapter in GPU buffers. Batched seconds exclude model startup.
+Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. [LoRA runs](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) use the stock cut and include the adapter in GPU buffers. Worked steps and Answers only train new adapters on [paired exercises and checked teacher decisions](ACTIVATIONS.md#can-short-calculations-repair-deliberation). Batched seconds exclude model startup.
 
 | File | Pairs /112 | Teacher pairs lost | Cut pairs lost | Games /24 | Teacher games lost | Cut games lost | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -5545,6 +5545,9 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Intact | 61 | 36 | 2 | 20 | 4 | 0 | 3,689.79 | 365.8 |
 | Cut | 14 | 81 | 0 | 0 | 24 | 0 | 3,407.87 | 348.6 |
 | Move, high | 15 | 80 | 11 | 0 | 24 | 0 | 3,416.94 | 344.5 |
+| Move, random | 14 | 81 | 9 | 0 | 24 | 0 | 3,416.94 | 369.2 |
+| Worked, prefixed | 0 | 95 | 14 | 0 | 24 | 0 | 3,411.53 | 63.5 |
+| Worked steps | 22 | 73 | 9 | 0 | 24 | 0 | 3,411.53 | 46.8 |
 
 | File | Arithmetic /16 | Ordering /16 | Coordinates /16 | Corrections /16 | Logic /16 | Riddles /16 | Grid rule /16 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -5552,6 +5555,9 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Intact | 16 | 14 | 15 | 12 | 0 | 1 | 3 |
 | Cut | 3 | 0 | 6 | 3 | 0 | 0 | 2 |
 | Move, high | 0 | 1 | 9 | 5 | 0 | 0 | 0 |
+| Move, random | 5 | 0 | 6 | 3 | 0 | 0 | 0 |
+| Worked, prefixed | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Worked steps | 0 | 11 | 6 | 5 | 0 | 0 | 0 |
 
 ### Which teacher successes did each edit recover?
 
@@ -5562,6 +5568,9 @@ For pairs the cut missed, Restored counts teacher wins the intact student also s
 | Intact | 47/47 | 0/34 | 2 | 2 |
 | Cut | 0/47 | 0/34 | 0 | 0 |
 | Move, high | 10/47 | 2/34 | 11 | 0 |
+| Move, random | 7/47 | 2/34 | 9 | 0 |
+| Worked, prefixed | 0/47 | 0/34 | 14 | 0 |
+| Worked steps | 13/47 | 4/34 | 9 | 0 |
 
 ### Did the student finish thinking before the deadline?
 
@@ -5573,6 +5582,58 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Intact | 136 | 646.0 | 92 | 132 | 0 | 1 |
 | Cut | 51 | 692.6 | 28 | 192 | 4 | 4 |
 | Move, high | 51 | 721.3 | 19 | 204 | 1 | 7 |
+| Move, random | 50 | 653.0 | 46 | 170 | 8 | 2 |
+| Worked, prefixed | 0 | 33.7 | 217 | 2 | 5 | 0 |
+| Worked steps | 58 | 39.6 | 218 | 3 | 3 | 0 |
+
+## Can short calculations help after the first cut?
+
+We [trained new adapters](ACTIVATIONS.md#can-short-calculations-repair-deliberation) on 512 exercises and 320 decisions from checked 120B runs. Both versions learn to close the work field and give a final answer. Worked steps also learns a short synthetic calculation. The [free generation and game results](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) use a different set and wording.
+
+Each adapter adds 1,916,928 parameters and 3,837,632 bytes to the same packed model. All 26 feed-forward down projections receive rank-eight updates. The two training objectives see different numbers of tokens.
+
+The following checks supply the common prefix before the first differing token of the calculation or of the final answer after immediate closure. Both requires that the next token rank first for both questions. Margin is the mean difference between logits for the correct token and its paired alternative. A model can favor one alternative while predicting neither. Difficulty four and six each use 16 new pairs with the training wording.
+
+| File | Difficulty | Calculation both /16 | Margin | Answer both /16 | Margin |
+|---|---:|---:|---:|---:|---:|
+| Cut | 4 | 11 | +5.71 | 0 | +0.14 |
+| Cut | 6 | 13 | +5.73 | 1 | +0.61 |
+| Worked, prefixed | 4 | 16 | +10.45 | 0 | -0.06 |
+| Worked, prefixed | 6 | 16 | +9.75 | 1 | +0.30 |
+| Worked steps | 4 | 16 | +10.97 | 2 | -0.06 |
+| Worked steps | 6 | 16 | +10.04 | 0 | +0.42 |
+
+### How often did the output prefix spoil exact answers?
+
+We accidentally taught the prefixed models to emit the literal text `Response:` after the closing token. The parser treats this as part of the answer. Cleaned removes that exact leading label and a space once, after generation. Strict is the official result. The corrected fits use a single closing token. No game actions or tool decisions are rescored.
+
+| File | Prefixed /224 | Strict /224 | Cleaned /224 | Strict pairs /112 | Cleaned pairs /112 |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 0 | 196 | 196 | 95 | 95 |
+| Intact | 0 | 136 | 136 | 61 | 61 |
+| Cut | 0 | 51 | 51 | 14 | 14 |
+| Worked, prefixed | 217 | 0 | 61 | 0 | 23 |
+| Worked steps | 0 | 58 | 58 | 22 | 22 |
+
+## Did calculation training preserve tool decisions at 24 tokens?
+
+Each run uses the same changed catalog and archived observations through MCP. Complete requires the correct decision and citations using precisely the required calls. Both counts complete decisions in both directions. Reading supplies the evidence. Lost counts earlier complete decisions that failed. The teacher scores come from the original catalog comparison. Here we reload the student controls and run the catalog alone. Seconds include model calls only.
+
+| File | First /72 | Complete /72 | Both /36 | Reading /24 | Teacher lost | Cut lost | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 54 | 27 | 9 | 18 | 0 | 0 | – | – |
+| Cut | 0 | 0 | 0 | 4 | 27 | 0 | 3,407.87 | 3.35 |
+| Intact | 0 | 0 | 0 | 16 | 27 | 0 | 3,689.79 | 5.34 |
+| Worked, prefixed | 34 | 10 | 1 | 14 | 24 | 0 | 3,411.53 | 6.95 |
+| Worked steps | 42 | 17 | 4 | 12 | 17 | 0 | 3,411.53 | 8.51 |
+
+## Do the repairs handle new tasks and ignore distractions?
+
+A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wording) crosses a relevant change with a second change that should leave the answer alone. Flip and Stable count pairs with both answers right. Complete requires all four answers. Lost counts complete teacher groups missed. Each domain has eight groups. The teacher and students get up to 768 tokens. Each question is independent and presented without solutions or tools.
+
+| File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Worked steps | 32 | 11 | 11 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.8 |
 
 ## Do the exported files recognize missing evidence?
 

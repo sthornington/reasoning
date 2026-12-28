@@ -115,6 +115,8 @@ def screen():
     from second_width import report as more_removal
     from selective_report import report as selective_updates
     from source_report import report as source_map_results
+    from state_report import report as calculation_controls
+    from state_transfer import report as calculation_transfer
     from switch_report import results as buttons
     from trained_report import report as trained_results
     from venue_trial import report as venue_results
@@ -332,6 +334,8 @@ def screen():
             *missing_evidence(),
             *moved_layers(),
             *longer_layers(),
+            *calculation_controls(),
+            *calculation_transfer(),
             *registers(),
             *partial_adapters(),
             *comparison_transfer(),

@@ -255,6 +255,10 @@ The pinned Mistral loader uses one feed-forward width to construct every layer. 
 
 For the [768-token comparison](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate), the campaign runs `layer_reserve.py` with each physical edit and each adapter from `layer_reserve.ADAPTERS`. Adapter runs use the original cut and the stock runtime. Each checks the active adapter before and after generation, accounts for its GPU memory and reuses the same problem pairs and games as the physical edits.
 
+### Reproduce the short calculation study
+
+The [protocol](ACTIVATIONS.md#can-short-calculations-repair-deliberation) and [standalone comparisons](reports/cognition.md#can-short-calculations-help-after-the-first-cut) use the same causal cut and training-only records from the earlier 120B logic, rule and tool jobs. The dispatcher runs `./torch-run state_fit.py steps` and the `answers` control, followed by `layer_reserve.py` for reasoning and games and `state_tools.py` for offline MCP. The earlier `worked` and `brief` keys reproduce the output-label error. `state_transfer.py` freezes the fresh prompt tokens and checks whole groups including a distractor. All local outputs stay under the excluded results directory.
+
 ## Teacher comparisons and harder checks
 
 The [aggregate table](reports/transfer.md) includes two separate comparisons. The first fits a student to its own answers, the 120B answers and synthetic answer keys on 1,536 prompts. The second uses the 1,534 prompts where the 14B teacher also produced a complete answer. Run `./run-transfer` before `./teacher-pair`. The second command evaluates the additional students in memory. Then run the following after both GGUF exports exist.

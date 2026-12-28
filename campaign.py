@@ -211,6 +211,9 @@ def order_followups(early_layouts, trimmed):
     import register_trial
     import renamed_paths
     import residual_lora
+    import state_fit
+    import state_tools
+    import state_transfer
     import transfer_trial
     import venue_trial
     import verdict_fit
@@ -288,7 +291,29 @@ def order_followups(early_layouts, trimmed):
     yield from reserve((gains.SOURCE,))
     yield from layer_lora.jobs()
     allocation_runs = list(layer_reserve.jobs())
-    yield from allocation_runs[:3]
+    yield from allocation_runs[:2]
+    tool_guards = list(state_tools.jobs("direct"))
+    fresh = list(state_transfer.jobs())
+    yield fresh[0]
+    for k, fitting, evaluating, guard in zip(
+        state_fit.ARMS,
+        state_fit.jobs(),
+        layer_reserve.jobs(layer_reserve.STATES),
+        tool_guards[2:],
+        strict=True,
+    ):
+        yield fitting
+        yield evaluating
+        if k == "worked":
+            yield from tool_guards[:2]
+        yield guard
+        if k == "steps":
+            yield fresh[1]
+        if k == "answers":
+            yield fresh[2]
+    yield allocation_runs[2]
+    yield from fresh[3:]
+    yield from state_tools.jobs("deliberating")
     yield catalog.pop("teacher")
     yield from layer_reserve.jobs(layer_reserve.ADAPTERS)
     yield from venue_trial.jobs()
