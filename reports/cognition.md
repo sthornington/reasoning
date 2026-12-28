@@ -7975,7 +7975,10 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | 4 | 11 | 3,411.53 | 12.60 |
 | Quiet, protected | 98 | 52 | 39 | 2 | 10 | 0 | 7 | 14 | 3,411.53 | 13.14 |
 | Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | 8 | 16 | 3,694.36 | 12.81 |
+| Intact, teacher after work | 77 | 66 | 47 | 18 | 8 | 0 | 3 | 10 | 3,694.36 | 15.14 |
 | Cut, teacher after work | 82 | 55 | 42 | 9 | 7 | 0 | 11 | 14 | 3,411.53 | 13.35 |
+| Cut, work-conditioned fit | 66 | 43 | 42 | 12 | 17 | 0 | 9 | 11 | 3,411.53 | 10.55 |
+| Cut, action fit | 70 | 46 | 44 | 14 | 17 | 0 | 8 | 10 | 3,411.53 | 10.97 |
 | Intact, both orders | 64 | 53 | 39 | 14 | 20 | 0 | 6 | 12 | 3,694.36 | 12.86 |
 | Intact, last only | 50 | 39 | 36 | 13 | 20 | 0 | 5 | 11 | 3,694.36 | 11.14 |
 | Intact, both orders at random sites | 51 | 48 | 45 | 20 | 23 | 0 | 4 | 9 | 3,694.36 | 11.04 |
@@ -8021,7 +8024,10 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Random, protected | 8 | 12 | 3 | 14 | 11 | 13 |
 | Quiet, protected | 7 | 11 | 1 | 12 | 8 | 10 |
 | Intact, lifted | 0 | 5 | 0 | 17 | 11 | 12 |
+| Intact, teacher after work | 0 | 13 | 0 | 20 | 14 | 8 |
 | Cut, teacher after work | 0 | 11 | 5 | 16 | 10 | 7 |
+| Cut, work-conditioned fit | 0 | 4 | 6 | 16 | 16 | 17 |
+| Cut, action fit | 0 | 4 | 7 | 16 | 17 | 17 |
 | Intact, both orders | 0 | 8 | 0 | 19 | 12 | 20 |
 | Intact, last only | 0 | 3 | 0 | 20 | 13 | 20 |
 | Intact, both orders at random sites | 0 | 1 | 3 | 21 | 20 | 23 |
@@ -8068,7 +8074,10 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | Random, protected | 17 / 6 / 41 | 16 / 4 / 32 | 10 / 5 / 3 |
 | Quiet, protected | 15 / 8 / 37 | 13 / 7 / 26 | 8 / 7 / 2 |
 | Intact, lifted | 13 / 10 / 24 | 12 / 8 / 21 | 7 / 8 / 5 |
+| Intact, teacher after work | 21 / 2 / 45 | 17 / 3 / 30 | 7 / 8 / 1 |
 | Cut, teacher after work | 11 / 12 / 44 | 9 / 11 / 33 | 5 / 10 / 2 |
+| Cut, work-conditioned fit | 13 / 10 / 30 | 11 / 9 / 31 | 14 / 1 / 3 |
+| Cut, action fit | 14 / 9 / 32 | 12 / 8 / 32 | 14 / 1 / 3 |
 | Intact, both orders | 16 / 7 / 37 | 14 / 6 / 25 | 13 / 2 / 7 |
 | Intact, last only | 16 / 7 / 23 | 15 / 5 / 21 | 13 / 2 / 7 |
 | Intact, both orders at random sites | 17 / 6 / 31 | 16 / 4 / 29 | 15 / 0 / 8 |
@@ -8115,7 +8124,10 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Random, protected | 3 / 1 / 2 | 5 / 0 / 1 | 1 / 4 / 1 |
 | Quiet, protected | 4 / 2 / 0 | 6 / 0 / 0 | 4 / 1 / 1 |
 | Intact, lifted | 5 / 0 / 1 | 4 / 0 / 2 | 3 / 1 / 2 |
+| Intact, teacher after work | 3 / 2 / 1 | 0 / 3 / 3 | 4 / 1 / 1 |
 | Cut, teacher after work | 5 / 0 / 1 | 5 / 0 / 1 | 4 / 2 / 0 |
+| Cut, work-conditioned fit | 5 / 1 / 0 | 2 / 4 / 0 | 0 / 3 / 3 |
+| Cut, action fit | 4 / 2 / 0 | 1 / 5 / 0 | 0 / 3 / 3 |
 | Intact, both orders | 5 / 0 / 1 | 2 / 2 / 2 | 0 / 0 / 6 |
 | Intact, last only | 5 / 0 / 1 | 3 / 1 / 2 | 0 / 0 / 6 |
 | Intact, both orders at random sites | 4 / 1 / 1 | 0 / 2 / 4 | 0 / 0 / 6 |
@@ -8147,6 +8159,33 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | 1.71B, rank nine control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove match | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove sign control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
+
+### Does the next action follow one changed record at 24 tokens?
+
+Match three independent trials on the same exhibit and comparison direction. With all the evidence present the student must give the grounded verdict immediately. Replacing the right card requires a catalog request. Replacing the measurement requires a web request. Calls must use the right argument. Each column except the last counts groups out of 24. The first two require the correct first request plus the reading verdict. Both requests allows a reading error. All first requires both first requests and the reading verdict. All complete also requires both searches to finish with the supported answer and no extra calls. Teacher missed counts complete groups the teacher solved and the student lost.
+
+| File | Card and reading | Web and reading | Both requests | All first | All complete | Teacher missed |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 2 | 5 | 1 | 1 | 0 | 0 |
+| Intact, both orders | 11 | 16 | 12 | 9 | 0 | 0 |
+| Cut, both orders | 10 | 17 | 15 | 10 | 4 | 0 |
+| Cut, action fit | 11 | 17 | 16 | 11 | 5 | 0 |
+| Cut, work-conditioned fit | 8 | 17 | 12 | 8 | 4 | 0 |
+| Intact, teacher after work | 8 | 5 | 12 | 5 | 0 | 0 |
+| Cut, teacher after work | 6 | 4 | 14 | 3 | 0 | 0 |
+
+### Did the same decisions change at both widths with 24 tokens?
+
+Compare each edit against the original adapter at that width. Shared counts require the same test item and the same direction of change in both models. All first and All complete use the three versions above. Wide has 3.22B parameters and cut has 2.69B. The students have a common ancestor.
+
+| Fit | Decision | Wide gained | Cut gained | Shared gains | Wide lost | Cut lost | Shared losses |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Full command | First | 17 | 19 | 11 | 4 | 8 | 2 |
+| Full command | Grounded | 20 | 19 | 3 | 7 | 11 | 0 |
+| Full command | Complete | 11 | 12 | 2 | 3 | 14 | 0 |
+| Full command | Reading | 0 | 0 | 0 | 12 | 10 | 5 |
+| Full command | All first | 2 | 0 | 0 | 6 | 7 | 3 |
+| Full command | All complete | 0 | 0 | 0 | 0 | 4 | 0 |
 
 ### Which decisions differ between order refits on the independent catalog at 24 tokens?
 
@@ -8279,7 +8318,10 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 120B teacher | 117 | 117 | 117 | 58 | 24 | 11 | 0 | – | – | – |
 | Intact | 12 | 6 | 6 | 0 | 10 | 0 | 111 | – | 3,689.79 | 278.09 |
 | Cut | 18 | 1 | 1 | 0 | 0 | 0 | 116 | – | 3,407.87 | 393.39 |
+| Intact, teacher after work | 13 | 11 | 5 | 2 | 9 | 0 | 112 | – | 3,694.36 | 30.66 |
 | Cut, teacher after work | 22 | 5 | 3 | 0 | 1 | 0 | 114 | – | 3,411.53 | 64.05 |
+| Cut, work-conditioned fit | 1 | 1 | 1 | 0 | 16 | 0 | 116 | – | 3,411.53 | 20.67 |
+| Cut, action fit | 0 | 0 | 0 | 0 | 16 | 0 | 117 | – | 3,411.53 | 20.14 |
 | Intact, both orders | 2 | 2 | 2 | 1 | 10 | 0 | 115 | – | 3,694.36 | 23.88 |
 | Cut, both orders | 2 | 2 | 2 | 1 | 16 | 0 | 115 | – | 3,411.53 | 19.73 |
 
@@ -8290,7 +8332,10 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 120B teacher | 24 | 23 | 22 | 24 | 24 | 24 |
 | Intact | 0 | 0 | 0 | 6 | 0 | 10 |
 | Cut | 0 | 0 | 0 | 0 | 1 | 0 |
+| Intact, teacher after work | 1 | 0 | 4 | 0 | 0 | 9 |
 | Cut, teacher after work | 0 | 1 | 0 | 0 | 2 | 1 |
+| Cut, work-conditioned fit | 0 | 0 | 0 | 0 | 1 | 16 |
+| Cut, action fit | 0 | 0 | 0 | 0 | 0 | 16 |
 | Intact, both orders | 0 | 0 | 0 | 0 | 2 | 10 |
 | Cut, both orders | 0 | 0 | 0 | 0 | 2 | 16 |
 
@@ -8302,9 +8347,39 @@ Each cell counts shared successes, teacher successes the student missed, then st
 |---|---:|---:|---:|
 | Intact | 6 / 111 / 0 | 6 / 111 / 0 | 10 / 14 / 0 |
 | Cut | 1 / 116 / 0 | 1 / 116 / 0 | 0 / 24 / 0 |
+| Intact, teacher after work | 11 / 106 / 0 | 5 / 112 / 0 | 9 / 15 / 0 |
 | Cut, teacher after work | 5 / 112 / 0 | 3 / 114 / 0 | 1 / 23 / 0 |
+| Cut, work-conditioned fit | 1 / 116 / 0 | 1 / 116 / 0 | 16 / 8 / 0 |
+| Cut, action fit | 0 / 117 / 0 | 0 / 117 / 0 | 16 / 8 / 0 |
 | Intact, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 10 / 14 / 0 |
 | Cut, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 16 / 8 / 0 |
+
+### Does the next action follow one changed record at 768 tokens?
+
+Match three independent trials on the same exhibit and comparison direction. With all the evidence present the student must give the grounded verdict immediately. Replacing the right card requires a catalog request. Replacing the measurement requires a web request. Calls must use the right argument. Each column except the last counts groups out of 24. The first two require the correct first request plus the reading verdict. Both requests allows a reading error. All first requires both first requests and the reading verdict. All complete also requires both searches to finish with the supported answer and no extra calls. Teacher missed counts complete groups the teacher solved and the student lost.
+
+| File | Card and reading | Web and reading | Both requests | All first | All complete | Teacher missed |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 22 | 24 | 22 | 22 | 22 | 0 |
+| Intact, both orders | 0 | 0 | 0 | 0 | 0 | 22 |
+| Cut, both orders | 0 | 1 | 0 | 0 | 0 | 22 |
+| Cut, action fit | 0 | 0 | 0 | 0 | 0 | 22 |
+| Cut, work-conditioned fit | 0 | 1 | 0 | 0 | 0 | 22 |
+| Intact, teacher after work | 3 | 0 | 0 | 0 | 0 | 22 |
+| Cut, teacher after work | 0 | 0 | 0 | 0 | 0 | 22 |
+
+### Did the same decisions change at both widths with 768 tokens?
+
+Compare each edit against the original adapter at that width. Shared counts require the same test item and the same direction of change in both models. All first and All complete use the three versions above. Wide has 3.22B parameters and cut has 2.69B. The students have a common ancestor.
+
+| Fit | Decision | Wide gained | Cut gained | Shared gains | Wide lost | Cut lost | Shared losses |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Full command | First | 13 | 22 | 5 | 2 | 2 | 0 |
+| Full command | Grounded | 10 | 5 | 0 | 1 | 2 | 0 |
+| Full command | Complete | 5 | 3 | 0 | 2 | 2 | 0 |
+| Full command | Reading | 4 | 0 | 0 | 5 | 15 | 3 |
+| Full command | All first | 0 | 0 | 0 | 0 | 0 | 0 |
+| Full command | All complete | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### How does the teacher start each task at 768 tokens?
 
@@ -8503,6 +8578,10 @@ The [four fits](ACTIVATIONS.md#can-the-student-recover-a-teacher-command-after-g
 
 | Fit | Layers | Kept | Cropped /192 | Rank | Drift | First loss | Last loss | Adapter bytes |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| Intact, teacher after work | 22, 23, 24, 25 | 28.8 | 0 | 256 | 8.18e-04 | 5.943 | 2.891 | 4,796,096 |
+| Intact, teacher after empty field | 22, 23, 24, 25 | 0 | – | 256 | 9.27e-04 | 3.521 | 0.633 | 4,796,096 |
+| Intact, teacher after reversed work | 22, 23, 24, 25 | 28.8 | 0 | 256 | 5.71e-04 | 4.665 | 1.236 | 4,796,096 |
+| Intact, teacher at random sites | 4, 7, 9, 10 | 28.8 | 0 | 256 | 1.14e-04 | 5.673 | 1.693 | 4,796,096 |
 | Cut, teacher after work | 20, 23, 24, 25 | 25.0 | 0 | 256 | 1.39e-03 | 6.251 | 3.034 | 3,837,632 |
 | Cut, teacher after empty field | 20, 23, 24, 25 | 0 | – | 256 | 8.83e-04 | 2.765 | 0.573 | 3,837,632 |
 | Cut, teacher after reversed work | 20, 23, 24, 25 | 25.0 | 0 | 256 | 1.27e-03 | 5.309 | 1.659 | 3,837,632 |
@@ -8512,6 +8591,8 @@ The exported students start afresh on the independent catalog. First requires th
 
 | Fit | Tokens | First /120 | Complete /120 | Lost | Gained | Reading /24 | Teacher kept | Teacher missed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact, teacher after work | 24 | 77 | 47 | 3 | 11 | 8 | 17 | 3 |
+| Intact, teacher after work | 768 | 13 | 5 | 2 | 5 | 9 | 5 | 112 |
 | Cut, teacher after work | 24 | 82 | 42 | 14 | 12 | 7 | 9 | 11 |
 | Cut, teacher after work | 768 | 22 | 3 | 2 | 3 | 1 | 3 | 114 |
 
@@ -8519,6 +8600,10 @@ Did the edit encourage search even when all the evidence was present? Each group
 
 | Fit | Tokens | Calls | Answers | Rejected | Unneeded calls | Reading answers | Reading rejected |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| Intact, original | 24 | 109 | 11 | 0 | 0 | 24 | 0 |
+| Intact, teacher after work | 24 | 118 | 2 | 0 | 11 | 13 | 0 |
+| Intact, original | 768 | 12 | 107 | 1 | 0 | 24 | 0 |
+| Intact, teacher after work | 768 | 40 | 65 | 15 | 6 | 17 | 1 |
 | Cut, original | 24 | 115 | 5 | 0 | 1 | 23 | 0 |
 | Cut, teacher after work | 24 | 120 | 0 | 0 | 15 | 9 | 0 |
 | Cut, original | 768 | 3 | 95 | 22 | 0 | 23 | 1 |
@@ -8528,6 +8613,8 @@ The same exported files also face unaided reasoning pairs and games. Each pair r
 
 | Fit | Task | Before | After | Lost | Gained | Teacher kept | Teacher missed |
 |---|---|---:|---:|---:|---:|---:|---:|
+| Intact, teacher after work | Pairs /112 | 29 | 31 | 3 | 5 | 30 | 65 |
+| Intact, teacher after work | Games /24 | 8 | 8 | 3 | 3 | 8 | 16 |
 | Cut, teacher after work | Pairs /112 | 22 | 18 | 4 | 0 | 18 | 77 |
 | Cut, teacher after work | Games /24 | 0 | 0 | 0 | 0 | 0 | 24 |
 

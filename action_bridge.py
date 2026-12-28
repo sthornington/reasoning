@@ -204,12 +204,7 @@ def batch(engine, group):
     return make([35]), make([35, 6566, 1058]), gold
 
 
-def experiment(engine, gg, cfg, *, panels=None, files=None):
-    import torch
-
-    k = cfg["source"]
-    source_params = f.r.b.load_adapter(gg, f.path(k), cfg["adapter"], cfg["width"])
-    layers = s.n.base.core.layers_of(engine)
+def token_ids(engine):
     tokens = {
         label: {
             engine.tok.encode(p + label, add_special_tokens=False)[0] for p in ("", " ")
@@ -222,6 +217,16 @@ def experiment(engine, gg, cfg, *, panels=None, files=None):
         or len(set.union(*tokens.values())) != sum(map(len, tokens.values()))
     ):
         raise ValueError("Ambiguous action IDs")
+    return tokens
+
+
+def experiment(engine, gg, cfg, *, panels=None, files=None):
+    import torch
+
+    k = cfg["source"]
+    source_params = f.r.b.load_adapter(gg, f.path(k), cfg["adapter"], cfg["width"])
+    layers = s.n.base.core.layers_of(engine)
+    tokens = token_ids(engine)
 
     def last(batch):
         return s.n.base.s.last(engine, batch)

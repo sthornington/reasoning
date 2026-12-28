@@ -186,6 +186,7 @@ def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
     import action_boundary
     import action_bridge
+    import action_filter
     import action_recovery
     import action_replay
     import amount_response
@@ -608,6 +609,11 @@ def order_followups(early_layouts, trimmed):
                         recovery_candidate = action_recovery.arms(width)[0]
                         yield from check_commands([recovery_candidate])
                         yield from layer_reserve.jobs((recovery_candidate,))
+                        if width == "intact":
+                            yield action_filter.job("cut")
+                            filtered_cut = action_filter.arms("cut")[0]
+                            yield from check_commands([filtered_cut])
+                            yield from layer_reserve.jobs((filtered_cut,))
                         yield from check_commands(
                             [
                                 fit.arms(width)[0]
@@ -615,11 +621,16 @@ def order_followups(early_layouts, trimmed):
                             ]
                         )
                     yield from gate_phase.jobs()
+                    yield action_filter.job("intact")
+                    filtered_intact = action_filter.arms("intact")[0]
+                    yield from check_commands([filtered_intact])
+                    yield from layer_reserve.jobs((filtered_intact,))
                     for arm in range(1, 4):
                         for width in ("cut", "intact"):
                             yield from check_commands(
                                 [action_recovery.arms(width)[arm]]
                             )
+                            yield from check_commands([action_filter.arms(width)[arm]])
                             if arm < 3:
                                 yield from check_commands(
                                     [
@@ -650,7 +661,9 @@ def order_followups(early_layouts, trimmed):
                         (*card_order_fit.ACTION, *card_order_fit.REASONED)
                     )
                     yield from layer_reserve.jobs(
-                        k for k in card_order_fit.RECOVERY if not k.endswith("-work")
+                        k
+                        for k in (*card_order_fit.RECOVERY, *card_order_fit.FILTERED)
+                        if not k.endswith(("-work", "-read"))
                     )
                     yield order_replay.job("teacher")
                     for key in order_replay.FILES:

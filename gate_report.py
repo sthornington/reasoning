@@ -15,6 +15,7 @@ from followups import row
 
 def report():
     import action_bridge
+    import action_filter
     import action_recovery
     import contract_trial
     import gate_boundary
@@ -135,6 +136,7 @@ def report():
         + action_bridge.report()
         + reasoned_action.report()
         + action_recovery.report()
+        + action_filter.report()
         + contract_trial.report()
     )
 
@@ -208,9 +210,112 @@ def independent(mode, limit):
         *retained(scores, limit),
         *group_report(records, limit),
         *matched(records, limit),
+        *conditional_report(records, limit),
+        *width_changes(records, limit),
         *card_order_report.paired(scores, f"independent catalog at {limit} tokens"),
         *(card_order_report.next_report(scores, mode) if mode == "direct" else []),
         *(card_order_report.mask_table(scores, mode) if mode == "direct" else []),
+    ]
+
+
+def conditional_groups(scores):
+    """Keep both comparison directions distinct within each exhibit."""
+
+    def keys(field, condition):
+        return {(name, above) for name, tag, above in scores[field] if tag == condition}
+
+    reading = keys("reading", "reading")
+    card = keys("first", "measurement")
+    month = keys("first", "mismatch")
+    both = card & month
+    complete = keys("minimal", "measurement") & keys("minimal", "mismatch") & reading
+    if not complete <= both:
+        raise ValueError("Complete trajectory lacked a correct first call")
+    return (card & reading, month & reading, both, both & reading, complete)
+
+
+def conditional_report(records, limit):
+    order = trial.t.order
+    if "teacher" not in records or not set(order.RECOVERY).intersection(records):
+        return []
+    teacher = conditional_groups(records["teacher"][0])[-1]
+    rows = []
+    for k in (
+        "teacher",
+        *order.PRIMARY,
+        *order.ACTION,
+        *order.REASONED,
+        *order.RECOVERY,
+        *order.FILTERED,
+    ):
+        if k not in records:
+            continue
+        groups = conditional_groups(records[k][0])
+        rows.append(row(trial.FILES[k], *map(len, groups), len(teacher - groups[-1])))
+    return [
+        f"### Does the next action follow one changed record at {limit} tokens?",
+        "",
+        "Match three independent trials on the same exhibit and comparison direction. With all the evidence present the student must give the grounded verdict immediately. Replacing the right card requires a catalog request. Replacing the measurement requires a web request. Calls must use the right argument. Each column except the last counts groups out of 24. The first two require the correct first request plus the reading verdict. Both requests allows a reading error. All first requires both first requests and the reading verdict. All complete also requires both searches to finish with the supported answer and no extra calls. Teacher missed counts complete groups the teacher solved and the student lost.",
+        "",
+        "| File | Card and reading | Web and reading | Both requests | All first | All complete | Teacher missed |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def width_changes(records, limit):
+    import action_filter
+    import action_recovery
+
+    widths = ("intact", "cut")
+
+    def measures(key):
+        data = records[key][0]
+        return [data[k] for k in ("first", "correct", "minimal", "reading")] + list(
+            conditional_groups(data)[-2:]
+        )
+
+    parents = [action_recovery.a.source(w) for w in widths]
+    if not all(k in records for k in parents):
+        return []
+    wide, cut = map(measures, parents)
+    labels = ("First", "Grounded", "Complete", "Reading", "All first", "All complete")
+    rows = []
+    for fit, label in (
+        (action_recovery, "Full command"),
+        (action_filter, "Protect verdicts"),
+    ):
+        edits = [fit.arms(w)[0] for w in widths]
+        if not all(k in records for k in edits):
+            continue
+        new_wide, new_cut = map(measures, edits)
+        for metric, x, y, u, v in zip(
+            labels, wide, new_wide, cut, new_cut, strict=True
+        ):
+            rows.append(
+                row(
+                    label,
+                    metric,
+                    len(y - x),
+                    len(v - u),
+                    len((y - x) & (v - u)),
+                    len(x - y),
+                    len(u - v),
+                    len((x - y) & (u - v)),
+                )
+            )
+    if not rows:
+        return []
+    return [
+        f"### Did the same decisions change at both widths with {limit} tokens?",
+        "",
+        "Compare each edit against the original adapter at that width. Shared counts require the same test item and the same direction of change in both models. All first and All complete use the three versions above. Wide has 3.22B parameters and cut has 2.69B. The students have a common ancestor.",
+        "",
+        "| Fit | Decision | Wide gained | Cut gained | Shared gains | Wide lost | Cut lost | Shared losses |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
     ]
 
 

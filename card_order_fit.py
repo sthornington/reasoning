@@ -122,7 +122,18 @@ RECOVERY = {
         ("random", "teacher at random sites"),
     )
 }
+FILTERED = {
+    f"filter-{kind}-{arm}": f"{kind.title()}, {label}"
+    for kind in MODELS
+    for arm, label in (
+        ("read", "protect verdicts"),
+        ("request", "protect requests"),
+        ("mixed", "protect mixed actions"),
+        ("scale", "match edit norm"),
+    )
+}
 FILES = {
+    **FILTERED,
     **RECOVERY,
     **REASONED,
     **ACTION,
@@ -165,6 +176,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in FILTERED:
+        import action_filter
+
+        return action_filter.marker(family(k))
     if k in RECOVERY:
         import action_recovery
 
@@ -511,6 +526,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in FILTERED:
+        import action_filter
+
+        return action_filter.checked(family(k))["edits"][k]
     if k in RECOVERY:
         import action_recovery
 

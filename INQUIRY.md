@@ -130,16 +130,20 @@ The changes measure the weakest first-token margin in each triplet. The 95% inte
 
 ## Does training the full command teach the student when to search?
 
-**The first 2.69B edit increased both useful and unnecessary searches.** We [trained the complete next command](ACTIVATIONS.md#can-the-student-recover-a-teacher-command-after-generating-work) after the student's own work, using 192 prompts derived from 24 verified teacher trajectories. We changed the input factors at layers 20, 23, 24 and 25. The adapter stayed at 3,837,632 bytes. The [exported model](reports/cognition.md#can-the-student-recover-a-teacher-command-after-generating-work) generated all responses afresh and called the tools itself.
+**Both students made more useful searches and more unnecessary ones.** We [trained the complete next command](ACTIVATIONS.md#can-the-student-recover-a-teacher-command-after-generating-work) after the student's own work, using 192 prompts derived from 24 verified teacher trajectories. We changed the input factors at the four selected sites in each model. The adapters stayed at 4,796,096 and 3,837,632 bytes respectively. The [exported models](reports/cognition.md#can-the-student-recover-a-teacher-command-after-generating-work) generated all responses afresh and called the tools themselves.
 
-| Tokens per turn | Correct first search /120 | Complete /120 | Lost and gained | Unneeded calls /24 | Reading /24 | Teacher successes kept |
-|---|---:|---:|---|---:|---:|---:|
-| 24 | 71 → 82 | 44 → 42 | Lost 14, gained 12 | 1 → 15 | 17 → 7 | 9 of 20 |
-| 768 | 2 → 22 | 2 → 3 | Lost 2, gained 3 | 0 → 10 | 16 → 1 | 3 of 117 |
+| Student | Tokens per turn | Correct first search /120 | Complete /120 | Lost and gained | Unneeded calls /24 | Reading /24 | Teacher successes kept |
+|---|---:|---:|---:|---|---:|---:|---:|
+| 3.22B | 24 | 64 → 77 | 39 → 47 | Lost 3, gained 11 | 0 → 11 | 20 → 8 | 17 of 20 |
+| 2.69B | 24 | 71 → 82 | 44 → 42 | Lost 14, gained 12 | 1 → 15 | 17 → 7 | 9 of 20 |
+| 3.22B | 768 | 2 → 13 | 2 → 5 | Lost 2, gained 5 | 0 → 6 | 10 → 9 | 5 of 117 |
+| 2.69B | 768 | 2 → 22 | 2 → 3 | Lost 2, gained 3 | 0 → 10 | 16 → 1 | 3 of 117 |
 
-Arrows compare the original and edited adapter within each response format. Teacher retention refers to the edited model. Under the longer allowance the student attempted 77 first searches where it previously attempted three. Only 22 selected the right tool and argument. On 24 controls with evidence already present it made ten unnecessary calls, produced thirteen invalid or incomplete first replies and gave one correct answer.
+Arrows compare the original and edited adapter within each response format. Teacher retention refers to the edited model. At 24 tokens the two students [gained eleven of the same correct first searches](reports/cognition.md#did-the-same-decisions-change-at-both-widths-with-24-tokens) and just two of the same complete solutions. They lost five of the same reading controls and gained none. At 768 tokens both students lost both original complete solutions. They [gained five of the same first searches](reports/cognition.md#did-the-same-decisions-change-at-both-widths-with-768-tokens) and shared no new complete solutions.
 
-On unaided reasoning the same edit lost four of the original 22 pairs and gained none. It retained 18 of the teacher's 95 pairs and zero of its 24 game wins. The edit fails our retention criterion. Empty work, reversed work and random layers are separate controls for explaining the change.
+**Can the student switch actions on the same question?** Keep the question and comparison direction fixed. Test an immediate verdict with complete evidence, a catalog request when we replace the relevant card, and a web request when we replace the measurement. The [24-token trials](reports/cognition.md#does-the-next-action-follow-one-changed-record-at-24-tokens) showed a drop from nine to five correct sets of first decisions at 3.22B and from ten to three at 2.69B. Only the unedited 2.69B adapter completed any three-way sets, with four of 24. At [768 tokens](reports/cognition.md#does-the-next-action-follow-one-changed-record-at-768-tokens) the teacher completed 22 sets. Both students completed zero before and after the edit.
+
+Unaided reasoning also changed differently. At 3.22B, the edit raised the score from 29 to 31 pairs by adding five and losing three. The total of eight game wins concealed three losses and three gains. At 2.69B it lost four of the original 22 pairs and gained none. The two students kept 30 and 18 of the teacher's 95 pairs respectively. The [next edit](ACTIVATIONS.md#can-we-keep-the-search-update-away-from-complete-evidence) uses the 96 training states where the evidence was already sufficient to limit the effect of the search update.
 
 ## What changes without the tool adapter?
 
