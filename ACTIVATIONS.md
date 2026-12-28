@@ -2354,3 +2354,11 @@ Repeat the exact 48 new prompt strings from the [final projection experiment](AC
 The same 120B teacher and both guided files with all three edits receive the same two-call limit. Assess 24-token direct and 768-token reasoning modes separately. In each of 24 matched pairs, one prompt requires looking up the correct month and the other requires answering without a call. Count the same cases that pass both versions, then require both comparison directions as well. A complete answer includes a correct verdict, card and magnitude. Compare the same teacher successes lost to each deployment. These trials use existing measurements and cannot by themselves establish transfer to another research domain.
 
 Check the catalog using `.local/research-tools/bin/python evidence_live.py check`. Use `teacher` in place of `check` for the reference or the deployment name and `direct` or `deliberating` for a student.
+
+## Can a common increase recover the missing searches?
+
+The first 14B-guided conditional edit increased the gap between conflicting and sufficient evidence on both panels. Its web preference fell in both states. The selective signal alone did not increase the number of correct first-token pairs. We fixed this follow-up after the 14B-guided run and before reading the 8B-guided scale results.
+
+Keep all 128 training positions, protection targets, damping and multiplier bounds fixed. Solve the same linearized system with a request for a two-unit increase when evidence conflicts and zero change when evidence suffices. This adds the opposite of the earlier common decrease to the original conditional target before clipping and export. The positive common control requests a one-unit increase in both conditions. Compare the new conditional fit against the common increase alone, the original conditional fit and the source. Predict a gain over all three in paired first-token responses on the new aliases. Separately test completed decisions, including regressions on initial successes.
+
+Reuse the same physical checks and activation transplants. Run `./torch-run evidence_scales.py 14B --raise-both` and repeat with `8B`. The 14B-guided follow-up is exploratory. The two variants share a recipient, controls and measurements.
