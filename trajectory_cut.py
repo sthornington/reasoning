@@ -23,6 +23,12 @@ RESPONSES = {
     "flat": "suppress response",
     "opposite": "reverse response",
 }
+TRADE = {
+    "trade": "14B block gradient",
+    "sample": "14B block control",
+    "etrade": "8B block gradient",
+    "esample": "8B block control",
+}
 ANGLE = {
     "angle": "14B unit direction",
     "against": "14B opposite direction",
@@ -44,7 +50,7 @@ FILES.update(
     {
         f"track-{n}-{k}": f"{label}, {v}"
         for n, label in WIDTHS.items()
-        for k, v in (SCALES | WRITERS | RESPONSES | EIGHT | ANGLE).items()
+        for k, v in (SCALES | WRITERS | RESPONSES | EIGHT | ANGLE | TRADE).items()
     }
 )
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
@@ -69,6 +75,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in TRADE:
+        import block_trade
+
+        return block_trade.marker(n, block_trade.teacher_for(kind))
     if kind in ANGLE:
         import writer_angle
 
@@ -452,6 +462,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in TRADE:
+        import block_trade
+
+        return block_trade.checked(k)
     if kind in ANGLE:
         import writer_angle
 

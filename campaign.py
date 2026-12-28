@@ -193,6 +193,7 @@ def order_followups(early_layouts, trimmed):
     import amount_response
     import answer_route
     import binding_routes
+    import block_trade
     import card_order_cut
     import card_order_fit
     import compact_lora
@@ -736,6 +737,18 @@ def order_followups(early_layouts, trimmed):
                         for key in files:
                             yield independent.pop("independent-direct-" + key)
 
+                    def trade(n, teacher):
+                        files = block_trade.keys(n, teacher)
+                        yield block_trade.job(n, teacher)
+                        yield from state_tools.jobs("direct", files)
+                        for k in files:
+                            yield independent.pop("independent-direct-" + k)
+
+                    def score_trade(n, teacher):
+                        files = block_trade.keys(n, teacher)
+                        yield from layer_reserve.jobs(files)
+                        yield from work_repeat.trials(files)
+
                     def angle_trial(n):
                         files = tuple(
                             k
@@ -804,10 +817,12 @@ def order_followups(early_layouts, trimmed):
                     yield from writer_mask.jobs(24, "direct", "first")
                     yield from writer_host.jobs("direct", "first")
                     yield writer_cross.job(24, "14B")
+                    yield from trade(24, "14B")
                     # Compare with 117 solved tool tasks under the 768-token policy.
                     long_tools = (*repeat_writers, *writer_teacher.keys(24)[:2])
                     for model in long_tools[:3]:
                         yield independent.pop("independent-deliberating-" + model)
+                    yield from score_trade(24, "14B")
                     yield from response_exports
                     repeat_controls = tuple(writer_delta.keys(24)[1:])
                     yield from work_repeat.trials(repeat_controls)
@@ -834,7 +849,9 @@ def order_followups(early_layouts, trimmed):
                     cross_eight = writer_teacher.keys(24)[1]
                     yield from work_repeat.trials((cross_eight,))
                     yield writer_cross.job(24, "8B")
+                    yield from trade(24, "8B")
                     yield from writer_unaided.jobs()
+                    yield from score_trade(24, "8B")
                     yield from angle_trial(24)
                     yield from written
                     yield next(middle_answers)
@@ -847,6 +864,7 @@ def order_followups(early_layouts, trimmed):
                     yield width_transfer.job("dense")
                     # Replicate scale fits after the 2.69B files face autonomous tests.
                     yield from physical_cut(14)
+                    yield from trade(14, "14B")
                     yield work_cross.job("middle", 2)
                     yield from rescale(14)
                     yield writer_reference.job("student", "repeat")
@@ -859,6 +877,7 @@ def order_followups(early_layouts, trimmed):
                     yield from writer_mask.jobs(14, "direct", "first")
                     yield from swap_teacher(14)
                     yield writer_sites.job(14)
+                    yield from trade(14, "8B")
                     yield from writer_tools.jobs(14, "deliberating", "independent")
                     yield from writer_mask.jobs(14, "deliberating", "independent")
                     yield from native_generation
@@ -881,6 +900,8 @@ def order_followups(early_layouts, trimmed):
                         yield independent.pop("independent-deliberating-" + key)
                     yield from layer_reserve.jobs(folded)
                     yield from layer_reserve.jobs(trajectory_cut.keys(14))
+                    for teacher in ("14B", "8B"):
+                        yield from score_trade(14, teacher)
                     yield from layer_reserve.jobs(packed_gain.keys(14))
                     yield from layer_reserve.jobs(writer_distill.keys(14))
                     yield from layer_reserve.jobs(writer_delta.keys(14))
@@ -893,7 +914,10 @@ def order_followups(early_layouts, trimmed):
                     yield from width_answers.jobs("dense")
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))
                     yield from work_repeat.trials(
-                        key for key in trajectory_cut.FILES if key not in repeat_writers
+                        key
+                        for key in trajectory_cut.FILES
+                        if key not in repeat_writers
+                        and trajectory_cut.role(key)[1] not in trajectory_cut.TRADE
                     )
                     yield writer_cross.job(14, "14B")
                     yield writer_cross.job(14, "8B")
