@@ -6,6 +6,24 @@ import command_starts as c
 
 
 class WebStarts(unittest.TestCase):
+    def test_missing_space_is_still_invalid(self):
+        month = next(iter(c.g.book.MONTHS.values()))
+        cases = [{"uid": "one", "month": month, "condition": "card"}]
+        prior = [{"uid": "one", "actions": [["invalid", "", 4]]}]
+        for text, right in [("WEB" + month, 1), ("WEB" + month + " extra", 0)]:
+            rec = [
+                {
+                    "uid": "one",
+                    "tokens": [*c.cc.VERB, 42, 2],
+                    "done": True,
+                    "text": text,
+                }
+            ]
+            score = c.check(rec, prior, cases)
+            self.assertEqual(score["joined_right"], right)
+            self.assertEqual(score["identical"], 1)
+            self.assertEqual(score["correct"], 0)
+
     def test_web_argument_errors(self):
         for text, problem in [
             ("WEB 2020-04", "correct"),

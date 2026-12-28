@@ -1153,6 +1153,7 @@ def order_followups(early_layouts, trimmed):
                                         yield independent.pop(
                                             "independent-direct-" + changed
                                         )
+                                    yield from command_starts.jobs(command_starts.RULES)
                                     for changed in rule_switch.PROTECT:
                                         yield later[changed]
                                     yield rule_switch.trial(rule_protect.SEARCH)

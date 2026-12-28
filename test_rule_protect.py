@@ -154,7 +154,7 @@ class Protection(unittest.TestCase):
         self.assertIn(p.f.marker(p.PARENT), job.requires)
         for k in p.r.PROTECT:
             checks = [t for t in tasks if t.key.endswith("-" + k)]
-            self.assertEqual(len(checks), 9)
+            self.assertEqual(len(checks), 10)
             self.assertIn(job.marker, checks[0].requires)
             self.assertGreater(tasks.index(checks[0]), tasks.index(job))
             self.assertEqual(p.f.marker(k), job.marker)

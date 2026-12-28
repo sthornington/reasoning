@@ -13,12 +13,14 @@ from skills_probe import digest
 from width_study import read
 
 FILES = (w.FIT, w.RAW, *w.FILES, *cc.FILES)
+RULES = {"rule-selected": g.t.rm.FILES["rule-selected"], **g.t.rm.PROTECT}
+ALL = {**{k: w.t.FILES[k] for k in FILES}, **RULES}
 ROOT = w.t.ROOT / "command-starts"
 MODE = "direct"
 
 
 def marker(k):
-    if k not in FILES:
+    if k not in ALL:
         raise ValueError("Unregistered web trace")
     return ROOT / k / "summary.json"
 
@@ -43,7 +45,7 @@ class Tokens:
         self.rows.append((query, ids))
 
 
-async def collect(engine, mode, items):
+async def collect(engine, mode, items=None):
     if mode != MODE or items is not None:
         raise ValueError("Unexpected first-action policy")
     cat = read(g.h.x.h.SNAPSHOT)
@@ -102,6 +104,10 @@ def check(rows, prior, cases):
         score["n"] += 1
         score["W"] += ids[0] == w.WEB[0]
         score["WEB"] += ids[0] == w.WEB[1]
+        score["verb"] += tuple(ids[:2]) == cc.VERB
+        if done and re.fullmatch(r"WEB[0-9]{4}-(?:0[1-9]|1[012])", text.strip()):
+            score["joined"] += 1
+            score["joined_right"] += text.strip() == "WEB" + case["month"]
         tag = issue(text, done, case["month"], g.book.MONTHS.values())
         if (parsed[0] == "web") != (tag in ("correct", "wrong")):
             raise ValueError("Mismatched web command class")
@@ -121,7 +127,17 @@ def checked(k):
 
 def run(k):
     cfg = config(k)
-    rows, _ = g.e.run_student(k, MODE, marker(k).parent, evaluate_panel=collect)
+    if k in RULES:
+        rows, _ = g.t.trial.adapter(
+            k,
+            MODE,
+            config=g.spec,
+            path=lambda key, mode: marker(key),
+            evaluator=collect,
+            files=g.t.adapter_files(k),
+        )
+    else:
+        rows, _ = g.e.run_student(k, MODE, marker(k).parent, evaluate_panel=collect)
     score = check(rows, read(g.marker(k, MODE))["data"]["rows"], g.panel())
     if score["n"] != 24 or cfg != config(k):
         raise ValueError("Changed source")
@@ -149,14 +165,19 @@ def jobs(files=FILES):
         )
 
 
-def report():
+def report(files=ALL):
     table = []
-    for k in FILES:
+    joined = []
+    for k in files:
         if marker(k).exists():
             score = checked(k)
+            if k in RULES or k == w.FILES[-1]:
+                joined.append(
+                    row(ALL[k], score["verb"], score["joined"], score["joined_right"])
+                )
             table.append(
                 row(
-                    w.t.FILES[k],
+                    ALL[k],
                     *[
                         score[f]
                         for f in (
@@ -188,10 +209,16 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *table,
         "",
+        "For the rule adapters and their recipient, count responses beginning with the two-token web verb. Joined counts replies consisting solely of WEB immediately followed by a calendar month without a space. Right month counts the subset with the requested argument. These replies remain invalid in all task scores.",
+        "",
+        "| File | Two-token verb /24 | Joined /24 | Joined with right month /24 |",
+        "|---|---:|---:|---:|",
+        *joined,
+        "",
     ]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("file", choices=FILES)
+    parser.add_argument("file", choices=ALL)
     run(parser.parse_args().file)
