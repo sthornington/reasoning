@@ -2,7 +2,7 @@
 
 At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. Individual selection already kept 35 before refitting. Refitting only four layers kept 39 reasoning successes. At 24 tokens per turn it kept 10 of 20 teacher searches on the independent catalog and zero of 27 on the first. The full refit lost all 20 on the independent catalog.
 
-**One fixed adapter now reproduces two useful responses on separate probes.** It [started 24 of 24 requests and chose 59 of 96 puzzle tokens correctly](INQUIRY.md#can-one-adapter-keep-both-responses). Swapping just layer 25 with a control reduced starts to three. The reverse swap raised starts from seven to 24. We still need complete tool calls, unaided answers and games to judge the result.
+**A single adapter [kept all 13 searches](INQUIRY.md#did-the-combined-file-finish-the-task) that the command edit solved.** It also matched the stronger puzzle response on a forced choice between tokens. In free generation under the short limit, the fit and the average both solved 17 of 96 puzzles. The starting model solved 19. Deliberation and games still need testing for the combined file.
 
 We can [restore a lost tool action](INQUIRY.md#did-targeting-the-full-command-recover-usable-searches) by removing one direction at each of four adapter layers. Selecting the directions using complete commands recovered 13 searches on one catalog. Removing the same amount along different directions recovered none. The repair kept only 23 of 92 teacher successes on logic and letter problems, down from 33 before attaching the adapter. A [different, smaller adapter](INQUIRY.md#does-the-smaller-adapter-keep-more-of-the-teachers-reasoning) kept 36 but completed no searches. Neither result meets the goal.
 
@@ -622,7 +622,7 @@ Including the adapter, each of these deployments uses 2,693,164,032 parameters a
 
 ### Can one adapter keep both responses?
 
-**The first test succeeded on internal responses. Complete answers remain unverified.** We fit one fixed adapter to reproduce the command edit on tools and its sign control on puzzles. The [five fitted files](reports/cognition.md#can-a-fixed-adapter-reproduce-two-different-responses) use the same four layers of the 2.69B student. No task label or second model is needed at inference.
+**The first test succeeded on internal responses.** We fit one fixed adapter to reproduce the command edit on tools and its sign control on puzzles. The [five fitted files](reports/cognition.md#can-a-fixed-adapter-reproduce-two-different-responses) use the same four layers of the 2.69B student. No task label or second model is needed at inference.
 
 | File | Starts when needed /24 | Starts with evidence /24 | Correct space /24 | Correct stop /24 | Logic token /48 | Letter token /48 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -640,11 +640,49 @@ We tested each decision separately. The model saw the command verb when predicti
 
 On common inputs from the unedited student, the rank-seven fit's squared error was 0.33% of the difference between the two original updates for tools and about 0.01% for puzzles. The mean control was close to 25% on each. These are errors in layer outputs. They cannot tell us how often a model will complete an independent search or solve a problem. The probe panels have been used before and different prompt formats could explain the separation. The same technique still needs a test with closely matched prompts and a different student.
 
+### Did the combined file finish the task?
+
+**It retained the same narrow search skill.** The rank-seven fit and the command edit each solved the same 13 of 120 independent searches in 24 tokens per turn. They kept the same 11 of 20 teacher successes and the same 15 of 24 reading answers. Their parsed actions agreed throughout 134 of the 144 episodes. The remaining ten differences changed none of these outcomes.
+
+All 13 successful searches began with the correct card and a missing measurement. In this group the fit made 24 valid web calls, selected 20 correct months and finished 13 decisions. It solved none of the other 96 searches and missed all 27 teacher searches on the first catalog. Supplied evidence on that first catalog gave 12 correct reading decisions against 14 for the command edit.
+
+**The short puzzle test did not show an advantage over averaging.** The 120B teacher itself answered 23 of 96 puzzles correctly with 24 tokens, compared with 92 at 768. The following results use the same 24-token limit for every row. Answering both instructions requires two correct answers with the same clues. The two instructions demand different answers.
+
+| Deployment | Correct /96 | Kept /23 | Both instructions /48 | Both clue versions /48 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 23 | 23 | 2 | 5 |
+| Starting 2.69B | 19 | 12 | 0 | 8 |
+| Rank-seven fit | 17 | 11 | 0 | 7 |
+| Rank-seven mean | 17 | 9 | 0 | 1 |
+| Reversed fit | 16 | 7 | 0 | 0 |
+| Rank-four fit | 16 | 10 | 0 | 6 |
+| Rank-four mean | 15 | 8 | 0 | 1 |
+
+None of the five new files answered a single letter puzzle correctly. The earlier forced choice supplied two candidate tokens and any shared prefix. Free generation requires the entire answer. The fit responded to changes in the clues more often than the mean, but never solved both versions of a changed instruction.
+
+### Did the fit just learn two system messages?
+
+**Changing one token in the same prompt still changed which update the adapter followed.** We paired an exhibit question with a new puzzle, asked for item A or B, and repeated the comparison with the items in reverse order. The two requests within each order differed by one token. We used the same system message and supplied no external task label to the adapter.
+
+At the final prompt position we compared the four layer updates on identical unedited inputs. The [projection scale](reports/cognition.md#does-one-changed-token-switch-the-response-of-the-adapter) puts the puzzle update at zero and the command update at one. The gap measures how far the fit moved toward the command update when asked for the record instead of the puzzle.
+
+| Prompt arrangement | Rank-seven fit | Rank-seven mean | Reversed fit | Rank-four fit |
+|---|---:|---:|---:|---:|
+| Original system messages, one item | 0.969 | 0.000 | −0.969 | 0.969 |
+| Common system message, one item | 0.788 | 0.001 | −0.788 | 0.788 |
+| Both items, record first | 0.618 | 0.002 | −0.618 | 0.618 |
+| Both items, puzzle first | 0.696 | 0.001 | −0.696 | 0.696 |
+| Average over both orders | 0.657 | 0.002 | −0.657 | 0.657 |
+
+The rank-seven fit exceeded its mean control by 0.655 in the paired condition. The 95% interval resampling twelve families was 0.609 to 0.700. The change in system instructions reduced the separation, and including both items reduced it further. A clear effect survived both changes. The rank-four fit had a similar gap but larger errors on the requested puzzle update. This measures routing in the four projections on the original inputs. Whether the deployed student answers both requests correctly is a separate test.
+
 ### What must the rule edits preserve?
 
 **The original rank-eight adapter lost seven of the student's eight game wins.** On the [broader test](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) the 120B teacher won 24 games and the intact 3.22B student won 20. Attaching the adapter to the compressed student left it with one win. On 112 reasoning pairs it retained 33 of the teacher's 95 successes, down from 39. Both answers in each pair had to be right. Three teacher pairs improved and nine were lost. The largest drop came on interpreting evidence, with one gain and four losses. The starting student and this edit both missed every teacher logic and riddle pair.
 
 These are separate from the shorter rule-switch puzzles. The same adapter that increased the number of correctly answered instruction pairs on that narrow test caused substantial losses elsewhere. We will compare each repair against the student before any adapter was attached.
+
+The whole-command edit also failed this check. It kept 29 of 95 teacher reasoning pairs, with two gains and twelve losses relative to the starting student. It kept none of the four previously solved ordering pairs. On evidence decisions it gained one and lost six. It won two games, retaining just one previous win and adding another.
 
 The [two search catalogs](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) expose different weaknesses before any rule edit. At 24 tokens per turn the intact 3.22B model and the 2.69B recipient both missed all 27 of the teacher's first-catalog searches. With the evidence supplied, the intact model kept 16 of 18 teacher reading successes and the recipient kept 11. This separates an existing search failure from a reading loss after compression.
 

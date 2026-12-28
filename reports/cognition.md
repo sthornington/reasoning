@@ -12452,6 +12452,7 @@ Right and Wrong count valid web calls to the target month or another available m
 | Whole command | 144 | 24 | 0 | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Whole command sign control | 144 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
 | Search sign control | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+| Activation fit | 144 | 24 | 0 | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 For the rule adapters and their recipient, count responses beginning with the two-token web verb. Joined counts replies consisting solely of WEB immediately followed by a calendar month without a space. Right month counts the subset with the requested argument. These replies remain invalid in all task scores.
 
@@ -12465,6 +12466,7 @@ For the rule adapters and their recipient, count responses beginning with the tw
 | Whole command | 24 | 0 | 0 |
 | Whole command sign control | 2 | 2 | 2 |
 | Search sign control | 0 | 0 | 0 |
+| Activation fit | 24 | 0 | 0 |
 
 ### Does refitting make the model stop before giving the month?
 
@@ -12798,6 +12800,16 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Whole command sign control | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Search sign control | logic | 48 | 15 | 0 | 1 | 8 | 0 | 11 |
 | 24 | Search sign control | riddle | 48 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Activation fit | logic | 48 | 17 | 0 | 7 | 0 | 0 | 16 |
+| 24 | Activation fit | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Mean response | logic | 48 | 17 | 0 | 1 | 9 | 0 | 11 |
+| 24 | Mean response | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 24 | Reversed fit | logic | 48 | 16 | 0 | 0 | 15 | 0 | 8 |
+| 24 | Reversed fit | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four activation fit | logic | 48 | 16 | 0 | 6 | 0 | 0 | 18 |
+| 24 | Rank four activation fit | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four mean | logic | 48 | 15 | 0 | 1 | 7 | 0 | 12 |
+| 24 | Rank four mean | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
 | 24 | Gate for one | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 48 | 8 | 0 | 2 | 0 | 0 | 20 |
@@ -12869,6 +12881,16 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Whole command sign control | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Search sign control | logic | 19 | 7 | 12 | 2 | 7 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Search sign control | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Activation fit | logic | 19 | 11 | 8 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Activation fit | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Mean response | logic | 19 | 9 | 10 | 3 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Mean response | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Reversed fit | logic | 19 | 7 | 12 | 4 | 9 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Reversed fit | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four activation fit | logic | 19 | 10 | 9 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four activation fit | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four mean | logic | 19 | 8 | 11 | 2 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four mean | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 19 | 5 | 14 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
@@ -13002,6 +13024,11 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Whole command | 261 | 1.4 | 3,408.4 |
 | 24 | Whole command sign control | 246 | 1.4 | 3,408.4 |
 | 24 | Search sign control | 251 | 1.3 | 3,408.4 |
+| 24 | Activation fit | 252 | 1.5 | 3,408.4 |
+| 24 | Mean response | 252 | 1.4 | 3,408.4 |
+| 24 | Reversed fit | 255 | 1.3 | 3,408.4 |
+| 24 | Rank four activation fit | 249 | 1.4 | 3,408.2 |
+| 24 | Rank four mean | 251 | 1.4 | 3,408.2 |
 | 24 | Gate for one | 237 | 1.4 | 3,407.9 |
 | 24 | Gate for three | 241 | 1.4 | 3,407.9 |
 | 24 | Sum of gates | 233 | 1.4 | 3,407.9 |
@@ -13060,6 +13087,16 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Whole command sign control | riddle | 0 | 0 | 0 | 0 | 5 | 19 | 0 | 0 |
 | 24 | Search sign control | logic | 0 | 0 | 11 | 4 | 9 | 0 | 0 | 5 |
 | 24 | Search sign control | riddle | 0 | 0 | 0 | 0 | 4 | 20 | 0 | 1 |
+| 24 | Activation fit | logic | 0 | 0 | 15 | 0 | 6 | 3 | 0 | 1 |
+| 24 | Activation fit | riddle | 0 | 0 | 0 | 0 | 4 | 20 | 0 | 0 |
+| 24 | Mean response | logic | 0 | 0 | 11 | 3 | 6 | 4 | 0 | 4 |
+| 24 | Mean response | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Reversed fit | logic | 0 | 0 | 8 | 7 | 8 | 1 | 0 | 11 |
+| 24 | Reversed fit | riddle | 0 | 0 | 0 | 0 | 11 | 13 | 0 | 4 |
+| 24 | Rank four activation fit | logic | 0 | 0 | 16 | 0 | 6 | 2 | 0 | 0 |
+| 24 | Rank four activation fit | riddle | 0 | 0 | 0 | 0 | 5 | 19 | 0 | 1 |
+| 24 | Rank four mean | logic | 0 | 0 | 12 | 3 | 8 | 1 | 0 | 4 |
+| 24 | Rank four mean | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
 | 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
 | 24 | Gate for one | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 24 | Gate for three | logic | 0 | 1 | 7 | 0 | 2 | 14 | 0 | 0 |
@@ -13200,6 +13237,26 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Search sign control | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Search sign control | riddle | Answers | 46 | 1 | 45 | 0 | 0 | 42 | 1 | 1 | 0 |
 | Search sign control | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Activation fit | logic | Answers | 46 | 17 | 29 | 0 | 11 | 28 | 6 | 0 | 1 |
+| Activation fit | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Activation fit | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Activation fit | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Mean response | logic | Answers | 46 | 15 | 31 | 2 | 8 | 28 | 7 | 3 | 3 |
+| Mean response | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Mean response | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Mean response | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Reversed fit | logic | Answers | 46 | 14 | 32 | 2 | 6 | 28 | 8 | 5 | 4 |
+| Reversed fit | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Reversed fit | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Reversed fit | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Rank four activation fit | logic | Answers | 46 | 16 | 30 | 0 | 10 | 28 | 6 | 0 | 1 |
+| Rank four activation fit | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Rank four activation fit | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Rank four activation fit | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Rank four mean | logic | Answers | 46 | 13 | 33 | 2 | 7 | 28 | 6 | 2 | 3 |
+| Rank four mean | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Rank four mean | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Rank four mean | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 | Gate for one | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 6 | 1 |
 | Gate for one | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Gate for one | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
@@ -13486,6 +13543,9 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | First | Search sign control | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Search sign control | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Search sign control | Reading | 15 | 18 | 11 | 15 | 3 | 4 | 0 | 0 |
+| 24 | First | Activation fit | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Activation fit | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Activation fit | Reading | 12 | 18 | 11 | 12 | 6 | 1 | 0 | 0 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -13549,6 +13609,9 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | Independent | Search sign control | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
 | 24 | Independent | Search sign control | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Search sign control | Reading | 15 | 15 | 15 | 13 | 2 | 0 | 2 | 2 |
+| 24 | Independent | Activation fit | Search | 13 | 20 | 10 | 11 | 9 | 2 | 1 | 2 |
+| 24 | Independent | Activation fit | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
+| 24 | Independent | Activation fit | Reading | 15 | 15 | 15 | 13 | 2 | 0 | 2 | 2 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -13586,6 +13649,7 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Whole command | 24 | 20 | 0 | 0 | 0 | 1 |
 | Whole command sign control | 0 | 0 | 22 | 2 | 0 | 0 |
 | Search sign control | 0 | 0 | 24 | 0 | 0 | 0 |
+| Activation fit | 24 | 20 | 0 | 0 | 0 | 1 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
 | Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
@@ -13616,6 +13680,15 @@ The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games.
 | Main | Selected sites | logic | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Main | Selected sites | riddle | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Main | Selected sites | rule | 3 | 3 | 2 | 2 | 1 | 0 | 0 | 1 |
+| Main | Whole command | Pairs | 30 | 95 | 39 | 29 | 66 | 2 | 12 | 13 |
+| Main | Whole command | Games | 2 | 24 | 8 | 2 | 22 | 1 | 7 | 7 |
+| Main | Whole command | balance | 7 | 16 | 9 | 7 | 9 | 0 | 2 | 2 |
+| Main | Whole command | order | 0 | 16 | 4 | 0 | 16 | 0 | 4 | 4 |
+| Main | Whole command | grid | 12 | 16 | 12 | 12 | 4 | 0 | 0 | 0 |
+| Main | Whole command | evidence | 7 | 16 | 12 | 7 | 9 | 1 | 6 | 6 |
+| Main | Whole command | logic | 1 | 14 | 0 | 1 | 13 | 1 | 0 | 0 |
+| Main | Whole command | riddle | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | Whole command | rule | 3 | 3 | 2 | 2 | 1 | 0 | 0 | 1 |
 | Repeat | Recipient | Pairs | 18 | 48 | 17 | 17 | 31 | 0 | 0 | 0 |
 | Repeat | Recipient | Games | 6 | 12 | 6 | 6 | 6 | 0 | 0 | 0 |
 | Repeat | Intact 3.22B | Pairs | 33 | 48 | 17 | 32 | 16 | 15 | 0 | 0 |
@@ -13840,6 +13913,40 @@ The following probes run all four layers together. A layer number means we repla
 | Rank four mean | None | 23 | 0 | 24 | 17 | 24 | 23 |
 
 These diagnostics reuse development panels. The [tool and game comparisons](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) measure independent performance as deployments finish.
+
+### Does one changed token switch the response of the adapter?
+
+The [controlled request test](ACTIVATIONS.md#does-the-fitted-adapter-follow-a-task-switch-under-identical-instructions) pairs 48 exhibit questions with 48 new puzzles. Separate uses the original instructions. Common uses one system message for both tasks, still presented alone. We then show both tasks, changing only one token to select which to answer. Both orders averages the two display orders.
+
+We measure all four layers on the same unedited inputs at the last prompt token. Zero on the projection scale represents the puzzle donor and one represents the command donor. A projection can fall outside this range. Errors are squared distances to the requested update divided by squared donor distance, averaged by example. Gap subtracts Puzzle from Tool. The last two columns compare each gap with the rank-seven mean, resampling all requests for an exhibit and puzzle family together in 10,000 draws. The twelve families limit precision.
+
+| File | Display | Tool | Puzzle | Tool error | Puzzle error | Gap | Gap vs mean | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Activation fit | Separate | 0.9701 | 0.0010 | 0.0023 | 0.0004 | +0.9692 | +0.9691 | +0.956 to +0.983 |
+| Activation fit | Common | 0.8410 | 0.0531 | 0.0287 | 0.0097 | +0.7879 | +0.7868 | +0.753 to +0.820 |
+| Activation fit | Record first | 0.6726 | 0.0550 | 0.1192 | 0.0141 | +0.6176 | +0.6155 | +0.555 to +0.674 |
+| Activation fit | Puzzle first | 0.7431 | 0.0473 | 0.0769 | 0.0132 | +0.6957 | +0.6942 | +0.658 to +0.730 |
+| Activation fit | Both orders | 0.7079 | 0.0512 | 0.0981 | 0.0136 | +0.6567 | +0.6549 | +0.609 to +0.700 |
+| Mean response | Separate | 0.5003 | 0.5002 | 0.2497 | 0.2502 | +0.0001 | +0.0000 | +0.000 to +0.000 |
+| Mean response | Common | 0.5017 | 0.5005 | 0.2484 | 0.2505 | +0.0011 | +0.0000 | +0.000 to +0.000 |
+| Mean response | Record first | 0.5029 | 0.5008 | 0.2471 | 0.2508 | +0.0021 | +0.0000 | +0.000 to +0.000 |
+| Mean response | Puzzle first | 0.5021 | 0.5006 | 0.2479 | 0.2507 | +0.0015 | +0.0000 | +0.000 to +0.000 |
+| Mean response | Both orders | 0.5025 | 0.5007 | 0.2475 | 0.2507 | +0.0018 | +0.0000 | +0.000 to +0.000 |
+| Reversed fit | Separate | 0.0299 | 0.9990 | 0.9425 | 0.9985 | -0.9691 | -0.9692 | -0.983 to -0.956 |
+| Reversed fit | Common | 0.1591 | 0.9469 | 0.7105 | 0.9036 | -0.7878 | -0.7890 | -0.822 to -0.756 |
+| Reversed fit | Record first | 0.3274 | 0.9450 | 0.4644 | 0.9040 | -0.6176 | -0.6197 | -0.678 to -0.560 |
+| Reversed fit | Puzzle first | 0.2570 | 0.9527 | 0.5630 | 0.9185 | -0.6957 | -0.6972 | -0.733 to -0.661 |
+| Reversed fit | Both orders | 0.2922 | 0.9488 | 0.5137 | 0.9113 | -0.6566 | -0.6584 | -0.704 to -0.613 |
+| Rank four activation fit | Separate | 0.9703 | 0.0009 | 0.0045 | 0.0054 | +0.9694 | +0.9693 | +0.956 to +0.983 |
+| Rank four activation fit | Common | 0.8413 | 0.0530 | 0.0310 | 0.0153 | +0.7883 | +0.7871 | +0.753 to +0.820 |
+| Rank four activation fit | Record first | 0.6727 | 0.0549 | 0.1205 | 0.0197 | +0.6178 | +0.6157 | +0.555 to +0.675 |
+| Rank four activation fit | Puzzle first | 0.7433 | 0.0472 | 0.0783 | 0.0202 | +0.6960 | +0.6945 | +0.658 to +0.731 |
+| Rank four activation fit | Both orders | 0.7080 | 0.0511 | 0.0994 | 0.0199 | +0.6569 | +0.6551 | +0.609 to +0.701 |
+| Rank four mean | Separate | 0.5006 | 0.4998 | 0.2501 | 0.2506 | +0.0008 | +0.0007 | +0.000 to +0.001 |
+| Rank four mean | Common | 0.5028 | 0.5001 | 0.2476 | 0.2509 | +0.0027 | +0.0016 | +0.001 to +0.002 |
+| Rank four mean | Record first | 0.5028 | 0.5004 | 0.2477 | 0.2512 | +0.0024 | +0.0003 | -0.001 to +0.001 |
+| Rank four mean | Puzzle first | 0.5033 | 0.4998 | 0.2471 | 0.2509 | +0.0035 | +0.0019 | +0.001 to +0.003 |
+| Rank four mean | Both orders | 0.5030 | 0.5001 | 0.2474 | 0.2510 | +0.0029 | +0.0011 | +0.000 to +0.002 |
 
 ### Does the projection repair transfer to separate students?
 
