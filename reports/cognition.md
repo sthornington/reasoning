@@ -9470,6 +9470,10 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 14B block control | – | – | – | – | – | – | 4 | 0 | 4 |
 | 2.69B, 8B block gradient | – | – | – | – | – | – | 0 | 0 | 0 |
 | 2.69B, 8B block control | – | – | – | – | – | – | 6 | 2 | 2 |
+| 2.69B, 14B matched actions | – | – | – | – | – | – | 15 | 4 | 0 |
+| 2.69B, 14B matched random | – | – | – | – | – | – | 20 | 5 | 1 |
+| 2.69B, 14B pooled actions | – | – | – | – | – | – | 19 | 1 | 0 |
+| 2.69B, 14B pooled random | – | – | – | – | – | – | 7 | 1 | 0 |
 | 2.69B, 14B undo strongest | – | – | – | – | – | – | 16 | 4 | 0 |
 | 2.69B, 14B undo quiet | – | – | – | – | – | – | 14 | 0 | 0 |
 
@@ -9494,6 +9498,12 @@ We [swap blocks](ACTIVATIONS.md#can-measured-block-exchanges-transfer-a-teachers
 | 2.69B | 8B | Local | 0 | 4.32436 | 4.32436 | 4.09256 | 4.09256 | 0.92392 | 1.42791 | 9.27771 |
 | 2.69B | 8B | Gradient | 23 | 1.12930 | 1.12930 | 1.17137 | 1.17137 | 0.17419 | 1.51722 | 1.75033 |
 | 2.69B | 8B | Control | 13 | 3.54786 | 3.54786 | 3.35086 | 3.35086 | 0.80574 | 1.65182 | 7.12345 |
+| 2.69B | 14B-matched | Local | 0 | 1.49450 | 1.49450 | 1.44047 | 1.44047 | 0.25572 | 1.42091 | 2.51097 |
+| 2.69B | 14B-matched | Gradient | 9 | 0.97206 | 0.97206 | 0.83588 | 0.83588 | 0.35321 | 0.93622 | 1.17573 |
+| 2.69B | 14B-matched | Control | 9 | 1.11503 | 1.11503 | 1.14568 | 1.14568 | 0.26291 | 1.26408 | 1.82510 |
+| 2.69B | 14B-pooled | Local | 0 | 1.25525 | 1.25525 | 1.21143 | 1.21143 | 0.25572 | 1.42091 | 1.87474 |
+| 2.69B | 14B-pooled | Gradient | 9 | 0.58392 | 0.58392 | 0.56112 | 0.56112 | 0.27889 | 1.06525 | 0.36388 |
+| 2.69B | 14B-pooled | Control | 24 | 0.89512 | 0.89512 | 0.95586 | 0.95586 | 0.37538 | 1.76682 | 0.75099 |
 
 The check positions were withheld from choosing exchanges. They had already informed the local cut. Positive gains favor the gradient file. Descriptive 95% intervals resample reasoning pairs within skill and difficulty and whole tool exhibits. The same selection is used for both compared files.
 
@@ -9503,8 +9513,12 @@ The check positions were withheld from choosing exchanges. They had already info
 | 2.69B | 14B | Control | +0.26096 | +0.14203 to +0.37694 |
 | 2.69B | 8B | Local | +2.92119 | +2.77893 to +3.05117 |
 | 2.69B | 8B | Control | +2.17950 | +2.06740 to +2.28895 |
+| 2.69B | 14B-matched | Local | +0.60459 | +0.53224 to +0.67648 |
+| 2.69B | 14B-matched | Control | +0.30980 | +0.19602 to +0.42289 |
+| 2.69B | 14B-pooled | Local | +0.65030 | +0.55062 to +0.75695 |
+| 2.69B | 14B-pooled | Control | +0.39474 | +0.28159 to +0.50887 |
 
-Each round considers three sizes. Predicted reductions use the derivative at the start of the round. Measured reductions use complete new forward passes on the same 100 positions. Zero in the last column means every exchange was rejected.
+Each round considers three sizes. Predicted reductions use the derivative at the start of the round. Contrast proposals optimize a different quantity so their predicted reductions are omitted. Measured reductions use complete new forward passes on the same 100 positions. Zero in the last column means every exchange was rejected.
 
 | Width | Teacher | Round | Method | Before | Predict 1 | Predict 4 | Predict 8 | Actual 1 | Actual 4 | Actual 8 | Accepted |
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -9524,6 +9538,22 @@ Each round considers three sizes. Predicted reductions use the derivative at the
 | 2.69B | 8B | 3 | Control | 3.74318 | – | – | – | +0.06023 | +0.19532 | +0.11175 | 4 |
 | 2.69B | 8B | 4 | Gradient | 1.56327 | +2.23788 | +3.13931 | +4.02747 | +0.43397 | +0.32820 | +0.38075 | 1 |
 | 2.69B | 8B | 4 | Control | 3.54786 | – | – | – | -1.32770 | -1.13257 | -1.28871 | 0 |
+| 2.69B | 14B-matched | 1 | Gradient | 1.49450 | +0.42952 | +1.08972 | +1.78269 | +0.24976 | +0.24301 | +0.11006 | 1 |
+| 2.69B | 14B-matched | 1 | Control | 1.49450 | – | – | – | +0.23777 | -0.04227 | -0.06636 | 1 |
+| 2.69B | 14B-matched | 2 | Gradient | 1.24473 | +0.28546 | +0.88827 | +1.49278 | +0.03238 | -0.22936 | -0.75279 | 1 |
+| 2.69B | 14B-matched | 2 | Control | 1.25673 | – | – | – | -0.02167 | -0.12004 | -0.34678 | 0 |
+| 2.69B | 14B-matched | 3 | Gradient | 1.21236 | +0.40119 | +1.00118 | +1.60898 | -0.01966 | -0.03075 | +0.00278 | 8 |
+| 2.69B | 14B-matched | 3 | Control | 1.25673 | – | – | – | -0.08076 | -0.18277 | -0.20631 | 0 |
+| 2.69B | 14B-matched | 4 | Gradient | 1.20957 | +0.34195 | +0.99082 | +1.57020 | +0.23751 | -0.13515 | -0.36411 | 1 |
+| 2.69B | 14B-matched | 4 | Control | 1.25673 | – | – | – | -0.09405 | +0.05169 | +0.14170 | 8 |
+| 2.69B | 14B-pooled | 1 | Gradient | 1.25525 | +0.42675 | +1.09194 | +1.81132 | +0.24851 | +0.48982 | +0.50118 | 8 |
+| 2.69B | 14B-pooled | 1 | Control | 1.25525 | – | – | – | +0.23881 | +0.01914 | -0.51563 | 1 |
+| 2.69B | 14B-pooled | 2 | Gradient | 0.75407 | +0.20610 | +0.75348 | +1.34712 | +0.10874 | -0.34877 | -1.41725 | 1 |
+| 2.69B | 14B-pooled | 2 | Control | 1.01644 | – | – | – | -0.02132 | +0.01616 | +0.02476 | 8 |
+| 2.69B | 14B-pooled | 3 | Gradient | 0.64533 | +0.10281 | +0.38431 | +0.71537 | -0.05028 | -0.33530 | -0.37633 | 0 |
+| 2.69B | 14B-pooled | 3 | Control | 0.99168 | – | – | – | -0.01427 | -0.04197 | +0.03122 | 8 |
+| 2.69B | 14B-pooled | 4 | Gradient | 0.64533 | +0.07563 | +0.28903 | +0.55019 | +0.06141 | -0.05732 | +0.01240 | 1 |
+| 2.69B | 14B-pooled | 4 | Control | 0.96046 | – | – | – | -0.03868 | -0.02391 | +0.06533 | 8 |
 
 We measured the actual model file with no adapter. Memory sums runtime buffers. Seconds cover batched generation including interactive play on the reasoning panels.
 
@@ -9535,6 +9565,12 @@ We measured the actual model file with no adapter. Memory sums runtime buffers. 
 | 2.69B | 8B | Tools 24 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 5.5 |
 | 2.69B | 8B | Tools 24 | 2.69B, 8B block gradient | 1,572,387,744 | 3,407.9 | 9.5 |
 | 2.69B | 8B | Tools 24 | 2.69B, 8B block control | 1,572,387,744 | 3,407.9 | 9.5 |
+| 2.69B | 14B-matched | Tools 24 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 5.5 |
+| 2.69B | 14B-matched | Tools 24 | 2.69B, 14B matched actions | 1,572,387,744 | 3,407.9 | 13.4 |
+| 2.69B | 14B-matched | Tools 24 | 2.69B, 14B matched random | 1,572,387,744 | 3,407.9 | 12.9 |
+| 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 5.5 |
+| 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled actions | 1,572,387,744 | 3,407.9 | 12.5 |
+| 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | 1,572,387,744 | 3,407.9 | 13.0 |
 
 Here the reference is the 120B teacher. Student counts all successes by the gradient file. Kept and missed partition the reference successes. Gained and lost compare the same reference successes with the indicated control.
 
@@ -9552,6 +9588,54 @@ Here the reference is the 120B teacher. Student counts all successes by the grad
 | 2.69B | 8B | Tools 24 | 2.69B, 8B block control | reading | 15 | 0 | 0 | 15 | 0 | 2 |
 | 2.69B | 8B | Tools 24 | 2.69B, local only | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
 | 2.69B | 8B | Tools 24 | 2.69B, 8B block control | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
+| 2.69B | 14B-matched | Tools 24 | 2.69B, local only | minimal | 20 | 4 | 3 | 17 | 3 | 0 |
+| 2.69B | 14B-matched | Tools 24 | 2.69B, 14B matched random | minimal | 20 | 4 | 3 | 17 | 1 | 3 |
+| 2.69B | 14B-matched | Tools 24 | 2.69B, local only | reading | 15 | 0 | 0 | 15 | 0 | 8 |
+| 2.69B | 14B-matched | Tools 24 | 2.69B, 14B matched random | reading | 15 | 0 | 0 | 15 | 0 | 1 |
+| 2.69B | 14B-matched | Tools 24 | 2.69B, local only | pairs | 5 | 1 | 0 | 5 | 0 | 0 |
+| 2.69B | 14B-matched | Tools 24 | 2.69B, 14B matched random | pairs | 5 | 1 | 0 | 5 | 0 | 1 |
+| 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | minimal | 20 | 1 | 1 | 19 | 1 | 0 |
+| 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | minimal | 20 | 1 | 1 | 19 | 1 | 1 |
+| 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | reading | 15 | 0 | 0 | 15 | 0 | 8 |
+| 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | reading | 15 | 0 | 0 | 15 | 0 | 0 |
+| 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
+| 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
+
+### Can a block exchange learn to change actions with evidence?
+
+Each [comparison](ACTIVATIONS.md#can-a-block-exchange-learn-to-change-actions-with-evidence) holds the reasoning teacher fixed. Both files see the same evidence states and the same overall action frequencies from verified 120B demonstrations. Matched supervision associates each state with its own opening token. Pooled supervision assigns every state the same three-token distribution for that question. The random controls try exchanges in the same layers as their gradient counterparts.
+
+These checks use the same correct labels for all files. Reasoning reports mean next-token divergence at 64 reasoning positions. Action cost is the average negative log probability of the correct first token across 36 states. The next three columns each count correct openings on 12 questions. All three requires all actions correct for the same question. Six exhibits were held out of exchange selection. Both directions of a comparison use the same exhibit.
+
+Both calls counts correct first tokens for the two different lookups on the same question. Contrast proposes swaps with the evidence-specific derivative and accepts them with the matched score.
+
+| Guide | File | Net blocks | Reasoning | Action cost | Verdict | Facts | Web | Both calls | All three |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14B-matched | 2.69B, local only | 0 | 0.8383 | 2.5110 | 8 | 0 | 2 | 0 | 0 |
+| 14B-matched | 2.69B, 14B matched actions | 9 | 0.6447 | 1.1757 | 0 | 11 | 11 | 10 | 0 |
+| 14B-matched | 2.69B, 14B matched random | 9 | 0.7635 | 1.8251 | 4 | 0 | 8 | 0 | 0 |
+| 14B-pooled | 2.69B, local only | 0 | 0.8383 | 2.5110 | 8 | 0 | 2 | 0 | 0 |
+| 14B-pooled | 2.69B, 14B pooled actions | 9 | 0.6721 | 1.1025 | 1 | 12 | 8 | 8 | 1 |
+| 14B-pooled | 2.69B, 14B pooled random | 24 | 1.0711 | 1.6447 | 6 | 0 | 4 | 0 | 0 |
+
+Each deployed model gets 24 tokens per turn. Answer and web count the first action. Premature counts a web request where the model should first ask the fact database or answer from the supplied evidence. Correct web requires both a need for the measurement now and a request for the right month. Repeated counts a second request for the identical month. Third web is an attempted call after the two lookups are spent. Search and reading count completed minimal tasks.
+
+Facts, invalid and cutoff count first actions. Kept counts completed searches shared with the starting cut. Kept 120B and missed 120B compare searches with the behavioral reference at this budget. Lost reads counts reading successes lost from the starting cut. The last two columns compare reading with the 120B reference.
+
+| Teacher | Catalog | File | Cases | Answer | Web | Premature | Correct web | Repeated | Third web | Search | Reading | Facts | Invalid | Cutoff | Kept | Kept 120B | Missed 120B | Lost reads | Reads kept 120B | Reads missed 120B |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14B-matched | First | 2.69B, local only | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 27 | 0 | 17 | 1 |
+| 14B-matched | First | 2.69B, 14B matched actions | 96 | 47 | 45 | 45 | 0 | 21 | 6 | 0 | 1 | 4 | 0 | 0 | 0 | 0 | 27 | 16 | 1 | 17 |
+| 14B-matched | First | 2.69B, 14B matched random | 96 | 66 | 30 | 30 | 0 | 25 | 25 | 0 | 12 | 0 | 0 | 0 | 0 | 0 | 27 | 5 | 12 | 6 |
+| 14B-matched | Independent | 2.69B, local only | 144 | 130 | 14 | 10 | 1 | 11 | 11 | 1 | 8 | 0 | 0 | 0 | 1 | 0 | 20 | 0 | 8 | 7 |
+| 14B-matched | Independent | 2.69B, 14B matched actions | 144 | 9 | 135 | 88 | 15 | 90 | 64 | 4 | 0 | 0 | 0 | 0 | 0 | 3 | 17 | 8 | 0 | 15 |
+| 14B-matched | Independent | 2.69B, 14B matched random | 144 | 21 | 123 | 79 | 20 | 99 | 99 | 5 | 1 | 0 | 0 | 0 | 0 | 5 | 15 | 7 | 1 | 14 |
+| 14B-pooled | First | 2.69B, local only | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 27 | 0 | 17 | 1 |
+| 14B-pooled | First | 2.69B, 14B pooled actions | 96 | 90 | 2 | 2 | 0 | 2 | 2 | 0 | 15 | 1 | 3 | 0 | 0 | 0 | 27 | 2 | 15 | 3 |
+| 14B-pooled | First | 2.69B, 14B pooled random | 96 | 67 | 23 | 23 | 0 | 16 | 16 | 0 | 4 | 0 | 6 | 0 | 0 | 0 | 27 | 13 | 4 | 14 |
+| 14B-pooled | Independent | 2.69B, local only | 144 | 130 | 14 | 10 | 1 | 11 | 11 | 1 | 8 | 0 | 0 | 0 | 1 | 0 | 20 | 0 | 8 | 7 |
+| 14B-pooled | Independent | 2.69B, 14B pooled actions | 144 | 30 | 114 | 71 | 19 | 69 | 51 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 19 | 8 | 0 | 15 |
+| 14B-pooled | Independent | 2.69B, 14B pooled random | 144 | 25 | 116 | 85 | 7 | 69 | 61 | 1 | 0 | 0 | 3 | 0 | 0 | 1 | 19 | 8 | 0 | 15 |
 
 ### Do two training teachers select the same individual blocks?
 
@@ -9644,6 +9728,78 @@ Each [native model](ACTIVATIONS.md#can-the-training-teachers-issue-valid-actions
 | Independent | 8B native | 144 | 0 | 0 | 0 | 0 | 144 | 0 | 0 | 0 | 20 | 0 |
 | Independent | 2.69B, 8B block gradient | 144 | 0 | 0 | 0 | 85 | 59 | 0 | 0 | 0 | 20 | 0 |
 
+### Can one student switch between three actions for the same question?
+
+On the independent catalog, answer when both records are supplied, request the missing card when only the measurement is available, and request the right month when the observation is outdated. The three trials share an exhibit and comparison direction. The model sees each trial separately. We use recorded MCP calls and verified replies. The two budgets also differ in prompt and work policy.
+
+Cutoff and invalid count opening failures across 144 cases. Search counts complete minimal searches from all five search conditions. Types requires the correct kind of first action on the three related trials. First additionally requires correct request arguments and a grounded reading verdict. Complete requires both searches to finish correctly with no extra calls. Both requires complete triples for opposite comparisons on the same exhibit. Kept and missed compare complete triples with the 120B teacher at the same budget.
+
+| Tokens | Model | Cutoff | Invalid | Search /120 | Read /24 | Types /24 | First /24 | Complete /24 | Both /12 | Kept | Missed |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 0 | 87 | 20 | 15 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 24 | 14B native | 0 | 0 | 38 | 14 | 2 | 1 | 0 | 0 | 0 | 0 |
+| 24 | 8B native | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, local only | 0 | 0 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B block gradient | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B block control | 0 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B block gradient | 59 | 85 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B block control | 0 | 6 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B matched actions | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B matched random | 0 | 0 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B pooled actions | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B pooled random | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B undo strongest | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B undo quiet | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 120B teacher | 0 | 3 | 117 | 24 | 22 | 22 | 22 | 11 | 22 | 0 |
+| 768 | 2.69B, local only | 91 | 18 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 22 |
+
+### Does an irrelevant observation change the month requested?
+
+These 24 paired trials keep the question and cards fixed. Both require a web request. Compare the correct first request with no measurement and with a measurement for the wrong month. Both, gained and lost count paired changes. For the latter condition, shown counts requests for the irrelevant month, switched counts those that had requested the right month before, other counts requests for a third month and no web includes all other opening actions. This comparison was added after observing incorrect arguments.
+
+| Tokens | File | None supplied | Wrong supplied | Both | Gained | Lost | Shown | Switched | Other | No web |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 17 | 6 | 6 | 0 | 11 | 0 | 0 | 0 | 18 |
+| 24 | 14B native | 24 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 8B native | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| 24 | 2.69B, local only | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 23 |
+| 24 | 2.69B, 14B block gradient | 12 | 4 | 4 | 0 | 8 | 16 | 8 | 4 | 0 |
+| 24 | 2.69B, 14B block control | 1 | 3 | 0 | 3 | 1 | 5 | 1 | 0 | 16 |
+| 24 | 2.69B, 8B block gradient | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| 24 | 2.69B, 8B block control | 3 | 3 | 1 | 2 | 2 | 8 | 2 | 0 | 13 |
+| 24 | 2.69B, 14B matched actions | 11 | 4 | 4 | 0 | 7 | 19 | 7 | 1 | 0 |
+| 24 | 2.69B, 14B matched random | 12 | 8 | 8 | 0 | 4 | 8 | 0 | 4 | 4 |
+| 24 | 2.69B, 14B pooled actions | 7 | 12 | 7 | 5 | 0 | 4 | 0 | 8 | 0 |
+| 24 | 2.69B, 14B pooled random | 5 | 2 | 2 | 0 | 3 | 6 | 0 | 6 | 10 |
+| 24 | 2.69B, 14B undo strongest | 12 | 4 | 4 | 0 | 8 | 16 | 8 | 4 | 0 |
+| 24 | 2.69B, 14B undo quiet | 10 | 4 | 4 | 0 | 6 | 16 | 6 | 4 | 0 |
+| 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 2.69B, local only | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 24 |
+
+### Did the student count cards instead of identifying the missing one?
+
+The [deployed replay](ACTIVATIONS.md#did-the-student-count-cards-instead-of-identifying-the-missing-one) holds twelve questions, measurements and target commands fixed. Original uses three cards for verdict and web cases and two for a missing card. Other rows keep the card count equal across all cases. Last moves the relevant card to the end when present. Only the opening turn is scored. No search is executed.
+
+Changed counts how often exact first-token correctness differs from the internal check on the same 36 inputs. The two runtimes also differ in batching. All other counts are out of twelve. Both requires the two requests for the same question. Types counts parsed requests even with wrong arguments. Command requires the correct argument or a complete supported verdict. All requires success in all three states.
+
+| File | Layout | Changed /36 | Token verdict | Token facts | Token web | Token both | Token all | Types both | Command verdict | Command facts | Command web | Command both | Command all |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | Original | – | 8 | 0 | 1 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| 2.69B, local only | Three cards | – | 8 | 0 | 1 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| 2.69B, local only | Two cards | – | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| 2.69B, local only | Two, last | – | 8 | 0 | 1 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| 2.69B, local only | Three, last | – | 9 | 0 | 2 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| 2.69B, 14B matched actions | Original | 0 | 0 | 11 | 11 | 10 | 0 | 9 | 0 | 10 | 0 | 0 | 0 |
+| 2.69B, 14B matched actions | Three cards | – | 0 | 6 | 11 | 6 | 0 | 6 | 0 | 6 | 0 | 0 | 0 |
+| 2.69B, 14B matched actions | Two cards | – | 0 | 11 | 9 | 8 | 0 | 7 | 0 | 10 | 0 | 0 | 0 |
+| 2.69B, 14B matched actions | Two, last | – | 0 | 11 | 6 | 6 | 0 | 6 | 0 | 10 | 0 | 0 | 0 |
+| 2.69B, 14B matched actions | Three, last | – | 0 | 6 | 11 | 6 | 0 | 6 | 0 | 6 | 0 | 0 | 0 |
+| 2.69B, 14B pooled actions | Original | 3 | 2 | 12 | 8 | 8 | 1 | 6 | 2 | 10 | 3 | 3 | 0 |
+| 2.69B, 14B pooled actions | Three cards | – | 2 | 8 | 8 | 6 | 0 | 6 | 2 | 8 | 3 | 3 | 0 |
+| 2.69B, 14B pooled actions | Two cards | – | 0 | 12 | 3 | 3 | 0 | 2 | 0 | 10 | 2 | 2 | 0 |
+| 2.69B, 14B pooled actions | Two, last | – | 0 | 12 | 3 | 3 | 0 | 3 | 0 | 10 | 0 | 0 | 0 |
+| 2.69B, 14B pooled actions | Three, last | – | 3 | 8 | 9 | 7 | 1 | 7 | 3 | 8 | 0 | 0 | 0 |
+
 ### Can existing quantization scales carry the correction?
 
 The [scale experiment](ACTIVATIONS.md#can-existing-quantization-scales-carry-the-correction) keeps the same surviving channels and quantization codes. Only existing FP16 scale fields in down projections can change. Local error compares layer outputs on the same intact inputs, relative to the original cut. Improved counts layers with lower local error out of 26. Work and Direct show the end-to-end error in responding to a changed premise divided by the intact response norm. Lower is better for all three errors.
@@ -9735,6 +9891,7 @@ The tool panel requires minimal complete actions. First measures a correct initi
 | File | Budget | First /120 | Tools /120 | Kept | Lost | Read /24 | Kept | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2.69B, local only | 24 | 1 | 1 | 0 | 20 | 8 | 8 | 7 |
+| 2.69B, local only | 768 | 3 | 0 | 0 | 117 | 3 | 3 | 21 |
 | 2.69B, 14B writer | 24 | 1 | 1 | 0 | 20 | 7 | 7 | 8 |
 | 2.69B, 14B other premise | 24 | 0 | 0 | 0 | 20 | 8 | 8 | 7 |
 | 2.69B, 3B writer | 24 | 1 | 1 | 0 | 20 | 8 | 8 | 7 |
@@ -9979,7 +10136,9 @@ Holding the starting cut fixed, compare ordinary and response training on the ve
 
 At 24 tokens per turn the 120B reference completed 20 of 120 minimal tool sequences. With 768 tokens it completed 117 and solved both directions of 58 out of 60 comparisons. We use the same 768-token policy for the exported students. First counts correct initial commands. Grounded allows extra calls. Reading supplies the evidence. Minimal sequences and paired decisions count the exact reference successes kept and lost.
 
-The first longer student runs on this catalog are pending.
+| Export | First /120 | Minimal /120 | Kept /117 | Lost | Grounded /120 | Pairs kept /58 | Lost | Reading /24 | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 3 | 0 | 0 | 117 | 0 | 0 | 58 | 3 | 3,407.9 | 312.2 |
 
 ### Can a compressed writer reuse the tool adapter through the channel map?
 

@@ -14,6 +14,8 @@ We can find layers that affect the same decision in two related students. A new 
 
 **A repeatable way to choose individual blocks.** [Testing block exchanges in the actual recipient](INQUIRY.md#can-a-compressed-student-choose-better-blocks-for-itself) reduced divergence from the training teacher by 40.2% with 14B supervision and 71.4% with 8B supervision. Both beat a control that tried random exchanges in the same layers. Neither file completed a search under the short budget. [Reversing a single exchange](INQUIRY.md#did-undoing-one-exchange-repair-the-search-decision) recovered four reference searches on one catalog and zero on the other. Both catalogs still showed a complete loss of reading.
 
+**Separate tool choice from using the right argument.** We [changed the training targets](INQUIRY.md#can-the-student-tell-which-record-is-missing) to the correct opening tokens from verified 120B demonstrations. On twelve check questions the deployed student opened both kinds of request correctly ten times. It got the complete web request right zero times. [Adding an irrelevant measurement](INQUIRY.md#why-did-the-web-requests-fail) led it to abandon seven previously correct requests in a separate catalog.
+
 **Which weights caused the tool failures?** We [separated losing adapter inputs from changing the main network](INQUIRY.md#which-weights-account-for-the-lost-searches). On the independent catalog, 32 of the 34 lost searches still worked when only the adapter inputs were removed. [Exchanging nine blocks](INQUIRY.md#did-the-larger-student-choose-the-right-nine-blocks) recovered five of those 32. The larger student's selection tied a random control on total searches and failed the reverse test.
 
 **The first improvement on complete answers failed to repeat.** The [14B response edit](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) raised retention of the 120B reference's solutions from 16 to 26 of 95 on the first panel. On [different questions](INQUIRY.md#did-the-reasoning-gain-survive-a-repeat) retention fell from eight to five of 48. Both files won zero games on both panels. We cannot recommend the edit for deployment. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests the same procedure on the same students.
@@ -402,6 +404,55 @@ The 71.4% reduction in overall divergence hides a small increase at answer decis
 | 8B-guided student | 126 | 113 | 0 | 0 | 0 | 1 |
 
 The 14B model solved 18 of the 20 independent searches solved by the 120B reference under this limit. Its student lost all 18. The 8B case tells us little about retaining tool use at this budget because there were no teacher successes to retain. The [next comparison](ACTIVATIONS.md#can-a-block-exchange-learn-to-change-actions-with-evidence) takes tool decisions from verified 120B demonstrations and varies the teacher only for the reasoning positions.
+
+## Does the model change its action when the evidence changes?
+
+**On the same 24 questions the 120B teacher completed 22 groups under the longer policy and none under the short one.** Each group has three independent trials. With the evidence supplied the model has to give the verdict, card number and measured magnitude. With one record missing it has to request the correct card. With a measurement from the wrong month it has to look up the right month. Both searches have to end with a supported verdict. The [comparison across policies](reports/cognition.md#can-one-student-switch-between-three-actions-for-the-same-question) uses the independent catalog.
+
+| Model and budget per turn | Unfinished opening /144 | Searches /120 | Reading /24 | All three trials /24 | Both directions /12 |
+|---|---:|---:|---:|---:|---:|
+| 120B, 24 tokens | 0 | 20 | 15 | 0 | 0 |
+| 120B, 768 tokens | 0 | 117 | 24 | 22 | 11 |
+| Starting 2.69B, 24 tokens | 0 | 1 | 8 | 0 | 0 |
+| Starting 2.69B, 768 tokens | 91 | 0 | 3 | 0 | 0 |
+
+The 2.69B model lost all 117 of the teacher's longer-policy searches. It timed out on 91 opening turns and produced 18 invalid openings. Even on the 24 cases with everything supplied, it got only three right. The longer policy also changes the prompt and enables a work field. This comparison cannot isolate the effect of token count. The short tests can catch broken commands, but only the longer policy gave us complete teacher groups to conserve.
+
+## Can the student tell which record is missing?
+
+**The 2.69B student learned a pattern that helps start requests on the training layout. It still failed to use all three actions correctly.** We trained on the opening tokens of verified 120B demonstrations. The matched condition assigns the right token to each evidence state. The pooled control gives each state the same mixture of the three tokens for that question. Both use the same 14B predictions on the reasoning positions and the same search budget. We tested both with their own randomized block controls.
+
+Twelve check questions cover six exhibits in two comparison directions. These exhibits were withheld from the search for swaps, though the starting cut had seen them in other contexts. The [opening-token check](reports/cognition.md#can-a-block-exchange-learn-to-change-actions-with-evidence) uses the reloaded weights. Cost averages the negative log probability of the correct token. Lower is better. Both requires correct opening tokens for the two different lookups on the same question.
+
+| File | Exchanges | Cost | Verdict /12 | Database /12 | Web /12 | Both /12 | All three /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Starting cut | 0 | 2.5110 | 8 | 0 | 2 | 0 | 0 |
+| Matched | 9 | 1.1757 | 0 | 11 | 11 | 10 | 0 |
+| Matched random control | 9 | 1.8251 | 4 | 0 | 8 | 0 | 0 |
+| Pooled | 9 | 1.1025 | 1 | 12 | 8 | 8 | 1 |
+| Pooled random control | 24 | 1.6447 | 6 | 0 | 4 | 0 | 0 |
+
+**Both [predictions favoring matched supervision](ACTIVATIONS.md#can-a-block-exchange-learn-to-change-actions-with-evidence) failed.** Pooled supervision yielded a lower average cost and one complete triple. Five of the first eight proposed exchanges were identical. The gain in starting both requests could reflect existing behavior in the parent or a shortcut in the layout. Every file has the same parameter count and file size.
+
+At 24 tokens per turn, no file in this comparison completed a search on the first catalog. On the independent catalog, the matched edit completed four searches, its random control five, the pooled edit one and its random control one. The matched edit kept three of the 120B reference's 20 successes. Both gradient files lost the starting model's only successful search. Across the catalogs the matched file lost 24 of the starting model's 25 reading successes and the pooled file lost ten.
+
+## Why did the web requests fail?
+
+**The model could select a tool and still ask for the wrong record.** We [replayed the same 36 prompts](reports/cognition.md#did-the-student-count-cards-instead-of-identifying-the-missing-one) in the deployment runtime. For the matched file, opening-token correctness agreed with the internal check on every prompt. Ten of twelve database requests had the right argument. None of the twelve web requests did. On the pooled file, three opening scores changed across runtimes and three complete web requests were correct.
+
+The training layout had two cards when the relevant card was missing and three when it was present. Adding one irrelevant card to the missing-card case cut correct database openings from 11 to six with matched training and 12 to eight with pooled training. Removing a distractor from the web case reduced correct openings from 11 to nine and eight to three respectively. On the matched file, putting the relevant card last among two reduced web openings again, from nine to six. Card count and order influenced the result.
+
+On the [independent catalog](reports/cognition.md#does-an-irrelevant-observation-change-the-month-requested), 24 questions require the month printed on the supplied card. Compare asking the question alone with adding a real observation for an irrelevant month. Both versions require a web request for the same month.
+
+| Model | Correct without observation /24 | Correct with wrong observation /24 | Switched from right to irrelevant month |
+|---|---:|---:|---:|
+| 120B, 768 tokens | 24 | 24 | 0 |
+| Native 14B, 24 tokens | 24 | 24 | 0 |
+| Matched, 24 tokens | 11 | 4 | 7 |
+| Matched random, 24 tokens | 12 | 8 | 0 |
+| Pooled, 24 tokens | 7 | 12 | 0 |
+
+The matched file requested the irrelevant month in 19 of 24 cases, including all seven previously correct cases it lost. The [activation test](ACTIVATIONS.md#where-does-the-wrong-month-enter-the-request) supplies the common start of the request to isolate the choice of month. Success there would still require confirmation on autonomous searches.
 
 ## Did undoing one exchange repair the search decision?
 
