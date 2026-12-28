@@ -212,6 +212,7 @@ def order_followups(early_layouts, trimmed):
     import display_trial as display
     import down_lora
     import function_order
+    import gate_direction
     import gate_factorial
     import gate_trial
     import gate_width
@@ -478,6 +479,8 @@ def order_followups(early_layouts, trimmed):
                 arms = card_order_fit.arms(kind)
                 yield card_order_fit.job(kind)
                 yield from state_tools.jobs("direct", arms)
+                if kind == "intact":
+                    yield gate_direction.job()
                 parent = (
                     lift_cards.st.repair.LIFT
                     if kind == "intact"

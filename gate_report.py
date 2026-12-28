@@ -2,6 +2,7 @@
 
 from statistics import mean
 
+import gate_direction
 import gate_factorial
 import gate_trial as trial
 import gate_width
@@ -104,6 +105,7 @@ def report():
         lines.append("")
     lines += gate_width.report()
     lines += gate_factorial.report()
+    lines += gate_direction.report()
     for mode, limit in trial.t.MODE.items():
         lines += independent(mode, limit)
     return lines

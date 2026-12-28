@@ -363,16 +363,17 @@ def review():
     return [*lines, ""]
 
 
-def alignment(repeat=False):
+def alignment(repeat=False, *, data=None):
     import digit_align as a
 
     if not (a.REPEAT if repeat else a.DONE).exists():
         return []
-    data = a.checked(repeat)
+    if data is None:
+        data = a.checked(repeat)
     lines = [
         "## Can a fitted change to the incoming state replace the wider input?",
         "",
-        "This [weight test](ACTIVATIONS.md#can-we-learn-the-wider-input-at-layer-21) changes the gate and up matrices in layer 21, then runs all positions with the small model's own activations. The training examples are shared with the earlier probes. The 400 test questions are new. Each includes the calculation and earlier digits. Restoring one wider block adds 37,781,504 parameters including its adapter. These edits run in memory and have no standalone evaluation yet.",
+        "This [weight test](ACTIVATIONS.md#can-we-learn-the-wider-input-at-layer-21) changes the gate and up matrices in layer 21, then runs all positions with the small model's own activations. The training examples are shared with the earlier probes. The 400 test questions are new. Each includes the calculation and earlier digits. Restoring one wider block adds 37,781,504 parameters including its adapter. These scores use the weights in memory.",
         "",
         "State error divides the distance to the wider incoming state by its original value over all 400 cases. The same change to the input is used for both widths. A value below one means a closer match. Accuracy counts actual unrestricted last digits. The last column counts correct predictions if the model can only choose a digit.",
         "",
@@ -407,4 +408,55 @@ def alignment(repeat=False):
             "The [repeat](ACTIVATIONS.md#do-the-layer-21-interactions-repeat) uses 400 new questions, the original calibration data and the same layer, width choices, correction and shuffled control. Each example still includes the calculation and earlier answer digits."
         )
         return lines
-    return lines + alignment(True)
+    if not a.REPEAT.exists():
+        return lines
+    second = a.checked(True)
+    return lines + alignment(True, data=second) + alignment_groups(data, second)
+
+
+def alignment_gain(block, reference, metric):
+    return [
+        a[metric] - b[metric]
+        for a, b in zip(block["matched"]["full"], block[reference]["full"], strict=True)
+    ]
+
+
+def width_effect(data, reference, metric):
+    narrow, wide = (
+        alignment_gain(data[k], reference, metric) for k in ("small", "wide")
+    )
+    return [w - n for n, w in zip(narrow, wide, strict=True)]
+
+
+def alignment_groups(first, repeat):
+    lines = [
+        "### Does the width advantage repeat for both operations and lengths?",
+        "",
+        "This breakdown uses the same two panels and the same fitted correction. Narrow and Wide give the change in correct last digits after fitting, relative to the unaltered block at each width. The interaction subtracts the narrow gain from the wide gain. Pairs applies that subtraction to the number of two-question pairs solved in full. The last column uses a shuffled fit in place of the unaltered block as the reference for both widths. The supplied work and earlier digits are identical within a question.",
+        "",
+        "| Set | Operation | Depth | Narrow /100 | Wide /100 | Interaction /100 | Pairs /50 | Interaction vs shuffled /100 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    cells = [
+        (operation, depth)
+        for depth in f.DEPTHS[2:]
+        for operation in ("Subtract", "Add")
+    ]
+    for name, data in (("First", first), ("Repeat", repeat)):
+        for (op, depth), n, w, paired, shuffle in zip(
+            cells,
+            alignment_gain(data["small"], "unaltered", 0),
+            alignment_gain(data["wide"], "unaltered", 0),
+            width_effect(data, "unaltered", 1),
+            width_effect(data, "shuffled", 0),
+            strict=True,
+        ):
+            lines.append(
+                row(
+                    name,
+                    op,
+                    depth,
+                    *(f"{v:+d}" for v in (n, w, w - n, paired, shuffle)),
+                )
+            )
+    return [*lines, ""]

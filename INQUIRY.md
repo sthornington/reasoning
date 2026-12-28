@@ -4,6 +4,16 @@ We improved the 1.71B student's score from 52 to 162 complete answers out of 400
 
 In the [layer 21 experiment](INQUIRY.md#can-the-smaller-model-drive-the-wider-block-on-its-own), the same input adjustment helped the wider block much more than the narrow one. A separate [four-layer experiment](INQUIRY.md#can-we-repair-a-prediction-without-supplying-the-right-digit) added 82 correct digits on each of two sets at the same file size. **The unaided gain failed to replicate.** On 800 questions without the calculation, the teacher solved 800 and the student solved 15 after [reviewing its own answers](INQUIRY.md#can-the-model-improve-its-own-draft). The unrestricted edit lost ground on tool use.
 
+## Which internal effects have repeated?
+
+**The strongest evidence concerns two specific decisions.** We can change the preference for one tool over another by exchanging activations at layer 19. We can improve the final arithmetic digit by matching the input to a wider block at layer 21. These are results in related models. Neither test establishes that the surrounding weights are dispensable.
+
+| Question | What repeated | Limit |
+|---|---|---|
+| [Which card is relevant?](INQUIRY.md#which-parts-of-the-evidence-decision-repeat-across-widths) | In the 1.71B model trained on worked steps, swapping layer 19 had a larger effect than swapping layer 23 in 12 of 12 new exhibit pairs. | This measures the preference for the next tool. The effect was much smaller at 2.69B. |
+| [What makes the arithmetic edit work?](INQUIRY.md#can-the-smaller-model-drive-the-wider-block-on-its-own) | The same input correction helped the wider block more in eight of eight groups across two sets of 400 questions. | Earlier digits were supplied. The exported edit tied the original at 13 of 800 unaided answers. |
+| [Does the student verify an intermediate result?](reports/cognition.md#which-correct-answers-follow-an-incorrect-subtotal) | After we changed the supplied subtotal, the 1.75B and 2.69B students often passed that exact error through to the answer. | This test changes the supplied work. It does not show how either model produces its own subtotal. |
+
 ## What survives in the standalone model?
 
 **The exported correction helps with the final operation.** On 400 questions with [the calculation supplied](reports/cognition.md#how-far-can-we-remove-the-answer-prefix-in-the-standalone-runtime), the model has to generate the entire number and stop. This panel differs from the 400-question export check. All runs used local llama.cpp. All 1.75B files occupy 1,085,524,704 bytes including the adapter.
@@ -245,7 +255,9 @@ The fitted correction helped by 20 digits in the narrow block and 156 in the wid
 
 The wider block adds 37,781,504 parameters including the adapter, about 2.2% of the smaller base. We verified rollback after both tests and [reloaded the four exported files](reports/cognition.md#does-the-layer-21-repair-survive-export) into the same PyTorch evaluator.
 
-**The fitted block retained most of the gain after quantization.** Its score changed from 341 to 339 of 400 on reload. Complete pairs changed from 152 to 153 of 200. The wider block without a correction scored 160, encoding that block again scored 159, and shuffling the training matches scored 62. All four use the same size. We still need to check standalone generation without the reference work.
+**The width effect held in all eight [operation and length groups](reports/cognition.md#does-the-width-advantage-repeat-for-both-operations-and-lengths).** The wider block gained 25 to 46 more correct digits per 100 from the correction than the narrow block did. The extra benefit ranged from 20 to 36 complete pairs out of 50. These groups share one fitted correction and two question templates.
+
+**The fitted block retained most of the gain after quantization.** Its score changed from 341 to 339 of 400 on reload. Complete pairs changed from 152 to 153 of 200. The wider block without a correction scored 160, encoding that block again scored 159, and shuffling the training matches scored 62. All four use the same size. The [standalone test without the reference work](reports/cognition.md#can-the-exported-block-improve-unaided-answers) found no net gain over the 1.71B original.
 
 | Standalone student | Base parameters | Adapter parameters | Base bytes | Adapter bytes | Total bytes |
 |---|---:|---:|---:|---:|---:|
@@ -368,6 +380,17 @@ We [froze four layers selected on the 2.69B parent](reports/cognition.md#do-the-
 | 1.71B | +2.724 | +1.349 | +1.510 | +2.557 |
 
 **One layer change stood out.** Scanning each file separately on the original questions picked layers 17, 19, 20 and 24 for the wider worked model and all four 1.71B files. Compared with the original selection, only 19 replaced 23. [Including 19 in the swap](reports/cognition.md#what-happens-when-the-swap-includes-layer-19-instead-of-23) disrupted the distinction more in every group on the changed catalog and both orders of a fresh catalog in all four narrow files. The wider worked model showed a smaller, inconsistent difference. All four narrow files share a base, and reversing the cards reuses the same six groups. This comparison emerged after seeing the rankings. We designed a [new test of each layer alone and in combination](ACTIVATIONS.md#does-the-layer-19-effect-require-the-other-three-layers).
+
+**Layer 19 had a measurable effect on its own.** In the [confirmation test](reports/cognition.md#does-the-effect-of-layer-19-depend-on-swapping-three-other-layers) we held the question fixed and exchanged only the final input to a down projection between prompts with a matching or mismatched card. We used 36 new names in 12 subject pairs, each with its own distractor. We averaged the two orders within each pair. Positive drops mean the swap weakened the model's preference for the right tool.
+
+| Model trained on worked steps | Other layers exchanged | Drop at 19 | Drop at 23 | Difference | Pairs with larger drop at 19 |
+|---|---|---:|---:|---:|---:|
+| 1.71B | None | +0.994 | −0.121 | +1.115 | 12 / 12 |
+| 1.71B | 17, 20, 24 | +0.625 | −0.213 | +0.838 | 12 / 12 |
+| 2.69B | None | +0.255 | +0.169 | +0.085 | 9 / 12 |
+| 2.69B | 17, 20, 24 | +0.193 | +0.139 | +0.054 | 12 / 12 |
+
+The predicted difference with the three other layers exchanged was positive for both phrasings on the 1.71B student. Its 95% bootstrap interval across pairs was +0.663 to +1.016 log odds. Leaving the other layers alone increased the difference by 0.277. All four narrow files agreed on the sign of the difference for every pair in both conditions. They share the same base. The wider files varied, and the unadapted 2.69B cut reversed the comparison in 11 of 12 pairs with the other layers exchanged. A fixed ranking of the layers would miss that variation.
 
 **The stronger signal coexisted with poor execution.** On the separate 72-question catalog replay without an exhibit card, the 1.71B worked model began with eight correct catalog requests, eight premature web requests and [56 invalid replies](reports/cognition.md#where-does-the-first-command-fail-at-24-tokens). Invalid includes unknown names and months. The 2.69B worked model made 42 correct initial requests and had no invalid replies. Choosing a tool on a supplied-card probe tests only part of the job.
 

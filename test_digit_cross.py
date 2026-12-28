@@ -7,6 +7,27 @@ import digit_cross as c
 
 
 class Cross(unittest.TestCase):
+    def test_width_effect_uses_equal_references(self):
+        import digit_report as report
+
+        def block(a, b, s):
+            return {
+                key: {"full": [value] * 4}
+                for key, value in zip(
+                    ("unaltered", "matched", "shuffled"), (a, b, s), strict=True
+                )
+            }
+
+        data = {
+            "small": block((10, 1), (17, 2), (8, 0)),
+            "wide": block((20, 2), (48, 16), (7, 1)),
+        }
+        self.assertEqual(report.width_effect(data, "unaltered", 0), [21] * 4)
+        self.assertEqual(report.width_effect(data, "unaltered", 1), [13] * 4)
+        self.assertEqual(report.width_effect(data, "shuffled", 0), [32] * 4)
+        data["wide"]["matched"]["full"].pop()
+        self.assertRaises(ValueError, report.width_effect, data, "unaltered", 0)
+
     def test_repeated_interventions_share_only_calibration_with_earlier_sets(self):
         import digit_align as a
 

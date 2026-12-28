@@ -6450,7 +6450,7 @@ The columns from Exact through Missing are mutually exclusive. Format means both
 
 ## Can a fitted change to the incoming state replace the wider input?
 
-This [weight test](ACTIVATIONS.md#can-we-learn-the-wider-input-at-layer-21) changes the gate and up matrices in layer 21, then runs all positions with the small model's own activations. The training examples are shared with the earlier probes. The 400 test questions are new. Each includes the calculation and earlier digits. Restoring one wider block adds 37,781,504 parameters including its adapter. These edits run in memory and have no standalone evaluation yet.
+This [weight test](ACTIVATIONS.md#can-we-learn-the-wider-input-at-layer-21) changes the gate and up matrices in layer 21, then runs all positions with the small model's own activations. The training examples are shared with the earlier probes. The 400 test questions are new. Each includes the calculation and earlier digits. Restoring one wider block adds 37,781,504 parameters including its adapter. These scores use the weights in memory.
 
 State error divides the distance to the wider incoming state by its original value over all 400 cases. The same change to the input is used for both widths. A value below one means a closer match. Accuracy counts actual unrestricted last digits. The last column counts correct predictions if the model can only choose a digit.
 
@@ -6481,6 +6481,21 @@ State error divides the distance to the wider incoming state by its original val
 | 6,144 | shuffled | 0.628 | 58 | 9 | 60 |
 
 The correction changed the narrow block's score by +32 and the wide block's score by +181. The interaction was +149 correct digits on the accuracy scale.
+
+### Does the width advantage repeat for both operations and lengths?
+
+This breakdown uses the same two panels and the same fitted correction. Narrow and Wide give the change in correct last digits after fitting, relative to the unaltered block at each width. The interaction subtracts the narrow gain from the wide gain. Pairs applies that subtraction to the number of two-question pairs solved in full. The last column uses a shuffled fit in place of the unaltered block as the reference for both widths. The supplied work and earlier digits are identical within a question.
+
+| Set | Operation | Depth | Narrow /100 | Wide /100 | Interaction /100 | Pairs /50 | Interaction vs shuffled /100 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| First | Subtract | 4 | +8 | +47 | +39 | +32 | +65 |
+| First | Add | 4 | +1 | +35 | +34 | +22 | +43 |
+| First | Subtract | 6 | +3 | +41 | +38 | +26 | +55 |
+| First | Add | 6 | +8 | +33 | +25 | +20 | +33 |
+| Repeat | Subtract | 4 | +5 | +51 | +46 | +36 | +68 |
+| Repeat | Add | 4 | +7 | +41 | +34 | +24 | +42 |
+| Repeat | Subtract | 6 | +14 | +51 | +37 | +31 | +57 |
+| Repeat | Add | 6 | +6 | +38 | +32 | +21 | +48 |
 
 ## Does the layer 21 repair survive export?
 
@@ -6902,6 +6917,37 @@ Exploratory comparison for files where the two four-layer sets differed only at 
 | 1.71B, paired | +1.180 | 6 | +1.049 | 6 | +1.531 | 6 |
 | 1.71B, trained steps | +1.208 | 6 | +0.906 | 6 | +1.130 | 6 |
 | 1.71B, trained answers | +0.747 | 6 | +0.443 | 6 | +0.638 | 6 |
+
+### Does the effect of layer 19 depend on swapping three other layers?
+
+On [new exhibits](ACTIVATIONS.md#does-the-layer-19-effect-require-the-other-three-layers), average each pair over both card orders before counting it. Entries are drops in the signed margin relative to the same background. A positive gap means the layer 19 swap weakened the distinction more than the layer 23 swap. Extra measures how much more the joint swap reduced the margin than the sum of those two drops. Each model reuses the same twelve pairs.
+
+| File | Background swap | Drop 19 | Drop 23 | Gap | Positive /12 | Extra |
+|---|---|---:|---:|---:|---:|---:|
+| Layer 0 parent | None | +0.253 | +0.180 | +0.074 | 10 | -0.005 |
+| Layer 0 parent | 17, 20, 24 | +0.160 | +0.139 | +0.021 | 9 | -0.094 |
+| Cut | None | +0.093 | +0.026 | +0.067 | 9 | -0.003 |
+| Cut | 17, 20, 24 | -0.029 | +0.034 | -0.063 | 1 | -0.077 |
+| Worked steps | None | +0.255 | +0.169 | +0.085 | 9 | -0.010 |
+| Worked steps | 17, 20, 24 | +0.193 | +0.139 | +0.054 | 12 | -0.081 |
+| Answers only | None | +0.089 | +0.062 | +0.026 | 9 | +0.011 |
+| Answers only | 17, 20, 24 | +0.081 | -0.008 | +0.089 | 12 | -0.059 |
+| 1.71B unadapted | None | +1.635 | +0.102 | +1.534 | 12 | +0.053 |
+| 1.71B unadapted | 17, 20, 24 | +0.850 | -0.330 | +1.180 | 12 | +0.154 |
+| 1.71B, paired | None | +0.779 | +0.352 | +0.427 | 12 | -0.059 |
+| 1.71B, paired | 17, 20, 24 | +0.526 | -0.323 | +0.849 | 12 | +0.167 |
+| 1.71B, trained steps | None | +0.994 | -0.121 | +1.115 | 12 | +0.156 |
+| 1.71B, trained steps | 17, 20, 24 | +0.625 | -0.213 | +0.838 | 12 | +0.141 |
+| 1.71B, trained answers | None | +1.051 | -0.109 | +1.160 | 12 | +0.132 |
+| 1.71B, trained answers | 17, 20, 24 | +0.452 | -0.012 | +0.464 | 12 | +0.062 |
+
+The preselected comparison uses the 1.71B model trained on worked steps. A and B use different names and phrasings. The gap compares the drops at layer 19 and layer 23. The last row subtracts the gap with neither background intervention from the gap with layers 17, 20 and 24 exchanged. The 95% intervals resample six exhibit pairs within each wording, keeping both card orders and all swaps together. They describe variation across these examples only.
+
+| Background | Gap A | Gap B | Average | Lower | Upper |
+|---|---:|---:|---:|---:|---:|
+| None | +1.500 | +0.730 | +1.115 | +0.905 | +1.327 |
+| 17, 20, 24 | +1.184 | +0.492 | +0.838 | +0.663 | +1.016 |
+| Difference | -0.316 | -0.238 | -0.277 | -0.365 | -0.195 |
 
 ## Can the model choose between zero, one and two calls at 24 tokens?
 

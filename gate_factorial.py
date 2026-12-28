@@ -64,14 +64,18 @@ SWAPS = {
 }
 
 
-def prompts(name):
+def prompts(name, *, aliases=None, seed=SEED):
     index = PANELS.index(name)
     seen = set(h.FRESH) | set(h.e.task.TOPICS) | set(h.x.h.cards.TOPICS)
     seen |= set(h.c.trial.book.TOPICS) | set(h.c.trial.r.WORDS) | set(trial.book.TOPICS)
-    if len(set(NAMES)) != 36 or seen.intersection(NAMES):
+    if aliases is None:
+        aliases = NAMES
+    else:
+        seen.update(NAMES)
+    if len(aliases) != 36 or len(set(aliases)) != 36 or seen.intersection(aliases):
         raise ValueError("Alias collision")
-    rng = random.Random(SEED)
-    names = NAMES.copy()
+    rng = random.Random(seed)
+    names = list(aliases)
     rng.shuffle(names)
     names = names[:18] if index < 2 else names[18:]
     months = list(h.x.h.cards.MONTHS.values())
