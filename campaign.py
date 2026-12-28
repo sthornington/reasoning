@@ -228,6 +228,7 @@ def order_followups(early_layouts, trimmed):
     import evidence_live
     import evidence_scales
     import exchange_answers
+    import fresh_rank
     import function_order
     import gate_boundary
     import gate_direction
@@ -1046,8 +1047,14 @@ def order_followups(early_layouts, trimmed):
                             yield from work_repeat.trials((energy,))
                             yield transfer_exchange.job("middle")
                             yield from ranked_tools(energy)
+                            # Score frozen, unused instances before further searches.
+                            # Run the primary contrast first and interleave secondary
+                            # controls with the two other channel rankings.
+                            replication = list(fresh_rank.jobs())
+                            yield from replication[:5]
                             yield from ranked_file(fixed)
                             yield from ranked_file(repeated)
+                            yield from replication[5:]
                             for n in (24, 14):
                                 yield projection_gain.job(n)
                                 name = projection_gain.key(n)

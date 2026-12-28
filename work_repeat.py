@@ -49,18 +49,22 @@ FILES = (
 
 @lru_cache(maxsize=1)
 def panel():
-    pool = live.panel(SEED, "eval", dict.fromkeys(live.KINDS, 4))
+    return build_panel(SEED, ("BHP", "NVY"), "repeat")
+
+
+def build_panel(seed, labels, prefix):
+    pool = live.panel(seed, "eval", dict.fromkeys(live.KINDS, 4))
     pool.extend(
-        Case(f"{k}-{uid}", k, q, a) for k, uid, q, a in live.puzzles(SEED + 1, 8)
+        Case(f"{k}-{uid}", k, q, a) for k, uid, q, a in live.puzzles(seed + 1, 8)
     )
-    pool.extend(live.grids(SEED + 2))
+    pool.extend(live.grids(seed + 2))
     cases = []
     for kind in DOMAINS:
         selected = [q for q in pool if q.domain == kind][:16]
         if len(selected) != 16:
             raise ValueError("Missing category")
         cases.extend(
-            Case("repeat-" + q.uid, kind, q.prompt, q.answer) for q in selected
+            Case(prefix + "-" + q.uid, kind, q.prompt, q.answer) for q in selected
         )
     previous = {q.prompt for q in (*live.fresh(), *live.questions())}
     if (
@@ -71,10 +75,10 @@ def panel():
     for a, b in zip(cases[::2], cases[1::2], strict=True):
         if a.uid[:-1] != b.uid[:-1] or a.answer == b.answer:
             raise ValueError("Missing contrast")
-    rng = random.Random(SEED + 3)
+    rng = random.Random(seed + 3)
     games = [
         (keys, "".join(mapping), "".join(rng.sample("123", 3)))
-        for keys in ("BHP", "NVY")
+        for keys in labels
         for mapping in itertools.permutations("123")
     ]
     if {v[0] for v in games} & {v[0] for v in live.layouts()}:
@@ -82,7 +86,7 @@ def panel():
     return cases, games
 
 
-def tokenize():
+def tokenize(tasks=None):
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(
@@ -91,7 +95,7 @@ def tokenize():
         local_files_only=True,
     )
     live.pr.verified_inputs(tok)
-    ps = live.pr.prompts(*panel())
+    ps = live.pr.prompts(*(panel() if tasks is None else tasks))
     ids = live.pr.tokenize(tok, ps)["deliberating"]
     return {"digest": digest((ps, ids)), "ids": ids}
 
@@ -133,8 +137,8 @@ def checked(k):
     return summary(read(marker(k)), spec(k))
 
 
-def summary(data, cfg):
-    qs, games = panel()
+def summary(data, cfg, *, tasks=None):
+    qs, games = panel() if tasks is None else tasks
     hits, pairs, groups = live.check_panel(data, cfg, qs, games)
     solved = {key for key, ok in pairs.items() if ok}
     wins = {g["uid"] for g in data["games"] if g["correct"]}
@@ -331,7 +335,12 @@ def report():
         (z.t.BASE, (z.t.INTACT,)),
         (
             "delta-intact-full",
-            (z.t.INTACT, o.PARENTS["intact"], "work-intact-scale", "work-intact-rotate"),
+            (
+                z.t.INTACT,
+                o.PARENTS["intact"],
+                "work-intact-scale",
+                "work-intact-rotate",
+            ),
         ),
         ("work-cut-full", (o.PARENTS["cut"], "work-cut-scale", "work-cut-rotate")),
         ("local-cut-full", ("order-cut-mapped", "local-cut-scale", "local-cut-rotate")),

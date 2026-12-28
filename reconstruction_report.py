@@ -2,23 +2,12 @@
 
 import deletion_cost as d
 import exchange_answers as e
+import fresh_rank
 import paired_stream as pairs
 import writer_unaided as ua
 from followups import row
+from fresh_rank import names
 from width_study import read
-
-
-def names(width):
-    raw, matched, repack = d.controls(width)
-    return {
-        "Intact": e.z.t.INTACT,
-        "Block cut": d.r.pg.base(width),
-        "Earlier block fit": d.r.keys(width)[1],
-        "Block repack": repack,
-        "Matched block fit": matched,
-        "Individual repack": raw,
-        "Individual fit": d.key(width, "impact"),
-    }
 
 
 def small(k):
@@ -97,13 +86,21 @@ def contrasts(groups, results):
 def get(bench, panel, k):
     if panel == "premise":
         return small(k)
+    if panel == "fresh":
+        return bench.checked(k)
     return ua.summary(read(bench.marker(k)), bench.spec(k), panel)
 
 
 def report():
     sizes, comparisons, effects, details = [], [], [], []
-    panel_names = {"premise": "Premise", "main": "Main", "repeat": "Repeat"}
-    for panel, bench in {"premise": e, **ua.PANELS}.items():
+    costs = []
+    panel_names = {
+        "premise": "Premise",
+        "main": "Main",
+        "repeat": "Repeat",
+        "fresh": "Fresh",
+    }
+    for panel, bench in {"premise": e, **ua.PANELS, "fresh": fresh_rank}.items():
         if not bench.marker("teacher").exists():
             continue
         for n, label in d.t.WIDTHS.items():
@@ -118,6 +115,20 @@ def report():
             }
             groups, results = matched(ref, models)
             title = panel_names[panel]
+            if panel == "fresh":
+                for name, item in {"120B teacher": ref, **models}.items():
+                    costs.append(
+                        row(
+                            label,
+                            title,
+                            name,
+                            f"{item['tokens']:,}",
+                            f"{item['seconds']:,.1f}",
+                            f"{item['buffers']:,.1f}"
+                            if name != "120B teacher"
+                            else "–",
+                        )
+                    )
             for name, item in models.items():
                 wins = results[name]
                 game = "wins" in ref
@@ -175,7 +186,7 @@ def report():
         "",
         "The [two by two test](ACTIVATIONS.md#how-much-did-channel-selection-and-refitting-each-contribute) holds channel indices fixed within each selection when the output fit changes. The repacks encode the original surviving weights. The matched fits use identical damping and rounding. The earlier block fit differs in both details and serves as a preliminary comparison. The block cut preserves the original packed codes. Intact is the 3.22B parent for every target width.",
         "",
-        "Premise has 32 pairs. Main has 112 pairs and 24 games. Repeat has 56 pairs and 12 games. Each question and game turn permits 768 tokens. Kept counts pairs solved by both the teacher and the student. Other counts student successes on teacher misses. Games require a correct legal final answer. These are development panels.",
+        "The development panels are Premise with 32 pairs, Main with 112 pairs and 24 games, and Repeat with 56 pairs and 12 games. The [fresh test](ACTIVATIONS.md#will-the-channel-selection-advantage-repeat-on-new-questions) uses 56 new pairs and 12 games. Each question and game turn permits 768 tokens. Kept counts pairs solved by both the teacher and the student. Other counts student successes on teacher misses. Games require a correct legal final answer.",
         "",
         "| Width | Panel | File | Singles | Pairs | Teacher | Kept | Missed | Other | Games | Teacher games | Games kept |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -201,6 +212,15 @@ def report():
             "| Width | Panel | Selection, repacked | Selection, fitted | Fit, block | Fit, individual | Interaction | 95% interval |",
             "|---|---|---:|---:|---:|---:|---:|---:|",
             *effects,
+            "",
+        ]
+    if costs:
+        output += [
+            "Question tokens exclude games. Elapsed generation time includes all game moves. The 120B server uses a different runtime. Its memory figures are omitted because the client cannot measure server allocations.",
+            "",
+            "| Width | Panel | File | Question tokens | Batched seconds | Reported buffers (MiB) |",
+            "|---|---|---|---:|---:|---:|",
+            *costs,
             "",
         ]
     return output
