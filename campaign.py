@@ -735,15 +735,18 @@ def order_followups(early_layouts, trimmed):
                     yield from scales
                     yield work_cross.job("student", 2)
                     yield from writers(24)
-                    yield width_transfer.job("middle")
                     written = iter(layer_reserve.jobs(writer_distill.keys(24)))
                     yield next(written)
+                    yield width_transfer.job("middle")
                     # Measure stopping effects on each checkpoint before its repairs.
                     middle_generation = iter(stream_reason.jobs("middle"))
                     yield next(middle_generation)
                     yield next(middle_generation)
                     yield work_cross.job("middle", 1)
                     yield from written
+                    # Compare the same deployed files directly with their training teacher.
+                    repeat_writers = (packed_gain.base(24), *writer_distill.keys(24))
+                    yield from work_repeat.trials(repeat_writers)
                     yield writer_reference.job("dense", "repeat")
                     yield width_transfer.job("dense")
                     # Replicate scale fits after the 2.69B files face autonomous tests.
@@ -777,7 +780,9 @@ def order_followups(early_layouts, trimmed):
                     yield from dense_generation
                     yield from stream_stop.jobs("dense")
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))
-                    yield from work_repeat.trials(trajectory_cut.FILES)
+                    yield from work_repeat.trials(
+                        key for key in trajectory_cut.FILES if key not in repeat_writers
+                    )
                     for model in trajectory_cut.FILES:
                         yield independent.pop("independent-deliberating-" + model)
                     yield action_filter.job("intact")

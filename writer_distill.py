@@ -455,7 +455,7 @@ def report():
     import layer_reserve as z
     import work_repeat as r
 
-    metrics, tests, costs, gains = [], [], [], []
+    metrics, tests, costs, gains, tools = [], [], [], [], []
     for n in t.WIDTHS:
         if not marker(n).exists():
             continue
@@ -513,22 +513,56 @@ def report():
                         ),
                     )
                 )
-            if not edit:
-                continue
-            for title, done, get in (
-                ("Main", z.marker, z.checked),
-                ("Repeat", r.marker, r.checked),
-            ):
-                if all(done(key).exists() for key in ("teacher", ref, k)):
-                    values = [get(key) for key in ("teacher", ref, k)]
-                    sets = (
-                        [v[:3] for v in values]
-                        if title == "Main"
-                        else [
-                            [v[x] for x in ("pairs", "wins", "groups")] for v in values
-                        ]
+            for mode, budget in gate.t.MODE.items():
+                if not all(gate.marker(key, mode).exists() for key in ("teacher", k)):
+                    continue
+                teacher, student = (
+                    gate.checked(key, mode)[0] for key in ("teacher", k)
+                )
+                tools.append(
+                    row(
+                        label,
+                        budget,
+                        len(student["first"]),
+                        *(
+                            value
+                            for metric in ("minimal", "reading")
+                            for value in (
+                                len(student[metric]),
+                                len(teacher[metric] & student[metric]),
+                                len(teacher[metric] - student[metric]),
+                            )
+                        ),
                     )
-                    gains.append(row(title, label, *t.teacher_counts(*sets)))
+                )
+        guide, partner, small = keys(n)
+        for title, done, get in (
+            ("Main", z.marker, z.checked),
+            ("Repeat", r.marker, r.checked),
+        ):
+            records = {}
+            for key in ("teacher", ref, guide, partner, small):
+                if done(key).exists():
+                    v = get(key)
+                    records[key] = (
+                        v[:3]
+                        if title == "Main"
+                        else [v[x] for x in ("pairs", "wins", "groups")]
+                    )
+            for target, control in (
+                (guide, ref),
+                (guide, partner),
+                (guide, small),
+                (partner, ref),
+                (small, ref),
+            ):
+                if {"teacher", target, control} <= records.keys():
+                    changes = t.teacher_counts(
+                        records["teacher"], records[control], records[target]
+                    )
+                    gains.append(
+                        row(title, t.FILES[target], t.FILES[control], *changes)
+                    )
     lines = [
         "### Can a larger teacher repair the compressed writer?",
         "",
@@ -560,12 +594,21 @@ def report():
             *costs,
             "",
         ]
+    if tools:
+        lines += [
+            "The tool panel requires minimal complete actions. First measures a correct initial action. Kept and lost refer to successes by the 120B model with the same budget per turn. Reading supplies the evidence directly.",
+            "",
+            "| File | Budget | First /120 | Tools /120 | Kept | Lost | Read /24 | Kept | Lost |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *tools,
+            "",
+        ]
     if gains:
         lines += [
-            "Teacher successes gained or lost against each width's unedited file. The interval resamples teacher successes within skill.",
+            "Teacher successes gained or lost against the indicated reference. The interval resamples teacher successes within skill.",
             "",
-            "| Panel | File | Gained | Lost | Net | 95% interval | Games gained | Lost |",
-            "|---|---|---:|---:|---:|---:|---:|---:|",
+            "| Panel | File | Reference | Gained | Lost | Net | 95% interval | Games gained | Lost |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|",
             *gains,
             "",
         ]
