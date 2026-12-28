@@ -1065,27 +1065,37 @@ def order_followups(early_layouts, trimmed):
                             for name in continue_command.FILES:
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
+                            # Refitting just the four selected projections kept 21
+                            # teacher matches and completed 13 searches. Check both
+                            # broader reasoning sets before lower-priority controls.
+                            reverse = restore_web.FILES[-1]
+                            unfitted = restore_web.RAW
+                            yield from layer_reserve.jobs((reverse, unfitted))
+                            yield from work_repeat.trials((reverse, unfitted))
                             yield from command_starts.jobs(continue_command.FILES)
                             for name in continue_command.FILES:
                                 yield responses.pop("exchange-answer-" + name)
                             # The same channel identities kept 15 searches without
                             # the refit and zero with it under the short limit.
-                            unfitted = deletion_cost.key(24, "rawindividual")
                             yield from ranked_tools(energy)
                             yield from ranked_tools(unfitted)
+                            yield from ranked_tools(reverse)
                             yield transfer_exchange.job("middle")
                             # Score frozen, unused instances before further searches.
                             # Run the primary contrast first and interleave secondary
                             # controls with the two other channel rankings.
                             replication = list(fresh_rank.jobs())
                             yield from replication[:5]
-                            for name in (*restore_web.FILES, *continue_command.FILES):
+                            for name in (
+                                *restore_web.FILES[:-1],
+                                *continue_command.FILES,
+                            ):
                                 yield from ranked_tools(name)
                             yield from ranked_file(fixed)
                             yield from ranked_file(repeated)
                             yield from replication[5:]
-                            yield from layer_reserve.jobs(restore_web.FILES)
-                            yield from work_repeat.trials(restore_web.FILES)
+                            yield from layer_reserve.jobs(restore_web.FILES[:-1])
+                            yield from work_repeat.trials(restore_web.FILES[:-1])
                             yield from layer_reserve.jobs(continue_command.FILES)
                             yield from work_repeat.trials(continue_command.FILES)
                             for n in (24, 14):
@@ -1105,13 +1115,17 @@ def order_followups(early_layouts, trimmed):
                                 remaining = [
                                     k
                                     for k in deletion_cost.candidates(n)
-                                    if k not in (energy, deletion_cost.key(n, "recode"))
+                                    if k
+                                    not in (
+                                        energy,
+                                        unfitted,
+                                        deletion_cost.key(n, "recode"),
+                                    )
                                 ]
                                 yield from layer_reserve.jobs(remaining)
                                 yield from work_repeat.trials(remaining)
                                 for name in remaining:
-                                    if name != unfitted:
-                                        yield from ranked_tools(name)
+                                    yield from ranked_tools(name)
                             for n in (24, 14):
                                 yield from layer_reserve.jobs(
                                     (

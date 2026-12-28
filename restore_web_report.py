@@ -83,6 +83,31 @@ def paired(keys):
     ]
 
 
+def reverse_retention():
+    rows = []
+    reverse = w.FILES[-1]
+    for panel, bench in {"premise": e, **rr.ua.PANELS}.items():
+        if not bench.marker(reverse).exists():
+            continue
+        teacher = rr.get(bench, panel, "teacher")
+        trials = {
+            k: rr.get(bench, panel, k)
+            for k in (w.RAW, w.FIT, reverse)
+            if bench.marker(k).exists()
+        }
+        groups, hits = rr.matched(teacher, trials)
+        for k in (w.RAW, w.FIT):
+            if k in hits:
+                rows.append(
+                    row(
+                        panel.capitalize(),
+                        w.t.FILES[k],
+                        *rr.comparison(groups, hits[k], hits[reverse]),
+                    )
+                )
+    return rows
+
+
 def report():
     if not w.DONE.exists():
         return []
@@ -149,6 +174,12 @@ def report():
         "| File | Fit kept | File kept | Both | Gained | Lost | Net | 95% interval |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
         *paired(keys),
+        "",
+        "The reverse exchange fits only four layers. The next table compares it with both the unfitted and fully fitted files on the same teacher successes.",
+        "",
+        "| Panel | Baseline | Baseline kept | Four fitted | Both | Gained | Lost | Net | 95% interval |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *reverse_retention(),
         "",
         "The independent catalog has 120 searches and 24 reading controls. The first five counts describe the first action. Right counts correct first calls. Done requires a correct answer after the shortest valid sequence of calls. Both variants must succeed for a complete pair.",
         "",

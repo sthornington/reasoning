@@ -23,6 +23,7 @@ def report():
     import card_parity
     import command_margin_report
     import command_starts
+    import continue_report
     import contract_trial
     import cutoff_report
     import deletion_report
@@ -242,6 +243,7 @@ def report():
         + reconstruction_report.report()
         + restore_web_report.report()
         + command_starts.report()
+        + continue_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()

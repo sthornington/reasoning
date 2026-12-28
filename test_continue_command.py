@@ -5,10 +5,18 @@ import unittest
 import torch
 
 import continue_command as c
+import continue_report as cr
 import exchange_answers as e
 
 
 class ContinueWeb(unittest.TestCase):
+    def test_stop_and_separator_must_be_on_the_same_case(self):
+        record = {
+            "start": [True, False, True, True, True, False],
+            "space": [True, False, True, False, False, False],
+        }
+        self.assertEqual(cr.counts(record), [3, 2, 2, 1])
+
     def test_same_prompt_partial_and_complete(self):
         command = [*c.VERB, c.SPACE, 10, 11, 12, 13, 14, 15, 16]
         self.assertEqual(
