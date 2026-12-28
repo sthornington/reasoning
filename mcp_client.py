@@ -11,9 +11,9 @@ from mcp.client.stdio import stdio_client
 
 
 @asynccontextmanager
-async def connect():
+async def connect(*, python=None):
     params = StdioServerParameters(
-        command=sys.executable, args=[str(Path("research_mcp.py").resolve())]
+        command=python or sys.executable, args=[str(Path("research_mcp.py").resolve())]
     )
     async with stdio_client(params) as (rx, tx), ClientSession(rx, tx) as session:
         await session.initialize()

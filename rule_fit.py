@@ -208,14 +208,17 @@ def predict(engine, examples):
     return engine.model.lm_head(hidden[rows, positions]).float(), labels
 
 
-def train(engine, body, cfg, records, *, epochs=None):
+def train(engine, body, cfg, records, *, epochs=None, dimensions=(6144, dl.HIDDEN)):
     import torch
 
     torch.manual_seed(SEED)
-    width = body.layers[0].mlp.down_proj.in_features
-    if width != 6144:
+    if not cfg["layers"] or any(
+        (proj.in_features, proj.out_features) != dimensions
+        for proj in (body.layers[i].mlp.down_proj for i in cfg["layers"])
+    ):
         raise ValueError("Wrong physical recipient")
-    params = dl.init([range(width) for _ in cfg["layers"]], "cuda")
+    width, hidden = dimensions
+    params = dl.init([range(width) for _ in cfg["layers"]], "cuda", hidden=hidden)
     flat = [a for pair in params for a in pair]
     opt = torch.optim.AdamW(
         flat, lr=RATE, betas=(0.9, 0.98), weight_decay=0, fused=True

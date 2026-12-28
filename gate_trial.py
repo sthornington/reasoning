@@ -141,14 +141,14 @@ def spec(k, mode):
     }
 
 
-async def evaluate(engine, mode, items=None, *, cases=None):
+async def evaluate(engine, mode, items=None, *, cases=None, python=None):
     from mcp_client import connect
 
     if items is not None or mode not in t.MODE:
         raise ValueError("Wrong replay")
     cat = read(h.x.h.SNAPSHOT)
     inputs(cat)
-    async with connect() as call:
+    async with connect(python=python) as call:
         for name, month in book.MONTHS.items():
             if await call("peak_event", month=month) != cat[month]:
                 raise ValueError("Changed source")

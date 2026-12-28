@@ -312,6 +312,7 @@ def order_followups(early_layouts, trimmed):
     import restore_web
     import rule_blend
     import rule_choice
+    import rule_cross
     import rule_direct
     import rule_fit
     import rule_fresh
@@ -1395,6 +1396,7 @@ def order_followups(early_layouts, trimmed):
                                                         *rule_switch.NULL,
                                                     ):
                                                         yield transfer_trials.pop(name)
+                                                    yield rule_cross.job()
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST
                                                 )

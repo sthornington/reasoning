@@ -115,14 +115,14 @@ def spec(key):
     }
 
 
-def init(ids, device):
+def init(ids, device, *, hidden=HIDDEN):
     import torch
 
     params = []
     for indices in ids:
         a = torch.empty((RANK, len(indices)), device=device)
         torch.nn.init.kaiming_uniform_(a, a=math.sqrt(5))
-        b = torch.zeros((HIDDEN, RANK), device=device)
+        b = torch.zeros((hidden, RANK), device=device)
         params.append((torch.nn.Parameter(a), torch.nn.Parameter(b)))
     return params
 

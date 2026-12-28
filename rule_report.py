@@ -436,6 +436,7 @@ def deployments():
 def report():
     if not s.DONE.exists():
         return []
+    import rule_cross
     import rule_null
     import rule_reuse
     import rule_work
@@ -620,4 +621,10 @@ def report():
             *families,
             "",
         ]
-    return lines + rule_work.report() + rule_reuse.report() + rule_null.report()
+    return (
+        lines
+        + rule_work.report()
+        + rule_reuse.report()
+        + rule_null.report()
+        + rule_cross.report()
+    )
