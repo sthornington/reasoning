@@ -15416,6 +15416,8 @@ Each swap replaces only the final feed-forward output at the last prompt positio
 |---|---|---:|---:|---:|---:|---:|---:|
 | Unedited 14B | Fit | +2.757 | +6.161 | +6.005 | +2.815 | 12 | 12 |
 | Unedited 14B | Check | +3.147 | +6.416 | +6.232 | +3.254 | 12 | 12 |
+| Common gain | Fit | +0.020 | +2.771 | +2.722 | +0.297 | 12 | 12 |
+| Common gain | Check | +0.092 | +3.234 | +3.198 | +0.382 | 12 | 12 |
 
 Error is the mean absolute difference from the 14B contrast, measured per set. The other counts use the winning first token over the entire vocabulary. Verdict accepts either YES or NO on matching records. Four requires the right type on all four prompts. Missing requires a database request for the missing card. Stop requires a verdict after a lookup. Other counts openings outside those four action types. The [free response check](reports/cognition.md#can-the-file-give-the-entire-response-without-a-hint) requires the complete correct response.
 
@@ -15423,6 +15425,22 @@ Error is the mean absolute difference from the 14B contrast, measured per set. T
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Unedited 14B | Fit | +2.757 | 0.000 | 15 | 23 | 2 | 0 | 12 | 0 |
 | Unedited 14B | Check | +3.147 | 0.000 | 10 | 24 | 2 | 0 | 12 | 0 |
+| Common gain | Fit | +0.020 | 2.737 | 19 | 6 | 0 | 12 | 10 | 2 |
+| Common gain | Check | +0.092 | 3.055 | 19 | 7 | 0 | 12 | 11 | 0 |
+| 14B interaction | Fit | +1.530 | 1.319 | 12 | 22 | 2 | 11 | 10 | 2 |
+| 14B interaction | Check | +1.591 | 1.580 | 14 | 21 | 4 | 9 | 10 | 0 |
+| 14B mean | Fit | -0.005 | 2.763 | 3 | 19 | 0 | 12 | 10 | 2 |
+| 14B mean | Check | +0.074 | 3.073 | 1 | 19 | 0 | 10 | 11 | 0 |
+| 14B reversed | Fit | -1.691 | 4.448 | 0 | 10 | 0 | 12 | 10 | 2 |
+| 14B reversed | Check | -1.677 | 4.824 | 0 | 12 | 0 | 12 | 11 | 0 |
+
+The three exports start from Common gain and change four three-bit levels per output row of the last feed-forward projection. We target only the WEB opening with a leading space. Fit error sums squared deviations from each file’s own requested action logit changes on 96 prompts. Predicted holds the normalization divisor fixed. Reloaded includes normalization and rounding. Files have different targets, so compare the actual behavior separately.
+
+| File | Parameters | Bytes | Levels changed | Starting error | Predicted | Reloaded |
+|---|---:|---:|---:|---:|---:|---:|
+| 14B interaction | 2,386,197,504 | 1,413,442,464 | 12,288 | 193.458 | 40.796 | 46.583 |
+| 14B mean | 2,386,197,504 | 1,413,442,464 | 12,288 | 89.926 | 0.183 | 2.275 |
+| 14B reversed | 2,386,197,504 | 1,413,442,464 | 12,288 | 193.458 | 28.285 | 33.388 |
 
 ### Can the file give the entire response without a hint?
 
@@ -15452,6 +15470,12 @@ Each model generates up to 24 tokens with no reference prefix. We require the co
 | Card common | Check | 17 | 17 | 3 | 0 | 6 | 6 | 4 | 0 |
 | Card shuffled | Fit | 17 | 11 | 0 | 0 | 12 | 7 | 6 | 2 |
 | Card shuffled | Check | 14 | 10 | 0 | 0 | 11 | 6 | 4 | 0 |
+| 14B interaction | Fit | 12 | 22 | 2 | 0 | 12 | 7 | 6 | 2 |
+| 14B interaction | Check | 8 | 19 | 2 | 0 | 9 | 6 | 4 | 0 |
+| 14B mean | Fit | 5 | 19 | 0 | 0 | 12 | 7 | 6 | 2 |
+| 14B mean | Check | 0 | 17 | 0 | 0 | 11 | 6 | 4 | 0 |
+| 14B reversed | Fit | 0 | 11 | 0 | 0 | 12 | 7 | 6 | 1 |
+| 14B reversed | Check | 0 | 13 | 0 | 0 | 12 | 6 | 4 | 0 |
 
 These counts use the first complete word of each generated reply. The database request competes with the web request and both verdicts. Other includes unfinished responses and unrecognized openings. The command argument can still be wrong.
 
@@ -15501,6 +15525,18 @@ These counts use the first complete word of each generated reply. The database r
 | Card shuffled | Fit | Mismatch | 13 | 11 | 0 | 0 | 0 |
 | Card shuffled | Check | Match | 3 | 1 | 16 | 4 | 0 |
 | Card shuffled | Check | Mismatch | 14 | 10 | 0 | 0 | 0 |
+| 14B interaction | Fit | Match | 1 | 9 | 8 | 6 | 0 |
+| 14B interaction | Fit | Mismatch | 2 | 22 | 0 | 0 | 0 |
+| 14B interaction | Check | Match | 2 | 9 | 12 | 1 | 0 |
+| 14B interaction | Check | Mismatch | 4 | 20 | 0 | 0 | 0 |
+| 14B mean | Fit | Match | 0 | 19 | 1 | 4 | 0 |
+| 14B mean | Fit | Mismatch | 5 | 19 | 0 | 0 | 0 |
+| 14B mean | Check | Match | 0 | 24 | 0 | 0 | 0 |
+| 14B mean | Check | Mismatch | 6 | 18 | 0 | 0 | 0 |
+| 14B reversed | Fit | Match | 0 | 24 | 0 | 0 | 0 |
+| 14B reversed | Fit | Mismatch | 13 | 11 | 0 | 0 | 0 |
+| 14B reversed | Check | Match | 0 | 24 | 0 | 0 | 0 |
+| 14B reversed | Check | Mismatch | 10 | 14 | 0 | 0 | 0 |
 
 ### Where do the first independent requests go wrong?
 
@@ -15992,6 +16028,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Wide 2.69B | Read | 17 | 18 | 17 | 1 | – | – |
 | 24 | First | Narrow 2.08B | Search | 0 | 27 | 0 | 27 | – | – |
 | 24 | First | Narrow 2.08B | Read | 11 | 18 | 11 | 7 | – | – |
+| 24 | First | 14B interaction | Search | 0 | 27 | 0 | 27 | 9.6 | 3,251.2 |
+| 24 | First | 14B interaction | Read | 8 | 18 | 7 | 11 | 9.6 | 3,251.2 |
+| 24 | First | 14B mean | Search | 3 | 27 | 2 | 25 | 11.1 | 3,251.2 |
+| 24 | First | 14B mean | Read | 2 | 18 | 2 | 16 | 11.1 | 3,251.2 |
+| 24 | First | 14B reversed | Search | 0 | 27 | 0 | 27 | 10.2 | 3,251.2 |
+| 24 | First | 14B reversed | Read | 0 | 18 | 0 | 18 | 10.2 | 3,251.2 |
 | 24 | First | Matched residual 2.39B | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
 | 24 | First | Matched residual 2.39B | Read | 13 | 18 | 13 | 5 | 3.2 | 3,251.2 |
 | 24 | First | Local residual 2.39B | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
@@ -16084,6 +16126,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Wide 2.69B | Read | 15 | 15 | 12 | 3 | – | – |
 | 24 | Second | Narrow 2.08B | Search | 0 | 20 | 0 | 20 | – | – |
 | 24 | Second | Narrow 2.08B | Read | 4 | 15 | 4 | 11 | – | – |
+| 24 | Second | 14B interaction | Search | 12 | 20 | 5 | 15 | 11.8 | 3,251.2 |
+| 24 | Second | 14B interaction | Read | 11 | 15 | 7 | 8 | 11.8 | 3,251.2 |
+| 24 | Second | 14B mean | Search | 13 | 20 | 5 | 15 | 14.3 | 3,251.2 |
+| 24 | Second | 14B mean | Read | 1 | 15 | 0 | 15 | 14.3 | 3,251.2 |
+| 24 | Second | 14B reversed | Search | 11 | 20 | 4 | 16 | 14.7 | 3,251.2 |
+| 24 | Second | 14B reversed | Read | 0 | 15 | 0 | 15 | 14.7 | 3,251.2 |
 | 24 | Second | Matched residual 2.39B | Search | 0 | 20 | 0 | 20 | 4.1 | 3,251.2 |
 | 24 | Second | Matched residual 2.39B | Read | 9 | 15 | 8 | 7 | 4.1 | 3,251.2 |
 | 24 | Second | Local residual 2.39B | Search | 0 | 20 | 0 | 20 | 4.7 | 3,251.2 |
@@ -16170,6 +16218,9 @@ For the direct weight edits, the next three columns count successful searches by
 | Tokens | Catalog | File | Database only | Web only | Both sources | Pairs | Shared pairs |
 |---:|---|---|---:|---:|---:|---:|---:|
 | 24 | First | 120B teacher | 0 | 0 | 27 | 9 | 9 |
+| 24 | First | 14B interaction | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | 14B mean | 0 | 0 | 3 | 0 | 0 |
+| 24 | First | 14B reversed | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 |
@@ -16198,6 +16249,9 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Decision 2.69B | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Earlier 2.69B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | 120B teacher | 0 | 18 | 2 | 5 | 5 |
+| 24 | Second | 14B interaction | 0 | 12 | 0 | 1 | 0 |
+| 24 | Second | 14B mean | 0 | 13 | 0 | 1 | 0 |
+| 24 | Second | 14B reversed | 0 | 11 | 0 | 1 | 0 |
 | 24 | Second | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 |
@@ -16230,6 +16284,9 @@ The first four action columns cover 24 second-catalog cases with the right card 
 
 | Tokens | File | Web | Right month | Answer | Other | Unrelated month web | Supplied web |
 |---:|---|---:|---:|---:|---:|---:|---:|
+| 24 | 14B interaction | 22 | 18 | 0 | 2 | 24 | 6 |
+| 24 | 14B mean | 20 | 18 | 0 | 4 | 23 | 22 |
+| 24 | 14B reversed | 19 | 17 | 0 | 5 | 23 | 24 |
 | 24 | Matched residual 2.39B | 0 | 0 | 23 | 1 | 0 | 0 |
 | 24 | Local residual 2.39B | 0 | 0 | 21 | 3 | 0 | 0 |
 | 24 | Rotated residual 2.39B | 0 | 0 | 23 | 1 | 0 | 0 |
@@ -16303,6 +16360,9 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 14B interaction | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
+| 24 | 14B mean | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
+| 24 | 14B reversed | 17 | 14 | 1 | 0 | 15 | 1 | 15 | 9 | 4 |
 
 We matched 24 requests for the same card by adding one observation from an unrelated month. Removing that line must restore the original prompt exactly. Both prompts require the same valid WEB command. Lost and gained count changes in correct initial requests. Of the losses, Answered counts immediate verdicts. Copied counts those verdicts that used the requested card number and the unrelated observation's value. These figures are diagnostic and carry no search credit.
 
@@ -16336,6 +16396,9 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 14B interaction | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
+| 24 | 14B mean | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
+| 24 | 14B reversed | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
 
 The next table follows those extra-observation prompts after a correct request. Copied requires both the requested card number and the newly returned value. Correct includes the verdict. More lookups fail the shortest-search test.
@@ -16370,11 +16433,20 @@ The next table follows those extra-observation prompts after a correct request. 
 | 24 | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 14B interaction | 20 | 5 | 13 | 4 | 3 | 0 | 3 | 2 | 0 |
+| 24 | 14B mean | 20 | 5 | 11 | 5 | 4 | 0 | 4 | 3 | 0 |
+| 24 | 14B reversed | 20 | 5 | 12 | 5 | 3 | 0 | 3 | 2 | 0 |
 
 For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | 14B interaction | Common gain | 27 | 0 | 0 | 7 | 20 |
+| 24 | First | Search | 14B interaction | 14B mean | 27 | 0 | 0 | 2 | 25 |
+| 24 | First | Search | 14B interaction | 14B reversed | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | 14B interaction | Uniform individual | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | 14B mean | Common gain | 27 | 2 | 0 | 5 | 20 |
+| 24 | First | Search | 14B reversed | Common gain | 27 | 0 | 0 | 7 | 20 |
 | 24 | First | Search | Matched residual 2.39B | Local residual 2.39B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Matched residual 2.39B | Rotated residual 2.39B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Matched residual 2.39B | Uniform joint | 27 | 0 | 0 | 0 | 27 |
@@ -16448,6 +16520,12 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | 14B interaction | Common gain | 18 | 7 | 0 | 0 | 11 |
+| 24 | First | Read | 14B interaction | 14B mean | 18 | 2 | 5 | 0 | 11 |
+| 24 | First | Read | 14B interaction | 14B reversed | 18 | 0 | 7 | 0 | 11 |
+| 24 | First | Read | 14B interaction | Uniform individual | 18 | 5 | 2 | 9 | 2 |
+| 24 | First | Read | 14B mean | Common gain | 18 | 2 | 0 | 5 | 11 |
+| 24 | First | Read | 14B reversed | Common gain | 18 | 0 | 0 | 7 | 11 |
 | 24 | First | Read | Matched residual 2.39B | Local residual 2.39B | 18 | 11 | 2 | 2 | 3 |
 | 24 | First | Read | Matched residual 2.39B | Rotated residual 2.39B | 18 | 11 | 2 | 1 | 4 |
 | 24 | First | Read | Matched residual 2.39B | Uniform joint | 18 | 11 | 2 | 0 | 5 |
@@ -16521,6 +16599,12 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | 14B interaction | Common gain | 20 | 4 | 1 | 0 | 15 |
+| 24 | Second | Search | 14B interaction | 14B mean | 20 | 5 | 0 | 0 | 15 |
+| 24 | Second | Search | 14B interaction | 14B reversed | 20 | 4 | 1 | 0 | 15 |
+| 24 | Second | Search | 14B interaction | Uniform individual | 20 | 0 | 5 | 0 | 15 |
+| 24 | Second | Search | 14B mean | Common gain | 20 | 4 | 1 | 0 | 15 |
+| 24 | Second | Search | 14B reversed | Common gain | 20 | 4 | 0 | 0 | 16 |
 | 24 | Second | Search | Matched residual 2.39B | Local residual 2.39B | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Matched residual 2.39B | Rotated residual 2.39B | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Matched residual 2.39B | Uniform joint | 20 | 0 | 0 | 0 | 20 |
@@ -16594,6 +16678,12 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | 14B interaction | Common gain | 15 | 7 | 0 | 2 | 6 |
+| 24 | Second | Read | 14B interaction | 14B mean | 15 | 0 | 7 | 0 | 8 |
+| 24 | Second | Read | 14B interaction | 14B reversed | 15 | 0 | 7 | 0 | 8 |
+| 24 | Second | Read | 14B interaction | Uniform individual | 15 | 3 | 4 | 7 | 1 |
+| 24 | Second | Read | 14B mean | Common gain | 15 | 0 | 0 | 9 | 6 |
+| 24 | Second | Read | 14B reversed | Common gain | 15 | 0 | 0 | 9 | 6 |
 | 24 | Second | Read | Matched residual 2.39B | Local residual 2.39B | 15 | 8 | 0 | 1 | 6 |
 | 24 | Second | Read | Matched residual 2.39B | Rotated residual 2.39B | 15 | 8 | 0 | 1 | 6 |
 | 24 | Second | Read | Matched residual 2.39B | Uniform joint | 15 | 8 | 0 | 2 | 5 |
@@ -16667,6 +16757,20 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Read | Selected | Opposite | 15 | 7 | 3 | 2 | 3 |
 | 24 | Second | Read | Selected | Local change | 15 | 10 | 0 | 3 | 2 |
 | 24 | Second | Read | No refit | Selected | 15 | 8 | 3 | 2 | 2 |
+
+### Can the same student refresh a stale record and accept the current one?
+
+On the independent catalog each of 24 questions has two versions with the same exhibit and cards. Call counts the right initial WEB request on the stale version. Stale also requires a correct grounded answer without extra calls. Unneeded counts WEB openings on the current version. Current requires a correct answer without searching. Both requires Stale and Current on the very same question. Both ways requires this for both comparison directions on a single exhibit. Kept and Missed count the teacher’s Both successes under the same budget. Added and Lost compare all Both successes to Common gain.
+
+| Tokens | File | Call | Stale | Unneeded | Current | Both /24 | Both ways /12 | Kept | Missed | Added | Lost |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 6 | 5 | 2 | 15 | 5 | 1 | 5 | 0 | – | – |
+| 24 | Unedited 14B | 24 | 19 | 5 | 14 | 12 | 2 | 3 | 2 | – | – |
+| 24 | Common gain | 14 | 1 | 6 | 12 | 1 | 0 | 0 | 5 | – | – |
+| 24 | 14B interaction | 20 | 2 | 6 | 11 | 2 | 0 | 0 | 5 | 1 | 0 |
+| 24 | 14B mean | 20 | 3 | 22 | 1 | 0 | 0 | 0 | 5 | 0 | 1 |
+| 24 | 14B reversed | 20 | 2 | 24 | 0 | 0 | 0 | 0 | 5 | 0 | 1 |
+| 768 | 120B teacher | 24 | 24 | 0 | 24 | 24 | 12 | 24 | 0 | – | – |
 
 ### Does the projection repair transfer to separate students?
 

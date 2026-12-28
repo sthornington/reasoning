@@ -259,6 +259,8 @@ def responses():
 
 
 def report():
+    import record_return
+
     if not e.MAP.exists():
         return []
     data = e.checked()
@@ -278,5 +280,6 @@ def report():
         *(gains(gain.checked()) if gain.DONE.exists() else []),
         *(routed(routes.checked()) if routes.DONE.exists() else []),
         *transfer(),
+        *record_return.report(),
         *responses(),
     ]

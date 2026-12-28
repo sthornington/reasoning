@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-The 14B model requested the right month in 24 of 24 stale-record checks. It also requested a measurement unnecessarily in 15 of 24 checks where the right observation was already present. We are testing whether a 2.39B model can learn the difference while keeping its existing reading decisions.
+The 2.39B model learned part of the 14B model’s response to stale evidence. It made 20 correct initial requests instead of 14 on 24 questions. Across both catalogs it completed only 12 of 192 searches, down from 26. We rejected this edit.
+
+The [transfer results](INQUIRY.md#did-the-239b-model-learn-when-to-refresh-a-record) distinguish a useful first call from a completed task. We found a similar response to activation swaps in both models.
 
 The [14B intervention](INQUIRY.md#when-does-the-14b-model-refresh-the-record) compares the same question with a current or stale record. A separate [physical compression experiment](INQUIRY.md#can-later-cuts-correct-earlier-errors) compares three choices of surviving weights at the same file size.
 
@@ -1041,6 +1043,44 @@ The 14B model retained 18 of the short teacher's 20 searches, all five complete 
 We measured how much the 14B model's preference for WEB over the best competing action rose when the measurement went stale. With no intervention the increase averaged 2.76 logits on the first group and 3.15 on the check group. On the check group we [exchanged the final feed-forward output](reports/cognition.md#can-the-final-projection-learn-the-14b-search-decision) at the last prompt token. An exchange with the other requested name raised that contrast to 6.42. An exchange with the other observation raised it to 6.23. Both interventions increased the contrast in all twelve sets in each group. An exchange changing both inputs kept the relevance of the record fixed and yielded 3.25 on the check group.
 
 The swap measures a change in relative scores. The [free responses](reports/cognition.md#can-the-file-give-the-entire-response-without-a-hint) show the 14B model's limitations. We [froze a test](ACTIVATIONS.md#can-a-14b-decision-about-stale-evidence-transfer-to-the-239b-file) that transfers only the change in preference to the final projection of the 2.39B model. Its targets preserve the smaller model's existing action scores on matching records, missing cards, post-lookup decisions and puzzle controls.
+
+### Did the 2.39B model learn when to refresh a record?
+
+**Partly. It became better at asking for a missing observation and often kept asking after it arrived.** The new file changes 12,288 three-bit weights in the final feed-forward projection. It has the same 2,386,197,504 parameters and 1,413,442,464 bytes as Common gain. It runs independently of the 14B model. We rejected it as a replacement.
+
+We found a recurring pattern across the two model sizes. In each of the 12 check sets, changing only the name or only the record used to supply the last feed-forward output increased the contrast between a stale and a current record. Changing both at once had a much smaller average effect. The [intervention table](reports/cognition.md#can-the-final-projection-learn-the-14b-search-decision) uses the strongest competing request or verdict as the alternative to WEB.
+
+| Model | Check contrast | Swap name | Swap record | Swap both |
+|---|---:|---:|---:|---:|
+| Unedited 14B | 3.15 | 6.42 | 6.23 | 3.25 |
+| Common gain 2.39B | 0.09 | 3.23 | 3.20 | 0.38 |
+
+We fit the 2.39B model to the 14B change in preference on six training exhibits. For the same editing budget, the controls applied the average shift across all four cases or applied the requested changes to matching records instead. The check exhibits were separate. All model files passed reload and rollback checks.
+
+| 2.39B file | Check contrast | Correct requests /24 | Correct verdicts /24 | Complete sets /12 |
+|---|---:|---:|---:|---:|
+| Common gain | 0.09 | 6 | 13 | 0 |
+| 14B interaction | 1.59 | 19 | 8 | 2 |
+| Mean shift | 0.07 | 17 | 0 | 0 |
+| Reversed | −1.68 | 13 | 0 | 0 |
+
+This is evidence that the direction of the edit matters on these prompts. All three edits used known evidence states. These comparisons leave open whether a simpler rule using just those labels could have worked as well.
+
+**The [independent catalog](reports/cognition.md#can-the-same-student-refresh-a-stale-record-and-accept-the-current-one) showed how often the improvement survived a second turn.** Each of 24 questions appeared once with the wrong observation and once with the right one. Both requires solving the same question in both conditions. The longer teacher run allowed deliberation and changed the prompt.
+
+| Model | Right first request | Finished stale case | Read current record | Both /24 |
+|---|---:|---:|---:|---:|
+| 120B at 768 tokens | 24 | 24 | 24 | 24 |
+| 120B at 24 tokens | 6 | 5 | 15 | 5 |
+| 14B at 24 tokens | 24 | 19 | 14 | 12 |
+| Common gain at 24 tokens | 14 | 1 | 12 | 1 |
+| 14B interaction at 24 tokens | 20 | 2 | 11 | 2 |
+| Mean shift at 24 tokens | 20 | 3 | 1 | 0 |
+| Reversed at 24 tokens | 20 | 2 | 0 | 0 |
+
+The interaction edit kept ten of the original twelve current-record answers, lost two and added one. On 13 of its 20 correct first requests it made further calls. Nine of 24 stale cases used all three turns for WEB commands. The two successes on both versions shared none of the short teacher's five paired successes. No 2.39B variant solved both versions under both comparison directions on even one exhibit.
+
+Across [both catalogs](reports/cognition.md#can-the-smaller-physical-files-still-use-tools), the interaction edit lost seven of the 11 searches the starting file shared with the short teacher and gained one. It retained five of 47 teacher searches overall and 14 of 33 teacher reading cases. The starting file retained 11 and 16 respectively. The edited file took 21.4 seconds in batches excluding loading and used 3,251.2 MiB of server buffers. The [follow-up](ACTIVATIONS.md#can-the-weight-edit-learn-when-to-stop-searching) tests the decision to stop after the right measurement arrives.
 
 ### Can we keep just two of the four layer updates?
 

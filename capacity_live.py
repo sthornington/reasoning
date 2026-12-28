@@ -29,7 +29,11 @@ def marker(k, task):
 def config(k, task):
     """Share ancestor verification within one check and repeat it after inference."""
     marker(k, task)
-    if k in m.RECORD:
+    if k in m.RETURN:
+        import record_return
+
+        info = record_return.checked()["files"][k]
+    elif k in m.RECORD:
         import record_transfer
 
         info = record_transfer.checked()["files"][k]
@@ -231,6 +235,10 @@ def jobs(task, files=m.FILES):
 
     for k in files:
         source = m.DONE
+        if k in m.RETURN:
+            import record_return
+
+            source = record_return.DONE
         if k in m.RECORD:
             import record_transfer
 

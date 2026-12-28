@@ -19,6 +19,7 @@ import evidence_weight as ew
 import gain_routes as routes
 import puzzle_errors
 import reconstruction_report as rec
+import record_return as returned
 import record_transfer as trans
 from followups import row
 
@@ -33,6 +34,9 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    returned.STOP: (trans.PARENT, trans.MATCH, returned.FLAT, returned.STAY),
+    returned.FLAT: (trans.PARENT, trans.MATCH),
+    returned.STAY: (trans.PARENT, trans.MATCH),
     trans.MATCH: (trans.PARENT, trans.OFFSET, trans.REVERSE, joint.BASE),
     trans.OFFSET: (trans.PARENT,),
     trans.REVERSE: (trans.PARENT,),
@@ -1392,10 +1396,12 @@ def after_web(scores, rows, teacher, panel, catalog, condition="card"):
 
 
 def tools():
+    import record_pairs
     from rule_retention import first_actions
 
     rows, actions, compared, paired = [], [], [], []
     next_turn, unrelated, distracted = [], [], []
+    records = []
     for mode, limit in c.TOOLS.items():
         present = any(c.marker(k, mode).exists() for k in m.ALL)
         if not present and not g.marker("teacher", mode).exists():
@@ -1411,10 +1417,16 @@ def tools():
             )
         )
         if not present:
+            records.extend(
+                record_pairs.compare(mode, limit, panel, (target, log["rows"]), {})
+            )
             continue
         deployments = {
             k: c.checked(k, mode) for k in m.ALL if c.marker(k, mode).exists()
         }
+        records.extend(
+            record_pairs.compare(mode, limit, panel, (target, log["rows"]), deployments)
+        )
         for key, source, metric in (("first", g.t, "tools"), ("second", g, "minimal")):
             panel = g.t.task.panel() if key == "first" else g.panel()
             required = {q["condition"]: q["need"] for q in panel}
@@ -1431,6 +1443,7 @@ def tools():
                     *m.TIMING,
                     *m.FEEDBACK,
                     *m.RECORD,
+                    *m.RETURN,
                 ):
                     if trial in deployments:
                         scores, doc = deployments[trial]
@@ -1499,6 +1512,7 @@ def tools():
                     *m.TIMING,
                     *m.FEEDBACK,
                     *m.RECORD,
+                    *m.RETURN,
                 ):
                     paired.append(
                         row(
@@ -1584,6 +1598,7 @@ def tools():
             if compared
             else []
         ),
+        *record_pairs.report(records),
     ]
 
 

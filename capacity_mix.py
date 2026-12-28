@@ -86,7 +86,13 @@ RECORD = {
     "record-offset": "14B mean",
     "record-reverse": "14B reversed",
 }
+RETURN = {
+    "record-stop": "After lookup",
+    "record-flat": "Mean after lookup",
+    "record-stay": "Preserve after lookup",
+}
 ALL = {
+    **RETURN,
     **RECORD,
     **FEEDBACK,
     **ROUTES,

@@ -171,7 +171,7 @@ def objective(values, tokens):
     return wanted
 
 
-def execute(engine, gg, cfg, donor):
+def execute(engine, gg, cfg, donor, *, extra=None):
     import torch
 
     import code_fit as codec
@@ -180,7 +180,13 @@ def execute(engine, gg, cfg, donor):
     norm = body.norm.weight
     original = norm.clone()
     ids, panels = d.inputs(engine)
-    before = d.capture(body, panels[0])
+    extended = panels
+    if extra is not None:
+        extended = [
+            [*pair, more]
+            for pair, more in zip(panels, extra.batches(engine.tok), strict=True)
+        ]
+    before = d.capture(body, extended[0])
     reader = gg.GGUFReader(str(m.path(PARENT)))
     gain = torch.from_numpy(g.norm_tensor(reader).data.ravel().copy()).to(norm)
     tensor = next(v for v in reader.tensors if v.name == m.f.o.names(SITE)[2])
@@ -198,17 +204,21 @@ def execute(engine, gg, cfg, donor):
             weight = body.layers[SITE].mlp.down_proj.weight
             if not torch.equal((levels * step).bfloat16().to(weight), weight):
                 raise ValueError("Final projection mismatch")
-            fit, x, w, head, tokens = design(engine, ids, panels[0])
-            base = d.measure(engine, ids, fit)
+            fit, x, w, head, tokens = design(engine, ids, extended[0])
+            base = d.measure(engine, ids, fit[: e.COUNT])
             shifts = targets(donor["panels"][0]["contrast"], base["contrast"])
+            goals = {k: objective(values, tokens) for k, values in shifts.items()}
+            if extra is not None:
+                goals = extra.objectives(
+                    goals[MATCH], fit[e.COUNT :].float().cpu() @ head.T, ids
+                )
             frozen = {}
-            for k, values in shifts.items():
-                y = objective(values, tokens)
+            for k, y in goals.items():
                 cols, signs, loss = pursue(x, w, levels, step, y)
                 frozen[k] = (raw, levels, step, cols, signs)
                 metrics[k] = loss
                 print("Frozen", k, loss, flush=True)
-            clean = [fit, d.capture(body, panels[1])]
+            clean = [fit, d.capture(body, extended[1])]
             parent = [d.probe(engine, ids, v) for v in panels]
             results[PARENT] = parent
             with trained_order.source_snapshot():
@@ -220,7 +230,7 @@ def execute(engine, gg, cfg, donor):
             for k, entry in frozen.items():
                 planned = codes.proposed(entry, COUNT)[1].to(weight)
                 with codes.apply(body, {SITE: planned}):
-                    expected = [d.capture(body, v) for v in panels]
+                    expected = [d.capture(body, v) for v in extended]
                 codes.export(gg, reader, k, [SITE], {SITE: entry}, COUNT, source=PARENT)
                 reloaded = m.decode(gg, k)
                 if not torch.equal(reloaded[SITE][2], planned):
@@ -229,33 +239,31 @@ def execute(engine, gg, cfg, donor):
                     e.t.core.restore(engine, reloaded)
                     if any(
                         not torch.equal(a, d.capture(body, b))
-                        for a, b in zip(expected, panels, strict=True)
+                        for a, b in zip(expected, extended, strict=True)
                     ):
                         raise ValueError("Incorrect file replay")
-                results[k] = [d.measure(engine, ids, v) for v in expected]
+                results[k] = [d.measure(engine, ids, v[: e.COUNT]) for v in expected]
                 actual = (expected[0].float().cpu() - fit.float().cpu()) @ head.T
-                metrics[k].append(
-                    float((actual - objective(shifts[k], tokens)).square().sum())
-                )
+                metrics[k].append(float((actual - goals[k]).square().sum()))
                 if any(
                     not torch.equal(a, d.capture(body, b))
-                    for a, b in zip(clean, panels, strict=True)
+                    for a, b in zip(clean, extended, strict=True)
                 ):
                     raise ValueError("Edit rollback failed")
                 files[k] = {**cfg["source"], "sha256": m.checksum(m.path(k))}
                 print(k, metrics[k], flush=True)
     finally:
         norm.copy_(original)
-    if not torch.equal(before, d.capture(body, panels[0])):
+    if not torch.equal(before, d.capture(body, extended[0])):
         raise ValueError("Initial file rollback failed")
     return {"files": files, "errors": metrics, "panels": results}
 
 
-def validate(cfg, data):
+def validate(cfg, data, *, files_expected=m.RECORD):
     files = data["files"]
     ref = cfg["source"]
     if (
-        set(files) != set(m.RECORD)
+        set(files) != set(files_expected)
         or set(data["errors"]) != set(files)
         or set(data["panels"]) != {PARENT, *files}
         or len({v["sha256"] for v in [ref, *files.values()]}) != len(files) + 1
@@ -293,25 +301,29 @@ def job():
     )
 
 
-def run():
+def run(*, extra=None):
     import torch
 
     import card_focus
 
     torch.set_num_threads(1)
-    cfg = config()
+    spec = config if extra is None else extra.config
+    cfg = spec()
     if m.checksum(m.path(PARENT)) != cfg["source"]["sha256"]:
         raise ValueError("Missing original file")
     with torch.no_grad(), card_focus.deployed(e.t.b.SOURCE) as (engine, gg):
-        data = execute(engine, gg, cfg, d.checked())
-    if config() != cfg or any(
+        data = execute(engine, gg, cfg, d.checked(), extra=extra)
+    if spec() != cfg or any(
         m.checksum(m.path(k)) != v["sha256"]
         for k, v in {PARENT: cfg["source"], **data["files"]}.items()
     ):
         raise ValueError("Changed student")
-    validate(cfg, data)
-    write(DONE, {"config": cfg, "data": data, "digest": digest(data)})
-    checked()
+    (validate if extra is None else extra.validate)(cfg, data)
+    write(
+        DONE if extra is None else extra.DONE,
+        {"config": cfg, "data": data, "digest": digest(data)},
+    )
+    (checked if extra is None else extra.checked)()
 
 
 if __name__ == "__main__":

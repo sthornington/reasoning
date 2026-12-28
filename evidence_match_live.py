@@ -10,7 +10,7 @@ from width_study import read
 
 m, e = w.m, w.e
 PREVIOUS = (*w.FREE, *m.GAIN, *m.ROUTES)
-ALL = (*PREVIOUS, *m.RECORD)
+ALL = (*PREVIOUS, *m.RECORD, *m.RETURN)
 
 
 def marker(k):

@@ -74,5 +74,5 @@ class FinalNorm(unittest.TestCase):
                 self.assertIn(g.DONE, job.requires)
                 self.assertGreater(plan.index(job), start)
         self.assertEqual(
-            set(live.ALL), {*g.w.FREE, *g.m.GAIN, *g.m.ROUTES, *g.m.RECORD}
+            set(live.ALL), {*g.w.FREE, *g.m.GAIN, *g.m.ROUTES, *g.m.RECORD, *g.m.RETURN}
         )

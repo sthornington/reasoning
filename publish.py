@@ -675,6 +675,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#did-the-239b-model-learn-when-to-refresh-a-record">14B to 2.39B transfer →</a> &nbsp;
 <a href="inquiry.html#when-does-the-14b-model-refresh-the-record">Stale evidence →</a> &nbsp;
 <a href="inquiry.html#can-later-cuts-correct-earlier-errors">Three 2.39B exports →</a> &nbsp;
 <a href="inquiry.html#which-searches-can-the-14b-student-teach">14B search results →</a> &nbsp;
