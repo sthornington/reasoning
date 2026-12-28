@@ -1324,13 +1324,31 @@ def order_followups(early_layouts, trimmed):
                                                 if j.marker == individual
                                             )
                                             yield from capacity_live.jobs(
-                                                "fresh", capacity_mix.WIDE_JOINT
+                                                "fresh", [channel_wide.JOINT]
+                                            )
+                                            yield channel_contrast.job(19, timing=True)
+                                            yield from capacity_live.jobs(
+                                                "fresh", [channel_wide.SIGN]
                                             )
                                             yield channel_contrast.job(24)
-                                            for task in ("direct", "fresh"):
-                                                yield from capacity_live.jobs(
-                                                    task, capacity_mix.CONTRAST
-                                                )
+                                            yield from capacity_live.jobs(
+                                                "direct", capacity_mix.CONTRAST
+                                            )
+                                            yield from capacity_live.jobs(
+                                                "direct",
+                                                channel_contrast.keys(19, timing=True),
+                                            )
+                                            yield from capacity_live.jobs(
+                                                "fresh", capacity_mix.CONTRAST
+                                            )
+                                            yield channel_contrast.job(24, timing=True)
+                                            yield from capacity_live.jobs(
+                                                "direct",
+                                                channel_contrast.keys(24, timing=True),
+                                            )
+                                            yield from capacity_live.jobs(
+                                                "fresh", capacity_mix.TIMING
+                                            )
                                             # Test the complete edit history against the
                                             # deliberating teacher before more short screens.
                                             history = (
@@ -1415,6 +1433,9 @@ def order_followups(early_layouts, trimmed):
                                     for task in ("repeat", "main"):
                                         yield from capacity_live.jobs(
                                             task, capacity_mix.CONTRAST
+                                        )
+                                        yield from capacity_live.jobs(
+                                            task, capacity_mix.TIMING
                                         )
                                     yield from capacity_live.jobs("main")
                                     for panel in ("repeat", "main"):

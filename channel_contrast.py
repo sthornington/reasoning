@@ -11,28 +11,41 @@ from width_study import read
 
 m = j.m
 SOURCES = {19: j, 24: wide}
+SHIFT = 16
 
 
-def keys(n):
+def keys(n, *, timing=False):
     if n not in SOURCES:
         raise ValueError("Unknown control width")
+    if timing:
+        return (f"timing-{n}-decision", f"timing-{n}-earlier")
     return (f"contrast-{n}-paired", f"contrast-{n}-rotated")
 
 
 PAIRED = tuple(keys(n)[0] for n in SOURCES)
 GROUP = {k: n for n in SOURCES for k in keys(n)}
+DECISIONS = tuple(keys(n, timing=True)[0] for n in SOURCES)
+TIMING = {k: n for n in SOURCES for k in keys(n, timing=True)}
 
 
-def marker(n):
+def marker(n, *, timing=False):
     keys(n)
-    return j.ROOT / f"contrast-{n}.json"
+    prefix = "timing" if timing else "contrast"
+    return j.ROOT / f"{prefix}-{n}.json"
 
 
-def config(n, ref):
+def config(n, ref, *, previous=None):
     base = SOURCES[n].config()
     if base["width"] != 256 * n or base["positions"] != 16:
         raise ValueError("Unexpected sampling or packing")
-    return {**base, "contrast": 1, "reference": digest(ref), "variants": list(keys(n))}
+    cfg = {**base, "contrast": 1, "reference": digest(ref), "variants": list(keys(n))}
+    if previous is not None:
+        cfg.update(
+            shift=SHIFT,
+            comparison=digest(previous),
+            variants=list(keys(n, timing=True)),
+        )
+    return cfg
 
 
 def groups(ordinary, start, rotated):
@@ -65,6 +78,39 @@ def groups(ordinary, start, rotated):
     )
 
 
+def states(ordinary, endpoints):
+    """Equal weight to each end of a transition, including the shared middle state."""
+    import torch
+
+    if endpoints.shape != (200, ordinary.shape[1]):
+        raise ValueError("Incomplete endpoint groups")
+    question, answer, a, b, c = endpoints.split((64, 64, 24, 24, 24))
+    return ordinary, question, answer, torch.cat([a, b, b, c])
+
+
+def positions(points, *, timing):
+    import torch
+
+    idx, pos = points
+    if (
+        idx.shape != (200,)
+        or pos.shape != idx.shape
+        or not torch.equal(
+            idx, torch.cat([torch.arange(n, device=idx.device) for n in (64, 136)])
+        )
+    ):
+        raise ValueError("Unexpected calibration layout")
+    sampled = j.d.r.pg.sample_points(pos[64:])
+    rows, cols = tuple(
+        torch.cat([a, v[:64]]) for a, v in zip(sampled, points, strict=True)
+    )
+    if not timing:
+        return rows, cols
+    if (pos < SHIFT).any():
+        raise ValueError("Cannot shift before the beginning of the sequence")
+    return torch.cat([rows, idx]), torch.cat([cols, pos - SHIFT])
+
+
 def errors(rows, w, dropped):
     import numpy as np
     import torch
@@ -87,7 +133,7 @@ def ratios(rows, weights, mask, initial):
     return [v / z for v, z in zip(errors(rows, weights, mask), initial, strict=True)]
 
 
-def plans(ordinary, start, weights, base, joint):
+def plans(ordinary, start, weights, base, joint, *, earlier=None):
     import numpy as np
     import torch
 
@@ -107,9 +153,13 @@ def plans(ordinary, start, weights, base, joint):
     scale = errors(true, weights, initial)
     reference = ratios(true, weights, mask(joint), scale)
     weight_gram = weights.T @ weights
-    for rotated in (False, True):
-        rows = groups(ordinary, start, True) if rotated else true
-        normalizers = errors(rows, weights, initial) if rotated else scale
+    if earlier is None:
+        variants = (true, groups(ordinary, start, True))
+    else:
+        endpoints = torch.cat([start, ordinary[15::16]])
+        variants = (states(ordinary, endpoints), states(ordinary, earlier))
+    for rows in variants:
+        normalizers = scale if rows is true else errors(rows, weights, initial)
         inputs = torch.cat(
             [
                 v / math.sqrt(z * factor)
@@ -131,7 +181,9 @@ def plans(ordinary, start, weights, base, joint):
                 "initial": before,
                 "final": after,
                 "fitted": fitted,
-                "matched": ratios(true, weights, drop, scale) if rotated else fitted,
+                "matched": fitted
+                if rows is true
+                else ratios(true, weights, drop, scale),
                 "joint": reference,
             },
         )
@@ -141,14 +193,12 @@ def select(engine, n, ref, cfg):
     import torch
 
     ids, points = j.t.calibration(engine.tok, "cuda")
-    samples = j.d.r.pg.sample_points(points[1][64:])
-    pos = tuple(torch.cat([a, v[:64]]) for a, v in zip(samples, points, strict=True))
-    if len(ids) != 136 or not torch.equal(
-        points[0][64:], torch.arange(136, device=ids.device)
-    ):
+    timing = "shift" in cfg
+    pos = positions(points, timing=timing)
+    if len(ids) != 136:
         raise ValueError("Unexpected calibration layout")
     captured = j.d.r.pg.capture(engine, ids, pos)
-    indices, checks = ({k: [] for k in keys(n)} for _ in range(2))
+    indices, checks = ({k: [] for k in cfg["variants"]} for _ in range(2))
     active = cfg["active"]
     for i, (a, (_, _, w), base, joint) in enumerate(
         zip(
@@ -159,23 +209,36 @@ def select(engine, n, ref, cfg):
             strict=True,
         )
     ):
-        if a.shape != (136 * 16 + 64, j.b.f.PAD) or w[:, active:].count_nonzero():
+        if a.shape != (len(pos[0]), j.b.f.PAD) or w[:, active:].count_nonzero():
             raise ValueError("Changed padded channels or positions")
         v = a[:, :active].float()
-        choices = plans(v[:-64], v[-64:], w[:, :active].float(), base, joint)
-        for k, (idx, info) in zip(keys(n), choices, strict=True):
+        cut = 136 * cfg["positions"]
+        choices = plans(
+            v[:cut],
+            v[cut : cut + 64],
+            w[:, :active].float(),
+            base,
+            joint,
+            earlier=v[cut + 64 :] if timing else None,
+        )
+        for k, (idx, info) in zip(cfg["variants"], choices, strict=True):
             indices[k].append(idx)
             checks[k].append(info)
-        print("Layer", i, *(len(checks[k][-1]["steps"]) for k in keys(n)), flush=True)
+        print("Layer", i, *(len(checks[k][-1]["steps"]) for k in indices), flush=True)
     return {k: torch.stack(v) for k, v in indices.items()}, checks
 
 
-def validate(data, cfg, n, ref):
+def validate(data, cfg, n, ref, *, previous=None):
     files = data["files"]
-    paired, rotated = keys(n)
-    if set(files) != {paired, rotated} or data["energy"] != ref["energy"]:
+    first, control = keys(n, timing=previous is not None)
+    if set(files) != {first, control} or data["energy"] != ref["energy"]:
         raise ValueError("Unmatched sources or arms")
-    if len({v["sha256"] for v in [*files.values(), *ref["files"].values()]}) != 5:
+    all_files = [*files.values(), *ref["files"].values()]
+    comparison = files[first]
+    if previous is not None:
+        comparison = previous["files"][keys(n)[0]]
+        all_files.extend(previous["files"].values())
+    if len({v["sha256"] for v in all_files}) != len(all_files):
         raise ValueError("Duplicate deployments")
     base = ref["files"][j.BASE]["indices"]
     for k, meta in files.items():
@@ -192,7 +255,7 @@ def validate(data, cfg, n, ref):
             base,
             meta["indices"],
             meta["layers"],
-            files[paired]["layers"],
+            comparison["layers"],
             meta["local"],
             strict=True,
         ):
@@ -210,7 +273,7 @@ def validate(data, cfg, n, ref):
                     layer["final"], objective(layer["fitted"]), rel_tol=3e-5
                 )
                 or layer["joint"] != same["joint"]
-                or (k == paired and layer["fitted"] != layer["matched"])
+                or (k == keys(n)[0] and layer["fitted"] != layer["matched"])
                 or len(local) != 4
                 or local[0] != local[1]
                 or not all(0 < v < math.inf for v in local)
@@ -222,28 +285,31 @@ def validate(data, cfg, n, ref):
             j.x.error(data, meta[field])
 
 
-def checked(n):
+def checked(n, *, timing=False):
     ref = SOURCES[n].checked()
-    cfg = config(n, ref)
-    doc = read(marker(n))
+    previous = checked(n) if timing else None
+    cfg = config(n, ref, previous=previous)
+    doc = read(marker(n, timing=timing))
     if doc["config"] != cfg or doc["digest"] != digest(doc["data"]):
         raise ValueError("Changed contrast study")
-    validate(doc["data"], cfg, n, ref)
+    validate(doc["data"], cfg, n, ref, previous=previous)
     return doc["data"]
 
 
-def job(n):
+def job(n, *, timing=False):
     from campaign import Work
 
+    prefix = "timing" if timing else "contrast"
     return Work(
-        f"contrast-{n}-selection",
-        marker(n),
-        ("./torch-run", "channel_contrast.py", str(n)),
-        (SOURCES[n].DONE,),
+        f"{prefix}-{n}-selection",
+        marker(n, timing=timing),
+        ("./torch-run", "channel_contrast.py", str(n))
+        + (("--timing",) if timing else ()),
+        (marker(n) if timing else SOURCES[n].DONE,),
     )
 
 
-def run(n):
+def run(n, *, timing=False):
     import torch
 
     import card_focus
@@ -251,26 +317,31 @@ def run(n):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("highest")
     ref = SOURCES[n].checked()
-    cfg = config(n, ref)
+    previous = checked(n) if timing else None
+    cfg = config(n, ref, previous=previous)
     source = j.b.o.path(j.b.SOURCE)
     if m.checksum(source) != cfg["parent"]:
         raise ValueError("Wrong parent")
-    destinations = {k: m.path(k) for k in keys(n)}
+    destinations = {k: m.path(k) for k in cfg["variants"]}
     with torch.no_grad(), card_focus.deployed(j.b.SOURCE) as (engine, gg):
         indices, checks = select(engine, n, ref, cfg)
         data = j.pack_selected(engine, gg, cfg, destinations, indices, checks)
     if (
-        cfg != config(n, SOURCES[n].checked())
+        cfg != config(n, SOURCES[n].checked(), previous=checked(n) if timing else None)
         or m.checksum(source) != cfg["parent"]
         or any(m.checksum(m.path(k)) != v["sha256"] for k, v in data["files"].items())
     ):
         raise ValueError("Changed input or export")
-    validate(data, cfg, n, ref)
-    write(marker(n), {"config": cfg, "data": data, "digest": digest(data)})
-    checked(n)
+    validate(data, cfg, n, ref, previous=previous)
+    write(
+        marker(n, timing=timing), {"config": cfg, "data": data, "digest": digest(data)}
+    )
+    checked(n, timing=timing)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("n", type=int, choices=SOURCES)
-    run(parser.parse_args().n)
+    parser.add_argument("--timing", action="store_true")
+    args = parser.parse_args()
+    run(args.n, timing=args.timing)

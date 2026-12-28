@@ -66,6 +66,11 @@ CONTRAST = {
     for n, size in ((19, "2.39B"), (24, "2.69B"))
     for arm in ("paired", "rotated")
 }
+TIMING = {
+    f"timing-{n}-{arm}": f"{arm.title()} {size}"
+    for n, size in ((19, "2.39B"), (24, "2.69B"))
+    for arm in ("decision", "earlier")
+}
 ROUTES = {
     "route-specific": "Card conditional",
     "route-common": "Card common",
@@ -83,6 +88,7 @@ ALL = {
     **GAIN,
     **WIDE_JOINT,
     **CONTRAST,
+    **TIMING,
 }
 COUNT = 26
 

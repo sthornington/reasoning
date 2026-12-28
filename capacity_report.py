@@ -30,6 +30,20 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    contrast.DECISIONS[0]: (
+        contrast.keys(19, timing=True)[1],
+        *contrast.keys(19),
+        joint.JOINT,
+        joint.BASE,
+        c.z.t.INTACT,
+    ),
+    contrast.DECISIONS[1]: (
+        contrast.keys(24, timing=True)[1],
+        *contrast.keys(24),
+        wide.JOINT,
+        cross.HI,
+        c.z.t.INTACT,
+    ),
     contrast.keys(19)[0]: (joint.JOINT, contrast.keys(19)[1], joint.BASE, c.z.t.INTACT),
     contrast.keys(24)[0]: (wide.JOINT, contrast.keys(24)[1], cross.HI, c.z.t.INTACT),
     routes.TARGET: (
@@ -275,7 +289,7 @@ def channel_tables(data, labels, *, larger=False):
 
 
 def contrasts():
-    rows, comparisons = [], []
+    rows, comparisons, timing = [], [], []
     for n, source in contrast.SOURCES.items():
         if not contrast.marker(n).exists():
             continue
@@ -283,7 +297,7 @@ def contrasts():
         paired, rotated = contrast.keys(n)
         ref = source.checked()["files"]
         target = data["files"][paired]
-        for label, item, ratios in (
+        arms = [
             ("Individual", ref[joint.BASE], [[1.0] * 4] * m.COUNT),
             ("Joint", ref[joint.JOINT], [layer["joint"] for layer in target["layers"]]),
             ("Paired", target, [layer["matched"] for layer in target["layers"]]),
@@ -292,7 +306,17 @@ def contrasts():
                 data["files"][rotated],
                 [layer["matched"] for layer in data["files"][rotated]["layers"]],
             ),
-        ):
+        ]
+        extra = None
+        if contrast.marker(n, timing=True).exists():
+            extra = contrast.checked(n, timing=True)["files"]
+            decision, earlier = contrast.keys(n, timing=True)
+            for key, label in [(decision, "Decision"), (earlier, "Earlier")]:
+                entry = extra[key]
+                arms.append(
+                    (label, entry, [layer["matched"] for layer in entry["layers"]])
+                )
+        for label, item, ratios in arms:
             rows.append(
                 row(
                     f"{n * 256:,}",
@@ -305,7 +329,15 @@ def contrasts():
                     ),
                 )
             )
-            if label != "Paired":
+            if extra and label != "Decision":
+                timing.append(
+                    row(
+                        f"{n * 256:,}",
+                        label,
+                        *compare_errors(extra[decision]["losses"], item["losses"]),
+                    )
+                )
+            if label in ("Individual", "Joint", "Rotated"):
                 comparisons.append(
                     row(
                         f"{n * 256:,}",
@@ -320,6 +352,14 @@ def contrasts():
         "",
         "The [paired search](ACTIVATIONS.md#can-we-preserve-the-changes-that-a-decision-depends-on) tries to preserve changes in activations when one premise changes or evidence arrives. Rotated uses the same rows with mismatched partners. Joint uses ordinary activations alone. Each physical file matches its individual control in size. We replayed all exchanges, tested the packed tensors against an intervention in the wide model and verified rollback.",
         "",
+        *(
+            [
+                "The [timing controls](ACTIVATIONS.md#does-the-position-of-a-decision-explain-the-benefit) preserve individual states without taking differences. Decision uses the same endpoints as Paired. Earlier moves each endpoint back 16 tokens. The middle state of each tool sequence occurs twice in both searches.",
+                "",
+            ]
+            if timing
+            else []
+        ),
         "The first four errors average squared deletion error across layers relative to the individual cut. We score every method on the true pairings. The last two columns measure relative error in the final response to changed premises on 32 separate pairs, before and after packing. Lower is better.",
         "",
         "| Channels | Method | Exchanges | Ordinary | Question | Answer | Tool state | Premise before | Premise packed |",
@@ -332,6 +372,18 @@ def contrasts():
         "|---:|---|---:|---:|---:|",
         *comparisons,
         "",
+        *(
+            [
+                "This comparison counts wins for Decision. Earlier is the primary timing control. The last 16 tokens may also reveal information about the task.",
+                "",
+                "| Channels | Control | Wins /32 | Reduction | 95% interval |",
+                "|---:|---|---:|---:|---:|",
+                *timing,
+                "",
+            ]
+            if timing
+            else []
+        ),
     ]
 
 
@@ -987,6 +1039,7 @@ def reasoning():
                 eg.COMMON,
                 wide.JOINT,
                 *contrast.PAIRED,
+                *contrast.DECISIONS,
                 routes.TARGET,
             ):
                 if k in ("teacher", leader) or leader not in results:
@@ -1001,6 +1054,7 @@ def reasoning():
                         eg.COMMON,
                         wide.JOINT,
                         *contrast.PAIRED,
+                        *contrast.DECISIONS,
                         routes.TARGET,
                     )
                     and k not in CONTROLS[leader]
@@ -1184,6 +1238,7 @@ def tools():
                     *m.GAIN,
                     *m.ROUTES,
                     *m.CONTRAST,
+                    *m.TIMING,
                 ):
                     if trial in deployments:
                         scores, doc = deployments[trial]
@@ -1249,6 +1304,7 @@ def tools():
                     *m.GAIN,
                     *m.ROUTES,
                     *m.CONTRAST,
+                    *m.TIMING,
                 ):
                     paired.append(
                         row(

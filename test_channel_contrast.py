@@ -75,3 +75,60 @@ class TestContrast(unittest.TestCase):
                     self.assertIn(c.marker(n), trial.requires)
                     self.assertEqual(plan.count(trial), 1)
                     self.assertLess(plan.index(task), plan.index(trial))
+
+    def test_earlier_rows_keep_the_sequence_and_shift_only_endpoints(self):
+        ids = torch.cat([torch.arange(64), torch.arange(136)])
+        pos = torch.arange(200) + 25
+        rows, cols = c.positions((ids, pos), timing=False)
+        r, t = c.positions((ids, pos), timing=True)
+        self.assertTrue(torch.equal(rows, r[:-200]))
+        self.assertTrue(torch.equal(cols, t[:-200]))
+        self.assertTrue(torch.equal(ids, r[-200:]))
+        self.assertTrue(torch.equal(pos - 16, t[-200:]))
+        self.assertTrue(torch.equal(cols[:-64][15::16], pos[64:]))
+        self.assertTrue(torch.equal(cols[-64:], pos[:64]))
+        with self.assertRaises(ValueError):
+            c.positions((ids.flip(0), pos), timing=True)
+        pos[0] = 15
+        with self.assertRaises(ValueError):
+            c.positions((ids, pos), timing=True)
+
+    def test_distinct_states_are_scored_on_true_pairs(self):
+        rng = torch.Generator().manual_seed(927)
+        raw, start, earlier, w = [
+            torch.randn(n, 16, generator=rng, dtype=torch.float64)
+            for n in (136 * 16, 64, 200, 7)
+        ]
+        endpoints = torch.cat([start, raw[15::16]])
+        initial = c.j.d.ordered_keep(
+            torch.arange(16), raw.square().sum(0) * w.square().sum(0), 8
+        ).tolist()
+        true = c.groups(raw, start, False)
+        results = list(c.plans(raw, start, w, initial, initial, earlier=earlier))
+        for (idx, info), pts in zip(results, (endpoints, earlier), strict=True):
+            states = c.states(raw, pts)
+            self.assertTrue(torch.equal(states[1], pts[:64]))
+            self.assertTrue(torch.equal(states[2], pts[64:128]))
+            self.assertTrue(
+                torch.equal(states[3], torch.cat([pts[128:176], pts[152:]]))
+            )
+            for name, group in (("matched", true), ("fitted", states)):
+                for v, score in zip(group, info[name], strict=True):
+                    full = v @ w.T
+                    loss = (full - v[:, idx] @ w[:, idx].T).square().sum()
+                    ref = (full - v[:, initial] @ w[:, initial].T).square().sum()
+                    self.assertAlmostEqual(score, float(loss / ref))
+
+    def test_timing_requires_frozen_original_at_same_width(self):
+        plan = list(campaign.plan())
+        self.assertEqual(set(c.m.TIMING), set(c.TIMING))
+        for n in c.SOURCES:
+            job = c.job(n, timing=True)
+            self.assertEqual(job.requires, (c.marker(n),))
+            self.assertLess(plan.index(c.job(n)), plan.index(job))
+            self.assertEqual(plan.count(job), 1)
+            for panel in live.PANELS:
+                for q in live.jobs(panel, c.keys(n, timing=True)):
+                    self.assertIn(job.marker, q.requires)
+                    self.assertLess(plan.index(job), plan.index(q))
+                    self.assertEqual(plan.count(q), 1)

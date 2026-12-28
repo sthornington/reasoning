@@ -33,6 +33,12 @@ def config(k, task):
         import gain_routes
 
         info = gain_routes.checked()["files"][k]
+    elif k in m.TIMING:
+        import channel_contrast
+
+        info = channel_contrast.checked(channel_contrast.TIMING[k], timing=True)[
+            "files"
+        ][k]
     elif k in m.CONTRAST:
         import channel_contrast
 
@@ -221,6 +227,10 @@ def jobs(task, files=m.FILES):
             import gain_routes
 
             source = gain_routes.DONE
+        if k in m.TIMING:
+            import channel_contrast
+
+            source = channel_contrast.marker(channel_contrast.TIMING[k], timing=True)
         if k in m.CONTRAST:
             import channel_contrast
 
