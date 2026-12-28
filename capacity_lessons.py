@@ -69,7 +69,7 @@ def config():
     }
 
 
-def payload(tok, rows, device):
+def payload(tok, rows, device, *, count=COUNT):
     import torch
 
     import portable_reasoning as pr
@@ -77,7 +77,7 @@ def payload(tok, rows, device):
 
     encoded = [transfer.encode(tok, r) for r in rows]
     check = pr.tokenize(tok, [(r["system"], r["user"]) for r in rows])["direct"]
-    if len(rows) != COUNT or [p for p, _ in encoded] != check:
+    if len(rows) != count or [p for p, _ in encoded] != check:
         raise ValueError("Wrong deployment template")
     seq, positions, targets = [], [], []
     for i, (prompt, goal) in enumerate(encoded):

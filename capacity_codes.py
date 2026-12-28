@@ -121,7 +121,7 @@ def scan(engine, examples, sites):
     return records
 
 
-def gradients(engine, encoded, sites, objective=None):
+def gradients(engine, encoded, sites, objective=None, *, auxiliary=None):
     import torch
     import torch.nn.functional as F
 
@@ -150,6 +150,8 @@ def gradients(engine, encoded, sites, objective=None):
                     score = objective(
                         losses, values.detach().argmax(1) == labels, lengths
                     )
+                if auxiliary is not None:
+                    score = score + auxiliary(values, lengths, offset)
                 grad = torch.autograd.grad(score, weights)
                 for i, g in zip(sites, grad, strict=True):
                     result[i].add_(g, alpha=1 / len(encoded))
@@ -235,13 +237,15 @@ def apply(body, weights):
             body.layers[i].mlp.down_proj.weight = old
 
 
-def export(gg, book, key, sites, edits, count):
+def export(gg, book, key, sites, edits, count, *, source=BASE):
     import numpy as np
     import torch
 
     import code_fit as codec
 
-    src, dest = m.path(BASE), m.path(key)
+    src, dest = m.path(source), m.path(key)
+    if src == dest:
+        raise ValueError("Source and destination must be distinct")
     tmp = dest.with_suffix(".partial")
     shutil.copyfile(src, tmp)
     tensors = {v.name: v for v in book.tensors}

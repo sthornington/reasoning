@@ -7,6 +7,7 @@ import torch
 
 import campaign
 import evidence_match as e
+import evidence_match_report as report
 from test_capacity_mix import Body
 
 
@@ -69,3 +70,25 @@ class Match(unittest.TestCase):
         self.assertEqual(jobs.count(e.job()), 1)
         for req in e.job().requires:
             self.assertTrue(any(j.marker == req for j in jobs[: jobs.index(e.job())]))
+
+    def test_report_tracks_separate_interventions_and_retains_sign(self):
+        data = {"sites": {"selected": [0, 2], "quiet": [1, 3]}}
+        for key, sign in (("fit", 1), ("check", -1)):
+            data[key] = {
+                "layers": {
+                    str(i): {
+                        "both": [0, 2],
+                        "name": [sign * i, sign * i + 2],
+                        "record": [0, 0],
+                    }
+                    for i in range(4)
+                }
+            }
+        rows = report.exchanges(data)
+        self.assertEqual(
+            rows[2], "| Selected | Mean | -1.0000 | +1.0000 | +1.0000 | +1.0000 |"
+        )
+        self.assertEqual(
+            rows[5], "| Quiet | Mean | -2.0000 | +1.0000 | +2.0000 | +1.0000 |"
+        )
+        self.assertTrue(all(r.count("|") == 7 for r in rows))

@@ -87,7 +87,7 @@ def intermediate(entry):
     return (levels.scatter_add(1, ids, shifts) * scale).bfloat16()
 
 
-def train(engine, gg, book, key, sites, encoded):
+def train(engine, gg, book, key, sites, encoded, *, source=base.BASE, auxiliary=None):
     import torch
 
     body = t.core.backbone_of(engine)
@@ -96,7 +96,11 @@ def train(engine, gg, book, key, sites, encoded):
         reached = []
         with base.apply(body, weights):
             grads = base.gradients(
-                engine, encoded, sites, objective(key != FULL, reached)
+                engine,
+                encoded,
+                sites,
+                objective(key in (PREFIX, QUIET), reached),
+                auxiliary=auxiliary,
             )
         if len(reached) != len(encoded):
             raise ValueError("Incomplete calibration")
@@ -108,23 +112,34 @@ def train(engine, gg, book, key, sites, encoded):
             weights[i] = intermediate(entries[i])
         del grads, next_edits
         print(key, step + 1, sum(reached), "correct prefix tokens", flush=True)
-    exported = base.export(gg, book, key, sites, entries, 1)
+    exported = base.export(gg, book, key, sites, entries, 1, source=source)
     if any(not torch.equal(weights[i], exported[i]) for i in sites):
         raise ValueError("Step accumulation changed on export")
     return exported, trace
 
 
 def execute(engine, gg, cfg):
-    import torch
-
     import transfer
 
-    body = t.core.backbone_of(engine)
     examples = lessons.examples()
     training = [transfer.encode(engine.tok, r) for r in examples[0]]
     panels = [lessons.payload(engine.tok, rows, "cuda") for rows in examples]
+    return run_updates(
+        engine, gg, cfg, base.BASE, training, panels, {key: None for key in m.PREFIX}
+    )
 
-    def scores():
+
+def run_updates(engine, gg, cfg, source, training, panels, objectives, observe=None):
+    """Use the same training, packed readback and restoration for each intervention."""
+    import torch
+
+    body = t.core.backbone_of(engine)
+    if source in cfg["sites"] or set(objectives) != set(cfg["sites"]):
+        raise ValueError("Unexpected update arms")
+
+    def scores(key):
+        if observe is not None:
+            observe(key)
         return [
             lessons.measure(
                 engine.model.lm_head, x.forward(body, batch), labels, lengths
@@ -133,21 +148,30 @@ def execute(engine, gg, cfg):
         ]
 
     original = x.forward(body, panels[0][0])
-    book = gg.GGUFReader(str(m.path(base.BASE)))
+    book = gg.GGUFReader(str(m.path(source)))
     files, trace, losses = {}, {}, {}
     with t.rollback(engine):
-        baseline = m.decode(gg, base.BASE)
+        baseline = m.decode(gg, source)
         t.core.restore(engine, baseline)
         clean = x.forward(body, panels[0][0])
-        losses[base.BASE] = scores()
+        losses[source] = scores(source)
         for key, sites in cfg["sites"].items():
-            weights, trace[key] = train(engine, gg, book, key, sites, training)
+            weights, trace[key] = train(
+                engine,
+                gg,
+                book,
+                key,
+                sites,
+                training,
+                source=source,
+                auxiliary=objectives[key],
+            )
             with base.apply(body, weights):
                 expected = x.forward(body, panels[1][0])
             t.core.restore(engine, m.decode(gg, key))
             if not torch.equal(expected, x.forward(body, panels[1][0])):
                 raise ValueError("Exported weights changed responses")
-            losses[key] = scores()
+            losses[key] = scores(key)
             files[key] = {**cfg["base"], "sha256": m.checksum(m.path(key))}
             t.core.restore(engine, baseline)
             if not torch.equal(clean, x.forward(body, panels[0][0])):
@@ -163,21 +187,21 @@ def execute(engine, gg, cfg):
     }
 
 
-def validate(cfg, data):
+def validate_updates(cfg, data, files, source, count):
     if (
-        set(data["files"]) != set(m.PREFIX)
-        or set(data["trace"]) != set(m.PREFIX)
-        or set(data["losses"]) != {*m.PREFIX, base.BASE}
+        set(data["files"]) != set(files)
+        or set(data["trace"]) != set(files)
+        or set(data["losses"]) != {*files, source}
     ):
         raise ValueError("Missing prefix comparison")
     lengths = data["lengths"]
-    if len(lengths) != lessons.COUNT or any(
+    if len(lengths) != count or any(
         type(n) is not int or not 2 <= n <= 24 for n in lengths
     ):
         raise ValueError("Invalid reply lengths")
     first = None
     hashes = {cfg["base"]["sha256"]}
-    for k in m.PREFIX:
+    for k in files:
         trace = data["trace"][k]
         if len(trace) != STEPS or any(
             len(row) != len(lengths)
@@ -204,13 +228,16 @@ def validate(cfg, data):
         if len(pair) != 2 or any(
             set(group) != {"first", "all"}
             or any(
-                len(costs) != lessons.COUNT
-                or any(not 0 <= value < math.inf for value in costs)
+                len(costs) != count or any(not 0 <= value < math.inf for value in costs)
                 for costs in group.values()
             )
             for group in pair
         ):
             raise ValueError("Missing or invalid loss")
+
+
+def validate(cfg, data):
+    validate_updates(cfg, data, m.PREFIX, base.BASE, lessons.COUNT)
     if data["losses"][base.BASE] != base.checked()["losses"][base.BASE]:
         raise ValueError("Baseline replay changed")
 

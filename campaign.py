@@ -242,7 +242,9 @@ def order_followups(early_layouts, trimmed):
     import down_lora
     import evidence_live
     import evidence_match
+    import evidence_match_live
     import evidence_scales
+    import evidence_weight
     import exchange_answers
     import fresh_rank
     import function_order
@@ -1286,8 +1288,16 @@ def order_followups(early_layouts, trimmed):
                                             )
                                             yield uniform_fresh[0]
                                             yield evidence_match.job()
+                                            yield evidence_weight.job()
+                                            yield from capacity_live.jobs(
+                                                "direct", capacity_mix.MATCH
+                                            )
+                                            yield from evidence_match_live.jobs()
                                             yield from uniform_fresh[1:]
                                             yield from capacity_native.jobs()
+                                            yield from capacity_live.jobs(
+                                                "fresh", capacity_mix.MATCH
+                                            )
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.LESSON
                                             )
@@ -1307,6 +1317,9 @@ def order_followups(early_layouts, trimmed):
                                     yield from capacity_live.jobs(
                                         "repeat", capacity_mix.PREFIX
                                     )
+                                    yield from capacity_live.jobs(
+                                        "repeat", capacity_mix.MATCH
+                                    )
                                     yield from layer_reserve.jobs(early_rules[3:])
                                     yield from capacity_live.jobs(
                                         "main", capacity_mix.UNIFORM
@@ -1319,6 +1332,9 @@ def order_followups(early_layouts, trimmed):
                                     )
                                     yield from capacity_live.jobs(
                                         "main", capacity_mix.PREFIX
+                                    )
+                                    yield from capacity_live.jobs(
+                                        "main", capacity_mix.MATCH
                                     )
                                     yield from capacity_live.jobs("main")
                                     for panel in ("repeat", "main"):

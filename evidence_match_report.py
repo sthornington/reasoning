@@ -1,0 +1,105 @@
+"""Aggregate causal exchanges, weight edits and independent free generations."""
+
+from statistics import mean
+
+import evidence_match as e
+import evidence_match_live as live
+import evidence_weight as w
+from followups import row
+
+
+def exchanges(data):
+    rows = []
+    for mode in e.MODES:
+        ids = data["sites"][mode]
+        splits = [
+            [e.effects(data[key]["layers"][str(i)]) for i in ids]
+            for key in ("fit", "check")
+        ]
+        for n, layer in enumerate(ids):
+            effects = [mean(v) for split in splits for v in split[n]]
+            rows.append(row(mode.title(), layer, *(f"{v:+.4f}" for v in effects)))
+        effects = [
+            mean(mean(pair[j]) for pair in split) for split in splits for j in (0, 1)
+        ]
+        rows.append(row(mode.title(), "Mean", *(f"{v:+.4f}" for v in effects)))
+    return rows
+
+
+def edits(data):
+    rows = []
+    for k in w.FREE:
+        fit, check = (v["all"] for v in data["losses"][k])
+        match, miss = [
+            mean(
+                v
+                for i, v in enumerate(check[: 4 * e.QUADS])
+                if (i % 4 in (0, 3)) == wanted
+            )
+            for wanted in (True, False)
+        ]
+        metrics = [*map(mean, data["contrast"][k]), mean(fit), mean(check), match, miss]
+        rows.append(row(w.m.ALL[k], *(f"{v:.4f}" for v in metrics)))
+    return [
+        "### Did the matching signal survive a direct weight edit?",
+        "",
+        "Starting from All tokens chosen, we [changed 12,288 entries per file](ACTIVATIONS.md#can-a-comparison-of-four-evidence-states-guide-a-weight-edit) at fixed size. Record contrast rewards a switch between a web call and a verdict at the selected layers. Record replies trains on the same full replies at those layers without the extra term. Record quiet uses the extra term at the control layers. All three files passed reload and restoration checks.",
+        "",
+        "Higher contrast means the first token separates the two situations more strongly. Lower loss means greater probability of the reference tokens given the preceding correct tokens, averaged within replies and then across replies. The two final columns split the 48 crossed check prompts by whether the record matches.",
+        "",
+        "| File | Fit contrast | Check contrast | Fit loss | Check loss | Match loss | Mismatch loss |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def responses():
+    rows = []
+    for k in w.FREE:
+        if live.marker(k).exists():
+            for label, v in zip(("Fit", "Check"), live.checked(k), strict=True):
+                rows.append(
+                    row(
+                        w.m.ALL[k],
+                        label,
+                        v["match"],
+                        v["miss"],
+                        v["four"],
+                        v["eight"],
+                        *v["others"],
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Can the file give the entire response without a hint?",
+        "",
+        "Each exported model generates up to 24 tokens with no reference prefix. We require the complete reference reply after stripping outer whitespace. Four requires the right verdict on both matches and the right web request on both mismatches. Eight requires all four under both comparison directions. The last four columns count separate controls. These prompts rearrange verified demonstrations. We measure independent multi-turn searches separately.",
+        "",
+        "| File | Group | Verdict /24 | Web /24 | Four /12 | Eight /6 | Missing card /12 | After web /12 | Logic /12 | Letters /12 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def report():
+    if not e.MAP.exists():
+        return []
+    data = e.checked()
+    fit, check = (mean(data[key]["baseline"]) for key in ("fit", "check"))
+    return [
+        "### Do activations distinguish a matching record?",
+        "",
+        "We [varied the requested name and the available record independently](ACTIVATIONS.md#does-a-layer-distinguish-the-requested-month-from-the-displayed-one). A match calls for a verdict. A mismatch calls for a web request. Each group contains 12 sets of four prompts built from six shared exhibits. The check group uses different exhibits. Related sets share evidence, so the counts are descriptive.",
+        "",
+        f"The unmodified 2.39B parent had a mean first-token contrast of {fit:.4f} on the selection group and {check:.4f} on the check group. We exchanged the final prompt position’s feed-forward output at one layer at a time. Each entry gives the contrast after swapping both inputs minus the contrast after swapping just the name or just the record. Positive values mean a one-input swap disrupted the distinction more. The mean averages separate interventions. Layer numbers start at zero.",
+        "",
+        "| Group | Layer | Fit name | Fit record | Check name | Check record |",
+        "|---|---:|---:|---:|---:|---:|",
+        *exchanges(data),
+        "",
+        *(edits(w.checked()) if w.DONE.exists() else []),
+        *responses(),
+    ]

@@ -10,6 +10,8 @@ import capacity_lessons as lessons
 import capacity_live as c
 import capacity_prefix as prefix
 import channel_joint as joint
+import evidence_match_report
+import evidence_weight as ew
 import reconstruction_report as rec
 from followups import row
 
@@ -24,6 +26,9 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    ew.CONTRAST: (ew.SOURCE, ew.PLAIN, ew.QUIET),
+    ew.PLAIN: (ew.SOURCE,),
+    ew.QUIET: (ew.SOURCE,),
     prefix.PREFIX: (codes.BASE, codes.CHOSEN, prefix.FULL, prefix.QUIET),
     prefix.FULL: (codes.BASE, codes.CHOSEN),
     prefix.QUIET: (codes.BASE, codes.QUIET),
@@ -825,10 +830,14 @@ def reasoning():
                 lessons.SEQ,
                 codes.CHOSEN,
                 prefix.PREFIX,
+                ew.CONTRAST,
             ):
                 if k in ("teacher", leader) or leader not in results:
                     continue
-                if leader in (joint.BASE, prefix.PREFIX) and k not in CONTROLS[leader]:
+                if (
+                    leader in (joint.BASE, prefix.PREFIX, ew.CONTRAST)
+                    and k not in CONTROLS[leader]
+                ):
                     continue
                 compared.append(
                     row(
@@ -1004,7 +1013,7 @@ def tools():
                         *after_web(target, log["rows"], target, panel, catalog),
                     )
                 )
-                for trial in (codes.BASE, *m.LEVELS, *m.PREFIX):
+                for trial in (codes.BASE, *m.LEVELS, *m.PREFIX, *m.MATCH):
                     if trial in deployments:
                         scores, doc = deployments[trial]
                         unrelated.append(
@@ -1054,7 +1063,7 @@ def tools():
                     seconds = memory = "–"
                 else:
                     continue
-                if k == "teacher" or k in (codes.BASE, *m.LEVELS, *m.PREFIX):
+                if k == "teacher" or k in (codes.BASE, *m.LEVELS, *m.PREFIX, *m.MATCH):
                     paired.append(
                         row(
                             limit,
@@ -1146,6 +1155,7 @@ def report():
         + replies()
         + levels()
         + prefixes()
+        + evidence_match_report.report()
         + starts()
         + card_orders()
         + continuations()

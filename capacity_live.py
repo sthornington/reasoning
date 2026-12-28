@@ -26,7 +26,11 @@ def marker(k, task):
 
 def config(k, task):
     marker(k, task)
-    if k in m.PREFIX:
+    if k in m.MATCH:
+        import evidence_weight
+
+        info = evidence_weight.checked()["files"][k]
+    elif k in m.PREFIX:
         import capacity_prefix
 
         info = capacity_prefix.checked()["files"][k]
@@ -194,6 +198,10 @@ def jobs(task, files=m.FILES):
 
     for k in files:
         source = m.DONE
+        if k in m.MATCH:
+            import evidence_weight
+
+            source = evidence_weight.DONE
         if k in m.PREFIX:
             import capacity_prefix
 

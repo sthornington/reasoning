@@ -47,7 +47,12 @@ PREFIX = {
     "prefix-all": "All tokens chosen",
     "prefix-quiet": "Prefix quiet",
 }
-ALL = {**FILES, **RAW, **UNIFORM, **LESSON, **LEVELS, **PREFIX}
+MATCH = {
+    "match-interaction": "Record contrast",
+    "match-plain": "Record replies",
+    "match-quiet": "Record quiet",
+}
+ALL = {**FILES, **RAW, **UNIFORM, **LESSON, **LEVELS, **PREFIX, **MATCH}
 COUNT = 26
 
 
