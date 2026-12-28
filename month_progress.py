@@ -6,9 +6,6 @@ from width_study import read
 
 
 def table(n, guide):
-    import gate_trial as g
-    import writer_unaided as ua
-
     doc = read(p.marker(n, guide))
     cfg = p.config(n, guide)
     entries = p.verify(doc, cfg)
@@ -24,6 +21,13 @@ def table(n, guide):
                 f"{entries[k]['updated']:,}" if k in entries else 0,
             )
         )
+    return changed, *comparisons(base, arms)
+
+
+def comparisons(base, arms):
+    import gate_trial as g
+    import writer_unaided as ua
+
     tasks, costs = [], []
 
     def add(name, k, current, prior, reference, mem, seconds):
@@ -86,7 +90,7 @@ def table(n, guide):
                 item["buffers"],
                 item["seconds"],
             )
-    return changed, tasks, costs
+    return tasks, costs
 
 
 def report():

@@ -71,11 +71,11 @@ def common(reference, base, first, second):
     ]
 
 
-def behavior(n):
+def behavior(n, *, keys=z.keys, arguments=False):
     import gate_trial as g
     import writer_unaided as u
 
-    arms = [z.w.pg.base(n), *z.keys(n, "14B"), *z.keys(n, "8B")]
+    arms = [z.w.pg.base(n), *keys(n, "14B"), *keys(n, "8B")]
 
     def compare(label, book):
         return [
@@ -109,29 +109,39 @@ def behavior(n):
             for k in ("teacher", *arms):
                 stats = g.checked(k, mode)[0]
                 book[k] = {s: stats[s] for s in ("minimal", "reading", "pairs")}
+                if arguments:
+                    for tag in ("card", "mismatch"):
+                        book[k][tag] = {
+                            item for item in stats["first"] if item[1] == tag
+                        }
             table += compare(f"Tools {g.t.MODE[mode]}", book)
     return table
 
 
-def report():
+def compare_searches(search, guides, *, arguments=False):
     offers = []
     final = []
     tasks = []
     for n, title in t.WIDTHS.items():
-        if not all(z.marker(n, k).exists() for k in z.TEACHERS):
+        if not all(search.marker(n, k).exists() for k in guides):
             continue
         first = []
         results = []
         for k in ("14B", "8B"):
-            doc = read(z.marker(n, k))
-            files = z.verify(n, k, doc, z.config(n, k))
+            doc = read(search.marker(n, k))
+            files = search.verify(n, k, doc, search.config(n, k))
             first.append(doc["data"]["history"][0][0]["moves"])
-            results.append(files[z.keys(n, k)[0]]["drop"])
+            results.append(files[search.keys(n, k)[0]]["drop"])
         count, out, incoming, same, ref = proposals(*first, n)
         offers.append(row(title, count, out, incoming, same, f"{ref:.3f}"))
         a, b, old, eo, new, en = endpoints(files[z.w.pg.base(n)]["drop"], *results, n)
         final.append(row(title, a, b, old, f"{eo:.2f}", new, f"{en:.2f}"))
-        tasks += behavior(n)
+        tasks += behavior(n, keys=search.keys, arguments=arguments)
+    return offers, final, tasks
+
+
+def report():
+    offers, final, tasks = compare_searches(z, z.TEACHERS)
     if not final:
         return []
     lines = [
