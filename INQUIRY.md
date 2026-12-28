@@ -31,6 +31,19 @@ The [physical test](ACTIVATIONS.md#can-two-students-choose-where-a-third-should-
 
 Lower error means the last block responded more like the intact model when a premise changed. The token test supplies the common answer prefix. The intact checkpoint got both first differing tokens right on only four of 64 pairs per panel. The uniform cut and the allocation chosen by the other students each kept a different one of those eight successes. This is too little evidence to select a deployment. The [work exchange](INQUIRY.md#where-does-the-first-loss-appear-during-generation) measures complete answers separately.
 
+**Second target, 8B.** Here the 3B and 14B profiles chose a cut that solved seven token pairs across the two panels. Only three of those were among the eight pairs solved by the intact model. The uniform and reversed cuts kept zero. Giving more channels to the earlier layer in each pair also kept three intact successes. Those three had no overlap with the three preserved by the transferred allocation.
+
+| 8B allocation | Error on panel 1 | Error on panel 2 | Token pairs solved /128 | Intact pairs kept /8 |
+|---|---:|---:|---:|---:|
+| Uniform | 1.0627 | 1.0839 | 0 | 0 |
+| Chosen by 3B and 14B | 1.2076 | 1.1822 | 7 | 3 |
+| Reverse the choice | 1.0397 | 1.0689 | 0 | 0 |
+| Later layer | 1.0654 | 1.0825 | 0 | 0 |
+| Earlier layer | 1.1097 | 1.1274 | 3 | 3 |
+| Chosen by 8B | 1.1136 | 1.1830 | 5 | 1 |
+
+**At both sizes the transferred rule left more internal error than uniform width on both panels.** At 8B the reversal had the lowest error of any cut on each panel and failed every token pair. The transferred rule kept more intact pairs than uniform width on both 8B panels. This behavioral result failed to repeat across sizes. The [next test](ACTIVATIONS.md#can-a-transferred-allocation-preserve-complete-answers) lets each model generate complete answers with no answer prefix.
+
 The clearest repeatable improvement on complete tasks comes from [when we use the tool adapter](INQUIRY.md#does-the-same-adapter-help-before-and-after-the-student-thinks). Asking for a command immediately instead of first generating work with that adapter raised tool completions from 2 to 41 of 120 at 3.22B and from 6 to 44 at 2.69B. The same 24 tasks improved at both widths. This procedure changes how we run the model. It saves generated tokens and leaves the weights the same size.
 
 The most useful test of a new edit is to make separate predictions about activations and behavior. Change one premise, include cases where the answer should stay fixed, swap the relevant internal signals, and repeat the test on unseen examples. Then train the selected layers and a comparable set of other layers at the same cost. Reload both files and count which teacher successes survive. The [assignment experiment](INQUIRY.md#what-still-goes-wrong-after-two-successful-game-moves) illustrates why we keep the last comparison.

@@ -9200,6 +9200,20 @@ Error compares the change at the last layer when one premise changes with that i
 | 3B | 2 | later | 0.8153 | 26 | 2 | 0 |
 | 3B | 2 | earlier | 0.8195 | 29 | 2 | 2 |
 | 3B | 2 | own | 0.8139 | 26 | 2 | 1 |
+| 8B | 1 | intact | 0.0000 | 32 | 3 | 3 |
+| 8B | 1 | uniform | 1.0627 | 9 | 0 | 0 |
+| 8B | 1 | others | 1.2076 | 30 | 4 | 1 |
+| 8B | 1 | reverse | 1.0397 | 6 | 0 | 0 |
+| 8B | 1 | later | 1.0654 | 9 | 0 | 0 |
+| 8B | 1 | earlier | 1.1097 | 23 | 1 | 1 |
+| 8B | 1 | own | 1.1136 | 25 | 3 | 0 |
+| 8B | 2 | intact | 0.0000 | 37 | 5 | 5 |
+| 8B | 2 | uniform | 1.0839 | 10 | 0 | 0 |
+| 8B | 2 | others | 1.1822 | 25 | 3 | 2 |
+| 8B | 2 | reverse | 1.0689 | 7 | 0 | 0 |
+| 8B | 2 | later | 1.0825 | 12 | 0 | 0 |
+| 8B | 2 | earlier | 1.1274 | 19 | 2 | 2 |
+| 8B | 2 | own | 1.1830 | 22 | 2 | 1 |
 
 Positive reductions favor allocation by the two other students over the listed control. Intervals resample pairs within skill and difficulty 2,000 times.
 
@@ -9215,6 +9229,16 @@ Positive reductions favor allocation by the two other students over the listed c
 | 3B | 2 | later | 29 | +0.0165 | +0.0006 to +0.0312 |
 | 3B | 2 | earlier | 32 | +0.0207 | -0.0127 to +0.0556 |
 | 3B | 2 | own | 31 | +0.0151 | -0.0076 to +0.0359 |
+| 8B | 1 | uniform | 13 | -0.1450 | -0.2068 to -0.0843 |
+| 8B | 1 | reverse | 13 | -0.1679 | -0.2319 to -0.1055 |
+| 8B | 1 | later | 15 | -0.1422 | -0.1986 to -0.0873 |
+| 8B | 1 | earlier | 21 | -0.0979 | -0.1667 to -0.0302 |
+| 8B | 1 | own | 22 | -0.0940 | -0.1511 to -0.0382 |
+| 8B | 2 | uniform | 11 | -0.0983 | -0.1442 to -0.0577 |
+| 8B | 2 | reverse | 13 | -0.1133 | -0.1557 to -0.0754 |
+| 8B | 2 | later | 17 | -0.0996 | -0.1397 to -0.0615 |
+| 8B | 2 | earlier | 18 | -0.0548 | -0.0955 to -0.0158 |
+| 8B | 2 | own | 21 | +0.0008 | -0.0554 to +0.0542 |
 
 ### Does the alignment survive removing dominant components?
 
