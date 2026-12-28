@@ -11032,6 +11032,8 @@ The [protocol](ACTIVATIONS.md#can-teaching-each-command-token-protect-complete-d
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 2.69B, 14B all command tokens | 2,692,905,984 | 1,572,387,744 | 73,576 | 0.1720 | 29 | 31 | 42 |
 | 2.69B, 14B first command token | 2,692,905,984 | 1,572,387,744 | 73,498 | 0.1478 | 24 | 29 | 38 |
+| 2.69B, 8B all command tokens | 2,692,905,984 | 1,572,387,744 | 73,557 | 0.1774 | 32 | 40 | 34 |
+| 2.69B, 8B first command token | 2,692,905,984 | 1,572,387,744 | 73,546 | 0.1678 | 33 | 36 | 34 |
 
 These counts come from reloaded files. Start requires the correct first token. Complete requires every token on supplied prefixes. The four evidence conditions have 12 cases each. All four requires every condition for a given comparison. Reasoning columns use 32 unaided questions with the answer prefix supplied at each position. Lost counts regressions from each starting file.
 
@@ -11043,6 +11045,23 @@ These counts come from reloaded files. Start requires the correct first token. C
 | 2.69B, 14B all command tokens | Check | 30 | 23 | 5 | 5 | 5 | 8 | 2 | 3 | 4 | 0 | 0 | 0 |
 | 2.69B, 14B first command token | Fit | 43 | 38 | 8 | 11 | 8 | 11 | 3 | 2 | 7 | 0 | 1 | 0 |
 | 2.69B, 14B first command token | Check | 30 | 23 | 5 | 5 | 5 | 8 | 2 | 3 | 4 | 0 | 0 | 0 |
+| 2.69B, 8B full command | Fit | 16 | 16 | 4 | 1 | 8 | 3 | 0 | 0 | 7 | 0 | 1 | 0 |
+| 2.69B, 8B full command | Check | 15 | 12 | 3 | 0 | 6 | 3 | 0 | 0 | 6 | 0 | 1 | 0 |
+| 2.69B, 8B all command tokens | Fit | 34 | 34 | 2 | 8 | 12 | 12 | 2 | 3 | 7 | 0 | 1 | 0 |
+| 2.69B, 8B all command tokens | Check | 29 | 26 | 2 | 2 | 10 | 12 | 0 | 2 | 6 | 0 | 1 | 0 |
+| 2.69B, 8B first command token | Fit | 35 | 34 | 8 | 5 | 12 | 9 | 4 | 3 | 7 | 0 | 1 | 0 |
+| 2.69B, 8B first command token | Check | 31 | 26 | 3 | 4 | 10 | 9 | 1 | 3 | 6 | 0 | 1 | 0 |
+
+Each comparison changes the guide or local width and fits each file separately. A and B follow the order in the first column. Before and After count tasks both files solved. Kept requires success in all four files. A gain or loss is relative to each file's own starting point. Opposite means one gained the same task the other lost. Commands use supplied prefixes on the check set. Search and reading use independent generation. The guided students share the same underlying checkpoint and command demonstrations.
+
+| A and B | Fit | Panel | Before | After | Kept | A gains | B gains | Both gained | Both lost | Opposite |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Guides 14B and 8B | Every token | Commands /48 | 4 | 15 | 2 | 13 | 16 | 5 | 1 | 1 |
+| Guides 14B and 8B | Every token | 24 tokens, Search /120 | 3 | 11 | 2 | 6 | 16 | 5 | 0 | 0 |
+| Guides 14B and 8B | Every token | 24 tokens, Reading /24 | 0 | 1 | 0 | 4 | 2 | 0 | 0 | 1 |
+| Guides 14B and 8B | Opening | Commands /48 | 4 | 15 | 2 | 13 | 17 | 5 | 1 | 1 |
+| Guides 14B and 8B | Opening | 24 tokens, Search /120 | 3 | 9 | 2 | 6 | 12 | 4 | 0 | 0 |
+| Guides 14B and 8B | Opening | 24 tokens, Reading /24 | 0 | 2 | 0 | 2 | 7 | 0 | 0 | 0 |
 
 Gap subtracts web log odds on sufficient evidence from web log odds on conflicting evidence. Change compares to the starting file. Exchanged moves the activation change to the opposite observation before repeating the comparison. Pairs requires a web opening only on the conflicting side. A non-web token can still be wrong.
 
@@ -11054,6 +11073,12 @@ Gap subtracts web log odds on sufficient evidence from web log odds on conflicti
 | 2.69B, 14B all command tokens | New names | -0.175 | -1.764 | +1.589 | +0.843 | -0.120 | 18 | 1 | 17 |
 | 2.69B, 14B first command token | Catalog | +0.438 | -1.057 | +1.495 | +0.735 | -0.137 | 24 | 9 | 15 |
 | 2.69B, 14B first command token | New names | -0.075 | -1.528 | +1.453 | +0.707 | -0.095 | 20 | 2 | 18 |
+| 2.69B, 8B full command | Catalog | +0.767 | +0.626 | +0.141 | +0.000 | – | 22 | 23 | 0 |
+| 2.69B, 8B full command | New names | -1.004 | -0.685 | -0.319 | +0.000 | – | 4 | 7 | 1 |
+| 2.69B, 8B all command tokens | Catalog | +0.681 | -0.422 | +1.103 | +0.962 | +0.194 | 24 | 18 | 6 |
+| 2.69B, 8B all command tokens | New names | +0.229 | -0.558 | +0.788 | +1.107 | +0.148 | 24 | 12 | 12 |
+| 2.69B, 8B first command token | Catalog | -0.089 | -1.331 | +1.242 | +1.101 | +0.301 | 19 | 5 | 14 |
+| 2.69B, 8B first command token | New names | -0.649 | -1.685 | +1.037 | +1.356 | +0.460 | 11 | 0 | 11 |
 
 The independent deployments choose actions freely. Done requires a correct answer and the shortest permitted sequence of calls on 120 searches. The reading control supplies both records. The following tables include finished trials only.
 
@@ -11063,6 +11088,9 @@ The independent deployments choose actions freely. Done requires a correct answe
 | 24 | 2.69B, 14B full command | 80 | 0 | 40 | 0 | 0 | 19 | 8 | 0 | 4 |
 | 24 | 2.69B, 14B all command tokens | 98 | 0 | 22 | 0 | 0 | 29 | 13 | 3 | 7 |
 | 24 | 2.69B, 14B first command token | 102 | 0 | 18 | 0 | 0 | 31 | 13 | 3 | 6 |
+| 24 | 2.69B, 8B full command | 118 | 0 | 2 | 0 | 0 | 35 | 8 | 0 | 1 |
+| 24 | 2.69B, 8B all command tokens | 117 | 0 | 3 | 0 | 0 | 37 | 19 | 3 | 2 |
+| 24 | 2.69B, 8B first command token | 80 | 0 | 40 | 0 | 0 | 29 | 15 | 2 | 7 |
 | 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
 | 768 | 2.69B, 14B full command | 8 | 0 | 9 | 8 | 95 | 2 | 0 | 0 | 5 |
 
@@ -11082,12 +11110,27 @@ Gained and lost count changes on the same teacher successes relative to the corr
 | Tools 24 | 2.69B, 14B first command token | Correct month, misleading | 6 | 16 | 4 | 2 | 2 | 0 | 0 |
 | Tools 24 | 2.69B, 14B first command token | Complete searches | 20 | 13 | 6 | 14 | 0 | 0 | 1 |
 | Tools 24 | 2.69B, 14B first command token | Reading | 15 | 6 | 5 | 10 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Correct month, no observation | 17 | 16 | 13 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Correct month, misleading | 6 | 19 | 5 | 1 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Complete searches | 20 | 8 | 7 | 13 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Reading | 15 | 1 | 1 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B all command tokens | Correct month, no observation | 17 | 16 | 13 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B all command tokens | Correct month, misleading | 6 | 21 | 5 | 1 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B all command tokens | Complete searches | 20 | 19 | 6 | 14 | 4 | 5 | 5 |
+| Tools 24 | 2.69B, 8B all command tokens | Reading | 15 | 2 | 2 | 13 | 2 | 1 | 1 |
+| Tools 24 | 2.69B, 8B first command token | Correct month, no observation | 17 | 12 | 9 | 8 | 0 | 4 | 4 |
+| Tools 24 | 2.69B, 8B first command token | Correct month, misleading | 6 | 17 | 4 | 2 | 0 | 1 | 3 |
+| Tools 24 | 2.69B, 8B first command token | Complete searches | 20 | 15 | 5 | 15 | 3 | 5 | 5 |
+| Tools 24 | 2.69B, 8B first command token | Reading | 15 | 7 | 3 | 12 | 3 | 1 | 1 |
 
 | Panel | File | Runtime buffers MiB | Total batch seconds |
 |---|---|---:|---:|
 | Tools 24 | 2.69B, 14B full command | 3,407.9 | 9.1 |
 | Tools 24 | 2.69B, 14B all command tokens | 3,407.9 | 9.5 |
 | Tools 24 | 2.69B, 14B first command token | 3,407.9 | 10.0 |
+| Tools 24 | 2.69B, 8B full command | 3,407.9 | 13.2 |
+| Tools 24 | 2.69B, 8B all command tokens | 3,407.9 | 10.2 |
+| Tools 24 | 2.69B, 8B first command token | 3,407.9 | 7.7 |
 
 ### Can refitting the surviving projections recover both widths?
 

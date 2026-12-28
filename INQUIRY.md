@@ -11,6 +11,7 @@ We can find layers that affect the same decision in two related students. A new 
 | [Training teacher](reports/transfer.md#did-changing-teachers-help-on-the-same-questions-twice) | With the same 3.22B student, switching from 14B to 120B supervision improved short-answer accuracy by 9.6 and 9.5 percentage points across two training seeds. | On 256 harder pairs only one gain and three losses repeated on the same items. |
 | [Student checkpoint](reports/cognition.md#does-the-projection-repair-transfer-to-separate-students) | Fitting surviving weights on intact inputs preserved the internal response to a changed premise better than fitting on previously repaired inputs in six of six comparisons. | The 3B, 8B and 14B checkpoints belong to one family. The intact-input fits retained zero, zero and five of 30 teacher successes under the short limit. |
 | [Guide used to choose channels](reports/cognition.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) | Two guided versions of the same compressed student learned to separate conflicting from sufficient evidence more strongly at the first token. | Both completed fewer independent searches. Both started from the same student and shared the tool demonstrations. |
+| [Fitting tool commands after switching guides](INQUIRY.md#does-the-model-need-to-learn-every-token-of-the-command) | Training every command token increased short searches from 8 to 13 with 14B guidance and from 8 to 19 with 8B guidance. Five newly solved searches were the same. | Only one of those five was a short-budget teacher success. The two edits lost one and five previous searches respectively. |
 
 ### Did refitting the remaining weights help the deployed model?
 
@@ -63,14 +64,32 @@ At the same 768-token limit the local student reserves room for an answer and th
 
 Training every token gave 42 complete commands on the training set against 38 when training the opening. On the check set both fits gained the same 13 commands and lost the same three from a starting score of 13. Our prediction of an advantage for training every token failed here. Both also kept the original four of 32 short reasoning answers on supplied prefixes. The original and both edits scored zero of 16 complete reasoning pairs on that check.
 
+**The tie repeated after changing the guide from 14B to 8B.** On the same check set the 8B-guided file went from 12 to 26 commands out of 48 under both edits. Those two edits agreed on 21 successes. Training every token gained 16 and lost two. Training the opening gained 17 and lost three. All three 8B-guided files kept the same six correct answers and one complete pair on the reasoning check with supplied prefixes.
+
+Across guides, each method fixed five commands that both starting files missed. Three fixes were common to all four edits. All three called for a web measurement. All four edits also lost the same previously correct answer with both records present. These are check questions from a familiar task. Both guides use the same underlying student and tool demonstrations.
+
+The two starting files had identical weights in the edited projection. The measured weight changes were more similar when we changed the training target within one file than when we changed guides. The table compares the actual differences from the original projection after reloading. A cosine of one means the same direction. Reproduce with `./torch-run scale_geometry.py --commands`.
+
+| First edit | Second edit | Different scale changes /73,728 | Scale cosine | Decoded weight cosine |
+|---|---|---:|---:|---:|
+| 14B every token | 8B every token | 73,326 | 0.30797 | 0.29785 |
+| 14B opening | 8B opening | 73,323 | 0.36504 | 0.35709 |
+| 14B every token | 14B opening | 72,998 | 0.67345 | 0.66839 |
+| 8B every token | 8B opening | 72,645 | 0.73472 | 0.74653 |
+
 | Independent catalog, 24 tokens | Searches /120 | Teacher searches kept /20 | Both directions /60 | Reading /24 | Previous search losses | Previous reading losses |
 |---|---:|---:|---:|---:|---:|---:|
 | 120B reference | 20 | 20 | 5 | 15 | – | – |
 | 14B-guided source | 8 | 6 | 0 | 4 | – | – |
-| Every token | 13 | 7 | 3 | 7 | 1 | 1 |
-| Opening only | 13 | 6 | 3 | 6 | 1 | 0 |
+| 14B every token | 13 | 7 | 3 | 7 | 1 | 1 |
+| 14B opening only | 13 | 6 | 3 | 6 | 1 | 0 |
+| 8B-guided source | 8 | 7 | 0 | 1 | 0 | 0 |
+| 8B every token | 19 | 6 | 3 | 2 | 5 | 1 |
+| 8B opening only | 15 | 5 | 2 | 7 | 5 | 1 |
 
-Eleven of the 13 completed searches were the same. All three paired successes in each edit came when the card was present and the observation was absent. Neither edit solved any pair the teacher solved under the short limit. Each file still occupies 1,572,387,744 bytes. We are [changing the cutoff](ACTIVATIONS.md#does-the-verdict-follow-the-numerical-cutoff) while keeping the measurement fixed to test whether these gains depend on the comparison wording.
+**All four edits completed more searches.** At 14B guidance, eleven of the 13 completed searches were the same between fits. With 8B guidance, the every-token fit came within one search of the teacher's total, but matched just six of the teacher's 20 successes. The original file matched seven. Under the short limit none of the four edits solved any of the teacher's five complete comparison pairs.
+
+Training every token gained the same five independent searches across guides. Training the opening gained four in common. Only three searches were new successes for all four edits. All three supplied the card, required a web lookup and asked whether the measurement was **less than** the cutoff. Across all four edits there was one shared improvement on both directions of a comparison. No new reading success repeated across guides with either fit. Each file still occupies 1,572,387,744 bytes. We are [changing the cutoff](ACTIVATIONS.md#does-the-verdict-follow-the-numerical-cutoff) while keeping the measurement fixed to test whether these gains depend on the comparison wording.
 
 ### Which training targets travel between checkpoints?
 

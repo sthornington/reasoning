@@ -1,5 +1,6 @@
-"""Compare the realized conditional and common-bias edits on the same GGUF layer."""
+"""Compare the realized evidence or command edits on the same GGUF layer."""
 
+import argparse
 import math
 
 import bit_tensors as bit
@@ -18,17 +19,24 @@ def similarity(left, right):
     return value
 
 
-def geometry(gg):
+def geometry(gg, commands=False):
     import numpy as np
     import torch
 
+    if commands:
+        import command_margin as experiment
+
+        labels = ["Every token", "Opening"]
+    else:
+        experiment = e
+        labels = ["Conditional", "Reverse", "Lower both"]
     name = e.t.b.f.o.names(e.LAYER)[-1]
     parents = []
     deltas = {}
     for guide in e.ARMS:
-        records = e.verify(guide, e.read(e.marker(guide)))
+        records = experiment.verify(guide, e.read(experiment.marker(guide)))
         base = e.r.source(guide)
-        for k in (base, *e.keys(guide)):
+        for k in (base, *experiment.keys(guide)):
             path = e.t.path(k)
             if e.checksum(path) != records[k]["sha256"]:
                 raise ValueError("Changed export")
@@ -49,25 +57,40 @@ def geometry(gg):
                 deltas[k] = scales - start[0], weights - start[1]
     if not np.array_equal(*parents):
         raise ValueError("Different parent projections")
-    labels = ["Conditional", "Reverse", "Lower both"]
-    for i, left in enumerate(e.keys("14B")):
-        for j, right in enumerate(e.keys("8B")):
-            (s, w), (v, x) = deltas[left], deltas[right]
+
+    def compare(left, right):
+        (s, w), (v, x) = deltas[left], deltas[right]
+        return (
+            int((s != v).sum()),
+            similarity(s, v),
+            similarity(w, x),
+        )
+
+    for i, left in enumerate(experiment.keys("14B")):
+        for j, right in enumerate(experiment.keys("8B")):
+            yield labels[i], labels[j], *compare(left, right)
+    if commands:
+        for guide in e.ARMS:
             yield (
-                labels[i],
-                labels[j],
-                int((s != v).sum()),
-                similarity(s, v),
-                similarity(w, x),
+                f"{guide} every token",
+                f"{guide} opening",
+                *compare(*experiment.keys(guide)),
             )
 
 
 if __name__ == "__main__":
     import torch
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--commands",
+        action="store_true",
+        help="Compare command edits across and within guides",
+    )
+    args = parser.parse_args()
     torch.set_num_threads(2)
     print(
-        "14B guide / 8B guide / different scale deltas / scale cosine / decoded BF16 weight cosine"
+        "Left (default 14B) / Right (default 8B) / different scale deltas / scale cosine / decoded BF16 weight cosine"
     )
-    for a, b, n, c, d in geometry(bit.library()):
+    for a, b, n, c, d in geometry(bit.library(), args.commands):
         print(f"{a} | {b} | {n:,} | {c:+.5f} | {d:+.5f}", flush=True)
