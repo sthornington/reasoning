@@ -193,16 +193,14 @@ def validate_moments(data):
     return data
 
 
-def run(n):
+def evaluate_files(n, cfg, checks, encode):
     import torch
 
     import card_focus
 
     torch.set_num_threads(2)
-    cfg = config(n)
     base = w.pg.base(n)
     drops = t.checked(base)["drop"]
-    checks = references(n)
     data = {}
 
     def evaluate(engine, k):
@@ -211,13 +209,13 @@ def run(n):
         return measure(pred, swapped, targets, checks, k)
 
     with torch.no_grad():
-        qs, work = w.contexts(n, cfg, drops, encode=prompts)
+        qs, work = w.contexts(n, cfg, drops, encode=encode)
         if digest(work[:REPLAY]) != read(y.marker(n))["data"]["held_work"]:
             raise ValueError("Changed held-out work")
         gc.collect()
         torch.cuda.empty_cache()
         targets = {
-            label: w.targets(qs, work, encode=prompts, control=False, guide=role)
+            label: w.targets(qs, work, encode=encode, control=False, guide=role)
             for label, role in TEACHERS.items()
         }
         with (
@@ -237,6 +235,12 @@ def run(n):
                 raise ValueError("Changed predictions after rollback")
     if any(w.checksum(t.path(k)) != sha for k, sha in cfg["hashes"].items()):
         raise ValueError("Changed file after test")
+    return data
+
+
+def run(n):
+    cfg = config(n)
+    data = evaluate_files(n, cfg, references(n), prompts)
     doc = {"config": cfg, "data": data, "digest": digest(data)}
     verify(json.loads(json.dumps(doc)), config(n))
     write(marker(n), doc)

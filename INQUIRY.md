@@ -12,7 +12,7 @@ We can find layers that affect the same decision in two related students. A new 
 
 **A repeatable failure on new questions.** On [64 new pairs](INQUIRY.md#what-did-the-64-new-pairs-show), the student trained to follow a teacher's response changed its predictions more strongly than the student trained to do the opposite. It changed them in nearly the same direction. The extra movement increased total error with both teachers. For future fits we will measure direction, size and successful decisions separately.
 
-**Which weights caused the tool failures?** We [separated losing adapter inputs from changing the main network](INQUIRY.md#which-weights-account-for-the-lost-searches). On the independent catalog, 32 of the 34 lost searches still worked when only the adapter inputs were removed. The next test exchanges nine feed-forward blocks between two equal-sized models.
+**Which weights caused the tool failures?** We [separated losing adapter inputs from changing the main network](INQUIRY.md#which-weights-account-for-the-lost-searches). On the independent catalog, 32 of the 34 lost searches still worked when only the adapter inputs were removed. [Exchanging nine blocks](INQUIRY.md#did-the-larger-student-choose-the-right-nine-blocks) recovered five of those 32. The larger student's selection tied a random control on total searches and failed the reverse test.
 
 **The first improvement on complete answers failed to repeat.** The [14B response edit](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) raised retention of the 120B reference's solutions from 16 to 26 of 95 on the first panel. On [different questions](INQUIRY.md#did-the-reasoning-gain-survive-a-repeat) retention fell from eight to five of 48. Both files won zero games on both panels. We cannot recommend the edit for deployment. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests the same procedure on the same students.
 
@@ -306,6 +306,23 @@ We [masked 82 blocks of adapter inputs](reports/cognition.md#is-the-tool-loss-ca
 **The network change mattered more on this path.** Of the 34 searches the original solved and the newer cut missed, 32 survived the missing-input mask. Those included all eight lost successes shared with the 120B teacher. The order of these interventions matters. A channel's activations can change when an earlier layer changes, even if its own weights remain identical.
 
 We reconstructed all 236 tensors in each file from their common parent and verified identical headers. Only the choice of feed-forward channels differed. We are [testing four layers chosen by the larger student's activations](reports/cognition.md#can-four-layers-from-the-larger-student-predict-which-blocks-to-restore) against three controls. Each substitution exchanges nine blocks with no change to file size. The independent catalog has informed development, and the stronger 768-token teacher solves 117 of the 120 searches.
+
+## Did the larger student choose the right nine blocks?
+
+**The selection helped in one direction and failed our reverse test.** We used the 3.22B student's sensitivity to evidence order to pick four layers. We exchanged the feed-forward channels that differed at those layers between two 2.69B networks. The same adapter was restricted to the shared channels throughout. Each choice exchanges exactly nine blocks out of 624 at fixed model size.
+
+The newer network solved 19 searches. The earlier one solved 50, including 32 that the newer one missed. We counted which of those 32 came back after restoring the selected blocks to the newer network. We also started with the earlier network and counted which of the same 32 disappeared after the opposite exchange. The [prediction](ACTIVATIONS.md#can-four-layers-from-the-larger-student-predict-which-blocks-to-restore) required more recoveries and more disappearances than every control.
+
+| Selection | Searches after restoring /120 | Recovered /32 | Disappeared /32 | Both directions /60 after restoring | Teacher kept /20 after restoring |
+|---|---:|---:|---:|---:|---:|
+| Larger student | 24 | 5 | 8 | 4 | 13 |
+| Similar depth | 18 | 2 | 6 | 2 | 12 |
+| Least sensitive | 18 | 2 | 12 | 2 | 9 |
+| Random | 24 | 4 | 15 | 1 | 10 |
+
+The random substitution damaged eight searches previously correct in both networks when we applied it to the earlier model. The larger student's choice damaged none of those shared successes in either direction. That is worth checking on other tasks. It was a secondary observation on one catalog with one random draw. The [full measurements](reports/cognition.md#can-four-layers-from-the-larger-student-predict-which-blocks-to-restore) separate each direction and record memory and time.
+
+**What would count as progress?** The queued tests repeat the exchange on the first catalog and with the stronger 768-token reference. We will also [run the selected and depth-matched files without the adapter](ACTIVATIONS.md#does-restoring-nine-blocks-preserve-unaided-reasoning) and count any lost reasoning pairs and games. No bytes were saved by the exchange.
 
 ## Can we reuse the larger student's layer numbers?
 

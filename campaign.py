@@ -299,6 +299,7 @@ def order_followups(early_layouts, trimmed):
     import work_relearn
     import work_repeat
     import work_switch
+    import writer_angle
     import writer_cross
     import writer_delta
     import writer_distill
@@ -735,6 +736,18 @@ def order_followups(early_layouts, trimmed):
                         for key in files:
                             yield independent.pop("independent-direct-" + key)
 
+                    def angle_trial(n):
+                        files = tuple(
+                            k
+                            for name in writer_angle.LABELS
+                            for k in writer_angle.keys(n, name)
+                        )
+                        yield from writer_angle.jobs(n)
+                        yield from state_tools.jobs("direct", files)
+                        for k in files:
+                            yield independent.pop("independent-direct-" + k)
+                        yield from layer_reserve.jobs(files)
+
                     yield from physical_cut(24)
                     # Measure the same fresh pairs on both baselines before any repairs.
                     yield from work_repeat.trials(anchors)
@@ -800,7 +813,9 @@ def order_followups(early_layouts, trimmed):
                     yield from work_repeat.trials(repeat_controls)
                     yield writer_sites.job(24)
                     yield from writer_tools.jobs(24, "deliberating", "independent")
-                    yield independent.pop("independent-deliberating-" + writer_mask.SOURCE)
+                    yield independent.pop(
+                        "independent-deliberating-" + writer_mask.SOURCE
+                    )
                     yield from writer_mask.jobs(24, "deliberating", "independent")
                     yield from writer_host.jobs("deliberating", "independent")
                     for model in long_tools[3:]:
@@ -820,6 +835,7 @@ def order_followups(early_layouts, trimmed):
                     yield from work_repeat.trials((cross_eight,))
                     yield writer_cross.job(24, "8B")
                     yield from writer_unaided.jobs()
+                    yield from angle_trial(24)
                     yield from written
                     yield next(middle_answers)
                     yield next(small_answers)
@@ -869,6 +885,7 @@ def order_followups(early_layouts, trimmed):
                     yield from layer_reserve.jobs(writer_distill.keys(14))
                     yield from layer_reserve.jobs(writer_delta.keys(14))
                     yield from layer_reserve.jobs(writer_teacher.keys(14))
+                    yield from angle_trial(14)
                     yield trajectory_prompt.job(14)
                     yield writer_reference.job("student", "main")
                     yield from dense_generation

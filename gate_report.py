@@ -41,6 +41,7 @@ def report():
     import width_answers
     import width_transfer
     import work_cross
+    import writer_angle
     import writer_cross
     import writer_delta
     import writer_distill
@@ -185,6 +186,7 @@ def report():
         + writer_effect.report()
         + writer_identity.report()
         + writer_error.report()
+        + writer_angle.report()
         + writer_sign.report()
         + writer_sites.report()
         + writer_recovery.report()

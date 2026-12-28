@@ -9464,6 +9464,8 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, reverse response | – | – | – | – | – | – | 5 | 5 | 3 |
 | 2.69B, 8B writer | – | – | – | – | – | – | 1 | 1 | 9 |
 | 2.69B, 8B response fit | – | – | – | – | – | – | 1 | 1 | 9 |
+| 2.69B, 8B suppress response | – | – | – | – | – | – | 1 | 1 | 7 |
+| 2.69B, 8B reverse response | – | – | – | – | – | – | 2 | 2 | 9 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -9690,6 +9692,8 @@ The independent reference is the 120B model. The main panel gives each student i
 | 2.69B, reverse response | – | – | – | – | – | – | 5 | 15 | 3 | 12 |
 | 2.69B, 8B writer | – | – | – | – | – | – | 0 | 20 | 9 | 6 |
 | 2.69B, 8B response fit | – | – | – | – | – | – | 0 | 20 | 9 | 6 |
+| 2.69B, 8B suppress response | – | – | – | – | – | – | 0 | 20 | 7 | 8 |
+| 2.69B, 8B reverse response | – | – | – | – | – | – | 1 | 19 | 9 | 6 |
 
 These comparisons count gains and losses on reference successes when switching to positive training. Intervals resample pairs within skill.
 
@@ -9837,6 +9841,14 @@ Compared with each control, count the exact strict searches gained and lost by t
 | 2.69B, response fit | 24 | Shift one block | 18 | 1 | 9 | 1 | 8 | 0 | +9 to +25 |
 | 2.69B, response fit | 24 | Keep old indices | 6 | 3 | 0 | 0 | 3 | 2 | -3 to +10 |
 
+First catalog. Kept and lost count strict successes of the 120B reference with the same token budget per turn. Pairs require both inequalities. Grounded allows extra calls.
+
+| Model | Budget | Adapter | Strict | Kept | Lost | Pairs | Reading | Grounded | Extra bytes | GPU MiB | Seconds |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 24 | Off | 0 | 0 | 27 | 0 | 17 | 0 | 0 | 3,407.9 | 3.3 |
+| 2.69B, local only | 24 | Gather surviving channels | 3 | 0 | 27 | 0 | 17 | 4 | 3,837,632 | 3,411.5 | 6.3 |
+| 2.69B, local only | 24 | Shift one block | 0 | 0 | 27 | 0 | 17 | 0 | 3,837,632 | 3,411.5 | 3.5 |
+
 ### Is the tool loss caused by the missing adapter inputs?
 
 We [mask inputs to the original adapter](ACTIVATIONS.md#is-the-tool-loss-caused-by-the-missing-adapter-inputs) without changing the original network. The missing-channel mask and the new cut's mapped adapter have identical factors when expanded to parent coordinates. Controls remove the same number of blocks from each layer. Overlap counts shared removals. Energy measures the share of squared effective adapter weight removed. Gap averages the absolute difference in log block norms after matching. Zeroing columns saves no bytes.
@@ -9873,6 +9885,30 @@ We [chose four layers](ACTIVATIONS.md#can-four-layers-from-the-larger-student-pr
 | Depth | 15, 21, 23, 25 | 9 |
 | Quiet | 0, 4, 5, 16 | 9 |
 | Random | 0, 2, 11, 15 | 9 |
+
+Strict counts complete searches. Kept and missed partition 120B successes with the same budget. Pairs require both directions of the comparison. MiB sums reported runtime buffers. Seconds cover the batched trial.
+
+| Catalog | Tokens | Model | Strict | Kept | Missed | Pairs | Read | Grounded | MiB | Seconds |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Independent | 24 | Earlier | 50 | 18 | 2 | 14 | 15 | 65 | 3,411.5 | 12.3 |
+| Independent | 24 | Newer | 19 | 10 | 10 | 0 | 11 | 22 | 3,411.5 | 10.1 |
+| Independent | 24 | Larger student restored | 24 | 13 | 7 | 4 | 14 | 26 | 3,411.5 | 10.3 |
+| Independent | 24 | Depth restored | 18 | 12 | 8 | 2 | 13 | 21 | 3,411.5 | 10.0 |
+| Independent | 24 | Quiet restored | 18 | 9 | 11 | 2 | 11 | 18 | 3,411.5 | 9.2 |
+| Independent | 24 | Random restored | 24 | 10 | 10 | 1 | 10 | 27 | 3,411.5 | 12.1 |
+| Independent | 24 | Larger student replaced | 43 | 17 | 3 | 11 | 13 | 60 | 3,411.5 | 13.3 |
+| Independent | 24 | Depth replaced | 45 | 18 | 2 | 12 | 13 | 58 | 3,411.5 | 12.5 |
+| Independent | 24 | Quiet replaced | 35 | 15 | 5 | 11 | 14 | 49 | 3,411.5 | 12.2 |
+| Independent | 24 | Random replaced | 34 | 11 | 9 | 11 | 11 | 44 | 3,411.5 | 12.1 |
+
+Lost counts searches solved only by the earlier endpoint out of the two. We count how many return when restoring the four layers and how many disappear when replacing them in the earlier endpoint. Shared losses count previously correct searches at both endpoints that fail in each mixture. Interaction is the sum of endpoint scores less the sum of mixture scores.
+
+| Catalog | Tokens | Selection | Lost | Recovered | Disappeared | Shared lost restoring | Shared lost replacing | Interaction |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| Independent | 24 | Larger student | 32 | 5 | 8 | 0 | 0 | 2 |
+| Independent | 24 | Depth | 32 | 2 | 6 | 2 | 0 | 6 |
+| Independent | 24 | Quiet | 32 | 2 | 12 | 6 | 6 | 16 |
+| Independent | 24 | Random | 32 | 4 | 15 | 1 | 8 | 11 |
 
 ### Does the prompt change which removal works best?
 
