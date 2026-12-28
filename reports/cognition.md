@@ -10656,6 +10656,30 @@ Gained and lost count changes among the reference successes compared with the lo
 | Tools 24 | 2.69B, Layer 25 alone | 3,407.9 | 14.8 |
 | Tools 24 | 2.69B, 14B tool subset | 3,407.9 | 14.7 |
 
+### Can reversing the late exchange restore reading without giving up searches?
+
+The [reversal experiment](ACTIVATIONS.md#can-reversing-the-late-exchange-restore-reading-without-giving-up-searches) puts one original group back at a time while keeping the other edits from each full-command search. All changes are fixed before testing. Lost counts successes of the corresponding full-command file.
+
+| Model | Panel | Tool loss | Exact /32 | Lost | Pairs /16 | Lost | Preferences /16 | Lost | Commands /48 | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B full command | Fit | 0.4474 | 7 | 0 | 1 | 0 | 2 | 0 | 14 | 0 |
+| 2.69B, 14B full command | Check | 0.4597 | 4 | 0 | 0 | 0 | 1 | 0 | 13 | 0 |
+| 2.69B, 14B restore layer 7 group | Fit | 0.5731 | 5 | 2 | 0 | 1 | 0 | 2 | 9 | 5 |
+| 2.69B, 14B restore layer 7 group | Check | 0.5624 | 4 | 0 | 0 | 0 | 1 | 0 | 7 | 8 |
+| 2.69B, 14B restore layer 25 group | Fit | 0.8051 | 6 | 3 | 1 | 0 | 2 | 0 | 8 | 9 |
+| 2.69B, 14B restore layer 25 group | Check | 0.8278 | 5 | 0 | 0 | 0 | 1 | 0 | 7 | 8 |
+
+Autonomous calls and reading on the independent catalog with the exported files.
+
+| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 23 | 8 | 2 | 87 | 0 | 29 | 20 | 5 | 15 |
+| 24 | 2.69B, local only | 11 | 0 | 109 | 0 | 0 | 1 | 1 | 0 | 8 |
+| 24 | 2.69B, 14B full command | 80 | 0 | 40 | 0 | 0 | 19 | 8 | 0 | 4 |
+| 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
+| 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
+| 768 | 2.69B, 14B full command | 8 | 0 | 9 | 8 | 95 | 2 | 0 | 0 | 5 |
+
 ### Can existing quantization scales carry the correction?
 
 The [scale experiment](ACTIVATIONS.md#can-existing-quantization-scales-carry-the-correction) keeps the same surviving channels and quantization codes. Only existing FP16 scale fields in down projections can change. Local error compares layer outputs on the same intact inputs, relative to the original cut. Improved counts layers with lower local error out of 26. Work and Direct show the end-to-end error in responding to a changed premise divided by the intact response norm. Lower is better for all three errors.

@@ -640,6 +640,16 @@ Values measure changes in log odds for beginning a web request relative to answe
 
 The layer 7 file gained one reading success and lost one. The layer 25 file lost seven. On the separate first catalog, reading scored 17, 17, 10 and 11 in the same row order. The activation test measured the first token in the reconstructed network. The exported file used a different inference engine, so the exact counts can differ.
 
+**Reversing the exchange in the full file exposed a trade-off.** Starting from the 14B-guided file with eleven exchanges, we restored the original group at either layer 7 or layer 25 while keeping all other choices fixed. We [retested both exported files](reports/cognition.md#can-reversing-the-late-exchange-restore-reading-without-giving-up-searches) on six held-out exhibits in both comparison directions. Each count requires every token through termination to match the verified command.
+
+| File | Read and answer /12 | Database /12 | Clean web /12 | Distracted web /12 | Previous commands lost /13 |
+|---|---:|---:|---:|---:|---:|
+| Full file | 6 | 1 | 1 | 5 | 0 |
+| Restore layer 7 group | 5 | 0 | 1 | 1 | 8 |
+| Restore layer 25 group | 7 | 0 | 0 | 0 | 8 |
+
+Restoring the layer 25 group increased reading by one on this check and erased all successful tool commands. It also gained one exact reasoning answer, moving from four to five of 32. Neither reversal solved a complete reasoning pair. The autonomous comparisons test whether these effects survive free generation.
+
 ## Did removing the shared action bias help?
 
 **It changed which weights we tried. The new edit failed its first comparison with random exchanges.** A model can raise the probability of a web request equally in every situation. To ignore that effect when [proposing exchanges](reports/cognition.md#which-exchanges-respond-to-a-change-of-evidence), we subtracted the pooled training signal from the matched signal. We still used the original full score to accept or reject proposals.
