@@ -39,6 +39,7 @@ def report():
     import parcel_report
     import preserve_report
     import reasoned_action
+    import refit_report
     import request_stop
     import stream_balance
     import stream_geometry
@@ -211,6 +212,7 @@ def report():
         + preserve_report.report()
         + web_exchange_report.report()
         + web_reverse_report.report()
+        + refit_report.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()

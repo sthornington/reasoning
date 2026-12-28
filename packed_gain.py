@@ -202,6 +202,10 @@ def hold(engine, payload):
     """Freeze the intact input to each down projection on distinct problems."""
     ids, points, _ = payload
     pos = sample_points(points[1][len(ids) :])
+    return capture(engine, ids, pos)
+
+
+def capture(engine, ids, pos):
     captured = []
     handles = []
 
@@ -293,9 +297,10 @@ def run(n):
     checked(keys(n)[0])
 
 
-def validate(n, cfg, results):
+def validate(n, cfg, results, *, variants=None):
+    variants = keys(n) if variants is None else variants
     if (
-        set(results) != {base(n), *keys(n)}
+        set(results) != {base(n), *variants}
         or len({v["sha256"] for v in results.values()}) != len(results)
         or results[base(n)]["sha256"] != cfg["cut"]
     ):

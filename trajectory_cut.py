@@ -49,6 +49,11 @@ MONTH = {
     "emonthsite": "8B matched layer 23 ×0.75",
     "emonthhigh": "8B matched layer 8 ×1.25",
 }
+REFIT = {
+    "recode": "repack only",
+    "refrozen": "fit on intact states",
+    "reflow": "fit on repaired states",
+}
 SCALES = {"block": "block scales", "row": "row scales", "shift": "shifted scales"}
 WRITERS = {"guide": "14B writer", "partner": "14B other premise", "self": "3B writer"}
 RESPONSES = {
@@ -103,6 +108,7 @@ FILES.update(
         for n, label in WIDTHS.items()
         for k, v in (
             SCALES
+            | REFIT
             | WRITERS
             | RESPONSES
             | EIGHT
@@ -140,6 +146,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in REFIT:
+        import projection_refit
+
+        return projection_refit.marker(n)
     if kind in REVERSE:
         import web_reverse
 
@@ -555,6 +565,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in REFIT:
+        import projection_refit
+
+        return projection_refit.checked(k)
     if kind in REVERSE:
         import web_reverse
 

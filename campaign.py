@@ -268,6 +268,7 @@ def order_followups(early_layouts, trimmed):
     import preserve_search
     import projection_fit
     import projection_fold
+    import projection_refit
     import rank_restore
     import reasoned_action
     import register_trial
@@ -921,6 +922,16 @@ def order_followups(early_layouts, trimmed):
                                 yield from state_tools.jobs("direct", reversed_files)
                                 for name in reversed_files:
                                     yield independent.pop("independent-direct-" + name)
+                            for width in (14, 24):
+                                repair_files = projection_refit.keys(width)
+                                yield projection_refit.job(width)
+                                yield from state_tools.jobs("direct", repair_files)
+                                for name in repair_files:
+                                    yield independent.pop("independent-direct-" + name)
+                            for width in (14, 24):
+                                yield from layer_reserve.jobs(
+                                    projection_refit.keys(width)
+                                )
                             for g in preserve_search.ARMS:
                                 yield from layer_reserve.jobs(preserve_search.keys(g))
                             yield from layer_reserve.jobs(sites)
