@@ -1,0 +1,134 @@
+"""Aggregate cross-checkpoint response errors, complete paired answers and losses."""
+
+import math
+
+import refit_transfer as t
+from followups import row
+
+
+def summarize(arm, cases, test):
+    scores = t.outcome(arm["answers"][test], cases)
+    return (
+        scores[0],
+        scores[1],
+        {
+            k: {p for p in scores[1] if cases[p * 2].domain == k}
+            for k in t.tr.bal.s.lessons.KINDS
+        },
+    )
+
+
+def transfers(ref, prior, current):
+    if ref is None:
+        return ["–"] * 4
+    return [
+        len(current & ref),
+        len(ref - current),
+        len((current - prior) & ref),
+        len((prior - current) & ref),
+    ]
+
+
+def report():
+    data = {r: t.checked(r) for r in t.LABELS if t.marker(r).exists()}
+    if not data:
+        return []
+    rows, errors, costs, gains = [], [], [], []
+    for i, cases in enumerate(t.panels()):
+        panel = i + 1
+        ref = (
+            summarize(data["teacher"]["teacher"], cases, i)[1]
+            if "teacher" in data
+            else None
+        )
+        for role, entries in data.items():
+            model = t.LABELS[role]
+            teacher = role == "teacher"
+            outcomes = {k: summarize(v, cases, i) for k, v in entries.items()}
+            if not teacher:
+                n, effect, low, high = t.r.t.contrast(
+                    *(entries[arm]["errors"][i] for arm in t.FIT)
+                )
+                errors.append(
+                    row(model, panel, n, f"{effect:+.4f}", f"{low:+.4f} to {high:+.4f}")
+                )
+            for key, record in entries.items():
+                name = "Reference" if teacher else t.ARMS[key]
+                hits, pairs, tasks = outcomes[key]
+                ratio = "–"
+                if not teacher:
+                    diff, den = record["errors"][i]
+                    ratio = f"{math.sqrt(sum(diff) / sum(den)):.4f}"
+                    for prior in (
+                        ("intact",)
+                        if key == "cut"
+                        else ("intact", "cut")
+                        if key in t.FIT
+                        else ()
+                    ):
+                        old = outcomes[prior][1]
+                        gains.append(
+                            row(
+                                model,
+                                panel,
+                                name,
+                                t.ARMS[prior],
+                                len(pairs - old),
+                                len(old - pairs),
+                                *transfers(ref, old, pairs),
+                            )
+                        )
+                    if i == 0:
+                        costs.append(
+                            row(
+                                model,
+                                name,
+                                f"{record['parameters']:,}",
+                                f"{record['peak'] / 2**20:,.1f}",
+                                *(f"{s['seconds']:.1f}" for s in record["answers"]),
+                            )
+                        )
+                rows.append(
+                    row(
+                        model,
+                        panel,
+                        name,
+                        ratio,
+                        len(hits),
+                        len(pairs),
+                        *(
+                            len(tasks[d])
+                            for d in ("balance", "order", "grid", "evidence")
+                        ),
+                    )
+                )
+    return [
+        "### Does the projection repair transfer to separate students?",
+        "",
+        "The [transfer protocol](ACTIVATIONS.md#does-the-projection-repair-transfer-to-separate-students) removes one quarter of each feed-forward layer using the checkpoint’s own activation ranking. The full output projection is then refitted from either intact or progressively repaired inputs. Only the originals supply target activations. The 120B model is a behavioral reference. The checkpoints share one family. These are in-memory BF16 trials.",
+        "",
+        "Each new panel has 64 pairs. Both generated answers must be correct within 24 tokens each. Each skill has 16 pairs. Evidence is supplied. Error is the norm of the discrepancy in the final hidden-state change divided by the norm of the intact change, measured before any answer tokens.",
+        "",
+        "| Model | Set | Fit | Error | Singles /128 | Pairs /64 | Balance | Order | Grid | Evidence |",
+        "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "Positive reductions favor fitting on repaired inputs over fitting on intact inputs. Intervals resample complete pairs 2,000 times within skill and difficulty. They describe problem variation within a checkpoint.",
+        "",
+        "| Model | Set | Lower error /64 | Reduction | Descriptive 95% interval |",
+        "|---|---:|---:|---:|---|",
+        *errors,
+        "",
+        "The first two counts compare all pairs against the named baseline. The final four track the same successes as the 120B teacher. A dash indicates a pending reference.",
+        "",
+        "| Model | Set | Fit | Compared with | Gained | Lost | Teacher kept | Missed | Gained | Lost |",
+        "|---|---:|---|---|---:|---:|---:|---:|---:|---:|",
+        *gains,
+        "",
+        "Counts cover the text model. Peak allocated GPU memory includes experimental controls held in the same process. Batch times cover generation on all 128 prompts per set. These measurements cannot establish standalone file size or deployment memory.",
+        "",
+        "| Model | Fit | Parameters | Experiment peak MiB | Set 1 seconds | Set 2 seconds |",
+        "|---|---|---:|---:|---:|---:|",
+        *costs,
+        "",
+    ]

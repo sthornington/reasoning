@@ -271,6 +271,7 @@ def order_followups(early_layouts, trimmed):
     import projection_refit
     import rank_restore
     import reasoned_action
+    import refit_transfer
     import register_trial
     import renamed_paths
     import request_stop
@@ -916,12 +917,15 @@ def order_followups(early_layouts, trimmed):
                                 "independent-deliberating-" + small_base
                             )
                             yield from layer_reserve.jobs((small_base,))
+                            for role in ("student", "middle", "dense"):
+                                yield refit_transfer.job(role)
                             for guide in web_reverse.ARMS:
                                 reversed_files = web_reverse.keys(guide)
                                 yield web_reverse.job(guide)
                                 yield from state_tools.jobs("direct", reversed_files)
                                 for name in reversed_files:
                                     yield independent.pop("independent-direct-" + name)
+                            yield refit_transfer.job("teacher")
                             for width in (14, 24):
                                 repair_files = projection_refit.keys(width)
                                 yield projection_refit.job(width)
