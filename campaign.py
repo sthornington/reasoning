@@ -291,6 +291,8 @@ def order_followups(early_layouts, trimmed):
     import request_stop
     import residual_lora
     import restore_web
+    import rule_sites
+    import rule_switch
     import selection_matched
     import state_bridge
     import state_completion
@@ -1080,6 +1082,12 @@ def order_followups(early_layouts, trimmed):
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
                             yield from work_repeat.trials((reverse, unfitted))
+                            yield rule_switch.prepare()
+                            yield rule_sites.job()
+                            yield rule_switch.trial("teacher", "train")
+                            yield rule_switch.trial("teacher")
+                            yield rule_switch.trial(rule_switch.INTACT)
+                            yield rule_switch.trial(rule_switch.BASE)
                             for name in channel_policy.FILES:
                                 yield responses.pop("exchange-answer-" + name)
                             yield from command_starts.jobs(continue_command.FILES[1:])
