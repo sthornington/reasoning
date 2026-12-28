@@ -1,6 +1,30 @@
 # Can the student conserve reasoning and tool use?
 
-The latest repair improved autonomous retrieval on an independent catalog from 35 to 51 of 120 questions. It kept 22 of the 24 reasoning pairs the 2.69B parent had solved and added one. The 120B teacher solved 95 of 112 reasoning pairs and won 24 games. The repaired student won none.
+The 2.69B and 1.71B students both passed all 32 checks of a single calculation token. Working on their own, they solved 22 and one of 112 reasoning pairs respectively. The 120B teacher solved 95 and won all 24 games. Both students lost every game.
+
+## What survived direct training at 1.71B?
+
+**The smaller student learned when to stop. Most of the reasoning is still missing.** Both widths saw the same 512 exercises and 320 verified teacher decisions. We [trained the smaller file directly](ACTIVATIONS.md#can-learning-on-the-smaller-deployment-recover-more-than-projecting-into-it) and compared it with a projected copy of the wider adapter and a fit that learned only the answers. The projected adapter reduced the error in the wider adapter's output by 97.2% on sampled inputs.
+
+| File | Normal closures /224 | Correct replies /224 | Reasoning pairs /112 | Teacher pairs kept /95 | Complete lookups /72 | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B worked steps | 218 | 58 | 22 | 22 | 17 | 12 |
+| 2.69B answers only | 224 | 36 | 3 | 1 | 16 | 4 |
+| 1.71B before training | 0 | 5 | 0 | 0 | 3 | 9 |
+| 1.71B projected from 2.69B | 0 | 11 | 1 | 1 | 0 | 2 |
+| 1.71B worked steps | 186 | 21 | 1 | 1 | 4 | 9 |
+| 1.71B answers only | 224 | 23 | 0 | 0 | 6 | 9 |
+
+The [reasoning test](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) allows 768 tokens. Normal closure means the model ended its work field itself. It can still get credit after a forced closure. Both questions must be right to earn a pair. Only one corrected score comparison survived in the smaller worked model. It lost 94 teacher successes. Neither directly trained 1.71B file passed any of the [32 fresh groups with distractions](reports/cognition.md#do-the-repairs-handle-new-tasks-and-ignore-distractions). The separate [lookup test](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens) permits 24 tokens per turn. The teacher completed 27 of 72 and the smaller worked model kept one of those 27.
+
+The [single-token checks](reports/cognition.md#can-an-adapter-move-to-a-narrower-model) supply the correct work up to the first calculation token that differs between paired questions. The wording is familiar. The unaided test uses different questions. We need a comparison on identical questions to tell how much of the gap comes from the supplied work.
+
+| Worked model and adapter | Parameters | Total bytes | GPU buffers MiB | Batched seconds |
+|---|---:|---:|---:|---:|
+| 2.69B | 2,694,822,912 | 1,576,225,376 | 3,411.53 | 46.8 |
+| 1.71B | 1,712,503,808 | 1,065,896,544 | 2,916.78 | 56.3 |
+
+The smaller deployment saved 32.4% of file bytes and 14.5% of reported GPU buffers. It took longer in this run. Seconds sum batched calls for the reasoning and game suite, including different output lengths. Buffers exclude other process memory. We changed channel selection, scales and precision along with width.
 
 ## Can we repair a missing lookup without losing earlier decisions?
 

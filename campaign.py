@@ -193,6 +193,7 @@ def order_followups(early_layouts, trimmed):
     import down_lora
     import function_order
     import gate_trial
+    import gate_width
     import layer_allocation
     import layer_lora
     import layer_reserve
@@ -221,6 +222,7 @@ def order_followups(early_layouts, trimmed):
     import state_protect
     import state_sites
     import state_tools
+    import state_trace
     import state_transfer
     import transfer_trial
     import venue_trial
@@ -371,8 +373,13 @@ def order_followups(early_layouts, trimmed):
         yield tool
         yield test
         yield transfer_run
-    yield from fresh[3:]
+    yield from gate_width.jobs()
+    yield fresh[3]
+    yield from state_trace.jobs()
+    yield from fresh[4:]
     yield gate_trial.reference()
+    for k in (*state_fit.NATIVE, *gate_width.SMALL):
+        yield independent.pop("independent-direct-" + k)
     yield from independent.values()
     for combined, alternate in zip(mixes[1:], transfer_mixes[1:], strict=True):
         yield combined

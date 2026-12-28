@@ -20,6 +20,10 @@ FILES = {
     t.BASE: "Cut",
     h.PARENT: "Layer 0 parent",
     **p.FILES,
+    **t.fit.NATIVE,
+    t.bridge.BASE: t.bridge.FILES[t.bridge.BASE],
+    "map-pair": t.bridge.FILES["map-pair"],
+    **t.native.FILES,
 }
 CONDITIONS = {
     "neither": (False, "empty", "both"),
@@ -206,19 +210,18 @@ async def teacher(engine, k, _):
 
 def run(k, mode):
     cfg = spec(k, mode)
-    if k in (t.INTACT, t.BASE):
+    if "adapter" not in cfg:
         rows, cost = e.run_student(
             k, mode, marker(k, mode).parent, evaluate_panel=evaluate
         )
     else:
-        adapter = h.sites.path(k) if k == h.PARENT else p.path(k)
         rows, cost = t.trial.adapter(
             k,
             mode,
             config=spec,
             path=marker,
             evaluator=evaluate,
-            files=(t.fit.n.b.path(t.BASE), adapter),
+            files=t.adapter_files(k),
         )
     save(k, mode, cfg, rows, cost)
 

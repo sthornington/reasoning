@@ -2,7 +2,7 @@
 
 import math
 import random
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from statistics import mean
 from types import SimpleNamespace
 
@@ -186,11 +186,11 @@ def exchange(engine, indices, ends):
             h.remove()
 
 
-def validate(data):
+def validate(data, fixed=None):
     panels = data["panels"]
     first = panels["original"]["base"]
-    if set(panels) != set(PANELS) or data["sites"] != choose(
-        [mean(delta(first, a)) for a in data["single"]]
+    if set(panels) != set(PANELS) or data["sites"] != (
+        choose([mean(delta(first, a)) for a in data["single"]]) | (fixed or {})
     ):
         raise ValueError("Map or selection changed")
     for p in panels.values():
@@ -215,51 +215,57 @@ def checked():
     return v["data"]
 
 
+def scan(engine, params, fixed=None):
+    """Select on the first panel only. Test locked sites without re-ranking."""
+    import torch
+
+    first = c.batch(engine.tok, prompts("original"))
+
+    def logits(batch):
+        return x.base.s.last(engine, batch)
+
+    raw = logits(first)
+    data = {"panels": {}}
+    with s.d.install(engine, params) if params is not None else nullcontext():
+        for name in PANELS:
+            batch = first if name == "original" else c.batch(engine.tok, prompts(name))
+            base = logits(batch)
+            panel = {
+                "base": measure(base),
+                "empty": measure(
+                    logits(c.batch(engine.tok, prompts(name, True))), True
+                ),
+            }
+
+            def swap(indices, batch=batch):
+                with exchange(engine, indices, batch[1]):
+                    return measure(logits(batch))
+
+            if name == "original":
+                data["single"] = [swap([i]) for i in range(m.N)]
+                data["sites"] = choose(
+                    [mean(delta(panel["base"], a)) for a in data["single"]]
+                )
+                data["sites"].update(fixed or {})
+                print("Selected", data["sites"], flush=True)
+            for k, indices in data["sites"].items():
+                panel[k] = swap(indices)
+            if not torch.equal(base, logits(batch)):
+                raise ValueError("Swap rollback failed")
+            data["panels"][name] = panel
+            print(name, panel["base"], flush=True)
+    if not torch.equal(raw, logits(first)):
+        raise ValueError("Adapter rollback failed")
+    return data
+
+
 def run():
     import torch
 
     cfg = config()
     ROOT.mkdir(parents=True, exist_ok=True)
     with s.card_focus.deployed(s.n.SOURCE) as (engine, g), torch.no_grad():
-        params = donor(g)
-        first = c.batch(engine.tok, prompts("original"))
-
-        def logits(batch):
-            return x.base.s.last(engine, batch)
-
-        raw = logits(first)
-        data = {"panels": {}}
-        with s.d.install(engine, params):
-            for name in PANELS:
-                batch = (
-                    first if name == "original" else c.batch(engine.tok, prompts(name))
-                )
-                base = logits(batch)
-                panel = {
-                    "base": measure(base),
-                    "empty": measure(
-                        logits(c.batch(engine.tok, prompts(name, True))), True
-                    ),
-                }
-
-                def swap(indices, batch=batch):
-                    with exchange(engine, indices, batch[1]):
-                        return measure(logits(batch))
-
-                if name == "original":
-                    data["single"] = [swap([i]) for i in range(m.N)]
-                    data["sites"] = choose(
-                        [mean(delta(panel["base"], a)) for a in data["single"]]
-                    )
-                    print("Selected", data["sites"], flush=True)
-                for k, indices in data["sites"].items():
-                    panel[k] = swap(indices)
-                if not torch.equal(base, logits(batch)):
-                    raise ValueError("Swap rollback failed")
-                data["panels"][name] = panel
-                print(name, panel["base"], flush=True)
-        if not torch.equal(raw, logits(first)):
-            raise ValueError("Adapter rollback failed")
+        data = scan(engine, donor(g))
     validate(data)
     if cfg != config():
         raise ValueError("Input drift")

@@ -86,10 +86,14 @@ def solve(source, target, role):
 
 
 def donor(g, source=SOURCE, *, device="cuda"):
+    meta = s.checked(source)
+    return load_adapter(g, s.path(source), meta["sha256"], s.n.b.WIDTH, device)
+
+
+def load_adapter(g, file, sha, width, device="cuda"):
     import torch
 
-    meta = s.checked(source)
-    book = g.GGUFReader(str(s.path(source)))
+    book = g.GGUFReader(str(file))
     if float(book.fields[g.Keys.Adapter.LORA_ALPHA].contents()) != s.d.ALPHA:
         raise ValueError("Scale mismatch")
     weights = {x.name: x.data for x in book.tensors}
@@ -102,10 +106,11 @@ def donor(g, source=SOURCE, *, device="cuda"):
     ]
     if (
         any(
-            a.shape != (s.d.RANK, s.n.b.WIDTH) or b.shape != (s.d.HIDDEN, s.d.RANK)
+            a.shape != (s.d.RANK, width) or b.shape != (s.d.HIDDEN, s.d.RANK)
             for a, b in pairs
         )
-        or checksum(s.path(source)) != meta["sha256"]
+        or len(weights) != 2 * s.n.b.f.N
+        or checksum(file) != sha
     ):
         raise ValueError("Different donor")
     return pairs

@@ -3,6 +3,7 @@
 from statistics import mean
 
 import gate_trial as trial
+import gate_width
 import state_gate as h
 import state_protect as p
 from followups import row
@@ -100,6 +101,7 @@ def report():
                     )
                 )
         lines.append("")
+    lines += gate_width.report()
     for mode, limit in trial.t.MODE.items():
         lines += independent(mode, limit)
     return lines

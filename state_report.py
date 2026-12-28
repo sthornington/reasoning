@@ -29,6 +29,7 @@ def prefix_diagnostic(data):
 
 def report():
     import gate_report
+    import state_trace
 
     records = {k: fit.checked(k) for k in fit.ARMS if fit.marker(k).exists()}
     lines = []
@@ -88,6 +89,7 @@ def report():
         if not tools.marker(tools.BASE, mode).exists():
             continue
         lines += tool_table(mode, limit)
+    lines += state_trace.report()
     lines += composition() + contrast_report() + gate_report.report() + overlap()
     return lines
 

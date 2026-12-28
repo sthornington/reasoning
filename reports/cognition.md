@@ -5559,6 +5559,8 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Mapped, open | 21 | 74 | 9 | 0 | 24 | 0 | 3,411.53 | 35.8 |
 | Random, protected | 20 | 75 | 10 | 0 | 24 | 0 | 3,411.53 | 36.4 |
 | Quiet, protected | 16 | 79 | 11 | 0 | 24 | 0 | 3,411.53 | 51.3 |
+| 1.71B, trained steps | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 56.3 |
+| 1.71B, trained answers | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 4.7 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5582,6 +5584,8 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Mapped, open | 0 | 6 | 6 | 9 | 0 | 0 | 0 |
 | Random, protected | 0 | 10 | 6 | 4 | 0 | 0 | 0 |
 | Quiet, protected | 0 | 9 | 6 | 1 | 0 | 0 | 0 |
+| 1.71B, trained steps | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 1.71B, trained answers | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5608,6 +5612,8 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | Mapped, open | 11/47 | 5/34 | 9 | 0 |
 | Random, protected | 12/47 | 4/34 | 10 | 0 |
 | Quiet, protected | 11/47 | 2/34 | 11 | 0 |
+| 1.71B, trained steps | 1/47 | 0/34 | 14 | 0 |
+| 1.71B, trained answers | 0/47 | 0/34 | 14 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5635,6 +5641,8 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Mapped, open | 54 | 36.4 | 218 | 3 | 3 | 0 |
 | Random, protected | 58 | 32.5 | 221 | 2 | 1 | 0 |
 | Quiet, protected | 55 | 43.3 | 216 | 5 | 3 | 0 |
+| 1.71B, trained steps | 21 | 36.4 | 186 | 3 | 35 | 0 |
+| 1.71B, trained answers | 23 | 4.2 | 224 | 0 | 0 | 0 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5701,6 +5709,8 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Mapped, open | 51 | 20 | 7 | 2 | 12 | 0 | 3,411.53 | 10.54 |
 | Random, protected | 69 | 26 | 5 | 1 | 7 | 0 | 3,411.53 | 9.68 |
 | Quiet, protected | 69 | 25 | 4 | 3 | 8 | 0 | 3,411.53 | 9.19 |
+| 1.71B, trained steps | 8 | 4 | 0 | 9 | 26 | 0 | 2,916.78 | 4.48 |
+| 1.71B, trained answers | 15 | 6 | 0 | 9 | 25 | 1 | 2,916.78 | 4.80 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -5945,10 +5955,14 @@ A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wordin
 | Mapped, open | 34 | 11 | 13 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 10.5 |
 | Random, protected | 36 | 10 | 13 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.0 |
 | Quiet, protected | 35 | 9 | 13 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 13.2 |
+| 1.71B, trained steps | 14 | 2 | 4 | 0 | – | 0 | 0 | 0 | 0 | 2,916.78 | 20.6 |
+| 1.71B, trained answers | 24 | 1 | 11 | 0 | – | 0 | 0 | 0 | 0 | 2,916.78 | 3.1 |
 
 ## Can an adapter move to a narrower model?
 
 The [transport test](ACTIVATIONS.md#can-the-correction-travel-from-269b-to-171b) uses a recipient with 1,711,438,848 parameters in 1,063,762,848 bytes. Donor at decision supplies just the correction from the wider model at the last position in each layer. Exchanged donor supplies its counterpart from the other question. The three fitted files run without a donor and apply the new weights at every position. Compare the [free reasoning and game runs](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) separately.
+
+[Direct fits](ACTIVATIONS.md#can-learning-on-the-smaller-deployment-recover-more-than-projecting-into-it) train the same batches on the smaller file. They use the same rank as the projected updates. They have no target for internal reconstruction, so the error reductions are left blank.
 
 Both requires getting the first differing token right for both questions. Calculation supplies the common prefix of the steps and Answer uses the direct template. We combine the two difficulty levels. Margin is the average logit difference against the paired alternative. Error reductions compare the fitted and donor corrections on held-out recipient inputs, with one vote per layer. Difference compares the changes across paired prompts. A negative value means more squared error than predicting zero.
 
@@ -5960,6 +5974,8 @@ Both requires getting the first differing token right for both questions. Calcul
 | 1.71B, paired | 22 | +3.93 | 0 | -0.03 | 97.2% | 52.2% | 1,064,960 | 2,133,696 |
 | 1.71B, ordinary | 22 | +3.91 | 0 | -0.03 | 97.5% | 48.4% | 1,064,960 | 2,133,696 |
 | 1.71B, reversed | 22 | +3.85 | 0 | -0.04 | 96.2% | -70.4% | 1,064,960 | 2,133,696 |
+| 1.71B, trained steps | 32 | +6.64 | 1 | -0.00 | – | – | 1,064,960 | 2,133,696 |
+| 1.71B, trained answers | 18 | +1.47 | 0 | +0.00 | – | – | 1,064,960 | 2,133,696 |
 
 We also compare the signed margins on the same questions. Each value is the first treatment minus the second with a descriptive 95% interval from 1,000 paired bootstrap samples within domain and difficulty. Each of those eight strata has only four pairs. The intervals describe variation across these questions, with one training seed.
 
