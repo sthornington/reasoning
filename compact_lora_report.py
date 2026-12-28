@@ -9,6 +9,7 @@ c, p, r, u = t.c, t.p, t.r, t.u
 
 def report():
     from followups import row
+    from verdict_report import outcomes
 
     if not c.DONE.exists():
         return t.position.report([])
@@ -74,6 +75,17 @@ def report():
             ]
         )
         costs = []
+        decisions = []
+        for code, label in (
+            ("teacher", "120B"),
+            (p.SOURCE, "2.08B"),
+            (r.SOURCE, "1.71B protected"),
+        ):
+            if code == r.SOURCE and mode == t.MODE:
+                records_in = read(p.marker(code))["data"]["tools"]
+            else:
+                records_in = read(p.lookup.marker(code, mode))["rows"]
+            decisions.append(row(label, *outcomes(records_in)))
         shared = t.config(keys[0], records, mode)
         for k in keys:
             a, b, result, new = t.checked(k, records, mode, shared=shared)
@@ -101,6 +113,7 @@ def report():
                 )
             )
             data = read(t.marker(k, mode))["data"]
+            decisions.append(row(c.ALL[k], *outcomes(data["tools"])))
             if mode == t.MODE:
                 positions.append(
                     (
@@ -122,6 +135,12 @@ def report():
             )
         output.extend(
             [
+                "",
+                "For each original comparison pair, count cases where both runs made the required calls in order before the final turn. Count repeated YES or NO, missing verdicts and changed verdicts within that subset. A switch alone does not establish correctness. Each model reaches a different subset.",
+                "",
+                "| File | Reached /36 | Both YES | Both NO | Missing | Switched |",
+                "|---|---:|---:|---:|---:|---:|",
+                *decisions,
                 "",
                 "GPU buffers include any adapter. Time sums batched generation calls for both tool panels. At the short budget it also includes the unaided questions, games, rules and 144 position probes.",
                 "",

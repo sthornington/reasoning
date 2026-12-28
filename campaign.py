@@ -184,6 +184,7 @@ def prioritize_stopping_checks(tasks):
 
 def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
+    import action_boundary
     import action_replay
     import compact_lora
     import compact_lora_trial
@@ -203,6 +204,7 @@ def order_followups(early_layouts, trimmed):
     import projection_fold
     import renamed_paths
     import transfer_trial
+    import verdict_map
 
     def reserve(roles):
         return live.trials((key, "reserve") for key in roles)
@@ -260,7 +262,11 @@ def order_followups(early_layouts, trimmed):
     yield from name_trials
     yield compact_lora.varied_job()
     yield from compact_lora_trial.jobs(varied=True)
+    yield verdict_map.job()
+    boundary = list(action_boundary.jobs())
+    yield from boundary[:2]
     yield from transfer_jobs
+    yield from boundary[2:]
     yield from compact_lora_trial.jobs("deliberating")
     yield from compact_lora_trial.jobs("deliberating", varied=True)
     yield from order_play.jobs()

@@ -26,6 +26,17 @@ Both separate adapters retained all eleven tool successes of the 1.71B file. Eac
 
 **Position is a candidate shortcut.** On the [first-action probe](reports/cognition.md#does-the-position-of-the-evidence-change-the-first-action), the earlier new-name scale fit answered immediately on zero, four and seventeen of 24 reading prompts as the relevant card moved from first to middle to last. Its lessons had always put the correct supplied card last. A [controlled follow-up](ACTIVATIONS.md#does-changing-only-the-order-of-the-lessons-help) varies that position in both LoRA fits. Further evidence of generalization needs independent tasks.
 
+### What happened when the card moved during training?
+
+**Both placements improved reading and still lost tool decisions.** We [varied only the supplied card's position](ACTIVATIONS.md#does-changing-only-the-order-of-the-lessons-help) in 88 reading demonstrations. Both adapters went from five to ten successes on 24 original reading controls. Each solved eight of the 24 matched first-action pairs at every position. With the original lessons, both had solved four when the changed card was first.
+
+| Placement | Tools /72 | Both /36 | Reading /24 | Changed tools /72 | Changed reading /24 | Whole maps /16 |
+|---|---:|---:|---:|---:|---:|---:|
+| Source | 26 → 25 | 4 → 3 | 5 → 10 | 11 → 10 | 9 → 11 | 5 → 6 |
+| Random | 28 → 26 | 5 → 4 | 5 → 10 | 12 → 8 | 10 → 11 | 6 → 6 |
+
+The source placement lost one earlier tool success. Random lost three and gained one. Both still solved just one paired comparison on the changed catalog and zero short unaided pairs or games. The original merged adapters had each retrieved both sets of required evidence in 23 of 36 pairs. In 21 they then gave two affirmative verdicts. The other two pairs lacked two valid verdicts. This motivated a [separate intervention on the verdict](ACTIVATIONS.md#where-does-the-verdict-follow-the-comparison).
+
 ## Does sorting by decision give us a useful target?
 
 **Yes for locating an effect. Deletion still hurts.** In the 2.08B file we [sorted 3,584 channels per layer](reports/cognition.md#can-we-separate-channels-by-the-decision-they-affect) using our own code. One block of 256 channels was selected for deciding which source to request. A second, disjoint block was selected for following a changed rule. The remaining channels were ordered by the stronger of their two normalized effects. The inverse restored all three matrices in every layer. Sorting alone changed none of 120 leading tokens.

@@ -4865,6 +4865,8 @@ Lookups combines the first three columns of scores. All three counts the questio
 | 24 | Refit random six | 6 | 12 | 1 | 10 | 19 | 1 | 0 | 18 | 0 | 0 | 0 | 8 |
 | 24 | Refit all 52 | 19 | 14 | 7 | 13 | 40 | 5 | 4 | 10 | 0 | 0 | 0 | 4 |
 | 768 | 120B | 24 | 22 | 24 | 24 | 70 | 22 | 22 | 0 | 2 | 0 | – | – |
+| 768 | Refit all 52 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | – | 70 |
+| 768 | 1.71B protected | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | – | 70 |
 
 ### Which source does the model try first?
 
@@ -4883,6 +4885,8 @@ In all 72 lookup decisions the requested exhibit is missing. The first four coun
 | 24 | Refit random six | 55 | 10 | 1 | 6 | 34 | 19 | 19 |
 | 24 | Refit all 52 | 65 | 1 | 0 | 6 | 53 | 40 | 40 |
 | 768 | 120B | 72 | 0 | 0 | 0 | 72 | 72 | 70 |
+| 768 | Refit all 52 | 0 | 0 | 0 | 72 | 0 | 0 | 0 |
+| 768 | 1.71B protected | 0 | 0 | 0 | 72 | 0 | 0 | 0 |
 
 ### What does the transfer cost at inference?
 
@@ -5094,7 +5098,11 @@ Each export has 1,711,438,848 parameters in 1,063,762,848 bytes. The table uses 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1.71B protected | 0 | 0 | 242 | 4 | 11 | 30 | 1 | 8 | 7 | 2,914.8 | 12.9 |
 | Earlier refit | 0 | 0 | 253 | 5 | 5 | 36 | 1 | 8 | 16 | 2,914.8 | 14.1 |
+| Original names | 0 | 0 | 264 | 8 | 16 | 25 | 1 | 7 | 11 | 2,914.8 | 13.7 |
+| Reassigned names | 0 | 0 | 243 | 4 | 19 | 24 | 3 | 7 | 8 | 2,914.8 | 14.0 |
 | New names | 0 | 0 | 257 | 5 | 20 | 26 | 6 | 8 | 0 | 2,914.8 | 13.8 |
+| Selected twelve | 0 | 0 | 242 | 2 | 19 | 25 | 4 | 8 | 5 | 2,914.8 | 13.7 |
+| Random twelve | 0 | 0 | 240 | 4 | 18 | 26 | 4 | 8 | 5 | 2,914.8 | 13.8 |
 
 First counts correct initial requests. Enough requires retrieval of all needed evidence. Grounded also requires the correct decision and citations. Tools excludes extra calls. Both counts two correct opposite comparisons for the same subject and condition. On reading controls all evidence is supplied. Answered counts direct answers and Called counts unnecessary lookups. Invalid responses can fall in neither group.
 
@@ -5102,7 +5110,11 @@ First counts correct initial requests. Enough requires retrieval of all needed e
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1.71B protected | 32 | 26 | 11 | 11 | 0 | 13 | 2 | 8 | 7 |
 | Earlier refit | 19 | 15 | 6 | 5 | 0 | 20 | 2 | 17 | 16 |
+| Original names | 36 | 33 | 16 | 16 | 3 | 17 | 1 | 11 | 11 |
+| Reassigned names | 44 | 35 | 19 | 19 | 3 | 16 | 1 | 9 | 8 |
 | New names | 48 | 44 | 22 | 20 | 2 | 0 | 16 | 7 | 0 |
+| Selected twelve | 48 | 41 | 19 | 19 | 0 | 9 | 6 | 8 | 5 |
+| Random twelve | 47 | 40 | 18 | 18 | 0 | 10 | 6 | 8 | 5 |
 
 ### Different names, assignments and question wording at 24 tokens
 
@@ -5127,6 +5139,8 @@ The name probes score a complete first request under supplied prefixes, the two-
 | Encode again | 1,711,438,848 | 1,063,762,848 | 1 | 6 | 1.834 | 3 | 6 | 2.735 |
 | Source merged | 1,711,438,848 | 1,063,762,848 | 5 | 6 | 2.111 | 6 | 6 | 3.103 |
 | Random merged | 1,711,438,848 | 1,063,762,848 | 5 | 6 | 2.054 | 6 | 6 | 3.067 |
+| Source, varied order | 1,712,503,808 | 1,065,896,544 | 6 | 6 | 2.237 | 10 | 6 | 3.325 |
+| Random, varied order | 1,712,503,808 | 1,065,896,544 | 6 | 6 | 2.219 | 10 | 6 | 3.291 |
 
 ### Autonomous decisions after the edit at 24 tokens
 
@@ -5139,6 +5153,7 @@ Grounded requires the evidence, correct citations and verdict. Tools additionall
 | Encode again | 12 | 12 | 0 | 0 | 1 | 30 | 8 | 7 | 3 | 3 | – | 0 | 8 |
 | Source merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 8 | – | 0 | 9 |
 | Random merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 7 | – | 0 | 8 |
+| Source, varied order | 25 | 25 | 3 | 0 | 14 | 22 | 7 | 10 | 11 | 10 | – | 1 | 11 |
 
 GPU buffers include any adapter. Time sums batched generation calls for both tool panels. At the short budget it also includes the unaided questions, games, rules and 144 position probes.
 
@@ -5149,6 +5164,7 @@ GPU buffers include any adapter. Time sums batched generation calls for both too
 | Encode again | 0 | 0 | 240 | 4 | 2,914.75 | 22.4 |
 | Source merged | 0 | 0 | 246 | 4 | 2,914.75 | 22.9 |
 | Random merged | 0 | 0 | 242 | 4 | 2,914.75 | 22.8 |
+| Source, varied order | 0 | 0 | 257 | 6 | 2,916.78 | 23.9 |
 
 ## Does the position of the evidence change the first action?
 
@@ -5162,6 +5178,12 @@ Each [matched pair](ACTIVATIONS.md#does-the-student-expect-the-relevant-card-at-
 | 1.71B protected | First | 12 | 12 | 2 | 6 | 3 |
 | 1.71B protected | Middle | 10 | 7 | 6 | 4 | 1 |
 | 1.71B protected | Last | 10 | 10 | 2 | 5 | 2 |
+| Original names | First | 14 | 16 | 2 | 10 | 5 |
+| Original names | Middle | 13 | 13 | 4 | 10 | 4 |
+| Original names | Last | 12 | 18 | 1 | 15 | 7 |
+| Reassigned names | First | 16 | 17 | 1 | 9 | 6 |
+| Reassigned names | Middle | 13 | 19 | 1 | 11 | 6 |
+| Reassigned names | Last | 12 | 22 | 0 | 12 | 6 |
 | New names | First | 16 | 0 | 16 | 0 | 0 |
 | New names | Middle | 16 | 4 | 12 | 2 | 1 |
 | New names | Last | 16 | 17 | 3 | 8 | 5 |
@@ -5180,6 +5202,9 @@ Each [matched pair](ACTIVATIONS.md#does-the-student-expect-the-relevant-card-at-
 | Random merged | First | 18 | 13 | 6 | 6 | 4 |
 | Random merged | Middle | 18 | 10 | 8 | 6 | 5 |
 | Random merged | Last | 18 | 19 | 0 | 10 | 8 |
+| Source, varied order | First | 18 | 22 | 0 | 10 | 8 |
+| Source, varied order | Middle | 18 | 22 | 0 | 11 | 8 |
+| Source, varied order | Last | 18 | 22 | 0 | 11 | 8 |
 
 ## Why do logic decisions still fail?
 

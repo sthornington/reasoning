@@ -62,6 +62,7 @@ def comparison(rows, ref, paired, key="correct"):
 
 
 def screen():
+    from action_boundary import report as response_boundary
     from action_replay import report as replay_actions
     from bit_cpu_report import report as cpu_precision
     from bit_report import report as bit_budget
@@ -110,6 +111,7 @@ def screen():
     from source_report import report as source_map_results
     from switch_report import results as buttons
     from trained_report import report as trained_results
+    from verdict_report import report as swapped_verdicts
     from work_curve_report import report as readouts
     from work_literal_report import report as printed_answers
     from work_path_report import report as paths
@@ -315,6 +317,8 @@ def screen():
             *replay_actions(),
             *renamed_lessons(),
             *compact_adapters(),
+            *response_boundary(),
+            *swapped_verdicts(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),
