@@ -5561,6 +5561,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Quiet, protected | 16 | 79 | 11 | 0 | 24 | 0 | 3,411.53 | 51.3 |
 | 1.71B, trained steps | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 56.3 |
 | 1.71B, trained answers | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 4.7 |
+| 1.71B, answer sites | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 70.1 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5586,6 +5587,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Quiet, protected | 0 | 9 | 6 | 1 | 0 | 0 | 0 |
 | 1.71B, trained steps | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 1.71B, trained answers | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, answer sites | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5614,6 +5616,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | Quiet, protected | 11/47 | 2/34 | 11 | 0 |
 | 1.71B, trained steps | 1/47 | 0/34 | 14 | 0 |
 | 1.71B, trained answers | 0/47 | 0/34 | 14 | 0 |
+| 1.71B, answer sites | 1/47 | 0/34 | 14 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5643,6 +5646,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Quiet, protected | 55 | 43.3 | 216 | 5 | 3 | 0 |
 | 1.71B, trained steps | 21 | 36.4 | 186 | 3 | 35 | 0 |
 | 1.71B, trained answers | 23 | 4.2 | 224 | 0 | 0 | 0 |
+| 1.71B, answer sites | 23 | 68.5 | 170 | 13 | 41 | 5 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5711,6 +5715,7 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Quiet, protected | 69 | 25 | 4 | 3 | 8 | 0 | 3,411.53 | 9.19 |
 | 1.71B, trained steps | 8 | 4 | 0 | 9 | 26 | 0 | 2,916.78 | 4.48 |
 | 1.71B, trained answers | 15 | 6 | 0 | 9 | 25 | 1 | 2,916.78 | 4.80 |
+| 1.71B, answer sites | 12 | 5 | 0 | 9 | 26 | 0 | 2,916.78 | 4.57 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -5741,6 +5746,7 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Quiet, protected | 69 | 0 | 3 | 0 | 0 | 0 |
 | 1.71B, trained steps | 8 | 0 | 8 | 0 | 56 | 0 |
 | 1.71B, trained answers | 15 | 0 | 16 | 0 | 41 | 0 |
+| 1.71B, answer sites | 12 | 0 | 8 | 0 | 52 | 0 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -6197,25 +6203,26 @@ Each row counts successes on exactly the same questions. The arms have equal ran
 
 ## Do the repairs handle new tasks and ignore distractions?
 
-A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wording) crosses a relevant change with a second change that should leave the answer alone. Flip and Stable count pairs with both answers right. Complete requires all four answers. Lost counts complete teacher groups missed. Each domain has eight groups. The teacher and students get up to 768 tokens. Each question is independent and presented without solutions or tools.
+A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wording) crosses a relevant change with a second change that should leave the answer alone. Flip and Stable count pairs with both answers right. Complete requires all four answers. Lost counts complete teacher groups missed. Each domain has eight groups. The teacher and students get up to 768 tokens. Each question is independent and presented without solutions or tools. Tokens total the generated lengths reported by each runtime across all 128 questions. Seconds include the batched model calls.
 
-| File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | GPU MiB | Seconds |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 120B teacher | 128 | 64 | 64 | 32 | 0 | 8 | 8 | 8 | 8 | – | 362.1 |
-| Intact | 95 | 46 | 46 | 22 | 10 | 0 | 8 | 7 | 7 | 3,689.79 | 226.9 |
-| Cut | 38 | 14 | 14 | 5 | 27 | 0 | 0 | 0 | 5 | 3,407.87 | 164.2 |
-| Worked steps | 32 | 11 | 11 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 14.8 |
-| Answers only | 27 | 3 | 11 | 0 | 32 | 0 | 0 | 0 | 0 | 3,411.53 | 3.8 |
-| Selected six | 38 | 14 | 11 | 5 | 27 | 0 | 0 | 0 | 5 | 3,411.53 | 14.2 |
-| Single, midpoint | 34 | 10 | 12 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 15.5 |
-| Single, sensitivity | 39 | 11 | 14 | 5 | 27 | 0 | 0 | 1 | 4 | 3,411.53 | 14.3 |
-| Single, quiet | 33 | 11 | 11 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 14.2 |
-| Mapped, protected | 31 | 9 | 12 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 14.7 |
-| Mapped, open | 34 | 11 | 13 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 10.5 |
-| Random, protected | 36 | 10 | 13 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 14.0 |
-| Quiet, protected | 35 | 9 | 13 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 13.2 |
-| 1.71B, trained steps | 14 | 2 | 4 | 0 | 32 | 0 | 0 | 0 | 0 | 2,916.78 | 20.6 |
-| 1.71B, trained answers | 24 | 1 | 11 | 0 | 32 | 0 | 0 | 0 | 0 | 2,916.78 | 3.1 |
+| File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | Tokens | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 128 | 64 | 64 | 32 | 0 | 8 | 8 | 8 | 8 | 30,667 | – | 362.1 |
+| Intact | 95 | 46 | 46 | 22 | 10 | 0 | 8 | 7 | 7 | 63,402 | 3,689.79 | 226.9 |
+| Cut | 38 | 14 | 14 | 5 | 27 | 0 | 0 | 0 | 5 | 90,434 | 3,407.87 | 164.2 |
+| Worked steps | 32 | 11 | 11 | 4 | 28 | 0 | 0 | 0 | 4 | 3,352 | 3,411.53 | 14.8 |
+| Answers only | 27 | 3 | 11 | 0 | 32 | 0 | 0 | 0 | 0 | 538 | 3,411.53 | 3.8 |
+| Selected six | 38 | 14 | 11 | 5 | 27 | 0 | 0 | 0 | 5 | 3,438 | 3,411.53 | 14.2 |
+| Single, midpoint | 34 | 10 | 12 | 4 | 28 | 0 | 0 | 0 | 4 | 3,503 | 3,411.53 | 15.5 |
+| Single, sensitivity | 39 | 11 | 14 | 5 | 27 | 0 | 0 | 1 | 4 | 3,481 | 3,411.53 | 14.3 |
+| Single, quiet | 33 | 11 | 11 | 4 | 28 | 0 | 0 | 0 | 4 | 3,337 | 3,411.53 | 14.2 |
+| Mapped, protected | 31 | 9 | 12 | 4 | 28 | 0 | 0 | 0 | 4 | 3,461 | 3,411.53 | 14.7 |
+| Mapped, open | 34 | 11 | 13 | 4 | 28 | 0 | 0 | 0 | 4 | 2,910 | 3,411.53 | 10.5 |
+| Random, protected | 36 | 10 | 13 | 4 | 28 | 0 | 0 | 0 | 4 | 3,317 | 3,411.53 | 14.0 |
+| Quiet, protected | 35 | 9 | 13 | 4 | 28 | 0 | 0 | 0 | 4 | 3,183 | 3,411.53 | 13.2 |
+| 1.71B, trained steps | 14 | 2 | 4 | 0 | 32 | 0 | 0 | 0 | 0 | 5,123 | 2,916.78 | 20.6 |
+| 1.71B, trained answers | 24 | 1 | 11 | 0 | 32 | 0 | 0 | 0 | 0 | 545 | 2,916.78 | 3.1 |
+| 1.71B, answer sites | 12 | 2 | 4 | 1 | 31 | 0 | 0 | 0 | 1 | 18,815 | 2,916.78 | 103.7 |
 
 ### Which teacher successes survived the distraction test?
 
@@ -6237,6 +6244,7 @@ Compare the same questions and four-question groups. Lost counts successes uniqu
 | Quiet, protected | 93 | 0 | 28 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 4 / 8 |
 | 1.71B, trained steps | 114 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
 | 1.71B, trained answers | 104 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
+| 1.71B, answer sites | 116 | 0 | 31 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 1 / 8 |
 
 ## Can an adapter move to a narrower model?
 

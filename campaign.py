@@ -191,6 +191,7 @@ def order_followups(early_layouts, trimmed):
     import compact_lora
     import compact_lora_trial
     import criterion_trial
+    import digit_route
     import display_trial as display
     import down_lora
     import function_order
@@ -400,6 +401,8 @@ def order_followups(early_layouts, trimmed):
         yield tool
         yield test
         yield transfer_run
+        if completion.key == "state-completion-route-answer":
+            yield digit_route.job()
     yield gate_trial.reference()
     for k in (*state_fit.NATIVE, *gate_width.SMALL):
         yield independent.pop("independent-direct-" + k)

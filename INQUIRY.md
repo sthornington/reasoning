@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-A signal from the 2.69B student raised the 1.71B student's score from 0 to 25 of 32 pairs on a single answer token. Fitting that signal into the smaller file retained 4 of 32. The edit has yet to improve complete answers. On a separate unaided test the 120B teacher solved 95 of 112 reasoning pairs and won all 24 games. Before this edit the 1.71B student solved one pair and lost every game.
+A signal from the 2.69B student raised the 1.71B student's score from 0 to 25 of 32 pairs on a single answer token. Fitting that signal into the smaller file retained 4 of 32. On a separate unaided test the 120B teacher solved 95 of 112 reasoning pairs and won all 24 games. The 1.71B student solved one pair and lost every game both before and after the edit.
 
 ## Can we move the answer signal between widths?
 
@@ -19,7 +19,18 @@ At the selected layers the average preference within each pair for the correct t
 
 **The [weight edit](reports/cognition.md#does-the-signal-survive-a-fixed-size-weight-edit) recovered a small part of that effect.** Refitting four rank-eight adapters on separate training examples left the file size unchanged. The selected layers scored 4 of 32 pairs. Reversed, random and low-response fits each scored zero. The four successes covered one arithmetic, one ordering and two coordinate pairs. The data come from one set of weights.
 
-On [64 other pairs of complete questions](reports/cognition.md#can-the-exported-files-finish-the-same-calculations), both the unchanged and edited files solved one pair with the calculation supplied. Unaided, the score went from two pairs to one. We have no evidence yet that the edit improved independent reasoning.
+On [64 other pairs of complete questions](reports/cognition.md#can-the-exported-files-finish-the-same-calculations), both the unchanged and edited files solved one pair with the calculation supplied. Unaided, the score went from two pairs to one. The [broader tests](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) also show no clear gain in independent reasoning.
+
+| Standalone test | 120B teacher | 1.71B before | 1.71B after |
+|---|---:|---:|---:|
+| Unaided reasoning pairs /112 | 95 | 1 | 1 |
+| Interactive games /24 | 24 | 0 | 0 |
+| [Complete tool tasks /72](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens) | 27 | 4 | 5 |
+| Both versions of tool task /36 | 9 | 0 | 0 |
+| [New wording and distractions /128](reports/cognition.md#do-the-repairs-handle-new-tasks-and-ignore-distractions) | 128 | 14 | 12 |
+| All four versions /32 | 32 | 0 | 1 |
+
+One extra tool task and one complete four-question group are too few to infer a benefit. The edited model lost 94 of the teacher's 95 reasoning successes. With the same 768-token limit, the changed wording and distraction test took 103.7 seconds of batched model calls after the edit versus 20.6 before it. The model generated 18,815 tokens after the edit and 5,123 before it. These are single runs.
 
 ## What did the perfect token score actually measure?
 

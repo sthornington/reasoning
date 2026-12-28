@@ -309,10 +309,10 @@ def report():
     lines = [
         "## Do the repairs handle new tasks and ignore distractions?",
         "",
-        "A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wording) crosses a relevant change with a second change that should leave the answer alone. Flip and Stable count pairs with both answers right. Complete requires all four answers. Lost counts complete teacher groups missed. Each domain has eight groups. The teacher and students get up to 768 tokens. Each question is independent and presented without solutions or tools.",
+        "A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wording) crosses a relevant change with a second change that should leave the answer alone. Flip and Stable count pairs with both answers right. Complete requires all four answers. Lost counts complete teacher groups missed. Each domain has eight groups. The teacher and students get up to 768 tokens. Each question is independent and presented without solutions or tools. Tokens total the generated lengths reported by each runtime across all 128 questions. Seconds include the batched model calls.",
         "",
-        "| File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | GPU MiB | Seconds |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | Tokens | GPU MiB | Seconds |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     order = (
         "teacher",
@@ -339,6 +339,7 @@ def report():
                 *(len(out[s]) for s in ("hits", "flip", "stable", "all")),
                 lost,
                 *(sum(g.startswith(kind + "-") for g in out["all"]) for kind in KINDS),
+                f"{sum(r['n'] for r in data['rows']):,}",
                 f"{sum(data['buffers'].values()):,.2f}" if data["buffers"] else "–",
                 f"{data['seconds']:.1f}",
             )
