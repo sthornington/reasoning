@@ -87,3 +87,19 @@ class TestIndependent(unittest.TestCase):
             self.assertIn(
                 "| 120B teacher | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |", lines
             )
+
+    def test_group_counts_keep_related_exhibits_together(self):
+        a, b, c, d, e = u.book.TOPICS[:5]
+        turns = {key: set() for key in ("minimal", "reading", "pairs")}
+        mapped = {
+            **turns,
+            "minimal": {(a, "wrong", True), (b, "wrong", False), (e, "card", True)},
+        }
+        parent = {
+            **turns,
+            "minimal": {(d, "card", True), (c, "card", False), (e, "wrong", False)},
+        }
+        lines = gate_report.group_report(
+            {"guard-strong": (mapped, {}), u.h.PARENT: (parent, {})}, 24
+        )
+        self.assertIn("| Layer 0 parent | 1 / 4 / 1 | 0 / 6 / 0 | 0 / 6 / 0 |", lines)

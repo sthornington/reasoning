@@ -5557,6 +5557,8 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Single, quiet | 21 | 74 | 9 | 0 | 24 | 0 | 3,411.53 | 48.4 |
 | Mapped, protected | 23 | 72 | 10 | 0 | 24 | 0 | 3,411.53 | 34.7 |
 | Mapped, open | 21 | 74 | 9 | 0 | 24 | 0 | 3,411.53 | 35.8 |
+| Random, protected | 20 | 75 | 10 | 0 | 24 | 0 | 3,411.53 | 36.4 |
+| Quiet, protected | 16 | 79 | 11 | 0 | 24 | 0 | 3,411.53 | 51.3 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5578,6 +5580,8 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Single, quiet | 0 | 10 | 6 | 5 | 0 | 0 | 0 |
 | Mapped, protected | 0 | 10 | 6 | 6 | 1 | 0 | 0 |
 | Mapped, open | 0 | 6 | 6 | 9 | 0 | 0 | 0 |
+| Random, protected | 0 | 10 | 6 | 4 | 0 | 0 | 0 |
+| Quiet, protected | 0 | 9 | 6 | 1 | 0 | 0 | 0 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5602,6 +5606,8 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | Single, quiet | 13/47 | 3/34 | 9 | 0 |
 | Mapped, protected | 13/47 | 6/34 | 10 | 0 |
 | Mapped, open | 11/47 | 5/34 | 9 | 0 |
+| Random, protected | 12/47 | 4/34 | 10 | 0 |
+| Quiet, protected | 11/47 | 2/34 | 11 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5627,6 +5633,8 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Single, quiet | 58 | 42.5 | 208 | 4 | 12 | 0 |
 | Mapped, protected | 62 | 33.4 | 220 | 2 | 2 | 0 |
 | Mapped, open | 54 | 36.4 | 218 | 3 | 3 | 0 |
+| Random, protected | 58 | 32.5 | 221 | 2 | 1 | 0 |
+| Quiet, protected | 55 | 43.3 | 216 | 5 | 3 | 0 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5873,19 +5881,38 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 
 | File | First /120 | Grounded /120 | Complete /120 | Both /60 | Reading /24 | Whole /12 | Teacher lost | Layer 0 parent lost | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact | 37 | 28 | 28 | 9 | 20 | 0 | – | 18 | 3,689.79 | 8.96 |
+| Cut | 9 | 2 | 2 | 0 | 2 | 0 | – | 33 | 3,407.87 | 9.37 |
 | Layer 0 parent | 54 | 37 | 35 | 9 | 15 | 0 | – | 0 | 3,411.53 | 10.84 |
 | Mapped, protected | 83 | 66 | 51 | 15 | 13 | 0 | – | 7 | 3,411.53 | 12.45 |
 | Mapped, open | 79 | 59 | 42 | 12 | 7 | 0 | – | 7 | 3,411.53 | 13.62 |
 | Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | – | 11 | 3,411.53 | 12.60 |
+| Quiet, protected | 98 | 52 | 39 | 2 | 10 | 0 | – | 14 | 3,411.53 | 13.14 |
 
 Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.
 
 | File | Neither | Wrong observation only | Right observation only | Right card only | Right card and wrong observation | Both right |
 |---|---:|---:|---:|---:|---:|---:|
+| Intact | 0 | 0 | 0 | 14 | 14 | 20 |
+| Cut | 0 | 0 | 0 | 2 | 0 | 2 |
 | Layer 0 parent | 0 | 6 | 2 | 14 | 13 | 15 |
 | Mapped, protected | 5 | 15 | 6 | 17 | 8 | 13 |
 | Mapped, open | 0 | 15 | 2 | 17 | 8 | 7 |
 | Random, protected | 8 | 12 | 3 | 14 | 11 | 13 |
+| Quiet, protected | 7 | 11 | 1 | 12 | 8 | 10 |
+
+### Which exhibit pairs improved at 24 tokens?
+
+Group each exhibit with the partner that supplies its misleading observation. Compare the protected mapped refit with each other file. A win means more correct outcomes within one of the six groups. Both counts comparisons completed in both directions. Each cell shows wins, ties and losses. Two groups can share an irrelevant card, so these are descriptive counts.
+
+| Compared with | Complete | Both | Reading |
+|---|---:|---:|---:|
+| Intact | 6 / 0 / 0 | 4 / 2 / 0 | 0 / 2 / 4 |
+| Cut | 6 / 0 / 0 | 6 / 0 / 0 | 5 / 1 / 0 |
+| Layer 0 parent | 5 / 1 / 0 | 5 / 0 / 1 | 0 / 4 / 2 |
+| Mapped, open | 5 / 1 / 0 | 3 / 3 / 0 | 5 / 1 / 0 |
+| Random, protected | 3 / 1 / 2 | 5 / 0 / 1 | 1 / 4 / 1 |
+| Quiet, protected | 4 / 2 / 0 | 6 / 0 / 0 | 4 / 1 / 1 |
 
 ## Which decisions did the two training methods share?
 
@@ -5916,6 +5943,8 @@ A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wordin
 | Single, quiet | 33 | 11 | 11 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.2 |
 | Mapped, protected | 31 | 9 | 12 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.7 |
 | Mapped, open | 34 | 11 | 13 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 10.5 |
+| Random, protected | 36 | 10 | 13 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.0 |
+| Quiet, protected | 35 | 9 | 13 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 13.2 |
 
 ## Can an adapter move to a narrower model?
 

@@ -165,4 +165,35 @@ def independent(mode, limit):
                 ),
             )
         )
+    return [*lines, "", *group_report(records, limit)]
+
+
+def group_report(records, limit):
+    mapped = "guard-strong"
+    if mapped not in records or len(records) < 2:
+        return []
+    lines = [
+        f"### Which exhibit pairs improved at {limit} tokens?",
+        "",
+        "Group each exhibit with the partner that supplies its misleading observation. Compare the protected mapped refit with each other file. A win means more correct outcomes within one of the six groups. Both counts comparisons completed in both directions. Each cell shows wins, ties and losses. Two groups can share an irrelevant card, so these are descriptive counts.",
+        "",
+        "| Compared with | Complete | Both | Reading |",
+        "|---|---:|---:|---:|",
+    ]
+    for k, (scores, _) in records.items():
+        if k == mapped:
+            continue
+        cells = []
+        for metric in ("minimal", "pairs", "reading"):
+            changes = []
+            for i in range(0, 12, 2):
+                names = trial.book.TOPICS[i : i + 2]
+                changes.append(
+                    sum(v[0] in names for v in records[mapped][0][metric])
+                    - sum(v[0] in names for v in scores[metric])
+                )
+            cells.append(
+                f"{sum(x > 0 for x in changes)} / {changes.count(0)} / {sum(x < 0 for x in changes)}"
+            )
+        lines.append(row(trial.FILES[k], *cells))
     return [*lines, ""]
