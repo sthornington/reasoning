@@ -203,8 +203,25 @@ def conditional_effects(scores, field):
     )
 
 
+def shared_changes(wide, narrow):
+    gains, losses = wide
+    more, fewer = narrow
+    if gains & losses or more & fewer:
+        raise ValueError("Conflicting task outcomes")
+    return [
+        len(gains),
+        len(losses),
+        len(more),
+        len(fewer),
+        len(gains & more),
+        len(losses & fewer),
+        len(gains & fewer) + len(losses & more),
+    ]
+
+
 def report():
     lines, comparisons, immediate = [], [], []
+    changes = {name: [] for name in MODES}
     for k in b.prior.FILES:
         if not marker(k).is_file():
             continue
@@ -238,6 +255,8 @@ def report():
         )
         for title in MODES:
             result = scores[title]
+            later = result["minimal"]
+            changes[title].append((initial - later, later - initial))
             raw = data["runs"][title]["rows"]
             lines.append(
                 row(
@@ -253,6 +272,16 @@ def report():
             )
     if not lines:
         return []
+    repeated = []
+    if len(immediate) == 2:
+        repeated = [
+            "Switch from each work policy to immediate adapted commands. A gain is a newly completed task. A loss is a previously completed task now missed. Repeated changes require the same task to change in the same direction at 3.22B and 2.69B. Opposite counts changes in different directions. These are full trials with tool execution.",
+            "",
+            "| Adapter active during work policy | 3.22B gains | Losses | 2.69B gains | Losses | Repeated gains | Repeated losses | Opposite |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+            *(row(name, *shared_changes(*pair)) for name, pair in changes.items()),
+            "",
+        ]
     return [
         "### Which stage needs the tool adapter?",
         "",
@@ -268,12 +297,13 @@ def report():
         "|---|---|---:|---:|---:|---:|---|",
         *comparisons,
         "",
-        "Compare using the adapter during commands alone with issuing an immediate command using the same guidance, response label and 24-token command allowance. The second policy allows 48 additional work tokens and recomputes the prompt. The immediate trial was run separately. The first five counts concern complete tasks out of 120. Reading counts successes on 24 controls. Capped counts work sequences that used all 48 tokens without reaching the closing marker, over all turns including reading.",
+        "Compare using the adapter during commands alone with issuing an immediate command using the same guidance, response label and 24-token command allowance. The command-only policy allows 48 additional work tokens and recomputes the prompt. The immediate trial was run separately. The first five counts concern complete tasks out of 120. Reading counts successes on 24 controls. Capped counts work sequences that used all 48 tokens without reaching the closing marker, over all turns including reading.",
         "",
         "| File | Immediate | Command only | Lost | Shared | Gained | Immediate reading | Command reading | Capped | Turns |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *immediate,
         "",
+        *repeated,
     ]
 
 

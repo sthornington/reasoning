@@ -38,6 +38,13 @@ def reader(cache, active):
 
 
 class Stages(unittest.TestCase):
+    def test_shared_task_changes_exclude_flips(self):
+        self.assertEqual(
+            phase.shared_changes(({0, 1}, {2, 3}), ({0, 3, 4}, {1, 2})),
+            [2, 2, 3, 2, 1, 1, 2],
+        )
+        self.assertRaises(ValueError, phase.shared_changes, ({0}, {0}), (set(), set()))
+
     def test_prediction_requires_both_contrasts(self):
         for counts, expected in (
             ((33, 25, 8), "Yes"),

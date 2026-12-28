@@ -8539,6 +8539,10 @@ Use [a single resident adapter](ACTIVATIONS.md#does-the-tool-adapter-help-while-
 | Intact, both orders | Command | 23 | 90 | 7 | 0 | 66 | 39 | 20 | 0 | 37 |
 | Intact, both orders | Work | 0 | 34 | 74 | 12 | 13 | 11 | 9 | 0 | 9 |
 | Intact, both orders | Both | 1 | 11 | 104 | 4 | 2 | 2 | 10 | 0 | 0 |
+| Cut, both orders | Neither | 0 | 119 | 0 | 1 | 47 | 0 | 0 | 6 | 0 |
+| Cut, both orders | Command | 0 | 120 | 0 | 0 | 47 | 25 | 4 | 2 | 21 |
+| Cut, both orders | Work | 0 | 90 | 18 | 12 | 28 | 6 | 0 | 4 | 4 |
+| Cut, both orders | Both | 0 | 14 | 78 | 28 | 6 | 6 | 17 | 0 | 0 |
 
 How does the effect of activating the command adapter depend on which model generated the work? Base work compares Command with Neither. Adapted work compares Both with Work. The difference subtracts the second effect from the first. All effects are in percentage points. Positive counts exhibits with a positive difference. The 95% interval resamples twelve whole exhibits 2,000 times. Only first-turn work is matched exactly within each comparison. Later turns follow each policy's own calls.
 
@@ -8547,12 +8551,25 @@ How does the effect of activating the command adapter depend on which model gene
 | Intact, both orders | First | +15.83 | -9.17 | +25.000 | 10 | +16.667 to +33.333 |
 | Intact, both orders | Complete | +17.50 | -7.50 | +25.000 | 12 | +20.833 to +28.333 |
 | Intact, both orders | Reading | +83.33 | +4.17 | +79.167 | 10 | +54.167 to +100.000 |
+| Cut, both orders | First | +0.00 | -18.33 | +18.333 | 11 | +13.333 to +23.333 |
+| Cut, both orders | Complete | +20.83 | +0.00 | +20.833 | 8 | +10.000 to +31.667 |
+| Cut, both orders | Reading | +16.67 | +70.83 | -54.167 | 0 | -70.833 to -37.500 |
 
-Compare using the adapter during commands alone with issuing an immediate command using the same guidance, response label and 24-token command allowance. The second policy allows 48 additional work tokens and recomputes the prompt. The immediate trial was run separately. The first five counts concern complete tasks out of 120. Reading counts successes on 24 controls. Capped counts work sequences that used all 48 tokens without reaching the closing marker, over all turns including reading.
+Compare using the adapter during commands alone with issuing an immediate command using the same guidance, response label and 24-token command allowance. The command-only policy allows 48 additional work tokens and recomputes the prompt. The immediate trial was run separately. The first five counts concern complete tasks out of 120. Reading counts successes on 24 controls. Capped counts work sequences that used all 48 tokens without reaching the closing marker, over all turns including reading.
 
 | File | Immediate | Command only | Lost | Shared | Gained | Immediate reading | Command reading | Capped | Turns |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Intact, both orders | 41 | 39 | 9 | 32 | 7 | 17 | 20 | 290 | 290 |
+| Cut, both orders | 44 | 25 | 26 | 18 | 7 | 9 | 4 | 319 | 319 |
+
+Switch from each work policy to immediate adapted commands. A gain is a newly completed task. A loss is a previously completed task now missed. Repeated changes require the same task to change in the same direction at 3.22B and 2.69B. Opposite counts changes in different directions. These are full trials with tool execution.
+
+| Adapter active during work policy | 3.22B gains | Losses | 2.69B gains | Losses | Repeated gains | Repeated losses | Opposite |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Neither | 24 | 1 | 44 | 0 | 13 | 0 | 1 |
+| Command | 9 | 7 | 26 | 7 | 2 | 1 | 1 |
+| Work | 31 | 1 | 39 | 1 | 19 | 0 | 0 |
+| Both | 39 | 0 | 40 | 2 | 24 | 0 | 0 |
 
 ### Does the source of the work still matter at equal length?
 
@@ -8561,6 +8578,16 @@ In the [exchange trial](ACTIVATIONS.md#does-the-source-of-the-work-still-matter-
 | File | Base | Adapted | Shortest | Mean matched | Longest | Empty /24 |
 |---|---:|---:|---:|---:|---:|---:|
 | Intact, both orders | 48.0 | 20.0 | 12 | 12.2 | 18 | 0 |
+| Cut, both orders | 48.0 | 31.5 | 11 | 20.5 | 36 | 0 |
+| Intact, both orders at random sites | 48.0 | 27.2 | 4 | 13.5 | 29 | 0 |
+
+The first 3.22B result suggested a prediction for the other files. Accuracy should be highest without work, next with a matched base prefix and lowest with a matched adapted prefix. Both inequalities must hold. A tie is inconclusive. All columns count complete first commands, including arguments.
+
+| File | Empty /72 | Base /72 | Adapted /72 | In predicted order |
+|---|---:|---:|---:|---|
+| Intact, both orders | 63 | 45 | 2 | Yes |
+| Cut, both orders | 55 | 22 | 24 | No |
+| Intact, both orders at random sites | 63 | 62 | 39 | Yes |
 
 Full uses each available sequence. Matched uses the common length. Next and Previous keep that length and substitute work from one of the other two evidence states of the same question. A request needs the right argument. A reading answer needs the verdict and both values. Answers and invalid count all such replies, including timeouts in the invalid column. No external call is executed.
 
@@ -8575,6 +8602,24 @@ Full uses each available sequence. Matched uses the common length. Next and Prev
 | Intact, both orders | Adapted Matched | 1 | 1 | 0 | 2 | 0 | 69 | 0 |
 | Intact, both orders | Adapted Next | 19 | 0 | 4 | 23 | 0 | 51 | 0 |
 | Intact, both orders | Adapted Previous | 2 | 3 | 23 | 28 | 0 | 62 | 0 |
+| Cut, both orders | Empty | 24 | 20 | 11 | 55 | 9 | 19 | 0 |
+| Cut, both orders | Base Full | 20 | 19 | 3 | 42 | 3 | 4 | 0 |
+| Cut, both orders | Base Matched | 21 | 1 | 0 | 22 | 0 | 0 | 0 |
+| Cut, both orders | Base Next | 21 | 3 | 0 | 24 | 0 | 0 | 0 |
+| Cut, both orders | Base Previous | 21 | 0 | 0 | 21 | 0 | 0 | 0 |
+| Cut, both orders | Adapted Full | 0 | 5 | 15 | 20 | 0 | 58 | 0 |
+| Cut, both orders | Adapted Matched | 0 | 13 | 11 | 24 | 0 | 34 | 2 |
+| Cut, both orders | Adapted Next | 3 | 7 | 4 | 14 | 0 | 31 | 2 |
+| Cut, both orders | Adapted Previous | 2 | 9 | 5 | 16 | 0 | 29 | 6 |
+| Intact, both orders at random sites | Empty | 21 | 24 | 18 | 63 | 16 | 20 | 0 |
+| Intact, both orders at random sites | Base Full | 24 | 22 | 13 | 59 | 13 | 15 | 0 |
+| Intact, both orders at random sites | Base Matched | 21 | 24 | 17 | 62 | 16 | 19 | 0 |
+| Intact, both orders at random sites | Base Next | 20 | 24 | 19 | 63 | 16 | 21 | 0 |
+| Intact, both orders at random sites | Base Previous | 19 | 24 | 17 | 60 | 15 | 19 | 0 |
+| Intact, both orders at random sites | Adapted Full | 0 | 23 | 17 | 40 | 0 | 34 | 2 |
+| Intact, both orders at random sites | Adapted Matched | 0 | 22 | 17 | 39 | 0 | 30 | 2 |
+| Intact, both orders at random sites | Adapted Next | 6 | 13 | 11 | 30 | 3 | 25 | 2 |
+| Intact, both orders at random sites | Adapted Previous | 4 | 16 | 22 | 42 | 4 | 36 | 3 |
 
 Subtract the right condition from the left in percentage points. Swapped averages both exchange directions. Positive counts exhibits with a positive difference. Resample twelve exhibits 2,000 times with the six decisions per exhibit kept together. A foreign work sequence may mention evidence missing from the recipient. Substitution therefore tests sensitivity only.
 
@@ -8586,6 +8631,28 @@ Subtract the right condition from the left in percentage points. Swapped average
 | Intact, both orders | Adapted Matched | Empty | -84.722 | 0 | -93.056 to -75.000 |
 | Intact, both orders | Base Matched | Base swapped | -4.861 | 0 | -9.028 to -1.389 |
 | Intact, both orders | Adapted Matched | Adapted swapped | -32.639 | 0 | -38.194 to -27.083 |
+| Cut, both orders | Base Full | Adapted Full | +30.556 | 11 | +18.056 to +41.667 |
+| Cut, both orders | Base Matched | Adapted Matched | -2.778 | 3 | -13.889 to +8.333 |
+| Cut, both orders | Base Matched | Empty | -45.833 | 0 | -58.333 to -34.722 |
+| Cut, both orders | Adapted Matched | Empty | -43.056 | 0 | -56.944 to -30.556 |
+| Cut, both orders | Base Matched | Base swapped | -0.694 | 3 | -5.556 to +3.472 |
+| Cut, both orders | Adapted Matched | Adapted swapped | +12.500 | 8 | +5.556 to +20.139 |
+| Intact, both orders at random sites | Base Full | Adapted Full | +26.389 | 10 | +13.889 to +37.500 |
+| Intact, both orders at random sites | Base Matched | Adapted Matched | +31.944 | 10 | +22.222 to +40.278 |
+| Intact, both orders at random sites | Base Matched | Empty | -1.389 | 1 | -5.556 to +2.778 |
+| Intact, both orders at random sites | Adapted Matched | Empty | -33.333 | 0 | -41.667 to -23.611 |
+| Intact, both orders at random sites | Base Matched | Base swapped | +0.694 | 2 | -2.778 to +4.167 |
+| Intact, both orders at random sites | Adapted Matched | Adapted swapped | +4.167 | 6 | -6.944 to +14.583 |
+
+Across widths, gains and losses require the same change in first-command correctness on the same prompt in both files. A gain favors the left condition. Opposite means the direction flipped. One means only one width changed. Neither includes shared failures. Work lengths match within a file and may differ across widths.
+
+Both orders and random sites compare 3.22B with 2.69B. Worked steps and answers only compare separate fits at 2.69B and 1.71B. Each comparison uses the same 72 questions. All files descend from the same checkpoint.
+
+| Training | Left | Right | Repeated gains | Repeated losses | Opposite | One | Neither |
+|---|---|---|---:|---:|---:|---:|---:|
+| Both orders | Empty | Base Matched | 10 | 0 | 0 | 33 | 29 |
+| Both orders | Base Matched | Adapted Matched | 20 | 0 | 8 | 31 | 13 |
+| Both orders | Empty | Adapted Matched | 35 | 0 | 7 | 26 | 4 |
 
 ### Can a fixed-size weight edit recover the decision to search?
 

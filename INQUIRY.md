@@ -8,6 +8,7 @@ We can find layers that affect the same decision in two related students. A new 
 
 | Test | What repeated | What remains uncertain |
 |---|---|---|
+| [Decide whether to search before generating work](INQUIRY.md#does-the-difference-survive-when-we-match-work-length) | Across two widths, removing the adapted prefix recovered 35 of the same first commands and lost none twice. Immediate commands also had the highest total for complete tool tasks at both widths in the separate stage comparison. | Seven first-command changes went in opposite directions. Our prediction that base work would outperform adapted work at equal length failed at 2.69B. |
 | [Find layers sensitive to where the relevant card appears](reports/cognition.md#does-the-same-site-selection-reduce-the-size-of-the-order-effect-at-both-widths) | Swapping activations at four selected layers reduced the absolute order bias for 12 of 12 exhibits at 3.22B and 11 of 12 at 2.69B. On an independent catalog the figures were 10 and eight. | The first result was exploratory. The [second test](ACTIVATIONS.md#do-the-same-layer-selection-rules-reduce-sensitivity-to-card-order-at-both-widths) used fixed layer choices and the same measurement at both widths. The effect was much smaller at 2.69B. |
 | [Train the weights at those sites](reports/cognition.md#can-a-card-order-intervention-guide-the-weight-edit) | The selection rule chose layers 17, 20, 22 and 24 at 3.22B and 11, 16, 20 and 22 at 2.69B. | Training there increased average absolute order bias from 5.08 to 5.77 at 3.22B and reduced it from 0.57 to 0.46 at 2.69B. Even a small bias can mean two wrong decisions. |
 | [Change teachers for short-answer training](reports/transfer.md#does-a-larger-teacher-yield-a-better-student) | On the same 1,534 training problems, the 120B teacher's student beat the 14B teacher's student by 9.6 and 9.5 percentage points across two seeds on 768 test questions. | The teachers also differed in architecture, training and precision. This comparison used a different learning method. We have yet to change teachers for the activation repair. |
@@ -123,6 +124,12 @@ The difference between these effects was 25 percentage points. It was positive o
 
 **The extra work has yet to pay for itself.** With the same guidance and label, asking the adapted student for an immediate command solved 41 tasks. Using the base for work and the adapter for commands kept 32 of those, lost nine and gained seven. Reading rose from 17 to 20 of 24. All 290 turns in that condition reached the 48-token work limit, including reading and later calls. This comparison uses a different schedule from the teacher's 768-token trial.
 
+**At 2.69B the interaction repeated with one important difference.** Switching on the adapter for commands after base work raised completions from zero to 25. After adapted work it left the total unchanged at six. Four successes changed in each direction. The difference between effects was 20.8 percentage points, with a 95% interval from +10.0 to +31.7. Here the command adapter helped reading more after adapted work, the opposite of the 3.22B result.
+
+At the smaller width immediate commands solved 44 tasks. Base work followed by an adapted command kept 18, lost 26 and added seven. It passed four reading controls compared with nine for immediate commands. All 319 turns used the full 48 work tokens. Under these conditions the immediate command policy was both cheaper in generated tokens and more accurate on tool tasks at both widths.
+
+**Which change helped the same tasks twice?** When the adapter generated both work and commands, switching to immediate commands improved the score from 2 to 41 at 3.22B and from 6 to 44 at 2.69B. It rescued the same 24 complete tasks at both widths and cost no task at both widths. When the base generated the work, switching to immediate commands rescued only two of the same tasks and lost one twice. The larger repeatable benefit comes from avoiding work generated with this adapter.
+
 ## Does the difference survive when we match work length?
 
 **At 3.22B the source of the work mattered even at equal length.** In the [exchange trial](reports/cognition.md#does-the-source-of-the-work-still-matter-at-equal-length) we kept the command adapter active throughout scoring. We supplied either no work or a prefix generated with the adapter off or on. Each question had three versions requiring a card request, a web request or a verdict. Within each group we cut all six work sequences to the same length, between 12 and 18 tokens.
@@ -135,7 +142,17 @@ The difference between these effects was 25 percentage points. It was positive o
 
 The base prefix beat the adapted prefix on all twelve exhibits. With the adapted prefix the student issued 69 verdicts in 72 trials, even though 48 trials required a lookup. These are first commands with arguments scored. The tools did not execute. The prompts use new aliases and wording with the same underlying observations.
 
-The prediction for the 2.69B student is that the same ranking will hold overall, with immediate commands first, base prefixes second and adapted prefixes last. The narrower student shares the original checkpoint. This test can show whether the effect survives compression within this family.
+**The prediction for the 2.69B student was only partly right.** We recorded the expected ranking in commit `d6c989f` before testing that width. Immediate commands came first again. Matched base prefixes came third. Here the matched lengths ranged from 11 to 36 tokens.
+
+| Work supplied at 2.69B | Card /24 | Web /24 | Reading /24 | Correct first commands /72 |
+|---|---:|---:|---:|---:|
+| None | 24 | 20 | 11 | 55 |
+| Base student, matched length | 21 | 1 | 0 | 22 |
+| Adapted student, matched length | 0 | 13 | 11 | 24 |
+
+The difference between the two work sources was −2.8 percentage points at 2.69B, with a 95% interval from −13.9 to +8.3. The similar totals hide very different behavior. Base prefixes helped with card requests at both widths. At the smaller width they also suppressed web requests and verdicts.
+
+Compared with using adapted prefixes, issuing commands immediately recovered the same 35 first commands at both widths. No command was lost at both widths. Seven effects went in opposite directions. These students descend from the same checkpoint. The [follow-up comparisons](reports/cognition.md#does-the-source-of-the-work-still-matter-at-equal-length) change the layers used for training, the training targets and the degree of compression.
 
 ## Did the fixed-size edit recover the decision to search?
 
