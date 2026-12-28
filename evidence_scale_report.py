@@ -61,6 +61,28 @@ def report():
         base = e.r.source(guide)
         compared.extend(differences(guide, data))
         arms = [base, *e.keys(guide)]
+        raised = guide + "-up"
+        if e.marker(raised).exists():
+            extra = e.verify(raised, read(e.marker(raised)))
+            if data[base] != extra[base]:
+                raise ValueError("Starting activation probes changed on replay")
+            arms.extend(e.keys(raised))
+            data.update(extra)
+            combined, common = e.keys(raised)
+            for i, panel in enumerate(("Catalog", "New names")):
+                own = data[combined]["panels"][i]["own"]
+                for control in (base, e.keys(guide)[0], common):
+                    n, change, lo, hi = contrast(own, data[control]["panels"][i]["own"])
+                    compared.append(
+                        row(
+                            guide + " plus increase",
+                            panel,
+                            e.t.FILES[control],
+                            n,
+                            f"{change:+.3f}",
+                            f"{lo:+.3f} to {hi:+.3f}",
+                        )
+                    )
         files.extend(arms)
         for key in arms:
             entry = data[key]
@@ -128,6 +150,8 @@ def report():
         "| File | Panel | Conflict | Sufficient | Gap | Change | Transferred | Web on conflict /24 | Web on sufficient /24 | Pairs /24 |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *internal,
+        "",
+        "A [follow-up](ACTIVATIONS.md#can-a-common-increase-recover-the-missing-searches) adds a positive common shift to the original targets. Rows marked plus increase compare that conditional edit with controls. A gain on the gap need not increase correct openings or completed decisions.",
         "",
         "The following comparisons subtract each control’s gap from the conditional edit’s gap. Positive values favor the conditional edit. The exploratory intervals resample 12 exhibits 2,000 times, keeping both inequalities and both observations together. They describe variation across exhibits on this snapshot.",
         "",

@@ -18,7 +18,11 @@ ORIGINAL = {v: k for k, v in NAMES.items()}
 OPENINGS = "0e7f3d4bab02deaa0c7840b57acbd48b22644771316f55384c6d66ffc44efbe3"
 FILES = [
     "teacher",
-    *(k for guide in s.ARMS for k in (s.r.source(guide), *s.keys(guide))),
+    *(
+        k
+        for guide in s.ARMS
+        for k in (s.r.source(guide), *s.keys(guide), *s.keys(guide + "-up"))
+    ),
 ]
 
 

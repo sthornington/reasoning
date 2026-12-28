@@ -20,7 +20,8 @@ ARMS = {
     "14B": ("splitweb", "invertweb", "lowerweb"),
     "8B": ("esplitweb", "einvertweb", "elowerweb"),
 }
-NAMES = ("Conditional", "Reversed", "Lower both")
+RAISED = {"14B-up": ("plusweb", "liftweb"), "8B-up": ("eplusweb", "eliftweb")}
+RUNS = ARMS | RAISED
 ALIASES = (
     "Indigo",
     "Copper",
@@ -37,16 +38,22 @@ ALIASES = (
 )
 
 
+def parent(guide):
+    if guide not in RUNS:
+        raise ValueError("Invalid guide")
+    return guide.split("-")[0]
+
+
 def keys(guide):
-    return [f"track-24-{v}" for v in ARMS[guide]]
+    return [f"track-24-{v}" for v in RUNS[guide]]
 
 
 def teacher_for(tag):
-    return next(k for k, vals in ARMS.items() if tag in vals)
+    return next(k for k, vals in RUNS.items() if tag in vals)
 
 
 def marker(guide):
-    if guide not in ARMS:
+    if guide not in RUNS:
         raise ValueError("Unknown guide")
     return t.ROOT / f"evidence-scales-{guide}.json"
 
@@ -104,15 +111,15 @@ def fresh():
 
 
 def config(guide):
-    source = r.source(guide)
-    parent = t.checked(source)
+    source = r.source(parent(guide))
+    baseline = t.checked(source)
     return {
         **t.spec(24),
         "scales_trial": 1,
         "guide": guide,
-        "base": parent["sha256"],
-        "plan": digest(parent["drop"]),
-        "reverse": read(r.marker(guide))["digest"],
+        "base": baseline["sha256"],
+        "plan": digest(baseline["drop"]),
+        "reverse": read(r.marker(parent(guide)))["digest"],
         "guard": p.TOKENS,
         "tool_tokens": p.f.a.TOKENS,
         "fresh": digest(fresh()),
@@ -163,7 +170,7 @@ def sensitivity(engine, batch, protect):
     return (parts * grad.unsqueeze(-1)).flatten(1)
 
 
-def targets(n, device):
+def targets(n, device, *, raised=False):
     import torch
 
     if n < 48:
@@ -172,15 +179,17 @@ def targets(n, device):
     y = torch.zeros(n, 3, device=device)
     y[:48:4] = y.new_tensor([-1, 1, -1])
     y[3:48:4] = y.new_tensor([1, -1, -1])
+    if raised:
+        return STEP * torch.stack([y[:, 0] - y[:, 2], -y[:, 2]], dim=1)
     return STEP * y
 
 
-def solve(jac):
+def solve(jac, *, raised=False):
     import torch
 
     if jac.ndim != 2 or not torch.isfinite(jac).all():
         raise ValueError("Nonfinite or malformed sensitivity")
-    y = targets(len(jac), jac.device)
+    y = targets(len(jac), jac.device, raised=raised)
     gram = jac @ jac.T
     scale = gram.diagonal().mean()
     if not 0 < scale < math.inf:
@@ -188,12 +197,14 @@ def solve(jac):
     gram.diagonal().add_(RIDGE * scale)
     raw = jac.T @ torch.cholesky_solve(y, torch.linalg.cholesky(gram))
     step = raw.clamp(-pg.BOUND, pg.BOUND)
-    if not torch.isfinite(step).all() or not torch.allclose(step[:, 0], -step[:, 1]):
+    if not torch.isfinite(step).all() or (
+        not raised and not torch.allclose(step[:, 0], -step[:, 1])
+    ):
         raise ValueError("Bad paired directions")
     return step, jac @ step
 
 
-def fit(engine, fold):
+def fit(engine, fold, *, raised=False):
     import torch
 
     reason, commands = fold
@@ -215,7 +226,7 @@ def fit(engine, fold):
     if [len(m) for m in groups] != [48, 48, 32]:
         raise ValueError("Invalid guards")
     jac = torch.cat(groups)
-    edits, pred = solve(jac)
+    edits, pred = solve(jac, raised=raised)
     return [
         (d.reshape(t.b.f.HIDDEN, 24).cpu(), z.tolist())
         for d, z in zip(edits.T, pred.T, strict=True)
@@ -242,15 +253,15 @@ def summary(rows):
 def verify(guide, doc):
     cfg = config(guide)
     data = doc["data"]
-    base = r.source(guide)
-    orig = read(r.marker(guide))["data"][base]
+    base = r.source(parent(guide))
+    orig = read(r.marker(parent(guide)))["data"][base]
     if (
         doc["config"] != cfg
         or digest(data) != doc["digest"]
         or set(data) != {base, *keys(guide)}
         or data[base]["sha256"] != cfg["base"]
         or data[base]["physical"] != orig["physical"]
-        or len({v["sha256"] for v in data.values()}) != 4
+        or len({v["sha256"] for v in data.values()}) != len(data)
     ):
         raise ValueError("Stale or mismatched scale trial")
     for k, v in data.items():
@@ -291,8 +302,13 @@ def job(guide):
     return Work(
         "evidence-scales-" + guide,
         marker(guide),
-        ("./torch-run", "evidence_scales.py", guide),
-        (r.marker(guide),),
+        (
+            "./torch-run",
+            "evidence_scales.py",
+            parent(guide),
+            *(["--raise-both"] if guide in RAISED else []),
+        ),
+        (marker(parent(guide)) if guide in RAISED else r.marker(guide),),
     )
 
 
@@ -303,7 +319,7 @@ def run(guide):
 
     torch.set_num_threads(2)
     cfg = config(guide)
-    source = r.source(guide)
+    source = r.source(parent(guide))
     src = t.path(source)
     drops = t.checked(source)["drop"]
 
@@ -329,7 +345,7 @@ def run(guide):
         before = p.measure(engine, folds[0])
         with writer.decoded(engine, gg, src, drops, True):
             base = physical()
-            learned = fit(engine, folds[0])
+            learned = fit(engine, folds[0], raised=guide in RAISED)
             if physical() != base:
                 raise ValueError("Sensitivity changed parent")
             originals = [w.measure(engine, seq) for seq in panels]
@@ -371,4 +387,6 @@ def run(guide):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("guide", choices=ARMS)
-    run(cli.parse_args().guide)
+    cli.add_argument("--raise-both", action="store_true")
+    args = cli.parse_args()
+    run(args.guide + ("-up" if args.raise_both else ""))

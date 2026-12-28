@@ -30,6 +30,10 @@ FINISH = {
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
 EVIDENCE_SCALES = {
+    "plusweb": "14B conditional plus increase",
+    "liftweb": "14B common increase",
+    "eplusweb": "8B conditional plus increase",
+    "eliftweb": "8B common increase",
     "splitweb": "14B conditional web",
     "invertweb": "14B reversed web",
     "lowerweb": "14B lower web",

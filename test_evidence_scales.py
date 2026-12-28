@@ -157,3 +157,20 @@ class ScaleResponse(unittest.TestCase):
         paired = [[4.0, True], [2.0, True], [3.0, True], [1.0, True]] * 12
         self.assertEqual(report.contrast(paired, base), (12, 2.0, 2.0, 2.0))
         self.assertEqual(report.contrast(base, paired), (0, -2.0, -2.0, -2.0))
+
+    def test_positive_common_control(self):
+        original = e.targets(128, "cpu")
+        raised = e.targets(128, "cpu", raised=True)
+        self.assertTrue(torch.equal(raised[:, 0] - raised[:, 1], original[:, 0]))
+        self.assertTrue(torch.equal(raised[:, 1], -original[:, 2]))
+        self.assertTrue(torch.equal(raised[:48:4, 0], torch.zeros(12)))
+        self.assertTrue(torch.equal(raised[3:48:4, 0], 2 * torch.ones(12)))
+        self.assertEqual(int(raised[48:].abs().sum()), 0)
+        direct, pred = e.solve(torch.eye(128), raised=True)
+        self.assertTrue(torch.equal(direct, raised.clamp(max=e.pg.BOUND)))
+        self.assertTrue(torch.equal(pred, direct))
+        for guide in e.RAISED:
+            self.assertEqual(e.job(guide).requires, (e.marker(e.parent(guide)),))
+            self.assertIn("--raise-both", e.job(guide).command)
+            for key in e.keys(guide):
+                self.assertEqual(e.t.receipt(key), e.marker(guide))
