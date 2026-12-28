@@ -226,6 +226,10 @@ def train(engine, body, cfg, records, *, epochs=None):
         if epochs is None:
             raise ValueError("Missing process curriculum")
         loss_fn = rule_work.objective
+        if cfg["key"] == rule_work.PILOT:
+            from functools import partial
+
+            loss_fn = partial(rule_work.objective, boundary=rule_work.PILOT_BOUNDARY)
     with torch.enable_grad(), install(body, cfg["layers"], params):
         for i, block in enumerate(steps, 1):
             examples = []

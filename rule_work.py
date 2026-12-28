@@ -9,12 +9,14 @@ from skills_probe import digest
 
 r = balance.r
 names = balance.names
-VALID, ROTATED, EMPTY, QUIET = models.PROCESS
-BOUNDARY = r.live.reserve.END
+VALID, ROTATED, EMPTY, QUIET, PILOT = models.PROCESS
+BOUNDARY = [35]
+PILOT_BOUNDARY = r.live.reserve.END
 TOKENS = {
-    VALID: "bfa2ea3c7a2a973541d800cdc80d3cd9eca01835b28e5e9eb9a8d660b60a4082",
-    ROTATED: "0432ff30ff39e2bf95754ac2326c9587f06d2297210b155865ed90c3a2b58f1b",
-    EMPTY: "3a58dd5a1d497b6863f0eaf7fbac7a2b0279c6bad487fb98ffc880b770bc9b36",
+    PILOT: "bfa2ea3c7a2a973541d800cdc80d3cd9eca01835b28e5e9eb9a8d660b60a4082",
+    VALID: "de1ac3ca88a0add384b124e88004a54b2c9b8e2132c33b0b0a9e4110002ba910",
+    ROTATED: "4b35873b3405eb979db5e26f5f0b28143b21639beb5639fc7a676f4a3ac169b9",
+    EMPTY: "d03bd325f1b083da61f871c2d6c3b1a9945c7b2c070969b9666a6fa475ff4f6a",
 }
 TOKENS[QUIET] = TOKENS[VALID]
 SLOTS = ("head", "middle", "tail")
@@ -87,6 +89,34 @@ def lessons(pairs):
     return result
 
 
+class LocalDecoder:
+    """Check training targets with the same answer extraction as the portable runner."""
+
+    mode = "deliberating"
+
+    def __init__(self, tok):
+        self.tok = tok
+        self.client = self
+
+    def request(self, endpoint, body):
+        if endpoint != "/detokenize":
+            raise ValueError("Expected detokenization")
+        return {"content": self.tok.decode(body["tokens"], skip_special_tokens=False)}
+
+    def check(self, completion, expected):
+        if 2 in completion[:-1] or completion[-1] != 2 or completion.count(35) != 1:
+            raise ValueError("Invalid completion")
+        record = {
+            "stop_type": "eos",
+            "truncated": False,
+            "tokens": completion,
+            "tokens_predicted": len(completion),
+        }
+        answer, _, finished = r.live.pr.Portable.decode(self, record, r.live.BUDGET)
+        if not finished or answer != expected:
+            raise ValueError("Training target changes the scored reply")
+
+
 def encoded(tok, epochs, arm):
     if arm not in models.PROCESS:
         raise ValueError("Unknown training condition")
@@ -99,6 +129,8 @@ def encoded(tok, epochs, arm):
         }
     )
     tokens = r.live.pr.tokenize(tok, prompts)
+    decoder = LocalDecoder(tok)
+    close = PILOT_BOUNDARY if arm == PILOT else BOUNDARY
     expected = dict(zip(prompts, tokens["deliberating"], strict=True))
     result = []
 
@@ -115,7 +147,7 @@ def encoded(tok, epochs, arm):
                 a, b = encode(real), encode(wrong)
                 if (
                     prompt[-1:] != [34]
-                    or prompt[-1:] + BOUNDARY != [34, 35, 6566, 1058]
+                    or PILOT_BOUNDARY != [35, 6566, 1058]
                     or tok.eos_token_id != 2
                     or not a
                     or a == b
@@ -125,23 +157,29 @@ def encoded(tok, epochs, arm):
                 ):
                     raise ValueError("Changed input, boundary, or work token counts")
                 work = [] if arm == EMPTY else b if arm == ROTATED else a
-                examples.append((prompt, work + BOUNDARY + target))
+                completion = work + close + target
+                decoder.check(completion, ("Response: " if arm == PILOT else "") + gold)
+                examples.append((prompt, completion))
             fitted.append(examples)
         result.append(fitted)
     return result
 
 
-def split(target):
+def split(target, *, boundary=BOUNDARY):
     if target.count(35) != 1 or target[-1:] != [2] or target.count(2) != 1:
         raise ValueError("Missing or repeated work boundary")
     start = target.index(35)
-    end = start + len(BOUNDARY)
-    if target[start:end] != BOUNDARY or end + 1 >= len(target):
+    end = start + len(boundary)
+    if (
+        target[start:end] != boundary
+        or end + 1 >= len(target)
+        or (boundary == BOUNDARY and target[start : start + 3] == PILOT_BOUNDARY)
+    ):
         raise ValueError("Missing answer")
     return end, target[end:]
 
 
-def objective(logits, labels, targets):
+def objective(logits, labels, targets, *, boundary=BOUNDARY):
     import torch
     import torch.nn.functional as F
 
@@ -150,7 +188,7 @@ def objective(logits, labels, targets):
     if not targets or len(targets) % 2 or sum(map(len, targets)) != len(labels):
         raise ValueError("Expected complete teaching pairs")
     sizes = list(map(len, targets))
-    stops, answers = zip(*(split(t) for t in targets), strict=True)
+    stops, answers = zip(*(split(t, boundary=boundary) for t in targets), strict=True)
     losses = F.cross_entropy(logits, labels, reduction="none").split(sizes)
     work = torch.stack(
         [v[:i].mean() for v, i in zip(losses, stops, strict=True)]
@@ -234,6 +272,12 @@ def stats(qs, data, lookup, skill):
         else:
             key = "other"
         totals[key] += 1
+        if item["done"] and item["pred"].startswith("Response:"):
+            totals["prefixed"] += 1
+            totals["suffix"] += (
+                item["pred"].removeprefix("Response:").strip().casefold()
+                == q.answer.casefold()
+            )
         if item["correct"]:
             totals["correct"] += 1
             totals["correct_" + key] += 1
@@ -247,6 +291,8 @@ def stats(qs, data, lookup, skill):
             "rotated",
             "exact",
             "correct_exact",
+            "prefixed",
+            "suffix",
             "correct",
         )
     ]
@@ -297,8 +343,10 @@ def report():
         "",
         "The 768-token test gives no worked example or answer prefix. We compare a digest of the work the student generated against independently computed token sequences. Forced means the controller inserted a boundary. Empty counts voluntary closures with no work. Exact and Rotated require a literal token match to the expected calculation or a cyclic reassignment of its results. Other includes different formats and potentially valid alternative methods. Only final answer correctness earns credit.",
         "",
-        "| File | Skill | Questions | Forced | Empty | Other | Rotated | Exact | Exact and correct | Correct |",
-        "|---|---|" + "---:|" * 8,
+        "The prefixed pilot mistakenly learned the literal text `Response:` after closing its work field. The evaluator received this text as part of the answer. We preserved its failures and removed the prefix from training targets in the four corrected runs. Prefixed counts such replies and Suffix counts those that would match after removing that text. Neither alters Correct.",
+        "",
+        "| File | Skill | Questions | Forced | Empty | Other | Rotated | Exact | Exact and correct | Prefixed | Suffix | Correct |",
+        "|---|---|" + "---:|" * 10,
         *rows,
         "",
     ]

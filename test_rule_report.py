@@ -75,9 +75,9 @@ class Report(unittest.TestCase):
             for key in rep.r.MODELS
         }
         rows = list(rep.head_to_head(24, results))
-        self.assertEqual(len(rows), 58)
-        self.assertEqual(len(set(rows)), 58)
-        del results["rule-work-valid"]
+        self.assertEqual(len(rows), 60)
+        self.assertEqual(len(set(rows)), 60)
+        del results["rule-work-bare"]
         rows = list(rep.head_to_head(24, results))
         self.assertEqual(len(rows), 48)
         self.assertEqual(len(set(rows)), 48)

@@ -1340,6 +1340,7 @@ def order_followups(early_layouts, trimmed):
                                                         19, timing=True
                                                     ),
                                                 )
+                                            yield channel_contrast.job(24)
                                             yield rule_work.job()
                                             for name in rule_switch.PROCESS:
                                                 yield rule_fit.job(name)
@@ -1351,7 +1352,6 @@ def order_followups(early_layouts, trimmed):
                                                 yield independent.pop(
                                                     "independent-direct-" + name
                                                 )
-                                            yield channel_contrast.job(24)
                                             yield channel_contrast.job(24, timing=True)
                                             for task in ("direct", "fresh"):
                                                 yield from capacity_live.jobs(

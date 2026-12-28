@@ -16,10 +16,11 @@ BALANCE = {
     "rule-skewed": "Skewed names",
 }
 PROCESS = {
-    "rule-work-valid": "Verified calculation",
+    "rule-work-bare": "Verified calculation",
     "rule-work-rotated": "Rotated calculation",
     "rule-work-empty": "Empty calculation",
     "rule-work-quiet": "Calculation at quiet sites",
+    "rule-work-valid": "Prefixed pilot",
 }
 TRAINED = {**FILES, **BALANCE, **PROCESS}
 PROTECT = {
