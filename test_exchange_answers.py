@@ -86,3 +86,11 @@ class Answers(unittest.TestCase):
         self.assertEqual(a.origins(t, intact, cut, cut)[-2:], [0, "+0 to +0"])
         self.assertEqual(a.origins(hits(), intact, cut, after), [0] * 7 + ["–"])
         self.assertRaises(ValueError, a.origins, t, intact, cut[:-1], after)
+        chosen = hits(1, 2, 6, 8)
+        quiet = hits(2, 4, 6, 7)
+        self.assertEqual(
+            a.head_to_head(t, intact, chosen, quiet)[:-1], [2, 1, 1, 1, 1, 0]
+        )
+        self.assertEqual(a.head_to_head(t, intact, chosen, chosen)[-1], "+0 to +0")
+        self.assertEqual(a.head_to_head(hits(), intact, chosen, quiet), [0] * 6 + ["–"])
+        self.assertRaises(ValueError, a.head_to_head, t, intact, chosen, quiet[:-1])

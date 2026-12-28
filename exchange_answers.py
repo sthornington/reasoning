@@ -195,6 +195,35 @@ def origins(teacher, intact, cut, edited):
     ]
 
 
+def head_to_head(reference, cut, selected, quiet):
+    """Count distinct teacher matches. Compute the net interval within each skill."""
+    from paired_stream import gain_interval
+
+    units = list(zip(cases()[::2], reference, cut, selected, quiet, strict=True))
+    groups = {}
+    for i, (case, teacher, *_) in enumerate(units):
+        if teacher:
+            groups.setdefault(case.domain, set()).add(i)
+    base, pick, control = [
+        {i for i, values in enumerate(units) if values[1] and values[col]}
+        for col in (2, 3, 4)
+    ]
+    both = pick & control
+    interval = "–"
+    if groups:
+        low, high = gain_interval(groups, control, pick)
+        interval = f"{low:+d} to {high:+d}"
+    return [
+        len(both),
+        len(pick - control),
+        len(control - pick),
+        len(both - base),
+        len(base - pick - control),
+        len(pick) - len(control),
+        interval,
+    ]
+
+
 def report():
     from followups import row
 
@@ -202,6 +231,7 @@ def report():
         return []
     reference = checked("teacher")[1]
     totals, linked, detail, recovery = [], [], [], []
+    comparisons = []
     intact = checked(z.t.INTACT)[1] if marker(z.t.INTACT).exists() else None
     for k in FILES:
         if not marker(k).exists():
@@ -265,6 +295,16 @@ def report():
         before = files[baseline]["losses"]
         after = (plain.checked(n) if k == plain.key(n) else files[k])["losses"]
         parts = cross(reference, prior, now, before, after)
+        chosen, control, _ = x.keys(n)
+        if k == control:
+            chosen_hits = checked(chosen)[1] if marker(chosen).exists() else None
+            if chosen_hits is not None:
+                comparisons.append(
+                    row(
+                        label.split(",")[0],
+                        *head_to_head(reference, prior, chosen_hits, now),
+                    )
+                )
         for kind, (misses, won, prior_hits, dropped) in zip(
             ("Lower", "Equal or higher"), parts, strict=True
         ):
@@ -302,6 +342,15 @@ def report():
             "| File | Original | Cut losses | Recovered | New | Still missing | Beyond original | Net | 95% interval |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---|",
             *recovery,
+            "",
+        ]
+    if comparisons:
+        out += [
+            "The direct comparison counts only pairs solved by the teacher. Both counts successes shared by both edits. Shared gains were missed by the cut, and shared losses were solved by the cut. Net and its descriptive paired interval compare the selected edit with the quiet edit.",
+            "",
+            "| Width | Both | Selected only | Quiet only | Shared gains | Shared losses | Net | 95% interval |",
+            "|---|---:|---:|---:|---:|---:|---:|---|",
+            *comparisons,
             "",
         ]
     if linked:
