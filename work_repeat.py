@@ -43,6 +43,7 @@ FILES = (
     z.bridge.BASE,
     *z.native.STREAM,
     *z.trajectory.FILES,
+    *o.f.parcels.ARMS,
 )
 
 
@@ -320,10 +321,17 @@ def report():
     for n in z.trajectory.WIDTHS:
         match, local, rotate = z.trajectory.keys(n)
         restored.append((match, (local, rotate, z.t.BASE)))
+    restored.append(
+        (
+            "parcel-cut-hidden",
+            ("stream-cut-both", "parcel-cut-shown", "parcel-cut-random"),
+        )
+    )
     for target, refs in (
+        (z.t.BASE, (z.t.INTACT,)),
         (
             "delta-intact-full",
-            (o.PARENTS["intact"], "work-intact-scale", "work-intact-rotate"),
+            (z.t.INTACT, o.PARENTS["intact"], "work-intact-scale", "work-intact-rotate"),
         ),
         ("work-cut-full", (o.PARENTS["cut"], "work-cut-scale", "work-cut-rotate")),
         ("local-cut-full", ("order-cut-mapped", "local-cut-scale", "local-cut-rotate")),

@@ -356,6 +356,15 @@ def check_panel(data, plan, qs, games):
         zip(data["games"], games, strict=True)
     ):
         moves = g["moves"]
+        if "final" in g:
+            expected = "".join(keys[mapping.index(c)] for c in target)
+            if (
+                len(moves) != 2
+                or not isinstance(g["final"], str)
+                or (not g["done"] and g["final"])
+                or (g["done"] and g["final"] == expected) != g["correct"]
+            ):
+                raise ValueError("Final game action disagrees with history")
         if (
             g["uid"] != str(i)
             or len(set(moves)) != len(moves)
@@ -456,7 +465,7 @@ def run_plan(
                 )
             write(temp, data)
             print(role, mode, len(old), flush=True)
-        data["games"] = play(engine, games, budget=BUDGET)
+        data["games"] = play(engine, games, budget=BUDGET, record_final=True)
     data["buffers"] = {}
     if role != "teacher":
         log = file.with_suffix(".log").read_text(errors="replace")

@@ -5,6 +5,7 @@ import math
 import random
 from statistics import mean
 
+import binding_routes as parcels
 import lift_repair as r
 import transfer_trial as t
 from binding_portable import checksum
@@ -151,6 +152,7 @@ BALANCE = {
     "contrast-cut-rotated": "Cut, rotated contrasts",
 }
 FILES = {
+    **parcels.ARMS,
     **BALANCE,
     **STREAM,
     **REFIT,
@@ -197,6 +199,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in parcels.ARMS:
+        import parcel_fit
+
+        return parcel_fit.DONE
     if k in BALANCE:
         import stream_balance
 
@@ -559,6 +565,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in parcels.ARMS:
+        import parcel_fit
+
+        return parcel_fit.checked()["edits"][k]
     if k in BALANCE:
         import stream_balance
 

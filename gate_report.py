@@ -26,6 +26,7 @@ def report():
     import gate_prefix
     import order_replay
     import paired_stream
+    import parcel_report
     import reasoned_action
     import stream_balance
     import stream_geometry
@@ -150,6 +151,7 @@ def report():
         + stream_modes.report()
         + trajectory_cut.report()
         + trajectory_prompt.report()
+        + parcel_report.report()
         + action_bridge.report()
         + reasoned_action.report()
         + action_recovery.report()

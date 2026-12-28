@@ -5871,6 +5871,7 @@ The local comparison includes the narrow adapter and its repair. Five files adds
 | First | 2.69B local | 95 | 31 | 31 | 15 | 6 | 8 | 6 | 13 | 14 | 2 | 0 / 24 |
 | First | 2.69B five files | 95 | 43 | 46 | 12 | 4 | 5 | 0 | 13 | 14 | 1 | 0 / 24 |
 | First | 3.22B three files | 95 | 65 | 65 | 0 | 1 | 0 | 1 | 14 | 12 | 2 | 20 / 24 |
+| Second | 3.22B three files | 48 | 34 | 34 | 0 | 0 | 0 | 0 | 7 | 6 | 1 | 11 / 12 |
 
 One and Two count games reaching that many valid, distinct button tests. A win also requires the exact final sequence. A failed final response can reflect either reasoning or output format.
 
@@ -5886,6 +5887,8 @@ One and Two count games reaching that many valid, distinct button tests. A win a
 | First | Intact, both orders | 24 | 24 | 24 | 8 |
 | First | Intact, work difference | 24 | 24 | 24 | 13 |
 | Second | 120B teacher | 12 | 12 | 12 | 12 |
+| Second | Cut | 12 | 12 | 10 | 0 |
+| Second | Intact | 12 | 12 | 12 | 10 |
 | Second | Intact, both orders | 12 | 12 | 12 | 6 |
 | Second | Intact, work difference | 12 | 12 | 12 | 7 |
 
@@ -5967,21 +5970,27 @@ We [fixed a second set](ACTIVATIONS.md#does-the-recovery-repeat-on-new-numbers-a
 | File | Right /112 | Pairs /56 | Teacher pairs kept | Games /12 | Teacher wins kept | Mean tokens | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 98 | 48 | 48 | 12 | 12 | 390.4 | – | 571.1 |
+| Intact | 70 | 33 | 32 | 10 | 10 | 655.4 | 3,689.79 | 188.0 |
 | Intact, both orders | 36 | 13 | 13 | 6 | 6 | 137.3 | 3,694.36 | 80.2 |
 | Intact, work difference | 59 | 25 | 24 | 7 | 7 | 391.4 | 3,694.36 | 194.9 |
+| Cut | 23 | 5 | 4 | 0 | 0 | 688.4 | 3,407.87 | 184.8 |
 
 Each cell gives correct pairs out of eight followed by teacher successes lost in that family. Dashes indicate a pending reference.
 
 | File | Balance | Order | Grid | Evidence | Logic | Riddle | Rule |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 8 / 0 | 8 / 0 | 8 / 0 | 8 / 0 | 7 / 0 | 7 / 0 | 2 / 0 |
+| Intact | 8 / 0 | 7 / 1 | 8 / 0 | 7 / 1 | 0 / 7 | 1 / 6 | 2 / 1 |
 | Intact, both orders | 1 / 7 | 2 / 6 | 5 / 3 | 5 / 3 | 0 / 7 | 0 / 7 | 0 / 2 |
 | Intact, work difference | 3 / 5 | 5 / 3 | 8 / 0 | 6 / 2 | 0 / 7 | 1 / 6 | 2 / 1 |
+| Cut | 0 / 8 | 0 / 8 | 1 / 7 | 3 / 5 | 0 / 7 | 0 / 7 | 1 / 2 |
 
 Counts show the left file alone, both and the right file alone on identical tasks. The change is the right minus left pair count. Descriptive 95% intervals resample eight pairs within each family 5,000 times, keeping the two questions and both models together. This does not estimate uncertainty on new families.
 
 | Left | Right | Pairs | Games | Change /56 | Interval |
 |---|---|---:|---:|---:|---:|
+| Intact | Cut | 28 / 5 / 0 | 10 / 0 / 0 | -28 | -33 to -23 |
+| Intact | Intact, work difference | 10 / 23 / 2 | 3 / 7 / 0 | -8 | -13 to -2 |
 | Intact, both orders | Intact, work difference | 1 / 12 / 13 | 3 / 3 / 4 | +12 | +6 to +18 |
 
 ### How many teacher misses came at the token limit?
@@ -9125,6 +9134,30 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, matched error | – | – | – | – | – | – | 1 | 0 | 7 |
 | 2.69B, local only | – | – | – | – | – | – | 1 | 1 | 8 |
 | 2.69B, rotated error | – | – | – | – | – | – | 8 | 4 | 12 |
+
+### At which turn does the student lose the game?
+
+Each game has three buttons with a fixed one-to-one mapping to three lamps. It takes two distinct tests to identify the mapping. The final answer must name the buttons in the requested lamp order. Each count includes games reaching that stage. Finished means that the final reply ended within budget. Valid order requires each legal letter once. A dash marks an earlier run where the final text was discarded. All scores use the original strict answer rule.
+
+| Panel | Model | Games | First test | Both tests | Finished | Valid order | Won |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Main | 120B teacher | 24 | 24 | 24 | 24 | – | 24 |
+| Main | Intact | 24 | 24 | 24 | 24 | – | 20 |
+| Main | Cut | 24 | 24 | 15 | 15 | – | 0 |
+| Main | Intact, both orders | 24 | 24 | 24 | 24 | – | 8 |
+| Main | Intact, work difference | 24 | 24 | 24 | 24 | – | 13 |
+| Main | Cut, paired change | 24 | 23 | 15 | 15 | – | 0 |
+| Main | Cut, pair average | 24 | 24 | 24 | 24 | – | 0 |
+| Main | Cut, full residual | 24 | 24 | 24 | 24 | – | 0 |
+| Repeat | 120B teacher | 12 | 12 | 12 | 12 | – | 12 |
+| Repeat | Intact | 12 | 12 | 12 | 12 | – | 10 |
+| Repeat | Cut | 12 | 12 | 10 | 10 | – | 0 |
+| Repeat | Intact, both orders | 12 | 12 | 12 | 12 | – | 6 |
+| Repeat | Intact, work difference | 12 | 12 | 12 | 12 | – | 7 |
+
+### Can training on missing parcel assignments improve interactive play?
+
+The [separate training task](ACTIVATIONS.md#can-a-student-transfer-a-missing-assignment-to-interactive-play) asks which three parcels occupy numbered bays after two assignments are supplied. The 120B teacher answered 128 of 128 questions correctly within 768 tokens. It solved all four questions in 32 of 32 groups. Only those complete groups are eligible for fitting. No lamp-game observations or solutions enter the training set.
 
 ### Can a fixed-size weight edit recover the decision to search?
 

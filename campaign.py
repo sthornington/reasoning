@@ -192,6 +192,7 @@ def order_followups(early_layouts, trimmed):
     import action_replay
     import amount_response
     import answer_route
+    import binding_routes
     import card_order_cut
     import card_order_fit
     import compact_lora
@@ -252,6 +253,7 @@ def order_followups(early_layouts, trimmed):
     import order_repeat
     import order_replay
     import paired_stream
+    import parcel_fit
     import position_choice
     import projection_fit
     import projection_fold
@@ -683,10 +685,21 @@ def order_followups(early_layouts, trimmed):
                     yield from physical_cut(24)
                     # Measure the same fresh pairs on both baselines before any repairs.
                     yield from work_repeat.trials(anchors)
-                    yield from layer_reserve.jobs(trajectory_cut.keys(24))
+                    yield binding_routes.teacher_job()
+                    physical = iter(layer_reserve.jobs(trajectory_cut.keys(24)))
+                    yield next(physical)
+                    yield parcel_fit.job()
+                    yield from state_tools.jobs("direct", parcel_fit.ARMS)
+                    for key in parcel_fit.ARMS:
+                        yield independent.pop("independent-direct-" + key)
+                    yield from physical
                     yield trajectory_prompt.job(24)
                     yield from work_repeat.trials(paired_stream.FILES)
+                    yield from layer_reserve.jobs(parcel_fit.ARMS)
                     yield from physical_cut(14)
+                    yield from work_repeat.trials(parcel_fit.ARMS)
+                    for key in parcel_fit.ARMS:
+                        yield independent.pop("independent-deliberating-" + key)
                     yield from layer_reserve.jobs(folded)
                     yield from layer_reserve.jobs(trajectory_cut.keys(14))
                     yield trajectory_prompt.job(14)
@@ -818,6 +831,7 @@ def order_followups(early_layouts, trimmed):
                             *local[:2],
                             *rank_restore.arms("local"),
                             *trajectory_cut.FILES,
+                            *parcel_fit.ARMS,
                             *paired_stream.FILES,
                             *balanced,
                             *weighted_fold,

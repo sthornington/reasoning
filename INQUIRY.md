@@ -378,8 +378,14 @@ The last three columns use the independent catalog at 24 tokens per turn. The in
 | Model | Answers /112 | Pairs /56 | Teacher pairs kept /48 | Games /12 | Mean tokens | Batched seconds |
 |---|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 98 | 48 | 48 | 12 | 390 | 571 |
+| Original 3.22B | 70 | 33 | 32 | 10 | 655 | 188 |
 | 3.22B tool adapter | 36 | 13 | 13 | 6 | 137 | 80 |
 | Same adapter with repair | 59 | 25 | 24 | 7 | 391 | 195 |
+| Unadapted 2.69B cut | 23 | 5 | 4 | 0 | 688 | 185 |
+
+**The original student still leads the repaired file.** The repair lost ten of the original student's pairs and added two. The net change was eight fewer pairs, with a descriptive 95% interval from two to thirteen fewer. The repaired file lost three of the ten game wins and added none. The gain over the tool adapter measures recovery of an earlier loss. Tool use has its own score and fell from 39 to 35 strict completions out of 120 in the [independent comparison](INQUIRY.md#does-the-repair-transfer-to-another-student).
+
+The physical cut reduced file size from 1,858,489,248 to 1,572,387,744 bytes. It lost 28 of the original student's 33 pairs and added none. It missed 44 of the teacher's 48 successful pairs and all twelve games. The cut and the original student took about the same wall time in these batched trials.
 
 **The repair retained half of the teacher's successful pairs.** It gained 12 teacher successes and lost one. It kept all eight grid pairs, six of eight evidence pairs, five of eight ordering pairs, three of eight balance pairs, one of seven riddles, one of two rule pairs and none of seven logic pairs.
 
@@ -388,6 +394,12 @@ The student and teacher spent about the same number of tokens on average. Both h
 The repair kept 12 of the original 13 pairs and added 13. The net gain was 12 pairs, with a descriptive 95% interval from six to 18 more pairs when resampling within task families. Six families improved. Both files missed every logic pair. The repair kept only three of the original six game wins and added four. The model and adapter together occupied 1,863,285,344 bytes in both cases. Mean tokens exclude games. Batched time includes games and excludes startup.
 
 The [matched controls](INQUIRY.md#could-we-simply-weaken-the-tool-adapter) compare changes of the same size on the original questions. A [fixed-length experiment](ACTIVATIONS.md#does-the-repair-improve-reasoning-at-the-same-work-length) gives each version the same 96 or 320 tokens of work to read. This separates changes in how a student writes its work from changes in how it turns that work into an answer.
+
+## What still goes wrong after two successful game moves?
+
+The [game records](reports/cognition.md#at-which-turn-does-the-student-lose-the-game) show that the unadapted 2.69B cut tried two distinct buttons in 15 of 24 games. Two rank-eight repairs each reached that point and finished the final reply in all 24 games. Neither won a game. The original 3.22B student won 20. Earlier records cannot tell us whether the student chose the wrong order or failed to produce a valid sequence. Subsequent trials keep the final reply privately for that check.
+
+For a [separate training task](ACTIVATIONS.md#can-a-student-transfer-a-missing-assignment-to-interactive-play), the 120B teacher solved 128 of 128 parcel assignments in 32 groups. An independent solver checked the answers. We compare learning to infer the missing assignment with seeing it explicitly and with fitting other layers. The solver can supply the same labels. The [transfer test](reports/cognition.md#can-training-on-missing-parcel-assignments-improve-interactive-play) is whether the student can use two observations to win new games without help.
 
 ## Does the repair transfer to another student?
 

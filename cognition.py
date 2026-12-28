@@ -146,7 +146,7 @@ def game_prompt(buttons, history, target):
     )
 
 
-def play(engine, cases=None, *, budget=12):
+def play(engine, cases=None, *, budget=12, record_final=False):
     cases = games() if cases is None else cases
     states = [
         {"uid": str(i), "history": "", "moves": "", "correct": False, "done": True}
@@ -166,6 +166,8 @@ def play(engine, cases=None, *, budget=12):
         ):
             buttons, mapping, target = cases[i]
             s = states[i]
+            if record_final and move == 2:
+                s["final"] = text.strip() if done else ""
             s["done"] = bool(done)
             if not done:
                 continue
