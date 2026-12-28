@@ -467,6 +467,23 @@ The [rank-four interaction fit](reports/cognition.md#do-the-reduced-adapters-pre
 
 The cost of the original selected adapter was substantial. In the [independent catalog](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) at 24 tokens it lost all 13 previous searches, including the ten shared with the teacher. It kept 12 of 15 teacher reading successes, down from all 15.
 
+**The discarded directions alone kept all 13 searches and gained one.** The extra success required looking up a measurement with the exhibit card already supplied. It completed the opposite comparison for a previously half-solved pair. The number of fully solved pairs rose from three to four. The edit kept the same 17 reading successes. On the first catalog it still completed no searches and kept the same 11 reading successes. One additional search on one catalog is too little evidence for a reliable improvement.
+
+The interaction projection and the SVD control both lost all 13 independent searches. All five physical files kept those same 13. This comparison changes how many weights are affected and where they act. It cannot tell us whether limiting the edit to the final layer was responsible.
+
+### Did the adapter learn names instead of logical roles?
+
+**Rotating the names reversed the apparent logic gain.** On the original 48 questions the selected adapter improved from 19 to 20 correct. Across all assignments of the same four names to the same four roles, it fell from 431 to 364 correct out of 1,152. Both files exactly reproduced the original answers on replay. The [permutation test](reports/cognition.md#does-the-answer-track-the-role-or-the-name) has 12 underlying families. The 1,152 answers are related measurements.
+
+| Direct logic result | Recipient | Selected adapter |
+|---|---:|---:|
+| Correct on all 24 name assignments | 8 of 48 | 0 of 48 |
+| Agreement with the most frequently chosen role | 82.12% | 47.57% |
+| Agreement with the most frequently chosen name | 33.33% | 62.76% |
+| Chose the name most often correct when present in training | 29.69% | 48.78% |
+
+In all 12 families the adapter increased consistency by name and decreased consistency by role. Preference for the name with the highest fraction of correct training labels increased in nine of 12. A valid rule based only on role would choose that name 25% of the time, even if the rule were wrong. The result isolates sensitivity to names. Testing whether the imbalance in teaching caused it requires changing the training data.
+
 ### What must the rule edits preserve?
 
 The [two search catalogs](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) expose different weaknesses before any rule edit. At 24 tokens per turn the intact 3.22B model and the 2.69B recipient both missed all 27 of the teacher's first-catalog searches. With the evidence supplied, the intact model kept 16 of 18 teacher reading successes and the recipient kept 11. This separates an existing search failure from a reading loss after compression.

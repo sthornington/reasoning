@@ -13181,6 +13181,36 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | First | Selected sites | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Selected sites | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Selected sites | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Quiet sites | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Quiet sites | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Quiet sites | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Reversed teaching | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Reversed teaching | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Reversed teaching | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Rank four interaction | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Rank four interaction | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Rank four interaction | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Rank four complement | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Rank four complement | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Rank four complement | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Rank four SVD | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Rank four SVD | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Rank four SVD | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Gate for three | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Gate for three | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Gate for three | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Sum of gates | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Sum of gates | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Sum of gates | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Remove 24 channels | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Remove 24 channels | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Remove 24 channels | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Re-encode one block | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Re-encode one block | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Re-encode one block | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
 | 24 | Independent | Recipient | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Recipient | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Recipient | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -13190,6 +13220,36 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | Independent | Selected sites | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
 | 24 | Independent | Selected sites | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Selected sites | Reading | 14 | 15 | 15 | 12 | 3 | 0 | 3 | 4 |
+| 24 | Independent | Quiet sites | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Quiet sites | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Quiet sites | Reading | 15 | 15 | 15 | 11 | 4 | 0 | 4 | 4 |
+| 24 | Independent | Reversed teaching | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Reversed teaching | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Reversed teaching | Reading | 14 | 15 | 15 | 12 | 3 | 0 | 3 | 4 |
+| 24 | Independent | Rank four interaction | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Rank four interaction | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Rank four interaction | Reading | 14 | 15 | 15 | 12 | 3 | 0 | 3 | 4 |
+| 24 | Independent | Rank four complement | Search | 14 | 20 | 10 | 11 | 9 | 1 | 0 | 0 |
+| 24 | Independent | Rank four complement | Search pairs | 4 | 5 | 3 | 4 | 1 | 1 | 0 | 0 |
+| 24 | Independent | Rank four complement | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Rank four SVD | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Rank four SVD | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Rank four SVD | Reading | 15 | 15 | 15 | 12 | 3 | 0 | 3 | 3 |
+| 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
+| 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
+| 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Gate for three | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
+| 24 | Independent | Gate for three | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
+| 24 | Independent | Gate for three | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Sum of gates | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
+| 24 | Independent | Sum of gates | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
+| 24 | Independent | Sum of gates | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Remove 24 channels | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
+| 24 | Independent | Remove 24 channels | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
+| 24 | Independent | Remove 24 channels | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Re-encode one block | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
+| 24 | Independent | Re-encode one block | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
+| 24 | Independent | Re-encode one block | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
 
 The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games. Repeat covers 56 pairs and 12 games. Each reasoning pair needs both answers. Game wins require a successful interactive episode. These are development comparisons on other tasks.
 
@@ -13217,6 +13277,17 @@ The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games.
 | Repeat | Intact 3.22B | logic | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
 | Repeat | Intact 3.22B | riddle | 1 | 7 | 0 | 1 | 6 | 1 | 0 | 0 |
 | Repeat | Intact 3.22B | rule | 2 | 2 | 1 | 1 | 1 | 0 | 0 | 0 |
+
+### Does the answer track the role or the name?
+
+The [name rotation](ACTIVATIONS.md#does-the-model-follow-a-persons-name-when-the-logical-roles-rotate) replays the original batch and then applies every other permutation to the same 48 logic questions. Each of the four names fills the winning role six times in 24. There are only 12 independent problem families. Each file runs on its own with a 24-token limit.
+
+All counts questions correct under every permutation. Role measures the fraction agreeing with the most frequent choice of logical role on each question. Name measures the fraction agreeing with the most frequent literal name. Invalid covers choices outside the four names. Favored counts choices of the name with the highest fraction of correct labels among its appearances in the verified teaching pairs. Split ties equally. A valid choice based only on role scores 25% on this measure. Change compares the favored fraction with the unedited recipient. Higher and lower count families with a change in either direction.
+
+| File | Correct /1152 | Invalid | All /48 | Role | Name | Favored | Change | Higher /12 | Lower /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Four fitted projections | 431 | 0 | 8 | 82.12% | 33.33% | 29.69% | +0.00% | 0 | 0 |
+| Selected sites | 364 | 0 | 0 | 47.57% | 62.76% | 48.78% | +19.10% | 9 | 3 |
 
 ### Does the projection repair transfer to separate students?
 
