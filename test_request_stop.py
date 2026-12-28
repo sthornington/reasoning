@@ -14,6 +14,29 @@ def sample(cost):
 
 
 class Stop(unittest.TestCase):
+    def test_follow_the_same_repeated_requests(self):
+        qs = [
+            {
+                "uid": i,
+                "name": i,
+                "condition": "mismatch",
+                "above": True,
+                "month": "May",
+            }
+            for i in range(7)
+        ]
+        keys = [(q["name"], "mismatch", True) for q in qs]
+        web = ("web", "May", 1)
+        reply = ("answer", "text", 1)
+        second = [web, reply, reply, web, ("web", "June", 1), web, web]
+        rows = [{"uid": i, "actions": [web, step]} for i, step in enumerate(second)]
+        score = {"first": set(keys) - {keys[3]}, "minimal": {keys[1]}}
+        end = r.transitions(qs, rows, score)
+        start = dict(zip(keys, ["repeat"] * 5 + ["done", "opening"], strict=True))
+        self.assertEqual(r.repeated_changes(start, end), [5, 1, 1, 1, 1, 1, 2, 1])
+        self.assertRaises(ValueError, r.transitions, qs, rows[::-1], score)
+        self.assertRaises(ValueError, r.repeated_changes, start, {})
+
     def test_protect_before_after_and_month(self):
         start = sample(1)
         start[3][3] = False
@@ -36,6 +59,10 @@ class Stop(unittest.TestCase):
         panel[0][3] = False
         panel[6][3] = False
         self.assertEqual(r.sequences(panel, sample(1)), [11, 11, 10, 2, 12, 12, 12, 0])
+        self.assertEqual(r.stages(sample(1), panel, False), [1, 1, 0, 1, 0])
+        panel[3][3] = panel[1][3] = False
+        self.assertEqual(r.stages(sample(1), panel, True), [0, 0, 1, 1, 0])
+        self.assertEqual(r.stages(panel, sample(1), True), [0, 0, 0, 0, 1])
 
     def test_queue(self):
         import campaign

@@ -85,9 +85,65 @@ def completion(arms):
     return rows
 
 
+def classify(rows):
+    if not rows or len(rows) % 2:
+        raise ValueError("Incomplete question panel")
+    labels = {}
+    for a, b in zip(rows[::2], rows[1::2], strict=True):
+        key = a["uid"].rsplit("-", 1)[0]
+        if b["uid"].rsplit("-", 1)[0] != key or a["uid"] == b["uid"] or key in labels:
+            raise ValueError("Changed question grouping")
+        complete = all(v["done"] and v["pred"] for v in (a, b))
+        same = complete and a["pred"].casefold() == b["pred"].casefold()
+        count = sum(v["correct"] for v in (a, b))
+        if count == 2 and (same or not complete):
+            raise ValueError("Expected two distinct correct answers")
+        labels[key] = (count, not complete, same)
+    return labels
+
+
+def changes(old, new):
+    if old.keys() != new.keys():
+        raise ValueError("Different problem sets")
+    counts = [0] * 9
+    blank = same = 0
+    for key, (hits, missing, repeated) in new.items():
+        before = old[key][0]
+        counts[before * 3 + hits] += 1
+        if before == 2 and hits < 2:
+            blank += missing
+            same += repeated
+    return [*counts, blank, same]
+
+
+def retention(arms):
+    import writer_unaided as ua
+
+    rows = []
+    for panel, bench in ua.PANELS.items():
+        if not bench.marker(arms[0]).exists():
+            continue
+        for k in arms:
+            if not bench.marker(k).exists():
+                continue
+            data = read(bench.marker(k))
+            checked = ua.summary(data, bench.spec(k), panel)
+            result = classify(data["rows"])
+            if {key for key, v in result.items() if v[0] == 2} != checked["pairs"]:
+                raise ValueError("Wrong question pairing")
+            if k == arms[0]:
+                starting = result
+            else:
+                rows.append(
+                    row(panel.capitalize(), f.t.FILES[k], *changes(starting, result))
+                )
+    return rows
+
+
 def report():
     sizes, search, scores, commands, work, cost = [], [], [], [], [], []
     finishes = []
+    retention_rows = []
     for width in f.t.WIDTHS:
         base = f.z.w.pg.base(width)
         ready = []
@@ -148,6 +204,7 @@ def report():
             work.extend(table)
             cost.extend(times)
             finishes.extend(completion([base, *ready]))
+            retention_rows.extend(retention([base, *ready]))
     if not scores:
         return []
     lines = [
@@ -191,6 +248,17 @@ def report():
             "| Panel | File | MiB | Seconds |",
             "|---|---|---:|---:|",
             *cost,
+            "",
+        ]
+    if retention_rows:
+        lines += [
+            "### Did the edited file preserve the same reasoning pairs?",
+            "",
+            "Each unaided pair requires different answers. Columns show the number correct in the local file and then the edited file. For example, 2→1 counts fully solved pairs with only one answer remaining correct. The last two columns characterize lost pairs only. Missing includes any absent or unfinished reply. Same requires two nonempty replies with identical text after ignoring letter case.",
+            "",
+            "| Panel | Model | 0→0 | 0→1 | 0→2 | 1→0 | 1→1 | 1→2 | 2→0 | 2→1 | 2→2 | Missing | Same |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *retention_rows,
             "",
         ]
     if finishes:

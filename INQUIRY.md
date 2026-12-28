@@ -10,6 +10,10 @@ We can find layers that affect the same decision in two related students. A new 
 
 **We recovered some autonomous searches twice and lost reading ability twice.** Training the [whole command](INQUIRY.md#can-the-student-learn-an-entire-command-at-fixed-width) recovered three of the same 120B successes with both 14B and 8B reasoning supervision. The two files also lost four of the same reading successes. Both finished eight of 120 searches. Neither finished both comparison directions on any one search problem. The two sources of reasoning supervision share tool demonstrations and the same recipient.
 
+**The extra searches came with a reasoning cost.** On the [unaided test](INQUIRY.md#did-the-search-gain-preserve-unaided-reasoning) the 14B-guided student solved two more individual questions but lost thirteen of its original seventeen complete pairs. All thirteen lost pairs had complete replies.
+
+**A one-block follow-up improved searches twice.** We [repeated the selection procedure](INQUIRY.md#can-one-exchange-prevent-the-next-unnecessary-search) on those two files. It chose different layers. Searches rose from eight to fifteen with the 14B-guided file and from eight to nine with the 8B-guided file. Both edits lost correct opening requests. The first also lost all four reading successes on the independent catalog. Neither meets our preservation criteria.
+
 **A practical lesson from all three checkpoints.** A small repair trained to reconstruct activations closely resembles one trained on what paired questions share. In [all 100 layers](reports/cognition.md#does-the-alignment-survive-removing-dominant-components), the fitted change was closer to a repair trained on the pair average than to one trained on the difference. Even removing the four dominant components from each comparison preserved the ordering. For future students, measure how a single changed premise moves the answer separately from how well the model predicts ordinary text. These observations are correlated within one model family.
 
 **A second control worked with both teachers.** After training the same student to make opposite responses to a premise change, we found a [large common weight adjustment](INQUIRY.md#what-changed-when-we-switched-teachers). We could isolate the effect of reversing the instruction in all 26 layers with either teacher. Using the 14B teacher to choose six layers gave little advantage in locating that effect with the 8B teacher.
@@ -487,6 +491,75 @@ The [decision after a correct lookup](reports/cognition.md#what-happens-after-a-
 Both edited files gained three of the very same teacher searches over the starting cut and their respective randomized controls. Both lost four of the same teacher reading successes compared with the starting cut. The 120B reference at the longer budget completed 117 searches. A comparison against that capability needs the longer budget for the edited files too.
 
 The [name-switch test](ACTIVATIONS.md#can-the-student-follow-a-changed-exhibit-name-in-identical-evidence) uses fresh prompts with the same evidence for two questions that need different requests. It tests whether the student follows a changed subject in both card orders. The records recur, so this assesses a new combination of familiar material.
+
+## Did the search gain preserve unaided reasoning?
+
+**No.** Each of 112 problems has two versions requiring different answers. Every system had a budget of 768 tokens per question. The student reserves space for its final answer and the reference uses its own stopping behavior. The 14B-guided edit gained two individual answers overall while solving four fewer pairs. It also failed all 24 interactive games.
+
+| File | Individual /224 | Pairs /112 | Teacher pairs kept /95 | Games /24 |
+|---|---:|---:|---:|---:|
+| 120B reference | 196 | 95 | 95 | 24 |
+| Local cut | 53 | 17 | 16 | 0 |
+| 14B full command | 55 | 13 | 13 | 0 |
+
+Which pairs changed? Each cell counts problems according to how many of their two answers were correct [before and after editing](reports/cognition.md#did-the-edited-file-preserve-the-same-reasoning-pairs).
+
+| Before editing | Neither after | One after | Both after |
+|---|---:|---:|---:|
+| Neither | 65 | 4 | 7 |
+| One | 2 | 15 | 2 |
+| Both | 3 | 10 | 4 |
+
+The edited student gained nine complete pairs. Of its original seventeen it kept four and lost thirteen, including twelve that the reference solved. None of those thirteen losses had a missing or unfinished reply. Five gave identical answers to both versions, while eight gave different answers and still failed. The student gained four balance pairs and lost one. It lost all four previously correct evidence pairs. Logic and riddles remained at zero. The comparison uses one reasoning teacher so far.
+
+## Can one exchange prevent the next unnecessary search?
+
+The 8B-guided student repeated a correct request on all nineteen distracted trials where it had asked for the right record. We [tested the transition from searching to answering](ACTIVATIONS.md#can-one-block-teach-a-student-to-stop-after-the-right-lookup). We showed the model the same problem before and after a verified lookup and required the command to change. In training it had to preserve every previously correct command and decisive month digit. We tried eight separate block exchanges, then eight random alternatives in the same layers. Each file could accept one exchange or keep the starting cut.
+
+**Only the eighth ranked proposal met both training conditions.** Seven lowered the loss and one preserved all the required successes. Their intersection swapped out group 6 and restored group 16 at layer 8. A separate, equally sized random control selected a change in layer 15. The [reloaded results](reports/cognition.md#can-one-block-teach-a-student-to-stop-after-the-right-lookup) count the initial request and final answer together, with a verified history supplied before the second action.
+
+| 8B supervision | Clean sequences /12 | Distracted sequences /12 | Check loss |
+|---|---:|---:|---:|
+| Starting file | 3 | 1 | 0.4652 |
+| Layer 8 exchange | 3 | 2 | 0.4004 |
+| Random control | 3 | 1 | 0.4676 |
+
+The exchange gained one sequence and lost none. This is a small diagnostic effect. Layer 8 had also emerged in an [earlier scale experiment](INQUIRY.md#which-layer-influences-the-choice-of-month) with a different student file. The two studies change different weights and use related prompts.
+
+**With no history supplied, one of nineteen repeated searches became a success.** On the independent catalog at 24 tokens per turn we followed the same nineteen questions where the original file immediately requested the record again.
+
+| Edit | Repeated again | Solved | Wrong answer | Lost first request | Other | New repeats on different questions |
+|---|---:|---:|---:|---:|---:|---:|
+| Layer 8 | 11 | 1 | 5 | 2 | 0 | 3 |
+| Random control | 16 | 0 | 2 | 0 | 1 | 0 |
+
+Of the five wrong answers after the layer 8 change, two had the right numbers and wrong verdict and three cited incorrect evidence. Three newly correct first requests all turned into repeated calls. The student kept its original eight completed searches and gained one that the 120B reference also solved. Reading stayed at one of 24. The random control finished eight searches. Neither edit solved a search in both comparison directions.
+
+**With 14B supervision the same selection rule chose a different layer.** All eight proposals lowered training loss. Only the third preserved the required successes. It exchanged group 5 for group 18 at layer 4. None of the random candidates qualified, so the control reproduced the starting file byte for byte.
+
+| 14B supervision | Clean sequences /12 | Distracted sequences /12 | Check loss |
+|---|---:|---:|---:|
+| Starting file | 0 | 2 | 0.4272 |
+| Layer 4 exchange | 3 | 5 | 0.2994 |
+| Random control | 0 | 2 | 0.4272 |
+
+**The sequence count improved for different reasons.** Both edited files gained distracted sequences with the history supplied. The 8B-guided file corrected both steps in its one new success. The 14B-guided file corrected only the opening request in all six new successes across the two conditions. Exactly the same final answers were correct before and after the layer 4 change.
+
+**On the independent catalog, neither file passed the [preservation test](ACTIVATIONS.md#can-one-block-teach-a-student-to-stop-after-the-right-lookup).** All models had 24 tokens per turn. The two students started from different files of exactly 2,692,905,984 parameters and 1,572,387,744 bytes. These exchanges save no further space.
+
+| Model | Distracted searches /24 | All searches /120 | Same searches as reference /20 | Reading /24 |
+|---|---:|---:|---:|---:|
+| 120B reference | 5 | 20 | 20 | 15 |
+| 8B starting file | 0 | 8 | 7 | 1 |
+| Layer 8 | 1 | 9 | 8 | 1 |
+| 8B random control | 0 | 8 | 7 | 1 |
+| 14B starting file | 1 | 8 | 6 | 4 |
+| Layer 4 | 6 | 15 | 6 | 0 |
+| 14B random control | 1 | 8 | 6 | 4 |
+
+Layer 4 gained eight searches and lost one. It solved both comparison directions on two clean problems. One of its original three repeated searches became a success, but five different questions acquired the repetition error. It lost one correct distracted opening and all four reading successes. Layer 8 lost two correct distracted openings. The edits shared zero newly solved questions and only two final search successes. All fifteen and nine successes respectively were among the 117 the reference solved with 768 tokens. The longer reference run gives context for the short budget and cannot establish equal performance.
+
+The first catalog requires a database lookup in all 72 searches. At 24 tokens per turn, the 120B reference completed 27. The local cut, both full-command files and all their edits and controls completed zero. With the evidence supplied, the reference scored 18/24 and the local cut 17/24. The 8B-guided file stayed at 5/24 after the exchange. The 14B-guided file fell from 15/24 to 7/24.
 
 ## Did removing the shared action bias help?
 

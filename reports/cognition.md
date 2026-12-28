@@ -9479,12 +9479,16 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 14B matched layer 8 ×0.75 | – | – | – | – | – | – | 10 | 3 | 1 |
 | 2.69B, 14B matched layer 23 ×0.75 | – | – | – | – | – | – | 14 | 4 | 0 |
 | 2.69B, 14B matched layer 8 ×1.25 | – | – | – | – | – | – | 15 | 3 | 0 |
-| 2.69B, 14B full command | – | – | – | – | – | – | 19 | 8 | 4 |
+| 2.69B, 14B full command | 13 | 13 | 82 | 0 | 3,407.9 | 353.0 | 19 | 8 | 4 |
 | 2.69B, 14B command control | – | – | – | – | – | – | 16 | 0 | 0 |
 | 2.69B, 8B full command | – | – | – | – | – | – | 35 | 8 | 1 |
 | 2.69B, 8B command control | – | – | – | – | – | – | 11 | 1 | 2 |
 | 2.69B, 14B undo strongest | – | – | – | – | – | – | 16 | 4 | 0 |
 | 2.69B, 14B undo quiet | – | – | – | – | – | – | 14 | 0 | 0 |
+| 2.69B, 14B after lookup | – | – | – | – | – | – | 32 | 15 | 0 |
+| 2.69B, 14B lookup control | – | – | – | – | – | – | 19 | 8 | 4 |
+| 2.69B, 8B after lookup | – | – | – | – | – | – | 36 | 9 | 1 |
+| 2.69B, 8B lookup control | – | – | – | – | – | – | 35 | 8 | 1 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -9827,6 +9831,10 @@ Cutoff and invalid count opening failures across 144 cases. Search counts comple
 | 24 | 2.69B, 8B command control | 0 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B undo strongest | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 2.69B, 14B undo quiet | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B after lookup | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B lookup control | 0 | 0 | 8 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B after lookup | 0 | 2 | 9 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B lookup control | 0 | 1 | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 0 | 3 | 117 | 24 | 22 | 22 | 22 | 11 | 22 | 0 |
 | 768 | 2.69B, local only | 91 | 18 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 22 |
 | 768 | 2.69B, 14B matched actions | 58 | 28 | 3 | 8 | 0 | 0 | 0 | 0 | 0 | 22 |
@@ -9861,6 +9869,10 @@ These 24 paired trials keep the question and cards fixed. Both require a web req
 | 24 | 2.69B, 8B command control | 4 | 7 | 3 | 4 | 1 | 5 | 0 | 3 | 9 |
 | 24 | 2.69B, 14B undo strongest | 12 | 4 | 4 | 0 | 8 | 16 | 8 | 4 | 0 |
 | 24 | 2.69B, 14B undo quiet | 10 | 4 | 4 | 0 | 6 | 16 | 6 | 4 | 0 |
+| 24 | 2.69B, 14B after lookup | 15 | 17 | 14 | 3 | 1 | 7 | 1 | 0 | 0 |
+| 24 | 2.69B, 14B lookup control | 11 | 8 | 6 | 2 | 5 | 3 | 1 | 4 | 9 |
+| 24 | 2.69B, 8B after lookup | 16 | 20 | 13 | 7 | 3 | 0 | 0 | 1 | 3 |
+| 24 | 2.69B, 8B lookup control | 16 | 19 | 14 | 5 | 2 | 0 | 0 | 3 | 2 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 2.69B, local only | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 24 |
 | 768 | 2.69B, 14B matched actions | 0 | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 18 |
@@ -10239,6 +10251,24 @@ These tests require autonomous generation. Tool tasks use the independent catalo
 | Tools 24 | 2.69B, 8B command control | Correct month, misleading | 6 | 7 | 3 | 3 | 3 | 0 | 0 |
 | Tools 24 | 2.69B, 8B command control | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 1 |
 | Tools 24 | 2.69B, 8B command control | Reading | 15 | 2 | 2 | 13 | 0 | 6 | 6 |
+| Main | 2.69B, local only | All pairs | 95 | 17 | 16 | 79 | 0 | 0 | 0 |
+| Main | 2.69B, local only | balance | 16 | 2 | 2 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, local only | order | 16 | 1 | 1 | 15 | 0 | 0 | 0 |
+| Main | 2.69B, local only | grid | 16 | 8 | 8 | 8 | 0 | 0 | 0 |
+| Main | 2.69B, local only | evidence | 16 | 4 | 4 | 12 | 0 | 0 | 0 |
+| Main | 2.69B, local only | logic | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, local only | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, local only | rule | 3 | 2 | 1 | 2 | 0 | 0 | 0 |
+| Main | 2.69B, local only | Games | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Main | 2.69B, 14B full command | All pairs | 95 | 13 | 13 | 82 | 9 | 12 | 13 |
+| Main | 2.69B, 14B full command | balance | 16 | 5 | 5 | 11 | 4 | 1 | 1 |
+| Main | 2.69B, 14B full command | order | 16 | 1 | 1 | 15 | 1 | 1 | 1 |
+| Main | 2.69B, 14B full command | grid | 16 | 7 | 7 | 9 | 4 | 5 | 5 |
+| Main | 2.69B, 14B full command | evidence | 16 | 0 | 0 | 16 | 0 | 4 | 4 |
+| Main | 2.69B, 14B full command | logic | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, 14B full command | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, 14B full command | rule | 3 | 0 | 0 | 3 | 0 | 1 | 2 |
+| Main | 2.69B, 14B full command | Games | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
 
 Runtime buffers and total batched inference time on the local GB10.
 
@@ -10249,6 +10279,16 @@ Runtime buffers and total batched inference time on the local GB10.
 | Tools 24 | 2.69B, 14B command control | 3,407.9 | 12.2 |
 | Tools 24 | 2.69B, 8B full command | 3,407.9 | 13.2 |
 | Tools 24 | 2.69B, 8B command control | 3,407.9 | 10.3 |
+| Main | 2.69B, local only | 3,407.9 | 334.0 |
+| Main | 2.69B, 14B full command | 3,407.9 | 353.0 |
+
+### Did the edited file preserve the same reasoning pairs?
+
+Each unaided pair requires different answers. Columns show the number correct in the local file and then the edited file. For example, 2→1 counts fully solved pairs with only one answer remaining correct. The last two columns characterize lost pairs only. Missing includes any absent or unfinished reply. Same requires two nonempty replies with identical text after ignoring letter case.
+
+| Panel | Model | 0→0 | 0→1 | 0→2 | 1→0 | 1→1 | 1→2 | 2→0 | 2→1 | 2→2 | Missing | Same |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Main | 2.69B, 14B full command | 65 | 4 | 7 | 2 | 15 | 2 | 3 | 10 | 4 | 0 | 5 |
 
 ### What happens after a correct first web request?
 
@@ -10290,6 +10330,111 @@ A gain or loss must occur on the very same 120B success in both searches. Compar
 | 2.69B | Tools 24 | pairs | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2.69B | Tools 24 | card | 17 | 0 | 9 | 0 | 2 | 0 | 0 |
 | 2.69B | Tools 24 | mismatch | 6 | 0 | 2 | 0 | 0 | 0 | 1 |
+
+### Can one block teach a student to stop after the right lookup?
+
+Each [intervention](ACTIVATIONS.md#can-one-block-teach-a-student-to-stop-after-the-right-lookup) starts at a full-command file and tests eight single exchanges separately. Better reduces loss. Preserved retains every previously correct training sequence and month digit. The best candidate meeting both criteria is exported, with the unedited file as fallback.
+
+| File | Better /8 | Preserved /8 | Both /8 | Selected layer | Parameters | Bytes |
+|---|---:|---:|---:|---|---:|---:|
+| 2.69B, 14B after lookup | 8 | 1 | 1 | 4 | 2,692,905,984 | 1,572,387,744 |
+| 2.69B, 14B lookup control | 5 | 0 | 0 | Unchanged | 2,692,905,984 | 1,572,387,744 |
+| 2.69B, 8B after lookup | 7 | 1 | 1 | 8 | 2,692,905,984 | 1,572,387,744 |
+| 2.69B, 8B lookup control | 4 | 2 | 1 | 15 | 2,692,905,984 | 1,572,387,744 |
+
+Count all tokens correct, including termination, on twelve questions from six check exhibits. Before is a web command. After is the verdict in a supplied history that contains the correct request and observation. Both requires success on each. Lost counts paired successes of the starting file lost after the edit. Each token receives its correct preceding context.
+
+| File | Train | Check | Clean before | After | Both | Lost | Distracted before | After | Both | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B full command | 0.4324 | 0.4272 | 1 | 6 | 0 | 0 | 5 | 5 | 2 | 0 |
+| 2.69B, 14B after lookup | 0.3034 | 0.2994 | 5 | 6 | 3 | 0 | 12 | 5 | 5 | 0 |
+| 2.69B, 14B lookup control | 0.4324 | 0.4272 | 1 | 6 | 0 | 0 | 5 | 5 | 2 | 0 |
+| 2.69B, 8B full command | 0.4843 | 0.4652 | 6 | 5 | 3 | 0 | 3 | 1 | 1 | 0 |
+| 2.69B, 8B after lookup | 0.4110 | 0.4004 | 7 | 5 | 3 | 0 | 6 | 2 | 2 | 0 |
+| 2.69B, 8B lookup control | 0.4767 | 0.4676 | 6 | 5 | 3 | 0 | 4 | 1 | 1 | 0 |
+
+For each newly complete sequence, which previously incorrect step became correct? The last two columns count changes in final answers across all twelve questions with the correct lookup supplied.
+
+| File | Condition | Request alone | Answer alone | Both steps | Answers gained | Answers lost |
+|---|---|---:|---:|---:|---:|---:|
+| 2.69B, 14B after lookup | Clean | 3 | 0 | 0 | 0 | 0 |
+| 2.69B, 14B after lookup | Distracted | 3 | 0 | 0 | 0 | 0 |
+| 2.69B, 14B lookup control | Clean | 0 | 0 | 0 | 0 | 0 |
+| 2.69B, 14B lookup control | Distracted | 0 | 0 | 0 | 0 | 0 |
+| 2.69B, 8B after lookup | Clean | 0 | 0 | 0 | 0 | 0 |
+| 2.69B, 8B after lookup | Distracted | 0 | 0 | 1 | 1 | 0 |
+| 2.69B, 8B lookup control | Clean | 0 | 0 | 0 | 0 | 0 |
+| 2.69B, 8B lookup control | Distracted | 0 | 0 | 0 | 0 | 0 |
+
+Autonomous results relative to the full-command starting file. Gained and lost count changes on the same 120B successes. All lost includes every lost starting success.
+
+| Panel | Model | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, 14B full command | Correct month, no observation | 17 | 11 | 9 | 8 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Correct month, misleading | 6 | 8 | 2 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Complete searches | 20 | 8 | 6 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Reading | 15 | 4 | 4 | 11 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B after lookup | Correct month, no observation | 17 | 15 | 13 | 4 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, 14B after lookup | Correct month, misleading | 6 | 17 | 5 | 1 | 3 | 0 | 1 |
+| Tools 24 | 2.69B, 14B after lookup | Complete searches | 20 | 15 | 6 | 14 | 1 | 1 | 1 |
+| Tools 24 | 2.69B, 14B after lookup | Reading | 15 | 0 | 0 | 15 | 0 | 4 | 4 |
+| Tools 24 | 2.69B, 14B lookup control | Correct month, no observation | 17 | 11 | 9 | 8 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B lookup control | Correct month, misleading | 6 | 8 | 2 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B lookup control | Complete searches | 20 | 8 | 6 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B lookup control | Reading | 15 | 4 | 4 | 11 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Correct month, no observation | 17 | 16 | 13 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Correct month, misleading | 6 | 19 | 5 | 1 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Complete searches | 20 | 8 | 7 | 13 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Reading | 15 | 1 | 1 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B after lookup | Correct month, no observation | 17 | 16 | 13 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B after lookup | Correct month, misleading | 6 | 20 | 5 | 1 | 0 | 0 | 2 |
+| Tools 24 | 2.69B, 8B after lookup | Complete searches | 20 | 9 | 8 | 12 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, 8B after lookup | Reading | 15 | 1 | 1 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B lookup control | Correct month, no observation | 17 | 16 | 13 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B lookup control | Correct month, misleading | 6 | 19 | 5 | 1 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B lookup control | Complete searches | 20 | 8 | 7 | 13 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B lookup control | Reading | 15 | 1 | 1 | 14 | 0 | 0 | 0 |
+
+For correct first requests, the next action breaks down as in the [verdict check](reports/cognition.md#what-happens-after-a-correct-first-web-request).
+
+| Tokens | Model | State | At least first | Done | Less than first | Done | Again | Verdict | Source | Other | Both /12 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | card | 7 | 7 | 10 | 6 | 0 | 4 | 0 | 0 | 4 |
+| 24 | 120B teacher | mismatch | 3 | 3 | 3 | 2 | 0 | 1 | 0 | 0 | 1 |
+| 24 | 2.69B, 14B full command | card | 7 | 7 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B full command | mismatch | 7 | 1 | 1 | 0 | 3 | 0 | 4 | 0 | 0 |
+| 24 | 2.69B, 14B after lookup | card | 7 | 6 | 8 | 3 | 0 | 5 | 1 | 0 | 2 |
+| 24 | 2.69B, 14B after lookup | mismatch | 8 | 4 | 9 | 2 | 6 | 3 | 2 | 0 | 0 |
+| 24 | 2.69B, 14B lookup control | card | 7 | 7 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| 24 | 2.69B, 14B lookup control | mismatch | 7 | 1 | 1 | 0 | 3 | 0 | 4 | 0 | 0 |
+| 24 | 120B teacher | card | 7 | 7 | 10 | 6 | 0 | 4 | 0 | 0 | 4 |
+| 24 | 120B teacher | mismatch | 3 | 3 | 3 | 2 | 0 | 1 | 0 | 0 | 1 |
+| 24 | 2.69B, 8B full command | card | 8 | 4 | 8 | 4 | 0 | 6 | 2 | 0 | 0 |
+| 24 | 2.69B, 8B full command | mismatch | 11 | 0 | 8 | 0 | 19 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B after lookup | card | 8 | 4 | 8 | 4 | 0 | 7 | 1 | 0 | 0 |
+| 24 | 2.69B, 8B after lookup | mismatch | 11 | 1 | 9 | 0 | 14 | 2 | 3 | 0 | 0 |
+| 24 | 2.69B, 8B lookup control | card | 8 | 4 | 8 | 4 | 0 | 7 | 1 | 0 | 0 |
+| 24 | 2.69B, 8B lookup control | mismatch | 11 | 0 | 8 | 0 | 16 | 0 | 2 | 1 | 0 |
+
+On distracted trials, trace the exact questions where the starting file repeated a correct web request immediately. The next five columns partition those trials. New repeats count different questions that acquired this error, including any previously solved.
+
+| Tokens | File | Original repeats | Still repeats | Solved | Wrong answer | Lost opening | Other | New repeats | Of which solved before |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 2.69B, 14B after lookup | 3 | 1 | 1 | 0 | 1 | 0 | 5 | 0 |
+| 24 | 2.69B, 14B lookup control | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, 8B after lookup | 19 | 11 | 1 | 5 | 2 | 0 | 3 | 0 |
+| 24 | 2.69B, 8B lookup control | 19 | 16 | 0 | 2 | 0 | 1 | 0 | 0 |
+
+Runtime buffers and total batched inference time on the local GB10.
+
+| Panel | File | MiB | Seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.69B, 14B full command | 3,407.9 | 9.1 |
+| Tools 24 | 2.69B, 14B after lookup | 3,407.9 | 12.1 |
+| Tools 24 | 2.69B, 14B lookup control | 3,407.9 | 9.1 |
+| Tools 24 | 2.69B, 8B full command | 3,407.9 | 13.2 |
+| Tools 24 | 2.69B, 8B after lookup | 3,407.9 | 12.4 |
+| Tools 24 | 2.69B, 8B lookup control | 3,407.9 | 13.6 |
 
 ### Can existing quantization scales carry the correction?
 
@@ -10841,6 +10986,7 @@ Each game has three buttons with a fixed one-to-one mapping to three lamps. It t
 | Main | 2.69B, shifted scales | 24 | 24 | 11 | 11 | 0 | 0 |
 | Main | 2.69B, 14B writer | 24 | 24 | 23 | 23 | 0 | 0 |
 | Main | 2.69B, response fit | 24 | 24 | 23 | 23 | 0 | 0 |
+| Main | 2.69B, 14B full command | 24 | 24 | 24 | 24 | 0 | 0 |
 | Repeat | 120B teacher | 12 | 12 | 12 | 12 | – | 12 |
 | Repeat | Intact | 12 | 12 | 12 | 12 | – | 10 |
 | Repeat | Cut | 12 | 12 | 10 | 10 | – | 0 |
@@ -10864,6 +11010,7 @@ The prompt asks for three letters together. Strict wins remain the official meas
 | Main | 2.69B, shifted scales | 24 | 0 | 8 | 4 | 4 | 4 |
 | Main | 2.69B, 14B writer | 24 | 0 | 20 | 8 | 8 | 12 |
 | Main | 2.69B, response fit | 24 | 0 | 21 | 12 | 12 | 9 |
+| Main | 2.69B, 14B full command | 24 | 0 | 15 | 6 | 6 | 9 |
 | Repeat | 2.69B, local only | 12 | 0 | 8 | 5 | 5 | 3 |
 | Repeat | 2.69B, 14B writer | 12 | 0 | 6 | 3 | 3 | 3 |
 | Repeat | 2.69B, response fit | 12 | 0 | 3 | 1 | 1 | 2 |

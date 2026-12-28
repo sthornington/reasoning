@@ -289,11 +289,96 @@ def sequences(rows, prior):
     return out
 
 
+def stages(rows, prior, distracted):
+    """Which of the two supplied-history predictions changed on each new win?"""
+
+    def sets(panel):
+        loss(panel)
+        start = int(distracted)
+        return [
+            {i for i, v in enumerate(panel[j::4]) if v[3]} for j in (start + 2, start)
+        ]
+
+    before, after = sets(rows)
+    old_before, old_after = sets(prior)
+    gains = (before & after) - (old_before & old_after)
+    return [
+        len(gains & old_after),
+        len(gains & old_before),
+        len(gains - old_after - old_before),
+        len(after - old_after),
+        len(old_after - after),
+    ]
+
+
+def transitions(cases, rows, score):
+    labels = {}
+    for q, result in zip(cases, rows, strict=True):
+        if q["uid"] != result["uid"]:
+            raise ValueError("Reordered stopping trials")
+        if q["condition"] != "mismatch":
+            continue
+        item = q["name"], q["condition"], q["above"]
+        if item in labels:
+            raise ValueError("Duplicate stopping trial")
+        if item not in score["first"]:
+            label = "opening"
+        elif item in score["minimal"]:
+            label = "done"
+        else:
+            action, arg, _ = result["actions"][1]
+            if action == "web" and arg == q["month"]:
+                label = "repeat"
+            else:
+                label = "wrong" if action == "answer" else "other"
+        labels[item] = label
+    return labels
+
+
+def repeated_changes(start, end):
+    if start.keys() != end.keys():
+        raise ValueError("Different stopping trials")
+    old = {k for k, action in start.items() if action == "repeat"}
+    new = {k for k, action in end.items() if action == "repeat"}
+    return [
+        len(old),
+        *(
+            sum(end[k] == v for k in old)
+            for v in ("repeat", "done", "wrong", "opening", "other")
+        ),
+        len(new - old),
+        sum(start[k] == "done" for k in new - old),
+    ]
+
+
+def repetitions(arms):
+    import gate_trial as g
+    from followups import row
+
+    def labels(k, mode):
+        stats, _ = g.checked(k, mode)
+        return transitions(g.panel(), read(g.marker(k, mode))["data"]["rows"], stats)
+
+    table = []
+    for mode, limit in g.t.MODE.items():
+        if not g.marker(arms[0], mode).exists():
+            continue
+        start = labels(arms[0], mode)
+        for k in arms[1:]:
+            if g.marker(k, mode).exists():
+                table.append(
+                    row(limit, t.FILES[k], *repeated_changes(start, labels(k, mode)))
+                )
+    return table
+
+
 def report():
     import argument_progress as ap
     from followups import row
 
     choices, table, behavior, cost, finish = [], [], [], [], []
+    matched = []
+    stages_changed = []
     for guide in ARMS:
         if not marker(guide).is_file():
             continue
@@ -315,6 +400,14 @@ def report():
                 )
             )
             if k != base:
+                for distracted in (False, True):
+                    stages_changed.append(
+                        row(
+                            t.FILES[k],
+                            "Distracted" if distracted else "Clean",
+                            *stages(check, results[base]["physical"][1], distracted),
+                        )
+                    )
                 item = doc["data"]["trials"][k]
                 j = item["choice"]
                 layer = item["moves"][j - 1][1] if j else "Unchanged"
@@ -335,6 +428,7 @@ def report():
         behavior += b
         cost += c
         finish += ap.completion(arms)
+        matched += repetitions(arms)
     if not table:
         return []
     lines = [
@@ -352,6 +446,12 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *table,
         "",
+        "For each newly complete sequence, which previously incorrect step became correct? The last two columns count changes in final answers across all twelve questions with the correct lookup supplied.",
+        "",
+        "| File | Condition | Request alone | Answer alone | Both steps | Answers gained | Answers lost |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *stages_changed,
+        "",
     ]
     if behavior:
         lines += [
@@ -366,6 +466,12 @@ def report():
             "| Tokens | Model | State | At least first | Done | Less than first | Done | Again | Verdict | Source | Other | Both /12 |",
             "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             *finish,
+            "",
+            "On distracted trials, trace the exact questions where the starting file repeated a correct web request immediately. The next five columns partition those trials. New repeats count different questions that acquired this error, including any previously solved.",
+            "",
+            "| Tokens | File | Original repeats | Still repeats | Solved | Wrong answer | Lost opening | Other | New repeats | Of which solved before |",
+            "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *matched,
             "",
             "Runtime buffers and total batched inference time on the local GB10.",
             "",

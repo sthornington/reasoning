@@ -7,6 +7,27 @@ import argument_switch as s
 
 
 class Switch(unittest.TestCase):
+    def test_reasoning_pair_losses(self):
+        from argument_progress import changes, classify
+
+        before = [
+            {"uid": f"{i}-{j}", "pred": str(j), "correct": True, "done": True}
+            for i in range(3)
+            for j in range(2)
+        ]
+        after = [dict(v) for v in before]
+        after[1].update(pred="0", correct=False)
+        after[2].update(pred="", correct=False, done=False)
+        after[3].update(pred="other", correct=False)
+        self.assertEqual(
+            changes(classify(before), classify(after)),
+            [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1],
+        )
+        self.assertRaises(ValueError, classify, after[:-1])
+        self.assertRaises(ValueError, changes, classify(before), classify(after[2:]))
+        after[1]["correct"] = True
+        self.assertRaises(ValueError, classify, after)
+
     def setUp(self):
         self.catalog = {
             month: {
