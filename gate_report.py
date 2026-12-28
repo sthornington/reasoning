@@ -41,6 +41,7 @@ def report():
     import width_transfer
     import work_cross
     import writer_distill
+    import writer_reference
 
     if not h.DONE.exists():
         return []
@@ -164,6 +165,7 @@ def report():
         + trajectory_cut.report()
         + packed_gain.report()
         + writer_distill.report()
+        + writer_reference.report()
         + trajectory_prompt.report()
         + parcel_report.report()
         + action_bridge.report()

@@ -112,7 +112,13 @@ The full intervention recovered 16 of 20 individual timeouts before the cut and 
 
 Both readers retained the same nine teacher pairs with intact work. The narrowed reader gained four and lost none compared with its own work. The intact reader using the narrowed writer's work gained only one over the fully narrowed version. Both readers timed out on all 28 questions with blank work, so that control cannot separate needing work from needing more time to answer.
 
-**The reader followed misleading work too.** We kept the question fixed and exchanged work with the other member of its pair. Of 21 correct answers the narrowed reader gave with intact work, 20 became the other question's answer. Work can contain candidate answers. The result shows that the text strongly influences decisions, and leaves open how much the reader recomputed. Supplying intact work at inference would still require the larger model. Separate panels and independently narrowed checkpoints are [scheduled for replication](ACTIVATIONS.md#does-narrowing-damage-the-work-or-the-final-answer).
+**The second 3B panel repeated the writer effect.** On 14 different pairs, replacing the narrowed writer with the intact writer gained five teacher successes and lost one. The narrowed reader again went from five to nine of the teacher's twelve pairs. Restoring the reader alone changed none of the five retained pairs. Both readers each scored 19 of 28 answers with intact work and 11 with narrowed work. Both again timed out on all blank trials. The [predictions](ACTIVATIONS.md#does-narrowing-damage-the-work-or-the-final-answer) were fixed before either run. Both panels come from the same question generators and checkpoint.
+
+**Across both panels, replacing the writer recovered nine of the teacher's successes and lost one.** The narrowed model kept 10 of 24 with its own work and 18 with intact work. The gains split evenly between ordering, evidence and riddles. The loss was a grid problem. Holding the number of pairs per skill fixed, the descriptive 95% interval for the net gain was five to eleven pairs. Pooling all teacher pairs gave three to thirteen. Restoring only the reader recovered one ordering pair and lost none. The models missed all four of the teacher's logic pairs in every aligned condition.
+
+**The reader followed misleading work too.** We exchanged work with the other member of each pair while keeping the question fixed. Of the narrowed reader's 40 correct answers with intact work across both panels, 39 became the other question's answer. Work can contain candidate answers. This shows that the text strongly influences decisions, and leaves open how much the reader recomputed. Supplying intact work at inference would still require the larger model.
+
+The [next weight edit](reports/cognition.md#can-a-larger-teacher-repair-the-compressed-writer) uses the 14B checkpoint to score possible next tokens during the smaller student's own work. It writes the correction into scales already in the file. The controls use the original 3B teacher and the 14B teacher with a changed premise. The 120B reference stays separate. Each exported model must generate its own work.
 
 ## Can we reuse the larger student's layer numbers?
 
@@ -478,8 +484,11 @@ The block fit passed the local prediction and failed both response predictions. 
 | Unchanged | 17 | 16 | — | — | — | 0 | 334 |
 | Block | 22 | 21 | 13 | 8 | +5, −3 to +13 | 0 | 350 |
 | Row | 25 | 23 | 14 | 7 | +7, −2 to +16 | 0 | 336 |
+| Shifted block | 11 | 9 | 3 | 10 | −7, −14 to 0 | 0 | 334 |
 
-Each file used 3,408 MiB in GPU buffers during the main test. The intact 3.22B student kept 59 of the teacher's 95 pairs and won 20 games. Both intervals for changes from the unedited cut include zero. The row fit gained nine and lost seven teacher pairs compared with the block fit. The [paired results](reports/cognition.md#can-existing-quantization-scales-carry-the-correction) include the control that shifts the scales as each evaluation finishes.
+Each file used 3,408 MiB in GPU buffers during the main test. The intact 3.22B student kept 59 of the teacher's 95 pairs and won 20 games. All three intervals for changes from the unedited cut include zero. The row fit gained nine and lost seven teacher pairs compared with the block fit.
+
+**Where the block corrections go matters.** The block fit [kept 12 more teacher pairs](reports/cognition.md#can-existing-quantization-scales-carry-the-correction) than shifting its corrections to other blocks within each row. It gained 14 and lost two, with a 95% interval of +5 to +19 for the difference. This supports the placement of those corrections relative to scrambling them. The comparison with leaving the file alone remains inconclusive.
 
 ## Did the reasoning gain repeat on fresh questions?
 

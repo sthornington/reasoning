@@ -243,6 +243,12 @@ def runner(
         and (role == "teacher" or checksum(adapter) != plan["adapter"])
     ):
         raise ValueError("Wrong adapter")
+    if role == "teacher" and "native_checkpoint" in plan:
+        import writer_reference
+
+        with writer_reference.runner(plan) as generate:
+            yield generate
+        return
     if role == "teacher":
         from teach_large import LargeTeacher
 
@@ -467,6 +473,10 @@ def run_plan(
             print(role, mode, len(old), flush=True)
         data["games"] = play(engine, games, budget=BUDGET, record_final=True)
     data["buffers"] = {}
+    if "native_checkpoint" in plan:
+        import torch
+
+        data["buffers"] = {"peak_mib": torch.cuda.max_memory_allocated() / 2**20}
     if role != "teacher":
         log = file.with_suffix(".log").read_text(errors="replace")
         if adapter is None:

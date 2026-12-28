@@ -5591,6 +5591,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 2.69B, rotated error | 10 | 85 | 9 | 0 | 24 | 0 | 3,407.87 | 375.4 |
 | 2.69B, block scales | 22 | 74 | 5 | 0 | 24 | 0 | 3,407.87 | 349.8 |
 | 2.69B, row scales | 25 | 72 | 6 | 0 | 24 | 0 | 3,407.87 | 336.5 |
+| 2.69B, shifted scales | 11 | 86 | 9 | 0 | 24 | 0 | 3,407.87 | 333.9 |
 
 | File | Arithmetic /16 | Ordering /16 | Coordinates /16 | Corrections /16 | Logic /16 | Riddles /16 | Grid rule /16 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -5644,6 +5645,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 2.69B, rotated error | 1 | 3 | 4 | 2 | 0 | 0 | 0 |
 | 2.69B, block scales | 1 | 4 | 12 | 2 | 0 | 0 | 3 |
 | 2.69B, row scales | 1 | 3 | 11 | 6 | 0 | 0 | 4 |
+| 2.69B, shifted scales | 0 | 0 | 7 | 1 | 0 | 0 | 3 |
 
 ### Which teacher successes did each edit recover?
 
@@ -5700,6 +5702,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 2.69B, rotated error | 5/47 | 0/34 | 9 | 0 |
 | 2.69B, block scales | 12/47 | 0/34 | 5 | 1 |
 | 2.69B, row scales | 13/47 | 2/34 | 6 | 2 |
+| 2.69B, shifted scales | 4/47 | 0/34 | 9 | 2 |
 
 ### Did the student finish thinking before the deadline?
 
@@ -5757,6 +5760,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 2.69B, rotated error | 43 | 664.9 | 50 | 174 | 0 | 1 |
 | 2.69B, block scales | 66 | 680.1 | 42 | 182 | 0 | 0 |
 | 2.69B, row scales | 67 | 669.5 | 48 | 176 | 0 | 2 |
+| 2.69B, shifted scales | 43 | 679.0 | 39 | 185 | 0 | 3 |
 
 ### Can a lifted adapter keep the intact model's reasoning and games?
 
@@ -9281,6 +9285,15 @@ The first three comparisons show teacher pairs gained and lost. Starting with th
 | Model | Panel | Median tokens | Empty pairs | Intact work vs blank | Restore writer | Restore reader | Swap intact work | Swap cut work |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 3B | 1 | 741 | 0 | +9 / −0 | +4 / −0 | +1 / −0 | +20 | +10 |
+| 3B | 2 | 741 | 0 | +9 / −0 | +5 / −1 | +0 / −0 | +20 | +8 |
+
+After both panels finish, pool the disjoint pairs solved by the 120B reference. Compare restoring either stage with the fully narrowed model and then the two restorations directly. Descriptive 95% intervals resample complete teacher pairs with the observed skill counts fixed or with all pairs in one pool. These intervals describe variation across questions within one checkpoint.
+
+| Model | Comparison | Teacher | Before | After | Gained | Lost | Net by skill | Net pooled |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 3B | Restore writer | 24 | 10 | 18 | 9 | 1 | +5 to +11 | +3 to +13 |
+| 3B | Restore reader | 24 | 10 | 11 | 1 | 0 | +0 to +3 | +0 to +3 |
+| 3B | Writer vs reader | 24 | 11 | 18 | 8 | 1 | +4 to +10 | +2 to +12 |
 
 An entry marked other supplies work from the opposite member of the pair. The partner column counts answers matching that member's answer. A shift toward it could reflect copying a candidate answer already in the work. The intervention needs access to several runs and measures sensitivity to text. It cannot establish independent reasoning or deployment savings.
 
@@ -9296,6 +9309,16 @@ An entry marked other supplies work from the opposite member of the pair. The pa
 | 3B | 1 | cut | cut | 12 | 5 | 5 / 12 | 0 | 1 |
 | 3B | 1 | cut | other intact | 1 | 0 | 0 / 12 | 21 | 1 |
 | 3B | 1 | cut | other cut | 2 | 1 | 1 / 12 | 10 | 1 |
+| 3B | 2 | intact | empty | 0 | 0 | 0 / 12 | 0 | 28 |
+| 3B | 2 | intact | intact | 19 | 9 | 9 / 12 | 0 | 0 |
+| 3B | 2 | intact | cut | 11 | 5 | 5 / 12 | 3 | 2 |
+| 3B | 2 | intact | other intact | 0 | 0 | 0 / 12 | 19 | 0 |
+| 3B | 2 | intact | other cut | 3 | 1 | 1 / 12 | 11 | 3 |
+| 3B | 2 | cut | empty | 0 | 0 | 0 / 12 | 0 | 28 |
+| 3B | 2 | cut | intact | 19 | 9 | 9 / 12 | 0 | 2 |
+| 3B | 2 | cut | cut | 11 | 5 | 5 / 12 | 3 | 2 |
+| 3B | 2 | cut | other intact | 0 | 0 | 0 / 12 | 20 | 6 |
+| 3B | 2 | cut | other cut | 4 | 1 | 1 / 12 | 11 | 2 |
 
 Among correct answers with the original work, count how often changing only the work makes the reader give the other question's answer. Keep all questions in the main scores above.
 
@@ -9305,6 +9328,10 @@ Among correct answers with the original work, count how often changing only the 
 | 3B | 1 | intact | cut | 14 | 10 |
 | 3B | 1 | cut | intact | 21 | 20 |
 | 3B | 1 | cut | cut | 12 | 8 |
+| 3B | 2 | intact | intact | 19 | 18 |
+| 3B | 2 | intact | cut | 11 | 10 |
+| 3B | 2 | cut | intact | 19 | 19 |
+| 3B | 2 | cut | cut | 11 | 10 |
 
 Teacher pairs lost out of those solved by the teacher, with work from the correct question.
 
@@ -9314,6 +9341,10 @@ Teacher pairs lost out of those solved by the teacher, with work from the correc
 | 3B | 1 | intact | cut | 0 / 2 | 1 / 2 | 0 / 2 | 2 / 2 | 2 / 2 | 1 / 1 | 0 / 1 |
 | 3B | 1 | cut | intact | 0 / 2 | 0 / 2 | 0 / 2 | 1 / 2 | 2 / 2 | 0 / 1 | 0 / 1 |
 | 3B | 1 | cut | cut | 0 / 2 | 2 / 2 | 0 / 2 | 2 / 2 | 2 / 2 | 1 / 1 | 0 / 1 |
+| 3B | 2 | intact | intact | 0 / 2 | 0 / 2 | 1 / 2 | 0 / 2 | 2 / 2 | 0 / 2 | 0 / 0 |
+| 3B | 2 | intact | cut | 0 / 2 | 1 / 2 | 0 / 2 | 2 / 2 | 2 / 2 | 2 / 2 | 0 / 0 |
+| 3B | 2 | cut | intact | 0 / 2 | 0 / 2 | 1 / 2 | 0 / 2 | 2 / 2 | 0 / 2 | 0 / 0 |
+| 3B | 2 | cut | cut | 0 / 2 | 1 / 2 | 0 / 2 | 2 / 2 | 2 / 2 | 2 / 2 | 0 / 0 |
 
 ### Can choosing removals on the current residual preserve more reasoning?
 
@@ -9347,7 +9378,7 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, rotated error | 10 | 10 | 85 | 0 | 3,407.9 | 375.4 | 8 | 4 | 12 |
 | 2.69B, block scales | 22 | 21 | 74 | 0 | 3,407.9 | 349.8 | 15 | 2 | 0 |
 | 2.69B, row scales | 25 | 23 | 72 | 0 | 3,407.9 | 336.5 | 1 | 1 | 10 |
-| 2.69B, shifted scales | – | – | – | – | – | – | 12 | 2 | 5 |
+| 2.69B, shifted scales | 11 | 9 | 86 | 0 | 3,407.9 | 333.9 | 12 | 2 | 5 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -9395,7 +9426,7 @@ The two reasoning panels count complete pairs also solved by the teacher. Games 
 | 2.69B, local only | 16 | 0 | – | – | 1 | 8 | 3,407.9 | 334.0 |
 | 2.69B, block scales | 21 | 0 | – | – | 2 | 0 | 3,407.9 | 349.8 |
 | 2.69B, row scales | 23 | 0 | – | – | 1 | 10 | 3,407.9 | 336.5 |
-| 2.69B, shifted scales | – | – | – | – | 2 | 5 | – | – |
+| 2.69B, shifted scales | 9 | 0 | – | – | 2 | 5 | 3,407.9 | 333.9 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the scale edit with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -9403,13 +9434,22 @@ For each panel consider only the pairs and games solved by the 120B teacher. Com
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | Main | 2.69B, block scales | 2.69B, local only | 13 | 8 | +5 | -3 to +13 | 0 | 0 |
 | Main | 2.69B, block scales | 2.69B, row scales | 7 | 9 | -2 | -10 to +6 | 0 | 0 |
+| Main | 2.69B, block scales | 2.69B, shifted scales | 14 | 2 | +12 | +5 to +19 | 0 | 0 |
 | Main | 2.69B, row scales | 2.69B, local only | 14 | 7 | +7 | -2 to +16 | 0 | 0 |
+| Main | 2.69B, row scales | 2.69B, shifted scales | 16 | 2 | +14 | +7 to +22 | 0 | 0 |
+| Main | 2.69B, shifted scales | 2.69B, local only | 3 | 10 | -7 | -14 to +0 | 0 | 0 |
 
 Compare the block and row fits with the unedited local cut on teacher successes. Shared gains and losses require both fits to change the same pair. Only one changed counts pairs on which the fits disagree. The two fits share training data and a parent file.
 
 | Panel | Size | Shared gains | Shared losses | Only one changed | Always right | Always missed |
 |---|---|---:|---:|---:|---:|---:|
 | Main | 2.69B | 8 | 5 | 16 | 6 | 60 |
+
+### Can a larger teacher repair the compressed writer?
+
+The [writer experiment](ACTIVATIONS.md#can-a-larger-teacher-repair-the-compressed-writer) asks the 14B model what should come next during work generated by the compressed file. The other-premise control gives it the paired question and the same partial work. The third fit uses the native 3B teacher. All three change only existing down-projection scales. The 120B teacher supplies the independent behavioral reference.
+
+The first export and its checks are pending.
 
 ### Does the prompt change which removal works best?
 
@@ -9458,6 +9498,7 @@ Each game has three buttons with a fixed one-to-one mapping to three lamps. It t
 | Main | 2.69B, rotated error | 24 | 24 | 24 | 24 | 0 | 0 |
 | Main | 2.69B, block scales | 24 | 24 | 22 | 22 | 0 | 0 |
 | Main | 2.69B, row scales | 24 | 24 | 24 | 24 | 0 | 0 |
+| Main | 2.69B, shifted scales | 24 | 24 | 11 | 11 | 0 | 0 |
 | Repeat | 120B teacher | 12 | 12 | 12 | 12 | – | 12 |
 | Repeat | Intact | 12 | 12 | 12 | 12 | – | 10 |
 | Repeat | Cut | 12 | 12 | 10 | 10 | – | 0 |
@@ -9475,6 +9516,7 @@ The prompt asks for three letters together. Strict wins remain the official meas
 | Main | 2.69B, rotated error | 24 | 0 | 17 | 7 | 7 | 10 |
 | Main | 2.69B, block scales | 24 | 0 | 16 | 6 | 6 | 10 |
 | Main | 2.69B, row scales | 24 | 0 | 17 | 5 | 5 | 12 |
+| Main | 2.69B, shifted scales | 24 | 0 | 8 | 4 | 4 | 4 |
 
 ### Can training on missing parcel assignments improve interactive play?
 

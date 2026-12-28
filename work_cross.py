@@ -258,6 +258,60 @@ def solved(panel, outcomes):
     }
 
 
+def pooled(role):
+    from collections import defaultdict
+
+    from paired_stream import gain_interval
+
+    if not all(marker(role, panel).exists() for panel in TOKENS):
+        return []
+    sets, by_skill = defaultdict(set), defaultdict(set)
+    seen = set()
+    for panel in TOKENS:
+        readers, _ = checked(role, panel)
+        strong = teacher(panel)
+        if seen & set(groups(panel)):
+            raise ValueError("Repeated pair across panels")
+        seen.update(groups(panel))
+        for group, q in zip(groups(panel), cases(panel)[::2], strict=True):
+            if group in strong:
+                by_skill[q.domain].add(group)
+        for reader in STATES:
+            for writer in STATES:
+                sets[reader, writer].update(
+                    solved(panel, readers[reader][writer]) & strong
+                )
+    all_pairs = set.union(*by_skill.values())
+    base, writer, reader = (
+        sets["cut", "cut"],
+        sets["cut", "intact"],
+        sets["intact", "cut"],
+    )
+    rows = []
+    for title, before, after in (
+        ("Restore writer", base, writer),
+        ("Restore reader", base, reader),
+        ("Writer vs reader", reader, writer),
+    ):
+        intervals = [
+            gain_interval(group, before, after)
+            for group in (by_skill, {"all": all_pairs})
+        ]
+        rows.append(
+            row(
+                tr.LABELS[role],
+                title,
+                len(all_pairs),
+                len(before),
+                len(after),
+                len(after - before),
+                len(before - after),
+                *(f"{lo:+d} to {hi:+d}" for lo, hi in intervals),
+            )
+        )
+    return rows
+
+
 def report():
     from statistics import median
 
@@ -343,6 +397,19 @@ def report():
             )
     if not table:
         return []
+    comparisons = [line for role in tr.LABELS for line in pooled(role)]
+    combined = (
+        [
+            "After both panels finish, pool the disjoint pairs solved by the 120B reference. Compare restoring either stage with the fully narrowed model and then the two restorations directly. Descriptive 95% intervals resample complete teacher pairs with the observed skill counts fixed or with all pairs in one pool. These intervals describe variation across questions within one checkpoint.",
+            "",
+            "| Model | Comparison | Teacher | Before | After | Gained | Lost | Net by skill | Net pooled |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *comparisons,
+            "",
+        ]
+        if comparisons
+        else []
+    )
     return [
         "### Does narrowing hurt the work or the final answer?",
         "",
@@ -354,6 +421,7 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *effects,
         "",
+        *combined,
         "An entry marked other supplies work from the opposite member of the pair. The partner column counts answers matching that member's answer. A shift toward it could reflect copying a candidate answer already in the work. The intervention needs access to several runs and measures sensitivity to text. It cannot establish independent reasoning or deployment savings.",
         "",
         "| Model | Panel | Reader | Work | Right /28 | Pairs /14 | Teacher kept | Partner /28 | Timed out |",

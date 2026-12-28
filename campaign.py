@@ -299,6 +299,7 @@ def order_followups(early_layouts, trimmed):
     import work_repeat
     import work_switch
     import writer_distill
+    import writer_reference
 
     def reserve(roles):
         return live.trials((key, "reserve") for key in roles)
@@ -743,15 +744,18 @@ def order_followups(early_layouts, trimmed):
                     yield next(middle_generation)
                     yield work_cross.job("middle", 1)
                     yield from written
+                    yield writer_reference.job("dense", "repeat")
                     yield width_transfer.job("dense")
                     # Replicate scale fits after the 2.69B files face autonomous tests.
                     yield from physical_cut(14)
                     yield work_cross.job("middle", 2)
                     yield from rescale(14)
+                    yield writer_reference.job("student", "repeat")
                     yield from writers(14)
                     yield from native_generation
                     yield from deadlines
                     yield from work_repeat.trials(paired_stream.FILES)
+                    yield writer_reference.job("dense", "main")
                     yield from partners
                     dense_generation = iter(stream_reason.jobs("dense"))
                     yield next(dense_generation)
@@ -769,6 +773,7 @@ def order_followups(early_layouts, trimmed):
                     yield from layer_reserve.jobs(packed_gain.keys(14))
                     yield from layer_reserve.jobs(writer_distill.keys(14))
                     yield trajectory_prompt.job(14)
+                    yield writer_reference.job("student", "main")
                     yield from dense_generation
                     yield from stream_stop.jobs("dense")
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))
