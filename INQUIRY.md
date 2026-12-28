@@ -53,6 +53,8 @@ The [reasoning test](reports/cognition.md#which-layer-allocations-retain-reasoni
 
 The [single-token checks](reports/cognition.md#can-an-adapter-move-to-a-narrower-model) use familiar wording. The unaided test uses different questions. The [calculation comparison](INQUIRY.md#can-the-student-use-a-calculation-it-cannot-produce) above holds the questions fixed.
 
+**The loss also appears when we change the wording and add irrelevant information.** Each fresh group has four questions. One change should reverse the answer and another should leave it alone. The intact 3.22B student solved 22 of 32 complete groups, including all eight ordering groups, seven coordinate groups and seven score corrections. The 2.69B cut solved five. Its worked fit solved four, all score corrections. The smaller worked fit solved none. The intact student also failed all eight inventory arithmetic groups. We cannot attribute that particular failure to compression alone.
+
 | Worked model and adapter | Parameters | Total bytes | GPU buffers MiB | Batched seconds |
 |---|---:|---:|---:|---:|
 | 2.69B | 2,694,822,912 | 1,576,225,376 | 3,411.53 | 46.8 |

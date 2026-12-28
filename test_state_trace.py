@@ -75,3 +75,21 @@ class Trace(unittest.TestCase):
         self.assertFalse(score["direct"] or score["exchanged"])
         data["given"] = [["a", 24, False], rows[1]]
         self.assertRaises(ValueError, c.score, data, ["A", "B"])
+
+    def test_cached_triples_keep_digest_after_json(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        import state_completion as c
+
+        with (
+            TemporaryDirectory() as d,
+            patch.object(c, "INPUTS", Path(d) / "test.json"),
+            patch.object(c, "PINNED", c.digest(self.rows)),
+        ):
+            c.write(c.INPUTS, self.rows)
+            self.assertEqual(c.cached(), self.rows)
+            self.rows[0][0].append(0)
+            c.write(c.INPUTS, self.rows)
+            self.assertRaises(ValueError, c.cached)

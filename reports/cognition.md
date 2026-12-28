@@ -6091,6 +6091,7 @@ A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wordin
 
 | File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact | 95 | 46 | 46 | 22 | – | 0 | 8 | 7 | 7 | 3,689.79 | 226.9 |
 | Cut | 38 | 14 | 14 | 5 | – | 0 | 0 | 0 | 5 | 3,407.87 | 164.2 |
 | Worked steps | 32 | 11 | 11 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.8 |
 | Answers only | 27 | 3 | 11 | 0 | – | 0 | 0 | 0 | 0 | 3,411.53 | 3.8 |

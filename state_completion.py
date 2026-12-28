@@ -33,6 +33,16 @@ def prepare():
     if digest(data) != PINNED:
         raise ValueError("Different tokenization")
     write(INPUTS, data)
+    if cached() != data:
+        raise ValueError("Token cache did not round-trip")
+
+
+def cached():
+    # encode() returns triples of token lists. digest() includes container types.
+    rows = [tuple(row) for row in read(INPUTS)]
+    if digest(rows) != PINNED:
+        raise ValueError("Changed prompts")
+    return rows
 
 
 def prompts(rows, mode):
@@ -104,9 +114,7 @@ def run(arm):
     import state_tools as tools
 
     cfg = config(arm)
-    rows = read(INPUTS)
-    if digest(rows) != PINNED:
-        raise ValueError("Changed prompts")
+    rows = cached()
     model, adapter = tools.adapter_files(KEYS[arm])
 
     def check_files():
