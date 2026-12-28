@@ -74,6 +74,16 @@ REFLECT = {
         ("reverse", "reverse swap"),
     )
 }
+CONTROLS = {
+    f"check-{kind}-{arm}": f"{kind.title()}, {label}"
+    for kind in MODELS
+    for arm, label in (
+        ("random", "swap at random sites"),
+        ("scramble", "shifted swap targets"),
+        ("short", "swap reduced to rank eight"),
+        ("baseline", "parent refactored at rank eight"),
+    )
+}
 FILES = {
     **FITS,
     **RETURNED,
@@ -84,6 +94,7 @@ FILES = {
     **LOCAL,
     **RESTORE,
     **REFLECT,
+    **CONTROLS,
 }
 DELTA_RECEIPT = ROOT / "delta" / "complete.json"
 PROTECT_RECEIPT = ROOT / "protect" / "complete.json"
@@ -112,6 +123,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in CONTROLS:
+        import order_control
+
+        return order_control.marker(family(k))
     if k in REFLECT:
         import order_reflect
 
@@ -438,6 +453,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in CONTROLS:
+        import order_control
+
+        return order_control.checked(family(k))["edits"][k]
     if k in REFLECT:
         import order_reflect
 

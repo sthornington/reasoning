@@ -1,10 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-We can find layers that affect the same decision in two related students. The weight repair improved reasoning from 29 to 49 pairs at 3.22B. Applying the same fitting rule at 2.69B reduced the score from 22 to 14. Both students lost tool completions. The 120B teacher solved 95 of 112 pairs.
+We can find layers that affect the same decision in two related students. A new [weight edit for tool use](INQUIRY.md#can-we-turn-the-exchange-into-a-useful-weight-edit) improved the 3.22B student's results on two catalogs. At 2.69B it lost 22 previously correct tool decisions on the independent catalog. A separate calculation repair improved reasoning from 29 to 49 pairs at 3.22B and reduced the score from 22 to 14 at 2.69B. The 120B teacher solved 95 of 112 pairs.
 
 ## What can we repeat across students and teachers?
 
-**We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** Both students in this test descend from the same Ministral checkpoint. Changing teachers has been tested separately in answer training.
+**We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** The 3.22B and 2.69B students descend from the same Ministral checkpoint. We are also [testing distinct checkpoints](reports/cognition.md#do-the-search-and-weight-fit-repeat-on-separate-checkpoints). Changing teachers has been tested separately in answer training.
 
 | Test | What repeated | What remains uncertain |
 |---|---|---|
@@ -25,7 +25,34 @@ Each student's own selection beat no swap, the original random set and the quiet
 
 The refit column measures an actual weight change. Training the selected layers made the larger student's order bias worse on both catalogs and the smaller student's better on both. The activation test alone did not predict that difference.
 
-A [direct translation into weights](ACTIVATIONS.md#can-a-weight-change-reproduce-a-paired-activation-swap) uses the measured output differences as the targets. We will test whether a model seeing just one prompt can reproduce the paired exchange. This experiment adds adapter parameters to isolate the effect.
+## Can we turn the exchange into a useful weight edit?
+
+**The gain repeated on two catalogs at 3.22B. It failed to transfer reliably to 2.69B.** We [fitted the effect of a swap](ACTIVATIONS.md#can-a-weight-change-reproduce-a-paired-activation-swap) using twelve training pairs. Each pair showed the same records in opposite orders. The exported model sees one prompt at a time. We used the same method at both widths, choosing the four layers and fitting the weights separately in each.
+
+The table counts correct answers backed by both records and exactly the required calls in order. Each turn allowed 24 tokens. Zero uses the original adapter with padding to match file size and rank. Reading supplies both records on the independent catalog.
+
+| Student | Strength | First /72 | Independent /120 | Reading /24 |
+|---|---|---:|---:|---:|
+| 3.22B | Reverse | 4 | 27 | 9 |
+| 3.22B | Zero | 8 | 32 | 12 |
+| 3.22B | Half | 14 | 40 | 17 |
+| 3.22B | Full | 17 | 43 | 18 |
+| 2.69B | Reverse | 25 | 49 | 13 |
+| 2.69B | Zero | 24 | 51 | 13 |
+| 2.69B | Half | 27 | 44 | 12 |
+| 2.69B | Full | 29 | 37 | 10 |
+
+At 3.22B the full edit kept all eight strict successes on the first catalog and added nine. On the independent catalog it kept 31, lost one and added twelve. Six additions required a measurement alone and six required both tools. The unpadded original scored 9 and 33. Padding alone changed the outputs slightly. On the first catalog the teacher completed 27 strict decisions, of which the padded student kept six and the edited student kept thirteen.
+
+At 2.69B the first catalog shows the danger of optimizing one score. The strict count increased by five while correct grounded answers allowing extra calls fell from 37 to 30. The student kept only 13 of the teacher's 27 strict successes, down from 18. On the independent catalog the full edit kept 29 of the control's 51 successes, lost 22 and added eight.
+
+The [first-token measurements](reports/cognition.md#does-translating-an-activation-exchange-directly-into-weights-work) also diverged. On the independent catalog the full edit lowered the larger student's order sensitivity from 1.108 to 0.653 and increased the smaller student's from 0.617 to 0.815. The fits added 7,188,480 and 5,750,784 bytes respectively. We are [checking the choice of layers and the original file size](ACTIVATIONS.md#does-the-fit-require-the-selected-layers-and-extra-rank) and [repeating the protocol on three distinct checkpoints](ACTIVATIONS.md#can-the-search-and-weight-fit-transfer-to-different-checkpoints). This experiment has yet to establish that reasoning survives.
+
+## What changes without the tool adapter?
+
+**The layer selection failed its first check on the native 3B model.** We reran the procedure on the BF16 checkpoint without the local tool adapter. It chose layers 19, 23, 24 and 25. On the independent catalog, exchanging all four increased the average absolute order gap from 0.667 to 2.366. Every one of nine random sets did better. Transferring the original layer numbers from the adapted student lowered the gap to 0.556.
+
+None of these variants put the correct verdict first in both card orders on any of the 24 comparisons. This limits what we can infer about the actual decision. The native checkpoint also differs from the deployed file in precision and runtime. We cannot attribute the change to the adapter alone.
 
 ## Did the reasoning gain repeat on fresh questions?
 

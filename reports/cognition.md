@@ -6055,6 +6055,14 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Cut, locally rotated | 35 | 16 | 3 | 14 | 20 | 0 | 3,411.53 | 8.31 |
 | Local 2.69B, rank sites | 43 | 18 | 3 | 9 | 19 | 0 | 3,411.53 | 8.68 |
 | Local 2.69B, size control | 42 | 15 | 2 | 8 | 19 | 0 | 3,411.53 | 9.00 |
+| Intact, padded adapter | 25 | 8 | 0 | 10 | 21 | 0 | 3,701.22 | 12.18 |
+| Intact, learned swap | 44 | 17 | 5 | 15 | 14 | 0 | 3,701.22 | 11.20 |
+| Intact, half swap | 37 | 14 | 3 | 11 | 17 | 0 | 3,701.22 | 12.32 |
+| Intact, reverse swap | 11 | 4 | 1 | 5 | 25 | 0 | 3,701.22 | 11.53 |
+| Cut, padded adapter | 57 | 24 | 6 | 5 | 9 | 0 | 3,417.01 | 9.54 |
+| Cut, learned swap | 72 | 29 | 2 | 2 | 14 | 0 | 3,417.01 | 7.92 |
+| Cut, half swap | 62 | 27 | 6 | 4 | 9 | 0 | 3,417.01 | 9.07 |
+| Cut, reverse swap | 56 | 25 | 8 | 7 | 8 | 0 | 3,417.01 | 9.68 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -6130,6 +6138,14 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Cut, locally rotated | 35 | 0 | 37 | 0 | 0 | 0 |
 | Local 2.69B, rank sites | 43 | 0 | 29 | 0 | 0 | 0 |
 | Local 2.69B, size control | 42 | 0 | 30 | 0 | 0 | 0 |
+| Intact, padded adapter | 25 | 0 | 47 | 0 | 0 | 0 |
+| Intact, learned swap | 44 | 0 | 28 | 0 | 0 | 0 |
+| Intact, half swap | 37 | 0 | 35 | 0 | 0 | 0 |
+| Intact, reverse swap | 11 | 0 | 61 | 0 | 0 | 0 |
+| Cut, padded adapter | 57 | 0 | 15 | 0 | 0 | 0 |
+| Cut, learned swap | 72 | 0 | 0 | 0 | 0 | 0 |
+| Cut, half swap | 62 | 0 | 10 | 0 | 0 | 0 |
+| Cut, reverse swap | 56 | 0 | 16 | 0 | 0 | 0 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -6176,6 +6192,14 @@ The agent must discover the right catalog entry itself. The measurement is missi
 | Cut, locally rotated | 0 | 7 | 9 | 15 | 1 |
 | Local 2.69B, rank sites | 0 | 7 | 11 | 17 | 1 |
 | Local 2.69B, size control | 0 | 4 | 11 | 14 | 1 |
+| Intact, padded adapter | 0 | 0 | 8 | 6 | 2 |
+| Intact, learned swap | 0 | 0 | 17 | 12 | 5 |
+| Intact, half swap | 0 | 0 | 14 | 11 | 3 |
+| Intact, reverse swap | 0 | 0 | 4 | 2 | 2 |
+| Cut, padded adapter | 7 | 2 | 15 | 18 | 6 |
+| Cut, learned swap | 13 | 11 | 5 | 18 | 11 |
+| Cut, half swap | 9 | 5 | 13 | 19 | 8 |
+| Cut, reverse swap | 8 | 1 | 16 | 18 | 7 |
 
 ### Does the second action change with the evidence at 24 tokens?
 
@@ -6222,6 +6246,14 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Cut, locally rotated | 0 | 24 | 17 | 12 | 13 | 8 | 4 |
 | Local 2.69B, rank sites | 0 | 24 | 20 | 16 | 16 | 12 | 4 |
 | Local 2.69B, size control | 0 | 24 | 19 | 11 | 17 | 9 | 2 |
+| Intact, padded adapter | 0 | 24 | 9 | 0 | 9 | 0 | 0 |
+| Intact, learned swap | 0 | 24 | 20 | 0 | 20 | 0 | 0 |
+| Intact, half swap | 0 | 24 | 15 | 0 | 15 | 0 | 0 |
+| Intact, reverse swap | 0 | 24 | 3 | 0 | 3 | 0 | 0 |
+| Cut, padded adapter | 9 | 15 | 24 | 9 | 23 | 8 | 1 |
+| Cut, learned swap | 24 | 0 | 24 | 22 | 5 | 4 | 2 |
+| Cut, half swap | 14 | 10 | 24 | 14 | 19 | 9 | 3 |
+| Cut, reverse swap | 8 | 16 | 24 | 7 | 24 | 7 | 1 |
 
 ### Did the layer 19 direction change completed actions?
 
@@ -6283,6 +6315,14 @@ The 120B teacher starts correctly on 54 of 72 catalog questions, completes 27, a
 | Cut, locally rotated | 35 / 27 | 16 / 7 | 14 / 14 |
 | Local 2.69B, rank sites | 43 / 31 | 18 / 8 | 9 / 9 |
 | Local 2.69B, size control | 42 / 31 | 15 / 8 | 8 / 8 |
+| Intact, padded adapter | 25 / 16 | 8 / 6 | 10 / 8 |
+| Intact, learned swap | 44 / 32 | 17 / 13 | 15 / 12 |
+| Intact, half swap | 37 / 25 | 14 / 10 | 11 / 9 |
+| Intact, reverse swap | 11 / 9 | 4 / 2 | 5 / 4 |
+| Cut, padded adapter | 57 / 45 | 24 / 18 | 5 / 5 |
+| Cut, learned swap | 72 / 54 | 29 / 13 | 2 / 2 |
+| Cut, half swap | 62 / 48 | 27 / 18 | 4 / 4 |
+| Cut, reverse swap | 56 / 44 | 25 / 19 | 7 / 7 |
 
 ### How many previous successes survive each tool edit?
 
@@ -6364,6 +6404,22 @@ Count all 72 autonomous decisions and the 24 reading controls separately. Recove
 | Local 2.69B, rank sites | Reading | 9 | 9 | 9 | 7 | 0 | 0 |
 | Local 2.69B, size control | Tools | 15 | 8 | 19 | 0 | 8 | 7 |
 | Local 2.69B, size control | Reading | 8 | 8 | 10 | 8 | 0 | 0 |
+| Intact, padded adapter | Tools | 8 | 6 | 21 | 0 | 6 | 2 |
+| Intact, padded adapter | Reading | 10 | 8 | 10 | 8 | 0 | 2 |
+| Intact, learned swap | Tools | 17 | 13 | 14 | 0 | 13 | 4 |
+| Intact, learned swap | Reading | 15 | 12 | 6 | 4 | 0 | 3 |
+| Intact, half swap | Tools | 14 | 10 | 17 | 0 | 10 | 4 |
+| Intact, half swap | Reading | 11 | 9 | 9 | 7 | 0 | 2 |
+| Intact, reverse swap | Tools | 4 | 2 | 25 | 0 | 2 | 2 |
+| Intact, reverse swap | Reading | 5 | 4 | 14 | 12 | 0 | 1 |
+| Cut, padded adapter | Tools | 24 | 18 | 9 | 0 | 18 | 6 |
+| Cut, padded adapter | Reading | 5 | 5 | 13 | 11 | 0 | 0 |
+| Cut, learned swap | Tools | 29 | 13 | 14 | 0 | 13 | 16 |
+| Cut, learned swap | Reading | 2 | 2 | 16 | 14 | 0 | 0 |
+| Cut, half swap | Tools | 27 | 18 | 9 | 0 | 18 | 9 |
+| Cut, half swap | Reading | 4 | 4 | 14 | 12 | 0 | 0 |
+| Cut, reverse swap | Tools | 25 | 19 | 8 | 0 | 19 | 6 |
+| Cut, reverse swap | Reading | 7 | 7 | 11 | 10 | 1 | 0 |
 
 ### Does the CPU run agree with the GPU run?
 
@@ -6530,6 +6586,56 @@ Site rows exchange activations in the original adapter. Refit rows load the trai
 | Independent | 2.69B | Local refit | 0.603 | 0.389 | 10 | – |
 | Independent | 2.69B | Random refit | 0.603 | 0.587 | 7 | – |
 
+### Does translating an activation exchange directly into weights work?
+
+We [fitted the exchanged outputs](ACTIVATIONS.md#can-a-weight-change-reproduce-a-paired-activation-swap) at each of the four locally selected sites. The original rank-eight factors remain in place. Twelve new components per layer reproduce a reversal in the two fitted positions of each training pair. All files include the same zero padding outside the four sites. Extra counts additional bytes over the original adapter. Error and midpoint report the largest relative error across sites after rounding.
+
+| Base | Layers | Rank | Adapter parameters | Extra bytes | Total bytes | Error | Midpoint |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 3.22B | 17, 20, 22, 24 | 20 | 5,990,400 | 7,188,480 | 1,870,473,824 | 0.10% | 0.14% |
+| 2.69B | 11, 16, 20, 22 | 20 | 4,792,320 | 5,750,784 | 1,581,976,160 | 0.08% | 0.10% |
+
+Training gives the mean absolute order gap. The other cells give that gap and the number of comparisons out of 24 with the right first verdict token in both orders. The paired exchange uses the other prompt. Final position only applies the fitted map to one prompt at the decision token. Exported adapters affect all positions. The new names reuse independent measurements and questions. A consistently wrong decision can give a small gap. Full tool runs score complete actions and citations separately.
+
+| Base | Intervention | Training | First | Independent | New names |
+|---|---|---:|---:|---:|---:|
+| 3.22B | Parent | 3.264 | 5.075 / 10 | 1.040 / 11 | 1.481 / 7 |
+| 3.22B | Paired exchange | 0.507 | 1.010 / 13 | 0.244 / 13 | 0.319 / 9 |
+| 3.22B | Final position only | 0.503 | 1.987 / 14 | 0.662 / 17 | 1.263 / 13 |
+| 3.22B | Intact, padded adapter | 3.264 | 5.075 / 10 | 1.108 / 13 | 1.502 / 8 |
+| 3.22B | Intact, learned swap | 0.352 | 1.686 / 12 | 0.653 / 18 | 1.152 / 14 |
+| 3.22B | Intact, half swap | 1.794 | 3.490 / 11 | 0.823 / 15 | 1.253 / 8 |
+| 3.22B | Intact, reverse swap | 5.182 | 7.102 / 6 | 1.655 / 6 | 2.069 / 6 |
+| 2.69B | Parent | 1.147 | 0.568 / 0 | 0.603 / 5 | 0.761 / 4 |
+| 2.69B | Paired exchange | 0.474 | 0.250 / 0 | 0.542 / 7 | 0.587 / 6 |
+| 2.69B | Final position only | 0.483 | 0.511 / 0 | 0.672 / 4 | 0.804 / 3 |
+| 2.69B | Cut, padded adapter | 1.147 | 0.568 / 0 | 0.617 / 5 | 0.750 / 4 |
+| 2.69B | Cut, learned swap | 0.287 | 0.495 / 0 | 0.815 / 3 | 0.901 / 1 |
+| 2.69B | Cut, half swap | 0.753 | 0.517 / 0 | 0.686 / 5 | 0.817 / 3 |
+| 2.69B | Cut, reverse swap | 2.018 | 0.636 / 1 | 0.588 / 10 | 0.773 / 9 |
+
+### Do the search and weight fit repeat on separate checkpoints?
+
+These [dense checkpoints](ACTIVATIONS.md#can-the-search-and-weight-fit-transfer-to-different-checkpoints) share a model family and prompt tokens. Each starts at BF16 without any local adapter. The selection rule and the weight fit use the same training catalog. We measure them separately on two other catalogs. Lower gaps mean less sensitivity to where the relevant card appears. Both counts the comparisons where the top token was correct in both orders. A model that never gives a verdict can have a small gap. These are first-token probes.
+
+| Checkpoint | Intervention | Layers | First gap | Both /24 | Independent gap | Both /24 | Lower gap /12 |
+|---|---|---|---:|---:|---:|---:|---:|
+| 3B | Original | – | 0.842 | 0 | 0.667 | 0 | – |
+| 3B | Local exchange | 19, 23, 24, 25 | 3.072 | 0 | 2.366 | 0 | 1 |
+| 3B | Relative depth | 17, 20, 22, 24 | 0.477 | 0 | 0.556 | 0 | 9 |
+| 3B | Quiet exchange | 3, 4, 7, 10 | 0.832 | 0 | 0.675 | 0 | 5 |
+| 3B | Random exchange | 3, 6, 9, 25 | 0.451 | 0 | 0.575 | 0 | 7 |
+| 3B | Local weight fit | 19, 23, 24, 25 | 1.324 | 0 | 0.992 | 0 | 4 |
+| 3B | Reversed fit | 19, 23, 24, 25 | 3.298 | 0 | 2.754 | 0 | 0 |
+| 3B | Random sites fit | 3, 6, 9, 25 | 0.226 | 0 | 0.286 | 0 | 10 |
+
+Lower gap counts the independent exhibits improved over the original after averaging the two comparison directions. Relative depth transfers only the selected positions from the adapted 3.22B model. The fit adds a rank-twelve update at every token in the four local layers. The reversed update uses its negative. The random fit learns the same map at the first random set. The following counts compare the mean gap after each exchange with nine random sets of four layers. These draws can overlap, so this is a descriptive comparison.
+
+| Checkpoint | Exchange | Random sets beaten on first /9 | On independent /9 |
+|---|---|---:|---:|
+| 3B | Local exchange | 0 | 0 |
+| 3B | Relative depth | 6 | 7 |
+
 ### What survives if we cut the model after training?
 
 We [removed the same channels](ACTIVATIONS.md#does-training-at-full-width-help-after-the-cut) from all three full-width refits. The intact base and its adapter contribute separate parameters and bytes. We verified the surviving columns against both packed checkpoints, then reloaded the exported factors and compared their values exactly. Retained measures the fraction of squared input-factor change on the four edited layers that remains after removing columns. The parameter counts include padding. The tools, runtime and evidence are excluded.
@@ -6583,6 +6689,14 @@ These are standalone calls with the changed catalog, using 24 tokens per turn. G
 | Cut, locally rotated | 19 | 14 | 3 | 0 | 16 | 7 | 14 | 14 |
 | Local 2.69B, rank sites | 22 | 17 | 4 | 0 | 18 | 8 | 9 | 9 |
 | Local 2.69B, size control | 24 | 18 | 9 | 0 | 15 | 8 | 8 | 8 |
+| Intact, padded adapter | 17 | 10 | 9 | 0 | 8 | 6 | 10 | 8 |
+| Intact, learned swap | 31 | 21 | 14 | 0 | 17 | 13 | 15 | 12 |
+| Intact, half swap | 26 | 16 | 12 | 0 | 14 | 10 | 11 | 9 |
+| Intact, reverse swap | 10 | 4 | 6 | 0 | 4 | 2 | 5 | 4 |
+| Cut, padded adapter | 37 | 29 | 13 | 0 | 24 | 18 | 5 | 5 |
+| Cut, learned swap | 30 | 21 | 1 | 0 | 29 | 13 | 2 | 2 |
+| Cut, half swap | 36 | 29 | 9 | 0 | 27 | 18 | 4 | 4 |
+| Cut, reverse swap | 39 | 30 | 14 | 0 | 25 | 19 | 7 | 7 |
 
 ### Which decisions differ between order refits on the changed catalog?
 
@@ -6590,6 +6704,12 @@ Each entry counts successes unique to the left file, shared by both and unique t
 
 | Left | Right | Grounded | Strict | Reading |
 |---|---|---:|---:|---:|
+| Intact, padded adapter | Intact, learned swap | 0 / 17 / 14 | 0 / 8 / 9 | 1 / 9 / 6 |
+| Intact, padded adapter | Intact, half swap | 0 / 17 / 9 | 0 / 8 / 6 | 1 / 9 / 2 |
+| Intact, padded adapter | Intact, reverse swap | 11 / 6 / 4 | 5 / 3 / 1 | 5 / 5 / 0 |
+| Cut, padded adapter | Cut, learned swap | 15 / 22 / 8 | 11 / 13 / 16 | 3 / 2 / 0 |
+| Cut, padded adapter | Cut, half swap | 3 / 34 / 2 | 2 / 22 / 5 | 1 / 4 / 0 |
+| Cut, padded adapter | Cut, reverse swap | 1 / 36 / 3 | 1 / 23 / 2 | 1 / 4 / 3 |
 | Cut, both orders | Local 2.69B, rank sites | 2 / 17 / 5 | 1 / 14 / 4 | 3 / 9 / 0 |
 | Cut, locally fitted repair | Local 2.69B, rank sites | 4 / 20 / 2 | 2 / 12 / 6 | 0 / 7 / 2 |
 | Local 2.69B, size control | Local 2.69B, rank sites | 2 / 22 / 0 | 0 / 15 / 3 | 1 / 7 / 2 |
@@ -7770,6 +7890,14 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Cut, locally rotated | 66 | 44 | 42 | 13 | 18 | 0 | – | 11 | 3,411.53 | 10.62 |
 | Local 2.69B, rank sites | 73 | 49 | 43 | 12 | 14 | 0 | – | 8 | 3,411.53 | 11.26 |
 | Local 2.69B, size control | 69 | 44 | 39 | 10 | 13 | 0 | – | 11 | 3,411.53 | 11.28 |
+| Intact, padded adapter | 52 | 36 | 32 | 8 | 12 | 0 | – | 16 | 3,701.22 | 12.35 |
+| Intact, learned swap | 66 | 55 | 43 | 15 | 18 | 0 | – | 11 | 3,701.22 | 12.39 |
+| Intact, half swap | 58 | 46 | 40 | 13 | 17 | 0 | – | 12 | 3,701.22 | 11.90 |
+| Intact, reverse swap | 47 | 29 | 27 | 4 | 9 | 0 | – | 20 | 3,701.22 | 11.97 |
+| Cut, padded adapter | 83 | 67 | 51 | 15 | 13 | 0 | – | 7 | 3,417.01 | 12.53 |
+| Cut, learned swap | 71 | 38 | 37 | 7 | 10 | 0 | – | 17 | 3,417.01 | 10.88 |
+| Cut, half swap | 73 | 55 | 44 | 12 | 12 | 0 | – | 13 | 3,417.01 | 11.73 |
+| Cut, reverse swap | 87 | 61 | 49 | 16 | 13 | 0 | – | 7 | 3,417.01 | 12.80 |
 | 1.71B, rank nine control | 23 | 9 | 9 | 0 | 10 | 0 | – | 31 | 2,917.04 | 5.89 |
 | 1.71B, remove match | 24 | 10 | 10 | 0 | 9 | 0 | – | 30 | 2,917.04 | 5.62 |
 | 1.71B, remove sign control | 24 | 10 | 10 | 0 | 10 | 0 | – | 30 | 2,917.04 | 5.65 |
@@ -7806,6 +7934,14 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Cut, locally rotated | 0 | 4 | 4 | 17 | 17 | 18 |
 | Local 2.69B, rank sites | 0 | 5 | 6 | 14 | 18 | 14 |
 | Local 2.69B, size control | 0 | 4 | 5 | 14 | 16 | 13 |
+| Intact, padded adapter | 0 | 5 | 0 | 16 | 11 | 12 |
+| Intact, learned swap | 0 | 10 | 0 | 20 | 13 | 18 |
+| Intact, half swap | 0 | 9 | 0 | 19 | 12 | 17 |
+| Intact, reverse swap | 0 | 2 | 0 | 15 | 10 | 9 |
+| Cut, padded adapter | 5 | 15 | 6 | 17 | 8 | 13 |
+| Cut, learned swap | 10 | 6 | 8 | 13 | 0 | 10 |
+| Cut, half swap | 8 | 14 | 7 | 15 | 0 | 12 |
+| Cut, reverse swap | 1 | 15 | 6 | 17 | 10 | 13 |
 | 1.71B, rank nine control | 0 | 0 | 0 | 9 | 0 | 10 |
 | 1.71B, remove match | 0 | 0 | 0 | 10 | 0 | 9 |
 | 1.71B, remove sign control | 0 | 0 | 0 | 10 | 0 | 10 |
@@ -7843,6 +7979,14 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Cut, locally rotated | 4 / 2 / 0 | 2 / 3 / 1 | 0 / 2 / 4 |
 | Local 2.69B, rank sites | 5 / 1 / 0 | 3 / 3 / 0 | 1 / 3 / 2 |
 | Local 2.69B, size control | 6 / 0 / 0 | 3 / 3 / 0 | 1 / 3 / 2 |
+| Intact, padded adapter | 5 / 0 / 1 | 4 / 1 / 1 | 3 / 1 / 2 |
+| Intact, learned swap | 5 / 0 / 1 | 3 / 0 / 3 | 1 / 2 / 3 |
+| Intact, half swap | 4 / 1 / 1 | 4 / 0 / 2 | 2 / 1 / 3 |
+| Intact, reverse swap | 5 / 1 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
+| Cut, padded adapter | 0 / 6 / 0 | 0 / 6 / 0 | 0 / 6 / 0 |
+| Cut, learned swap | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
+| Cut, half swap | 3 / 3 / 0 | 3 / 2 / 1 | 1 / 5 / 0 |
+| Cut, reverse swap | 2 / 4 / 0 | 1 / 3 / 2 | 0 / 6 / 0 |
 | 1.71B, rank nine control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove match | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove sign control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
@@ -7853,6 +7997,12 @@ Each entry counts successes unique to the left file, shared by both and unique t
 
 | Left | Right | Grounded | Strict | Reading |
 |---|---|---:|---:|---:|
+| Intact, padded adapter | Intact, learned swap | 2 / 34 / 21 | 1 / 31 / 12 | 0 / 12 / 6 |
+| Intact, padded adapter | Intact, half swap | 0 / 36 / 10 | 0 / 32 / 8 | 0 / 12 / 5 |
+| Intact, padded adapter | Intact, reverse swap | 7 / 29 / 0 | 5 / 27 / 0 | 3 / 9 / 0 |
+| Cut, padded adapter | Cut, learned swap | 34 / 33 / 5 | 22 / 29 / 8 | 3 / 10 / 0 |
+| Cut, padded adapter | Cut, half swap | 15 / 52 / 3 | 11 / 40 / 4 | 1 / 12 / 0 |
+| Cut, padded adapter | Cut, reverse swap | 13 / 54 / 7 | 9 / 42 / 7 | 0 / 13 / 0 |
 | Cut, both orders | Local 2.69B, rank sites | 4 / 43 / 6 | 5 / 39 / 4 | 3 / 14 / 0 |
 | Cut, locally fitted repair | Local 2.69B, rank sites | 1 / 40 / 9 | 0 / 36 / 7 | 0 / 14 / 0 |
 | Local 2.69B, size control | Local 2.69B, rank sites | 0 / 44 / 5 | 0 / 39 / 4 | 0 / 13 / 1 |

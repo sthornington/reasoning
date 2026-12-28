@@ -1654,3 +1654,25 @@ Start from each original adapter before the order refits. Keep the same four tra
 2. For each pair, compute the effective down projection of the second input minus the first, including the original adapter. Use these twelve output differences as columns, accounting for the adapter scale. Test the full correction, its sign reversal, half the correction and zero padding. Keep the existing factors unchanged. All four exported adapters have rank 20 with the original multiplier, including at the unchanged layers.
 3. Compare the exchanged activations with the learned map applied only at the final position. Separately test the exported correction at every token. The latter can change all earlier computation. Check rounding error, exact reload and rollback. No paired prompt or activation intervention is available to the deployed model.
 4. Check both previously used catalogs and a fresh third set of twelve exhibit names with both inequalities. A reduction in the absolute gap requires a separate check of correct first actions in both orders. Compare the actual exported files using the same two tool catalogs, reading controls, reasoning problems and games. Count the extra adapter bytes. A gain from this diagnostic requires further compression to count as a deployment reduction.
+
+## Can the search and weight fit transfer to different checkpoints?
+
+Use the native Ministral 3B, 8B and 14B checkpoints at BF16 with no adapters. These have 26, 34 and 40 text layers. They share a family, but none of these three test files was made by removing channels from another. Verify identical input token sequences before measuring each checkpoint. Keep the same forced direct response format throughout. It can suppress normal reasoning, so we also check whether the model actually starts its answer correctly.
+
+1. Apply the original selection rule separately on each checkpoint. For each layer, exchange just the final down-projection inputs across the twelve training pairs. Take the four largest mean reductions in the signed order gap. Record the four smallest absolute effects and nine seeded random groups. Each group has four different layers.
+2. Test a second rule that uses no scan of the recipient. Transfer the adapted 3.22B model's layers 17, 20, 22 and 24 by rounding each index times the ratio of the last layer indices. This tests the relative locations alone.
+3. Evaluate each exchange on two other catalogs. The main comparison uses the mean absolute order gap on the independent catalog against the unmodified model and the nine random groups. Check whether the correct verdict starts the response in both orders. Combine the two inequality directions per exhibit when counting changes in the gap.
+4. Use the same twelve training pairs to fit a rank-twelve correction at the locally selected layers and at the first random group. Compare the selected update, its negative and the random fit at all token positions. Undo each intervention, check the original logits and replay the edit. This tests the function of an in-memory weight change. Full tool use, exported size and changing teachers require separate tests.
+
+Run `./torch-run order_checkpoint.py student`, then repeat with `middle` and `dense`. The pinned checkpoints and input catalogs are local. The campaign runs the same three commands.
+
+## Does the fit require the selected layers and extra rank?
+
+We added these controls after inspecting the 3.22B results. Each student keeps its own base, original adapter and twelve order contrasts. We use two comparisons at rank 20 and two files at the original rank of eight.
+
+- Fit the same exchange at the four preselected random layers 3, 6, 9 and 25 in place of the four selected layers. These sites are disjoint from both selections. One random set provides only a limited comparison.
+- Keep the selected layers and each fitted input factor. Cyclically shift the twelve output columns of the correction by one pair. This preserves both factors' individual norms while breaking their pairing. It need not preserve the norm of the product.
+- Reduce the combined rank-20 update at the four selected layers to rank eight. Compute the leading singular components using QR factorizations of the two factors, splitting each singular value evenly between the new factors via its square root. Keep the adapter multiplier fixed. Compare with the uncompressed fit.
+- Apply the same factorization to the original rank-eight adapter at the same layers. This checks for changes due to refactoring and file rounding. Compare the compressed edit with this control and the original adapter.
+
+Require a byte match to the respective large or small adapter, replay after export and restoration of the unmodified checkpoint. Test both tool catalogs, the reading controls, independent reasoning and games. The weight approximation error alone cannot establish what survives.

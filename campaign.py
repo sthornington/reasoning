@@ -233,6 +233,8 @@ def order_followups(early_layouts, trimmed):
     import next_lookup
     import norm_transfer as gains
     import omission_map
+    import order_checkpoint
+    import order_control
     import order_play
     import order_reflect
     import order_repeat
@@ -562,6 +564,22 @@ def order_followups(early_layouts, trimmed):
                         yield from state_tools.jobs("direct", swaps)
                         for key in swaps:
                             yield independent.pop("independent-direct-" + key)
+                    yield from order_checkpoint.jobs()
+                    yield gate_trial.reference()
+                    # Check the pairing and its cost to reasoning before the ablations.
+                    swap_tests = [
+                        k
+                        for k in card_order_fit.REFLECT
+                        if k.endswith(("-pad", "-full"))
+                    ]
+                    yield from layer_reserve.jobs(swap_tests)
+                    for width in ("intact", "cut"):
+                        yield order_control.job(width)
+                        controls = order_control.arms(width)
+                        yield from state_tools.jobs("direct", controls)
+                        for key in controls:
+                            yield independent.pop("independent-direct-" + key)
+                    yield from layer_reserve.jobs(card_order_fit.CONTROLS)
                     yield from layer_reserve.jobs(local[2:])
                     # Anchor the fresh comparisons to both unadapted students
                     # before comparing different ways to spend the token budget.
@@ -575,7 +593,9 @@ def order_followups(early_layouts, trimmed):
                         for key in restored:
                             yield independent.pop("independent-direct-" + key)
                         yield from layer_reserve.jobs(restored)
-                    yield from layer_reserve.jobs(card_order_fit.REFLECT)
+                    yield from layer_reserve.jobs(
+                        k for k in card_order_fit.REFLECT if k not in swap_tests
+                    )
                     yield from state_transfer.trials(state_transfer.WORK[:2])
                     for key in gate_export.FILES:
                         yield independent.pop("independent-direct-" + key)
@@ -595,7 +615,6 @@ def order_followups(early_layouts, trimmed):
                     yield from layer_reserve.jobs((parent,))
                     protected_runs = iter(layer_reserve.jobs(work_preserve.FILES))
                     yield next(protected_runs)
-                    yield gate_trial.reference()
                     yield from layer_reserve.jobs(("work-cut-scale", "work-cut-rotate"))
                     yield from work_repeat.trials(
                         k

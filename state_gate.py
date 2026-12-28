@@ -145,15 +145,15 @@ def delta(before, after):
     return [u - v for u, v in zip(before["margins"], after["margins"], strict=True)]
 
 
-def choose(values):
-    if len(values) != m.N or not all(map(math.isfinite, values)):
+def choose(values, *, depth=m.N):
+    if depth < COUNT or len(values) != depth or not all(map(math.isfinite, values)):
         raise ValueError("Incomplete map")
     return {
         "strong": sorted(
-            sorted(range(m.N), key=values.__getitem__, reverse=True)[:COUNT]
+            sorted(range(depth), key=values.__getitem__, reverse=True)[:COUNT]
         ),
-        "quiet": sorted(sorted(range(m.N), key=lambda i: abs(values[i]))[:COUNT]),
-        "random": sorted(random.Random(SEED).sample(range(m.N), COUNT)),
+        "quiet": sorted(sorted(range(depth), key=lambda i: abs(values[i]))[:COUNT]),
+        "random": sorted(random.Random(SEED).sample(range(depth), COUNT)),
     }
 
 
@@ -162,10 +162,11 @@ def exchange(engine, indices, ends):
     import torch
 
     handles = []
+    layers = s.n.base.core.layers_of(engine)
     if (
         len(ends) != 24
         or len(set(indices)) != len(indices)
-        or not set(indices) <= set(range(m.N))
+        or not set(indices) <= set(range(len(layers)))
     ):
         raise ValueError("Invalid intervention")
     rows = torch.arange(len(ends), device=ends.device)
@@ -177,7 +178,6 @@ def exchange(engine, indices, ends):
         return (y, *args[1:])
 
     try:
-        layers = s.n.base.core.layers_of(engine)
         for i in indices:
             handles.append(layers[i].mlp.down_proj.register_forward_pre_hook(replace))
         yield
