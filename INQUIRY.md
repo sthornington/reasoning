@@ -148,12 +148,32 @@ For the selected edit all six changed teacher decisions followed the predicted d
 
 We repeated the search after [leaving each skill out](reports/cognition.md#can-three-skills-predict-which-layers-help-a-fourth). Only seven of 16 choices at 2.69B and eight at 2.08B stayed the same. The table counts how often the chosen layer beat the quiet layer at the same depth on internal error. Each comparison uses a single intervention. The four skills and four depth ranges give 16 dependent comparisons per width.
 
-| Selection and test | 2.69B wins /16 | 2.08B wins /16 |
-|---|---:|---:|
-| All skills in selection, new questions | 12 | 11 |
-| Omit the target skill, test that skill | 3 | 6 |
+| Selection and test | 2.69B wins /16 | 2.08B wins /16 | Native 3B wins /16 |
+|---|---:|---:|---:|
+| All skills in selection, new questions | 12 | 11 | 12 |
+| Omit the target skill, test that skill | 3 | 6 | 6 |
 
 This contrast is exploratory. The first row uses 16 pairs for selection and eight per skill for testing. The second uses 12 for selection and four per skill for testing. We [specified an equal-count comparison](ACTIVATIONS.md#does-layer-selection-depend-on-seeing-the-target-skill) on two further panels. The [separate checkpoint study](ACTIVATIONS.md#does-the-activation-exchange-rule-transfer-to-separately-trained-students) repeats the search at native depths of 26, 34 and 40 layers within the same model family.
+
+### Does the layer rule survive a change in precision and channel selection?
+
+**The internal improvement repeated on the native 3B checkpoint.** This model shares ancestry with the packaged student. We removed a quarter of the channels in each feed-forward layer using the checkpoint's own activations. The language model went from 3,831,659,520 to 3,279,584,256 parameters in memory. We [selected layers anew](reports/cognition.md#does-the-activation-exchange-rule-transfer-to-separately-trained-students) and ran the same 32 replication pairs in BF16.
+
+| Native 3B intervention | Layers | Premise error | Pairs where exchange had lower error /32 |
+|---|---|---:|---:|
+| Cut | None | 1.29723 | 23 |
+| Exchange | 0, 8, 16, 22 | 1.25586 | – |
+| Quiet control | 2, 12, 15, 19 | 1.28059 | 17 |
+| Error only | 0, 12, 16, 22 | 1.24762 | 15 |
+| Complete fit | All 26 | 1.23239 | 13 |
+
+The reduction against the cut was 0.04138, with a descriptive interval of 0.01840 to 0.06622. Against the quiet control it was 0.02474, with an interval of −0.00530 to 0.05457. Including the exchange changed just one choice compared with ranking by error alone. It increased error by 0.00824 relative to that rule. These measurements concern the response before any generated work. This experiment uses an in-memory cut and establishes no deployment savings.
+
+### Can we choose channels before the first damaging cut?
+
+The earlier [individual sorting test](INQUIRY.md#does-finer-sorting-help) began at 2.69B. Our [new comparison](ACTIVATIONS.md#can-a-channel-be-removed-after-its-neighbors-have-already-been-removed) starts from the intact 3.22B file. In each layer we rank all 8,352 active channels, keep 6,144 or 3,584, copy their input rows and fit the remaining output weights. All methods use the same training examples, quantization and file budget.
+
+Suppose two channels carry the same signal. Removing either may be cheap while the other can compensate. Removing both can destroy that signal. We test three rankings. One uses the strength of each channel's contribution. Another estimates the cost of losing each channel if the others adjust. The third recomputes those costs after each batch of removals. Our primary test is how many complete teacher decisions survive in the reloaded files.
 
 ### Does the model need to learn every token of the command?
 
@@ -192,6 +212,8 @@ The two starting files had identical weights in the edited projection. The measu
 **All six edits completed more searches.** At 14B guidance, eleven of the 13 completed searches were the same between fits. With 8B guidance, the every-token fit came within one search of the teacher's total, but matched just six of the teacher's 20 successes. The original file matched seven. Under the short limit none of the six edits solved any of the teacher's five complete comparison pairs.
 
 On the local cut both edits kept the one previous search success. Training the opening gained four more and lost three previously correct reading decisions. Training every token gained one more search and lost one reading decision. Both reached ten correct reading decisions overall. These local edits change scales inside the existing file and save no additional bytes.
+
+At 2.08B both edits completed zero of 48 check commands. Neither completed a search in the independent catalog or passed a reading control. Training every token correctly started five check commands but finished none.
 
 Training every token gained the same five independent searches across guides. Training the opening gained four in common. Only three searches were new successes for all four edits. All three supplied the card, required a web lookup and asked whether the measurement was **less than** the cutoff. Across all four edits there was one shared improvement on both directions of a comparison. No new reading success repeated across guides with either fit. Each file still occupies 1,572,387,744 bytes. We are [changing the cutoff](ACTIVATIONS.md#does-the-verdict-follow-the-numerical-cutoff) while keeping the measurement fixed to test whether these gains depend on the comparison wording.
 

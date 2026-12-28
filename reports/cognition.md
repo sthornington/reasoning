@@ -11036,6 +11036,8 @@ The [protocol](ACTIVATIONS.md#can-teaching-each-command-token-protect-complete-d
 | 2.69B, 8B first command token | 2,692,905,984 | 1,572,387,744 | 73,546 | 0.1678 | 33 | 36 | 34 |
 | 2.69B, Local all command tokens | 2,692,905,984 | 1,572,387,744 | 73,611 | 0.2330 | 12 | 18 | 22 |
 | 2.69B, Local first command token | 2,692,905,984 | 1,572,387,744 | 73,561 | 0.1664 | 8 | 17 | 24 |
+| 2.08B, Local all command tokens | 2,079,489,024 | 1,254,497,184 | 42,963 | 0.2703 | 0 | 0 | 0 |
+| 2.08B, Local first command token | 2,079,489,024 | 1,254,497,184 | 42,843 | 0.0949 | 0 | 0 | 0 |
 
 These counts come from reloaded files. Start requires the correct first token. Complete requires every token on supplied prefixes. The four evidence conditions have 12 cases each. All four requires every condition for a given comparison. Reasoning columns use 32 unaided questions with the answer prefix supplied at each position. Lost counts regressions from each starting file.
 
@@ -11059,6 +11061,12 @@ These counts come from reloaded files. Start requires the correct first token. C
 | 2.69B, Local all command tokens | Check | 14 | 10 | 7 | 3 | 0 | 0 | 0 | 3 | 7 | 0 | 1 | 0 |
 | 2.69B, Local first command token | Fit | 33 | 24 | 10 | 8 | 3 | 3 | 0 | 0 | 9 | 0 | 2 | 0 |
 | 2.69B, Local first command token | Check | 21 | 16 | 8 | 4 | 2 | 2 | 1 | 2 | 7 | 0 | 1 | 0 |
+| 2.08B, local only | Fit | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| 2.08B, local only | Check | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| 2.08B, Local all command tokens | Fit | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| 2.08B, Local all command tokens | Check | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 1 | 0 | 0 |
+| 2.08B, Local first command token | Fit | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| 2.08B, Local first command token | Check | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
 
 Each comparison changes the guide or local width and fits each file separately. A and B follow the order in the first column. Before and After count tasks both files solved. Kept requires success in all four files. A gain or loss is relative to each file's own starting point. Opposite means one gained the same task the other lost. Commands use supplied prefixes on the check set. Search and reading use independent generation. The guided students share the same underlying checkpoint and command demonstrations.
 
@@ -11070,6 +11078,12 @@ Each comparison changes the guide or local width and fits each file separately. 
 | Guides 14B and 8B | Opening | Commands /48 | 4 | 15 | 2 | 13 | 17 | 5 | 1 | 1 |
 | Guides 14B and 8B | Opening | 24 tokens, Search /120 | 3 | 9 | 2 | 6 | 12 | 4 | 0 | 0 |
 | Guides 14B and 8B | Opening | 24 tokens, Reading /24 | 0 | 2 | 0 | 2 | 7 | 0 | 0 | 0 |
+| Local 2.69B and 2.08B | Every token | Commands /48 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| Local 2.69B and 2.08B | Every token | 24 tokens, Search /120 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Local 2.69B and 2.08B | Every token | 24 tokens, Reading /24 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| Local 2.69B and 2.08B | Opening | Commands /48 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
+| Local 2.69B and 2.08B | Opening | 24 tokens, Search /120 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Local 2.69B and 2.08B | Opening | 24 tokens, Reading /24 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 
 Gap subtracts web log odds on sufficient evidence from web log odds on conflicting evidence. Change compares to the starting file. Exchanged moves the activation change to the opposite observation before repeating the comparison. Pairs requires a web opening only on the conflicting side. A non-web token can still be wrong.
 
@@ -11093,6 +11107,12 @@ Gap subtracts web log odds on sufficient evidence from web log odds on conflicti
 | 2.69B, Local all command tokens | New names | -2.068 | -3.200 | +1.132 | +1.397 | -0.288 | 0 | 0 | 0 |
 | 2.69B, Local first command token | Catalog | -0.898 | -2.255 | +1.357 | +1.076 | -0.275 | 2 | 0 | 2 |
 | 2.69B, Local first command token | New names | -1.794 | -3.027 | +1.233 | +1.498 | -0.379 | 0 | 0 | 0 |
+| 2.08B, local only | Catalog | -4.674 | -4.292 | -0.382 | +0.000 | – | 0 | 0 | 0 |
+| 2.08B, local only | New names | -3.459 | -2.961 | -0.498 | +0.000 | – | 0 | 0 | 0 |
+| 2.08B, Local all command tokens | Catalog | -3.567 | -3.158 | -0.408 | -0.026 | +0.062 | 0 | 0 | 0 |
+| 2.08B, Local all command tokens | New names | -2.557 | -2.032 | -0.526 | -0.028 | +0.109 | 1 | 4 | 0 |
+| 2.08B, Local first command token | Catalog | -3.425 | -3.107 | -0.318 | +0.064 | +0.042 | 0 | 0 | 0 |
+| 2.08B, Local first command token | New names | -2.336 | -1.944 | -0.392 | +0.106 | +0.070 | 1 | 2 | 1 |
 
 The independent deployments choose actions freely. Done requires a correct answer and the shortest permitted sequence of calls on 120 searches. The reading control supplies both records. The following tables include finished trials only.
 
@@ -11108,9 +11128,13 @@ The independent deployments choose actions freely. Done requires a correct answe
 | 24 | 2.69B, local only | 11 | 0 | 109 | 0 | 0 | 1 | 1 | 0 | 8 |
 | 24 | 2.69B, Local all command tokens | 23 | 0 | 97 | 0 | 0 | 4 | 2 | 0 | 10 |
 | 24 | 2.69B, Local first command token | 39 | 0 | 81 | 0 | 0 | 9 | 5 | 0 | 10 |
+| 24 | 2.08B, local only | 0 | 0 | 0 | 73 | 47 | 0 | 0 | 0 | 0 |
+| 24 | 2.08B, Local all command tokens | 0 | 0 | 5 | 63 | 52 | 0 | 0 | 0 | 0 |
+| 24 | 2.08B, Local first command token | 0 | 0 | 0 | 112 | 8 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
 | 768 | 2.69B, 14B full command | 8 | 0 | 9 | 8 | 95 | 2 | 0 | 0 | 5 |
 | 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
+| 768 | 2.08B, local only | 0 | 0 | 0 | 74 | 46 | 0 | 0 | 0 | 0 |
 
 Gained and lost count changes on the same teacher successes relative to the corresponding starting file. All lost includes tasks missed by the teacher. Unaided comparisons use generated answers.
 
@@ -11152,6 +11176,18 @@ Gained and lost count changes on the same teacher successes relative to the corr
 | Tools 24 | 2.69B, Local first command token | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
 | Tools 24 | 2.69B, Local first command token | Complete searches | 20 | 5 | 2 | 18 | 2 | 0 | 0 |
 | Tools 24 | 2.69B, Local first command token | Reading | 15 | 10 | 8 | 7 | 3 | 3 | 3 |
+| Tools 24 | 2.08B, local only | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Local all command tokens | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Local all command tokens | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Local all command tokens | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Local all command tokens | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Local first command token | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Local first command token | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Local first command token | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Local first command token | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
 
 | Panel | File | Runtime buffers MiB | Total batch seconds |
 |---|---|---:|---:|
@@ -11164,6 +11200,9 @@ Gained and lost count changes on the same teacher successes relative to the corr
 | Tools 24 | 2.69B, local only | 3,407.9 | 5.5 |
 | Tools 24 | 2.69B, Local all command tokens | 3,407.9 | 5.3 |
 | Tools 24 | 2.69B, Local first command token | 3,407.9 | 6.3 |
+| Tools 24 | 2.08B, local only | 3,096.7 | 8.5 |
+| Tools 24 | 2.08B, Local all command tokens | 3,096.7 | 8.3 |
+| Tools 24 | 2.08B, Local first command token | 3,096.7 | 7.6 |
 
 ### Can refitting the surviving projections recover both widths?
 
@@ -11658,6 +11697,29 @@ The last table separates the teacher successes by whether an edit reduced the sq
 | 2.08B, Four quiet refits | Lower | 13 | 0/13 | – |
 | 2.08B, Four quiet refits | Equal or higher | 18 | 0/18 | – |
 
+### Does the activation exchange rule transfer to separately trained students?
+
+The [transfer experiment](ACTIVATIONS.md#does-the-activation-exchange-rule-transfer-to-separately-trained-students) independently removes one quarter of every feed-forward layer in each BF16 checkpoint. Layers are counted from zero. A selection always chooses one projection per depth range. We hold the channels fixed for all edits within a model. These are in-memory parameter counts. No file reduction has been measured here.
+
+E compares the change in the final normalized prompt state with the intact checkpoint on 32 replication pairs. Lower is better. Each checkpoint has its own reference. Selection used a separate 16 pairs.
+
+| Checkpoint | Depth | Method | Layers refitted | Parameters | E |
+|---|---:|---|---|---:|---:|
+| 3B | 26 | Cut | None | 3,279,584,256 | 1.29723 |
+| 3B | 26 | Exchange | 0, 8, 16, 22 | 3,279,584,256 | 1.25586 |
+| 3B | 26 | Quiet | 2, 12, 15, 19 | 3,279,584,256 | 1.28059 |
+| 3B | 26 | Error only | 0, 12, 16, 22 | 3,279,584,256 | 1.24762 |
+| 3B | 26 | All refits | All | 3,279,584,256 | 1.23239 |
+
+Positive reductions favor the exchange rule. The interval is descriptive and comes from 2,000 paired resamples within each skill and difficulty. The checkpoints share these questions.
+
+| Checkpoint | Comparator | Improved /32 | Error reduction | 95% interval |
+|---|---|---:|---:|---:|
+| 3B | Cut | 23 | +0.04138 | +0.01840 to +0.06622 |
+| 3B | Quiet | 17 | +0.02474 | -0.00530 to +0.05457 |
+| 3B | Error only | 15 | -0.00824 | -0.02247 to +0.00672 |
+| 3B | All refits | 13 | -0.02346 | -0.04852 to +0.00331 |
+
 ### Can three skills predict which layers help a fourth?
 
 This exploratory check reuses the 16 discovery pairs. In each fold we choose one layer per depth range on 12 pairs, excluding one skill at both difficulty levels. We then score each of those four layers **individually** on the four omitted pairs. The four folds overlap in training. Their 16 comparisons are dependent. The joint four-layer edit and generated answers have separate tests.
@@ -11674,6 +11736,9 @@ Each row describes the indicated choice. Other width copies layer indices chosen
 | 2.08B | Quiet | 0 | 11 | 8 | +0.03535 | 6 | 10 |
 | 2.08B | Error only | 7 | 12 | 3 | +0.04841 | 1 | 8 |
 | 2.08B | Other width | 2 | 7 | 3 | -0.07008 | 10 | 4 |
+| 3B BF16 | Exchange | 16 | 1 | 1 | -0.01393 | 0 | 0 |
+| 3B BF16 | Quiet | 0 | 8 | 6 | -0.00544 | 6 | 10 |
+| 3B BF16 | Error only | 14 | 1 | 1 | -0.01679 | 2 | 0 |
 
 For the local exchange choices, unchanged counts how many layer choices agree with the original selection on all 16 pairs. The omitted skill enters that original selection and only serves to describe stability here.
 
@@ -11687,6 +11752,10 @@ For the local exchange choices, unchanged counts how many layer choices agree wi
 | 2.08B | order | 5, 9, 14, 23 | 0 | 2 | 0 | -0.03761 |
 | 2.08B | grid | 5, 11, 13, 24 | 2 | 3 | 1 | -0.00631 |
 | 2.08B | evidence | 4, 8, 13, 24 | 3 | 2 | 1 | +0.00097 |
+| 3B BF16 | balance | 2, 9, 17, 19 | 0 | 0 | 0 | -0.01530 |
+| 3B BF16 | order | 0, 9, 16, 22 | 3 | 0 | 0 | -0.01569 |
+| 3B BF16 | grid | 0, 12, 16, 19 | 2 | 0 | 0 | -0.01518 |
+| 3B BF16 | evidence | 4, 8, 16, 24 | 2 | 1 | 1 | -0.00955 |
 
 For comparison, the original experiment chose layers once using all four skills on 16 pairs. Here we evaluate each of those fixed layers on the eight new replication pairs for each skill. The 16 comparisons now reuse the same four layers. This checks new questions within familiar skills. It also doubles the number of test pairs per skill.
 
@@ -11696,6 +11765,8 @@ For comparison, the original experiment chose layers once using all four skills 
 | 2.69B | Quiet | 0 | 12 | 7 | +0.00397 | 12 | 4 |
 | 2.08B | Exchange | 16 | 14 | 10 | +0.03343 | 0 | 0 |
 | 2.08B | Quiet | 0 | 9 | 4 | +0.00073 | 11 | 5 |
+| 3B BF16 | Exchange | 16 | 11 | 9 | +0.01353 | 0 | 0 |
+| 3B BF16 | Quiet | 0 | 7 | 3 | +0.00287 | 12 | 4 |
 
 ### Does the projection repair transfer to separate students?
 
