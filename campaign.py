@@ -317,6 +317,7 @@ def order_followups(early_layouts, trimmed):
     import rule_fresh
     import rule_match
     import rule_names
+    import rule_null
     import rule_product
     import rule_protect
     import rule_reuse
@@ -1369,6 +1370,16 @@ def order_followups(early_layouts, trimmed):
                                             yield from command_starts.jobs(
                                                 command_starts.CALCULATION
                                             )
+                                            yield rule_null.job()
+                                            for name in rule_switch.NULL:
+                                                yield from state_tools.jobs(
+                                                    "direct", (name,)
+                                                )
+                                                yield independent.pop(
+                                                    "independent-direct-" + name
+                                                )
+                                                yield rule_switch.trial(name)
+                                                yield rule_direct.job(name)
                                             for task in ("direct", "fresh"):
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST

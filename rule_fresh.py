@@ -17,6 +17,7 @@ FILES = (
     work.QUIET,
     "rule-balanced",
     *r.REUSE,
+    *r.NULL,
 )
 
 

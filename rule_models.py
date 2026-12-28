@@ -46,5 +46,11 @@ REUSE = {
     "rule-remeasure-flip": "Remeasured reflection",
     "rule-reuse-flip": "Transferred reflection",
 }
-WORK_FILES = {**PROCESS, **REUSE}
+NULL = {
+    "rule-input-eight": "Input projection rank eight",
+    "rule-reflect-eight": "Input reflection rank eight",
+    "rule-input-four": "Input projection rank four",
+    "rule-reflect-four": "Input reflection rank four",
+}
+WORK_FILES = {**PROCESS, **REUSE, **NULL}
 ALL = {**ADAPTERS, **BALANCE, **PROTECT, **MATCH, **BLEND, **WORK_FILES}

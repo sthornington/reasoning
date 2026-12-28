@@ -307,6 +307,8 @@ def across_families(qs, results):
     if "teacher" not in results or r.BASE not in results:
         return
     matched = {
+        "rule-reflect-eight": "rule-input-eight",
+        "rule-reflect-four": "rule-input-four",
         "rule-remeasure-flip": "rule-remeasure",
         "rule-reuse-flip": "rule-reuse",
         "rule-blend-avg": "rule-blend",
@@ -318,7 +320,7 @@ def across_families(qs, results):
         for key, trial in results.items():
             if key in ("teacher", control) or (control != r.BASE and key not in r.ALL):
                 continue
-            if control == "rule-work-bare" and key not in r.REUSE:
+            if control == "rule-work-bare" and key not in r.REUSE and key not in r.NULL:
                 continue
             if control in matched and matched[control] != key:
                 continue
@@ -434,6 +436,7 @@ def deployments():
 def report():
     if not s.DONE.exists():
         return []
+    import rule_null
     import rule_reuse
     import rule_work
 
@@ -617,4 +620,4 @@ def report():
             *families,
             "",
         ]
-    return lines + rule_work.report() + rule_reuse.report()
+    return lines + rule_work.report() + rule_reuse.report() + rule_null.report()

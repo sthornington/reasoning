@@ -203,14 +203,18 @@ def trial(engine, gg, body, cfg):
     return measure(engine, gg, body, sites, batches, base, parent, params, layers)
 
 
-def measure(engine, gg, body, sites, batches, base, parent, params, layers):
+def measure(
+    engine, gg, body, sites, batches, base, parent, params, layers, *, ranks=None
+):
     import torch
 
     head = engine.model.lm_head
     # Freeze every file before measuring a single replication margin.
     files, loaded = {}, {}
     for k, ps in params.items():
-        files[k], loaded[k] = export(gg, k, sites, ps)
+        files[k], loaded[k] = export(
+            gg, k, sites, ps, rank=RANK if ranks is None else ranks[k]
+        )
     results = {}
     for name, batch, before in zip(PANELS, batches, base, strict=True):
 
@@ -268,7 +272,7 @@ def validate_predictions(values):
         raise ValueError("Changed gradient or energy ranking")
 
 
-def validate(cfg, data, *, methods=r.PROTECT, verify=validate_predictions):
+def validate(cfg, data, *, methods=r.PROTECT, verify=validate_predictions, ranks=None):
     files = data["files"]
     if (
         [v["site"] for v in data["layers"]] != cfg["layers"]
@@ -279,11 +283,12 @@ def validate(cfg, data, *, methods=r.PROTECT, verify=validate_predictions):
         raise ValueError("Missing measurement or export")
     for layer in data["layers"]:
         verify(layer["predicted"])
-    count = RANK * len(cfg["layers"]) * (6144 + dl.HIDDEN)
     for k, v in files.items():
+        rank = RANK if ranks is None else ranks[k]
+        count = rank * len(cfg["layers"]) * (6144 + dl.HIDDEN)
         if (
-            v["rank"] != RANK
-            or v["alpha"] != ALPHA
+            v["rank"] != rank
+            or v["alpha"] * dl.RANK != rank * dl.ALPHA
             or v["adapter_parameters"] != count
             or v["layers"] != cfg["layers"]
             or v["bytes"] != f.path(k).stat().st_size

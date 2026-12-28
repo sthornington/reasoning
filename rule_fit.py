@@ -28,6 +28,8 @@ def path(k):
 
 
 def marker(k):
+    if k in r.NULL:
+        return r.ROOT / "rule-null.json"
     if k in r.REUSE:
         return r.ROOT / "rule-reuse.json"
     if k in r.BLEND:
@@ -260,6 +262,10 @@ def train(engine, body, cfg, records, *, epochs=None):
 
 
 def checked(k):
+    if k in r.NULL:
+        import rule_null
+
+        return rule_null.checked()["files"][k]
     if k in r.REUSE:
         import rule_reuse
 
