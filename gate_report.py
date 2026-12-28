@@ -38,6 +38,7 @@ def report():
     import stream_transfer
     import trajectory_cut
     import trajectory_prompt
+    import work_cross
 
     if not h.DONE.exists():
         return []
@@ -156,6 +157,7 @@ def report():
         + stream_pairing.report()
         + stream_reason.report()
         + stream_stop.report()
+        + work_cross.report()
         + trajectory_cut.report()
         + packed_gain.report()
         + trajectory_prompt.report()

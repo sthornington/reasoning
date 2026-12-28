@@ -35,8 +35,10 @@ def teacher():
     return groups & full["pairs"]
 
 
-def inputs(engine):
-    prompts = [(r.live.DIRECT, q.prompt) for q in questions()]
+def inputs(engine, cases=None, *, signature=TOKENS):
+    prompts = [
+        (r.live.DIRECT, q.prompt) for q in (questions() if cases is None else cases)
+    ]
     text = [
         engine.tok.apply_chat_template(
             [
@@ -52,7 +54,7 @@ def inputs(engine):
     ids = engine.tok(text, add_special_tokens=False).input_ids
     cache = r.cached()
     if (
-        digest(ids) != TOKENS
+        digest(ids) != signature
         or ids != [cache[q] for q in prompts]
         or not engine.thinking
     ):

@@ -289,6 +289,7 @@ def order_followups(early_layouts, trimmed):
     import verdict_language
     import verdict_map
     import work_budget
+    import work_cross
     import work_delta
     import work_mask
     import work_orientation
@@ -716,13 +717,20 @@ def order_followups(early_layouts, trimmed):
                     yield next(deadlines)
                     yield trajectory_prompt.job(24)
                     yield next(partners)
-                    yield from layer_reserve.jobs(packed_gain.keys(24))
+                    scales = iter(layer_reserve.jobs(packed_gain.keys(24)))
+                    yield next(scales)
+                    yield next(scales)
+                    yield work_cross.job("student", 1)
+                    yield from scales
+                    yield work_cross.job("student", 2)
                     # Measure stopping effects on each checkpoint before its repairs.
                     middle_generation = iter(stream_reason.jobs("middle"))
                     yield next(middle_generation)
                     yield next(middle_generation)
+                    yield work_cross.job("middle", 1)
                     # Replicate scale fits after the 2.69B files face autonomous tests.
                     yield from physical_cut(14)
+                    yield work_cross.job("middle", 2)
                     yield from rescale(14)
                     yield from native_generation
                     yield from deadlines
@@ -731,7 +739,9 @@ def order_followups(early_layouts, trimmed):
                     dense_generation = iter(stream_reason.jobs("dense"))
                     yield next(dense_generation)
                     yield next(dense_generation)
+                    yield work_cross.job("dense", 1)
                     yield from layer_reserve.jobs(parcel_fit.ARMS)
+                    yield work_cross.job("dense", 2)
                     yield from middle_generation
                     yield from stream_stop.jobs("middle")
                     yield from work_repeat.trials(parcel_fit.ARMS)
