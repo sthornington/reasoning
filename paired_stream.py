@@ -338,6 +338,20 @@ def recoveries(intact, cut, teacher, candidate):
     ]
 
 
+def shared_recovery(teacher, intact, first_base, second_base, first, second):
+    """Partition teacher wins missed by both baselines, using exact pair identity."""
+    missed = teacher - first_base - second_base
+    repeated = missed & first & second
+    return [
+        len(missed),
+        len(repeated & intact),
+        len(repeated - intact),
+        len((missed & first) - second),
+        len((missed & second) - first),
+        len(missed - first - second),
+    ]
+
+
 def report():
     import layer_reserve as z
 
@@ -429,6 +443,34 @@ def report():
                 "| File | Pairs /112 | Recovered | Beyond both | Lost | Teacher pairs missed /95 | Wins /24 | Teacher wins missed /24 |",
                 "|---|---:|---:|---:|---:|---:|---:|---:|",
                 *results,
+                "",
+            ]
+        )
+    common = []
+    for k in FILES:
+        key = k.replace("stream-cut-", "stream-fold-")
+        if z.marker(k).is_file() and z.marker(key).is_file():
+            common.append(
+                row(
+                    k.split("-")[-1].title(),
+                    *shared_recovery(
+                        teacher[0],
+                        intact[0],
+                        cut[0],
+                        z.checked(z.bridge.BASE)[0],
+                        z.checked(k)[0],
+                        z.checked(key)[0],
+                    ),
+                )
+            )
+    if common:
+        lines.extend(
+            [
+                "Match the same teacher successes across both widths. Start with the pairs the 120B teacher solved and both unadapted cuts missed. Split repeated gains according to whether the intact student also solved the pair. This comparison uses independently fitted weights and the same test items.",
+                "",
+                "| Error target | Missed by both cuts | Both recover intact success | Both exceed intact | 2.69B only | 1.71B only | Still missed by both |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+                *common,
                 "",
             ]
         )

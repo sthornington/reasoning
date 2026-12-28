@@ -84,7 +84,7 @@ def run(folded):
     print(checked(folded))
 
 
-def checked(folded):
+def verified_layers(folded):
     doc = read(marker(folded))
     layers = doc["layers"]
     if (
@@ -106,7 +106,20 @@ def checked(folded):
                     or v**2 > matrix[i][i] * matrix[j][j] * (1 + 1e-8)
                 ):
                     raise ValueError("Bad inner product")
-    return summarize(layers)
+    return layers
+
+
+def checked(folded):
+    return summarize(verified_layers(folded))
+
+
+def stability(layers):
+    if len(layers) < 2:
+        raise ValueError("At least two layers are needed")
+    local = [summarize([v])[3:5] for v in layers]
+    rest = [summarize(layers[:i] + layers[i + 1 :])[3:5] for i in range(len(layers))]
+    a, b = zip(*rest, strict=True)
+    return [sum(x > y for x, y in local), min(a), max(a), min(b), max(b)]
 
 
 def job(folded):
@@ -122,10 +135,13 @@ def job(folded):
 
 
 def report():
-    rows = []
+    rows, controls = [], []
     for folded, label in ((False, "2.69B"), (True, "1.71B")):
         if marker(folded).is_file():
-            rows.append(row(label, *(f"{v:.5f}" for v in checked(folded))))
+            layers = verified_layers(folded)
+            rows.append(row(label, *(f"{v:.5f}" for v in summarize(layers))))
+            count, *bounds = stability(layers)
+            controls.append(row(label, count, *(f"{v:.5f}" for v in bounds)))
     if not rows:
         return []
     return [
@@ -136,6 +152,12 @@ def report():
         "| Width | Average | Change | Full | Average cosine | Change cosine | Relative difference |",
         "|---|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "Count individual layers where the average fit has higher cosine similarity to the full fit. Then omit one layer at a time from the pooled calculation and report the range across all omissions. This checks sensitivity of the measurement to a dominant layer. Model weights and outputs are unchanged.",
+        "",
+        "| Width | Average closer /26 | Average min | Average max | Change min | Change max |",
+        "|---|---:|---:|---:|---:|---:|",
+        *controls,
         "",
     ]
 

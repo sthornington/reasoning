@@ -1,8 +1,8 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 28 at 03:49 UTC-05:00, **layer-reserve-stream-cut-change** was running or queued. The last dispatch had 1391 completed steps, 687 eligible including the current step, and 1555 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 28 at 04:01 UTC-05:00, **layer-reserve-stream-cut-common** was running or queued. The last dispatch had 1402 completed steps, 694 eligible including the current step, and 1556 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
-The last ten-minute check ran on Dec 28 at 03:40 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
+The last ten-minute check ran on Dec 28 at 04:00 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 
 ## Does narrowing preserve previous successes?
 

@@ -649,6 +649,7 @@ def order_followups(early_layouts, trimmed):
                     yield paired_stream.job(folded=True)
                     yield stream_geometry.job(True)
                     folded = tuple(state_native.STREAM)
+                    yield independent.pop("independent-direct-" + state_bridge.BASE)
                     yield from state_tools.jobs("direct", folded)
                     for key in folded:
                         yield independent.pop("independent-direct-" + key)
@@ -662,7 +663,7 @@ def order_followups(early_layouts, trimmed):
                     yield from work_repeat.trials(
                         (*paired_stream.FILES, state_bridge.BASE, *folded)
                     )
-                    for key in (*paired_stream.FILES, *folded):
+                    for key in (*paired_stream.FILES, state_bridge.BASE, *folded):
                         yield independent.pop("independent-deliberating-" + key)
                     for arm in range(1, 4):
                         for width in ("cut", "intact"):
@@ -805,6 +806,8 @@ def order_followups(early_layouts, trimmed):
         yield from runs
         yield control
     for k in (*state_fit.NATIVE, *gate_width.SMALL):
+        if k == state_bridge.BASE:
+            continue
         yield independent.pop("independent-direct-" + k)
     yield from (x for x in amount[3:] if x.key != "amount-teacher")
     repeats = state_protect.REPEAT

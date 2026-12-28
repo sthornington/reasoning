@@ -8,6 +8,7 @@ We can find layers that affect the same decision in two related students. A new 
 
 | Test | What repeated | What remains uncertain |
 |---|---|---|
+| [Reconstruct internal changes across two physical cuts](INQUIRY.md#can-we-recover-the-response-to-a-changed-premise-at-a-smaller-width) | In every one of 26 layers at both 2.69B and 1.71B, the full rank-eight correction was closer to fitting the average error than to fitting the response to a changed premise. Both internal predictions recorded after the 2.69B trial held at 1.71B. | Reading improved from 2 to 11 of 24 at 2.69B and fell from 7 to zero at 1.71B with the full correction. The fits use the same exercises and related students. |
 | [Decide whether to search before generating work](INQUIRY.md#does-the-difference-survive-when-we-match-work-length) | Across two widths, removing the adapted prefix recovered 35 of the same first commands and lost none twice. Immediate commands also had the highest total for complete tool tasks at both widths in the separate stage comparison. | Seven first-command changes went in opposite directions. Our prediction that base work would outperform adapted work at equal length failed at 2.69B. |
 | [Find layers sensitive to where the relevant card appears](reports/cognition.md#does-the-same-site-selection-reduce-the-size-of-the-order-effect-at-both-widths) | Swapping activations at four selected layers reduced the absolute order bias for 12 of 12 exhibits at 3.22B and 11 of 12 at 2.69B. On an independent catalog the figures were 10 and eight. | The first result was exploratory. The [second test](ACTIVATIONS.md#do-the-same-layer-selection-rules-reduce-sensitivity-to-card-order-at-both-widths) used fixed layer choices and the same measurement at both widths. The effect was much smaller at 2.69B. |
 | [Train the weights at those sites](reports/cognition.md#can-a-card-order-intervention-guide-the-weight-edit) | The selection rule chose layers 17, 20, 22 and 24 at 3.22B and 11, 16, 20 and 22 at 2.69B. | Training there increased average absolute order bias from 5.08 to 5.77 at 3.22B and reduced it from 0.57 to 0.46 at 2.69B. Even a small bias can mean two wrong decisions. |
@@ -286,6 +287,33 @@ We measured the error in the narrower student's activations at each layer on 64 
 The first three measurements use 32 other pairs. We measure activation error at the end of the prompt. For the token check the model sees the verified calculation and any initial answer tokens shared by both alternatives. With the calculation removed, **every model including the intact reference failed all 32 pairs** under forced immediate answering. That test cannot identify which model reasons better unaided. The full 768-token trials let each model do its own work.
 
 The final two columns are independent catalog results at 24 tokens per turn. The intact model passed 20 reading controls and 28 tool tasks. Correcting the shared error helped most when evidence was supplied. All three edits needed 3,837,632 bytes on top of the 1,572,387,744-byte cut. The combined deployment is 15.2% smaller than the intact file.
+
+**What actually changed in the weights?** We [compared the effective matrices](reports/cognition.md#are-the-three-weight-corrections-different) after export. At 2.69B their norms were close, ranging from 4.82 to 5.05. The full edit had a cosine similarity of 0.926 with the pair-average edit and 0.013 with the change-only edit. The discrepancy between the sum of the two separate edits and the full edit was 101% of the full edit's norm. Fitting the entire error at rank eight put most of the weight change along the direction found by fitting the average alone.
+
+**Both internal predictions repeated at 1.71B.** We recorded the [replication protocol](ACTIVATIONS.md#will-the-fitted-directions-repeat-at-171b) in commit `a963e8d` before the smaller fit. It uses the same intact reference and questions. The 1.71B file also has changes to its projections and normalization. This comparison tests the procedure on another deployment in the same family. It cannot isolate the effect of parameter count.
+
+| Comparison | 2.69B | 1.71B |
+|---|---:|---:|
+| Similarity of full fit to pair-average fit | 0.926 | 0.925 |
+| Similarity of full fit to change-only fit | 0.013 | 0.006 |
+| Layers closer to pair-average fit | 26/26 | 26/26 |
+| Reduction in change error from fitting the average | 9.2% | 10.8% |
+| Reduction in change error from fitting the change | 0.1% | 1.5% |
+
+Removing any one layer from the similarity calculation kept the pair-average cosine above 0.91 and the change-only cosine below 0.014. This is a check on the measurement. It says nothing about whether we can safely remove that layer. The fits used equal rank but different targets and could differ in how much of each target the rank limit allowed them to capture.
+
+The 1.71B deployment with the adapter occupied 1,065,896,544 bytes, 42.6% less than the intact file. Even with verified calculations supplied, the full fit got the first differing token right on both questions in just one of 32 pairs. The unedited file and both separate fits scored zero pairs. Internal similarity has yet to predict preserved reasoning.
+
+**The reading benefit reversed at 1.71B.** On the same independent catalog with a 24-token command budget, both the pair-average and full edits kept three of ten original tool successes, added none and lost every correct reading decision. The change-only edit retained the same ten tool successes and lost one reading decision. No file at this width solved both comparison directions for any lookup. The 120B teacher completed 20 tool tasks with this short budget and 117 with its longer policy.
+
+| 1.71B deployment | Correct first requests /120 | Complete tool tasks /120 | Reading /24 | Short-budget teacher successes missed /20 |
+|---|---:|---:|---:|---:|
+| Unedited | 23 | 10 | 7 | 17 |
+| Change only | 21 | 10 | 6 | 17 |
+| Pair average | 8 | 3 | 0 | 19 |
+| Both | 7 | 3 | 0 | 19 |
+
+**The first unaided trial ruled out deploying the change-only fit at 2.69B.** In the 768-token trial it recovered five of the 49 lost pairs, solved one other teacher pair that both local baselines missed, and lost seven of the cut's 14 successes. Four losses were grid problems, two involved revised evidence and one was a rule problem. All 13 remaining successes were teacher successes. The edit missed 82 teacher pairs and all 24 game wins. Its GPU buffers were 3,412 MiB and the batched run took 369 seconds, compared with 3,408 MiB and 349 seconds for the unedited cut. The other fits require their own independent trials.
 
 ## Did the reasoning gain repeat on fresh questions?
 

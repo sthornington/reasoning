@@ -10,6 +10,26 @@ import stream_geometry as geometry
 
 
 class Paired(unittest.TestCase):
+    def test_campaign_checks_each_control_before_its_repaired_files(self):
+        import campaign
+
+        jobs = list(campaign.plan())
+        indices = {j.key: i for i, j in enumerate(jobs)}
+        self.assertEqual(len(indices), len(jobs))
+        self.assertEqual(len({j.marker for j in jobs}), len(jobs))
+        for mode in ("direct", "deliberating"):
+            start = "independent-" + mode + "-"
+            for key in s.native.STREAM:
+                self.assertLess(indices[start + s.native.b.BASE], indices[start + key])
+
+    def test_omitting_one_layer_changes_which_correction_aligns(self):
+        average = [[1, 0, 1], [0, 1, 0], [1, 0, 1]]
+        contrast = [[1, 0, 0], [0, 1, 1], [0, 1, 1]]
+        self.assertEqual(
+            geometry.stability([average, contrast]), [1, 0.0, 1.0, 0.0, 1.0]
+        )
+        self.assertRaises(ValueError, geometry.stability, [average])
+
     def test_composed_weights_are_invariant_to_the_factor_basis(self):
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(7283)
@@ -46,6 +66,12 @@ class Paired(unittest.TestCase):
             self.assertIn(s.job(folded=folded).marker, geometry.job(folded).requires)
 
     def test_recovery_categories(self):
+        self.assertEqual(
+            s.shared_recovery(
+                set("abcdefg"), set("abc"), {"a"}, {"b"}, set("acdex"), set("bcdfx")
+            ),
+            [5, 1, 1, 1, 1, 1],
+        )
         self.assertEqual(
             s.recoveries(set("abcd"), set("cde"), set("abdefg"), set("abdfh")),
             [5, 2, 1, 2, 2],

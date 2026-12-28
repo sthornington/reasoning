@@ -5564,6 +5564,12 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, answer sites | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 70.1 |
 | 1.71B, reverse signal | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 69.5 |
 | 1.71B, digit mean | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 286.5 |
+| Cut, paired change | 13 | 82 | 7 | 0 | 24 | 0 | 3,411.53 | 369.2 |
+| Cut, restore request responses | 18 | 77 | 9 | 0 | 24 | 0 | 3,411.53 | 58.8 |
+| Cut, restore average response | 19 | 76 | 9 | 0 | 24 | 0 | 3,411.53 | 63.1 |
+| Cut, protect verdicts | 18 | 77 | 9 | 0 | 24 | 0 | 3,411.53 | 35.4 |
+| Intact, teacher after work | 31 | 65 | 6 | 8 | 16 | 0 | 3,694.36 | 124.6 |
+| Cut, teacher after work | 18 | 77 | 9 | 0 | 24 | 0 | 3,411.53 | 40.1 |
 | Intact, both orders | 29 | 67 | 7 | 8 | 16 | 0 | 3,694.36 | 127.1 |
 | Cut, both orders | 22 | 73 | 9 | 0 | 24 | 0 | 3,411.53 | 34.4 |
 | Refit then cut, both orders | 22 | 73 | 10 | 0 | 24 | 0 | 3,411.53 | 36.8 |
@@ -5604,6 +5610,12 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, answer sites | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 1.71B, reverse signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, digit mean | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| Cut, paired change | 3 | 1 | 4 | 4 | 0 | 0 | 1 |
+| Cut, restore request responses | 0 | 7 | 6 | 5 | 0 | 0 | 0 |
+| Cut, restore average response | 0 | 8 | 6 | 5 | 0 | 0 | 0 |
+| Cut, protect verdicts | 0 | 8 | 6 | 4 | 0 | 0 | 0 |
+| Intact, teacher after work | 6 | 7 | 8 | 9 | 0 | 0 | 1 |
+| Cut, teacher after work | 0 | 8 | 6 | 4 | 0 | 0 | 0 |
 | Intact, both orders | 5 | 7 | 8 | 8 | 0 | 0 | 1 |
 | Cut, both orders | 0 | 10 | 6 | 6 | 0 | 0 | 0 |
 | Refit then cut, both orders | 0 | 11 | 6 | 5 | 0 | 0 | 0 |
@@ -5647,6 +5659,12 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B, answer sites | 1/47 | 0/34 | 14 | 0 |
 | 1.71B, reverse signal | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, digit mean | 0/47 | 1/34 | 14 | 0 |
+| Cut, paired change | 5/47 | 1/34 | 7 | 0 |
+| Cut, restore request responses | 9/47 | 4/34 | 9 | 0 |
+| Cut, restore average response | 10/47 | 4/34 | 9 | 0 |
+| Cut, protect verdicts | 10/47 | 3/34 | 9 | 0 |
+| Intact, teacher after work | 18/47 | 4/34 | 6 | 1 |
+| Cut, teacher after work | 10/47 | 3/34 | 9 | 0 |
 | Intact, both orders | 17/47 | 4/34 | 7 | 1 |
 | Cut, both orders | 12/47 | 5/34 | 9 | 0 |
 | Refit then cut, both orders | 14/47 | 4/34 | 10 | 0 |
@@ -5691,6 +5709,12 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B, answer sites | 23 | 68.5 | 170 | 13 | 41 | 5 |
 | 1.71B, reverse signal | 18 | 68.8 | 155 | 13 | 56 | 0 |
 | 1.71B, digit mean | 25 | 320.0 | 90 | 85 | 49 | 51 |
+| Cut, paired change | 48 | 704.5 | 23 | 197 | 4 | 1 |
+| Cut, restore request responses | 58 | 45.3 | 216 | 5 | 3 | 0 |
+| Cut, restore average response | 58 | 48.4 | 215 | 6 | 3 | 0 |
+| Cut, protect verdicts | 56 | 32.7 | 221 | 2 | 1 | 0 |
+| Intact, teacher after work | 81 | 104.8 | 209 | 15 | 0 | 0 |
+| Cut, teacher after work | 55 | 35.9 | 219 | 4 | 1 | 0 |
 | Intact, both orders | 75 | 117.4 | 205 | 18 | 1 | 0 |
 | Cut, both orders | 62 | 32.0 | 222 | 2 | 0 | 0 |
 | Refit then cut, both orders | 61 | 35.4 | 218 | 2 | 4 | 0 |
@@ -5720,6 +5744,18 @@ The files use the same 768-token policy with the same adapter active throughout,
 | Cut, mapped | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Cut, random sites | Pairs /112 | 20 | 20 | 75 | 46 | 5 | 0 |
 | Cut, random sites | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Cut, paired change | Pairs /112 | 13 | 13 | 82 | 49 | 1 | 0 |
+| Cut, paired change | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Cut, restore request responses | Pairs /112 | 18 | 18 | 77 | 48 | 5 | 0 |
+| Cut, restore request responses | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Cut, restore average response | Pairs /112 | 19 | 19 | 76 | 47 | 5 | 0 |
+| Cut, restore average response | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Cut, protect verdicts | Pairs /112 | 18 | 18 | 77 | 47 | 4 | 0 |
+| Cut, protect verdicts | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Intact, teacher after work | Pairs /112 | 31 | 30 | 65 | 35 | 5 | 0 |
+| Intact, teacher after work | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
+| Cut, teacher after work | Pairs /112 | 18 | 18 | 77 | 47 | 4 | 0 |
+| Cut, teacher after work | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Intact, both orders | Pairs /112 | 29 | 28 | 67 | 37 | 5 | 0 |
 | Intact, both orders | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
 | Cut, both orders | Pairs /112 | 22 | 22 | 73 | 45 | 6 | 0 |
@@ -6010,6 +6046,9 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Quiet, protected | 69 | 25 | 4 | 3 | 8 | 0 | 3,411.53 | 9.19 |
 | 1.71B, trained steps | 8 | 4 | 0 | 9 | 26 | 0 | 2,916.78 | 4.48 |
 | 1.71B, trained answers | 15 | 6 | 0 | 9 | 25 | 1 | 2,916.78 | 4.80 |
+| 1.71B, paired change | 6 | 3 | 0 | 10 | 27 | 0 | 2,916.78 | 4.48 |
+| 1.71B, pair average | 6 | 0 | 0 | 0 | 27 | 3 | 2,916.78 | 3.17 |
+| 1.71B, full residual | 6 | 0 | 0 | 0 | 27 | 3 | 2,916.78 | 3.17 |
 | 1.71B, answer sites | 12 | 5 | 0 | 9 | 26 | 0 | 2,916.78 | 4.57 |
 | 1.71B, reverse signal | 7 | 4 | 0 | 8 | 26 | 0 | 2,916.78 | 4.36 |
 | 1.71B, digit mean | 7 | 1 | 0 | 9 | 27 | 2 | 2,916.78 | 4.72 |
@@ -6030,6 +6069,18 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Intact, preserve lookup | 30 | 9 | 1 | 3 | 20 | 0 | 3,694.36 | 11.71 |
 | Intact, align only | 43 | 18 | 6 | 3 | 16 | 0 | 3,694.36 | 13.74 |
 | Intact, exchanged targets | 0 | 0 | 0 | 9 | 27 | 0 | 3,694.36 | 6.62 |
+| Cut, paired change | 0 | 0 | 0 | 4 | 27 | 0 | 3,411.53 | 3.56 |
+| Cut, pair average | 0 | 0 | 0 | 8 | 27 | 0 | 3,411.53 | 3.66 |
+| Cut, full residual | 0 | 0 | 0 | 7 | 27 | 0 | 3,411.53 | 3.66 |
+| Cut, restore request responses | 46 | 17 | 7 | 4 | 16 | 0 | 3,411.53 | 10.16 |
+| Cut, restore average response | 46 | 17 | 7 | 4 | 16 | 0 | 3,411.53 | 9.99 |
+| Cut, protect verdicts | 45 | 15 | 6 | 4 | 17 | 0 | 3,411.53 | 10.01 |
+| Intact, teacher after work | 48 | 18 | 6 | 8 | 13 | 0 | 3,694.36 | 12.65 |
+| Cut, teacher after work | 49 | 19 | 8 | 1 | 14 | 0 | 3,411.53 | 10.42 |
+| Intact, work-conditioned fit | 46 | 20 | 5 | 17 | 14 | 0 | 3,694.36 | 9.89 |
+| Cut, work-conditioned fit | 34 | 15 | 3 | 12 | 20 | 0 | 3,411.53 | 8.10 |
+| Intact, action fit | 45 | 18 | 5 | 17 | 14 | 0 | 3,694.36 | 10.02 |
+| Cut, action fit | 33 | 17 | 4 | 11 | 19 | 0 | 3,411.53 | 8.58 |
 | Intact, both orders | 44 | 18 | 5 | 17 | 15 | 0 | 3,694.36 | 10.07 |
 | Intact, last only | 27 | 13 | 3 | 17 | 19 | 0 | 3,694.36 | 9.01 |
 | Intact, both orders at random sites | 44 | 29 | 8 | 18 | 14 | 0 | 3,694.36 | 9.59 |
@@ -6093,6 +6144,9 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Quiet, protected | 69 | 0 | 3 | 0 | 0 | 0 |
 | 1.71B, trained steps | 8 | 0 | 8 | 0 | 56 | 0 |
 | 1.71B, trained answers | 15 | 0 | 16 | 0 | 41 | 0 |
+| 1.71B, paired change | 6 | 0 | 13 | 0 | 53 | 0 |
+| 1.71B, pair average | 6 | 0 | 4 | 0 | 62 | 0 |
+| 1.71B, full residual | 6 | 0 | 4 | 0 | 62 | 0 |
 | 1.71B, answer sites | 12 | 0 | 8 | 0 | 52 | 0 |
 | 1.71B, reverse signal | 7 | 0 | 7 | 0 | 58 | 0 |
 | 1.71B, digit mean | 7 | 0 | 0 | 0 | 58 | 7 |
@@ -6113,6 +6167,18 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Intact, preserve lookup | 30 | 0 | 27 | 0 | 15 | 0 |
 | Intact, align only | 43 | 0 | 29 | 0 | 0 | 0 |
 | Intact, exchanged targets | 0 | 0 | 17 | 0 | 55 | 0 |
+| Cut, paired change | 0 | 0 | 0 | 70 | 2 | 0 |
+| Cut, pair average | 0 | 0 | 0 | 68 | 4 | 0 |
+| Cut, full residual | 0 | 0 | 0 | 69 | 3 | 0 |
+| Cut, restore request responses | 46 | 0 | 26 | 0 | 0 | 0 |
+| Cut, restore average response | 46 | 0 | 26 | 0 | 0 | 0 |
+| Cut, protect verdicts | 45 | 0 | 27 | 0 | 0 | 0 |
+| Intact, teacher after work | 48 | 0 | 24 | 0 | 0 | 0 |
+| Cut, teacher after work | 49 | 0 | 23 | 0 | 0 | 0 |
+| Intact, work-conditioned fit | 46 | 0 | 26 | 0 | 0 | 0 |
+| Cut, work-conditioned fit | 34 | 0 | 38 | 0 | 0 | 0 |
+| Intact, action fit | 45 | 1 | 26 | 0 | 0 | 0 |
+| Cut, action fit | 33 | 0 | 39 | 0 | 0 | 0 |
 | Intact, both orders | 44 | 2 | 26 | 0 | 0 | 0 |
 | Intact, last only | 27 | 1 | 44 | 0 | 0 | 0 |
 | Intact, both orders at random sites | 44 | 0 | 28 | 0 | 0 | 0 |
@@ -6167,6 +6233,18 @@ The agent must discover the right catalog entry itself. The measurement is missi
 | Mapped, open | 3 | 1 | 16 | 15 | 5 |
 | Random, protected | 10 | 0 | 16 | 14 | 12 |
 | Quiet, protected | 10 | 0 | 15 | 13 | 12 |
+| Cut, paired change | 0 | 0 | 0 | 0 | 0 |
+| Cut, pair average | 0 | 0 | 0 | 0 | 0 |
+| Cut, full residual | 0 | 0 | 0 | 0 | 0 |
+| Cut, restore request responses | 0 | 2 | 15 | 14 | 3 |
+| Cut, restore average response | 0 | 2 | 15 | 14 | 3 |
+| Cut, protect verdicts | 0 | 2 | 13 | 13 | 2 |
+| Intact, teacher after work | 0 | 0 | 18 | 13 | 5 |
+| Cut, teacher after work | 1 | 2 | 16 | 15 | 4 |
+| Intact, work-conditioned fit | 0 | 3 | 17 | 15 | 5 |
+| Cut, work-conditioned fit | 0 | 6 | 9 | 14 | 1 |
+| Intact, action fit | 0 | 1 | 17 | 13 | 5 |
+| Cut, action fit | 0 | 7 | 10 | 15 | 2 |
 | Intact, both orders | 0 | 2 | 16 | 13 | 5 |
 | Intact, last only | 0 | 2 | 11 | 9 | 4 |
 | Intact, both orders at random sites | 0 | 12 | 17 | 21 | 8 |
@@ -6221,6 +6299,18 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Mapped, open | 3 | 21 | 24 | 4 | 24 | 4 | 1 |
 | Random, protected | 21 | 3 | 24 | 2 | 24 | 2 | 0 |
 | Quiet, protected | 21 | 3 | 24 | 1 | 24 | 1 | 0 |
+| Cut, paired change | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cut, pair average | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cut, full residual | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cut, restore request responses | 0 | 24 | 22 | 8 | 22 | 8 | 2 |
+| Cut, restore average response | 0 | 24 | 22 | 8 | 22 | 8 | 2 |
+| Cut, protect verdicts | 0 | 24 | 21 | 8 | 21 | 8 | 2 |
+| Intact, teacher after work | 0 | 24 | 24 | 0 | 24 | 0 | 0 |
+| Cut, teacher after work | 1 | 23 | 24 | 6 | 24 | 6 | 2 |
+| Intact, work-conditioned fit | 0 | 24 | 22 | 3 | 22 | 3 | 2 |
+| Cut, work-conditioned fit | 0 | 24 | 16 | 12 | 13 | 9 | 4 |
+| Intact, action fit | 0 | 24 | 21 | 1 | 21 | 1 | 0 |
+| Cut, action fit | 0 | 24 | 15 | 10 | 14 | 9 | 5 |
 | Intact, both orders | 0 | 24 | 21 | 2 | 21 | 2 | 1 |
 | Intact, last only | 0 | 24 | 11 | 4 | 11 | 4 | 2 |
 | Intact, both orders at random sites | 0 | 24 | 21 | 18 | 21 | 18 | 10 |
@@ -7974,6 +8064,10 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Mapped, open | 79 | 59 | 42 | 12 | 7 | 0 | 2 | 7 | 3,411.53 | 13.62 |
 | Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | 4 | 11 | 3,411.53 | 12.60 |
 | Quiet, protected | 98 | 52 | 39 | 2 | 10 | 0 | 7 | 14 | 3,411.53 | 13.14 |
+| 1.71B unadapted | 23 | 10 | 10 | 0 | 7 | 0 | 17 | 31 | 2,914.75 | 5.61 |
+| 1.71B, paired change | 21 | 10 | 10 | 0 | 6 | 0 | 17 | 31 | 2,916.78 | 5.64 |
+| 1.71B, pair average | 8 | 3 | 3 | 0 | 0 | 0 | 19 | 34 | 2,916.78 | 3.89 |
+| 1.71B, full residual | 7 | 3 | 3 | 0 | 0 | 0 | 19 | 34 | 2,916.78 | 3.83 |
 | Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | 8 | 16 | 3,694.36 | 12.81 |
 | Cut, paired change | 7 | 1 | 1 | 0 | 3 | 0 | 19 | 34 | 3,411.53 | 8.78 |
 | Cut, pair average | 9 | 3 | 3 | 0 | 9 | 0 | 18 | 32 | 3,411.53 | 7.72 |
@@ -8031,6 +8125,10 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Mapped, open | 0 | 15 | 2 | 17 | 8 | 7 |
 | Random, protected | 8 | 12 | 3 | 14 | 11 | 13 |
 | Quiet, protected | 7 | 11 | 1 | 12 | 8 | 10 |
+| 1.71B unadapted | 0 | 0 | 0 | 10 | 0 | 7 |
+| 1.71B, paired change | 0 | 0 | 0 | 10 | 0 | 6 |
+| 1.71B, pair average | 0 | 0 | 0 | 3 | 0 | 0 |
+| 1.71B, full residual | 0 | 0 | 0 | 3 | 0 | 0 |
 | Intact, lifted | 0 | 5 | 0 | 17 | 11 | 12 |
 | Cut, paired change | 0 | 0 | 0 | 1 | 0 | 3 |
 | Cut, pair average | 0 | 0 | 0 | 3 | 0 | 9 |
@@ -8089,6 +8187,10 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | Mapped, open | 20 / 3 / 39 | 18 / 2 / 24 | 7 / 8 / 0 |
 | Random, protected | 17 / 6 / 41 | 16 / 4 / 32 | 10 / 5 / 3 |
 | Quiet, protected | 15 / 8 / 37 | 13 / 7 / 26 | 8 / 7 / 2 |
+| 1.71B unadapted | 4 / 19 / 6 | 3 / 17 / 7 | 3 / 12 / 4 |
+| 1.71B, paired change | 4 / 19 / 6 | 3 / 17 / 7 | 3 / 12 / 3 |
+| 1.71B, pair average | 1 / 22 / 2 | 1 / 19 / 2 | 0 / 15 / 0 |
+| 1.71B, full residual | 1 / 22 / 2 | 1 / 19 / 2 | 0 / 15 / 0 |
 | Intact, lifted | 13 / 10 / 24 | 12 / 8 / 21 | 7 / 8 / 5 |
 | Cut, paired change | 1 / 22 / 0 | 1 / 19 / 0 | 3 / 12 / 0 |
 | Cut, pair average | 2 / 21 / 1 | 2 / 18 / 1 | 7 / 8 / 2 |
@@ -8147,6 +8249,10 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Mapped, open | 5 / 1 / 0 | 3 / 3 / 0 | 5 / 1 / 0 |
 | Random, protected | 3 / 1 / 2 | 5 / 0 / 1 | 1 / 4 / 1 |
 | Quiet, protected | 4 / 2 / 0 | 6 / 0 / 0 | 4 / 1 / 1 |
+| 1.71B unadapted | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
+| 1.71B, paired change | 6 / 0 / 0 | 6 / 0 / 0 | 4 / 2 / 0 |
+| 1.71B, pair average | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
+| 1.71B, full residual | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
 | Intact, lifted | 5 / 0 / 1 | 4 / 0 / 2 | 3 / 1 / 2 |
 | Cut, paired change | 6 / 0 / 0 | 6 / 0 / 0 | 5 / 0 / 1 |
 | Cut, pair average | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
@@ -8213,6 +8319,9 @@ Match three independent trials on the same exhibit and comparison direction. Wit
 | Cut, paired change | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, pair average | 0 | 1 | 0 | 0 | 0 | 0 |
 | Cut, full residual | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1.71B, paired change | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, pair average | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, full residual | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Did the same decisions change at both widths with 24 tokens?
 
@@ -8764,7 +8873,7 @@ Both orders and random sites compare 3.22B with 2.69B. Worked steps and answers 
 
 ### Can a narrow model recover changes in the residual stream?
 
-The [paired fit](ACTIVATIONS.md#can-we-repair-the-response-to-a-changed-premise-after-cutting-the-model) uses 64 training pairs and the intact model as an intermediate reference. Each weight edit uses the same rank and width. At every layer we regress the error in the pair average, the signed deviation from that average or the full error. Earlier corrections remain active while fitting the next layer.
+The [paired fit](ACTIVATIONS.md#can-we-repair-the-response-to-a-changed-premise-after-cutting-the-model) uses 64 training pairs and the intact model as an intermediate reference. Each fit uses rank eight. At every layer we regress the error in the pair average, the signed deviation from that average or the full error. Earlier corrections remain active while fitting the next layer. Each student uses its own unadapted file as the denominator. Cut denotes 2.69B.
 
 On 32 different pairs, Mean and Change give the error relative to the original cut at the end of the prompt. Lower is better. The errors pool squared differences across all layers and use the square root. Both rows use the same prompt, with differences possible from batching. Immediate closes work at once. Checked supplies a verified calculation. Both supply the common answer prefix. Margin favors the correct token over its counterpart at the first difference. Correct requires it to beat the vocabulary. A pair needs both correct.
 
@@ -8780,6 +8889,14 @@ On 32 different pairs, Mean and Change give the error relative to the original c
 | Cut, pair average | Checked | 0.2428 | 0.9085 | +3.056 | 30 | 14 |
 | Cut, full residual | Immediate | 0.2436 | 0.9113 | +0.198 | 1 | 0 |
 | Cut, full residual | Checked | 0.2436 | 0.9113 | +3.066 | 30 | 14 |
+| 1.71B unadapted | Immediate | 1.0000 | 1.0000 | -0.010 | 1 | 0 |
+| 1.71B unadapted | Checked | 1.0000 | 1.0000 | +0.051 | 1 | 0 |
+| 1.71B, paired change | Immediate | 0.9965 | 0.9851 | -0.001 | 1 | 0 |
+| 1.71B, paired change | Checked | 0.9965 | 0.9851 | +0.145 | 1 | 0 |
+| 1.71B, pair average | Immediate | 0.2596 | 0.8922 | -0.011 | 4 | 0 |
+| 1.71B, pair average | Checked | 0.2596 | 0.8922 | +0.250 | 5 | 0 |
+| 1.71B, full residual | Immediate | 0.2603 | 0.8898 | -0.009 | 3 | 0 |
+| 1.71B, full residual | Checked | 0.2603 | 0.8898 | +0.286 | 6 | 1 |
 
 Storage includes both adapter factors and the deployed base. The intact model includes padded channels in this count. The runtime columns use the independent 112-pair and 24-game trial. GPU buffers cover model, adapter, cache and compute. Batched seconds exclude startup. A dash means the trial has yet to finish.
 
@@ -8787,9 +8904,35 @@ Storage includes both adapter factors and the deployed base. The intact model in
 |---|---:|---:|---:|---:|---:|
 | Intact | 3,244,981,248 | 0 | 1,858,489,248 | 3,689.79 | 365.8 |
 | Cut | 2,692,905,984 | 0 | 1,572,387,744 | 3,407.87 | 348.6 |
-| Cut, paired change | 2,694,822,912 | 3,837,632 | 1,576,225,376 | – | – |
+| Cut, paired change | 2,694,822,912 | 3,837,632 | 1,576,225,376 | 3,411.53 | 369.2 |
 | Cut, pair average | 2,694,822,912 | 3,837,632 | 1,576,225,376 | – | – |
 | Cut, full residual | 2,694,822,912 | 3,837,632 | 1,576,225,376 | – | – |
+| 1.71B unadapted | 1,711,438,848 | 0 | 1,063,762,848 | 2,914.75 | 268.7 |
+| 1.71B, paired change | 1,712,503,808 | 2,133,696 | 1,065,896,544 | – | – |
+| 1.71B, pair average | 1,712,503,808 | 2,133,696 | 1,065,896,544 | – | – |
+| 1.71B, full residual | 1,712,503,808 | 2,133,696 | 1,065,896,544 | – | – |
+
+No calculations or partial answers are supplied in these independent trials. Recovered counts the intact student's successes lost in the cut and restored by the edit. Beyond both counts new teacher successes that neither baseline solved. Lost counts original cut successes the edit missed. At 2.69B the cut lost 49 intact pairs and solved 14 pairs in total. At 1.71B it lost all 61 and solved zero.
+
+| File | Pairs /112 | Recovered | Beyond both | Lost | Teacher pairs missed /95 | Wins /24 | Teacher wins missed /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Cut, paired change | 13 | 5 | 1 | 7 | 82 | 0 | 24 |
+
+### Are the three weight corrections different?
+
+Compare the effective output matrix changes reconstructed from the exported factors. Pool corresponding matrices over all 26 layers. The first three columns are Frobenius norms. The next two show cosine similarity to the full fit. The final column measures how far the sum of the separate fits falls from the full fit, divided by the full norm. Each fit uses its own earlier corrections and has a rank limit. Orthogonality of the two targets on a fixed sample does not imply that the fitted matrices will add.
+
+| Width | Average | Change | Full | Average cosine | Change cosine | Relative difference |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 4.97087 | 4.82203 | 5.04569 | 0.92637 | 0.01285 | 1.01156 |
+| 1.71B | 13.26967 | 11.96794 | 13.49400 | 0.92526 | 0.00595 | 0.96202 |
+
+Count individual layers where the average fit has higher cosine similarity to the full fit. Then omit one layer at a time from the pooled calculation and report the range across all omissions. This checks sensitivity of the measurement to a dominant layer. Model weights and outputs are unchanged.
+
+| Width | Average closer /26 | Average min | Average max | Change min | Change max |
+|---|---:|---:|---:|---:|---:|
+| 2.69B | 26 | 0.92416 | 0.93613 | 0.01084 | 0.01329 |
+| 1.71B | 26 | 0.91972 | 0.93160 | 0.00513 | 0.00647 |
 
 ### Can a fixed-size weight edit recover the decision to search?
 
