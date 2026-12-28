@@ -7,6 +7,8 @@ import layer_trial as t
 import live_reserve as live
 import state_bridge as bridge
 import state_fit as state
+import state_mix as mix
+import state_sites as sites
 from width_study import read
 
 MODE = "reserve"
@@ -27,7 +29,7 @@ ADAPTERS = {
     "lora-low": "LoRA, low",
 }
 STATES = {"state-" + k: v for k, v in state.ARMS.items()}
-EDITS = {**ADAPTERS, **STATES}
+EDITS = {**ADAPTERS, **STATES, **mix.FILES, **sites.FILES}
 FILES = {
     "teacher": "120B teacher",
     t.INTACT: "Intact",
@@ -43,6 +45,10 @@ def marker(k):
         raise ValueError("Unknown allocation")
     if k in bridge.FILES:
         return bridge.ROOT / k / "reserve.json"
+    if k in sites.FILES:
+        return sites.ROOT / k / "reserve.json"
+    if k in mix.FILES:
+        return mix.ROOT / k / "reserve.json"
     if k in STATES:
         return state.marker(k.removeprefix("state-")).with_name("reserve.json")
     if k in EDITS:
@@ -55,6 +61,10 @@ def marker(k):
 def adapter_info(k):
     if k not in EDITS:
         raise ValueError("Unknown adapter")
+    if k in sites.FILES:
+        return sites.path(k), sites.checked()["edits"][k]
+    if k in mix.FILES:
+        return mix.path(k), mix.checked()["edits"][k]
     if k in STATES:
         name = k.removeprefix("state-")
         return state.path(name), state.checked(name)
@@ -118,6 +128,10 @@ def jobs(arms=ARMS):
                 if k == bridge.BASE
                 else (bridge.DONE, marker(bridge.BASE))
             )
+        elif k in sites.FILES:
+            required = (sites.DONE,)
+        elif k in mix.FILES:
+            required = (mix.DONE,)
         elif k in STATES:
             required = (state.marker(k.removeprefix("state-")),)
         elif k in EDITS:

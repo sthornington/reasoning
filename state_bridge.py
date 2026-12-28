@@ -85,17 +85,17 @@ def solve(source, target, role):
     return (a.T * scale).contiguous()
 
 
-def donor(g):
+def donor(g, source=SOURCE, *, device="cuda"):
     import torch
 
-    meta = s.checked(SOURCE)
-    book = g.GGUFReader(str(s.path(SOURCE)))
+    meta = s.checked(source)
+    book = g.GGUFReader(str(s.path(source)))
     if float(book.fields[g.Keys.Adapter.LORA_ALPHA].contents()) != s.d.ALPHA:
         raise ValueError("Scale mismatch")
     weights = {x.name: x.data for x in book.tensors}
     pairs = [
         tuple(
-            torch.from_numpy(weights[s.n.b.f.o.names(i)[2] + end].copy()).cuda()
+            torch.from_numpy(weights[s.n.b.f.o.names(i)[2] + end].copy()).to(device)
             for end in (".lora_a", ".lora_b")
         )
         for i in range(s.n.b.f.N)
@@ -105,7 +105,7 @@ def donor(g):
             a.shape != (s.d.RANK, s.n.b.WIDTH) or b.shape != (s.d.HIDDEN, s.d.RANK)
             for a, b in pairs
         )
-        or checksum(s.path(SOURCE)) != meta["sha256"]
+        or checksum(s.path(source)) != meta["sha256"]
     ):
         raise ValueError("Different donor")
     return pairs

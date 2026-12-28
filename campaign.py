@@ -212,7 +212,10 @@ def order_followups(early_layouts, trimmed):
     import renamed_paths
     import residual_lora
     import state_bridge
+    import state_contrast
     import state_fit
+    import state_mix
+    import state_sites
     import state_tools
     import state_transfer
     import transfer_trial
@@ -315,12 +318,34 @@ def order_followups(early_layouts, trimmed):
     yield state_bridge.job()
     yield from state_tools.jobs("direct", state_bridge.FILES)
     projected = list(layer_reserve.jobs(state_bridge.FILES))
-    yield from projected[:2]
+    yield projected[0]
+    yield state_mix.job()
+    yield from state_tools.jobs("direct", state_mix.FILES)
+    mixes = list(layer_reserve.jobs(state_mix.FILES))
+    transfer_mixes = list(state_transfer.trials(state_mix.FILES))
+    yield mixes[0]
+    yield transfer_mixes[0]
+    yield state_contrast.job()
+    yield state_sites.job()
+    yield from state_tools.jobs("direct", state_sites.FILES)
+    for full, extra in zip(
+        layer_reserve.jobs(state_sites.FILES),
+        state_transfer.trials(state_sites.FILES),
+        strict=True,
+    ):
+        yield full
+        yield extra
+    yield projected[1]
     yield allocation_runs[2]
     yield from fresh[3:]
+    for combined, alternate in zip(mixes[1:], transfer_mixes[1:], strict=True):
+        yield combined
+        yield alternate
     yield from projected[2:]
     yield from state_tools.jobs("deliberating")
     yield from state_tools.jobs("deliberating", state_bridge.FILES)
+    yield from state_tools.jobs("deliberating", state_mix.FILES)
+    yield from state_tools.jobs("deliberating", state_sites.FILES)
     yield catalog.pop("teacher")
     yield from layer_reserve.jobs(layer_reserve.ADAPTERS)
     yield from venue_trial.jobs()

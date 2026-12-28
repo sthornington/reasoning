@@ -15,6 +15,7 @@ INPUTS = ROOT / "inputs.json"
 SEED = 921946
 KINDS = ("inventory", "arrival", "vector", "revision")
 FILES = ("state-steps", "state-answers", z.t.BASE, z.t.INTACT, "teacher")
+ALL = (*FILES, *z.mix.FILES, *z.sites.FILES)
 PINNED = "7b7bf0268594610b4483592ff4da1717a6ff25f3ca6d976d53f552eef887cb98"
 SIZE = 8
 
@@ -134,7 +135,7 @@ def cache():
 
 
 def marker(k):
-    if k not in FILES:
+    if k not in ALL:
         raise ValueError("Unknown transfer subject")
     return ROOT / (k + ".json")
 
@@ -189,7 +190,7 @@ def checked(k):
         != (
             set()
             if k == "teacher"
-            else {"model", "KV", "compute"} | ({"adapter"} if k in z.STATES else set())
+            else {"model", "KV", "compute"} | ({"adapter"} if k in z.EDITS else set())
         )
         or any(not 0 < x < 1e5 for x in data["buffers"].values())
     ):
@@ -207,7 +208,7 @@ def run(k):
     log = marker(k).with_suffix(".log")
     if k != "teacher":
         settings = {"run_log": log, "prompt_ids": cache()[1]}
-        if k in z.STATES:
+        if k in z.EDITS:
             settings.update(
                 model_path=fit.n.b.path(z.t.BASE), adapter=z.adapter_info(k)[0]
             )
@@ -233,7 +234,7 @@ def run(k):
     memory = (
         {}
         if k == "teacher"
-        else budgets(log.read_text(errors="replace"), k, adapter=k in z.STATES)
+        else budgets(log.read_text(errors="replace"), k, adapter=k in z.EDITS)
     )
     data = {"rows": rows, "seconds": seconds, "buffers": memory}
     stats = score(rows)
@@ -252,7 +253,13 @@ def jobs():
         ("./torch-run", "state_transfer.py", "inputs"),
         (live.INPUTS,),
     )
-    for k in FILES:
+    yield from trials(FILES)
+
+
+def trials(arms):
+    from campaign import Work
+
+    for k in arms:
         needs = [INPUTS, z.marker(k)]
         cmd = (
             ("./vllm-run", "memory_watch.py")
@@ -270,7 +277,7 @@ def jobs():
 def report():
     from followups import row
 
-    stats = {k: checked(k) for k in FILES if marker(k).exists()}
+    stats = {k: checked(k) for k in ALL if marker(k).exists()}
     if not stats:
         return []
     lines = [
@@ -281,7 +288,15 @@ def report():
         "| File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | GPU MiB | Seconds |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    for k in ("teacher", z.t.INTACT, z.t.BASE, "state-steps", "state-answers"):
+    for k in (
+        "teacher",
+        z.t.INTACT,
+        z.t.BASE,
+        "state-steps",
+        "state-answers",
+        *z.mix.FILES,
+        *z.sites.FILES,
+    ):
         if k not in stats:
             continue
         out, data = stats[k]
@@ -303,7 +318,7 @@ def report():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=(*FILES, "inputs"))
+    parser.add_argument("key", choices=(*ALL, "inputs"))
     key = parser.parse_args().key
     if key == "inputs":
         inputs()

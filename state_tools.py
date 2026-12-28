@@ -5,6 +5,8 @@ import argparse
 import criterion_trial as trial
 import state_bridge as bridge
 import state_fit as fit
+import state_mix as mix
+import state_sites as sites
 import transfer_trial as task
 from inquiry import write
 from skills_probe import digest
@@ -14,7 +16,8 @@ BASE = fit.n.SOURCE
 INTACT = fit.n.b.SOURCE
 MODE = task.e.pr.MODES
 FILES = {BASE: "Cut", INTACT: "Intact", **fit.ARMS}
-ALL = {**FILES, **bridge.FILES}
+EXPORTS = {**dict.fromkeys(mix.FILES, mix), **dict.fromkeys(sites.FILES, sites)}
+ALL = {**FILES, **bridge.FILES, **mix.FILES, **sites.FILES}
 
 
 def marker(k, mode):
@@ -25,6 +28,11 @@ def marker(k, mode):
 
 def spec(k, mode):
     marker(k, mode)
+    if k in EXPORTS:
+        return {
+            **task.config(BASE, mode),
+            "adapter": EXPORTS[k].checked()["edits"][k]["sha256"],
+        }
     if k in bridge.EDITS:
         return {
             **task.config(bridge.BASE, mode),
@@ -65,7 +73,10 @@ def run(k, mode):
             evaluator=task.evaluate,
             files=(bridge.path(bridge.BASE), bridge.path(k))
             if k in bridge.EDITS
-            else (fit.n.b.path(BASE), fit.path(k)),
+            else (
+                fit.n.b.path(BASE),
+                EXPORTS[k].path(k) if k in EXPORTS else fit.path(k),
+            ),
         )
     else:
         rows, cost = task.e.run_student(
@@ -95,6 +106,8 @@ def jobs(mode, arms=FILES):
         requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
         if k in fit.ARMS:
             requires.extend((fit.marker(k), marker(BASE, mode)))
+        if k in EXPORTS:
+            requires.extend((EXPORTS[k].DONE, marker(BASE, mode)))
         if k in bridge.FILES:
             requires.append(bridge.DONE)
         if k in bridge.EDITS:

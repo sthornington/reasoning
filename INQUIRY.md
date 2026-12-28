@@ -1,6 +1,45 @@
 # Can the student conserve reasoning and tool use?
 
-Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24. The gain disappeared on 72 new games.
+We can trace and redirect specific decisions. We have yet to preserve the teacher's general reasoning. Our latest 2.69B combination solved 23 of 112 reasoning pairs and won zero of 24 games. The 120B teacher solved 95 and won all 24. All 23 student successes were also teacher successes.
+
+## Can we separate noticing an error from deciding to search?
+
+**We found a partial separation in one 2.69B student.** We supplied the first catalog lookup and asked what the model would do next. When the observation belongs to the wrong month it should search again. When the month matches it should answer. In [432 matched prompts](reports/cognition.md#does-a-change-of-wording-move-the-preference-for-another-lookup), we measured both the general preference for search and how much a mismatch increased that preference.
+
+The unadapted cut responded to a mismatch in the wrong direction on average in all six combinations of catalog and wording. Training on worked steps reversed that sign in all six. The worked student still tended to search too often. Merely changing the question sentence raised its average preference for search in each of the three catalogs.
+
+We [replaced the learned update at just one layer](reports/cognition.md#do-individual-layer-effects-repeat-on-the-other-catalogs) with the update from answers-only training. Layer 0 lowered the general preference for search in all six paired groups in each catalog. The average shift ranged from −0.64 to −0.81 log odds across catalogs. Sensitivity to a mismatch dropped by 0.006 to 0.070. Replacing layer 2 weakened sensitivity by 0.205 to 0.640, with a drop in 16 of the 18 groups. Both interventions affected both measures. The layer 22 control shifted the general preference by at most 0.09 on average in any catalog.
+
+| Down-projection update | Search when missing /144 | Answer when supplied /144 | Search when wrong /144 | All three /144 |
+|---|---:|---:|---:|---:|
+| Worked steps | 144 | 56 | 131 | 43 |
+| Replace layer 0 | 144 | 88 | 119 | 63 |
+| Replace layer 2 | 144 | 105 | 86 | 52 |
+| Replace layer 22 | 144 | 52 | 132 | 40 |
+
+The layer 0 edit raised complete triples from 20 to 23, four to 15 and 19 to 25 out of 48 in the three catalogs. The cost was 12 fewer correct requests when the observation was wrong. These are first-token decisions. Each catalog has six pairs of exhibits tested in two directions and two wordings. Catalog A includes selection examples. B and C use the same archived measurements under different names and assignments. The 144 trials share inputs and cannot be counted as 144 independent replications. We [exported all three edits](ACTIVATIONS.md#do-the-three-single-layer-interventions-transfer-to-standalone-inference) for separate tool and reasoning tests.
+
+## Which findings have repeated?
+
+**The biggest activation effect can get smaller as performance improves.** We trained the 3.22B student with either one correction phrase or eight and repeated the comparison with another seed. On [rephrased problems](reports/activations.md#does-training-move-the-signal), using varied wording raised complete pairs from 13 to 30 of 48 and from 10 to 24 of 48. The leading feed-forward block's effect on the answer margin fell from 3.33 to 2.53 logits and from 2.48 to 1.51. This repeated across two seeds on the same evaluation families. It gives us a reason to test behavior separately from the size of a local effect.
+
+**A changed digit and its relevance to a decision appear at different places.** We changed one digit while holding the rest of the prompt fixed, then compared cases where that change should and should not reverse the answer. On [24 new families](reports/activations.md#replication-on-new-cases), swapping just the digit's activation at layer 0 reproduced almost all the effect of swapping the whole feed-forward output. The comparison-specific shifts were +2.72 and +2.79 logits respectively. Positions before the digit gave zero. The direction held with different wording.
+
+An [exploratory follow-up](reports/activations.md#does-the-signal-depend-on-context-at-this-site) kept the receiving comparison fixed and imported the same digit change from a different context. This barely changed the effect at layer 0. At layer 7 attention the effect fell from +2.61 to +0.35 logits. The estimated difference was +2.26 with a family bootstrap interval of +1.49 to +3.10. This suggests that layer 7 already carries information about context. It does not identify where the comparison is first computed.
+
+**We can concentrate one signal without changing the observed choices.** In one attention head we [rotated the value and output weights together](reports/activations.md#can-a-rotation-concentrate-the-signal). On new families the chosen coordinate captured 80.53% of the squared comparison signal, versus 8.73% for the strongest original coordinate and 0.14% for a random one. All 144 first-token choices survived the rotation. Removing the aligned coordinate changed seven choices and reduced complete initial-token pairs from ten to nine of 24. The rotation saved no bytes. This result concerns one head and one task.
+
+**Organization affects what survives compression.** At the same cut size, [sorting 19 layers](INQUIRY.md#what-survived-sorting-and-a-low-rank-repair) raised supported measurement decisions from 68 to 102 of 128 and room decisions from 72 to 90 of 128. It won all 16 measurement groups and 12 of 16 room groups. Every compressed layout failed all 32 missing-evidence questions in each task. Sorting changes both the quantization groups and the choice of channels removed. A [separate game advantage](INQUIRY.md#does-sorting-help-when-the-model-has-time-to-reason) disappeared on 72 new games.
+
+**Activation-guided edits can restore a particular behavior at fixed size.** [Four layers selected on parcel questions](INQUIRY.md#can-we-recover-a-decision-at-the-same-parameter-count) recovered 14 of 24 missing worker assignments in a diagnostic restoration, versus zero for a random placement. Removing those channels from the intact student cost six assignments. Moving capacity to those layers in the exported file gave 20 of 24 versus one for the random move. Neither move recovered any missing trains in 48 attempts. The selected move also lost 11 of 14 earlier reasoning successes. This is a local causal result with a clear transfer failure.
+
+## Did combining the two adapters conserve their successes?
+
+**The two [tool policies](reports/cognition.md#which-evidence-conditions-worked-at-24-tokens) solved almost disjoint sets of tasks.** With 24 tokens per turn, the worked fit solved 17 of 72 and answers only solved 16. They agreed on just two successes. When given an observation for the wrong month, the worked model solved 13 of 24 versus one. When given the right month, the scores reversed to four versus 11. The required catalog lookup remained the same.
+
+We [exchanged six layers of the rank-eight updates](reports/cognition.md#can-we-combine-two-learned-tool-policies-at-fixed-rank) while keeping the exact adapter size. With the first lookup supplied, the selected combination took the right next step in all three evidence conditions for eight of 12 discovery subjects and zero of 12 on the second panel. When it had to use the tools itself, it kept 16 of the parents' 31 distinct wins and added one. A random six-layer choice scored 17, the six least responsive layers scored 18 and the rank-eight mean scored 16. There is no clear advantage to the selected combination.
+
+On [paired reasoning](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate), the combination gained seven and lost six compared with worked steps. Ordering fell from 11 to six of 16 while corrections rose from five to nine. On [fresh problems](reports/cognition.md#do-the-repairs-handle-new-tasks-and-ignore-distractions) it completed five groups of four questions out of 32, up from four. All five were score corrections. The stock, arrival and displacement problems each yielded zero complete groups.
 
 ## Did short calculations help the compressed model?
 
@@ -42,6 +81,8 @@ We measured the correction on 128 held-out positions. Error reduction uses a pre
 The paired fit raised the calculation margin by 0.09 logits over the reversed control. The descriptive 95% interval was +0.06 to +0.11. The immediate-answer interval included zero. Supplying the actual donor correction just at the decision position gave 19 of 32 calculation pairs, the same as exchanging the corrections within each pair. All these tests supply a shared prefix and stop at one token. The standalone reasoning, game and tool tests measure full decisions.
 
 **The short tool guard failed.** The unadapted 1.71B file completed three of 72 tool decisions and nine of 24 reading controls. Both the ordinary and paired projections fell to zero tool decisions and two reading successes. The reversed version completed one of each. GPU buffers rose from 2,914.75 to 2,916.78 MiB. The four deployments took 3.99 to 4.16 seconds for batched model calls, with different numbers of tool calls. No variant completed both comparison directions. The internal reconstruction metric has not predicted useful tool behavior.
+
+**With 768 tokens, the paired projection solved one of 112 reasoning pairs and won no games.** The unadapted 1.71B model solved zero and won none. The only successful pair involved a correction. Neither model closed its own reasoning on any of 224 individual questions. The paired version ended early on 186 and hit the limit on 38, so the controller prompted it to answer on every question. This is a major failure of free generation despite the 97.2% reduction in the adapter's output error.
 
 ## What did the first cut cost with time to think?
 

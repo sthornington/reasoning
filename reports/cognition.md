@@ -5550,6 +5550,9 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Worked steps | 22 | 73 | 9 | 0 | 24 | 0 | 3,411.53 | 46.8 |
 | Answers only | 3 | 94 | 13 | 0 | 24 | 0 | 3,411.53 | 6.3 |
 | Answers, prefixed | 0 | 95 | 14 | 0 | 24 | 0 | 3,411.53 | 6.5 |
+| Selected six | 23 | 72 | 9 | 0 | 24 | 0 | 3,411.53 | 45.6 |
+| 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
+| 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
 | File | Arithmetic /16 | Ordering /16 | Coordinates /16 | Corrections /16 | Logic /16 | Riddles /16 | Grid rule /16 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -5562,6 +5565,9 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Worked steps | 0 | 11 | 6 | 5 | 0 | 0 | 0 |
 | Answers only | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | Answers, prefixed | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Selected six | 1 | 6 | 7 | 9 | 0 | 0 | 0 |
+| 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 ### Which teacher successes did each edit recover?
 
@@ -5577,6 +5583,9 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | Worked steps | 13/47 | 4/34 | 9 | 0 |
 | Answers only | 0/47 | 0/34 | 13 | 2 |
 | Answers, prefixed | 0/47 | 0/34 | 14 | 0 |
+| Selected six | 15/47 | 3/34 | 9 | 0 |
+| 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
+| 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
 ### Did the student finish thinking before the deadline?
 
@@ -5593,6 +5602,9 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Worked steps | 58 | 39.6 | 218 | 3 | 3 | 0 |
 | Answers only | 36 | 4.9 | 224 | 0 | 0 | 0 |
 | Answers, prefixed | 0 | 7.5 | 224 | 0 | 0 | 0 |
+| Selected six | 66 | 42.5 | 211 | 4 | 9 | 0 |
+| 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
+| 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
 ## Can short calculations help after the first cut?
 
@@ -5645,6 +5657,92 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | 1.71B unadapted | 6 | 3 | 0 | 9 | 27 | 0 | 2,914.75 | 4.13 |
 | 1.71B, paired | 0 | 0 | 0 | 2 | 27 | 3 | 2,916.78 | 4.00 |
 | 1.71B, ordinary | 0 | 0 | 0 | 2 | 27 | 3 | 2,916.78 | 3.99 |
+| 1.71B, reversed | 3 | 1 | 0 | 1 | 27 | 2 | 2,916.78 | 4.16 |
+| Selected six | 43 | 17 | 5 | 15 | 16 | 0 | 3,411.53 | 9.08 |
+| Random six | 42 | 17 | 3 | 11 | 18 | 0 | 3,411.53 | 8.55 |
+| Quiet six | 44 | 18 | 5 | 5 | 16 | 0 | 3,411.53 | 9.79 |
+| Rank-eight mean | 46 | 16 | 3 | 16 | 21 | 0 | 3,411.53 | 7.77 |
+
+### Which evidence conditions worked at 24 tokens?
+
+The agent must discover the right catalog entry itself. The measurement is missing, supplied for the right month or supplied for another month. The middle condition needs only the catalog lookup. Both other conditions require a second call. These are complete decisions, including citations. The two parent adapters together solved 31 distinct decisions. Kept counts successes within that union. New counts successes outside it.
+
+| File | Missing /24 | Right month /24 | Other month /24 | Kept | New |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 13 | 0 | 14 | 14 | 13 |
+| Worked steps | 0 | 4 | 13 | 17 | 0 |
+| Answers only | 4 | 11 | 1 | 16 | 0 |
+| Selected six | 0 | 3 | 14 | 16 | 1 |
+| Random six | 0 | 6 | 11 | 17 | 0 |
+| Quiet six | 0 | 3 | 15 | 16 | 2 |
+| Rank-eight mean | 0 | 8 | 8 | 15 | 1 |
+
+## Can we combine two learned tool policies at fixed rank?
+
+We [swapped down-projection updates](ACTIVATIONS.md#can-we-combine-two-adapters-without-increasing-rank) from the answers-only fit into the worked fit, one layer at a time. Six layers were selected using only the discovery margins. The controls use six random layers, the six with the smallest changes or a rank-eight approximation to the mean update across all layers. All files match one parent in bytes. Reloaded factors exactly reproduced the intervention logits on both panels, and undoing each joint edit restored the base logits.
+
+Here we supply the correct catalog call and result. The next token should start another lookup for a missing or mismatched measurement, and an answer for a matching measurement. Counts use the full vocabulary. All three requires the appropriate action in each condition for the same subject. The selection score is the mean log probability of the correct action when considering only lookup and answer. Higher is better. Discovery overlaps training. Replication changes wording and records. Both are development diagnostics.
+
+| File | Layers from answers only | Panel | Missing /12 | Right month /12 | Other month /12 | All three /12 | Score |
+|---|---|---|---:|---:|---:|---:|---:|
+| Worked steps | None | discovery | 12 | 10 | 10 | 8 | -0.418 |
+| Worked steps | None | replication | 12 | 1 | 12 | 1 | -0.430 |
+| Answers only | All | discovery | 12 | 11 | 1 | 0 | -0.769 |
+| Answers only | All | replication | 12 | 6 | 8 | 2 | -0.629 |
+| Selected six | 4, 5, 9, 10, 14, 24 | discovery | 12 | 10 | 10 | 8 | -0.373 |
+| Selected six | 4, 5, 9, 10, 14, 24 | replication | 12 | 0 | 12 | 0 | -0.579 |
+| Random six | 0, 4, 5, 6, 11, 13 | discovery | 12 | 10 | 3 | 1 | -0.626 |
+| Random six | 0, 4, 5, 6, 11, 13 | replication | 12 | 2 | 11 | 1 | -0.417 |
+| Quiet six | 12, 17, 18, 22, 23, 24 | discovery | 12 | 5 | 11 | 4 | -0.416 |
+| Quiet six | 12, 17, 18, 22, 23, 24 | replication | 12 | 0 | 12 | 0 | -0.501 |
+| Rank-eight mean | Blended | discovery | 12 | 10 | 4 | 2 | -0.603 |
+| Rank-eight mean | Blended | replication | 12 | 1 | 12 | 1 | -0.495 |
+
+## Does a change of wording move the preference for another lookup?
+
+We [crossed two phrasings with three catalogs](ACTIVATIONS.md#can-the-student-notice-a-mismatch-yet-still-choose-the-wrong-action) after supplying the correct first lookup. A is the original catalog. B changes evidence and names. C renames and reassigns records from B. Wording I starts with the exhibit. Wording II starts with a question about the exhibit. Both ask the same comparison in both directions. These are development records.
+
+We measure the log odds of starting a lookup versus an answer. Sensitivity is how much the log odds increase when the supplied observation belongs to the other month. Midpoint averages the log odds for a matching and a mismatched observation. A model can prefer a lookup in both cases despite positive sensitivity. Both measurements average the two directions and both exhibits in a pair. Up counts pairs whose midpoint increased from wording I to II. Complete requires the correct first token in all three conditions, including when no observation is supplied. It counts 12 exhibits in two directions separately.
+
+| File | Catalog | Sensitivity I | Sensitivity II | Midpoint I | Midpoint II | Up /6 | Complete I /24 | Complete II /24 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Cut | A | -1.78 | -1.21 | -5.98 | -5.20 | 6 | 0 | 0 |
+| Cut | B | -1.82 | -1.00 | -5.84 | -4.92 | 6 | 0 | 0 |
+| Cut | C | -1.70 | -1.07 | -6.53 | -5.26 | 6 | 0 | 0 |
+| Worked steps | A | +0.98 | +1.55 | -0.35 | +0.47 | 6 | 11 | 9 |
+| Worked steps | B | +0.72 | +0.93 | +0.61 | +1.11 | 5 | 2 | 2 |
+| Worked steps | C | +1.43 | +1.48 | +0.13 | +0.52 | 4 | 11 | 8 |
+| Answers only | A | +0.15 | +0.16 | -1.11 | -0.89 | 4 | 1 | 1 |
+| Answers only | B | +0.09 | +0.10 | -0.80 | -0.47 | 6 | 1 | 3 |
+| Answers only | C | +0.13 | +0.23 | -1.07 | -0.69 | 5 | 5 | 4 |
+| Selected six | A | +1.20 | +1.29 | -0.13 | +0.91 | 6 | 9 | 5 |
+| Selected six | B | +0.53 | +0.63 | +1.20 | +1.65 | 5 | 1 | 0 |
+| Selected six | C | +1.27 | +1.21 | +0.50 | +0.97 | 4 | 4 | 3 |
+| Replace layer 2 | A | +0.78 | +1.18 | -1.60 | -0.41 | 5 | 7 | 12 |
+| Replace layer 2 | B | +0.53 | +0.71 | -0.83 | +0.06 | 6 | 7 | 8 |
+| Replace layer 2 | C | +0.50 | +1.13 | -1.49 | -0.39 | 6 | 4 | 14 |
+| Replace layer 0 | A | +0.99 | +1.49 | -0.98 | -0.18 | 6 | 10 | 13 |
+| Replace layer 0 | B | +0.78 | +0.86 | +0.00 | +0.41 | 5 | 9 | 6 |
+| Replace layer 0 | C | +1.42 | +1.35 | -0.75 | -0.23 | 5 | 14 | 11 |
+| Replace layer 22 | A | +0.91 | +1.48 | -0.27 | +0.56 | 6 | 11 | 7 |
+| Replace layer 22 | B | +0.70 | +0.91 | +0.66 | +1.15 | 5 | 2 | 2 |
+| Replace layer 22 | C | +1.35 | +1.46 | +0.20 | +0.57 | 4 | 10 | 8 |
+
+### Do individual layer effects repeat on the other catalogs?
+
+Each intervention replaces only one down-projection update in the worked fit with the corresponding answers-only update. The first intervention maximized the loss of sensitivity in discovery. The second moved the midpoint furthest among the remaining sites. The third moved both measures least among those left. Differences are relative to the worked fit, averaged over both wordings. The counts show how many of the six paired exhibits move down or up. Catalog A includes the selection examples.
+
+| Intervention | Catalog | Sensitivity change | Decreased /6 | Midpoint change | Increased /6 | Decreased /6 |
+|---|---|---:|---:|---:|---:|---:|
+| Replace layer 2 | A | -0.285 | 5 | -1.068 | 0 | 6 |
+| Replace layer 2 | B | -0.205 | 5 | -1.242 | 0 | 6 |
+| Replace layer 2 | C | -0.640 | 6 | -1.265 | 0 | 6 |
+| Replace layer 0 | A | -0.023 | 5 | -0.640 | 0 | 6 |
+| Replace layer 0 | B | -0.006 | 3 | -0.652 | 0 | 6 |
+| Replace layer 0 | C | -0.070 | 4 | -0.813 | 0 | 6 |
+| Replace layer 22 | A | -0.069 | 6 | +0.085 | 6 | 0 |
+| Replace layer 22 | B | -0.025 | 6 | +0.047 | 6 | 0 |
+| Replace layer 22 | C | -0.046 | 5 | +0.061 | 6 | 0 |
 
 ## Which decisions did the two training methods share?
 
@@ -5668,6 +5766,7 @@ A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wordin
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Worked steps | 32 | 11 | 11 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.8 |
 | Answers only | 27 | 3 | 11 | 0 | – | 0 | 0 | 0 | 0 | 3,411.53 | 3.8 |
+| Selected six | 38 | 14 | 11 | 5 | – | 0 | 0 | 0 | 5 | 3,411.53 | 14.2 |
 
 ## Can an adapter move to a narrower model?
 

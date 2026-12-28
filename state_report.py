@@ -119,8 +119,71 @@ def report():
                 )
             )
         lines.append("")
-    lines += overlap()
+        lines += conditional_routes(teacher, available, limit)
+    lines += composition() + contrast_report() + overlap()
     return lines
+
+
+def conditional_routes(teacher, available, limit):
+    if not fit.NATIVE.keys() <= available.keys():
+        return []
+    parents = set.union(*(available[k][0]["tools"] for k in fit.NATIVE))
+    lines = [
+        f"### Which evidence conditions worked at {limit} tokens?",
+        "",
+        f"The agent must discover the right catalog entry itself. The measurement is missing, supplied for the right month or supplied for another month. The middle condition needs only the catalog lookup. Both other conditions require a second call. These are complete decisions, including citations. The two parent adapters together solved {len(parents)} distinct decisions. Kept counts successes within that union. New counts successes outside it.",
+        "",
+        "| File | Missing /24 | Right month /24 | Other month /24 | Kept | New |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for k, name in {
+        "teacher": "120B teacher",
+        **fit.NATIVE,
+        **tools.mix.FILES,
+        **tools.sites.FILES,
+    }.items():
+        if k != "teacher" and k not in available:
+            continue
+        wins = (teacher if k == "teacher" else available[k][0])["tools"]
+        counts = [sum(c == kind for _, c, _ in wins) for kind in tools.mix.x.CONDITIONS]
+        if sum(counts) != len(wins) or max(counts) > 24:
+            raise ValueError("Unexpected catalog condition")
+        lines.append(row(name, *counts, len(wins & parents), len(wins - parents)))
+    return [*lines, ""]
+
+
+def composition():
+    m = tools.mix
+    if not m.DONE.exists():
+        return []
+    data = m.checked()
+    lines = [
+        "## Can we combine two learned tool policies at fixed rank?",
+        "",
+        "We [swapped down-projection updates](ACTIVATIONS.md#can-we-combine-two-adapters-without-increasing-rank) from the answers-only fit into the worked fit, one layer at a time. Six layers were selected using only the discovery margins. The controls use six random layers, the six with the smallest changes or a rank-eight approximation to the mean update across all layers. All files match one parent in bytes. Reloaded factors exactly reproduced the intervention logits on both panels, and undoing each joint edit restored the base logits.",
+        "",
+        "Here we supply the correct catalog call and result. The next token should start another lookup for a missing or mismatched measurement, and an answer for a matching measurement. Counts use the full vocabulary. All three requires the appropriate action in each condition for the same subject. The selection score is the mean log probability of the correct action when considering only lookup and answer. Higher is better. Discovery overlaps training. Replication changes wording and records. Both are development diagnostics.",
+        "",
+        "| File | Layers from answers only | Panel | Missing /12 | Right month /12 | Other month /12 | All three /12 | Score |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for k, name in {**fit.NATIVE, **m.FILES}.items():
+        layers = {"steps": "None", "answers": "All", m.AVERAGE: "Blended"}.get(k)
+        if layers is None:
+            layers = ", ".join(map(str, data["selection"][k]))
+        for panel in m.x.PANELS:
+            v = data["scores"][k][panel]
+            lines.append(
+                row(
+                    name,
+                    layers,
+                    panel,
+                    *v["right"],
+                    v["all"],
+                    f"{m.merit(v['margin']):.3f}",
+                )
+            )
+    return [*lines, ""]
 
 
 def overlap():
@@ -240,4 +303,101 @@ def transport():
             avg, lo, hi = margin_interval(scores[left], scores[right], j)
             cells.append(f"{avg:+.2f} [{lo:+.2f}, {hi:+.2f}]")
         lines.append(row(names[left] + " minus " + names[right], *cells))
+    return [*lines, ""]
+
+
+def group_effects(first, reverse):
+    import state_contrast as c
+
+    # Questions with opposite comparisons and measurements shared by two exhibits
+    # are one sampling unit. Count them only once.
+    readings = [c.split(obs) for obs in (first, reverse)]
+    groups = []
+    for start in range(0, 12, 2):
+        values = [pair for panel in readings for pair in panel[start : start + 2]]
+        groups.append(tuple(map(mean, zip(*values, strict=True))))
+    return groups
+
+
+def contrast_report():
+    import state_contrast as c
+
+    if not c.DONE.exists():
+        return []
+    records, selected = c.checked()
+    labels = {
+        "cut": "Cut",
+        **fit.NATIVE,
+        c.m.SELECTED: c.m.FILES[c.m.SELECTED],
+        "loss": f"Replace layer {selected['loss']}",
+        "shift": f"Replace layer {selected['shift']}",
+        "quiet": f"Replace layer {selected['quiet']}",
+    }
+    lines = [
+        "## Does a change of wording move the preference for another lookup?",
+        "",
+        "We [crossed two phrasings with three catalogs](ACTIVATIONS.md#can-the-student-notice-a-mismatch-yet-still-choose-the-wrong-action) after supplying the correct first lookup. A is the original catalog. B changes evidence and names. C renames and reassigns records from B. Wording I starts with the exhibit. Wording II starts with a question about the exhibit. Both ask the same comparison in both directions. These are development records.",
+        "",
+        "We measure the log odds of starting a lookup versus an answer. Sensitivity is how much the log odds increase when the supplied observation belongs to the other month. Midpoint averages the log odds for a matching and a mismatched observation. A model can prefer a lookup in both cases despite positive sensitivity. Both measurements average the two directions and both exhibits in a pair. Up counts pairs whose midpoint increased from wording I to II. Complete requires the correct first token in all three conditions, including when no observation is supplied. It counts 12 exhibits in two directions separately.",
+        "",
+        "| File | Catalog | Sensitivity I | Sensitivity II | Midpoint I | Midpoint II | Up /6 | Complete I /24 | Complete II /24 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for key, name in labels.items():
+        for book in c.BOOKS:
+            values = [
+                [records[key][f"{book}-{p}-{i}"] for i in (0, 1)] for p in c.PHRASES
+            ]
+            a, b = [group_effects(*v) for v in values]
+            lines.append(
+                row(
+                    name,
+                    book,
+                    *(
+                        f"{mean(r[col] for r in panel):+.2f}"
+                        for col in (0, 1)
+                        for panel in (a, b)
+                    ),
+                    sum(j[1] > i[1] for i, j in zip(a, b, strict=True)),
+                    *(sum(obs["all"] for obs in v) for v in values),
+                )
+            )
+    lines += [
+        "",
+        "### Do individual layer effects repeat on the other catalogs?",
+        "",
+        "Each intervention replaces only one down-projection update in the worked fit with the corresponding answers-only update. The first intervention maximized the loss of sensitivity in discovery. The second moved the midpoint furthest among the remaining sites. The third moved both measures least among those left. Differences are relative to the worked fit, averaged over both wordings. The counts show how many of the six paired exhibits move down or up. Catalog A includes the selection examples.",
+        "",
+        "| Intervention | Catalog | Sensitivity change | Decreased /6 | Midpoint change | Increased /6 | Decreased /6 |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for key in selected:
+        for book in c.BOOKS:
+
+            def pooled(arm, book=book):
+                panels = [
+                    group_effects(*(records[arm][f"{book}-{p}-{i}"] for i in (0, 1)))
+                    for p in c.PHRASES
+                ]
+                return [
+                    tuple(map(mean, zip(*pair, strict=True)))
+                    for pair in zip(*panels, strict=True)
+                ]
+
+            delta = [
+                (a - c0, b - d)
+                for (a, b), (c0, d) in zip(pooled(key), pooled("steps"), strict=True)
+            ]
+            gap, shift = zip(*delta, strict=True)
+            lines.append(
+                row(
+                    labels[key],
+                    book,
+                    f"{mean(gap):+.3f}",
+                    sum(z < 0 for z in gap),
+                    f"{mean(shift):+.3f}",
+                    sum(z > 0 for z in shift),
+                    sum(z < 0 for z in shift),
+                )
+            )
     return [*lines, ""]
