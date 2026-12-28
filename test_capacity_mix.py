@@ -59,6 +59,14 @@ def matrices(body):
 
 
 class Capacity(unittest.TestCase):
+    def test_matched_successes_exclude_teacher_misses(self):
+        files = {c.BEST: {1, 2, 9}, c.OPPOSITE: {1, 3, 10}}
+        self.assertEqual(
+            list(report.turnover({1, 2, 3, 4}, files)),
+            [(c.FILES[c.BEST], c.FILES[c.OPPOSITE], 4, 1, 1, 1, 1)],
+        )
+        self.assertEqual(list(report.turnover({1, 2}, {c.BEST: set()})), [])
+
     def test_unfitted_groups_partition_the_fixed_layout(self):
         selected = list(range(0, 26, 2))
         wide, narrow = [

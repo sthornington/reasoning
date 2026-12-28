@@ -19,6 +19,33 @@ REFS = {
     m.NARROW: "Narrow 2.08B",
 }
 LABELS = {**REFS, **m.ALL}
+CONTROLS = {
+    joint.JOINT: (joint.BASE, joint.SIGN),
+    lessons.SEQ: (lessons.ALONE, lessons.FIRST, cross.FULL),
+    m.BEST: (m.OPPOSITE, m.LOCAL),
+    cross.FULL: (m.BEST,),
+}
+
+
+def turnover(teacher, models):
+    """Compare identities on the teacher's successes, retaining gains and losses."""
+    for trial, references in CONTROLS.items():
+        if trial not in models:
+            continue
+        after = models[trial] & teacher
+        for control in references:
+            if control not in models:
+                continue
+            before = models[control] & teacher
+            yield (
+                LABELS[trial],
+                LABELS[control],
+                len(teacher),
+                len(before & after),
+                len(after - before),
+                len(before - after),
+                len(teacher - (before | after)),
+            )
 
 
 def compare_errors(own, other):
@@ -246,7 +273,7 @@ def replies():
 
 
 def reasoning():
-    rows, compared, detail = [], [], []
+    rows, compared, detail, games = [], [], [], []
     for panel, bench in {**rec.ua.PANELS, "fresh": c.fresh}.items():
         if not any(c.marker(k, panel).exists() for k in m.ALL):
             continue
@@ -258,6 +285,12 @@ def reasoning():
                 results[k] = c.checked(k, panel)[0]
         t = results["teacher"]
         groups, kept = rec.matched(t, results)
+        games.extend(
+            row(panel.title(), *counts)
+            for counts in turnover(
+                t["wins"], {k: v["wins"] for k, v in results.items()}
+            )
+        )
         for k, v in results.items():
             rows.append(
                 row(
@@ -312,6 +345,18 @@ def reasoning():
         "|---|---|---|---:|---:|---:|---:|---:|---:|---|",
         *compared,
         "",
+        *(
+            [
+                "For games the last four columns partition the teacher's wins into those shared by both students, those gained or lost by the candidate and those missed by both.",
+                "",
+                "| Panel | Candidate | Reference | Teacher wins | Both | Gained | Lost | Neither |",
+                "|---|---|---|---:|---:|---:|---:|---:|",
+                *games,
+                "",
+            ]
+            if games
+            else []
+        ),
         "| Panel | File | Skill | Teacher | Kept | Lost |",
         "|---|---|---|---:|---:|---:|",
         *detail,
@@ -322,7 +367,7 @@ def reasoning():
 def tools():
     from rule_retention import first_actions
 
-    rows, actions = [], []
+    rows, actions, compared = [], [], []
     for mode, limit in c.TOOLS.items():
         if not any(c.marker(k, mode).exists() for k in m.ALL):
             continue
@@ -332,6 +377,12 @@ def tools():
         for key, source, metric in (("first", g.t, "tools"), ("second", g, "minimal")):
             opts = {"keep_reading": True} if key == "first" else {}
             ref = source.checked("teacher", mode, **opts)[0]
+            for field, kind in ((metric, "Search"), ("reading", "Read")):
+                successes = {k: v[0][key][field] for k, v in deployments.items()}
+                compared.extend(
+                    row(limit, key.title(), kind, *counts)
+                    for counts in turnover(ref[field], successes)
+                )
             for k, label in LABELS.items():
                 if k in deployments:
                     scores, doc = deployments[k]
@@ -383,6 +434,18 @@ def tools():
         "|---:|---|---:|---:|---:|---:|---:|---:|",
         *actions,
         "",
+        *(
+            [
+                "For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.",
+                "",
+                "| Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |",
+                "|---:|---|---|---|---|---:|---:|---:|---:|---:|",
+                *compared,
+                "",
+            ]
+            if compared
+            else []
+        ),
     ]
 
 

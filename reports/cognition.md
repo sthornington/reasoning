@@ -14240,6 +14240,25 @@ On each of 24 paired prompts, we measure the first token with the measurement mi
 | Narrow unfitted | Earlier | 7 | 0 | -0.260 | -4.164 |
 | Narrow unfitted | All | 0 | 0 | -1.576 | -6.005 |
 
+### Can channels compensate for each other at 2.39B?
+
+The [uniform deployments](ACTIVATIONS.md#do-channel-interactions-help-the-239b-deployment) each keep 4,864 channels per layer, 2,386,197,504 parameters and 1,413,442,464 bytes. Individual keeps channels with the largest separate contributions. Joint exchanges channels to reduce the combined error from removing them. Scrambled changes signs during selection only. The three files use the original columns without a refit. We verified the packed tensors, readback, intervention and rollback.
+
+Moves counts accepted exchanges across 26 layers. Changed counts new survivors relative to Individual. Fit reduction measures the decrease in squared calibration error with the true signs. Local measures relative output error on separate prompts at the original layer inputs. Premise measures error in the final response to a changed premise relative to the intact 3.22B model. Lower errors are better. The two measurements show the effect of re-encoding the down projections.
+
+| File | Moves | Changed | Fit reduction | Local before | Local packed | Premise before | Premise packed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Uniform individual | 0 | 0 | +0.00% | 0.3755 | 0.3829 | 1.4138 | 1.3877 |
+| Uniform joint | 6655 | 6640 | +13.00% | 0.3741 | 0.3818 | 1.4027 | 1.4272 |
+| Uniform scrambled | 6656 | 6635 | -6.59% | 0.3840 | 0.3910 | 1.3917 | 1.3883 |
+
+Joint wins a pair when its packed premise error is lower than that of the control. The intervals resample pairs within each skill and difficulty group. The primary comparison uses complete answers in the reasoning panels below.
+
+| Control | Wins /32 | Reduction | 95% interval |
+|---|---:|---:|---:|
+| Uniform individual | 13 | -2.84% | -7.83% to +1.73% |
+| Uniform scrambled | 16 | -2.80% | -6.08% to +0.30% |
+
 ### Can the smaller physical files still use tools?
 
 Search requires a correct final decision and the shortest sufficient set of MCP requests. Read supplies the evidence. The first and second catalogs contain 72 and 120 searches, plus 24 reading cases each. The local server replays the same frozen evidence for all models. Batched time covers both types of question within a catalog and excludes loading. Resource columns here cover the new deployments.
@@ -14266,6 +14285,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Wide unfitted | Read | 12 | 18 | 12 | 6 | 3.1 | 3,256.3 |
 | 24 | First | Narrow unfitted | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
 | 24 | First | Narrow unfitted | Read | 13 | 18 | 13 | 5 | 3.1 | 3,256.3 |
+| 24 | First | Uniform individual | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Uniform individual | Read | 14 | 18 | 14 | 4 | 3.2 | 3,251.2 |
+| 24 | First | Uniform joint | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Uniform joint | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
+| 24 | First | Uniform scrambled | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Uniform scrambled | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
 | 24 | Second | 120B teacher | Search | 20 | 20 | 20 | 0 | – | – |
 | 24 | Second | 120B teacher | Read | 15 | 15 | 15 | 0 | – | – |
 | 24 | Second | Intact 3.22B | Search | 28 | 20 | 10 | 10 | – | – |
@@ -14286,6 +14311,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Wide unfitted | Read | 9 | 15 | 8 | 7 | 3.9 | 3,256.3 |
 | 24 | Second | Narrow unfitted | Search | 0 | 20 | 0 | 20 | 4.9 | 3,256.3 |
 | 24 | Second | Narrow unfitted | Read | 12 | 15 | 11 | 4 | 4.9 | 3,256.3 |
+| 24 | Second | Uniform individual | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Uniform individual | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Uniform joint | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Uniform joint | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Uniform scrambled | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Uniform scrambled | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
 
 The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the wrong card or with all evidence supplied.
 
@@ -14297,6 +14328,34 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | No refit | 0 | 0 | 6 | 18 | 0 | 0 |
 | 24 | Wide unfitted | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Narrow unfitted | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Uniform individual | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Uniform joint | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Uniform scrambled | 0 | 0 | 24 | 0 | 0 | 0 |
+
+For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
+
+| Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
+|---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | Uniform joint | Uniform individual | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Uniform joint | Uniform scrambled | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | Uniform joint | Uniform individual | 18 | 11 | 0 | 3 | 4 |
+| 24 | First | Read | Uniform joint | Uniform scrambled | 18 | 11 | 0 | 0 | 7 |
+| 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
+| 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
+| 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | Uniform joint | Uniform individual | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Uniform joint | Uniform scrambled | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | Uniform joint | Uniform individual | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Uniform joint | Uniform scrambled | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Selected | Opposite | 15 | 7 | 3 | 2 | 3 |
+| 24 | Second | Read | Selected | Local change | 15 | 10 | 0 | 3 | 2 |
+| 24 | Second | Read | No refit | Selected | 15 | 8 | 3 | 2 | 2 |
 
 ### Does the projection repair transfer to separate students?
 

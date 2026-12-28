@@ -325,6 +325,22 @@ The [position intervention](reports/cognition.md#do-the-refitted-down-projection
 
 At 2.08B, keeping the original down columns also produced zero short searches and no correct reading controls. On [32 premise pairs](reports/cognition.md#does-a-better-response-to-the-premise-predict-which-answers-survive) with 768 tokens, the 2.08B file retained two of 31 teacher successes versus one with the refit. The 2.69B file without refitting retained 17. These tests rule out the refit as the sole cause of the losses.
 
+### Did optimizing channel interactions help at the same size?
+
+**Most of the gain in fitting the activations disappeared on separate prompts.** We built three [uniform student files](reports/cognition.md#can-channels-compensate-for-each-other-at-239b) with 4,864 channels at every layer. Each contains 2,386,197,504 parameters in 1,413,442,464 bytes. None uses an adapter or a projection refit.
+
+Individual selection keeps the channels with the largest separate effects. Joint selection starts there, then exchanges channels when their combined removal does less damage. The control scrambles the signs used to predict that damage and exports the real unmodified signs. Each file preserves the original order of its surviving channels.
+
+| File | Channels replaced | Squared calibration error reduction | Squared local error reduction on separate prompts after packing | Final premise error |
+|---|---:|---:|---:|---:|
+| Individual | 0 | – | – | 1.3877 |
+| Joint | 6,640 | 13.00% | 0.58% | 1.4272 |
+| Scrambled | 6,635 | −6.59% | −4.23% | 1.3883 |
+
+On 32 separate premise pairs, the joint file preserved the intact model's final response better than individual selection on 13 pairs and worse on 19. Aggregate error rose by 2.84%. The paired 95% interval ranged from 1.73% better to 7.83% worse. The development and fresh reasoning panels will test whether the choice actually preserves more teacher decisions.
+
+All three uniform files answered immediately on every episode at 24 tokens per turn. Each completed zero of 192 searches. When supplied with the evidence, Individual answered 14 of 24 correctly on the first catalog, versus 11 each for Joint and Scrambled. All three answered 11 of 24 correctly on the second catalog. The [next comparison](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses complete verified teacher replies to choose layer widths.
+
 ### Can we move the older student's search skill to the four-layer file?
 
 **Reconstructing the missing weights improved the internal fit and lost more of the teacher's searches.** The [adapter transfer](reports/cognition.md#can-a-tool-adapter-work-after-changing-which-channels-survive) uses a tool update learned from verified 120B actions on an earlier 2.69B student. The two students share 123,882 of 159,744 feed-forward channels. Both have the same parent. The first transfer copied only the shared columns. The second estimated what the missing columns contributed on 2,176 calibration positions. Each added 3,837,632 bytes.
