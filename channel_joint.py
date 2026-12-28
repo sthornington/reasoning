@@ -158,9 +158,13 @@ def select(engine, original, cfg):
     return {k: torch.stack(v) for k, v in indices.items()}, checks
 
 
-def deploy(engine, gg, cfg):
+def deploy(engine, gg, cfg, *, destinations=None):
     import channel_deploy
 
+    if destinations is None:
+        destinations = {k: m.path(k) for k in m.UNIFORM}
+    if set(destinations) != set(m.UNIFORM) or len(set(destinations.values())) != 3:
+        raise ValueError("Expected three separate destinations")
     original = t.core.remember(engine)
     indices, checks = select(engine, original, cfg)
     # Freeze the cut before accessing the comparison pairs.
@@ -177,13 +181,13 @@ def deploy(engine, gg, cfg):
         ]
         before = d.forward(engine, batch, intact, edit, keep)
         sha, decoded = channel_deploy.write_compact(
-            gg, parent, cfg, m.path(k), keep, edit, b.f.PAD, cfg["width"]
+            gg, parent, cfg, destinations[k], keep, edit, b.f.PAD, cfg["width"]
         )
         after = d.forward(engine, batch, intact, decoded, keep, check=True)
         files[k] = {
             "sha256": sha,
             "widths": [cfg["width"]] * m.COUNT,
-            "bytes": m.path(k).stat().st_size,
+            "bytes": destinations[k].stat().st_size,
             "parameters": cfg["parameters"],
             "indices": keep.tolist(),
             "layers": checks[k],
@@ -212,7 +216,14 @@ def replay(base, steps, active):
     return sorted(chosen)
 
 
-def validate(data, cfg):
+def validate(data, cfg, *, paths=None):
+    width = cfg["width"]
+    if paths is None:
+        if width != WIDTH:
+            raise ValueError("Unexpected uniform width")
+        paths = {k: m.path(k) for k in m.UNIFORM}
+    if width not in (WIDTH, b.WIDTH) or set(paths) != set(m.UNIFORM):
+        raise ValueError("Unknown transfer width or missing files")
     files = data["files"]
     if set(files) != set(m.UNIFORM) or len(
         {v["sha256"] for v in files.values()}
@@ -224,18 +235,20 @@ def validate(data, cfg):
     for k, meta in files.items():
         if (
             meta["bytes"] != cfg["bytes"]
-            or m.path(k).stat().st_size != cfg["bytes"]
+            or paths[k].stat().st_size != cfg["bytes"]
             or len(meta["sha256"]) != 64
             or meta["parameters"] != cfg["parameters"]
-            or meta["widths"] != [WIDTH] * m.COUNT
+            or meta["widths"] != [width] * m.COUNT
         ):
             raise ValueError("Unmatched deployment budget")
-        d.validate_indices(meta["indices"], WIDTH, cfg["active"], m.COUNT)
+        d.validate_indices(meta["indices"], width, cfg["active"], m.COUNT)
         if k == BASE:
             for small, medium, large in zip(
                 ranked[14], meta["indices"], ranked[24], strict=True
             ):
-                if not set(small) < set(medium) < set(large):
+                if not (set(small) < set(medium) <= set(large)) or (
+                    width == b.WIDTH and medium != large
+                ):
                     raise ValueError("Individual ranking changed")
         for base, ref, ids, layer, local in zip(
             files[BASE]["indices"],

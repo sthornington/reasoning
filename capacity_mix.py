@@ -57,7 +57,21 @@ GAIN = {
     "gain-common": "Common gain",
     "gain-shuffled": "Shuffled gain",
 }
-ALL = {**FILES, **RAW, **UNIFORM, **LESSON, **LEVELS, **PREFIX, **MATCH, **GAIN}
+WIDE_JOINT = {
+    "wide-joint": "Joint 2.69B",
+    "wide-sign": "Scrambled 2.69B",
+}
+ALL = {
+    **FILES,
+    **RAW,
+    **UNIFORM,
+    **LESSON,
+    **LEVELS,
+    **PREFIX,
+    **MATCH,
+    **GAIN,
+    **WIDE_JOINT,
+}
 COUNT = 26
 
 

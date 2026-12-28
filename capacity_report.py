@@ -10,6 +10,8 @@ import capacity_lessons as lessons
 import capacity_live as c
 import capacity_prefix as prefix
 import channel_joint as joint
+import channel_wide as wide
+import evidence_gain as eg
 import evidence_match_report
 import evidence_weight as ew
 import reconstruction_report as rec
@@ -26,6 +28,11 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    wide.JOINT: (cross.HI, wide.SIGN, c.z.t.INTACT),
+    wide.SIGN: (cross.HI,),
+    eg.TARGET: (eg.PARENT, eg.COMMON, eg.SHUFFLED, ew.SOURCE, codes.BASE),
+    eg.COMMON: (eg.PARENT, eg.SHUFFLED, ew.SOURCE, codes.BASE),
+    eg.SHUFFLED: (eg.PARENT, ew.SOURCE, codes.BASE),
     ew.CONTRAST: (ew.SOURCE, ew.PLAIN, ew.QUIET),
     ew.PLAIN: (ew.SOURCE,),
     ew.QUIET: (ew.SOURCE,),
@@ -178,7 +185,14 @@ def projections():
 def interactions():
     if not joint.DONE.exists():
         return []
-    data = joint.checked()
+    rows = channel_tables(joint.checked(), m.UNIFORM)
+    if wide.DONE.exists():
+        labels = {k: LABELS[v] for k, v in wide.ROLES.items()}
+        rows.extend(channel_tables(wide.checked(), labels, larger=True))
+    return rows
+
+
+def channel_tables(data, labels, *, larger=False):
     files = data["files"]
     base = files[joint.BASE]
 
@@ -196,7 +210,7 @@ def interactions():
         local = [sum(v) for v in zip(*item["local"], strict=True)]
         rows.append(
             row(
-                LABELS[k],
+                labels[k],
                 moves,
                 changed,
                 f"{1 - total(item) / total(base):+.2%}",
@@ -210,15 +224,28 @@ def interactions():
         if k != joint.JOINT:
             comparisons.append(
                 row(
-                    LABELS[k],
+                    labels[k],
                     *compare_errors(files[joint.JOINT]["losses"], item["losses"]),
                 )
             )
+    title = "Can channels compensate for each other at 2.39B?"
+    link = "do-channel-interactions-help-the-239b-deployment"
+    if larger:
+        title = "Does joint channel selection transfer to 2.69B?"
+        link = "does-joint-channel-selection-repeat-at-269b"
     return [
-        "### Can channels compensate for each other at 2.39B?",
+        "### " + title,
         "",
-        f"The [uniform deployments](ACTIVATIONS.md#do-channel-interactions-help-the-239b-deployment) each keep 4,864 channels per layer, {base['parameters']:,} parameters and {base['bytes']:,} bytes. Individual keeps channels with the largest separate contributions. Joint exchanges channels to reduce the combined error from removing them. Scrambled changes signs during selection only. The three files use the original columns without a refit. We verified the packed tensors, readback, intervention and rollback.",
+        f"The [uniform deployments](ACTIVATIONS.md#{link}) each keep {base['widths'][0]:,} channels per layer, {base['parameters']:,} parameters and {base['bytes']:,} bytes. Individual keeps channels with the largest separate contributions. Joint exchanges channels to reduce the combined error from removing them. Scrambled changes signs during selection only. The three files use the original columns without a refit. We verified the packed tensors, readback, intervention and rollback.",
         "",
+        *(
+            [
+                "The rebuilt individual control matched the earlier unfitted 2.69B file byte for byte. We used the same calibration examples, exchange limit and search procedure at both widths.",
+                "",
+            ]
+            if larger
+            else []
+        ),
         "Moves counts accepted exchanges across 26 layers. Changed counts new survivors relative to Individual. Fit reduction measures the decrease in squared calibration error with the true signs. Local measures relative output error on separate prompts at the original layer inputs. Premise measures error in the final response to a changed premise relative to the intact 3.22B model. Lower errors are better. The two measurements show the effect of re-encoding the down projections.",
         "",
         "| File | Moves | Changed | Fit reduction | Local before | Local packed | Premise before | Premise packed |",
@@ -831,11 +858,22 @@ def reasoning():
                 codes.CHOSEN,
                 prefix.PREFIX,
                 ew.CONTRAST,
+                eg.TARGET,
+                eg.COMMON,
+                wide.JOINT,
             ):
                 if k in ("teacher", leader) or leader not in results:
                     continue
                 if (
-                    leader in (joint.BASE, prefix.PREFIX, ew.CONTRAST)
+                    leader
+                    in (
+                        joint.BASE,
+                        prefix.PREFIX,
+                        ew.CONTRAST,
+                        eg.TARGET,
+                        eg.COMMON,
+                        wide.JOINT,
+                    )
                     and k not in CONTROLS[leader]
                 ):
                     continue
@@ -1009,7 +1047,7 @@ def tools():
             required = {q["condition"]: q["need"] for q in panel}
             if key == "second":
                 histories = [("teacher", target, log["rows"])]
-                for trial in (codes.BASE, *m.LEVELS, *m.PREFIX, *m.MATCH):
+                for trial in (codes.BASE, *m.LEVELS, *m.PREFIX, *m.MATCH, *m.GAIN):
                     if trial in deployments:
                         scores, doc = deployments[trial]
                         events = doc[key]["rows"]
@@ -1039,6 +1077,10 @@ def tools():
             ref = source.checked("teacher", mode, **opts)[0]
             for field, kind in ((metric, "Search"), ("reading", "Read")):
                 successes = {k: v[0][key][field] for k, v in deployments.items()}
+                if wide.JOINT in deployments and source.marker(cross.HI, mode).exists():
+                    successes[cross.HI] = source.checked(cross.HI, mode, **opts)[0][
+                        field
+                    ]
                 compared.extend(
                     row(limit, key.title(), kind, *counts)
                     for counts in turnover(ref[field], successes)
@@ -1062,7 +1104,13 @@ def tools():
                     seconds = memory = "–"
                 else:
                     continue
-                if k == "teacher" or k in (codes.BASE, *m.LEVELS, *m.PREFIX, *m.MATCH):
+                if k == "teacher" or k in (
+                    codes.BASE,
+                    *m.LEVELS,
+                    *m.PREFIX,
+                    *m.MATCH,
+                    *m.GAIN,
+                ):
                     paired.append(
                         row(
                             limit,

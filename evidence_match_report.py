@@ -2,6 +2,7 @@
 
 from statistics import mean
 
+import evidence_gain as gain
 import evidence_match as e
 import evidence_match_live as live
 import evidence_weight as w
@@ -54,9 +55,51 @@ def edits(data):
     ]
 
 
+def gains(data):
+    rows = []
+    shift = data["offset"]
+    for k in (gain.PARENT, None, *w.m.GAIN):
+        count, size = data["edits"].get(k, (0, 0))
+        label = w.m.ALL[k] if k else "Offset only"
+        for split, values in zip(
+            ("Fit", "Check"), data["margins"][k or gain.PARENT], strict=True
+        ):
+            correction = 0 if k else shift
+            gaps = [v + correction for v in values[: gain.N]]
+            a, b, c = gain.calls(gaps)
+            mean_gap = mean(gaps)
+            delta = mean(v if i % 4 in (1, 2) else -v for i, v in enumerate(gaps))
+            rows.append(
+                row(
+                    label,
+                    split,
+                    count,
+                    f"{size:.2%}",
+                    f"{mean_gap:+.3f}",
+                    f"{delta:+.3f}",
+                    a,
+                    b,
+                    c,
+                    sum(v + correction < 0 for v in values[60:72]),
+                )
+            )
+    return [
+        "### Can the last normalization recover evidence matching?",
+        "",
+        "We [changed only the final normalization gains](ACTIVATIONS.md#can-the-last-normalization-correct-a-tendency-to-search-too-often) of Record replies. Each file keeps the original parameter count and byte size. The three fits use the same activations, controls and regularization. Conditional gain targets a web call only when the record is unrelated. Common gain requests the same change for all 48 crossed prompts. Shuffled gain randomly reassigns the conditional changes among those prompts.",
+        "",
+        f"We compare only WEB with the higher of YES and NO. Mean is the average web advantage. Contrast is half the difference in that advantage between mismatches and matches. Offset only adds {shift:+.3f} to WEB without modifying any weights, chosen on the fit prompts. Four requires the right action type in all four cases. Stop checks if a verdict beats WEB after a successful lookup. These measures exclude competing tokens and cannot establish a correct verdict or command. RMS gives the root mean square relative change to the 3,072 gains.",
+        "",
+        "| File | Group | Gains changed | RMS | Mean | Contrast | Verdict /24 | Web /24 | Four /12 | Stop /12 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def responses():
     rows = []
-    for k in w.FREE:
+    for k in live.ALL:
         if live.marker(k).exists():
             for label, v in zip(("Fit", "Check"), live.checked(k), strict=True):
                 rows.append(
@@ -101,5 +144,6 @@ def report():
         *exchanges(data),
         "",
         *(edits(w.checked()) if w.DONE.exists() else []),
+        *(gains(gain.checked()) if gain.DONE.exists() else []),
         *responses(),
     ]

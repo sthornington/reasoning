@@ -211,6 +211,7 @@ def order_followups(early_layouts, trimmed):
     import card_parity
     import channel_joint
     import channel_policy
+    import channel_wide
     import choice_response
     import command_margin
     import command_starts
@@ -1299,7 +1300,25 @@ def order_followups(early_layouts, trimmed):
                                                 "direct", capacity_mix.GAIN
                                             )
                                             yield from evidence_match_live.jobs()
+                                            yield channel_wide.job()
+                                            yield from capacity_live.jobs(
+                                                "direct", capacity_mix.WIDE_JOINT
+                                            )
                                             yield from capacity_native.jobs()
+                                            individual = fresh_rank.marker(
+                                                capacity_cross.HI
+                                            )
+                                            yield next(
+                                                j
+                                                for j in replication
+                                                if j.marker == individual
+                                            )
+                                            yield from capacity_live.jobs(
+                                                "fresh", capacity_mix.WIDE_JOINT
+                                            )
+                                            yield from capacity_live.jobs(
+                                                "repeat", capacity_mix.WIDE_JOINT
+                                            )
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.MATCH
                                             )
@@ -1349,6 +1368,9 @@ def order_followups(early_layouts, trimmed):
                                     )
                                     yield from capacity_live.jobs(
                                         "main", capacity_mix.GAIN
+                                    )
+                                    yield from capacity_live.jobs(
+                                        "main", capacity_mix.WIDE_JOINT
                                     )
                                     yield from capacity_live.jobs("main")
                                     for panel in ("repeat", "main"):
@@ -1404,7 +1426,9 @@ def order_followups(early_layouts, trimmed):
                                 yield from ranked_tools(name)
                             yield from ranked_file(fixed)
                             yield from ranked_file(repeated)
-                            yield from replication[5:]
+                            yield from (
+                                j for j in replication[5:] if j.marker != individual
+                            )
                             yield from layer_reserve.jobs(restore_web.FILES[:-1])
                             yield from work_repeat.trials(restore_web.FILES[:-1])
                             yield from layer_reserve.jobs(continue_command.FILES)

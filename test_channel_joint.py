@@ -9,6 +9,7 @@ import torch
 import campaign
 import capacity_live as live
 import channel_joint as j
+import channel_wide as wide
 
 
 class ChannelInteractions(unittest.TestCase):
@@ -75,12 +76,29 @@ class ChannelInteractions(unittest.TestCase):
                 if mode != "direct":
                     self.assertIn(job.marker.with_name("direct.json"), job.requires)
 
+    def test_wide_reference_is_never_a_new_destination(self):
+        plan = list(campaign.plan())
+        paths = wide.paths()
+        self.assertEqual(len(set(paths.values())), 3)
+        self.assertEqual(paths[j.BASE], j.t.path(wide.cross.HI))
+        self.assertNotIn(paths[j.BASE], {j.m.path(k) for k in j.m.ALL})
+        self.assertEqual(set(wide.ROLES), set(j.m.UNIFORM))
+        self.assertLess(plan.index(j.job()), plan.index(wide.job()))
+        self.assertEqual(
+            [v.marker for v in plan].count(live.fresh.marker(wide.cross.HI)), 1
+        )
+        for task in live.PANELS:
+            for job in live.jobs(task, j.m.WIDE_JOINT):
+                self.assertEqual(plan.count(job), 1)
+                self.assertIn(wide.DONE, job.requires)
+                self.assertGreater(plan.index(job), plan.index(wide.job()))
+
     def test_frozen_panel_shares_the_teacher_and_no_training_labels(self):
         jobs = list(campaign.plan())
         teacher = live.fresh.marker("teacher")
         markers = [job.marker for job in jobs]
         trials = list(live.jobs("fresh", j.m.ALL))
-        self.assertEqual(len(trials), 24)
+        self.assertEqual(len(trials), 26)
         self.assertEqual(
             {trial.marker for trial in trials},
             {live.marker(key, "fresh") for key in j.m.ALL},
