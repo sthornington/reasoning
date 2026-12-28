@@ -78,14 +78,31 @@ class TestIndependent(unittest.TestCase):
             key: set()
             for key in ("first", "correct", "minimal", "pairs", "reading", "whole")
         }
+
+        def empty_replay(path):
+            panel = u.panel() if path is ff.return_value else u.t.task.panel()
+            rows = [{"uid": q["uid"], "actions": [["cutoff", "", 24]]} for q in panel]
+            return {"data": {"rows": rows}}
+
         with (
             patch.object(u, "marker") as ff,
             patch.object(u, "checked", return_value=(result, {})),
+            patch.object(
+                gate_report.card_order_report, "read", side_effect=empty_replay
+            ),
+            patch(
+                "work_mask.checked",
+                return_value={k: {"removed": 0.1} for k in u.t.order.MASKS},
+            ),
         ):
             ff.return_value.exists.return_value = True
             lines = gate_report.independent("direct", 24)
             self.assertIn(
                 "| 120B teacher | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |", lines
+            )
+            self.assertIn(
+                "| Intact, masked repair | Independent | Misleading | 0 | 0 | 0 | 0 | 0 | 0 |",
+                lines,
             )
 
     def test_teacher_overlap_is_question_specific(self):

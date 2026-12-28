@@ -9,6 +9,7 @@ import gate_trial as trial
 import gate_width
 import state_gate as h
 import state_protect as p
+import work_switch
 from followups import row
 
 
@@ -107,6 +108,7 @@ def report():
     lines += gate_width.report()
     lines += gate_factorial.report()
     lines += gate_direction.report()
+    lines += work_switch.report()
     lines += trial.t.route.axis.report()
     for mode, limit in trial.t.MODE.items():
         lines += independent(mode, limit)
@@ -183,6 +185,8 @@ def independent(mode, limit):
         *group_report(records, limit),
         *matched(records, limit),
         *card_order_report.paired(scores, f"independent catalog at {limit} tokens"),
+        *(card_order_report.next_report(scores, mode) if mode == "direct" else []),
+        *(card_order_report.mask_table(scores, mode) if mode == "direct" else []),
     ]
 
 

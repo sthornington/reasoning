@@ -5566,6 +5566,10 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, digit mean | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 286.5 |
 | Intact, both orders | 29 | 67 | 7 | 8 | 16 | 0 | 3,694.36 | 127.1 |
 | Intact, work difference | 49 | 48 | 3 | 13 | 11 | 0 | 3,694.36 | 360.5 |
+| Intact, half difference | 43 | 53 | 5 | 8 | 16 | 0 | 3,694.36 | 259.4 |
+| Intact, reversed difference | 13 | 82 | 9 | 0 | 24 | 0 | 3,694.36 | 41.2 |
+| Intact, scaled down | 38 | 57 | 5 | 11 | 13 | 0 | 3,694.36 | 222.8 |
+| Intact, rotated change | 28 | 67 | 6 | 8 | 16 | 0 | 3,694.36 | 163.7 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5596,6 +5600,10 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, digit mean | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | Intact, both orders | 5 | 7 | 8 | 8 | 0 | 0 | 1 |
 | Intact, work difference | 11 | 9 | 15 | 10 | 0 | 1 | 3 |
+| Intact, half difference | 10 | 7 | 16 | 8 | 0 | 1 | 1 |
+| Intact, reversed difference | 1 | 4 | 4 | 3 | 0 | 0 | 1 |
+| Intact, scaled down | 7 | 7 | 15 | 9 | 0 | 0 | 0 |
+| Intact, rotated change | 4 | 6 | 10 | 8 | 0 | 0 | 0 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5629,6 +5637,10 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B, digit mean | 0/47 | 1/34 | 14 | 0 |
 | Intact, both orders | 17/47 | 4/34 | 7 | 1 |
 | Intact, work difference | 32/47 | 4/34 | 3 | 2 |
+| Intact, half difference | 28/47 | 5/34 | 5 | 1 |
+| Intact, reversed difference | 6/47 | 2/34 | 9 | 0 |
+| Intact, scaled down | 25/47 | 4/34 | 5 | 0 |
+| Intact, rotated change | 17/47 | 3/34 | 6 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5663,6 +5675,10 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B, digit mean | 25 | 320.0 | 90 | 85 | 49 | 51 |
 | Intact, both orders | 75 | 117.4 | 205 | 18 | 1 | 0 |
 | Intact, work difference | 112 | 372.0 | 162 | 62 | 0 | 1 |
+| Intact, half difference | 108 | 231.8 | 180 | 41 | 3 | 0 |
+| Intact, reversed difference | 47 | 33.8 | 220 | 2 | 2 | 0 |
+| Intact, scaled down | 99 | 182.0 | 197 | 24 | 3 | 0 |
+| Intact, rotated change | 75 | 135.9 | 191 | 23 | 10 | 0 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5684,6 +5700,14 @@ The files use the same 768-token policy with the same adapter active throughout,
 | Intact, both orders | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
 | Intact, work difference | Pairs /112 | 49 | 47 | 48 | 16 | 4 | 0 |
 | Intact, work difference | Games /24 | 13 | 13 | 11 | 7 | 0 | 0 |
+| Intact, half difference | Pairs /112 | 43 | 42 | 53 | 23 | 5 | 0 |
+| Intact, half difference | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
+| Intact, reversed difference | Pairs /112 | 13 | 13 | 82 | 50 | 2 | 0 |
+| Intact, reversed difference | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Intact, scaled down | Pairs /112 | 38 | 38 | 57 | 27 | 4 | 0 |
+| Intact, scaled down | Games /24 | 11 | 11 | 13 | 9 | 0 | 0 |
+| Intact, rotated change | Pairs /112 | 28 | 28 | 67 | 37 | 4 | 0 |
+| Intact, rotated change | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
 
 ### Did the tool update end reasoning too soon?
 
@@ -5699,15 +5723,39 @@ We paired individual answers from the intact base with each update on the same 2
 | Intact, work difference | Lost | 31 | 28 | 746 | 172 | 14 | 14 |
 | Intact, work difference | Gained | 7 | 6 | 746 | 229 | 3 | 2 |
 | Intact, work difference | Neither | 81 | 38 | 747 | 746 | 6 | 25 |
+| Intact, half difference | Kept | 96 | 96 | 549.5 | 85.5 | 61 | 32 |
+| Intact, half difference | Lost | 40 | 35 | 746 | 95.5 | 16 | 19 |
+| Intact, half difference | Gained | 12 | 9 | 746 | 378.5 | 4 | 3 |
+| Intact, half difference | Neither | 76 | 50 | 747 | 342.5 | 7 | 38 |
+| Intact, reversed difference | Kept | 44 | 44 | 744.5 | 17 | 22 | 22 |
+| Intact, reversed difference | Lost | 92 | 92 | 597.5 | 23 | 59 | 33 |
+| Intact, reversed difference | Gained | 3 | 3 | 746 | 14 | 0 | 3 |
+| Intact, reversed difference | Neither | 85 | 83 | 747 | 20 | 11 | 70 |
+| Intact, scaled down | Kept | 90 | 90 | 549.5 | 65 | 56 | 31 |
+| Intact, scaled down | Lost | 46 | 46 | 746 | 64 | 22 | 23 |
+| Intact, scaled down | Gained | 9 | 9 | 746 | 101 | 3 | 6 |
+| Intact, scaled down | Neither | 79 | 59 | 747 | 239 | 8 | 48 |
+| Intact, rotated change | Kept | 70 | 70 | 613.5 | 24.5 | 42 | 27 |
+| Intact, rotated change | Lost | 66 | 65 | 627 | 40.5 | 28 | 27 |
+| Intact, rotated change | Gained | 5 | 5 | 746 | 17 | 2 | 2 |
+| Intact, rotated change | Neither | 83 | 67 | 747 | 63 | 9 | 54 |
 
 ### Did the repair recover the same reasoning problems the tool update lost?
 
-Compare each repair to the original adapter trained on both card orders at the selected layers. Missed counts wins of the intact base lost to that adapter. Restored counts those exact wins regained. New counts wins absent from both. Dropped counts successes of the original adapter lost after repair. The teacher columns count the corresponding subset also solved by the 120B model.
+Compare each repair to the original adapter trained on both card orders at the selected layers. At reduced width the comparator is the same adapter after removing the same channels. Missed counts wins of the unadapted base at that width lost to its adapter. Restored counts those exact wins regained. New counts wins absent from both. Dropped counts successes of the original adapter lost after repair. The teacher columns count the corresponding subset also solved by the 120B model.
 
 | File | Test | Missed | Restored | Teacher among restored | New | Dropped | Teacher among dropped | Total |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Intact, work difference | Pairs /112 | 37 | 27 | 26 | 1 | 8 | 8 | 49 |
 | Intact, work difference | Games /24 | 12 | 7 | 7 | 0 | 2 | 2 | 13 |
+| Intact, half difference | Pairs /112 | 37 | 19 | 19 | 2 | 7 | 7 | 43 |
+| Intact, half difference | Games /24 | 12 | 4 | 4 | 0 | 4 | 4 | 8 |
+| Intact, reversed difference | Pairs /112 | 37 | 3 | 3 | 0 | 19 | 18 | 13 |
+| Intact, reversed difference | Games /24 | 12 | 0 | 0 | 0 | 8 | 8 | 0 |
+| Intact, scaled down | Pairs /112 | 37 | 15 | 15 | 0 | 6 | 5 | 38 |
+| Intact, scaled down | Games /24 | 12 | 4 | 4 | 0 | 1 | 1 | 11 |
+| Intact, rotated change | Pairs /112 | 37 | 5 | 5 | 0 | 6 | 5 | 28 |
+| Intact, rotated change | Games /24 | 12 | 3 | 3 | 0 | 3 | 3 | 8 |
 
 ## Can short calculations help after the first cut?
 
@@ -5806,6 +5854,13 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Intact, work difference | 47 | 17 | 5 | 17 | 14 | 0 | 3,694.36 | 10.26 |
 | Intact, half difference | 48 | 19 | 6 | 17 | 13 | 0 | 3,694.36 | 10.02 |
 | Intact, reversed difference | 40 | 19 | 1 | 17 | 18 | 0 | 3,694.36 | 9.30 |
+| Intact, scaled down | 32 | 13 | 3 | 18 | 18 | 0 | 3,694.36 | 9.55 |
+| Intact, rotated change | 45 | 20 | 5 | 17 | 14 | 0 | 3,694.36 | 9.96 |
+| Cut, work difference | 65 | 21 | 3 | 11 | 20 | 0 | 3,411.53 | 7.74 |
+| Cut, scaled down | 51 | 13 | 2 | 12 | 23 | 0 | 3,411.53 | 7.15 |
+| Cut, rotated change | 63 | 18 | 4 | 11 | 21 | 0 | 3,411.53 | 7.08 |
+| Intact, masked tool update | 45 | 16 | 4 | 14 | 15 | 0 | 3,694.36 | 10.47 |
+| Intact, masked repair | 45 | 17 | 5 | 15 | 14 | 0 | 3,694.36 | 10.81 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -5868,6 +5923,13 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Intact, work difference | 47 | 0 | 25 | 0 | 0 | 0 |
 | Intact, half difference | 48 | 0 | 24 | 0 | 0 | 0 |
 | Intact, reversed difference | 40 | 2 | 26 | 4 | 0 | 0 |
+| Intact, scaled down | 32 | 1 | 38 | 1 | 0 | 0 |
+| Intact, rotated change | 45 | 0 | 27 | 0 | 0 | 0 |
+| Cut, work difference | 65 | 0 | 7 | 0 | 0 | 0 |
+| Cut, scaled down | 51 | 0 | 17 | 4 | 0 | 0 |
+| Cut, rotated change | 63 | 0 | 9 | 0 | 0 | 0 |
+| Intact, masked tool update | 45 | 0 | 27 | 0 | 0 | 0 |
+| Intact, masked repair | 45 | 0 | 27 | 0 | 0 | 0 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -5889,6 +5951,25 @@ The agent must discover the right catalog entry itself. The measurement is missi
 | Mapped, open | 3 | 1 | 16 | 15 | 5 |
 | Random, protected | 10 | 0 | 16 | 14 | 12 |
 | Quiet, protected | 10 | 0 | 15 | 13 | 12 |
+| Intact, both orders | 0 | 2 | 16 | 13 | 5 |
+| Intact, last only | 0 | 2 | 11 | 9 | 4 |
+| Intact, both orders at random sites | 0 | 12 | 17 | 21 | 8 |
+| Refit then cut, both orders | 11 | 13 | 0 | 11 | 13 |
+| Refit then cut, last only | 3 | 12 | 0 | 10 | 5 |
+| Refit then cut, both orders at random sites | 8 | 6 | 14 | 22 | 6 |
+| Intact, protect work | 0 | 0 | 0 | 0 | 0 |
+| Intact, protect starts | 0 | 0 | 0 | 0 | 0 |
+| Intact, replay update | 0 | 0 | 0 | 0 | 0 |
+| Intact, work difference | 0 | 0 | 17 | 12 | 5 |
+| Intact, half difference | 0 | 1 | 18 | 14 | 5 |
+| Intact, reversed difference | 0 | 7 | 12 | 12 | 7 |
+| Intact, scaled down | 0 | 0 | 13 | 9 | 4 |
+| Intact, rotated change | 0 | 3 | 17 | 15 | 5 |
+| Cut, work difference | 10 | 11 | 0 | 13 | 8 |
+| Cut, scaled down | 4 | 9 | 0 | 10 | 3 |
+| Cut, rotated change | 7 | 11 | 0 | 10 | 8 |
+| Intact, masked tool update | 0 | 0 | 16 | 12 | 4 |
+| Intact, masked repair | 0 | 0 | 17 | 12 | 5 |
 
 ### Does the second action change with the evidence at 24 tokens?
 
@@ -5910,6 +5991,25 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Mapped, open | 3 | 21 | 24 | 4 | 24 | 4 | 1 |
 | Random, protected | 21 | 3 | 24 | 2 | 24 | 2 | 0 |
 | Quiet, protected | 21 | 3 | 24 | 1 | 24 | 1 | 0 |
+| Intact, both orders | 0 | 24 | 21 | 2 | 21 | 2 | 1 |
+| Intact, last only | 0 | 24 | 11 | 4 | 11 | 4 | 2 |
+| Intact, both orders at random sites | 0 | 24 | 21 | 18 | 21 | 18 | 10 |
+| Refit then cut, both orders | 18 | 6 | 24 | 24 | 0 | 0 | 0 |
+| Refit then cut, last only | 10 | 14 | 24 | 24 | 0 | 0 | 0 |
+| Refit then cut, both orders at random sites | 12 | 12 | 24 | 13 | 21 | 10 | 4 |
+| Intact, protect work | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| Intact, protect starts | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| Intact, replay update | 0 | 24 | 1 | 0 | 1 | 0 | 0 |
+| Intact, work difference | 0 | 24 | 23 | 0 | 23 | 0 | 0 |
+| Intact, half difference | 0 | 24 | 24 | 3 | 24 | 3 | 1 |
+| Intact, reversed difference | 0 | 24 | 19 | 12 | 19 | 12 | 4 |
+| Intact, scaled down | 0 | 24 | 15 | 0 | 15 | 0 | 0 |
+| Intact, rotated change | 0 | 24 | 21 | 3 | 21 | 3 | 2 |
+| Cut, work difference | 17 | 7 | 24 | 24 | 0 | 0 | 0 |
+| Cut, scaled down | 7 | 17 | 21 | 21 | 0 | 0 | 0 |
+| Cut, rotated change | 15 | 9 | 24 | 24 | 0 | 0 | 0 |
+| Intact, masked tool update | 0 | 24 | 21 | 0 | 21 | 0 | 0 |
+| Intact, masked repair | 0 | 24 | 21 | 0 | 21 | 0 | 0 |
 
 ### Did the layer 19 direction change completed actions?
 
@@ -5958,6 +6058,13 @@ The 120B teacher starts correctly on 54 of 72 catalog questions, completes 27, a
 | Intact, work difference | 47 / 35 | 17 / 13 | 17 / 17 |
 | Intact, half difference | 48 / 36 | 19 / 14 | 17 / 16 |
 | Intact, reversed difference | 40 / 29 | 19 / 9 | 17 / 16 |
+| Intact, scaled down | 32 / 21 | 13 / 9 | 18 / 15 |
+| Intact, rotated change | 45 / 33 | 20 / 13 | 17 / 16 |
+| Cut, work difference | 65 / 50 | 21 / 7 | 11 / 11 |
+| Cut, scaled down | 51 / 41 | 13 / 4 | 12 / 12 |
+| Cut, rotated change | 63 / 49 | 18 / 6 | 11 / 11 |
+| Intact, masked tool update | 45 / 33 | 16 / 12 | 14 / 11 |
+| Intact, masked repair | 45 / 33 | 17 / 13 | 15 / 12 |
 
 ### How many previous successes survive each tool edit?
 
@@ -6013,6 +6120,20 @@ Count all 72 autonomous decisions and the 24 reading controls separately. Recove
 | Intact, half difference | Reading | 17 | 16 | 2 | 1 | 1 | 1 |
 | Intact, reversed difference | Tools | 19 | 9 | 18 | 0 | 9 | 10 |
 | Intact, reversed difference | Reading | 17 | 16 | 2 | 0 | 0 | 1 |
+| Intact, scaled down | Tools | 13 | 9 | 18 | 0 | 9 | 4 |
+| Intact, scaled down | Reading | 18 | 15 | 3 | 1 | 0 | 3 |
+| Intact, rotated change | Tools | 20 | 13 | 14 | 0 | 13 | 7 |
+| Intact, rotated change | Reading | 17 | 16 | 2 | 1 | 1 | 1 |
+| Cut, work difference | Tools | 21 | 7 | 20 | 0 | 7 | 14 |
+| Cut, work difference | Reading | 11 | 11 | 7 | 6 | 1 | 0 |
+| Cut, scaled down | Tools | 13 | 4 | 23 | 0 | 4 | 9 |
+| Cut, scaled down | Reading | 12 | 12 | 6 | 5 | 1 | 0 |
+| Cut, rotated change | Tools | 18 | 6 | 21 | 0 | 6 | 12 |
+| Cut, rotated change | Reading | 11 | 11 | 7 | 6 | 1 | 0 |
+| Intact, masked tool update | Tools | 16 | 12 | 15 | 0 | 12 | 4 |
+| Intact, masked tool update | Reading | 14 | 11 | 7 | 5 | 0 | 3 |
+| Intact, masked repair | Tools | 17 | 13 | 14 | 0 | 13 | 4 |
+| Intact, masked repair | Reading | 15 | 12 | 6 | 5 | 1 | 3 |
 
 ### Does the CPU run agree with the GPU run?
 
@@ -6179,6 +6300,13 @@ These are standalone calls with the changed catalog, using 24 tokens per turn. G
 | Refit then cut, both orders | 24 | 19 | 0 | 0 | 24 | 8 | 11 | 11 |
 | Refit then cut, last only | 15 | 13 | 0 | 0 | 15 | 3 | 11 | 11 |
 | Refit then cut, both orders at random sites | 36 | 28 | 8 | 0 | 28 | 17 | 7 | 7 |
+| Intact, scaled down | 25 | 16 | 12 | 0 | 13 | 9 | 18 | 15 |
+| Intact, rotated change | 34 | 24 | 14 | 0 | 20 | 13 | 17 | 16 |
+| Cut, work difference | 21 | 15 | 0 | 0 | 21 | 7 | 11 | 11 |
+| Cut, scaled down | 13 | 11 | 0 | 0 | 13 | 4 | 12 | 12 |
+| Cut, rotated change | 18 | 16 | 0 | 0 | 18 | 6 | 11 | 11 |
+| Intact, masked tool update | 30 | 20 | 14 | 0 | 16 | 12 | 14 | 11 |
+| Intact, masked repair | 33 | 23 | 16 | 0 | 17 | 13 | 15 | 12 |
 
 ### Which decisions differ between order refits on the changed catalog?
 
@@ -6186,12 +6314,26 @@ Each entry counts successes unique to the left file, shared by both and unique t
 
 | Left | Right | Grounded | Strict | Reading |
 |---|---|---:|---:|---:|
+| Intact, both orders | Intact, masked tool update | 3 / 28 / 2 | 3 / 15 / 1 | 6 / 11 / 3 |
+| Intact, masked tool update | Refit then cut, both orders | 20 / 10 / 14 | 16 / 0 / 24 | 8 / 6 / 5 |
+| Intact, work difference | Intact, masked repair | 2 / 32 / 1 | 0 / 17 / 0 | 5 / 12 / 3 |
+| Intact, masked repair | Cut, work difference | 24 / 9 / 12 | 17 / 0 / 21 | 8 / 7 / 4 |
 | Intact, both orders | Intact, protect work | 31 / 0 / 0 | 18 / 0 / 0 | 6 / 11 / 6 |
 | Intact, both orders | Intact, protect starts | 31 / 0 / 0 | 18 / 0 / 0 | 7 / 10 / 6 |
 | Intact, both orders | Intact, replay update | 30 / 1 / 0 | 18 / 0 / 0 | 5 / 12 / 6 |
 | Intact, both orders | Intact, work difference | 1 / 30 / 4 | 2 / 16 / 1 | 0 / 17 / 0 |
 | Intact, both orders | Intact, half difference | 0 / 31 / 5 | 1 / 17 / 2 | 1 / 16 / 1 |
 | Intact, both orders | Intact, reversed difference | 13 / 18 / 5 | 6 / 12 / 7 | 1 / 16 / 1 |
+| Intact, both orders | Intact, scaled down | 7 / 24 / 1 | 5 / 13 / 0 | 2 / 15 / 3 |
+| Intact, work difference | Intact, scaled down | 10 / 24 / 1 | 4 / 13 / 0 | 2 / 15 / 3 |
+| Intact, both orders | Intact, rotated change | 1 / 30 / 4 | 1 / 17 / 3 | 1 / 16 / 1 |
+| Intact, work difference | Intact, rotated change | 1 / 33 / 1 | 0 / 17 / 3 | 1 / 16 / 1 |
+| Refit then cut, both orders | Cut, work difference | 6 / 18 / 3 | 6 / 18 / 3 | 0 / 11 / 0 |
+| Refit then cut, both orders | Cut, scaled down | 13 / 11 / 2 | 13 / 11 / 2 | 0 / 11 / 1 |
+| Cut, work difference | Cut, scaled down | 9 / 12 / 1 | 9 / 12 / 1 | 0 / 11 / 1 |
+| Refit then cut, both orders | Cut, rotated change | 6 / 18 / 0 | 6 / 18 / 0 | 0 / 11 / 0 |
+| Cut, work difference | Cut, rotated change | 5 / 16 / 2 | 5 / 16 / 2 | 0 / 11 / 0 |
+| Intact, work difference | Cut, work difference | 23 / 11 / 10 | 17 / 0 / 21 | 6 / 11 / 0 |
 | Intact, lifted | Intact, both orders | 2 / 17 / 14 | 1 / 8 / 10 | 1 / 7 / 10 |
 | Intact, last only | Intact, both orders | 2 / 20 / 11 | 2 / 11 / 7 | 0 / 17 / 0 |
 | Intact, both orders | Intact, both orders at random sites | 6 / 25 / 6 | 1 / 17 / 12 | 2 / 15 / 3 |
@@ -6212,6 +6354,21 @@ The closing counts use 64 separate calculations at the beginning, after one and 
 | Intact, protect work | 0.014 | 0.002 | 0.096 | 0 | 0 | 0 | 0 | -5.64 | -17.64 | -17.56 |
 | Intact, protect starts | 0.014 | 0.100 | 0.093 | 0 | 0 | 0 | 0 | -5.76 | -17.45 | -17.05 |
 | Intact, replay update | 0.013 | 0.999 | 0.205 | 0 | 0 | 0 | 57 | -11.32 | -16.63 | -12.74 |
+
+### Can the same size change test a different direction?
+
+We [changed the input factors](ACTIVATIONS.md#does-the-recovery-depend-on-the-direction-of-the-weight-change) of one rank-eight adapter. Each comparison starts from the same original at its width. At 2.69B we removed the same channels from the original, repaired and rotated files. The scalar control reduces each layer separately. Every file retains the same output factors. Deployment bytes include the adapter and base.
+
+Step measures the Frobenius norm of the effective weight change relative to the original adapter. Remaining measures the edited adapter norm on the same scale. The adapter matrix includes both factors. Max error compares step lengths within each layer after rounding. Cosine compares changes to the targeted change, averaged across layers with weights proportional to squared step length.
+
+| File | Deployment bytes | Step | Remaining | Max error | Cosine |
+|---|---:|---:|---:|---:|---:|
+| Intact, work difference | 1,863,285,344 | 23.74% | 97.01% | 0.0000% | 1.000 |
+| Intact, scaled down | 1,863,285,344 | 23.74% | 76.87% | 0.0032% | 0.256 |
+| Intact, rotated change | 1,863,285,344 | 23.74% | 97.01% | 0.0017% | 0.085 |
+| Cut, work difference | 1,576,225,376 | 21.83% | 96.36% | 0.0000% | 1.000 |
+| Cut, scaled down | 1,576,225,376 | 21.83% | 78.71% | 0.0101% | 0.286 |
+| Cut, rotated change | 1,576,225,376 | 21.83% | 96.36% | 0.0022% | 0.105 |
 
 ## Where does the calculation first go wrong?
 
@@ -7239,9 +7396,17 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Intact, both orders | 64 | 53 | 39 | 14 | 20 | 0 | – | 12 | 3,694.36 | 12.86 |
 | Intact, last only | 50 | 39 | 36 | 13 | 20 | 0 | – | 11 | 3,694.36 | 11.14 |
 | Intact, both orders at random sites | 51 | 48 | 45 | 20 | 23 | 0 | – | 9 | 3,694.36 | 11.04 |
+| Refit then cut, both orders | 76 | 41 | 41 | 11 | 13 | 0 | – | 17 | 3,411.53 | 10.23 |
 | Intact, work difference | 59 | 46 | 35 | 14 | 22 | 0 | – | 13 | 3,694.36 | 12.06 |
 | Intact, half difference | 60 | 51 | 38 | 15 | 20 | 0 | – | 10 | 3,694.36 | 11.98 |
 | Intact, reversed difference | 68 | 53 | 42 | 17 | 23 | 0 | – | 12 | 3,694.36 | 12.55 |
+| Intact, scaled down | 48 | 39 | 35 | 14 | 23 | 0 | – | 11 | 3,694.36 | 10.51 |
+| Intact, rotated change | 64 | 52 | 39 | 13 | 20 | 0 | – | 11 | 3,694.36 | 12.19 |
+| Cut, work difference | 73 | 34 | 34 | 8 | 15 | 0 | – | 18 | 3,411.53 | 10.43 |
+| Cut, scaled down | 61 | 32 | 32 | 9 | 16 | 0 | – | 17 | 3,411.53 | 9.48 |
+| Cut, rotated change | 70 | 35 | 35 | 8 | 15 | 0 | – | 18 | 3,411.53 | 10.03 |
+| Intact, masked tool update | 64 | 53 | 40 | 14 | 22 | 0 | – | 12 | 3,694.36 | 12.22 |
+| Intact, masked repair | 59 | 46 | 35 | 11 | 21 | 0 | – | 12 | 3,694.36 | 11.94 |
 | 1.71B, rank nine control | 23 | 9 | 9 | 0 | 10 | 0 | – | 31 | 2,917.04 | 5.89 |
 | 1.71B, remove match | 24 | 10 | 10 | 0 | 9 | 0 | – | 30 | 2,917.04 | 5.62 |
 | 1.71B, remove sign control | 24 | 10 | 10 | 0 | 10 | 0 | – | 30 | 2,917.04 | 5.65 |
@@ -7261,9 +7426,17 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Intact, both orders | 0 | 8 | 0 | 19 | 12 | 20 |
 | Intact, last only | 0 | 3 | 0 | 20 | 13 | 20 |
 | Intact, both orders at random sites | 0 | 1 | 3 | 21 | 20 | 23 |
+| Refit then cut, both orders | 10 | 0 | 11 | 18 | 2 | 13 |
 | Intact, work difference | 0 | 5 | 0 | 16 | 14 | 22 |
 | Intact, half difference | 0 | 5 | 0 | 18 | 15 | 20 |
 | Intact, reversed difference | 0 | 10 | 0 | 20 | 12 | 23 |
+| Intact, scaled down | 0 | 2 | 0 | 18 | 15 | 23 |
+| Intact, rotated change | 0 | 7 | 0 | 19 | 13 | 20 |
+| Cut, work difference | 8 | 0 | 9 | 15 | 2 | 15 |
+| Cut, scaled down | 6 | 0 | 9 | 15 | 2 | 16 |
+| Cut, rotated change | 10 | 0 | 9 | 15 | 1 | 15 |
+| Intact, masked tool update | 0 | 9 | 0 | 19 | 12 | 22 |
+| Intact, masked repair | 0 | 5 | 0 | 18 | 12 | 21 |
 | 1.71B, rank nine control | 0 | 0 | 0 | 9 | 0 | 10 |
 | 1.71B, remove match | 0 | 0 | 0 | 10 | 0 | 9 |
 | 1.71B, remove sign control | 0 | 0 | 0 | 10 | 0 | 10 |
@@ -7284,9 +7457,17 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Intact, both orders | 5 / 0 / 1 | 2 / 2 / 2 | 0 / 0 / 6 |
 | Intact, last only | 5 / 0 / 1 | 3 / 1 / 2 | 0 / 0 / 6 |
 | Intact, both orders at random sites | 4 / 1 / 1 | 0 / 2 / 4 | 0 / 0 / 6 |
+| Refit then cut, both orders | 5 / 0 / 1 | 3 / 2 / 1 | 1 / 4 / 1 |
 | Intact, work difference | 6 / 0 / 0 | 1 / 4 / 1 | 0 / 0 / 6 |
 | Intact, half difference | 5 / 0 / 1 | 2 / 1 / 3 | 0 / 0 / 6 |
 | Intact, reversed difference | 5 / 0 / 1 | 1 / 2 / 3 | 0 / 0 / 6 |
+| Intact, scaled down | 5 / 0 / 1 | 2 / 2 / 2 | 0 / 0 / 6 |
+| Intact, rotated change | 5 / 0 / 1 | 2 / 3 / 1 | 0 / 0 / 6 |
+| Cut, work difference | 6 / 0 / 0 | 5 / 1 / 0 | 0 / 4 / 2 |
+| Cut, scaled down | 6 / 0 / 0 | 4 / 2 / 0 | 0 / 3 / 3 |
+| Cut, rotated change | 6 / 0 / 0 | 5 / 1 / 0 | 0 / 4 / 2 |
+| Intact, masked tool update | 5 / 0 / 1 | 3 / 0 / 3 | 0 / 1 / 5 |
+| Intact, masked repair | 5 / 0 / 1 | 4 / 1 / 1 | 0 / 1 / 5 |
 | 1.71B, rank nine control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove match | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove sign control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
@@ -7297,12 +7478,81 @@ Each entry counts successes unique to the left file, shared by both and unique t
 
 | Left | Right | Grounded | Strict | Reading |
 |---|---|---:|---:|---:|
+| Intact, both orders | Intact, masked tool update | 2 / 51 / 2 | 1 / 38 / 2 | 1 / 19 / 3 |
+| Intact, masked tool update | Refit then cut, both orders | 31 / 22 / 19 | 24 / 16 / 25 | 10 / 12 / 1 |
+| Intact, work difference | Intact, masked repair | 6 / 40 / 6 | 4 / 31 / 4 | 1 / 21 / 0 |
+| Intact, masked repair | Cut, work difference | 26 / 20 / 14 | 20 / 15 / 19 | 7 / 14 / 1 |
 | Intact, both orders | Intact, work difference | 12 / 41 / 5 | 7 / 32 / 3 | 0 / 20 / 2 |
 | Intact, both orders | Intact, half difference | 5 / 48 / 3 | 4 / 35 / 3 | 0 / 20 / 0 |
 | Intact, both orders | Intact, reversed difference | 5 / 48 / 5 | 2 / 37 / 5 | 0 / 20 / 3 |
+| Intact, both orders | Intact, scaled down | 16 / 37 / 2 | 7 / 32 / 3 | 0 / 20 / 3 |
+| Intact, work difference | Intact, scaled down | 10 / 36 / 3 | 4 / 31 / 4 | 0 / 22 / 1 |
+| Intact, both orders | Intact, rotated change | 1 / 52 / 0 | 1 / 38 / 1 | 0 / 20 / 0 |
+| Intact, work difference | Intact, rotated change | 5 / 41 / 11 | 3 / 32 / 7 | 2 / 20 / 0 |
+| Refit then cut, both orders | Cut, work difference | 8 / 33 / 1 | 8 / 33 / 1 | 0 / 13 / 2 |
+| Refit then cut, both orders | Cut, scaled down | 10 / 31 / 1 | 10 / 31 / 1 | 0 / 13 / 3 |
+| Cut, work difference | Cut, scaled down | 5 / 29 / 3 | 5 / 29 / 3 | 0 / 15 / 1 |
+| Refit then cut, both orders | Cut, rotated change | 6 / 35 / 0 | 6 / 35 / 0 | 0 / 13 / 2 |
+| Cut, work difference | Cut, rotated change | 2 / 32 / 3 | 2 / 32 / 3 | 0 / 15 / 0 |
+| Intact, work difference | Cut, work difference | 27 / 19 / 15 | 21 / 14 / 20 | 7 / 15 / 0 |
 | Intact, lifted | Intact, both orders | 4 / 33 / 20 | 4 / 29 / 10 | 3 / 9 / 11 |
 | Intact, last only | Intact, both orders | 1 / 38 / 15 | 2 / 34 / 5 | 0 / 20 / 0 |
 | Intact, both orders | Intact, both orders at random sites | 14 / 39 / 9 | 7 / 32 / 13 | 0 / 20 / 3 |
+| Intact, both orders | Refit then cut, both orders | 30 / 23 / 18 | 23 / 16 / 25 | 7 / 13 / 0 |
+
+### After the same successful first lookup, does narrowing change the next action?
+
+Both files saw the same question and retrieved the same correct card as their first action. Matched counts these common histories within each set of 24. Web requires the right month. Answer requires a parsed answer, which can still be wrong. With a relevant observation the model should answer. With a misleading one it should request the right month. The two catalogs share observations.
+
+| Left | Right | Catalog | Observation | Matched /24 | Web to answer | Answer to web |
+|---|---|---|---|---:|---:|---:|
+| Intact, both orders | Refit then cut, both orders | First | Relevant | 22 | 19 | 0 |
+| Intact, both orders | Refit then cut, both orders | First | Misleading | 22 | 22 | 0 |
+| Intact, both orders | Refit then cut, both orders | Independent | Relevant | 15 | 15 | 0 |
+| Intact, both orders | Refit then cut, both orders | Independent | Misleading | 6 | 6 | 0 |
+| Intact, work difference | Cut, work difference | First | Relevant | 24 | 24 | 0 |
+| Intact, work difference | Cut, work difference | First | Misleading | 23 | 23 | 0 |
+| Intact, work difference | Cut, work difference | Independent | Relevant | 16 | 16 | 0 |
+| Intact, work difference | Cut, work difference | Independent | Misleading | 4 | 4 | 0 |
+| Intact, rotated change | Cut, rotated change | First | Relevant | 22 | 18 | 0 |
+| Intact, rotated change | Cut, rotated change | First | Misleading | 23 | 23 | 0 |
+| Intact, rotated change | Cut, rotated change | Independent | Relevant | 15 | 15 | 0 |
+| Intact, rotated change | Cut, rotated change | Independent | Misleading | 5 | 5 | 0 |
+| Intact, scaled down | Cut, scaled down | First | Relevant | 16 | 16 | 0 |
+| Intact, scaled down | Cut, scaled down | First | Misleading | 14 | 14 | 0 |
+| Intact, scaled down | Cut, scaled down | Independent | Relevant | 6 | 6 | 0 |
+| Intact, scaled down | Cut, scaled down | Independent | Misleading | 1 | 1 | 0 |
+| Intact, both orders | Intact, masked tool update | First | Relevant | 21 | 0 | 3 |
+| Intact, both orders | Intact, masked tool update | First | Misleading | 22 | 0 | 0 |
+| Intact, both orders | Intact, masked tool update | Independent | Relevant | 14 | 0 | 0 |
+| Intact, both orders | Intact, masked tool update | Independent | Misleading | 9 | 0 | 0 |
+| Intact, masked tool update | Refit then cut, both orders | First | Relevant | 22 | 22 | 0 |
+| Intact, masked tool update | Refit then cut, both orders | First | Misleading | 23 | 23 | 0 |
+| Intact, masked tool update | Refit then cut, both orders | Independent | Relevant | 14 | 14 | 0 |
+| Intact, masked tool update | Refit then cut, both orders | Independent | Misleading | 6 | 6 | 0 |
+| Intact, work difference | Intact, masked repair | First | Relevant | 22 | 0 | 0 |
+| Intact, work difference | Intact, masked repair | First | Misleading | 23 | 0 | 0 |
+| Intact, work difference | Intact, masked repair | Independent | Relevant | 13 | 0 | 0 |
+| Intact, work difference | Intact, masked repair | Independent | Misleading | 5 | 0 | 0 |
+| Intact, masked repair | Cut, work difference | First | Relevant | 22 | 22 | 0 |
+| Intact, masked repair | Cut, work difference | First | Misleading | 23 | 23 | 0 |
+| Intact, masked repair | Cut, work difference | Independent | Relevant | 13 | 13 | 0 |
+| Intact, masked repair | Cut, work difference | Independent | Misleading | 3 | 3 | 0 |
+
+### Does removing just the adapter columns change the lookup?
+
+We [masked the same channels](ACTIVATIONS.md#which-deletion-changes-the-second-action) without shrinking the underlying model. The mask removes 5.25% of squared adapter weight in the original and 6.51% after repair. The two change counts measure flips in first-call correctness among 24 questions. Shared requires the same correct first lookup in all three runs. The final three columns count requests for the correct month among those shared histories. The ideal is zero on relevant observations and all shared cases on misleading ones.
+
+| Mask | Catalog | Observation | First changed by mask | First changed by cut | Shared | Wide web | Masked web | Cut web |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Intact, masked tool update | First | Relevant | 2 | 2 | 21 | 18 | 21 | 0 |
+| Intact, masked tool update | First | Misleading | 1 | 1 | 22 | 22 | 22 | 0 |
+| Intact, masked tool update | Independent | Relevant | 1 | 8 | 14 | 14 | 14 | 0 |
+| Intact, masked tool update | Independent | Misleading | 0 | 9 | 6 | 6 | 6 | 0 |
+| Intact, masked repair | First | Relevant | 2 | 2 | 22 | 22 | 22 | 0 |
+| Intact, masked repair | First | Misleading | 0 | 1 | 23 | 23 | 23 | 0 |
+| Intact, masked repair | Independent | Relevant | 3 | 9 | 13 | 13 | 13 | 0 |
+| Intact, masked repair | Independent | Misleading | 2 | 17 | 3 | 3 | 3 | 0 |
 
 ## Which decisions did the two training methods share?
 

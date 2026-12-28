@@ -36,6 +36,7 @@ def changes(data):
 
 
 def report(teacher, available):
+    import work_orientation
     import work_preserve
 
     records = {kind: f.checked(kind) for kind in f.MODELS if f.marker(kind).exists()}
@@ -109,6 +110,7 @@ def report(teacher, available):
         + export_table()
         + decisions(teacher, available)
         + work_preserve.report()
+        + work_orientation.report()
     )
 
 
@@ -173,8 +175,19 @@ def pair_counts(left, right):
 
 
 def paired_rows(scores):
+    import work_mask
+    import work_orientation as orientation
+
     comparisons = []
+    for k, sources in work_mask.SOURCES.items():
+        comparisons.extend(((sources["intact"], k), (k, sources["cut"])))
     comparisons.extend((f.PRIMARY[0], key) for key in (*f.PROTECTED, *f.DELTA))
+    for k in f.ORIENT:
+        kind = f.family(k)
+        comparisons.append((orientation.PARENTS[kind], k))
+        if k != orientation.TARGETS[kind]:
+            comparisons.append((orientation.TARGETS[kind], k))
+    comparisons.append((orientation.TARGETS["intact"], orientation.TARGETS["cut"]))
     for kind, parent in (("intact", f.r.LIFT), ("cut", f.r.CUT)):
         primary, tail, control = f.arms(kind)
         comparisons.extend([(parent, primary), (tail, primary), (primary, control)])
@@ -262,6 +275,8 @@ def decisions(teacher, available):
         f.r.CUT,
         *f.arms("cut"),
         *f.RETURNED,
+        *f.ORIENT,
+        *f.MASKS,
     ):
         if key == "teacher":
             score = gold
@@ -289,3 +304,126 @@ def decisions(teacher, available):
             )
         )
     return [*lines, ""] + paired(scores, "changed catalog")
+
+
+def next_counts(questions, left, right, condition):
+    """Compare actions only when each file has just fetched the same correct card."""
+    total = same = web_to_answer = answer_to_web = 0
+    for q, a, b in zip(questions, left, right, strict=True):
+        if a["uid"] != q["uid"] or b["uid"] != q["uid"]:
+            raise ValueError("Misaligned tool histories")
+        if q["condition"] != condition:
+            continue
+        total += 1
+        x, y = a["actions"], b["actions"]
+        if any(tuple(z[0][:2]) != ("facts", q["name"]) for z in (x, y)):
+            continue
+        same += 1
+        web = ("web", q["month"])
+        web_to_answer += tuple(x[1][:2]) == web and y[1][0] == "answer"
+        answer_to_web += x[1][0] == "answer" and tuple(y[1][:2]) == web
+    return total, same, web_to_answer, answer_to_web
+
+
+def next_report(scores, mode):
+    import gate_trial as gate
+    import state_tools as tools
+    import work_mask
+
+    pairs = [
+        (f.PRIMARY[0], "return-mapped"),
+        ("delta-intact-full", "work-cut-full"),
+        ("work-intact-rotate", "work-cut-rotate"),
+        ("work-intact-scale", "work-cut-scale"),
+    ]
+    for k, sources in work_mask.SOURCES.items():
+        pairs.extend(((sources["intact"], k), (k, sources["cut"])))
+    rows = []
+    for left, right in pairs:
+        if left not in scores or right not in scores:
+            continue
+        for tag, study, panel, conditions in (
+            ("First", tools, f.t.panel(), ("present", "other")),
+            ("Independent", gate, gate.panel(), ("measurement", "wrong")),
+        ):
+            a, b = (read(study.marker(k, mode))["data"]["rows"] for k in (left, right))
+            for c, label in zip(conditions, ("Relevant", "Misleading"), strict=True):
+                total, matched, forward, reverse = next_counts(panel, a, b, c)
+                if total != 24:
+                    raise ValueError("Incomplete comparison")
+                rows.append(
+                    row(
+                        f.FILES[left],
+                        f.FILES[right],
+                        tag,
+                        label,
+                        matched,
+                        forward,
+                        reverse,
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### After the same successful first lookup, does narrowing change the next action?",
+        "",
+        "Both files saw the same question and retrieved the same correct card as their first action. Matched counts these common histories within each set of 24. Web requires the right month. Answer requires a parsed answer, which can still be wrong. With a relevant observation the model should answer. With a misleading one it should request the right month. The two catalogs share observations.",
+        "",
+        "| Left | Right | Catalog | Observation | Matched /24 | Web to answer | Answer to web |",
+        "|---|---|---|---|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def triple(questions, wide, mask, cut, condition):
+    counts = [0] * 7
+    for q, a, m, b in zip(questions, wide, mask, cut, strict=True):
+        if any(v["uid"] != q["uid"] for v in (a, m, b)):
+            raise ValueError("Different replay")
+        if q["condition"] != condition:
+            continue
+        counts[0] += 1
+        flags = [tuple(v["actions"][0][:2]) == ("facts", q["name"]) for v in (a, m, b)]
+        counts[1] += int(flags[0] != flags[1])
+        counts[2] += int(flags[1] != flags[2])
+        if all(flags):
+            counts[3] += 1
+            for i, v in enumerate((a, m, b)):
+                counts[4 + i] += tuple(v["actions"][1][:2]) == ("web", q["month"])
+    return counts
+
+
+def mask_table(scores, mode):
+    import gate_trial as gate
+    import state_tools as tools
+    import work_mask
+
+    rows = []
+    for key, sources in work_mask.SOURCES.items():
+        keys = (sources["intact"], key, sources["cut"])
+        if not all(k in scores for k in keys):
+            continue
+        for tag, study, panel, conditions in (
+            ("First", tools, f.t.panel(), ("present", "other")),
+            ("Independent", gate, gate.panel(), ("measurement", "wrong")),
+        ):
+            actions = [read(study.marker(k, mode))["data"]["rows"] for k in keys]
+            for c, label in zip(conditions, ("Relevant", "Misleading"), strict=True):
+                total, *result = triple(panel, *actions, c)
+                if total != 24:
+                    raise ValueError("Missing questions")
+                rows.append(row(f.FILES[key], tag, label, *result))
+    if not rows:
+        return []
+    data = work_mask.checked()
+    return [
+        "### Does removing just the adapter columns change the lookup?",
+        "",
+        f"We [masked the same channels](ACTIVATIONS.md#which-deletion-changes-the-second-action) without shrinking the underlying model. The mask removes {data['mask-intact-parent']['removed']:.2%} of squared adapter weight in the original and {data['mask-intact-full']['removed']:.2%} after repair. The two change counts measure flips in first-call correctness among 24 questions. Shared requires the same correct first lookup in all three runs. The final three columns count requests for the correct month among those shared histories. The ideal is zero on relevant observations and all shared cases on misleading ones.",
+        "",
+        "| Mask | Catalog | Observation | First changed by mask | First changed by cut | Shared | Wide web | Masked web | Cut web |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]

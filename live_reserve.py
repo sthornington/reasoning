@@ -317,12 +317,16 @@ class Timed:
 
 
 def check(data, plan):
+    return check_panel(data, plan, fresh(), layouts())
+
+
+def check_panel(data, plan, qs, games):
     if data["plan"] != plan or data["checksum"] != digest(
         {k: v for k, v in data.items() if k != "checksum"}
     ):
         raise ValueError("Unmatched live panel")
-    hits = scores(data, fresh())
-    pairs, groups = paired_questions(fresh(), hits)
+    hits = scores(data, qs)
+    pairs, groups = paired_questions(qs, hits)
     tokens = []
     states = {"closed", "limit", "early"} if plan["mode"] == "reserve" else {"native"}
     for elapsed, items in data["calls"]:
@@ -341,11 +345,11 @@ def check(data, plan):
             ):
                 raise ValueError("Unmatched response budget")
             tokens.append(n)
-    for q, r, n in zip(fresh(), data["rows"], tokens[: len(fresh())], strict=True):
+    for q, r, n in zip(qs, data["rows"], tokens[: len(qs)], strict=True):
         if q.uid != r["uid"] or r["length"] != n or (not r["done"] and r["pred"]):
             raise ValueError("Incorrect response accounting")
     for i, (g, (keys, mapping, target)) in enumerate(
-        zip(data["games"], layouts(), strict=True)
+        zip(data["games"], games, strict=True)
     ):
         moves = g["moves"]
         if (
@@ -358,7 +362,7 @@ def check(data, plan):
             != "".join(f"Test {x} lit lamp {mapping[keys.index(x)]}.\n" for x in moves)
         ):
             raise ValueError("Invalid game")
-    if len(tokens) != len(fresh()) + sum(1 + len(g["moves"]) for g in data["games"]):
+    if len(tokens) != len(qs) + sum(1 + len(g["moves"]) for g in data["games"]):
         raise ValueError("Lost calls")
     expected = {"model", "KV", "compute"}
     if "adapter" in plan:
@@ -376,16 +380,33 @@ def run(role, mode):
     run_plan(file, plan)
 
 
-def run_plan(file, plan, *, model_path=None, executable=None, adapter=None):
+def run_plan(
+    file, plan, *, model_path=None, executable=None, adapter=None, panel_inputs=None
+):
     role, mode = plan["role"], plan["mode"]
+    override = {}
+    if panel_inputs is None:
+        qs, games = fresh(), layouts()
+    else:
+        qs, games, prompts = panel_inputs
+        requests = pr.prompts(qs, games)
+        if (
+            plan["cases"] != digest(qs)
+            or plan["layouts"] != digest((GAME, games))
+            or set(prompts) != set(requests)
+            or plan["inputs"] != digest((requests, [prompts[p] for p in requests]))
+        ):
+            raise ValueError("Unmatched panel inputs")
+        if role != "teacher":
+            override["prompt_ids"] = prompts
+            override["run_log"] = file.with_suffix(".log")
     temp = file.with_suffix(".partial")
     data = (
         read(temp)
         if temp.exists()
-        else {"plan": plan, "digest": digest(fresh()), "calls": [], "rows": []}
+        else {"plan": plan, "digest": digest(qs), "calls": [], "rows": []}
     )
     size = plan["batch"]
-    qs = fresh()
     old = data["rows"]
     if (
         data["plan"] != plan
@@ -393,13 +414,14 @@ def run_plan(file, plan, *, model_path=None, executable=None, adapter=None):
         or (len(old) != len(qs) and len(old) % size)
     ):
         raise ValueError("Mismatched partial study")
-    override = {}
     if model_path is not None or executable is not None or adapter is not None:
-        override = {
-            "run_log": file.with_suffix(".log"),
-            "model_path": model_path,
-            "executable": executable,
-        }
+        override.update(
+            {
+                "run_log": file.with_suffix(".log"),
+                "model_path": model_path,
+                "executable": executable,
+            }
+        )
         if adapter is not None:
             override["adapter"] = adapter
     with runner(plan, **override) as batch:
@@ -421,7 +443,7 @@ def run_plan(file, plan, *, model_path=None, executable=None, adapter=None):
                 )
             write(temp, data)
             print(role, mode, len(old), flush=True)
-        data["games"] = play(engine, layouts(), budget=BUDGET)
+        data["games"] = play(engine, games, budget=BUDGET)
     data["buffers"] = {}
     if role != "teacher":
         log = file.with_suffix(".log").read_text(errors="replace")
@@ -432,7 +454,7 @@ def run_plan(file, plan, *, model_path=None, executable=None, adapter=None):
 
             data["buffers"] = budgets(log, role, adapter=True)
     data["checksum"] = digest(data)
-    hits, pairs, _ = check(data, plan)
+    hits, pairs, _ = check_panel(data, plan, qs, games)
     write(file, data)
     print(
         role,

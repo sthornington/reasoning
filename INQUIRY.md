@@ -15,6 +15,7 @@ In the [layer 21 experiment](INQUIRY.md#can-the-smaller-model-drive-the-wider-bl
 | [Does the student verify an intermediate result?](reports/cognition.md#which-correct-answers-follow-an-incorrect-subtotal) | After we changed the supplied subtotal, the 1.75B and 2.69B students often passed that exact error through to the answer. | This test changes the supplied work. It does not show how either model produces its own subtotal. |
 | [Does sorting help at three bits?](INQUIRY.md#does-the-sorting-result-survive-fresh-tests) | Sorting the selected nineteen layers preserved requests for missing evidence. On fresh records the student made 20 correct requests out of 24. Original order and two random layer selections made at most one each. | All four versions failed every pair requiring two calls. The teacher solved nine of twelve. |
 | [Does a larger activation effect predict a better edit?](INQUIRY.md#which-findings-have-repeated) | Across two training seeds, changing the wording during training improved decisions while the largest local effect weakened. In a [separate tool test](INQUIRY.md#do-the-best-activation-sites-give-the-best-edits) one random set of layers beat the selected set on strict completions on both catalogs. | The random set did worse on grounded answers on the second catalog. The ranking depends on which part of the task we score. |
+| [What changes after the same first lookup?](INQUIRY.md#why-did-the-two-widths-solve-different-tool-questions) | After a successful card lookup, narrowing switched the repaired student from requesting a measurement to answering immediately on all 47 shared cases in one catalog and all 20 in another. | The observations recur across catalogs. This count excludes cases where either file failed the first lookup. |
 
 ## How much of the evidence decision fits in one direction?
 
@@ -186,6 +187,33 @@ Grounded requires a correct answer with the correct sources. Strict also require
 **The full change recovered some unaided reasoning while costing tool completions.** On the same 224 individual questions, the original tool adapter reduced the intact student's score from 136 to 75. The repair raised it to 112. It restored 46 of the 67 lost answers, added four that both earlier versions missed and dropped 13 that the tool adapter had solved. The teacher got 45 of the restored answers and all 13 newly dropped ones right. Replies lengthened in all 46 recoveries and all 13 losses. The effect of extra time alone remains unresolved.
 
 On [paired questions and games](reports/cognition.md#did-the-repair-recover-the-same-reasoning-problems-the-tool-update-lost), the repair recovered 27 of the 37 lost pairs and seven of the twelve lost games. It also dropped eight pairs and two games the original tool adapter had won. The net change was **29 to 49 pairs and eight to 13 games**. The repaired file kept 47 of the teacher's 95 pairs and 13 of its 24 games. Its independent strict tool score fell from 39 to 35. This is a partial repair on an existing test set at unchanged size. It needs replication on fresh problems.
+
+## Could we simply weaken the tool adapter?
+
+**Weakening helped, with a smaller recovery on the original reasoning test.** We [matched the size of the change](reports/cognition.md#can-the-same-size-change-test-a-different-direction) to the effective down projection separately in each layer. The scalar control retained 76.87% of the original adapter norm. The calculation repair retained 97.01%. Both moved the weights by 23.74% of the original norm. We also rotated the change to preserve both its size and the length of the resulting weights.
+
+| 3.22B deployment | Mean tokens | Correct /224 | Pairs /112 | Teacher pairs kept /95 | Lost pairs restored /37 | Games /24 | Strict /72 | Independent strict /120 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Reversed | 34 | 47 | 13 | 13 | 3 | 0 | 19 | 42 |
+| Original tool adapter | 117 | 75 | 29 | 28 | 0 | 8 | 18 | 39 |
+| Half change | 232 | 108 | 43 | 42 | 19 | 8 | 19 | 38 |
+| Full change | 372 | 112 | 49 | 47 | 27 | 13 | 17 | 35 |
+| Weaken each layer | 182 | 99 | 38 | 38 | 15 | 11 | 13 | 35 |
+| Rotate the change | 136 | 75 | 28 | 28 | 5 | 8 | 20 | 39 |
+
+The full change and the scalar control restored 12 of the same 37 lost pairs. The full change restored 15 more and weakening restored three others. Across all 112 pairs, the two files shared 31 successes. Neither solved a complete logic pair. The teacher solved 14 of 16. Mean tokens cover the individual replies, excluding games.
+
+**The direction mattered on this panel.** The rotated version restored five lost pairs, all five also recovered by the full change. The full change restored 22 more. Against the rotation, the full change lost three strict tool completions on the first catalog and four on the independent one. The rotated control is one seeded draw. Both it and the targeted change retain 97.01% of the original adapter norm with the same deployment size.
+
+Going from reversed through zero and half to full strength, response length never decreased on 179 of 224 questions. Full strength gave a longer response than reversed on 222. Correctness varied even among longer answers. Ten individual answers correct under reversal were lost at full strength. These are repeated measurements of one set of questions. We have [fixed a separate test](ACTIVATIONS.md#does-the-recovery-repeat-on-new-numbers-and-games) to check the repair on new problems.
+
+## Why did the two widths solve different tool questions?
+
+**The narrower file scored higher on the first catalog while losing all 17 of the wider file's strict successes.** Narrowing reduced the base and adapter from 1,863,285,344 to 1,576,225,376 bytes. On the [first catalog](reports/cognition.md#which-evidence-conditions-worked-at-24-tokens) all 17 wider successes required replacing a misleading measurement. The smaller file solved 11 questions with a relevant measurement and ten with none. On the independent catalog the totals were close, 35 and 34. Only 14 strict completions were common to both files.
+
+The [second action](reports/cognition.md#after-the-same-successful-first-lookup-does-narrowing-change-the-next-action) explains much of the difference. Restrict attention to questions where an observation was supplied and both files looked up the correct card first. On the first catalog the wider file then requested the right month and the smaller file answered immediately in 24 of 24 shared cases with a relevant observation and 23 of 23 with a misleading one. The same switch occurred for 16 of 16 and four of four on the independent catalog. The correct action depends on whether the observation is relevant. Neither width made that distinction on these shared histories.
+
+**Removing the adapter columns alone did not produce the switch.** We [zeroed the columns that would disappear](reports/cognition.md#does-removing-just-the-adapter-columns-change-the-lookup) while leaving the wide base intact. On the first catalog, all three files retrieved the same correct card in 45 of 48 cases with a supplied observation. On the independent catalog they did so in 16 of 48. On all 61 shared histories the original and masked repair requested the right month. The physically narrow file answered immediately. Those histories include 26 misleading observations where answering without the lookup is a mistake. The mask removed 6.51% of the adapter's squared weight and saved zero deployment bytes.
 
 ## Can we repair a prediction without supplying the right digit?
 

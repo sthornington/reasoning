@@ -15,6 +15,7 @@ INPUTS = ROOT / "inputs.json"
 SEED = 921946
 KINDS = ("inventory", "arrival", "vector", "revision")
 FILES = ("state-steps", "state-answers", z.t.BASE, z.t.INTACT, "teacher")
+WORK = (z.order.PRIMARY[0], "delta-intact-full", "return-mapped", *z.order.ORIENT)
 ALL = (
     *FILES,
     *z.mix.FILES,
@@ -23,6 +24,7 @@ ALL = (
     *z.native.FILES,
     *z.route.FILES,
     *z.lift.FILES,
+    *WORK,
 )
 PINNED = "7b7bf0268594610b4483592ff4da1717a6ff25f3ca6d976d53f552eef887cb98"
 SIZE = 8
@@ -329,6 +331,7 @@ def report():
         *z.native.FILES,
         *z.route.FILES,
         *z.lift.FILES,
+        *WORK,
     )
     for k in order:
         if k not in stats:

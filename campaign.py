@@ -258,7 +258,11 @@ def order_followups(early_layouts, trimmed):
     import verdict_language
     import verdict_map
     import work_delta
+    import work_mask
+    import work_orientation
     import work_preserve
+    import work_repeat
+    import work_switch
 
     def reserve(roles):
         return live.trials((key, "reserve") for key in roles)
@@ -510,13 +514,33 @@ def order_followups(early_layouts, trimmed):
                     for key in work_delta.FILES:
                         yield independent.pop("independent-direct-" + key)
                     yield from layer_reserve.jobs(work_delta.FILES)
+                    yield work_orientation.job()
+                    yield work_repeat.prepare()
+                    yield work_mask.job()
+                    yield from state_tools.jobs("direct", card_order_fit.MASKS)
+                    for key in card_order_fit.MASKS:
+                        yield independent.pop("independent-direct-" + key)
+                    yield work_switch.job()
+                    yield from state_tools.jobs("direct", card_order_fit.ORIENT)
+                    for key in ("return-mapped", *card_order_fit.ORIENT):
+                        yield independent.pop("independent-direct-" + key)
+                    yield from layer_reserve.jobs(
+                        ("work-intact-scale", "work-intact-rotate")
+                    )
+                    yield from work_repeat.trials(
+                        ("order-intact-mapped", "delta-intact-full")
+                    )
+                    yield from layer_reserve.jobs(("return-mapped", "work-cut-full"))
+                    yield from work_repeat.trials(("teacher",))
+                    yield from state_transfer.trials(state_transfer.WORK[:2])
                     for key in gate_export.FILES:
                         yield independent.pop("independent-direct-" + key)
                     for key in work_preserve.FILES:
                         yield independent.pop("independent-direct-" + key)
                 if kind == "cut":
                     for key in card_order_cut.FILES:
-                        yield independent.pop("independent-direct-" + key)
+                        if key != "return-mapped":
+                            yield independent.pop("independent-direct-" + key)
                     yield from lift_cards.jobs(card_order_cut.FILES)
                 yield from layer_reserve.jobs(
                     k
@@ -528,12 +552,22 @@ def order_followups(early_layouts, trimmed):
                     protected_runs = iter(layer_reserve.jobs(work_preserve.FILES))
                     yield next(protected_runs)
                     yield gate_trial.reference()
+                    yield from layer_reserve.jobs(("work-cut-scale", "work-cut-rotate"))
+                    yield from work_repeat.trials(
+                        k
+                        for k in work_repeat.FILES
+                        if k
+                        not in ("order-intact-mapped", "delta-intact-full", "teacher")
+                    )
+                    yield from state_transfer.trials(state_transfer.WORK[2:])
                     yield from protected_runs
             yield from lift_cards.jobs(work_preserve.FILES)
             yield from lift_cards.jobs(work_delta.FILES)
             yield from layer_reserve.jobs(gate_export.FILES)
             yield from state_transfer.trials(gate_export.FILES)
-            yield from layer_reserve.jobs(card_order_cut.FILES)
+            yield from layer_reserve.jobs(
+                k for k in card_order_cut.FILES if k != "return-mapped"
+            )
             yield from layer_reserve.jobs(lift_intact.PRIMARY[1:])
             yield digit_cross.job(repeat=True)
             yield from layer_reserve.jobs(lift_repair.PRIMARY)

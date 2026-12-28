@@ -353,7 +353,9 @@ def reasoning(stats):
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     base = read(z.marker(z.t.INTACT))
-    for k in (*f.arms("intact"), f.r.LIFT, *FILES, *f.DELTA):
+    for k in (*f.arms("intact"), f.r.LIFT, *FILES, *f.DELTA, *f.ORIENT):
+        if k in f.ORIENT and f.family(k) != "intact":
+            continue
         if k in stats:
             groups = stopping_changes(base, read(z.marker(k)))
             if sum(v[0] for v in groups) != 224:
@@ -362,22 +364,29 @@ def reasoning(stats):
                 ("Kept", "Lost", "Gained", "Neither"), groups, strict=True
             ):
                 lines.append(row(z.FILES[k], label, *values))
-    repairs = [k for k in (*FILES, *f.DELTA) if k in stats]
+    repairs = [k for k in (*FILES, *f.DELTA, *f.ORIENT) if k in stats]
     if repairs:
         lines += [
             "",
             "### Did the repair recover the same reasoning problems the tool update lost?",
             "",
-            "Compare each repair to the original adapter trained on both card orders at the selected layers. Missed counts wins of the intact base lost to that adapter. Restored counts those exact wins regained. New counts wins absent from both. Dropped counts successes of the original adapter lost after repair. The teacher columns count the corresponding subset also solved by the 120B model.",
+            "Compare each repair to the original adapter trained on both card orders at the selected layers. At reduced width the comparator is the same adapter after removing the same channels. Missed counts wins of the unadapted base at that width lost to its adapter. Restored counts those exact wins regained. New counts wins absent from both. Dropped counts successes of the original adapter lost after repair. The teacher columns count the corresponding subset also solved by the 120B model.",
             "",
             "| File | Test | Missed | Restored | Teacher among restored | New | Dropped | Teacher among dropped | Total |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|",
         ]
         for k in repairs:
+            base_key, parent_key = (
+                (z.t.INTACT, PARENT)
+                if f.family(k) == "intact"
+                else (z.t.BASE, "return-mapped")
+            )
+            if parent_key not in stats:
+                continue
             for n, label in enumerate(("Pairs /112", "Games /24")):
                 counts = repair_counts(
-                    stats[z.t.INTACT][n],
-                    stats[PARENT][n],
+                    stats[base_key][n],
+                    stats[parent_key][n],
                     stats[k][n],
                     stats["teacher"][n],
                 )

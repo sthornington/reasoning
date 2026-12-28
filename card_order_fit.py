@@ -39,7 +39,18 @@ DELTA = {
     "delta-intact-half": "Intact, half difference",
     "delta-intact-reverse": "Intact, reversed difference",
 }
-FILES = {**FITS, **RETURNED, **PROTECTED, **DELTA}
+ORIENT = {
+    "work-intact-scale": "Intact, scaled down",
+    "work-intact-rotate": "Intact, rotated change",
+    "work-cut-full": "Cut, work difference",
+    "work-cut-scale": "Cut, scaled down",
+    "work-cut-rotate": "Cut, rotated change",
+}
+MASKS = {
+    "mask-intact-parent": "Intact, masked tool update",
+    "mask-intact-full": "Intact, masked repair",
+}
+FILES = {**FITS, **RETURNED, **PROTECTED, **DELTA, **ORIENT, **MASKS}
 DELTA_RECEIPT = ROOT / "delta" / "complete.json"
 PROTECT_RECEIPT = ROOT / "protect" / "complete.json"
 PRIMARY = tuple(k for k in FITS if k.endswith("-mapped"))
@@ -67,6 +78,14 @@ def path(k):
 
 
 def receipt(k):
+    if k in MASKS:
+        import work_mask
+
+        return work_mask.DONE
+    if k in ORIENT:
+        import work_orientation
+
+        return work_orientation.DONE
     if k in DELTA:
         return DELTA_RECEIPT
     if k in PROTECTED:
@@ -373,6 +392,14 @@ def checked(kind):
 
 
 def info(k):
+    if k in MASKS:
+        import work_mask
+
+        return work_mask.checked()[k]
+    if k in ORIENT:
+        import work_orientation
+
+        return work_orientation.checked()["edits"][k]
     if k in DELTA:
         import work_delta
 

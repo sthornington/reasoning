@@ -1,0 +1,259 @@
+"""Frozen new problem pairs and interactive games for the signed calculation edits."""
+
+import argparse
+import itertools
+import random
+from functools import lru_cache
+
+import layer_reserve as z
+import work_orientation as o
+from card_order_report import pair_counts
+from followups import row
+from inquiry import write
+from skills_probe import Case, digest
+from width_study import read
+
+live = z.live
+ROOT = o.f.ROOT / "replication"
+INPUTS = ROOT / "tokens.json"
+SEED = 7829143
+PINNED = "53bae407017cf0dffbfee6eb9033447ea702132f7c4aad2d405010cd25c89312"
+DOMAINS = (*live.KINDS, "logic", "riddle", "rule")
+FILES = (
+    "teacher",
+    z.t.INTACT,
+    o.PARENTS["intact"],
+    o.TARGETS["intact"],
+    "work-intact-rotate",
+    "work-intact-scale",
+    "delta-intact-reverse",
+    "delta-intact-half",
+    z.t.BASE,
+    o.PARENTS["cut"],
+    o.TARGETS["cut"],
+    "work-cut-rotate",
+    "work-cut-scale",
+)
+
+
+@lru_cache(maxsize=1)
+def panel():
+    pool = live.panel(SEED, "eval", dict.fromkeys(live.KINDS, 4))
+    pool.extend(
+        Case(f"{k}-{uid}", k, q, a) for k, uid, q, a in live.puzzles(SEED + 1, 8)
+    )
+    pool.extend(live.grids(SEED + 2))
+    cases = []
+    for kind in DOMAINS:
+        selected = [q for q in pool if q.domain == kind][:16]
+        if len(selected) != 16:
+            raise ValueError("Missing category")
+        cases.extend(
+            Case("repeat-" + q.uid, kind, q.prompt, q.answer) for q in selected
+        )
+    previous = {q.prompt for q in (*live.fresh(), *live.questions())}
+    if (
+        len({v.uid for v in cases}) != 112
+        or len({v.prompt for v in cases} - previous) != 112
+    ):
+        raise ValueError("Repeated instance")
+    for a, b in zip(cases[::2], cases[1::2], strict=True):
+        if a.uid[:-1] != b.uid[:-1] or a.answer == b.answer:
+            raise ValueError("Missing contrast")
+    rng = random.Random(SEED + 3)
+    games = [
+        (keys, "".join(mapping), "".join(rng.sample("123", 3)))
+        for keys in ("BHP", "NVY")
+        for mapping in itertools.permutations("123")
+    ]
+    if {v[0] for v in games} & {v[0] for v in live.layouts()}:
+        raise ValueError("Repeated games")
+    return cases, games
+
+
+def tokenize():
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(
+        live.LAB / live.STUDENTS["core"] / "model",
+        fix_mistral_regex=True,
+        local_files_only=True,
+    )
+    live.pr.verified_inputs(tok)
+    ps = live.pr.prompts(*panel())
+    ids = live.pr.tokenize(tok, ps)["deliberating"]
+    return {"digest": digest((ps, ids)), "ids": ids}
+
+
+def inputs():
+    data = tokenize()
+    if data["digest"] != PINNED:
+        raise ValueError("Tokenization changed")
+    write(INPUTS, data)
+
+
+def cached():
+    d = read(INPUTS)
+    ps = live.pr.prompts(*panel())
+    if d["digest"] != PINNED or digest((ps, d["ids"])) != PINNED:
+        raise ValueError("Wrong token file")
+    return dict(zip(ps, d["ids"], strict=True))
+
+
+def marker(k):
+    if k not in FILES:
+        raise ValueError("Unregistered file")
+    return ROOT / (k + ".json")
+
+
+def spec(k):
+    marker(k)
+    qs, games = panel()
+    return {
+        **z.spec(k),
+        "cases": digest(qs),
+        "layouts": digest((live.GAME, games)),
+        "inputs": PINNED,
+        "seed": SEED,
+    }
+
+
+def checked(k):
+    cfg = spec(k)
+    data = read(marker(k))
+    qs, games = panel()
+    hits, pairs, groups = live.check_panel(data, cfg, qs, games)
+    solved = {key for key, ok in pairs.items() if ok}
+    wins = {g["uid"] for g in data["games"] if g["correct"]}
+    if set(groups) != set(DOMAINS) or any(len(v) != 8 for v in groups.values()):
+        raise ValueError("Incomplete category")
+    return {
+        "answers": sum(hits.values()),
+        "pairs": solved,
+        "wins": wins,
+        "groups": {kind: set(v) & solved for kind, v in groups.items()},
+        "tokens": sum(r["length"] for r in data["rows"]),
+        "seconds": sum(t for t, _ in data["calls"]),
+        "buffers": sum(data["buffers"].values()),
+    }
+
+
+def run(k):
+    options = {}
+    if k in z.EDITS:
+        options.update(model_path=z.adapter_base(k), adapter=z.adapter_info(k)[0])
+    live.run_plan(marker(k), spec(k), panel_inputs=(*panel(), cached()), **options)
+    checked(k)
+
+
+def prepare():
+    from campaign import Work
+
+    return Work(
+        "work-repeat-inputs",
+        INPUTS,
+        ("./torch-run", "work_repeat.py", "inputs"),
+        (live.INPUTS, o.DONE),
+    )
+
+
+def trials(arms):
+    from campaign import Work
+
+    for k in arms:
+        cmd = (
+            ("./vllm-run", "memory_watch.py")
+            if k == "teacher"
+            else ("flock", ".local/gpu.lock", "python3", "-u", "memory_watch.py")
+        )
+        yield Work(
+            "work-repeat-" + k,
+            marker(k),
+            (*cmd, "work_repeat.py", k),
+            (INPUTS, z.marker(k)),
+        )
+
+
+def report():
+    if not INPUTS.exists():
+        return []
+    cached()
+    stats = {k: checked(k) for k in FILES if marker(k).exists()}
+    if not stats:
+        return []
+    lines = [
+        "### Does the signed repair generalize to new reasoning pairs and games?",
+        "",
+        "We [fixed a second set](ACTIVATIONS.md#does-the-recovery-repeat-on-new-numbers-and-games) with eight pairs per family and twelve games. Each pair requires both answers. A new instance uses the same generator and difficulty. No tools, supplied work or reference answers are available during generation. The 768-token limit applies to each question and game turn. Mean tokens excludes games. Seconds sum batched model calls, excluding loading. GPU buffers cover the student server.",
+        "",
+        "| File | Right /112 | Pairs /56 | Teacher pairs kept | Games /12 | Teacher wins kept | Mean tokens | GPU MiB | Seconds |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    teacher = stats.get("teacher")
+    for k, v in stats.items():
+
+        def overlap(name, record=v):
+            return len(record[name] & teacher[name]) if teacher else "–"
+
+        lines.append(
+            row(
+                z.FILES[k],
+                v["answers"],
+                len(v["pairs"]),
+                overlap("pairs"),
+                len(v["wins"]),
+                overlap("wins"),
+                f"{v['tokens'] / 112:.1f}",
+                f"{v['buffers']:,.2f}" if k != "teacher" else "–",
+                f"{v['seconds']:.1f}",
+            )
+        )
+    lines += [
+        "",
+        "Each cell gives correct pairs out of eight followed by teacher successes lost in that family. Dashes indicate a pending reference.",
+        "",
+        "| File | Balance | Order | Grid | Evidence | Logic | Riddle | Rule |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for k, v in stats.items():
+        counts = []
+        for kind in DOMAINS:
+            right = v["groups"][kind]
+            lost = len(teacher["groups"][kind] - right) if teacher else "–"
+            counts.append(f"{len(right)} / {lost}")
+        lines.append(row(z.FILES[k], *counts))
+    contrasts = []
+    for kind, parent in o.PARENTS.items():
+        target = o.TARGETS[kind]
+        for ref in (parent, f"work-{kind}-scale", f"work-{kind}-rotate"):
+            if ref in stats and target in stats:
+                contrasts.append(
+                    row(
+                        z.FILES[ref],
+                        z.FILES[target],
+                        *(
+                            pair_counts(stats[ref][name], stats[target][name])
+                            for name in ("pairs", "wins")
+                        ),
+                    )
+                )
+    if contrasts:
+        lines += [
+            "",
+            "Counts show the left file alone, both and the right file alone on identical tasks.",
+            "",
+            "| Left | Right | Pairs | Games |",
+            "|---|---|---:|---:|",
+            *contrasts,
+        ]
+    return [*lines, ""]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("key", choices=(*FILES, "inputs"))
+    key = parser.parse_args().key
+    if key == "inputs":
+        inputs()
+    else:
+        run(key)

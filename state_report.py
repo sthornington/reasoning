@@ -258,6 +258,7 @@ def conditional_routes(teacher, available, limit):
         **tools.mix.FILES,
         **tools.sites.FILES,
         **tools.protect.FILES,
+        **tools.order.FILES,
     }.items():
         if k != "teacher" and k not in available:
             continue
@@ -325,6 +326,7 @@ def second_actions(mode, teacher, available):
         **tools.mix.FILES,
         **tools.sites.FILES,
         **tools.protect.FILES,
+        **tools.order.FILES,
     }.items():
         if k == "teacher":
             rows = tools.read(tools.task.marker(k, mode))["rows"]
