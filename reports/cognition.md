@@ -5586,6 +5586,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Local 2.69B, size control | 15 | 80 | 7 | 0 | 24 | 0 | 3,411.53 | 250.3 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
+| 2.69B, matched error | 14 | 81 | 6 | 1 | 23 | 0 | 3,407.87 | 377.9 |
 
 | File | Arithmetic /16 | Ordering /16 | Coordinates /16 | Corrections /16 | Logic /16 | Riddles /16 | Grid rule /16 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -5634,6 +5635,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Local 2.69B, size control | 7 | 0 | 8 | 0 | 0 | 0 | 0 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 2.69B, matched error | 2 | 1 | 3 | 7 | 0 | 0 | 1 |
 
 ### Which teacher successes did each edit recover?
 
@@ -5685,6 +5687,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | Local 2.69B, size control | 8/47 | 0/34 | 7 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
+| 2.69B, matched error | 4/47 | 2/34 | 6 | 0 |
 
 ### Did the student finish thinking before the deadline?
 
@@ -5737,6 +5740,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Local 2.69B, size control | 57 | 226.0 | 62 | 46 | 116 | 2 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
+| 2.69B, matched error | 51 | 697.8 | 31 | 193 | 0 | 0 |
 
 ### Can a lifted adapter keep the intact model's reasoning and games?
 
@@ -9106,7 +9110,18 @@ This [matrix comparison](ACTIVATIONS.md#does-one-component-explain-the-similarit
 
 ### Does a repair need the correct counterfactual partner?
 
-The [partner controls](ACTIVATIONS.md#does-a-repair-need-the-correct-counterfactual-partner) are pending. Both use the same training questions with different pairings.
+We [shifted the second member](ACTIVATIONS.md#does-a-repair-need-the-correct-counterfactual-partner) by one or four places among eight similar exercises. The true and shifted fits see the same inputs. Cosine compares each weight update with the full correction. Change error compares the response to a new premise with that of the intact file, as a percentage of the uncorrected cut's error.
+
+At the first differing answer token we supply the shared prefix. Margin measures the correct token's log odds against the other answer. A hit requires the highest score across the vocabulary. Each complete pair needs two hits. Kept counts pairs also solved by the intact model. The last column compares the true pairing with each row on the same 64 fresh pairs. This tests a token decision within one model family.
+
+| Model | Fit | Cosine | Change error | Margin | Hits /128 | Pairs /64 | Kept | True only / row only |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 3B | Intact | – | 0.00% | 0.148 | 25 | 1 | 1 | 1 / 1 |
+| 3B | Cut | – | 100.00% | 0.108 | 27 | 1 | 0 | 1 / 1 |
+| 3B | Full | – | 100.49% | 0.139 | 27 | 0 | 0 | 1 / 0 |
+| 3B | True pairs | 0.9539 | 100.49% | 0.130 | 28 | 1 | 0 | 0 / 0 |
+| 3B | Shift one | 0.4838 | 101.67% | 0.139 | 31 | 1 | 0 | 1 / 1 |
+| 3B | Shift four | 0.5353 | 102.12% | 0.136 | 30 | 1 | 0 | 1 / 1 |
 
 ### Can choosing removals on the current residual preserve more reasoning?
 
@@ -9135,9 +9150,16 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Intact | 61 | 59 | 36 | 20 | 3,689.8 | 365.8 | 37 | 28 | 20 |
 | Earlier cut | 14 | 14 | 81 | 0 | 3,407.9 | 348.6 | 9 | 2 | 2 |
-| 2.69B, matched error | – | – | – | – | – | – | 1 | 0 | 7 |
+| 2.69B, matched error | 14 | 14 | 81 | 1 | 3,407.9 | 377.9 | 1 | 0 | 7 |
 | 2.69B, local only | – | – | – | – | – | – | 1 | 1 | 8 |
 | 2.69B, rotated error | – | – | – | – | – | – | 8 | 4 | 12 |
+
+For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
+
+| Panel | Matched cut | Reference | Pairs gained | Lost | Net | Interval | Games gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Main | 2.69B | Cut | 6 | 6 | +0 | -6 to +6 | 1 | 0 |
+| Main | 2.69B | Intact | 3 | 48 | -45 | -53 to -37 | 0 | 19 |
 
 ### At which turn does the student lose the game?
 
@@ -9153,15 +9175,52 @@ Each game has three buttons with a fixed one-to-one mapping to three lamps. It t
 | Main | Cut, paired change | 24 | 23 | 15 | 15 | – | 0 |
 | Main | Cut, pair average | 24 | 24 | 24 | 24 | – | 0 |
 | Main | Cut, full residual | 24 | 24 | 24 | 24 | – | 0 |
+| Main | 2.69B, matched error | 24 | 24 | 23 | 23 | 1 | 1 |
 | Repeat | 120B teacher | 12 | 12 | 12 | 12 | – | 12 |
 | Repeat | Intact | 12 | 12 | 12 | 12 | – | 10 |
 | Repeat | Cut | 12 | 12 | 10 | 10 | – | 0 |
 | Repeat | Intact, both orders | 12 | 12 | 12 | 12 | – | 6 |
 | Repeat | Intact, work difference | 12 | 12 | 12 | 12 | – | 7 |
 
+### Did the student know the order but add separators?
+
+The prompt asks for three letters together. Strict wins remain the official measure. As a separate diagnostic we allow spaces or a comma with optional spaces between uppercase letters. Legal requires exactly one of each button. The extra correct replies failed only on separators. Wrong order counts legal replies in an incorrect order. We defined this check after inspecting the matched 2.69B file on the main panel. Only runs with complete final records appear.
+
+| Panel | Model | Games | Strict wins | Legal | Correct order | Extra correct | Wrong order |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Main | 2.69B, matched error | 24 | 1 | 17 | 11 | 10 | 6 |
+
 ### Can training on missing parcel assignments improve interactive play?
 
 The [separate training task](ACTIVATIONS.md#can-a-student-transfer-a-missing-assignment-to-interactive-play) asks which three parcels occupy numbered bays after two assignments are supplied. The 120B teacher answered 128 of 128 questions correctly within 768 tokens. It solved all four questions in 32 of 32 groups. Only those complete groups are eligible for fitting. No lamp-game observations or solutions enter the training set.
+
+Training used 24 distinct groups. Selected layers were 19, 20, 23, 24. The control used 15, 18, 21, 25. Swap the final input to each selected down projection between prompts that differ in one assignment. The score measures the drop in the correct letter's log odds against the two alternatives when the answer should change, less the absolute disruption when it should stay fixed. Higher values indicate more selective effects. Discovery also supplied the choice of layers.
+
+| Panel | Selected | Random | Groups beating random /12 |
+|---|---:|---:|---:|
+| Discovery | +1.736 | +0.633 | 8 |
+| New parcels | +1.504 | +0.119 | 10 |
+| Trains | +2.972 | +0.565 | 11 |
+
+Each weight edit keeps the parent adapter size. The probe asks for one letter, counting a decision only if the top token over the whole vocabulary is correct. Change and Stable require both prompts in a pair. Complete needs all four. This probe supplies no evidence of an interactive win by itself.
+
+| Adapter | Panel | Correct /48 | Change /12 | Stable /12 | Complete /12 |
+|---|---|---:|---:|---:|---:|
+| Cut | Discovery | 37 | 10 | 7 | 7 |
+| Cut | New parcels | 37 | 7 | 9 | 5 |
+| Cut | Trains | 45 | 9 | 12 | 9 |
+| Cut, full residual | Discovery | 39 | 9 | 9 | 8 |
+| Cut, full residual | New parcels | 36 | 8 | 8 | 5 |
+| Cut, full residual | Trains | 41 | 9 | 10 | 8 |
+| Parcel, inferred | Discovery | 43 | 11 | 10 | 9 |
+| Parcel, inferred | New parcels | 42 | 10 | 9 | 8 |
+| Parcel, inferred | Trains | 41 | 9 | 10 | 8 |
+| Parcel, supplied | Discovery | 43 | 11 | 10 | 9 |
+| Parcel, supplied | New parcels | 42 | 10 | 9 | 8 |
+| Parcel, supplied | Trains | 42 | 9 | 10 | 8 |
+| Parcel, random sites | Discovery | 46 | 12 | 11 | 11 |
+| Parcel, random sites | New parcels | 46 | 11 | 11 | 10 |
+| Parcel, random sites | Trains | 43 | 9 | 11 | 9 |
 
 ### Can a fixed-size weight edit recover the decision to search?
 

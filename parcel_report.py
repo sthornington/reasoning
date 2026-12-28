@@ -1,5 +1,6 @@
 """Aggregate verified routing diagnostics and the stages of interactive play."""
 
+import re
 from statistics import mean
 
 import parcel_fit as p
@@ -35,11 +36,34 @@ def stages(records, layouts):
     return [len(records), first, two, closed, valid if available else "–", won]
 
 
+def separators(records, layouts):
+    """Diagnostic only. Never modify the game transcript or the actual win count."""
+    strict = valid = correct = 0
+    for record, (keys, mapping, target) in zip(records, layouts, strict=True):
+        if len(record["moves"]) != 2 or not record["done"]:
+            continue
+        if "final" not in record:
+            return None
+        text = record["final"]
+        expected = "".join(keys[mapping.index(c)] for c in target)
+        if (text == expected) != record["correct"]:
+            raise ValueError("Strict answer mismatch")
+        strict += int(record["correct"])
+        # Exactly three uppercase letters, optionally separated by spaces or commas.
+        if re.fullmatch(r"[A-Z](?:(?: +|, *)?[A-Z]){2}", text):
+            letters = text.replace(" ", "").replace(",", "")
+            valid += int(sorted(letters) == sorted(keys))
+            correct += int(letters == expected)
+    if not strict <= correct <= valid <= len(records):
+        raise ValueError("Invalid separator counts")
+    return [len(records), strict, valid, correct, correct - strict, valid - correct]
+
+
 def report():
     import layer_reserve as z
     import work_repeat as r
 
-    table = []
+    table, diagnostics = [], []
     for label, marker, checked, layouts in (
         ("Main", z.marker, z.checked, z.live.layouts()),
         ("Repeat", r.marker, r.checked, r.panel()[1]),
@@ -60,11 +84,15 @@ def report():
             if not marker(k).exists():
                 continue
             verified = checked(k)
-            counts = stages(read(marker(k))["games"], layouts)
+            games = read(marker(k))["games"]
+            counts = stages(games, layouts)
             won = verified[1] if label == "Main" else verified["wins"]
             if len(won) != counts[-1]:
                 raise ValueError("Score mismatch")
             table.append(row(label, z.FILES[k], *counts))
+            detail = separators(games, layouts)
+            if detail is not None and counts[2]:
+                diagnostics.append(row(label, z.FILES[k], *detail))
     if not table:
         return []
     lines = [
@@ -77,6 +105,17 @@ def report():
         *table,
         "",
     ]
+    if diagnostics:
+        lines += [
+            "### Did the student know the order but add separators?",
+            "",
+            "The prompt asks for three letters together. Strict wins remain the official measure. As a separate diagnostic we allow spaces or a comma with optional spaces between uppercase letters. Legal requires exactly one of each button. The extra correct replies failed only on separators. Wrong order counts legal replies in an incorrect order. We defined this check after inspecting the matched 2.69B file on the main panel. Only runs with complete final records appear.",
+            "",
+            "| Panel | Model | Games | Strict wins | Legal | Correct order | Extra correct | Wrong order |",
+            "|---|---|---:|---:|---:|---:|---:|---:|",
+            *diagnostics,
+            "",
+        ]
     if not p.tasks.TEACHER.exists():
         return lines
     correct, ids, _ = p.tasks.checked()

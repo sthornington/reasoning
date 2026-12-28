@@ -6,6 +6,10 @@ We can find layers that affect the same decision in two related students. A new 
 
 **We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** The 3.22B and 2.69B students descend from the same Ministral checkpoint. We also [tested three distinct checkpoints](reports/cognition.md#do-the-search-and-weight-fit-repeat-on-separate-checkpoints). Changing teachers has been tested separately in answer training.
 
+The clearest repeatable improvement on complete tasks comes from [when we use the tool adapter](INQUIRY.md#does-the-same-adapter-help-before-and-after-the-student-thinks). Asking for a command immediately instead of first generating work with that adapter raised tool completions from 2 to 41 of 120 at 3.22B and from 6 to 44 at 2.69B. The same 24 tasks improved at both widths. This procedure changes how we run the model. It saves generated tokens and leaves the weights the same size.
+
+The most useful test of a new edit is to make separate predictions about activations and behavior. Change one premise, include cases where the answer should stay fixed, swap the relevant internal signals, and repeat the test on unseen examples. Then train the selected layers and a comparable set of other layers at the same cost. Reload both files and count which teacher successes survive. The [assignment experiment](INQUIRY.md#what-still-goes-wrong-after-two-successful-game-moves) illustrates why we keep the last comparison.
+
 | Test | What repeated | What remains uncertain |
 |---|---|---|
 | [Reduce sensitivity to evidence order across three checkpoints](reports/cognition.md#does-relative-depth-beat-equally-late-layers) | Using four fixed relative layer positions, the same fitting rule reduced order sensitivity on a third catalog at 3B, 8B and 14B. Reversing the weight change increased it at every size. | It beat four, nine and seven of nine other layer groups at the same average depth. At 3B and 8B neither direction solved a complete group. At 14B both directions solved two of twelve. |
@@ -44,6 +48,10 @@ The [comparison after removing leading components](reports/cognition.md#does-the
 | 14B | 7.2% | 12 | 1 | 3 | 5 | 2 | 5 |
 
 These counts require the correct first differing answer token on both questions, with the preceding answer tokens supplied. At 14B the selected cut with the average fit improved from three to five pairs. The intact model solved twelve. This experiment establishes a repeatable property of the fitted corrections. It leaves autonomous reasoning, tool use, and transfer across architectures unresolved.
+
+**Does it matter which questions we pair?** We kept the training questions fixed and [changed just their partners](reports/cognition.md#does-a-repair-need-the-correct-counterfactual-partner) within each skill and difficulty. At 3B the true pairing matched the full weight update much more closely than either shift. Cosine similarity was 0.954 against 0.484 and 0.535. On 64 fresh pairs, the error in the response to a changed premise was 100.49% of the uncorrected cut's error, compared with 101.67% and 102.12% for the shifts. True partners beat both controls on these two measurements. All three fits left more error than the cut itself.
+
+The intact 3B model solved only one complete pair in this direct token test. None of the three fits kept it. Each solved one other pair. This leaves too few intact successes to tell us which fit better preserves decisions. It also illustrates the risk of measuring a reasoning model at a single token without giving it time to work.
 
 ## Can we reuse the larger student's layer numbers?
 
@@ -399,7 +407,22 @@ The [matched controls](INQUIRY.md#could-we-simply-weaken-the-tool-adapter) compa
 
 The [game records](reports/cognition.md#at-which-turn-does-the-student-lose-the-game) show that the unadapted 2.69B cut tried two distinct buttons in 15 of 24 games. Two rank-eight repairs each reached that point and finished the final reply in all 24 games. Neither won a game. The original 3.22B student won 20. Earlier records cannot tell us whether the student chose the wrong order or failed to produce a valid sequence. Subsequent trials keep the final reply privately for that check.
 
+**Ten of the new file's 23 losses came down to separators.** The 2.69B file selected by matching earlier errors made two tests and completed a final reply 23 times. Just one reply won under the original instruction to return three letters together. Allowing spaces and commas [revealed 11 correct orders](reports/cognition.md#did-the-student-know-the-order-but-add-separators). Six more were legal permutations in the wrong order. This is a retrospective diagnostic. We keep the official score at 1 of 24. The two earlier repairs discarded their final replies, which rules out applying the same check to them.
+
+The same file retained 14 of the teacher's 95 reasoning pairs. The previous cut also kept 14, with eight in common. The new file lost six and gained six. It completed zero of 120 independent tool tasks.
+
 For a [separate training task](ACTIVATIONS.md#can-a-student-transfer-a-missing-assignment-to-interactive-play), the 120B teacher solved 128 of 128 parcel assignments in 32 groups. An independent solver checked the answers. We compare learning to infer the missing assignment with seeing it explicitly and with fitting other layers. The solver can supply the same labels. The [transfer test](reports/cognition.md#can-training-on-missing-parcel-assignments-improve-interactive-play) is whether the student can use two observations to win new games without help.
+
+**The activation prediction held on both new panels. The prediction about the weight edit failed on both.** Swapping the input to the output projection at layers 19, 20, 23 and 24 affected the changing decision more selectively than swapping at layers 15, 18, 21 and 25 in ten of twelve new parcel groups and eleven of twelve train groups. We then fitted the input factors of a rank-eight adapter. Each group below requires all four first letters to be correct, including the two that should stay fixed.
+
+| Training condition at 2.69B | New parcels /12 | Trains /12 |
+|---|---:|---:|
+| Starting adapter | 5 | 8 |
+| Selected layers, infer missing assignment | 8 | 8 |
+| Selected layers, assignment supplied | 8 | 8 |
+| Control layers, infer missing assignment | 10 | 9 |
+
+The first two edits tied on both panels. The one random set of control layers did better on both. That result gives us no basis to prefer the selected sites for training. The adapter still takes 3,837,632 bytes. A correct first letter does not establish that the student can play a complete game.
 
 ## Does the repair transfer to another student?
 

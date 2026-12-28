@@ -101,6 +101,31 @@ class Routing(unittest.TestCase):
         self.assertEqual(sites["selected"], [22, 23, 24, 25])
         self.assertFalse(set(sites["selected"]) & set(sites["random"]))
 
+    def test_separators_are_diagnostic_only(self):
+        layout = [("ABC", "231", "123")]
+        for text, valid, correct in (
+            ("CAB", 1, 1),
+            ("C,A,B", 1, 1),
+            ("C A B", 1, 1),
+            ("C, A, B", 1, 1),
+            ("C B A", 1, 0),
+            ("C A A", 0, 0),
+            ("C,,A,B", 0, 0),
+            ("cab", 0, 0),
+            ("C A B.", 0, 0),
+            ("CAB please", 0, 0),
+            ("C\nA\nB", 0, 0),
+        ):
+            strict = int(text == "CAB")
+            item = {"moves": "AC", "done": True, "final": text, "correct": bool(strict)}
+            self.assertEqual(
+                report.separators([item], layout),
+                [1, strict, valid, correct, correct - strict, valid - correct],
+            )
+            self.assertEqual(report.stages([item], layout)[-1], strict)
+            del item["final"]
+            self.assertIsNone(report.separators([item], layout))
+
     def test_game_stage_history(self):
         layout = [("ABC", "231", "123")]
         for answer, valid, won in (("CAB", 1, 1), ("CBA", 1, 0), ("CCC", 0, 0)):

@@ -1907,3 +1907,9 @@ Freeze each [earlier native cut](ACTIVATIONS.md#does-fitting-the-pair-average-wo
 Use 64 fresh evaluation pairs from seeds 546318 and 546319, excluding all earlier prompts from the paired fits, the previous direct probe and the two autonomous reasoning panels. Check for identical token sequences across checkpoints. The scoring rule asks for the first answer token that differs in a pair after supplying any shared answer prefix. It cannot establish independent reasoning or transfer between families. The two shifts cover only two alternative pairings.
 
 Run `./torch-run stream_pairing.py student`, then repeat with `middle` and `dense`. Compare the [aggregate results](reports/cognition.md#does-a-repair-need-the-correct-counterfactual-partner) separately at each size.
+
+## Do separators explain some losses in the interactive game?
+
+After inspecting the first 2.69B matched-error file on the main panel, freeze a diagnostic parser. The official game score always requires three correct letters together. Separately allow one or more ordinary spaces or a comma followed by zero or more ordinary spaces between letters. Reject explanations, repeated buttons, numbers and incomplete replies. Count legal permutations, correct orders, additional correct orders beyond strict wins and incorrect legal permutations. Never pass a corrected reply back to the model or change its reward.
+
+**Prediction.** On each of the two remaining 2.69B files with local or rotated selection, allowing separators will identify at least one additional correct order on the original panel. Check the same prediction on the twelve new games for all three files. Report the controls even if they fail. The layouts on a given panel are shared across files. The first matched result is exploratory. Even a correct order can be a guess, and this comparison cannot establish that an edit preserves the reasoning behind it.
