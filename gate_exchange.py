@@ -17,6 +17,16 @@ SOURCES = ("Base", "Adapted")
 STAGES = ("Full", "Matched", "Next", "Previous")
 CONDITIONS = ("Empty", *(f"{name} {stage}" for name in SOURCES for stage in STAGES))
 TYPES = ("facts", "web", "answer")
+PRIMARY = phase.b.prior.FILES
+CONTROLS = (
+    "order-intact-random",
+    "order-cut-random",
+    "steps",
+    "native-steps",
+    "answers",
+    "native-answers",
+)
+FILES = (*PRIMARY, *CONTROLS)
 
 
 def trials():
@@ -30,12 +40,26 @@ def trials():
 
 
 def marker(k, mode=phase.b.MODE):
-    return phase.marker(k, mode).with_name("exchange.json")
+    if k not in FILES or mode != phase.b.MODE:
+        raise ValueError("Unknown work exchange")
+    return g.marker(k, mode).with_name("exchange.json")
 
 
 def config(k, mode=phase.b.MODE):
+    marker(k, mode)
+    protocol = (
+        phase.config(k, mode)
+        if k in PRIMARY
+        else {
+            **g.spec(k, mode),
+            "supplement": digest(g.e.guidance()),
+            "end": policy.END,
+            "cap": phase.CAP,
+            "budget_turn": phase.BUDGET,
+        }
+    )
     return {
-        **phase.config(k, mode),
+        **protocol,
         "exchange": 1,
         "trials": digest(trials()),
         "variants": list(CONDITIONS),
@@ -186,6 +210,14 @@ def run(k):
 def job(k):
     from campaign import Work
 
+    if k in PRIMARY:
+        dependency = phase.marker(k)
+    elif k in g.t.fit.NATIVE:
+        dependency = g.t.fit.marker(k)
+    elif k in g.t.native.FILES:
+        dependency = g.t.native.marker(k)
+    else:
+        dependency = g.t.order.receipt(k)
     return Work(
         "exchange-" + k,
         marker(k),
@@ -198,7 +230,7 @@ def job(k):
             "gate_exchange.py",
             k,
         ),
-        (phase.marker(k),),
+        (dependency, g.h.x.h.SNAPSHOT),
     )
 
 
@@ -211,11 +243,40 @@ def correct_by_exhibit(values):
     ]
 
 
+def overlap(first, second, left, right):
+    """Classify effects on the identical command across two deployments."""
+
+    def delta(d):
+        return [int(a[1]) - int(b[1]) for a, b in zip(d[left], d[right], strict=True)]
+
+    pairs = list(zip(delta(first), delta(second), strict=True))
+    if len(pairs) != 72:
+        raise ValueError("Incomplete paired commands")
+    return (
+        pairs.count((1, 1)),
+        pairs.count((-1, -1)),
+        sum(a * b == -1 for a, b in pairs),
+        sum(bool(a) != bool(b) for a, b in pairs),
+        pairs.count((0, 0)),
+    )
+
+
+def prediction(answers):
+    counts = [
+        sum(item[1] for item in answers[key])
+        for key in ("Empty", "Base Matched", "Adapted Matched")
+    ]
+    a, b, c = counts
+    result = "Yes" if a > b > c else "Tie" if a >= b >= c else "No"
+    return [*counts, result]
+
+
 def report():
     from card_order_report import contrast
 
     rows, lengths, paired = [], [], []
-    for k in phase.b.prior.FILES:
+    results = {}
+    for k in FILES:
         if not marker(k).is_file():
             continue
         data = checked(k)
@@ -232,6 +293,7 @@ def report():
             )
         )
         answers = data["answers"]
+        results[k] = answers
         for name in CONDITIONS:
             values = answers[name]
             flags = [v[1] for v in values]
@@ -265,6 +327,27 @@ def report():
             paired.append(row(title, left, right, *contrast(rates[left], rates[right])))
     if not rows:
         return []
+    comparisons = []
+    for title, (wide, narrow) in (
+        ("Both orders", PRIMARY),
+        ("Random sites", CONTROLS[:2]),
+        ("Worked steps", CONTROLS[2:4]),
+        ("Answers only", CONTROLS[4:]),
+    ):
+        if wide in results and narrow in results:
+            for left, right in (
+                ("Empty", "Base Matched"),
+                ("Base Matched", "Adapted Matched"),
+                ("Empty", "Adapted Matched"),
+            ):
+                comparisons.append(
+                    row(
+                        title,
+                        left,
+                        right,
+                        *overlap(results[wide], results[narrow], left, right),
+                    )
+                )
     return [
         "### Does the source of the work still matter at equal length?",
         "",
@@ -273,6 +356,12 @@ def report():
         "| File | Base | Adapted | Shortest | Mean matched | Longest | Empty /24 |",
         "|---|---:|---:|---:|---:|---:|---:|",
         *lengths,
+        "",
+        "The first 3.22B result suggested a prediction for the other files. Accuracy should be highest without work, next with a matched base prefix and lowest with a matched adapted prefix. Both inequalities must hold. A tie is inconclusive. All columns count complete first commands, including arguments.",
+        "",
+        "| File | Empty /72 | Base /72 | Adapted /72 | In predicted order |",
+        "|---|---:|---:|---:|---|",
+        *(row(g.FILES[k], *prediction(v)) for k, v in results.items()),
         "",
         "Full uses each available sequence. Matched uses the common length. Next and Previous keep that length and substitute work from one of the other two evidence states of the same question. A request needs the right argument. A reading answer needs the verdict and both values. Answers and invalid count all such replies, including timeouts in the invalid column. No external call is executed.",
         "",
@@ -286,10 +375,24 @@ def report():
         "|---|---|---|---:|---:|---|",
         *paired,
         "",
+        *(
+            [
+                "Across widths, gains and losses require the same change in first-command correctness on the same prompt in both files. A gain favors the left condition. Opposite means the direction flipped. One means only one width changed. Neither includes shared failures. Work lengths match within a file and may differ across widths.",
+                "",
+                "Both orders and random sites compare 3.22B with 2.69B. Worked steps and answers only compare separate fits at 2.69B and 1.71B. Each comparison uses the same 72 questions. All files descend from the same checkpoint.",
+                "",
+                "| Training | Left | Right | Repeated gains | Repeated losses | Opposite | One | Neither |",
+                "|---|---|---|---:|---:|---:|---:|---:|",
+                *comparisons,
+                "",
+            ]
+            if comparisons
+            else []
+        ),
     ]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=phase.b.prior.FILES)
+    parser.add_argument("key", choices=FILES)
     run(parser.parse_args().key)

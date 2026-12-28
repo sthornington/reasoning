@@ -635,6 +635,8 @@ def order_followups(early_layouts, trimmed):
                     yield gate_exchange.job(action_bridge.source("intact"))
                     yield from phases
                     yield gate_exchange.job(action_bridge.source("cut"))
+                    for control in gate_exchange.CONTROLS:
+                        yield gate_exchange.job(control)
                     yield action_filter.job("intact")
                     filtered_intact = action_filter.arms("intact")[0]
                     yield from check_commands([filtered_intact])

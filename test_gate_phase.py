@@ -38,6 +38,48 @@ def reader(cache, active):
 
 
 class Stages(unittest.TestCase):
+    def test_prediction_requires_both_contrasts(self):
+        for counts, expected in (
+            ((33, 25, 8), "Yes"),
+            ((20, 20, 9), "Tie"),
+            ((20, 14, 14), "Tie"),
+            ((20, 14, 21), "No"),
+            ((5, 9, 9), "No"),
+        ):
+            responses = {
+                key: [["facts", i < n, 2] for i in range(72)]
+                for key, n in zip(
+                    ("Empty", "Base Matched", "Adapted Matched"), counts, strict=True
+                )
+            }
+            self.assertEqual(exchange.prediction(responses), [*counts, expected])
+
+    def test_repeated_command_changes(self):
+        def commands(changes):
+            return {
+                "A": [["answer", x > 0, 3] for x in changes],
+                "B": [["answer", x < 0, 3] for x in changes],
+            }
+
+        first = commands([1, -1, 1, -1, 0, 0] * 12)
+        second = commands([1, -1, -1, 0, 1, 0] * 12)
+        self.assertEqual(
+            exchange.overlap(first, second, "A", "B"), (12, 12, 12, 24, 12)
+        )
+        self.assertRaises(
+            ValueError, exchange.overlap, commands([1]), commands([0]), "A", "B"
+        )
+
+    def test_exchange_control_jobs(self):
+        jobs = [exchange.job(k) for k in exchange.FILES]
+        self.assertEqual(len({t.marker for t in jobs}), 8)
+        for key in exchange.PRIMARY:
+            self.assertEqual(
+                exchange.marker(key), phase.marker(key).with_name("exchange.json")
+            )
+        self.assertRaises(ValueError, exchange.marker, "teacher")
+        self.assertRaises(ValueError, exchange.marker, "steps", "direct")
+
     def test_matched_crossover(self):
         sources = {
             "Base": [[8, 9], [1, 2], [3, 4], [5], [6], [7]],
