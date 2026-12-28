@@ -11404,8 +11404,26 @@ Each row changes one layer. Gain is the reduction in E from adding the refitted 
 | 2.69B | 13 | Quiet | +0.00020 | +0.00810 | -0.00286 | -0.00286 |
 | 2.69B | 19 | Selected | +0.00646 | +0.00914 | +0.00200 | +0.00200 |
 | 2.69B | 24 | Quiet | +0.00053 | +0.00284 | +0.00142 | +0.00142 |
+| 2.08B | 3 | Selected | +0.00709 | +0.01575 | -0.00039 | -0.00039 |
+| 2.08B | 4 | Quiet | -0.00062 | +0.01121 | -0.00084 | -0.00084 |
+| 2.08B | 8 | Selected | +0.00386 | -0.01043 | +0.00383 | -0.01043 |
+| 2.08B | 11 | Quiet | -0.00477 | -0.00734 | -0.00323 | -0.00734 |
+| 2.08B | 13 | Selected | -0.00017 | +0.09828 | +0.00352 | +0.00352 |
+| 2.08B | 17 | Quiet | -0.01854 | -0.01113 | -0.00018 | -0.01113 |
+| 2.08B | 24 | Selected | +0.00061 | +0.02010 | +0.00165 | +0.00165 |
+| 2.08B | 23 | Quiet | -0.00116 | +0.01589 | -0.00412 | -0.00412 |
+
+The exploratory comparison below uses all 26 discovery layers at matching indices. Positive counts refer to individual layer scores. Spearman correlation compares both complete rankings. This comparison reuses the same questions in related cuts. The layers are dependent and the scores do not measure answer quality.
+
+| Measure | Positive at 2.69B | Positive at 2.08B | Positive at both | Spearman |
+|---|---:|---:|---:|---:|
+| Gain | 20 | 13 | 12 | +0.3901 |
+| Exchange | 15 | 12 | 6 | -0.0858 |
+| Score | 13 | 4 | 2 | +0.2219 |
 
 We copied whole packed down projections into the cut, verified every other byte and reloaded the files. The repack control repeats quantization on the selected layers without fitting. The complete refit replaces all 26 projections. Lower E is better.
+
+The [error-only control](ACTIVATIONS.md#does-the-exchange-itself-improve-layer-selection) uses the same discovery data to choose four refits by improvement alone, ignoring the exchanged activations. We added it after seeing the first 2.69B intervention results. Rows appear when the physical files pass validation.
 
 | File | Layers changed | Parameters | Bytes | Repeat E |
 |---|---|---:|---:|---:|
@@ -11414,6 +11432,11 @@ We copied whole packed down projections into the cut, verified every other byte 
 | 2.69B, Four selected refits | 5, 6, 16, 19 | 2,692,905,984 | 1,572,387,744 | 1.32131 |
 | 2.69B, Four quiet refits | 1, 7, 13, 24 | 2,692,905,984 | 1,572,387,744 | 1.36934 |
 | 2.69B, Four selected repacks | 5, 6, 16, 19 | 2,692,905,984 | 1,572,387,744 | 1.34551 |
+| 2.08B, local only | None | 2,079,489,024 | 1,254,497,184 | 1.57374 |
+| 2.08B, fit on intact states | All | 2,079,489,024 | 1,254,497,184 | 2.09245 |
+| 2.08B, Four selected refits | 3, 8, 13, 24 | 2,079,489,024 | 1,254,497,184 | 1.47300 |
+| 2.08B, Four quiet refits | 4, 11, 17, 23 | 2,079,489,024 | 1,254,497,184 | 1.60241 |
+| 2.08B, Four selected repacks | 3, 8, 13, 24 | 2,079,489,024 | 1,254,497,184 | 1.57294 |
 
 The next table subtracts the selected file's E from the listed file's E. Positive values favor selection. The descriptive intervals use 2,000 matched resamples within task and difficulty. Pairs counts individual reductions in squared error.
 
@@ -11423,6 +11446,10 @@ The next table subtracts the selected file's E from the listed file's E. Positiv
 | 2.69B, fit on intact states | 4 | -0.05228 | -0.09346 to +0.01119 |
 | 2.69B, Four quiet refits | 16 | +0.04803 | -0.00346 to +0.10933 |
 | 2.69B, Four selected repacks | 19 | +0.02420 | +0.00822 to +0.04171 |
+| 2.08B, local only | 25 | +0.10074 | +0.06144 to +0.14287 |
+| 2.08B, fit on intact states | 27 | +0.61945 | +0.46163 to +0.79717 |
+| 2.08B, Four quiet refits | 27 | +0.12941 | +0.08693 to +0.17629 |
+| 2.08B, Four selected repacks | 26 | +0.09993 | +0.06092 to +0.14104 |
 
 This exploratory check recomputes the error reduction within each skill and after removing that skill entirely. Positive values favor the chosen four. The first count compares the chosen four with the original cut. These results concern the internal response before generation.
 
@@ -11432,6 +11459,75 @@ This exploratory check recomputes the error reduction within each skill and afte
 | 2.69B | order | 5 | +0.02205 | -0.01648 | +0.02718 | +0.07180 |
 | 2.69B | grid | 4 | +0.02443 | +0.03813 | +0.02607 | +0.05020 |
 | 2.69B | evidence | 8 | +0.04469 | +0.14616 | +0.01468 | -0.01202 |
+| 2.08B | balance | 7 | +0.14453 | +0.14813 | +0.09201 | +0.12573 |
+| 2.08B | order | 7 | +0.18832 | +0.17592 | +0.06180 | +0.10913 |
+| 2.08B | grid | 7 | +0.12712 | +0.11843 | +0.09560 | +0.13176 |
+| 2.08B | evidence | 4 | -0.00717 | +0.08766 | +0.16078 | +0.15350 |
+
+Autonomous deployments use neither paired activations nor a second model. The reference for successful decisions is the 120B teacher. Done requires the correct answer and the shortest permitted sequence of calls on 120 independent searches. Reading supplies the evidence in full.
+
+| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 23 | 8 | 2 | 87 | 0 | 29 | 20 | 5 | 15 |
+| 24 | 2.69B, local only | 11 | 0 | 109 | 0 | 0 | 1 | 1 | 0 | 8 |
+| 24 | 2.69B, Four selected refits | 20 | 0 | 100 | 0 | 0 | 2 | 2 | 0 | 6 |
+| 24 | 2.69B, Four quiet refits | 16 | 0 | 104 | 0 | 0 | 0 | 0 | 0 | 5 |
+| 24 | 2.69B, Four selected repacks | 11 | 0 | 109 | 0 | 0 | 1 | 1 | 0 | 7 |
+| 24 | 2.08B, local only | 0 | 0 | 0 | 73 | 47 | 0 | 0 | 0 | 0 |
+| 24 | 2.08B, Four selected refits | 0 | 0 | 0 | 48 | 72 | 0 | 0 | 0 | 0 |
+| 24 | 2.08B, Four quiet refits | 0 | 0 | 0 | 115 | 5 | 0 | 0 | 0 | 0 |
+| 24 | 2.08B, Four selected repacks | 0 | 0 | 0 | 72 | 48 | 0 | 0 | 0 | 0 |
+| 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
+| 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
+| 768 | 2.08B, local only | 0 | 0 | 0 | 74 | 46 | 0 | 0 | 0 | 0 |
+
+Gains and losses refer to the same teacher successes before and after each edit. All lost also counts regressions on tasks the teacher missed. The baseline is the local cut at the corresponding width.
+
+| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, local only | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Reading | 15 | 8 | 8 | 7 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Four selected refits | Correct month, no observation | 17 | 2 | 1 | 16 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, Four selected refits | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Four selected refits | Complete searches | 20 | 2 | 1 | 19 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, Four selected refits | Reading | 15 | 6 | 6 | 9 | 1 | 3 | 3 |
+| Tools 24 | 2.69B, Four quiet refits | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 1 |
+| Tools 24 | 2.69B, Four quiet refits | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Four quiet refits | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 1 |
+| Tools 24 | 2.69B, Four quiet refits | Reading | 15 | 5 | 5 | 10 | 1 | 4 | 4 |
+| Tools 24 | 2.69B, Four selected repacks | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Four selected repacks | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Four selected repacks | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Four selected repacks | Reading | 15 | 7 | 7 | 8 | 0 | 1 | 1 |
+| Tools 24 | 2.08B, local only | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four selected refits | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four selected refits | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four selected refits | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four selected refits | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four quiet refits | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four quiet refits | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four quiet refits | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four quiet refits | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four selected repacks | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four selected repacks | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four selected repacks | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Four selected repacks | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+
+| Panel | File | Runtime buffers MiB | Total batch seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.69B, local only | 3,407.9 | 5.5 |
+| Tools 24 | 2.69B, Four selected refits | 3,407.9 | 5.7 |
+| Tools 24 | 2.69B, Four quiet refits | 3,407.9 | 5.9 |
+| Tools 24 | 2.69B, Four selected repacks | 3,407.9 | 5.5 |
+| Tools 24 | 2.08B, local only | 3,096.7 | 8.5 |
+| Tools 24 | 2.08B, Four selected refits | 3,096.7 | 7.9 |
+| Tools 24 | 2.08B, Four quiet refits | 3,096.7 | 5.3 |
+| Tools 24 | 2.08B, Four selected repacks | 3,096.7 | 8.3 |
 
 ### Does the projection repair transfer to separate students?
 

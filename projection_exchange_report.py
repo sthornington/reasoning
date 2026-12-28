@@ -1,5 +1,7 @@
 """Separate a successful intervention from a useful physical file."""
 
+from statistics import correlation
+
 import month_progress as mp
 import preserve_report as pr
 import projection_exchange as x
@@ -61,9 +63,52 @@ def candidates(n):
     return [*x.keys(n), plain.key(n)]
 
 
+def rank_summary(panel):
+    own = []
+    swapped = []
+    scores = []
+    for i in range(26):
+        a, b = [x.error(panel, v) for v in panel["layers"][str(i)]]
+        own.append(x.error(panel, panel["cut"]) - a)
+        swapped.append((b - a) / 2)
+        scores.append(x.score(panel, i))
+    return own, swapped, scores
+
+
+def across(scans):
+    if set(scans) != {14, 24}:
+        return []
+    rows = []
+    for label, a, b in zip(
+        ("Gain", "Exchange", "Score"),
+        rank_summary(scans[24]),
+        rank_summary(scans[14]),
+        strict=True,
+    ):
+        count = sum(x > 0 and y > 0 for x, y in zip(a, b, strict=True))
+        rows.append(
+            row(
+                label,
+                sum(v > 0 for v in a),
+                sum(v > 0 for v in b),
+                count,
+                f"{correlation(a, b, method='ranked'):+.4f}",
+            )
+        )
+    return [
+        "The exploratory comparison below uses all 26 discovery layers at matching indices. Positive counts refer to individual layer scores. Spearman correlation compares both complete rankings. This comparison reuses the same questions in related cuts. The layers are dependent and the scores do not measure answer quality.",
+        "",
+        "| Measure | Positive at 2.69B | Positive at 2.08B | Positive at both | Spearman |",
+        "|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     individual, deploy, tests, behavior, costs = [], [], [], [], []
     skills = []
+    scans = {}
     files = ["teacher"]
     for n in x.t.WIDTHS:
         if not x.marker(n).exists():
@@ -72,6 +117,7 @@ def report():
         cfg = x.checked(variants[0])
         results = read(x.marker(n))["results"]
         first, second = results["discover"], results["repeat"]
+        scans[n] = first
         metrics = results["files"]
         if plain.marker(n).exists():
             variants.append(plain.key(n))
@@ -133,6 +179,7 @@ def report():
         "|---|---:|---|---:|---:|---:|---:|",
         *individual,
         "",
+        *across(scans),
         "We copied whole packed down projections into the cut, verified every other byte and reloaded the files. The repack control repeats quantization on the selected layers without fitting. The complete refit replaces all 26 projections. Lower E is better.",
         "",
         "The [error-only control](ACTIVATIONS.md#does-the-exchange-itself-improve-layer-selection) uses the same discovery data to choose four refits by improvement alone, ignoring the exchanged activations. We added it after seeing the first 2.69B intervention results. Rows appear when the physical files pass validation.",

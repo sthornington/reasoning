@@ -12,6 +12,7 @@ We can find layers that affect the same decision in two related students. A new 
 | [Student checkpoint](reports/cognition.md#does-the-projection-repair-transfer-to-separate-students) | Fitting surviving weights on intact inputs preserved the internal response to a changed premise better than fitting on previously repaired inputs in six of six comparisons. | The 3B, 8B and 14B checkpoints belong to one family. The intact-input fits retained zero, zero and five of 30 teacher successes under the short limit. |
 | [Guide used to choose channels](reports/cognition.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) | Two guided versions of the same compressed student learned to separate conflicting from sufficient evidence more strongly at the first token. | Both completed fewer independent searches. Both started from the same student and shared the tool demonstrations. |
 | [Fitting tool commands after switching guides](INQUIRY.md#does-the-model-need-to-learn-every-token-of-the-command) | Training every command token increased short searches from 8 to 13 with 14B guidance and from 8 to 19 with 8B guidance. Five newly solved searches were the same. | Only one of those five was a short-budget teacher success. The two edits lost one and five previous searches respectively. |
+| [Choosing four layers after changing width](INQUIRY.md#did-layer-selection-repeat-at-208b) | With fresh questions, the selected layers reduced aggregate error in the internal response at both widths. The full refit made that error worse at the narrower width. | The selected layers had no overlap. At 2.08B the selection still completed zero short searches. Both cuts have the same parent. |
 
 ### Did refitting the remaining weights help the deployed model?
 
@@ -85,6 +86,38 @@ The chosen four reduced error by 0.02573 compared with the cut, with a descripti
 The chosen four beat the original cut on eight of eight evidence pairs, five of eight ordering pairs, four of eight grids and two of eight balance pairs. Excluding evidence, the chosen four still beat the original cut by 0.01468 but trailed the quiet four by 0.01202. This breakdown is exploratory. The full refit achieved the lowest aggregate error, yet it exchanged eleven teacher successes for eleven others on the earlier reasoning panels.
 
 We have [registered a direct check](ACTIVATIONS.md#does-a-better-response-to-the-premise-predict-which-answers-survive) on the exact 32 pairs used for replication. It tests whether the individual questions with reduced error are also the ones where the student recovers the 120B teacher's decisions.
+
+**The first independent tool test exposed a cost.** On the short catalog the chosen four increased complete searches by one and lost three earlier reading successes. The file opened 20 web searches. Fifteen asked for the wrong month, three requested the correct month when the observation was already supplied, and two requested the required missing observation. Neither reading nor search entered layer selection.
+
+| 2.69B file, 24 tokens | Searches /120 | Teacher searches kept /20 | Reading /24 | Earlier searches lost | Earlier reading lost |
+|---|---:|---:|---:|---:|---:|
+| Cut | 1 | 0 | 8 | – | – |
+| Chosen four | 2 | 1 | 6 | 0 | 3 |
+| Quiet four | 0 | 0 | 5 | 1 | 4 |
+| Repack at chosen layers | 1 | 0 | 7 | 0 | 1 |
+| Full refit | 6 | 4 | 12 | 0 | 0 |
+
+The [simpler selection rule](ACTIVATIONS.md#does-the-exchange-itself-improve-layer-selection) picks the largest reductions in internal error at the same depths without using the partner exchanges. At 2.69B it picked layers 2, 8, 17 and 20. Comparing the two files tests how much the exchange contributes to the choice.
+
+### Did layer selection repeat at 2.08B?
+
+**Yes for the internal measurement. The 2.08B file still completed zero of 120 short searches and zero of 24 reading controls.** The same rule chose layers 3, 8, 13 and 24. Each 2.08B file occupies 1,254,497,184 bytes and has 2,079,489,024 parameters. We verified the four intended matrix changes in each new file, then compared all files on the same 32 new question pairs as at 2.69B.
+
+| 2.08B file | Error | Pairs where chosen four beat this file | Error reduction from choosing four | Descriptive 95% interval |
+|---|---:|---:|---:|---:|
+| Original cut | 1.57374 | 25 | +0.10074 | +0.06144 to +0.14287 |
+| Chosen four | 1.47300 | – | – | – |
+| Quiet four | 1.60241 | 27 | +0.12941 | +0.08693 to +0.17629 |
+| Repack at chosen layers | 1.57294 | 26 | +0.09993 | +0.06092 to +0.14104 |
+| Full refit | 2.09245 | 27 | +0.61945 | +0.46163 to +0.79717 |
+
+The four projections improved the internal response versus the cut on seven of eight pairs each in balance, ordering and grids. On supplied evidence they improved four of eight, and aggregate error rose slightly. That was the strongest skill for the wider file. The two cuts use the same pairs, so they tell us how the result changes with width and channel selection on these questions.
+
+At 24 tokens all three four-layer files failed to issue a valid initial action on any of the 120 search tasks. The chosen file reached its limit 72 times and produced 48 invalid responses. The quiet file reached its limit only five times but produced 115 invalid responses. The repack reached its limit 48 times and produced 72 invalid responses. None completed a reading control.
+
+The [rankings of the 26 layers](reports/cognition.md#can-paired-activation-exchanges-choose-which-refitted-layers-to-keep) had a Spearman correlation of 0.222 between widths. Only layers 5 and 24 had positive scores at both widths on discovery. None of the four winners were the same. This favors measuring each cut separately. The simpler rule selected layers 1, 11, 13 and 25 at 2.08B.
+
+One layer deserves a separate test. At 2.08B, layer 13 had a slightly negative discovery score but ranked first in its depth range. We kept it under the original rule. On replication its individual correction reached 1.47546 error, close to 1.47300 for all four together. We spotted this after looking at the data. The individual test used an activation intervention and has yet to establish what a file with only that edit can do.
 
 ### Does the model need to learn every token of the command?
 

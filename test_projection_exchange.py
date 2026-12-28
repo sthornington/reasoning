@@ -186,3 +186,17 @@ class Exchange(unittest.TestCase):
             self.assertEqual(plain.job(n).requires, (x.marker(n),))
             for prefix in ("state-tool-direct-", "layer-reserve-", "exchange-answer-"):
                 self.assertIn(plain.marker(n), jobs[prefix + k].requires)
+
+    def test_paired_width_ranks(self):
+        import projection_exchange_report as report
+
+        measurements = {str(i): [[1 + i], [30]] for i in range(26)}
+        panel = {"energy": [1], "cut": [17], "layers": measurements}
+        other = {
+            **panel,
+            "layers": {str(i): measurements[str(25 - i)] for i in range(26)},
+        }
+        self.assertFalse(report.across({24: panel}))
+        summaries = report.across({24: panel, 14: other})
+        self.assertIn("| Gain | 16 | 16 | 6 | -1.0000 |", summaries)
+        self.assertIn("| Exchange | 26 | 26 | 26 | -1.0000 |", summaries)
