@@ -11192,6 +11192,7 @@ The [unaided replication](ACTIVATIONS.md#does-the-grid-improvement-survive-a-sec
 | Main | 2.69B, fit on repaired states | 40 | 5 | 3 | 1 | 14 | -13 | -20 to -6 | 3 | 0 | 0 |
 | Repeat | 2.69B, local only | 25 | 9 | 8 | 0 | 0 | +0 | +0 to +0 | 6 | 2 | 0 |
 | Repeat | 2.69B, fit on intact states | 27 | 6 | 5 | 1 | 4 | -3 | -7 to +1 | 4 | 1 | 0 |
+| Repeat | 2.69B, fit on repaired states | 22 | 7 | 6 | 3 | 5 | -2 | -7 to +3 | 3 | 3 | 0 |
 
 Each pair requires two different answers. Limit counts questions reaching the end of the work allowance without closing it. Early counts questions ending with a stop token before closing the work. In both cases the student receives a separate final answer request. Prior counts pairs solved by both the original cut and the 120B teacher. The last four columns divide just those pairs into retained successes and three types of loss.
 
@@ -11202,6 +11203,7 @@ Each pair requires two different answers. Limit counts questions reaching the en
 | Main | 2.69B, fit on repaired states | 224 | 209 | 0 | 16 | 2 | 4 | 10 | 0 |
 | Repeat | 2.69B, local only | 112 | 94 | 0 | 8 | 8 | 0 | 0 | 0 |
 | Repeat | 2.69B, fit on intact states | 112 | 89 | 0 | 8 | 4 | 4 | 0 | 0 |
+| Repeat | 2.69B, fit on repaired states | 112 | 108 | 0 | 8 | 3 | 0 | 5 | 0 |
 
 Independent searches require a correct decision with the shortest permitted tool sequence. First actions cover 120 search tasks. Reading supplies the records on 24 other tasks.
 
@@ -11339,6 +11341,15 @@ Relative to 2.69B, local only.
 | Repeat | 2.69B, fit on intact states | riddle | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
 | Repeat | 2.69B, fit on intact states | rule | 2 | 1 | 0 | 2 | 0 | 0 | 0 |
 | Repeat | 2.69B, fit on intact states | Games | 12 | 0 | 0 | 12 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on repaired states | All pairs | 48 | 7 | 6 | 42 | 3 | 5 | 5 |
+| Repeat | 2.69B, fit on repaired states | balance | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on repaired states | order | 8 | 2 | 2 | 6 | 2 | 0 | 0 |
+| Repeat | 2.69B, fit on repaired states | grid | 8 | 3 | 3 | 5 | 0 | 3 | 3 |
+| Repeat | 2.69B, fit on repaired states | evidence | 8 | 1 | 1 | 7 | 1 | 2 | 2 |
+| Repeat | 2.69B, fit on repaired states | logic | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on repaired states | riddle | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on repaired states | rule | 2 | 1 | 0 | 2 | 0 | 0 | 0 |
+| Repeat | 2.69B, fit on repaired states | Games | 12 | 0 | 0 | 12 | 0 | 0 | 0 |
 
 Relative to 2.69B, repack only.
 
@@ -11375,6 +11386,52 @@ Relative to 2.69B, repack only.
 | Main | 2.69B, fit on repaired states | 3,407.9 | 303.0 |
 | Repeat | 2.69B, local only | 3,407.9 | 172.6 |
 | Repeat | 2.69B, fit on intact states | 3,407.9 | 168.5 |
+| Repeat | 2.69B, fit on repaired states | 3,407.9 | 176.4 |
+
+### Can paired activation exchanges choose which refitted layers to keep?
+
+The [selection rule](ACTIVATIONS.md#can-paired-activation-exchanges-choose-which-refitted-layers-to-keep) uses 16 new pairs for discovery, then tests the selected and quiet layers on 32 other pairs. For every question we compare its response to the changed premise with the response of the intact 3.22B student. The internal error E uses the final normalized hidden state at the last prompt token. It divides the norm of the difference from that target by the norm of the target. The model sees no supplied calculation or answer prefix.
+
+Each row changes one layer. Gain is the reduction in E from adding the refitted projection's correction. Exchange is half the increase in E when each question receives its partner's correction instead. The smaller of those two quantities is the score. Discovery and Repeat give the scores on separate panels. A positive score requires that the repair helps and that exchanging the correction makes the result worse.
+
+| Width | Layer | Choice | Discovery | Repeat gain | Repeat exchange | Repeat score |
+|---|---:|---|---:|---:|---:|---:|
+| 2.69B | 5 | Selected | +0.00856 | +0.01859 | -0.00523 | -0.00523 |
+| 2.69B | 1 | Quiet | -0.00081 | +0.00327 | -0.00005 | -0.00005 |
+| 2.69B | 6 | Selected | +0.00165 | -0.00205 | +0.00000 | -0.00205 |
+| 2.69B | 7 | Quiet | -0.00037 | -0.00976 | +0.00649 | -0.00976 |
+| 2.69B | 16 | Selected | +0.00347 | +0.01479 | +0.00545 | +0.00545 |
+| 2.69B | 13 | Quiet | +0.00020 | +0.00810 | -0.00286 | -0.00286 |
+| 2.69B | 19 | Selected | +0.00646 | +0.00914 | +0.00200 | +0.00200 |
+| 2.69B | 24 | Quiet | +0.00053 | +0.00284 | +0.00142 | +0.00142 |
+
+We copied whole packed down projections into the cut, verified every other byte and reloaded the files. The repack control repeats quantization on the selected layers without fitting. The complete refit replaces all 26 projections. Lower E is better.
+
+| File | Layers changed | Parameters | Bytes | Repeat E |
+|---|---|---:|---:|---:|
+| 2.69B, local only | None | 2,692,905,984 | 1,572,387,744 | 1.34704 |
+| 2.69B, fit on intact states | All | 2,692,905,984 | 1,572,387,744 | 1.26902 |
+| 2.69B, Four selected refits | 5, 6, 16, 19 | 2,692,905,984 | 1,572,387,744 | 1.32131 |
+| 2.69B, Four quiet refits | 1, 7, 13, 24 | 2,692,905,984 | 1,572,387,744 | 1.36934 |
+| 2.69B, Four selected repacks | 5, 6, 16, 19 | 2,692,905,984 | 1,572,387,744 | 1.34551 |
+
+The next table subtracts the selected file's E from the listed file's E. Positive values favor selection. The descriptive intervals use 2,000 matched resamples within task and difficulty. Pairs counts individual reductions in squared error.
+
+| Comparator | Pairs /32 | Reduction | 95% interval |
+|---|---:|---:|---:|
+| 2.69B, local only | 19 | +0.02573 | +0.00811 to +0.04661 |
+| 2.69B, fit on intact states | 4 | -0.05228 | -0.09346 to +0.01119 |
+| 2.69B, Four quiet refits | 16 | +0.04803 | -0.00346 to +0.10933 |
+| 2.69B, Four selected repacks | 19 | +0.02420 | +0.00822 to +0.04171 |
+
+This exploratory check recomputes the error reduction within each skill and after removing that skill entirely. Positive values favor the chosen four. The first count compares the chosen four with the original cut. These results concern the internal response before generation.
+
+| Width | Skill | Improved /8 | Versus cut | Versus quiet | Other skills versus cut | Other skills versus quiet |
+|---|---|---:|---:|---:|---:|---:|
+| 2.69B | balance | 2 | -0.00523 | -0.05366 | +0.03268 | +0.07012 |
+| 2.69B | order | 5 | +0.02205 | -0.01648 | +0.02718 | +0.07180 |
+| 2.69B | grid | 4 | +0.02443 | +0.03813 | +0.02607 | +0.05020 |
+| 2.69B | evidence | 8 | +0.04469 | +0.14616 | +0.01468 | -0.01202 |
 
 ### Does the projection repair transfer to separate students?
 

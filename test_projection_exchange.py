@@ -152,3 +152,15 @@ class Exchange(unittest.TestCase):
         self.assertEqual(
             rep.reduction(panel(3), [4] * 32, [1] * 32), [32, 0.5, 0.5, 0.5]
         )
+
+    def test_excluding_a_skill_recomputes_both_norms(self):
+        import exchange_answers as a
+        import projection_exchange_report as rep
+
+        chosen = [1 if q.domain == "evidence" else 9 for q in a.cases()[::2]]
+        rows = list(
+            rep.by_domain({"cut": [4] * 32, "energy": [4] * 32}, chosen, [16] * 32)
+        )
+        self.assertEqual(rows[-1], ["evidence", 8, 0.5, 1.5, -0.5, 0.5])
+        self.assertEqual(rows[0][:4], ["balance", 0, -0.5, 0.5])
+        self.assertRaises(ValueError, list, rep.by_domain({"cut": []}, chosen, []))

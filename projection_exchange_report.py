@@ -27,8 +27,38 @@ def reduction(panel, baseline, after):
     return x.t.contrast((baseline, energy), (after, energy))
 
 
+def by_domain(panel, chosen, neighbors):
+    """Keep the pair order fixed when recalculating norms after dropping a skill."""
+    import exchange_answers as a
+
+    domains = [q.domain for q in a.cases()[::2]]
+    if len(domains) != len(panel["cut"]) or len(domains) != 32:
+        raise ValueError("Mismatched replication panel")
+    for domain in a.s.s.lessons.KINDS:
+        here = [i for i, d in enumerate(domains) if d == domain]
+        rest = [i for i, d in enumerate(domains) if d != domain]
+        if len(here) != 8:
+            raise ValueError("Missing skill")
+
+        def gap(indices, control):
+            sub = {"energy": [panel["energy"][i] for i in indices]}
+            return x.error(sub, [control[i] for i in indices]) - x.error(
+                sub, [chosen[i] for i in indices]
+            )
+
+        yield [
+            domain,
+            sum(chosen[i] < panel["cut"][i] for i in here),
+            gap(here, panel["cut"]),
+            gap(here, neighbors),
+            gap(rest, panel["cut"]),
+            gap(rest, neighbors),
+        ]
+
+
 def report():
     individual, deploy, tests, behavior, costs = [], [], [], [], []
+    skills = []
     files = ["teacher"]
     for n in x.t.WIDTHS:
         if not x.marker(n).exists():
@@ -39,6 +69,12 @@ def report():
         first, second = results["discover"], results["repeat"]
         metrics = results["files"]
         base, fit, _ = x.sources(n)
+        for domain, wins, *deltas in by_domain(
+            second, metrics[variants[0]]["losses"], metrics[variants[1]]["losses"]
+        ):
+            skills.append(
+                row(x.t.WIDTHS[n], domain, wins, *(f"{d:+.5f}" for d in deltas))
+            )
         for i, label, *values in matched_scores(first, second):
             individual.append(
                 row(x.t.WIDTHS[n], i, label, *(f"{v:+.5f}" for v in values))
@@ -100,6 +136,12 @@ def report():
         "| Comparator | Pairs /32 | Reduction | 95% interval |",
         "|---|---:|---:|---:|",
         *tests,
+        "",
+        "This exploratory check recomputes the error reduction within each skill and after removing that skill entirely. Positive values favor the chosen four. The first count compares the chosen four with the original cut. These results concern the internal response before generation.",
+        "",
+        "| Width | Skill | Improved /8 | Versus cut | Versus quiet | Other skills versus cut | Other skills versus quiet |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *skills,
         "",
     ]
     if behavior:

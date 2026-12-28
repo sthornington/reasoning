@@ -27,6 +27,7 @@ def report():
     import evidence_live
     import evidence_scale_report
     import evidence_triples
+    import exchange_answers
     import gate_boundary
     import gate_exchange
     import gate_guidance
@@ -226,6 +227,7 @@ def report():
         + evidence_live.report()
         + refit_report.report()
         + projection_exchange_report.report()
+        + exchange_answers.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()

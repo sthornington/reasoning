@@ -64,7 +64,27 @@ At the same 768-token limit the local student reserves room for an answer and th
 
 The [breakdown of lost answers](reports/cognition.md#can-refitting-the-surviving-projections-recover-both-widths) gives us a more specific target. The sequential fit reached its work limit on 209 of 224 questions, compared with 175 for the cut. Yet both final answers were complete in all 14 lost teacher pairs. Four repeated the same answer when a changed premise required a different one. Ten gave different answers with at least one wrong. On the smaller repeat panel, all four teacher pairs lost by the intact-input fit received the same reply twice.
 
-We [fixed the next selection rule](ACTIVATIONS.md#can-paired-activation-exchanges-choose-which-refitted-layers-to-keep) before running the layer comparison. It exchanges the correction from each repaired layer between paired questions. We will test four chosen projections together against four quiet projections, a repack at the chosen layers and the original cut.
+On the repeat, the sequential fit kept six of 48 teacher successes against eight for the cut. It gained three, lost five and won none of the 12 games. The net change of −2 had a descriptive interval of −7 to +3. It reached the work limit on 108 of 112 questions. All five lost pairs received different, completed replies with at least one error. Across both panels the sequential fit kept nine of the 143 teacher successes, compared with 24 for the cut. The decline repeated in direction, although the smaller panel alone is inconclusive.
+
+### Can exchanging activations identify useful layers?
+
+**The chosen four improved the internal response to new questions at 2.69B. The advantage over four quiet layers depended on the evidence questions.** The [selection rule](ACTIVATIONS.md#can-paired-activation-exchanges-choose-which-refitted-layers-to-keep) tested all 26 layers individually on 16 discovery pairs. Each pair changed a premise. At one layer we measured how much a refitted projection changed the signal, then exchanged just that change between the two questions. A positive score required the refit to improve the response and the exchange to weaken it. We chose one layer in each depth range, then tested those choices on 32 other pairs.
+
+Here the target is how the intact 3.22B student responds to the changed premise. We measure the error at the final normalized hidden state before the model starts generating. The [physical comparison](reports/cognition.md#can-paired-activation-exchanges-choose-which-refitted-layers-to-keep) uses three independently reloaded files, all 1,572,387,744 bytes and 2,692,905,984 parameters. The files use no partner question during normal inference.
+
+| File | Layers changed | Error on 32 new pairs | Pairs where chosen four beat this file |
+|---|---|---:|---:|
+| Original cut | None | 1.34704 | 19 |
+| Chosen four | 5, 6, 16, 19 | 1.32131 | – |
+| Quiet four | 1, 7, 13, 24 | 1.36934 | 16 |
+| Repack without fitting | 5, 6, 16, 19 | 1.34551 | 19 |
+| Full refit | All 26 | 1.26902 | 4 |
+
+The chosen four reduced error by 0.02573 compared with the cut, with a descriptive 95% interval of 0.00811 to 0.04661. The reduction against the quiet four was 0.04803 with an interval of −0.00346 to 0.10933. Three of the four choices still ranked above the control at the same depth. Only layers 16 and 19 repeated both positive effects. At layer 5 the exchanged correction worked better. Layer 6 increased error.
+
+The chosen four beat the original cut on eight of eight evidence pairs, five of eight ordering pairs, four of eight grids and two of eight balance pairs. Excluding evidence, the chosen four still beat the original cut by 0.01468 but trailed the quiet four by 0.01202. This breakdown is exploratory. The full refit achieved the lowest aggregate error, yet it exchanged eleven teacher successes for eleven others on the earlier reasoning panels.
+
+We have [registered a direct check](ACTIVATIONS.md#does-a-better-response-to-the-premise-predict-which-answers-survive) on the exact 32 pairs used for replication. It tests whether the individual questions with reduced error are also the ones where the student recovers the 120B teacher's decisions.
 
 ### Does the model need to learn every token of the command?
 

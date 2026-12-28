@@ -226,6 +226,7 @@ def order_followups(early_layouts, trimmed):
     import down_lora
     import evidence_live
     import evidence_scales
+    import exchange_answers
     import function_order
     import gate_boundary
     import gate_direction
@@ -990,6 +991,7 @@ def order_followups(early_layouts, trimmed):
                                             yield independent.pop(
                                                 "independent-direct-" + name
                                             )
+                            yield from exchange_answers.jobs()
                             yield from cutoff_trial.jobs("direct")
                             for n in (24, 14):
                                 yield from layer_reserve.jobs(
