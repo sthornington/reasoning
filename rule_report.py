@@ -1,6 +1,7 @@
 """Aggregate rule intervention and deployment checks with whole-family comparisons."""
 
 import random
+from collections import Counter
 from math import comb
 from statistics import mean
 
@@ -180,7 +181,10 @@ def head_to_head(budget, results):
         ("track-24-gatedone", r.PHYSICAL),
         (reduced.KEEP, (reduced.PARENT, reduced.REST, reduced.SVD)),
         ("rule-balanced", (reduced.PARENT, "rule-skewed")),
-        ("rule-search", (reduced.PARENT, "rule-neutral", "rule-energy", "rule-search-flip")),
+        (
+            "rule-search",
+            (reduced.PARENT, "rule-neutral", "rule-energy", "rule-search-flip"),
+        ),
         ("rule-command", (reduced.PARENT, "rule-search", "rule-command-flip")),
     ):
         if edit not in results:
@@ -263,6 +267,83 @@ def duration(data, task):
     ]
 
 
+def family_changes(strata):
+    """Exact distribution of a stratified paired bootstrap for net counts."""
+    if not strata or not all(strata):
+        raise ValueError("Missing family stratum")
+    ways = Counter({0: 1})
+    delta = []
+    for group in strata:
+        counts = Counter(group)
+        delta.extend(group)
+        for _ in group:
+            updated = Counter()
+            for x, n in ways.items():
+                for y, m in counts.items():
+                    updated[x + y] += n * m
+            ways = updated
+
+    def percentile(numerator):
+        total = sum(ways.values())
+        accumulated = 0
+        for value, count in sorted(ways.items()):
+            accumulated += count
+            if accumulated * 40 >= numerator * total:
+                return value
+
+    return [
+        sum(delta),
+        sum(x > 0 for x in delta),
+        sum(x < 0 for x in delta),
+        percentile(1),
+        percentile(39),
+    ]
+
+
+def across_families(qs, results):
+    if "teacher" not in results or r.BASE not in results:
+        return
+    for control in (r.BASE, reduced.PARENT):
+        if control not in results:
+            continue
+        for key, trial in results.items():
+            if key in ("teacher", control) or (control != r.BASE and key not in r.ALL):
+                continue
+            strata = []
+            gained = lost = kept = 0
+            for domain in r.DOMAINS:
+                ref = results["teacher"][domain]["hits"]
+                previous = results[control][domain]["hits"] & ref
+                now = trial[domain]["hits"] & ref
+                gained += len(now - previous)
+                lost += len(previous - now)
+                kept += len(now)
+                strata.append(
+                    [
+                        sum(
+                            int(q.uid in now) - int(q.uid in previous)
+                            for q in qs[i : i + 4]
+                        )
+                        for i in range(0, len(qs), 4)
+                        if qs[i].domain == domain
+                    ]
+                )
+            net, up, down, low, high = family_changes(strata)
+            if net != gained - lost or any(len(v) != r.SIZES["eval"] for v in strata):
+                raise ValueError("Misaligned family totals")
+            yield row(
+                r.MODELS[key],
+                r.MODELS[control],
+                kept,
+                gained,
+                lost,
+                net,
+                up,
+                down,
+                f"{low:+d} to {high:+d}",
+            )
+
+
 def deployments():
     details = []
     comparisons = []
@@ -333,7 +414,8 @@ def deployments():
     coverage = list(
         strong_reference(panels.get(direct.LIMIT, {}), panels.get(r.live.BUDGET, {}))
     )
-    return details, comparisons, contrasts, costs, coverage, patterns, timing
+    families = list(across_families(qs, panels.get(r.live.BUDGET, {})))
+    return details, comparisons, contrasts, costs, coverage, patterns, timing, families
 
 
 def report():
@@ -436,7 +518,9 @@ def report():
                 )
             )
         lines.append("")
-    tests, comparisons, contrasts, costs, coverage, patterns, timing = deployments()
+    tests, comparisons, contrasts, costs, coverage, patterns, timing, families = (
+        deployments()
+    )
     if tests:
         lines += [
             "The evaluation uses another 12 families per task. The 24-token run gives no deliberation. The 768-token run allows deliberation, with a reserved final answer for the students. Neither run receives an answer prefix or candidates. First and Second count pairs with both answers correct for each reversal. Stable counts unchanged answers matching either candidate under the double change, including consistent errors. Whole requires all four correct. Shortcut counts answers choosing the maximum when asked for one true statement or following clue order when it is incorrect.",
@@ -504,6 +588,17 @@ def report():
             "| Direct file | Task | Unit | Reference | Kept | Missed | Extra | Shared | Long only | Recovered | Gained | Lost |",
             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             *coverage,
+            "",
+        ]
+    if families:
+        lines += [
+            "### How sensitive are the gains to which puzzles we sampled?",
+            "",
+            "At 768 tokens, Kept counts successes shared with the teacher. Gains and losses compare the same teacher successes against the specified control. Higher and Lower count families gaining or losing at least one success on balance. The 95% interval is for the net count. It resamples twelve logic and twelve letter families with replacement, keeping all four questions in each family together and using identical draws for both files. We compute the full discrete bootstrap distribution. This exploratory interval excludes variation from training seeds and the choice of benchmark.",
+            "",
+            "| File | Control | Kept /92 | Gained | Lost | Net | Higher /24 | Lower /24 | 95% interval |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---|",
+            *families,
             "",
         ]
     return lines

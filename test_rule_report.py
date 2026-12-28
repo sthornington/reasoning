@@ -6,6 +6,12 @@ import rule_report as rep
 
 
 class Report(unittest.TestCase):
+    def test_resample_whole_families_separately_by_domain(self):
+        self.assertEqual(rep.family_changes([[4, 4], [-1, -1]]), [6, 2, 2, 6, 6])
+        self.assertEqual(rep.family_changes([[4, -4], [0, 0]]), [0, 1, 1, -8, 8])
+        self.assertEqual(rep.family_changes([[1, 1, 0], [0]]), [2, 2, 0, 0, 3])
+        self.assertRaises(ValueError, rep.family_changes, [[], [1]])
+
     def test_how_instruction_change_failed(self):
         a, b = "one", "three"
         for pair, kind in (
