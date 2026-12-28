@@ -6,6 +6,31 @@ We can find layers that affect the same decision in two related students. A new 
 
 **We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** The 3.22B and 2.69B students descend from the same Ministral checkpoint. We also [tested three distinct checkpoints](reports/cognition.md#do-the-search-and-weight-fit-repeat-on-separate-checkpoints). Changing teachers has been tested separately in answer training.
 
+**Can measurements from two students guide surgery on a third?** On each checkpoint we compared the weight correction fitted to what paired questions have in common with one fitted to what changes between them. The latter is more concentrated near the end of the model. The percentages measure the share of the squared size of each correction in roughly the last fifth of the layers.
+
+| Model | Last layers | Common part | Changed premise | Agreement with the other two students |
+|---|---:|---:|---:|---:|
+| 3B | 5 of 26 | 45.2% | 66.1% | 9 of 13 |
+| 8B | 7 of 34 | 44.7% | 62.1% | 11 of 17 |
+| 14B | 8 of 40 | 39.6% | 50.7% | 10 of 20 |
+
+For each adjacent pair of layers we asked which has the larger ratio of change to common correction. The other two students [predicted that choice](reports/cognition.md#can-two-students-choose-where-a-third-should-keep-more-channels) in 30 of 50 pairs. Always choosing the later layer agreed with the target in 29 of 50. Using the other students corrected eight choices and spoiled seven. That leaves little evidence that the other students add information beyond depth. This comparison is exploratory.
+
+The [physical test](ACTIVATIONS.md#can-two-students-choose-where-a-third-should-keep-more-channels) gives the chosen layer more channels and its neighbor fewer. Each model uses its own activations to select individual channels. This tests whether the **allocation** transfers. The reference for the fit is each intact student. No teacher answers enter these edits.
+
+**First target, 3B.** The allocation chosen using 8B and 14B gave lower final-layer error than the reverse, either fixed depth choice and the 3B model's own rule on both new panels. It gave higher error than dividing the channels evenly on both. The prediction against uniform width failed. Only the second panel's interval for that comparison excluded zero.
+
+| Allocation at the same parameter count | Error on panel 1 | Error on panel 2 | Intact token pairs kept /8 |
+|---|---:|---:|---:|
+| Uniform | 0.7364 | 0.7669 | 1 |
+| Chosen by 8B and 14B | 0.7512 | 0.7988 | 1 |
+| Reverse the choice | 0.7863 | 0.8238 | 2 |
+| Later layer | 0.7697 | 0.8153 | 3 |
+| Earlier layer | 0.7680 | 0.8195 | 3 |
+| Chosen by 3B | 0.7629 | 0.8139 | 3 |
+
+Lower error means the last block responded more like the intact model when a premise changed. The token test supplies the common answer prefix. The intact checkpoint got both first differing tokens right on only four of 64 pairs per panel. The uniform cut and the allocation chosen by the other students each kept a different one of those eight successes. This is too little evidence to select a deployment. The [work exchange](INQUIRY.md#where-does-the-first-loss-appear-during-generation) measures complete answers separately.
+
 The clearest repeatable improvement on complete tasks comes from [when we use the tool adapter](INQUIRY.md#does-the-same-adapter-help-before-and-after-the-student-thinks). Asking for a command immediately instead of first generating work with that adapter raised tool completions from 2 to 41 of 120 at 3.22B and from 6 to 44 at 2.69B. The same 24 tasks improved at both widths. This procedure changes how we run the model. It saves generated tokens and leaves the weights the same size.
 
 The most useful test of a new edit is to make separate predictions about activations and behavior. Change one premise, include cases where the answer should stay fixed, swap the relevant internal signals, and repeat the test on unseen examples. Then train the selected layers and a comparable set of other layers at the same cost. Reload both files and count which teacher successes survive. The [assignment experiment](INQUIRY.md#what-still-goes-wrong-after-two-successful-game-moves) illustrates why we keep the last comparison.
@@ -73,6 +98,21 @@ The [longer trial](reports/cognition.md#does-matching-the-right-partners-help-wh
 The full intervention recovered 16 of 20 individual timeouts before the cut and nine of 25 afterward. Two teacher pairs improved in both files. Neither file lost an original pair. These are alternative endings for the same attempts. This pilot cannot separate the benefit of earlier reasoning from the model's ability to answer directly once prompted.
 
 **Applying the same controller exposed six teacher successes lost to the cut.** The narrower file kept four of the intact file's ten, losing two each in ordering and evidence, one in balance and one in logic. It kept both grid pairs, one balance pair and one riddle pair. Neither file solved the teacher's rule pair. The 3B comparison shares a source checkpoint and fourteen pairs. We still need evidence across checkpoints, independent questions and complete tool tasks.
+
+## Where does the first loss appear during generation?
+
+**On the first 3B panel, restoring the model that wrote the work helped more than restoring the model that answered.** We [crossed the two stages](reports/cognition.md#does-narrowing-hurt-the-work-or-the-final-answer) on 14 pairs outside the stopping pilot. The 120B teacher solved 12. Within each pair the four attempts contributed equal lengths of work, ranging from 486 to 741 tokens across pairs. We gave the reader the original question, the assigned work, the same closing marker and response label, and 24 tokens to answer.
+
+| Writer | Reader | Correct /28 | Pairs /14 | Teacher kept /12 |
+|---|---|---:|---:|---:|
+| Narrowed | Narrowed | 12 | 5 | 5 |
+| Narrowed | Intact | 14 | 6 | 6 |
+| Intact | Narrowed | 21 | 10 | 9 |
+| Intact | Intact | 22 | 10 | 9 |
+
+Both readers retained the same nine teacher pairs with intact work. The narrowed reader gained four and lost none compared with its own work. The intact reader using the narrowed writer's work gained only one over the fully narrowed version. Both readers timed out on all 28 questions with blank work, so that control cannot separate needing work from needing more time to answer.
+
+**The reader followed misleading work too.** We kept the question fixed and exchanged work with the other member of its pair. Of 21 correct answers the narrowed reader gave with intact work, 20 became the other question's answer. Work can contain candidate answers. The result shows that the text strongly influences decisions, and leaves open how much the reader recomputed. Supplying intact work at inference would still require the larger model. Separate panels and independently narrowed checkpoints are [scheduled for replication](ACTIVATIONS.md#does-narrowing-damage-the-work-or-the-final-answer).
 
 ## Can we reuse the larger student's layer numbers?
 
@@ -430,6 +470,16 @@ Local error tests each layer on inputs from the intact model. Response error let
 The block fit passed the local prediction and failed both response predictions. The simpler row fit reduced response error relative to the cut on 22 of 32 pairs before work and 47 of 64 pairs at the direct answer. This comparison is exploratory. We [recorded a prediction at 2.08B](ACTIVATIONS.md#does-one-gain-per-output-row-generalize-better) before running that fit. The same method must face autonomous reasoning, games and tool use before we can judge whether it saves useful computation.
 
 **No scale choice completed more than two of 120 independent tool tasks with 24 tokens per turn.** The block fit made 15 correct first requests against one for the starting file. It completed two tasks and lost all eight previously correct reading decisions. Shifting the fitted gains also raised correct first requests to twelve, completed two tasks and kept five readings. The row fit kept the same single complete task as the starting file. It lost two readings and added four, reaching ten of 24. The teacher completed 20 tool tasks and passed 15 reading controls at this short limit. The block fit kept one of those 20 tool successes, the shifted fit kept two and the other files kept none.
+
+**The two scale edits recovered eight of the same teacher pairs and lost five of the same pairs.** Five shared gains came from grid navigation. Neither edit retained a teacher success in logic or riddles. Both missed 60 teacher pairs that the original cut missed as well. These edits share a parent, training inputs and test questions.
+
+| 2.69B scale choice | Solved /112 | Teacher kept /95 | Gained | Lost | Net change with 95% interval | Games /24 | Batched seconds |
+|---|---:|---:|---:|---:|---|---:|---:|
+| Unchanged | 17 | 16 | — | — | — | 0 | 334 |
+| Block | 22 | 21 | 13 | 8 | +5, −3 to +13 | 0 | 350 |
+| Row | 25 | 23 | 14 | 7 | +7, −2 to +16 | 0 | 336 |
+
+Each file used 3,408 MiB in GPU buffers during the main test. The intact 3.22B student kept 59 of the teacher's 95 pairs and won 20 games. Both intervals for changes from the unedited cut include zero. The row fit gained nine and lost seven teacher pairs compared with the block fit. The [paired results](reports/cognition.md#can-existing-quantization-scales-carry-the-correction) include the control that shifts the scales as each evaluation finishes.
 
 ## Did the reasoning gain repeat on fresh questions?
 

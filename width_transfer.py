@@ -242,16 +242,23 @@ def report():
         cfg = config(role)
         sizes = cfg["schedules"]
         transferred = sizes["others"][::2]
-        matches = [
-            sum(x == y for x, y in zip(transferred, sizes[k][::2], strict=True))
-            for k in ("own", "later")
+        own = sizes["own"][::2]
+        predicted, depth = [
+            {
+                i
+                for i, (x, y) in enumerate(zip(own, sizes[k][::2], strict=True))
+                if x == y
+            }
+            for k in ("others", "later")
         ]
         profiles.append(
             row(
                 name,
                 f"{tail} / {len(g)}",
                 *(f"{100 * x:.1f}%" for x in ratios),
-                *(f"{v} / {len(transferred)}" for v in matches),
+                *(f"{len(v)} / {len(transferred)}" for v in (predicted, depth)),
+                len(predicted - depth),
+                len(depth - predicted),
                 f"{cfg['parameters']:,}",
             )
         )
@@ -290,10 +297,10 @@ def report():
     lines = [
         "### Can two students choose where a third should keep more channels?",
         "",
-        "The first table summarizes the rank-eight weight corrections. The percentages give the share of each fit's squared matrix norm in the last fifth of the layers, rounded to the nearest layer. For each neighboring pair of layers, two other models choose which one keeps more channels. Own and Later count how often their choice agrees with the target's own profile or favors the later layer. Parameters count the narrowed language backbone and output head.",
+        "The percentages give the share of each rank-eight fit's squared matrix norm in the last fifth of the layers, rounded to the nearest layer. For each neighboring pair, count how often two other models or a rule favoring the later layer agree with the target's own profile. Gains and losses compare the two donors with that rule. Parameters count the narrowed language backbone and output head.",
         "",
-        "| Model | Last layers | Average fit | Change fit | Own | Later | Parameters |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Model | Last layers | Average fit | Change fit | Two donors | Later layer | Gained | Lost | Parameters |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *profiles,
         "",
         "The [transfer test](ACTIVATIONS.md#can-two-students-choose-where-a-third-should-keep-more-channels) holds the total width fixed. Uniform keeps three quarters at each layer. All other cuts divide each pair into five eighths and seven eighths. Each model still selects individual channels with its own activations. The transfer concerns only how many channels to keep.",

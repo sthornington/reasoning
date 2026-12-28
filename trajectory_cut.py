@@ -495,11 +495,23 @@ def teacher_counts(teacher, control, matched):
     ]
 
 
+def shared_changes(teacher, reference, block, single):
+    base = teacher & reference
+    first, second = teacher & block, teacher & single
+    return [
+        len((first & second) - base),
+        len(base - first - second),
+        len(first ^ second),
+        len(base & first & second),
+        len(teacher - base - first - second),
+    ]
+
+
 def retention(*, scales=False):
     import layer_reserve as z
     import work_repeat as r
 
-    rows = []
+    rows, overlaps = [], []
 
     def repeat(k):
         score = r.checked(k)
@@ -514,29 +526,44 @@ def retention(*, scales=False):
         teacher = get("teacher")[:3]
         for n, size in WIDTHS.items():
             match, local, rotate = keys(n)
-            controls = (local, rotate, z.t.BASE, z.t.INTACT)
+            comparisons = {match: (local, rotate, z.t.BASE, z.t.INTACT)}
             if scales:
                 import packed_gain
 
                 match, single, shifted = packed_gain.keys(n)
-                controls = (local, single, shifted)
-            if not done(match).is_file():
-                continue
-            edited = get(match)
-            for control in controls:
-                if done(control).is_file():
-                    rows.append(
+                comparisons = {
+                    match: (local, single, shifted),
+                    single: (local, shifted),
+                    shifted: (local,),
+                }
+                if all(done(k).is_file() for k in (local, match, single)):
+                    overlaps.append(
                         row(
                             label,
-                            z.FILES[match] if scales else size,
-                            z.FILES[control],
-                            *teacher_counts(teacher, get(control), edited),
+                            size,
+                            *shared_changes(
+                                teacher[0], get(local)[0], get(match)[0], get(single)[0]
+                            ),
                         )
                     )
+            for target, controls in comparisons.items():
+                if not done(target).is_file():
+                    continue
+                edited = get(target)
+                for control in controls:
+                    if done(control).is_file():
+                        rows.append(
+                            row(
+                                label,
+                                z.FILES[target] if scales else size,
+                                z.FILES[control],
+                                *teacher_counts(teacher, get(control), edited),
+                            )
+                        )
     if not rows:
         return []
-    subject = "block scale fit" if scales else "matched cut"
-    return [
+    subject = "scale edit" if scales else "matched cut"
+    lines = [
         f"For each panel consider only the pairs and games solved by the 120B teacher. Compare the {subject} with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.",
         "",
         f"| Panel | {subject.capitalize()} | Reference | Pairs gained | Lost | Net | Interval | Games gained | Lost |",
@@ -544,6 +571,16 @@ def retention(*, scales=False):
         *rows,
         "",
     ]
+    if overlaps:
+        lines += [
+            "Compare the block and row fits with the unedited local cut on teacher successes. Shared gains and losses require both fits to change the same pair. Only one changed counts pairs on which the fits disagree. The two fits share training data and a parent file.",
+            "",
+            "| Panel | Size | Shared gains | Shared losses | Only one changed | Always right | Always missed |",
+            "|---|---|---:|---:|---:|---:|---:|",
+            *overlaps,
+            "",
+        ]
+    return lines
 
 
 def report():

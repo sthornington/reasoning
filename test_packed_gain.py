@@ -9,6 +9,12 @@ import packed_gain as p
 
 
 class Packed(unittest.TestCase):
+    def test_shared_teacher_outcomes(self):
+        counts = p.t.shared_changes(
+            set(range(7)), {1, 2, 3, 9}, {1, 3, 4, 8}, {1, 4, 5, 8}
+        )
+        self.assertEqual(counts, [1, 1, 2, 1, 2])
+
     def test_regression_and_control(self):
         # Four orthogonal surviving blocks with unequal signed missing contributions.
         x = torch.eye(4)[:, :, None].expand(4, 4, 2)

@@ -261,7 +261,7 @@ def solved(panel, outcomes):
 def report():
     from statistics import median
 
-    table, effects, losses = [], [], []
+    table, effects, losses, switches = [], [], [], []
     for role, name in tr.LABELS.items():
         for panel in TOKENS:
             if not marker(role, panel).exists():
@@ -296,6 +296,14 @@ def report():
                         )
                     )
                     if arm in STATES:
+                        swapped = results[reader]["other " + arm]
+                        shifted = sum(
+                            left == "right" and right == "partner"
+                            for left, right in zip(v, swapped, strict=True)
+                        )
+                        switches.append(
+                            row(name, panel, reader, arm, v.count("right"), shifted)
+                        )
                         losses.append(
                             row(
                                 name,
@@ -351,6 +359,12 @@ def report():
         "| Model | Panel | Reader | Work | Right /28 | Pairs /14 | Teacher kept | Partner /28 | Timed out |",
         "|---|---:|---|---|---:|---:|---:|---:|---:|",
         *table,
+        "",
+        "Among correct answers with the original work, count how often changing only the work makes the reader give the other question's answer. Keep all questions in the main scores above.",
+        "",
+        "| Model | Panel | Reader | Writer | Initially right | Switched to partner |",
+        "|---|---:|---|---|---:|---:|",
+        *switches,
         "",
         "Teacher pairs lost out of those solved by the teacher, with work from the correct question.",
         "",
