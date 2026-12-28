@@ -3,6 +3,7 @@
 import random
 from statistics import mean
 
+import rule_blend_report
 import rule_protect as p
 from followups import row
 
@@ -146,6 +147,7 @@ def report():
         *costs,
         "",
         *matched_report(data),
+        *rule_blend_report.report(),
     ]
 
 

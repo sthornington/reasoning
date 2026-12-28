@@ -166,13 +166,14 @@ def project(pair, coords, grads, choices=None):
     return outputs, stats
 
 
-def export(gg, k, layers, params):
+def export(gg, k, layers, params, *, rank=RANK):
     dest = f.path(k)
-    dl.export(gg, dest, params, layers=layers, alpha=ALPHA)
+    alpha = rank * dl.ALPHA // dl.RANK
+    dl.export(gg, dest, params, layers=layers, alpha=alpha)
     info = {
         "layers": layers,
-        "alpha": ALPHA,
-        "rank": RANK,
+        "alpha": alpha,
+        "rank": rank,
         "sha256": f.checksum(dest),
         "bytes": dest.stat().st_size,
         "adapter_parameters": sum(v.numel() for pair in params for v in pair),

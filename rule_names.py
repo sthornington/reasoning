@@ -27,6 +27,7 @@ FILES = (
     *r.BALANCE,
     *r.PROTECT,
     *r.MATCH,
+    *r.BLEND,
 )
 WORD = re.compile(r"\b[A-Za-z]+\b")
 CLAIM = re.compile(r"The holder is (not )?one of \[([A-Za-z]+), ([A-Za-z]+)\]\.")

@@ -28,6 +28,8 @@ def path(k):
 
 
 def marker(k):
+    if k in r.BLEND:
+        return r.ROOT / "rule-blend.json"
     if k in r.MATCH:
         return r.ROOT / "rule-match.json"
     if k in r.PROTECT:
@@ -237,6 +239,10 @@ def train(engine, body, cfg, records, *, epochs=None):
 
 
 def checked(k):
+    if k in r.BLEND:
+        import rule_blend
+
+        return rule_blend.checked()["files"][k]
     if k in r.MATCH:
         import rule_match
 

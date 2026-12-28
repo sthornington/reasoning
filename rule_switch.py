@@ -16,6 +16,7 @@ FILES, REDUCED, ADAPTERS = rm.FILES, rm.REDUCED, rm.ADAPTERS
 ALL, TRAINED, BALANCE = rm.ALL, rm.TRAINED, rm.BALANCE
 PROTECT = rm.PROTECT
 MATCH = rm.MATCH
+BLEND = rm.BLEND
 z, live = repeat.z, repeat.live
 cp = z.cp
 BASE = cp.BASE

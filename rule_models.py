@@ -26,4 +26,11 @@ MATCH = {
     "rule-command-flip": "Whole command sign control",
     "rule-search-flip": "Search sign control",
 }
-ALL = {**ADAPTERS, **BALANCE, **PROTECT, **MATCH}
+BLEND = {
+    "rule-blend": "Activation fit",
+    "rule-blend-avg": "Mean response",
+    "rule-blend-swap": "Reversed fit",
+    "rule-blend-four": "Rank four activation fit",
+    "rule-blend-smallmean": "Rank four mean",
+}
+ALL = {**ADAPTERS, **BALANCE, **PROTECT, **MATCH, **BLEND}

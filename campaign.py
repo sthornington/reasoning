@@ -291,6 +291,7 @@ def order_followups(early_layouts, trimmed):
     import request_stop
     import residual_lora
     import restore_web
+    import rule_blend
     import rule_direct
     import rule_fit
     import rule_match
@@ -1119,6 +1120,7 @@ def order_followups(early_layouts, trimmed):
                             early_rules = (
                                 rule_split.PARENT,
                                 rule_match.COMMAND,
+                                rule_split.REST,
                                 rule_split.KEEP,
                                 rule_match.FLIP,
                                 rule_split.SVD,
@@ -1134,6 +1136,7 @@ def order_followups(early_layouts, trimmed):
                                 if model in rule_switch.BALANCE
                                 or model in rule_switch.PROTECT
                                 or model in rule_switch.MATCH
+                                or model in rule_switch.BLEND
                             }
                             yield from rotations[:3]
                             for name in rule_edits:
@@ -1188,7 +1191,24 @@ def order_followups(early_layouts, trimmed):
                                     yield rule_switch.trial(rule_match.COMMAND)
                                     yield rule_switch.trial(rule_match.FLIP)
                                 if name == rule_split.SVD:
-                                    yield from layer_reserve.jobs(early_rules)
+                                    yield from layer_reserve.jobs(early_rules[:1])
+                                    yield rule_blend.job()
+                                    yield from layer_reserve.jobs(early_rules[1:3])
+                                    for changed in rule_switch.BLEND:
+                                        yield rule_direct.job(changed)
+                                    for changed in rule_switch.BLEND:
+                                        yield from state_tools.jobs(
+                                            "direct", (changed,)
+                                        )
+                                        yield independent.pop(
+                                            "independent-direct-" + changed
+                                        )
+                                        yield from command_starts.jobs((changed,))
+                                    yield from layer_reserve.jobs(early_rules[3:])
+                                    for changed in rule_switch.BLEND:
+                                        yield rule_switch.trial(changed)
+                                    for changed in rule_switch.BLEND:
+                                        yield later[changed]
                             for name in rule_switch.BALANCE:
                                 yield rule_switch.trial(name)
                             for name in (rule_protect.NEUTRAL, rule_protect.ENERGY):
