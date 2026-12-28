@@ -384,6 +384,17 @@ def run(n, teacher):
     ):
         raise ValueError("Source changed")
     doc = {"config": cfg, "data": data, "digest": digest(data)}
+    if isolate:
+        print(
+            "Full gradient repeat",
+            contrast.repeat(n, teacher, start, extra["initial"][0]),
+            flush=True,
+        )
+        print(
+            "Contrast replay",
+            propose(start, extra["initial"][1], 0) == history[0][0]["moves"],
+            flush=True,
+        )
     verify(n, teacher, doc, config(n, teacher))
     write(marker(n, teacher), doc)
     checked(keys(n, teacher)[0])

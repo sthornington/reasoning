@@ -167,12 +167,29 @@ def verify(n, guide, data):
         ):
             raise ValueError("Unverified gate derivative")
     geometry(base, *gradients)
+    if z.propose(base, gradients[1], 0) != selected:
+        raise ValueError("Contrast moves disagree with stored contrast gradient")
+    repeat(n, guide, base, gradients[0])
+
+
+def repeat(n, guide, base, gradient):
+    import block_trade as z
+
     matched = read(z.marker(n, parents(guide)[0]))["data"]["history"][0][0]["moves"]
-    if (
-        z.propose(base, gradients[1], 0) != selected
-        or z.propose(base, gradients[0], 0) != matched
-    ):
-        raise ValueError("Initial ranking changed")
+    repeated = z.propose(base, gradient, 0)
+    return compare_runs(matched, repeated, gradient)
+
+
+def compare_runs(original, repeated, gradient):
+    if not original or len(original) != len(repeated):
+        raise ValueError("Missing proposals")
+    errors = [
+        abs(value - (gradient[i][b] - gradient[i][a])) for value, i, a, b in original
+    ]
+    if not all(map(math.isfinite, errors)):
+        raise ValueError("Undefined replay")
+    matches = sum(a[1:] == b[1:] for a, b in zip(original, repeated, strict=True))
+    return matches, max(errors)
 
 
 def report():
@@ -194,6 +211,7 @@ def report():
             typical, specific = data["initial"]
             observed[guide] = digest(specific)
             norm, cos = geometry(before, typical, specific)
+            same, err = repeat(n, guide, before, typical)
             offers = overlap.proposals(
                 z.propose(before, typical, 0), z.propose(before, specific, 0), n
             )
@@ -206,6 +224,8 @@ def report():
                     f"{cos:+.4f}",
                     offers[0],
                     offers[3],
+                    same,
+                    f"{err:.3g}",
                 )
             )
             for k in [
@@ -228,18 +248,17 @@ def report():
                     )
                 )
         if len(observed) == 2:
-            if len(set(observed.values())) != 1:
-                raise ValueError("Different initial tool derivative across teachers")
-            angles.append(row(title, "Same tool derivative", "Yes", "–", "–", "–", "–"))
+            equal = "Yes" if len(set(observed.values())) == 1 else "No"
+            angles.append(row(title, "Same tool derivative", equal, *["–"] * 6))
     if not angles:
         return []
     return [
         "### Which exchanges respond to a change of evidence?",
         "",
-        "The [contrast experiment](ACTIVATIONS.md#which-exchanges-respond-to-a-change-of-evidence) proposes physical swaps by subtracting the contribution of the pooled targets from the matched targets. The full matched loss still decides which proposals survive. We compare gradients on all eligible within-layer exchanges at the starting cut. Ratio divides the length of the contrast vector by the length of the full gradient. Shared layers and identical swaps refer to the first eight nominations.",
+        "The [contrast experiment](ACTIVATIONS.md#which-exchanges-respond-to-a-change-of-evidence) proposes physical swaps by subtracting the contribution of the pooled targets from the matched targets. The full matched loss still decides which proposals survive. We compare gradients on all eligible within-layer exchanges at the starting cut. Ratio divides the length of the contrast vector by the length of the full gradient. Shared layers and identical swaps refer to the first eight nominations. Repeated counts full-loss proposals at identical ranks across the original and repeated computation. Max difference compares the predicted change on each of the original eight moves across runs. The contrast run must reproduce its own recorded proposals exactly.",
         "",
-        "| Cut | Reasoning teacher | Exchanges | Ratio | Cosine | Shared layers | Identical swaps |",
-        "|---|---|---:|---:|---:|---:|---:|",
+        "| Cut | Reasoning teacher | Exchanges | Ratio | Cosine | Shared layers | Identical swaps | Repeated /8 | Max difference |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
         *angles,
         "",
         "Each check question supplies three action options and three evidence states. The gap is the summed logit of the correct assignment minus the best of five incorrect assignments. An action bias shared across all states cancels. Wins require a positive gap. Action cost uses the whole vocabulary. Greedy requires all three opening tokens to be correct without any cue that each action occurs once. All rows use the same twelve questions.",

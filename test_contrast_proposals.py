@@ -64,3 +64,12 @@ class Contrast(unittest.TestCase):
                         z.marker(n, teacher + "-" + s) for s in ("matched", "pooled")
                     ),
                 )
+
+    def test_cross_run_statistics(self):
+        g = [[0, 1, 2], [3, 4, 5]]
+        a = [[1.0, 0, 0, 1], [2.0, 1, 0, 2]]
+        b = [[1.0001, 0, 0, 1], [2.0, 1, 0, 2]]
+        self.assertEqual(c.compare_runs(a, b, g), (2, 0))
+        self.assertEqual(c.compare_runs(b, a[::-1], g)[0], 0)
+        self.assertAlmostEqual(c.compare_runs(b, a, g)[1], 0.0001)
+        self.assertRaises(ValueError, c.compare_runs, a, [], g)
