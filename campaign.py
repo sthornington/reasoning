@@ -202,6 +202,7 @@ def order_followups(early_layouts, trimmed):
     import card_order_cut
     import card_order_fit
     import card_parity
+    import channel_joint
     import channel_policy
     import choice_response
     import command_margin
@@ -1229,8 +1230,18 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "direct", capacity_mix.RAW
                                             )
+                                            yield channel_joint.job()
+                                            yield from capacity_live.jobs(
+                                                "direct", capacity_mix.UNIFORM
+                                            )
+                                            yield from capacity_live.jobs(
+                                                "repeat", capacity_mix.UNIFORM
+                                            )
                                     yield from capacity_live.jobs("repeat")
                                     yield from layer_reserve.jobs(early_rules[3:])
+                                    yield from capacity_live.jobs(
+                                        "main", capacity_mix.UNIFORM
+                                    )
                                     yield from capacity_live.jobs("main")
                                     for panel in ("repeat", "main"):
                                         yield from capacity_live.jobs(

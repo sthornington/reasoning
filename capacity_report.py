@@ -1,10 +1,12 @@
 """Compare actual widths, paired activations and unassisted decisions."""
 
 import random
+from math import sqrt
 from statistics import mean
 
 import capacity_cross as cross
 import capacity_live as c
+import channel_joint as joint
 import reconstruction_report as rec
 from followups import row
 
@@ -131,6 +133,65 @@ def projections():
     ]
 
 
+def interactions():
+    if not joint.DONE.exists():
+        return []
+    data = joint.checked()
+    files = data["files"]
+    base = files[joint.BASE]
+
+    def total(v):
+        return sum(layer["actual"] for layer in v["layers"])
+
+    rows, comparisons = [], []
+    for k in m.UNIFORM:
+        item = files[k]
+        moves = sum(len(layer["steps"]) for layer in item["layers"])
+        changed = sum(
+            len(set(v) - set(u))
+            for u, v in zip(base["indices"], item["indices"], strict=True)
+        )
+        local = [sum(v) for v in zip(*item["local"], strict=True)]
+        rows.append(
+            row(
+                LABELS[k],
+                moves,
+                changed,
+                f"{1 - total(item) / total(base):+.2%}",
+                *(f"{sqrt(local[i] / local[3]):.4f}" for i in (0, 2)),
+                *(
+                    f"{m.x.error(data, item[field]):.4f}"
+                    for field in ("unpacked", "losses")
+                ),
+            )
+        )
+        if k != joint.JOINT:
+            comparisons.append(
+                row(
+                    LABELS[k],
+                    *compare_errors(files[joint.JOINT]["losses"], item["losses"]),
+                )
+            )
+    return [
+        "### Can channels compensate for each other at 2.39B?",
+        "",
+        f"The [uniform deployments](ACTIVATIONS.md#do-channel-interactions-help-the-239b-deployment) each keep 4,864 channels per layer, {base['parameters']:,} parameters and {base['bytes']:,} bytes. Individual keeps channels with the largest separate contributions. Joint exchanges channels to reduce the combined error from removing them. Scrambled changes signs during selection only. The three files use the original columns without a refit. We verified the packed tensors, readback, intervention and rollback.",
+        "",
+        "Moves counts accepted exchanges across 26 layers. Changed counts new survivors relative to Individual. Fit reduction measures the decrease in squared calibration error with the true signs. Local measures relative output error on separate prompts at the original layer inputs. Premise measures error in the final response to a changed premise relative to the intact 3.22B model. Lower errors are better. The two measurements show the effect of re-encoding the down projections.",
+        "",
+        "| File | Moves | Changed | Fit reduction | Local before | Local packed | Premise before | Premise packed |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "Joint wins a pair when its packed premise error is lower than that of the control. The intervals resample pairs within each skill and difficulty group. The primary comparison uses complete answers in the reasoning panels below.",
+        "",
+        "| Control | Wins /32 | Reduction | 95% interval |",
+        "|---|---:|---:|---:|",
+        *comparisons,
+        "",
+    ]
+
+
 def reasoning():
     rows, compared, detail = [], [], []
     for panel, bench in rec.ua.PANELS.items():
@@ -170,12 +231,15 @@ def reasoning():
                         len(target - v["groups"][domain]),
                     )
                 )
-            if k not in ("teacher", m.BEST) and m.BEST in results:
+            for leader in (joint.JOINT, m.BEST):
+                if k in ("teacher", leader) or leader not in results:
+                    continue
                 compared.append(
                     row(
                         panel.title(),
+                        LABELS[leader],
                         LABELS[k],
-                        *rec.comparison(groups, kept[k], kept[m.BEST]),
+                        *rec.comparison(groups, kept[k], kept[leader]),
                     )
                 )
     if not rows:
@@ -189,10 +253,10 @@ def reasoning():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
-        "Gains and losses compare the selected layout against each file on the teacher's successes. The exploratory 95% interval resamples pairs within skill.",
+        "Gains and losses compare each candidate with the named reference on the teacher's successes. The exploratory 95% interval resamples pairs within skill.",
         "",
-        "| Panel | Comparison | Reference | Selected | Both | Gained | Lost | Net | 95% interval |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---|",
+        "| Panel | Candidate | Reference | Reference kept | Candidate kept | Both | Gained | Lost | Net | 95% interval |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---|",
         *compared,
         "",
         "| Panel | File | Skill | Teacher | Kept | Lost |",
@@ -272,4 +336,6 @@ def tools():
 def report():
     if not m.DONE.exists():
         return []
-    return internal(m.checked()) + projections() + reasoning() + tools()
+    return (
+        internal(m.checked()) + projections() + interactions() + reasoning() + tools()
+    )

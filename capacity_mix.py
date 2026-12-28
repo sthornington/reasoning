@@ -27,7 +27,12 @@ RAW = {
     "capacity-raw-wide": "Wide unfitted",
     "capacity-raw-narrow": "Narrow unfitted",
 }
-ALL = {**FILES, **RAW}
+UNIFORM = {
+    "uniform-energy": "Uniform individual",
+    "uniform-joint": "Uniform joint",
+    "uniform-sign": "Uniform scrambled",
+}
+ALL = {**FILES, **RAW, **UNIFORM}
 COUNT = 26
 
 

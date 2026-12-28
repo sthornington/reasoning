@@ -25,7 +25,11 @@ def marker(k, task):
 
 def config(k, task):
     marker(k, task)
-    if k in m.RAW:
+    if k in m.UNIFORM:
+        import channel_joint
+
+        info = channel_joint.checked()["files"][k]
+    elif k in m.RAW:
         import capacity_cross
 
         info = capacity_cross.checked()["files"][k]
@@ -162,10 +166,16 @@ def run(k, task):
 
 def jobs(task, files=m.FILES):
     import capacity_cross
+    import channel_joint
     from campaign import Work
 
     for k in files:
-        deps = [capacity_cross.DONE if k in m.RAW else m.DONE, m.runtime.DONE]
+        source = m.DONE
+        if k in m.RAW:
+            source = capacity_cross.DONE
+        if k in m.UNIFORM:
+            source = channel_joint.DONE
+        deps = [source, m.runtime.DONE]
         if task in TOOLS:
             deps.extend(
                 [

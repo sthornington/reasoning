@@ -1,0 +1,76 @@
+"""The signed cost must match a real deletion before and after every swap."""
+
+import itertools
+import unittest
+
+import numpy as np
+import torch
+
+import campaign
+import capacity_live as live
+import channel_joint as j
+
+
+class ChannelInteractions(unittest.TestCase):
+    def test_exact_swaps_with_and_without_sign_changes(self):
+        rng = np.random.default_rng(106)
+        x, w = rng.normal(size=(11, 13)), rng.normal(size=(9, 13))
+        gram = (x.T @ x) * (w.T @ w)
+        initial = np.arange(13) % 2 == 1
+        for signs in (np.ones(13), rng.choice([-1, 1], size=13)):
+
+            def cost(mask, signs=signs):
+                return np.square((x[:, mask] * signs[mask]) @ w[:, mask].T).sum()
+
+            drop, steps, start, end = j.improve(gram, initial, signs)
+            self.assertTrue(steps)
+            self.assertAlmostEqual(start, cost(initial))
+            old = initial.copy()
+            for i, k, delta in steps:
+                new = old.copy()
+                new[[i, k]] = [False, True]
+                self.assertEqual(new.sum(), initial.sum())
+                self.assertAlmostEqual(delta, cost(new) - cost(old))
+                self.assertLess(delta, 0)
+                for a, b in itertools.product(
+                    np.flatnonzero(old), np.flatnonzero(~old)
+                ):
+                    alt = old.copy()
+                    alt[[a, b]] = [False, True]
+                    self.assertLessEqual(cost(new), cost(alt) + 1e-9)
+                old = new
+            self.assertAlmostEqual(end, cost(drop))
+            self.assertEqual(
+                j.replay(np.flatnonzero(~initial), steps, 13),
+                np.flatnonzero(~drop).tolist(),
+            )
+            np.testing.assert_array_equal(initial, np.arange(13) % 2 == 1)
+        self.assertRaises(ValueError, j.improve, gram, initial, np.zeros(13))
+        self.assertRaises(ValueError, j.replay, [0, 1], [[1, 2, -1]], 4)
+
+    def test_ranking_uses_true_physical_signs(self):
+        # Deleting the two smallest columns loses a large positive contribution.
+        # A larger, negative column cancels one of them.
+        a = torch.ones(3, 4)
+        w = torch.tensor([[1.0, 1.1, -1.2, 4.0]])
+        ids, stats = j.plans(a, w, 2, 42)
+        self.assertEqual(ids[j.BASE].tolist(), [2, 3])
+        self.assertEqual(ids[j.JOINT].tolist(), [0, 3])
+        for key in j.m.UNIFORM:
+            cut = ids[key]
+            actual = (a @ w.T - a[:, cut] @ w[:, cut].T).square().sum()
+            self.assertAlmostEqual(stats[key]["actual"], float(actual), places=4)
+            self.assertEqual(j.replay([2, 3], stats[key]["steps"], 4), cut.tolist())
+
+    def test_deployment_jobs_and_dependencies(self):
+        jobs = list(campaign.plan())
+        build = j.job()
+        self.assertEqual(jobs.count(build), 1)
+        self.assertIn(j.m.DONE, build.requires)
+        for mode in live.PANELS:
+            for job in live.jobs(mode, j.m.UNIFORM):
+                self.assertEqual(jobs.count(job), 1)
+                self.assertLess(jobs.index(build), jobs.index(job))
+                self.assertIn(j.DONE, job.requires)
+                if mode != "direct":
+                    self.assertIn(job.marker.with_name("direct.json"), job.requires)
