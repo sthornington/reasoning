@@ -395,6 +395,16 @@ We [exchanged one feed-forward output at a time](reports/cognition.md#which-laye
 
 Both intervals include zero. The comparison supplies the common answer prefix and examines just the first token that distinguishes the alternatives. The [weight experiment](ACTIVATIONS.md#how-will-the-layer-ranking-be-turned-into-a-weight-change) tests complete answers without this help. It compares the same teaching pairs at selected and quiet sites with a third edit that reverses the teacher's labels.
 
+### What did the two students prefer when the rule changed?
+
+**Both students followed the same shortcut in 11 of 12 new logic families.** Given a choice between the first tokens of the two possible names, they favored the name satisfying three statements across all four versions. Negating the clues changed that preference. Changing the requested count between one and three left it intact. Neither student preferred the right token on all four versions of any logic family.
+
+In the letter puzzles the most common behavior was different. The [intact student favored one candidate](reports/cognition.md#does-the-answer-follow-the-requested-rule-or-a-shortcut) across all four versions of 11 of 12 families. The compressed student did so on ten. A choice between two tokens with a shared prefix can differ from generating the entire answer. The earlier clue-order errors came from free generation on other questions.
+
+The 120B teacher answered 76 of 80 training questions correctly in each task. Requiring both answers under opposite instructions left 36 verified logic pairs and 36 letter pairs. The 96 evaluation questions are separate from these teaching pairs and from both sets of activation probes.
+
+The [fixed-size experiment](ACTIVATIONS.md#can-the-last-feed-forward-layer-combine-a-rule-with-the-evidence-for-each-name) tests whether 24 existing channels in the last layer can combine an estimate of the requested count with the evidence for each name. The model must decide when to apply the change from its own activations.
+
 ### Does the model need to learn every token of the command?
 
 **In the 14B-guided file both fits learned the same 23 commands out of 48 on a separate check set.** The [experiment](reports/cognition.md#can-teaching-each-command-token-protect-complete-decisions) changes scales only in the last feed-forward output. At each position we ask for the expected token to beat its strongest competitor. The control does this at the first token only and protects the original preferences at the remaining positions. Both fits use three rounds of edits with quantization after each round.

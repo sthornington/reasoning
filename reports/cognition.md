@@ -12703,6 +12703,34 @@ For each task we average each reversal effect across questions and keep the smal
 | 2.69B repeat | Quiet | 15 | +0.01693 | -0.01172 | -0.00244 | -0.01345 | -0.01258 |
 | 2.69B repeat | Quiet | 23 | -0.00163 | -0.00033 | +0.03979 | +0.03422 | +0.01630 |
 
+The separate training set contains 40 opposing pairs per task. Only pairs with two correct teacher answers enter the fit. The [reversed control](ACTIVATIONS.md#how-will-the-layer-ranking-be-turned-into-a-weight-change) exchanges these two answers.
+
+| Training task | Answers /80 | Eligible pairs /40 | Full groups /20 |
+|---|---:|---:|---:|
+| logic | 76 | 36 | 17 |
+| riddle | 76 | 36 | 16 |
+
+The recipient has 2,692,905,984 parameters in 1,572,387,744 bytes. Each adapter was reloaded and compared on training prompts. Loss averages the first or last six steps. These batches differ.
+
+| Adapter | Layers | Added parameters | Added bytes | Steps | Initial loss | Final loss |
+|---|---|---:|---:|---:|---:|---:|
+| Selected sites | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.1540 | 0.3927 |
+
+### Does the answer follow the requested rule or a shortcut?
+
+These exploratory comparisons use the unedited margins at the first token where the two candidates differ. Whole requires the correct preference on every version of the family. Shortcut requires the maximum-count name or letters in clue order on all four versions. Fixed requires the same preference regardless of the rule or clues. A tie cannot count as a win.
+
+For each family, express the four logit differences relative to the same candidate. Decompose them into the mean, the rule effect, the clue effect and the interaction between the two changes. The percentages partition their sum of squares. Rule and Clues each follow only one change. The interaction follows both. Its sign can be wrong. These percentages are not accuracies.
+
+| Panel | Task | Right /48 | Whole /12 | Shortcut /12 | Fixed /12 | Interaction | Clues | Rule | Fixed preference |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B discovery | logic | 23 | 0 | 10 | 1 | 0.15% | 85.43% | 0.11% | 14.31% |
+| 3.22B discovery | riddle | 24 | 0 | 0 | 12 | 0.08% | 0.26% | 0.21% | 99.45% |
+| 3.22B repeat | logic | 24 | 0 | 11 | 1 | 0.18% | 80.01% | 0.25% | 19.56% |
+| 3.22B repeat | riddle | 24 | 0 | 0 | 11 | 0.21% | 0.16% | 0.12% | 99.51% |
+| 2.69B repeat | logic | 24 | 0 | 11 | 1 | 0.18% | 85.75% | 0.21% | 13.86% |
+| 2.69B repeat | riddle | 24 | 0 | 1 | 10 | 0.30% | 0.24% | 0.03% | 99.43% |
+
 ### Does the projection repair transfer to separate students?
 
 The [transfer protocol](ACTIVATIONS.md#does-the-projection-repair-transfer-to-separate-students) removes one quarter of each feed-forward layer using the checkpoint’s own activation ranking. The full output projection is then refitted from either intact or progressively repaired inputs. Only the originals supply target activations. The 120B model is a behavioral reference. The checkpoints share one family. These are in-memory BF16 trials.
