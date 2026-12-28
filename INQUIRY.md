@@ -473,15 +473,18 @@ We expected copying the first date to win more comparisons than following the na
 
 ### Did the original larger students recognize a missing card?
 
-**The 14B checkpoint followed the requested name every time both cards were available. It almost always searched the wrong source when the card was missing.** We ran the same [144 first requests](reports/cognition.md#did-the-model-finish-the-request) on the original 3B, 8B and 14B checkpoints before our weight edits. All three saw identical input tokens. The direct limit was 24 tokens including the stop. Each command had to name the correct tool and argument.
+**The 14B model chose the right web query in all 96 cases where the requested card was visible. It chose the database just once in the 48 cases where the card was missing.** It used a date from an unrelated card in the other 47. We saw the same failures before compression at both reply limits.
 
-| Original checkpoint | Finished /144 | Correct web request with card /96 | Correct database request without card /48 |
-|---|---:|---:|---:|
-| 3B | 144 | 77 | 0 |
-| 8B | 0 | 0 | 0 |
-| 14B | 144 | 96 | 1 |
+We [replayed 144 first requests](reports/cognition.md#did-the-model-finish-the-request) on three original students and the 120B teacher. The students received identical input tokens. The teacher received the same prompts in its own format. Each reply had to end within the budget and contain a single valid command with the right argument. The table shows the [longer direct limit](ACTIVATIONS.md#can-a-longer-direct-response-distinguish-timeout-from-a-wrong-request). There was no separate deliberation stage.
 
-On the 48 missing-card prompts the 3B model used a displayed date for all 48 requests and the 14B model did so for 47. The failure can precede compression. The 8B model reached the limit every time, so its score at this budget cannot tell us whether it chose the right tool. We [added a 96-token comparison](ACTIVATIONS.md#can-a-longer-direct-response-distinguish-timeout-from-a-wrong-request) with the same prompts and strict grading. These trials only measure first requests.
+| Model at 96 tokens | Finished /144 | Correct web request with card /96 | Correct database request without card /48 | Teacher successes kept /69 | Teacher successes lost |
+|---|---:|---:|---:|---:|---:|
+| Original 3B | 144 | 77 | 0 | 58 | 11 |
+| Original 8B | 104 | 0 | 0 | 0 | 69 |
+| Original 14B | 144 | 96 | 1 | 65 | 4 |
+| 120B teacher | 144 | 64 | 5 | 69 | 0 |
+
+At 24 tokens the 8B model ran out of time on every reply. At 96 tokens it finished 104 replies, all rejected by the command parser. Extra time recovered no strict successes for any of the three students. The teacher gained five and lost three, moving from 67 to 69. Prompt format and the ability to follow the command protocol affect these results. This is a first-action diagnostic. We score complete searches, reading and reasoning separately.
 
 ### Did recomputing the edit recover independent search?
 

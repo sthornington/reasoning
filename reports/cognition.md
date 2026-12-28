@@ -14629,6 +14629,7 @@ Both orders requires the right date for the same name and inequality after excha
 | Original 3B | 77 | 29 | 19 | 0 | 0 | 0 | 29 | 5 | 0 | 48 |
 | Original 8B | 0 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Original 14B | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 12 | 1 | 47 |
+| 120B teacher | 63 | 15 | 0 | 0 | 0 | 33 | 15 | 1 | 4 | 0 |
 | Uniform individual | 0 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
 | Three-bit chosen | 0 | 20 | 17 | 0 | 0 | 11 | 22 | 1 | 1 | 37 |
 | Three-bit quiet | 0 | 27 | 16 | 0 | 0 | 5 | 27 | 1 | 1 | 46 |
@@ -14637,15 +14638,45 @@ Both orders requires the right date for the same name and inequality after excha
 | All tokens chosen | 68 | 24 | 14 | 0 | 0 | 10 | 27 | 2 | 4 | 43 |
 | Prefix quiet | 0 | 31 | 14 | 0 | 0 | 3 | 31 | 3 | 0 | 48 |
 
+The [three original dense checkpoints](ACTIVATIONS.md#does-the-tendency-to-copy-transfer-to-larger-unedited-checkpoints) use identical input tokens. The 120B teacher receives the same messages using its own direct template. All files have 24 tokens. We count strict first commands, including the exact argument. A correctly chosen date with a missing space earns no credit here.
+
+| Model | Request | Teacher | Student | Shared | Lost | Student only |
+|---|---|---:|---:|---:|---:|---:|
+| Original 3B | Web | 63 | 77 | 58 | 5 | 19 |
+| Original 3B | Database | 4 | 0 | 0 | 4 | 0 |
+| Original 8B | Web | 63 | 0 | 0 | 63 | 0 |
+| Original 8B | Database | 4 | 0 | 0 | 4 | 0 |
+| Original 14B | Web | 63 | 96 | 63 | 0 | 33 |
+| Original 14B | Database | 4 | 1 | 1 | 3 | 0 |
+| Uniform individual | Web | 63 | 0 | 0 | 63 | 0 |
+| Uniform individual | Database | 4 | 0 | 0 | 4 | 0 |
+| Three-bit chosen | Web | 63 | 0 | 0 | 63 | 0 |
+| Three-bit chosen | Database | 4 | 1 | 0 | 4 | 1 |
+| Three-bit quiet | Web | 63 | 0 | 0 | 63 | 0 |
+| Three-bit quiet | Database | 4 | 1 | 0 | 4 | 1 |
+| Three-bit opposite | Web | 63 | 0 | 0 | 63 | 0 |
+| Three-bit opposite | Database | 4 | 0 | 0 | 4 | 0 |
+| Prefix chosen | Web | 63 | 33 | 19 | 44 | 14 |
+| Prefix chosen | Database | 4 | 2 | 0 | 4 | 2 |
+| All tokens chosen | Web | 63 | 68 | 46 | 17 | 22 |
+| All tokens chosen | Database | 4 | 4 | 0 | 4 | 4 |
+| Prefix quiet | Web | 63 | 0 | 0 | 63 | 0 |
+| Prefix quiet | Database | 4 | 0 | 0 | 4 | 0 |
+
 ### Did the model finish the request?
 
 The [two direct response limits](ACTIVATIONS.md#can-a-longer-direct-response-distinguish-timeout-from-a-wrong-request) use identical questions. A strict command requires the correct tool and argument and a completed reply. The teacher columns compare the same cases at the same budget. Both, gained and lost compare the 96-token trial with the same checkpoint at 24 tokens. A dash means that comparison is unavailable. These prompts test the first action only.
 
 | Model | Tokens | Finished /144 | Cut off | Web /96 | Database /48 | Teacher | Shared | Missed | Both | Gained | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Original 3B | 24 | 144 | 0 | 77 | 0 | – | – | – | – | – | – |
-| Original 8B | 24 | 0 | 144 | 0 | 0 | – | – | – | – | – | – |
-| Original 14B | 24 | 144 | 0 | 96 | 1 | – | – | – | – | – | – |
+| Original 3B | 24 | 144 | 0 | 77 | 0 | 67 | 58 | 9 | – | – | – |
+| Original 8B | 24 | 0 | 144 | 0 | 0 | 67 | 0 | 67 | – | – | – |
+| Original 14B | 24 | 144 | 0 | 96 | 1 | 67 | 64 | 3 | – | – | – |
+| 120B teacher | 24 | 144 | 0 | 63 | 4 | 67 | 67 | 0 | – | – | – |
+| Original 3B | 96 | 144 | 0 | 77 | 0 | 69 | 58 | 11 | 77 | 0 | 0 |
+| Original 8B | 96 | 104 | 40 | 0 | 0 | 69 | 0 | 69 | 0 | 0 | 0 |
+| Original 14B | 96 | 144 | 0 | 96 | 1 | 69 | 65 | 4 | 97 | 0 | 0 |
+| 120B teacher | 96 | 144 | 0 | 64 | 5 | 69 | 69 | 0 | 64 | 5 | 3 |
 
 ### What happens after inserting one missing space?
 
