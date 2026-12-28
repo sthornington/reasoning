@@ -817,6 +817,16 @@ The adapter used 95.7% fewer generated tokens on these questions. Server buffers
 
 On the 48 letter puzzles, 25 generated calculations matched the expected tokens exactly, and 24 of those answers were right. No other letter answers were correct. On logic, none of the 48 calculations matched exactly, although 16 final answers were correct. The [short tool trials](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) used 24 tokens per turn. Independent searches fell from 13 of 192 to zero. With evidence supplied, total reading successes rose from 28 of 48 to 32. On the 33 questions the teacher answered correctly, the student fell from 26 to 18. These losses rule out adopting the edit as a general replacement.
 
+**Scrambling the calculations had very different effects on the two skills.** The [matched control](reports/cognition.md#did-the-student-generate-the-correct-calculation-on-its-own) used exactly the same training work tokens and final answers, with intermediate values assigned to different names or letter positions. It generated 2,835 tokens on the 96 development questions, three fewer than the correctly trained file.
+
+| Teacher successes kept | Logic /46 | Letters /46 | Complete logic families /10 | Complete letter families /11 |
+|---|---:|---:|---:|---:|
+| 2.69B recipient | 12 | 21 | 0 | 0 |
+| Correct calculations | 16 | 24 | 0 | 5 |
+| Scrambled calculations | 15 | 0 | 0 | 0 |
+
+On logic the correct assignments gained ten teacher answers and lost nine relative to the scrambled control. On letters they gained 24 and lost none. Resampling each skill’s 12 families gave exploratory 95% intervals of −7 to +8 on logic and +12 to +36 on letters. Part of the large letter difference may come from damage caused by teaching incorrect assignments. Compared with the starting student, the gain was only three letter answers, with an interval of −8 to +14. The full-family scores measure how often the model can follow all four versions of a rule.
+
 ### Did any weight edit recover complete rule families in direct mode?
 
 **No. All eleven edits scored zero of 24 complete families.** The teacher itself failed this test in direct mode. The teacher column below uses the [deliberating teacher's 92 successes](reports/cognition.md#can-a-direct-answer-recover-what-the-teacher-solved-with-deliberation). The gains and losses compare the same questions against the direct 2.69B recipient. A constant family gives the same nonempty name on all four versions.
