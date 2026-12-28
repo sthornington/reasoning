@@ -152,6 +152,22 @@ def contrast(panel):
     ]
 
 
+def substitution(entry):
+    # A joint exchange is not a sum of single-layer effects. Compare only
+    # interventions that differ by replacing 23 with 19 in the same trio.
+    sites = entry["sites"]
+    if sites["strong"] != [17, 19, 20, 24] or sites["locked"] != FIXED["locked"]:
+        return None
+    from statistics import mean
+
+    cells = []
+    for name in h.PANELS[1:]:
+        panel = entry["panels"][name]
+        diffs = h.delta(panel["locked"], panel["strong"])
+        cells += [f"{mean(diffs):+.3f}", sum(d > 0 for d in diffs)]
+    return cells
+
+
 def report():
     from followups import row
 
@@ -189,6 +205,23 @@ def report():
         for k, record in files.items():
             for name in h.PANELS[1:]:
                 lines.append(row(ARMS[arm][k], name, *contrast(record["panels"][name])))
+    contrasts = [
+        row(ARMS[arm][k], *cells)
+        for arm, files in data.items()
+        for k, record in files.items()
+        if (cells := substitution(record)) is not None
+    ]
+    if contrasts:
+        lines += [
+            "",
+            "### What happens when the swap includes layer 19 instead of 23?",
+            "",
+            "Exploratory comparison for files where the two four-layer sets differed only at these sites. Both swaps include 17, 20 and 24. A positive number means exchanging layer 19 with those three weakened the distinction more than exchanging layer 23 with them. Counts are paired within each panel. This does not isolate either layer alone. The two fresh orders use the same six pairs and all narrow deployments share the same base.",
+            "",
+            "| File | Changed | Positive /6 | Fresh first | Positive /6 | Fresh last | Positive /6 |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+            *contrasts,
+        ]
     return [*lines, ""]
 
 

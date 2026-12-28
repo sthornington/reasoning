@@ -5712,6 +5712,36 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | 1.71B, trained steps | 8 | 4 | 0 | 9 | 26 | 0 | 2,916.78 | 4.48 |
 | 1.71B, trained answers | 15 | 6 | 0 | 9 | 25 | 1 | 2,916.78 | 4.80 |
 
+### Where does the first command fail at 24 tokens?
+
+All 72 retrieval questions on this catalog require a card lookup first. Right and Other count catalog requests for the intended exhibit or another valid name. Web and Answer are premature. Invalid includes unrecognized names or months as well as formatting errors. Cutoff means the model did not finish. These questions differ from the activation swaps, which supply two cards and check one token.
+
+| File | Right | Other | Web | Answer | Invalid | Cutoff |
+|---|---:|---:|---:|---:|---:|---:|
+| Cut | 0 | 0 | 0 | 67 | 5 | 0 |
+| Intact | 0 | 0 | 37 | 35 | 0 | 0 |
+| Worked, prefixed | 34 | 2 | 24 | 11 | 1 | 0 |
+| Worked steps | 42 | 3 | 27 | 0 | 0 | 0 |
+| Answers only | 48 | 4 | 20 | 0 | 0 | 0 |
+| Answers, prefixed | 34 | 14 | 24 | 0 | 0 | 0 |
+| 1.71B unadapted | 6 | 0 | 10 | 0 | 56 | 0 |
+| 1.71B, paired | 0 | 0 | 24 | 0 | 48 | 0 |
+| 1.71B, ordinary | 0 | 0 | 24 | 0 | 48 | 0 |
+| 1.71B, reversed | 3 | 0 | 24 | 0 | 45 | 0 |
+| Selected six | 43 | 3 | 26 | 0 | 0 | 0 |
+| Random six | 42 | 6 | 24 | 0 | 0 | 0 |
+| Quiet six | 44 | 4 | 24 | 0 | 0 | 0 |
+| Rank-eight mean | 46 | 2 | 24 | 0 | 0 | 0 |
+| Single, midpoint | 39 | 4 | 29 | 0 | 0 | 0 |
+| Single, sensitivity | 33 | 4 | 34 | 1 | 0 | 0 |
+| Single, quiet | 42 | 3 | 27 | 0 | 0 | 0 |
+| Mapped, protected | 57 | 0 | 15 | 0 | 0 | 0 |
+| Mapped, open | 51 | 0 | 21 | 0 | 0 | 0 |
+| Random, protected | 69 | 0 | 3 | 0 | 0 | 0 |
+| Quiet, protected | 69 | 0 | 3 | 0 | 0 | 0 |
+| 1.71B, trained steps | 8 | 0 | 8 | 0 | 56 | 0 |
+| 1.71B, trained answers | 15 | 0 | 16 | 0 | 41 | 0 |
+
 ### Which evidence conditions worked at 24 tokens?
 
 The agent must discover the right catalog entry itself. The measurement is missing, supplied for the right month or supplied for another month. The middle condition needs only the catalog lookup. Both other conditions require a second call. These are complete decisions, including citations. The two parent adapters together solved 31 distinct decisions. Kept counts successes within that union. New counts successes outside it.
@@ -5753,6 +5783,67 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Mapped, open | 3 | 21 | 24 | 4 | 24 | 4 | 1 |
 | Random, protected | 21 | 3 | 24 | 2 | 24 | 2 | 0 |
 | Quiet, protected | 21 | 3 | 24 | 1 | 24 | 1 | 0 |
+
+## Where does the calculation first go wrong?
+
+We [trace the same 32 pairs and repeat on 32 new pairs](ACTIVATIONS.md#where-does-the-reference-calculation-first-diverge). Each count requires both questions to pass. Prefix tests every calculation token before the first one that differs between the two solutions. Pivot tests that one token given the correct prefix. Through requires both. Work adds all remaining steps, Closed adds the closing marker and Whole adds the final answer and end token.
+
+We take each most likely token with the exact preceding work supplied. The first disagreement breaks exact reproduction. A different valid solution can disagree. Later tokens show what happens when earlier disagreements are corrected. Answers-only training never required the target steps. This diagnostic uses reconstructed weights and familiar wording. The separate standalone evaluation accepts any steps leading to a correct answer.
+
+| File | Set | Prefix /32 | Pivot /32 | Through /32 | Work /32 | Closed /32 | Whole /32 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Layer 0 parent | original | 12 | 32 | 12 | 12 | 12 | 11 |
+| Layer 0 parent | replication | 10 | 32 | 10 | 10 | 10 | 9 |
+| Cut | original | 0 | 24 | 0 | 0 | 0 | 0 |
+| Cut | replication | 0 | 26 | 0 | 0 | 0 | 0 |
+| Worked steps | original | 12 | 32 | 12 | 12 | 12 | 12 |
+| Worked steps | replication | 13 | 32 | 13 | 13 | 13 | 11 |
+| Answers only | original | 0 | 26 | 0 | 0 | 0 | 0 |
+| Answers only | replication | 0 | 25 | 0 | 0 | 0 | 0 |
+| 1.71B unadapted | original | 0 | 17 | 0 | 0 | 0 | 0 |
+| 1.71B unadapted | replication | 0 | 19 | 0 | 0 | 0 | 0 |
+| 1.71B, paired | original | 0 | 22 | 0 | 0 | 0 | 0 |
+| 1.71B, paired | replication | 0 | 22 | 0 | 0 | 0 | 0 |
+| 1.71B, trained steps | original | 8 | 32 | 8 | 4 | 4 | 0 |
+| 1.71B, trained steps | replication | 8 | 32 | 8 | 4 | 4 | 0 |
+| 1.71B, trained answers | original | 0 | 18 | 0 | 0 | 0 | 0 |
+| 1.71B, trained answers | replication | 0 | 18 | 0 | 0 | 0 | 0 |
+
+### Does exchanging the calculation change the answer?
+
+We always supply the closing marker here. Direct skips the calculation. Given supplies the reference calculation. After exchanging work between the two prompts, Resist requires both original answers and Follow requires both answers to follow the other calculation. Switch requires Given and Follow on the same pair. All counts require the full answer and end token. Some tasks can be solved by copying. Switching alone does not demonstrate sound reasoning.
+
+| File | Set | Direct /32 | Given /32 | Resist /32 | Follow /32 | Switch /32 |
+|---|---|---:|---:|---:|---:|---:|
+| Layer 0 parent | original | 1 | 28 | 0 | 25 | 25 |
+| Layer 0 parent | replication | 1 | 27 | 0 | 24 | 24 |
+| Cut | original | 0 | 0 | 0 | 0 | 0 |
+| Cut | replication | 0 | 0 | 0 | 0 | 0 |
+| Worked steps | original | 0 | 30 | 0 | 28 | 28 |
+| Worked steps | replication | 0 | 29 | 0 | 25 | 25 |
+| Answers only | original | 2 | 13 | 0 | 10 | 10 |
+| Answers only | replication | 3 | 13 | 1 | 8 | 8 |
+| 1.71B unadapted | original | 0 | 0 | 0 | 0 | 0 |
+| 1.71B unadapted | replication | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, paired | original | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, paired | replication | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, trained steps | original | 0 | 0 | 0 | 1 | 0 |
+| 1.71B, trained steps | replication | 0 | 1 | 0 | 1 | 1 |
+| 1.71B, trained answers | original | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, trained answers | replication | 0 | 0 | 0 | 0 | 0 |
+
+The replication set has eight pairs per operation. These are the two worked fits, trained at their respective widths.
+
+| File | Operation | Pivot /8 | Work /8 | Whole /8 | Direct /8 | Given /8 | Switch /8 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Worked steps | Arithmetic | 8 | 0 | 0 | 0 | 8 | 7 |
+| Worked steps | Order | 8 | 4 | 3 | 0 | 6 | 4 |
+| Worked steps | Coordinate | 8 | 1 | 0 | 0 | 7 | 6 |
+| Worked steps | Correction | 8 | 8 | 8 | 0 | 8 | 8 |
+| 1.71B, trained steps | Arithmetic | 8 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, trained steps | Order | 8 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, trained steps | Coordinate | 8 | 0 | 0 | 0 | 1 | 1 |
+| 1.71B, trained steps | Correction | 8 | 4 | 0 | 0 | 0 | 0 |
 
 ## Can we combine two learned tool policies at fixed rank?
 
@@ -5882,6 +5973,62 @@ All results below require only the first token. Correct arguments, citations and
 | Quiet, protected | changed | 12 | 12 | 6 | +2.620 |
 | Quiet, protected | fresh first | 12 | 12 | 6 | +4.219 |
 | Quiet, protected | fresh last | 12 | 12 | 6 | +3.872 |
+
+## Do the same layers still matter at 1.71B?
+
+We [locked four sites before testing the other files](ACTIVATIONS.md#do-the-same-four-layers-carry-the-distinction-after-narrowing). The original four are layers 17, 20, 23 and 24. The neighboring control uses layers 16, 19, 22 and 25. The random control uses 3, 6, 9 and 25. Each file also gets a new selection based only on its own 26 individual swaps in the original catalog. Counts below give the number of original sites in that selection. The 2.69B files use 6,144 channels per down projection and the 1.71B files use 2,048.
+
+| Student | File | Selected four | Overlap /4 | Quiet four |
+|---|---|---|---:|---|
+| 2.69B | Layer 0 parent | 17, 20, 23, 24 | 4 | 3, 4, 9, 11 |
+| 2.69B | Cut | 12, 13, 24, 25 | 1 | 0, 3, 6, 7 |
+| 2.69B | Worked steps | 17, 19, 20, 24 | 3 | 1, 2, 5, 7 |
+| 2.69B | Answers only | 17, 20, 24, 25 | 3 | 1, 8, 10, 11 |
+| 1.71B | 1.71B unadapted | 17, 19, 20, 24 | 3 | 2, 3, 4, 10 |
+| 1.71B | 1.71B, paired | 17, 19, 20, 24 | 3 | 2, 5, 7, 11 |
+| 1.71B | 1.71B, trained steps | 17, 19, 20, 24 | 3 | 0, 5, 6, 12 |
+| 1.71B | 1.71B, trained answers | 17, 19, 20, 24 | 3 | 2, 3, 6, 12 |
+
+Each row covers six pairs of exhibits. Margin measures how strongly the model distinguishes matching from mismatched cards on average. Solved requires the correct first token in all four cases in a pair. Each intervention column gives the drop in margin after a swap. Positive counts pairs in which the locked sites reduced the distinction. Larger counts pairs where that drop exceeded the neighboring control. The two fresh orders share all six pairs. None of these measures requires a completed tool call.
+
+| File | Panel | Margin | Solved /6 | Locked | Positive /6 | Neighbor | Larger /6 | Random | Quiet | Reselected |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Layer 0 parent | changed | +0.687 | 0 | +0.391 | 6 | -0.185 | 6 | -0.479 | +0.055 | +0.391 |
+| Layer 0 parent | fresh first | +2.763 | 1 | +1.864 | 6 | -0.781 | 6 | -1.292 | -0.016 | +1.864 |
+| Layer 0 parent | fresh last | +1.479 | 0 | +0.805 | 6 | -0.690 | 6 | -1.404 | -0.018 | +0.805 |
+| Cut | changed | -0.047 | 0 | +0.094 | 5 | +0.135 | 2 | +0.122 | -0.005 | +0.078 |
+| Cut | fresh first | +0.070 | 0 | +0.115 | 4 | +0.180 | 2 | +0.255 | -0.003 | +0.401 |
+| Cut | fresh last | +0.117 | 0 | -0.036 | 1 | +0.167 | 0 | +0.154 | -0.008 | +0.273 |
+| Worked steps | changed | +0.838 | 0 | +0.461 | 6 | -0.273 | 6 | -0.677 | -0.003 | +0.560 |
+| Worked steps | fresh first | +2.818 | 1 | +1.880 | 6 | -0.753 | 6 | -1.266 | -0.003 | +1.854 |
+| Worked steps | fresh last | +1.424 | 0 | +0.776 | 6 | -0.721 | 6 | -1.401 | -0.008 | +0.893 |
+| Answers only | changed | +0.068 | 0 | +0.026 | 4 | +0.036 | 3 | -0.049 | +0.094 | +0.052 |
+| Answers only | fresh first | +1.044 | 3 | +0.680 | 6 | +0.083 | 6 | -0.138 | -0.008 | +0.758 |
+| Answers only | fresh last | +0.583 | 3 | +0.307 | 6 | +0.133 | 6 | -0.089 | -0.052 | +0.531 |
+| 1.71B unadapted | changed | +3.997 | 5 | +1.711 | 6 | +2.950 | 0 | +0.588 | +0.044 | +3.508 |
+| 1.71B unadapted | fresh first | +4.466 | 5 | +1.633 | 6 | +3.078 | 0 | +0.815 | +0.057 | +3.065 |
+| 1.71B unadapted | fresh last | +5.277 | 6 | +2.873 | 6 | +3.498 | 0 | +0.767 | +0.017 | +4.426 |
+| 1.71B, paired | changed | +3.851 | 2 | +2.260 | 6 | +2.359 | 2 | +0.630 | -0.005 | +3.440 |
+| 1.71B, paired | fresh first | +4.190 | 4 | +1.789 | 6 | +1.771 | 4 | +0.320 | +0.010 | +2.838 |
+| 1.71B, paired | fresh last | +5.441 | 6 | +2.996 | 6 | +2.694 | 5 | +0.674 | +0.007 | +4.527 |
+| 1.71B, trained steps | changed | +2.724 | 5 | +1.349 | 6 | +1.510 | 2 | -0.414 | -0.018 | +2.557 |
+| 1.71B, trained steps | fresh first | +3.411 | 5 | +1.893 | 6 | +1.646 | 4 | -0.151 | -0.029 | +2.799 |
+| 1.71B, trained steps | fresh last | +3.299 | 6 | +1.987 | 6 | +1.333 | 5 | -0.474 | -0.029 | +3.117 |
+| 1.71B, trained answers | changed | +3.292 | 4 | +1.940 | 6 | +1.672 | 5 | -0.182 | -0.008 | +2.687 |
+| 1.71B, trained answers | fresh first | +2.687 | 3 | +1.799 | 6 | +1.367 | 5 | +0.005 | -0.031 | +2.242 |
+| 1.71B, trained answers | fresh last | +3.484 | 6 | +2.268 | 6 | +1.588 | 5 | -0.104 | +0.005 | +2.906 |
+
+### What happens when the swap includes layer 19 instead of 23?
+
+Exploratory comparison for files where the two four-layer sets differed only at these sites. Both swaps include 17, 20 and 24. A positive number means exchanging layer 19 with those three weakened the distinction more than exchanging layer 23 with them. Counts are paired within each panel. This does not isolate either layer alone. The two fresh orders use the same six pairs and all narrow deployments share the same base.
+
+| File | Changed | Positive /6 | Fresh first | Positive /6 | Fresh last | Positive /6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Worked steps | +0.099 | 6 | -0.026 | 2 | +0.117 | 6 |
+| 1.71B unadapted | +1.797 | 6 | +1.432 | 6 | +1.552 | 6 |
+| 1.71B, paired | +1.180 | 6 | +1.049 | 6 | +1.531 | 6 |
+| 1.71B, trained steps | +1.208 | 6 | +0.906 | 6 | +1.130 | 6 |
+| 1.71B, trained answers | +0.747 | 6 | +0.443 | 6 | +0.638 | 6 |
 
 ## Can the model choose between zero, one and two calls at 24 tokens?
 

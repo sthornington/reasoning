@@ -2,6 +2,40 @@
 
 The 2.69B and 1.71B students both passed all 32 checks of a single calculation token. Working on their own, they solved 22 and one of 112 reasoning pairs respectively. The 120B teacher solved 95 and won all 24 games. Both students lost every game.
 
+## Can the student use a calculation it cannot produce?
+
+**The 2.69B worked model could often finish a calculation that it could not reproduce. This ability largely disappeared at 1.71B.** We [checked the same questions at several points](reports/cognition.md#where-does-the-calculation-first-go-wrong) and repeated the test with 32 new pairs. Each score requires both questions of a pair to pass. Each model has one training run per condition.
+
+| Worked model | Set | Key token given the prefix | Entire calculation | Entire path through answer | Answer given the calculation | Switched with exchanged work |
+|---|---|---:|---:|---:|---:|---:|
+| 2.69B | Original | 32 | 12 | 12 | 30 | 28 |
+| 2.69B | New | 32 | 13 | 11 | 29 | 25 |
+| 1.71B | Original | 32 | 4 | 0 | 0 | 0 |
+| 1.71B | New | 32 | 4 | 0 | 1 | 1 |
+
+The key token is the first place where the two reference calculations differ. We check each prediction given the exact preceding tokens. Another valid calculation can diverge from the reference. Matching the entire path requires the work, closing marker, answer and end token. To test the answer alone we supply the full calculation and closing marker. The calculation stops before giving the answer.
+
+**On the new arithmetic problems**, the wider model reproduced zero of eight calculation pairs and finished all eight pairs correctly when given the work. The smaller model scored zero on both measures. On corrected scores the wider model matched the full path on all eight pairs. The smaller model matched the calculations on four but the full path on none.
+
+**The wider student often trusted an incorrect calculation.** We [kept each question fixed and exchanged the work](reports/cognition.md#does-exchanging-the-calculation-change-the-answer) between its two versions. Of the 29 new pairs that the wider student answered correctly with the right calculation, 25 switched both answers to the ones implied by the other calculation. This shows that the work influences the answer. A model that trusts it blindly can also pass this test.
+
+The trace requires the exact token sequence in a reconstruction of the exported weights. It can penalize alternate spellings or spacing. A [standalone check](ACTIVATIONS.md#can-answer-format-explain-the-calculation-gap) uses the same prompts and scores the completed text separately.
+
+## Which parts of the evidence decision repeat across widths?
+
+**We can repeatedly change how the student distinguishes a useful record from a distractor.** We held the question fixed and exchanged internal activations between a prompt with the right exhibit card and one without it. The score is the preference for the right tool over the other tool, balanced across cases where each should win. A positive drop means the exchange weakened the distinction.
+
+We [froze four layers selected on the 2.69B parent](reports/cognition.md#do-the-same-layers-still-matter-at-171b) and compared them with four immediate neighbors. Each group of questions crosses two exhibit names with two possible cards. On the changed catalog the fixed swap weakened the distinction in all six groups for both worked models. The neighboring swap had opposite effects at the two widths.
+
+| Worked model | Original margin | Drop at 17, 20, 23, 24 | Drop at 16, 19, 22, 25 | Drop at 17, 19, 20, 24 |
+|---|---:|---:|---:|---:|
+| 2.69B | +0.838 | +0.461 | −0.273 | +0.560 |
+| 1.71B | +2.724 | +1.349 | +1.510 | +2.557 |
+
+**One layer change stood out.** Scanning each file separately on the original questions picked layers 17, 19, 20 and 24 for the wider worked model and all four 1.71B files. Compared with the original selection, only 19 replaced 23. [Including 19 in the swap](reports/cognition.md#what-happens-when-the-swap-includes-layer-19-instead-of-23) disrupted the distinction more in every group on the changed catalog and both orders of a fresh catalog in all four narrow files. The wider worked model showed a smaller, inconsistent difference. All four narrow files share a base, and reversing the cards reuses the same six groups. This comparison emerged after seeing the rankings. We designed a [new test of each layer alone and in combination](ACTIVATIONS.md#does-the-layer-19-effect-require-the-other-three-layers).
+
+**The stronger signal coexisted with poor execution.** On the separate 72-question catalog replay without an exhibit card, the 1.71B worked model began with eight correct catalog requests, eight premature web requests and [56 invalid replies](reports/cognition.md#where-does-the-first-command-fail-at-24-tokens). Invalid includes unknown names and months. The 2.69B worked model made 42 correct initial requests and had no invalid replies. Choosing a tool on a supplied-card probe tests only part of the job.
+
 ## What survived direct training at 1.71B?
 
 **The smaller student learned when to stop. Most of the reasoning is still missing.** Both widths saw the same 512 exercises and 320 verified teacher decisions. We [trained the smaller file directly](ACTIVATIONS.md#can-learning-on-the-smaller-deployment-recover-more-than-projecting-into-it) and compared it with a projected copy of the wider adapter and a fit that learned only the answers. The projected adapter reduced the error in the wider adapter's output by 97.2% on sampled inputs.
@@ -17,7 +51,7 @@ The 2.69B and 1.71B students both passed all 32 checks of a single calculation t
 
 The [reasoning test](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) allows 768 tokens. Normal closure means the model ended its work field itself. It can still get credit after a forced closure. Both questions must be right to earn a pair. Only one corrected score comparison survived in the smaller worked model. It lost 94 teacher successes. Neither directly trained 1.71B file passed any of the [32 fresh groups with distractions](reports/cognition.md#do-the-repairs-handle-new-tasks-and-ignore-distractions). The separate [lookup test](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens) permits 24 tokens per turn. The teacher completed 27 of 72 and the smaller worked model kept one of those 27.
 
-The [single-token checks](reports/cognition.md#can-an-adapter-move-to-a-narrower-model) supply the correct work up to the first calculation token that differs between paired questions. The wording is familiar. The unaided test uses different questions. We need a comparison on identical questions to tell how much of the gap comes from the supplied work.
+The [single-token checks](reports/cognition.md#can-an-adapter-move-to-a-narrower-model) use familiar wording. The unaided test uses different questions. The [calculation comparison](INQUIRY.md#can-the-student-use-a-calculation-it-cannot-produce) above holds the questions fixed.
 
 | Worked model and adapter | Parameters | Total bytes | GPU buffers MiB | Batched seconds |
 |---|---:|---:|---:|---:|

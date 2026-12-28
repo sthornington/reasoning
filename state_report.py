@@ -29,6 +29,7 @@ def prefix_diagnostic(data):
 
 def report():
     import gate_report
+    import state_completion
     import state_trace
 
     records = {k: fit.checked(k) for k in fit.ARMS if fit.marker(k).exists()}
@@ -90,6 +91,7 @@ def report():
             continue
         lines += tool_table(mode, limit)
     lines += state_trace.report()
+    lines += state_completion.report()
     lines += composition() + contrast_report() + gate_report.report() + overlap()
     return lines
 
@@ -128,9 +130,46 @@ def tool_table(mode, limit):
             )
         )
     lines.append("")
+    lines += command_table(mode, limit, available)
     lines += conditional_routes(teacher, available, limit)
     lines += second_actions(mode, teacher, available)
     return lines
+
+
+def command_counts(panel, rows):
+    from collections import Counter
+
+    totals = Counter()
+    for q, r in zip(panel, rows, strict=True):
+        if q["uid"] != r["uid"]:
+            raise ValueError("Question mismatch")
+        if q["condition"] == "reading":
+            continue
+        action, arg, _ = r["actions"][0]
+        if action == "facts" and arg != q["name"]:
+            action = "other"
+        totals[action] += 1
+    return [totals[k] for k in ("facts", "other", "web", "answer", "invalid", "cutoff")]
+
+
+def command_table(mode, limit, available):
+    lines = [
+        f"### Where does the first command fail at {limit} tokens?",
+        "",
+        "All 72 retrieval questions on this catalog require a card lookup first. Right and Other count catalog requests for the intended exhibit or another valid name. Web and Answer are premature. Invalid includes unrecognized names or months as well as formatting errors. Cutoff means the model did not finish. These questions differ from the activation swaps, which supply two cards and check one token.",
+        "",
+        "| File | Right | Other | Web | Answer | Invalid | Cutoff |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    panel = tools.task.panel()
+    for k, (scores, _) in available.items():
+        counts = command_counts(
+            panel, tools.read(tools.marker(k, mode))["data"]["rows"]
+        )
+        if sum(counts) != 72 or counts[0] != scores["first"]:
+            raise ValueError("Changed first command tally")
+        lines.append(row(tools.ALL[k], *counts))
+    return [*lines, ""]
 
 
 def conditional_routes(teacher, available, limit):

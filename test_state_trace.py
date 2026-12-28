@@ -53,3 +53,25 @@ class Trace(unittest.TestCase):
         for arm, job in zip(t.w.ARMS, t.jobs(), strict=True):
             self.assertIn(t.w.marker(arm), job.requires)
             self.assertNotEqual(t.w.marker(arm), job.marker)
+
+    def test_deployment_inputs_hide_answer(self):
+        import state_completion as c
+
+        self.assertEqual(c.prompts(self.rows, "self"), [[1], [6]])
+        self.assertEqual(c.prompts(self.rows, "direct"), [[1, 35], [6, 35]])
+        self.assertEqual(c.prompts(self.rows, "given")[0], [1, 3, 4, 5, 35])
+        self.assertEqual(c.prompts(self.rows, "exchanged")[0], [1, 3, 7, 8, 35])
+        self.assertRaises(ValueError, c.prompts, self.rows, "other")
+
+    def test_live_scores_require_completion_and_both_directions(self):
+        import state_completion as c
+
+        rows = [[" a ", 2, True], ["B", 2, True]]
+        data = {m: rows for m in c.MODES}
+        data["exchanged"] = rows[::-1]
+        data["direct"] = [["", 24, False], rows[1]]
+        score = c.score(data, ["A", "B"])
+        self.assertEqual(score["switch"], {0})
+        self.assertFalse(score["direct"] or score["exchanged"])
+        data["given"] = [["a", 24, False], rows[1]]
+        self.assertRaises(ValueError, c.score, data, ["A", "B"])

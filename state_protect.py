@@ -5,6 +5,7 @@ import math
 import random
 from statistics import mean
 
+import gate_width as width
 import state_gate as h
 from binding_portable import checksum
 from inquiry import write
@@ -16,12 +17,26 @@ ROOT = h.ROOT / "protected"
 LR = 0.0015
 SEED = 930457
 STEPS = 24
-FILES = {
+INITIAL = {
     "guard-strong": "Mapped, protected",
     "guard-open": "Mapped, open",
     "guard-random": "Random, protected",
     "guard-quiet": "Quiet, protected",
 }
+REPEAT = {
+    "guard-near": "Neighbor, protected",
+    "repeat-strong": "Mapped, second draw",
+    "repeat-near": "Neighbor, second draw",
+    "repeat-open": "Open, second draw",
+    "repeat-random": "Random, second draw",
+}
+FILES = {**INITIAL, **REPEAT}
+SECOND = 531491
+
+
+def seed(k):
+    marker(k)
+    return SECOND if k.startswith("repeat-") else SEED
 
 
 def marker(k):
@@ -34,7 +49,7 @@ def path(k):
     return marker(k).with_name("down.gguf")
 
 
-def lessons():
+def lessons(draw=SEED):
     # Pair verified actions on the original source, never on development replays.
     scores = e.verify("teacher", "deliberating")
     paths = read(e.marker("teacher", "deliberating"))["rows"]
@@ -51,7 +66,7 @@ def lessons():
         )
     if len(commands) != 48:
         raise ValueError("Incomplete teacher actions")
-    rng = random.Random(SEED)
+    rng = random.Random(draw)
     names = list(e.task.TOPICS)
     steps = []
     for epoch in range(4):
@@ -81,11 +96,11 @@ def lessons():
     return steps
 
 
-def guards():
+def guards(draw=SEED):
     rules, tools = s.n.lessons()
     logic = [v[0] for v in s.d.lessons()]
     later = [v for v in tools if "\nAction " in v["user"]]
-    rng = random.Random(SEED)
+    rng = random.Random(draw)
     decisions = rng.sample(rules, 32) + rng.sample(logic, 32) + rng.sample(later, 64)
     calculations = [
         items[2 * (i % 4)] for i, (items, _) in enumerate(s.lessons.lessons())
@@ -97,19 +112,27 @@ def guards():
 
 def config(k, data, training, retain):
     marker(k)
-    kind = "strong" if k == "guard-open" else k.removeprefix("guard-")
+    kind = k.split("-")[1]
+    sites = data["sites"]
+    if k in REPEAT and sites["strong"] != width.FIXED["locked"]:
+        raise ValueError("Discovery sites changed")
+    layers = (
+        width.FIXED["adjacent"]
+        if kind == "near"
+        else sites["strong" if kind == "open" else kind]
+    )
     return {
         "version": 1,
         "key": k,
         "map": digest(data),
-        "layers": data["sites"][kind],
+        "layers": layers,
         "parent": h.config()["source"],
-        "protected": k != "guard-open",
+        "protected": kind != "open",
         "training": digest(training),
         "guard": digest(retain),
         "lr": LR,
         "steps": STEPS,
-        "seed": SEED,
+        "seed": seed(k),
     }
 
 
@@ -230,11 +253,11 @@ def run(k):
     import torch
 
     data = h.checked()
-    items = lessons()
-    retain = guards()
+    items = lessons(seed(k))
+    retain = guards(seed(k))
     cfg = config(k, data, items, retain)
     path(k).parent.mkdir(parents=True, exist_ok=True)
-    torch.manual_seed(SEED)
+    torch.manual_seed(seed(k))
     with s.card_focus.deployed(s.n.SOURCE) as (engine, g), torch.no_grad():
         source = h.donor(g)
         batches = {p: h.c.batch(engine.tok, h.prompts(p)) for p in h.PANELS}
@@ -303,7 +326,7 @@ def validate(k, record):
 
 def checked(k):
     v = read(marker(k))
-    if v["config"] != config(k, h.checked(), lessons(), guards()) or v[
+    if v["config"] != config(k, h.checked(), lessons(seed(k)), guards(seed(k))) or v[
         "digest"
     ] != digest(v["data"]):
         raise ValueError("Edited file or inputs changed")
@@ -311,15 +334,15 @@ def checked(k):
     return v["data"]
 
 
-def jobs():
+def jobs(arms=FILES):
     from campaign import Work
 
-    for k in FILES:
+    for k in arms:
         yield Work(
             "state-refit-" + k,
             marker(k),
             ("./torch-run", "state_protect.py", k),
-            (h.DONE,),
+            (h.DONE, width.marker("wide")) if k in REPEAT else (h.DONE,),
         )
 
 

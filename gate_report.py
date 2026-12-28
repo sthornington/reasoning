@@ -2,6 +2,7 @@
 
 from statistics import mean
 
+import gate_factorial
 import gate_trial as trial
 import gate_width
 import state_gate as h
@@ -102,6 +103,7 @@ def report():
                 )
         lines.append("")
     lines += gate_width.report()
+    lines += gate_factorial.report()
     for mode, limit in trial.t.MODE.items():
         lines += independent(mode, limit)
     return lines
@@ -167,7 +169,38 @@ def independent(mode, limit):
                 ),
             )
         )
-    return [*lines, "", *group_report(records, limit)]
+    return [*lines, "", *group_report(records, limit), *matched(records, limit)]
+
+
+def matched(records, limit):
+    rows = []
+    for draw, prefix in enumerate(("guard-", "repeat-"), 1):
+        source = prefix + "strong"
+        if source not in records:
+            continue
+        left = records[source][0]
+        for name in ("near", "open", "random"):
+            key = prefix + name
+            if key not in records:
+                continue
+            right = records[key][0]
+            cells = []
+            for metric in ("minimal", "pairs", "reading"):
+                a, b = left[metric], right[metric]
+                cells.append(f"{len(a - b)} / {len(a & b)} / {len(b - a)}")
+            rows.append(row(draw, trial.FILES[key], *cells))
+    if not rows or not set(p.REPEAT).intersection(records):
+        return []
+    return [
+        f"### Does the mapped edit beat its matched controls at {limit} tokens?",
+        "",
+        "Compare the protected mapped fit to controls using [the same draw of training data](ACTIVATIONS.md#do-the-strong-layers-beat-neighboring-layers-after-training). Each cell shows successes unique to the mapped fit, shared successes, then successes unique to the control. Both requires the two directions of a comparison. These draws reuse the same student, teacher actions and evaluation questions.",
+        "",
+        "| Draw | Control | Complete /120 | Both /60 | Reading /24 |",
+        "|---:|---|---:|---:|---:|",
+        *rows,
+        "",
+    ]
 
 
 def group_report(records, limit):
