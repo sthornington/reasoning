@@ -313,7 +313,17 @@ The 1.71B deployment with the adapter occupied 1,065,896,544 bytes, 42.6% less t
 | Pair average | 8 | 3 | 0 | 19 |
 | Both | 7 | 3 | 0 | 19 |
 
-**The first unaided trial ruled out deploying the change-only fit at 2.69B.** In the 768-token trial it recovered five of the 49 lost pairs, solved one other teacher pair that both local baselines missed, and lost seven of the cut's 14 successes. Four losses were grid problems, two involved revised evidence and one was a rule problem. All 13 remaining successes were teacher successes. The edit missed 82 teacher pairs and all 24 game wins. Its GPU buffers were 3,412 MiB and the batched run took 369 seconds, compared with 3,408 MiB and 349 seconds for the unedited cut. The other fits require their own independent trials.
+**The pair-average edit recovered nine of the 49 reasoning pairs lost in the cut.** In a separate runtime, each model had 768 tokens to solve each question with no supplied calculation or answer prefix. The 120B teacher solved 95 pairs and won 24 games. The 3.22B model solved 61 pairs and won 20 games.
+
+| 2.69B deployment | Pairs /112 | Gained vs cut | Lost vs cut | Net and 95% interval | Teacher successes missed /95 | Games /24 | GPU buffers MiB | Batched seconds |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| Unedited | 14 | – | – | – | 81 | 0 | 3,408 | 349 |
+| Change only | 13 | 6 | 7 | −1 [−8, +6] | 82 | 0 | 3,412 | 369 |
+| Pair average | 20 | 12 | 6 | +6 [−2, +14] | 75 | 0 | 3,412 | 326 |
+
+The other three gains on the pair-average edit came on teacher successes that both unedited local models missed. All six losses came from grid moves or revised evidence. The intervals resample whole pairs within each task family. They include zero and describe this reused development panel. A repeat on fresh pairs is needed.
+
+**Increasing the weight on changed premises failed to improve the number of solved pairs in the [token probe](reports/cognition.md#does-weighting-changed-premises-help-at-the-same-rank).** At 2.69B the full fit left 101.3% of the original change error on 64 fresh pairs. Weighting reduced this to 99.9%. Both scored three pairs on the first differing answer token, compared with four for the intact model. Reassigning the changed targets within each group raised the error to 147.8% and scored zero. The weighted edit passed 12 reading controls out of 24, yet made zero correct first requests on 120 independent tool tasks at 24 tokens per turn.
 
 ## Did the reasoning gain repeat on fresh questions?
 

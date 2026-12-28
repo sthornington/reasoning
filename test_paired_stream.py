@@ -10,6 +10,16 @@ import stream_geometry as geometry
 
 
 class Paired(unittest.TestCase):
+    def test_resampling_holds_family_sizes_fixed(self):
+        groups = {"a": [0, 1], "b": [2]}
+        self.assertEqual(s.gain_distribution(groups, {1}, {0, 2}), {-1: 1, 1: 2, 3: 1})
+        self.assertEqual(s.gain_interval(groups, {1}, {0, 2}), (-1, 3))
+        self.assertEqual(s.gain_interval(groups, {0, 1}, {2}), (-1, -1))
+        self.assertEqual(s.gain_interval(groups, {2}, {2}), (0, 0))
+        for invalid in ({"a": [1, 1]}, {"a": []}, {"a": [2], "b": [2]}):
+            self.assertRaises(ValueError, s.gain_distribution, invalid, set(), set())
+        self.assertRaises(ValueError, s.gain_interval, groups, {3}, set())
+
     def test_campaign_checks_each_control_before_its_repaired_files(self):
         import campaign
 

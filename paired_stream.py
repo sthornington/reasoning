@@ -2,6 +2,7 @@
 
 import argparse
 import math
+from collections import Counter
 
 import card_order_fit as f
 import residual_lora as residual
@@ -357,6 +358,70 @@ def shared_recovery(teacher, intact, first_base, second_base, first, second):
     ]
 
 
+def gain_distribution(groups, before, after):
+    """Count all bootstrap outcomes with fixed family sizes and whole pairs."""
+    seen = set()
+    counts = Counter({0: 1})
+    for raw in groups.values():
+        group = set(raw)
+        if not group or len(group) != len(raw) or group & seen:
+            raise ValueError("Empty or repeated pairs")
+        seen.update(group)
+        step = Counter(int(key in after) - int(key in before) for key in group)
+        for _ in group:
+            nxt = Counter()
+            for total, count in counts.items():
+                for change, frequency in step.items():
+                    nxt[total + change] += count * frequency
+            counts = nxt
+    if not seen or (before | after) - seen:
+        raise ValueError("Unknown pair")
+    return counts
+
+
+def gain_interval(groups, before, after):
+    counts = gain_distribution(groups, before, after)
+    n = sum(counts.values())
+
+    def quantile(numerator):
+        cumulative = 0
+        for total, count in sorted(counts.items()):
+            cumulative += count
+            if cumulative * 40 >= n * numerator:
+                return total
+        raise ValueError("Incomplete distribution")
+
+    return quantile(1), quantile(39)
+
+
+def comparisons(stats, labels, groups, baseline, prior):
+    rows = []
+    for k, label in labels.items():
+        if k not in stats:
+            continue
+        for control in (baseline, prior):
+            if (
+                control not in stats
+                or k == control
+                or (control == prior and k not in (*native.BALANCE, *f.BALANCE))
+            ):
+                continue
+            before = stats[control]
+            after = stats[k]
+            lo, hi = gain_interval(groups, before, after)
+            rows.append(
+                row(
+                    label,
+                    "Full fit" if control == prior else "Unedited",
+                    len(after - before),
+                    len(before - after),
+                    f"{len(after) - len(before):+d}",
+                    f"{lo:+d} to {hi:+d}",
+                )
+            )
+    return rows
+
+
 def report():
     import layer_reserve as z
 
@@ -476,6 +541,26 @@ def report():
                 "| Error target | Missed by both cuts | Both recover intact success | Both exceed intact | 2.69B only | 1.71B only | Still missed by both |",
                 "|---|---:|---:|---:|---:|---:|---:|",
                 *common,
+                "",
+            ]
+        )
+    effects = []
+    for baseline, prior, names in (
+        (z.t.BASE, "stream-cut-both", {**FILES, **f.BALANCE}),
+        (z.bridge.BASE, "stream-fold-both", {**native.STREAM, **native.BALANCE}),
+    ):
+        stats = {
+            k: z.checked(k)[0] for k in (baseline, *names) if z.marker(k).is_file()
+        }
+        effects.extend(comparisons(stats, names, teacher[2], baseline, prior))
+    if effects:
+        lines.extend(
+            [
+                "How uncertain is the net change in solved pairs? A gain requires both answers on a previously missed pair. Resample 16 whole pairs with replacement within each of seven families. We calculate the exact distribution of the bootstrap score changes by adding the possible gains, ties and losses for each draw. The central 95% interval covers variation among these generated pairs. It cannot capture variation in training seeds, prompts from other families or student architectures. These comparisons reuse a development panel and are exploratory.",
+                "",
+                "| Edit | Compared with | Gained | Lost | Net /112 | Bootstrap interval |",
+                "|---|---|---:|---:|---:|---:|",
+                *effects,
                 "",
             ]
         )

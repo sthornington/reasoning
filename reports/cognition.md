@@ -5565,6 +5565,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, reverse signal | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 69.5 |
 | 1.71B, digit mean | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 286.5 |
 | Cut, paired change | 13 | 82 | 7 | 0 | 24 | 0 | 3,411.53 | 369.2 |
+| Cut, pair average | 20 | 75 | 6 | 0 | 24 | 0 | 3,411.53 | 325.6 |
 | Cut, restore request responses | 18 | 77 | 9 | 0 | 24 | 0 | 3,411.53 | 58.8 |
 | Cut, restore average response | 19 | 76 | 9 | 0 | 24 | 0 | 3,411.53 | 63.1 |
 | Cut, protect verdicts | 18 | 77 | 9 | 0 | 24 | 0 | 3,411.53 | 35.4 |
@@ -5611,6 +5612,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, reverse signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, digit mean | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | Cut, paired change | 3 | 1 | 4 | 4 | 0 | 0 | 1 |
+| Cut, pair average | 6 | 2 | 6 | 4 | 0 | 0 | 2 |
 | Cut, restore request responses | 0 | 7 | 6 | 5 | 0 | 0 | 0 |
 | Cut, restore average response | 0 | 8 | 6 | 5 | 0 | 0 | 0 |
 | Cut, protect verdicts | 0 | 8 | 6 | 4 | 0 | 0 | 0 |
@@ -5660,6 +5662,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B, reverse signal | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, digit mean | 0/47 | 1/34 | 14 | 0 |
 | Cut, paired change | 5/47 | 1/34 | 7 | 0 |
+| Cut, pair average | 9/47 | 3/34 | 6 | 0 |
 | Cut, restore request responses | 9/47 | 4/34 | 9 | 0 |
 | Cut, restore average response | 10/47 | 4/34 | 9 | 0 |
 | Cut, protect verdicts | 10/47 | 3/34 | 9 | 0 |
@@ -5710,6 +5713,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B, reverse signal | 18 | 68.8 | 155 | 13 | 56 | 0 |
 | 1.71B, digit mean | 25 | 320.0 | 90 | 85 | 49 | 51 |
 | Cut, paired change | 48 | 704.5 | 23 | 197 | 4 | 1 |
+| Cut, pair average | 69 | 665.7 | 47 | 177 | 0 | 0 |
 | Cut, restore request responses | 58 | 45.3 | 216 | 5 | 3 | 0 |
 | Cut, restore average response | 58 | 48.4 | 215 | 6 | 3 | 0 |
 | Cut, protect verdicts | 56 | 32.7 | 221 | 2 | 1 | 0 |
@@ -5746,6 +5750,8 @@ The files use the same 768-token policy with the same adapter active throughout,
 | Cut, random sites | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Cut, paired change | Pairs /112 | 13 | 13 | 82 | 49 | 1 | 0 |
 | Cut, paired change | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Cut, pair average | Pairs /112 | 20 | 20 | 75 | 45 | 4 | 0 |
+| Cut, pair average | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Cut, restore request responses | Pairs /112 | 18 | 18 | 77 | 48 | 5 | 0 |
 | Cut, restore request responses | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Cut, restore average response | Pairs /112 | 19 | 19 | 76 | 47 | 5 | 0 |
@@ -6069,6 +6075,8 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Intact, preserve lookup | 30 | 9 | 1 | 3 | 20 | 0 | 3,694.36 | 11.71 |
 | Intact, align only | 43 | 18 | 6 | 3 | 16 | 0 | 3,694.36 | 13.74 |
 | Intact, exchanged targets | 0 | 0 | 0 | 9 | 27 | 0 | 3,694.36 | 6.62 |
+| Cut, weighted contrasts | 0 | 0 | 0 | 7 | 27 | 0 | 3,411.53 | 3.80 |
+| Cut, rotated contrasts | 0 | 0 | 0 | 0 | 27 | 0 | 3,411.53 | 4.54 |
 | Cut, paired change | 0 | 0 | 0 | 4 | 27 | 0 | 3,411.53 | 3.56 |
 | Cut, pair average | 0 | 0 | 0 | 8 | 27 | 0 | 3,411.53 | 3.66 |
 | Cut, full residual | 0 | 0 | 0 | 7 | 27 | 0 | 3,411.53 | 3.66 |
@@ -6167,6 +6175,8 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Intact, preserve lookup | 30 | 0 | 27 | 0 | 15 | 0 |
 | Intact, align only | 43 | 0 | 29 | 0 | 0 | 0 |
 | Intact, exchanged targets | 0 | 0 | 17 | 0 | 55 | 0 |
+| Cut, weighted contrasts | 0 | 0 | 0 | 62 | 10 | 0 |
+| Cut, rotated contrasts | 0 | 0 | 0 | 0 | 72 | 0 |
 | Cut, paired change | 0 | 0 | 0 | 70 | 2 | 0 |
 | Cut, pair average | 0 | 0 | 0 | 68 | 4 | 0 |
 | Cut, full residual | 0 | 0 | 0 | 69 | 3 | 0 |
@@ -6233,6 +6243,8 @@ The agent must discover the right catalog entry itself. The measurement is missi
 | Mapped, open | 3 | 1 | 16 | 15 | 5 |
 | Random, protected | 10 | 0 | 16 | 14 | 12 |
 | Quiet, protected | 10 | 0 | 15 | 13 | 12 |
+| Cut, weighted contrasts | 0 | 0 | 0 | 0 | 0 |
+| Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 |
 | Cut, paired change | 0 | 0 | 0 | 0 | 0 |
 | Cut, pair average | 0 | 0 | 0 | 0 | 0 |
 | Cut, full residual | 0 | 0 | 0 | 0 | 0 |
@@ -6299,6 +6311,8 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Mapped, open | 3 | 21 | 24 | 4 | 24 | 4 | 1 |
 | Random, protected | 21 | 3 | 24 | 2 | 24 | 2 | 0 |
 | Quiet, protected | 21 | 3 | 24 | 1 | 24 | 1 | 0 |
+| Cut, weighted contrasts | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, paired change | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, pair average | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, full residual | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -8069,6 +8083,8 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 1.71B, pair average | 8 | 3 | 3 | 0 | 0 | 0 | 19 | 34 | 2,916.78 | 3.89 |
 | 1.71B, full residual | 7 | 3 | 3 | 0 | 0 | 0 | 19 | 34 | 2,916.78 | 3.83 |
 | Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | 8 | 16 | 3,694.36 | 12.81 |
+| Cut, weighted contrasts | 0 | 0 | 0 | 0 | 12 | 0 | 20 | 35 | 3,411.53 | 5.66 |
+| Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 35 | 3,411.53 | 6.50 |
 | Cut, paired change | 7 | 1 | 1 | 0 | 3 | 0 | 19 | 34 | 3,411.53 | 8.78 |
 | Cut, pair average | 9 | 3 | 3 | 0 | 9 | 0 | 18 | 32 | 3,411.53 | 7.72 |
 | Cut, full residual | 8 | 2 | 2 | 0 | 11 | 0 | 19 | 33 | 3,411.53 | 7.17 |
@@ -8130,6 +8146,8 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 1.71B, pair average | 0 | 0 | 0 | 3 | 0 | 0 |
 | 1.71B, full residual | 0 | 0 | 0 | 3 | 0 | 0 |
 | Intact, lifted | 0 | 5 | 0 | 17 | 11 | 12 |
+| Cut, weighted contrasts | 0 | 0 | 0 | 0 | 0 | 12 |
+| Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, paired change | 0 | 0 | 0 | 1 | 0 | 3 |
 | Cut, pair average | 0 | 0 | 0 | 3 | 0 | 9 |
 | Cut, full residual | 0 | 0 | 0 | 2 | 0 | 11 |
@@ -8192,6 +8210,8 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | 1.71B, pair average | 1 / 22 / 2 | 1 / 19 / 2 | 0 / 15 / 0 |
 | 1.71B, full residual | 1 / 22 / 2 | 1 / 19 / 2 | 0 / 15 / 0 |
 | Intact, lifted | 13 / 10 / 24 | 12 / 8 / 21 | 7 / 8 / 5 |
+| Cut, weighted contrasts | 0 / 23 / 0 | 0 / 20 / 0 | 10 / 5 / 2 |
+| Cut, rotated contrasts | 0 / 23 / 0 | 0 / 20 / 0 | 0 / 15 / 0 |
 | Cut, paired change | 1 / 22 / 0 | 1 / 19 / 0 | 3 / 12 / 0 |
 | Cut, pair average | 2 / 21 / 1 | 2 / 18 / 1 | 7 / 8 / 2 |
 | Cut, full residual | 1 / 22 / 1 | 1 / 19 / 1 | 9 / 6 / 2 |
@@ -8254,6 +8274,8 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | 1.71B, pair average | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
 | 1.71B, full residual | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
 | Intact, lifted | 5 / 0 / 1 | 4 / 0 / 2 | 3 / 1 / 2 |
+| Cut, weighted contrasts | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 1 / 2 |
+| Cut, rotated contrasts | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
 | Cut, paired change | 6 / 0 / 0 | 6 / 0 / 0 | 5 / 0 / 1 |
 | Cut, pair average | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
 | Cut, full residual | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 1 / 2 |
@@ -8322,6 +8344,8 @@ Match three independent trials on the same exhibit and comparison direction. Wit
 | 1.71B, paired change | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, pair average | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, full residual | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cut, weighted contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Did the same decisions change at both widths with 24 tokens?
 
@@ -8905,7 +8929,7 @@ Storage includes both adapter factors and the deployed base. The intact model in
 | Intact | 3,244,981,248 | 0 | 1,858,489,248 | 3,689.79 | 365.8 |
 | Cut | 2,692,905,984 | 0 | 1,572,387,744 | 3,407.87 | 348.6 |
 | Cut, paired change | 2,694,822,912 | 3,837,632 | 1,576,225,376 | 3,411.53 | 369.2 |
-| Cut, pair average | 2,694,822,912 | 3,837,632 | 1,576,225,376 | – | – |
+| Cut, pair average | 2,694,822,912 | 3,837,632 | 1,576,225,376 | 3,411.53 | 325.6 |
 | Cut, full residual | 2,694,822,912 | 3,837,632 | 1,576,225,376 | – | – |
 | 1.71B unadapted | 1,711,438,848 | 0 | 1,063,762,848 | 2,914.75 | 268.7 |
 | 1.71B, paired change | 1,712,503,808 | 2,133,696 | 1,065,896,544 | – | – |
@@ -8917,6 +8941,14 @@ No calculations or partial answers are supplied in these independent trials. Rec
 | File | Pairs /112 | Recovered | Beyond both | Lost | Teacher pairs missed /95 | Wins /24 | Teacher wins missed /24 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Cut, paired change | 13 | 5 | 1 | 7 | 82 | 0 | 24 |
+| Cut, pair average | 20 | 9 | 3 | 6 | 75 | 0 | 24 |
+
+How uncertain is the net change in solved pairs? A gain requires both answers on a previously missed pair. Resample 16 whole pairs with replacement within each of seven families. We calculate the exact distribution of the bootstrap score changes by adding the possible gains, ties and losses for each draw. The central 95% interval covers variation among these generated pairs. It cannot capture variation in training seeds, prompts from other families or student architectures. These comparisons reuse a development panel and are exploratory.
+
+| Edit | Compared with | Gained | Lost | Net /112 | Bootstrap interval |
+|---|---|---:|---:|---:|---:|
+| Cut, paired change | Unedited | 6 | 7 | -1 | -8 to +6 |
+| Cut, pair average | Unedited | 12 | 6 | +6 | -2 to +14 |
 
 ### Are the three weight corrections different?
 
@@ -8933,6 +8965,31 @@ Count individual layers where the average fit has higher cosine similarity to th
 |---|---:|---:|---:|---:|---:|
 | 2.69B | 26 | 0.92416 | 0.93613 | 0.01084 | 0.01329 |
 | 1.71B | 26 | 0.91972 | 0.93160 | 0.00513 | 0.00647 |
+
+### Does weighting changed premises help at the same rank?
+
+The [weighted regression](ACTIVATIONS.md#does-emphasizing-changed-premises-preserve-more-reasoning) multiplies the deviations of the input and target from their pair averages by a layer-specific factor. Rotated uses the same scales with the deviation targets reassigned within skill, difficulty and token position. Full fit is the original rank-eight correction. Each file was reloaded before scoring.
+
+| Recipient | Minimum scale | Mean | Maximum | At cap /26 | Adapter bytes |
+|---|---:|---:|---:|---:|---:|
+| 2.69B | 4.97 | 7.53 | 8.00 | 21 | 3,837,632 |
+
+Use the direct prompt on 64 fresh pairs. Mean and Change show how much relative error remains at the end of the prompt across all layers. A value of one matches the unedited student's error. Margin compares the first differing answer tokens. Correct and Pairs require a win over the whole vocabulary. The final two columns repeat the earlier probe on 32 other pairs with checked calculations or an immediate closure. Each token probe supplies any shared initial answer tokens.
+
+| Recipient | Fit | Mean | Change | Margin | Correct /128 | Pairs /64 | Checked /32 | Immediate /32 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Intact reference | 0.0000 | 0.0000 | +0.308 | 29 | 4 | 13 | 0 |
+| 2.69B | Unedited | 1.0000 | 1.0000 | +0.208 | 36 | 3 | 11 | 0 |
+| 2.69B | Full fit | 0.8146 | 1.0130 | +0.255 | 34 | 3 | 14 | 0 |
+| 2.69B | Weighted | 0.8240 | 0.9993 | +0.234 | 35 | 3 | 12 | 0 |
+| 2.69B | Rotated | 3.2679 | 1.4783 | -0.004 | 22 | 0 | 1 | 0 |
+
+The independent 768-token trials supply no answer prefixes or calculations. Teacher kept and missed divide the 120B teacher's successful pairs. Gained counts teacher successes added over the unedited deployment at the same width. Lost counts all previously solved pairs the current file missed. Games are evaluated separately. GPU buffers and batched time cover the whole run, excluding startup. Rows appear as trials finish.
+
+| Recipient | Fit | Pairs /112 | Teacher kept /95 | Missed | Gained | Lost | Games /24 | Teacher wins missed | GPU MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Intact reference | 61 | 59 | 36 | 47 | 2 | 20 | 4 | 3,689.79 | 365.8 |
+| 2.69B | Unedited | 14 | 14 | 81 | 0 | 0 | 0 | 24 | 3,407.87 | 348.6 |
 
 ### Can a fixed-size weight edit recover the decision to search?
 
