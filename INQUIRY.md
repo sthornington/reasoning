@@ -34,6 +34,21 @@ The two 2.69B fits recovered the same four teacher searches. All four supplied t
 
 We predicted that accounting for preceding repairs would improve the internal response on both panels at both sizes. It improved over the intact-input fit on only one of four comparisons, the direct panel at 2.08B. There it still scored worse than the original cut. At 2.69B it won five direct token pairs against two with intact inputs, even though its internal error was higher. Neither token accuracy nor this internal measurement establishes that the deployed model can reason independently.
 
+### Does the model need to learn every token of the command?
+
+**In the 14B-guided file both fits learned the same 23 commands out of 48 on a separate check set.** The [experiment](reports/cognition.md#can-teaching-each-command-token-protect-complete-decisions) changes scales only in the last feed-forward output. At each position we ask for the expected token to beat its strongest competitor. The control does this at the first token only and protects the original preferences at the remaining positions. Both fits use three rounds of edits with quantization after each round.
+
+Training every token gave 42 complete commands on the training set against 38 when training the opening. On the check set both fits gained the same 13 commands and lost the same three from a starting score of 13. Our prediction of an advantage for training every token failed here. Both also kept the original four of 32 short reasoning answers on supplied prefixes. The original and both edits scored zero of 16 complete reasoning pairs on that check.
+
+| Independent catalog, 24 tokens | Searches /120 | Teacher searches kept /20 | Both directions /60 | Reading /24 | Previous search losses | Previous reading losses |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B reference | 20 | 20 | 5 | 15 | – | – |
+| 14B-guided source | 8 | 6 | 0 | 4 | – | – |
+| Every token | 13 | 7 | 3 | 7 | 1 | 1 |
+| Opening only | 13 | 6 | 3 | 6 | 1 | 0 |
+
+Eleven of the 13 completed searches were the same. All three paired successes in each edit came when the card was present and the observation was absent. Neither edit solved any pair the teacher solved under the short limit. Each file still occupies 1,572,387,744 bytes. We are [changing the cutoff](ACTIVATIONS.md#does-the-verdict-follow-the-numerical-cutoff) while keeping the measurement fixed to test whether these gains depend on the comparison wording.
+
 ### Which training targets travel between checkpoints?
 
 **The most repeatable finding is a problem with the training target.** A repair that reconstructs ordinary activations primarily learned what two questions share. The [matrix comparison](reports/cognition.md#does-the-alignment-survive-removing-dominant-components) favored the shared part in all 26 layers at 3B, 34 at 8B and 40 at 14B. Removing the four largest components in each layer preserved that result. We now test the change caused by a new premise separately, and follow each individual decision through the edit. The 100 layers are correlated measurements within three related checkpoints.

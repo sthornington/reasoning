@@ -11024,6 +11024,71 @@ The next table matches individual successes across guides. Before and after coun
 | 24 | Other guide’s scales | Search | 3 | 0 | 0 | 0 | 1 | 0 | 1 |
 | 24 | Other guide’s scales | Reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
+### Can teaching each command token protect complete decisions?
+
+The [protocol](ACTIVATIONS.md#can-teaching-each-command-token-protect-complete-decisions) requests a one-unit lead over the strongest competing token. Both fits take three steps and decode the rounded scales after each step. First token protects the original margins at later positions. All tokens targets the entire command through termination. RMS is the final fractional scale adjustment before rounding. Each step counts correct commands out of 48 in the fit set.
+
+| File | Parameters | Bytes | Scales changed | RMS | Step 1 | Step 2 | Step 3 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B all command tokens | 2,692,905,984 | 1,572,387,744 | 73,576 | 0.1720 | 29 | 31 | 42 |
+| 2.69B, 14B first command token | 2,692,905,984 | 1,572,387,744 | 73,498 | 0.1478 | 24 | 29 | 38 |
+
+These counts come from reloaded files. Start requires the correct first token. Complete requires every token on supplied prefixes. The four evidence conditions have 12 cases each. All four requires every condition for a given comparison. Reasoning columns use 32 unaided questions with the answer prefix supplied at each position. Lost counts regressions from each starting file.
+
+| File | Set | Start /48 | Complete /48 | Read | Missing card | No observation | Conflict | All four /12 | Lost commands | Answers /32 | Lost | Pairs /16 | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B full command | Fit | 16 | 14 | 5 | 0 | 4 | 5 | 0 | 0 | 7 | 0 | 1 | 0 |
+| 2.69B, 14B full command | Check | 19 | 13 | 6 | 1 | 1 | 5 | 0 | 0 | 4 | 0 | 0 | 0 |
+| 2.69B, 14B all command tokens | Fit | 42 | 42 | 8 | 11 | 12 | 11 | 8 | 1 | 7 | 0 | 1 | 0 |
+| 2.69B, 14B all command tokens | Check | 30 | 23 | 5 | 5 | 5 | 8 | 2 | 3 | 4 | 0 | 0 | 0 |
+| 2.69B, 14B first command token | Fit | 43 | 38 | 8 | 11 | 8 | 11 | 3 | 2 | 7 | 0 | 1 | 0 |
+| 2.69B, 14B first command token | Check | 30 | 23 | 5 | 5 | 5 | 8 | 2 | 3 | 4 | 0 | 0 | 0 |
+
+Gap subtracts web log odds on sufficient evidence from web log odds on conflicting evidence. Change compares to the starting file. Exchanged moves the activation change to the opposite observation before repeating the comparison. Pairs requires a web opening only on the conflicting side. A non-web token can still be wrong.
+
+| File | Panel | Conflict | Sufficient | Gap | Change | Exchanged | Web on conflict /24 | Web on sufficient /24 | Pairs /24 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, 14B full command | Catalog | -0.008 | -0.768 | +0.760 | +0.000 | – | 18 | 8 | 10 |
+| 2.69B, 14B full command | New names | -0.477 | -1.223 | +0.746 | +0.000 | – | 14 | 2 | 12 |
+| 2.69B, 14B all command tokens | Catalog | +0.377 | -1.272 | +1.649 | +0.889 | -0.115 | 22 | 6 | 16 |
+| 2.69B, 14B all command tokens | New names | -0.175 | -1.764 | +1.589 | +0.843 | -0.120 | 18 | 1 | 17 |
+| 2.69B, 14B first command token | Catalog | +0.438 | -1.057 | +1.495 | +0.735 | -0.137 | 24 | 9 | 15 |
+| 2.69B, 14B first command token | New names | -0.075 | -1.528 | +1.453 | +0.707 | -0.095 | 20 | 2 | 18 |
+
+The independent deployments choose actions freely. Done requires a correct answer and the shortest permitted sequence of calls on 120 searches. The reading control supplies both records. The following tables include finished trials only.
+
+| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 23 | 8 | 2 | 87 | 0 | 29 | 20 | 5 | 15 |
+| 24 | 2.69B, 14B full command | 80 | 0 | 40 | 0 | 0 | 19 | 8 | 0 | 4 |
+| 24 | 2.69B, 14B all command tokens | 98 | 0 | 22 | 0 | 0 | 29 | 13 | 3 | 7 |
+| 24 | 2.69B, 14B first command token | 102 | 0 | 18 | 0 | 0 | 31 | 13 | 3 | 6 |
+| 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
+| 768 | 2.69B, 14B full command | 8 | 0 | 9 | 8 | 95 | 2 | 0 | 0 | 5 |
+
+Gained and lost count changes on the same teacher successes relative to the corresponding starting file. All lost includes tasks missed by the teacher. Unaided comparisons use generated answers.
+
+| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, 14B full command | Correct month, no observation | 17 | 11 | 9 | 8 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Correct month, misleading | 6 | 8 | 2 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Complete searches | 20 | 8 | 6 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Reading | 15 | 4 | 4 | 11 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B all command tokens | Correct month, no observation | 17 | 16 | 13 | 4 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, 14B all command tokens | Correct month, misleading | 6 | 13 | 4 | 2 | 2 | 0 | 1 |
+| Tools 24 | 2.69B, 14B all command tokens | Complete searches | 20 | 13 | 7 | 13 | 1 | 0 | 1 |
+| Tools 24 | 2.69B, 14B all command tokens | Reading | 15 | 7 | 6 | 9 | 3 | 1 | 1 |
+| Tools 24 | 2.69B, 14B first command token | Correct month, no observation | 17 | 15 | 13 | 4 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, 14B first command token | Correct month, misleading | 6 | 16 | 4 | 2 | 2 | 0 | 0 |
+| Tools 24 | 2.69B, 14B first command token | Complete searches | 20 | 13 | 6 | 14 | 0 | 0 | 1 |
+| Tools 24 | 2.69B, 14B first command token | Reading | 15 | 6 | 5 | 10 | 1 | 0 | 0 |
+
+| Panel | File | Runtime buffers MiB | Total batch seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.69B, 14B full command | 3,407.9 | 9.1 |
+| Tools 24 | 2.69B, 14B all command tokens | 3,407.9 | 9.5 |
+| Tools 24 | 2.69B, 14B first command token | 3,407.9 | 10.0 |
+
 ### Can refitting the surviving projections recover both widths?
 
 The [refit protocol](ACTIVATIONS.md#can-refitting-the-surviving-projections-recover-both-widths) fixes the retained channels. Repack only measures a second round of quantization. Each fit uses the same intact target, with either the intact inputs or the inputs produced by the preceding repacked edits. Local compares layer error on intact inputs with the unmodified cut. Work and Direct measure end-to-end error in how hidden states respond to a changed premise, relative to the intact response. Lower is better. Pair scores require both first differing tokens to be correct, with any common answer prefix supplied. Work also supplies the calculation.
