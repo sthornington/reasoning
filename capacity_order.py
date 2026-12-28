@@ -130,11 +130,15 @@ def counts(seen):
     return out
 
 
-def checked(k):
+def checked_choices(k):
     doc = read(marker(k))
     if doc["config"] != spec(k) or digest(doc["responses"]) != doc["digest"]:
         raise ValueError("Changed comparison")
-    return counts(outcomes(panel(), doc["responses"]))
+    return outcomes(panel(), doc["responses"])
+
+
+def checked(k):
+    return counts(checked_choices(k))
 
 
 def run(k):

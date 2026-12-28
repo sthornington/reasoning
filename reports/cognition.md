@@ -14390,6 +14390,35 @@ We then generated replies from the 60 fit and 60 check prompts with the exported
 | Three-bit opposite | Fit | 10 | 0 | 5 | 0 | 0 | 5 | 0 |
 | Three-bit opposite | Check | 10 | 0 | 6 | 0 | 0 | 4 | 0 |
 
+### Does the student follow the exhibit name or the display order?
+
+The [matched replays](ACTIVATIONS.md#does-the-requested-name-control-which-date-the-file-chooses) use 12 pairs of cards. Strict counts valid web commands for the right month. The next five columns classify 48 comparisons that change only the requested name. We count the dates following WEB with or without a space for that diagnostic. Reversed means each request received the other date. Other includes missing dates.
+
+Both orders requires the right date for the same name and inequality after exchanging card positions. Complete requires correct dates for both names, both orders and both inequalities. For 48 missing-card controls, Database counts valid calls to the right exhibit and Distracted counts calls to either visible month, including joined dates. These are first turns only.
+
+| File | Strict /96 | Follows name | Always first | Always last | Reversed | Other | Both orders /48 | Complete /12 | Database /48 | Distracted /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Three-bit chosen | 0 | 20 | 17 | 0 | 0 | 11 | 22 | 1 | 1 | 37 |
+| Three-bit quiet | 0 | 27 | 16 | 0 | 0 | 5 | 27 | 1 | 1 | 46 |
+
+### What happens after inserting one missing space?
+
+Every [replayed first request in this diagnostic](ACTIVATIONS.md#does-a-missing-space-explain-the-failed-web-searches) originally failed the parser. The only change inserts a space between WEB and the date the student actually wrote. The same file reads the MCP response and continues under the original parser. Right counts first requests to the required source with the correct key. Verdict counts valid final syntax. Correct requires supporting calls and accurate evidence. Minimal also requires exactly the necessary calls in order. Shared counts minimal successes also solved by the unassisted short teacher. Pairs require both comparison directions to enter the diagnostic. The strict scores are unchanged.
+
+| File | Condition | Calls | Right | Verdict | Correct | Minimal | Teacher | Shared | Pairs | Both minimal |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Three-bit chosen | neither | 24 | 0 | 2 | 0 | 0 | 1 | 0 | 12 | 0 |
+| Three-bit chosen | card | 22 | 16 | 10 | 4 | 4 | 12 | 3 | 10 | 1 |
+| Three-bit quiet | neither | 24 | 0 | 0 | 0 | 0 | 1 | 0 | 12 | 0 |
+| Three-bit quiet | card | 24 | 18 | 0 | 0 | 0 | 13 | 0 | 12 | 0 |
+
+Both files chose the same correct first request on the common subset below after the single space was inserted. We compare their next action on these identical histories. This subset was identified after observing the results.
+
+| File | Common | Verdict next | Database next | Web next | Invalid or timeout | Minimal | Teacher | Shared |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Three-bit chosen | 16 | 6 | 10 | 0 | 0 | 4 | 11 | 3 |
+| Three-bit quiet | 16 | 0 | 15 | 0 | 1 | 0 | 11 | 0 |
+
 ### Did the smaller physical files retain reasoning and games?
 
 The development panels are Main with 112 question pairs and 24 games and Repeat with 56 pairs and 12 games. Fresh has 56 further pairs and 12 games held out from selection. Every model gets 768 tokens per question or turn. Kept counts solved teacher pairs with both answers correct. Retained wins count the teacher's games won by this deployment. Tokens cover questions. Batched time includes games and excludes model loading. Buffers are server allocations.
@@ -14403,6 +14432,7 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Repeat | Uniform individual | 8 | 8 | 40 | 0 | 0 | 59,371 | 208.9 | 3,251.2 |
 | Repeat | Uniform joint | 10 | 9 | 39 | 0 | 0 | 69,082 | 176.0 | 3,251.2 |
 | Repeat | Uniform scrambled | 4 | 4 | 44 | 2 | 2 | 70,818 | 165.3 | 3,251.2 |
+| Fresh | 120B teacher | 48 | 48 | 0 | 12 | 12 | 42,804 | 560.1 | – |
 
 Gains and losses compare each candidate with the named reference on the teacher's successes. The exploratory 95% interval resamples pairs within skill.
 
@@ -14485,6 +14515,13 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform scrambled | logic | 7 | 0 | 7 |
 | Repeat | Uniform scrambled | riddle | 7 | 0 | 7 |
 | Repeat | Uniform scrambled | rule | 2 | 0 | 2 |
+| Fresh | 120B teacher | balance | 7 | 7 | 0 |
+| Fresh | 120B teacher | order | 8 | 8 | 0 |
+| Fresh | 120B teacher | grid | 8 | 8 | 0 |
+| Fresh | 120B teacher | evidence | 8 | 8 | 0 |
+| Fresh | 120B teacher | logic | 8 | 8 | 0 |
+| Fresh | 120B teacher | riddle | 8 | 8 | 0 |
+| Fresh | 120B teacher | rule | 1 | 1 | 0 |
 
 ### Can the smaller physical files still use tools?
 

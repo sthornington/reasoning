@@ -1,8 +1,10 @@
 """Matched name, display order and missing-card controls."""
 
 import unittest
+from unittest.mock import Mock, patch
 
 import campaign
+import capacity_native as native
 import capacity_order as o
 
 
@@ -62,3 +64,36 @@ class Order(unittest.TestCase):
             self.assertTrue(
                 any(m.marker == o.s.marker(k) for m in plan[: plan.index(j)])
             )
+
+    def test_native_order_trials_are_separate_from_training(self):
+        plan = list(campaign.plan())
+        for role, j in zip(native.ROLES, native.jobs(), strict=True):
+            self.assertEqual(plan.count(j), 1)
+            self.assertEqual(j.marker, native.marker(role))
+            self.assertFalse(any(j.marker in item.requires for item in plan))
+            self.assertEqual(
+                j.command[0], "./vllm-run" if role == "teacher" else "./torch-run"
+            )
+
+    def test_direct_dense_replies_use_generated_tokens_and_include_stop(self):
+        def generate(prompts, cap, traces):
+            traces.extend([[1], list(range(cap))])
+            return [("parsed", 1, True), ("cut", cap, False)]
+
+        engine = Mock(generate=generate)
+        engine.tok.decode.return_value = " WEB "
+        ids = [[1], [2]]
+        with (
+            patch.object(native, "TOKENS", o.digest(ids)),
+            patch.object(o.g.e.pr, "tokenize", return_value={"direct": ids}),
+        ):
+            result = native.generate(
+                engine, "student", native.config("student"), [None, None]
+            )
+        self.assertEqual(result, [["WEB", 2, True], ["", 24, False]])
+        teacher = Mock()
+        teacher.generate.return_value = [("WEB", 2, True), ("cut", 24, False)]
+        self.assertEqual(
+            native.generate(teacher, "teacher", native.config("teacher"), [None, None]),
+            result,
+        )

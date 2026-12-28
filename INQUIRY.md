@@ -6,7 +6,7 @@ At 2.69B, selecting individual channels and refitting the surviving weights kept
 
 **[Direct edits to three-bit weights](INQUIRY.md#did-editing-the-layers-sensitive-to-missing-evidence-help) improved prediction of held-out teacher replies.** The edited file retained zero of the teacher's 47 short searches and lost ground on reading.
 
-The [first-turn replay](INQUIRY.md#did-the-student-know-which-month-to-request) found two distinct problems. The student often wrote a correct date without the required space. When the requested card was missing it copied the date from an unrelated card on every trial.
+The [first-turn replay](INQUIRY.md#did-the-student-know-which-month-to-request) found two distinct problems. The student often wrote a correct date without the required space. When the requested card and measurement were both missing it copied the date from an unrelated card on all 24 trials. [Inserting the space](INQUIRY.md#what-did-the-file-do-with-the-retrieved-record) allowed four searches to succeed. Those assisted results earn no credit in the original test.
 
 **A single adapter [kept all 13 searches](INQUIRY.md#did-the-combined-file-finish-the-task) that the command edit solved.** It also matched the stronger puzzle response on a forced choice between tokens. In free generation under the short limit, the fit and the average both solved 17 of 96 puzzles. The starting model solved 19. Deliberation and games still need testing for the combined file.
 
@@ -361,6 +361,8 @@ Of the 18 teacher pairs the 2.69B file kept, the 2.39B file kept six and lost 12
 
 Both cuts kept the original output columns. The smaller file saved 158,945,280 bytes on disk and 156.7 MiB of server buffers. It took longer on this single GB10 run. The loader and generated actions differed, so we cannot attribute the timing difference to width alone. These timings exclude loading. We have no Mac measurement for this comparison.
 
+**On the separate Fresh panel the 120B teacher also solved 48 of 56 pairs and won all 12 games.** The teacher got all 100 finished replies right. Eleven rule-induction replies and one arithmetic reply failed to finish under the 768-token limit. Only one of eight rule pairs qualifies as a teacher success. That leaves little evidence for comparing students on this skill. The teacher uses its native stopping policy. The local student reserves part of the same budget for a final answer.
+
 ### Did teacher replies tell us which layers to narrow?
 
 **The sequential cuts had slightly lower average loss on held-out replies, yet all three files still completed zero of 192 short searches.** To select the layout we used 60 verified replies from the 120B teacher and changed one layer at a time. Each pair of adjacent layers had to lose the same number of channels. Sequential selection evaluated each new cut with all later cuts in place. Independent selection scored each cut against the same wide model. The third layout scored only the first reply token.
@@ -404,6 +406,37 @@ The [one search the chosen edit solved](reports/cognition.md#can-the-smaller-phy
 On all 24 cases without a matching card the student needed to look up the exhibit first. A missing space cannot explain the wrong source choice. The first and second positions involved different questions. We [froze a comparison that swaps the cards and changes the requested name independently](ACTIVATIONS.md#does-the-requested-name-control-which-date-the-file-chooses). We also [registered a continuation test](ACTIVATIONS.md#does-a-missing-space-explain-the-failed-web-searches) for all joined dates, including the wrong ones.
 
 On the 60 check prompts from the teacher experiment, the chosen edit generated nine of twelve exact database requests, two verdicts, four logic answers and no web or letter answers from scratch. The quiet control got all twelve database requests and four logic answers. It missed every other check reply. These are single replies under the 24-token limit.
+
+### What did the file do with the retrieved record?
+
+**After we inserted one space, the chosen edit completed four searches. The quiet control completed none.** We kept the date each file wrote, including wrong dates. A local tool returned the corresponding evidence and the file continued on its own. The [assisted test](reports/cognition.md#what-happens-after-inserting-one-missing-space) covered 46 rejected first attempts from the chosen file and 48 from the quiet control.
+
+Both files supplied the right date for the same 16 questions. Once the tool had returned the measurement, both the card and the measurement were in view.
+
+| Next action on those 16 questions | Chosen | Quiet |
+|---|---:|---:|
+| Asked for another card | 10 | 15 |
+| Gave a verdict | 6 | 0 |
+| Invalid reply | 0 | 1 |
+| Finished correctly with only the required call | 4 | 0 |
+| Also solved by the short teacher | 3 | 0 |
+
+The final two rows count subsets of the verdicts. One exhibit succeeded in both comparison directions. The short teacher solved 11 of the same 16 questions. The selected edit did better with a returned record on this small subset. The separate reading test had already shown that the same edit damaged decisions when all evidence was provided at the start.
+
+### Does the model simply copy the first date?
+
+**Changing the requested name made both files switch dates more often than we predicted.** We held two cards in a fixed order and asked about each exhibit in turn. We then reversed the display order and repeated both comparison directions. We counted dates even when WEB lacked its space in this [diagnostic of name selection](reports/cognition.md#does-the-student-follow-the-exhibit-name-or-the-display-order).
+
+| Matched comparisons | Chosen | Quiet |
+|---|---:|---:|
+| Followed both names /48 | 20 | 27 |
+| Copied the first date twice /48 | 17 | 16 |
+| Other or incomplete /48 | 11 | 5 |
+| Got all eight date choices in a group /12 | 1 | 1 |
+| Issued a valid web request to the right month /96 | 0 | 0 |
+| Asked for the right missing card /48 | 1 | 1 |
+
+We expected copying the first date to win more comparisons than following the name. The chosen model followed the name in 20 comparisons and copied the first date in 17. With neither matching card nor measurement in view, the same edit chose a displayed distractor month in 37 of 48 cases. The control did so in 46. These files sometimes follow a name that is present. Both struggle to recognize when it is absent.
 
 ### Can we move the older student's search skill to the four-layer file?
 

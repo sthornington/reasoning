@@ -201,6 +201,7 @@ def order_followups(early_layouts, trimmed):
     import capacity_lessons
     import capacity_live
     import capacity_mix
+    import capacity_native
     import capacity_order
     import capacity_prefix
     import capacity_space
@@ -1280,6 +1281,7 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.UNIFORM
                                             )
+                                            yield from capacity_native.jobs()
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.LESSON
                                             )

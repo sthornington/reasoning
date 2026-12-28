@@ -395,15 +395,22 @@ def levels():
 
 
 def card_orders():
+    import capacity_native as native
     import capacity_order as order
 
     rows = []
-    for k in order.FILES:
-        if order.marker(k).exists():
-            totals = order.checked(k)
+    names = {**native.ROLES, **{k: LABELS[k] for k in order.FILES}}
+    seen = {}
+    for k, label in names.items():
+        source = native if k in native.ROLES else order
+        if source.marker(k).exists():
+            seen[k] = (
+                native.checked(k) if source is native else order.checked_choices(k)
+            )
+            totals = order.counts(seen[k])
             rows.append(
                 row(
-                    LABELS[k],
+                    label,
                     *(
                         totals[key]
                         for key in (
@@ -423,6 +430,32 @@ def card_orders():
             )
     if not rows:
         return []
+    comparison = []
+    if "teacher" in seen:
+        for k, choices in seen.items():
+            if k == "teacher":
+                continue
+            for missing, label in ((False, "Web"), (True, "Database")):
+
+                def successes(records, absent=missing):
+                    return {
+                        key
+                        for key, (strict, _) in records.items()
+                        if strict and (key[0] == key[2]) == absent
+                    }
+
+                a, b = successes(seen["teacher"]), successes(choices)
+                comparison.append(
+                    row(
+                        names[k],
+                        label,
+                        len(a),
+                        len(b),
+                        len(a & b),
+                        len(a - b),
+                        len(b - a),
+                    )
+                )
     return [
         "### Does the student follow the exhibit name or the display order?",
         "",
@@ -434,18 +467,39 @@ def card_orders():
         "|---|" + "---:|" * 10,
         *rows,
         "",
+        *(
+            [
+                "The [three original dense checkpoints](ACTIVATIONS.md#does-the-tendency-to-copy-transfer-to-larger-unedited-checkpoints) use identical input tokens. The 120B teacher receives the same messages using its own direct template. All files have 24 tokens. We count strict first commands, including the exact argument. A correctly chosen date with a missing space earns no credit here.",
+                "",
+                "| Model | Request | Teacher | Student | Shared | Lost | Student only |",
+                "|---|---|---:|---:|---:|---:|---:|",
+                *comparison,
+                "",
+            ]
+            if comparison
+            else []
+        ),
     ]
 
 
 def continuations():
+    from collections import Counter
+
     import capacity_space as space
 
     rows = []
+    turns = {}
+    common_rows = []
     for k in space.FILES:
         if not space.marker(k).exists():
             continue
         results, cases, records = space.checked(k)
         teacher = g.checked("teacher", "direct")[0]["minimal"]
+        follow = {
+            (q["name"], q["condition"], q["above"]): v["actions"][1][0]
+            for q, v in zip(cases, records, strict=True)
+        }
+        turns[k] = results, follow
         for condition in g.CONDITIONS:
             selected = [
                 (q, v)
@@ -476,6 +530,24 @@ def continuations():
             )
     if not rows:
         return []
+    if len(turns) == len(space.FILES):
+        common = set.intersection(*(result["first"] for result, _ in turns.values()))
+        for k, (result, follow) in turns.items():
+            kinds = Counter(follow[key] for key in common)
+            valid = common & result["minimal"]
+            common_rows.append(
+                row(
+                    LABELS[k],
+                    len(common),
+                    kinds["answer"],
+                    kinds["facts"],
+                    kinds["web"],
+                    kinds["invalid"] + kinds["cutoff"],
+                    len(valid),
+                    len(common & teacher),
+                    len(valid & teacher),
+                )
+            )
     return [
         "### What happens after inserting one missing space?",
         "",
@@ -485,6 +557,18 @@ def continuations():
         "|---|---|" + "---:|" * 9,
         *rows,
         "",
+        *(
+            [
+                "Both files chose the same correct first request on the common subset below after the single space was inserted. We compare their next action on these identical histories. This subset was identified after observing the results.",
+                "",
+                "| File | Common | Verdict next | Database next | Web next | Invalid or timeout | Minimal | Teacher | Shared |",
+                "|---|" + "---:|" * 8,
+                *common_rows,
+                "",
+            ]
+            if common_rows
+            else []
+        ),
     ]
 
 
@@ -672,7 +756,10 @@ def reasoning():
     rows, compared, detail, games = [], [], [], []
     losses = []
     for panel, bench in {**rec.ua.PANELS, "fresh": c.fresh}.items():
-        if not any(c.marker(k, panel).exists() for k in m.ALL):
+        if panel == "fresh":
+            if not bench.marker("teacher").exists():
+                continue
+        elif not any(c.marker(k, panel).exists() for k in m.ALL):
             continue
         results = {
             k: rec.get(bench, panel, k) for k in REFS if bench.marker(k).exists()
