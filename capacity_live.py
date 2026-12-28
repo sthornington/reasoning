@@ -29,7 +29,11 @@ def marker(k, task):
 def config(k, task):
     """Share ancestor verification within one check and repeat it after inference."""
     marker(k, task)
-    if k in m.MATCH:
+    if k in m.GAIN:
+        import evidence_gain
+
+        info = evidence_gain.checked()["files"][k]
+    elif k in m.MATCH:
         import evidence_weight
 
         info = evidence_weight.checked()["files"][k]
@@ -201,6 +205,10 @@ def jobs(task, files=m.FILES):
 
     for k in files:
         source = m.DONE
+        if k in m.GAIN:
+            import evidence_gain
+
+            source = evidence_gain.DONE
         if k in m.MATCH:
             import evidence_weight
 

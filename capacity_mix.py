@@ -52,7 +52,12 @@ MATCH = {
     "match-plain": "Record replies",
     "match-quiet": "Record quiet",
 }
-ALL = {**FILES, **RAW, **UNIFORM, **LESSON, **LEVELS, **PREFIX, **MATCH}
+GAIN = {
+    "gain-conditional": "Conditional gain",
+    "gain-common": "Common gain",
+    "gain-shuffled": "Shuffled gain",
+}
+ALL = {**FILES, **RAW, **UNIFORM, **LESSON, **LEVELS, **PREFIX, **MATCH, **GAIN}
 COUNT = 26
 
 

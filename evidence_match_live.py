@@ -9,10 +9,11 @@ from skills_probe import digest
 from width_study import read
 
 m, e = w.m, w.e
+ALL = (*w.FREE, *m.GAIN)
 
 
 def marker(k):
-    if k not in w.FREE:
+    if k not in ALL:
         raise ValueError("Unknown record edit")
     return s.marker(k).with_name("evidence-cross.json")
 
@@ -88,7 +89,7 @@ def run(k):
 def jobs():
     from campaign import Work
 
-    for k in w.FREE:
+    for k in ALL:
         yield Work(
             k + "-matched-actions",
             marker(k),
@@ -107,5 +108,5 @@ def jobs():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("key", choices=w.FREE)
+    p.add_argument("key", choices=ALL)
     run(p.parse_args().key)
