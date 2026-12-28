@@ -308,6 +308,23 @@ The wide file defines zero internal error. On the 32 replication pairs, selectio
 
 **No file in the table completed a search** at 24 tokens per turn. The [teacher completed 27 of 72 and 20 of 120](reports/cognition.md#can-the-smaller-physical-files-still-use-tools). With a measurement supplied the students could still make some correct decisions. Without it, the selected deployment tried to answer immediately on all 96 first-catalog episodes and 143 of 144 second-catalog episodes, including reading controls. The remaining reply was invalid. Both source files used refitted projections throughout and already failed the search test. This comparison cannot establish that the additional size reduction caused that failure.
 
+### Did undoing the refit restore search at 2.39B?
+
+**No. All four files completed zero of 72 searches on the first catalog and zero of 120 on the second.** At 24 tokens per turn the 120B teacher completed 27 and 20. We kept the same selected channels at every layer and changed only which down projections used their original columns. We checked each tensor after export. All four files had identical size and parameter count.
+
+| Layers with original down columns | First teacher reads /18 | Second teacher reads /15 | Valid first web calls /24 | Immediate answers /24 | Other replies /24 |
+|---|---:|---:|---:|---:|---:|
+| None | 12 | 10 | 0 | 24 | 0 |
+| 13 wide | 12 | 8 | 0 | 24 | 0 |
+| 13 narrow | 13 | 11 | 0 | 2 | 22 |
+| All 26 | 17 | 11 | 0 | 6 | 18 |
+
+The final three columns use only the 24 cases on the second catalog with the right card and a missing measurement. When we restored the original columns at narrow layers, most immediate answers became unusable replies. Reading with all evidence supplied improved on both catalogs when we restored every column.
+
+The [position intervention](reports/cognition.md#do-the-refitted-down-projections-change-when-search-starts) shows why a partial intervention can be misleading. In the diagnostic computation, the refitted file preferred a web prefix on one missing measurement. Restoring the original columns in narrow layers only at positions before the last prompt token kept that start and gained six. Applying the change at every position gave zero. No variant preferred a web prefix when the measurement was supplied. The reloaded files must complete the entire command and reach a decision for credit.
+
+At 2.08B, keeping the original down columns also produced zero short searches and no correct reading controls. On [32 premise pairs](reports/cognition.md#does-a-better-response-to-the-premise-predict-which-answers-survive) with 768 tokens, the 2.08B file retained two of 31 teacher successes versus one with the refit. The 2.69B file without refitting retained 17. These tests rule out the refit as the sole cause of the losses.
+
 ### Can we move the older student's search skill to the four-layer file?
 
 **Reconstructing the missing weights improved the internal fit and lost more of the teacher's searches.** The [adapter transfer](reports/cognition.md#can-a-tool-adapter-work-after-changing-which-channels-survive) uses a tool update learned from verified 120B actions on an earlier 2.69B student. The two students share 123,882 of 159,744 feed-forward channels. Both have the same parent. The first transfer copied only the shared columns. The second estimated what the missing columns contributed on 2,176 calibration positions. Each added 3,837,632 bytes.

@@ -11623,6 +11623,7 @@ Kept and Missed refer to the same teacher successes. Gained and Lost compare the
 | 2.69B, Block matched refit | 26 | 8 | 8 | 23 | 2 | 2 | 3,407.9 | 79.7 |
 | 2.69B, repack only | 20 | 5 | 5 | 26 | 1 | 4 | 3,407.9 | 92.7 |
 | 2.08B, Individual energy | 12 | 1 | 1 | 30 | 1 | 0 | 3,096.7 | 80.6 |
+| 2.08B, Individual energy without refit | 13 | 2 | 2 | 29 | 2 | 0 | 3,096.7 | 66.7 |
 | 2.69B, Restore search layers | 47 | 22 | 21 | 10 | 15 | 2 | 3,407.9 | 72.2 |
 | 2.69B, Restore quiet layers | 48 | 21 | 20 | 11 | 13 | 1 | 3,407.9 | 67.7 |
 | 2.69B, Reverse search layers | 50 | 22 | 21 | 10 | 15 | 2 | 3,407.9 | 72.9 |
@@ -11646,6 +11647,7 @@ Charged tokens sum the output budget used on all 64 questions, including any ins
 | 2.69B, Block matched refit | 39104 | 23 | 0 | 41 | 64 |
 | 2.69B, repack only | 40365 | 22 | 0 | 42 | 64 |
 | 2.08B, Individual energy | 41320 | 8 | 2 | 54 | 64 |
+| 2.08B, Individual energy without refit | 44683 | 4 | 1 | 59 | 64 |
 | 2.69B, Restore search layers | 29001 | 45 | 0 | 19 | 64 |
 | 2.69B, Restore quiet layers | 30367 | 41 | 0 | 23 | 64 |
 | 2.69B, Reverse search layers | 31396 | 38 | 0 | 26 | 64 |
@@ -11709,6 +11711,10 @@ Charged tokens sum the output budget used on all 64 questions, including any ins
 | 2.08B, Individual energy | order | 8 | 0 | 0 | 0 |
 | 2.08B, Individual energy | grid | 8 | 1 | 1 | 0 |
 | 2.08B, Individual energy | evidence | 8 | 0 | 0 | 0 |
+| 2.08B, Individual energy without refit | balance | 7 | 0 | 0 | 0 |
+| 2.08B, Individual energy without refit | order | 8 | 0 | 0 | 0 |
+| 2.08B, Individual energy without refit | grid | 8 | 0 | 0 | 0 |
+| 2.08B, Individual energy without refit | evidence | 8 | 2 | 2 | 0 |
 | 2.69B, Restore search layers | balance | 7 | 4 | 3 | 0 |
 | 2.69B, Restore search layers | order | 8 | 3 | 3 | 1 |
 | 2.69B, Restore search layers | grid | 8 | 7 | 7 | 1 |
@@ -11742,6 +11748,7 @@ These counts track only 120B successes. Original counts matches with the intact 
 | 2.69B, Block matched refit | 26 | 19 | 2 | 0 | 19 | 1 | 0 | -4 to +4 |
 | 2.69B, repack only | 26 | 19 | 0 | 1 | 22 | 1 | -3 | -7 to +1 |
 | 2.08B, Individual energy | 26 | 26 | 1 | 0 | 25 | 0 | 1 | +0 to +3 |
+| 2.08B, Individual energy without refit | 26 | 26 | 2 | 0 | 24 | 0 | 2 | +0 to +5 |
 | 2.69B, Restore search layers | 26 | 19 | 13 | 2 | 7 | 2 | 13 | +8 to +18 |
 | 2.69B, Restore quiet layers | 26 | 19 | 11 | 2 | 8 | 2 | 12 | +7 to +17 |
 | 2.69B, Reverse search layers | 26 | 19 | 13 | 2 | 7 | 2 | 13 | +8 to +18 |
@@ -11778,6 +11785,8 @@ The last table separates the teacher successes by whether an edit reduced the sq
 | 2.69B, repack only | Equal or higher | 17 | 1/12 | 4/5 |
 | 2.08B, Individual energy | Lower | 6 | 0/6 | – |
 | 2.08B, Individual energy | Equal or higher | 25 | 1/25 | – |
+| 2.08B, Individual energy without refit | Lower | 18 | 0/18 | – |
+| 2.08B, Individual energy without refit | Equal or higher | 13 | 2/13 | – |
 | 2.69B, Restore search layers | Lower | 11 | 7/10 | 0/1 |
 | 2.69B, Restore search layers | Equal or higher | 20 | 8/13 | 2/7 |
 | 2.69B, Restore quiet layers | Lower | 13 | 6/11 | 1/2 |
@@ -11956,6 +11965,7 @@ The first three errors pool the squared local differences from the intact feed-f
 | 2.08B, local only | 2,079,489,024 | 1,254,497,184 | – | – | – | – | 1.57374 |
 | 2.08B, fit on intact states | 2,079,489,024 | 1,254,497,184 | – | – | – | – | 2.09245 |
 | 2.08B, Individual energy | 2,079,489,024 | 1,254,497,184 | 0.48920 | 0.44236 | 0.45503 | 2.05123 | 1.87255 |
+| 2.08B, Individual energy without refit | 2,079,489,024 | 1,254,497,184 | 0.48920 | 0.48920 | 0.49487 | 1.57193 | 1.58685 |
 
 Fit wins and packed wins count layers with lower local error than the same surviving channels before fitting. Worse counts layers where packing increased local error over the fit. Pair wins and reduction compare the final premise response after packing with the same fitted model before packing. A negative reduction means packing made the error larger. The descriptive interval uses 2,000 paired resamples within skill and difficulty.
 
@@ -11966,6 +11976,7 @@ Fit wins and packed wins count layers with lower local error than the same survi
 | 2.69B, Block matched refit | 21 | 15 | 26 | 5 | -0.04732 | -0.10630 to -0.00548 |
 | 2.69B, repack only | 0 | 1 | 25 | 14 | -0.00232 | -0.02070 to +0.01914 |
 | 2.08B, Individual energy | 23 | 17 | 26 | 18 | +0.17867 | +0.02248 to +0.34214 |
+| 2.08B, Individual energy without refit | 0 | 0 | 26 | 12 | -0.01493 | -0.03595 to +0.00578 |
 
 Replacements count retained channels in the first file absent from the second, summed across layers.
 
@@ -11977,6 +11988,7 @@ Replacements count retained channels in the first file absent from the second, s
 | 2.69B | Individual energy without refit | Block matched refit | 36843 | 159744 | 26 |
 | 2.69B | Individual energy without refit | repack only | 36843 | 159744 | 26 |
 | 2.69B | Block matched refit | repack only | 0 | 159744 | 0 |
+| 2.08B | Individual energy | Individual energy without refit | 0 | 93184 | 0 |
 
 The [unaided replication](ACTIVATIONS.md#does-the-grid-improvement-survive-a-second-panel) uses 112 pairs and 24 games on Main, then 56 pairs and 12 games on Repeat. Each question has a 768-token limit. The student reserves space for a final answer. The teacher uses its native stopping rule. Singles and pairs count all correct answers. Kept requires matching the same 120B successes, 95 on Main and 48 on Repeat. Changes compare those successes with the original cut. The descriptive 95% interval uses exact paired bootstrap probabilities within each skill. Grid and Other split the teacher successes retained. Games counts wins separately.
 
@@ -12014,6 +12026,7 @@ The independent search catalog uses the same evidence and tool budget for each c
 | 24 | 2.08B, local only | 0 | 0 | 0 | 73 | 47 | 0 | 0 | 0 | 0 |
 | 24 | 2.08B, fit on intact states | 0 | 0 | 48 | 72 | 0 | 0 | 0 | 0 | 3 |
 | 24 | 2.08B, Individual energy | 0 | 0 | 35 | 85 | 0 | 0 | 0 | 0 | 4 |
+| 24 | 2.08B, Individual energy without refit | 0 | 0 | 0 | 120 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
 | 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
 | 768 | 2.69B, fit on intact states | 5 | 1 | 24 | 3 | 87 | 3 | 0 | 0 | 9 |
@@ -12137,6 +12150,10 @@ The independent search catalog uses the same evidence and tool budget for each c
 | Tools 24 | 2.08B, Individual energy | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
 | Tools 24 | 2.08B, Individual energy | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
 | Tools 24 | 2.08B, Individual energy | Reading | 15 | 4 | 4 | 11 | 4 | 0 | 0 |
+| Tools 24 | 2.08B, Individual energy without refit | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Individual energy without refit | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Individual energy without refit | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, Individual energy without refit | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
 
 | Panel | File | Runtime buffers MiB | Total batch seconds |
 |---|---|---:|---:|
@@ -12159,6 +12176,7 @@ The independent search catalog uses the same evidence and tool budget for each c
 | Tools 24 | 2.08B, local only | 3,096.7 | 8.5 |
 | Tools 24 | 2.08B, fit on intact states | 3,096.7 | 4.6 |
 | Tools 24 | 2.08B, Individual energy | 3,096.7 | 4.8 |
+| Tools 24 | 2.08B, Individual energy without refit | 3,096.7 | 2.9 |
 
 ### How much did channel selection and refitting each contribute?
 
@@ -12177,6 +12195,7 @@ The development panels are Premise with 32 pairs, Main with 112 pairs and 24 gam
 | 2.69B | Premise | Individual fit | 50 | 22 | 31 | 21 | 10 | 1 | – | – | – |
 | 2.08B | Premise | Intact | 59 | 27 | 31 | 26 | 5 | 1 | – | – | – |
 | 2.08B | Premise | Block cut | 7 | 0 | 31 | 0 | 31 | 0 | – | – | – |
+| 2.08B | Premise | Individual repack | 13 | 2 | 31 | 2 | 29 | 0 | – | – | – |
 | 2.08B | Premise | Individual fit | 12 | 1 | 31 | 1 | 30 | 0 | – | – | – |
 | 2.69B | Main | Intact | 136 | 61 | 95 | 59 | 36 | 2 | 20 | 24 | 20 |
 | 2.69B | Main | Block cut | 53 | 17 | 95 | 16 | 79 | 1 | 0 | 24 | 0 |
@@ -12203,6 +12222,7 @@ From here on only the teacher's complete reasoning successes count. The gain and
 | 2.69B | Premise | Block cut | Block repack | 8 | 5 | 4 | 1 | 4 | -3 | -7 to +1 |
 | 2.08B | Premise | Intact | Individual fit | 26 | 1 | 1 | 0 | 25 | -25 | -29 to -21 |
 | 2.08B | Premise | Block cut | Individual fit | 0 | 1 | 0 | 1 | 0 | 1 | +0 to +3 |
+| 2.08B | Premise | Individual repack | Individual fit | 2 | 1 | 0 | 1 | 2 | -1 | -4 to +2 |
 | 2.69B | Main | Intact | Individual fit | 59 | 40 | 36 | 4 | 23 | -19 | -28 to -10 |
 | 2.69B | Main | Block cut | Individual fit | 16 | 40 | 13 | 27 | 3 | 24 | +15 to +33 |
 | 2.69B | Main | Earlier block fit | Individual fit | 19 | 40 | 14 | 26 | 5 | 21 | +12 to +29 |
@@ -14201,6 +14221,25 @@ Before allocation the narrow file had relative error 1.7661 on the 16 discovery 
 | 24 | 14.6833 | 1.7832 | 1.8070 | -0.01710 | Narrow | Wide | Narrow |
 | 25 | 18.9541 | 1.7720 | 1.7871 | -0.00592 | Wide | Narrow | Wide |
 
+### Do the refitted down projections change when search starts?
+
+The [projection test](ACTIVATIONS.md#did-the-projection-refit-suppress-tool-use-at-239b) keeps the selected layout, channels, file size and parameter count fixed. Wide unfitted restores the original down columns in the 13 wide layers. Narrow unfitted does the same in the other 13. No refit restores both groups. We checked every changed tensor, replay from disk and rollback.
+
+On each of 24 paired prompts, we measure the first token with the measurement missing and supplied. The intervention affects the last prompt token, earlier tokens or all tokens. The margin is the best web prefix logit minus the strongest alternative, averaged across cases. A start alone earns no task credit.
+
+| File | Positions | Missing starts /24 | Supplied starts /24 | Missing margin | Supplied margin |
+|---|---|---:|---:|---:|---:|
+| Selected | All | 1 | 0 | -0.771 | -2.432 |
+| No refit | Last | 0 | 0 | -1.263 | -3.029 |
+| No refit | Earlier | 2 | 0 | -0.596 | -4.279 |
+| No refit | All | 0 | 0 | -2.276 | -7.155 |
+| Wide unfitted | Last | 0 | 0 | -1.083 | -2.773 |
+| Wide unfitted | Earlier | 0 | 0 | -0.828 | -3.010 |
+| Wide unfitted | All | 0 | 0 | -1.237 | -3.505 |
+| Narrow unfitted | Last | 0 | 0 | -0.964 | -2.760 |
+| Narrow unfitted | Earlier | 7 | 0 | -0.260 | -4.164 |
+| Narrow unfitted | All | 0 | 0 | -1.576 | -6.005 |
+
 ### Can the smaller physical files still use tools?
 
 Search requires a correct final decision and the shortest sufficient set of MCP requests. Read supplies the evidence. The first and second catalogs contain 72 and 120 searches, plus 24 reading cases each. The local server replays the same frozen evidence for all models. Batched time covers both types of question within a catalog and excludes loading. Resource columns here cover the new deployments.
@@ -14221,6 +14260,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Opposite | Read | 11 | 18 | 11 | 7 | 3.1 | 3,256.3 |
 | 24 | First | Local change | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
 | 24 | First | Local change | Read | 17 | 18 | 17 | 1 | 3.1 | 3,256.3 |
+| 24 | First | No refit | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
+| 24 | First | No refit | Read | 17 | 18 | 17 | 1 | 3.1 | 3,256.3 |
+| 24 | First | Wide unfitted | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
+| 24 | First | Wide unfitted | Read | 12 | 18 | 12 | 6 | 3.1 | 3,256.3 |
+| 24 | First | Narrow unfitted | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
+| 24 | First | Narrow unfitted | Read | 13 | 18 | 13 | 5 | 3.1 | 3,256.3 |
 | 24 | Second | 120B teacher | Search | 20 | 20 | 20 | 0 | – | – |
 | 24 | Second | 120B teacher | Read | 15 | 15 | 15 | 0 | – | – |
 | 24 | Second | Intact 3.22B | Search | 28 | 20 | 10 | 10 | – | – |
@@ -14235,6 +14280,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Opposite | Read | 11 | 15 | 9 | 6 | 5.2 | 3,256.3 |
 | 24 | Second | Local change | Search | 0 | 20 | 0 | 20 | 4.0 | 3,256.3 |
 | 24 | Second | Local change | Read | 14 | 15 | 13 | 2 | 4.0 | 3,256.3 |
+| 24 | Second | No refit | Search | 0 | 20 | 0 | 20 | 4.9 | 3,256.3 |
+| 24 | Second | No refit | Read | 13 | 15 | 11 | 4 | 4.9 | 3,256.3 |
+| 24 | Second | Wide unfitted | Search | 0 | 20 | 0 | 20 | 3.9 | 3,256.3 |
+| 24 | Second | Wide unfitted | Read | 9 | 15 | 8 | 7 | 3.9 | 3,256.3 |
+| 24 | Second | Narrow unfitted | Search | 0 | 20 | 0 | 20 | 4.9 | 3,256.3 |
+| 24 | Second | Narrow unfitted | Read | 12 | 15 | 11 | 4 | 4.9 | 3,256.3 |
 
 The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the wrong card or with all evidence supplied.
 
@@ -14243,6 +14294,9 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Selected | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Opposite | 0 | 0 | 9 | 15 | 0 | 0 |
 | 24 | Local change | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | No refit | 0 | 0 | 6 | 18 | 0 | 0 |
+| 24 | Wide unfitted | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Narrow unfitted | 0 | 0 | 2 | 22 | 0 | 0 |
 
 ### Does the projection repair transfer to separate students?
 
