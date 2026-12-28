@@ -21,11 +21,19 @@ STREAM = {
     "stream-fold-both": "1.71B, full residual",
 }
 STREAM_DONE = ROOT / "stream" / "complete.json"
-DEPLOYED = {**FILES, **STREAM}
+BALANCE = {
+    "contrast-fold-weighted": "1.71B, weighted contrasts",
+    "contrast-fold-rotated": "1.71B, rotated contrasts",
+}
+DEPLOYED = {**FILES, **STREAM, **BALANCE}
 NARROW = {**b.FILES, **DEPLOYED}
 
 
 def marker(k):
+    if k in BALANCE:
+        import stream_balance
+
+        return stream_balance.marker(True)
     if k in STREAM:
         return STREAM_DONE
     if k not in FILES:
@@ -34,8 +42,8 @@ def marker(k):
 
 
 def path(k):
-    if k in STREAM:
-        return STREAM_DONE.with_name(k + ".gguf")
+    if k in STREAM or k in BALANCE:
+        return marker(k).with_name(k + ".gguf")
     return marker(k).with_name("down.gguf")
 
 
@@ -109,6 +117,10 @@ def validate(k, data):
 
 
 def checked(k):
+    if k in BALANCE:
+        import stream_balance
+
+        return stream_balance.checked(True)["edits"][k]
     if k in STREAM:
         import paired_stream
 

@@ -118,7 +118,7 @@ def solve(inputs, error, arm):
     return factors
 
 
-def run_layers(engine, payload, *, reference=None, arm=None):
+def run_layers(engine, payload, *, reference=None, arm=None, solver=None):
     """Fit the current correction after applying all earlier corrections."""
     import torch
 
@@ -141,7 +141,12 @@ def run_layers(engine, payload, *, reference=None, arm=None):
         i = len(factors)
         before = current.pop("skip") + out[points]
         delta = reference[i].float() - before.float()
-        a, b = solve(args[0][points], delta, arm)
+        inputs = args[0][points]
+        a, b = (
+            solve(inputs, delta, arm)
+            if solver is None
+            else solver(i, inputs, delta, arm)
+        )
         factors.append((a, b))
         return out + d.adapter(args[0], a, b)
 
@@ -293,7 +298,7 @@ def validate(cfg, data):
     if len({v["bytes"] for v in edits.values()}) != 1:
         raise ValueError("Different budgets")
     for k, v in edits.items():
-        path = native.path(k) if k in native.STREAM else f.path(k)
+        path = native.path(k) if k in native.DEPLOYED else f.path(k)
         if (
             checksum(path) != v["sha256"]
             or path.stat().st_size != v["bytes"]

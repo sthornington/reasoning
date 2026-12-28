@@ -146,7 +146,12 @@ STREAM = {
     "stream-cut-common": "Cut, pair average",
     "stream-cut-both": "Cut, full residual",
 }
+BALANCE = {
+    "contrast-cut-weighted": "Cut, weighted contrasts",
+    "contrast-cut-rotated": "Cut, rotated contrasts",
+}
 FILES = {
+    **BALANCE,
     **STREAM,
     **REFIT,
     **FILTERED,
@@ -192,6 +197,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in BALANCE:
+        import stream_balance
+
+        return stream_balance.marker(False)
     if k in STREAM:
         import paired_stream
 
@@ -550,6 +559,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in BALANCE:
+        import stream_balance
+
+        return stream_balance.checked(False)["edits"][k]
     if k in STREAM:
         import paired_stream
 

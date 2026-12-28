@@ -38,6 +38,8 @@ FILES = (
     *o.f.RESTORE,
     *o.f.REFLECT,
     *o.f.STREAM,
+    *o.f.BALANCE,
+    *z.native.BALANCE,
     z.bridge.BASE,
     *z.native.STREAM,
 )
