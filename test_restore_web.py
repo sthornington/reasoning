@@ -6,9 +6,40 @@ import torch
 
 import exchange_answers as e
 import restore_web as w
+import restore_web_report as report
 
 
 class RestoreSearch(unittest.TestCase):
+    def test_first_token_and_calls_use_the_same_question(self):
+        cases = [
+            {
+                "uid": str(i),
+                "condition": "card",
+                "month": "target",
+                "name": n,
+                "above": True,
+            }
+            for i, n in enumerate(["C", "B", "A"])
+        ]
+        recs = [
+            {"uid": str(i), "actions": [record]}
+            for i, record in enumerate(
+                [["web", "target"], ["invalid", ""], ["web", "wrong"]]
+            )
+        ]
+        starts = [False, True, True, False, True, False]
+        self.assertEqual(report.outcomes(cases, recs, starts), [2, 2, 1, 1, 1])
+        self.assertRaises(ValueError, report.outcomes, cases, recs[::-1], starts)
+        self.assertRaises(ValueError, report.outcomes, cases, recs, starts[:4])
+
+    def test_pair_counts_need_a_conditional_start(self):
+        v = {
+            "margin": [3.0, 2.0, 1.0, -1.0, -2.0, 1.0],
+            "start": [True, True, True, False, False, True],
+        }
+        self.assertEqual(report.frequency(v), [2, 2, 1])
+        self.assertEqual(report.effects(v, v), ["+0.000"] * 3)
+
     def test_margin_checks_all_competitors_and_ties(self):
         x = torch.tensor(
             [[3.0, 0.0, 2.0, 1.0], [3.0, 5.0, 8.0, 7.0], [1.0, 1.0, 0.0, 0.0]]

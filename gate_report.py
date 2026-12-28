@@ -52,6 +52,7 @@ def report():
     import refit_transfer_report
     import refit_work
     import request_stop
+    import restore_web_report
     import selection_audit
     import selection_matched
     import stream_balance
@@ -238,6 +239,7 @@ def report():
         + selection_matched.report()
         + deletion_report.report()
         + reconstruction_report.report()
+        + restore_web_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()
