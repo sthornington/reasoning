@@ -241,6 +241,7 @@ def order_followups(early_layouts, trimmed):
     import display_trial as display
     import down_lora
     import evidence_live
+    import evidence_match
     import evidence_scales
     import exchange_answers
     import fresh_rank
@@ -1278,9 +1279,14 @@ def order_followups(early_layouts, trimmed):
                                                 )
                                             )
                                             yield replication[2]
-                                            yield from capacity_live.jobs(
-                                                "fresh", capacity_mix.UNIFORM
+                                            uniform_fresh = list(
+                                                capacity_live.jobs(
+                                                    "fresh", capacity_mix.UNIFORM
+                                                )
                                             )
+                                            yield uniform_fresh[0]
+                                            yield evidence_match.job()
+                                            yield from uniform_fresh[1:]
                                             yield from capacity_native.jobs()
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.LESSON
