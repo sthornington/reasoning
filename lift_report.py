@@ -66,6 +66,8 @@ def tool_results(teacher, available):
 
 
 def report(teacher, available):
+    import lift_cards
+
     if not l.DONE.exists():
         return []
     cfg = l.config()
@@ -148,7 +150,7 @@ def report(teacher, available):
                 "",
                 f"The lifted adapter completed the same {len(common)} catalog decisions on both devices. The teacher solved {len(common & gold[1])} of those. The update lost {len(shared_losses)} of the same previously correct reading controls on both devices. These comparisons rerun the same evidence and questions.",
             ]
-    return [*lines, ""] + repair.report()
+    return [*lines, ""] + repair.report() + lift_cards.report()
 
 
 def reasoning(stats):

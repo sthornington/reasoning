@@ -36,6 +36,11 @@ class TestStage(unittest.TestCase):
                 )
         out = d.score(data)
         self.assertEqual([len(v) for v in out["altered"]], [0, 400, 0, 0])
+        self.assertEqual(d.matched(out), (400, 0, 400, 0, 200, 200))
+        self.assertEqual(
+            d.matched({"subtotal": ({0, 2, 111},), "altered": ({2, 31}, {111, 37})}),
+            (3, 1, 1, 1, 0, 1),
+        )
         self.assertEqual([len(v) for v in out["expression"]], [400, 0, 400, 0])
         data["subtotal"]["rows"][0] = ("", [3] * d.LIMIT)
         self.assertEqual(d.score(data)["subtotal"][3], {0})

@@ -32,7 +32,24 @@ The fitted file lost 12 of the original's 13 correct answers and solved 12 other
 
 The effect was localized. On [16 other inventory families](reports/cognition.md#which-arithmetic-changes-can-the-model-follow-unaided), the fitted model followed a change to the last withdrawal seven times for a unit change and five times for a larger change. It followed zero changes to earlier withdrawals, pack count or pack size. It solved none of the 128 questions. The original solved two.
 
-Both the parent and the fitted model completed four of 72 [catalog decisions](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens), keeping one of 27 teacher successes, and answered nine of 24 reading controls. The next [calculation test](ACTIVATIONS.md#which-intermediate-result-makes-the-repair-useful) supplies the expression alone or the subtotal and measures which step changes the outcome.
+Both the parent and the fitted model completed four of 72 [catalog decisions](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens), keeping one of 27 teacher successes, and answered nine of 24 reading controls.
+
+## Where does the arithmetic repair start to help?
+
+**The fitted model needed the subtotal.** We restarted generation at [three points in the calculation](reports/cognition.md#which-supplied-step-helps-the-student-finish) on the same 400 questions. The expression condition gives every operation through the equals sign before the subtotal. For subtraction it even supplies the result of the initial multiplication. The subtotal condition adds that intermediate result and a period. The student still has to write the last operation and the answer. Each run allows 128 generated tokens. These counts are separate from the 768-token evaluation above.
+
+| File | Question alone | Through expression | Through subtotal | Complete pairs with subtotal /200 |
+|---|---:|---:|---:|---:|
+| Original | 7 | 9 | 48 | 6 |
+| Width alone | 3 | 5 | 79 | 14 |
+| Fitted input | 6 | 6 | 147 | 45 |
+| 2.69B reference | 27 | 39 | 388 | 191 |
+
+**The improvement also made the student follow mistakes.** We [changed the subtotal by three](reports/cognition.md#which-correct-answers-follow-an-incorrect-subtotal) without changing the question, expression or correct answer. Of the 147 questions the fitted file initially solved with a correct subtotal, 92 answers moved by exactly the amount of the error. Two stayed correct. The other 53 failed in different ways. With width alone, 26 of 79 answers followed the error. For the original it was four of 48. The three groups of initially correct questions differ.
+
+The 2.69B reference student also relied heavily on the supplied value. It followed the error on 375 of the 388 questions it originally solved with the correct subtotal. Once the expression was supplied, it produced the expected subtotal and period immediately on only 32 of 400 questions. A different way of writing the work can miss that prefix check.
+
+The edit helps the smaller model use an intermediate value. We have little evidence it helps compute that value or check it against the question. The wider student itself performs poorly at those steps. Its performance sets a limit on what we should expect to recover simply by imitating its behavior.
 
 ## Can the stronger student acquire tool use without losing reasoning?
 
@@ -62,7 +79,36 @@ We [transferred the learned update to the intact quantized model](reports/cognit
 
 Shuffling the trained columns removed the gain. Halving their strength also removed it. Training at random comparison sites still produced seven complete decisions. The two-decision difference gives little evidence that our site selection was essential. These are development tasks repeated on identical records. The reasoning and game results for these transfers are pending.
 
-Our [next test](ACTIVATIONS.md#can-the-lifted-adapter-distinguish-a-lookup-from-reading) uses the same training question with one, two or no records missing. We fit the transferred adapter to respond when a lookup is needed and suppress its change on complete evidence and earlier reasoning examples. The same adapter stays active for every test. We compare this with exchanging the reading and lookup targets and omitting protection.
+## Can we make the adapter leave reading alone?
+
+**Our protection failed on different records.** We [refit the same rank-eight input factors](reports/cognition.md#can-the-adapter-preserve-the-reading-decision) using prompts with one, two or no records missing. We tried to reproduce the cut student's lookup behavior and suppress the update when the intact model already had the evidence. All adapters used the same 1.86 GB deployment. Each remained active throughout.
+
+| Intact model | Correct starts /72 | Completed /72 | Teacher completions kept /27 | Reading /24 | Intact reading successes lost /16 |
+|---|---:|---:|---:|---:|---:|
+| Original transfer | 25 | 9 | 6 | 8 | 9 |
+| Align lookup and protect reading | 31 | 9 | 7 | 2 | 14 |
+| Preserve existing lookup and protect reading | 30 | 9 | 7 | 3 | 14 |
+| Align lookup alone | 43 | 18 | 11 | 3 | 13 |
+| Exchange reading and lookup targets | 0 | 0 | 0 | 9 | 9 |
+
+The aligned, protected fit reduced the squared response of the adapter's input factors to about 0.3% of the original on the saved reading activations. That measurement freezes the activations. In a live model earlier edits also change the inputs to later layers. Four exhibits held out of this refit did little to distinguish the candidates. All four updates chose the expected type of first action on all 32 prompts, even the exchanged control. We needed complete decisions on different examples to see the differences.
+
+## Does the order of the records change the decision?
+
+**Moving the relevant card closer to the observation restored many correct answers.** In a [matched replay](reports/cognition.md#does-an-unrelated-card-trigger-a-redundant-lookup), we kept the same 24 questions, records and measurements. First and Last refer to the relevant card's position among three cards. Alone removes the two irrelevant cards. Each count requires a correct verdict with the right card number and measurement, without an unnecessary lookup.
+
+| File | Alone | First | Last | Correct in both orders | Web calls when first | Web calls when last |
+|---|---:|---:|---:|---:|---:|---:|
+| Intact | 17 | 17 | 16 | 16 | 0 | 0 |
+| Transferred | 19 | 8 | 17 | 8 | 11 | 0 |
+| Align and protect | 17 | 3 | 9 | 2 | 17 | 0 |
+| Preserve existing lookup | 17 | 4 | 15 | 2 | 16 | 0 |
+| Align only | 19 | 3 | 19 | 3 | 7 | 0 |
+| Exchange targets | 17 | 9 | 17 | 8 | 8 | 0 |
+
+The transferred adapter gained nine correct answers and lost none when the relevant card moved last. The gain spanned eight of twelve exhibits. The unprotected alignment gained 16 answers across ten exhibits and lost none. Every edited file showed the same direction on the same questions. The intact student lost one answer. This is a sensitivity to the presentation of evidence shared by related adapters. We have yet to isolate the internal mechanism.
+
+**An unnecessary call can hide a correct verdict.** With the observation supplied but the relevant card missing, the unprotected alignment requested the correct card first on 24 of 24 questions without distractors and 21 of 24 with distractors. It then requested the already supplied measurement on 23 of those 24 and all 21 respectively. [Allowing redundant calls](reports/cognition.md#how-many-answers-were-right-despite-an-extra-call) reveals 13 and 14 correct grounded answers. None passed the stricter test requiring the correct answer and only necessary calls.
 
 ## Can we repair a prediction without supplying the right digit?
 

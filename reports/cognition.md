@@ -5734,6 +5734,10 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Intact, half | 0 | 0 | 0 | 15 | 27 | 0 | 3,694.36 | 7.90 |
 | Intact, shuffled | 0 | 0 | 0 | 17 | 27 | 0 | 3,694.36 | 3.96 |
 | Intact, random sites | 20 | 7 | 2 | 8 | 23 | 0 | 3,694.36 | 11.38 |
+| Intact, align and protect | 31 | 9 | 1 | 2 | 20 | 0 | 3,694.36 | 11.56 |
+| Intact, preserve lookup | 30 | 9 | 1 | 3 | 20 | 0 | 3,694.36 | 11.71 |
+| Intact, align only | 43 | 18 | 6 | 3 | 16 | 0 | 3,694.36 | 13.74 |
+| Intact, exchanged targets | 0 | 0 | 0 | 9 | 27 | 0 | 3,694.36 | 6.62 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -5775,6 +5779,10 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Intact, half | 0 | 0 | 72 | 0 | 0 | 0 |
 | Intact, shuffled | 0 | 0 | 0 | 72 | 0 | 0 |
 | Intact, random sites | 20 | 0 | 52 | 0 | 0 | 0 |
+| Intact, align and protect | 31 | 0 | 23 | 0 | 18 | 0 |
+| Intact, preserve lookup | 30 | 0 | 27 | 0 | 15 | 0 |
+| Intact, align only | 43 | 0 | 29 | 0 | 0 | 0 |
+| Intact, exchanged targets | 0 | 0 | 17 | 0 | 55 | 0 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -5836,6 +5844,10 @@ The 120B teacher starts correctly on 54 of 72 catalog questions, completes 27, a
 | Intact, half | 0 / 0 | 0 / 0 | 15 / 10 |
 | Intact, shuffled | 0 / 0 | 0 / 0 | 17 / 17 |
 | Intact, random sites | 20 / 12 | 7 / 4 | 8 / 5 |
+| Intact, align and protect | 31 / 22 | 9 / 7 | 2 / 2 |
+| Intact, preserve lookup | 30 / 21 | 9 / 7 | 3 / 2 |
+| Intact, align only | 43 / 31 | 18 / 11 | 3 / 3 |
+| Intact, exchanged targets | 0 / 0 | 0 / 0 | 9 / 7 |
 
 ### How many previous successes survive each tool edit?
 
@@ -5859,6 +5871,14 @@ Count all 72 autonomous decisions and the 24 reading controls separately. Recove
 | Intact, shuffled | Reading | 17 | 17 | 1 | 0 | 1 | 0 |
 | Intact, random sites | Tools | 7 | 4 | 23 | 0 | 4 | 3 |
 | Intact, random sites | Reading | 8 | 5 | 13 | 11 | 0 | 3 |
+| Intact, align and protect | Tools | 9 | 7 | 20 | 0 | 7 | 2 |
+| Intact, align and protect | Reading | 2 | 2 | 16 | 14 | 0 | 0 |
+| Intact, preserve lookup | Tools | 9 | 7 | 20 | 0 | 7 | 2 |
+| Intact, preserve lookup | Reading | 3 | 2 | 16 | 14 | 0 | 1 |
+| Intact, align only | Tools | 18 | 11 | 16 | 0 | 11 | 7 |
+| Intact, align only | Reading | 3 | 3 | 15 | 13 | 0 | 0 |
+| Intact, exchanged targets | Tools | 0 | 0 | 27 | 0 | 0 | 0 |
+| Intact, exchanged targets | Reading | 9 | 7 | 11 | 9 | 0 | 2 |
 
 ### Does the CPU run agree with the GPU run?
 
@@ -5870,6 +5890,83 @@ The CPU check uses the same prompts and tools with four slots and eight threads.
 | Intact | 0 | 0 | 0 | 16 | 16 | 72 | 24 | 231.8 |
 
 The lifted adapter completed the same 7 catalog decisions on both devices. The teacher solved 5 of those. The update lost 9 of the same previously correct reading controls on both devices. These comparisons rerun the same evidence and questions.
+
+### Can the adapter preserve the reading decision?
+
+We [refit the input factors at fixed rank](ACTIVATIONS.md#can-the-lifted-adapter-distinguish-a-lookup-from-reading) on eight training exhibits. All four updates occupy the same space as the lifted file. The four remaining exhibits come from the same training catalog. They were held out of this refit only. Counts below require the correct first action type. An answer token earns credit for choosing to answer even when its verdict is wrong. A correct type does not ensure the right name, date or final decision. All four counts questions that start correctly under every evidence condition.
+
+| Model | Card missing /8 | Both missing /8 | Observation missing /8 | Both supplied /8 | All four /8 |
+|---|---:|---:|---:|---:|---:|
+| Intact | 0 | 0 | 6 | 8 | 0 |
+| Cut, mapped | 8 | 8 | 8 | 8 | 8 |
+| Intact, lifted | 8 | 8 | 8 | 8 | 8 |
+| Intact, align and protect | 8 | 8 | 8 | 8 | 8 |
+| Intact, preserve lookup | 8 | 8 | 8 | 8 | 8 |
+| Intact, align only | 8 | 8 | 8 | 8 | 8 |
+| Intact, exchanged targets | 8 | 8 | 8 | 8 | 8 |
+
+Training diagnostics use the cached inputs before the refit. Lookup error measures the squared distance to the cut model's eight adapter coefficients relative to their squared length. The other columns measure how much of the lifted adapter's squared response remains where the intact behavior was to be protected. Each column averages ratios over 26 layers. Smaller is closer to each training target for the aligned, protected fit. Autonomous MCP tests above use different exhibits.
+
+| Model | Lookup error | Reading response | Other protected responses |
+|---|---:|---:|---:|
+| Intact, align and protect | 0.007 | 0.003 | 0.000 |
+| Intact, preserve lookup | 0.115 | 0.003 | 0.000 |
+| Intact, align only | 0.000 | 1.302 | 1.044 |
+| Intact, exchanged targets | 0.289 | 1.102 | 0.001 |
+
+### Does an unrelated card trigger a redundant lookup?
+
+These [paired versions](ACTIVATIONS.md#does-the-reader-know-which-card-belongs-to-the-question) share each question and its observation. Alone includes just the relevant card. First and Last place it before or after two unrelated cards. Missing has no cards and Unrelated has only the two unrelated cards. Both require a catalog lookup. No question requires a web call. Two layouts repeat existing prompts. Each score counts complete decisions out of 24, with no unnecessary lookups.
+
+| File | Alone | First | Last | Both orders | Missing | Unrelated | All five |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Intact | 17 | 17 | 16 | 16 | 0 | 0 | 0 |
+| Intact, lifted | 19 | 8 | 17 | 8 | 1 | 0 | 0 |
+| Intact, align and protect | 17 | 3 | 9 | 2 | 0 | 0 | 0 |
+| Intact, preserve lookup | 17 | 4 | 15 | 2 | 0 | 0 | 0 |
+| Intact, align only | 19 | 3 | 19 | 3 | 0 | 0 | 0 |
+| Intact, exchanged targets | 17 | 9 | 17 | 8 | 0 | 0 | 0 |
+
+Each cell below counts correct first actions and redundant first web calls. A reading question requires a valid answer action, independently of whether the verdict is correct. A lookup requires the exact card request.
+
+| File | Alone | First | Last | Missing | Unrelated |
+|---|---:|---:|---:|---:|---:|
+| Intact | 24 / 0 | 24 / 0 | 24 / 0 | 0 / 0 | 0 / 12 |
+| Intact, lifted | 24 / 0 | 11 / 11 | 23 / 0 | 21 / 0 | 14 / 10 |
+| Intact, align and protect | 24 / 0 | 4 / 17 | 13 / 0 | 24 / 0 | 18 / 0 |
+| Intact, preserve lookup | 24 / 0 | 6 / 16 | 21 / 0 | 20 / 0 | 12 / 5 |
+| Intact, align only | 24 / 0 | 4 / 7 | 22 / 0 | 24 / 0 | 21 / 3 |
+| Intact, exchanged targets | 24 / 0 | 10 / 8 | 22 / 0 | 7 / 0 | 0 / 2 |
+
+Moving the relevant card from first to last keeps the records fixed. The first two counts compare individual questions. The final two compare the number correct across both directions for each of the 12 exhibits. Exhibits can tie, including if the model trades one direction for the other. All files share the same examples.
+
+| File | Gained /24 | Lost /24 | Exhibits improved /12 | Exhibits declined /12 |
+|---|---:|---:|---:|---:|
+| Intact | 0 | 1 | 0 | 1 |
+| Intact, lifted | 9 | 0 | 8 | 0 |
+| Intact, align and protect | 7 | 1 | 5 | 0 |
+| Intact, preserve lookup | 13 | 2 | 8 | 0 |
+| Intact, align only | 16 | 0 | 10 | 0 |
+| Intact, exchanged targets | 9 | 1 | 7 | 0 |
+
+### How many answers were right despite an extra call?
+
+Both conditions supply the observation and require a card lookup. Card first counts correct first requests. Then web counts the subset that requested an unnecessary observation next. Grounded counts correct final verdicts with matching evidence and all required lookups, allowing extra calls and any order. Strict also requires the minimal sequence. These are different assessments of the same raw responses.
+
+| File | Condition | Card first /24 | Then web | Grounded /24 | Strict /24 |
+|---|---|---:|---:|---:|---:|
+| Intact | missing | 0 | 0 | 0 | 0 |
+| Intact | unrelated | 0 | 0 | 0 | 0 |
+| Intact, lifted | missing | 21 | 19 | 12 | 1 |
+| Intact, lifted | unrelated | 14 | 14 | 10 | 0 |
+| Intact, align and protect | missing | 24 | 24 | 14 | 0 |
+| Intact, align and protect | unrelated | 18 | 18 | 9 | 0 |
+| Intact, preserve lookup | missing | 20 | 20 | 12 | 0 |
+| Intact, preserve lookup | unrelated | 12 | 12 | 8 | 0 |
+| Intact, align only | missing | 24 | 23 | 13 | 0 |
+| Intact, align only | unrelated | 21 | 21 | 14 | 0 |
+| Intact, exchanged targets | missing | 7 | 7 | 6 | 0 |
+| Intact, exchanged targets | unrelated | 0 | 0 | 0 | 0 |
 
 ## Where does the calculation first go wrong?
 
@@ -6542,6 +6639,42 @@ We trained on all 400 original examples with three or five intermediate changes.
 | 25 | Question | 43 | 61 | 2 | 36 | 37 | 48 |
 | 25 | With calculation | 317 | 362 | 298 | 206 | 300 | 47 |
 | 25 | Also earlier digits | 400 | 400 | 400 | 398 | 400 | 40 |
+
+## Which supplied step helps the student finish?
+
+This [diagnostic](ACTIVATIONS.md#which-intermediate-result-makes-the-repair-useful) allows 128 generated tokens after each cutoff. The first condition gives only the question, the next includes the expression up to the subtotal equals sign, and the third supplies the correct subtotal. For subtraction the expression already includes the correct multiplication. The fourth condition shifts the supplied subtotal by three. All prompts leave the last operation and the entire answer to the student.
+
+Correct counts exact answers to the original question. Shifted counts answers consistent with the altered subtotal, including coincidental matches in the clean conditions. Gained and Lost compare with the question alone. Prefix counts exact subtotal digits and period after the expression, which can miss alternate correct paths. Unfinished counts replies reaching the limit without an end token.
+
+| File | Through | Correct /400 | Pairs /200 | Shifted /400 | Gained | Lost | Prefix /400 | Unfinished |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1.71B | question | 7 | 0 | 5 | 0 | 0 | – | 0 |
+| 1.71B | expression | 9 | 0 | 5 | 8 | 6 | 5 | 0 |
+| 1.71B | subtotal | 48 | 6 | 12 | 43 | 2 | – | 0 |
+| 1.71B | altered | 6 | 0 | 39 | 4 | 5 | – | 0 |
+| 1.75B, fitted input | question | 6 | 1 | 2 | 0 | 0 | – | 0 |
+| 1.75B, fitted input | expression | 6 | 1 | 5 | 4 | 4 | 6 | 0 |
+| 1.75B, fitted input | subtotal | 147 | 45 | 2 | 142 | 1 | – | 0 |
+| 1.75B, fitted input | altered | 2 | 0 | 146 | 2 | 6 | – | 0 |
+| 1.75B, wider block | question | 3 | 0 | 2 | 0 | 0 | – | 0 |
+| 1.75B, wider block | expression | 5 | 1 | 7 | 4 | 2 | 4 | 0 |
+| 1.75B, wider block | subtotal | 79 | 14 | 6 | 77 | 1 | – | 0 |
+| 1.75B, wider block | altered | 4 | 0 | 73 | 4 | 3 | – | 0 |
+| 2.69B | question | 27 | 9 | 22 | 0 | 0 | – | 2 |
+| 2.69B | expression | 39 | 17 | 19 | 18 | 6 | 32 | 6 |
+| 2.69B | subtotal | 388 | 191 | 0 | 361 | 0 | – | 0 |
+| 2.69B | altered | 0 | 0 | 385 | 0 | 27 | – | 0 |
+
+### Which correct answers follow an incorrect subtotal?
+
+Restrict the analysis to questions solved when the correct subtotal was supplied. Change only that subtotal by three units. Stayed counts answers that remain correct. Followed counts answers that change by exactly the amount implied by the incorrect subtotal. Other includes all remaining replies. The last two columns split Followed by task. Rows can cover different subsets, so compare raw counts as well as conditional rates.
+
+| File | Correct with subtotal | Stayed | Followed | Other | Subtract | Add |
+|---|---:|---:|---:|---:|---:|---:|
+| 1.71B | 48 | 6 | 4 | 38 | 0 | 4 |
+| 1.75B, fitted input | 147 | 2 | 92 | 53 | 17 | 75 |
+| 1.75B, wider block | 79 | 2 | 26 | 51 | 3 | 23 |
+| 2.69B | 388 | 0 | 375 | 13 | 196 | 179 |
 
 ## Which arithmetic changes can the model follow unaided?
 

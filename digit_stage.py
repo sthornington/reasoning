@@ -200,6 +200,22 @@ def jobs():
         )
 
 
+def matched(rec):
+    correct = rec["subtotal"][0]
+    original, alternate = rec["altered"][:2]
+    if original & alternate:
+        raise ValueError("Impossible paired answer")
+    changed = correct & alternate
+    held = correct & original
+    return (
+        len(correct),
+        len(held),
+        len(changed),
+        len(correct - held - changed),
+        *(sum(i // 100 % 2 == j for i in changed) for j in (0, 1)),
+    )
+
+
 def report():
     from followups import row
 
@@ -234,6 +250,16 @@ def report():
                     len(end),
                 )
             )
+    lines += [
+        "",
+        "### Which correct answers follow an incorrect subtotal?",
+        "",
+        "Restrict the analysis to questions solved when the correct subtotal was supplied. Change only that subtotal by three units. Stayed counts answers that remain correct. Followed counts answers that change by exactly the amount implied by the incorrect subtotal. Other includes all remaining replies. The last two columns split Followed by task. Rows can cover different subsets, so compare raw counts as well as conditional rates.",
+        "",
+        "| File | Correct with subtotal | Stayed | Followed | Other | Subtract | Add |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    lines.extend(row(labels[k], *matched(rec)) for k, rec in runs.items())
     return [*lines, ""]
 
 

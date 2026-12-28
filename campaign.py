@@ -218,6 +218,7 @@ def order_followups(early_layouts, trimmed):
     import layer_lora
     import layer_reserve
     import layer_trial
+    import lift_cards
     import lift_intact
     import lift_repair
     import live_reserve as live
@@ -461,7 +462,11 @@ def order_followups(early_layouts, trimmed):
             yield from amount_hybrid.values()
             yield lift_repair.job()
             yield from state_tools.jobs("direct", lift_repair.FILES)
-            yield from digit_stage.jobs()
+            stage_runs = iter(digit_stage.jobs())
+            yield next(stage_runs)
+            yield next(stage_runs)
+            yield from lift_cards.jobs()
+            yield from stage_runs
             yield next(x for x in amount if x.key == "amount-teacher")
             yield from layer_reserve.jobs(lift_intact.PRIMARY)
             yield digit_cross.job(repeat=True)
