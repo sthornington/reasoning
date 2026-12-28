@@ -146,6 +146,10 @@ def tool_table(mode, limit):
     lines += command_table(mode, limit, available)
     lines += conditional_routes(teacher, available, limit)
     lines += second_actions(mode, teacher, available)
+    if mode == "direct":
+        import lift_report
+
+        lines += lift_report.report(teacher, available)
     return lines
 
 

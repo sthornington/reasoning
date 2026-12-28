@@ -1470,3 +1470,18 @@ Use a new, disjoint set of 400 questions generated with seeds 532491 and 532492.
 4. **Compensation.** Fit a linear map from retained activations to the residual output of discarded channels, using the 400 training prefixes and their 800 earlier positions. Add it to the retained down projection. Use a ridge penalty of 0.10 times the mean squared example length. Test each selection before and after this change.
 
 Measure the model's actual last-digit predictions and complete pairs at all positions of intervention, with the reference work and preceding digits supplied. Verify that reverting the entire block restores the original scores. Compare the fitted small versions with the unmodified small model and the fitted wider layer. Keep these measurements separate from the exported models and the unaided comparison.
+
+## Can a learned tool update run on the intact model?
+
+The intact quantized student kept substantially more reasoning and game performance than the cut, but completed no tool decisions on the changed catalog. Test whether the update learned after cutting can add tool use to the intact student. This experiment increases the size relative to the cut. It tests the cost of preserving a stronger starting point. The former 120B teacher provided checked decisions during training. The teacher does not run during student inference.
+
+Read the existing deletion plan for each of the 26 layers. Check the file hashes and verify every surviving packed channel against the intended position in the intact GGUF, including gate, up and down weights. Check that the rest of the base tensors are identical. In the input factor of each rank-eight down-projection adapter, scatter the trained columns into their original positions. Zero the other columns. Leave the output factor unchanged. Export and reload each adapter. Check inverse gathering, inactive positions, scale and file identity before testing.
+
+| Variant | Change |
+|---|---|
+| Intact, lifted | Transfer the protected adapter that used activation mapping at layers 17, 20, 23 and 24 |
+| Intact, half | Halve each output factor in the transferred adapter |
+| Intact, shuffled | Permute the trained columns among the same active positions within each layer |
+| Intact, random sites | Transfer the comparison adapter whose earlier refit used four random layers |
+
+Treat the full-strength transfer as the primary comparison. Keep the same weights active during reasoning, interactive games, lookups and reading controls. Use the existing 24-token catalog evaluation with identical MCP records. Compare the results on GPU. Independently repeat the full-strength and unedited comparisons on CPU using four slots and eight threads. Do not compare CPU timings during a concurrent GPU job to isolated GPU timings. Count teacher and intact successes lost separately for each capability. Report the controls even if they outperform the mapped version. These tasks have already informed development decisions.

@@ -214,6 +214,7 @@ def order_followups(early_layouts, trimmed):
     import layer_lora
     import layer_reserve
     import layer_trial
+    import lift_intact
     import live_reserve as live
     import logic_state
     import lookup_cost
@@ -438,20 +439,28 @@ def order_followups(early_layouts, trimmed):
             yield suffix[3]
             yield digit_align.job(repeat=True)
             yield digit_teacher.job()
+            yield lift_intact.job()
+            yield from state_tools.jobs("direct", lift_intact.FILES)
             yield digit_export.job()
             yield from digit_completion.trials(digit_export.FILES)
             yield from state_tools.jobs("direct", digit_export.FILES)
+            yield from layer_reserve.jobs(lift_intact.PRIMARY)
             yield from digit_unaided.trials(
                 ("native-steps", "block-match", "block-wide")
             )
             yield digit_cross.job(repeat=True)
             yield digit_sort.job()
+            yield from state_transfer.trials(lift_intact.PRIMARY)
             yield from state_completion.trials(digit_export.FILES)
             yield from layer_reserve.jobs(digit_export.FILES)
             yield from digit_unaided.trials(
                 ("state-steps", "block-shuffle", "block-repack")
             )
             yield from state_transfer.trials(digit_export.FILES)
+            yield from digit_unaided.trials(
+                (lift_intact.RECIPIENT, *lift_intact.PRIMARY)
+            )
+            yield from layer_reserve.jobs(("lift-shuffle", "lift-random"))
     for runs, control in zip(digit_runs, suffix[4:], strict=True):
         yield from runs
         yield control

@@ -4,6 +4,7 @@ import argparse
 
 import answer_adapters as route
 import criterion_trial as trial
+import lift_intact as lift
 import state_bridge as bridge
 import state_fit as fit
 import state_mix as mix
@@ -28,6 +29,7 @@ ALL = {
     **protect.FILES,
     **native.FILES,
     **route.FILES,
+    **lift.FILES,
 }
 
 
@@ -39,6 +41,8 @@ def marker(k, mode):
 
 def spec(k, mode):
     marker(k, mode)
+    if k in lift.FILES:
+        return {**task.config(INTACT, mode), "adapter": lift.checked()[k]["sha256"]}
     if k in route.hybrid.FILES:
         return {**task.config(bridge.BASE, mode), **route.deployment(k)}
     if k in route.FILES:
@@ -91,6 +95,8 @@ def checked(k, mode):
 
 
 def adapter_files(k):
+    if k in lift.FILES:
+        return lift.MODEL, lift.path(k)
     if k in route.FILES:
         return route.base(k), route.path(k)
     if k in native.FILES:
@@ -142,6 +148,10 @@ def jobs(mode, arms=FILES):
 
     for k in arms:
         requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
+        if k in lift.FILES:
+            requires.extend(
+                (lift.DONE, marker(INTACT, mode), marker("guard-strong", mode))
+            )
         if k in fit.ARMS:
             requires.extend((fit.marker(k), marker(BASE, mode)))
         if k in route.FILES:

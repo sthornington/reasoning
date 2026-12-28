@@ -2,6 +2,22 @@
 
 We improved the 1.71B student's prediction of the last digit by 82 answers out of 400 on each of two sets at the same file size. Scores rose from 94 to 176 and from 101 to 183. The student used its own weights but received a worked calculation and all the earlier answer digits. Reviewing its own draft also helped when we supplied the calculation. **The unaided gain failed to replicate.** The unrestricted edit lost ground on tool use.
 
+## Can the stronger student acquire tool use without losing reasoning?
+
+The intact dense model solved 61 of 112 reasoning pairs and won 20 of 24 games. After removing feed-forward channels, the smaller model solved 14 pairs and won no games. Both models completed zero autonomous tool decisions in the short catalog test. Training the smaller model improved retrieval but damaged reading.
+
+| Model | Reasoning pairs /112 | Games /24 | Tool decisions /72 | Teacher tool successes kept /27 | Reading /24 | Intact reading successes lost /16 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 95 | 24 | 27 | 27 | 18 | 0 |
+| Intact dense | 61 | 20 | 0 | 0 | 16 | 0 |
+| Cut | 14 | 0 | 0 | 0 | 4 | 12 |
+| Cut with mapped update | 23 | 0 | 24 | 18 | 5 | 11 |
+| Cut with random-site update | 20 | 0 | 26 | 20 | 1 | 16 |
+
+The random-site update answered one reading question correctly. The intact student missed that question. The count of 16 losses is therefore consistent with one success. These [paired comparisons](reports/cognition.md#how-many-previous-successes-survive-each-tool-edit) use the same archived evidence. The reading controls supply the records directly.
+
+We [transferred the learned update to the intact quantized model](reports/cognition.md#can-the-intact-student-inherit-tool-use-from-the-cut) by putting its input weights back in their original channel positions. We checked every retained channel against the original file. The 1,858,489,248-byte base stays unchanged. Each adapter adds 4,796,096 bytes. The combined deployment occupies 1,863,285,344 bytes. In this experiment we are accepting a larger student to find out whether better reasoning and useful tool behavior can coexist.
+
 ## Can we repair a prediction without supplying the right digit?
 
 **Yes, under controlled conditions.** Using 400 training examples, we [fitted four existing rank-eight adapters](reports/cognition.md#can-the-four-layers-use-an-answer-signal-learned-from-training-alone) to approximate how the 2.69B model responds to each final digit. We used the previous activation map to choose layers 21, 23, 24 and 25. Each test question ran independently. No wider model, target digit or second version of the problem was available to guide the student.

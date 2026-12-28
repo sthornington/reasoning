@@ -10,7 +10,7 @@ from width_study import read
 t, v = teacher.transfer, teacher.v
 z, d = t.z, v.d
 h = z.route.hybrid
-ARMS = ("native-steps", "state-steps", *h.FILES)
+ARMS = ("native-steps", "state-steps", *h.FILES, z.t.INTACT, *z.lift.PRIMARY)
 
 
 def marker(k):

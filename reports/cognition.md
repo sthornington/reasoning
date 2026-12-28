@@ -5802,6 +5802,36 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Random, protected | 21 | 3 | 24 | 2 | 24 | 2 | 0 |
 | Quiet, protected | 21 | 3 | 24 | 1 | 24 | 1 | 0 |
 
+## Can the intact student inherit tool use from the cut?
+
+We [put an adapter back into its original channel positions](ACTIVATIONS.md#can-a-learned-tool-update-run-on-the-intact-model) in the intact quantized model. The cut learned from short calculations and checked teacher decisions. The mapped version also trained on mismatched evidence at four sites. Random sites changes those sites in the earlier fit. Shuffled retains the coefficients but breaks the channel mapping. Half scales the mapped update. All versions keep their adapter active for every request.
+
+The intact base stores 3,244,981,248 parameters, including padding, in 1,858,489,248 bytes. Each lifted adapter stores 2,396,160 parameters in 4,796,096 bytes. Together they occupy 1,863,285,344 bytes. Restoring the base increases deployment size relative to the cut. Each file is evaluated independently.
+
+The 120B teacher starts correctly on 54 of 72 catalog questions, completes 27, and solves 18 of 24 reading controls. These are reused development tasks. The controls supply the evidence and require no lookup. The GPU rows use the same 24-token policy per call as the earlier catalog comparison. Each pair of counts in the table gives successes and teacher successes retained.
+
+| GPU file | Start /72 | Complete /72 | Reading /24 |
+|---|---:|---:|---:|
+| Intact | 0 / 0 | 0 / 0 | 16 / 16 |
+| Cut | 0 / 0 | 0 / 0 | 4 / 4 |
+| Cut, mapped | 57 / 45 | 24 / 18 | 5 / 5 |
+| Cut, random sites | 69 / 51 | 26 / 20 | 1 / 1 |
+
+### How many previous successes survive each tool edit?
+
+Count all 72 autonomous decisions and the 24 reading controls separately. Recovered counts teacher successes the intact base missed. Other gains count successes outside both references. Losses can overlap.
+
+| File | Test | Correct | Teacher kept | Teacher lost | Intact lost | Recovered | Other gains |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Intact | Tools | 0 | 0 | 27 | 0 | 0 | 0 |
+| Intact | Reading | 16 | 16 | 2 | 0 | 0 | 0 |
+| Cut | Tools | 0 | 0 | 27 | 0 | 0 | 0 |
+| Cut | Reading | 4 | 4 | 14 | 12 | 0 | 0 |
+| Cut, mapped | Tools | 24 | 18 | 9 | 0 | 18 | 6 |
+| Cut, mapped | Reading | 5 | 5 | 13 | 11 | 0 | 0 |
+| Cut, random sites | Tools | 26 | 20 | 7 | 0 | 20 | 6 |
+| Cut, random sites | Reading | 1 | 1 | 17 | 16 | 1 | 0 |
+
 ## Where does the calculation first go wrong?
 
 We [trace the same 32 pairs and repeat on 32 new pairs](ACTIVATIONS.md#where-does-the-reference-calculation-first-diverge). Each count requires both questions to pass. Prefix tests every calculation token before the first one that differs between the two solutions. Pivot tests that one token given the correct prefix. Through requires both. Work adds all remaining steps, Closed adds the closing marker and Whole adds the final answer and end token.

@@ -22,6 +22,7 @@ ALL = (
     *z.protect.FILES,
     *z.native.FILES,
     *z.route.FILES,
+    *z.lift.FILES,
 )
 PINNED = "7b7bf0268594610b4483592ff4da1717a6ff25f3ca6d976d53f552eef887cb98"
 SIZE = 8
@@ -327,6 +328,7 @@ def report():
         *z.protect.FILES,
         *z.native.FILES,
         *z.route.FILES,
+        *z.lift.FILES,
     )
     for k in order:
         if k not in stats:
