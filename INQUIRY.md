@@ -12,7 +12,7 @@ We can find layers that affect the same decision in two related students. A new 
 
 **A repeatable failure on new questions.** On [64 new pairs](INQUIRY.md#what-did-the-64-new-pairs-show), the student trained to follow a teacher's response changed its predictions more strongly than the student trained to do the opposite. It changed them in nearly the same direction. The extra movement increased total error with both teachers. For future fits we will measure direction, size and successful decisions separately.
 
-**A repeatable way to choose individual blocks.** [Testing block exchanges in the actual recipient](INQUIRY.md#can-a-compressed-student-choose-better-blocks-for-itself) reduced divergence from the training teacher by 40.2% with 14B supervision and 71.4% with 8B supervision. Both beat a control that tried random exchanges in the same layers. Neither file completed a search under the short budget. We are tracing how the model can improve this score while losing the decision to use evidence.
+**A repeatable way to choose individual blocks.** [Testing block exchanges in the actual recipient](INQUIRY.md#can-a-compressed-student-choose-better-blocks-for-itself) reduced divergence from the training teacher by 40.2% with 14B supervision and 71.4% with 8B supervision. Both beat a control that tried random exchanges in the same layers. Neither file completed a search under the short budget. [Reversing a single exchange](INQUIRY.md#did-undoing-one-exchange-repair-the-search-decision) recovered four reference searches on one catalog and zero on the other. Both catalogs still showed a complete loss of reading.
 
 **Which weights caused the tool failures?** We [separated losing adapter inputs from changing the main network](INQUIRY.md#which-weights-account-for-the-lost-searches). On the independent catalog, 32 of the 34 lost searches still worked when only the adapter inputs were removed. [Exchanging nine blocks](INQUIRY.md#did-the-larger-student-choose-the-right-nine-blocks) recovered five of those 32. The larger student's selection tied a random control on total searches and failed the reverse test.
 
@@ -372,7 +372,7 @@ Compared with the original cut, the gradient file improved all 32 work starts an
 
 **The deployed model got stuck searching.** Across the two catalogs with 24 tokens per turn, the edited file made a web request first on all 240 cases. It repeated the identical request on all 240, then tried a third request on 225. It answered none of the 48 reading cases correctly. The original file read 25 correctly. On the independent catalog the number of correct first requests increased from one to 16, while completed searches fell from one to zero. [Counting repeated calls](reports/cognition.md#which-accepted-exchange-caused-the-unconditional-web-request) exposes the failure.
 
-All three files have 2,692,905,984 parameters, occupy 1,572,387,744 bytes and used 3,407.9 MiB of runtime buffers. The extra requests raised batched inference time on the independent catalog from 5.5 to 15.0 seconds. No adapter was loaded. We are [isolating each exchange](ACTIVATIONS.md#which-accepted-exchange-caused-the-unconditional-web-request) to determine whether a small rollback can preserve the gain on internal predictions while restoring the decision to read.
+All three files have 2,692,905,984 parameters, occupy 1,572,387,744 bytes and used 3,407.9 MiB of runtime buffers. The extra requests raised batched inference time on the independent catalog from 5.5 to 15.0 seconds. No adapter was loaded.
 
 ## Did another teacher select the same blocks?
 
@@ -388,7 +388,35 @@ The final files had one removal and three restorations in common. Independent un
 
 The 71.4% reduction in overall divergence hides a small increase at answer decisions. Each teacher supplies a different target distribution. Only comparisons within each table measure progress toward that teacher.
 
-**The two failures looked different.** The 8B-guided file completed zero searches. Of its 240 first actions, 126 failed the parser and 113 reached the token limit. Only one was a completed answer. The 14B-guided file instead repeated the same request on every case. We will [test the native training teachers on these tools](ACTIVATIONS.md#can-the-training-teachers-issue-valid-actions-at-the-short-budget) to check which failures are already present before the transfer.
+**The two failures looked different.** The 8B-guided file completed zero searches. Of its 240 first actions, 126 failed the parser and 113 reached the token limit. Only one was a completed answer. The 14B-guided file repeated the same request on every case.
+
+## Did the students inherit these tool failures?
+
+**The 8B model itself ran out of tokens on all 240 opening turns. The 14B model never repeated the same request.** We [ran the native training teachers](reports/cognition.md#can-the-training-teachers-issue-valid-actions-at-the-short-budget) with the same prompt, evidence, tools, parser and 24 tokens per turn. The native models ran in BF16 and the students used the quantized deployment runtime. This comparison cannot isolate the effect of quantization.
+
+| Model | Invalid first actions | Unfinished first actions | Repeated requests | Searches, first /72 | Searches, independent /120 | Reading /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Native 14B | 0 | 0 | 0 | 0 | 38 | 29 |
+| 14B-guided student | 0 | 0 | 240 | 0 | 0 | 0 |
+| Native 8B | 0 | 240 | 0 | 0 | 0 | 0 |
+| 8B-guided student | 126 | 113 | 0 | 0 | 0 | 1 |
+
+The 14B model solved 18 of the 20 independent searches solved by the 120B reference under this limit. Its student lost all 18. The 8B case tells us little about retaining tool use at this budget because there were no teacher successes to retain. The [next comparison](ACTIVATIONS.md#can-a-block-exchange-learn-to-change-actions-with-evidence) takes tool decisions from verified 120B demonstrations and varies the teacher only for the reasoning positions.
+
+## Did undoing one exchange repair the search decision?
+
+**The strongest exchange affected the tendency to search even when the evidence was complete. Reversing it failed to restore the ability to tell when to search.** We [tested each of the nine exchanges](ACTIVATIONS.md#which-accepted-exchange-caused-the-unconditional-web-request) in the 14B-guided file twice, once on its own in the starting model and once by undoing it in the edited model. We chose the strongest and weakest effects using only training examples, then rebuilt and reloaded both files at the same size. These two development catalogs had already revealed the failure.
+
+The strongest exchange replaced block 0 with block 31 in the last feedforward layer, layer 25. Undoing it lowered the log odds of a web request by 1.80 with complete evidence and 1.85 with an observation for the wrong month. The second case actually needed a search. The two effects were nearly equal. The [full trace](reports/cognition.md#which-accepted-exchange-caused-the-unconditional-web-request) also shows why adding the effects of individual edits can mislead. Together they increased the average log odds of an inappropriate request by 4.96. The sum of their separate effects was 7.14.
+
+| 2.69B file | Check divergence | Premature web requests, first /96 | Premature web requests, independent /96 | Repeated requests /240 | Searches, first /72 | Searches, independent /120 | Reading /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Starting cut | 0.9915 | 0 | 10 | 11 | 0 | 1 | 25 |
+| Nine exchanges | 0.5929 | 96 | 96 | 240 | 0 | 0 | 0 |
+| Undo layer 25 | 0.4473 | 43 | 96 | 132 | 0 | 4 | 0 |
+| Undo layer 23, weakest | 0.6129 | 96 | 96 | 234 | 0 | 0 | 0 |
+
+The layer 25 rollback still started with a web request on all 144 independent cases. It repeated fewer requests. Its four completed searches were among the 20 solved by the 120B reference at 24 tokens per turn. It missed the other 16, lost the starting cut's one success and missed all 27 reference searches on the first catalog. The prediction that the strongest rollback would reduce premature requests and recover reading on **both** catalogs failed.
 
 ## Can we reuse the larger student's layer numbers?
 
