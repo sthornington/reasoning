@@ -6219,6 +6219,82 @@ State error divides the distance to the wider incoming state by its original val
 
 The correction changed the narrow block's score by +20 and the wide block's score by +156. The interaction was +136 correct digits on the accuracy scale.
 
+## Can a channel ranking transfer between arithmetic tasks?
+
+These [diagnostic classifiers](ACTIVATIONS.md#does-an-ordering-by-answer-digit-transfer-between-tasks) use the original 400 training examples. Each fit uses 100 questions from one task at one depth. We test on a different depth of the same task or switch both depth and task. We repeat for all four test blocks, supplying reference work and the preceding digits. The classifiers predict the last digit. Counts are out of 400, with 40 expected from random guessing. The rows share examples.
+
+Wide uses the wider model's full feed-forward output. Small uses all 2,048 inputs to the small down projection. Each remaining column keeps 256 of those inputs, selected on the fitting block. Answer and Operand rank by the fraction of variance explained by the corresponding digit. Energy ranks by squared magnitude. Permuted uses shuffled answer labels for selection. Random uses a fixed seed. All classifiers learn the original labels. No weights are removed.
+
+### Correct digits out of 400
+
+| Layer | Task | Wide | Small | Answer | Operand | Energy | Permuted | Random |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 21 | Same | 398 | 208 | 126 | 92 | 190 | 85 | 82 |
+| 21 | Changed | 351 | 52 | 49 | 49 | 51 | 47 | 45 |
+| 23 | Same | 400 | 166 | 134 | 133 | 142 | 145 | 129 |
+| 23 | Changed | 378 | 51 | 47 | 54 | 53 | 43 | 47 |
+| 24 | Same | 399 | 167 | 139 | 127 | 129 | 131 | 135 |
+| 24 | Changed | 386 | 48 | 42 | 48 | 45 | 53 | 53 |
+| 25 | Same | 396 | 165 | 155 | 134 | 146 | 136 | 148 |
+| 25 | Changed | 393 | 59 | 50 | 50 | 53 | 51 | 51 |
+
+### Complete pairs out of 200
+
+| Layer | Task | Wide | Small | Answer | Operand | Energy | Permuted | Random |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 21 | Same | 198 | 66 | 19 | 15 | 54 | 7 | 4 |
+| 21 | Changed | 161 | 3 | 4 | 3 | 0 | 3 | 1 |
+| 23 | Same | 200 | 48 | 26 | 27 | 33 | 33 | 25 |
+| 23 | Changed | 180 | 3 | 3 | 3 | 3 | 2 | 2 |
+| 24 | Same | 199 | 47 | 31 | 30 | 30 | 24 | 31 |
+| 24 | Changed | 188 | 0 | 0 | 4 | 0 | 1 | 5 |
+| 25 | Same | 197 | 37 | 31 | 25 | 26 | 29 | 33 |
+| 25 | Changed | 195 | 3 | 0 | 1 | 2 | 5 | 4 |
+
+### Do the same channels recur?
+
+The intersection counts channels in both top 256 sets. Chance overlap averages 32. Same-task rows compare depths three and five for that task. The other rows compare the indicated task at depth three with the opposite task at depth five.
+
+| Layer | Depth three | Depth five | Answer | Operand | Energy | Permuted | Random |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 21 | Subtract | Subtract | 37 | 97 | 231 | 35 | 32 |
+| 21 | Subtract | Add | 54 | 43 | 165 | 30 | 35 |
+| 21 | Add | Add | 130 | 162 | 239 | 26 | 32 |
+| 21 | Add | Subtract | 33 | 44 | 163 | 27 | 26 |
+| 23 | Subtract | Subtract | 38 | 89 | 237 | 30 | 27 |
+| 23 | Subtract | Add | 37 | 39 | 161 | 28 | 27 |
+| 23 | Add | Add | 155 | 153 | 244 | 24 | 33 |
+| 23 | Add | Subtract | 29 | 44 | 158 | 42 | 38 |
+| 24 | Subtract | Subtract | 34 | 90 | 234 | 35 | 38 |
+| 24 | Subtract | Add | 33 | 48 | 142 | 34 | 29 |
+| 24 | Add | Add | 150 | 163 | 239 | 29 | 26 |
+| 24 | Add | Subtract | 35 | 51 | 144 | 33 | 36 |
+| 25 | Subtract | Subtract | 44 | 84 | 234 | 38 | 24 |
+| 25 | Subtract | Add | 39 | 46 | 169 | 36 | 35 |
+| 25 | Add | Add | 156 | 148 | 239 | 25 | 30 |
+| 25 | Add | Subtract | 32 | 46 | 170 | 24 | 37 |
+
+## Does shifting the task average recover cross-task predictions?
+
+This [follow-up](ACTIVATIONS.md#could-a-change-of-template-hide-a-shared-answer-signal) uses the same calibration examples as the channel ranking. The small output is reconstructed on CPU from saved inputs and the original quantized down projection and adapter with float32 arithmetic. The wider output was recorded on the GPU. These are predictions by a separate classifier.
+
+Same changes depth only. Cross changes both depth and operation. Center shifts the target task toward the training task using their feature means measured at the training depth. Reverse changes the sign. Each entry shows correct digits out of 400 and pairs out of 200. The averages use no test examples.
+
+| Layer | Features | Same | Cross | Center | Reverse |
+|---:|---|---:|---:|---:|---:|
+| 21 | Wider output | 398 / 198 | 351 / 161 | 365 / 172 | 298 / 117 |
+| 21 | Small input | 208 / 66 | 52 / 3 | 58 / 2 | 47 / 1 |
+| 21 | Small output | 206 / 64 | 52 / 2 | 72 / 5 | 44 / 0 |
+| 23 | Wider output | 400 / 200 | 378 / 180 | 387 / 188 | 359 / 163 |
+| 23 | Small input | 166 / 48 | 51 / 3 | 56 / 3 | 43 / 2 |
+| 23 | Small output | 155 / 38 | 50 / 4 | 50 / 2 | 48 / 2 |
+| 24 | Wider output | 399 / 199 | 386 / 188 | 390 / 192 | 377 / 179 |
+| 24 | Small input | 167 / 47 | 48 / 0 | 48 / 4 | 48 / 0 |
+| 24 | Small output | 158 / 42 | 47 / 1 | 52 / 3 | 50 / 1 |
+| 25 | Wider output | 396 / 197 | 393 / 195 | 392 / 194 | 392 / 195 |
+| 25 | Small input | 165 / 37 | 59 / 3 | 54 / 3 | 54 / 2 |
+| 25 | Small output | 164 / 41 | 47 / 4 | 56 / 6 | 42 / 0 |
+
 ## Which arithmetic changes can the model follow unaided?
 
 We [vary an earlier withdrawal, the last withdrawal and the starting stock](ACTIVATIONS.md#does-the-one-unit-response-generalize-to-larger-changes). Each family contains a baseline and seven related questions, presented independently in shuffled order. The total stays fixed in the last two variations. The complete family requires all eight correct. Lost counts individual teacher successes missed. A dash means the teacher result or buffer measurement is unavailable. Seconds include only batched model calls.

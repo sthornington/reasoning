@@ -192,10 +192,12 @@ def order_followups(early_layouts, trimmed):
     import compact_lora_trial
     import criterion_trial
     import digit_align
+    import digit_center
     import digit_completion
     import digit_cross
     import digit_edit
     import digit_export
+    import digit_geometry
     import digit_read
     import digit_review
     import digit_route
@@ -421,6 +423,8 @@ def order_followups(early_layouts, trimmed):
         if completion.key == "state-completion-route-answer":
             yield digit_route.job()
             yield digit_read.job()
+            yield digit_geometry.job()
+            yield digit_center.job()
             yield digit_edit.job()
             main_fit = next(digit_runs)
             yield from main_fit[:3]

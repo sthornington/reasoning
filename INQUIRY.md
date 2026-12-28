@@ -116,6 +116,21 @@ The wider block adds 37,781,504 parameters including the adapter, about 2.2% of 
 
 The controls add 19,628,160 bytes each over the original configuration. Each uses a local version of llama.cpp that reads a different feed-forward width for each layer. File sizes exclude the runtime itself. We have not tested this build on Apple hardware.
 
+## Can the same answer signal work across operations?
+
+**A classifier trained to recognize the last digit in one operation transferred much better in the wider model.** We used [the original 400 calibration examples](reports/cognition.md#can-a-channel-ranking-transfer-between-arithmetic-tasks), split into four groups of 100 by length and task. A classifier trained on one group predicts the final digit on a different group, given a correct calculation and prefix. Each example serves as a test case once per comparison. Guessing averages 40 correct.
+
+| Layer 21 output | Change length | Change length and task | Also shift the task average |
+|---|---:|---:|---:|
+| Wider | 398 | 351 | 365 |
+| Smaller | 206 | 52 | 72 |
+
+The [shift](reports/cognition.md#does-shifting-the-task-average-recover-cross-task-predictions) uses task averages at the training length. At the smaller output it improved subtraction from 19 to 42 correct out of 200 but reduced addition from 33 to 30. Across layers 21, 23, 24 and 25 the wider model scored 351 to 393 on the cross-task test before shifting. The smaller model scored 47 to 52. We reconstructed the smaller output on CPU from saved activations. Both models used the same ten-class scoring rule.
+
+**The best ordering depended on the task.** When only length changed, using the 256 most energetic of the 2,048 channels entering the smaller down projection at layer 21 gave 190 correct, compared with 208 for all channels. Ranking by how well each channel separated answer digits gave 126, and random selection gave 82. When both length and operation changed, the same four scores were 51, 52, 49 and 45. Across lengths the two energy rankings shared 231 channels for subtraction and 239 for addition. The two answer rankings shared just 37 for subtraction and 130 for addition. Chance overlap averages 32.
+
+These comparisons reuse training data. They measure what a fitted classifier can read. We have yet to show that keeping any of these subsets preserves the model's own decisions.
+
 ## What does the signal carry?
 
 **A signal taken from an addition problem can make the smaller model finish a subtraction problem, provided the final digits match.** The reverse also worked. We held four layers fixed and [tested two sets of 64 pairs](reports/cognition.md#can-the-same-answer-signal-move-between-unrelated-problems). In each pair, changing the last number in the problem changed the last digit of the answer. Neither answer digit matched either changed input digit.
