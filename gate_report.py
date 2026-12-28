@@ -21,6 +21,7 @@ def report():
     import argument_progress
     import argument_switch
     import card_parity
+    import channel_policy_report
     import command_margin_report
     import command_starts
     import continue_report
@@ -244,6 +245,7 @@ def report():
         + restore_web_report.report()
         + command_starts.report()
         + continue_report.report()
+        + channel_policy_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()

@@ -67,3 +67,24 @@ class Transfer(unittest.TestCase):
             self.assertEqual(e.z.adapter_base(k), c.t.path(c.BASE))
             with patch.object(c, "checked", return_value={"sha256": "test"}):
                 self.assertEqual(e.z.adapter_info(k)[0], c.path(k))
+
+    def test_retention_counts_new_and_lost_teacher_successes(self):
+        import channel_policy_report as r
+
+        self.assertEqual(
+            r.retention({1, 2, 3, 4}, {1, 2, 5}, {2, 3, 6}), [4, 2, 2, 1, 1, 2]
+        )
+        self.assertEqual(
+            r.scores(
+                {
+                    "first": {
+                        ("a", "wrong", True),
+                        ("a", "mismatch", False),
+                        ("a", "measurement", False),
+                    },
+                    "minimal": {("a", "wrong", True)},
+                    "reading": set(),
+                }
+            ),
+            [2, 1, 1, 0, 1, 0],
+        )
