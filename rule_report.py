@@ -176,16 +176,55 @@ def head_to_head(budget, results):
                 )
 
 
+def budget_overlap(long, short, recipient, trial):
+    """Include correct direct answers the stronger reference happened to miss."""
+    assisted = long - short
+    return [
+        len(long),
+        len(trial & long),
+        len(long - trial),
+        len(trial - long),
+        len(trial & long & short),
+        len(assisted),
+        len(assisted & trial),
+        len((trial - recipient) & assisted) if recipient is not None else "–",
+        len((recipient - trial) & assisted) if recipient is not None else "–",
+    ]
+
+
+def strong_reference(short, long):
+    if "teacher" not in short or "teacher" not in long:
+        return
+    for key, entries in short.items():
+        for task in r.DOMAINS:
+            for field, label in (("hits", "Answers"), ("groups", "Families")):
+                ref = long["teacher"][task][field]
+                direct_ref = short["teacher"][task][field]
+                base = (
+                    short[r.BASE][task][field]
+                    if r.BASE in short and key != "teacher"
+                    else None
+                )
+                yield row(
+                    r.MODELS[key],
+                    task,
+                    label,
+                    *budget_overlap(ref, direct_ref, base, entries[task][field]),
+                )
+
+
 def deployments():
     details = []
     comparisons = []
     contrasts = []
     costs = []
+    panels = {}
     qs = r.validate_cases()["eval"]
     for budget, source in [(direct.LIMIT, direct), (r.live.BUDGET, r)]:
         if not source.marker("teacher").exists():
             continue
         results = {}
+        panels[budget] = results
         for key, label in r.MODELS.items():
             if not source.marker(key).exists():
                 continue
@@ -235,7 +274,10 @@ def deployments():
                         *compare("groups"),
                     )
                 )
-    return details, comparisons, contrasts, costs
+    coverage = list(
+        strong_reference(panels.get(direct.LIMIT, {}), panels.get(r.live.BUDGET, {}))
+    )
+    return details, comparisons, contrasts, costs, coverage
 
 
 def report():
@@ -338,7 +380,7 @@ def report():
                 )
             )
         lines.append("")
-    tests, comparisons, contrasts, costs = deployments()
+    tests, comparisons, contrasts, costs, coverage = deployments()
     if tests:
         lines += [
             "The evaluation uses another 12 families per task. The 24-token run gives no deliberation. The 768-token run allows deliberation, with a reserved final answer for the students. Neither run receives an answer prefix or candidates. First and Second count pairs with both answers correct for each reversal. Stable counts unchanged answers matching either candidate under the double change, including consistent errors. Whole requires all four correct. Shortcut counts answers choosing the maximum when asked for one true statement or following clue order when it is incorrect.",
@@ -373,6 +415,19 @@ def report():
             "| Budget | File | Generated tokens | Batched seconds | Student buffers MiB |",
             "|---:|---|---:|---:|---:|",
             *costs,
+            "",
+        ]
+    if coverage:
+        lines += [
+            "### Can a direct answer recover what the teacher solved with deliberation?",
+            "",
+            "The direct teacher solved zero complete families, so comparisons restricted to those families have no observations. The [additional comparison](ACTIVATIONS.md#how-much-of-the-deliberating-teacher-survives-a-direct-answer) uses the deliberating teacher as a fixed reference for all direct runs. Every row has a 24-token answer limit. The reference has 768 tokens and thinking enabled. Neither the generation mode nor the budget is held constant between them.",
+            "",
+            "Kept and Missed count reference successes. Extra counts correct direct responses the reference missed. Shared counts responses solved by both teacher modes and the listed file. Long only counts problems solved by the teacher only with deliberation. Recovered is the subset of these solved by the direct file. Gains and losses compare this subset with the unedited recipient. Dashes mark absent comparisons.",
+            "",
+            "| Direct file | Task | Unit | Reference | Kept | Missed | Extra | Shared | Long only | Recovered | Gained | Lost |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *coverage,
             "",
         ]
     return lines

@@ -12718,6 +12718,53 @@ The recipient has 2,692,905,984 parameters in 1,572,387,744 bytes. Each adapter 
 | Quiet sites | 0, 11, 15, 23 | 294,912 | 590,560 | 108 | 3.1542 | 0.4343 |
 | Reversed teaching | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.2566 | 0.4163 |
 
+### Can four directions carry the rule and clue interaction?
+
+Each [projection](ACTIVATIONS.md#can-we-keep-the-interaction-between-rule-and-clues-in-half-the-adapter) halves the rank at the four selected sites. Interaction keeps the directions capturing the largest response to jointly changing the rule and clues. Complement keeps the discarded directions. SVD maximizes the weight energy retained at each site. The 2.69B base file stays unchanged.
+
+| Adapter | Rank | Added parameters | Added bytes |
+|---|---:|---:|---:|
+| Selected sites | 8 | 294,912 | 590,560 |
+| Rank four interaction | 4 | 147,456 | 295,648 |
+| Rank four complement | 4 | 147,456 | 295,648 |
+| Rank four SVD | 4 | 147,456 | 295,648 |
+
+Shares use squared norms on complete training families before rounding, with equal weight for each task. Reconstruction error compares the sum of both rounded complementary updates to the original rank-eight update using relative Frobenius norm. This concerns adapter weights only. The separate answer tests measure whether those directions are useful.
+
+| Layer | Interaction kept by interaction fit | By SVD | Weight kept by interaction fit | By SVD | Reconstruction error |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 99.02% | 97.54% | 90.31% | 93.25% | 0.0294% |
+| 7 | 99.01% | 98.53% | 93.41% | 94.99% | 0.0291% |
+| 17 | 99.95% | 99.92% | 98.40% | 98.61% | 0.0289% |
+| 25 | 99.91% | 99.79% | 97.10% | 98.14% | 0.0290% |
+
+The evaluation uses another 12 families per task. The 24-token run gives no deliberation. The 768-token run allows deliberation, with a reserved final answer for the students. Neither run receives an answer prefix or candidates. First and Second count pairs with both answers correct for each reversal. Stable counts unchanged answers matching either candidate under the double change, including consistent errors. Whole requires all four correct. Shortcut counts answers choosing the maximum when asked for one true statement or following clue order when it is incorrect.
+
+| Tokens | File | Skill | Finished /48 | Correct /48 | First /24 | Second /24 | Stable /24 | Whole /12 | Shortcut /24 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | logic | 48 | 19 | 2 | 5 | 2 | 0 | 12 |
+| 24 | 120B teacher | riddle | 48 | 4 | 0 | 0 | 3 | 0 | 3 |
+| 768 | 120B teacher | logic | 46 | 46 | 22 | 22 | 22 | 10 | 0 |
+| 768 | 120B teacher | riddle | 46 | 46 | 23 | 22 | 22 | 11 | 0 |
+
+| Budget | File | Generated tokens | Batched seconds | Student buffers MiB |
+|---:|---|---:|---:|---:|
+| 24 | 120B teacher | 259 | 8.8 | – |
+| 768 | 120B teacher | 44508 | 472.4 | – |
+
+### Can a direct answer recover what the teacher solved with deliberation?
+
+The direct teacher solved zero complete families, so comparisons restricted to those families have no observations. The [additional comparison](ACTIVATIONS.md#how-much-of-the-deliberating-teacher-survives-a-direct-answer) uses the deliberating teacher as a fixed reference for all direct runs. Every row has a 24-token answer limit. The reference has 768 tokens and thinking enabled. Neither the generation mode nor the budget is held constant between them.
+
+Kept and Missed count reference successes. Extra counts correct direct responses the reference missed. Shared counts responses solved by both teacher modes and the listed file. Long only counts problems solved by the teacher only with deliberation. Recovered is the subset of these solved by the direct file. Gains and losses compare this subset with the unedited recipient. Dashes mark absent comparisons.
+
+| Direct file | Task | Unit | Reference | Kept | Missed | Extra | Shared | Long only | Recovered | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | logic | Answers | 46 | 18 | 28 | 1 | 18 | 28 | 0 | – | – |
+| 120B teacher | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | – | – |
+| 120B teacher | riddle | Answers | 46 | 4 | 42 | 0 | 4 | 42 | 0 | – | – |
+| 120B teacher | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | – | – |
+
 ### Does the answer follow the requested rule or a shortcut?
 
 These exploratory comparisons use the unedited margins at the first token where the two candidates differ. Whole requires the correct preference on every version of the family. Shortcut requires the maximum-count name or letters in clue order on all four versions. Fixed requires the same preference regardless of the rule or clues. A tie cannot count as a win.
@@ -12770,6 +12817,54 @@ The first two margin columns use the actual requested answer as the positive dir
 | Replication | Sum of gates | -1.604 | +1.564 | 8 | 14 | 22 | 0 | 3 | 6 |
 | Replication | Remove 24 channels | -4.760 | +4.546 | 1 | 23 | 24 | 0 | 11 | 1 |
 | Replication | Re-encode one block | -4.770 | +4.556 | 1 | 23 | 24 | 0 | 11 | 1 |
+
+### Do the rule edits keep earlier reasoning and tool decisions?
+
+The recipient is the exact 2.69B file with four refitted projections used for every rule edit. Solved includes correct answers the teacher missed. Kept counts the same successes as the teacher. Missed counts the teacher successes absent from that file. Gained and Lost compare each file with the recipient on teacher successes. All lost counts every recipient success missing from the file, even when the teacher missed it. The intact row uses the same direction of comparison.
+
+Both catalogs require independent tool calls. Search requires the shortest correct sequence and answer out of 120 requests. Search pairs require both comparison directions on the same evidence out of 60 pairs. The 24 reading controls supply the complete evidence. Each budget uses its own teacher reference. Rows appear after a complete run.
+
+| Tokens | Catalog | File | Task | Solved | Teacher | Recipient kept | File kept | Missed | Gained | Lost | All lost |
+|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | First | Recipient | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Recipient | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Recipient | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Intact 3.22B | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Intact 3.22B | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Intact 3.22B | Reading | 16 | 18 | 11 | 16 | 2 | 5 | 0 | 0 |
+| 24 | Independent | Recipient | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
+| 24 | Independent | Recipient | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
+| 24 | Independent | Recipient | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Intact 3.22B | Search | 28 | 20 | 10 | 10 | 10 | 3 | 3 | 4 |
+| 24 | Independent | Intact 3.22B | Search pairs | 9 | 5 | 3 | 1 | 4 | 0 | 2 | 2 |
+| 24 | Independent | Intact 3.22B | Reading | 20 | 15 | 15 | 12 | 3 | 0 | 3 | 3 |
+
+The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games. Repeat covers 56 pairs and 12 games. Each reasoning pair needs both answers. Game wins require a successful interactive episode. These are development comparisons on other tasks.
+
+| Panel | File | Skill | Solved | Teacher | Recipient kept | File kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Main | Recipient | Pairs | 41 | 95 | 39 | 39 | 56 | 0 | 0 | 0 |
+| Main | Recipient | Games | 8 | 24 | 8 | 8 | 16 | 0 | 0 | 0 |
+| Main | Intact 3.22B | Pairs | 61 | 95 | 39 | 59 | 36 | 23 | 3 | 3 |
+| Main | Intact 3.22B | Games | 20 | 24 | 8 | 20 | 4 | 12 | 0 | 0 |
+| Main | Intact 3.22B | balance | 16 | 16 | 9 | 16 | 0 | 7 | 0 | 0 |
+| Main | Intact 3.22B | order | 14 | 16 | 4 | 14 | 2 | 10 | 0 | 0 |
+| Main | Intact 3.22B | grid | 15 | 16 | 12 | 15 | 1 | 3 | 0 | 0 |
+| Main | Intact 3.22B | evidence | 12 | 16 | 12 | 12 | 4 | 2 | 2 | 2 |
+| Main | Intact 3.22B | logic | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | Intact 3.22B | riddle | 1 | 14 | 0 | 1 | 13 | 1 | 0 | 0 |
+| Main | Intact 3.22B | rule | 3 | 3 | 2 | 1 | 2 | 0 | 1 | 1 |
+| Repeat | Recipient | Pairs | 18 | 48 | 17 | 17 | 31 | 0 | 0 | 0 |
+| Repeat | Recipient | Games | 6 | 12 | 6 | 6 | 6 | 0 | 0 | 0 |
+| Repeat | Intact 3.22B | Pairs | 33 | 48 | 17 | 32 | 16 | 15 | 0 | 0 |
+| Repeat | Intact 3.22B | Games | 10 | 12 | 6 | 10 | 2 | 5 | 1 | 1 |
+| Repeat | Intact 3.22B | balance | 8 | 8 | 5 | 8 | 0 | 3 | 0 | 0 |
+| Repeat | Intact 3.22B | order | 7 | 8 | 0 | 7 | 1 | 7 | 0 | 0 |
+| Repeat | Intact 3.22B | grid | 8 | 8 | 6 | 8 | 0 | 2 | 0 | 0 |
+| Repeat | Intact 3.22B | evidence | 7 | 8 | 5 | 7 | 1 | 2 | 0 | 0 |
+| Repeat | Intact 3.22B | logic | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | Intact 3.22B | riddle | 1 | 7 | 0 | 1 | 6 | 1 | 0 | 0 |
+| Repeat | Intact 3.22B | rule | 2 | 2 | 1 | 1 | 1 | 0 | 0 | 0 |
 
 ### Does the projection repair transfer to separate students?
 

@@ -6,6 +6,17 @@ import rule_report as rep
 
 
 class Report(unittest.TestCase):
+    def test_deliberation_only_and_direct_only_are_disjoint(self):
+        self.assertEqual(
+            rep.budget_overlap({0, 1, 2, 3}, {0, 4}, {1, 2}, {0, 2, 3, 4}),
+            [4, 3, 1, 1, 1, 3, 2, 1, 1],
+        )
+        self.assertEqual(
+            rep.budget_overlap({1, 2}, set(), None, set()),
+            [2, 0, 2, 0, 0, 2, 0, "–", "–"],
+        )
+        self.assertEqual(list(rep.strong_reference({}, {})), [])
+
     def test_pairing_uses_only_whole_teacher_successes(self):
         def scores(groups, hits):
             return {"groups": set(groups), "hits": set(hits)}

@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. Individual selection already kept 35 before refitting. Refitting only four layers kept 39 reasoning successes and 10 of the teacher's 20 short searches. The full refit lost all 20.
+At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. Individual selection already kept 35 before refitting. Refitting only four layers kept 39 reasoning successes. At 24 tokens per turn it kept 10 of 20 teacher searches on the independent catalog and zero of 27 on the first. The full refit lost all 20 on the independent catalog.
 
 On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-cut) the individual ranking with refitting kept 21 of 31 teacher reasoning successes, compared with eight for the block cut and just one for the 2.08B individual fit. The [broader tests](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) show where the gains came from. On a separate tool test, [the fitted file stopped after the web command](INQUIRY.md#where-did-the-search-fail) before giving the required month. All of these results use development questions. We [froze a new test](ACTIVATIONS.md#will-the-channel-selection-advantage-repeat-on-new-questions) before running the teacher or students.
 
@@ -404,6 +404,27 @@ In the letter puzzles the most common behavior was different. The [intact studen
 The 120B teacher answered 76 of 80 training questions correctly in each task. Requiring both answers under opposite instructions left 36 verified logic pairs and 36 letter pairs. The 96 evaluation questions are separate from these teaching pairs and from both sets of activation probes.
 
 The [fixed-size experiment](ACTIVATIONS.md#can-the-last-feed-forward-layer-combine-a-rule-with-the-evidence-for-each-name) tests whether 24 existing channels in the last layer can combine an estimate of the requested count with the evidence for each name. The model must decide when to apply the change from its own activations.
+
+### How much does the 120B teacher gain from deliberation?
+
+**On 96 new questions the teacher went from 23 correct in direct mode to 92 with deliberation.** The [same prompts](reports/cognition.md#can-a-direct-answer-recover-what-the-teacher-solved-with-deliberation) ask for a name or three extracted letters. The teacher answered all 96 in direct mode. Each of the four misses in deliberation mode ran out of its 768 tokens before finishing. Both the mode and token limit change between runs.
+
+| Teacher | Logic /48 | Letters /48 | Complete families /24 | Generated tokens | Batched seconds |
+|---|---:|---:|---:|---:|---:|
+| Direct, 24 tokens | 19 | 4 | 0 | 259 | 8.8 |
+| Deliberating, 768 tokens | 46 | 46 | 21 | 44,508 | 472.4 |
+
+Both modes solved 22 of the same questions. Deliberation gained 70 and lost one. The direct teacher solved no complete family, so the planned comparison on those families cannot distinguish any of the edits. We retain both matched-budget comparisons and label the extra comparison against the deliberating teacher separately.
+
+The [rank-four edit](reports/cognition.md#can-four-directions-carry-the-rule-and-clue-interaction) uses 295,648 additional bytes, compared with 590,560 for its parent. The four directions selected using the interaction captured 99.01% to 99.95% of its squared magnitude on the training families across the four layers. The equal-size singular-value control already captured 97.54% to 99.92%. That small separation on training data leaves open whether the selection improves any answers.
+
+### What must the rule edits preserve?
+
+The [two search catalogs](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) expose different weaknesses before any rule edit. At 24 tokens per turn the intact 3.22B model and the 2.69B recipient both missed all 27 of the teacher's first-catalog searches. With the evidence supplied, the intact model kept 16 of 18 teacher reading successes and the recipient kept 11. This separates an existing search failure from a reading loss after compression.
+
+**On the independent catalog both models kept ten of the teacher's 20 searches, but only seven were the same.** Moving from the intact model to the recipient gained three and lost three. Counting all correct searches, including those the short-budget teacher missed, the score fell from 28 to 13 out of 120. The teacher itself completed 117 at the longer limit. These are different tests of the same capability.
+
+The recipient also kept eight of 24 teacher game wins on the main panel and six of 12 on the second. Each [half-rank adapter](ACTIVATIONS.md#can-we-keep-the-interaction-between-rule-and-clues-in-half-the-adapter) faces the same checks. The reduction concerns the adapter alone. All three use the same 1.57 GB base.
 
 ### Can the student detect the instruction and still choose the wrong name?
 
