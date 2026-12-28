@@ -1,5 +1,6 @@
 """Keep the pre-deadline state and strict answer budget fixed."""
 
+import json
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -69,6 +70,11 @@ class Deadline(unittest.TestCase):
             )
         self.assertEqual(calls, [[[0, 34] + [9] * 741, [1, 34] + [9] * 741]] * 3)
         result = stop.score(native, data)
+        saved = json.loads(json.dumps(data))
+        self.assertEqual(stop.record_digest(saved), stop.digest(data))
+        self.assertEqual(stop.score(native, saved), result)
+        saved["branches"]["close"]["replies"][0][0] += "!"
+        self.assertNotEqual(stop.record_digest(saved), stop.digest(data))
         self.assertEqual(len(result["native"][1]), 13)
         self.assertEqual(len(result["close"][1]), 14)
         self.assertEqual(result["close"][2], 2)

@@ -717,6 +717,10 @@ def order_followups(early_layouts, trimmed):
                     yield trajectory_prompt.job(24)
                     yield next(partners)
                     yield from layer_reserve.jobs(packed_gain.keys(24))
+                    # Measure stopping effects on each checkpoint before its repairs.
+                    middle_generation = iter(stream_reason.jobs("middle"))
+                    yield next(middle_generation)
+                    yield next(middle_generation)
                     # Replicate scale fits after the 2.69B files face autonomous tests.
                     yield from physical_cut(14)
                     yield from rescale(14)
@@ -724,8 +728,11 @@ def order_followups(early_layouts, trimmed):
                     yield from deadlines
                     yield from work_repeat.trials(paired_stream.FILES)
                     yield from partners
+                    dense_generation = iter(stream_reason.jobs("dense"))
+                    yield next(dense_generation)
+                    yield next(dense_generation)
                     yield from layer_reserve.jobs(parcel_fit.ARMS)
-                    yield from stream_reason.jobs("middle")
+                    yield from middle_generation
                     yield from stream_stop.jobs("middle")
                     yield from work_repeat.trials(parcel_fit.ARMS)
                     for key in parcel_fit.ARMS:
@@ -734,7 +741,7 @@ def order_followups(early_layouts, trimmed):
                     yield from layer_reserve.jobs(trajectory_cut.keys(14))
                     yield from layer_reserve.jobs(packed_gain.keys(14))
                     yield trajectory_prompt.job(14)
-                    yield from stream_reason.jobs("dense")
+                    yield from dense_generation
                     yield from stream_stop.jobs("dense")
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))
                     yield from work_repeat.trials(trajectory_cut.FILES)

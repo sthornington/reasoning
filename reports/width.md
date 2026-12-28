@@ -1,6 +1,6 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 28 at 05:12 UTC-05:00, **stream-stop-student-intact** was running or queued. The last dispatch had 1447 completed steps, 729 eligible including the current step, and 1623 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 28 at 05:15 UTC-05:00, **trajectory-prompt-24** was running or queued. The last dispatch had 1449 completed steps, 727 eligible including the current step, and 1623 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
 The last ten-minute check ran on Dec 28 at 05:10 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 

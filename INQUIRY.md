@@ -57,6 +57,21 @@ The [longer trial](reports/cognition.md#does-matching-the-right-partners-help-wh
 
 **The uncut native 3B model finished eight of 28 answers. Its cut finished three.** Each completed answer was correct. The intact model solved two complete pairs, both grids, and its cut kept one of those. Both missed all the teacher's successes outside grid navigation. The deployed 3.22B file solved ten of fourteen pairs on this slice with an answer reservation. It also uses different weights, precision and inference software. The [stopping trial](reports/cognition.md#how-many-timeouts-can-the-same-model-recover) holds the file and runtime fixed and gives each intervention exactly the same work to read.
 
+## What can the model answer before time runs out?
+
+**The same intervention recovered complete answers at both widths.** On any question still in the work field at token 741 we kept the generated work fixed. We compared ordinary decoding, replaying the same prefix, supplying the closing marker, and supplying the closing marker plus the response label. All schedules fit within 768 tokens, including any tokens supplied by the controller. We gave no new evidence and made no weight changes.
+
+| Ending | Intact answers /28 | Intact pairs /14 | Teacher kept /13 | Cut answers /28 | Cut pairs /14 | Teacher kept /13 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 8 | 2 | 2 | 3 | 1 | 1 |
+| Replay | 8 | 2 | 2 | 3 | 1 | 1 |
+| Close work | 18 | 8 | 8 | 7 | 3 | 3 |
+| Close and supply response label | 24 | 11 | 10 | 12 | 4 | 4 |
+
+The full intervention recovered 16 of 20 individual timeouts before the cut and nine of 25 afterward. Two teacher pairs improved in both files. Neither file lost an original pair. These are alternative endings for the same attempts. This pilot cannot separate the benefit of earlier reasoning from the model's ability to answer directly once prompted.
+
+**Applying the same controller exposed six teacher successes lost to the cut.** The narrower file kept four of the intact file's ten, losing two each in ordering and evidence, one in balance and one in logic. It kept both grid pairs, one balance pair and one riddle pair. Neither file solved the teacher's rule pair. The 3B comparison shares a source checkpoint and fourteen pairs. We still need evidence across checkpoints, independent questions and complete tool tasks.
+
 ## Can we reuse the larger student's layer numbers?
 
 **Yes, for one particular decision.** Both versions see the same evidence. We measure how moving the relevant card changes the preference for answering versus looking up a measurement. Smaller values mean less sensitivity to position. Two equally wrong choices can also have a small gap.

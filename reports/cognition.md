@@ -9186,7 +9186,31 @@ The [generation trial](ACTIVATIONS.md#does-matching-the-right-partners-help-when
 
 In this [stopping trial](ACTIVATIONS.md#how-many-timeouts-can-the-same-model-recover) replay starts from the first 741 generated tokens whenever the work field is still open. The 768-token cap includes any supplied closing tokens. Unaffected answers stay fixed. Recovered counts correct answers to questions where the original timed out. Pair gains and losses are relative to original decoding. These are alternative schedules for the same questions.
 
-No replay has completed.
+| Model | Fit | Ending | Branched | Correct /28 | Recovered | Pairs /14 | Teacher kept /13 | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 3B | Intact | Original | 20 | 8 | 0 | 2 | 2 | 0 | 0 |
+| 3B | Intact | Replay | 20 | 8 | 0 | 2 | 2 | 0 | 0 |
+| 3B | Intact | Close | 20 | 18 | 10 | 8 | 8 | 6 | 0 |
+| 3B | Intact | Close and label | 20 | 24 | 16 | 11 | 10 | 9 | 0 |
+| 3B | Cut | Original | 25 | 3 | 0 | 1 | 1 | 0 | 0 |
+| 3B | Cut | Replay | 25 | 3 | 0 | 1 | 1 | 0 | 0 |
+| 3B | Cut | Close | 25 | 7 | 4 | 3 | 3 | 2 | 0 |
+| 3B | Cut | Close and label | 25 | 12 | 9 | 4 | 4 | 3 | 0 |
+
+For each skill, the first count is the number of teacher successes missed by the student. The denominator is the number of pairs the teacher solved out of two. Each row uses one fixed schedule for all skills.
+
+| Model | Fit | Ending | Balance | Order | Grid | Evidence | Logic | Riddle | Rule |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 3B | Intact | Original | 2 / 2 | 2 / 2 | 0 / 2 | 2 / 2 | 2 / 2 | 2 / 2 | 1 / 1 |
+| 3B | Intact | Close and label | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 1 / 2 | 1 / 2 | 1 / 1 |
+| 3B | Cut | Original | 2 / 2 | 2 / 2 | 1 / 2 | 2 / 2 | 2 / 2 | 2 / 2 | 1 / 1 |
+| 3B | Cut | Close and label | 1 / 2 | 2 / 2 | 0 / 2 | 2 / 2 | 2 / 2 | 1 / 2 | 1 / 1 |
+
+Both files now use the same closing marker and response label at the deadline. Count only pairs the teacher solved. Shared gains require that both files failed with original decoding and both succeeded with the intervention.
+
+| Model | Fit | Intact | Edited | Both | Intact only | Edited only | Shared gains |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 3B | Cut | 10 | 4 | 4 | 6 | 0 | 2 |
 
 ### Can choosing removals on the current residual preserve more reasoning?
 
@@ -9244,16 +9268,22 @@ The final two columns require both first differing answer tokens to be correct. 
 | 2.69B, row scales | 1,572,387,744 | 1,904,383 | 98.79% | 26 | 1.2062 | 0.9406 | 7 | 3 |
 | 2.69B, shifted scales | 1,572,387,744 | 1,913,664 | 108.34% | 0 | 1.2620 | 0.9582 | 2 | 3 |
 
-Reduction is the reference error minus the fitted block error. Positive values favor the block fit. Intervals resample whole pairs within skill and difficulty 2,000 times.
+Reduction is the reference error minus the fitted error. Positive values favor the fit. Intervals resample whole pairs within skill and difficulty 2,000 times. Row comparisons against local and shifted scales are exploratory at 2.69B. We recorded the follow-up prediction before the 2.08B trial.
 
-| Width | Panel | Reference | Pairs improved | Reduction | Descriptive 95% interval |
+| Fit | Panel | Reference | Pairs improved | Reduction | Descriptive 95% interval |
 |---|---|---|---:|---:|---:|
-| 2.69B | Work | 2.69B, local only | 15/32 | -0.0079 | -0.0385 to +0.0249 |
-| 2.69B | Direct | 2.69B, local only | 25/64 | -0.0262 | -0.0526 to -0.0025 |
-| 2.69B | Work | 2.69B, row scales | 11/32 | -0.0351 | -0.0605 to -0.0106 |
-| 2.69B | Direct | 2.69B, row scales | 18/64 | -0.0422 | -0.0666 to -0.0213 |
-| 2.69B | Work | 2.69B, shifted scales | 23/32 | +0.0207 | -0.0092 to +0.0472 |
-| 2.69B | Direct | 2.69B, shifted scales | 27/64 | -0.0245 | -0.0681 to +0.0134 |
+| 2.69B, block scales | Work | 2.69B, local only | 15/32 | -0.0079 | -0.0385 to +0.0249 |
+| 2.69B, block scales | Direct | 2.69B, local only | 25/64 | -0.0262 | -0.0526 to -0.0025 |
+| 2.69B, row scales | Work | 2.69B, local only | 22/32 | +0.0272 | +0.0133 to +0.0456 |
+| 2.69B, row scales | Direct | 2.69B, local only | 47/64 | +0.0159 | +0.0032 to +0.0286 |
+| 2.69B, row scales | Work | 2.69B, block scales | 21/32 | +0.0351 | +0.0102 to +0.0604 |
+| 2.69B, row scales | Direct | 2.69B, block scales | 46/64 | +0.0422 | +0.0213 to +0.0662 |
+| 2.69B, block scales | Work | 2.69B, row scales | 11/32 | -0.0351 | -0.0605 to -0.0106 |
+| 2.69B, block scales | Direct | 2.69B, row scales | 18/64 | -0.0422 | -0.0666 to -0.0213 |
+| 2.69B, block scales | Work | 2.69B, shifted scales | 23/32 | +0.0207 | -0.0092 to +0.0472 |
+| 2.69B, block scales | Direct | 2.69B, shifted scales | 27/64 | -0.0245 | -0.0681 to +0.0134 |
+| 2.69B, row scales | Work | 2.69B, shifted scales | 25/32 | +0.0558 | +0.0396 to +0.0724 |
+| 2.69B, row scales | Direct | 2.69B, shifted scales | 42/64 | +0.0177 | -0.0131 to +0.0460 |
 
 The two reasoning panels count complete pairs also solved by the teacher. Games require an exact final order. Independent tool tasks and reading controls allow 24 tokens per turn. GPU buffers and batched seconds cover the main reasoning and game run. A dash marks a pending result.
 

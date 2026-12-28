@@ -1,6 +1,7 @@
 """Replay a frozen prefix under three final-answer schedules with equal budgets."""
 
 import argparse
+import json
 import math
 import time
 
@@ -160,11 +161,28 @@ def score(native, data):
     return result
 
 
-def checked(role, key):
-    doc = read(marker(role, key))
-    if doc["config"] != config(role, key) or doc["digest"] != digest(doc["data"]):
+def record_digest(data):
+    """The original receipt hashes each reply as a tuple. JSON loads it as a list."""
+    canonical = {
+        **data,
+        "branches": {
+            name: {**arm, "replies": [tuple(item) for item in arm["replies"]]}
+            for name, arm in data["branches"].items()
+        },
+    }
+    return digest(canonical)
+
+
+def verify(role, key, doc):
+    if doc["config"] != config(role, key) or doc["digest"] != record_digest(
+        doc["data"]
+    ):
         raise ValueError("Changed schedule or records")
     return score(read(s.marker(role, key))["data"], doc["data"])
+
+
+def checked(role, key):
+    return verify(role, key, read(marker(role, key)))
 
 
 def save(role, key, native, record):
@@ -172,10 +190,9 @@ def save(role, key, native, record):
     if prior["rows"] != native["rows"]:
         raise ValueError("Replayed native answers changed")
     score(prior, record)
-    write(
-        marker(role, key),
-        {"config": config(role, key), "data": record, "digest": digest(record)},
-    )
+    doc = {"config": config(role, key), "data": record, "digest": record_digest(record)}
+    verify(role, key, json.loads(json.dumps(doc)))
+    write(marker(role, key), doc)
     print(
         "Final answers",
         role,
@@ -200,6 +217,7 @@ def jobs(role):
 def report():
     table = []
     losses = []
+    transfers = []
     if not s.r.marker("teacher").exists():
         return []
     strong = s.teacher()
@@ -208,10 +226,28 @@ def report():
         for k in s.r.DOMAINS
     ]
     for role, name in s.tr.LABELS.items():
+        intact = checked(role, "intact") if marker(role, "intact").exists() else None
         for key, label in s.sp.LABELS.items():
             if not marker(role, key).exists():
                 continue
             stats = checked(role, key)
+            if intact and key != "intact":
+                full = intact["response"][1] & strong
+                narrow = stats["response"][1] & strong
+                new_full = full - intact["native"][1]
+                new_narrow = narrow - stats["native"][1]
+                transfers.append(
+                    row(
+                        name,
+                        label,
+                        len(full),
+                        len(narrow),
+                        len(full & narrow),
+                        len(full - narrow),
+                        len(narrow - full),
+                        len(new_full & new_narrow),
+                    )
+                )
             old = stats["native"][1]
             n = len(read(marker(role, key))["data"]["indices"])
             for mode, title in LABELS.items():
@@ -261,6 +297,18 @@ def report():
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
         *losses,
         "",
+        *(
+            [
+                "Both files now use the same closing marker and response label at the deadline. Count only pairs the teacher solved. Shared gains require that both files failed with original decoding and both succeeded with the intervention.",
+                "",
+                "| Model | Fit | Intact | Edited | Both | Intact only | Edited only | Shared gains |",
+                "|---|---|---:|---:|---:|---:|---:|---:|",
+                *transfers,
+                "",
+            ]
+            if transfers
+            else []
+        ),
     ]
 
 
