@@ -31,6 +31,10 @@ FITS = {"fold-fit-" + k.removeprefix("fold-"): k for k in FILES if k != "fold-lo
 
 
 def path(key):
+    if key.startswith("name-"):
+        import renamed_paths
+
+        return renamed_paths.path(key)
     if key not in FILES and key not in FITS:
         raise ValueError("Unknown reduction")
     return d.b.o.t.FOLDER / (key + ".gguf")
@@ -204,6 +208,10 @@ def build():
 
 
 def checked(key=None):
+    if key is not None and key.startswith("name-"):
+        import renamed_paths
+
+        return renamed_paths.checked(key)
     if key in FITS:
         import projection_fit
 
@@ -460,8 +468,10 @@ def report():
 if __name__ == "__main__":
     import argparse
 
+    import renamed_paths
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=("build", *FILES, *FITS))
+    parser.add_argument("key", choices=("build", *FILES, *FITS, *renamed_paths.FILES))
     key = parser.parse_args().key
     if key == "build":
         build()

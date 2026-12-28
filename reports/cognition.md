@@ -4717,6 +4717,7 @@ Use [six new label sets](ACTIVATIONS.md#can-the-student-reuse-a-mapping-for-two-
 | Trained Q4 before reordering | 52 | 18 | 14 | 18 | 18 | 0 | 13 | 10 | 5 |
 | Uncut Q3 original order | 58 | 23 | 12 | 23 | 13 | 0 | – | – | – |
 | Uncut Q3 all sorted | 58 | 24 | 19 | 24 | 12 | 0 | 18 | 5 | 6 |
+| Uncut Q3 nineteen | 60 | 24 | 12 | 24 | 12 | 0 | 19 | 4 | 5 |
 
 ### Do the two final answers imply the same mapping?
 
@@ -4728,6 +4729,7 @@ For each legal sequence, match each button to the lamp requested in that positio
 | Trained Q4 before reordering | 17 | 1 | 0 | 18 | 148,509 | 297.6 |
 | Uncut Q3 original order | 13 | 0 | 0 | 23 | 153,726 | 266.2 |
 | Uncut Q3 all sorted | 12 | 0 | 0 | 24 | 155,968 | 267.6 |
+| Uncut Q3 nineteen | 12 | 0 | 0 | 24 | 157,154 | 244.1 |
 
 ### Does a sorting advantage repeat across button names?
 
@@ -4736,6 +4738,7 @@ Within each of six alphabets, count how many hidden mappings the model solved un
 | Model | Set 1 | Set 2 | Set 3 | Set 4 | Set 5 | Set 6 | Net | Up | Down |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Uncut Q3 all sorted | -1 | 1 | 4 | 0 | -4 | 1 | 1 | 3 | 2 |
+| Uncut Q3 nineteen | 1 | 0 | 0 | -1 | -1 | 2 | 1 | 2 | 2 |
 
 ## Can answer sensitivity guide another width reduction?
 
@@ -5045,6 +5048,28 @@ These batched generation times cover the three panels. Buffers sum model, KV cac
 | Protect both blocks, refit | 2,914.8 | 14.1 |
 | Answer sensitivity, refit | 2,914.8 | 13.8 |
 | Matched replacement, refit | 2,914.8 | 13.6 |
+
+## Which action fails after the larger cut?
+
+Replay the [same 96 opening questions](ACTIVATIONS.md#where-does-the-first-action-break) with the same 24-token limit. The 72 tool trials require a catalog request first. Wrong name, Missing and Extra describe the argument after the right verb. Other verb includes an empty reply. Changed counts differences in the recorded parsed first action or length across all 96 openings, including reading controls.
+
+| Model | Correct | Web | Answer | Wrong name | Missing | Extra | Other verb | Timeout | Changed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.08B before | 65 | 1 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B protected | 32 | 2 | 0 | 21 | 13 | 4 | 0 | 0 | 1 |
+| Matched replacement | 23 | 4 | 7 | 36 | 0 | 0 | 2 | 0 | 4 |
+| Protected, refit | 20 | 21 | 0 | 21 | 0 | 7 | 3 | 0 | 2 |
+| Matched, refit | 54 | 0 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
+
+Supply correct earlier calls and observations independently before each later response. On 48 trials requiring a second request count the exact month and premature answers. On 24 where the measurement is already visible require the complete answer after one call. With all evidence, test citations, verdict and the whole answer separately. After first requires every later step and All steps includes the first. These are separate teacher-forced prompts. Only the original interactive trials count as autonomous decisions.
+
+| Model | Month /48 | Early /48 | One call /24 | Cites /72 | Verdict /72 | Final /72 | After first /72 | All steps /72 | Read /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.08B before | 36 | 10 | 17 | 69 | 54 | 54 | 48 | 41 | 13 |
+| 1.71B protected | 39 | 0 | 11 | 66 | 34 | 34 | 29 | 11 | 7 |
+| Matched replacement | 42 | 3 | 11 | 59 | 30 | 30 | 28 | 7 | 10 |
+| Protected, refit | 26 | 4 | 10 | 57 | 43 | 42 | 27 | 5 | 16 |
+| Matched, refit | 25 | 15 | 11 | 66 | 35 | 35 | 22 | 17 | 8 |
 
 ## Why do logic decisions still fail?
 

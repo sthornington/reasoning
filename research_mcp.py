@@ -197,6 +197,7 @@ if __name__ == "__main__":
     from held_catalog import lookup_card
     from pair_catalog import paired_exhibit
     from swapped_catalog import lookup_edition
+    from transfer_catalog import transfer_card
 
     server = FastMCP("Reasoning Lab reference tools", log_level="WARNING")
     for tool in (
@@ -207,6 +208,7 @@ if __name__ == "__main__":
         lookup_card,
         paired_exhibit,
         lookup_edition,
+        transfer_card,
     ):
         server.add_tool(tool)
     server.run(transport="stdio")

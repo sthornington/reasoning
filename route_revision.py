@@ -171,7 +171,7 @@ def fingerprint(k):
 
 
 def _fingerprint(k):
-    if k.startswith("fold-"):
+    if k.startswith(("fold-", "name-")):
         import projection_fold
 
         return projection_fold.checked(k)["sha256"]
@@ -262,7 +262,7 @@ def teacher():
 
 
 def student_file(k):
-    if k.startswith("fold-"):
+    if k.startswith(("fold-", "name-")):
         import projection_fold
 
         return projection_fold.path(k)

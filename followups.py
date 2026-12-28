@@ -62,6 +62,7 @@ def comparison(rows, ref, paired, key="correct"):
 
 
 def screen():
+    from action_replay import report as replay_actions
     from bit_cpu_report import report as cpu_precision
     from bit_report import report as bit_budget
     from block_report import report as packed_removal
@@ -88,6 +89,7 @@ def screen():
     from logic_state import report as deduction_steps
     from long_routes import report as route_budgets
     from lookup_report import report as second_lookup
+    from name_report import report as renamed_lessons
     from order_play import report as fresh_play
     from paired_evidence import report as compare_cards
     from portable_reasoning_report import results as standalone
@@ -309,6 +311,8 @@ def screen():
             *deduction_steps(),
             *down_updates(),
             *protected_reduction(),
+            *replay_actions(),
+            *renamed_lessons(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

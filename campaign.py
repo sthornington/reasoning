@@ -184,6 +184,7 @@ def prioritize_stopping_checks(tasks):
 
 def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
+    import action_replay
     import display_trial as display
     import down_lora
     import function_order
@@ -197,6 +198,8 @@ def order_followups(early_layouts, trimmed):
     import order_play
     import projection_fit
     import projection_fold
+    import renamed_paths
+    import transfer_trial
 
     def reserve(roles):
         return live.trials((key, "reserve") for key in roles)
@@ -221,6 +224,9 @@ def order_followups(early_layouts, trimmed):
     yield from down_lora.jobs()
     yield from projection_fold.jobs()
     yield from projection_fit.jobs()
+    yield from action_replay.jobs()
+    yield from renamed_paths.jobs()
+    yield from transfer_trial.jobs()
     yield from order_play.jobs()
     long_reference, *long_students = lookup_trial.jobs("deliberating")
     yield long_reference
