@@ -310,6 +310,7 @@ def order_followups(early_layouts, trimmed):
     import request_stop
     import residual_lora
     import restore_web
+    import rule_baseline
     import rule_blend
     import rule_choice
     import rule_cross
@@ -1399,6 +1400,7 @@ def order_followups(early_layouts, trimmed):
                                                         yield transfer_trials.pop(name)
                                                     yield rule_cross.job()
                                                     yield rule_subset.job()
+                                                    yield rule_baseline.job()
                                                     for name in rule_switch.rm.SUBSET:
                                                         yield from state_tools.jobs(
                                                             "direct", (name,)

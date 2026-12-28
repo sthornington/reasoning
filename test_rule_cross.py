@@ -58,3 +58,24 @@ class ProjectionTransfer(unittest.TestCase):
             ValueError, c.validate, {"layers": [], "results": {}, "files": {}}
         )
         self.assertRaises(ValueError, c.path, c.BASE)
+
+    def test_native_fourteen_screen(self):
+        import rule_baseline as b
+
+        jobs = list(campaign.plan())
+        self.assertEqual(jobs.count(b.job()), 1)
+        self.assertNotEqual(c.DONE, b.DONE)
+        self.assertNotEqual(c.SOURCE, b.SOURCE)
+        self.assertNotIn(c.f.marker(c.n.PARENT), b.job().requires)
+        self.assertEqual(c.direct.LIMIT, 24)
+
+    def test_initial_actions_include_every_control(self):
+        rows = [
+            {"actions": [[kind, "", 1]]}
+            for kind in ["answer", "cutoff", "invalid", "facts", "web"]
+            + ["cutoff"] * 139
+        ]
+        self.assertEqual(c.first_counts(rows), [1, 1, 1, 140, 1])
+        self.assertRaises(ValueError, c.first_counts, rows[:-1])
+        rows[0]["actions"][0][0] = "wrong"
+        self.assertRaises(ValueError, c.first_counts, rows)

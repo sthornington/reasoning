@@ -441,6 +441,7 @@ def deployments():
 def report():
     if not s.DONE.exists():
         return []
+    import rule_baseline
     import rule_cross
     import rule_null
     import rule_reuse
@@ -633,5 +634,6 @@ def report():
         + rule_reuse.report()
         + rule_null.report()
         + rule_cross.report()
+        + rule_baseline.report()
         + rule_subset_report.report()
     )

@@ -4,6 +4,7 @@ import asyncio
 import math
 import sys
 import time
+from collections import Counter
 from contextlib import nullcontext
 from pathlib import Path
 
@@ -29,8 +30,8 @@ BATCH = 24
 SOURCE = "4cd84d90a41f2fa59e3da82c8186b64380110be243e9d553b12cdbceef02a03f"
 
 
-def signature():
-    src = infer.path_for(ROLE)
+def signature(role=ROLE):
+    src = infer.path_for(role)
     return digest(
         {
             p.name: checksum(p)
@@ -310,6 +311,27 @@ def retention(baseline, parent, trial, teacher):
     )
 
 
+def first_counts(rows):
+    counts = Counter(r["actions"][0][0] for r in rows)
+    order = ("facts", "web", "answer", "cutoff", "invalid")
+    if set(counts) - set(order) or len(rows) != 144:
+        raise ValueError("Invalid first action panel")
+    return [counts[k] for k in order]
+
+
+def first_table(results):
+    from followups import row
+
+    return [
+        "Initial replies cover all 144 cases including the 24 reading controls. Requests count any parseable first lookup regardless of the argument. An invalid reply finished but failed the command parser. A cutoff exhausted the 24-token allowance.",
+        "",
+        "| File | Database | Web | Answer | Cutoff | Invalid |",
+        "|---|---:|---:|---:|---:|---:|",
+        *[row(name, *first_counts(rows)) for name, rows in results.items()],
+        "",
+    ]
+
+
 def report():
     if not DONE.exists():
         return []
@@ -370,6 +392,7 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *outcomes,
         "",
+        *first_table({names[k]: data["results"][k]["tools"] for k in ARMS}),
         "Response energy relative to the original 8B adapter uses fixed independent activations before generation. Dimension counts the calibration directions.",
         "",
         "| File | Layer | Dimension | Web | Argument | Rules |",
