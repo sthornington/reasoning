@@ -367,7 +367,11 @@ The first four skills accounted for 23 of the full refit's 24 net gains over the
 | 3.22B intact | 70 | 33 | 32 | 10 | 73,410 | 188.0 |
 | 2.69B block cut | 25 | 9 | 8 | 0 | 77,086 | 172.6 |
 | 2.69B earlier block fit | 27 | 6 | 5 | 0 | 74,790 | 168.5 |
+| 2.69B individual, no refit | 53 | 19 | 18 | 7 | 62,599 | 162.0 |
 | 2.69B individual fit | 49 | 20 | 19 | 2 | 60,588 | 167.0 |
+| 2.69B individual, four fitted layers | 44 | 18 | 17 | 6 | 63,229 | 165.9 |
+
+The unfitted individual selection gained 12 teacher successes and lost two against the original block cut. The paired interval for this gain of ten runs from +5 to +15. As on the first panel, this comparison includes re-encoding the surviving columns. The full refit gained five matches and lost four against the unfitted selection. Fitting just four layers gained four and lost five. Neither refit clearly improved reasoning over the same channels without fitting. The unfitted model won seven games, ahead of both refitted versions on this panel.
 
 ### What did the intact student get wrong?
 
@@ -376,7 +380,20 @@ Two [patterns in the wrong answers](reports/cognition.md#which-wrong-rules-recur
 * **Exactly one true statement.** The intact student picked the name satisfying the most statements on 22 of 28 questions, including ties. A uniform choice among the four names would give 8.75 such answers on average. On the second set the same pattern occurred on 10 of 14 questions. The student gave the correct name once across both sets.
 * **Letter placement.** The riddles give the head, tail and middle clues in that order. When the last two letters differed, the student gave exactly the three letters in clue order 17 times in 24 questions and six times in ten on the second set. It placed all three letters correctly four times and zero times respectively.
 
-The [next test](ACTIVATIONS.md#which-wrong-rules-recur-before-compression) predicts these behaviors on new questions. To locate the cause we can change which name satisfies the most statements or reorder the clues while keeping the correct answer fixed.
+The [frozen prediction](ACTIVATIONS.md#which-wrong-rules-recur-before-compression) concerns those behaviors on new questions from the original generator. We designed a separate experiment to change what the rule requires while holding the possible answers fixed.
+
+### Can the same layers tell when a rule should change the answer?
+
+**The layer ranking did not transfer reliably.** In each logic puzzle we changed the requested number of true statements and independently negated every statement. In each letter puzzle we exchanged two destination labels and independently exchanged their clues. Either change switches the correct answer. Making both changes together preserves it.
+
+We [exchanged one feed-forward output at a time](reports/cognition.md#which-layers-distinguish-a-rule-reversal-from-an-equivalent-request) in the intact student. We compared the effect of each answer reversal with the effect of the double change. We chose layers 4, 7, 17 and 25 on 24 discovery families and froze controls 0, 11, 15 and 23. On a further 24 families the selected layers scored slightly higher in the intact model. The direction reversed after compression.
+
+| New families | Selected minus controls, logit units | Paired 95% interval |
+|---|---:|---:|
+| 3.22B intact | +0.00690 | −0.02692 to +0.03314 |
+| 2.69B, four fitted projections | −0.00355 | −0.02540 to +0.02086 |
+
+Both intervals include zero. The comparison supplies the common answer prefix and examines just the first token that distinguishes the alternatives. The [weight experiment](ACTIVATIONS.md#how-will-the-layer-ranking-be-turned-into-a-weight-change) tests complete answers without this help. It compares the same teaching pairs at selected and quiet sites with a third edit that reverses the teacher's labels.
 
 ### Does the model need to learn every token of the command?
 
