@@ -303,6 +303,7 @@ def order_followups(early_layouts, trimmed):
     import writer_distill
     import writer_effect
     import writer_geometry
+    import writer_mask
     import writer_reference
     import writer_sign
     import writer_sites
@@ -724,6 +725,7 @@ def order_followups(early_layouts, trimmed):
                     def swap_teacher(n):
                         files = writer_teacher.keys(n)
                         yield writer_teacher.job(n)
+                        yield from writer_mask.jobs(n, "direct", "independent")
                         yield writer_sign.job(n, True)
                         yield writer_effect.job(n)
                         yield from state_tools.jobs("direct", files)
@@ -777,9 +779,11 @@ def order_followups(early_layouts, trimmed):
                     )
                     yield from work_repeat.trials(repeat_writers)
                     yield writer_tools.mapping(24)
+                    yield writer_mask.mapping(24)
                     yield from writer_tools.jobs(24, "direct", "independent")
                     yield from swap_teacher(24)
                     yield from writer_tools.jobs(24, "direct", "first")
+                    yield from writer_mask.jobs(24, "direct", "first")
                     # Compare with 117 solved tool tasks under the 768-token policy.
                     long_tools = (*repeat_writers, *writer_teacher.keys(24)[:2])
                     for model in long_tools[:3]:
@@ -789,6 +793,8 @@ def order_followups(early_layouts, trimmed):
                     yield from work_repeat.trials(repeat_controls)
                     yield writer_sites.job(24)
                     yield from writer_tools.jobs(24, "deliberating", "independent")
+                    yield independent.pop("independent-deliberating-" + writer_mask.SOURCE)
+                    yield from writer_mask.jobs(24, "deliberating", "independent")
                     for model in long_tools[3:]:
                         yield independent.pop("independent-deliberating-" + model)
                     # Measure stopping effects on each checkpoint before its repairs.
@@ -819,11 +825,14 @@ def order_followups(early_layouts, trimmed):
                     yield from writers(14)
                     yield from fit_response(14)
                     yield writer_tools.mapping(14)
+                    yield writer_mask.mapping(14)
                     yield from writer_tools.jobs(14, "direct", "independent")
                     yield from writer_tools.jobs(14, "direct", "first")
+                    yield from writer_mask.jobs(14, "direct", "first")
                     yield from swap_teacher(14)
                     yield writer_sites.job(14)
                     yield from writer_tools.jobs(14, "deliberating", "independent")
+                    yield from writer_mask.jobs(14, "deliberating", "independent")
                     yield from native_generation
                     yield from deadlines
                     yield from work_repeat.trials(paired_stream.FILES)

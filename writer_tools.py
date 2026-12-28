@@ -208,10 +208,14 @@ def score(rows, mode, catalog):
 
 def checked(k, arm, mode, catalog):
     doc = read(receipt(k, arm, mode, catalog))
+    return verify_trial(doc, spec(k, arm, mode, catalog), mode, catalog)
+
+
+def verify_trial(doc, cfg, mode, catalog):
     data = doc["data"]
     cost = data["cost"]
     if (
-        doc["config"] != spec(k, arm, mode, catalog)
+        doc["config"] != cfg
         or digest(data) != doc["digest"]
         or set(cost["buffers"]) != {"model", "compute", "KV", "adapter"}
         or not all(0 < v < 1e6 for v in cost["buffers"].values())
@@ -223,22 +227,26 @@ def checked(k, arm, mode, catalog):
 
 def run(k, arm, mode, catalog):
     n, _ = t.role(k)
-    cfg = spec(k, arm, mode, catalog)
     dest = receipt(k, arm, mode, catalog)
+    run_trial(k, arm, mode, catalog, dest, (t.path(k), path(n, arm)), spec)
+
+
+def run_trial(k, arm, mode, catalog, dest, files, describe):
+    cfg = describe(k, arm, mode, catalog)
     rows, cost = g.t.trial.adapter(
         k,
         mode,
         config=lambda *_: cfg,
         path=lambda *_: dest,
         evaluator=g.evaluate if catalog == "independent" else g.t.task.evaluate,
-        files=(t.path(k), path(n, arm)),
+        files=files,
     )
     expected = score(rows, mode, catalog)
     data = {"rows": rows, "cost": cost}
-    if spec(k, arm, mode, catalog) != cfg:
+    if describe(k, arm, mode, catalog) != cfg:
         raise ValueError("Changed inputs")
     write(dest, {"config": cfg, "data": data, "digest": digest(data)})
-    if checked(k, arm, mode, catalog) != (expected, cost):
+    if verify_trial(read(dest), cfg, mode, catalog) != (expected, cost):
         raise ValueError("Changed tool scoring")
     print(
         k,

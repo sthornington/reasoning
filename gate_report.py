@@ -45,6 +45,7 @@ def report():
     import writer_distill
     import writer_effect
     import writer_geometry
+    import writer_mask
     import writer_recovery
     import writer_reference
     import writer_sign
@@ -182,6 +183,7 @@ def report():
         + writer_recovery.report()
         + writer_recovery.tools()
         + writer_tools.report()
+        + writer_mask.report()
         + writer_reference.report()
         + trajectory_prompt.report()
         + parcel_report.report()
