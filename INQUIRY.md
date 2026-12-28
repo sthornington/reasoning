@@ -8,6 +8,8 @@ Training 52 normalization vectors after compression raised the 1.25 GB model fro
 
 On measurements the short-budget teacher solved 85 of 128 answerable cases and recognized 29 of 32 missing readings. Forty responses to answerable questions failed the one-word format. The 19-layer cut kept only 67 of the teacher's 114 successes and added 35. Its higher score on answerable questions alone cannot establish that it reasons better than the teacher.
 
+**With the 768-token deliberation policy the teacher solved all 160 measurement questions.** It got all 64 pairs right on each of the direction, value and distractor checks. Every group included appropriate abstention in both directions. The [matched comparison](reports/cognition.md#can-comparison-training-transfer-to-a-new-decision) keeps the short and deliberating policies separate because the prompting also changes.
+
 **Sorting before cutting preserved more comparisons on two tests. The same cut wiped out recognition of missing evidence in all three layouts.** We tested the same 3.22B student in three channel orders before and after reducing it to 2.69B. The [measurement test](reports/cognition.md#which-measurement-decisions-survived-each-edit) led us to examine this earlier cut. We then froze a [new test with room capacities](reports/cognition.md#does-the-sorting-result-hold-with-a-new-register) in which even the questions with missing evidence show two records.
 
 Each test has 16 groups with eight answerable questions and two with missing evidence. The short policy allows 24 tokens. Kept counts the earlier successes that survived the cut. Both requires answering correctly when the comparison reverses on identical evidence. Missing counts correct abstentions before and after the cut.

@@ -5345,6 +5345,7 @@ In this [offline test](ACTIVATIONS.md#can-the-comparison-transfer-outside-the-ca
 | 24 | Verdict loss, mapped | 65 | 3 | 1 | 32 | 0 | 0 | 0 | 0 | 0 | 87 | 38 |
 | 24 | 2.69B Rank eight | 102 | 39 | 38 | 46 | 0 | 0 | 0 | 0 | 0 | 52 | 40 |
 | 24 | 2.69B Output shuffle | 102 | 38 | 39 | 47 | 0 | 0 | 0 | 0 | 0 | 48 | 36 |
+| 768 | 120B teacher | 128 | 64 | 64 | 64 | 32 | 0 | 16 | 0 | 0 | 0 | 0 |
 
 ### Which measurement decisions survived each edit?
 
