@@ -23,6 +23,7 @@ class Alternatives(unittest.TestCase):
             (t["logic"], t["name"], t["correct"], t["maximum"], t["uniform"]),
             (1, 1, 0, 1, 0.75),
         )
+        self.assertEqual((t["unique"], t["unique_maximum"]), (0, 0))
         row["done"] = False
         t = p.tally([q], [row], {"logic"})
         self.assertEqual((t["logic"], t["name"], t["maximum"]), (1, 0, 0))
@@ -43,3 +44,18 @@ class Alternatives(unittest.TestCase):
         self.assertEqual(
             (stats["distinct"], stats["ordered"], stats["swapped"]), (3, 1, 1)
         )
+
+        self.assertEqual((stats["head"], stats["middle"], stats["tail"]), (2, 1, 1))
+
+    def test_unique_maximum_requires_a_completed_answer(self):
+        q = Case(
+            "logic-0",
+            "logic",
+            "One of A, B, C, D holds a key. Exactly one of these four statements is true. "
+            "The holder is one of [A, B]. The holder is one of [A, C]. "
+            "The holder is not one of [D]. The holder is one of [D].",
+            "D",
+        )
+        for done, name, expected in ((False, "A", 0), (True, "A", 1), (True, "D", 0)):
+            t = p.tally([q], [{"uid": q.uid, "done": done, "pred": name}], {"logic"})
+            self.assertEqual((t["unique"], t["unique_maximum"]), (1, expected))

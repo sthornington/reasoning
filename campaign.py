@@ -1330,25 +1330,27 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "fresh", [channel_wide.SIGN]
                                             )
+                                            # Read out the two frozen timing controls on the
+                                            # same behavioral panel before fitting more files.
+                                            for task in ("direct", "fresh"):
+                                                yield from capacity_live.jobs(
+                                                    task,
+                                                    channel_contrast.keys(
+                                                        19, timing=True
+                                                    ),
+                                                )
                                             yield channel_contrast.job(24)
-                                            yield from capacity_live.jobs(
-                                                "direct", capacity_mix.CONTRAST
-                                            )
-                                            yield from capacity_live.jobs(
-                                                "direct",
-                                                channel_contrast.keys(19, timing=True),
-                                            )
-                                            yield from capacity_live.jobs(
-                                                "fresh", capacity_mix.CONTRAST
-                                            )
                                             yield channel_contrast.job(24, timing=True)
-                                            yield from capacity_live.jobs(
-                                                "direct",
-                                                channel_contrast.keys(24, timing=True),
-                                            )
-                                            yield from capacity_live.jobs(
-                                                "fresh", capacity_mix.TIMING
-                                            )
+                                            for task in ("direct", "fresh"):
+                                                yield from capacity_live.jobs(
+                                                    task, capacity_mix.CONTRAST
+                                                )
+                                                yield from capacity_live.jobs(
+                                                    task,
+                                                    channel_contrast.keys(
+                                                        24, timing=True
+                                                    ),
+                                                )
                                             # Test the complete edit history against the
                                             # deliberating teacher before more short screens.
                                             history = (

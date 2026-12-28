@@ -37,7 +37,11 @@ def tally(qs, records, teacher):
             counts["correct"] += guess == target
             counts["name"] += guess in choices
             counts["maximum"] += choices.get(guess) == top
-            counts["uniform"] += sum(n == top for n in choices.values()) / 4
+            size = sum(n == top for n in choices.values())
+            counts["uniform"] += size / 4
+            if size == 1:
+                counts["unique"] += 1
+                counts["unique_maximum"] += choices.get(guess) == top
         elif case.domain == "riddle":
             if (
                 len(target) != 3
@@ -47,6 +51,9 @@ def tally(qs, records, teacher):
             if target[1] == target[2]:
                 continue
             counts["distinct"] += 1
+            counts["head"] += len(guess) == 3 and guess[0] == target[0]
+            counts["middle"] += len(guess) == 3 and guess[1] == target[1]
+            counts["tail"] += len(guess) == 3 and guess[2] == target[2]
             counts["ordered"] += guess == target
             counts["swapped"] += guess == target[0] + target[2] + target[1]
     return counts

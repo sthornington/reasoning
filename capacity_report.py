@@ -16,6 +16,7 @@ import evidence_gain as eg
 import evidence_match_report
 import evidence_weight as ew
 import gain_routes as routes
+import puzzle_errors
 import reconstruction_report as rec
 from followups import row
 
@@ -1030,7 +1031,7 @@ def game_rows(panel, bench, results, documents):
 
 def reasoning():
     rows, compared, detail, games = [], [], [], []
-    losses, stages = [], []
+    losses, stages, patterns = [], [], []
     for panel, bench in {**rec.ua.PANELS, "fresh": c.fresh}.items():
         if panel == "fresh":
             if not bench.marker("teacher").exists():
@@ -1047,6 +1048,32 @@ def reasoning():
         t = results["teacher"]
         if panel in ("repeat", "fresh"):
             stages.extend(game_rows(panel, bench, results, documents))
+            for key in results:
+                doc = documents[key] if key in documents else c.read(bench.marker(key))
+                counts = puzzle_errors.tally(bench.panel()[0], doc["rows"], t["pairs"])
+                patterns.append(
+                    row(
+                        panel.title(),
+                        LABELS[key],
+                        counts["logic"],
+                        counts["correct"],
+                        counts["maximum"],
+                        f"{counts['uniform']:.2f}",
+                        *(
+                            counts[k]
+                            for k in (
+                                "unique",
+                                "unique_maximum",
+                                "distinct",
+                                "head",
+                                "middle",
+                                "tail",
+                                "ordered",
+                                "swapped",
+                            )
+                        ),
+                    )
+                )
         groups, kept = rec.matched(t, results)
         for trial, references in CONTROLS.items():
             if trial not in documents:
@@ -1187,6 +1214,16 @@ def reasoning():
                 "| Panel | File | Set | Games | Second prompts | Failed | Mixed | No first | No second | Cut off | Invalid | Wrong order | Separators | Wins |",
                 "|---|---|" + "---:|" * 12,
                 *stages,
+                "",
+                "### Do the compressed students make the same puzzle mistakes?",
+                "",
+                "These [predictions](ACTIVATIONS.md#which-wrong-rules-recur-before-compression) were frozen for the intact student on Fresh. The other rows are exploratory. Count individual replies only in pairs solved by the teacher. In logic, Most counts names satisfying the most statements, including ties. Chance is its expected count under uniform guessing. Unique counts questions with just one maximizer. Picked counts answers giving that name on this subset.",
+                "",
+                "Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail give positional matches in three-character replies. Ordered requires all three letters in the requested order. Swapped requires all three in the order of the clues. Incomplete and invalid replies remain in the denominators.",
+                "",
+                "| Panel | File | Logic | Correct | Most | Chance | Unique | Picked | Letters | Head | Middle | Tail | Ordered | Swapped |",
+                "|---|---|" + "---:|" * 12,
+                *patterns,
                 "",
                 "### Which reasoning skills survived the channel edits?",
                 "",

@@ -14284,6 +14284,8 @@ Joint wins a pair when its packed premise error is lower than that of the contro
 
 The [paired search](ACTIVATIONS.md#can-we-preserve-the-changes-that-a-decision-depends-on) tries to preserve changes in activations when one premise changes or evidence arrives. Rotated uses the same rows with mismatched partners. Joint uses ordinary activations alone. Each physical file matches its individual control in size. We replayed all exchanges, tested the packed tensors against an intervention in the wide model and verified rollback.
 
+The [timing controls](ACTIVATIONS.md#does-the-position-of-a-decision-explain-the-benefit) preserve individual states without taking differences. Decision uses the same endpoints as Paired. Earlier moves each endpoint back 16 tokens. The middle state of each tool sequence occurs twice in both searches.
+
 The first four errors average squared deletion error across layers relative to the individual cut. We score every method on the true pairings. The last two columns measure relative error in the final response to changed premises on 32 separate pairs, before and after packing. Lower is better.
 
 | Channels | Method | Exchanges | Ordinary | Question | Answer | Tool state | Premise before | Premise packed |
@@ -14292,6 +14294,8 @@ The first four errors average squared deletion error across layers relative to t
 | 4,864 | Joint | 6655 | 0.9453 | 1.0097 | 1.0177 | 1.0050 | 1.4027 | 1.4272 |
 | 4,864 | Paired | 6656 | 0.9985 | 0.7347 | 0.7544 | 0.6352 | 1.3197 | 1.3203 |
 | 4,864 | Rotated | 6656 | 0.9973 | 0.7658 | 0.9068 | 0.6318 | 1.2825 | 1.3044 |
+| 4,864 | Decision | 6656 | 0.9931 | 0.8113 | 0.9551 | 0.9178 | 1.2797 | 1.2640 |
+| 4,864 | Earlier | 6656 | 0.9868 | 1.0095 | 1.0011 | 1.0168 | 1.3907 | 1.4369 |
 
 A win means smaller packed premise error for Paired. Intervals resample pairs within each skill and difficulty. See the separate tests of [reasoning and games](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) and [tool use](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) for behavioral outcomes.
 
@@ -14300,6 +14304,16 @@ A win means smaller packed premise error for Paired. Intervals resample pairs wi
 | 4,864 | Individual | 15 | +4.86% | +2.32% to +7.44% |
 | 4,864 | Joint | 24 | +7.49% | +4.13% to +10.72% |
 | 4,864 | Rotated | 15 | -1.22% | -3.27% to +1.02% |
+
+This comparison counts wins for Decision. Earlier is the primary timing control. The last 16 tokens may also reveal information about the task.
+
+| Channels | Control | Wins /32 | Reduction | 95% interval |
+|---:|---|---:|---:|---:|
+| 4,864 | Individual | 26 | +8.92% | +5.96% to +12.14% |
+| 4,864 | Joint | 26 | +11.43% | +6.79% to +16.38% |
+| 4,864 | Paired | 23 | +4.27% | +1.61% to +7.31% |
+| 4,864 | Rotated | 21 | +3.10% | +0.61% to +5.70% |
+| 4,864 | Earlier | 28 | +12.03% | +8.62% to +15.45% |
 
 ### Did complete teacher replies identify which layers to narrow?
 
@@ -14825,6 +14839,29 @@ From No first to Wins, each game counts once. No second means the model complete
 | Fresh | Uniform scrambled | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
 | Fresh | Joint 2.69B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 1 |
 | Fresh | Joint 2.69B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 1 |
+
+### Do the compressed students make the same puzzle mistakes?
+
+These [predictions](ACTIVATIONS.md#which-wrong-rules-recur-before-compression) were frozen for the intact student on Fresh. The other rows are exploratory. Count individual replies only in pairs solved by the teacher. In logic, Most counts names satisfying the most statements, including ties. Chance is its expected count under uniform guessing. Unique counts questions with just one maximizer. Picked counts answers giving that name on this subset.
+
+Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail give positional matches in three-character replies. Ordered requires all three letters in the requested order. Swapped requires all three in the order of the clues. Incomplete and invalid replies remain in the denominators.
+
+| Panel | File | Logic | Correct | Most | Chance | Unique | Picked | Letters | Head | Middle | Tail | Ordered | Swapped |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Repeat | 120B teacher | 14 | 14 | 0 | 4.25 | 11 | 0 | 10 | 10 | 10 | 10 | 10 | 0 |
+| Repeat | Intact 3.22B | 14 | 0 | 10 | 4.25 | 11 | 7 | 10 | 7 | 0 | 1 | 0 | 6 |
+| Repeat | Unfitted 2.69B | 14 | 0 | 11 | 4.25 | 11 | 9 | 10 | 8 | 1 | 2 | 1 | 3 |
+| Repeat | Wide 2.69B | 14 | 0 | 11 | 4.25 | 11 | 8 | 10 | 9 | 0 | 0 | 0 | 4 |
+| Repeat | Uniform individual | 14 | 0 | 8 | 4.25 | 11 | 7 | 10 | 3 | 1 | 0 | 0 | 1 |
+| Repeat | Uniform joint | 14 | 0 | 9 | 4.25 | 11 | 7 | 10 | 2 | 1 | 0 | 0 | 0 |
+| Repeat | Uniform scrambled | 14 | 0 | 8 | 4.25 | 11 | 6 | 10 | 1 | 2 | 0 | 0 | 0 |
+| Fresh | 120B teacher | 16 | 16 | 0 | 6.00 | 10 | 0 | 12 | 12 | 12 | 12 | 12 | 0 |
+| Fresh | Intact 3.22B | 16 | 1 | 13 | 6.00 | 10 | 7 | 12 | 9 | 2 | 2 | 2 | 4 |
+| Fresh | Unfitted 2.69B | 16 | 0 | 14 | 6.00 | 10 | 10 | 12 | 9 | 3 | 1 | 0 | 3 |
+| Fresh | Uniform individual | 16 | 0 | 14 | 6.00 | 10 | 10 | 12 | 5 | 3 | 1 | 1 | 0 |
+| Fresh | Uniform joint | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 2 | 0 | 1 | 0 | 0 |
+| Fresh | Uniform scrambled | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 0 | 1 | 0 | 0 | 0 |
+| Fresh | Joint 2.69B | 16 | 1 | 14 | 6.00 | 10 | 8 | 12 | 10 | 2 | 2 | 1 | 1 |
 
 ### Which reasoning skills survived the channel edits?
 

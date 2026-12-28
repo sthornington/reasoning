@@ -376,6 +376,22 @@ On the training examples, the paired edit preserved differences just before the 
 
 Overall error combines squared errors before taking the square root. A few large changes can outweigh a majority of small ones. The mismatched edit had slightly lower overall error than the paired edit. Both methods give extra weight to positions where a decision is due. We need the independent reasoning, game and tool scores to judge whether either edit preserves more capability.
 
+### Did protecting decision positions help?
+
+**Protecting individual activations at the decision worked better on the internal test than protecting them 16 tokens earlier.** Both 2.39B files keep the same number of channels at every layer and occupy 1,413,442,464 bytes. We [fixed the positions and comparison](ACTIVATIONS.md#does-the-position-of-a-decision-explain-the-benefit) in advance. Each edit used the same 136 sequences and 6,656 exchanges. The extra observations cover the end of the question, the moment before two answers diverge and three points in a tool sequence.
+
+On 32 separate pairs we measured how faithfully each packed file preserved the intact student's response to a changed premise. The [full comparison](reports/cognition.md#did-protecting-changes-between-decisions-help) includes absolute errors and the effect of packing. A win means lower error for the file protecting decision positions.
+
+| Comparison at 2.39B | Wins /32 | Error reduction | Exploratory 95% interval |
+|---|---:|---:|---:|
+| Same sequences 16 tokens earlier | 28 | 12.03% | +8.62% to +15.45% |
+| Joint selection on ordinary activations | 26 | 11.43% | +6.79% to +16.38% |
+| Individual ranking | 26 | 8.92% | +5.96% to +12.14% |
+| Matched differences | 23 | 4.27% | +1.61% to +7.31% |
+| Mismatched differences | 21 | 3.10% | +0.61% to +5.70% |
+
+The final 16 tokens can supply information unavailable at the earlier position. The result supports the choice of where to sample the model. It leaves open whether the edited model can reason, play and search better. Earlier comparisons at 2.39B and 2.69B show why the internal measure alone is insufficient.
+
 ### Does changing the width change the ranking result?
 
 At 2.69B we [repeated the channel swaps](reports/cognition.md#does-joint-channel-selection-transfer-to-269b) using 6,144 surviving channels in each layer. The rebuilt individual control matched every byte of the earlier 1,572,387,744-byte file. The first run flagged a difference in the per-layer error calculation. Replaying that calculation at the original multiplication precision reproduced it exactly. The largest relative difference between the two precision settings was under 0.005%. All three rankings below use the same higher precision for measuring error.
@@ -712,6 +728,10 @@ Two [patterns in the wrong answers](reports/cognition.md#which-wrong-rules-recur
 * **Letter placement.** The riddles give the head, tail and middle clues in that order. When the last two letters differed, the student gave exactly the three letters in clue order 17 times in 24 questions and six times in ten on the second set. It placed all three letters correctly four times and zero times respectively.
 
 The [frozen prediction](ACTIVATIONS.md#which-wrong-rules-recur-before-compression) concerns those behaviors on new questions from the original generator. We designed a separate experiment to change what the rule requires while holding the possible answers fixed.
+
+**One of the two predictions held up on Fresh.** Among 16 logic questions in pairs the teacher solved, the intact student chose a name satisfying the most statements 13 times. Uniform guessing predicts six. Both 2.69B selections did this 14 times. Even on the ten questions with just one such name, Individual picked it ten times and Joint picked it eight times. The teacher picked it zero times. This recurring error survives channel selection.
+
+The intact student returned letters in clue order on just four of twelve eligible riddles, below our prediction of more than half. It got the first character right nine times, the middle twice and the last twice. The [puzzle breakdown](reports/cognition.md#do-the-compressed-students-make-the-same-puzzle-mistakes) keeps invalid answers in the totals. The students share a clear error on logic. A simple swap does little to explain the failed riddles on this panel.
 
 ### Can the same layers tell when a rule should change the answer?
 
