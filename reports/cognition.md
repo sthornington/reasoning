@@ -11984,6 +11984,7 @@ The [unaided replication](ACTIVATIONS.md#does-the-grid-improvement-survive-a-sec
 |---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
 | Main | 2.69B, local only | 53 | 17 | 16 | 0 | 0 | +0 | +0 to +0 | 8 | 8 | 0 |
 | Main | 2.69B, Individual energy | 100 | 42 | 40 | 27 | 3 | +24 | +15 to +33 | 11 | 29 | 6 |
+| Main | 2.69B, Individual energy without refit | 94 | 37 | 35 | 24 | 5 | +19 | +10 to +28 | 10 | 25 | 6 |
 | Repeat | 2.69B, local only | 25 | 9 | 8 | 0 | 0 | +0 | +0 to +0 | 6 | 2 | 0 |
 | Repeat | 2.69B, Individual energy | 49 | 20 | 19 | 13 | 2 | +11 | +5 to +17 | 6 | 13 | 2 |
 
@@ -11993,6 +11994,7 @@ Each pair requires two different answers. Limit counts questions reaching the en
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Main | 2.69B, local only | 224 | 175 | 0 | 16 | 16 | 0 | 0 | 0 |
 | Main | 2.69B, Individual energy | 224 | 128 | 0 | 16 | 13 | 1 | 2 | 0 |
+| Main | 2.69B, Individual energy without refit | 224 | 134 | 0 | 16 | 11 | 1 | 4 | 0 |
 | Repeat | 2.69B, local only | 112 | 94 | 0 | 8 | 8 | 0 | 0 | 0 |
 | Repeat | 2.69B, Individual energy | 112 | 62 | 0 | 8 | 6 | 1 | 1 | 0 |
 
@@ -12076,6 +12078,15 @@ The independent search catalog uses the same evidence and tool budget for each c
 | Main | 2.69B, Individual energy | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Main | 2.69B, Individual energy | rule | 3 | 4 | 2 | 1 | 1 | 0 | 0 |
 | Main | 2.69B, Individual energy | Games | 24 | 6 | 6 | 18 | 6 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | All pairs | 95 | 37 | 35 | 60 | 24 | 5 | 5 |
+| Main | 2.69B, Individual energy without refit | balance | 16 | 10 | 10 | 6 | 8 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | order | 16 | 4 | 4 | 12 | 4 | 1 | 1 |
+| Main | 2.69B, Individual energy without refit | grid | 16 | 10 | 10 | 6 | 5 | 3 | 3 |
+| Main | 2.69B, Individual energy without refit | evidence | 16 | 8 | 8 | 8 | 5 | 1 | 1 |
+| Main | 2.69B, Individual energy without refit | logic | 14 | 1 | 1 | 13 | 1 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | rule | 3 | 4 | 2 | 1 | 1 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | Games | 24 | 6 | 6 | 18 | 6 | 0 | 0 |
 | Repeat | 2.69B, local only | All pairs | 48 | 9 | 8 | 40 | 0 | 0 | 0 |
 | Repeat | 2.69B, local only | balance | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
 | Repeat | 2.69B, local only | order | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
@@ -12129,6 +12140,7 @@ The independent search catalog uses the same evidence and tool budget for each c
 | Main | 2.69B, local only | 3,407.9 | 334.0 |
 | Main | 2.69B, fit on intact states | 3,407.9 | 323.0 |
 | Main | 2.69B, Individual energy | 3,407.9 | 349.1 |
+| Main | 2.69B, Individual energy without refit | 3,407.9 | 347.9 |
 | Repeat | 2.69B, local only | 3,407.9 | 172.6 |
 | Repeat | 2.69B, fit on intact states | 3,407.9 | 168.5 |
 | Repeat | 2.69B, Individual energy | 3,407.9 | 167.0 |
@@ -12157,6 +12169,7 @@ The development panels are Premise with 32 pairs, Main with 112 pairs and 24 gam
 | 2.69B | Main | Intact | 136 | 61 | 95 | 59 | 36 | 2 | 20 | 24 | 20 |
 | 2.69B | Main | Block cut | 53 | 17 | 95 | 16 | 79 | 1 | 0 | 24 | 0 |
 | 2.69B | Main | Earlier block fit | 64 | 21 | 95 | 19 | 76 | 2 | 0 | 24 | 0 |
+| 2.69B | Main | Individual repack | 94 | 37 | 95 | 35 | 60 | 2 | 6 | 24 | 6 |
 | 2.69B | Main | Individual fit | 100 | 42 | 95 | 40 | 55 | 2 | 6 | 24 | 6 |
 | 2.69B | Repeat | Intact | 70 | 33 | 48 | 32 | 16 | 1 | 10 | 12 | 10 |
 | 2.69B | Repeat | Block cut | 25 | 9 | 48 | 8 | 40 | 1 | 0 | 12 | 0 |
@@ -12180,6 +12193,7 @@ From here on only the teacher's complete reasoning successes count. The gain and
 | 2.69B | Main | Intact | Individual fit | 59 | 40 | 36 | 4 | 23 | -19 | -28 to -10 |
 | 2.69B | Main | Block cut | Individual fit | 16 | 40 | 13 | 27 | 3 | 24 | +15 to +33 |
 | 2.69B | Main | Earlier block fit | Individual fit | 19 | 40 | 14 | 26 | 5 | 21 | +12 to +29 |
+| 2.69B | Main | Individual repack | Individual fit | 35 | 40 | 29 | 11 | 6 | 5 | -3 to +13 |
 | 2.69B | Repeat | Intact | Individual fit | 32 | 19 | 19 | 0 | 13 | -13 | -19 to -8 |
 | 2.69B | Repeat | Block cut | Individual fit | 8 | 19 | 6 | 13 | 2 | 11 | +5 to +17 |
 | 2.69B | Repeat | Earlier block fit | Individual fit | 5 | 19 | 4 | 15 | 1 | 14 | +8 to +20 |
@@ -12229,6 +12243,7 @@ Logic asks for exactly one true statement. Name counts answers giving a listed n
 | Main | Intact | 28 | 28 | 1 | 22 | 8.75 | 24 | 4 | 17 |
 | Main | Block cut | 28 | 28 | 0 | 21 | 8.75 | 24 | 0 | 0 |
 | Main | Earlier block fit | 28 | 28 | 0 | 20 | 8.75 | 24 | 0 | 0 |
+| Main | Individual repack | 28 | 27 | 3 | 21 | 8.75 | 24 | 2 | 7 |
 | Main | Individual fit | 28 | 25 | 1 | 19 | 8.75 | 24 | 3 | 7 |
 | Repeat | 120B teacher | 14 | 14 | 14 | 0 | 4.25 | 10 | 10 | 0 |
 | Repeat | Intact | 14 | 14 | 0 | 10 | 4.25 | 10 | 0 | 6 |
@@ -12291,6 +12306,8 @@ The reverse exchange fits only four layers. The next table compares it with both
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Premise | 2.69B, Individual energy without refit | 17 | 21 | 15 | 6 | 2 | 4 | -1 to +9 |
 | Premise | 2.69B, Individual energy | 21 | 21 | 18 | 3 | 3 | 0 | -4 to +4 |
+| Main | 2.69B, Individual energy without refit | 35 | 39 | 29 | 10 | 6 | 4 | -3 to +11 |
+| Main | 2.69B, Individual energy | 40 | 39 | 31 | 8 | 9 | -1 | -9 to +7 |
 
 The independent catalog has 120 searches and 24 reading controls. The first five counts describe the first action. Right counts correct first calls. Done requires a correct answer after the shortest valid sequence of calls. Both variants must succeed for a complete pair.
 
@@ -12328,6 +12345,33 @@ Kept and missed refer to the teacher's successes. All lost includes any lost suc
 | Tools 24 | 2.69B, Reverse search layers | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
 | Tools 24 | 2.69B, Reverse search layers | Complete searches | 20 | 13 | 10 | 10 | 10 | 0 | 0 |
 | Tools 24 | 2.69B, Reverse search layers | Reading | 15 | 17 | 15 | 0 | 3 | 0 | 1 |
+| Main | 2.69B, Individual energy | All pairs | 95 | 42 | 40 | 55 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | balance | 16 | 10 | 10 | 6 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | order | 16 | 6 | 6 | 10 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | grid | 16 | 11 | 11 | 5 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | evidence | 16 | 11 | 11 | 5 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | logic | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | rule | 3 | 4 | 2 | 1 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | Games | 24 | 6 | 6 | 18 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | All pairs | 95 | 37 | 35 | 60 | 6 | 11 | 11 |
+| Main | 2.69B, Individual energy without refit | balance | 16 | 10 | 10 | 6 | 1 | 1 | 1 |
+| Main | 2.69B, Individual energy without refit | order | 16 | 4 | 4 | 12 | 2 | 4 | 4 |
+| Main | 2.69B, Individual energy without refit | grid | 16 | 10 | 10 | 6 | 0 | 1 | 1 |
+| Main | 2.69B, Individual energy without refit | evidence | 16 | 8 | 8 | 8 | 2 | 5 | 5 |
+| Main | 2.69B, Individual energy without refit | logic | 14 | 1 | 1 | 13 | 1 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | rule | 3 | 4 | 2 | 1 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | Games | 24 | 6 | 6 | 18 | 3 | 3 | 3 |
+| Main | 2.69B, Reverse search layers | All pairs | 95 | 41 | 39 | 56 | 8 | 9 | 9 |
+| Main | 2.69B, Reverse search layers | balance | 16 | 9 | 9 | 7 | 0 | 1 | 1 |
+| Main | 2.69B, Reverse search layers | order | 16 | 4 | 4 | 12 | 2 | 4 | 4 |
+| Main | 2.69B, Reverse search layers | grid | 16 | 12 | 12 | 4 | 1 | 0 | 0 |
+| Main | 2.69B, Reverse search layers | evidence | 16 | 12 | 12 | 4 | 5 | 4 | 4 |
+| Main | 2.69B, Reverse search layers | logic | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, Reverse search layers | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, Reverse search layers | rule | 3 | 4 | 2 | 1 | 0 | 0 | 0 |
+| Main | 2.69B, Reverse search layers | Games | 24 | 8 | 8 | 16 | 5 | 3 | 3 |
 
 | Panel | File | Runtime buffers MiB | Total batch seconds |
 |---|---|---:|---:|
@@ -12336,6 +12380,9 @@ Kept and missed refer to the teacher's successes. All lost includes any lost suc
 | Tools 24 | 2.69B, Restore search layers | 3,407.9 | 6.2 |
 | Tools 24 | 2.69B, Restore quiet layers | 3,407.9 | 5.8 |
 | Tools 24 | 2.69B, Reverse search layers | 3,407.9 | 5.7 |
+| Main | 2.69B, Individual energy | 3,407.9 | 349.1 |
+| Main | 2.69B, Individual energy without refit | 3,407.9 | 347.9 |
+| Main | 2.69B, Reverse search layers | 3,407.9 | 313.2 |
 
 ### Why did a predicted web start fail to produce a valid command?
 
@@ -12454,6 +12501,24 @@ Reference counts teacher successes. Gains and losses are measured against the fi
 | Tools 24 | 2.69B, Strongest continuation layer | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
 | Tools 24 | 2.69B, Strongest continuation layer | Complete searches | 20 | 5 | 4 | 16 | 4 | 0 | 0 |
 | Tools 24 | 2.69B, Strongest continuation layer | Reading | 15 | 16 | 13 | 2 | 1 | 0 | 0 |
+| Main | 2.69B, Individual energy | All pairs | 95 | 42 | 40 | 55 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | balance | 16 | 10 | 10 | 6 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | order | 16 | 6 | 6 | 10 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | grid | 16 | 11 | 11 | 5 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | evidence | 16 | 11 | 11 | 5 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | logic | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | rule | 3 | 4 | 2 | 1 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy | Games | 24 | 6 | 6 | 18 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | All pairs | 95 | 37 | 35 | 60 | 6 | 11 | 11 |
+| Main | 2.69B, Individual energy without refit | balance | 16 | 10 | 10 | 6 | 1 | 1 | 1 |
+| Main | 2.69B, Individual energy without refit | order | 16 | 4 | 4 | 12 | 2 | 4 | 4 |
+| Main | 2.69B, Individual energy without refit | grid | 16 | 10 | 10 | 6 | 0 | 1 | 1 |
+| Main | 2.69B, Individual energy without refit | evidence | 16 | 8 | 8 | 8 | 2 | 5 | 5 |
+| Main | 2.69B, Individual energy without refit | logic | 14 | 1 | 1 | 13 | 1 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | rule | 3 | 4 | 2 | 1 | 0 | 0 | 0 |
+| Main | 2.69B, Individual energy without refit | Games | 24 | 6 | 6 | 18 | 3 | 3 | 3 |
 
 | Panel | File | Runtime buffers MiB | Total batch seconds |
 |---|---|---:|---:|
@@ -12463,6 +12528,8 @@ Reference counts teacher successes. Gains and losses are measured against the fi
 | Tools 24 | 2.69B, Quiet continuation control | 3,407.9 | 5.9 |
 | Tools 24 | 2.69B, Reverse continuation | 3,407.9 | 6.0 |
 | Tools 24 | 2.69B, Strongest continuation layer | 3,407.9 | 6.1 |
+| Main | 2.69B, Individual energy | 3,407.9 | 349.1 |
+| Main | 2.69B, Individual energy without refit | 3,407.9 | 347.9 |
 
 ### Does the projection repair transfer to separate students?
 

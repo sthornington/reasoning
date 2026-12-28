@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. On a smaller test, refitting only four layers matched the full refit's score of 21 teacher successes and completed 13 short searches against zero for the full refit. The two files solved different problems.
+At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. Individual selection already kept 35 before refitting. Refitting only four layers kept 39 reasoning successes and 10 of the teacher's 20 short searches. The full refit lost all 20.
 
 On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-cut) the individual ranking with refitting kept 21 of 31 teacher reasoning successes, compared with eight for the block cut and just one for the 2.08B individual fit. The [broader tests](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) show where the gains came from. On a separate tool test, [the fitted file stopped after the web command](INQUIRY.md#where-did-the-search-fail) before giving the required month. All of these results use development questions. We [froze a new test](ACTIVATIONS.md#will-the-channel-selection-advantage-repeat-on-new-questions) before running the teacher or students.
 
@@ -280,7 +280,9 @@ Of the four searches the selected edit completed, two were on the 24 missing obs
 | All except four quiet controls | 20 | 18 | 2 | 1 | 15 |
 | Only four selected | 21 | 18 | 13 | 10 | 17 |
 
-Relative to the unfitted file, the four fitted layers gained six reasoning matches and lost two. The interval for the net gain of four runs from −1 to +9 pairs. The file retained 13 of the 15 successful searches and all 17 successful readings. It lost three teacher reasoning matches relative to the full fit and gained three others. These results warrant a broader comparison of the same files.
+Relative to the unfitted file, the four fitted layers gained six reasoning matches and lost two. The interval for the net gain of four runs from −1 to +9 pairs. The file retained 13 of the 15 successful searches and all 17 successful readings. It lost three teacher reasoning matches relative to the full fit and gained three others.
+
+The [broader comparison](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) shows how similar totals can hide different answers. Of the 40 teacher matches the full refit kept, the four-layer file retained 31 and lost nine. It added eight other matches. The net change of −1 has a descriptive paired 95% interval from −9 to +7. That leaves room for a meaningful loss. In games it added five wins and lost three.
 
 ### Could we fix an early stop by changing a different set of layers?
 
@@ -307,7 +309,11 @@ On the independent catalog's 72 database-first cases, the selected edit began 54
 
 ### Does individual ranking help on the broader reasoning test?
 
-**The new 2.69B file kept 40 of 95 teacher successes.** On this [112-pair test](reports/cognition.md#how-much-did-channel-selection-and-refitting-each-contribute) it gained 27 teacher matches over the block cut and lost three. The net gain was 24 pairs, with a descriptive 95% paired interval from +15 to +33. Against the earlier block refit it gained 26 and lost five. Against the intact parent it gained four and lost 23.
+**Most of the gain was present before refitting.** On this [112-pair test](reports/cognition.md#how-much-did-channel-selection-and-refitting-each-contribute), selecting individual channels and re-encoding their original weights kept 35 of 95 teacher successes. Against the original block cut this gained 24 and lost five. The interval for the net gain of 19 runs from +10 to +28 pairs. This comparison includes the effect of re-encoding. The [smaller test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-cut) also compared the two selection methods with identical re-encoding.
+
+Refitting four layers took that score from 35 to 39. It gained ten teacher matches and lost six. The interval for the net gain of four runs from −3 to +11. Refitting all layers took the score from 35 to 40. It gained 11 and lost six. Neither improvement over the unfitted file is clear on these data. Both fits lost searches, with the larger loss from fitting all 26 layers.
+
+The full refit gained 27 teacher matches over the original block cut and lost three. The net gain was 24 pairs, with a descriptive 95% paired interval from +15 to +33. Against the earlier block refit it gained 26 and lost five. Against the intact parent it gained four and lost 23.
 
 | File | Correct /224 | Pairs /112 | Teacher successes kept /95 | Games /24 | Question tokens | Batched seconds including games |
 |---|---:|---:|---:|---:|---:|---:|
@@ -315,21 +321,23 @@ On the independent catalog's 72 database-first cases, the selected edit began 54
 | 3.22B intact | 136 | 61 | 59 | 20 | 144,695 | 365.8 |
 | 2.69B block cut | 53 | 17 | 16 | 0 | 150,567 | 334.0 |
 | 2.69B earlier block fit | 64 | 21 | 19 | 0 | 153,529 | 323.0 |
+| 2.69B individual, no refit | 94 | 37 | 35 | 6 | 126,271 | 347.9 |
 | 2.69B individual fit | 100 | 42 | 40 | 6 | 122,788 | 349.1 |
+| 2.69B individual, four fitted layers | 95 | 41 | 39 | 8 | 130,245 | 313.2 |
 
 Each question and game turn allows up to 768 tokens. The teacher uses native stopping. Students reserve the final 24 tokens for the answer. Elapsed times depend on batch sizes, generated lengths and moves played. Reported student buffers fell from 3,689.8 to 3,407.9 MiB. The smaller file reduced storage by 15.4% relative to the 3.22B parent. The 120B model supplied the reference answers for evaluation and verified tool examples for calibration. The deployment comes from the 3.22B model.
 
-| Skill | Teacher /16 | Intact matches | Block cut matches | Individual matches |
-|---|---:|---:|---:|---:|
-| Balance | 16 | 16 | 2 | 10 |
-| Order | 16 | 14 | 1 | 6 |
-| Grid | 16 | 15 | 8 | 11 |
-| Supplied evidence | 16 | 12 | 4 | 11 |
-| Logic | 14 | 0 | 0 | 0 |
-| Riddles | 14 | 1 | 0 | 0 |
-| Rule induction | 3 | 1 | 1 | 2 |
+| Skill | Teacher /16 | Intact matches | Block cut matches | Individual, no fit | Four fitted | All fitted |
+|---|---:|---:|---:|---:|---:|---:|
+| Balance | 16 | 16 | 2 | 10 | 9 | 10 |
+| Order | 16 | 14 | 1 | 4 | 4 | 6 |
+| Grid | 16 | 15 | 8 | 10 | 12 | 11 |
+| Supplied evidence | 16 | 12 | 4 | 8 | 12 | 11 |
+| Logic | 14 | 0 | 0 | 1 | 0 | 0 |
+| Riddles | 14 | 1 | 0 | 0 | 0 | 0 |
+| Rule induction | 3 | 1 | 1 | 2 | 2 | 2 |
 
-The first four skills accounted for 23 of the 24 net gains. The intact parent already missed 27 of 28 teacher successes on logic and riddles. Even perfect preservation of that parent would leave a large gap. Testing whether the teacher can teach those missing skills is a separate problem from preserving the student's existing skills through compression.
+The first four skills accounted for 23 of the full refit's 24 net gains over the block cut. Both fitted models lost the unfitted file's one logic match and missed every riddle. The intact parent already missed 27 of 28 teacher successes on logic and riddles. Even perfect preservation of that parent would leave a large gap. Testing whether the teacher can teach those missing skills is a separate problem from preserving the student's existing skills through compression.
 
 **The direction repeated on a second development set.** The teacher solved 48 of 56 pairs and won all 12 games. The individual fit recovered 13 teacher matches the original block cut missed and lost two, for a net gain of 11 with a descriptive 95% interval of +5 to +17. Against the earlier block refit the net gain was 14. Every one of the individual fit's 19 teacher matches was already solved by the intact student. It lost 13 more that the intact student had solved.
 
