@@ -11024,6 +11024,163 @@ The next table matches individual successes across guides. Before and after coun
 | 24 | Other guide’s scales | Search | 3 | 0 | 0 | 0 | 1 | 0 | 1 |
 | 24 | Other guide’s scales | Reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
+### Can refitting the surviving projections recover both widths?
+
+The [refit protocol](ACTIVATIONS.md#can-refitting-the-surviving-projections-recover-both-widths) fixes the retained channels. Repack only measures a second round of quantization. Each fit uses the same intact target, with either the intact inputs or the inputs produced by the preceding repacked edits. Local compares layer error on intact inputs with the unmodified cut. Work and Direct measure end-to-end error in how hidden states respond to a changed premise, relative to the intact response. Lower is better. Pair scores require both first differing tokens to be correct, with any common answer prefix supplied. Work also supplies the calculation.
+
+| File | Parameters | Bytes | Local | Work error | Pairs /32 | Direct error | Pairs /64 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.08B, local only | 2,079,489,024 | 1,254,497,184 | 1.0000 | 1.4143 | 0 | 1.0618 | 0 |
+| 2.08B, repack only | 2,079,489,024 | 1,254,497,184 | 1.0016 | 1.4023 | 0 | 1.0665 | 0 |
+| 2.08B, fit on intact states | 2,079,489,024 | 1,254,497,184 | 0.6121 | 1.5618 | 5 | 1.2484 | 1 |
+| 2.08B, fit on repaired states | 2,079,489,024 | 1,254,497,184 | 0.8830 | 2.1481 | 0 | 1.0906 | 0 |
+| 2.69B, local only | 2,692,905,984 | 1,572,387,744 | 1.0000 | 1.2334 | 4 | 0.9565 | 3 |
+| 2.69B, repack only | 2,692,905,984 | 1,572,387,744 | 1.0035 | 1.2348 | 4 | 0.9614 | 3 |
+| 2.69B, fit on intact states | 2,692,905,984 | 1,572,387,744 | 0.6848 | 1.2027 | 14 | 0.8908 | 2 |
+| 2.69B, fit on repaired states | 2,692,905,984 | 1,572,387,744 | 0.8892 | 1.2238 | 8 | 0.9645 | 5 |
+
+These comparisons use the same questions before and after each edit. Better counts individual pairs with less error in the response to a premise change. Reduction subtracts the new aggregate error from the previous error, so positive values favor the new file. Descriptive 95% intervals use 2,000 paired resamples within skill and difficulty. The same tasks are used at both widths. This measures internal responses only.
+
+| Width | Panel | Before | After | Better | Reduction | Interval |
+|---|---|---|---|---:|---:|---|
+| 2.08B | Work | local only | fit on intact states | 10/32 | -0.1476 | -0.2193 to -0.0729 |
+| 2.08B | Direct | local only | fit on intact states | 19/64 | -0.1866 | -0.2804 to -0.1149 |
+| 2.08B | Work | local only | fit on repaired states | 6/32 | -0.7338 | -0.9792 to -0.5645 |
+| 2.08B | Direct | local only | fit on repaired states | 21/64 | -0.0288 | -0.0824 to +0.0138 |
+| 2.08B | Work | repack only | fit on intact states | 10/32 | -0.1595 | -0.2287 to -0.0887 |
+| 2.08B | Direct | repack only | fit on intact states | 19/64 | -0.1819 | -0.2744 to -0.1122 |
+| 2.08B | Work | repack only | fit on repaired states | 6/32 | -0.7458 | -0.9896 to -0.5744 |
+| 2.08B | Direct | repack only | fit on repaired states | 20/64 | -0.0241 | -0.0786 to +0.0183 |
+| 2.08B | Work | fit on intact states | fit on repaired states | 4/32 | -0.5863 | -0.8252 to -0.4206 |
+| 2.08B | Direct | fit on intact states | fit on repaired states | 41/64 | +0.1578 | +0.1003 to +0.2284 |
+| 2.69B | Work | local only | fit on intact states | 20/32 | +0.0307 | -0.0130 to +0.0781 |
+| 2.69B | Direct | local only | fit on intact states | 44/64 | +0.0657 | +0.0252 to +0.1048 |
+| 2.69B | Work | local only | fit on repaired states | 15/32 | +0.0096 | -0.0158 to +0.0442 |
+| 2.69B | Direct | local only | fit on repaired states | 29/64 | -0.0080 | -0.0564 to +0.0438 |
+| 2.69B | Work | repack only | fit on intact states | 24/32 | +0.0321 | -0.0092 to +0.0760 |
+| 2.69B | Direct | repack only | fit on intact states | 41/64 | +0.0706 | +0.0278 to +0.1114 |
+| 2.69B | Work | repack only | fit on repaired states | 19/32 | +0.0109 | -0.0117 to +0.0413 |
+| 2.69B | Direct | repack only | fit on repaired states | 29/64 | -0.0030 | -0.0514 to +0.0492 |
+| 2.69B | Work | fit on intact states | fit on repaired states | 14/32 | -0.0211 | -0.0525 to +0.0114 |
+| 2.69B | Direct | fit on intact states | fit on repaired states | 20/64 | -0.0737 | -0.1123 to -0.0280 |
+
+This exploratory comparison subtracts the 2.08B reduction from the 2.69B reduction, both relative to repacking. Positive values mean the same procedure helped the wider file more. Each resample uses the same pair indices in all four files.
+
+The narrower cut retained 11 channel groups in 9 layers that were absent from the wider cut. The comparison changes both width and channel selection.
+
+| Panel | Fit | Extra reduction at 2.69B | Descriptive 95% interval |
+|---|---|---:|---|
+| Work | fit on intact states | +0.1916 | +0.1137 to +0.2820 |
+| Work | fit on repaired states | +0.7567 | +0.5878 to +1.0000 |
+| Direct | fit on intact states | +0.2525 | +0.1734 to +0.3426 |
+| Direct | fit on repaired states | +0.0210 | -0.0495 to +0.0950 |
+
+Independent searches require a correct decision with the shortest permitted tool sequence. First actions cover 120 search tasks. Reading supplies the records on 24 other tasks.
+
+| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 23 | 8 | 2 | 87 | 0 | 29 | 20 | 5 | 15 |
+| 24 | 2.08B, local only | 0 | 0 | 0 | 73 | 47 | 0 | 0 | 0 | 0 |
+| 24 | 2.08B, repack only | 0 | 0 | 0 | 81 | 39 | 0 | 0 | 0 | 0 |
+| 24 | 2.08B, fit on intact states | 0 | 0 | 48 | 72 | 0 | 0 | 0 | 0 | 3 |
+| 24 | 2.08B, fit on repaired states | 0 | 0 | 0 | 120 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B, local only | 11 | 0 | 109 | 0 | 0 | 1 | 1 | 0 | 8 |
+| 24 | 2.69B, repack only | 19 | 0 | 101 | 0 | 0 | 1 | 1 | 0 | 7 |
+| 24 | 2.69B, fit on intact states | 28 | 0 | 92 | 0 | 0 | 6 | 6 | 0 | 12 |
+| 24 | 2.69B, fit on repaired states | 30 | 0 | 90 | 0 | 0 | 10 | 6 | 0 | 6 |
+| 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
+| 768 | 2.08B, local only | 0 | 0 | 0 | 74 | 46 | 0 | 0 | 0 | 0 |
+| 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
+
+Gained and lost track individual 120B successes. All lost also includes regressions on tasks the teacher missed. Unaided reasoning requires complete generated answers. Pending runs are omitted.
+
+Relative to 2.08B, local only.
+
+| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.08B, local only | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, local only | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, repack only | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, repack only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, repack only | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, repack only | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Reading | 15 | 3 | 3 | 12 | 3 | 0 | 0 |
+| Tools 24 | 2.08B, fit on repaired states | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on repaired states | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on repaired states | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on repaired states | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+
+Relative to 2.08B, repack only.
+
+| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.08B, repack only | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, repack only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, repack only | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, repack only | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on intact states | Reading | 15 | 3 | 3 | 12 | 3 | 0 | 0 |
+| Tools 24 | 2.08B, fit on repaired states | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on repaired states | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on repaired states | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.08B, fit on repaired states | Reading | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+
+Relative to 2.69B, local only.
+
+| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, local only | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Reading | 15 | 8 | 8 | 7 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, repack only | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, repack only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, repack only | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, repack only | Reading | 15 | 7 | 7 | 8 | 0 | 1 | 1 |
+| Tools 24 | 2.69B, fit on intact states | Correct month, no observation | 17 | 5 | 4 | 13 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, fit on intact states | Correct month, misleading | 6 | 1 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, fit on intact states | Complete searches | 20 | 6 | 4 | 16 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, fit on intact states | Reading | 15 | 12 | 12 | 3 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, fit on repaired states | Correct month, no observation | 17 | 10 | 10 | 7 | 10 | 0 | 1 |
+| Tools 24 | 2.69B, fit on repaired states | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, fit on repaired states | Complete searches | 20 | 6 | 6 | 14 | 6 | 0 | 1 |
+| Tools 24 | 2.69B, fit on repaired states | Reading | 15 | 6 | 6 | 9 | 3 | 5 | 5 |
+
+Relative to 2.69B, repack only.
+
+| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, repack only | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, repack only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, repack only | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, repack only | Reading | 15 | 7 | 7 | 8 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, fit on intact states | Correct month, no observation | 17 | 5 | 4 | 13 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, fit on intact states | Correct month, misleading | 6 | 1 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, fit on intact states | Complete searches | 20 | 6 | 4 | 16 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, fit on intact states | Reading | 15 | 12 | 12 | 3 | 5 | 0 | 0 |
+| Tools 24 | 2.69B, fit on repaired states | Correct month, no observation | 17 | 10 | 10 | 7 | 10 | 0 | 1 |
+| Tools 24 | 2.69B, fit on repaired states | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, fit on repaired states | Complete searches | 20 | 6 | 6 | 14 | 6 | 0 | 1 |
+| Tools 24 | 2.69B, fit on repaired states | Reading | 15 | 6 | 6 | 9 | 4 | 5 | 5 |
+
+| Panel | File | Runtime buffers MiB | Total batch seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.08B, local only | 3,096.7 | 8.5 |
+| Tools 24 | 2.08B, repack only | 3,096.7 | 8.6 |
+| Tools 24 | 2.08B, fit on intact states | 3,096.7 | 4.6 |
+| Tools 24 | 2.08B, fit on repaired states | 3,096.7 | 2.8 |
+| Tools 24 | 2.69B, local only | 3,407.9 | 5.5 |
+| Tools 24 | 2.69B, repack only | 3,407.9 | 6.1 |
+| Tools 24 | 2.69B, fit on intact states | 3,407.9 | 6.2 |
+| Tools 24 | 2.69B, fit on repaired states | 3,407.9 | 5.5 |
+
 ### Does the projection repair transfer to separate students?
 
 The [transfer protocol](ACTIVATIONS.md#does-the-projection-repair-transfer-to-separate-students) removes one quarter of each feed-forward layer using the checkpoint’s own activation ranking. The full output projection is then refitted from either intact or progressively repaired inputs. Only the originals supply target activations. The 120B model is a behavioral reference. The checkpoints share one family. These are in-memory BF16 trials.

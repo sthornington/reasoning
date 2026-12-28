@@ -59,3 +59,19 @@ class Refit(unittest.TestCase):
                     self.assertIn(prior.marker, test.requires)
                     self.assertLess(pos[prior.key], pos[test.key])
                     self.assertLess(pos[job.key], pos[test.key])
+
+    def test_widths_match_same_reference(self):
+        import refit_report as report
+
+        def record(error, reference=1.0):
+            return [error**2] * 32, [reference] * 32
+
+        small = [record(2), record(3)]
+        wide = [record(2), record(1)]
+        for d in report.interaction(small, wide):
+            self.assertAlmostEqual(d, 2.0)
+        for d in report.interaction(wide, small):
+            self.assertAlmostEqual(d, -2.0)
+        self.assertRaises(
+            ValueError, report.interaction, small, [record(2), record(1, 2)]
+        )

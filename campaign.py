@@ -954,22 +954,39 @@ def order_followups(early_layouts, trimmed):
                                 yield from state_tools.jobs("direct", repair_files)
                                 for name in repair_files:
                                     yield independent.pop("independent-direct-" + name)
+                            # Both 24-block repairs completed six short searches.
+                            # Check the retained reasoning and longer searches
+                            # before the less selective diagnostic controls.
+                            _, frozen, flowing = projection_refit.keys(24)
                             for guide in command_margin.SOURCES:
                                 yield command_margin.job(guide)
                                 for name in command_margin.keys(guide):
                                     yield from state_tools.jobs("direct", (name,))
                                     yield independent.pop("independent-direct-" + name)
+                                if guide in ("14B", "8B"):
+                                    candidate = frozen if guide == "14B" else flowing
+                                    yield from layer_reserve.jobs((candidate,))
+                                    yield independent.pop(
+                                        "independent-deliberating-" + candidate
+                                    )
                             yield from refit_work.jobs()
                             yield from evidence_live.jobs("direct")
                             # Put the matched long reasoning test ahead of the
                             # many single-layer controls on the same student.
-                            for width in (24, 14):
-                                yield from layer_reserve.jobs(
-                                    projection_refit.keys(width)
+                            yield from layer_reserve.jobs(projection_refit.keys(24)[:1])
+                            yield from layer_reserve.jobs(projection_refit.keys(14))
+                            for name in (
+                                *projection_refit.keys(24)[:1],
+                                *projection_refit.keys(14),
+                            ):
+                                yield independent.pop(
+                                    "independent-deliberating-" + name
                                 )
                             yield from refit_deliberation.jobs()
                             for guide in command_margin.SOURCES:
-                                yield from layer_reserve.jobs(command_margin.keys(guide))
+                                yield from layer_reserve.jobs(
+                                    command_margin.keys(guide)
+                                )
                             for guide in evidence_scales.RUNS:
                                 yield from layer_reserve.jobs(
                                     evidence_scales.keys(guide)
@@ -1162,6 +1179,7 @@ def order_followups(early_layouts, trimmed):
                                 trajectory_cut.FINISH
                                 | trajectory_cut.PROTECT
                                 | trajectory_cut.REVERSE
+                                | trajectory_cut.REFIT
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24

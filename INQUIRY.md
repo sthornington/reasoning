@@ -12,6 +12,30 @@ We can find layers that affect the same decision in two related students. A new 
 | [Student checkpoint](reports/cognition.md#does-the-projection-repair-transfer-to-separate-students) | Fitting surviving weights on intact inputs preserved the internal response to a changed premise better than fitting on previously repaired inputs in six of six comparisons. | The 3B, 8B and 14B checkpoints belong to one family. The intact-input fits retained zero, zero and five of 30 teacher successes under the short limit. |
 | [Guide used to choose channels](reports/cognition.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) | Two guided versions of the same compressed student learned to separate conflicting from sufficient evidence more strongly at the first token. | Both completed fewer independent searches. Both started from the same student and shared the tool demonstrations. |
 
+### Did refitting the remaining weights help the deployed model?
+
+**One repair preserved every previous short search and reading success at 2.69B.** We removed whole groups of channels from the 3.22B model, then [refitted the output of each feed-forward layer](reports/cognition.md#can-refitting-the-surviving-projections-recover-both-widths) against the intact model. Each deployment runs from one file. The 2.69B files occupy 1,572,387,744 bytes each. The 2.08B files occupy 1,254,497,184 bytes each. We included a second round of quantization without a fit to isolate its effect.
+
+| 24-token limit | Searches /120 | Teacher searches kept /20 | Reading /24 | Previous searches lost | Previous reading lost |
+|---|---:|---:|---:|---:|---:|
+| 120B reference | 20 | 20 | 15 | – | – |
+| 2.69B original cut | 1 | 0 | 8 | – | – |
+| 2.69B repack only | 1 | 0 | 7 | 0 | 1 |
+| 2.69B fit on intact inputs | 6 | 4 | 12 | 0 | 0 |
+| 2.69B fit on previously repaired inputs | 6 | 6 | 6 | 1 | 5 |
+| 2.08B original cut | 0 | 0 | 0 | – | – |
+| 2.08B repack only | 0 | 0 | 0 | 0 | 0 |
+| 2.08B fit on intact inputs | 0 | 0 | 3 | 0 | 0 |
+| 2.08B fit on previously repaired inputs | 0 | 0 | 0 | 0 | 0 |
+
+The two 2.69B fits recovered the same four teacher searches. All four supplied the relevant card and required looking up the measurement. They also gained the same two reading successes. Neither solved both comparison directions on even one independent search problem. The gains did not extend to searches at 2.08B. This catalog has been inspected in earlier experiments. The [long-budget teacher](reports/cognition.md#can-refitting-the-surviving-projections-recover-both-widths) solved 117 of these 120 searches.
+
+**The internal result changed direction with the cut.** With no calculation supplied, fitting on intact inputs reduced the error in the final response to a changed premise on 44 of 64 pairs at 2.69B and 19 of 64 at 2.08B. Against the repack control, aggregate error fell by 0.071 at 2.69B and rose by 0.182 at 2.08B. The exploratory difference was 0.253 with a descriptive 95% interval of 0.173 to 0.343. We resampled the same problems together across all four files. The two cuts also differ in which groups they keep. Eleven groups survived only in the narrower model.
+
+We predicted that accounting for preceding repairs would improve the internal response on both panels at both sizes. It improved over the intact-input fit on only one of four comparisons, the direct panel at 2.08B. There it still scored worse than the original cut. At 2.69B it won five direct token pairs against two with intact inputs, even though its internal error was higher. Neither token accuracy nor this internal measurement establishes that the deployed model can reason independently.
+
+### Which training targets travel between checkpoints?
+
 **The most repeatable finding is a problem with the training target.** A repair that reconstructs ordinary activations primarily learned what two questions share. The [matrix comparison](reports/cognition.md#does-the-alignment-survive-removing-dominant-components) favored the shared part in all 26 layers at 3B, 34 at 8B and 40 at 14B. Removing the four largest components in each layer preserved that result. We now test the change caused by a new premise separately, and follow each individual decision through the edit. The 100 layers are correlated measurements within three related checkpoints.
 
 **A direct test on separate students.** The [projection experiment](reports/cognition.md#does-the-projection-repair-transfer-to-separate-students) selects channels independently in each original checkpoint. It removes one quarter of each feed-forward layer, then refits the surviving output weights. One version learns from the original layer inputs. The other learns from the states produced by earlier repairs. Both fit the original feed-forward output at each layer. These are temporary BF16 models. The 120B model supplies a separate reference for complete answers.

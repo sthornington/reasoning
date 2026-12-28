@@ -1,6 +1,7 @@
 """Report projection repairs after reload, separately from independent behavior."""
 
 import math
+import random
 
 import month_progress as mp
 import preserve_report as pr
@@ -9,8 +10,98 @@ from followups import row
 from width_study import read
 
 
+def interaction(small, wide):
+    """Compare the change in error on the same pairs at the two widths."""
+    records = [*small, *wide]
+    energy = records[0][1]
+    n = len(energy)
+    if (
+        len(records) != 4
+        or n not in (32, 64)
+        or min(energy) <= 0
+        or any(len(v) != n or ref != energy for v, ref in records)
+    ):
+        raise ValueError("Cannot match intact targets across widths")
+
+    def measure(indices):
+        a, b, c, d = (math.sqrt(sum(v[i] for i in indices)) for v, _ in records)
+        return ((c - d) - (a - b)) / math.sqrt(sum(energy[i] for i in indices))
+
+    rng = random.Random(268481)
+    stride = n // 8
+    samples = sorted(
+        measure([i // stride * stride + rng.randrange(stride) for i in range(n)])
+        for _ in range(2000)
+    )
+    return measure(range(n)), samples[49], samples[1949]
+
+
+def across_widths():
+    if not all(r.marker(n).exists() for n in (14, 24)):
+        return []
+    runs = {n: read(r.marker(n))["results"] for n in (14, 24)}
+    rows = []
+    for panel, name in (("checked", "Work"), ("direct", "Direct")):
+        for i in (1, 2):
+            groups = [
+                [runs[n][key]["paired"][panel] for key in (r.keys(n)[0], r.keys(n)[i])]
+                for n in (14, 24)
+            ]
+            delta, lo, hi = interaction(*groups)
+            rows.append(
+                row(
+                    name,
+                    r.t.FILES[r.keys(24)[i]].split(", ", 1)[1],
+                    f"{delta:+.4f}",
+                    f"{lo:+.4f} to {hi:+.4f}",
+                )
+            )
+    small, wide = [r.t.checked(r.pg.base(n))["drop"] for n in (14, 24)]
+    exceptions = [len(set(w) - set(s)) for s, w in zip(small, wide, strict=True)]
+    return [
+        "This exploratory comparison subtracts the 2.08B reduction from the 2.69B reduction, both relative to repacking. Positive values mean the same procedure helped the wider file more. Each resample uses the same pair indices in all four files.",
+        "",
+        f"The narrower cut retained {sum(exceptions)} channel groups in {sum(bool(x) for x in exceptions)} layers that were absent from the wider cut. The comparison changes both width and channel selection.",
+        "",
+        "| Panel | Fit | Extra reduction at 2.69B | Descriptive 95% interval |",
+        "|---|---|---:|---|",
+        *rows,
+        "",
+    ]
+
+
+def comparisons(n, results):
+    base = r.pg.base(n)
+    recode, intact, repaired = r.keys(n)
+    for source, target in (
+        (base, intact),
+        (base, repaired),
+        (recode, intact),
+        (recode, repaired),
+        (intact, repaired),
+    ):
+        for panel, name in (("checked", "Work"), ("direct", "Direct")):
+            a, b = (results[k]["paired"][panel] for k in (source, target))
+            wins, delta, lo, hi = r.t.contrast(a, b)
+            expected = (
+                results[source]["tests"][panel][1] - results[target]["tests"][panel][1]
+            )
+            if not math.isclose(expected, delta, abs_tol=1e-5):
+                raise ValueError("Paired error does not match measured response")
+            yield row(
+                r.t.WIDTHS[n],
+                name,
+                r.t.FILES[source].split(", ", 1)[1],
+                r.t.FILES[target].split(", ", 1)[1],
+                f"{wins}/{len(a[0])}",
+                f"{delta:+.4f}",
+                f"{lo:+.4f} to {hi:+.4f}",
+            )
+
+
 def report():
     rows, files, behavior, cost = [], ["teacher"], [], []
+    changes = []
     for n in (14, 24):
         if not r.marker(n).exists():
             continue
@@ -18,6 +109,7 @@ def report():
         variants = r.keys(n)
         cfg = r.checked(variants[0])
         results = read(r.marker(n))["results"]
+        changes.extend(comparisons(n, results))
         arms = [base, *variants]
         files.extend(arms)
         local = results[base]["local"]
@@ -66,6 +158,13 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        "These comparisons use the same questions before and after each edit. Better counts individual pairs with less error in the response to a premise change. Reduction subtracts the new aggregate error from the previous error, so positive values favor the new file. Descriptive 95% intervals use 2,000 paired resamples within skill and difficulty. The same tasks are used at both widths. This measures internal responses only.",
+        "",
+        "| Width | Panel | Before | After | Better | Reduction | Interval |",
+        "|---|---|---|---|---:|---:|---|",
+        *changes,
+        "",
+        *across_widths(),
     ]
     if behavior:
         out += [
