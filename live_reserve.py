@@ -5,7 +5,7 @@ import itertools
 import math
 import random
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from functools import lru_cache
 
 import answer_reserve as reserve
@@ -233,7 +233,10 @@ def runner(
     model_path=None,
     executable=None,
     adapter=None,
+    profile=None,
 ):
+    if profile is not None and adapter is None:
+        raise ValueError("A request profile requires a resident adapter")
     role = plan["role"]
     if (adapter is not None) != ("adapter" in plan) or (
         adapter is not None
@@ -273,19 +276,20 @@ def runner(
         pr.check_template(client)
         if adapter is not None:
             verify_adapter(client, adapter)
-        engine = pr.Portable(client, BATCH, "deliberating")
-        direct = pr.Portable(client, BATCH, "direct")
-        engine.ids = cached()[1] if prompt_ids is None else prompt_ids
+        with profile(client) if profile is not None else nullcontext(client) as active:
+            engine = pr.Portable(active, BATCH, "deliberating")
+            direct = pr.Portable(active, BATCH, "direct")
+            engine.ids = cached()[1] if prompt_ids is None else prompt_ids
 
-        def batch(qs):
-            if plan["mode"] == "reserve":
-                return reserve.generate(engine, direct, [engine.ids[p] for p in qs])
-            return [
-                reserve.Reply(text, n + int(done), done, "native")
-                for text, n, done in engine.generate(qs, BUDGET)
-            ]
+            def batch(qs):
+                if plan["mode"] == "reserve":
+                    return reserve.generate(engine, direct, [engine.ids[p] for p in qs])
+                return [
+                    reserve.Reply(text, n + int(done), done, "native")
+                    for text, n, done in engine.generate(qs, BUDGET)
+                ]
 
-        yield batch
+            yield batch
         if adapter is not None:
             verify_adapter(client, adapter)
             if checksum(adapter) != plan["adapter"]:
@@ -381,10 +385,19 @@ def run(role, mode):
 
 
 def run_plan(
-    file, plan, *, model_path=None, executable=None, adapter=None, panel_inputs=None
+    file,
+    plan,
+    *,
+    model_path=None,
+    executable=None,
+    adapter=None,
+    panel_inputs=None,
+    profile=None,
 ):
     role, mode = plan["role"], plan["mode"]
     override = {}
+    if profile is not None:
+        override["profile"] = profile
     if panel_inputs is None:
         qs, games = fresh(), layouts()
     else:
@@ -403,7 +416,7 @@ def run_plan(
     temp = file.with_suffix(".partial")
     data = (
         read(temp)
-        if temp.exists()
+        if temp.exists() and profile is None
         else {"plan": plan, "digest": digest(qs), "calls": [], "rows": []}
     )
     size = plan["batch"]

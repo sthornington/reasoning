@@ -192,6 +192,7 @@ def order_followups(early_layouts, trimmed):
     import card_order_fit
     import compact_lora
     import compact_lora_trial
+    import contract_trial
     import criterion_trial
     import digit_align
     import digit_center
@@ -216,6 +217,7 @@ def order_followups(early_layouts, trimmed):
     import gate_direction
     import gate_export
     import gate_factorial
+    import gate_guidance
     import gate_trial
     import gate_width
     import layer_allocation
@@ -235,6 +237,7 @@ def order_followups(early_layouts, trimmed):
     import omission_map
     import order_checkpoint
     import order_control
+    import order_depth
     import order_pair
     import order_play
     import order_reflect
@@ -568,6 +571,22 @@ def order_followups(early_layouts, trimmed):
                             yield independent.pop("independent-direct-" + key)
                     yield from order_checkpoint.jobs()
                     yield gate_trial.reference()
+                    # Re-evaluate with the teacher's longer deliberation allowance.
+                    depth = iter(order_depth.jobs())
+                    yield next(depth)
+                    for key in card_order_fit.PRIMARY:
+                        yield independent.pop("independent-deliberating-" + key)
+                        yield from gate_guidance.jobs(key)
+                        yield next(depth)
+                    anchors = (layer_reserve.t.INTACT, layer_reserve.t.BASE)
+                    for key in anchors:
+                        yield independent.pop("independent-deliberating-" + key)
+                    # Compare a single resident adapter with both standalone controls.
+                    for width, anchor in zip(("intact", "cut"), anchors, strict=True):
+                        yield from work_repeat.trials((anchor,))
+                        if width == "cut":
+                            yield from work_repeat.trials((work_relearn.PARENT,))
+                        yield from contract_trial.jobs(width)
                     for width in ("cut", "intact"):
                         yield order_pair.job(width)
                         allocations = order_pair.arms(width)
@@ -594,10 +613,7 @@ def order_followups(early_layouts, trimmed):
                             yield independent.pop("independent-direct-" + key)
                     yield from layer_reserve.jobs(card_order_fit.CONTROLS)
                     yield from layer_reserve.jobs(local[2:])
-                    # Anchor the fresh comparisons to both unadapted students
-                    # before comparing different ways to spend the token budget.
-                    anchors = (layer_reserve.t.INTACT, layer_reserve.t.BASE)
-                    yield from work_repeat.trials((*anchors, *local[:2], *restored))
+                    yield from work_repeat.trials((local[1], *restored))
                     yield from work_budget.jobs()
                     for name in ("copy", "wide"):
                         yield rank_restore.job(name)

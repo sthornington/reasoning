@@ -123,8 +123,10 @@ def spec(k):
 
 
 def checked(k):
-    cfg = spec(k)
-    data = read(marker(k))
+    return summary(read(marker(k)), spec(k))
+
+
+def summary(data, cfg):
     qs, games = panel()
     hits, pairs, groups = live.check_panel(data, cfg, qs, games)
     solved = {key for key, ok in pairs.items() if ok}

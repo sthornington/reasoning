@@ -14,6 +14,8 @@ from followups import row
 
 
 def report():
+    import contract_trial
+    import gate_guidance
     import order_replay
 
     if not h.DONE.exists():
@@ -117,7 +119,7 @@ def report():
         lines += order_replay.first_report(mode)
         if mode == "direct":
             lines += order_replay.report()
-    return lines
+    return lines + gate_guidance.report() + contract_trial.report()
 
 
 def independent(mode, limit):

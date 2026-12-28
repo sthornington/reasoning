@@ -6627,6 +6627,23 @@ Training gives the mean absolute order gap. The other cells give that gap and th
 | 2.69B | Cut, half swap | 0.753 | 0.517 / 0 | 0.686 / 5 | 0.817 / 3 |
 | 2.69B | Cut, reverse swap | 2.018 | 0.636 / 1 | 0.588 / 10 | 0.773 / 9 |
 
+### Does selecting two layers together change the allocation?
+
+The [fixed-size experiment](ACTIVATIONS.md#can-two-layers-share-the-original-adapter-budget) measures every pair of four candidate updates after the same six rank cuts. The single-layer rule adds two separate margin gains. Its measured column tests that pair together. For the jointly selected pair we show its prediction by addition and its measured margin. The score averages each exhibit's weakest correct action margin over two card orders and two evidence states. These are training comparisons.
+
+| Student | Six cuts | Single-layer rule | Measured | Joint rule | Predicted | Measured |
+|---|---|---|---:|---|---:|---:|
+| Cut | 2,7,9,23,24,25 | 20,22 | -3.833 | 20,22 | -4.073 | -3.833 |
+
+Extra bytes are relative to the original rank-eight adapter. The unpadded version keeps all four changes and makes no cuts. Both chosen and complementary pairs use the saved components. Correct requires all four first actions for an exhibit. The separate catalog trials run each actual file and check every call and answer.
+
+| Adapter | Added layers | Adapter parameters | Total parameters | File bytes | Extra bytes | Correct /12 |
+|---|---|---:|---:|---:|---:|---:|
+| Cut, swap without padding | 11,16,20,22 | 2,359,296 | 2,695,265,280 | 1,577,110,112 | +884,736 | 0 |
+| Cut, six rank cuts | – | 1,695,744 | 2,694,601,728 | 1,575,783,008 | -442,368 | 0 |
+| Cut, two layers together | 20,22 | 1,916,928 | 2,694,822,912 | 1,576,225,376 | +0 | 0 |
+| Cut, complementary pair | 11,16 | 1,916,928 | 2,694,822,912 | 1,576,225,376 | +0 | 0 |
+
 ### Do the search and weight fit repeat on separate checkpoints?
 
 These [dense checkpoints](ACTIVATIONS.md#can-the-search-and-weight-fit-transfer-to-different-checkpoints) share a model family and prompt tokens. Each starts at BF16 without any local adapter. The selection rule and the weight fit use the same training catalog. We measure them separately on two other catalogs. Lower gaps mean less sensitivity to where the relevant card appears. Both counts the comparisons where the top token was correct in both orders. A model that never gives a verdict can have a small gap. These are first-token probes.
@@ -6682,6 +6699,30 @@ For each comparison we subtract the intervention's mean absolute gap from the co
 | 14B | Local exchange | Original | -0.734 | -1.218 to -0.302 | -1.780 | -2.755 to -0.823 |
 | 14B | Relative depth | Original | +0.175 | +0.113 to +0.237 | +0.332 | +0.159 to +0.538 |
 | 14B | Local weight fit | Random sites fit | +0.199 | -0.203 to +0.666 | -0.010 | -0.582 to +0.644 |
+
+### Does relative depth beat equally late layers?
+
+We [froze four relative positions](ACTIVATIONS.md#does-relative-depth-beat-other-late-layers) and tested a third catalog with new names, wording and record assignments. Gap measures how far card order shifts the preference for answering over searching, averaged over both inequalities. Smaller is better. Reduction compares with the original on the same twelve exhibits. The 95% interval resamples whole exhibits. Each control uses four other layers with the same average depth. Sets can overlap. Ties do not count as wins.
+
+| Checkpoint | Intervention | Gap | Reduction | 95% interval | Controls beaten /9 | At least /12 | Less than /12 | Missing /12 | All /12 |
+|---|---|---:|---:|---|---:|---:|---:|---:|---:|
+| 3B | Original | 0.587 | – | – | – | 0 | 0 | 12 | 0 |
+| 3B | Exchange | 0.490 | +0.097 | -0.020 to +0.232 | 5 | 0 | 0 | 12 | 0 |
+| 3B | Weight fit | 0.408 | +0.179 | +0.093 to +0.269 | 4 | 0 | 0 | 12 | 0 |
+| 3B | Reversed fit | 0.818 | -0.231 | -0.296 to -0.165 | – | 0 | 0 | 12 | 0 |
+| 8B | Original | 0.699 | – | – | – | 0 | 0 | 0 | 0 |
+| 8B | Exchange | 0.292 | +0.407 | +0.304 to +0.500 | 7 | 0 | 0 | 0 | 0 |
+| 8B | Weight fit | 0.279 | +0.420 | +0.296 to +0.525 | 9 | 0 | 0 | 0 | 0 |
+| 8B | Reversed fit | 1.122 | -0.422 | -0.504 to -0.350 | – | 0 | 0 | 0 | 0 |
+
+Each correct first token must survive both card orders. All requires both opposite verdicts and a request for the missing measurement. The exchange sees both prompts. Weight fits use one prompt at a time, including the nine control fits. These probes do not measure completed searches or saved bytes.
+
+To check whether the four interventions add up, measure the signed gap with the relevant card last minus first. Positive reductions move that signed gap downward. The remainder subtracts the sum of individual reductions from the joint reduction.
+
+| Checkpoint | Sum of four | Together | Remainder |
+|---|---:|---:|---:|
+| 3B | +0.845 | +0.097 | -0.749 |
+| 8B | +0.600 | +0.529 | -0.071 |
 
 ### What survives if we cut the model after training?
 
@@ -8217,6 +8258,78 @@ The initial action table counts command types before checking their arguments ag
 | Card only | 24 | 2 | 0 | 0 | 22 | 0 | 6 / 22 |
 | Measurement only | 48 | 2 | 23 | 0 | 23 | 0 | 6 / 23 |
 | Reading | 24 | 0 | 2 | 22 | 0 | 0 | – |
+
+## Can the model choose between zero, one and two calls at 768 tokens?
+
+The [independent catalog](ACTIVATIONS.md#does-the-lookup-repair-survive-an-independent-catalog) changes all twelve aliases, bindings, numbers and the question. The monthly USGS observations recur. Each trial supplies two cards and either no observation, a relevant one or a misleading one. First requires the right request and argument. Grounded requires the correct answer and sources. Complete also requires exactly the necessary calls in order. Both requires complete solutions in both comparison directions for one evidence state. Reading supplies the right card and observation. Whole requires all twelve questions for one exhibit, including reading.
+
+Losses use the same policy and the same 120 tool questions. A dash means an unfinished reference or unrecorded cost. GPU buffers include the adapter. Seconds sum batched model calls.
+
+| File | First /120 | Grounded /120 | Complete /120 | Both /60 | Reading /24 | Whole /12 | Teacher lost | Layer 0 parent lost | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 117 | 117 | 117 | 58 | 24 | 11 | 0 | – | – | – |
+| Intact, both orders | 2 | 2 | 2 | 1 | 10 | 0 | 115 | – | 3,694.36 | 23.88 |
+| Cut, both orders | 2 | 2 | 2 | 1 | 16 | 0 | 115 | – | 3,411.53 | 19.73 |
+
+Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.
+
+| File | Neither | Wrong observation only | Right observation only | Right card only | Right card and wrong observation | Both right |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 24 | 23 | 22 | 24 | 24 | 24 |
+| Intact, both orders | 0 | 0 | 0 | 0 | 2 | 10 |
+| Cut, both orders | 0 | 0 | 0 | 0 | 2 | 16 |
+
+### Which independent teacher decisions survived at 768 tokens?
+
+Each cell counts shared successes, teacher successes the student missed, then student successes the teacher missed. The 120 tool decisions and 24 reading questions use the same evidence and budget. Grounded allows extra calls. Strict requires the correct sequence.
+
+| Student | Grounded shared / lost / added | Strict shared / lost / added | Reading shared / lost / added |
+|---|---:|---:|---:|
+| Intact, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 10 / 14 / 0 |
+| Cut, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 16 / 8 / 0 |
+
+### How does the teacher start each task at 768 tokens?
+
+The initial action table counts command types before checking their arguments against the task. Invalid means generation finished but the parser rejected the reply. Cutoff means the reply did not finish. The final column gives the most frequent length among invalid replies and its count. The original records omit rejected text, so length alone cannot identify what went wrong.
+
+| Required | Tasks | Card | Measurement | Answer | Invalid | Cutoff | Tokens / count |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Both tools | 48 | 47 | 0 | 0 | 1 | 0 | 214 / 1 |
+| Card only | 24 | 22 | 0 | 0 | 2 | 0 | 145 / 1 |
+| Measurement only | 48 | 0 | 48 | 0 | 0 | 0 | – |
+| Reading | 24 | 0 | 0 | 24 | 0 | 0 | – |
+
+### Does the student answer before looking up the evidence?
+
+On 120 tasks that require a lookup, count the first action, including early answers. Other includes invalid and unfinished commands. Right requires the correct first source and argument. Strict requires the entire decision and supporting records with no unnecessary calls. Reading uses 24 separate controls. Teacher successes kept and missed use the same response allowance as each row.
+
+The [instruction test](ACTIVATIONS.md#which-part-of-the-deliberating-prompt-changes-search-behavior) changes only the extra system guidance within each response policy. By default the direct policy uses no supplement and the deliberating policy includes it. Lost and gained compare each modified prompt with its default at the same budget. Comparing across budgets also changes the answer prefix.
+
+| File | Tokens | Extra guidance | Card | Web | Answer | Other | Right | Strict | Kept | Missed | Reading | Lost | Gained |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact | 24 | No | 0 | 108 | 12 | 0 | 37 | 28 | 10 | 10 | 20 | – | – |
+| Cut | 24 | No | 0 | 68 | 48 | 4 | 9 | 2 | 1 | 19 | 2 | – | – |
+| Intact, both orders | 24 | No | 28 | 81 | 11 | 0 | 64 | 39 | 14 | 6 | 20 | – | – |
+| Intact, both orders | 24 | Yes | 25 | 83 | 12 | 0 | 68 | 41 | 12 | 8 | 17 | 7 | 9 |
+| Cut, both orders | 24 | No | 29 | 86 | 5 | 0 | 71 | 44 | 12 | 8 | 17 | – | – |
+| Cut, both orders | 24 | Yes | 43 | 77 | 0 | 0 | 75 | 44 | 14 | 6 | 9 | 12 | 12 |
+| Intact, both orders | 768 | Yes | 0 | 12 | 107 | 1 | 2 | 2 | 2 | 115 | 10 | – | – |
+| Intact, both orders | 768 | No | 0 | 0 | 3 | 117 | 0 | 0 | 0 | 117 | 0 | 2 | 0 |
+| Cut, both orders | 768 | Yes | 0 | 3 | 95 | 22 | 2 | 2 | 2 | 115 | 16 | – | – |
+| Cut, both orders | 768 | No | 0 | 0 | 0 | 120 | 0 | 0 | 0 | 117 | 1 | 2 | 0 |
+
+### Can one resident adapter switch between tools and unaided reasoning?
+
+The host [checks the offered tools](ACTIVATIONS.md#can-the-host-switch-a-single-resident-adapter) before each request. It sees no answer keys. The tool adapter stays active even when all records are already present. This deployment control cannot protect unaided reasoning when applications always expose the tools.
+
+On four short CPU probes, compare all five leading token IDs and log probabilities for exact equality. Off and on use separate reference calls to the base model alone and to the default loaded adapter. Repeat each scale after switching away. Changed counts probes where the scales differ. Top compares the leading token with the default adapter. The last column measures the largest absolute change in that leading log probability.
+
+| Width | Prompt cache | Off /4 | On /4 | Repeat off /4 | Repeat on /4 | Changed /4 | Top /4 | Max change |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Intact | reuse | 4 | 0 | 4 | 4 | 4 | 4 | 0.00881 |
+| Intact | fresh | 4 | 4 | 4 | 4 | 4 | 4 | 0.00000 |
+| Cut | reuse | 4 | 1 | 4 | 4 | 4 | 4 | 0.05258 |
+| Cut | fresh | 4 | 4 | 4 | 4 | 4 | 4 | 0.00000 |
 
 ## Which decisions did the two training methods share?
 

@@ -66,6 +66,7 @@ def interactions(records):
 def report(teacher, available):
     import order_checkpoint
     import order_control
+    import order_depth
     import order_pair
     import order_reflect
     import order_repeat
@@ -147,6 +148,7 @@ def report(teacher, available):
         + order_control.report()
         + order_pair.report()
         + order_checkpoint.report()
+        + order_depth.report()
         + export_table()
         + decisions(teacher, available)
         + work_preserve.report()

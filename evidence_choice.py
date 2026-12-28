@@ -188,30 +188,26 @@ async def assess(
     return rows
 
 
+def guidance():
+    from pathlib import Path
+
+    file = rev.path_for("student") / "SYSTEM_PROMPT.txt"
+    if not file.exists():
+        file = Path.home() / ".cache/reasoning/models" / file.relative_to("/models")
+    return "\n\n" + file.read_text()
+
+
 class Student:
     def __init__(self, client, mode, slots=pr.BATCH):
         self.engine = pr.Portable(client, slots, mode)
         self.mode = mode
-        self.advice = ""
-        if mode == "deliberating":
-            from pathlib import Path
-
-            file = rev.path_for("student") / "SYSTEM_PROMPT.txt"
-            if not file.exists():
-                file = (
-                    Path.home()
-                    / ".cache/reasoning/models"
-                    / file.relative_to("/models")
-                )
-            self.advice = "\n\n" + file.read_text()
+        self.advice = guidance() if mode == "deliberating" else ""
 
     def generate(self, requests, limit):
         ids = {}
         for system, q in requests:
             long = self.mode == "deliberating"
-            tokens = self.engine.client.tokens(
-                system + (self.advice if long else ""), q
-            )
+            tokens = self.engine.client.tokens(system + self.advice, q)
             if (
                 tokens[:2] != [1, 17]
                 or tokens[-4:] != [34, 35, 6566, 1058]
