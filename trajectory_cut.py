@@ -18,6 +18,11 @@ WIDTHS = {24: "2.69B", 14: "2.08B"}
 METHODS = {"match": "Matched error", "local": "Local only", "rotate": "Rotated error"}
 SCALES = {"block": "block scales", "row": "row scales", "shift": "shifted scales"}
 WRITERS = {"guide": "14B writer", "partner": "14B other premise", "self": "3B writer"}
+RESPONSES = {
+    "response": "response fit",
+    "flat": "suppress response",
+    "opposite": "reverse response",
+}
 FILES = {
     f"track-{n}-{k}": label + ", " + v.lower()
     for n, label in WIDTHS.items()
@@ -27,7 +32,7 @@ FILES.update(
     {
         f"track-{n}-{k}": f"{label}, {v}"
         for n, label in WIDTHS.items()
-        for k, v in (SCALES | WRITERS).items()
+        for k, v in (SCALES | WRITERS | RESPONSES).items()
     }
 )
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
@@ -52,6 +57,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in RESPONSES:
+        import writer_delta
+
+        return writer_delta.marker(n)
     if kind in WRITERS:
         import writer_distill
 
@@ -423,6 +432,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in RESPONSES:
+        import writer_delta
+
+        return writer_delta.checked(k)
     if kind in WRITERS:
         import writer_distill
 

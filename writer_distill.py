@@ -175,13 +175,15 @@ def distributions(engine, qs, work, swap=False):
     return result
 
 
-def targets(qs, work):
+def targets(qs, work, *, encode=prompts, control=True):
     import torch
 
     result = {}
     for role, key in (("dense", "guide"), ("student", "self")):
+        if not control and role == "student":
+            continue
         teacher = Student(role=role, direct=True)
-        if prompts(teacher.tok) != qs:
+        if encode(teacher.tok) != qs:
             raise ValueError("Unmatched teacher inputs")
         result[key] = distributions(teacher, qs, work)
         if key == "guide":
@@ -216,7 +218,7 @@ def intervention(engine, delta):
             handle.remove()
 
 
-def train(engine, qs, work, probs, device="cuda"):
+def train(engine, qs, work, probs, device="cuda", *, objective=None):
     import torch
 
     if (
@@ -242,12 +244,15 @@ def train(engine, qs, work, probs, device="cuda"):
             rng.shuffle(order)
             for i in order:
                 optimizer.zero_grad(set_to_none=True)
-                batch = prepare(qs[i : i + BATCH], work[i : i + BATCH], False, device)
-                logp = logits(engine, batch).log_softmax(-1)
+                a, b = qs[i : i + BATCH], work[i : i + BATCH]
                 target = probs[i : i + BATCH].to(device)
-                loss = torch.nn.functional.kl_div(logp, target, reduction="sum") / (
-                    POINTS * BATCH
-                )
+                if objective is None:
+                    logp = logits(engine, prepare(a, b, False, device)).log_softmax(-1)
+                    loss = torch.nn.functional.kl_div(logp, target, reduction="sum") / (
+                        POINTS * BATCH
+                    )
+                else:
+                    loss = objective(engine, a, b, target, i)
                 loss.backward()
                 if not torch.isfinite(loss) or not torch.isfinite(delta.grad).all():
                     raise ValueError("Invalid distillation gradient")
@@ -307,11 +312,11 @@ def decoded(engine, g, path, drops, original):
         yield
 
 
-def contexts(n, cfg, drops):
+def contexts(n, cfg, drops, *, encode=prompts):
     import card_focus
 
     with card_focus.deployed(t.b.SOURCE) as (engine, g):
-        qs = prompts(engine.tok)
+        qs = encode(engine.tok)
         src = t.path(pg.base(n))
         if checksum(src) != cfg["cut"]:
             raise ValueError("Different source")
@@ -320,7 +325,7 @@ def contexts(n, cfg, drops):
     return qs, work
 
 
-def experiment(engine, g, n, cfg, qs, work, targets, drops):
+def experiment(engine, g, n, cfg, qs, work, targets, drops, *, objectives=None):
     import torch
 
     src = t.path(pg.base(n))
@@ -328,8 +333,15 @@ def experiment(engine, g, n, cfg, qs, work, targets, drops):
     with decoded(engine, g, src, drops, True):
         with torch.no_grad():
             before = evaluate(engine, qs, work, targets)
-        for key, arm in zip(keys(n), ARMS, strict=True):
-            delta, losses = train(engine, qs[:FIT], work[:FIT], targets[arm][:FIT])
+        jobs = (
+            [(k, arm, None) for k, arm in zip(keys(n), ARMS, strict=True)]
+            if objectives is None
+            else [(k, "guide", f) for k, f in objectives.items()]
+        )
+        for key, arm, objective in jobs:
+            delta, losses = train(
+                engine, qs[:FIT], work[:FIT], targets[arm][:FIT], objective=objective
+            )
             gains = [(1 + v[:, None]).expand(-1, n) for v in delta]
             with torch.no_grad():
                 with intervention(engine, delta.to("cuda")):
@@ -379,13 +391,14 @@ def run(n):
     checked(keys(n)[0])
 
 
-def verify(n, doc, cfg):
+def verify(n, doc, cfg, *, files_expected=None, hold=HOLD):
     data = doc["data"]
     if (
         doc["config"] != cfg
         or doc["digest"] != digest(data)
-        or set(data["edits"]) != set(keys(n))
-        or len(data["lengths"]) != FIT + HOLD
+        or set(data["edits"])
+        != set(keys(n) if files_expected is None else files_expected)
+        or len(data["lengths"]) != FIT + hold
         or any(type(v) is not int or not 0 <= v <= CAP for v in data["lengths"])
     ):
         raise ValueError("Different writer experiment")
@@ -410,7 +423,7 @@ def verify(n, doc, cfg):
             or result[2] != data["baseline"][2]
             or min(result[2]) <= 0
             or any(
-                len(v) != HOLD // 2 or not all(0 <= x < math.inf for x in v)
+                len(v) != hold // 2 or not all(0 <= x < math.inf for x in v)
                 for v in result
             )
         ):
