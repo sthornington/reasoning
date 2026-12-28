@@ -298,6 +298,7 @@ def order_followups(early_layouts, trimmed):
     import work_relearn
     import work_repeat
     import work_switch
+    import writer_distill
 
     def reserve(roles):
         return live.trials((key, "reserve") for key in roles)
@@ -695,6 +696,13 @@ def order_followups(early_layouts, trimmed):
                         for key in changed:
                             yield independent.pop("independent-direct-" + key)
 
+                    def writers(n):
+                        files = writer_distill.keys(n)
+                        yield writer_distill.job(n)
+                        yield from state_tools.jobs("direct", files)
+                        for key in files:
+                            yield independent.pop("independent-direct-" + key)
+
                     yield from physical_cut(24)
                     # Measure the same fresh pairs on both baselines before any repairs.
                     yield from work_repeat.trials(anchors)
@@ -725,17 +733,22 @@ def order_followups(early_layouts, trimmed):
                     yield width_transfer.job("student")
                     yield from scales
                     yield work_cross.job("student", 2)
+                    yield from writers(24)
                     yield width_transfer.job("middle")
+                    written = iter(layer_reserve.jobs(writer_distill.keys(24)))
+                    yield next(written)
                     # Measure stopping effects on each checkpoint before its repairs.
                     middle_generation = iter(stream_reason.jobs("middle"))
                     yield next(middle_generation)
                     yield next(middle_generation)
                     yield work_cross.job("middle", 1)
+                    yield from written
                     yield width_transfer.job("dense")
                     # Replicate scale fits after the 2.69B files face autonomous tests.
                     yield from physical_cut(14)
                     yield work_cross.job("middle", 2)
                     yield from rescale(14)
+                    yield from writers(14)
                     yield from native_generation
                     yield from deadlines
                     yield from work_repeat.trials(paired_stream.FILES)
@@ -754,6 +767,7 @@ def order_followups(early_layouts, trimmed):
                     yield from layer_reserve.jobs(folded)
                     yield from layer_reserve.jobs(trajectory_cut.keys(14))
                     yield from layer_reserve.jobs(packed_gain.keys(14))
+                    yield from layer_reserve.jobs(writer_distill.keys(14))
                     yield trajectory_prompt.job(14)
                     yield from dense_generation
                     yield from stream_stop.jobs("dense")
