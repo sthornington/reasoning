@@ -224,6 +224,21 @@ def head_to_head(reference, cut, selected, quiet):
     ]
 
 
+def usage(doc):
+    records = [entry for _, items in doc["calls"] for entry in items]
+    if [n for n, _ in records] != [r["length"] for r in doc["rows"]]:
+        raise ValueError("Call lengths and answer lengths disagree")
+    states = [s for _, s in records]
+    counts = [states.count(s) for s in ("closed", "early", "limit")]
+    if "native" in states:
+        if len(set(states)) != 1:
+            raise ValueError("Mixed generation rules")
+        counts = ["–"] * 3
+    elif sum(counts) != len(records):
+        raise ValueError("Unknown stopping state")
+    return [sum(n for n, _ in records), *counts, sum(r["done"] for r in doc["rows"])]
+
+
 def report():
     from followups import row
 
@@ -231,7 +246,7 @@ def report():
         return []
     reference = checked("teacher")[1]
     totals, linked, detail, recovery = [], [], [], []
-    comparisons = []
+    comparisons, budgets = [], []
     intact = checked(z.t.INTACT)[1] if marker(z.t.INTACT).exists() else None
     for k in FILES:
         if not marker(k).exists():
@@ -258,6 +273,7 @@ def report():
             raise ValueError("Incorrect behavioral comparison")
         seconds = sum(time for time, _ in doc["calls"])
         buffers = sum(doc["buffers"].values())
+        budgets.append(row(label, *usage(doc)))
         totals.append(
             row(
                 label,
@@ -329,6 +345,12 @@ def report():
         "| File | Singles /64 | Pairs /32 | Kept | Missed | Gained | Lost | Buffers MiB | Seconds |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *totals,
+        "",
+        "Charged tokens sum the output budget used on all 64 questions, including any inserted closing tokens. Closed means the student ended its own work field. Early means it stopped without closing. Limit means work reached the 741-token cap. Both early stops and capped responses receive a forced close and up to 24 final tokens. Finished includes completed wrong answers. The teacher uses its native stopping rule and a different tokenizer.",
+        "",
+        "| File | Charged tokens | Closed | Early | Limit | Finished /64 |",
+        "|---|---:|---:|---:|---:|---:|",
+        *budgets,
         "",
         "| File | Skill | Teacher /8 | Solved /8 | Kept | Lost |",
         "|---|---|---:|---:|---:|---:|",

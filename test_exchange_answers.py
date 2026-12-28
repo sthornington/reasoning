@@ -74,6 +74,19 @@ class Answers(unittest.TestCase):
                         order["exchange-answer-" + a.arms(n)[0]], order[name]
                     )
 
+    def test_call_budget_excludes_mismatched_stopping_rules(self):
+        data = {
+            "rows": [{"length": 22, "done": True}, {"length": 768, "done": False}],
+            "calls": [(1.0, [(22, "early"), (768, "limit")])],
+        }
+        self.assertEqual(a.usage(data), [790, 0, 1, 1, 1])
+        data["calls"] = [(1.0, [(22, "native"), (768, "native")])]
+        self.assertEqual(a.usage(data), [790, "–", "–", "–", 1])
+        data["calls"] = [(1.0, [(22, "native"), (768, "limit")])]
+        self.assertRaises(ValueError, a.usage, data)
+        data["rows"][0]["length"] = 21
+        self.assertRaises(ValueError, a.usage, data)
+
     def test_teacher_gains_from_distinct_origins(self):
         def hits(*indices):
             return [i in indices for i in range(32)]

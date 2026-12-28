@@ -13,6 +13,8 @@ We can find layers that affect the same decision in two related students. A new 
 | [Guide used to choose channels](reports/cognition.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) | Two guided versions of the same compressed student learned to separate conflicting from sufficient evidence more strongly at the first token. | Both completed fewer independent searches. Both started from the same student and shared the tool demonstrations. |
 | [Fitting tool commands after switching guides](INQUIRY.md#does-the-model-need-to-learn-every-token-of-the-command) | Training every command token increased short searches from 8 to 13 with 14B guidance and from 8 to 19 with 8B guidance. Five newly solved searches were the same. | Only one of those five was a short-budget teacher success. The two edits lost one and five previous searches respectively. |
 | [Choosing four layers after changing width](INQUIRY.md#did-layer-selection-repeat-at-208b) | With fresh questions, the selected layers reduced aggregate error in the internal response at both widths. The full refit made that error worse at the narrower width. | The selected layers had no overlap. At 2.08B the selection still completed zero short searches. Both cuts have the same parent. |
+| [Testing the repairs on the same questions](INQUIRY.md#which-teacher-decisions-survived-the-repair) | The selected 2.69B repair regained three of the exact teacher successes that compression had lost. | It also lost three others, leaving eight of 31. The quiet control kept 11. The intact student had retained 26. |
+| [Changing the skills used for selection](INQUIRY.md#how-sensitive-are-the-layer-choices-to-the-skill) | At both widths individual choices usually beat controls on new questions from familiar skills. | The ranking reversed in an exploratory comparison that omitted the target skill and used fewer examples. |
 
 ### Did refitting the remaining weights help the deployed model?
 
@@ -119,6 +121,40 @@ The [rankings of the 26 layers](reports/cognition.md#can-paired-activation-excha
 
 One layer deserves a separate test. At 2.08B, layer 13 had a slightly negative discovery score but ranked first in its depth range. We kept it under the original rule. On replication its individual correction reached 1.47546 error, close to 1.47300 for all four together. We spotted this after looking at the data. The individual test used an activation intervention and has yet to establish what a file with only that edit can do.
 
+### Which teacher decisions survived the repair?
+
+**The selected repair at 2.69B regained three teacher successes and lost three others.** The [test](reports/cognition.md#does-a-better-response-to-the-premise-predict-which-answers-survive) used the exact same 32 pairs as the internal replication. We scored a pair only if the model answered both versions correctly within 768 tokens each. The teacher and student use different stopping rules. Each student sees the same prompt tokens used in its activation test. No teacher answers enter selection or generation.
+
+| File | Correct /64 | Both correct /32 | Teacher successes kept /31 | Gained over cut | Lost from cut |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 63 | 31 | 31 | – | – |
+| 3.22B intact | 59 | 27 | 26 | – | – |
+| 2.69B cut | 24 | 8 | 8 | – | – |
+| 2.69B chosen four | 28 | 8 | 8 | 3 | 3 |
+| 2.69B quiet four | 33 | 11 | 11 | 4 | 1 |
+| 2.08B cut | 7 | 0 | 0 | – | – |
+| 2.08B chosen four | 4 | 0 | 0 | 0 | 0 |
+| 2.08B quiet four | 7 | 0 | 0 | 0 | 0 |
+
+The intact student solved the one pair the teacher missed. Compression cost 19 of its 26 teacher matches and gained one teacher success the intact student had missed. The four selected edits recovered three of those 19. The edits cost one ordering and two grid decisions. The descriptive 95% interval for the net change against the cut runs from −4 to +5 pairs.
+
+For the selected edit all six changed teacher decisions followed the predicted direction. On the 19 teacher successes where internal error fell, the student recovered 3 of 16 prior misses and kept all 3 previous successes. On the remaining 12 it recovered none of 7 misses and lost 3 of 5 successes. The denominators are small. A predictor of where an edit will cause damage could help us reject edits before deployment, even when average error improves.
+
+**The prediction that the chosen layers would retain more teacher decisions than the quiet control failed at 2.69B.** The quiet edit raised average internal error and still regained four of the 19 matches that compression had lost. It lost one other match. Both edits kept six of the same teacher successes, including just one shared recovery. The chosen edit alone kept two, and the quiet edit alone kept five. The difference of −3 pairs has a descriptive interval from −8 to +2. We cannot conclude that choosing quiet layers is generally better.
+
+**At 2.08B even the direction of the internal change gave little guidance.** The chosen four reduced error on 24 of the 31 teacher successes. The model recovered none. The cut stopped early on 58 questions. The edit reduced that count to eight but hit the work limit on 47. Across the 64 questions it used 36,186 tokens of budget against 4,921 for the cut, including inserted closing tokens. Correct individual answers fell from seven to four. With no complete pairs in either model, the data tell us nothing about how well an edit protects successes at this width.
+
+### How sensitive are the layer choices to the skill?
+
+We repeated the search after [leaving each skill out](reports/cognition.md#can-three-skills-predict-which-layers-help-a-fourth). Only seven of 16 choices at 2.69B and eight at 2.08B stayed the same. The table counts how often the chosen layer beat the quiet layer at the same depth on internal error. Each comparison uses a single intervention. The four skills and four depth ranges give 16 dependent comparisons per width.
+
+| Selection and test | 2.69B wins /16 | 2.08B wins /16 |
+|---|---:|---:|
+| All skills in selection, new questions | 12 | 11 |
+| Omit the target skill, test that skill | 3 | 6 |
+
+This contrast is exploratory. The first row uses 16 pairs for selection and eight per skill for testing. The second uses 12 for selection and four per skill for testing. We [specified an equal-count comparison](ACTIVATIONS.md#does-layer-selection-depend-on-seeing-the-target-skill) on two further panels. The [separate checkpoint study](ACTIVATIONS.md#does-the-activation-exchange-rule-transfer-to-separately-trained-students) repeats the search at native depths of 26, 34 and 40 layers within the same model family.
+
 ### Does the model need to learn every token of the command?
 
 **In the 14B-guided file both fits learned the same 23 commands out of 48 on a separate check set.** The [experiment](reports/cognition.md#can-teaching-each-command-token-protect-complete-decisions) changes scales only in the last feed-forward output. At each position we ask for the expected token to beat its strongest competitor. The control does this at the first token only and protects the original preferences at the remaining positions. Both fits use three rounds of edits with quantization after each round.
@@ -128,6 +164,8 @@ Training every token gave 42 complete commands on the training set against 38 wh
 **The tie repeated after changing the guide from 14B to 8B.** On the same check set the 8B-guided file went from 12 to 26 commands out of 48 under both edits. Those two edits agreed on 21 successes. Training every token gained 16 and lost two. Training the opening gained 17 and lost three. All three 8B-guided files kept the same six correct answers and one complete pair on the reasoning check with supplied prefixes.
 
 Across guides, each method fixed five commands that both starting files missed. Three fixes were common to all four edits. All three called for a web measurement. All four edits also lost the same previously correct answer with both records present. These are check questions from a familiar task. Both guides use the same underlying student and tool demonstrations.
+
+**The tie broke on the local 2.69B cut.** On the 48 check commands the starting file completed seven. Training every token reached ten. Training the opening reached 16, including all ten successes from the other edit. This tests command production on supplied prefixes. The independent search test requires the model to choose and carry out the search itself.
 
 The two starting files had identical weights in the edited projection. The measured weight changes were more similar when we changed the training target within one file than when we changed guides. The table compares the actual differences from the original projection after reloading. A cosine of one means the same direction. Reproduce with `./torch-run scale_geometry.py --commands`.
 
@@ -147,8 +185,13 @@ The two starting files had identical weights in the edited projection. The measu
 | 8B-guided source | 8 | 7 | 0 | 1 | 0 | 0 |
 | 8B every token | 19 | 6 | 3 | 2 | 5 | 1 |
 | 8B opening only | 15 | 5 | 2 | 7 | 5 | 1 |
+| Local cut | 1 | 0 | 0 | 8 | 0 | 0 |
+| Local every token | 2 | 1 | 0 | 10 | 0 | 1 |
+| Local opening only | 5 | 2 | 0 | 10 | 0 | 3 |
 
-**All four edits completed more searches.** At 14B guidance, eleven of the 13 completed searches were the same between fits. With 8B guidance, the every-token fit came within one search of the teacher's total, but matched just six of the teacher's 20 successes. The original file matched seven. Under the short limit none of the four edits solved any of the teacher's five complete comparison pairs.
+**All six edits completed more searches.** At 14B guidance, eleven of the 13 completed searches were the same between fits. With 8B guidance, the every-token fit came within one search of the teacher's total, but matched just six of the teacher's 20 successes. The original file matched seven. Under the short limit none of the six edits solved any of the teacher's five complete comparison pairs.
+
+On the local cut both edits kept the one previous search success. Training the opening gained four more and lost three previously correct reading decisions. Training every token gained one more search and lost one reading decision. Both reached ten correct reading decisions overall. These local edits change scales inside the existing file and save no additional bytes.
 
 Training every token gained the same five independent searches across guides. Training the opening gained four in common. Only three searches were new successes for all four edits. All three supplied the card, required a web lookup and asked whether the measurement was **less than** the cutoff. Across all four edits there was one shared improvement on both directions of a comparison. No new reading success repeated across guides with either fit. Each file still occupies 1,572,387,744 bytes. We are [changing the cutoff](ACTIVATIONS.md#does-the-verdict-follow-the-numerical-cutoff) while keeping the measurement fixed to test whether these gains depend on the comparison wording.
 
