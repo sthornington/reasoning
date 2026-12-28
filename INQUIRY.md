@@ -1,6 +1,16 @@
 # Can the student conserve reasoning and tool use?
 
-On the original test, a targeted change to the 3.22B student's tool adapter recovered 27 of the 37 reasoning pairs lost during tool training. Weakening the adapter recovered 15 and rotating the change recovered five. The targeted repair kept 47 of the 120B teacher's 95 reasoning pairs and 13 of its 24 game wins. It also lost tool completions.
+We can find layers that affect the same decision in two related students. The weight repair improved reasoning from 29 to 49 pairs at 3.22B. Applying the same fitting rule at 2.69B reduced the score from 22 to 14. Both students lost tool completions. The 120B teacher solved 95 of 112 pairs.
+
+## What can we repeat across students and teachers?
+
+**We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** Both students in this test descend from the same Ministral checkpoint. Changing teachers has been tested separately in answer training.
+
+| Test | What repeated | What remains uncertain |
+|---|---|---|
+| [Find layers sensitive to where the relevant card appears](reports/cognition.md#does-the-same-site-selection-reduce-the-size-of-the-order-effect-at-both-widths) | Swapping activations at four selected layers reduced the absolute order bias for 12 of 12 exhibits at 3.22B and 11 of 12 at 2.69B. The random layers reduced it for one and two exhibits respectively. | We examined magnitude after seeing the bias reverse direction at the smaller width. We [froze a second test](ACTIVATIONS.md#do-the-same-layer-selection-rules-reduce-sensitivity-to-card-order-at-both-widths) that also transfers the layer numbers. |
+| [Train the weights at those sites](reports/cognition.md#can-a-card-order-intervention-guide-the-weight-edit) | The selection rule chose layers 17, 20, 22 and 24 at 3.22B and 11, 16, 20 and 22 at 2.69B. | Training there increased average absolute order bias from 5.08 to 5.77 at 3.22B and reduced it from 0.57 to 0.46 at 2.69B. Even a small bias can mean two wrong decisions. |
+| [Change teachers for short-answer training](reports/transfer.md#does-a-larger-teacher-yield-a-better-student) | On the same 1,534 training problems, the 120B teacher's student beat the 14B teacher's student by 9.6 and 9.5 percentage points across two seeds on 768 test questions. | The teachers also differed in architecture, training and precision. This comparison used a different learning method. We have yet to change teachers for the activation repair. |
 
 ## Did the reasoning gain repeat on fresh questions?
 
@@ -13,18 +23,23 @@ On the original test, a targeted change to the 3.22B student's tool adapter reco
 
 The repair kept 12 of the original 13 pairs and added 13. The net gain was 12 pairs, with a descriptive 95% interval from six to 18 more pairs when resampling within task families. Six families improved. Both files missed every logic pair. The repair kept only three of the original six game wins and added four. The model and adapter together occupied 1,863,285,344 bytes in both cases. Mean tokens exclude games. Batched time includes games and excludes startup.
 
-The [matched controls](INQUIRY.md#could-we-simply-weaken-the-tool-adapter) compare changes of the same size on the original questions. The [lookup experiment](INQUIRY.md#does-the-student-still-notice-the-wrong-measurement) tests why removing channels changed the decision to search.
+The [matched controls](INQUIRY.md#could-we-simply-weaken-the-tool-adapter) compare changes of the same size on the original questions. A [fixed-length experiment](ACTIVATIONS.md#does-the-repair-improve-reasoning-at-the-same-work-length) gives each version the same 96 or 320 tokens of work to read. This separates changes in how a student writes its work from changes in how it turns that work into an answer.
 
 ## Does the repair transfer to another student?
 
-**Transferring the learned weights failed at 2.69B.** We gathered the same surviving columns from the 3.22B tool adapter and its repair. Both ran on the physically narrower base. On the [original panel](reports/cognition.md#did-the-repair-recover-the-same-reasoning-problems-the-tool-update-lost) the transfer kept ten of 22 previously solved pairs and added eleven. All twelve lost pairs were teacher successes. Ordering fell from 11 of 16 pairs to two, while evidence comparisons rose from five to 13. Both narrow files missed all 24 games.
+**Both ways of reusing the repair failed at 2.69B.** We first copied the surviving columns of the 3.22B tool adapter and repair. Then we [repeated the fitting rule](ACTIVATIONS.md#can-we-learn-the-repair-again-from-a-different-student) using the narrower student's own tool adapter and activations. Both methods used the same 120B demonstrations. Each comparison starts from its own adapter. The two narrow starting files solved 22 pairs each, with 20 in common.
 
 | Student | Pairs before /112 | Pairs after /112 | Games before /24 | Games after /24 | Independent strict tools before /120 | After /120 |
 |---|---:|---:|---:|---:|---:|---:|
 | 3.22B, repair fitted at this width | 29 | 49 | 8 | 13 | 39 | 35 |
 | 2.69B, transferred columns | 22 | 21 | 0 | 0 | 41 | 34 |
+| 2.69B, repair fitted at this width | 22 | 14 | 0 | 0 | 44 | 36 |
 
-The [procedure for a second student](ACTIVATIONS.md#can-we-learn-the-repair-again-from-a-different-student) starts from its own tool adapter, maps its own activation sites and estimates its own correction. The target is to repeat the effect using the same fitting rule and independent measurements. This comparison holds the 120B teacher and the task families fixed. Even a successful result would leave a change of teacher or architecture untested.
+**The two narrow repairs [lost 11 of the same pairs](reports/cognition.md#do-the-two-narrow-repairs-lose-the-same-problems).** Nine tested ordering and two tested grid navigation. The teacher solved all eleven. On six of them both repaired files closed their own work normally on both questions. Those six losses occurred without hitting the token limit or emitting an end-of-sequence token in place of a closing marker.
+
+On the [original panel](reports/cognition.md#did-the-repair-recover-the-same-reasoning-problems-the-tool-update-lost) the wide repair recovered 27 of 37 pairs lost during tool training. It kept 47 of the teacher's 95 pairs and 13 of its 24 game wins. The locally fitted narrow repair kept four of its own adapter's 22 pairs and added ten. It kept just 13 teacher pairs. Average generation rose from 32 to 243 tokens per question. Each narrow base plus adapter occupied 1,576,225,376 bytes, with 3,412 MiB of reported GPU buffers at twelve slots.
+
+On the first catalog the local repair increased grounded answers from 19 to 24 out of 72. Ten of those 24 took unnecessary calls. Strict completions fell from 15 to 14. On the independent catalog it lost nine strict successes and gained one. Supplying the evidence directly reduced the need to search, yet correct reading decisions also fell from 17 to 14 out of 24. The rotation control kept 41 of 44 strict completions, added one and passed 18 reading controls.
 
 ## What happened in the smaller arithmetic model?
 

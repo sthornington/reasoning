@@ -1611,3 +1611,25 @@ Keep two transfer questions separate. Gathering the 3.22B adapter's surviving co
 4. Use both catalogs, reading controls, both reasoning panels and games. Count each recovered and lost pair against this student's own tool adapter. Compare with the unadapted narrow model and the 120B teacher as separate references. A raw gain matching the scalar or rotation control leaves the mechanism unresolved. A gain that costs tool or game performance fails the conservation objective.
 
 This tests two widths of one model family using the same teacher. The smaller base shares model ancestry with the larger one. A transfer claim across architectures or teachers needs those factors varied separately.
+
+## Does the repair improve reasoning at the same work length?
+
+The intact repair used 391 tokens per question against 137 before repair on the second reasoning panel. To separate writing useful work from using that work to answer, freeze the 112 questions and repeat the following crossover independently at 3.22B and 2.69B. Use the tool adapter learned at each width and the corresponding repair. No teacher predictions enter generation.
+
+1. Each writer produces a single greedy continuation of 320 tokens per problem. Block the end-of-sequence token and the token that would close its work. Take prefixes of 96 and 320 tokens. Also test an immediate close with no work.
+2. Give each reader exactly the same question, prefix and standard closing sequence. Reload each file and check the input digests across readers. Allow 24 tokens for the answer. Check both members of each pair. Discard the working tokens after the run.
+3. Compare writers with the reader fixed, then readers with the writer fixed. A gain confined to one reader could depend on how that reader interprets the work. Compare the two files using their own work as a separate test. Use the original paired resampling within families. Require a positive effect at both work lengths and widths before describing a consistent gain at matched lengths.
+
+This controls length by intervening on stopping. It may interrupt useful work or prolong repetition. Report the number of prompts where at least half the four-token windows repeat. The unrestricted tests remain the measure of deployable performance.
+
+## Do the same layer selection rules reduce sensitivity to card order at both widths?
+
+The signed order effect changed direction in the first test catalog at 2.69B. After inspecting that result we measured the magnitude separately for each comparison before averaging over the two inequalities. This prevents opposite effects from canceling. Treat that first result as exploratory. Freeze the analysis before measuring the same effect on the independent catalog. These exhibits have been used for tool evaluation. The counterfactual order comparisons here are new.
+
+Use the original adapter at each width before training on card order. Hold the wording, card contents, correct measurement and query fixed. Move the matching card from first to last. Exchange the final input to the feed-forward down projection across the matched prompts at all four layers simultaneously in the same forward pass. Run the following comparisons without any new site selection.
+
+- Compare each student's four training-selected layers against no intervention, the original four random layers and the four quiet layers. Require a lower mean absolute order gap than all three controls in both widths to call the directional result repeated. Count exhibits that improved, averaging the two inequalities within each exhibit.
+- Transfer just the four layer numbers selected at the other width. Separately compare the local choice with eight additional seeded sets of four random layers. Report how often the local choice beats their mean absolute gaps. The layer sets can overlap.
+- With all exchanges disabled, evaluate the same order effect after loading the actual refit at selected layers and the refit at random layers. Check that both adapters and the base replay after removing the interventions. Report these changes separately from the activation exchanges.
+
+The gap is the magnitude of the difference between two log odds of starting an answer versus a measurement lookup. A small gap can reflect two equally wrong choices. The full tool trajectories and the reasoning tests determine whether an edit helped.

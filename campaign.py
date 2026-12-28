@@ -234,6 +234,7 @@ def order_followups(early_layouts, trimmed):
     import norm_transfer as gains
     import omission_map
     import order_play
+    import order_repeat
     import position_choice
     import projection_fit
     import projection_fold
@@ -257,6 +258,7 @@ def order_followups(early_layouts, trimmed):
     import verdict_fit
     import verdict_language
     import verdict_map
+    import work_budget
     import work_delta
     import work_mask
     import work_orientation
@@ -542,8 +544,12 @@ def order_followups(early_layouts, trimmed):
                     yield from state_tools.jobs("direct", local)
                     for key in local:
                         yield independent.pop("independent-direct-" + key)
+                    # The first panel already has its teacher reference.
+                    yield from layer_reserve.jobs(local[:2])
                     yield from work_repeat.trials(("teacher",))
-                    yield from layer_reserve.jobs(local)
+                    yield from order_repeat.jobs()
+                    yield from layer_reserve.jobs(local[2:])
+                    yield from work_budget.jobs()
                     yield from state_transfer.trials(state_transfer.WORK[:2])
                     for key in gate_export.FILES:
                         yield independent.pop("independent-direct-" + key)

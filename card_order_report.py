@@ -36,6 +36,7 @@ def changes(data):
 
 
 def report(teacher, available):
+    import order_repeat
     import work_orientation
     import work_preserve
     import work_relearn
@@ -108,6 +109,7 @@ def report(teacher, available):
             )
     return (
         [*lines, ""]
+        + order_repeat.report(records)
         + export_table()
         + decisions(teacher, available)
         + work_preserve.report()

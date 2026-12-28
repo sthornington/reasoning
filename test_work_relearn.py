@@ -12,6 +12,19 @@ import work_repeat
 
 
 class Relearning(unittest.TestCase):
+    def test_closure_requires_both_variants(self):
+        record = {
+            "rows": [{"uid": k} for k in ("first-a", "first-b", "last-a", "last-b")],
+            "calls": [
+                [1, [[7, "early"], [6, "closed"], [9, "closed"]]],
+                [2, [[7, "closed"], [6, "limit"]]],
+            ],
+        }
+        self.assertEqual(r.closed_pairs(record), {"last"})
+        record["rows"].reverse()
+        record["rows"][0]["uid"] = "other-b"
+        self.assertRaises(ValueError, r.closed_pairs, record)
+
     def test_sizes_and_originals(self):
         gen = torch.Generator().manual_seed(144)
         for width, rank in ((384, 3), (512, 8)):

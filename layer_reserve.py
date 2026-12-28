@@ -362,9 +362,18 @@ def report():
     for k in stats:
         lines.append(row(FILES[k], *completion(read(marker(k)))))
     import lift_report
+    import work_budget
+    import work_relearn
     import work_repeat
 
-    return [*lines, "", *lift_report.reasoning(stats), *work_repeat.report()]
+    return [
+        *lines,
+        "",
+        *lift_report.reasoning(stats),
+        *work_relearn.shared_losses(stats),
+        *work_repeat.report(),
+        *work_budget.report(),
+    ]
 
 
 def run(k):

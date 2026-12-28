@@ -185,6 +185,54 @@ def report():
     return [*lines, ""]
 
 
+def closed_pairs(record):
+    """Identify pairs where the student closed its own work on both variants."""
+    rows = record["rows"]
+    states = [state for _, batch in record["calls"] for _, state in batch][: len(rows)]
+    closed = set()
+    for i, (x, y) in enumerate(zip(rows[::2], rows[1::2], strict=True)):
+        key = x["uid"].rsplit("-", 1)[0]
+        if key != y["uid"].rsplit("-", 1)[0] or len(states) != len(rows):
+            raise ValueError("Unpaired response")
+        if states[2 * i : 2 * i + 2] == ["closed", "closed"]:
+            closed.add(key)
+    return closed
+
+
+def shared_losses(stats):
+    import layer_reserve as z
+
+    parents = (o.PARENTS["cut"], PARENT)
+    repairs = (o.TARGETS["cut"], FULL)
+    if not all(k in stats for k in (*parents, *repairs, "teacher")):
+        return []
+    shared = set.intersection(*(stats[k][0] for k in parents))
+    lost = shared - set.union(*(stats[k][0] for k in repairs))
+    closed = set.intersection(*(closed_pairs(read(z.marker(k))) for k in repairs))
+    lines = [
+        "### Do the two narrow repairs lose the same problems?",
+        "",
+        "Both parents must solve the same pair before the two repairs. A shared loss requires both repairs to fail that pair. Closed counts shared losses where both repaired files closed their own work on both questions. This excludes premature end tokens and the deadline controller as necessary explanations for those losses.",
+        "",
+        "| Family | Both parents correct | Both lost | Teacher among losses | Closed |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    teacher, _, groups, *_ = stats["teacher"]
+    for label, group in [*groups.items(), ("All", shared)]:
+        ids = set(group) & shared
+        misses = ids & lost
+        lines.append(
+            row(
+                label,
+                len(ids),
+                len(misses),
+                len(misses & teacher),
+                len(misses & closed),
+            )
+        )
+    return [*lines, ""]
+
+
 def job():
     from campaign import Work
 

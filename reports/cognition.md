@@ -5565,6 +5565,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, reverse signal | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 69.5 |
 | 1.71B, digit mean | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 286.5 |
 | Intact, both orders | 29 | 67 | 7 | 8 | 16 | 0 | 3,694.36 | 127.1 |
+| Cut, both orders | 22 | 73 | 9 | 0 | 24 | 0 | 3,411.53 | 34.4 |
 | Refit then cut, both orders | 22 | 73 | 10 | 0 | 24 | 0 | 3,411.53 | 36.8 |
 | Intact, work difference | 49 | 48 | 3 | 13 | 11 | 0 | 3,694.36 | 360.5 |
 | Intact, half difference | 43 | 53 | 5 | 8 | 16 | 0 | 3,694.36 | 259.4 |
@@ -5572,6 +5573,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Intact, scaled down | 38 | 57 | 5 | 11 | 13 | 0 | 3,694.36 | 222.8 |
 | Intact, rotated change | 28 | 67 | 6 | 8 | 16 | 0 | 3,694.36 | 163.7 |
 | Cut, work difference | 21 | 74 | 8 | 0 | 24 | 0 | 3,411.53 | 126.8 |
+| Cut, locally fitted repair | 14 | 82 | 11 | 0 | 24 | 0 | 3,411.53 | 300.9 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5601,6 +5603,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, reverse signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, digit mean | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | Intact, both orders | 5 | 7 | 8 | 8 | 0 | 0 | 1 |
+| Cut, both orders | 0 | 10 | 6 | 6 | 0 | 0 | 0 |
 | Refit then cut, both orders | 0 | 11 | 6 | 5 | 0 | 0 | 0 |
 | Intact, work difference | 11 | 9 | 15 | 10 | 0 | 1 | 3 |
 | Intact, half difference | 10 | 7 | 16 | 8 | 0 | 1 | 1 |
@@ -5608,6 +5611,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Intact, scaled down | 7 | 7 | 15 | 9 | 0 | 0 | 0 |
 | Intact, rotated change | 4 | 6 | 10 | 8 | 0 | 0 | 0 |
 | Cut, work difference | 0 | 2 | 5 | 13 | 0 | 0 | 1 |
+| Cut, locally fitted repair | 1 | 0 | 4 | 6 | 1 | 0 | 2 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5640,6 +5644,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B, reverse signal | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, digit mean | 0/47 | 1/34 | 14 | 0 |
 | Intact, both orders | 17/47 | 4/34 | 7 | 1 |
+| Cut, both orders | 12/47 | 5/34 | 9 | 0 |
 | Refit then cut, both orders | 14/47 | 4/34 | 10 | 0 |
 | Intact, work difference | 32/47 | 4/34 | 3 | 2 |
 | Intact, half difference | 28/47 | 5/34 | 5 | 1 |
@@ -5647,6 +5652,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | Intact, scaled down | 25/47 | 4/34 | 5 | 0 |
 | Intact, rotated change | 17/47 | 3/34 | 6 | 0 |
 | Cut, work difference | 11/47 | 4/34 | 8 | 0 |
+| Cut, locally fitted repair | 7/47 | 3/34 | 11 | 1 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5680,6 +5686,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B, reverse signal | 18 | 68.8 | 155 | 13 | 56 | 0 |
 | 1.71B, digit mean | 25 | 320.0 | 90 | 85 | 49 | 51 |
 | Intact, both orders | 75 | 117.4 | 205 | 18 | 1 | 0 |
+| Cut, both orders | 62 | 32.0 | 222 | 2 | 0 | 0 |
 | Refit then cut, both orders | 61 | 35.4 | 218 | 2 | 4 | 0 |
 | Intact, work difference | 112 | 372.0 | 162 | 62 | 0 | 1 |
 | Intact, half difference | 108 | 231.8 | 180 | 41 | 3 | 0 |
@@ -5687,6 +5694,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Intact, scaled down | 99 | 182.0 | 197 | 24 | 3 | 0 |
 | Intact, rotated change | 75 | 135.9 | 191 | 23 | 10 | 0 |
 | Cut, work difference | 54 | 81.2 | 131 | 10 | 83 | 0 |
+| Cut, locally fitted repair | 52 | 242.7 | 102 | 41 | 81 | 0 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5706,6 +5714,8 @@ The files use the same 768-token policy with the same adapter active throughout,
 | Cut, random sites | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Intact, both orders | Pairs /112 | 29 | 28 | 67 | 37 | 5 | 0 |
 | Intact, both orders | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
+| Cut, both orders | Pairs /112 | 22 | 22 | 73 | 45 | 6 | 0 |
+| Cut, both orders | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Refit then cut, both orders | Pairs /112 | 22 | 22 | 73 | 44 | 5 | 0 |
 | Refit then cut, both orders | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Intact, work difference | Pairs /112 | 49 | 47 | 48 | 16 | 4 | 0 |
@@ -5720,6 +5730,8 @@ The files use the same 768-token policy with the same adapter active throughout,
 | Intact, rotated change | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
 | Cut, work difference | Pairs /112 | 21 | 21 | 74 | 45 | 5 | 0 |
 | Cut, work difference | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
+| Cut, locally fitted repair | Pairs /112 | 14 | 13 | 82 | 51 | 4 | 0 |
+| Cut, locally fitted repair | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 
 ### Did the tool update end reasoning too soon?
 
@@ -5770,6 +5782,23 @@ Compare each repair to its own tool adapter trained on both card orders at selec
 | Intact, rotated change | Games /24 | 12 | 3 | 3 | 0 | 3 | 3 | 8 |
 | Cut, work difference | Pairs /112 | 10 | 3 | 3 | 8 | 12 | 12 | 21 |
 | Cut, work difference | Games /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cut, locally fitted repair | Pairs /112 | 9 | 3 | 3 | 7 | 18 | 18 | 14 |
+| Cut, locally fitted repair | Games /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Do the two narrow repairs lose the same problems?
+
+Both parents must solve the same pair before the two repairs. A shared loss requires both repairs to fail that pair. Closed counts shared losses where both repaired files closed their own work on both questions. This excludes premature end tokens and the deadline controller as necessary explanations for those losses.
+
+| Family | Both parents correct | Both lost | Teacher among losses | Closed |
+|---|---:|---:|---:|---:|
+| balance | 0 | 0 | 0 | 0 |
+| order | 10 | 9 | 9 | 5 |
+| grid | 6 | 2 | 2 | 1 |
+| evidence | 4 | 0 | 0 | 0 |
+| logic | 0 | 0 | 0 | 0 |
+| riddle | 0 | 0 | 0 | 0 |
+| rule | 0 | 0 | 0 | 0 |
+| All | 20 | 11 | 11 | 6 |
 
 ### Does the signed repair generalize to new reasoning pairs and games?
 
@@ -5881,6 +5910,7 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Intact, both orders | 44 | 18 | 5 | 17 | 15 | 0 | 3,694.36 | 10.07 |
 | Intact, last only | 27 | 13 | 3 | 17 | 19 | 0 | 3,694.36 | 9.01 |
 | Intact, both orders at random sites | 44 | 29 | 8 | 18 | 14 | 0 | 3,694.36 | 9.59 |
+| Cut, both orders | 34 | 15 | 3 | 12 | 20 | 0 | 3,411.53 | 8.51 |
 | Refit then cut, both orders | 66 | 24 | 5 | 11 | 19 | 0 | 3,411.53 | 7.84 |
 | Refit then cut, last only | 58 | 15 | 3 | 11 | 24 | 0 | 3,411.53 | 7.64 |
 | Refit then cut, both orders at random sites | 60 | 28 | 5 | 7 | 10 | 0 | 3,411.53 | 9.32 |
@@ -5897,6 +5927,9 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Cut, rotated change | 63 | 18 | 4 | 11 | 21 | 0 | 3,411.53 | 7.08 |
 | Intact, masked tool update | 45 | 16 | 4 | 14 | 15 | 0 | 3,694.36 | 10.47 |
 | Intact, masked repair | 45 | 17 | 5 | 15 | 14 | 0 | 3,694.36 | 10.81 |
+| Cut, locally fitted repair | 40 | 14 | 3 | 7 | 20 | 0 | 3,411.53 | 9.04 |
+| Cut, locally scaled | 27 | 7 | 0 | 17 | 26 | 0 | 3,411.53 | 7.17 |
+| Cut, locally rotated | 35 | 16 | 3 | 14 | 20 | 0 | 3,411.53 | 8.31 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -5950,6 +5983,7 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Intact, both orders | 44 | 2 | 26 | 0 | 0 | 0 |
 | Intact, last only | 27 | 1 | 44 | 0 | 0 | 0 |
 | Intact, both orders at random sites | 44 | 0 | 28 | 0 | 0 | 0 |
+| Cut, both orders | 34 | 0 | 38 | 0 | 0 | 0 |
 | Refit then cut, both orders | 66 | 0 | 6 | 0 | 0 | 0 |
 | Refit then cut, last only | 58 | 0 | 14 | 0 | 0 | 0 |
 | Refit then cut, both orders at random sites | 60 | 0 | 12 | 0 | 0 | 0 |
@@ -5966,6 +6000,9 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Cut, rotated change | 63 | 0 | 9 | 0 | 0 | 0 |
 | Intact, masked tool update | 45 | 0 | 27 | 0 | 0 | 0 |
 | Intact, masked repair | 45 | 0 | 27 | 0 | 0 | 0 |
+| Cut, locally fitted repair | 40 | 0 | 32 | 0 | 0 | 0 |
+| Cut, locally scaled | 27 | 0 | 39 | 6 | 0 | 0 |
+| Cut, locally rotated | 35 | 0 | 37 | 0 | 0 | 0 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -5990,6 +6027,7 @@ The agent must discover the right catalog entry itself. The measurement is missi
 | Intact, both orders | 0 | 2 | 16 | 13 | 5 |
 | Intact, last only | 0 | 2 | 11 | 9 | 4 |
 | Intact, both orders at random sites | 0 | 12 | 17 | 21 | 8 |
+| Cut, both orders | 0 | 6 | 9 | 14 | 1 |
 | Refit then cut, both orders | 11 | 13 | 0 | 11 | 13 |
 | Refit then cut, last only | 3 | 12 | 0 | 10 | 5 |
 | Refit then cut, both orders at random sites | 8 | 6 | 14 | 22 | 6 |
@@ -6006,6 +6044,9 @@ The agent must discover the right catalog entry itself. The measurement is missi
 | Cut, rotated change | 7 | 11 | 0 | 10 | 8 |
 | Intact, masked tool update | 0 | 0 | 16 | 12 | 4 |
 | Intact, masked repair | 0 | 0 | 17 | 12 | 5 |
+| Cut, locally fitted repair | 0 | 3 | 11 | 13 | 1 |
+| Cut, locally scaled | 0 | 5 | 2 | 6 | 1 |
+| Cut, locally rotated | 0 | 7 | 9 | 15 | 1 |
 
 ### Does the second action change with the evidence at 24 tokens?
 
@@ -6030,6 +6071,7 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Intact, both orders | 0 | 24 | 21 | 2 | 21 | 2 | 1 |
 | Intact, last only | 0 | 24 | 11 | 4 | 11 | 4 | 2 |
 | Intact, both orders at random sites | 0 | 24 | 21 | 18 | 21 | 18 | 10 |
+| Cut, both orders | 0 | 24 | 16 | 11 | 14 | 9 | 4 |
 | Refit then cut, both orders | 18 | 6 | 24 | 24 | 0 | 0 | 0 |
 | Refit then cut, last only | 10 | 14 | 24 | 24 | 0 | 0 | 0 |
 | Refit then cut, both orders at random sites | 12 | 12 | 24 | 13 | 21 | 10 | 4 |
@@ -6046,6 +6088,9 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Cut, rotated change | 15 | 9 | 24 | 24 | 0 | 0 | 0 |
 | Intact, masked tool update | 0 | 24 | 21 | 0 | 21 | 0 | 0 |
 | Intact, masked repair | 0 | 24 | 21 | 0 | 21 | 0 | 0 |
+| Cut, locally fitted repair | 0 | 24 | 18 | 9 | 16 | 7 | 1 |
+| Cut, locally scaled | 0 | 24 | 13 | 12 | 2 | 1 | 0 |
+| Cut, locally rotated | 0 | 24 | 17 | 12 | 13 | 8 | 4 |
 
 ### Did the layer 19 direction change completed actions?
 
@@ -6085,6 +6130,7 @@ The 120B teacher starts correctly on 54 of 72 catalog questions, completes 27, a
 | Intact, both orders | 44 / 32 | 18 / 12 | 17 / 17 |
 | Intact, last only | 27 / 19 | 13 / 8 | 17 / 17 |
 | Intact, both orders at random sites | 44 / 32 | 29 / 13 | 18 / 15 |
+| Cut, both orders | 34 / 26 | 15 / 7 | 12 / 12 |
 | Refit then cut, both orders | 66 / 50 | 24 / 8 | 11 / 11 |
 | Refit then cut, last only | 58 / 46 | 15 / 3 | 11 / 11 |
 | Refit then cut, both orders at random sites | 60 / 47 | 28 / 17 | 7 / 7 |
@@ -6101,6 +6147,9 @@ The 120B teacher starts correctly on 54 of 72 catalog questions, completes 27, a
 | Cut, rotated change | 63 / 49 | 18 / 6 | 11 / 11 |
 | Intact, masked tool update | 45 / 33 | 16 / 12 | 14 / 11 |
 | Intact, masked repair | 45 / 33 | 17 / 13 | 15 / 12 |
+| Cut, locally fitted repair | 40 / 30 | 14 / 7 | 7 / 7 |
+| Cut, locally scaled | 27 / 23 | 7 / 1 | 17 / 17 |
+| Cut, locally rotated | 35 / 27 | 16 / 7 | 14 / 14 |
 
 ### How many previous successes survive each tool edit?
 
@@ -6138,6 +6187,8 @@ Count all 72 autonomous decisions and the 24 reading controls separately. Recove
 | Intact, last only | Reading | 17 | 17 | 1 | 0 | 1 | 0 |
 | Intact, both orders at random sites | Tools | 29 | 13 | 14 | 0 | 13 | 16 |
 | Intact, both orders at random sites | Reading | 18 | 15 | 3 | 1 | 0 | 3 |
+| Cut, both orders | Tools | 15 | 7 | 20 | 0 | 7 | 8 |
+| Cut, both orders | Reading | 12 | 12 | 6 | 5 | 1 | 0 |
 | Refit then cut, both orders | Tools | 24 | 8 | 19 | 0 | 8 | 16 |
 | Refit then cut, both orders | Reading | 11 | 11 | 7 | 6 | 1 | 0 |
 | Refit then cut, last only | Tools | 15 | 3 | 24 | 0 | 3 | 12 |
@@ -6170,6 +6221,12 @@ Count all 72 autonomous decisions and the 24 reading controls separately. Recove
 | Intact, masked tool update | Reading | 14 | 11 | 7 | 5 | 0 | 3 |
 | Intact, masked repair | Tools | 17 | 13 | 14 | 0 | 13 | 4 |
 | Intact, masked repair | Reading | 15 | 12 | 6 | 5 | 1 | 3 |
+| Cut, locally fitted repair | Tools | 14 | 7 | 20 | 0 | 7 | 7 |
+| Cut, locally fitted repair | Reading | 7 | 7 | 11 | 9 | 0 | 0 |
+| Cut, locally scaled | Tools | 7 | 1 | 26 | 0 | 1 | 6 |
+| Cut, locally scaled | Reading | 17 | 17 | 1 | 0 | 1 | 0 |
+| Cut, locally rotated | Tools | 16 | 7 | 20 | 0 | 7 | 9 |
+| Cut, locally rotated | Reading | 14 | 14 | 4 | 3 | 1 | 0 |
 
 ### Does the CPU run agree with the GPU run?
 
@@ -6288,6 +6345,9 @@ Drop is the reduction in the signed gap when we swap activations at all four lay
 | intact | strong | 17, 20, 22, 24 | +3.264 | +2.951 | +5.075 | +4.097 | 12 | +3.222 to +5.004 |
 | intact | random | 3, 6, 9, 25 | +3.264 | -2.153 | +5.075 | -2.456 | 1 | -3.630 to -1.360 |
 | intact | quiet | 4, 5, 6, 8 | +3.264 | -0.012 | +5.075 | +0.023 | 6 | -0.042 to +0.085 |
+| cut | strong | 11, 16, 20, 22 | +0.502 | +0.613 | -0.343 | -0.270 | 4 | -0.513 to -0.059 |
+| cut | random | 3, 6, 9, 25 | +0.502 | -0.414 | -0.343 | +0.470 | 10 | +0.236 to +0.747 |
+| cut | quiet | 0, 1, 2, 9 | +0.502 | +0.021 | -0.343 | +0.029 | 9 | +0.008 to +0.051 |
 
 We used the same verified 120B actions to refit rank-eight input factors in four layers of each parent. Both orders trains on both positions at selected layers. Last only changes the training layouts. Random sites changes the layers. Each deployment includes the base and one exported adapter. Drift measures the largest relative RMS change in the adapter response on the four sets of protected inputs. Each loss averages six training steps. Absolute gap averages the magnitude of the order effect over all 24 comparisons before any cancellation.
 
@@ -6297,6 +6357,29 @@ We used the same verified 120B actions to refit rank-eight input factors in four
 | Intact, both orders | 1,863,285,344 | 0.523 | 0.324 | 0.00024 | +5.768 | 5.768 |
 | Intact, last only | 1,863,285,344 | 0.529 | 0.347 | 0.00030 | +5.691 | 5.691 |
 | Intact, both orders at random sites | 1,863,285,344 | 0.510 | 0.097 | 0.00016 | +2.722 | 2.722 |
+| Cut, parent | 1,576,225,376 | – | – | – | -0.343 | 0.568 |
+| Cut, both orders | 1,576,225,376 | 0.517 | 0.352 | 0.00006 | -0.095 | 0.456 |
+| Cut, last only | 1,576,225,376 | 0.596 | 0.349 | 0.00008 | -0.163 | 0.430 |
+| Cut, both orders at random sites | 1,576,225,376 | 0.556 | 0.289 | 0.00011 | +0.196 | 0.579 |
+
+### Does the same site selection reduce the size of the order effect at both widths?
+
+The first catalog prompted this [follow-up](ACTIVATIONS.md#do-the-same-layer-selection-rules-reduce-sensitivity-to-card-order-at-both-widths) when the signed gap changed direction. We took absolute values before averaging the two inequalities within each exhibit. The first comparison is exploratory. The independent catalog uses frozen sites. Lower means less sensitivity to order. Both actions can still be wrong.
+
+Site rows exchange activations in the original adapter. Refit rows load the trained adapter without exchanging activations. Each row compares with the original adapter at that width. The other width supplies layer numbers alone.
+
+| Catalog | Width | Change | Original gap | New gap | Reduced /12 | Beats extra random sets /8 |
+|---|---|---|---:|---:|---:|---:|
+| First | 3.22B | Local sites | 5.075 | 1.010 | 12 | – |
+| First | 3.22B | Random sites | 5.075 | 7.531 | 1 | – |
+| First | 3.22B | Quiet sites | 5.075 | 5.052 | 6 | – |
+| First | 3.22B | Local refit | 5.075 | 5.768 | 4 | – |
+| First | 3.22B | Random refit | 5.075 | 2.722 | 11 | – |
+| First | 2.69B | Local sites | 0.568 | 0.250 | 11 | – |
+| First | 2.69B | Random sites | 0.568 | 1.048 | 2 | – |
+| First | 2.69B | Quiet sites | 0.568 | 0.547 | 7 | – |
+| First | 2.69B | Local refit | 0.568 | 0.456 | 7 | – |
+| First | 2.69B | Random refit | 0.568 | 0.579 | 6 | – |
 
 ### What survives if we cut the model after training?
 
@@ -6308,6 +6391,8 @@ We [removed the same channels](ACTIVATIONS.md#does-training-at-full-width-help-a
 | Refit then cut, both orders | 2,692,905,984 | 1,916,928 | 1,572,387,744 | 3,837,632 | 1,576,225,376 | 71.3% |
 | Refit then cut, last only | 2,692,905,984 | 1,916,928 | 1,572,387,744 | 3,837,632 | 1,576,225,376 | 71.2% |
 | Refit then cut, both orders at random sites | 2,692,905,984 | 1,916,928 | 1,572,387,744 | 3,837,632 | 1,576,225,376 | 70.9% |
+
+Direct training on the cut and training before the cut use the same examples, budget and final file sizes. Only the random control guarantees a match in layer numbers. We chose to compare its transfer after seeing the intact results.
 
 ### What did the refits retain from the teacher?
 
@@ -6333,6 +6418,7 @@ These are standalone calls with the changed catalog, using 24 tokens per turn. G
 | Intact, reversed difference | 23 | 14 | 4 | 0 | 19 | 9 | 17 | 16 |
 | Cut | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 |
 | Mapped, protected | 37 | 29 | 13 | 0 | 24 | 18 | 5 | 5 |
+| Cut, both orders | 19 | 14 | 4 | 0 | 15 | 7 | 12 | 12 |
 | Refit then cut, both orders | 24 | 19 | 0 | 0 | 24 | 8 | 11 | 11 |
 | Refit then cut, last only | 15 | 13 | 0 | 0 | 15 | 3 | 11 | 11 |
 | Refit then cut, both orders at random sites | 36 | 28 | 8 | 0 | 28 | 17 | 7 | 7 |
@@ -6343,6 +6429,9 @@ These are standalone calls with the changed catalog, using 24 tokens per turn. G
 | Cut, rotated change | 18 | 16 | 0 | 0 | 18 | 6 | 11 | 11 |
 | Intact, masked tool update | 30 | 20 | 14 | 0 | 16 | 12 | 14 | 11 |
 | Intact, masked repair | 33 | 23 | 16 | 0 | 17 | 13 | 15 | 12 |
+| Cut, locally fitted repair | 24 | 16 | 10 | 0 | 14 | 7 | 7 | 7 |
+| Cut, locally scaled | 8 | 7 | 1 | 0 | 7 | 1 | 17 | 17 |
+| Cut, locally rotated | 19 | 14 | 3 | 0 | 16 | 7 | 14 | 14 |
 
 ### Which decisions differ between order refits on the changed catalog?
 
@@ -6350,6 +6439,11 @@ Each entry counts successes unique to the left file, shared by both and unique t
 
 | Left | Right | Grounded | Strict | Reading |
 |---|---|---:|---:|---:|
+| Cut, both orders | Cut, locally fitted repair | 2 / 17 / 7 | 4 / 11 / 3 | 5 / 7 / 0 |
+| Cut, both orders | Cut, locally scaled | 12 / 7 / 1 | 9 / 6 / 1 | 0 / 12 / 5 |
+| Cut, both orders | Cut, locally rotated | 0 / 19 / 0 | 0 / 15 / 1 | 0 / 12 / 2 |
+| Cut, locally fitted repair | Cut, locally scaled | 17 / 7 / 1 | 10 / 4 / 3 | 0 / 7 / 10 |
+| Cut, locally fitted repair | Cut, locally rotated | 7 / 17 / 2 | 3 / 11 / 5 | 0 / 7 / 7 |
 | Intact, both orders | Intact, masked tool update | 3 / 28 / 2 | 3 / 15 / 1 | 6 / 11 / 3 |
 | Intact, masked tool update | Refit then cut, both orders | 20 / 10 / 14 | 16 / 0 / 24 | 8 / 6 / 5 |
 | Intact, work difference | Intact, masked repair | 2 / 32 / 1 | 0 / 17 / 0 | 5 / 12 / 3 |
@@ -6373,7 +6467,9 @@ Each entry counts successes unique to the left file, shared by both and unique t
 | Intact, lifted | Intact, both orders | 2 / 17 / 14 | 1 / 8 / 10 | 1 / 7 / 10 |
 | Intact, last only | Intact, both orders | 2 / 20 / 11 | 2 / 11 / 7 | 0 / 17 / 0 |
 | Intact, both orders | Intact, both orders at random sites | 6 / 25 / 6 | 1 / 17 / 12 | 2 / 15 / 3 |
+| Cut, mapped | Cut, both orders | 19 / 18 / 1 | 14 / 10 / 5 | 1 / 4 / 8 |
 | Intact, both orders | Refit then cut, both orders | 21 / 10 / 14 | 17 / 1 / 23 | 6 / 11 / 0 |
+| Cut, both orders | Refit then cut, both orders | 12 / 7 / 17 | 10 / 5 / 19 | 3 / 9 / 2 |
 | Intact, last only | Refit then cut, last only | 16 / 6 / 9 | 12 / 1 / 14 | 6 / 11 / 0 |
 | Intact, both orders at random sites | Refit then cut, both orders at random sites | 9 / 22 / 14 | 11 / 18 / 10 | 12 / 6 / 1 |
 
@@ -6405,6 +6501,16 @@ Step measures the Frobenius norm of the effective weight change relative to the 
 | Cut, work difference | 1,576,225,376 | 21.83% | 96.36% | 0.0000% | 1.000 |
 | Cut, scaled down | 1,576,225,376 | 21.83% | 78.71% | 0.0101% | 0.286 |
 | Cut, rotated change | 1,576,225,376 | 21.83% | 96.36% | 0.0022% | 0.105 |
+
+### Can a second student learn its own repair?
+
+We [repeated the procedure at 2.69B](ACTIVATIONS.md#can-we-learn-the-repair-again-from-a-different-student) with its own order update, calculation and action activations. Both students share a base family, demonstrations and teacher. The local repair starts from the adapter fitted after narrowing. The transferred repair starts from the original wide model. The two parents differ. Each row uses one adapter at inference.
+
+| Narrow file | Total bytes | Step | Remaining | Max error | Cosine |
+|---|---:|---:|---:|---:|---:|
+| Cut, locally fitted repair | 1,576,225,376 | 31.83% | 94.91% | 0.0000% | 1.000 |
+| Cut, locally scaled | 1,576,225,376 | 31.83% | 69.04% | 0.0021% | 0.330 |
+| Cut, locally rotated | 1,576,225,376 | 31.83% | 94.91% | 0.0014% | 0.145 |
 
 ## Where does the calculation first go wrong?
 
@@ -7493,6 +7599,7 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Intact, both orders | 64 | 53 | 39 | 14 | 20 | 0 | – | 12 | 3,694.36 | 12.86 |
 | Intact, last only | 50 | 39 | 36 | 13 | 20 | 0 | – | 11 | 3,694.36 | 11.14 |
 | Intact, both orders at random sites | 51 | 48 | 45 | 20 | 23 | 0 | – | 9 | 3,694.36 | 11.04 |
+| Cut, both orders | 71 | 47 | 44 | 14 | 17 | 0 | – | 10 | 3,411.53 | 10.88 |
 | Refit then cut, both orders | 76 | 41 | 41 | 11 | 13 | 0 | – | 17 | 3,411.53 | 10.23 |
 | Intact, work difference | 59 | 46 | 35 | 14 | 22 | 0 | – | 13 | 3,694.36 | 12.06 |
 | Intact, half difference | 60 | 51 | 38 | 15 | 20 | 0 | – | 10 | 3,694.36 | 11.98 |
@@ -7504,6 +7611,9 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Cut, rotated change | 70 | 35 | 35 | 8 | 15 | 0 | – | 18 | 3,411.53 | 10.03 |
 | Intact, masked tool update | 64 | 53 | 40 | 14 | 22 | 0 | – | 12 | 3,694.36 | 12.22 |
 | Intact, masked repair | 59 | 46 | 35 | 11 | 21 | 0 | – | 12 | 3,694.36 | 11.94 |
+| Cut, locally fitted repair | 65 | 41 | 36 | 9 | 14 | 0 | – | 13 | 3,411.53 | 10.89 |
+| Cut, locally scaled | 50 | 32 | 32 | 8 | 17 | 0 | – | 11 | 3,411.53 | 9.28 |
+| Cut, locally rotated | 66 | 44 | 42 | 13 | 18 | 0 | – | 11 | 3,411.53 | 10.62 |
 | 1.71B, rank nine control | 23 | 9 | 9 | 0 | 10 | 0 | – | 31 | 2,917.04 | 5.89 |
 | 1.71B, remove match | 24 | 10 | 10 | 0 | 9 | 0 | – | 30 | 2,917.04 | 5.62 |
 | 1.71B, remove sign control | 24 | 10 | 10 | 0 | 10 | 0 | – | 30 | 2,917.04 | 5.65 |
@@ -7523,6 +7633,7 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Intact, both orders | 0 | 8 | 0 | 19 | 12 | 20 |
 | Intact, last only | 0 | 3 | 0 | 20 | 13 | 20 |
 | Intact, both orders at random sites | 0 | 1 | 3 | 21 | 20 | 23 |
+| Cut, both orders | 0 | 5 | 6 | 16 | 17 | 17 |
 | Refit then cut, both orders | 10 | 0 | 11 | 18 | 2 | 13 |
 | Intact, work difference | 0 | 5 | 0 | 16 | 14 | 22 |
 | Intact, half difference | 0 | 5 | 0 | 18 | 15 | 20 |
@@ -7534,6 +7645,9 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Cut, rotated change | 10 | 0 | 9 | 15 | 1 | 15 |
 | Intact, masked tool update | 0 | 9 | 0 | 19 | 12 | 22 |
 | Intact, masked repair | 0 | 5 | 0 | 18 | 12 | 21 |
+| Cut, locally fitted repair | 0 | 2 | 4 | 13 | 17 | 14 |
+| Cut, locally scaled | 0 | 1 | 3 | 12 | 16 | 17 |
+| Cut, locally rotated | 0 | 4 | 4 | 17 | 17 | 18 |
 | 1.71B, rank nine control | 0 | 0 | 0 | 9 | 0 | 10 |
 | 1.71B, remove match | 0 | 0 | 0 | 10 | 0 | 9 |
 | 1.71B, remove sign control | 0 | 0 | 0 | 10 | 0 | 10 |
@@ -7554,6 +7668,7 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Intact, both orders | 5 / 0 / 1 | 2 / 2 / 2 | 0 / 0 / 6 |
 | Intact, last only | 5 / 0 / 1 | 3 / 1 / 2 | 0 / 0 / 6 |
 | Intact, both orders at random sites | 4 / 1 / 1 | 0 / 2 / 4 | 0 / 0 / 6 |
+| Cut, both orders | 3 / 3 / 0 | 1 / 4 / 1 | 0 / 3 / 3 |
 | Refit then cut, both orders | 5 / 0 / 1 | 3 / 2 / 1 | 1 / 4 / 1 |
 | Intact, work difference | 6 / 0 / 0 | 1 / 4 / 1 | 0 / 0 / 6 |
 | Intact, half difference | 5 / 0 / 1 | 2 / 1 / 3 | 0 / 0 / 6 |
@@ -7565,6 +7680,9 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Cut, rotated change | 6 / 0 / 0 | 5 / 1 / 0 | 0 / 4 / 2 |
 | Intact, masked tool update | 5 / 0 / 1 | 3 / 0 / 3 | 0 / 1 / 5 |
 | Intact, masked repair | 5 / 0 / 1 | 4 / 1 / 1 | 0 / 1 / 5 |
+| Cut, locally fitted repair | 6 / 0 / 0 | 5 / 1 / 0 | 1 / 3 / 2 |
+| Cut, locally scaled | 6 / 0 / 0 | 5 / 1 / 0 | 0 / 3 / 3 |
+| Cut, locally rotated | 4 / 2 / 0 | 2 / 3 / 1 | 0 / 2 / 4 |
 | 1.71B, rank nine control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove match | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 | 1.71B, remove sign control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
@@ -7575,6 +7693,11 @@ Each entry counts successes unique to the left file, shared by both and unique t
 
 | Left | Right | Grounded | Strict | Reading |
 |---|---|---:|---:|---:|
+| Cut, both orders | Cut, locally fitted repair | 9 / 38 / 3 | 9 / 35 / 1 | 3 / 14 / 0 |
+| Cut, both orders | Cut, locally scaled | 17 / 30 / 2 | 14 / 30 / 2 | 1 / 16 / 1 |
+| Cut, both orders | Cut, locally rotated | 4 / 43 / 1 | 3 / 41 / 1 | 0 / 17 / 1 |
+| Cut, locally fitted repair | Cut, locally scaled | 11 / 30 / 2 | 6 / 30 / 2 | 0 / 14 / 3 |
+| Cut, locally fitted repair | Cut, locally rotated | 3 / 38 / 6 | 1 / 35 / 7 | 0 / 14 / 4 |
 | Intact, both orders | Intact, masked tool update | 2 / 51 / 2 | 1 / 38 / 2 | 1 / 19 / 3 |
 | Intact, masked tool update | Refit then cut, both orders | 31 / 22 / 19 | 24 / 16 / 25 | 10 / 12 / 1 |
 | Intact, work difference | Intact, masked repair | 6 / 40 / 6 | 4 / 31 / 4 | 1 / 21 / 0 |
@@ -7595,7 +7718,9 @@ Each entry counts successes unique to the left file, shared by both and unique t
 | Intact, lifted | Intact, both orders | 4 / 33 / 20 | 4 / 29 / 10 | 3 / 9 / 11 |
 | Intact, last only | Intact, both orders | 1 / 38 / 15 | 2 / 34 / 5 | 0 / 20 / 0 |
 | Intact, both orders | Intact, both orders at random sites | 14 / 39 / 9 | 7 / 32 / 13 | 0 / 20 / 3 |
+| Cut, mapped | Cut, both orders | 33 / 33 / 14 | 25 / 26 / 18 | 1 / 12 / 5 |
 | Intact, both orders | Refit then cut, both orders | 30 / 23 / 18 | 23 / 16 / 25 | 7 / 13 / 0 |
+| Cut, both orders | Refit then cut, both orders | 27 / 20 / 21 | 24 / 20 / 21 | 5 / 12 / 1 |
 
 ### After the same successful first lookup, does narrowing change the next action?
 
