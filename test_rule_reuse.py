@@ -4,6 +4,7 @@ import unittest
 import torch
 
 import campaign
+import command_starts
 import rule_reuse as a
 
 
@@ -89,7 +90,12 @@ class DirectionReuse(unittest.TestCase):
             self.assertIn(k, a.r.rm.WORK_FILES)
             self.assertEqual(a.f.marker(k), job.marker)
             tests = [t for t in tasks if t.key.endswith("-" + k)]
-            self.assertEqual(len(tests), 9)
+            self.assertEqual(len(tests), 10)
+            replay = next(command_starts.jobs([k]))
+            self.assertIn(replay, tests)
+            lookup = next(t for t in tests if t.key.startswith("independent-direct-"))
+            self.assertIn(lookup.marker, replay.requires)
+            self.assertLess(tasks.index(lookup), tasks.index(replay))
             for t in tests:
                 self.assertGreater(tasks.index(t), tasks.index(job))
             trial = a.r.trial(k)

@@ -1357,14 +1357,18 @@ def order_followups(early_layouts, trimmed):
                                             yield channel_contrast.job(24, timing=True)
                                             yield rule_reuse.job()
                                             for name in rule_switch.REUSE:
-                                                yield rule_switch.trial(name)
                                                 yield from state_tools.jobs(
                                                     "direct", (name,)
                                                 )
                                                 yield independent.pop(
                                                     "independent-direct-" + name
                                                 )
+                                            for name in rule_switch.REUSE:
+                                                yield rule_switch.trial(name)
                                                 yield rule_direct.job(name)
+                                            yield from command_starts.jobs(
+                                                command_starts.CALCULATION
+                                            )
                                             for task in ("direct", "fresh"):
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST

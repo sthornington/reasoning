@@ -14,7 +14,14 @@ from width_study import read
 
 FILES = (w.FIT, w.RAW, *w.FILES, *cc.FILES)
 RULES = {"rule-selected": g.t.rm.FILES["rule-selected"], **g.t.rm.PROTECT}
-ALL = {**{k: w.t.FILES[k] for k in FILES}, **RULES, **g.t.rm.MATCH, **g.t.rm.BLEND}
+CALCULATION = {"rule-work-bare": g.t.rm.PROCESS["rule-work-bare"], **g.t.rm.REUSE}
+ALL = {
+    **{k: w.t.FILES[k] for k in FILES},
+    **RULES,
+    **g.t.rm.MATCH,
+    **g.t.rm.BLEND,
+    **CALCULATION,
+}
 ROOT = w.t.ROOT / "command-starts"
 MODE = "direct"
 

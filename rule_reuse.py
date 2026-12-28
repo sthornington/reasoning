@@ -15,10 +15,10 @@ CONTROLS = {NEW: NEW_FLIP, TRANSFER: TRANSFER_FLIP}
 DONE = f.marker(NEW)
 
 
-def config():
+def config(prior=None):
     parent = f.checked(PARENT)
     donor = f.checked(p.PARENT)
-    edited = f.checked(m.COMMAND)
+    edited = (m.checked() if prior is None else prior)["files"][m.COMMAND]
     if (
         any(parent["layers"] != x["layers"] for x in (donor, edited))
         or parent["source"] != donor["source"]
@@ -133,20 +133,22 @@ def trial(engine, gg, body, cfg):
     return p.measure(engine, gg, body, sites, batches, base, parent, params, layers)
 
 
-def validate(cfg, data):
+def validate(cfg, data, prior=None):
     p.validate(cfg, data, methods=r.REUSE, verify=verify)
-    prior = m.checked()
+    if prior is None:
+        prior = m.checked()
     for panel, rows in data["panels"].items():
         if rows["base"] != prior["panels"][panel]["base"]:
             raise ValueError("Changed unedited recipient")
 
 
 def checked():
-    cfg = config()
+    prior = m.checked()
+    cfg = config(prior)
     doc = read(DONE)
     if doc["config"] != cfg or digest(doc["data"]) != doc["digest"]:
         raise ValueError("Changed direction comparison")
-    validate(cfg, doc["data"])
+    validate(cfg, doc["data"], prior)
     return doc["data"]
 
 
