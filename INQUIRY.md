@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. With the same channels, refitting raised the score on a smaller reasoning test from 17 to 21 teacher matches but reduced successful short searches from 15 to zero.
+At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. On a smaller test, refitting only four layers matched the full refit's score of 21 teacher successes and completed 13 short searches against zero for the full refit. The two files solved different problems.
 
 On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-cut) the individual ranking with refitting kept 21 of 31 teacher reasoning successes, compared with eight for the block cut and just one for the 2.08B individual fit. The [broader tests](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) show where the gains came from. On a separate tool test, [the fitted file stopped after the web command](INQUIRY.md#where-did-the-search-fail) before giving the required month. All of these results use development questions. We [froze a new test](ACTIVATIONS.md#will-the-channel-selection-advantage-repeat-on-new-questions) before running the teacher or students.
 
@@ -269,6 +269,18 @@ The [first intervention](reports/cognition.md#where-did-refitting-lose-the-decis
 | Reverse the selected exchange | 0 | 19 | 17 | 13 | 13 | 10 |
 
 Of the four searches the selected edit completed, two were on the 24 missing observations and two on questions with a misleading observation. On the 32 reasoning pairs it matched the teacher 21 times. Only 18 of the fitted file's 21 matches survived. Three gains offset three losses. The [next intervention](ACTIVATIONS.md#does-refitting-make-the-model-stop-before-giving-the-month) tests whether the model continues after the verb and stops after the argument. All scored decisions still require generating the entire command.
+
+**Refitting only four layers gave a better combination of reasoning and search on this development set.** This was the reverse control in the experiment. Starting with the unfitted file, we copied fitted output matrices into layers 5, 9, 16 and 23. In the forward direction we had left 22 layers fitted and restored the original columns in those four. All files have the same size and the same channels.
+
+| Fitted layers | Teacher reasoning matches /31 | Of the full fit's 21 | Successful searches /120 | Teacher searches kept /20 | Reading /24 |
+|---|---:|---:|---:|---:|---:|
+| None | 17 | 17 | 15 | 12 | 17 |
+| All 26 | 21 | 21 | 0 | 0 | 15 |
+| All except four selected | 21 | 18 | 4 | 1 | 15 |
+| All except four quiet controls | 20 | 18 | 2 | 1 | 15 |
+| Only four selected | 21 | 18 | 13 | 10 | 17 |
+
+Relative to the unfitted file, the four fitted layers gained six reasoning matches and lost two. The interval for the net gain of four runs from −1 to +9 pairs. The file retained 13 of the 15 successful searches and all 17 successful readings. It lost three teacher reasoning matches relative to the full fit and gained three others. These results warrant a broader comparison of the same files.
 
 ### Does individual ranking help on the broader reasoning test?
 

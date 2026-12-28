@@ -11624,6 +11624,8 @@ Kept and Missed refer to the same teacher successes. Gained and Lost compare the
 | 2.69B, repack only | 20 | 5 | 5 | 26 | 1 | 4 | 3,407.9 | 92.7 |
 | 2.08B, Individual energy | 12 | 1 | 1 | 30 | 1 | 0 | 3,096.7 | 80.6 |
 | 2.69B, Restore search layers | 47 | 22 | 21 | 10 | 15 | 2 | 3,407.9 | 72.2 |
+| 2.69B, Restore quiet layers | 48 | 21 | 20 | 11 | 13 | 1 | 3,407.9 | 67.7 |
+| 2.69B, Reverse search layers | 50 | 22 | 21 | 10 | 15 | 2 | 3,407.9 | 72.9 |
 
 Charged tokens sum the output budget used on all 64 questions, including any inserted closing tokens. Closed means the student ended its own work field. Early means it stopped without closing. Limit means work reached the 741-token cap. Both early stops and capped responses receive a forced close and up to 24 final tokens. Finished includes completed wrong answers. The teacher uses its native stopping rule and a different tokenizer.
 
@@ -11644,6 +11646,8 @@ Charged tokens sum the output budget used on all 64 questions, including any ins
 | 2.69B, repack only | 40365 | 22 | 0 | 42 | 64 |
 | 2.08B, Individual energy | 41320 | 8 | 2 | 54 | 64 |
 | 2.69B, Restore search layers | 29001 | 45 | 0 | 19 | 64 |
+| 2.69B, Restore quiet layers | 30367 | 41 | 0 | 23 | 64 |
+| 2.69B, Reverse search layers | 31396 | 38 | 0 | 26 | 64 |
 
 | File | Skill | Teacher /8 | Solved /8 | Kept | Lost |
 |---|---|---:|---:|---:|---:|
@@ -11707,6 +11711,14 @@ Charged tokens sum the output budget used on all 64 questions, including any ins
 | 2.69B, Restore search layers | order | 8 | 3 | 3 | 1 |
 | 2.69B, Restore search layers | grid | 8 | 7 | 7 | 1 |
 | 2.69B, Restore search layers | evidence | 8 | 8 | 8 | 0 |
+| 2.69B, Restore quiet layers | balance | 7 | 5 | 4 | 0 |
+| 2.69B, Restore quiet layers | order | 8 | 3 | 3 | 0 |
+| 2.69B, Restore quiet layers | grid | 8 | 7 | 7 | 1 |
+| 2.69B, Restore quiet layers | evidence | 8 | 6 | 6 | 0 |
+| 2.69B, Reverse search layers | balance | 7 | 5 | 4 | 0 |
+| 2.69B, Reverse search layers | order | 8 | 2 | 2 | 1 |
+| 2.69B, Reverse search layers | grid | 8 | 7 | 7 | 1 |
+| 2.69B, Reverse search layers | evidence | 8 | 8 | 8 | 0 |
 
 These counts track only 120B successes. Original counts matches with the intact 3.22B student. Cut losses are those the local cut missed. Recovered counts cut losses regained by the edit. New counts gains over both the intact student and cut. Still missing counts all original matches absent from the final file. Beyond original counts every final match the intact student missed. Net compares the final file with its cut. The descriptive interval uses paired bootstrap probabilities within each skill on the teacher successes.
 
@@ -11725,6 +11737,8 @@ These counts track only 120B successes. Original counts matches with the intact 
 | 2.69B, repack only | 26 | 19 | 0 | 1 | 22 | 1 | -3 | -7 to +1 |
 | 2.08B, Individual energy | 26 | 26 | 1 | 0 | 25 | 0 | 1 | +0 to +3 |
 | 2.69B, Restore search layers | 26 | 19 | 13 | 2 | 7 | 2 | 13 | +8 to +18 |
+| 2.69B, Restore quiet layers | 26 | 19 | 11 | 2 | 8 | 2 | 12 | +7 to +17 |
+| 2.69B, Reverse search layers | 26 | 19 | 13 | 2 | 7 | 2 | 13 | +8 to +18 |
 
 The direct comparison counts only pairs solved by the teacher. Both counts successes shared by both edits. Shared gains were missed by the cut, and shared losses were solved by the cut. Net and its descriptive paired interval compare the selected edit with the quiet edit.
 
@@ -11759,6 +11773,10 @@ The last table separates the teacher successes by whether an edit reduced the sq
 | 2.08B, Individual energy | Equal or higher | 25 | 1/25 | – |
 | 2.69B, Restore search layers | Lower | 11 | 7/10 | 0/1 |
 | 2.69B, Restore search layers | Equal or higher | 20 | 8/13 | 2/7 |
+| 2.69B, Restore quiet layers | Lower | 13 | 6/11 | 1/2 |
+| 2.69B, Restore quiet layers | Equal or higher | 18 | 7/12 | 0/6 |
+| 2.69B, Reverse search layers | Lower | 12 | 7/9 | 1/3 |
+| 2.69B, Reverse search layers | Equal or higher | 19 | 8/14 | 1/5 |
 
 ### Does the activation exchange rule transfer to separately trained students?
 
@@ -12255,6 +12273,15 @@ For the complete decisions below, all gains and losses use the fitted individual
 | 2.69B, Individual energy | 21 | 21 | 21 | 0 | 0 | 0 | +0 to +0 |
 | 2.69B, Individual energy without refit | 21 | 17 | 17 | 0 | 4 | -4 | -8 to -1 |
 | 2.69B, Restore search layers | 21 | 21 | 18 | 3 | 3 | 0 | -4 to +4 |
+| 2.69B, Restore quiet layers | 21 | 20 | 18 | 2 | 3 | -1 | -5 to +3 |
+| 2.69B, Reverse search layers | 21 | 21 | 18 | 3 | 3 | 0 | -4 to +4 |
+
+The reverse exchange fits only four layers. The next table compares it with both the unfitted and fully fitted files on the same teacher successes.
+
+| Panel | Baseline | Baseline kept | Four fitted | Both | Gained | Lost | Net | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Premise | 2.69B, Individual energy without refit | 17 | 21 | 15 | 6 | 2 | 4 | -1 to +9 |
+| Premise | 2.69B, Individual energy | 21 | 21 | 18 | 3 | 3 | 0 | -4 to +4 |
 
 The independent catalog has 120 searches and 24 reading controls. The first five counts describe the first action. Right counts correct first calls. Done requires a correct answer after the shortest valid sequence of calls. Both variants must succeed for a complete pair.
 
