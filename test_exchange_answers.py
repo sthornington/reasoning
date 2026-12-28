@@ -73,3 +73,16 @@ class Answers(unittest.TestCase):
                     self.assertLess(
                         order["exchange-answer-" + a.arms(n)[0]], order[name]
                     )
+
+    def test_teacher_gains_from_distinct_origins(self):
+        def hits(*indices):
+            return [i in indices for i in range(32)]
+
+        t = hits(1, 2, 3, 4, 5, 6)
+        intact = hits(1, 2, 3, 7)
+        cut = hits(1, 4, 7)
+        after = hits(2, 4, 5, 7)
+        self.assertEqual(a.origins(t, intact, cut, after)[:-1], [3, 2, 1, 1, 2, 2, 1])
+        self.assertEqual(a.origins(t, intact, cut, cut)[-2:], [0, "+0 to +0"])
+        self.assertEqual(a.origins(hits(), intact, cut, after), [0] * 7 + ["–"])
+        self.assertRaises(ValueError, a.origins, t, intact, cut[:-1], after)

@@ -306,6 +306,7 @@ def order_followups(early_layouts, trimmed):
     import trade_undo
     import trajectory_cut
     import trajectory_prompt
+    import transfer_exchange
     import transfer_trial
     import venue_trial
     import verdict_fit
@@ -1006,13 +1007,18 @@ def order_followups(early_layouts, trimmed):
                                             yield independent.pop(
                                                 "independent-direct-" + name
                                             )
+                            yield transfer_exchange.job("student")
                             for n in (24, 14):
                                 yield projection_gain.job(n)
                                 name = projection_gain.key(n)
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
                             yield from responses.values()
+                            yield transfer_exchange.job("middle")
                             yield from cutoff_trial.jobs("direct")
+                            yield transfer_exchange.job("dense")
+                            for role in transfer_exchange.tr.LABELS:
+                                yield transfer_exchange.job(role, "generation")
                             for n in (24, 14):
                                 yield from layer_reserve.jobs(
                                     (

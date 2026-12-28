@@ -160,13 +160,49 @@ def ratio(numer, denom):
     return f"{numer}/{denom}" if denom else "–"
 
 
+def origins(teacher, intact, cut, edited):
+    """Separate recovered losses from successes beyond both predecessors."""
+    from paired_stream import gain_interval
+
+    domains = [q.domain for q in cases()[::2]]
+    groups = {}
+    for i, (domain, solved) in enumerate(zip(domains, teacher, strict=True)):
+        if solved:
+            groups.setdefault(domain, set()).add(i)
+    target = set().union(*groups.values())
+
+    def kept(rows):
+        return {
+            i for i, (v, ok) in enumerate(zip(rows, teacher, strict=True)) if v and ok
+        }
+
+    full, prior, now = map(kept, (intact, cut, edited))
+    missing = full - prior
+    gain = now - prior
+    bounds = "–"
+    if target:
+        lo, hi = gain_interval(groups, prior, now)
+        bounds = f"{lo:+d} to {hi:+d}"
+    return [
+        len(full),
+        len(missing),
+        len(missing & now),
+        len(gain - full),
+        len(full - now),
+        len(now - full),
+        len(now) - len(prior),
+        bounds,
+    ]
+
+
 def report():
     from followups import row
 
     if not marker("teacher").exists():
         return []
     reference = checked("teacher")[1]
-    totals, linked, detail = [], [], []
+    totals, linked, detail, recovery = [], [], [], []
+    intact = checked(z.t.INTACT)[1] if marker(z.t.INTACT).exists() else None
     for k in FILES:
         if not marker(k).exists():
             continue
@@ -217,6 +253,11 @@ def report():
                     sum(reference[i] and prior[i] and not now[i] for i in keep),
                 )
             )
+        if k in x.t.FILES:
+            source = origins(reference, intact, prior, now)
+            if source[2] + source[3] != gains or source[6] != gains - lost:
+                raise ValueError("Mismatched provenance of teacher successes")
+            recovery.append(row(label, *source))
         if k == baseline:
             continue
         x.checked(x.keys(n)[0])
@@ -254,6 +295,15 @@ def report():
         *detail,
         "",
     ]
+    if recovery:
+        out += [
+            "These counts track only 120B successes. Original counts matches with the intact 3.22B student. Cut losses are those the local cut missed. Recovered counts cut losses regained by the edit. New counts gains over both the intact student and cut. Still missing counts all original matches absent from the final file. Beyond original counts every final match the intact student missed. Net compares the final file with its cut. The descriptive interval uses paired bootstrap probabilities within each skill on the teacher successes.",
+            "",
+            "| File | Original | Cut losses | Recovered | New | Still missing | Beyond original | Net | 95% interval |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---|",
+            *recovery,
+            "",
+        ]
     if linked:
         out += [
             "The last table separates the teacher successes by whether an edit reduced the squared error of that pair's internal response. Gains are divided by the cut's misses in that group. Losses are divided by its successes. A dash means there were no eligible pairs. Check those denominators before comparing rates.",

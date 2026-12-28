@@ -62,6 +62,7 @@ def report():
     import trade_report
     import trajectory_cut
     import trajectory_prompt
+    import transfer_exchange_report
     import web_exchange_report
     import web_reverse_report
     import width_answers
@@ -228,6 +229,7 @@ def report():
         + refit_report.report()
         + projection_exchange_report.report()
         + exchange_answers.report()
+        + transfer_exchange_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()

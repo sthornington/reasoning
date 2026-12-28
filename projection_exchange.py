@@ -191,9 +191,9 @@ def score(panel, i):
     return min(error(panel, panel["cut"]) - own, (other - own) * 0.5)
 
 
-def select(panel):
+def select(panel, bounds=RANGES):
     chosen, quiet = [], []
-    for a, b in RANGES:
+    for a, b in bounds:
         best = max(range(a, b), key=lambda i: score(panel, i))
         control = min(
             (j for j in range(a, b) if j != best), key=lambda j: abs(score(panel, j))
