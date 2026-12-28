@@ -81,7 +81,13 @@ ROUTES = {
     "route-common": "Card common",
     "route-shuffled": "Card shuffled",
 }
+RECORD = {
+    "record-transfer": "14B interaction",
+    "record-offset": "14B mean",
+    "record-reverse": "14B reversed",
+}
 ALL = {
+    **RECORD,
     **FEEDBACK,
     **ROUTES,
     **FILES,

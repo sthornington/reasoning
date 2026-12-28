@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 14B model requested the right month in 24 of 24 stale-record checks. It also requested a measurement unnecessarily in 15 of 24 checks where the right observation was already present. We are testing whether a 2.39B model can learn the difference while keeping its existing reading decisions.
+
+The [14B intervention](INQUIRY.md#when-does-the-14b-model-refresh-the-record) compares the same question with a current or stale record. A separate [physical compression experiment](INQUIRY.md#can-later-cuts-correct-earlier-errors) compares three choices of surviving weights at the same file size.
+
 The 14B student completed 38 of 120 searches at 24 tokens per reply. It solved 19 of 24 cases with a measurement from the wrong month. Both two-layer edits of the 2.69B student solved zero of those cases. With more time to deliberate, the 120B teacher completed 117 searches.
 
 The [short-budget comparison](INQUIRY.md#which-searches-can-the-14b-student-teach) separates using a supplied card from finding one. The [two-layer test](INQUIRY.md#can-we-keep-just-two-of-the-four-layer-updates) compares layer choices on identical inputs.
@@ -348,6 +352,20 @@ The final three columns use only the 24 cases on the second catalog with the rig
 The [position intervention](reports/cognition.md#do-the-refitted-down-projections-change-when-search-starts) shows why a partial intervention can be misleading. In the diagnostic computation, the refitted file preferred a web prefix on one missing measurement. Restoring the original columns in narrow layers only at positions before the last prompt token kept that start and gained six. Applying the change at every position gave zero. No variant preferred a web prefix when the measurement was supplied. The reloaded files must complete the entire command and reach a decision for credit.
 
 At 2.08B, keeping the original down columns also produced zero short searches and no correct reading controls. On [32 premise pairs](reports/cognition.md#does-a-better-response-to-the-premise-predict-which-answers-survive) with 768 tokens, the 2.08B file retained two of 31 teacher successes versus one with the refit. The 2.69B file without refitting retained 17. These tests rule out the refit as the sole cause of the losses.
+
+### Can later cuts correct earlier errors?
+
+**Accounting for earlier errors helped the internal measurement. Matching those errors to the right example had no clear advantage.** Every file retained 4,864 feed-forward channels per layer from the same 3.22B student. They each contain 2,386,197,504 parameters in 1,413,442,464 bytes. We used the same budget of 256 exchanges per layer, packed each layer at three bits, and passed its output into the next layer.
+
+| Earlier error used when selecting channels | Relative error on 32 premise pairs | Searches /192 | Reading /48 | Teacher reads retained /33 |
+|---|---:|---:|---:|---:|
+| Same example | 1.2543 | 0 | 22 | 21 |
+| Ignored | 1.2857 | 0 | 23 | 22 |
+| Other example in the same group | 1.2459 | 0 | 22 | 21 |
+
+On the [paired measurement](reports/cognition.md#can-the-next-cut-compensate-for-earlier-quantized-cuts), the same-example method reduced error by 2.44% relative to ignoring earlier errors. The descriptive 95% interval was +0.25% to +4.55%. Against a different example from the same group the reduction was −0.68%, with an interval of −2.01% to +0.72%. This fails the prediction that using the right example would beat both controls. Relative to the earlier joint selection file, the reduction was 12.11%.
+
+All three files missed every one of the short-budget teacher's 47 searches. The [two catalogs](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) allowed 24 tokens per reply. The servers allocated 3,251.2 MiB per file. Batched evaluation of both catalogs took 7.3, 7.9 and 7.3 seconds respectively, summing reported times and excluding loading. These are models before tool-specific edits.
 
 ### Did optimizing channel interactions help at the same size?
 
@@ -1010,6 +1028,19 @@ The unedited student exhausted the 24-token limit on every first request. The pr
 | Separate reading controls /24 | 14 | 15 | 24 |
 
 The 14B model retained 18 of the short teacher's 20 searches, all five complete search pairs and ten of 15 reading successes. It answered 21 direct puzzles correctly, including 14 of the teacher's 23. It still missed 79 searches solved by the deliberating teacher. The [next 14B comparison](ACTIVATIONS.md#does-the-projection-protect-14b-search-decisions) tests whether a projected calculation adapter can preserve the searches that this checkpoint already handles.
+
+### When does the 14B model refresh the record?
+
+**The 14B model can select the right month and still search too often.** We varied the requested exhibit and the displayed measurement independently. The two matching combinations need a verdict. The two mismatches need a WEB command with the requested month. The six check exhibits produced twelve related sets of four. They are separate from the catalog with 120 searches. Here we measure one complete reply.
+
+| Model | Correct web request /24 | Unnecessary web request /24 | Correct verdict /24 | Complete sets /12 | Correct missing card requests /12 |
+|---|---:|---:|---:|---:|---:|
+| Unedited 14B | 24 | 15 | 7 | 1 | 0 |
+| Common gain 2.39B | 6 | 1 | 13 | 0 | 12 |
+
+We measured how much the 14B model's preference for WEB over the best competing action rose when the measurement went stale. With no intervention the increase averaged 2.76 logits on the first group and 3.15 on the check group. On the check group we [exchanged the final feed-forward output](reports/cognition.md#can-the-final-projection-learn-the-14b-search-decision) at the last prompt token. An exchange with the other requested name raised that contrast to 6.42. An exchange with the other observation raised it to 6.23. Both interventions increased the contrast in all twelve sets in each group. An exchange changing both inputs kept the relevance of the record fixed and yielded 3.25 on the check group.
+
+The swap measures a change in relative scores. The [free responses](reports/cognition.md#can-the-file-give-the-entire-response-without-a-hint) show the 14B model's limitations. We [froze a test](ACTIVATIONS.md#can-a-14b-decision-about-stale-evidence-transfer-to-the-239b-file) that transfers only the change in preference to the final projection of the 2.39B model. Its targets preserve the smaller model's existing action scores on matching records, missing cards, post-lookup decisions and puzzle controls.
 
 ### Can we keep just two of the four layer updates?
 

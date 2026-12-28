@@ -120,34 +120,130 @@ def routed(data):
     ]
 
 
-def responses():
-    rows, actions = [], []
-    for k in live.ALL:
-        if live.marker(k).exists():
-            for label, v in zip(
-                ("Fit", "Check"), live.checked(k, include_openings=True), strict=True
-            ):
-                for tag, counts in zip(
-                    ("Match", "Mismatch"), v["openings"], strict=True
-                ):
-                    actions.append(row(w.m.ALL[k], label, tag, *counts))
-                rows.append(
+def transfer():
+    import record_transfer as t
+
+    if not t.d.DONE.exists():
+        return []
+    donor = t.d.checked()
+    model = "Unedited 14B"
+    panels = {model: donor["panels"]}
+    edits = []
+    if t.DONE.exists():
+        result = t.checked()
+        panels.update({w.m.ALL[k]: v for k, v in result["panels"].items()})
+        for k in w.m.RECORD:
+            errors = result["errors"][k]
+            info = result["files"][k]
+            edits.append(
+                row(
+                    w.m.ALL[k],
+                    f"{info['parameters']:,}",
+                    f"{info['bytes']:,}",
+                    f"{t.COUNT * w.m.f.HIDDEN:,}",
+                    *(f"{v:.3f}" for v in errors),
+                )
+            )
+    inter, activation = [], []
+    for name, results in panels.items():
+        for split, p, ref in zip(
+            ("Fit", "Check"), results, donor["panels"], strict=True
+        ):
+            z = p["contrast"]
+            if "both" in p:
+                inter.append(
                     row(
-                        w.m.ALL[k],
-                        label,
-                        v["match"],
-                        v["miss"],
-                        v["four"],
-                        v["eight"],
-                        *v["others"],
+                        name,
+                        split,
+                        *(
+                            f"{mean(p[k]):+.3f}"
+                            for k in ("contrast", "name", "record", "both")
+                        ),
+                        *(
+                            sum(a > b for a, b in zip(p[k], z, strict=True))
+                            for k in ("name", "record")
+                        ),
                     )
                 )
+            mae = mean(abs(x - y) for x, y in zip(z, ref["contrast"], strict=True))
+            activation.append(
+                row(
+                    name,
+                    split,
+                    f"{mean(z):+.3f}",
+                    f"{mae:.3f}",
+                    *routes.scores(p["actions"]),
+                )
+            )
+    lines = [
+        "### Can the final projection learn the 14B search decision?",
+        "",
+        "The [transfer experiment](ACTIVATIONS.md#can-a-14b-decision-about-stale-evidence-transfer-to-the-239b-file) compares WEB with the strongest of FACT, YES and NO. We use both initial spacing variants for each action. Contrast is the average logit gap with the wrong record minus that with the right one. A positive value favors refreshing the wrong record. Each group contains twelve sets of four from six related exhibits.",
+        "",
+        "Each swap replaces only the final feed-forward output at the last prompt position. The donor prompt has a different requested name, a different record, or both. The final two columns count how often a single swap increased the contrast relative to the original among twelve sets.",
+        "",
+        "| Model | Group | Original | Swap name | Swap record | Swap both | Name higher | Record higher |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *inter,
+        "",
+        "Error is the mean absolute difference from the 14B contrast, measured per set. The other counts use the winning first token over the entire vocabulary. Verdict accepts either YES or NO on matching records. Four requires the right type on all four prompts. Missing requires a database request for the missing card. Stop requires a verdict after a lookup. Other counts openings outside those four action types. The [free response check](reports/cognition.md#can-the-file-give-the-entire-response-without-a-hint) requires the complete correct response.",
+        "",
+        "| Model | Group | Contrast | Error | Verdict /24 | Web /24 | Four /12 | Missing /12 | Stop /12 | Other /72 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *activation,
+        "",
+    ]
+    if edits:
+        lines += [
+            "The three exports start from Common gain and change four three-bit levels per output row of the last feed-forward projection. We target only the WEB opening with a leading space. Fit error sums squared deviations from each file’s own requested action logit changes on 96 prompts. Predicted holds the normalization divisor fixed. Reloaded includes normalization and rounding. Files have different targets, so compare the actual behavior separately.",
+            "",
+            "| File | Parameters | Bytes | Levels changed | Starting error | Predicted | Reloaded |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+            *edits,
+            "",
+        ]
+    return lines
+
+
+def response_groups():
+    import record_donor as d
+
+    if d.DONE.exists():
+        data = d.checked()
+        scores = live.score(data["answers"])
+        for i, group in enumerate(e.examples()):
+            scores[i]["openings"] = live.openings(
+                group, data["answers"][i * e.COUNT : (i + 1) * e.COUNT]
+            )
+        yield "Unedited 14B", scores
+    for k in live.ALL:
+        if live.marker(k).exists():
+            yield w.m.ALL[k], live.checked(k, include_openings=True)
+
+
+def responses():
+    rows, actions = [], []
+    for name, groups in response_groups():
+        for label, v in zip(("Fit", "Check"), groups, strict=True):
+            for tag, counts in zip(("Match", "Mismatch"), v["openings"], strict=True):
+                actions.append(row(name, label, tag, *counts))
+            rows.append(
+                row(
+                    name,
+                    label,
+                    v["match"],
+                    v["miss"],
+                    v["four"],
+                    v["eight"],
+                    *v["others"],
+                )
+            )
     if not rows:
         return []
     return [
         "### Can the file give the entire response without a hint?",
         "",
-        "Each exported model generates up to 24 tokens with no reference prefix. We require the complete reference reply after stripping outer whitespace. Four requires the right verdict on both matches and the right web request on both mismatches. Eight requires all four under both comparison directions. The last four columns count separate controls. These prompts rearrange verified demonstrations. We measure independent multi-turn searches separately.",
+        "Each model generates up to 24 tokens with no reference prefix. We require the complete reference reply after stripping outer whitespace. Four requires the right verdict on both matches and the right web request on both mismatches. Eight requires all four under both comparison directions. The last four columns count separate controls. These prompts rearrange verified demonstrations. We measure independent multi-turn searches separately.",
         "",
         "| File | Group | Verdict /24 | Web /24 | Four /12 | Eight /6 | Missing card /12 | After web /12 | Logic /12 | Letters /12 |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -181,5 +277,6 @@ def report():
         *(edits(w.checked()) if w.DONE.exists() else []),
         *(gains(gain.checked()) if gain.DONE.exists() else []),
         *(routed(routes.checked()) if routes.DONE.exists() else []),
+        *transfer(),
         *responses(),
     ]

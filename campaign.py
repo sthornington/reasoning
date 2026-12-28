@@ -303,6 +303,8 @@ def order_followups(early_layouts, trimmed):
     import projection_refit
     import rank_restore
     import reasoned_action
+    import record_donor
+    import record_transfer
     import refit_deliberation
     import refit_transfer
     import refit_work
@@ -1325,7 +1327,9 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "direct", capacity_mix.ROUTES
                                             )
-                                            yield from evidence_match_live.jobs()
+                                            yield from evidence_match_live.jobs(
+                                                evidence_match_live.PREVIOUS
+                                            )
                                             yield from capacity_native.jobs()
                                             yield from capacity_native.jobs(
                                                 extended=True
@@ -1423,6 +1427,14 @@ def order_followups(early_layouts, trimmed):
                                                     yield from capacity_live.jobs(
                                                         "direct", capacity_mix.FEEDBACK
                                                     )
+                                                    yield record_donor.job()
+                                                    yield record_transfer.job()
+                                                    yield from capacity_live.jobs(
+                                                        "direct", capacity_mix.RECORD
+                                                    )
+                                                    yield from evidence_match_live.jobs(
+                                                        capacity_mix.RECORD
+                                                    )
                                                     for name in rule_switch.rm.SUBSET:
                                                         yield rule_switch.trial(name)
                                                         yield rule_direct.job(name)
@@ -1449,7 +1461,13 @@ def order_followups(early_layouts, trimmed):
                                                     ),
                                                 )
                                             yield from transfer_trials.values()
+                                            yield from capacity_live.jobs(
+                                                "fresh", capacity_mix.RECORD
+                                            )
                                             for panel in ("repeat", "main"):
+                                                yield from capacity_live.jobs(
+                                                    panel, capacity_mix.RECORD
+                                                )
                                                 yield from capacity_live.jobs(
                                                     panel, capacity_mix.FEEDBACK
                                                 )

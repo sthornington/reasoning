@@ -15201,6 +15201,27 @@ This comparison counts wins for Decision. Earlier is the primary timing control.
 | 6,144 | Rotated | 22 | +3.81% | +1.66% to +5.90% |
 | 6,144 | Earlier | 19 | +5.99% | +4.28% to +7.53% |
 
+### Can the next cut compensate for earlier quantized cuts?
+
+Each [channel selection](ACTIVATIONS.md#can-individual-channel-selection-compensate-for-earlier-quantized-cuts) retains 4,864 channels per layer and produces a standalone file with 2,386,197,504 parameters in 1,413,442,464 bytes. Each layer sees the effects of its own earlier cuts after quantization. Matched uses the current example's error, Local ignores the error and Rotated uses another example's error from the same group.
+
+Changed counts new survivors compared with the fixed individual selection. Fit reduction compares each method against its own initial cost at the same input. Each method optimizes a different cost. Packed loss sums squared deviations from the intact residual stream across all training positions and layers. The last two columns use the same 32 independent pairs and measure relative change error before and after packing.
+
+| File | Exchanges | Changed | Fit reduction | Packed loss | Before packing | After packing |
+|---|---:|---:|---:|---:|---:|---:|
+| Matched residual 2.39B | 6656 | 6652 | 13.05% | 110614.4 | 1.2465 | 1.2543 |
+| Local residual 2.39B | 6656 | 6649 | 45.56% | 179449.6 | 1.2875 | 1.2857 |
+| Rotated residual 2.39B | 6656 | 6651 | 12.54% | 107460.1 | 1.2261 | 1.2459 |
+
+Positive reductions favor the matched file. Descriptive 95% intervals resample whole pairs within skill and difficulty. The automatic reasoning and tool tests measure free generation separately.
+
+| Reference | Matched better /32 | Error reduction | Paired 95% interval |
+|---|---:|---:|---:|
+| Local residual 2.39B | 21 | +2.44% | +0.25% to +4.55% |
+| Rotated residual 2.39B | 16 | -0.68% | -2.01% to +0.72% |
+| Uniform joint | 27 | +12.11% | +7.92% to +16.50% |
+| Uniform individual | 25 | +9.61% | +6.80% to +12.45% |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.
@@ -15385,12 +15406,32 @@ The winning first token competes against the full vocabulary in the reconstructe
 | Card shuffled | Fit | 2962 | 10.00% | 22 | 10 | 0 | 12 | 10 | 2 |
 | Card shuffled | Check | 2962 | 10.00% | 19 | 12 | 3 | 11 | 12 | 0 |
 
+### Can the final projection learn the 14B search decision?
+
+The [transfer experiment](ACTIVATIONS.md#can-a-14b-decision-about-stale-evidence-transfer-to-the-239b-file) compares WEB with the strongest of FACT, YES and NO. We use both initial spacing variants for each action. Contrast is the average logit gap with the wrong record minus that with the right one. A positive value favors refreshing the wrong record. Each group contains twelve sets of four from six related exhibits.
+
+Each swap replaces only the final feed-forward output at the last prompt position. The donor prompt has a different requested name, a different record, or both. The final two columns count how often a single swap increased the contrast relative to the original among twelve sets.
+
+| Model | Group | Original | Swap name | Swap record | Swap both | Name higher | Record higher |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Unedited 14B | Fit | +2.757 | +6.161 | +6.005 | +2.815 | 12 | 12 |
+| Unedited 14B | Check | +3.147 | +6.416 | +6.232 | +3.254 | 12 | 12 |
+
+Error is the mean absolute difference from the 14B contrast, measured per set. The other counts use the winning first token over the entire vocabulary. Verdict accepts either YES or NO on matching records. Four requires the right type on all four prompts. Missing requires a database request for the missing card. Stop requires a verdict after a lookup. Other counts openings outside those four action types. The [free response check](reports/cognition.md#can-the-file-give-the-entire-response-without-a-hint) requires the complete correct response.
+
+| Model | Group | Contrast | Error | Verdict /24 | Web /24 | Four /12 | Missing /12 | Stop /12 | Other /72 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Unedited 14B | Fit | +2.757 | 0.000 | 15 | 23 | 2 | 0 | 12 | 0 |
+| Unedited 14B | Check | +3.147 | 0.000 | 10 | 24 | 2 | 0 | 12 | 0 |
+
 ### Can the file give the entire response without a hint?
 
-Each exported model generates up to 24 tokens with no reference prefix. We require the complete reference reply after stripping outer whitespace. Four requires the right verdict on both matches and the right web request on both mismatches. Eight requires all four under both comparison directions. The last four columns count separate controls. These prompts rearrange verified demonstrations. We measure independent multi-turn searches separately.
+Each model generates up to 24 tokens with no reference prefix. We require the complete reference reply after stripping outer whitespace. Four requires the right verdict on both matches and the right web request on both mismatches. Eight requires all four under both comparison directions. The last four columns count separate controls. These prompts rearrange verified demonstrations. We measure independent multi-turn searches separately.
 
 | File | Group | Verdict /24 | Web /24 | Four /12 | Eight /6 | Missing card /12 | After web /12 | Logic /12 | Letters /12 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Unedited 14B | Fit | 11 | 23 | 2 | 0 | 0 | 10 | 6 | 0 |
+| Unedited 14B | Check | 7 | 24 | 1 | 0 | 0 | 10 | 4 | 1 |
 | All tokens chosen | Fit | 10 | 0 | 0 | 0 | 8 | 3 | 5 | 0 |
 | All tokens chosen | Check | 14 | 2 | 0 | 0 | 8 | 3 | 4 | 0 |
 | Record contrast | Fit | 3 | 13 | 0 | 0 | 3 | 0 | 7 | 0 |
@@ -15416,6 +15457,10 @@ These counts use the first complete word of each generated reply. The database r
 
 | File | Group | Record | FACT | WEB | YES | NO | Other |
 |---|---|---|---:|---:|---:|---:|---:|
+| Unedited 14B | Fit | Match | 0 | 9 | 12 | 3 | 0 |
+| Unedited 14B | Fit | Mismatch | 0 | 23 | 1 | 0 | 0 |
+| Unedited 14B | Check | Match | 0 | 15 | 9 | 0 | 0 |
+| Unedited 14B | Check | Mismatch | 0 | 24 | 0 | 0 | 0 |
 | All tokens chosen | Fit | Match | 10 | 0 | 8 | 6 | 0 |
 | All tokens chosen | Fit | Mismatch | 19 | 3 | 0 | 2 | 0 |
 | All tokens chosen | Check | Match | 3 | 0 | 16 | 5 | 0 |
@@ -15947,6 +15992,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Wide 2.69B | Read | 17 | 18 | 17 | 1 | – | – |
 | 24 | First | Narrow 2.08B | Search | 0 | 27 | 0 | 27 | – | – |
 | 24 | First | Narrow 2.08B | Read | 11 | 18 | 11 | 7 | – | – |
+| 24 | First | Matched residual 2.39B | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Matched residual 2.39B | Read | 13 | 18 | 13 | 5 | 3.2 | 3,251.2 |
+| 24 | First | Local residual 2.39B | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Local residual 2.39B | Read | 13 | 18 | 13 | 5 | 3.2 | 3,251.2 |
+| 24 | First | Rotated residual 2.39B | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Rotated residual 2.39B | Read | 12 | 18 | 12 | 6 | 3.2 | 3,251.2 |
 | 24 | First | Card conditional | Search | 10 | 27 | 5 | 22 | 9.8 | 3,251.2 |
 | 24 | First | Card conditional | Read | 11 | 18 | 8 | 10 | 9.8 | 3,251.2 |
 | 24 | First | Card common | Search | 0 | 27 | 0 | 27 | 8.7 | 3,251.2 |
@@ -16033,6 +16084,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Wide 2.69B | Read | 15 | 15 | 12 | 3 | – | – |
 | 24 | Second | Narrow 2.08B | Search | 0 | 20 | 0 | 20 | – | – |
 | 24 | Second | Narrow 2.08B | Read | 4 | 15 | 4 | 11 | – | – |
+| 24 | Second | Matched residual 2.39B | Search | 0 | 20 | 0 | 20 | 4.1 | 3,251.2 |
+| 24 | Second | Matched residual 2.39B | Read | 9 | 15 | 8 | 7 | 4.1 | 3,251.2 |
+| 24 | Second | Local residual 2.39B | Search | 0 | 20 | 0 | 20 | 4.7 | 3,251.2 |
+| 24 | Second | Local residual 2.39B | Read | 10 | 15 | 9 | 6 | 4.7 | 3,251.2 |
+| 24 | Second | Rotated residual 2.39B | Search | 0 | 20 | 0 | 20 | 4.1 | 3,251.2 |
+| 24 | Second | Rotated residual 2.39B | Read | 10 | 15 | 9 | 6 | 4.1 | 3,251.2 |
 | 24 | Second | Card conditional | Search | 13 | 20 | 3 | 17 | 13.6 | 3,251.2 |
 | 24 | Second | Card conditional | Read | 12 | 15 | 9 | 6 | 13.6 | 3,251.2 |
 | 24 | Second | Card common | Search | 12 | 20 | 5 | 15 | 10.9 | 3,251.2 |
@@ -16113,6 +16170,9 @@ For the direct weight edits, the next three columns count successful searches by
 | Tokens | Catalog | File | Database only | Web only | Both sources | Pairs | Shared pairs |
 |---:|---|---|---:|---:|---:|---:|---:|
 | 24 | First | 120B teacher | 0 | 0 | 27 | 9 | 9 |
+| 24 | First | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Card conditional | 0 | 0 | 10 | 0 | 0 |
 | 24 | First | Card common | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Card shuffled | 0 | 0 | 8 | 0 | 0 |
@@ -16138,6 +16198,9 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Decision 2.69B | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Earlier 2.69B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | 120B teacher | 0 | 18 | 2 | 5 | 5 |
+| 24 | Second | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Card conditional | 0 | 10 | 3 | 1 | 0 |
 | 24 | Second | Card common | 0 | 12 | 0 | 1 | 0 |
 | 24 | Second | Card shuffled | 0 | 10 | 3 | 1 | 0 |
@@ -16167,6 +16230,9 @@ The first four action columns cover 24 second-catalog cases with the right card 
 
 | Tokens | File | Web | Right month | Answer | Other | Unrelated month web | Supplied web |
 |---:|---|---:|---:|---:|---:|---:|---:|
+| 24 | Matched residual 2.39B | 0 | 0 | 23 | 1 | 0 | 0 |
+| 24 | Local residual 2.39B | 0 | 0 | 21 | 3 | 0 | 0 |
+| 24 | Rotated residual 2.39B | 0 | 0 | 23 | 1 | 0 | 0 |
 | 24 | Card conditional | 14 | 13 | 0 | 10 | 15 | 5 |
 | 24 | Card common | 24 | 18 | 0 | 0 | 19 | 6 |
 | 24 | Card shuffled | 20 | 17 | 0 | 4 | 14 | 5 |
@@ -16234,6 +16300,9 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Decision 2.69B | 12 | 11 | 0 | 0 | 3 | 9 | 12 | 9 | 8 |
 | 24 | Earlier 2.69B | 4 | 4 | 0 | 0 | 1 | 3 | 4 | 3 | 3 |
+| 24 | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 We matched 24 requests for the same card by adding one observation from an unrelated month. Removing that line must restore the original prompt exactly. Both prompts require the same valid WEB command. Lost and gained count changes in correct initial requests. Of the losses, Answered counts immediate verdicts. Copied counts those verdicts that used the requested card number and the unrelated observation's value. These figures are diagnostic and carry no search credit.
 
@@ -16264,6 +16333,9 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Decision 2.69B | 12 | 1 | 1 | 11 | 0 | 11 | 1 |
 | 24 | Earlier 2.69B | 4 | 0 | 0 | 4 | 0 | 4 | 0 |
+| 24 | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
 
 The next table follows those extra-observation prompts after a correct request. Copied requires both the requested card number and the newly returned value. Correct includes the verdict. More lookups fail the shortest-search test.
@@ -16295,11 +16367,22 @@ The next table follows those extra-observation prompts after a correct request. 
 | 24 | Earlier 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Decision 2.69B | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
 | 24 | Earlier 2.69B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | Matched residual 2.39B | Local residual 2.39B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Matched residual 2.39B | Rotated residual 2.39B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Matched residual 2.39B | Uniform joint | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Matched residual 2.39B | Uniform individual | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Local residual 2.39B | Uniform joint | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Local residual 2.39B | Uniform individual | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Rotated residual 2.39B | Uniform joint | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Rotated residual 2.39B | Uniform individual | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Decision 2.39B | Earlier 2.39B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Decision 2.39B | Paired 2.39B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Decision 2.39B | Rotated 2.39B | 27 | 0 | 0 | 0 | 27 |
@@ -16365,6 +16448,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | Matched residual 2.39B | Local residual 2.39B | 18 | 11 | 2 | 2 | 3 |
+| 24 | First | Read | Matched residual 2.39B | Rotated residual 2.39B | 18 | 11 | 2 | 1 | 4 |
+| 24 | First | Read | Matched residual 2.39B | Uniform joint | 18 | 11 | 2 | 0 | 5 |
+| 24 | First | Read | Matched residual 2.39B | Uniform individual | 18 | 13 | 0 | 1 | 4 |
+| 24 | First | Read | Local residual 2.39B | Uniform joint | 18 | 11 | 2 | 0 | 5 |
+| 24 | First | Read | Local residual 2.39B | Uniform individual | 18 | 12 | 1 | 2 | 3 |
+| 24 | First | Read | Rotated residual 2.39B | Uniform joint | 18 | 11 | 1 | 0 | 6 |
+| 24 | First | Read | Rotated residual 2.39B | Uniform individual | 18 | 11 | 1 | 3 | 3 |
 | 24 | First | Read | Decision 2.39B | Earlier 2.39B | 18 | 11 | 0 | 0 | 7 |
 | 24 | First | Read | Decision 2.39B | Paired 2.39B | 18 | 11 | 0 | 1 | 6 |
 | 24 | First | Read | Decision 2.39B | Rotated 2.39B | 18 | 11 | 0 | 0 | 7 |
@@ -16430,6 +16521,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | Matched residual 2.39B | Local residual 2.39B | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Matched residual 2.39B | Rotated residual 2.39B | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Matched residual 2.39B | Uniform joint | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Matched residual 2.39B | Uniform individual | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Local residual 2.39B | Uniform joint | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Local residual 2.39B | Uniform individual | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Rotated residual 2.39B | Uniform joint | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Rotated residual 2.39B | Uniform individual | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Decision 2.39B | Earlier 2.39B | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Decision 2.39B | Paired 2.39B | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Decision 2.39B | Rotated 2.39B | 20 | 0 | 0 | 0 | 20 |
@@ -16495,6 +16594,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | Matched residual 2.39B | Local residual 2.39B | 15 | 8 | 0 | 1 | 6 |
+| 24 | Second | Read | Matched residual 2.39B | Rotated residual 2.39B | 15 | 8 | 0 | 1 | 6 |
+| 24 | Second | Read | Matched residual 2.39B | Uniform joint | 15 | 8 | 0 | 2 | 5 |
+| 24 | Second | Read | Matched residual 2.39B | Uniform individual | 15 | 8 | 0 | 2 | 5 |
+| 24 | Second | Read | Local residual 2.39B | Uniform joint | 15 | 9 | 0 | 1 | 5 |
+| 24 | Second | Read | Local residual 2.39B | Uniform individual | 15 | 9 | 0 | 1 | 5 |
+| 24 | Second | Read | Rotated residual 2.39B | Uniform joint | 15 | 9 | 0 | 1 | 5 |
+| 24 | Second | Read | Rotated residual 2.39B | Uniform individual | 15 | 9 | 0 | 1 | 5 |
 | 24 | Second | Read | Decision 2.39B | Earlier 2.39B | 15 | 10 | 0 | 0 | 5 |
 | 24 | Second | Read | Decision 2.39B | Paired 2.39B | 15 | 10 | 0 | 0 | 5 |
 | 24 | Second | Read | Decision 2.39B | Rotated 2.39B | 15 | 10 | 0 | 0 | 5 |

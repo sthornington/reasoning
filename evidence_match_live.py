@@ -9,7 +9,8 @@ from skills_probe import digest
 from width_study import read
 
 m, e = w.m, w.e
-ALL = (*w.FREE, *m.GAIN, *m.ROUTES)
+PREVIOUS = (*w.FREE, *m.GAIN, *m.ROUTES)
+ALL = (*PREVIOUS, *m.RECORD)
 
 
 def marker(k):
@@ -103,10 +104,10 @@ def run(k):
     print(k, checked(k))
 
 
-def jobs():
+def jobs(files=ALL):
     from campaign import Work
 
-    for k in ALL:
+    for k in files:
         yield Work(
             k + "-matched-actions",
             marker(k),

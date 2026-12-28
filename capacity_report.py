@@ -19,6 +19,7 @@ import evidence_weight as ew
 import gain_routes as routes
 import puzzle_errors
 import reconstruction_report as rec
+import record_transfer as trans
 from followups import row
 
 m, g = c.m, c.g
@@ -32,6 +33,9 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    trans.MATCH: (trans.PARENT, trans.OFFSET, trans.REVERSE, joint.BASE),
+    trans.OFFSET: (trans.PARENT,),
+    trans.REVERSE: (trans.PARENT,),
     feedback.MATCH: (
         feedback.LOCAL,
         feedback.ROTATE,
@@ -1426,6 +1430,7 @@ def tools():
                     *m.CONTRAST,
                     *m.TIMING,
                     *m.FEEDBACK,
+                    *m.RECORD,
                 ):
                     if trial in deployments:
                         scores, doc = deployments[trial]
@@ -1493,6 +1498,7 @@ def tools():
                     *m.CONTRAST,
                     *m.TIMING,
                     *m.FEEDBACK,
+                    *m.RECORD,
                 ):
                     paired.append(
                         row(

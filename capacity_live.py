@@ -29,7 +29,11 @@ def marker(k, task):
 def config(k, task):
     """Share ancestor verification within one check and repeat it after inference."""
     marker(k, task)
-    if k in m.FEEDBACK:
+    if k in m.RECORD:
+        import record_transfer
+
+        info = record_transfer.checked()["files"][k]
+    elif k in m.FEEDBACK:
         import channel_feedback
 
         info = channel_feedback.checked()["files"][k]
@@ -227,6 +231,10 @@ def jobs(task, files=m.FILES):
 
     for k in files:
         source = m.DONE
+        if k in m.RECORD:
+            import record_transfer
+
+            source = record_transfer.DONE
         if k in m.FEEDBACK:
             import channel_feedback
 
