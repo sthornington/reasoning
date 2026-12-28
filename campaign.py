@@ -1321,26 +1321,42 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.WIDE_JOINT
                                             )
+                                            # Test the complete edit history against the
+                                            # deliberating teacher before more short screens.
+                                            history = (
+                                                evidence_gain.COMMON,
+                                                evidence_gain.PARENT,
+                                                capacity_prefix.FULL,
+                                                channel_joint.BASE,
+                                            )
+                                            yield from capacity_live.jobs(
+                                                "fresh", history[:-1]
+                                            )
+                                            yield from capacity_live.jobs(
+                                                "deliberating", history
+                                            )
                                             yield from capacity_live.jobs(
                                                 "repeat", capacity_mix.WIDE_JOINT
                                             )
-                                            yield from capacity_live.jobs(
-                                                "fresh", capacity_mix.MATCH
-                                            )
-                                            yield from capacity_live.jobs(
-                                                "fresh", capacity_mix.GAIN
-                                            )
-                                            yield from capacity_live.jobs(
-                                                "fresh", capacity_mix.ROUTES
-                                            )
+                                            for group in (
+                                                capacity_mix.MATCH,
+                                                capacity_mix.GAIN,
+                                                capacity_mix.ROUTES,
+                                                capacity_mix.PREFIX,
+                                            ):
+                                                yield from capacity_live.jobs(
+                                                    "fresh",
+                                                    [
+                                                        k
+                                                        for k in group
+                                                        if k not in history
+                                                    ],
+                                                )
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.LESSON
                                             )
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.LEVELS
-                                            )
-                                            yield from capacity_live.jobs(
-                                                "fresh", capacity_mix.PREFIX
                                             )
                                     yield from capacity_live.jobs("repeat")
                                     yield from capacity_live.jobs(
@@ -1419,7 +1435,8 @@ def order_followups(early_layouts, trimmed):
                             for group in (capacity_mix.FILES, capacity_mix.RAW):
                                 yield from capacity_live.jobs("fresh", group)
                             yield from capacity_live.jobs(
-                                "deliberating", capacity_mix.ALL
+                                "deliberating",
+                                [k for k in capacity_mix.ALL if k not in history],
                             )
                             yield from layer_reserve.jobs(rule_product.FILES)
                             yield from work_repeat.trials(rule_product.FILES)

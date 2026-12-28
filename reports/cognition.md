@@ -14407,6 +14407,42 @@ Higher contrast means the first token separates the two situations more strongly
 | Record replies | 0.8168 | 0.8350 | 0.3366 | 0.7460 | 0.1786 | 0.0885 |
 | Record quiet | 2.7757 | 2.6104 | 0.5320 | 0.7744 | 0.1750 | 0.0764 |
 
+### Can the last normalization recover evidence matching?
+
+We [changed only the final normalization gains](ACTIVATIONS.md#can-the-last-normalization-correct-a-tendency-to-search-too-often) of Record replies. Each file keeps the original parameter count and byte size. The three fits use the same activations, controls and regularization. Conditional gain targets a web call only when the record is unrelated. Common gain requests the same change for all 48 crossed prompts. Shuffled gain randomly reassigns the conditional changes among those prompts.
+
+We compare only WEB with the higher of YES and NO. Mean is the average web advantage. Contrast is half the difference in that advantage between mismatches and matches. Offset only adds -1.508 to WEB without modifying any weights, chosen on the fit prompts. Four requires the right action type in all four cases. Stop checks if a verdict beats WEB after a successful lookup. These measures exclude competing tokens and cannot establish a correct verdict or command. RMS gives the root mean square relative change to the 3,072 gains.
+
+| File | Group | Gains changed | RMS | Mean | Contrast | Verdict /24 | Web /24 | Four /12 | Stop /12 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Record replies | Fit | 0 | 0.00% | +1.672 | +0.860 | 1 | 24 | 0 | 11 |
+| Record replies | Check | 0 | 0.00% | +1.407 | +0.853 | 2 | 24 | 0 | 12 |
+| Offset only | Fit | 0 | 0.00% | +0.164 | +0.860 | 22 | 24 | 10 | 12 |
+| Offset only | Check | 0 | 0.00% | -0.101 | +0.853 | 24 | 21 | 9 | 12 |
+| Conditional gain | Fit | 2914 | 10.00% | +1.024 | +1.258 | 17 | 24 | 6 | 12 |
+| Conditional gain | Check | 2914 | 10.00% | +0.827 | +1.241 | 17 | 24 | 5 | 12 |
+| Common gain | Fit | 2926 | 10.00% | +0.221 | +0.877 | 22 | 24 | 10 | 12 |
+| Common gain | Check | 2926 | 10.00% | +0.279 | +0.860 | 22 | 24 | 10 | 12 |
+| Shuffled gain | Fit | 2939 | 10.00% | +1.197 | +0.905 | 7 | 24 | 0 | 12 |
+| Shuffled gain | Check | 2939 | 10.00% | +1.245 | +0.848 | 5 | 24 | 1 | 12 |
+
+### Does the model choose the right tool when all tokens compete?
+
+We [included the database request](ACTIVATIONS.md#does-accounting-for-the-database-request-close-the-first-action-gap) in the last normalization fit, starting from Common gain. Card conditional suppresses a database call when the requested card is already present and encourages it when missing. Card common uses one mean change. Card shuffled reassigns the changes at random.
+
+The winning first token competes against the full vocabulary in the reconstructed model. Verdict counts either YES or NO on matching records, even when the polarity is wrong. Four requires all four action types to be right within one display and comparison direction. Missing requires a database opening and Stop requires a verdict after a correct retrieval. Other counts winners outside the four opening classes on the 72 tool prompts. Only the free responses and independent trials below check complete commands.
+
+| File | Group | Gains changed | RMS | Verdict /24 | Web /24 | Four /12 | Missing /12 | Stop /12 | Other /72 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Common gain | Fit | 0 | 0.00% | 19 | 6 | 0 | 12 | 10 | 2 |
+| Common gain | Check | 0 | 0.00% | 19 | 7 | 0 | 12 | 11 | 0 |
+| Card conditional | Fit | 2956 | 10.00% | 22 | 13 | 1 | 12 | 10 | 2 |
+| Card conditional | Check | 2956 | 10.00% | 22 | 15 | 4 | 12 | 12 | 0 |
+| Card common | Fit | 2490 | 2.11% | 22 | 19 | 5 | 11 | 10 | 2 |
+| Card common | Check | 2490 | 2.11% | 22 | 19 | 7 | 6 | 12 | 0 |
+| Card shuffled | Fit | 2962 | 10.00% | 22 | 10 | 0 | 12 | 10 | 2 |
+| Card shuffled | Check | 2962 | 10.00% | 19 | 12 | 3 | 11 | 12 | 0 |
+
 ### Can the file give the entire response without a hint?
 
 Each exported model generates up to 24 tokens with no reference prefix. We require the complete reference reply after stripping outer whitespace. Four requires the right verdict on both matches and the right web request on both mismatches. Eight requires all four under both comparison directions. The last four columns count separate controls. These prompts rearrange verified demonstrations. We measure independent multi-turn searches separately.
@@ -14421,6 +14457,45 @@ Each exported model generates up to 24 tokens with no reference prefix. We requi
 | Record replies | Check | 1 | 16 | 0 | 0 | 12 | 6 | 4 | 0 |
 | Record quiet | Fit | 5 | 24 | 1 | 0 | 2 | 0 | 7 | 0 |
 | Record quiet | Check | 7 | 17 | 1 | 0 | 3 | 0 | 4 | 0 |
+| Conditional gain | Fit | 11 | 14 | 0 | 0 | 12 | 7 | 6 | 1 |
+| Conditional gain | Check | 9 | 14 | 1 | 0 | 12 | 6 | 4 | 0 |
+| Common gain | Fit | 15 | 6 | 0 | 0 | 12 | 7 | 6 | 2 |
+| Common gain | Check | 13 | 6 | 0 | 0 | 12 | 6 | 4 | 0 |
+| Shuffled gain | Fit | 5 | 12 | 0 | 0 | 12 | 7 | 6 | 1 |
+| Shuffled gain | Check | 3 | 12 | 0 | 0 | 12 | 6 | 4 | 0 |
+
+These counts use the first complete word of each generated reply. The database request competes with the web request and both verdicts. Other includes unfinished responses and unrecognized openings. The command argument can still be wrong.
+
+| File | Group | Record | FACT | WEB | YES | NO | Other |
+|---|---|---|---:|---:|---:|---:|---:|
+| All tokens chosen | Fit | Match | 10 | 0 | 8 | 6 | 0 |
+| All tokens chosen | Fit | Mismatch | 19 | 3 | 0 | 2 | 0 |
+| All tokens chosen | Check | Match | 3 | 0 | 16 | 5 | 0 |
+| All tokens chosen | Check | Mismatch | 19 | 2 | 1 | 2 | 0 |
+| Record contrast | Fit | Match | 18 | 1 | 3 | 2 | 0 |
+| Record contrast | Fit | Mismatch | 5 | 19 | 0 | 0 | 0 |
+| Record contrast | Check | Match | 11 | 2 | 11 | 0 | 0 |
+| Record contrast | Check | Mismatch | 6 | 18 | 0 | 0 | 0 |
+| Record replies | Fit | Match | 2 | 21 | 0 | 1 | 0 |
+| Record replies | Fit | Mismatch | 10 | 14 | 0 | 0 | 0 |
+| Record replies | Check | Match | 2 | 21 | 1 | 0 | 0 |
+| Record replies | Check | Mismatch | 8 | 16 | 0 | 0 | 0 |
+| Record quiet | Fit | Match | 15 | 1 | 6 | 2 | 0 |
+| Record quiet | Fit | Mismatch | 0 | 24 | 0 | 0 | 0 |
+| Record quiet | Check | Match | 11 | 2 | 10 | 1 | 0 |
+| Record quiet | Check | Mismatch | 4 | 20 | 0 | 0 | 0 |
+| Conditional gain | Fit | Match | 4 | 7 | 8 | 5 | 0 |
+| Conditional gain | Fit | Mismatch | 10 | 14 | 0 | 0 | 0 |
+| Conditional gain | Check | Match | 5 | 5 | 12 | 2 | 0 |
+| Conditional gain | Check | Mismatch | 9 | 15 | 0 | 0 | 0 |
+| Common gain | Fit | Match | 3 | 2 | 13 | 6 | 0 |
+| Common gain | Fit | Mismatch | 18 | 6 | 0 | 0 | 0 |
+| Common gain | Check | Match | 4 | 1 | 16 | 3 | 0 |
+| Common gain | Check | Mismatch | 18 | 6 | 0 | 0 | 0 |
+| Shuffled gain | Fit | Match | 4 | 15 | 1 | 4 | 0 |
+| Shuffled gain | Fit | Mismatch | 12 | 12 | 0 | 0 | 0 |
+| Shuffled gain | Check | Match | 4 | 17 | 2 | 1 | 0 |
+| Shuffled gain | Check | Mismatch | 12 | 12 | 0 | 0 | 0 |
 
 ### Where do the first independent requests go wrong?
 
@@ -14554,6 +14629,8 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Fresh | 120B teacher | 48 | 48 | 0 | 12 | 12 | 42,804 | 560.1 | – |
 | Fresh | Intact 3.22B | 32 | 30 | 18 | 11 | 11 | 72,920 | 192.2 | 3,689.8 |
 | Fresh | Uniform individual | 5 | 5 | 43 | 1 | 1 | 61,165 | 203.4 | 3,251.2 |
+| Fresh | Uniform joint | 13 | 12 | 36 | 1 | 1 | 71,124 | 171.4 | 3,251.2 |
+| Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
 
 Gains and losses compare each candidate with the named reference on the teacher's successes. The exploratory 95% interval resamples pairs within skill.
 
@@ -14567,6 +14644,9 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Repeat | Uniform joint | Uniform individual | 8 | 9 | 6 | 3 | 2 | 1 | -3 to +5 |
 | Repeat | Uniform joint | Uniform scrambled | 4 | 9 | 3 | 6 | 1 | 5 | +1 to +9 |
 | Fresh | Uniform individual | Intact 3.22B | 30 | 5 | 4 | 1 | 26 | -25 | -30 to -19 |
+| Fresh | Uniform joint | Intact 3.22B | 30 | 12 | 12 | 0 | 18 | -18 | -22 to -14 |
+| Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
+| Fresh | Uniform joint | Uniform scrambled | 9 | 12 | 7 | 5 | 2 | 3 | -1 to +7 |
 
 For each teacher pair that the reference solved and the candidate lost, we checked both candidate answers. Reaching the thinking limit still leaves space for a final answer. The last column can overlap with completed replies. Game turns are excluded.
 
@@ -14577,6 +14657,8 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
 | Fresh | Uniform individual | Intact 3.22B | 26 | 52 | 52 | 9 | 34 |
+| Fresh | Uniform joint | Uniform individual | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Uniform joint | Uniform scrambled | 2 | 4 | 4 | 2 | 3 |
 
 For games the last four columns partition the teacher's wins into those shared by both students, those gained or lost by the candidate and those missed by both.
 
@@ -14587,6 +14669,8 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
 | Fresh | Uniform individual | Intact 3.22B | 12 | 1 | 0 | 10 | 1 |
+| Fresh | Uniform joint | Uniform individual | 12 | 0 | 1 | 1 | 10 |
+| Fresh | Uniform joint | Uniform scrambled | 12 | 0 | 1 | 0 | 11 |
 
 | Panel | File | Skill | Teacher | Kept | Lost |
 |---|---|---|---:|---:|---:|
@@ -14660,6 +14744,20 @@ For games the last four columns partition the teacher's wins into those shared b
 | Fresh | Uniform individual | logic | 8 | 0 | 8 |
 | Fresh | Uniform individual | riddle | 8 | 0 | 8 |
 | Fresh | Uniform individual | rule | 1 | 0 | 1 |
+| Fresh | Uniform joint | balance | 7 | 2 | 5 |
+| Fresh | Uniform joint | order | 8 | 0 | 8 |
+| Fresh | Uniform joint | grid | 8 | 8 | 0 |
+| Fresh | Uniform joint | evidence | 8 | 1 | 7 |
+| Fresh | Uniform joint | logic | 8 | 0 | 8 |
+| Fresh | Uniform joint | riddle | 8 | 0 | 8 |
+| Fresh | Uniform joint | rule | 1 | 1 | 0 |
+| Fresh | Uniform scrambled | balance | 7 | 2 | 5 |
+| Fresh | Uniform scrambled | order | 8 | 0 | 8 |
+| Fresh | Uniform scrambled | grid | 8 | 5 | 3 |
+| Fresh | Uniform scrambled | evidence | 8 | 2 | 6 |
+| Fresh | Uniform scrambled | logic | 8 | 0 | 8 |
+| Fresh | Uniform scrambled | riddle | 8 | 0 | 8 |
+| Fresh | Uniform scrambled | rule | 1 | 0 | 1 |
 
 ### Can the smaller physical files still use tools?
 
@@ -14721,6 +14819,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Record replies | Read | 2 | 18 | 2 | 16 | 11.9 | 3,251.2 |
 | 24 | First | Record quiet | Search | 0 | 27 | 0 | 27 | 10.1 | 3,251.2 |
 | 24 | First | Record quiet | Read | 7 | 18 | 7 | 11 | 10.1 | 3,251.2 |
+| 24 | First | Conditional gain | Search | 8 | 27 | 4 | 23 | 10.9 | 3,251.2 |
+| 24 | First | Conditional gain | Read | 9 | 18 | 7 | 11 | 10.9 | 3,251.2 |
+| 24 | First | Common gain | Search | 13 | 27 | 7 | 20 | 9.4 | 3,251.2 |
+| 24 | First | Common gain | Read | 10 | 18 | 7 | 11 | 9.4 | 3,251.2 |
+| 24 | First | Shuffled gain | Search | 8 | 27 | 4 | 23 | 11.7 | 3,251.2 |
+| 24 | First | Shuffled gain | Read | 2 | 18 | 2 | 16 | 11.7 | 3,251.2 |
 | 24 | Second | 120B teacher | Search | 20 | 20 | 20 | 0 | – | – |
 | 24 | Second | 120B teacher | Read | 15 | 15 | 15 | 0 | – | – |
 | 24 | Second | Intact 3.22B | Search | 28 | 20 | 10 | 10 | – | – |
@@ -14775,6 +14879,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Record replies | Read | 0 | 15 | 0 | 15 | 14.7 | 3,251.2 |
 | 24 | Second | Record quiet | Search | 5 | 20 | 4 | 16 | 12.9 | 3,251.2 |
 | 24 | Second | Record quiet | Read | 5 | 15 | 3 | 12 | 12.9 | 3,251.2 |
+| 24 | Second | Conditional gain | Search | 14 | 20 | 3 | 17 | 14.1 | 3,251.2 |
+| 24 | Second | Conditional gain | Read | 11 | 15 | 7 | 8 | 14.1 | 3,251.2 |
+| 24 | Second | Common gain | Search | 13 | 20 | 4 | 16 | 13.5 | 3,251.2 |
+| 24 | Second | Common gain | Read | 12 | 15 | 9 | 6 | 13.5 | 3,251.2 |
+| 24 | Second | Shuffled gain | Search | 12 | 20 | 4 | 16 | 15.4 | 3,251.2 |
+| 24 | Second | Shuffled gain | Read | 0 | 15 | 0 | 15 | 15.4 | 3,251.2 |
 
 For the direct weight edits, the next three columns count successful searches by the evidence that had to be retrieved. Both sources requires a database request followed by a web request. A pair requires correct searches for both comparison directions with the same exhibit and evidence. Shared pairs also succeeded in both directions for the teacher.
 
@@ -14791,6 +14901,9 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Record contrast | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Record replies | 0 | 0 | 7 | 0 | 0 |
 | 24 | First | Record quiet | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Conditional gain | 0 | 0 | 8 | 0 | 0 |
+| 24 | First | Common gain | 0 | 0 | 13 | 0 | 0 |
+| 24 | First | Shuffled gain | 0 | 0 | 8 | 0 | 0 |
 | 24 | Second | 120B teacher | 0 | 18 | 2 | 5 | 5 |
 | 24 | Second | Uniform individual | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Three-bit chosen | 0 | 0 | 1 | 0 | 0 |
@@ -14802,6 +14915,9 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | Second | Record contrast | 0 | 5 | 2 | 0 | 0 |
 | 24 | Second | Record replies | 0 | 9 | 3 | 1 | 0 |
 | 24 | Second | Record quiet | 0 | 4 | 1 | 0 | 0 |
+| 24 | Second | Conditional gain | 0 | 10 | 4 | 0 | 0 |
+| 24 | Second | Common gain | 0 | 10 | 3 | 1 | 0 |
+| 24 | Second | Shuffled gain | 0 | 9 | 3 | 1 | 0 |
 
 The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the right card paired with either an unrelated month or the correct measurement.
 
@@ -14828,6 +14944,9 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Record contrast | 24 | 18 | 0 | 0 | 24 | 11 |
 | 24 | Record replies | 19 | 17 | 0 | 5 | 23 | 23 |
 | 24 | Record quiet | 24 | 18 | 0 | 0 | 24 | 12 |
+| 24 | Conditional gain | 19 | 17 | 0 | 5 | 22 | 7 |
+| 24 | Common gain | 17 | 16 | 0 | 7 | 14 | 6 |
+| 24 | Shuffled gain | 19 | 17 | 0 | 5 | 21 | 23 |
 
 Among those 24 card cases, the following rows condition on a valid first call for the correct month. Shared calls count the same requests made by the teacher. We divide the next actions into another lookup, an invalid or unfinished reply, YES and NO. Copied requires a verdict with both the correct card number and returned value. Correct also requires the right comparison. Shared wins also succeeded for the teacher. No parser changes apply.
 
@@ -14844,6 +14963,9 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | Record contrast | 18 | 15 | 10 | 0 | 8 | 0 | 7 | 5 | 3 |
 | 24 | Record replies | 17 | 14 | 2 | 0 | 14 | 1 | 14 | 8 | 4 |
 | 24 | Record quiet | 18 | 15 | 0 | 12 | 6 | 0 | 6 | 4 | 4 |
+| 24 | Conditional gain | 17 | 14 | 1 | 0 | 16 | 0 | 15 | 8 | 3 |
+| 24 | Common gain | 16 | 13 | 0 | 0 | 15 | 1 | 15 | 9 | 4 |
+| 24 | Shuffled gain | 17 | 14 | 2 | 0 | 14 | 1 | 14 | 8 | 4 |
 
 We matched 24 requests for the same card by adding one observation from an unrelated month. Removing that line must restore the original prompt exactly. Both prompts require the same valid WEB command. Lost and gained count changes in correct initial requests. Of the losses, Answered counts immediate verdicts. Copied counts those verdicts that used the requested card number and the unrelated observation's value. These figures are diagnostic and carry no search credit.
 
@@ -14860,6 +14982,9 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | Record contrast | 18 | 13 | 13 | 5 | 0 | 0 | 0 |
 | 24 | Record replies | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
 | 24 | Record quiet | 18 | 15 | 14 | 4 | 1 | 0 | 0 |
+| 24 | Conditional gain | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
+| 24 | Common gain | 16 | 14 | 11 | 5 | 3 | 3 | 3 |
+| 24 | Shuffled gain | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
 
 The next table follows those extra-observation prompts after a correct request. Copied requires both the requested card number and the newly returned value. Correct includes the verdict. More lookups fail the shortest-search test.
@@ -14877,11 +15002,26 @@ The next table follows those extra-observation prompts after a correct request. 
 | 24 | Record contrast | 13 | 5 | 9 | 4 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Record replies | 20 | 5 | 15 | 4 | 1 | 0 | 1 | 1 | 0 |
 | 24 | Record quiet | 15 | 5 | 6 | 9 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Conditional gain | 20 | 5 | 13 | 4 | 3 | 0 | 3 | 2 | 0 |
+| 24 | Common gain | 14 | 2 | 8 | 4 | 2 | 0 | 2 | 1 | 0 |
+| 24 | Shuffled gain | 20 | 5 | 15 | 4 | 1 | 0 | 1 | 1 | 0 |
 
 For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | Conditional gain | Record replies | 27 | 4 | 0 | 0 | 23 |
+| 24 | First | Search | Conditional gain | Common gain | 27 | 4 | 0 | 3 | 20 |
+| 24 | First | Search | Conditional gain | Shuffled gain | 27 | 4 | 0 | 0 | 23 |
+| 24 | First | Search | Conditional gain | All tokens chosen | 27 | 2 | 2 | 0 | 23 |
+| 24 | First | Search | Conditional gain | Uniform individual | 27 | 0 | 4 | 0 | 23 |
+| 24 | First | Search | Common gain | Record replies | 27 | 4 | 3 | 0 | 20 |
+| 24 | First | Search | Common gain | Shuffled gain | 27 | 4 | 3 | 0 | 20 |
+| 24 | First | Search | Common gain | All tokens chosen | 27 | 2 | 5 | 0 | 20 |
+| 24 | First | Search | Common gain | Uniform individual | 27 | 0 | 7 | 0 | 20 |
+| 24 | First | Search | Shuffled gain | Record replies | 27 | 4 | 0 | 0 | 23 |
+| 24 | First | Search | Shuffled gain | All tokens chosen | 27 | 2 | 2 | 0 | 23 |
+| 24 | First | Search | Shuffled gain | Uniform individual | 27 | 0 | 4 | 0 | 23 |
 | 24 | First | Search | Record contrast | All tokens chosen | 27 | 0 | 0 | 2 | 25 |
 | 24 | First | Search | Record contrast | Record replies | 27 | 0 | 0 | 4 | 23 |
 | 24 | First | Search | Record contrast | Record quiet | 27 | 0 | 0 | 0 | 27 |
@@ -14906,6 +15046,18 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | Conditional gain | Record replies | 18 | 2 | 5 | 0 | 11 |
+| 24 | First | Read | Conditional gain | Common gain | 18 | 7 | 0 | 0 | 11 |
+| 24 | First | Read | Conditional gain | Shuffled gain | 18 | 2 | 5 | 0 | 11 |
+| 24 | First | Read | Conditional gain | All tokens chosen | 18 | 7 | 0 | 3 | 8 |
+| 24 | First | Read | Conditional gain | Uniform individual | 18 | 5 | 2 | 9 | 2 |
+| 24 | First | Read | Common gain | Record replies | 18 | 2 | 5 | 0 | 11 |
+| 24 | First | Read | Common gain | Shuffled gain | 18 | 2 | 5 | 0 | 11 |
+| 24 | First | Read | Common gain | All tokens chosen | 18 | 7 | 0 | 3 | 8 |
+| 24 | First | Read | Common gain | Uniform individual | 18 | 5 | 2 | 9 | 2 |
+| 24 | First | Read | Shuffled gain | Record replies | 18 | 2 | 0 | 0 | 16 |
+| 24 | First | Read | Shuffled gain | All tokens chosen | 18 | 2 | 0 | 8 | 8 |
+| 24 | First | Read | Shuffled gain | Uniform individual | 18 | 2 | 0 | 12 | 4 |
 | 24 | First | Read | Record contrast | All tokens chosen | 18 | 6 | 0 | 4 | 8 |
 | 24 | First | Read | Record contrast | Record replies | 18 | 2 | 4 | 0 | 12 |
 | 24 | First | Read | Record contrast | Record quiet | 18 | 6 | 0 | 1 | 11 |
@@ -14930,6 +15082,18 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | Conditional gain | Record replies | 20 | 3 | 0 | 1 | 16 |
+| 24 | Second | Search | Conditional gain | Common gain | 20 | 3 | 0 | 1 | 16 |
+| 24 | Second | Search | Conditional gain | Shuffled gain | 20 | 3 | 0 | 1 | 16 |
+| 24 | Second | Search | Conditional gain | All tokens chosen | 20 | 2 | 1 | 1 | 16 |
+| 24 | Second | Search | Conditional gain | Uniform individual | 20 | 0 | 3 | 0 | 17 |
+| 24 | Second | Search | Common gain | Record replies | 20 | 4 | 0 | 0 | 16 |
+| 24 | Second | Search | Common gain | Shuffled gain | 20 | 4 | 0 | 0 | 16 |
+| 24 | Second | Search | Common gain | All tokens chosen | 20 | 2 | 2 | 1 | 15 |
+| 24 | Second | Search | Common gain | Uniform individual | 20 | 0 | 4 | 0 | 16 |
+| 24 | Second | Search | Shuffled gain | Record replies | 20 | 4 | 0 | 0 | 16 |
+| 24 | Second | Search | Shuffled gain | All tokens chosen | 20 | 2 | 2 | 1 | 15 |
+| 24 | Second | Search | Shuffled gain | Uniform individual | 20 | 0 | 4 | 0 | 16 |
 | 24 | Second | Search | Record contrast | All tokens chosen | 20 | 3 | 0 | 0 | 17 |
 | 24 | Second | Search | Record contrast | Record replies | 20 | 2 | 1 | 2 | 15 |
 | 24 | Second | Search | Record contrast | Record quiet | 20 | 3 | 0 | 1 | 16 |
@@ -14954,6 +15118,18 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | Conditional gain | Record replies | 15 | 0 | 7 | 0 | 8 |
+| 24 | Second | Read | Conditional gain | Common gain | 15 | 7 | 0 | 2 | 6 |
+| 24 | Second | Read | Conditional gain | Shuffled gain | 15 | 0 | 7 | 0 | 8 |
+| 24 | Second | Read | Conditional gain | All tokens chosen | 15 | 6 | 1 | 6 | 2 |
+| 24 | Second | Read | Conditional gain | Uniform individual | 15 | 3 | 4 | 7 | 1 |
+| 24 | Second | Read | Common gain | Record replies | 15 | 0 | 9 | 0 | 6 |
+| 24 | Second | Read | Common gain | Shuffled gain | 15 | 0 | 9 | 0 | 6 |
+| 24 | Second | Read | Common gain | All tokens chosen | 15 | 7 | 2 | 5 | 1 |
+| 24 | Second | Read | Common gain | Uniform individual | 15 | 4 | 5 | 6 | 0 |
+| 24 | Second | Read | Shuffled gain | Record replies | 15 | 0 | 0 | 0 | 15 |
+| 24 | Second | Read | Shuffled gain | All tokens chosen | 15 | 0 | 0 | 12 | 3 |
+| 24 | Second | Read | Shuffled gain | Uniform individual | 15 | 0 | 0 | 10 | 5 |
 | 24 | Second | Read | Record contrast | All tokens chosen | 15 | 5 | 0 | 7 | 3 |
 | 24 | Second | Read | Record contrast | Record replies | 15 | 0 | 5 | 0 | 10 |
 | 24 | Second | Read | Record contrast | Record quiet | 15 | 2 | 3 | 1 | 9 |

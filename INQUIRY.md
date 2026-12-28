@@ -1,10 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-On fresh reasoning tasks the intact 3.22B student kept 30 of 48 pairs solved by the 120B teacher. The 2.39B cut kept five. Direct weight edits recovered 11 successful short searches out of 192. A further edit raised that to 19 but reduced correct answers with the evidence supplied from 25 to two out of 48.
+On fresh reasoning tasks the intact 3.22B student kept 30 of 48 pairs solved by the 120B teacher. Joint channel selection at 2.39B kept 12 and individual selection kept five. At the latter width a series of edits recovered 11 successful short searches out of 192, then 19, then 26. The last edit still missed 36 of the teacher’s 47 successful short searches.
 
 The [Fresh panel](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) measures reasoning before the tool edits. Separately, the first four rounds of edits brought the 2.39B file from zero searches to 11. Five were successes shared with the 120B teacher. No search problem succeeded in both comparison directions. On 24 matched questions, adding a measurement from the wrong month reduced correct web calls from 17 to zero.
 
-We [located a signal for deciding whether evidence applies](INQUIRY.md#can-we-locate-the-decision-to-search-for-another-month) in two layers. All three attempts to improve that decision increased unnecessary searches. See [how we chose the original edits](INQUIRY.md#did-recomputing-the-edit-recover-independent-search) and [what happened after the web call](INQUIRY.md#what-happens-between-a-correct-call-and-the-final-decision).
+We [located a signal for deciding whether evidence applies](INQUIRY.md#can-we-locate-the-decision-to-search-for-another-month) in two layers. All three initial attempts to improve that decision increased unnecessary searches. A [change to the last normalization](INQUIRY.md#can-we-recover-reading-without-giving-up-search) recovered some reading ability. We also [compared three channel rankings](INQUIRY.md#did-optimizing-channel-interactions-help-at-the-same-size) at exactly the same deployment size.
 
 At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. Individual selection already kept 35 before refitting. Refitting only four layers kept 39 reasoning successes. At 24 tokens per turn it kept 10 of 20 teacher searches on the independent catalog and zero of 27 on the first. The full refit lost all 20 on the independent catalog.
 
@@ -349,7 +349,14 @@ Individual selection keeps the channels with the largest separate effects. Joint
 
 On 32 separate premise pairs, the joint file preserved the intact model's final response better than individual selection on 13 pairs and worse on 19. Aggregate error rose by 2.84%. The paired 95% interval ranged from 1.73% better to 7.83% worse.
 
-On the [repeat reasoning panel](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games), joint selection kept nine of the teacher's 48 successes. It gained three pairs and lost two compared with individual selection. The net gain of one has a descriptive 95% interval from −3 to +5. The scrambled control kept four pairs, yet won two of the teacher’s games. Joint and individual selection both won none. This gives us no reliable advantage over the simpler ranking.
+**Joint selection led on both reasoning panels at the same file size.** Each [reasoning panel](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) contains 56 pairs. The 120B teacher solved 48 in each. The columns count those same successes retained by each student. The exploratory 95% intervals resample pairs within skills.
+
+| Panel | Intact 3.22B | Individual | Joint | Scrambled | Joint minus individual | Joint minus scrambled |
+|---|---:|---:|---:|---:|---:|---:|
+| Repeat | 32 | 8 | 9 | 4 | +1 (−3 to +5) | +5 (+1 to +9) |
+| Fresh | 30 | 5 | 12 | 9 | +7 (+3 to +12) | +3 (−1 to +7) |
+
+On Fresh, Joint gained eight teacher successes and lost one relative to Individual. It kept eight grid pairs, two arithmetic pairs, one supplied-evidence pair and the only rule pair the teacher solved. It kept no ordering, logic or riddle pairs. All twelve successes were among the thirty the intact student had retained. Joint won zero games on Repeat and one on Fresh, the same counts as Individual. Scrambled won two and zero. Both comparisons have one panel where the interval includes zero. We [registered a repeat at 2.69B](ACTIVATIONS.md#does-joint-channel-selection-repeat-at-269b).
 
 All three uniform files answered immediately on every episode at 24 tokens per turn. Each completed zero of 192 searches. When supplied with the evidence, Individual answered 14 of 24 correctly on the first catalog, versus 11 each for Joint and Scrambled. All three answered 11 of 24 correctly on the second catalog. The [next comparison](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses complete verified teacher replies to choose layer widths.
 
@@ -502,6 +509,23 @@ On the [check exhibits without a reference prefix](reports/cognition.md#can-the-
 | Control layers with contrast | 15 | 0 | 12 | 5 | 4 | 12 | 10 |
 
 After the 13 correct requests with the selected contrast edit, the model made nine further lookups and gave four invalid or unfinished replies. The ordinary edit gained 11 complete searches and lost three relative to the parent. Among the teacher's successes it gained four searches, lost one and lost 20 previously correct reading cases. None of the three files completed both directions of any search pair the teacher solved. We reject all three as replacements.
+
+### Can we recover reading without giving up search?
+
+**Changing the final normalization improved both tasks relative to the immediate parent.** Starting from Record replies, we changed only the gains applied after the last transformer layer. The [three files](reports/cognition.md#can-the-last-normalization-recover-evidence-matching) retain all 2,386,197,504 parameters and the same 1,413,442,464 bytes. The common edit requested the same shift away from searching across the 48 crossed training prompts. The conditional edit requested different shifts depending on which evidence was present. The control shuffled those requests.
+
+| File at 24 tokens per turn | Searches /192 | Teacher searches kept /47 | Reading /48 | Teacher reading kept /33 | Unneeded web calls /24 |
+|---|---:|---:|---:|---:|---:|
+| Individual cut before tool edits | 0 | 0 | 25 | 24 | 0 |
+| Earlier full-reply file | 11 | 5 | 25 | 22 | 0 |
+| Record replies parent | 19 | 8 | 2 | 2 | 23 |
+| Conditional gain | 22 | 7 | 20 | 14 | 7 |
+| Common gain | 26 | 11 | 22 | 16 | 6 |
+| Shuffled gain | 20 | 8 | 2 | 2 | 23 |
+
+Common gain kept all eight searches and both reading cases it shared with the teacher through its immediate parent. It added three teacher searches and 14 reading cases. Across all questions it gained eight searches and lost one. Relative to the earlier full-reply file, it gained seven teacher searches but lost one, and gained two teacher reading cases but lost eight. No normalization edit solved a search pair the teacher solved in both directions. The results use two development catalogs and the short-budget teacher.
+
+**The first-token comparison missed a competing action.** On separate check prompts, the parent chose the expected action type 26 times out of 48 when comparing only WEB with YES and NO. Applying a single fitted offset raised that to 45 and the exported common edit reached 46. But when the exported model generated [complete responses](reports/cognition.md#can-the-file-give-the-entire-response-without-a-hint), it asked the database for a card it already had on 18 of 24 mismatches. Only six requested the correct web record. It gave 13 of 24 correct verdicts on matching records and solved none of the twelve complete sets of four. We therefore [added the missing database action](ACTIVATIONS.md#does-accounting-for-the-database-request-close-the-first-action-gap) to the next test.
 
 ### Can we move the older student's search skill to the four-layer file?
 

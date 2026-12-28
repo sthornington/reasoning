@@ -53,6 +53,17 @@ class FinalNorm(unittest.TestCase):
         self.assertLess(out[g.TARGET][60], 0)
         self.assertEqual(shift, 0.0)
 
+    def test_deliberating_runs_include_all_three_predecessors(self):
+        plan = list(campaign.plan())
+        earlier = [g.COMMON, g.PARENT, g.e.SOURCE, g.e.b.BASE]
+        trials = list(c.jobs("deliberating", earlier))
+        for k, trial in zip(earlier, trials, strict=True):
+            self.assertEqual(plan.count(trial), 1)
+            self.assertLess(plan.index(next(c.jobs("fresh", [k]))), plan.index(trial))
+            self.assertGreater(
+                plan.index(next(c.jobs("main", [g.COMMON]))), plan.index(trial)
+            )
+
     def test_all_gain_models_get_paired_and_tool_evaluations(self):
         plan = list(campaign.plan())
         start = plan.index(g.job())
