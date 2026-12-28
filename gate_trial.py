@@ -23,7 +23,7 @@ FILES = {
     **t.fit.NATIVE,
     t.bridge.BASE: t.bridge.FILES[t.bridge.BASE],
     "map-pair": t.bridge.FILES["map-pair"],
-    **t.native.FILES,
+    **t.native.DEPLOYED,
     t.repair.LIFT: "Intact, lifted",
     **t.order.FILES,
     **t.route.axis.FILES,

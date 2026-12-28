@@ -29,7 +29,7 @@ ALL = {
     **mix.FILES,
     **sites.FILES,
     **protect.FILES,
-    **native.FILES,
+    **native.DEPLOYED,
     **route.FILES,
     **lift.FILES,
     **repair.FILES,
@@ -64,7 +64,7 @@ def spec(k, mode):
             **task.config(bridge.BASE, mode),
             "adapter": route.info(k)["sha256"],
         }
-    if k in native.FILES:
+    if k in native.DEPLOYED:
         return {
             **task.config(bridge.BASE, mode),
             "adapter": native.checked(k)["sha256"],
@@ -117,7 +117,7 @@ def adapter_files(k):
         return lift.MODEL, lift.path(k)
     if k in route.FILES:
         return route.base(k), route.path(k)
-    if k in native.FILES:
+    if k in native.DEPLOYED:
         return bridge.path(bridge.BASE), native.path(k)
     if k in bridge.EDITS:
         return bridge.path(bridge.BASE), bridge.path(k)
@@ -178,7 +178,7 @@ def jobs(mode, arms=FILES):
             requires.extend((fit.marker(k), marker(BASE, mode)))
         if k in route.FILES:
             requires.extend((route.source(k).DONE, marker(route.PARENT, mode)))
-        if k in native.FILES:
+        if k in native.DEPLOYED:
             requires.extend((native.marker(k), marker(bridge.BASE, mode)))
         if k in protect.FILES:
             requires.extend((protect.marker(k), marker(protect.h.PARENT, mode)))

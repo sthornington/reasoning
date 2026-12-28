@@ -41,7 +41,7 @@ EDITS = {
     **mix.FILES,
     **sites.FILES,
     **protect.FILES,
-    **native.FILES,
+    **native.DEPLOYED,
     **route.FILES,
     **lift.FILES,
     **repair.FILES,
@@ -70,7 +70,7 @@ def marker(k):
         return lift.ROOT / k / "reserve.json"
     if k in route.FILES:
         return route.ROOT / k / "reserve.json"
-    if k in native.FILES:
+    if k in native.DEPLOYED:
         return native.ROOT / k / "reserve.json"
     if k in protect.FILES:
         return protect.ROOT / k / "reserve.json"
@@ -98,7 +98,7 @@ def adapter_info(k):
         return lift.path(k), lift.checked()[k]
     if k in route.FILES:
         return route.path(k), route.info(k)
-    if k in native.FILES:
+    if k in native.DEPLOYED:
         return native.path(k), native.checked(k)
     if k in protect.FILES:
         return protect.path(k), protect.checked(k)["edits"][k]
@@ -124,7 +124,7 @@ def adapter_base(k):
         return route.base(k)
     if k in lift.FILES or k in repair.FILES:
         return lift.MODEL
-    return bridge.path(bridge.BASE) if k in native.FILES else lora.b.path(t.BASE)
+    return bridge.path(bridge.BASE) if k in native.DEPLOYED else lora.b.path(t.BASE)
 
 
 def spec(k):
@@ -165,7 +165,7 @@ def spec(k):
             "role": k,
             **(
                 {"model": bridge.fold.checked(bridge.BASE)["sha256"]}
-                if k in native.FILES or k in route.FILES
+                if k in native.DEPLOYED or k in route.FILES
                 else {}
             ),
             "adapter": adapter_info(k)[1]["sha256"],
@@ -214,7 +214,7 @@ def jobs(arms=ARMS):
             required = (repair.DONE, marker(repair.LIFT))
         elif k in order.FILES:
             required = (order.receipt(k), marker("guard-strong"))
-        elif k in native.FILES:
+        elif k in native.DEPLOYED:
             required = (native.marker(k), marker(bridge.BASE))
         elif k in protect.FILES:
             required = (protect.marker(k),)

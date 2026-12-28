@@ -6,9 +6,45 @@ from types import SimpleNamespace
 import torch
 
 import paired_stream as s
+import stream_geometry as geometry
 
 
 class Paired(unittest.TestCase):
+    def test_composed_weights_are_invariant_to_the_factor_basis(self):
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(7283)
+            a = torch.randn(8, 19, dtype=torch.double)
+            b = torch.randn(16, 8, dtype=torch.double)
+            c = torch.randn_like(a)
+            q = torch.linalg.qr(torch.randn(8, 8, dtype=torch.double)).Q
+            rotated = (q @ a, b @ q.T)
+            norm = float((b @ a).norm()) * s.d.ALPHA / s.d.RANK
+            self.assertAlmostEqual(geometry.product((a, b), rotated), norm**2)
+            layers = geometry.measure(
+                {"common": [rotated], "change": [(c, b)], "both": [(a + c, b)]}
+            )
+            norms = geometry.summarize(layers)
+            self.assertAlmostEqual(norms[0], norm)
+            self.assertLess(norms[-1], 1e-6)
+            self.assertRaises(ValueError, geometry.product, (a, b), (c, b.T))
+
+    def test_each_width_uses_its_own_deployment_and_receipt(self):
+        import layer_reserve as z
+        import state_tools as tools
+        import work_repeat as repeat
+
+        for keys, base in (
+            (s.FILES, s.f.model(next(iter(s.FILES)))),
+            (s.native.STREAM, s.native.b.path(s.native.b.BASE)),
+        ):
+            self.assertEqual(len({z.marker(k) for k in keys}), 3)
+            self.assertEqual(len({repeat.marker(k) for k in keys}), 3)
+            for k in keys:
+                self.assertEqual(tools.adapter_files(k)[0], base)
+                self.assertEqual(z.adapter_base(k), base)
+        for folded in (True, False):
+            self.assertIn(s.job(folded=folded).marker, geometry.job(folded).requires)
+
     def test_recovery_categories(self):
         self.assertEqual(
             s.recoveries(set("abcd"), set("cde"), set("abdefg"), set("abdfh")),

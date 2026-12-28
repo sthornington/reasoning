@@ -15,16 +15,27 @@ FILES = {
     "native-steps": "1.71B, trained steps",
     "native-answers": "1.71B, trained answers",
 }
-NARROW = {**b.FILES, **FILES}
+STREAM = {
+    "stream-fold-change": "1.71B, paired change",
+    "stream-fold-common": "1.71B, pair average",
+    "stream-fold-both": "1.71B, full residual",
+}
+STREAM_DONE = ROOT / "stream" / "complete.json"
+DEPLOYED = {**FILES, **STREAM}
+NARROW = {**b.FILES, **DEPLOYED}
 
 
 def marker(k):
+    if k in STREAM:
+        return STREAM_DONE
     if k not in FILES:
         raise ValueError("Unknown native fit")
     return ROOT / k / "fit.json"
 
 
 def path(k):
+    if k in STREAM:
+        return STREAM_DONE.with_name(k + ".gguf")
     return marker(k).with_name("down.gguf")
 
 
@@ -98,6 +109,10 @@ def validate(k, data):
 
 
 def checked(k):
+    if k in STREAM:
+        import paired_stream
+
+        return paired_stream.checked(folded=True)["edits"][k]
     doc = read(marker(k))
     if config(k) != doc["config"] or digest(doc["data"]) != doc["digest"]:
         raise ValueError("Modified fit")

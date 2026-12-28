@@ -1,9 +1,11 @@
 """Rebuild paired residual changes after a physical FFN cut with a fixed-size LoRA."""
 
+import argparse
 import math
 
 import card_order_fit as f
 import residual_lora as residual
+import state_native as native
 from binding_portable import checksum
 from core_fit import backbone_of, layers_of
 from followups import row
@@ -31,21 +33,22 @@ def panels():
     return train, test
 
 
-def config():
+def config(*, folded=False):
     dep = f.l.config()
+    base = native.b.fold.checked(native.b.BASE)["sha256"] if folded else dep["donor"]
     return {
         "version": 1,
         "intact": dep["model"],
-        "base": dep["donor"],
+        "base": base,
         "cases": digest((panels(), s.lessons.DIRECT, s.END[:1])),
         "seed": SEED,
         "rank": d.RANK,
         "alpha": d.ALPHA,
         "gain": GAIN,
         "ridge": RIDGE,
-        "arms": list(FILES),
+        "arms": list(native.STREAM if folded else FILES),
         "layers": f.l.cut.f.N,
-        "width": f.l.cut.WIDTH,
+        "width": native.b.fold.WIDTH if folded else f.l.cut.WIDTH,
     }
 
 
@@ -215,11 +218,12 @@ def compare(current, target, base):
     return values
 
 
-def run():
+def run(*, folded=False):
     import torch
 
-    cfg = config()
-    DONE.parent.mkdir(parents=True, exist_ok=True)
+    cfg = config(folded=folded)
+    dest = native.STREAM_DONE if folded else DONE
+    dest.parent.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(2)
     with torch.no_grad(), s.card_focus.deployed(f.MODELS["intact"]) as (wide, g):
         batches = encode(wide)
@@ -227,7 +231,12 @@ def run():
         desired = run_layers(wide, batches["fit"])[0]
         print("Reference captured", len(desired), desired[0].shape, flush=True)
     del wide
-    with torch.no_grad(), s.card_focus.deployed(f.MODELS["cut"]) as (engine, g):
+    recipient = (
+        native.b.narrow(native.b.config())
+        if folded
+        else s.card_focus.deployed(f.MODELS["cut"])
+    )
+    with torch.no_grad(), recipient as (engine, g):
         check = encode(engine)
         for label, (ids, points, choices) in check.items():
             x, p, q = batches[label]
@@ -244,9 +253,9 @@ def run():
                 for k, v in (("intact", target), ("cut", base))
             },
         }
-        for key in FILES:
+        for key in cfg["arms"]:
             mode = key.split("-")[-1]
-            path = f.path(key)
+            path = native.path(key) if folded else f.path(key)
             states, scores, factors = run_layers(
                 engine, batches["fit"], reference=desired, arm=mode
             )
@@ -267,30 +276,32 @@ def run():
                 "parameters": sum(a.numel() + b.numel() for a, b in factors),
             }
             print(key, data["tests"][key], flush=True)
-    if cfg != config():
+    if cfg != config(folded=folded):
         raise ValueError("Changed base")
     validate(cfg, data)
-    write(DONE, {"config": cfg, "data": data, "digest": digest(data)})
-    checked()
+    write(dest, {"config": cfg, "data": data, "digest": digest(data)})
+    checked(folded=folded)
 
 
 def validate(cfg, data):
     edits = data["edits"]
-    if set(edits) != set(FILES) or len({v["sha256"] for v in edits.values()}) != len(
-        FILES
+    arms = cfg["arms"]
+    if set(edits) != set(arms) or len({v["sha256"] for v in edits.values()}) != len(
+        arms
     ):
         raise ValueError("Incomplete adapter set")
     if len({v["bytes"] for v in edits.values()}) != 1:
         raise ValueError("Different budgets")
     for k, v in edits.items():
+        path = native.path(k) if k in native.STREAM else f.path(k)
         if (
-            checksum(f.path(k)) != v["sha256"]
-            or f.path(k).stat().st_size != v["bytes"]
+            checksum(path) != v["sha256"]
+            or path.stat().st_size != v["bytes"]
             or v["parameters"]
             != cfg["rank"] * cfg["layers"] * (cfg["width"] + d.HIDDEN)
         ):
             raise ValueError("Changed file")
-    if set(data["tests"]) != {"cut", "intact", *FILES}:
+    if set(data["tests"]) != {"cut", "intact", *arms}:
         raise ValueError("Incomplete endpoints")
     for k, tests in data["tests"].items():
         if set(tests) != {"checked", "immediate"}:
@@ -309,9 +320,9 @@ def validate(cfg, data):
                 raise ValueError("Invalid measurement")
 
 
-def checked():
-    doc = read(DONE)
-    if doc["config"] != config() or doc["digest"] != digest(doc["data"]):
+def checked(*, folded=False):
+    doc = read(native.STREAM_DONE if folded else DONE)
+    if doc["config"] != config(folded=folded) or doc["digest"] != digest(doc["data"]):
         raise ValueError("Changed paired correction")
     validate(doc["config"], doc["data"])
     return doc["data"]
@@ -334,6 +345,16 @@ def report():
         return []
     data = checked()
     titles = {"intact": "Intact", "cut": "Cut", **FILES}
+    folded = native.STREAM_DONE.is_file()
+    if folded:
+        other = checked(folded=True)
+        if data["tests"]["intact"] != other["tests"]["intact"]:
+            raise ValueError("The reference probe changed across widths")
+        titles.update({"folded": "1.71B unadapted", **native.STREAM})
+        data["tests"]["folded"] = other["tests"]["cut"]
+        for k in native.STREAM:
+            data["tests"][k] = other["tests"][k]
+        data["edits"].update(other["edits"])
     rows = []
     for k, title in titles.items():
         tests = data["tests"][k]
@@ -343,7 +364,7 @@ def report():
     lines = [
         "### Can a narrow model recover changes in the residual stream?",
         "",
-        "The [paired fit](ACTIVATIONS.md#can-we-repair-the-response-to-a-changed-premise-after-cutting-the-model) uses 64 training pairs and the intact model as an intermediate reference. Each weight edit uses the same rank and width. At every layer we regress the error in the pair average, the signed deviation from that average or the full error. Earlier corrections remain active while fitting the next layer.",
+        "The [paired fit](ACTIVATIONS.md#can-we-repair-the-response-to-a-changed-premise-after-cutting-the-model) uses 64 training pairs and the intact model as an intermediate reference. Each fit uses rank eight. At every layer we regress the error in the pair average, the signed deviation from that average or the full error. Earlier corrections remain active while fitting the next layer. Each student uses its own unadapted file as the denominator. Cut denotes 2.69B.",
         "",
         "On 32 different pairs, Mean and Change give the error relative to the original cut at the end of the prompt. Lower is better. The errors pool squared differences across all layers and use the square root. Both rows use the same prompt, with differences possible from batching. Immediate closes work at once. Checked supplies a verified calculation. Both supply the common answer prefix. Margin favors the correct token over its counterpart at the first difference. Correct requires it to beat the vocabulary. A pair needs both correct.",
         "",
@@ -354,11 +375,15 @@ def report():
     ]
     files = {"intact": f.l.MODEL, "cut": f.model(next(iter(FILES)))}
     sizes = {k: read(p.with_suffix(".json")) for k, p in files.items()}
+    if folded:
+        sizes["folded"] = native.b.fold.spec()
     costs = []
     for k, title in titles.items():
-        base = sizes["intact" if k == "intact" else "cut"]
+        base = sizes[k if k in sizes else "folded" if k in native.STREAM else "cut"]
         edit = data["edits"].get(k, {"parameters": 0, "bytes": 0})
-        role = {"cut": z.t.BASE, "intact": z.t.INTACT}.get(k, k)
+        role = {"cut": z.t.BASE, "intact": z.t.INTACT, "folded": z.bridge.BASE}.get(
+            k, k
+        )
         runtime = ["–", "–"]
         if z.marker(role).is_file():
             _, _, _, seconds, mib = z.checked(role)
@@ -384,13 +409,14 @@ def report():
     )
     teacher, intact, cut = [z.checked(k) for k in ("teacher", z.t.INTACT, z.t.BASE)]
     results = []
-    for k, title in FILES.items():
+    for k, title in {**FILES, **native.STREAM}.items():
         if z.marker(k).is_file():
             candidate = z.checked(k)
+            baseline = z.checked(z.bridge.BASE) if k in native.STREAM else cut
             results.append(
                 row(
                     title,
-                    *recoveries(intact[0], cut[0], teacher[0], candidate[0]),
+                    *recoveries(intact[0], baseline[0], teacher[0], candidate[0]),
                     len(candidate[1]),
                     len(teacher[1] - candidate[1]),
                 )
@@ -398,9 +424,9 @@ def report():
     if results:
         lines.extend(
             [
-                "No calculations or partial answers are supplied in these independent trials. Recovered counts the intact student's successes lost in the cut and restored by the edit. Beyond both counts new teacher successes that neither baseline solved. Lost counts original cut successes the edit missed.",
+                "No calculations or partial answers are supplied in these independent trials. Recovered counts the intact student's successes lost in the cut and restored by the edit. Beyond both counts new teacher successes that neither baseline solved. Lost counts original cut successes the edit missed. At 2.69B the cut lost 49 intact pairs and solved 14 pairs in total. At 1.71B it lost all 61 and solved zero.",
                 "",
-                "| File | Pairs /112 | Recovered /49 | Beyond both | Lost /14 | Teacher pairs missed /95 | Wins /24 | Teacher wins missed /24 |",
+                "| File | Pairs /112 | Recovered | Beyond both | Lost | Teacher pairs missed /95 | Wins /24 | Teacher wins missed /24 |",
                 "|---|---:|---:|---:|---:|---:|---:|---:|",
                 *results,
                 "",
@@ -409,13 +435,22 @@ def report():
     return lines
 
 
-def job():
+def job(*, folded=False):
     from campaign import Work
 
+    if folded:
+        return Work(
+            "paired-stream-folded",
+            native.STREAM_DONE,
+            ("./torch-run", "paired_stream.py", "--folded"),
+            (DONE, native.b.DONE),
+        )
     return Work(
         "paired-stream", DONE, ("./torch-run", "paired_stream.py"), (f.l.cut.DONE,)
     )
 
 
 if __name__ == "__main__":
-    run()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--folded", action="store_true")
+    run(folded=cli.parse_args().folded)

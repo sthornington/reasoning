@@ -38,6 +38,8 @@ FILES = (
     *o.f.RESTORE,
     *o.f.REFLECT,
     *o.f.STREAM,
+    z.bridge.BASE,
+    *z.native.STREAM,
 )
 
 
@@ -149,6 +151,8 @@ def run(k):
     options = {}
     if k in z.EDITS:
         options.update(model_path=z.adapter_base(k), adapter=z.adapter_info(k)[0])
+    elif k == z.bridge.BASE:
+        options.update(model_path=z.bridge.path(k))
     live.run_plan(marker(k), spec(k), panel_inputs=(*panel(), cached()), **options)
     checked(k)
 

@@ -27,6 +27,7 @@ def report():
     import order_replay
     import paired_stream
     import reasoned_action
+    import stream_geometry
 
     if not h.DONE.exists():
         return []
@@ -138,6 +139,7 @@ def report():
         + gate_phase.report()
         + gate_exchange.report()
         + paired_stream.report()
+        + stream_geometry.report()
         + action_bridge.report()
         + reasoned_action.report()
         + action_recovery.report()
@@ -255,6 +257,7 @@ def conditional_report(records, limit):
         *order.FILTERED,
         *order.REFIT,
         *order.STREAM,
+        *trial.t.native.STREAM,
     ):
         if k not in records:
             continue

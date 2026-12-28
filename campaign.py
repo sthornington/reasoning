@@ -272,6 +272,7 @@ def order_followups(early_layouts, trimmed):
     import state_tools
     import state_trace
     import state_transfer
+    import stream_geometry
     import transfer_trial
     import venue_trial
     import verdict_fit
@@ -639,17 +640,29 @@ def order_followups(early_layouts, trimmed):
                     for control in gate_exchange.CONTROLS:
                         yield gate_exchange.job(control)
                     yield paired_stream.job()
+                    yield stream_geometry.job(False)
                     yield from state_tools.jobs("direct", paired_stream.FILES)
                     for key in paired_stream.FILES:
                         yield independent.pop("independent-direct-" + key)
-                    yield from layer_reserve.jobs(paired_stream.FILES)
+                    stream_runs = iter(layer_reserve.jobs(paired_stream.FILES))
+                    yield next(stream_runs)
+                    yield paired_stream.job(folded=True)
+                    yield stream_geometry.job(True)
+                    folded = tuple(state_native.STREAM)
+                    yield from state_tools.jobs("direct", folded)
+                    for key in folded:
+                        yield independent.pop("independent-direct-" + key)
+                    yield from stream_runs
+                    yield from layer_reserve.jobs(folded)
                     yield action_filter.job("intact")
                     filtered_intact = action_filter.arms("intact")[0]
                     yield from check_commands([filtered_intact])
                     yield from layer_reserve.jobs((filtered_intact,))
                     yield from restore_requests("intact")
-                    yield from work_repeat.trials(paired_stream.FILES)
-                    for key in paired_stream.FILES:
+                    yield from work_repeat.trials(
+                        (*paired_stream.FILES, state_bridge.BASE, *folded)
+                    )
+                    for key in (*paired_stream.FILES, *folded):
                         yield independent.pop("independent-deliberating-" + key)
                     for arm in range(1, 4):
                         for width in ("cut", "intact"):
@@ -755,6 +768,8 @@ def order_followups(early_layouts, trimmed):
                             *local[:2],
                             *rank_restore.arms("local"),
                             *paired_stream.FILES,
+                            state_bridge.BASE,
+                            *folded,
                         )
                     )
                     yield from state_transfer.trials(state_transfer.WORK[2:])
