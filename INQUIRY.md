@@ -8,7 +8,7 @@ We can find layers that affect the same decision in two related students. A new 
 
 **A practical lesson from all three checkpoints.** A small repair trained to reconstruct activations closely resembles one trained on what paired questions share. In [all 100 layers](reports/cognition.md#does-the-alignment-survive-removing-dominant-components), the fitted change was closer to a repair trained on the pair average than to one trained on the difference. Even removing the four dominant components from each comparison preserved the ordering. For future students, measure how a single changed premise moves the answer separately from how well the model predicts ordinary text. These observations are correlated within one model family.
 
-**We tried teaching that difference explicitly.** The [14B experiment](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) went against our prediction on two small panels. Yet on complete problems the reloaded student retained 26 of 95 reference successes, compared with 16 for the starting cut and 21 for ordinary distillation. The advantage over ordinary training remains uncertain. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) will test the same procedure on the same students.
+**The first improvement on complete answers failed to repeat.** The [14B response edit](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) raised retention of the 120B reference's solutions from 16 to 26 of 95 on the first panel. On [different questions](INQUIRY.md#did-the-reasoning-gain-survive-a-repeat) retention fell from eight to five of 48. Both files won zero games on both panels. We cannot recommend the edit for deployment. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests the same procedure on the same students.
 
 **Can measurements from two students guide surgery on a third?** On each checkpoint we compared the weight correction fitted to what paired questions have in common with one fitted to what changes between them. The latter is more concentrated near the end of the model. The percentages measure the share of the squared size of each correction in roughly the last fifth of the layers.
 
@@ -203,6 +203,27 @@ This fails the proposed training rule. There is no evidence here that reversing 
 | Rule induction /3 | 1 | 0 | 1 | 0 | 0 |
 
 The actual target lost 69 reference pairs and all 24 games. The uncut local 3.22B file retained 59 pairs and won 20 games. The new file still contains 2,692,905,984 parameters in 1,572,387,744 bytes. The benchmark used 3,408 MiB of GPU buffers and 315 seconds of batched inference. The [replication](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests a separate 56 pairs and 12 games, with the 120B model having solved 48 pairs and won all 12 games.
+
+## Did the reasoning gain survive a repeat?
+
+**No.** On the 56-pair repeat the response edit recovered two teacher successes and lost five. The net change was −3 with a descriptive 95% interval of −7 to +2 pairs. The first panel had shown a net gain of ten. The two sets use different questions from the same generators. Earlier experiments used both panels.
+
+| Teacher successes in each skill | First cut | First response fit | Repeat cut | Repeat response fit |
+|---|---:|---:|---:|---:|
+| Balance | 2 | 2 | 0 | 1 |
+| Ordering | 1 | 2 | 0 | 0 |
+| Grid | 8 | 12 | 6 | 3 |
+| Revised evidence | 4 | 9 | 2 | 1 |
+| Logic, riddles and rules combined | 1 | 1 | 0 | 0 |
+| **All retained** | **16/95** | **26/95** | **8/48** | **5/48** |
+
+Grid navigation and revised evidence accounted for nine of the ten net gains on the first panel. Both went backwards on the repeat. The edited file answered 24 of 112 individual repeat questions correctly compared with 25 for the cut. Requiring both answers exposes losses that individual totals can hide. Both models used 3,408 MiB of GPU buffers. Batched inference took 203 seconds for the response fit and 173 seconds for the cut.
+
+**Ordinary 14B training also kept eight of 48.** Only four of those were the same problems the cut solved. The ordinary fit won four new ones and lost four others, finishing with four grid and four revised-evidence successes. The response fit gained one and lost four relative to ordinary training. Its first-panel advantage of five over ordinary training therefore reversed to a deficit of three. Only three teacher successes survived in all three files on the repeat.
+
+**One narrower prediction held.** Before the edited file ran on the second set we [predicted](ACTIVATIONS.md#which-teacher-decisions-are-recoverable-after-compression) that a partial solution was more likely to become a full solution than a pair with both answers wrong. The first panel gave 12 recoveries from 18 partially solved pairs and five from 61 fully missed pairs. On the repeat it was one of seven against one of 33. Matching by skill left a difference of 40.3 percentage points on the first panel and 14.0 points on the second. Only four skills and 23 pairs contributed to the second matched comparison. Two recoveries are far too few to infer a reliable mechanism.
+
+Of 17 recovered pairs on the first panel, the uncut 3.22B student already solved 15. It solved both recovered pairs on the repeat. The starting cut had returned two nonempty answers on every gained and lost pair on both panels. The [paired comparisons](reports/cognition.md#which-teacher-decisions-are-recoverable-after-compression) track which changes coincided with a different stopping procedure.
 
 ## Can we reuse the larger student's layer numbers?
 

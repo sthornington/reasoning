@@ -9506,7 +9506,7 @@ The two reasoning panels count complete pairs also solved by the teacher. Games 
 
 | File | Teacher pairs /95 | Games /24 | Repeat /48 | Games /12 | Tools /120 | Read /24 | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2.69B, local only | 16 | 0 | – | – | 1 | 8 | 3,407.9 | 334.0 |
+| 2.69B, local only | 16 | 0 | 8 | 0 | 1 | 8 | 3,407.9 | 334.0 |
 | 2.69B, block scales | 21 | 0 | – | – | 2 | 0 | 3,407.9 | 349.8 |
 | 2.69B, row scales | 23 | 0 | – | – | 1 | 10 | 3,407.9 | 336.5 |
 | 2.69B, shifted scales | 9 | 0 | – | – | 2 | 5 | 3,407.9 | 333.9 |
@@ -9572,6 +9572,7 @@ Teacher successes gained or lost against the indicated reference. The interval r
 | Panel | File | Reference | Gained | Lost | Net | 95% interval | Games gained | Lost |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | Main | 2.69B, 14B writer | 2.69B, local only | 14 | 9 | +5 | -4 to +14 | 0 | 0 |
+| Repeat | 2.69B, 14B writer | 2.69B, local only | 4 | 4 | +0 | -5 to +5 | 0 | 0 |
 
 ### Do two teachers produce the same weight changes?
 
@@ -9661,6 +9662,21 @@ These comparisons count gains and losses on reference successes when switching t
 | 2.69B | 14B | Ordinary | 13 | 8 | +5 | -4 to +14 | 0 | 0 |
 | 2.69B | 14B | Original cut | 17 | 7 | +10 | +1 to +19 | 0 | 0 |
 
+A separate set of 56 pairs and 12 games uses the same deployment rules. Each pair requires two correct answers. These questions were held out of writer training and have also been used to evaluate earlier interventions.
+
+| File | Solved /56 | Kept /48 | Lost | Games kept /12 | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 9 | 8 | 40 | 0 | 3,407.9 | 172.6 |
+| 2.69B, 14B writer | 9 | 8 | 40 | 0 | 3,407.9 | 176.0 |
+| 2.69B, response fit | 6 | 5 | 43 | 0 | 3,407.9 | 202.7 |
+
+Changes on the second set count the 120B successes gained and lost by positive training against each available control.
+
+| Width | Teacher | Compared with | Gains | Losses | Net | 95% interval | Game gains | Game losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | 2.69B, local only | 2 | 5 | -3 | -7 to +2 | 0 | 0 |
+| 2.69B | 14B | 2.69B, 14B writer | 1 | 4 | -3 | -7 to +1 | 0 | 0 |
+
 ### Do opposite teaching signals push weights in opposite directions?
 
 We [compare the exported weights](ACTIVATIONS.md#do-opposite-teaching-signals-push-weights-in-opposite-directions) of the actual and reversed response fits. The first cosine measures changes from the same original cut. The second measures changes from the file trained to suppress the response. Sign counts cover 26 feed-forward layers. The last column compares the length of half the difference between the two updates to the length of their average. Behavioral effects require separate tests.
@@ -9668,6 +9684,54 @@ We [compare the exported weights](ACTIVATIONS.md#do-opposite-teaching-signals-pu
 | Width | Teacher | From cut | Positive layers | From zero target | Negative layers | Difference / average |
 |---|---|---:|---:|---:|---:|---:|
 | 2.69B | 14B | +0.9115 | 26 | -0.6298 | 26 | 21.5% |
+
+### Which teacher decisions are recoverable after compression?
+
+We [froze the predictions](ACTIVATIONS.md#which-teacher-decisions-are-recoverable-after-compression) after inspecting the first 14B results at 2.69B. Consider only pairs solved by the 120B reference. One and zero count how often the response edit solves both questions after the named baseline solved one or neither. For the matched difference in percentage points we compare the rates within each skill represented in both groups. Skills and pairs describe this overlap. A positive difference favors pairs with one answer already right.
+
+| Panel | Width | Teacher | Baseline | One | Zero | Skills | Pairs | Matched difference |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| Main | 2.69B | 14B | Cut | 12/18 | 5/61 | 5 | 51 | +40.3 |
+| Main | 2.69B | 14B | Ordinary | 11/21 | 2/53 | 5 | 46 | +26.1 |
+| Repeat | 2.69B | 14B | Cut | 1/7 | 1/33 | 4 | 23 | +14.0 |
+| Repeat | 2.69B | 14B | Ordinary | 1/9 | 0/31 | 4 | 22 | +26.9 |
+
+The intact column counts the changed pairs that the original 3.22B student solved. Nonempty requires finished, nonempty answers to both questions in both files. Same stop requires the same ending procedure for each question across both files. The final column counts losses where both answers became wrong.
+
+| Panel | Width | Teacher | Baseline | Gains | Intact | Nonempty | Same stop | Losses | Intact | Nonempty | Same stop | Both wrong |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Main | 2.69B | 14B | Cut | 17 | 15 | 17 | 11 | 7 | 7 | 7 | 6 | 1 |
+| Main | 2.69B | 14B | Ordinary | 13 | 11 | 12 | 11 | 8 | 7 | 8 | 7 | 1 |
+| Repeat | 2.69B | 14B | Cut | 2 | 2 | 2 | 0 | 5 | 5 | 5 | 1 | 1 |
+| Repeat | 2.69B | 14B | Ordinary | 1 | 1 | 1 | 0 | 4 | 4 | 4 | 3 | 0 |
+
+Holding the starting cut fixed, compare ordinary and response training on the very same problems. Both counts problems where each fit solves both questions. Rows with two correct before training measure retention. These comparisons are descriptive. Easier tasks can be easier under both procedures.
+
+| Panel | Width | Teacher | Correct before | Pairs | Both | Ordinary only | Response only | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Main | 2.69B | 14B | 0 | 61 | 3 | 4 | 2 | 52 |
+| Main | 2.69B | 14B | 1 | 18 | 5 | 2 | 7 | 4 |
+| Main | 2.69B | 14B | 2 | 16 | 5 | 2 | 4 | 5 |
+| Repeat | 2.69B | 14B | 0 | 33 | 0 | 1 | 1 | 31 |
+| Repeat | 2.69B | 14B | 1 | 7 | 1 | 2 | 0 | 4 |
+| Repeat | 2.69B | 14B | 2 | 8 | 3 | 1 | 0 | 4 |
+
+### Can the compressed writer use its full tool budget?
+
+At 24 tokens per turn the 120B reference completed 20 of 120 minimal tool sequences. With 768 tokens it completed 117 and solved both directions of 58 out of 60 comparisons. We use the same 768-token policy for the exported students. First counts correct initial commands. Grounded allows extra calls. Reading supplies the evidence. Minimal sequences and paired decisions count the exact reference successes kept and lost.
+
+The first longer student runs on this catalog are pending.
+
+### Can a compressed writer reuse the tool adapter through the channel map?
+
+We [transferred a rank-eight adapter](ACTIVATIONS.md#can-a-compressed-writer-reuse-the-tool-adapter-through-the-channel-map) using the channel identities of the common parent. Compare restoring the surviving columns, shifting whole blocks of those columns and reusing the old indices at equal width. Each test launches the student with that adapter. Unassisted answers use the unmodified model file in separate runs. These measurements cannot establish live switching.
+
+Independent catalog. Kept and lost count strict successes of the 120B reference with the same token budget per turn. Pairs require both inequalities. Grounded allows extra calls.
+
+| Model | Budget | Adapter | Strict | Kept | Lost | Pairs | Reading | Grounded | Extra bytes | GPU MiB | Seconds |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 24 | Off | 1 | 0 | 20 | 0 | 8 | 1 | 0 | 3,407.9 | 5.5 |
+| 2.69B, local only | 24 | Gather surviving channels | 19 | 10 | 10 | 0 | 11 | 22 | 3,837,632 | 3,411.5 | 10.1 |
 
 ### Does the prompt change which removal works best?
 
@@ -9724,6 +9788,9 @@ Each game has three buttons with a fixed one-to-one mapping to three lamps. It t
 | Repeat | Cut | 12 | 12 | 10 | 10 | – | 0 |
 | Repeat | Intact, both orders | 12 | 12 | 12 | 12 | – | 6 |
 | Repeat | Intact, work difference | 12 | 12 | 12 | 12 | – | 7 |
+| Repeat | 2.69B, local only | 12 | 12 | 12 | 12 | 0 | 0 |
+| Repeat | 2.69B, 14B writer | 12 | 12 | 11 | 11 | 0 | 0 |
+| Repeat | 2.69B, response fit | 12 | 12 | 5 | 5 | 0 | 0 |
 
 ### Did the student know the order but add separators?
 
@@ -9739,6 +9806,9 @@ The prompt asks for three letters together. Strict wins remain the official meas
 | Main | 2.69B, shifted scales | 24 | 0 | 8 | 4 | 4 | 4 |
 | Main | 2.69B, 14B writer | 24 | 0 | 20 | 8 | 8 | 12 |
 | Main | 2.69B, response fit | 24 | 0 | 21 | 12 | 12 | 9 |
+| Repeat | 2.69B, local only | 12 | 0 | 8 | 5 | 5 | 3 |
+| Repeat | 2.69B, 14B writer | 12 | 0 | 6 | 3 | 3 | 3 |
+| Repeat | 2.69B, response fit | 12 | 0 | 3 | 1 | 1 | 2 |
 
 ### Can training on missing parcel assignments improve interactive play?
 
