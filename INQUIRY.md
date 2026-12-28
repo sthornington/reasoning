@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-We improved the 1.71B student's prediction of the last digit from 94 to 176 correct out of 400 at the same file size. The student used its own weights on each question. It still received a worked calculation and all the earlier answer digits. The unrestricted edit lost ground on tool use. A second pass that reviews only the last digit has shown a small gain on unaided arithmetic.
+We improved the 1.71B student's prediction of the last digit by 82 answers out of 400 on each of two sets at the same file size. Scores rose from 94 to 176 and from 101 to 183. The student used its own weights but received a worked calculation and all the earlier answer digits. Reviewing its own draft also helped when we supplied the calculation. **The unaided gain failed to replicate.** The unrestricted edit lost ground on tool use.
 
 ## Can we repair a prediction without supplying the right digit?
 
@@ -17,9 +17,11 @@ We improved the 1.71B student's prediction of the last digit from 94 to 176 corr
 
 Both operations improved at both test depths. The edited model kept the same 2,133,696-byte adapter and 1,063,762,848-byte base. We matched the reloaded adapter's predictions to the in-memory fit. Applying the edit only at the last position is a diagnostic that assumes we know the position to edit.
 
-**The gain has not carried over to full answers.** On [64 different problem pairs](reports/cognition.md#can-the-exported-files-finish-the-same-calculations) the original and edited versions both solved one pair with all the work supplied but no answer digits. Unaided, the score went from two pairs to one. Complete [tool decisions](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens) fell from 4 to 1 out of 72. The 120B teacher completed 27. These small counts are uncertain and give us no reason to accept the edit for deployment.
+**The gain did not transfer to a broader test.** On [64 different problem pairs](reports/cognition.md#can-the-exported-files-finish-the-same-calculations) the original and edited versions both solved one pair with all the work supplied but no answer digits. Unaided, the score went from two pairs to one. Complete [tool decisions](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens) fell from 4 to 1 out of 72. The 120B teacher completed 27. These small counts are uncertain and give us no reason to accept the edit for deployment.
 
 **Generation also became more expensive.** On the [unaided reasoning test](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate), both 1.71B files solved one of 112 pairs and won zero of 24 games. They solved different pairs. Each lost 94 reasoning pairs and 24 games the 120B teacher solved. Average length across the 224 individual reasoning replies rose from 36.4 to 320.0 tokens. The edited model failed to finish 51 replies, up from zero. Batched model time including games rose from 56.3 to 286.5 seconds on this GB10.
+
+On the [distraction and rewording test](reports/cognition.md#do-the-repairs-handle-new-tasks-and-ignore-distractions), the teacher gave 128 correct replies out of 128. The original student gave 14. The edited student gave 12 and left 43 unfinished. Neither student solved all four versions of any group. The edited student used 58,082 tokens against 5,123 before editing.
 
 ## How much of the digit gain survived a fresh test?
 
@@ -42,16 +44,20 @@ The edited model gained 39 complete answers and lost 22. Complete pairs rose fro
 
 We tested a [two-pass system](reports/cognition.md#can-a-second-pass-review-the-last-digit-of-the-students-own-answer) after seeing the mistakes on earlier digits. The unedited model writes an answer. The reviewer can replace only its last digit. It sees the actual draft through the preceding digit. We compare the original adapter with the edited adapter on identical drafts. Neither receives any correct answer digits from the evaluator.
 
-| First set, 400 questions | Draft | Original reviewer | Edited reviewer |
-|---|---:|---:|---:|
-| Correct with the calculation provided | 56 | 54 | 83 |
-| Both correct with calculation /200 | 10 | 9 | 21 |
-| Correct with the question alone | 7 | 7 | 13 |
-| Both correct with question alone /200 | 0 | 0 | 3 |
+We developed the rule on the first set and kept it fixed for 400 fresh questions from the same templates. We generated drafts again, so the first set's counts can differ from the earlier single pass. The last column counts pairs in which both answers were correct, before and after edited review.
 
-The edited reviewer corrected seven unaided mistakes and spoiled one correct answer. All six net gains came from addition. The number of successful unaided answers remains very low. The supplied-calculation drafts were generated again, which is why their count differs from the earlier run. This first set was used to develop the review rule.
+| Set | Input | Draft /400 | Original reviewer /400 | Edited reviewer /400 | Correct pairs /200 |
+|---|---|---:|---:|---:|---:|
+| First | Calculation provided | 56 | 54 | 83 | 10 → 21 |
+| Repeat | Calculation provided | 66 | 66 | 101 | 16 → 24 |
+| First | Question alone | 7 | 7 | 13 | 0 → 3 |
+| Repeat | Question alone | 4 | 4 | 2 | 1 → 1 |
 
-The second pass takes up to two more tokens per eligible answer and requires a second adapter. On the first unaided set, batched model calls took 18.3 seconds for the drafts and 24.8 including review. Loading and switching adapters took additional time. The local files total 1,068,030,240 bytes. The second pass has only been tested on numerical questions.
+**With a calculation, the edited reviewer fixed 40 answers and spoiled 13 on the first set. It fixed 48 and spoiled 13 on the repeat.** All 62 net gains across the two sets came from [addition](reports/cognition.md#how-do-the-review-results-differ-by-operation). Subtraction lost one on the first set and gained one on the repeat. No subtraction pair was solved in either set.
+
+**Unaided, it fixed seven answers and spoiled one on the first set. On the repeat it fixed none and spoiled two.** It changed 246 drafts in that repeat. The low number of correct answers leaves considerable uncertainty about the effect. We have no reproducible evidence that review helps the student work out the answer independently.
+
+The second pass takes up to two more tokens per eligible answer and requires a second adapter. On the unaided repeat, batched model calls took 17.7 seconds for the drafts and 24.3 including review. Loading and switching adapters took additional time. The local files total 1,068,030,240 bytes. The second pass has only been tested on numerical questions.
 
 ## Where does the answer become readable?
 

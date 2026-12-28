@@ -235,6 +235,35 @@ def review():
                         f"{seconds:.1f}",
                     )
                 )
+    lines += [
+        "",
+        "### How do the review results differ by operation?",
+        "",
+        "Each operation has 200 questions, each with a changed partner. The first two counts give exact draft and edited answers. Pair losses and gains count groups of two relative to the draft, keeping the same pair identities. The second set uses fresh examples from the same templates and model files.",
+        "",
+        "| Set | Input | Operation | Draft /200 | Edited /200 | Draft pairs /100 | Edited pairs /100 | Pairs lost | Pairs gained |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for label, stats, _ in records:
+        for mode in v.CONDITIONS:
+            for index, operation in enumerate(("Subtract", "Add")):
+                a, b, _ = stats[mode]["draft"]
+                x, y, _ = stats[mode]["units-real"]
+                questions = {i for i in range(400) if i // 100 % 2 == index}
+                pairs = {i // 2 for i in questions}
+                lines.append(
+                    row(
+                        label,
+                        mode,
+                        operation,
+                        len(a & questions),
+                        len(x & questions),
+                        len(b & pairs),
+                        len(y & pairs),
+                        len((b - y) & pairs),
+                        len((y - b) & pairs),
+                    )
+                )
     if digit_teacher.DONE.exists():
         lines += [
             "",

@@ -6166,6 +6166,27 @@ The edited reviewer adds a second 2,133,696-byte adapter. The base and both adap
 | First | unaided | None | 400 | 0 | 7 | 0 | 0 | 0 | 18.3 |
 | First | unaided | Original | 400 | 9 | 7 | 0 | 0 | 0 | 23.5 |
 | First | unaided | Edited | 400 | 221 | 13 | 3 | 1 | 7 | 24.8 |
+| Repeat | provided | None | 400 | 0 | 66 | 16 | 0 | 0 | 7.3 |
+| Repeat | provided | Original | 400 | 11 | 66 | 17 | 1 | 1 | 13.5 |
+| Repeat | provided | Edited | 400 | 204 | 101 | 24 | 13 | 48 | 14.0 |
+| Repeat | unaided | None | 400 | 0 | 4 | 1 | 0 | 0 | 17.7 |
+| Repeat | unaided | Original | 400 | 12 | 4 | 1 | 0 | 0 | 23.2 |
+| Repeat | unaided | Edited | 400 | 246 | 2 | 1 | 2 | 0 | 24.3 |
+
+### How do the review results differ by operation?
+
+Each operation has 200 questions, each with a changed partner. The first two counts give exact draft and edited answers. Pair losses and gains count groups of two relative to the draft, keeping the same pair identities. The second set uses fresh examples from the same templates and model files.
+
+| Set | Input | Operation | Draft /200 | Edited /200 | Draft pairs /100 | Edited pairs /100 | Pairs lost | Pairs gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| First | provided | Subtract | 5 | 4 | 0 | 0 | 0 | 0 |
+| First | provided | Add | 51 | 79 | 10 | 21 | 3 | 14 |
+| First | unaided | Subtract | 1 | 1 | 0 | 0 | 0 | 0 |
+| First | unaided | Add | 6 | 12 | 0 | 3 | 0 | 3 |
+| Repeat | provided | Subtract | 2 | 3 | 0 | 0 | 0 | 0 |
+| Repeat | provided | Add | 64 | 98 | 16 | 24 | 4 | 12 |
+| Repeat | unaided | Subtract | 0 | 0 | 0 | 0 | 0 | 0 |
+| Repeat | unaided | Add | 4 | 2 | 1 | 1 | 0 | 0 |
 
 ## Which arithmetic changes can the model follow unaided?
 
@@ -6446,6 +6467,7 @@ A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wordin
 | 1.71B, trained answers | 24 | 1 | 11 | 0 | 32 | 0 | 0 | 0 | 0 | 545 | 2,916.78 | 3.1 |
 | 1.71B, answer sites | 12 | 2 | 4 | 1 | 31 | 0 | 0 | 0 | 1 | 18,815 | 2,916.78 | 103.7 |
 | 1.71B, reverse signal | 14 | 0 | 4 | 0 | 32 | 0 | 0 | 0 | 0 | 8,480 | 2,916.78 | 41.4 |
+| 1.71B, digit mean | 12 | 0 | 2 | 0 | 32 | 0 | 0 | 0 | 0 | 58,082 | 2,916.78 | 217.9 |
 
 ### Which teacher successes survived the distraction test?
 
@@ -6469,6 +6491,7 @@ Compare the same questions and four-question groups. Lost counts successes uniqu
 | 1.71B, trained answers | 104 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
 | 1.71B, answer sites | 116 | 0 | 31 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 1 / 8 |
 | 1.71B, reverse signal | 114 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
+| 1.71B, digit mean | 116 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
 
 ## Can an adapter move to a narrower model?
 
