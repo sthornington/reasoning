@@ -12,12 +12,12 @@ r = work.r
 FILES = (
     r.BASE,
     work.VALID,
+    *r.NULL,
     work.ROTATED,
     work.EMPTY,
     work.QUIET,
     "rule-balanced",
     *r.REUSE,
-    *r.NULL,
 )
 
 

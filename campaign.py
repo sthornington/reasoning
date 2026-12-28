@@ -1380,7 +1380,12 @@ def order_followups(early_layouts, trimmed):
                                                 )
                                                 yield rule_switch.trial(name)
                                                 yield rule_direct.job(name)
+                                            transfer_trials = iter(rule_fresh.jobs())
                                             for task in ("direct", "fresh"):
+                                                if task == "fresh":
+                                                    # Establish the shared recipient and calculation parent first.
+                                                    yield next(transfer_trials)
+                                                    yield next(transfer_trials)
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST
                                                 )
@@ -1390,7 +1395,7 @@ def order_followups(early_layouts, trimmed):
                                                         24, timing=True
                                                     ),
                                                 )
-                                            yield from rule_fresh.jobs()
+                                            yield from transfer_trials
                                             # Test the complete edit history against the
                                             # deliberating teacher before more short screens.
                                             history = (
