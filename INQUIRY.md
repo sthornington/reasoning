@@ -53,6 +53,8 @@ These counts require the correct first differing answer token on both questions,
 
 The intact 3B model solved only one complete pair in this direct token test. None of the three fits kept it. Each solved one other pair. This leaves too few intact successes to tell us which fit better preserves decisions. It also illustrates the risk of measuring a reasoning model at a single token without giving it time to work.
 
+The [longer trial](reports/cognition.md#does-matching-the-right-partners-help-when-the-student-can-think) repeats those comparisons on complete answers with 768 tokens of work and no answer prefix. We took pairs one and five in each family from the repeat panel. The 120B teacher solved 13 of these 14 pairs.
+
 ## Can we reuse the larger student's layer numbers?
 
 **Yes, for one particular decision.** Both versions see the same evidence. We measure how moving the relevant card changes the preference for answering versus looking up a measurement. Smaller values mean less sensitivity to position. Two equally wrong choices can also have a small gap.
@@ -423,6 +425,8 @@ For a [separate training task](ACTIVATIONS.md#can-a-student-transfer-a-missing-a
 | Control layers, infer missing assignment | 10 | 9 |
 
 The first two edits tied on both panels. The one random set of control layers did better on both. That result gives us no basis to prefer the selected sites for training. The adapter still takes 3,837,632 bytes. A correct first letter does not establish that the student can play a complete game.
+
+On the [independent tool catalog](reports/cognition.md#can-the-model-choose-between-zero-one-and-two-calls-at-24-tokens) with 24 tokens per turn, each selected edit completed one of 120 tasks. Neither kept any of the teacher's 20 successes under this short limit. The starting adapter and control edit completed two tasks each, keeping one teacher success each. When given the evidence, the selected edits answered 12 of 24 reading questions correctly.
 
 ## Does the repair transfer to another student?
 

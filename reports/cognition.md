@@ -6099,6 +6099,9 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Intact, preserve lookup | 30 | 9 | 1 | 3 | 20 | 0 | 3,694.36 | 11.71 |
 | Intact, align only | 43 | 18 | 6 | 3 | 16 | 0 | 3,694.36 | 13.74 |
 | Intact, exchanged targets | 0 | 0 | 0 | 9 | 27 | 0 | 3,694.36 | 6.62 |
+| Parcel, inferred | 0 | 0 | 0 | 8 | 27 | 0 | 3,411.53 | 3.73 |
+| Parcel, supplied | 0 | 0 | 0 | 7 | 27 | 0 | 3,411.53 | 3.67 |
+| Parcel, random sites | 0 | 0 | 0 | 6 | 27 | 0 | 3,411.53 | 4.07 |
 | Cut, weighted contrasts | 0 | 0 | 0 | 7 | 27 | 0 | 3,411.53 | 3.80 |
 | Cut, rotated contrasts | 0 | 0 | 0 | 0 | 27 | 0 | 3,411.53 | 4.54 |
 | Cut, paired change | 0 | 0 | 0 | 4 | 27 | 0 | 3,411.53 | 3.56 |
@@ -6204,6 +6207,9 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Intact, preserve lookup | 30 | 0 | 27 | 0 | 15 | 0 |
 | Intact, align only | 43 | 0 | 29 | 0 | 0 | 0 |
 | Intact, exchanged targets | 0 | 0 | 17 | 0 | 55 | 0 |
+| Parcel, inferred | 0 | 0 | 0 | 67 | 5 | 0 |
+| Parcel, supplied | 0 | 0 | 0 | 67 | 5 | 0 |
+| Parcel, random sites | 0 | 0 | 0 | 34 | 38 | 0 |
 | Cut, weighted contrasts | 0 | 0 | 0 | 62 | 10 | 0 |
 | Cut, rotated contrasts | 0 | 0 | 0 | 0 | 72 | 0 |
 | Cut, paired change | 0 | 0 | 0 | 70 | 2 | 0 |
@@ -6272,6 +6278,9 @@ The agent must discover the right catalog entry itself. The measurement is missi
 | Mapped, open | 3 | 1 | 16 | 15 | 5 |
 | Random, protected | 10 | 0 | 16 | 14 | 12 |
 | Quiet, protected | 10 | 0 | 15 | 13 | 12 |
+| Parcel, inferred | 0 | 0 | 0 | 0 | 0 |
+| Parcel, supplied | 0 | 0 | 0 | 0 | 0 |
+| Parcel, random sites | 0 | 0 | 0 | 0 | 0 |
 | Cut, weighted contrasts | 0 | 0 | 0 | 0 | 0 |
 | Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 |
 | Cut, paired change | 0 | 0 | 0 | 0 | 0 |
@@ -6340,6 +6349,9 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Mapped, open | 3 | 21 | 24 | 4 | 24 | 4 | 1 |
 | Random, protected | 21 | 3 | 24 | 2 | 24 | 2 | 0 |
 | Quiet, protected | 21 | 3 | 24 | 1 | 24 | 1 | 0 |
+| Parcel, inferred | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Parcel, supplied | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Parcel, random sites | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, weighted contrasts | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, paired change | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -8114,6 +8126,9 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 1.71B, weighted contrasts | 12 | 5 | 5 | 0 | 0 | 0 | 19 | 33 | 2,916.78 | 5.00 |
 | 1.71B, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 35 | 2,916.78 | 5.74 |
 | Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | 8 | 16 | 3,694.36 | 12.81 |
+| Parcel, inferred | 6 | 1 | 1 | 0 | 12 | 0 | 20 | 34 | 3,411.53 | 7.24 |
+| Parcel, supplied | 6 | 1 | 1 | 0 | 12 | 0 | 20 | 34 | 3,411.53 | 7.14 |
+| Parcel, random sites | 7 | 2 | 2 | 0 | 10 | 0 | 19 | 33 | 3,411.53 | 7.82 |
 | Cut, weighted contrasts | 0 | 0 | 0 | 0 | 12 | 0 | 20 | 35 | 3,411.53 | 5.66 |
 | Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 35 | 3,411.53 | 6.50 |
 | Cut, paired change | 7 | 1 | 1 | 0 | 3 | 0 | 19 | 34 | 3,411.53 | 8.78 |
@@ -8182,6 +8197,9 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 1.71B, weighted contrasts | 0 | 0 | 0 | 5 | 0 | 0 |
 | 1.71B, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
 | Intact, lifted | 0 | 5 | 0 | 17 | 11 | 12 |
+| Parcel, inferred | 0 | 0 | 0 | 1 | 0 | 12 |
+| Parcel, supplied | 0 | 0 | 0 | 1 | 0 | 12 |
+| Parcel, random sites | 0 | 0 | 0 | 2 | 0 | 10 |
 | Cut, weighted contrasts | 0 | 0 | 0 | 0 | 0 | 12 |
 | Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, paired change | 0 | 0 | 0 | 1 | 0 | 3 |
@@ -8251,6 +8269,9 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | 1.71B, weighted contrasts | 1 / 22 / 4 | 1 / 19 / 4 | 0 / 15 / 0 |
 | 1.71B, rotated contrasts | 0 / 23 / 0 | 0 / 20 / 0 | 0 / 15 / 0 |
 | Intact, lifted | 13 / 10 / 24 | 12 / 8 / 21 | 7 / 8 / 5 |
+| Parcel, inferred | 0 / 23 / 1 | 0 / 20 / 1 | 10 / 5 / 2 |
+| Parcel, supplied | 0 / 23 / 1 | 0 / 20 / 1 | 10 / 5 / 2 |
+| Parcel, random sites | 1 / 22 / 1 | 1 / 19 / 1 | 8 / 7 / 2 |
 | Cut, weighted contrasts | 0 / 23 / 0 | 0 / 20 / 0 | 10 / 5 / 2 |
 | Cut, rotated contrasts | 0 / 23 / 0 | 0 / 20 / 0 | 0 / 15 / 0 |
 | Cut, paired change | 1 / 22 / 0 | 1 / 19 / 0 | 3 / 12 / 0 |
@@ -8320,6 +8341,9 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | 1.71B, weighted contrasts | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
 | 1.71B, rotated contrasts | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
 | Intact, lifted | 5 / 0 / 1 | 4 / 0 / 2 | 3 / 1 / 2 |
+| Parcel, inferred | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 1 / 2 |
+| Parcel, supplied | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 1 / 2 |
+| Parcel, random sites | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
 | Cut, weighted contrasts | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 1 / 2 |
 | Cut, rotated contrasts | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
 | Cut, paired change | 6 / 0 / 0 | 6 / 0 / 0 | 5 / 0 / 1 |
@@ -9122,6 +9146,12 @@ At the first differing answer token we supply the shared prefix. Margin measures
 | 3B | True pairs | 0.9539 | 100.49% | 0.130 | 28 | 1 | 0 | 0 / 0 |
 | 3B | Shift one | 0.4838 | 101.67% | 0.139 | 31 | 1 | 0 | 1 / 1 |
 | 3B | Shift four | 0.5353 | 102.12% | 0.136 | 30 | 1 | 0 | 1 / 1 |
+
+### Does matching the right partners help when the student can think?
+
+The [generation trial](ACTIVATIONS.md#does-matching-the-right-partners-help-when-the-student-can-think) uses two pairs per family from the repeat panel. Each model can generate up to 768 tokens per question. Both answers in a pair must be correct. The 120B teacher solved 13 of the 14 pairs. Kept, lost and gained refer to the intact checkpoint at each size. Peak measures PyTorch memory allocated during generation including the resident model. Seconds exclude loading and calibration. All students run in BF16.
+
+No generation trial has finished.
 
 ### Can choosing removals on the current residual preserve more reasoning?
 

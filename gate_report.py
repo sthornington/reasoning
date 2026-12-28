@@ -32,6 +32,7 @@ def report():
     import stream_geometry
     import stream_modes
     import stream_pairing
+    import stream_reason
     import stream_transfer
     import trajectory_cut
     import trajectory_prompt
@@ -151,6 +152,7 @@ def report():
         + stream_transfer.report()
         + stream_modes.report()
         + stream_pairing.report()
+        + stream_reason.report()
         + trajectory_cut.report()
         + trajectory_prompt.report()
         + parcel_report.report()
