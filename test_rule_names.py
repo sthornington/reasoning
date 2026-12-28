@@ -7,6 +7,17 @@ import rule_names_report as rep
 
 
 class Rotation(unittest.TestCase):
+    def test_reversals_stay_in_one_assignment(self):
+        qs = m.questions()
+        rows = [
+            {"uid": q.uid, "pred": q.answer, "correct": True, "done": True} for q in qs
+        ]
+        self.assertEqual(rep.reversals(qs, {"rows": rows}), [576, 576, 288])
+        rows[96].update(pred="", correct=False, done=False)
+        self.assertEqual(rep.reversals(qs, {"rows": rows}), [575, 575, 287])
+        rows[97].update(pred="", correct=False, done=False)
+        self.assertEqual(rep.reversals(qs, {"rows": rows}), [575, 574, 287])
+
     def test_exhaustive_and_disjoint(self):
         qs = m.questions()
         self.assertEqual(qs[:96], m.r.validate_cases()["eval"])
@@ -36,6 +47,7 @@ class Rotation(unittest.TestCase):
         literal = evaluate(lambda q: max(m.roles(q.prompt), key=rates.get))
         self.assertEqual(literal, [[24, 0, 0, 24, 96, 96]] * 12)
         self.assertEqual(evaluate(lambda q: "bad"), [[0, 96, 0, 0, 0, 0]] * 12)
+
         def next_role(q):
             names = m.roles(q.prompt)
             return names[(names.index(q.answer) + 1) % 4]

@@ -4,6 +4,7 @@ from collections import Counter
 from statistics import mean
 
 import rule_names as m
+import rule_report
 from followups import row
 
 r = m.r
@@ -63,16 +64,27 @@ def comparison(base, file):
     ]
 
 
+def reversals(qs, data):
+    """Keep both instructions and both clue sets under the same assignment."""
+    hits = {v["uid"]: v["correct"] for v in data["rows"]}
+    result = rule_report.scored(qs, data, hits, "logic")
+    if result["n"] != 288:
+        raise ValueError("Incomplete reversal rotations")
+    return result["scores"][2:4] + [len(result["groups"])]
+
+
 def report():
     if not m.marker(r.BASE).exists():
         return []
     m.verified_tokens(m.read(m.INPUTS))
     _, rates = m.training()
-    panels = {
-        k: summary(m.questions(), m.checked(k)["rows"], rates)
-        for k in m.FILES
-        if m.marker(k).exists()
-    }
+    panels, pairs = {}, []
+    for k in m.FILES:
+        if not m.marker(k).exists():
+            continue
+        data = m.checked(k)
+        panels[k] = summary(m.questions(), data["rows"], rates)
+        pairs.append(row(r.MODELS[k], *reversals(m.questions(), data)))
     rows = []
     for k, values in panels.items():
         right, invalid, all_ok, roles, names, preferred = map(
@@ -100,5 +112,11 @@ def report():
         "| File | Correct /1152 | Invalid | All /48 | Role | Name | Favored | Change | Higher /12 | Lower /12 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "Each name assignment also tests two ways to reverse the correct answer. Hold the clues fixed and change the required count, or hold the count fixed and negate the clues. A pair requires both correct answers. A complete set requires all four answers with the same name assignment. The 24 assignments per family share the same underlying puzzle.",
+        "",
+        "| File | Both instructions /576 | Both clue sets /576 | Complete sets /288 |",
+        "|---|---:|---:|---:|",
+        *pairs,
         "",
     ]

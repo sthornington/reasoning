@@ -9,6 +9,18 @@ task = r.independent.t.task
 
 
 class Retention(unittest.TestCase):
+    def test_missing_wrong_and_sufficient_evidence(self):
+        qs = r.independent.panel()
+        rows = [{"uid": q["uid"], "actions": [["answer", "", 1]]} for q in qs]
+        for condition, n in [("card", 3), ("mismatch", 2), ("reading", 1)]:
+            group = [v for q, v in zip(qs, rows) if q["condition"] == condition]
+            for v in group[:n]:
+                v["actions"][0][0] = "web"
+            group[n]["actions"][0][0] = "cutoff"
+        scores = {"first": {("a", "card", True), ("b", "mismatch", True)}}
+        self.assertEqual(r.first_actions(qs, rows, scores), [3, 1, 20, 1, 2, 1])
+        self.assertRaises(ValueError, r.first_actions, qs, rows[::-1], scores)
+
     def test_losses_outside_teacher_and_identical_scores(self):
         self.assertEqual(
             r.retained({1, 2, 3}, {1, 2, 7}, {2, 3, 9}),

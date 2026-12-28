@@ -1,5 +1,7 @@
 """Check collateral gains and losses against the actual 2.69B rule recipient."""
 
+from collections import Counter
+
 import gate_trial as independent
 import reconstruction_report as rec
 import rule_switch as r
@@ -23,7 +25,31 @@ def retained(teacher, previous, edited):
     ]
 
 
-def tool_results():
+def first_actions(cases, rows, scores):
+    """Track valid initial lookups separately from choosing the right month."""
+    counts = Counter()
+    for q, record in zip(cases, rows, strict=True):
+        if q["uid"] != record["uid"]:
+            raise ValueError("Crossed action histories")
+        condition = q["condition"]
+        kind = record["actions"][0][0]
+        counts[condition, kind] += 1
+        counts[condition, "total"] += 1
+    if any(counts[c, "total"] != 24 for c in ("card", "mismatch", "reading")):
+        raise ValueError("Incomplete action groups")
+    web = counts["card", "web"]
+    answers = counts["card", "answer"]
+    return [
+        web,
+        sum(c == "card" for _, c, _ in scores["first"]),
+        answers,
+        24 - web - answers,
+        counts["mismatch", "web"],
+        counts["reading", "web"],
+    ]
+
+
+def tool_results(actions=None):
     for mode, budget in independent.t.MODE.items():
         for source, bench in [("First", independent.t), ("Independent", independent)]:
             if not bench.marker(r.BASE, mode).exists():
@@ -34,12 +60,23 @@ def tool_results():
                 ("Search pairs", "pairs"),
                 ("Reading", "reading"),
             ]
-            teacher = bench.checked("teacher", mode, **args)[0]
-            base = bench.checked(r.BASE, mode, **args)[0]
+
+            def measure(k, bench=bench, mode=mode, args=args):
+                if actions is not None and bench is independent and mode == "direct":
+                    scores, data = bench.checked_run(k, mode)
+                    label = NAMES.get(k, "120B teacher")
+                    actions.append(
+                        row(label, *first_actions(bench.panel(), data["rows"], scores))
+                    )
+                    return scores
+                return bench.checked(k, mode, **args)[0]
+
+            teacher = measure("teacher")
+            base = measure(r.BASE)
             for k, name in NAMES.items():
                 if not bench.marker(k, mode).exists():
                     continue
-                trial = base if k == r.BASE else bench.checked(k, mode, **args)[0]
+                trial = base if k == r.BASE else measure(k)
                 for title, metric in methods:
                     yield row(
                         budget,
@@ -81,7 +118,8 @@ def reasoning():
 def report():
     if not r.marker("teacher", "train").exists():
         return []
-    tools, unaided = list(tool_results()), list(reasoning())
+    actions = []
+    tools, unaided = list(tool_results(actions)), list(reasoning())
     cols = "Solved | Teacher | Recipient kept | File kept | Missed | Gained | Lost | All lost |"
     sep = "---:|---:|---:|---:|---:|---:|---:|---:|"
     if not tools and not unaided:
@@ -99,6 +137,15 @@ def report():
             "| Tokens | Catalog | File | Task | " + cols,
             "|---:|---|---|---|" + sep,
             *tools,
+            "",
+        ]
+    if actions:
+        lines += [
+            "In the independent catalog, 24 requests supply the right exhibit card and omit the measurement. The first four columns count the initial action within 24 tokens. Right month is a subset of valid web calls. Other covers any remaining first action, including a cutoff. The last two columns count initial web calls when a measurement is supplied for the wrong month or the right one, with 24 requests each. Only the right month makes another lookup unnecessary.",
+            "",
+            "| File | Web | Right month | Answer | Other | Web if wrong month | Web if right month |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+            *actions,
             "",
         ]
     if unaided:

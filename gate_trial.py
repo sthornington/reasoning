@@ -191,7 +191,7 @@ def score(rows, mode, *, cases=None):
     return keys
 
 
-def checked(k, mode):
+def checked_run(k, mode):
     doc = read(marker(k, mode))
     if doc["config"] != spec(k, mode) or doc["digest"] != digest(doc["data"]):
         raise ValueError("Changed independent run")
@@ -201,7 +201,12 @@ def checked(k, mode):
         or not 0 < sum(d["cost"]["buffers"].values()) < 1e6
     ):
         raise ValueError("Invalid resource record")
-    return score(d["rows"], mode), d["cost"]
+    return score(d["rows"], mode), d
+
+
+def checked(k, mode):
+    scores, data = checked_run(k, mode)
+    return scores, data["cost"]
 
 
 def save(k, mode, cfg, rows, cost):
