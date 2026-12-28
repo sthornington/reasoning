@@ -274,6 +274,7 @@ def order_followups(early_layouts, trimmed):
     import projection_exchange
     import projection_fit
     import projection_fold
+    import projection_gain
     import projection_refit
     import rank_restore
     import reasoned_action
@@ -991,17 +992,31 @@ def order_followups(early_layouts, trimmed):
                                             yield independent.pop(
                                                 "independent-direct-" + name
                                             )
+                            for n in (24, 14):
+                                yield projection_gain.job(n)
+                                name = projection_gain.key(n)
+                                yield from state_tools.jobs("direct", (name,))
+                                yield independent.pop("independent-direct-" + name)
                             yield from exchange_answers.jobs()
                             yield from cutoff_trial.jobs("direct")
                             for n in (24, 14):
                                 yield from layer_reserve.jobs(
-                                    projection_exchange.keys(n)
+                                    (
+                                        *projection_exchange.keys(n),
+                                        projection_gain.key(n),
+                                    )
                                 )
                             for n in (24, 14):
                                 yield from work_repeat.trials(
-                                    projection_exchange.keys(n)
+                                    (
+                                        *projection_exchange.keys(n),
+                                        projection_gain.key(n),
+                                    )
                                 )
-                                for name in projection_exchange.keys(n):
+                                for name in (
+                                    *projection_exchange.keys(n),
+                                    projection_gain.key(n),
+                                ):
                                     yield independent.pop(
                                         "independent-deliberating-" + name
                                     )
@@ -1203,6 +1218,7 @@ def order_followups(early_layouts, trimmed):
                         if key not in repeat_writers
                         and key not in projection_refit.keys(24)[1:]
                         and trajectory_cut.role(key)[1] not in trajectory_cut.EXCHANGE
+                        and trajectory_cut.role(key)[1] not in trajectory_cut.UNSWAPPED
                         and trajectory_cut.role(key)[1] not in trajectory_cut.TRADE
                     )
                     yield writer_cross.job(14, "14B")
@@ -1220,6 +1236,7 @@ def order_followups(early_layouts, trimmed):
                                 | trajectory_cut.REVERSE
                                 | trajectory_cut.REFIT
                                 | trajectory_cut.EXCHANGE
+                                | trajectory_cut.UNSWAPPED
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24

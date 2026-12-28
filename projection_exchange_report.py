@@ -3,6 +3,7 @@
 import month_progress as mp
 import preserve_report as pr
 import projection_exchange as x
+import projection_gain as plain
 import refit_report as refit
 from followups import row
 from width_study import read
@@ -56,6 +57,10 @@ def by_domain(panel, chosen, neighbors):
         ]
 
 
+def candidates(n):
+    return [*x.keys(n), plain.key(n)]
+
+
 def report():
     individual, deploy, tests, behavior, costs = [], [], [], [], []
     skills = []
@@ -68,6 +73,9 @@ def report():
         results = read(x.marker(n))["results"]
         first, second = results["discover"], results["repeat"]
         metrics = results["files"]
+        if plain.marker(n).exists():
+            variants.append(plain.key(n))
+            metrics[plain.key(n)] = plain.checked(n)
         base, fit, _ = x.sources(n)
         for domain, wins, *deltas in by_domain(
             second, metrics[variants[0]]["losses"], metrics[variants[1]]["losses"]
@@ -127,6 +135,8 @@ def report():
         "",
         "We copied whole packed down projections into the cut, verified every other byte and reloaded the files. The repack control repeats quantization on the selected layers without fitting. The complete refit replaces all 26 projections. Lower E is better.",
         "",
+        "The [error-only control](ACTIVATIONS.md#does-the-exchange-itself-improve-layer-selection) uses the same discovery data to choose four refits by improvement alone, ignoring the exchanged activations. We added it after seeing the first 2.69B intervention results. Rows appear when the physical files pass validation.",
+        "",
         "| File | Layers changed | Parameters | Bytes | Repeat E |",
         "|---|---|---:|---:|---:|",
         *deploy,
@@ -146,7 +156,7 @@ def report():
     ]
     if behavior:
         out += [
-            *refit.retention(x.keys),
+            *refit.retention(candidates),
             "Autonomous deployments use neither paired activations nor a second model. The reference for successful decisions is the 120B teacher. Done requires the correct answer and the shortest permitted sequence of calls on 120 independent searches. Reading supplies the evidence in full.",
             "",
             "| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |",

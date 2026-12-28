@@ -5,6 +5,7 @@ from functools import lru_cache
 
 import layer_reserve as z
 import projection_exchange as x
+import projection_gain as plain
 import stream_balance as s
 from inquiry import write
 from skills_probe import digest
@@ -17,7 +18,7 @@ INPUTS = ROOT / "inputs.json"
 
 def arms(n):
     base, fit, _ = x.sources(n)
-    return [base, *x.keys(n), fit]
+    return [base, x.keys(n)[0], plain.key(n), *x.keys(n)[1:], fit]
 
 
 FILES = ("teacher", z.t.INTACT, *arms(24), *arms(14))
@@ -143,6 +144,8 @@ def jobs():
             if k in x.t.FILES:
                 n, _ = x.t.role(k)
                 deps.extend([x.marker(n), marker(z.t.INTACT)])
+                if k == plain.key(n):
+                    deps.append(plain.marker(n))
                 if k != arms(n)[0]:
                     deps.append(marker(arms(n)[0]))
         yield Work(
@@ -218,7 +221,8 @@ def report():
             continue
         x.checked(x.keys(n)[0])
         files = read(x.marker(n))["results"]["files"]
-        before, after = [files[q]["losses"] for q in (baseline, k)]
+        before = files[baseline]["losses"]
+        after = (plain.checked(n) if k == plain.key(n) else files[k])["losses"]
         parts = cross(reference, prior, now, before, after)
         for kind, (misses, won, prior_hits, dropped) in zip(
             ("Lower", "Equal or higher"), parts, strict=True

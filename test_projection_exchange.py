@@ -164,3 +164,25 @@ class Exchange(unittest.TestCase):
         self.assertEqual(rows[-1], ["evidence", 8, 0.5, 1.5, -0.5, 0.5])
         self.assertEqual(rows[0][:4], ["balance", 0, -0.5, 0.5])
         self.assertRaises(ValueError, list, rep.by_domain({"cut": []}, chosen, []))
+
+    def test_error_control_ignores_exchange_and_checks_receipts(self):
+        import campaign
+        import projection_gain as plain
+
+        panel = {
+            "energy": [1],
+            "cut": [1],
+            "layers": {str(i): [[0.5], [1]] for i in range(26)},
+        }
+        panel["layers"]["3"] = [[0.25], [0.01]]
+        self.assertEqual(plain.select(panel), [3, 6, 13, 19])
+        self.assertEqual(x.select(panel)[0], [0, 6, 13, 19])
+        panel["layers"]["3"][1][0] = 1
+        self.assertEqual(plain.select(panel), x.select(panel)[0])
+        jobs = {j.key: j for j in campaign.plan()}
+        for n in x.t.WIDTHS:
+            k = plain.key(n)
+            self.assertEqual(x.t.receipt(k), plain.marker(n))
+            self.assertEqual(plain.job(n).requires, (x.marker(n),))
+            for prefix in ("state-tool-direct-", "layer-reserve-", "exchange-answer-"):
+                self.assertIn(plain.marker(n), jobs[prefix + k].requires)

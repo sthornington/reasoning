@@ -83,6 +83,7 @@ EXCHANGE = {
     "xquiet": "Four quiet refits",
     "xrepack": "Four selected repacks",
 }
+UNSWAPPED = {"plainpick": "Four by error alone"}
 SCALES = {"block": "block scales", "row": "row scales", "shift": "shifted scales"}
 WRITERS = {"guide": "14B writer", "partner": "14B other premise", "self": "3B writer"}
 RESPONSES = {
@@ -139,6 +140,7 @@ FILES.update(
             SCALES
             | REFIT
             | EXCHANGE
+            | UNSWAPPED
             | WRITERS
             | RESPONSES
             | EIGHT
@@ -180,6 +182,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in UNSWAPPED:
+        import projection_gain
+
+        return projection_gain.marker(n)
     if kind in EXCHANGE:
         import projection_exchange
 
@@ -611,6 +617,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in UNSWAPPED:
+        import projection_gain
+
+        return projection_gain.checked(n)
     if kind in EXCHANGE:
         import projection_exchange
 
