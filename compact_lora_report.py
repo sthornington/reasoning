@@ -8,14 +8,17 @@ c, p, r, u = t.c, t.p, t.r, t.u
 
 
 def report():
+    import verdict_fit
     from followups import row
-    from verdict_report import outcomes
+    from verdict_report import learned, outcomes
 
     if not c.DONE.exists():
         return t.position.report([])
     records = c.checked()
     if c.ROTATED.exists():
         records.update(c.checked(True))
+    if verdict_fit.DONE.exists():
+        records.update(verdict_fit.checked())
     base = p.budget(c.x.checked(p.SOURCE))
     rows = []
     for key in records:
@@ -38,7 +41,7 @@ def report():
     output = [
         "## Can a down-projection adapter repair the smaller model?",
         "",
-        "The [rank-eight comparison](ACTIVATIONS.md#does-lora-work-after-the-larger-cut) uses the 1.71B protected model with 2,048 channels per layer. The original two adapters receive the same teacher paths with new names and update 692,224 values each. Their deployment counts include the zero padding needed by the runtime. Encode again repeats Q3 encoding without training. The merged files contain no separate adapter. The varied-order follow-up moves the supplied target card in the reading lessons and keeps both adapter placements fixed.",
+        "The [rank-eight comparison](ACTIVATIONS.md#does-lora-work-after-the-larger-cut) uses the 1.71B protected model with 2,048 channels per layer. The original two adapters receive the same teacher paths with new names and update 692,224 values each. Their deployment counts include the zero padding needed by the runtime. Encode again repeats Q3 encoding without training. The merged files contain no separate adapter. The varied-order follow-up moves the supplied target card in the reading lessons and keeps both adapter placements fixed. [Threshold and verdict fits](ACTIVATIONS.md#can-we-repair-the-comparison) use a different map learned directly on this student.",
         "",
         "The name probes score a complete first request under supplied prefixes, the two-way preference within each pair, and the average log probability advantage per target token. Compare the two panels with the scale edits above. These are diagnostics before autonomous evaluation.",
         "",
@@ -47,6 +50,7 @@ def report():
         *rows,
         "",
     ]
+    output.extend(learned({k: records[k] for k in c.CROSSED if k in records}))
     positions = []
     for mode, limit in c.e.pr.MODES.items():
         keys = [k for k in records if t.marker(k, mode).exists()]

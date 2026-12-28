@@ -28,8 +28,14 @@ VARIED = {
     "varied-source": "Source, varied order",
     "varied-random": "Random, varied order",
 }
-ALL = {**FILES, **VARIED}
-ADAPTERS = {**ARMS, **VARIED}
+CROSSED = {
+    "cross-random": "Threshold, random",
+    "cross-verdict": "Threshold, mapped",
+    "focus-random": "Verdict loss, random",
+    "focus-verdict": "Verdict loss, mapped",
+}
+ALL = {**FILES, **VARIED, **CROSSED}
+ADAPTERS = {**ARMS, **VARIED, **CROSSED}
 ROTATED = ROOT / "rotated.json"
 
 

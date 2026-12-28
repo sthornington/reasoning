@@ -256,7 +256,7 @@ def curriculum(key):
     return batches
 
 
-def optimize(engine, params, items, rate):
+def optimize(engine, params, items, rate, *, decision=None):
     """Match batches, target groups and clipping across gains and LoRA."""
     import torch
     from torch.nn import functional as F
@@ -284,11 +284,14 @@ def optimize(engine, params, items, rate):
             0, idx, loss
         ) / torch.bincount(idx, minlength=len(rows))
         split = per[:12].view(2, 6)
+        final_loss = split[:, [2, 4, 5]].mean()
+        if decision is not None:
+            final_loss = (final_loss + decision(logits, gold, idx)) / 2
         terms = torch.stack(
             [
                 split[:, [0, 3]].mean(),
                 split[:, 1].mean(),
-                split[:, [2, 4, 5]].mean(),
+                final_loss,
                 per[12:].mean(),
             ]
         )

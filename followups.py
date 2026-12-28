@@ -78,6 +78,7 @@ def screen():
     from code_report import report as projection_codes
     from compact_lora_report import report as compact_adapters
     from contrast_report import report as matched_narrowing
+    from criterion_trial import report as independent_comparison
     from deadline_extension import report as extended_deadlines
     from depth_report import results as stops
     from display_trial import report as display_results
@@ -319,6 +320,7 @@ def screen():
             *compact_adapters(),
             *response_boundary(),
             *swapped_verdicts(),
+            *independent_comparison(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),

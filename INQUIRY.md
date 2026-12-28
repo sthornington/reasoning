@@ -37,6 +37,18 @@ Both separate adapters retained all eleven tool successes of the 1.71B file. Eac
 
 The source placement lost one earlier tool success. Random lost three and gained one. Both still solved just one paired comparison on the changed catalog and zero short unaided pairs or games. The original merged adapters had each retrieved both sets of required evidence in 23 of 36 pairs. In 21 they then gave two affirmative verdicts. The other two pairs lacked two valid verdicts. This motivated a [separate intervention on the verdict](ACTIVATIONS.md#where-does-the-verdict-follow-the-comparison).
 
+### Is there still a response to the comparison inside the model?
+
+**Yes, even where the model never gets all four decisions right.** We [crossed two numeric thresholds with opposite questions](reports/cognition.md#where-does-the-verdict-follow-the-comparison) and subtracted the effect of changing an irrelevant question. That gives a measure of how the evidence and the requested comparison jointly influence the first token. Always answering YES cannot raise it.
+
+In the protected 1.71B file we located 256 channels per layer using the 2024 records. We exchanged their final activations between the opposing questions. The resulting reduction in the interaction averaged 1.496 log-odds units on those records and 0.357 on the 2023 records with new names and wording. Swapping 256 random channels reduced it by 0.030 on the second set. The mapped effect was larger on all twelve records. The paired difference was 0.327, with a descriptive 95% interval of 0.212 to 0.482 across records. Only one random placement was tested.
+
+The unmodified 1.71B file got 25 of 48 first tokens on the second set and no complete four-question group. The activation result identifies a signal we can affect. We still need the edited model to use it consistently in autonomous decisions.
+
+### Why did the longer tool policy fail?
+
+On the [96 opening requests](reports/cognition.md#does-the-student-reach-the-final-action), the 2.08B and 1.71B models ended without a closing marker 93 and 86 times, respectively. The remaining three and ten replies timed out. The recorded action and length matched the earlier runs on all 96 requests in both models. Removing the general reasoning note alone produced no valid actions. Supplying the three-token marker and answer prefix with the note restored 90 parseable replies for the larger student and twelve for the smaller one. Without the note the same prefix yielded 88 and 49. The latter two runs requested the right record 65 and 32 times out of 72. These tests never executed a tool call and supplied no answer content.
+
 ## Does sorting by decision give us a useful target?
 
 **Yes for locating an effect. Deletion still hurts.** In the 2.08B file we [sorted 3,584 channels per layer](reports/cognition.md#can-we-separate-channels-by-the-decision-they-affect) using our own code. One block of 256 channels was selected for deciding which source to request. A second, disjoint block was selected for following a changed rule. The remaining channels were ordered by the stronger of their two normalized effects. The inverse restored all three matrices in every layer. Sorting alone changed none of 120 leading tokens.

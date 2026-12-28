@@ -188,6 +188,7 @@ def order_followups(early_layouts, trimmed):
     import action_replay
     import compact_lora
     import compact_lora_trial
+    import criterion_trial
     import display_trial as display
     import down_lora
     import function_order
@@ -204,6 +205,7 @@ def order_followups(early_layouts, trimmed):
     import projection_fold
     import renamed_paths
     import transfer_trial
+    import verdict_fit
     import verdict_map
 
     def reserve(roles):
@@ -265,10 +267,15 @@ def order_followups(early_layouts, trimmed):
     yield verdict_map.job()
     boundary = list(action_boundary.jobs())
     yield from boundary[:2]
+    yield from criterion_trial.jobs("direct")
+    yield verdict_fit.job()
+    yield from compact_lora_trial.jobs(crossed=True)
     yield from transfer_jobs
+    yield from criterion_trial.jobs("deliberating")
     yield from boundary[2:]
     yield from compact_lora_trial.jobs("deliberating")
     yield from compact_lora_trial.jobs("deliberating", varied=True)
+    yield from compact_lora_trial.jobs("deliberating", crossed=True)
     yield from order_play.jobs()
     # Run the direct ancestors and the two narrow game players before the
     # remaining variants. Each produces a prerequisite for a paired comparison.

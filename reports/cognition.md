@@ -5128,7 +5128,7 @@ All participants can retrieve the same local cards and archived observations. Re
 
 ## Can a down-projection adapter repair the smaller model?
 
-The [rank-eight comparison](ACTIVATIONS.md#does-lora-work-after-the-larger-cut) uses the 1.71B protected model with 2,048 channels per layer. The original two adapters receive the same teacher paths with new names and update 692,224 values each. Their deployment counts include the zero padding needed by the runtime. Encode again repeats Q3 encoding without training. The merged files contain no separate adapter. The varied-order follow-up moves the supplied target card in the reading lessons and keeps both adapter placements fixed.
+The [rank-eight comparison](ACTIVATIONS.md#does-lora-work-after-the-larger-cut) uses the 1.71B protected model with 2,048 channels per layer. The original two adapters receive the same teacher paths with new names and update 692,224 values each. Their deployment counts include the zero padding needed by the runtime. Encode again repeats Q3 encoding without training. The merged files contain no separate adapter. The varied-order follow-up moves the supplied target card in the reading lessons and keeps both adapter placements fixed. [Threshold and verdict fits](ACTIVATIONS.md#can-we-repair-the-comparison) use a different map learned directly on this student.
 
 The name probes score a complete first request under supplied prefixes, the two-way preference within each pair, and the average log probability advantage per target token. Compare the two panels with the scale edits above. These are diagnostics before autonomous evaluation.
 
@@ -5154,6 +5154,22 @@ Grounded requires the evidence, correct citations and verdict. Tools additionall
 | Source merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 8 | – | 0 | 9 |
 | Random merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 7 | – | 0 | 8 |
 | Source, varied order | 25 | 25 | 3 | 0 | 14 | 22 | 7 | 10 | 11 | 10 | – | 1 | 11 |
+| Random, varied order | 28 | 26 | 4 | 0 | 15 | 23 | 7 | 10 | 12 | 8 | – | 1 | 11 |
+
+For each original comparison pair, count cases where both runs made the required calls in order before the final turn. Count repeated YES or NO, missing verdicts and changed verdicts within that subset. A switch alone does not establish correctness. Each model reaches a different subset.
+
+| File | Reached /36 | Both YES | Both NO | Missing | Switched |
+|---|---:|---:|---:|---:|---:|
+| 120B | 2 | 0 | 2 | 0 | 0 |
+| 2.08B | 26 | 8 | 1 | 2 | 15 |
+| 1.71B protected | 12 | 10 | 0 | 2 | 0 |
+| Source LoRA | 24 | 18 | 0 | 2 | 4 |
+| Random LoRA | 24 | 17 | 0 | 2 | 5 |
+| Encode again | 12 | 11 | 0 | 1 | 0 |
+| Source merged | 23 | 21 | 0 | 2 | 0 |
+| Random merged | 23 | 21 | 0 | 2 | 0 |
+| Source, varied order | 24 | 19 | 0 | 2 | 3 |
+| Random, varied order | 20 | 14 | 0 | 2 | 4 |
 
 GPU buffers include any adapter. Time sums batched generation calls for both tool panels. At the short budget it also includes the unaided questions, games, rules and 144 position probes.
 
@@ -5165,6 +5181,7 @@ GPU buffers include any adapter. Time sums batched generation calls for both too
 | Source merged | 0 | 0 | 246 | 4 | 2,914.75 | 22.9 |
 | Random merged | 0 | 0 | 242 | 4 | 2,914.75 | 22.8 |
 | Source, varied order | 0 | 0 | 257 | 6 | 2,916.78 | 23.9 |
+| Random, varied order | 0 | 0 | 259 | 6 | 2,916.78 | 23.9 |
 
 ## Does the position of the evidence change the first action?
 
@@ -5205,6 +5222,41 @@ Each [matched pair](ACTIVATIONS.md#does-the-student-expect-the-relevant-card-at-
 | Source, varied order | First | 18 | 22 | 0 | 10 | 8 |
 | Source, varied order | Middle | 18 | 22 | 0 | 11 | 8 |
 | Source, varied order | Last | 18 | 22 | 0 | 11 | 8 |
+| Random, varied order | First | 18 | 18 | 2 | 10 | 8 |
+| Random, varied order | Middle | 18 | 19 | 1 | 10 | 8 |
+| Random, varied order | Last | 18 | 22 | 0 | 11 | 8 |
+
+## Does the student reach the final action?
+
+Repeat the same 96 opening prompts, crossing the [response marker and system note](ACTIVATIONS.md#can-the-student-open-and-close-its-own-response). Budget is 768 tokens, including three supplied tokens for the closed setting. Each row counts timeouts, completed replies missing a close marker, replies ending at that marker, malformed final actions and parsed actions. A parsed action can still be wrong. The last column compares the parsed action and length with a previous autonomous run under the same open policy with the note, where available.
+
+| File | Start | Note | Limit | Missing | Empty | Malformed | Parsed | Right card /72 | Read /24 | Changed /96 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.08B | Open | Yes | 3 | 93 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.08B | Open | No | 4 | 92 | 0 | 0 | 0 | 0 | 0 | – |
+| 2.08B | Closed | Yes | 0 | 0 | 0 | 6 | 90 | 64 | 7 | – |
+| 2.08B | Closed | No | 0 | 0 | 0 | 8 | 88 | 65 | 13 | – |
+| 1.71B | Open | Yes | 10 | 86 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B | Open | No | 0 | 96 | 0 | 0 | 0 | 0 | 0 | – |
+| 1.71B | Closed | Yes | 0 | 0 | 0 | 84 | 12 | 10 | 0 | – |
+| 1.71B | Closed | No | 0 | 0 | 0 | 47 | 49 | 32 | 7 | – |
+
+## Where does the verdict follow the comparison?
+
+For each of twelve records cross two thresholds and two opposite directions. Keep both correct sources available after two requests. In the [matched control](ACTIVATIONS.md#where-does-the-verdict-follow-the-comparison) change the direction only in an unrelated ticket check. Measure the interaction in the log odds of YES over NO. A fixed preference for YES cancels. Exchange the last activation of 256 down-projection inputs in every layer between opposite directions. Base makes no exchange. Quiet uses the smallest absolute derivatives.
+
+Effect is the reduction in relevant interaction less the reduction for the control. The descriptive 95% interval resamples twelve records. Positive counts records with positive effects. The selection panel determined the ranking. Replication changes the year, names and wording. Hits require the winning token across the full vocabulary on relevant questions. Groups require all four. These are one-token interventions.
+
+| Panel | Exchange | Relevant | Control | Effect | Interval | Positive /12 | Hits /48 | Groups /12 |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| select | base | +1.379 | +0.108 | +0.000 | +0.000 to +0.000 | 0 | 32 | 2 |
+| select | verdict | -0.185 | +0.040 | +1.496 | +1.355 to +1.664 | 12 | 24 | 0 |
+| select | random | +1.233 | +0.129 | +0.167 | +0.128 to +0.207 | 12 | 32 | 2 |
+| select | quiet | +1.379 | +0.104 | -0.004 | -0.025 to +0.016 | 5 | 32 | 2 |
+| replicate | base | +0.327 | +0.004 | +0.000 | +0.000 to +0.000 | 0 | 25 | 0 |
+| replicate | verdict | -0.034 | -0.000 | +0.357 | +0.242 to +0.500 | 12 | 23 | 0 |
+| replicate | random | +0.303 | +0.010 | +0.030 | +0.009 to +0.051 | 8 | 25 | 0 |
+| replicate | quiet | +0.336 | -0.001 | -0.014 | -0.036 to +0.008 | 4 | 25 | 0 |
 
 ## Why do logic decisions still fail?
 

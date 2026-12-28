@@ -82,7 +82,12 @@ def checked(k, records, mode=MODE, *, shared=None):
 
 
 async def deploy(k, mode=MODE):
-    records = c.checked(k in c.VARIED)
+    if k in c.CROSSED:
+        import verdict_fit
+
+        records = verdict_fit.checked()
+    else:
+        records = c.checked(k in c.VARIED)
     cfg = config(k, records, mode)
     adapter = c.path(k) if k in c.ADAPTERS else None
     file = p.path(r.SOURCE) if adapter else c.path(k)
@@ -135,11 +140,18 @@ async def deploy(k, mode=MODE):
     print(k, len(expected[-1]["tools"]), len(expected[-1]["pairs"]), flush=True)
 
 
-def jobs(mode=MODE, *, varied=False):
+def jobs(mode=MODE, *, varied=False, crossed=False):
     from campaign import Work
 
-    for k in c.VARIED if varied else c.FILES:
-        deps = (c.ROTATED if varied else c.DONE, p.marker(r.SOURCE), c.x.h.SNAPSHOT)
+    if varied and crossed:
+        raise ValueError("Specify a single curriculum")
+    files, done = (c.VARIED, c.ROTATED) if varied else (c.FILES, c.DONE)
+    if crossed:
+        import verdict_fit
+
+        files, done = c.CROSSED, verdict_fit.DONE
+    for k in files:
+        deps = (done, p.marker(r.SOURCE), c.x.h.SNAPSHOT)
         if mode == LONG:
             deps += (
                 marker(k, MODE),
