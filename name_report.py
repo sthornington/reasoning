@@ -85,8 +85,8 @@ def report():
                 "",
                 "All participants can retrieve the same local cards and archived observations. Reading supplies both. Pairs require two correct decisions for opposite comparisons with exactly the required calls. Complete subjects require all three evidence conditions in both directions. Lost and Added compare individual autonomous decisions against the 120B teacher at this budget.",
                 "",
-                "| File | First /72 | Tools /72 | Lost | Added | Pairs /36 | Complete subjects /12 | Reading /24 |",
-                "|---|---:|---:|---:|---:|---:|---:|---:|",
+                "| File | First /72 | Grounded /72 | Tools /72 | Lost | Added | Pairs /36 | Complete subjects /12 | Reading /24 |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
             ]
         )
         for k, label in u.FILES.items():
@@ -97,6 +97,7 @@ def report():
                 row(
                     label,
                     s["first"],
+                    s["grounded"],
                     len(s["tools"]),
                     len(teacher["tools"] - s["tools"]),
                     len(s["tools"] - teacher["tools"]),

@@ -24,7 +24,113 @@ FITS = {
 }
 CHOSEN = {"name-chosen": "Selected twelve", "name-draw": "Random twelve"}
 FILES = {**FITS, **CHOSEN}
-WORDS = ["Anchor", "Barrel", "Basket", "Beach", "Beam", "Bell", "Blade", "Bolt", "Boots", "Bottle", "Cable", "Candle", "Canvas", "Carpet", "Castle", "Chain", "Chalk", "Circle", "Cliff", "Cloud", "Comet", "Copper", "Corner", "Crane", "Crown", "Desert", "Drum", "Eagle", "Earth", "Engine", "Field", "Flame", "Flint", "Flower", "Forge", "Garden", "Gate", "Glacier", "Glove", "Hammer", "Harbor", "Hawk", "Helmet", "Hill", "Honey", "Iron", "Jadeite", "Kite", "Lantern", "Leaf", "Light", "Lion", "Marble", "Mirror", "Mist", "Mountain", "Needle", "Ocean", "Olive", "Paper", "Pebble", "Pencil", "Pepper", "Plane", "Plate", "Plum", "Pond", "Quarry", "Rabbit", "Rain", "Raven", "Reef", "River", "Rocket", "Roof", "Rope", "Saddle", "Sail", "Salt", "Sand", "Shield", "Ship", "Shore", "Slate", "Smoke", "Snow", "Solar", "Spoon", "Spring", "Star", "Stone", "Storm", "Stream", "Sun", "Tower", "Trail", "Train", "Vine", "Wave", "Wheel", "Wind", "Wing", "Wood", "Wren", "Zinc"]
+WORDS = [
+    "Anchor",
+    "Barrel",
+    "Basket",
+    "Beach",
+    "Beam",
+    "Bell",
+    "Blade",
+    "Bolt",
+    "Boots",
+    "Bottle",
+    "Cable",
+    "Candle",
+    "Canvas",
+    "Carpet",
+    "Castle",
+    "Chain",
+    "Chalk",
+    "Circle",
+    "Cliff",
+    "Cloud",
+    "Comet",
+    "Copper",
+    "Corner",
+    "Crane",
+    "Crown",
+    "Desert",
+    "Drum",
+    "Eagle",
+    "Earth",
+    "Engine",
+    "Field",
+    "Flame",
+    "Flint",
+    "Flower",
+    "Forge",
+    "Garden",
+    "Gate",
+    "Glacier",
+    "Glove",
+    "Hammer",
+    "Harbor",
+    "Hawk",
+    "Helmet",
+    "Hill",
+    "Honey",
+    "Iron",
+    "Jadeite",
+    "Kite",
+    "Lantern",
+    "Leaf",
+    "Light",
+    "Lion",
+    "Marble",
+    "Mirror",
+    "Mist",
+    "Mountain",
+    "Needle",
+    "Ocean",
+    "Olive",
+    "Paper",
+    "Pebble",
+    "Pencil",
+    "Pepper",
+    "Plane",
+    "Plate",
+    "Plum",
+    "Pond",
+    "Quarry",
+    "Rabbit",
+    "Rain",
+    "Raven",
+    "Reef",
+    "River",
+    "Rocket",
+    "Roof",
+    "Rope",
+    "Saddle",
+    "Sail",
+    "Salt",
+    "Sand",
+    "Shield",
+    "Ship",
+    "Shore",
+    "Slate",
+    "Smoke",
+    "Snow",
+    "Solar",
+    "Spoon",
+    "Spring",
+    "Star",
+    "Stone",
+    "Storm",
+    "Stream",
+    "Sun",
+    "Tower",
+    "Trail",
+    "Train",
+    "Vine",
+    "Wave",
+    "Wheel",
+    "Wind",
+    "Wing",
+    "Wood",
+    "Wren",
+    "Zinc",
+]
 TRAIN = WORDS[:48]
 PANELS = (WORDS[48:60], WORDS[60:72])
 
@@ -150,48 +256,58 @@ def curriculum(key):
     return batches
 
 
-def fit(engine, modules, items):
+def optimize(engine, params, items, rate):
+    """Match batches, target groups and clipping across gains and LoRA."""
     import torch
     from torch.nn import functional as F
 
-    torch.manual_seed(SEED)
+    if len(items) != STEPS or any(len(b) != 16 for b in items):
+        raise ValueError("Incomplete curriculum")
     losses = []
-    with torch.enable_grad(), n.trainable(modules) as params:
-        opt = torch.optim.AdamW(
-            params, lr=RATE, betas=(0.9, 0.98), weight_decay=0, fused=True
+    opt = torch.optim.AdamW(
+        params, lr=rate, betas=(0.9, 0.98), weight_decay=0, fused=True
+    )
+    for j, rows in enumerate(items, 1):
+        opt.param_groups[0]["lr"] = (
+            rate * min(j / 4, 1) * (0.55 + 0.45 * math.cos(math.pi * j / STEPS))
         )
-        for j, rows in enumerate(items, 1):
-            opt.param_groups[0]["lr"] = (
-                RATE * min(j / 4, 1) * (0.55 + 0.45 * math.cos(math.pi * j / STEPS))
-            )
-            batch = n.transfer.batch(
-                [n.transfer.encode(engine.tok, r) for r in rows],
-                engine.tok.pad_token_id,
-                "cuda",
-            )
-            opt.zero_grad(set_to_none=True)
-            logits, gold = n.forward(engine, batch)
-            loss = F.cross_entropy(logits, gold, reduction="none")
-            idx = batch[1][0]
-            per = torch.zeros(len(rows), device=idx.device).scatter_add_(
-                0, idx, loss
-            ) / torch.bincount(idx, minlength=len(rows))
-            split = per[:12].view(2, 6)
-            terms = torch.stack(
-                [
-                    split[:, [0, 3]].mean(),
-                    split[:, 1].mean(),
-                    split[:, [2, 4, 5]].mean(),
-                    per[12:].mean(),
-                ]
-            )
-            objective = terms.mean()
-            objective.backward()
-            torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
-            opt.step()
-            losses.append(terms.detach().tolist())
-            if j % 11 == 0:
-                print("Updates", j, losses[-1], flush=True)
+        batch = n.transfer.batch(
+            [n.transfer.encode(engine.tok, r) for r in rows],
+            engine.tok.pad_token_id,
+            "cuda",
+        )
+        opt.zero_grad(set_to_none=True)
+        logits, gold = n.forward(engine, batch)
+        loss = F.cross_entropy(logits, gold, reduction="none")
+        idx = batch[1][0]
+        per = torch.zeros(len(rows), device=idx.device).scatter_add_(
+            0, idx, loss
+        ) / torch.bincount(idx, minlength=len(rows))
+        split = per[:12].view(2, 6)
+        terms = torch.stack(
+            [
+                split[:, [0, 3]].mean(),
+                split[:, 1].mean(),
+                split[:, [2, 4, 5]].mean(),
+                per[12:].mean(),
+            ]
+        )
+        objective = terms.mean()
+        objective.backward()
+        torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
+        opt.step()
+        losses.append(terms.detach().tolist())
+        if j % 11 == 0:
+            print("Updates", j, losses[-1], flush=True)
+    return losses
+
+
+def fit(engine, modules, items):
+    import torch
+
+    torch.manual_seed(SEED)
+    with torch.enable_grad(), n.trainable(modules) as params:
+        losses = optimize(engine, params, items, RATE)
         return {k: m.weight.detach().clone() for k, m in modules.items()}, losses
 
 

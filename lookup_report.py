@@ -104,7 +104,8 @@ def autonomous():
     lines = []
     stages = []
     for mode, cap in t.e.pr.MODES.items():
-        data = {k: t.checked(k, mode) for k in t.FILES if t.marker(k, mode).exists()}
+        names = {**t.FILES, **t.LONG_ONLY}
+        data = {k: t.checked(k, mode) for k in names if t.marker(k, mode).exists()}
         for k, sc in data.items():
             wins = successes(sc)
             complete = set.intersection(*(sc[m]["wins"] for m in x.CONDITIONS))
@@ -118,7 +119,7 @@ def autonomous():
             stages.append(
                 row(
                     cap,
-                    t.FILES[k],
+                    names[k],
                     first,
                     decoy,
                     immediate,
@@ -135,7 +136,7 @@ def autonomous():
             lines.append(
                 row(
                     cap,
-                    t.FILES[k],
+                    names[k],
                     *(len(sc[m]["wins"]) for m in t.ROLES),
                     len(wins),
                     len(complete),

@@ -48,6 +48,8 @@ The protected file kept ten earlier tool wins and added one. It also had the low
 
 The protected refit gave the strongest reading and rule results here. It had the fewest correct autonomous decisions. The random refit kept only eleven of the parent’s 40 successes, adding five others. All three missed every short unaided pair and game. The ordering of these results changed after the refit. One seeded control cannot establish a general advantage for random selection.
 
+**The teacher's reply policy changes the target.** On [the same 72 trials](reports/cognition.md#does-the-model-seek-the-right-month-on-its-own), the 120B teacher got eight complete decisions with 24 tokens and 70 with 768 tokens and deliberation enabled. In the longer run it retrieved the right card first on every trial. All 72 answers were grounded and correct, but two included an unnecessary lookup. Reading rose from 19 to 24 out of 24. The short policy suppresses the teacher's performance even when it finishes within the deadline. We compare models at the same policy and keep the longer result as the capability target.
+
 ### Where did the tool decisions go?
 
 **The protected file often chose the right tool and supplied the wrong argument.** In a [replay of the first request](reports/cognition.md#which-action-fails-after-the-larger-cut), the 2.08B model named the right record 65 times out of 72. The 1.71B model did so 32 times. It named a different record 21 times, omitted the name 13 times, added extra text four times and went straight to a web request twice.

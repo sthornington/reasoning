@@ -1,0 +1,122 @@
+"""Report separate and fused adapters against the same independent decisions."""
+
+import compact_lora_trial as t
+from down_lora import tools_won
+from width_study import read
+
+c, p, r, u = t.c, t.p, t.r, t.u
+
+
+def report():
+    from followups import row
+
+    if not c.DONE.exists():
+        return []
+    records = c.checked()
+    base = p.budget(c.x.checked(p.SOURCE))
+    rows = []
+    for key, label in c.FILES.items():
+        rec = records[key]
+        scores = rec["scores"]
+        separate = key in c.ARMS
+        rows.append(
+            row(
+                label,
+                f"{base['parameters'] + (p.WIDTH + c.d.HIDDEN) * c.d.RANK * p.f.N * separate:,}",
+                f"{rec['bytes'] + base['bytes'] * separate:,}",
+                *(
+                    v
+                    for s in scores
+                    for v in (s["exact"], s["preferred"], f"{s['margin']:.3f}")
+                ),
+            )
+        )
+    output = [
+        "## Can a down-projection adapter repair the smaller model?",
+        "",
+        "The [rank-eight comparison](ACTIVATIONS.md#does-lora-work-after-the-larger-cut) uses the 1.71B protected model with 2,048 channels per layer. The two adapters receive the same teacher paths with new names and update 692,224 values each. Their deployment counts include the zero padding needed by the runtime. Encode again repeats Q3 encoding without training. The merged files contain no separate adapter.",
+        "",
+        "The name probes score a complete first request under supplied prefixes, the two-way preference within each pair, and the average log probability advantage per target token. Compare the two panels with the scale edits above. These are diagnostics before autonomous evaluation.",
+        "",
+        "| File | Parameters | Bytes | Exact /12 | Pairs /6 | Margin | New exact /12 | New pairs /6 | New margin |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+    for mode, limit in c.e.pr.MODES.items():
+        keys = [k for k in c.FILES if t.marker(k, mode).exists()]
+        if not keys:
+            continue
+        refs = tools_won(p.lookup.checked("teacher", mode))
+        old = (
+            p.replay(r.SOURCE)[2]
+            if mode == t.MODE
+            else p.lookup.checked(r.SOURCE, mode)
+        )
+        teacher = (
+            u.checked("teacher", mode)["tools"]
+            if u.marker("teacher", mode).exists()
+            else None
+        )
+        output.extend(
+            [
+                f"### Autonomous decisions after the edit at {limit} tokens",
+                "",
+                "Grounded requires the evidence, correct citations and verdict. Tools additionally requires exactly the needed calls in order. Lost and Added compare complete tool decisions with the protected 1.71B file. Teacher lost compares with the 120B teacher at the same budget. New uses changed names, assignments, wording and comparison threshold. A dash means the corresponding teacher run is pending.",
+                "",
+                "| File | Grounded /72 | Tools /72 | Lost | Added | Teacher lost | Read /24 | New grounded /72 | New tools /72 | New teacher lost | New pairs /36 | New read /24 |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        costs = []
+        shared = t.config(keys[0], records, mode)
+        for k in keys:
+            a, b, result, new = t.checked(k, records, mode, shared=shared)
+            wins = tools_won(result)
+            output.append(
+                row(
+                    c.FILES[k],
+                    sum(result[role]["grounded"] for role in c.x.CONDITIONS),
+                    len(wins),
+                    len(tools_won(old) - wins),
+                    len(wins - tools_won(old)),
+                    len(refs - wins),
+                    len(result["reading"]["wins"]),
+                    new["grounded"],
+                    len(new["tools"]),
+                    len(teacher - new["tools"]) if teacher is not None else "–",
+                    len(new["pairs"]),
+                    new["read"],
+                )
+            )
+            data = read(t.marker(k, mode))["data"]
+            costs.append(
+                row(
+                    c.FILES[k],
+                    *(
+                        [len(a["pairs"]), len(a["games"]), b[0], len(b[2])]
+                        if a is not None
+                        else []
+                    ),
+                    f"{sum(data['buffers'].values()):,.2f}",
+                    f"{data['seconds']:.1f}",
+                )
+            )
+        output.extend(
+            [
+                "",
+                "GPU buffers include any adapter. Time sums batched generation calls for both tool panels. At the short budget it also includes the unaided questions, games and rules.",
+                "",
+            ]
+        )
+        if mode == t.MODE:
+            output.extend(
+                [
+                    "| File | Pairs /112 | Games /24 | Rules /288 | Maps /16 | GPU MiB | Seconds |",
+                    "|---|---:|---:|---:|---:|---:|---:|",
+                ]
+            )
+        else:
+            output.extend(["| File | GPU MiB | Seconds |", "|---|---:|---:|"])
+        output.extend([*costs, ""])
+    return output

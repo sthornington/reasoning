@@ -134,6 +134,7 @@ async def evaluate(engine, mode, items=None):
 def score(rows, mode, cat):
     won = set()
     first = 0
+    grounded = 0
     for q, v in zip(panel(), rows, strict=True):
         if v["uid"] != q["uid"]:
             raise ValueError("Misaligned request")
@@ -142,10 +143,12 @@ def score(rows, mode, cat):
             won.add((q["name"], q["condition"], q["above"]))
         if q["need"] != "read":
             first += int(facts["first"])
+            grounded += int(facts["correct"])
     use = {t for t in won if t[1] != "reading"}
     pairs = {(k, c) for k, c, side in use if side and (k, c, False) in use}
     return {
         "first": first,
+        "grounded": grounded,
         "tools": use,
         "pairs": pairs,
         "read": len(won - use),

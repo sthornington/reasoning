@@ -4864,6 +4864,7 @@ Lookups combines the first three columns of scores. All three counts the questio
 | 24 | Refit selected six | 1 | 10 | 0 | 12 | 11 | 0 | 0 | 15 | 0 | 0 | 0 | 8 |
 | 24 | Refit random six | 6 | 12 | 1 | 10 | 19 | 1 | 0 | 18 | 0 | 0 | 0 | 8 |
 | 24 | Refit all 52 | 19 | 14 | 7 | 13 | 40 | 5 | 4 | 10 | 0 | 0 | 0 | 4 |
+| 768 | 120B | 24 | 22 | 24 | 24 | 70 | 22 | 22 | 0 | 2 | 0 | – | – |
 
 ### Which source does the model try first?
 
@@ -4881,6 +4882,7 @@ In all 72 lookup decisions the requested exhibit is missing. The first four coun
 | 24 | Refit selected six | 39 | 18 | 13 | 2 | 22 | 11 | 11 |
 | 24 | Refit random six | 55 | 10 | 1 | 6 | 34 | 19 | 19 |
 | 24 | Refit all 52 | 65 | 1 | 0 | 6 | 53 | 40 | 40 |
+| 768 | 120B | 72 | 0 | 0 | 0 | 72 | 72 | 70 |
 
 ### What does the transfer cost at inference?
 

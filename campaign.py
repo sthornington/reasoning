@@ -185,6 +185,8 @@ def prioritize_stopping_checks(tasks):
 def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
     import action_replay
+    import compact_lora
+    import compact_lora_trial
     import display_trial as display
     import down_lora
     import function_order
@@ -225,11 +227,23 @@ def order_followups(early_layouts, trimmed):
     yield from projection_fold.jobs()
     yield from projection_fit.jobs()
     yield from action_replay.jobs()
-    yield from renamed_paths.jobs()
-    yield from transfer_trial.jobs()
-    yield from order_play.jobs()
     long_reference, *long_students = lookup_trial.jobs("deliberating")
     yield long_reference
+    build_names, *name_trials = renamed_paths.jobs()
+    yield build_names
+    yield from compact_lora.jobs()
+    for job in long_students.copy():
+        if job.key in (
+            "continue-lookup-fit-all-deliberating",
+            "continue-fold-protect-deliberating",
+        ):
+            yield job
+            long_students.remove(job)
+    yield from compact_lora_trial.jobs()
+    yield from name_trials
+    yield from transfer_trial.jobs()
+    yield from compact_lora_trial.jobs("deliberating")
+    yield from order_play.jobs()
     # Run the direct ancestors and the two narrow game players before the
     # remaining variants. Each produces a prerequisite for a paired comparison.
     first = (

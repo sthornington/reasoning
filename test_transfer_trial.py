@@ -43,6 +43,12 @@ class TestNewBindings(unittest.TestCase):
             return [s["first"], len(s["tools"]), len(s["pairs"]), s["all"], s["read"]]
 
         self.assertEqual(scores(), [72, 72, 36, 12, 24])
+        j = next(j for j, q in enumerate(u.panel()) if q["need"] == "catalog")
+        # Retrieving an already visible observation can still ground an answer.
+        rows[j]["actions"].insert(1, ["web", u.panel()[j]["month"], 2])
+        self.assertEqual(scores(), [72, 71, 35, 11, 24])
+        self.assertEqual(u.score(rows, "direct", self.cat)["grounded"], 72)
+        rows[j]["actions"].pop(1)
         i = next(i for i, q in enumerate(u.panel()) if q["need"] == "both")
         rows[i]["actions"] = [["invalid", "", 2]]
         self.assertEqual(scores(), [71, 71, 35, 11, 24])

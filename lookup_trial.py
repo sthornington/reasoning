@@ -18,6 +18,7 @@ FILES = {
     x.SOURCE: "2.08B before",
     **x.FILES,
 }
+LONG_ONLY = {"fold-protect": "1.71B protected", "name-fresh": "1.71B new names"}
 ROLES = (*x.CONDITIONS, "reading")
 SEED = 674135
 
@@ -188,12 +189,19 @@ async def teacher(engine, k, meta):
 def jobs(mode):
     from campaign import Work
 
-    for k in FILES:
+    keys = list(FILES)
+    if mode == "deliberating":
+        keys.extend(LONG_ONLY)
+    for k in keys:
         cmd = (".local/research-tools/bin/python", "-u")
         needs = [h.SNAPSHOT, h.marker(k, "direct")]
         if k != "teacher":
             cmd = ("flock", ".local/gpu.lock", *cmd, "memory_watch.py")
-        if mode == "deliberating":
+        if k in LONG_ONLY:
+            import projection_fold as p
+
+            needs = [h.SNAPSHOT, marker("teacher", mode), p.marker(k)]
+        elif mode == "deliberating":
             needs.append(marker(k, "direct"))
         yield Work(
             "continue-" + k + "-" + mode,
@@ -205,7 +213,7 @@ def jobs(mode):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=(*FILES, "inputs"))
+    parser.add_argument("key", choices=(*FILES, *LONG_ONLY, "inputs"))
     parser.add_argument("mode", choices=e.pr.MODES)
     args = parser.parse_args()
     k, mode = args.key, args.mode

@@ -75,6 +75,7 @@ def screen():
     from channel_replay import report as replicate_order
     from choice_report import report as source_selection
     from code_report import report as projection_codes
+    from compact_lora_report import report as compact_adapters
     from contrast_report import report as matched_narrowing
     from deadline_extension import report as extended_deadlines
     from depth_report import results as stops
@@ -313,6 +314,7 @@ def screen():
             *protected_reduction(),
             *replay_actions(),
             *renamed_lessons(),
+            *compact_adapters(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),
