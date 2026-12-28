@@ -362,6 +362,20 @@ On Fresh, Joint gained eight teacher successes and lost one relative to Individu
 
 All three uniform files answered immediately on every episode at 24 tokens per turn. Each completed zero of 192 searches. When supplied with the evidence, Individual answered 14 of 24 correctly on the first catalog, versus 11 each for Joint and Scrambled. All three answered 11 of 24 correctly on the second catalog. The [next comparison](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses complete verified teacher replies to choose layer widths.
 
+### Was it important to pair the right decisions?
+
+**We reduced the error in how the model responds to changed premises. So far, meaningful pairing gets no clear credit.** We [chose channels to preserve activation differences](ACTIVATIONS.md#can-we-preserve-the-changes-that-a-decision-depends-on) when a premise changed or the model received new evidence. We repeated the search with the same examples and deliberately mismatched partners. Both 2.39B exports passed readback and rollback checks. Each file is 1,413,442,464 bytes.
+
+On the training examples, the paired edit preserved differences just before the answer better than the mismatched edit. Its squared error at those positions was 75% of the individual cut's error, versus 91% for mismatched partners. On [32 separate premise pairs](reports/cognition.md#did-protecting-changes-between-decisions-help), the result depended on which control we used.
+
+| 2.39B control | Pairs where the paired edit had lower error /32 | Overall error reduction after packing | Exploratory 95% interval |
+|---|---:|---:|---:|
+| Individual ranking | 15 | 4.86% | +2.32% to +7.44% |
+| Joint selection on ordinary activations | 24 | 7.49% | +4.13% to +10.72% |
+| Mismatched partners | 15 | −1.22% | −3.27% to +1.02% |
+
+Overall error combines squared errors before taking the square root. A few large changes can outweigh a majority of small ones. The mismatched edit had slightly lower overall error than the paired edit. Both methods give extra weight to positions where a decision is due. We need the independent reasoning, game and tool scores to judge whether either edit preserves more capability.
+
 ### Does changing the width change the ranking result?
 
 At 2.69B we [repeated the channel swaps](reports/cognition.md#does-joint-channel-selection-transfer-to-269b) using 6,144 surviving channels in each layer. The rebuilt individual control matched every byte of the earlier 1,572,387,744-byte file. The first run flagged a difference in the per-layer error calculation. Replaying that calculation at the original multiplication precision reproduced it exactly. The largest relative difference between the two precision settings was under 0.005%. All three rankings below use the same higher precision for measuring error.

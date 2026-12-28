@@ -14280,6 +14280,27 @@ Joint wins a pair when its packed premise error is lower than that of the contro
 | Unfitted 2.69B | 24 | +4.62% | +1.33% to +7.75% |
 | Scrambled 2.69B | 20 | +1.65% | -0.97% to +4.12% |
 
+### Did protecting changes between decisions help?
+
+The [paired search](ACTIVATIONS.md#can-we-preserve-the-changes-that-a-decision-depends-on) tries to preserve changes in activations when one premise changes or evidence arrives. Rotated uses the same rows with mismatched partners. Joint uses ordinary activations alone. Each physical file matches its individual control in size. We replayed all exchanges, tested the packed tensors against an intervention in the wide model and verified rollback.
+
+The first four errors average squared deletion error across layers relative to the individual cut. We score every method on the true pairings. The last two columns measure relative error in the final response to changed premises on 32 separate pairs, before and after packing. Lower is better.
+
+| Channels | Method | Exchanges | Ordinary | Question | Answer | Tool state | Premise before | Premise packed |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 4,864 | Individual | 0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.4138 | 1.3877 |
+| 4,864 | Joint | 6655 | 0.9453 | 1.0097 | 1.0177 | 1.0050 | 1.4027 | 1.4272 |
+| 4,864 | Paired | 6656 | 0.9985 | 0.7347 | 0.7544 | 0.6352 | 1.3197 | 1.3203 |
+| 4,864 | Rotated | 6656 | 0.9973 | 0.7658 | 0.9068 | 0.6318 | 1.2825 | 1.3044 |
+
+A win means smaller packed premise error for Paired. Intervals resample pairs within each skill and difficulty. See the separate tests of [reasoning and games](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) and [tool use](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) for behavioral outcomes.
+
+| Channels | Control | Wins /32 | Reduction | 95% interval |
+|---:|---|---:|---:|---:|
+| 4,864 | Individual | 15 | +4.86% | +2.32% to +7.44% |
+| 4,864 | Joint | 24 | +7.49% | +4.13% to +10.72% |
+| 4,864 | Rotated | 15 | -1.22% | -3.27% to +1.02% |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.
