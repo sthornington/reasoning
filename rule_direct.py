@@ -33,12 +33,18 @@ def spec(k):
     }
 
 
-def collect(k, engine, qs, batch):
+def collect(k, engine, qs, batch, *, requests=None):
+    if requests is None:
+        requests = [(live.DIRECT, q.prompt) for q in qs]
+    elif len(requests) != len(qs) or any(
+        text != q.prompt for (_, text), q in zip(requests, qs, strict=True)
+    ):
+        raise ValueError("Misaligned prompt instructions")
     rows = []
     start = time.monotonic()
     for i in range(0, len(qs), batch):
         group = qs[i : i + batch]
-        outputs = engine.generate([(live.DIRECT, q.prompt) for q in group], LIMIT)
+        outputs = engine.generate(requests[i : i + batch], LIMIT)
         for q, (text, n, done) in zip(group, outputs, strict=True):
             guess = text.strip() if done else ""
             rows.append(
@@ -86,7 +92,7 @@ def checked(k):
     return validate(read(marker(k)), spec(k), r.validate_cases()["eval"])
 
 
-def student(k, cfg, qs, *, token_ids=None, output=None):
+def student(k, cfg, qs, *, token_ids=None, output=None, requests=None):
     path = (
         r.cp.t.b.o.path(r.cp.t.b.SOURCE)
         if k == r.INTACT
@@ -125,7 +131,7 @@ def student(k, cfg, qs, *, token_ids=None, output=None):
             live.verify_adapter(client, adapter)
         engine = live.pr.Portable(client, batch, "direct")
         engine.ids = r.cached("eval", "direct") if token_ids is None else token_ids
-        data = collect(k, engine, qs, batch)
+        data = collect(k, engine, qs, batch, requests=requests)
         if adapter:
             live.verify_adapter(client, adapter)
     verify()

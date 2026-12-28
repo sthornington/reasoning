@@ -68,7 +68,7 @@ class Blend(unittest.TestCase):
         for k in b.r.BLEND:
             self.assertEqual(b.f.marker(k), fit.marker)
             current = [t for t in tasks if t.key.endswith("-" + k)]
-            self.assertEqual(len(current), 10)
+            self.assertEqual(len(current), 11)
             self.assertLess(tasks.index(fit), tasks.index(current[0]))
             self.assertIn(fit.marker, current[0].requires)
 

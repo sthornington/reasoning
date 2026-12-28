@@ -200,6 +200,7 @@ def order_followups(early_layouts, trimmed):
     import card_order_fit
     import card_parity
     import channel_policy
+    import choice_response
     import command_margin
     import command_starts
     import compact_lora
@@ -292,6 +293,7 @@ def order_followups(early_layouts, trimmed):
     import residual_lora
     import restore_web
     import rule_blend
+    import rule_choice
     import rule_direct
     import rule_fit
     import rule_match
@@ -1193,7 +1195,8 @@ def order_followups(early_layouts, trimmed):
                                 if name == rule_split.SVD:
                                     yield from layer_reserve.jobs(early_rules[:1])
                                     yield rule_blend.job()
-                                    yield from layer_reserve.jobs(early_rules[1:3])
+                                    yield from layer_reserve.jobs(early_rules[1:2])
+                                    choices = list(rule_choice.jobs())
                                     for changed in rule_switch.BLEND:
                                         yield rule_direct.job(changed)
                                     for changed in rule_switch.BLEND:
@@ -1204,9 +1207,16 @@ def order_followups(early_layouts, trimmed):
                                             "independent-direct-" + changed
                                         )
                                         yield from command_starts.jobs((changed,))
-                                    yield from layer_reserve.jobs(early_rules[3:])
+                                        if changed == rule_blend.FIT:
+                                            yield choices[0]
+                                            yield choice_response.job()
+                                            yield from layer_reserve.jobs(
+                                                early_rules[2:3]
+                                            )
+                                    yield from choices[1:]
                                     for changed in rule_switch.BLEND:
                                         yield rule_switch.trial(changed)
+                                    yield from layer_reserve.jobs(early_rules[3:])
                                     for changed in rule_switch.BLEND:
                                         yield later[changed]
                             for name in rule_switch.BALANCE:

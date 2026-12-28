@@ -110,7 +110,7 @@ class Match(unittest.TestCase):
         self.assertLess(runs.index(m.p.job()), runs.index(trial))
         for k in m.r.MATCH:
             copies = [item for item in runs if item.key.endswith("-" + k)]
-            self.assertEqual(len(copies), 10)
+            self.assertEqual(len(copies), 11 if k in (m.COMMAND, m.FLIP) else 10)
             self.assertGreater(runs.index(copies[0]), runs.index(trial))
             self.assertIn(trial.marker, copies[0].requires)
             self.assertEqual(trial.marker, m.f.marker(k))
