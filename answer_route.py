@@ -285,21 +285,28 @@ def fit_one(old, x, anchors, target, sign):
 
     if sign not in (-1, 1) or len(x) != 2 * len(target):
         raise ValueError("Unmatched target")
+    pairs = half_diff(x)
+    avg = (x[::2].float() + x[1::2].float()) / 2
+    return fit_change(
+        old, pairs, torch.cat((avg, anchors.float())), sign * target.float()
+    )
+
+
+def fit_change(old, delta_rows, anchors, changes):
+    """Reduced-rank update with a ridge penalty relative to the existing adapter."""
+    import torch
+
     a, bm = (p.float() for p in old)
     rank = len(a)
     gain = s.d.ALPHA / s.d.RANK
-    pairs = half_diff(x)
-    avg = (x[::2].float() + x[1::2].float()) / 2
-    design = torch.cat((WEIGHT * pairs, avg, anchors.float()))
+    design = torch.cat((WEIGHT * delta_rows.float(), anchors.float()))
     gram = design.T @ design
     ridge = RIDGE * gram.diagonal().mean()
     if not torch.isfinite(ridge) or ridge <= 0:
         raise ValueError("Empty design")
     gram.diagonal().add_(ridge)
-    # Minimize changes on the pair means and on input copying and teacher
-    # decisions. Only the within-pair rows request a new contribution.
     L = torch.linalg.cholesky(gram)
-    rhs = (WEIGHT**2 * sign) * (pairs.T @ target.float())
+    rhs = WEIGHT**2 * (delta_rows.float().T @ changes.float())
     C = torch.linalg.solve_triangular(L, rhs, upper=False) + (L.T @ a.T) @ bm.T * gain
     # ||L.T @ W - C||_F^2 has the same minimizer as the original objective.
     _, vec = torch.linalg.eigh(C @ C.T)

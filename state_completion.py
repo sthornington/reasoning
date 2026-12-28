@@ -4,7 +4,7 @@ import argparse
 import re
 import time
 
-import answer_route as route
+import answer_adapters as route
 import state_trace as t
 from binding_portable import checksum
 from inquiry import write
@@ -112,7 +112,7 @@ def marker(arm):
 def config(arm):
     if arm in route.FILES:
         model = route.b.config()["narrow"]
-        adapter = route.checked()["edits"][arm]["sha256"]
+        adapter = route.info(arm)["sha256"]
     else:
         meta = t.w.config(arm)
         model = meta["model"]
@@ -245,7 +245,7 @@ def trials(arms):
                 "state_completion.py",
                 arm,
             ),
-            (INPUTS, route.DONE, marker("small"))
+            (INPUTS, route.source(arm).DONE, marker("small"))
             if arm in route.FILES
             else (INPUTS, t.marker(arm)),
         )

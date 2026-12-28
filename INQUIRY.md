@@ -1,6 +1,22 @@
 # Can the student conserve reasoning and tool use?
 
-A signal for the last digit moved between addition and subtraction. With the calculation and earlier digits supplied, the 1.71B student went from 7 to 63 correct pairs out of 64 in each of two tests. Choosing the signal required knowing the right digit. A separate weight edit left unaided reasoning at 1 of 112 pairs, against 95 for the 120B teacher.
+A linear classifier read the last digit correctly on 218 of 400 questions from the 1.71B student's own activations at layer 21. The student itself produced 94 correct digits. These numbers require the calculation and earlier answer digits. Unaided reasoning remains far behind the 120B teacher.
+
+## Where does the answer become readable?
+
+**The largest change came between layers 20 and 21.** We [measured all 26 layers](reports/cognition.md#can-the-students-identify-a-digit-from-their-own-activations) using 400 training and 400 held-out questions. A classifier receives the activation of one question at a time. Every input digit occurs with every target digit equally often. We never give it the answer digit, another question or the wider student's activations at test time.
+
+| What we supply | 2.69B layer 20 | 2.69B layer 21 | 1.71B layer 20 | 1.71B layer 21 |
+|---|---:|---:|---:|---:|
+| Question only | 42 | 35 | 40 | 43 |
+| Question and calculation | 65 | 125 | 81 | 83 |
+| Also the earlier answer digits | 78 | 400 | 92 | 218 |
+
+These counts are out of 400. Guessing averages 40. With the earlier digits supplied, a classifier trained on shuffled labels got 36 at layer 21 on both models. In the smaller student we could read the last input digit correctly 399 times, even though the answer digit was much harder to recover. For the answer, the smaller model's probe got 77 of 200 subtraction digits and 141 of 200 addition digits.
+
+**The classifier and the student do different jobs.** The classifier chooses among ten digits and receives separate supervision. The model chooses from its entire vocabulary. Given the same prefix, the wider model produced 396 correct digits and the smaller model produced 94. The difference between 218 and 94 does not tell us how many complete answers we can recover.
+
+The probe measures the input to the feed-forward down projection. Many computations occur between those measurements in neighboring layers, including attention and the interaction between feed-forward branches. The jump identifies where to intervene. It does not establish which weights caused it. Both depths share the same model files and templates.
 
 ## What does the signal carry?
 
@@ -19,7 +35,7 @@ We ran the 2.69B model on a donor pair and added the difference between its inte
 
 In each set the addition signal worked for 31 of 32 subtraction pairs. The subtraction signal worked for 32 of 32 addition pairs. Reversing the matching signal scored zero. Matching the answer gave a stronger effect than matching the input in all eight groups of each set. Groups reuse questions across interventions.
 
-**This tells us something specific about layers 21, 23, 24 and 25.** Taken together, their outputs carry a preference for the next digit that works across these two operations. We selected a matching signal using the correct answer, so this test cannot show how the model derives the digit or whether it could select that signal unaided. Both sets used the same checkpoints and adjacent digits from one to eight. The next step is to find where the smaller model can distinguish the right digit before we supply it.
+**This tells us something specific about layers 21, 23, 24 and 25.** Taken together, their outputs carry a preference for the next digit that works across these two operations. We selected a matching signal using the correct answer, so this test cannot show how the model derives the digit or whether it could select that signal unaided. Both sets used the same checkpoints and adjacent digits from one to eight. The independent classifiers above test how much of that distinction the student can make from its own state.
 
 ## Can we move the answer signal between widths?
 

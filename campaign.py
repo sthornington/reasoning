@@ -191,6 +191,8 @@ def order_followups(early_layouts, trimmed):
     import compact_lora
     import compact_lora_trial
     import criterion_trial
+    import digit_edit
+    import digit_read
     import digit_route
     import display_trial as display
     import down_lora
@@ -403,6 +405,16 @@ def order_followups(early_layouts, trimmed):
         yield transfer_run
         if completion.key == "state-completion-route-answer":
             yield digit_route.job()
+            yield digit_read.job()
+            yield digit_edit.job()
+    for runs in zip(
+        state_completion.trials(digit_edit.FILES),
+        state_tools.jobs("direct", digit_edit.FILES),
+        layer_reserve.jobs(digit_edit.FILES),
+        state_transfer.trials(digit_edit.FILES),
+        strict=True,
+    ):
+        yield from runs
     yield gate_trial.reference()
     for k in (*state_fit.NATIVE, *gate_width.SMALL):
         yield independent.pop("independent-direct-" + k)

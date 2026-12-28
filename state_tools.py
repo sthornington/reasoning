@@ -2,7 +2,7 @@
 
 import argparse
 
-import answer_route as route
+import answer_adapters as route
 import criterion_trial as trial
 import state_bridge as bridge
 import state_fit as fit
@@ -42,7 +42,7 @@ def spec(k, mode):
     if k in route.FILES:
         return {
             **task.config(bridge.BASE, mode),
-            "adapter": route.checked()["edits"][k]["sha256"],
+            "adapter": route.info(k)["sha256"],
         }
     if k in native.FILES:
         return {
@@ -142,7 +142,7 @@ def jobs(mode, arms=FILES):
         if k in fit.ARMS:
             requires.extend((fit.marker(k), marker(BASE, mode)))
         if k in route.FILES:
-            requires.extend((route.DONE, marker(route.PARENT, mode)))
+            requires.extend((route.source(k).DONE, marker(route.PARENT, mode)))
         if k in native.FILES:
             requires.extend((native.marker(k), marker(bridge.BASE, mode)))
         if k in protect.FILES:

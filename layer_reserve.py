@@ -2,7 +2,7 @@
 
 import argparse
 
-import answer_route as route
+import answer_adapters as route
 import layer_lora as lora
 import layer_trial as t
 import live_reserve as live
@@ -79,7 +79,7 @@ def adapter_info(k):
     if k not in EDITS:
         raise ValueError("Unknown adapter")
     if k in route.FILES:
-        return route.path(k), route.checked()["edits"][k]
+        return route.path(k), route.info(k)
     if k in native.FILES:
         return native.path(k), native.checked(k)
     if k in protect.FILES:
@@ -167,7 +167,7 @@ def jobs(arms=ARMS):
                 else (bridge.DONE, marker(bridge.BASE))
             )
         elif k in route.FILES:
-            required = (route.DONE, marker(route.PARENT))
+            required = (route.source(k).DONE, marker(route.PARENT))
         elif k in native.FILES:
             required = (native.marker(k), marker(bridge.BASE))
         elif k in protect.FILES:

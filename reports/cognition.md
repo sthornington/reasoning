@@ -5562,6 +5562,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, trained steps | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 56.3 |
 | 1.71B, trained answers | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 4.7 |
 | 1.71B, answer sites | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 70.1 |
+| 1.71B, reverse signal | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 69.5 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5588,6 +5589,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, trained steps | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 1.71B, trained answers | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, answer sites | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 1.71B, reverse signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5617,6 +5619,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B, trained steps | 1/47 | 0/34 | 14 | 0 |
 | 1.71B, trained answers | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, answer sites | 1/47 | 0/34 | 14 | 0 |
+| 1.71B, reverse signal | 0/47 | 0/34 | 14 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5647,6 +5650,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B, trained steps | 21 | 36.4 | 186 | 3 | 35 | 0 |
 | 1.71B, trained answers | 23 | 4.2 | 224 | 0 | 0 | 0 |
 | 1.71B, answer sites | 23 | 68.5 | 170 | 13 | 41 | 5 |
+| 1.71B, reverse signal | 18 | 68.8 | 155 | 13 | 56 | 0 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5716,6 +5720,7 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | 1.71B, trained steps | 8 | 4 | 0 | 9 | 26 | 0 | 2,916.78 | 4.48 |
 | 1.71B, trained answers | 15 | 6 | 0 | 9 | 25 | 1 | 2,916.78 | 4.80 |
 | 1.71B, answer sites | 12 | 5 | 0 | 9 | 26 | 0 | 2,916.78 | 4.57 |
+| 1.71B, reverse signal | 7 | 4 | 0 | 8 | 26 | 0 | 2,916.78 | 4.36 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -5747,6 +5752,7 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | 1.71B, trained steps | 8 | 0 | 8 | 0 | 56 | 0 |
 | 1.71B, trained answers | 15 | 0 | 16 | 0 | 41 | 0 |
 | 1.71B, answer sites | 12 | 0 | 8 | 0 | 52 | 0 |
+| 1.71B, reverse signal | 7 | 0 | 7 | 0 | 58 | 0 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -5876,6 +5882,8 @@ The [standalone check](ACTIVATIONS.md#can-answer-format-explain-the-calculation-
 | 1.71B, answer sites | replication | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, reverse signal | original | 0 | 0 | 0 | 1 | 0 | 0 |
 | 1.71B, reverse signal | replication | 0 | 0 | 0 | 1 | 0 | 0 |
+| 1.71B, random sites | original | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, random sites | replication | 0 | 0 | 2 | 0 | 0 | 0 |
 
 Pooling the two sets gives 16 pairs per operation. Gained counts pairs solved only when the correct work is supplied. Lost counts pairs solved unaided but missed with the correct work. Switch counts the subset of Given that follows the other calculation in both directions when the work is exchanged.
 
@@ -5897,6 +5905,10 @@ Pooling the two sets gives 16 pairs per operation. Gained counts pairs solved on
 | 1.71B, reverse signal | Order | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, reverse signal | Coordinate | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, reverse signal | Correction | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, random sites | Arithmetic | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, random sites | Order | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, random sites | Coordinate | 0 | 2 | 2 | 0 | 0 |
+| 1.71B, random sites | Correction | 0 | 0 | 0 | 0 | 0 |
 
 ### Does the final number change by the right amount?
 
@@ -5920,6 +5932,10 @@ On these arithmetic pairs the last withdrawal increases by one. On coordinate pa
 | 1.71B, reverse signal | Arithmetic | given | 16 | 15 | 1 | 0 |
 | 1.71B, reverse signal | Coordinate | self | 16 | 14 | 3 | 0 |
 | 1.71B, reverse signal | Coordinate | given | 16 | 13 | 5 | 0 |
+| 1.71B, random sites | Arithmetic | self | 16 | 12 | 2 | 0 |
+| 1.71B, random sites | Arithmetic | given | 16 | 13 | 0 | 0 |
+| 1.71B, random sites | Coordinate | self | 16 | 5 | 2 | 0 |
+| 1.71B, random sites | Coordinate | given | 16 | 9 | 4 | 2 |
 
 ## Do activations from a wider student help compute a different answer?
 
@@ -5991,6 +6007,62 @@ Each row below identifies the operation the smaller model solves. Across is the 
 | First | Addition | +5.730 | 7 | 30 | 29 | 0 | 32 | 0 |
 | Repeat | Subtraction | +5.559 | 0 | 31 | 32 | 0 | 31 | 0 |
 | Repeat | Addition | +5.419 | 7 | 30 | 31 | 0 | 32 | 0 |
+
+## Can the students identify a digit from their own activations?
+
+The [single-question readout](ACTIVATIONS.md#can-the-model-recover-a-digit-without-a-matching-donor) fits a separate ten-way linear classifier at each position and layer. All fits use 400 training questions. Each of the two test depths contributes 100 subtraction and 100 addition questions. The input and target digits occur together exactly once in each block of 100. Random guessing averages 40 of 400. The classifiers see one question at a time and have no access to the last answer digit.
+
+Question stops at the prompt. Work includes the reference calculation but no answer. Prefix adds all earlier digits of the answer. The ordinary model prediction uses this same prefix and the entire vocabulary. The earlier swap [chose its signal using the answer](reports/cognition.md#can-the-same-answer-signal-move-between-unrelated-problems). Its questions differ from these.
+
+| Student | Readout | Subtract 4 /100 | Add 4 /100 | Subtract 6 /100 | Add 6 /100 | Total /400 | Both /200 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | Model, prefix | 100 | 97 | 100 | 99 | 396 | 196 |
+| 2.69B | Layer 20, question | 10 | 12 | 10 | 10 | 42 | 1 |
+| 2.69B | Layer 20, work | 12 | 15 | 15 | 23 | 65 | 5 |
+| 2.69B | Layer 20, prefix | 18 | 25 | 11 | 24 | 78 | 12 |
+| 2.69B | Layer 21, question | 9 | 9 | 7 | 10 | 35 | 0 |
+| 2.69B | Layer 21, work | 16 | 44 | 12 | 53 | 125 | 31 |
+| 2.69B | Layer 21, prefix | 100 | 100 | 100 | 100 | 400 | 200 |
+| 1.71B | Model, prefix | 18 | 30 | 11 | 35 | 94 | 15 |
+| 1.71B | Layer 20, question | 15 | 10 | 9 | 6 | 40 | 4 |
+| 1.71B | Layer 20, work | 25 | 15 | 26 | 15 | 81 | 9 |
+| 1.71B | Layer 20, prefix | 27 | 32 | 11 | 22 | 92 | 20 |
+| 1.71B | Layer 21, question | 11 | 13 | 10 | 9 | 43 | 0 |
+| 1.71B | Layer 21, work | 22 | 17 | 24 | 20 | 83 | 10 |
+| 1.71B | Layer 21, prefix | 46 | 70 | 31 | 71 | 218 | 66 |
+
+### What can a linear classifier recover at each layer?
+
+The three numbers per cell count correct predictions of the final operand digit, the final answer digit and the final answer digit with training labels shuffled. Each number is out of 400. The layer numbers start at zero. Looking across all layers is exploratory. The probes on the inputs to the down projections show which representations a fitted classifier can use.
+
+| Layer | 2.69B question | 2.69B work | 2.69B prefix | 1.71B question | 1.71B work | 1.71B prefix |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 79 / 34 / 45 | 212 / 51 / 44 | 49 / 51 / 39 | 96 / 42 / 37 | 214 / 44 / 41 | 47 / 50 / 40 |
+| 1 | 101 / 44 / 40 | 400 / 47 / 46 | 139 / 57 / 45 | 95 / 37 / 38 | 400 / 40 / 45 | 146 / 53 / 37 |
+| 2 | 89 / 41 / 39 | 400 / 51 / 43 | 287 / 60 / 43 | 95 / 44 / 42 | 400 / 51 / 44 | 335 / 55 / 47 |
+| 3 | 99 / 40 / 36 | 399 / 47 / 45 | 239 / 58 / 44 | 92 / 42 / 37 | 400 / 66 / 46 | 248 / 63 / 42 |
+| 4 | 82 / 44 / 38 | 400 / 46 / 47 | 278 / 61 / 41 | 100 / 39 / 33 | 400 / 69 / 37 | 282 / 64 / 39 |
+| 5 | 80 / 44 / 35 | 400 / 56 / 52 | 285 / 73 / 40 | 72 / 34 / 36 | 400 / 86 / 45 | 302 / 76 / 37 |
+| 6 | 84 / 43 / 34 | 400 / 52 / 39 | 272 / 71 / 40 | 62 / 32 / 38 | 400 / 86 / 44 | 309 / 69 / 35 |
+| 7 | 81 / 46 / 33 | 399 / 56 / 48 | 259 / 75 / 35 | 96 / 51 / 39 | 400 / 83 / 42 | 295 / 70 / 45 |
+| 8 | 112 / 44 / 40 | 399 / 52 / 52 | 242 / 70 / 41 | 113 / 41 / 41 | 400 / 81 / 39 | 290 / 66 / 41 |
+| 9 | 114 / 53 / 37 | 394 / 58 / 43 | 220 / 76 / 44 | 123 / 53 / 39 | 400 / 83 / 41 | 282 / 78 / 41 |
+| 10 | 107 / 47 / 45 | 392 / 45 / 33 | 218 / 77 / 40 | 151 / 43 / 35 | 400 / 74 / 41 | 282 / 78 / 39 |
+| 11 | 114 / 40 / 43 | 381 / 58 / 42 | 197 / 73 / 42 | 154 / 42 / 42 | 399 / 80 / 32 | 295 / 76 / 41 |
+| 12 | 113 / 46 / 40 | 371 / 45 / 37 | 205 / 83 / 36 | 119 / 48 / 34 | 398 / 81 / 40 | 334 / 88 / 41 |
+| 13 | 103 / 38 / 38 | 354 / 62 / 47 | 214 / 81 / 44 | 94 / 47 / 37 | 399 / 85 / 43 | 322 / 81 / 39 |
+| 14 | 85 / 37 / 42 | 348 / 57 / 38 | 224 / 88 / 39 | 137 / 42 / 42 | 398 / 89 / 48 | 336 / 86 / 40 |
+| 15 | 92 / 40 / 43 | 357 / 49 / 48 | 232 / 92 / 48 | 123 / 37 / 44 | 398 / 88 / 41 | 342 / 93 / 41 |
+| 16 | 90 / 40 / 37 | 377 / 57 / 42 | 242 / 91 / 42 | 89 / 39 / 35 | 395 / 76 / 36 | 323 / 86 / 38 |
+| 17 | 90 / 31 / 49 | 397 / 54 / 51 | 354 / 101 / 40 | 106 / 44 / 33 | 398 / 75 / 47 | 342 / 92 / 49 |
+| 18 | 90 / 33 / 44 | 400 / 64 / 46 | 369 / 91 / 45 | 105 / 34 / 34 | 399 / 82 / 53 | 343 / 97 / 49 |
+| 19 | 98 / 45 / 38 | 399 / 71 / 52 | 371 / 96 / 54 | 81 / 37 / 37 | 400 / 79 / 50 | 331 / 93 / 38 |
+| 20 | 80 / 42 / 36 | 400 / 65 / 44 | 351 / 78 / 53 | 92 / 40 / 33 | 398 / 81 / 52 | 322 / 92 / 41 |
+| 21 | 73 / 35 / 34 | 390 / 125 / 42 | 400 / 400 / 36 | 65 / 43 / 34 | 393 / 83 / 50 | 399 / 218 / 36 |
+| 22 | 57 / 33 / 39 | 390 / 152 / 42 | 400 / 400 / 39 | 65 / 36 / 41 | 394 / 82 / 52 | 396 / 202 / 50 |
+| 23 | 59 / 36 / 38 | 385 / 174 / 37 | 400 / 399 / 38 | 57 / 38 / 41 | 399 / 87 / 47 | 398 / 209 / 43 |
+| 24 | 55 / 41 / 43 | 374 / 218 / 38 | 400 / 397 / 34 | 64 / 38 / 36 | 393 / 78 / 44 | 396 / 199 / 45 |
+| 25 | 51 / 43 / 45 | 375 / 220 / 35 | 400 / 396 / 30 | 71 / 37 / 39 | 393 / 76 / 47 | 397 / 210 / 43 |
 
 ## Which arithmetic changes can the model follow unaided?
 
@@ -6270,6 +6342,7 @@ A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wordin
 | 1.71B, trained steps | 14 | 2 | 4 | 0 | 32 | 0 | 0 | 0 | 0 | 5,123 | 2,916.78 | 20.6 |
 | 1.71B, trained answers | 24 | 1 | 11 | 0 | 32 | 0 | 0 | 0 | 0 | 545 | 2,916.78 | 3.1 |
 | 1.71B, answer sites | 12 | 2 | 4 | 1 | 31 | 0 | 0 | 0 | 1 | 18,815 | 2,916.78 | 103.7 |
+| 1.71B, reverse signal | 14 | 0 | 4 | 0 | 32 | 0 | 0 | 0 | 0 | 8,480 | 2,916.78 | 41.4 |
 
 ### Which teacher successes survived the distraction test?
 
@@ -6292,6 +6365,7 @@ Compare the same questions and four-question groups. Lost counts successes uniqu
 | 1.71B, trained steps | 114 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
 | 1.71B, trained answers | 104 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
 | 1.71B, answer sites | 116 | 0 | 31 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 1 / 8 |
+| 1.71B, reverse signal | 114 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
 
 ## Can an adapter move to a narrower model?
 
