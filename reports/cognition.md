@@ -13033,6 +13033,137 @@ The first two margin columns use the actual requested answer as the positive dir
 | Replication | Remove 24 channels | -4.760 | +4.546 | 1 | 23 | 24 | 0 | 11 | 1 |
 | Replication | Re-encode one block | -4.770 | +4.556 | 1 | 23 | 24 | 0 | 11 | 1 |
 
+### Do the reduced adapters preserve the interaction on other prompts?
+
+At each layer we apply all three rounded projections to the same inputs from the original adapter. The percentage is one minus the squared interaction error divided by the original squared interaction, pooling the 12 families within each task. Zero matches the error from omitting the adapter. Lower and higher count families where the interaction projection has lower or higher error than SVD. These measurements exclude changes at earlier layers.
+
+| Panel | Task | Layer | Interaction fit | Complement | SVD | Lower /12 | Higher /12 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| discovery | logic | 4 | 99.28% | 0.72% | 98.68% | 8 | 4 |
+| discovery | logic | 7 | 98.79% | 1.21% | 98.81% | 6 | 6 |
+| discovery | logic | 17 | 99.84% | 0.16% | 99.84% | 7 | 5 |
+| discovery | logic | 25 | 97.13% | 2.87% | 98.34% | 3 | 9 |
+| discovery | riddle | 4 | 98.67% | 1.33% | 98.26% | 9 | 3 |
+| discovery | riddle | 7 | 96.87% | 3.13% | 97.76% | 6 | 6 |
+| discovery | riddle | 17 | 99.92% | 0.08% | 99.90% | 6 | 6 |
+| discovery | riddle | 25 | 99.40% | 0.60% | 99.54% | 5 | 7 |
+| replication | logic | 4 | 99.19% | 0.81% | 98.65% | 7 | 5 |
+| replication | logic | 7 | 98.31% | 1.69% | 98.21% | 9 | 3 |
+| replication | logic | 17 | 99.75% | 0.25% | 99.82% | 3 | 9 |
+| replication | logic | 25 | 99.08% | 0.92% | 99.70% | 2 | 10 |
+| replication | riddle | 4 | 98.69% | 1.31% | 98.71% | 5 | 7 |
+| replication | riddle | 7 | 97.60% | 2.40% | 97.77% | 6 | 6 |
+| replication | riddle | 17 | 99.89% | 0.11% | 99.82% | 7 | 5 |
+| replication | riddle | 25 | 99.47% | 0.53% | 99.45% | 7 | 5 |
+
+### Does the adapter use the rule and clues together at the decision position?
+
+The [intervention](ACTIVATIONS.md#which-adapter-changes-actually-influence-the-answer) freezes each of four decision-position updates from the original adapter pass. Remove the part shared by the four versions, tracking the rule alone, tracking the clues alone or tracking both. Earlier positions keep their updates. A positive contrast means that removing the interaction reduced the average correct-token margin more than either single-factor removal. We take the smaller of the two differences after averaging and resample complete families 2,000 times for each descriptive interval.
+
+| Panel | Task | Adapter | Contrast | Paired 95% interval |
+|---|---|---|---:|---:|
+| discovery | logic | Selected sites | +0.001 | -0.014 to +0.013 |
+| discovery | logic | Quiet sites | +0.003 | -0.014 to +0.016 |
+| discovery | logic | Reversed teaching | +0.003 | -0.009 to +0.009 |
+| discovery | riddle | Selected sites | +0.027 | -0.029 to +0.072 |
+| discovery | riddle | Quiet sites | -0.002 | -0.028 to +0.019 |
+| discovery | riddle | Reversed teaching | -0.019 | -0.041 to -0.002 |
+| replication | logic | Selected sites | +0.000 | -0.023 to +0.022 |
+| replication | logic | Quiet sites | +0.003 | -0.007 to +0.010 |
+| replication | logic | Reversed teaching | +0.008 | -0.005 to +0.022 |
+| replication | riddle | Selected sites | +0.023 | -0.035 to +0.079 |
+| replication | riddle | Quiet sites | +0.023 | -0.003 to +0.043 |
+| replication | riddle | Reversed teaching | -0.027 | -0.090 to +0.036 |
+
+With no removal, changes are relative to the unedited recipient. With a removal, changes are relative to the same adapter at full strength. Decision removes all four adapter contributions at that position. Each margin compares just two tokens under the common prefix. Gains and losses count individual token preferences. Whole requires all four correct. Shortcut requires the maximum-count name or clue order on all four versions. Fixed requires always preferring the same answer.
+
+| Panel | Task | Adapter | Removed | Margin | Change | Right /48 | Gained | Lost | Whole /12 | Shortcut /12 | Fixed /12 |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| discovery | logic | Selected sites | None | +0.253 | +0.352 | 24 | 10 | 10 | 0 | 1 | 9 |
+| discovery | logic | Selected sites | constant | +0.362 | +0.109 | 27 | 7 | 4 | 0 | 1 | 8 |
+| discovery | logic | Selected sites | rule | +0.249 | -0.004 | 25 | 1 | 0 | 0 | 1 | 9 |
+| discovery | logic | Selected sites | clues | +0.251 | -0.003 | 25 | 1 | 0 | 0 | 1 | 9 |
+| discovery | logic | Selected sites | interaction | +0.248 | -0.005 | 25 | 1 | 0 | 0 | 1 | 9 |
+| discovery | logic | Selected sites | decision | +0.368 | +0.115 | 27 | 7 | 4 | 0 | 1 | 8 |
+| discovery | logic | Quiet sites | None | +0.056 | +0.155 | 25 | 11 | 10 | 0 | 0 | 11 |
+| discovery | logic | Quiet sites | constant | +0.117 | +0.061 | 24 | 7 | 8 | 0 | 4 | 6 |
+| discovery | logic | Quiet sites | rule | +0.057 | +0.001 | 24 | 0 | 1 | 0 | 0 | 11 |
+| discovery | logic | Quiet sites | clues | +0.059 | +0.003 | 25 | 0 | 0 | 0 | 0 | 11 |
+| discovery | logic | Quiet sites | interaction | +0.054 | -0.002 | 25 | 0 | 0 | 0 | 0 | 11 |
+| discovery | logic | Quiet sites | decision | +0.092 | +0.036 | 24 | 7 | 8 | 0 | 4 | 6 |
+| discovery | logic | Reversed teaching | None | -0.086 | +0.013 | 23 | 10 | 11 | 0 | 0 | 11 |
+| discovery | logic | Reversed teaching | constant | -0.124 | -0.038 | 21 | 8 | 10 | 0 | 1 | 8 |
+| discovery | logic | Reversed teaching | rule | -0.092 | -0.007 | 22 | 0 | 1 | 0 | 0 | 10 |
+| discovery | logic | Reversed teaching | clues | -0.092 | -0.007 | 22 | 0 | 1 | 0 | 0 | 10 |
+| discovery | logic | Reversed teaching | interaction | -0.095 | -0.009 | 23 | 0 | 0 | 0 | 0 | 11 |
+| discovery | logic | Reversed teaching | decision | -0.120 | -0.034 | 22 | 9 | 10 | 0 | 1 | 9 |
+| discovery | logic | Rank four interaction | None | +0.237 | +0.336 | 23 | 9 | 10 | 0 | 1 | 10 |
+| discovery | logic | Rank four complement | None | -0.042 | +0.057 | 24 | 0 | 0 | 0 | 11 | 1 |
+| discovery | logic | Rank four SVD | None | +0.247 | +0.346 | 23 | 9 | 10 | 0 | 1 | 9 |
+| discovery | riddle | Selected sites | None | +1.652 | +1.553 | 31 | 9 | 2 | 3 | 0 | 5 |
+| discovery | riddle | Selected sites | constant | +0.825 | -0.827 | 28 | 3 | 6 | 2 | 0 | 8 |
+| discovery | riddle | Selected sites | rule | +1.665 | +0.013 | 30 | 0 | 1 | 3 | 0 | 5 |
+| discovery | riddle | Selected sites | clues | +1.660 | +0.008 | 30 | 0 | 1 | 3 | 0 | 5 |
+| discovery | riddle | Selected sites | interaction | +1.634 | -0.019 | 30 | 0 | 1 | 3 | 0 | 5 |
+| discovery | riddle | Selected sites | decision | +0.793 | -0.860 | 28 | 3 | 6 | 2 | 0 | 8 |
+| discovery | riddle | Quiet sites | None | +1.180 | +1.080 | 29 | 7 | 2 | 3 | 0 | 7 |
+| discovery | riddle | Quiet sites | constant | +1.116 | -0.064 | 28 | 7 | 8 | 2 | 0 | 7 |
+| discovery | riddle | Quiet sites | rule | +1.177 | -0.003 | 29 | 0 | 0 | 3 | 0 | 7 |
+| discovery | riddle | Quiet sites | clues | +1.178 | -0.002 | 29 | 0 | 0 | 3 | 0 | 7 |
+| discovery | riddle | Quiet sites | interaction | +1.178 | -0.002 | 29 | 0 | 0 | 3 | 0 | 7 |
+| discovery | riddle | Quiet sites | decision | +1.115 | -0.066 | 28 | 7 | 8 | 2 | 0 | 7 |
+| discovery | riddle | Reversed teaching | None | -1.159 | -1.259 | 21 | 7 | 10 | 1 | 1 | 7 |
+| discovery | riddle | Reversed teaching | constant | -0.455 | +0.704 | 19 | 5 | 7 | 0 | 0 | 8 |
+| discovery | riddle | Reversed teaching | rule | -1.158 | +0.001 | 21 | 0 | 0 | 1 | 1 | 7 |
+| discovery | riddle | Reversed teaching | clues | -1.157 | +0.002 | 21 | 0 | 0 | 1 | 1 | 7 |
+| discovery | riddle | Reversed teaching | interaction | -1.139 | +0.020 | 21 | 0 | 0 | 1 | 1 | 7 |
+| discovery | riddle | Reversed teaching | decision | -0.436 | +0.723 | 18 | 4 | 7 | 0 | 0 | 8 |
+| discovery | riddle | Rank four interaction | None | +1.576 | +1.476 | 31 | 8 | 1 | 3 | 0 | 6 |
+| discovery | riddle | Rank four complement | None | +0.237 | +0.137 | 24 | 3 | 3 | 0 | 0 | 10 |
+| discovery | riddle | Rank four SVD | None | +1.633 | +1.533 | 31 | 8 | 1 | 3 | 0 | 5 |
+| replication | logic | Selected sites | None | +0.260 | +0.362 | 25 | 8 | 7 | 0 | 3 | 6 |
+| replication | logic | Selected sites | constant | +0.303 | +0.042 | 26 | 7 | 6 | 0 | 0 | 10 |
+| replication | logic | Selected sites | rule | +0.266 | +0.005 | 25 | 0 | 0 | 0 | 3 | 6 |
+| replication | logic | Selected sites | clues | +0.272 | +0.012 | 25 | 0 | 0 | 0 | 3 | 6 |
+| replication | logic | Selected sites | interaction | +0.266 | +0.005 | 25 | 0 | 0 | 0 | 2 | 6 |
+| replication | logic | Selected sites | decision | +0.311 | +0.051 | 26 | 7 | 6 | 0 | 0 | 10 |
+| replication | logic | Quiet sites | None | +0.064 | +0.165 | 23 | 10 | 11 | 0 | 0 | 10 |
+| replication | logic | Quiet sites | constant | +0.095 | +0.031 | 25 | 6 | 4 | 0 | 1 | 9 |
+| replication | logic | Quiet sites | rule | +0.066 | +0.003 | 23 | 0 | 0 | 0 | 0 | 10 |
+| replication | logic | Quiet sites | clues | +0.074 | +0.010 | 23 | 0 | 0 | 0 | 0 | 10 |
+| replication | logic | Quiet sites | interaction | +0.064 | +0.000 | 23 | 0 | 0 | 0 | 0 | 10 |
+| replication | logic | Quiet sites | decision | +0.079 | +0.015 | 24 | 5 | 4 | 0 | 3 | 9 |
+| replication | logic | Reversed teaching | None | -0.078 | +0.023 | 23 | 9 | 10 | 0 | 1 | 10 |
+| replication | logic | Reversed teaching | constant | -0.099 | -0.021 | 24 | 4 | 3 | 0 | 0 | 12 |
+| replication | logic | Reversed teaching | rule | -0.081 | -0.003 | 23 | 0 | 0 | 0 | 1 | 10 |
+| replication | logic | Reversed teaching | clues | -0.074 | +0.004 | 23 | 0 | 0 | 0 | 1 | 10 |
+| replication | logic | Reversed teaching | interaction | -0.089 | -0.010 | 23 | 0 | 0 | 0 | 1 | 10 |
+| replication | logic | Reversed teaching | decision | -0.111 | -0.033 | 22 | 4 | 5 | 0 | 0 | 10 |
+| replication | logic | Rank four interaction | None | +0.259 | +0.361 | 25 | 8 | 7 | 0 | 3 | 5 |
+| replication | logic | Rank four complement | None | -0.087 | +0.015 | 23 | 0 | 1 | 0 | 10 | 1 |
+| replication | logic | Rank four SVD | None | +0.238 | +0.340 | 25 | 8 | 7 | 0 | 3 | 6 |
+| replication | riddle | Selected sites | None | +1.656 | +1.580 | 28 | 7 | 3 | 2 | 0 | 6 |
+| replication | riddle | Selected sites | constant | +1.010 | -0.646 | 29 | 3 | 2 | 2 | 0 | 7 |
+| replication | riddle | Selected sites | rule | +1.661 | +0.006 | 28 | 0 | 0 | 2 | 0 | 6 |
+| replication | riddle | Selected sites | clues | +1.651 | -0.005 | 28 | 0 | 0 | 2 | 0 | 6 |
+| replication | riddle | Selected sites | interaction | +1.628 | -0.028 | 28 | 0 | 0 | 2 | 0 | 7 |
+| replication | riddle | Selected sites | decision | +0.998 | -0.658 | 29 | 3 | 2 | 2 | 0 | 7 |
+| replication | riddle | Quiet sites | None | +1.542 | +1.466 | 27 | 7 | 4 | 2 | 0 | 8 |
+| replication | riddle | Quiet sites | constant | +1.330 | -0.211 | 27 | 2 | 2 | 1 | 0 | 10 |
+| replication | riddle | Quiet sites | rule | +1.543 | +0.001 | 27 | 0 | 0 | 2 | 0 | 8 |
+| replication | riddle | Quiet sites | clues | +1.538 | -0.004 | 27 | 0 | 0 | 2 | 0 | 8 |
+| replication | riddle | Quiet sites | interaction | +1.515 | -0.027 | 27 | 0 | 0 | 2 | 0 | 8 |
+| replication | riddle | Quiet sites | decision | +1.316 | -0.226 | 26 | 1 | 2 | 1 | 0 | 9 |
+| replication | riddle | Reversed teaching | None | -1.205 | -1.280 | 17 | 3 | 10 | 0 | 0 | 8 |
+| replication | riddle | Reversed teaching | constant | -0.385 | +0.819 | 21 | 8 | 4 | 0 | 1 | 9 |
+| replication | riddle | Reversed teaching | rule | -1.203 | +0.002 | 17 | 0 | 0 | 0 | 0 | 8 |
+| replication | riddle | Reversed teaching | clues | -1.202 | +0.003 | 17 | 0 | 0 | 0 | 0 | 8 |
+| replication | riddle | Reversed teaching | interaction | -1.176 | +0.029 | 17 | 0 | 0 | 0 | 0 | 8 |
+| replication | riddle | Reversed teaching | decision | -0.363 | +0.842 | 22 | 8 | 3 | 0 | 1 | 9 |
+| replication | riddle | Rank four interaction | None | +1.566 | +1.490 | 28 | 7 | 3 | 2 | 0 | 7 |
+| replication | riddle | Rank four complement | None | +0.228 | +0.152 | 25 | 3 | 2 | 0 | 0 | 11 |
+| replication | riddle | Rank four SVD | None | +1.615 | +1.539 | 28 | 7 | 3 | 2 | 0 | 7 |
+
 ### Do the rule edits keep earlier reasoning and tool decisions?
 
 The recipient is the exact 2.69B file with four refitted projections used for every rule edit. Solved includes correct answers the teacher missed. Kept counts the same successes as the teacher. Missed counts the teacher successes absent from that file. Gained and Lost compare each file with the recipient on teacher successes. All lost counts every recipient success missing from the file, even when the teacher missed it. The intact row uses the same direction of comparison.
@@ -13047,12 +13178,18 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | First | Intact 3.22B | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Intact 3.22B | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Intact 3.22B | Reading | 16 | 18 | 11 | 16 | 2 | 5 | 0 | 0 |
+| 24 | First | Selected sites | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Selected sites | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Selected sites | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
 | 24 | Independent | Recipient | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Recipient | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Recipient | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
 | 24 | Independent | Intact 3.22B | Search | 28 | 20 | 10 | 10 | 10 | 3 | 3 | 4 |
 | 24 | Independent | Intact 3.22B | Search pairs | 9 | 5 | 3 | 1 | 4 | 0 | 2 | 2 |
 | 24 | Independent | Intact 3.22B | Reading | 20 | 15 | 15 | 12 | 3 | 0 | 3 | 3 |
+| 24 | Independent | Selected sites | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Selected sites | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Selected sites | Reading | 14 | 15 | 15 | 12 | 3 | 0 | 3 | 4 |
 
 The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games. Repeat covers 56 pairs and 12 games. Each reasoning pair needs both answers. Game wins require a successful interactive episode. These are development comparisons on other tasks.
 

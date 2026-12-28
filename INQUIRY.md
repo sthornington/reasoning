@@ -457,6 +457,16 @@ The SVD projection and its rank-eight parent solved precisely the same 22 questi
 
 The conditional gate was the only edit to answer both logic instructions on any pair. It did so twice but exchanged seven correct answers for seven others. Its advantage on the earlier two-token comparison did not improve the total number of questions solved independently. The longer student runs test whether the edits change what happens during deliberation.
 
+### Did the interaction we preserved cause the answers?
+
+**Removing the interaction at the answer position changed zero of 96 correct versus incorrect outcomes on the replication panel for each of the three original adapters.** The [causal test](reports/cognition.md#does-the-adapter-use-the-rule-and-clues-together-at-the-decision-position) scores which of two tokens the model prefers. A tie counts as a miss. It leaves earlier positions active. The selected adapter had two changes on discovery, so even this small effect did not repeat.
+
+Removing the component shared by a family's four versions changed 18 outcomes for the selected adapter on replication. It gained seven and lost six on logic, gained three and lost two on letters. The differences between removing the interaction and removing either the rule or the clues alone were inconclusive. An interaction formed earlier could still affect the answer.
+
+The [rank-four interaction fit](reports/cognition.md#do-the-reduced-adapters-preserve-the-interaction-on-other-prompts) preserved 97.60% to 99.89% of the local interaction on the replication prompts. It beat SVD on four of eight layer and task comparisons. Preserving this particular internal response was a poor guide to solving complete families.
+
+The cost of the original selected adapter was substantial. In the [independent catalog](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) at 24 tokens it lost all 13 previous searches, including the ten shared with the teacher. It kept 12 of 15 teacher reading successes, down from all 15.
+
 ### What must the rule edits preserve?
 
 The [two search catalogs](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) expose different weaknesses before any rule edit. At 24 tokens per turn the intact 3.22B model and the 2.69B recipient both missed all 27 of the teacher's first-catalog searches. With the evidence supplied, the intact model kept 16 of 18 teacher reading successes and the recipient kept 11. This separates an existing search failure from a reading loss after compression.
