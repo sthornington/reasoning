@@ -134,6 +134,18 @@ def report(teacher, available):
                     f"{seconds:.1f}",
                 )
             )
+        if all(k in results and k in cpu_results for k in cpu.ARMS):
+            mapped, original = cpu.ARMS
+            gpu = results[mapped]
+            other = cpu_results[mapped][0]
+            common = gpu[1] & other[1]
+            shared_losses = (base[2] - gpu[2]) & (
+                cpu_results[original][0][2] - other[2]
+            )
+            lines += [
+                "",
+                f"The lifted adapter completed the same {len(common)} catalog decisions on both devices. The teacher solved {len(common & gold[1])} of those. The update lost {len(shared_losses)} of the same previously correct reading controls on both devices. These comparisons rerun the same evidence and questions.",
+            ]
     return [*lines, ""]
 
 

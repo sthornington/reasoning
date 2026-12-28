@@ -5816,6 +5816,10 @@ The 120B teacher starts correctly on 54 of 72 catalog questions, completes 27, a
 | Cut | 0 / 0 | 0 / 0 | 4 / 4 |
 | Cut, mapped | 57 / 45 | 24 / 18 | 5 / 5 |
 | Cut, random sites | 69 / 51 | 26 / 20 | 1 / 1 |
+| Intact, lifted | 25 / 16 | 9 / 6 | 8 / 7 |
+| Intact, half | 0 / 0 | 0 / 0 | 15 / 10 |
+| Intact, shuffled | 0 / 0 | 0 / 0 | 17 / 17 |
+| Intact, random sites | 20 / 12 | 7 / 4 | 8 / 5 |
 
 ### How many previous successes survive each tool edit?
 
@@ -5831,6 +5835,14 @@ Count all 72 autonomous decisions and the 24 reading controls separately. Recove
 | Cut, mapped | Reading | 5 | 5 | 13 | 11 | 0 | 0 |
 | Cut, random sites | Tools | 26 | 20 | 7 | 0 | 20 | 6 |
 | Cut, random sites | Reading | 1 | 1 | 17 | 16 | 1 | 0 |
+| Intact, lifted | Tools | 9 | 6 | 21 | 0 | 6 | 3 |
+| Intact, lifted | Reading | 8 | 7 | 11 | 9 | 0 | 1 |
+| Intact, half | Tools | 0 | 0 | 27 | 0 | 0 | 0 |
+| Intact, half | Reading | 15 | 10 | 8 | 6 | 0 | 5 |
+| Intact, shuffled | Tools | 0 | 0 | 27 | 0 | 0 | 0 |
+| Intact, shuffled | Reading | 17 | 17 | 1 | 0 | 1 | 0 |
+| Intact, random sites | Tools | 7 | 4 | 23 | 0 | 4 | 3 |
+| Intact, random sites | Reading | 8 | 5 | 13 | 11 | 0 | 3 |
 
 ### Does the CPU run agree with the GPU run?
 
@@ -5838,7 +5850,10 @@ The CPU check uses the same prompts and tools with four slots and eight threads.
 
 | CPU file | Start /72 | Complete /72 | Teacher kept /27 | Reading /24 | Teacher reading kept /18 | Tool agreement /72 | Reading agreement /24 | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Intact, lifted | 26 | 8 | 5 | 10 | 7 | – | – | 540.1 |
+| Intact, lifted | 26 | 8 | 5 | 10 | 7 | 69 | 22 | 540.1 |
+| Intact | 0 | 0 | 0 | 16 | 16 | 72 | 24 | 231.8 |
+
+The lifted adapter completed the same 7 catalog decisions on both devices. The teacher solved 5 of those. The update lost 9 of the same previously correct reading controls on both devices. These comparisons rerun the same evidence and questions.
 
 ## Where does the calculation first go wrong?
 
@@ -6269,6 +6284,23 @@ State error divides the distance to the wider incoming state by its original val
 | 6,144 | shuffled | 0.632 | 71 | 9 | 78 |
 
 The correction changed the narrow block's score by +20 and the wide block's score by +156. The interaction was +136 correct digits on the accuracy scale.
+
+## Does the fitted input correction repeat on new questions?
+
+The [repeat](ACTIVATIONS.md#do-the-layer-21-interactions-repeat) uses 400 new questions, the original calibration data and the same layer, width choices, correction and shuffled control. Each example still includes the calculation and earlier answer digits.
+
+State error divides the distance to the wider incoming state by its original value over all 400 cases. The same change to the input is used for both widths. A value below one means a closer match. Accuracy counts actual unrestricted last digits. The last column counts correct predictions if the model can only choose a digit.
+
+| Block width | Fit | State error | Correct /400 | Both /200 | Digits /400 |
+|---|---|---:|---:|---:|---:|
+| 2,048 | unaltered | 1.000 | 96 | 15 | 97 |
+| 2,048 | matched | 0.327 | 128 | 21 | 131 |
+| 2,048 | shuffled | 0.628 | 60 | 5 | 61 |
+| 6,144 | unaltered | 1.000 | 160 | 34 | 167 |
+| 6,144 | matched | 0.327 | 341 | 152 | 353 |
+| 6,144 | shuffled | 0.628 | 58 | 9 | 60 |
+
+The correction changed the narrow block's score by +32 and the wide block's score by +181. The interaction was +149 correct digits on the accuracy scale.
 
 ## Can a channel ranking transfer between arithmetic tasks?
 

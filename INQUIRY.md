@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-We improved the 1.71B student's prediction of the last digit by 82 answers out of 400 on each of two sets at the same file size. Scores rose from 94 to 176 and from 101 to 183. The student used its own weights but received a worked calculation and all the earlier answer digits. Reviewing its own draft also helped when we supplied the calculation. **The unaided gain failed to replicate.** The unrestricted edit lost ground on tool use.
+We improved the 1.71B student's last-digit score from 108 to 327 out of 400 by restoring one wider layer and adjusting how it reads its input. On 400 new questions the score rose from 96 to 341. The change adds 37.8 million parameters. Both tests supplied the calculation and earlier answer digits. The student still struggles to solve the problems unaided.
+
+In the [layer 21 experiment](INQUIRY.md#can-the-smaller-model-drive-the-wider-block-on-its-own), the same input adjustment helped the wider block much more than the narrow one. A separate [four-layer experiment](INQUIRY.md#can-we-repair-a-prediction-without-supplying-the-right-digit) added 82 correct digits on each of two sets at the same file size. **The unaided gain failed to replicate.** On 800 questions without the calculation, the teacher solved 800 and the student solved 15 after [reviewing its own answers](INQUIRY.md#can-the-model-improve-its-own-draft). The unrestricted edit lost ground on tool use.
 
 ## Can the stronger student acquire tool use without losing reasoning?
 
@@ -18,7 +20,17 @@ The random-site update answered one reading question correctly. The intact stude
 
 We [transferred the learned update to the intact quantized model](reports/cognition.md#can-the-intact-student-inherit-tool-use-from-the-cut) by putting its input weights back in their original channel positions. We checked every retained channel against the original file. The 1,858,489,248-byte base stays unchanged. Each adapter adds 4,796,096 bytes. The combined deployment occupies 1,863,285,344 bytes. In this experiment we are accepting a larger student to find out whether better reasoning and useful tool behavior can coexist.
 
-In the [first CPU test](reports/cognition.md#does-the-cpu-run-agree-with-the-gpu-run), the intact model with the transferred update started correctly on 26 of 72 decisions and completed eight. Five of the eight were among the teacher's 27 successes. The model answered 10 of 24 reading controls correctly, including seven of the teacher's 18. We are checking the unedited file in the same runtime.
+**The update transferred some catalog behavior and consistently damaged reading.** The unedited model completed zero catalog decisions and answered 16 reading controls on both devices. We [ran the same MCP catalog again on CPU](reports/cognition.md#does-the-cpu-run-agree-with-the-gpu-run). The edited file completed seven of the same decisions across both devices, including five the teacher solved. It lost the same nine previously correct reading controls in both runs, while gaining one different success on GPU and three on CPU.
+
+| Intact model | Correct starts /72 | Completed /72 | Teacher completions kept /27 | Reading /24 | Earlier reading successes lost /16 |
+|---|---:|---:|---:|---:|---:|
+| Full update on GPU | 25 | 9 | 6 | 8 | 9 |
+| Full update on CPU | 26 | 8 | 5 | 10 | 9 |
+| Half strength on GPU | 0 | 0 | 0 | 15 | 6 |
+| Shuffled columns on GPU | 0 | 0 | 0 | 17 | 0 |
+| Random training sites on GPU | 20 | 7 | 4 | 8 | 11 |
+
+Shuffling the trained columns removed the gain. Halving their strength also removed it. Training at random comparison sites still produced seven complete decisions. The two-decision difference gives little evidence that our site selection was essential. These are development tasks repeated on identical records. The reasoning and game results for these transfers are pending.
 
 ## Can we repair a prediction without supplying the right digit?
 
@@ -126,16 +138,18 @@ The joint gain was 253 digits. The two individual gains sum to 117. The gap of 1
 
 ## Can the smaller model drive the wider block on its own?
 
-**On a new set of 400 questions, restoring a single wider block and adapting its input gave 327 correct last digits.** We [fit the input correction](reports/cognition.md#can-a-fitted-change-to-the-incoming-state-replace-the-wider-input) on 400 training questions and folded it into the gate and up projection weights. The smaller model then supplied every activation itself. It still received the correct calculation and all earlier answer digits.
+**Restoring one wider block and adapting its input gave 327 correct last digits on the first 400 questions and 341 on a fresh 400.** We [fit the input correction](reports/cognition.md#can-a-fitted-change-to-the-incoming-state-replace-the-wider-input) on 400 separate training questions and folded it into the gate and up projection weights. The smaller model then supplied every activation itself. It still received the correct calculation and all earlier answer digits.
 
-| Layer 21 width | Original /400 | Matched correction /400 | Shuffled correction /400 | Correct pairs before and after matching /200 |
-|---|---:|---:|---:|---:|
-| 2,048 | 108 | 128 | 68 | 22 → 24 |
-| 6,144 | 171 | 327 | 71 | 38 → 140 |
+| Set | Layer 21 width | Original /400 | Matched correction /400 | Shuffled correction /400 | Correct pairs before and after matching /200 |
+|---|---:|---:|---:|---:|---:|
+| First | 2,048 | 108 | 128 | 68 | 22 → 24 |
+| First | 6,144 | 171 | 327 | 71 | 38 → 140 |
+| Repeat | 2,048 | 96 | 128 | 60 | 15 → 21 |
+| Repeat | 6,144 | 160 | 341 | 58 | 34 → 152 |
 
-The fitted correction helped by 20 digits in the narrow block and 156 in the wider one. That difference of 136 happens to equal the earlier interaction on a different panel. The two experiments change different things. We have [scheduled direct repeats](ACTIVATIONS.md#do-the-layer-21-interactions-repeat) of each.
+The fitted correction helped by 20 digits in the narrow block and 156 in the wider one. On the [repeat](reports/cognition.md#does-the-fitted-input-correction-repeat-on-new-questions), the corresponding gains were 32 and 181. The extra benefit of matching at the larger width was **136 and 149 digits**. Both width and input alignment matter here. The effect held for addition and subtraction at both test lengths. We reused the training cases, model files and templates. This checks generalization to new numbers within the same task.
 
-**Closer activations alone are a poor selection rule here.** Matching each training question to its own wider state cut the distance on unseen cases to 32.3% of its original value. Shuffling the targets within each task and depth also reduced that distance, to 63.2%, while hurting both models. We need to check the actual answers to distinguish those outcomes.
+**Closer activations alone are a poor selection rule here.** Matching each training question to its own wider state cut the distance on unseen cases to 32.3% and 32.7% of its original value. Shuffling the targets within each task and depth also reduced that distance, to 63.2% and 62.8%, while hurting both models. Our [low-rank test](ACTIVATIONS.md#can-a-low-rank-update-drive-the-two-branches-at-layer-21) measures answers separately from the amount of the correction each rank captures.
 
 The wider block adds 37,781,504 parameters including the adapter, about 2.2% of the smaller base. We verified rollback in memory. We are testing [four standalone files](ACTIVATIONS.md#can-one-physically-wider-layer-preserve-the-repair) to distinguish the fitted correction, extra width and a second round of quantization.
 

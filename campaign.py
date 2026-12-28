@@ -199,6 +199,7 @@ def order_followups(early_layouts, trimmed):
     import digit_export
     import digit_geometry
     import digit_parts
+    import digit_rank
     import digit_read
     import digit_review
     import digit_route
@@ -454,6 +455,7 @@ def order_followups(early_layouts, trimmed):
             )
             yield digit_cross.job(repeat=True)
             yield digit_sort.job()
+            yield digit_rank.job()
             yield from state_transfer.trials(lift_intact.PRIMARY)
             yield from state_completion.trials(digit_export.FILES)
             yield from layer_reserve.jobs(digit_export.FILES)
