@@ -5,6 +5,7 @@ import continue_command as c
 import month_progress as mp
 import preserve_report as pr
 import restore_web_report as r
+import state_tools as s
 from followups import row
 
 w = c.w
@@ -60,6 +61,37 @@ def actual(keys, files):
                 sum(m[1] == "card" for m in results["minimal"]),
             )
         )
+    return rows
+
+
+def catalogs():
+    """Compare the same files and budgets across different evidence requirements."""
+    g = r.g
+    rows = []
+    for mode, limit in s.MODE.items():
+        a = s.checked("teacher", mode)[0]["tools"]
+        b = g.checked("teacher", mode)[0]["minimal"]
+        for k in ("teacher", s.INTACT, w.FIT, w.RAW, *w.FILES, *c.FILES):
+            if k != "teacher" and not (
+                s.marker(k, mode).exists() and g.marker(k, mode).exists()
+            ):
+                continue
+            first = s.checked(k, mode)[0]
+            second = g.checked(k, mode)[0]
+            rows.append(
+                row(
+                    limit,
+                    g.FILES[k],
+                    first["first"],
+                    len(first["tools"]),
+                    len(a & first["tools"]),
+                    first["read"],
+                    len(second["first"]),
+                    len(second["minimal"]),
+                    len(b & second["minimal"]),
+                    len(second["reading"]),
+                )
+            )
     return rows
 
 
@@ -120,6 +152,12 @@ def report():
         "| File | Agreement /144 | Verb tokens | Expected space | Actual space | Shared | Correct month | Completed search |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
         *actual(keys, files),
+        "",
+        "All 72 searches in the first catalog need a database lookup first. The independent catalog has 120 searches, including 72 needing the database and 48 needing the web first. Both include 24 reading controls. First call counts correct initial requests. Kept counts teacher searches completed by the student at the same budget.",
+        "",
+        "| Tokens | File | First call /72 | Done /72 | Kept | Read /24 | First call /120 | Done /120 | Kept | Read /24 |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *catalogs(),
         "",
         "The 32-pair reasoning test counts the teacher's 31 successes. Gains and losses compare the fitted individual ranking to the named file. Descriptive intervals resample pairs within skill.",
         "",

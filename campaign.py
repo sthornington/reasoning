@@ -1065,6 +1065,9 @@ def order_followups(early_layouts, trimmed):
                             for name in continue_command.FILES:
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
+                            continuation = continue_command.FILES[0]
+                            yield from command_starts.jobs((continuation,))
+                            yield responses.pop("exchange-answer-" + continuation)
                             # Refitting just the four selected projections kept 21
                             # teacher matches and completed 13 searches. Check both
                             # broader reasoning sets before lower-priority controls.
@@ -1072,8 +1075,8 @@ def order_followups(early_layouts, trimmed):
                             unfitted = restore_web.RAW
                             yield from layer_reserve.jobs((reverse, unfitted))
                             yield from work_repeat.trials((reverse, unfitted))
-                            yield from command_starts.jobs(continue_command.FILES)
-                            for name in continue_command.FILES:
+                            yield from command_starts.jobs(continue_command.FILES[1:])
+                            for name in continue_command.FILES[1:]:
                                 yield responses.pop("exchange-answer-" + name)
                             # The same channel identities kept 15 searches without
                             # the refit and zero with it under the short limit.
