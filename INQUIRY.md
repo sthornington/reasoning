@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-A rank-four input projection on the 2.69B student recovered 12 searches while keeping four of five complete letter-puzzle families. The calculation adapter had solved zero searches. The edited student still missed 56 of the 92 teacher successes on this development panel and did not solve a single complete logic family.
+On a separate reasoning test the 2.69B student kept 22 of the 120B teacher’s 48 successful pairs. Calculation training cut that to eight. Protecting tool inputs brought it back to 15 at rank eight and 18 at rank four. Both edits lost five of the same original successes.
+
+The [reasoning and game comparison](INQUIRY.md#did-protecting-tool-inputs-also-protect-reasoning) counts changes on the same problems. On the earlier development panel, a rank-four input projection on the 2.69B student recovered 12 searches while keeping four of five complete letter-puzzle families. The calculation adapter had solved zero searches. The edited student still missed 56 of the 92 teacher successes and did not solve a single complete logic family.
 
 The [comparison with matched edits](INQUIRY.md#can-the-calculation-adapter-leave-tool-inputs-alone) tracks individual answers lost and gained, along with adapter size, memory and time.
 
@@ -948,6 +950,26 @@ On the [768-token puzzles](reports/cognition.md#how-sensitive-are-the-gains-to-w
 The two projections kept 31 of the same teacher answers, with five unique to each. The exploratory 95% interval for that difference spans −7 to +7. Against the original 2.69B recipient, rank four gained 19 teacher answers and lost 16. The interval for the difference runs from ten fewer to 15 more. This small development panel does not establish a net reasoning gain.
 
 **The controls support a tradeoff.** Both reflections retained the parent’s five letter families and solved zero searches. Relative to its own reflection, the rank-eight projection gained ten teacher puzzle answers and lost 13. At rank four the projection gained nine and lost 15. The corresponding 95% intervals for the net changes were −13 to +7 and −13 to +2. We tested both ranks on the same questions and student. A separate student and an independent task sample would be needed to establish that the technique generalizes.
+
+### Did protecting tool inputs also protect reasoning?
+
+**It recovered some of the ability lost during calculation training.** We gave the same 56 pairs and 12 interactive games to the 120B teacher and six versions of one 2.69B student. Each reply could use 768 tokens. Both variants of a problem had to be right to earn a pair. The [Fresh panel](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) excludes the training questions. It has been used for earlier comparisons.
+
+| Model | Pairs /56 | Teacher pairs kept /48 | Games /12 | Question tokens | Batched seconds |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 48 | 48 | 12 | 42,804 | 560.1 |
+| 2.69B before calculation training | 24 | 22 | 2 | 64,552 | 172.7 |
+| Calculation adapter | 9 | 8 | 0 | 9,582 | 32.8 |
+| Rank eight projection | 17 | 15 | 3 | 17,546 | 107.9 |
+| Rank eight reflection | 6 | 5 | 0 | 10,586 | 34.5 |
+| Rank four projection | 20 | 18 | 5 | 26,195 | 149.6 |
+| Rank four reflection | 8 | 7 | 0 | 12,069 | 62.7 |
+
+Tokens count generated replies on the 112 questions. Time includes the games and excludes loading. The reflections control for the size of the weight change and its singular values before rounding. Both projections beat their own reflection on teacher pairs. The differences were ten at rank eight and eleven at rank four. Descriptive 95% intervals from resampling teacher pairs within skill were +4 to +16 and +5 to +17.
+
+**Rank four kept 16 of the starting student's 22 teacher pairs, lost six and added two.** Its net change was −4 with an interval of −9 to +1. It kept one of the original two game wins and added four. Rank four and rank eight both recovered the same seven teacher pairs that calculation training lost. Both still lost three evidence pairs, one grid pair and one balance pair from the original 22. Neither kept any of the teacher’s eight logic or eight letter pairs.
+
+The rank-four result was three pairs ahead of rank eight with an interval of −2 to +8. These are related edits of one student on the same questions. The [8B replication protocol](ACTIVATIONS.md#does-input-projection-protect-a-second-student) tests the procedure on another checkpoint with the same short tool budget. It does not test long-budget equivalence.
 
 ### Did any weight edit recover complete rule families in direct mode?
 

@@ -14380,6 +14380,64 @@ The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games.
 | Repeat | Intact 3.22B | logic | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
 | Repeat | Intact 3.22B | riddle | 1 | 7 | 0 | 1 | 6 | 1 | 0 | 0 |
 | Repeat | Intact 3.22B | rule | 2 | 2 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Fresh | Recipient | Pairs | 24 | 48 | 22 | 22 | 26 | 0 | 0 | 0 |
+| Fresh | Recipient | Games | 2 | 12 | 2 | 2 | 10 | 0 | 0 | 0 |
+| Fresh | Verified calculation | Pairs | 9 | 48 | 22 | 8 | 40 | 2 | 16 | 17 |
+| Fresh | Verified calculation | Games | 0 | 12 | 2 | 0 | 12 | 0 | 2 | 2 |
+| Fresh | Verified calculation | balance | 2 | 7 | 6 | 2 | 5 | 0 | 4 | 5 |
+| Fresh | Verified calculation | order | 0 | 8 | 1 | 0 | 8 | 0 | 1 | 1 |
+| Fresh | Verified calculation | grid | 4 | 8 | 8 | 4 | 4 | 0 | 4 | 4 |
+| Fresh | Verified calculation | evidence | 0 | 8 | 6 | 0 | 8 | 0 | 6 | 6 |
+| Fresh | Verified calculation | logic | 1 | 8 | 0 | 1 | 7 | 1 | 0 | 0 |
+| Fresh | Verified calculation | riddle | 1 | 8 | 0 | 1 | 7 | 1 | 0 | 0 |
+| Fresh | Verified calculation | rule | 1 | 1 | 1 | 0 | 1 | 0 | 1 | 1 |
+| Fresh | Input projection rank eight | Pairs | 17 | 48 | 22 | 15 | 33 | 2 | 9 | 9 |
+| Fresh | Input projection rank eight | Games | 3 | 12 | 2 | 3 | 9 | 2 | 1 | 1 |
+| Fresh | Input projection rank eight | balance | 4 | 7 | 6 | 3 | 4 | 0 | 3 | 3 |
+| Fresh | Input projection rank eight | order | 1 | 8 | 1 | 1 | 7 | 1 | 1 | 1 |
+| Fresh | Input projection rank eight | grid | 7 | 8 | 8 | 7 | 1 | 0 | 1 | 1 |
+| Fresh | Input projection rank eight | evidence | 3 | 8 | 6 | 3 | 5 | 1 | 4 | 4 |
+| Fresh | Input projection rank eight | logic | 0 | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Fresh | Input projection rank eight | riddle | 0 | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Fresh | Input projection rank eight | rule | 2 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Fresh | Input reflection rank eight | Pairs | 6 | 48 | 22 | 5 | 43 | 3 | 20 | 21 |
+| Fresh | Input reflection rank eight | Games | 0 | 12 | 2 | 0 | 12 | 0 | 2 | 2 |
+| Fresh | Input reflection rank eight | balance | 2 | 7 | 6 | 2 | 5 | 0 | 4 | 5 |
+| Fresh | Input reflection rank eight | order | 0 | 8 | 1 | 0 | 8 | 0 | 1 | 1 |
+| Fresh | Input reflection rank eight | grid | 0 | 8 | 8 | 0 | 8 | 0 | 8 | 8 |
+| Fresh | Input reflection rank eight | evidence | 0 | 8 | 6 | 0 | 8 | 0 | 6 | 6 |
+| Fresh | Input reflection rank eight | logic | 1 | 8 | 0 | 1 | 7 | 1 | 0 | 0 |
+| Fresh | Input reflection rank eight | riddle | 2 | 8 | 0 | 2 | 6 | 2 | 0 | 0 |
+| Fresh | Input reflection rank eight | rule | 1 | 1 | 1 | 0 | 1 | 0 | 1 | 1 |
+| Fresh | Input projection rank four | Pairs | 20 | 48 | 22 | 18 | 30 | 2 | 6 | 6 |
+| Fresh | Input projection rank four | Games | 5 | 12 | 2 | 5 | 7 | 4 | 1 | 1 |
+| Fresh | Input projection rank four | balance | 5 | 7 | 6 | 4 | 3 | 0 | 2 | 2 |
+| Fresh | Input projection rank four | order | 2 | 8 | 1 | 2 | 6 | 1 | 0 | 0 |
+| Fresh | Input projection rank four | grid | 7 | 8 | 8 | 7 | 1 | 0 | 1 | 1 |
+| Fresh | Input projection rank four | evidence | 4 | 8 | 6 | 4 | 4 | 1 | 3 | 3 |
+| Fresh | Input projection rank four | logic | 0 | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Fresh | Input projection rank four | riddle | 0 | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Fresh | Input projection rank four | rule | 2 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Fresh | Input reflection rank four | Pairs | 8 | 48 | 22 | 7 | 41 | 2 | 17 | 18 |
+| Fresh | Input reflection rank four | Games | 0 | 12 | 2 | 0 | 12 | 0 | 2 | 2 |
+| Fresh | Input reflection rank four | balance | 2 | 7 | 6 | 2 | 5 | 0 | 4 | 5 |
+| Fresh | Input reflection rank four | order | 0 | 8 | 1 | 0 | 8 | 0 | 1 | 1 |
+| Fresh | Input reflection rank four | grid | 3 | 8 | 8 | 3 | 5 | 0 | 5 | 5 |
+| Fresh | Input reflection rank four | evidence | 0 | 8 | 6 | 0 | 8 | 0 | 6 | 6 |
+| Fresh | Input reflection rank four | logic | 0 | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Fresh | Input reflection rank four | riddle | 2 | 8 | 0 | 2 | 6 | 2 | 0 | 0 |
+| Fresh | Input reflection rank four | rule | 1 | 1 | 1 | 0 | 1 | 0 | 1 | 1 |
+
+Fresh costs include server buffers and batched time including games, excluding loading. Tokens count the 112 individual questions.
+
+| File | Tokens | Seconds | MiB |
+|---|---:|---:|---:|
+| Recipient | 64,552 | 172.7 | 3,407.9 |
+| Verified calculation | 9,582 | 32.8 | 3,408.4 |
+| Input projection rank eight | 17,546 | 107.9 | 3,408.4 |
+| Input reflection rank eight | 10,586 | 34.5 | 3,408.4 |
+| Input projection rank four | 26,195 | 149.6 | 3,408.2 |
+| Input reflection rank four | 12,069 | 62.7 | 3,408.2 |
 
 ### Does the answer track the role or the name?
 
@@ -15358,6 +15416,7 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
 | Fresh | Joint 2.69B | 22 | 21 | 27 | 2 | 2 | 65,156 | 193.7 | 3,407.9 |
 | Fresh | Scrambled 2.69B | 22 | 20 | 28 | 3 | 3 | 68,301 | 170.5 | 3,407.9 |
+| Fresh | Paired 2.39B | 10 | 9 | 39 | 1 | 1 | 63,674 | 180.7 | 3,251.2 |
 | Fresh | Decision 2.39B | 9 | 7 | 41 | 1 | 1 | 69,047 | 165.1 | 3,251.2 |
 | Fresh | Earlier 2.39B | 11 | 10 | 38 | 0 | 0 | 67,199 | 155.2 | 3,251.2 |
 
@@ -15375,17 +15434,22 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Uniform individual | Intact 3.22B | 30 | 5 | 4 | 1 | 26 | -25 | -30 to -19 |
 | Fresh | Uniform joint | Intact 3.22B | 30 | 12 | 12 | 0 | 18 | -18 | -22 to -14 |
 | Fresh | Joint 2.69B | Intact 3.22B | 30 | 21 | 20 | 1 | 10 | -9 | -14 to -4 |
+| Fresh | Paired 2.39B | Intact 3.22B | 30 | 9 | 9 | 0 | 21 | -21 | -26 to -16 |
 | Fresh | Decision 2.39B | Intact 3.22B | 30 | 7 | 7 | 0 | 23 | -23 | -28 to -18 |
 | Fresh | Uniform individual | Unfitted 2.69B | 21 | 5 | 4 | 1 | 17 | -16 | -21 to -10 |
 | Fresh | Uniform joint | Unfitted 2.69B | 21 | 12 | 11 | 1 | 10 | -9 | -14 to -4 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 21 | 21 | 15 | 6 | 6 | 0 | -6 to +6 |
 | Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
+| Fresh | Paired 2.39B | Uniform individual | 5 | 9 | 4 | 5 | 1 | 4 | +0 to +8 |
 | Fresh | Decision 2.39B | Uniform individual | 5 | 7 | 3 | 4 | 2 | 2 | -2 to +6 |
+| Fresh | Paired 2.39B | Uniform joint | 12 | 9 | 6 | 3 | 6 | -3 | -8 to +2 |
 | Fresh | Decision 2.39B | Uniform joint | 12 | 7 | 4 | 3 | 8 | -5 | -11 to +0 |
 | Fresh | Uniform joint | Uniform scrambled | 9 | 12 | 7 | 5 | 2 | 3 | -1 to +7 |
 | Fresh | Uniform joint | Joint 2.69B | 21 | 12 | 10 | 2 | 11 | -9 | -14 to -4 |
 | Fresh | Uniform joint | Scrambled 2.69B | 20 | 12 | 11 | 1 | 9 | -8 | -13 to -3 |
 | Fresh | Joint 2.69B | Scrambled 2.69B | 20 | 21 | 15 | 6 | 5 | 1 | -5 to +6 |
+| Fresh | Uniform joint | Paired 2.39B | 9 | 12 | 6 | 6 | 3 | 3 | -2 to +8 |
+| Fresh | Decision 2.39B | Paired 2.39B | 9 | 7 | 4 | 3 | 5 | -2 | -7 to +3 |
 | Fresh | Uniform joint | Decision 2.39B | 7 | 12 | 4 | 8 | 3 | 5 | +0 to +11 |
 | Fresh | Uniform joint | Earlier 2.39B | 10 | 12 | 6 | 6 | 4 | 2 | -3 to +7 |
 | Fresh | Decision 2.39B | Earlier 2.39B | 10 | 7 | 5 | 2 | 5 | -3 | -8 to +2 |
@@ -15399,9 +15463,13 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
 | Fresh | Decision 2.39B | Earlier 2.39B | 5 | 10 | 10 | 4 | 6 |
+| Fresh | Decision 2.39B | Paired 2.39B | 5 | 10 | 10 | 2 | 3 |
 | Fresh | Decision 2.39B | Uniform joint | 8 | 16 | 16 | 4 | 7 |
 | Fresh | Decision 2.39B | Uniform individual | 2 | 4 | 4 | 2 | 2 |
 | Fresh | Decision 2.39B | Intact 3.22B | 23 | 46 | 46 | 11 | 32 |
+| Fresh | Paired 2.39B | Uniform joint | 6 | 12 | 12 | 3 | 4 |
+| Fresh | Paired 2.39B | Uniform individual | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Paired 2.39B | Intact 3.22B | 21 | 42 | 42 | 11 | 25 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 6 | 12 | 12 | 3 | 7 |
 | Fresh | Joint 2.69B | Scrambled 2.69B | 5 | 10 | 10 | 3 | 5 |
 | Fresh | Joint 2.69B | Intact 3.22B | 10 | 20 | 20 | 4 | 11 |
@@ -15420,9 +15488,13 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
 | Fresh | Decision 2.39B | Earlier 2.39B | 12 | 0 | 1 | 0 | 11 |
+| Fresh | Decision 2.39B | Paired 2.39B | 12 | 0 | 1 | 1 | 10 |
 | Fresh | Decision 2.39B | Uniform joint | 12 | 0 | 1 | 1 | 10 |
 | Fresh | Decision 2.39B | Uniform individual | 12 | 0 | 1 | 1 | 10 |
 | Fresh | Decision 2.39B | Intact 3.22B | 12 | 1 | 0 | 10 | 1 |
+| Fresh | Paired 2.39B | Uniform joint | 12 | 0 | 1 | 1 | 10 |
+| Fresh | Paired 2.39B | Uniform individual | 12 | 0 | 1 | 1 | 10 |
+| Fresh | Paired 2.39B | Intact 3.22B | 12 | 1 | 0 | 10 | 1 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 12 | 0 | 2 | 0 | 10 |
 | Fresh | Joint 2.69B | Scrambled 2.69B | 12 | 1 | 1 | 2 | 8 |
 | Fresh | Joint 2.69B | Intact 3.22B | 12 | 1 | 1 | 10 | 0 |
@@ -15470,6 +15542,8 @@ From No first to Wins, each game counts once. No second means the model complete
 | Fresh | Joint 2.69B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 1 |
 | Fresh | Scrambled 2.69B | 1 | 6 | 3 | 2 | 0 | 0 | 4 | 0 | 1 | 0 | 1 | 0 |
 | Fresh | Scrambled 2.69B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 |
+| Fresh | Paired 2.39B | 1 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 |
+| Fresh | Paired 2.39B | 2 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 1 |
 | Fresh | Decision 2.39B | 1 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 2 | 1 |
 | Fresh | Decision 2.39B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 |
 | Fresh | Earlier 2.39B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 | 0 |
@@ -15498,6 +15572,7 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Uniform scrambled | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 0 | 1 | 0 | 0 | 0 |
 | Fresh | Joint 2.69B | 16 | 1 | 14 | 6.00 | 10 | 8 | 12 | 10 | 2 | 2 | 1 | 1 |
 | Fresh | Scrambled 2.69B | 16 | 0 | 16 | 6.00 | 10 | 10 | 12 | 9 | 1 | 1 | 1 | 3 |
+| Fresh | Paired 2.39B | 16 | 1 | 13 | 6.00 | 10 | 8 | 12 | 4 | 3 | 1 | 1 | 1 |
 | Fresh | Decision 2.39B | 16 | 0 | 13 | 6.00 | 10 | 7 | 12 | 3 | 2 | 2 | 1 | 0 |
 | Fresh | Earlier 2.39B | 16 | 0 | 15 | 6.00 | 10 | 10 | 12 | 3 | 1 | 0 | 0 | 0 |
 
@@ -15610,6 +15685,13 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Scrambled 2.69B | logic | 8 | 0 | 8 |
 | Fresh | Scrambled 2.69B | riddle | 8 | 0 | 8 |
 | Fresh | Scrambled 2.69B | rule | 1 | 1 | 0 |
+| Fresh | Paired 2.39B | balance | 7 | 2 | 5 |
+| Fresh | Paired 2.39B | order | 8 | 1 | 7 |
+| Fresh | Paired 2.39B | grid | 8 | 6 | 2 |
+| Fresh | Paired 2.39B | evidence | 8 | 0 | 8 |
+| Fresh | Paired 2.39B | logic | 8 | 0 | 8 |
+| Fresh | Paired 2.39B | riddle | 8 | 0 | 8 |
+| Fresh | Paired 2.39B | rule | 1 | 0 | 1 |
 | Fresh | Decision 2.39B | balance | 7 | 3 | 4 |
 | Fresh | Decision 2.39B | order | 8 | 0 | 8 |
 | Fresh | Decision 2.39B | grid | 8 | 4 | 4 |
