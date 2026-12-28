@@ -265,6 +265,7 @@ def order_followups(early_layouts, trimmed):
     import paired_stream
     import parcel_fit
     import position_choice
+    import preserve_search
     import projection_fit
     import projection_fold
     import rank_restore
@@ -884,12 +885,28 @@ def order_followups(early_layouts, trimmed):
                         yield from state_tools.jobs("direct", endings)
                         for k in endings:
                             yield independent.pop("independent-direct-" + k)
+
+                    def guarded(teacher):
+                        models = preserve_search.keys(teacher)
+                        yield preserve_search.job(teacher)
+                        yield from state_tools.jobs("direct", models)
+                        for name in models:
+                            yield independent.pop("independent-direct-" + name)
+
+                    yield from guarded("14B")
                     # Check for reasoning regressions before spending the rest of the
                     # run comparing argument choices on the development catalog.
                     for teacher in argument_fit.GUIDES:
                         selected = argument_fit.keys(24, teacher)[0]
                         yield from layer_reserve.jobs((selected,))
+                        if teacher == "8B":
+                            yield from guarded("8B")
+                            for g in preserve_search.ARMS:
+                                yield from layer_reserve.jobs(preserve_search.keys(g))
                         yield independent.pop("independent-deliberating-" + selected)
+                    for g in preserve_search.ARMS:
+                        for name in preserve_search.keys(g):
+                            yield independent.pop("independent-deliberating-" + name)
                     early_tools = {
                         block_trade.keys(24, guide)[0]: guide.split("-")[0]
                         for guide in block_trade.actions.GUIDES
@@ -1053,7 +1070,7 @@ def order_followups(early_layouts, trimmed):
                             and model not in early_tools
                             and model not in month_long
                             and trajectory_cut.role(model)[1]
-                            not in trajectory_cut.FINISH
+                            not in (trajectory_cut.FINISH | trajectory_cut.PROTECT)
                             and not (
                                 trajectory_cut.role(model)[0] == 24
                                 and trajectory_cut.role(model)[1]

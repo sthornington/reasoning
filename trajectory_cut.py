@@ -28,6 +28,12 @@ FINISH = {
     "efinish": "8B after lookup",
     "efinishcontrol": "8B lookup control",
 }
+PROTECT = {
+    "protect": "14B protected subset",
+    "open": "14B tool subset",
+    "eprotect": "8B protected subset",
+    "eopen": "8B tool subset",
+}
 MONTH = {
     "monthlow": "14B matched layer 8 ×0.75",
     "monthsite": "14B matched layer 23 ×0.75",
@@ -94,7 +100,9 @@ FILES.update(
     }
 )
 FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in UNDO.items()})
-FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in FINISH.items()})
+FILES.update(
+    {f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in (FINISH | PROTECT).items()}
+)
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
 
 
@@ -117,6 +125,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in PROTECT:
+        import preserve_search
+
+        return preserve_search.marker(preserve_search.teacher_for(kind))
     if kind in FINISH:
         import request_stop
 
@@ -520,6 +532,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in PROTECT:
+        import preserve_search
+
+        return preserve_search.checked(k)
     if kind in FINISH:
         import request_stop
 
