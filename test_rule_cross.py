@@ -79,3 +79,58 @@ class ProjectionTransfer(unittest.TestCase):
         self.assertRaises(ValueError, c.first_counts, rows[:-1])
         rows[0]["actions"][0][0] = "wrong"
         self.assertRaises(ValueError, c.first_counts, rows)
+
+    def test_preflight_precedes_fourteen_fit(self):
+        import rule_baseline as b
+
+        task = c.job(c.FOURTEEN)
+        jobs = list(campaign.plan())
+        self.assertEqual(jobs.count(task), 1)
+        self.assertIn(b.DONE, task.requires)
+        self.assertLess(jobs.index(b.job()), jobs.index(task))
+        self.assertEqual(len(set(c.REPLAY)), 24)
+        self.assertEqual(task.command, ("./torch-run", "rule_cross.py", "--fourteen"))
+        self.assertNotEqual(task.marker, c.DONE)
+        for k in c.RANKS:
+            self.assertNotEqual(c.path(k), c.path(k, c.FOURTEEN))
+
+    def test_recomputation_preserves_hook_gradients_and_restores_modules(self):
+        from types import SimpleNamespace
+
+        modules = [
+            torch.nn.Linear(4, 4, bias=False).requires_grad_(False) for _ in range(8)
+        ]
+        body = SimpleNamespace(layers=[SimpleNamespace(mlp=m) for m in modules])
+        x = torch.randn((4, 4))
+        scale = torch.tensor(0.5, requires_grad=True)
+
+        def change(module, args, out):
+            return out + args[0] * scale
+
+        def evaluate():
+            y = x
+            hook = modules[4].register_forward_hook(change)
+            try:
+                for m in modules:
+                    y = m(y)
+                return torch.autograd.grad(y.square().sum(), scale)[0]
+            finally:
+                hook.remove()
+
+        expected = evaluate()
+        with c.recompute(body):
+            actual = evaluate()
+        self.assertTrue(torch.equal(actual, expected))
+        self.assertTrue(all("forward" not in vars(m) for m in modules))
+        self.assertNotEqual(float(actual), 0)
+
+    def test_wrong_month_and_complete_pairs(self):
+        qs = c.r.validate_cases()["eval"]
+        scores = {
+            "minimal": {("a", "mismatch", True), ("b", "reading", False)},
+            "puzzles": {q.uid for q in qs[:3]},
+        }
+        z = c.paired_tasks(scores)
+        self.assertEqual(z["mismatch"], {("a", "mismatch", True)})
+        self.assertEqual(len(z["logic"]), 1)
+        self.assertEqual(len(z["riddle"]), 0)

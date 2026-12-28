@@ -1421,6 +1421,9 @@ def order_followups(early_layouts, trimmed):
                                                     yield from capacity_live.jobs(
                                                         "fresh", capacity_mix.FEEDBACK
                                                     )
+                                                    yield rule_cross.job(
+                                                        rule_cross.FOURTEEN
+                                                    )
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST
                                                 )

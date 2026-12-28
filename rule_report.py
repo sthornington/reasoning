@@ -635,5 +635,6 @@ def report():
         + rule_null.report()
         + rule_cross.report()
         + rule_baseline.report()
+        + rule_cross.report(rule_cross.FOURTEEN)
         + rule_subset_report.report()
     )

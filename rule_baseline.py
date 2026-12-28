@@ -5,9 +5,9 @@ from inquiry import write
 from skills_probe import digest
 from width_study import read
 
-ROLE = "dense"
-SOURCE = "379b2d945110118110bde858e628650b2fa4386495cf08c7cbb956b578c143dc"
-ROOT = c.r.ROOT / "native-fourteen"
+ROLE = c.FOURTEEN.role
+SOURCE = c.FOURTEEN.source
+ROOT = c.FOURTEEN.root
 DONE = ROOT / "baseline.json"
 
 

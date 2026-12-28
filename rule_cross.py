@@ -1,11 +1,13 @@
 """Repeat the activation projection on an independent dense checkpoint."""
 
+import argparse
 import asyncio
 import math
 import sys
 import time
 from collections import Counter
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
+from dataclasses import dataclass
 from pathlib import Path
 
 import gate_trial as g
@@ -30,6 +32,70 @@ BATCH = 24
 SOURCE = "4cd84d90a41f2fa59e3da82c8186b64380110be243e9d553b12cdbceef02a03f"
 
 
+@dataclass(frozen=True)
+class Student:
+    name: str
+    role: str
+    dims: tuple
+    depth: int
+    root: Path
+    source: str
+
+    @property
+    def done(self):
+        return self.root / "complete.json"
+
+
+EIGHT = Student("8B", ROLE, DIMS, 34, ROOT, SOURCE)
+FOURTEEN = Student(
+    "14B",
+    "dense",
+    (16384, 5120),
+    40,
+    r.ROOT / "native-fourteen",
+    "379b2d945110118110bde858e628650b2fa4386495cf08c7cbb956b578c143dc",
+)
+REPLAY = tuple(i + j for i in (0, 48, 96) for j in range(8))
+
+
+def baseline_identity(result):
+    return digest((result["tools"], result["puzzles"]["rows"]))
+
+
+def preflight():
+    import rule_baseline
+
+    result, scores = rule_baseline.checked()
+    if not scores["minimal"]:
+        raise ValueError("No baseline search to protect")
+    return baseline_identity(result)
+
+
+@contextmanager
+def recompute(body):
+    """Save memory without changing evaluation mode or the gradient path."""
+    from torch.utils.checkpoint import checkpoint
+
+    def wrap(fn):
+        def call(*args, **kwargs):
+            return checkpoint(fn, *args, use_reentrant=False, **kwargs)
+
+        return call
+
+    changed = []
+    try:
+        for layer in body.layers[SITES[0] :]:
+            module = layer.mlp
+            if "forward" in vars(module):
+                raise ValueError("Unexpected forward override")
+            module.forward = wrap(module.forward)
+            changed.append(module)
+        yield
+    finally:
+        for module in changed:
+            del module.forward
+
+
 def signature(role=ROLE):
     src = infer.path_for(role)
     return digest(
@@ -41,18 +107,23 @@ def signature(role=ROLE):
     )
 
 
-def config():
+def config(student=EIGHT):
     cfg, pairs = f.configuration(n.PARENT)
     if cfg["layers"] != SITES or direct.LIMIT != g.t.MODE["direct"]:
         raise ValueError("Changed donor protocol")
     return (
         {
             "version": 1,
-            "model": list(infer.MODELS[ROLE]),
-            "source": SOURCE,
+            "model": list(infer.MODELS[student.role]),
+            "source": student.source,
+            **(
+                {"replay": list(REPLAY), "preflight": preflight(), "checkpoint": True}
+                if student == FOURTEEN
+                else {}
+            ),
             "recipe": digest(cfg),
             "sites": SITES,
-            "dimensions": list(DIMS),
+            "dimensions": list(student.dims),
             "ranks": RANKS,
             "calibration": n.m.SAMPLES,
             "cutoff": n.CUTOFF,
@@ -66,10 +137,10 @@ def config():
     )
 
 
-def path(k):
+def path(k, student=EIGHT):
     if k not in RANKS:
         raise ValueError("Unknown adapter")
-    return ROOT / (k + ".safetensors")
+    return student.root / (k + ".safetensors")
 
 
 def tensors(sites, pairs, rank, dims):
@@ -82,12 +153,12 @@ def tensors(sites, pairs, rank, dims):
     return result
 
 
-def export(k, pairs):
+def export(k, pairs, student=EIGHT):
     import torch
     from safetensors.torch import load_file, save_file
 
-    values = tensors(SITES, pairs, RANKS[k], DIMS)
-    target = path(k)
+    values = tensors(SITES, pairs, RANKS[k], student.dims)
+    target = path(k, student)
     save_file(values, str(target))
     saved = load_file(str(target))
     if values.keys() != saved.keys() or any(
@@ -100,14 +171,15 @@ def export(k, pairs):
     return [(saved[f"{i}.input"].cuda(), saved[f"{i}.output"].cuda()) for i in SITES]
 
 
-def fit(engine, body, cfg, pairs):
+def fit(engine, body, cfg, pairs, student=EIGHT):
     lessons = n.work.lessons(pairs)
     epochs = n.work.encoded(engine.tok, lessons, n.PARENT)
     if digest(epochs) != cfg["process_tokens"] or digest(lessons) != cfg["curriculum"]:
         raise ValueError("Training changed")
-    parent, losses = f.train(
-        engine, body, cfg, epochs[0], epochs=epochs, dimensions=DIMS
-    )
+    with recompute(body) if student == FOURTEEN else nullcontext():
+        parent, losses = f.train(
+            engine, body, cfg, epochs[0], epochs=epochs, dimensions=student.dims
+        )
     if len(losses) != cfg["steps"] or not all(map(math.isfinite, losses)):
         raise ValueError("Invalid training")
     calibration = n.inputs(engine, body, SITES)
@@ -122,7 +194,7 @@ def fit(engine, body, cfg, pairs):
     return {n.PARENT: parent, **projected}, layers
 
 
-def verify_replay(tok, body, adapters, layers):
+def verify_replay(tok, body, adapters, layers, student=EIGHT):
     import torch
 
     batch, _ = n.b.probes(tok, "cuda")
@@ -134,9 +206,17 @@ def verify_replay(tok, body, adapters, layers):
             ("web", "argument", "rules"), states[site].split([48, 48, 96]), strict=True
         ):
             layers[j][label] = n.residuals(values, old, files)
+    if student == FOURTEEN:
+        ids, (_, positions) = batch
+        idx = ids.new_tensor(REPLAY)
+        batch = (
+            ids.index_select(0, idx),
+            (torch.arange(len(idx), device=ids.device), positions.index_select(0, idx)),
+        )
+        base = n.b.s.x.forward(body, batch)
     saved = {}
     for k, pairs in adapters.items():
-        saved[k] = export(k, pairs)
+        saved[k] = export(k, pairs, student)
         with f.install(body, SITES, pairs):
             expected = n.b.s.x.forward(body, batch)
         with f.install(body, SITES, saved[k]):
@@ -201,7 +281,7 @@ def measure(engine):
     }
 
 
-def validate(data):
+def validate(data, student=EIGHT):
     if (
         [v["site"] for v in data["layers"]] != SITES
         or set(data["results"]) != set(ARMS)
@@ -220,16 +300,18 @@ def validate(data):
             ):
                 raise ValueError("Missing residuals")
     for k, expected in data["files"].items():
-        if expected != checksum(path(k)):
+        if expected != checksum(path(k, student)):
             raise ValueError("Changed export")
+    if student == FOURTEEN and baseline_identity(data["results"][BASE]) != preflight():
+        raise ValueError("Baseline decisions changed after rollback")
     return {k: grade(v) for k, v in data["results"].items()}
 
 
-def checked():
-    doc = read(DONE)
-    if doc["config"] != config()[0] or doc["digest"] != digest(doc["data"]):
+def checked(student=EIGHT):
+    doc = read(student.done)
+    if doc["config"] != config(student)[0] or doc["digest"] != digest(doc["data"]):
         raise ValueError("Changed transfer test")
-    return doc["data"], validate(doc["data"])
+    return doc["data"], validate(doc["data"], student)
 
 
 def setup(tok):
@@ -244,26 +326,26 @@ def setup(tok):
     )
 
 
-def run():
+def run(student=EIGHT):
     import torch
 
     torch.set_num_threads(3)
-    spec, cfg, pairs = config()
-    if signature() != SOURCE:
+    spec, cfg, pairs = config(student)
+    if signature(student.role) != student.source:
         raise ValueError("Wrong checkpoint")
-    ROOT.mkdir(exist_ok=True, parents=True)
-    engine = infer.Student(role=ROLE, direct=True)
+    student.root.mkdir(exist_ok=True, parents=True)
+    engine = infer.Student(role=student.role, direct=True)
     setup(engine.tok)
     engine.model.requires_grad_(False)
     body = f.s.t.core.backbone_of(engine)
-    if len(body.layers) != 34:
+    if len(body.layers) != student.depth:
         raise ValueError("Wrong backbone")
     with torch.no_grad():
-        adapters, layers = fit(engine, body, cfg, pairs)
-        saved = verify_replay(engine.tok, body, adapters, layers)
+        adapters, layers = fit(engine, body, cfg, pairs, student)
+        saved = verify_replay(engine.tok, body, adapters, layers, student)
         data = {
             "layers": layers,
-            "files": {k: checksum(path(k)) for k in RANKS},
+            "files": {k: checksum(path(k, student)) for k in RANKS},
             "results": {},
         }
         for k in ARMS:
@@ -273,27 +355,29 @@ def run():
             scores = grade(trial)
             print(k, {key: len(v) for key, v in scores.items()}, flush=True)
             data["results"][k] = trial
-    validate(data)
-    if config()[0] != spec:
+    validate(data, student)
+    if config(student)[0] != spec:
         raise ValueError("Changed run protocol")
-    write(DONE, {"config": spec, "data": data, "digest": digest(data)})
-    checked()
+    write(student.done, {"config": spec, "data": data, "digest": digest(data)})
+    checked(student)
 
 
-def job():
+def job(student=EIGHT):
     from campaign import Work
 
     return Work(
-        "rule-input-transfer-8b",
-        DONE,
-        ("./torch-run", "rule_cross.py"),
+        "rule-input-transfer-" + student.name.lower(),
+        student.done,
+        ("./torch-run", "rule_cross.py")
+        + (("--fourteen",) if student == FOURTEEN else ()),
         (
             r.INPUTS,
             f.s.DONE,
             r.marker("teacher", "train"),
             direct.marker("teacher"),
             g.marker("teacher", "direct"),
-        ),
+        )
+        + ((student.root / "baseline.json",) if student == FOURTEEN else ()),
     )
 
 
@@ -332,24 +416,42 @@ def first_table(results):
     ]
 
 
-def report():
-    if not DONE.exists():
+def paired_tasks(scores):
+    result = dict(scores)
+    result["mismatch"] = {x for x in scores["minimal"] if x[1] == "mismatch"}
+    qs = r.validate_cases()["eval"]
+    for kind in r.DOMAINS:
+        result[kind] = {
+            a.uid
+            for a, b in zip(qs[::2], qs[1::2], strict=True)
+            if a.domain == kind and {a.uid, b.uid} <= scores["puzzles"]
+        }
+    return result
+
+
+def report(student=EIGHT):
+    if not student.done.exists():
         return []
     from followups import row
 
-    data, measured = checked()
+    data, measured = checked(student)
     teacher = {
         **g.checked("teacher", "direct")[0],
         "puzzles": {k for k, ok in direct.checked("teacher")[1].items() if ok},
     }
-    names = {BASE: "Unedited 8B", **{k: r.ALL[k] for k in RANKS}}
+    teacher = paired_tasks(teacher)
+    measured = {k: paired_tasks(v) for k, v in measured.items()}
+    names = {BASE: "Unedited " + student.name, **{k: r.ALL[k] for k in RANKS}}
     outcomes, costs, layers = [], [], []
     for k in ARMS:
         for item, label in (
             ("minimal", "Search /120"),
             ("pairs", "Search pairs /60"),
+            ("mismatch", "Wrong month /24"),
             ("reading", "Reading /24"),
             ("puzzles", "Puzzles /96"),
+            ("logic", "Logic pairs /24"),
+            ("riddle", "Letter pairs /24"),
         ):
             values = retention(
                 measured[BASE][item],
@@ -362,7 +464,7 @@ def report():
         costs.append(
             row(
                 names[k],
-                f"{path(k).stat().st_size if k != BASE else 0:,}",
+                f"{path(k, student).stat().st_size if k != BASE else 0:,}",
                 f"{result['tool_seconds']:.1f}",
                 f"{result['puzzles']['seconds']:.1f}",
                 f"{result['peak_bytes'] / 2**30:.2f}",
@@ -382,18 +484,28 @@ def report():
                 )
             )
     return [
-        "### Does protecting tool inputs work on the 8B student?",
+        f"### Does protecting tool inputs work on the {student.name} student?",
         "",
-        "We [froze the recipe](ACTIVATIONS.md#does-input-projection-protect-a-second-student) from the 2.69B experiment and refitted the calculation adapter and protected directions on native 8B weights. Both students belong to the same model family. The layers have the same indices. Each file passed a hidden state replay and rollback check.",
+        f"We [froze the recipe](ACTIVATIONS.md#does-input-projection-protect-a-second-student) from the 2.69B experiment and refitted the calculation adapter and protected directions on native {student.name} weights. Both students belong to the same model family. The layers have the same indices. Each file passed a hidden state replay and rollback check.",
         "",
-        "These direct tests allow 24 tokens per reply for every model including the 120B teacher. Search requires a minimal sequence of valid calls and the correct answer. A pair needs both directions of the comparison. The puzzle reference is the short answer teacher. Its performance is well below the deliberating teacher’s. Added and Lost compare all student successes with the unedited 8B model. Recovered counts the original successes lost by the calculation adapter that this file solves. At risk counts all those original losses.",
+        f"These direct tests allow 24 tokens per reply for every model including the 120B teacher. Search requires a minimal sequence of valid calls and the correct answer. A pair needs both directions of the comparison. The puzzle reference is the short answer teacher. Its performance is well below the deliberating teacher’s. Added and Lost compare all student successes with the unedited {student.name} model. Recovered counts the original successes lost by the calculation adapter that this file solves. At risk counts all those original losses.",
         "",
+        "Wrong month is the subset of searches with the requested card and a measurement for a different month. Both puzzle variants must be correct to earn a logic or letter pair.",
+        "",
+        *(
+            [
+                "The [14B test](ACTIVATIONS.md#does-the-projection-protect-14b-search-decisions) also required that the unadapted replay reproduce every decision from the earlier 14B baseline. It used exact tensor checks and a 24-prompt hidden state replay with all 192 independent probe positions retained for the energy measurement.",
+                "",
+            ]
+            if student == FOURTEEN
+            else []
+        ),
         "| File | Task | Solved | Teacher | Teacher kept | Missed | Added | Lost | Recovered | At risk |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *outcomes,
         "",
         *first_table({names[k]: data["results"][k]["tools"] for k in ARMS}),
-        "Response energy relative to the original 8B adapter uses fixed independent activations before generation. Dimension counts the calibration directions.",
+        f"Response energy relative to the original {student.name} adapter uses fixed independent activations before generation. Dimension counts the calibration directions.",
         "",
         "| File | Layer | Dimension | Web | Argument | Rules |",
         "|---|---:|---:|---:|---:|---:|",
@@ -409,4 +521,6 @@ def report():
 
 
 if __name__ == "__main__":
-    run()
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--fourteen", action="store_true")
+    run(FOURTEEN if cli.parse_args().fourteen else EIGHT)
