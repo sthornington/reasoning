@@ -2,6 +2,7 @@
 
 import math
 import random
+from itertools import pairwise
 from statistics import mean
 
 import evidence_scales as e
@@ -103,8 +104,45 @@ def repeats(files):
     ]
 
 
+def decisions(rows):
+    """Match every conflict score to the sufficient-evidence score on that question."""
+    e.summary(rows)
+    return [(a[0], b[0]) for a, b in zip(rows[::2], rows[1::2], strict=True)]
+
+
+def hits(pairs, threshold):
+    return sum(b <= threshold < a for a, b in pairs)
+
+
+def best(pairs):
+    # Every nonempty interval between adjacent observed scores has fixed accuracy.
+    values = sorted({v for pair in pairs for v in pair})
+    choices = [0.0] + [(a + b) / 2 for a, b in pairwise(values)]
+    return max(choices, key=lambda x: (hits(pairs, x), -abs(x), -x))
+
+
+def threshold_test(catalog, renamed, labels):
+    if len(set(labels)) != 12 or len(labels) != 12:
+        raise ValueError("Incorrect exhibit identities")
+    original, new = map(decisions, (catalog, renamed))
+    order = sorted(labels)
+    held = 0
+    for j, label in enumerate(labels):
+        i = order.index(label)
+        training = original[: 2 * i] + original[2 * i + 2 :]
+        held += hits(new[2 * j : 2 * j + 2], best(training))
+    return [
+        sum(a > b for a, b in new),
+        hits(new, 0),
+        hits(new, best(original)),
+        held,
+        hits(new, best(new)),
+    ]
+
+
 def report():
     internal, accuracy, estimates, behavior, costs = [], [], [], [], []
+    thresholds = []
     files = ["teacher"]
     compared = []
     for guide in e.ARMS:
@@ -165,6 +203,14 @@ def report():
         for key in arms:
             entry = data[key]
             label = e.t.FILES[key]
+            thresholds.append(
+                row(
+                    label,
+                    *threshold_test(
+                        *(v["own"] for v in entry["panels"]), e.w.g.book.TOPICS
+                    ),
+                )
+            )
             if key != base:
                 estimates.append(
                     row(
@@ -242,6 +288,14 @@ def report():
         "| Guide | Panel | Control | Positive /12 | Gap difference | Descriptive 95% interval |",
         "|---|---|---|---:|---:|---|",
         *compared,
+        "",
+        "Could one decision threshold recover the distinction on the new names? This retrospective diagnostic calls the web when its log odds exceed a threshold. Each pair requires a call only with conflicting evidence. Ordered counts cases where such a threshold exists for that individual pair. Zero uses the fixed threshold zero. Catalog chooses one threshold on all original exhibits. Held out fits on the original catalog after excluding the target exhibit, then tests both inequalities under its new name. Best fixed selects one threshold on the test scores themselves. It bounds any single threshold. Held out uses twelve separate fits and can exceed this number. Zero and the model’s first token can differ because the diagnostic pools tokens into groups.",
+        "",
+        "Fit maximizes correct pairs over midpoints of adjacent scores and zero. Ties favor smaller absolute thresholds, then the lower threshold. The panels share measurements. These calculations do not change weights or run any tools.",
+        "",
+        "| File | Ordered /24 | Zero | Catalog | Held out | Best fixed |",
+        "|---|---:|---:|---:|---:|---:|",
+        *thresholds,
         "",
         "At each supplied prefix, require all expected tokens including termination. Lost counts original successes on the same questions. Preferences require the correct first differing token to outrank the paired alternative on both sides.",
         "",

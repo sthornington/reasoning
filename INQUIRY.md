@@ -77,7 +77,31 @@ The parent files had byte-identical final output projections in the feed-forward
 | Lower both | Separate targets | −0.06225 | −0.10346 |
 | Lower both | Lower both | +0.37226 | +0.38378 |
 
-The two separate-target edits point partly in the same direction. The two simple controls align more closely still. Reversing the target reverses the fitted direction by construction before rounding. The [physical transfer](ACTIVATIONS.md#does-the-same-physical-edit-work-after-changing-the-guide) tests whether the exact numbers work when copied between the files.
+The two separate-target edits point partly in the same direction. The two simple controls align more closely still. Reversing the target reverses the fitted direction by construction before rounding.
+
+### Can we copy the correction without fitting it again?
+
+**The internal effect transferred in both directions.** We [recorded a prediction](ACTIVATIONS.md#does-the-same-physical-edit-work-after-changing-the-guide) before copying the final feed-forward output projection between the two files. The web preference gap between conflicting and sufficient evidence increased for all 12 exhibits in each direction on both panels. The average increase was smaller than a fresh fit in all four comparisons, as predicted. Moving the activation change to the opposite observation reduced the effect in every comparison. Replacing the original activations reproduced the original margins.
+
+Each model has 2,692,905,984 parameters and occupies 1,572,387,744 bytes. The copied matrix exactly matches its donor. An independent byte check confirmed that only the existing scale fields changed in each recipient. These are two differently compressed versions of one checkpoint. The 8B and 14B labels identify the guides used to select channels.
+
+| Recipient | Donor | Gap increase on catalog | Gap increase on new names | New names with own fit | Paired openings on new names, before → after |
+|---|---|---:|---:|---:|---:|
+| 14B guide | 8B guide | +0.730 | +0.725 | +1.226 | 12 → 0 |
+| 8B guide | 14B guide | +0.727 | +0.770 | +1.458 | 1 → 0 |
+
+**Both files stopped opening web calls on the changed prompts.** The [diagnostic scores](reports/cognition.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) explain how this happened. With the 14B-guided recipient, mean web log odds fell from −0.48 to −4.73 on conflicting evidence. They fell even more on sufficient evidence, from −1.22 to −6.20. The model separated the situations more strongly while putting both on the same side of the decision.
+
+We then tested a hypothetical rule that requests the web above a chosen score. For each exhibit, we chose the cutoff on the other eleven original exhibits and applied it to the two comparisons under the exhibit’s new name. This classified 18 of 24 pairs for the 14B-guided recipient and three for the 8B-guided recipient. Even choosing one cutoff directly on all 24 test pairs allowed at most 20 and eight respectively. The model never used these rules. This retrospective calculation measures information in the scores. It does not demonstrate successful tool use.
+
+**Both files also lost independent searches.** The following counts come from the deployed models at 24 tokens, with no cutoff added. The 120B teacher completed 20 searches and 15 reading controls under that limit. The two transfers improved reading totals but shared no reading successes. Neither solved a new search. The 8B-guided file retained four of its eight original successes. The other retained none.
+
+| Recipient | Completed searches /120 | Same teacher searches /20 | Reading /24 | Complete commands on supplied prefixes /48 |
+|---|---:|---:|---:|---:|
+| 14B guide | 8 → 0 | 6 → 0 | 4 → 10 | 13 → 6 |
+| 8B guide | 8 → 4 | 7 → 3 | 1 → 6 | 12 → 7 |
+
+The lesson for selecting edits is to measure the change between conditions, the absolute score in each condition and the complete action separately. An edit can improve the first measurement across every exhibit while making the required action disappear. The two transfers test one layer within one student family. Neither establishes general transfer to a different architecture.
 
 ### What else repeated across edits?
 

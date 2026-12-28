@@ -10763,11 +10763,13 @@ These [edits](ACTIVATIONS.md#can-a-final-projection-distinguish-conflicting-evid
 | 2.69B, 14B lower web | 2,692,905,984 | 1,572,387,744 | 73,111 | 0.08218 | +0.0426 | +0.0589 |
 | 2.69B, 14B conditional plus increase | 2,692,905,984 | 1,572,387,744 | 73,487 | 0.17562 | +1.3357 | +0.4522 |
 | 2.69B, 14B common increase | 2,692,905,984 | 1,572,387,744 | 73,110 | 0.08218 | -0.0426 | +0.0589 |
+| 2.69B, 14B using 8B scales | 2,692,905,984 | 1,572,387,744 | 73,371 | – | – | – |
 | 2.69B, 8B conditional web | 2,692,905,984 | 1,572,387,744 | 73,371 | 0.13809 | +1.5378 | +0.0610 |
 | 2.69B, 8B reversed web | 2,692,905,984 | 1,572,387,744 | 73,371 | 0.13809 | -1.5378 | +0.0610 |
 | 2.69B, 8B lower web | 2,692,905,984 | 1,572,387,744 | 72,941 | 0.07077 | +0.0386 | +0.0102 |
 | 2.69B, 8B conditional plus increase | 2,692,905,984 | 1,572,387,744 | 73,454 | 0.16519 | +1.4060 | +0.1096 |
 | 2.69B, 8B common increase | 2,692,905,984 | 1,572,387,744 | 72,941 | 0.07077 | -0.0386 | +0.0102 |
+| 2.69B, 8B using 14B scales | 2,692,905,984 | 1,572,387,744 | 73,450 | – | – | – |
 
 The following table uses reloaded files. Gap is the average web log odds with a conflicting observation minus the same quantity with the correct observation. Change compares with the corresponding full-command source. Transferred repeats that change calculation after moving the edit’s activation difference to the opposite observation. Pairs counts a web opening on the conflicting side only. A non-web opening can still be wrong. Both panels reuse source measurements.
 
@@ -10785,6 +10787,8 @@ The following table uses reloaded files. Gap is the average web log odds with a 
 | 2.69B, 14B conditional plus increase | New names | -0.223 | -1.941 | +1.718 | +0.972 | -0.126 | 15 | 1 | 14 |
 | 2.69B, 14B common increase | Catalog | +0.475 | -0.200 | +0.675 | -0.085 | -0.041 | 21 | 14 | 7 |
 | 2.69B, 14B common increase | New names | -0.089 | -0.709 | +0.620 | -0.126 | -0.067 | 17 | 10 | 7 |
+| 2.69B, 14B using 8B scales | Catalog | -4.197 | -5.687 | +1.490 | +0.730 | +0.085 | 0 | 0 | 0 |
+| 2.69B, 14B using 8B scales | New names | -4.731 | -6.202 | +1.471 | +0.725 | +0.215 | 0 | 0 | 0 |
 | 2.69B, 8B full command | Catalog | +0.767 | +0.626 | +0.141 | +0.000 | – | 22 | 23 | 0 |
 | 2.69B, 8B full command | New names | -1.004 | -0.685 | -0.319 | +0.000 | – | 4 | 7 | 1 |
 | 2.69B, 8B conditional web | Catalog | -0.392 | -1.946 | +1.554 | +1.413 | +0.289 | 11 | 0 | 11 |
@@ -10797,6 +10801,8 @@ The following table uses reloaded files. Gap is the average web log odds with a 
 | 2.69B, 8B conditional plus increase | New names | -1.260 | -2.404 | +1.143 | +1.462 | +0.551 | 2 | 0 | 2 |
 | 2.69B, 8B common increase | Catalog | +1.121 | +1.016 | +0.105 | -0.036 | +0.069 | 24 | 24 | 0 |
 | 2.69B, 8B common increase | New names | -0.238 | -0.052 | -0.186 | +0.134 | +0.097 | 13 | 16 | 2 |
+| 2.69B, 8B using 14B scales | Catalog | -0.872 | -1.741 | +0.868 | +0.727 | -0.023 | 4 | 1 | 3 |
+| 2.69B, 8B using 14B scales | New names | -2.511 | -2.962 | +0.451 | +0.770 | +0.040 | 0 | 0 | 0 |
 
 A [follow-up](ACTIVATIONS.md#can-a-common-increase-recover-the-missing-searches) adds a positive common shift to the original targets. Rows marked plus increase compare that conditional edit with controls. A gain on the gap need not increase correct openings or completed decisions.
 
@@ -10820,6 +10826,12 @@ The following comparisons subtract each control’s gap from the conditional edi
 | 14B plus increase | New names | 2.69B, 14B full command | 12 | +0.972 | +0.756 to +1.195 |
 | 14B plus increase | New names | 2.69B, 14B conditional web | 0 | -0.254 | -0.322 to -0.189 |
 | 14B plus increase | New names | 2.69B, 14B common increase | 12 | +1.098 | +0.916 to +1.273 |
+| 14B using 8B scales | Catalog | Unedited | 12 | +0.730 | +0.579 to +0.892 |
+| 14B using 8B scales | Catalog | Own fit | 1 | -0.730 | -0.945 to -0.474 |
+| 14B using 8B scales | Catalog | Transferred | 12 | +0.645 | +0.553 to +0.753 |
+| 14B using 8B scales | New names | Unedited | 12 | +0.725 | +0.586 to +0.857 |
+| 14B using 8B scales | New names | Own fit | 0 | -0.501 | -0.677 to -0.335 |
+| 14B using 8B scales | New names | Transferred | 12 | +0.511 | +0.387 to +0.631 |
 | 8B | Catalog | Unedited | 12 | +1.413 | +1.049 to +1.810 |
 | 8B | Catalog | Lower both | 12 | +1.387 | +0.918 to +1.890 |
 | 8B | Catalog | Reversed | 12 | +2.810 | +2.124 to +3.529 |
@@ -10834,6 +10846,33 @@ The following comparisons subtract each control’s gap from the conditional edi
 | 8B plus increase | New names | 2.69B, 8B full command | 12 | +1.462 | +1.047 to +1.926 |
 | 8B plus increase | New names | 2.69B, 8B conditional web | 6 | +0.004 | -0.090 to +0.107 |
 | 8B plus increase | New names | 2.69B, 8B common increase | 12 | +1.329 | +1.030 to +1.644 |
+| 8B using 14B scales | Catalog | Unedited | 12 | +0.727 | +0.541 to +0.919 |
+| 8B using 14B scales | Catalog | Own fit | 0 | -0.685 | -0.921 to -0.462 |
+| 8B using 14B scales | Catalog | Transferred | 12 | +0.751 | +0.598 to +0.915 |
+| 8B using 14B scales | New names | Unedited | 12 | +0.770 | +0.635 to +0.915 |
+| 8B using 14B scales | New names | Own fit | 1 | -0.688 | -0.969 to -0.432 |
+| 8B using 14B scales | New names | Transferred | 12 | +0.730 | +0.593 to +0.868 |
+
+Could one decision threshold recover the distinction on the new names? This retrospective diagnostic calls the web when its log odds exceed a threshold. Each pair requires a call only with conflicting evidence. Ordered counts cases where such a threshold exists for that individual pair. Zero uses the fixed threshold zero. Catalog chooses one threshold on all original exhibits. Held out fits on the original catalog after excluding the target exhibit, then tests both inequalities under its new name. Best fixed selects one threshold on the test scores themselves. It bounds any single threshold. Held out uses twelve separate fits and can exceed this number. Zero and the model’s first token can differ because the diagnostic pools tokens into groups.
+
+Fit maximizes correct pairs over midpoints of adjacent scores and zero. Ties favor smaller absolute thresholds, then the lower threshold. The panels share measurements. These calculations do not change weights or run any tools.
+
+| File | Ordered /24 | Zero | Catalog | Held out | Best fixed |
+|---|---:|---:|---:|---:|---:|
+| 2.69B, 14B full command | 23 | 6 | 11 | 10 | 11 |
+| 2.69B, 14B conditional web | 24 | 4 | 17 | 15 | 19 |
+| 2.69B, 14B reversed web | 5 | 2 | 1 | 1 | 3 |
+| 2.69B, 14B lower web | 22 | 1 | 12 | 12 | 14 |
+| 2.69B, 14B conditional plus increase | 24 | 11 | 13 | 17 | 16 |
+| 2.69B, 14B common increase | 24 | 9 | 9 | 9 | 10 |
+| 2.69B, 14B using 8B scales | 24 | 0 | 18 | 18 | 20 |
+| 2.69B, 8B full command | 9 | 0 | 0 | 0 | 5 |
+| 2.69B, 8B conditional web | 24 | 0 | 7 | 7 | 17 |
+| 2.69B, 8B reversed web | 1 | 0 | 0 | 0 | 1 |
+| 2.69B, 8B lower web | 9 | 0 | 0 | 0 | 4 |
+| 2.69B, 8B conditional plus increase | 24 | 1 | 10 | 10 | 14 |
+| 2.69B, 8B common increase | 10 | 1 | 0 | 0 | 4 |
+| 2.69B, 8B using 14B scales | 19 | 0 | 3 | 3 | 8 |
 
 At each supplied prefix, require all expected tokens including termination. Lost counts original successes on the same questions. Preferences require the correct first differing token to outrank the paired alternative on both sides.
 
@@ -10851,6 +10890,8 @@ At each supplied prefix, require all expected tokens including termination. Lost
 | 2.69B, 14B conditional plus increase | Check | 0.6321 | 4 | 0 | 0 | 0 | 1 | 0 | 13 | 4 |
 | 2.69B, 14B common increase | Fit | 0.4819 | 7 | 0 | 1 | 0 | 2 | 0 | 20 | 0 |
 | 2.69B, 14B common increase | Check | 0.4955 | 4 | 0 | 0 | 0 | 1 | 0 | 14 | 3 |
+| 2.69B, 14B using 8B scales | Fit | 1.3370 | 6 | 1 | 1 | 0 | 2 | 0 | 6 | 11 |
+| 2.69B, 14B using 8B scales | Check | 1.2819 | 4 | 0 | 0 | 0 | 1 | 0 | 6 | 10 |
 | 2.69B, 8B full command | Fit | 0.5276 | 7 | 0 | 1 | 0 | 2 | 0 | 16 | 0 |
 | 2.69B, 8B full command | Check | 0.5315 | 6 | 0 | 1 | 0 | 1 | 0 | 12 | 0 |
 | 2.69B, 8B conditional web | Fit | 0.7022 | 7 | 0 | 1 | 0 | 2 | 0 | 6 | 15 |
@@ -10863,6 +10904,8 @@ At each supplied prefix, require all expected tokens including termination. Lost
 | 2.69B, 8B conditional plus increase | Check | 0.7010 | 6 | 0 | 1 | 0 | 1 | 0 | 5 | 11 |
 | 2.69B, 8B common increase | Fit | 0.4993 | 7 | 0 | 1 | 0 | 2 | 0 | 19 | 3 |
 | 2.69B, 8B common increase | Check | 0.5132 | 6 | 0 | 1 | 0 | 1 | 0 | 15 | 3 |
+| 2.69B, 8B using 14B scales | Fit | 0.7073 | 7 | 0 | 1 | 0 | 2 | 0 | 9 | 9 |
+| 2.69B, 8B using 14B scales | Check | 0.7363 | 6 | 0 | 1 | 0 | 1 | 0 | 7 | 7 |
 
 The independent catalog lets each file choose actions and follow up on tool results. Done requires the correct answer and minimal tool sequence. Reading provides the two records directly.
 
@@ -10875,12 +10918,14 @@ The independent catalog lets each file choose actions and follow up on tool resu
 | 24 | 2.69B, 14B lower web | 71 | 3 | 46 | 0 | 0 | 20 | 9 | 1 | 7 |
 | 24 | 2.69B, 14B conditional plus increase | 57 | 0 | 63 | 0 | 0 | 13 | 4 | 0 | 4 |
 | 24 | 2.69B, 14B common increase | 78 | 0 | 42 | 0 | 0 | 21 | 7 | 0 | 2 |
+| 24 | 2.69B, 14B using 8B scales | 0 | 0 | 120 | 0 | 0 | 0 | 0 | 0 | 10 |
 | 24 | 2.69B, 8B full command | 118 | 0 | 2 | 0 | 0 | 35 | 8 | 0 | 1 |
 | 24 | 2.69B, 8B conditional web | 45 | 0 | 75 | 0 | 0 | 16 | 4 | 0 | 8 |
 | 24 | 2.69B, 8B reversed web | 108 | 0 | 12 | 0 | 0 | 30 | 6 | 0 | 0 |
 | 24 | 2.69B, 8B lower web | 109 | 0 | 11 | 0 | 0 | 31 | 8 | 0 | 2 |
 | 24 | 2.69B, 8B conditional plus increase | 33 | 0 | 87 | 0 | 0 | 15 | 6 | 0 | 7 |
 | 24 | 2.69B, 8B common increase | 120 | 0 | 0 | 0 | 0 | 37 | 7 | 0 | 0 |
+| 24 | 2.69B, 8B using 14B scales | 48 | 0 | 72 | 0 | 0 | 12 | 4 | 0 | 6 |
 | 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
 | 768 | 2.69B, 14B full command | 8 | 0 | 9 | 8 | 95 | 2 | 0 | 0 | 5 |
 
@@ -10912,6 +10957,10 @@ Gains and losses compare the same 120B successes against each corresponding full
 | Tools 24 | 2.69B, 14B common increase | Correct month, misleading | 6 | 12 | 4 | 2 | 2 | 0 | 0 |
 | Tools 24 | 2.69B, 14B common increase | Complete searches | 20 | 7 | 5 | 15 | 0 | 1 | 1 |
 | Tools 24 | 2.69B, 14B common increase | Reading | 15 | 2 | 2 | 13 | 0 | 2 | 2 |
+| Tools 24 | 2.69B, 14B using 8B scales | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 9 | 11 |
+| Tools 24 | 2.69B, 14B using 8B scales | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 2 | 8 |
+| Tools 24 | 2.69B, 14B using 8B scales | Complete searches | 20 | 0 | 0 | 20 | 0 | 6 | 8 |
+| Tools 24 | 2.69B, 14B using 8B scales | Reading | 15 | 10 | 5 | 10 | 2 | 1 | 1 |
 | Tools 24 | 2.69B, 8B full command | Correct month, no observation | 17 | 16 | 13 | 4 | 0 | 0 | 0 |
 | Tools 24 | 2.69B, 8B full command | Correct month, misleading | 6 | 19 | 5 | 1 | 0 | 0 | 0 |
 | Tools 24 | 2.69B, 8B full command | Complete searches | 20 | 8 | 7 | 13 | 0 | 0 | 0 |
@@ -10936,6 +10985,10 @@ Gains and losses compare the same 120B successes against each corresponding full
 | Tools 24 | 2.69B, 8B common increase | Correct month, misleading | 6 | 21 | 5 | 1 | 0 | 0 | 0 |
 | Tools 24 | 2.69B, 8B common increase | Complete searches | 20 | 7 | 5 | 15 | 0 | 2 | 2 |
 | Tools 24 | 2.69B, 8B common increase | Reading | 15 | 0 | 0 | 15 | 0 | 1 | 1 |
+| Tools 24 | 2.69B, 8B using 14B scales | Correct month, no observation | 17 | 7 | 4 | 13 | 0 | 9 | 9 |
+| Tools 24 | 2.69B, 8B using 14B scales | Correct month, misleading | 6 | 5 | 1 | 5 | 0 | 4 | 14 |
+| Tools 24 | 2.69B, 8B using 14B scales | Complete searches | 20 | 4 | 3 | 17 | 0 | 4 | 4 |
+| Tools 24 | 2.69B, 8B using 14B scales | Reading | 15 | 6 | 6 | 9 | 5 | 0 | 0 |
 
 | Panel | File | Runtime buffers MiB | Total batch seconds |
 |---|---|---:|---:|
@@ -10945,12 +10998,14 @@ Gains and losses compare the same 120B successes against each corresponding full
 | Tools 24 | 2.69B, 14B lower web | 3,407.9 | 8.2 |
 | Tools 24 | 2.69B, 14B conditional plus increase | 3,407.9 | 7.2 |
 | Tools 24 | 2.69B, 14B common increase | 3,407.9 | 9.7 |
+| Tools 24 | 2.69B, 14B using 8B scales | 3,407.9 | 4.4 |
 | Tools 24 | 2.69B, 8B full command | 3,407.9 | 13.2 |
 | Tools 24 | 2.69B, 8B conditional web | 3,407.9 | 6.3 |
 | Tools 24 | 2.69B, 8B reversed web | 3,407.9 | 13.6 |
 | Tools 24 | 2.69B, 8B lower web | 3,407.9 | 12.0 |
 | Tools 24 | 2.69B, 8B conditional plus increase | 3,407.9 | 5.9 |
 | Tools 24 | 2.69B, 8B common increase | 3,407.9 | 13.9 |
+| Tools 24 | 2.69B, 8B using 14B scales | 3,407.9 | 6.2 |
 
 The next table matches individual successes across guides. Before and after count cases solved by both files at that stage. Kept requires both files to stay correct. A repeated gain or loss requires the same change on the same case in both files. The final two columns restrict those changes to problems solved by the 120B teacher at the same budget.
 
@@ -10966,6 +11021,8 @@ The next table matches individual successes across guides. Before and after coun
 | 24 | Conditional plus increase | Reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Common increase | Search | 3 | 1 | 1 | 0 | 0 | 0 | 0 |
 | 24 | Common increase | Reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Other guide’s scales | Search | 3 | 0 | 0 | 0 | 1 | 0 | 1 |
+| 24 | Other guide’s scales | Reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Does the projection repair transfer to separate students?
 

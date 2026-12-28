@@ -236,3 +236,21 @@ class ScaleResponse(unittest.TestCase):
         x, y = {1, 3, 4}, {1, 2, 4}
         self.assertEqual(shared(a, b, x, y, {0, 1, 2}), [2, 2, 1, 1, 1, 0, 1])
         self.assertEqual(shared(a, b, x, y, {4}), [2, 2, 1, 1, 1, 1, 0])
+
+    def test_calibration_distinguishes_ordering_from_one_threshold(self):
+        import evidence_scale_report as r
+
+        groups = list(reversed(range(12)))
+        both = [[-1.0, False], [-3.0, False]] * 24
+        self.assertEqual(r.threshold_test(both, both, groups), [24, 0, 24, 24, 24])
+        separated = [[1.0, True], [0.0, False], [3.0, True], [2.0, True]] * 12
+        self.assertEqual(
+            r.threshold_test(separated, separated, groups), [24, 12, 12, 12, 12]
+        )
+        self.assertRaises(ValueError, r.threshold_test, both, both, [1] * 12)
+        # A single informative exhibit should be excluded under its alias.
+        tied = [[0.0, False], [0.0, False]] * 22
+        self.assertEqual(
+            r.threshold_test(both[:4] + tied, tied + both[:4], groups), [2, 0, 2, 0, 2]
+        )
+        self.assertEqual(r.hits([(1, 0), (0, 0), (0, -1)], 0), 1)
