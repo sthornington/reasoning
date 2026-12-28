@@ -55,6 +55,8 @@ The intact 3B model solved only one complete pair in this direct token test. Non
 
 The [longer trial](reports/cognition.md#does-matching-the-right-partners-help-when-the-student-can-think) repeats those comparisons on complete answers with 768 tokens of work and no answer prefix. We took pairs one and five in each family from the repeat panel. The 120B teacher solved 13 of these 14 pairs.
 
+**The uncut native 3B model finished eight of 28 answers. Its cut finished three.** Each completed answer was correct. The intact model solved two complete pairs, both grids, and its cut kept one of those. Both missed all the teacher's successes outside grid navigation. The deployed 3.22B file solved ten of fourteen pairs on this slice with an answer reservation. It also uses different weights, precision and inference software. The [stopping trial](reports/cognition.md#how-many-timeouts-can-the-same-model-recover) holds the file and runtime fixed and gives each intervention exactly the same work to read.
+
 ## Can we reuse the larger student's layer numbers?
 
 **Yes, for one particular decision.** Both versions see the same evidence. We measure how moving the relevant card changes the preference for answering versus looking up a measurement. Smaller values mean less sensitivity to position. Two equally wrong choices can also have a small gap.
@@ -380,6 +382,35 @@ At each layer, the matched method chooses blocks to remove by comparing the curr
 These errors divide the difference from the intact response by the size of that response. Lower is better. At the start of work, matching reduced error relative to the local control on 23 of 32 pairs. At the direct answer it did so on 25 of 64 pairs. Here the pooled error increased by 0.0725 with a descriptive 95% interval of +0.0130 to +0.1421. All three files passed three of 64 direct token pairs. The [follow-up](ACTIVATIONS.md#which-prompt-change-reverses-the-effect-of-matching) crosses wording, instructions and measurement position on the same new problems.
 
 The last three columns use the independent catalog at 24 tokens per turn. The intact file completed 28 tasks and the earlier cut completed two. The rotated control retained four of the teacher's 20 successes, sharing just one with the earlier cut. These scores cover immediate commands. We evaluate unaided reasoning, games and longer tool decisions separately.
+
+**The three files shared only two of the teacher's 95 successful reasoning pairs.** At least one of the three kept 29. Compared with local selection, matching gained ten teacher successes and lost twelve. Compared with the rotated control it gained ten and lost six. The respective 95% intervals for the net changes ran from −11 to +7 and from −3 to +11 pairs. Neither comparison establishes a reliable improvement.
+
+| Selection | Pairs /112 | Teacher kept /95 | Strict games /24 | Correct orders allowing separators /24 | GPU buffers MiB | Batched seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Matched | 14 | 14 | 1 | 11 | 3,408 | 378 |
+| Local | 17 | 16 | 0 | 9 | 3,408 | 334 |
+| Rotated | 10 | 10 | 0 | 7 | 3,408 | 375 |
+
+**Both control files confirmed the [separator prediction](ACTIVATIONS.md#do-separators-explain-some-losses-in-the-interactive-game) on this panel.** The local file had nine extra correct orders and the rotated file had seven. Three games had the correct order with extra separators in all three files. All files were tested on the same games. The original matched result motivated this diagnostic, and official wins still require the requested format.
+
+The [next weight test](reports/cognition.md#can-existing-quantization-scales-carry-the-correction) freezes the channel choices of the local method. It asks whether the remaining blocks can carry part of the missing output by changing scale values already stored inside each file.
+
+## Can a better fit in every layer still make the whole model worse?
+
+**Yes, for the response to a changed premise.** All four 2.69B files below have the same 2,692,905,984 parameters and occupy 1,572,387,744 bytes each. We edited only the two-byte scales already present in the down projections. The block fit gives each group of 256 channels a separate adjustment in every output row. The row fit shares a single adjustment across the row. The shifted control moves the block adjustments to other blocks in the same row.
+
+| Scale choice | Local error relative to cut | Layers improved /26 | Response error before work | At direct answer | With calculation /32 | Direct /64 |
+|---|---:|---:|---:|---:|---:|---:|
+| Unchanged | 100.00% | 0 | 1.2334 | 0.9565 | 4 | 3 |
+| Block | 94.38% | 26 | 1.2413 | 0.9827 | 8 | 3 |
+| Row | 98.79% | 26 | 1.2062 | 0.9406 | 7 | 3 |
+| Shifted | 108.34% | 0 | 1.2620 | 0.9582 | 2 | 3 |
+
+Local error tests each layer on inputs from the intact model. Response error lets all 26 edited layers interact and compares the effect of changing one premise with its effect in the intact model. Lower is better. The final columns require the first differing answer token to be right on both versions of a question. We supplied any shared answer prefix. All four files tied without a calculation.
+
+The block fit passed the local prediction and failed both response predictions. The simpler row fit reduced response error relative to the cut on 22 of 32 pairs before work and 47 of 64 pairs at the direct answer. This comparison is exploratory. We [recorded a prediction at 2.08B](ACTIVATIONS.md#does-one-gain-per-output-row-generalize-better) before running that fit. The same method must face autonomous reasoning, games and tool use before we can judge whether it saves useful computation.
+
+**No scale choice completed more than two of 120 independent tool tasks with 24 tokens per turn.** The block fit made 15 correct first requests against one for the starting file. It completed two tasks and lost all eight previously correct reading decisions. Shifting the fitted gains also raised correct first requests to twelve, completed two tasks and kept five readings. The row fit kept the same single complete task as the starting file. It lost two readings and added four, reaching ten of 24. The teacher completed 20 tool tasks and passed 15 reading controls at this short limit. The block fit kept one of those 20 tool successes, the shifted fit kept two and the other files kept none.
 
 ## Did the reasoning gain repeat on fresh questions?
 

@@ -73,7 +73,7 @@ class Student:
             f"Active Hub kernels on {len(active.layers)} layers and {len(active.funcs)} functions"
         )
 
-    def generate(self, prompts, budget, *, continuation=""):
+    def generate(self, prompts, budget, *, continuation="", traces=None):
         import torch
 
         prompts = [
@@ -107,6 +107,8 @@ class Student:
         for seq in result[:, inputs.input_ids.shape[1] :].tolist():
             done = self.tok.eos_token_id in seq
             ids = seq[: seq.index(self.tok.eos_token_id)] if done else seq
+            if traces is not None:
+                traces.append(ids)
             text = final_text(
                 ("[THINK]" if self.thinking else "")
                 + self.tok.decode(ids, skip_special_tokens=False)

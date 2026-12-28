@@ -115,14 +115,15 @@ def checked(role, key):
     return scores(doc["data"])
 
 
-def generate(engine, prompts):
+def generate(engine, prompts, traces=None):
     import torch
 
     cases = questions()
     torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
     start = time.monotonic()
-    replies = engine.generate(prompts, BUDGET)
+    options = {} if traces is None else {"traces": traces}
+    replies = engine.generate(prompts, BUDGET, **options)
     torch.cuda.synchronize()
     data = {
         "digest": digest(cases),
@@ -148,6 +149,8 @@ def generate(engine, prompts):
 
 def run(role, key):
     import torch
+
+    import stream_stop
 
     torch.set_num_threads(2)
     cfg = config(role, key)
@@ -192,15 +195,20 @@ def run(role, key):
                     != prior
                 ):
                     raise ValueError("Different edited probe")
-                data = generate(engine, prompts)
+                traces = []
+                data = generate(engine, prompts, traces)
+                branches = stream_stop.branch(engine, prompts, data, traces)
+                del traces
                 tr.same(observed, probe())
             tr.same(base, probe())
         tr.same(original, probe())
     if cfg != config(role, key):
         raise ValueError("Changed inputs")
-    write(marker(role, key), {"config": cfg, "data": data, "digest": digest(data)})
+    if not marker(role, key).exists():
+        write(marker(role, key), {"config": cfg, "data": data, "digest": digest(data)})
     correct, pairs, timeouts, tokens = checked(role, key)
     print(role, key, correct, len(pairs), timeouts, tokens, flush=True)
+    stream_stop.save(role, key, data, branches)
 
 
 def jobs(role):

@@ -279,6 +279,7 @@ def order_followups(early_layouts, trimmed):
     import stream_geometry
     import stream_pairing
     import stream_reason
+    import stream_stop
     import stream_transfer
     import trajectory_cut
     import trajectory_prompt
@@ -710,16 +711,22 @@ def order_followups(early_layouts, trimmed):
                     yield next(native_generation)
                     yield from physical
                     yield from rescale(24)
+                    deadlines = iter(stream_stop.jobs("student"))
+                    yield next(deadlines)
+                    yield next(deadlines)
                     yield trajectory_prompt.job(24)
                     yield next(partners)
                     yield from layer_reserve.jobs(packed_gain.keys(24))
+                    # Replicate scale fits after the 2.69B files face autonomous tests.
+                    yield from physical_cut(14)
+                    yield from rescale(14)
                     yield from native_generation
+                    yield from deadlines
                     yield from work_repeat.trials(paired_stream.FILES)
                     yield from partners
                     yield from layer_reserve.jobs(parcel_fit.ARMS)
                     yield from stream_reason.jobs("middle")
-                    yield from physical_cut(14)
-                    yield from rescale(14)
+                    yield from stream_stop.jobs("middle")
                     yield from work_repeat.trials(parcel_fit.ARMS)
                     for key in parcel_fit.ARMS:
                         yield independent.pop("independent-deliberating-" + key)
@@ -728,6 +735,7 @@ def order_followups(early_layouts, trimmed):
                     yield from layer_reserve.jobs(packed_gain.keys(14))
                     yield trajectory_prompt.job(14)
                     yield from stream_reason.jobs("dense")
+                    yield from stream_stop.jobs("dense")
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))
                     yield from work_repeat.trials(trajectory_cut.FILES)
                     for model in trajectory_cut.FILES:

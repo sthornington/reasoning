@@ -363,6 +363,7 @@ def report():
 
     rows = []
     deployments = []
+    comparisons = []
     for n in t.WIDTHS:
         if not marker(n).exists():
             continue
@@ -374,6 +375,24 @@ def report():
             rms = math.sqrt(sum(v[0] for v in errors) / sum(v[0] for v in prior))
             better = sum(a[0] < b[0] for a, b in zip(errors, prior, strict=True))
             tests = entry["tests"]
+            for target in keys(n)[:2]:
+                if k == target:
+                    continue
+                for panel, title in (("checked", "Work"), ("direct", "Direct")):
+                    reference = entry["paired"][panel]
+                    count, effect, lower, upper = t.contrast(
+                        reference, data[target]["paired"][panel]
+                    )
+                    comparisons.append(
+                        row(
+                            t.FILES[target],
+                            title,
+                            t.FILES[k],
+                            f"{count}/{len(reference[0])}",
+                            f"{effect:+.4f}",
+                            f"{lower:+.4f} to {upper:+.4f}",
+                        )
+                    )
             rows.append(
                 row(
                     t.FILES[k],
@@ -382,6 +401,8 @@ def report():
                     f"{100 * rms:.2f}%",
                     better,
                     *[f"{tests[s][1]:.4f}" for s in ("checked", "direct")],
+                    tests["checked"][-1],
+                    tests["direct"][-1],
                 )
             )
             a = z.checked(k) if z.marker(k).exists() else None
@@ -433,9 +454,17 @@ def report():
         "",
         intro,
         "",
-        "| File | Bytes | Scales edited | Local error | Improved | Work | Direct |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "The final two columns require both first differing answer tokens to be correct. Checked supplies a verified calculation and Direct omits it. Both supply any answer prefix shared by the pair. These are separate from complete generated answers.",
+        "",
+        "| File | Bytes | Scales edited | Local error | Improved | Work | Direct | Checked /32 | Direct /64 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "Reduction is the reference error minus the fitted error. Positive values favor the fit. Intervals resample whole pairs within skill and difficulty 2,000 times. Row comparisons against local and shifted scales are exploratory at 2.69B. We recorded the follow-up prediction before the 2.08B trial.",
+        "",
+        "| Fit | Panel | Reference | Pairs improved | Reduction | Descriptive 95% interval |",
+        "|---|---|---|---:|---:|---:|",
+        *comparisons,
         "",
     ]
     if deployments:
@@ -446,6 +475,7 @@ def report():
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
             *deployments,
             "",
+            *t.retention(scales=True),
         ]
     return lines
 

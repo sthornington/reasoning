@@ -34,6 +34,7 @@ def report():
     import stream_modes
     import stream_pairing
     import stream_reason
+    import stream_stop
     import stream_transfer
     import trajectory_cut
     import trajectory_prompt
@@ -154,6 +155,7 @@ def report():
         + stream_modes.report()
         + stream_pairing.report()
         + stream_reason.report()
+        + stream_stop.report()
         + trajectory_cut.report()
         + packed_gain.report()
         + trajectory_prompt.report()

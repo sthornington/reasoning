@@ -5587,6 +5587,8 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 | 2.69B, matched error | 14 | 81 | 6 | 1 | 23 | 0 | 3,407.87 | 377.9 |
+| 2.69B, local only | 17 | 79 | 9 | 0 | 24 | 0 | 3,407.87 | 334.0 |
+| 2.69B, rotated error | 10 | 85 | 9 | 0 | 24 | 0 | 3,407.87 | 375.4 |
 
 | File | Arithmetic /16 | Ordering /16 | Coordinates /16 | Corrections /16 | Logic /16 | Riddles /16 | Grid rule /16 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -5636,6 +5638,8 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 2.69B, matched error | 2 | 1 | 3 | 7 | 0 | 0 | 1 |
+| 2.69B, local only | 2 | 1 | 8 | 4 | 0 | 0 | 2 |
+| 2.69B, rotated error | 1 | 3 | 4 | 2 | 0 | 0 | 0 |
 
 ### Which teacher successes did each edit recover?
 
@@ -5688,6 +5692,8 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 | 2.69B, matched error | 4/47 | 2/34 | 6 | 0 |
+| 2.69B, local only | 9/47 | 2/34 | 9 | 1 |
+| 2.69B, rotated error | 5/47 | 0/34 | 9 | 0 |
 
 ### Did the student finish thinking before the deadline?
 
@@ -5741,6 +5747,8 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 | 2.69B, matched error | 51 | 697.8 | 31 | 193 | 0 | 0 |
+| 2.69B, local only | 53 | 672.2 | 49 | 175 | 0 | 2 |
+| 2.69B, rotated error | 43 | 664.9 | 50 | 174 | 0 | 1 |
 
 ### Can a lifted adapter keep the intact model's reasoning and games?
 
@@ -6051,6 +6059,9 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | 2.69B, matched error | 0 | 0 | 0 | 11 | 27 | 0 | 3,407.87 | 3.32 |
 | 2.69B, local only | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.29 |
 | 2.69B, rotated error | 0 | 0 | 0 | 15 | 27 | 0 | 3,407.87 | 3.32 |
+| 2.69B, block scales | 0 | 0 | 0 | 8 | 27 | 0 | 3,407.87 | 5.91 |
+| 2.69B, row scales | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.33 |
+| 2.69B, shifted scales | 0 | 0 | 0 | 15 | 27 | 0 | 3,407.87 | 4.15 |
 | Cut | 0 | 0 | 0 | 4 | 27 | 0 | 3,407.87 | 3.35 |
 | Intact | 0 | 0 | 0 | 16 | 27 | 0 | 3,689.79 | 5.34 |
 | Worked, prefixed | 34 | 10 | 1 | 14 | 24 | 0 | 3,411.53 | 6.95 |
@@ -6159,6 +6170,9 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | 2.69B, matched error | 0 | 0 | 0 | 72 | 0 | 0 |
 | 2.69B, local only | 0 | 0 | 0 | 72 | 0 | 0 |
 | 2.69B, rotated error | 0 | 0 | 0 | 72 | 0 | 0 |
+| 2.69B, block scales | 0 | 0 | 20 | 52 | 0 | 0 |
+| 2.69B, row scales | 0 | 0 | 0 | 72 | 0 | 0 |
+| 2.69B, shifted scales | 0 | 0 | 7 | 65 | 0 | 0 |
 | Cut | 0 | 0 | 0 | 67 | 5 | 0 |
 | Intact | 0 | 0 | 37 | 35 | 0 | 0 |
 | Worked, prefixed | 34 | 2 | 24 | 11 | 1 | 0 |
@@ -8177,6 +8191,9 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 2.69B, matched error | 1 | 0 | 0 | 0 | 7 | 0 | 20 | 35 | 3,407.87 | 5.28 |
 | 2.69B, local only | 1 | 1 | 1 | 0 | 8 | 0 | 20 | 34 | 3,407.87 | 5.46 |
 | 2.69B, rotated error | 8 | 4 | 4 | 0 | 12 | 0 | 16 | 31 | 3,407.87 | 5.89 |
+| 2.69B, block scales | 15 | 2 | 2 | 1 | 0 | 0 | 19 | 33 | 3,407.87 | 12.71 |
+| 2.69B, row scales | 1 | 1 | 1 | 0 | 10 | 0 | 20 | 34 | 3,407.87 | 7.48 |
+| 2.69B, shifted scales | 12 | 2 | 2 | 0 | 5 | 0 | 18 | 33 | 3,407.87 | 10.32 |
 
 Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.
 
@@ -8248,6 +8265,9 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 2.69B, matched error | 0 | 0 | 0 | 0 | 0 | 7 |
 | 2.69B, local only | 0 | 0 | 0 | 1 | 0 | 8 |
 | 2.69B, rotated error | 0 | 0 | 0 | 4 | 0 | 12 |
+| 2.69B, block scales | 0 | 0 | 0 | 2 | 0 | 0 |
+| 2.69B, row scales | 0 | 0 | 0 | 1 | 0 | 10 |
+| 2.69B, shifted scales | 0 | 0 | 0 | 2 | 0 | 5 |
 
 ### Which independent teacher decisions survived at 24 tokens?
 
@@ -8320,6 +8340,9 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | 2.69B, matched error | 0 / 23 / 0 | 0 / 20 / 0 | 7 / 8 / 0 |
 | 2.69B, local only | 0 / 23 / 1 | 0 / 20 / 1 | 8 / 7 / 0 |
 | 2.69B, rotated error | 4 / 19 / 0 | 4 / 16 / 0 | 10 / 5 / 2 |
+| 2.69B, block scales | 1 / 22 / 1 | 1 / 19 / 1 | 0 / 15 / 0 |
+| 2.69B, row scales | 0 / 23 / 1 | 0 / 20 / 1 | 10 / 5 / 0 |
+| 2.69B, shifted scales | 2 / 21 / 0 | 2 / 18 / 0 | 5 / 10 / 0 |
 
 ### Which exhibit pairs improved at 24 tokens?
 
@@ -8392,6 +8415,9 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | 2.69B, matched error | 6 / 0 / 0 | 6 / 0 / 0 | 4 / 1 / 1 |
 | 2.69B, local only | 6 / 0 / 0 | 6 / 0 / 0 | 2 / 3 / 1 |
 | 2.69B, rotated error | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
+| 2.69B, block scales | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
+| 2.69B, row scales | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
+| 2.69B, shifted scales | 6 / 0 / 0 | 6 / 0 / 0 | 4 / 2 / 0 |
 
 ### Does the next action follow one changed record at 24 tokens?
 
@@ -9156,6 +9182,12 @@ The [generation trial](ACTIVATIONS.md#does-matching-the-right-partners-help-when
 | 3B | Intact | 8 | 2 | 2 | 11 | 2 | 0 | 0 | 20 | 720.6 | 10.19 | 50.1 |
 | 3B | Cut | 3 | 1 | 1 | 12 | 1 | 1 | 0 | 25 | 744.6 | 9.16 | 45.6 |
 
+### How many timeouts can the same model recover?
+
+In this [stopping trial](ACTIVATIONS.md#how-many-timeouts-can-the-same-model-recover) replay starts from the first 741 generated tokens whenever the work field is still open. The 768-token cap includes any supplied closing tokens. Unaffected answers stay fixed. Recovered counts correct answers to questions where the original timed out. Pair gains and losses are relative to original decoding. These are alternative schedules for the same questions.
+
+No replay has completed.
+
 ### Can choosing removals on the current residual preserve more reasoning?
 
 Each [physical cut](ACTIVATIONS.md#can-removing-channels-correct-an-earlier-error) uses the same packed parent, training examples and block budget within a size. All earlier slices are active when we score a layer. Matched uses the error that would remain with the entire current layer in place. Local ignores that error. Rotated substitutes the error from a different training example of the same kind. Swaps counts blocks changed relative to Matched. Every surviving code was verified after export.
@@ -9185,13 +9217,17 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | Earlier cut | 14 | 14 | 81 | 0 | 3,407.9 | 348.6 | 9 | 2 | 2 |
 | 2.69B, matched error | 14 | 14 | 81 | 1 | 3,407.9 | 377.9 | 1 | 0 | 7 |
 | 2.69B, local only | 17 | 16 | 79 | 0 | 3,407.9 | 334.0 | 1 | 1 | 8 |
-| 2.69B, rotated error | – | – | – | – | – | – | 8 | 4 | 12 |
+| 2.69B, rotated error | 10 | 10 | 85 | 0 | 3,407.9 | 375.4 | 8 | 4 | 12 |
+| 2.69B, block scales | – | – | – | – | – | – | 15 | 2 | 0 |
+| 2.69B, row scales | – | – | – | – | – | – | 1 | 1 | 10 |
+| 2.69B, shifted scales | – | – | – | – | – | – | 12 | 2 | 5 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
 | Panel | Matched cut | Reference | Pairs gained | Lost | Net | Interval | Games gained | Lost |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | Main | 2.69B | 2.69B, local only | 10 | 12 | -2 | -11 to +7 | 1 | 0 |
+| Main | 2.69B | 2.69B, rotated error | 10 | 6 | +4 | -3 to +11 | 1 | 0 |
 | Main | 2.69B | Cut | 6 | 6 | +0 | -6 to +6 | 1 | 0 |
 | Main | 2.69B | Intact | 3 | 48 | -45 | -53 to -37 | 0 | 19 |
 
@@ -9199,7 +9235,34 @@ For each panel consider only the pairs and games solved by the 120B teacher. Com
 
 The [scale experiment](ACTIVATIONS.md#can-existing-quantization-scales-carry-the-correction) keeps the same surviving channels and quantization codes. Only existing FP16 scale fields in down projections can change. Local error compares layer outputs on the same intact inputs, relative to the original cut. Improved counts layers with lower local error out of 26. Work and Direct show the end-to-end error in responding to a changed premise divided by the intact response norm. Lower is better for all three errors.
 
-No file has passed all export and replay checks yet.
+The final two columns require both first differing answer tokens to be correct. Checked supplies a verified calculation and Direct omits it. Both supply any answer prefix shared by the pair. These are separate from complete generated answers.
+
+| File | Bytes | Scales edited | Local error | Improved | Work | Direct | Checked /32 | Direct /64 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 1,572,387,744 | 0 | 100.00% | 0 | 1.2334 | 0.9565 | 4 | 3 |
+| 2.69B, block scales | 1,572,387,744 | 1,913,652 | 94.38% | 26 | 1.2413 | 0.9827 | 8 | 3 |
+| 2.69B, row scales | 1,572,387,744 | 1,904,383 | 98.79% | 26 | 1.2062 | 0.9406 | 7 | 3 |
+| 2.69B, shifted scales | 1,572,387,744 | 1,913,664 | 108.34% | 0 | 1.2620 | 0.9582 | 2 | 3 |
+
+Reduction is the reference error minus the fitted block error. Positive values favor the block fit. Intervals resample whole pairs within skill and difficulty 2,000 times.
+
+| Width | Panel | Reference | Pairs improved | Reduction | Descriptive 95% interval |
+|---|---|---|---:|---:|---:|
+| 2.69B | Work | 2.69B, local only | 15/32 | -0.0079 | -0.0385 to +0.0249 |
+| 2.69B | Direct | 2.69B, local only | 25/64 | -0.0262 | -0.0526 to -0.0025 |
+| 2.69B | Work | 2.69B, row scales | 11/32 | -0.0351 | -0.0605 to -0.0106 |
+| 2.69B | Direct | 2.69B, row scales | 18/64 | -0.0422 | -0.0666 to -0.0213 |
+| 2.69B | Work | 2.69B, shifted scales | 23/32 | +0.0207 | -0.0092 to +0.0472 |
+| 2.69B | Direct | 2.69B, shifted scales | 27/64 | -0.0245 | -0.0681 to +0.0134 |
+
+The two reasoning panels count complete pairs also solved by the teacher. Games require an exact final order. Independent tool tasks and reading controls allow 24 tokens per turn. GPU buffers and batched seconds cover the main reasoning and game run. A dash marks a pending result.
+
+| File | Teacher pairs /95 | Games /24 | Repeat /48 | Games /12 | Tools /120 | Read /24 | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 16 | 0 | – | – | 1 | 8 | 3,407.9 | 334.0 |
+| 2.69B, block scales | – | – | – | – | 2 | 0 | – | – |
+| 2.69B, row scales | – | – | – | – | 1 | 10 | – | – |
+| 2.69B, shifted scales | – | – | – | – | 2 | 5 | – | – |
 
 ### At which turn does the student lose the game?
 
@@ -9217,6 +9280,7 @@ Each game has three buttons with a fixed one-to-one mapping to three lamps. It t
 | Main | Cut, full residual | 24 | 24 | 24 | 24 | – | 0 |
 | Main | 2.69B, matched error | 24 | 24 | 23 | 23 | 1 | 1 |
 | Main | 2.69B, local only | 24 | 24 | 23 | 23 | 0 | 0 |
+| Main | 2.69B, rotated error | 24 | 24 | 24 | 24 | 0 | 0 |
 | Repeat | 120B teacher | 12 | 12 | 12 | 12 | – | 12 |
 | Repeat | Intact | 12 | 12 | 12 | 12 | – | 10 |
 | Repeat | Cut | 12 | 12 | 10 | 10 | – | 0 |
@@ -9231,6 +9295,7 @@ The prompt asks for three letters together. Strict wins remain the official meas
 |---|---|---:|---:|---:|---:|---:|---:|
 | Main | 2.69B, matched error | 24 | 1 | 17 | 11 | 10 | 6 |
 | Main | 2.69B, local only | 24 | 0 | 16 | 9 | 9 | 7 |
+| Main | 2.69B, rotated error | 24 | 0 | 17 | 7 | 7 | 10 |
 
 ### Can training on missing parcel assignments improve interactive play?
 

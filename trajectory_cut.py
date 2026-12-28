@@ -495,7 +495,7 @@ def teacher_counts(teacher, control, matched):
     ]
 
 
-def retention():
+def retention(*, scales=False):
     import layer_reserve as z
     import work_repeat as r
 
@@ -514,25 +514,32 @@ def retention():
         teacher = get("teacher")[:3]
         for n, size in WIDTHS.items():
             match, local, rotate = keys(n)
+            controls = (local, rotate, z.t.BASE, z.t.INTACT)
+            if scales:
+                import packed_gain
+
+                match, single, shifted = packed_gain.keys(n)
+                controls = (local, single, shifted)
             if not done(match).is_file():
                 continue
             edited = get(match)
-            for control in (local, rotate, z.t.BASE, z.t.INTACT):
+            for control in controls:
                 if done(control).is_file():
                     rows.append(
                         row(
                             label,
-                            size,
+                            z.FILES[match] if scales else size,
                             z.FILES[control],
                             *teacher_counts(teacher, get(control), edited),
                         )
                     )
     if not rows:
         return []
+    subject = "block scale fit" if scales else "matched cut"
     return [
-        "For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.",
+        f"For each panel consider only the pairs and games solved by the 120B teacher. Compare the {subject} with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.",
         "",
-        "| Panel | Matched cut | Reference | Pairs gained | Lost | Net | Interval | Games gained | Lost |",
+        f"| Panel | {subject.capitalize()} | Reference | Pairs gained | Lost | Net | Interval | Games gained | Lost |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
