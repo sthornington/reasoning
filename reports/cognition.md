@@ -11626,6 +11626,7 @@ Kept and Missed refer to the same teacher successes. Gained and Lost compare the
 | 2.69B, Restore search layers | 47 | 22 | 21 | 10 | 15 | 2 | 3,407.9 | 72.2 |
 | 2.69B, Restore quiet layers | 48 | 21 | 20 | 11 | 13 | 1 | 3,407.9 | 67.7 |
 | 2.69B, Reverse search layers | 50 | 22 | 21 | 10 | 15 | 2 | 3,407.9 | 72.9 |
+| 2.69B, Continue after verb | 43 | 18 | 17 | 14 | 11 | 2 | 3,407.9 | 64.8 |
 
 Charged tokens sum the output budget used on all 64 questions, including any inserted closing tokens. Closed means the student ended its own work field. Early means it stopped without closing. Limit means work reached the 741-token cap. Both early stops and capped responses receive a forced close and up to 24 final tokens. Finished includes completed wrong answers. The teacher uses its native stopping rule and a different tokenizer.
 
@@ -11648,6 +11649,7 @@ Charged tokens sum the output budget used on all 64 questions, including any ins
 | 2.69B, Restore search layers | 29001 | 45 | 0 | 19 | 64 |
 | 2.69B, Restore quiet layers | 30367 | 41 | 0 | 23 | 64 |
 | 2.69B, Reverse search layers | 31396 | 38 | 0 | 26 | 64 |
+| 2.69B, Continue after verb | 31565 | 38 | 0 | 26 | 64 |
 
 | File | Skill | Teacher /8 | Solved /8 | Kept | Lost |
 |---|---|---:|---:|---:|---:|
@@ -11719,6 +11721,10 @@ Charged tokens sum the output budget used on all 64 questions, including any ins
 | 2.69B, Reverse search layers | order | 8 | 2 | 2 | 1 |
 | 2.69B, Reverse search layers | grid | 8 | 7 | 7 | 1 |
 | 2.69B, Reverse search layers | evidence | 8 | 8 | 8 | 0 |
+| 2.69B, Continue after verb | balance | 7 | 4 | 3 | 0 |
+| 2.69B, Continue after verb | order | 8 | 2 | 2 | 1 |
+| 2.69B, Continue after verb | grid | 8 | 7 | 7 | 1 |
+| 2.69B, Continue after verb | evidence | 8 | 5 | 5 | 0 |
 
 These counts track only 120B successes. Original counts matches with the intact 3.22B student. Cut losses are those the local cut missed. Recovered counts cut losses regained by the edit. New counts gains over both the intact student and cut. Still missing counts all original matches absent from the final file. Beyond original counts every final match the intact student missed. Net compares the final file with its cut. The descriptive interval uses paired bootstrap probabilities within each skill on the teacher successes.
 
@@ -11739,6 +11745,7 @@ These counts track only 120B successes. Original counts matches with the intact 
 | 2.69B, Restore search layers | 26 | 19 | 13 | 2 | 7 | 2 | 13 | +8 to +18 |
 | 2.69B, Restore quiet layers | 26 | 19 | 11 | 2 | 8 | 2 | 12 | +7 to +17 |
 | 2.69B, Reverse search layers | 26 | 19 | 13 | 2 | 7 | 2 | 13 | +8 to +18 |
+| 2.69B, Continue after verb | 26 | 19 | 11 | 0 | 9 | 0 | 9 | +3 to +15 |
 
 The direct comparison counts only pairs solved by the teacher. Both counts successes shared by both edits. Shared gains were missed by the cut, and shared losses were solved by the cut. Net and its descriptive paired interval compare the selected edit with the quiet edit.
 
@@ -11777,6 +11784,8 @@ The last table separates the teacher successes by whether an edit reduced the sq
 | 2.69B, Restore quiet layers | Equal or higher | 18 | 7/12 | 0/6 |
 | 2.69B, Reverse search layers | Lower | 12 | 7/9 | 1/3 |
 | 2.69B, Reverse search layers | Equal or higher | 19 | 8/14 | 1/5 |
+| 2.69B, Continue after verb | Lower | 13 | 7/11 | 1/2 |
+| 2.69B, Continue after verb | Equal or higher | 18 | 4/12 | 1/6 |
 
 ### Does the activation exchange rule transfer to separately trained students?
 
@@ -12341,6 +12350,119 @@ Right and Wrong count valid web calls to the target month or another available m
 | 2.69B, Restore search layers | 144 | 24 | 0 | 4 | 2 | 0 | 0 | 18 | 0 | 0 | 0 |
 | 2.69B, Restore quiet layers | 144 | 24 | 0 | 4 | 0 | 0 | 0 | 20 | 0 | 0 | 0 |
 | 2.69B, Reverse search layers | 144 | 19 | 0 | 17 | 2 | 0 | 0 | 0 | 0 | 5 | 0 |
+| 2.69B, Continue after verb | 144 | 19 | 0 | 17 | 2 | 0 | 0 | 0 | 0 | 5 | 0 |
+
+### Does refitting make the model stop before giving the month?
+
+The [continuation test](ACTIVATIONS.md#does-refitting-make-the-model-stop-before-giving-the-month) uses two copies of the same card question. One prompt ends after the web verb. The other ends after the correct month. Only the activation probe receives these prefixes. The deployed model must generate its entire command. The files contain 2,692,905,984 parameters and 1,572,387,744 bytes each.
+
+Measure the best continuation logit minus the end logit. Verb and Month give the changes in this margin after each prefix. Score subtracts any positive Month change from the Verb change. Choose one layer per depth range and a quiet control on the training catalog. Repeat tests different names and months. Last changes only the last prompt position on Repeat.
+
+| Group | Layer | Verb | Month | Score | Repeat verb | Repeat month | Repeat score | Last verb | Last month | Last score |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Selected | 2 | +0.773 | +0.443 | +0.331 | +0.560 | +0.211 | +0.349 | +0.073 | +0.005 | +0.068 |
+| Selected | 7 | +0.633 | +0.010 | +0.622 | +0.419 | +0.266 | +0.154 | -0.031 | +0.000 | -0.031 |
+| Selected | 15 | +1.339 | +0.169 | +1.169 | +1.115 | +0.049 | +1.065 | +0.341 | +0.128 | +0.214 |
+| Selected | 19 | +0.404 | -0.112 | +0.404 | +0.286 | +0.016 | +0.271 | +0.349 | +0.018 | +0.331 |
+| Quiet | 3 | +0.073 | -0.206 | +0.073 | +0.070 | -0.109 | +0.070 | +0.016 | -0.005 | +0.016 |
+| Quiet | 11 | -0.013 | -0.102 | -0.013 | +0.177 | +0.078 | +0.099 | -0.055 | +0.023 | -0.078 |
+| Quiet | 13 | +0.208 | -0.143 | +0.208 | +0.122 | +0.034 | +0.089 | +0.268 | +0.049 | +0.219 |
+| Quiet | 23 | -0.003 | -0.013 | -0.003 | +0.026 | +0.034 | -0.008 | +0.073 | +0.094 | -0.021 |
+
+The reverse edit starts from the unfitted model and copies the same layers from the fitted model. Other changes start from the fitted model. Space counts the required separator after the verb. Stop counts responses that stop after the supplied month. Both requires those two choices on the same question. Premise error measures the internal response on 32 reasoning pairs. Each file must reproduce its activation intervention after reload.
+
+| File | Layers | Verb | Month | Score | Continue /24 | Space /24 | Stop /24 | Both /24 | Premise error |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, Individual energy | – | +0.000 | +0.000 | +0.000 | 3 | 3 | 24 | 3 | 1.38126 |
+| 2.69B, Individual energy without refit | – | +0.000 | +0.000 | +0.000 | 24 | 24 | 24 | 24 | 1.36456 |
+| 2.69B, Continue after verb | 2, 7, 15, 19 | +2.404 | +0.596 | +1.807 | 24 | 24 | 24 | 24 | 1.34605 |
+| 2.69B, Quiet continuation control | 3, 11, 13, 23 | +0.422 | +0.143 | +0.279 | 5 | 5 | 24 | 5 | 1.41984 |
+| 2.69B, Reverse continuation | 2, 7, 15, 19 | -2.698 | -0.836 | -2.698 | 18 | 18 | 24 | 18 | 1.42134 |
+| 2.69B, Strongest continuation layer | 15 | +1.115 | +0.049 | +1.065 | 14 | 14 | 24 | 14 | 1.36248 |
+
+The first action replay checks agreement on the parsed action, argument and length. The other counts use the same 24 missing measurements. Expected space counts the probe predictions and Actual space counts deployed responses with the original two verb tokens followed by the separator. Shared counts questions satisfying both.
+
+| File | Agreement /144 | Verb tokens | Expected space | Actual space | Shared | Correct month | Completed search |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, Individual energy | 144 | 24 | 3 | 0 | 0 | 0 | 0 |
+| 2.69B, Individual energy without refit | 144 | 24 | 24 | 24 | 24 | 20 | 15 |
+| 2.69B, Continue after verb | 144 | 19 | 24 | 19 | 19 | 17 | 11 |
+
+All 72 searches in the first catalog need a database lookup first. The independent catalog has 120 searches, including 72 needing the database and 48 needing the web first. Both include 24 reading controls. First call counts correct initial requests. Kept counts teacher searches completed by the student at the same budget.
+
+| Tokens | File | First call /72 | Done /72 | Kept | Read /24 | First call /120 | Done /120 | Kept | Read /24 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 54 | 27 | 27 | 18 | 29 | 20 | 20 | 15 |
+| 24 | Intact | 0 | 0 | 0 | 16 | 37 | 28 | 10 | 20 |
+| 24 | 2.69B, Individual energy | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 15 |
+| 24 | 2.69B, Individual energy without refit | 0 | 0 | 0 | 11 | 20 | 15 | 12 | 17 |
+| 24 | 2.69B, Restore search layers | 0 | 0 | 0 | 17 | 6 | 4 | 1 | 15 |
+| 24 | 2.69B, Restore quiet layers | 0 | 0 | 0 | 17 | 4 | 2 | 1 | 15 |
+| 24 | 2.69B, Reverse search layers | 0 | 0 | 0 | 11 | 17 | 13 | 10 | 17 |
+| 24 | 2.69B, Continue after verb | 0 | 0 | 0 | 17 | 17 | 11 | 9 | 16 |
+| 24 | 2.69B, Quiet continuation control | 0 | 0 | 0 | 16 | 4 | 2 | 1 | 16 |
+| 24 | 2.69B, Reverse continuation | 0 | 0 | 0 | 12 | 14 | 10 | 8 | 16 |
+| 24 | 2.69B, Strongest continuation layer | 0 | 0 | 0 | 17 | 9 | 5 | 4 | 16 |
+| 768 | 120B teacher | 71 | 71 | 71 | 24 | 117 | 117 | 117 | 24 |
+
+The 32-pair reasoning test counts the teacher's 31 successes. Gains and losses compare the fitted individual ranking to the named file. Descriptive intervals resample pairs within skill.
+
+| File | Fit kept | File kept | Both | Gained | Lost | Net | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, Individual energy | 21 | 21 | 21 | 0 | 0 | 0 | +0 to +0 |
+| 2.69B, Individual energy without refit | 21 | 17 | 17 | 0 | 4 | -4 | -8 to -1 |
+| 2.69B, Continue after verb | 21 | 17 | 17 | 0 | 4 | -4 | -8 to -1 |
+
+On the larger catalog, Right counts correct first calls. Done requires completing a search correctly with the shortest valid sequence of calls. Reading supplies the evidence.
+
+| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 23 | 8 | 2 | 87 | 0 | 29 | 20 | 5 | 15 |
+| 24 | 2.69B, Individual energy | 0 | 0 | 65 | 55 | 0 | 0 | 0 | 0 | 15 |
+| 24 | 2.69B, Individual energy without refit | 46 | 0 | 74 | 0 | 0 | 20 | 15 | 5 | 17 |
+| 24 | 2.69B, Continue after verb | 30 | 0 | 83 | 7 | 0 | 17 | 11 | 3 | 16 |
+| 24 | 2.69B, Quiet continuation control | 4 | 0 | 63 | 53 | 0 | 4 | 2 | 0 | 16 |
+| 24 | 2.69B, Reverse continuation | 20 | 0 | 72 | 28 | 0 | 14 | 10 | 2 | 16 |
+| 24 | 2.69B, Strongest continuation layer | 12 | 0 | 70 | 38 | 0 | 9 | 5 | 1 | 16 |
+| 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
+
+Reference counts teacher successes. Gains and losses are measured against the fitted file on these same successes. All lost also counts losses on teacher misses.
+
+| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, Individual energy | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Individual energy | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Individual energy | Complete searches | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Individual energy | Reading | 15 | 15 | 12 | 3 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Individual energy without refit | Correct month, no observation | 17 | 20 | 15 | 2 | 15 | 0 | 0 |
+| Tools 24 | 2.69B, Individual energy without refit | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Individual energy without refit | Complete searches | 20 | 15 | 12 | 8 | 12 | 0 | 0 |
+| Tools 24 | 2.69B, Individual energy without refit | Reading | 15 | 17 | 15 | 0 | 3 | 0 | 1 |
+| Tools 24 | 2.69B, Continue after verb | Correct month, no observation | 17 | 17 | 13 | 4 | 13 | 0 | 0 |
+| Tools 24 | 2.69B, Continue after verb | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Continue after verb | Complete searches | 20 | 11 | 9 | 11 | 9 | 0 | 0 |
+| Tools 24 | 2.69B, Continue after verb | Reading | 15 | 16 | 13 | 2 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, Quiet continuation control | Correct month, no observation | 17 | 4 | 1 | 16 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, Quiet continuation control | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Quiet continuation control | Complete searches | 20 | 2 | 1 | 19 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, Quiet continuation control | Reading | 15 | 16 | 13 | 2 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, Reverse continuation | Correct month, no observation | 17 | 14 | 9 | 8 | 9 | 0 | 0 |
+| Tools 24 | 2.69B, Reverse continuation | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Reverse continuation | Complete searches | 20 | 10 | 8 | 12 | 8 | 0 | 0 |
+| Tools 24 | 2.69B, Reverse continuation | Reading | 15 | 16 | 14 | 1 | 2 | 0 | 1 |
+| Tools 24 | 2.69B, Strongest continuation layer | Correct month, no observation | 17 | 9 | 6 | 11 | 6 | 0 | 0 |
+| Tools 24 | 2.69B, Strongest continuation layer | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Strongest continuation layer | Complete searches | 20 | 5 | 4 | 16 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, Strongest continuation layer | Reading | 15 | 16 | 13 | 2 | 1 | 0 | 0 |
+
+| Panel | File | Runtime buffers MiB | Total batch seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.69B, Individual energy | 3,407.9 | 5.5 |
+| Tools 24 | 2.69B, Individual energy without refit | 3,407.9 | 6.1 |
+| Tools 24 | 2.69B, Continue after verb | 3,407.9 | 5.8 |
+| Tools 24 | 2.69B, Quiet continuation control | 3,407.9 | 5.9 |
+| Tools 24 | 2.69B, Reverse continuation | 3,407.9 | 6.0 |
+| Tools 24 | 2.69B, Strongest continuation layer | 3,407.9 | 6.1 |
 
 ### Does the projection repair transfer to separate students?
 

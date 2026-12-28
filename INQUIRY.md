@@ -282,6 +282,29 @@ Of the four searches the selected edit completed, two were on the 24 missing obs
 
 Relative to the unfitted file, the four fitted layers gained six reasoning matches and lost two. The interval for the net gain of four runs from −1 to +9 pairs. The file retained 13 of the 15 successful searches and all 17 successful readings. It lost three teacher reasoning matches relative to the full fit and gained three others. These results warrant a broader comparison of the same files.
 
+### Could we fix an early stop by changing a different set of layers?
+
+**Targeting the point where the command broke restored 19 of 24 valid web calls.** The [stopping experiment](reports/cognition.md#does-refitting-make-the-model-stop-before-giving-the-month) held every question fixed and varied how much of the command was supplied to the activation probe. The model should continue after the verb and stop after the date. It received no command prefix during deployment tests.
+
+The training catalog selected layers 2, 7, 15 and 19. All four beat their matched controls on the second catalog's internal score. The strongest individual layer on both catalogs was 15. Replacing only its output projection changed the 2.69B model from zero to 12 valid calls, nine to the right month. The earlier scan at the start of the command selected four entirely different layers.
+
+| 2.69B file | Probe chose space and stopped correctly /24 | Valid web calls /24 | Correct month /24 | Complete searches /24 | Teacher searches kept /20 | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Fully fitted | 3 | 0 | 0 | 0 | 0 | 15 |
+| Restore four quiet layers | 5 | 4 | 4 | 2 | 1 | 16 |
+| Restore layer 15 | 14 | 12 | 9 | 5 | 4 | 16 |
+| Restore four selected layers | 24 | 19 | 17 | 11 | 9 | 16 |
+| Unfitted | 24 | 24 | 20 | 15 | 12 | 17 |
+| Fit only the four selected layers | 18 | 18 | 14 | 10 | 8 | 16 |
+
+The probe tests two decisions with the correct prefix supplied. During free generation the selected edit answered immediately in five cases. This explains why a perfect probe score still left five missing calls. In the reverse direction, putting the same four fitted projections into the unfitted file reduced valid calls from 24 to 18.
+
+**The repair lost four reasoning matches.** The deployed file retained 17 of the fully fitted model's 21 teacher matches, with no new matches. It lost one balance pair, two ordering pairs and one supplied-evidence pair. The descriptive paired interval runs from one to eight fewer matches. The final hidden-state error improved from 1.38126 to 1.34605 even as the reasoning score fell. The file used 3,407.9 MiB of reported buffers and took 64.8 seconds for 64 questions. We can locate and influence this stopping decision, but the edit failed the reasoning requirement.
+
+**The benefit depends on which tool the question needs.** The selected edit completed 11 of 120 searches in the independent catalog, all in the 24 cases where the correct card was supplied and the measurement was absent. It kept nine of the teacher's 20 successes. In the other catalog every one of the 72 searches requires a database lookup first. The intact student, the fully fitted model and the selected edit made zero correct first calls there at 24 tokens. The teacher completed 27. Fixing how the model writes a web command still leaves the database decision unresolved.
+
+On the independent catalog's 72 database-first cases, the selected edit began 54 responses with a verdict, 11 with a web command and a month, and seven with the web verb alone. None began with the database verb. The [replay](reports/cognition.md#why-did-a-predicted-web-start-fail-to-produce-a-valid-command) matched all 144 recorded first actions. A future repair must change the choice of tool in these cases while protecting the ability to finish a web request when the card is present.
+
 ### Does individual ranking help on the broader reasoning test?
 
 **The new 2.69B file kept 40 of 95 teacher successes.** On this [112-pair test](reports/cognition.md#how-much-did-channel-selection-and-refitting-each-contribute) it gained 27 teacher matches over the block cut and lost three. The net gain was 24 pairs, with a descriptive 95% paired interval from +15 to +33. Against the earlier block refit it gained 26 and lost five. Against the intact parent it gained four and lost 23.
