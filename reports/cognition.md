@@ -12744,13 +12744,176 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|
 | 24 | 120B teacher | logic | 48 | 19 | 2 | 5 | 2 | 0 | 12 |
 | 24 | 120B teacher | riddle | 48 | 4 | 0 | 0 | 3 | 0 | 3 |
+| 24 | Intact | logic | 48 | 15 | 0 | 4 | 0 | 0 | 16 |
+| 24 | Intact | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Four fitted projections | logic | 48 | 19 | 0 | 8 | 0 | 0 | 20 |
+| 24 | Four fitted projections | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Selected sites | logic | 48 | 20 | 0 | 0 | 17 | 0 | 10 |
+| 24 | Selected sites | riddle | 48 | 2 | 0 | 0 | 1 | 0 | 0 |
+| 24 | Quiet sites | logic | 48 | 17 | 0 | 0 | 12 | 0 | 9 |
+| 24 | Quiet sites | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Reversed teaching | logic | 48 | 18 | 0 | 1 | 13 | 0 | 12 |
+| 24 | Reversed teaching | riddle | 48 | 1 | 0 | 0 | 1 | 0 | 3 |
+| 24 | Rank four interaction | logic | 48 | 19 | 0 | 0 | 15 | 0 | 10 |
+| 24 | Rank four interaction | riddle | 48 | 2 | 0 | 0 | 1 | 0 | 0 |
+| 24 | Rank four complement | logic | 48 | 20 | 0 | 9 | 0 | 0 | 20 |
+| 24 | Rank four complement | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four SVD | logic | 48 | 20 | 0 | 0 | 17 | 0 | 10 |
+| 24 | Rank four SVD | riddle | 48 | 2 | 0 | 0 | 1 | 0 | 0 |
+| 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
+| 24 | Gate for one | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Gate for three | logic | 48 | 8 | 0 | 2 | 0 | 0 | 20 |
+| 24 | Gate for three | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Sum of gates | logic | 48 | 10 | 0 | 0 | 4 | 0 | 4 |
+| 24 | Sum of gates | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Remove 24 channels | logic | 48 | 19 | 0 | 8 | 0 | 0 | 20 |
+| 24 | Remove 24 channels | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Re-encode one block | logic | 48 | 19 | 0 | 8 | 0 | 0 | 20 |
+| 24 | Re-encode one block | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | logic | 46 | 46 | 22 | 22 | 22 | 10 | 0 |
 | 768 | 120B teacher | riddle | 46 | 46 | 23 | 22 | 22 | 11 | 0 |
+| 768 | Intact | logic | 48 | 23 | 1 | 9 | 2 | 0 | 11 |
+| 768 | Intact | riddle | 48 | 35 | 14 | 13 | 13 | 3 | 8 |
+| 768 | Four fitted projections | logic | 48 | 12 | 0 | 4 | 1 | 0 | 11 |
+| 768 | Four fitted projections | riddle | 48 | 21 | 3 | 6 | 4 | 0 | 7 |
+
+Kept and missed refer to that budget's teacher successes. Gains and losses compare the student with the four-projection recipient on those same successes.
+
+| Tokens | File | Skill | Teacher answers | Kept | Missed | Gained | Lost | Teacher groups | Kept | Missed | Gained | Lost |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Intact | logic | 19 | 11 | 8 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Four fitted projections | logic | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Four fitted projections | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Selected sites | logic | 19 | 9 | 10 | 4 | 7 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Selected sites | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Quiet sites | logic | 19 | 9 | 10 | 4 | 7 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Quiet sites | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Reversed teaching | logic | 19 | 10 | 9 | 4 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Reversed teaching | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four interaction | logic | 19 | 9 | 10 | 4 | 7 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four interaction | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four complement | logic | 19 | 13 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four complement | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four SVD | logic | 19 | 9 | 10 | 4 | 7 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank four SVD | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Gate for one | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Gate for three | logic | 19 | 5 | 14 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Gate for three | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Sum of gates | logic | 19 | 4 | 15 | 3 | 11 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Sum of gates | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Remove 24 channels | logic | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Remove 24 channels | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Re-encode one block | logic | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Re-encode one block | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | Intact | logic | 46 | 22 | 24 | 11 | 1 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Intact | riddle | 46 | 33 | 13 | 14 | 2 | 11 | 3 | 8 | 3 | 0 |
+| 768 | Four fitted projections | logic | 46 | 12 | 34 | 0 | 0 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Four fitted projections | riddle | 46 | 21 | 25 | 0 | 0 | 11 | 0 | 11 | 0 | 0 |
+
+### Does each rule edit outperform its controls on the same teacher successes?
+
+Gains count teacher successes kept only by the edit. Losses count those kept only by the control. The last five columns concern whole families where the teacher solved all four versions. Both requires both students to solve all four. The [paired sign test](ACTIVATIONS.md#how-will-we-compare-each-edit-with-its-controls) uses only families gained or lost. The two-sided probabilities are unadjusted for multiple comparisons. A dash means no discordant families. Agreement can include shared failures.
+
+| Tokens | Edit | Control | Task | Answers gained | Answers lost | Teacher families | Both | Gained | Lost | Exact p |
+|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Selected sites | Four fitted projections | logic | 4 | 7 | 0 | 0 | 0 | 0 | – |
+| 24 | Selected sites | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Selected sites | Quiet sites | logic | 1 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Selected sites | Quiet sites | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Selected sites | Reversed teaching | logic | 1 | 2 | 0 | 0 | 0 | 0 | – |
+| 24 | Selected sites | Reversed teaching | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Gate for one | Four fitted projections | logic | 1 | 6 | 0 | 0 | 0 | 0 | – |
+| 24 | Gate for one | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Gate for one | Gate for three | logic | 4 | 2 | 0 | 0 | 0 | 0 | – |
+| 24 | Gate for one | Gate for three | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Gate for one | Sum of gates | logic | 5 | 2 | 0 | 0 | 0 | 0 | – |
+| 24 | Gate for one | Sum of gates | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Gate for one | Remove 24 channels | logic | 1 | 6 | 0 | 0 | 0 | 0 | – |
+| 24 | Gate for one | Remove 24 channels | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Gate for one | Re-encode one block | logic | 1 | 6 | 0 | 0 | 0 | 0 | – |
+| 24 | Gate for one | Re-encode one block | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank four interaction | Four fitted projections | logic | 4 | 7 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank four interaction | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank four interaction | Selected sites | logic | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank four interaction | Selected sites | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank four interaction | Rank four complement | logic | 3 | 7 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank four interaction | Rank four complement | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank four interaction | Rank four SVD | logic | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank four interaction | Rank four SVD | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 
 | Budget | File | Generated tokens | Batched seconds | Student buffers MiB |
 |---:|---|---:|---:|---:|
 | 24 | 120B teacher | 259 | 8.8 | – |
+| 24 | Intact | 259 | 1.6 | 3,689.8 |
+| 24 | Four fitted projections | 243 | 1.4 | 3,407.9 |
+| 24 | Selected sites | 260 | 1.4 | 3,408.4 |
+| 24 | Quiet sites | 249 | 1.4 | 3,408.4 |
+| 24 | Reversed teaching | 260 | 1.4 | 3,408.4 |
+| 24 | Rank four interaction | 260 | 1.4 | 3,408.2 |
+| 24 | Rank four complement | 262 | 1.5 | 3,408.2 |
+| 24 | Rank four SVD | 259 | 1.4 | 3,408.2 |
+| 24 | Gate for one | 237 | 1.4 | 3,407.9 |
+| 24 | Gate for three | 241 | 1.4 | 3,407.9 |
+| 24 | Sum of gates | 233 | 1.4 | 3,407.9 |
+| 24 | Remove 24 channels | 242 | 1.4 | 3,407.9 |
+| 24 | Re-encode one block | 243 | 1.4 | 3,407.9 |
 | 768 | 120B teacher | 44508 | 472.4 | – |
+| 768 | Intact | 60712 | 150.5 | 3,689.8 |
+| 768 | Four fitted projections | 66408 | 119.2 | 3,407.9 |
+
+### Does changing the instruction change both answers correctly?
+
+These exploratory counts use actual answers on 24 pairs with fixed clues per task. Reversed gives both answers in the wrong order. Shortcut repeats the maximum-count name or the letters in clue order. Opposite repeats the other candidate. Same other repeats a different answer. Changed other gives two different answers including at least one outside the pair. Missing includes an absent or unfinished response. Those counts partition the 24 pairs. The last column separately counts families with one identical nonempty answer across all four versions.
+
+| Tokens | File | Task | Both right | Reversed | Shortcut | Opposite | Same other | Changed other | Missing | Constant /12 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | logic | 2 | 0 | 11 | 0 | 6 | 5 | 0 | 1 |
+| 24 | 120B teacher | riddle | 0 | 0 | 1 | 2 | 6 | 15 | 0 | 0 |
+| 24 | Intact | logic | 0 | 0 | 15 | 0 | 8 | 1 | 0 | 0 |
+| 24 | Intact | riddle | 0 | 0 | 0 | 0 | 14 | 10 | 0 | 3 |
+| 24 | Four fitted projections | logic | 0 | 0 | 19 | 0 | 3 | 2 | 0 | 0 |
+| 24 | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
+| 24 | Selected sites | logic | 0 | 0 | 9 | 9 | 3 | 3 | 0 | 8 |
+| 24 | Selected sites | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Quiet sites | logic | 0 | 0 | 9 | 6 | 7 | 2 | 0 | 7 |
+| 24 | Quiet sites | riddle | 0 | 0 | 0 | 0 | 5 | 19 | 0 | 1 |
+| 24 | Reversed teaching | logic | 0 | 0 | 12 | 6 | 5 | 1 | 0 | 7 |
+| 24 | Reversed teaching | riddle | 0 | 1 | 0 | 0 | 3 | 20 | 0 | 0 |
+| 24 | Rank four interaction | logic | 0 | 0 | 9 | 8 | 4 | 3 | 0 | 7 |
+| 24 | Rank four interaction | riddle | 0 | 0 | 0 | 0 | 5 | 19 | 0 | 1 |
+| 24 | Rank four complement | logic | 0 | 0 | 20 | 0 | 3 | 1 | 0 | 0 |
+| 24 | Rank four complement | riddle | 0 | 0 | 0 | 0 | 3 | 21 | 0 | 0 |
+| 24 | Rank four SVD | logic | 0 | 0 | 9 | 9 | 3 | 3 | 0 | 8 |
+| 24 | Rank four SVD | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
+| 24 | Gate for one | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
+| 24 | Gate for three | logic | 0 | 1 | 7 | 0 | 2 | 14 | 0 | 0 |
+| 24 | Gate for three | riddle | 0 | 0 | 0 | 0 | 9 | 15 | 0 | 2 |
+| 24 | Sum of gates | logic | 0 | 0 | 4 | 5 | 12 | 3 | 0 | 6 |
+| 24 | Sum of gates | riddle | 0 | 0 | 0 | 0 | 9 | 15 | 0 | 2 |
+| 24 | Remove 24 channels | logic | 0 | 0 | 19 | 0 | 3 | 2 | 0 | 0 |
+| 24 | Remove 24 channels | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
+| 24 | Re-encode one block | logic | 0 | 0 | 19 | 0 | 3 | 2 | 0 | 0 |
+| 24 | Re-encode one block | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
+| 768 | 120B teacher | logic | 22 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 768 | 120B teacher | riddle | 23 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 768 | Intact | logic | 1 | 0 | 11 | 0 | 0 | 12 | 0 | 0 |
+| 768 | Intact | riddle | 14 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
+| 768 | Four fitted projections | logic | 0 | 1 | 4 | 0 | 3 | 16 | 0 | 0 |
+| 768 | Four fitted projections | riddle | 3 | 0 | 7 | 0 | 2 | 12 | 0 | 0 |
+
+The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.
+
+| File | Task | Tokens used | Unfinished | Native | Closed | Limit | Early |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | logic | 32571 | 2 | 46/48 | – | – | – |
+| 120B teacher | riddle | 11937 | 2 | 46/48 | – | – | – |
+| Intact | logic | 35829 | 0 | – | – | 23/48 | – |
+| Intact | riddle | 24883 | 0 | – | 27/32 | 8/16 | – |
+| Four fitted projections | logic | 35727 | 0 | – | 0/1 | 12/47 | – |
+| Four fitted projections | riddle | 30681 | 0 | – | 8/12 | 13/36 | – |
 
 ### Can a direct answer recover what the teacher solved with deliberation?
 
@@ -12764,6 +12927,58 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | 120B teacher | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | – | – |
 | 120B teacher | riddle | Answers | 46 | 4 | 42 | 0 | 4 | 42 | 0 | – | – |
 | 120B teacher | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | – | – |
+| Intact | logic | Answers | 46 | 15 | 31 | 0 | 11 | 28 | 4 | 1 | 4 |
+| Intact | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Intact | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Intact | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Four fitted projections | logic | Answers | 46 | 19 | 27 | 0 | 12 | 28 | 7 | 0 | 0 |
+| Four fitted projections | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Four fitted projections | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Four fitted projections | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Selected sites | logic | Answers | 46 | 19 | 27 | 1 | 9 | 28 | 10 | 6 | 3 |
+| Selected sites | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Selected sites | riddle | Answers | 46 | 2 | 44 | 0 | 0 | 42 | 2 | 2 | 0 |
+| Selected sites | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Quiet sites | logic | Answers | 46 | 15 | 31 | 2 | 8 | 28 | 7 | 4 | 4 |
+| Quiet sites | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Quiet sites | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Quiet sites | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Reversed teaching | logic | Answers | 46 | 16 | 30 | 2 | 9 | 28 | 7 | 4 | 4 |
+| Reversed teaching | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Reversed teaching | riddle | Answers | 46 | 1 | 45 | 0 | 0 | 42 | 1 | 1 | 0 |
+| Reversed teaching | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Rank four interaction | logic | Answers | 46 | 19 | 27 | 0 | 9 | 28 | 10 | 6 | 3 |
+| Rank four interaction | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Rank four interaction | riddle | Answers | 46 | 2 | 44 | 0 | 0 | 42 | 2 | 2 | 0 |
+| Rank four interaction | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Rank four complement | logic | Answers | 46 | 20 | 26 | 0 | 13 | 28 | 7 | 0 | 0 |
+| Rank four complement | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Rank four complement | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Rank four complement | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Rank four SVD | logic | Answers | 46 | 19 | 27 | 1 | 9 | 28 | 10 | 6 | 3 |
+| Rank four SVD | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Rank four SVD | riddle | Answers | 46 | 2 | 44 | 0 | 0 | 42 | 2 | 2 | 0 |
+| Rank four SVD | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Gate for one | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 6 | 1 |
+| Gate for one | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Gate for one | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Gate for one | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Gate for three | logic | Answers | 46 | 8 | 38 | 0 | 5 | 28 | 3 | 1 | 5 |
+| Gate for three | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Gate for three | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Gate for three | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Sum of gates | logic | Answers | 46 | 9 | 37 | 1 | 3 | 28 | 6 | 6 | 7 |
+| Sum of gates | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Sum of gates | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Sum of gates | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Remove 24 channels | logic | Answers | 46 | 19 | 27 | 0 | 12 | 28 | 7 | 0 | 0 |
+| Remove 24 channels | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Remove 24 channels | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Remove 24 channels | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Re-encode one block | logic | Answers | 46 | 19 | 27 | 0 | 12 | 28 | 7 | 0 | 0 |
+| Re-encode one block | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Re-encode one block | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Re-encode one block | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 
 ### Does the answer follow the requested rule or a shortcut?
 

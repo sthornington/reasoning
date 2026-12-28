@@ -418,6 +418,45 @@ Both modes solved 22 of the same questions. Deliberation gained 70 and lost one.
 
 The [rank-four edit](reports/cognition.md#can-four-directions-carry-the-rule-and-clue-interaction) uses 295,648 additional bytes, compared with 590,560 for its parent. The four directions selected using the interaction captured 99.01% to 99.95% of its squared magnitude on the training families across the four layers. The equal-size singular-value control already captured 97.54% to 99.92%. That small separation on training data leaves open whether the selection improves any answers.
 
+### Can the student answer both ways with the same clues?
+
+**The intact student answered 23 of 48 logic questions correctly, but got both versions right on just one of 24 instruction changes.** On eleven pairs it repeated the name satisfying three statements even when asked for one. On the remaining twelve it changed its answer but gave at least one name or response outside the two correct alternatives. The deliberating teacher solved both versions on 22 of 24 pairs.
+
+The intact 3.22B student [reached the reasoning cutoff](reports/cognition.md#does-changing-the-instruction-change-both-answers-correctly) on all 48 logic questions. Its controller set aside three transition tokens and 24 answer tokens from the 768-token budget. The 120B teacher finished 42 correct answers within the first 741 tokens and another four later. Token counts come from each model's tokenizer.
+
+Letter puzzles followed a different pattern. The intact student ended reasoning voluntarily on 32 questions and got 27 of them right. It solved eight of the 16 that reached the cutoff. Harder problems may take longer, so the difference cannot tell us how much extending the limit would help.
+
+| 768-token run | Logic /48 | Letters /48 | Teacher answers kept /92 | Both instructions right /48 | Whole families /24 | Generated tokens | Batched seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 46 | 46 | 92 | 45 | 21 | 44,508 | 472.4 |
+| Intact 3.22B | 23 | 35 | 55 | 15 | 3 | 60,712 | 150.5 |
+| Four projections, 2.69B | 12 | 21 | 33 | 3 | 0 | 66,408 | 119.2 |
+
+The 2.69B recipient lost 25 of the intact model's matches to the teacher and gained three. On letter puzzles it reached the reasoning cutoff 36 times, up from 16. The smaller file finished the batches faster despite using more tokens. Reported student buffers fell from 3,689.8 to 3,407.9 MiB. These are server allocations. Batched seconds exclude loading.
+
+### Did any weight edit recover complete rule families in direct mode?
+
+**No. All eleven edits scored zero of 24 complete families.** The teacher itself failed this test in direct mode. The teacher column below uses the [deliberating teacher's 92 successes](reports/cognition.md#can-a-direct-answer-recover-what-the-teacher-solved-with-deliberation). The gains and losses compare the same questions against the direct 2.69B recipient. A constant family gives the same nonempty name on all four versions.
+
+| Direct answer | Correct /96 | Teacher kept /92 | Gained | Lost | Both logic instructions /24 | Constant logic families /12 |
+|---|---:|---:|---:|---:|---:|---:|
+| Recipient | 19 | 19 | 0 | 0 | 0 | 0 |
+| Selected sites | 22 | 21 | 12 | 10 | 0 | 8 |
+| Quiet sites | 17 | 15 | 7 | 11 | 0 | 7 |
+| Reversed teaching | 19 | 17 | 8 | 10 | 0 | 7 |
+| Rank four interaction | 21 | 21 | 12 | 10 | 0 | 7 |
+| Rank four complement | 20 | 20 | 1 | 0 | 0 | 0 |
+| Rank four SVD | 22 | 21 | 12 | 10 | 0 | 8 |
+| Gate for one | 19 | 19 | 7 | 7 | 2 | 0 |
+| Gate for three | 8 | 8 | 1 | 12 | 0 | 0 |
+| Sum of gates | 10 | 9 | 8 | 18 | 0 | 6 |
+| Remove 24 channels | 19 | 19 | 0 | 0 | 0 | 0 |
+| Re-encode one block | 19 | 19 | 0 | 0 | 0 | 0 |
+
+The SVD projection and its rank-eight parent solved precisely the same 22 questions. They agreed on 92 of 96 answers, including many mistakes. The interaction projection solved 21 of those 22 and agreed with the parent on 82 answers. The discarded directions alone preserved all 19 of the recipient's correct answers and added one. None of these adapters solved both instructions with fixed clues even once, in either task.
+
+The conditional gate was the only edit to answer both logic instructions on any pair. It did so twice but exchanged seven correct answers for seven others. Its advantage on the earlier two-token comparison did not improve the total number of questions solved independently. The longer student runs test whether the edits change what happens during deliberation.
+
 ### What must the rule edits preserve?
 
 The [two search catalogs](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) expose different weaknesses before any rule edit. At 24 tokens per turn the intact 3.22B model and the 2.69B recipient both missed all 27 of the teacher's first-catalog searches. With the evidence supplied, the intact model kept 16 of 18 teacher reading successes and the recipient kept 11. This separates an existing search failure from a reading loss after compression.

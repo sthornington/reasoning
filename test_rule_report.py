@@ -97,6 +97,9 @@ class Report(unittest.TestCase):
             guess = [group[i | 1].answer for i in range(8)]
             self.assertEqual(results(guess, domain)["scores"], [4, 2, 0, 1, 0, 0, 2])
             self.assertEqual(results([""] * 8, domain)["scores"], [0] * 7)
+            self.assertEqual(results([""] * 8, domain)["constant"], 0)
+            self.assertEqual(results(["Same"] * 8, domain)["constant"], 1)
+            self.assertEqual(results(guess, domain)["constant"], 0)
         self.assertEqual(rep.retained({0, 1, 3}, {1, 2, 3}, {0, 1, 4}), [3, 2, 1, 1, 1])
 
     def test_bootstrap_keeps_switches_together(self):

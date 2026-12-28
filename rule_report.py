@@ -96,6 +96,7 @@ def pair_outcome(first, second, a, b):
 def scored(qs, data, hits, domain):
     wins = set()
     groups = set()
+    constant = 0
     pairs = dict.fromkeys(
         ("right", "reversed", "shortcut", "opposite", "other", "changed", "missing"), 0
     )
@@ -122,6 +123,8 @@ def scored(qs, data, hits, domain):
         wins.update(uid for uid, hit in zip(target, ok, strict=True) if hit)
         if all(ok):
             groups.add(target[0])
+        if len(set(guesses)) == 1 and guesses[0]:
+            constant += 1
         for pos in (0, 2):
             pairs[pair_outcome(*guesses[pos : pos + 2], *truth[pos : pos + 2])] += 1
         both += sum(ok[i] and ok[i + 1] for i in (0, 2))
@@ -136,6 +139,7 @@ def scored(qs, data, hits, domain):
         raise ValueError("Unaligned paired decisions")
     return {
         "patterns": list(pairs.values()),
+        "constant": constant,
         "hits": wins,
         "groups": groups,
         "scores": [answered, len(wins), both, other, stable, len(groups), shortcut],
@@ -280,7 +284,9 @@ def deployments():
                     raise ValueError("Wrong test count")
                 results[key][domain] = value
                 details.append(row(budget, label, domain, *value["scores"]))
-                patterns.append(row(budget, label, domain, *value["patterns"]))
+                patterns.append(
+                    row(budget, label, domain, *value["patterns"], value["constant"])
+                )
                 if source == r:
                     timing.append(row(label, domain, *duration(data, domain)))
             seconds = (
@@ -468,10 +474,10 @@ def report():
         lines += [
             "### Does changing the instruction change both answers correctly?",
             "",
-            "These exploratory counts use the actual answers on 24 pairs with fixed clues per task. Reversed gives both answers in the wrong order. Shortcut repeats the maximum-count name or the letters in clue order. Opposite repeats the other candidate. Same other repeats a different answer. Changed other gives two different answers including at least one outside the pair. Missing includes an absent or unfinished response. The counts partition the 24 pairs.",
+            "These exploratory counts use actual answers on 24 pairs with fixed clues per task. Reversed gives both answers in the wrong order. Shortcut repeats the maximum-count name or the letters in clue order. Opposite repeats the other candidate. Same other repeats a different answer. Changed other gives two different answers including at least one outside the pair. Missing includes an absent or unfinished response. Those counts partition the 24 pairs. The last column separately counts families with one identical nonempty answer across all four versions.",
             "",
-            "| Tokens | File | Task | Both right | Reversed | Shortcut | Opposite | Same other | Changed other | Missing |",
-            "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            "| Tokens | File | Task | Both right | Reversed | Shortcut | Opposite | Same other | Changed other | Missing | Constant /12 |",
+            "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
             *patterns,
             "",
         ]
