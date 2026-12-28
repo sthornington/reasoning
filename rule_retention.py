@@ -87,16 +87,29 @@ def tool_results(actions=None):
                     )
 
 
-def reasoning():
-    for panel, bench in rec.ua.PANELS.items():
+def reasoning(resources=None):
+    import rule_fresh
+
+    for panel, bench in {**rec.ua.PANELS, "fresh": rule_fresh}.items():
         if not bench.marker(r.BASE).exists():
             continue
         teacher = rec.get(bench, panel, "teacher")
         base = rec.get(bench, panel, r.BASE)
         for k, name in NAMES.items():
+            if panel == "fresh" and k not in rule_fresh.FILES:
+                continue
             if not bench.marker(k).exists():
                 continue
             trial = base if k == r.BASE else rec.get(bench, panel, k)
+            if panel == "fresh" and resources is not None:
+                resources.append(
+                    row(
+                        name,
+                        f"{trial['tokens']:,}",
+                        f"{trial['seconds']:.1f}",
+                        f"{trial['buffers']:,.1f}",
+                    )
+                )
             for title, metric in [("Pairs", "pairs"), ("Games", "wins")]:
                 yield row(
                     panel.capitalize(),
@@ -119,7 +132,8 @@ def report():
     if not r.marker("teacher", "train").exists():
         return []
     actions = []
-    tools, unaided = list(tool_results(actions)), list(reasoning())
+    resources = []
+    tools, unaided = list(tool_results(actions)), list(reasoning(resources))
     cols = "Solved | Teacher | Recipient kept | File kept | Missed | Gained | Lost | All lost |"
     sep = "---:|---:|---:|---:|---:|---:|---:|---:|"
     if not tools and not unaided:
@@ -150,11 +164,20 @@ def report():
         ]
     if unaided:
         lines += [
-            "The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games. Repeat covers 56 pairs and 12 games. Each reasoning pair needs both answers. Game wins require a successful interactive episode. These are development comparisons on other tasks.",
+            "The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games. Repeat and [Fresh](ACTIVATIONS.md#do-the-generated-calculations-help-on-a-different-mix-of-problems) each cover 56 pairs and 12 games. Each reasoning pair needs both answers. Game wins require a successful interactive episode. These are development comparisons on other tasks.",
             "",
             "| Panel | File | Skill | " + cols,
             "|---|---|---|" + sep,
             *unaided,
+            "",
+        ]
+    if resources:
+        lines += [
+            "Fresh costs include server buffers and batched time including games, excluding loading. Tokens count the 112 individual questions.",
+            "",
+            "| File | Tokens | Seconds | MiB |",
+            "|---|---:|---:|---:|",
+            *resources,
             "",
         ]
     return lines

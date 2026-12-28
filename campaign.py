@@ -314,6 +314,7 @@ def order_followups(early_layouts, trimmed):
     import rule_choice
     import rule_direct
     import rule_fit
+    import rule_fresh
     import rule_match
     import rule_names
     import rule_product
@@ -1363,6 +1364,7 @@ def order_followups(early_layouts, trimmed):
                                                         24, timing=True
                                                     ),
                                                 )
+                                            yield from rule_fresh.jobs()
                                             # Test the complete edit history against the
                                             # deliberating teacher before more short screens.
                                             history = (

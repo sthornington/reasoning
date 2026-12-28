@@ -62,7 +62,12 @@ class Balance(unittest.TestCase):
             self.assertNotIn(r.marker("teacher"), fit.requires)
             self.assertIn(r.marker("teacher", "train"), fit.requires)
             matches = [t for t in jobs if t.key.endswith("-" + k)]
-            self.assertEqual(len(matches), 10)
+            extra = [j for j in matches if j.key.startswith("rule-transfer-fresh-")]
+            self.assertEqual(len(extra), int(k == "rule-balanced"))
+            self.assertEqual(len(matches), 10 + len(extra))
+            for j in extra:
+                self.assertIn(fit.marker, j.requires)
+                self.assertGreater(jobs.index(j), last_fit)
             self.assertEqual(matches[0], fit)
             self.assertGreater(jobs.index(matches[1]), last_fit)
             self.assertIn(fit.marker, matches[1].requires)
