@@ -301,6 +301,7 @@ def order_followups(early_layouts, trimmed):
     import verdict_language
     import verdict_map
     import web_exchange
+    import web_reverse
     import width_answers
     import width_transfer
     import work_budget
@@ -908,6 +909,12 @@ def order_followups(early_layouts, trimmed):
                                 yield independent.pop("independent-direct-" + name)
                             yield from guarded("8B")
                             yield from physical_cut(14)
+                            for guide in web_reverse.ARMS:
+                                reversed_files = web_reverse.keys(guide)
+                                yield web_reverse.job(guide)
+                                yield from state_tools.jobs("direct", reversed_files)
+                                for name in reversed_files:
+                                    yield independent.pop("independent-direct-" + name)
                             for g in preserve_search.ARMS:
                                 yield from layer_reserve.jobs(preserve_search.keys(g))
                             yield from layer_reserve.jobs(sites)
@@ -919,6 +926,10 @@ def order_followups(early_layouts, trimmed):
                         for name in preserve_search.keys(g):
                             yield independent.pop("independent-deliberating-" + name)
                     yield from layer_reserve.jobs((block_trade.w.pg.base(14),))
+                    for g in web_reverse.ARMS:
+                        yield from layer_reserve.jobs(web_reverse.keys(g))
+                        for name in web_reverse.keys(g):
+                            yield independent.pop("independent-deliberating-" + name)
                     for g in preserve_search.ARMS:
                         yield from layer_reserve.jobs(preserve_search.keys(g, 14))
                         for name in preserve_search.keys(g, 14):
@@ -1087,7 +1098,11 @@ def order_followups(early_layouts, trimmed):
                             and model not in early_tools
                             and model not in month_long
                             and trajectory_cut.role(model)[1]
-                            not in (trajectory_cut.FINISH | trajectory_cut.PROTECT)
+                            not in (
+                                trajectory_cut.FINISH
+                                | trajectory_cut.PROTECT
+                                | trajectory_cut.REVERSE
+                            )
                             and not (
                                 trajectory_cut.role(model)[0] == 24
                                 and trajectory_cut.role(model)[1]
@@ -2388,16 +2403,26 @@ def choose(tasks, failures, now):
 
 
 def step():
+    from identical_trials import distinct
+
     now = time.time()
     failures = json.loads(FAILURES.read_text()) if FAILURES.exists() else {}
     jobs = list(plan())
     if len({job.key for job in jobs}) != len(jobs):
         raise RuntimeError("Duplicate job")
+    # Omit only identical long evaluations with no remaining outside consumers.
+    # A failed equivalence check leaves both real evaluations scheduled.
+    requested = len(jobs)
+    try:
+        jobs = distinct(jobs)
+    except (OSError, ValueError, KeyError) as exc:
+        print("Cannot verify equivalent files", exc, flush=True)
     job, counts = choose(jobs, failures, now)
     free = shutil.disk_usage(".").free
     pause = PAUSE.exists()
     state = {
         **counts,
+        "identical_omitted": requested - len(jobs),
         "time": datetime.now().astimezone().isoformat(timespec="seconds"),
         "free_gib": free // 2**30,
         "failed": [k for k, v in failures.items() if v["tries"] >= 2],

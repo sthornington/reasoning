@@ -29,6 +29,12 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+REVERSE = {
+    "undoearly": "14B restore layer 7 group",
+    "undolate": "14B restore layer 25 group",
+    "eundoearly": "8B restore layer 7 group",
+    "eundolate": "8B restore layer 25 group",
+}
 PROTECT = {
     "protect": "14B protected subset",
     "open": "14B tool subset",
@@ -109,7 +115,9 @@ FILES.update(
     }
 )
 FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in UNDO.items()})
-FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in (FINISH | WEB).items()})
+FILES.update(
+    {f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in (FINISH | WEB | REVERSE).items()}
+)
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
 
 
@@ -132,6 +140,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in REVERSE:
+        import web_reverse
+
+        return web_reverse.marker(web_reverse.teacher_for(kind))
     if kind in WEB:
         import web_exchange
 
@@ -543,6 +555,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in REVERSE:
+        import web_reverse
+
+        return web_reverse.checked(k)
     if kind in WEB:
         import web_exchange
 

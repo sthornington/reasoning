@@ -53,6 +53,7 @@ def report():
     import trajectory_cut
     import trajectory_prompt
     import web_exchange_report
+    import web_reverse_report
     import width_answers
     import width_transfer
     import work_cross
@@ -209,6 +210,7 @@ def report():
         + request_stop.report()
         + preserve_report.report()
         + web_exchange_report.report()
+        + web_reverse_report.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()

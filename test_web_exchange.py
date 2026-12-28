@@ -8,6 +8,53 @@ import web_exchange as w
 
 
 class WebChoice(unittest.TestCase):
+    def test_keep_distinct_runs_and_dependencies(self):
+        from pathlib import Path
+
+        import identical_trials as it
+        from campaign import Work
+
+        jobs = [
+            Work(task + "-" + role, Path(task + role), ())
+            for role in ("selected", "alias")
+            for task in (*it.TASKS, "short")
+        ]
+        self.assertEqual(
+            it.filter_trials(jobs, "selected", ["alias"]), jobs[:4] + jobs[-1:]
+        )
+        self.assertEqual(it.filter_trials(jobs, "absent", ["alias"]), jobs)
+        jobs.append(Work("external", Path("other"), (), (jobs[4].marker,)))
+        self.assertEqual(it.filter_trials(jobs, "selected", ["alias"]), jobs)
+
+    def test_exact_reversal(self):
+        import web_reverse as r
+        from web_reverse_report import compare
+
+        base = [[1, 3, 5], [0, 2, 5]]
+        self.assertEqual(r.reverse(base, [0, 1, 4]), [[3, 4, 5], [0, 2, 5]])
+        self.assertRaises(ValueError, r.reverse, base, [0, 4, 1])
+        self.assertRaises(ValueError, r.reverse, base, [0, 1, 3])
+        self.assertEqual(compare({1, 2}, {2, 3}, {1, 3, 4}), [2, 2, 3, 1, 1, 1])
+
+    def test_reversal_jobs(self):
+        import campaign
+        import web_reverse as r
+
+        order = {j.key: i for i, j in enumerate(campaign.plan())}
+        for guide in r.ARMS:
+            trial = r.job(guide)
+            self.assertLess(order[w.job().key], order[trial.key])
+            for k in r.keys(guide):
+                self.assertEqual(w.t.receipt(k), trial.marker)
+                for name in (
+                    "state-tool-direct",
+                    "independent-direct",
+                    "independent-deliberating",
+                    "work-repeat",
+                    "layer-reserve",
+                ):
+                    self.assertLess(order[trial.key], order[name + "-" + k])
+
     def test_pair_delta(self):
         original = torch.tensor([[1.0], [3.0], [5.0], [7.0]])
         changed = torch.tensor([[3.0], [6.0], [2.0], [8.0]])
