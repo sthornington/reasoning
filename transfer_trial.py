@@ -131,7 +131,7 @@ async def evaluate(engine, mode, items=None):
             return await e.assess(engine, call, mode, cat, panel(), book, render=render)
 
 
-def score(rows, mode, cat):
+def score(rows, mode, cat, *, keep_reading=False):
     won = set()
     first = 0
     grounded = 0
@@ -152,15 +152,16 @@ def score(rows, mode, cat):
         "tools": use,
         "pairs": pairs,
         "read": len(won - use),
+        **({"reading": won - use} if keep_reading else {}),
         "all": sum(all((k, c) in pairs for c in x.CONDITIONS) for k in book.TOPICS),
     }
 
 
-def checked(k, mode):
+def checked(k, mode, *, keep_reading=False):
     data = read(marker(k, mode))
     if data["config"] != config(k, mode) or digest(data["rows"]) != data["digest"]:
         raise ValueError("Changed validation")
-    return score(data["rows"], mode, read(x.h.SNAPSHOT))
+    return score(data["rows"], mode, read(x.h.SNAPSHOT), keep_reading=keep_reading)
 
 
 def save(k, mode, rows, resources):

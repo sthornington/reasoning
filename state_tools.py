@@ -101,9 +101,9 @@ def spec(k, mode):
     return {**task.config(BASE, mode), "adapter": fit.checked(k)["sha256"]}
 
 
-def checked(k, mode):
+def checked(k, mode, *, keep_reading=False):
     if k == "teacher":
-        return task.checked(k, mode), None
+        return task.checked(k, mode, keep_reading=keep_reading), None
     doc = read(marker(k, mode))
     cfg = spec(k, mode)
     data = doc["data"]
@@ -117,7 +117,10 @@ def checked(k, mode):
         or any(not 0 < x < 1e5 for x in cost["buffers"].values())
     ):
         raise ValueError("Unexpected resources")
-    return task.score(data["rows"], mode, read(task.x.h.SNAPSHOT)), cost
+    scores = task.score(
+        data["rows"], mode, read(task.x.h.SNAPSHOT), keep_reading=keep_reading
+    )
+    return scores, cost
 
 
 def adapter_files(k):
