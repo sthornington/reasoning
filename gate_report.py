@@ -2,6 +2,7 @@
 
 from statistics import mean
 
+import card_order_report
 import gate_direction
 import gate_factorial
 import gate_trial as trial
@@ -171,7 +172,16 @@ def independent(mode, limit):
                 ),
             )
         )
-    return [*lines, "", *group_report(records, limit), *matched(records, limit)]
+    scores = {
+        k: (r["correct"], r["minimal"], r["reading"]) for k, (r, _) in records.items()
+    }
+    return [
+        *lines,
+        "",
+        *group_report(records, limit),
+        *matched(records, limit),
+        *card_order_report.paired(scores, f"independent catalog at {limit} tokens"),
+    ]
 
 
 def matched(records, limit):

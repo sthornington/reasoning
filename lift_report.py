@@ -140,8 +140,8 @@ def report(teacher, available):
                     f"{seconds:.1f}",
                 )
             )
-        if all(k in results and k in cpu_results for k in cpu.ARMS):
-            mapped, original = cpu.ARMS
+        if all(k in results and k in cpu_results for k in cpu.ORIGINAL):
+            mapped, original = cpu.ORIGINAL
             gpu = results[mapped]
             other = cpu_results[mapped][0]
             common = gpu[1] & other[1]

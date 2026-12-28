@@ -188,6 +188,7 @@ def order_followups(early_layouts, trimmed):
     import action_replay
     import amount_response
     import answer_route
+    import card_order_cut
     import card_order_fit
     import compact_lora
     import compact_lora_trial
@@ -490,17 +491,29 @@ def order_followups(early_layouts, trimmed):
                     yield from lift_cards.jobs((parent,))
                 else:
                     yield independent.pop("independent-direct-" + parent)
-                yield from lift_cards.jobs(arms)
                 for key in arms:
                     yield independent.pop("independent-direct-" + key)
                 if kind == "intact":
+                    yield card_order_cut.job()
+                    yield from state_tools.jobs("direct", card_order_cut.FILES)
+                yield from lift_cards.jobs(arms)
+                if kind == "cut":
+                    for key in card_order_cut.FILES:
+                        yield independent.pop("independent-direct-" + key)
+                    yield from lift_cards.jobs(card_order_cut.FILES)
+                yield from layer_reserve.jobs(
+                    k
+                    for k in arms
+                    if k in card_order_fit.PRIMARY or k.endswith("-random")
+                )
+                if kind == "intact":
                     yield from layer_reserve.jobs((parent,))
-            yield from layer_reserve.jobs(card_order_fit.PRIMARY)
+            yield gate_trial.reference()
+            yield from layer_reserve.jobs(card_order_cut.FILES)
             yield from layer_reserve.jobs(lift_intact.PRIMARY[1:])
             yield digit_cross.job(repeat=True)
             yield from layer_reserve.jobs(lift_repair.PRIMARY)
             yield digit_sort.job()
-            yield gate_trial.reference()
             yield digit_rank.job()
             yield from state_transfer.trials(lift_intact.PRIMARY)
             yield from state_completion.trials(digit_export.FILES)
@@ -515,7 +528,7 @@ def order_followups(early_layouts, trimmed):
             yield from layer_reserve.jobs(("lift-shuffle", "lift-random"))
             yield from layer_reserve.jobs(("repair-open", "repair-flip"))
             yield from layer_reserve.jobs(
-                k for k in card_order_fit.FILES if k not in card_order_fit.PRIMARY
+                k for k in card_order_fit.FITS if k.endswith("-tail")
             )
     for runs, control in zip(digit_runs, suffix[4:], strict=True):
         yield from runs

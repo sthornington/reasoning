@@ -16,13 +16,22 @@ l, p, s, e = r.base, r.p, r.s, r.e
 h = p.h
 ROOT = r.ROOT / "orders"
 MODELS = {"intact": l.RECIPIENT, "cut": l.DONOR}
-TITLES = {"mapped": "both orders", "tail": "last only", "random": "random sites"}
-FILES = {
+TITLES = {
+    "mapped": "both orders",
+    "tail": "last only",
+    "random": "both orders at random sites",
+}
+FITS = {
     f"order-{kind}-{arm}": f"{kind.title()}, {label}"
     for kind in MODELS
     for arm, label in TITLES.items()
 }
-PRIMARY = tuple(k for k in FILES if k.endswith("-mapped"))
+RETURNED = {
+    f"return-{arm}": f"Refit then cut, {label}" for arm, label in TITLES.items()
+}
+FILES = {**FITS, **RETURNED}
+PRIMARY = tuple(k for k in FITS if k.endswith("-mapped"))
+RETURN_RECEIPT = ROOT / "returned" / "complete.json"
 SEED = 872093
 LAYOUTS = ("training", "changed", "reverse")
 
@@ -34,13 +43,19 @@ def marker(kind):
 
 
 def family(k):
+    if k in RETURNED:
+        return "cut"
     if k not in FILES:
         raise ValueError("Unknown order edit")
     return k.split("-")[1]
 
 
 def path(k):
-    return marker(family(k)).with_name(k + ".gguf")
+    return receipt(k).with_name(k + ".gguf")
+
+
+def receipt(k):
+    return RETURN_RECEIPT if k in RETURNED else marker(family(k))
 
 
 def model(k):
@@ -49,7 +64,7 @@ def model(k):
 
 def arms(kind):
     marker(kind)
-    return [k for k in FILES if family(k) == kind]
+    return [k for k in FITS if family(k) == kind]
 
 
 def lessons():
@@ -342,6 +357,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in RETURNED:
+        import card_order_cut
+
+        return card_order_cut.checked()[k]
     return checked(family(k))["edits"][k]
 
 

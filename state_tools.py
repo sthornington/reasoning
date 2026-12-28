@@ -167,7 +167,7 @@ def jobs(mode, arms=FILES):
     for k in arms:
         requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
         if k in order.FILES:
-            requires.append(order.marker(order.family(k)))
+            requires.append(order.receipt(k))
         if k in repair.FILES:
             requires.extend((repair.DONE, marker(repair.LIFT, mode)))
         if k in lift.FILES:

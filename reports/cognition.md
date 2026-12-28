@@ -5738,6 +5738,12 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Intact, preserve lookup | 30 | 9 | 1 | 3 | 20 | 0 | 3,694.36 | 11.71 |
 | Intact, align only | 43 | 18 | 6 | 3 | 16 | 0 | 3,694.36 | 13.74 |
 | Intact, exchanged targets | 0 | 0 | 0 | 9 | 27 | 0 | 3,694.36 | 6.62 |
+| Intact, both orders | 44 | 18 | 5 | 17 | 15 | 0 | 3,694.36 | 10.07 |
+| Intact, last only | 27 | 13 | 3 | 17 | 19 | 0 | 3,694.36 | 9.01 |
+| Intact, both orders at random sites | 44 | 29 | 8 | 18 | 14 | 0 | 3,694.36 | 9.59 |
+| Refit then cut, both orders | 66 | 24 | 5 | 11 | 19 | 0 | 3,411.53 | 7.84 |
+| Refit then cut, last only | 58 | 15 | 3 | 11 | 24 | 0 | 3,411.53 | 7.64 |
+| Refit then cut, both orders at random sites | 60 | 28 | 5 | 7 | 10 | 0 | 3,411.53 | 9.32 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -5783,6 +5789,12 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Intact, preserve lookup | 30 | 0 | 27 | 0 | 15 | 0 |
 | Intact, align only | 43 | 0 | 29 | 0 | 0 | 0 |
 | Intact, exchanged targets | 0 | 0 | 17 | 0 | 55 | 0 |
+| Intact, both orders | 44 | 2 | 26 | 0 | 0 | 0 |
+| Intact, last only | 27 | 1 | 44 | 0 | 0 | 0 |
+| Intact, both orders at random sites | 44 | 0 | 28 | 0 | 0 | 0 |
+| Refit then cut, both orders | 66 | 0 | 6 | 0 | 0 | 0 |
+| Refit then cut, last only | 58 | 0 | 14 | 0 | 0 | 0 |
+| Refit then cut, both orders at random sites | 60 | 0 | 12 | 0 | 0 | 0 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -5848,6 +5860,12 @@ The 120B teacher starts correctly on 54 of 72 catalog questions, completes 27, a
 | Intact, preserve lookup | 30 / 21 | 9 / 7 | 3 / 2 |
 | Intact, align only | 43 / 31 | 18 / 11 | 3 / 3 |
 | Intact, exchanged targets | 0 / 0 | 0 / 0 | 9 / 7 |
+| Intact, both orders | 44 / 32 | 18 / 12 | 17 / 17 |
+| Intact, last only | 27 / 19 | 13 / 8 | 17 / 17 |
+| Intact, both orders at random sites | 44 / 32 | 29 / 13 | 18 / 15 |
+| Refit then cut, both orders | 66 / 50 | 24 / 8 | 11 / 11 |
+| Refit then cut, last only | 58 / 46 | 15 / 3 | 11 / 11 |
+| Refit then cut, both orders at random sites | 60 / 47 | 28 / 17 | 7 / 7 |
 
 ### How many previous successes survive each tool edit?
 
@@ -5879,6 +5897,18 @@ Count all 72 autonomous decisions and the 24 reading controls separately. Recove
 | Intact, align only | Reading | 3 | 3 | 15 | 13 | 0 | 0 |
 | Intact, exchanged targets | Tools | 0 | 0 | 27 | 0 | 0 | 0 |
 | Intact, exchanged targets | Reading | 9 | 7 | 11 | 9 | 0 | 2 |
+| Intact, both orders | Tools | 18 | 12 | 15 | 0 | 12 | 6 |
+| Intact, both orders | Reading | 17 | 17 | 1 | 0 | 1 | 0 |
+| Intact, last only | Tools | 13 | 8 | 19 | 0 | 8 | 5 |
+| Intact, last only | Reading | 17 | 17 | 1 | 0 | 1 | 0 |
+| Intact, both orders at random sites | Tools | 29 | 13 | 14 | 0 | 13 | 16 |
+| Intact, both orders at random sites | Reading | 18 | 15 | 3 | 1 | 0 | 3 |
+| Refit then cut, both orders | Tools | 24 | 8 | 19 | 0 | 8 | 16 |
+| Refit then cut, both orders | Reading | 11 | 11 | 7 | 6 | 1 | 0 |
+| Refit then cut, last only | Tools | 15 | 3 | 24 | 0 | 3 | 12 |
+| Refit then cut, last only | Reading | 11 | 11 | 7 | 6 | 1 | 0 |
+| Refit then cut, both orders at random sites | Tools | 28 | 17 | 10 | 0 | 17 | 11 |
+| Refit then cut, both orders at random sites | Reading | 7 | 7 | 11 | 9 | 0 | 0 |
 
 ### Does the CPU run agree with the GPU run?
 
@@ -5926,6 +5956,7 @@ These [paired versions](ACTIVATIONS.md#does-the-reader-know-which-card-belongs-t
 | Intact, preserve lookup | 17 | 4 | 15 | 2 | 0 | 0 | 0 |
 | Intact, align only | 19 | 3 | 19 | 3 | 0 | 0 | 0 |
 | Intact, exchanged targets | 17 | 9 | 17 | 8 | 0 | 0 | 0 |
+| Intact, both orders | 17 | 15 | 18 | 14 | 3 | 2 | 0 |
 
 Each cell below counts correct first actions and redundant first web calls. A reading question requires a valid answer action, independently of whether the verdict is correct. A lookup requires the exact card request.
 
@@ -5937,6 +5968,7 @@ Each cell below counts correct first actions and redundant first web calls. A re
 | Intact, preserve lookup | 24 / 0 | 6 / 16 | 21 / 0 | 20 / 0 | 12 / 5 |
 | Intact, align only | 24 / 0 | 4 / 7 | 22 / 0 | 24 / 0 | 21 / 3 |
 | Intact, exchanged targets | 24 / 0 | 10 / 8 | 22 / 0 | 7 / 0 | 0 / 2 |
+| Intact, both orders | 24 / 0 | 23 / 1 | 24 / 0 | 5 / 0 | 21 / 2 |
 
 Moving the relevant card from first to last keeps the records fixed. The first two counts compare individual questions. The final two compare the number correct across both directions for each of the 12 exhibits. Exhibits can tie, including if the model trades one direction for the other. All files share the same examples.
 
@@ -5948,6 +5980,7 @@ Moving the relevant card from first to last keeps the records fixed. The first t
 | Intact, preserve lookup | 13 | 2 | 8 | 0 |
 | Intact, align only | 16 | 0 | 10 | 0 |
 | Intact, exchanged targets | 9 | 1 | 7 | 0 |
+| Intact, both orders | 4 | 1 | 3 | 1 |
 
 ### How many answers were right despite an extra call?
 
@@ -5967,6 +6000,40 @@ Both conditions supply the observation and require a card lookup. Card first cou
 | Intact, align only | unrelated | 21 | 21 | 14 | 0 |
 | Intact, exchanged targets | missing | 7 | 7 | 6 | 0 |
 | Intact, exchanged targets | unrelated | 0 | 0 | 0 | 0 |
+| Intact, both orders | missing | 5 | 1 | 4 | 3 |
+| Intact, both orders | unrelated | 21 | 17 | 15 | 2 |
+
+### Can a card order intervention guide the weight edit?
+
+We [exchanged activations](ACTIVATIONS.md#can-activation-guided-training-reduce-sensitivity-to-card-order) between prompts with the matching card first and last. Both prompts already provide the necessary evidence. The gap is the last minus first preference for answering over requesting the measurement, in log odds at the first token. A positive gap favors answering with the matching card last. The layer selection used only the training catalog.
+
+Drop is the reduction in the signed gap when we swap activations at all four layers together. A negative final gap can indicate a reversed preference. We averaged both comparison directions per exhibit in the changed catalog and resampled the twelve exhibits together for each paired 95% bootstrap interval. These small development comparisons reuse the same names and measurements. Random and quiet layers can overlap selected layers.
+
+| Base | Selection | Layers | Training gap | Training drop | Changed gap | Changed drop | Positive /12 | Interval |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| intact | strong | 17, 20, 22, 24 | +3.264 | +2.951 | +5.075 | +4.097 | 12 | +3.222 to +5.004 |
+| intact | random | 3, 6, 9, 25 | +3.264 | -2.153 | +5.075 | -2.456 | 1 | -3.630 to -1.360 |
+| intact | quiet | 4, 5, 6, 8 | +3.264 | -0.012 | +5.075 | +0.023 | 6 | -0.042 to +0.085 |
+
+We used the same verified 120B actions to refit rank-eight input factors in four layers of each parent. Both orders trains on both positions at selected layers. Last only changes the training layouts. Random sites changes the layers. Each deployment includes the base and one exported adapter. Drift measures the largest relative RMS change in the adapter response on the four sets of protected inputs. Each loss averages six training steps. Absolute gap averages the magnitude of the order effect over all 24 comparisons before any cancellation.
+
+| File | Bytes | First loss | Last loss | Max drift | Signed gap | Absolute gap |
+|---|---:|---:|---:|---:|---:|---:|
+| Intact, parent | 1,863,285,344 | – | – | – | +5.075 | 5.075 |
+| Intact, both orders | 1,863,285,344 | 0.523 | 0.324 | 0.00024 | +5.768 | 5.768 |
+| Intact, last only | 1,863,285,344 | 0.529 | 0.347 | 0.00030 | +5.691 | 5.691 |
+| Intact, both orders at random sites | 1,863,285,344 | 0.510 | 0.097 | 0.00016 | +2.722 | 2.722 |
+
+### What survives if we cut the model after training?
+
+We [removed the same channels](ACTIVATIONS.md#does-training-at-full-width-help-after-the-cut) from all three full-width refits. The intact base and its adapter contribute separate parameters and bytes. We verified the surviving columns against both packed checkpoints, then reloaded the exported factors and compared their values exactly. Retained measures the fraction of squared input-factor change on the four edited layers that remains after removing columns. The parameter counts include padding. The tools, runtime and evidence are excluded.
+
+| Deployment | Base parameters | Adapter parameters | Base bytes | Adapter bytes | Total bytes | Retained |
+|---|---:|---:|---:|---:|---:|---:|
+| Each intact refit | 3,244,981,248 | 2,396,160 | 1,858,489,248 | 4,796,096 | 1,863,285,344 | 100% |
+| Refit then cut, both orders | 2,692,905,984 | 1,916,928 | 1,572,387,744 | 3,837,632 | 1,576,225,376 | 71.3% |
+| Refit then cut, last only | 2,692,905,984 | 1,916,928 | 1,572,387,744 | 3,837,632 | 1,576,225,376 | 71.2% |
+| Refit then cut, both orders at random sites | 2,692,905,984 | 1,916,928 | 1,572,387,744 | 3,837,632 | 1,576,225,376 | 70.9% |
 
 ### What did the refits retain from the teacher?
 
@@ -5981,8 +6048,27 @@ These are standalone calls with the changed catalog, using 24 tokens per turn. G
 | Intact, preserve lookup | 18 | 12 | 9 | 0 | 9 | 7 | 3 | 2 |
 | Intact, align only | 32 | 18 | 14 | 0 | 18 | 11 | 3 | 3 |
 | Intact, exchanged targets | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 7 |
+| Intact, both orders | 31 | 21 | 13 | 0 | 18 | 12 | 17 | 17 |
+| Intact, last only | 22 | 15 | 9 | 0 | 13 | 8 | 17 | 17 |
+| Intact, both orders at random sites | 31 | 21 | 2 | 0 | 29 | 13 | 18 | 15 |
 | Cut | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 |
 | Mapped, protected | 37 | 29 | 13 | 0 | 24 | 18 | 5 | 5 |
+| Refit then cut, both orders | 24 | 19 | 0 | 0 | 24 | 8 | 11 | 11 |
+| Refit then cut, last only | 15 | 13 | 0 | 0 | 15 | 3 | 11 | 11 |
+| Refit then cut, both orders at random sites | 36 | 28 | 8 | 0 | 28 | 17 | 7 | 7 |
+
+### Which decisions differ between order refits on the changed catalog?
+
+Each entry counts successes unique to the left file, shared by both and unique to the right file. Every row compares the same questions and evidence. Grounded allows extra calls. Strict requires the minimal sequence. Reading supplies both records.
+
+| Left | Right | Grounded | Strict | Reading |
+|---|---|---:|---:|---:|
+| Intact, lifted | Intact, both orders | 2 / 17 / 14 | 1 / 8 / 10 | 1 / 7 / 10 |
+| Intact, last only | Intact, both orders | 2 / 20 / 11 | 2 / 11 / 7 | 0 / 17 / 0 |
+| Intact, both orders | Intact, both orders at random sites | 6 / 25 / 6 | 1 / 17 / 12 | 2 / 15 / 3 |
+| Intact, both orders | Refit then cut, both orders | 21 / 10 / 14 | 17 / 1 / 23 | 6 / 11 / 0 |
+| Intact, last only | Refit then cut, last only | 16 / 6 / 9 | 12 / 1 / 14 | 6 / 11 / 0 |
+| Intact, both orders at random sites | Refit then cut, both orders at random sites | 9 / 22 / 14 | 11 / 18 / 10 | 12 / 6 / 1 |
 
 ## Where does the calculation first go wrong?
 
@@ -6949,6 +7035,33 @@ The preselected comparison uses the 1.71B model trained on worked steps. A and B
 | 17, 20, 24 | +1.184 | +0.492 | +0.838 | +0.663 | +1.016 |
 | Difference | -0.316 | -0.238 | -0.277 | -0.365 | -0.195 |
 
+### How much of the card match travels in one direction?
+
+We [fit a single direction](ACTIVATIONS.md#does-one-direction-carry-the-evidence-match-at-layer-19) on the original catalog of the 1.71B model trained on worked steps. A sign control reverses half the training contrasts. The new test has twelve pairs of names and two card orders. Full exchanges the entire final activation between two prompts. Matched, control and remainder exchange just the specified component. Remove and double directly change both weight matrices that read this activation at every position. These are temporary in-memory changes.
+
+Drop measures how much the intervention weakened the preference for the right tool. A positive comparison means a larger drop than the corresponding sign control. Count the two card orders together for the twelve comparisons. Correct counts first tool tokens over the entire vocabulary. Full groups require all four tokens correct, counting orders separately. The numbers do not measure complete tool use.
+
+| Layer | Intervention | Margin | Drop | Drop vs control | Positive vs control /12 | Card /48 | Web /48 | Correct /96 | Full groups /24 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 19 | base | +1.876 | +0.000 | – | – | 35 | 45 | 80 | 12 |
+| 19 | full | +1.083 | +0.793 | – | – | 29 | 44 | 73 | 8 |
+| 19 | matched | +1.199 | +0.676 | +0.612 | 12 | 32 | 44 | 76 | 10 |
+| 19 | control | +1.811 | +0.064 | – | – | 35 | 45 | 80 | 12 |
+| 19 | remainder | +1.745 | +0.130 | – | – | 33 | 45 | 78 | 11 |
+| 19 | remove matched | +1.541 | +0.335 | +0.296 | 12 | 39 | 44 | 83 | 14 |
+| 19 | remove control | +1.837 | +0.039 | – | – | 35 | 45 | 80 | 12 |
+| 19 | double matched | +2.142 | -0.266 | -0.257 | 0 | 32 | 46 | 78 | 12 |
+| 19 | double control | +1.885 | -0.009 | – | – | 33 | 45 | 78 | 11 |
+| 23 | base | +1.876 | +0.000 | – | – | 35 | 45 | 80 | 12 |
+| 23 | full | +1.954 | -0.078 | – | – | 33 | 45 | 78 | 11 |
+| 23 | matched | +1.840 | +0.035 | +0.040 | 10 | 33 | 45 | 78 | 11 |
+| 23 | control | +1.880 | -0.005 | – | – | 35 | 45 | 80 | 12 |
+| 23 | remainder | +1.982 | -0.107 | – | – | 34 | 45 | 79 | 11 |
+| 23 | remove matched | +1.916 | -0.040 | -0.042 | 3 | 35 | 45 | 80 | 12 |
+| 23 | remove control | +1.874 | +0.002 | – | – | 34 | 45 | 79 | 11 |
+| 23 | double matched | +1.820 | +0.055 | +0.042 | 7 | 34 | 45 | 79 | 11 |
+| 23 | double control | +1.862 | +0.014 | – | – | 35 | 45 | 80 | 12 |
+
 ## Can the model choose between zero, one and two calls at 24 tokens?
 
 The [independent catalog](ACTIVATIONS.md#does-the-lookup-repair-survive-an-independent-catalog) changes all twelve aliases, bindings, numbers and the question. The monthly USGS observations recur. Each trial supplies two cards and either no observation, a relevant one or a misleading one. First requires the right request and argument. Grounded requires the correct answer and sources. Complete also requires exactly the necessary calls in order. Both requires complete solutions in both comparison directions for one evidence state. Reading supplies the right card and observation. Whole requires all twelve questions for one exhibit, including reading.
@@ -6964,6 +7077,10 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Mapped, open | 79 | 59 | 42 | 12 | 7 | 0 | – | 7 | 3,411.53 | 13.62 |
 | Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | – | 11 | 3,411.53 | 12.60 |
 | Quiet, protected | 98 | 52 | 39 | 2 | 10 | 0 | – | 14 | 3,411.53 | 13.14 |
+| Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | – | 16 | 3,694.36 | 12.81 |
+| Intact, both orders | 64 | 53 | 39 | 14 | 20 | 0 | – | 12 | 3,694.36 | 12.86 |
+| Intact, last only | 50 | 39 | 36 | 13 | 20 | 0 | – | 11 | 3,694.36 | 11.14 |
+| Intact, both orders at random sites | 51 | 48 | 45 | 20 | 23 | 0 | – | 9 | 3,694.36 | 11.04 |
 
 Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.
 
@@ -6976,6 +7093,10 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Mapped, open | 0 | 15 | 2 | 17 | 8 | 7 |
 | Random, protected | 8 | 12 | 3 | 14 | 11 | 13 |
 | Quiet, protected | 7 | 11 | 1 | 12 | 8 | 10 |
+| Intact, lifted | 0 | 5 | 0 | 17 | 11 | 12 |
+| Intact, both orders | 0 | 8 | 0 | 19 | 12 | 20 |
+| Intact, last only | 0 | 3 | 0 | 20 | 13 | 20 |
+| Intact, both orders at random sites | 0 | 1 | 3 | 21 | 20 | 23 |
 
 ### Which exhibit pairs improved at 24 tokens?
 
@@ -6989,6 +7110,20 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Mapped, open | 5 / 1 / 0 | 3 / 3 / 0 | 5 / 1 / 0 |
 | Random, protected | 3 / 1 / 2 | 5 / 0 / 1 | 1 / 4 / 1 |
 | Quiet, protected | 4 / 2 / 0 | 6 / 0 / 0 | 4 / 1 / 1 |
+| Intact, lifted | 5 / 0 / 1 | 4 / 0 / 2 | 3 / 1 / 2 |
+| Intact, both orders | 5 / 0 / 1 | 2 / 2 / 2 | 0 / 0 / 6 |
+| Intact, last only | 5 / 0 / 1 | 3 / 1 / 2 | 0 / 0 / 6 |
+| Intact, both orders at random sites | 4 / 1 / 1 | 0 / 2 / 4 | 0 / 0 / 6 |
+
+### Which decisions differ between order refits on the independent catalog at 24 tokens?
+
+Each entry counts successes unique to the left file, shared by both and unique to the right file. Every row compares the same questions and evidence. Grounded allows extra calls. Strict requires the minimal sequence. Reading supplies both records.
+
+| Left | Right | Grounded | Strict | Reading |
+|---|---|---:|---:|---:|
+| Intact, lifted | Intact, both orders | 4 / 33 / 20 | 4 / 29 / 10 | 3 / 9 / 11 |
+| Intact, last only | Intact, both orders | 1 / 38 / 15 | 2 / 34 / 5 | 0 / 20 / 0 |
+| Intact, both orders | Intact, both orders at random sites | 14 / 39 / 9 | 7 / 32 / 13 | 0 / 20 / 3 |
 
 ## Which decisions did the two training methods share?
 

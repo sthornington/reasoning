@@ -94,3 +94,27 @@ class OrderTraining(unittest.TestCase):
         # tool cases have both calls in reverse order.
         self.assertEqual(list(map(len, values)), [72, 24, 0, 24])
         self.assertRaises(ValueError, report.outcomes, rows[::-1], expected)
+
+    def test_return_to_cut(self):
+        import torch
+
+        import card_order_cut as cut
+        import card_order_report as report
+
+        ids = [torch.tensor([0, 2, 3])]
+        donor = [(torch.tensor([[1.0, 2.0, 3.0]]), torch.ones(4, 1))]
+        lifted = [(torch.tensor([[1.0, 0.0, 2.0, 3.0]]), donor[0][1])]
+        refit = [(torch.tensor([[1.0, 3.0, 6.0, 3.0]]), donor[0][1])]
+        rows, fraction = cut.gather(donor, lifted, refit, ids, [0])
+        self.assertAlmostEqual(fraction, 16 / 25)
+        self.assertTrue(torch.equal(rows[0][0], torch.tensor([[1.0, 6.0, 3.0]])))
+        self.assertRaises(ValueError, cut.gather, donor, lifted, refit, ids, [])
+        self.assertRaises(
+            ValueError, cut.gather, donor, lifted, refit, [ids[0].flip(0)], [0]
+        )
+        self.assertEqual(report.pair_counts({1, 2, 3}, {2, 4}), "2 / 1 / 1")
+        for k in f.RETURNED:
+            self.assertEqual(st.adapter_files(k), (f.l.cut.path(f.l.DONOR), f.path(k)))
+            self.assertEqual(f.receipt(k), cut.DONE)
+            self.assertIn(cut.DONE, next(st.jobs("direct", (k,))).requires)
+            self.assertIn(cut.DONE, next(layer_reserve.jobs((k,))).requires)

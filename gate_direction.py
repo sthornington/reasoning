@@ -281,8 +281,8 @@ def report():
         "",
         "Drop measures how much the intervention weakened the preference for the right tool. A positive comparison means a larger drop than the corresponding sign control. Count the two card orders together for the twelve comparisons. Correct counts first tool tokens over the entire vocabulary. Full groups require all four tokens correct, counting orders separately. The numbers do not measure complete tool use.",
         "",
-        "| Layer | Intervention | Margin | Drop | Drop vs control | Positive vs control /12 | Correct /96 | Full groups /24 |",
-        "|---:|---|---:|---:|---:|---:|---:|---:|",
+        "| Layer | Intervention | Margin | Drop | Drop vs control | Positive vs control /12 | Card /48 | Web /48 | Correct /96 | Full groups /24 |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for layer, item in checked().items():
         records = item["records"]
@@ -302,6 +302,8 @@ def report():
                     f"{base - mean(values):+.3f}",
                     gap,
                     count,
+                    sum(r[mode]["fact"] for r in records.values()),
+                    sum(r[mode]["web"] for r in records.values()),
                     sum(r[mode]["fact"] + r[mode]["web"] for r in records.values()),
                     sum(r[mode]["groups"] for r in records.values()),
                 )

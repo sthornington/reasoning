@@ -102,7 +102,102 @@ def report(teacher, available):
                     *stats(v["gaps"]),
                 )
             )
-    return [*lines, ""] + decisions(teacher, available)
+    return [*lines, ""] + export_table() + decisions(teacher, available)
+
+
+def export_table():
+    import card_order_cut as cut
+
+    if not cut.DONE.exists():
+        return []
+    edits = cut.checked()
+    cfg = read(cut.DONE)["config"]
+    full = f.l.config()
+    lines = [
+        "### What survives if we cut the model after training?",
+        "",
+        "We [removed the same channels](ACTIVATIONS.md#does-training-at-full-width-help-after-the-cut) from all three full-width refits. The intact base and its adapter contribute separate parameters and bytes. We verified the surviving columns against both packed checkpoints, then reloaded the exported factors and compared their values exactly. Retained measures the fraction of squared input-factor change on the four edited layers that remains after removing columns. The parameter counts include padding. The tools, runtime and evidence are excluded.",
+        "",
+        "| Deployment | Base parameters | Adapter parameters | Base bytes | Adapter bytes | Total bytes | Retained |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+
+    def entry(label, base, adapter, n, size, retained):
+        return row(
+            label, *(f"{x:,}" for x in (base, adapter, n, size, n + size)), retained
+        )
+
+    lines.append(
+        entry(
+            "Each intact refit",
+            full["base_parameters"],
+            full["adapter_parameters"],
+            full["base_bytes"],
+            f.path(f.PRIMARY[0]).stat().st_size,
+            "100%",
+        )
+    )
+    for k, v in edits.items():
+        lines.append(
+            entry(
+                f.FILES[k],
+                cfg["parameters"],
+                cfg["adapter_parameters"],
+                cfg["bytes"],
+                v["bytes"],
+                f"{v['retained']:.1%}",
+            )
+        )
+    if f.marker("cut").exists():
+        direct = f.checked("cut")["edits"]
+        if cfg["layers"]["return-random"] != direct["order-cut-random"]["layers"]:
+            raise ValueError("Random layers no longer matched")
+        lines.extend(
+            [
+                "",
+                "Direct training on the cut and training before the cut use the same examples, budget and final file sizes. Only the random control guarantees a match in layer numbers. We chose to compare its transfer after seeing the intact results.",
+            ]
+        )
+    return [*lines, ""]
+
+
+def pair_counts(left, right):
+    return f"{len(left - right)} / {len(left & right)} / {len(right - left)}"
+
+
+def paired_rows(scores):
+    comparisons = []
+    for kind, parent in (("intact", f.r.LIFT), ("cut", f.r.CUT)):
+        primary, tail, control = f.arms(kind)
+        comparisons.extend([(parent, primary), (tail, primary), (primary, control)])
+    for arm in f.TITLES:
+        key = "return-" + arm
+        comparisons.extend([("order-intact-" + arm, key), ("order-cut-" + arm, key)])
+    return [
+        row(
+            f.FILES.get(a, {f.r.LIFT: "Intact, lifted", f.r.CUT: "Cut, mapped"}.get(a)),
+            f.FILES[b],
+            *(pair_counts(x, y) for x, y in zip(scores[a], scores[b], strict=True)),
+        )
+        for a, b in comparisons
+        if a in scores and b in scores
+    ]
+
+
+def paired(scores, panel):
+    lines = paired_rows(scores)
+    if not lines:
+        return []
+    return [
+        f"### Which decisions differ between order refits on the {panel}?",
+        "",
+        "Each entry counts successes unique to the left file, shared by both and unique to the right file. Every row compares the same questions and evidence. Grounded allows extra calls. Strict requires the minimal sequence. Reading supplies both records.",
+        "",
+        "| Left | Right | Grounded | Strict | Reading |",
+        "|---|---|---:|---:|---:|",
+        *lines,
+        "",
+    ]
 
 
 def outcomes(rows, expected):
@@ -146,6 +241,7 @@ def decisions(teacher, available):
         "| File | Grounded /72 | Kept | Extra | Reversed | Strict /72 | Kept | Reading /24 | Kept |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
+    scores = {}
     for key in (
         "teacher",
         st.INTACT,
@@ -155,6 +251,7 @@ def decisions(teacher, available):
         st.BASE,
         f.r.CUT,
         *f.arms("cut"),
+        *f.RETURNED,
     ):
         if key == "teacher":
             score = gold
@@ -167,6 +264,7 @@ def decisions(teacher, available):
         else:
             continue
         g, e, s, r = score
+        scores[key] = (g, s, r)
         lines.append(
             row(
                 label,
@@ -180,4 +278,4 @@ def decisions(teacher, available):
                 len(r & gold[3]),
             )
         )
-    return [*lines, ""]
+    return [*lines, ""] + paired(scores, "changed catalog")

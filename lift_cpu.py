@@ -3,6 +3,7 @@
 import asyncio
 import os
 
+import card_order_fit as order
 import lift_intact as l
 import transfer_trial as t
 from binding_portable import BINS, checksum
@@ -11,7 +12,8 @@ from mac_core import server, verify_adapter
 from skills_probe import digest
 from width_study import read
 
-ARMS = ("lift-mapped", l.RECIPIENT)
+ORIGINAL = ("lift-mapped", l.RECIPIENT)
+ARMS = (*ORIGINAL, *order.arms("intact"))
 MODE = "direct"
 SLOTS, THREADS = 4, 8
 
@@ -33,7 +35,11 @@ def config(k):
         "slots": SLOTS,
         "threads": THREADS,
         "server": checksum(BINS / "llama-server"),
-        "adapter": l.checked()[k]["sha256"] if k in l.FILES else None,
+        "adapter": order.info(k)["sha256"]
+        if k in order.FILES
+        else l.checked()[k]["sha256"]
+        if k in l.FILES
+        else None,
     }
 
 
@@ -53,7 +59,9 @@ def run(k):
     cfg = config(k)
     if checksum(l.MODEL) != cfg["model"]:
         raise ValueError("Wrong base")
-    adapter = l.path(k) if k in l.FILES else None
+    adapter = order.path(k) if k in order.FILES else l.path(k) if k in l.FILES else None
+    if adapter and checksum(adapter) != cfg["adapter"]:
+        raise ValueError("Different CPU adapter")
     with (
         marker(k).with_suffix(".log").open("w") as log,
         server(
@@ -87,6 +95,8 @@ if __name__ == "__main__":
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         raise ValueError("Expected an isolated CPU run")
     for arm in ARMS:
+        if arm in order.FILES and not order.marker("intact").is_file():
+            continue
         if marker(arm).is_file():
             checked(arm)
         else:

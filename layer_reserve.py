@@ -213,7 +213,7 @@ def jobs(arms=ARMS):
         elif k in repair.FILES:
             required = (repair.DONE, marker(repair.LIFT))
         elif k in order.FILES:
-            required = (order.marker(order.family(k)), marker("guard-strong"))
+            required = (order.receipt(k), marker("guard-strong"))
         elif k in native.FILES:
             required = (native.marker(k), marker(bridge.BASE))
         elif k in protect.FILES:

@@ -14,6 +14,12 @@ In the [layer 21 experiment](INQUIRY.md#can-the-smaller-model-drive-the-wider-bl
 | [What makes the arithmetic edit work?](INQUIRY.md#can-the-smaller-model-drive-the-wider-block-on-its-own) | The same input correction helped the wider block more in eight of eight groups across two sets of 400 questions. | Earlier digits were supplied. The exported edit tied the original at 13 of 800 unaided answers. |
 | [Does the student verify an intermediate result?](reports/cognition.md#which-correct-answers-follow-an-incorrect-subtotal) | After we changed the supplied subtotal, the 1.75B and 2.69B students often passed that exact error through to the answer. | This test changes the supplied work. It does not show how either model produces its own subtotal. |
 
+## How much of the evidence decision fits in one direction?
+
+**One direction reproduced most of the effect of exchanging layer 19.** In the 1.71B file trained on worked steps we formed a direction from six pairs of subjects by contrasting matching and mismatched evidence. We [tested twelve new pairs](reports/cognition.md#how-much-of-the-card-match-travels-in-one-direction), each with its own distractor and both card orders. Exchanging only the component along that direction reduced preference for the right tool by 0.676 log odds. Exchanging the entire activation reduced it by 0.793. Exchanging just the remainder reduced it by 0.130. These effects need not add. The control reversed half the training contrasts and reduced preference by 0.064. The matched swap had a larger effect than the control on all twelve pairs.
+
+We then edited both matrices that read this activation at every position. Removing this component reduced preference by 0.335, against 0.039 for the control. Yet the model chose the right first token **83 times out of 96**, up from 80. Correct card requests went from 35 to 39 and web requests from 45 to 44. Doubling the contribution increased the preference while the number correct fell to 78. Mean log odds and the actual top token answer different questions. The weight edits here ran in memory and the test ends at the first token.
+
 ## What survives in the standalone model?
 
 **The exported correction helps with the final operation.** On 400 questions with [the calculation supplied](reports/cognition.md#how-far-can-we-remove-the-answer-prefix-in-the-standalone-runtime), the model has to generate the entire number and stop. This panel differs from the 400-question export check. All runs used local llama.cpp. All 1.75B files occupy 1,085,524,704 bytes including the adapter.
@@ -121,6 +127,23 @@ The transferred adapter gained nine correct answers and lost none when the relev
 **An unnecessary call can hide a correct verdict.** With the observation supplied but the relevant card missing, the unprotected alignment requested the correct card first on 24 of 24 questions without distractors and 21 of 24 with distractors. It then requested the already supplied measurement on 23 of those 24 and all 21 respectively. [Allowing redundant calls](reports/cognition.md#how-many-answers-were-right-despite-an-extra-call) reveals 13 and 14 correct grounded answers. None passed the stricter test requiring the correct answer and only necessary calls.
 
 **Close totals hid a large gap on individual questions.** On the [72 catalog decisions](reports/cognition.md#what-did-the-refits-retain-from-the-teacher), the 2.69B model with the protected four-layer edit gave 37 grounded answers. The teacher gave 39. They shared 29 successes, so the student lost ten and gained eight. Requiring the right sequence with no extra lookups reduced the scores to 24 and 27, with 18 shared. When all evidence was provided, the student kept only five of the teacher's 18 reading successes. We count each capability separately.
+
+## Do the best activation sites give the best edits?
+
+**The control using random layers completed more tool sequences.** We [selected four layers](reports/cognition.md#can-a-card-order-intervention-guide-the-weight-edit) on the training catalog by swapping activations across two presentations of the same evidence. On changed exhibits, exchanging the selected layers reduced the order effect by 4.097 log odds. A seeded random set increased it by 2.456. The selected layers had the larger effect on the activation measure, yet refitting them left a larger order preference than refitting the random layers.
+
+The same verified 120B actions trained the three variants of the intact 3.22B model. Grounded requires the correct decision and sources. Strict also requires the minimal sequence of calls. Reading supplies both records. The independent catalog changes the wording and names but reuses the observations. Its task mix differs from the development catalog.
+
+| File | Grounded /72 | Strict /72 | Reading /24 | Independent grounded /120 | Independent strict /120 | Independent reading /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Transferred parent | 19 | 9 | 8 | 37 | 33 | 12 |
+| Both orders at selected layers | 31 | 18 | 17 | 53 | 39 | 20 |
+| Last only at selected layers | 22 | 13 | 17 | 39 | 36 | 20 |
+| Both orders at random layers | 31 | 29 | 18 | 48 | 45 | 23 |
+
+On the [independent catalog](reports/cognition.md#which-decisions-differ-between-order-refits-on-the-independent-catalog-at-24-tokens), the selected and random fits shared 32 strict completions. Each added seven and thirteen unique successes respectively. No fit solved all twelve variations of a single exhibit. The one random draw does not establish that random selection is better in general.
+
+**The smaller file lost many of the original successes.** We [cut the trained models](reports/cognition.md#what-survives-if-we-cut-the-model-after-training) from 1,863,285,344 to 1,576,225,376 bytes each, including the adapter. For the random layer fit, 29 strict completions became 28. Only 18 of those successes were shared. Reading fell from 18 to seven. The smaller file kept 17 of the teacher's 27 strict completions and seven of its 18 reading successes. The selected fit went from 18 to 24 strict completions and shared just one success across widths. [Comparing individual questions](reports/cognition.md#which-decisions-differ-between-order-refits-on-the-changed-catalog) exposes the extent of the change.
 
 ## Can we repair a prediction without supplying the right digit?
 
