@@ -169,8 +169,35 @@ def jobs():
         )
 
 
+def subsets(data, scores):
+    rows = []
+    for label, source, min_length in (
+        ("Card", "facts", 0),
+        ("Measurement", "web", 0),
+        ("More than sixteen tokens", None, 17),
+    ):
+        subset = {
+            q["uid"]
+            for q, n in zip(g.panel(), data["lengths"], strict=True)
+            if q["need"] != "read"
+            and n >= min_length
+            and (source is None or g.e.NEEDS[q["need"]][0] == source)
+        }
+        rows.append(
+            [
+                label,
+                len(subset),
+                *(
+                    len(subset & scores[stage][0])
+                    for stage in ("empty", "first4", "first16", "full", "reverse")
+                ),
+            ]
+        )
+    return rows
+
+
 def report():
-    lines = []
+    lines, groups = [], []
     names = (
         "None",
         "First four",
@@ -185,6 +212,7 @@ def report():
         if not marker(k).exists():
             continue
         data, scores = checked(k)
+        groups.extend(row(g.FILES[k], *r) for r in subsets(data, scores))
         base = scores["empty"][0]
         for name, label in zip(STEPS, names, strict=True):
             right, reading, counts = scores[name]
@@ -218,6 +246,12 @@ def report():
         "| File | Work kept | Card | Web | Answer | Right | Lost | Gained | Reading | Same /144 |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
+        "",
+        "The next table separates the required first source. Each entry requires both the right source and its exact argument. The last row for each student restricts the comparison to questions where the student produced more than sixteen work tokens. It excludes cases where keeping sixteen tokens already retained the full sequence. These subsets depend on model behavior and differ between students.",
+        "",
+        "| File | Subset | Tasks | None | First four | First sixteen | All | Reversed |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *groups,
         "",
     ]
 

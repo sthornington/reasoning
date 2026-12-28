@@ -11,6 +11,11 @@ We can find layers that affect the same decision in two related students. A new 
 | [Find layers sensitive to where the relevant card appears](reports/cognition.md#does-the-same-site-selection-reduce-the-size-of-the-order-effect-at-both-widths) | Swapping activations at four selected layers reduced the absolute order bias for 12 of 12 exhibits at 3.22B and 11 of 12 at 2.69B. On an independent catalog the figures were 10 and eight. | The first result was exploratory. The [second test](ACTIVATIONS.md#do-the-same-layer-selection-rules-reduce-sensitivity-to-card-order-at-both-widths) used fixed layer choices and the same measurement at both widths. The effect was much smaller at 2.69B. |
 | [Train the weights at those sites](reports/cognition.md#can-a-card-order-intervention-guide-the-weight-edit) | The selection rule chose layers 17, 20, 22 and 24 at 3.22B and 11, 16, 20 and 22 at 2.69B. | Training there increased average absolute order bias from 5.08 to 5.77 at 3.22B and reduced it from 0.57 to 0.46 at 2.69B. Even a small bias can mean two wrong decisions. |
 | [Change teachers for short-answer training](reports/transfer.md#does-a-larger-teacher-yield-a-better-student) | On the same 1,534 training problems, the 120B teacher's student beat the 14B teacher's student by 9.6 and 9.5 percentage points across two seeds on 768 test questions. | The teachers also differed in architecture, training and precision. This comparison used a different learning method. We have yet to change teachers for the activation repair. |
+| [Use the student's own work to locate a decision](INQUIRY.md#where-does-the-search-decision-go-after-the-student-generates-work) | Both searches chose layers 23, 24 and 25 among four sites. Both fixed-size edits improved the weakest action score over a random set. | Neither fit solved any complete three-way comparisons after work. The students share a starting checkpoint and the random layers were the same at both widths. |
+
+**Does a stronger teacher help on the same problems twice?** We [matched each test item across two training seeds](reports/transfer.md#did-changing-teachers-help-on-the-same-questions-twice). Changing from 14B to 120B supervision gained the same 80 short answers twice and lost the same 18. Problems asking for the difference between two totals accounted for 47 of the 80 gains. On 256 harder pairs, with both answers required, there was one repeated gain and three repeated losses.
+
+The 120B teacher solved 243 short questions that the 14B teacher missed. Both students trained with the 120B teacher solved 83 of these. On 41 of the 83, both students trained with the 14B teacher failed. The two 120B-trained students both missed 139 of those 243 questions. This separates repeatable improvement from how much of the teacher's extra ability survived.
 
 ## Can we reuse the larger student's layer numbers?
 
@@ -93,13 +98,48 @@ With the 24-token direct format the very same adapter lost three of the original
 | 2.69B | Empty | 36 | 44 | 3 | 9 |
 | 2.69B | Generated | 0 | 5 | 17 | 17 |
 
-With the label fixed, each student lost 40 previously correct tool decisions. The smaller student gained one other decision and improved at reading. At 3.22B, 124 of 144 first-turn work sequences matched across the two labelled and unlabelled runs. At 2.69B, 126 matched. The [follow-up](ACTIVATIONS.md#how-early-does-the-first-action-change) keeps the same generated work in memory for all branches. The next [weight edit](ACTIVATIONS.md#can-we-transfer-the-conditional-effect-of-the-response-label) isolates the effect of changing a single piece of evidence at fixed adapter size.
+With the label fixed, each student lost 40 previously correct tool decisions. The smaller student gained one other decision and improved at reading. At 3.22B, 124 of 144 first-turn work sequences matched across the two labelled and unlabelled runs. At 2.69B, 126 matched.
+
+We then [replayed the same work](reports/cognition.md#how-much-generated-work-changes-the-first-search) with the label fixed. Each count requires the correct first source and argument on 120 lookup tasks. This diagnostic stops before calling the tool.
+
+| Student | No work | First four tokens | First sixteen | Full work | Full work reversed |
+|---|---:|---:|---:|---:|---:|
+| 3.22B | 68 | 49 | 10 | 1 | 47 |
+| 2.69B | 71 | 39 | 15 | 5 | 42 |
+
+Both students failed all 72 requests for a catalog card after the first sixteen tokens or the full sequence. Reversing the tokens kept length fixed and restored many first searches. This rules out length alone as an explanation in these runs. Reversal produces unnatural text and can also disrupt useful information. Repeating the original sequence gave identical parsed actions, arguments and token counts on all 144 requests at each width, including 24 reading controls.
 
 ## Did the fixed-size edit recover the decision to search?
 
 **The first 3.22B edit tied the original and the random-site control on complete triplets.** Each triplet requires a correct first token in three versions of a request. A missing card requires one tool, a mismatched measurement requires another, and complete evidence requires a verdict. The [selected edit](reports/cognition.md#can-a-fixed-size-weight-edit-recover-the-decision-to-search) changed 265,836 input coefficients in layers 12, 17, 19 and 21. The file remained 4,796,096 bytes. No output factor changed.
 
 On the two transfer panels, the selected edit improved the weakest decision margin by 0.052 on average relative to the original. It trailed the random fit by 0.005, with a paired 95% interval from −0.050 to +0.042. Both fits and the original solved four of 24 triplets. Reversing the correction solved five. Individual activation effects again overestimated the joint effect on the training questions, 0.052 versus 0.005. The test closes the work field immediately. A [separate experiment](ACTIVATIONS.md#can-we-restore-search-after-the-student-generates-its-own-work) uses the student's own generated work.
+
+At 2.69B the same procedure selected layers 0, 4, 16 and 17. It changed 178,203 coefficients and kept the adapter at 3,837,632 bytes. The weakest margin improved by 0.078 over the original and 0.117 over the random fit. It beat the random fit on all twelve exhibits. The original and all three edits still solved just one of 24 triplets. Supplying the response label directly solved eight.
+
+## Where does the search decision go after the student generates work?
+
+**The location changed with the intervention.** We [repeated the layer search](reports/cognition.md#can-the-search-signal-be-restored-after-the-student-generates-work) with a fixed closing token. We measured how much of the response to a missing record we could restore from an empty work field after the student generated its own work. Neither selection shared any layers with the earlier response-label search at the same width.
+
+| Student | Layers selected | Edit versus original | Edit versus random sites | Completed triplets before and after |
+|---|---|---:|---:|---:|
+| 3.22B | 22, 23, 24, 25 | +0.085 | +0.083 | 0 → 0 of 24 |
+| 2.69B | 20, 23, 24, 25 | +0.143 | +0.171 | 0 → 0 of 24 |
+
+The changes measure the weakest first-token margin in each triplet. The 95% intervals against random sites were +0.039 to +0.125 and +0.036 to +0.312 when resampling the twelve exhibits. These intervals cover only variation among exhibits. The margin started at −7.91 and −8.79 respectively. Small positive changes left the students far from choosing the right command in all three conditions.
+
+## Does training the full command teach the student when to search?
+
+**The first 2.69B edit increased both useful and unnecessary searches.** We [trained the complete next command](ACTIVATIONS.md#can-the-student-recover-a-teacher-command-after-generating-work) after the student's own work, using 192 prompts derived from 24 verified teacher trajectories. We changed the input factors at layers 20, 23, 24 and 25. The adapter stayed at 3,837,632 bytes. The [exported model](reports/cognition.md#can-the-student-recover-a-teacher-command-after-generating-work) generated all responses afresh and called the tools itself.
+
+| Tokens per turn | Correct first search /120 | Complete /120 | Lost and gained | Unneeded calls /24 | Reading /24 | Teacher successes kept |
+|---|---:|---:|---|---:|---:|---:|
+| 24 | 71 → 82 | 44 → 42 | Lost 14, gained 12 | 1 → 15 | 17 → 7 | 9 of 20 |
+| 768 | 2 → 22 | 2 → 3 | Lost 2, gained 3 | 0 → 10 | 16 → 1 | 3 of 117 |
+
+Arrows compare the original and edited adapter within each response format. Teacher retention refers to the edited model. Under the longer allowance the student attempted 77 first searches where it previously attempted three. Only 22 selected the right tool and argument. On 24 controls with evidence already present it made ten unnecessary calls, produced thirteen invalid or incomplete first replies and gave one correct answer.
+
+On unaided reasoning the same edit lost four of the original 22 pairs and gained none. It retained 18 of the teacher's 95 pairs and zero of its 24 game wins. The edit fails our retention criterion. Empty work, reversed work and random layers are separate controls for explaining the change.
 
 ## What changes without the tool adapter?
 

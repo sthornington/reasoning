@@ -103,6 +103,77 @@ def change_header():
     ]
 
 
+def repeated_changes(matched, keys):
+    """Match the same test item across both teacher choices and both training seeds."""
+    if len(matched) != 2 or matched[0][0] == matched[1][0]:
+        raise ValueError("Expected two distinct seeds")
+    _, small, large = matched[0]
+    _, other_small, other_large = matched[1]
+    if not small.keys() == large.keys() == other_small.keys() == other_large.keys():
+        raise ValueError("Different test items")
+    keys = list(keys)
+    if len(set(keys)) != len(keys):
+        raise ValueError("Repeated test item")
+    changes = [(large[k] - small[k], other_large[k] - other_small[k]) for k in keys]
+    return (
+        len(keys),
+        changes.count((1, 1)),
+        changes.count((-1, -1)),
+        changes.count((1, -1)) + changes.count((-1, 1)),
+        sum(bool(a) != bool(b) for a, b in changes),
+        changes.count((0, 0)),
+    )
+
+
+def repeat_table(matched, parts, hard, hard_parts, teachers):
+    if len(matched) != 2 or len(hard) != 2:
+        return []
+    lines = [
+        "## Did changing teachers help on the same questions twice?",
+        "",
+        "For each seed, compare the same student's answers after training with the 120B and 14B teachers. A gain means only the 120B-trained student was right. A loss means only the 14B-trained student was right. Both seeds must show the same change on the same item to count as repeated. Opposite means the direction flipped. One seed means only one comparison changed correctness. Neither means the teacher choice made no difference to correctness at either seed.",
+        "",
+        "| Test | Items | Repeated gains | Repeated losses | Opposite | One seed | Neither |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name, runs, groups in [
+        ("Short answers", matched, parts),
+        ("Hard pairs", hard, hard_parts),
+    ]:
+        for family, label in zip(ACTIVE, FAMILIES.split(" | "), strict=True):
+            counts = repeated_changes(runs, groups[family])
+            lines.append(f"| {name}, {label} | " + " | ".join(map(str, counts)) + " |")
+        total = repeated_changes(runs, runs[0][1])
+        lines.append(f"| {name}, all | " + " | ".join(map(str, total)) + " |")
+    lines += [
+        "",
+        "A hard pair requires both responses to be correct. The harder prompts also change wording and difficulty. These are retrospective counts on the same questions under two training seeds, with one starting checkpoint. The two runs share the teachers' training answers.",
+        "",
+    ]
+    if "dense" in teachers and "nemotron" in teachers:
+        lines += [
+            "### How many of the stronger teacher's successes survived both runs?",
+            "",
+            "Group the short questions by which teachers solved them independently. Both, one and neither count how often the two 120B-trained students solved the same question. The last two columns compare them against the corresponding 14B-trained students as above. Only a repeated gain requires that both 14B-trained students failed.",
+            "",
+            "| Teacher successes | Items | Both | One | Neither | Repeated gains | Repeated losses |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        s, t = teachers["dense"], teachers["nemotron"]
+        for label, small in (
+            ("120B only", 0),
+            ("Both teachers", 1),
+            ("All 120B", None),
+        ):
+            keys = [k for k in t if t[k] and (small is None or s[k] == small)]
+            n, gains, losses, *_ = repeated_changes(matched, keys)
+            kept = [sum(large[k] for _, _, large in matched) for k in keys]
+            counts = (n, kept.count(2), kept.count(1), kept.count(0), gains, losses)
+            lines.append(f"| {label} | " + " | ".join(map(str, counts)) + " |")
+        lines.append("")
+    return lines
+
+
 def check_training(label, fit):
     metadata = read(LAB / label / "training.json")
     args = metadata["settings"]
@@ -350,6 +421,8 @@ def study(final=True):
         ]
     if matched:
         extra = []
+        hard = []
+        hard_parts = None
         for seed, _, _ in matched:
             paths = {
                 "14B": LAB / "stress" / "from_dense.json"
@@ -359,10 +432,16 @@ def study(final=True):
             }
             if not all(present(path) for path in paths.values()):
                 continue
+            results = {}
             for teacher_name, path in paths.items():
                 answers = scores(read(path), stress)
                 result, groups = paired_questions(stress, answers)
+                if hard_parts is not None and hard_parts != groups:
+                    raise ValueError("Changed stress groups")
+                hard_parts = groups
+                results[teacher_name] = result
                 extra.append(score_row(f"{teacher_name} · {seed}", result, groups))
+            hard.append((seed, results["14B"], results["120B"]))
         if extra:
             lines += [
                 "## Changing teachers on the harder pairs",
@@ -372,6 +451,7 @@ def study(final=True):
                 *header("Teacher and seed", "Pairs correct"),
                 *extra,
                 "",
+                *repeat_table(matched, parts, hard, hard_parts, runs),
             ]
     lines += [
         "## Limits",

@@ -5,6 +5,7 @@ import fcntl
 import json
 import subprocess
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 from statistics import mean
 
@@ -42,7 +43,10 @@ def config(kind):
 
 
 def prompt_sequences(client, group):
-    rows, _ = a.examples(group)
+    return encode_prompts(client, a.examples(group)[0])
+
+
+def encode_prompts(client, rows):
     prompts = []
     for system, question in rows:
         ids = client.tokens(system + g.e.guidance(), question)
@@ -57,7 +61,10 @@ def prompt_sequences(client, group):
 
 
 def capture(engine, group):
-    prompts = prompt_sequences(engine.client, group)
+    return generate_work(engine, prompt_sequences(engine.client, group))
+
+
+def generate_work(engine, prompts):
     output = []
     for i in range(0, len(prompts), engine.slots):
         current = prompts[i : i + engine.slots]
@@ -69,8 +76,8 @@ def capture(engine, group):
     return {"inputs": digest(prompts), "output": output}
 
 
-def check_work(items):
-    if len(items) != 36:
+def check_work(items, count=36):
+    if len(items) != count:
         raise ValueError("Missing work continuations")
     for seq, length, state in items:
         if (
@@ -84,8 +91,8 @@ def check_work(items):
             raise ValueError("Invalid work continuation")
 
 
-def stats(items):
-    check_work(items)
+def stats(items, count=36):
+    check_work(items, count)
     return {
         "closed": sum(s == "closed" for _, _, s in items),
         "early": sum(s == "early" for _, _, s in items),
@@ -119,8 +126,8 @@ def batch(engine, group, record):
     return prepare(True), prepare(False), labels
 
 
-def generate(kind):
-    cfg = config(kind)
+@contextmanager
+def generator(cfg):
     k = cfg["source"]
     model, adapter = f.model(k), f.path(k)
 
@@ -145,12 +152,18 @@ def generate(kind):
             g.e.pr.check_template(client)
             verify_adapter(client, adapter)
             engine = g.e.pr.Portable(client, cfg["slots"], "deliberating")
-            panels = {}
-            for group in a.SETS:
-                panels[group] = capture(engine, group)
-                print(kind, group, stats(panels[group]["output"]), flush=True)
+            yield engine
             verify_adapter(client, adapter)
         verify()
+
+
+def generate(kind):
+    cfg = config(kind)
+    with generator(cfg) as engine:
+        panels = {}
+        for group in a.SETS:
+            panels[group] = capture(engine, group)
+            print(kind, group, stats(panels[group]["output"]), flush=True)
     # Release the server and lock before the Torch worker acquires them. Only
     # the stdin pipe carries temporary token IDs between the two processes.
     message = {"config": cfg, "panels": panels, "digest": digest(panels)}

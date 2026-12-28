@@ -114,6 +114,35 @@ Both students in each comparison had the same 1,534 prompts. These are the same 
 | 14B · 7093 | 8 | 0 | 2 | 3 | 13 | 5.1% |
 | 120B · 7093 | 8 | 0 | 3 | 2 | 13 | 5.1% |
 
+## Did changing teachers help on the same questions twice?
+
+For each seed, compare the same student's answers after training with the 120B and 14B teachers. A gain means only the 120B-trained student was right. A loss means only the 14B-trained student was right. Both seeds must show the same change on the same item to count as repeated. Opposite means the direction flipped. One seed means only one comparison changed correctness. Neither means the teacher choice made no difference to correctness at either seed.
+
+| Test | Items | Repeated gains | Repeated losses | Opposite | One seed | Neither |
+|---|---:|---:|---:|---:|---:|---:|
+| Short answers, Groups | 192 | 8 | 0 | 1 | 17 | 166 |
+| Short answers, Years | 192 | 3 | 0 | 0 | 8 | 181 |
+| Short answers, Rank | 192 | 22 | 11 | 1 | 27 | 131 |
+| Short answers, Difference | 192 | 47 | 7 | 0 | 29 | 109 |
+| Short answers, all | 768 | 80 | 18 | 2 | 81 | 587 |
+| Hard pairs, Groups | 64 | 0 | 0 | 0 | 6 | 58 |
+| Hard pairs, Years | 64 | 0 | 0 | 0 | 1 | 63 |
+| Hard pairs, Rank | 64 | 0 | 0 | 0 | 9 | 55 |
+| Hard pairs, Difference | 64 | 1 | 3 | 0 | 2 | 58 |
+| Hard pairs, all | 256 | 1 | 3 | 0 | 18 | 234 |
+
+A hard pair requires both responses to be correct. The harder prompts also change wording and difficulty. These are retrospective counts on the same questions under two training seeds, with one starting checkpoint. The two runs share the teachers' training answers.
+
+### How many of the stronger teacher's successes survived both runs?
+
+Group the short questions by which teachers solved them independently. Both, one and neither count how often the two 120B-trained students solved the same question. The last two columns compare them against the corresponding 14B-trained students as above. Only a repeated gain requires that both 14B-trained students failed.
+
+| Teacher successes | Items | Both | One | Neither | Repeated gains | Repeated losses |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B only | 243 | 83 | 21 | 139 | 41 | 5 |
+| Both teachers | 403 | 271 | 15 | 117 | 31 | 9 |
+| All 120B | 646 | 354 | 36 | 256 | 72 | 14 |
+
 ## Limits
 
 Answers are short and greedy with a 12-token limit. We have one held-out wording per skill in the main test. It remains possible that much of the gain reflects learning how to express a result or which operation a prompt requests. Nothing here demonstrates general reasoning parity, independent research ability, Mac speed, or successful transfer from a trillion-parameter model. [Try the portable file locally](MAC.md).

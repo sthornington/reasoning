@@ -15,6 +15,7 @@ from followups import row
 
 def report():
     import action_bridge
+    import action_recovery
     import contract_trial
     import gate_boundary
     import gate_guidance
@@ -133,6 +134,7 @@ def report():
         + gate_phase.report()
         + action_bridge.report()
         + reasoned_action.report()
+        + action_recovery.report()
         + contract_trial.report()
     )
 

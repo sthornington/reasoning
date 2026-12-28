@@ -112,7 +112,18 @@ REASONED = {
         ("reverse", "reversed work fit"),
     )
 }
+RECOVERY = {
+    f"recover-{kind}-{arm}": f"{kind.title()}, {label}"
+    for kind in MODELS
+    for arm, label in (
+        ("work", "teacher after work"),
+        ("empty", "teacher after empty field"),
+        ("reverse", "teacher after reversed work"),
+        ("random", "teacher at random sites"),
+    )
+}
 FILES = {
+    **RECOVERY,
     **REASONED,
     **ACTION,
     **FITS,
@@ -154,6 +165,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in RECOVERY:
+        import action_recovery
+
+        return action_recovery.marker(family(k))
     if k in REASONED:
         import reasoned_action
 
@@ -496,6 +511,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in RECOVERY:
+        import action_recovery
+
+        return action_recovery.checked(family(k))["edits"][k]
     if k in REASONED:
         import reasoned_action
 

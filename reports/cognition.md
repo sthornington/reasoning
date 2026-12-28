@@ -7975,6 +7975,7 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | 4 | 11 | 3,411.53 | 12.60 |
 | Quiet, protected | 98 | 52 | 39 | 2 | 10 | 0 | 7 | 14 | 3,411.53 | 13.14 |
 | Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | 8 | 16 | 3,694.36 | 12.81 |
+| Cut, teacher after work | 82 | 55 | 42 | 9 | 7 | 0 | 11 | 14 | 3,411.53 | 13.35 |
 | Intact, both orders | 64 | 53 | 39 | 14 | 20 | 0 | 6 | 12 | 3,694.36 | 12.86 |
 | Intact, last only | 50 | 39 | 36 | 13 | 20 | 0 | 5 | 11 | 3,694.36 | 11.14 |
 | Intact, both orders at random sites | 51 | 48 | 45 | 20 | 23 | 0 | 4 | 9 | 3,694.36 | 11.04 |
@@ -8020,6 +8021,7 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Random, protected | 8 | 12 | 3 | 14 | 11 | 13 |
 | Quiet, protected | 7 | 11 | 1 | 12 | 8 | 10 |
 | Intact, lifted | 0 | 5 | 0 | 17 | 11 | 12 |
+| Cut, teacher after work | 0 | 11 | 5 | 16 | 10 | 7 |
 | Intact, both orders | 0 | 8 | 0 | 19 | 12 | 20 |
 | Intact, last only | 0 | 3 | 0 | 20 | 13 | 20 |
 | Intact, both orders at random sites | 0 | 1 | 3 | 21 | 20 | 23 |
@@ -8066,6 +8068,7 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | Random, protected | 17 / 6 / 41 | 16 / 4 / 32 | 10 / 5 / 3 |
 | Quiet, protected | 15 / 8 / 37 | 13 / 7 / 26 | 8 / 7 / 2 |
 | Intact, lifted | 13 / 10 / 24 | 12 / 8 / 21 | 7 / 8 / 5 |
+| Cut, teacher after work | 11 / 12 / 44 | 9 / 11 / 33 | 5 / 10 / 2 |
 | Intact, both orders | 16 / 7 / 37 | 14 / 6 / 25 | 13 / 2 / 7 |
 | Intact, last only | 16 / 7 / 23 | 15 / 5 / 21 | 13 / 2 / 7 |
 | Intact, both orders at random sites | 17 / 6 / 31 | 16 / 4 / 29 | 15 / 0 / 8 |
@@ -8112,6 +8115,7 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Random, protected | 3 / 1 / 2 | 5 / 0 / 1 | 1 / 4 / 1 |
 | Quiet, protected | 4 / 2 / 0 | 6 / 0 / 0 | 4 / 1 / 1 |
 | Intact, lifted | 5 / 0 / 1 | 4 / 0 / 2 | 3 / 1 / 2 |
+| Cut, teacher after work | 5 / 0 / 1 | 5 / 0 / 1 | 4 / 2 / 0 |
 | Intact, both orders | 5 / 0 / 1 | 2 / 2 / 2 | 0 / 0 / 6 |
 | Intact, last only | 5 / 0 / 1 | 3 / 1 / 2 | 0 / 0 / 6 |
 | Intact, both orders at random sites | 4 / 1 / 1 | 0 / 2 / 4 | 0 / 0 / 6 |
@@ -8275,6 +8279,7 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 120B teacher | 117 | 117 | 117 | 58 | 24 | 11 | 0 | – | – | – |
 | Intact | 12 | 6 | 6 | 0 | 10 | 0 | 111 | – | 3,689.79 | 278.09 |
 | Cut | 18 | 1 | 1 | 0 | 0 | 0 | 116 | – | 3,407.87 | 393.39 |
+| Cut, teacher after work | 22 | 5 | 3 | 0 | 1 | 0 | 114 | – | 3,411.53 | 64.05 |
 | Intact, both orders | 2 | 2 | 2 | 1 | 10 | 0 | 115 | – | 3,694.36 | 23.88 |
 | Cut, both orders | 2 | 2 | 2 | 1 | 16 | 0 | 115 | – | 3,411.53 | 19.73 |
 
@@ -8285,6 +8290,7 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 120B teacher | 24 | 23 | 22 | 24 | 24 | 24 |
 | Intact | 0 | 0 | 0 | 6 | 0 | 10 |
 | Cut | 0 | 0 | 0 | 0 | 1 | 0 |
+| Cut, teacher after work | 0 | 1 | 0 | 0 | 2 | 1 |
 | Intact, both orders | 0 | 0 | 0 | 0 | 2 | 10 |
 | Cut, both orders | 0 | 0 | 0 | 0 | 2 | 16 |
 
@@ -8296,6 +8302,7 @@ Each cell counts shared successes, teacher successes the student missed, then st
 |---|---:|---:|---:|
 | Intact | 6 / 111 / 0 | 6 / 111 / 0 | 10 / 14 / 0 |
 | Cut | 1 / 116 / 0 | 1 / 116 / 0 | 0 / 24 / 0 |
+| Cut, teacher after work | 5 / 112 / 0 | 3 / 114 / 0 | 1 / 23 / 0 |
 | Intact, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 10 / 14 / 0 |
 | Cut, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 16 / 8 / 0 |
 
@@ -8368,6 +8375,40 @@ Lost and gained compare exact task identities. Same work counts identical first-
 | Cut, both orders | Work | Work, label | 0 | 0 | 5 | 126 |
 | Cut, both orders | No work, label | Work, label | 40 | 4 | 1 | – |
 
+### How much generated work changes the first search?
+
+Each request uses [one fixed work sequence](ACTIVATIONS.md#how-early-does-the-first-action-change) for every comparison, with cache reuse disabled. The first three columns count actions on the 120 tasks needing a lookup. Right requires the correct source and argument. Lost and gained compare with no work. Reading requires a supported answer on 24 separate controls. Same compares the parsed command, argument and token count with the full sequence across 144 requests. No tool is executed in this first-action diagnostic.
+
+| File | Work kept | Card | Web | Answer | Right | Lost | Gained | Reading | Same /144 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact, both orders | None | 24 | 84 | 12 | 68 | 0 | 0 | 17 | 20 |
+| Intact, both orders | First four | 24 | 64 | 32 | 49 | 26 | 7 | 20 | 14 |
+| Intact, both orders | First sixteen | 2 | 27 | 89 | 10 | 59 | 1 | 10 | 79 |
+| Intact, both orders | Last four | 13 | 53 | 54 | 38 | 31 | 1 | 14 | 45 |
+| Intact, both orders | Reversed | 9 | 79 | 26 | 47 | 22 | 1 | 9 | 16 |
+| Intact, both orders | All | 1 | 10 | 109 | 1 | 67 | 0 | 10 | 144 |
+| Intact, both orders | All, no label | 0 | 12 | 108 | 0 | 68 | 0 | 10 | 125 |
+| Intact, both orders | All repeated | 1 | 10 | 109 | 1 | 67 | 0 | 10 | 144 |
+| Cut, both orders | None | 39 | 81 | 0 | 71 | 0 | 0 | 10 | 19 |
+| Cut, both orders | First four | 19 | 63 | 37 | 39 | 40 | 8 | 18 | 33 |
+| Cut, both orders | First sixteen | 2 | 37 | 51 | 15 | 58 | 2 | 18 | 97 |
+| Cut, both orders | Last four | 8 | 93 | 18 | 43 | 30 | 2 | 13 | 38 |
+| Cut, both orders | Reversed | 8 | 67 | 24 | 42 | 37 | 8 | 2 | 19 |
+| Cut, both orders | All | 0 | 11 | 81 | 5 | 66 | 0 | 17 | 144 |
+| Cut, both orders | All, no label | 0 | 3 | 98 | 1 | 70 | 0 | 17 | 106 |
+| Cut, both orders | All repeated | 0 | 11 | 81 | 5 | 66 | 0 | 17 | 144 |
+
+The next table separates the required first source. Each entry requires both the right source and its exact argument. The last row for each student restricts the comparison to questions where the student produced more than sixteen work tokens. It excludes cases where keeping sixteen tokens already retained the full sequence. These subsets depend on model behavior and differ between students.
+
+| File | Subset | Tasks | None | First four | First sixteen | All | Reversed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Intact, both orders | Card | 72 | 21 | 14 | 1 | 0 | 5 |
+| Intact, both orders | Measurement | 48 | 47 | 35 | 9 | 1 | 42 |
+| Intact, both orders | More than sixteen tokens | 82 | 47 | 35 | 9 | 0 | 32 |
+| Cut, both orders | Card | 72 | 25 | 17 | 0 | 0 | 7 |
+| Cut, both orders | Measurement | 48 | 46 | 22 | 15 | 5 | 35 |
+| Cut, both orders | More than sixteen tokens | 115 | 69 | 39 | 15 | 5 | 42 |
+
 ### Can a fixed-size weight edit recover the decision to search?
 
 On [three versions of each request](ACTIVATIONS.md#can-we-transfer-the-conditional-effect-of-the-response-label), the correct first action changes between asking for the card, looking up the measurement and giving a verdict. Each training score uses the smallest correct-action margin in the triplet. Sum adds the effects measured separately. Joint applies the four shifts together.
@@ -8376,6 +8417,8 @@ On [three versions of each request](ACTIVATIONS.md#can-we-transfer-the-condition
 |---|---|---|---:|---:|
 | Intact | best | 12, 17, 19, 21 | +0.052 | +0.005 |
 | Intact | random | 4, 7, 9, 10 | -0.021 | -0.026 |
+| Cut | best | 0, 4, 16, 17 | +0.031 | +0.000 |
+| Cut | random | 6, 9, 11, 12 | -0.047 | -0.005 |
 
 The independent catalog uses twelve other exhibits in both question directions. Counts require the top token across the vocabulary. All requires every first action in a triplet. The margin uses only the four action classes. We close the work field immediately. Activation interventions use matched records, while each exported file sees a single request. Only the label control gets the response label. Changed counts modified FP16 input coefficients. File size covers the adapter alone.
 
@@ -8388,6 +8431,13 @@ The independent catalog uses twelve other exhibits in both question directions. 
 | Intact | Action fit | 19 | 21 | 4 | 4 | -1.046 | 265,836 | 4,796,096 |
 | Intact | Random action sites | 18 | 22 | 4 | 4 | -1.041 | 254,834 | 4,796,096 |
 | Intact | Reversed action fit | 18 | 21 | 5 | 5 | -1.130 | 265,838 | 4,796,096 |
+| Cut | Original | 21 | 23 | 1 | 1 | -0.878 | – | – |
+| Cut | Label supplied | 21 | 23 | 8 | 8 | -0.302 | – | – |
+| Cut | Selected activation | 21 | 23 | 1 | 1 | -0.868 | – | – |
+| Cut | Random activation | 19 | 24 | 1 | 1 | -0.865 | – | – |
+| Cut | Action fit | 20 | 23 | 1 | 1 | -0.801 | 178,203 | 3,837,632 |
+| Cut | Random action sites | 20 | 24 | 1 | 1 | -0.918 | 184,683 | 3,837,632 |
+| Cut | Reversed action fit | 19 | 24 | 1 | 1 | -0.876 | 178,203 | 3,837,632 |
 
 Positive changes favor the selected sites on the weakest decision in each triplet. Pair the same exhibit across both transfer panels, then resample twelve exhibits 2,000 times. The 95% intervals describe exhibit variation. They do not include variation in training, models or random layer sets.
 
@@ -8398,6 +8448,88 @@ Positive changes favor the selected sites on the weakest decision in each triple
 | Intact | Fit vs original | +0.052 | 11 | +0.016 to +0.086 |
 | Intact | Fit vs random | -0.005 | 5 | -0.050 to +0.042 |
 | Intact | Fit vs reversed | +0.083 | 9 | +0.036 to +0.133 |
+| Cut | Activation vs original | +0.010 | 8 | -0.013 to +0.034 |
+| Cut | Activation vs random | -0.003 | 6 | -0.018 to +0.016 |
+| Cut | Fit vs original | +0.078 | 11 | +0.049 to +0.106 |
+| Cut | Fit vs random | +0.117 | 12 | +0.091 to +0.138 |
+| Cut | Fit vs reversed | +0.075 | 12 | +0.049 to +0.101 |
+
+### Can the search signal be restored after the student generates work?
+
+We [changed the source of the correction](ACTIVATIONS.md#can-we-restore-search-after-the-student-generates-its-own-work). Both prompts now end in the same closing token. Closed counts natural closes before truncation in the 108 original runs. Cropped counts prefixes longer than 128 tokens. Average kept counts tokens per prompt. Shared counts layers selected by both this search and the earlier label experiment.
+
+| Width | Closed /108 | Cropped /108 | Average kept | Selected layers | Shared /4 |
+|---|---:|---:|---:|---|---:|
+| Intact | 108 | 0 | 23.5 | 22, 23, 24, 25 | 0 |
+| Cut | 105 | 0 | 32.3 | 20, 23, 24, 25 | 0 |
+
+The two transfer panels combine 12 exhibits in opposite directions. All requires the right first token in every version of a triplet. The original model generated the same work for every intervention on a given prompt. Only the empty-field control omits this work. The single-prompt weight edits are reloaded before scoring. Their live tool trials regenerate work from scratch.
+
+| Width | Condition | Card /24 | Web /24 | Verdict /24 | All /24 | Margin | Changed | Adapter bytes |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Intact | Generated work | 0 | 2 | 15 | 0 | -7.911 | – | – |
+| Intact | Empty field | 18 | 21 | 4 | 4 | -1.098 | – | – |
+| Intact | Selected activation | 0 | 2 | 15 | 0 | -7.791 | – | – |
+| Intact | Random activation | 0 | 2 | 15 | 0 | -7.899 | – | – |
+| Intact | Work-conditioned fit | 0 | 2 | 15 | 0 | -7.826 | 267,924 | 4,796,096 |
+| Intact | Random work sites | 0 | 2 | 15 | 0 | -7.910 | 267,810 | 4,796,096 |
+| Intact | Reversed work fit | 0 | 2 | 15 | 0 | -7.993 | 267,926 | 4,796,096 |
+| Cut | Generated work | 0 | 1 | 17 | 0 | -8.786 | – | – |
+| Cut | Empty field | 21 | 23 | 1 | 1 | -0.878 | – | – |
+| Cut | Selected activation | 1 | 1 | 17 | 0 | -8.499 | – | – |
+| Cut | Random activation | 0 | 1 | 17 | 0 | -8.786 | – | – |
+| Cut | Work-conditioned fit | 1 | 1 | 17 | 0 | -8.643 | 195,571 | 3,837,632 |
+| Cut | Random work sites | 1 | 1 | 17 | 0 | -8.814 | 195,264 | 3,837,632 |
+| Cut | Reversed work fit | 0 | 1 | 17 | 0 | -8.937 | 195,571 | 3,837,632 |
+
+Positive changes favor the selected sites on the weakest decision in each triplet. Pair the same exhibit across both transfer panels, then resample twelve exhibits 2,000 times. The 95% intervals describe exhibit variation. They do not include variation in training, models or random layer sets.
+
+| Width | Comparison | Margin change | Improved /12 | 95% interval |
+|---|---|---:|---:|---|
+| Intact | Activation vs original | +0.120 | 12 | +0.077 to +0.168 |
+| Intact | Activation vs random | +0.108 | 11 | +0.066 to +0.146 |
+| Intact | Fit vs original | +0.085 | 11 | +0.052 to +0.121 |
+| Intact | Fit vs random | +0.083 | 9 | +0.039 to +0.125 |
+| Intact | Fit vs reversed | +0.167 | 10 | +0.090 to +0.245 |
+| Cut | Activation vs original | +0.288 | 11 | +0.129 to +0.453 |
+| Cut | Activation vs random | +0.288 | 11 | +0.122 to +0.449 |
+| Cut | Fit vs original | +0.143 | 10 | +0.027 to +0.268 |
+| Cut | Fit vs random | +0.171 | 10 | +0.036 to +0.312 |
+| Cut | Fit vs reversed | +0.294 | 10 | +0.066 to +0.546 |
+
+### Can the student recover a teacher command after generating work?
+
+The [four fits](ACTIVATIONS.md#can-the-student-recover-a-teacher-command-after-generating-work) share the same 192 training examples built from 24 verified teacher trajectories. The empty field omits the work. Reversal changes token order while keeping length fixed. Random sites use the original work. Kept averages the number of work tokens per prompt. Cropped counts prefixes longer than 128 tokens. Rank is the smallest protected input rank across the four layers. Drift is the largest relative change of the adapter output on those fixed inputs after reloading. Loss averages the first or last six batches. Different batches have different prompts.
+
+| Fit | Layers | Kept | Cropped /192 | Rank | Drift | First loss | Last loss | Adapter bytes |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Cut, teacher after work | 20, 23, 24, 25 | 25.0 | 0 | 256 | 1.39e-03 | 6.251 | 3.034 | 3,837,632 |
+| Cut, teacher after empty field | 20, 23, 24, 25 | 0 | – | 256 | 8.83e-04 | 2.765 | 0.573 | 3,837,632 |
+| Cut, teacher after reversed work | 20, 23, 24, 25 | 25.0 | 0 | 256 | 1.27e-03 | 5.309 | 1.659 | 3,837,632 |
+| Cut, teacher at random sites | 4, 7, 9, 10 | 25.0 | 0 | 256 | 1.06e-04 | 6.172 | 4.143 | 3,837,632 |
+
+The exported students start afresh on the independent catalog. First requires the correct tool and argument. Complete requires the right calls in order and the supported verdict. Lost and gained compare complete solutions against the same student's original adapter at the same allowance. Teacher counts compare the same task IDs under the same policy.
+
+| Fit | Tokens | First /120 | Complete /120 | Lost | Gained | Reading /24 | Teacher kept | Teacher missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cut, teacher after work | 24 | 82 | 42 | 14 | 12 | 7 | 9 | 11 |
+| Cut, teacher after work | 768 | 22 | 3 | 2 | 3 | 1 | 3 | 114 |
+
+Did the edit encourage search even when all the evidence was present? Each group counts first replies. Calls include incorrect arguments. Rejected includes invalid commands and timeouts. The first three columns after the allowance cover 120 tasks requiring a lookup. The last three cover 24 reading controls.
+
+| Fit | Tokens | Calls | Answers | Rejected | Unneeded calls | Reading answers | Reading rejected |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Cut, original | 24 | 115 | 5 | 0 | 1 | 23 | 0 |
+| Cut, teacher after work | 24 | 120 | 0 | 0 | 15 | 9 | 0 |
+| Cut, original | 768 | 3 | 95 | 22 | 0 | 23 | 1 |
+| Cut, teacher after work | 768 | 77 | 14 | 29 | 10 | 1 | 13 |
+
+The same exported files also face unaided reasoning pairs and games. Each pair requires two correct answers. Losses and gains use the student's original adapter. Teacher counts use the 120B reference on the same tasks.
+
+| Fit | Task | Before | After | Lost | Gained | Teacher kept | Teacher missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Cut, teacher after work | Pairs /112 | 22 | 18 | 4 | 0 | 18 | 77 |
+| Cut, teacher after work | Games /24 | 0 | 0 | 0 | 0 | 0 | 24 |
 
 ### Can one resident adapter switch between tools and unaided reasoning?
 

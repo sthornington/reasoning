@@ -186,6 +186,7 @@ def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
     import action_boundary
     import action_bridge
+    import action_recovery
     import action_replay
     import amount_response
     import answer_route
@@ -593,18 +594,39 @@ def order_followups(early_layouts, trimmed):
                     yield independent.pop("independent-deliberating-" + anchors[1])
                     for width in ("intact", "cut"):
                         yield reasoned_action.job(width)
-                    for arm in range(3):
-                        if arm == 1:
-                            yield from gate_phase.jobs()
-                        for width in ("intact", "cut"):
-                            action_keys = [
-                                fit.arms(width)[arm]
+
+                    def check_commands(keys):
+                        yield from state_tools.jobs("direct", keys)
+                        for name in keys:
+                            yield independent.pop("independent-direct-" + name)
+                            yield independent.pop("independent-deliberating-" + name)
+
+                    # Check the smaller deployment first. Compare the two
+                    # one-token edits with training the full teacher command.
+                    for width in ("cut", "intact"):
+                        yield action_recovery.job(width)
+                        recovery_candidate = action_recovery.arms(width)[0]
+                        yield from check_commands([recovery_candidate])
+                        yield from layer_reserve.jobs((recovery_candidate,))
+                        yield from check_commands(
+                            [
+                                fit.arms(width)[0]
                                 for fit in (action_bridge, reasoned_action)
                             ]
-                            yield from state_tools.jobs("direct", action_keys)
-                            for key in action_keys:
-                                yield independent.pop("independent-direct-" + key)
-                                yield independent.pop("independent-deliberating-" + key)
+                        )
+                    yield from gate_phase.jobs()
+                    for arm in range(1, 4):
+                        for width in ("cut", "intact"):
+                            yield from check_commands(
+                                [action_recovery.arms(width)[arm]]
+                            )
+                            if arm < 3:
+                                yield from check_commands(
+                                    [
+                                        fit.arms(width)[arm]
+                                        for fit in (action_bridge, reasoned_action)
+                                    ]
+                                )
                     # Compare a single resident adapter with both standalone controls.
                     for width, anchor in zip(("intact", "cut"), anchors, strict=True):
                         yield from work_repeat.trials((anchor,))
@@ -626,6 +648,9 @@ def order_followups(early_layouts, trimmed):
                     yield from layer_reserve.jobs(swap_tests)
                     yield from layer_reserve.jobs(
                         (*card_order_fit.ACTION, *card_order_fit.REASONED)
+                    )
+                    yield from layer_reserve.jobs(
+                        k for k in card_order_fit.RECOVERY if not k.endswith("-work")
                     )
                     yield order_replay.job("teacher")
                     for key in order_replay.FILES:
