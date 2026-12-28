@@ -196,6 +196,7 @@ def order_followups(early_layouts, trimmed):
     import block_trade
     import card_order_cut
     import card_order_fit
+    import card_parity
     import compact_lora
     import compact_lora_trial
     import contract_trial
@@ -844,8 +845,12 @@ def order_followups(early_layouts, trimmed):
                     )
                     yield independent.pop("independent-deliberating-" + long_tools[0])
                     yield from trade(24, "14B-matched")
+                    yield card_parity.job(block_trade.w.pg.base(24))
+                    yield card_parity.job(block_trade.keys(24, "14B-matched")[0])
                     yield from trade(24, "14B-pooled")
+                    yield card_parity.job(block_trade.keys(24, "14B-pooled")[0])
                     yield from trade(24, "14B-contrast")
+                    yield card_parity.job(block_trade.keys(24, "14B-contrast")[0])
                     early_tools = {
                         block_trade.keys(24, guide)[0]: guide.split("-")[0]
                         for guide in block_trade.actions.GUIDES
@@ -861,6 +866,9 @@ def order_followups(early_layouts, trimmed):
                     yield from trade(24, "8B-matched")
                     yield from trade(24, "8B-pooled")
                     yield from trade(24, "8B-contrast")
+                    for guide in block_trade.actions.GUIDES:
+                        if guide.startswith("8B-"):
+                            yield card_parity.job(block_trade.keys(24, guide)[0])
                     for model, guide in early_tools.items():
                         if guide == "8B":
                             yield independent.pop("independent-deliberating-" + model)
@@ -911,6 +919,8 @@ def order_followups(early_layouts, trimmed):
                     yield from trade(14, "14B")
                     for guide in block_trade.actions.GUIDES:
                         yield from trade(14, guide)
+                    for key in card_parity.files(14):
+                        yield card_parity.job(key)
                     yield work_cross.job("middle", 2)
                     yield from rescale(14)
                     yield writer_reference.job("student", "repeat")

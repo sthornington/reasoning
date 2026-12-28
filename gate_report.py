@@ -18,6 +18,7 @@ def report():
     import action_filter
     import action_recovery
     import action_refit
+    import card_parity
     import contract_trial
     import evidence_triples
     import gate_boundary
@@ -189,6 +190,7 @@ def report():
         + trade_actions.report()
         + native_actions.report()
         + evidence_triples.report()
+        + card_parity.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()
