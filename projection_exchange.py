@@ -49,14 +49,14 @@ def config(n):
     }
 
 
-def panels(tok, device):
+def panels(tok, device, specs=PANELS):
     import torch
 
     import stream_balance as s
 
     result = {}
     prompts = {q.prompt for q in s.fresh()}
-    for label, (seed, count, pinned) in PANELS.items():
+    for label, (seed, count, pinned) in specs.items():
         cases = s.fresh(seed)
         req = [(s.s.live.pr.DIRECT, q.prompt) for q in cases]
         if any(q in prompts for _, q in req):
