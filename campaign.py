@@ -195,6 +195,7 @@ def order_followups(early_layouts, trimmed):
     import digit_cross
     import digit_edit
     import digit_read
+    import digit_review
     import digit_route
     import display_trial as display
     import down_lora
@@ -421,6 +422,7 @@ def order_followups(early_layouts, trimmed):
             yield from main_fit[:3]
             yield from suffix[:3]
             yield digit_cross.job()
+            yield digit_review.job()
             yield main_fit[-1]
             yield suffix[3]
     for runs, control in zip(digit_runs, suffix[4:], strict=True):

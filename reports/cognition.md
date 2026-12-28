@@ -5563,6 +5563,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, trained answers | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 4.7 |
 | 1.71B, answer sites | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 70.1 |
 | 1.71B, reverse signal | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 69.5 |
+| 1.71B, digit mean | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 286.5 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5590,6 +5591,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, trained answers | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, answer sites | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 1.71B, reverse signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, digit mean | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5620,6 +5622,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B, trained answers | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, answer sites | 1/47 | 0/34 | 14 | 0 |
 | 1.71B, reverse signal | 0/47 | 0/34 | 14 | 0 |
+| 1.71B, digit mean | 0/47 | 1/34 | 14 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5651,6 +5654,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B, trained answers | 23 | 4.2 | 224 | 0 | 0 | 0 |
 | 1.71B, answer sites | 23 | 68.5 | 170 | 13 | 41 | 5 |
 | 1.71B, reverse signal | 18 | 68.8 | 155 | 13 | 56 | 0 |
+| 1.71B, digit mean | 25 | 320.0 | 90 | 85 | 49 | 51 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -6091,6 +6095,28 @@ Last applies the new weights only at the final position. All applies them to eve
 | 1.71B, offset digit | All | 21 | 13 | 11 | 20 | 65 | 8 |
 | 1.71B, opposite digit signal | Last | 6 | 3 | 4 | 1 | 14 | 1 |
 | 1.71B, opposite digit signal | All | 4 | 2 | 6 | 3 | 15 | 0 |
+
+## How far can we remove the answer prefix in the standalone runtime?
+
+On the [same 400 fresh questions](ACTIVATIONS.md#does-the-digit-edit-help-complete-the-same-answers), the model receives the worked calculation. Withhold the last digit, the last two digits or the whole answer. The last two tests coincide on two-digit answers. Each run gives the exported file eight tokens. Next counts correct first predictions and Exact requires the entire missing suffix and end token. Both requires both replies of the pair to be exact. Lost and Added compare exact replies with the unedited 1.71B student. Length counts wrong lengths or unfinished replies.
+
+| File | Withheld | Next /400 | Exact /400 | Both /200 | Lost | Added | Length |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1.71B trained steps | last | 107 | 107 | 18 | 0 | 0 | 6 |
+| 1.71B trained steps | two | 178 | 55 | 9 | 0 | 0 | 33 |
+| 1.71B trained steps | whole | 272 | 52 | 9 | 0 | 0 | 33 |
+| 1.71B, digit mean | last | 180 | 156 | 44 | 46 | 95 | 88 |
+| 1.71B, digit mean | two | 155 | 76 | 18 | 23 | 44 | 93 |
+| 1.71B, digit mean | whole | 199 | 69 | 15 | 22 | 39 | 102 |
+
+### Did generation reach the right final position?
+
+When generating the full number, Prefix counts replies that reached the last digit with the correct preceding digits. Through also requires the correct final digit. Exact requires the end token too. Missed prefix counts cases where the model predicted the last digit given the correct prefix but failed to generate that prefix itself. Repeat counts identical token sequences on the 228 two-digit questions that received the same input twice.
+
+| File | Prefix /400 | Through /400 | Exact /400 | Missed prefix /400 | Repeat /228 |
+|---|---:|---:|---:|---:|---:|
+| 1.71B trained steps | 171 | 52 | 52 | 53 | 217 |
+| 1.71B, digit mean | 140 | 75 | 69 | 103 | 213 |
 
 ## Which arithmetic changes can the model follow unaided?
 

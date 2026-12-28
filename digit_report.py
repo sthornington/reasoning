@@ -81,14 +81,16 @@ def report():
     lines = table(f.checked())
     if e.DONE.exists():
         lines += interventions(e.checked())
-        lines += completion() + crossing()
+        lines += completion() + crossing() + review()
     return lines
 
 
 def completion():
     import digit_completion as c
 
-    scores = {k: c.checked(k) for k in c.ARMS if c.marker(k).exists()}
+    details = {k: c.details(k) for k in c.ARMS if c.marker(k).exists()}
+    scores = {k: value[0] for k, value in details.items()}
+    trajectories = []
     if "small" not in scores:
         return []
     lines = [
@@ -105,6 +107,7 @@ def completion():
             "small": "1.71B trained steps",
             **e.FILES,
         }[k]
+        trajectories.append(row(name, *details[k][1]))
         for mode, (first, exact, pairs, wrong) in v.items():
             base = scores["small"][mode][1]
             lines.append(
@@ -119,7 +122,18 @@ def completion():
                     wrong,
                 )
             )
-    return [*lines, ""]
+    return [
+        *lines,
+        "",
+        "### Did generation reach the right final position?",
+        "",
+        "When generating the full number, Prefix counts replies that reached the last digit with the correct preceding digits. Through also requires the correct final digit. Exact requires the end token too. Missed prefix counts cases where the model predicted the last digit given the correct prefix but failed to generate that prefix itself. Repeat counts identical token sequences on the 228 two-digit questions that received the same input twice.",
+        "",
+        "| File | Prefix /400 | Through /400 | Exact /400 | Missed prefix /400 | Repeat /228 |",
+        "|---|---:|---:|---:|---:|---:|",
+        *trajectories,
+        "",
+    ]
 
 
 def crossing():
@@ -170,6 +184,49 @@ def crossing():
                     key,
                     *(totals(rec["probes"][kind])[0] for kind in c.STAGES),
                     *totals(rec["model"]["full"]),
+                )
+            )
+    return [*lines, ""]
+
+
+def review():
+    import digit_review as v
+
+    if not v.DONE.exists():
+        return []
+    stats, raw = v.checked()
+    lines = [
+        "## Can a second pass review the last digit of the student's own answer?",
+        "",
+        "This [exploratory follow-up](ACTIVATIONS.md#can-the-student-review-its-own-last-digit) reuses 400 questions from the prefix test. Provided supplies only the calculation. Unaided starts at the question. Neither supplies any digits of the answer. The unedited student writes the draft. Both reviewers receive the same draft through its penultimate digit and can replace only its last digit. Lost and Added compare against the draft. Time includes the draft and the indicated review calls. It excludes loading or switching adapters.",
+        "",
+        "The edited reviewer adds a second 2,133,696-byte adapter. The base and both adapters together occupy 1,068,030,240 bytes. The experiment runs the two adapters in sequence.",
+        "",
+        "| Input | Reviewer | Eligible | Changed | Correct /400 | Both /200 | Lost | Added | Seconds |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for mode in v.CONDITIONS:
+        base = stats[mode]["draft"][0]
+        for arm, name in (
+            ("draft", "None"),
+            ("small", "Original"),
+            ("units-real", "Edited"),
+        ):
+            correct, pairs, changed = stats[mode][arm]
+            seconds = raw[mode]["draft_seconds"] + (
+                0 if arm == "draft" else raw[mode][arm]["seconds"]
+            )
+            lines.append(
+                row(
+                    mode,
+                    name,
+                    len(raw[mode]["eligible"]),
+                    len(changed),
+                    len(correct),
+                    len(pairs),
+                    len(base - correct),
+                    len(correct - base),
+                    f"{seconds:.1f}",
                 )
             )
     return [*lines, ""]

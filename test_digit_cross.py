@@ -93,6 +93,7 @@ class SuffixTests(unittest.TestCase):
             data["whole"]["tokens"][0] = [6, 7, 2]
             data["whole"]["tokens"][3] = [5, 7, 8, 2]
             data["whole"]["tokens"][6] = [6] * dc.LIMIT
+            self.assertEqual(dc.trajectory(data), (398, 397, 397, 2, 0))
             a, b, p, n = dc.score(data)["whole"]
             self.assertEqual((len(a), len(b), len(p), n), (399, 397, 197, 2))
             data["last"]["tokens"][0] = [8]

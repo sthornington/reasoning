@@ -120,7 +120,18 @@ class Policy(unittest.TestCase):
         ):
             model = Portable(client, 12, "deliberating")
             direct = Portable(client, 12, "direct")
-        results = generate(model, direct, prompts)
+        traces = []
+        results = generate(model, direct, prompts, traces=traces)
+        self.assertEqual(
+            traces,
+            [
+                [35, 45, 2],
+                [40] * CAP + END + [47, 2],
+                [70] + END + [48, 2],
+                [49] * (CAP - 2) + [35, 46, 54, 2],
+                [51] * CAP + END + [111] * LIMIT,
+            ],
+        )
         self.assertEqual(
             results,
             [

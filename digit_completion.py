@@ -102,11 +102,40 @@ def score(data):
     return scores
 
 
-def checked(k):
+def trajectory(data):
+    before, through, exact, ready, repeated = set(), set(), set(), set(), set()
+    for i, (q, full, partial, last) in enumerate(
+        zip(
+            cached(),
+            data["whole"]["tokens"],
+            data["two"]["tokens"],
+            data["last"]["tokens"],
+            strict=True,
+        )
+    ):
+        target = split(q, "whole")[1]
+        if full[: len(target) - 2] == target[:-2]:
+            before.add(i)
+        if full[: len(target) - 1] == target[:-1]:
+            through.add(i)
+        if full == target:
+            exact.add(i)
+        if last[0] == target[-2]:
+            ready.add(i)
+        if len(target) == 3 and partial == full:
+            repeated.add(i)
+    return (len(before), len(through), len(exact), len(ready - before), len(repeated))
+
+
+def details(k):
     doc = read(marker(k))
     if doc["config"] != config(k) or doc["digest"] != digest(doc["data"]):
         raise ValueError("Different completion run")
-    return score(doc["data"])
+    return score(doc["data"]), trajectory(doc["data"])
+
+
+def checked(k):
+    return details(k)[0]
 
 
 def run(k):

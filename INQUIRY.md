@@ -19,6 +19,25 @@ Both operations improved at both test depths. The edited model kept the same 2,1
 
 **The gain has not carried over to full answers.** On [64 different problem pairs](reports/cognition.md#can-the-exported-files-finish-the-same-calculations) the original and edited versions both solved one pair with all the work supplied but no answer digits. Unaided, the score went from two pairs to one. Complete [tool decisions](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens) fell from 4 to 1 out of 72. The 120B teacher completed 27. These small counts are uncertain and give us no reason to accept the edit for deployment.
 
+**Generation also became more expensive.** On the [unaided reasoning test](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate), both 1.71B files solved one of 112 pairs and won zero of 24 games. They solved different pairs. Each lost 94 reasoning pairs and 24 games the 120B teacher solved. Average length across the 224 individual reasoning replies rose from 36.4 to 320.0 tokens. The edited model failed to finish 51 replies, up from zero. Batched model time including games rose from 56.3 to 286.5 seconds on this GB10.
+
+## How much of the digit gain survived a fresh test?
+
+**In the standalone runtime the gain was largest with just one digit left to generate.** We [withheld different portions of the answer](reports/cognition.md#how-far-can-we-remove-the-answer-prefix-in-the-standalone-runtime) on the same 400 new questions. Both models still received the reference calculation. The panel has 228 two-digit answers and 172 three-digit answers.
+
+| Score out of 400 unless marked | Original | Edited |
+|---|---:|---:|
+| Correct last digit given all the earlier digits | 107 | 180 |
+| Correct last digit followed immediately by the end marker | 107 | 156 |
+| Correct final two digits and end marker | 55 | 76 |
+| Correct whole number and end marker | 52 | 69 |
+| Correct whole addition answer /200 | 50 | 67 |
+| Correct whole subtraction answer /200 | 2 | 2 |
+
+**The edit helped finishes and hurt starts.** With the whole answer withheld, the number of correct first digits fell from 272 to 199. The model [reached the last digit with a correct prefix](reports/cognition.md#did-generation-reach-the-right-final-position) on 171 questions before editing and 140 after. Among 127 cases where both generated the correct preceding digits, the original model finished 42 correctly and the edited model finished 64. This subset was identified after inspecting results.
+
+The edited model gained 39 complete answers and lost 22. Complete pairs rose from 9 to 15 out of 200. Repeated prompts produced identical sequences on 217 of 228 two-digit questions for the original file and 213 for the edited file. Small differences between runs can reflect runtime variability.
+
 ## Where does the answer become readable?
 
 **The largest change came between layers 20 and 21.** We [measured all 26 layers](reports/cognition.md#can-the-students-identify-a-digit-from-their-own-activations) using 400 training and 400 held-out questions. A classifier receives the activation of one question at a time. Every input digit occurs with every target digit equally often. We never give it the answer digit, another question or the wider student's activations at test time.

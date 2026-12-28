@@ -15,11 +15,12 @@ class Reply:
     state: str
 
 
-def generate(engine, direct, prompts):
-    """Accept native token lists through the open work marker. Return only final answers."""
+def generate(engine, direct, prompts, *, traces=None):
+    """Return final answers. An optional private buffer receives completion token IDs."""
     if not prompts or any(ids[-1:] != [34] for ids in prompts):
         raise ValueError("Expected an open work field")
     results = [None] * len(prompts)
+    paths = [None] * len(prompts)
     ordinary = []
     forced = []
     first = engine.complete(prompts, CAP)
@@ -29,6 +30,7 @@ def generate(engine, direct, prompts):
         if state != "closed":
             forced.append((i, prompts[i] + prefix + END, state))
         elif finished:
+            paths[i] = r["tokens"]
             results[i] = Reply(text, len(r["tokens"]), True, state)
         else:
             ordinary.append((i, prompts[i] + r["tokens"]))
@@ -40,13 +42,17 @@ def generate(engine, direct, prompts):
             tokens = first[i]["tokens"] + r["tokens"]
             full = {**r, "tokens": tokens, "tokens_predicted": len(tokens)}
             text, _, done = engine.decode(full, BUDGET)
+            paths[i] = tokens
             results[i] = Reply(text, len(tokens), done, "closed")
     if forced:
         raw = direct.complete([x for _, x, _ in forced], LIMIT)
-        for (i, _, state), r in zip(forced, raw, strict=True):
+        for (i, prior, state), r in zip(forced, raw, strict=True):
+            paths[i] = prior[len(prompts[i]) :] + r["tokens"]
             text, _, done = direct.decode(r, LIMIT)
             used = len(first[i]["tokens"]) + len(END) + len(r["tokens"])
             results[i] = Reply(text, used, done, state)
     if any(v is None or not 1 <= v.tokens <= BUDGET for v in results):
         raise RuntimeError("Incomplete or over-budget answer")
+    if traces is not None:
+        traces.extend(paths)
     return results
