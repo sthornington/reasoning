@@ -47,6 +47,7 @@ def report():
     import writer_geometry
     import writer_reference
     import writer_sign
+    import writer_sites
 
     if not h.DONE.exists():
         return []
@@ -175,6 +176,7 @@ def report():
         + writer_delta.report()
         + writer_effect.report()
         + writer_sign.report()
+        + writer_sites.report()
         + writer_reference.report()
         + trajectory_prompt.report()
         + parcel_report.report()

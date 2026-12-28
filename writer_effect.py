@@ -168,6 +168,10 @@ def verify(doc, cfg):
         or set(data) != set(cfg["hashes"])
     ):
         raise ValueError("Different files")
+    return validate_moments(data)
+
+
+def validate_moments(data):
     ref = next(iter(data.values()))
     for results in data.values():
         if set(results) != set(TEACHERS):

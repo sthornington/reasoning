@@ -305,6 +305,7 @@ def order_followups(early_layouts, trimmed):
     import writer_geometry
     import writer_reference
     import writer_sign
+    import writer_sites
     import writer_teacher
 
     def reserve(roles):
@@ -769,6 +770,7 @@ def order_followups(early_layouts, trimmed):
                     yield next(small_answers)
                     yield from swap_teacher(24)
                     yield from response_exports
+                    yield writer_sites.job(24)
                     # Measure stopping effects on each checkpoint before its repairs.
                     middle_generation = iter(stream_reason.jobs("middle"))
                     yield next(middle_generation)
@@ -796,6 +798,7 @@ def order_followups(early_layouts, trimmed):
                     yield from writers(14)
                     yield from fit_response(14)
                     yield from swap_teacher(14)
+                    yield writer_sites.job(14)
                     yield from native_generation
                     yield from deadlines
                     yield from work_repeat.trials(paired_stream.FILES)
