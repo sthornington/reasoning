@@ -40,4 +40,11 @@ BLEND = {
     "rule-blend-four": "Rank four activation fit",
     "rule-blend-smallmean": "Rank four mean",
 }
-ALL = {**ADAPTERS, **BALANCE, **PROTECT, **MATCH, **BLEND, **PROCESS}
+REUSE = {
+    "rule-remeasure": "Remeasured direction",
+    "rule-reuse": "Transferred direction",
+    "rule-remeasure-flip": "Remeasured reflection",
+    "rule-reuse-flip": "Transferred reflection",
+}
+WORK_FILES = {**PROCESS, **REUSE}
+ALL = {**ADAPTERS, **BALANCE, **PROTECT, **MATCH, **BLEND, **WORK_FILES}

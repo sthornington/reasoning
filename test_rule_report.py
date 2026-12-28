@@ -75,6 +75,31 @@ class Report(unittest.TestCase):
             for key in rep.r.MODELS
         }
         rows = list(rep.head_to_head(24, results))
+        labels = rep.r.MODELS
+        expected = {
+            (labels[key], labels[control], skill)
+            for key, controls in {
+                "rule-remeasure": (
+                    rep.r.BASE,
+                    "rule-work-bare",
+                    "rule-remeasure-flip",
+                    "rule-reuse",
+                ),
+                "rule-reuse": (rep.r.BASE, "rule-work-bare", "rule-reuse-flip"),
+            }.items()
+            for control in controls
+            for skill in rep.r.DOMAINS
+        }
+        for k in rep.r.REUSE:
+            del results[k]
+        previous = list(rep.head_to_head(24, results))
+        additions = set(rows) - set(previous)
+        self.assertEqual(len(rows), len(previous) + len(expected))
+        self.assertTrue(set(previous) <= set(rows))
+        self.assertEqual(
+            {tuple(line.split(" | ")[1:4]) for line in additions}, expected
+        )
+        rows = previous
         self.assertEqual(len(rows), 60)
         self.assertEqual(len(set(rows)), 60)
         del results["rule-work-bare"]

@@ -9,7 +9,15 @@ from skills_probe import digest
 from width_study import read
 
 r = work.r
-FILES = (r.BASE, work.VALID, work.ROTATED, work.EMPTY, work.QUIET, "rule-balanced")
+FILES = (
+    r.BASE,
+    work.VALID,
+    work.ROTATED,
+    work.EMPTY,
+    work.QUIET,
+    "rule-balanced",
+    *r.REUSE,
+)
 
 
 def marker(k):

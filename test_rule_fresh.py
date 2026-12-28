@@ -18,7 +18,8 @@ class RuleTransfer(unittest.TestCase):
         base = f.marker(f.r.BASE)
         self.assertEqual(f.marker("teacher"), f.fresh.marker("teacher"))
         self.assertNotIn(f.work.PILOT, f.FILES)
-        self.assertEqual(len(set(f.FILES)), 6)
+        self.assertEqual(len(set(f.FILES)), 6 + len(f.r.REUSE))
+        self.assertTrue(set(f.r.REUSE) <= set(f.FILES))
         for k, job in zip(f.FILES, f.jobs(), strict=True):
             self.assertEqual(tasks.count(job), 1)
             self.assertIn(f.fresh.INPUTS, job.requires)

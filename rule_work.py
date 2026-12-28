@@ -322,7 +322,7 @@ def report():
     if digest(lookup) != EXPECTED:
         raise ValueError("Changed calculation reference")
     rows = []
-    for k, label in models.PROCESS.items():
+    for k, label in models.WORK_FILES.items():
         if not r.marker(k).exists():
             continue
         data, _ = r.checked(k)
