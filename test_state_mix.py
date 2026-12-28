@@ -183,3 +183,34 @@ class Mix(unittest.TestCase):
             b = next(z.jobs([k]))
             self.assertIn(sites.DONE, b.requires)
             self.assertIn(b.marker, next(fresh.trials([k])).requires)
+
+    def test_first_lookup_gates_second_action(self):
+        import state_report as r
+
+        panel = [
+            {"uid": k, "name": "n", "above": True, "condition": k}
+            for k in m.x.CONDITIONS
+        ]
+        wins = {("n", k, True) for k in ("present", "other")}
+        rows = [
+            {
+                "uid": k,
+                "actions": [
+                    ["facts", "n", 4],
+                    ["answer" if k == "present" else "web", "", 3],
+                ],
+            }
+            for k in m.x.CONDITIONS
+        ]
+        out = r.paired_actions(panel, rows, wins)
+        self.assertEqual((out["matched"], out["both"], out["complete"]), (1, 1, 1))
+        rows[0]["actions"][0][0] = "web"
+        rows[1]["actions"][1][0] = "web"
+        out = r.paired_actions(panel, rows, set())
+        self.assertEqual(
+            (out["first"], out["web"], out["matched"], out["both"]), (0, 1, 1, 0)
+        )
+        rows[2]["actions"][0][1] = "different"
+        self.assertEqual(r.paired_actions(panel, rows, set())["matched"], 0)
+        self.assertRaises(ValueError, r.paired_actions, panel, rows[::-1], set())
+        self.assertRaises(ValueError, r.paired_actions, panel[:-1], rows[:-1], set())

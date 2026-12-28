@@ -85,42 +85,47 @@ def report():
     for mode, limit in tools.MODE.items():
         if not tools.marker(tools.BASE, mode).exists():
             continue
-        teacher, _ = tools.checked("teacher", mode)
-        available = {
-            k: tools.checked(k, mode)
-            for k in tools.ALL
-            if tools.marker(k, mode).exists()
-        }
-        lines += [
-            f"## Did calculation training preserve tool decisions at {limit} tokens?",
-            "",
-            "Each run uses the same changed catalog and archived observations through MCP. Complete requires the correct decision and citations using precisely the required calls. Both counts complete decisions in both directions. Reading supplies the evidence. Base losses use the unadapted 1.71B model for its own family and the 2.69B cut elsewhere. The teacher scores come from the original catalog comparison. Here we reload the student controls and run the catalog alone. Seconds include model calls only.",
-            "",
-            "| File | First /72 | Complete /72 | Both /36 | Reading /24 | Teacher lost | Base lost | GPU MiB | Seconds |",
-            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
-        ]
-        for k, name in {"teacher": "120B teacher", **tools.ALL}.items():
-            if k != "teacher" and k not in available:
-                continue
-            val, cost = (teacher, None) if k == "teacher" else available[k]
-            key = tools.bridge.BASE if k in tools.bridge.FILES else tools.BASE
-            control = available[key][0]
-            lines.append(
-                row(
-                    name,
-                    val["first"],
-                    len(val["tools"]),
-                    len(val["pairs"]),
-                    val["read"],
-                    len(teacher["tools"] - val["tools"]),
-                    len(control["tools"] - val["tools"]),
-                    f"{sum(cost['buffers'].values()):,.2f}" if cost else "–",
-                    f"{cost['seconds']:.2f}" if cost else "–",
-                )
-            )
-        lines.append("")
-        lines += conditional_routes(teacher, available, limit)
+        lines += tool_table(mode, limit)
     lines += composition() + contrast_report() + overlap()
+    return lines
+
+
+def tool_table(mode, limit):
+    lines = []
+    teacher, _ = tools.checked("teacher", mode)
+    available = {
+        k: tools.checked(k, mode) for k in tools.ALL if tools.marker(k, mode).exists()
+    }
+    lines += [
+        f"## Did calculation training preserve tool decisions at {limit} tokens?",
+        "",
+        "Each run uses the same changed catalog and archived observations through MCP. Complete requires the correct decision and citations using precisely the required calls. Both counts complete decisions in both directions. Reading supplies the evidence. Base losses use the unadapted 1.71B model for its own family and the 2.69B cut elsewhere. The teacher scores come from the original catalog comparison. Here we reload the student controls and run the catalog alone. Seconds include model calls only.",
+        "",
+        "| File | First /72 | Complete /72 | Both /36 | Reading /24 | Teacher lost | Base lost | GPU MiB | Seconds |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for k, name in {"teacher": "120B teacher", **tools.ALL}.items():
+        if k != "teacher" and k not in available:
+            continue
+        val, cost = (teacher, None) if k == "teacher" else available[k]
+        key = tools.bridge.BASE if k in tools.bridge.FILES else tools.BASE
+        control = available[key][0]
+        lines.append(
+            row(
+                name,
+                val["first"],
+                len(val["tools"]),
+                len(val["pairs"]),
+                val["read"],
+                len(teacher["tools"] - val["tools"]),
+                len(control["tools"] - val["tools"]),
+                f"{sum(cost['buffers'].values()):,.2f}" if cost else "–",
+                f"{cost['seconds']:.2f}" if cost else "–",
+            )
+        )
+    lines.append("")
+    lines += conditional_routes(teacher, available, limit)
+    lines += second_actions(mode, teacher, available)
     return lines
 
 
@@ -149,6 +154,91 @@ def conditional_routes(teacher, available, limit):
         if sum(counts) != len(wins) or max(counts) > 24:
             raise ValueError("Unexpected catalog condition")
         lines.append(row(name, *counts, len(wins & parents), len(wins - parents)))
+    return [*lines, ""]
+
+
+def paired_actions(panel, rows, wins):
+    """Require the same exhibit, comparison direction and correct first call."""
+    from collections import Counter
+
+    by_key = {}
+    counts = Counter()
+    for q, record in zip(panel, rows, strict=True):
+        if q["uid"] != record["uid"]:
+            raise ValueError("Reordered replay")
+        c = q["condition"]
+        if c == "reading":
+            continue
+        key = (q["name"], q["above"])
+        action = record["actions"]
+        correct = tuple(action[0][:2]) == ("facts", q["name"])
+        if c == "absent":
+            counts["first"] += int(correct)
+            counts["web"] += int(action[0][0] == "web")
+        pair = by_key.setdefault(key, {})
+        if c in pair:
+            raise ValueError("Repeated condition")
+        pair[c] = (action[1][0] if correct else None, (key[0], c, key[1]) in wins)
+    for pair in by_key.values():
+        if set(pair) != set(tools.mix.x.CONDITIONS):
+            raise ValueError("Incomplete evidence states")
+        (present, a), (other, b) = pair["present"], pair["other"]
+        if present is None or other is None:
+            continue
+        counts["matched"] += 1
+        counts["answer"] += int(present == "answer")
+        counts["lookup"] += int(other == "web")
+        counts["both"] += int(present == "answer" and other == "web")
+        counts["complete"] += int(a and b)
+    return counts
+
+
+def second_actions(mode, teacher, available):
+    if not fit.NATIVE.keys() <= available.keys():
+        return []
+    lines = [
+        f"### Does the second action change with the evidence at {tools.MODE[mode]} tokens?",
+        "",
+        "The first two counts cover the 24 questions with no measurement. Catalog first requires the right exhibit. Web first counts any premature observation request. For the remaining columns, pair the matching and mismatched observations for each exhibit and comparison direction. Matched requires the correct catalog lookup first on both. Within that subset, count an answer for matching evidence, a web call for mismatched evidence, and both actions together. These actions can still have wrong arguments or conclusions. Complete requires both final decisions, sources and call sequences to be correct. The matched subsets can differ by model.",
+        "",
+        "| File | Catalog first /24 | Web first /24 | Matched /24 | Answer | Web | Both | Complete |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    panel = tools.task.panel()
+    if len(panel) != 96:
+        raise ValueError("Unexpected catalog size")
+    for k, label in {
+        "teacher": "120B teacher",
+        **fit.NATIVE,
+        **tools.mix.FILES,
+        **tools.sites.FILES,
+    }.items():
+        if k == "teacher":
+            rows = tools.read(tools.task.marker(k, mode))["rows"]
+            scores = teacher
+        elif k in available:
+            rows = tools.read(tools.marker(k, mode))["data"]["rows"]
+            scores = available[k][0]
+        else:
+            continue
+        v = paired_actions(panel, rows, scores["tools"])
+        lines.append(
+            row(
+                label,
+                *(
+                    v[t]
+                    for t in (
+                        "first",
+                        "web",
+                        "matched",
+                        "answer",
+                        "lookup",
+                        "both",
+                        "complete",
+                    )
+                ),
+            )
+        )
     return [*lines, ""]
 
 

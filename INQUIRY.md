@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-We can trace and redirect specific decisions. We have yet to preserve the teacher's general reasoning. Our latest 2.69B combination solved 23 of 112 reasoning pairs and won zero of 24 games. The 120B teacher solved 95 and won all 24. All 23 student successes were also teacher successes.
+We can trace and redirect specific decisions. We have yet to preserve the teacher's general reasoning. The 2.69B student with a layer 0 adapter change solved 24 of 112 reasoning pairs and won zero of 24 games. The 120B teacher solved 95 and won all 24. All 24 student successes were also teacher successes.
 
 ## Can we separate noticing an error from deciding to search?
 
@@ -18,6 +18,14 @@ We [replaced the learned update at just one layer](reports/cognition.md#do-indiv
 | Replace layer 22 | 144 | 52 | 132 | 40 |
 
 The layer 0 edit raised complete triples from 20 to 23, four to 15 and 19 to 25 out of 48 in the three catalogs. The cost was 12 fewer correct requests when the observation was wrong. These are first-token decisions. Each catalog has six pairs of exhibits tested in two directions and two wordings. Catalog A includes selection examples. B and C use the same archived measurements under different names and assignments. The 144 trials share inputs and cannot be counted as 144 independent replications. We [exported all three edits](ACTIVATIONS.md#do-the-three-single-layer-interventions-transfer-to-standalone-inference) for separate tool and reasoning tests.
+
+### What happened when the student had to do its own lookups?
+
+**The layer 0 swap shifted the balance of errors in the predicted direction. It failed the conservation test.** On the [24-token autonomous replay](reports/cognition.md#which-evidence-conditions-worked-at-24-tokens) it raised complete decisions with the right observation from four to seven of 24 but reduced successes with the wrong observation from 13 to 11. Overall the edit gained four successes and lost three, reaching 18 of 72. It kept nine of the 120B teacher's 27 successes, down from ten. The layer 2 and layer 22 swaps scored 16 and 17. These small differences cannot establish a reliable overall gain.
+
+The [action traces](reports/cognition.md#does-the-second-action-change-with-the-evidence-at-24-tokens) show a shared failure that the forced histories concealed. When no measurement was supplied the worked parent and all three swaps requested a web observation before looking up the assigned month on all 24 questions. None of them completed that condition. Correcting how the model acts after a lookup leaves the first lookup unresolved.
+
+**The layer 0 edit gained four reasoning pairs and lost two.** On the [longer reasoning test](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) it solved 24 of 112, versus 22 for the worked parent. The net gain came from score corrections, which rose from five to seven of 16. Both solved 11 ordering pairs and six coordinate pairs. Both scored zero on arithmetic, logic, riddles, grid rules and games. In the [separate distraction test](reports/cognition.md#do-the-repairs-handle-new-tasks-and-ignore-distractions) both completed four of 32 groups, all score corrections. Each adapter occupies 3,837,632 bytes. The layer 0 swap saved no space.
 
 ## Which findings have repeated?
 
@@ -129,6 +137,8 @@ The three Move files each store 2,692,905,984 parameters, including 3,538,944 pa
 **Moving capacity to the four high layers kept just three of the cut's 14 successful pairs.** The [768-token comparison](reports/cognition.md#which-teacher-successes-did-each-edit-recover) shows why a score of 15 versus 14 is misleading. All 11 lost pairs were ones the teacher solved. Of 12 newly solved pairs, ten were earlier wins for both teacher and intact student. The other two were teacher wins that even the intact student missed. The edit lost every arithmetic and grid rule pair the cut had solved.
 
 Both files won zero of 24 games and answered 51 of 224 individual questions correctly. Only 25 of those successes were the same questions. The edit raised the number of questions that reached the thinking limit from 192 to 204. We selected these layers for detecting missing evidence. This result cautions against using that one behavior to decide which layers to preserve for general reasoning.
+
+The low-ranked restoration solved 19 pairs and the random placement solved 14, versus 15 for the high-ranked placement. The low-ranked move solved no missing assignments, yet got 11 of 16 coordinate pairs right. It still lost ten of the original cut's 14 reasoning pairs and won zero of 24 games. The ordering for one skill gave us little guidance on which layers would preserve others.
 
 ## Could a smaller adapter recover those assignments?
 

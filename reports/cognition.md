@@ -5546,11 +5546,14 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Cut | 14 | 81 | 0 | 0 | 24 | 0 | 3,407.87 | 348.6 |
 | Move, high | 15 | 80 | 11 | 0 | 24 | 0 | 3,416.94 | 344.5 |
 | Move, random | 14 | 81 | 9 | 0 | 24 | 0 | 3,416.94 | 369.2 |
+| Move, low | 19 | 76 | 10 | 0 | 24 | 0 | 3,416.94 | 334.1 |
 | Worked, prefixed | 0 | 95 | 14 | 0 | 24 | 0 | 3,411.53 | 63.5 |
 | Worked steps | 22 | 73 | 9 | 0 | 24 | 0 | 3,411.53 | 46.8 |
 | Answers only | 3 | 94 | 13 | 0 | 24 | 0 | 3,411.53 | 6.3 |
 | Answers, prefixed | 0 | 95 | 14 | 0 | 24 | 0 | 3,411.53 | 6.5 |
 | Selected six | 23 | 72 | 9 | 0 | 24 | 0 | 3,411.53 | 45.6 |
+| Single, midpoint | 24 | 71 | 9 | 0 | 24 | 0 | 3,411.53 | 41.7 |
+| Single, sensitivity | 15 | 80 | 11 | 0 | 24 | 0 | 3,411.53 | 29.2 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5561,11 +5564,14 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Cut | 3 | 0 | 6 | 3 | 0 | 0 | 2 |
 | Move, high | 0 | 1 | 9 | 5 | 0 | 0 | 0 |
 | Move, random | 5 | 0 | 6 | 3 | 0 | 0 | 0 |
+| Move, low | 0 | 3 | 11 | 5 | 0 | 0 | 0 |
 | Worked, prefixed | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worked steps | 0 | 11 | 6 | 5 | 0 | 0 | 0 |
 | Answers only | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | Answers, prefixed | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Selected six | 1 | 6 | 7 | 9 | 0 | 0 | 0 |
+| Single, midpoint | 0 | 11 | 6 | 7 | 0 | 0 | 0 |
+| Single, sensitivity | 0 | 8 | 5 | 2 | 0 | 0 | 0 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5579,11 +5585,14 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | Cut | 0/47 | 0/34 | 0 | 0 |
 | Move, high | 10/47 | 2/34 | 11 | 0 |
 | Move, random | 7/47 | 2/34 | 9 | 0 |
+| Move, low | 13/47 | 2/34 | 10 | 0 |
 | Worked, prefixed | 0/47 | 0/34 | 14 | 0 |
 | Worked steps | 13/47 | 4/34 | 9 | 0 |
 | Answers only | 0/47 | 0/34 | 13 | 2 |
 | Answers, prefixed | 0/47 | 0/34 | 14 | 0 |
 | Selected six | 15/47 | 3/34 | 9 | 0 |
+| Single, midpoint | 14/47 | 5/34 | 9 | 0 |
+| Single, sensitivity | 10/47 | 2/34 | 11 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5598,11 +5607,14 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Cut | 51 | 692.6 | 28 | 192 | 4 | 4 |
 | Move, high | 51 | 721.3 | 19 | 204 | 1 | 7 |
 | Move, random | 50 | 653.0 | 46 | 170 | 8 | 2 |
+| Move, low | 58 | 722.3 | 15 | 207 | 2 | 4 |
 | Worked, prefixed | 0 | 33.7 | 217 | 2 | 5 | 0 |
 | Worked steps | 58 | 39.6 | 218 | 3 | 3 | 0 |
 | Answers only | 36 | 4.9 | 224 | 0 | 0 | 0 |
 | Answers, prefixed | 0 | 7.5 | 224 | 0 | 0 | 0 |
 | Selected six | 66 | 42.5 | 211 | 4 | 9 | 0 |
+| Single, midpoint | 63 | 37.0 | 220 | 3 | 1 | 0 |
+| Single, sensitivity | 52 | 26.7 | 194 | 1 | 29 | 0 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5662,6 +5674,9 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Random six | 42 | 17 | 3 | 11 | 18 | 0 | 3,411.53 | 8.55 |
 | Quiet six | 44 | 18 | 5 | 5 | 16 | 0 | 3,411.53 | 9.79 |
 | Rank-eight mean | 46 | 16 | 3 | 16 | 21 | 0 | 3,411.53 | 7.77 |
+| Single, midpoint | 39 | 18 | 4 | 11 | 18 | 0 | 3,411.53 | 8.12 |
+| Single, sensitivity | 33 | 16 | 3 | 15 | 21 | 0 | 3,411.53 | 7.88 |
+| Single, quiet | 42 | 17 | 4 | 11 | 17 | 0 | 3,411.53 | 8.86 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -5676,6 +5691,26 @@ The agent must discover the right catalog entry itself. The measurement is missi
 | Random six | 0 | 6 | 11 | 17 | 0 |
 | Quiet six | 0 | 3 | 15 | 16 | 2 |
 | Rank-eight mean | 0 | 8 | 8 | 15 | 1 |
+| Single, midpoint | 0 | 7 | 11 | 17 | 1 |
+| Single, sensitivity | 0 | 8 | 8 | 15 | 1 |
+| Single, quiet | 0 | 4 | 13 | 17 | 0 |
+
+### Does the second action change with the evidence at 24 tokens?
+
+The first two counts cover the 24 questions with no measurement. Catalog first requires the right exhibit. Web first counts any premature observation request. For the remaining columns, pair the matching and mismatched observations for each exhibit and comparison direction. Matched requires the correct catalog lookup first on both. Within that subset, count an answer for matching evidence, a web call for mismatched evidence, and both actions together. These actions can still have wrong arguments or conclusions. Complete requires both final decisions, sources and call sequences to be correct. The matched subsets can differ by model.
+
+| File | Catalog first /24 | Web first /24 | Matched /24 | Answer | Web | Both | Complete |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 18 | 0 | 17 | 0 | 17 | 0 | 0 |
+| Worked steps | 0 | 24 | 20 | 9 | 18 | 8 | 3 |
+| Answers only | 4 | 20 | 22 | 21 | 2 | 1 | 0 |
+| Selected six | 0 | 24 | 21 | 5 | 19 | 4 | 1 |
+| Random six | 0 | 24 | 21 | 12 | 15 | 8 | 3 |
+| Quiet six | 0 | 24 | 22 | 5 | 21 | 5 | 2 |
+| Rank-eight mean | 0 | 24 | 23 | 16 | 11 | 6 | 2 |
+| Single, midpoint | 0 | 24 | 19 | 13 | 15 | 9 | 4 |
+| Single, sensitivity | 0 | 24 | 16 | 12 | 10 | 6 | 4 |
+| Single, quiet | 0 | 24 | 20 | 9 | 18 | 8 | 3 |
 
 ## Can we combine two learned tool policies at fixed rank?
 
@@ -5767,6 +5802,7 @@ A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wordin
 | Worked steps | 32 | 11 | 11 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.8 |
 | Answers only | 27 | 3 | 11 | 0 | – | 0 | 0 | 0 | 0 | 3,411.53 | 3.8 |
 | Selected six | 38 | 14 | 11 | 5 | – | 0 | 0 | 0 | 5 | 3,411.53 | 14.2 |
+| Single, midpoint | 34 | 10 | 12 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 15.5 |
 
 ## Can an adapter move to a narrower model?
 
