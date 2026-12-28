@@ -245,6 +245,7 @@ def order_followups(early_layouts, trimmed):
     import lookup_trial
     import month_depth
     import month_pack
+    import month_stages
     import month_trace
     import native_actions
     import next_lookup
@@ -864,6 +865,7 @@ def order_followups(early_layouts, trimmed):
                     yield month_trace.job(month_trace.SOURCE)
                     yield from month_edits(24, "14B-matched")
                     yield from month_depth.jobs()
+                    yield month_stages.job()
                     early_tools = {
                         block_trade.keys(24, guide)[0]: guide.split("-")[0]
                         for guide in block_trade.actions.GUIDES

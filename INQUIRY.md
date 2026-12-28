@@ -438,6 +438,18 @@ Twelve check questions cover six exhibits in two comparison directions. These ex
 
 At 24 tokens per turn, no file in this comparison completed a search on the first catalog. On the independent catalog, the matched edit completed four searches, its random control five, the pooled edit one and its random control one. The matched edit kept three of the 120B reference's 20 successes. Both gradient files lost the starting model's only successful search. Across the catalogs the matched file lost 24 of the starting model's 25 reading successes and the pooled file lost ten.
 
+## Does the matched edit help when the student has time to think?
+
+**The matched edit recovered three complete searches, leaving 114 of the teacher's successes unsolved.** We gave each model the same deliberation prompt, evidence tools and up to 768 tokens per turn on the independent catalog. This changes the prompt and the budget together relative to the short trials. Each row below uses the longer setting.
+
+| File | Opening cutoffs /144 | Searches /120 | Reading /24 | Complete triples /24 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 0 | 117 | 24 | 22 |
+| 2.69B starting cut | 91 | 0 | 3 | 0 |
+| 2.69B matched | 58 | 3 | 8 | 0 |
+
+All three successful searches were also solved by the teacher. Reading gained seven successes and lost two of the starting cut's three. The matched file made six correct opening requests, losing all three of the original correct requests. Neither student solved a [complete triple](reports/cognition.md#can-one-student-switch-between-three-actions-for-the-same-question) in which the same question required reading, a database request or a web request depending on the supplied evidence.
+
 ## Did removing the shared action bias help?
 
 **It changed which weights we tried. The new edit failed its first comparison with random exchanges.** A model can raise the probability of a web request equally in every situation. To ignore that effect when [proposing exchanges](reports/cognition.md#which-exchanges-respond-to-a-change-of-evidence), we subtracted the pooled training signal from the matched signal. We still used the original full score to accept or reject proposals.
@@ -529,6 +541,17 @@ For the [transfer test](ACTIVATIONS.md#do-the-month-interventions-transfer-to-un
 | 14B | 12 | 36 | 35 and 37 |
 
 We ask three separate questions. Does the late activation swap move the score in both predicted directions? Is the mapped layer a stronger influence than both immediate neighbors? Does the same weight edit improve actual token choices without costing any previously correct choices? A model already getting every choice right cannot show an improvement on that panel.
+
+The [first two uncut checkpoints](reports/cognition.md#do-the-month-interventions-transfer-to-uncut-students) both chose the correct token on all 24 distracted questions in both panels. Supplying a clean activation could not improve those scores. Weakening the early projection cost the 3B model one of those answers on the first panel.
+
+| Checkpoint | Late swap, original | Late swap, repeat | Beat both neighbors, original | Beat both neighbors, repeat |
+|---|---:|---:|---|---|
+| 3B | +0.189 | −0.122 | No | No |
+| 8B | +0.013 | −0.035 | No | No |
+
+The numbers measure the mean effect in both swap directions in logits. Positive favors the requested month when the model receives the clean activation, or favors the distractor in the reverse experiment. The late effect on the compressed file was +2.568 and +2.091. Comparing each model with its own controls avoids assuming these scores have the same scale between checkpoints.
+
+The [next comparison](ACTIVATIONS.md#at-what-stage-does-the-student-start-copying-the-wrong-month) follows saved files from the original 3B checkpoint through training, low-precision packing, organizing channels in 19 layers, cutting width and exchanging nine blocks. All six use the same supplied command prefix. This distinguishes a failure that already existed before the final exchanges from one introduced by them.
 
 ## Did undoing one exchange repair the search decision?
 

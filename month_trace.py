@@ -181,7 +181,7 @@ def scale(target, gain):
                 raise ValueError("Rollback failed")
 
 
-def readout(engine, batch):
+def readout(engine, batch, *, record_foil=False):
     import torch
 
     ids, ends, options = batch
@@ -189,11 +189,15 @@ def readout(engine, batch):
         engine, (ids, (torch.arange(len(ids), device=ids.device), ends))
     )
     a, b = scores.gather(1, options).unbind(1)
-    return {
+    best = scores.argmax(1)
+    result = {
         "pair": digest([a.tolist(), b.tolist()]),
         "margin": (a - b).tolist(),
-        "correct": (scores.argmax(1) == options[:, 0]).tolist(),
+        "correct": (best == options[:, 0]).tolist(),
     }
+    if record_foil:
+        result["foil"] = (best == options[:, 1]).tolist()
+    return result
 
 
 def effect(base, result):

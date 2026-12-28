@@ -9586,6 +9586,8 @@ We measured the actual model file with no adapter. Memory sums runtime buffers. 
 | 2.69B | 14B-matched | Tools 24 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 5.5 |
 | 2.69B | 14B-matched | Tools 24 | 2.69B, 14B matched actions | 1,572,387,744 | 3,407.9 | 13.4 |
 | 2.69B | 14B-matched | Tools 24 | 2.69B, 14B matched random | 1,572,387,744 | 3,407.9 | 12.9 |
+| 2.69B | 14B-matched | Tools 768 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 312.2 |
+| 2.69B | 14B-matched | Tools 768 | 2.69B, 14B matched actions | 1,572,387,744 | 3,407.9 | 298.3 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 5.5 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled actions | 1,572,387,744 | 3,407.9 | 12.5 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | 1,572,387,744 | 3,407.9 | 13.0 |
@@ -9615,6 +9617,9 @@ Here the reference is the 120B teacher. Student counts all successes by the grad
 | 2.69B | 14B-matched | Tools 24 | 2.69B, 14B matched random | reading | 15 | 0 | 0 | 15 | 0 | 1 |
 | 2.69B | 14B-matched | Tools 24 | 2.69B, local only | pairs | 5 | 1 | 0 | 5 | 0 | 0 |
 | 2.69B | 14B-matched | Tools 24 | 2.69B, 14B matched random | pairs | 5 | 1 | 0 | 5 | 0 | 1 |
+| 2.69B | 14B-matched | Tools 768 | 2.69B, local only | minimal | 117 | 3 | 3 | 114 | 3 | 0 |
+| 2.69B | 14B-matched | Tools 768 | 2.69B, local only | reading | 24 | 8 | 8 | 16 | 7 | 2 |
+| 2.69B | 14B-matched | Tools 768 | 2.69B, local only | pairs | 58 | 0 | 0 | 58 | 0 | 0 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | minimal | 20 | 1 | 1 | 19 | 1 | 0 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, 14B pooled random | minimal | 20 | 1 | 1 | 19 | 1 | 1 |
 | 2.69B | 14B-pooled | Tools 24 | 2.69B, local only | reading | 15 | 0 | 0 | 15 | 0 | 8 |
@@ -9811,6 +9816,7 @@ Cutoff and invalid count opening failures across 144 cases. Search counts comple
 | 24 | 2.69B, 14B undo quiet | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 0 | 3 | 117 | 24 | 22 | 22 | 22 | 11 | 22 | 0 |
 | 768 | 2.69B, local only | 91 | 18 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 22 |
+| 768 | 2.69B, 14B matched actions | 58 | 28 | 3 | 8 | 0 | 0 | 0 | 0 | 0 | 22 |
 
 ### Does an irrelevant observation change the month requested?
 
@@ -9839,6 +9845,7 @@ These 24 paired trials keep the question and cards fixed. Both require a web req
 | 24 | 2.69B, 14B undo quiet | 10 | 4 | 4 | 0 | 6 | 16 | 6 | 4 | 0 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 2.69B, local only | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 24 |
+| 768 | 2.69B, 14B matched actions | 0 | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 18 |
 
 ### Did the student count cards instead of identifying the missing one?
 
@@ -10001,6 +10008,88 @@ Runtime buffers and total batched inference seconds on the GB10.
 | Tools 24 | 2.69B, 14B matched layer 8 ×0.75 | 3,407.9 | 11.1 |
 | Tools 24 | 2.69B, 14B matched layer 23 ×0.75 | 3,407.9 | 13.5 |
 | Tools 24 | 2.69B, 14B matched layer 8 ×1.25 | 3,407.9 | 13.9 |
+
+### Do the month interventions transfer to uncut students?
+
+We [fixed the two relative depths](ACTIVATIONS.md#do-the-month-interventions-transfer-to-uncut-students) using the compressed 2.69B model. Each original checkpoint sees identical tokens on both development panels. Rescue and reverse measure the two directions of the late activation swap. Control measures absolute movement from reversing the comparison. Region requires both directions to work and the mean to exceed the control and the absolute early mean. Peak requires the late mean to beat both neighbors.
+
+| Model | Panel | Late | Early | Rescue | Reverse | Mean | Early mean | Control | Previous | Next | Region | Peak |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 3B | original | mlp-23 | mlp-8 | +0.182 | +0.195 | +0.189 | +0.001 | +0.049 | +0.066 | +0.197 | Yes | No |
+| 3B | repeat | mlp-23 | mlp-8 | -0.135 | -0.109 | -0.122 | -0.007 | +0.069 | -0.057 | -0.020 | No | No |
+| 8B | original | mlp-30 | mlp-11 | +0.008 | +0.018 | +0.013 | +0.031 | +0.051 | +0.010 | +0.133 | No | No |
+| 8B | repeat | mlp-30 | mlp-11 | -0.031 | -0.039 | -0.035 | -0.031 | +0.055 | -0.072 | +0.099 | No | No |
+
+When borrowing the late activation from the clean run, count correct choices among 24 distracted prompts. Pass requires a gain without losses. Ceiling means every distracted answer was already correct and the intervention lost no required successes. Any loss fails even at a perfect baseline.
+
+| Model | Panel | Before | After | Gained | Lost | Pass |
+|---|---|---:|---:|---:|---:|---|
+| 3B | original | 24 | 24 | 0 | 0 | Ceiling |
+| 3B | repeat | 24 | 24 | 0 | 0 | Ceiling |
+| 8B | original | 24 | 24 | 0 | 0 | Ceiling |
+| 8B | repeat | 24 | 24 | 0 | 0 | Ceiling |
+
+Independently weaken the early projection by 25% and count correct tokens out of 24 with no donor. Require more distracted successes than the unedited model, the weakened late projection and the strengthened early projection, with no individual clean or distracted losses. These are supplied-prefix results.
+
+| Model | Panel | Clean | After | Lost | Distracted | After | Lost | Late ×0.75 | Early ×1.25 | Pass |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 3B | original | 20 | 20 | 0 | 24 | 23 | 1 | 24 | 24 | No |
+| 3B | repeat | 24 | 24 | 0 | 24 | 24 | 0 | 24 | 24 | Ceiling |
+| 8B | original | 24 | 24 | 0 | 24 | 24 | 0 | 24 | 24 | Ceiling |
+| 8B | repeat | 24 | 24 | 0 | 24 | 24 | 0 | 24 | 24 | Ceiling |
+
+All interventions are reported below. Scan exchanges the two evidence states at a mapped site, adjacent does so at a neighboring site and control exchanges the two comparison directions. Both margin changes here are signed toward the requested month. A positive change favors that month. Count the correct choices out of 24 after the intervention and individual changes from baseline.
+
+| Model | Panel | Intervention | Layer | Clean Δ | Distracted Δ | Clean | Gained | Lost | Distracted | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3B | original | scan | mlp-23 | -0.195 | +0.182 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | scan | mlp-8 | -0.036 | -0.034 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | adjacent | mlp-22 | -0.096 | +0.036 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | adjacent | mlp-24 | -0.203 | +0.190 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | adjacent | mlp-7 | +0.044 | +0.008 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | adjacent | mlp-9 | -0.018 | +0.052 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | control | mlp-23 | +0.016 | +0.010 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | control | mlp-8 | -0.003 | -0.005 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | ×0.75 | mlp-23 | +0.060 | -0.242 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | ×1.25 | mlp-23 | -0.073 | +0.302 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | ×0.75 | mlp-8 | +0.016 | -0.016 | 20 | 0 | 0 | 23 | 0 | 1 |
+| 3B | original | ×1.25 | mlp-8 | -0.190 | -0.302 | 20 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | scan | mlp-23 | +0.109 | -0.135 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | scan | mlp-8 | +0.023 | +0.010 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | adjacent | mlp-22 | +0.036 | -0.078 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | adjacent | mlp-24 | +0.005 | -0.034 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | adjacent | mlp-7 | +0.034 | -0.013 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | adjacent | mlp-9 | +0.010 | +0.008 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | control | mlp-23 | +0.005 | -0.013 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | control | mlp-8 | +0.005 | -0.016 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | ×0.75 | mlp-23 | +0.039 | -0.219 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | ×1.25 | mlp-23 | +0.031 | +0.240 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | ×0.75 | mlp-8 | +0.000 | -0.042 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B | repeat | ×1.25 | mlp-8 | +0.146 | +0.031 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | scan | mlp-30 | -0.018 | +0.008 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | scan | mlp-11 | -0.073 | -0.010 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | adjacent | mlp-29 | +0.008 | +0.029 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | adjacent | mlp-31 | -0.120 | +0.146 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | adjacent | mlp-10 | -0.112 | +0.073 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | adjacent | mlp-12 | -0.109 | +0.109 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | control | mlp-30 | -0.010 | +0.013 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | control | mlp-11 | -0.003 | +0.021 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | ×0.75 | mlp-30 | +0.122 | +0.070 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | ×1.25 | mlp-30 | -0.141 | -0.076 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | ×0.75 | mlp-11 | +0.008 | -0.201 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | original | ×1.25 | mlp-11 | -0.031 | +0.016 | 23 | 0 | 1 | 24 | 0 | 0 |
+| 8B | repeat | scan | mlp-30 | +0.039 | -0.031 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | scan | mlp-11 | +0.062 | +0.000 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | adjacent | mlp-29 | +0.078 | -0.065 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | adjacent | mlp-31 | -0.096 | +0.102 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | adjacent | mlp-10 | +0.042 | -0.016 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | adjacent | mlp-12 | +0.042 | +0.000 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | control | mlp-30 | +0.010 | -0.026 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | control | mlp-11 | +0.013 | +0.000 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | ×0.75 | mlp-30 | +0.221 | +0.089 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | ×1.25 | mlp-30 | -0.182 | -0.068 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | ×0.75 | mlp-11 | -0.273 | -0.255 | 24 | 0 | 0 | 24 | 0 | 0 |
+| 8B | repeat | ×1.25 | mlp-11 | +0.062 | +0.146 | 24 | 0 | 0 | 24 | 0 | 0 |
 
 ### Can existing quantization scales carry the correction?
 

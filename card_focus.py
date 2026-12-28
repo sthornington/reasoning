@@ -81,8 +81,11 @@ def deployed(key=SOURCE):
     """Reconstruct the actual small GGUF without padding back to a wide model."""
     import torch
 
-    source = n.b.o if key == n.b.SOURCE else n.b if key in n.b.KEYS else n
-    width = n.b.f.PAD if key == n.b.SOURCE else n.b.WIDTH
+    if key == "distilled-plain":
+        source, key, width = n.b.o.t, "plain", n.b.f.PAD
+    else:
+        source = n.b.o if key == n.b.SOURCE else n.b if key in n.b.KEYS else n
+        width = n.b.f.PAD if key == n.b.SOURCE else n.b.WIDTH
     info = source.checked(key)
     g = base.tensors.library()
     book = base.decode(g, source.path(key), info["sha256"])

@@ -52,6 +52,9 @@ class MonthDepth(unittest.TestCase):
         self.assertEqual(b[-1], "No")
         self.assertEqual(c[-1], "No")
         r["raw"]["correct"] = [True] * 48
+        self.assertEqual([t[-1] for t in d.summarize(r)[1:]], ["No"] * 2)
+        r["scan"][late] = r["raw"]
+        r["edits"][early]["lower"] = r["raw"]
         self.assertEqual([t[-1] for t in d.summarize(r)[1:]], ["Ceiling"] * 2)
 
     def test_verify(self):

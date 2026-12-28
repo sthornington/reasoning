@@ -117,7 +117,9 @@ def summarize(rec):
     early_high = m.transitions(raw, rec["edits"][early]["raise"], 1)[1]
     eligible = before < len(raw["correct"]) // 2
 
-    def outcome(passed):
+    def outcome(passed, losses):
+        if losses:
+            return "No"
         return ("Yes" if passed else "No") if eligible else "Ceiling"
 
     return (
@@ -130,7 +132,7 @@ def summarize(rec):
             else "No",
             "Yes" if mean > max(left, right) else "No",
         ],
-        [before, after, gained, lost, outcome(gained > 0 and lost == 0)],
+        [before, after, gained, lost, outcome(gained > 0, lost)],
         [
             clean[0],
             clean[1],
@@ -140,10 +142,7 @@ def summarize(rec):
             edit[3],
             late_low,
             early_high,
-            outcome(
-                edit[1] > max(before, late_low, early_high)
-                and not (clean[3] or edit[3])
-            ),
+            outcome(edit[1] > max(before, late_low, early_high), clean[3] + edit[3]),
         ],
     )
 
@@ -193,7 +192,7 @@ def report():
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|",
         *tables[0],
         "",
-        "When borrowing the late activation from the clean run, count correct choices among 24 distracted prompts. Pass requires a gain without losses. Ceiling means every answer was already correct.",
+        "When borrowing the late activation from the clean run, count correct choices among 24 distracted prompts. Pass requires a gain without losses. Ceiling means every distracted answer was already correct and the intervention lost no required successes. Any loss fails even at a perfect baseline.",
         "",
         "| Model | Panel | Before | After | Gained | Lost | Pass |",
         "|---|---|---:|---:|---:|---:|---|",

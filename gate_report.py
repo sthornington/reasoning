@@ -28,6 +28,7 @@ def report():
     import gate_prefix
     import month_depth
     import month_progress
+    import month_stages
     import month_trace
     import native_actions
     import order_replay
@@ -197,6 +198,7 @@ def report():
         + month_trace.report()
         + month_progress.report()
         + month_depth.report()
+        + month_stages.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()
