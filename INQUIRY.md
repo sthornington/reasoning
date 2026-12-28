@@ -25,7 +25,18 @@ The key token is the first place where the two reference calculations differ. We
 
 **The wider student often trusted an incorrect calculation.** We [kept each question fixed and exchanged the work](reports/cognition.md#does-exchanging-the-calculation-change-the-answer) between its two versions. Of the 29 new pairs that the wider student answered correctly with the right calculation, 25 switched both answers to the ones implied by the other calculation. This shows that the work influences the answer. A model that trusts it blindly can also pass this test.
 
-The trace requires the exact token sequence in a reconstruction of the exported weights. It can penalize alternate spellings or spacing. A [standalone check](ACTIVATIONS.md#can-answer-format-explain-the-calculation-gap) uses the same prompts and scores the completed text separately.
+### Do the exported files show the same gap?
+
+**Yes.** We ran the [standalone files on all 64 pairs](reports/cognition.md#can-the-exported-files-finish-the-same-calculations). Both models finished all 128 replies with a single nonempty field when given the right calculation. Accepting differences in capitalization and surrounding whitespace produced the same total scores as the exact token trace.
+
+| Worked model | Unaided /64 | Given correct calculation /64 | Gained with help | Lost with help | Followed exchanged work after a correct answer |
+|---|---:|---:|---:|---:|---:|
+| 2.69B | 27 | 59 | 33 | 1 | 51 of 59 |
+| 1.71B | 2 | 1 | 1 | 2 | 1 of 1 |
+
+**A wrong numerical answer can still respond correctly to a change.** In all 16 arithmetic pairs the final withdrawal rose by one. On 15 pairs the wider model's unaided answers [decreased by exactly one](reports/cognition.md#does-the-final-number-change-by-the-right-amount), although it got both answers correct on zero pairs. Supplying the calculation raised that to 16 correct pairs. The smaller model got the change right on two pairs unaided and one with the calculation. It solved no complete arithmetic pair either way.
+
+This suggests the wider student can often handle the last withdrawal but may start from a wrong subtotal. All of these changes were one unit. We need different withdrawal sizes and changes earlier in the problem before concluding that the student can generally subtract.
 
 ## Which parts of the evidence decision repeat across widths?
 
@@ -59,7 +70,17 @@ The [reasoning test](reports/cognition.md#which-layer-allocations-retain-reasoni
 
 The [single-token checks](reports/cognition.md#can-an-adapter-move-to-a-narrower-model) use familiar wording. The unaided test uses different questions. The [calculation comparison](INQUIRY.md#can-the-student-use-a-calculation-it-cannot-produce) above holds the questions fixed.
 
-**The loss also appears when we change the wording and add irrelevant information.** Each fresh group has four questions. One change should reverse the answer and another should leave it alone. The intact 3.22B student solved 22 of 32 complete groups, including all eight ordering groups, seven coordinate groups and seven score corrections. The 2.69B cut solved five. Its worked fit solved four, all score corrections. The smaller worked fit solved none. The intact student also failed all eight inventory arithmetic groups. We cannot attribute that particular failure to compression alone.
+**The loss also appears when we change the wording and add irrelevant information.** Each fresh group has four questions. One change should alter the answer and another should leave it alone. The [120B teacher solved all 128 questions](reports/cognition.md#which-teacher-successes-survived-the-distraction-test). Each model had up to 768 tokens per question without tools. The student has a separate policy for ending its work before the deadline.
+
+| Model | Replies /128 | Groups /32 | Inventory /8 | Order /8 | Coordinates /8 | Corrections /8 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 128 | 32 | 8 | 8 | 8 | 8 |
+| Intact 3.22B | 95 | 22 | 0 | 8 | 7 | 7 |
+| 2.69B cut | 38 | 5 | 0 | 0 | 0 | 5 |
+| 2.69B worked | 32 | 4 | 0 | 0 | 0 | 4 |
+| 1.71B worked | 14 | 0 | 0 | 0 | 0 | 0 |
+
+Inventory arithmetic is a useful test of learning something from the teacher. Even the intact student missed at least one question in every inventory group. Ordering tests a different problem. The intact student solved every group, so the first cut removed performance we already had.
 
 | Worked model and adapter | Parameters | Total bytes | GPU buffers MiB | Batched seconds |
 |---|---:|---:|---:|---:|

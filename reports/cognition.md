@@ -5856,6 +5856,45 @@ For each pair compare the first two unequal tokens in the two questions, then in
 | Coordinate | 16 | 16 | 2 | 14 |
 | Correction | 16 | 16 | 0 | 16 |
 
+### Can the exported files finish the same calculations?
+
+The [standalone check](ACTIVATIONS.md#can-answer-format-explain-the-calculation-gap) scores both answers per pair after ignoring case and surrounding whitespace. Self permits 768 tokens for the whole response. Direct, Given and Exchanged permit 24 answer tokens after closing the work field with no steps, the correct steps or the partner's steps. Resist counts original answers after the exchange. Follow counts the partner's answers. Switch requires both Given and Follow.
+
+| File | Set | Self /32 | Direct /32 | Given /32 | Resist /32 | Follow /32 | Switch /32 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Worked steps | original | 15 | 0 | 30 | 0 | 26 | 26 |
+| Worked steps | replication | 12 | 0 | 29 | 0 | 25 | 25 |
+| 1.71B, trained steps | original | 1 | 0 | 0 | 0 | 1 | 0 |
+| 1.71B, trained steps | replication | 1 | 0 | 1 | 0 | 1 | 1 |
+
+Pooling the two sets gives 16 pairs per operation. Gained counts pairs solved only when the correct work is supplied. Lost counts pairs solved unaided but missed with the correct work. Switch counts the subset of Given that follows the other calculation in both directions when the work is exchanged.
+
+| File | Operation | Self | Given | Gained | Lost | Switch |
+|---|---|---:|---:|---:|---:|---:|
+| Worked steps | Arithmetic | 0 | 16 | 16 | 0 | 15 |
+| Worked steps | Order | 7 | 12 | 6 | 1 | 8 |
+| Worked steps | Coordinate | 4 | 15 | 11 | 0 | 13 |
+| Worked steps | Correction | 16 | 16 | 0 | 0 | 15 |
+| 1.71B, trained steps | Arithmetic | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, trained steps | Order | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, trained steps | Coordinate | 0 | 1 | 1 | 0 | 1 |
+| 1.71B, trained steps | Correction | 2 | 0 | 0 | 2 | 0 |
+
+### Does the final number change by the right amount?
+
+On these arithmetic pairs the last withdrawal increases by one. On coordinate pairs the final move increases by one. Numeric requires two completed integer replies. Changed counts different integers. Delta requires the right signed change, even if both replies are wrong by the same amount. Both requires the two correct numbers. Each row has 16 pairs. This exploratory check cannot separate a learned one-unit adjustment from more general calculation.
+
+| File | Operation | Work | Numeric | Changed | Delta | Both |
+|---|---|---|---:|---:|---:|---:|
+| Worked steps | Arithmetic | self | 16 | 16 | 15 | 0 |
+| Worked steps | Arithmetic | given | 16 | 16 | 16 | 16 |
+| Worked steps | Coordinate | self | 16 | 16 | 8 | 4 |
+| Worked steps | Coordinate | given | 16 | 16 | 16 | 15 |
+| 1.71B, trained steps | Arithmetic | self | 16 | 12 | 2 | 0 |
+| 1.71B, trained steps | Arithmetic | given | 16 | 13 | 1 | 0 |
+| 1.71B, trained steps | Coordinate | self | 16 | 4 | 0 | 0 |
+| 1.71B, trained steps | Coordinate | given | 16 | 9 | 4 | 1 |
+
 ## Can we combine two learned tool policies at fixed rank?
 
 We [swapped down-projection updates](ACTIVATIONS.md#can-we-combine-two-adapters-without-increasing-rank) from the answers-only fit into the worked fit, one layer at a time. Six layers were selected using only the discovery margins. The controls use six random layers, the six with the smallest changes or a rank-eight approximation to the mean update across all layers. All files match one parent in bytes. Reloaded factors exactly reproduced the intervention logits on both panels, and undoing each joint edit restored the base logits.
@@ -6102,20 +6141,42 @@ A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wordin
 
 | File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Intact | 95 | 46 | 46 | 22 | – | 0 | 8 | 7 | 7 | 3,689.79 | 226.9 |
-| Cut | 38 | 14 | 14 | 5 | – | 0 | 0 | 0 | 5 | 3,407.87 | 164.2 |
-| Worked steps | 32 | 11 | 11 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.8 |
-| Answers only | 27 | 3 | 11 | 0 | – | 0 | 0 | 0 | 0 | 3,411.53 | 3.8 |
-| Selected six | 38 | 14 | 11 | 5 | – | 0 | 0 | 0 | 5 | 3,411.53 | 14.2 |
-| Single, midpoint | 34 | 10 | 12 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 15.5 |
-| Single, sensitivity | 39 | 11 | 14 | 5 | – | 0 | 0 | 1 | 4 | 3,411.53 | 14.3 |
-| Single, quiet | 33 | 11 | 11 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.2 |
-| Mapped, protected | 31 | 9 | 12 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.7 |
-| Mapped, open | 34 | 11 | 13 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 10.5 |
-| Random, protected | 36 | 10 | 13 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.0 |
-| Quiet, protected | 35 | 9 | 13 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 13.2 |
-| 1.71B, trained steps | 14 | 2 | 4 | 0 | – | 0 | 0 | 0 | 0 | 2,916.78 | 20.6 |
-| 1.71B, trained answers | 24 | 1 | 11 | 0 | – | 0 | 0 | 0 | 0 | 2,916.78 | 3.1 |
+| 120B teacher | 128 | 64 | 64 | 32 | 0 | 8 | 8 | 8 | 8 | – | 362.1 |
+| Intact | 95 | 46 | 46 | 22 | 10 | 0 | 8 | 7 | 7 | 3,689.79 | 226.9 |
+| Cut | 38 | 14 | 14 | 5 | 27 | 0 | 0 | 0 | 5 | 3,407.87 | 164.2 |
+| Worked steps | 32 | 11 | 11 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 14.8 |
+| Answers only | 27 | 3 | 11 | 0 | 32 | 0 | 0 | 0 | 0 | 3,411.53 | 3.8 |
+| Selected six | 38 | 14 | 11 | 5 | 27 | 0 | 0 | 0 | 5 | 3,411.53 | 14.2 |
+| Single, midpoint | 34 | 10 | 12 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 15.5 |
+| Single, sensitivity | 39 | 11 | 14 | 5 | 27 | 0 | 0 | 1 | 4 | 3,411.53 | 14.3 |
+| Single, quiet | 33 | 11 | 11 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 14.2 |
+| Mapped, protected | 31 | 9 | 12 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 14.7 |
+| Mapped, open | 34 | 11 | 13 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 10.5 |
+| Random, protected | 36 | 10 | 13 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 14.0 |
+| Quiet, protected | 35 | 9 | 13 | 4 | 28 | 0 | 0 | 0 | 4 | 3,411.53 | 13.2 |
+| 1.71B, trained steps | 14 | 2 | 4 | 0 | 32 | 0 | 0 | 0 | 0 | 2,916.78 | 20.6 |
+| 1.71B, trained answers | 24 | 1 | 11 | 0 | 32 | 0 | 0 | 0 | 0 | 2,916.78 | 3.1 |
+
+### Which teacher successes survived the distraction test?
+
+Compare the same questions and four-question groups. Lost counts successes unique to the teacher. Added counts successes unique to the student. Each operation shows complete groups kept out of the groups the teacher solved. A gain on one group does not recover a loss on another.
+
+| File | Replies lost | Replies added | Groups lost | Groups added | Stock | Arrival | Vector | Revision |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact | 33 | 0 | 10 | 0 | 0 / 8 | 8 / 8 | 7 / 8 | 7 / 8 |
+| Cut | 90 | 0 | 27 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 5 / 8 |
+| Worked steps | 96 | 0 | 28 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 4 / 8 |
+| Answers only | 101 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
+| Selected six | 90 | 0 | 27 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 5 / 8 |
+| Single, midpoint | 94 | 0 | 28 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 4 / 8 |
+| Single, sensitivity | 89 | 0 | 27 | 0 | 0 / 8 | 0 / 8 | 1 / 8 | 4 / 8 |
+| Single, quiet | 95 | 0 | 28 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 4 / 8 |
+| Mapped, protected | 97 | 0 | 28 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 4 / 8 |
+| Mapped, open | 94 | 0 | 28 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 4 / 8 |
+| Random, protected | 92 | 0 | 28 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 4 / 8 |
+| Quiet, protected | 93 | 0 | 28 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 4 / 8 |
+| 1.71B, trained steps | 114 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
+| 1.71B, trained answers | 104 | 0 | 32 | 0 | 0 / 8 | 0 / 8 | 0 / 8 | 0 / 8 |
 
 ## Can an adapter move to a narrower model?
 

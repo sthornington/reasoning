@@ -2,6 +2,7 @@
 
 import argparse
 
+import answer_route as route
 import layer_lora as lora
 import layer_trial as t
 import live_reserve as live
@@ -38,6 +39,7 @@ EDITS = {
     **sites.FILES,
     **protect.FILES,
     **native.FILES,
+    **route.FILES,
 }
 FILES = {
     "teacher": "120B teacher",
@@ -54,6 +56,8 @@ def marker(k):
         raise ValueError("Unknown allocation")
     if k in bridge.FILES:
         return bridge.ROOT / k / "reserve.json"
+    if k in route.FILES:
+        return route.ROOT / k / "reserve.json"
     if k in native.FILES:
         return native.ROOT / k / "reserve.json"
     if k in protect.FILES:
@@ -74,6 +78,8 @@ def marker(k):
 def adapter_info(k):
     if k not in EDITS:
         raise ValueError("Unknown adapter")
+    if k in route.FILES:
+        return route.path(k), route.checked()["edits"][k]
     if k in native.FILES:
         return native.path(k), native.checked(k)
     if k in protect.FILES:
@@ -94,7 +100,11 @@ def adapter_info(k):
 def adapter_base(k):
     if k not in EDITS:
         raise ValueError("Unknown adapter")
-    return bridge.path(bridge.BASE) if k in native.FILES else lora.b.path(t.BASE)
+    return (
+        bridge.path(bridge.BASE)
+        if k in native.FILES or k in route.FILES
+        else lora.b.path(t.BASE)
+    )
 
 
 def spec(k):
@@ -115,7 +125,7 @@ def spec(k):
             "role": k,
             **(
                 {"model": bridge.fold.checked(bridge.BASE)["sha256"]}
-                if k in native.FILES
+                if k in native.FILES or k in route.FILES
                 else {}
             ),
             "adapter": adapter_info(k)[1]["sha256"],
@@ -156,6 +166,8 @@ def jobs(arms=ARMS):
                 if k == bridge.BASE
                 else (bridge.DONE, marker(bridge.BASE))
             )
+        elif k in route.FILES:
+            required = (route.DONE, marker(route.PARENT))
         elif k in native.FILES:
             required = (native.marker(k), marker(bridge.BASE))
         elif k in protect.FILES:
@@ -250,7 +262,9 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for k, (pairs, games, _, secs, mem) in stats.items():
-        reference = stats[bridge.BASE] if k in native.NARROW else cut
+        reference = (
+            stats[bridge.BASE] if k in native.NARROW or k in route.FILES else cut
+        )
         lines.append(
             row(
                 FILES[k],

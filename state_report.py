@@ -28,6 +28,7 @@ def prefix_diagnostic(data):
 
 
 def report():
+    import answer_route_report
     import gate_report
     import state_completion
     import state_trace
@@ -93,6 +94,7 @@ def report():
     lines += state_trace.report()
     lines += state_completion.audit_report()
     lines += state_completion.report()
+    lines += answer_route_report.report()
     lines += composition() + contrast_report() + gate_report.report() + overlap()
     return lines
 
@@ -115,7 +117,11 @@ def tool_table(mode, limit):
         if k != "teacher" and k not in available:
             continue
         val, cost = (teacher, None) if k == "teacher" else available[k]
-        key = tools.bridge.BASE if k in tools.native.NARROW else tools.BASE
+        key = (
+            tools.bridge.BASE
+            if k in tools.native.NARROW or k in tools.route.FILES
+            else tools.BASE
+        )
         control = available[key][0]
         lines.append(
             row(

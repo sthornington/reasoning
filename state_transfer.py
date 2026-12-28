@@ -15,7 +15,14 @@ INPUTS = ROOT / "inputs.json"
 SEED = 921946
 KINDS = ("inventory", "arrival", "vector", "revision")
 FILES = ("state-steps", "state-answers", z.t.BASE, z.t.INTACT, "teacher")
-ALL = (*FILES, *z.mix.FILES, *z.sites.FILES, *z.protect.FILES, *z.native.FILES)
+ALL = (
+    *FILES,
+    *z.mix.FILES,
+    *z.sites.FILES,
+    *z.protect.FILES,
+    *z.native.FILES,
+    *z.route.FILES,
+)
 PINNED = "7b7bf0268594610b4483592ff4da1717a6ff25f3ca6d976d53f552eef887cb98"
 SIZE = 8
 
@@ -272,6 +279,21 @@ def trials(arms):
         )
 
 
+def retention(teacher, student):
+    def by_kind(k):
+        a = {q for q in teacher["all"] if q.startswith(k + "-")}
+        b = {q for q in student["all"] if q.startswith(k + "-")}
+        return f"{len(a & b)} / {len(a)}"
+
+    return [
+        len(teacher["hits"] - student["hits"]),
+        len(student["hits"] - teacher["hits"]),
+        len(teacher["all"] - student["all"]),
+        len(student["all"] - teacher["all"]),
+        *(by_kind(k) for k in KINDS),
+    ]
+
+
 def report():
     from followups import row
 
@@ -286,7 +308,7 @@ def report():
         "| File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | GPU MiB | Seconds |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    for k in (
+    order = (
         "teacher",
         z.t.INTACT,
         z.t.BASE,
@@ -296,7 +318,9 @@ def report():
         *z.sites.FILES,
         *z.protect.FILES,
         *z.native.FILES,
-    ):
+        *z.route.FILES,
+    )
+    for k in order:
         if k not in stats:
             continue
         out, data = stats[k]
@@ -313,6 +337,21 @@ def report():
                 f"{data['seconds']:.1f}",
             )
         )
+    if "teacher" in stats:
+        lines += [
+            "",
+            "### Which teacher successes survived the distraction test?",
+            "",
+            "Compare the same questions and four-question groups. Lost counts successes unique to the teacher. Added counts successes unique to the student. Each operation shows complete groups kept out of the groups the teacher solved. A gain on one group does not recover a loss on another.",
+            "",
+            "| File | Replies lost | Replies added | Groups lost | Groups added | Stock | Arrival | Vector | Revision |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for k in order:
+            if k != "teacher" and k in stats:
+                lines.append(
+                    row(z.FILES[k], *retention(stats["teacher"][0], stats[k][0]))
+                )
     return [*lines, ""]
 
 

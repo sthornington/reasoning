@@ -103,3 +103,12 @@ class Trace(unittest.TestCase):
         rows[1][2][0] = 8
         self.assertEqual(c.audit(rows), [(True, False, False)])
         self.assertRaises(ValueError, c.audit, rows[:1])
+
+    def test_condition_changes_are_paired_across_levels(self):
+        import state_completion as c
+
+        stats = {"self": {0, 4, 32}, "given": {0, 48, 4}, "switch": {48, 4}}
+        ops = list(c.operations(stats))
+        self.assertEqual(ops[0], ("Arithmetic", 2, 2, 1, 1, 1))
+        self.assertEqual(ops[1], ("Order", 1, 1, 0, 0, 1))
+        self.assertEqual(ops[3], ("Correction", 0, 0, 0, 0, 0))

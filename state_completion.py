@@ -1,8 +1,10 @@
 """Decode fresh final answers on the same calculation pairs in the native runtime."""
 
 import argparse
+import re
 import time
 
+import answer_route as route
 import state_trace as t
 from binding_portable import checksum
 from inquiry import write
@@ -14,6 +16,7 @@ ROOT = t.ROOT / "answers"
 INPUTS = ROOT / "inputs.json"
 PINNED = "34c388d2605f0ed87368aa61795cd0282fb0418bb1a88f671f4f83fa9483e8f5"
 KEYS = {"wide": "steps", "small": "native-steps"}
+ALL = {**KEYS, **{k: k for k in route.FILES}}
 MODES = ("self", "direct", "given", "exchanged")
 
 
@@ -101,17 +104,23 @@ def prompts(rows, mode):
 
 
 def marker(arm):
-    if arm not in KEYS:
+    if arm not in ALL:
         raise ValueError("Unknown width")
     return ROOT / (arm + ".json")
 
 
 def config(arm):
-    meta = t.w.config(arm)
+    if arm in route.FILES:
+        model = route.b.config()["narrow"]
+        adapter = route.checked()["edits"][arm]["sha256"]
+    else:
+        meta = t.w.config(arm)
+        model = meta["model"]
+        adapter = meta["edits"][KEYS[arm]]
     return {
         "version": 1,
-        "model": meta["model"],
-        "adapter": meta["edits"][KEYS[arm]],
+        "model": model,
+        "adapter": adapter,
         "cases": digest(examples()),
         "inputs": PINNED,
         "self": live.BUDGET,
@@ -157,7 +166,7 @@ def run(arm):
 
     cfg = config(arm)
     rows = cached()
-    model, adapter = tools.adapter_files(KEYS[arm])
+    model, adapter = tools.adapter_files(ALL[arm])
 
     def check_files():
         if checksum(model) != cfg["model"] or checksum(adapter) != cfg["adapter"]:
@@ -217,7 +226,13 @@ def jobs():
         ("./torch-run", "state_completion.py", "inputs"),
         (live.INPUTS,),
     )
-    for arm in KEYS:
+    yield from trials(KEYS)
+
+
+def trials(arms):
+    from campaign import Work
+
+    for arm in arms:
         yield Work(
             "state-completion-" + arm,
             marker(arm),
@@ -230,23 +245,69 @@ def jobs():
                 "state_completion.py",
                 arm,
             ),
-            (INPUTS, t.marker(arm)),
+            (INPUTS, route.DONE, marker("small"))
+            if arm in route.FILES
+            else (INPUTS, t.marker(arm)),
         )
+
+
+def operations(hits):
+    for i, name in enumerate(("Arithmetic", "Order", "Coordinate", "Correction")):
+        group = {j for j in range(64) if (j // 4) % 4 == i}
+        free, given = group & hits["self"], group & hits["given"]
+        yield (
+            name,
+            len(free),
+            len(given),
+            len(given - free),
+            len(free - given),
+            len(group & hits["switch"]),
+        )
+
+
+def number_changes(rows, answers, group):
+    numeric = changed = exact = both = 0
+    for i in group:
+        left, right = rows[2 * i : 2 * i + 2]
+        if not all(
+            done and re.fullmatch(r"-?[0-9]+", text.strip())
+            for text, _, done in (left, right)
+        ):
+            continue
+        numeric += 1
+        a, b = int(left[0]), int(right[0])
+        x, y = map(int, answers[2 * i : 2 * i + 2])
+        changed += a != b
+        exact += b - a == y - x
+        both += (x, y) == (a, b)
+    return numeric, changed, exact, both
 
 
 def report():
     from followups import row
 
     lines = []
-    for arm, k in KEYS.items():
+    parts = []
+    numbers = []
+    answers = [r[2] for r in examples()]
+    for arm, k in ALL.items():
         if not marker(arm).exists():
             continue
         hits = checked(arm)
+        name = route.FILES[k] if k in route.FILES else t.w.ARMS[arm][k]
+        parts.extend(row(name, *values) for values in operations(hits))
+        data = read(marker(arm))["data"]
+        for i, op in ((0, "Arithmetic"), (2, "Coordinate")):
+            group = [j for j in range(64) if j // 4 % 4 == i]
+            for mode in ("self", "given"):
+                numbers.append(
+                    row(name, op, mode, *number_changes(data[mode], answers, group))
+                )
         for j, split in enumerate(t.SPLITS):
             group = set(range(32 * j, 32 * j + 32))
             lines.append(
                 row(
-                    t.w.ARMS[arm][k],
+                    name,
                     split,
                     *(len(group & hits[m]) for m in (*MODES, "follow", "switch")),
                 )
@@ -262,12 +323,26 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|",
         *lines,
         "",
+        "Pooling the two sets gives 16 pairs per operation. Gained counts pairs solved only when the correct work is supplied. Lost counts pairs solved unaided but missed with the correct work. Switch counts the subset of Given that follows the other calculation in both directions when the work is exchanged.",
+        "",
+        "| File | Operation | Self | Given | Gained | Lost | Switch |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *parts,
+        "",
+        "### Does the final number change by the right amount?",
+        "",
+        "On these arithmetic pairs the last withdrawal increases by one. On coordinate pairs the final move increases by one. Numeric requires two completed integer replies. Changed counts different integers. Delta requires the right signed change, even if both replies are wrong by the same amount. Both requires the two correct numbers. Each row has 16 pairs. This exploratory check cannot separate a learned one-unit adjustment from more general calculation.",
+        "",
+        "| File | Operation | Work | Numeric | Changed | Delta | Both |",
+        "|---|---|---|---:|---:|---:|---:|",
+        *numbers,
+        "",
     ]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("arm", choices=("inputs", *KEYS))
+    parser.add_argument("arm", choices=("inputs", *ALL))
     arm = parser.parse_args().arm
     if arm == "inputs":
         prepare()

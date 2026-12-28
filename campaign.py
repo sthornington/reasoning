@@ -186,6 +186,7 @@ def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
     import action_boundary
     import action_replay
+    import answer_route
     import compact_lora
     import compact_lora_trial
     import criterion_trial
@@ -383,6 +384,18 @@ def order_followups(early_layouts, trimmed):
     yield fresh[4]
     yield from state_completion.jobs()
     yield from fresh[5:]
+    yield answer_route.job()
+    for completion, tool, test, transfer_run in zip(
+        state_completion.trials(answer_route.FILES),
+        state_tools.jobs("direct", answer_route.FILES),
+        layer_reserve.jobs(answer_route.FILES),
+        state_transfer.trials(answer_route.FILES),
+        strict=True,
+    ):
+        yield completion
+        yield tool
+        yield test
+        yield transfer_run
     yield gate_trial.reference()
     for k in (*state_fit.NATIVE, *gate_width.SMALL):
         yield independent.pop("independent-direct-" + k)
@@ -412,6 +425,7 @@ def order_followups(early_layouts, trimmed):
     yield from state_tools.jobs("deliberating", state_sites.FILES)
     yield from state_tools.jobs("deliberating", state_protect.FILES)
     yield from state_tools.jobs("deliberating", state_native.FILES)
+    yield from state_tools.jobs("deliberating", answer_route.FILES)
     yield catalog.pop("teacher")
     yield from layer_reserve.jobs(layer_reserve.ADAPTERS)
     yield from venue_trial.jobs()
