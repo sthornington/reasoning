@@ -13,6 +13,7 @@ FILES = (
     r.BASE,
     work.VALID,
     *r.NULL,
+    *r.rm.SUBSET,
     work.ROTATED,
     work.EMPTY,
     work.QUIET,

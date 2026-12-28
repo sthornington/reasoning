@@ -324,6 +324,7 @@ def order_followups(early_layouts, trimmed):
     import rule_reuse
     import rule_sites
     import rule_split
+    import rule_subset
     import rule_switch
     import rule_trace
     import rule_work
@@ -1397,6 +1398,19 @@ def order_followups(early_layouts, trimmed):
                                                     ):
                                                         yield transfer_trials.pop(name)
                                                     yield rule_cross.job()
+                                                    yield rule_subset.job()
+                                                    for name in rule_switch.rm.SUBSET:
+                                                        yield from state_tools.jobs(
+                                                            "direct", (name,)
+                                                        )
+                                                        yield independent.pop(
+                                                            "independent-direct-" + name
+                                                        )
+                                                    for name in rule_switch.rm.SUBSET:
+                                                        yield transfer_trials.pop(name)
+                                                    for name in rule_switch.rm.SUBSET:
+                                                        yield rule_switch.trial(name)
+                                                        yield rule_direct.job(name)
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST
                                                 )

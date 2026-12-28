@@ -52,5 +52,9 @@ NULL = {
     "rule-input-four": "Input projection rank four",
     "rule-reflect-four": "Input reflection rank four",
 }
-WORK_FILES = {**PROCESS, **REUSE, **NULL}
+SUBSET = {
+    "rule-preserve-two": "Two layers by premise response",
+    "rule-disrupt-two": "Two layers by reversed score",
+}
+WORK_FILES = {**PROCESS, **REUSE, **NULL, **SUBSET}
 ALL = {**ADAPTERS, **BALANCE, **PROTECT, **MATCH, **BLEND, **WORK_FILES}

@@ -1,0 +1,140 @@
+"""Aggregate responses to evidence reversals and two-layer interventions."""
+
+from statistics import mean
+
+import rule_fresh as fresh
+import rule_subset as s
+from followups import row
+from width_study import read
+
+r, n = s.r, s.n
+
+
+def decisions(qs, data):
+    """Distinguish a repeated choice from a cutoff or an unrecognized answer."""
+    rows = data["rows"]
+    states = [state for _, call in data["calls"] for _, state in call]
+    pairs = {}
+    for q, record, state in zip(qs, rows, states[: len(rows)], strict=True):
+        if record["uid"] != q.uid:
+            raise ValueError("Crossed reply")
+        if q.domain != "evidence":
+            continue
+        pred = record["pred"].strip().upper() if record["done"] else ""
+        key = q.uid.rsplit("-", 1)[0]
+        pairs.setdefault(key, []).append((q.answer, pred, state))
+    result = {}
+    for key, pair in pairs.items():
+        if len(pair) != 2 or {v[0] for v in pair} != {"A", "B"}:
+            raise ValueError("Incomplete correction")
+        a, b = [v[1] for v in pair]
+        if any(v not in ("A", "B") for v in (a, b)):
+            state = "invalid"
+        elif a == b:
+            state = "constant"
+        elif a == pair[0][0]:
+            state = "right"
+        else:
+            state = "reversed"
+        result[key] = (state, all(v[2] == "limit" for v in pair))
+    return result
+
+
+def outcomes():
+    names = {
+        "teacher": "120B teacher",
+        r.BASE: "2.69B recipient",
+        n.PARENT: "Calculation",
+        n.FULL: "Rank eight",
+        n.HALF: "Rank four",
+        **r.rm.SUBSET,
+    }
+    if not all(fresh.marker(k).exists() for k in names if k not in r.rm.SUBSET):
+        return []
+    results = {}
+    qs = fresh.fresh.panel()[0]
+    for k in names:
+        if not fresh.marker(k).exists():
+            continue
+        summary = fresh.checked(k)
+        values = decisions(qs, read(fresh.marker(k)))
+        solved = {i for i, (status, _) in values.items() if status == "right"}
+        if len(values) != 8 or solved != summary["groups"]["evidence"]:
+            raise ValueError("Mismatched paired scores")
+        results[k] = values
+    shared = {
+        i
+        for i in results[r.BASE]
+        if all(results[k][i][0] == "right" for k in ("teacher", r.BASE))
+        and all(results[k][i][0] != "right" for k in (n.HALF, n.FULL))
+    }
+    lines = [
+        "### Did changing the measurement change the final answer?",
+        "",
+        "Each of eight Fresh pairs reverses the required A or B choice by replacing one reading. Constant means the same valid choice twice. Reversed means that both answers were incorrect and different. Invalid includes a cutoff or any unrecognized reply. Shared losses are the pairs solved by both teacher and recipient and lost by both projected ranks. The last column counts constant answers on those losses where both prompts reached the work limit before the reserved final answer.",
+        "",
+        "| File | Right | Constant | Reversed | Invalid | Shared losses | Recovered | Constant on losses | Both at work limit |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for k, v in results.items():
+        lines.append(
+            row(
+                names[k],
+                *(
+                    sum(status == x for status, _ in v.values())
+                    for x in ("right", "constant", "reversed", "invalid")
+                ),
+                len(shared),
+                sum(v[i][0] == "right" for i in shared),
+                sum(v[i][0] == "constant" for i in shared),
+                sum(v[i] == ("constant", True) for i in shared),
+            )
+        )
+    return [*lines, ""]
+
+
+def report():
+    lines = outcomes()
+    if not s.DONE.exists():
+        return lines
+    data = s.checked()
+    labels = {s.tag(v["layers"]): r.rm.SUBSET[k] for k, v in data["files"].items()}
+    lines += [
+        "### Which layer updates preserved the response to corrections?",
+        "",
+        "We [tested all sixteen subsets](ACTIVATIONS.md#which-of-four-layer-updates-change-the-response-to-a-corrected-reading) of the rank-four adapter. Smaller errors mean a closer match to the unadapted response for evidence and the four-layer response for rules. Scores average the two errors. The two exports use the lowest and highest score among two-layer candidates on discovery alone. Direct pairs require both A versus B margins to be positive under a forced choice without deliberation. Those margins played no role in the selection.",
+        "",
+        "| Panel | Layers | Export | Evidence error | Rule error | Score | Direct pairs | Pairs tested | Mean margin |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for split, (_, count) in s.SPLITS.items():
+        for subset in s.SUBSETS:
+            k = s.tag(subset)
+            metrics = data[split][k]
+            margins = metrics["margin"]
+            pairs = sum(
+                min(a, b) > 0 for a, b in zip(margins[::2], margins[1::2], strict=True)
+            )
+            lines.append(
+                row(
+                    split.capitalize(),
+                    k,
+                    labels.get(k, "–"),
+                    *(f"{x:.4f}" for x in metrics["errors"]),
+                    f"{mean(metrics['errors']):.4f}",
+                    pairs,
+                    count,
+                    f"{mean(margins):+.3f}",
+                )
+            )
+    lines += [
+        "",
+        "The base stays at 2.69B. These exports retain two of the four original updates with unchanged rank and scaling. Both passed exact hidden state replay and rollback checks on both panels.",
+        "",
+        "| Export | Parameters added | Bytes added |",
+        "|---|---:|---:|",
+    ]
+    for k in (s.PARENT, s.KEEP, s.CONTROL):
+        v = s.f.checked(k)
+        lines.append(row(r.ALL[k], f"{v['adapter_parameters']:,}", f"{v['bytes']:,}"))
+    return [*lines, ""]

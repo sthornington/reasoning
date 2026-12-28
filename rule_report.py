@@ -320,7 +320,12 @@ def across_families(qs, results):
         for key, trial in results.items():
             if key in ("teacher", control) or (control != r.BASE and key not in r.ALL):
                 continue
-            if control == "rule-work-bare" and key not in r.REUSE and key not in r.NULL:
+            if (
+                control == "rule-work-bare"
+                and key not in r.REUSE
+                and key not in r.NULL
+                and key not in r.rm.SUBSET
+            ):
                 continue
             if control in matched and matched[control] != key:
                 continue
@@ -439,6 +444,7 @@ def report():
     import rule_cross
     import rule_null
     import rule_reuse
+    import rule_subset_report
     import rule_work
 
     summaries, layers = maps(s.checked())
@@ -627,4 +633,5 @@ def report():
         + rule_reuse.report()
         + rule_null.report()
         + rule_cross.report()
+        + rule_subset_report.report()
     )
