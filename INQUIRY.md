@@ -405,6 +405,16 @@ The 120B teacher answered 76 of 80 training questions correctly in each task. Re
 
 The [fixed-size experiment](ACTIVATIONS.md#can-the-last-feed-forward-layer-combine-a-rule-with-the-evidence-for-each-name) tests whether 24 existing channels in the last layer can combine an estimate of the requested count with the evidence for each name. The model must decide when to apply the change from its own activations.
 
+### Can the student detect the instruction and still choose the wrong name?
+
+**Yes. The fitted gate responded in the right direction on all 24 matched pairs on each panel.** With the same clues, a request for one true statement always elicited a stronger response than a request for three. On the replication panel the average responses were 0.832 and 0.193 against targets of one and zero. The remaining response on requests for three can still push the answer the wrong way.
+
+The [physical edit](reports/cognition.md#can-a-gate-combine-the-requested-count-with-evidence-for-a-name) improved the first-token choice from 24 to 32 of 48 on discovery and from **24 to 28 of 48** on replication. Six replication decisions improved and two regressed. The edited student got all four versions right in two of 12 discovery families and **zero of 12** replication families. These earlier probes motivated the edit. They give the model a choice between two tokens and do not measure independent answers.
+
+The unquantized correction and the reloaded 1.57 GB file agreed on every win and loss across the two panels. Removing the 24 channels or rounding the block again left every baseline decision unchanged. Using the opposite gate gave 17 of 48 on replication and adding both gates together gave 22.
+
+Giving the model a perfect gate raised the replication score to 31 of 48. Supplying the correct direction for the name instead raised it to 38, but eight previously correct decisions were lost. Supplying both gave 47. These assisted comparisons suggest that improving the name estimate and suppressing the edit when it is unnecessary both matter. The separate 96-question evaluation withholds both hints and requires complete answers.
+
 ### Does the model need to learn every token of the command?
 
 **In the 14B-guided file both fits learned the same 23 commands out of 48 on a separate check set.** The [experiment](reports/cognition.md#can-teaching-each-command-token-protect-complete-decisions) changes scales only in the last feed-forward output. At each position we ask for the expected token to beat its strongest competitor. The control does this at the first token only and protects the original preferences at the remaining positions. Both fits use three rounds of edits with quantization after each round.

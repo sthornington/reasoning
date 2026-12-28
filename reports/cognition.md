@@ -12715,6 +12715,8 @@ The recipient has 2,692,905,984 parameters in 1,572,387,744 bytes. Each adapter 
 | Adapter | Layers | Added parameters | Added bytes | Steps | Initial loss | Final loss |
 |---|---|---:|---:|---:|---:|---:|
 | Selected sites | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.1540 | 0.3927 |
+| Quiet sites | 0, 11, 15, 23 | 294,912 | 590,560 | 108 | 3.1542 | 0.4343 |
+| Reversed teaching | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.2566 | 0.4163 |
 
 ### Does the answer follow the requested rule or a shortcut?
 
@@ -12730,6 +12732,44 @@ For each family, express the four logit differences relative to the same candida
 | 3.22B repeat | riddle | 24 | 0 | 0 | 11 | 0.21% | 0.16% | 0.12% | 99.51% |
 | 2.69B repeat | logic | 24 | 0 | 11 | 1 | 0.18% | 85.75% | 0.21% | 13.86% |
 | 2.69B repeat | riddle | 24 | 0 | 1 | 10 | 0.30% | 0.24% | 0.03% | 99.43% |
+
+### Can a gate combine the requested count with evidence for a name?
+
+The [physical edit](ACTIVATIONS.md#can-the-last-feed-forward-layer-combine-a-rule-with-the-evidence-for-each-name) replaces 24 of the 6,144 feed-forward channels in layer 25. They occupy part of block 18 and accounted for 0.006108% of the sum of squared individual contributions across 288 activation samples. The fit uses 36 correct opposing teacher pairs and zero targets on other training prompts. Each file retains 2,692,905,984 parameters and 1,572,387,744 bytes. Only the designated rows and one packed output block may change. Each deployed result requires reloading the physical weights and checking rollback.
+
+The gate target is one when a single statement should hold and zero when three should hold. The evidence target is +8 in favor of the single-statement answer, independent of the instruction. We project the fitted content onto that signed contrast, scaled by the residual RMS. A positive value favors the right direction on a request for one. Both columns of gate responses use the same fitted gate.
+
+Ordered counts how often the gate is larger when asked for one than for three with the same clues. This can hold even if the difference is too small to change the decision. All positive requires the fitted evidence to favor the single-statement name on all four versions, regardless of the instruction.
+
+| Panel | Gate, one requested | Gate, three requested | Ordered /24 | Mean evidence | Positive /48 | All positive /12 |
+|---|---:|---:|---:|---:|---:|---:|
+| Discovery | +0.854 | +0.197 | 24 | +2.312 | 35 | 6 |
+| Replication | +0.832 | +0.193 | 24 | +1.557 | 37 | 6 |
+
+The first two margin columns use the actual requested answer as the positive direction. The supplied conditions insert correct information at the last position. These measure where fitting breaks down. Only physical files receive free-generation credit. The unencoded intervention leaves the rest of the down projection untouched. The re-encoding and removal controls account for quantization and channel deletion separately.
+
+| Panel | Intervention | One margin | Three margin | One right /24 | Three right /24 | Right /48 | Whole /12 | Shortcut /12 | Fixed /12 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Discovery | Recipient | -5.046 | +4.848 | 1 | 23 | 24 | 0 | 11 | 1 |
+| Discovery | Both supplied | +10.887 | +4.859 | 24 | 23 | 47 | 11 | 0 | 0 |
+| Discovery | Gate supplied | -0.380 | +4.859 | 15 | 23 | 38 | 5 | 2 | 1 |
+| Discovery | Name direction supplied | +8.594 | +1.706 | 24 | 17 | 41 | 5 | 0 | 0 |
+| Discovery | Fitted product before packing | -0.797 | +3.609 | 10 | 22 | 32 | 2 | 4 | 2 |
+| Discovery | Gate for one | -0.884 | +3.691 | 10 | 22 | 32 | 2 | 4 | 2 |
+| Discovery | Gate for three | -4.690 | +1.538 | 1 | 13 | 14 | 0 | 2 | 1 |
+| Discovery | Sum of gates | -0.418 | +0.316 | 14 | 9 | 23 | 0 | 2 | 5 |
+| Discovery | Remove 24 channels | -5.046 | +4.861 | 1 | 23 | 24 | 0 | 11 | 1 |
+| Discovery | Re-encode one block | -5.053 | +4.857 | 1 | 23 | 24 | 0 | 11 | 1 |
+| Replication | Recipient | -4.759 | +4.556 | 1 | 23 | 24 | 0 | 11 | 1 |
+| Replication | Both supplied | +11.148 | +4.548 | 24 | 23 | 47 | 11 | 0 | 0 |
+| Replication | Gate supplied | -1.585 | +4.548 | 8 | 23 | 31 | 1 | 4 | 0 |
+| Replication | Name direction supplied | +8.483 | +1.459 | 23 | 15 | 38 | 3 | 0 | 0 |
+| Replication | Fitted product before packing | -2.057 | +3.919 | 6 | 22 | 28 | 0 | 6 | 0 |
+| Replication | Gate for one | -2.130 | +3.978 | 6 | 22 | 28 | 0 | 6 | 0 |
+| Replication | Gate for three | -4.376 | +2.212 | 1 | 16 | 17 | 0 | 3 | 0 |
+| Replication | Sum of gates | -1.604 | +1.564 | 8 | 14 | 22 | 0 | 3 | 6 |
+| Replication | Remove 24 channels | -4.760 | +4.546 | 1 | 23 | 24 | 0 | 11 | 1 |
+| Replication | Re-encode one block | -4.770 | +4.556 | 1 | 23 | 24 | 0 | 11 | 1 |
 
 ### Does the projection repair transfer to separate students?
 
