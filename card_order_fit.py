@@ -55,7 +55,25 @@ LOCAL = {
     "local-cut-scale": "Cut, locally scaled",
     "local-cut-rotate": "Cut, locally rotated",
 }
-FILES = {**FITS, **RETURNED, **PROTECTED, **DELTA, **ORIENT, **MASKS, **LOCAL}
+RESTORE = {
+    f"rank-{width}-{route}{suffix}": f"{description}, {label}"
+    for width, route, description in (
+        ("cut", "local", "Local 2.69B"),
+        ("cut", "copy", "Transferred 2.69B"),
+        ("intact", "wide", "Original 3.22B"),
+    )
+    for suffix, label in (("", "rank sites"), ("-control", "size control"))
+}
+FILES = {
+    **FITS,
+    **RETURNED,
+    **PROTECTED,
+    **DELTA,
+    **ORIENT,
+    **MASKS,
+    **LOCAL,
+    **RESTORE,
+}
 DELTA_RECEIPT = ROOT / "delta" / "complete.json"
 PROTECT_RECEIPT = ROOT / "protect" / "complete.json"
 PRIMARY = tuple(k for k in FITS if k.endswith("-mapped"))
@@ -83,6 +101,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in RESTORE:
+        import rank_restore
+
+        return rank_restore.marker(rank_restore.route(k))
     if k in LOCAL:
         import work_relearn
 
@@ -401,6 +423,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in RESTORE:
+        import rank_restore
+
+        return rank_restore.checked(rank_restore.route(k))["edits"][k]
     if k in LOCAL:
         import work_relearn
 

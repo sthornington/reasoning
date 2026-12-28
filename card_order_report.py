@@ -179,10 +179,14 @@ def pair_counts(left, right):
 
 
 def paired_rows(scores):
+    import rank_restore
     import work_mask
     import work_orientation as orientation
 
     comparisons = []
+    for name, (parent, target) in rank_restore.ROUTES.items():
+        selected, control = rank_restore.arms(name)
+        comparisons.extend(((parent, selected), (target, selected), (control, selected)))
     comparisons.extend(("order-cut-mapped", k) for k in f.LOCAL)
     comparisons.extend(("local-cut-full", k) for k in f.LOCAL if k != "local-cut-full")
     for k, sources in work_mask.SOURCES.items():

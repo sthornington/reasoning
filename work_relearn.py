@@ -233,6 +233,117 @@ def shared_losses(stats):
     return [*lines, ""]
 
 
+def observed(cases, hits, teacher):
+    """Two hindsight comparisons. Neither chooses a file before seeing answers."""
+    import layer_reserve as z
+
+    ids = {q.uid for q in cases}
+    if not hits or any(set(h) != ids for h in hits):
+        raise ValueError("Incomplete question set")
+    separate = {uid: any(h[uid] for h in hits) for uid in ids}
+    pairs, groups = z.live.paired_questions(cases, separate)
+    if not teacher <= pairs.keys():
+        raise ValueError("Different reference pairs")
+    shared = set()
+    for result in hits:
+        whole, _ = z.live.paired_questions(cases, result)
+        shared.update(k for k, v in whole.items() if v)
+    missing = {i for i in teacher if not pairs[i]}
+    return (
+        len(shared & teacher),
+        len(teacher) - len(missing),
+        {k: len(missing.intersection(v)) for k, v in groups.items()},
+    )
+
+
+def coverage(stats):
+    import layer_reserve as z
+    import work_repeat as rep
+
+    menus = {
+        "2.69B local": (PARENT, FULL),
+        "2.69B five files": (
+            z.t.BASE,
+            o.PARENTS["cut"],
+            o.TARGETS["cut"],
+            PARENT,
+            FULL,
+        ),
+        "3.22B three files": (z.t.INTACT, o.PARENTS["intact"], o.TARGETS["intact"]),
+    }
+    rows, games = [], []
+    for module, label in ((z, "First"), (rep, "Second")):
+        files = dict.fromkeys(
+            ("teacher", *(k for menu in menus.values() for k in menu))
+        )
+        records = {}
+        for k in files:
+            if module is rep:
+                if not rep.marker(k).exists():
+                    continue
+                rep.checked(k)
+            elif k not in stats:
+                continue
+            data = read(module.marker(k))
+            cases = z.live.fresh() if module is z else rep.panel()[0]
+            solved = z.live.scores(data, cases)
+            play = data["games"]
+            wins = {g["uid"] for g in play if g["correct"]}
+            records[k] = (solved, wins)
+            games.append(
+                row(
+                    label,
+                    z.FILES[k],
+                    len(play),
+                    sum(len(g["moves"]) >= 1 for g in play),
+                    sum(len(g["moves"]) == 2 for g in play),
+                    len(wins),
+                )
+            )
+        if "teacher" not in records:
+            continue
+        ref, gold_games = records["teacher"]
+        pairs, _ = z.live.paired_questions(cases, ref)
+        teacher = {key for key, v in pairs.items() if v}
+        for name, menu in menus.items():
+            if set(menu) <= records.keys():
+                same, either, lost = observed(
+                    cases, [records[k][0] for k in menu], teacher
+                )
+                won = set.union(*(records[k][1] for k in menu)) & gold_games
+                rows.append(
+                    row(
+                        label,
+                        name,
+                        len(teacher),
+                        same,
+                        either,
+                        *(lost[k] for k in rep.DOMAINS),
+                        f"{len(won)} / {len(gold_games)}",
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Would choosing among existing answers be enough?",
+        "",
+        "This diagnostic uses the answer key after generation. Whole counts teacher pairs solved by at least one listed file. Separate allows a different file for each question. The seven skill columns count teacher pairs missed even with separate choices. Games require one file to win the whole game. This measures coverage of recorded answers only. A new decode or weight edit could change it.",
+        "",
+        "The local comparison includes the narrow adapter and its repair. Five files adds the narrow base and the two transferred versions. Three files includes the wider base, its adapter and its repair. These groups differ in size. The two panels use different problem counts.",
+        "",
+        "| Panel | Files | Teacher pairs | Whole | Separate | Balance | Order | Grid | Evidence | Logic | Riddle | Rule | Teacher games kept |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "One and Two count games reaching that many valid, distinct button tests. A win also requires the exact final sequence. A failed final response can reflect either reasoning or output format.",
+        "",
+        "| Panel | File | Games | One | Two | Won |",
+        "|---|---|---:|---:|---:|---:|",
+        *games,
+        "",
+    ]
+
+
 def job():
     from campaign import Work
 

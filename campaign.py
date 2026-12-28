@@ -238,6 +238,7 @@ def order_followups(early_layouts, trimmed):
     import position_choice
     import projection_fit
     import projection_fold
+    import rank_restore
     import register_trial
     import renamed_paths
     import residual_lora
@@ -548,8 +549,25 @@ def order_followups(early_layouts, trimmed):
                     yield from layer_reserve.jobs(local[:2])
                     yield from work_repeat.trials(("teacher",))
                     yield from order_repeat.jobs()
+                    yield rank_restore.job("local")
+                    restored = rank_restore.arms("local")
+                    yield from state_tools.jobs("direct", restored)
+                    for key in restored:
+                        yield independent.pop("independent-direct-" + key)
+                    yield from layer_reserve.jobs(restored)
                     yield from layer_reserve.jobs(local[2:])
+                    # Anchor the fresh comparisons to both unadapted students
+                    # before comparing different ways to spend the token budget.
+                    anchors = (layer_reserve.t.INTACT, layer_reserve.t.BASE)
+                    yield from work_repeat.trials((*anchors, *local[:2], *restored))
                     yield from work_budget.jobs()
+                    for name in ("copy", "wide"):
+                        yield rank_restore.job(name)
+                        restored = rank_restore.arms(name)
+                        yield from state_tools.jobs("direct", restored)
+                        for key in restored:
+                            yield independent.pop("independent-direct-" + key)
+                        yield from layer_reserve.jobs(restored)
                     yield from state_transfer.trials(state_transfer.WORK[:2])
                     for key in gate_export.FILES:
                         yield independent.pop("independent-direct-" + key)
@@ -575,7 +593,14 @@ def order_followups(early_layouts, trimmed):
                         k
                         for k in work_repeat.FILES
                         if k
-                        not in ("order-intact-mapped", "delta-intact-full", "teacher")
+                        not in (
+                            "order-intact-mapped",
+                            "delta-intact-full",
+                            "teacher",
+                            *anchors,
+                            *local[:2],
+                            *rank_restore.arms("local"),
+                        )
                     )
                     yield from state_transfer.trials(state_transfer.WORK[2:])
                     yield from protected_runs

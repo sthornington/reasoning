@@ -5800,27 +5800,67 @@ Both parents must solve the same pair before the two repairs. A shared loss requ
 | rule | 0 | 0 | 0 | 0 |
 | All | 20 | 11 | 11 | 6 |
 
+### Would choosing among existing answers be enough?
+
+This diagnostic uses the answer key after generation. Whole counts teacher pairs solved by at least one listed file. Separate allows a different file for each question. The seven skill columns count teacher pairs missed even with separate choices. Games require one file to win the whole game. This measures coverage of recorded answers only. A new decode or weight edit could change it.
+
+The local comparison includes the narrow adapter and its repair. Five files adds the narrow base and the two transferred versions. Three files includes the wider base, its adapter and its repair. These groups differ in size. The two panels use different problem counts.
+
+| Panel | Files | Teacher pairs | Whole | Separate | Balance | Order | Grid | Evidence | Logic | Riddle | Rule | Teacher games kept |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| First | 2.69B local | 95 | 31 | 31 | 15 | 6 | 8 | 6 | 13 | 14 | 2 | 0 / 24 |
+| First | 2.69B five files | 95 | 43 | 46 | 12 | 4 | 5 | 0 | 13 | 14 | 1 | 0 / 24 |
+| First | 3.22B three files | 95 | 65 | 65 | 0 | 1 | 0 | 1 | 14 | 12 | 2 | 20 / 24 |
+
+One and Two count games reaching that many valid, distinct button tests. A win also requires the exact final sequence. A failed final response can reflect either reasoning or output format.
+
+| Panel | File | Games | One | Two | Won |
+|---|---|---:|---:|---:|---:|
+| First | 120B teacher | 24 | 24 | 24 | 24 |
+| First | Cut, both orders | 24 | 18 | 18 | 0 |
+| First | Cut, locally fitted repair | 24 | 24 | 22 | 0 |
+| First | Cut | 24 | 24 | 15 | 0 |
+| First | Refit then cut, both orders | 24 | 18 | 18 | 0 |
+| First | Cut, work difference | 24 | 24 | 24 | 0 |
+| First | Intact | 24 | 24 | 24 | 20 |
+| First | Intact, both orders | 24 | 24 | 24 | 8 |
+| First | Intact, work difference | 24 | 24 | 24 | 13 |
+| Second | 120B teacher | 12 | 12 | 12 | 12 |
+| Second | Intact, both orders | 12 | 12 | 12 | 6 |
+| Second | Intact, work difference | 12 | 12 | 12 | 7 |
+
 ### Does the signed repair generalize to new reasoning pairs and games?
 
 We [fixed a second set](ACTIVATIONS.md#does-the-recovery-repeat-on-new-numbers-and-games) with eight pairs per family and twelve games. Each pair requires both answers. A new instance uses the same generator and difficulty. No tools, supplied work or reference answers are available during generation. The 768-token limit applies to each question and game turn. Mean tokens excludes games. Seconds sum batched model calls, excluding loading. GPU buffers cover the student server.
 
 | File | Right /112 | Pairs /56 | Teacher pairs kept | Games /12 | Teacher wins kept | Mean tokens | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Intact, both orders | 36 | 13 | – | 6 | – | 137.3 | 3,694.36 | 80.2 |
-| Intact, work difference | 59 | 25 | – | 7 | – | 391.4 | 3,694.36 | 194.9 |
+| 120B teacher | 98 | 48 | 48 | 12 | 12 | 390.4 | – | 571.1 |
+| Intact, both orders | 36 | 13 | 13 | 6 | 6 | 137.3 | 3,694.36 | 80.2 |
+| Intact, work difference | 59 | 25 | 24 | 7 | 7 | 391.4 | 3,694.36 | 194.9 |
 
 Each cell gives correct pairs out of eight followed by teacher successes lost in that family. Dashes indicate a pending reference.
 
 | File | Balance | Order | Grid | Evidence | Logic | Riddle | Rule |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Intact, both orders | 1 / – | 2 / – | 5 / – | 5 / – | 0 / – | 0 / – | 0 / – |
-| Intact, work difference | 3 / – | 5 / – | 8 / – | 6 / – | 0 / – | 1 / – | 2 / – |
+| 120B teacher | 8 / 0 | 8 / 0 | 8 / 0 | 8 / 0 | 7 / 0 | 7 / 0 | 2 / 0 |
+| Intact, both orders | 1 / 7 | 2 / 6 | 5 / 3 | 5 / 3 | 0 / 7 | 0 / 7 | 0 / 2 |
+| Intact, work difference | 3 / 5 | 5 / 3 | 8 / 0 | 6 / 2 | 0 / 7 | 1 / 6 | 2 / 1 |
 
 Counts show the left file alone, both and the right file alone on identical tasks. The change is the right minus left pair count. Descriptive 95% intervals resample eight pairs within each family 5,000 times, keeping the two questions and both models together. This does not estimate uncertainty on new families.
 
 | Left | Right | Pairs | Games | Change /56 | Interval |
 |---|---|---:|---:|---:|---:|
 | Intact, both orders | Intact, work difference | 1 / 12 / 13 | 3 / 3 / 4 | +12 | +6 to +18 |
+
+### How many teacher misses came at the token limit?
+
+The 120B teacher uses its native ending. The students can reserve time for an answer. Capped pairs contain an unfinished teacher answer at 768 tokens. Complete misses have two finished replies. The last two columns count successes by the repaired 3.22B student in those categories. All capped questions remain failures in the main test.
+
+| Panel | Pairs | Teacher correct | Capped questions | Capped pairs | Complete misses | Student solved capped | Student solved complete misses |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| First | 112 | 95 | 26 | 15 | 2 | 2 | 0 |
+| Second | 56 | 48 | 13 | 7 | 1 | 1 | 0 |
 
 ## Can short calculations help after the first cut?
 
@@ -6375,11 +6415,23 @@ Site rows exchange activations in the original adapter. Refit rows load the trai
 | First | 3.22B | Quiet sites | 5.075 | 5.052 | 6 | – |
 | First | 3.22B | Local refit | 5.075 | 5.768 | 4 | – |
 | First | 3.22B | Random refit | 5.075 | 2.722 | 11 | – |
+| Independent | 3.22B | Local sites | 1.040 | 0.244 | 10 | 8 |
+| Independent | 3.22B | Random sites | 1.040 | 1.948 | 2 | – |
+| Independent | 3.22B | Quiet sites | 1.040 | 1.040 | 5 | – |
+| Independent | 3.22B | Other width | 1.040 | 0.382 | 11 | – |
+| Independent | 3.22B | Local refit | 1.040 | 1.782 | 2 | – |
+| Independent | 3.22B | Random refit | 1.040 | 1.523 | 5 | – |
 | First | 2.69B | Local sites | 0.568 | 0.250 | 11 | – |
 | First | 2.69B | Random sites | 0.568 | 1.048 | 2 | – |
 | First | 2.69B | Quiet sites | 0.568 | 0.547 | 7 | – |
 | First | 2.69B | Local refit | 0.568 | 0.456 | 7 | – |
 | First | 2.69B | Random refit | 0.568 | 0.579 | 6 | – |
+| Independent | 2.69B | Local sites | 0.603 | 0.542 | 8 | 7 |
+| Independent | 2.69B | Random sites | 0.603 | 0.637 | 5 | – |
+| Independent | 2.69B | Quiet sites | 0.603 | 0.648 | 4 | – |
+| Independent | 2.69B | Other width | 0.603 | 0.431 | 11 | – |
+| Independent | 2.69B | Local refit | 0.603 | 0.389 | 10 | – |
+| Independent | 2.69B | Random refit | 0.603 | 0.587 | 7 | – |
 
 ### What survives if we cut the model after training?
 

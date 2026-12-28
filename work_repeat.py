@@ -35,6 +35,7 @@ FILES = (
     "work-cut-scale",
     "order-cut-mapped",
     *o.f.LOCAL,
+    *o.f.RESTORE,
 )
 
 
@@ -193,6 +194,56 @@ def paired_interval(left, right):
     return [f"{len(right) - len(left):+d}", f"{changes[124]:+d} to {changes[4874]:+d}"]
 
 
+def deadlines(cases, reference, candidate, budget):
+    """Account for every teacher miss, including capped responses, pair by pair."""
+    hits = live.scores(reference, cases)
+    pairs, _ = live.paired_questions(cases, hits)
+    done = {r["uid"]: r["done"] for r in reference["rows"]}
+    if any(not r["done"] and r["length"] != budget for r in reference["rows"]):
+        raise ValueError("Unexpected early termination")
+    finished, _ = live.paired_questions(cases, done)
+    wins, _ = live.paired_questions(cases, live.scores(candidate, cases))
+    return [
+        len(pairs),
+        sum(pairs.values()),
+        sum(not flag for flag in done.values()),
+        sum(not flag for flag in finished.values()),
+        sum(finished[i] and not v for i, v in pairs.items()),
+        sum(wins[i] and not finished[i] for i in pairs),
+        sum(wins[i] and finished[i] and not v for i, v in pairs.items()),
+    ]
+
+
+def deadline_report():
+    key = o.TARGETS["intact"]
+    lines = []
+    for name, path, cases in (
+        ("First", z.marker, live.fresh()),
+        ("Second", marker, panel()[0]),
+    ):
+        if path("teacher").exists() and path(key).exists():
+            lines.append(
+                row(
+                    name,
+                    *deadlines(
+                        cases, read(path("teacher")), read(path(key)), live.BUDGET
+                    ),
+                )
+            )
+    if not lines:
+        return []
+    return [
+        "### How many teacher misses came at the token limit?",
+        "",
+        "The 120B teacher uses its native ending. The students can reserve time for an answer. Capped pairs contain an unfinished teacher answer at 768 tokens. Complete misses have two finished replies. The last two columns count successes by the repaired 3.22B student in those categories. All capped questions remain failures in the main test.",
+        "",
+        "| Panel | Pairs | Teacher correct | Capped questions | Capped pairs | Complete misses | Student solved capped | Student solved complete misses |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
 def report():
     if not INPUTS.exists():
         return []
@@ -241,7 +292,13 @@ def report():
             lost = len(teacher["groups"][kind] - right) if teacher else "–"
             counts.append(f"{len(right)} / {lost}")
         lines.append(row(z.FILES[k], *counts))
+    import rank_restore
+
     contrasts = []
+    restored = []
+    for name, (parent, target) in rank_restore.ROUTES.items():
+        selected, control = rank_restore.arms(name)
+        restored.append((selected, (parent, target, control)))
     for target, refs in (
         (
             "delta-intact-full",
@@ -249,6 +306,7 @@ def report():
         ),
         ("work-cut-full", (o.PARENTS["cut"], "work-cut-scale", "work-cut-rotate")),
         ("local-cut-full", ("order-cut-mapped", "local-cut-scale", "local-cut-rotate")),
+        *restored,
     ):
         for ref in refs:
             if ref in stats and target in stats:
@@ -272,7 +330,7 @@ def report():
             "|---|---|---:|---:|---:|---:|",
             *contrasts,
         ]
-    return [*lines, ""]
+    return [*lines, "", *deadline_report()]
 
 
 if __name__ == "__main__":

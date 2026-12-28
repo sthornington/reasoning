@@ -8,18 +8,36 @@ We can find layers that affect the same decision in two related students. The we
 
 | Test | What repeated | What remains uncertain |
 |---|---|---|
-| [Find layers sensitive to where the relevant card appears](reports/cognition.md#does-the-same-site-selection-reduce-the-size-of-the-order-effect-at-both-widths) | Swapping activations at four selected layers reduced the absolute order bias for 12 of 12 exhibits at 3.22B and 11 of 12 at 2.69B. The random layers reduced it for one and two exhibits respectively. | We examined magnitude after seeing the bias reverse direction at the smaller width. We [froze a second test](ACTIVATIONS.md#do-the-same-layer-selection-rules-reduce-sensitivity-to-card-order-at-both-widths) that also transfers the layer numbers. |
+| [Find layers sensitive to where the relevant card appears](reports/cognition.md#does-the-same-site-selection-reduce-the-size-of-the-order-effect-at-both-widths) | Swapping activations at four selected layers reduced the absolute order bias for 12 of 12 exhibits at 3.22B and 11 of 12 at 2.69B. On an independent catalog the figures were 10 and eight. | The first result was exploratory. The [second test](ACTIVATIONS.md#do-the-same-layer-selection-rules-reduce-sensitivity-to-card-order-at-both-widths) used fixed layer choices and the same measurement at both widths. The effect was much smaller at 2.69B. |
 | [Train the weights at those sites](reports/cognition.md#can-a-card-order-intervention-guide-the-weight-edit) | The selection rule chose layers 17, 20, 22 and 24 at 3.22B and 11, 16, 20 and 22 at 2.69B. | Training there increased average absolute order bias from 5.08 to 5.77 at 3.22B and reduced it from 0.57 to 0.46 at 2.69B. Even a small bias can mean two wrong decisions. |
 | [Change teachers for short-answer training](reports/transfer.md#does-a-larger-teacher-yield-a-better-student) | On the same 1,534 training problems, the 120B teacher's student beat the 14B teacher's student by 9.6 and 9.5 percentage points across two seeds on 768 test questions. | The teachers also differed in architecture, training and precision. This comparison used a different learning method. We have yet to change teachers for the activation repair. |
+
+## Can we reuse the larger student's layer numbers?
+
+**Yes, for one particular decision.** Both versions see the same evidence. We measure how moving the relevant card changes the preference for answering versus looking up a measurement. Smaller values mean less sensitivity to position. Two equally wrong choices can also have a small gap.
+
+| Independent catalog | Original gap | Swap at own sites | Swap at other width's sites | Refit at own sites |
+|---|---:|---:|---:|---:|
+| 3.22B | 1.040 | 0.244 | 0.382 | 1.782 |
+| 2.69B | 0.603 | 0.542 | 0.431 | 0.389 |
+
+Each student's own selection beat no swap, the original random set and the quiet layers. It beat eight of eight additional random sets at 3.22B and seven of eight at 2.69B. Using layers 17, 20, 22 and 24 from the larger student reduced the bias for 11 of 12 exhibits in the smaller student. Only the four layer numbers crossed between students in this comparison.
+
+The refit column measures an actual weight change. Training the selected layers made the larger student's order bias worse on both catalogs and the smaller student's better on both. The activation test alone did not predict that difference.
 
 ## Did the reasoning gain repeat on fresh questions?
 
 **Yes, in the same student.** The [new test](reports/cognition.md#does-the-signed-repair-generalize-to-new-reasoning-pairs-and-games) uses eight new pairs per family and twelve games. We kept the original 3.22B base and tool adapter fixed, then applied the same repair without fitting again. We have yet to establish that a different student or teacher benefits.
 
-| 3.22B file | Answers /112 | Pairs /56 | Games /12 | Mean tokens | Batched seconds |
-|---|---:|---:|---:|---:|---:|
-| Tool adapter | 36 | 13 | 6 | 137 | 80 |
-| Same adapter with repair | 59 | 25 | 7 | 391 | 195 |
+| Model | Answers /112 | Pairs /56 | Teacher pairs kept /48 | Games /12 | Mean tokens | Batched seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 98 | 48 | 48 | 12 | 390 | 571 |
+| 3.22B tool adapter | 36 | 13 | 13 | 6 | 137 | 80 |
+| Same adapter with repair | 59 | 25 | 24 | 7 | 391 | 195 |
+
+**The repair retained half of the teacher's successful pairs.** It gained 12 teacher successes and lost one. It kept all eight grid pairs, six of eight evidence pairs, five of eight ordering pairs, three of eight balance pairs, one of seven riddles, one of two rule pairs and none of seven logic pairs.
+
+The student and teacher spent about the same number of tokens on average. Both had a limit of 768 per question. The teacher used its native stopping policy. The student could reserve tokens for a final answer. [Seven of the teacher's eight missed pairs](reports/cognition.md#how-many-teacher-misses-came-at-the-token-limit) included a timeout. The student solved one of those seven. On both panels every pair the repaired student solved beyond the teacher's set included a teacher timeout.
 
 The repair kept 12 of the original 13 pairs and added 13. The net gain was 12 pairs, with a descriptive 95% interval from six to 18 more pairs when resampling within task families. Six families improved. Both files missed every logic pair. The repair kept only three of the original six game wins and added four. The model and adapter together occupied 1,863,285,344 bytes in both cases. Mean tokens exclude games. Batched time includes games and excludes startup.
 
@@ -40,6 +58,19 @@ The [matched controls](INQUIRY.md#could-we-simply-weaken-the-tool-adapter) compa
 On the [original panel](reports/cognition.md#did-the-repair-recover-the-same-reasoning-problems-the-tool-update-lost) the wide repair recovered 27 of 37 pairs lost during tool training. It kept 47 of the teacher's 95 pairs and 13 of its 24 game wins. The locally fitted narrow repair kept four of its own adapter's 22 pairs and added ten. It kept just 13 teacher pairs. Average generation rose from 32 to 243 tokens per question. Each narrow base plus adapter occupied 1,576,225,376 bytes, with 3,412 MiB of reported GPU buffers at twelve slots.
 
 On the first catalog the local repair increased grounded answers from 19 to 24 out of 72. Ten of those 24 took unnecessary calls. Strict completions fell from 15 to 14. On the independent catalog it lost nine strict successes and gained one. Supplying the evidence directly reduced the need to search, yet correct reading decisions also fell from 17 to 14 out of 24. The rotation control kept 41 of 44 strict completions, added one and passed 18 reading controls.
+
+## Could a better selector recover the missing reasoning?
+
+**Choosing among the recorded answers would leave at least 49 of the teacher's 95 reasoning pairs unsolved at 2.69B.** We gave a [retrospective comparison](reports/cognition.md#would-choosing-among-existing-answers-be-enough) access to the answer key and allowed it to choose a different file for each question. The five narrow files were the base, the two tool adapters and their repairs. At 3.22B the three files were the base, its tool adapter and its repair.
+
+| Files | Teacher pairs covered by one file per pair | Teacher pairs covered by one file per question | Teacher games won by any file |
+|---|---:|---:|---:|
+| Five at 2.69B | 43 / 95 | 46 / 95 | 0 / 24 |
+| Three at 3.22B | 65 / 95 | 65 / 95 | 20 / 24 |
+
+Every narrow file missed at least one question in each of the teacher's 14 successful riddle pairs. Even the wider set missed all 14 teacher successes in logic. The narrow file with the copied repair made two legal probes in all 24 games but never returned the correct final sequence. Its failures could involve either inference or answer format. These results apply to the recorded attempts. They do not bound what a new weight edit or a different way of generating answers could do.
+
+We are [testing a four-layer restoration](ACTIVATIONS.md#can-we-restore-ordering-without-undoing-the-rest-of-a-repair) on the repeated ordering failures. We separate writing the next entry in an ordering from retrieving a requested entry in a supplied list. The layer choices come from the narrower model's own repair. The other two files inherit those choices unchanged. Full games and unaided answers remain separate tests.
 
 ## What happened in the smaller arithmetic model?
 

@@ -14,6 +14,34 @@ live = r.live
 
 
 class Replication(unittest.TestCase):
+    def test_timeouts_and_finished_misses_are_disjoint(self):
+        cases = r.panel()[0][:6]
+
+        def replies():
+            return {
+                "digest": digest(cases),
+                "rows": [
+                    {
+                        "uid": q.uid,
+                        "domain": q.domain,
+                        "pred": q.answer,
+                        "done": True,
+                        "length": 5,
+                        "correct": True,
+                    }
+                    for q in cases
+                ],
+            }
+
+        teacher, candidate = replies(), replies()
+        for i in (0, 1):
+            teacher["rows"][i].update(pred="", done=False, length=768, correct=False)
+        teacher["rows"][3].update(pred="wrong", correct=False)
+        self.assertEqual(
+            r.deadlines(cases, teacher, candidate, 768), [3, 1, 2, 1, 1, 1, 1]
+        )
+        self.assertRaises(ValueError, r.deadlines, cases, teacher, candidate, 1024)
+
     def test_new_instances(self):
         qs, games = r.panel()
         self.assertEqual([sum(q.domain == k for q in qs) for k in r.DOMAINS], [16] * 7)

@@ -12,6 +12,19 @@ import work_repeat
 
 
 class Relearning(unittest.TestCase):
+    def test_whole_and_separate_answers(self):
+        cases = z.live.fresh()[:6]
+        ids = [q.uid.rsplit("-", 1)[0] for q in cases[::2]]
+        a = {q.uid: i in (0, 1, 2) for i, q in enumerate(cases)}
+        b = {q.uid: i in (3, 4) for i, q in enumerate(cases)}
+        self.assertEqual(r.observed(cases, [a, b], set(ids)), (1, 2, {"balance": 1}))
+        self.assertEqual(
+            r.observed(cases, [a, b], set(ids[1:])), (0, 1, {"balance": 1})
+        )
+        self.assertRaises(ValueError, r.observed, cases, [a, b], {"other"})
+        b.pop(cases[1].uid)
+        self.assertRaises(ValueError, r.observed, cases, [a, b], set(ids))
+
     def test_closure_requires_both_variants(self):
         record = {
             "rows": [{"uid": k} for k in ("first-a", "first-b", "last-a", "last-b")],
