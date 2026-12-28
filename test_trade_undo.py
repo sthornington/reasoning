@@ -47,6 +47,12 @@ class Trace(unittest.TestCase):
         self.assertEqual(a.decisions(qs, rows), [3, 1, 2, 0, 1, 1, 1])
         self.assertRaises(ValueError, a.decisions, qs, rows[::-1])
 
+    def test_openings(self):
+        names = ("cutoff", "facts", "cutoff", "invalid", "web", "invalid", "invalid")
+        rows = [{"actions": [[name], ["facts"]]} for name in names]
+        self.assertEqual(a.opening_counts(rows), [1, 3, 2])
+        self.assertRaises(ValueError, a.opening_counts, [{"actions": [["other"]]}])
+
     def test_graph(self):
         import campaign
         import work_repeat as r

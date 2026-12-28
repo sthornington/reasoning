@@ -1,5 +1,7 @@
 """Distinguish learned evidence use from a constant first action or repeated request."""
 
+from collections import Counter
+
 import gate_trial as g
 import state_tools as f
 import trade_undo as u
@@ -30,6 +32,13 @@ def decisions(cases, rows):
     return bins
 
 
+def opening_counts(rows):
+    counts = Counter(r["actions"][0][0] for r in rows)
+    if counts.keys() - {"answer", "web", "facts", "invalid", "cutoff"}:
+        raise ValueError("Unknown opening action")
+    return [counts[name] for name in ("facts", "invalid", "cutoff")]
+
+
 def choices(n, teacher):
     table = []
     for label, bench, questions in (
@@ -40,6 +49,9 @@ def choices(n, teacher):
         proposed = z.keys(n, teacher)
         if not bench.marker(proposed[0], "direct").exists():
             continue
+        field = "tools" if bench is f else "minimal"
+        original = bench.checked(base, "direct")[0][field]
+        reference = bench.checked("teacher", "direct")[0][field]
         for k in (base, *proposed, *(u.keys(teacher) if n == u.N else ())):
             path = bench.marker(k, "direct")
             if not path.exists():
@@ -59,6 +71,10 @@ def choices(n, teacher):
                     *decisions(questions, rows),
                     strict,
                     reading,
+                    *opening_counts(rows),
+                    len(score[field] & original),
+                    len(score[field] & reference),
+                    len(reference - score[field]),
                 )
             )
     return table
@@ -143,8 +159,10 @@ def report():
         "",
         "Each deployed model gets 24 tokens per turn. Answer and web count the first action. Premature counts a web request where the model should first ask the fact database or answer from the supplied evidence. Correct web requires both a need for the measurement now and a request for the right month. Repeated counts a second request for the identical month. Third web is an attempted call after the two lookups are spent. Search and reading count completed minimal tasks.",
         "",
-        "| Teacher | Catalog | File | Cases | Answer | Web | Premature | Correct web | Repeated | Third web | Search | Reading |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "Facts, invalid and cutoff count first actions. Kept counts completed searches shared with the starting cut. Kept 120B and missed 120B compare the same searches with the behavioral reference at this budget.",
+        "",
+        "| Teacher | Catalog | File | Cases | Answer | Web | Premature | Correct web | Repeated | Third web | Search | Reading | Facts | Invalid | Cutoff | Kept | Kept 120B | Missed 120B |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *table,
         "",
     ]
