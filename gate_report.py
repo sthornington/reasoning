@@ -24,6 +24,7 @@ def report():
     import command_margin_report
     import contract_trial
     import cutoff_report
+    import deletion_report
     import evidence_live
     import evidence_scale_report
     import evidence_triples
@@ -234,6 +235,7 @@ def report():
         + transfer_exchange_report.report()
         + selection_audit.report()
         + selection_matched.report()
+        + deletion_report.report()
         + refit_transfer_report.report()
         + refit_deliberation.report()
         + refit_work.report()

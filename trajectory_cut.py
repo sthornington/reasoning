@@ -84,6 +84,11 @@ EXCHANGE = {
     "xrepack": "Four selected repacks",
 }
 UNSWAPPED = {"plainpick": "Four by error alone"}
+INDIVIDUAL = {
+    "impact": "Individual energy",
+    "once": "Individual deletion cost",
+    "refresh": "Repeated deletion cost",
+}
 SCALES = {"block": "block scales", "row": "row scales", "shift": "shifted scales"}
 WRITERS = {"guide": "14B writer", "partner": "14B other premise", "self": "3B writer"}
 RESPONSES = {
@@ -141,6 +146,7 @@ FILES.update(
             | REFIT
             | EXCHANGE
             | UNSWAPPED
+            | INDIVIDUAL
             | WRITERS
             | RESPONSES
             | EIGHT
@@ -182,6 +188,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in INDIVIDUAL:
+        import deletion_cost
+
+        return deletion_cost.marker(k)
     if kind in UNSWAPPED:
         import projection_gain
 
@@ -617,6 +627,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in INDIVIDUAL:
+        import deletion_cost
+
+        return deletion_cost.checked(k)
     if kind in UNSWAPPED:
         import projection_gain
 

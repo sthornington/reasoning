@@ -205,6 +205,7 @@ def order_followups(early_layouts, trimmed):
     import contract_trial
     import criterion_trial
     import cutoff_trial
+    import deletion_cost
     import digit_align
     import digit_center
     import digit_completion
@@ -1009,19 +1010,42 @@ def order_followups(early_layouts, trimmed):
                                                 "independent-direct-" + name
                                             )
                             yield transfer_exchange.job("student")
-                            for n in (24, 14):
-                                yield selection_matched.job(n)
+
+                            def ranked_file(name, pending=responses):
+                                yield deletion_cost.job(name)
+                                yield from state_tools.jobs("direct", (name,))
+                                yield independent.pop("independent-direct-" + name)
+                                yield pending.pop("exchange-answer-" + name)
+
+                            yield selection_matched.job(24)
+                            energy, fixed, repeated = deletion_cost.keys(24)
+                            yield from ranked_file(energy)
+                            yield selection_matched.job(14)
                             yield transfer_exchange.job("middle")
+                            yield from ranked_file(fixed)
+                            yield from ranked_file(repeated)
                             for n in (24, 14):
                                 yield projection_gain.job(n)
                                 name = projection_gain.key(n)
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
                             yield transfer_exchange.job("dense")
+                            for name in deletion_cost.keys(14):
+                                yield from ranked_file(name)
                             yield from responses.values()
                             yield from cutoff_trial.jobs("direct")
                             for role in transfer_exchange.tr.LABELS:
                                 yield transfer_exchange.job(role, "generation")
+                            for n in (24, 14):
+                                yield from layer_reserve.jobs(deletion_cost.keys(n))
+                                yield from work_repeat.trials(deletion_cost.keys(n))
+                                yield from state_tools.jobs(
+                                    "deliberating", deletion_cost.keys(n)
+                                )
+                                for name in deletion_cost.keys(n):
+                                    yield independent.pop(
+                                        "independent-deliberating-" + name
+                                    )
                             for n in (24, 14):
                                 yield from layer_reserve.jobs(
                                     (
@@ -1242,6 +1266,7 @@ def order_followups(early_layouts, trimmed):
                         and key not in projection_refit.keys(24)[1:]
                         and trajectory_cut.role(key)[1] not in trajectory_cut.EXCHANGE
                         and trajectory_cut.role(key)[1] not in trajectory_cut.UNSWAPPED
+                        and trajectory_cut.role(key)[1] not in trajectory_cut.INDIVIDUAL
                         and trajectory_cut.role(key)[1] not in trajectory_cut.TRADE
                     )
                     yield writer_cross.job(14, "14B")
@@ -1260,6 +1285,7 @@ def order_followups(early_layouts, trimmed):
                                 | trajectory_cut.REFIT
                                 | trajectory_cut.EXCHANGE
                                 | trajectory_cut.UNSWAPPED
+                                | trajectory_cut.INDIVIDUAL
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24
