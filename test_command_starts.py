@@ -1,0 +1,50 @@
+"""Distinguish a broken start from a real command with an incorrect argument."""
+
+import unittest
+
+import command_starts as c
+
+
+class WebStarts(unittest.TestCase):
+    def test_web_argument_errors(self):
+        for text, problem in [
+            ("WEB 2020-04", "correct"),
+            ("WEB 2020-02", "wrong"),
+            ("WEB 2021-02", "unknown"),
+            ("WEB 2021-13", "format"),
+            ("WEB 2021-2", "format"),
+            ("WEB", "bare"),
+            ("WEB 2020-04 extra", "extra"),
+            ("What?", "other"),
+            ("", "other"),
+        ]:
+            self.assertEqual(
+                c.issue(text, True, "2020-04", {"2020-04", "2020-02"}), problem
+            )
+        self.assertEqual(c.issue("", False, "month", []), "cutoff")
+
+    def test_traced_lengths_include_eos(self):
+        month = next(iter(c.g.book.MONTHS.values()))
+        cases = [{"uid": "one", "month": month, "condition": "card"}]
+        previous = [{"uid": "one", "actions": [["web", month, 3]]}]
+        record = [
+            {
+                "uid": "one",
+                "tokens": [c.w.WEB[0], 4, 2],
+                "done": True,
+                "text": "WEB " + month,
+            }
+        ]
+        stats = c.check(record, previous, cases)
+        self.assertEqual((stats["identical"], stats["W"], stats["correct"]), (1, 1, 1))
+        previous[0]["actions"][0][-1] = 4
+        self.assertEqual(c.check(record, previous, cases)["identical"], 0)
+        record[0]["tokens"].pop()
+        self.assertRaises(ValueError, c.check, record, previous, cases)
+
+    def test_deployment_is_a_prerequisite(self):
+        self.assertEqual(len(list(c.jobs())), 5)
+        for job in c.jobs():
+            k = job.command[-1]
+            self.assertIn(c.g.marker(k, c.MODE), job.requires)
+            self.assertEqual(job.marker, c.marker(k))

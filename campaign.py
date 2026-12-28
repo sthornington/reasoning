@@ -200,6 +200,7 @@ def order_followups(early_layouts, trimmed):
     import card_order_fit
     import card_parity
     import command_margin
+    import command_starts
     import compact_lora
     import compact_lora_trial
     import contract_trial
@@ -1050,6 +1051,7 @@ def order_followups(early_layouts, trimmed):
                             for name in restore_web.FILES:
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
+                            yield from command_starts.jobs()
                             for name in restore_web.FILES:
                                 yield responses.pop("exchange-answer-" + name)
                             # The same channel identities kept 15 searches without
