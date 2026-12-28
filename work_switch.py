@@ -213,6 +213,38 @@ def job():
     )
 
 
+def threshold(train, scores):
+    if len(train) != 48 or len(scores) != 48:
+        raise ValueError("Missing scores")
+    center = mean(train)
+    pairs = list(zip(scores[::2], scores[1::2], strict=True))
+    return [
+        f"{center:+.2f}",
+        sum(a < b for a, b in pairs),
+        sum(a < center for a, b in pairs),
+        sum(b > center for a, b in pairs),
+        sum(a < center < b for a, b in pairs),
+    ]
+
+
+def by_exhibit(wide, selected):
+    """Resample one exhibit with both questions and both observations intact."""
+    if len(wide) != 48 or len(selected) != 48:
+        raise ValueError("Unpaired exhibit")
+    delta = [x - y for x, y in zip(selected, wide, strict=True)]
+    effects = [
+        (delta[i + 1] - delta[i] + delta[i + 3] - delta[i + 2]) / 2
+        for i in range(0, 48, 4)
+    ]
+    rng = random.Random(SEED)
+    draws = sorted(sum(rng.choices(effects, k=12)) / 12 for _ in range(5000))
+    return [
+        f"{mean(effects):+.2f}",
+        sum(x > 0 for x in effects),
+        f"{draws[124]:+.2f} to {draws[4874]:+.2f}",
+    ]
+
+
 def report():
     if not DONE.exists():
         return []
@@ -233,6 +265,34 @@ def report():
                 ", ".join(map(str, indices)) if len(indices) == 4 else str(len(indices))
             )
             lines.append(row(tag, k, layers, *summary(data["panels"][tag][k])))
+    lines += [
+        "",
+        "### Can a training threshold separate the two evidence conditions?",
+        "",
+        "For each restoration, [the threshold](ACTIVATIONS.md#is-evidence-sensitivity-hidden-by-a-general-preference-to-answer) is halfway between the training means. Higher counts questions with an increased web score under a misleading observation. Answer and Web compare the score with this one threshold. Both requires the relevant score strictly below and the misleading score strictly above. This diagnostic assumes only two actions are possible and supplies the first lookup. It measures a score readout without deploying a new policy.",
+        "",
+        "| Catalog | Restored | Threshold | Higher /24 | Answer /24 | Web /24 | Both /24 |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for tag in PANELS:
+        for key in data["sites"]:
+            train = data["panels"]["Training"][key]["gap"]
+            scores = data["panels"][tag][key]["gap"]
+            lines.append(row(tag, key, *threshold(train, scores)))
+    lines += [
+        "",
+        "### How consistent is the change in the score gap across exhibits?",
+        "",
+        "For each test catalog, subtract the gap with all channels restored from the gap at the indicated restoration. Average both comparison directions within each exhibit. The descriptive 95% intervals resample twelve exhibits with replacement 5,000 times. Catalogs reuse observations and are reported separately. The intervals describe scores, not complete actions.",
+        "",
+        "| Catalog | Restored | Gap change | Increased /12 | Interval |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for tag in PANELS[1:]:
+        panel = data["panels"][tag]
+        for k, v in panel.items():
+            if k != "All":
+                lines.append(row(tag, k, *by_exhibit(panel["All"]["gap"], v["gap"])))
     return [*lines, ""]
 
 

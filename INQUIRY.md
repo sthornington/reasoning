@@ -1,5 +1,22 @@
 # Can the student conserve reasoning and tool use?
 
+On the original test, a targeted change to the 3.22B student's tool adapter recovered 27 of the 37 reasoning pairs lost during tool training. Weakening the adapter recovered 15 and rotating the change recovered five. The targeted repair kept 47 of the 120B teacher's 95 reasoning pairs and 13 of its 24 game wins. It also lost tool completions.
+
+## Did the reasoning gain repeat on fresh questions?
+
+**Yes, in the same student.** The [new test](reports/cognition.md#does-the-signed-repair-generalize-to-new-reasoning-pairs-and-games) uses eight new pairs per family and twelve games. We kept the original 3.22B base and tool adapter fixed, then applied the same repair without fitting again. We have yet to establish that a different student or teacher benefits.
+
+| 3.22B file | Answers /112 | Pairs /56 | Games /12 | Mean tokens | Batched seconds |
+|---|---:|---:|---:|---:|---:|
+| Tool adapter | 36 | 13 | 6 | 137 | 80 |
+| Same adapter with repair | 59 | 25 | 7 | 391 | 195 |
+
+The repair kept 12 of the original 13 pairs and added 13. The net gain was 12 pairs, with a descriptive 95% interval from six to 18 more pairs when resampling within task families. Six families improved. Both files missed every logic pair. The repair kept only three of the original six game wins and added four. The model and adapter together occupied 1,863,285,344 bytes in both cases. Mean tokens exclude games. Batched time includes games and excludes startup.
+
+The [matched controls](INQUIRY.md#could-we-simply-weaken-the-tool-adapter) compare changes of the same size on the original questions. The [lookup experiment](INQUIRY.md#does-the-student-still-notice-the-wrong-measurement) tests why removing channels changed the decision to search.
+
+## What happened in the smaller arithmetic model?
+
 We improved the 1.71B student's score from 52 to 162 complete answers out of 400 when given the calculation. Restoring one wider layer and adjusting how it reads its input added 19.6 MB to the exported model. Unaided, both files solved just 13 of 800 questions. The 120B teacher solved all 800.
 
 In the [layer 21 experiment](INQUIRY.md#can-the-smaller-model-drive-the-wider-block-on-its-own), the same input adjustment helped the wider block much more than the narrow one. A separate [four-layer experiment](INQUIRY.md#can-we-repair-a-prediction-without-supplying-the-right-digit) added 82 correct digits on each of two sets at the same file size. **The unaided gain failed to replicate.** On 800 questions without the calculation, the teacher solved 800 and the student solved 15 after [reviewing its own answers](INQUIRY.md#can-the-model-improve-its-own-draft). The unrestricted edit lost ground on tool use.
@@ -16,6 +33,7 @@ In the [layer 21 experiment](INQUIRY.md#can-the-smaller-model-drive-the-wider-bl
 | [Does sorting help at three bits?](INQUIRY.md#does-the-sorting-result-survive-fresh-tests) | Sorting the selected nineteen layers preserved requests for missing evidence. On fresh records the student made 20 correct requests out of 24. Original order and two random layer selections made at most one each. | All four versions failed every pair requiring two calls. The teacher solved nine of twelve. |
 | [Does a larger activation effect predict a better edit?](INQUIRY.md#which-findings-have-repeated) | Across two training seeds, changing the wording during training improved decisions while the largest local effect weakened. In a [separate tool test](INQUIRY.md#do-the-best-activation-sites-give-the-best-edits) one random set of layers beat the selected set on strict completions on both catalogs. | The random set did worse on grounded answers on the second catalog. The ranking depends on which part of the task we score. |
 | [What changes after the same first lookup?](INQUIRY.md#why-did-the-two-widths-solve-different-tool-questions) | After a successful card lookup, narrowing switched the repaired student from requesting a measurement to answering immediately on all 47 shared cases in one catalog and all 20 in another. | The observations recur across catalogs. This count excludes cases where either file failed the first lookup. |
+| [Is that a change in the base computation?](INQUIRY.md#does-the-student-still-notice-the-wrong-measurement) | Suppressing the same base activations reproduced the change in the same runtime. Restoring them raised the lookup score on all 48 prompts in each of two catalogs. | Both extremes made the same action choice regardless of whether the observation matched. This tests the token starting an action. |
 
 ## How much of the evidence decision fits in one direction?
 
@@ -214,6 +232,26 @@ Going from reversed through zero and half to full strength, response length neve
 The [second action](reports/cognition.md#after-the-same-successful-first-lookup-does-narrowing-change-the-next-action) explains much of the difference. Restrict attention to questions where an observation was supplied and both files looked up the correct card first. On the first catalog the wider file then requested the right month and the smaller file answered immediately in 24 of 24 shared cases with a relevant observation and 23 of 23 with a misleading one. The same switch occurred for 16 of 16 and four of four on the independent catalog. The correct action depends on whether the observation is relevant. Neither width made that distinction on these shared histories.
 
 **Removing the adapter columns alone did not produce the switch.** We [zeroed the columns that would disappear](reports/cognition.md#does-removing-just-the-adapter-columns-change-the-lookup) while leaving the wide base intact. On the first catalog, all three files retrieved the same correct card in 45 of 48 cases with a supplied observation. On the independent catalog they did so in 16 of 48. On all 61 shared histories the original and masked repair requested the right month. The physically narrow file answered immediately. Those histories include 26 misleading observations where answering without the lookup is a mistake. The mask removed 6.51% of the adapter's squared weight and saved zero deployment bytes.
+
+## Does the student still notice the wrong measurement?
+
+**Often, even when it takes the same action either way.** In one 3.22B file we [suppressed the base activations](reports/cognition.md#can-we-reproduce-the-lookup-switch-without-changing-file-width) at all positions for exactly the channels removed by narrowing. We held the adapter, file dimensions and runtime fixed. Every trial supplied the correct first lookup. Each of 24 questions per catalog appeared twice, once with the right month's measurement and once with a misleading measurement.
+
+Restoring all the suppressed channels raised the preference for another lookup on **48 of 48 inputs in each catalog**, including every case where the observation was already correct. On the first catalog the mean increase was about 5.28 log odds under either evidence condition. In the suppressed model, misleading evidence still raised the lookup score on 20 of 24 questions on the first catalog and 22 of 24 on the second. It never raised it enough to make the model request a measurement.
+
+| Layers restored | First gap | Independent gap | First both correct /24 | Independent both correct /24 |
+|---|---:|---:|---:|---:|
+| None | 0.86 | 1.36 | 0 | 0 |
+| All | 0.86 | 0.60 | 0 | 0 |
+| Largest lookup preference, 6, 14, 17, 25 | 0.48 | 0.75 | 0 | 0 |
+| Largest evidence distinction, 0, 7, 12, 15 | 2.69 | 2.44 | 3 | 11 |
+| Random, 1, 3, 7, 9 | 1.06 | 1.39 | 8 | 15 |
+
+Gap is the mean increase in the log odds of starting a lookup over answering when the observation is misleading. Both correct requires the right initial token type in both situations. Restoring the four layers selected for evidence discrimination increased the gap relative to full restoration on 22 of 24 pairs in the first catalog and 24 of 24 in the second. The random group still solved more pairs in both catalogs. Layer selection used the training catalog alone.
+
+We [grouped both comparison directions by exhibit](reports/cognition.md#how-consistent-is-the-change-in-the-score-gap-across-exhibits). The increase averaged 1.83 log odds on the first catalog and 1.84 on the second. It held for 11 of 12 and 12 of 12 exhibits respectively. The descriptive 95% bootstrap intervals were 1.08 to 2.48 and 1.43 to 2.26. The same underlying measurements recur across the two catalogs.
+
+**A fixed adjustment to the decision threshold proved brittle.** With the four layers chosen for discrimination, a [threshold set from the training scores](reports/cognition.md#can-a-training-threshold-separate-the-two-evidence-conditions) separated 21 training pairs, 15 first-catalog pairs and five independent pairs. This was an exploratory binary classification check. It did not generate a complete request. We have evidence that narrowing changes a general tendency to request information and can leave a measurable response to relevance. Preserving both and using them together remains open.
 
 ## Can we repair a prediction without supplying the right digit?
 

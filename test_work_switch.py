@@ -46,3 +46,16 @@ class Suppression(unittest.TestCase):
             ["-1.00", "+2.00", "+3.00", 12, 12, 6],
         )
         self.assertRaises(ValueError, s.selection, scores[1:])
+
+    def test_threshold_reuses_training_values_and_excludes_ties(self):
+        train = [-4, -2] * 24
+        scores = [-4, -2, -3, -1, 0, 1, -2, -4] * 6
+        self.assertEqual(s.threshold(train, scores), ["-3.00", 18, 6, 18, 6])
+        self.assertRaises(ValueError, s.threshold, train, scores[:-1])
+
+    def test_exhibit_keeps_comparison_directions_together(self):
+        scores = [0, 4, 2, 0] * 12
+        self.assertEqual(
+            s.by_exhibit([0] * 48, scores), ["+1.00", 12, "+1.00 to +1.00"]
+        )
+        self.assertRaises(ValueError, s.by_exhibit, scores[:-4], scores)

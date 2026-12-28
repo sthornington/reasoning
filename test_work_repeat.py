@@ -26,6 +26,13 @@ class Replication(unittest.TestCase):
             self.assertIn(r.INPUTS, job.requires)
             self.assertIn(r.z.marker(job.command[-1]), job.requires)
 
+    def test_interval_samples_within_family(self):
+        cases = r.panel()[0][::2]
+        wins = {x.uid.rsplit("-", 1)[0] for x in cases if x.domain == "balance"}
+        self.assertEqual(r.paired_interval(set(), wins), ["+8", "+8 to +8"])
+        self.assertEqual(r.paired_interval(wins, wins), ["+0", "+0 to +0"])
+        self.assertRaises(ValueError, r.paired_interval, {"foreign"}, wins)
+
     def test_panel_replay_and_rejection(self):
         qs, games = r.panel()
         prompts = live.pr.prompts(qs, games)

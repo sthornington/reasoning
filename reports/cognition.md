@@ -5757,6 +5757,28 @@ Compare each repair to the original adapter trained on both card orders at the s
 | Intact, rotated change | Pairs /112 | 37 | 5 | 5 | 0 | 6 | 5 | 28 |
 | Intact, rotated change | Games /24 | 12 | 3 | 3 | 0 | 3 | 3 | 8 |
 
+### Does the signed repair generalize to new reasoning pairs and games?
+
+We [fixed a second set](ACTIVATIONS.md#does-the-recovery-repeat-on-new-numbers-and-games) with eight pairs per family and twelve games. Each pair requires both answers. A new instance uses the same generator and difficulty. No tools, supplied work or reference answers are available during generation. The 768-token limit applies to each question and game turn. Mean tokens excludes games. Seconds sum batched model calls, excluding loading. GPU buffers cover the student server.
+
+| File | Right /112 | Pairs /56 | Teacher pairs kept | Games /12 | Teacher wins kept | Mean tokens | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact, both orders | 36 | 13 | – | 6 | – | 137.3 | 3,694.36 | 80.2 |
+| Intact, work difference | 59 | 25 | – | 7 | – | 391.4 | 3,694.36 | 194.9 |
+
+Each cell gives correct pairs out of eight followed by teacher successes lost in that family. Dashes indicate a pending reference.
+
+| File | Balance | Order | Grid | Evidence | Logic | Riddle | Rule |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Intact, both orders | 1 / – | 2 / – | 5 / – | 5 / – | 0 / – | 0 / – | 0 / – |
+| Intact, work difference | 3 / – | 5 / – | 8 / – | 6 / – | 0 / – | 1 / – | 2 / – |
+
+Counts show the left file alone, both and the right file alone on identical tasks. The change is the right minus left pair count. Descriptive 95% intervals resample eight pairs within each family 5,000 times, keeping the two questions and both models together. This does not estimate uncertainty on new families.
+
+| Left | Right | Pairs | Games | Change /56 | Interval |
+|---|---|---:|---:|---:|---:|
+| Intact, both orders | Intact, work difference | 1 / 12 / 13 | 3 / 3 / 4 | +12 | +6 to +18 |
+
 ## Can short calculations help after the first cut?
 
 We [trained new adapters](ACTIVATIONS.md#can-short-calculations-repair-deliberation) on 512 exercises and 320 decisions from checked 120B runs. Both versions learn to close the work field and give a final answer. Worked steps also learns a short synthetic calculation. The [free generation and game results](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate) use a different set and wording.
@@ -7361,6 +7383,67 @@ Drop measures how much the intervention weakened the preference for the right to
 | 23 | remove control | +1.874 | +0.002 | – | – | 34 | 45 | 79 | 11 |
 | 23 | double matched | +1.820 | +0.055 | +0.042 | 7 | 34 | 45 | 79 | 11 |
 | 23 | double control | +1.862 | +0.014 | – | – | 35 | 45 | 80 | 12 |
+
+### Can we reproduce the lookup switch without changing file width?
+
+We [suppressed the deleted channels](ACTIVATIONS.md#can-suppressing-base-activations-reproduce-the-change-in-lookup-behavior) before each down projection in the same decoded model. The adapter ignores those channels throughout. We supplied the correct first card lookup for all 24 questions per condition, including those missed in free generation. Each exhibit has both comparison directions. These are paired next-token choices, with no requirement to produce a valid argument.
+
+The first two scores give mean log odds of starting a web request versus answering. A useful response has negative log odds on relevant observations and positive log odds on misleading ones. Gap is the latter minus the former. Both requires the right top token type in both conditions for the same question. The layer selections use individual restorations on training examples, then restore four layers together.
+
+| Catalog | Restored | Layers | Relevant | Misleading | Gap | Answer /24 | Web /24 | Both /24 |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Training | None | 0 | -3.25 | -2.61 | +0.64 | 24 | 0 | 0 |
+| Training | All | 26 | +1.73 | +2.73 | +1.00 | 0 | 24 | 0 |
+| Training | Preference | 6, 14, 17, 25 | +0.83 | +1.54 | +0.71 | 0 | 24 | 0 |
+| Training | Discrimination | 0, 7, 12, 15 | -5.39 | -2.29 | +3.10 | 24 | 0 | 0 |
+| Training | Random | 1, 3, 7, 9 | -1.97 | -1.23 | +0.74 | 23 | 3 | 2 |
+| First | None | 0 | -3.21 | -2.35 | +0.86 | 24 | 0 | 0 |
+| First | All | 26 | +2.07 | +2.93 | +0.86 | 0 | 24 | 0 |
+| First | Preference | 6, 14, 17, 25 | +1.10 | +1.57 | +0.48 | 0 | 24 | 0 |
+| First | Discrimination | 0, 7, 12, 15 | -4.16 | -1.47 | +2.69 | 24 | 3 | 3 |
+| First | Random | 1, 3, 7, 9 | -1.79 | -0.73 | +1.06 | 21 | 10 | 8 |
+| Independent | None | 0 | -3.78 | -2.41 | +1.36 | 24 | 0 | 0 |
+| Independent | All | 26 | +2.58 | +3.18 | +0.60 | 0 | 24 | 0 |
+| Independent | Preference | 6, 14, 17, 25 | +1.11 | +1.86 | +0.75 | 0 | 24 | 0 |
+| Independent | Discrimination | 0, 7, 12, 15 | -3.09 | -0.65 | +2.44 | 24 | 11 | 11 |
+| Independent | Random | 1, 3, 7, 9 | -1.93 | -0.54 | +1.39 | 24 | 15 | 15 |
+
+### Can a training threshold separate the two evidence conditions?
+
+For each restoration, [the threshold](ACTIVATIONS.md#is-evidence-sensitivity-hidden-by-a-general-preference-to-answer) is halfway between the training means. Higher counts questions with an increased web score under a misleading observation. Answer and Web compare the score with this one threshold. Both requires the relevant score strictly below and the misleading score strictly above. This diagnostic assumes only two actions are possible and supplies the first lookup. It measures a score readout without deploying a new policy.
+
+| Catalog | Restored | Threshold | Higher /24 | Answer /24 | Web /24 | Both /24 |
+|---|---|---:|---:|---:|---:|---:|
+| Training | None | -2.93 | 16 | 12 | 15 | 4 |
+| Training | All | +2.23 | 24 | 21 | 22 | 19 |
+| Training | Preference | +1.19 | 21 | 16 | 17 | 9 |
+| Training | Discrimination | -3.84 | 24 | 22 | 23 | 21 |
+| Training | Random | -1.60 | 22 | 16 | 19 | 11 |
+| First | None | -2.93 | 20 | 16 | 16 | 9 |
+| First | All | +2.23 | 24 | 14 | 24 | 14 |
+| First | Preference | +1.19 | 23 | 18 | 24 | 18 |
+| First | Discrimination | -3.84 | 23 | 15 | 24 | 15 |
+| First | Random | -1.60 | 22 | 14 | 22 | 12 |
+| Independent | None | -2.93 | 22 | 18 | 17 | 11 |
+| Independent | All | +2.23 | 21 | 5 | 24 | 5 |
+| Independent | Preference | +1.19 | 22 | 14 | 22 | 13 |
+| Independent | Discrimination | -3.84 | 24 | 5 | 24 | 5 |
+| Independent | Random | -1.60 | 24 | 18 | 23 | 17 |
+
+### How consistent is the change in the score gap across exhibits?
+
+For each test catalog, subtract the gap with all channels restored from the gap at the indicated restoration. Average both comparison directions within each exhibit. The descriptive 95% intervals resample twelve exhibits with replacement 5,000 times. Catalogs reuse observations and are reported separately. The intervals describe scores, not complete actions.
+
+| Catalog | Restored | Gap change | Increased /12 | Interval |
+|---|---|---:|---:|---:|
+| First | None | -0.00 | 4 | -0.52 to +0.50 |
+| First | Preference | -0.38 | 3 | -0.63 to -0.11 |
+| First | Discrimination | +1.83 | 11 | +1.08 to +2.48 |
+| First | Random | +0.20 | 7 | -0.28 to +0.65 |
+| Independent | None | +0.76 | 10 | +0.34 to +1.21 |
+| Independent | Preference | +0.15 | 5 | -0.18 to +0.54 |
+| Independent | Discrimination | +1.84 | 12 | +1.43 to +2.26 |
+| Independent | Random | +0.79 | 11 | +0.42 to +1.19 |
 
 ### Does the one-dimensional effect survive export?
 

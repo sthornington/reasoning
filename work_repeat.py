@@ -174,6 +174,23 @@ def trials(arms):
         )
 
 
+def paired_interval(left, right):
+    """Within-family sampling with both variations of each question kept together."""
+    cases = panel()[0][::2]
+    ids = [(x.uid.rsplit("-", 1)[0], x.domain) for x in cases]
+    if not (left | right) <= {i for i, _ in ids}:
+        raise ValueError("Unknown comparison")
+    groups = [
+        [int(i in right) - int(i in left) for i, k in ids if k == domain]
+        for domain in DOMAINS
+    ]
+    rng = random.Random(SEED + 4)
+    changes = sorted(
+        sum(sum(rng.choices(group, k=8)) for group in groups) for _ in range(5000)
+    )
+    return [f"{len(right) - len(left):+d}", f"{changes[124]:+d} to {changes[4874]:+d}"]
+
+
 def report():
     if not INPUTS.exists():
         return []
@@ -235,15 +252,16 @@ def report():
                             pair_counts(stats[ref][name], stats[target][name])
                             for name in ("pairs", "wins")
                         ),
+                        *paired_interval(stats[ref]["pairs"], stats[target]["pairs"]),
                     )
                 )
     if contrasts:
         lines += [
             "",
-            "Counts show the left file alone, both and the right file alone on identical tasks.",
+            "Counts show the left file alone, both and the right file alone on identical tasks. The change is the right minus left pair count. Descriptive 95% intervals resample eight pairs within each family 5,000 times, keeping the two questions and both models together. This does not estimate uncertainty on new families.",
             "",
-            "| Left | Right | Pairs | Games |",
-            "|---|---|---:|---:|",
+            "| Left | Right | Pairs | Games | Change /56 | Interval |",
+            "|---|---|---:|---:|---:|---:|",
             *contrasts,
         ]
     return [*lines, ""]
