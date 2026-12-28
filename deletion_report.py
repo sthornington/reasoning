@@ -27,8 +27,24 @@ def overlap(first, second):
     return [sum(losses), sum(map(len, first)), sum(1 for n in losses if n)]
 
 
+def packing(data):
+    local = data["local"]
+    energy = data["energy"]
+    wins, delta, low, high = d.t.contrast(
+        (data["unpacked"], energy), (data["losses"], energy)
+    )
+    return [
+        sum(b < a for a, b, c, e in local),
+        sum(c < a for a, b, c, e in local),
+        sum(c > b for a, b, c, e in local),
+        wins,
+        f"{delta:+.5f}",
+        f"{low:+.5f} to {high:+.5f}",
+    ]
+
+
 def report():
-    measured, changes, tools, costs = [], [], [], []
+    measured, changes, tools, costs, packed = [], [], [], [], []
     files = ["teacher"]
     labels = d.t.FILES
     for n in (24, 14):
@@ -41,6 +57,7 @@ def report():
         for k in (base, fit, *models):
             if k in models:
                 item = models[k]
+                packed.append(row(labels[k], *packing(item)))
                 local = [*pooled(item["local"]), d.x.error(item, item["unpacked"])]
                 details = [f"{v:.5f}" for v in local]
             else:
@@ -81,6 +98,12 @@ def report():
         "| File | Parameters | Bytes | Local cut | Local fit | Local packed | Premise fit | Premise packed |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
         *measured,
+        "",
+        "Fit wins and packed wins count layers with lower local error than the same surviving channels before fitting. Worse counts layers where packing increased local error over the fit. Pair wins and reduction compare the final premise response after packing with the same fitted model before packing. A negative reduction means packing made the error larger. The descriptive interval uses 2,000 paired resamples within skill and difficulty.",
+        "",
+        "| File | Fit wins /26 | Packed wins /26 | Worse /26 | Pair wins /32 | Reduction | 95% interval |",
+        "|---|---:|---:|---:|---:|---:|---|",
+        *packed,
         "",
     ]
     if changes:

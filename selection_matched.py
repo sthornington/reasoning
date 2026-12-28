@@ -190,8 +190,26 @@ def compare(plan, values, target, idx, arm, joint):
     return out, included, included - out
 
 
+def sensitivity(plan, values, key, joint):
+    """Omit one test pair at a time, retaining equal weights for all four skills."""
+
+    def effect(skill, idx):
+        return compare(plan, values, skill, idx, "selected", joint)[-1]
+
+    sets = groups(key)
+    full = {skill: effect(skill, idx) for skill, idx in sets.items()}
+    estimates = []
+    for skill, idx in sets.items():
+        for j in idx:
+            reduced = effect(skill, [k for k in idx if k != j])
+            estimates.append(
+                mean(reduced if k == skill else value for k, value in full.items())
+            )
+    return min(estimates), max(estimates), sum(v > 0 for v in estimates)
+
+
 def report():
-    sums, details = [], []
+    sums, details, checks = [], [], []
     for n, label in ((24, "2.69B"), (14, "2.08B")):
         if not marker(n).exists():
             continue
@@ -213,6 +231,18 @@ def report():
                                     *(f"{v:+.5f}" for v in stats),
                                 )
                             )
+                    if arm == "selected":
+                        low, high, positive = sensitivity(plan, data[key], key, joint)
+                        checks.append(
+                            row(
+                                label,
+                                key,
+                                mode,
+                                f"{low:+.5f}",
+                                f"{high:+.5f}",
+                                positive,
+                            )
+                        )
                     sums.append(
                         row(
                             label,
@@ -239,6 +269,12 @@ def report():
         "| Width | Set | Edit | Skill | Omitted | Included | Advantage |",
         "|---|---|---|---|---:|---:|---:|",
         *details,
+        "",
+        "As an exploratory sensitivity check we drop one test pair at a time and recompute the exchange advantage. All four skills still receive equal weight. The range shows the smallest and largest estimates across the 32 omissions. It is not a confidence interval.",
+        "",
+        "| Width | Set | Edit | Lowest | Highest | Positive /32 |",
+        "|---|---|---|---:|---:|---:|",
+        *checks,
         "",
     ]
 

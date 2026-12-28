@@ -32,6 +32,15 @@ class DeletionCost(unittest.TestCase):
         self.assertRaises(ValueError, rep.pooled, [[1, 2, 3, 0]])
         self.assertEqual(rep.overlap([[0, 1], [2, 3]], [[0, 2], [2, 3]]), [1, 4, 1])
         self.assertRaises(ValueError, rep.overlap, [[0], [2]], [[0]])
+        record = {
+            "local": [[3, 1, 4, 1], [2, 1, 1, 1]],
+            "energy": [1] * 32,
+            "unpacked": [1] * 32,
+            "losses": [4] * 32,
+        }
+        self.assertEqual(
+            rep.packing(record), [2, 1, 1, 0, "-1.00000", "-1.00000 to -1.00000"]
+        )
 
     def test_cost_equals_independent_removal_and_refit(self):
         with torch.random.fork_rng(devices=[]):

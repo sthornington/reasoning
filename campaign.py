@@ -1017,11 +1017,25 @@ def order_followups(early_layouts, trimmed):
                                 yield independent.pop("independent-direct-" + name)
                                 yield pending.pop("exchange-answer-" + name)
 
+                            def ranked_tools(name):
+                                yield from state_tools.jobs("deliberating", (name,))
+                                yield independent.pop(
+                                    "independent-deliberating-" + name
+                                )
+
                             yield selection_matched.job(24)
                             energy, fixed, repeated = deletion_cost.keys(24)
                             yield from ranked_file(energy)
                             yield selection_matched.job(14)
+                            # The first individual ranking recovered 14 teacher matches
+                            # and lost one relative to the block cut. Isolate the fit,
+                            # test two broader panels and check the next smaller width.
+                            yield responses.pop("exchange-answer-" + frozen)
+                            yield from layer_reserve.jobs((energy,))
+                            yield from ranked_file(deletion_cost.key(14, "impact"))
+                            yield from work_repeat.trials((energy,))
                             yield transfer_exchange.job("middle")
+                            yield from ranked_tools(energy)
                             yield from ranked_file(fixed)
                             yield from ranked_file(repeated)
                             for n in (24, 14):
@@ -1030,22 +1044,20 @@ def order_followups(early_layouts, trimmed):
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
                             yield transfer_exchange.job("dense")
-                            for name in deletion_cost.keys(14):
+                            for name in deletion_cost.keys(14)[1:]:
                                 yield from ranked_file(name)
                             yield from responses.values()
                             yield from cutoff_trial.jobs("direct")
                             for role in transfer_exchange.tr.LABELS:
                                 yield transfer_exchange.job(role, "generation")
                             for n in (24, 14):
-                                yield from layer_reserve.jobs(deletion_cost.keys(n))
-                                yield from work_repeat.trials(deletion_cost.keys(n))
-                                yield from state_tools.jobs(
-                                    "deliberating", deletion_cost.keys(n)
-                                )
-                                for name in deletion_cost.keys(n):
-                                    yield independent.pop(
-                                        "independent-deliberating-" + name
-                                    )
+                                remaining = [
+                                    k for k in deletion_cost.keys(n) if k != energy
+                                ]
+                                yield from layer_reserve.jobs(remaining)
+                                yield from work_repeat.trials(remaining)
+                                for name in remaining:
+                                    yield from ranked_tools(name)
                             for n in (24, 14):
                                 yield from layer_reserve.jobs(
                                     (

@@ -39,6 +39,24 @@ class SelectionAudit(unittest.TestCase):
         self.assertRaises(ValueError, m.verify, cfg, expected)
         self.assertRaises(ValueError, m.verify, cfg, {"A": values})
 
+    def test_sensitivity_preserves_equal_skill_weight(self):
+        plan = m.plans(example(26))
+        plan["balance"]["selected"] = plan["balance"]["quiet"]
+        vals = {"cut": [4.0] * 32, "energy": [1.0] * 32, "losses": {}}
+        for seq in m.sites(plan):
+            vals["losses"][m.code(seq)] = [1.0 if seq[0] % 2 else 4.0] * 32
+        low, high, _ = m.sensitivity(plan, vals, "A", False)
+        self.assertAlmostEqual(low, 0)
+        self.assertAlmostEqual(high, 0)
+        missing = m.groups("A")["balance"][0]
+        for seq in m.sites(plan):
+            if seq[0] % 2:
+                vals["losses"][m.code(seq)][missing] = 25.0
+        low, high, positive = m.sensitivity(plan, vals, "A", False)
+        self.assertLess(low, -0.2)
+        self.assertAlmostEqual(high, 0)
+        self.assertEqual(positive, 0)
+
     def test_matched_dependencies(self):
         import campaign
 
