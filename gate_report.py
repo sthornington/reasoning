@@ -47,6 +47,7 @@ def report():
     import writer_effect
     import writer_geometry
     import writer_host
+    import writer_identity
     import writer_mask
     import writer_recovery
     import writer_reference
@@ -180,6 +181,7 @@ def report():
         + writer_geometry.report()
         + writer_delta.report()
         + writer_effect.report()
+        + writer_identity.report()
         + writer_sign.report()
         + writer_sites.report()
         + writer_recovery.report()
