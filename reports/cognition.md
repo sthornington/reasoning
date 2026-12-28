@@ -5554,6 +5554,9 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Selected six | 23 | 72 | 9 | 0 | 24 | 0 | 3,411.53 | 45.6 |
 | Single, midpoint | 24 | 71 | 9 | 0 | 24 | 0 | 3,411.53 | 41.7 |
 | Single, sensitivity | 15 | 80 | 11 | 0 | 24 | 0 | 3,411.53 | 29.2 |
+| Single, quiet | 21 | 74 | 9 | 0 | 24 | 0 | 3,411.53 | 48.4 |
+| Mapped, protected | 23 | 72 | 10 | 0 | 24 | 0 | 3,411.53 | 34.7 |
+| Mapped, open | 21 | 74 | 9 | 0 | 24 | 0 | 3,411.53 | 35.8 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5572,6 +5575,9 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | Selected six | 1 | 6 | 7 | 9 | 0 | 0 | 0 |
 | Single, midpoint | 0 | 11 | 6 | 7 | 0 | 0 | 0 |
 | Single, sensitivity | 0 | 8 | 5 | 2 | 0 | 0 | 0 |
+| Single, quiet | 0 | 10 | 6 | 5 | 0 | 0 | 0 |
+| Mapped, protected | 0 | 10 | 6 | 6 | 1 | 0 | 0 |
+| Mapped, open | 0 | 6 | 6 | 9 | 0 | 0 | 0 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5593,6 +5599,9 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | Selected six | 15/47 | 3/34 | 9 | 0 |
 | Single, midpoint | 14/47 | 5/34 | 9 | 0 |
 | Single, sensitivity | 10/47 | 2/34 | 11 | 0 |
+| Single, quiet | 13/47 | 3/34 | 9 | 0 |
+| Mapped, protected | 13/47 | 6/34 | 10 | 0 |
+| Mapped, open | 11/47 | 5/34 | 9 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5615,6 +5624,9 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | Selected six | 66 | 42.5 | 211 | 4 | 9 | 0 |
 | Single, midpoint | 63 | 37.0 | 220 | 3 | 1 | 0 |
 | Single, sensitivity | 52 | 26.7 | 194 | 1 | 29 | 0 |
+| Single, quiet | 58 | 42.5 | 208 | 4 | 12 | 0 |
+| Mapped, protected | 62 | 33.4 | 220 | 2 | 2 | 0 |
+| Mapped, open | 54 | 36.4 | 218 | 3 | 3 | 0 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5677,6 +5689,10 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Single, midpoint | 39 | 18 | 4 | 11 | 18 | 0 | 3,411.53 | 8.12 |
 | Single, sensitivity | 33 | 16 | 3 | 15 | 21 | 0 | 3,411.53 | 7.88 |
 | Single, quiet | 42 | 17 | 4 | 11 | 17 | 0 | 3,411.53 | 8.86 |
+| Mapped, protected | 57 | 24 | 6 | 5 | 9 | 0 | 3,411.53 | 9.48 |
+| Mapped, open | 51 | 20 | 7 | 2 | 12 | 0 | 3,411.53 | 10.54 |
+| Random, protected | 69 | 26 | 5 | 1 | 7 | 0 | 3,411.53 | 9.68 |
+| Quiet, protected | 69 | 25 | 4 | 3 | 8 | 0 | 3,411.53 | 9.19 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -5694,6 +5710,10 @@ The agent must discover the right catalog entry itself. The measurement is missi
 | Single, midpoint | 0 | 7 | 11 | 17 | 1 |
 | Single, sensitivity | 0 | 8 | 8 | 15 | 1 |
 | Single, quiet | 0 | 4 | 13 | 17 | 0 |
+| Mapped, protected | 7 | 2 | 15 | 18 | 6 |
+| Mapped, open | 3 | 1 | 16 | 15 | 5 |
+| Random, protected | 10 | 0 | 16 | 14 | 12 |
+| Quiet, protected | 10 | 0 | 15 | 13 | 12 |
 
 ### Does the second action change with the evidence at 24 tokens?
 
@@ -5711,6 +5731,10 @@ The first two counts cover the 24 questions with no measurement. Catalog first r
 | Single, midpoint | 0 | 24 | 19 | 13 | 15 | 9 | 4 |
 | Single, sensitivity | 0 | 24 | 16 | 12 | 10 | 6 | 4 |
 | Single, quiet | 0 | 24 | 20 | 9 | 18 | 8 | 3 |
+| Mapped, protected | 9 | 15 | 24 | 9 | 23 | 8 | 1 |
+| Mapped, open | 3 | 21 | 24 | 4 | 24 | 4 | 1 |
+| Random, protected | 21 | 3 | 24 | 2 | 24 | 2 | 0 |
+| Quiet, protected | 21 | 3 | 24 | 1 | 24 | 1 | 0 |
 
 ## Can we combine two learned tool policies at fixed rank?
 
@@ -5779,6 +5803,90 @@ Each intervention replaces only one down-projection update in the worked fit wit
 | Replace layer 22 | B | -0.025 | 6 | +0.047 | 6 | 0 |
 | Replace layer 22 | C | -0.046 | 5 | +0.061 | 6 | 0 |
 
+## Can the student distinguish a matching card from a distractor?
+
+For the 2.69B student with the layer 0 change we [crossed the requested name with one of the supplied cards](ACTIVATIONS.md#does-the-first-lookup-depend-on-the-requested-exhibit). A second card is always irrelevant. Without any measurement the student should choose the web if it has the right card, or request the card if it is missing. Every group includes both exhibits and both cards. With no cards at all, the student should always request the catalog. Counts use the highest scoring token across the vocabulary. The margin averages the signed log odds for the correct tool versus the other tool.
+
+| Panel | Catalog without cards /12 | Catalog with decoys /12 | Web with matching card /12 | Complete groups /6 | Margin |
+|---|---:|---:|---:|---:|---:|
+| original | 12 | 2 | 12 | 0 | +3.521 |
+| changed | 12 | 0 | 12 | 0 | +0.687 |
+| fresh first | 12 | 3 | 12 | 1 | +2.763 |
+| fresh last | 12 | 2 | 12 | 0 | +1.479 |
+
+### Which activations carry the evidence distinction?
+
+We exchange the final input of a down projection between prompts about the same exhibit with different supplied cards. Higher drop means the intervention weakened the distinction. We selected sites individually on the original panel and tested four at a time. Positive counts the groups with a drop. Fresh first and fresh last use the same twelve new names and assignments with opposite card orders. The random and quiet controls share some sites. Negative drops are possible.
+
+| Sites | Layers | Panel | Drop | Positive /6 |
+|---|---|---|---:|---:|
+| strong | 17, 20, 23, 24 | original | +2.617 | 6 |
+| strong | 17, 20, 23, 24 | changed | +0.391 | 6 |
+| strong | 17, 20, 23, 24 | fresh first | +1.864 | 6 |
+| strong | 17, 20, 23, 24 | fresh last | +0.805 | 6 |
+| quiet | 3, 4, 9, 11 | original | +0.031 | 5 |
+| quiet | 3, 4, 9, 11 | changed | +0.055 | 5 |
+| quiet | 3, 4, 9, 11 | fresh first | -0.016 | 1 |
+| quiet | 3, 4, 9, 11 | fresh last | -0.018 | 2 |
+| random | 3, 6, 9, 25 | original | -0.534 | 2 |
+| random | 3, 6, 9, 25 | changed | -0.479 | 0 |
+| random | 3, 6, 9, 25 | fresh first | -1.292 | 0 |
+| random | 3, 6, 9, 25 | fresh last | -1.404 | 0 |
+
+## Can we change the first decision without disturbing earlier decisions?
+
+Each [rank-eight refit](ACTIVATIONS.md#can-we-protect-earlier-decisions-while-changing-the-first-lookup) updates four input factors after adding unrelated exhibit cards to verified 120B examples. The open fit omits the projection step. The others constrain the change to be orthogonal to 256 sampled inputs per layer. Drift is the relative change in the adapter output on those fixed inputs after export, measured in RMS amplitude and averaged over the four layers. The inputs themselves can change when earlier layers are edited. File size is the adapter alone.
+
+| Refit | Updated parameters | Adapter bytes | Minimum guard rank | Fixed input drift |
+|---|---:|---:|---:|---:|
+| Mapped, protected | 196,608 | 3,837,632 | 256 | 0.0111% |
+| Mapped, open | 196,608 | 3,837,632 | 256 | 346.4611% |
+| Random, protected | 196,608 | 3,837,632 | 256 | 0.0079% |
+| Quiet, protected | 196,608 | 3,837,632 | 256 | 0.0060% |
+
+All results below require only the first token. Correct arguments, citations and conclusions are required in the autonomous comparisons. The original catalog overlaps training. The two fresh rows share examples.
+
+| File | Panel | Catalog /12 | Web /12 | Groups /6 | Margin |
+|---|---|---:|---:|---:|---:|
+| Mapped, protected | original | 11 | 12 | 5 | +3.901 |
+| Mapped, protected | changed | 11 | 11 | 4 | +1.016 |
+| Mapped, protected | fresh first | 12 | 12 | 6 | +2.648 |
+| Mapped, protected | fresh last | 12 | 12 | 6 | +1.740 |
+| Mapped, open | original | 10 | 12 | 4 | +4.006 |
+| Mapped, open | changed | 5 | 12 | 1 | +1.020 |
+| Mapped, open | fresh first | 12 | 12 | 6 | +2.955 |
+| Mapped, open | fresh last | 11 | 12 | 5 | +2.039 |
+| Random, protected | original | 12 | 12 | 6 | +6.820 |
+| Random, protected | changed | 12 | 12 | 6 | +3.578 |
+| Random, protected | fresh first | 12 | 12 | 6 | +5.422 |
+| Random, protected | fresh last | 12 | 12 | 6 | +5.367 |
+| Quiet, protected | original | 12 | 12 | 6 | +5.482 |
+| Quiet, protected | changed | 12 | 12 | 6 | +2.620 |
+| Quiet, protected | fresh first | 12 | 12 | 6 | +4.219 |
+| Quiet, protected | fresh last | 12 | 12 | 6 | +3.872 |
+
+## Can the model choose between zero, one and two calls at 24 tokens?
+
+The [independent catalog](ACTIVATIONS.md#does-the-lookup-repair-survive-an-independent-catalog) changes all twelve aliases, bindings, numbers and the question. The monthly USGS observations recur. Each trial supplies two cards and either no observation, a relevant one or a misleading one. First requires the right request and argument. Grounded requires the correct answer and sources. Complete also requires exactly the necessary calls in order. Both requires complete solutions in both comparison directions for one evidence state. Reading supplies the right card and observation. Whole requires all twelve questions for one exhibit, including reading.
+
+Losses use the same policy and the same 120 tool questions. A dash means an unfinished reference or unrecorded cost. GPU buffers include the adapter. Seconds sum batched model calls.
+
+| File | First /120 | Grounded /120 | Complete /120 | Both /60 | Reading /24 | Whole /12 | Teacher lost | Layer 0 parent lost | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Layer 0 parent | 54 | 37 | 35 | 9 | 15 | 0 | – | 0 | 3,411.53 | 10.84 |
+| Mapped, protected | 83 | 66 | 51 | 15 | 13 | 0 | – | 7 | 3,411.53 | 12.45 |
+| Mapped, open | 79 | 59 | 42 | 12 | 7 | 0 | – | 7 | 3,411.53 | 13.62 |
+| Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | – | 11 | 3,411.53 | 12.60 |
+
+Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.
+
+| File | Neither | Wrong observation only | Right observation only | Right card only | Right card and wrong observation | Both right |
+|---|---:|---:|---:|---:|---:|---:|
+| Layer 0 parent | 0 | 6 | 2 | 14 | 13 | 15 |
+| Mapped, protected | 5 | 15 | 6 | 17 | 8 | 13 |
+| Mapped, open | 0 | 15 | 2 | 17 | 8 | 7 |
+| Random, protected | 8 | 12 | 3 | 14 | 11 | 13 |
+
 ## Which decisions did the two training methods share?
 
 Each row counts successes on exactly the same questions. The arms have equal rank, optimizer updates and exercise counts. Worked steps sees more training tokens. The fresh change and stability pairs reuse the same questions.
@@ -5799,10 +5907,15 @@ A [fresh test](ACTIVATIONS.md#does-the-calculation-change-transfer-to-new-wordin
 
 | File | Right /128 | Flip /64 | Stable /64 | Complete /32 | Teacher lost | Stock /8 | Arrival /8 | Vector /8 | Revision /8 | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cut | 38 | 14 | 14 | 5 | – | 0 | 0 | 0 | 5 | 3,407.87 | 164.2 |
 | Worked steps | 32 | 11 | 11 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.8 |
 | Answers only | 27 | 3 | 11 | 0 | – | 0 | 0 | 0 | 0 | 3,411.53 | 3.8 |
 | Selected six | 38 | 14 | 11 | 5 | – | 0 | 0 | 0 | 5 | 3,411.53 | 14.2 |
 | Single, midpoint | 34 | 10 | 12 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 15.5 |
+| Single, sensitivity | 39 | 11 | 14 | 5 | – | 0 | 0 | 1 | 4 | 3,411.53 | 14.3 |
+| Single, quiet | 33 | 11 | 11 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.2 |
+| Mapped, protected | 31 | 9 | 12 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 14.7 |
+| Mapped, open | 34 | 11 | 13 | 4 | – | 0 | 0 | 0 | 4 | 3,411.53 | 10.5 |
 
 ## Can an adapter move to a narrower model?
 

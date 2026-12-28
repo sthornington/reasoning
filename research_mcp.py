@@ -194,6 +194,7 @@ def peak_event(month: str) -> str:
 if __name__ == "__main__":
     from mcp.server.fastmcp import FastMCP
 
+    from gate_book import gate_card
     from held_catalog import lookup_card
     from pair_catalog import paired_exhibit
     from swapped_catalog import lookup_edition
@@ -209,6 +210,7 @@ if __name__ == "__main__":
         paired_exhibit,
         lookup_edition,
         transfer_card,
+        gate_card,
     ):
         server.add_tool(tool)
     server.run(transport="stdio")

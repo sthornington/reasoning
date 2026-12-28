@@ -192,6 +192,7 @@ def order_followups(early_layouts, trimmed):
     import display_trial as display
     import down_lora
     import function_order
+    import gate_trial
     import layer_allocation
     import layer_lora
     import layer_reserve
@@ -214,7 +215,10 @@ def order_followups(early_layouts, trimmed):
     import state_bridge
     import state_contrast
     import state_fit
+    import state_gate
     import state_mix
+    import state_native
+    import state_protect
     import state_sites
     import state_tools
     import state_transfer
@@ -337,7 +341,39 @@ def order_followups(early_layouts, trimmed):
         yield extra
     yield projected[1]
     yield allocation_runs[2]
+    yield state_gate.job()
+    guard_arms = state_protect.FILES
+    guard_runs = list(layer_reserve.jobs(guard_arms))
+    guard_transfers = list(state_transfer.trials(guard_arms))
+    for fit, tool in zip(
+        state_protect.jobs(), state_tools.jobs("direct", guard_arms), strict=True
+    ):
+        yield fit
+        yield tool
+    independent = {j.key: j for j in gate_trial.jobs()}
+    yield independent.pop("independent-direct-" + state_gate.PARENT)
+    for arm, test, transfer_run in zip(
+        guard_arms, guard_runs, guard_transfers, strict=True
+    ):
+        yield independent.pop("independent-direct-" + arm)
+        yield test
+        yield transfer_run
+    for k in (state_tools.INTACT, state_tools.BASE):
+        yield independent.pop("independent-direct-" + k)
+    for fit, tool, test, transfer_run in zip(
+        state_native.jobs(),
+        state_tools.jobs("direct", state_native.FILES),
+        layer_reserve.jobs(state_native.FILES),
+        state_transfer.trials(state_native.FILES),
+        strict=True,
+    ):
+        yield fit
+        yield tool
+        yield test
+        yield transfer_run
     yield from fresh[3:]
+    yield gate_trial.reference()
+    yield from independent.values()
     for combined, alternate in zip(mixes[1:], transfer_mixes[1:], strict=True):
         yield combined
         yield alternate
@@ -346,6 +382,8 @@ def order_followups(early_layouts, trimmed):
     yield from state_tools.jobs("deliberating", state_bridge.FILES)
     yield from state_tools.jobs("deliberating", state_mix.FILES)
     yield from state_tools.jobs("deliberating", state_sites.FILES)
+    yield from state_tools.jobs("deliberating", guard_arms)
+    yield from state_tools.jobs("deliberating", state_native.FILES)
     yield catalog.pop("teacher")
     yield from layer_reserve.jobs(layer_reserve.ADAPTERS)
     yield from venue_trial.jobs()

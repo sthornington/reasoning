@@ -6,6 +6,8 @@ import criterion_trial as trial
 import state_bridge as bridge
 import state_fit as fit
 import state_mix as mix
+import state_native as native
+import state_protect as protect
 import state_sites as sites
 import transfer_trial as task
 from inquiry import write
@@ -17,7 +19,14 @@ INTACT = fit.n.b.SOURCE
 MODE = task.e.pr.MODES
 FILES = {BASE: "Cut", INTACT: "Intact", **fit.ARMS}
 EXPORTS = {**dict.fromkeys(mix.FILES, mix), **dict.fromkeys(sites.FILES, sites)}
-ALL = {**FILES, **bridge.FILES, **mix.FILES, **sites.FILES}
+ALL = {
+    **FILES,
+    **bridge.FILES,
+    **mix.FILES,
+    **sites.FILES,
+    **protect.FILES,
+    **native.FILES,
+}
 
 
 def marker(k, mode):
@@ -28,6 +37,16 @@ def marker(k, mode):
 
 def spec(k, mode):
     marker(k, mode)
+    if k in native.FILES:
+        return {
+            **task.config(bridge.BASE, mode),
+            "adapter": native.checked(k)["sha256"],
+        }
+    if k in protect.FILES:
+        return {
+            **task.config(BASE, mode),
+            "adapter": protect.checked(k)["edits"][k]["sha256"],
+        }
     if k in EXPORTS:
         return {
             **task.config(BASE, mode),
@@ -62,6 +81,18 @@ def checked(k, mode):
     return task.score(data["rows"], mode, read(task.x.h.SNAPSHOT)), cost
 
 
+def adapter_files(k):
+    if k in native.FILES:
+        return bridge.path(bridge.BASE), native.path(k)
+    if k in bridge.EDITS:
+        return bridge.path(bridge.BASE), bridge.path(k)
+    if k in protect.FILES:
+        return fit.n.b.path(BASE), protect.path(k)
+    if k in EXPORTS:
+        return fit.n.b.path(BASE), EXPORTS[k].path(k)
+    return fit.n.b.path(BASE), fit.path(k)
+
+
 def run(k, mode):
     cfg = spec(k, mode)
     if "adapter" in cfg:
@@ -71,12 +102,7 @@ def run(k, mode):
             config=spec,
             path=marker,
             evaluator=task.evaluate,
-            files=(bridge.path(bridge.BASE), bridge.path(k))
-            if k in bridge.EDITS
-            else (
-                fit.n.b.path(BASE),
-                EXPORTS[k].path(k) if k in EXPORTS else fit.path(k),
-            ),
+            files=adapter_files(k),
         )
     else:
         rows, cost = task.e.run_student(
@@ -106,6 +132,10 @@ def jobs(mode, arms=FILES):
         requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
         if k in fit.ARMS:
             requires.extend((fit.marker(k), marker(BASE, mode)))
+        if k in native.FILES:
+            requires.extend((native.marker(k), marker(bridge.BASE, mode)))
+        if k in protect.FILES:
+            requires.extend((protect.marker(k), marker(protect.h.PARENT, mode)))
         if k in EXPORTS:
             requires.extend((EXPORTS[k].DONE, marker(BASE, mode)))
         if k in bridge.FILES:

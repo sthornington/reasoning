@@ -8,6 +8,8 @@ import live_reserve as live
 import state_bridge as bridge
 import state_fit as state
 import state_mix as mix
+import state_native as native
+import state_protect as protect
 import state_sites as sites
 from width_study import read
 
@@ -29,7 +31,14 @@ ADAPTERS = {
     "lora-low": "LoRA, low",
 }
 STATES = {"state-" + k: v for k, v in state.ARMS.items()}
-EDITS = {**ADAPTERS, **STATES, **mix.FILES, **sites.FILES}
+EDITS = {
+    **ADAPTERS,
+    **STATES,
+    **mix.FILES,
+    **sites.FILES,
+    **protect.FILES,
+    **native.FILES,
+}
 FILES = {
     "teacher": "120B teacher",
     t.INTACT: "Intact",
@@ -45,6 +54,10 @@ def marker(k):
         raise ValueError("Unknown allocation")
     if k in bridge.FILES:
         return bridge.ROOT / k / "reserve.json"
+    if k in native.FILES:
+        return native.ROOT / k / "reserve.json"
+    if k in protect.FILES:
+        return protect.ROOT / k / "reserve.json"
     if k in sites.FILES:
         return sites.ROOT / k / "reserve.json"
     if k in mix.FILES:
@@ -61,6 +74,10 @@ def marker(k):
 def adapter_info(k):
     if k not in EDITS:
         raise ValueError("Unknown adapter")
+    if k in native.FILES:
+        return native.path(k), native.checked(k)
+    if k in protect.FILES:
+        return protect.path(k), protect.checked(k)["edits"][k]
     if k in sites.FILES:
         return sites.path(k), sites.checked()["edits"][k]
     if k in mix.FILES:
@@ -72,6 +89,12 @@ def adapter_info(k):
     if name == "scrambled":
         return lora.r.path(name), lora.r.checked()[name]
     return lora.path(name), lora.checked()[name]
+
+
+def adapter_base(k):
+    if k not in EDITS:
+        raise ValueError("Unknown adapter")
+    return bridge.path(bridge.BASE) if k in native.FILES else lora.b.path(t.BASE)
 
 
 def spec(k):
@@ -90,6 +113,11 @@ def spec(k):
         return {
             **live.spec(t.BASE, MODE),
             "role": k,
+            **(
+                {"model": bridge.fold.checked(bridge.BASE)["sha256"]}
+                if k in native.FILES
+                else {}
+            ),
             "adapter": adapter_info(k)[1]["sha256"],
         }
     if k not in ARMS:
@@ -128,6 +156,10 @@ def jobs(arms=ARMS):
                 if k == bridge.BASE
                 else (bridge.DONE, marker(bridge.BASE))
             )
+        elif k in native.FILES:
+            required = (native.marker(k), marker(bridge.BASE))
+        elif k in protect.FILES:
+            required = (protect.marker(k),)
         elif k in sites.FILES:
             required = (sites.DONE,)
         elif k in mix.FILES:
@@ -218,7 +250,7 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for k, (pairs, games, _, secs, mem) in stats.items():
-        reference = stats[bridge.BASE] if k in bridge.FILES else cut
+        reference = stats[bridge.BASE] if k in native.NARROW else cut
         lines.append(
             row(
                 FILES[k],
@@ -284,7 +316,7 @@ def run(k):
         )
     elif k in EDITS:
         live.run_plan(
-            file, spec(k), model_path=lora.b.path(t.BASE), adapter=adapter_info(k)[0]
+            file, spec(k), model_path=adapter_base(k), adapter=adapter_info(k)[0]
         )
     elif k in ARMS:
         live.run_plan(

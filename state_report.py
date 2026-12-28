@@ -28,6 +28,8 @@ def prefix_diagnostic(data):
 
 
 def report():
+    import gate_report
+
     records = {k: fit.checked(k) for k in fit.ARMS if fit.marker(k).exists()}
     lines = []
     if records:
@@ -86,7 +88,7 @@ def report():
         if not tools.marker(tools.BASE, mode).exists():
             continue
         lines += tool_table(mode, limit)
-    lines += composition() + contrast_report() + overlap()
+    lines += composition() + contrast_report() + gate_report.report() + overlap()
     return lines
 
 
@@ -108,7 +110,7 @@ def tool_table(mode, limit):
         if k != "teacher" and k not in available:
             continue
         val, cost = (teacher, None) if k == "teacher" else available[k]
-        key = tools.bridge.BASE if k in tools.bridge.FILES else tools.BASE
+        key = tools.bridge.BASE if k in tools.native.NARROW else tools.BASE
         control = available[key][0]
         lines.append(
             row(
@@ -146,6 +148,7 @@ def conditional_routes(teacher, available, limit):
         **fit.NATIVE,
         **tools.mix.FILES,
         **tools.sites.FILES,
+        **tools.protect.FILES,
     }.items():
         if k != "teacher" and k not in available:
             continue
@@ -212,6 +215,7 @@ def second_actions(mode, teacher, available):
         **fit.NATIVE,
         **tools.mix.FILES,
         **tools.sites.FILES,
+        **tools.protect.FILES,
     }.items():
         if k == "teacher":
             rows = tools.read(tools.task.marker(k, mode))["rows"]
@@ -343,7 +347,13 @@ def transport():
         "exchanged": "Exchanged donor",
         **b.EDITS,
     }
-    scores = data["scores"]
+    native = {
+        k: tools.native.checked(k)
+        for k in tools.native.FILES
+        if tools.native.marker(k).exists()
+    }
+    names.update({k: tools.native.FILES[k] for k in native})
+    scores = {**data["scores"], **{k: d["scores"] for k, d in native.items()}}
     lines = [
         "## Can an adapter move to a narrower model?",
         "",
@@ -354,6 +364,11 @@ def transport():
         "| Treatment | Calculation both /32 | Margin | Answer both /32 | Margin | Output error reduction | Difference error reduction | Extra parameters | Extra bytes |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
+    if native:
+        lines[4:4] = [
+            "[Direct fits](ACTIVATIONS.md#can-learning-on-the-smaller-deployment-recover-more-than-projecting-into-it) train the same batches on the smaller file. They use the same rank as the projected updates. They have no target for internal reconstruction, so the error reductions are left blank.",
+            "",
+        ]
     for k, label in names.items():
         cells = []
         for j in (0, 1):
@@ -364,7 +379,16 @@ def transport():
                     f"{mean(x for v in parts for x in v['margin']):+.2f}",
                 ]
             )
-        if k in b.EDITS:
+        if k in native:
+            cells.extend(
+                [
+                    "–",
+                    "–",
+                    f"{fit.n.b.f.N * fit.d.RANK * (b.fold.WIDTH + fit.d.HIDDEN):,}",
+                    f"{native[k]['bytes']:,}",
+                ]
+            )
+        elif k in b.EDITS:
             v = data["edits"][k]
             cells.extend([f"{mean(x[j] for x in v['quality']):.1%}" for j in (0, 1)])
             cells.extend(

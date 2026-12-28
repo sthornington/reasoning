@@ -1,6 +1,32 @@
 # Can the student conserve reasoning and tool use?
 
-We can trace and redirect specific decisions. We have yet to preserve the teacher's general reasoning. The 2.69B student with a layer 0 adapter change solved 24 of 112 reasoning pairs and won zero of 24 games. The 120B teacher solved 95 and won all 24. All 24 student successes were also teacher successes.
+The latest repair improved autonomous retrieval on an independent catalog from 35 to 51 of 120 questions. It kept 22 of the 24 reasoning pairs the 2.69B parent had solved and added one. The 120B teacher solved 95 of 112 reasoning pairs and won 24 games. The repaired student won none.
+
+## Can we repair a missing lookup without losing earlier decisions?
+
+**The student could distinguish the right card from an unrelated one even when it chose the wrong tool.** With no cards shown, it correctly started a catalog request for all 12 exhibits in each [comparison panel](reports/cognition.md#can-the-student-distinguish-a-matching-card-from-a-distractor). With two unrelated cards, that fell to between zero and three of 12. Yet the relative preference for a catalog request was higher for a mismatched card than for a matching one on average in every panel.
+
+We exchanged activations between questions about the same exhibit that differed in which card was shown. The four [selected down projections](reports/cognition.md#which-activations-carry-the-evidence-distinction) were at layers 17, 20, 23 and 24. Swapping these four together weakened the distinction in all six paired groups on a different catalog and all six groups under both orders of twelve new exhibit names. The latter two checks reuse the same pairs. The quiet control changed the mean distinction by less than 0.06 log odds on each panel.
+
+**A small change at these sites improved retrieval.** We kept the layer 0 parent and retrained 196,608 existing adapter parameters on 192 examples. We added unrelated cards to checked first actions from the teacher. To [protect earlier decisions](reports/cognition.md#can-we-change-the-first-decision-without-disturbing-earlier-decisions), we removed the components of each weight change along 256 sampled inputs from earlier calculation, logic, rule and tool lessons. A matched control learned from the same batches without that constraint. Each adapter still occupies 3,837,632 bytes.
+
+| Measure | Layer 0 parent | Protected | Unprotected |
+|---|---:|---:|---:|
+| Complete tool decisions on the earlier catalog /72 | 18 | 24 | 20 |
+| Teacher successes kept there /27 | 9 | 18 | 15 |
+| Reading with both records supplied /24 | 11 | 5 | 2 |
+| First calls on the independent catalog /120 | 54 | 83 | 79 |
+| Complete tool decisions there /120 | 35 | 51 | 42 |
+| Both comparison directions there /60 | 9 | 15 | 12 |
+| Reading there /24 | 15 | 13 | 7 |
+| Reasoning pairs /112 | 24 | 23 | 21 |
+| Original reasoning successes kept /24 | 24 | 22 | 18 |
+
+The [independent replay](reports/cognition.md#can-the-model-choose-between-zero-one-and-two-calls-at-24-tokens) uses new names, assignments and wording with archived monthly measurements. Each tool turn has 24 tokens. The protected fit retained 28 of the parent's 35 complete retrievals, lost seven and added 23. It improved from six to 15 of 24 when both the right card and the right observation were missing and a wrong observation was supplied. It dropped from 13 to eight when the correct card accompanied a wrong observation. Across all conditions neither fit passed a whole exhibit.
+
+**The activation map alone did not predict the best edit.** The random and quiet controls both achieved perfect first-token scores with two cards on every panel. They also completed 26 and 25 of 72 earlier tool tasks, versus 24 for the mapped fit, but passed only one and three reading controls. On the independent catalog the random fit made 97 correct first calls yet completed only six opposite-direction pairs. The mapped fit completed 15. The task tests several distinct decisions and none of these rankings is sufficient on its own.
+
+**The earlier calculations remain fragile.** The protected fit changed its adapter outputs by 0.011% on the fixed inputs, versus 346% for the unconstrained fit, averaging relative RMS changes over the four layers. In free generation it still lost two reasoning successes. All three files completed only four of 32 [separate distraction groups](reports/cognition.md#do-the-repairs-handle-new-tasks-and-ignore-distractions). The procedure has one training seed, and the independent catalog still needs its own teacher comparison. This edit saves no bytes.
 
 ## Can we separate noticing an error from deciding to search?
 

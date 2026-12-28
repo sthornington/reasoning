@@ -15,7 +15,7 @@ INPUTS = ROOT / "inputs.json"
 SEED = 921946
 KINDS = ("inventory", "arrival", "vector", "revision")
 FILES = ("state-steps", "state-answers", z.t.BASE, z.t.INTACT, "teacher")
-ALL = (*FILES, *z.mix.FILES, *z.sites.FILES)
+ALL = (*FILES, *z.mix.FILES, *z.sites.FILES, *z.protect.FILES, *z.native.FILES)
 PINNED = "7b7bf0268594610b4483592ff4da1717a6ff25f3ca6d976d53f552eef887cb98"
 SIZE = 8
 
@@ -209,9 +209,7 @@ def run(k):
     if k != "teacher":
         settings = {"run_log": log, "prompt_ids": cache()[1]}
         if k in z.EDITS:
-            settings.update(
-                model_path=fit.n.b.path(z.t.BASE), adapter=z.adapter_info(k)[0]
-            )
+            settings.update(model_path=z.adapter_base(k), adapter=z.adapter_info(k)[0])
     rows = []
     seconds = 0
     with live.runner(cfg, **settings) as generate:
@@ -296,6 +294,8 @@ def report():
         "state-answers",
         *z.mix.FILES,
         *z.sites.FILES,
+        *z.protect.FILES,
+        *z.native.FILES,
     ):
         if k not in stats:
             continue

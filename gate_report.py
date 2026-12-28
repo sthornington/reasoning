@@ -1,0 +1,168 @@
+"""Aggregate evidence selection diagnostics, standalone trials and controls."""
+
+from statistics import mean
+
+import gate_trial as trial
+import state_gate as h
+import state_protect as p
+from followups import row
+
+
+def report():
+    if not h.DONE.exists():
+        return []
+    data = h.checked()
+    lines = [
+        "## Can the student distinguish a matching card from a distractor?",
+        "",
+        "For the 2.69B student with the layer 0 change we [crossed the requested name with one of the supplied cards](ACTIVATIONS.md#does-the-first-lookup-depend-on-the-requested-exhibit). A second card is always irrelevant. Without any measurement the student should choose the web if it has the right card, or request the card if it is missing. Every group includes both exhibits and both cards. With no cards at all, the student should always request the catalog. Counts use the highest scoring token across the vocabulary. The margin averages the signed log odds for the correct tool versus the other tool.",
+        "",
+        "| Panel | Catalog without cards /12 | Catalog with decoys /12 | Web with matching card /12 | Complete groups /6 | Margin |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for label, rec in data["panels"].items():
+        val = rec["base"]
+        lines.append(
+            row(
+                label,
+                rec["empty"]["fact"],
+                val["fact"],
+                val["web"],
+                val["groups"],
+                f"{mean(val['margins']):+.3f}",
+            )
+        )
+    lines.extend(
+        [
+            "",
+            "### Which activations carry the evidence distinction?",
+            "",
+            "We exchange the final input of a down projection between prompts about the same exhibit with different supplied cards. Higher drop means the intervention weakened the distinction. We selected sites individually on the original panel and tested four at a time. Positive counts the groups with a drop. Fresh first and fresh last use the same twelve new names and assignments with opposite card orders. The random and quiet controls share some sites. Negative drops are possible.",
+            "",
+            "| Sites | Layers | Panel | Drop | Positive /6 |",
+            "|---|---|---|---:|---:|",
+        ]
+    )
+    for key, ids in data["sites"].items():
+        for label, rec in data["panels"].items():
+            changes = h.delta(rec["base"], rec[key])
+            lines.append(
+                row(
+                    key,
+                    ", ".join(map(str, ids)),
+                    label,
+                    f"{mean(changes):+.3f}",
+                    sum(v > 0 for v in changes),
+                )
+            )
+    lines.append("")
+    complete = {k: p.checked(k) for k in p.FILES if p.marker(k).exists()}
+    if complete:
+        lines.extend(
+            [
+                "## Can we change the first decision without disturbing earlier decisions?",
+                "",
+                "Each [rank-eight refit](ACTIVATIONS.md#can-we-protect-earlier-decisions-while-changing-the-first-lookup) updates four input factors after adding unrelated exhibit cards to verified 120B examples. The open fit omits the projection step. The others constrain the change to be orthogonal to 256 sampled inputs per layer. Drift is the relative change in the adapter output on those fixed inputs after export, measured in RMS amplitude and averaged over the four layers. The inputs themselves can change when earlier layers are edited. File size is the adapter alone.",
+                "",
+                "| Refit | Updated parameters | Adapter bytes | Minimum guard rank | Fixed input drift |",
+                "|---|---:|---:|---:|---:|",
+            ]
+        )
+        for k, d in complete.items():
+            lines.append(
+                row(
+                    p.FILES[k],
+                    f"{h.COUNT * p.s.d.RANK * p.s.n.b.WIDTH:,}",
+                    f"{d['edits'][k]['bytes']:,}",
+                    min(d["ranks"]),
+                    f"{100 * mean(d['drift']):.4f}%",
+                )
+            )
+        lines.extend(
+            [
+                "",
+                "All results below require only the first token. Correct arguments, citations and conclusions are required in the autonomous comparisons. The original catalog overlaps training. The two fresh rows share examples.",
+                "",
+                "| File | Panel | Catalog /12 | Web /12 | Groups /6 | Margin |",
+                "|---|---|---:|---:|---:|---:|",
+            ]
+        )
+        for k, d in complete.items():
+            for label, v in d["panels"].items():
+                lines.append(
+                    row(
+                        p.FILES[k],
+                        label,
+                        v["fact"],
+                        v["web"],
+                        v["groups"],
+                        f"{mean(v['margins']):+.3f}",
+                    )
+                )
+        lines.append("")
+    for mode, limit in trial.t.MODE.items():
+        lines += independent(mode, limit)
+    return lines
+
+
+def independent(mode, limit):
+    records = {
+        k: trial.checked(k, mode) for k in trial.FILES if trial.marker(k, mode).exists()
+    }
+    if not records:
+        return []
+    lines = [
+        f"## Can the model choose between zero, one and two calls at {limit} tokens?",
+        "",
+        "The [independent catalog](ACTIVATIONS.md#does-the-lookup-repair-survive-an-independent-catalog) changes all twelve aliases, bindings, numbers and the question. The monthly USGS observations recur. Each trial supplies two cards and either no observation, a relevant one or a misleading one. First requires the right request and argument. Grounded requires the correct answer and sources. Complete also requires exactly the necessary calls in order. Both requires complete solutions in both comparison directions for one evidence state. Reading supplies the right card and observation. Whole requires all twelve questions for one exhibit, including reading.",
+        "",
+        "Losses use the same policy and the same 120 tool questions. A dash means an unfinished reference or unrecorded cost. GPU buffers include the adapter. Seconds sum batched model calls.",
+        "",
+        "| File | First /120 | Grounded /120 | Complete /120 | Both /60 | Reading /24 | Whole /12 | Teacher lost | Layer 0 parent lost | GPU MiB | Seconds |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for k, (r, cost) in records.items():
+        lines.append(
+            row(
+                trial.FILES[k],
+                *(
+                    len(r[n])
+                    for n in (
+                        "first",
+                        "correct",
+                        "minimal",
+                        "pairs",
+                        "reading",
+                        "whole",
+                    )
+                ),
+                *(
+                    len(records[b][0]["minimal"] - r["minimal"])
+                    if b in records
+                    else "–"
+                    for b in ("teacher", h.PARENT)
+                ),
+                f"{sum(cost['buffers'].values()):,.2f}" if cost else "–",
+                f"{cost['seconds']:.2f}" if cost else "–",
+            )
+        )
+    lines.extend(
+        [
+            "",
+            "Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.",
+            "",
+            "| File | Neither | Wrong observation only | Right observation only | Right card only | Right card and wrong observation | Both right |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for k, (r, _) in records.items():
+        lines.append(
+            row(
+                trial.FILES[k],
+                *(
+                    sum(tag == q for _, tag, _ in r["minimal"] | r["reading"])
+                    for q in trial.CONDITIONS
+                ),
+            )
+        )
+    return [*lines, ""]

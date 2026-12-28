@@ -66,12 +66,12 @@ def training_batch(batch, k):
     return records, weights
 
 
-def fit(engine, k, items):
+def fit(engine, k, items, *, width=n.b.WIDTH):
     import torch
     import torch.nn.functional as F
 
     torch.manual_seed(SEED)
-    pairs = d.init([range(n.b.WIDTH)] * n.b.f.N, "cuda")
+    pairs = d.init([range(width)] * n.b.f.N, "cuda")
     flat = [z for pair in pairs for z in pair]
     opt = torch.optim.AdamW(flat, lr=LR, betas=(0.9, 0.98), weight_decay=0, fused=True)
     losses = []
@@ -149,7 +149,9 @@ def summary(value):
 def tokenize(engine, items):
     tok = engine.tok
     live.pr.verified_inputs(tok)
-    return lessons.encode_all(tok, items), [prepare(tok, flag) for flag in (False, True)]
+    return lessons.encode_all(tok, items), [
+        prepare(tok, flag) for flag in (False, True)
+    ]
 
 
 def run(k):
