@@ -6302,6 +6302,19 @@ State error divides the distance to the wider incoming state by its original val
 
 The correction changed the narrow block's score by +32 and the wide block's score by +181. The interaction was +149 correct digits on the accuracy scale.
 
+## Does the layer 21 repair survive export?
+
+We [replace just one feed-forward block](ACTIVATIONS.md#can-one-physically-wider-layer-preserve-the-repair). The test uses the 400 questions from the input correction repeat, including the reference steps and preceding digits. Raw scores come before encoding. Reload scores come after decoding the exported weights in the same PyTorch evaluator. The independent native generation test uses another panel.
+
+Each file has 1,749,187,584 base parameters plus 1,097,728 adapter parameters. Only the two input projections are requantized. The wider block control keeps the original packed weights. The requantized control repeats encoding without changing the input. The same mixed-width adapter is used throughout. Totals include that adapter once and exclude runtime libraries.
+
+| File | Base bytes | Adapter bytes | Total bytes | Raw /400 | Reload /400 | Raw pairs /200 | Reload pairs /200 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1.75B, fitted input | 1,083,325,472 | 2,199,232 | 1,085,524,704 | 341 | 339 | 152 | 153 |
+| 1.75B, wider block | 1,083,325,472 | 2,199,232 | 1,085,524,704 | 160 | 160 | 34 | 34 |
+| 1.75B, shuffled input | 1,083,325,472 | 2,199,232 | 1,085,524,704 | 58 | 62 | 9 | 10 |
+| 1.75B, requantized block | 1,083,325,472 | 2,199,232 | 1,085,524,704 | 160 | 159 | 34 | 36 |
+
 ## Can a channel ranking transfer between arithmetic tasks?
 
 These [diagnostic classifiers](ACTIVATIONS.md#does-an-ordering-by-answer-digit-transfer-between-tasks) use the original 400 training examples. Each fit uses 100 questions from one task at one depth. We test on a different depth of the same task or switch both depth and task. We repeat for all four test blocks, supplying reference work and the preceding digits. The classifiers predict the last digit. Counts are out of 400, with 40 expected from random guessing. The rows share examples.

@@ -6,6 +6,7 @@ import answer_adapters as route
 import layer_lora as lora
 import layer_trial as t
 import lift_intact as lift
+import lift_repair as repair
 import live_reserve as live
 import state_bridge as bridge
 import state_fit as state
@@ -42,6 +43,7 @@ EDITS = {
     **native.FILES,
     **route.FILES,
     **lift.FILES,
+    **repair.FILES,
 }
 FILES = {
     "teacher": "120B teacher",
@@ -56,6 +58,8 @@ FILES = {
 def marker(k):
     if k not in FILES:
         raise ValueError("Unknown allocation")
+    if k in repair.FILES:
+        return repair.ROOT / k / "reserve.json"
     if k in bridge.FILES:
         return bridge.ROOT / k / "reserve.json"
     if k in lift.FILES:
@@ -82,6 +86,8 @@ def marker(k):
 def adapter_info(k):
     if k not in EDITS:
         raise ValueError("Unknown adapter")
+    if k in repair.FILES:
+        return repair.path(k), repair.checked()["edits"][k]
     if k in lift.FILES:
         return lift.path(k), lift.checked()[k]
     if k in route.FILES:
@@ -108,12 +114,18 @@ def adapter_base(k):
         raise ValueError("Unknown adapter")
     if k in route.FILES:
         return route.base(k)
-    if k in lift.FILES:
+    if k in lift.FILES or k in repair.FILES:
         return lift.MODEL
     return bridge.path(bridge.BASE) if k in native.FILES else lora.b.path(t.BASE)
 
 
 def spec(k):
+    if k in repair.FILES:
+        return {
+            **live.spec(t.INTACT, MODE),
+            "role": k,
+            "adapter": repair.checked()["edits"][k]["sha256"],
+        }
     if k in lift.FILES:
         return {
             **live.spec(t.INTACT, MODE),
@@ -184,6 +196,8 @@ def jobs(arms=ARMS):
             required = (route.source(k).DONE, marker(route.PARENT))
         elif k in lift.FILES:
             required = (lift.DONE, marker("guard-strong"))
+        elif k in repair.FILES:
+            required = (repair.DONE, marker(repair.LIFT))
         elif k in native.FILES:
             required = (native.marker(k), marker(bridge.BASE))
         elif k in protect.FILES:

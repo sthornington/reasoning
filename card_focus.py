@@ -81,7 +81,8 @@ def deployed(key=SOURCE):
     """Reconstruct the actual small GGUF without padding back to a wide model."""
     import torch
 
-    source = n.b if key in n.b.KEYS else n
+    source = n.b.o if key == n.b.SOURCE else n.b if key in n.b.KEYS else n
+    width = n.b.f.PAD if key == n.b.SOURCE else n.b.WIDTH
     info = source.checked(key)
     g = base.tensors.library()
     book = base.decode(g, source.path(key), info["sha256"])
@@ -103,7 +104,7 @@ def deployed(key=SOURCE):
                 keys = n.b.f.o.names(layer)
                 skip.update(keys)
                 values = tuple(base.tensors.decode(book[k], "cuda") for k in keys)
-                shape = (n.b.WIDTH, n.b.f.HIDDEN)
+                shape = (width, n.b.f.HIDDEN)
                 if tuple(x.shape for x in values) != (shape, shape, shape[::-1]):
                     raise ValueError("Wrong reduced width")
                 blocks.append(values)

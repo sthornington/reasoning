@@ -32,6 +32,8 @@ We [transferred the learned update to the intact quantized model](reports/cognit
 
 Shuffling the trained columns removed the gain. Halving their strength also removed it. Training at random comparison sites still produced seven complete decisions. The two-decision difference gives little evidence that our site selection was essential. These are development tasks repeated on identical records. The reasoning and game results for these transfers are pending.
 
+Our [next test](ACTIVATIONS.md#can-the-lifted-adapter-distinguish-a-lookup-from-reading) uses the same training question with one, two or no records missing. We fit the transferred adapter to respond when a lookup is needed and suppress its change on complete evidence and earlier reasoning examples. The same adapter stays active for every test. We compare this with exchanging the reading and lookup targets and omitting protection.
+
 ## Can we repair a prediction without supplying the right digit?
 
 **Yes, under controlled conditions.** Using 400 training examples, we [fitted four existing rank-eight adapters](reports/cognition.md#can-the-four-layers-use-an-answer-signal-learned-from-training-alone) to approximate how the 2.69B model responds to each final digit. We used the previous activation map to choose layers 21, 23, 24 and 25. Each test question ran independently. No wider model, target digit or second version of the problem was available to guide the student.
@@ -151,9 +153,9 @@ The fitted correction helped by 20 digits in the narrow block and 156 in the wid
 
 **Closer activations alone are a poor selection rule here.** Matching each training question to its own wider state cut the distance on unseen cases to 32.3% and 32.7% of its original value. Shuffling the targets within each task and depth also reduced that distance, to 63.2% and 62.8%, while hurting both models. Our [low-rank test](ACTIVATIONS.md#can-a-low-rank-update-drive-the-two-branches-at-layer-21) measures answers separately from the amount of the correction each rank captures.
 
-The wider block adds 37,781,504 parameters including the adapter, about 2.2% of the smaller base. We verified rollback in memory. We are testing [four standalone files](ACTIVATIONS.md#can-one-physically-wider-layer-preserve-the-repair) to distinguish the fitted correction, extra width and a second round of quantization.
+The wider block adds 37,781,504 parameters including the adapter, about 2.2% of the smaller base. We verified rollback after both tests and [reloaded the four exported files](reports/cognition.md#does-the-layer-21-repair-survive-export) into the same PyTorch evaluator.
 
-**The two uncorrected controls loaded and generated on the GB10 CPU.** We checked the mixed-width adapter before and after inference. These checks establish file compatibility. We have yet to measure the fitted file's standalone accuracy, latency and tool use.
+**The fitted block retained most of the gain after quantization.** Its score changed from 341 to 339 of 400 on reload. Complete pairs changed from 152 to 153 of 200. The wider block without a correction scored 160, encoding that block again scored 159, and shuffling the training matches scored 62. All four use the same size. We still need to check standalone generation without the reference work.
 
 | Standalone student | Base parameters | Adapter parameters | Base bytes | Adapter bytes | Total bytes |
 |---|---:|---:|---:|---:|---:|
