@@ -30,6 +30,7 @@ def report():
     import stream_balance
     import stream_geometry
     import stream_transfer
+    import trajectory_cut
 
     if not h.DONE.exists():
         return []
@@ -144,6 +145,7 @@ def report():
         + stream_geometry.report()
         + stream_balance.report()
         + stream_transfer.report()
+        + trajectory_cut.report()
         + action_bridge.report()
         + reasoned_action.report()
         + action_recovery.report()

@@ -42,6 +42,7 @@ FILES = (
     *z.native.BALANCE,
     z.bridge.BASE,
     *z.native.STREAM,
+    *z.trajectory.FILES,
 )
 
 
@@ -155,6 +156,8 @@ def run(k):
         options.update(model_path=z.adapter_base(k), adapter=z.adapter_info(k)[0])
     elif k == z.bridge.BASE:
         options.update(model_path=z.bridge.path(k))
+    elif k in z.trajectory.FILES:
+        options.update(model_path=z.trajectory.path(k))
     live.run_plan(marker(k), spec(k), panel_inputs=(*panel(), cached()), **options)
     checked(k)
 
@@ -314,6 +317,9 @@ def report():
         restored.extend(
             [(change, (base,)), (average, (base, change)), (full, (base, average))]
         )
+    for n in z.trajectory.WIDTHS:
+        match, local, rotate = z.trajectory.keys(n)
+        restored.append((match, (local, rotate, z.t.BASE)))
     for target, refs in (
         (
             "delta-intact-full",

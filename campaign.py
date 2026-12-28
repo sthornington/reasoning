@@ -275,6 +275,7 @@ def order_followups(early_layouts, trimmed):
     import stream_balance
     import stream_geometry
     import stream_transfer
+    import trajectory_cut
     import transfer_trial
     import venue_trial
     import verdict_fit
@@ -670,11 +671,26 @@ def order_followups(early_layouts, trimmed):
                     for key in weighted_fold:
                         yield independent.pop("independent-direct-" + key)
                     yield from transfers
+
+                    def physical_cut(n):
+                        cuts = trajectory_cut.keys(n)
+                        yield trajectory_cut.job(n)
+                        yield from state_tools.jobs("direct", cuts)
+                        for model in cuts:
+                            yield independent.pop("independent-direct-" + model)
+
+                    yield from physical_cut(24)
                     # Measure the same fresh pairs on both baselines before any repairs.
                     yield from work_repeat.trials(anchors)
+                    yield from layer_reserve.jobs(trajectory_cut.keys(24))
                     yield from work_repeat.trials(paired_stream.FILES)
+                    yield from physical_cut(14)
                     yield from layer_reserve.jobs(folded)
+                    yield from layer_reserve.jobs(trajectory_cut.keys(14))
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))
+                    yield from work_repeat.trials(trajectory_cut.FILES)
+                    for model in trajectory_cut.FILES:
+                        yield independent.pop("independent-deliberating-" + model)
                     yield action_filter.job("intact")
                     filtered_intact = action_filter.arms("intact")[0]
                     yield from check_commands([filtered_intact])
@@ -798,6 +814,7 @@ def order_followups(early_layouts, trimmed):
                             *anchors,
                             *local[:2],
                             *rank_restore.arms("local"),
+                            *trajectory_cut.FILES,
                             *paired_stream.FILES,
                             *balanced,
                             *weighted_fold,

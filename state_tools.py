@@ -13,6 +13,7 @@ import state_mix as mix
 import state_native as native
 import state_protect as protect
 import state_sites as sites
+import trajectory_cut as trajectory
 import transfer_trial as task
 from inquiry import write
 from skills_probe import digest
@@ -24,6 +25,7 @@ MODE = task.e.pr.MODES
 FILES = {BASE: "Cut", INTACT: "Intact", **fit.ARMS}
 EXPORTS = {**dict.fromkeys(mix.FILES, mix), **dict.fromkeys(sites.FILES, sites)}
 ALL = {
+    **trajectory.FILES,
     **FILES,
     **bridge.FILES,
     **mix.FILES,
@@ -166,6 +168,8 @@ def jobs(mode, arms=FILES):
 
     for k in arms:
         requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
+        if k in trajectory.FILES:
+            requires.append(trajectory.marker(trajectory.role(k)[0]))
         if k in order.FILES:
             requires.append(order.receipt(k))
         if k in repair.FILES:

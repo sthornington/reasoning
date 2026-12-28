@@ -171,6 +171,10 @@ def fingerprint(k):
 
 
 def _fingerprint(k):
+    if k.startswith("track-"):
+        import trajectory_cut
+
+        return trajectory_cut.checked(k)["sha256"]
     if k.startswith(("fold-", "name-")):
         import projection_fold
 
@@ -262,6 +266,10 @@ def teacher():
 
 
 def student_file(k):
+    if k.startswith("track-"):
+        import trajectory_cut
+
+        return trajectory_cut.path(k)
     if k.startswith(("fold-", "name-")):
         import projection_fold
 

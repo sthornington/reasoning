@@ -15,6 +15,7 @@ import state_mix as mix
 import state_native as native
 import state_protect as protect
 import state_sites as sites
+import trajectory_cut as trajectory
 from width_study import read
 
 MODE = "reserve"
@@ -54,12 +55,15 @@ FILES = {
     **{k: t.FILES[k] for k in ARMS},
     **EDITS,
     **bridge.FILES,
+    **trajectory.FILES,
 }
 
 
 def marker(k):
     if k not in FILES:
         raise ValueError("Unknown allocation")
+    if k in trajectory.FILES:
+        return trajectory.ROOT / k / "reserve.json"
     if k in order.FILES:
         return order.ROOT / k / "reserve.json"
     if k in repair.FILES:
@@ -128,6 +132,12 @@ def adapter_base(k):
 
 
 def spec(k):
+    if k in trajectory.FILES:
+        return {
+            **live.spec(t.BASE, MODE),
+            "role": k,
+            "model": trajectory.checked(k)["sha256"],
+        }
     if k in order.FILES:
         return {
             **live.spec(order.MODELS[order.family(k)], MODE),
@@ -198,9 +208,16 @@ def jobs(arms=ARMS):
     from campaign import Work
 
     for k in arms:
-        if k not in ARMS and k not in EDITS and k not in bridge.FILES:
+        if (
+            k not in ARMS
+            and k not in EDITS
+            and k not in bridge.FILES
+            and k not in trajectory.FILES
+        ):
             raise ValueError("Not an intervention")
-        if k in bridge.FILES:
+        if k in trajectory.FILES:
+            required = (trajectory.marker(trajectory.role(k)[0]),)
+        elif k in bridge.FILES:
             required = (
                 (bridge.DONE,)
                 if k == bridge.BASE
@@ -383,7 +400,9 @@ def report():
 def run(k):
     file = marker(k)
     file.parent.mkdir(exist_ok=True, parents=True)
-    if k in bridge.FILES:
+    if k in trajectory.FILES:
+        live.run_plan(file, spec(k), model_path=trajectory.path(k))
+    elif k in bridge.FILES:
         live.run_plan(
             file,
             spec(k),
@@ -409,5 +428,7 @@ def run(k):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=(*ARMS, *EDITS, *bridge.FILES))
+    parser.add_argument(
+        "key", choices=(*ARMS, *EDITS, *bridge.FILES, *trajectory.FILES)
+    )
     run(parser.parse_args().key)
