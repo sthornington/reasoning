@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-Four rounds of direct weight edits brought the 2.39B file from zero to 11 successful short searches out of 192. Five were successes shared with the 120B teacher. No search problem succeeded in both comparison directions. On 24 matched questions, adding a measurement from the wrong month reduced correct web calls from 17 to zero.
+On fresh reasoning tasks the intact 3.22B student kept 30 of 48 pairs solved by the 120B teacher. The 2.39B cut kept five. Direct weight edits recovered 11 successful short searches out of 192. A further edit raised that to 19 but reduced correct answers with the evidence supplied from 25 to two out of 48.
 
-See [how we chose the edits](INQUIRY.md#did-recomputing-the-edit-recover-independent-search) and [what happened after the web call](INQUIRY.md#what-happens-between-a-correct-call-and-the-final-decision).
+The [Fresh panel](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) measures reasoning before the tool edits. Separately, the first four rounds of edits brought the 2.39B file from zero searches to 11. Five were successes shared with the 120B teacher. No search problem succeeded in both comparison directions. On 24 matched questions, adding a measurement from the wrong month reduced correct web calls from 17 to zero.
+
+We [located a signal for deciding whether evidence applies](INQUIRY.md#can-we-locate-the-decision-to-search-for-another-month) in two layers. All three attempts to improve that decision increased unnecessary searches. See [how we chose the original edits](INQUIRY.md#did-recomputing-the-edit-recover-independent-search) and [what happened after the web call](INQUIRY.md#what-happens-between-a-correct-call-and-the-final-decision).
 
 At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. Individual selection already kept 35 before refitting. Refitting only four layers kept 39 reasoning successes. At 24 tokens per turn it kept 10 of 20 teacher searches on the independent catalog and zero of 27 on the first. The full refit lost all 20 on the independent catalog.
 
@@ -367,6 +369,10 @@ Both cuts kept the original output columns. The smaller file saved 158,945,280 b
 
 **On the separate Fresh panel the 120B teacher also solved 48 of 56 pairs and won all 12 games.** The teacher got all 100 finished replies right. Eleven rule-induction replies and one arithmetic reply failed to finish under the 768-token limit. Only one of eight rule pairs qualifies as a teacher success. That leaves little evidence for comparing students on this skill. The teacher uses its native stopping policy. The local student reserves part of the same budget for a final answer.
 
+The [intact 3.22B student and the 2.39B cut before the tool edits](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) kept 30 and five of those 48 pairs respectively. They shared four. The cut gained one and lost 26, a net change of −25 pairs with a 95% interval of −30 to −19. It kept four grid pairs and one supplied-evidence pair. It lost every arithmetic and ordering pair the intact student had kept. It finished all 52 replies on the 26 lost pairs, but only nine answers were correct.
+
+The intact student won 11 of 12 games and the cut won one. Server buffers fell from 3,689.8 to 3,251.2 MiB. Batched elapsed time for the reasoning and game panel went from 192.2 to 203.4 seconds excluding loading. This run showed no speedup.
+
 ### Did teacher replies tell us which layers to narrow?
 
 **The sequential cuts had slightly lower average loss on held-out replies, yet all three files still completed zero of 192 short searches.** To select the layout we used 60 verified replies from the 120B teacher and changed one layer at a time. Each pair of adjacent layers had to lose the same number of channels. Sequential selection evaluated each new cut with all later cuts in place. Independent selection scored each cut against the same wide model. The third layout scored only the first reply token.
@@ -475,6 +481,27 @@ We then added one measurement for an unrelated month to each of the 24 prompts. 
 | Teacher, 768 tokens with deliberation | 24 | 24 | 24 |
 
 Of the 17 calls lost by the edited file, 16 became immediate answers. Twelve of these combined the requested card number with the unrelated measurement. This comparison isolates a specific failure to check whether the displayed evidence belongs to the requested month. The teacher's longer condition also changes how the model is instructed to deliberate. The local file still needs testing at that budget and on fresh reasoning and games.
+
+### Can we locate the decision to search for another month?
+
+**Layers 18 and 20 were sensitive to whether a record belonged to the requested card.** We gave the 2.39B full-reply file two cards and one observation. We could switch the requested name, the observation, or both. Switching just one changes whether the model should look up another month. Switching both preserves that decision.
+
+We [exchanged internal activations in one layer at a time](reports/cognition.md#do-activations-distinguish-a-matching-record) and measured the effect on the model's preference for starting a web call over giving a verdict. On a second group of six exhibits, the four selected layers averaged +0.167 for either single change relative to changing both. The control layers averaged +0.008 for the name and +0.005 for the observation. Almost all of the selected effect came from layers 18 and 20. The twelve comparisons reuse exhibits. They test one student on one task.
+
+**The strongest activation effects did not predict the largest weight-edit effect.** We [changed 12,288 three-bit entries per file](reports/cognition.md#did-the-matching-signal-survive-a-direct-weight-edit). Rewarding the correct switch between a web call and a verdict raised the first-token contrast on the check group from 0.64 to 2.00 at the selected layers. The same training at the control layers raised it to 2.61. Ordinary training at the selected layers reached only 0.84 but gave the best average likelihood for complete reference replies. Every edit improved the likelihood of the required web requests while hurting the likelihood of the verdicts on matching records. These measures use reference responses and cannot establish that the model will act correctly on its own.
+
+On the [check exhibits without a reference prefix](reports/cognition.md#can-the-file-give-the-entire-response-without-a-hint), only the control layers solved all four combinations of name and observation even once, in one of twelve sets. No file solved all four under both comparison directions. The selected layers failed both predictions. The control layers also produced more correct web requests with a distracting observation in the separate tool test.
+
+**All three edits increased unnecessary searches.** We tested each file on the [same two MCP catalogs](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) at 24 tokens per turn. The first two columns track 24 questions with an unrelated observation. The third counts web requests on 24 questions with all the evidence supplied in the same catalog. The final four columns cover both catalogs. Kept counts the same successes as the short-budget teacher.
+
+| File | Right request /24 | Correct after request /24 | Unneeded web /24 | Searches /192 | Kept /47 | Reading /48 | Kept /33 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full-reply parent | 0 | 0 | 0 | 11 | 5 | 25 | 22 |
+| Selected layers with contrast | 13 | 0 | 11 | 7 | 3 | 14 | 11 |
+| Selected layers with ordinary replies | 20 | 1 | 23 | 19 | 8 | 2 | 2 |
+| Control layers with contrast | 15 | 0 | 12 | 5 | 4 | 12 | 10 |
+
+After the 13 correct requests with the selected contrast edit, the model made nine further lookups and gave four invalid or unfinished replies. The ordinary edit gained 11 complete searches and lost three relative to the parent. Among the teacher's successes it gained four searches, lost one and lost 20 previously correct reading cases. None of the three files completed both directions of any search pair the teacher solved. We reject all three as replacements.
 
 ### Can we move the older student's search skill to the four-layer file?
 

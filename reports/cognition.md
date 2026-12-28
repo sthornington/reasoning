@@ -14375,6 +14375,53 @@ These comparisons count the check replies where Prefix chosen had lower loss tha
 | All tokens chosen | 16 | -0.2059 | -0.2651 to -0.1390 |
 | Prefix quiet | 26 | -0.0552 | -0.1592 to +0.0501 |
 
+### Do activations distinguish a matching record?
+
+We [varied the requested name and the available record independently](ACTIVATIONS.md#does-a-layer-distinguish-the-requested-month-from-the-displayed-one). A match calls for a verdict. A mismatch calls for a web request. Each group contains 12 sets of four prompts built from six shared exhibits. The check group uses different exhibits. Related sets share evidence, so the counts are descriptive.
+
+The unmodified 2.39B parent had a mean first-token contrast of 0.7664 on the selection group and 0.6383 on the check group. We exchanged the final prompt position’s feed-forward output at one layer at a time. Each entry gives the contrast after swapping both inputs minus the contrast after swapping just the name or just the record. Positive values mean a one-input swap disrupted the distinction more. The mean averages separate interventions. Layer numbers start at zero.
+
+| Group | Layer | Fit name | Fit record | Check name | Check record |
+|---|---:|---:|---:|---:|---:|
+| Selected | 3 | +0.0051 | +0.0046 | +0.0043 | +0.0004 |
+| Selected | 12 | +0.0219 | +0.0198 | -0.0003 | +0.0074 |
+| Selected | 18 | +0.3259 | +0.3145 | +0.3076 | +0.3067 |
+| Selected | 20 | +0.4864 | +0.4738 | +0.3571 | +0.3546 |
+| Selected | Mean | +0.2098 | +0.2032 | +0.1672 | +0.1673 |
+| Quiet | 0 | -0.0030 | +0.0003 | -0.0011 | +0.0003 |
+| Quiet | 6 | +0.0021 | +0.0007 | +0.0075 | +0.0041 |
+| Quiet | 13 | -0.0225 | -0.0278 | -0.0216 | -0.0357 |
+| Quiet | 19 | +0.0543 | +0.0767 | +0.0486 | +0.0515 |
+| Quiet | Mean | +0.0077 | +0.0125 | +0.0083 | +0.0050 |
+
+### Did the matching signal survive a direct weight edit?
+
+Starting from All tokens chosen, we [changed 12,288 entries per file](ACTIVATIONS.md#can-a-comparison-of-four-evidence-states-guide-a-weight-edit) at fixed size. Record contrast rewards a switch between a web call and a verdict at the selected layers. Record replies trains on the same full replies at those layers without the extra term. Record quiet uses the extra term at the control layers. All three files passed reload and restoration checks.
+
+Higher contrast means the first token separates the two situations more strongly. Lower loss means greater probability of the reference tokens given the preceding correct tokens, averaged within replies and then across replies. The two final columns split the 48 crossed check prompts by whether the record matches.
+
+| File | Fit contrast | Check contrast | Fit loss | Check loss | Match loss | Mismatch loss |
+|---|---:|---:|---:|---:|---:|---:|
+| All tokens chosen | 0.7664 | 0.6383 | 0.6101 | 0.8295 | 0.1340 | 0.3180 |
+| Record contrast | 2.2395 | 1.9953 | 0.5389 | 0.7916 | 0.1679 | 0.1289 |
+| Record replies | 0.8168 | 0.8350 | 0.3366 | 0.7460 | 0.1786 | 0.0885 |
+| Record quiet | 2.7757 | 2.6104 | 0.5320 | 0.7744 | 0.1750 | 0.0764 |
+
+### Can the file give the entire response without a hint?
+
+Each exported model generates up to 24 tokens with no reference prefix. We require the complete reference reply after stripping outer whitespace. Four requires the right verdict on both matches and the right web request on both mismatches. Eight requires all four under both comparison directions. The last four columns count separate controls. These prompts rearrange verified demonstrations. We measure independent multi-turn searches separately.
+
+| File | Group | Verdict /24 | Web /24 | Four /12 | Eight /6 | Missing card /12 | After web /12 | Logic /12 | Letters /12 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| All tokens chosen | Fit | 10 | 0 | 0 | 0 | 8 | 3 | 5 | 0 |
+| All tokens chosen | Check | 14 | 2 | 0 | 0 | 8 | 3 | 4 | 0 |
+| Record contrast | Fit | 3 | 13 | 0 | 0 | 3 | 0 | 7 | 0 |
+| Record contrast | Check | 8 | 13 | 0 | 0 | 6 | 0 | 4 | 0 |
+| Record replies | Fit | 1 | 14 | 0 | 0 | 12 | 7 | 6 | 2 |
+| Record replies | Check | 1 | 16 | 0 | 0 | 12 | 6 | 4 | 0 |
+| Record quiet | Fit | 5 | 24 | 1 | 0 | 2 | 0 | 7 | 0 |
+| Record quiet | Check | 7 | 17 | 1 | 0 | 3 | 0 | 4 | 0 |
+
 ### Where do the first independent requests go wrong?
 
 We [replayed the first turns](ACTIVATIONS.md#do-the-earliest-mistakes-explain-the-apparent-improvement-in-command-loss) on the second catalog with the same 24-token limit. Matched counts replays with the same parsed action, argument and length as in the live search. An invalid reply has no stored argument in the live trial. Card and Reading are subsets of All. Card supplies the right card and requires a web search. Reading needs no call.
@@ -14505,6 +14552,8 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Repeat | Uniform joint | 10 | 9 | 39 | 0 | 0 | 69,082 | 176.0 | 3,251.2 |
 | Repeat | Uniform scrambled | 4 | 4 | 44 | 2 | 2 | 70,818 | 165.3 | 3,251.2 |
 | Fresh | 120B teacher | 48 | 48 | 0 | 12 | 12 | 42,804 | 560.1 | – |
+| Fresh | Intact 3.22B | 32 | 30 | 18 | 11 | 11 | 72,920 | 192.2 | 3,689.8 |
+| Fresh | Uniform individual | 5 | 5 | 43 | 1 | 1 | 61,165 | 203.4 | 3,251.2 |
 
 Gains and losses compare each candidate with the named reference on the teacher's successes. The exploratory 95% interval resamples pairs within skill.
 
@@ -14517,6 +14566,7 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Repeat | Uniform joint | Wide 2.69B | 19 | 9 | 5 | 4 | 14 | -10 | -17 to -3 |
 | Repeat | Uniform joint | Uniform individual | 8 | 9 | 6 | 3 | 2 | 1 | -3 to +5 |
 | Repeat | Uniform joint | Uniform scrambled | 4 | 9 | 3 | 6 | 1 | 5 | +1 to +9 |
+| Fresh | Uniform individual | Intact 3.22B | 30 | 5 | 4 | 1 | 26 | -25 | -30 to -19 |
 
 For each teacher pair that the reference solved and the candidate lost, we checked both candidate answers. Reaching the thinking limit still leaves space for a final answer. The last column can overlap with completed replies. Game turns are excluded.
 
@@ -14526,6 +14576,7 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform individual | Intact 3.22B | 24 | 48 | 48 | 9 | 33 |
 | Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Uniform individual | Intact 3.22B | 26 | 52 | 52 | 9 | 34 |
 
 For games the last four columns partition the teacher's wins into those shared by both students, those gained or lost by the candidate and those missed by both.
 
@@ -14535,6 +14586,7 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform individual | Intact 3.22B | 12 | 0 | 0 | 10 | 2 |
 | Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
+| Fresh | Uniform individual | Intact 3.22B | 12 | 1 | 0 | 10 | 1 |
 
 | Panel | File | Skill | Teacher | Kept | Lost |
 |---|---|---|---:|---:|---:|
@@ -14594,6 +14646,20 @@ For games the last four columns partition the teacher's wins into those shared b
 | Fresh | 120B teacher | logic | 8 | 8 | 0 |
 | Fresh | 120B teacher | riddle | 8 | 8 | 0 |
 | Fresh | 120B teacher | rule | 1 | 1 | 0 |
+| Fresh | Intact 3.22B | balance | 7 | 7 | 0 |
+| Fresh | Intact 3.22B | order | 8 | 7 | 1 |
+| Fresh | Intact 3.22B | grid | 8 | 8 | 0 |
+| Fresh | Intact 3.22B | evidence | 8 | 6 | 2 |
+| Fresh | Intact 3.22B | logic | 8 | 0 | 8 |
+| Fresh | Intact 3.22B | riddle | 8 | 1 | 7 |
+| Fresh | Intact 3.22B | rule | 1 | 1 | 0 |
+| Fresh | Uniform individual | balance | 7 | 0 | 7 |
+| Fresh | Uniform individual | order | 8 | 0 | 8 |
+| Fresh | Uniform individual | grid | 8 | 4 | 4 |
+| Fresh | Uniform individual | evidence | 8 | 1 | 7 |
+| Fresh | Uniform individual | logic | 8 | 0 | 8 |
+| Fresh | Uniform individual | riddle | 8 | 0 | 8 |
+| Fresh | Uniform individual | rule | 1 | 0 | 1 |
 
 ### Can the smaller physical files still use tools?
 
@@ -14649,6 +14715,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | All tokens chosen | Read | 11 | 18 | 10 | 8 | 8.4 | 3,251.2 |
 | 24 | First | Prefix quiet | Search | 3 | 27 | 2 | 25 | 6.0 | 3,251.2 |
 | 24 | First | Prefix quiet | Read | 12 | 18 | 10 | 8 | 6.0 | 3,251.2 |
+| 24 | First | Record contrast | Search | 0 | 27 | 0 | 27 | 10.2 | 3,251.2 |
+| 24 | First | Record contrast | Read | 8 | 18 | 6 | 12 | 10.2 | 3,251.2 |
+| 24 | First | Record replies | Search | 7 | 27 | 4 | 23 | 11.9 | 3,251.2 |
+| 24 | First | Record replies | Read | 2 | 18 | 2 | 16 | 11.9 | 3,251.2 |
+| 24 | First | Record quiet | Search | 0 | 27 | 0 | 27 | 10.1 | 3,251.2 |
+| 24 | First | Record quiet | Read | 7 | 18 | 7 | 11 | 10.1 | 3,251.2 |
 | 24 | Second | 120B teacher | Search | 20 | 20 | 20 | 0 | – | – |
 | 24 | Second | 120B teacher | Read | 15 | 15 | 15 | 0 | – | – |
 | 24 | Second | Intact 3.22B | Search | 28 | 20 | 10 | 10 | – | – |
@@ -14697,6 +14769,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | All tokens chosen | Read | 14 | 15 | 12 | 3 | 8.9 | 3,251.2 |
 | 24 | Second | Prefix quiet | Search | 2 | 20 | 0 | 20 | 5.6 | 3,251.2 |
 | 24 | Second | Prefix quiet | Read | 14 | 15 | 12 | 3 | 5.6 | 3,251.2 |
+| 24 | Second | Record contrast | Search | 7 | 20 | 3 | 17 | 14.1 | 3,251.2 |
+| 24 | Second | Record contrast | Read | 6 | 15 | 5 | 10 | 14.1 | 3,251.2 |
+| 24 | Second | Record replies | Search | 12 | 20 | 4 | 16 | 14.7 | 3,251.2 |
+| 24 | Second | Record replies | Read | 0 | 15 | 0 | 15 | 14.7 | 3,251.2 |
+| 24 | Second | Record quiet | Search | 5 | 20 | 4 | 16 | 12.9 | 3,251.2 |
+| 24 | Second | Record quiet | Read | 5 | 15 | 3 | 12 | 12.9 | 3,251.2 |
 
 For the direct weight edits, the next three columns count successful searches by the evidence that had to be retrieved. Both sources requires a database request followed by a web request. A pair requires correct searches for both comparison directions with the same exhibit and evidence. Shared pairs also succeeded in both directions for the teacher.
 
@@ -14710,6 +14788,9 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Prefix chosen | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | All tokens chosen | 0 | 0 | 3 | 0 | 0 |
 | 24 | First | Prefix quiet | 0 | 0 | 3 | 0 | 0 |
+| 24 | First | Record contrast | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Record replies | 0 | 0 | 7 | 0 | 0 |
+| 24 | First | Record quiet | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | 120B teacher | 0 | 18 | 2 | 5 | 5 |
 | 24 | Second | Uniform individual | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Three-bit chosen | 0 | 0 | 1 | 0 | 0 |
@@ -14718,10 +14799,13 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | Second | Prefix chosen | 0 | 3 | 1 | 1 | 0 |
 | 24 | Second | All tokens chosen | 0 | 6 | 2 | 0 | 0 |
 | 24 | Second | Prefix quiet | 0 | 1 | 1 | 0 | 0 |
+| 24 | Second | Record contrast | 0 | 5 | 2 | 0 | 0 |
+| 24 | Second | Record replies | 0 | 9 | 3 | 1 | 0 |
+| 24 | Second | Record quiet | 0 | 4 | 1 | 0 | 0 |
 
-The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the wrong card or with all evidence supplied.
+The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the right card paired with either an unrelated month or the correct measurement.
 
-| Tokens | File | Web | Right month | Answer | Other | Wrong card web | Supplied web |
+| Tokens | File | Web | Right month | Answer | Other | Unrelated month web | Supplied web |
 |---:|---|---:|---:|---:|---:|---:|---:|
 | 24 | Selected | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Opposite | 0 | 0 | 9 | 15 | 0 | 0 |
@@ -14741,6 +14825,9 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Prefix chosen | 6 | 5 | 5 | 13 | 0 | 0 |
 | 24 | All tokens chosen | 22 | 17 | 1 | 1 | 0 | 0 |
 | 24 | Prefix quiet | 0 | 0 | 1 | 23 | 5 | 0 |
+| 24 | Record contrast | 24 | 18 | 0 | 0 | 24 | 11 |
+| 24 | Record replies | 19 | 17 | 0 | 5 | 23 | 23 |
+| 24 | Record quiet | 24 | 18 | 0 | 0 | 24 | 12 |
 
 Among those 24 card cases, the following rows condition on a valid first call for the correct month. Shared calls count the same requests made by the teacher. We divide the next actions into another lookup, an invalid or unfinished reply, YES and NO. Copied requires a verdict with both the correct card number and returned value. Correct also requires the right comparison. Shared wins also succeeded for the teacher. No parser changes apply.
 
@@ -14754,6 +14841,9 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | Prefix chosen | 5 | 3 | 0 | 0 | 2 | 3 | 5 | 3 | 1 |
 | 24 | All tokens chosen | 17 | 14 | 5 | 0 | 12 | 0 | 12 | 6 | 3 |
 | 24 | Prefix quiet | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Record contrast | 18 | 15 | 10 | 0 | 8 | 0 | 7 | 5 | 3 |
+| 24 | Record replies | 17 | 14 | 2 | 0 | 14 | 1 | 14 | 8 | 4 |
+| 24 | Record quiet | 18 | 15 | 0 | 12 | 6 | 0 | 6 | 4 | 4 |
 
 We matched 24 requests for the same card by adding one observation from an unrelated month. Removing that line must restore the original prompt exactly. Both prompts require the same valid WEB command. Lost and gained count changes in correct initial requests. Of the losses, Answered counts immediate verdicts. Copied counts those verdicts that used the requested card number and the unrelated observation's value. These figures are diagnostic and carry no search credit.
 
@@ -14767,12 +14857,36 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | Prefix chosen | 5 | 0 | 0 | 5 | 0 | 5 | 4 |
 | 24 | All tokens chosen | 17 | 0 | 0 | 17 | 0 | 16 | 12 |
 | 24 | Prefix quiet | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| 24 | Record contrast | 18 | 13 | 13 | 5 | 0 | 0 | 0 |
+| 24 | Record replies | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
+| 24 | Record quiet | 18 | 15 | 14 | 4 | 1 | 0 | 0 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
+
+The next table follows those extra-observation prompts after a correct request. Copied requires both the requested card number and the newly returned value. Correct includes the verdict. More lookups fail the shortest-search test.
+
+| Tokens | File | Right month | Shared calls | More lookups | Invalid | YES | NO | Copied | Correct | Shared wins |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 6 | 6 | 0 | 0 | 1 | 5 | 6 | 5 | 5 |
+| 24 | Uniform individual | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Three-bit chosen | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Three-bit quiet | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Three-bit opposite | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Prefix chosen | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | All tokens chosen | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Prefix quiet | 2 | 1 | 1 | 0 | 1 | 0 | 1 | 1 | 0 |
+| 24 | Record contrast | 13 | 5 | 9 | 4 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Record replies | 20 | 5 | 15 | 4 | 1 | 0 | 1 | 1 | 0 |
+| 24 | Record quiet | 15 | 5 | 6 | 9 | 0 | 0 | 0 | 0 | 0 |
 
 For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | Record contrast | All tokens chosen | 27 | 0 | 0 | 2 | 25 |
+| 24 | First | Search | Record contrast | Record replies | 27 | 0 | 0 | 4 | 23 |
+| 24 | First | Search | Record contrast | Record quiet | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Record replies | All tokens chosen | 27 | 2 | 2 | 0 | 23 |
+| 24 | First | Search | Record quiet | All tokens chosen | 27 | 0 | 0 | 2 | 25 |
 | 24 | First | Search | Prefix chosen | Uniform individual | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Prefix chosen | Three-bit chosen | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Prefix chosen | All tokens chosen | 27 | 0 | 0 | 2 | 25 |
@@ -14792,6 +14906,11 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | Record contrast | All tokens chosen | 18 | 6 | 0 | 4 | 8 |
+| 24 | First | Read | Record contrast | Record replies | 18 | 2 | 4 | 0 | 12 |
+| 24 | First | Read | Record contrast | Record quiet | 18 | 6 | 0 | 1 | 11 |
+| 24 | First | Read | Record replies | All tokens chosen | 18 | 2 | 0 | 8 | 8 |
+| 24 | First | Read | Record quiet | All tokens chosen | 18 | 7 | 0 | 3 | 8 |
 | 24 | First | Read | Prefix chosen | Uniform individual | 18 | 11 | 3 | 3 | 1 |
 | 24 | First | Read | Prefix chosen | Three-bit chosen | 18 | 10 | 4 | 1 | 3 |
 | 24 | First | Read | Prefix chosen | All tokens chosen | 18 | 10 | 4 | 0 | 4 |
@@ -14811,6 +14930,11 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | Record contrast | All tokens chosen | 20 | 3 | 0 | 0 | 17 |
+| 24 | Second | Search | Record contrast | Record replies | 20 | 2 | 1 | 2 | 15 |
+| 24 | Second | Search | Record contrast | Record quiet | 20 | 3 | 0 | 1 | 16 |
+| 24 | Second | Search | Record replies | All tokens chosen | 20 | 2 | 2 | 1 | 15 |
+| 24 | Second | Search | Record quiet | All tokens chosen | 20 | 3 | 1 | 0 | 16 |
 | 24 | Second | Search | Prefix chosen | Uniform individual | 20 | 0 | 1 | 0 | 19 |
 | 24 | Second | Search | Prefix chosen | Three-bit chosen | 20 | 0 | 1 | 0 | 19 |
 | 24 | Second | Search | Prefix chosen | All tokens chosen | 20 | 0 | 1 | 3 | 16 |
@@ -14830,6 +14954,11 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | Record contrast | All tokens chosen | 15 | 5 | 0 | 7 | 3 |
+| 24 | Second | Read | Record contrast | Record replies | 15 | 0 | 5 | 0 | 10 |
+| 24 | Second | Read | Record contrast | Record quiet | 15 | 2 | 3 | 1 | 9 |
+| 24 | Second | Read | Record replies | All tokens chosen | 15 | 0 | 0 | 12 | 3 |
+| 24 | Second | Read | Record quiet | All tokens chosen | 15 | 3 | 0 | 9 | 3 |
 | 24 | Second | Read | Prefix chosen | Uniform individual | 15 | 10 | 1 | 0 | 4 |
 | 24 | Second | Read | Prefix chosen | Three-bit chosen | 15 | 1 | 10 | 0 | 4 |
 | 24 | Second | Read | Prefix chosen | All tokens chosen | 15 | 10 | 1 | 2 | 2 |
