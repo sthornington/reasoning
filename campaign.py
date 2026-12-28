@@ -204,6 +204,7 @@ def order_followups(early_layouts, trimmed):
     import compact_lora_trial
     import contract_trial
     import criterion_trial
+    import cutoff_trial
     import digit_align
     import digit_center
     import digit_completion
@@ -969,6 +970,7 @@ def order_followups(early_layouts, trimmed):
                                     yield independent.pop(
                                         "independent-deliberating-" + candidate
                                     )
+                            yield from cutoff_trial.jobs("direct")
                             yield from refit_work.jobs()
                             yield from evidence_live.jobs("direct")
                             # Put the matched long reasoning test ahead of the
@@ -991,6 +993,7 @@ def order_followups(early_layouts, trimmed):
                                 yield from layer_reserve.jobs(
                                     evidence_scales.keys(guide)
                                 )
+                            yield from cutoff_trial.jobs("deliberating")
                             yield from evidence_live.jobs("deliberating")
                             for g in preserve_search.ARMS:
                                 yield from layer_reserve.jobs(preserve_search.keys(g))

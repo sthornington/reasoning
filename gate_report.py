@@ -23,6 +23,7 @@ def report():
     import card_parity
     import command_margin_report
     import contract_trial
+    import cutoff_report
     import evidence_live
     import evidence_scale_report
     import evidence_triples
@@ -220,6 +221,7 @@ def report():
         + web_reverse_report.report()
         + evidence_scale_report.report()
         + command_margin_report.report()
+        + cutoff_report.report()
         + evidence_live.report()
         + refit_report.report()
         + refit_transfer_report.report()
