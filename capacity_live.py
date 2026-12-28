@@ -26,7 +26,11 @@ def marker(k, task):
 
 def config(k, task):
     marker(k, task)
-    if k in m.UNIFORM:
+    if k in m.LEVELS:
+        import capacity_codes
+
+        info = capacity_codes.checked()["files"][k]
+    elif k in m.UNIFORM:
         import channel_joint
 
         info = channel_joint.checked()["files"][k]
@@ -178,6 +182,7 @@ def run(k, task):
 
 
 def jobs(task, files=m.FILES):
+    import capacity_codes
     import capacity_cross
     import capacity_lessons
     import channel_joint
@@ -191,6 +196,8 @@ def jobs(task, files=m.FILES):
             source = channel_joint.DONE
         if k in m.LESSON:
             source = capacity_lessons.DONE
+        if k in m.LEVELS:
+            source = capacity_codes.DONE
         deps = [source, m.runtime.DONE]
         if task in TOOLS:
             deps.extend(

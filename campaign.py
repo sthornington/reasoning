@@ -196,6 +196,7 @@ def order_followups(early_layouts, trimmed):
     import argument_switch
     import binding_routes
     import block_trade
+    import capacity_codes
     import capacity_cross
     import capacity_lessons
     import capacity_live
@@ -1240,9 +1241,17 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "direct", capacity_mix.LESSON
                                             )
-                                            yield from capacity_live.jobs(
-                                                "repeat", capacity_mix.UNIFORM
+                                            uniform_runs = list(
+                                                capacity_live.jobs(
+                                                    "repeat", capacity_mix.UNIFORM
+                                                )
                                             )
+                                            yield uniform_runs[0]
+                                            yield capacity_codes.job()
+                                            yield from capacity_live.jobs(
+                                                "direct", capacity_mix.LEVELS
+                                            )
+                                            yield from uniform_runs[1:]
                                             yield from replication[:3]
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.UNIFORM
@@ -1250,9 +1259,15 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.LESSON
                                             )
+                                            yield from capacity_live.jobs(
+                                                "fresh", capacity_mix.LEVELS
+                                            )
                                     yield from capacity_live.jobs("repeat")
                                     yield from capacity_live.jobs(
                                         "repeat", capacity_mix.LESSON
+                                    )
+                                    yield from capacity_live.jobs(
+                                        "repeat", capacity_mix.LEVELS
                                     )
                                     yield from layer_reserve.jobs(early_rules[3:])
                                     yield from capacity_live.jobs(
@@ -1260,6 +1275,9 @@ def order_followups(early_layouts, trimmed):
                                     )
                                     yield from capacity_live.jobs(
                                         "main", capacity_mix.LESSON
+                                    )
+                                    yield from capacity_live.jobs(
+                                        "main", capacity_mix.LEVELS
                                     )
                                     yield from capacity_live.jobs("main")
                                     for panel in ("repeat", "main"):

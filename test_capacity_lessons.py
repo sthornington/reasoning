@@ -7,10 +7,23 @@ import torch
 import campaign
 import capacity_lessons as lesson
 import capacity_live as live
+import capacity_report as report
 from test_capacity_mix import Body, matrices
 
 
 class ReplySelection(unittest.TestCase):
+    def test_intervals_keep_reversed_instructions_and_all_tasks_together(self):
+        # Losing and gaining equal amounts within the same family has no variance.
+        self.assertEqual(
+            report.paired_loss([2.0] * 60, [1.0, 3.0] * 30),
+            [30, "+0.0000", "+0.0000 to +0.0000"],
+        )
+        self.assertEqual(
+            report.paired_loss([2.0] * 60, [0.0] * 12 + [3.0] * 24 + [2.0] * 24),
+            [12, "+0.0000", "+0.0000 to +0.0000"],
+        )
+        self.assertRaises(ValueError, report.paired_loss, [0.0] * 59, [1.0] * 60)
+
     def test_reply_cost_includes_the_stop_without_overweighting_long_answers(self):
         logits = torch.tensor([[0.0, 2.0], [1.0, -1.0], [0.0, 3.0]])
         labels = torch.tensor([1, 1, 0])

@@ -37,7 +37,12 @@ LESSON = {
     "lesson-independent": "Independent replies",
     "lesson-first": "Independent first token",
 }
-ALL = {**FILES, **RAW, **UNIFORM, **LESSON}
+LEVELS = {
+    "level-chosen": "Three-bit chosen",
+    "level-quiet": "Three-bit quiet",
+    "level-reverse": "Three-bit opposite",
+}
+ALL = {**FILES, **RAW, **UNIFORM, **LESSON, **LEVELS}
 COUNT = 26
 
 

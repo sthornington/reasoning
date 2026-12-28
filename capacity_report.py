@@ -4,6 +4,7 @@ import random
 from math import sqrt
 from statistics import mean
 
+import capacity_codes as codes
 import capacity_cross as cross
 import capacity_lessons as lessons
 import capacity_live as c
@@ -20,6 +21,7 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    codes.CHOSEN: (codes.BASE, codes.QUIET, codes.REVERSE),
     joint.JOINT: (joint.BASE, joint.SIGN),
     lessons.SEQ: (lessons.ALONE, lessons.FIRST, cross.FULL),
     m.BEST: (m.OPPOSITE, m.LOCAL),
@@ -220,6 +222,45 @@ def interactions():
     ]
 
 
+def paired_loss(before, after):
+    """Resample six exhibits and two sets of six puzzle families independently."""
+    if len(before) != 60 or len(after) != 60:
+        raise ValueError("Expected a whole check split")
+    values = [a - b for a, b in zip(before, after, strict=True)]
+    groups = [
+        [
+            sum(values[i + j] + values[i + j + 1] for j in offsets)
+            for i in range(0, 12, 2)
+        ]
+        for offsets in ((0, 12, 24), (36,), (48,))
+    ]
+    rng = random.Random(832124)
+    samples = sorted(
+        sum(sum(rng.choices(g, k=6)) for g in groups) / len(values)
+        for _ in range(10000)
+    )
+    return [
+        sum(v > 0 for v in values),
+        f"{mean(values):+.4f}",
+        f"{samples[249]:+.4f} to {samples[9749]:+.4f}",
+    ]
+
+
+def uncertainty(losses, key, labels):
+    return [
+        f"These comparisons count the check replies where {labels[key]} had lower loss than the reference. Reduction is the mean decrease in loss across all 60 replies. The exploratory 95% interval uses 10,000 paired resamples of six exhibits, six logic families and six letter families. Both instructions and all three actions on an exhibit stay together.",
+        "",
+        "| Reference | Lower loss /60 | Reduction | 95% interval |",
+        "|---|---:|---:|---:|",
+        *(
+            row(labels[k], *paired_loss(losses[k][1]["all"], losses[key][1]["all"]))
+            for k in labels
+            if k != key
+        ),
+        "",
+    ]
+
+
 def replies():
     if not lessons.DONE.exists():
         return []
@@ -255,7 +296,8 @@ def replies():
         "|---|---:|---:|---:|---:|---:|---:|---:|",
         *costs,
         "",
-        "The final five columns break down the check set. Each file below uses 6,144 channels in the listed layers and 3,584 in the other thirteen. The physical files were reloaded and their outputs checked against the interventions.",
+        *uncertainty(data["losses"], lessons.SEQ, names),
+        "Each file below uses 6,144 channels in the listed layers and 3,584 in the other thirteen. The physical files were reloaded and their outputs checked against the interventions.",
         "",
         "| File | Wide layers | Parameters | File bytes |",
         "|---|---|---:|---:|",
@@ -269,6 +311,71 @@ def replies():
             for k, name in m.LESSON.items()
         ),
         "",
+    ]
+
+
+def levels():
+    if not codes.DONE.exists():
+        return []
+    data = codes.checked()
+    count = data["count"]
+    locations = []
+    for k in (codes.CHOSEN, codes.QUIET):
+        for i in data["sites"][k]:
+            effects = [
+                codes.layer_effect(data[split][str(i)]) for split in ("fit", "check")
+            ]
+            locations.append(
+                row(
+                    LABELS[k],
+                    i,
+                    *(
+                        f"{mean(v[j : j + codes.P]):+.4f}"
+                        for v in effects
+                        for j in (0, codes.P)
+                    ),
+                )
+            )
+    costs = []
+    for k in (codes.BASE, *m.LEVELS):
+        fit, held = data["losses"][k]
+        costs.append(
+            row(
+                LABELS[k],
+                f"{mean(fit['all']):.4f}",
+                f"{mean(held['all']):.4f}",
+                *(
+                    f"{mean(held['all'][i : i + codes.P]):.4f}"
+                    for i in range(0, lessons.COUNT, codes.P)
+                ),
+            )
+        )
+    return [
+        "### Can direct three-bit edits restore missing requests?",
+        "",
+        "The [code intervention](ACTIVATIONS.md#can-the-existing-three-bit-weights-carry-a-complete-teacher-command) starts from Uniform individual. We replace the last prompt position's feed-forward output with the one from the same task with complete evidence. The control keeps the evidence missing and reverses the inequality, which leaves the required command unchanged. Positive values mean that the supplied evidence reduced the probability of starting the correct command more than the control did. Values are differences in mean negative log probability. Each column uses 12 cases.",
+        "",
+        "| Selection | Layer | Fit database | Fit web | Check database | Check web |",
+        "|---|---:|---:|---:|---:|---:|",
+        *locations,
+        "",
+        f"We changed {count} entries per output row in four layers, {count * m.f.HIDDEN * 4:,} entries in total. The opposite edit reverses each change at the same location. The quiet edit uses the same number of changes at the control sites. We verified all scales, unedited tensors, exported code levels, file size and rollback.",
+        "",
+        "| Entries per row | Training loss at chosen sites |",
+        "|---:|---:|",
+        *(row(n, f"{mean(data['grid'][str(n)]['all']):.4f}") for n in codes.COUNTS),
+        "",
+        "Each score averages loss over complete verified teacher replies. Fit and Check use disjoint exhibits and puzzle families. The last five columns subdivide Check. Every token receives the correct preceding tokens. The autonomous trials below give no answer prefix.",
+        "",
+        "| File | Fit | Check | " + " | ".join(lessons.TASKS) + " |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *costs,
+        "",
+        *uncertainty(
+            data["losses"],
+            codes.CHOSEN,
+            {k: LABELS[k] for k in (codes.BASE, *m.LEVELS)},
+        ),
     ]
 
 
@@ -317,7 +424,7 @@ def reasoning():
                         len(target - v["groups"][domain]),
                     )
                 )
-            for leader in (joint.JOINT, m.BEST, lessons.SEQ):
+            for leader in (joint.JOINT, m.BEST, lessons.SEQ, codes.CHOSEN):
                 if k in ("teacher", leader) or leader not in results:
                     continue
                 compared.append(
@@ -457,6 +564,7 @@ def report():
         + projections()
         + interactions()
         + replies()
+        + levels()
         + reasoning()
         + tools()
     )
