@@ -174,7 +174,7 @@ def pair_counts(left, right):
 
 def paired_rows(scores):
     comparisons = []
-    comparisons.extend((f.PRIMARY[0], key) for key in f.PROTECTED)
+    comparisons.extend((f.PRIMARY[0], key) for key in (*f.PROTECTED, *f.DELTA))
     for kind, parent in (("intact", f.r.LIFT), ("cut", f.r.CUT)):
         primary, tail, control = f.arms(kind)
         comparisons.extend([(parent, primary), (tail, primary), (primary, control)])
@@ -257,6 +257,7 @@ def decisions(teacher, available):
         *f.r.FILES,
         *f.arms("intact"),
         *f.PROTECTED,
+        *f.DELTA,
         st.BASE,
         f.r.CUT,
         *f.arms("cut"),

@@ -257,6 +257,7 @@ def order_followups(early_layouts, trimmed):
     import verdict_fit
     import verdict_language
     import verdict_map
+    import work_delta
     import work_preserve
 
     def reserve(roles):
@@ -504,6 +505,11 @@ def order_followups(early_layouts, trimmed):
                     yield from state_tools.jobs("direct", gate_export.FILES)
                     yield work_preserve.job()
                     yield from state_tools.jobs("direct", work_preserve.FILES)
+                    yield work_delta.job()
+                    yield from state_tools.jobs("direct", work_delta.FILES)
+                    for key in work_delta.FILES:
+                        yield independent.pop("independent-direct-" + key)
+                    yield from layer_reserve.jobs(work_delta.FILES)
                     for key in gate_export.FILES:
                         yield independent.pop("independent-direct-" + key)
                     for key in work_preserve.FILES:
@@ -524,6 +530,7 @@ def order_followups(early_layouts, trimmed):
                     yield gate_trial.reference()
                     yield from protected_runs
             yield from lift_cards.jobs(work_preserve.FILES)
+            yield from lift_cards.jobs(work_delta.FILES)
             yield from layer_reserve.jobs(gate_export.FILES)
             yield from state_transfer.trials(gate_export.FILES)
             yield from layer_reserve.jobs(card_order_cut.FILES)

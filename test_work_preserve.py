@@ -75,3 +75,38 @@ class CalculationGuard(unittest.TestCase):
         )
         b["rows"][1]["uid"] = "other"
         self.assertRaises(ValueError, v.stopping_changes, a, b)
+
+    def test_repair_distinguishes_restored_wins_from_new_ones(self):
+        base = {1, 2, 3, 4, 5}
+        parent = {1, 3, 6}
+        edited = {1, 2, 4, 7}
+        teacher = {1, 2, 6, 7}
+        self.assertEqual(
+            v.repair_counts(base, parent, edited, teacher), (3, 2, 1, 1, 2, 1, 4)
+        )
+
+    def test_weight_difference_preserves_unseen_components(self):
+        import work_delta as delta
+
+        # The final coordinate is absent from both fits.
+        x = torch.eye(7)
+        tools, plain = x[:3], x[3:6]
+        a = torch.arange(14.0).reshape(2, -1)
+        b = torch.ones(4, 2)
+        guard = v.solve(a, tools, plain, False)
+        replay = v.solve(a, tools, plain, True)
+        args = ([(a, b)], [(guard, b)], [(replay, b)])
+        values = {}
+        for scale in (-1.0, 0.5, 1.0):
+            pairs, _ = delta.change(*args, scale)
+            values[scale] = pairs[0][0]
+            torch.testing.assert_close(values[scale][:, :3], a[:, :3])
+            torch.testing.assert_close(values[scale][:, -1], a[:, -1])
+            self.assertTrue(torch.equal(pairs[0][1], b))
+        torch.testing.assert_close((values[1.0] + values[-1.0]) / 2, a)
+        torch.testing.assert_close((values[1.0] + a) / 2, values[0.5])
+        self.assertLess((plain @ values[1.0].T).norm(), 0.03 * (plain @ a.T).norm())
+        self.assertRaises(ValueError, delta.change, *args, 0.0)
+        for k in delta.FILES:
+            self.assertIn(delta.DONE, next(st.jobs("direct", (k,))).requires)
+            self.assertIn(delta.DONE, next(z.jobs((k,))).requires)

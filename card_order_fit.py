@@ -34,7 +34,13 @@ PROTECTED = {
     "preserve-intact-start": "Intact, protect starts",
     "preserve-intact-replay": "Intact, replay update",
 }
-FILES = {**FITS, **RETURNED, **PROTECTED}
+DELTA = {
+    "delta-intact-full": "Intact, work difference",
+    "delta-intact-half": "Intact, half difference",
+    "delta-intact-reverse": "Intact, reversed difference",
+}
+FILES = {**FITS, **RETURNED, **PROTECTED, **DELTA}
+DELTA_RECEIPT = ROOT / "delta" / "complete.json"
 PROTECT_RECEIPT = ROOT / "protect" / "complete.json"
 PRIMARY = tuple(k for k in FITS if k.endswith("-mapped"))
 RETURN_RECEIPT = ROOT / "returned" / "complete.json"
@@ -61,6 +67,8 @@ def path(k):
 
 
 def receipt(k):
+    if k in DELTA:
+        return DELTA_RECEIPT
     if k in PROTECTED:
         return PROTECT_RECEIPT
     return RETURN_RECEIPT if k in RETURNED else marker(family(k))
@@ -365,6 +373,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in DELTA:
+        import work_delta
+
+        return work_delta.checked()[k]
     if k in PROTECTED:
         import work_preserve
 

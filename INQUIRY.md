@@ -13,6 +13,8 @@ In the [layer 21 experiment](INQUIRY.md#can-the-smaller-model-drive-the-wider-bl
 | [Which card is relevant?](INQUIRY.md#which-parts-of-the-evidence-decision-repeat-across-widths) | In the 1.71B model trained on worked steps, swapping layer 19 had a larger effect than swapping layer 23 in 12 of 12 new exhibit pairs. | This measures the preference for the next tool. The effect was much smaller at 2.69B. |
 | [What makes the arithmetic edit work?](INQUIRY.md#can-the-smaller-model-drive-the-wider-block-on-its-own) | The same input correction helped the wider block more in eight of eight groups across two sets of 400 questions. | Earlier digits were supplied. The exported edit tied the original at 13 of 800 unaided answers. |
 | [Does the student verify an intermediate result?](reports/cognition.md#which-correct-answers-follow-an-incorrect-subtotal) | After we changed the supplied subtotal, the 1.75B and 2.69B students often passed that exact error through to the answer. | This test changes the supplied work. It does not show how either model produces its own subtotal. |
+| [Does sorting help at three bits?](INQUIRY.md#does-the-sorting-result-survive-fresh-tests) | Sorting the selected nineteen layers preserved requests for missing evidence. On fresh records the student made 20 correct requests out of 24. Original order and two random layer selections made at most one each. | All four versions failed every pair requiring two calls. The teacher solved nine of twelve. |
+| [Does a larger activation effect predict a better edit?](INQUIRY.md#which-findings-have-repeated) | Across two training seeds, changing the wording during training improved decisions while the largest local effect weakened. In a [separate tool test](INQUIRY.md#do-the-best-activation-sites-give-the-best-edits) one random set of layers beat the selected set on strict completions on both catalogs. | The random set did worse on grounded answers on the second catalog. The ranking depends on which part of the task we score. |
 
 ## How much of the evidence decision fits in one direction?
 
@@ -124,7 +126,7 @@ The aligned, protected fit reduced the squared response of the adapter's input f
 | Align only | 19 | 3 | 19 | 3 | 7 | 0 |
 | Exchange targets | 17 | 9 | 17 | 8 | 8 | 0 |
 
-The transferred adapter gained nine correct answers and lost none when the relevant card moved last. The gain spanned eight of twelve exhibits. The unprotected alignment gained 16 answers across ten exhibits and lost none. Every edited file showed the same direction on the same questions. The intact student lost one answer. This is a sensitivity to the presentation of evidence shared by related adapters. We have yet to isolate the internal mechanism.
+The transferred adapter gained nine correct answers and lost none when the relevant card moved last. The gain spanned eight of twelve exhibits. The unprotected alignment gained 16 answers across ten exhibits and lost none. All five early edits showed the same direction on the same questions. The intact student lost one answer.
 
 **An unnecessary call can hide a correct verdict.** With the observation supplied but the relevant card missing, the unprotected alignment requested the correct card first on 24 of 24 questions without distractors and 21 of 24 with distractors. It then requested the already supplied measurement on 23 of those 24 and all 21 respectively. [Allowing redundant calls](reports/cognition.md#how-many-answers-were-right-despite-an-extra-call) reveals 13 and 14 correct grounded answers. None passed the stricter test requiring the correct answer and only necessary calls.
 
@@ -143,7 +145,9 @@ The same verified 120B actions trained the three variants of the intact 3.22B mo
 | Last only at selected layers | 22 | 13 | 17 | 39 | 36 | 20 |
 | Both orders at random layers | 31 | 29 | 18 | 48 | 45 | 23 |
 
-On the [independent catalog](reports/cognition.md#which-decisions-differ-between-order-refits-on-the-independent-catalog-at-24-tokens), the selected and random fits shared 32 strict completions. Each added seven and thirteen unique successes respectively. No fit solved all twelve variations of a single exhibit. The one random draw does not establish that random selection is better in general.
+On the [independent catalog](reports/cognition.md#which-decisions-differ-between-order-refits-on-the-independent-catalog-at-24-tokens), the selected and random fits shared 32 strict completions. The selected fit added seven unique successes and the random fit added thirteen. No fit solved all twelve variations of a single exhibit. The one random draw does not establish that random selection is better in general.
+
+**The improvement in tool use repeated across runtimes.** In the [CPU replay](reports/cognition.md#does-the-cpu-run-agree-with-the-gpu-run), the selected fit completed 20 of 72 decisions and the random fit completed 28. The random fit kept 26 of the 29 GPU successes. It answered exactly the same 18 reading questions correctly on CPU and GPU. These are reruns on the same questions. The [five-layout replay](reports/cognition.md#does-an-unrelated-card-trigger-a-redundant-lookup) also required the model to request a missing card. The random fit solved every layout for eight of 24 questions. The other two fits solved none across all five layouts.
 
 **The smaller file lost many of the original successes.** We [cut the trained models](reports/cognition.md#what-survives-if-we-cut-the-model-after-training) from 1,863,285,344 to 1,576,225,376 bytes each, including the adapter. For the random layer fit, 29 strict completions became 28. Only 18 of those successes were shared. Reading fell from 18 to seven. The smaller file kept 17 of the teacher's 27 strict completions and seven of its 18 reading successes. The selected fit went from 18 to 24 strict completions and shared just one success across widths. [Comparing individual questions](reports/cognition.md#which-decisions-differ-between-order-refits-on-the-changed-catalog) exposes the extent of the change.
 
@@ -156,8 +160,32 @@ On the [independent catalog](reports/cognition.md#which-decisions-differ-between
 | 120B teacher | 16 | 16 | 16 | 16 | 14 | 14 | 3 |
 | Intact | 16 | 14 | 15 | 12 | 0 | 1 | 3 |
 | Intact, both orders | 5 | 7 | 8 | 8 | 0 | 0 | 1 |
+| Intact, work difference | 11 | 9 | 15 | 10 | 0 | 1 | 3 |
 
 **The response shortened even on preserved answers.** Average length fell from 646 to 117 tokens. Of 136 individual answers the base got right, the edit retained 69 and lost 67. The edited reply was shorter in all 69 retained cases and 66 of the 67 losses. On 40 losses [both models ended their own work](reports/cognition.md#did-the-tool-update-end-reasoning-too-soon) before the controller intervened. Longer replies alone are an unreliable target for a repair.
+
+## Can the update stay quiet during calculations?
+
+On [64 other calculations](reports/cognition.md#can-the-tool-update-leave-calculations-alone), none of the five files chose to close its work at the start or after one or two thirds of the supplied calculation. Once the calculation was complete the unadapted model still never closed immediately. The selected tool adapter closed 54 times. This test fixes the preceding tokens. It cannot establish why free generation is shorter.
+
+We refitted the adapter to reproduce its response at 384 tool positions and suppress it at either 256 prompt endings or 256 positions throughout calculations. A replay control tried to preserve the response at both. All three fits reproduced the tool response on the fixed inputs with about 1.4% relative error. **All three lost every one of the 18 strict tool completions on the changed catalog.** The two protective fits closed zero completed calculations and replay closed 57. Replaying the adapter on a sample of its inputs misses something essential for execution.
+
+**Keeping the rest of the original adapter preserved much more tool use.** We [subtracted the replay fit from the work protection fit](ACTIVATIONS.md#can-we-retain-the-tool-policy-by-changing-only-the-work-component) and added just the difference to the original adapter. The two fits use identical tool targets. Their difference isolates the effect of changing the calculation targets, up to rounding. The full change was 19.1% of the original input factors' norm. Each file with its base still occupied 1,863,285,344 bytes.
+
+| Adapter change | Grounded /72 | Strict /72 | Teacher strict kept /27 | Reading /24 | Independent grounded /120 | Independent strict /120 | Independent reading /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Before | 31 | 18 | 12 | 17 | 53 | 39 | 20 |
+| Full | 34 | 17 | 13 | 17 | 46 | 35 | 22 |
+| Half | 36 | 19 | 14 | 17 | 51 | 38 | 20 |
+| Reversed | 23 | 19 | 9 | 17 | 53 | 42 | 23 |
+
+Grounded requires a correct answer with the correct sources. Strict also requires exactly the necessary tool calls in order. Teacher overlap covers the first catalog only.
+
+**The apparent advantage of the intended direction failed to repeat.** At half strength the edit retained all 31 grounded answers and added five on the [first catalog](reports/cognition.md#which-decisions-differ-between-order-refits-on-the-changed-catalog). Reversing the change lost 13 and added five. On the [independent catalog](reports/cognition.md#which-decisions-differ-between-order-refits-on-the-independent-catalog-at-24-tokens) both edits lost five of 53. The half change added three and the reverse added five. Both catalogs use the same underlying monthly observations, with different questions and evidence arrangements.
+
+**The full change recovered some unaided reasoning while costing tool completions.** On the same 224 individual questions, the original tool adapter reduced the intact student's score from 136 to 75. The repair raised it to 112. It restored 46 of the 67 lost answers, added four that both earlier versions missed and dropped 13 that the tool adapter had solved. The teacher got 45 of the restored answers and all 13 newly dropped ones right. Replies lengthened in all 46 recoveries and all 13 losses. The effect of extra time alone remains unresolved.
+
+On [paired questions and games](reports/cognition.md#did-the-repair-recover-the-same-reasoning-problems-the-tool-update-lost), the repair recovered 27 of the 37 lost pairs and seven of the twelve lost games. It also dropped eight pairs and two games the original tool adapter had won. The net change was **29 to 49 pairs and eight to 13 games**. The repaired file kept 47 of the teacher's 95 pairs and 13 of its 24 games. Its independent strict tool score fell from 39 to 35. This is a partial repair on an existing test set at unchanged size. It needs replication on fresh problems.
 
 ## Can we repair a prediction without supplying the right digit?
 

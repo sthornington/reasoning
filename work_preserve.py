@@ -325,6 +325,20 @@ def stopping_changes(base, edited):
     ]
 
 
+def repair_counts(base, parent, edited, teacher):
+    missed = base - parent
+    restored = edited & missed
+    return (
+        len(missed),
+        len(restored),
+        len(restored & teacher),
+        len(edited - parent - base),
+        len(parent - edited),
+        len((parent - edited) & teacher),
+        len(edited),
+    )
+
+
 def reasoning(stats):
     import layer_reserve as z
 
@@ -339,7 +353,7 @@ def reasoning(stats):
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     base = read(z.marker(z.t.INTACT))
-    for k in (*f.arms("intact"), f.r.LIFT, *FILES):
+    for k in (*f.arms("intact"), f.r.LIFT, *FILES, *f.DELTA):
         if k in stats:
             groups = stopping_changes(base, read(z.marker(k)))
             if sum(v[0] for v in groups) != 224:
@@ -348,6 +362,26 @@ def reasoning(stats):
                 ("Kept", "Lost", "Gained", "Neither"), groups, strict=True
             ):
                 lines.append(row(z.FILES[k], label, *values))
+    repairs = [k for k in (*FILES, *f.DELTA) if k in stats]
+    if repairs:
+        lines += [
+            "",
+            "### Did the repair recover the same reasoning problems the tool update lost?",
+            "",
+            "Compare each repair to the original adapter trained on both card orders at the selected layers. Missed counts wins of the intact base lost to that adapter. Restored counts those exact wins regained. New counts wins absent from both. Dropped counts successes of the original adapter lost after repair. The teacher columns count the corresponding subset also solved by the 120B model.",
+            "",
+            "| File | Test | Missed | Restored | Teacher among restored | New | Dropped | Teacher among dropped | Total |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for k in repairs:
+            for n, label in enumerate(("Pairs /112", "Games /24")):
+                counts = repair_counts(
+                    stats[z.t.INTACT][n],
+                    stats[PARENT][n],
+                    stats[k][n],
+                    stats["teacher"][n],
+                )
+                lines.append(row(z.FILES[k], label, *counts))
     return [*lines, ""]
 
 

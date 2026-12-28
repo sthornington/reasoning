@@ -5565,6 +5565,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, reverse signal | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 69.5 |
 | 1.71B, digit mean | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 286.5 |
 | Intact, both orders | 29 | 67 | 7 | 8 | 16 | 0 | 3,694.36 | 127.1 |
+| Intact, work difference | 49 | 48 | 3 | 13 | 11 | 0 | 3,694.36 | 360.5 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5594,6 +5595,7 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, reverse signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, digit mean | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | Intact, both orders | 5 | 7 | 8 | 8 | 0 | 0 | 1 |
+| Intact, work difference | 11 | 9 | 15 | 10 | 0 | 1 | 3 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5626,6 +5628,7 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B, reverse signal | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, digit mean | 0/47 | 1/34 | 14 | 0 |
 | Intact, both orders | 17/47 | 4/34 | 7 | 1 |
+| Intact, work difference | 32/47 | 4/34 | 3 | 2 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5659,6 +5662,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B, reverse signal | 18 | 68.8 | 155 | 13 | 56 | 0 |
 | 1.71B, digit mean | 25 | 320.0 | 90 | 85 | 49 | 51 |
 | Intact, both orders | 75 | 117.4 | 205 | 18 | 1 | 0 |
+| Intact, work difference | 112 | 372.0 | 162 | 62 | 0 | 1 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5678,6 +5682,8 @@ The files use the same 768-token policy with the same adapter active throughout,
 | Cut, random sites | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Intact, both orders | Pairs /112 | 29 | 28 | 67 | 37 | 5 | 0 |
 | Intact, both orders | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
+| Intact, work difference | Pairs /112 | 49 | 47 | 48 | 16 | 4 | 0 |
+| Intact, work difference | Games /24 | 13 | 13 | 11 | 7 | 0 | 0 |
 
 ### Did the tool update end reasoning too soon?
 
@@ -5689,6 +5695,19 @@ We paired individual answers from the intact base with each update on the same 2
 | Intact, both orders | Lost | 67 | 66 | 609 | 37 | 40 | 25 |
 | Intact, both orders | Gained | 6 | 6 | 746 | 17 | 2 | 4 |
 | Intact, both orders | Neither | 82 | 69 | 747 | 52.5 | 9 | 56 |
+| Intact, work difference | Kept | 105 | 98 | 562 | 183 | 66 | 32 |
+| Intact, work difference | Lost | 31 | 28 | 746 | 172 | 14 | 14 |
+| Intact, work difference | Gained | 7 | 6 | 746 | 229 | 3 | 2 |
+| Intact, work difference | Neither | 81 | 38 | 747 | 746 | 6 | 25 |
+
+### Did the repair recover the same reasoning problems the tool update lost?
+
+Compare each repair to the original adapter trained on both card orders at the selected layers. Missed counts wins of the intact base lost to that adapter. Restored counts those exact wins regained. New counts wins absent from both. Dropped counts successes of the original adapter lost after repair. The teacher columns count the corresponding subset also solved by the 120B model.
+
+| File | Test | Missed | Restored | Teacher among restored | New | Dropped | Teacher among dropped | Total |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Intact, work difference | Pairs /112 | 37 | 27 | 26 | 1 | 8 | 8 | 49 |
+| Intact, work difference | Games /24 | 12 | 7 | 7 | 0 | 2 | 2 | 13 |
 
 ## Can short calculations help after the first cut?
 
@@ -5781,6 +5800,12 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | Refit then cut, both orders | 66 | 24 | 5 | 11 | 19 | 0 | 3,411.53 | 7.84 |
 | Refit then cut, last only | 58 | 15 | 3 | 11 | 24 | 0 | 3,411.53 | 7.64 |
 | Refit then cut, both orders at random sites | 60 | 28 | 5 | 7 | 10 | 0 | 3,411.53 | 9.32 |
+| Intact, protect work | 0 | 0 | 0 | 17 | 27 | 0 | 3,694.36 | 7.58 |
+| Intact, protect starts | 0 | 0 | 0 | 16 | 27 | 0 | 3,694.36 | 7.55 |
+| Intact, replay update | 3 | 0 | 0 | 18 | 27 | 0 | 3,694.36 | 7.73 |
+| Intact, work difference | 47 | 17 | 5 | 17 | 14 | 0 | 3,694.36 | 10.26 |
+| Intact, half difference | 48 | 19 | 6 | 17 | 13 | 0 | 3,694.36 | 10.02 |
+| Intact, reversed difference | 40 | 19 | 1 | 17 | 18 | 0 | 3,694.36 | 9.30 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -5837,6 +5862,12 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | Refit then cut, both orders | 66 | 0 | 6 | 0 | 0 | 0 |
 | Refit then cut, last only | 58 | 0 | 14 | 0 | 0 | 0 |
 | Refit then cut, both orders at random sites | 60 | 0 | 12 | 0 | 0 | 0 |
+| Intact, protect work | 0 | 0 | 72 | 0 | 0 | 0 |
+| Intact, protect starts | 0 | 0 | 72 | 0 | 0 | 0 |
+| Intact, replay update | 3 | 0 | 66 | 3 | 0 | 0 |
+| Intact, work difference | 47 | 0 | 25 | 0 | 0 | 0 |
+| Intact, half difference | 48 | 0 | 24 | 0 | 0 | 0 |
+| Intact, reversed difference | 40 | 2 | 26 | 4 | 0 | 0 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -5921,6 +5952,12 @@ The 120B teacher starts correctly on 54 of 72 catalog questions, completes 27, a
 | Refit then cut, both orders | 66 / 50 | 24 / 8 | 11 / 11 |
 | Refit then cut, last only | 58 / 46 | 15 / 3 | 11 / 11 |
 | Refit then cut, both orders at random sites | 60 / 47 | 28 / 17 | 7 / 7 |
+| Intact, protect work | 0 / 0 | 0 / 0 | 17 / 11 |
+| Intact, protect starts | 0 / 0 | 0 / 0 | 16 / 10 |
+| Intact, replay update | 3 / 3 | 0 / 0 | 18 / 12 |
+| Intact, work difference | 47 / 35 | 17 / 13 | 17 / 17 |
+| Intact, half difference | 48 / 36 | 19 / 14 | 17 / 16 |
+| Intact, reversed difference | 40 / 29 | 19 / 9 | 17 / 16 |
 
 ### How many previous successes survive each tool edit?
 
@@ -5964,6 +6001,18 @@ Count all 72 autonomous decisions and the 24 reading controls separately. Recove
 | Refit then cut, last only | Reading | 11 | 11 | 7 | 6 | 1 | 0 |
 | Refit then cut, both orders at random sites | Tools | 28 | 17 | 10 | 0 | 17 | 11 |
 | Refit then cut, both orders at random sites | Reading | 7 | 7 | 11 | 9 | 0 | 0 |
+| Intact, protect work | Tools | 0 | 0 | 27 | 0 | 0 | 0 |
+| Intact, protect work | Reading | 17 | 11 | 7 | 5 | 0 | 6 |
+| Intact, protect starts | Tools | 0 | 0 | 27 | 0 | 0 | 0 |
+| Intact, protect starts | Reading | 16 | 10 | 8 | 6 | 0 | 6 |
+| Intact, replay update | Tools | 0 | 0 | 27 | 0 | 0 | 0 |
+| Intact, replay update | Reading | 18 | 12 | 6 | 4 | 0 | 6 |
+| Intact, work difference | Tools | 17 | 13 | 14 | 0 | 13 | 4 |
+| Intact, work difference | Reading | 17 | 17 | 1 | 0 | 1 | 0 |
+| Intact, half difference | Tools | 19 | 14 | 13 | 0 | 14 | 5 |
+| Intact, half difference | Reading | 17 | 16 | 2 | 1 | 1 | 1 |
+| Intact, reversed difference | Tools | 19 | 9 | 18 | 0 | 9 | 10 |
+| Intact, reversed difference | Reading | 17 | 16 | 2 | 0 | 0 | 1 |
 
 ### Does the CPU run agree with the GPU run?
 
@@ -5975,6 +6024,7 @@ The CPU check uses the same prompts and tools with four slots and eight threads.
 | Intact | 0 | 0 | 0 | 16 | 16 | 72 | 24 | 231.8 |
 | Intact, both orders | 46 | 20 | 12 | 15 | 15 | 68 | 22 | 349.1 |
 | Intact, last only | 23 | 13 | 7 | 16 | 16 | 66 | 23 | 317.9 |
+| Intact, both orders at random sites | 46 | 28 | 13 | 18 | 15 | 67 | 24 | 343.7 |
 
 The lifted adapter completed the same 7 catalog decisions on both devices. The teacher solved 5 of those. The update lost 9 of the same previously correct reading controls on both devices. These comparisons rerun the same evidence and questions.
 
@@ -6118,6 +6168,12 @@ These are standalone calls with the changed catalog, using 24 tokens per turn. G
 | Intact, both orders | 31 | 21 | 13 | 0 | 18 | 12 | 17 | 17 |
 | Intact, last only | 22 | 15 | 9 | 0 | 13 | 8 | 17 | 17 |
 | Intact, both orders at random sites | 31 | 21 | 2 | 0 | 29 | 13 | 18 | 15 |
+| Intact, protect work | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 11 |
+| Intact, protect starts | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 10 |
+| Intact, replay update | 1 | 1 | 1 | 0 | 0 | 0 | 18 | 12 |
+| Intact, work difference | 34 | 24 | 17 | 0 | 17 | 13 | 17 | 17 |
+| Intact, half difference | 36 | 26 | 17 | 0 | 19 | 14 | 17 | 16 |
+| Intact, reversed difference | 23 | 14 | 4 | 0 | 19 | 9 | 17 | 16 |
 | Cut | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 |
 | Mapped, protected | 37 | 29 | 13 | 0 | 24 | 18 | 5 | 5 |
 | Refit then cut, both orders | 24 | 19 | 0 | 0 | 24 | 8 | 11 | 11 |
@@ -6130,12 +6186,32 @@ Each entry counts successes unique to the left file, shared by both and unique t
 
 | Left | Right | Grounded | Strict | Reading |
 |---|---|---:|---:|---:|
+| Intact, both orders | Intact, protect work | 31 / 0 / 0 | 18 / 0 / 0 | 6 / 11 / 6 |
+| Intact, both orders | Intact, protect starts | 31 / 0 / 0 | 18 / 0 / 0 | 7 / 10 / 6 |
+| Intact, both orders | Intact, replay update | 30 / 1 / 0 | 18 / 0 / 0 | 5 / 12 / 6 |
+| Intact, both orders | Intact, work difference | 1 / 30 / 4 | 2 / 16 / 1 | 0 / 17 / 0 |
+| Intact, both orders | Intact, half difference | 0 / 31 / 5 | 1 / 17 / 2 | 1 / 16 / 1 |
+| Intact, both orders | Intact, reversed difference | 13 / 18 / 5 | 6 / 12 / 7 | 1 / 16 / 1 |
 | Intact, lifted | Intact, both orders | 2 / 17 / 14 | 1 / 8 / 10 | 1 / 7 / 10 |
 | Intact, last only | Intact, both orders | 2 / 20 / 11 | 2 / 11 / 7 | 0 / 17 / 0 |
 | Intact, both orders | Intact, both orders at random sites | 6 / 25 / 6 | 1 / 17 / 12 | 2 / 15 / 3 |
 | Intact, both orders | Refit then cut, both orders | 21 / 10 / 14 | 17 / 1 / 23 | 6 / 11 / 0 |
 | Intact, last only | Refit then cut, last only | 16 / 6 / 9 | 12 / 1 / 14 | 6 / 11 / 0 |
 | Intact, both orders at random sites | Refit then cut, both orders at random sites | 9 / 22 / 14 | 11 / 18 / 10 | 12 / 6 / 1 |
+
+### Can the tool update leave calculations alone?
+
+We [refitted the input factors](ACTIVATIONS.md#can-a-tool-adapter-leave-the-models-own-calculations-alone) to reproduce the tool update and protect either intermediate calculation positions or just prompt endings. Replay tries to preserve the update in both settings. Tool error gives the relative change in adapter output on its own training states. Work gives the relative size of the remaining output on fixed calculation states. Norm compares input-factor lengths. Ratios average across layers.
+
+The closing counts use 64 separate calculations at the beginning, after one and two thirds of the supplied work and after all of it. Each gap is the mean log odds of closing versus the next reference token at the three unfinished positions. A valid continuation can differ from the supplied one. The autonomous runs use no supplied work.
+
+| File | Tool error | Work | Norm | Close at start | One third | Two thirds | End | Gap at start | One third | Two thirds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact | – | – | – | 0 | 0 | 0 | 0 | -5.37 | -17.54 | -17.71 |
+| Intact, both orders | – | – | – | 0 | 0 | 0 | 54 | -13.68 | -18.59 | -14.74 |
+| Intact, protect work | 0.014 | 0.002 | 0.096 | 0 | 0 | 0 | 0 | -5.64 | -17.64 | -17.56 |
+| Intact, protect starts | 0.014 | 0.100 | 0.093 | 0 | 0 | 0 | 0 | -5.76 | -17.45 | -17.05 |
+| Intact, replay update | 0.013 | 0.999 | 0.205 | 0 | 0 | 0 | 57 | -11.32 | -16.63 | -12.74 |
 
 ## Where does the calculation first go wrong?
 
@@ -7163,6 +7239,12 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Intact, both orders | 64 | 53 | 39 | 14 | 20 | 0 | – | 12 | 3,694.36 | 12.86 |
 | Intact, last only | 50 | 39 | 36 | 13 | 20 | 0 | – | 11 | 3,694.36 | 11.14 |
 | Intact, both orders at random sites | 51 | 48 | 45 | 20 | 23 | 0 | – | 9 | 3,694.36 | 11.04 |
+| Intact, work difference | 59 | 46 | 35 | 14 | 22 | 0 | – | 13 | 3,694.36 | 12.06 |
+| Intact, half difference | 60 | 51 | 38 | 15 | 20 | 0 | – | 10 | 3,694.36 | 11.98 |
+| Intact, reversed difference | 68 | 53 | 42 | 17 | 23 | 0 | – | 12 | 3,694.36 | 12.55 |
+| 1.71B, rank nine control | 23 | 9 | 9 | 0 | 10 | 0 | – | 31 | 2,917.04 | 5.89 |
+| 1.71B, remove match | 24 | 10 | 10 | 0 | 9 | 0 | – | 30 | 2,917.04 | 5.62 |
+| 1.71B, remove sign control | 24 | 10 | 10 | 0 | 10 | 0 | – | 30 | 2,917.04 | 5.65 |
 
 Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.
 
@@ -7179,6 +7261,12 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Intact, both orders | 0 | 8 | 0 | 19 | 12 | 20 |
 | Intact, last only | 0 | 3 | 0 | 20 | 13 | 20 |
 | Intact, both orders at random sites | 0 | 1 | 3 | 21 | 20 | 23 |
+| Intact, work difference | 0 | 5 | 0 | 16 | 14 | 22 |
+| Intact, half difference | 0 | 5 | 0 | 18 | 15 | 20 |
+| Intact, reversed difference | 0 | 10 | 0 | 20 | 12 | 23 |
+| 1.71B, rank nine control | 0 | 0 | 0 | 9 | 0 | 10 |
+| 1.71B, remove match | 0 | 0 | 0 | 10 | 0 | 9 |
+| 1.71B, remove sign control | 0 | 0 | 0 | 10 | 0 | 10 |
 
 ### Which exhibit pairs improved at 24 tokens?
 
@@ -7196,6 +7284,12 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Intact, both orders | 5 / 0 / 1 | 2 / 2 / 2 | 0 / 0 / 6 |
 | Intact, last only | 5 / 0 / 1 | 3 / 1 / 2 | 0 / 0 / 6 |
 | Intact, both orders at random sites | 4 / 1 / 1 | 0 / 2 / 4 | 0 / 0 / 6 |
+| Intact, work difference | 6 / 0 / 0 | 1 / 4 / 1 | 0 / 0 / 6 |
+| Intact, half difference | 5 / 0 / 1 | 2 / 1 / 3 | 0 / 0 / 6 |
+| Intact, reversed difference | 5 / 0 / 1 | 1 / 2 / 3 | 0 / 0 / 6 |
+| 1.71B, rank nine control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
+| 1.71B, remove match | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
+| 1.71B, remove sign control | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 3 / 0 |
 
 ### Which decisions differ between order refits on the independent catalog at 24 tokens?
 
@@ -7203,6 +7297,9 @@ Each entry counts successes unique to the left file, shared by both and unique t
 
 | Left | Right | Grounded | Strict | Reading |
 |---|---|---:|---:|---:|
+| Intact, both orders | Intact, work difference | 12 / 41 / 5 | 7 / 32 / 3 | 0 / 20 / 2 |
+| Intact, both orders | Intact, half difference | 5 / 48 / 3 | 4 / 35 / 3 | 0 / 20 / 0 |
+| Intact, both orders | Intact, reversed difference | 5 / 48 / 5 | 2 / 37 / 5 | 0 / 20 / 3 |
 | Intact, lifted | Intact, both orders | 4 / 33 / 20 | 4 / 29 / 10 | 3 / 9 / 11 |
 | Intact, last only | Intact, both orders | 1 / 38 / 15 | 2 / 34 / 5 | 0 / 20 / 0 |
 | Intact, both orders | Intact, both orders at random sites | 14 / 39 / 9 | 7 / 32 / 13 | 0 / 20 / 3 |
