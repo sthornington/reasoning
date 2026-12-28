@@ -2,6 +2,7 @@
 
 import itertools
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -76,6 +77,24 @@ class ChannelInteractions(unittest.TestCase):
                 if mode != "direct":
                     self.assertIn(job.marker.with_name("direct.json"), job.requires)
 
+    def test_control_precision_is_local_to_the_replay(self):
+        original = torch.get_float32_matmul_precision()
+        try:
+            torch.set_float32_matmul_precision("highest")
+            with patch.object(
+                j.d, "local_losses", side_effect=torch.get_float32_matmul_precision
+            ):
+                self.assertEqual(wide.prior_local(), "high")
+            self.assertEqual(torch.get_float32_matmul_precision(), "highest")
+            with (
+                patch.object(j.d, "local_losses", side_effect=ValueError("control")),
+                self.assertRaisesRegex(ValueError, "control"),
+            ):
+                wide.prior_local()
+            self.assertEqual(torch.get_float32_matmul_precision(), "highest")
+        finally:
+            torch.set_float32_matmul_precision(original)
+
     def test_wide_reference_is_never_a_new_destination(self):
         plan = list(campaign.plan())
         paths = wide.paths()
@@ -98,7 +117,7 @@ class ChannelInteractions(unittest.TestCase):
         teacher = live.fresh.marker("teacher")
         markers = [job.marker for job in jobs]
         trials = list(live.jobs("fresh", j.m.ALL))
-        self.assertEqual(len(trials), 26)
+        self.assertEqual(len(trials), 29)
         self.assertEqual(
             {trial.marker for trial in trials},
             {live.marker(key, "fresh") for key in j.m.ALL},

@@ -9,7 +9,7 @@ from skills_probe import digest
 from width_study import read
 
 m, e = w.m, w.e
-ALL = (*w.FREE, *m.GAIN)
+ALL = (*w.FREE, *m.GAIN, *m.ROUTES)
 
 
 def marker(k):
@@ -66,11 +66,28 @@ def score(rows):
     ]
 
 
-def checked(k):
+def openings(group, replies):
+    """Separate a competing database call from an incorrect web argument."""
+    count(group, replies)
+    counts = [[0] * 5 for _ in range(2)]
+    for i, (text, _, done) in enumerate(replies[: e.QUADS * 4]):
+        label = text.split(maxsplit=1)[0] if done and text.strip() else ""
+        kind = {"FACT": 0, "WEB": 1, "YES": 2, "NO": 3}.get(label, 4)
+        counts[int(i % 4 in (1, 2))][kind] += 1
+    return counts
+
+
+def checked(k, *, include_openings=False):
     doc = read(marker(k))
     if doc["config"] != config(k) or digest(doc["rows"]) != doc["digest"]:
         raise ValueError("Changed free generations")
-    return score(doc["rows"])
+    result = score(doc["rows"])
+    if include_openings:
+        for i, group in enumerate(e.examples()):
+            result[i]["openings"] = openings(
+                group, doc["rows"][i * e.COUNT : (i + 1) * e.COUNT]
+            )
+    return result
 
 
 def run(k):

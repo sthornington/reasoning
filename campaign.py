@@ -250,6 +250,7 @@ def order_followups(early_layouts, trimmed):
     import exchange_answers
     import fresh_rank
     import function_order
+    import gain_routes
     import gate_boundary
     import gate_direction
     import gate_exchange
@@ -1299,11 +1300,15 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "direct", capacity_mix.GAIN
                                             )
-                                            yield from evidence_match_live.jobs()
                                             yield channel_wide.job()
                                             yield from capacity_live.jobs(
                                                 "direct", capacity_mix.WIDE_JOINT
                                             )
+                                            yield gain_routes.job()
+                                            yield from capacity_live.jobs(
+                                                "direct", capacity_mix.ROUTES
+                                            )
+                                            yield from evidence_match_live.jobs()
                                             yield from capacity_native.jobs()
                                             individual = fresh_rank.marker(
                                                 capacity_cross.HI
@@ -1324,6 +1329,9 @@ def order_followups(early_layouts, trimmed):
                                             )
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.GAIN
+                                            )
+                                            yield from capacity_live.jobs(
+                                                "fresh", capacity_mix.ROUTES
                                             )
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.LESSON
@@ -1350,6 +1358,9 @@ def order_followups(early_layouts, trimmed):
                                     yield from capacity_live.jobs(
                                         "repeat", capacity_mix.GAIN
                                     )
+                                    yield from capacity_live.jobs(
+                                        "repeat", capacity_mix.ROUTES
+                                    )
                                     yield from layer_reserve.jobs(early_rules[3:])
                                     yield from capacity_live.jobs(
                                         "main", capacity_mix.UNIFORM
@@ -1368,6 +1379,9 @@ def order_followups(early_layouts, trimmed):
                                     )
                                     yield from capacity_live.jobs(
                                         "main", capacity_mix.GAIN
+                                    )
+                                    yield from capacity_live.jobs(
+                                        "main", capacity_mix.ROUTES
                                     )
                                     yield from capacity_live.jobs(
                                         "main", capacity_mix.WIDE_JOINT

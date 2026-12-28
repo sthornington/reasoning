@@ -14,6 +14,7 @@ import channel_wide as wide
 import evidence_gain as eg
 import evidence_match_report
 import evidence_weight as ew
+import gain_routes as routes
 import reconstruction_report as rec
 from followups import row
 
@@ -28,6 +29,15 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    routes.TARGET: (
+        routes.PARENT,
+        routes.COMMON,
+        routes.SHUFFLED,
+        ew.SOURCE,
+        codes.BASE,
+    ),
+    routes.COMMON: (routes.PARENT, ew.SOURCE),
+    routes.SHUFFLED: (routes.PARENT, ew.SOURCE),
     wide.JOINT: (cross.HI, wide.SIGN, c.z.t.INTACT),
     wide.SIGN: (cross.HI,),
     eg.TARGET: (eg.PARENT, eg.COMMON, eg.SHUFFLED, ew.SOURCE, codes.BASE),
@@ -861,6 +871,7 @@ def reasoning():
                 eg.TARGET,
                 eg.COMMON,
                 wide.JOINT,
+                routes.TARGET,
             ):
                 if k in ("teacher", leader) or leader not in results:
                     continue
@@ -873,6 +884,7 @@ def reasoning():
                         eg.TARGET,
                         eg.COMMON,
                         wide.JOINT,
+                        routes.TARGET,
                     )
                     and k not in CONTROLS[leader]
                 ):
@@ -1047,7 +1059,14 @@ def tools():
             required = {q["condition"]: q["need"] for q in panel}
             if key == "second":
                 histories = [("teacher", target, log["rows"])]
-                for trial in (codes.BASE, *m.LEVELS, *m.PREFIX, *m.MATCH, *m.GAIN):
+                for trial in (
+                    codes.BASE,
+                    *m.LEVELS,
+                    *m.PREFIX,
+                    *m.MATCH,
+                    *m.GAIN,
+                    *m.ROUTES,
+                ):
                     if trial in deployments:
                         scores, doc = deployments[trial]
                         events = doc[key]["rows"]
@@ -1110,6 +1129,7 @@ def tools():
                     *m.PREFIX,
                     *m.MATCH,
                     *m.GAIN,
+                    *m.ROUTES,
                 ):
                     paired.append(
                         row(

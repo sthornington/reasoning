@@ -29,7 +29,11 @@ def marker(k, task):
 def config(k, task):
     """Share ancestor verification within one check and repeat it after inference."""
     marker(k, task)
-    if k in m.WIDE_JOINT:
+    if k in m.ROUTES:
+        import gain_routes
+
+        info = gain_routes.checked()["files"][k]
+    elif k in m.WIDE_JOINT:
         import channel_wide
 
         info = channel_wide.file(k)
@@ -209,6 +213,10 @@ def jobs(task, files=m.FILES):
 
     for k in files:
         source = m.DONE
+        if k in m.ROUTES:
+            import gain_routes
+
+            source = gain_routes.DONE
         if k in m.WIDE_JOINT:
             import channel_wide
 

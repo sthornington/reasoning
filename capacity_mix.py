@@ -61,7 +61,13 @@ WIDE_JOINT = {
     "wide-joint": "Joint 2.69B",
     "wide-sign": "Scrambled 2.69B",
 }
+ROUTES = {
+    "route-specific": "Card conditional",
+    "route-common": "Card common",
+    "route-shuffled": "Card shuffled",
+}
 ALL = {
+    **ROUTES,
     **FILES,
     **RAW,
     **UNIFORM,

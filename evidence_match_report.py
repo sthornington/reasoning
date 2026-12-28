@@ -6,6 +6,7 @@ import evidence_gain as gain
 import evidence_match as e
 import evidence_match_live as live
 import evidence_weight as w
+import gain_routes as routes
 from followups import row
 
 
@@ -97,11 +98,39 @@ def gains(data):
     ]
 
 
-def responses():
+def routed(data):
     rows = []
+    for k in (routes.PARENT, *w.m.ROUTES):
+        count, size = data["edits"].get(k, (0, 0))
+        for label, side in zip(("Fit", "Check"), data["results"][k], strict=True):
+            rows.append(
+                row(w.m.ALL[k], label, count, f"{size:.2%}", *routes.scores(side))
+            )
+    return [
+        "### Does the model choose the right tool when all tokens compete?",
+        "",
+        "We [included the database request](ACTIVATIONS.md#does-accounting-for-the-database-request-close-the-first-action-gap) in the last normalization fit, starting from Common gain. Card conditional suppresses a database call when the requested card is already present and encourages it when missing. Card common uses one mean change. Card shuffled reassigns the changes at random.",
+        "",
+        "The winning first token competes against the full vocabulary in the reconstructed model. Verdict counts either YES or NO on matching records, even when the polarity is wrong. Four requires all four action types to be right within one display and comparison direction. Missing requires a database opening and Stop requires a verdict after a correct retrieval. Other counts winners outside the four opening classes on the 72 tool prompts. Only the free responses and independent trials below check complete commands.",
+        "",
+        "| File | Group | Gains changed | RMS | Verdict /24 | Web /24 | Four /12 | Missing /12 | Stop /12 | Other /72 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def responses():
+    rows, actions = [], []
     for k in live.ALL:
         if live.marker(k).exists():
-            for label, v in zip(("Fit", "Check"), live.checked(k), strict=True):
+            for label, v in zip(
+                ("Fit", "Check"), live.checked(k, include_openings=True), strict=True
+            ):
+                for tag, counts in zip(
+                    ("Match", "Mismatch"), v["openings"], strict=True
+                ):
+                    actions.append(row(w.m.ALL[k], label, tag, *counts))
                 rows.append(
                     row(
                         w.m.ALL[k],
@@ -124,6 +153,12 @@ def responses():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        "These counts use the first complete word of each generated reply. The database request competes with the web request and both verdicts. Other includes unfinished responses and unrecognized openings. The command argument can still be wrong.",
+        "",
+        "| File | Group | Record | FACT | WEB | YES | NO | Other |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+        *actions,
+        "",
     ]
 
 
@@ -145,5 +180,6 @@ def report():
         "",
         *(edits(w.checked()) if w.DONE.exists() else []),
         *(gains(gain.checked()) if gain.DONE.exists() else []),
+        *(routed(routes.checked()) if routes.DONE.exists() else []),
         *responses(),
     ]

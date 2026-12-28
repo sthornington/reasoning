@@ -84,6 +84,13 @@ def fit(hidden, head):
     rhs = design.new_zeros((len(design), 3))
     rhs[:N] = torch.stack([change, change.new_full((N,), shift), change[perm]], 1)
     rhs[60:72] = (-MARGIN - gaps[60:72]).clamp(max=0)[:, None]
+    scaled = solve(design, rhs)
+    return dict(zip((TARGET, COMMON, SHUFFLED), scaled.T, strict=True)), shift
+
+
+def solve(design, rhs):
+    import torch
+
     gram = design @ design.T
     ridge = RIDGE * gram.diagonal().mean()
     if not ridge > 0:
@@ -93,7 +100,7 @@ def fit(hidden, head):
     scaled = raw / (raw.square().mean(0).sqrt() / LIMIT).clamp(min=1)
     if not torch.isfinite(scaled).all():
         raise ValueError("Nonfinite gain change")
-    return dict(zip((TARGET, COMMON, SHUFFLED), scaled.T, strict=True)), shift
+    return scaled
 
 
 def norm_tensor(reader):
@@ -103,15 +110,15 @@ def norm_tensor(reader):
     return v
 
 
-def export(gg, parent, k, values):
+def export(gg, parent, k, values, *, source=PARENT):
     import numpy as np
     import torch
 
-    if k not in m.GAIN:
+    if k not in (m.GAIN if source == PARENT else m.ROUTES if source == COMMON else {}):
         raise ValueError("Unexpected destination")
     path = m.path(k)
     tmp = path.with_suffix(".partial")
-    shutil.copyfile(m.path(PARENT), tmp)
+    shutil.copyfile(m.path(source), tmp)
     v = norm_tensor(parent)
     a = v.data_offset
     b = a + v.data.nbytes

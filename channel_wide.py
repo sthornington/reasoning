@@ -32,6 +32,7 @@ def config():
         "bytes": control["bytes"],
         "parameters": control["parameters"],
         "prior": digest(previous),
+        "local_precision": ["highest", "high"],
         "control": control["sha256"],
     }
 
@@ -40,23 +41,31 @@ def paths():
     return {j.BASE: j.t.path(cross.HI), j.JOINT: m.path(JOINT), j.SIGN: m.path(SIGN)}
 
 
+def prior_local(*args):
+    """Replay the old report with its original matrix precision, on the same tensors."""
+    import torch
+
+    current = torch.get_float32_matmul_precision()
+    if current != "highest":
+        raise ValueError("Channel selection precision changed")
+    try:
+        torch.set_float32_matmul_precision("high")
+        return j.d.local_losses(*args)
+    finally:
+        torch.set_float32_matmul_precision(current)
+
+
 def validate(data, cfg):
     j.validate(data, cfg, paths=paths())
     original = j.d.checked(cross.HI)
     actual = data["files"][j.BASE]
-    if any(
-        actual[k] != original[k]
-        for k in (
-            "sha256",
-            "indices",
-            "parameters",
-            "bytes",
-            "losses",
-            "unpacked",
-            "local",
+    for key in ("sha256", "indices", "parameters", "bytes", "losses", "unpacked"):
+        if actual[key] != original[key]:
+            raise ValueError("Wider control did not reproduce " + key)
+    if actual["prior_local"] != original["local"]:
+        raise ValueError(
+            "Wider control did not reproduce the original local calculation"
         )
-    ):
-        raise ValueError("The wider individual cut did not reproduce")
 
 
 def checked():
@@ -103,7 +112,9 @@ def run():
     with TemporaryDirectory(dir=m.ROOT) as folder:
         destinations = {**files, j.BASE: Path(folder) / "individual.gguf"}
         with torch.no_grad(), card_focus.deployed(j.b.SOURCE) as (engine, gg):
-            data = j.deploy(engine, gg, cfg, destinations=destinations)
+            data = j.deploy(
+                engine, gg, cfg, destinations=destinations, control_check=prior_local
+            )
         if m.checksum(destinations[j.BASE]) != cfg["control"]:
             raise ValueError("Wider control bytes differ")
     if (

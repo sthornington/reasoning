@@ -158,7 +158,7 @@ def select(engine, original, cfg):
     return {k: torch.stack(v) for k, v in indices.items()}, checks
 
 
-def deploy(engine, gg, cfg, *, destinations=None):
+def deploy(engine, gg, cfg, *, destinations=None, control_check=None):
     import channel_deploy
 
     if destinations is None:
@@ -195,6 +195,8 @@ def deploy(engine, gg, cfg, *, destinations=None):
             "losses": after,
             "local": d.local_losses(held, original, keep, edit, decoded),
         }
+        if k == BASE and control_check is not None:
+            files[k]["prior_local"] = control_check(held, original, keep, edit, decoded)
         print("Verified", k, x.error({"energy": energy}, after), flush=True)
         del edit, decoded
     return {"files": files, "energy": energy}
