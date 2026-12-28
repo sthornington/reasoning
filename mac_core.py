@@ -19,6 +19,16 @@ def render(system, question):
     return f"<s>[SYSTEM_PROMPT]{system}[/SYSTEM_PROMPT][INST]{question}[/INST][THINK][/THINK]Response:"
 
 
+def verify_adapter(client, adapter):
+    active = client.request("/lora-adapters")
+    if (
+        len(active) != 1
+        or active[0]["scale"] != 1
+        or not Path(active[0]["path"]).samefile(adapter)
+    ):
+        raise ValueError("Inactive LoRA")
+
+
 class Endpoint:
     def __init__(self, port):
         self.url = f"http://127.0.0.1:{port}"

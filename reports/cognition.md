@@ -5537,19 +5537,31 @@ Stored parameters include the padding column counts across all three projections
 
 ## Which layer allocations retain reasoning with time to deliberate?
 
-Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. GPU buffers and batched seconds are reported separately.
+Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. [LoRA runs](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) use the stock cut and include the adapter in GPU buffers. Batched seconds exclude model startup.
 
 | File | Pairs /112 | Teacher pairs lost | Cut pairs lost | Games /24 | Teacher games lost | Cut games lost | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 95 | 0 | 0 | 24 | 0 | 0 | – | 1044.0 |
 | Intact | 61 | 36 | 2 | 20 | 4 | 0 | 3,689.79 | 365.8 |
 | Cut | 14 | 81 | 0 | 0 | 24 | 0 | 3,407.87 | 348.6 |
+| Move, high | 15 | 80 | 11 | 0 | 24 | 0 | 3,416.94 | 344.5 |
 
 | File | Arithmetic /16 | Ordering /16 | Coordinates /16 | Corrections /16 | Logic /16 | Riddles /16 | Grid rule /16 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 16 | 16 | 16 | 16 | 14 | 14 | 3 |
 | Intact | 16 | 14 | 15 | 12 | 0 | 1 | 3 |
 | Cut | 3 | 0 | 6 | 3 | 0 | 0 | 2 |
+| Move, high | 0 | 1 | 9 | 5 | 0 | 0 | 0 |
+
+### Which teacher successes did each edit recover?
+
+For pairs the cut missed, Restored counts teacher wins the intact student also solved. Beyond intact counts teacher wins both students missed. Lost counts pairs that both the teacher and the cut solved but the edit missed. Other gains count pairs the teacher and the cut both missed. All results are on the same development set.
+
+| File | Restored | Beyond intact | Lost | Other gains |
+|---|---:|---:|---:|---:|
+| Intact | 47/47 | 0/34 | 2 | 2 |
+| Cut | 0/47 | 0/34 | 0 | 0 |
+| Move, high | 10/47 | 2/34 | 11 | 0 |
 
 ### Did the student finish thinking before the deadline?
 
@@ -5560,6 +5572,7 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 120B teacher | 196 | 389.6 | – | – | – | 26 |
 | Intact | 136 | 646.0 | 92 | 132 | 0 | 1 |
 | Cut | 51 | 692.6 | 28 | 192 | 4 | 4 |
+| Move, high | 51 | 721.3 | 19 | 204 | 1 | 7 |
 
 ## Do the exported files recognize missing evidence?
 

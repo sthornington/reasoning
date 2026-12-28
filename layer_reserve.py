@@ -2,6 +2,7 @@
 
 import argparse
 
+import layer_lora as lora
 import layer_trial as t
 import live_reserve as live
 from width_study import read
@@ -16,23 +17,48 @@ ARMS = (
     "add-random",
     "add-low",
 )
+ADAPTERS = {
+    "lora-full": "LoRA, all",
+    "lora-scrambled": "LoRA, shuffled outputs",
+    "lora-high": "LoRA, high",
+    "lora-random": "LoRA, random",
+    "lora-low": "LoRA, low",
+}
 FILES = {
     "teacher": "120B teacher",
     t.INTACT: "Intact",
     t.BASE: "Cut",
     **{k: t.FILES[k] for k in ARMS},
+    **ADAPTERS,
 }
 
 
 def marker(k):
     if k not in FILES:
         raise ValueError("Unknown allocation")
+    if k in ADAPTERS:
+        return lora.ROOT / k.removeprefix("lora-") / "reserve.json"
     if k not in ARMS:
         return live.path(k, "ordinary" if k == "teacher" else MODE)
     return t.a.ROOT / k / "reserve.json"
 
 
+def adapter_info(k):
+    if k not in ADAPTERS:
+        raise ValueError("Unknown adapter")
+    name = k.removeprefix("lora-")
+    if name == "scrambled":
+        return lora.r.path(name), lora.r.checked()[name]
+    return lora.path(name), lora.checked()[name]
+
+
 def spec(k):
+    if k in ADAPTERS:
+        return {
+            **live.spec(t.BASE, MODE),
+            "role": k,
+            "adapter": adapter_info(k)[1]["sha256"],
+        }
     if k not in ARMS:
         return live.spec(k, "ordinary" if k == "teacher" else MODE)
     return {
@@ -57,10 +83,16 @@ def checked(k):
     )
 
 
-def jobs():
+def jobs(arms=ARMS):
     from campaign import Work
 
-    for k in ARMS:
+    for k in arms:
+        if k not in ARMS and k not in ADAPTERS:
+            raise ValueError("Not an intervention")
+        if k in ADAPTERS:
+            required = (lora.DONE, lora.r.DONE, lora.marker("cut"))
+        else:
+            required = (t.marker(k),)
         yield Work(
             "layer-reserve-" + k,
             marker(k),
@@ -74,7 +106,7 @@ def jobs():
                 k,
             ),
             (
-                t.marker(k),
+                *required,
                 marker(t.BASE),
                 marker(t.INTACT),
                 marker("teacher"),
@@ -109,6 +141,20 @@ def completion(data):
     ]
 
 
+def transitions(teacher, intact, cut, edited):
+    # Partition the teacher's wins that the baseline missed by whether
+    # the intact student could already solve them before the cut.
+    missing = teacher - cut
+    common = missing & intact
+    beyond = missing - intact
+    return [
+        f"{len(common & edited)}/{len(common)}",
+        f"{len(beyond & edited)}/{len(beyond)}",
+        len((teacher & cut) - edited),
+        len(edited - teacher - cut),
+    ]
+
+
 def report():
     from followups import row
     from reasoning_guard_report import TITLES
@@ -121,7 +167,7 @@ def report():
     lines = [
         "## Which layer allocations retain reasoning with time to deliberate?",
         "",
-        "Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. GPU buffers and batched seconds are reported separately.",
+        "Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) for all students. The teacher ends its own reasoning. The students reserve space for an answer. Each pair requires both solutions. Lost counts earlier successes lost against each reference. The runs cover the same 112 pairs and 24 interactive games. The runtime changes with the variable widths. [LoRA runs](ACTIVATIONS.md#can-a-four-layer-lora-substitute-for-a-full-restoration) use the stock cut and include the adapter in GPU buffers. Batched seconds exclude model startup.",
         "",
         "| File | Pairs /112 | Teacher pairs lost | Cut pairs lost | Games /24 | Teacher games lost | Cut games lost | GPU MiB | Seconds |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -152,6 +198,21 @@ def report():
     lines.extend(
         [
             "",
+            "### Which teacher successes did each edit recover?",
+            "",
+            "For pairs the cut missed, Restored counts teacher wins the intact student also solved. Beyond intact counts teacher wins both students missed. Lost counts pairs that both the teacher and the cut solved but the edit missed. Other gains count pairs the teacher and the cut both missed. All results are on the same development set.",
+            "",
+            "| File | Restored | Beyond intact | Lost | Other gains |",
+            "|---|---:|---:|---:|---:|",
+        ]
+    )
+    for k, (pairs, _, _, _, _) in stats.items():
+        if k != "teacher":
+            counts = transitions(teacher[0], stats[t.INTACT][0], cut[0], pairs)
+            lines.append(row(FILES[k], *counts))
+    lines.extend(
+        [
+            "",
             "### Did the student finish thinking before the deadline?",
             "",
             "The 224 individual replies exclude game turns. Tokens include the controller's inserted answer boundary. Closed means the student emitted its own closing marker. Limit means it had used 741 tokens without closing. Early means it had already emitted an end token instead. In the latter two cases the controller supplied a closing marker and answer prefix, leaving up to 24 tokens for the final response. Unfinished counts missing or incomplete final replies across all paths. The teacher uses a separate native stopping policy.",
@@ -165,11 +226,23 @@ def report():
     return [*lines, ""]
 
 
+def run(k):
+    file = marker(k)
+    file.parent.mkdir(exist_ok=True, parents=True)
+    if k in ADAPTERS:
+        live.run_plan(
+            file, spec(k), model_path=lora.b.path(t.BASE), adapter=adapter_info(k)[0]
+        )
+    elif k in ARMS:
+        live.run_plan(
+            file, spec(k), model_path=t.a.path(k), executable=t.runtime.SERVER
+        )
+    else:
+        raise ValueError("Not an intervention")
+    checked(k)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("key", choices=ARMS)
-    k = parser.parse_args().key
-    live.run_plan(
-        marker(k), spec(k), model_path=t.a.path(k), executable=t.runtime.SERVER
-    )
-    checked(k)
+    parser.add_argument("key", choices=(*ARMS, *ADAPTERS))
+    run(parser.parse_args().key)

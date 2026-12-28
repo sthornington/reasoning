@@ -253,6 +253,8 @@ The pinned Mistral loader uses one feed-forward width to construct every layer. 
 
 `campaign.py` schedules the original activation intervention, exports, standalone checks and longer runs in dependency order. `./run-block-cut --allocation uniform` verifies that encoding all widths explicitly leaves the tensor payload identical. The remaining allocation keys come from `layer_allocation.ARMS`. For the four-layer adapter study, `./run-block-cut --layer-lora build` selects unchanged factors from the full rank-eight adapter using the saved intervention ranking. Both types of export stay under `.local`.
 
+For the [768-token comparison](reports/cognition.md#which-layer-allocations-retain-reasoning-with-time-to-deliberate), the campaign runs `layer_reserve.py` with each physical edit and each adapter from `layer_reserve.ADAPTERS`. Adapter runs use the original cut and the stock runtime. Each checks the active adapter before and after generation, accounts for its GPU memory and reuses the same problem pairs and games as the physical edits.
+
 ## Teacher comparisons and harder checks
 
 The [aggregate table](reports/transfer.md) includes two separate comparisons. The first fits a student to its own answers, the 120B answers and synthetic answer keys on 1,536 prompts. The second uses the 1,534 prompts where the 14B teacher also produced a complete answer. Run `./run-transfer` before `./teacher-pair`. The second command evaluates the additional students in memory. Then run the following after both GGUF exports exist.

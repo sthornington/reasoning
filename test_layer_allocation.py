@@ -7,6 +7,27 @@ import layer_trial as t
 
 
 class LayerAllocation(unittest.TestCase):
+    def test_recovery_is_paired(self):
+        self.assertEqual(
+            reserve.transitions(set("abcde"), set("abcf"), set("af"), set("bdeg")),
+            ["1/2", "2/2", 1, 1],
+        )
+
+    def test_deliberating_adapter_pairs(self):
+        jobs = list(reserve.jobs(reserve.ADAPTERS))
+        self.assertEqual(len({j.marker for j in jobs}), 5)
+        existing = {j.marker for j in reserve.lora.jobs()} | {
+            j.marker for j in reserve.jobs()
+        }
+        for k, job in zip(reserve.ADAPTERS, jobs, strict=True):
+            self.assertEqual(job.marker, reserve.marker(k))
+            self.assertNotIn(job.marker, existing)
+            self.assertIn(reserve.lora.DONE, job.requires)
+            self.assertIn(reserve.marker(t.BASE), job.requires)
+            self.assertIn(reserve.marker("teacher"), job.requires)
+            self.assertIn(reserve.lora.marker("cut"), job.requires)
+        self.assertRaises(ValueError, list, reserve.jobs(("teacher",)))
+
     def test_deliberation_boundary_vs_unfinished(self):
         record = {
             "plan": {"role": "cut-joint"},

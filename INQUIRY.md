@@ -42,6 +42,12 @@ All files solved all 192 answerable questions across the [three registers](repor
 
 The three Move files each store 2,692,905,984 parameters, including 3,538,944 padding values. They occupy 1,572,387,872 bytes, 128 bytes above the stock cut for the width list. Each used 3,416.94 MiB in GPU buffers versus 3,407.87 MiB for the stock cut. Batched generation calls across five panels took 18.28 to 19.31 seconds versus 18.87 seconds for the cut, excluding model startup and tool execution. The Add files store 2,777,840,640 parameters in 1,616,403,488 bytes. These exports require a separate per-layer loader with our local llama.cpp version. The scalar and uniform-array controls had identical tensor bytes and reproduced all five panels exactly. These checks were on the GB10.
 
+## Did the assignment gain carry over to reasoning?
+
+**Moving capacity to the four high layers kept just three of the cut's 14 successful pairs.** The [768-token comparison](reports/cognition.md#which-teacher-successes-did-each-edit-recover) shows why a score of 15 versus 14 is misleading. All 11 lost pairs were ones the teacher solved. Of 12 newly solved pairs, ten were earlier wins for both teacher and intact student. The other two were teacher wins that even the intact student missed. The edit lost every arithmetic and grid rule pair the cut had solved.
+
+Both files won zero of 24 games and answered 51 of 224 individual questions correctly. Only 25 of those successes were the same questions. The edit raised the number of questions that reached the thinking limit from 192 to 204. We selected these layers for detecting missing evidence. This result cautions against using that one behavior to decide which layers to preserve for general reasoning.
+
 ## Could a smaller adapter recover those assignments?
 
 **None of the rank-eight adapters recovered a missing assignment.** We [kept just four layers of the down-projection adapter](reports/cognition.md#can-four-layers-of-lora-recover-the-same-decisions) using the same high, low and random placements as the physical edits. Each added 294,912 parameters and 590,560 bytes to the original cut. Restoring the high layers in full cost 44,015,616 extra tensor bytes and recovered 14 of 24 missing assignments. Moving capacity to those layers recovered 20 at the original parameter count.

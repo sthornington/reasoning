@@ -4,7 +4,7 @@ import unittest
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import live_reserve as live
 from answer_reserve import BUDGET, CAP, END, LIMIT, Reply, generate
@@ -48,6 +48,70 @@ class Stub:
 
 
 class Policy(unittest.TestCase):
+    def test_adapter_identity(self):
+        client = Mock()
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "adapter.gguf"
+            path.touch()
+            other = Path(folder) / "other.gguf"
+            other.touch()
+            item = {"path": str(path), "scale": 1.0}
+            client.request.return_value = [item]
+            live.verify_adapter(client, path)
+            client.request.assert_called_once_with("/lora-adapters")
+            for records in (
+                [],
+                [item, item],
+                [dict(item, scale=0.5)],
+                [dict(item, path=str(other))],
+            ):
+                client.request.return_value = records
+                self.assertRaises(ValueError, live.verify_adapter, client, path)
+            plan = {"role": "lora-full", "adapter": "different"}
+            with (
+                self.assertRaisesRegex(ValueError, "Wrong adapter"),
+                live.runner(plan, adapter=path),
+            ):
+                pass
+            with self.assertRaisesRegex(ValueError, "Wrong adapter"), live.runner(plan):
+                pass
+
+    def test_adapter_cost(self):
+        @contextmanager
+        def fake_runner(plan, *, run_log, model_path, executable, adapter):
+            self.assertEqual(model_path.name, "cut.gguf")
+            self.assertEqual(adapter.name, "full.gguf")
+            self.assertIsNone(executable)
+            run_log.write_text(
+                "CUDA0 model buffer size = 1340.0 MiB\n"
+                "CUDA0 compute buffer size = 42.0 MiB\n"
+                "CUDA0 KV buffer size = 1200.0 MiB\n"
+                "CUDA0 LoRA buffer size = 3.66 MiB\n"
+            )
+            yield lambda qs: [Reply("", 20, True, "closed") for _ in qs]
+
+        with TemporaryDirectory() as folder, patch.object(live, "runner", fake_runner):
+            file = Path(folder) / "reserve.json"
+            plan = {
+                "role": "lora-full",
+                "mode": "reserve",
+                "batch": 12,
+                "adapter": "full",
+            }
+            live.run_plan(
+                file,
+                plan,
+                model_path=file.with_name("cut.gguf"),
+                adapter=file.with_name("full.gguf"),
+            )
+            data = live.read(file)
+            self.assertEqual(data["buffers"].pop("adapter"), 3.66)
+            data.pop("checksum")
+            data["checksum"] = live.digest(data)
+            self.assertRaisesRegex(
+                ValueError, "Missing adapter costs", live.check, data, plan
+            )
+
     def test_separate_branches(self):
         prompts = [[j, 34] for j in range(60, 65)]
         client = Stub()

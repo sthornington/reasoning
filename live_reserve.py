@@ -31,7 +31,7 @@ from binding_portable import BINS, buffers, checksum
 from cognition import DIRECT, GAME, play, puzzles
 from drift_fit import SOURCE
 from inquiry import write
-from mac_core import server
+from mac_core import server, verify_adapter
 from matched_width import FMT, name
 from reasoning_guard import BATCH, ROOT, expected_id, grids, questions
 from rolling_tasks import KINDS, panel
@@ -225,8 +225,21 @@ def spec(role, mode):
 
 
 @contextmanager
-def runner(plan, *, prompt_ids=None, run_log=None, model_path=None, executable=None):
+def runner(
+    plan,
+    *,
+    prompt_ids=None,
+    run_log=None,
+    model_path=None,
+    executable=None,
+    adapter=None,
+):
     role = plan["role"]
+    if (adapter is not None) != ("adapter" in plan) or (
+        adapter is not None
+        and (role == "teacher" or checksum(adapter) != plan["adapter"])
+    ):
+        raise ValueError("Wrong adapter")
     if role == "teacher":
         from teach_large import LargeTeacher
 
@@ -254,9 +267,12 @@ def runner(plan, *, prompt_ids=None, run_log=None, model_path=None, executable=N
             log=log,
             show_buffers=True,
             context_per_slot=pr.CONTEXT,
+            adapter=adapter,
         ) as client,
     ):
         pr.check_template(client)
+        if adapter is not None:
+            verify_adapter(client, adapter)
         engine = pr.Portable(client, BATCH, "deliberating")
         direct = pr.Portable(client, BATCH, "direct")
         engine.ids = cached()[1] if prompt_ids is None else prompt_ids
@@ -270,6 +286,10 @@ def runner(plan, *, prompt_ids=None, run_log=None, model_path=None, executable=N
             ]
 
         yield batch
+        if adapter is not None:
+            verify_adapter(client, adapter)
+            if checksum(adapter) != plan["adapter"]:
+                raise ValueError("Changed adapter")
     if checksum(gguf) != plan["model"]:
         raise ValueError("Model changed")
 
@@ -340,7 +360,12 @@ def check(data, plan):
             raise ValueError("Invalid game")
     if len(tokens) != len(fresh()) + sum(1 + len(g["moves"]) for g in data["games"]):
         raise ValueError("Lost calls")
-    if plan["role"] != "teacher" and set(data["buffers"]) != {"model", "KV", "compute"}:
+    expected = {"model", "KV", "compute"}
+    if "adapter" in plan:
+        expected.add("adapter")
+        if not 0 < data["buffers"].get("adapter", 0) < 100:
+            raise ValueError("Missing adapter costs")
+    if plan["role"] != "teacher" and set(data["buffers"]) != expected:
         raise ValueError("No memory measurements")
     return hits, pairs, groups
 
@@ -351,7 +376,7 @@ def run(role, mode):
     run_plan(file, plan)
 
 
-def run_plan(file, plan, *, model_path=None, executable=None):
+def run_plan(file, plan, *, model_path=None, executable=None, adapter=None):
     role, mode = plan["role"], plan["mode"]
     temp = file.with_suffix(".partial")
     data = (
@@ -369,12 +394,14 @@ def run_plan(file, plan, *, model_path=None, executable=None):
     ):
         raise ValueError("Mismatched partial study")
     override = {}
-    if model_path is not None or executable is not None:
+    if model_path is not None or executable is not None or adapter is not None:
         override = {
             "run_log": file.with_suffix(".log"),
             "model_path": model_path,
             "executable": executable,
         }
+        if adapter is not None:
+            override["adapter"] = adapter
     with runner(plan, **override) as batch:
         engine = Timed(batch, size, data["calls"])
         for i in range(len(old), len(qs), size):
@@ -395,11 +422,15 @@ def run_plan(file, plan, *, model_path=None, executable=None):
             write(temp, data)
             print(role, mode, len(old), flush=True)
         data["games"] = play(engine, layouts(), budget=BUDGET)
-    data["buffers"] = (
-        {}
-        if role == "teacher"
-        else buffers(file.with_suffix(".log").read_text(errors="replace"))
-    )
+    data["buffers"] = {}
+    if role != "teacher":
+        log = file.with_suffix(".log").read_text(errors="replace")
+        if adapter is None:
+            data["buffers"] = buffers(log)
+        else:
+            from compact_lora_trial import budgets
+
+            data["buffers"] = budgets(log, role, adapter=True)
     data["checksum"] = digest(data)
     hits, pairs, _ = check(data, plan)
     write(file, data)

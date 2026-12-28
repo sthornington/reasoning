@@ -290,6 +290,7 @@ def order_followups(early_layouts, trimmed):
     allocation_runs = list(layer_reserve.jobs())
     yield from allocation_runs[:3]
     yield catalog.pop("teacher")
+    yield from layer_reserve.jobs(layer_reserve.ADAPTERS)
     yield from venue_trial.jobs()
     yield from verdict_language.jobs()
     yield from transfer_jobs

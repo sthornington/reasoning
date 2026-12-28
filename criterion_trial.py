@@ -3,13 +3,13 @@
 import argparse
 import asyncio
 import random
-from pathlib import Path
 
 import compact_lora_trial as t
 import residual_lora as residual
 import verdict_fit
 from binding_portable import checksum
 from inquiry import write
+from mac_core import verify_adapter
 from skills_probe import digest
 from width_study import read
 
@@ -260,13 +260,7 @@ def adapter(k, mode, *, config=spec, path=marker, evaluator=evaluate, files=None
         ) as client,
     ):
         e.pr.check_template(client)
-        active = client.request("/lora-adapters")
-        if (
-            len(active) != 1
-            or active[0]["scale"] != 1
-            or not Path(active[0]["path"]).samefile(edit)
-        ):
-            raise ValueError("Inactive LoRA")
+        verify_adapter(client, edit)
         engine = e.Student(client, mode, e.pr.BATCH)
         rows = asyncio.run(evaluator(engine, mode))
     verify()

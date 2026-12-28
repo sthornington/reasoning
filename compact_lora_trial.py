@@ -3,13 +3,13 @@
 import argparse
 import asyncio
 import re
-from pathlib import Path
 
 import compact_lora as c
 import position_choice as position
 import transfer_trial as u
 from binding_portable import checksum
 from inquiry import write
+from mac_core import verify_adapter
 from skills_probe import digest
 from width_study import read
 
@@ -114,13 +114,7 @@ async def deploy(k, mode=MODE):
     ):
         e.pr.check_template(client)
         if adapter:
-            active = client.request("/lora-adapters")
-            if (
-                len(active) != 1
-                or active[0]["scale"] != 1
-                or not Path(active[0]["path"]).samefile(adapter)
-            ):
-                raise ValueError("Inactive edit")
+            verify_adapter(client, adapter)
         engine = e.Student(client, mode, e.pr.BATCH)
         data = (
             await p.evaluate(engine, MODE)
