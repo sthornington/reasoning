@@ -339,7 +339,7 @@ def run(guide):
         for k, (delta, forecast) in zip(keys(guide), learned, strict=True):
             gains = [None] * LAYER + [1 + delta]
             sha, counts = pg.export(gg, src, k, gains, cfg, only=LAYER)
-            with writer.decoded(engine, gg, t.path(k), drops, False):
+            with writer.decoded(engine, gg, t.path(k), drops, True, edited_down=LAYER):
                 estimates = []
                 for seq, (_, old) in zip(panels, originals, strict=True):
                     own, new = w.measure(engine, seq)

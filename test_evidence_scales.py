@@ -90,3 +90,62 @@ class ScaleResponse(unittest.TestCase):
 
         for col, expected in zip(e.targets(128, "cpu").T, [2, -2, 0], strict=True):
             self.assertEqual(report.forecast({"forecast": col.tolist()}), [expected, 0])
+
+    def test_reload_single_changed_matrix_against_parent(self):
+        from types import SimpleNamespace
+
+        import bit_tensors
+
+        def layer():
+            return SimpleNamespace(
+                mlp=SimpleNamespace(
+                    gate_proj=torch.nn.Linear(3, 4, bias=False),
+                    up_proj=torch.nn.Linear(3, 4, bias=False),
+                    down_proj=torch.nn.Linear(4, 3, bias=False),
+                )
+            )
+
+        engine = SimpleNamespace(
+            model=SimpleNamespace(model=SimpleNamespace(layers=[layer(), layer()]))
+        )
+        parent = e.t.core.remember(engine)
+        drops = [[0], [3]]
+        book = {}
+        for i, orig in enumerate(parent):
+            for key, m in zip(
+                e.t.b.f.o.names(i), e.t.gather(orig, drops[i], 1), strict=True
+            ):
+                book[key] = SimpleNamespace(name=key, values=m)
+        edited = e.t.b.f.o.names(1)[2]
+        book[edited].values = book[edited].values + 1
+        fake = SimpleNamespace(
+            GGUFReader=lambda path: SimpleNamespace(tensors=list(book.values()))
+        )
+        with (
+            patch.object(
+                bit_tensors, "decode", side_effect=lambda rec, device: rec.values
+            ),
+            patch.object(e.t.b, "BLOCK", 1),
+        ):
+            with e.writer.decoded(engine, fake, "file", drops, True, edited_down=1):
+                self.assertTrue(
+                    torch.equal(e.t.core.remember(engine)[1][2], book[edited].values)
+                )
+            with (
+                self.assertRaisesRegex(ValueError, "Different stored cut"),
+                e.writer.decoded(engine, fake, "file", drops, True),
+            ):
+                self.fail("Expected an unmodified parent")
+            for i, j in ((0, 2), (1, 0), (1, 1)):
+                v = book[e.t.b.f.o.names(i)[j]]
+                original = v.values
+                v.values = original + 1
+                with (
+                    self.assertRaisesRegex(ValueError, "Different stored cut"),
+                    e.writer.decoded(engine, fake, "file", drops, True, edited_down=1),
+                ):
+                    self.fail("Unexpected collateral change")
+                v.values = original
+            for a, b in zip(parent, e.t.core.remember(engine), strict=True):
+                for x, y in zip(a, b, strict=True):
+                    self.assertTrue(torch.equal(x, y))

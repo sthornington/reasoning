@@ -292,12 +292,14 @@ def evaluate(engine, qs, work, targets):
 
 
 @contextmanager
-def decoded(engine, g, path, drops, original):
+def decoded(engine, g, path, drops, original, *, edited_down=None):
     """Read packed FFNs, checking unchanged projections against the original cut."""
     import torch
 
     import bit_tensors
 
+    if edited_down is not None and (not original or edited_down not in range(t.b.f.N)):
+        raise ValueError("Single-output replay requires the intact parent")
     book = {v.name: v for v in g.GGUFReader(str(path)).tensors}
     with t.rollback(engine) as base:
         for i, layer in enumerate(t.core.layers_of(engine)):
@@ -305,7 +307,7 @@ def decoded(engine, g, path, drops, original):
             expected = t.gather(base[i], drops[i], t.b.BLOCK) if original else base[i]
             if any(
                 not torch.equal(weights[j], expected[j])
-                for j in range(3 if original else 2)
+                for j in range(3 if original and i != edited_down else 2)
             ):
                 raise ValueError("Different stored cut")
             t.core.assign(layer, weights)
