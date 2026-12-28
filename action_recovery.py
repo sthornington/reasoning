@@ -41,6 +41,25 @@ def lessons():
     return rows
 
 
+def rule_matches(rows, questions, catalog, source_text):
+    """Audit whether the task rules already determine the teacher labels."""
+    by_text = {q["q"]: q for q in questions if q["need"] == "both"}
+    correct = 0
+    for item in rows:
+        lines = item["user"].splitlines()
+        q = by_text[lines[0]]
+        if source_text(catalog, "facts", q["name"]) not in lines[1:]:
+            expected = "FACT " + q["name"]
+        elif source_text(catalog, "web", q["month"]) not in lines[1:]:
+            expected = "WEB " + q["month"]
+        else:
+            value = catalog[q["month"]]["magnitude"]
+            yes = (value >= q.get("threshold", 7.0)) == q["above"]
+            expected = f"{'YES' if yes else 'NO'} {q['card']} {value}"
+        correct += expected == item["gold"]
+    return correct
+
+
 def config(kind):
     source = r.config(kind)
     selected = r.checked(kind)["selected"]
@@ -345,8 +364,13 @@ def report():
                 )
     if not fits:
         return []
+    matches = rule_matches(
+        lessons(), f.e.questions(), read(f.e.SNAPSHOT), f.e.source_text
+    )
     lines = [
         "### Can the student recover a teacher command after generating work?",
+        "",
+        f"Using the task generator's question metadata, source records and lookup rules reproduced {matches} of {EXAMPLES} command targets exactly. This check uses privileged information during the audit. A gain on these lessons alone cannot establish a benefit unique to the 120B teacher.",
         "",
         "The [four fits](ACTIVATIONS.md#can-the-student-recover-a-teacher-command-after-generating-work) share the same 192 training examples built from 24 verified teacher trajectories. The empty field omits the work. Reversal changes token order while keeping length fixed. Random sites use the original work. Kept averages the number of work tokens per prompt. Cropped counts prefixes longer than 128 tokens. Rank is the smallest protected input rank across the four layers. Drift is the largest relative change of the adapter output on those fixed inputs after reloading. Loss averages the first or last six batches. Different batches have different prompts.",
         "",

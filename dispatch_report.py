@@ -23,7 +23,7 @@ from dispatch_study import (
 from infer import path_for
 from loop_tasks import puzzles
 from skills_probe import LAB
-from teacher_report import paired_questions, scores, transitions
+from teacher_report import paired_questions, repeated_changes, scores, transitions
 from training_sets import sets
 from width_report import grounded, lost
 from width_study import ROOT as WIDTH
@@ -246,11 +246,49 @@ def comparisons(completed):
     ]
 
 
+def repeat_report(panels):
+    arms = ("keyrandom", "keys")
+    if len(SEEDS) != 2 or not all(
+        trained(seed, arm) in panels for seed in SEEDS for arm in arms
+    ):
+        return []
+    specs = [[recipe(seed, arm) for arm in arms] for seed in SEEDS]
+    if any(
+        left["source"] != right["source"] or left["settings"] != right["settings"]
+        for left, right in specs
+    ) or [v["sites"] for v in specs[0]] != [v["sites"] for v in specs[1]]:
+        raise ValueError("Head sets or within-seed training conditions changed")
+    rows = []
+    for i, label in enumerate(("Card", "Month", "Reading", "All eight")):
+        matched = [
+            (seed, *(panels[trained(seed, arm)][i] for arm in arms)) for seed in SEEDS
+        ]
+        keys = range(COUNTS["test"])
+        _, gains, losses, opposite, once, tied = repeated_changes(matched, keys)
+        both = sum(all(b[k] for _, _, b in matched) for k in keys)
+        rows.append(
+            f"| {label} | {both} | {gains} | {losses} | {opposite} | {once} | {tied} |"
+        )
+    return [
+        "### Did the chosen attention heads help on the same cases twice?",
+        "",
+        "Compare the same answer-key training at selected and random heads in two 2.45B students. Both sets of head locations were chosen on the first student and reused on the second. Each row covers the same 48 test families. Both solved counts families solved by both students after training at the selected heads. A repeated gain also requires both random controls to fail. A repeated loss reverses that comparison. Opposite counts changes with different signs. One changed and neither changed count how often head selection affected success across the two runs.",
+        "",
+        "| Task | Both solved | Repeated gains | Repeated losses | Opposite | One changed | Neither changed |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "The test presents each evidence state separately. It does not require the student to carry out a search or choose what to do after its own previous call. The two students share a model family and the same random comparison sites.",
+        "",
+    ]
+
+
 def results():
     rows = []
     actions = []
     references = {}
     completed = {}
+    panels = {}
     available = list(participants())
     for name, label, identity in available:
         for split, title in (("fit", "Training"), ("test", "New wording")):
@@ -278,6 +316,7 @@ def results():
             )
             if split == "test":
                 completed[name] = (label, scores[-1])
+                panels[name] = scores
                 for role, slots in (
                     ("Nothing", (0,)),
                     ("Card", (1,)),
@@ -315,6 +354,7 @@ def results():
         *actions,
         "",
         *comparisons(completed),
+        *repeat_report(panels),
         *mapping(available),
         *retention(available),
         *portable(),

@@ -15,6 +15,34 @@ import gate_report
 
 
 class Recovery(unittest.TestCase):
+    def test_restored_cases_exclude_shared_and_novel(self):
+        self.assertEqual(
+            af.restored_cases(set("abcd"), set("cdef"), set("adeg")), [2, 1, 2, 1, 1, 1]
+        )
+
+    def test_rule_targets_require_present_evidence(self):
+        q = {
+            "q": "check",
+            "need": "both",
+            "above": True,
+            "name": "a",
+            "month": "b",
+            "card": "123",
+        }
+        training = [
+            {"user": "check\nweb b", "gold": "FACT a"},
+            {"user": "check\nfacts a\nweb c", "gold": "WEB b"},
+            {"user": "check\nfacts a\nweb b", "gold": "YES 123 7.0"},
+            {"user": "check\nfacts a\nweb b", "gold": "NO 123 7.0"},
+        ]
+        result = ar.rule_matches(
+            training,
+            [q],
+            {"b": {"magnitude": 7.0}},
+            lambda _, kind, key: kind + " " + key,
+        )
+        self.assertEqual(result, 3)
+
     def test_shared_gain_needs_two_new_successes(self):
         def record(wins):
             return (

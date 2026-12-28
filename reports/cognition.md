@@ -7975,6 +7975,7 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | 4 | 11 | 3,411.53 | 12.60 |
 | Quiet, protected | 98 | 52 | 39 | 2 | 10 | 0 | 7 | 14 | 3,411.53 | 13.14 |
 | Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | 8 | 16 | 3,694.36 | 12.81 |
+| Cut, protect verdicts | 81 | 50 | 44 | 11 | 14 | 0 | 10 | 12 | 3,411.53 | 12.46 |
 | Intact, teacher after work | 77 | 66 | 47 | 18 | 8 | 0 | 3 | 10 | 3,694.36 | 15.14 |
 | Cut, teacher after work | 82 | 55 | 42 | 9 | 7 | 0 | 11 | 14 | 3,411.53 | 13.35 |
 | Cut, work-conditioned fit | 66 | 43 | 42 | 12 | 17 | 0 | 9 | 11 | 3,411.53 | 10.55 |
@@ -8024,6 +8025,7 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Random, protected | 8 | 12 | 3 | 14 | 11 | 13 |
 | Quiet, protected | 7 | 11 | 1 | 12 | 8 | 10 |
 | Intact, lifted | 0 | 5 | 0 | 17 | 11 | 12 |
+| Cut, protect verdicts | 0 | 9 | 5 | 17 | 13 | 14 |
 | Intact, teacher after work | 0 | 13 | 0 | 20 | 14 | 8 |
 | Cut, teacher after work | 0 | 11 | 5 | 16 | 10 | 7 |
 | Cut, work-conditioned fit | 0 | 4 | 6 | 16 | 16 | 17 |
@@ -8074,6 +8076,7 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | Random, protected | 17 / 6 / 41 | 16 / 4 / 32 | 10 / 5 / 3 |
 | Quiet, protected | 15 / 8 / 37 | 13 / 7 / 26 | 8 / 7 / 2 |
 | Intact, lifted | 13 / 10 / 24 | 12 / 8 / 21 | 7 / 8 / 5 |
+| Cut, protect verdicts | 12 / 11 / 38 | 10 / 10 / 34 | 11 / 4 / 3 |
 | Intact, teacher after work | 21 / 2 / 45 | 17 / 3 / 30 | 7 / 8 / 1 |
 | Cut, teacher after work | 11 / 12 / 44 | 9 / 11 / 33 | 5 / 10 / 2 |
 | Cut, work-conditioned fit | 13 / 10 / 30 | 11 / 9 / 31 | 14 / 1 / 3 |
@@ -8124,6 +8127,7 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Random, protected | 3 / 1 / 2 | 5 / 0 / 1 | 1 / 4 / 1 |
 | Quiet, protected | 4 / 2 / 0 | 6 / 0 / 0 | 4 / 1 / 1 |
 | Intact, lifted | 5 / 0 / 1 | 4 / 0 / 2 | 3 / 1 / 2 |
+| Cut, protect verdicts | 5 / 0 / 1 | 4 / 0 / 2 | 1 / 2 / 3 |
 | Intact, teacher after work | 3 / 2 / 1 | 0 / 3 / 3 | 4 / 1 / 1 |
 | Cut, teacher after work | 5 / 0 / 1 | 5 / 0 / 1 | 4 / 2 / 0 |
 | Cut, work-conditioned fit | 5 / 1 / 0 | 2 / 4 / 0 | 0 / 3 / 3 |
@@ -8173,6 +8177,7 @@ Match three independent trials on the same exhibit and comparison direction. Wit
 | Cut, work-conditioned fit | 8 | 17 | 12 | 8 | 4 | 0 |
 | Intact, teacher after work | 8 | 5 | 12 | 5 | 0 | 0 |
 | Cut, teacher after work | 6 | 4 | 14 | 3 | 0 | 0 |
+| Cut, protect verdicts | 9 | 14 | 15 | 9 | 1 | 0 |
 
 ### Did the same decisions change at both widths with 24 tokens?
 
@@ -8318,6 +8323,7 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 120B teacher | 117 | 117 | 117 | 58 | 24 | 11 | 0 | – | – | – |
 | Intact | 12 | 6 | 6 | 0 | 10 | 0 | 111 | – | 3,689.79 | 278.09 |
 | Cut | 18 | 1 | 1 | 0 | 0 | 0 | 116 | – | 3,407.87 | 393.39 |
+| Cut, protect verdicts | 5 | 4 | 4 | 0 | 17 | 0 | 113 | – | 3,411.53 | 21.16 |
 | Intact, teacher after work | 13 | 11 | 5 | 2 | 9 | 0 | 112 | – | 3,694.36 | 30.66 |
 | Cut, teacher after work | 22 | 5 | 3 | 0 | 1 | 0 | 114 | – | 3,411.53 | 64.05 |
 | Cut, work-conditioned fit | 1 | 1 | 1 | 0 | 16 | 0 | 116 | – | 3,411.53 | 20.67 |
@@ -8332,6 +8338,7 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 120B teacher | 24 | 23 | 22 | 24 | 24 | 24 |
 | Intact | 0 | 0 | 0 | 6 | 0 | 10 |
 | Cut | 0 | 0 | 0 | 0 | 1 | 0 |
+| Cut, protect verdicts | 0 | 0 | 0 | 0 | 4 | 17 |
 | Intact, teacher after work | 1 | 0 | 4 | 0 | 0 | 9 |
 | Cut, teacher after work | 0 | 1 | 0 | 0 | 2 | 1 |
 | Cut, work-conditioned fit | 0 | 0 | 0 | 0 | 1 | 16 |
@@ -8347,6 +8354,7 @@ Each cell counts shared successes, teacher successes the student missed, then st
 |---|---:|---:|---:|
 | Intact | 6 / 111 / 0 | 6 / 111 / 0 | 10 / 14 / 0 |
 | Cut | 1 / 116 / 0 | 1 / 116 / 0 | 0 / 24 / 0 |
+| Cut, protect verdicts | 4 / 113 / 0 | 4 / 113 / 0 | 17 / 7 / 0 |
 | Intact, teacher after work | 11 / 106 / 0 | 5 / 112 / 0 | 9 / 15 / 0 |
 | Cut, teacher after work | 5 / 112 / 0 | 3 / 114 / 0 | 1 / 23 / 0 |
 | Cut, work-conditioned fit | 1 / 116 / 0 | 1 / 116 / 0 | 16 / 8 / 0 |
@@ -8367,6 +8375,7 @@ Match three independent trials on the same exhibit and comparison direction. Wit
 | Cut, work-conditioned fit | 0 | 1 | 0 | 0 | 0 | 22 |
 | Intact, teacher after work | 3 | 0 | 0 | 0 | 0 | 22 |
 | Cut, teacher after work | 0 | 0 | 0 | 0 | 0 | 22 |
+| Cut, protect verdicts | 0 | 4 | 0 | 0 | 0 | 22 |
 
 ### Did the same decisions change at both widths with 768 tokens?
 
@@ -8574,6 +8583,8 @@ Positive changes favor the selected sites on the weakest decision in each triple
 
 ### Can the student recover a teacher command after generating work?
 
+Using the task generator's question metadata, source records and lookup rules reproduced 192 of 192 command targets exactly. This check uses privileged information during the audit. A gain on these lessons alone cannot establish a benefit unique to the 120B teacher.
+
 The [four fits](ACTIVATIONS.md#can-the-student-recover-a-teacher-command-after-generating-work) share the same 192 training examples built from 24 verified teacher trajectories. The empty field omits the work. Reversal changes token order while keeping length fixed. Random sites use the original work. Kept averages the number of work tokens per prompt. Cropped counts prefixes longer than 128 tokens. Rank is the smallest protected input rank across the four layers. Drift is the largest relative change of the adapter output on those fixed inputs after reloading. Loss averages the first or last six batches. Different batches have different prompts.
 
 | Fit | Layers | Kept | Cropped /192 | Rank | Drift | First loss | Last loss | Adapter bytes |
@@ -8617,6 +8628,51 @@ The same exported files also face unaided reasoning pairs and games. Each pair r
 | Intact, teacher after work | Games /24 | 8 | 8 | 3 | 3 | 8 | 16 |
 | Cut, teacher after work | Pairs /112 | 22 | 18 | 4 | 0 | 18 | 77 |
 | Cut, teacher after work | Games /24 | 0 | 0 | 0 | 0 | 0 | 24 |
+
+### Can we keep the search update away from complete evidence?
+
+The [projection test](ACTIVATIONS.md#can-we-keep-the-search-update-away-from-complete-evidence) starts with the full command edit. Same work checks whether regenerating the 192 training prefixes reproduced their earlier fingerprint. Rank gives the minimum number of protected directions added per layer. Norm, verdict and request show the fractions of the original change remaining in the input weights and in adapter outputs on the two sets of fixed training states. Each averages four layer ratios after rounding. Drift is the largest relative change on the earlier guard inputs.
+
+| Fit | Same work | Rank | Norm | Verdict | Request | Drift | Adapter bytes |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Cut, protect verdicts | Yes | 96 | 0.9369 | 0.0079 | 0.0666 | 2.73e-02 | 3,837,632 |
+| Cut, protect requests | Yes | 96 | 0.9329 | 0.0412 | 0.0097 | 6.62e-02 | 3,837,632 |
+| Cut, protect mixed actions | Yes | 96 | 0.9331 | 0.0232 | 0.0282 | 5.60e-02 | 3,837,632 |
+| Cut, match edit norm | Yes | 0 | 0.9369 | 0.9368 | 0.9368 | 4.90e-04 | 3,837,632 |
+
+Hold generated work fixed on the transfer triplets. Counts use the first token with the saved edit. Last applies the change at the closing position alone. All positions uses the reloaded weights throughout. Both report the average margin on the weakest decision. The change compares the saved edit with training the full command after work. Pair both directions for each of twelve exhibits before bootstrap resampling.
+
+| Fit | Card /24 | Web /24 | Verdict /24 | Triplets /24 | Last | All positions | Change | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Cut, original | 0 | 1 | 17 | 0 | -8.786 | -8.786 | -5.449 | -7.179 to -3.738 |
+| Cut, teacher after work | 8 | 0 | 2 | 0 | -3.333 | -3.337 | +0.000 | +0.000 to +0.000 |
+| Cut, protect verdicts | 2 | 2 | 17 | 0 | -8.575 | -5.927 | -2.590 | -4.004 to -1.189 |
+| Cut, protect requests | 1 | 2 | 17 | 0 | -8.829 | -6.371 | -3.034 | -4.465 to -1.631 |
+| Cut, protect mixed actions | 1 | 2 | 17 | 0 | -8.819 | -6.328 | -2.991 | -4.434 to -1.579 |
+| Cut, match edit norm | 9 | 2 | 6 | 1 | -3.628 | -2.904 | +0.433 | +0.279 to +0.565 |
+
+Independent tool trials regenerate all work. Lost and gained count complete tasks against either the original adapter or the full command edit. Unneeded counts first calls on reading controls. Teacher missed counts the teacher's complete tasks lost by the student at the same allowance.
+
+| Fit | Tokens | First /120 | Complete /120 | Original lost | Original gained | Full lost | Full gained | Unneeded /24 | Reading /24 | Teacher missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cut, protect verdicts | 24 | 81 | 44 | 9 | 9 | 3 | 5 | 7 | 14 | 10 |
+| Cut, protect verdicts | 768 | 5 | 4 | 1 | 3 | 2 | 3 | 0 | 17 | 113 |
+
+Track individual tasks from the original adapter through the full command edit to the filtered edit. Restored counts earlier losses recovered. Kept counts gains retained. Broken counts tasks both earlier models passed and the filter lost. New counts tasks both earlier models failed and the filter solved.
+
+| Fit | Tokens | Test | Full lost | Restored | Full gained | Kept | Broken | New |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| Cut, protect verdicts | 24 | Reading | 10 | 7 | 0 | 0 | 0 | 0 |
+| Cut, protect verdicts | 24 | Complete | 14 | 5 | 12 | 9 | 0 | 0 |
+| Cut, protect verdicts | 768 | Reading | 15 | 15 | 0 | 0 | 0 | 1 |
+| Cut, protect verdicts | 768 | Complete | 2 | 1 | 3 | 1 | 0 | 2 |
+
+On unaided pairs and games, losses and gains compare the filtered update with the original adapter before full command training.
+
+| Fit | Task | Original | Full | Filtered | Lost | Gained | Teacher missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Cut, protect verdicts | Pairs /112 | 22 | 18 | 18 | 4 | 0 | 77 |
+| Cut, protect verdicts | Games /24 | 0 | 0 | 0 | 0 | 0 | 24 |
 
 ### Can one resident adapter switch between tools and unaided reasoning?
 

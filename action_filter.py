@@ -291,11 +291,25 @@ def job(kind):
     )
 
 
+def restored_cases(parent, full, edited):
+    """Count exact cases recovered or lost when filtering a learned update."""
+    lost = parent - full
+    added = full - parent
+    return [
+        len(lost),
+        len(lost & edited),
+        len(added),
+        len(added & edited),
+        len((parent & full) - edited),
+        len(edited - (parent | full)),
+    ]
+
+
 def report():
     import layer_reserve as reserve
     from card_order_report import contrast
 
-    projected, tests, live, unaided = [], [], [], []
+    projected, tests, live, unaided, recovery = [], [], [], [], []
     for kind in f.MODELS:
         if not marker(kind).is_file():
             continue
@@ -354,6 +368,15 @@ def report():
                 run = g.checked(k, mode)[0]
                 first = ar.first_actions(read(g.marker(k, mode))["data"]["rows"])
                 won = run["minimal"]
+                for field, label in (("reading", "Reading"), ("minimal", "Complete")):
+                    recovery.append(
+                        row(
+                            f.FILTERED[k],
+                            limit,
+                            label,
+                            *restored_cases(base[field], source[field], run[field]),
+                        )
+                    )
                 live.append(
                     row(
                         f.FILTERED[k],
@@ -415,6 +438,12 @@ def report():
             "| Fit | Tokens | First /120 | Complete /120 | Original lost | Original gained | Full lost | Full gained | Unneeded /24 | Reading /24 | Teacher missed |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             *live,
+            "",
+            "Track individual tasks from the original adapter through the full command edit to the filtered edit. Restored counts earlier losses recovered. Kept counts gains retained. Broken counts tasks both earlier models passed and the filter lost. New counts tasks both earlier models failed and the filter solved.",
+            "",
+            "| Fit | Tokens | Test | Full lost | Restored | Full gained | Kept | Broken | New |",
+            "|---|---:|---|---:|---:|---:|---:|---:|---:|",
+            *recovery,
             "",
         ]
     if unaided:

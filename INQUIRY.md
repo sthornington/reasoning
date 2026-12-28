@@ -12,6 +12,7 @@ We can find layers that affect the same decision in two related students. A new 
 | [Train the weights at those sites](reports/cognition.md#can-a-card-order-intervention-guide-the-weight-edit) | The selection rule chose layers 17, 20, 22 and 24 at 3.22B and 11, 16, 20 and 22 at 2.69B. | Training there increased average absolute order bias from 5.08 to 5.77 at 3.22B and reduced it from 0.57 to 0.46 at 2.69B. Even a small bias can mean two wrong decisions. |
 | [Change teachers for short-answer training](reports/transfer.md#does-a-larger-teacher-yield-a-better-student) | On the same 1,534 training problems, the 120B teacher's student beat the 14B teacher's student by 9.6 and 9.5 percentage points across two seeds on 768 test questions. | The teachers also differed in architecture, training and precision. This comparison used a different learning method. We have yet to change teachers for the activation repair. |
 | [Use the student's own work to locate a decision](INQUIRY.md#where-does-the-search-decision-go-after-the-student-generates-work) | Both searches chose layers 23, 24 and 25 among four sites. Both fixed-size edits improved the weakest action score over a random set. | Neither fit solved any complete three-way comparisons after work. The students share a starting checkpoint and the random layers were the same at both widths. |
+| [Reuse selected attention heads at 2.45B](reports/binding.md#did-the-chosen-attention-heads-help-on-the-same-cases-twice) | Training the same heads in two runs helped on nine of the same 48 test families compared with training equal numbers of random heads. There were zero repeated losses. Each success required all eight decisions. | One family changed in opposite directions and 21 changed in only one run. Both models shared the comparison sites. The gains came from reading supplied records. This used answer keys and tested decisions in isolation. |
 
 **Does a stronger teacher help on the same problems twice?** We [matched each test item across two training seeds](reports/transfer.md#did-changing-teachers-help-on-the-same-questions-twice). Changing from 14B to 120B supervision gained the same 80 short answers twice and lost the same 18. Problems asking for the difference between two totals accounted for 47 of the 80 gains. On 256 harder pairs, with both answers required, there was one repeated gain and three repeated losses.
 
@@ -132,6 +133,8 @@ The changes measure the weakest first-token margin in each triplet. The 95% inte
 
 **Both students made more useful searches and more unnecessary ones.** We [trained the complete next command](ACTIVATIONS.md#can-the-student-recover-a-teacher-command-after-generating-work) after the student's own work, using 192 prompts derived from 24 verified teacher trajectories. We changed the input factors at the four selected sites in each model. The adapters stayed at 4,796,096 and 3,837,632 bytes respectively. The [exported models](reports/cognition.md#can-the-student-recover-a-teacher-command-after-generating-work) generated all responses afresh and called the tools themselves.
 
+**What did the teacher contribute?** Using the training generator's metadata, we independently reconstructed every one of the 192 targets from the records and task rules. This run measures how the student learns the actions. It cannot isolate a benefit specific to the larger teacher. The comparison between teachers on short-answer problems used separate predictions, including the teachers' errors.
+
 | Student | Tokens per turn | Correct first search /120 | Complete /120 | Lost and gained | Unneeded calls /24 | Reading /24 | Teacher successes kept |
 |---|---:|---:|---:|---|---:|---:|---:|
 | 3.22B | 24 | 64 → 77 | 39 → 47 | Lost 3, gained 11 | 0 → 11 | 20 → 8 | 17 of 20 |
@@ -144,6 +147,25 @@ Arrows compare the original and edited adapter within each response format. Teac
 **Can the student switch actions on the same question?** Keep the question and comparison direction fixed. Test an immediate verdict with complete evidence, a catalog request when we replace the relevant card, and a web request when we replace the measurement. The [24-token trials](reports/cognition.md#does-the-next-action-follow-one-changed-record-at-24-tokens) showed a drop from nine to five correct sets of first decisions at 3.22B and from ten to three at 2.69B. Only the unedited 2.69B adapter completed any three-way sets, with four of 24. At [768 tokens](reports/cognition.md#does-the-next-action-follow-one-changed-record-at-768-tokens) the teacher completed 22 sets. Both students completed zero before and after the edit.
 
 Unaided reasoning also changed differently. At 3.22B, the edit raised the score from 29 to 31 pairs by adding five and losing three. The total of eight game wins concealed three losses and three gains. At 2.69B it lost four of the original 22 pairs and gained none. The two students kept 30 and 18 of the teacher's 95 pairs respectively. The [next edit](ACTIVATIONS.md#can-we-keep-the-search-update-away-from-complete-evidence) uses the 96 training states where the evidence was already sufficient to limit the effect of the search update.
+
+## Can protecting verdicts restore reading without losing search?
+
+**At 2.69B we recovered specific reading decisions. The edit also suppressed most of the new search response.** On 96 training prompts with sufficient evidence, we [removed the part of the learned update](ACTIVATIONS.md#can-we-keep-the-search-update-away-from-complete-evidence) that acted on the student's activations immediately before answering. The four updated layers, adapter rank and file size stayed fixed.
+
+| Test | Original | Full command training | After protection |
+|---|---:|---:|---:|
+| Reading at 24 tokens /24 | 17 | 7 | 14 |
+| Correct first searches at 24 tokens /120 | 71 | 82 | 81 |
+| Complete tasks at 24 tokens /120 | 44 | 42 | 44 |
+| Reading at 768 tokens /24 | 16 | 1 | 17 |
+| Correct first searches at 768 tokens /120 | 2 | 22 | 5 |
+| Complete tasks at 768 tokens /120 | 2 | 3 | 4 |
+| Unaided pairs /112 | 22 | 18 | 18 |
+| Game wins /24 | 0 | 0 | 0 |
+
+At 24 tokens, protection recovered seven of ten lost reading controls and five of fourteen lost complete tasks. It retained nine of twelve new complete tasks. The total of 44 hides nine losses and nine gains relative to the original. At 768 tokens, it recovered all fifteen lost reading controls and solved one new one. Unnecessary first calls on reading controls fell from ten to zero. The student missed 113 of 117 tool tasks completed by the teacher. The same four original reasoning pairs remained lost.
+
+**A small change in weight norm can remove most of the measured response.** Averaged across the four layers, the [filtered update](reports/cognition.md#can-we-keep-the-search-update-away-from-complete-evidence) retained 93.69% of the input weight change by norm. On fixed training states it retained 0.79% of the adapter output change for verdicts and 6.66% for requests. Uniform scaling to the same norm retained about 94% on both. Protecting a mixed set of states also suppressed both responses. These measurements suggest substantial overlap. Independent tool trials of the controls and a wider student are needed to tell whether choosing the verdict states specifically matters.
 
 ## What changes without the tool adapter?
 

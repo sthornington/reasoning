@@ -346,6 +346,19 @@ Each row moves from the first model to the second. A gain requires eight correct
 | 2.45B source · 7093 → Mapped keys · 7093 | 27 | 0 | +56.2 | +41.7 to +70.8 |
 | Random keys · 7093 → Mapped keys · 7093 | 12 | 3 | +18.8 | +4.2 to +33.3 |
 
+### Did the chosen attention heads help on the same cases twice?
+
+Compare the same answer-key training at selected and random heads in two 2.45B students. Both sets of head locations were chosen on the first student and reused on the second. Each row covers the same 48 test families. Both solved counts families solved by both students after training at the selected heads. A repeated gain also requires both random controls to fail. A repeated loss reverses that comparison. Opposite counts changes with different signs. One changed and neither changed count how often head selection affected success across the two runs.
+
+| Task | Both solved | Repeated gains | Repeated losses | Opposite | One changed | Neither changed |
+|---|---:|---:|---:|---:|---:|---:|
+| Card | 47 | 0 | 0 | 0 | 0 | 48 |
+| Month | 48 | 0 | 0 | 0 | 0 | 48 |
+| Reading | 24 | 10 | 0 | 1 | 21 | 16 |
+| All eight | 23 | 9 | 0 | 1 | 21 | 17 |
+
+The test presents each evidence state separately. It does not require the student to carry out a search or choose what to do after its own previous call. The two students share a model family and the same random comparison sites.
+
 ### Which attention heads help the model choose the next action?
 
 We select four heads in each of eight layers by the sensitivity of the average of the two tool contrasts. The second student uses the first student’s locations. Activation tests change the selected outputs by 20% in the predicted direction, reverse the change, or move it to random or weakly sensitive heads in the same layers. Predicted is the linear estimate on the training set, averaged over both tools.
