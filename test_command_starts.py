@@ -6,6 +6,28 @@ import command_starts as c
 
 
 class WebStarts(unittest.TestCase):
+    def test_correct_prefix_does_not_count_as_a_valid_command(self):
+        month, other = list(dict.fromkeys(c.g.book.MONTHS.values()))[:2]
+        cases = [{"uid": "one", "month": month, "condition": "card"}]
+        prior = [{"uid": "one", "actions": [["invalid", "", 4]]}]
+        for first, second, expected in [(month, other, 1), (other, month, 0)]:
+            row = {
+                "uid": "one",
+                "text": f"WEB {first} {second}",
+                "tokens": [*c.cc.VERB, 42, 2],
+                "done": True,
+            }
+            stats = c.check([row], prior, cases)
+            self.assertEqual(
+                (
+                    stats["extra"],
+                    stats["extra_right"],
+                    stats["correct"],
+                    stats["identical"],
+                ),
+                (1, expected, 0, 1),
+            )
+
     def test_missing_space_is_still_invalid(self):
         month = next(iter(c.g.book.MONTHS.values()))
         cases = [{"uid": "one", "month": month, "condition": "card"}]

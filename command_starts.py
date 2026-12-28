@@ -116,6 +116,8 @@ def check(rows, prior, cases):
             score["joined"] += 1
             score["joined_right"] += text.strip() == "WEB" + case["month"]
         tag = issue(text, done, case["month"], g.book.MONTHS.values())
+        if tag == "extra":
+            score["extra_right"] += text.split()[1] == case["month"]
         if (parsed[0] == "web") != (tag in ("correct", "wrong")):
             raise ValueError("Mismatched web command class")
         score[tag] += 1
@@ -175,9 +177,20 @@ def jobs(files=FILES):
 def report(files=ALL):
     table = []
     joined = []
+    extra = []
     for k in files:
         if marker(k).exists():
             score = checked(k)
+            if k in CALCULATION:
+                extra.append(
+                    row(
+                        ALL[k],
+                        score["correct"],
+                        score["extra"],
+                        score["extra_right"],
+                        score["correct"] + score["extra_right"],
+                    )
+                )
             if k in g.t.rm.ALL or k == w.FILES[-1]:
                 joined.append(
                     row(ALL[k], score["verb"], score["joined"], score["joined_right"])
@@ -222,6 +235,18 @@ def report(files=ALL):
         "|---|---:|---:|---:|",
         *joined,
         "",
+        *(
+            [
+                "The calculation adapters sometimes write the right command and month, then add more arguments. Right prefix counts valid correct calls plus finished replies whose first two whitespace-separated fields are the correct verb and month. All replies with extra fields remain invalid. A correct prefix cannot establish what the model would have done after receiving a tool result.",
+                "",
+                "| File | Valid and correct /24 | Extra fields /24 | Extra with right month first /24 | Right prefix /24 |",
+                "|---|---:|---:|---:|---:|",
+                *extra,
+                "",
+            ]
+            if extra
+            else []
+        ),
     ]
 
 
