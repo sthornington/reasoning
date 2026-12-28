@@ -6,6 +6,34 @@ import rule_report as rep
 
 
 class Report(unittest.TestCase):
+    def test_how_instruction_change_failed(self):
+        a, b = "one", "three"
+        for pair, kind in (
+            ((a, b), "right"),
+            ((b, a), "reversed"),
+            ((a, a), "opposite"),
+            ((b, b), "shortcut"),
+            (("q", "q"), "other"),
+            (("q", b), "changed"),
+            (("", b), "missing"),
+        ):
+            self.assertEqual(rep.pair_outcome(*pair, a, b), kind)
+
+    def test_stopping_record_is_specific_to_task(self):
+        rows = [
+            {"domain": task, "length": 36, "correct": i % 2 == 0, "done": i != 5}
+            for i in range(48)
+            for task in rep.r.DOMAINS
+        ]
+        calls = [(1, [(36, "limit"), (36, "closed")] * 48)]
+        data = {"rows": rows, "calls": calls}
+        self.assertEqual(rep.duration(data, "logic"), [1728, 1, "–", "–", "24/48", "–"])
+        self.assertEqual(
+            rep.duration(data, "riddle"), [1728, 1, "–", "24/48", "–", "–"]
+        )
+        rows[0]["length"] += 1
+        self.assertRaises(ValueError, rep.duration, data, "logic")
+
     def test_deliberation_only_and_direct_only_are_disjoint(self):
         self.assertEqual(
             rep.budget_overlap({0, 1, 2, 3}, {0, 4}, {1, 2}, {0, 2, 3, 4}),

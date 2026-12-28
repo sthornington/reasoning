@@ -80,9 +80,25 @@ def maps(data):
     return summaries, layers
 
 
+def pair_outcome(first, second, a, b):
+    """Compare two answers under opposite rules with identical clues."""
+    if not first or not second:
+        return "missing"
+    if first == second:
+        return "shortcut" if first == b else "opposite" if first == a else "other"
+    if (first, second) == (a, b):
+        return "right"
+    if (first, second) == (b, a):
+        return "reversed"
+    return "changed"
+
+
 def scored(qs, data, hits, domain):
     wins = set()
     groups = set()
+    pairs = dict.fromkeys(
+        ("right", "reversed", "shortcut", "opposite", "other", "changed", "missing"), 0
+    )
     both = other = stable = shortcut = total = answered = 0
     for j in range(0, len(qs), 4):
         group = qs[j : j + 4]
@@ -106,6 +122,8 @@ def scored(qs, data, hits, domain):
         wins.update(uid for uid, hit in zip(target, ok, strict=True) if hit)
         if all(ok):
             groups.add(target[0])
+        for pos in (0, 2):
+            pairs[pair_outcome(*guesses[pos : pos + 2], *truth[pos : pos + 2])] += 1
         both += sum(ok[i] and ok[i + 1] for i in (0, 2))
         other += sum(ok[i] and ok[i + 2] for i in (0, 1))
         stable += sum(
@@ -114,7 +132,10 @@ def scored(qs, data, hits, domain):
         shortcut += sum(guesses[i] == truth[i ^ 1] for i in (0, 2))
         total += 1
         answered += sum(v["done"] for v in rows)
+    if pairs["right"] != both or sum(pairs.values()) != 2 * total:
+        raise ValueError("Unaligned paired decisions")
     return {
+        "patterns": list(pairs.values()),
         "hits": wins,
         "groups": groups,
         "scores": [answered, len(wins), both, other, stable, len(groups), shortcut],
@@ -213,12 +234,35 @@ def strong_reference(short, long):
                 )
 
 
+def duration(data, task):
+    calls = [item for _, batch in data["calls"] for item in batch]
+    rows = [
+        (state, rec)
+        for rec, (n, state) in zip(data["rows"], calls, strict=True)
+        if rec["domain"] == task and n == rec["length"]
+    ]
+    if len(rows) != 4 * r.SIZES["eval"]:
+        raise ValueError("Unaligned working times")
+    values = []
+    for name in ("native", "closed", "limit", "early"):
+        group = [v for mode, v in rows if mode == name]
+        values.append(
+            f"{sum(v['correct'] for v in group)}/{len(group)}" if group else "–"
+        )
+    return [
+        sum(v["length"] for _, v in rows),
+        sum(not v["done"] for _, v in rows),
+        *values,
+    ]
+
+
 def deployments():
     details = []
     comparisons = []
     contrasts = []
     costs = []
     panels = {}
+    patterns, timing = [], []
     qs = r.validate_cases()["eval"]
     for budget, source in [(direct.LIMIT, direct), (r.live.BUDGET, r)]:
         if not source.marker("teacher").exists():
@@ -236,6 +280,9 @@ def deployments():
                     raise ValueError("Wrong test count")
                 results[key][domain] = value
                 details.append(row(budget, label, domain, *value["scores"]))
+                patterns.append(row(budget, label, domain, *value["patterns"]))
+                if source == r:
+                    timing.append(row(label, domain, *duration(data, domain)))
             seconds = (
                 data["seconds"]
                 if source == direct
@@ -277,7 +324,7 @@ def deployments():
     coverage = list(
         strong_reference(panels.get(direct.LIMIT, {}), panels.get(r.live.BUDGET, {}))
     )
-    return details, comparisons, contrasts, costs, coverage
+    return details, comparisons, contrasts, costs, coverage, patterns, timing
 
 
 def report():
@@ -380,7 +427,7 @@ def report():
                 )
             )
         lines.append("")
-    tests, comparisons, contrasts, costs, coverage = deployments()
+    tests, comparisons, contrasts, costs, coverage, patterns, timing = deployments()
     if tests:
         lines += [
             "The evaluation uses another 12 families per task. The 24-token run gives no deliberation. The 768-token run allows deliberation, with a reserved final answer for the students. Neither run receives an answer prefix or candidates. First and Second count pairs with both answers correct for each reversal. Stable counts unchanged answers matching either candidate under the double change, including consistent errors. Whole requires all four correct. Shortcut counts answers choosing the maximum when asked for one true statement or following clue order when it is incorrect.",
@@ -415,6 +462,26 @@ def report():
             "| Budget | File | Generated tokens | Batched seconds | Student buffers MiB |",
             "|---:|---|---:|---:|---:|",
             *costs,
+            "",
+        ]
+    if patterns:
+        lines += [
+            "### Does changing the instruction change both answers correctly?",
+            "",
+            "These exploratory counts use the actual answers on 24 pairs with fixed clues per task. Reversed gives both answers in the wrong order. Shortcut repeats the maximum-count name or the letters in clue order. Opposite repeats the other candidate. Same other repeats a different answer. Changed other gives two different answers including at least one outside the pair. Missing includes an absent or unfinished response. The counts partition the 24 pairs.",
+            "",
+            "| Tokens | File | Task | Both right | Reversed | Shortcut | Opposite | Same other | Changed other | Missing |",
+            "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *patterns,
+            "",
+        ]
+    if timing:
+        lines += [
+            "The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.",
+            "",
+            "| File | Task | Tokens used | Unfinished | Native | Closed | Limit | Early |",
+            "|---|---|---:|---:|---:|---:|---:|---:|",
+            *timing,
             "",
         ]
     if coverage:
