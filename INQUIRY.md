@@ -38,7 +38,7 @@ On the [distraction and rewording test](reports/cognition.md#do-the-repairs-hand
 
 **The edit helped finishes and hurt starts.** With the whole answer withheld, the number of correct first digits fell from 272 to 199. The model [reached the last digit with a correct prefix](reports/cognition.md#did-generation-reach-the-right-final-position) on 171 questions before editing and 140 after. Among 127 cases where both generated the correct preceding digits, the original model finished 42 correctly and the edited model finished 64. This subset was identified after inspecting results.
 
-The edited model gained 39 complete answers and lost 22. Complete pairs rose from 9 to 15 out of 200. Repeated prompts produced identical sequences on 217 of 228 two-digit questions for the original file and 213 for the edited file. Small differences between runs can reflect runtime variability.
+The edited model gained 39 complete answers and lost 22. Complete pairs rose from 9 to 15 out of 200. On the same whole-number test the 2.69B reference student scored 390 out of 400 and completed 193 pairs. Repeated prompts produced identical sequences on 217 of 228 two-digit questions for the original file and 213 for the edited file. Small differences between runs can reflect runtime variability.
 
 ## Can the model improve its own draft?
 
@@ -86,11 +86,26 @@ The probe measures the input to the feed-forward down projection. Many computati
 | Wider | Smaller | 160 | 30 |
 | Wider | Wider | 354 | 164 |
 
-The joint gain was 253 digits. The two individual gains sum to 117. The gap of 136 measures an interaction on this accuracy scale. Transferring both at layer 20 gave 111 correct, and at layer 22 gave 292. The wider model itself scored 398. These interventions require the wider model whenever it provides the state.
+The joint gain was 253 digits. The two individual gains sum to 117. The gap of 136 measures an interaction on this accuracy scale. Transferring both at layer 20 gave 111 correct, and at layer 22 gave 292. The interaction was −6 at layer 20 and +145 at layer 22. Layer 21 gave the highest joint accuracy, while layer 22 showed a slightly larger interaction. The wider model itself scored 398. These interventions require the wider model whenever it provides the state.
 
 **The gate makes a substantial part of the answer information accessible to a linear classifier.** For the wider model, the classifier recovered 88 digits from the input, 318 from the activated gate and 397 from the product of the gate and the other branch at layer 21. For the smaller model the same figures were 87, 152 and 206. Each figure uses the same training split and the same ten-way test. Restricting the smaller model's own output to the ten digits left its score at 101. A larger vocabulary alone cannot explain the gap.
 
 **How much can the small model recover by itself?** Restoring the wider block at every position with the small model supplying its own inputs reached 165 of 400 and added 37,781,504 parameters including the adapter. Our same-size four-layer edit reached 183 and solved both questions in 58 of 200 pairs. This is a second gain of 82 individual digits on a fresh panel. The all-position transplant was tested in memory. The four-layer adapter was exported and reloaded.
+
+## Can the smaller model drive the wider block on its own?
+
+**On a new set of 400 questions, restoring a single wider block and adapting its input gave 327 correct last digits.** We [fit the input correction](reports/cognition.md#can-a-fitted-change-to-the-incoming-state-replace-the-wider-input) on 400 training questions and folded it into the gate and up projection weights. The smaller model then supplied every activation itself. It still received the correct calculation and all earlier answer digits.
+
+| Layer 21 width | Original /400 | Matched correction /400 | Shuffled correction /400 | Correct pairs before and after matching /200 |
+|---|---:|---:|---:|---:|
+| 2,048 | 108 | 128 | 68 | 22 → 24 |
+| 6,144 | 171 | 327 | 71 | 38 → 140 |
+
+The fitted correction helped by 20 digits in the narrow block and 156 in the wider one. That difference of 136 happens to equal the earlier interaction on a different panel. The two experiments change different things. We have [scheduled direct repeats](ACTIVATIONS.md#do-the-layer-21-interactions-repeat) of each.
+
+**Closer activations alone are a poor selection rule here.** Matching each training question to its own wider state cut the distance on unseen cases to 32.3% of its original value. Shuffling the targets within each task and depth also reduced that distance, to 63.2%, while hurting both models. We need to check the actual answers to distinguish those outcomes.
+
+The wider block adds 37,781,504 parameters, about 2.2% of the smaller base. We verified rollback in memory. We have yet to measure the exported size, latency, complete answers, independent reasoning or tool use of this specific change.
 
 ## What does the signal carry?
 

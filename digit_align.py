@@ -1,5 +1,6 @@
 """Fold a training-only correction of the incoming state into the layer 21 weights."""
 
+import argparse
 import random
 
 import digit_cross as c
@@ -9,13 +10,16 @@ from width_study import read
 
 f, s, b, r = c.f, c.s, c.b, c.r
 I = 21
-SEEDS = (794036, 794037)
+SEEDS = c.ALIGN_SEEDS
 PINNED = "ee1c7066fe730de91870111d4cf069e6db42d18db59202efca2b3e4ba52f5858"
 DONE = f.ROOT / "align.json"
+REPEAT = f.ROOT / "align-repeat.json"
 ARMS = ("unaltered", "matched", "shuffled")
 
 
-def panel():
+def panel(repeat=False):
+    if repeat:
+        return c.prompts(True)
     rows = f.cases(f.SEEDS[:2] + SEEDS)
     f.d.check_overlap(
         f.d.panel() + f.cases() + c.prompts()[f.SPLIT :] + rows[f.SPLIT :]
@@ -23,13 +27,13 @@ def panel():
     return rows
 
 
-def config():
+def config(repeat=False):
     result = c.checked()
     return {
         "version": 1,
         "layer": I,
-        "cases": digest(panel()),
-        "tokens": PINNED,
+        "cases": digest(panel(repeat)),
+        "tokens": c.REPEAT_PIN if repeat else PINNED,
         "ridge": f.ALPHA,
         "cross": digest(result),
         "reference": f.config()["model"],
@@ -100,15 +104,15 @@ def states(engine, rows):
     return out[: f.SPLIT, 2], out[: f.SPLIT, :2].flatten(0, 1), out[f.SPLIT :, 2]
 
 
-def run():
+def run(repeat=False):
     import torch
 
-    cfg = config()
+    cfg = config(repeat)
     parent = cfg["reference"]
-    questions = panel()
+    questions = panel(repeat)
     with torch.no_grad(), s.card_focus.deployed(s.n.SOURCE) as (engine, g):
         rows = f.material(engine.tok, questions)
-        if digest(rows) != PINNED:
+        if digest(rows) != cfg["tokens"]:
             raise ValueError("Different tokenization")
         wide = c.retain(engine)[I]
         adapters = b.donor(g)
@@ -166,9 +170,12 @@ def run():
             if c.decisions(engine, test) != initial:
                 raise ValueError("Failed rollback")
     validate(data)
-    if config() != cfg:
+    if config(repeat) != cfg:
         raise ValueError("Changed source")
-    write(DONE, {"config": cfg, "digest": digest(data), "data": data})
+    write(
+        REPEAT if repeat else DONE,
+        {"config": cfg, "digest": digest(data), "data": data},
+    )
 
 
 def validate(data):
@@ -190,19 +197,28 @@ def validate(data):
                     raise ValueError("Invalid score")
 
 
-def checked():
-    doc = read(DONE)
-    if doc["config"] != config() or doc["digest"] != digest(doc["data"]):
+def checked(repeat=False):
+    doc = read(REPEAT if repeat else DONE)
+    if doc["config"] != config(repeat) or doc["digest"] != digest(doc["data"]):
         raise ValueError("Changed alignment run")
     validate(doc["data"])
     return doc["data"]
 
 
-def job():
+def job(repeat=False):
     from campaign import Work
 
+    if repeat:
+        return Work(
+            "align-digit-input-repeat",
+            REPEAT,
+            ("./torch-run", "digit_align.py", "--repeat"),
+            (DONE,),
+        )
     return Work("align-digit-input", DONE, ("./torch-run", "digit_align.py"), (c.DONE,))
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repeat", action="store_true")
+    run(parser.parse_args().repeat)

@@ -7,6 +7,21 @@ import digit_cross as c
 
 
 class Cross(unittest.TestCase):
+    def test_repeated_interventions_share_only_calibration_with_earlier_sets(self):
+        import digit_align as a
+
+        rerun = c.prompts(True)
+        c.f.verify(rerun)
+        self.assertEqual(rerun, a.panel(True))
+        for panel in (c.f.cases(), c.prompts(), a.panel()):
+            self.assertEqual(panel[:400], rerun[:400])
+            self.assertFalse({q for q, _, _ in panel} & {q for q, _, _ in rerun[400:]})
+        for module in (a, c):
+            trial = module.job(True)
+            self.assertEqual(trial.requires, (module.DONE,))
+            self.assertNotEqual(trial.marker, module.DONE)
+            self.assertEqual(trial.command[-1], "--repeat")
+
     def test_cases_and_control(self):
         old = c.f.cases()
         rows = c.prompts()

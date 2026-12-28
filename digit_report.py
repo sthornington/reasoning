@@ -136,12 +136,12 @@ def completion():
     ]
 
 
-def crossing():
+def crossing(repeat=False):
     import digit_cross as c
 
-    if not c.DONE.exists():
+    if not (c.REPEAT if repeat else c.DONE).exists():
         return []
-    data = c.checked()
+    data = c.checked(repeat)
     lines = [
         "## Is the layer 21 change in the incoming state or the weights?",
         "",
@@ -186,7 +186,31 @@ def crossing():
                     *totals(rec["model"]["full"]),
                 )
             )
-    return [*lines, ""]
+    lines += [
+        "",
+        "### How much does the input change the effect of wider weights?",
+        "",
+        "Each count measures the change in correct last digits out of 400 when the wider weights replace the smaller ones at the final position. The interaction subtracts the first change from the second. Its size depends on the accuracy scale.",
+        "",
+        "| Layer | With smaller input | With wider input | Interaction |",
+        "|---|---:|---:|---:|",
+    ]
+    for i in c.SITES:
+        rec = data["sites"][str(i)]
+        nn, nw, wn, ww = [totals(rec[k]["model"]["full"])[0] for k in c.CELLS]
+        lines.append(row(i, nw - nn, ww - wn, ww - wn - nw + nn))
+    if repeat:
+        lines[0] = "## Does the interaction repeat on new questions?"
+        lines[2] = (
+            "The [repeat](ACTIVATIONS.md#do-the-layer-21-interactions-repeat) keeps the same models, training cases and intervention sites. It shares 400 new questions with the repeat of the input correction. Each question still comes with the reference calculation and earlier answer digits."
+        )
+        headings = {
+            "### What happens when we cross the state and the block?": "### What happens when we cross them again?",
+            "### How much does the input change the effect of wider weights?": "### How large is the interaction on the repeat?",
+        }
+        lines = [headings.get(line, line) for line in lines]
+        return [*lines, ""]
+    return [*lines, "", *crossing(True)]
 
 
 def review():
@@ -298,12 +322,12 @@ def review():
     return [*lines, ""]
 
 
-def alignment():
+def alignment(repeat=False):
     import digit_align as a
 
-    if not a.DONE.exists():
+    if not (a.REPEAT if repeat else a.DONE).exists():
         return []
-    data = a.checked()
+    data = a.checked(repeat)
     lines = [
         "## Can a fitted change to the incoming state replace the wider input?",
         "",
@@ -327,4 +351,19 @@ def alignment():
                     totals(result["digits"])[0],
                 )
             )
-    return [*lines, ""]
+    narrow, wide = (
+        totals(data[k]["matched"]["full"])[0] - totals(data[k]["unaltered"]["full"])[0]
+        for k in ("small", "wide")
+    )
+    lines += [
+        "",
+        f"The correction changed the narrow block's score by {narrow:+d} and the wide block's score by {wide:+d}. The interaction was {wide - narrow:+d} correct digits on the accuracy scale.",
+        "",
+    ]
+    if repeat:
+        lines[0] = "## Does the fitted input correction repeat on new questions?"
+        lines[2] = (
+            "The [repeat](ACTIVATIONS.md#do-the-layer-21-interactions-repeat) uses 400 new questions, the original calibration data and the same layer, width choices, correction and shuffled control. Each example still includes the calculation and earlier answer digits."
+        )
+        return lines
+    return lines + alignment(True)

@@ -6108,6 +6108,9 @@ On the [same 400 fresh questions](ACTIVATIONS.md#does-the-digit-edit-help-comple
 | 1.71B, digit mean | last | 180 | 156 | 44 | 46 | 95 | 88 |
 | 1.71B, digit mean | two | 155 | 76 | 18 | 23 | 44 | 93 |
 | 1.71B, digit mean | whole | 199 | 69 | 15 | 22 | 39 | 102 |
+| 2.69B trained steps | last | 398 | 393 | 196 | 3 | 289 | 7 |
+| 2.69B trained steps | two | 400 | 392 | 195 | 3 | 340 | 7 |
+| 2.69B trained steps | whole | 398 | 390 | 193 | 3 | 341 | 7 |
 
 ### Did generation reach the right final position?
 
@@ -6117,6 +6120,7 @@ When generating the full number, Prefix counts replies that reached the last dig
 |---|---:|---:|---:|---:|---:|
 | 1.71B trained steps | 171 | 52 | 52 | 53 | 217 |
 | 1.71B, digit mean | 140 | 75 | 69 | 103 | 213 |
+| 2.69B trained steps | 398 | 395 | 390 | 2 | 228 |
 
 ## Is the layer 21 change in the incoming state or the weights?
 
@@ -6151,6 +6155,16 @@ N uses the 1.71B student and W uses the 2.69B student. The first letter supplies
 | 22 | NW | 206 | 216 | 198 | 223 | 92 | 14 |
 | 22 | WN | 399 | 399 | 398 | 398 | 156 | 38 |
 | 22 | WW | 399 | 399 | 397 | 399 | 292 | 110 |
+
+### How much does the input change the effect of wider weights?
+
+Each count measures the change in correct last digits out of 400 when the wider weights replace the smaller ones at the final position. The interaction subtracts the first change from the second. Its size depends on the accuracy scale.
+
+| Layer | With smaller input | With wider input | Interaction |
+|---|---:|---:|---:|
+| 20 | 14 | 8 | -6 |
+| 21 | 58 | 194 | 136 |
+| 22 | -9 | 136 | 145 |
 
 ## Can a second pass review the last digit of the student's own answer?
 
@@ -6187,6 +6201,23 @@ Each operation has 200 questions, each with a changed partner. The first two cou
 | Repeat | provided | Add | 64 | 98 | 16 | 24 | 4 | 12 |
 | Repeat | unaided | Subtract | 0 | 0 | 0 | 0 | 0 | 0 |
 | Repeat | unaided | Add | 4 | 2 | 1 | 1 | 0 | 0 |
+
+## Can a fitted change to the incoming state replace the wider input?
+
+This [weight test](ACTIVATIONS.md#can-we-learn-the-wider-input-at-layer-21) changes the gate and up matrices in layer 21, then runs all positions with the small model's own activations. The training examples are shared with the earlier probes. The 400 test questions are new. Each includes the calculation and earlier digits. Restoring one wider block adds 37,781,504 parameters including its adapter. These edits run in memory and have no standalone evaluation yet.
+
+State error divides the distance to the wider incoming state by its original value over all 400 cases. The same change to the input is used for both widths. A value below one means a closer match. Accuracy counts actual unrestricted last digits. The last column counts correct predictions if the model can only choose a digit.
+
+| Block width | Fit | State error | Correct /400 | Both /200 | Digits /400 |
+|---|---|---:|---:|---:|---:|
+| 2,048 | unaltered | 1.000 | 108 | 22 | 109 |
+| 2,048 | matched | 0.323 | 128 | 24 | 132 |
+| 2,048 | shuffled | 0.632 | 68 | 7 | 68 |
+| 6,144 | unaltered | 1.000 | 171 | 38 | 181 |
+| 6,144 | matched | 0.323 | 327 | 140 | 345 |
+| 6,144 | shuffled | 0.632 | 71 | 9 | 78 |
+
+The correction changed the narrow block's score by +20 and the wide block's score by +156. The interaction was +136 correct digits on the accuracy scale.
 
 ## Which arithmetic changes can the model follow unaided?
 

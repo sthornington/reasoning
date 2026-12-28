@@ -1,5 +1,6 @@
 """Separate the information entering a block from the weights acting on it."""
 
+import argparse
 from contextlib import contextmanager
 
 import digit_edit as e
@@ -10,28 +11,43 @@ from width_study import read
 
 f, r, b, s = e.f, e.r, e.b, e.s
 DONE = f.ROOT / "cross.json"
+REPEAT = f.ROOT / "cross-repeat.json"
 SITES = (20, 21, 22)
+ALIGN_SEEDS = (794036, 794037)
+REPEAT_SEEDS = (828913, 828914)
+REPEAT_PIN = "0cd58004a8940761a63033c1ca201e52661cc8dce047c69bdb14ebdc63b859ae"
 SEEDS = (640831, 640832)
 PINNED = "b0b3c383b8bc624e518135eb7380a3a79714e0faa8b44fd36ca8ef9f94c52922"
 CELLS = ("NN", "NW", "WN", "WW")
 STAGES = ("input", "gate", "up", "product")
 
 
-def prompts():
+def prompts(repeat=False):
+    if repeat:
+        rows = f.cases(f.SEEDS[:2] + REPEAT_SEEDS)
+        alignment = f.cases(f.SEEDS[:2] + ALIGN_SEEDS)
+        f.d.check_overlap(
+            f.d.panel()
+            + f.cases()
+            + prompts()[f.SPLIT :]
+            + alignment[f.SPLIT :]
+            + rows[f.SPLIT :]
+        )
+        return rows
     rows = f.cases(f.SEEDS[:2] + SEEDS)
     f.d.check_overlap(f.d.panel() + f.cases() + rows[f.SPLIT :])
     return rows
 
 
 @trained_order.source_snapshot()
-def config():
+def config(repeat=False):
     result = e.checked()
     return {
         "version": 1,
         "sites": list(SITES),
         "fit": digest(result),
-        "tokens": PINNED,
-        "data": digest(prompts()),
+        "tokens": REPEAT_PIN if repeat else PINNED,
+        "data": digest(prompts(repeat)),
         "reference": f.config()["model"],
     }
 
@@ -157,18 +173,18 @@ def cell(layer, source, weights, adapter, raw, labels):
     return features, outputs[f.SPLIT :], err
 
 
-def run():
+def run(repeat=False):
     import torch
 
-    cfg = config()
+    cfg = config(repeat)
     parent = cfg["reference"]
-    questions = prompts()
+    questions = prompts(repeat)
     labels = f.labels(questions)
     scores = {}
     inputs, outputs, adapters, matrices = {}, {}, {}, {}
     with torch.no_grad(), s.card_focus.deployed(s.n.SOURCE) as (engine, g):
         rows = f.material(engine.tok, questions)
-        if digest(rows) != PINNED:
+        if digest(rows) != cfg["tokens"]:
             raise ValueError("Changed pairs")
         matrices["W"] = retain(engine)
         adapters["W"] = b.donor(g)
@@ -234,11 +250,14 @@ def run():
         with s.d.install(engine, adapters["N"]):
             if decisions(engine, test) != scores["small"]:
                 raise ValueError("Weight rollback failed")
-    if config() != cfg:
+    if config(repeat) != cfg:
         raise ValueError("Changed source")
     data = {"scores": scores, "sites": sites}
     validate(data)
-    write(DONE, {"config": cfg, "digest": digest(data), "data": data})
+    write(
+        REPEAT if repeat else DONE,
+        {"config": cfg, "digest": digest(data), "data": data},
+    )
 
 
 def validate(data):
@@ -277,20 +296,29 @@ def validate(data):
             raise ValueError("Invalid accuracy")
 
 
-def checked():
-    doc = read(DONE)
+def checked(repeat=False):
+    doc = read(REPEAT if repeat else DONE)
     data = doc["data"]
-    if doc["config"] != config() or doc["digest"] != digest(data):
+    if doc["config"] != config(repeat) or doc["digest"] != digest(data):
         raise ValueError("Changed factorial")
     validate(data)
     return data
 
 
-def job():
+def job(repeat=False):
     from campaign import Work
 
+    if repeat:
+        return Work(
+            "cross-digit-block-repeat",
+            REPEAT,
+            ("./torch-run", "digit_cross.py", "--repeat"),
+            (DONE,),
+        )
     return Work("cross-digit-block", DONE, ("./torch-run", "digit_cross.py"), (e.DONE,))
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repeat", action="store_true")
+    run(parser.parse_args().repeat)

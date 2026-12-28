@@ -429,7 +429,9 @@ def order_followups(early_layouts, trimmed):
             yield main_fit[-1]
             yield digit_align.job()
             yield suffix[3]
+            yield digit_align.job(repeat=True)
             yield digit_teacher.job()
+            yield digit_cross.job(repeat=True)
     for runs, control in zip(digit_runs, suffix[4:], strict=True):
         yield from runs
         yield control
