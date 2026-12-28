@@ -206,6 +206,7 @@ def order_followups(early_layouts, trimmed):
     import renamed_paths
     import transfer_trial
     import verdict_fit
+    import verdict_language
     import verdict_map
 
     def reserve(roles):
@@ -270,6 +271,7 @@ def order_followups(early_layouts, trimmed):
     yield from criterion_trial.jobs("direct")
     yield verdict_fit.job()
     yield from compact_lora_trial.jobs(crossed=True)
+    yield from verdict_language.jobs()
     yield from transfer_jobs
     yield from criterion_trial.jobs("deliberating")
     yield from boundary[2:]

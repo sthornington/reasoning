@@ -200,10 +200,10 @@ async def teacher(engine, k, meta):
         checked(k, mode)
 
 
-def adapter(k, mode):
-    cfg = spec(k, mode)
+def adapter(k, mode, *, config=spec, path=marker, evaluator=evaluate):
+    cfg = config(k, mode)
     model, edit = p.path(r.SOURCE), c.path(k)
-    log = marker(k, mode).with_suffix(".log")
+    log = path(k, mode).with_suffix(".log")
     log.parent.mkdir(parents=True, exist_ok=True)
 
     def verify():
@@ -232,7 +232,7 @@ def adapter(k, mode):
         ):
             raise ValueError("Inactive LoRA")
         engine = e.Student(client, mode, e.pr.BATCH)
-        rows = asyncio.run(evaluate(engine, mode))
+        rows = asyncio.run(evaluator(engine, mode))
     verify()
     return rows, {
         "buffers": t.budgets(log.read_text(errors="replace"), k),

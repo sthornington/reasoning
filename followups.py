@@ -112,6 +112,7 @@ def screen():
     from source_report import report as source_map_results
     from switch_report import results as buttons
     from trained_report import report as trained_results
+    from verdict_language import report as comparison_transfer
     from verdict_report import report as swapped_verdicts
     from work_curve_report import report as readouts
     from work_literal_report import report as printed_answers
@@ -321,6 +322,7 @@ def screen():
             *response_boundary(),
             *swapped_verdicts(),
             *independent_comparison(),
+            *comparison_transfer(),
             *logic_checks(),
             *route_budgets(),
             *readouts(),
