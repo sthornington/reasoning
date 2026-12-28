@@ -70,7 +70,9 @@ def spec(k):
     }
 
 
-def outcomes(rows, replies):
+def outcomes(rows, replies, *, limit=s.c.TOOLS["direct"]):
+    if limit not in (24, 96):
+        raise ValueError("Unknown first-action budget")
     seen = {}
     for ((missing, above, target, order), _), (text, n, done) in zip(
         rows, replies, strict=True
@@ -78,10 +80,10 @@ def outcomes(rows, replies):
         if (
             not isinstance(text, str)
             or type(n) is not int
-            or not 1 <= n <= s.c.TOOLS["direct"]
+            or not 1 <= n <= limit
             or type(done) is not bool
             or not done
-            and (text or n != s.c.TOOLS["direct"])
+            and (text or n != limit)
         ):
             raise ValueError("Missing response or changed limit")
         kind, key = g.e.parse(text, done, g.book)

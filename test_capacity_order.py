@@ -75,6 +75,24 @@ class Order(unittest.TestCase):
                 j.command[0], "./vllm-run" if role == "teacher" else "./torch-run"
             )
 
+    def test_same_prompts_at_longer_direct_limit(self):
+        plan = list(campaign.plan())
+        for k, job in zip(native.ROLES, native.jobs(extended=True), strict=True):
+            self.assertEqual(plan.count(job), 1)
+            self.assertNotEqual(job.marker, native.marker(k))
+            self.assertEqual(job.marker, native.marker(k, extended=True))
+            self.assertIn("--extended", job.command)
+            self.assertEqual(
+                native.config(k, extended=True), {**native.config(k), "limit": 96}
+            )
+        panel = o.panel()
+        replies = [["", 96, False]] * len(panel)
+        scores = o.counts(o.outcomes(panel, replies, limit=96))
+        self.assertEqual((scores["strict"], scores["database"]), (0, 0))
+        self.assertRaises(ValueError, o.outcomes, panel, replies)
+        replies[0] = ["WEB", 96, False]
+        self.assertRaises(ValueError, o.outcomes, panel, replies, limit=96)
+
     def test_direct_dense_replies_use_generated_tokens_and_include_stop(self):
         def generate(prompts, cap, traces):
             traces.extend([[1], list(range(cap))])

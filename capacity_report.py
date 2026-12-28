@@ -438,6 +438,57 @@ def levels():
     ]
 
 
+def native_budgets():
+    import capacity_native as native
+
+    rows = []
+    previous = {}
+    for extended in (False, True):
+        records = {
+            k: native.measured(k, extended=extended)
+            for k in native.ROLES
+            if native.marker(k, extended=extended).exists()
+        }
+        hits = {
+            k: {key for key, (ok, _) in replies.items() if ok}
+            for k, (replies, _) in records.items()
+        }
+        for k, (replies, done) in records.items():
+            correct = hits[k]
+            facts = sum(x[0] == x[2] for x in correct)
+            target = hits.get("teacher")
+            baseline = previous.get(k)
+            rows.append(
+                row(
+                    native.ROLES[k],
+                    96 if extended else 24,
+                    done,
+                    len(replies) - done,
+                    len(correct) - facts,
+                    facts,
+                    len(target) if target is not None else "–",
+                    len(target & correct) if target is not None else "–",
+                    len(target - correct) if target is not None else "–",
+                    len(correct & baseline) if baseline is not None else "–",
+                    len(correct - baseline) if baseline is not None else "–",
+                    len(baseline - correct) if baseline is not None else "–",
+                )
+            )
+        previous = hits
+    if not rows:
+        return []
+    return [
+        "### Did the model finish the request?",
+        "",
+        "The [two direct response limits](ACTIVATIONS.md#can-a-longer-direct-response-distinguish-timeout-from-a-wrong-request) use identical questions. A strict command requires the correct tool and argument and a completed reply. The teacher columns compare the same cases at the same budget. Both, gained and lost compare the 96-token trial with the same checkpoint at 24 tokens. A dash means that comparison is unavailable. These prompts test the first action only.",
+        "",
+        "| Model | Tokens | Finished /144 | Cut off | Web /96 | Database /48 | Teacher | Shared | Missed | Both | Gained | Lost |",
+        "|---|" + "---:|" * 11,
+        *rows,
+        "",
+    ]
+
+
 def card_orders():
     import capacity_native as native
     import capacity_order as order
@@ -1231,6 +1282,7 @@ def report():
         + evidence_match_report.report()
         + starts()
         + card_orders()
+        + native_budgets()
         + continuations()
         + reasoning()
         + tools()

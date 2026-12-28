@@ -1310,6 +1310,9 @@ def order_followups(early_layouts, trimmed):
                                             )
                                             yield from evidence_match_live.jobs()
                                             yield from capacity_native.jobs()
+                                            yield from capacity_native.jobs(
+                                                extended=True
+                                            )
                                             individual = fresh_rank.marker(
                                                 capacity_cross.HI
                                             )
