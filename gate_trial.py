@@ -138,7 +138,7 @@ def spec(k, mode):
     }
 
 
-async def evaluate(engine, mode, items=None):
+async def evaluate(engine, mode, items=None, *, cases=None):
     from mcp_client import connect
 
     if items is not None or mode not in t.MODE:
@@ -155,13 +155,21 @@ async def evaluate(engine, mode, items=None):
                 ):
                     raise ValueError("MCP evidence mismatch")
         if engine is not None:
-            return await e.assess(engine, call, mode, cat, panel(), book, render=render)
+            return await e.assess(
+                engine,
+                call,
+                mode,
+                cat,
+                panel() if cases is None else cases,
+                book,
+                render=render,
+            )
 
 
-def score(rows, mode):
+def score(rows, mode, *, cases=None):
     cat = read(h.x.h.SNAPSHOT)
     keys = {name: set() for name in ("first", "correct", "minimal", "reading")}
-    for q, r in zip(panel(), rows, strict=True):
+    for q, r in zip(panel() if cases is None else cases, rows, strict=True):
         if q["uid"] != r["uid"]:
             raise ValueError("Question mismatch")
         v = e.score(q, r["actions"], cat, t.MODE[mode], book)

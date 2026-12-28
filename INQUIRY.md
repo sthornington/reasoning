@@ -52,6 +52,21 @@ At 2.69B the first catalog shows the danger of optimizing one score. The strict 
 
 The [first-token measurements](reports/cognition.md#does-translating-an-activation-exchange-directly-into-weights-work) also diverged. On the independent catalog the full edit lowered the larger student's order sensitivity from 1.108 to 0.653 and increased the smaller student's from 0.617 to 0.815. The fits added 7,188,480 and 5,750,784 bytes respectively. We are [checking the choice of layers and the original file size](ACTIVATIONS.md#does-the-fit-require-the-selected-layers-and-extra-rank) and [repeating the protocol on three distinct checkpoints](ACTIVATIONS.md#can-the-search-and-weight-fit-transfer-to-different-checkpoints). This experiment has yet to establish that reasoning survives.
 
+## Which of the teacher's tool decisions survived?
+
+On the independent catalog, the 120B teacher completed 20 of 120 tasks with the required calls when limited to 24 tokens per turn. It supplied correct grounded answers on 23 tasks and passed 15 of the 24 reading controls. The table tracks the exact tasks it completed. A student can score higher overall while losing many of the teacher's successes.
+
+| Deployment | Strict /120 | Teacher kept /20 | Teacher missed | Grounded /120 | Reading /24 |
+|---|---:|---:|---:|---:|---:|
+| 3.22B padded control | 32 | 11 | 9 | 36 | 12 |
+| 3.22B full edit | 43 | 15 | 5 | 55 | 18 |
+| 2.69B padded control | 51 | 18 | 2 | 67 | 13 |
+| 2.69B full edit | 37 | 12 | 8 | 38 | 10 |
+
+The 3.22B edit retained all eleven teacher successes that the control had solved and added four. The 2.69B edit lost six and recovered none. Each comparison uses a single placement of the two cards per task. A [paired replay](ACTIVATIONS.md#does-the-model-complete-the-same-task-in-either-card-order) exchanges them throughout the interaction.
+
+**The short policy gives a weak teacher reference.** On 87 of the 120 tasks the teacher's first reply [failed the command parser](reports/cognition.md#how-does-the-teacher-start-each-task-at-24-tokens). All 87 ended after six tokens. None reached the limit. Of 72 tasks requiring the card lookup first, 64 started with an invalid reply. The recorded action codes cannot identify what the teacher intended. We need the deliberating reference before interpreting the gaps as evidence about reasoning.
+
 ## What changes without the tool adapter?
 
 **The layer selection failed its first check on the native 3B model.** We reran the procedure on the BF16 checkpoint without the local tool adapter. It chose layers 19, 23, 24 and 25. On the independent catalog, exchanging all four increased the average absolute order gap from 0.667 to 2.366. Every one of nine random sets did better. Transferring the original layer numbers from the adapted student lowered the gap to 0.556.

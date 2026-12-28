@@ -7920,50 +7920,52 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 
 | File | First /120 | Grounded /120 | Complete /120 | Both /60 | Reading /24 | Whole /12 | Teacher lost | Layer 0 parent lost | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Intact | 37 | 28 | 28 | 9 | 20 | 0 | – | 18 | 3,689.79 | 8.96 |
-| Cut | 9 | 2 | 2 | 0 | 2 | 0 | – | 33 | 3,407.87 | 9.37 |
-| Layer 0 parent | 54 | 37 | 35 | 9 | 15 | 0 | – | 0 | 3,411.53 | 10.84 |
-| Mapped, protected | 83 | 66 | 51 | 15 | 13 | 0 | – | 7 | 3,411.53 | 12.45 |
-| Mapped, open | 79 | 59 | 42 | 12 | 7 | 0 | – | 7 | 3,411.53 | 13.62 |
-| Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | – | 11 | 3,411.53 | 12.60 |
-| Quiet, protected | 98 | 52 | 39 | 2 | 10 | 0 | – | 14 | 3,411.53 | 13.14 |
-| Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | – | 16 | 3,694.36 | 12.81 |
-| Intact, both orders | 64 | 53 | 39 | 14 | 20 | 0 | – | 12 | 3,694.36 | 12.86 |
-| Intact, last only | 50 | 39 | 36 | 13 | 20 | 0 | – | 11 | 3,694.36 | 11.14 |
-| Intact, both orders at random sites | 51 | 48 | 45 | 20 | 23 | 0 | – | 9 | 3,694.36 | 11.04 |
-| Cut, both orders | 71 | 47 | 44 | 14 | 17 | 0 | – | 10 | 3,411.53 | 10.88 |
-| Refit then cut, both orders | 76 | 41 | 41 | 11 | 13 | 0 | – | 17 | 3,411.53 | 10.23 |
-| Intact, work difference | 59 | 46 | 35 | 14 | 22 | 0 | – | 13 | 3,694.36 | 12.06 |
-| Intact, half difference | 60 | 51 | 38 | 15 | 20 | 0 | – | 10 | 3,694.36 | 11.98 |
-| Intact, reversed difference | 68 | 53 | 42 | 17 | 23 | 0 | – | 12 | 3,694.36 | 12.55 |
-| Intact, scaled down | 48 | 39 | 35 | 14 | 23 | 0 | – | 11 | 3,694.36 | 10.51 |
-| Intact, rotated change | 64 | 52 | 39 | 13 | 20 | 0 | – | 11 | 3,694.36 | 12.19 |
-| Cut, work difference | 73 | 34 | 34 | 8 | 15 | 0 | – | 18 | 3,411.53 | 10.43 |
-| Cut, scaled down | 61 | 32 | 32 | 9 | 16 | 0 | – | 17 | 3,411.53 | 9.48 |
-| Cut, rotated change | 70 | 35 | 35 | 8 | 15 | 0 | – | 18 | 3,411.53 | 10.03 |
-| Intact, masked tool update | 64 | 53 | 40 | 14 | 22 | 0 | – | 12 | 3,694.36 | 12.22 |
-| Intact, masked repair | 59 | 46 | 35 | 11 | 21 | 0 | – | 12 | 3,694.36 | 11.94 |
-| Cut, locally fitted repair | 65 | 41 | 36 | 9 | 14 | 0 | – | 13 | 3,411.53 | 10.89 |
-| Cut, locally scaled | 50 | 32 | 32 | 8 | 17 | 0 | – | 11 | 3,411.53 | 9.28 |
-| Cut, locally rotated | 66 | 44 | 42 | 13 | 18 | 0 | – | 11 | 3,411.53 | 10.62 |
-| Local 2.69B, rank sites | 73 | 49 | 43 | 12 | 14 | 0 | – | 8 | 3,411.53 | 11.26 |
-| Local 2.69B, size control | 69 | 44 | 39 | 10 | 13 | 0 | – | 11 | 3,411.53 | 11.28 |
-| Intact, padded adapter | 52 | 36 | 32 | 8 | 12 | 0 | – | 16 | 3,701.22 | 12.35 |
-| Intact, learned swap | 66 | 55 | 43 | 15 | 18 | 0 | – | 11 | 3,701.22 | 12.39 |
-| Intact, half swap | 58 | 46 | 40 | 13 | 17 | 0 | – | 12 | 3,701.22 | 11.90 |
-| Intact, reverse swap | 47 | 29 | 27 | 4 | 9 | 0 | – | 20 | 3,701.22 | 11.97 |
-| Cut, padded adapter | 83 | 67 | 51 | 15 | 13 | 0 | – | 7 | 3,417.01 | 12.53 |
-| Cut, learned swap | 71 | 38 | 37 | 7 | 10 | 0 | – | 17 | 3,417.01 | 10.88 |
-| Cut, half swap | 73 | 55 | 44 | 12 | 12 | 0 | – | 13 | 3,417.01 | 11.73 |
-| Cut, reverse swap | 87 | 61 | 49 | 16 | 13 | 0 | – | 7 | 3,417.01 | 12.80 |
-| 1.71B, rank nine control | 23 | 9 | 9 | 0 | 10 | 0 | – | 31 | 2,917.04 | 5.89 |
-| 1.71B, remove match | 24 | 10 | 10 | 0 | 9 | 0 | – | 30 | 2,917.04 | 5.62 |
-| 1.71B, remove sign control | 24 | 10 | 10 | 0 | 10 | 0 | – | 30 | 2,917.04 | 5.65 |
+| 120B teacher | 29 | 23 | 20 | 5 | 15 | 0 | 0 | 19 | – | – |
+| Intact | 37 | 28 | 28 | 9 | 20 | 0 | 10 | 18 | 3,689.79 | 8.96 |
+| Cut | 9 | 2 | 2 | 0 | 2 | 0 | 19 | 33 | 3,407.87 | 9.37 |
+| Layer 0 parent | 54 | 37 | 35 | 9 | 15 | 0 | 4 | 0 | 3,411.53 | 10.84 |
+| Mapped, protected | 83 | 66 | 51 | 15 | 13 | 0 | 2 | 7 | 3,411.53 | 12.45 |
+| Mapped, open | 79 | 59 | 42 | 12 | 7 | 0 | 2 | 7 | 3,411.53 | 13.62 |
+| Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | 4 | 11 | 3,411.53 | 12.60 |
+| Quiet, protected | 98 | 52 | 39 | 2 | 10 | 0 | 7 | 14 | 3,411.53 | 13.14 |
+| Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | 8 | 16 | 3,694.36 | 12.81 |
+| Intact, both orders | 64 | 53 | 39 | 14 | 20 | 0 | 6 | 12 | 3,694.36 | 12.86 |
+| Intact, last only | 50 | 39 | 36 | 13 | 20 | 0 | 5 | 11 | 3,694.36 | 11.14 |
+| Intact, both orders at random sites | 51 | 48 | 45 | 20 | 23 | 0 | 4 | 9 | 3,694.36 | 11.04 |
+| Cut, both orders | 71 | 47 | 44 | 14 | 17 | 0 | 8 | 10 | 3,411.53 | 10.88 |
+| Refit then cut, both orders | 76 | 41 | 41 | 11 | 13 | 0 | 5 | 17 | 3,411.53 | 10.23 |
+| Intact, work difference | 59 | 46 | 35 | 14 | 22 | 0 | 6 | 13 | 3,694.36 | 12.06 |
+| Intact, half difference | 60 | 51 | 38 | 15 | 20 | 0 | 6 | 10 | 3,694.36 | 11.98 |
+| Intact, reversed difference | 68 | 53 | 42 | 17 | 23 | 0 | 4 | 12 | 3,694.36 | 12.55 |
+| Intact, scaled down | 48 | 39 | 35 | 14 | 23 | 0 | 5 | 11 | 3,694.36 | 10.51 |
+| Intact, rotated change | 64 | 52 | 39 | 13 | 20 | 0 | 6 | 11 | 3,694.36 | 12.19 |
+| Cut, work difference | 73 | 34 | 34 | 8 | 15 | 0 | 6 | 18 | 3,411.53 | 10.43 |
+| Cut, scaled down | 61 | 32 | 32 | 9 | 16 | 0 | 7 | 17 | 3,411.53 | 9.48 |
+| Cut, rotated change | 70 | 35 | 35 | 8 | 15 | 0 | 6 | 18 | 3,411.53 | 10.03 |
+| Intact, masked tool update | 64 | 53 | 40 | 14 | 22 | 0 | 6 | 12 | 3,694.36 | 12.22 |
+| Intact, masked repair | 59 | 46 | 35 | 11 | 21 | 0 | 6 | 12 | 3,694.36 | 11.94 |
+| Cut, locally fitted repair | 65 | 41 | 36 | 9 | 14 | 0 | 9 | 13 | 3,411.53 | 10.89 |
+| Cut, locally scaled | 50 | 32 | 32 | 8 | 17 | 0 | 9 | 11 | 3,411.53 | 9.28 |
+| Cut, locally rotated | 66 | 44 | 42 | 13 | 18 | 0 | 7 | 11 | 3,411.53 | 10.62 |
+| Local 2.69B, rank sites | 73 | 49 | 43 | 12 | 14 | 0 | 8 | 8 | 3,411.53 | 11.26 |
+| Local 2.69B, size control | 69 | 44 | 39 | 10 | 13 | 0 | 9 | 11 | 3,411.53 | 11.28 |
+| Intact, padded adapter | 52 | 36 | 32 | 8 | 12 | 0 | 9 | 16 | 3,701.22 | 12.35 |
+| Intact, learned swap | 66 | 55 | 43 | 15 | 18 | 0 | 5 | 11 | 3,701.22 | 12.39 |
+| Intact, half swap | 58 | 46 | 40 | 13 | 17 | 0 | 6 | 12 | 3,701.22 | 11.90 |
+| Intact, reverse swap | 47 | 29 | 27 | 4 | 9 | 0 | 12 | 20 | 3,701.22 | 11.97 |
+| Cut, padded adapter | 83 | 67 | 51 | 15 | 13 | 0 | 2 | 7 | 3,417.01 | 12.53 |
+| Cut, learned swap | 71 | 38 | 37 | 7 | 10 | 0 | 8 | 17 | 3,417.01 | 10.88 |
+| Cut, half swap | 73 | 55 | 44 | 12 | 12 | 0 | 6 | 13 | 3,417.01 | 11.73 |
+| Cut, reverse swap | 87 | 61 | 49 | 16 | 13 | 0 | 3 | 7 | 3,417.01 | 12.80 |
+| 1.71B, rank nine control | 23 | 9 | 9 | 0 | 10 | 0 | 17 | 31 | 2,917.04 | 5.89 |
+| 1.71B, remove match | 24 | 10 | 10 | 0 | 9 | 0 | 16 | 30 | 2,917.04 | 5.62 |
+| 1.71B, remove sign control | 24 | 10 | 10 | 0 | 10 | 0 | 16 | 30 | 2,917.04 | 5.65 |
 
 Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.
 
 | File | Neither | Wrong observation only | Right observation only | Right card only | Right card and wrong observation | Both right |
 |---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 1 | 1 | 0 | 13 | 5 | 15 |
 | Intact | 0 | 0 | 0 | 14 | 14 | 20 |
 | Cut | 0 | 0 | 0 | 2 | 0 | 2 |
 | Layer 0 parent | 0 | 6 | 2 | 14 | 13 | 15 |
@@ -8004,12 +8006,59 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 1.71B, remove match | 0 | 0 | 0 | 10 | 0 | 9 |
 | 1.71B, remove sign control | 0 | 0 | 0 | 10 | 0 | 10 |
 
+### Which independent teacher decisions survived at 24 tokens?
+
+Each cell counts shared successes, teacher successes the student missed, then student successes the teacher missed. The 120 tool decisions and 24 reading questions use the same evidence and budget. Grounded allows extra calls. Strict requires the correct sequence.
+
+| Student | Grounded shared / lost / added | Strict shared / lost / added | Reading shared / lost / added |
+|---|---:|---:|---:|
+| Intact | 10 / 13 / 18 | 10 / 10 / 18 | 12 / 3 / 8 |
+| Cut | 1 / 22 / 1 | 1 / 19 / 1 | 2 / 13 / 0 |
+| Layer 0 parent | 17 / 6 / 20 | 16 / 4 / 19 | 13 / 2 / 2 |
+| Mapped, protected | 20 / 3 / 46 | 18 / 2 / 33 | 11 / 4 / 2 |
+| Mapped, open | 20 / 3 / 39 | 18 / 2 / 24 | 7 / 8 / 0 |
+| Random, protected | 17 / 6 / 41 | 16 / 4 / 32 | 10 / 5 / 3 |
+| Quiet, protected | 15 / 8 / 37 | 13 / 7 / 26 | 8 / 7 / 2 |
+| Intact, lifted | 13 / 10 / 24 | 12 / 8 / 21 | 7 / 8 / 5 |
+| Intact, both orders | 16 / 7 / 37 | 14 / 6 / 25 | 13 / 2 / 7 |
+| Intact, last only | 16 / 7 / 23 | 15 / 5 / 21 | 13 / 2 / 7 |
+| Intact, both orders at random sites | 17 / 6 / 31 | 16 / 4 / 29 | 15 / 0 / 8 |
+| Cut, both orders | 15 / 8 / 32 | 12 / 8 / 32 | 14 / 1 / 3 |
+| Refit then cut, both orders | 16 / 7 / 25 | 15 / 5 / 26 | 11 / 4 / 2 |
+| Intact, work difference | 16 / 7 / 30 | 14 / 6 / 21 | 14 / 1 / 8 |
+| Intact, half difference | 16 / 7 / 35 | 14 / 6 / 24 | 13 / 2 / 7 |
+| Intact, reversed difference | 18 / 5 / 35 | 16 / 4 / 26 | 15 / 0 / 8 |
+| Intact, scaled down | 15 / 8 / 24 | 15 / 5 / 20 | 15 / 0 / 8 |
+| Intact, rotated change | 16 / 7 / 36 | 14 / 6 / 25 | 13 / 2 / 7 |
+| Cut, work difference | 14 / 9 / 20 | 14 / 6 / 20 | 13 / 2 / 2 |
+| Cut, scaled down | 13 / 10 / 19 | 13 / 7 / 19 | 14 / 1 / 2 |
+| Cut, rotated change | 14 / 9 / 21 | 14 / 6 / 21 | 13 / 2 / 2 |
+| Intact, masked tool update | 16 / 7 / 37 | 14 / 6 / 26 | 14 / 1 / 8 |
+| Intact, masked repair | 15 / 8 / 31 | 14 / 6 / 21 | 14 / 1 / 7 |
+| Cut, locally fitted repair | 11 / 12 / 30 | 11 / 9 / 25 | 12 / 3 / 2 |
+| Cut, locally scaled | 11 / 12 / 21 | 11 / 9 / 21 | 15 / 0 / 2 |
+| Cut, locally rotated | 14 / 9 / 30 | 13 / 7 / 29 | 15 / 0 / 3 |
+| Local 2.69B, rank sites | 14 / 9 / 35 | 12 / 8 / 31 | 12 / 3 / 2 |
+| Local 2.69B, size control | 13 / 10 / 31 | 11 / 9 / 28 | 11 / 4 / 2 |
+| Intact, padded adapter | 12 / 11 / 24 | 11 / 9 / 21 | 7 / 8 / 5 |
+| Intact, learned swap | 18 / 5 / 37 | 15 / 5 / 28 | 11 / 4 / 7 |
+| Intact, half swap | 16 / 7 / 30 | 14 / 6 / 26 | 10 / 5 / 7 |
+| Intact, reverse swap | 9 / 14 / 20 | 8 / 12 / 19 | 4 / 11 / 5 |
+| Cut, padded adapter | 20 / 3 / 47 | 18 / 2 / 33 | 11 / 4 / 2 |
+| Cut, learned swap | 12 / 11 / 26 | 12 / 8 / 25 | 8 / 7 / 2 |
+| Cut, half swap | 16 / 7 / 39 | 14 / 6 / 30 | 10 / 5 / 2 |
+| Cut, reverse swap | 20 / 3 / 41 | 17 / 3 / 32 | 11 / 4 / 2 |
+| 1.71B, rank nine control | 4 / 19 / 5 | 3 / 17 / 6 | 5 / 10 / 5 |
+| 1.71B, remove match | 5 / 18 / 5 | 4 / 16 / 6 | 5 / 10 / 4 |
+| 1.71B, remove sign control | 5 / 18 / 5 | 4 / 16 / 6 | 5 / 10 / 5 |
+
 ### Which exhibit pairs improved at 24 tokens?
 
 Group each exhibit with the partner that supplies its misleading observation. Compare the protected mapped refit with each other file. A win means more correct outcomes within one of the six groups. Both counts comparisons completed in both directions. Each cell shows wins, ties and losses. Two groups can share an irrelevant card, so these are descriptive counts.
 
 | Compared with | Complete | Both | Reading |
 |---|---:|---:|---:|
+| 120B teacher | 6 / 0 / 0 | 5 / 1 / 0 | 1 / 2 / 3 |
 | Intact | 6 / 0 / 0 | 4 / 2 / 0 | 0 / 2 / 4 |
 | Cut | 6 / 0 / 0 | 6 / 0 / 0 | 5 / 1 / 0 |
 | Layer 0 parent | 5 / 1 / 0 | 5 / 0 / 1 | 0 / 4 / 2 |
@@ -8157,6 +8206,17 @@ We [masked the same channels](ACTIVATIONS.md#which-deletion-changes-the-second-a
 | Intact, masked repair | First | Misleading | 0 | 1 | 23 | 23 | 23 | 0 |
 | Intact, masked repair | Independent | Relevant | 3 | 9 | 13 | 13 | 13 | 0 |
 | Intact, masked repair | Independent | Misleading | 2 | 17 | 3 | 3 | 3 | 0 |
+
+### How does the teacher start each task at 24 tokens?
+
+The initial action table counts command types before checking their arguments against the task. Invalid means generation finished but the parser rejected the reply. Cutoff means the reply did not finish. The final column gives the most frequent length among invalid replies and its count. The original records omit rejected text, so length alone cannot identify what went wrong.
+
+| Required | Tasks | Card | Measurement | Answer | Invalid | Cutoff | Tokens / count |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Both tools | 48 | 4 | 0 | 2 | 42 | 0 | 6 / 42 |
+| Card only | 24 | 2 | 0 | 0 | 22 | 0 | 6 / 22 |
+| Measurement only | 48 | 2 | 23 | 0 | 23 | 0 | 6 / 23 |
+| Reading | 24 | 0 | 2 | 22 | 0 | 0 | – |
 
 ## Which decisions did the two training methods share?
 

@@ -1688,3 +1688,13 @@ The native 14B model improved its first verdict after a random weight fit even a
 5. Run the exported files on the two separate tool catalogs, reading controls, unaided reasoning and games. Count successes kept and lost. Check bytes, parameter counts, buffers and latency separately. A smaller adapter leaves base model size unchanged.
 
 Run `./torch-run order_pair.py cut` and `./torch-run order_pair.py intact` after their corresponding `order_reflect.py` exports. The campaign schedules standalone evaluations.
+
+## Does the model complete the same task in either card order?
+
+Each independent catalog question originally had one card order. The paired deployment check reverses the two initial cards, keeping the model, instructions, exhibit, actual measurement, evidence availability, lookup limits and 24-token turn budget fixed. The question order in the batch stays fixed too. Verify that only the two card lines exchange places in every required history. The models can take different actions and receive the corresponding MCP results. Every retrieved record must match the local snapshot.
+
+For each model, intersect the two sets of successful trajectories by task identity. Report strict completions, correct answers allowing extra calls and reading controls separately. Test whether each model completes both inequalities in both card orders. Compare with the intersection of the teacher's own strict successes and show losses when the student weights change. Both layouts reuse twelve exhibits and the same underlying measurements. They form a paired intervention on a development panel.
+
+The first teacher run stored an invalid action code without retaining rejected text. During the teacher replay, repeat the first batch in its original order. Count matches of the parsed action, argument and token count. This cannot establish whether two invalid strings were the same. For rejected responses, count case differences, agreement of words and numbers after removing punctuation, and other response shapes. Discard the text. Keep all original invalid actions as failures.
+
+Use `.local/research-tools/bin/python order_replay.py check` to verify the histories and local MCP records. The campaign runs the paired trials with `order_replay.py` after the corresponding original files have been checked.

@@ -239,6 +239,7 @@ def order_followups(early_layouts, trimmed):
     import order_play
     import order_reflect
     import order_repeat
+    import order_replay
     import position_choice
     import projection_fit
     import projection_fold
@@ -580,6 +581,10 @@ def order_followups(early_layouts, trimmed):
                         if k.endswith(("-pad", "-full"))
                     ]
                     yield from layer_reserve.jobs(swap_tests)
+                    yield order_replay.job("teacher")
+                    for key in order_replay.FILES:
+                        if key != "teacher":
+                            yield order_replay.job(key)
                     yield from layer_reserve.jobs(card_order_fit.PAIRS)
                     for width in ("intact", "cut"):
                         yield order_control.job(width)

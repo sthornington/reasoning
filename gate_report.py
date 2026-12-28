@@ -14,6 +14,8 @@ from followups import row
 
 
 def report():
+    import order_replay
+
     if not h.DONE.exists():
         return []
     data = h.checked()
@@ -112,6 +114,9 @@ def report():
     lines += trial.t.route.axis.report()
     for mode, limit in trial.t.MODE.items():
         lines += independent(mode, limit)
+        lines += order_replay.first_report(mode)
+        if mode == "direct":
+            lines += order_replay.report()
     return lines
 
 
