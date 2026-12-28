@@ -13607,6 +13607,15 @@ The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games.
 | Main | Intact 3.22B | logic | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Main | Intact 3.22B | riddle | 1 | 14 | 0 | 1 | 13 | 1 | 0 | 0 |
 | Main | Intact 3.22B | rule | 3 | 3 | 2 | 1 | 2 | 0 | 1 | 1 |
+| Main | Selected sites | Pairs | 34 | 95 | 39 | 33 | 62 | 3 | 9 | 10 |
+| Main | Selected sites | Games | 1 | 24 | 8 | 1 | 23 | 0 | 7 | 7 |
+| Main | Selected sites | balance | 7 | 16 | 9 | 7 | 9 | 0 | 2 | 2 |
+| Main | Selected sites | order | 4 | 16 | 4 | 4 | 12 | 2 | 2 | 2 |
+| Main | Selected sites | grid | 11 | 16 | 12 | 11 | 5 | 0 | 1 | 1 |
+| Main | Selected sites | evidence | 9 | 16 | 12 | 9 | 7 | 1 | 4 | 4 |
+| Main | Selected sites | logic | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | Selected sites | riddle | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | Selected sites | rule | 3 | 3 | 2 | 2 | 1 | 0 | 0 | 1 |
 | Repeat | Recipient | Pairs | 18 | 48 | 17 | 17 | 31 | 0 | 0 | 0 |
 | Repeat | Recipient | Games | 6 | 12 | 6 | 6 | 6 | 0 | 0 | 0 |
 | Repeat | Intact 3.22B | Pairs | 33 | 48 | 17 | 32 | 16 | 15 | 0 | 0 |
@@ -13794,6 +13803,43 @@ The actual calls use the original format and 24-token budget with no prefix prov
 | Whole command | 24 | 24 | 24 | 0 | 20 | 13 |
 | Whole command sign control | 1 | 0 | 0 | 1 | 0 | 0 |
 | Search sign control | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Can a fixed adapter reproduce two different responses?
+
+We [fit one adapter](ACTIVATIONS.md#can-a-single-fixed-update-preserve-both-responses) to reproduce the whole-command projection on tool examples and the sign control on puzzles. The mean uses their average on every training example. The reversed fit swaps the two targets. The model receives no task label during inference. Each file attaches to the same 2.69B model. Costs cover the adapter alone.
+
+The last two columns measure error on the independent catalog and on replication puzzles. For every layer we use the same unedited inputs. We sum squared differences from the intended response across positions and layers and divide by the squared difference between the two original updates on those inputs. Zero is an exact match. An exact arithmetic mean would score 0.25. Both mean controls also have a rank limit.
+
+| File | Rank | Parameters | Bytes | Tool error | Puzzle error |
+|---|---:|---:|---:|---:|---:|
+| Activation fit | 7 | 258,048 | 516,832 | 0.0033 | 0.0001 |
+| Mean response | 7 | 258,048 | 516,832 | 0.2498 | 0.2499 |
+| Reversed fit | 7 | 258,048 | 516,832 | 0.9525 | 1.0046 |
+| Rank four activation fit | 4 | 147,456 | 295,648 | 0.0057 | 0.0005 |
+| Rank four mean | 4 | 147,456 | 295,648 | 0.2505 | 0.2495 |
+
+The following probes run all four layers together. A layer number means we replaced just that layer with its counterpart from the opposite rank-seven assignment. We verified exact replay after reload and rollback. The first two counts measure predicted search starts with missing and supplied evidence. We then supply the verb or the whole command and count correct separators and stops. The puzzle columns compare two candidate tokens at their first difference.
+
+| File | Layer exchanged | Missing /24 | Supplied /24 | Space /24 | Stop /24 | Logic /48 | Letters /48 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Recipient | None | 16 | 0 | 24 | 24 | 24 | 24 |
+| Whole command | None | 24 | 1 | 24 | 24 | 24 | 25 |
+| Whole command sign control | None | 1 | 0 | 2 | 12 | 24 | 34 |
+| Activation fit | None | 24 | 1 | 24 | 24 | 25 | 34 |
+| Activation fit | 4 | 24 | 1 | 24 | 24 | 24 | 33 |
+| Activation fit | 7 | 24 | 0 | 24 | 15 | 25 | 30 |
+| Activation fit | 17 | 24 | 1 | 18 | 21 | 24 | 31 |
+| Activation fit | 25 | 3 | 0 | 24 | 24 | 24 | 27 |
+| Mean response | None | 24 | 0 | 24 | 16 | 23 | 25 |
+| Reversed fit | None | 7 | 0 | 8 | 12 | 24 | 25 |
+| Reversed fit | 4 | 7 | 0 | 5 | 12 | 28 | 25 |
+| Reversed fit | 7 | 21 | 0 | 8 | 23 | 24 | 24 |
+| Reversed fit | 17 | 0 | 0 | 24 | 16 | 22 | 28 |
+| Reversed fit | 25 | 24 | 0 | 18 | 12 | 24 | 27 |
+| Rank four activation fit | None | 24 | 1 | 24 | 24 | 24 | 30 |
+| Rank four mean | None | 23 | 0 | 24 | 17 | 24 | 23 |
+
+These diagnostics reuse development panels. The [tool and game comparisons](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) measure independent performance as deployments finish.
 
 ### Does the projection repair transfer to separate students?
 
