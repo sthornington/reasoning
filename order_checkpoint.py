@@ -228,6 +228,8 @@ def counts(scores, panel):
 
 
 def report():
+    from card_order_report import contrast
+
     records = {role: checked(role) for role in DEPTH if marker(role).is_file()}
     if not records:
         return []
@@ -240,6 +242,7 @@ def report():
         "|---|---|---|---:|---:|---:|---:|---:|",
     ]
     comparisons = []
+    intervals = []
     for role, data in records.items():
         name = MODELS[role][0].split("-")[-3]
         scores = data["scores"]
@@ -275,6 +278,14 @@ def report():
                     )
                 )
             comparisons.append(row(name, LABELS[k], *draws))
+        for k, control in (("strong", "base"), ("mapped", "base"), ("full", "null")):
+            fields = []
+            for panel in GROUPS:
+                reduction, _, interval = contrast(
+                    counts(scores[control], panel)[0], counts(scores[k], panel)[0]
+                )
+                fields.extend((reduction, interval))
+            intervals.append(row(name, LABELS[k], LABELS[control], *fields))
     return [
         *lines,
         "",
@@ -283,6 +294,12 @@ def report():
         "| Checkpoint | Exchange | Random sets beaten on first /9 | On independent /9 |",
         "|---|---|---:|---:|",
         *comparisons,
+        "",
+        "For each comparison we subtract the intervention's mean absolute gap from the control's. Positive values mean less sensitivity to card order. The weight comparison uses the same fitting procedure at the first random set. Paired 95% intervals resample twelve exhibits with replacement 2,000 times, keeping both directions together. They describe exhibit variation within a checkpoint. They do not cover differences across random layer sets, retraining or architectures.",
+        "",
+        "| Checkpoint | Intervention | Control | First reduction | 95% interval | Independent reduction | 95% interval |",
+        "|---|---|---|---:|---|---:|---|",
+        *intervals,
         "",
     ]
 

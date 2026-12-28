@@ -42,18 +42,18 @@ def config(kind):
     }
 
 
-def shorten(a, b):
-    """Best rank-eight approximation to B @ A, without forming the full product."""
+def shorten(a, b, rank=d.RANK):
+    """Best fixed-rank approximation to B @ A, without forming the full product."""
     import torch
 
-    if a.shape[0] != b.shape[1] or a.shape[0] < d.RANK:
+    if a.shape[0] != b.shape[1] or not 0 < rank <= a.shape[0]:
         raise ValueError("Wrong factor ranks")
     qa, ra = torch.linalg.qr(a.cpu().double().T, mode="reduced")
     qb, rb = torch.linalg.qr(b.cpu().double(), mode="reduced")
     u, s, vh = torch.linalg.svd(rb @ ra.T, full_matrices=False)
-    left = s[: d.RANK].sqrt()[:, None] * (vh[: d.RANK] @ qa.T)
-    right = (qb @ u[:, : d.RANK]) * s[: d.RANK].sqrt()
-    residual = float(s[d.RANK :].norm() / s.norm())
+    left = s[:rank].sqrt()[:, None] * (vh[:rank] @ qa.T)
+    right = (qb @ u[:, :rank]) * s[:rank].sqrt()
+    residual = float(s[rank:].norm() / s.norm())
     return (left.to(a), right.to(b)), residual
 
 

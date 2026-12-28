@@ -235,6 +235,7 @@ def order_followups(early_layouts, trimmed):
     import omission_map
     import order_checkpoint
     import order_control
+    import order_pair
     import order_play
     import order_reflect
     import order_repeat
@@ -566,6 +567,12 @@ def order_followups(early_layouts, trimmed):
                             yield independent.pop("independent-direct-" + key)
                     yield from order_checkpoint.jobs()
                     yield gate_trial.reference()
+                    for width in ("cut", "intact"):
+                        yield order_pair.job(width)
+                        allocations = order_pair.arms(width)
+                        yield from state_tools.jobs("direct", allocations)
+                        for key in allocations:
+                            yield independent.pop("independent-direct-" + key)
                     # Check the pairing and its cost to reasoning before the ablations.
                     swap_tests = [
                         k
@@ -573,6 +580,7 @@ def order_followups(early_layouts, trimmed):
                         if k.endswith(("-pad", "-full"))
                     ]
                     yield from layer_reserve.jobs(swap_tests)
+                    yield from layer_reserve.jobs(card_order_fit.PAIRS)
                     for width in ("intact", "cut"):
                         yield order_control.job(width)
                         controls = order_control.arms(width)

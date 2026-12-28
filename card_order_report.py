@@ -66,6 +66,7 @@ def interactions(records):
 def report(teacher, available):
     import order_checkpoint
     import order_control
+    import order_pair
     import order_reflect
     import order_repeat
     import work_orientation
@@ -144,6 +145,7 @@ def report(teacher, available):
         + order_repeat.report(records)
         + order_reflect.report()
         + order_control.report()
+        + order_pair.report()
         + order_checkpoint.report()
         + export_table()
         + decisions(teacher, available)
@@ -215,6 +217,7 @@ def pair_counts(left, right):
 
 def paired_rows(scores):
     import order_control
+    import order_pair
     import order_reflect
     import rank_restore
     import work_mask
@@ -227,6 +230,17 @@ def paired_rows(scores):
         random, shifted, reduced, original = order_control.arms(kind)
         comparisons.extend((k, edits[0]) for k in (random, shifted, reduced))
         comparisons.append((original, reduced))
+        packed, donors, chosen, other = order_pair.arms(kind)
+        comparisons.extend(
+            [
+                (edits[0], packed),
+                (padded, donors),
+                (donors, chosen),
+                (padded, chosen),
+                (other, chosen),
+                (packed, chosen),
+            ]
+        )
     for name, (parent, target) in rank_restore.ROUTES.items():
         selected, control = rank_restore.arms(name)
         comparisons.extend(
@@ -385,6 +399,7 @@ def decisions(teacher, available):
         *f.RESTORE,
         *f.REFLECT,
         *f.CONTROLS,
+        *f.PAIRS,
     ):
         if key == "teacher":
             score = gold

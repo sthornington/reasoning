@@ -6649,6 +6649,14 @@ These [dense checkpoints](ACTIVATIONS.md#can-the-search-and-weight-fit-transfer-
 | 8B | Local weight fit | 19, 22, 26, 27 | 0.359 | 0 | 0.610 | 0 | 11 |
 | 8B | Reversed fit | 19, 22, 26, 27 | 1.047 | 0 | 0.949 | 0 | 2 |
 | 8B | Random sites fit | 7, 13, 19, 24 | 0.489 | 0 | 0.619 | 0 | 10 |
+| 14B | Original | – | 0.463 | 12 | 1.187 | 7 | – |
+| 14B | Local exchange | 3, 17, 38, 39 | 1.197 | 9 | 2.967 | 4 | 2 |
+| 14B | Relative depth | 27, 31, 34, 37 | 0.287 | 14 | 0.855 | 9 | 11 |
+| 14B | Quiet exchange | 1, 2, 13, 23 | 0.357 | 14 | 0.800 | 7 | 11 |
+| 14B | Random exchange | 7, 13, 19, 39 | 1.483 | 6 | 2.355 | 5 | 2 |
+| 14B | Local weight fit | 3, 17, 38, 39 | 0.855 | 15 | 2.166 | 5 | 3 |
+| 14B | Reversed fit | 3, 17, 38, 39 | 0.368 | 13 | 0.994 | 13 | 8 |
+| 14B | Random sites fit | 7, 13, 19, 39 | 1.054 | 15 | 2.156 | 16 | 1 |
 
 Lower gap counts the independent exhibits improved over the original after averaging the two comparison directions. Relative depth transfers only the selected positions from the adapted 3.22B model. The fit adds a rank-twelve update at every token in the four local layers. The reversed update uses its negative. The random fit learns the same map at the first random set. The following counts compare the mean gap after each exchange with nine random sets of four layers. These draws can overlap, so this is a descriptive comparison.
 
@@ -6658,6 +6666,22 @@ Lower gap counts the independent exhibits improved over the original after avera
 | 3B | Relative depth | 6 | 7 |
 | 8B | Local exchange | 8 | 9 |
 | 8B | Relative depth | 6 | 4 |
+| 14B | Local exchange | 2 | 0 |
+| 14B | Relative depth | 5 | 4 |
+
+For each comparison we subtract the intervention's mean absolute gap from the control's. Positive values mean less sensitivity to card order. The weight comparison uses the same fitting procedure at the first random set. Paired 95% intervals resample twelve exhibits with replacement 2,000 times, keeping both directions together. They describe exhibit variation within a checkpoint. They do not cover differences across random layer sets, retraining or architectures.
+
+| Checkpoint | Intervention | Control | First reduction | 95% interval | Independent reduction | 95% interval |
+|---|---|---|---:|---|---:|---|
+| 3B | Local exchange | Original | -2.230 | -3.017 to -1.511 | -1.700 | -2.352 to -0.991 |
+| 3B | Relative depth | Original | +0.364 | +0.184 to +0.569 | +0.111 | -0.085 to +0.316 |
+| 3B | Local weight fit | Random sites fit | -1.099 | -1.548 to -0.695 | -0.706 | -1.331 to -0.158 |
+| 8B | Local exchange | Original | +0.363 | +0.095 to +0.627 | +0.480 | +0.331 to +0.640 |
+| 8B | Relative depth | Original | +0.230 | +0.093 to +0.361 | +0.052 | -0.015 to +0.126 |
+| 8B | Local weight fit | Random sites fit | +0.130 | -0.016 to +0.263 | +0.009 | -0.086 to +0.112 |
+| 14B | Local exchange | Original | -0.734 | -1.218 to -0.302 | -1.780 | -2.755 to -0.823 |
+| 14B | Relative depth | Original | +0.175 | +0.113 to +0.237 | +0.332 | +0.159 to +0.538 |
+| 14B | Local weight fit | Random sites fit | +0.199 | -0.203 to +0.666 | -0.010 | -0.582 to +0.644 |
 
 ### What survives if we cut the model after training?
 

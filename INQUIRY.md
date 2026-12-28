@@ -4,7 +4,7 @@ We can find layers that affect the same decision in two related students. A new 
 
 ## What can we repeat across students and teachers?
 
-**We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** The 3.22B and 2.69B students descend from the same Ministral checkpoint. We are also [testing distinct checkpoints](reports/cognition.md#do-the-search-and-weight-fit-repeat-on-separate-checkpoints). Changing teachers has been tested separately in answer training.
+**We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** The 3.22B and 2.69B students descend from the same Ministral checkpoint. We also [tested three distinct checkpoints](reports/cognition.md#do-the-search-and-weight-fit-repeat-on-separate-checkpoints). Changing teachers has been tested separately in answer training.
 
 | Test | What repeated | What remains uncertain |
 |---|---|---|
@@ -58,7 +58,19 @@ The [first-token measurements](reports/cognition.md#does-translating-an-activati
 
 **On a separate native 8B checkpoint, the same selection rule did well at locating an effect.** It chose layers 19, 22, 26 and 27. Swapping activations there reduced the independent gap from 0.807 to 0.327, improved all twelve exhibits and beat all nine random sets. Yet the corresponding weight edit reduced the gap only to 0.610, close to the random fit at 0.619.
 
-On both native checkpoints the original, the locally selected exchange and the local weight fit scored zero of 24 independent comparisons requiring the correct first verdict in both orders. This limits what we can infer about the actual decision. The native checkpoints also differ from the deployed files in precision and runtime. We cannot attribute the change to the adapter alone.
+**The native 14B checkpoint reversed the 8B result.** Its local selection included the last two layers, 38 and 39, along with 3 and 17. Exchanging all four increased the gap from 1.187 to 2.967. Transferring the adapted 3.22B layer positions by relative depth reduced the gap to 0.855. This helped eleven of twelve exhibits but beat only four of nine random groups.
+
+| Native checkpoint | Original gap | Local exchange | Transferred positions | Local weight fit | Random weight fit |
+|---|---:|---:|---:|---:|---:|
+| 3B | 0.667 | 2.366 | 0.556 | 0.992 | 0.286 |
+| 8B | 0.807 | 0.327 | 0.755 | 0.610 | 0.619 |
+| 14B | 1.187 | 2.967 | 0.855 | 2.166 | 2.156 |
+
+The table uses the independent catalog. Transferred positions improved the average gap at all three sizes, though the estimated changes at 3B and 8B were compatible with zero. With actual weight changes, the local selection lost to the random fit at 3B and showed no clear advantage at 8B or 14B.
+
+The original 3B and 8B checkpoints and their local fits scored zero of 24 comparisons requiring the correct first verdict in both orders. At 14B, the original scored seven, the local fit five, its sign reversal thirteen and the random fit sixteen. The random fit increased order sensitivity despite improving verdicts. A small gap alone is a poor selection criterion. These native checkpoints differ from the deployed files in precision and runtime as well as adapter state.
+
+The [next test](ACTIVATIONS.md#can-two-layers-share-the-original-adapter-budget) requires the student to change its action when we replace the correct measurement with an irrelevant one. We measure all six pairs of candidate updates on the same base. The two chosen updates must fit in the original number of adapter parameters.
 
 ## Did the reasoning gain repeat on fresh questions?
 

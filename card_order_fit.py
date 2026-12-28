@@ -84,6 +84,16 @@ CONTROLS = {
         ("baseline", "parent refactored at rank eight"),
     )
 }
+PAIRS = {
+    f"pair-{kind}-{key}": f"{kind.title()}, {title}"
+    for kind in MODELS
+    for key, title in (
+        ("packed", "swap without padding"),
+        ("donors", "six rank cuts"),
+        ("chosen", "two layers together"),
+        ("other", "complementary pair"),
+    )
+}
 FILES = {
     **FITS,
     **RETURNED,
@@ -95,6 +105,7 @@ FILES = {
     **RESTORE,
     **REFLECT,
     **CONTROLS,
+    **PAIRS,
 }
 DELTA_RECEIPT = ROOT / "delta" / "complete.json"
 PROTECT_RECEIPT = ROOT / "protect" / "complete.json"
@@ -123,6 +134,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in PAIRS:
+        import order_pair
+
+        return order_pair.marker(family(k))
     if k in CONTROLS:
         import order_control
 
@@ -453,6 +468,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in PAIRS:
+        import order_pair
+
+        return order_pair.checked(family(k))["edits"][k]
     if k in CONTROLS:
         import order_control
 
