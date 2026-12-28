@@ -195,10 +195,12 @@ def order_followups(early_layouts, trimmed):
     import digit_completion
     import digit_cross
     import digit_edit
+    import digit_export
     import digit_read
     import digit_review
     import digit_route
     import digit_teacher
+    import digit_unaided
     import display_trial as display
     import down_lora
     import function_order
@@ -431,7 +433,19 @@ def order_followups(early_layouts, trimmed):
             yield suffix[3]
             yield digit_align.job(repeat=True)
             yield digit_teacher.job()
+            yield digit_export.job()
+            yield from digit_completion.trials(digit_export.FILES)
+            yield from state_tools.jobs("direct", digit_export.FILES)
+            yield from digit_unaided.trials(
+                ("native-steps", "block-match", "block-wide")
+            )
             yield digit_cross.job(repeat=True)
+            yield from state_completion.trials(digit_export.FILES)
+            yield from layer_reserve.jobs(digit_export.FILES)
+            yield from digit_unaided.trials(
+                ("state-steps", "block-shuffle", "block-repack")
+            )
+            yield from state_transfer.trials(digit_export.FILES)
     for runs, control in zip(digit_runs, suffix[4:], strict=True):
         yield from runs
         yield control

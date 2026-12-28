@@ -231,7 +231,16 @@ async def teacher(engine, k, meta):
         checked(k, mode)
 
 
-def adapter(k, mode, *, config=spec, path=marker, evaluator=evaluate, files=None):
+def adapter(
+    k,
+    mode,
+    *,
+    config=spec,
+    path=marker,
+    evaluator=evaluate,
+    files=None,
+    executable=None,
+):
     cfg = config(k, mode)
     if files is not None:
         model, edit = files
@@ -251,7 +260,7 @@ def adapter(k, mode, *, config=spec, path=marker, evaluator=evaluate, files=None
         log.open("w") as out,
         e.server(
             model,
-            str(e.BINS / "llama-server"),
+            str(executable or e.BINS / "llama-server"),
             slots=e.pr.BATCH,
             log=out,
             show_buffers=True,

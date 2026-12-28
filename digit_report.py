@@ -76,12 +76,16 @@ def interventions(data):
 
 
 def report():
+    import digit_export
+    import digit_unaided
+
     if not f.DONE.exists():
         return []
     lines = table(f.checked())
     if e.DONE.exists():
         lines += interventions(e.checked())
         lines += completion() + crossing() + review() + alignment()
+        lines += digit_export.report() + digit_unaided.report()
     return lines
 
 
@@ -106,6 +110,7 @@ def completion():
             "wide": "2.69B trained steps",
             "small": "1.71B trained steps",
             **e.FILES,
+            **c.sc.route.hybrid.FILES,
         }[k]
         trajectories.append(row(name, *details[k][1]))
         for mode, (first, exact, pairs, wrong) in v.items():

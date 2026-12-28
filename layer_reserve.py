@@ -100,14 +100,14 @@ def adapter_info(k):
 def adapter_base(k):
     if k not in EDITS:
         raise ValueError("Unknown adapter")
-    return (
-        bridge.path(bridge.BASE)
-        if k in native.FILES or k in route.FILES
-        else lora.b.path(t.BASE)
-    )
+    if k in route.FILES:
+        return route.base(k)
+    return bridge.path(bridge.BASE) if k in native.FILES else lora.b.path(t.BASE)
 
 
 def spec(k):
+    if k in route.hybrid.FILES:
+        return {**live.spec(t.BASE, MODE), "role": k, **route.deployment(k)}
     if k in bridge.FILES:
         return {
             **live.spec(t.BASE, MODE),
@@ -330,7 +330,11 @@ def run(k):
         )
     elif k in EDITS:
         live.run_plan(
-            file, spec(k), model_path=adapter_base(k), adapter=adapter_info(k)[0]
+            file,
+            spec(k),
+            model_path=adapter_base(k),
+            adapter=adapter_info(k)[0],
+            executable=route.executable(k),
         )
     elif k in ARMS:
         live.run_plan(

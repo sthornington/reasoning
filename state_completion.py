@@ -111,16 +111,13 @@ def marker(arm):
 
 def config(arm):
     if arm in route.FILES:
-        model = route.b.config()["narrow"]
-        adapter = route.info(arm)["sha256"]
+        identity = route.deployment(arm)
     else:
         meta = t.w.config(arm)
-        model = meta["model"]
-        adapter = meta["edits"][KEYS[arm]]
+        identity = {"model": meta["model"], "adapter": meta["edits"][KEYS[arm]]}
     return {
         "version": 1,
-        "model": model,
-        "adapter": adapter,
+        **identity,
         "cases": digest(examples()),
         "inputs": PINNED,
         "self": live.BUDGET,
@@ -179,7 +176,7 @@ def run(arm):
         log.open("w") as out,
         live.server(
             model,
-            str(live.BINS / "llama-server"),
+            str(route.executable(arm) or live.BINS / "llama-server"),
             slots=live.BATCH,
             log=out,
             show_buffers=True,

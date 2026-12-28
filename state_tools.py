@@ -39,6 +39,8 @@ def marker(k, mode):
 
 def spec(k, mode):
     marker(k, mode)
+    if k in route.hybrid.FILES:
+        return {**task.config(bridge.BASE, mode), **route.deployment(k)}
     if k in route.FILES:
         return {
             **task.config(bridge.BASE, mode),
@@ -90,7 +92,7 @@ def checked(k, mode):
 
 def adapter_files(k):
     if k in route.FILES:
-        return bridge.path(bridge.BASE), route.path(k)
+        return route.base(k), route.path(k)
     if k in native.FILES:
         return bridge.path(bridge.BASE), native.path(k)
     if k in bridge.EDITS:
@@ -112,6 +114,7 @@ def run(k, mode):
             path=marker,
             evaluator=task.evaluate,
             files=adapter_files(k),
+            executable=route.executable(k),
         )
     else:
         rows, cost = task.e.run_student(

@@ -105,7 +105,16 @@ The fitted correction helped by 20 digits in the narrow block and 156 in the wid
 
 **Closer activations alone are a poor selection rule here.** Matching each training question to its own wider state cut the distance on unseen cases to 32.3% of its original value. Shuffling the targets within each task and depth also reduced that distance, to 63.2%, while hurting both models. We need to check the actual answers to distinguish those outcomes.
 
-The wider block adds 37,781,504 parameters, about 2.2% of the smaller base. We verified rollback in memory. We have yet to measure the exported size, latency, complete answers, independent reasoning or tool use of this specific change.
+The wider block adds 37,781,504 parameters including the adapter, about 2.2% of the smaller base. We verified rollback in memory. We are testing [four standalone files](ACTIVATIONS.md#can-one-physically-wider-layer-preserve-the-repair) to distinguish the fitted correction, extra width and a second round of quantization.
+
+**The two uncorrected controls loaded and generated on the GB10 CPU.** We checked the mixed-width adapter before and after inference. These checks establish file compatibility. We have yet to measure the fitted file's standalone accuracy, latency and tool use.
+
+| Standalone student | Base parameters | Adapter parameters | Base bytes | Adapter bytes | Total bytes |
+|---|---:|---:|---:|---:|---:|
+| Original | 1,711,438,848 | 1,064,960 | 1,063,762,848 | 2,133,696 | 1,065,896,544 |
+| Wider block or requantized block | 1,749,187,584 | 1,097,728 | 1,083,325,472 | 2,199,232 | 1,085,524,704 |
+
+The controls add 19,628,160 bytes each over the original configuration. Each uses a local version of llama.cpp that reads a different feed-forward width for each layer. File sizes exclude the runtime itself. We have not tested this build on Apple hardware.
 
 ## What does the signal carry?
 

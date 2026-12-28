@@ -219,6 +219,8 @@ def collect(k, cfg, qs, prompts, log):
         settings = {"run_log": log, "prompt_ids": prompts}
         if k in z.EDITS:
             settings.update(model_path=z.adapter_base(k), adapter=z.adapter_info(k)[0])
+            if z.route.executable(k):
+                settings["executable"] = z.route.executable(k)
     rows = []
     seconds = 0
     with live.runner(cfg, **settings) as generate:

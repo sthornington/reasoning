@@ -14,7 +14,8 @@ from width_study import read
 
 ROOT = c.f.ROOT / "completion"
 INPUTS = ROOT / "tokens.json"
-ARMS = ("small", "units-real", "wide", "units-shift", "units-invert")
+ORIGINAL = ("small", "units-real", "wide", "units-shift", "units-invert")
+ARMS = (*ORIGINAL, *sc.route.hybrid.FILES)
 MODES = ("last", "two", "whole")
 LIMIT = 8
 
@@ -62,6 +63,7 @@ def marker(k):
 def config(k):
     source = sc.config(k)
     return {p: source[p] for p in ("model", "adapter", "batch")} | {
+        **({"runtime": source["runtime"]} if "runtime" in source else {}),
         "version": 1,
         "cases": c.PINNED,
         "limit": LIMIT,
@@ -154,7 +156,7 @@ def run(k):
         marker(k).with_suffix(".log").open("w") as log,
         live.server(
             model,
-            str(live.BINS / "llama-server"),
+            str(sc.route.executable(k) or live.BINS / "llama-server"),
             slots=live.BATCH,
             log=log,
             show_buffers=True,
@@ -196,7 +198,13 @@ def jobs():
         ("./torch-run", "digit_completion.py", "inputs"),
         (c.e.DONE,),
     )
-    for k in ARMS:
+    yield from trials(ORIGINAL)
+
+
+def trials(arms):
+    from campaign import Work
+
+    for k in arms:
         yield Work(
             "digit-suffix-" + k,
             marker(k),
@@ -209,7 +217,7 @@ def jobs():
                 "digit_completion.py",
                 k,
             ),
-            (INPUTS, c.e.DONE),
+            (INPUTS, sc.route.hybrid.DONE if k in sc.route.hybrid.FILES else c.e.DONE),
         )
 
 

@@ -1428,3 +1428,20 @@ After seeing both initial results, freeze the models, training data, depths, tem
 2. Repeat the four combinations of input and weights at layers 20, 21 and 22. Within each layer measure how much wider weights help under each input. Subtract the gain under the smaller input from the gain under the wider input. Compare layer 21 with both neighbors. Check the exported adapters on this same panel as well.
 
 The primary prediction in each test is a positive interaction at layer 21 in the number of correct last digits. Both tests still supply the calculation and the earlier digits. Report the two interactions separately. The first changes weights at all positions. The second replaces a block output at a single position and may use the wider model at inference. Verify restoration in each run. The two measurements on shared questions are dependent.
+
+## Can one physically wider layer preserve the repair?
+
+Give layer 21 a feed-forward width of 6,144 in a 26-layer model whose remaining widths are 2,048. Use the 2.69B reference student's down projection and adapter at that layer in every condition. Copy the remaining base tensors and adapter factors from the 1.71B model. Test four physically distinct files.
+
+| File | Gate and up projections | Purpose |
+|---|---|---|
+| Fitted input | Fold the matched training correction into both and encode again | Test transfer into the portable weights |
+| Wider block | Copy the wider model's packed bytes directly | Measure the effect of width alone |
+| Shuffled input | Fit to reassigned training states and encode again | Check whether the question to state correspondence matters |
+| Requantized block | Decode and encode again with no correction | Measure damage from the second quantization |
+
+Use only the original 400 training cases for the fit. Verify the starting model, match all four pre-encoding measurements to the input correction repeat, and measure last digits and complete pairs after reloading on that same panel. Reject mismatches in the tensor inventory, packed bytes, layer widths, parameter counts, adapter factors or rollback. Record the file size including the width array. Use the local per-layer loader for all four files. Keep the cost of the second model used during training separate from the standalone cost.
+
+1. In the native runtime repeat the 400-question suffix test with progressively fewer supplied digits. Count exact completions through the end marker against the original smaller model.
+2. On the same two sets of 400 bare questions as the 120B teacher, run both reference students and all four exports. Give the students the same single-pass 768-token policy, no reference work and no review. Report individual and paired teacher successes lost, student gains, arithmetic operations, unfinished replies, total tokens, GPU buffers and batched time. The two panels previously served as diagnostics. Treat them as development sets.
+3. Apply the existing catalog and reading tests, 64 calculation pairs, 112 reasoning pairs, 24 games and 128 distraction questions. Report these independently. These tests screen for damage outside the fitted task. Any candidate would still need new task families and fresh teacher comparisons before a claim about intelligence retention.

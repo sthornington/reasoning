@@ -187,14 +187,24 @@ def validate(data):
         if set(data[key]) != set(ARMS):
             raise ValueError("Incomplete controls")
         for rec in data[key].values():
-            if not 0 <= rec["nondigits"] <= f.SPLIT:
-                raise ValueError("Invalid response")
-            for kind in ("full", "digits"):
-                if len(rec[kind]) != 4 or not all(
-                    0 <= u <= 100 and max(0, u - 50) <= v <= u // 2
-                    for u, v in rec[kind]
-                ):
-                    raise ValueError("Invalid score")
+            validate_score(rec)
+
+
+def validate_score(rec):
+    if not 0 <= rec["nondigits"] <= f.SPLIT:
+        raise ValueError("Invalid response")
+    for kind in ("full", "digits"):
+        if len(rec[kind]) != 4 or not all(
+            0 <= u <= 100 and max(0, u - 50) <= v <= u // 2 for u, v in rec[kind]
+        ):
+            raise ValueError("Invalid score")
+    if sum(
+        d - n for (n, _), (d, _) in zip(rec["full"], rec["digits"], strict=True)
+    ) > rec["nondigits"] or any(
+        d < n or b < p
+        for (n, p), (d, b) in zip(rec["full"], rec["digits"], strict=True)
+    ):
+        raise ValueError("Digit restriction lost valid predictions")
 
 
 def checked(repeat=False):
