@@ -307,6 +307,7 @@ def order_followups(early_layouts, trimmed):
     import writer_sign
     import writer_sites
     import writer_teacher
+    import writer_tools
 
     def reserve(roles):
         return live.trials((key, "reserve") for key in roles)
@@ -775,11 +776,21 @@ def order_followups(early_layouts, trimmed):
                         writer_distill.keys(24)[0],
                     )
                     yield from work_repeat.trials(repeat_writers)
+                    yield writer_tools.mapping(24)
+                    yield from writer_tools.jobs(24, "direct", "independent")
                     yield from swap_teacher(24)
+                    yield from writer_tools.jobs(24, "direct", "first")
+                    # Compare with 117 solved tool tasks under the 768-token policy.
+                    long_tools = (*repeat_writers, *writer_teacher.keys(24)[:2])
+                    for model in long_tools[:3]:
+                        yield independent.pop("independent-deliberating-" + model)
                     yield from response_exports
                     repeat_controls = tuple(writer_delta.keys(24)[1:])
                     yield from work_repeat.trials(repeat_controls)
                     yield writer_sites.job(24)
+                    yield from writer_tools.jobs(24, "deliberating", "independent")
+                    for model in long_tools[3:]:
+                        yield independent.pop("independent-deliberating-" + model)
                     # Measure stopping effects on each checkpoint before its repairs.
                     middle_generation = iter(stream_reason.jobs("middle"))
                     yield next(middle_generation)
@@ -807,8 +818,12 @@ def order_followups(early_layouts, trimmed):
                     yield writer_reference.job("student", "repeat")
                     yield from writers(14)
                     yield from fit_response(14)
+                    yield writer_tools.mapping(14)
+                    yield from writer_tools.jobs(14, "direct", "independent")
+                    yield from writer_tools.jobs(14, "direct", "first")
                     yield from swap_teacher(14)
                     yield writer_sites.job(14)
+                    yield from writer_tools.jobs(14, "deliberating", "independent")
                     yield from native_generation
                     yield from deadlines
                     yield from work_repeat.trials(paired_stream.FILES)
@@ -843,7 +858,8 @@ def order_followups(early_layouts, trimmed):
                         key for key in trajectory_cut.FILES if key not in repeat_writers
                     )
                     for model in trajectory_cut.FILES:
-                        yield independent.pop("independent-deliberating-" + model)
+                        if model not in long_tools:
+                            yield independent.pop("independent-deliberating-" + model)
                     yield action_filter.job("intact")
                     filtered_intact = action_filter.arms("intact")[0]
                     yield from check_commands([filtered_intact])
