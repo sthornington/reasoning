@@ -235,6 +235,7 @@ def runner(
     adapter=None,
     profile=None,
     teacher_engine=None,
+    work_signatures=None,
 ):
     if profile is not None and adapter is None:
         raise ValueError("A request profile requires a resident adapter")
@@ -300,7 +301,16 @@ def runner(
 
             def batch(qs):
                 if plan["mode"] == "reserve":
-                    return reserve.generate(engine, direct, [engine.ids[p] for p in qs])
+                    inputs = [engine.ids[p] for p in qs]
+                    if work_signatures is None:
+                        return reserve.generate(engine, direct, inputs)
+                    traces = []
+                    replies = reserve.generate(engine, direct, inputs, traces=traces)
+                    work_signatures.extend(
+                        work_signature(v, r.state)
+                        for v, r in zip(traces, replies, strict=True)
+                    )
+                    return replies
                 return [
                     reserve.Reply(text, n + int(done), done, "native")
                     for text, n, done in engine.generate(qs, BUDGET)
@@ -313,6 +323,16 @@ def runner(
                 raise ValueError("Changed adapter")
     if checksum(gguf) != plan["model"]:
         raise ValueError("Model changed")
+
+
+def work_signature(tokens, state):
+    """Keep only length and digest for voluntary work, with no task-specific inputs."""
+    if state in ("limit", "early"):
+        return None
+    if state != "closed" or 35 not in tokens:
+        raise ValueError("Missing work boundary")
+    work = tokens[: tokens.index(35)]
+    return [len(work), digest(work)]
 
 
 class Timed:
@@ -450,6 +470,13 @@ def run_plan(
     )
     size = plan["batch"]
     old = data["rows"]
+    if plan.get("work_signatures"):
+        if games or role == "teacher" or mode != "reserve":
+            raise ValueError("Work signatures require student questions alone")
+        signatures = data.setdefault("work_signatures", [])
+        if len(signatures) != len(old):
+            raise ValueError("Missing work signatures")
+        override["work_signatures"] = signatures
     if (
         data["plan"] != plan
         or [r["uid"] for r in old] != [q.uid for q in qs[: len(old)]]

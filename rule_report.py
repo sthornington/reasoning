@@ -178,6 +178,7 @@ def paired(teacher, control, edit):
 def head_to_head(budget, results):
     for edit, alternatives in (
         ("rule-selected", r.FILES),
+        ("rule-work-valid", (*r.PROCESS, "rule-balanced")),
         ("track-24-gatedone", r.PHYSICAL),
         (reduced.KEEP, (reduced.PARENT, reduced.REST, reduced.SVD)),
         ("rule-balanced", (reduced.PARENT, "rule-skewed")),
@@ -427,6 +428,8 @@ def deployments():
 def report():
     if not s.DONE.exists():
         return []
+    import rule_work
+
     summaries, layers = maps(s.checked())
     lines = [
         "### Which layers distinguish a rule reversal from an equivalent request?",
@@ -607,4 +610,4 @@ def report():
             *families,
             "",
         ]
-    return lines
+    return lines + rule_work.report()

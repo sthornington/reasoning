@@ -75,6 +75,10 @@ class Report(unittest.TestCase):
             for key in rep.r.MODELS
         }
         rows = list(rep.head_to_head(24, results))
+        self.assertEqual(len(rows), 58)
+        self.assertEqual(len(set(rows)), 58)
+        del results["rule-work-valid"]
+        rows = list(rep.head_to_head(24, results))
         self.assertEqual(len(rows), 48)
         self.assertEqual(len(set(rows)), 48)
         for k in rep.r.MATCH:

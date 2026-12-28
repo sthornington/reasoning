@@ -15,7 +15,13 @@ BALANCE = {
     "rule-balanced": "Balanced names",
     "rule-skewed": "Skewed names",
 }
-TRAINED = {**FILES, **BALANCE}
+PROCESS = {
+    "rule-work-valid": "Verified calculation",
+    "rule-work-rotated": "Rotated calculation",
+    "rule-work-empty": "Empty calculation",
+    "rule-work-quiet": "Calculation at quiet sites",
+}
+TRAINED = {**FILES, **BALANCE, **PROCESS}
 PROTECT = {
     "rule-search": "Rank seven search",
     "rule-neutral": "Rank seven low sensitivity",
@@ -33,4 +39,4 @@ BLEND = {
     "rule-blend-four": "Rank four activation fit",
     "rule-blend-smallmean": "Rank four mean",
 }
-ALL = {**ADAPTERS, **BALANCE, **PROTECT, **MATCH, **BLEND}
+ALL = {**ADAPTERS, **BALANCE, **PROTECT, **MATCH, **BLEND, **PROCESS}

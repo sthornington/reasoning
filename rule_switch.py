@@ -14,6 +14,7 @@ from width_study import read
 
 FILES, REDUCED, ADAPTERS = rm.FILES, rm.REDUCED, rm.ADAPTERS
 ALL, TRAINED, BALANCE = rm.ALL, rm.TRAINED, rm.BALANCE
+PROCESS = rm.PROCESS
 PROTECT = rm.PROTECT
 MATCH = rm.MATCH
 BLEND = rm.BLEND
@@ -212,6 +213,8 @@ def spec(k, split="eval"):
         import rule_fit as f
 
         plan = {**z.spec(BASE), "role": k, "adapter": f.checked(k)["sha256"]}
+        if k in PROCESS:
+            plan["work_signatures"] = 1
     else:
         plan = z.spec(k)
     return {
@@ -228,6 +231,10 @@ def checked(k, split="eval"):
     qs = validate_cases()[split]
     record = read(marker(k, split))
     hits, _, _ = live.check_panel(record, spec(k, split), qs, [])
+    if k in PROCESS:
+        import rule_work
+
+        rule_work.verify_signatures(record)
     return record, hits
 
 

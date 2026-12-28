@@ -322,6 +322,7 @@ def order_followups(early_layouts, trimmed):
     import rule_split
     import rule_switch
     import rule_trace
+    import rule_work
     import selection_matched
     import state_bridge
     import state_completion
@@ -1338,6 +1339,17 @@ def order_followups(early_layouts, trimmed):
                                                     channel_contrast.keys(
                                                         19, timing=True
                                                     ),
+                                                )
+                                            yield rule_work.job()
+                                            for name in rule_switch.PROCESS:
+                                                yield rule_fit.job(name)
+                                                yield rule_switch.trial(name)
+                                                yield rule_direct.job(name)
+                                                yield from state_tools.jobs(
+                                                    "direct", (name,)
+                                                )
+                                                yield independent.pop(
+                                                    "independent-direct-" + name
                                                 )
                                             yield channel_contrast.job(24)
                                             yield channel_contrast.job(24, timing=True)

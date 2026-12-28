@@ -94,6 +94,14 @@ def configuration(k):
     }
     steps = schedule(len(pairs))
     extra = {}
+    if k in r.PROCESS:
+        import rule_work
+
+        if coverage != {"logic": 36, "riddle": 36}:
+            raise ValueError("Unexpected process training coverage")
+        extra["curriculum"] = digest(rule_work.lessons(pairs))
+        extra["process_tokens"] = rule_work.TOKENS[k]
+        extra["work_weight"] = 0.5
     if k in r.BALANCE:
         import rule_balance
 
@@ -112,7 +120,7 @@ def configuration(k):
         "steps": len(steps),
         "order": digest(steps),
         "seed": SEED,
-        "layers": control if k == "rule-quiet" else best,
+        "layers": control if k in ("rule-quiet", "rule-work-quiet") else best,
         "reverse": k == "rule-reversed",
         "rank": dl.RANK,
         "alpha": dl.ALPHA,
@@ -211,6 +219,13 @@ def train(engine, body, cfg, records, *, epochs=None):
     losses = []
     steps = schedule(len(records))
     visits = [0] * len(records)
+    loss_fn = objective
+    if cfg["key"] in r.PROCESS:
+        import rule_work
+
+        if epochs is None:
+            raise ValueError("Missing process curriculum")
+        loss_fn = rule_work.objective
     with torch.enable_grad(), install(body, cfg["layers"], params):
         for i, block in enumerate(steps, 1):
             examples = []
@@ -224,7 +239,7 @@ def train(engine, body, cfg, records, *, epochs=None):
             )
             opt.zero_grad(set_to_none=True)
             values, labels = predict(engine, examples)
-            loss = objective(values, labels, [q[1] for q in examples])
+            loss = loss_fn(values, labels, [q[1] for q in examples])
             loss.backward()
             if any(a.grad is None for a in flat):
                 raise ValueError("Disconnected update")
@@ -288,8 +303,19 @@ def run(k):
         card_focus.deployed(s.t.b.SOURCE) as (engine, gg),
         s.recipient(engine, gg) as body,
     ):
-        samples = encode(engine.tok, pairs, cfg["reverse"])
         epochs = None
+        if k in r.PROCESS:
+            import rule_work
+
+            lessons = rule_work.lessons(pairs)
+            if digest(lessons) != cfg["curriculum"]:
+                raise ValueError("Changed calculation schedule")
+            epochs = rule_work.encoded(engine.tok, lessons, k)
+            if digest(epochs) != cfg["process_tokens"]:
+                raise ValueError("Changed training token stream")
+            samples = epochs[0]
+        else:
+            samples = encode(engine.tok, pairs, cfg["reverse"])
         if k in r.BALANCE:
             import rule_balance
 

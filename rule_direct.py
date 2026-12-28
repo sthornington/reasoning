@@ -22,6 +22,7 @@ def marker(k):
 
 def spec(k):
     plan = r.spec(k)
+    plan.pop("work_signatures", None)
     ids = r.cached("eval", "direct")
     req = r.prompts("eval")
     return {
