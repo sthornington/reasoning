@@ -140,6 +140,18 @@ class Separator(unittest.TestCase):
             report.after_web(scores, rows, scores, panel, catalog),
             [2, 2, 0, 0, 2, 0, 2, 1, 1],
         )
+        other = [{**q, "condition": "mismatch"} for q in panel]
+        matched = {
+            "first": {("n", "mismatch", v) for v in (True, False)},
+            "minimal": {("n", "mismatch", True)},
+        }
+        self.assertEqual(
+            report.after_web(matched, rows, scores, other, catalog, "mismatch"),
+            [2, 0, 0, 0, 2, 0, 2, 1, 0],
+        )
+        self.assertEqual(
+            report.after_web(matched, rows, scores, other, catalog), [0] * 9
+        )
         rows[1]["actions"][1][1] = "NO 234 7.3"
         with self.assertRaises(ValueError):
             report.after_web(scores, rows, scores, panel, catalog)

@@ -936,13 +936,15 @@ def unrelated_month(rows, panel, catalog):
     return [before, after, both, before - both, after - both, answered, copied]
 
 
-def after_web(scores, rows, teacher, panel, catalog):
+def after_web(scores, rows, teacher, panel, catalog, condition="card"):
     """Distinguish source choice, copying and comparison on identical card cases."""
+    if condition not in ("card", "mismatch"):
+        raise ValueError("Expected a condition requiring a web request")
     first = set()
     more = invalid = yes = no = copied = right = 0
     for q, record in zip(panel, rows, strict=True):
         key = (q["name"], q["condition"], q["above"])
-        if q["condition"] != "card" or key not in scores["first"]:
+        if q["condition"] != condition or key not in scores["first"]:
             continue
         actions = record["actions"]
         if actions[0][:2] != ["web", q["month"]] or q["uid"] != record["uid"]:
@@ -982,7 +984,7 @@ def tools():
     from rule_retention import first_actions
 
     rows, actions, compared, paired = [], [], [], []
-    next_turn, unrelated = [], []
+    next_turn, unrelated, distracted = [], [], []
     for mode, limit in c.TOOLS.items():
         present = any(c.marker(k, mode).exists() for k in m.ALL)
         if not present and not g.marker("teacher", mode).exists():
@@ -1006,33 +1008,30 @@ def tools():
             panel = g.t.task.panel() if key == "first" else g.panel()
             required = {q["condition"]: q["need"] for q in panel}
             if key == "second":
-                next_turn.append(
-                    row(
-                        limit,
-                        LABELS["teacher"],
-                        *after_web(target, log["rows"], target, panel, catalog),
-                    )
-                )
+                histories = [("teacher", target, log["rows"])]
                 for trial in (codes.BASE, *m.LEVELS, *m.PREFIX, *m.MATCH):
                     if trial in deployments:
                         scores, doc = deployments[trial]
+                        events = doc[key]["rows"]
+                        histories.append((trial, scores[key], events))
                         unrelated.append(
                             row(
                                 limit,
                                 LABELS[trial],
-                                *unrelated_month(doc[key]["rows"], panel, catalog),
+                                *unrelated_month(events, panel, catalog),
                             )
                         )
-                        next_turn.append(
+                for trial, outcomes, events in histories:
+                    for group, output in (
+                        ("card", next_turn),
+                        ("mismatch", distracted),
+                    ):
+                        output.append(
                             row(
                                 limit,
                                 LABELS[trial],
                                 *after_web(
-                                    scores[key],
-                                    doc[key]["rows"],
-                                    target,
-                                    panel,
-                                    catalog,
+                                    outcomes, events, target, panel, catalog, group
                                 ),
                             )
                         )
@@ -1112,9 +1111,9 @@ def tools():
         "|---:|---|---|---:|---:|---:|---:|---:|",
         *paired,
         "",
-        "The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the wrong card or with all evidence supplied.",
+        "The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the right card paired with either an unrelated month or the correct measurement.",
         "",
-        "| Tokens | File | Web | Right month | Answer | Other | Wrong card web | Supplied web |",
+        "| Tokens | File | Web | Right month | Answer | Other | Unrelated month web | Supplied web |",
         "|---:|---|---:|---:|---:|---:|---:|---:|",
         *actions,
         "",
@@ -1129,6 +1128,12 @@ def tools():
         "| Tokens | File | Card alone | Extra observation | Both | Lost | Gained | Answered | Copied |",
         "|---:|---|" + "---:|" * 7,
         *unrelated,
+        "",
+        "The next table follows those extra-observation prompts after a correct request. Copied requires both the requested card number and the newly returned value. Correct includes the verdict. More lookups fail the shortest-search test.",
+        "",
+        "| Tokens | File | Right month | Shared calls | More lookups | Invalid | YES | NO | Copied | Correct | Shared wins |",
+        "|---:|---|" + "---:|" * 9,
+        *distracted,
         "",
         *(
             [

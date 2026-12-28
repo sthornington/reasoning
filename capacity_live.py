@@ -7,6 +7,7 @@ import math
 import capacity_mix as m
 import fresh_rank as fresh
 import gate_trial as g
+import trained_order
 import work_repeat as repeat
 from inquiry import write
 from skills_probe import digest
@@ -24,7 +25,9 @@ def marker(k, task):
     return m.ROOT / k / (task + ".json")
 
 
+@trained_order.source_snapshot()
 def config(k, task):
+    """Share ancestor verification within one check and repeat it after inference."""
     marker(k, task)
     if k in m.MATCH:
         import evidence_weight
