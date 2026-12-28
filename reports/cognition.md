@@ -6555,6 +6555,19 @@ We used the same verified 120B actions to refit rank-eight input factors in four
 | Cut, last only | 1,576,225,376 | 0.596 | 0.349 | 0.00008 | -0.163 | 0.430 |
 | Cut, both orders at random sites | 1,576,225,376 | 0.556 | 0.289 | 0.00011 | +0.196 | 0.579 |
 
+### Do the effects of four layers add up?
+
+On the twelve training pairs, add the reductions in the signed order gap from one layer at a time. Compare with the measured reduction when exchanging all four together. A negative remainder means the intervention reduced the signed gap less than the sum predicts. The strong sites were selected for large individual reductions on these pairs. This diagnostic cannot distinguish redundancy from cancellation or a nonlinear response later in the model.
+
+| Student | Layers | Sum of single effects | Together | Remainder |
+|---|---|---:|---:|---:|
+| Intact | strong | +4.463 | +2.951 | -1.512 |
+| Intact | quiet | +0.007 | -0.012 | -0.019 |
+| Intact | random | -2.084 | -2.153 | -0.070 |
+| Cut | strong | +1.331 | +0.613 | -0.718 |
+| Cut | quiet | +0.011 | +0.021 | +0.011 |
+| Cut | random | -0.407 | -0.414 | -0.007 |
+
 ### Does the same site selection reduce the size of the order effect at both widths?
 
 The first catalog prompted this [follow-up](ACTIVATIONS.md#do-the-same-layer-selection-rules-reduce-sensitivity-to-card-order-at-both-widths) when the signed gap changed direction. We took absolute values before averaging the two inequalities within each exhibit. The first comparison is exploratory. The independent catalog uses frozen sites. Lower means less sensitivity to order. Both actions can still be wrong.
@@ -6628,6 +6641,14 @@ These [dense checkpoints](ACTIVATIONS.md#can-the-search-and-weight-fit-transfer-
 | 3B | Local weight fit | 19, 23, 24, 25 | 1.324 | 0 | 0.992 | 0 | 4 |
 | 3B | Reversed fit | 19, 23, 24, 25 | 3.298 | 0 | 2.754 | 0 | 0 |
 | 3B | Random sites fit | 3, 6, 9, 25 | 0.226 | 0 | 0.286 | 0 | 10 |
+| 8B | Original | – | 0.669 | 0 | 0.807 | 0 | – |
+| 8B | Local exchange | 19, 22, 26, 27 | 0.306 | 0 | 0.327 | 0 | 12 |
+| 8B | Relative depth | 22, 26, 29, 32 | 0.439 | 0 | 0.755 | 0 | 9 |
+| 8B | Quiet exchange | 0, 1, 3, 9 | 0.673 | 0 | 0.783 | 0 | 10 |
+| 8B | Random exchange | 7, 13, 19, 24 | 0.496 | 0 | 0.617 | 0 | 12 |
+| 8B | Local weight fit | 19, 22, 26, 27 | 0.359 | 0 | 0.610 | 0 | 11 |
+| 8B | Reversed fit | 19, 22, 26, 27 | 1.047 | 0 | 0.949 | 0 | 2 |
+| 8B | Random sites fit | 7, 13, 19, 24 | 0.489 | 0 | 0.619 | 0 | 10 |
 
 Lower gap counts the independent exhibits improved over the original after averaging the two comparison directions. Relative depth transfers only the selected positions from the adapted 3.22B model. The fit adds a rank-twelve update at every token in the four local layers. The reversed update uses its negative. The random fit learns the same map at the first random set. The following counts compare the mean gap after each exchange with nine random sets of four layers. These draws can overlap, so this is a descriptive comparison.
 
@@ -6635,6 +6656,8 @@ Lower gap counts the independent exhibits improved over the original after avera
 |---|---|---:|---:|
 | 3B | Local exchange | 0 | 0 |
 | 3B | Relative depth | 6 | 7 |
+| 8B | Local exchange | 8 | 9 |
+| 8B | Relative depth | 6 | 4 |
 
 ### What survives if we cut the model after training?
 
@@ -6746,6 +6769,17 @@ Each entry counts successes unique to the left file, shared by both and unique t
 | Cut, both orders | Refit then cut, both orders | 12 / 7 / 17 | 10 / 5 / 19 | 3 / 9 / 2 |
 | Intact, last only | Refit then cut, last only | 16 / 6 / 9 | 12 / 1 / 14 | 6 / 11 / 0 |
 | Intact, both orders at random sites | Refit then cut, both orders at random sites | 9 / 22 / 14 | 11 / 18 / 10 | 12 / 6 / 1 |
+
+### How widely did the swap help across exhibits on the changed catalog?
+
+Compare full strength with the padded control. Up and down count exhibits with a net increase or decrease in completed decisions. Each exhibit contributes both inequalities and every tool condition. We resampled the twelve exhibits together with their paired results 2,000 times. The 95% intervals describe variation across these exhibits, excluding training variation and selection of the method. These exploratory panels reuse measurements.
+
+| Student | Criterion | Change in percentage points | 95% interval | Up /12 | Down /12 |
+|---|---|---:|---:|---:|---:|
+| Intact | Grounded | +19.444 | +8.333 to +30.556 | 8 | 0 |
+| Intact | Strict | +12.500 | +6.944 to +18.056 | 8 | 0 |
+| Cut | Grounded | -9.722 | -22.222 to +1.389 | 2 | 5 |
+| Cut | Strict | +6.944 | -1.389 to +15.278 | 6 | 2 |
 
 ### Can the tool update leave calculations alone?
 
@@ -8034,6 +8068,17 @@ Each entry counts successes unique to the left file, shared by both and unique t
 | Cut, mapped | Cut, both orders | 33 / 33 / 14 | 25 / 26 / 18 | 1 / 12 / 5 |
 | Intact, both orders | Refit then cut, both orders | 30 / 23 / 18 | 23 / 16 / 25 | 7 / 13 / 0 |
 | Cut, both orders | Refit then cut, both orders | 27 / 20 / 21 | 24 / 20 / 21 | 5 / 12 / 1 |
+
+### How widely did the swap help across exhibits on the independent catalog at 24 tokens?
+
+Compare full strength with the padded control. Up and down count exhibits with a net increase or decrease in completed decisions. Each exhibit contributes both inequalities and every tool condition. We resampled the twelve exhibits together with their paired results 2,000 times. The 95% intervals describe variation across these exhibits, excluding training variation and selection of the method. These exploratory panels reuse measurements.
+
+| Student | Criterion | Change in percentage points | 95% interval | Up /12 | Down /12 |
+|---|---|---:|---:|---:|---:|
+| Intact | Grounded | +15.833 | +8.333 to +24.167 | 9 | 0 |
+| Intact | Strict | +9.167 | +5.000 to +14.167 | 8 | 0 |
+| Cut | Grounded | -24.167 | -34.167 to -15.000 | 0 | 11 |
+| Cut | Strict | -11.667 | -17.500 to -5.000 | 1 | 9 |
 
 ### After the same successful first lookup, does narrowing change the next action?
 

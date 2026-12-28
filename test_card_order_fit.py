@@ -72,6 +72,23 @@ class OrderTraining(unittest.TestCase):
         self.assertEqual(report.contrast(a, a), ("+0.000", 0, "+0.000 to +0.000"))
         self.assertRaises(ValueError, report.contrast, a[:-1], a[:-1])
 
+    def test_exhibits_are_resampled_as_units(self):
+        import card_order_report as report
+
+        groups = [{i, i + 12} for i in range(12)]
+        base = set(range(12))
+        self.assertEqual(
+            report.breakdown(groups, base, set(range(24))),
+            ("+50.000", "+50.000 to +50.000", 12, 0),
+        )
+        swapped = base - {1, 2} | {13, 15}
+        self.assertEqual(report.breakdown(groups, base, swapped)[2:], (1, 1))
+        self.assertRaises(ValueError, report.breakdown, groups, base, {24})
+        self.assertRaises(ValueError, report.breakdown, groups[:-1], base, base)
+        self.assertRaises(
+            ValueError, report.breakdown, groups[:-1] + [groups[0]], base, base
+        )
+
     def test_grounded_with_extra_calls(self):
         import card_order_report as report
 

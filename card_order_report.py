@@ -35,6 +35,34 @@ def changes(data):
     }
 
 
+def interactions(records):
+    lines = []
+    for kind, record in records.items():
+        gaps = record["gaps"]["training"]
+        for k in ("strong", "quiet", "random"):
+            total = sum(record["single"][i] for i in record["sites"][k])
+            observed = mean(gaps["base"]) - mean(gaps[k])
+            lines.append(
+                row(
+                    kind.title(),
+                    k,
+                    *(f"{v:+.3f}" for v in (total, observed, observed - total)),
+                )
+            )
+    if not lines:
+        return []
+    return [
+        "### Do the effects of four layers add up?",
+        "",
+        "On the twelve training pairs, add the reductions in the signed order gap from one layer at a time. Compare with the measured reduction when exchanging all four together. A negative remainder means the intervention reduced the signed gap less than the sum predicts. The strong sites were selected for large individual reductions on these pairs. This diagnostic cannot distinguish redundancy from cancellation or a nonlinear response later in the model.",
+        "",
+        "| Student | Layers | Sum of single effects | Together | Remainder |",
+        "|---|---|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
 def report(teacher, available):
     import order_checkpoint
     import order_control
@@ -112,6 +140,7 @@ def report(teacher, available):
             )
     return (
         [*lines, ""]
+        + interactions(records)
         + order_repeat.report(records)
         + order_reflect.report()
         + order_control.report()
@@ -200,7 +229,9 @@ def paired_rows(scores):
         comparisons.append((original, reduced))
     for name, (parent, target) in rank_restore.ROUTES.items():
         selected, control = rank_restore.arms(name)
-        comparisons.extend(((parent, selected), (target, selected), (control, selected)))
+        comparisons.extend(
+            ((parent, selected), (target, selected), (control, selected))
+        )
     comparisons.extend(("order-cut-mapped", k) for k in f.LOCAL)
     comparisons.extend(("local-cut-full", k) for k in f.LOCAL if k != "local-cut-full")
     for k, sources in work_mask.SOURCES.items():
@@ -229,6 +260,54 @@ def paired_rows(scores):
     ]
 
 
+def breakdown(groups, base, edit):
+    if len(groups) != 12 or len({len(g) for g in groups}) != 1 or not groups[0]:
+        raise ValueError("Expected twelve balanced groups")
+    universe = set.union(*groups)
+    if len(universe) != sum(map(len, groups)) or not (base | edit) <= universe:
+        raise ValueError("Inconsistent group assignment")
+    delta = [len(g & edit) - len(g & base) for g in groups]
+    points, up, interval = contrast([100 * x / len(groups[0]) for x in delta], [0] * 12)
+    return points, interval, up, sum(x < 0 for x in delta)
+
+
+def swap_changes(scores, panel):
+    import order_reflect as o
+
+    checks = []
+    for kind in f.MODELS:
+        zero, full, *_ = o.arms(kind)
+        if zero in scores and full in scores:
+            checks.append((kind, zero, full))
+    if not checks:
+        return []
+    independent = panel.startswith("independent")
+    qs = o.gate.panel() if independent else f.t.panel()
+    groups = {}
+    for q in qs:
+        if q["need"] == "read":
+            continue
+        key = (q["name"], q["condition"], q["above"]) if independent else q["uid"]
+        groups.setdefault(q["name"], set()).add(key)
+    result = []
+    for kind, zero, full in checks:
+        for index, label in enumerate(("Grounded", "Strict")):
+            stats = breakdown(
+                list(groups.values()), scores[zero][index], scores[full][index]
+            )
+            result.append(row(kind.title(), label, *stats))
+    return [
+        f"### How widely did the swap help across exhibits on the {panel}?",
+        "",
+        "Compare full strength with the padded control. Up and down count exhibits with a net increase or decrease in completed decisions. Each exhibit contributes both inequalities and every tool condition. We resampled the twelve exhibits together with their paired results 2,000 times. The 95% intervals describe variation across these exhibits, excluding training variation and selection of the method. These exploratory panels reuse measurements.",
+        "",
+        "| Student | Criterion | Change in percentage points | 95% interval | Up /12 | Down /12 |",
+        "|---|---|---:|---:|---:|---:|",
+        *result,
+        "",
+    ]
+
+
 def paired(scores, panel):
     lines = paired_rows(scores)
     if not lines:
@@ -242,6 +321,7 @@ def paired(scores, panel):
         "|---|---|---:|---:|---:|",
         *lines,
         "",
+        *swap_changes(scores, panel),
     ]
 
 

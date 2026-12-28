@@ -25,6 +25,8 @@ Each student's own selection beat no swap, the original random set and the quiet
 
 The refit column measures an actual weight change. Training the selected layers made the larger student's order bias worse on both catalogs and the smaller student's better on both. The activation test alone did not predict that difference.
 
+**One repeatable finding concerns how the layers interact.** On the twelve training pairs, adding up the effects of the four selected layers [overestimated their combined effect](reports/cognition.md#do-the-effects-of-four-layers-add-up) at both widths. At 3.22B the individual reductions in the signed order gap summed to 4.46 log odds, compared with 2.95 measured together. At 2.69B the figures were 1.33 and 0.61. In the quiet and random control sets the discrepancy was at most 0.07. The layers were selected on these pairs, so the next test is whether this discrepancy holds on fresh pairs.
+
 ## Can we turn the exchange into a useful weight edit?
 
 **The gain repeated on two catalogs at 3.22B. It failed to transfer reliably to 2.69B.** We [fitted the effect of a swap](ACTIVATIONS.md#can-a-weight-change-reproduce-a-paired-activation-swap) using twelve training pairs. Each pair showed the same records in opposite orders. The exported model sees one prompt at a time. We used the same method at both widths, choosing the four layers and fitting the weights separately in each.
@@ -46,13 +48,17 @@ At 3.22B the full edit kept all eight strict successes on the first catalog and 
 
 At 2.69B the first catalog shows the danger of optimizing one score. The strict count increased by five while correct grounded answers allowing extra calls fell from 37 to 30. The student kept only 13 of the teacher's 27 strict successes, down from 18. On the independent catalog the full edit kept 29 of the control's 51 successes, lost 22 and added eight.
 
+**How widely did the gain repeat?** At 3.22B, eight of twelve exhibits improved their strict scores and four were unchanged on each catalog. At 2.69B on the independent catalog, one exhibit improved and nine declined. Resampling whole exhibits gave a 95% interval of +5.0 to +14.2 percentage points at 3.22B and −17.5 to −5.0 at 2.69B on that catalog. These intervals concern the twelve exhibits. They do not measure uncertainty across model families or retraining runs.
+
 The [first-token measurements](reports/cognition.md#does-translating-an-activation-exchange-directly-into-weights-work) also diverged. On the independent catalog the full edit lowered the larger student's order sensitivity from 1.108 to 0.653 and increased the smaller student's from 0.617 to 0.815. The fits added 7,188,480 and 5,750,784 bytes respectively. We are [checking the choice of layers and the original file size](ACTIVATIONS.md#does-the-fit-require-the-selected-layers-and-extra-rank) and [repeating the protocol on three distinct checkpoints](ACTIVATIONS.md#can-the-search-and-weight-fit-transfer-to-different-checkpoints). This experiment has yet to establish that reasoning survives.
 
 ## What changes without the tool adapter?
 
 **The layer selection failed its first check on the native 3B model.** We reran the procedure on the BF16 checkpoint without the local tool adapter. It chose layers 19, 23, 24 and 25. On the independent catalog, exchanging all four increased the average absolute order gap from 0.667 to 2.366. Every one of nine random sets did better. Transferring the original layer numbers from the adapted student lowered the gap to 0.556.
 
-None of these variants put the correct verdict first in both card orders on any of the 24 comparisons. This limits what we can infer about the actual decision. The native checkpoint also differs from the deployed file in precision and runtime. We cannot attribute the change to the adapter alone.
+**On a separate native 8B checkpoint, the same selection rule did well at locating an effect.** It chose layers 19, 22, 26 and 27. Swapping activations there reduced the independent gap from 0.807 to 0.327, improved all twelve exhibits and beat all nine random sets. Yet the corresponding weight edit reduced the gap only to 0.610, close to the random fit at 0.619.
+
+On both native checkpoints the original, the locally selected exchange and the local weight fit scored zero of 24 independent comparisons requiring the correct first verdict in both orders. This limits what we can infer about the actual decision. The native checkpoints also differ from the deployed files in precision and runtime. We cannot attribute the change to the adapter alone.
 
 ## Did the reasoning gain repeat on fresh questions?
 
