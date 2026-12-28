@@ -311,6 +311,7 @@ def order_followups(early_layouts, trimmed):
     import writer_sites
     import writer_teacher
     import writer_tools
+    import writer_unaided
 
     def reserve(roles):
         return live.trials((key, "reserve") for key in roles)
@@ -818,6 +819,7 @@ def order_followups(early_layouts, trimmed):
                     cross_eight = writer_teacher.keys(24)[1]
                     yield from work_repeat.trials((cross_eight,))
                     yield writer_cross.job(24, "8B")
+                    yield from writer_unaided.jobs()
                     yield from written
                     yield next(middle_answers)
                     yield next(small_answers)

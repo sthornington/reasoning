@@ -45,6 +45,7 @@ def report():
     import writer_delta
     import writer_distill
     import writer_effect
+    import writer_error
     import writer_geometry
     import writer_host
     import writer_identity
@@ -54,6 +55,7 @@ def report():
     import writer_sign
     import writer_sites
     import writer_tools
+    import writer_unaided
 
     if not h.DONE.exists():
         return []
@@ -182,6 +184,7 @@ def report():
         + writer_delta.report()
         + writer_effect.report()
         + writer_identity.report()
+        + writer_error.report()
         + writer_sign.report()
         + writer_sites.report()
         + writer_recovery.report()
@@ -189,6 +192,7 @@ def report():
         + writer_tools.report()
         + writer_mask.report()
         + writer_host.report()
+        + writer_unaided.report()
         + writer_cross.report()
         + writer_reference.report()
         + trajectory_prompt.report()
