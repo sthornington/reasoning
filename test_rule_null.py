@@ -29,6 +29,7 @@ class InputProjection(unittest.TestCase):
             )
             for key in (k, control):
                 a, b = files[key]
+                self.assertTrue(a.is_contiguous() and b.is_contiguous())
                 self.assertEqual(a.shape, (n.RANKS[key], 58))
                 edited = b.double() @ a.double()
                 original = self.b @ self.a

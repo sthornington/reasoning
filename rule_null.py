@@ -105,7 +105,8 @@ def project(pair, x):
                 operator_parts(values), s[:n], atol=1e-10, rtol=1e-10
             ):
                 raise ValueError("Changed spectrum")
-            files[name] = tuple(t.half() for t in values)
+            # Use the exported row-major layout for both GPU replay paths.
+            files[name] = tuple(t.half().contiguous() for t in values)
             stats[name] = {
                 "positions": len(x),
                 "dimension": len(basis),
@@ -177,6 +178,23 @@ def trial(engine, gg, body, cfg):
         for k, values in files.items():
             params[k].append(tuple(v.cuda() for v in values))
         print("Projected", site, stats[FULL]["dimension"], flush=True)
+    # Compare the original SVD layout with the row-major export layout on an
+    # identical selection batch. Only the verified row-major run is scored.
+    import torch
+
+    contiguous = params[HALF]
+    strided = [(a.T.contiguous().T, c) for a, c in contiguous]
+    with f.install(body, sites, strided):
+        first = b.s.x.forward(body, batches[0])
+    with f.install(body, sites, contiguous):
+        second = b.s.x.forward(body, batches[0])
+    if not torch.equal(base[0], b.s.x.forward(body, batches[0])):
+        raise ValueError("Layout check failed rollback")
+    print(
+        "Rank four differing hidden values by layout",
+        int((first != second).sum()),
+        flush=True,
+    )
     data = p.measure(
         engine, gg, body, sites, batches, base, parent, params, layers, ranks=RANKS
     )

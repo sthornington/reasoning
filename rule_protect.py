@@ -236,14 +236,14 @@ def measure(
                 single[j] = ps[j]
                 scores[str(site)] = web.measure(head(evaluate(single)))
             full = evaluate(ps)
-            if (
-                not torch.equal(full, evaluate(params[k]))
-                or torch.equal(full, original)
-                or torch.equal(full, before)
-                or not torch.equal(original, evaluate(parent))
-                or not torch.equal(before, s.x.forward(body, batch))
+            if not torch.equal(full, evaluate(params[k])):
+                raise ValueError(f"Deployment replay failed for {k} on {name}")
+            if torch.equal(full, original) or torch.equal(full, before):
+                raise ValueError(f"No distinct deployment effect for {k} on {name}")
+            if not torch.equal(original, evaluate(parent)) or not torch.equal(
+                before, s.x.forward(body, batch)
             ):
-                raise ValueError("Failed deployment replay or rollback")
+                raise ValueError(f"Rollback failed for {k} on {name}")
             scores["all"] = web.measure(head(full))
             panel[k] = scores
             print(name, k, "web starts", sum(scores["all"]["start"][::2]), flush=True)
