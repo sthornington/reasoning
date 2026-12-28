@@ -77,11 +77,13 @@ def interventions(data):
 
 def report():
     import digit_center
+    import digit_change
     import digit_export
     import digit_geometry
     import digit_parts
     import digit_rank
     import digit_sort
+    import digit_stage
     import digit_truncated
     import digit_unaided
 
@@ -90,11 +92,13 @@ def report():
     lines = table(f.checked())
     if e.DONE.exists():
         lines += interventions(e.checked())
-        lines += completion() + crossing() + review() + alignment()
+        lines += (
+            completion() + crossing() + review() + digit_change.report() + alignment()
+        )
         lines += digit_export.report() + digit_unaided.report()
         lines += digit_geometry.report() + digit_center.report() + digit_sort.report()
         lines += digit_parts.report() + digit_truncated.report()
-        lines += digit_rank.report()
+        lines += digit_rank.report() + digit_stage.report()
     return lines
 
 
@@ -106,6 +110,14 @@ def completion():
     trajectories = []
     if "small" not in scores:
         return []
+    by_task = []
+    lengths = [len(c.split(r, "whole")[1]) - 1 for r in c.cached()]
+    groups = [
+        {j for j, n in enumerate(lengths) if j // 100 % 2 == kind and n == digits}
+        for kind, digits in ((0, 2), (0, 3), (1, 2))
+    ]
+    if list(map(len, groups)) != [28, 172, 200]:
+        raise ValueError("Unexpected target lengths")
     lines = [
         "## How far can we remove the answer prefix in the standalone runtime?",
         "",
@@ -122,6 +134,13 @@ def completion():
             **c.sc.route.hybrid.FILES,
         }[k]
         trajectories.append(row(name, *details[k][1]))
+        first, correct, _, _ = v["whole"]
+        by_task.append(
+            row(
+                name,
+                *(f"{len(first & group)} / {len(correct & group)}" for group in groups),
+            )
+        )
         for mode, (first, exact, pairs, wrong) in v.items():
             base = scores["small"][mode][1]
             lines.append(
@@ -146,6 +165,14 @@ def completion():
         "| File | Prefix /400 | Through /400 | Exact /400 | Missed prefix /400 | Repeat /228 |",
         "|---|---:|---:|---:|---:|---:|",
         *trajectories,
+        "",
+        "### Is the first digit or the rest of the number wrong?",
+        "",
+        "Each cell gives correct first digits followed by exact complete replies when no answer digit was supplied. All rows receive the calculation. Grouping by the correct answer length is diagnostic. The generator does not receive the target length. Only subtraction includes three-digit answers, so overall differences by operation mix length and task.",
+        "",
+        "| File | Subtract two digits /28 | Subtract three digits /172 | Add two digits /200 |",
+        "|---|---:|---:|---:|",
+        *by_task,
         "",
     ]
 

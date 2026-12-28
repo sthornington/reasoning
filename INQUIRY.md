@@ -1,8 +1,38 @@
 # Can the student conserve reasoning and tool use?
 
-We improved the 1.71B student's last-digit score from 108 to 327 out of 400 by restoring one wider layer and adjusting how it reads its input. On 400 new questions the score rose from 96 to 341. The change adds 37.8 million parameters. Both tests supplied the calculation and earlier answer digits. The student still struggles to solve the problems unaided.
+We improved the 1.71B student's score from 52 to 162 complete answers out of 400 when given the calculation. Restoring one wider layer and adjusting how it reads its input added 19.6 MB to the exported model. Unaided, both files solved just 13 of 800 questions. The 120B teacher solved all 800.
 
 In the [layer 21 experiment](INQUIRY.md#can-the-smaller-model-drive-the-wider-block-on-its-own), the same input adjustment helped the wider block much more than the narrow one. A separate [four-layer experiment](INQUIRY.md#can-we-repair-a-prediction-without-supplying-the-right-digit) added 82 correct digits on each of two sets at the same file size. **The unaided gain failed to replicate.** On 800 questions without the calculation, the teacher solved 800 and the student solved 15 after [reviewing its own answers](INQUIRY.md#can-the-model-improve-its-own-draft). The unrestricted edit lost ground on tool use.
+
+## What survives in the standalone model?
+
+**The exported correction helps with the final operation.** On 400 questions with [the calculation supplied](reports/cognition.md#how-far-can-we-remove-the-answer-prefix-in-the-standalone-runtime), the model has to generate the entire number and stop. This panel differs from the 400-question export check. All runs used local llama.cpp. All 1.75B files occupy 1,085,524,704 bytes including the adapter.
+
+| File | First digit /400 | Whole /400 | Pairs /200 | Subtract /200 | Add /200 |
+|---|---:|---:|---:|---:|---:|
+| 1.71B original | 272 | 52 | 9 | 2 | 50 |
+| 1.75B width alone | 275 | 88 | 20 | 10 | 78 |
+| 1.75B fitted | 279 | 162 | 56 | 35 | 127 |
+| 1.75B shuffled | 278 | 37 | 2 | 6 | 31 |
+| 1.75B encoded again | 276 | 86 | 19 | 10 | 76 |
+| 2.69B reference | 398 | 390 | 193 | 198 | 192 |
+
+The fitted file gained 118 whole answers and lost eight compared with the original. It did little to [correct the first digit](reports/cognition.md#is-the-first-digit-or-the-rest-of-the-number-wrong). Among 172 three-digit subtraction answers, the original got the first digit right 111 times and finished two correctly. The fitted file started 110 correctly and finished 31.
+
+**Without the calculation the student usually adjusted the wrong total, when it responded at all to the changed number.** In the [one-pass test](reports/cognition.md#can-the-exported-block-improve-unaided-answers) the student and teacher each received up to 768 tokens. The same 400 pairs use the two arithmetic templates. Both answers in each pair must be correct to earn credit. Every pair should increase by one, because the final amount either increased by one in addition or decreased by one in subtraction.
+
+| File | Answers /800 | Pairs /400 | Correct change /400 | Reverse change /400 | GPU buffers MiB | Batched seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 800 | 400 | 400 | 0 | – | 1,700.3 |
+| 1.71B original | 13 | 1 | 24 | 34 | 2,916.78 | 38.3 |
+| 1.75B width alone | 9 | 1 | 31 | 31 | 2,943.55 | 38.0 |
+| 1.75B fitted | 13 | 2 | 114 | 18 | 2,943.55 | 38.1 |
+
+The fitted file lost 12 of the original's 13 correct answers and solved 12 others. On 112 pairs it [changed by the right amount](reports/cognition.md#do-unaided-answers-track-a-one-unit-change) while both answers were wrong. It missed 787 teacher answers. All three students finished every response. The teacher used a different runtime. The table excludes loading and process overhead.
+
+The effect was localized. On [16 other inventory families](reports/cognition.md#which-arithmetic-changes-can-the-model-follow-unaided), the fitted model followed a change to the last withdrawal seven times for a unit change and five times for a larger change. It followed zero changes to earlier withdrawals, pack count or pack size. It solved none of the 128 questions. The original solved two.
+
+Both the parent and the fitted model completed four of 72 [catalog decisions](reports/cognition.md#did-calculation-training-preserve-tool-decisions-at-24-tokens), keeping one of 27 teacher successes, and answered nine of 24 reading controls. The next [calculation test](ACTIVATIONS.md#which-intermediate-result-makes-the-repair-useful) supplies the expression alone or the subtotal and measures which step changes the outcome.
 
 ## Can the stronger student acquire tool use without losing reasoning?
 
@@ -91,6 +121,8 @@ We developed the rule on the first set and kept it fixed for 400 fresh questions
 
 **The [120B teacher solved all 800 questions unaided](reports/cognition.md#which-unaided-teacher-answers-did-the-two-pass-system-preserve).** The 1.71B student solved 11 before review and 15 after. It lost 785 teacher answers and 396 of 400 complete pairs after review. Both models had up to 768 tokens for the initial answer. Review added up to two tokens. The questions use two arithmetic templates, so the result measures a specific failure on these calculations.
 
+**The reviewer made the answers more sensitive to a one-unit change in the question, in both directions.** Each pair should give answers one unit apart, with the second higher. Across 400 pairs, the draft [changed by exactly the right amount](reports/cognition.md#do-unaided-answers-track-a-one-unit-change) 20 times and the reviewer did so 56 times. But the number of changes by one in the wrong direction rose from 33 to 49. The direction counts alone provide little evidence that the reviewer learned the rule. The teacher always changed its answer by the correct amount.
+
 The second pass takes up to two more tokens per eligible answer and requires a second adapter. On the unaided repeat, batched model calls took 17.7 seconds for the drafts and 24.3 including review. Loading and switching adapters took additional time. The local files total 1,068,030,240 bytes. The second pass has only been tested on numerical questions.
 
 ## Where does the answer become readable?
@@ -120,6 +152,16 @@ The probe measures the input to the feed-forward down projection. Many computati
 | Also earlier answer digits | 368 | 179 | 368 | 39 |
 
 The external sum adds the predicted units digits of the subtotal and signed operand modulo ten. Two errors can cancel, as they did five times with the calculation alone. Relabeling the subtotal digits at random removed the advantage. With only the question, none of the answer scores beat the chance expectation of 40. This experiment distinguishes retaining the supplied inputs from producing their result. It cannot tell us whether the model itself uses the features the probes found.
+
+**The difference repeated when we [physically ended each prompt at the measurement point](reports/cognition.md#does-the-result-survive-physically-shorter-inputs).** We trained on the original 400 examples and tested on 400 new ones at two other lengths. The following results are all from layer 21.
+
+| Information supplied | 1.71B both inputs | 1.71B direct answer | 2.69B both inputs | 2.69B direct answer |
+|---|---:|---:|---:|---:|
+| Question alone | 6 | 40 | 6 | 38 |
+| With calculation | 294 | 76 | 327 | 128 |
+| Also earlier digits | 393 | 213 | 400 | 398 |
+
+With the full prefix, the smaller student's activations retained both supplied numbers almost as often as the wider student's. The direct answer readout differed by 185 correct digits. At the question alone, the same linear method was weak in both models. This suggests studying how the answer becomes accessible during computation, including the work the model generates itself.
 
 ## How do the state and weights interact at layer 21?
 

@@ -73,7 +73,11 @@ class AmountResponse(unittest.TestCase):
         self.assertEqual(start.marker, a.INPUTS)
         for k, job in zip(a.ARMS, runs, strict=True):
             self.assertEqual(job.marker, a.marker(k))
-            self.assertEqual(job.requires, (a.INPUTS, a.v.marker(k)))
+            if k in a.z.route.hybrid.FILES:
+                self.assertEqual(job.requires, (a.INPUTS, a.z.route.hybrid.DONE))
+                self.assertIsNotNone(a.z.route.executable(k))
+            else:
+                self.assertEqual(job.requires, (a.INPUTS, a.v.marker(k)))
 
     def test_exact_change_keeps_sign_and_excludes_unfinished(self):
         rows = [

@@ -204,6 +204,7 @@ def order_followups(early_layouts, trimmed):
     import digit_review
     import digit_route
     import digit_sort
+    import digit_stage
     import digit_teacher
     import digit_truncated
     import digit_unaided
@@ -413,6 +414,10 @@ def order_followups(early_layouts, trimmed):
     )
     suffix = list(digit_completion.jobs())
     amount = list(amount_response.jobs())
+    amount_hybrid = {
+        work.key: work for work in amount if work.key.startswith("amount-block-")
+    }
+    amount = [work for work in amount if work.key not in amount_hybrid]
     for completion, tool, test, transfer_run in zip(
         state_completion.trials(answer_route.FILES),
         state_tools.jobs("direct", answer_route.FILES),
@@ -449,13 +454,16 @@ def order_followups(early_layouts, trimmed):
             yield digit_export.job()
             yield digit_truncated.job()
             yield from digit_completion.trials(digit_export.FILES)
-            yield from state_tools.jobs("direct", digit_export.FILES)
-            yield lift_repair.job()
-            yield from state_tools.jobs("direct", lift_repair.FILES)
-            yield from layer_reserve.jobs(lift_intact.PRIMARY)
             yield from digit_unaided.trials(
                 ("native-steps", "block-match", "block-wide")
             )
+            yield from state_tools.jobs("direct", digit_export.FILES)
+            yield from amount_hybrid.values()
+            yield lift_repair.job()
+            yield from state_tools.jobs("direct", lift_repair.FILES)
+            yield from digit_stage.jobs()
+            yield next(x for x in amount if x.key == "amount-teacher")
+            yield from layer_reserve.jobs(lift_intact.PRIMARY)
             yield digit_cross.job(repeat=True)
             yield from layer_reserve.jobs(lift_repair.PRIMARY)
             yield digit_sort.job()
@@ -479,7 +487,7 @@ def order_followups(early_layouts, trimmed):
     for k in (*state_fit.NATIVE, *gate_width.SMALL):
         yield independent.pop("independent-direct-" + k)
     yield from gate_factorial.jobs()
-    yield from amount[3:]
+    yield from (x for x in amount[3:] if x.key != "amount-teacher")
     repeats = state_protect.REPEAT
     for arm, fit, tool, test, transfer_run in zip(
         repeats,

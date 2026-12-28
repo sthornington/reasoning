@@ -32,6 +32,7 @@ ARMS = (
     z.t.INTACT,
     "route-answer",
     "route-invert",
+    *z.route.hybrid.FILES,
 )
 
 
@@ -235,7 +236,7 @@ def jobs():
             "amount-" + k,
             marker(k),
             (*cmd, "amount_response.py", k),
-            (INPUTS, v.marker(k)),
+            (INPUTS, z.route.hybrid.DONE if k in z.route.hybrid.FILES else v.marker(k)),
         )
 
 

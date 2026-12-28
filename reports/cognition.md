@@ -5726,6 +5726,14 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | 1.71B, answer sites | 12 | 5 | 0 | 9 | 26 | 0 | 2,916.78 | 4.57 |
 | 1.71B, reverse signal | 7 | 4 | 0 | 8 | 26 | 0 | 2,916.78 | 4.36 |
 | 1.71B, digit mean | 7 | 1 | 0 | 9 | 27 | 2 | 2,916.78 | 4.72 |
+| 1.75B, fitted input | 8 | 4 | 0 | 9 | 26 | 0 | 2,943.55 | 4.76 |
+| 1.75B, wider block | 8 | 4 | 0 | 9 | 26 | 0 | 2,943.55 | 4.79 |
+| 1.75B, shuffled input | 7 | 4 | 0 | 9 | 26 | 0 | 2,943.55 | 4.47 |
+| 1.75B, requantized block | 8 | 4 | 0 | 9 | 26 | 0 | 2,943.55 | 4.81 |
+| Intact, lifted | 25 | 9 | 1 | 8 | 21 | 0 | 3,694.36 | 12.51 |
+| Intact, half | 0 | 0 | 0 | 15 | 27 | 0 | 3,694.36 | 7.90 |
+| Intact, shuffled | 0 | 0 | 0 | 17 | 27 | 0 | 3,694.36 | 3.96 |
+| Intact, random sites | 20 | 7 | 2 | 8 | 23 | 0 | 3,694.36 | 11.38 |
 
 ### Where does the first command fail at 24 tokens?
 
@@ -5759,6 +5767,14 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | 1.71B, answer sites | 12 | 0 | 8 | 0 | 52 | 0 |
 | 1.71B, reverse signal | 7 | 0 | 7 | 0 | 58 | 0 |
 | 1.71B, digit mean | 7 | 0 | 0 | 0 | 58 | 7 |
+| 1.75B, fitted input | 8 | 0 | 8 | 0 | 56 | 0 |
+| 1.75B, wider block | 8 | 0 | 8 | 0 | 56 | 0 |
+| 1.75B, shuffled input | 7 | 0 | 5 | 0 | 60 | 0 |
+| 1.75B, requantized block | 8 | 0 | 8 | 0 | 56 | 0 |
+| Intact, lifted | 25 | 0 | 47 | 0 | 0 | 0 |
+| Intact, half | 0 | 0 | 72 | 0 | 0 | 0 |
+| Intact, shuffled | 0 | 0 | 0 | 72 | 0 | 0 |
+| Intact, random sites | 20 | 0 | 52 | 0 | 0 | 0 |
 
 ### Which evidence conditions worked at 24 tokens?
 
@@ -6164,6 +6180,18 @@ On the [same 400 fresh questions](ACTIVATIONS.md#does-the-digit-edit-help-comple
 | 2.69B trained steps | last | 398 | 393 | 196 | 3 | 289 | 7 |
 | 2.69B trained steps | two | 400 | 392 | 195 | 3 | 340 | 7 |
 | 2.69B trained steps | whole | 398 | 390 | 193 | 3 | 341 | 7 |
+| 1.75B, fitted input | last | 331 | 331 | 143 | 8 | 232 | 15 |
+| 1.75B, fitted input | two | 209 | 166 | 54 | 8 | 119 | 37 |
+| 1.75B, fitted input | whole | 279 | 162 | 56 | 8 | 118 | 41 |
+| 1.75B, wider block | last | 168 | 168 | 36 | 22 | 83 | 25 |
+| 1.75B, wider block | two | 205 | 91 | 19 | 14 | 50 | 40 |
+| 1.75B, wider block | whole | 275 | 88 | 20 | 13 | 49 | 52 |
+| 1.75B, shuffled input | last | 61 | 61 | 4 | 68 | 22 | 20 |
+| 1.75B, shuffled input | two | 192 | 36 | 1 | 37 | 18 | 38 |
+| 1.75B, shuffled input | whole | 278 | 37 | 2 | 35 | 20 | 43 |
+| 1.75B, requantized block | last | 168 | 168 | 36 | 22 | 83 | 26 |
+| 1.75B, requantized block | two | 203 | 89 | 18 | 14 | 48 | 42 |
+| 1.75B, requantized block | whole | 276 | 86 | 19 | 13 | 47 | 51 |
 
 ### Did generation reach the right final position?
 
@@ -6174,6 +6202,24 @@ When generating the full number, Prefix counts replies that reached the last dig
 | 1.71B trained steps | 171 | 52 | 52 | 53 | 217 |
 | 1.71B, digit mean | 140 | 75 | 69 | 103 | 213 |
 | 2.69B trained steps | 398 | 395 | 390 | 2 | 228 |
+| 1.75B, fitted input | 202 | 162 | 162 | 167 | 225 |
+| 1.75B, wider block | 192 | 88 | 88 | 82 | 223 |
+| 1.75B, shuffled input | 185 | 37 | 37 | 24 | 219 |
+| 1.75B, requantized block | 193 | 86 | 86 | 82 | 222 |
+
+### Is the first digit or the rest of the number wrong?
+
+Each cell gives correct first digits followed by exact complete replies when no answer digit was supplied. All rows receive the calculation. Grouping by the correct answer length is diagnostic. The generator does not receive the target length. Only subtraction includes three-digit answers, so overall differences by operation mix length and task.
+
+| File | Subtract two digits /28 | Subtract three digits /172 | Add two digits /200 |
+|---|---:|---:|---:|
+| 1.71B trained steps | 0 / 0 | 111 / 2 | 161 / 50 |
+| 1.71B, digit mean | 2 / 1 | 66 / 1 | 131 / 67 |
+| 2.69B trained steps | 28 / 28 | 170 / 170 | 200 / 192 |
+| 1.75B, fitted input | 4 / 4 | 110 / 31 | 165 / 127 |
+| 1.75B, wider block | 0 / 0 | 111 / 10 | 164 / 78 |
+| 1.75B, shuffled input | 0 / 0 | 113 / 6 | 165 / 31 |
+| 1.75B, requantized block | 0 / 0 | 112 / 10 | 164 / 76 |
 
 ## Is the layer 21 change in the incoming state or the weights?
 
@@ -6268,6 +6314,27 @@ The 120B teacher receives the same bare questions and up to 768 tokens. The stud
 | Repeat | Original | 400 | 200 | 396 | 0 | 199 | 0 |
 | Repeat | Edited | 400 | 200 | 398 | 0 | 199 | 0 |
 
+## Do unaided answers track a one-unit change?
+
+The final amount increases by one for addition and falls by one for subtraction. In both cases the answer should rise by one. Each row pools 200 pairs from the two [unaided panels](ACTIVATIONS.md#do-unaided-answers-respond-to-the-last-change). We check the numeric response even when the model missed the correct total. Only Exact earns pair credit.
+
+The columns from Exact through Missing are mutually exclusive. Format means both numbers are right with different formatting. Offset means the two numbers are wrong by the same nonzero amount. Other counts remaining numeric changes. All +1 sums Exact, Format and Offset. Unrelated is the expected count of +1 changes after pairing each first response with every unrelated second response within its task, length and set.
+
+| File | Task | Exact | Format | Offset | −1 | Same | Other | Missing | All +1 | Unrelated |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | Subtract | 200 | 0 | 0 | 0 | 0 | 0 | 0 | 200 | 0.5 |
+| 120B teacher | Add | 200 | 0 | 0 | 0 | 0 | 0 | 0 | 200 | 4.2 |
+| Original drafts | Subtract | 0 | 0 | 1 | 2 | 58 | 139 | 0 | 1 | 0.4 |
+| Original drafts | Add | 1 | 0 | 18 | 31 | 76 | 74 | 0 | 19 | 4.3 |
+| Edited review | Subtract | 0 | 0 | 12 | 12 | 29 | 147 | 0 | 12 | 1.7 |
+| Edited review | Add | 4 | 0 | 40 | 37 | 32 | 87 | 0 | 44 | 5.9 |
+| 1.71B, trained steps | Subtract | 0 | 0 | 0 | 2 | 52 | 146 | 0 | 0 | 0.5 |
+| 1.71B, trained steps | Add | 1 | 0 | 23 | 32 | 77 | 67 | 0 | 24 | 4.1 |
+| 1.75B, fitted input | Subtract | 0 | 0 | 54 | 3 | 6 | 137 | 0 | 54 | 2.0 |
+| 1.75B, fitted input | Add | 2 | 0 | 58 | 15 | 45 | 80 | 0 | 60 | 2.7 |
+| 1.75B, wider block | Subtract | 0 | 0 | 13 | 10 | 18 | 159 | 0 | 13 | 2.2 |
+| 1.75B, wider block | Add | 1 | 0 | 17 | 21 | 92 | 69 | 0 | 18 | 2.9 |
+
 ## Can a fitted change to the incoming state replace the wider input?
 
 This [weight test](ACTIVATIONS.md#can-we-learn-the-wider-input-at-layer-21) changes the gate and up matrices in layer 21, then runs all positions with the small model's own activations. The training examples are shared with the earlier probes. The 400 test questions are new. Each includes the calculation and earlier digits. Restoring one wider block adds 37,781,504 parameters including its adapter. These edits run in memory and have no standalone evaluation yet.
@@ -6314,6 +6381,32 @@ Each file has 1,749,187,584 base parameters plus 1,097,728 adapter parameters. O
 | 1.75B, wider block | 1,083,325,472 | 2,199,232 | 1,085,524,704 | 160 | 160 | 34 | 34 |
 | 1.75B, shuffled input | 1,083,325,472 | 2,199,232 | 1,085,524,704 | 58 | 62 | 9 | 10 |
 | 1.75B, requantized block | 1,083,325,472 | 2,199,232 | 1,085,524,704 | 160 | 159 | 34 | 36 |
+
+## Can the exported block improve unaided answers?
+
+The [standalone test](ACTIVATIONS.md#can-one-physically-wider-layer-preserve-the-repair) presents the same 800 bare questions to each model, including the 120B teacher. Students get a single pass with the 768-token policy. There are no supplied calculations, answer digits or review calls. We run the small parent again. The two sets share templates. These are development comparisons. Lost and added count teacher successes missed and teacher failures solved by the current model.
+
+| Model | Set | Correct /400 | Both /200 | Lost | Added | Pairs lost | Pairs added | Parent lost | Parent gains | Unfinished |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | First | 400 | 200 | 0 | 0 | 0 | 0 | 0 | 393 | 0 |
+| 120B teacher | Repeat | 400 | 200 | 0 | 0 | 0 | 0 | 0 | 394 | 0 |
+| 1.71B, trained steps | First | 7 | 0 | 393 | 0 | 200 | 0 | 0 | 0 | 0 |
+| 1.71B, trained steps | Repeat | 6 | 1 | 394 | 0 | 199 | 0 | 0 | 0 | 0 |
+| 1.75B, fitted input | First | 6 | 1 | 394 | 0 | 199 | 0 | 6 | 5 | 0 |
+| 1.75B, fitted input | Repeat | 7 | 1 | 393 | 0 | 199 | 0 | 6 | 7 | 0 |
+| 1.75B, wider block | First | 3 | 0 | 397 | 0 | 200 | 0 | 7 | 3 | 0 |
+| 1.75B, wider block | Repeat | 6 | 1 | 394 | 0 | 199 | 0 | 6 | 6 | 0 |
+
+### How much does one pass cost on these questions?
+
+Batched seconds cover inference on all 800 questions, excluding loading. GPU totals sum reported model, adapter, cache and compute buffers. They exclude process overhead. The teacher uses another runtime. A dash marks an unavailable measurement.
+
+| Model | Subtraction /400 | Addition /400 | Tokens | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 400 | 400 | 173,377 | – | 1700.3 |
+| 1.71B, trained steps | 1 | 12 | 26,921 | 2,916.78 | 38.3 |
+| 1.75B, fitted input | 2 | 11 | 26,399 | 2,943.55 | 38.1 |
+| 1.75B, wider block | 2 | 7 | 25,761 | 2,943.55 | 38.0 |
 
 ## Can a channel ranking transfer between arithmetic tasks?
 
@@ -6412,6 +6505,44 @@ Each score counts successes out of 400. Both means the two input predictions wer
 | 25 | With calculation | 238 | 347 | 216 | 84 | 222 | 48 |
 | 25 | Also earlier digits | 376 | 372 | 351 | 171 | 351 | 40 |
 
+## Does the result survive physically shorter inputs?
+
+We trained on all 400 original examples with three or five intermediate changes. We tested on 400 fresh questions with four or six changes from the channel sorting experiment. The templates stay the same. Each forward pass ends at its measurement point. The columns have the same meaning as above, with every score out of 400. Probes are fitted separately for each model. The external sum is computed outside the model.
+
+### Component predictions for the 1.71B student
+
+| Layer | Input | Subtotal | Signed operand | Both | Direct answer | External sum | Permuted sum |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 21 | Question | 49 | 59 | 6 | 40 | 36 | 31 |
+| 21 | With calculation | 298 | 389 | 294 | 76 | 294 | 40 |
+| 21 | Also earlier digits | 398 | 395 | 393 | 213 | 393 | 37 |
+| 23 | Question | 30 | 55 | 8 | 37 | 42 | 38 |
+| 23 | With calculation | 305 | 394 | 304 | 75 | 304 | 50 |
+| 23 | Also earlier digits | 399 | 390 | 389 | 214 | 389 | 39 |
+| 24 | Question | 30 | 59 | 5 | 41 | 35 | 30 |
+| 24 | With calculation | 293 | 391 | 290 | 90 | 290 | 30 |
+| 24 | Also earlier digits | 397 | 390 | 387 | 195 | 387 | 39 |
+| 25 | Question | 37 | 79 | 6 | 47 | 42 | 37 |
+| 25 | With calculation | 315 | 389 | 314 | 88 | 314 | 37 |
+| 25 | Also earlier digits | 394 | 391 | 385 | 208 | 385 | 38 |
+
+### Component predictions for the 2.69B student
+
+| Layer | Input | Subtotal | Signed operand | Both | Direct answer | External sum | Permuted sum |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 21 | Question | 45 | 66 | 6 | 38 | 36 | 32 |
+| 21 | With calculation | 337 | 371 | 327 | 128 | 328 | 45 |
+| 21 | Also earlier digits | 400 | 400 | 400 | 398 | 400 | 40 |
+| 23 | Question | 32 | 61 | 5 | 35 | 35 | 31 |
+| 23 | With calculation | 311 | 368 | 298 | 162 | 302 | 43 |
+| 23 | Also earlier digits | 400 | 400 | 400 | 399 | 400 | 40 |
+| 24 | Question | 43 | 63 | 2 | 32 | 30 | 30 |
+| 24 | With calculation | 304 | 352 | 288 | 193 | 293 | 50 |
+| 24 | Also earlier digits | 400 | 397 | 397 | 398 | 397 | 40 |
+| 25 | Question | 43 | 61 | 2 | 36 | 37 | 48 |
+| 25 | With calculation | 317 | 362 | 298 | 206 | 300 | 47 |
+| 25 | Also earlier digits | 400 | 400 | 400 | 398 | 400 | 40 |
+
 ## Which arithmetic changes can the model follow unaided?
 
 We [vary an earlier withdrawal, the last withdrawal and the starting stock](ACTIVATIONS.md#does-the-one-unit-response-generalize-to-larger-changes). Each family contains a baseline and seven related questions, presented independently in shuffled order. The total stays fixed in the last two variations. The complete family requires all eight correct. Lost counts individual teacher successes missed. A dash means the teacher result or buffer measurement is unavailable. Seconds include only batched model calls.
@@ -6420,6 +6551,10 @@ We [vary an earlier withdrawal, the last withdrawal and the starting stock](ACTI
 |---|---:|---:|---:|---:|
 | Worked steps | 8 | 0 | – | 3,411.53 | 10.5 |
 | 1.71B, trained steps | 2 | 0 | – | 2,916.78 | 8.0 |
+| 1.75B, fitted input | 0 | 0 | – | 2,943.55 | 8.2 |
+| 1.75B, wider block | 1 | 0 | – | 2,943.55 | 8.2 |
+| 1.75B, shuffled input | 0 | 0 | – | 2,943.55 | 18.2 |
+| 1.75B, requantized block | 1 | 0 | – | 2,943.55 | 8.1 |
 
 The counts in each cell give the number of correct numerical changes and the number of pairs with both answers correct, each out of 16. A missing or nonnumeric answer fails both checks. A constant answer can pass a zero-change test. The seven comparisons share a baseline, so they are not independent.
 
@@ -6427,6 +6562,10 @@ The counts in each cell give the number of correct numerical changes and the num
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Worked steps | 13 / 0 | 10 / 0 | 4 / 0 | 0 / 0 | 0 / 0 | 3 / 0 | 0 / 0 |
 | 1.71B, trained steps | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 3 / 0 | 2 / 0 |
+| 1.75B, fitted input | 7 / 0 | 5 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 1 / 0 | 0 / 0 |
+| 1.75B, wider block | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 1 / 0 | 1 / 0 |
+| 1.75B, shuffled input | 1 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 2 / 0 | 2 / 0 |
+| 1.75B, requantized block | 0 / 0 | 1 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 1 / 0 | 1 / 0 |
 
 ## Can we combine two learned tool policies at fixed rank?
 
