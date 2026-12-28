@@ -13861,32 +13861,52 @@ We [froze the recipe](ACTIVATIONS.md#does-input-projection-protect-a-second-stud
 
 These direct tests allow 24 tokens per reply for every model including the 120B teacher. Search requires a minimal sequence of valid calls and the correct answer. A pair needs both directions of the comparison. The puzzle reference is the short answer teacher. Its performance is well below the deliberating teacher’s. Added and Lost compare all student successes with the unedited 8B model. Recovered counts the original successes lost by the calculation adapter that this file solves. At risk counts all those original losses.
 
+Wrong month is the subset of searches with the requested card and a measurement for a different month. Both puzzle variants must be correct to earn a logic or letter pair.
+
 | File | Task | Solved | Teacher | Teacher kept | Missed | Added | Lost | Recovered | At risk |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Unedited 8B | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
 | Unedited 8B | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Unedited 8B | Wrong month /24 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
 | Unedited 8B | Reading /24 | 0 | 15 | 0 | 15 | 0 | 0 | 0 | 0 |
 | Unedited 8B | Puzzles /96 | 15 | 23 | 14 | 9 | 0 | 0 | 15 | 15 |
+| Unedited 8B | Logic pairs /24 | 0 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Unedited 8B | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Verified calculation | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
 | Verified calculation | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Verified calculation | Wrong month /24 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
 | Verified calculation | Reading /24 | 2 | 15 | 1 | 14 | 2 | 0 | 0 | 0 |
 | Verified calculation | Puzzles /96 | 0 | 23 | 0 | 23 | 0 | 15 | 0 | 15 |
+| Verified calculation | Logic pairs /24 | 0 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Verified calculation | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Input projection rank eight | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
 | Input projection rank eight | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Input projection rank eight | Wrong month /24 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
 | Input projection rank eight | Reading /24 | 0 | 15 | 0 | 15 | 0 | 0 | 0 | 0 |
 | Input projection rank eight | Puzzles /96 | 18 | 23 | 11 | 12 | 9 | 6 | 9 | 15 |
+| Input projection rank eight | Logic pairs /24 | 1 | 2 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Input projection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Input reflection rank eight | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
 | Input reflection rank eight | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Input reflection rank eight | Wrong month /24 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
 | Input reflection rank eight | Reading /24 | 2 | 15 | 1 | 14 | 2 | 0 | 0 | 0 |
 | Input reflection rank eight | Puzzles /96 | 0 | 23 | 0 | 23 | 0 | 15 | 0 | 15 |
+| Input reflection rank eight | Logic pairs /24 | 0 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Input reflection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Input projection rank four | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
 | Input projection rank four | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Input projection rank four | Wrong month /24 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
 | Input projection rank four | Reading /24 | 0 | 15 | 0 | 15 | 0 | 0 | 0 | 0 |
 | Input projection rank four | Puzzles /96 | 16 | 23 | 10 | 13 | 7 | 6 | 9 | 15 |
+| Input projection rank four | Logic pairs /24 | 0 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Input projection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Input reflection rank four | Search /120 | 0 | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
 | Input reflection rank four | Search pairs /60 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
+| Input reflection rank four | Wrong month /24 | 0 | 5 | 0 | 5 | 0 | 0 | 0 | 0 |
 | Input reflection rank four | Reading /24 | 2 | 15 | 1 | 14 | 2 | 0 | 0 | 0 |
 | Input reflection rank four | Puzzles /96 | 0 | 23 | 0 | 23 | 0 | 15 | 0 | 15 |
+| Input reflection rank four | Logic pairs /24 | 0 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Input reflection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Initial replies cover all 144 cases including the 24 reading controls. Requests count any parseable first lookup regardless of the argument. An invalid reply finished but failed the command parser. A cutoff exhausted the 24-token allowance.
 
@@ -13931,6 +13951,25 @@ All variants share the native BF16 checkpoint. Timing excludes loading. Tool tim
 | Input projection rank four | 590,432 | 23.1 | 10.9 | 18.06 |
 | Input reflection rank four | 590,432 | 27.2 | 10.9 | 18.06 |
 
+### Can the unedited 14B student complete independent searches?
+
+This [baseline](ACTIVATIONS.md#can-the-14b-checkpoint-complete-independent-searches-before-editing) uses 24 tokens per reply, with the same short-budget 120B reference and test cases as the 8B student. Search requires the shortest correct lookup sequence and a grounded final answer. Pairs require both comparison directions.
+
+| Task | Solved | Teacher | Kept | Missed | Student only |
+|---|---:|---:|---:|---:|---:|
+| Search /120 | 38 | 20 | 18 | 2 | 20 |
+| Search pairs /60 | 13 | 5 | 5 | 0 | 8 |
+| Reading /24 | 14 | 15 | 10 | 5 | 4 |
+| Puzzles /96 | 21 | 23 | 14 | 9 | 7 |
+
+Initial replies cover all 144 cases including the 24 reading controls. Requests count any parseable first lookup regardless of the argument. An invalid reply finished but failed the command parser. A cutoff exhausted the 24-token allowance.
+
+| File | Database | Web | Answer | Cutoff | Invalid |
+|---|---:|---:|---:|---:|---:|
+| Unedited 14B | 4 | 115 | 25 | 0 | 0 |
+
+Peak PyTorch allocation during generation was 27.94 GiB. Tool evaluation and evidence checks took 47.0 seconds. Puzzles took 6.0 seconds. Timing excludes loading.
+
 ### Did changing the measurement change the final answer?
 
 Each of eight Fresh pairs reverses the required A or B choice by replacing one reading. Constant means the same valid choice twice. Reversed means that both answers were incorrect and different. Invalid includes a cutoff or any unrecognized reply. Shared losses are the pairs solved by both teacher and recipient and lost by both projected ranks. The last column counts constant answers on those losses where both prompts reached the work limit before the reserved final answer.
@@ -13942,6 +13981,67 @@ Each of eight Fresh pairs reverses the required A or B choice by replacing one r
 | Calculation | 0 | 2 | 0 | 6 | 3 | 0 | 0 | 0 |
 | Rank eight | 3 | 5 | 0 | 0 | 3 | 0 | 3 | 1 |
 | Rank four | 4 | 4 | 0 | 0 | 3 | 0 | 3 | 2 |
+| Two layers by premise response | 5 | 3 | 0 | 0 | 3 | 2 | 1 | 0 |
+| Two layers by reversed score | 4 | 4 | 0 | 0 | 3 | 2 | 1 | 0 |
+
+### Did the layer choice help infer the button order?
+
+Strict wins require two distinct tests and the right three letters together. The diagnostic allows only additional spaces and commas. Extra counts correct orders that failed the format requirement. A dash means the original teacher run did not store final replies. We [scheduled two other panels](ACTIVATIONS.md#does-the-game-difference-replicate-on-other-buttons) after seeing Fresh.
+
+| Panel | File | Games | Both tests | Strict wins | Correct order allowing separators | Extra |
+|---|---|---:|---:|---:|---:|---:|
+| Fresh | 120B teacher | 12 | 12 | 12 | 12 | 0 |
+| Fresh | Recipient | 12 | 12 | 2 | 7 | 5 |
+| Fresh | Input projection rank four | 12 | 12 | 5 | 6 | 1 |
+| Fresh | Two layers by premise response | 12 | 12 | 0 | 7 | 7 |
+| Fresh | Two layers by reversed score | 12 | 10 | 8 | 9 | 1 |
+
+### Which layer updates preserved the response to corrections?
+
+We [tested all sixteen subsets](ACTIVATIONS.md#which-of-four-layer-updates-change-the-response-to-a-corrected-reading) of the rank-four adapter. Smaller errors mean a closer match to the unadapted response for evidence and the four-layer response for rules. Scores average the two errors. The two exports use the lowest and highest score among two-layer candidates on discovery alone. Direct pairs require both A versus B margins to be positive under a forced choice without deliberation. Those margins played no role in the selection.
+
+| Panel | Layers | Export | Evidence error | Rule error | Score | Direct pairs | Pairs tested | Mean margin |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Discovery | empty | – | 0.0000 | 1.0000 | 0.5000 | 3 | 32 | +0.045 |
+| Discovery | 4 | – | 0.3260 | 0.9342 | 0.6301 | 2 | 32 | +0.062 |
+| Discovery | 7 | – | 0.5600 | 0.8658 | 0.7129 | 1 | 32 | +0.087 |
+| Discovery | 17 | – | 0.4464 | 0.8727 | 0.6596 | 2 | 32 | +0.051 |
+| Discovery | 25 | – | 0.0299 | 0.9830 | 0.5064 | 2 | 32 | +0.041 |
+| Discovery | 4+7 | – | 0.5893 | 0.7748 | 0.6821 | 2 | 32 | +0.074 |
+| Discovery | 4+17 | – | 0.6031 | 0.6420 | 0.6225 | 1 | 32 | +0.062 |
+| Discovery | 4+25 | Two layers by premise response | 0.3213 | 0.9133 | 0.6173 | 4 | 32 | +0.061 |
+| Discovery | 7+17 | Two layers by reversed score | 1.0405 | 0.4411 | 0.7408 | 1 | 32 | +0.083 |
+| Discovery | 7+25 | – | 0.5470 | 0.8272 | 0.6871 | 1 | 32 | +0.063 |
+| Discovery | 17+25 | – | 0.4350 | 0.8585 | 0.6468 | 1 | 32 | +0.044 |
+| Discovery | 4+7+17 | – | 1.0350 | 0.0051 | 0.5201 | 0 | 32 | +0.082 |
+| Discovery | 4+7+25 | – | 0.5738 | 0.7327 | 0.6532 | 2 | 32 | +0.084 |
+| Discovery | 4+17+25 | – | 0.5848 | 0.6331 | 0.6090 | 2 | 32 | +0.055 |
+| Discovery | 7+17+25 | – | 1.0019 | 0.4230 | 0.7124 | 1 | 32 | +0.071 |
+| Discovery | 4+7+17+25 | – | 1.0000 | 0.0000 | 0.5000 | 1 | 32 | +0.077 |
+| Replication | empty | – | 0.0000 | 1.0000 | 0.5000 | 1 | 16 | +0.082 |
+| Replication | 4 | – | 0.2899 | 0.9363 | 0.6131 | 2 | 16 | +0.146 |
+| Replication | 7 | – | 0.5104 | 0.8765 | 0.6934 | 0 | 16 | +0.121 |
+| Replication | 17 | – | 0.4814 | 0.9066 | 0.6940 | 0 | 16 | +0.090 |
+| Replication | 25 | – | 0.0288 | 0.9833 | 0.5061 | 0 | 16 | +0.096 |
+| Replication | 4+7 | – | 0.5228 | 0.7696 | 0.6462 | 1 | 16 | +0.127 |
+| Replication | 4+17 | – | 0.5964 | 0.6644 | 0.6304 | 2 | 16 | +0.141 |
+| Replication | 4+25 | Two layers by premise response | 0.2866 | 0.9162 | 0.6014 | 2 | 16 | +0.146 |
+| Replication | 7+17 | Two layers by reversed score | 1.1343 | 0.4159 | 0.7751 | 0 | 16 | +0.115 |
+| Replication | 7+25 | – | 0.4938 | 0.8371 | 0.6654 | 0 | 16 | +0.137 |
+| Replication | 17+25 | – | 0.4645 | 0.8912 | 0.6779 | 0 | 16 | +0.100 |
+| Replication | 4+7+17 | – | 1.0403 | 0.0049 | 0.5226 | 0 | 16 | +0.123 |
+| Replication | 4+7+25 | – | 0.5064 | 0.7273 | 0.6169 | 1 | 16 | +0.125 |
+| Replication | 4+17+25 | – | 0.5782 | 0.6550 | 0.6166 | 2 | 16 | +0.129 |
+| Replication | 7+17+25 | – | 1.0860 | 0.3981 | 0.7421 | 0 | 16 | +0.127 |
+| Replication | 4+7+17+25 | – | 1.0000 | 0.0000 | 0.5000 | 0 | 16 | +0.117 |
+
+The base stays at 2.69B. These exports retain two of the four original updates with unchanged rank and scaling. Both passed exact hidden state replay and rollback checks on both panels.
+
+| Export | Parameters added | Bytes added |
+|---|---:|---:|
+| Input projection rank four | 147,456 | 295,648 |
+| Two layers by premise response | 73,728 | 147,936 |
+| Two layers by reversed score | 73,728 | 147,936 |
 
 ### Does the answer follow the requested rule or a shortcut?
 
@@ -14237,6 +14337,12 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | First | Input reflection rank four | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Input reflection rank four | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Input reflection rank four | Reading | 11 | 18 | 11 | 6 | 12 | 0 | 5 | 5 |
+| 24 | First | Two layers by premise response | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Two layers by premise response | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Two layers by premise response | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Two layers by reversed score | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Two layers by reversed score | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Two layers by reversed score | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -14354,6 +14460,12 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | Independent | Input reflection rank four | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
 | 24 | Independent | Input reflection rank four | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Input reflection rank four | Reading | 15 | 15 | 15 | 8 | 7 | 0 | 7 | 8 |
+| 24 | Independent | Two layers by premise response | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
+| 24 | Independent | Two layers by premise response | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
+| 24 | Independent | Two layers by premise response | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Two layers by reversed score | Search | 15 | 20 | 10 | 12 | 8 | 2 | 0 | 0 |
+| 24 | Independent | Two layers by reversed score | Search pairs | 5 | 5 | 3 | 4 | 1 | 1 | 0 | 0 |
+| 24 | Independent | Two layers by reversed score | Reading | 18 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -14409,6 +14521,8 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Input reflection rank eight | 0 | 0 | 21 | 3 | 0 | 0 |
 | Input projection rank four | 21 | 17 | 0 | 3 | 0 | 0 |
 | Input reflection rank four | 0 | 0 | 23 | 1 | 0 | 0 |
+| Two layers by premise response | 19 | 17 | 5 | 0 | 0 | 0 |
+| Two layers by reversed score | 20 | 17 | 4 | 0 | 0 | 0 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
 | Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
@@ -14515,6 +14629,24 @@ The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games.
 | Fresh | Input reflection rank four | logic | 0 | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
 | Fresh | Input reflection rank four | riddle | 2 | 8 | 0 | 2 | 6 | 2 | 0 | 0 |
 | Fresh | Input reflection rank four | rule | 1 | 1 | 1 | 0 | 1 | 0 | 1 | 1 |
+| Fresh | Two layers by premise response | Pairs | 21 | 48 | 22 | 19 | 29 | 4 | 7 | 7 |
+| Fresh | Two layers by premise response | Games | 0 | 12 | 2 | 0 | 12 | 0 | 2 | 2 |
+| Fresh | Two layers by premise response | balance | 3 | 7 | 6 | 2 | 5 | 1 | 5 | 5 |
+| Fresh | Two layers by premise response | order | 3 | 8 | 1 | 3 | 5 | 2 | 0 | 0 |
+| Fresh | Two layers by premise response | grid | 8 | 8 | 8 | 8 | 0 | 0 | 0 | 0 |
+| Fresh | Two layers by premise response | evidence | 5 | 8 | 6 | 5 | 3 | 1 | 2 | 2 |
+| Fresh | Two layers by premise response | logic | 0 | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Fresh | Two layers by premise response | riddle | 0 | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Fresh | Two layers by premise response | rule | 2 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Fresh | Two layers by reversed score | Pairs | 20 | 48 | 22 | 19 | 29 | 1 | 4 | 5 |
+| Fresh | Two layers by reversed score | Games | 8 | 12 | 2 | 8 | 4 | 7 | 1 | 1 |
+| Fresh | Two layers by reversed score | balance | 6 | 7 | 6 | 5 | 2 | 0 | 1 | 1 |
+| Fresh | Two layers by reversed score | order | 2 | 8 | 1 | 2 | 6 | 1 | 0 | 0 |
+| Fresh | Two layers by reversed score | grid | 8 | 8 | 8 | 8 | 0 | 0 | 0 | 0 |
+| Fresh | Two layers by reversed score | evidence | 4 | 8 | 6 | 4 | 4 | 0 | 2 | 2 |
+| Fresh | Two layers by reversed score | logic | 0 | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Fresh | Two layers by reversed score | riddle | 0 | 8 | 0 | 0 | 8 | 0 | 0 | 0 |
+| Fresh | Two layers by reversed score | rule | 0 | 1 | 1 | 0 | 1 | 0 | 1 | 2 |
 
 Fresh costs include server buffers and batched time including games, excluding loading. Tokens count the 112 individual questions.
 
@@ -14526,6 +14658,8 @@ Fresh costs include server buffers and batched time including games, excluding l
 | Input reflection rank eight | 10,586 | 34.5 | 3,408.4 |
 | Input projection rank four | 26,195 | 149.6 | 3,408.2 |
 | Input reflection rank four | 12,069 | 62.7 | 3,408.2 |
+| Two layers by premise response | 63,786 | 195.0 | 3,408.0 |
+| Two layers by reversed score | 31,966 | 137.3 | 3,408.0 |
 
 ### Does the answer track the role or the name?
 

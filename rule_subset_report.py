@@ -93,8 +93,50 @@ def outcomes():
     return [*lines, ""]
 
 
+def game_results():
+    import rule_retention as retention
+    from parcel_report import separators, stages
+
+    rows = []
+    for panel, bench in {"fresh": fresh, **retention.rec.ua.PANELS}.items():
+        if not bench.marker(s.CONTROL).exists():
+            continue
+        if panel == "main":
+            layouts = r.live.layouts()
+        elif panel == "fresh":
+            layouts = fresh.fresh.panel()[1]
+        else:
+            layouts = bench.panel()[1]
+        for k in ("teacher", r.BASE, s.PARENT, s.KEEP, s.CONTROL):
+            if not bench.marker(k).exists():
+                continue
+            summary = retention.rec.get(bench, panel, k)
+            games = read(bench.marker(k))["games"]
+            total, _, two, _, _, won = stages(games, layouts)
+            if won != len(summary["wins"]):
+                raise ValueError("Game totals changed")
+            detail = separators(games, layouts)
+            if detail is None and k != "teacher":
+                raise ValueError("Missing student replies")
+            order, extra = detail[3:5] if detail else ("–", "–")
+            label = "120B teacher" if k == "teacher" else retention.NAMES[k]
+            rows.append(row(panel.capitalize(), label, total, two, won, order, extra))
+    if not rows:
+        return []
+    return [
+        "### Did the layer choice help infer the button order?",
+        "",
+        "Strict wins require two distinct tests and the right three letters together. The diagnostic allows only additional spaces and commas. Extra counts correct orders that failed the format requirement. A dash means the original teacher run did not store final replies. We [scheduled two other panels](ACTIVATIONS.md#does-the-game-difference-replicate-on-other-buttons) after seeing Fresh.",
+        "",
+        "| Panel | File | Games | Both tests | Strict wins | Correct order allowing separators | Extra |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
-    lines = outcomes()
+    lines = outcomes() + game_results()
     if not s.DONE.exists():
         return lines
     data = s.checked()

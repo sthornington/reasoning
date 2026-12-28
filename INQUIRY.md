@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 14B student completed 38 of 120 searches at 24 tokens per reply. It solved 19 of 24 cases with a measurement from the wrong month. Both two-layer edits of the 2.69B student solved zero of those cases. With more time to deliberate, the 120B teacher completed 117 searches.
+
+The [short-budget comparison](INQUIRY.md#which-searches-can-the-14b-student-teach) separates using a supplied card from finding one. The [two-layer test](INQUIRY.md#can-we-keep-just-two-of-the-four-layer-updates) compares layer choices on identical inputs.
+
 The same edit reduced interference on tool inputs in two students. The unedited 8B student ran out of tokens on all 144 initial requests. No 8B variant finished a successful search. Its rank-eight edit solved 18 puzzles against 15 before training, yet preserved only 11 of the teacher’s 23 answers, down from 14.
 
 The [8B replication](INQUIRY.md#what-transferred-to-the-8b-student) used the same short limit for the teacher and students. On a separate reasoning test the 2.69B student kept 22 of the 120B teacher’s 48 successful pairs. Calculation training cut that to eight. Protecting tool inputs brought it back to 15 at rank eight and 18 at rank four. Both edits lost five of the same original successes.
@@ -973,7 +977,7 @@ Tokens count generated replies on the 112 questions. Time includes the games and
 
 The rank-four result was three pairs ahead of rank eight with an interval of −2 to +8. These are related edits of one student on the same questions. The [8B replication protocol](ACTIVATIONS.md#does-input-projection-protect-a-second-student) tests the procedure on another checkpoint with the same short tool budget. It does not test long-budget equivalence.
 
-In the [three shared evidence failures](reports/cognition.md#did-changing-the-measurement-change-the-final-answer), both projections returned the same valid choice after the correction changed. Rank four reached the work limit on both questions in two of these pairs. The original recipient solved both in each pair. We are [testing which of the four updates change that response](ACTIVATIONS.md#which-of-four-layer-updates-change-the-response-to-a-corrected-reading).
+In the [three shared evidence failures](reports/cognition.md#did-changing-the-measurement-change-the-final-answer), both projections returned the same valid choice after the correction changed. Rank four reached the work limit on both questions in two of these pairs. The original recipient solved both in each pair. Each [two-layer edit](INQUIRY.md#can-we-keep-just-two-of-the-four-layer-updates) recovered two of those three pairs.
 
 ### What transferred to the 8B student?
 
@@ -992,6 +996,44 @@ In the [three shared evidence failures](reports/cognition.md#did-changing-the-me
 The unedited student exhausted the 24-token limit on every first request. The projections largely restored that behavior. Both reflections made 13 initial lookups, four correct. Neither completed a search. The 8B model had no successful searches for the projections to preserve.
 
 **Nine of the original 15 puzzle successes survived each projection.** Rank eight gained nine different puzzles and rank four gained seven. Every puzzle solved by any 8B variant was a logic question. Only rank eight solved both sides of even one reversal. No variant solved an entire four-question family. The teacher solved two pairs under this short limit and 92 individual questions at 768 tokens. These short tests leave long-budget retention unresolved.
+
+### Which searches can the 14B student teach?
+
+**The 14B model succeeded mostly when it had the correct card.** On the [independent catalog](reports/cognition.md#can-the-unedited-14b-student-complete-independent-searches), we tested the unadapted model with the same sources, parser and 24-token limit as the other short tests. Each row requires the minimal sequence of correct calls and a grounded answer. The longer teacher comparison allows 768 tokens per turn and changes the prompting for deliberation.
+
+| Starting evidence | 14B short | 120B short | 120B deliberating |
+|---|---:|---:|---:|
+| Right card without a measurement /24 | 18 | 13 | 24 |
+| Right card with another month's measurement /24 | 19 | 5 | 24 |
+| Missing card across three conditions /72 | 1 | 2 | 69 |
+| All searches /120 | 38 | 20 | 117 |
+| Separate reading controls /24 | 14 | 15 | 24 |
+
+The 14B model retained 18 of the short teacher's 20 searches, all five complete search pairs and ten of 15 reading successes. It answered 21 direct puzzles correctly, including 14 of the teacher's 23. It still missed 79 searches solved by the deliberating teacher. The [next 14B comparison](ACTIVATIONS.md#does-the-projection-protect-14b-search-decisions) tests whether a projected calculation adapter can preserve the searches that this checkpoint already handles.
+
+### Can we keep just two of the four layer updates?
+
+**The ranking repeated on new internal measurements. The lowest-ranked pair completed more searches.** We tested [all 16 combinations](reports/cognition.md#which-layer-updates-preserved-the-response-to-corrections) of the rank-four adapter's updates. We wanted the original student's response to a correction and the four-layer adapter's response to a changed rule. Lower scores indicate a closer match across both. The two selected exports each add 73,728 parameters and 147,936 bytes to the same 2.69B student.
+
+| Layers | Selection error | Replication error | Correct direct evidence pairs /16 | Searches /192 | Teacher searches kept /47 |
+|---|---:|---:|---:|---:|---:|
+| No adapter | 0.5000 | 0.5000 | 1 | 13 | 10 |
+| All four | 0.5000 | 0.5000 | 0 | 12 | 10 |
+| 4 and 25 | 0.6173 | 0.6014 | 2 | 13 | 10 |
+| 7 and 17 | 0.7408 | 0.7751 | 0 | 15 | 12 |
+
+The two endpoints each have error 0.5 by construction. The direct evidence test compares only the two candidate tokens. In [independent tool use](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions), layers 4 and 25 kept exactly the original 13 searches. Layers 7 and 17 kept all 13 and gained two. Both kept every previously solved reading control. All the search successes were on the second catalog with a correct card and no measurement. Both files answered immediately on all 24 wrong-month cases, which required another lookup.
+
+**The two edits matched the teacher on 19 reasoning pairs each, with only 12 in common.** On Fresh, layers 4 and 25 lost seven of the original 22 and gained four. Layers 7 and 17 lost four and gained one. The descriptive 95% interval for the difference between edits was −7 to +7 pairs, resampling the teacher's successes within each skill. Neither edit kept any of the teacher's eight logic or eight letter pairs.
+
+| Layers | Teacher pairs kept /48 | Strict game wins /12 | Correct orders allowing separators /12 | Both button tests completed /12 |
+|---|---:|---:|---:|---:|
+| No adapter | 22 | 2 | 7 | 12 |
+| All four | 18 | 5 | 6 | 12 |
+| 4 and 25 | 19 | 0 | 7 | 12 |
+| 7 and 17 | 19 | 8 | 9 | 10 |
+
+The teacher won all 12 games. The [game records](reports/cognition.md#did-the-layer-choice-help-infer-the-button-order) show why the eight-win gap overstates the evidence for better inference. Seven of the answers from layers 4 and 25 gave the right sequence with spaces or commas. The game requires three letters together. We kept strict scoring and [prioritized another 36 games](ACTIVATIONS.md#does-the-game-difference-replicate-on-other-buttons) with other button labels to check both outcomes.
 
 ### Did any weight edit recover complete rule families in direct mode?
 

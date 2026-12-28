@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import Mock, patch
 
 import torch
 
@@ -47,12 +48,45 @@ class Subsets(unittest.TestCase):
         self.assertEqual(jobs.count(fit), 1)
         self.assertIn(s.n.DONE, fit.requires)
         self.assertNotIn(rule_fresh.fresh.INPUTS, fit.requires)
+        keys = [j.key for j in jobs]
+        start = keys.index("rule-input-transfer-14b") + 1
+        self.assertEqual(
+            keys[start : start + 6],
+            [
+                prefix + k
+                for k in (s.CONTROL, s.KEEP, s.PARENT)
+                for prefix in ("layer-reserve-", "work-repeat-")
+            ],
+        )
         for k in s.r.rm.SUBSET:
             consumers = [j for j in jobs if j.key.endswith("-" + k)]
             self.assertEqual(len(consumers), 9)
             self.assertEqual(s.f.marker(k), fit.marker)
             self.assertTrue(all(jobs.index(j) > jobs.index(fit) for j in consumers))
             self.assertEqual(sum(rule_fresh.marker(k) == j.marker for j in jobs), 1)
+
+    def test_game_format_diagnostic_leaves_strict_wins_unchanged(self):
+        import rule_retention as ret
+
+        layouts = [("ABC", "123", "321")] * 2
+        games = [
+            {"moves": "AB", "done": True, "correct": False, "final": "C B A"},
+            {"moves": "A", "done": True, "correct": False},
+        ]
+        marker = Mock()
+        marker.exists.return_value = True
+        with (
+            patch.object(ret.rec.ua, "PANELS", {}),
+            patch.object(rule_fresh, "marker", return_value=marker),
+            patch.object(rule_fresh.fresh, "panel", return_value=([], layouts)),
+            patch.object(report, "read", return_value={"games": games}),
+            patch.object(ret.rec, "get", return_value={"wins": set()}),
+        ):
+            self.assertIn(
+                "| Fresh | Recipient | 2 | 1 | 0 | 1 | 1 |", report.game_results()
+            )
+            games[0]["correct"] = True
+            self.assertRaises(ValueError, report.game_results)
 
     def test_constant_answers_count_only_valid_choices(self):
         qs = s.evidence("discovery")[:2]

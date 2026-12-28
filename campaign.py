@@ -1157,6 +1157,14 @@ def order_followups(early_layouts, trimmed):
                             remaining_rules = tuple(
                                 k for k in rule_switch.ALL if k not in early_rules
                             )
+                            game_checks = (
+                                rule_subset.CONTROL,
+                                rule_subset.KEEP,
+                                rule_subset.PARENT,
+                            )
+                            later_checks = tuple(
+                                k for k in remaining_rules if k not in game_checks
+                            )
                             later = {
                                 model: task
                                 for model, task in zip(
@@ -1424,6 +1432,13 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_cross.job(
                                                         rule_cross.FOURTEEN
                                                     )
+                                                    for name in game_checks:
+                                                        yield from layer_reserve.jobs(
+                                                            (name,)
+                                                        )
+                                                        yield from work_repeat.trials(
+                                                            (name,)
+                                                        )
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST
                                                 )
@@ -1566,8 +1581,8 @@ def order_followups(early_layouts, trimmed):
                             yield from work_repeat.trials(rule_product.FILES)
                             for name in rule_product.FILES:
                                 yield from ranked_tools(name)
-                            yield from layer_reserve.jobs(remaining_rules)
-                            yield from work_repeat.trials(remaining_rules)
+                            yield from layer_reserve.jobs(later_checks)
+                            yield from work_repeat.trials(later_checks)
                             for name in remaining_rules:
                                 yield from ranked_tools(name)
                             for name in channel_policy.FILES:
