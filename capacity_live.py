@@ -18,14 +18,19 @@ PANELS = (*TOOLS, "main", "repeat")
 
 
 def marker(k, task):
-    if k not in m.FILES or task not in PANELS:
+    if k not in m.ALL or task not in PANELS:
         raise ValueError("Unknown deployment")
     return m.ROOT / k / (task + ".json")
 
 
 def config(k, task):
     marker(k, task)
-    info = m.checked()["files"][k]
+    if k in m.RAW:
+        import capacity_cross
+
+        info = capacity_cross.checked()["files"][k]
+    else:
+        info = m.checked()["files"][k]
     model = {
         "role": k,
         "model": info["sha256"],
@@ -155,11 +160,12 @@ def run(k, task):
         print(k, task, len(scores["pairs"]), len(scores["wins"]), flush=True)
 
 
-def jobs(task):
+def jobs(task, files=m.FILES):
+    import capacity_cross
     from campaign import Work
 
-    for k in m.FILES:
-        deps = [m.DONE, m.runtime.DONE]
+    for k in files:
+        deps = [capacity_cross.DONE if k in m.RAW else m.DONE, m.runtime.DONE]
         if task in TOOLS:
             deps.extend(
                 [
@@ -193,7 +199,7 @@ def jobs(task):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("key", choices=m.FILES)
+    parser.add_argument("key", choices=m.ALL)
     parser.add_argument("task", choices=PANELS)
     args = parser.parse_args()
     run(args.key, args.task)

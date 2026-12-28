@@ -22,11 +22,17 @@ FILES = {
     "capacity-local": "Local change",
 }
 BEST, OPPOSITE, LOCAL = FILES
+RAW = {
+    "capacity-raw-all": "No refit",
+    "capacity-raw-wide": "Wide unfitted",
+    "capacity-raw-narrow": "Narrow unfitted",
+}
+ALL = {**FILES, **RAW}
 COUNT = 26
 
 
 def path(k):
-    if k not in FILES:
+    if k not in ALL:
         raise ValueError("Unknown allocation")
     return ROOT / (k + ".gguf")
 

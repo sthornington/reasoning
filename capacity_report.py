@@ -1,7 +1,9 @@
 """Compare actual widths, paired activations and unassisted decisions."""
 
 import random
+from statistics import mean
 
+import capacity_cross as cross
 import capacity_live as c
 import reconstruction_report as rec
 from followups import row
@@ -13,7 +15,7 @@ REFS = {
     m.WIDE: "Wide 2.69B",
     m.NARROW: "Narrow 2.08B",
 }
-LABELS = {**REFS, **m.FILES}
+LABELS = {**REFS, **m.ALL}
 
 
 def compare_errors(own, other):
@@ -99,15 +101,45 @@ def internal(data):
     ]
 
 
+def projections():
+    if not cross.DONE.exists():
+        return []
+    scores = cross.checked()["scores"]
+    rows = []
+    for k in (m.BEST, *m.RAW):
+        for mask in ("all",) if k == m.BEST else cross.POSITIONS:
+            item = scores[k][mask]
+            rows.append(
+                row(
+                    LABELS[k],
+                    mask.title(),
+                    *(sum(item["start"][i::2]) for i in range(2)),
+                    *(f"{mean(item['margin'][i::2]):+.3f}" for i in range(2)),
+                )
+            )
+    return [
+        "### Do the refitted down projections change when search starts?",
+        "",
+        "The [projection test](ACTIVATIONS.md#did-the-projection-refit-suppress-tool-use-at-239b) keeps the selected layout, channels, file size and parameter count fixed. Wide unfitted restores the original down columns in the 13 wide layers. Narrow unfitted does the same in the other 13. No refit restores both groups. We checked every changed tensor, replay from disk and rollback.",
+        "",
+        "On each of 24 paired prompts, we measure the first token with the measurement missing and supplied. The intervention affects the last prompt token, earlier tokens or all tokens. The margin is the best web prefix logit minus the strongest alternative, averaged across cases. A start alone earns no task credit.",
+        "",
+        "| File | Positions | Missing starts /24 | Supplied starts /24 | Missing margin | Supplied margin |",
+        "|---|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def reasoning():
     rows, compared, detail = [], [], []
     for panel, bench in rec.ua.PANELS.items():
-        if not any(c.marker(k, panel).exists() for k in m.FILES):
+        if not any(c.marker(k, panel).exists() for k in m.ALL):
             continue
         results = {
             k: rec.get(bench, panel, k) for k in REFS if bench.marker(k).exists()
         }
-        for k in m.FILES:
+        for k in m.ALL:
             if c.marker(k, panel).exists():
                 results[k] = c.checked(k, panel)[0]
         t = results["teacher"]
@@ -171,12 +203,14 @@ def reasoning():
 
 
 def tools():
-    rows = []
+    from rule_retention import first_actions
+
+    rows, actions = [], []
     for mode, limit in c.TOOLS.items():
-        if not any(c.marker(k, mode).exists() for k in m.FILES):
+        if not any(c.marker(k, mode).exists() for k in m.ALL):
             continue
         deployments = {
-            k: c.checked(k, mode) for k in m.FILES if c.marker(k, mode).exists()
+            k: c.checked(k, mode) for k in m.ALL if c.marker(k, mode).exists()
         }
         for key, source, metric in (("first", g.t, "tools"), ("second", g, "minimal")):
             opts = {"keep_reading": True} if key == "first" else {}
@@ -185,6 +219,14 @@ def tools():
                 if k in deployments:
                     scores, doc = deployments[k]
                     data = scores[key]
+                    if key == "second":
+                        actions.append(
+                            row(
+                                limit,
+                                label,
+                                *first_actions(g.panel(), doc[key]["rows"], data),
+                            )
+                        )
                     seconds = f"{doc[key]['seconds']:.1f}"
                     memory = f"{sum(doc['buffers'].values()):,.1f}"
                 elif k in REFS and (k == "teacher" or source.marker(k, mode).exists()):
@@ -218,10 +260,16 @@ def tools():
         "|---:|---|---|---|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        "The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the wrong card or with all evidence supplied.",
+        "",
+        "| Tokens | File | Web | Right month | Answer | Other | Wrong card web | Supplied web |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|",
+        *actions,
+        "",
     ]
 
 
 def report():
     if not m.DONE.exists():
         return []
-    return internal(m.checked()) + reasoning() + tools()
+    return internal(m.checked()) + projections() + reasoning() + tools()

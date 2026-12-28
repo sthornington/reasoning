@@ -7,6 +7,7 @@ from unittest.mock import patch
 import torch
 
 import campaign
+import capacity_cross as cross
 import capacity_live as deploy
 import capacity_mix as c
 import capacity_report as report
@@ -58,6 +59,54 @@ def matrices(body):
 
 
 class Capacity(unittest.TestCase):
+    def test_unfitted_groups_partition_the_fixed_layout(self):
+        selected = list(range(0, 26, 2))
+        wide, narrow = [
+            cross.changed(key, selected) for key in (cross.WIDE, cross.NARROW)
+        ]
+        self.assertEqual(wide, set(selected))
+        self.assertEqual(narrow, set(range(1, 26, 2)))
+        self.assertFalse(wide & narrow)
+        self.assertEqual(wide | narrow, cross.changed(cross.FULL, selected))
+        self.assertRaises(ValueError, cross.changed, c.BEST, selected)
+
+    def test_position_controls_only_change_requested_tokens(self):
+        with torch.random.fork_rng(), torch.no_grad():
+            torch.manual_seed(1234)
+            layer = torch.nn.Linear(4, 3, bias=False)
+            x = torch.randn(2, 3, 4)
+            pos = torch.arange(2), torch.tensor([1, 2])
+            selected = torch.zeros(2, 3, dtype=torch.bool)
+            selected[pos] = True
+            matrix = torch.randn_like(layer.weight)
+            old = layer(x)
+            last, earlier, every = [
+                cross.replace(matrix, pos, mode)(layer, (x,), old)
+                for mode in ("last", "earlier", "all")
+            ]
+            self.assertTrue(torch.equal(old, layer(x)))
+            self.assertTrue(torch.equal(last[~selected], old[~selected]))
+            self.assertTrue(torch.equal(earlier[selected], old[selected]))
+            self.assertTrue(torch.equal(every, torch.nn.functional.linear(x, matrix)))
+            torch.testing.assert_close(last + earlier - old, every)
+            self.assertRaises(ValueError, cross.replace, matrix, pos, "invalid")
+
+    def test_projection_dependencies(self):
+        jobs = list(campaign.plan())
+        task = cross.job()
+        self.assertEqual(jobs.count(task), 1)
+        earlier = [job.marker for job in jobs[: jobs.index(task)]]
+        for marker in (c.DONE, c.t.receipt(cross.HI), c.t.receipt(cross.LO)):
+            self.assertIn(marker, task.requires)
+            self.assertIn(marker, earlier)
+        for panel in deploy.PANELS:
+            trials = list(deploy.jobs(panel, c.RAW))
+            self.assertEqual(len(trials), 3)
+            for trial in trials:
+                self.assertEqual(jobs.count(trial), 1)
+                self.assertIn(cross.DONE, trial.requires)
+                self.assertGreater(jobs.index(trial), jobs.index(task))
+
     def test_paired_relative_error(self):
         self.assertEqual(
             report.compare_errors([1] * 32, [4] * 32),

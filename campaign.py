@@ -196,6 +196,7 @@ def order_followups(early_layouts, trimmed):
     import argument_switch
     import binding_routes
     import block_trade
+    import capacity_cross
     import capacity_live
     import capacity_mix
     import card_order_cut
@@ -1045,7 +1046,8 @@ def order_followups(early_layouts, trimmed):
 
                             def crossed_controls(width, pending=responses):
                                 raw, matched, repack = deletion_cost.controls(width)
-                                yield from ranked_file(raw)
+                                if raw != capacity_cross.LO:
+                                    yield from ranked_file(raw)
                                 yield from ranked_file(matched)
                                 # Rebuild the existing repack in temporary storage.
                                 # Its tool and broader reasoning jobs already exist.
@@ -1221,9 +1223,19 @@ def order_followups(early_layouts, trimmed):
                                     yield from choices[1:]
                                     for changed in rule_switch.BLEND:
                                         yield rule_switch.trial(changed)
+                                        if changed == rule_blend.AVG:
+                                            yield from ranked_file(capacity_cross.LO)
+                                            yield capacity_cross.job()
+                                            yield from capacity_live.jobs(
+                                                "direct", capacity_mix.RAW
+                                            )
                                     yield from capacity_live.jobs("repeat")
                                     yield from layer_reserve.jobs(early_rules[3:])
                                     yield from capacity_live.jobs("main")
+                                    for panel in ("repeat", "main"):
+                                        yield from capacity_live.jobs(
+                                            panel, capacity_mix.RAW
+                                        )
                                     for changed in rule_switch.BLEND:
                                         yield later[changed]
                             for name in rule_switch.BALANCE:
@@ -1250,7 +1262,9 @@ def order_followups(early_layouts, trimmed):
                             # controls with the two other channel rankings.
                             replication = list(fresh_rank.jobs())
                             yield from replication[:5]
-                            yield from capacity_live.jobs("deliberating")
+                            yield from capacity_live.jobs(
+                                "deliberating", capacity_mix.ALL
+                            )
                             yield from layer_reserve.jobs(rule_product.FILES)
                             yield from work_repeat.trials(rule_product.FILES)
                             for name in rule_product.FILES:
