@@ -209,6 +209,7 @@ def order_followups(early_layouts, trimmed):
     import card_order_cut
     import card_order_fit
     import card_parity
+    import channel_contrast
     import channel_joint
     import channel_policy
     import channel_wide
@@ -1313,6 +1314,7 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_native.jobs(
                                                 extended=True
                                             )
+                                            yield channel_contrast.job(19)
                                             individual = fresh_rank.marker(
                                                 capacity_cross.HI
                                             )
@@ -1324,6 +1326,11 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.WIDE_JOINT
                                             )
+                                            yield channel_contrast.job(24)
+                                            for task in ("direct", "fresh"):
+                                                yield from capacity_live.jobs(
+                                                    task, capacity_mix.CONTRAST
+                                                )
                                             # Test the complete edit history against the
                                             # deliberating teacher before more short screens.
                                             history = (
@@ -1405,6 +1412,10 @@ def order_followups(early_layouts, trimmed):
                                     yield from capacity_live.jobs(
                                         "main", capacity_mix.WIDE_JOINT
                                     )
+                                    for task in ("repeat", "main"):
+                                        yield from capacity_live.jobs(
+                                            task, capacity_mix.CONTRAST
+                                        )
                                     yield from capacity_live.jobs("main")
                                     for panel in ("repeat", "main"):
                                         yield from capacity_live.jobs(

@@ -61,6 +61,11 @@ WIDE_JOINT = {
     "wide-joint": "Joint 2.69B",
     "wide-sign": "Scrambled 2.69B",
 }
+CONTRAST = {
+    f"contrast-{n}-{arm}": f"{arm.title()} {size}"
+    for n, size in ((19, "2.39B"), (24, "2.69B"))
+    for arm in ("paired", "rotated")
+}
 ROUTES = {
     "route-specific": "Card conditional",
     "route-common": "Card common",
@@ -77,6 +82,7 @@ ALL = {
     **MATCH,
     **GAIN,
     **WIDE_JOINT,
+    **CONTRAST,
 }
 COUNT = 26
 

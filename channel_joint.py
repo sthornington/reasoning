@@ -159,14 +159,30 @@ def select(engine, original, cfg):
 
 
 def deploy(engine, gg, cfg, *, destinations=None, control_check=None):
-    import channel_deploy
-
     if destinations is None:
         destinations = {k: m.path(k) for k in m.UNIFORM}
     if set(destinations) != set(m.UNIFORM) or len(set(destinations.values())) != 3:
         raise ValueError("Expected three separate destinations")
     original = t.core.remember(engine)
     indices, checks = select(engine, original, cfg)
+    return pack_selected(
+        engine, gg, cfg, destinations, indices, checks, control_check=control_check
+    )
+
+
+def pack_selected(
+    engine, gg, cfg, destinations, indices, checks, *, control_check=None
+):
+    import channel_deploy
+
+    if (
+        not indices
+        or set(destinations) != set(indices)
+        or set(indices) != set(checks)
+        or len(set(destinations.values())) != len(indices)
+    ):
+        raise ValueError("Missing or repeated deployment")
+    original = t.core.remember(engine)
     # Freeze the cut before accessing the comparison pairs.
     batch = x.panels(engine.tok, "cuda")["repeat"]
     intact = x.forward(t.core.backbone_of(engine), batch)

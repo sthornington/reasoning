@@ -9,6 +9,7 @@ import capacity_cross as cross
 import capacity_lessons as lessons
 import capacity_live as c
 import capacity_prefix as prefix
+import channel_contrast as contrast
 import channel_joint as joint
 import channel_wide as wide
 import evidence_gain as eg
@@ -29,6 +30,8 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    contrast.keys(19)[0]: (joint.JOINT, contrast.keys(19)[1], joint.BASE, c.z.t.INTACT),
+    contrast.keys(24)[0]: (wide.JOINT, contrast.keys(24)[1], cross.HI, c.z.t.INTACT),
     routes.TARGET: (
         routes.PARENT,
         routes.COMMON,
@@ -266,6 +269,67 @@ def channel_tables(data, labels, *, larger=False):
         "",
         "| Control | Wins /32 | Reduction | 95% interval |",
         "|---|---:|---:|---:|",
+        *comparisons,
+        "",
+    ]
+
+
+def contrasts():
+    rows, comparisons = [], []
+    for n, source in contrast.SOURCES.items():
+        if not contrast.marker(n).exists():
+            continue
+        data = contrast.checked(n)
+        paired, rotated = contrast.keys(n)
+        ref = source.checked()["files"]
+        target = data["files"][paired]
+        for label, item, ratios in (
+            ("Individual", ref[joint.BASE], [[1.0] * 4] * m.COUNT),
+            ("Joint", ref[joint.JOINT], [layer["joint"] for layer in target["layers"]]),
+            ("Paired", target, [layer["matched"] for layer in target["layers"]]),
+            (
+                "Rotated",
+                data["files"][rotated],
+                [layer["matched"] for layer in data["files"][rotated]["layers"]],
+            ),
+        ):
+            rows.append(
+                row(
+                    f"{n * 256:,}",
+                    label,
+                    sum(len(layer["steps"]) for layer in item["layers"]),
+                    *(f"{mean(v):.4f}" for v in zip(*ratios, strict=True)),
+                    *(
+                        f"{m.x.error(data, item[f]):.4f}"
+                        for f in ("unpacked", "losses")
+                    ),
+                )
+            )
+            if label != "Paired":
+                comparisons.append(
+                    row(
+                        f"{n * 256:,}",
+                        label,
+                        *compare_errors(target["losses"], item["losses"]),
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Did protecting changes between decisions help?",
+        "",
+        "The [paired search](ACTIVATIONS.md#can-we-preserve-the-changes-that-a-decision-depends-on) tries to preserve changes in activations when one premise changes or evidence arrives. Rotated uses the same rows with mismatched partners. Joint uses ordinary activations alone. Each physical file matches its individual control in size. We replayed all exchanges, tested the packed tensors against an intervention in the wide model and verified rollback.",
+        "",
+        "The first four errors average squared deletion error across layers relative to the individual cut. We score every method on the true pairings. The last two columns measure relative error in the final response to changed premises on 32 separate pairs, before and after packing. Lower is better.",
+        "",
+        "| Channels | Method | Exchanges | Ordinary | Question | Answer | Tool state | Premise before | Premise packed |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "A win means smaller packed premise error for Paired. Intervals resample pairs within each skill and difficulty. See the separate tests of [reasoning and games](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) and [tool use](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) for behavioral outcomes.",
+        "",
+        "| Channels | Control | Wins /32 | Reduction | 95% interval |",
+        "|---:|---|---:|---:|---:|",
         *comparisons,
         "",
     ]
@@ -922,6 +986,7 @@ def reasoning():
                 eg.TARGET,
                 eg.COMMON,
                 wide.JOINT,
+                *contrast.PAIRED,
                 routes.TARGET,
             ):
                 if k in ("teacher", leader) or leader not in results:
@@ -935,6 +1000,7 @@ def reasoning():
                         eg.TARGET,
                         eg.COMMON,
                         wide.JOINT,
+                        *contrast.PAIRED,
                         routes.TARGET,
                     )
                     and k not in CONTROLS[leader]
@@ -1117,6 +1183,7 @@ def tools():
                     *m.MATCH,
                     *m.GAIN,
                     *m.ROUTES,
+                    *m.CONTRAST,
                 ):
                     if trial in deployments:
                         scores, doc = deployments[trial]
@@ -1181,6 +1248,7 @@ def tools():
                     *m.MATCH,
                     *m.GAIN,
                     *m.ROUTES,
+                    *m.CONTRAST,
                 ):
                     paired.append(
                         row(
@@ -1276,6 +1344,7 @@ def report():
         internal(m.checked())
         + projections()
         + interactions()
+        + contrasts()
         + replies()
         + levels()
         + prefixes()

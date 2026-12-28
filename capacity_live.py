@@ -33,6 +33,10 @@ def config(k, task):
         import gain_routes
 
         info = gain_routes.checked()["files"][k]
+    elif k in m.CONTRAST:
+        import channel_contrast
+
+        info = channel_contrast.checked(channel_contrast.GROUP[k])["files"][k]
     elif k in m.WIDE_JOINT:
         import channel_wide
 
@@ -217,6 +221,10 @@ def jobs(task, files=m.FILES):
             import gain_routes
 
             source = gain_routes.DONE
+        if k in m.CONTRAST:
+            import channel_contrast
+
+            source = channel_contrast.marker(channel_contrast.GROUP[k])
         if k in m.WIDE_JOINT:
             import channel_wide
 
