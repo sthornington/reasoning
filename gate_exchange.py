@@ -261,12 +261,14 @@ def overlap(first, second, left, right):
     )
 
 
-def prediction(answers):
+def prediction(answers, *, has_work=True):
     counts = [
         sum(item[1] for item in answers[key])
         for key in ("Empty", "Base Matched", "Adapted Matched")
     ]
     a, b, c = counts
+    if not has_work:
+        return [*counts, "No matched work"]
     result = "Yes" if a > b > c else "Tie" if a >= b >= c else "No"
     return [*counts, result]
 
@@ -274,7 +276,7 @@ def prediction(answers):
 def report():
     from card_order_report import contrast
 
-    rows, lengths, paired = [], [], []
+    rows, lengths, paired, rankings = [], [], [], []
     results = {}
     for k in FILES:
         if not marker(k).is_file():
@@ -293,7 +295,9 @@ def report():
             )
         )
         answers = data["answers"]
-        results[k] = answers
+        rankings.append(row(title, *prediction(answers, has_work=any(kept))))
+        if any(kept):
+            results[k] = answers
         for name in CONDITIONS:
             values = answers[name]
             flags = [v[1] for v in values]
@@ -361,7 +365,9 @@ def report():
         "",
         "| File | Empty /72 | Base /72 | Adapted /72 | In predicted order |",
         "|---|---:|---:|---:|---|",
-        *(row(g.FILES[k], *prediction(v)) for k, v in results.items()),
+        *rankings,
+        "",
+        "If every group has zero matched tokens, all three conditions have identical inputs. These files are excluded from the cross-width comparison.",
         "",
         "Full uses each available sequence. Matched uses the common length. Next and Previous keep that length and substitute work from one of the other two evidence states of the same question. A request needs the right argument. A reading answer needs the verdict and both values. Answers and invalid count all such replies, including timeouts in the invalid column. No external call is executed.",
         "",

@@ -141,7 +141,13 @@ REFIT = {
         ("reverse", "reverse request correction"),
     )
 }
+STREAM = {
+    "stream-cut-change": "Cut, paired change",
+    "stream-cut-common": "Cut, pair average",
+    "stream-cut-both": "Cut, full residual",
+}
 FILES = {
+    **STREAM,
     **REFIT,
     **FILTERED,
     **RECOVERY,
@@ -186,6 +192,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in STREAM:
+        import paired_stream
+
+        return paired_stream.DONE
     if k in REFIT:
         import action_refit
 
@@ -540,6 +550,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in STREAM:
+        import paired_stream
+
+        return paired_stream.checked()["edits"][k]
     if k in REFIT:
         import action_refit
 

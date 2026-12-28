@@ -25,6 +25,7 @@ def report():
     import gate_phase
     import gate_prefix
     import order_replay
+    import paired_stream
     import reasoned_action
 
     if not h.DONE.exists():
@@ -136,6 +137,7 @@ def report():
         + gate_prefix.report()
         + gate_phase.report()
         + gate_exchange.report()
+        + paired_stream.report()
         + action_bridge.report()
         + reasoned_action.report()
         + action_recovery.report()
@@ -252,6 +254,7 @@ def conditional_report(records, limit):
         *order.RECOVERY,
         *order.FILTERED,
         *order.REFIT,
+        *order.STREAM,
     ):
         if k not in records:
             continue

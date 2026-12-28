@@ -37,6 +37,7 @@ FILES = (
     *o.f.LOCAL,
     *o.f.RESTORE,
     *o.f.REFLECT,
+    *o.f.STREAM,
 )
 
 

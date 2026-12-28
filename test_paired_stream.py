@@ -1,0 +1,87 @@
+"""Separate and replay shared and changing residual responses on a tiny decoder."""
+
+import unittest
+from types import SimpleNamespace
+
+import torch
+
+import paired_stream as s
+
+
+class Paired(unittest.TestCase):
+    def test_recovery_categories(self):
+        self.assertEqual(
+            s.recoveries(set("abcd"), set("cde"), set("abdefg"), set("abdfh")),
+            [5, 2, 1, 2, 2],
+        )
+
+    def test_center_and_response(self):
+        x = torch.eye(24)
+        y = torch.arange(24 * 16).view(24, 16).float() / 100
+        means, change = s.split_error(y)
+        torch.testing.assert_close(means + change, y)
+        torch.testing.assert_close(means[::2], means[1::2])
+        torch.testing.assert_close(change[::2], -change[1::2])
+        for mode, target in zip(
+            ("common", "change", "both"), (means, change, y), strict=True
+        ):
+            update = s.d.adapter(x, *s.solve(x, y, mode))
+            torch.testing.assert_close(
+                update, target * s.GAIN / (1 + s.RIDGE), atol=0.002, rtol=0.002
+            )
+        self.assertRaises(ValueError, s.split_error, y[:-1])
+
+    def test_actual_prefix_pairs(self):
+        train, test = s.panels()
+        self.assertEqual((len(train), len(test)), (64, 32))
+        a = ([1, 14, 34], [19, 20], [12, 13, 2])
+        b = ([1, 16, 17, 34], [19, 21], [12, 16, 2])
+        ids, (rows, pos), labels = s.batch([a, b], 0, "cpu")
+        self.assertEqual(ids[rows, pos].tolist(), [34, 34, 12, 12])
+        self.assertEqual(labels.tolist(), [[13, 16], [16, 13]])
+        self.assertRaises(ValueError, s.batch, [a, a], 0, "cpu")
+
+    def test_install_and_remove(self):
+        from transformers.models.ministral3.configuration_ministral3 import (
+            Ministral3Config,
+        )
+        from transformers.models.ministral3.modeling_ministral3 import (
+            Ministral3ForCausalLM,
+        )
+
+        cfg = Ministral3Config(
+            vocab_size=64,
+            hidden_size=16,
+            intermediate_size=64,
+            num_hidden_layers=3,
+            num_attention_heads=2,
+            num_key_value_heads=1,
+            head_dim=8,
+            pad_token_id=0,
+        )
+        cases = [([1, i + 3, 34], [10, 11 + i], [i + 9, 2]) for i in range(16)]
+        payload = s.batch(cases, 0, "cpu")
+        with torch.no_grad(), torch.random.fork_rng(devices=[]):
+            torch.manual_seed(6412)
+            engine = SimpleNamespace(model=Ministral3ForCausalLM(cfg).eval())
+            before, original, _ = s.run_layers(engine, payload)
+            target = [v + 0.01 * torch.randn_like(v) for v in before]
+            for arm in ("change", "common", "both"):
+                states, scores, params = s.run_layers(
+                    engine, payload, reference=target, arm=arm
+                )
+                self.assertFalse(torch.equal(scores, original))
+                with s.d.install(engine, params):
+                    replay, checked, _ = s.run_layers(engine, payload)
+                    self.assertTrue(torch.equal(checked, scores))
+                    self.assertTrue(
+                        all(
+                            torch.equal(a, b)
+                            for a, b in zip(states, replay, strict=True)
+                        )
+                    )
+                self.assertTrue(torch.equal(original, s.run_layers(engine, payload)[1]))
+
+
+if __name__ == "__main__":
+    unittest.main()

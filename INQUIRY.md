@@ -154,6 +154,17 @@ The difference between the two work sources was −2.8 percentage points at 2.69
 
 Compared with using adapted prefixes, issuing commands immediately recovered the same 35 first commands at both widths. No command was lost at both widths. Seven effects went in opposite directions. These students descend from the same checkpoint. The [follow-up comparisons](reports/cognition.md#does-the-source-of-the-work-still-matter-at-equal-length) change the layers used for training, the training targets and the degree of compression.
 
+**The random-site controls repeated both the ranking and its failure.** Across all six files with nonempty matched work, immediate commands had the highest total. With worked-step training, adapted prefixes beat base prefixes at both widths. The answer-only fits closed work so early that every matched length was zero. Their identical inputs provide no evidence about source effects.
+
+| Training | Width | Immediate /72 | Base prefix /72 | Adapted prefix /72 |
+|---|---|---:|---:|---:|
+| Random layers, both orders | 3.22B | 63 | 62 | 39 |
+| Random layers, both orders | 2.69B | 50 | 21 | 25 |
+| Worked steps | 2.69B | 33 | 20 | 22 |
+| Worked steps | 1.71B | 7 | 2 | 6 |
+
+These are descriptive rankings on the same 72 first commands. Two leads were a single command. All six models share a checkpoint. The small totals at 1.71B make clear how much capability remains to be recovered. The results support retaining an immediate command control when testing a new model. They give us little reason to prefer a particular set of layers.
+
 ## Did the fixed-size edit recover the decision to search?
 
 **The first 3.22B edit tied the original and the random-site control on complete triplets.** Each triplet requires a correct first token in three versions of a request. A missing card requires one tool, a mismatched measurement requires another, and complete evidence requires a verdict. The [selected edit](reports/cognition.md#can-a-fixed-size-weight-edit-recover-the-decision-to-search) changed 265,836 input coefficients in layers 12, 17, 19 and 21. The file remained 4,796,096 bytes. No output factor changed.
@@ -258,6 +269,23 @@ At 14B the same fit reduced the gap from 0.935 to 0.767 and beat seven of nine c
 On the earlier independent catalog, the original 3B and 8B checkpoints and their local fits scored zero of 24 comparisons requiring the correct first verdict in both orders. At 14B, the original scored seven, the local fit five, its sign reversal thirteen and the random fit sixteen. The random fit increased order sensitivity despite improving verdicts. A small gap alone is a poor selection criterion. These native checkpoints differ from the deployed files in precision and runtime as well as adapter state.
 
 The [next test](ACTIVATIONS.md#can-two-layers-share-the-original-adapter-budget) requires the student to change its action when we replace the correct measurement with an irrelevant one. We measure all six pairs of candidate updates on the same base. The two chosen updates must fit in the original number of adapter parameters.
+
+## Can we recover the response to a changed premise at a smaller width?
+
+**Fitting what the two questions had in common did more for sensitivity to the changed premise than fitting their difference directly.** The 3.22B model solved 61 of 112 reasoning pairs. The physical cut to 2.69B kept 12, lost 49 and added two. We used the intact model as a [reference for the internal computation](reports/cognition.md#can-a-narrow-model-recover-changes-in-the-residual-stream). The 120B teacher remains the behavioral target. This fit uses no 120B answers.
+
+We measured the error in the narrower student's activations at each layer on 64 pairs of exercises. One edit tried to reproduce only how the larger model responds to the changed input. A second tried to correct only the error shared by both questions. A third tried to correct both. Each layer sees the effect of the edits already fitted to earlier layers.
+
+| Edit at 2.69B | Mean error remaining | Change error remaining | First differing token with calculation /32 | Reading /24 | Tool tasks /120 |
+|---|---:|---:|---:|---:|---:|
+| None | 100% | 100% | 11 | 2 | 2 |
+| Change only | 99.5% | 99.9% | 12 | 3 | 1 |
+| Pair average | 24.3% | 90.8% | 14 | 9 | 3 |
+| Both | 24.4% | 91.1% | 14 | 11 | 2 |
+
+The first three measurements use 32 other pairs. We measure activation error at the end of the prompt. For the token check the model sees the verified calculation and any initial answer tokens shared by both alternatives. With the calculation removed, **every model including the intact reference failed all 32 pairs** under forced immediate answering. That test cannot identify which model reasons better unaided. The full 768-token trials let each model do its own work.
+
+The final two columns are independent catalog results at 24 tokens per turn. The intact model passed 20 reading controls and 28 tool tasks. Correcting the shared error helped most when evidence was supplied. All three edits needed 3,837,632 bytes on top of the 1,572,387,744-byte cut. The combined deployment is 15.2% smaller than the intact file.
 
 ## Did the reasoning gain repeat on fresh questions?
 

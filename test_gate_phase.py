@@ -60,6 +60,9 @@ class Stages(unittest.TestCase):
                 )
             }
             self.assertEqual(exchange.prediction(responses), [*counts, expected])
+            self.assertEqual(
+                exchange.prediction(responses, has_work=False)[-1], "No matched work"
+            )
 
     def test_repeated_command_changes(self):
         def commands(changes):

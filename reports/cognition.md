@@ -7975,6 +7975,9 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | 4 | 11 | 3,411.53 | 12.60 |
 | Quiet, protected | 98 | 52 | 39 | 2 | 10 | 0 | 7 | 14 | 3,411.53 | 13.14 |
 | Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | 8 | 16 | 3,694.36 | 12.81 |
+| Cut, paired change | 7 | 1 | 1 | 0 | 3 | 0 | 19 | 34 | 3,411.53 | 8.78 |
+| Cut, pair average | 9 | 3 | 3 | 0 | 9 | 0 | 18 | 32 | 3,411.53 | 7.72 |
+| Cut, full residual | 8 | 2 | 2 | 0 | 11 | 0 | 19 | 33 | 3,411.53 | 7.17 |
 | Cut, restore request responses | 80 | 48 | 42 | 9 | 12 | 0 | 10 | 13 | 3,411.53 | 12.34 |
 | Cut, restore average response | 80 | 48 | 41 | 8 | 13 | 0 | 11 | 14 | 3,411.53 | 12.19 |
 | Cut, protect verdicts | 81 | 50 | 44 | 11 | 14 | 0 | 10 | 12 | 3,411.53 | 12.46 |
@@ -8029,6 +8032,9 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Random, protected | 8 | 12 | 3 | 14 | 11 | 13 |
 | Quiet, protected | 7 | 11 | 1 | 12 | 8 | 10 |
 | Intact, lifted | 0 | 5 | 0 | 17 | 11 | 12 |
+| Cut, paired change | 0 | 0 | 0 | 1 | 0 | 3 |
+| Cut, pair average | 0 | 0 | 0 | 3 | 0 | 9 |
+| Cut, full residual | 0 | 0 | 0 | 2 | 0 | 11 |
 | Cut, restore request responses | 0 | 9 | 4 | 17 | 12 | 12 |
 | Cut, restore average response | 0 | 9 | 4 | 16 | 12 | 13 |
 | Cut, protect verdicts | 0 | 9 | 5 | 17 | 13 | 14 |
@@ -8084,6 +8090,9 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | Random, protected | 17 / 6 / 41 | 16 / 4 / 32 | 10 / 5 / 3 |
 | Quiet, protected | 15 / 8 / 37 | 13 / 7 / 26 | 8 / 7 / 2 |
 | Intact, lifted | 13 / 10 / 24 | 12 / 8 / 21 | 7 / 8 / 5 |
+| Cut, paired change | 1 / 22 / 0 | 1 / 19 / 0 | 3 / 12 / 0 |
+| Cut, pair average | 2 / 21 / 1 | 2 / 18 / 1 | 7 / 8 / 2 |
+| Cut, full residual | 1 / 22 / 1 | 1 / 19 / 1 | 9 / 6 / 2 |
 | Cut, restore request responses | 12 / 11 / 36 | 10 / 10 / 32 | 8 / 7 / 4 |
 | Cut, restore average response | 11 / 12 / 37 | 9 / 11 / 32 | 9 / 6 / 4 |
 | Cut, protect verdicts | 12 / 11 / 38 | 10 / 10 / 34 | 11 / 4 / 3 |
@@ -8139,6 +8148,9 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Random, protected | 3 / 1 / 2 | 5 / 0 / 1 | 1 / 4 / 1 |
 | Quiet, protected | 4 / 2 / 0 | 6 / 0 / 0 | 4 / 1 / 1 |
 | Intact, lifted | 5 / 0 / 1 | 4 / 0 / 2 | 3 / 1 / 2 |
+| Cut, paired change | 6 / 0 / 0 | 6 / 0 / 0 | 5 / 0 / 1 |
+| Cut, pair average | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
+| Cut, full residual | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 1 / 2 |
 | Cut, restore request responses | 5 / 0 / 1 | 4 / 1 / 1 | 2 / 1 / 3 |
 | Cut, restore average response | 5 / 0 / 1 | 5 / 0 / 1 | 2 / 0 / 4 |
 | Cut, protect verdicts | 5 / 0 / 1 | 4 / 0 / 2 | 1 / 2 / 3 |
@@ -8198,6 +8210,9 @@ Match three independent trials on the same exhibit and comparison direction. Wit
 | Cut, protect verdicts | 9 | 14 | 15 | 9 | 1 | 0 |
 | Cut, restore request responses | 7 | 12 | 15 | 7 | 1 | 0 |
 | Cut, restore average response | 8 | 13 | 15 | 8 | 1 | 0 |
+| Cut, paired change | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cut, pair average | 0 | 1 | 0 | 0 | 0 | 0 |
+| Cut, full residual | 0 | 1 | 0 | 0 | 0 | 0 |
 
 ### Did the same decisions change at both widths with 24 tokens?
 
@@ -8580,6 +8595,11 @@ In the [exchange trial](ACTIVATIONS.md#does-the-source-of-the-work-still-matter-
 | Intact, both orders | 48.0 | 20.0 | 12 | 12.2 | 18 | 0 |
 | Cut, both orders | 48.0 | 31.5 | 11 | 20.5 | 36 | 0 |
 | Intact, both orders at random sites | 48.0 | 27.2 | 4 | 13.5 | 29 | 0 |
+| Cut, both orders at random sites | 48.0 | 31.1 | 11 | 22.0 | 42 | 0 |
+| Worked steps | 48.0 | 33.0 | 16 | 25.5 | 37 | 0 |
+| 1.71B, trained steps | 42.8 | 26.1 | 6 | 19.3 | 33 | 0 |
+| Answers only | 48.0 | 0.0 | 0 | 0.0 | 0 | 24 |
+| 1.71B, trained answers | 42.8 | 0.0 | 0 | 0.0 | 0 | 24 |
 
 The first 3.22B result suggested a prediction for the other files. Accuracy should be highest without work, next with a matched base prefix and lowest with a matched adapted prefix. Both inequalities must hold. A tie is inconclusive. All columns count complete first commands, including arguments.
 
@@ -8588,6 +8608,13 @@ The first 3.22B result suggested a prediction for the other files. Accuracy shou
 | Intact, both orders | 63 | 45 | 2 | Yes |
 | Cut, both orders | 55 | 22 | 24 | No |
 | Intact, both orders at random sites | 63 | 62 | 39 | Yes |
+| Cut, both orders at random sites | 50 | 21 | 25 | No |
+| Worked steps | 33 | 20 | 22 | No |
+| 1.71B, trained steps | 7 | 2 | 6 | No |
+| Answers only | 20 | 20 | 20 | No matched work |
+| 1.71B, trained answers | 11 | 11 | 11 | No matched work |
+
+If every group has zero matched tokens, all three conditions have identical inputs. These files are excluded from the cross-width comparison.
 
 Full uses each available sequence. Matched uses the common length. Next and Previous keep that length and substitute work from one of the other two evidence states of the same question. A request needs the right argument. A reading answer needs the verdict and both values. Answers and invalid count all such replies, including timeouts in the invalid column. No external call is executed.
 
@@ -8620,6 +8647,51 @@ Full uses each available sequence. Matched uses the common length. Next and Prev
 | Intact, both orders at random sites | Adapted Matched | 0 | 22 | 17 | 39 | 0 | 30 | 2 |
 | Intact, both orders at random sites | Adapted Next | 6 | 13 | 11 | 30 | 3 | 25 | 2 |
 | Intact, both orders at random sites | Adapted Previous | 4 | 16 | 22 | 42 | 4 | 36 | 3 |
+| Cut, both orders at random sites | Empty | 24 | 14 | 12 | 50 | 8 | 18 | 0 |
+| Cut, both orders at random sites | Base Full | 20 | 17 | 1 | 38 | 0 | 3 | 0 |
+| Cut, both orders at random sites | Base Matched | 21 | 0 | 0 | 21 | 0 | 0 | 0 |
+| Cut, both orders at random sites | Base Next | 20 | 2 | 0 | 22 | 0 | 0 | 0 |
+| Cut, both orders at random sites | Base Previous | 20 | 1 | 0 | 21 | 0 | 0 | 0 |
+| Cut, both orders at random sites | Adapted Full | 0 | 7 | 15 | 22 | 0 | 52 | 3 |
+| Cut, both orders at random sites | Adapted Matched | 2 | 13 | 10 | 25 | 0 | 33 | 4 |
+| Cut, both orders at random sites | Adapted Next | 4 | 9 | 4 | 17 | 0 | 26 | 4 |
+| Cut, both orders at random sites | Adapted Previous | 2 | 12 | 5 | 19 | 0 | 26 | 8 |
+| Worked steps | Empty | 22 | 5 | 6 | 33 | 1 | 10 | 0 |
+| Worked steps | Base Full | 21 | 7 | 2 | 30 | 0 | 6 | 0 |
+| Worked steps | Base Matched | 20 | 0 | 0 | 20 | 0 | 0 | 0 |
+| Worked steps | Base Next | 20 | 2 | 0 | 22 | 0 | 0 | 1 |
+| Worked steps | Base Previous | 20 | 1 | 0 | 21 | 0 | 0 | 1 |
+| Worked steps | Adapted Full | 0 | 2 | 15 | 17 | 0 | 67 | 0 |
+| Worked steps | Adapted Matched | 0 | 6 | 16 | 22 | 0 | 53 | 0 |
+| Worked steps | Adapted Next | 1 | 0 | 2 | 3 | 0 | 49 | 1 |
+| Worked steps | Adapted Previous | 0 | 3 | 7 | 10 | 0 | 55 | 2 |
+| 1.71B, trained steps | Empty | 3 | 0 | 4 | 7 | 0 | 9 | 60 |
+| 1.71B, trained steps | Base Full | 0 | 0 | 4 | 4 | 0 | 19 | 50 |
+| 1.71B, trained steps | Base Matched | 0 | 1 | 1 | 2 | 0 | 5 | 65 |
+| 1.71B, trained steps | Base Next | 0 | 1 | 0 | 1 | 0 | 2 | 69 |
+| 1.71B, trained steps | Base Previous | 0 | 0 | 0 | 0 | 0 | 6 | 65 |
+| 1.71B, trained steps | Adapted Full | 0 | 0 | 8 | 8 | 0 | 51 | 21 |
+| 1.71B, trained steps | Adapted Matched | 0 | 0 | 6 | 6 | 0 | 37 | 35 |
+| 1.71B, trained steps | Adapted Next | 0 | 0 | 2 | 2 | 0 | 20 | 52 |
+| 1.71B, trained steps | Adapted Previous | 0 | 0 | 2 | 2 | 0 | 27 | 45 |
+| Answers only | Empty | 20 | 0 | 0 | 20 | 0 | 0 | 2 |
+| Answers only | Base Full | 21 | 0 | 0 | 21 | 0 | 0 | 5 |
+| Answers only | Base Matched | 20 | 0 | 0 | 20 | 0 | 0 | 2 |
+| Answers only | Base Next | 20 | 0 | 0 | 20 | 0 | 0 | 2 |
+| Answers only | Base Previous | 20 | 0 | 0 | 20 | 0 | 0 | 2 |
+| Answers only | Adapted Full | 20 | 0 | 0 | 20 | 0 | 0 | 2 |
+| Answers only | Adapted Matched | 20 | 0 | 0 | 20 | 0 | 0 | 2 |
+| Answers only | Adapted Next | 20 | 0 | 0 | 20 | 0 | 0 | 2 |
+| Answers only | Adapted Previous | 20 | 0 | 0 | 20 | 0 | 0 | 2 |
+| 1.71B, trained answers | Empty | 2 | 2 | 7 | 11 | 0 | 13 | 52 |
+| 1.71B, trained answers | Base Full | 0 | 0 | 4 | 4 | 0 | 25 | 42 |
+| 1.71B, trained answers | Base Matched | 2 | 2 | 7 | 11 | 0 | 13 | 52 |
+| 1.71B, trained answers | Base Next | 2 | 2 | 7 | 11 | 0 | 13 | 52 |
+| 1.71B, trained answers | Base Previous | 2 | 2 | 7 | 11 | 0 | 13 | 52 |
+| 1.71B, trained answers | Adapted Full | 2 | 2 | 7 | 11 | 0 | 13 | 52 |
+| 1.71B, trained answers | Adapted Matched | 2 | 2 | 7 | 11 | 0 | 13 | 52 |
+| 1.71B, trained answers | Adapted Next | 2 | 2 | 7 | 11 | 0 | 13 | 52 |
+| 1.71B, trained answers | Adapted Previous | 2 | 2 | 7 | 11 | 0 | 13 | 52 |
 
 Subtract the right condition from the left in percentage points. Swapped averages both exchange directions. Positive counts exhibits with a positive difference. Resample twelve exhibits 2,000 times with the six decisions per exhibit kept together. A foreign work sequence may mention evidence missing from the recipient. Substitution therefore tests sensitivity only.
 
@@ -8643,6 +8715,36 @@ Subtract the right condition from the left in percentage points. Swapped average
 | Intact, both orders at random sites | Adapted Matched | Empty | -33.333 | 0 | -41.667 to -23.611 |
 | Intact, both orders at random sites | Base Matched | Base swapped | +0.694 | 2 | -2.778 to +4.167 |
 | Intact, both orders at random sites | Adapted Matched | Adapted swapped | +4.167 | 6 | -6.944 to +14.583 |
+| Cut, both orders at random sites | Base Full | Adapted Full | +22.222 | 10 | +13.889 to +30.556 |
+| Cut, both orders at random sites | Base Matched | Adapted Matched | -5.556 | 3 | -16.667 to +6.944 |
+| Cut, both orders at random sites | Base Matched | Empty | -40.278 | 0 | -51.389 to -29.167 |
+| Cut, both orders at random sites | Adapted Matched | Empty | -34.722 | 1 | -50.000 to -19.444 |
+| Cut, both orders at random sites | Base Matched | Base swapped | -0.694 | 2 | -6.250 to +5.556 |
+| Cut, both orders at random sites | Adapted Matched | Adapted swapped | +9.722 | 9 | +0.694 to +18.056 |
+| Worked steps | Base Full | Adapted Full | +18.056 | 9 | +8.333 to +26.389 |
+| Worked steps | Base Matched | Adapted Matched | -2.778 | 3 | -11.111 to +5.556 |
+| Worked steps | Base Matched | Empty | -18.056 | 1 | -26.389 to -8.333 |
+| Worked steps | Adapted Matched | Empty | -15.278 | 1 | -25.000 to -5.556 |
+| Worked steps | Base Matched | Base swapped | -2.083 | 2 | -9.028 to +4.861 |
+| Worked steps | Adapted Matched | Adapted swapped | +21.528 | 12 | +14.583 to +29.861 |
+| 1.71B, trained steps | Base Full | Adapted Full | -5.556 | 0 | -9.722 to -1.389 |
+| 1.71B, trained steps | Base Matched | Adapted Matched | -5.556 | 1 | -11.111 to +0.000 |
+| 1.71B, trained steps | Base Matched | Empty | -6.944 | 1 | -13.889 to +0.000 |
+| 1.71B, trained steps | Adapted Matched | Empty | -1.389 | 3 | -9.722 to +6.944 |
+| 1.71B, trained steps | Base Matched | Base swapped | +2.083 | 1 | -2.083 to +8.333 |
+| 1.71B, trained steps | Adapted Matched | Adapted swapped | +5.556 | 5 | +2.083 to +9.722 |
+| Answers only | Base Full | Adapted Full | +1.389 | 3 | -4.167 to +6.944 |
+| Answers only | Base Matched | Adapted Matched | +0.000 | 0 | +0.000 to +0.000 |
+| Answers only | Base Matched | Empty | +0.000 | 0 | +0.000 to +0.000 |
+| Answers only | Adapted Matched | Empty | +0.000 | 0 | +0.000 to +0.000 |
+| Answers only | Base Matched | Base swapped | +0.000 | 0 | +0.000 to +0.000 |
+| Answers only | Adapted Matched | Adapted swapped | +0.000 | 0 | +0.000 to +0.000 |
+| 1.71B, trained answers | Base Full | Adapted Full | -9.722 | 0 | -16.667 to -4.167 |
+| 1.71B, trained answers | Base Matched | Adapted Matched | +0.000 | 0 | +0.000 to +0.000 |
+| 1.71B, trained answers | Base Matched | Empty | +0.000 | 0 | +0.000 to +0.000 |
+| 1.71B, trained answers | Adapted Matched | Empty | +0.000 | 0 | +0.000 to +0.000 |
+| 1.71B, trained answers | Base Matched | Base swapped | +0.000 | 0 | +0.000 to +0.000 |
+| 1.71B, trained answers | Adapted Matched | Adapted swapped | +0.000 | 0 | +0.000 to +0.000 |
 
 Across widths, gains and losses require the same change in first-command correctness on the same prompt in both files. A gain favors the left condition. Opposite means the direction flipped. One means only one width changed. Neither includes shared failures. Work lengths match within a file and may differ across widths.
 
@@ -8653,6 +8755,41 @@ Both orders and random sites compare 3.22B with 2.69B. Worked steps and answers 
 | Both orders | Empty | Base Matched | 10 | 0 | 0 | 33 | 29 |
 | Both orders | Base Matched | Adapted Matched | 20 | 0 | 8 | 31 | 13 |
 | Both orders | Empty | Adapted Matched | 35 | 0 | 7 | 26 | 4 |
+| Random sites | Empty | Base Matched | 1 | 0 | 0 | 30 | 41 |
+| Random sites | Base Matched | Adapted Matched | 17 | 3 | 4 | 25 | 23 |
+| Random sites | Empty | Adapted Matched | 20 | 2 | 1 | 25 | 24 |
+| Worked steps | Empty | Base Matched | 0 | 0 | 0 | 22 | 50 |
+| Worked steps | Base Matched | Adapted Matched | 0 | 3 | 0 | 42 | 27 |
+| Worked steps | Empty | Adapted Matched | 3 | 0 | 1 | 42 | 26 |
+
+### Can a narrow model recover changes in the residual stream?
+
+The [paired fit](ACTIVATIONS.md#can-we-repair-the-response-to-a-changed-premise-after-cutting-the-model) uses 64 training pairs and the intact model as an intermediate reference. Each weight edit uses the same rank and width. At every layer we regress the error in the pair average, the signed deviation from that average or the full error. Earlier corrections remain active while fitting the next layer.
+
+On 32 different pairs, Mean and Change give the error relative to the original cut at the end of the prompt. Lower is better. The errors pool squared differences across all layers and use the square root. Both rows use the same prompt, with differences possible from batching. Immediate closes work at once. Checked supplies a verified calculation. Both supply the common answer prefix. Margin favors the correct token over its counterpart at the first difference. Correct requires it to beat the vocabulary. A pair needs both correct.
+
+| File | Input | Mean | Change | Margin | Correct /64 | Pairs /32 |
+|---|---|---:|---:|---:|---:|---:|
+| Intact | Immediate | 0.0000 | 0.0000 | +0.269 | 4 | 0 |
+| Intact | Checked | 0.0000 | 0.0000 | +3.203 | 29 | 13 |
+| Cut | Immediate | 1.0000 | 1.0000 | +0.036 | 0 | 0 |
+| Cut | Checked | 1.0000 | 1.0000 | +2.728 | 27 | 11 |
+| Cut, paired change | Immediate | 0.9946 | 0.9993 | +0.053 | 0 | 0 |
+| Cut, paired change | Checked | 0.9946 | 0.9993 | +2.772 | 28 | 12 |
+| Cut, pair average | Immediate | 0.2428 | 0.9085 | +0.196 | 0 | 0 |
+| Cut, pair average | Checked | 0.2428 | 0.9085 | +3.056 | 30 | 14 |
+| Cut, full residual | Immediate | 0.2436 | 0.9113 | +0.198 | 1 | 0 |
+| Cut, full residual | Checked | 0.2436 | 0.9113 | +3.066 | 30 | 14 |
+
+Storage includes both adapter factors and the deployed base. The intact model includes padded channels in this count. The runtime columns use the independent 112-pair and 24-game trial. GPU buffers cover model, adapter, cache and compute. Batched seconds exclude startup. A dash means the trial has yet to finish.
+
+| File | Stored parameters | Adapter bytes | Total bytes | GPU MiB | Batched seconds |
+|---|---:|---:|---:|---:|---:|
+| Intact | 3,244,981,248 | 0 | 1,858,489,248 | 3,689.79 | 365.8 |
+| Cut | 2,692,905,984 | 0 | 1,572,387,744 | 3,407.87 | 348.6 |
+| Cut, paired change | 2,694,822,912 | 3,837,632 | 1,576,225,376 | – | – |
+| Cut, pair average | 2,694,822,912 | 3,837,632 | 1,576,225,376 | – | – |
+| Cut, full residual | 2,694,822,912 | 3,837,632 | 1,576,225,376 | – | – |
 
 ### Can a fixed-size weight edit recover the decision to search?
 

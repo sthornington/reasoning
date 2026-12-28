@@ -251,6 +251,7 @@ def order_followups(early_layouts, trimmed):
     import order_reflect
     import order_repeat
     import order_replay
+    import paired_stream
     import position_choice
     import projection_fit
     import projection_fold
@@ -637,11 +638,19 @@ def order_followups(early_layouts, trimmed):
                     yield gate_exchange.job(action_bridge.source("cut"))
                     for control in gate_exchange.CONTROLS:
                         yield gate_exchange.job(control)
+                    yield paired_stream.job()
+                    yield from state_tools.jobs("direct", paired_stream.FILES)
+                    for key in paired_stream.FILES:
+                        yield independent.pop("independent-direct-" + key)
+                    yield from layer_reserve.jobs(paired_stream.FILES)
                     yield action_filter.job("intact")
                     filtered_intact = action_filter.arms("intact")[0]
                     yield from check_commands([filtered_intact])
                     yield from layer_reserve.jobs((filtered_intact,))
                     yield from restore_requests("intact")
+                    yield from work_repeat.trials(paired_stream.FILES)
+                    for key in paired_stream.FILES:
+                        yield independent.pop("independent-deliberating-" + key)
                     for arm in range(1, 4):
                         for width in ("cut", "intact"):
                             yield from check_commands(
@@ -745,6 +754,7 @@ def order_followups(early_layouts, trimmed):
                             *anchors,
                             *local[:2],
                             *rank_restore.arms("local"),
+                            *paired_stream.FILES,
                         )
                     )
                     yield from state_transfer.trials(state_transfer.WORK[2:])
