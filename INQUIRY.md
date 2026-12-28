@@ -376,6 +376,8 @@ On the training examples, the paired edit preserved differences just before the 
 
 Overall error combines squared errors before taking the square root. A few large changes can outweigh a majority of small ones. The mismatched edit had slightly lower overall error than the paired edit. Both methods give extra weight to positions where a decision is due. We need the independent reasoning, game and tool scores to judge whether either edit preserves more capability.
 
+The [same pairing control at 2.69B](reports/cognition.md#did-protecting-changes-between-decisions-help) went the other way. Paired selection reduced error on 26 of 32 pairs against mismatched partners, a 2.77% reduction with an exploratory 95% interval of +0.71% to +4.75%. Against ordinary joint selection it reduced error on 23 pairs, an overall reduction of 5.48%. This is an internal response result at one width. Its value depends on the behavioral tests.
+
 ### Did protecting decision positions help?
 
 **Protecting individual activations at the decision worked better on the internal test than protecting them 16 tokens earlier.** Both 2.39B files keep the same number of channels at every layer and occupy 1,413,442,464 bytes. We [fixed the positions and comparison](ACTIVATIONS.md#does-the-position-of-a-decision-explain-the-benefit) in advance. Each edit used the same 136 sequences and 6,656 exchanges. The extra observations cover the end of the question, the moment before two answers diverge and three points in a tool sequence.
@@ -794,6 +796,26 @@ Letter puzzles followed a different pattern. The intact student ended reasoning 
 | Four projections, 2.69B | 12 | 21 | 33 | 3 | 0 | 66,408 | 119.2 |
 
 The 2.69B recipient lost 25 of the intact model's matches to the teacher and gained three. On letter puzzles it reached the reasoning cutoff 36 times, up from 16. The smaller file finished the batches faster despite using more tokens. Reported student buffers fell from 3,689.8 to 3,407.9 MiB. These are server allocations. Batched seconds exclude loading.
+
+### Can the student learn the calculation behind the answer?
+
+We used 72 training pairs on which the 120B teacher had answered both questions correctly. We generated the intermediate work from the puzzle rules. For logic this meant checking all four statements for every possible holder. For riddles it meant extracting letters for the requested positions. Each adapter adds 294,912 parameters in 590,560 bytes to the four-projection 2.69B file. The evaluation gives the student no examples or work prefix.
+
+**Our [first pilot](reports/cognition.md#did-the-student-generate-the-correct-calculation-on-its-own) scored zero of 96.** We mistakenly trained it to generate the controller’s `Response:` prefix when closing its work voluntarily. The scorer included that prefix in all 96 answers. Removing the prefix during an offline inspection would give 14 correct logic replies and 24 correct letter replies. None earns credit. The generated work matched the exact expected calculation in 25 of 48 riddles and zero of 48 logic questions. Other formats may contain valid calculations.
+
+We [corrected the training targets](ACTIVATIONS.md#correction-to-the-voluntary-reply-boundary) and verified each one through the same answer extractor. The strict grading rule is unchanged. This is a development panel. The [broader transfer check](ACTIVATIONS.md#do-the-generated-calculations-help-on-a-different-mix-of-problems) also covers different statement structures, unaided reasoning and interactive games.
+
+**The corrected adapter learned to answer much more briefly and recovered five complete letter families. It also lost every short search the recipient could complete.** The 768-token [development panel](reports/cognition.md#does-changing-the-instruction-change-both-answers-correctly) has 12 logic and 12 letter families. A family needs all four answers correct across a rule change, a clue change and both changes together. All models received the same questions. The teacher solved 92 of 96.
+
+| Deployment | Teacher answers kept /92 | Logic families /12 | Letter families /12 | Generated tokens | Batched seconds |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 92 | 10 | 11 | 44,508 | 472.4 |
+| 2.69B recipient | 33 | 0 | 0 | 66,408 | 119.2 |
+| Verified calculation | 40 | 0 | 5 | 2,838 | 6.8 |
+
+The adapter used 95.7% fewer generated tokens on these questions. Server buffers rose from 3,407.9 to 3,408.4 MiB. The times cover batched inference, excluding loading. The edited file [gained 23 teacher answers and lost 16](reports/cognition.md#how-sensitive-are-the-gains-to-which-puzzles-we-sampled). Resampling whole families gives a 95% interval of −7 to +21 for the net gain of seven. The advantage in total answers is uncertain.
+
+On the 48 letter puzzles, 25 generated calculations matched the expected tokens exactly, and 24 of those answers were right. No other letter answers were correct. On logic, none of the 48 calculations matched exactly, although 16 final answers were correct. The [short tool trials](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) used 24 tokens per turn. Independent searches fell from 13 of 192 to zero. With evidence supplied, total reading successes rose from 28 of 48 to 32. On the 33 questions the teacher answered correctly, the student fell from 26 to 18. These losses rule out adopting the edit as a general replacement.
 
 ### Did any weight edit recover complete rule families in direct mode?
 

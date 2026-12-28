@@ -12769,6 +12769,8 @@ The recipient has 2,692,905,984 parameters in 1,572,387,744 bytes. Each adapter 
 | Reversed teaching | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.2566 | 0.4163 |
 | Balanced names | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.1782 | 0.5911 |
 | Skewed names | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.2308 | 0.5393 |
+| Verified calculation | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 4.5086 | 0.0532 |
+| Prefixed pilot | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.2508 | 0.0483 |
 
 ### Can four directions carry the rule and clue interaction?
 
@@ -12838,6 +12840,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Rank four activation fit | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rank four mean | logic | 48 | 15 | 0 | 1 | 7 | 0 | 12 |
 | 24 | Rank four mean | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Verified calculation | logic | 48 | 18 | 0 | 4 | 2 | 0 | 11 |
+| 24 | Verified calculation | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Prefixed pilot | logic | 48 | 14 | 1 | 2 | 8 | 0 | 10 |
+| 24 | Prefixed pilot | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
 | 24 | Gate for one | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 48 | 8 | 0 | 2 | 0 | 0 | 20 |
@@ -12876,6 +12882,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Activation fit | riddle | 48 | 19 | 4 | 5 | 7 | 1 | 3 |
 | 768 | Mean response | logic | 48 | 13 | 0 | 3 | 0 | 0 | 9 |
 | 768 | Mean response | riddle | 48 | 24 | 7 | 7 | 9 | 2 | 2 |
+| 768 | Verified calculation | logic | 48 | 16 | 4 | 3 | 2 | 0 | 2 |
+| 768 | Verified calculation | riddle | 48 | 24 | 10 | 11 | 10 | 5 | 0 |
+| 768 | Prefixed pilot | logic | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | Prefixed pilot | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Kept and missed refer to that budget's teacher successes. Gains and losses compare the student with the four-projection recipient on those same successes.
 
@@ -12923,6 +12933,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Rank four activation fit | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rank four mean | logic | 19 | 8 | 11 | 2 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rank four mean | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Verified calculation | logic | 19 | 11 | 8 | 3 | 4 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Verified calculation | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Prefixed pilot | logic | 19 | 9 | 10 | 3 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Prefixed pilot | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 19 | 5 | 14 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
@@ -12959,6 +12973,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Activation fit | riddle | 46 | 19 | 27 | 7 | 9 | 11 | 1 | 10 | 1 | 0 |
 | 768 | Mean response | logic | 46 | 13 | 33 | 5 | 4 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Mean response | riddle | 46 | 24 | 22 | 15 | 12 | 11 | 2 | 9 | 2 | 0 |
+| 768 | Verified calculation | logic | 46 | 16 | 30 | 14 | 10 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Verified calculation | riddle | 46 | 24 | 22 | 9 | 6 | 11 | 5 | 6 | 5 | 0 |
+| 768 | Prefixed pilot | logic | 46 | 0 | 46 | 0 | 12 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Prefixed pilot | riddle | 46 | 0 | 46 | 0 | 21 | 11 | 0 | 11 | 0 | 0 |
 
 ### Does each rule edit outperform its controls on the same teacher successes?
 
@@ -12972,6 +12990,12 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Selected sites | Quiet sites | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Selected sites | Reversed teaching | logic | 1 | 2 | 0 | 0 | 0 | 0 | – |
 | 24 | Selected sites | Reversed teaching | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Verified calculation | Four fitted projections | logic | 3 | 4 | 0 | 0 | 0 | 0 | – |
+| 24 | Verified calculation | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Verified calculation | Prefixed pilot | logic | 3 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Verified calculation | Prefixed pilot | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Verified calculation | Balanced names | logic | 5 | 2 | 0 | 0 | 0 | 0 | – |
+| 24 | Verified calculation | Balanced names | riddle | 0 | 1 | 0 | 0 | 0 | 0 | – |
 | 24 | Gate for one | Four fitted projections | logic | 1 | 6 | 0 | 0 | 0 | 0 | – |
 | 24 | Gate for one | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Gate for one | Gate for three | logic | 4 | 2 | 0 | 0 | 0 | 0 | – |
@@ -13020,6 +13044,10 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Selected sites | Quiet sites | riddle | 9 | 5 | 11 | 1 | 1 | 0 | 1.0000 |
 | 768 | Selected sites | Reversed teaching | logic | 6 | 6 | 10 | 0 | 0 | 0 | – |
 | 768 | Selected sites | Reversed teaching | riddle | 12 | 3 | 11 | 0 | 2 | 0 | 0.5000 |
+| 768 | Verified calculation | Four fitted projections | logic | 14 | 10 | 10 | 0 | 0 | 0 | – |
+| 768 | Verified calculation | Four fitted projections | riddle | 9 | 6 | 11 | 0 | 5 | 0 | 0.0625 |
+| 768 | Verified calculation | Prefixed pilot | logic | 16 | 0 | 10 | 0 | 0 | 0 | – |
+| 768 | Verified calculation | Prefixed pilot | riddle | 24 | 0 | 11 | 0 | 5 | 0 | 0.0625 |
 | 768 | Rank four interaction | Four fitted projections | logic | 10 | 4 | 10 | 0 | 0 | 0 | – |
 | 768 | Rank four interaction | Four fitted projections | riddle | 7 | 10 | 11 | 0 | 2 | 0 | 0.5000 |
 | 768 | Rank four interaction | Selected sites | logic | 7 | 2 | 10 | 0 | 0 | 0 | – |
@@ -13065,6 +13093,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Reversed fit | 255 | 1.3 | 3,408.4 |
 | 24 | Rank four activation fit | 249 | 1.4 | 3,408.2 |
 | 24 | Rank four mean | 251 | 1.4 | 3,408.2 |
+| 24 | Verified calculation | 267 | 1.5 | 3,408.4 |
+| 24 | Prefixed pilot | 255 | 1.5 | 3,408.4 |
 | 24 | Gate for one | 237 | 1.4 | 3,407.9 |
 | 24 | Gate for three | 241 | 1.4 | 3,407.9 |
 | 24 | Sum of gates | 233 | 1.4 | 3,407.9 |
@@ -13084,6 +13114,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Whole command sign control | 57039 | 150.7 | 3,408.4 |
 | 768 | Activation fit | 57803 | 146.6 | 3,408.4 |
 | 768 | Mean response | 62254 | 140.0 | 3,408.4 |
+| 768 | Verified calculation | 2838 | 6.8 | 3,408.4 |
+| 768 | Prefixed pilot | 3015 | 6.9 | 3,408.4 |
 
 ### Does changing the instruction change both answers correctly?
 
@@ -13135,6 +13167,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Rank four activation fit | riddle | 0 | 0 | 0 | 0 | 5 | 19 | 0 | 1 |
 | 24 | Rank four mean | logic | 0 | 0 | 12 | 3 | 8 | 1 | 0 | 4 |
 | 24 | Rank four mean | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Verified calculation | logic | 0 | 0 | 10 | 3 | 4 | 7 | 0 | 0 |
+| 24 | Verified calculation | riddle | 0 | 0 | 0 | 0 | 1 | 23 | 0 | 0 |
+| 24 | Prefixed pilot | logic | 1 | 0 | 8 | 2 | 7 | 6 | 0 | 5 |
+| 24 | Prefixed pilot | riddle | 0 | 0 | 0 | 0 | 1 | 23 | 0 | 0 |
 | 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
 | 24 | Gate for one | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 24 | Gate for three | logic | 0 | 1 | 7 | 0 | 2 | 14 | 0 | 0 |
@@ -13173,6 +13209,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Activation fit | riddle | 4 | 0 | 2 | 0 | 4 | 14 | 0 | 0 |
 | 768 | Mean response | logic | 0 | 0 | 7 | 0 | 2 | 15 | 0 | 0 |
 | 768 | Mean response | riddle | 7 | 0 | 1 | 0 | 3 | 13 | 0 | 0 |
+| 768 | Verified calculation | logic | 4 | 0 | 0 | 3 | 2 | 15 | 0 | 0 |
+| 768 | Verified calculation | riddle | 10 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
+| 768 | Prefixed pilot | logic | 0 | 0 | 0 | 0 | 5 | 19 | 0 | 0 |
+| 768 | Prefixed pilot | riddle | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
 
 The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.
 
@@ -13206,6 +13246,10 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Activation fit | riddle | 22627 | 0 | – | 10/25 | 9/23 | – |
 | Mean response | logic | 34824 | 0 | – | 2/4 | 11/44 | – |
 | Mean response | riddle | 27430 | 0 | – | 9/17 | 15/31 | – |
+| Verified calculation | logic | 2223 | 0 | – | 16/48 | – | – |
+| Verified calculation | riddle | 615 | 0 | – | 24/48 | – | – |
+| Prefixed pilot | logic | 2305 | 0 | – | 0/48 | – | – |
+| Prefixed pilot | riddle | 710 | 0 | – | 0/48 | – | – |
 
 ### Can a direct answer recover what the teacher solved with deliberation?
 
@@ -13303,6 +13347,14 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Rank four mean | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Rank four mean | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
 | Rank four mean | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Verified calculation | logic | Answers | 46 | 17 | 29 | 1 | 10 | 28 | 7 | 3 | 3 |
+| Verified calculation | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Verified calculation | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Verified calculation | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Prefixed pilot | logic | Answers | 46 | 13 | 33 | 1 | 8 | 28 | 5 | 4 | 6 |
+| Prefixed pilot | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Prefixed pilot | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Prefixed pilot | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 | Gate for one | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 6 | 1 |
 | Gate for one | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Gate for one | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
@@ -13342,6 +13394,8 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Whole command sign control | Four fitted projections | 36 | 17 | 14 | 3 | 10 | 8 | -10 to +16 |
 | Activation fit | Four fitted projections | 34 | 12 | 11 | 1 | 8 | 8 | -10 to +12 |
 | Mean response | Four fitted projections | 37 | 20 | 16 | 4 | 8 | 8 | -9 to +17 |
+| Verified calculation | Four fitted projections | 40 | 23 | 16 | 7 | 10 | 6 | -7 to +21 |
+| Prefixed pilot | Four fitted projections | 0 | 0 | 33 | -33 | 0 | 19 | -41 to -25 |
 | Quiet sites | Selected sites | 23 | 9 | 15 | -6 | 5 | 8 | -19 to +6 |
 | Reversed teaching | Selected sites | 20 | 9 | 18 | -9 | 6 | 9 | -22 to +3 |
 | Rank four interaction | Selected sites | 36 | 11 | 4 | 7 | 9 | 3 | +0 to +14 |
@@ -13352,7 +13406,24 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Whole command sign control | Selected sites | 36 | 17 | 10 | 7 | 10 | 6 | -3 to +17 |
 | Activation fit | Selected sites | 34 | 16 | 11 | 5 | 10 | 7 | -7 to +17 |
 | Mean response | Selected sites | 37 | 22 | 14 | 8 | 11 | 8 | -7 to +22 |
+| Verified calculation | Selected sites | 40 | 24 | 13 | 11 | 12 | 5 | -5 to +27 |
+| Prefixed pilot | Selected sites | 0 | 0 | 29 | -29 | 0 | 15 | -42 to -17 |
 | Activation fit | Mean response | 34 | 13 | 16 | -3 | 6 | 7 | -16 to +10 |
+
+### Did the student generate the correct calculation on its own?
+
+The [work-field experiment](ACTIVATIONS.md#can-intermediate-calculations-transfer-the-teachers-rule-following) used verified final answers from the 120B teacher and calculated the intermediate steps from the puzzle rules. Each file uses the same balanced names. The wrong assignments in Rotated preserve each training example’s work token counts. Empty learns to close immediately. Quiet uses correct calculations in four other layers.
+
+The 768-token test gives no worked example or answer prefix. We compare a digest of the work the student generated against independently computed token sequences. Forced means the controller inserted a boundary. Empty counts voluntary closures with no work. Exact and Rotated require a literal token match to the expected calculation or a cyclic reassignment of its results. Other includes different formats and potentially valid alternative methods. Only final answer correctness earns credit.
+
+The prefixed pilot mistakenly learned the literal text `Response:` after closing its work field. The evaluator received this text as part of the answer. We preserved its failures and removed the prefix from training targets in the four corrected runs. Prefixed counts such replies and Suffix counts those that would match after removing that text. Neither alters Correct.
+
+| File | Skill | Questions | Forced | Empty | Other | Rotated | Exact | Exact and correct | Prefixed | Suffix | Correct |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Verified calculation | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 16 |
+| Verified calculation | riddle | 48 | 0 | 0 | 23 | 0 | 25 | 24 | 0 | 0 | 24 |
+| Prefixed pilot | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 48 | 14 | 0 |
+| Prefixed pilot | riddle | 48 | 0 | 0 | 23 | 0 | 25 | 0 | 48 | 24 | 0 |
 
 ### Does the answer follow the requested rule or a shortcut?
 
@@ -13609,6 +13680,12 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | First | Rank four mean | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Rank four mean | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Rank four mean | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Verified calculation | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Verified calculation | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Verified calculation | Reading | 15 | 18 | 11 | 9 | 9 | 0 | 2 | 2 |
+| 24 | First | Prefixed pilot | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Prefixed pilot | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Prefixed pilot | Reading | 13 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -13687,6 +13764,12 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | Independent | Rank four mean | Search | 11 | 20 | 10 | 9 | 11 | 1 | 2 | 3 |
 | 24 | Independent | Rank four mean | Search pairs | 3 | 5 | 3 | 3 | 2 | 1 | 1 | 1 |
 | 24 | Independent | Rank four mean | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Verified calculation | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Verified calculation | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Verified calculation | Reading | 17 | 15 | 15 | 9 | 6 | 0 | 6 | 6 |
+| 24 | Independent | Prefixed pilot | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Prefixed pilot | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Prefixed pilot | Reading | 19 | 15 | 15 | 14 | 1 | 0 | 1 | 1 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -13729,13 +13812,15 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Reversed fit | 1 | 1 | 18 | 5 | 0 | 0 |
 | Rank four activation fit | 24 | 20 | 0 | 0 | 0 | 0 |
 | Rank four mean | 20 | 16 | 1 | 3 | 0 | 0 |
+| Verified calculation | 0 | 0 | 13 | 11 | 0 | 0 |
+| Prefixed pilot | 0 | 0 | 0 | 24 | 0 | 0 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
 | Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
 | Remove 24 channels | 19 | 17 | 5 | 0 | 0 | 0 |
 | Re-encode one block | 19 | 17 | 5 | 0 | 0 | 0 |
 
-The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games. Repeat covers 56 pairs and 12 games. Each reasoning pair needs both answers. Game wins require a successful interactive episode. These are development comparisons on other tasks.
+The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games. Repeat and [Fresh](ACTIVATIONS.md#do-the-generated-calculations-help-on-a-different-mix-of-problems) each cover 56 pairs and 12 games. Each reasoning pair needs both answers. Game wins require a successful interactive episode. These are development comparisons on other tasks.
 
 | Panel | File | Skill | Solved | Teacher | Recipient kept | File kept | Missed | Gained | Lost | All lost |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -14296,6 +14381,10 @@ The first four errors average squared deletion error across layers relative to t
 | 4,864 | Rotated | 6656 | 0.9973 | 0.7658 | 0.9068 | 0.6318 | 1.2825 | 1.3044 |
 | 4,864 | Decision | 6656 | 0.9931 | 0.8113 | 0.9551 | 0.9178 | 1.2797 | 1.2640 |
 | 4,864 | Earlier | 6656 | 0.9868 | 1.0095 | 1.0011 | 1.0168 | 1.3907 | 1.4369 |
+| 6,144 | Individual | 0 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.3940 | 1.3646 |
+| 6,144 | Joint | 6632 | 0.9490 | 1.0160 | 1.0129 | 1.0116 | 1.2946 | 1.3015 |
+| 6,144 | Paired | 6656 | 1.0091 | 0.6687 | 0.7120 | 0.5790 | 1.2174 | 1.2302 |
+| 6,144 | Rotated | 6656 | 1.0080 | 0.7067 | 0.8833 | 0.5766 | 1.2462 | 1.2653 |
 
 A win means smaller packed premise error for Paired. Intervals resample pairs within each skill and difficulty. See the separate tests of [reasoning and games](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) and [tool use](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) for behavioral outcomes.
 
@@ -14304,6 +14393,9 @@ A win means smaller packed premise error for Paired. Intervals resample pairs wi
 | 4,864 | Individual | 15 | +4.86% | +2.32% to +7.44% |
 | 4,864 | Joint | 24 | +7.49% | +4.13% to +10.72% |
 | 4,864 | Rotated | 15 | -1.22% | -3.27% to +1.02% |
+| 6,144 | Individual | 29 | +9.84% | +8.02% to +11.98% |
+| 6,144 | Joint | 23 | +5.48% | +2.89% to +8.24% |
+| 6,144 | Rotated | 26 | +2.77% | +0.71% to +4.75% |
 
 This comparison counts wins for Decision. Earlier is the primary timing control. The last 16 tokens may also reveal information about the task.
 
