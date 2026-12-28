@@ -74,6 +74,19 @@ The 3.22B student trained on both evidence orders [completed two of those 117 ta
 
 We held each response format and budget fixed while changing the extra system guidance. At 3.22B, adding the guidance to the direct prompt gained nine strict successes and lost seven. Removing it from the deliberating prompt lost both successes and produced 117 invalid first commands. At 2.69B, adding it to the direct prompt gained twelve and lost twelve. Removing it during deliberation yielded 120 invalid first commands. The guidance alone cannot explain the difference between the two policies.
 
+## Does the student stop searching because the answer label changed?
+
+**Both students lost most of their strict tool decisions after generating work, even with the same two-token response label.** We held the extra guidance and the 24-token command limit fixed. In the [four conditions](reports/cognition.md#do-the-students-still-search-after-generating-their-own-work) the student had to choose its own sources. Each row includes the same 120 lookup tasks and 24 reading controls.
+
+| Student | Previous work | Tools without label | Tools with label | Reading without label | Reading with label |
+|---|---|---:|---:|---:|---:|
+| 3.22B | Empty | 35 | 41 | 4 | 17 |
+| 3.22B | Generated | 2 | 1 | 10 | 9 |
+| 2.69B | Empty | 36 | 44 | 3 | 9 |
+| 2.69B | Generated | 0 | 5 | 17 | 17 |
+
+With the label fixed, each student lost 40 previously correct tool decisions. The smaller student gained one other decision and improved at reading. At 3.22B, 124 of 144 first-turn work sequences matched across the two labelled and unlabelled runs. At 2.69B, 126 matched. The [follow-up](ACTIVATIONS.md#how-early-does-the-first-action-change) keeps the same generated work in memory for all branches. The next [weight edit](ACTIVATIONS.md#can-we-transfer-the-conditional-effect-of-the-response-label) isolates the effect of changing a single piece of evidence at fixed adapter size.
+
 ## What changes without the tool adapter?
 
 **The layer selection failed its first check on the native 3B model.** We reran the procedure on the BF16 checkpoint without the local tool adapter. It chose layers 19, 23, 24 and 25. On the independent catalog, exchanging all four increased the average absolute order gap from 0.667 to 2.366. Every one of nine random sets did better. Transferring the original layer numbers from the adapted student lowered the gap to 0.556.
@@ -93,6 +106,8 @@ The table uses the independent catalog. Transferred positions improved the avera
 **A third catalog tests how much the exact positions matter.** At 3B the [weight fit at transferred positions](reports/cognition.md#does-relative-depth-beat-equally-late-layers) reduced the gap from 0.587 to 0.408. It beat four of nine fits with the same average layer depth. Both before and after the edit, the model requested a missing measurement in both card orders on all twelve exhibits but passed zero of 24 paired verdicts. This is evidence against using the gap alone to pick a weight edit.
 
 At 8B the same fit reduced the gap from 0.699 to 0.279 and beat all nine fits at equal average depth. Neither the original nor the edited model gave the right first verdict in both orders on any of 24 comparisons. The four individual interventions also overpredicted the combined reduction of the signed gap at both sizes. The overestimate was much larger at 3B (0.749) than at 8B (0.071). We have a repeatable reason to measure groups directly. We have no evidence for a fixed correction factor.
+
+At 14B the same fit reduced the gap from 0.935 to 0.767 and beat seven of nine controls. Correct first actions in all six versions of an exhibit rose from one to two of twelve, but the reversed fit also scored two. The sum of single-layer effects predicted a signed reduction of 0.070. The measured change was −0.096. The smaller absolute gap coexists with a change in the opposite direction on the signed measure.
 
 On the earlier independent catalog, the original 3B and 8B checkpoints and their local fits scored zero of 24 comparisons requiring the correct first verdict in both orders. At 14B, the original scored seven, the local fit five, its sign reversal thirteen and the random fit sixteen. The random fit increased order sensitivity despite improving verdicts. A small gap alone is a poor selection criterion. These native checkpoints differ from the deployed files in precision and runtime as well as adapter state.
 

@@ -94,7 +94,17 @@ PAIRS = {
         ("other", "complementary pair"),
     )
 }
+ACTION = {
+    f"action-{kind}-{arm}": f"{kind.title()}, {label}"
+    for kind in MODELS
+    for arm, label in (
+        ("fit", "action fit"),
+        ("random", "random action sites"),
+        ("reverse", "reversed action fit"),
+    )
+}
 FILES = {
+    **ACTION,
     **FITS,
     **RETURNED,
     **PROTECTED,
@@ -134,6 +144,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in ACTION:
+        import action_bridge
+
+        return action_bridge.marker(family(k))
     if k in PAIRS:
         import order_pair
 
@@ -468,6 +482,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in ACTION:
+        import action_bridge
+
+        return action_bridge.checked(family(k))["edits"][k]
     if k in PAIRS:
         import order_pair
 

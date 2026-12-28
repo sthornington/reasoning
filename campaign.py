@@ -185,6 +185,7 @@ def prioritize_stopping_checks(tasks):
 def order_followups(early_layouts, trimmed):
     """Keep same-width comparisons adjacent and check unfamiliar tasks early."""
     import action_boundary
+    import action_bridge
     import action_replay
     import amount_response
     import answer_route
@@ -214,10 +215,12 @@ def order_followups(early_layouts, trimmed):
     import display_trial as display
     import down_lora
     import function_order
+    import gate_boundary
     import gate_direction
     import gate_export
     import gate_factorial
     import gate_guidance
+    import gate_prefix
     import gate_trial
     import gate_width
     import layer_allocation
@@ -578,9 +581,20 @@ def order_followups(early_layouts, trimmed):
                         yield independent.pop("independent-deliberating-" + key)
                         yield from gate_guidance.jobs(key)
                         yield next(depth)
+                    yield from gate_boundary.jobs()
                     anchors = (layer_reserve.t.INTACT, layer_reserve.t.BASE)
                     for key in anchors:
                         yield independent.pop("independent-deliberating-" + key)
+                    for width, replay in zip(
+                        ("intact", "cut"), gate_prefix.jobs(), strict=True
+                    ):
+                        yield action_bridge.job(width)
+                        yield replay
+                        action_keys = action_bridge.arms(width)
+                        yield from state_tools.jobs("direct", action_keys)
+                        for key in action_keys:
+                            yield independent.pop("independent-direct-" + key)
+                            yield independent.pop("independent-deliberating-" + key)
                     # Compare a single resident adapter with both standalone controls.
                     for width, anchor in zip(("intact", "cut"), anchors, strict=True):
                         yield from work_repeat.trials((anchor,))
@@ -600,6 +614,7 @@ def order_followups(early_layouts, trimmed):
                         if k.endswith(("-pad", "-full"))
                     ]
                     yield from layer_reserve.jobs(swap_tests)
+                    yield from layer_reserve.jobs(card_order_fit.ACTION)
                     yield order_replay.job("teacher")
                     for key in order_replay.FILES:
                         if key != "teacher":

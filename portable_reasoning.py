@@ -140,7 +140,7 @@ class Portable:
         )
         return text.strip(), len(ids), True
 
-    def complete(self, ids, budget):
+    def complete(self, ids, budget, *, cache_prompt=True):
         if not 0 < len(ids) <= self.slots:
             raise ValueError("Invalid GGUF batch size")
         raw = self.client.request(
@@ -150,7 +150,7 @@ class Portable:
                 "temperature": 0,
                 "n_predict": budget,
                 "return_tokens": True,
-                "cache_prompt": True,
+                "cache_prompt": cache_prompt,
                 "seed": 1917,
             },
             timeout=360,

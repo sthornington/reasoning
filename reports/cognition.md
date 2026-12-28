@@ -6714,6 +6714,10 @@ We [froze four relative positions](ACTIVATIONS.md#does-relative-depth-beat-other
 | 8B | Exchange | 0.292 | +0.407 | +0.304 to +0.500 | 7 | 0 | 0 | 0 | 0 |
 | 8B | Weight fit | 0.279 | +0.420 | +0.296 to +0.525 | 9 | 0 | 0 | 0 | 0 |
 | 8B | Reversed fit | 1.122 | -0.422 | -0.504 to -0.350 | – | 0 | 0 | 0 | 0 |
+| 14B | Original | 0.935 | – | – | – | 6 | 1 | 12 | 1 |
+| 14B | Exchange | 0.691 | +0.244 | +0.055 to +0.439 | 7 | 7 | 6 | 12 | 3 |
+| 14B | Weight fit | 0.767 | +0.168 | +0.090 to +0.248 | 7 | 6 | 3 | 12 | 2 |
+| 14B | Reversed fit | 1.149 | -0.214 | -0.324 to -0.106 | – | 7 | 5 | 12 | 2 |
 
 Each correct first token must survive both card orders. All requires both opposite verdicts and a request for the missing measurement. The exchange sees both prompts. Weight fits use one prompt at a time, including the nine control fits. These probes do not measure completed searches or saved bytes.
 
@@ -6723,6 +6727,7 @@ To check whether the four interventions add up, measure the signed gap with the 
 |---|---:|---:|---:|
 | 3B | +0.845 | +0.097 | -0.749 |
 | 8B | +0.600 | +0.529 | -0.071 |
+| 14B | +0.070 | -0.096 | -0.166 |
 
 ### What survives if we cut the model after training?
 
@@ -8317,6 +8322,32 @@ The [instruction test](ACTIVATIONS.md#which-part-of-the-deliberating-prompt-chan
 | Intact, both orders | 768 | No | 0 | 0 | 3 | 117 | 0 | 0 | 0 | 117 | 0 | 2 | 0 |
 | Cut, both orders | 768 | Yes | 0 | 3 | 95 | 22 | 2 | 2 | 2 | 115 | 16 | – | – |
 | Cut, both orders | 768 | No | 0 | 0 | 0 | 120 | 0 | 0 | 0 | 117 | 1 | 2 | 0 |
+
+### Do the students still search after generating their own work?
+
+The [answer boundary experiment](ACTIVATIONS.md#does-the-response-label-change-the-choice-to-search) holds guidance and evidence fixed. Only the work and the two-token response label vary. The first four counts describe initial actions on 120 lookup tasks. Right requires the correct first tool and argument. Strict requires all the necessary lookups and a supported decision. Reading uses 24 cases where no lookup is needed. Times cover generation and response decoding across all 144 cases.
+
+| File | Condition | Card | Web | Answer | Other | Right | Strict | Reading | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact, both orders | No work | 36 | 84 | 0 | 0 | 67 | 35 | 4 | 17.7 |
+| Intact, both orders | No work, label | 25 | 83 | 12 | 0 | 68 | 41 | 17 | 14.4 |
+| Intact, both orders | Work | 0 | 14 | 105 | 1 | 2 | 2 | 10 | 27.0 |
+| Intact, both orders | Work, label | 2 | 10 | 107 | 1 | 1 | 1 | 9 | 26.9 |
+| Cut, both orders | No work | 33 | 87 | 0 | 0 | 69 | 36 | 3 | 13.2 |
+| Cut, both orders | No work, label | 43 | 77 | 0 | 0 | 75 | 44 | 9 | 13.8 |
+| Cut, both orders | Work | 0 | 2 | 98 | 20 | 0 | 0 | 17 | 21.3 |
+| Cut, both orders | Work, label | 0 | 13 | 80 | 27 | 5 | 5 | 17 | 24.3 |
+
+Lost and gained compare exact task identities. Same work counts identical first-turn input and retained work token sequences out of 144 before changing the label. Models generate their own subsequent turns. The comparison is exploratory and uses the same catalog where students first answered prematurely.
+
+| File | From | To | Lost | Kept | Gained | Same work /144 |
+|---|---|---|---:|---:|---:|---:|
+| Intact, both orders | No work | No work, label | 9 | 26 | 15 | – |
+| Intact, both orders | Work | Work, label | 2 | 0 | 1 | 124 |
+| Intact, both orders | No work, label | Work, label | 40 | 1 | 0 | – |
+| Cut, both orders | No work | No work, label | 13 | 23 | 21 | – |
+| Cut, both orders | Work | Work, label | 0 | 0 | 5 | 126 |
+| Cut, both orders | No work, label | Work, label | 40 | 4 | 1 | – |
 
 ### Can one resident adapter switch between tools and unaided reasoning?
 
