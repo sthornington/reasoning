@@ -7,6 +7,7 @@ import deletion_cost as dc
 import layer_reserve as z
 import projection_exchange as x
 import projection_gain as plain
+import restore_web
 import stream_balance as s
 from inquiry import write
 from skills_probe import digest
@@ -29,6 +30,7 @@ FILES = (
     *arms(14),
     *dc.candidates(24),
     *dc.candidates(14),
+    *restore_web.FILES,
 )
 
 
@@ -156,6 +158,8 @@ def jobs():
                     deps.append(plain.marker(n))
                 if k in dc.candidates(n):
                     deps.append(dc.marker(k))
+                if k in restore_web.FILES:
+                    deps.append(restore_web.DONE)
                 if k != arms(n)[0]:
                     deps.append(marker(arms(n)[0]))
         yield Work(
@@ -321,6 +325,8 @@ def report():
         before = files[baseline]["losses"]
         if k in dc.candidates(n):
             after = dc.checked(k)["losses"]
+        elif k in restore_web.FILES:
+            after = restore_web.checked(k)["losses"]
         else:
             after = (plain.checked(n) if k == plain.key(n) else files[k])["losses"]
         parts = cross(reference, prior, now, before, after)

@@ -29,6 +29,11 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+RESTORE_WEB = {
+    "restoreweb": "Restore search layers",
+    "quietweb": "Restore quiet layers",
+    "loseweb": "Reverse search layers",
+}
 GUIDED_COMMANDS = {
     "cmdall": "14B all command tokens",
     "cmdstart": "14B first command token",
@@ -165,7 +170,9 @@ FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in UNDO.items()})
 FILES.update(
     {
         f"track-24-{k}": f"{WIDTHS[24]}, {v}"
-        for k, v in (FINISH | WEB | REVERSE | EVIDENCE_SCALES | GUIDED_COMMANDS).items()
+        for k, v in (
+            FINISH | WEB | REVERSE | EVIDENCE_SCALES | GUIDED_COMMANDS | RESTORE_WEB
+        ).items()
     }
 )
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
@@ -190,6 +197,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in RESTORE_WEB:
+        import restore_web
+
+        return restore_web.DONE
     if kind in INDIVIDUAL:
         import deletion_cost
 
@@ -629,6 +640,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in RESTORE_WEB:
+        import restore_web
+
+        return restore_web.checked(k)
     if kind in INDIVIDUAL:
         import deletion_cost
 

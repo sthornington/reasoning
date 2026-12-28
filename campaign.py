@@ -287,6 +287,7 @@ def order_followups(early_layouts, trimmed):
     import renamed_paths
     import request_stop
     import residual_lora
+    import restore_web
     import selection_matched
     import state_bridge
     import state_completion
@@ -1045,6 +1046,12 @@ def order_followups(early_layouts, trimmed):
                             yield from ranked_file(deletion_cost.key(14, "impact"))
                             yield from crossed_controls(24)
                             yield from work_repeat.trials((energy,))
+                            yield restore_web.job()
+                            for name in restore_web.FILES:
+                                yield from state_tools.jobs("direct", (name,))
+                                yield independent.pop("independent-direct-" + name)
+                            for name in restore_web.FILES:
+                                yield responses.pop("exchange-answer-" + name)
                             # The same channel identities kept 15 searches without
                             # the refit and zero with it under the short limit.
                             unfitted = deletion_cost.key(24, "rawindividual")
@@ -1056,9 +1063,13 @@ def order_followups(early_layouts, trimmed):
                             # controls with the two other channel rankings.
                             replication = list(fresh_rank.jobs())
                             yield from replication[:5]
+                            for name in restore_web.FILES:
+                                yield from ranked_tools(name)
                             yield from ranked_file(fixed)
                             yield from ranked_file(repeated)
                             yield from replication[5:]
+                            yield from layer_reserve.jobs(restore_web.FILES)
+                            yield from work_repeat.trials(restore_web.FILES)
                             for n in (24, 14):
                                 yield projection_gain.job(n)
                                 name = projection_gain.key(n)
@@ -1304,6 +1315,7 @@ def order_followups(early_layouts, trimmed):
                         and trajectory_cut.role(key)[1] not in trajectory_cut.EXCHANGE
                         and trajectory_cut.role(key)[1] not in trajectory_cut.UNSWAPPED
                         and trajectory_cut.role(key)[1] not in trajectory_cut.INDIVIDUAL
+                        and key not in restore_web.FILES
                         and trajectory_cut.role(key)[1] not in trajectory_cut.TRADE
                     )
                     yield writer_cross.job(14, "14B")
@@ -1323,6 +1335,7 @@ def order_followups(early_layouts, trimmed):
                                 | trajectory_cut.EXCHANGE
                                 | trajectory_cut.UNSWAPPED
                                 | trajectory_cut.INDIVIDUAL
+                                | trajectory_cut.RESTORE_WEB
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24
