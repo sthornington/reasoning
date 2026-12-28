@@ -288,6 +288,7 @@ def order_followups(early_layouts, trimmed):
     import verdict_fit
     import verdict_language
     import verdict_map
+    import width_transfer
     import work_budget
     import work_cross
     import work_delta
@@ -721,13 +722,16 @@ def order_followups(early_layouts, trimmed):
                     yield next(scales)
                     yield next(scales)
                     yield work_cross.job("student", 1)
+                    yield width_transfer.job("student")
                     yield from scales
                     yield work_cross.job("student", 2)
+                    yield width_transfer.job("middle")
                     # Measure stopping effects on each checkpoint before its repairs.
                     middle_generation = iter(stream_reason.jobs("middle"))
                     yield next(middle_generation)
                     yield next(middle_generation)
                     yield work_cross.job("middle", 1)
+                    yield width_transfer.job("dense")
                     # Replicate scale fits after the 2.69B files face autonomous tests.
                     yield from physical_cut(14)
                     yield work_cross.job("middle", 2)

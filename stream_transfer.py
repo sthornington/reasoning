@@ -72,20 +72,24 @@ def batches(engine):
     return data
 
 
-def select(inputs, weight, n, seed):
+def ranked(inputs, weight):
     import torch
 
-    if (
-        inputs.ndim != 2
-        or inputs.shape[1] != weight.shape[1]
-        or not 0 < n < inputs.shape[1]
-    ):
+    if inputs.ndim != 2 or inputs.shape[1] != weight.shape[1]:
         raise ValueError("Invalid activation dimensions")
     scores = inputs.float().square().sum(0) * weight.float().square().sum(0)
     if not torch.isfinite(scores).all() or scores.max() <= 0:
         raise ValueError("Invalid channel score")
-    order = torch.argsort(scores, descending=True, stable=True)
-    random = torch.randperm(len(scores), generator=torch.Generator().manual_seed(seed))
+    return torch.argsort(scores, descending=True, stable=True)
+
+
+def select(inputs, weight, n, seed):
+    import torch
+
+    order = ranked(inputs, weight)
+    if not 0 < n < inputs.shape[1]:
+        raise ValueError("Invalid activation dimensions")
+    random = torch.randperm(len(order), generator=torch.Generator().manual_seed(seed))
     return {
         name: idx[:n].sort().values.to(inputs.device)
         for name, idx in (("random", random), ("cut", order))

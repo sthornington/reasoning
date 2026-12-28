@@ -38,6 +38,7 @@ def report():
     import stream_transfer
     import trajectory_cut
     import trajectory_prompt
+    import width_transfer
     import work_cross
 
     if not h.DONE.exists():
@@ -153,6 +154,7 @@ def report():
         + stream_geometry.report()
         + stream_balance.report()
         + stream_transfer.report()
+        + width_transfer.report()
         + stream_modes.report()
         + stream_pairing.report()
         + stream_reason.report()
