@@ -36,6 +36,7 @@ def report():
     import stream_reason
     import stream_stop
     import stream_transfer
+    import trade_overlap
     import trade_report
     import trajectory_cut
     import trajectory_prompt
@@ -181,6 +182,7 @@ def report():
         + work_cross.report()
         + trajectory_cut.report()
         + trade_report.report()
+        + trade_overlap.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()

@@ -818,6 +818,7 @@ def order_followups(early_layouts, trimmed):
                     yield from writer_host.jobs("direct", "first")
                     yield writer_cross.job(24, "14B")
                     yield from trade(24, "14B")
+                    yield from trade(24, "8B")
                     # Compare with 117 solved tool tasks under the 768-token policy.
                     long_tools = (*repeat_writers, *writer_teacher.keys(24)[:2])
                     for model in long_tools[:3]:
@@ -849,7 +850,6 @@ def order_followups(early_layouts, trimmed):
                     cross_eight = writer_teacher.keys(24)[1]
                     yield from work_repeat.trials((cross_eight,))
                     yield writer_cross.job(24, "8B")
-                    yield from trade(24, "8B")
                     yield from writer_unaided.jobs()
                     yield from score_trade(24, "8B")
                     yield from angle_trial(24)
