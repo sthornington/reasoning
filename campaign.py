@@ -274,6 +274,7 @@ def order_followups(early_layouts, trimmed):
     import state_transfer
     import stream_balance
     import stream_geometry
+    import stream_transfer
     import transfer_trial
     import venue_trial
     import verdict_fit
@@ -662,10 +663,13 @@ def order_followups(early_layouts, trimmed):
                     for key in balanced:
                         yield independent.pop("independent-direct-" + key)
                     yield from stream_runs
+                    transfers = iter(stream_transfer.jobs())
+                    yield next(transfers)
                     yield stream_balance.job(True)
                     yield from state_tools.jobs("direct", weighted_fold)
                     for key in weighted_fold:
                         yield independent.pop("independent-direct-" + key)
+                    yield from transfers
                     yield from layer_reserve.jobs(folded)
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))
                     yield action_filter.job("intact")

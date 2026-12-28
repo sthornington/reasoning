@@ -29,6 +29,7 @@ def report():
     import reasoned_action
     import stream_balance
     import stream_geometry
+    import stream_transfer
 
     if not h.DONE.exists():
         return []
@@ -142,6 +143,7 @@ def report():
         + paired_stream.report()
         + stream_geometry.report()
         + stream_balance.report()
+        + stream_transfer.report()
         + action_bridge.report()
         + reasoned_action.report()
         + action_recovery.report()
