@@ -19,6 +19,7 @@ def report():
     import action_recovery
     import action_refit
     import contract_trial
+    import evidence_triples
     import gate_boundary
     import gate_exchange
     import gate_guidance
@@ -187,6 +188,7 @@ def report():
         + trade_overlap.report()
         + trade_actions.report()
         + native_actions.report()
+        + evidence_triples.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()
