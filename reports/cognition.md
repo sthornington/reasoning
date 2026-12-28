@@ -9484,7 +9484,7 @@ For each panel consider only the pairs and games solved by the 120B teacher. Com
 
 ### Can measured block exchanges transfer a teacher's decisions at fixed width?
 
-We [swap blocks](ACTIVATIONS.md#can-measured-block-exchanges-transfer-a-teachers-decisions-at-fixed-width) to reduce next-token divergence from the named training teacher. Local is the starting physical cut. Gradient follows the loss derivatives. Control chooses random blocks in the same layers. Net counts new blocks in the final file. We test masks in the wide network and then reload the packed slices. Lower scores mean closer predictions. Work, answer and tool columns break down the reloaded check score.
+We [swap blocks](ACTIVATIONS.md#can-measured-block-exchanges-transfer-a-teachers-decisions-at-fixed-width) to reduce next-token divergence from the selected targets. Plain 8B and 14B rows use the named teacher throughout. Matched and pooled rows replace its tool targets with the indicated distribution of first actions from 120B demonstrations. Compare these losses only within a guide because their target distributions have different entropies. Local is the starting physical cut. Gradient follows the loss derivatives. Control chooses random blocks in the same layers. Net counts new blocks in the final file. We test masks in the wide network and then reload the packed slices. Lower scores mean closer predictions. Work, answer and tool columns break down the reloaded check score.
 
 | Width | Teacher | Method | Net | Fit masked | Fit file | Check masked | Check file | Work | Answer | Tool |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -9579,26 +9579,26 @@ Gains and losses require the very same 120B success to change twice. The first c
 
 Each deployed model gets 24 tokens per turn. Answer and web count the first action. Premature counts a web request where the model should first ask the fact database or answer from the supplied evidence. Correct web requires both a need for the measurement now and a request for the right month. Repeated counts a second request for the identical month. Third web is an attempted call after the two lookups are spent. Search and reading count completed minimal tasks.
 
-Facts, invalid and cutoff count first actions. Kept counts completed searches shared with the starting cut. Kept 120B and missed 120B compare the same searches with the behavioral reference at this budget.
+Facts, invalid and cutoff count first actions. Kept counts completed searches shared with the starting cut. Kept 120B and missed 120B compare searches with the behavioral reference at this budget. Lost reads counts reading successes lost from the starting cut. The last two columns compare reading with the 120B reference.
 
-| Teacher | Catalog | File | Cases | Answer | Web | Premature | Correct web | Repeated | Third web | Search | Reading | Facts | Invalid | Cutoff | Kept | Kept 120B | Missed 120B |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 14B | First | 2.69B, local only | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 27 |
-| 14B | First | 2.69B, 14B block gradient | 96 | 0 | 96 | 96 | 0 | 96 | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
-| 14B | First | 2.69B, 14B block control | 96 | 95 | 1 | 1 | 0 | 1 | 1 | 0 | 16 | 0 | 0 | 0 | 0 | 0 | 27 |
-| 14B | First | 2.69B, 14B undo strongest | 96 | 53 | 43 | 43 | 0 | 34 | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
-| 14B | First | 2.69B, 14B undo quiet | 96 | 0 | 96 | 96 | 0 | 92 | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
-| 14B | Independent | 2.69B, local only | 144 | 130 | 14 | 10 | 1 | 11 | 11 | 1 | 8 | 0 | 0 | 0 | 1 | 0 | 20 |
-| 14B | Independent | 2.69B, 14B block gradient | 144 | 0 | 144 | 96 | 16 | 144 | 141 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 |
-| 14B | Independent | 2.69B, 14B block control | 144 | 87 | 53 | 39 | 4 | 38 | 35 | 0 | 4 | 0 | 4 | 0 | 0 | 0 | 20 |
-| 14B | Independent | 2.69B, 14B undo strongest | 144 | 0 | 144 | 96 | 16 | 98 | 96 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 16 |
-| 14B | Independent | 2.69B, 14B undo quiet | 144 | 0 | 142 | 96 | 14 | 142 | 124 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 20 |
-| 8B | First | 2.69B, local only | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 27 |
-| 8B | First | 2.69B, 8B block gradient | 96 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 41 | 54 | 0 | 0 | 27 |
-| 8B | First | 2.69B, 8B block control | 96 | 93 | 3 | 3 | 0 | 2 | 2 | 0 | 13 | 0 | 0 | 0 | 0 | 0 | 27 |
-| 8B | Independent | 2.69B, local only | 144 | 130 | 14 | 10 | 1 | 11 | 11 | 1 | 8 | 0 | 0 | 0 | 1 | 0 | 20 |
-| 8B | Independent | 2.69B, 8B block gradient | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 85 | 59 | 0 | 0 | 20 |
-| 8B | Independent | 2.69B, 8B block control | 144 | 73 | 65 | 45 | 6 | 47 | 35 | 2 | 2 | 0 | 6 | 0 | 0 | 1 | 19 |
+| Teacher | Catalog | File | Cases | Answer | Web | Premature | Correct web | Repeated | Third web | Search | Reading | Facts | Invalid | Cutoff | Kept | Kept 120B | Missed 120B | Lost reads | Reads kept 120B | Reads missed 120B |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14B | First | 2.69B, local only | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 27 | 0 | 17 | 1 |
+| 14B | First | 2.69B, 14B block gradient | 96 | 0 | 96 | 96 | 0 | 96 | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | 17 | 0 | 18 |
+| 14B | First | 2.69B, 14B block control | 96 | 95 | 1 | 1 | 0 | 1 | 1 | 0 | 16 | 0 | 0 | 0 | 0 | 0 | 27 | 1 | 16 | 2 |
+| 14B | First | 2.69B, 14B undo strongest | 96 | 53 | 43 | 43 | 0 | 34 | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | 17 | 0 | 18 |
+| 14B | First | 2.69B, 14B undo quiet | 96 | 0 | 96 | 96 | 0 | 92 | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | 17 | 0 | 18 |
+| 14B | Independent | 2.69B, local only | 144 | 130 | 14 | 10 | 1 | 11 | 11 | 1 | 8 | 0 | 0 | 0 | 1 | 0 | 20 | 0 | 8 | 7 |
+| 14B | Independent | 2.69B, 14B block gradient | 144 | 0 | 144 | 96 | 16 | 144 | 141 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 8 | 0 | 15 |
+| 14B | Independent | 2.69B, 14B block control | 144 | 87 | 53 | 39 | 4 | 38 | 35 | 0 | 4 | 0 | 4 | 0 | 0 | 0 | 20 | 5 | 4 | 11 |
+| 14B | Independent | 2.69B, 14B undo strongest | 144 | 0 | 144 | 96 | 16 | 98 | 96 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 16 | 8 | 0 | 15 |
+| 14B | Independent | 2.69B, 14B undo quiet | 144 | 0 | 142 | 96 | 14 | 142 | 124 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 20 | 8 | 0 | 15 |
+| 8B | First | 2.69B, local only | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 27 | 0 | 17 | 1 |
+| 8B | First | 2.69B, 8B block gradient | 96 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 41 | 54 | 0 | 0 | 27 | 16 | 1 | 17 |
+| 8B | First | 2.69B, 8B block control | 96 | 93 | 3 | 3 | 0 | 2 | 2 | 0 | 13 | 0 | 0 | 0 | 0 | 0 | 27 | 4 | 13 | 5 |
+| 8B | Independent | 2.69B, local only | 144 | 130 | 14 | 10 | 1 | 11 | 11 | 1 | 8 | 0 | 0 | 0 | 1 | 0 | 20 | 0 | 8 | 7 |
+| 8B | Independent | 2.69B, 8B block gradient | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 85 | 59 | 0 | 0 | 20 | 8 | 0 | 15 |
+| 8B | Independent | 2.69B, 8B block control | 144 | 73 | 65 | 45 | 6 | 47 | 35 | 2 | 2 | 0 | 6 | 0 | 0 | 1 | 19 | 6 | 2 | 13 |
 
 We [trace individual exchanges](ACTIVATIONS.md#which-accepted-exchange-caused-the-unconditional-web-request) on 24 training scenarios in three evidence states. Log odds favoring a web request are measured against the combined fact request and verdict tokens. The first score averages the forward introduction and reverse removal of an exchange on cases where a web request is inappropriate. Interaction subtracts the forward effect from the reverse effect. The last two columns use cases that actually require a web lookup. Blocks and layers count from zero.
 
