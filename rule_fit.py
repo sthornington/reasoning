@@ -28,6 +28,8 @@ def path(k):
 
 
 def marker(k):
+    if k in r.MATCH:
+        return r.ROOT / "rule-match.json"
     if k in r.PROTECT:
         return r.ROOT / "rule-protect.json"
     if k in r.REDUCED:
@@ -235,6 +237,10 @@ def train(engine, body, cfg, records, *, epochs=None):
 
 
 def checked(k):
+    if k in r.MATCH:
+        import rule_match
+
+        return rule_match.checked()["files"][k]
     if k in r.PROTECT:
         import rule_protect
 

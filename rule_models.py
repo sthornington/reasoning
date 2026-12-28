@@ -21,4 +21,9 @@ PROTECT = {
     "rule-neutral": "Rank seven low sensitivity",
     "rule-energy": "Rank seven SVD",
 }
-ALL = {**ADAPTERS, **BALANCE, **PROTECT}
+MATCH = {
+    "rule-command": "Whole command",
+    "rule-command-flip": "Whole command sign control",
+    "rule-search-flip": "Search sign control",
+}
+ALL = {**ADAPTERS, **BALANCE, **PROTECT, **MATCH}

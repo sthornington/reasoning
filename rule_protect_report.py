@@ -73,12 +73,12 @@ def measurements(data):
     return deployment, singles
 
 
-def calls(independent):
+def calls(independent, labels=LABELS):
     """Match the actual deployed queries to the reconstructed first tokens."""
     import gate_trial as g
     from restore_web_report import outcomes
 
-    for tag, label in LABELS.items():
+    for tag, label in labels.items():
         k = {"base": p.r.BASE, "parent": p.PARENT}.get(tag, tag)
         if not g.marker(k, "direct").exists():
             continue
@@ -144,5 +144,114 @@ def report():
         "| File | Rank | Parameters | Bytes | Reconstruction error |",
         "|---|---:|---:|---:|---:|",
         *costs,
+        "",
+        *matched_report(data),
+    ]
+
+
+def matched_report(reference):
+    import rule_match as m
+
+    if not m.DONE.exists():
+        return []
+    matched = m.checked()
+    labels = {p.SEARCH: LABELS[p.SEARCH], **p.r.MATCH}
+    edits, margins, differences = [], [], []
+    for layer in matched["layers"]:
+        for key, label in labels.items():
+            v = layer["predicted"][key]
+            edits.append(
+                row(
+                    layer["site"],
+                    label,
+                    f"{v['removed']:.4%}",
+                    f"{v['rounded_removed']:.4%}",
+                    f"{v['overlap']:.4f}",
+                    *(f"{x:+.4f}" for x in v["likelihood"]),
+                )
+            )
+    panels = {}
+    for name in p.PANELS:
+        panel = {**reference["panels"][name], **matched["panels"][name]}
+        panels[name] = panel
+        for key, label in labels.items():
+            score = panel[key]["all"]
+            missing, seen = effects(panel["parent"], score)
+            margins.append(
+                row(
+                    name.capitalize(),
+                    label,
+                    f"{missing:+.3f}",
+                    f"{seen:+.3f}",
+                    f"{missing - seen:+.3f}",
+                    sum(score["start"][::2]),
+                    sum(score["start"][1::2]),
+                )
+            )
+        if name == "independent":
+            for target, control in ((p.SEARCH, m.MIRROR), (m.COMMAND, m.FLIP)):
+                before, after = panel[control]["all"], panel[target]["all"]
+                missing, seen = effects(before, after)
+                differences.append(
+                    row(
+                        labels[target],
+                        f"{missing:+.3f}",
+                        f"{seen:+.3f}",
+                        f"{missing - seen:+.3f}",
+                        interval(before, after),
+                    )
+                )
+    sizes = {
+        (v["adapter_parameters"], v["bytes"])
+        for v in [reference["files"][p.SEARCH], *matched["files"].values()]
+    }
+    if len(sizes) != 1:
+        raise ValueError("Unmatched deployment sizes")
+    count, size = sizes.pop()
+    reruns = []
+    for entry in matched["layers"]:
+        ref = entry["predicted"][p.SEARCH]
+        reruns.append(
+            row(
+                entry["site"],
+                "Yes" if ref["identical"] else "No",
+                f"{ref['rerun_error']:.6%}",
+                f"{ref['alignment']:.8f}",
+            )
+        )
+    return [
+        "### Does the choice of direction matter at equal removal energy?",
+        "",
+        f"The [matched experiment](ACTIVATIONS.md#can-a-complete-command-survive-the-weight-edit) uses {count:,} adapter parameters in {size:,} bytes per file. Search selects a direction using the preference for the first token. Whole command uses average log probability over the entire web request and the answer with evidence provided.",
+        "",
+        "The first attempt to regenerate the original search adapter stopped when a factor differed. We used the frozen original for every comparison and required identical first-token margins and decisions on replay of both catalogs. Separately we repeated the gradient calculation. Error compares the repeated weight change with the saved change in relative Frobenius norm. Alignment is the absolute cosine between the new direction and the missing output direction inferred from the saved factors.",
+        "",
+        "| Layer | Identical factors | Error | Alignment |",
+        "|---:|---|---:|---:|",
+        *reruns,
+        "",
+        "Each sign control preserves the amount of weight change removed. For the frozen search file, we reflected both factors in corresponding singular bases that leave the parent update unchanged. Before and After are the percentages of the original squared change removed before and after rounding the new files. Overlap is the absolute cosine between the two removed directions, with one indicating no separation. Command and Reading are predicted changes in mean log probability, in natural log units per token, on the selection prompts.",
+        "",
+        "| Layer | File | Before | After | Overlap | Command | Reading |",
+        "|---:|---|---:|---:|---:|---:|---:|",
+        *edits,
+        "",
+        "The first-token margin uses the same missing and supplied evidence conditions as the original projection. Differences below are relative to the parent.",
+        "",
+        "| Catalog | File | Missing | Supplied | Contrast | Starts missing /24 | Starts supplied /24 |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *margins,
+        "",
+        "On the independent prompts subtract each sign control from its corresponding edit. The interval resamples twelve topics while keeping all four measurements of each topic together.",
+        "",
+        "| File | Missing | Supplied | Contrast | 95% interval |",
+        "|---|---:|---:|---:|---|",
+        *differences,
+        "",
+        "The actual calls use the original format and 24-token budget with no prefix provided. All counts below are for the 24 independent requests with a correct card and missing measurement.",
+        "",
+        "| File | Starts | Calls | Overlap | Invalid | Correct month | Solved |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *calls(panels["independent"], labels),
         "",
     ]

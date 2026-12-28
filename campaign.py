@@ -293,6 +293,7 @@ def order_followups(early_layouts, trimmed):
     import restore_web
     import rule_direct
     import rule_fit
+    import rule_match
     import rule_names
     import rule_product
     import rule_protect
@@ -1119,6 +1120,7 @@ def order_followups(early_layouts, trimmed):
                                 )
                                 if model in rule_switch.BALANCE
                                 or model in rule_switch.PROTECT
+                                or model in rule_switch.MATCH
                             }
                             yield from rotations[:3]
                             for name in rule_edits:
@@ -1157,9 +1159,25 @@ def order_followups(early_layouts, trimmed):
                                     for changed in rule_switch.PROTECT:
                                         yield later[changed]
                                     yield rule_switch.trial(rule_protect.SEARCH)
+                                    yield rule_match.job()
+                                    for changed in rule_switch.MATCH:
+                                        yield rule_direct.job(changed)
+                                    for changed in rule_switch.MATCH:
+                                        yield from state_tools.jobs(
+                                            "direct", (changed,)
+                                        )
+                                        yield independent.pop(
+                                            "independent-direct-" + changed
+                                        )
+                                        yield from command_starts.jobs((changed,))
+                                    for changed in rule_switch.MATCH:
+                                        yield later[changed]
+                                    yield rule_switch.trial(rule_match.COMMAND)
                             for name in rule_switch.BALANCE:
                                 yield rule_switch.trial(name)
                             for name in (rule_protect.NEUTRAL, rule_protect.ENERGY):
+                                yield rule_switch.trial(name)
+                            for name in (rule_match.FLIP, rule_match.MIRROR):
                                 yield rule_switch.trial(name)
                             for name in channel_policy.FILES:
                                 yield responses.pop("exchange-answer-" + name)

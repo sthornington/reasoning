@@ -69,8 +69,11 @@ class Report(unittest.TestCase):
             for key in rep.r.MODELS
         }
         rows = list(rep.head_to_head(24, results))
-        self.assertEqual(len(rows), 38)
-        self.assertEqual(len(set(rows)), 38)
+        self.assertEqual(len(rows), 48)
+        self.assertEqual(len(set(rows)), 48)
+        for k in rep.r.MATCH:
+            del results[k]
+        self.assertEqual(len(list(rep.head_to_head(24, results))), 38)
         del results["rule-search"]
         self.assertEqual(len(list(rep.head_to_head(24, results))), 30)
         del results["rule-balanced"]

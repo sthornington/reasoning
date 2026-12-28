@@ -73,37 +73,49 @@ def gradients(body, head, batch, sites, parent, bases):
     ids, (_, end) = batch
     if len(ids) != 48 or BATCH % 2 or len(ids) % BATCH:
         raise ValueError("Split evidence pairs")
-    matrices = [
-        torch.zeros(dl.RANK, dl.RANK, device=ids.device, requires_grad=True)
-        for _ in sites
-    ]
     rows = torch.arange(BATCH, device=ids.device)
+    chunks = zip(ids.split(BATCH), end.split(BATCH), strict=True)
+
+    def objective(pair):
+        x, pos = pair
+        return margin(head(s.x.forward(body, (x, (rows, pos)))))
+
+    return sensitivity(body, sites, parent, bases, ids.device, chunks, objective)
+
+
+def sensitivity(body, sites, parent, bases, device, chunks, objective):
+    import torch
+
+    matrices = [
+        torch.zeros(dl.RANK, dl.RANK, device=device, requires_grad=True) for _ in sites
+    ]
+    count = 0
     grads = torch.zeros(2, len(sites), dl.RANK, dl.RANK, dtype=torch.float64)
     with torch.enable_grad(), ExitStack() as stack:
         for site, pair, (q, _), matrix in zip(
             sites, parent, bases, matrices, strict=True
         ):
-            hook = perturb(pair, q.to(ids.device, dtype=torch.float32), matrix)
+            hook = perturb(pair, q.to(device, dtype=torch.float32), matrix)
             stack.callback(
                 body.layers[site].mlp.down_proj.register_forward_hook(hook).remove
             )
-        for x, pos in zip(ids.split(BATCH), end.split(BATCH), strict=True):
-            values = margin(head(s.x.forward(body, (x, (rows, pos)))))
+        for chunk in chunks:
+            values = objective(chunk)
+            if values.ndim != 1 or len(values) % 2:
+                raise ValueError("Unpaired objective")
+            count += len(values)
             for idx in (0, 1):
-                loss = values[idx::2].sum() / (len(ids) // 2)
+                loss = values[idx::2].sum() / 24
                 partial = torch.autograd.grad(loss, matrices, retain_graph=idx == 0)
                 grads[idx] += torch.stack(partial).cpu().double()
-    if not torch.isfinite(grads).all():
+    if count != 48 or not torch.isfinite(grads).all():
         raise ValueError("Nonfinite gradients")
     return grads.transpose(0, 1)
 
 
-def project(pair, coords, grads):
-    """Remove one direction per control and check its exact complement."""
+def axes(w, grads):
     import torch
 
-    pair = tuple(v.detach().cpu() for v in pair)
-    q, w = coords
     missing, seen = grads
     diff = seen - missing
     eigenvalues, rotation = torch.linalg.eigh((diff + diff.T) / 2)
@@ -113,11 +125,20 @@ def project(pair, coords, grads):
     if quiet == RANK:
         raise ValueError("Controls have coincident directions")
     _, energy = torch.linalg.eigh(w @ w.T)
-    choices = {
+    return {
         SEARCH: (rotation, RANK),
         NEUTRAL: (rotation, quiet),
         ENERGY: (energy, 0),
     }
+
+
+def project(pair, coords, grads, choices=None):
+    """Remove one direction per control and check its exact complement."""
+    pair = tuple(v.detach().cpu() for v in pair)
+    q, w = coords
+    missing, seen = grads
+    if choices is None:
+        choices = axes(w, grads)
 
     def factors(space):
         a = space.T @ w
@@ -161,7 +182,6 @@ def export(gg, k, layers, params):
 
 
 def trial(engine, gg, body, cfg):
-    import torch
 
     sites = cfg["layers"]
     batches = web.batches(engine.tok, "cuda")
@@ -179,7 +199,14 @@ def trial(engine, gg, body, cfg):
         layers.append({"site": site, "predicted": predictions})
         print("Projected", site, flush=True)
 
-    # Freeze all three files before measuring a single replication margin.
+    return measure(engine, gg, body, sites, batches, base, parent, params, layers)
+
+
+def measure(engine, gg, body, sites, batches, base, parent, params, layers):
+    import torch
+
+    head = engine.model.lm_head
+    # Freeze every file before measuring a single replication margin.
     files, loaded = {}, {}
     for k, ps in params.items():
         files[k], loaded[k] = export(gg, k, sites, ps)
@@ -240,17 +267,17 @@ def validate_predictions(values):
         raise ValueError("Changed gradient or energy ranking")
 
 
-def validate(cfg, data):
+def validate(cfg, data, *, methods=r.PROTECT, verify=validate_predictions):
     files = data["files"]
     if (
         [v["site"] for v in data["layers"]] != cfg["layers"]
-        or set(files) != set(r.PROTECT)
+        or set(files) != set(methods)
         or len({v["sha256"] for v in files.values()}) != len(files)
         or set(data["panels"]) != set(PANELS)
     ):
         raise ValueError("Missing measurement or export")
     for layer in data["layers"]:
-        validate_predictions(layer["predicted"])
+        verify(layer["predicted"])
     count = RANK * len(cfg["layers"]) * (6144 + dl.HIDDEN)
     for k, v in files.items():
         if (
@@ -264,11 +291,11 @@ def validate(cfg, data):
         ):
             raise ValueError("Changed adapter")
     for panel in data["panels"].values():
-        if set(panel) != {"base", "parent", *r.PROTECT}:
+        if set(panel) != {"base", "parent", *methods}:
             raise ValueError("Unmatched parent and controls")
         web.validate_measure(panel["base"])
         web.validate_measure(panel["parent"])
-        for k in r.PROTECT:
+        for k in methods:
             if set(panel[k]) != {"all", *map(str, cfg["layers"])}:
                 raise ValueError("Missing intervention")
             for v in panel[k].values():
@@ -295,21 +322,26 @@ def job():
     )
 
 
-def run():
+def execute(cfg, experiment):
     import torch
 
     import card_focus
 
     torch.set_num_threads(2)
-    cfg = config()
     s.check_files(cfg["source"])
     with (
         torch.no_grad(),
         card_focus.deployed(s.t.b.SOURCE) as (engine, gg),
         s.recipient(engine, gg) as body,
     ):
-        result = trial(engine, gg, body, cfg)
+        result = experiment(engine, gg, body, cfg)
     s.check_files(cfg["source"])
+    return result
+
+
+def run():
+    cfg = config()
+    result = execute(cfg, trial)
     if config() != cfg:
         raise ValueError("Changed selection inputs")
     validate(cfg, result)

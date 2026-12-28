@@ -14,7 +14,7 @@ from width_study import read
 
 FILES = (w.FIT, w.RAW, *w.FILES, *cc.FILES)
 RULES = {"rule-selected": g.t.rm.FILES["rule-selected"], **g.t.rm.PROTECT}
-ALL = {**{k: w.t.FILES[k] for k in FILES}, **RULES}
+ALL = {**{k: w.t.FILES[k] for k in FILES}, **RULES, **g.t.rm.MATCH}
 ROOT = w.t.ROOT / "command-starts"
 MODE = "direct"
 
@@ -127,7 +127,7 @@ def checked(k):
 
 def run(k):
     cfg = config(k)
-    if k in RULES:
+    if k in g.t.rm.ALL:
         rows, _ = g.t.trial.adapter(
             k,
             MODE,
@@ -171,7 +171,7 @@ def report(files=ALL):
     for k in files:
         if marker(k).exists():
             score = checked(k)
-            if k in RULES or k == w.FILES[-1]:
+            if k in g.t.rm.ALL or k == w.FILES[-1]:
                 joined.append(
                     row(ALL[k], score["verb"], score["joined"], score["joined_right"])
                 )
