@@ -29,8 +29,65 @@ def count(initial, final):
     return sum(len(set(a) - set(b)) for a, b in zip(initial, final, strict=True))
 
 
+def outcomes(cases, records, score, catalog, state):
+    from collections import Counter
+
+    counts = Counter()
+    for q, rec in zip(cases, records, strict=True):
+        if q["uid"] != rec["uid"]:
+            raise ValueError("Reordered requests")
+        item = q["name"], q["condition"], q["above"]
+        if item[1] != state or item not in score["first"]:
+            continue
+        counts[item[2], "first"] += 1
+        kind, value, _ = rec["actions"][1]
+        if item in score["minimal"]:
+            counts[item[2], "done"] += 1
+        elif kind in ("web", "facts"):
+            counts["again"] += 1
+        elif kind == "answer":
+            _, card, reading = value.split()
+            same = (
+                card == q["card"] and float(reading) == catalog[q["month"]]["magnitude"]
+            )
+            counts["verdict" if same else "source"] += 1
+        else:
+            counts["other"] += 1
+    return [
+        *(counts[side, step] for side in (True, False) for step in ("first", "done")),
+        *(counts[k] for k in ("again", "verdict", "source", "other")),
+        sum(tag == state for _, tag in score["pairs"]),
+    ]
+
+
+def completion(arms):
+    import gate_trial as g
+
+    rows = []
+    cat = read(g.h.x.h.SNAPSHOT)
+    for mode, limit in g.t.MODE.items():
+        if not any(g.marker(k, mode).exists() for k in arms[1:]):
+            continue
+        for k in ("teacher", *arms):
+            if not g.marker(k, mode).exists():
+                continue
+            stats, _ = g.checked(k, mode)
+            records = read(g.marker(k, mode))["data"]["rows"]
+            for state in ("card", "mismatch"):
+                rows.append(
+                    row(
+                        limit,
+                        g.FILES[k],
+                        state,
+                        *outcomes(g.panel(), records, stats, cat, state),
+                    )
+                )
+    return rows
+
+
 def report():
     sizes, search, scores, commands, work, cost = [], [], [], [], [], []
+    finishes = []
     for width in f.t.WIDTHS:
         base = f.z.w.pg.base(width)
         ready = []
@@ -90,6 +147,7 @@ def report():
             table, times = deployed.comparisons(base, [base, *ready])
             work.extend(table)
             cost.extend(times)
+            finishes.extend(completion([base, *ready]))
     if not scores:
         return []
     lines = [
@@ -133,6 +191,17 @@ def report():
             "| Panel | File | MiB | Seconds |",
             "|---|---|---:|---:|",
             *cost,
+            "",
+        ]
+    if finishes:
+        lines += [
+            "### What happens after a correct first web request?",
+            "",
+            "The [direction check](ACTIVATIONS.md#what-happens-after-a-correct-first-web-request) separates clean trials (card) from those with a distractor (mismatch). Each direction has twelve trials. First requires a correct request. Done also requires the right verdict and both source values. The four failure columns classify the next action after a correct request. Again means another tool call, verdict means only the decision was wrong, source means at least one supporting value was wrong and other covers malformed or unfinished replies. Both requires two completed searches on the same exhibit.",
+            "",
+            "| Tokens | Model | State | At least first | Done | Less than first | Done | Again | Verdict | Source | Other | Both /12 |",
+            "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *finishes,
             "",
         ]
     offers, final, repeat = overlap.compare_searches(f, f.GUIDES, arguments=True)

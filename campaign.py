@@ -193,6 +193,7 @@ def order_followups(early_layouts, trimmed):
     import amount_response
     import answer_route
     import argument_fit
+    import argument_switch
     import binding_routes
     import block_trade
     import card_order_cut
@@ -876,6 +877,12 @@ def order_followups(early_layouts, trimmed):
                     yield month_stages.job()
                     yield from request_edits(24, "14B")
                     yield from request_edits(24, "8B")
+                    # Check for reasoning regressions before spending the rest of the
+                    # run comparing argument choices on the development catalog.
+                    for teacher in argument_fit.GUIDES:
+                        selected = argument_fit.keys(24, teacher)[0]
+                        yield from layer_reserve.jobs((selected,))
+                        yield independent.pop("independent-deliberating-" + selected)
                     early_tools = {
                         block_trade.keys(24, guide)[0]: guide.split("-")[0]
                         for guide in block_trade.actions.GUIDES
@@ -887,8 +894,12 @@ def order_followups(early_layouts, trimmed):
                     for model in month_long:
                         yield independent.pop("independent-deliberating-" + model)
                     for teacher in argument_fit.GUIDES:
-                        for key in argument_fit.keys(24, teacher):
-                            yield independent.pop("independent-deliberating-" + key)
+                        control = argument_fit.keys(24, teacher)[1]
+                        yield independent.pop("independent-deliberating-" + control)
+                        yield from layer_reserve.jobs((control,))
+                    yield argument_switch.reference()
+                    for mode in gate_trial.t.MODE:
+                        yield from argument_switch.jobs(24, mode)
                     for model in long_tools[1:3]:
                         yield independent.pop("independent-deliberating-" + model)
                     for guide in ("14B-pooled", "14B-contrast"):
@@ -942,8 +953,6 @@ def order_followups(early_layouts, trimmed):
                         yield from score_trade(24, guide)
                     for guide in month_pack.GUIDES:
                         yield from layer_reserve.jobs(month_pack.keys(24, guide))
-                    for teacher in argument_fit.GUIDES:
-                        yield from layer_reserve.jobs(argument_fit.keys(24, teacher))
                     yield from layer_reserve.jobs(trade_undo.keys("8B"))
                     yield from angle_trial(24)
                     yield from written
@@ -1038,6 +1047,8 @@ def order_followups(early_layouts, trimmed):
                             )
                         ):
                             yield independent.pop("independent-deliberating-" + model)
+                    for mode in gate_trial.t.MODE:
+                        yield from argument_switch.jobs(14, mode)
                     yield action_filter.job("intact")
                     filtered_intact = action_filter.arms("intact")[0]
                     yield from check_commands([filtered_intact])

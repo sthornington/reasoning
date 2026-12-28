@@ -19,6 +19,7 @@ def report():
     import action_recovery
     import action_refit
     import argument_progress
+    import argument_switch
     import card_parity
     import contract_trial
     import evidence_triples
@@ -201,6 +202,7 @@ def report():
         + month_depth.report()
         + month_stages.report()
         + argument_progress.report()
+        + argument_switch.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()
