@@ -18,33 +18,35 @@ POOL = 5
 BASE = f.z.w.pg.base(WIDTH)
 
 
-def keys(teacher):
-    return [f"track-{WIDTH}-{tag}" for tag in ARMS[teacher]]
+def keys(teacher, width=WIDTH):
+    return [f"track-{width}-{tag}" for tag in ARMS[teacher]]
 
 
 def teacher_for(tag):
     return next(g for g, tags in ARMS.items() if tag in tags)
 
 
-def marker(teacher):
-    if teacher not in ARMS:
+def marker(teacher, width=WIDTH):
+    if teacher not in ARMS or width not in t.WIDTHS:
         raise ValueError("Unknown guide")
-    return t.ROOT / ("preserve-" + teacher + ".json")
+    prefix = "preserve-" if width == WIDTH else f"preserve-{width}-"
+    return t.ROOT / (prefix + teacher + ".json")
 
 
-def inputs(teacher):
-    full = f.keys(WIDTH, teacher)[0]
-    source = f.marker(WIDTH, teacher)
+def inputs(teacher, width=WIDTH):
+    source_key = f.z.w.pg.base(width)
+    full = f.keys(width, teacher)[0]
+    source = f.marker(width, teacher)
     previous = read(source)
-    arms = f.verify(WIDTH, teacher, previous, f.config(WIDTH, teacher))
-    moves = u.changes(arms[BASE]["drop"], arms[full]["drop"])
+    arms = f.verify(width, teacher, previous, f.config(width, teacher))
+    moves = u.changes(arms[source_key]["drop"], arms[full]["drop"])
     cfg = {
-        **t.spec(WIDTH),
+        **t.spec(width),
         "guard": 1,
         "guide": teacher,
-        "keys": keys(teacher),
+        "keys": keys(teacher, width),
         "previous": previous["digest"],
-        "local": arms[BASE]["sha256"],
+        "local": arms[source_key]["sha256"],
         "edited": arms[full]["sha256"],
         "moves": moves,
         "fit": digest(p.questions()),
@@ -53,8 +55,7 @@ def inputs(teacher):
         "batch": f.z.BATCH,
     }
     if (
-        len(moves) <= POOL
-        or plan(arms[BASE]["drop"], moves, list(range(len(moves))))
+        plan(arms[source_key]["drop"], moves, list(range(len(moves))))
         != arms[full]["drop"]
     ):
         raise ValueError("Incomplete starting moves")
@@ -88,7 +89,7 @@ def choose(start, options):
     selected = min(keep, key=score)
     size = len(selected["indices"])
     same = [x for x in options if len(x["indices"]) == size] if size else options
-    return selected, min(same, key=score)
+    return selected, min(same, key=score, default=selected)
 
 
 def search(moves, measure):
@@ -119,29 +120,33 @@ def replay(data, moves):
     return choose(data["initial"], options)
 
 
-def verify(teacher, doc, cfg, arms):
+def verify(teacher, doc, cfg, arms, width=WIDTH):
+    source_key = f.z.w.pg.base(width)
     data = doc["data"]
     if doc["config"] != cfg or doc["digest"] != digest(data):
         raise ValueError("Changed selection")
     selected = replay(data, cfg["moves"])
     results = data["results"]
-    original = f.keys(WIDTH, teacher)[0]
-    expected = {BASE, original, *keys(teacher)}
-    if set(results) != expected or results[BASE]["physical"][0] != data["initial"]:
+    original = f.keys(width, teacher)[0]
+    expected = {source_key, original, *keys(teacher, width)}
+    if (
+        set(results) != expected
+        or results[source_key]["physical"][0] != data["initial"]
+    ):
         raise ValueError("Missing reference")
-    for k in (BASE, original):
+    for k in (source_key, original):
         item = results[k]
         if any(item[field] != arms[k][field] for field in ("drop", "sha256")) or [
             r["actions"] for r in item["physical"]
         ] != [r["actions"] for r in arms[k]["physical"]]:
             raise ValueError("Changed prior command scores")
-    for k, trial in zip(keys(teacher), selected, strict=True):
+    for k, trial in zip(keys(teacher, width), selected, strict=True):
         item = results[k]
-        drops = plan(arms[BASE]["drop"], cfg["moves"], trial["indices"])
+        drops = plan(arms[source_key]["drop"], cfg["moves"], trial["indices"])
         if item["drop"] != drops or item["physical"][0] != trial["score"]:
             raise ValueError("Wrong selection")
         manifest = {
-            **t.spec(WIDTH),
+            **t.spec(width),
             "format": k,
             "sha256": item["sha256"],
             "plan": digest([{k: {"drop": v}} for v in drops]),
@@ -163,24 +168,26 @@ def verify(teacher, doc, cfg, arms):
 
 
 def checked(k):
-    teacher = teacher_for(t.role(k)[1])
-    cfg, arms = inputs(teacher)
-    return {**cfg, **verify(teacher, read(marker(teacher)), cfg, arms)[k]}
+    width, tag = t.role(k)
+    teacher = teacher_for(tag)
+    cfg, arms = inputs(teacher, width)
+    return {**cfg, **verify(teacher, read(marker(teacher, width)), cfg, arms, width)[k]}
 
 
-def run(teacher):
+def run(teacher, width=WIDTH):
     import torch
 
     import card_focus
 
+    source_key = f.z.w.pg.base(width)
     torch.set_num_threads(2)
-    cfg, arms = inputs(teacher)
-    original = f.keys(WIDTH, teacher)[0]
-    base = arms[BASE]["drop"]
+    cfg, arms = inputs(teacher, width)
+    original = f.keys(width, teacher)[0]
+    base = arms[source_key]["drop"]
     moves = cfg["moves"]
 
     def sources():
-        for key in (BASE, original):
+        for key in (source_key, original):
             if checksum(t.path(key)) != arms[key]["sha256"]:
                 raise ValueError("Changed inputs")
         if checksum(t.b.o.path(t.b.SOURCE)) != cfg["parent"]:
@@ -209,7 +216,7 @@ def run(teacher):
             data = search(moves, evaluate)
             chosen = replay(data, moves)
             data["results"] = {}
-            for k in (BASE, original):
+            for k in (source_key, original):
                 install(arms[k]["drop"])
                 scores = [p.measure(engine, fold) for fold in folds]
                 if [r["actions"] for r in scores] != [
@@ -221,7 +228,7 @@ def run(teacher):
                     "physical": scores,
                     "sha256": arms[k]["sha256"],
                 }
-            for k, trial in zip(keys(teacher), chosen, strict=True):
+            for k, trial in zip(keys(teacher, width), chosen, strict=True):
                 drops = plan(base, moves, trial["indices"])
                 install(drops)
                 scores = [p.measure(engine, fold) for fold in folds]
@@ -238,22 +245,24 @@ def run(teacher):
             raise ValueError("Failed rollback")
     sources()
     doc = {"config": cfg, "data": data, "digest": digest(data)}
-    verify(teacher, doc, *inputs(teacher))
-    write(marker(teacher), doc)
+    verify(teacher, doc, *inputs(teacher, width), width)
+    write(marker(teacher, width), doc)
 
 
-def job(teacher):
+def job(teacher, width=WIDTH):
     from campaign import Work
 
     return Work(
-        "preserve-" + teacher,
-        marker(teacher),
-        ("./torch-run", "preserve_search.py", teacher),
-        (f.marker(WIDTH, teacher),),
+        marker(teacher, width).stem,
+        marker(teacher, width),
+        ("./torch-run", "preserve_search.py", teacher, str(width)),
+        (f.marker(width, teacher),),
     )
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("guide", choices=ARMS)
-    run(cli.parse_args().guide)
+    cli.add_argument("width", choices=t.WIDTHS, type=int, nargs="?", default=WIDTH)
+    args = cli.parse_args()
+    run(args.guide, args.width)

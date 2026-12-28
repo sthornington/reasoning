@@ -887,9 +887,9 @@ def order_followups(early_layouts, trimmed):
                         for k in endings:
                             yield independent.pop("independent-direct-" + k)
 
-                    def guarded(teacher):
-                        models = preserve_search.keys(teacher)
-                        yield preserve_search.job(teacher)
+                    def guarded(teacher, width=24):
+                        models = preserve_search.keys(teacher, width)
+                        yield preserve_search.job(teacher, width)
                         yield from state_tools.jobs("direct", models)
                         for name in models:
                             yield independent.pop("independent-direct-" + name)
@@ -913,9 +913,15 @@ def order_followups(early_layouts, trimmed):
                             yield from layer_reserve.jobs(sites)
                             for guide in argument_fit.GUIDES:
                                 yield from request_edits(14, guide)
+                                yield from guarded(guide, 14)
                         yield independent.pop("independent-deliberating-" + selected)
                     for g in preserve_search.ARMS:
                         for name in preserve_search.keys(g):
+                            yield independent.pop("independent-deliberating-" + name)
+                    yield from layer_reserve.jobs((block_trade.w.pg.base(14),))
+                    for g in preserve_search.ARMS:
+                        yield from layer_reserve.jobs(preserve_search.keys(g, 14))
+                        for name in preserve_search.keys(g, 14):
                             yield independent.pop("independent-deliberating-" + name)
                     early_tools = {
                         block_trade.keys(24, guide)[0]: guide.split("-")[0]
@@ -1049,7 +1055,11 @@ def order_followups(early_layouts, trimmed):
                     for key in parcel_fit.ARMS:
                         yield independent.pop("independent-deliberating-" + key)
                     yield from layer_reserve.jobs(folded)
-                    yield from layer_reserve.jobs(trajectory_cut.keys(14))
+                    yield from layer_reserve.jobs(
+                        k
+                        for k in trajectory_cut.keys(14)
+                        if k != block_trade.w.pg.base(14)
+                    )
                     for teacher in block_trade.GUIDES:
                         yield from score_trade(14, teacher)
                     yield from layer_reserve.jobs(packed_gain.keys(14))

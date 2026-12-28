@@ -9481,16 +9481,18 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 14B matched layer 8 ×1.25 | – | – | – | – | – | – | 15 | 3 | 0 |
 | 2.69B, 14B full command | 13 | 13 | 82 | 0 | 3,407.9 | 353.0 | 19 | 8 | 4 |
 | 2.69B, 14B command control | – | – | – | – | – | – | 16 | 0 | 0 |
-| 2.69B, 8B full command | – | – | – | – | – | – | 35 | 8 | 1 |
+| 2.69B, 8B full command | 15 | 14 | 81 | 0 | 3,407.9 | 322.4 | 35 | 8 | 1 |
 | 2.69B, 8B command control | – | – | – | – | – | – | 11 | 1 | 2 |
+| 2.69B, 14B protected subset | – | – | – | – | – | – | 1 | 1 | 6 |
+| 2.69B, 14B tool subset | – | – | – | – | – | – | 27 | 2 | 0 |
 | 2.69B, 14B undo strongest | – | – | – | – | – | – | 16 | 4 | 0 |
 | 2.69B, 14B undo quiet | – | – | – | – | – | – | 14 | 0 | 0 |
 | 2.69B, 14B after lookup | – | – | – | – | – | – | 32 | 15 | 0 |
 | 2.69B, 14B lookup control | – | – | – | – | – | – | 19 | 8 | 4 |
 | 2.69B, 8B after lookup | – | – | – | – | – | – | 36 | 9 | 1 |
 | 2.69B, 8B lookup control | – | – | – | – | – | – | 35 | 8 | 1 |
-| 2.69B, 14B protected subset | – | – | – | – | – | – | 1 | 1 | 6 |
-| 2.69B, 14B tool subset | – | – | – | – | – | – | 27 | 2 | 0 |
+| 2.69B, Layer 7 alone | – | – | – | – | – | – | 2 | 1 | 8 |
+| 2.69B, Layer 25 alone | – | – | – | – | – | – | 23 | 1 | 1 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -10281,6 +10283,15 @@ These tests require autonomous generation. Tool tasks use the independent catalo
 | Main | 2.69B, 14B full command | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Main | 2.69B, 14B full command | rule | 3 | 0 | 0 | 3 | 0 | 1 | 2 |
 | Main | 2.69B, 14B full command | Games | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Main | 2.69B, 8B full command | All pairs | 95 | 15 | 14 | 81 | 10 | 12 | 13 |
+| Main | 2.69B, 8B full command | balance | 16 | 0 | 0 | 16 | 0 | 2 | 2 |
+| Main | 2.69B, 8B full command | order | 16 | 3 | 3 | 13 | 3 | 1 | 1 |
+| Main | 2.69B, 8B full command | grid | 16 | 10 | 10 | 6 | 6 | 4 | 4 |
+| Main | 2.69B, 8B full command | evidence | 16 | 1 | 1 | 15 | 1 | 4 | 4 |
+| Main | 2.69B, 8B full command | logic | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, 8B full command | riddle | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | 2.69B, 8B full command | rule | 3 | 1 | 0 | 3 | 0 | 1 | 2 |
+| Main | 2.69B, 8B full command | Games | 24 | 0 | 0 | 24 | 0 | 0 | 0 |
 
 Runtime buffers and total batched inference time on the local GB10.
 
@@ -10295,6 +10306,7 @@ Runtime buffers and total batched inference time on the local GB10.
 | Tools 768 | 2.69B, 14B full command | 3,407.9 | 276.4 |
 | Main | 2.69B, local only | 3,407.9 | 334.0 |
 | Main | 2.69B, 14B full command | 3,407.9 | 353.0 |
+| Main | 2.69B, 8B full command | 3,407.9 | 322.4 |
 
 ### Did the edited file preserve the same reasoning pairs?
 
@@ -10303,6 +10315,7 @@ Each unaided pair requires different answers. Columns show the number correct in
 | Panel | Model | 0→0 | 0→1 | 0→2 | 1→0 | 1→1 | 1→2 | 2→0 | 2→1 | 2→2 | Missing | Same |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Main | 2.69B, 14B full command | 65 | 4 | 7 | 2 | 15 | 2 | 3 | 10 | 4 | 0 | 5 |
+| Main | 2.69B, 8B full command | 64 | 7 | 5 | 7 | 6 | 6 | 5 | 8 | 4 | 2 | 1 |
 
 ### What happens after a correct first web request?
 
@@ -10328,6 +10341,21 @@ The [direction check](ACTIVATIONS.md#what-happens-after-a-correct-first-web-requ
 | 768 | 2.69B, local only | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 2.69B, 14B full command | card | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 | 768 | 2.69B, 14B full command | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Which reasoning pairs survived both edits?
+
+The two full-command files start at the same local cut. Count the original pairs retained under each source of supervision and their intersection. Lost twice counts original successes that both edits lost. Gained twice counts previously unsolved pairs that both edits solved. Reference columns count how many of each were also solved by the 120B reference.
+
+| Width | Panel | Skill | Local | Kept 14B | Kept 8B | Kept both | Lost twice | Reference | Gained twice | Reference |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Main | All pairs | 17 | 4 | 4 | 0 | 9 | 8 | 4 | 4 |
+| 2.69B | Main | balance | 2 | 1 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 2.69B | Main | order | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 2.69B | Main | grid | 8 | 3 | 4 | 0 | 1 | 1 | 3 | 3 |
+| 2.69B | Main | evidence | 4 | 0 | 0 | 0 | 4 | 4 | 0 | 0 |
+| 2.69B | Main | logic | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.69B | Main | riddle | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.69B | Main | rule | 2 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
 
 ### Do full-command edits repeat across reasoning teachers?
 
@@ -10460,10 +10488,10 @@ Runtime buffers and total batched inference time on the local GB10.
 
 The [selection procedure](ACTIVATIONS.md#can-a-subset-of-the-same-exchanges-preserve-earlier-reasoning) tests the groups from each full-command edit at their true reduced width. Better means lower training tool loss. Preserved requires retaining every original correct answer, two-sided preference and complete command. Rescue counts combinations that pass preservation despite a failing component. Break counts failing combinations whose members passed individually. Combinations overlap.
 
-| Guide | Trials | Tested | Better | Preserved | Both | Rescue | Break |
-|---|---|---:|---:|---:|---:|---:|---:|
-| 14B | Individual | 11 | 8 | 8 | 5 | 0 | 0 |
-| 14B | Combined | 26 | 26 | 1 | 1 | 0 | 3 |
+| Width | Guide | Trials | Tested | Better | Preserved | Both | Rescue | Break |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | Individual | 11 | 8 | 8 | 5 | 0 | 0 |
+| 2.69B | 14B | Combined | 26 | 26 | 1 | 1 | 0 | 3 |
 
 The protected file optimizes tool loss subject to preservation. The tool subset minimizes it at the same number of exchanges, or any count if the protected search keeps the original. The two choices may coincide. Exact requires every answer token including termination. A preference requires the correct token to beat its paired alternative on both questions. Lost always counts changes on the same examples against the local cut. Fit and check use different questions. Check also changes reasoning wording and difficulty.
 
@@ -10513,6 +10541,83 @@ Autonomous successes and resources on the reloaded files. Gains and losses refer
 |---|---|---:|---:|
 | Tools 24 | 2.69B, local only | 3,407.9 | 5.5 |
 | Tools 24 | 2.69B, 14B protected subset | 3,407.9 | 6.6 |
+| Tools 24 | 2.69B, 14B tool subset | 3,407.9 | 14.7 |
+
+### Do two shared exchanges teach a conditional request?
+
+The [two-by-two experiment](ACTIVATIONS.md#do-two-shared-exchanges-teach-a-conditional-request) crosses the same changes at layers 7 and 25. The tool subset has both. A distractor requires a web request. The matching observation requires an answer. Each score is the mean log odds of a web opening against database and answer tokens. The counts use the winning token across the full vocabulary. Wording and card order change on the second panel. The twelve exhibits recur.
+
+| Panel | Model | Distractor | Matching | Web with distractor /24 | Web with match /24 |
+|---|---|---:|---:|---:|---:|
+| Catalog | 2.69B, local only | -1.416 | -1.697 | 1 | 3 |
+| Catalog | 2.69B, Layer 7 alone | -1.039 | -1.603 | 5 | 3 |
+| Catalog | 2.69B, Layer 25 alone | 0.787 | 0.307 | 24 | 19 |
+| Catalog | 2.69B, 14B tool subset | 1.075 | 0.400 | 24 | 22 |
+| Reworded | 2.69B, local only | -2.551 | -2.399 | 0 | 0 |
+| Reworded | 2.69B, Layer 7 alone | -2.801 | -2.692 | 0 | 0 |
+| Reworded | 2.69B, Layer 25 alone | -0.410 | -0.557 | 12 | 11 |
+| Reworded | 2.69B, 14B tool subset | -0.666 | -0.821 | 12 | 7 |
+
+Changes relative to the local cut. Interaction is the extra change after subtracting the two individual effects from the combined effect. The gap measures preference for requesting the missing observation over requesting a measurement already supplied.
+
+| Panel | Change | Distractor | Matching | Change in gap |
+|---|---|---:|---:|---:|
+| Catalog | Layer 7 | +0.377 | +0.094 | +0.283 |
+| Catalog | Layer 25 | +2.203 | +2.004 | +0.199 |
+| Catalog | Both | +2.491 | +2.097 | +0.394 |
+| Catalog | Interaction | -0.089 | -0.002 | -0.087 |
+| Reworded | Layer 7 | -0.249 | -0.293 | +0.044 |
+| Reworded | Layer 25 | +2.141 | +1.842 | +0.299 |
+| Reworded | Both | +1.886 | +1.578 | +0.308 |
+| Reworded | Interaction | -0.007 | +0.029 | -0.036 |
+
+Transfer the last projection's change to the same question with the opposite evidence. Compare the mean shift and change in gap when that change comes from the actual input or the paired question. Retained tests whether the paired shift retains at least three quarters of a positive original mean shift. The last column applies the same test to each prompt separately.
+
+| Panel | Starting point | Actual mean | Paired mean | Actual gap change | Paired gap change | Retained | Prompts /48 |
+|---|---|---:|---:|---:|---:|---|---:|
+| Catalog | Local cut | +2.104 | +2.101 | +0.199 | +0.138 | Yes | 48 |
+| Catalog | Layer 7 | +2.059 | +2.051 | +0.111 | +0.144 | Yes | 48 |
+| Reworded | Local cut | +1.992 | +1.976 | +0.299 | +0.137 | Yes | 48 |
+| Reworded | Layer 7 | +2.003 | +1.996 | +0.263 | +0.126 | Yes | 48 |
+
+The exported weights act independently on the original catalog. No activations are supplied during generation. Pairs require both comparison directions.
+
+| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 120B teacher | 23 | 8 | 2 | 87 | 0 | 29 | 20 | 5 | 15 |
+| 24 | 2.69B, local only | 11 | 0 | 109 | 0 | 0 | 1 | 1 | 0 | 8 |
+| 24 | 2.69B, Layer 7 alone | 21 | 0 | 99 | 0 | 0 | 2 | 1 | 0 | 8 |
+| 24 | 2.69B, Layer 25 alone | 110 | 0 | 10 | 0 | 0 | 23 | 1 | 0 | 1 |
+| 24 | 2.69B, 14B tool subset | 118 | 0 | 2 | 0 | 0 | 27 | 2 | 0 | 0 |
+| 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
+| 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
+
+Gained and lost count changes among the reference successes compared with the local cut. All lost includes cases the reference missed.
+
+| Panel | Model | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, local only | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, local only | Reading | 15 | 8 | 8 | 7 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Layer 7 alone | Correct month, no observation | 17 | 1 | 0 | 17 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Layer 7 alone | Correct month, misleading | 6 | 1 | 0 | 6 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Layer 7 alone | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Layer 7 alone | Reading | 15 | 8 | 8 | 7 | 1 | 1 | 1 |
+| Tools 24 | 2.69B, Layer 25 alone | Correct month, no observation | 17 | 13 | 12 | 5 | 12 | 0 | 0 |
+| Tools 24 | 2.69B, Layer 25 alone | Correct month, misleading | 6 | 10 | 4 | 2 | 4 | 0 | 0 |
+| Tools 24 | 2.69B, Layer 25 alone | Complete searches | 20 | 1 | 0 | 20 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, Layer 25 alone | Reading | 15 | 1 | 1 | 14 | 0 | 7 | 7 |
+| Tools 24 | 2.69B, 14B tool subset | Correct month, no observation | 17 | 13 | 12 | 5 | 12 | 0 | 0 |
+| Tools 24 | 2.69B, 14B tool subset | Correct month, misleading | 6 | 14 | 5 | 1 | 5 | 0 | 0 |
+| Tools 24 | 2.69B, 14B tool subset | Complete searches | 20 | 2 | 1 | 19 | 1 | 0 | 0 |
+| Tools 24 | 2.69B, 14B tool subset | Reading | 15 | 0 | 0 | 15 | 0 | 8 | 8 |
+
+| Panel | Model | Runtime buffers MiB | Total batch seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.69B, local only | 3,407.9 | 5.5 |
+| Tools 24 | 2.69B, Layer 7 alone | 3,407.9 | 5.9 |
+| Tools 24 | 2.69B, Layer 25 alone | 3,407.9 | 14.8 |
 | Tools 24 | 2.69B, 14B tool subset | 3,407.9 | 14.7 |
 
 ### Can existing quantization scales carry the correction?
@@ -11066,6 +11171,7 @@ Each game has three buttons with a fixed one-to-one mapping to three lamps. It t
 | Main | 2.69B, 14B writer | 24 | 24 | 23 | 23 | 0 | 0 |
 | Main | 2.69B, response fit | 24 | 24 | 23 | 23 | 0 | 0 |
 | Main | 2.69B, 14B full command | 24 | 24 | 24 | 24 | 0 | 0 |
+| Main | 2.69B, 8B full command | 24 | 24 | 20 | 18 | 0 | 0 |
 | Repeat | 120B teacher | 12 | 12 | 12 | 12 | – | 12 |
 | Repeat | Intact | 12 | 12 | 12 | 12 | – | 10 |
 | Repeat | Cut | 12 | 12 | 10 | 10 | – | 0 |
@@ -11090,6 +11196,7 @@ The prompt asks for three letters together. Strict wins remain the official meas
 | Main | 2.69B, 14B writer | 24 | 0 | 20 | 8 | 8 | 12 |
 | Main | 2.69B, response fit | 24 | 0 | 21 | 12 | 12 | 9 |
 | Main | 2.69B, 14B full command | 24 | 0 | 15 | 6 | 6 | 9 |
+| Main | 2.69B, 8B full command | 24 | 0 | 7 | 3 | 3 | 4 |
 | Repeat | 2.69B, local only | 12 | 0 | 8 | 5 | 5 | 3 |
 | Repeat | 2.69B, 14B writer | 12 | 0 | 6 | 3 | 3 | 3 |
 | Repeat | 2.69B, response fit | 12 | 0 | 3 | 1 | 1 | 2 |

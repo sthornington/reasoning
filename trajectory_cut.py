@@ -96,14 +96,20 @@ FILES.update(
         f"track-{n}-{k}": f"{label}, {v}"
         for n, label in WIDTHS.items()
         for k, v in (
-            SCALES | WRITERS | RESPONSES | EIGHT | ANGLE | TRADE | MONTH | REQUEST
+            SCALES
+            | WRITERS
+            | RESPONSES
+            | EIGHT
+            | ANGLE
+            | TRADE
+            | MONTH
+            | REQUEST
+            | PROTECT
         ).items()
     }
 )
 FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in UNDO.items()})
-FILES.update(
-    {f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in (FINISH | PROTECT | WEB).items()}
-)
+FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in (FINISH | WEB).items()})
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
 
 
@@ -133,7 +139,7 @@ def receipt(k):
     if kind in PROTECT:
         import preserve_search
 
-        return preserve_search.marker(preserve_search.teacher_for(kind))
+        return preserve_search.marker(preserve_search.teacher_for(kind), n)
     if kind in FINISH:
         import request_stop
 

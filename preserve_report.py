@@ -36,24 +36,25 @@ def screen(data):
         )
 
 
-def outcomes(guide):
-    cfg, arms = s.inputs(guide)
-    doc = read(s.marker(guide))
-    models = s.verify(guide, doc, cfg, arms)
+def outcomes(guide, width=s.WIDTH):
+    base = s.f.z.w.pg.base(width)
+    cfg, arms = s.inputs(guide, width)
+    doc = read(s.marker(guide, width))
+    models = s.verify(guide, doc, cfg, arms, width)
     totals = [
-        row(guide, label, *group)
+        row(t.WIDTHS[width], guide, label, *group)
         for label, group in zip(
             ("Individual", "Combined"), screen(doc["data"]), strict=True
         )
     ]
     scores = []
     for ix, fold in enumerate(("Fit", "Check")):
-        initial = models[s.BASE]["physical"][ix]
+        initial = models[base]["physical"][ix]
         for k, model in models.items():
             r = model["physical"][ix]
             value, sets = p.metrics(r)
             losses = p.losses(initial, r)
-            changed = len(s.u.changes(models[s.BASE]["drop"], model["drop"]))
+            changed = len(s.u.changes(models[base]["drop"], model["drop"]))
             scores.append(
                 row(
                     guide,
@@ -106,17 +107,24 @@ def actions(keys):
 
 
 def report():
-    schedule = ["teacher", s.BASE]
-    selections = []
-    totals = []
-    checks = []
-    for g in s.ARMS:
-        schedule.append(s.f.keys(s.WIDTH, g)[0])
-        if s.marker(g).exists():
-            a, b = outcomes(g)
-            totals += a
-            checks += b
-            selections.extend(s.keys(g))
+    schedule = ["teacher"]
+    totals, checks, tasks, costs = [], [], [], []
+    for width in t.WIDTHS:
+        base = s.f.z.w.pg.base(width)
+        selections = []
+        for g in s.ARMS:
+            if s.marker(g, width).exists():
+                a, b = outcomes(g, width)
+                totals += a
+                checks += b
+                selections.extend(s.keys(g, width))
+        if selections:
+            schedule.extend(
+                (base, *(s.f.keys(width, g)[0] for g in s.ARMS), *selections)
+            )
+            b, c = ap.deployed.comparisons(base, [base, *selections])
+            tasks += b
+            costs += c
     if not totals:
         return []
     lines = [
@@ -124,8 +132,8 @@ def report():
         "",
         "The [selection procedure](ACTIVATIONS.md#can-a-subset-of-the-same-exchanges-preserve-earlier-reasoning) tests the groups from each full-command edit at their true reduced width. Better means lower training tool loss. Preserved requires retaining every original correct answer, two-sided preference and complete command. Rescue counts combinations that pass preservation despite a failing component. Break counts failing combinations whose members passed individually. Combinations overlap.",
         "",
-        "| Guide | Trials | Tested | Better | Preserved | Both | Rescue | Break |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
+        "| Width | Guide | Trials | Tested | Better | Preserved | Both | Rescue | Break |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
         *totals,
         "",
         "The protected file optimizes tool loss subject to preservation. The tool subset minimizes it at the same number of exchanges, or any count if the protected search keeps the original. The two choices may coincide. Exact requires every answer token including termination. A preference requires the correct token to beat its paired alternative on both questions. Lost always counts changes on the same examples against the local cut. Fit and check use different questions. Check also changes reasoning wording and difficulty.",
@@ -138,10 +146,9 @@ def report():
         "",
         "| Tokens | File | Web | Database | Answer | Invalid | Cutoff | Right | Done | Pairs /60 | Reading /24 |",
         "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-        *actions(schedule + selections),
+        *actions(schedule),
         "",
     ]
-    tasks, costs = ap.deployed.comparisons(s.BASE, [s.BASE, *selections])
     if tasks:
         lines += [
             "Autonomous successes and resources on the reloaded files. Gains and losses refer to changes on the reference successes since the original cut. All lost also counts losses on cases the reference missed.",

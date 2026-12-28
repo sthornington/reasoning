@@ -140,6 +140,53 @@ def retention(arms):
     return rows
 
 
+def common_pairs(local, first, second, reference):
+    kept = local & first & second
+    lost = local - first - second
+    gained = first & second - local
+    return [
+        len(local),
+        len(local & first),
+        len(local & second),
+        len(kept),
+        len(lost),
+        len(lost & reference),
+        len(gained),
+        len(gained & reference),
+    ]
+
+
+def retained_in_both(width):
+    import writer_unaided as ua
+
+    arms = [
+        f.z.w.pg.base(width),
+        f.keys(width, "14B")[0],
+        f.keys(width, "8B")[0],
+    ]
+    out = []
+    for label, bench in ua.PANELS.items():
+        if not all(bench.marker(k).exists() for k in arms):
+            continue
+        groups = [
+            ua.unpack(ua.summary(read(bench.marker(k)), bench.spec(k), label))
+            for k in arms
+        ]
+        ref = ua.unpack(ua.checked("teacher", label))
+        for task in ref:
+            if task == "Games":
+                continue
+            out.append(
+                row(
+                    f.t.WIDTHS[width],
+                    label.capitalize(),
+                    task,
+                    *common_pairs(*(g[task] for g in groups), ref[task]),
+                )
+            )
+    return out
+
+
 def report():
     sizes, search, scores, commands, work, cost = [], [], [], [], [], []
     finishes = []
@@ -270,6 +317,18 @@ def report():
             "| Tokens | Model | State | At least first | Done | Less than first | Done | Again | Verdict | Source | Other | Both /12 |",
             "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             *finishes,
+            "",
+        ]
+    shared = [line for width in f.t.WIDTHS for line in retained_in_both(width)]
+    if shared:
+        lines += [
+            "### Which reasoning pairs survived both edits?",
+            "",
+            "The two full-command files start at the same local cut. Count the original pairs retained under each source of supervision and their intersection. Lost twice counts original successes that both edits lost. Gained twice counts previously unsolved pairs that both edits solved. Reference columns count how many of each were also solved by the 120B reference.",
+            "",
+            "| Width | Panel | Skill | Local | Kept 14B | Kept 8B | Kept both | Lost twice | Reference | Gained twice | Reference |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *shared,
             "",
         ]
     offers, final, repeat = overlap.compare_searches(f, f.GUIDES, arguments=True)

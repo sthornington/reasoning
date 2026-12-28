@@ -24,7 +24,18 @@ def report():
             ("Layer 7", "Layer 25", "Both", "Interaction"), changes, strict=True
         ):
             effects.append(row(label, name, f"{a:+.3f}", f"{b:+.3f}", f"{a - b:+.3f}"))
-        for name, (a, b, c, d) in zip(("Local cut", "Layer 7"), paired, strict=True):
+        for name, (a, b, c, d), (start, end, moved) in zip(
+            ("Local cut", "Layer 7"),
+            paired,
+            ((w.s.BASE, w.LATE, "base-paired"), (w.EARLY, w.BOTH, "early-paired")),
+            strict=True,
+        ):
+            preserved = sum(
+                y > x and z - x >= 0.75 * (y - x)
+                for (x, _), (y, _), (z, _) in zip(
+                    panel[start], panel[end], panel[moved], strict=True
+                )
+            )
             probes.append(
                 row(
                     label,
@@ -34,6 +45,7 @@ def report():
                     f"{c:+.3f}",
                     f"{d:+.3f}",
                     "Yes" if a > 0 and b >= 0.75 * a else "No",
+                    preserved,
                 )
             )
     lines = [
@@ -51,10 +63,10 @@ def report():
         "|---|---|---:|---:|---:|",
         *effects,
         "",
-        "Transfer the last projection's change to the same question with the opposite evidence. Compare the mean shift and change in gap when that change comes from the actual input or the paired question. The last column tests whether the paired shift retains at least three quarters of a positive original mean shift.",
+        "Transfer the last projection's change to the same question with the opposite evidence. Compare the mean shift and change in gap when that change comes from the actual input or the paired question. Retained tests whether the paired shift retains at least three quarters of a positive original mean shift. The last column applies the same test to each prompt separately.",
         "",
-        "| Panel | Starting point | Actual mean | Paired mean | Actual gap change | Paired gap change | Retained |",
-        "|---|---|---:|---:|---:|---:|---|",
+        "| Panel | Starting point | Actual mean | Paired mean | Actual gap change | Paired gap change | Retained | Prompts /48 |",
+        "|---|---|---:|---:|---:|---:|---|---:|",
         *probes,
         "",
         "The exported weights act independently on the original catalog. No activations are supplied during generation. Pairs require both comparison directions.",

@@ -10,7 +10,7 @@ We can find layers that affect the same decision in two related students. A new 
 
 **We recovered some autonomous searches twice and lost reading ability twice.** Training the [whole command](INQUIRY.md#can-the-student-learn-an-entire-command-at-fixed-width) recovered three of the same 120B successes with both 14B and 8B reasoning supervision. The two files also lost four of the same reading successes. Both finished eight of 120 searches. Neither finished both comparison directions on any one search problem. The two sources of reasoning supervision share tool demonstrations and the same recipient.
 
-**The extra searches came with a reasoning cost.** On the [unaided test](INQUIRY.md#did-the-search-gain-preserve-unaided-reasoning) the 14B-guided student solved two more individual questions but lost thirteen of its original seventeen complete pairs. All thirteen lost pairs had complete replies.
+**The extra searches came with a reasoning cost.** On the [unaided test](INQUIRY.md#did-the-search-gain-preserve-unaided-reasoning) both edits lost thirteen of the original seventeen complete pairs. They kept entirely different sets of four.
 
 **A one-block follow-up improved searches twice.** We [repeated the selection procedure](INQUIRY.md#can-one-exchange-prevent-the-next-unnecessary-search) on those two files. It chose different layers. Searches rose from eight to fifteen with the 14B-guided file and from eight to nine with the 8B-guided file. Both edits lost correct opening requests. The first also lost all four reading successes on the independent catalog. Neither meets our preservation criteria.
 
@@ -518,8 +518,9 @@ The 14B-guided edit also changed which reading problems the deliberating student
 | 120B reference | 196 | 95 | 95 | 24 |
 | Local cut | 53 | 17 | 16 | 0 |
 | 14B full command | 55 | 13 | 13 | 0 |
+| 8B full command | 51 | 15 | 14 | 0 |
 
-Which pairs changed? Each cell counts problems according to how many of their two answers were correct [before and after editing](reports/cognition.md#did-the-edited-file-preserve-the-same-reasoning-pairs).
+Which pairs changed with 14B supervision? Each cell counts problems according to how many of their two answers were correct [before and after editing](reports/cognition.md#did-the-edited-file-preserve-the-same-reasoning-pairs).
 
 | Before editing | Neither after | One after | Both after |
 |---|---:|---:|---:|
@@ -527,7 +528,19 @@ Which pairs changed? Each cell counts problems according to how many of their tw
 | One | 2 | 15 | 2 |
 | Both | 3 | 10 | 4 |
 
-The edited student gained nine complete pairs. Of its original seventeen it kept four and lost thirteen, including twelve that the reference solved. None of those thirteen losses had a missing or unfinished reply. Five gave identical answers to both versions, while eight gave different answers and still failed. The student gained four balance pairs and lost one. It lost all four previously correct evidence pairs. Logic and riddles remained at zero. The comparison uses one reasoning teacher so far.
+The edited student gained nine complete pairs. Of its original seventeen it kept four and lost thirteen, including twelve that the reference solved. None of those thirteen losses had a missing or unfinished reply. Five gave identical answers to both versions, while eight gave different answers and still failed. The student gained four balance pairs and lost one.
+
+**The 8B-guided file also kept four of seventeen and lost thirteen, including twelve reference successes.** Two of its lost pairs had a missing or unfinished response. It gained eleven new pairs. Both files failed all logic and riddle pairs and all 24 games.
+
+| Original skill | Solved before | Retained with 14B | Retained with 8B | Same losses | Same new wins |
+|---|---:|---:|---:|---:|---:|
+| Balance | 2 | 1 | 0 | 1 | 0 |
+| Ordering | 1 | 0 | 0 | 1 | 1 |
+| Grid movement | 8 | 3 | 4 | 1 | 3 |
+| Corrected evidence | 4 | 0 | 0 | 4 | 0 |
+| Rule induction | 2 | 0 | 0 | 2 | 0 |
+
+The [paired comparison](reports/cognition.md#which-reasoning-pairs-survived-both-edits) found zero original pairs retained by both files. Nine were lost twice. Both edits solved the same four new pairs and the reference solved all four. The checkpoint, tool demonstrations and evaluation questions are shared. These counts describe two edits of one student.
 
 ## Can one exchange prevent the next unnecessary search?
 
@@ -594,6 +607,32 @@ We compared the protected selection with the best tool loss at the same number o
 | Tool loss, two exchanges | 7 | 0 | 3 | 11 | 0 | 2 |
 
 The [new reasoning check](reports/cognition.md#can-a-subset-of-the-same-exchanges-preserve-earlier-reasoning) used harder problems and different wording. Both two-exchange files kept the same seven answers, including just one complete pair. That leaves little evidence for a reasoning advantage. On the first catalog the protected model kept the same seventeen reading successes, while the tool-only choice lost six. Neither completed any of its 72 searches. On the independent catalog the protected choice kept six of the original eight reading successes. The other kept zero. They requested the web 27 and 118 times respectively on the 120 search tasks. All autonomous results here use 24 tokens per turn.
+
+## Which exchange made the student search so often?
+
+**The layer 25 exchange had the larger effect in every paired comparison.** This result concerns one particular group exchange in the final feed-forward layer of the 2.69B student. We tested the layer 7 exchange, the layer 25 exchange and both together. Both full-command files contain these two changes. The [prediction and test](ACTIVATIONS.md#do-two-shared-exchanges-teach-a-conditional-request) used two versions of each question. One supplies the wrong month's measurement, requiring a web request. The other supplies the right one, requiring an answer.
+
+| Wording | Change | Push to search with wrong month | Push to search with right month | Difference |
+|---|---|---:|---:|---:|
+| Original | Layer 7 | +0.377 | +0.094 | +0.283 |
+| Original | Layer 25 | +2.203 | +2.004 | +0.199 |
+| Reworded, cards reversed | Layer 7 | −0.249 | −0.293 | +0.044 |
+| Reworded, cards reversed | Layer 25 | +2.141 | +1.842 | +0.299 |
+
+Values measure changes in log odds for beginning a web request relative to answering or requesting the database. The difference measures sensitivity to the evidence. Layer 25 pushed toward the web even when there was nothing left to look up. The same twelve exhibits recur under both wordings.
+
+**We could move most of this effect between opposing evidence states.** We recorded the change in the last projection's output at the final prompt token, then applied it to the paired question. We did this with and without the earlier layer 7 edit. The [four comparisons](reports/cognition.md#do-two-shared-exchanges-teach-a-conditional-request) retained 99.2% to 99.9% of the original mean push toward searching. All 48 prompts in each comparison retained at least 75%. This supports a shared tendency to search. The smaller evidence-sensitive part still needs explanation.
+
+**With the exported file, layer 25 alone led to 99 additional web openings and zero additional completed searches.** All four files used 24 tokens per turn and the same tools. On 72 questions the database was the necessary first step. None of the files issued a database request first.
+
+| Independent catalog | Web openings /120 | Correct requests /120 | Completed searches /120 | Unnecessary web calls on reading /24 | Reading solved /24 |
+|---|---:|---:|---:|---:|---:|
+| Local cut | 11 | 1 | 1 | 3 | 8 |
+| Layer 7 | 21 | 2 | 1 | 3 | 8 |
+| Layer 25 | 110 | 23 | 1 | 19 | 1 |
+| Both | 118 | 27 | 2 | 19 | 0 |
+
+The layer 7 file gained one reading success and lost one. The layer 25 file lost seven. On the separate first catalog, reading scored 17, 17, 10 and 11 in the same row order. The activation test measured the first token in the reconstructed network. The exported file used a different inference engine, so the exact counts can differ.
 
 ## Did removing the shared action bias help?
 

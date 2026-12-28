@@ -7,6 +7,14 @@ import argument_switch as s
 
 
 class Switch(unittest.TestCase):
+    def test_equal_totals_can_keep_disjoint_successes(self):
+        from argument_progress import common_pairs
+
+        self.assertEqual(
+            common_pairs({1, 2, 3}, {1, 4}, {2, 4}, {1, 2, 4}),
+            [3, 1, 1, 0, 1, 0, 1, 1],
+        )
+
     def test_reasoning_pair_losses(self):
         from argument_progress import changes, classify
 

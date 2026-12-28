@@ -106,15 +106,25 @@ class Constraints(unittest.TestCase):
         jobs = list(campaign.plan())
         pos = {j.key: i for i, j in enumerate(jobs)}
         self.assertEqual(len(pos), len(jobs))
-        for guide in s.ARMS:
-            self.assertLess(pos[f"argument-24-{guide}"], pos[s.job(guide).key])
-            for model in s.keys(guide):
-                self.assertEqual(s.t.receipt(model), s.marker(guide))
-                for task in (
-                    "state-tool-direct",
-                    "independent-direct",
-                    "independent-deliberating",
-                    "layer-reserve",
-                    "work-repeat",
-                ):
-                    self.assertLess(pos[s.job(guide).key], pos[task + "-" + model])
+        for n in s.t.WIDTHS:
+            for guide in s.ARMS:
+                task = s.job(guide, n)
+                self.assertLess(pos[f"argument-{n}-{guide}"], pos[task.key])
+                for model in s.keys(guide, n):
+                    self.assertEqual(s.t.receipt(model), task.marker)
+                    for kind in (
+                        "state-tool-direct",
+                        "independent-direct",
+                        "independent-deliberating",
+                        "layer-reserve",
+                        "work-repeat",
+                    ):
+                        self.assertLess(pos[task.key], pos[kind + "-" + model])
+
+    def test_replays_fewer_than_five_candidates(self):
+        for n in range(6):
+            pool = list(range(n))
+            data = s.search(pool, lambda ids: score(1 / (1 + len(ids))))
+            self.assertEqual(len(data["options"]), 2**n - 1)
+            for result in s.replay(data, pool):
+                self.assertEqual(result["indices"], pool)
