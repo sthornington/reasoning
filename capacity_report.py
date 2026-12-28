@@ -194,7 +194,7 @@ def interactions():
 
 def reasoning():
     rows, compared, detail = [], [], []
-    for panel, bench in rec.ua.PANELS.items():
+    for panel, bench in {**rec.ua.PANELS, "fresh": c.fresh}.items():
         if not any(c.marker(k, panel).exists() for k in m.ALL):
             continue
         results = {
@@ -247,7 +247,7 @@ def reasoning():
     return [
         "### Did the smaller physical files retain reasoning and games?",
         "",
-        "Main tests 112 question pairs and 24 games. Repeat tests 56 pairs and 12 games. These development tests give both systems 768 tokens per question or turn. Kept counts solved teacher pairs with both answers correct. Retained wins count the teacher's games won by this deployment. Tokens cover questions. Batched time includes games and excludes model loading. Buffers are server allocations.",
+        "The development panels are Main with 112 question pairs and 24 games and Repeat with 56 pairs and 12 games. Fresh has 56 further pairs and 12 games held out from selection. Every model gets 768 tokens per question or turn. Kept counts solved teacher pairs with both answers correct. Retained wins count the teacher's games won by this deployment. Tokens cover questions. Batched time includes games and excludes model loading. Buffers are server allocations.",
         "",
         "| Panel | File | Pairs | Kept | Lost | Wins | Retained wins | Tokens | Seconds | MiB |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",

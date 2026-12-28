@@ -74,3 +74,18 @@ class ChannelInteractions(unittest.TestCase):
                 self.assertIn(j.DONE, job.requires)
                 if mode != "direct":
                     self.assertIn(job.marker.with_name("direct.json"), job.requires)
+
+    def test_frozen_panel_shares_the_teacher_and_no_training_labels(self):
+        jobs = list(campaign.plan())
+        teacher = live.fresh.marker("teacher")
+        markers = [job.marker for job in jobs]
+        trials = list(live.jobs("fresh", j.m.ALL))
+        self.assertEqual(len(trials), 9)
+        self.assertEqual(markers.count(teacher), 1)
+        self.assertNotIn(teacher, j.job().requires)
+        for task in trials:
+            self.assertIn(teacher, task.requires)
+            self.assertIn(live.fresh.INPUTS, task.requires)
+            self.assertNotIn(live.repeat.INPUTS, task.requires)
+            self.assertLess(markers.index(teacher), jobs.index(task))
+            self.assertEqual(jobs.count(task), 1)

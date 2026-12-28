@@ -1222,6 +1222,7 @@ def order_followups(early_layouts, trimmed):
                                             yield capacity_mix.job()
                                             yield from capacity_live.jobs("direct")
                                     yield from choices[1:]
+                                    replication = list(fresh_rank.jobs())
                                     for changed in rule_switch.BLEND:
                                         yield rule_switch.trial(changed)
                                         if changed == rule_blend.AVG:
@@ -1236,6 +1237,10 @@ def order_followups(early_layouts, trimmed):
                                             )
                                             yield from capacity_live.jobs(
                                                 "repeat", capacity_mix.UNIFORM
+                                            )
+                                            yield from replication[:3]
+                                            yield from capacity_live.jobs(
+                                                "fresh", capacity_mix.UNIFORM
                                             )
                                     yield from capacity_live.jobs("repeat")
                                     yield from layer_reserve.jobs(early_rules[3:])
@@ -1271,8 +1276,9 @@ def order_followups(early_layouts, trimmed):
                             # Score frozen, unused instances before further searches.
                             # Run the primary contrast first and interleave secondary
                             # controls with the two other channel rankings.
-                            replication = list(fresh_rank.jobs())
-                            yield from replication[:5]
+                            yield from replication[3:5]
+                            for group in (capacity_mix.FILES, capacity_mix.RAW):
+                                yield from capacity_live.jobs("fresh", group)
                             yield from capacity_live.jobs(
                                 "deliberating", capacity_mix.ALL
                             )

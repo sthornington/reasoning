@@ -5,6 +5,7 @@ import asyncio
 import math
 
 import capacity_mix as m
+import fresh_rank as fresh
 import gate_trial as g
 import work_repeat as repeat
 from inquiry import write
@@ -14,7 +15,7 @@ from width_study import read
 z = repeat.z
 live = z.live
 TOOLS = g.t.MODE
-PANELS = (*TOOLS, "main", "repeat")
+PANELS = (*TOOLS, "main", "repeat", "fresh")
 
 
 def marker(k, task):
@@ -54,13 +55,14 @@ def config(k, task):
             "second": g.inputs(cat),
         }
     cfg = live.spec(z.t.BASE, z.MODE)
-    if task == "repeat":
-        qs, games = repeat.panel()
+    if task in ("repeat", "fresh"):
+        bench = fresh if task == "fresh" else repeat
+        qs, games = bench.panel()
         cfg.update(
             cases=digest(qs),
             layouts=digest((live.GAME, games)),
-            inputs=repeat.PINNED,
-            seed=repeat.SEED,
+            inputs=bench.PINNED,
+            seed=bench.SEED,
         )
     return {**cfg, **model}
 
@@ -122,7 +124,11 @@ def checked(k, task):
 
     if task == "repeat":
         repeat.cached()
-    result = rec.ua.summary(doc, cfg, task)
+    if task == "fresh":
+        fresh.validate(read(fresh.INPUTS))
+        result = repeat.summary(doc, cfg, tasks=fresh.panel())
+    else:
+        result = rec.ua.summary(doc, cfg, task)
     if not all(math.isfinite(v) and v > 0 for v in doc["buffers"].values()):
         raise ValueError("Invalid memory costs")
     return result, doc
@@ -141,14 +147,17 @@ def run(k, task):
     if task in TOOLS:
         tools(k, task, cfg)
     else:
+        inputs = None
+        if task == "fresh":
+            inputs = (*fresh.panel(), fresh.validate(read(fresh.INPUTS)))
+        elif task == "repeat":
+            inputs = (*repeat.panel(), repeat.cached())
         live.run_plan(
             file,
             cfg,
             model_path=m.path(k),
             executable=m.runtime.SERVER,
-            panel_inputs=(*repeat.panel(), repeat.cached())
-            if task == "repeat"
-            else None,
+            panel_inputs=inputs,
         )
     verify()
     scores, _ = checked(k, task)
@@ -186,6 +195,8 @@ def jobs(task, files=m.FILES):
             )
         elif task == "main":
             deps.extend([live.INPUTS, z.marker("teacher")])
+        elif task == "fresh":
+            deps.extend([fresh.INPUTS, fresh.marker("teacher")])
         else:
             deps.extend([repeat.INPUTS, repeat.marker("teacher")])
         if task != "direct":
