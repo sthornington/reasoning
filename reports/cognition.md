@@ -9466,6 +9466,8 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 8B response fit | – | – | – | – | – | – | 1 | 1 | 9 |
 | 2.69B, 8B suppress response | – | – | – | – | – | – | 1 | 1 | 7 |
 | 2.69B, 8B reverse response | – | – | – | – | – | – | 2 | 2 | 9 |
+| 2.69B, 14B block gradient | – | – | – | – | – | – | 16 | 0 | 0 |
+| 2.69B, 14B block control | – | – | – | – | – | – | 4 | 0 | 4 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -9475,6 +9477,97 @@ For each panel consider only the pairs and games solved by the 120B teacher. Com
 | Main | 2.69B | 2.69B, rotated error | 10 | 6 | +4 | -3 to +11 | 1 | 0 |
 | Main | 2.69B | Cut | 6 | 6 | +0 | -6 to +6 | 1 | 0 |
 | Main | 2.69B | Intact | 3 | 48 | -45 | -53 to -37 | 0 | 19 |
+
+### Can measured block exchanges transfer a teacher's decisions at fixed width?
+
+We [swap blocks](ACTIVATIONS.md#can-measured-block-exchanges-transfer-a-teachers-decisions-at-fixed-width) to reduce next-token divergence from the named training teacher. Local is the starting physical cut. Gradient follows the loss derivatives. Control chooses random blocks in the same layers. Net counts new blocks in the final file. We test masks in the wide network and then reload the packed slices. Lower scores mean closer predictions. Work, answer and tool columns break down the reloaded check score.
+
+| Width | Teacher | Method | Net | Fit masked | Fit file | Check masked | Check file | Work | Answer | Tool |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | Local | 0 | 1.15755 | 1.15755 | 0.99149 | 0.99149 | 0.25572 | 1.42091 | 1.26379 |
+| 2.69B | 14B | Gradient | 9 | 0.68588 | 0.68588 | 0.59286 | 0.59286 | 0.16544 | 0.84007 | 0.75305 |
+| 2.69B | 14B | Control | 13 | 0.75826 | 0.75826 | 0.85382 | 0.85382 | 0.20942 | 1.70510 | 0.66992 |
+| 2.69B | 8B | Local | 0 | 4.32436 | 4.32436 | 4.09256 | 4.09256 | 0.92392 | 1.42791 | 9.27771 |
+| 2.69B | 8B | Gradient | 23 | 1.12930 | 1.12930 | 1.17137 | 1.17137 | 0.17419 | 1.51722 | 1.75033 |
+| 2.69B | 8B | Control | 13 | 3.54786 | 3.54786 | 3.35086 | 3.35086 | 0.80574 | 1.65182 | 7.12345 |
+
+The check positions were withheld from choosing exchanges. They had already informed the local cut. Positive gains favor the gradient file. Descriptive 95% intervals resample reasoning pairs within skill and difficulty and whole tool exhibits. The same selection is used for both compared files.
+
+| Width | Teacher | Compared with | Check gain | 95% interval |
+|---|---|---|---:|---:|
+| 2.69B | 14B | Local | +0.39862 | +0.27773 to +0.52016 |
+| 2.69B | 14B | Control | +0.26096 | +0.14203 to +0.37694 |
+| 2.69B | 8B | Local | +2.92119 | +2.77893 to +3.05117 |
+| 2.69B | 8B | Control | +2.17950 | +2.06740 to +2.28895 |
+
+Each round considers three sizes. Predicted reductions use the derivative at the start of the round. Measured reductions use complete new forward passes on the same 100 positions. Zero in the last column means every exchange was rejected.
+
+| Width | Teacher | Round | Method | Before | Predict 1 | Predict 4 | Predict 8 | Actual 1 | Actual 4 | Actual 8 | Accepted |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | 1 | Gradient | 1.15755 | +0.30835 | +1.06367 | +1.85115 | +0.14533 | +0.27106 | +0.45883 | 8 |
+| 2.69B | 14B | 1 | Control | 1.15755 | – | – | – | +0.15923 | -0.01479 | +0.27060 | 8 |
+| 2.69B | 14B | 2 | Gradient | 0.69872 | +0.26074 | +0.81385 | +1.30780 | -0.70920 | -1.01896 | -2.27205 | 0 |
+| 2.69B | 14B | 2 | Control | 0.88695 | – | – | – | +0.07456 | -0.15508 | -0.00769 | 1 |
+| 2.69B | 14B | 3 | Gradient | 0.69872 | +0.10122 | +0.38988 | +0.72560 | +0.01284 | -0.05172 | -0.01063 | 1 |
+| 2.69B | 14B | 3 | Control | 0.81239 | – | – | – | -0.04733 | +0.05413 | -0.00517 | 4 |
+| 2.69B | 14B | 4 | Gradient | 0.68588 | +0.28919 | +0.86347 | +1.33359 | -0.71919 | -1.00749 | -2.16279 | 0 |
+| 2.69B | 14B | 4 | Control | 0.75826 | – | – | – | -1.07632 | -1.19786 | -1.47020 | 0 |
+| 2.69B | 8B | 1 | Gradient | 4.32436 | +0.51525 | +1.24653 | +2.02271 | +0.48237 | +0.60950 | +1.20834 | 8 |
+| 2.69B | 8B | 1 | Control | 4.32436 | – | – | – | +0.28175 | -0.80006 | -0.89074 | 1 |
+| 2.69B | 8B | 2 | Gradient | 3.11602 | +0.71516 | +1.33592 | +2.11576 | +0.18932 | +0.61701 | +1.12728 | 8 |
+| 2.69B | 8B | 2 | Control | 4.04261 | – | – | – | +0.06177 | +0.22991 | +0.29944 | 8 |
+| 2.69B | 8B | 3 | Gradient | 1.98875 | +0.34726 | +1.02927 | +1.80868 | -0.22756 | +0.02615 | +0.42547 | 8 |
+| 2.69B | 8B | 3 | Control | 3.74318 | – | – | – | +0.06023 | +0.19532 | +0.11175 | 4 |
+| 2.69B | 8B | 4 | Gradient | 1.56327 | +2.23788 | +3.13931 | +4.02747 | +0.43397 | +0.32820 | +0.38075 | 1 |
+| 2.69B | 8B | 4 | Control | 3.54786 | – | – | – | -1.32770 | -1.13257 | -1.28871 | 0 |
+
+We measured the actual model file with no adapter. Memory sums runtime buffers. Seconds cover batched generation including interactive play on the reasoning panels.
+
+| Width | Training teacher | Panel | File | Bytes | MiB | Seconds |
+|---|---|---|---|---:|---:|---:|
+| 2.69B | 14B | Tools 24 | 2.69B, local only | 1,572,387,744 | 3,407.9 | 5.5 |
+| 2.69B | 14B | Tools 24 | 2.69B, 14B block gradient | 1,572,387,744 | 3,407.9 | 15.0 |
+| 2.69B | 14B | Tools 24 | 2.69B, 14B block control | 1,572,387,744 | 3,407.9 | 8.2 |
+
+Here the reference is the 120B teacher. Student counts all successes by the gradient file. Kept and missed partition the reference successes. Gained and lost compare the same reference successes with the indicated control.
+
+| Width | Training teacher | Panel | Compared with | Task | Reference | Student | Kept | Missed | Gained | Lost |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | Tools 24 | 2.69B, local only | minimal | 20 | 0 | 0 | 20 | 0 | 0 |
+| 2.69B | 14B | Tools 24 | 2.69B, 14B block control | minimal | 20 | 0 | 0 | 20 | 0 | 0 |
+| 2.69B | 14B | Tools 24 | 2.69B, local only | reading | 15 | 0 | 0 | 15 | 0 | 8 |
+| 2.69B | 14B | Tools 24 | 2.69B, 14B block control | reading | 15 | 0 | 0 | 15 | 0 | 4 |
+| 2.69B | 14B | Tools 24 | 2.69B, local only | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
+| 2.69B | 14B | Tools 24 | 2.69B, 14B block control | pairs | 5 | 0 | 0 | 5 | 0 | 0 |
+
+### Do two training teachers select the same individual blocks?
+
+The [first eight exchanges](ACTIVATIONS.md#do-two-training-teachers-select-the-same-individual-blocks) were proposed at the identical binary mask using 14B or 8B supervision. A full match requires the same layer and the same two blocks. The expected count assumes independent uniform block choices conditional on the overlapping layers.
+
+| Width | Shared layers | Same removal | Same restoration | Full match | Expected |
+|---|---:|---:|---:|---:|---:|
+| 2.69B | 3 | 1 | 3 | 1 | 0.016 |
+
+We trace the net blocks in the exported gradient files relative to the same local cut. Conditional expectations fix how many blocks were exchanged at each layer and sample the available blocks independently. These describe overlap and do not measure reasoning.
+
+| Width | Net 14B | Net 8B | Shared removals | Expected | Shared restorations | Expected |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 9 | 23 | 1 | 0.33 | 3 | 1.00 |
+
+### Which accepted exchange caused the unconditional web request?
+
+Each deployed model gets 24 tokens per turn. Answer and web count the first action. Premature counts a web request where the model should first ask the fact database or answer from the supplied evidence. Correct web requires both a need for the measurement now and a request for the right month. Repeated counts a second request for the identical month. Third web is an attempted call after the two lookups are spent. Search and reading count completed minimal tasks.
+
+| Teacher | Catalog | File | Cases | Answer | Web | Premature | Correct web | Repeated | Third web | Search | Reading |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14B | First | 2.69B, local only | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 17 |
+| 14B | First | 2.69B, 14B block gradient | 96 | 0 | 96 | 96 | 0 | 96 | 84 | 0 | 0 |
+| 14B | First | 2.69B, 14B block control | 96 | 95 | 1 | 1 | 0 | 1 | 1 | 0 | 16 |
+| 14B | Independent | 2.69B, local only | 144 | 130 | 14 | 10 | 1 | 11 | 11 | 1 | 8 |
+| 14B | Independent | 2.69B, 14B block gradient | 144 | 0 | 144 | 96 | 16 | 144 | 141 | 0 | 0 |
+| 14B | Independent | 2.69B, 14B block control | 144 | 87 | 53 | 39 | 4 | 38 | 35 | 0 | 4 |
+| 8B | First | 2.69B, local only | 96 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 17 |
+| 8B | First | 2.69B, 8B block gradient | 96 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 
 ### Can existing quantization scales carry the correction?
 

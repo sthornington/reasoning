@@ -12,6 +12,8 @@ We can find layers that affect the same decision in two related students. A new 
 
 **A repeatable failure on new questions.** On [64 new pairs](INQUIRY.md#what-did-the-64-new-pairs-show), the student trained to follow a teacher's response changed its predictions more strongly than the student trained to do the opposite. It changed them in nearly the same direction. The extra movement increased total error with both teachers. For future fits we will measure direction, size and successful decisions separately.
 
+**A repeatable way to choose individual blocks.** [Testing block exchanges in the actual recipient](INQUIRY.md#can-a-compressed-student-choose-better-blocks-for-itself) reduced divergence from the training teacher by 40.2% with 14B supervision and 71.4% with 8B supervision. Both beat a control that tried random exchanges in the same layers. Neither file completed a search under the short budget. We are tracing how the model can improve this score while losing the decision to use evidence.
+
 **Which weights caused the tool failures?** We [separated losing adapter inputs from changing the main network](INQUIRY.md#which-weights-account-for-the-lost-searches). On the independent catalog, 32 of the 34 lost searches still worked when only the adapter inputs were removed. [Exchanging nine blocks](INQUIRY.md#did-the-larger-student-choose-the-right-nine-blocks) recovered five of those 32. The larger student's selection tied a random control on total searches and failed the reverse test.
 
 **The first improvement on complete answers failed to repeat.** The [14B response edit](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) raised retention of the 120B reference's solutions from 16 to 26 of 95 on the first panel. On [different questions](INQUIRY.md#did-the-reasoning-gain-survive-a-repeat) retention fell from eight to five of 48. Both files won zero games on both panels. We cannot recommend the edit for deployment. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests the same procedure on the same students.
@@ -351,6 +353,42 @@ The random substitution damaged eight searches previously correct in both networ
 **What would count as progress?** The queued tests repeat the exchange with the stronger 768-token reference. We will also [run the selected and depth-matched files without the adapter](ACTIVATIONS.md#does-restoring-nine-blocks-preserve-unaided-reasoning) and count any lost reasoning pairs and games. No bytes were saved by the exchange.
 
 **The next search uses the actual recipient.** We [measure how much a particular block matters for the teacher's predictions](ACTIVATIONS.md#can-measured-block-exchanges-transfer-a-teachers-decisions-at-fixed-width) with the rest of the compressed model in place. Each round proposes specific channels to put back and others to take out. Only a measured improvement on the training examples can advance. The matched control chooses blocks at random in exactly the same layers and has the same number of attempts.
+
+## Can a compressed student choose better blocks for itself?
+
+**The search found a much closer match to the teacher's predictions. The first deployment lost every reading success.** We took the 2.69B model and let the loss against a larger teacher guide which groups of 256 channels to exchange. We tested each proposed set with the model running and rejected any set that failed to improve the fitting score. A control tried the same numbers of exchanges in the same layers with random block choices.
+
+At each step we varied the contribution of each block to see how it affected predictions at the end of the model. The resulting gradient predicts the effect of a tiny change. It can be misleading when a block disappears entirely. For example, the second round with 14B supervision predicted that exchanging eight blocks would reduce divergence by 1.308. Trying it increased divergence by 2.272. The measured test rejected the proposal.
+
+**On the 100 check positions**, the [reloaded file](reports/cognition.md#can-measured-block-exchanges-transfer-a-teachers-decisions-at-fixed-width) reduced next-token divergence from the 14B teacher by 40.2% relative to the local cut. The check positions were withheld from this search. They had already been used to choose the original cut. Smaller scores mean closer predictions.
+
+| File | Blocks changed | Work starts | Answer decisions | Tool decisions | Overall |
+|---|---:|---:|---:|---:|---:|
+| Local cut | 0 | 0.2557 | 1.4209 | 1.2638 | 0.9915 |
+| 14B gradient | 9 | 0.1654 | 0.8401 | 0.7531 | 0.5929 |
+| Matched control | 13 | 0.2094 | 1.7051 | 0.6699 | 0.8538 |
+
+Compared with the original cut, the gradient file improved all 32 work starts and 27 of 32 answer decisions. Compared with the control, its average improvement across all 100 positions was 0.2610, with a descriptive 95% interval of 0.1420 to 0.3769. The control did better on average at tool positions.
+
+**The deployed model got stuck searching.** Across the two catalogs with 24 tokens per turn, the edited file made a web request first on all 240 cases. It repeated the identical request on all 240, then tried a third request on 225. It answered none of the 48 reading cases correctly. The original file read 25 correctly. On the independent catalog the number of correct first requests increased from one to 16, while completed searches fell from one to zero. [Counting repeated calls](reports/cognition.md#which-accepted-exchange-caused-the-unconditional-web-request) exposes the failure.
+
+All three files have 2,692,905,984 parameters, occupy 1,572,387,744 bytes and used 3,407.9 MiB of runtime buffers. The extra requests raised batched inference time on the independent catalog from 5.5 to 15.0 seconds. No adapter was loaded. We are [isolating each exchange](ACTIVATIONS.md#which-accepted-exchange-caused-the-unconditional-web-request) to determine whether a small rollback can preserve the gain on internal predictions while restoring the decision to read.
+
+## Did another teacher select the same blocks?
+
+**The procedure transferred more reliably than the specific choices.** From the same starting 2.69B model, the 8B teacher led to 23 net exchanges. The 14B teacher led to nine. Of the eight initial proposals from each, three involved the same layers. All three restored the same blocks. Only one removed the same block as well. It exchanged block 7 for block 23 in layer 8, counting from zero.
+
+The final files had one removal and three restorations in common. Independent uniform selections with the same counts of exchanges per layer would average [0.33 shared removals and one shared restoration](reports/cognition.md#do-two-training-teachers-select-the-same-individual-blocks). This supports looking for common mechanisms in the starting model. The comparison uses only one starting model.
+
+| File compared with the 8B teacher | Work starts | Answer decisions | Tool decisions | Overall |
+|---|---:|---:|---:|---:|
+| Local cut | 0.9239 | 1.4279 | 9.2777 | 4.0926 |
+| 8B gradient | 0.1742 | 1.5172 | 1.7503 | 1.1714 |
+| Matched control | 0.8057 | 1.6518 | 7.1235 | 3.3509 |
+
+The 71.4% reduction in overall divergence hides a small increase at answer decisions. Each teacher supplies a different target distribution. Only comparisons within each table measure progress toward that teacher.
+
+**The two failures looked different.** The 8B-guided file completed zero searches. Of its 240 first actions, 126 failed the parser and 113 reached the token limit. Only one was a completed answer. The 14B-guided file instead repeated the same request on every case. We will [test the native training teachers on these tools](ACTIVATIONS.md#can-the-training-teachers-issue-valid-actions-at-the-short-budget) to check which failures are already present before the transfer.
 
 ## Can we reuse the larger student's layer numbers?
 
