@@ -311,7 +311,7 @@ We reconstructed all 236 tensors in each file from their common parent and verif
 
 ## Did the larger student choose the right nine blocks?
 
-**The selection helped in one direction and failed our reverse test.** We used the 3.22B student's sensitivity to evidence order to pick four layers. We exchanged the feed-forward channels that differed at those layers between two 2.69B networks. The same adapter was restricted to the shared channels throughout. Each choice exchanges exactly nine blocks out of 624 at fixed model size.
+**The selection failed our bidirectional test on both catalogs.** We used the 3.22B student's sensitivity to evidence order to pick four layers. We exchanged the feed-forward channels that differed at those layers between two 2.69B networks. The same adapter was restricted to the shared channels throughout. Each choice exchanges exactly nine blocks out of 624 at fixed model size.
 
 The newer network solved 19 searches. The earlier one solved 50, including 32 that the newer one missed. We counted which of those 32 came back after restoring the selected blocks to the newer network. We also started with the earlier network and counted which of the same 32 disappeared after the opposite exchange. The [prediction](ACTIVATIONS.md#can-four-layers-from-the-larger-student-predict-which-blocks-to-restore) required more recoveries and more disappearances than every control.
 
@@ -324,7 +324,18 @@ The newer network solved 19 searches. The earlier one solved 50, including 32 th
 
 The random substitution damaged eight searches previously correct in both networks when we applied it to the earlier model. The larger student's choice damaged none of those shared successes in either direction. That is worth checking on other tasks. It was a secondary observation on one catalog with one random draw. The [full measurements](reports/cognition.md#can-four-layers-from-the-larger-student-predict-which-blocks-to-restore) separate each direction and record memory and time.
 
-**What would count as progress?** The queued tests repeat the exchange on the first catalog and with the stronger 768-token reference. We will also [run the selected and depth-matched files without the adapter](ACTIVATIONS.md#does-restoring-nine-blocks-preserve-unaided-reasoning) and count any lost reasoning pairs and games. No bytes were saved by the exchange.
+**The first catalog gave a different ranking.** The earlier network solved 21 searches, the newer one three. They shared one success. The selected layers recovered just one of the 20 lost searches and cost two other successes relative to the newer network. The random control gained ten overall. Both catalogs were used for development and both tests gave 24 tokens per turn.
+
+| Selection | Searches after restoring /72 | Recovered /20 | Disappeared /20 | Teacher kept /27 after restoring |
+|---|---:|---:|---:|---:|
+| Larger student | 2 | 1 | 4 | 1 |
+| Similar depth | 5 | 2 | 4 | 1 |
+| Least sensitive | 8 | 2 | 2 | 1 |
+| Random | 13 | 8 | 7 | 8 |
+
+**What would count as progress?** The queued tests repeat the exchange with the stronger 768-token reference. We will also [run the selected and depth-matched files without the adapter](ACTIVATIONS.md#does-restoring-nine-blocks-preserve-unaided-reasoning) and count any lost reasoning pairs and games. No bytes were saved by the exchange.
+
+**The next search uses the actual recipient.** We [measure how much a particular block matters for the teacher's predictions](ACTIVATIONS.md#can-measured-block-exchanges-transfer-a-teachers-decisions-at-fixed-width) with the rest of the compressed model in place. Each round proposes specific channels to put back and others to take out. Only a measured improvement on the training examples can advance. The matched control chooses blocks at random in exactly the same layers and has the same number of attempts.
 
 ## Can we reuse the larger student's layer numbers?
 

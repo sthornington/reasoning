@@ -9876,6 +9876,7 @@ The first four conditions use the original 2.69B model. The new cut uses its own
 | 2.69B | First | 24 | Original | 24 | 18 | 9 | 6 | 5 | 37 | 3,411.5 | 9.5 |
 | 2.69B | First | 24 | Missing channels | 21 | 16 | 11 | 6 | 9 | 33 | 3,411.5 | 9.4 |
 | 2.69B | First | 24 | Norm control | 21 | 16 | 11 | 6 | 8 | 32 | 3,411.5 | 9.3 |
+| 2.69B | First | 24 | Random control | 22 | 17 | 10 | 6 | 10 | 33 | 3,411.5 | 9.1 |
 | 2.69B | First | 24 | New cut | 3 | 0 | 27 | 0 | 17 | 4 | 3,411.5 | 6.3 |
 
 Follow each originally correct search through the missing-channel mask and then the new cut. Early losses already fail with the mask. Later losses survive the mask and fail on the new cut. Recovered counts temporary losses restored on the new cut. New successes are divided by when they first appeared. Different orders of intervention can give different attributions.
@@ -9910,6 +9911,16 @@ Strict counts complete searches. Kept and missed partition 120B successes with t
 | Independent | 24 | Depth replaced | 45 | 18 | 2 | 12 | 13 | 58 | 3,411.5 | 12.5 |
 | Independent | 24 | Quiet replaced | 35 | 15 | 5 | 11 | 14 | 49 | 3,411.5 | 12.2 |
 | Independent | 24 | Random replaced | 34 | 11 | 9 | 11 | 11 | 44 | 3,411.5 | 12.1 |
+| First | 24 | Earlier | 21 | 16 | 11 | 6 | 9 | 33 | 3,411.5 | 9.4 |
+| First | 24 | Newer | 3 | 0 | 27 | 0 | 17 | 4 | 3,411.5 | 6.3 |
+| First | 24 | Larger student restored | 2 | 1 | 26 | 0 | 17 | 3 | 3,411.5 | 6.4 |
+| First | 24 | Depth restored | 5 | 1 | 26 | 0 | 17 | 6 | 3,411.5 | 6.9 |
+| First | 24 | Quiet restored | 8 | 1 | 26 | 0 | 13 | 10 | 3,411.5 | 7.1 |
+| First | 24 | Random restored | 13 | 8 | 19 | 0 | 11 | 21 | 3,411.5 | 9.2 |
+| First | 24 | Larger student replaced | 22 | 18 | 9 | 5 | 4 | 34 | 3,411.5 | 10.1 |
+| First | 24 | Depth replaced | 20 | 15 | 12 | 6 | 8 | 34 | 3,411.5 | 9.4 |
+| First | 24 | Quiet replaced | 23 | 14 | 13 | 5 | 2 | 31 | 3,411.5 | 9.3 |
+| First | 24 | Random replaced | 27 | 12 | 15 | 8 | 4 | 29 | 3,411.5 | 8.4 |
 
 Lost counts searches solved only by the earlier endpoint out of the two. We count how many return when restoring the four layers and how many disappear when replacing them in the earlier endpoint. Shared losses count previously correct searches at both endpoints that fail in each mixture. Interaction is the sum of endpoint scores less the sum of mixture scores.
 
@@ -9919,6 +9930,10 @@ Lost counts searches solved only by the earlier endpoint out of the two. We coun
 | Independent | 24 | Depth | 32 | 2 | 6 | 2 | 0 | 6 |
 | Independent | 24 | Quiet | 32 | 2 | 12 | 6 | 6 | 16 |
 | Independent | 24 | Random | 32 | 4 | 15 | 1 | 8 | 11 |
+| First | 24 | Larger student | 20 | 1 | 4 | 1 | 0 | 0 |
+| First | 24 | Depth | 20 | 2 | 4 | 0 | 0 | -1 |
+| First | 24 | Quiet | 20 | 2 | 2 | 0 | 0 | -7 |
+| First | 24 | Random | 20 | 8 | 7 | 0 | 0 | -16 |
 
 ### Does the prompt change which removal works best?
 
