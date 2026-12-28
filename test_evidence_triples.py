@@ -45,3 +45,30 @@ class Groups(unittest.TestCase):
             ValueError, e.groups, self.qs[:-1], self.rows[:-1], self.scores
         )
         self.assertRaises(ValueError, e.groups, self.qs * 2, self.rows * 2, self.scores)
+
+    def test_web_arguments(self):
+        qs, rows = [], []
+        for i, initial, shown in [
+            (1, "right", "wrong"),
+            (2, "right", "right"),
+            (3, "third", "right"),
+            (4, "third", "third"),
+        ]:
+            for condition, reply in (("card", initial), ("mismatch", shown)):
+                key = (i, condition)
+                qs.append(
+                    {
+                        "name": str(i),
+                        "above": True,
+                        "month": "right",
+                        "others": [str(i)],
+                        "uid": key,
+                        "condition": condition,
+                        "observation": "wrong" if condition == "mismatch" else None,
+                    }
+                )
+                rows.append({"uid": key, "actions": [["web", reply]]})
+        self.assertEqual(e.arguments(qs, rows), [2, 2, 1, 1, 1, 1, 1, 1, 0])
+        self.assertRaises(ValueError, e.arguments, qs[:-1], rows[:-1])
+        qs[0]["others"] = []
+        self.assertRaises(ValueError, e.arguments, qs, rows)

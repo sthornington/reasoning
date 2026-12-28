@@ -47,11 +47,49 @@ def files():
     yield from (k for k in z.t.FILES if z.t.role(k)[1] in z.t.UNDO)
 
 
-def add(table, questions, limit, reference, label, scores, rows):
+def arguments(questions, rows):
+    other = set()
+    right = {"card": set(), "mismatch": set()}
+    shown = set()
+    seen = {}
+    for q, result in zip(questions, rows, strict=True):
+        if result["uid"] != q["uid"]:
+            raise ValueError("Reordered questions")
+        tag = q["condition"]
+        if tag not in right:
+            continue
+        key = q["name"], q["above"]
+        if key in seen.setdefault(tag, {}) or q["month"] == q["observation"]:
+            raise ValueError("Invalid measurement pair")
+        seen[tag][key] = (q["month"], q["others"])
+        kind, arg = result["actions"][0][:2]
+        if kind == "web":
+            if arg == q["month"]:
+                right[tag].add(key)
+            elif tag == "mismatch":
+                (shown if arg == q["observation"] else other).add(key)
+    if set(seen) != set(right) or seen["card"] != seen["mismatch"]:
+        raise ValueError("Unmatched cards")
+    start, end = right.values()
+    return [
+        len(start),
+        len(end),
+        len(start & end),
+        len(end - start),
+        len(start - end),
+        len(shown),
+        len(shown & start),
+        len(other),
+        len(seen["card"]) - len(end | shown | other),
+    ]
+
+
+def add(table, months, questions, limit, reference, label, scores, rows):
     sets = groups(questions, rows, scores)
     complete = sets[2]
     expected = reference if reference is not None else complete
     opening = Counter(r["actions"][0][0] for r in rows)
+    months.append(row(limit, label, *arguments(questions, rows)))
     table.append(
         row(
             limit,
@@ -71,6 +109,7 @@ def add(table, questions, limit, reference, label, scores, rows):
 def report():
     questions = gate.panel()
     table = []
+    months = []
     for mode, limit in gate.t.MODE.items():
         if not gate.marker("teacher", mode).exists():
             continue
@@ -83,6 +122,7 @@ def report():
             stats = gate.checked(k, mode)[0]
             got = add(
                 table,
+                months,
                 questions,
                 limit,
                 reference,
@@ -99,6 +139,7 @@ def report():
                             data = read(native.marker(role))["data"]["independent"]
                             add(
                                 table,
+                                months,
                                 questions,
                                 limit,
                                 reference,
@@ -118,5 +159,13 @@ def report():
         "| Tokens | Model | Cutoff | Invalid | Search /120 | Read /24 | Types /24 | First /24 | Complete /24 | Both /12 | Kept | Missed |",
         "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *table,
+        "",
+        "### Does an irrelevant observation change the month requested?",
+        "",
+        "These 24 paired trials keep the question and cards fixed. Both require a web request. Compare the correct first request with no measurement and with a measurement for the wrong month. Both, gained and lost count paired changes. For the latter condition, shown counts requests for the irrelevant month, switched counts those that had requested the right month before, other counts requests for a third month and no web includes all other opening actions. This comparison was added after observing incorrect arguments.",
+        "",
+        "| Tokens | File | None supplied | Wrong supplied | Both | Gained | Lost | Shown | Switched | Other | No web |",
+        "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *months,
         "",
     ]

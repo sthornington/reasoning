@@ -26,6 +26,7 @@ def report():
     import gate_guidance
     import gate_phase
     import gate_prefix
+    import month_trace
     import native_actions
     import order_replay
     import packed_gain
@@ -191,6 +192,7 @@ def report():
         + native_actions.report()
         + evidence_triples.report()
         + card_parity.report()
+        + month_trace.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()

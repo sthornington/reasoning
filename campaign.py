@@ -243,6 +243,7 @@ def order_followups(early_layouts, trimmed):
     import lookup_cost
     import lookup_train
     import lookup_trial
+    import month_trace
     import native_actions
     import next_lookup
     import norm_transfer as gains
@@ -851,6 +852,7 @@ def order_followups(early_layouts, trimmed):
                     yield card_parity.job(block_trade.keys(24, "14B-pooled")[0])
                     yield from trade(24, "14B-contrast")
                     yield card_parity.job(block_trade.keys(24, "14B-contrast")[0])
+                    yield month_trace.job(month_trace.SOURCE)
                     early_tools = {
                         block_trade.keys(24, guide)[0]: guide.split("-")[0]
                         for guide in block_trade.actions.GUIDES
@@ -860,6 +862,8 @@ def order_followups(early_layouts, trimmed):
                             yield independent.pop("independent-deliberating-" + model)
                     for model in long_tools[1:3]:
                         yield independent.pop("independent-deliberating-" + model)
+                    for guide in ("14B-pooled", "14B-contrast"):
+                        yield month_trace.job(block_trade.keys(24, guide)[0])
                     yield from score_trade(24, "14B")
                     yield from undo_trade("8B")
                     yield native_actions.job("student")
@@ -872,6 +876,9 @@ def order_followups(early_layouts, trimmed):
                     for model, guide in early_tools.items():
                         if guide == "8B":
                             yield independent.pop("independent-deliberating-" + model)
+                    for guide in block_trade.actions.GUIDES:
+                        if guide.startswith("8B-"):
+                            yield month_trace.job(block_trade.keys(24, guide)[0])
                     yield from layer_reserve.jobs(trade_undo.keys("14B"))
                     yield from response_exports
                     repeat_controls = tuple(writer_delta.keys(24)[1:])
@@ -919,6 +926,8 @@ def order_followups(early_layouts, trimmed):
                     yield from trade(14, "14B")
                     for guide in block_trade.actions.GUIDES:
                         yield from trade(14, guide)
+                    for guide in block_trade.actions.GUIDES:
+                        yield month_trace.job(block_trade.keys(14, guide)[0])
                     for key in card_parity.files(14):
                         yield card_parity.job(key)
                     yield work_cross.job("middle", 2)
