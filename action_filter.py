@@ -55,14 +55,24 @@ def config(kind):
     }
 
 
-def generate(kind):
-    cfg = config(kind)
+def work_payload(cfg, transfer=None):
     with r.generator(cfg) as engine:
         prompts = [(q["system"], q["user"]) for q in ar.lessons()]
         work = r.generate_work(engine, r.encode_prompts(engine.client, prompts))
         r.check_work(work["output"], ar.EXAMPLES)
-        panels = {key: r.capture(engine, key) for key in a.SETS[1:]}
-    payload = {"training": work, "transfer": panels}
+        if transfer is None:
+            panels = {key: r.capture(engine, key) for key in a.SETS[1:]}
+        else:
+            panels = {
+                key: r.generate_work(engine, r.encode_prompts(engine.client, prompts))
+                for key, (prompts, _) in transfer.items()
+            }
+    return {"training": work, "transfer": panels}
+
+
+def generate(kind):
+    cfg = config(kind)
+    payload = work_payload(cfg)
     subprocess.run(
         ["./torch-run", "action_filter.py", "fit", kind],
         input=json.dumps(
@@ -116,21 +126,16 @@ def filter_layer(parent, learned, states, guards, subsets):
     return params, stats
 
 
-def evaluate(engine, gg, cfg, examples, panels, labels):
-    import torch
-
-    kind = f.family(cfg["source"])
+def training_states(engine, gg, cfg, examples, probe):
     sites = cfg["layers"]["best"]
     parent = f.r.b.load_adapter(gg, f.path(cfg["source"]), cfg["adapter"], cfg["width"])
     full = f.r.b.load_adapter(gg, f.path(cfg["full"]), cfg["full_sha"], cfg["width"])
     for i, ((x, y), (u, v)) in enumerate(zip(parent, full, strict=True)):
         if not y.equal(v) or (not x.equal(u)) != (i in sites):
             raise ValueError("Unexpected source edit")
-    indices = groups(labels)
     opening = [prompt for batch in ar.examples(examples, "work") for prompt, _ in batch]
-    if len(opening) != len(labels):
+    if len(opening) != ar.EXAMPLES:
         raise ValueError("Unmatched capture")
-    probe = panels[a.SETS[1]][0]
 
     def last(batch):
         return s.n.base.s.last(engine, batch)
@@ -142,6 +147,23 @@ def evaluate(engine, gg, cfg, examples, panels, labels):
         states = p.capture(engine, opening, sites)
         if not original.equal(last(probe)):
             raise ValueError("Capture changed the parent")
+    return parent, full, guards, states, base_logits, original
+
+
+def evaluate(engine, gg, cfg, examples, panels, labels):
+    import torch
+
+    kind = f.family(cfg["source"])
+    sites = cfg["layers"]["best"]
+    indices = groups(labels)
+    probe = panels[a.SETS[1]][0]
+
+    def last(batch):
+        return s.n.base.s.last(engine, batch)
+
+    parent, full, guards, states, base_logits, original = training_states(
+        engine, gg, cfg, examples, probe
+    )
     variants = {mode: list(parent) for mode in MODES}
     details = {mode: [] for mode in MODES}
     for i in sites:

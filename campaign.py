@@ -188,6 +188,7 @@ def order_followups(early_layouts, trimmed):
     import action_bridge
     import action_filter
     import action_recovery
+    import action_refit
     import action_replay
     import amount_response
     import answer_route
@@ -219,6 +220,7 @@ def order_followups(early_layouts, trimmed):
     import function_order
     import gate_boundary
     import gate_direction
+    import gate_exchange
     import gate_export
     import gate_factorial
     import gate_guidance
@@ -620,17 +622,34 @@ def order_followups(early_layouts, trimmed):
                                 for fit in (action_bridge, reasoned_action)
                             ]
                         )
-                    yield from gate_phase.jobs()
+
+                    def restore_requests(kind):
+                        yield action_refit.job(kind)
+                        for candidate in action_refit.arms(kind)[:2]:
+                            yield from check_commands([candidate])
+                            yield from layer_reserve.jobs((candidate,))
+
+                    phases = iter(gate_phase.jobs())
+                    yield next(phases)
+                    yield from restore_requests("cut")
+                    yield gate_exchange.job(action_bridge.source("intact"))
+                    yield from phases
+                    yield gate_exchange.job(action_bridge.source("cut"))
                     yield action_filter.job("intact")
                     filtered_intact = action_filter.arms("intact")[0]
                     yield from check_commands([filtered_intact])
                     yield from layer_reserve.jobs((filtered_intact,))
+                    yield from restore_requests("intact")
                     for arm in range(1, 4):
                         for width in ("cut", "intact"):
                             yield from check_commands(
                                 [action_recovery.arms(width)[arm]]
                             )
                             yield from check_commands([action_filter.arms(width)[arm]])
+                            if arm == 2:
+                                yield from check_commands(
+                                    [action_refit.arms(width)[arm]]
+                                )
                             if arm < 3:
                                 yield from check_commands(
                                     [
@@ -664,6 +683,9 @@ def order_followups(early_layouts, trimmed):
                         k
                         for k in (*card_order_fit.RECOVERY, *card_order_fit.FILTERED)
                         if not k.endswith(("-work", "-read"))
+                    )
+                    yield from layer_reserve.jobs(
+                        k for k in card_order_fit.REFIT if k.endswith("-reverse")
                     )
                     yield order_replay.job("teacher")
                     for key in order_replay.FILES:

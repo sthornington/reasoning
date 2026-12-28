@@ -7975,10 +7975,14 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | Random, protected | 97 | 58 | 48 | 6 | 13 | 0 | 4 | 11 | 3,411.53 | 12.60 |
 | Quiet, protected | 98 | 52 | 39 | 2 | 10 | 0 | 7 | 14 | 3,411.53 | 13.14 |
 | Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | 8 | 16 | 3,694.36 | 12.81 |
+| Cut, restore request responses | 80 | 48 | 42 | 9 | 12 | 0 | 10 | 13 | 3,411.53 | 12.34 |
+| Cut, restore average response | 80 | 48 | 41 | 8 | 13 | 0 | 11 | 14 | 3,411.53 | 12.19 |
 | Cut, protect verdicts | 81 | 50 | 44 | 11 | 14 | 0 | 10 | 12 | 3,411.53 | 12.46 |
 | Intact, teacher after work | 77 | 66 | 47 | 18 | 8 | 0 | 3 | 10 | 3,694.36 | 15.14 |
 | Cut, teacher after work | 82 | 55 | 42 | 9 | 7 | 0 | 11 | 14 | 3,411.53 | 13.35 |
+| Intact, work-conditioned fit | 65 | 54 | 40 | 15 | 20 | 0 | 6 | 12 | 3,694.36 | 12.69 |
 | Cut, work-conditioned fit | 66 | 43 | 42 | 12 | 17 | 0 | 9 | 11 | 3,411.53 | 10.55 |
+| Intact, action fit | 64 | 53 | 39 | 14 | 20 | 0 | 6 | 12 | 3,694.36 | 12.45 |
 | Cut, action fit | 70 | 46 | 44 | 14 | 17 | 0 | 8 | 10 | 3,411.53 | 10.97 |
 | Intact, both orders | 64 | 53 | 39 | 14 | 20 | 0 | 6 | 12 | 3,694.36 | 12.86 |
 | Intact, last only | 50 | 39 | 36 | 13 | 20 | 0 | 5 | 11 | 3,694.36 | 11.14 |
@@ -8025,10 +8029,14 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | Random, protected | 8 | 12 | 3 | 14 | 11 | 13 |
 | Quiet, protected | 7 | 11 | 1 | 12 | 8 | 10 |
 | Intact, lifted | 0 | 5 | 0 | 17 | 11 | 12 |
+| Cut, restore request responses | 0 | 9 | 4 | 17 | 12 | 12 |
+| Cut, restore average response | 0 | 9 | 4 | 16 | 12 | 13 |
 | Cut, protect verdicts | 0 | 9 | 5 | 17 | 13 | 14 |
 | Intact, teacher after work | 0 | 13 | 0 | 20 | 14 | 8 |
 | Cut, teacher after work | 0 | 11 | 5 | 16 | 10 | 7 |
+| Intact, work-conditioned fit | 0 | 9 | 0 | 19 | 12 | 20 |
 | Cut, work-conditioned fit | 0 | 4 | 6 | 16 | 16 | 17 |
+| Intact, action fit | 0 | 8 | 0 | 19 | 12 | 20 |
 | Cut, action fit | 0 | 4 | 7 | 16 | 17 | 17 |
 | Intact, both orders | 0 | 8 | 0 | 19 | 12 | 20 |
 | Intact, last only | 0 | 3 | 0 | 20 | 13 | 20 |
@@ -8076,10 +8084,14 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | Random, protected | 17 / 6 / 41 | 16 / 4 / 32 | 10 / 5 / 3 |
 | Quiet, protected | 15 / 8 / 37 | 13 / 7 / 26 | 8 / 7 / 2 |
 | Intact, lifted | 13 / 10 / 24 | 12 / 8 / 21 | 7 / 8 / 5 |
+| Cut, restore request responses | 12 / 11 / 36 | 10 / 10 / 32 | 8 / 7 / 4 |
+| Cut, restore average response | 11 / 12 / 37 | 9 / 11 / 32 | 9 / 6 / 4 |
 | Cut, protect verdicts | 12 / 11 / 38 | 10 / 10 / 34 | 11 / 4 / 3 |
 | Intact, teacher after work | 21 / 2 / 45 | 17 / 3 / 30 | 7 / 8 / 1 |
 | Cut, teacher after work | 11 / 12 / 44 | 9 / 11 / 33 | 5 / 10 / 2 |
+| Intact, work-conditioned fit | 16 / 7 / 38 | 14 / 6 / 26 | 13 / 2 / 7 |
 | Cut, work-conditioned fit | 13 / 10 / 30 | 11 / 9 / 31 | 14 / 1 / 3 |
+| Intact, action fit | 16 / 7 / 37 | 14 / 6 / 25 | 13 / 2 / 7 |
 | Cut, action fit | 14 / 9 / 32 | 12 / 8 / 32 | 14 / 1 / 3 |
 | Intact, both orders | 16 / 7 / 37 | 14 / 6 / 25 | 13 / 2 / 7 |
 | Intact, last only | 16 / 7 / 23 | 15 / 5 / 21 | 13 / 2 / 7 |
@@ -8127,10 +8139,14 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | Random, protected | 3 / 1 / 2 | 5 / 0 / 1 | 1 / 4 / 1 |
 | Quiet, protected | 4 / 2 / 0 | 6 / 0 / 0 | 4 / 1 / 1 |
 | Intact, lifted | 5 / 0 / 1 | 4 / 0 / 2 | 3 / 1 / 2 |
+| Cut, restore request responses | 5 / 0 / 1 | 4 / 1 / 1 | 2 / 1 / 3 |
+| Cut, restore average response | 5 / 0 / 1 | 5 / 0 / 1 | 2 / 0 / 4 |
 | Cut, protect verdicts | 5 / 0 / 1 | 4 / 0 / 2 | 1 / 2 / 3 |
 | Intact, teacher after work | 3 / 2 / 1 | 0 / 3 / 3 | 4 / 1 / 1 |
 | Cut, teacher after work | 5 / 0 / 1 | 5 / 0 / 1 | 4 / 2 / 0 |
+| Intact, work-conditioned fit | 5 / 0 / 1 | 2 / 2 / 2 | 0 / 0 / 6 |
 | Cut, work-conditioned fit | 5 / 1 / 0 | 2 / 4 / 0 | 0 / 3 / 3 |
+| Intact, action fit | 5 / 0 / 1 | 2 / 2 / 2 | 0 / 0 / 6 |
 | Cut, action fit | 4 / 2 / 0 | 1 / 5 / 0 | 0 / 3 / 3 |
 | Intact, both orders | 5 / 0 / 1 | 2 / 2 / 2 | 0 / 0 / 6 |
 | Intact, last only | 5 / 0 / 1 | 3 / 1 / 2 | 0 / 0 / 6 |
@@ -8173,11 +8189,15 @@ Match three independent trials on the same exhibit and comparison direction. Wit
 | 120B teacher | 2 | 5 | 1 | 1 | 0 | 0 |
 | Intact, both orders | 11 | 16 | 12 | 9 | 0 | 0 |
 | Cut, both orders | 10 | 17 | 15 | 10 | 4 | 0 |
+| Intact, action fit | 11 | 16 | 12 | 9 | 0 | 0 |
 | Cut, action fit | 11 | 17 | 16 | 11 | 5 | 0 |
+| Intact, work-conditioned fit | 11 | 16 | 12 | 9 | 0 | 0 |
 | Cut, work-conditioned fit | 8 | 17 | 12 | 8 | 4 | 0 |
 | Intact, teacher after work | 8 | 5 | 12 | 5 | 0 | 0 |
 | Cut, teacher after work | 6 | 4 | 14 | 3 | 0 | 0 |
 | Cut, protect verdicts | 9 | 14 | 15 | 9 | 1 | 0 |
+| Cut, restore request responses | 7 | 12 | 15 | 7 | 1 | 0 |
+| Cut, restore average response | 8 | 13 | 15 | 8 | 1 | 0 |
 
 ### Did the same decisions change at both widths with 24 tokens?
 
@@ -8323,10 +8343,14 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 120B teacher | 117 | 117 | 117 | 58 | 24 | 11 | 0 | – | – | – |
 | Intact | 12 | 6 | 6 | 0 | 10 | 0 | 111 | – | 3,689.79 | 278.09 |
 | Cut | 18 | 1 | 1 | 0 | 0 | 0 | 116 | – | 3,407.87 | 393.39 |
+| Cut, restore request responses | 3 | 2 | 2 | 0 | 16 | 0 | 115 | – | 3,411.53 | 34.75 |
+| Cut, restore average response | 4 | 3 | 3 | 0 | 14 | 0 | 114 | – | 3,411.53 | 41.37 |
 | Cut, protect verdicts | 5 | 4 | 4 | 0 | 17 | 0 | 113 | – | 3,411.53 | 21.16 |
 | Intact, teacher after work | 13 | 11 | 5 | 2 | 9 | 0 | 112 | – | 3,694.36 | 30.66 |
 | Cut, teacher after work | 22 | 5 | 3 | 0 | 1 | 0 | 114 | – | 3,411.53 | 64.05 |
+| Intact, work-conditioned fit | 1 | 1 | 1 | 0 | 10 | 0 | 116 | – | 3,694.36 | 23.02 |
 | Cut, work-conditioned fit | 1 | 1 | 1 | 0 | 16 | 0 | 116 | – | 3,411.53 | 20.67 |
+| Intact, action fit | 3 | 3 | 3 | 1 | 9 | 0 | 114 | – | 3,694.36 | 24.84 |
 | Cut, action fit | 0 | 0 | 0 | 0 | 16 | 0 | 117 | – | 3,411.53 | 20.14 |
 | Intact, both orders | 2 | 2 | 2 | 1 | 10 | 0 | 115 | – | 3,694.36 | 23.88 |
 | Cut, both orders | 2 | 2 | 2 | 1 | 16 | 0 | 115 | – | 3,411.53 | 19.73 |
@@ -8338,10 +8362,14 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 120B teacher | 24 | 23 | 22 | 24 | 24 | 24 |
 | Intact | 0 | 0 | 0 | 6 | 0 | 10 |
 | Cut | 0 | 0 | 0 | 0 | 1 | 0 |
+| Cut, restore request responses | 0 | 0 | 0 | 0 | 2 | 16 |
+| Cut, restore average response | 0 | 0 | 0 | 0 | 3 | 14 |
 | Cut, protect verdicts | 0 | 0 | 0 | 0 | 4 | 17 |
 | Intact, teacher after work | 1 | 0 | 4 | 0 | 0 | 9 |
 | Cut, teacher after work | 0 | 1 | 0 | 0 | 2 | 1 |
+| Intact, work-conditioned fit | 0 | 0 | 0 | 0 | 1 | 10 |
 | Cut, work-conditioned fit | 0 | 0 | 0 | 0 | 1 | 16 |
+| Intact, action fit | 0 | 0 | 0 | 0 | 3 | 9 |
 | Cut, action fit | 0 | 0 | 0 | 0 | 0 | 16 |
 | Intact, both orders | 0 | 0 | 0 | 0 | 2 | 10 |
 | Cut, both orders | 0 | 0 | 0 | 0 | 2 | 16 |
@@ -8354,10 +8382,14 @@ Each cell counts shared successes, teacher successes the student missed, then st
 |---|---:|---:|---:|
 | Intact | 6 / 111 / 0 | 6 / 111 / 0 | 10 / 14 / 0 |
 | Cut | 1 / 116 / 0 | 1 / 116 / 0 | 0 / 24 / 0 |
+| Cut, restore request responses | 2 / 115 / 0 | 2 / 115 / 0 | 16 / 8 / 0 |
+| Cut, restore average response | 3 / 114 / 0 | 3 / 114 / 0 | 14 / 10 / 0 |
 | Cut, protect verdicts | 4 / 113 / 0 | 4 / 113 / 0 | 17 / 7 / 0 |
 | Intact, teacher after work | 11 / 106 / 0 | 5 / 112 / 0 | 9 / 15 / 0 |
 | Cut, teacher after work | 5 / 112 / 0 | 3 / 114 / 0 | 1 / 23 / 0 |
+| Intact, work-conditioned fit | 1 / 116 / 0 | 1 / 116 / 0 | 10 / 14 / 0 |
 | Cut, work-conditioned fit | 1 / 116 / 0 | 1 / 116 / 0 | 16 / 8 / 0 |
+| Intact, action fit | 3 / 114 / 0 | 3 / 114 / 0 | 9 / 15 / 0 |
 | Cut, action fit | 0 / 117 / 0 | 0 / 117 / 0 | 16 / 8 / 0 |
 | Intact, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 10 / 14 / 0 |
 | Cut, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 16 / 8 / 0 |
@@ -8371,11 +8403,15 @@ Match three independent trials on the same exhibit and comparison direction. Wit
 | 120B teacher | 22 | 24 | 22 | 22 | 22 | 0 |
 | Intact, both orders | 0 | 0 | 0 | 0 | 0 | 22 |
 | Cut, both orders | 0 | 1 | 0 | 0 | 0 | 22 |
+| Intact, action fit | 0 | 0 | 0 | 0 | 0 | 22 |
 | Cut, action fit | 0 | 0 | 0 | 0 | 0 | 22 |
+| Intact, work-conditioned fit | 0 | 0 | 0 | 0 | 0 | 22 |
 | Cut, work-conditioned fit | 0 | 1 | 0 | 0 | 0 | 22 |
 | Intact, teacher after work | 3 | 0 | 0 | 0 | 0 | 22 |
 | Cut, teacher after work | 0 | 0 | 0 | 0 | 0 | 22 |
 | Cut, protect verdicts | 0 | 4 | 0 | 0 | 0 | 22 |
+| Cut, restore request responses | 0 | 3 | 0 | 0 | 0 | 22 |
+| Cut, restore average response | 0 | 3 | 0 | 0 | 0 | 22 |
 
 ### Did the same decisions change at both widths with 768 tokens?
 
@@ -8492,6 +8528,64 @@ The next table separates the required first source. Each entry requires both the
 | Cut, both orders | Card | 72 | 25 | 17 | 0 | 0 | 7 |
 | Cut, both orders | Measurement | 48 | 46 | 22 | 15 | 5 | 35 |
 | Cut, both orders | More than sixteen tokens | 115 | 69 | 39 | 15 | 5 | 42 |
+
+### Which stage needs the tool adapter?
+
+Use [a single resident adapter](ACTIVATIONS.md#does-the-tool-adapter-help-while-generating-work-or-while-decoding-commands) for work, commands, both or neither. Each turn allows 48 work tokens, three control tokens and 24 command tokens. Each command pass recomputes the full context at its own scale. Both command variants use identical first-turn work generated at that work scale. The first four counts show initial actions on 120 lookup tasks. Right requires a correct source and argument. Strict requires completion. Reading uses separate controls. Lost and gained compare strict successes with the adapter in both stages. This short schedule differs from unrestricted deliberation.
+
+| File | Active during | Card | Web | Answer | Other | Right | Strict | Reading | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact, both orders | Neither | 0 | 119 | 1 | 0 | 47 | 18 | 0 | 2 | 18 |
+| Intact, both orders | Command | 23 | 90 | 7 | 0 | 66 | 39 | 20 | 0 | 37 |
+| Intact, both orders | Work | 0 | 34 | 74 | 12 | 13 | 11 | 9 | 0 | 9 |
+| Intact, both orders | Both | 1 | 11 | 104 | 4 | 2 | 2 | 10 | 0 | 0 |
+
+How does the effect of activating the command adapter depend on which model generated the work? Base work compares Command with Neither. Adapted work compares Both with Work. The difference subtracts the second effect from the first. All effects are in percentage points. Positive counts exhibits with a positive difference. The 95% interval resamples twelve whole exhibits 2,000 times. Only first-turn work is matched exactly within each comparison. Later turns follow each policy's own calls.
+
+| File | Task | Base work | Adapted work | Difference | Positive /12 | 95% interval |
+|---|---|---:|---:|---:|---:|---|
+| Intact, both orders | First | +15.83 | -9.17 | +25.000 | 10 | +16.667 to +33.333 |
+| Intact, both orders | Complete | +17.50 | -7.50 | +25.000 | 12 | +20.833 to +28.333 |
+| Intact, both orders | Reading | +83.33 | +4.17 | +79.167 | 10 | +54.167 to +100.000 |
+
+Compare using the adapter during commands alone with issuing an immediate command using the same guidance, response label and 24-token command allowance. The second policy allows 48 additional work tokens and recomputes the prompt. The immediate trial was run separately. The first five counts concern complete tasks out of 120. Reading counts successes on 24 controls. Capped counts work sequences that used all 48 tokens without reaching the closing marker, over all turns including reading.
+
+| File | Immediate | Command only | Lost | Shared | Gained | Immediate reading | Command reading | Capped | Turns |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact, both orders | 41 | 39 | 9 | 32 | 7 | 17 | 20 | 290 | 290 |
+
+### Does the source of the work still matter at equal length?
+
+In the [exchange trial](ACTIVATIONS.md#does-the-source-of-the-work-still-matter-at-equal-length), the adapter is always active when the model issues a command. Generate one work sequence with each model on each of 72 prompts. Keep up to 48 tokens. For each triplet use the shortest of its six sequences as the common length. Base and adapted are mean lengths before matching. Empty groups have no work after matching.
+
+| File | Base | Adapted | Shortest | Mean matched | Longest | Empty /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Intact, both orders | 48.0 | 20.0 | 12 | 12.2 | 18 | 0 |
+
+Full uses each available sequence. Matched uses the common length. Next and Previous keep that length and substitute work from one of the other two evidence states of the same question. A request needs the right argument. A reading answer needs the verdict and both values. Answers and invalid count all such replies, including timeouts in the invalid column. No external call is executed.
+
+| File | Work | Card /24 | Web /24 | Reading /24 | Correct /72 | All /24 | Answers | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Intact, both orders | Empty | 23 | 22 | 18 | 63 | 17 | 21 | 0 |
+| Intact, both orders | Base Full | 24 | 20 | 13 | 57 | 12 | 21 | 0 |
+| Intact, both orders | Base Matched | 24 | 13 | 8 | 45 | 6 | 10 | 0 |
+| Intact, both orders | Base Next | 24 | 13 | 12 | 49 | 8 | 15 | 0 |
+| Intact, both orders | Base Previous | 24 | 16 | 8 | 48 | 7 | 11 | 0 |
+| Intact, both orders | Adapted Full | 1 | 2 | 0 | 3 | 0 | 66 | 1 |
+| Intact, both orders | Adapted Matched | 1 | 1 | 0 | 2 | 0 | 69 | 0 |
+| Intact, both orders | Adapted Next | 19 | 0 | 4 | 23 | 0 | 51 | 0 |
+| Intact, both orders | Adapted Previous | 2 | 3 | 23 | 28 | 0 | 62 | 0 |
+
+Subtract the right condition from the left in percentage points. Swapped averages both exchange directions. Positive counts exhibits with a positive difference. Resample twelve exhibits 2,000 times with the six decisions per exhibit kept together. A foreign work sequence may mention evidence missing from the recipient. Substitution therefore tests sensitivity only.
+
+| File | Left | Right | Difference | Positive /12 | 95% interval |
+|---|---|---|---:|---:|---|
+| Intact, both orders | Base Full | Adapted Full | +75.000 | 12 | +66.667 to +83.333 |
+| Intact, both orders | Base Matched | Adapted Matched | +59.722 | 12 | +52.778 to +66.667 |
+| Intact, both orders | Base Matched | Empty | -25.000 | 0 | -33.333 to -16.667 |
+| Intact, both orders | Adapted Matched | Empty | -84.722 | 0 | -93.056 to -75.000 |
+| Intact, both orders | Base Matched | Base swapped | -4.861 | 0 | -9.028 to -1.389 |
+| Intact, both orders | Adapted Matched | Adapted swapped | -32.639 | 0 | -38.194 to -27.083 |
 
 ### Can a fixed-size weight edit recover the decision to search?
 
@@ -8673,6 +8767,71 @@ On unaided pairs and games, losses and gains compare the filtered update with th
 |---|---|---:|---:|---:|---:|---:|---:|
 | Cut, protect verdicts | Pairs /112 | 22 | 18 | 18 | 4 | 0 | 77 |
 | Cut, protect verdicts | Games /24 | 0 | 0 | 0 | 0 | 0 | 24 |
+
+### Can the lost search response be rebuilt while protecting verdicts?
+
+The [constrained fit](ACTIVATIONS.md#can-the-lost-search-response-be-rebuilt-while-protecting-verdicts) uses 96 request states. Same work checks the complete training prefix fingerprint against the protection run. The three ratios compare the size of each added correction with the full command update, averaged across four layers after export. Adapter bytes exclude the unchanged base.
+
+| Width | Same work | Fitted | Average target | Reversed | Adapter bytes |
+|---|---|---:|---:|---:|---:|
+| Cut | Yes | 1.0000 | 1.0000 | 1.0000 | 3,837,632 |
+
+On fixed inputs, lower is better in every column. Request error compares the response of the edit against the full command update. Verdict change measures the residual response where no update is desired. Each is a ratio of output norms relative to the full update on the corresponding states. The new panel changes aliases, records and wording but reuses the measurement collection.
+
+| Adapter | Training request error | Training verdict change | New request error | New verdict change |
+|---|---:|---:|---:|---:|
+| Cut, both orders | 1.0000 | 0.0000 | 1.0000 | 0.0000 |
+| Cut, teacher after work | 0.0000 | 1.0000 | 0.0000 | 1.0000 |
+| Cut, protect verdicts | 0.9832 | 0.0079 | 0.9668 | 0.0418 |
+| Cut, restore request responses | 0.7076 | 0.0078 | 0.6807 | 0.1219 |
+| Cut, restore average response | 0.7180 | 0.0079 | 0.6886 | 0.1235 |
+| Cut, reverse request correction | 1.2590 | 0.0079 | 1.2642 | 0.1179 |
+
+For the new panel, hold the original student's generated work fixed and run the reloaded weights. Triplets require all three first tokens to be correct. Compare the weakest margin with the verdict-protected adapter, pairing opposite comparison directions before resampling twelve exhibits. This first-token diagnostic leaves the remaining command and actual tool execution untested.
+
+| Adapter | Card /24 | Web /24 | Verdict /24 | Triplets /24 | Margin | Change | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Cut, both orders | 0 | 1 | 16 | 0 | -8.643 | -3.159 | -3.517 to -2.676 |
+| Cut, teacher after work | 5 | 1 | 6 | 0 | -2.820 | +2.664 | +1.897 to +3.360 |
+| Cut, protect verdicts | 1 | 3 | 16 | 0 | -5.484 | +0.000 | +0.000 to +0.000 |
+| Cut, restore request responses | 1 | 5 | 16 | 0 | -3.982 | +1.502 | +1.127 to +1.853 |
+| Cut, restore average response | 1 | 4 | 16 | 0 | -4.084 | +1.400 | +1.052 to +1.743 |
+| Cut, reverse request correction | 0 | 1 | 16 | 0 | -6.744 | -1.260 | -1.544 to -0.974 |
+
+Compare fitting individual requests with fitting their pooled mean at equal correction norm. Positive counts exhibits with a better weakest margin. The interval describes resampling the twelve exhibits, with both directions kept together.
+
+| Width | Individual minus pooled | Positive /12 | 95% interval |
+|---|---:|---:|---|
+| Cut | +0.103 | 9 | +0.049 to +0.157 |
+
+Live tool trials return to the earlier independent catalog. Each student generates work and executes its own commands. Lost and gained compare complete tasks against the protected adapter. Original lost uses the adapter before full command training. Reading lost compares the same 24 reading controls against protection alone.
+
+| Adapter | Tokens | First /120 | Complete /120 | Lost | Gained | Original lost | Reading /24 | Reading lost | Teacher missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cut, restore request responses | 24 | 80 | 42 | 2 | 0 | 11 | 12 | 3 | 10 |
+| Cut, restore average response | 24 | 80 | 41 | 3 | 0 | 12 | 13 | 2 | 11 |
+| Cut, restore request responses | 768 | 3 | 2 | 2 | 0 | 2 | 16 | 2 | 115 |
+| Cut, restore average response | 768 | 4 | 3 | 1 | 0 | 2 | 14 | 4 | 114 |
+
+For live trials compare individual targets with their pooled mean on the same tasks. The change is the difference in success rates in percentage points. Keep all questions for each exhibit together. Positive counts exhibits favoring individual targets.
+
+| Width | Tokens | Task | Individual only | Both | Pooled only | Change | Positive /12 | 95% interval |
+|---|---:|---|---:|---:|---:|---:|---:|---|
+| Cut | 24 | First | 0 | 80 | 0 | +0.000 | 0 | +0.000 to +0.000 |
+| Cut | 24 | Complete | 1 | 41 | 0 | +0.833 | 1 | +0.000 to +2.500 |
+| Cut | 24 | Reading | 0 | 12 | 1 | -4.167 | 0 | -12.500 to +0.000 |
+| Cut | 768 | First | 0 | 3 | 1 | -0.833 | 0 | -2.500 to +0.000 |
+| Cut | 768 | Complete | 0 | 2 | 1 | -0.833 | 0 | -2.500 to +0.000 |
+| Cut | 768 | Reading | 2 | 14 | 0 | +8.333 | 2 | +0.000 to +20.833 |
+
+For unaided pairs and games, count losses and gains against the original adapter at that width.
+
+| Adapter | Task | Original | Protected | Refit | Lost | Gained | Teacher missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Cut, restore request responses | Pairs /112 | 22 | 18 | 18 | 4 | 0 | 77 |
+| Cut, restore request responses | Games /24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Cut, restore average response | Pairs /112 | 22 | 18 | 19 | 3 | 0 | 76 |
+| Cut, restore average response | Games /24 | 0 | 0 | 0 | 0 | 0 | 24 |
 
 ### Can one resident adapter switch between tools and unaided reasoning?
 

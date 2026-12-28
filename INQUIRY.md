@@ -110,6 +110,33 @@ We then [replayed the same work](reports/cognition.md#how-much-generated-work-ch
 
 Both students failed all 72 requests for a catalog card after the first sixteen tokens or the full sequence. Reversing the tokens kept length fixed and restored many first searches. This rules out length alone as an explanation in these runs. Reversal produces unnatural text and can also disrupt useful information. Repeating the original sequence gave identical parsed actions, arguments and token counts on all 144 requests at each width, including 24 reading controls.
 
+## Does the same adapter help before and after the student thinks?
+
+**At 3.22B the effect of the command adapter reversed with the source of the student's work.** We [switched the same adapter](reports/cognition.md#which-stage-needs-the-tool-adapter) on or off during two stages. The student generated up to 48 work tokens. It then reread the prompt and the work and had 24 tokens for a command. Within each row both command variants received identical first-turn work. Subsequent turns followed their own calls.
+
+| Model generating work | Base issues commands /120 | Adapter issues commands /120 | Change in complete tasks |
+|---|---:|---:|---:|
+| Base | 18 | 39 | +21 |
+| With adapter | 11 | 2 | −9 |
+
+The difference between these effects was 25 percentage points. It was positive on all twelve exhibits. Resampling exhibits gave a 95% interval from +20.8 to +28.3 points. This comparison also changes work length and content. It leaves open which of those differences matters.
+
+**The extra work has yet to pay for itself.** With the same guidance and label, asking the adapted student for an immediate command solved 41 tasks. Using the base for work and the adapter for commands kept 32 of those, lost nine and gained seven. Reading rose from 17 to 20 of 24. All 290 turns in that condition reached the 48-token work limit, including reading and later calls. This comparison uses a different schedule from the teacher's 768-token trial.
+
+## Does the difference survive when we match work length?
+
+**At 3.22B the source of the work mattered even at equal length.** In the [exchange trial](reports/cognition.md#does-the-source-of-the-work-still-matter-at-equal-length) we kept the command adapter active throughout scoring. We supplied either no work or a prefix generated with the adapter off or on. Each question had three versions requiring a card request, a web request or a verdict. Within each group we cut all six work sequences to the same length, between 12 and 18 tokens.
+
+| Work supplied at 3.22B | Card /24 | Web /24 | Reading /24 | Correct first commands /72 |
+|---|---:|---:|---:|---:|
+| None | 23 | 22 | 18 | 63 |
+| Base student, matched length | 24 | 13 | 8 | 45 |
+| Adapted student, matched length | 1 | 1 | 0 | 2 |
+
+The base prefix beat the adapted prefix on all twelve exhibits. With the adapted prefix the student issued 69 verdicts in 72 trials, even though 48 trials required a lookup. These are first commands with arguments scored. The tools did not execute. The prompts use new aliases and wording with the same underlying observations.
+
+The prediction for the 2.69B student is that the same ranking will hold overall, with immediate commands first, base prefixes second and adapted prefixes last. The narrower student shares the original checkpoint. This test can show whether the effect survives compression within this family.
+
 ## Did the fixed-size edit recover the decision to search?
 
 **The first 3.22B edit tied the original and the random-site control on complete triplets.** Each triplet requires a correct first token in three versions of a request. A missing card requires one tool, a mismatched measurement requires another, and complete evidence requires a verdict. The [selected edit](reports/cognition.md#can-a-fixed-size-weight-edit-recover-the-decision-to-search) changed 265,836 input coefficients in layers 12, 17, 19 and 21. The file remained 4,796,096 bytes. No output factor changed.
@@ -166,6 +193,28 @@ Unaided reasoning also changed differently. At 3.22B, the edit raised the score 
 At 24 tokens, protection recovered seven of ten lost reading controls and five of fourteen lost complete tasks. It retained nine of twelve new complete tasks. The total of 44 hides nine losses and nine gains relative to the original. At 768 tokens, it recovered all fifteen lost reading controls and solved one new one. Unnecessary first calls on reading controls fell from ten to zero. The student missed 113 of 117 tool tasks completed by the teacher. The same four original reasoning pairs remained lost.
 
 **A small change in weight norm can remove most of the measured response.** Averaged across the four layers, the [filtered update](reports/cognition.md#can-we-keep-the-search-update-away-from-complete-evidence) retained 93.69% of the input weight change by norm. On fixed training states it retained 0.79% of the adapter output change for verdicts and 6.66% for requests. Uniform scaling to the same norm retained about 94% on both. Protecting a mixed set of states also suppressed both responses. These measurements suggest substantial overlap. Independent tool trials of the controls and a wider student are needed to tell whether choosing the verdict states specifically matters.
+
+## Did restoring the request response help the exported student?
+
+**At 2.69B we reconstructed part of the lost response on different questions. Neither fit improved complete tool use.** We [fitted a correction](ACTIVATIONS.md#can-the-lost-search-response-be-rebuilt-while-protecting-verdicts) on request states while keeping the verdict and guard inputs protected. One fit used individual targets. The other used the average target at the same correction norm. The adapter stayed at 3,837,632 bytes.
+
+| Test | Protected | Individual | Average |
+|---|---:|---:|---:|
+| Relative request error on new prompts | 0.967 | 0.681 | 0.689 |
+| Relative verdict change on new prompts | 0.042 | 0.122 | 0.124 |
+| Complete first-token triplets /24 | 0 | 0 | 0 |
+| Complete tasks at 24 tokens /120 | 44 | 42 | 41 |
+| Reading at 24 tokens /24 | 14 | 12 | 13 |
+| Complete tasks at 768 tokens /120 | 4 | 2 | 3 |
+| Reading at 768 tokens /24 | 17 | 16 | 14 |
+| Unaided reasoning pairs /112 | 18 | 18 | 19 |
+| Game wins /24 | 0 | 0 | 0 |
+
+The [new panel](reports/cognition.md#can-the-lost-search-response-be-rebuilt-while-protecting-verdicts) uses 72 prompts with different aliases, wording and record assignments. It reuses the same observations. On fixed inputs we want lower values in both relative measures. The correction reduced the error on requests but also increased the unwanted change on verdicts. The first-token margin on the weakest decision improved by 1.50 with individual targets and 1.40 with the average. Reversing the correction reduced the margin by 1.26. This confirms that direction matters for the margin.
+
+In the separate live trials on the earlier catalog, the two corrections produced the same 80 correct first searches at 24 tokens. The individual fit completed one additional task compared with the average. At 768 tokens the average completed one more. Neither fit added any complete tasks to those solved with protection alone.
+
+The original narrow student solved 22 unaided pairs. The 120B teacher solved 95 pairs, won all 24 games and completed 117 of 120 tool tasks at 768 tokens. Neither correction qualifies for deployment.
 
 ## What changes without the tool adapter?
 

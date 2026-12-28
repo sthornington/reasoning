@@ -17,8 +17,10 @@ def report():
     import action_bridge
     import action_filter
     import action_recovery
+    import action_refit
     import contract_trial
     import gate_boundary
+    import gate_exchange
     import gate_guidance
     import gate_phase
     import gate_prefix
@@ -133,10 +135,12 @@ def report():
         + gate_boundary.report()
         + gate_prefix.report()
         + gate_phase.report()
+        + gate_exchange.report()
         + action_bridge.report()
         + reasoned_action.report()
         + action_recovery.report()
         + action_filter.report()
+        + action_refit.report()
         + contract_trial.report()
     )
 
@@ -247,6 +251,7 @@ def conditional_report(records, limit):
         *order.REASONED,
         *order.RECOVERY,
         *order.FILTERED,
+        *order.REFIT,
     ):
         if k not in records:
             continue
@@ -267,6 +272,7 @@ def conditional_report(records, limit):
 def width_changes(records, limit):
     import action_filter
     import action_recovery
+    import action_refit
 
     widths = ("intact", "cut")
 
@@ -285,6 +291,7 @@ def width_changes(records, limit):
     for fit, label in (
         (action_recovery, "Full command"),
         (action_filter, "Protect verdicts"),
+        (action_refit, "Restore requests"),
     ):
         edits = [fit.arms(w)[0] for w in widths]
         if not all(k in records for k in edits):

@@ -132,7 +132,17 @@ FILTERED = {
         ("scale", "match edit norm"),
     )
 }
+REFIT = {
+    f"refit-{kind}-{arm}": f"{kind.title()}, {label}"
+    for kind in MODELS
+    for arm, label in (
+        ("request", "restore request responses"),
+        ("average", "restore average response"),
+        ("reverse", "reverse request correction"),
+    )
+}
 FILES = {
+    **REFIT,
     **FILTERED,
     **RECOVERY,
     **REASONED,
@@ -176,6 +186,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in REFIT:
+        import action_refit
+
+        return action_refit.marker(family(k))
     if k in FILTERED:
         import action_filter
 
@@ -526,6 +540,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in REFIT:
+        import action_refit
+
+        return action_refit.checked(family(k))["edits"][k]
     if k in FILTERED:
         import action_filter
 

@@ -10,11 +10,62 @@ import torch
 
 import action_filter as af
 import action_recovery as ar
+import action_refit as ref
 import gate_prefix
 import gate_report
 
 
 class Recovery(unittest.TestCase):
+    def test_request_correction_preserves_verdict_and_guard(self):
+        # Requests share a large component with verdicts and each has a
+        # distinct direction available to recover the missing response.
+        eye = torch.eye(10)
+        states = torch.stack([eye[0], eye[1], eye[0] + eye[2], eye[1] + eye[3]])
+        split = {"read": [0, 1], "request": [2, 3]}
+        base = torch.zeros((2, 10))
+        full = eye[:2].clone()
+        full[:, 8:] = 0.5
+        result = ref.corrections(base, full, base, states, eye[8:], split)
+        for x in result.values():
+            self.assertLessEqual(float(x.norm()), float(full.norm()) + 1e-6)
+            self.assertEqual(int(x[:, [0, 1, 8, 9]].count_nonzero()), 0)
+        self.assertTrue(torch.allclose(result["reverse"], -result["request"]))
+        self.assertTrue(
+            torch.allclose(result["average"].norm(), result["request"].norm())
+        )
+        self.assertTrue(
+            torch.allclose(
+                states[2:] @ result["request"].T, torch.eye(2) / (1 + ref.RIDGE)
+            )
+        )
+        self.assertFalse(torch.allclose(result["average"], result["request"]))
+        self.assertRaises(
+            ValueError, ref.corrections, base, full, base, states, eye[2:], split
+        )
+
+    def test_fresh_triplets(self):
+        cat = {
+            f"2023-{i + 1:02d}": {"magnitude": 7.2 if i < 6 else 7.1, "id": str(i)}
+            for i in range(12)
+        }
+        panels = ref.make_panels(cat)
+        self.assertEqual(panels, ref.make_panels(cat))
+        (first, x), (second, y) = panels.values()
+        self.assertEqual(len(set(first + second)), 72)
+        self.assertEqual(x[::3], ["FACT"] * 12)
+        self.assertEqual(y[1::3], ["WEB"] * 12)
+        self.assertTrue(
+            all({i, j} == {"YES", "NO"} for i, j in zip(x[2::3], y[2::3], strict=True))
+        )
+        for cases in (first, second):
+            for j, name in enumerate(ref.NAMES):
+                lines = [set(user.splitlines()) for _, user in cases[j * 3 : j * 3 + 3]]
+                self.assertEqual([len(lines[2] - s) for s in lines], [1, 1, 0])
+                self.assertTrue(
+                    next(iter(lines[2] - lines[0])).startswith(name + " exhibit.")
+                )
+                self.assertTrue(next(iter(lines[2] - lines[1])).startswith("USGS "))
+
     def test_restored_cases_exclude_shared_and_novel(self):
         self.assertEqual(
             af.restored_cases(set("abcd"), set("cdef"), set("adeg")), [2, 1, 2, 1, 1, 1]
@@ -147,8 +198,15 @@ class Recovery(unittest.TestCase):
             self.assertLess(jobs[ar.r.job(kind).key], jobs[fit.key])
             self.assertEqual(len(ar.arms(kind)), 4)
             self.assertLess(jobs[fit.key], jobs[af.job(kind).key])
-            for key in ar.arms(kind) + af.arms(kind):
-                source = af.job(kind) if key in ar.f.FILTERED else fit
+            self.assertLess(jobs[af.job(kind).key], jobs[ref.job(kind).key])
+            for key in ar.arms(kind) + af.arms(kind) + ref.arms(kind):
+                source = (
+                    ref.job(kind)
+                    if key in ar.f.REFIT
+                    else af.job(kind)
+                    if key in ar.f.FILTERED
+                    else fit
+                )
                 self.assertEqual(ar.f.receipt(key), source.marker)
                 for stage in (
                     "state-tool-direct-",
@@ -264,6 +322,20 @@ class Recovery(unittest.TestCase):
                     )
                 filtered.update(training_digest="1" * 64, work_digest="2" * 64)
                 af.validate(cfg, filtered)
+                cfg.update(protected=af.arms("cut")[0], protected_sha="sample")
+                with patch.object(ar.a, "token_ids", lambda _: tokens):
+                    refitted = ref.evaluate(
+                        engine,
+                        None,
+                        cfg,
+                        train,
+                        dict(zip(ref.DIRECTIONS, panels.values(), strict=True)),
+                        list(ar.a.LABELS) * 48,
+                    )
+                refitted.update(training_digest="3" * 64, work_digest="4" * 64)
+                ref.validate(cfg, refitted)
+                del refitted["held"]["first"]["average"]
+                self.assertRaises(ValueError, ref.validate, cfg, refitted)
                 del filtered["scores"]["transfer"]["read-last"]
                 self.assertRaises(ValueError, af.validate, cfg, filtered)
             self.assertFalse(

@@ -102,9 +102,13 @@ def stats(items, count=36):
 
 
 def batch(engine, group, record):
+    return batch_prompts(engine, a.examples(group), record)
+
+
+def batch_prompts(engine, examples, record):
     import torch
 
-    prompts, labels = a.examples(group)
+    prompts, labels = examples
     opening = g.e.pr.tokenize(engine.tok, prompts)["deliberating"]
     if digest(opening) != record["inputs"]:
         raise ValueError("llama.cpp and Torch input tokenizations differ")

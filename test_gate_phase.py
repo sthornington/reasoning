@@ -1,8 +1,12 @@
 """The command stage cannot select its own prefix or reuse another work condition."""
 
+import asyncio
 import unittest
 from collections import Counter
+from types import SimpleNamespace
+from unittest.mock import patch
 
+import gate_exchange as exchange
 import gate_phase as phase
 
 
@@ -34,6 +38,89 @@ def reader(cache, active):
 
 
 class Stages(unittest.TestCase):
+    def test_matched_crossover(self):
+        sources = {
+            "Base": [[8, 9], [1, 2], [3, 4], [5], [6], [7]],
+            "Adapted": [[10], [11, 12], [13], [], [15], [16]],
+        }
+        lengths, prefixes = exchange.variants(sources)
+        self.assertEqual(lengths, [1, 0])
+        self.assertEqual(prefixes["Base Next"], [[1], [3], [8], [], [], []])
+        self.assertEqual(prefixes["Adapted Previous"], [[13], [10], [11], [], [], []])
+        self.assertEqual(prefixes["Adapted Full"], sources["Adapted"])
+        self.assertRaises(
+            ValueError, exchange.variants, {"Base": [], "Adapted": [[], [], []]}
+        )
+
+    def test_exchange_uses_only_the_adapted_reader(self):
+        cat = {
+            f"2023-{i + 1:02d}": {"magnitude": 7.2 if i < 6 else 7.1, "id": str(i)}
+            for i in range(12)
+        }
+        panels = exchange.ref.make_panels(cat, commands=True)
+        prompts, answers = zip(
+            *[(x, y) for p, t in panels.values() for x, y in zip(p, t, strict=True)],
+            strict=True,
+        )
+        self.assertTrue(
+            all(
+                v[1]
+                for v in exchange.classify([(x, 3, True) for x in answers], answers)
+            )
+        )
+
+        class Client:
+            def tokens(self, system, user):
+                return [1, 17, 34, *phase.policy.END]
+
+            def request(self, path, body, timeout):
+                if path == "/detokenize":
+                    return {"content": "invalid"}
+                if body["n_predict"] == phase.CAP:
+                    seq = [3, 35, 2] if body["lora"][0]["scale"] else [4, 5, 35, 2]
+                else:
+                    if not body["lora"][0]["scale"]:
+                        raise AssertionError("Inactive command adapter")
+                    seq = [8, 2]
+                return [
+                    {
+                        "tokens": seq,
+                        "stop_type": "eos",
+                        "truncated": False,
+                        "tokens_predicted": len(seq),
+                        "index": i,
+                        "generation_settings": {"lora": body["lora"]},
+                    }
+                    for i in range(len(body["prompt"]))
+                ]
+
+        runtime = SimpleNamespace(
+            advice="extra", engine=SimpleNamespace(calls=[], client=Client(), slots=12)
+        )
+        with (
+            patch.object(exchange, "trials", lambda: (prompts, answers)),
+            patch.object(phase.g.e, "guidance", lambda: "extra"),
+            patch.object(
+                phase.g.e.pr, "cached", lambda: {"direct": {}, "deliberating": {}}
+            ),
+        ):
+            data = asyncio.run(exchange.evaluate(runtime, "deliberating"))
+        exchange.validate(data)
+        self.assertEqual(data["lengths"], [1] * 24)
+        self.assertEqual(sum(n for n, _, _ in runtime.engine.calls), 11 * 72)
+        data["lengths"][0] = 2
+        self.assertRaises(ValueError, exchange.validate, data)
+
+    def test_paired_effects_keep_exhibits_together(self):
+        scores = {k: {"minimal": set()} for k in phase.MODES}
+        wins = {(name, "card", True) for name in phase.g.book.TOPICS}
+        scores["Command"]["minimal"] = wins
+        scores["Work"]["minimal"] = wins
+        self.assertEqual(
+            phase.conditional_effects(scores, "minimal"),
+            ["+10.00", "-10.00", "+20.000", 12, "+20.000 to +20.000"],
+        )
+
     def test_share_first_only_and_keep_charge(self):
         a, b = reader({}, False), reader({}, True)
         b.cache = a.cache

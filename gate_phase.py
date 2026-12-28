@@ -1,6 +1,7 @@
 """Separate the adapter's effect on generated work from its effect on a tool command."""
 
 import argparse
+from collections import Counter
 
 import contract_trial as host
 import gate_boundary as b
@@ -180,12 +181,61 @@ def jobs():
         )
 
 
+def conditional_effects(scores, field):
+    """Estimate the effect of activating the command adapter for each work source."""
+    from card_order_report import contrast
+
+    def rates(name):
+        groups = g.book.TOPICS
+        n = 2 if field == "reading" else 10
+        counts = Counter(exhibit for exhibit, _, _ in scores[name][field])
+        if set(counts) - set(groups) or any(v > n for v in counts.values()):
+            raise ValueError("Invalid exhibit group")
+        return [100 * counts[k] / n for k in groups]
+
+    def effect(on, off):
+        return [a - b for a, b in zip(rates(on), rates(off), strict=True)]
+
+    base = effect("Command", "Neither")
+    active = effect("Both", "Work")
+    return [f"{sum(x) / len(x):+.2f}" for x in (base, active)] + list(
+        contrast(base, active)
+    )
+
+
 def report():
-    lines = []
+    lines, comparisons, immediate = [], [], []
     for k in b.prior.FILES:
         if not marker(k).is_file():
             continue
         data, scores = checked(k)
+        for field, name in (
+            ("first", "First"),
+            ("minimal", "Complete"),
+            ("reading", "Reading"),
+        ):
+            comparisons.append(
+                row(g.FILES[k], name, *conditional_effects(scores, field))
+            )
+        direct = b.prior.checked(k, "direct")
+        after = scores["Command"]
+        run = data["runs"]["Command"]
+        initial = direct["minimal"]
+        final = after["minimal"]
+        immediate.append(
+            row(
+                g.FILES[k],
+                len(initial),
+                len(final),
+                len(initial - final),
+                len(initial & final),
+                len(final - initial),
+                len(direct["reading"]),
+                len(after["reading"]),
+                run["states"].get("limit", 0),
+                run["command"],
+            )
+        )
         for title in MODES:
             result = scores[title]
             raw = data["runs"][title]["rows"]
@@ -211,6 +261,18 @@ def report():
         "| File | Active during | Card | Web | Answer | Other | Right | Strict | Reading | Lost | Gained |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
+        "",
+        "How does the effect of activating the command adapter depend on which model generated the work? Base work compares Command with Neither. Adapted work compares Both with Work. The difference subtracts the second effect from the first. All effects are in percentage points. Positive counts exhibits with a positive difference. The 95% interval resamples twelve whole exhibits 2,000 times. Only first-turn work is matched exactly within each comparison. Later turns follow each policy's own calls.",
+        "",
+        "| File | Task | Base work | Adapted work | Difference | Positive /12 | 95% interval |",
+        "|---|---|---:|---:|---:|---:|---|",
+        *comparisons,
+        "",
+        "Compare using the adapter during commands alone with issuing an immediate command using the same guidance, response label and 24-token command allowance. The second policy allows 48 additional work tokens and recomputes the prompt. The immediate trial was run separately. The first five counts concern complete tasks out of 120. Reading counts successes on 24 controls. Capped counts work sequences that used all 48 tokens without reaching the closing marker, over all turns including reading.",
+        "",
+        "| File | Immediate | Command only | Lost | Shared | Gained | Immediate reading | Command reading | Capped | Turns |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *immediate,
         "",
     ]
 
