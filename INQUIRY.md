@@ -482,7 +482,22 @@ The interaction projection and the SVD control both lost all 13 independent sear
 | Agreement with the most frequently chosen name | 33.33% | 62.76% |
 | Chose the name most often correct when present in training | 29.69% | 48.78% |
 
-In all 12 families the adapter increased consistency by name and decreased consistency by role. Preference for the name with the highest fraction of correct training labels increased in nine of 12. A valid rule based only on role would choose that name 25% of the time, even if the rule were wrong. The result isolates sensitivity to names. Testing whether the imbalance in teaching caused it requires changing the training data.
+In all 12 families the adapter increased consistency by name and decreased consistency by role. Preference for the name with the highest fraction of correct training labels increased in nine of 12. A valid rule based only on role would choose that name 25% of the time, even if the rule were wrong.
+
+The quiet-site adapter chose the favored name 68.23% of the time, and the reversed-label control did so 55.03% of the time. Reversing the two targets leaves the frequency of each name unchanged. Neither adapter solved any question under every assignment. These controls support testing whether label frequency matters.
+
+The [counterbalanced experiment](ACTIVATIONS.md#can-counterbalanced-training-prevent-a-preference-for-particular-names) gives each name three correct answers in twelve presentations of a paired example. Its control gives each of the two original winners five and each other name one. Both use six different assignments, the same verified teacher pairs and the same 108 optimizer steps. Renaming the original answers and checking them against the new clues avoids using the teacher on evaluation prompts for training.
+
+### Did deliberation help the selected adapter?
+
+**The selected adapter solved two complete letter families and lost ground overall.** At the 768-token limit the recipient answered 33 questions correctly and the edited file answered 29. All were teacher successes. In logic the edit gained seven and lost six. On letters it gained six and lost eleven. Both files finished every question.
+
+| 768-token student | Logic /48 | Letters /48 | Both instructions /48 | Whole families /24 | Generated tokens | Batched seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Four projections, 2.69B | 12 | 21 | 3 | 0 | 66,408 | 119.2 |
+| Selected adapter | 13 | 16 | 8 | 2 | 57,714 | 129.4 |
+
+Both-instruction successes increased from zero to two on logic and from three to six on letters. The edited model used fewer tokens but took longer in this batched run. The [paired results](reports/cognition.md#does-changing-the-instruction-change-both-answers-correctly) separate successful reversals from changing between two incorrect answers.
 
 ### What must the rule edits preserve?
 

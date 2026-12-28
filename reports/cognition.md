@@ -12776,6 +12776,8 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Intact | riddle | 48 | 35 | 14 | 13 | 13 | 3 | 8 |
 | 768 | Four fitted projections | logic | 48 | 12 | 0 | 4 | 1 | 0 | 11 |
 | 768 | Four fitted projections | riddle | 48 | 21 | 3 | 6 | 4 | 0 | 7 |
+| 768 | Selected sites | logic | 48 | 13 | 2 | 2 | 3 | 0 | 9 |
+| 768 | Selected sites | riddle | 48 | 16 | 6 | 6 | 6 | 2 | 0 |
 
 Kept and missed refer to that budget's teacher successes. Gains and losses compare the student with the four-projection recipient on those same successes.
 
@@ -12811,6 +12813,8 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Intact | riddle | 46 | 33 | 13 | 14 | 2 | 11 | 3 | 8 | 3 | 0 |
 | 768 | Four fitted projections | logic | 46 | 12 | 34 | 0 | 0 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Four fitted projections | riddle | 46 | 21 | 25 | 0 | 0 | 11 | 0 | 11 | 0 | 0 |
+| 768 | Selected sites | logic | 46 | 13 | 33 | 7 | 6 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Selected sites | riddle | 46 | 16 | 30 | 6 | 11 | 11 | 2 | 9 | 2 | 0 |
 
 ### Does each rule edit outperform its controls on the same teacher successes?
 
@@ -12842,6 +12846,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Rank four interaction | Rank four complement | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank four interaction | Rank four SVD | logic | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank four interaction | Rank four SVD | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 768 | Selected sites | Four fitted projections | logic | 7 | 6 | 10 | 0 | 0 | 0 | – |
+| 768 | Selected sites | Four fitted projections | riddle | 6 | 11 | 11 | 0 | 2 | 0 | 0.5000 |
 
 | Budget | File | Generated tokens | Batched seconds | Student buffers MiB |
 |---:|---|---:|---:|---:|
@@ -12862,6 +12868,7 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | 120B teacher | 44508 | 472.4 | – |
 | 768 | Intact | 60712 | 150.5 | 3,689.8 |
 | 768 | Four fitted projections | 66408 | 119.2 | 3,407.9 |
+| 768 | Selected sites | 57714 | 129.4 | 3,408.4 |
 
 ### Does changing the instruction change both answers correctly?
 
@@ -12903,6 +12910,8 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Intact | riddle | 14 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
 | 768 | Four fitted projections | logic | 0 | 1 | 4 | 0 | 3 | 16 | 0 | 0 |
 | 768 | Four fitted projections | riddle | 3 | 0 | 7 | 0 | 2 | 12 | 0 | 0 |
+| 768 | Selected sites | logic | 2 | 2 | 5 | 0 | 6 | 9 | 0 | 3 |
+| 768 | Selected sites | riddle | 6 | 0 | 0 | 0 | 1 | 17 | 0 | 0 |
 
 The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.
 
@@ -12914,6 +12923,8 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Intact | riddle | 24883 | 0 | – | 27/32 | 8/16 | – |
 | Four fitted projections | logic | 35727 | 0 | – | 0/1 | 12/47 | – |
 | Four fitted projections | riddle | 30681 | 0 | – | 8/12 | 13/36 | – |
+| Selected sites | logic | 35696 | 0 | – | 1/1 | 12/47 | – |
+| Selected sites | riddle | 22018 | 0 | – | 13/27 | 3/21 | – |
 
 ### Can a direct answer recover what the teacher solved with deliberation?
 
@@ -13288,6 +13299,10 @@ All counts questions correct under every permutation. Role measures the fraction
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Four fitted projections | 431 | 0 | 8 | 82.12% | 33.33% | 29.69% | +0.00% | 0 | 0 |
 | Selected sites | 364 | 0 | 0 | 47.57% | 62.76% | 48.78% | +19.10% | 9 | 3 |
+| Intact | 367 | 0 | 11 | 87.07% | 32.81% | 31.60% | +1.91% | 6 | 5 |
+| Quiet sites | 353 | 0 | 0 | 39.67% | 71.27% | 68.23% | +38.54% | 12 | 0 |
+| Reversed teaching | 312 | 0 | 0 | 40.36% | 71.88% | 55.03% | +25.35% | 9 | 3 |
+| Rank four interaction | 370 | 0 | 0 | 48.78% | 63.19% | 49.13% | +19.44% | 10 | 2 |
 
 ### Does the projection repair transfer to separate students?
 
