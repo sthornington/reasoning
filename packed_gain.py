@@ -139,13 +139,16 @@ def replace_scales(data, gain):
     return out
 
 
-def export(g, source, key, gains, cfg):
+def export(g, source, key, gains, cfg, *, only=None):
     import numpy as np
 
     path = t.path(key)
     tmp = path.with_suffix(".partial")
     parent = g.GGUFReader(str(source))
-    targets = {b.f.o.names(i)[-1]: i for i in range(b.f.N)}
+    if only is not None and only not in range(b.f.N):
+        raise ValueError("Unknown output projection")
+    layers = range(b.f.N) if only is None else (only,)
+    targets = {b.f.o.names(i)[-1]: i for i in layers}
     if len(gains) != b.f.N:
         raise ValueError("Missing layers")
     shutil.copyfile(source, tmp)
@@ -186,7 +189,7 @@ def export(g, source, key, gains, cfg):
         if not np.array_equal(v, expected):
             raise ValueError("Scale readback mismatch")
         counts.append(int((v != u).sum()))
-    if len(counts) != b.f.N or not all(counts):
+    if len(counts) != len(targets) or not all(counts):
         raise ValueError("Missing edit")
     sha = checksum(tmp)
     if path.exists() and checksum(path) != sha:

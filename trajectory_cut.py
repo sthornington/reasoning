@@ -16,6 +16,14 @@ from width_study import read
 ROOT = b.BASE / "trajectory"
 WIDTHS = {24: "2.69B", 14: "2.08B"}
 METHODS = {"match": "Matched error", "local": "Local only", "rotate": "Rotated error"}
+MONTH = {
+    "monthlow": "14B matched layer 8 ×0.75",
+    "monthsite": "14B matched layer 23 ×0.75",
+    "monthhigh": "14B matched layer 8 ×1.25",
+    "emonthlow": "8B matched layer 8 ×0.75",
+    "emonthsite": "8B matched layer 23 ×0.75",
+    "emonthhigh": "8B matched layer 8 ×1.25",
+}
 SCALES = {"block": "block scales", "row": "row scales", "shift": "shifted scales"}
 WRITERS = {"guide": "14B writer", "partner": "14B other premise", "self": "3B writer"}
 RESPONSES = {
@@ -68,7 +76,7 @@ FILES.update(
     {
         f"track-{n}-{k}": f"{label}, {v}"
         for n, label in WIDTHS.items()
-        for k, v in (SCALES | WRITERS | RESPONSES | EIGHT | ANGLE | TRADE).items()
+        for k, v in (SCALES | WRITERS | RESPONSES | EIGHT | ANGLE | TRADE | MONTH).items()
     }
 )
 FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in UNDO.items()})
@@ -94,6 +102,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in MONTH:
+        import month_pack
+
+        return month_pack.marker(n, month_pack.guide(kind))
     if kind in UNDO:
         import trade_undo
 
@@ -485,6 +497,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in MONTH:
+        import month_pack
+
+        return month_pack.checked(k)
     if kind in UNDO:
         import trade_undo
 

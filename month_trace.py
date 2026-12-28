@@ -357,6 +357,20 @@ def transitions(base, trial, start):
     return len(a), len(b), len(b - a), len(a - b)
 
 
+def exhibit_counts(base, swap_result, control):
+    def parts(start):
+        return [
+            {"margin": r["margin"][start : start + 4]}
+            for r in (base, swap_result, control)
+        ]
+
+    comparisons = []
+    for i in range(0, 48, 4):
+        original, trial, other = parts(i)
+        comparisons.append((effect(original, trial)[0], effect(original, other)[-1]))
+    return sum(x > 0 for x, _ in comparisons), sum(x > y for x, y in comparisons)
+
+
 def report():
     if not marker(SOURCE).exists():
         return []
@@ -388,6 +402,7 @@ def report():
                         site,
                         *(f"{x:+.3f}" for x in values[:3]),
                         f"{ctrl:.3f}",
+                        *exhibit_counts(raw, rec["scan"][site], rec["control"][site]),
                     )
                 )
                 for tag, gain in GAINS.items():
@@ -407,8 +422,10 @@ def report():
         "",
         "The [intervention](ACTIVATIONS.md#where-does-the-wrong-month-enter-the-request) supplies the common prefix of the two possible web commands. Each comparison adds an irrelevant observation to a question that already contains the correct card. The margin compares next-token logits for the requested month and the distracting month. Positive rescue means that borrowing the clean activation helped. Positive reverse means that inserting the distracting activation hurt. Control measures absolute movement when swapping the direction of the magnitude comparison, which does not change the required month.",
         "",
-        "| File | Panel | Choice | Projection | Mean | Rescue | Reverse | Control |",
-        "|---|---|---|---|---:|---:|---:|---:|",
+        "The final columns group opposite comparisons for each exhibit. How often does the mean swap effect have the predicted sign and how often does it exceed the average absolute effect of the control?",
+        "",
+        "| File | Panel | Choice | Projection | Mean | Rescue | Reverse | Control | Positive /12 | Above control /12 |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|",
         *effects,
         "",
         "Each temporary matrix edit changes one complete projection at every position in the decoded file. Correct requires the requested token to win over the full vocabulary. Count gains and losses within 24 questions for each state. The two logits and success indicators were checked after restoring the original weights. These scores require a supplied prefix and do not establish correct tool use.",

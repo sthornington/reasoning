@@ -44,7 +44,7 @@ def files():
         yield z.w.pg.base(n)
         for guide in z.GUIDES:
             yield from z.keys(n, guide)
-    yield from (k for k in z.t.FILES if z.t.role(k)[1] in z.t.UNDO)
+    yield from (k for k in z.t.FILES if z.t.role(k)[1] in (z.t.UNDO | z.t.MONTH))
 
 
 def arguments(questions, rows):

@@ -38,6 +38,10 @@ class Month(unittest.TestCase):
         scan["mlp-10"] = raw
         self.assertEqual(m.choose(raw, scan), ["attention-8", "attention-7"])
         self.assertEqual(m.effect(raw, scan["attention-8"]), [3.5, 4, 3, 3.5])
+        self.assertEqual(
+            m.exhibit_counts(raw, scan["attention-8"], scan["attention-7"]), (12, 12)
+        )
+        self.assertEqual(m.exhibit_counts(raw, scan["attention-7"], raw), (0, 0))
         a = {"correct": [True, True, False, False]}
         b = {"correct": [True, False, False, True]}
         self.assertEqual(m.transitions(a, b, 0), (1, 1, 0, 0))

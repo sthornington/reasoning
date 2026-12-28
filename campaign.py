@@ -243,6 +243,7 @@ def order_followups(early_layouts, trimmed):
     import lookup_cost
     import lookup_train
     import lookup_trial
+    import month_pack
     import month_trace
     import native_actions
     import next_lookup
@@ -760,6 +761,13 @@ def order_followups(early_layouts, trimmed):
                         yield from layer_reserve.jobs(files)
                         yield from work_repeat.trials(files)
 
+                    def month_edits(n, guide):
+                        edits = month_pack.keys(n, guide)
+                        yield month_pack.job(n, guide)
+                        yield from state_tools.jobs("direct", edits)
+                        for k in edits:
+                            yield independent.pop("independent-direct-" + k)
+
                     def angle_trial(n):
                         files = tuple(
                             k
@@ -853,6 +861,7 @@ def order_followups(early_layouts, trimmed):
                     yield from trade(24, "14B-contrast")
                     yield card_parity.job(block_trade.keys(24, "14B-contrast")[0])
                     yield month_trace.job(month_trace.SOURCE)
+                    yield from month_edits(24, "14B-matched")
                     early_tools = {
                         block_trade.keys(24, guide)[0]: guide.split("-")[0]
                         for guide in block_trade.actions.GUIDES
@@ -860,6 +869,9 @@ def order_followups(early_layouts, trimmed):
                     for model, guide in early_tools.items():
                         if guide == "14B":
                             yield independent.pop("independent-deliberating-" + model)
+                    month_long = month_pack.keys(24, "14B-matched")
+                    for model in month_long:
+                        yield independent.pop("independent-deliberating-" + model)
                     for model in long_tools[1:3]:
                         yield independent.pop("independent-deliberating-" + model)
                     for guide in ("14B-pooled", "14B-contrast"):
@@ -879,6 +891,7 @@ def order_followups(early_layouts, trimmed):
                     for guide in block_trade.actions.GUIDES:
                         if guide.startswith("8B-"):
                             yield month_trace.job(block_trade.keys(24, guide)[0])
+                    yield from month_edits(24, "8B-matched")
                     yield from layer_reserve.jobs(trade_undo.keys("14B"))
                     yield from response_exports
                     repeat_controls = tuple(writer_delta.keys(24)[1:])
@@ -910,6 +923,8 @@ def order_followups(early_layouts, trimmed):
                     yield from score_trade(24, "8B")
                     for guide in block_trade.actions.GUIDES:
                         yield from score_trade(24, guide)
+                    for guide in month_pack.GUIDES:
+                        yield from layer_reserve.jobs(month_pack.keys(24, guide))
                     yield from layer_reserve.jobs(trade_undo.keys("8B"))
                     yield from angle_trial(24)
                     yield from written
@@ -928,6 +943,9 @@ def order_followups(early_layouts, trimmed):
                         yield from trade(14, guide)
                     for guide in block_trade.actions.GUIDES:
                         yield month_trace.job(block_trade.keys(14, guide)[0])
+                    for guide in month_pack.GUIDES:
+                        yield from month_edits(14, guide)
+                        yield from layer_reserve.jobs(month_pack.keys(14, guide))
                     for key in card_parity.files(14):
                         yield card_parity.job(key)
                     yield work_cross.job("middle", 2)
@@ -987,7 +1005,11 @@ def order_followups(early_layouts, trimmed):
                     yield writer_cross.job(14, "14B")
                     yield writer_cross.job(14, "8B")
                     for model in trajectory_cut.FILES:
-                        if model not in long_tools and model not in early_tools:
+                        if (
+                            model not in long_tools
+                            and model not in early_tools
+                            and model not in month_long
+                        ):
                             yield independent.pop("independent-deliberating-" + model)
                     yield action_filter.job("intact")
                     filtered_intact = action_filter.arms("intact")[0]
