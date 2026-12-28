@@ -271,6 +271,7 @@ def order_followups(early_layouts, trimmed):
     import reasoned_action
     import register_trial
     import renamed_paths
+    import request_stop
     import residual_lora
     import state_bridge
     import state_completion
@@ -877,6 +878,12 @@ def order_followups(early_layouts, trimmed):
                     yield month_stages.job()
                     yield from request_edits(24, "14B")
                     yield from request_edits(24, "8B")
+                    for guide in ("8B", "14B"):
+                        endings = request_stop.keys(guide)
+                        yield request_stop.job(guide)
+                        yield from state_tools.jobs("direct", endings)
+                        for k in endings:
+                            yield independent.pop("independent-direct-" + k)
                     # Check for reasoning regressions before spending the rest of the
                     # run comparing argument choices on the development catalog.
                     for teacher in argument_fit.GUIDES:
@@ -900,6 +907,11 @@ def order_followups(early_layouts, trimmed):
                     yield argument_switch.reference()
                     for mode in gate_trial.t.MODE:
                         yield from argument_switch.jobs(24, mode)
+                    for guide in request_stop.ARMS:
+                        endings = request_stop.keys(guide)
+                        yield from layer_reserve.jobs(endings)
+                        for k in endings:
+                            yield independent.pop("independent-deliberating-" + k)
                     for model in long_tools[1:3]:
                         yield independent.pop("independent-deliberating-" + model)
                     for guide in ("14B-pooled", "14B-contrast"):
@@ -1040,6 +1052,8 @@ def order_followups(early_layouts, trimmed):
                             model not in long_tools
                             and model not in early_tools
                             and model not in month_long
+                            and trajectory_cut.role(model)[1]
+                            not in trajectory_cut.FINISH
                             and not (
                                 trajectory_cut.role(model)[0] == 24
                                 and trajectory_cut.role(model)[1]

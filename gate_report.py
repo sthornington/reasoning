@@ -38,6 +38,7 @@ def report():
     import paired_stream
     import parcel_report
     import reasoned_action
+    import request_stop
     import stream_balance
     import stream_geometry
     import stream_modes
@@ -203,6 +204,7 @@ def report():
         + month_stages.report()
         + argument_progress.report()
         + argument_switch.report()
+        + request_stop.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()

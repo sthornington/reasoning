@@ -22,6 +22,12 @@ REQUEST = {
     "erequest": "8B full command",
     "erequestcontrol": "8B command control",
 }
+FINISH = {
+    "finish": "14B after lookup",
+    "finishcontrol": "14B lookup control",
+    "efinish": "8B after lookup",
+    "efinishcontrol": "8B lookup control",
+}
 MONTH = {
     "monthlow": "14B matched layer 8 ×0.75",
     "monthsite": "14B matched layer 23 ×0.75",
@@ -88,6 +94,7 @@ FILES.update(
     }
 )
 FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in UNDO.items()})
+FILES.update({f"track-24-{k}": f"{WIDTHS[24]}, {v}" for k, v in FINISH.items()})
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
 
 
@@ -110,6 +117,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in FINISH:
+        import request_stop
+
+        return request_stop.marker(request_stop.teacher_for(kind))
     if kind in REQUEST:
         import argument_fit
 
@@ -509,6 +520,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in FINISH:
+        import request_stop
+
+        return request_stop.checked(k)
     if kind in REQUEST:
         import argument_fit
 
