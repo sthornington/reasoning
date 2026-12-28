@@ -13,6 +13,7 @@ from skills_probe import Case, digest
 from width_study import read
 
 FILES, REDUCED, ADAPTERS = rm.FILES, rm.REDUCED, rm.ADAPTERS
+ALL, TRAINED, BALANCE = rm.ALL, rm.TRAINED, rm.BALANCE
 z, live = repeat.z, repeat.live
 cp = z.cp
 BASE = cp.BASE
@@ -49,7 +50,7 @@ MODELS = {
     "teacher": "120B teacher",
     INTACT: "Intact",
     BASE: "Four fitted projections",
-    **ADAPTERS,
+    **ALL,
     **PHYSICAL,
 }
 
@@ -204,7 +205,7 @@ def spec(k, split="eval"):
     qs = validate_cases()[split]
     req = prompts(split)
     ids = cached(split, "deliberating")
-    if k in ADAPTERS:
+    if k in ALL:
         import rule_fit as f
 
         plan = {**z.spec(BASE), "role": k, "adapter": f.checked(k)["sha256"]}
@@ -240,7 +241,7 @@ def run(k, split):
         kwargs["model_path"] = cp.t.b.o.path(cp.t.b.SOURCE)
     elif k != "teacher":
         kwargs["model_path"] = cp.t.path(k if k in PHYSICAL else BASE)
-        if k in ADAPTERS:
+        if k in ALL:
             import rule_fit as f
 
             kwargs["adapter"] = f.path(k)
@@ -278,7 +279,7 @@ def trial(k, split="eval"):
             deps.append(cp.w.DONE)
         if k in PHYSICAL:
             deps.extend([cp.t.receipt(k), marker(BASE)])
-        if k in ADAPTERS:
+        if k in ALL:
             import rule_fit as f
 
             deps.extend([f.marker(k), marker(BASE)])

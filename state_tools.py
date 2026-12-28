@@ -28,7 +28,7 @@ FILES = {BASE: "Cut", INTACT: "Intact", **fit.ARMS}
 EXPORTS = {**dict.fromkeys(mix.FILES, mix), **dict.fromkeys(sites.FILES, sites)}
 ALL = {
     **cp.FILES,
-    **rm.ADAPTERS,
+    **rm.ALL,
     **trajectory.FILES,
     **FILES,
     **bridge.FILES,
@@ -51,7 +51,7 @@ def marker(k, mode):
 
 def spec(k, mode):
     marker(k, mode)
-    if k in rm.ADAPTERS:
+    if k in rm.ALL:
         import rule_fit
 
         return {**task.config(cp.BASE, mode), "adapter": rule_fit.checked(k)["sha256"]}
@@ -124,7 +124,7 @@ def checked(k, mode, *, keep_reading=False):
 
 
 def adapter_files(k):
-    if k in rm.ADAPTERS:
+    if k in rm.ALL:
         import rule_fit
 
         return trajectory.path(cp.BASE), rule_fit.path(k)
@@ -187,7 +187,7 @@ def jobs(mode, arms=FILES):
 
     for k in arms:
         requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
-        if k in rm.ADAPTERS:
+        if k in rm.ALL:
             import rule_fit
 
             requires.append(rule_fit.marker(k))

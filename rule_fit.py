@@ -22,7 +22,7 @@ LAMBDA = 0.25
 
 
 def path(k):
-    if k not in r.ADAPTERS:
+    if k not in r.ALL:
         raise ValueError("Unregistered teaching condition")
     return r.ROOT / "fit" / (k + ".gguf")
 
@@ -76,7 +76,7 @@ def schedule(n):
 
 
 def configuration(k):
-    if k not in r.FILES:
+    if k not in r.TRAINED:
         raise ValueError("Training requires an original adapter")
     path(k)
     survey = s.checked()
@@ -87,7 +87,15 @@ def configuration(k):
         kind: sum(x[0][0].split("-")[1] == kind for x in pairs) for kind in r.DOMAINS
     }
     steps = schedule(len(pairs))
+    extra = {}
+    if k in r.BALANCE:
+        import rule_balance
+
+        extra["curriculum"] = digest(
+            rule_balance.curriculum(pairs, k == "rule-balanced")
+        )
     return {
+        **extra,
         "version": 1,
         "key": k,
         "source": s.config(),
@@ -118,8 +126,9 @@ def distinguishing(a, b):
     raise ValueError("Answers share an entire token prefix")
 
 
-def encode(tok, pairs, reverse):
-    expected = r.cached("train", "direct")
+def encode(tok, pairs, reverse, *, expected=None):
+    if expected is None:
+        expected = r.cached("train", "direct")
     encoded = []
     for pair in pairs:
         result = []
@@ -181,7 +190,7 @@ def predict(engine, examples):
     return engine.model.lm_head(hidden[rows, positions]).float(), labels
 
 
-def train(engine, body, cfg, records):
+def train(engine, body, cfg, records, *, epochs=None):
     import torch
 
     torch.manual_seed(SEED)
@@ -195,9 +204,13 @@ def train(engine, body, cfg, records):
     )
     losses = []
     steps = schedule(len(records))
+    visits = [0] * len(records)
     with torch.enable_grad(), install(body, cfg["layers"], params):
         for i, block in enumerate(steps, 1):
-            examples = [q for j in block for q in records[j]]
+            examples = []
+            for j in block:
+                examples.extend(records[j] if epochs is None else epochs[visits[j]][j])
+                visits[j] += 1
             opt.param_groups[0]["lr"] = (
                 RATE
                 * min(1, i / 5)
@@ -214,6 +227,8 @@ def train(engine, body, cfg, records):
             losses.append(float(loss.detach()))
             if i % 8 == 0 or i == len(steps):
                 print(cfg["key"], i, len(steps), round(losses[-1], 4), flush=True)
+    if set(visits) != {EPOCHS}:
+        raise ValueError("Unequal exposure")
     return [(a.detach().half(), b.detach().half()) for a, b in params], losses
 
 
@@ -256,9 +271,17 @@ def run(k):
         s.recipient(engine, gg) as body,
     ):
         samples = encode(engine.tok, pairs, cfg["reverse"])
+        epochs = None
+        if k in r.BALANCE:
+            import rule_balance
+
+            rotated = rule_balance.curriculum(pairs, k == "rule-balanced")
+            if digest(rotated) != cfg["curriculum"]:
+                raise ValueError("Changed role schedule")
+            epochs = rule_balance.encode(engine.tok, rotated)
         check = [q for j in samples[:4] for q in j]
         base = predict(engine, check)[0]
-        params, losses = train(engine, body, cfg, samples)
+        params, losses = train(engine, body, cfg, samples, epochs=epochs)
         with install(body, cfg["layers"], params):
             expected = predict(engine, check)[0]
         fresh = dl.export(gg, path(k), params, layers=cfg["layers"])
@@ -297,5 +320,5 @@ def job(k):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("model", choices=r.FILES)
+    cli.add_argument("model", choices=r.TRAINED)
     run(cli.parse_args().model)

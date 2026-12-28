@@ -40,7 +40,7 @@ ADAPTERS = {
 STATES = {"state-" + k: v for k, v in state.ARMS.items()}
 EDITS = {
     **cp.FILES,
-    **rm.ADAPTERS,
+    **rm.ALL,
     **ADAPTERS,
     **STATES,
     **mix.FILES,
@@ -64,7 +64,7 @@ FILES = {
 
 
 def marker(k):
-    if k in rm.ADAPTERS:
+    if k in rm.ALL:
         return trajectory.ROOT / "rule-switch" / "reserve" / (k + ".json")
     if k not in FILES:
         raise ValueError("Unknown allocation")
@@ -100,7 +100,7 @@ def marker(k):
 
 
 def adapter_info(k):
-    if k in rm.ADAPTERS:
+    if k in rm.ALL:
         import rule_fit
 
         return rule_fit.path(k), rule_fit.checked(k)
@@ -134,7 +134,7 @@ def adapter_info(k):
 
 
 def adapter_base(k):
-    if k in cp.FILES or k in rm.ADAPTERS:
+    if k in cp.FILES or k in rm.ALL:
         return trajectory.path(cp.BASE)
     if k not in EDITS:
         raise ValueError("Unknown adapter")
@@ -148,7 +148,7 @@ def adapter_base(k):
 
 
 def spec(k):
-    if k in rm.ADAPTERS:
+    if k in rm.ALL:
         return {**spec(cp.BASE), "role": k, "adapter": adapter_info(k)[1]["sha256"]}
     if k in cp.FILES:
         return {**spec(cp.BASE), "role": k, "adapter": cp.checked(k)["sha256"]}
@@ -235,7 +235,7 @@ def jobs(arms=ARMS):
             and k not in trajectory.FILES
         ):
             raise ValueError("Not an intervention")
-        if k in rm.ADAPTERS:
+        if k in rm.ALL:
             import rule_fit
 
             required = (rule_fit.marker(k),)

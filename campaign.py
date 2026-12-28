@@ -1115,7 +1115,21 @@ def order_followups(early_layouts, trimmed):
                             for name in rule_edits:
                                 yield rule_switch.trial(name)
                                 if name == rule_split.PARENT:
-                                    yield from rotations[3:]
+                                    yield from rotations[3 : -len(rule_switch.BALANCE)]
+                                    for changed in rule_switch.BALANCE:
+                                        yield rule_fit.job(changed)
+                                    for changed in rule_switch.BALANCE:
+                                        yield rule_direct.job(changed)
+                                    yield from rotations[-len(rule_switch.BALANCE) :]
+                                    for changed in rule_switch.BALANCE:
+                                        yield from state_tools.jobs(
+                                            "direct", (changed,)
+                                        )
+                                        yield independent.pop(
+                                            "independent-direct-" + changed
+                                        )
+                            for name in rule_switch.BALANCE:
+                                yield rule_switch.trial(name)
                             for name in channel_policy.FILES:
                                 yield responses.pop("exchange-answer-" + name)
                             yield from command_starts.jobs(continue_command.FILES[1:])
@@ -1136,9 +1150,9 @@ def order_followups(early_layouts, trimmed):
                             yield from work_repeat.trials(rule_product.FILES)
                             for name in rule_product.FILES:
                                 yield from ranked_tools(name)
-                            yield from layer_reserve.jobs(rule_switch.ADAPTERS)
-                            yield from work_repeat.trials(rule_switch.ADAPTERS)
-                            for name in rule_switch.ADAPTERS:
+                            yield from layer_reserve.jobs(rule_switch.ALL)
+                            yield from work_repeat.trials(rule_switch.ALL)
+                            for name in rule_switch.ALL:
                                 yield from ranked_tools(name)
                             for name in channel_policy.FILES:
                                 yield from ranked_tools(name)
@@ -1565,7 +1579,7 @@ def order_followups(early_layouts, trimmed):
                             *rank_restore.arms("local"),
                             *trajectory_cut.FILES,
                             *channel_policy.FILES,
-                            *rule_switch.ADAPTERS,
+                            *rule_switch.ALL,
                             *parcel_fit.ARMS,
                             *paired_stream.FILES,
                             *balanced,

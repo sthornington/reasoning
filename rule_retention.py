@@ -5,7 +5,7 @@ import reconstruction_report as rec
 import rule_switch as r
 from followups import row
 
-NAMES = {r.BASE: "Recipient", r.INTACT: "Intact 3.22B", **r.ADAPTERS, **r.PHYSICAL}
+NAMES = {r.BASE: "Recipient", r.INTACT: "Intact 3.22B", **r.ALL, **r.PHYSICAL}
 
 
 def retained(teacher, previous, edited):

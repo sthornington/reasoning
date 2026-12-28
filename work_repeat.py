@@ -44,7 +44,7 @@ FILES = (
     *z.native.STREAM,
     *z.trajectory.FILES,
     *z.cp.FILES,
-    *z.rm.ADAPTERS,
+    *z.rm.ALL,
     *o.f.parcels.ARMS,
 )
 

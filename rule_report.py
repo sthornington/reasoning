@@ -179,6 +179,7 @@ def head_to_head(budget, results):
         ("rule-selected", r.FILES),
         ("track-24-gatedone", r.PHYSICAL),
         (reduced.KEEP, (reduced.PARENT, reduced.REST, reduced.SVD)),
+        ("rule-balanced", (reduced.PARENT, "rule-skewed")),
     ):
         if edit not in results:
             continue
@@ -367,7 +368,7 @@ def report():
             vals = scored(r.panels()["train"], rec, hits, domain)["scores"]
             lines.append(row(domain, vals[1], vals[2], vals[5]))
         lines.append("")
-    trained = {k: fit.checked(k) for k in r.FILES if fit.marker(k).exists()}
+    trained = {k: fit.checked(k) for k in r.TRAINED if fit.marker(k).exists()}
     if trained:
         info = s.c.w.checked(r.BASE)
         lines += [
@@ -380,7 +381,7 @@ def report():
             ls = meta["losses"]
             lines.append(
                 row(
-                    r.FILES[k],
+                    r.TRAINED[k],
                     ", ".join(map(str, meta["layers"])),
                     f"{meta['adapter_parameters']:,}",
                     f"{meta['bytes']:,}",

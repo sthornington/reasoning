@@ -11,3 +11,9 @@ REDUCED = {
     "rule-singular": "Rank four SVD",
 }
 ADAPTERS = {**FILES, **REDUCED}
+BALANCE = {
+    "rule-balanced": "Balanced names",
+    "rule-skewed": "Skewed names",
+}
+TRAINED = {**FILES, **BALANCE}
+ALL = {**ADAPTERS, **BALANCE}
