@@ -270,6 +270,21 @@ Grid navigation and revised evidence accounted for nine of the ten net gains on 
 
 Of 17 recovered pairs on the first panel, the uncut 3.22B student already solved 15. It solved both recovered pairs on the repeat. The starting cut had returned two nonempty answers on every gained and lost pair on both panels. The [paired comparisons](reports/cognition.md#which-teacher-decisions-are-recoverable-after-compression) track which changes coincided with a different stopping procedure.
 
+## Which stage changed the answers?
+
+**Changing who generated the work had the larger estimated effect on both panels.** We selected grid navigation and revised evidence because those two skills drove the reversal. We used the [same 48 pairs](reports/cognition.md#did-changing-the-writer-or-the-reader-drive-the-reversal) the 120B teacher solved. We let either the original cut or the edited model generate partial work and let either model read it to finish the answer. Each pair received the same work length in all four combinations. A successful pair needs two correct answers.
+
+| Panel | Both stages original | Edited writer only | Edited reader only | Both stages edited |
+|---|---:|---:|---:|---:|
+| Main, 32 pairs | 9 | 12 | 10 | 12 |
+| Repeat, 16 pairs | 11 | 6 | 10 | 6 |
+
+Switching writers gained an estimated 2.5 pairs on the main panel and lost 4.5 on the repeat, averaging over the two readers. Switching readers gained half a pair and lost half a pair respectively. These directions matched our [prediction](ACTIVATIONS.md#did-changing-the-writer-or-the-reader-drive-the-reversal). The 95% intervals for the writer ranged from −3.5 to +9.0 and −9.5 to +0.5 pairs. Both include zero.
+
+**The first 96 tokens were seldom enough.** Closing the work at the training limit gave the original model two pairs and one pair respectively. The edited model solved none on either panel. Allowing the matched amount of work, averaging 453 and 437 tokens, substantially improved both. Substituting the paired question's work at the same length reduced the original model to zero pairs on each panel and the edited model to zero and one. These interventions can include a candidate answer in the work. They measure how the answer depends on that text. They cannot establish how the model derived it.
+
+**Equal totals concealed different successes.** We also regenerated full answers without intervention. On the main panel both runs showed a net gain of nine pairs. The first run gained 13 and lost four. The second gained ten and lost one. Seven gains and one loss involved the same pairs twice. On the repeat panel the net losses were four and three, with one common gain and four common losses. Regrouping these same prompts can change which problems the models solve.
+
 ## Can the student reuse a tool adapter after a different cut?
 
 The original and new 2.69B cuts retain 24 blocks of 256 channels per layer in 26 layers. Both descend from the same 3.22B checkpoint. They share 542 of 624 blocks. Only 374 of the shared blocks occupy the same position. We put the tool adapter's columns back in the parent's coordinates, filled missing positions with zero and gathered the new cut's columns. We verified the saved factors and their outputs on test inputs.

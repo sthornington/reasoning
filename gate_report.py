@@ -36,6 +36,7 @@ def report():
     import stream_reason
     import stream_stop
     import stream_transfer
+    import trade_report
     import trajectory_cut
     import trajectory_prompt
     import width_answers
@@ -179,6 +180,7 @@ def report():
         + stream_stop.report()
         + work_cross.report()
         + trajectory_cut.report()
+        + trade_report.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()

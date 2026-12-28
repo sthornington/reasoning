@@ -9935,6 +9935,44 @@ Lost counts searches solved only by the earlier endpoint out of the two. We coun
 | First | 24 | Quiet | 20 | 2 | 2 | 0 | 0 | -7 |
 | First | 24 | Random | 20 | 8 | 7 | 0 | 0 | -16 |
 
+### Did changing the writer or the reader drive the reversal?
+
+We [cross the two stages](ACTIVATIONS.md#did-changing-the-writer-or-the-reader-drive-the-reversal) on grid and revised evidence pairs. The 120B reference solved every selected pair. Original and rerun count complete pairs under autonomous decoding. Flips count individual answers that changed correctness when we regrouped the prompts. Empty closes the work field immediately. Tokens is the mean length of matched work, rounded down.
+
+| Width | Teacher | Panel | File | Pairs | Original | Rerun | Flips | Empty | Tokens |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | Main | Cut | 32 | 12 | 12 | 11 | 1 | 453 |
+| 2.69B | 14B | Main | Response | 32 | 21 | 21 | 9 | 2 | 453 |
+| 2.69B | 14B | Repeat | Cut | 16 | 8 | 10 | 6 | 1 | 437 |
+| 2.69B | 14B | Repeat | Response | 16 | 4 | 7 | 5 | 0 | 437 |
+
+We compare the same pairs across the two autonomous runs with different batch neighbors. A gain means the response fit solved a pair the cut missed. Both counts refer to the very same gains or losses appearing twice. Opposite means that one run gained and the other lost that pair. This is a sensitivity check on repeated questions.
+
+| Width | Teacher | Panel | Gains | Losses | Rerun gains | Rerun losses | Both gains | Both losses | Opposite |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | Main | 13 | 4 | 10 | 1 | 7 | 1 | 0 |
+| 2.69B | 14B | Repeat | 1 | 5 | 3 | 6 | 1 | 4 | 0 |
+
+Each column gives the writer first and then the reader. Short caps the matched work at 96 tokens. Partner substitutes work from the other question at the same length. Mixed and partner results are diagnostic. Only the unassisted runs count toward deployment.
+
+| Width | Teacher | Panel | Work | Pairs | Cut, cut | Response, cut | Cut, response | Response, response |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| 2.69B | 14B | Main | short | 32 | 2 | 0 | 0 | 0 |
+| 2.69B | 14B | Main | matched | 32 | 9 | 12 | 10 | 12 |
+| 2.69B | 14B | Main | partner | 32 | 0 | 0 | 0 | 0 |
+| 2.69B | 14B | Repeat | short | 16 | 1 | 0 | 0 | 0 |
+| 2.69B | 14B | Repeat | matched | 16 | 11 | 6 | 10 | 6 |
+| 2.69B | 14B | Repeat | partner | 16 | 0 | 1 | 0 | 1 |
+
+The contribution of changing each stage is averaged over both choices of the other stage. The two contributions sum to the net change in correct pairs. Interaction measures how much the gain from changing the writer depends on which reader we use. Descriptive intervals resample whole pairs within skill.
+
+| Width | Teacher | Panel | Work | Writer | 95% interval | Reader | 95% interval | Interaction | 95% interval |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | Main | short | -1.0 | -2.5 to +0.0 | -1.0 | -2.5 to +0.0 | +2.0 | +0.0 to +5.0 |
+| 2.69B | 14B | Main | matched | +2.5 | -3.5 to +9.0 | +0.5 | +0.0 to +1.5 | -1.0 | -3.0 to +0.0 |
+| 2.69B | 14B | Repeat | short | -0.5 | -1.5 to +0.0 | -0.5 | -1.5 to +0.0 | +1.0 | +0.0 to +3.0 |
+| 2.69B | 14B | Repeat | matched | -4.5 | -9.5 to +0.5 | -0.5 | -1.5 to +0.0 | +1.0 | +0.0 to +3.0 |
+
 ### Does the prompt change which removal works best?
 
 Use [the same 32 fresh pairs](ACTIVATIONS.md#which-prompt-change-reverses-the-effect-of-matching) for every row. Guided adds the reasoning instructions. Alternate changes wording while retaining the problem and answer. Open samples the start of work. Closed samples the response boundary after empty work. Count pairs with less change error under matching. Positive reductions favor the matched cut relative to the indicated alternative. Intervals use 2,000 paired resamples within skill and difficulty. All measurements precede any generated answer.

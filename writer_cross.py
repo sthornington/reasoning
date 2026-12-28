@@ -75,8 +75,10 @@ def samples():
                     raise ValueError("Missing pair or reference")
             questions.extend(items)
             ids.extend(book[live.DIRECT, q.prompt] for q in items)
-    if len({q.prompt for q in questions}) != len(questions) or any(
-        seq[-1] != 34 or len(seq) + live.BUDGET > live.pr.CONTEXT for seq in ids
+    if (
+        len({q.uid for q in questions}) != len(questions)
+        or len({q.prompt for q in questions}) != len(questions)
+        or any(seq[-1] != 34 or len(seq) + live.BUDGET > live.pr.CONTEXT for seq in ids)
     ):
         raise ValueError("Changed prompts")
     return questions, ids
@@ -316,8 +318,32 @@ def estimate(cells):
     return values
 
 
+def repeat_changes(old, new):
+    def compare(pair):
+        a, b = pair
+        return [y - x for x, y in zip(a, b, strict=True)]
+
+    first = compare(old)
+    again = compare(new)
+    if (
+        not first
+        or len(first) != len(again)
+        or any(x not in (-1, 0, 1) for x in first + again)
+    ):
+        raise ValueError("Unmatched pair outcomes")
+    return [
+        first.count(1),
+        first.count(-1),
+        again.count(1),
+        again.count(-1),
+        sum(a == b == 1 for a, b in zip(first, again, strict=True)),
+        sum(a == b == -1 for a, b in zip(first, again, strict=True)),
+        sum(a * b < 0 for a, b in zip(first, again, strict=True)),
+    ]
+
+
 def report():
-    stages, endpoints, impact = [], [], []
+    stages, endpoints, impact, repeated = [], [], [], []
     for n, width in t.WIDTHS.items():
         for teacher in e.TEACHERS:
             if not marker(n, teacher).exists():
@@ -330,11 +356,16 @@ def report():
                 label = [width, teacher, panel]
                 take = slice(start, start + count * 2)
                 lens = keep[start // 2 : start // 2 + count]
+                original_pairs, new_pairs = [], []
                 for i, key in enumerate(files(n, teacher)):
                     old = cfg["original"][key][take]
                     new = result["natural"][i][take]
                     reader = result["readers"][i]
                     hits = [v == "right" for v in new]
+                    original_pairs.append(
+                        [int(a and b) for a, b in zip(old[::2], old[1::2], strict=True)]
+                    )
+                    new_pairs.append(pair_scores(new))
                     endpoints.append(
                         row(
                             *label,
@@ -350,6 +381,7 @@ def report():
                             sum(lens) // count,
                         )
                     )
+                repeated.append(row(*label, *repeat_changes(original_pairs, new_pairs)))
                 for arm in LENGTHS:
                     cells = [
                         pair_scores(out[take])
@@ -370,6 +402,12 @@ def report():
         "| Width | Teacher | Panel | File | Pairs | Original | Rerun | Flips | Empty | Tokens |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|",
         *endpoints,
+        "",
+        "We compare the same pairs across the two autonomous runs with different batch neighbors. A gain means the response fit solved a pair the cut missed. Both counts refer to the very same gains or losses appearing twice. Opposite means that one run gained and the other lost that pair. This is a sensitivity check on repeated questions.",
+        "",
+        "| Width | Teacher | Panel | Gains | Losses | Rerun gains | Rerun losses | Both gains | Both losses | Opposite |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *repeated,
         "",
         "Each column gives the writer first and then the reader. Short caps the matched work at 96 tokens. Partner substitutes work from the other question at the same length. Mixed and partner results are diagnostic. Only the unassisted runs count toward deployment.",
         "",
