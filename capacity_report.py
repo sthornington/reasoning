@@ -10,6 +10,7 @@ import capacity_lessons as lessons
 import capacity_live as c
 import capacity_prefix as prefix
 import channel_contrast as contrast
+import channel_feedback as feedback
 import channel_joint as joint
 import channel_wide as wide
 import evidence_gain as eg
@@ -31,6 +32,15 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    feedback.MATCH: (
+        feedback.LOCAL,
+        feedback.ROTATE,
+        joint.JOINT,
+        joint.BASE,
+        c.z.t.INTACT,
+    ),
+    feedback.LOCAL: (joint.JOINT, joint.BASE),
+    feedback.ROTATE: (joint.JOINT, joint.BASE),
     contrast.DECISIONS[0]: (
         contrast.keys(19, timing=True)[1],
         *contrast.keys(19),
@@ -283,6 +293,60 @@ def channel_tables(data, labels, *, larger=False):
         "Joint wins a pair when its packed premise error is lower than that of the control. The intervals resample pairs within each skill and difficulty group. The primary comparison uses complete answers in the reasoning panels below.",
         "",
         "| Control | Wins /32 | Reduction | 95% interval |",
+        "|---|---:|---:|---:|",
+        *comparisons,
+        "",
+    ]
+
+
+def propagated():
+    if not feedback.DONE.exists():
+        return []
+    study = feedback.checked()
+    files = study["files"]
+    base = joint.checked()["files"]
+    ref = base[joint.BASE]
+    metrics = []
+    for k in m.FEEDBACK:
+        v = files[k]
+        layers = v["layers"]
+        entered = sum(
+            len(set(second) - set(first))
+            for first, second in zip(ref["indices"], v["indices"], strict=True)
+        )
+        metrics.append(
+            row(
+                LABELS[k],
+                sum(len(x["steps"]) for x in layers),
+                entered,
+                f"{1 - sum(x['after'] for x in layers) / sum(x['before'] for x in layers):.2%}",
+                f"{sum(x['packed_loss'] for x in layers):.1f}",
+                *(f"{m.x.error(study, v[key]):.4f}" for key in ("unpacked", "losses")),
+            )
+        )
+    comparisons = [
+        row(LABELS[k], *compare_errors(files[feedback.MATCH]["losses"], v["losses"]))
+        for k, v in [
+            (feedback.LOCAL, files[feedback.LOCAL]),
+            (feedback.ROTATE, files[feedback.ROTATE]),
+            (joint.JOINT, base[joint.JOINT]),
+            (joint.BASE, ref),
+        ]
+    ]
+    return [
+        "### Can the next cut compensate for earlier quantized cuts?",
+        "",
+        f"Each [channel selection](ACTIVATIONS.md#can-individual-channel-selection-compensate-for-earlier-quantized-cuts) retains 4,864 channels per layer and produces a standalone file with {ref['parameters']:,} parameters in {ref['bytes']:,} bytes. Each layer sees the effects of its own earlier cuts after quantization. Matched uses the current example's error, Local ignores the error and Rotated uses another example's error from the same group.",
+        "",
+        "Changed counts new survivors compared with the fixed individual selection. Fit reduction compares each method against its own initial cost at the same input. Each method optimizes a different cost. Packed loss sums squared deviations from the intact residual stream across all training positions and layers. The last two columns use the same 32 independent pairs and measure relative change error before and after packing.",
+        "",
+        "| File | Exchanges | Changed | Fit reduction | Packed loss | Before packing | After packing |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *metrics,
+        "",
+        "Positive reductions favor the matched file. Descriptive 95% intervals resample whole pairs within skill and difficulty. The automatic reasoning and tool tests measure free generation separately.",
+        "",
+        "| Reference | Matched better /32 | Error reduction | Paired 95% interval |",
         "|---|---:|---:|---:|",
         *comparisons,
         "",
@@ -1361,6 +1425,7 @@ def tools():
                     *m.ROUTES,
                     *m.CONTRAST,
                     *m.TIMING,
+                    *m.FEEDBACK,
                 ):
                     if trial in deployments:
                         scores, doc = deployments[trial]
@@ -1427,6 +1492,7 @@ def tools():
                     *m.ROUTES,
                     *m.CONTRAST,
                     *m.TIMING,
+                    *m.FEEDBACK,
                 ):
                     paired.append(
                         row(
@@ -1523,6 +1589,7 @@ def report():
         + projections()
         + interactions()
         + contrasts()
+        + propagated()
         + replies()
         + levels()
         + prefixes()

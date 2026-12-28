@@ -210,6 +210,7 @@ def order_followups(early_layouts, trimmed):
     import card_order_fit
     import card_parity
     import channel_contrast
+    import channel_feedback
     import channel_joint
     import channel_policy
     import channel_wide
@@ -1410,9 +1411,16 @@ def order_followups(early_layouts, trimmed):
                                                         )
                                                     for name in rule_switch.rm.SUBSET:
                                                         yield transfer_trials.pop(name)
+                                                    yield channel_feedback.job()
+                                                    yield from capacity_live.jobs(
+                                                        "direct", capacity_mix.FEEDBACK
+                                                    )
                                                     for name in rule_switch.rm.SUBSET:
                                                         yield rule_switch.trial(name)
                                                         yield rule_direct.job(name)
+                                                    yield from capacity_live.jobs(
+                                                        "fresh", capacity_mix.FEEDBACK
+                                                    )
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST
                                                 )
@@ -1423,6 +1431,10 @@ def order_followups(early_layouts, trimmed):
                                                     ),
                                                 )
                                             yield from transfer_trials.values()
+                                            for panel in ("repeat", "main"):
+                                                yield from capacity_live.jobs(
+                                                    panel, capacity_mix.FEEDBACK
+                                                )
                                             # Test the complete edit history against the
                                             # deliberating teacher before more short screens.
                                             history = (

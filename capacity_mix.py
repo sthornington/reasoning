@@ -61,6 +61,11 @@ WIDE_JOINT = {
     "wide-joint": "Joint 2.69B",
     "wide-sign": "Scrambled 2.69B",
 }
+FEEDBACK = {
+    "feedback-match": "Matched residual 2.39B",
+    "feedback-local": "Local residual 2.39B",
+    "feedback-rotate": "Rotated residual 2.39B",
+}
 CONTRAST = {
     f"contrast-{n}-{arm}": f"{arm.title()} {size}"
     for n, size in ((19, "2.39B"), (24, "2.69B"))
@@ -77,6 +82,7 @@ ROUTES = {
     "route-shuffled": "Card shuffled",
 }
 ALL = {
+    **FEEDBACK,
     **ROUTES,
     **FILES,
     **RAW,
