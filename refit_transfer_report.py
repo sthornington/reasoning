@@ -29,6 +29,43 @@ def transfers(ref, prior, current):
     ]
 
 
+def matched_errors(a, b, first, second):
+    """Count an improvement only on the same pair as the behavioral change."""
+    better = {i for i, (u, v) in enumerate(zip(a, b, strict=True)) if v < u}
+    return [
+        len(better),
+        len(better & (second - first)),
+        len(better & (first - second)),
+        len(second - first),
+        len(first - second),
+    ]
+
+
+def by_pair(data):
+    rows = []
+    for role, entries in data.items():
+        if role == "teacher":
+            continue
+        for i, cases in enumerate(t.panels()):
+            outcomes = {k: summarize(rec, cases, i)[1] for k, rec in entries.items()}
+            for prior, arm in (
+                ("cut", "refrozen"),
+                ("cut", "reflow"),
+                ("refrozen", "reflow"),
+            ):
+                before, after = (entries[k]["errors"][i][0] for k in (prior, arm))
+                rows.append(
+                    row(
+                        t.LABELS[role],
+                        i + 1,
+                        t.ARMS[prior],
+                        t.ARMS[arm],
+                        *matched_errors(before, after, outcomes[prior], outcomes[arm]),
+                    )
+                )
+    return rows
+
+
 def report():
     data = {r: t.checked(r) for r in t.LABELS if t.marker(r).exists()}
     if not data:
@@ -124,6 +161,12 @@ def report():
         "| Model | Set | Fit | Compared with | Gained | Lost | Teacher kept | Missed | Gained | Lost |",
         "|---|---:|---|---|---:|---:|---:|---:|---:|---:|",
         *gains,
+        "",
+        "Does lower activation error predict better decisions on the same questions? This exploratory comparison counts pairs with strictly smaller squared error. The next two columns restrict gains and losses to those pairs. The final two include all 64 pairs. Small numbers of successful pairs limit what we can infer.",
+        "",
+        "| Model | Set | From | To | Lower error /64 | Gained there | Lost there | All gained | All lost |",
+        "|---|---:|---|---|---:|---:|---:|---:|---:|",
+        *by_pair(data),
         "",
         "Counts cover the text model. Peak allocated GPU memory includes experimental controls held in the same process. Batch times cover generation on all 128 prompts per set. These measurements cannot establish standalone file size or deployment memory.",
         "",

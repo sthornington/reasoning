@@ -64,20 +64,20 @@ def spec(role):
     return cfg
 
 
-def generate(engine, cases):
+def generate(engine, cases, budget=BUDGET):
     start = time.monotonic()
     rows = []
     for offset in range(0, len(cases), BATCH):
         group = cases[offset : offset + BATCH]
         output = engine.generate(
-            [(tr.bal.s.lessons.DIRECT, q.prompt) for q in group], BUDGET
+            [(tr.bal.s.lessons.DIRECT, q.prompt) for q in group], budget
         )
         for q, (text, n, done) in zip(group, output, strict=True):
             rows.append([q.uid, text.strip() if done else "", n, done])
     return {"rows": rows, "seconds": time.monotonic() - start}
 
 
-def outcome(record, cases):
+def outcome(record, cases, budget=BUDGET):
     if not 0 < record["seconds"] < math.inf:
         raise ValueError("Bad timing")
     hits = set()
@@ -88,9 +88,9 @@ def outcome(record, cases):
             uid != q.uid
             or type(done) != bool
             or type(n) != int
-            or not 0 <= n <= BUDGET
+            or not 0 <= n <= budget
             or not isinstance(answer, str)
-            or (not done and (answer or n != BUDGET))
+            or (not done and (answer or n != budget))
         ):
             raise ValueError("Changed or incomplete reply")
         if done and answer.casefold() == q.answer.casefold():
@@ -149,9 +149,10 @@ def repaired(engine, kind, ids, pos, arrays):
                 raise ValueError("Projection rollback failed")
 
 
-def trial(role, engine, cfg):
+def trial(role, engine, cfg, *, questions=None, budget=BUDGET):
     import torch
 
+    questions = panels() if questions is None else questions
     base = cfg["base"]
     info = tr.checked(role)
     batches = tr.batches(engine)
@@ -175,14 +176,17 @@ def trial(role, engine, cfg):
             raise ValueError("Changed parameter budget")
         measured = states()
         torch.cuda.reset_peak_memory_stats()
-        replies = [generate(engine, items) for items in panels()]
+        replies = [generate(engine, items, budget) for items in questions]
         err = [
             r.t.paired_energy([a], [b]) for a, b in zip(measured, targets, strict=True)
         ]
         print(
             role,
             arm,
-            [len(outcome(s, c)[1]) for s, c in zip(replies, panels(), strict=True)],
+            [
+                len(outcome(s, c, budget)[1])
+                for s, c in zip(replies, questions, strict=True)
+            ],
             flush=True,
         )
         return {

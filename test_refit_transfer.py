@@ -87,3 +87,34 @@ class Transfer(unittest.TestCase):
             self.assertIn(job, available)
             if role != "teacher":
                 self.assertIn(rt.tr.marker(role), job.requires)
+
+    def test_deliberation_balance_and_loss_accounting(self):
+        import refit_deliberation as long
+        from refit_transfer_report import transfers
+
+        for group in long.panels():
+            self.assertEqual(len(group), 32)
+            for part in (group[:16], group[16:]):
+                self.assertTrue(
+                    all(
+                        sum(q.domain == d for q in part) == 4
+                        for d in rt.tr.bal.s.lessons.KINDS
+                    )
+                )
+            rows = [[q.uid, "", long.BUDGET, False] for q in group]
+            self.assertEqual(
+                rt.outcome({"rows": rows, "seconds": 2}, group, long.BUDGET),
+                (set(), set()),
+            )
+            self.assertRaises(
+                ValueError, rt.outcome, {"rows": rows, "seconds": 2}, group
+            )
+        self.assertEqual(transfers({1, 2, 3}, {1, 2, 4}, {2, 3, 5}), [2, 1, 1, 1])
+        self.assertEqual(len(list(long.jobs())), 4)
+
+    def test_alignment_is_on_the_same_questions(self):
+        from refit_transfer_report import matched_errors
+
+        self.assertEqual(
+            matched_errors([4, 3, 2, 1], [3, 3, 1, 2], {0, 1}, {2, 3}), [2, 1, 1, 2, 2]
+        )

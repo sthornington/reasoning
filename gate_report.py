@@ -39,6 +39,7 @@ def report():
     import parcel_report
     import preserve_report
     import reasoned_action
+    import refit_deliberation
     import refit_report
     import refit_transfer_report
     import request_stop
@@ -215,6 +216,7 @@ def report():
         + web_reverse_report.report()
         + refit_report.report()
         + refit_transfer_report.report()
+        + refit_deliberation.report()
         + packed_gain.report()
         + writer_distill.report()
         + writer_geometry.report()

@@ -9461,7 +9461,7 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, local only | 17 | 16 | 79 | 0 | 3,407.9 | 334.0 | 1 | 1 | 8 |
 | 2.69B, rotated error | 10 | 10 | 85 | 0 | 3,407.9 | 375.4 | 8 | 4 | 12 |
 | 2.08B, matched error | – | – | – | – | – | – | 0 | 0 | 0 |
-| 2.08B, local only | – | – | – | – | – | – | 0 | 0 | 0 |
+| 2.08B, local only | 0 | 0 | 95 | 0 | 3,096.7 | 104.3 | 0 | 0 | 0 |
 | 2.08B, rotated error | – | – | – | – | – | – | 0 | 0 | 0 |
 | 2.69B, block scales | 22 | 21 | 74 | 0 | 3,407.9 | 349.8 | 15 | 2 | 0 |
 | 2.69B, row scales | 25 | 23 | 72 | 0 | 3,407.9 | 336.5 | 1 | 1 | 10 |
@@ -9505,6 +9505,8 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 8B lookup control | – | – | – | – | – | – | 35 | 8 | 1 |
 | 2.69B, Layer 7 alone | – | – | – | – | – | – | 2 | 1 | 8 |
 | 2.69B, Layer 25 alone | – | – | – | – | – | – | 23 | 1 | 1 |
+| 2.69B, 14B restore layer 7 group | – | – | – | – | – | – | 8 | 4 | 6 |
+| 2.69B, 14B restore layer 25 group | – | – | – | – | – | – | 0 | 0 | 6 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -9856,6 +9858,7 @@ Cutoff and invalid count opening failures across 144 cases. Search counts comple
 | 768 | 2.69B, local only | 91 | 18 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 22 |
 | 768 | 2.69B, 14B matched actions | 58 | 28 | 3 | 8 | 0 | 0 | 0 | 0 | 0 | 22 |
 | 768 | 2.69B, 14B pooled actions | 75 | 21 | 1 | 4 | 0 | 0 | 0 | 0 | 0 | 22 |
+| 768 | 2.08B, local only | 52 | 92 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 |
 | 768 | 2.69B, 14B full command | 108 | 8 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 22 |
 
 ### Does an irrelevant observation change the month requested?
@@ -9896,6 +9899,7 @@ These 24 paired trials keep the question and cards fixed. Both require a web req
 | 768 | 2.69B, local only | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 24 |
 | 768 | 2.69B, 14B matched actions | 0 | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 18 |
 | 768 | 2.69B, 14B pooled actions | 5 | 4 | 2 | 2 | 3 | 0 | 0 | 0 | 20 |
+| 768 | 2.08B, local only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
 | 768 | 2.69B, 14B full command | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 24 |
 
 ### Did the student count cards instead of identifying the missing one?
@@ -10668,6 +10672,12 @@ The [reversal experiment](ACTIVATIONS.md#can-reversing-the-late-exchange-restore
 | 2.69B, 14B restore layer 7 group | Check | 0.5624 | 4 | 0 | 0 | 0 | 1 | 0 | 7 | 8 |
 | 2.69B, 14B restore layer 25 group | Fit | 0.8051 | 6 | 3 | 1 | 0 | 2 | 0 | 8 | 9 |
 | 2.69B, 14B restore layer 25 group | Check | 0.8278 | 5 | 0 | 0 | 0 | 1 | 0 | 7 | 8 |
+| 2.69B, 8B full command | Fit | 0.5276 | 7 | 0 | 1 | 0 | 2 | 0 | 16 | 0 |
+| 2.69B, 8B full command | Check | 0.5315 | 6 | 0 | 1 | 0 | 1 | 0 | 12 | 0 |
+| 2.69B, 8B restore layer 7 group | Fit | 0.6022 | 6 | 1 | 1 | 0 | 2 | 0 | 10 | 6 |
+| 2.69B, 8B restore layer 7 group | Check | 0.5933 | 6 | 0 | 1 | 0 | 1 | 0 | 11 | 2 |
+| 2.69B, 8B restore layer 25 group | Fit | 0.8330 | 6 | 1 | 1 | 0 | 2 | 0 | 6 | 12 |
+| 2.69B, 8B restore layer 25 group | Check | 0.8409 | 6 | 1 | 1 | 0 | 1 | 0 | 4 | 9 |
 
 Autonomous calls and reading on the independent catalog with the exported files.
 
@@ -10676,9 +10686,105 @@ Autonomous calls and reading on the independent catalog with the exported files.
 | 24 | 120B teacher | 23 | 8 | 2 | 87 | 0 | 29 | 20 | 5 | 15 |
 | 24 | 2.69B, local only | 11 | 0 | 109 | 0 | 0 | 1 | 1 | 0 | 8 |
 | 24 | 2.69B, 14B full command | 80 | 0 | 40 | 0 | 0 | 19 | 8 | 0 | 4 |
+| 24 | 2.69B, 14B restore layer 7 group | 44 | 0 | 76 | 0 | 0 | 8 | 4 | 0 | 6 |
+| 24 | 2.69B, 14B restore layer 25 group | 0 | 0 | 120 | 0 | 0 | 0 | 0 | 0 | 6 |
+| 24 | 2.69B, 8B full command | 118 | 0 | 2 | 0 | 0 | 35 | 8 | 0 | 1 |
 | 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
 | 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
 | 768 | 2.69B, 14B full command | 8 | 0 | 9 | 8 | 95 | 2 | 0 | 0 | 5 |
+
+Recovered counts local successes lost in the full edit and solved after reversal. New counts questions missed by both earlier files. Lost counts successes of the full edit lost after reversal. Minimal requires a correct decision with the shortest permitted tool sequence.
+
+| Panel | File | Task | Local | Full | Reversal | Recovered | New | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, 14B restore layer 7 group | minimal | 1 | 8 | 4 | 0 | 0 | 4 |
+| Tools 24 | 2.69B, 14B restore layer 25 group | minimal | 1 | 8 | 0 | 0 | 0 | 8 |
+| Tools 24 | 2.69B, 14B restore layer 7 group | reading | 8 | 4 | 6 | 1 | 1 | 0 |
+| Tools 24 | 2.69B, 14B restore layer 25 group | reading | 8 | 4 | 6 | 3 | 2 | 3 |
+| Tools 24 | 2.69B, 14B restore layer 7 group | pairs | 0 | 0 | 0 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B restore layer 25 group | pairs | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Gained and lost below count the same reference successes compared with the full-command file. All lost includes losses on questions the reference missed.
+
+| Panel | File | Task | Reference | Solved | Kept | Missed | Gained | Lost | All lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tools 24 | 2.69B, 14B full command | Correct month, no observation | 17 | 11 | 9 | 8 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Correct month, misleading | 6 | 8 | 2 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Complete searches | 20 | 8 | 6 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B full command | Reading | 15 | 4 | 4 | 11 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 14B restore layer 7 group | Correct month, no observation | 17 | 5 | 4 | 13 | 0 | 5 | 6 |
+| Tools 24 | 2.69B, 14B restore layer 7 group | Correct month, misleading | 6 | 3 | 1 | 5 | 0 | 1 | 5 |
+| Tools 24 | 2.69B, 14B restore layer 7 group | Complete searches | 20 | 4 | 3 | 17 | 0 | 3 | 4 |
+| Tools 24 | 2.69B, 14B restore layer 7 group | Reading | 15 | 6 | 6 | 9 | 2 | 0 | 0 |
+| Tools 24 | 2.69B, 14B restore layer 25 group | Correct month, no observation | 17 | 0 | 0 | 17 | 0 | 9 | 11 |
+| Tools 24 | 2.69B, 14B restore layer 25 group | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 2 | 8 |
+| Tools 24 | 2.69B, 14B restore layer 25 group | Complete searches | 20 | 0 | 0 | 20 | 0 | 6 | 8 |
+| Tools 24 | 2.69B, 14B restore layer 25 group | Reading | 15 | 6 | 5 | 10 | 4 | 3 | 3 |
+
+| Panel | File | Runtime buffers MiB | Total batch seconds |
+|---|---|---:|---:|
+| Tools 24 | 2.69B, 14B full command | 3,407.9 | 9.1 |
+| Tools 24 | 2.69B, 14B restore layer 7 group | 3,407.9 | 7.0 |
+| Tools 24 | 2.69B, 14B restore layer 25 group | 3,407.9 | 4.4 |
+
+### Does the projection repair transfer to separate students?
+
+The [transfer protocol](ACTIVATIONS.md#does-the-projection-repair-transfer-to-separate-students) removes one quarter of each feed-forward layer using the checkpoint’s own activation ranking. The full output projection is then refitted from either intact or progressively repaired inputs. Only the originals supply target activations. The 120B model is a behavioral reference. The checkpoints share one family. These are in-memory BF16 trials.
+
+Each new panel has 64 pairs. Both generated answers must be correct within 24 tokens each. Each skill has 16 pairs. Evidence is supplied. Error is the norm of the discrepancy in the final hidden-state change divided by the norm of the intact change, measured before any answer tokens.
+
+| Model | Set | Fit | Error | Singles /128 | Pairs /64 | Balance | Order | Grid | Evidence |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 3B | 1 | Intact | 0.0000 | 21 | 1 | 0 | 1 | 0 | 0 |
+| 3B | 1 | Cut | 0.7940 | 19 | 0 | 0 | 0 | 0 | 0 |
+| 3B | 1 | fit on intact states | 0.6788 | 18 | 1 | 0 | 0 | 0 | 1 |
+| 3B | 1 | fit on repaired states | 0.7596 | 21 | 3 | 0 | 0 | 0 | 3 |
+| 3B | 2 | Intact | 0.0000 | 26 | 2 | 0 | 1 | 0 | 1 |
+| 3B | 2 | Cut | 0.7983 | 19 | 0 | 0 | 0 | 0 | 0 |
+| 3B | 2 | fit on intact states | 0.6625 | 15 | 0 | 0 | 0 | 0 | 0 |
+| 3B | 2 | fit on repaired states | 0.7615 | 18 | 0 | 0 | 0 | 0 | 0 |
+
+Positive reductions favor fitting on repaired inputs over fitting on intact inputs. Intervals resample complete pairs 2,000 times within skill and difficulty. They describe problem variation within a checkpoint.
+
+| Model | Set | Lower error /64 | Reduction | Descriptive 95% interval |
+|---|---:|---:|---:|---|
+| 3B | 1 | 9 | -0.0808 | -0.1006 to -0.0640 |
+| 3B | 2 | 7 | -0.0990 | -0.1191 to -0.0779 |
+
+The first two counts compare all pairs against the named baseline. The final four track the same successes as the 120B teacher. A dash indicates a pending reference.
+
+| Model | Set | Fit | Compared with | Gained | Lost | Teacher kept | Missed | Gained | Lost |
+|---|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 3B | 1 | Cut | Intact | 0 | 1 | – | – | – | – |
+| 3B | 1 | fit on intact states | Intact | 1 | 1 | – | – | – | – |
+| 3B | 1 | fit on intact states | Cut | 1 | 0 | – | – | – | – |
+| 3B | 1 | fit on repaired states | Intact | 3 | 1 | – | – | – | – |
+| 3B | 1 | fit on repaired states | Cut | 3 | 0 | – | – | – | – |
+| 3B | 2 | Cut | Intact | 0 | 2 | – | – | – | – |
+| 3B | 2 | fit on intact states | Intact | 0 | 2 | – | – | – | – |
+| 3B | 2 | fit on intact states | Cut | 0 | 0 | – | – | – | – |
+| 3B | 2 | fit on repaired states | Intact | 0 | 2 | – | – | – | – |
+| 3B | 2 | fit on repaired states | Cut | 0 | 0 | – | – | – | – |
+
+Does lower activation error predict better decisions on the same questions? This exploratory comparison counts pairs with strictly smaller squared error. The next two columns restrict gains and losses to those pairs. The final two include all 64 pairs. Small numbers of successful pairs limit what we can infer.
+
+| Model | Set | From | To | Lower error /64 | Gained there | Lost there | All gained | All lost |
+|---|---:|---|---|---:|---:|---:|---:|---:|
+| 3B | 1 | Cut | fit on intact states | 49 | 1 | 0 | 1 | 0 |
+| 3B | 1 | Cut | fit on repaired states | 28 | 3 | 0 | 3 | 0 |
+| 3B | 1 | fit on intact states | fit on repaired states | 9 | 1 | 0 | 2 | 0 |
+| 3B | 2 | Cut | fit on intact states | 53 | 0 | 0 | 0 | 0 |
+| 3B | 2 | Cut | fit on repaired states | 33 | 0 | 0 | 0 | 0 |
+| 3B | 2 | fit on intact states | fit on repaired states | 7 | 0 | 0 | 0 | 0 |
+
+Counts cover the text model. Peak allocated GPU memory includes experimental controls held in the same process. Batch times cover generation on all 128 prompts per set. These measurements cannot establish standalone file size or deployment memory.
+
+| Model | Fit | Parameters | Experiment peak MiB | Set 1 seconds | Set 2 seconds |
+|---|---|---:|---:|---:|---:|
+| 3B | Intact | 3,831,659,520 | 8,249.9 | 6.1 | 5.7 |
+| 3B | Cut | 3,279,584,256 | 7,197.5 | 6.6 | 5.0 |
+| 3B | fit on intact states | 3,279,584,256 | 7,197.5 | 6.6 | 5.0 |
+| 3B | fit on repaired states | 3,279,584,256 | 7,197.5 | 6.6 | 5.0 |
 
 ### Can existing quantization scales carry the correction?
 
@@ -10899,7 +11005,7 @@ The independent reference is the 120B model. The main panel gives each student i
 | 2.69B, 8B response fit | – | – | – | – | – | – | 0 | 20 | 9 | 6 |
 | 2.69B, 8B suppress response | – | – | – | – | – | – | 0 | 20 | 7 | 8 |
 | 2.69B, 8B reverse response | – | – | – | – | – | – | 1 | 19 | 9 | 6 |
-| 2.08B, local only | – | – | – | – | – | – | 0 | 20 | 0 | 15 |
+| 2.08B, local only | 0 | 0 | 95 | 0 | 3,096.7 | 104.3 | 0 | 20 | 0 | 15 |
 
 These comparisons count gains and losses on reference successes when switching to positive training. Intervals resample pairs within skill.
 
@@ -11020,6 +11126,7 @@ At 24 tokens per turn the 120B reference completed 20 of 120 minimal tool sequen
 | Export | First /120 | Minimal /120 | Kept /117 | Lost | Grounded /120 | Pairs kept /58 | Lost | Reading /24 | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2.69B, local only | 3 | 0 | 0 | 117 | 0 | 0 | 58 | 3 | 3,407.9 | 312.2 |
+| 2.08B, local only | 0 | 0 | 0 | 117 | 0 | 0 | 58 | 0 | 3,096.7 | 224.4 |
 
 ### Can a compressed writer reuse the tool adapter through the channel map?
 
@@ -11226,6 +11333,7 @@ Each game has three buttons with a fixed one-to-one mapping to three lamps. It t
 | Main | 2.69B, matched error | 24 | 24 | 23 | 23 | 1 | 1 |
 | Main | 2.69B, local only | 24 | 24 | 23 | 23 | 0 | 0 |
 | Main | 2.69B, rotated error | 24 | 24 | 24 | 24 | 0 | 0 |
+| Main | 2.08B, local only | 24 | 0 | 0 | 0 | 0 | 0 |
 | Main | 2.69B, block scales | 24 | 24 | 22 | 22 | 0 | 0 |
 | Main | 2.69B, row scales | 24 | 24 | 24 | 24 | 0 | 0 |
 | Main | 2.69B, shifted scales | 24 | 24 | 11 | 11 | 0 | 0 |
