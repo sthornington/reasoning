@@ -261,6 +261,7 @@ def order_followups(early_layouts, trimmed):
     import work_mask
     import work_orientation
     import work_preserve
+    import work_relearn
     import work_repeat
     import work_switch
 
@@ -485,8 +486,11 @@ def order_followups(early_layouts, trimmed):
             yield from reversed(list(gate_factorial.jobs()))
             for kind in card_order_fit.MODELS:
                 arms = card_order_fit.arms(kind)
-                yield card_order_fit.job(kind)
-                yield from state_tools.jobs("direct", arms)
+                if kind == "intact":
+                    yield card_order_fit.job(kind)
+                yield from state_tools.jobs(
+                    "direct", (k for k in arms if k != work_relearn.PARENT)
+                )
                 if kind == "intact":
                     yield gate_direction.job()
                 parent = (
@@ -499,7 +503,8 @@ def order_followups(early_layouts, trimmed):
                 else:
                     yield independent.pop("independent-direct-" + parent)
                 for key in arms:
-                    yield independent.pop("independent-direct-" + key)
+                    if key != work_relearn.PARENT:
+                        yield independent.pop("independent-direct-" + key)
                 if kind == "intact":
                     yield card_order_cut.job()
                     yield from state_tools.jobs("direct", card_order_cut.FILES)
@@ -531,7 +536,14 @@ def order_followups(early_layouts, trimmed):
                         ("order-intact-mapped", "delta-intact-full")
                     )
                     yield from layer_reserve.jobs(("return-mapped", "work-cut-full"))
+                    yield card_order_fit.job("cut")
+                    yield work_relearn.job()
+                    local = (work_relearn.PARENT, *card_order_fit.LOCAL)
+                    yield from state_tools.jobs("direct", local)
+                    for key in local:
+                        yield independent.pop("independent-direct-" + key)
                     yield from work_repeat.trials(("teacher",))
+                    yield from layer_reserve.jobs(local)
                     yield from state_transfer.trials(state_transfer.WORK[:2])
                     for key in gate_export.FILES:
                         yield independent.pop("independent-direct-" + key)
@@ -545,7 +557,7 @@ def order_followups(early_layouts, trimmed):
                 yield from layer_reserve.jobs(
                     k
                     for k in arms
-                    if k in card_order_fit.PRIMARY or k.endswith("-random")
+                    if k == card_order_fit.PRIMARY[0] or k.endswith("-random")
                 )
                 if kind == "intact":
                     yield from layer_reserve.jobs((parent,))

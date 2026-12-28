@@ -50,7 +50,12 @@ MASKS = {
     "mask-intact-parent": "Intact, masked tool update",
     "mask-intact-full": "Intact, masked repair",
 }
-FILES = {**FITS, **RETURNED, **PROTECTED, **DELTA, **ORIENT, **MASKS}
+LOCAL = {
+    "local-cut-full": "Cut, locally fitted repair",
+    "local-cut-scale": "Cut, locally scaled",
+    "local-cut-rotate": "Cut, locally rotated",
+}
+FILES = {**FITS, **RETURNED, **PROTECTED, **DELTA, **ORIENT, **MASKS, **LOCAL}
 DELTA_RECEIPT = ROOT / "delta" / "complete.json"
 PROTECT_RECEIPT = ROOT / "protect" / "complete.json"
 PRIMARY = tuple(k for k in FITS if k.endswith("-mapped"))
@@ -78,6 +83,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in LOCAL:
+        import work_relearn
+
+        return work_relearn.DONE
     if k in MASKS:
         import work_mask
 
@@ -392,6 +401,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in LOCAL:
+        import work_relearn
+
+        return work_relearn.checked()["edits"][k]
     if k in MASKS:
         import work_mask
 

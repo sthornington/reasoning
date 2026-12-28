@@ -5565,11 +5565,13 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, reverse signal | 0 | 95 | 0 | 0 | 24 | 0 | 2,916.78 | 69.5 |
 | 1.71B, digit mean | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 286.5 |
 | Intact, both orders | 29 | 67 | 7 | 8 | 16 | 0 | 3,694.36 | 127.1 |
+| Refit then cut, both orders | 22 | 73 | 10 | 0 | 24 | 0 | 3,411.53 | 36.8 |
 | Intact, work difference | 49 | 48 | 3 | 13 | 11 | 0 | 3,694.36 | 360.5 |
 | Intact, half difference | 43 | 53 | 5 | 8 | 16 | 0 | 3,694.36 | 259.4 |
 | Intact, reversed difference | 13 | 82 | 9 | 0 | 24 | 0 | 3,694.36 | 41.2 |
 | Intact, scaled down | 38 | 57 | 5 | 11 | 13 | 0 | 3,694.36 | 222.8 |
 | Intact, rotated change | 28 | 67 | 6 | 8 | 16 | 0 | 3,694.36 | 163.7 |
+| Cut, work difference | 21 | 74 | 8 | 0 | 24 | 0 | 3,411.53 | 126.8 |
 | 1.71B unadapted | 0 | 95 | 0 | 0 | 24 | 0 | 2,914.75 | 268.7 |
 | 1.71B, paired | 1 | 94 | 0 | 0 | 24 | 0 | 2,916.78 | 128.2 |
 
@@ -5599,11 +5601,13 @@ Use the [same 768-token policy](ACTIVATIONS.md#can-selective-restoration-work-at
 | 1.71B, reverse signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, digit mean | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | Intact, both orders | 5 | 7 | 8 | 8 | 0 | 0 | 1 |
+| Refit then cut, both orders | 0 | 11 | 6 | 5 | 0 | 0 | 0 |
 | Intact, work difference | 11 | 9 | 15 | 10 | 0 | 1 | 3 |
 | Intact, half difference | 10 | 7 | 16 | 8 | 0 | 1 | 1 |
 | Intact, reversed difference | 1 | 4 | 4 | 3 | 0 | 0 | 1 |
 | Intact, scaled down | 7 | 7 | 15 | 9 | 0 | 0 | 0 |
 | Intact, rotated change | 4 | 6 | 10 | 8 | 0 | 0 | 0 |
+| Cut, work difference | 0 | 2 | 5 | 13 | 0 | 0 | 1 |
 | 1.71B unadapted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1.71B, paired | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
@@ -5636,11 +5640,13 @@ Using the 2.69B cut as a common reference here, Restored counts pairs that the c
 | 1.71B, reverse signal | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, digit mean | 0/47 | 1/34 | 14 | 0 |
 | Intact, both orders | 17/47 | 4/34 | 7 | 1 |
+| Refit then cut, both orders | 14/47 | 4/34 | 10 | 0 |
 | Intact, work difference | 32/47 | 4/34 | 3 | 2 |
 | Intact, half difference | 28/47 | 5/34 | 5 | 1 |
 | Intact, reversed difference | 6/47 | 2/34 | 9 | 0 |
 | Intact, scaled down | 25/47 | 4/34 | 5 | 0 |
 | Intact, rotated change | 17/47 | 3/34 | 6 | 0 |
+| Cut, work difference | 11/47 | 4/34 | 8 | 0 |
 | 1.71B unadapted | 0/47 | 0/34 | 14 | 0 |
 | 1.71B, paired | 0/47 | 0/34 | 13 | 0 |
 
@@ -5674,11 +5680,13 @@ The 224 individual replies exclude game turns. Tokens include the controller's i
 | 1.71B, reverse signal | 18 | 68.8 | 155 | 13 | 56 | 0 |
 | 1.71B, digit mean | 25 | 320.0 | 90 | 85 | 49 | 51 |
 | Intact, both orders | 75 | 117.4 | 205 | 18 | 1 | 0 |
+| Refit then cut, both orders | 61 | 35.4 | 218 | 2 | 4 | 0 |
 | Intact, work difference | 112 | 372.0 | 162 | 62 | 0 | 1 |
 | Intact, half difference | 108 | 231.8 | 180 | 41 | 3 | 0 |
 | Intact, reversed difference | 47 | 33.8 | 220 | 2 | 2 | 0 |
 | Intact, scaled down | 99 | 182.0 | 197 | 24 | 3 | 0 |
 | Intact, rotated change | 75 | 135.9 | 191 | 23 | 10 | 0 |
+| Cut, work difference | 54 | 81.2 | 131 | 10 | 83 | 0 |
 | 1.71B unadapted | 5 | 343.5 | 0 | 96 | 128 | 12 |
 | 1.71B, paired | 11 | 145.5 | 0 | 38 | 186 | 6 |
 
@@ -5698,6 +5706,8 @@ The files use the same 768-token policy with the same adapter active throughout,
 | Cut, random sites | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Intact, both orders | Pairs /112 | 29 | 28 | 67 | 37 | 5 | 0 |
 | Intact, both orders | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
+| Refit then cut, both orders | Pairs /112 | 22 | 22 | 73 | 44 | 5 | 0 |
+| Refit then cut, both orders | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 | Intact, work difference | Pairs /112 | 49 | 47 | 48 | 16 | 4 | 0 |
 | Intact, work difference | Games /24 | 13 | 13 | 11 | 7 | 0 | 0 |
 | Intact, half difference | Pairs /112 | 43 | 42 | 53 | 23 | 5 | 0 |
@@ -5708,6 +5718,8 @@ The files use the same 768-token policy with the same adapter active throughout,
 | Intact, scaled down | Games /24 | 11 | 11 | 13 | 9 | 0 | 0 |
 | Intact, rotated change | Pairs /112 | 28 | 28 | 67 | 37 | 4 | 0 |
 | Intact, rotated change | Games /24 | 8 | 8 | 16 | 12 | 0 | 0 |
+| Cut, work difference | Pairs /112 | 21 | 21 | 74 | 45 | 5 | 0 |
+| Cut, work difference | Games /24 | 0 | 0 | 24 | 20 | 0 | 0 |
 
 ### Did the tool update end reasoning too soon?
 
@@ -5742,7 +5754,7 @@ We paired individual answers from the intact base with each update on the same 2
 
 ### Did the repair recover the same reasoning problems the tool update lost?
 
-Compare each repair to the original adapter trained on both card orders at the selected layers. At reduced width the comparator is the same adapter after removing the same channels. Missed counts wins of the unadapted base at that width lost to its adapter. Restored counts those exact wins regained. New counts wins absent from both. Dropped counts successes of the original adapter lost after repair. The teacher columns count the corresponding subset also solved by the 120B model.
+Compare each repair to its own tool adapter trained on both card orders at selected layers. The locally fitted rows use the adapter trained at reduced width. The transferred rows use the wide adapter after removing the same channels. Missed counts wins of the unadapted base at that width lost to its adapter. Restored counts those exact wins regained. New counts wins absent from both. Dropped counts successes of the original adapter lost after repair. The teacher columns count the corresponding subset also solved by the 120B model.
 
 | File | Test | Missed | Restored | Teacher among restored | New | Dropped | Teacher among dropped | Total |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -5756,6 +5768,8 @@ Compare each repair to the original adapter trained on both card orders at the s
 | Intact, scaled down | Games /24 | 12 | 4 | 4 | 0 | 1 | 1 | 11 |
 | Intact, rotated change | Pairs /112 | 37 | 5 | 5 | 0 | 6 | 5 | 28 |
 | Intact, rotated change | Games /24 | 12 | 3 | 3 | 0 | 3 | 3 | 8 |
+| Cut, work difference | Pairs /112 | 10 | 3 | 3 | 8 | 12 | 12 | 21 |
+| Cut, work difference | Games /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Does the signed repair generalize to new reasoning pairs and games?
 

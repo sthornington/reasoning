@@ -1600,3 +1600,14 @@ Force the same successful first lookup for every file. Pair a supplied measureme
 ## Is evidence sensitivity hidden by a general preference to answer?
 
 After seeing the training results, add a diagnostic with no new layer selection. For each restoration use the midpoint between its two training mean log odds as a single decision threshold. Apply it unchanged to every question in both test catalogs. Count how often a misleading observation raises the score within the same question and how often the two scores actually straddle the threshold in the correct order. Ties fail. The comparison only covers the binary choice on supplied first calls. It does not score arguments, generated sequences or model deployment.
+
+## Can we learn the repair again from a different student?
+
+Keep two transfer questions separate. Gathering the 3.22B adapter's surviving columns tests reuse of its weights. To test the procedure, start instead with the 2.69B model and its own tool adapter. Learn the card-order update at this width using the same 24 verified 120B trajectories. Reselect four sites by training activation swaps. Freeze every hyperparameter before the new fit. Use the narrow student's activations throughout and never use the full student's repaired factors, selected layers or predictions as targets.
+
+1. Capture the inputs to every down projection at 256 calculation positions without the tool adapter and 384 action positions with it. Use the same training prompts for both students.
+2. Fit input factors for the same two ridge regressions with penalty 0.02. The tool targets stay the same. For calculations reproduce the old update in one fit and suppress it in the other. Round each fit to the deployment precision, subtract replay from suppression and add the full difference to the original input factors. Freeze all output factors.
+3. Independently match the effective weight change with a scalar reduction and a rotation of the component outside the original row space at each layer. Require exact reload, unchanged file size, and rollback of the original logits. No trial selects its strength on test behavior.
+4. Use both catalogs, reading controls, both reasoning panels and games. Count each recovered and lost pair against this student's own tool adapter. Compare with the unadapted narrow model and the 120B teacher as separate references. A raw gain matching the scalar or rotation control leaves the mechanism unresolved. A gain that costs tool or game performance fails the conservation objective.
+
+This tests two widths of one model family using the same teacher. The smaller base shares model ancestry with the larger one. A transfer claim across architectures or teachers needs those factors varied separately.

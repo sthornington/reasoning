@@ -15,6 +15,17 @@ The repair kept 12 of the original 13 pairs and added 13. The net gain was 12 pa
 
 The [matched controls](INQUIRY.md#could-we-simply-weaken-the-tool-adapter) compare changes of the same size on the original questions. The [lookup experiment](INQUIRY.md#does-the-student-still-notice-the-wrong-measurement) tests why removing channels changed the decision to search.
 
+## Does the repair transfer to another student?
+
+**Transferring the learned weights failed at 2.69B.** We gathered the same surviving columns from the 3.22B tool adapter and its repair. Both ran on the physically narrower base. On the [original panel](reports/cognition.md#did-the-repair-recover-the-same-reasoning-problems-the-tool-update-lost) the transfer kept ten of 22 previously solved pairs and added eleven. All twelve lost pairs were teacher successes. Ordering fell from 11 of 16 pairs to two, while evidence comparisons rose from five to 13. Both narrow files missed all 24 games.
+
+| Student | Pairs before /112 | Pairs after /112 | Games before /24 | Games after /24 | Independent strict tools before /120 | After /120 |
+|---|---:|---:|---:|---:|---:|---:|
+| 3.22B, repair fitted at this width | 29 | 49 | 8 | 13 | 39 | 35 |
+| 2.69B, transferred columns | 22 | 21 | 0 | 0 | 41 | 34 |
+
+The [procedure for a second student](ACTIVATIONS.md#can-we-learn-the-repair-again-from-a-different-student) starts from its own tool adapter, maps its own activation sites and estimates its own correction. The target is to repeat the effect using the same fitting rule and independent measurements. This comparison holds the 120B teacher and the task families fixed. Even a successful result would leave a change of teacher or architecture untested.
+
 ## What happened in the smaller arithmetic model?
 
 We improved the 1.71B student's score from 52 to 162 complete answers out of 400 when given the calculation. Restoring one wider layer and adjusting how it reads its input added 19.6 MB to the exported model. Unaided, both files solved just 13 of 800 questions. The 120B teacher solved all 800.

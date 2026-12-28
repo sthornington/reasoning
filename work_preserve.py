@@ -364,13 +364,13 @@ def reasoning(stats):
                 ("Kept", "Lost", "Gained", "Neither"), groups, strict=True
             ):
                 lines.append(row(z.FILES[k], label, *values))
-    repairs = [k for k in (*FILES, *f.DELTA, *f.ORIENT) if k in stats]
+    repairs = [k for k in (*FILES, *f.DELTA, *f.ORIENT, *f.LOCAL) if k in stats]
     if repairs:
         lines += [
             "",
             "### Did the repair recover the same reasoning problems the tool update lost?",
             "",
-            "Compare each repair to the original adapter trained on both card orders at the selected layers. At reduced width the comparator is the same adapter after removing the same channels. Missed counts wins of the unadapted base at that width lost to its adapter. Restored counts those exact wins regained. New counts wins absent from both. Dropped counts successes of the original adapter lost after repair. The teacher columns count the corresponding subset also solved by the 120B model.",
+            "Compare each repair to its own tool adapter trained on both card orders at selected layers. The locally fitted rows use the adapter trained at reduced width. The transferred rows use the wide adapter after removing the same channels. Missed counts wins of the unadapted base at that width lost to its adapter. Restored counts those exact wins regained. New counts wins absent from both. Dropped counts successes of the original adapter lost after repair. The teacher columns count the corresponding subset also solved by the 120B model.",
             "",
             "| File | Test | Missed | Restored | Teacher among restored | New | Dropped | Teacher among dropped | Total |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -379,7 +379,7 @@ def reasoning(stats):
             base_key, parent_key = (
                 (z.t.INTACT, PARENT)
                 if f.family(k) == "intact"
-                else (z.t.BASE, "return-mapped")
+                else (z.t.BASE, "order-cut-mapped" if k in f.LOCAL else "return-mapped")
             )
             if parent_key not in stats:
                 continue

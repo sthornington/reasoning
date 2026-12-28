@@ -33,6 +33,8 @@ FILES = (
     o.TARGETS["cut"],
     "work-cut-rotate",
     "work-cut-scale",
+    "order-cut-mapped",
+    *o.f.LOCAL,
 )
 
 
@@ -240,9 +242,15 @@ def report():
             counts.append(f"{len(right)} / {lost}")
         lines.append(row(z.FILES[k], *counts))
     contrasts = []
-    for kind, parent in o.PARENTS.items():
-        target = o.TARGETS[kind]
-        for ref in (parent, f"work-{kind}-scale", f"work-{kind}-rotate"):
+    for target, refs in (
+        (
+            "delta-intact-full",
+            (o.PARENTS["intact"], "work-intact-scale", "work-intact-rotate"),
+        ),
+        ("work-cut-full", (o.PARENTS["cut"], "work-cut-scale", "work-cut-rotate")),
+        ("local-cut-full", ("order-cut-mapped", "local-cut-scale", "local-cut-rotate")),
+    ):
+        for ref in refs:
             if ref in stats and target in stats:
                 contrasts.append(
                     row(

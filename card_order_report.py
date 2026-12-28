@@ -38,6 +38,7 @@ def changes(data):
 def report(teacher, available):
     import work_orientation
     import work_preserve
+    import work_relearn
 
     records = {kind: f.checked(kind) for kind in f.MODELS if f.marker(kind).exists()}
     if not records:
@@ -111,6 +112,7 @@ def report(teacher, available):
         + decisions(teacher, available)
         + work_preserve.report()
         + work_orientation.report()
+        + work_relearn.report()
     )
 
 
@@ -179,6 +181,8 @@ def paired_rows(scores):
     import work_orientation as orientation
 
     comparisons = []
+    comparisons.extend(("order-cut-mapped", k) for k in f.LOCAL)
+    comparisons.extend(("local-cut-full", k) for k in f.LOCAL if k != "local-cut-full")
     for k, sources in work_mask.SOURCES.items():
         comparisons.extend(((sources["intact"], k), (k, sources["cut"])))
     comparisons.extend((f.PRIMARY[0], key) for key in (*f.PROTECTED, *f.DELTA))
@@ -277,6 +281,7 @@ def decisions(teacher, available):
         *f.RETURNED,
         *f.ORIENT,
         *f.MASKS,
+        *f.LOCAL,
     ):
         if key == "teacher":
             score = gold
