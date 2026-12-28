@@ -8,6 +8,10 @@ We can find layers that affect the same decision in two related students. A new 
 
 **A practical lesson from all three checkpoints.** A small repair trained to reconstruct activations closely resembles one trained on what paired questions share. In [all 100 layers](reports/cognition.md#does-the-alignment-survive-removing-dominant-components), the fitted change was closer to a repair trained on the pair average than to one trained on the difference. Even removing the four dominant components from each comparison preserved the ordering. For future students, measure how a single changed premise moves the answer separately from how well the model predicts ordinary text. These observations are correlated within one model family.
 
+**A second control worked with both teachers.** After training the same student to make opposite responses to a premise change, we found a [large common weight adjustment](INQUIRY.md#what-changed-when-we-switched-teachers). We could isolate the effect of reversing the instruction in all 26 layers with either teacher. Using the 14B teacher to choose six layers gave little advantage in locating that effect with the 8B teacher.
+
+**Which weights caused the tool failures?** We [separated losing adapter inputs from changing the main network](INQUIRY.md#which-weights-account-for-the-lost-searches). On the independent catalog, 32 of the 34 lost searches still worked when only the adapter inputs were removed. The next test exchanges nine feed-forward blocks between two equal-sized models.
+
 **The first improvement on complete answers failed to repeat.** The [14B response edit](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) raised retention of the 120B reference's solutions from 16 to 26 of 95 on the first panel. On [different questions](INQUIRY.md#did-the-reasoning-gain-survive-a-repeat) retention fell from eight to five of 48. Both files won zero games on both panels. We cannot recommend the edit for deployment. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests the same procedure on the same students.
 
 **The channel map helps with tool calls.** [Matching the tool adapter to retained channels](INQUIRY.md#can-the-student-reuse-a-tool-adapter-after-a-different-cut) beat a one-block shift by 17 of 120 tasks in each of two closely related files. Keeping old indices was a stronger control. It already aligned 374 of 624 blocks and preserved at least as many of the 120B reference's successes as the new mapping.
@@ -206,6 +210,21 @@ This fails the proposed training rule. There is no evidence here that reversing 
 
 The actual target lost 69 reference pairs and all 24 games. The uncut local 3.22B file retained 59 pairs and won 20 games. The new file still contains 2,692,905,984 parameters in 1,572,387,744 bytes. The benchmark used 3,408 MiB of GPU buffers and 315 seconds of batched inference. The [replication](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests a separate 56 pairs and 12 games, with the 120B model having solved 48 pairs and won all 12 games.
 
+## What changed when we switched teachers?
+
+The student, questions, partial work, optimizer and training budget stayed fixed. We changed the teacher and repeated the training three ways. We asked the student to reproduce the teacher's response to a changed premise, to make the opposite change, or to make no change. All three also trained on the ordinary prediction. We compared the actual exported weights.
+
+| Training teacher | Similarity of opposite edits measured from original cut | Similarity measured from zero-change fit | Layers switching sign |
+|---|---:|---:|---:|
+| 14B | +0.912 | −0.630 | 26/26 |
+| 8B | +0.910 | −0.723 | 26/26 |
+
+Cosine similarity is one for parallel changes and minus one for opposing changes. Both [predicted signs](ACTIVATIONS.md#do-opposite-teaching-signals-push-weights-in-opposite-directions) repeated. The part of the edit that changed sign had only about 22% of the length of the shared part with either teacher. We can use the zero-change fit to distinguish the part sensitive to the instruction. The experiment does not establish whether that part improves reasoning.
+
+**Could we predict where to edit?** We picked six layers using only the 14B fit. They carried [22.6% of the squared change sensitive to sign](reports/cognition.md#do-opposite-teaching-signals-push-weights-in-opposite-directions) with the 8B teacher. The lowest six carried 21.2% and the last six 20.9%. The predicted ordering held. A uniformly random set of six out of 26 layers would average 23.1%, so this selection has little practical value so far.
+
+**Did the student follow the new premise better?** On the [two earlier panels of 16 pairs](reports/cognition.md#does-changing-teachers-reverse-the-result-on-the-earlier-panels), the 8B teacher's actual target gave errors of 1.6056 and 0.8002. The reversed target scored 1.5583 and 0.7988. Lower is better. Both intervals for the difference included zero. Omitting a single pair could reverse the ordering on the second panel. The [primary comparison](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) uses 64 additional pairs.
+
 ## Did the reasoning gain survive a repeat?
 
 **No.** On the 56-pair repeat the response edit recovered two teacher successes and lost five. The net change was −3 with a descriptive 95% interval of −7 to +2 pairs. The first panel had shown a net gain of ten. The two sets use different questions from the same generators. Earlier experiments used both panels.
@@ -245,6 +264,24 @@ Here original means the new cut before 14B response training. The older model th
 The mapped adapter added 1,916,928 parameters and 3,837,632 bytes. The model and adapter together occupied 1,576,225,376 bytes. GPU buffers rose from 3,407.9 to 3,411.5 MiB. Batched tool inference took 10.1 and 10.9 seconds with the adapter. These runs loaded the adapter for tool tasks in separate processes. They do not establish performance with one resident model switching modes.
 
 **The short policy limits what we can infer.** At 24 tokens per turn the 120B teacher solved only 20 searches. With 768 tokens it solved 117. [Longer student runs](reports/cognition.md#can-the-compressed-writer-use-its-full-tool-budget) compare each file against that stronger reference.
+
+## Which weights account for the lost searches?
+
+The tool adapter works much better on the 2.69B network it learned on. Moving it to the newer cut removed some of its inputs and changed what the surviving channels compute. We separated those steps and ran each file with the same tools and 24 tokens per turn.
+
+| Independent catalog | Searches /120 | Teacher kept /20 | Both directions /60 | Reading /24 | Grounded /120 |
+|---|---:|---:|---:|---:|---:|
+| Earlier network and original adapter | 51 | 18 | 15 | 13 | 66 |
+| Earlier network, missing inputs masked | 50 | 18 | 14 | 15 | 65 |
+| Earlier network, similar weight size masked | 47 | 17 | 14 | 15 | 61 |
+| Earlier network, random inputs masked | 48 | 17 | 15 | 15 | 65 |
+| Newer network, same surviving adapter | 19 | 10 | 0 | 11 | 22 |
+
+We [masked 82 blocks of adapter inputs](reports/cognition.md#is-the-tool-loss-caused-by-the-missing-adapter-inputs), removing 13.09% of the squared weight of the adapter's effective update. This lost two searches and gained one. The alternate masks each used 82 different blocks. We verified that the surviving adapter weights at both endpoints of the network change were identical when expressed in the parent's coordinates.
+
+**The network change mattered more on this path.** Of the 34 searches the original solved and the newer cut missed, 32 survived the missing-input mask. Those included all eight lost successes shared with the 120B teacher. The order of these interventions matters. A channel's activations can change when an earlier layer changes, even if its own weights remain identical.
+
+We reconstructed all 236 tensors in each file from their common parent and verified identical headers. Only the choice of feed-forward channels differed. We are [testing four layers chosen by the larger student's activations](reports/cognition.md#can-four-layers-from-the-larger-student-predict-which-blocks-to-restore) against three controls. Each substitution exchanges nine blocks with no change to file size. The independent catalog has informed development, and the stronger 768-token teacher solves 117 of the 120 searches.
 
 ## Can we reuse the larger student's layer numbers?
 

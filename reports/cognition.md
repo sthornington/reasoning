@@ -9645,6 +9645,17 @@ On 64 additional pairs we change the premise while keeping the student's work id
 
 Scoring against both teachers is pending.
 
+### Does changing teachers reverse the result on the earlier panels?
+
+Each development panel has 16 pairs. The first five scores measure response error against the teacher used for training. Lower is better. Wins and losses compare actual against reversed training by pair. Positive gains favor actual training over reversed. We resample pairs for the 95% interval and omit one pair at a time for the final range. The 64 additional pairs above are the primary test.
+
+| Width | Teacher | Panel | Cut | Ordinary | Actual | Zero | Reversed | Wins / losses | Gain | 95% interval | Omit one |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | 14B | First | 1.30713 | 1.25402 | 1.21965 | 1.22494 | 1.19038 | 5 / 11 | -0.0293 | -0.0701 to +0.0111 | -0.0451 to -0.0167 |
+| 2.69B | 14B | Second | 0.75550 | 0.76870 | 0.79741 | 0.77304 | 0.76069 | 5 / 11 | -0.0367 | -0.0978 to -0.0069 | -0.0497 to -0.0243 |
+| 2.69B | 8B | First | 1.68913 | 1.66953 | 1.60556 | 1.59255 | 1.55830 | 8 / 8 | -0.0473 | -0.0780 to +0.0186 | -0.0573 to -0.0083 |
+| 2.69B | 8B | Second | 0.83216 | 0.80357 | 0.80022 | 0.78523 | 0.79875 | 5 / 11 | -0.0015 | -0.0535 to +0.0680 | -0.0326 to +0.0223 |
+
 The independent reference is the 120B model. The main panel gives each student its own work budget. The independent catalog allows 24 tokens per turn. Kept and lost refer to the exact successes of that reference. A dash means pending.
 
 | Export | Solved /112 | Kept /95 | Lost | Games kept /24 | GPU MiB | Seconds | Tools kept /20 | Lost | Reading kept /15 | Lost |
@@ -9684,6 +9695,13 @@ We [compare the exported weights](ACTIVATIONS.md#do-opposite-teaching-signals-pu
 | Width | Teacher | From cut | Positive layers | From zero target | Negative layers | Difference / average |
 |---|---|---:|---:|---:|---:|---:|
 | 2.69B | 14B | +0.9115 | 26 | -0.6298 | 26 | 21.5% |
+| 2.69B | 8B | +0.9099 | 26 | -0.7231 | 26 | 21.7% |
+
+We chose six layers by the relative size of the signed change with 14B supervision. We then measure how much of the squared signed change with 8B supervision falls in those layers. The two controls use the lowest six ranks and the final six layers. The cosine compares the two teachers' signed changes across all layers.
+
+| Width | Selected layers | Cosine | Selected | Lowest | Last |
+|---|---|---:|---:|---:|---:|
+| 2.69B | 25, 24, 22, 10, 23, 11 | +0.6370 | 22.6% | 21.2% | 20.9% |
 
 ### Which teacher decisions are recoverable after compression?
 
@@ -9749,6 +9767,43 @@ Compared with each control, count the exact strict searches gained and lost by t
 | 2.69B, response fit | 24 | Off | 22 | 0 | 13 | 0 | 8 | 0 | +12 to +31 |
 | 2.69B, response fit | 24 | Shift one block | 18 | 1 | 9 | 1 | 8 | 0 | +9 to +25 |
 | 2.69B, response fit | 24 | Keep old indices | 6 | 3 | 0 | 0 | 3 | 2 | -3 to +10 |
+
+### Is the tool loss caused by the missing adapter inputs?
+
+We [mask inputs to the original adapter](ACTIVATIONS.md#is-the-tool-loss-caused-by-the-missing-adapter-inputs) without changing the original network. The missing-channel mask and the new cut's mapped adapter have identical factors when expanded to parent coordinates. Controls remove the same number of blocks from each layer. Overlap counts shared removals. Energy measures the share of squared effective adapter weight removed. Gap averages the absolute difference in log block norms after matching. Zeroing columns saves no bytes.
+
+| Target width | Mask | Blocks | Overlap | Energy | Gap |
+|---|---|---:|---:|---:|---:|
+| 2.69B | Missing channels | 82 | 82 | 13.0899% | 0.0000 |
+| 2.69B | Norm control | 82 | 0 | 13.0895% | 0.0037 |
+| 2.69B | Random control | 82 | 0 | 12.7574% | 0.0254 |
+
+The first four conditions use the original 2.69B model. The new cut uses its own network with the surviving adapter columns. Kept and lost track exact 120B successes under the same policy. Pairs require both comparison directions.
+
+| Target | Catalog | Tokens | Condition | Strict | Kept | Lost | Pairs | Read | Grounded | GPU MiB | Seconds |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Independent | 24 | Original | 51 | 18 | 2 | 15 | 13 | 66 | 3,411.5 | 12.4 |
+| 2.69B | Independent | 24 | Missing channels | 50 | 18 | 2 | 14 | 15 | 65 | 3,411.5 | 12.3 |
+| 2.69B | Independent | 24 | Norm control | 47 | 17 | 3 | 14 | 15 | 61 | 3,411.5 | 12.1 |
+| 2.69B | Independent | 24 | Random control | 48 | 17 | 3 | 15 | 15 | 65 | 3,411.5 | 12.3 |
+| 2.69B | Independent | 24 | New cut | 19 | 10 | 10 | 0 | 11 | 22 | 3,411.5 | 10.1 |
+
+Follow each originally correct search through the missing-channel mask and then the new cut. Early losses already fail with the mask. Later losses survive the mask and fail on the new cut. Recovered counts temporary losses restored on the new cut. New successes are divided by when they first appeared. Different orders of intervention can give different attributions.
+
+| Target | Catalog | Tokens | Original lost | Early | Later | Recovered | New at mask | New at cut |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Independent | 24 | 34 | 2 | 32 | 0 | 1 | 1 |
+
+### Can four layers from the larger student predict which blocks to restore?
+
+We [chose four layers](ACTIVATIONS.md#can-four-layers-from-the-larger-student-predict-which-blocks-to-restore) by exchanging evidence order in the 3.22B student. We restored the earlier cut's feed-forward tensors at those layers in the newer 2.69B file. We also ran the reverse substitution. Both start with the tool adapter restricted to the common channels. We checked all 236 tensors against the same parent in both files. The serialized headers match. Every exported combination preserves the adapter in parent coordinates. Each has 2,692,905,984 base parameters, 1,572,387,744 model bytes and 3,837,632 adapter bytes.
+
+| Selection | Layers | Blocks exchanged |
+|---|---|---:|
+| Larger student | 17, 20, 22, 24 | 9 |
+| Depth | 15, 21, 23, 25 | 9 |
+| Quiet | 0, 4, 5, 16 | 9 |
+| Random | 0, 2, 11, 15 | 9 |
 
 ### Does the prompt change which removal works best?
 

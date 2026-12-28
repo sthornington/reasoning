@@ -411,6 +411,44 @@ def replication():
     return lines
 
 
+def development():
+    rows = []
+    for n, width in t.WIDTHS.items():
+        if not y.marker(n).exists():
+            continue
+        y.checked(y.keys(n)[0])
+        d.checked(d.keys(n)[0])
+        for label, values in references(n).items():
+            keys = [w.pg.base(n), *files(n)[label]]
+            for i, panel in enumerate(("First", "Second")):
+                group = [d.section(values[k], i) for k in keys]
+                actual, reverse = group[2], group[4]
+                wins, losses, _, low, high = d.sensitivity(reverse, actual)
+                rows.append(
+                    row(
+                        width,
+                        label,
+                        panel,
+                        *(f"{w.average(v)[1]:.5f}" for v in group),
+                        f"{wins} / {losses}",
+                        *w.compare(reverse, actual)[2:],
+                        f"{low:+.4f} to {high:+.4f}",
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Does changing teachers reverse the result on the earlier panels?",
+        "",
+        "Each development panel has 16 pairs. The first five scores measure response error against the teacher used for training. Lower is better. Wins and losses compare actual against reversed training by pair. Positive gains favor actual training over reversed. We resample pairs for the 95% interval and omit one pair at a time for the final range. The 64 additional pairs above are the primary test.",
+        "",
+        "| Width | Teacher | Panel | Cut | Ordinary | Actual | Zero | Reversed | Wins / losses | Gain | 95% interval | Omit one |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
 
     title = [
@@ -458,7 +496,7 @@ def report():
         ]
     else:
         title += ["Scoring against both teachers is pending.", ""]
-    return title + deployment() + replication()
+    return title + development() + deployment() + replication()
 
 
 if __name__ == "__main__":
