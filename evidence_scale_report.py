@@ -83,6 +83,30 @@ def report():
                             f"{lo:+.3f} to {hi:+.3f}",
                         )
                     )
+        borrowed = guide + "-borrow"
+        if e.marker(borrowed).exists():
+            extra = e.verify(borrowed, read(e.marker(borrowed)))
+            key = e.keys(borrowed)[0]
+            arms.append(key)
+            data[key] = extra[key]
+            for i, panel in enumerate(("Catalog", "New names")):
+                measured = data[key]["panels"][i]
+                for label, reference in (
+                    ("Unedited", data[base]["panels"][i]["own"]),
+                    ("Own fit", data[e.keys(guide)[0]]["panels"][i]["own"]),
+                    ("Transferred", measured["other"]),
+                ):
+                    n, change, lo, hi = contrast(measured["own"], reference)
+                    compared.append(
+                        row(
+                            guide + " using " + e.donor(borrowed) + " scales",
+                            panel,
+                            label,
+                            n,
+                            f"{change:+.3f}",
+                            f"{lo:+.3f} to {hi:+.3f}",
+                        )
+                    )
         files.extend(arms)
         for key in arms:
             entry = data[key]
@@ -94,8 +118,12 @@ def report():
                         f"{doc['config']['parameters']:,}",
                         f"{doc['config']['bytes']:,}",
                         f"{entry['changed']:,}",
-                        f"{entry['rms']:.5f}",
-                        *(f"{a:+.4f}" for a in forecast(entry)),
+                        f"{entry['rms']:.5f}" if entry["rms"] is not None else "–",
+                        *(
+                            [f"{a:+.4f}" for a in forecast(entry)]
+                            if entry["forecast"] is not None
+                            else ["–", "–"]
+                        ),
                     )
                 )
             for i, rec in enumerate(entry["panels"]):
@@ -152,6 +180,8 @@ def report():
         *internal,
         "",
         "A [follow-up](ACTIVATIONS.md#can-a-common-increase-recover-the-missing-searches) adds a positive common shift to the original targets. Rows marked plus increase compare that conditional edit with controls. A gain on the gap need not increase correct openings or completed decisions.",
+        "",
+        "Rows using the [other guide’s scales](ACTIVATIONS.md#does-the-same-physical-edit-work-after-changing-the-guide) copy the fitted projection byte for byte into the receiving file. These rows have no new fit or forecast. Own fit uses the recipient’s original conditional edit. Transferred refers only to the activation exchange between observations within a single model.",
         "",
         "The following comparisons subtract each control’s gap from the conditional edit’s gap. Positive values favor the conditional edit. The exploratory intervals resample 12 exhibits 2,000 times, keeping both inequalities and both observations together. They describe variation across exhibits on this snapshot.",
         "",

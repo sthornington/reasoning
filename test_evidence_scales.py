@@ -174,3 +174,47 @@ class ScaleResponse(unittest.TestCase):
             self.assertIn("--raise-both", e.job(guide).command)
             for key in e.keys(guide):
                 self.assertEqual(e.t.receipt(key), e.marker(guide))
+
+    def test_transfer_requires_same_parent_and_codes(self):
+        import numpy as np
+
+        a = np.arange(220, dtype=np.uint8).reshape(2, 110)
+        b = a.copy()
+        b[:, 108:] = 0
+        self.assertEqual(e.splice(a, a.copy(), b), (b.tobytes(), 2))
+        self.assertRaisesRegex(ValueError, "Different projection", e.splice, a, b, b)
+        self.assertRaisesRegex(ValueError, "No scale changes", e.splice, a, a, a)
+        b[1, 107] = 0
+        self.assertRaisesRegex(ValueError, "codes changed", e.splice, a, a, b)
+        self.assertRaisesRegex(
+            ValueError, "Different projection", e.splice, a, a, b.flatten()
+        )
+
+    def test_transfer_jobs(self):
+        import campaign
+
+        plan = list(campaign.plan())
+        place = {v.key: i for i, v in enumerate(plan)}
+        self.assertEqual(len(plan), len(place))
+        for g in e.BORROW:
+            other = e.donor(g)
+            self.assertNotEqual(other, e.parent(g))
+            job = e.job(g)
+            self.assertIn("--borrow", job.command)
+            self.assertEqual(
+                set(job.requires), {e.marker(other), e.marker(e.parent(g))}
+            )
+            (k,) = e.keys(g)
+            self.assertEqual(e.t.receipt(k), job.marker)
+            for prefix in (
+                "state-tool-direct-",
+                "layer-reserve-",
+                "independent-direct-",
+                "evidence-live-direct-",
+            ):
+                i = place[prefix + k]
+                self.assertLess(place[job.key], i)
+                prerequisite = job
+                if prefix == "independent-direct-":
+                    prerequisite = plan[place["state-tool-direct-" + k]]
+                self.assertIn(prerequisite.marker, plan[i].requires)

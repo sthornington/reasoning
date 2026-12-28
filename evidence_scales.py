@@ -2,6 +2,7 @@
 
 import argparse
 import math
+import shutil
 from functools import lru_cache
 
 import packed_gain as pg
@@ -21,7 +22,8 @@ ARMS = {
     "8B": ("esplitweb", "einvertweb", "elowerweb"),
 }
 RAISED = {"14B-up": ("plusweb", "liftweb"), "8B-up": ("eplusweb", "eliftweb")}
-RUNS = ARMS | RAISED
+BORROW = {"14B-borrow": ("borrowweb",), "8B-borrow": ("eborrowweb",)}
+RUNS = ARMS | RAISED | BORROW
 ALIASES = (
     "Indigo",
     "Copper",
@@ -110,10 +112,26 @@ def fresh():
     return result
 
 
+def donor(guide):
+    return {"14B-borrow": "8B", "8B-borrow": "14B"}[guide]
+
+
 def config(guide):
     source = r.source(parent(guide))
     baseline = t.checked(source)
+    transfer = {}
+    if guide in BORROW:
+        other = donor(guide)
+        original = t.checked(r.source(other))
+        if original["drop"][LAYER] != baseline["drop"][LAYER]:
+            raise ValueError("Different final channel maps")
+        transfer = {
+            "donor": checked(keys(other)[0])["sha256"],
+            "donor_base": original["sha256"],
+            "recipient_trial": read(marker(parent(guide)))["digest"],
+        }
     return {
+        **transfer,
         **t.spec(24),
         "scales_trial": 1,
         "guide": guide,
@@ -129,6 +147,70 @@ def config(guide):
         "step": STEP,
         "bound": pg.BOUND,
     }
+
+
+def splice(recipient, original, edited):
+    """Return exact donor bytes only for identical packed parents and unchanged codes."""
+    import numpy as np
+
+    if any(
+        x.dtype != np.uint8 or x.shape != recipient.shape
+        for x in (recipient, original, edited)
+    ) or not np.array_equal(recipient, original):
+        raise ValueError("Different projection parents")
+    a, b = (x.reshape(-1, 110) for x in (original, edited))
+    if not np.array_equal(a[:, :108], b[:, :108]):
+        raise ValueError("Donor codes changed")
+    n = int(np.any(a[:, 108:] != b[:, 108:], axis=1).sum())
+    if not n:
+        raise ValueError("No scale changes")
+    return edited.tobytes(), n
+
+
+def borrow(gg, guide, cfg):
+    import numpy as np
+
+    other = donor(guide)
+    paths = [
+        t.path(k) for k in (r.source(parent(guide)), r.source(other), keys(other)[0])
+    ]
+    if [checksum(q) for q in paths] != [cfg["base"], cfg["donor_base"], cfg["donor"]]:
+        raise ValueError("Changed transfer inputs")
+    name = t.b.f.o.names(LAYER)[-1]
+
+    def matrix(reader):
+        (v,) = (v for v in reader.tensors if v.name == name)
+        if int(v.tensor_type) != t.b.f.Q3 or v.data.size != t.b.f.HIDDEN * 24 * 110:
+            raise ValueError("Unexpected final projection")
+        return v
+
+    src = gg.GGUFReader(str(paths[0]))
+    target = matrix(src)
+    peers = [matrix(gg.GGUFReader(str(q))) for q in paths[1:]]
+    if any(not np.array_equal(target.shape, v.shape) for v in peers):
+        raise ValueError("Different tensor shapes")
+    payload, n = splice(target.data, *(v.data for v in peers))
+    path = t.path(keys(guide)[0])
+    tmp = path.with_suffix(".partial")
+    shutil.copyfile(paths[0], tmp)
+    start = target.data_offset
+    end = start + len(payload)
+    with tmp.open("r+b") as out:
+        out.seek(start)
+        out.write(payload)
+    saved = gg.GGUFReader(str(tmp))
+    if (
+        tmp.stat().st_size != cfg["bytes"]
+        or matrix(saved).data.tobytes() != payload
+        or not np.array_equal(saved.data[:start], src.data[:start])
+        or not np.array_equal(saved.data[end:], src.data[end:])
+    ):
+        raise ValueError("Transfer byte verification failed")
+    sha = checksum(tmp)
+    if path.exists() and checksum(path) != sha:
+        raise ValueError("Different previous transfer")
+    tmp.replace(path)
+    return sha, [n]
 
 
 def margin(logits):
@@ -264,6 +346,20 @@ def verify(guide, doc):
         or len({v["sha256"] for v in data.values()}) != len(data)
     ):
         raise ValueError("Stale or mismatched scale trial")
+    if guide in BORROW:
+        other = donor(guide)
+        own = parent(guide)
+        baseline = verify(own, read(marker(own)))
+        fitted = checked(keys(other)[0])
+        result = data[keys(guide)[0]]
+        if (
+            data[base] != baseline[base]
+            or result["changed"] != fitted["changed"]
+            or result["forecast"] is not None
+            or result["rms"] is not None
+            or result["sha256"] in (cfg["donor"], baseline[keys(own)[0]]["sha256"])
+        ):
+            raise ValueError("Different transfer or unreproduced baseline")
     for k, v in data.items():
         if (
             t.path(k).stat().st_size != cfg["bytes"]
@@ -273,9 +369,14 @@ def verify(guide, doc):
                 k != base
                 and (
                     not 0 < v["changed"] <= t.b.f.HIDDEN * 24
-                    or not 0 < v["rms"] <= pg.BOUND
-                    or len(v["forecast"]) != 128
-                    or not all(map(math.isfinite, v["forecast"]))
+                    or (
+                        guide not in BORROW
+                        and (
+                            not 0 < v["rms"] <= pg.BOUND
+                            or len(v["forecast"]) != 128
+                            or not all(map(math.isfinite, v["forecast"]))
+                        )
+                    )
                 )
             )
         ):
@@ -299,6 +400,13 @@ def checked(key):
 def job(guide):
     from campaign import Work
 
+    if guide in BORROW:
+        return Work(
+            "evidence-scales-" + guide,
+            marker(guide),
+            ("./torch-run", "evidence_scales.py", parent(guide), "--borrow"),
+            tuple(marker(g) for g in ARMS),
+        )
     return Work(
         "evidence-scales-" + guide,
         marker(guide),
@@ -345,7 +453,11 @@ def run(guide):
         before = p.measure(engine, folds[0])
         with writer.decoded(engine, gg, src, drops, True):
             base = physical()
-            learned = fit(engine, folds[0], raised=guide in RAISED)
+            learned = (
+                [(None, None)]
+                if guide in BORROW
+                else fit(engine, folds[0], raised=guide in RAISED)
+            )
             if physical() != base:
                 raise ValueError("Sensitivity changed parent")
             originals = [w.measure(engine, seq) for seq in panels]
@@ -355,8 +467,11 @@ def run(guide):
                 "panels": [{"own": v} for v, _ in originals],
             }
         for k, (delta, forecast) in zip(keys(guide), learned, strict=True):
-            gains = [None] * LAYER + [1 + delta]
-            sha, counts = pg.export(gg, src, k, gains, cfg, only=LAYER)
+            if guide in BORROW:
+                sha, counts = borrow(gg, guide, cfg)
+            else:
+                gains = [None] * LAYER + [1 + delta]
+                sha, counts = pg.export(gg, src, k, gains, cfg, only=LAYER)
             with writer.decoded(engine, gg, t.path(k), drops, True, edited_down=LAYER):
                 estimates = []
                 for seq, (_, old) in zip(panels, originals, strict=True):
@@ -370,7 +485,9 @@ def run(guide):
                     "sha256": sha,
                     "changed": counts[0],
                     "forecast": forecast,
-                    "rms": float(delta.square().mean().sqrt()),
+                    "rms": float(delta.square().mean().sqrt())
+                    if delta is not None
+                    else None,
                     "physical": physical(),
                     "panels": estimates,
                 }
@@ -387,6 +504,8 @@ def run(guide):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("guide", choices=ARMS)
-    cli.add_argument("--raise-both", action="store_true")
+    modes = cli.add_mutually_exclusive_group()
+    modes.add_argument("--raise-both", action="store_true")
+    modes.add_argument("--borrow", action="store_true")
     args = cli.parse_args()
-    run(args.guide + ("-up" if args.raise_both else ""))
+    run(args.guide + ("-up" if args.raise_both else "-borrow" if args.borrow else ""))

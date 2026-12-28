@@ -23,6 +23,7 @@ FILES = [
         for guide in s.ARMS
         for k in (s.r.source(guide), *s.keys(guide), *s.keys(guide + "-up"))
     ),
+    *(k for guide in s.BORROW for k in s.keys(guide)),
 ]
 
 

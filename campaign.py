@@ -934,6 +934,7 @@ def order_followups(early_layouts, trimmed):
                             for samples in (
                                 evidence_scales.ARMS,
                                 evidence_scales.RAISED,
+                                evidence_scales.BORROW,
                             ):
                                 for guide in samples:
                                     yield evidence_scales.job(guide)
