@@ -12453,6 +12453,8 @@ Right and Wrong count valid web calls to the target month or another available m
 | Whole command sign control | 144 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
 | Search sign control | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
 | Activation fit | 144 | 24 | 0 | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Mean response | 144 | 23 | 0 | 16 | 3 | 0 | 0 | 0 | 4 | 1 | 0 |
+| Reversed fit | 144 | 6 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 23 | 0 |
 
 For the rule adapters and their recipient, count responses beginning with the two-token web verb. Joined counts replies consisting solely of WEB immediately followed by a calendar month without a space. Right month counts the subset with the requested argument. These replies remain invalid in all task scores.
 
@@ -12467,6 +12469,8 @@ For the rule adapters and their recipient, count responses beginning with the tw
 | Whole command sign control | 2 | 2 | 2 |
 | Search sign control | 0 | 0 | 0 |
 | Activation fit | 24 | 0 | 0 |
+| Mean response | 23 | 0 | 0 |
+| Reversed fit | 6 | 4 | 4 |
 
 ### Does refitting make the model stop before giving the month?
 
@@ -13491,7 +13495,7 @@ With no removal, changes are relative to the unedited recipient. With a removal,
 
 The recipient is the exact 2.69B file with four refitted projections used for every rule edit. Solved includes correct answers the teacher missed. Kept counts the same successes as the teacher. Missed counts the teacher successes absent from that file. Gained and Lost compare each file with the recipient on teacher successes. All lost counts every recipient success missing from the file, even when the teacher missed it. The intact row uses the same direction of comparison.
 
-Both catalogs require independent tool calls. Search requires the shortest correct sequence and answer out of 120 requests. Search pairs require both comparison directions on the same evidence out of 60 pairs. The 24 reading controls supply the complete evidence. Each budget uses its own teacher reference. Rows appear after a complete run.
+Search requires the shortest correct sequence of independent tool calls and the right answer. The first catalog has 72 searches and the independent catalog has 120. Search pairs require both comparison directions on the same evidence, giving 36 and 60 pairs respectively. Each catalog adds 24 reading controls with the evidence supplied. Each budget uses its own teacher reference. Rows appear after a complete run.
 
 | Tokens | Catalog | File | Task | Solved | Teacher | Recipient kept | File kept | Missed | Gained | Lost | All lost |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -13546,6 +13550,12 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | First | Activation fit | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Activation fit | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Activation fit | Reading | 12 | 18 | 11 | 12 | 6 | 1 | 0 | 0 |
+| 24 | First | Mean response | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Mean response | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Mean response | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Reversed fit | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Reversed fit | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Reversed fit | Reading | 12 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -13612,6 +13622,12 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | Independent | Activation fit | Search | 13 | 20 | 10 | 11 | 9 | 2 | 1 | 2 |
 | 24 | Independent | Activation fit | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Activation fit | Reading | 15 | 15 | 15 | 13 | 2 | 0 | 2 | 2 |
+| 24 | Independent | Mean response | Search | 11 | 20 | 10 | 9 | 11 | 1 | 2 | 3 |
+| 24 | Independent | Mean response | Search pairs | 3 | 5 | 3 | 3 | 2 | 1 | 1 | 1 |
+| 24 | Independent | Mean response | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Reversed fit | Search | 1 | 20 | 10 | 1 | 19 | 0 | 9 | 12 |
+| 24 | Independent | Reversed fit | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Reversed fit | Reading | 16 | 15 | 15 | 14 | 1 | 0 | 1 | 1 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -13650,6 +13666,8 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Whole command sign control | 0 | 0 | 22 | 2 | 0 | 0 |
 | Search sign control | 0 | 0 | 24 | 0 | 0 | 0 |
 | Activation fit | 24 | 20 | 0 | 0 | 0 | 1 |
+| Mean response | 19 | 16 | 1 | 4 | 0 | 0 |
+| Reversed fit | 1 | 1 | 18 | 5 | 0 | 0 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
 | Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
@@ -13680,6 +13698,15 @@ The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games.
 | Main | Selected sites | logic | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Main | Selected sites | riddle | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Main | Selected sites | rule | 3 | 3 | 2 | 2 | 1 | 0 | 0 | 1 |
+| Main | Rank four complement | Pairs | 36 | 95 | 39 | 34 | 61 | 3 | 8 | 8 |
+| Main | Rank four complement | Games | 2 | 24 | 8 | 2 | 22 | 0 | 6 | 6 |
+| Main | Rank four complement | balance | 9 | 16 | 9 | 9 | 7 | 0 | 0 | 0 |
+| Main | Rank four complement | order | 4 | 16 | 4 | 4 | 12 | 3 | 3 | 3 |
+| Main | Rank four complement | grid | 12 | 16 | 12 | 12 | 4 | 0 | 0 | 0 |
+| Main | Rank four complement | evidence | 7 | 16 | 12 | 7 | 9 | 0 | 5 | 5 |
+| Main | Rank four complement | logic | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | Rank four complement | riddle | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | Rank four complement | rule | 4 | 3 | 2 | 2 | 1 | 0 | 0 | 0 |
 | Main | Whole command | Pairs | 30 | 95 | 39 | 29 | 66 | 2 | 12 | 13 |
 | Main | Whole command | Games | 2 | 24 | 8 | 2 | 22 | 1 | 7 | 7 |
 | Main | Whole command | balance | 7 | 16 | 9 | 7 | 9 | 0 | 2 | 2 |
@@ -13947,6 +13974,93 @@ We measure all four layers on the same unedited inputs at the last prompt token.
 | Rank four mean | Record first | 0.5028 | 0.5004 | 0.2477 | 0.2512 | +0.0024 | +0.0003 | -0.001 to +0.001 |
 | Rank four mean | Puzzle first | 0.5033 | 0.4998 | 0.2471 | 0.2509 | +0.0035 | +0.0019 | +0.001 to +0.003 |
 | Rank four mean | Both orders | 0.5030 | 0.5001 | 0.2474 | 0.2510 | +0.0029 | +0.0011 | +0.000 to +0.002 |
+
+### Where should the 2.39B model keep more channels?
+
+The [layer allocation study](ACTIVATIONS.md#where-should-we-spend-half-of-the-available-feed-forward-width) combines individually selected, refitted feed-forward layers from two fixed files. One of each pair of adjacent layers has 6,144 channels and the other has 3,584. Each deployment is one local GGUF file. The three intermediate layouts use the local runtime with support for different widths across layers. We have not tested this loader on a Mac.
+
+Error measures how much the final hidden response to a changed premise differs from the wide model, normalized by the energy of that model's response. Lower is better. Wins count the 32 replication pairs with strictly less error than the narrow model. We verified the source bytes, exact replay of reloaded matrices and rollback. These comparisons do not measure solved problems.
+
+| File | Parameters | File bytes | Error | Wins /32 |
+|---|---:|---:|---:|---:|
+| Wide 2.69B | 2,692,905,984 | 1,572,387,744 | 0.0000 | 32 |
+| Narrow 2.08B | 2,079,489,024 | 1,254,497,184 | 1.6066 | 0 |
+| Selected | 2,386,197,504 | 1,413,442,592 | 1.1518 | 31 |
+| Opposite | 2,386,197,504 | 1,413,442,592 | 1.2959 | 27 |
+| Local change | 2,386,197,504 | 1,413,442,592 | 1.1932 | 30 |
+
+The next comparison measures the reduction in relative error for Selected against each equal-size control. A positive number favors Selected. The exploratory 95% interval uses 10,000 paired resamples within each skill and difficulty group. Wins count individual pairs with lower error than that control.
+
+| Control | Wins /32 | Reduction | 95% interval |
+|---|---:|---:|---:|
+| Opposite | 25 | +11.12% | +6.65% to +15.42% |
+| Local change | 17 | +3.46% | -0.51% to +7.28% |
+
+Before allocation the narrow file had relative error 1.7661 on the 16 discovery pairs. Each row restores only that layer. Local gives mean squared change in its output at the last prompt token. Own and Swapped measure final relative error with the restored correction on its original prompt and on its partner. The score takes the smaller of the gain in Own and half the advantage over Swapped. Selected gives width to the higher score in each pair. Opposite reverses that choice. Local change uses the larger local measurement.
+
+| Layer | Local | Own | Swapped | Score | Selected | Opposite | Local change |
+|---:|---:|---:|---:|---:|---|---|---|
+| 0 | 0.3824 | 1.3471 | 1.3294 | -0.00885 | Wide | Narrow | Wide |
+| 1 | 0.1210 | 1.6169 | 1.5693 | -0.02381 | Narrow | Wide | Narrow |
+| 2 | 0.1813 | 1.5810 | 1.6425 | +0.03077 | Wide | Narrow | Narrow |
+| 3 | 0.2368 | 1.8468 | 1.8787 | -0.08074 | Narrow | Wide | Wide |
+| 4 | 0.4387 | 1.5432 | 1.6089 | +0.03285 | Wide | Narrow | Wide |
+| 5 | 0.4122 | 1.6602 | 1.7127 | +0.02629 | Narrow | Wide | Narrow |
+| 6 | 0.6492 | 1.6072 | 1.6484 | +0.02059 | Wide | Narrow | Narrow |
+| 7 | 0.7999 | 2.0040 | 2.0559 | -0.23785 | Narrow | Wide | Wide |
+| 8 | 0.8465 | 1.7513 | 1.8791 | +0.01479 | Narrow | Wide | Narrow |
+| 9 | 1.1602 | 1.5838 | 1.6491 | +0.03264 | Wide | Narrow | Wide |
+| 10 | 1.4929 | 1.7560 | 1.8142 | +0.01007 | Wide | Narrow | Wide |
+| 11 | 1.2913 | 1.6947 | 1.7035 | +0.00440 | Narrow | Wide | Narrow |
+| 12 | 1.1252 | 1.6281 | 1.6468 | +0.00933 | Narrow | Wide | Narrow |
+| 13 | 1.3645 | 1.5625 | 1.6509 | +0.04423 | Wide | Narrow | Wide |
+| 14 | 1.5028 | 1.4682 | 1.4616 | -0.00330 | Narrow | Wide | Narrow |
+| 15 | 1.6205 | 1.6983 | 1.7358 | +0.01878 | Wide | Narrow | Wide |
+| 16 | 2.3425 | 1.7902 | 1.7982 | -0.02405 | Narrow | Wide | Narrow |
+| 17 | 2.7980 | 1.7195 | 1.7715 | +0.02601 | Wide | Narrow | Wide |
+| 18 | 2.6701 | 1.8144 | 1.8953 | -0.04827 | Narrow | Wide | Narrow |
+| 19 | 4.1334 | 1.7621 | 1.8529 | +0.00400 | Wide | Narrow | Wide |
+| 20 | 5.5583 | 1.7672 | 1.8371 | -0.00106 | Wide | Narrow | Wide |
+| 21 | 5.1215 | 1.7736 | 1.7998 | -0.00746 | Narrow | Wide | Narrow |
+| 22 | 6.1581 | 1.7967 | 1.8219 | -0.03058 | Wide | Narrow | Narrow |
+| 23 | 8.0600 | 1.8121 | 1.8198 | -0.04595 | Narrow | Wide | Wide |
+| 24 | 14.6833 | 1.7832 | 1.8070 | -0.01710 | Narrow | Wide | Narrow |
+| 25 | 18.9541 | 1.7720 | 1.7871 | -0.00592 | Wide | Narrow | Wide |
+
+### Can the smaller physical files still use tools?
+
+Search requires a correct final decision and the shortest sufficient set of MCP requests. Read supplies the evidence. The first and second catalogs contain 72 and 120 searches, plus 24 reading cases each. The local server replays the same frozen evidence for all models. Batched time covers both types of question within a catalog and excludes loading. Resource columns here cover the new deployments.
+
+| Tokens | Catalog | File | Task | Solved | Teacher | Kept | Lost | Seconds | MiB |
+|---:|---|---|---|---:|---:|---:|---:|---:|---:|
+| 24 | First | 120B teacher | Search | 27 | 27 | 27 | 0 | – | – |
+| 24 | First | 120B teacher | Read | 18 | 18 | 18 | 0 | – | – |
+| 24 | First | Intact 3.22B | Search | 0 | 27 | 0 | 27 | – | – |
+| 24 | First | Intact 3.22B | Read | 16 | 18 | 16 | 2 | – | – |
+| 24 | First | Wide 2.69B | Search | 0 | 27 | 0 | 27 | – | – |
+| 24 | First | Wide 2.69B | Read | 17 | 18 | 17 | 1 | – | – |
+| 24 | First | Narrow 2.08B | Search | 0 | 27 | 0 | 27 | – | – |
+| 24 | First | Narrow 2.08B | Read | 11 | 18 | 11 | 7 | – | – |
+| 24 | First | Selected | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
+| 24 | First | Selected | Read | 12 | 18 | 12 | 6 | 3.1 | 3,256.3 |
+| 24 | First | Opposite | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
+| 24 | First | Opposite | Read | 11 | 18 | 11 | 7 | 3.1 | 3,256.3 |
+| 24 | First | Local change | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
+| 24 | First | Local change | Read | 17 | 18 | 17 | 1 | 3.1 | 3,256.3 |
+| 24 | Second | 120B teacher | Search | 20 | 20 | 20 | 0 | – | – |
+| 24 | Second | 120B teacher | Read | 15 | 15 | 15 | 0 | – | – |
+| 24 | Second | Intact 3.22B | Search | 28 | 20 | 10 | 10 | – | – |
+| 24 | Second | Intact 3.22B | Read | 20 | 15 | 12 | 3 | – | – |
+| 24 | Second | Wide 2.69B | Search | 0 | 20 | 0 | 20 | – | – |
+| 24 | Second | Wide 2.69B | Read | 15 | 15 | 12 | 3 | – | – |
+| 24 | Second | Narrow 2.08B | Search | 0 | 20 | 0 | 20 | – | – |
+| 24 | Second | Narrow 2.08B | Read | 4 | 15 | 4 | 11 | – | – |
+| 24 | Second | Selected | Search | 0 | 20 | 0 | 20 | 4.0 | 3,256.3 |
+| 24 | Second | Selected | Read | 12 | 15 | 10 | 5 | 4.0 | 3,256.3 |
+| 24 | Second | Opposite | Search | 0 | 20 | 0 | 20 | 5.2 | 3,256.3 |
+| 24 | Second | Opposite | Read | 11 | 15 | 9 | 6 | 5.2 | 3,256.3 |
+| 24 | Second | Local change | Search | 0 | 20 | 0 | 20 | 4.0 | 3,256.3 |
+| 24 | Second | Local change | Read | 14 | 15 | 13 | 2 | 4.0 | 3,256.3 |
 
 ### Does the projection repair transfer to separate students?
 

@@ -1,5 +1,7 @@
 """Compare actual widths, paired activations and unassisted decisions."""
 
+import random
+
 import capacity_live as c
 import reconstruction_report as rec
 from followups import row
@@ -12,6 +14,26 @@ REFS = {
     m.NARROW: "Narrow 2.08B",
 }
 LABELS = {**REFS, **m.FILES}
+
+
+def compare_errors(own, other):
+    if len(own) != 32 or len(other) != 32 or not min(other) > 0:
+        raise ValueError("Incomplete replication pairs")
+    rng = random.Random(831972)
+
+    def change(ids):
+        return 1 - (sum(own[i] for i in ids) / sum(other[i] for i in ids)) ** 0.5
+
+    groups = [range(pos, pos + 4) for pos in range(0, 32, 4)]
+    samples = sorted(
+        change([i for group in groups for i in rng.choices(group, k=4)])
+        for _ in range(10000)
+    )
+    return [
+        sum(a < b for a, b in zip(own, other, strict=True)),
+        f"{change(range(32)):+.2%}",
+        f"{samples[249]:+.2%} to {samples[9749]:+.2%}",
+    ]
 
 
 def internal(data):
@@ -58,6 +80,15 @@ def internal(data):
         "| File | Parameters | File bytes | Error | Wins /32 |",
         "|---|---:|---:|---:|---:|",
         *costs,
+        "",
+        "The next comparison measures the reduction in relative error for Selected against each equal-size control. A positive number favors Selected. The exploratory 95% interval uses 10,000 paired resamples within each skill and difficulty group. Wins count individual pairs with lower error than that control.",
+        "",
+        "| Control | Wins /32 | Reduction | 95% interval |",
+        "|---|---:|---:|---:|",
+        *(
+            row(LABELS[k], *compare_errors(rep["models"][m.BEST], rep["models"][k]))
+            for k in (m.OPPOSITE, m.LOCAL)
+        ),
         "",
         f"Before allocation the narrow file had relative error {m.x.error(panel, panel['cut']):.4f} on the 16 discovery pairs. Each row restores only that layer. Local gives mean squared change in its output at the last prompt token. Own and Swapped measure final relative error with the restored correction on its original prompt and on its partner. The score takes the smaller of the gain in Own and half the advantage over Swapped. Selected gives width to the higher score in each pair. Opposite reverses that choice. Local change uses the larger local measurement.",
         "",
@@ -181,7 +212,7 @@ def tools():
     return [
         "### Can the smaller physical files still use tools?",
         "",
-        "Search requires a correct final decision and the shortest sufficient set of MCP requests. Read supplies the evidence. The first and second catalogs contain 96 and 120 searches, plus 24 reading cases each. The local server replays the same frozen evidence for all models. Batched time covers both types of question within a catalog and excludes loading. Resource columns here cover the new deployments.",
+        "Search requires a correct final decision and the shortest sufficient set of MCP requests. Read supplies the evidence. The first and second catalogs contain 72 and 120 searches, plus 24 reading cases each. The local server replays the same frozen evidence for all models. Batched time covers both types of question within a catalog and excludes loading. Resource columns here cover the new deployments.",
         "",
         "| Tokens | Catalog | File | Task | Solved | Teacher | Kept | Lost | Seconds | MiB |",
         "|---:|---|---|---|---:|---:|---:|---:|---:|---:|",

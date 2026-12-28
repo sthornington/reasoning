@@ -9,6 +9,7 @@ import torch
 import campaign
 import capacity_live as deploy
 import capacity_mix as c
+import capacity_report as report
 
 
 class FFN(torch.nn.Module):
@@ -57,6 +58,13 @@ def matrices(body):
 
 
 class Capacity(unittest.TestCase):
+    def test_paired_relative_error(self):
+        self.assertEqual(
+            report.compare_errors([1] * 32, [4] * 32),
+            [32, "+50.00%", "+50.00% to +50.00%"],
+        )
+        self.assertRaises(ValueError, report.compare_errors, [4] * 32, [1] * 31)
+
     def test_local_scores_cannot_determine_causal_layout(self):
         panel = {"energy": [1], "cut": [1], "layers": {}, "local": []}
         for j in range(26):

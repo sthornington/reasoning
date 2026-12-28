@@ -2,6 +2,8 @@
 
 At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. Individual selection already kept 35 before refitting. Refitting only four layers kept 39 reasoning successes. At 24 tokens per turn it kept 10 of 20 teacher searches on the independent catalog and zero of 27 on the first. The full refit lost all 20 on the independent catalog.
 
+**Three [2.39B files](INQUIRY.md#did-layer-selection-help-at-239b) now run locally.** At the same size, selecting layers by premise changes reduced internal error by 11.1% relative to the opposite allocation. The simpler local ranking did better on reading. All three files and their two sources failed the short search test.
+
 **A single adapter [kept all 13 searches](INQUIRY.md#did-the-combined-file-finish-the-task) that the command edit solved.** It also matched the stronger puzzle response on a forced choice between tokens. In free generation under the short limit, the fit and the average both solved 17 of 96 puzzles. The starting model solved 19. Deliberation and games still need testing for the combined file.
 
 We can [restore a lost tool action](INQUIRY.md#did-targeting-the-full-command-recover-usable-searches) by removing one direction at each of four adapter layers. Selecting the directions using complete commands recovered 13 searches on one catalog. Removing the same amount along different directions recovered none. The repair kept only 23 of 92 teacher successes on logic and letter problems, down from 33 before attaching the adapter. A [different, smaller adapter](INQUIRY.md#does-the-smaller-adapter-keep-more-of-the-teachers-reasoning) kept 36 but completed no searches. Neither result meets the goal.
@@ -287,6 +289,24 @@ Of the four searches the selected edit completed, two were on the 24 missing obs
 Relative to the unfitted file, the four fitted layers gained six reasoning matches and lost two. The interval for the net gain of four runs from −1 to +9 pairs. The file retained 13 of the 15 successful searches and all 17 successful readings. It lost three teacher reasoning matches relative to the full fit and gained three others.
 
 The [broader comparison](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) shows how similar totals can hide different answers. Of the 40 teacher matches the full refit kept, the four-layer file retained 31 and lost nine. It added eight other matches. The net change of −1 has a descriptive paired 95% interval from −9 to +7. That leaves room for a meaningful loss. In games it added five wins and lost three.
+
+### Did layer selection help at 2.39B?
+
+**It helped preserve one internal response. The simpler local measure kept more reading decisions.** Starting with a 2.08B model, we restored the wider feed-forward network at one of every two adjacent layers. The [three standalone files](reports/cognition.md#where-should-the-239b-model-keep-more-channels) each contain 2,386,197,504 parameters in 1,413,442,592 bytes. That saves 11.4% of parameters and 10.1% of file space relative to the 2.69B source. We measured 3,256.3 MiB of server buffers for each short run on the GB10. The current loader supports a separate width at each layer. Mac compatibility is untested.
+
+We measured how the final hidden response changed when one premise changed. For the selected file we temporarily exchanged the effect of restoring a layer between matched prompts. We favored layers where restoring the right effect worked better than using the partner's. The opposite file reversed every choice. The local ranking favored layers where restoration made the largest change at that layer. It agreed with the selected file on ten of thirteen choices.
+
+| File | Internal error | Teacher reading kept on first catalog /18 | On second /15 | Batched seconds, first and second |
+|---|---:|---:|---:|---:|
+| Wide 2.69B | 0.000 | 17 | 12 | – |
+| Narrow 2.08B | 1.607 | 11 | 4 | – |
+| Selected 2.39B | 1.152 | 12 | 10 | 3.1 and 4.0 |
+| Opposite 2.39B | 1.296 | 11 | 9 | 3.1 and 5.2 |
+| Local ranking 2.39B | 1.193 | 17 | 13 | 3.1 and 4.0 |
+
+The wide file defines zero internal error. On the 32 replication pairs, selection beat the opposite allocation 25 times. The relative error reduction was 11.12%, with a descriptive 95% interval from 6.65% to 15.42%. Against the local ranking, selection won 17 times and reduced aggregate error by 3.46%. That interval runs from 0.51% worse to 7.28% better. The evidence cannot distinguish the two methods reliably.
+
+**No file in the table completed a search** at 24 tokens per turn. The [teacher completed 27 of 72 and 20 of 120](reports/cognition.md#can-the-smaller-physical-files-still-use-tools). With a measurement supplied the students could still make some correct decisions. Without it, the selected deployment tried to answer immediately on all 96 first-catalog episodes and 143 of 144 second-catalog episodes, including reading controls. The remaining reply was invalid. Both source files used refitted projections throughout and already failed the search test. This comparison cannot establish that the additional size reduction caused that failure.
 
 ### Can we move the older student's search skill to the four-layer file?
 
@@ -646,6 +666,15 @@ On common inputs from the unedited student, the rank-seven fit's squared error w
 
 All 13 successful searches began with the correct card and a missing measurement. In this group the fit made 24 valid web calls, selected 20 correct months and finished 13 decisions. It solved none of the other 96 searches and missed all 27 teacher searches on the first catalog. Supplied evidence on that first catalog gave 12 correct reading decisions against 14 for the command edit.
 
+The [control files](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) show a tradeoff on the independent catalog. The rank-seven fit retained two more teacher searches than the mean and two fewer teacher reading decisions. The reversed fit completed only one search. All three use identical deployment budgets. These are small counts on previously examined cases.
+
+| File | Searches /120 | Teacher searches /20 | Reading /24 | Teacher reading /15 |
+|---|---:|---:|---:|---:|
+| Starting 2.69B | 13 | 10 | 17 | 15 |
+| Rank-seven fit | 13 | 11 | 15 | 13 |
+| Rank-seven mean | 11 | 9 | 17 | 15 |
+| Reversed fit | 1 | 1 | 16 | 14 |
+
 **The short puzzle test did not show an advantage over averaging.** The 120B teacher itself answered 23 of 96 puzzles correctly with 24 tokens, compared with 92 at 768. The following results use the same 24-token limit for every row. Answering both instructions requires two correct answers with the same clues. The two instructions demand different answers.
 
 | Deployment | Correct /96 | Kept /23 | Both instructions /48 | Both clue versions /48 |
@@ -683,6 +712,8 @@ The rank-seven fit exceeded its mean control by 0.655 in the paired condition. T
 These are separate from the shorter rule-switch puzzles. The same adapter that increased the number of correctly answered instruction pairs on that narrow test caused substantial losses elsewhere. We will compare each repair against the student before any adapter was attached.
 
 The whole-command edit also failed this check. It kept 29 of 95 teacher reasoning pairs, with two gains and twelve losses relative to the starting student. It kept none of the four previously solved ordering pairs. On evidence decisions it gained one and lost six. It won two games, retaining just one previous win and adding another.
+
+The rank-four complement kept 34 of 95 teacher pairs and two game wins. Its three gains and eight losses included five lost evidence decisions. It kept the same number of ordering pairs but only one of the four was the same. The tie in puzzle totals and the extra independent search on the earlier tests did not predict this decline.
 
 The [two search catalogs](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) expose different weaknesses before any rule edit. At 24 tokens per turn the intact 3.22B model and the 2.69B recipient both missed all 27 of the teacher's first-catalog searches. With the evidence supplied, the intact model kept 16 of 18 teacher reading successes and the recipient kept 11. This separates an existing search failure from a reading loss after compression.
 

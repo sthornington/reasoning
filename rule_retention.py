@@ -132,7 +132,7 @@ def report():
     ]
     if tools:
         lines += [
-            "Both catalogs require independent tool calls. Search requires the shortest correct sequence and answer out of 120 requests. Search pairs require both comparison directions on the same evidence out of 60 pairs. The 24 reading controls supply the complete evidence. Each budget uses its own teacher reference. Rows appear after a complete run.",
+            "Search requires the shortest correct sequence of independent tool calls and the right answer. The first catalog has 72 searches and the independent catalog has 120. Search pairs require both comparison directions on the same evidence, giving 36 and 60 pairs respectively. Each catalog adds 24 reading controls with the evidence supplied. Each budget uses its own teacher reference. Rows appear after a complete run.",
             "",
             "| Tokens | Catalog | File | Task | " + cols,
             "|---:|---|---|---|" + sep,
