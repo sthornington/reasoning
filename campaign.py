@@ -304,6 +304,7 @@ def order_followups(early_layouts, trimmed):
     import writer_distill
     import writer_effect
     import writer_geometry
+    import writer_host
     import writer_mask
     import writer_reference
     import writer_sign
@@ -783,8 +784,11 @@ def order_followups(early_layouts, trimmed):
                     yield writer_mask.mapping(24)
                     yield from writer_tools.jobs(24, "direct", "independent")
                     yield from swap_teacher(24)
+                    yield writer_host.mapping()
+                    yield from writer_host.jobs("direct", "independent")
                     yield from writer_tools.jobs(24, "direct", "first")
                     yield from writer_mask.jobs(24, "direct", "first")
+                    yield from writer_host.jobs("direct", "first")
                     yield writer_cross.job(24, "14B")
                     # Compare with 117 solved tool tasks under the 768-token policy.
                     long_tools = (*repeat_writers, *writer_teacher.keys(24)[:2])
@@ -797,6 +801,7 @@ def order_followups(early_layouts, trimmed):
                     yield from writer_tools.jobs(24, "deliberating", "independent")
                     yield independent.pop("independent-deliberating-" + writer_mask.SOURCE)
                     yield from writer_mask.jobs(24, "deliberating", "independent")
+                    yield from writer_host.jobs("deliberating", "independent")
                     for model in long_tools[3:]:
                         yield independent.pop("independent-deliberating-" + model)
                     # Measure stopping effects on each checkpoint before its repairs.
