@@ -8274,6 +8274,7 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 117 | 117 | 117 | 58 | 24 | 11 | 0 | – | – | – |
 | Intact | 12 | 6 | 6 | 0 | 10 | 0 | 111 | – | 3,689.79 | 278.09 |
+| Cut | 18 | 1 | 1 | 0 | 0 | 0 | 116 | – | 3,407.87 | 393.39 |
 | Intact, both orders | 2 | 2 | 2 | 1 | 10 | 0 | 115 | – | 3,694.36 | 23.88 |
 | Cut, both orders | 2 | 2 | 2 | 1 | 16 | 0 | 115 | – | 3,411.53 | 19.73 |
 
@@ -8283,6 +8284,7 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 |---|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 24 | 23 | 22 | 24 | 24 | 24 |
 | Intact | 0 | 0 | 0 | 6 | 0 | 10 |
+| Cut | 0 | 0 | 0 | 0 | 1 | 0 |
 | Intact, both orders | 0 | 0 | 0 | 0 | 2 | 10 |
 | Cut, both orders | 0 | 0 | 0 | 0 | 2 | 16 |
 
@@ -8293,6 +8295,7 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | Student | Grounded shared / lost / added | Strict shared / lost / added | Reading shared / lost / added |
 |---|---:|---:|---:|
 | Intact | 6 / 111 / 0 | 6 / 111 / 0 | 10 / 14 / 0 |
+| Cut | 1 / 116 / 0 | 1 / 116 / 0 | 0 / 24 / 0 |
 | Intact, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 10 / 14 / 0 |
 | Cut, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 16 / 8 / 0 |
 
@@ -8322,6 +8325,7 @@ The [instruction test](ACTIVATIONS.md#which-part-of-the-deliberating-prompt-chan
 | Cut, both orders | 24 | No | 29 | 86 | 5 | 0 | 71 | 44 | 12 | 8 | 17 | – | – |
 | Cut, both orders | 24 | Yes | 43 | 77 | 0 | 0 | 75 | 44 | 14 | 6 | 9 | 12 | 12 |
 | Intact | 768 | Yes | 1 | 14 | 1 | 104 | 12 | 6 | 6 | 111 | 10 | – | – |
+| Cut | 768 | Yes | 0 | 60 | 4 | 56 | 18 | 1 | 1 | 116 | 0 | – | – |
 | Intact, both orders | 768 | Yes | 0 | 12 | 107 | 1 | 2 | 2 | 2 | 115 | 10 | – | – |
 | Intact, both orders | 768 | No | 0 | 0 | 3 | 117 | 0 | 0 | 0 | 117 | 0 | 2 | 0 |
 | Cut, both orders | 768 | Yes | 0 | 3 | 95 | 22 | 2 | 2 | 2 | 115 | 16 | – | – |
@@ -8336,6 +8340,7 @@ Compare each deployment with its own base on the same 120 tasks needing a lookup
 | Intact | 24 | 11.0 | 11.0 | 0 | 0 | 0 | 3 | 25 | 14 |
 | Cut | 24 | 11.0 | 11.0 | 0 | 0 | 0 | 0 | 2 | 42 |
 | Intact | 768 | 768.0 | 43.5 | 104 | 0 | 91 | 6 | 0 | 2 |
+| Cut | 768 | 155.0 | 36.5 | 32 | 0 | 27 | 1 | 0 | 2 |
 
 ### Do the students still search after generating their own work?
 
@@ -8362,6 +8367,37 @@ Lost and gained compare exact task identities. Same work counts identical first-
 | Cut, both orders | No work | No work, label | 13 | 23 | 21 | – |
 | Cut, both orders | Work | Work, label | 0 | 0 | 5 | 126 |
 | Cut, both orders | No work, label | Work, label | 40 | 4 | 1 | – |
+
+### Can a fixed-size weight edit recover the decision to search?
+
+On [three versions of each request](ACTIVATIONS.md#can-we-transfer-the-conditional-effect-of-the-response-label), the correct first action changes between asking for the card, looking up the measurement and giving a verdict. Each training score uses the smallest correct-action margin in the triplet. Sum adds the effects measured separately. Joint applies the four shifts together.
+
+| Width | Sites | Layers | Sum | Joint |
+|---|---|---|---:|---:|
+| Intact | best | 12, 17, 19, 21 | +0.052 | +0.005 |
+| Intact | random | 4, 7, 9, 10 | -0.021 | -0.026 |
+
+The independent catalog uses twelve other exhibits in both question directions. Counts require the top token across the vocabulary. All requires every first action in a triplet. The margin uses only the four action classes. We close the work field immediately. Activation interventions use matched records, while each exported file sees a single request. Only the label control gets the response label. Changed counts modified FP16 input coefficients. File size covers the adapter alone.
+
+| Width | Condition | Card /24 | Web /24 | Verdict /24 | All /24 | Margin | Changed | Bytes |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Intact | Original | 18 | 21 | 4 | 4 | -1.098 | – | – |
+| Intact | Label supplied | 15 | 22 | 17 | 7 | -0.167 | – | – |
+| Intact | Selected activation | 19 | 20 | 3 | 3 | -1.065 | – | – |
+| Intact | Random activation | 19 | 21 | 4 | 4 | -1.093 | – | – |
+| Intact | Action fit | 19 | 21 | 4 | 4 | -1.046 | 265,836 | 4,796,096 |
+| Intact | Random action sites | 18 | 22 | 4 | 4 | -1.041 | 254,834 | 4,796,096 |
+| Intact | Reversed action fit | 18 | 21 | 5 | 5 | -1.130 | 265,838 | 4,796,096 |
+
+Positive changes favor the selected sites on the weakest decision in each triplet. Pair the same exhibit across both transfer panels, then resample twelve exhibits 2,000 times. The 95% intervals describe exhibit variation. They do not include variation in training, models or random layer sets.
+
+| Width | Comparison | Margin change | Improved /12 | 95% interval |
+|---|---|---:|---:|---|
+| Intact | Activation vs original | +0.034 | 10 | +0.003 to +0.060 |
+| Intact | Activation vs random | +0.029 | 7 | -0.023 to +0.078 |
+| Intact | Fit vs original | +0.052 | 11 | +0.016 to +0.086 |
+| Intact | Fit vs random | -0.005 | 5 | -0.050 to +0.042 |
+| Intact | Fit vs reversed | +0.083 | 9 | +0.036 to +0.133 |
 
 ### Can one resident adapter switch between tools and unaided reasoning?
 

@@ -78,6 +78,8 @@ We held each response format and budget fixed while changing the extra system gu
 
 **At 3.22B the adapter changed the dominant failure from running out of tokens to answering too early.** On 120 lookup tasks with the same 768-token allowance, the original deployment ran out of tokens on 104 first replies. The adapted model answered immediately on 91 of those same questions. The [median first reply](reports/cognition.md#does-the-tool-adapter-change-the-way-the-student-fails) fell from 768 tokens to 43.5. The original solved six tasks. The adapter lost those six and solved two others.
 
+At 2.69B, training eliminated 32 first-turn timeouts, 27 of which became immediate answers. It improved reading from zero to sixteen of 24. Yet correct initial searches fell from 18 to two of 120. Only one of those two had also been correct in the baseline. The original completed one task and the adapted version completed two different ones. Neither width preserved any of its original strict successes under deliberation. This comparison tests two related models on a single catalog.
+
 With the 24-token direct format the very same adapter lost three of the original 28 strict successes, kept 25 and gained 14. A useful improvement under one response format can disappear under another. Both comparisons use local catalog records and a frozen set of public measurements.
 
 ## Does the student stop searching because the answer label changed?
@@ -92,6 +94,12 @@ With the 24-token direct format the very same adapter lost three of the original
 | 2.69B | Generated | 0 | 5 | 17 | 17 |
 
 With the label fixed, each student lost 40 previously correct tool decisions. The smaller student gained one other decision and improved at reading. At 3.22B, 124 of 144 first-turn work sequences matched across the two labelled and unlabelled runs. At 2.69B, 126 matched. The [follow-up](ACTIVATIONS.md#how-early-does-the-first-action-change) keeps the same generated work in memory for all branches. The next [weight edit](ACTIVATIONS.md#can-we-transfer-the-conditional-effect-of-the-response-label) isolates the effect of changing a single piece of evidence at fixed adapter size.
+
+## Did the fixed-size edit recover the decision to search?
+
+**The first 3.22B edit tied the original and the random-site control on complete triplets.** Each triplet requires a correct first token in three versions of a request. A missing card requires one tool, a mismatched measurement requires another, and complete evidence requires a verdict. The [selected edit](reports/cognition.md#can-a-fixed-size-weight-edit-recover-the-decision-to-search) changed 265,836 input coefficients in layers 12, 17, 19 and 21. The file remained 4,796,096 bytes. No output factor changed.
+
+On the two transfer panels, the selected edit improved the weakest decision margin by 0.052 on average relative to the original. It trailed the random fit by 0.005, with a paired 95% interval from −0.050 to +0.042. Both fits and the original solved four of 24 triplets. Reversing the correction solved five. Individual activation effects again overestimated the joint effect on the training questions, 0.052 versus 0.005. The test closes the work field immediately. A [separate experiment](ACTIVATIONS.md#can-we-restore-search-after-the-student-generates-its-own-work) uses the student's own generated work.
 
 ## What changes without the tool adapter?
 
