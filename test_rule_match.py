@@ -10,6 +10,26 @@ import rule_match as m
 
 
 class Match(unittest.TestCase):
+    def test_controls_and_earlier_reasoning_panels_are_scheduled_once(self):
+        keys = [v.key for v in campaign.plan()]
+        for k in m.r.ALL:
+            probes = [
+                prefix + k
+                for prefix in (
+                    "rule-switch-eval-",
+                    "layer-reserve-",
+                    "work-repeat-",
+                    "state-tool-deliberating-",
+                    "independent-deliberating-",
+                )
+            ]
+            self.assertTrue(all(keys.count(q) == 1 for q in probes))
+            indices = list(map(keys.index, probes))
+            self.assertEqual(indices, sorted(indices))
+        first_gate = keys.index("rule-switch-eval-track-24-gatedone")
+        for k in (m.p.PARENT, m.COMMAND, m.FLIP, m.p.split.KEEP, m.p.split.SVD):
+            self.assertLess(keys.index("layer-reserve-" + k), first_gate)
+
     def test_changed_gradients_cannot_replace_frozen_reference(self):
         gen = torch.Generator().manual_seed(95)
 

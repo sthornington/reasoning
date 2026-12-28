@@ -1113,6 +1113,19 @@ def order_followups(early_layouts, trimmed):
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
                             rotations = list(rule_names.jobs())
+                            # Check both partial recoveries against the same
+                            # recipient, parent and equal-rank controls on
+                            # reasoning and interactive games before more fits.
+                            early_rules = (
+                                rule_split.PARENT,
+                                rule_match.COMMAND,
+                                rule_split.KEEP,
+                                rule_match.FLIP,
+                                rule_split.SVD,
+                            )
+                            remaining_rules = tuple(
+                                k for k in rule_switch.ALL if k not in early_rules
+                            )
                             later = {
                                 model: task
                                 for model, task in zip(
@@ -1173,12 +1186,17 @@ def order_followups(early_layouts, trimmed):
                                     for changed in rule_switch.MATCH:
                                         yield later[changed]
                                     yield rule_switch.trial(rule_match.COMMAND)
+                                    yield rule_switch.trial(rule_match.FLIP)
+                                if name == rule_split.SVD:
+                                    yield from layer_reserve.jobs(early_rules)
                             for name in rule_switch.BALANCE:
                                 yield rule_switch.trial(name)
                             for name in (rule_protect.NEUTRAL, rule_protect.ENERGY):
                                 yield rule_switch.trial(name)
-                            for name in (rule_match.FLIP, rule_match.MIRROR):
-                                yield rule_switch.trial(name)
+                            yield rule_switch.trial(rule_match.MIRROR)
+                            yield from work_repeat.trials(early_rules)
+                            for name in early_rules:
+                                yield from ranked_tools(name)
                             for name in channel_policy.FILES:
                                 yield responses.pop("exchange-answer-" + name)
                             yield from command_starts.jobs(continue_command.FILES[1:])
@@ -1199,9 +1217,9 @@ def order_followups(early_layouts, trimmed):
                             yield from work_repeat.trials(rule_product.FILES)
                             for name in rule_product.FILES:
                                 yield from ranked_tools(name)
-                            yield from layer_reserve.jobs(rule_switch.ALL)
-                            yield from work_repeat.trials(rule_switch.ALL)
-                            for name in rule_switch.ALL:
+                            yield from layer_reserve.jobs(remaining_rules)
+                            yield from work_repeat.trials(remaining_rules)
+                            for name in remaining_rules:
                                 yield from ranked_tools(name)
                             for name in channel_policy.FILES:
                                 yield from ranked_tools(name)
