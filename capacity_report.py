@@ -963,9 +963,74 @@ def lost_answers(doc, lost):
     return 2 * len(lost), complete, correct, capped
 
 
+def game_breakdown(records, layouts):
+    """Separate protocol and ordering errors without changing any game scores."""
+    from parcel_report import separators, stages
+
+    count, first, two, closed, _, won = stages(records, layouts)
+    grouped = {}
+    for record, (keys, mapping, target) in zip(records, layouts, strict=True):
+        moves = record["moves"]
+        if not moves:
+            continue
+        first_key = moves[0]
+        observed = mapping[keys.index(first_key)]
+        history = f"Test {first_key} lit lamp {observed}.\n"
+        prompt = c.live.pr.game_prompt(keys, history, target)
+        grouped.setdefault(prompt, []).append(len(moves) == 2)
+    failed = sum(not all(v) for v in grouped.values())
+    split = sum(not all(v) and any(v) for v in grouped.values())
+    relaxed = separators(records, layouts)
+    final = ["–"] * 3
+    if relaxed:
+        _, strict, legal, _, extra, wrong = relaxed
+        if (
+            won != strict
+            or legal > closed
+            or closed - legal + wrong + extra + won != closed
+        ):
+            raise ValueError("Incomplete game partition")
+        final = [closed - legal, wrong, extra]
+    return [
+        count,
+        len(grouped),
+        failed,
+        split,
+        count - first,
+        first - two,
+        two - closed,
+        *final,
+        won,
+    ]
+
+
+def game_rows(panel, bench, results, documents):
+    layouts = bench.panel()[1]
+    if len(layouts) != 12 or len({k for k, _, _ in layouts}) != 2:
+        raise ValueError("Unexpected game panel")
+    for key, scores in results.items():
+        doc = documents[key] if key in documents else c.read(bench.marker(key))
+        records = doc["games"]
+        if (
+            len(records) != 12
+            or {g["uid"] for g in records if g["correct"]} != scores["wins"]
+        ):
+            raise ValueError("Game record mismatch")
+        for i in (0, 6):
+            group = layouts[i : i + 6]
+            if len({k for k, _, _ in group}) != 1 or len({v for _, v, _ in group}) != 6:
+                raise ValueError("Expected six permutations per button set")
+            yield row(
+                panel.title(),
+                LABELS[key],
+                1 + i // 6,
+                *game_breakdown(records[i : i + 6], group),
+            )
+
+
 def reasoning():
     rows, compared, detail, games = [], [], [], []
-    losses = []
+    losses, stages = [], []
     for panel, bench in {**rec.ua.PANELS, "fresh": c.fresh}.items():
         if panel == "fresh":
             if not bench.marker("teacher").exists():
@@ -980,6 +1045,8 @@ def reasoning():
             if c.marker(k, panel).exists():
                 results[k], documents[k] = c.checked(k, panel)
         t = results["teacher"]
+        if panel in ("repeat", "fresh"):
+            stages.extend(game_rows(panel, bench, results, documents))
         groups, kept = rec.matched(t, results)
         for trial, references in CONTROLS.items():
             if trial not in documents:
@@ -1107,6 +1174,24 @@ def reasoning():
                 "",
             ]
             if games
+            else []
+        ),
+        *(
+            [
+                "### Which game actions failed?",
+                "",
+                "Each set uses one button alphabet and all six hidden assignments. The requested order is hidden until after two legal tests. Second prompts counts distinct inputs after one test. Failed counts those with a rejected or unfinished second move at least once. Mixed counts inputs with both a failure and a legal move. Repeated inputs limit how many independent decisions these games measure.",
+                "",
+                "From No first to Wins, each game counts once. No second means the model completed one legal test. Cut off means an unfinished final reply. Invalid means the completed reply still fails to give each button once after allowing spaces or commas. Wrong order and Separators distinguish a wrong permutation from a correct one rejected only for those extra characters. Only exact wins count. A dash means that earlier runs did not save the final text.",
+                "",
+                "| Panel | File | Set | Games | Second prompts | Failed | Mixed | No first | No second | Cut off | Invalid | Wrong order | Separators | Wins |",
+                "|---|---|" + "---:|" * 12,
+                *stages,
+                "",
+                "### Which reasoning skills survived the channel edits?",
+                "",
+            ]
+            if stages
             else []
         ),
         "| Panel | File | Skill | Teacher | Kept | Lost |",

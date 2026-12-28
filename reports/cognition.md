@@ -14732,9 +14732,11 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Repeat | Uniform scrambled | 4 | 4 | 44 | 2 | 2 | 70,818 | 165.3 | 3,251.2 |
 | Fresh | 120B teacher | 48 | 48 | 0 | 12 | 12 | 42,804 | 560.1 | – |
 | Fresh | Intact 3.22B | 32 | 30 | 18 | 11 | 11 | 72,920 | 192.2 | 3,689.8 |
+| Fresh | Unfitted 2.69B | 23 | 21 | 27 | 0 | 0 | 62,246 | 180.9 | 3,407.9 |
 | Fresh | Uniform individual | 5 | 5 | 43 | 1 | 1 | 61,165 | 203.4 | 3,251.2 |
 | Fresh | Uniform joint | 13 | 12 | 36 | 1 | 1 | 71,124 | 171.4 | 3,251.2 |
 | Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
+| Fresh | Joint 2.69B | 22 | 21 | 27 | 2 | 2 | 65,156 | 193.7 | 3,407.9 |
 
 Gains and losses compare each candidate with the named reference on the teacher's successes. The exploratory 95% interval resamples pairs within skill.
 
@@ -14749,8 +14751,13 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Repeat | Uniform joint | Uniform scrambled | 4 | 9 | 3 | 6 | 1 | 5 | +1 to +9 |
 | Fresh | Uniform individual | Intact 3.22B | 30 | 5 | 4 | 1 | 26 | -25 | -30 to -19 |
 | Fresh | Uniform joint | Intact 3.22B | 30 | 12 | 12 | 0 | 18 | -18 | -22 to -14 |
+| Fresh | Joint 2.69B | Intact 3.22B | 30 | 21 | 20 | 1 | 10 | -9 | -14 to -4 |
+| Fresh | Uniform individual | Unfitted 2.69B | 21 | 5 | 4 | 1 | 17 | -16 | -21 to -10 |
+| Fresh | Uniform joint | Unfitted 2.69B | 21 | 12 | 11 | 1 | 10 | -9 | -14 to -4 |
+| Fresh | Joint 2.69B | Unfitted 2.69B | 21 | 21 | 15 | 6 | 6 | 0 | -6 to +6 |
 | Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
 | Fresh | Uniform joint | Uniform scrambled | 9 | 12 | 7 | 5 | 2 | 3 | -1 to +7 |
+| Fresh | Uniform joint | Joint 2.69B | 21 | 12 | 10 | 2 | 11 | -9 | -14 to -4 |
 
 For each teacher pair that the reference solved and the candidate lost, we checked both candidate answers. Reaching the thinking limit still leaves space for a final answer. The last column can overlap with completed replies. Game turns are excluded.
 
@@ -14760,6 +14767,9 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform individual | Intact 3.22B | 24 | 48 | 48 | 9 | 33 |
 | Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Joint 2.69B | Unfitted 2.69B | 6 | 12 | 12 | 3 | 7 |
+| Fresh | Joint 2.69B | Intact 3.22B | 10 | 20 | 20 | 4 | 11 |
+| Fresh | Uniform individual | Unfitted 2.69B | 17 | 34 | 34 | 7 | 18 |
 | Fresh | Uniform individual | Intact 3.22B | 26 | 52 | 52 | 9 | 34 |
 | Fresh | Uniform joint | Uniform individual | 1 | 2 | 2 | 0 | 2 |
 | Fresh | Uniform joint | Uniform scrambled | 2 | 4 | 4 | 2 | 3 |
@@ -14772,9 +14782,51 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform individual | Intact 3.22B | 12 | 0 | 0 | 10 | 2 |
 | Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
+| Fresh | Joint 2.69B | Unfitted 2.69B | 12 | 0 | 2 | 0 | 10 |
+| Fresh | Joint 2.69B | Intact 3.22B | 12 | 1 | 1 | 10 | 0 |
+| Fresh | Uniform individual | Unfitted 2.69B | 12 | 0 | 1 | 0 | 11 |
 | Fresh | Uniform individual | Intact 3.22B | 12 | 1 | 0 | 10 | 1 |
 | Fresh | Uniform joint | Uniform individual | 12 | 0 | 1 | 1 | 10 |
 | Fresh | Uniform joint | Uniform scrambled | 12 | 0 | 1 | 0 | 11 |
+
+### Which game actions failed?
+
+Each set uses one button alphabet and all six hidden assignments. The requested order is hidden until after two legal tests. Second prompts counts distinct inputs after one test. Failed counts those with a rejected or unfinished second move at least once. Mixed counts inputs with both a failure and a legal move. Repeated inputs limit how many independent decisions these games measure.
+
+From No first to Wins, each game counts once. No second means the model completed one legal test. Cut off means an unfinished final reply. Invalid means the completed reply still fails to give each button once after allowing spaces or commas. Wrong order and Separators distinguish a wrong permutation from a correct one rejected only for those extra characters. Only exact wins count. A dash means that earlier runs did not save the final text.
+
+| Panel | File | Set | Games | Second prompts | Failed | Mixed | No first | No second | Cut off | Invalid | Wrong order | Separators | Wins |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Repeat | 120B teacher | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | – | – | – | 6 |
+| Repeat | 120B teacher | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | – | – | – | 6 |
+| Repeat | Intact 3.22B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | – | – | – | 5 |
+| Repeat | Intact 3.22B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | – | – | – | 5 |
+| Repeat | Unfitted 2.69B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 3 |
+| Repeat | Unfitted 2.69B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 |
+| Repeat | Wide 2.69B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 2 | 1 |
+| Repeat | Wide 2.69B | 2 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 1 |
+| Repeat | Uniform individual | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 |
+| Repeat | Uniform individual | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 2 | 0 |
+| Repeat | Uniform joint | 1 | 6 | 3 | 3 | 1 | 0 | 5 | 0 | 0 | 1 | 0 | 0 |
+| Repeat | Uniform joint | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 | 0 |
+| Repeat | Uniform scrambled | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 | 0 |
+| Repeat | Uniform scrambled | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 2 |
+| Fresh | 120B teacher | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
+| Fresh | 120B teacher | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
+| Fresh | Intact 3.22B | 1 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
+| Fresh | Intact 3.22B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 |
+| Fresh | Unfitted 2.69B | 1 | 6 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 | 0 |
+| Fresh | Unfitted 2.69B | 2 | 6 | 4 | 3 | 0 | 0 | 5 | 0 | 0 | 0 | 1 | 0 |
+| Fresh | Uniform individual | 1 | 6 | 4 | 3 | 1 | 0 | 3 | 0 | 0 | 1 | 1 | 1 |
+| Fresh | Uniform individual | 2 | 6 | 3 | 2 | 1 | 0 | 3 | 0 | 0 | 1 | 2 | 0 |
+| Fresh | Uniform joint | 1 | 6 | 3 | 3 | 2 | 0 | 4 | 0 | 0 | 1 | 0 | 1 |
+| Fresh | Uniform joint | 2 | 6 | 3 | 2 | 1 | 0 | 3 | 0 | 0 | 1 | 2 | 0 |
+| Fresh | Uniform scrambled | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 |
+| Fresh | Uniform scrambled | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| Fresh | Joint 2.69B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 1 |
+| Fresh | Joint 2.69B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 1 |
+
+### Which reasoning skills survived the channel edits?
 
 | Panel | File | Skill | Teacher | Kept | Lost |
 |---|---|---|---:|---:|---:|
@@ -14841,6 +14893,13 @@ For games the last four columns partition the teacher's wins into those shared b
 | Fresh | Intact 3.22B | logic | 8 | 0 | 8 |
 | Fresh | Intact 3.22B | riddle | 8 | 1 | 7 |
 | Fresh | Intact 3.22B | rule | 1 | 1 | 0 |
+| Fresh | Unfitted 2.69B | balance | 7 | 6 | 1 |
+| Fresh | Unfitted 2.69B | order | 8 | 2 | 6 |
+| Fresh | Unfitted 2.69B | grid | 8 | 8 | 0 |
+| Fresh | Unfitted 2.69B | evidence | 8 | 4 | 4 |
+| Fresh | Unfitted 2.69B | logic | 8 | 0 | 8 |
+| Fresh | Unfitted 2.69B | riddle | 8 | 0 | 8 |
+| Fresh | Unfitted 2.69B | rule | 1 | 1 | 0 |
 | Fresh | Uniform individual | balance | 7 | 0 | 7 |
 | Fresh | Uniform individual | order | 8 | 0 | 8 |
 | Fresh | Uniform individual | grid | 8 | 4 | 4 |
@@ -14862,6 +14921,13 @@ For games the last four columns partition the teacher's wins into those shared b
 | Fresh | Uniform scrambled | logic | 8 | 0 | 8 |
 | Fresh | Uniform scrambled | riddle | 8 | 0 | 8 |
 | Fresh | Uniform scrambled | rule | 1 | 0 | 1 |
+| Fresh | Joint 2.69B | balance | 7 | 3 | 4 |
+| Fresh | Joint 2.69B | order | 8 | 4 | 4 |
+| Fresh | Joint 2.69B | grid | 8 | 7 | 1 |
+| Fresh | Joint 2.69B | evidence | 8 | 6 | 2 |
+| Fresh | Joint 2.69B | logic | 8 | 0 | 8 |
+| Fresh | Joint 2.69B | riddle | 8 | 0 | 8 |
+| Fresh | Joint 2.69B | rule | 1 | 1 | 0 |
 
 ### Can the smaller physical files still use tools?
 

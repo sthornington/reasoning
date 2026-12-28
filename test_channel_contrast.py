@@ -132,3 +132,37 @@ class TestContrast(unittest.TestCase):
                     self.assertIn(job.marker, q.requires)
                     self.assertLess(plan.index(job), plan.index(q))
                     self.assertEqual(plan.count(q), 1)
+
+
+class GameBreakdown(unittest.TestCase):
+    def test_identical_prompt_with_mixed_outcomes_and_strict_final(self):
+        from capacity_report import game_breakdown
+
+        cases = [("ABC", "123", "123")] * 6
+        # An unseen target change must not split identical second-turn prompts.
+        cases[1] = ("ABC", "123", "231")
+        records = [
+            {"moves": "A", "done": True, "correct": False},
+            {"moves": "AB", "done": True, "correct": False, "final": "B, C, A"},
+            {"moves": "AB", "done": True, "correct": False, "final": "BCA"},
+            {"moves": "AB", "done": True, "correct": True, "final": "ABC"},
+            {"moves": "AB", "done": True, "correct": False, "final": "ABD"},
+            {"moves": "AB", "done": False, "correct": False, "final": ""},
+        ]
+        self.assertEqual(
+            game_breakdown(records, cases), [6, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1]
+        )
+        del records[2]["final"]
+        self.assertEqual(game_breakdown(records, cases)[-4:], ["–", "–", "–", 1])
+
+    def test_reject_missing_or_inconsistent_game_scores(self):
+        from capacity_report import game_breakdown
+
+        layouts = [("ABC", "123", "123")]
+        with self.assertRaises(ValueError):
+            game_breakdown([], layouts)
+        with self.assertRaises(ValueError):
+            game_breakdown(
+                [{"moves": "AB", "done": True, "correct": True, "final": "BCA"}],
+                layouts,
+            )

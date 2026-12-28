@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-On fresh reasoning tasks the intact 3.22B student kept 30 of 48 pairs solved by the 120B teacher. Joint channel selection at 2.39B kept 12 and individual selection kept five. Editing the individual cut recovered 11 successful short searches out of 192, then 19, then 26. That file still missed 36 of the teacher’s 47 successful short searches.
+On fresh reasoning tasks the intact 3.22B student kept 30 of 48 pairs solved by the 120B teacher. Joint channel selection at 2.39B kept 12 and individual selection kept five. At 2.69B both kept 21, with only 15 in common. Editing the individual cut recovered 11 successful short searches out of 192, then 19, then 26. That file still missed 36 of the teacher’s 47 successful short searches.
 
 The [Fresh panel](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) measures reasoning before the tool edits. Separately, the first four rounds of edits brought the 2.39B file from zero searches to 11. Five were successes shared with the 120B teacher. No search problem succeeded in both comparison directions. On 24 matched questions, adding a measurement from the wrong month reduced correct web calls from 17 to zero.
 
@@ -26,7 +26,7 @@ On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-
 
 | What changed | What repeated | What limits the result |
 |---|---|---|
-| [Which channels can compensate for each other](INQUIRY.md#does-changing-the-width-change-the-ranking-result) | Accounting for interactions reduced squared calibration error by 13.00% at 2.39B and 10.92% at 2.69B. | The final response to a changed premise became worse at the narrower width and better at the wider one. The wider edit lost two previous teacher searches. |
+| [Which channels can compensate for each other](INQUIRY.md#does-changing-the-width-change-the-ranking-result) | Accounting for interactions reduced squared calibration error by 13.00% at 2.39B and 10.92% at 2.69B. | Fresh reasoning improved by seven teacher pairs at 2.39B. At 2.69B joint selection gained six and lost six. The wider edit lost two previous teacher searches. |
 | [How many actions compete](INQUIRY.md#can-we-recover-reading-without-giving-up-search) | Replaying the same prompts with and without a competing action exposes cases where the first-token test predicts the wrong behavior. | Comparing WEB against just the two verdicts overlooked 18 database calls on 24 mismatches. Measuring all first tokens still leaves command arguments, follow-up searches and verdicts untested. |
 | [Ranking channels before cutting](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) | At the same 2.69B size the individual fit kept 13 more teacher successes on 32 pairs, 24 more on 112 pairs and 11 more on 56 pairs than the block cut. | The broader comparisons change both selection and fitting. All three tests use the same student and teacher. The new file lost 23 of the intact student's 59 matches on the largest test. |
 | [Training teacher](reports/transfer.md#did-changing-teachers-help-on-the-same-questions-twice) | With the same 3.22B student, switching from 14B to 120B supervision improved short-answer accuracy by 9.6 and 9.5 percentage points across two training seeds. | On 256 harder pairs only one gain and three losses repeated on the same items. |
@@ -389,6 +389,32 @@ On the [two short tool catalogs](reports/cognition.md#can-the-smaller-physical-f
 | Individual | 15 | 12 | 4 | 28 | 26 |
 | Joint | 12 | 10 | 2 | 35 | 32 |
 | Scrambled | 9 | 7 | 1 | 33 | 30 |
+
+### Did the reasoning advantage repeat at 2.69B?
+
+**Both 2.69B files kept 21 of the teacher’s 48 successes on Fresh. They shared just 15.** Joint selection gained six and lost six against Individual. The exploratory 95% interval for the net change was −6 to +6 teacher pairs. At 2.39B the gain had been seven. The wider result leaves a substantial range of effects possible. Neither file used refitting or an adapter.
+
+| Fresh skill | Teacher pairs solved | Intact student kept | Individual kept | Joint kept |
+|---|---:|---:|---:|---:|
+| Arithmetic | 7 | 7 | 6 | 3 |
+| Ordering | 8 | 7 | 2 | 4 |
+| Grid | 8 | 8 | 8 | 7 |
+| Supplied evidence | 8 | 6 | 4 | 6 |
+| Logic | 8 | 0 | 0 | 0 |
+| Riddles | 8 | 1 | 0 | 0 |
+| Rule induction | 1 | 1 | 1 | 1 |
+| Total | 48 | 30 | 21 | 21 |
+
+The [per-skill comparison](reports/cognition.md#which-reasoning-skills-survived-the-channel-edits) shows one limit of preserving the intact student's response. It already missed 15 of 16 teacher successes in logic and riddles. These tasks need capability transfer from the teacher. Both 2.69B files allocated 3,407.9 MiB of server buffers. The batched panel including games took 180.9 seconds for Individual and 193.7 seconds for Joint, excluding loading.
+
+**The [game breakdown](reports/cognition.md#which-game-actions-failed) separates failures during play from errors in the final order.** Each model had to test two different buttons, infer the remaining assignment and return three letters together. The 120B teacher won all 12 games and the intact student won 11. The following columns partition each file's 12 games. Only the last column earns credit.
+
+| Fresh file | Failed second test | Wrong order | Right order with separators | Strict wins |
+|---|---:|---:|---:|---:|
+| Individual 2.69B | 5 | 1 | 6 | 0 |
+| Joint 2.69B | 0 | 2 | 8 | 2 |
+
+Individual's five failed second moves came from three distinct prompts in one button set. The model sees the requested order only after both tests. Several games can present the same second question. The small change in strict wins leaves the advantage in interactive play uncertain.
 
 ### Which reasoning decisions survived at 2.39B?
 
