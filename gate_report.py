@@ -25,6 +25,7 @@ def report():
     import gate_phase
     import gate_prefix
     import order_replay
+    import packed_gain
     import paired_stream
     import parcel_report
     import reasoned_action
@@ -154,6 +155,7 @@ def report():
         + stream_pairing.report()
         + stream_reason.report()
         + trajectory_cut.report()
+        + packed_gain.report()
         + trajectory_prompt.report()
         + parcel_report.report()
         + action_bridge.report()

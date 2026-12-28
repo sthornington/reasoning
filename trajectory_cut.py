@@ -16,11 +16,19 @@ from width_study import read
 ROOT = b.BASE / "trajectory"
 WIDTHS = {24: "2.69B", 14: "2.08B"}
 METHODS = {"match": "Matched error", "local": "Local only", "rotate": "Rotated error"}
+SCALES = {"block": "block scales", "row": "row scales", "shift": "shifted scales"}
 FILES = {
     f"track-{n}-{k}": label + ", " + v.lower()
     for n, label in WIDTHS.items()
     for k, v in METHODS.items()
 }
+FILES.update(
+    {
+        f"track-{n}-{k}": f"{label}, {v}"
+        for n, label in WIDTHS.items()
+        for k, v in SCALES.items()
+    }
+)
 TOKENS = "d9fd96bc52f5d7b54f1e2210ff7eee848a0779a3e747cf8da4b9621f46c4c530"
 
 
@@ -39,6 +47,15 @@ def marker(n):
     if n not in WIDTHS:
         raise ValueError("Unknown width")
     return ROOT / f"complete-{n}.json"
+
+
+def receipt(k):
+    n, kind = role(k)
+    if kind in SCALES:
+        import packed_gain
+
+        return packed_gain.marker(n)
+    return marker(n)
 
 
 def path(k):
@@ -400,7 +417,11 @@ def validate(cfg, n, records):
 
 
 def checked(k):
-    n, _ = role(k)
+    n, kind = role(k)
+    if kind in SCALES:
+        import packed_gain
+
+        return packed_gain.checked(k)
     doc = read(marker(n))
     cfg = spec(n)
     if doc["config"] != cfg or doc["digest"] != digest(doc["records"]):

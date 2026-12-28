@@ -9151,7 +9151,10 @@ At the first differing answer token we supply the shared prefix. Margin measures
 
 The [generation trial](ACTIVATIONS.md#does-matching-the-right-partners-help-when-the-student-can-think) uses two pairs per family from the repeat panel. Each model can generate up to 768 tokens per question. Both answers in a pair must be correct. The 120B teacher solved 13 of the 14 pairs. Kept, lost and gained refer to the intact checkpoint at each size. Peak measures PyTorch memory allocated during generation including the resident model. Seconds exclude loading and calibration. All students run in BF16.
 
-No generation trial has finished.
+| Model | Fit | Correct /28 | Pairs /14 | Teacher kept | Teacher lost | Kept | Lost | Gained | Timeouts | Mean tokens | Peak GiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3B | Intact | 8 | 2 | 2 | 11 | 2 | 0 | 0 | 20 | 720.6 | 10.19 | 50.1 |
+| 3B | Cut | 3 | 1 | 1 | 12 | 1 | 1 | 0 | 25 | 744.6 | 9.16 | 45.6 |
 
 ### Can choosing removals on the current residual preserve more reasoning?
 
@@ -9181,15 +9184,22 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | Intact | 61 | 59 | 36 | 20 | 3,689.8 | 365.8 | 37 | 28 | 20 |
 | Earlier cut | 14 | 14 | 81 | 0 | 3,407.9 | 348.6 | 9 | 2 | 2 |
 | 2.69B, matched error | 14 | 14 | 81 | 1 | 3,407.9 | 377.9 | 1 | 0 | 7 |
-| 2.69B, local only | – | – | – | – | – | – | 1 | 1 | 8 |
+| 2.69B, local only | 17 | 16 | 79 | 0 | 3,407.9 | 334.0 | 1 | 1 | 8 |
 | 2.69B, rotated error | – | – | – | – | – | – | 8 | 4 | 12 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
 | Panel | Matched cut | Reference | Pairs gained | Lost | Net | Interval | Games gained | Lost |
 |---|---|---|---:|---:|---:|---:|---:|---:|
+| Main | 2.69B | 2.69B, local only | 10 | 12 | -2 | -11 to +7 | 1 | 0 |
 | Main | 2.69B | Cut | 6 | 6 | +0 | -6 to +6 | 1 | 0 |
 | Main | 2.69B | Intact | 3 | 48 | -45 | -53 to -37 | 0 | 19 |
+
+### Can existing quantization scales carry the correction?
+
+The [scale experiment](ACTIVATIONS.md#can-existing-quantization-scales-carry-the-correction) keeps the same surviving channels and quantization codes. Only existing FP16 scale fields in down projections can change. Local error compares layer outputs on the same intact inputs, relative to the original cut. Improved counts layers with lower local error out of 26. Work and Direct show the end-to-end error in responding to a changed premise divided by the intact response norm. Lower is better for all three errors.
+
+No file has passed all export and replay checks yet.
 
 ### At which turn does the student lose the game?
 
@@ -9206,6 +9216,7 @@ Each game has three buttons with a fixed one-to-one mapping to three lamps. It t
 | Main | Cut, pair average | 24 | 24 | 24 | 24 | – | 0 |
 | Main | Cut, full residual | 24 | 24 | 24 | 24 | – | 0 |
 | Main | 2.69B, matched error | 24 | 24 | 23 | 23 | 1 | 1 |
+| Main | 2.69B, local only | 24 | 24 | 23 | 23 | 0 | 0 |
 | Repeat | 120B teacher | 12 | 12 | 12 | 12 | – | 12 |
 | Repeat | Intact | 12 | 12 | 12 | 12 | – | 10 |
 | Repeat | Cut | 12 | 12 | 10 | 10 | – | 0 |
@@ -9219,6 +9230,7 @@ The prompt asks for three letters together. Strict wins remain the official meas
 | Panel | Model | Games | Strict wins | Legal | Correct order | Extra correct | Wrong order |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Main | 2.69B, matched error | 24 | 1 | 17 | 11 | 10 | 6 |
+| Main | 2.69B, local only | 24 | 0 | 16 | 9 | 9 | 7 |
 
 ### Can training on missing parcel assignments improve interactive play?
 

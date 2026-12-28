@@ -252,6 +252,7 @@ def order_followups(early_layouts, trimmed):
     import order_reflect
     import order_repeat
     import order_replay
+    import packed_gain
     import paired_stream
     import parcel_fit
     import position_choice
@@ -684,6 +685,13 @@ def order_followups(early_layouts, trimmed):
                         for model in cuts:
                             yield independent.pop("independent-direct-" + model)
 
+                    def rescale(n):
+                        changed = packed_gain.keys(n)
+                        yield packed_gain.job(n)
+                        yield from state_tools.jobs("direct", changed)
+                        for key in changed:
+                            yield independent.pop("independent-direct-" + key)
+
                     yield from physical_cut(24)
                     # Measure the same fresh pairs on both baselines before any repairs.
                     yield from work_repeat.trials(anchors)
@@ -701,19 +709,23 @@ def order_followups(early_layouts, trimmed):
                     yield next(native_generation)
                     yield next(native_generation)
                     yield from physical
+                    yield from rescale(24)
                     yield trajectory_prompt.job(24)
                     yield next(partners)
+                    yield from layer_reserve.jobs(packed_gain.keys(24))
                     yield from native_generation
                     yield from work_repeat.trials(paired_stream.FILES)
                     yield from partners
                     yield from layer_reserve.jobs(parcel_fit.ARMS)
                     yield from stream_reason.jobs("middle")
                     yield from physical_cut(14)
+                    yield from rescale(14)
                     yield from work_repeat.trials(parcel_fit.ARMS)
                     for key in parcel_fit.ARMS:
                         yield independent.pop("independent-deliberating-" + key)
                     yield from layer_reserve.jobs(folded)
                     yield from layer_reserve.jobs(trajectory_cut.keys(14))
+                    yield from layer_reserve.jobs(packed_gain.keys(14))
                     yield trajectory_prompt.job(14)
                     yield from stream_reason.jobs("dense")
                     yield from layer_reserve.jobs((*balanced, *weighted_fold))

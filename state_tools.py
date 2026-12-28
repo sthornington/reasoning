@@ -169,7 +169,7 @@ def jobs(mode, arms=FILES):
     for k in arms:
         requires = [task.marker("teacher", mode), fit.n.b.DONE, task.x.h.SNAPSHOT]
         if k in trajectory.FILES:
-            requires.append(trajectory.marker(trajectory.role(k)[0]))
+            requires.append(trajectory.receipt(k))
         if k in order.FILES:
             requires.append(order.receipt(k))
         if k in repair.FILES:

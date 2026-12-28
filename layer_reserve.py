@@ -216,7 +216,7 @@ def jobs(arms=ARMS):
         ):
             raise ValueError("Not an intervention")
         if k in trajectory.FILES:
-            required = (trajectory.marker(trajectory.role(k)[0]),)
+            required = (trajectory.receipt(k),)
         elif k in bridge.FILES:
             required = (
                 (bridge.DONE,)
