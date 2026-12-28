@@ -2,14 +2,19 @@
 set -eu
 cd "$(dirname "$0")"
 script=block_cut.py
+ram=4g
 if [[ "${1:-}" == "--compare" ]]; then
     script=block_pair.py
     shift
 elif [[ "${1:-}" == "--orders" ]]; then
     script=paired_files.py
     shift
+elif [[ "${1:-}" == "--allocation" ]]; then
+    script=layer_allocation.py
+    ram=9g
+    shift
 fi
-exec docker run --rm --network=none --memory=4g --memory-swap=4g --cpus=3 \
+exec docker run --rm --network=none --memory="$ram" --memory-swap="$ram" --cpus=3 \
     --user "$(id -u):$(id -g)" \
     -e PYTHONPATH=/work/.local/extra:/work/.local/llama.cpp/gguf-py:/work/.local/gguf-deps \
     -e HF_HUB_OFFLINE=1 -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \

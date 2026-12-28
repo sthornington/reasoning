@@ -2,6 +2,30 @@
 
 Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24. The gain disappeared on 72 new games.
 
+## Can we recover a decision at the same parameter count?
+
+**On worker assignments, yes. The gain disappeared on a new departure board.** We used [parcel questions to rank all 26 layers](reports/cognition.md#can-restoring-four-layers-help-recognize-missing-evidence) in the 2.69B cut. Restoring the removed channels at layers 5, 10, 17 and 20 together brought the first token for UNKNOWN from zero to 14 of 24 on missing assignments. Each placement got all 48 supported decisions right. Restoring four random layers recovered none. Removing just the four selected sets from the intact parent cost six of its 24 missing cases. Every variant could copy all three answer labels on request.
+
+We then [exported the weights](reports/cognition.md#can-we-protect-a-decision-by-moving-capacity-between-layers). Each **Move** file restores four layers and takes exactly 36 blocks from the same other layers. Each **Add** file restores four layers without further removals. High and low describe how much each restoration helped distinguish a missing parcel from a change to another parcel. The random group shares layer 17 with the high group. The table uses complete generated replies under the 24-token policy.
+
+| Deployment | Missing parcels /24 | Missing assignments /24 | Missing trains /48 | Measurements /128 | Rooms /128 | Missing rooms /32 |
+|---|---:|---:|---:|---:|---:|---:|
+| Intact student | 24 | 24 | 13 | 110 | 111 | 32 |
+| Original cut | 15 | 0 | 0 | 102 | 90 | 0 |
+| Extra cut only | 7 | 0 | 0 | 100 | 83 | 0 |
+| Move high | 24 | 20 | 0 | 78 | 80 | 0 |
+| Move low | 0 | 0 | 0 | 110 | 102 | 0 |
+| Move random | 17 | 1 | 0 | 79 | 94 | 13 |
+| Add high | 24 | 14 | 0 | 93 | 83 | 0 |
+| Add low | 1 | 0 | 0 | 108 | 105 | 0 |
+| Add random | 19 | 0 | 0 | 79 | 94 | 21 |
+
+All files solved all 192 answerable questions across the [three registers](reports/cognition.md#do-the-exported-files-recognize-missing-evidence). The departure board used three entries, changed the wording and asked about destinations. Even the intact student missed 35 of the 48 absent trains. The new test cannot distinguish the effects of those changes. The intact model also scored one more room answer here than when run on the room panel alone. Small changes warrant replication.
+
+**The cost of the assignment gain was substantial.** Moving the high group lost 35 of the cut's successful measurement decisions and 21 of its successful room decisions, counting individual losses even when new wins offset them. No placement completed a tool decision on the changed catalog under the short policy. The intact model also scored zero. The 120B teacher solved [27 of 72 at 24 tokens](reports/cognition.md#different-names-assignments-and-question-wording-at-24-tokens) and [71 at 768 tokens](reports/cognition.md#different-names-assignments-and-question-wording-at-768-tokens).
+
+The three Move files each store 2,692,905,984 parameters, including 3,538,944 padding values. They occupy 1,572,387,872 bytes, 128 bytes above the stock cut for the width list. Each used 3,416.94 MiB in GPU buffers versus 3,407.87 MiB for the stock cut. Batched generation calls across five panels took 18.28 to 19.31 seconds versus 18.87 seconds for the cut, excluding model startup and tool execution. The Add files store 2,777,840,640 parameters in 1,616,403,488 bytes. These exports require a separate per-layer loader with our local llama.cpp version. The scalar and uniform-array controls had identical tensor bytes and reproduced all five panels exactly. These checks were on the GB10.
+
 ## What survived sorting and a low-rank repair?
 
 **On the new room test the 120B teacher solved 158 of 160 questions. The strongest 2.69B cut kept 99 of those successes.** It lost 29 answers with enough information and all 30 cases where the teacher recognized a missing record. The aligned adapter on the 19-layer ordering kept 96 teacher successes, up from 90 without it. The intact 3.22B model with the same ordering kept 140 and added two. Both the 2.08B and 1.71B models kept just 64. This uses the same 24-token limit for all models, with no outside evidence.

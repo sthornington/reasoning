@@ -87,6 +87,8 @@ def screen():
     from function_order import report as decision_sort
     from gain_report import report as gains
     from held_report import report as new_records
+    from layer_report import report as moved_layers
+    from layer_reserve import report as longer_layers
     from live_reserve_report import report as live_answers
     from logic_report import report as logic_checks
     from logic_state import report as deduction_steps
@@ -103,6 +105,7 @@ def screen():
     from quick_reasoning import report as short_comparison
     from reasoning_guard_report import results as guarded
     from record_swap import report as changed_records
+    from register_trial import report as registers
     from relay_report import results as relay
     from repair_order import report as repair_by_order
     from reserved_replay import report as endings
@@ -326,6 +329,9 @@ def screen():
             *independent_comparison(),
             *venue_results(),
             *missing_evidence(),
+            *moved_layers(),
+            *longer_layers(),
+            *registers(),
             *comparison_transfer(),
             *logic_checks(),
             *route_budgets(),

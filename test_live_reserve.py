@@ -107,6 +107,34 @@ class Policy(unittest.TestCase):
             data["rows"][0]["correct"] = True
             self.assertRaises(ValueError, live.check, data, data["plan"])
 
+    def test_variable_width_run(self):
+        @contextmanager
+        def fake_runner(plan, *, run_log, model_path, executable):
+            self.assertEqual(model_path.name, "mixed.gguf")
+            self.assertEqual(executable, "separate-server")
+            run_log.write_text(
+                "CUDA0 model buffer size = 1340.0 MiB\n"
+                "CUDA0 compute buffer size = 42.0 MiB\n"
+                "CUDA0 KV buffer size = 1200.0 MiB\n"
+            )
+            yield lambda qs: [Reply("", 20, True, "closed") for _ in qs]
+
+        with TemporaryDirectory() as folder, patch.object(live, "runner", fake_runner):
+            file = Path(folder) / "reserve.json"
+            plan = {"role": "allocate-move-high", "mode": "reserve", "batch": 12}
+            live.run_plan(
+                file,
+                plan,
+                model_path=Path(folder) / "mixed.gguf",
+                executable="separate-server",
+            )
+            data = live.read(file)
+            hits, pairs, _ = live.check(data, plan)
+            self.assertEqual(
+                (len(hits), len(pairs), len(data["games"])), (224, 112, 24)
+            )
+            self.assertEqual(sum(data["buffers"].values()), 2582.0)
+
     def test_game_stages(self):
         from live_reserve_report import game_stages
 

@@ -225,7 +225,7 @@ def spec(role, mode):
 
 
 @contextmanager
-def runner(plan, *, prompt_ids=None, run_log=None):
+def runner(plan, *, prompt_ids=None, run_log=None, model_path=None, executable=None):
     role = plan["role"]
     if role == "teacher":
         from teach_large import LargeTeacher
@@ -237,7 +237,9 @@ def runner(plan, *, prompt_ids=None, run_log=None):
             for text, n, done in t.generate(qs, BUDGET)
         ]
         return
-    gguf = LAB / STUDENTS[role] / "portable" / (portable_format(role) + ".gguf")
+    gguf = model_path or LAB / STUDENTS[role] / "portable" / (
+        portable_format(role) + ".gguf"
+    )
     if checksum(gguf) != plan["model"]:
         raise ValueError("Changed checkpoint")
     logfile = (
@@ -247,7 +249,7 @@ def runner(plan, *, prompt_ids=None, run_log=None):
         logfile.open("w") as log,
         server(
             gguf,
-            str(BINS / "llama-server"),
+            str(executable or BINS / "llama-server"),
             slots=BATCH,
             log=log,
             show_buffers=True,
@@ -346,6 +348,11 @@ def check(data, plan):
 def run(role, mode):
     file = path(role, mode)
     plan = spec(role, mode)
+    run_plan(file, plan)
+
+
+def run_plan(file, plan, *, model_path=None, executable=None):
+    role, mode = plan["role"], plan["mode"]
     temp = file.with_suffix(".partial")
     data = (
         read(temp)
@@ -361,7 +368,14 @@ def run(role, mode):
         or (len(old) != len(qs) and len(old) % size)
     ):
         raise ValueError("Mismatched partial study")
-    with runner(plan) as batch:
+    override = {}
+    if model_path is not None or executable is not None:
+        override = {
+            "run_log": file.with_suffix(".log"),
+            "model_path": model_path,
+            "executable": executable,
+        }
+    with runner(plan, **override) as batch:
         engine = Timed(batch, size, data["calls"])
         for i in range(len(old), len(qs), size):
             current = qs[i : i + size]

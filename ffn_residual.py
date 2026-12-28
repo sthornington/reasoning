@@ -183,14 +183,15 @@ def directory(q):
 
 
 def resized_directory(q, original, target, down_types, expected_bytes):
-    if target <= 0 or target % 256:
+    widths = [target] * N if isinstance(target, int) else list(target)
+    if len(widths) != N or any(v <= 0 or v % 256 for v in widths):
         raise ValueError("Incomplete output blocks")
     header = bytearray(q.data[: q.data_offset])
     field = q.fields["mistral3.feed_forward_length"]
-    p = field.offset + sum(a.nbytes for a in field.parts[: field.data[0]])
-    if struct.unpack_from("<I", header, p) != (original,):
+    width_pos = field.offset + sum(a.nbytes for a in field.parts[: field.data[0]])
+    if struct.unpack_from("<II", header, width_pos - 4) != (4, original):
         raise ValueError("Wrong intermediate width")
-    struct.pack_into("<I", header, p, target)
+    struct.pack_into("<I", header, width_pos, widths[0])
     cursor = 0
     offsets = {}
     for x in q.tensors:
@@ -201,18 +202,19 @@ def resized_directory(q, original, target, down_types, expected_bytes):
         if struct.unpack_from("<IQ", header, p) != (tp, x.data_offset - q.data_offset):
             raise ValueError("Invalid tensor directory")
         if x.name.split(".")[-2] in ("ffn_gate", "ffn_up", "ffn_down"):
+            width = widths[int(x.name.split(".")[1])]
             down = ".ffn_down." in x.name
             dims = (original, HIDDEN, 1, 1) if down else (HIDDEN, original, 1, 1)
             if struct.unpack_from("<4Q", header, p - 32) != dims or (
                 flag not in down_types if down else flag != "Q4_K"
             ):
                 raise ValueError("Invalid matrix type or shape")
-            struct.pack_into("<Q", header, p - 32 if down else p - 24, target)
+            struct.pack_into("<Q", header, p - 32 if down else p - 24, width)
             if down:
-                size = HIDDEN * (target // 256) * BLOCK_BYTES
+                size = HIDDEN * (width // 256) * BLOCK_BYTES
                 tp = Q3
             else:
-                size = (HIDDEN // 256) * 144 * target
+                size = (HIDDEN // 256) * 144 * width
         if size % q.alignment:
             raise ValueError("Unaligned tensor")
         struct.pack_into("<IQ", header, p, tp, cursor)
@@ -220,6 +222,24 @@ def resized_directory(q, original, target, down_types, expected_bytes):
         cursor += size
     if cursor + q.data_offset != expected_bytes:
         raise ValueError("Unexpected file size")
+    if not isinstance(target, int):
+        # GGUF ARRAY of UINT32. Tensor offsets in the directory are relative
+        # to the start of tensor data, while write_at uses absolute positions.
+        last = q.tensors[-1].field
+        end = last.offset + sum(a.nbytes for a in last.parts)
+        if (
+            end > q.data_offset
+            or q.data_offset - end >= q.alignment
+            or any(header[end:])
+        ):
+            raise ValueError("Unexpected directory padding")
+        del header[end:]
+        header[width_pos - 4 : width_pos + 4] = struct.pack(
+            f"<IIQ{N}I", 9, 4, N, *widths
+        )
+        header.extend(bytes(-len(header) % q.alignment))
+        delta = len(header) - q.data_offset
+        offsets = {k: (p + delta, size) for k, (p, size) in offsets.items()}
     return header, offsets
 
 

@@ -62,8 +62,11 @@ def save(k, trial, rows, resources):
 
 
 async def teacher(engine, k, meta):
+    import register_trial
+
     if k != "teacher":
         raise ValueError("Wrong engine")
+    await register_trial.teacher(engine)
     for trial in (DECIMAL, LONG):
         mode = MODES[trial]
         if not marker(k, trial).exists():

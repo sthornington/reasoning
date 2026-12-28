@@ -192,6 +192,9 @@ def order_followups(early_layouts, trimmed):
     import display_trial as display
     import down_lora
     import function_order
+    import layer_allocation
+    import layer_reserve
+    import layer_trial
     import live_reserve as live
     import logic_state
     import lookup_cost
@@ -204,6 +207,7 @@ def order_followups(early_layouts, trimmed):
     import position_choice
     import projection_fit
     import projection_fold
+    import register_trial
     import renamed_paths
     import residual_lora
     import transfer_trial
@@ -277,10 +281,18 @@ def order_followups(early_layouts, trimmed):
     yield from criterion_trial.jobs("direct", ancestors=True)
     yield residual_lora.job()
     yield omission_map.job()
+    yield from layer_trial.jobs()
+    yield from layer_allocation.jobs()
+    yield from register_trial.jobs()
+    yield from reserve((gains.SOURCE,))
+    allocation_runs = list(layer_reserve.jobs())
+    yield from allocation_runs[:3]
+    yield catalog.pop("teacher")
     yield from venue_trial.jobs()
     yield from verdict_language.jobs()
     yield from transfer_jobs
     yield from criterion_trial.jobs("deliberating")
+    yield from allocation_runs[3:]
     yield from boundary[2:]
     yield from compact_lora_trial.jobs("deliberating")
     yield from compact_lora_trial.jobs("deliberating", varied=True)
@@ -301,12 +313,11 @@ def order_followups(early_layouts, trimmed):
     yield from reserve(
         k
         for k in (*parents, *primary, *live.FOCUS, *live.slim.FILES, *live.ranked.FILES)
-        if k not in first
+        if k not in first and k != gains.SOURCE
     )
     yield from gains.jobs(mixed=True)
     for control in display.CONTROLS:
         yield from display.jobs(control)
-    yield catalog.pop("teacher")
     for key in primary:
         yield catalog.pop(key)
     for job in trimmed:

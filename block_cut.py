@@ -214,18 +214,31 @@ def export(g, parent, cfg, records, k, *, count=COUNT, keep=KEEP, destination=No
     import numpy as np
 
     file = path(k) if destination is None else destination
-    if not 0 < keep < count or len(records) != f.N:
+    variable = not isinstance(keep, int)
+    sizes = list(keep) if variable else [keep] * f.N
+    if (
+        len(records) != f.N
+        or len(sizes) != f.N
+        or any(not 0 < n <= count for n in sizes)
+        or not variable
+        and keep == count
+    ):
         raise ValueError("Invalid stage width")
-    for rec in records:
+    for rec, size in zip(records, sizes, strict=True):
         drop = rec[k]["drop"]
         if (
-            len(set(drop)) != count - keep
+            len(set(drop)) != count - size
             or sorted(set(drop)) != drop
             or not set(drop) <= set(range(count))
         ):
             raise ValueError("Invalid group selection")
+    widths = [n * BLOCK for n in sizes]
     header, offsets = f.resized_directory(
-        parent, count * BLOCK, keep * BLOCK, ("Q3_K",), cfg["bytes"]
+        parent,
+        count * BLOCK,
+        widths if variable else widths[0],
+        ("Q3_K",),
+        cfg["bytes"],
     )
     targets = {name: i for i in range(f.N) for name in f.o.names(i)}
     tmp = file.with_suffix(".partial")
@@ -242,8 +255,12 @@ def export(g, parent, cfg, records, k, *, count=COUNT, keep=KEEP, destination=No
     new = g.GGUFReader(str(tmp))
     if (
         bytes(new.data[: new.data_offset]) != header
-        or tmp.stat().st_size != cfg["bytes"]
+        or tmp.stat().st_size != cfg["bytes"] + len(header) - parent.data_offset
         or sum(int(t.n_elements) for t in new.tensors) != cfg["parameters"]
+        or (
+            variable
+            and list(new.fields["mistral3.feed_forward_length"].contents()) != widths
+        )
     ):
         raise ValueError("Unexpected deployment size")
     for t, a in zip(parent.tensors, new.tensors, strict=True):
@@ -259,7 +276,7 @@ def export(g, parent, cfg, records, k, *, count=COUNT, keep=KEEP, destination=No
                 v.data.reshape(f.HIDDEN, n, f.BLOCK_BYTES).transpose(1, 0, 2)
                 if down
                 else v.data.reshape(n, BLOCK, -1)
-                for v, n in ((t, count), (a, keep))
+                for v, n in ((t, count), (a, sizes[layer]))
             )
             ids = [i for i in range(count) if i not in records[layer][k]["drop"]]
             correct = all(np.array_equal(x[i], z) for i, z in zip(ids, y, strict=True))
@@ -271,7 +288,13 @@ def export(g, parent, cfg, records, k, *, count=COUNT, keep=KEEP, destination=No
     tmp.replace(file)
     write(
         file.with_suffix(".json"),
-        {**cfg, "format": k, "sha256": sha, "plan": digest(records)},
+        {
+            **cfg,
+            "bytes": file.stat().st_size,
+            "format": k,
+            "sha256": sha,
+            "plan": digest(records),
+        },
     )
     return sha
 

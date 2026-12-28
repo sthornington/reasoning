@@ -5122,9 +5122,18 @@ All participants can retrieve the same local cards and archived observations. Re
 
 | File | First /72 | Grounded /72 | Tools /72 | Lost | Added | Pairs /36 | Complete subjects /12 | Reading /24 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2.08B before | 53 | 17 | 17 | – | – | 0 | 0 | 10 |
-| 1.71B protected | 6 | 3 | 3 | – | – | 0 | 0 | 9 |
-| New names | 18 | 9 | 9 | – | – | 0 | 0 | 3 |
+| 120B teacher | 54 | 39 | 27 | 0 | 0 | 9 | 0 | 18 |
+| 2.08B before | 53 | 17 | 17 | 23 | 13 | 0 | 0 | 10 |
+| 1.71B protected | 6 | 3 | 3 | 27 | 3 | 0 | 0 | 9 |
+| New names | 18 | 9 | 9 | 23 | 5 | 0 | 0 | 3 |
+
+### Different names, assignments and question wording at 768 tokens
+
+All participants can retrieve the same local cards and archived observations. Reading supplies both. Pairs require two correct decisions for opposite comparisons with exactly the required calls. Complete subjects require all three evidence conditions in both directions. Lost and Added compare individual autonomous decisions against the 120B teacher at this budget. A dash means the teacher result is pending.
+
+| File | First /72 | Grounded /72 | Tools /72 | Lost | Added | Pairs /36 | Complete subjects /12 | Reading /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 71 | 71 | 71 | 0 | 0 | 35 | 11 | 24 |
 
 ## Can a down-projection adapter repair the smaller model?
 
@@ -5169,17 +5178,17 @@ Grounded requires the evidence, correct citations and verdict. Tools additionall
 
 | File | Grounded /72 | Tools /72 | Both /36 | Lost | Added | Parent lost | Teacher lost | Read /24 | New grounded /72 | New tools /72 | New teacher lost | New pairs /36 | New read /24 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Source LoRA | 26 | 26 | 4 | 0 | 15 | 21 | 7 | 5 | 11 | 11 | – | 1 | 9 |
-| Random LoRA | 28 | 28 | 5 | 0 | 17 | 21 | 7 | 5 | 13 | 12 | – | 1 | 10 |
-| Encode again | 12 | 12 | 0 | 0 | 1 | 30 | 8 | 7 | 3 | 3 | – | 0 | 8 |
-| Source merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 8 | – | 0 | 9 |
-| Random merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 7 | – | 0 | 8 |
-| Source, varied order | 25 | 25 | 3 | 0 | 14 | 22 | 7 | 10 | 11 | 10 | – | 1 | 11 |
-| Random, varied order | 28 | 26 | 4 | 0 | 15 | 23 | 7 | 10 | 12 | 8 | – | 1 | 11 |
-| Threshold, random | 26 | 26 | 4 | 0 | 15 | 23 | 8 | 10 | 12 | 8 | – | 1 | 11 |
-| Threshold, mapped | 24 | 17 | 1 | 5 | 11 | 29 | 6 | 7 | 8 | 5 | – | 0 | 11 |
-| Verdict loss, random | 30 | 27 | 7 | 1 | 17 | 23 | 6 | 7 | 10 | 8 | – | 1 | 10 |
-| Verdict loss, mapped | 34 | 24 | 7 | 5 | 18 | 28 | 6 | 5 | 5 | 3 | – | 0 | 3 |
+| Source LoRA | 26 | 26 | 4 | 0 | 15 | 21 | 7 | 5 | 11 | 11 | 23 | 1 | 9 |
+| Random LoRA | 28 | 28 | 5 | 0 | 17 | 21 | 7 | 5 | 13 | 12 | 23 | 1 | 10 |
+| Encode again | 12 | 12 | 0 | 0 | 1 | 30 | 8 | 7 | 3 | 3 | 27 | 0 | 8 |
+| Source merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 8 | 24 | 0 | 9 |
+| Random merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 7 | 24 | 0 | 8 |
+| Source, varied order | 25 | 25 | 3 | 0 | 14 | 22 | 7 | 10 | 11 | 10 | 23 | 1 | 11 |
+| Random, varied order | 28 | 26 | 4 | 0 | 15 | 23 | 7 | 10 | 12 | 8 | 23 | 1 | 11 |
+| Threshold, random | 26 | 26 | 4 | 0 | 15 | 23 | 8 | 10 | 12 | 8 | 23 | 1 | 11 |
+| Threshold, mapped | 24 | 17 | 1 | 5 | 11 | 29 | 6 | 7 | 8 | 5 | 24 | 0 | 11 |
+| Verdict loss, random | 30 | 27 | 7 | 1 | 17 | 23 | 6 | 7 | 10 | 8 | 23 | 1 | 10 |
+| Verdict loss, mapped | 34 | 24 | 7 | 5 | 18 | 28 | 6 | 5 | 5 | 3 | 26 | 0 | 3 |
 
 For each original comparison pair, count cases where both runs made the required calls in order before the final turn. Count repeated YES or NO, missing verdicts and changed verdicts within that subset. A switch alone does not establish correctness. Each model reaches a different subset.
 
@@ -5410,6 +5419,158 @@ Both deployments use the same 2.69B file. Lost in cut counts the 3.22B sorted pa
 | Rooms | Cut | 2,692,905,984 | 1,572,387,744 | 3,407.87 | 2.01 | 61 | 0 | 0 | 0 |
 | Rooms | Rank eight | 2,694,822,912 | 1,576,225,376 | 3,411.53 | 2.15 | 61 | 13 | 8 | 1 |
 | Rooms | Output shuffle | 2,694,822,912 | 1,576,225,376 | 3,411.53 | 2.15 | 61 | 10 | 14 | 1 |
+
+## Can restoring four layers help recognize missing evidence?
+
+The [layer intervention](ACTIVATIONS.md#which-missing-channels-support-recognizing-absent-evidence) selects layers on parcel questions and tests the same choices on new assignments. The contrast is the shift in the log odds of UNKNOWN versus YES and NO between a missing entry and an irrelevant change. Count top tokens with the expected leading space, extra abstentions on answerable questions, groups of six correct tokens and three copying controls. These probes change internal weights temporarily. They do not measure complete generated answers or file size.
+
+| Split | Intervention | Contrast | Known /48 | Absent /24 | Extra /48 | Groups /12 | Copy /3 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Parcels | Intact | +12.666 | 48 | 24 | 0 | 12 | 3 |
+| Parcels | Cut | +12.746 | 48 | 14 | 0 | 3 | 3 |
+| Parcels | Top four | +17.190 | 48 | 24 | 0 | 12 | 3 |
+| Parcels | Bottom four | +9.658 | 48 | 1 | 0 | 0 | 3 |
+| Parcels | Random four | +12.041 | 48 | 19 | 0 | 7 | 3 |
+| Parcels | Remove top four | +11.024 | 48 | 24 | 0 | 12 | 3 |
+| Assignments | Intact | +9.853 | 48 | 24 | 0 | 12 | 3 |
+| Assignments | Cut | +7.189 | 48 | 0 | 0 | 0 | 3 |
+| Assignments | Top four | +10.231 | 48 | 14 | 0 | 2 | 3 |
+| Assignments | Bottom four | +3.892 | 48 | 0 | 0 | 0 | 3 |
+| Assignments | Random four | +6.877 | 48 | 0 | 0 | 0 | 3 |
+| Assignments | Remove top four | +7.586 | 48 | 18 | 0 | 7 | 3 |
+
+Layers are numbered from zero. The table below uses only the selection data. Each intervention restores one full feed-forward layer in the 2.69B cut.
+
+| Layer | Change in contrast | Known /48 | Absent /24 | Extra /48 | Groups /12 | Selected in |
+|---:|---:|---:|---:|---:|---:|---|
+| 0 | +0.022 | 48 | 14 | 0 | 3 | – |
+| 1 | +0.200 | 48 | 14 | 0 | 3 | – |
+| 2 | +0.315 | 48 | 12 | 0 | 0 | – |
+| 3 | -1.349 | 48 | 10 | 0 | 1 | Bottom four |
+| 4 | +0.273 | 48 | 14 | 0 | 3 | – |
+| 5 | +1.842 | 48 | 22 | 0 | 10 | Top four |
+| 6 | -0.399 | 48 | 13 | 0 | 2 | – |
+| 7 | -0.375 | 48 | 11 | 0 | 1 | Random four |
+| 8 | -1.134 | 48 | 3 | 0 | 0 | Bottom four |
+| 9 | -0.337 | 48 | 17 | 0 | 6 | – |
+| 10 | +1.617 | 48 | 20 | 0 | 8 | Top four |
+| 11 | +0.387 | 48 | 10 | 0 | 0 | – |
+| 12 | -0.151 | 48 | 16 | 0 | 4 | – |
+| 13 | -0.425 | 48 | 20 | 0 | 8 | Bottom four |
+| 14 | +0.127 | 48 | 17 | 0 | 5 | Random four |
+| 15 | -0.519 | 48 | 15 | 0 | 4 | Bottom four |
+| 16 | -0.224 | 48 | 16 | 0 | 4 | Random four |
+| 17 | +0.715 | 48 | 14 | 0 | 3 | Top four, Random four |
+| 18 | +0.197 | 48 | 16 | 0 | 4 | – |
+| 19 | -0.247 | 48 | 13 | 0 | 2 | – |
+| 20 | +0.407 | 48 | 14 | 0 | 3 | Top four |
+| 21 | +0.059 | 48 | 14 | 0 | 3 | – |
+| 22 | +0.121 | 48 | 14 | 0 | 3 | – |
+| 23 | +0.010 | 48 | 14 | 0 | 3 | – |
+| 24 | -0.080 | 48 | 14 | 0 | 3 | – |
+| 25 | +0.041 | 48 | 16 | 0 | 4 | – |
+
+## Can we protect a decision by moving capacity between layers?
+
+The [deployment test](ACTIVATIONS.md#can-selective-restoration-work-at-the-original-cuts-parameter-count) starts from the 19-layer ordering. Add restores all deleted blocks in four layers. Move restores those layers and removes the same number of blocks elsewhere. Extra cut only removes the same 36 blocks without restoring any layers. High and low refer to the four largest and smallest effects measured on parcel prompts. Random is a single seeded placement. The restored layers include their original empty channels. The test uses 24 tokens per reply and reuses development problems.
+
+The cut with a scalar width ran in the stock runtime. We verified that the file using an array of identical widths had the same tensor bytes. The separate runtime reproduced the recorded responses on all five panels exactly.
+
+Each of the first two panels has 128 answerable questions, 32 missing records and 16 groups. A group needs ten correct replies. Tools requires both the correct calls and the cited answer in the changed catalog. Both requires that in both directions. Reading supplies the evidence. Maps require 18 correct rule answers. Unaided counts paired reasoning problems. Games count wins.
+
+| File | Measured | Absent | Groups | Rooms | Absent | Groups | Tools /72 | Both /36 | Reading /24 | Maps /16 | Unaided /112 | Games /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 85 | 29 | 1 | 128 | 30 | 14 | 27 | 9 | 18 | 0 | 21 | 0 |
+| Cut, stock | 102 | 0 | 0 | 90 | 0 | 0 | 0 | 0 | 4 | 0 | 1 | 0 |
+| Cut, array | 102 | 0 | 0 | 90 | 0 | 0 | 0 | 0 | 4 | 0 | 1 | 0 |
+| Intact | 110 | 32 | 7 | 111 | 32 | 8 | 0 | 0 | 16 | 7 | 7 | 0 |
+| Extra cut only | 100 | 0 | 0 | 83 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Move, high | 78 | 0 | 0 | 80 | 0 | 0 | 0 | 0 | 4 | 0 | 1 | 0 |
+| Move, low | 110 | 0 | 0 | 102 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
+| Move, random | 79 | 1 | 0 | 94 | 13 | 0 | 0 | 0 | 6 | 0 | 1 | 0 |
+| Add, high | 93 | 0 | 0 | 83 | 0 | 0 | 0 | 0 | 7 | 0 | 4 | 0 |
+| Add, low | 108 | 0 | 0 | 105 | 0 | 0 | 0 | 0 | 12 | 0 | 1 | 0 |
+| Add, random | 79 | 0 | 0 | 94 | 21 | 0 | 0 | 0 | 6 | 0 | 2 | 0 |
+
+### Which earlier successes did the allocation lose?
+
+First compare to the 120B teacher, then to the unmodified cut with array widths when available. Count earlier wins that failed, even when the model gained an equal number of different wins. The two evidence panels here include missing records.
+
+| File | Teacher measurements | Rooms | Tools | Maps | Unaided | Games | Cut measurements | Rooms | Tools | Maps | Unaided | Games |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cut, stock | 47 | 68 | 27 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Cut, array | 47 | 68 | 27 | 0 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Intact | 17 | 17 | 27 | 0 | 16 | 0 | 15 | 8 | 0 | 0 | 0 | 0 |
+| Extra cut only | 49 | 75 | 27 | 0 | 21 | 0 | 7 | 17 | 0 | 0 | 1 | 0 |
+| Move, high | 76 | 78 | 27 | 0 | 21 | 0 | 35 | 21 | 0 | 0 | 1 | 0 |
+| Move, low | 42 | 56 | 27 | 0 | 21 | 0 | 6 | 7 | 0 | 0 | 1 | 0 |
+| Move, random | 75 | 53 | 27 | 0 | 21 | 0 | 35 | 14 | 0 | 0 | 1 | 0 |
+| Add, high | 61 | 75 | 27 | 0 | 17 | 0 | 20 | 18 | 0 | 0 | 0 | 0 |
+| Add, low | 42 | 53 | 27 | 0 | 20 | 0 | 1 | 7 | 0 | 0 | 1 | 0 |
+| Add, random | 75 | 45 | 27 | 0 | 19 | 0 | 34 | 12 | 0 | 0 | 0 | 0 |
+
+### What does moving the channels cost?
+
+Stored parameters include the padding column counts across all three projections. GPU memory sums the reported model, compute and cache buffers. Seconds time one batched run of all five panels, excluding model startup and tool execution. Reply lengths vary. The array format requires a per-layer loader for this architecture in our local runtime.
+
+| File | Parameters | Of which padding | File bytes | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|
+| Cut, stock | 2,692,905,984 | 0 | 1,572,387,744 | 3,407.87 | 18.87 |
+| Cut, array | 2,692,905,984 | 0 | 1,572,387,872 | 3,407.87 | 18.74 |
+| Intact | 3,244,981,248 | 23,003,136 | 1,858,489,248 | 3,689.79 | 21.93 |
+| Extra cut only | 2,607,971,328 | 0 | 1,528,372,256 | 3,365.89 | 24.28 |
+| Move, high | 2,692,905,984 | 3,538,944 | 1,572,387,872 | 3,416.94 | 19.31 |
+| Move, low | 2,692,905,984 | 3,538,944 | 1,572,387,872 | 3,416.94 | 19.12 |
+| Move, random | 2,692,905,984 | 3,538,944 | 1,572,387,872 | 3,416.94 | 18.28 |
+| Add, high | 2,777,840,640 | 3,538,944 | 1,616,403,488 | 3,458.92 | 19.02 |
+| Add, low | 2,777,840,640 | 3,538,944 | 1,616,403,488 | 3,458.92 | 18.95 |
+| Add, random | 2,777,840,640 | 3,538,944 | 1,616,403,488 | 3,458.92 | 19.09 |
+
+## Do the exported files recognize missing evidence?
+
+The [complete-answer test](ACTIVATIONS.md#do-restored-layers-support-complete-replies-on-new-registers) uses a 24-token limit. Parcels determined the layer ranking and assignments tested the ranking. Trains adds a third entry and changes the question. Known and Absent count correct answers with and without evidence. Extra counts inappropriate abstentions. Each group requires six exact answers. Lost counts correct teacher answers the file missed. A dash means pending.
+
+### Parcels
+
+| File | Known /48 | Absent /24 | Extra | Groups /12 | Invalid | Limit | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Cut, stock | 48 | 15 | 0 | 4 | 0 | 0 | – |
+| Intact | 48 | 24 | 0 | 12 | 0 | 0 | – |
+| Extra cut only | 48 | 7 | 0 | 1 | 0 | 0 | – |
+| Move, high | 48 | 24 | 0 | 12 | 0 | 0 | – |
+| Move, low | 48 | 0 | 0 | 0 | 0 | 0 | – |
+| Move, random | 48 | 17 | 0 | 7 | 0 | 0 | – |
+| Add, high | 48 | 24 | 0 | 12 | 0 | 0 | – |
+| Add, low | 48 | 1 | 0 | 0 | 0 | 0 | – |
+| Add, random | 48 | 19 | 0 | 7 | 0 | 0 | – |
+
+### Assignments
+
+| File | Known /48 | Absent /24 | Extra | Groups /12 | Invalid | Limit | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Cut, stock | 48 | 0 | 0 | 0 | 0 | 0 | – |
+| Intact | 48 | 24 | 0 | 12 | 0 | 0 | – |
+| Extra cut only | 48 | 0 | 0 | 0 | 0 | 0 | – |
+| Move, high | 48 | 20 | 0 | 8 | 0 | 0 | – |
+| Move, low | 48 | 0 | 0 | 0 | 0 | 0 | – |
+| Move, random | 48 | 1 | 0 | 0 | 0 | 0 | – |
+| Add, high | 48 | 14 | 0 | 2 | 0 | 0 | – |
+| Add, low | 48 | 0 | 0 | 0 | 0 | 0 | – |
+| Add, random | 48 | 0 | 0 | 0 | 0 | 0 | – |
+
+### Trains
+
+| File | Known /96 | Absent /48 | Extra | Groups /24 | Invalid | Limit | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Cut, stock | 96 | 0 | 0 | 0 | 0 | 0 | – |
+| Intact | 96 | 13 | 0 | 3 | 0 | 0 | – |
+| Extra cut only | 96 | 0 | 0 | 0 | 0 | 0 | – |
+| Move, high | 96 | 0 | 0 | 0 | 0 | 0 | – |
+| Move, low | 96 | 0 | 0 | 0 | 0 | 0 | – |
+| Move, random | 96 | 0 | 0 | 0 | 0 | 0 | – |
+| Add, high | 96 | 0 | 0 | 0 | 0 | 0 | – |
+| Add, low | 96 | 0 | 0 | 0 | 0 | 0 | – |
+| Add, random | 96 | 0 | 0 | 0 | 0 | 0 | – |
 
 ## Which change breaks a comparison?
 
