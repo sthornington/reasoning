@@ -86,7 +86,7 @@ def checked(k):
     return validate(read(marker(k)), spec(k), r.validate_cases()["eval"])
 
 
-def student(k, cfg, qs):
+def student(k, cfg, qs, *, token_ids=None, output=None):
     path = (
         r.cp.t.b.o.path(r.cp.t.b.SOURCE)
         if k == r.INTACT
@@ -105,7 +105,7 @@ def student(k, cfg, qs):
             raise ValueError("Wrong physical files")
 
     verify()
-    log = marker(k).with_suffix(".log")
+    log = (marker(k) if output is None else output).with_suffix(".log")
     log.parent.mkdir(exist_ok=True, parents=True)
     batch = cfg["batch"]
     with (
@@ -124,7 +124,7 @@ def student(k, cfg, qs):
         if adapter:
             live.verify_adapter(client, adapter)
         engine = live.pr.Portable(client, batch, "direct")
-        engine.ids = r.cached("eval", "direct")
+        engine.ids = r.cached("eval", "direct") if token_ids is None else token_ids
         data = collect(k, engine, qs, batch)
         if adapter:
             live.verify_adapter(client, adapter)

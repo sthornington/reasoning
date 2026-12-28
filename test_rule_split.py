@@ -76,7 +76,9 @@ class Split(unittest.TestCase):
             self.assertRaises(ValueError, m.f.configuration, k)
             self.assertEqual(test.marker, m.f.marker(k))
             ordered = [t for t in tasks if t.key.endswith("-" + k)]
-            self.assertEqual(len(ordered), 8)
+            self.assertEqual(len(ordered), 9)
+            rotation = next(t for t in ordered if t.key == "rule-rename-" + k)
+            self.assertIn(ordered[0].marker, rotation.requires)
             self.assertLess(tasks.index(test), tasks.index(ordered[0]))
             self.assertIn(test.marker, r.trial(k).requires)
             self.assertIn(test.marker, ordered[0].requires)

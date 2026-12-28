@@ -293,6 +293,7 @@ def order_followups(early_layouts, trimmed):
     import restore_web
     import rule_direct
     import rule_fit
+    import rule_names
     import rule_product
     import rule_sites
     import rule_split
@@ -1109,8 +1110,12 @@ def order_followups(early_layouts, trimmed):
                             for name in rule_edits:
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
+                            rotations = list(rule_names.jobs())
+                            yield from rotations[:3]
                             for name in rule_edits:
                                 yield rule_switch.trial(name)
+                                if name == rule_split.PARENT:
+                                    yield from rotations[3:]
                             for name in channel_policy.FILES:
                                 yield responses.pop("exchange-answer-" + name)
                             yield from command_starts.jobs(continue_command.FILES[1:])
