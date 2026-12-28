@@ -881,6 +881,20 @@ All four edits used 24 tokens per reply on both catalogs. The first two columns 
 
 **The transfer cost 24 teacher puzzle answers on balance.** At 768 tokens the transferred edit kept 16 of 92, gaining eight and losing 32 relative to the calculation parent. The exploratory 95% interval runs from 38 fewer to ten fewer. It lost all five complete letter families. [Exact letter calculations](reports/cognition.md#did-the-student-generate-the-correct-calculation-on-its-own) fell from 25 to two of 48. It finished all 96 replies, using 2,526 tokens in 7.1 seconds. The next [input projection test](ACTIVATIONS.md#can-we-keep-the-calculation-update-away-from-tool-inputs) asks whether we can protect the original tool behavior without deleting the same output direction across all contexts.
 
+**The same amount of weight removal can produce very different skills.** We matched each edit to its reflection layer by layer. The transferred direction cost 26 teacher answers relative to its reflection. The reflection retained five complete letter families, sharing three with the calculation parent. It generated zero exact training-format calculations on the letter questions. This is a counterexample to using an exact calculation match as a requirement for successful reasoning. The model could have followed another procedure or used another format.
+
+| 768-token puzzle run | Teacher answers kept /92 | Complete letters /12 | Exact letter calculations /48 | Generated tokens | Batched seconds |
+|---|---:|---:|---:|---:|---:|
+| Calculation parent | 40 | 5 | 25 | 2,838 | 6.8 |
+| Transferred direction | 16 | 0 | 2 | 2,526 | 7.1 |
+| Its reflection | 42 | 5 | 0 | 3,399 | 15.1 |
+| Newly measured direction | 33 | 2 | 17 | 22,632 | 91.1 |
+| Its reflection | 36 | 1 | 15 | 23,236 | 96.6 |
+
+The [first-action replay](reports/cognition.md#why-did-a-predicted-web-start-fail-to-produce-a-valid-command) reproduced all 144 parsed first actions and lengths for the parent and both targeted edits. Of 24 independent requests with the correct card, the transferred file produced the two-token web verb 24 times. Fifteen calls had extra arguments, two requested the wrong month and seven requested the right one. The newly measured file produced the verb 18 times and stopped without an argument every time. The parent produced it eleven times and added extra arguments each time. These measurements use the deployed runner. The earlier first-token probes ran in the intervention model, so the counts can differ.
+
+**Thirteen of the 15 invalid calls with extra fields already contained the right month as their first argument.** Including the seven valid calls, the transferred file wrote the correct prefix 20 times in 24 attempts. The parent did so eight times and the newly measured file zero times. The prefix check came after inspecting the error categories. No rejected command receives credit, and we cannot infer whether a model that stopped at the right time would have used the result correctly.
+
 ### Did any weight edit recover complete rule families in direct mode?
 
 **No. All eleven edits scored zero of 24 complete families.** The teacher itself failed this test in direct mode. The teacher column below uses the [deliberating teacher's 92 successes](reports/cognition.md#can-a-direct-answer-recover-what-the-teacher-solved-with-deliberation). The gains and losses compare the same questions against the direct 2.69B recipient. A constant family gives the same nonempty name on all four versions.
