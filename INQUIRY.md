@@ -27,6 +27,12 @@ The [native 3B trial](reports/cognition.md#does-the-pair-average-fit-transfer-to
 
 Channel selection mattered more than this repair. On the separate 64-pair panel, the random cut left 36.7% more change error than the activation-selected cut. Fitting the pair average then reduced the selected cut's error by 0.7%. The intact model got the first differing token right on both questions in only three pairs, the selected cut in zero and the repaired model in one. This probe has little power to tell us how well these models can solve problems on their own. The native 3B file is the source checkpoint for the earlier cuts. The distinct 8B and 14B checkpoints provide the stronger transfer test.
 
+**Both internal predictions held on the separately trained 8B model.** All 34 layers were closer to the pair-average repair. Fitting the average left 98.13% of the original change error at the start of work, compared with 99.75% for fitting the change itself. On the other panel, where the model must answer immediately, that advantage disappeared. The trained pair-average edit left 100.27% of the original change error and solved zero pairs.
+
+**The activation measurements and token checks disagreed.** At 8B the random cut had 24.4% more change error on the direct panel than the activation-selected cut. Yet the random cut got 29 first tokens right out of 128, compared with seven for the selected cut. After supplying verified calculations on the 32-pair panel the selected cut solved 13 pairs and the random cut solved one. We cannot use either test as a substitute for independent problem solving.
+
+The [comparison after removing leading components](reports/cognition.md#does-the-alignment-survive-removing-dominant-components) checks whether one large weight direction explains the effect. On the 8B model, taking out the leading four of eight components in every layer removed 81% of the full repair's squared norm. The remaining full correction still aligned more closely with the pair-average fit in every layer. The pooled cosines were 0.587 for the pair average and 0.007 for the change alone. We removed these components from the analysis only.
+
 ## Can we reuse the larger student's layer numbers?
 
 **Yes, for one particular decision.** Both versions see the same evidence. We measure how moving the relevant card changes the preference for answering versus looking up a measurement. Smaller values mean less sensitivity to position. Two equally wrong choices can also have a small gap.
@@ -334,6 +340,10 @@ The other three gains on the pair-average edit came on teacher successes that bo
 **The two most similar edits shared 13 solved pairs.** The pair-average edit solved seven that the full fit missed and the full fit solved eight that the pair-average edit missed. Of the twelve gains each made against the unedited cut, seven were the same pairs. The full fit restored one pair from the intact model that the teacher missed, leaving each fit with 20 of 95 teacher successes.
 
 **Increasing the weight on changed premises failed to improve the number of solved pairs in the [token probe](reports/cognition.md#does-weighting-changed-premises-help-at-the-same-rank).** At 2.69B the full fit left 101.3% of the original change error on 64 fresh pairs. Weighting reduced this to 99.9%. Both scored three pairs on the first differing answer token, compared with four for the intact model. Reassigning the changed targets within each group raised the error to 147.8% and scored zero. The weighted edit passed 12 reading controls out of 24, yet made zero correct first requests on 120 independent tool tasks at 24 tokens per turn.
+
+**Extra weighting failed its internal prediction at 1.71B.** The ordinary fit left 87.6% of the original change error on the same 64 pairs. The weighted fit left 90.5%. Neither solved a pair on the direct token test. The weighted edit completed five independent tool tasks, all previously solved by the unedited model. It lost five other tool successes and all seven reading successes. At 2.69B it retained all eleven of the ordinary fit's reading successes and gained one, yet lost both successful searches.
+
+The [next comparison](ACTIVATIONS.md#can-removing-channels-correct-an-earlier-error) tests whether the choice of channels to remove can itself correct an accumulated error. At each layer we compare the current narrowed computation with the intact student's state on the same question. We also test ignoring the discrepancy and assigning a different question's discrepancy. Each method produces a standalone file with no adapter.
 
 ## Did the reasoning gain repeat on fresh questions?
 

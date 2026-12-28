@@ -29,6 +29,7 @@ def report():
     import reasoned_action
     import stream_balance
     import stream_geometry
+    import stream_modes
     import stream_transfer
     import trajectory_cut
 
@@ -145,6 +146,7 @@ def report():
         + stream_geometry.report()
         + stream_balance.report()
         + stream_transfer.report()
+        + stream_modes.report()
         + trajectory_cut.report()
         + action_bridge.report()
         + reasoned_action.report()

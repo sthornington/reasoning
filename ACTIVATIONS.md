@@ -1861,3 +1861,11 @@ Gather the surviving rows of the gate and up projections and the matching column
 **Predictions.** At each budget the matched intervention should reduce error in the response to a changed premise on the separate 64-pair direct panel relative to both controls. Test separately whether it retains more of the 120B teacher's 95 successes on the 112-pair autonomous panel than both controls. Repeat on 56 further pairs and compare with the earlier 2.69B cut. Count game wins, per-family failures, action sequences and supplied-evidence decisions independently. A better internal fit with unchanged or worse decisions fails the behavioral prediction. Repeated trials use the same two recurring panels. Evidence for broad transfer will require additional task families.
 
 Reproduce with `./torch-run trajectory_cut.py 24` and `./torch-run trajectory_cut.py 14`. The scheduler uses `track-24-` and `track-14-` for the six deployed files. The two controls and the matched trial at a given width have the same number of parameters and file bytes.
+
+## Does one component explain the similarity of the repairs?
+
+The full and pair-average corrections tended to align across layers in the two deployed cuts and the first two BF16 models. Check whether the result depends on a single large component within each layer. This is an exploratory analysis of the saved weights.
+
+At each layer compute the singular value decomposition of the full correction, including the LoRA scale. Use thin QR decompositions of the two factors so the only dense decomposition is rank by rank. For each of the three corrections remove its orthogonal projection onto the first one or first four rank-one matrices from the full correction. This removes the same directions for every correction. Pool the remaining inner products across layers and compare both cosines with the residual full fit. Report the share of the full fit's squared norm removed and count layers where the average fit is closer. Check the original inner products and reconstruction of the entire squared norm before reporting.
+
+Run `python3 stream_modes.py cut folded student middle dense` in the offline Torch environment after the corresponding fits. This comparison modifies no saved weights. A high cosine cannot tell us how much a component contributes to an answer.

@@ -6061,6 +6061,8 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | 1.71B, paired change | 6 | 3 | 0 | 10 | 27 | 0 | 2,916.78 | 4.48 |
 | 1.71B, pair average | 6 | 0 | 0 | 0 | 27 | 3 | 2,916.78 | 3.17 |
 | 1.71B, full residual | 6 | 0 | 0 | 0 | 27 | 3 | 2,916.78 | 3.17 |
+| 1.71B, weighted contrasts | 5 | 0 | 0 | 0 | 27 | 3 | 2,916.78 | 4.01 |
+| 1.71B, rotated contrasts | 0 | 0 | 0 | 0 | 27 | 3 | 2,916.78 | 4.27 |
 | 1.71B, answer sites | 12 | 5 | 0 | 9 | 26 | 0 | 2,916.78 | 4.57 |
 | 1.71B, reverse signal | 7 | 4 | 0 | 8 | 26 | 0 | 2,916.78 | 4.36 |
 | 1.71B, digit mean | 7 | 1 | 0 | 9 | 27 | 2 | 2,916.78 | 4.72 |
@@ -6161,6 +6163,8 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | 1.71B, paired change | 6 | 0 | 13 | 0 | 53 | 0 |
 | 1.71B, pair average | 6 | 0 | 4 | 0 | 62 | 0 |
 | 1.71B, full residual | 6 | 0 | 4 | 0 | 62 | 0 |
+| 1.71B, weighted contrasts | 5 | 0 | 15 | 0 | 52 | 0 |
+| 1.71B, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 72 |
 | 1.71B, answer sites | 12 | 0 | 8 | 0 | 52 | 0 |
 | 1.71B, reverse signal | 7 | 0 | 7 | 0 | 58 | 0 |
 | 1.71B, digit mean | 7 | 0 | 0 | 0 | 58 | 7 |
@@ -8088,6 +8092,8 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 1.71B, paired change | 21 | 10 | 10 | 0 | 6 | 0 | 17 | 31 | 2,916.78 | 5.64 |
 | 1.71B, pair average | 8 | 3 | 3 | 0 | 0 | 0 | 19 | 34 | 2,916.78 | 3.89 |
 | 1.71B, full residual | 7 | 3 | 3 | 0 | 0 | 0 | 19 | 34 | 2,916.78 | 3.83 |
+| 1.71B, weighted contrasts | 12 | 5 | 5 | 0 | 0 | 0 | 19 | 33 | 2,916.78 | 5.00 |
+| 1.71B, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 35 | 2,916.78 | 5.74 |
 | Intact, lifted | 52 | 37 | 33 | 9 | 12 | 0 | 8 | 16 | 3,694.36 | 12.81 |
 | Cut, weighted contrasts | 0 | 0 | 0 | 0 | 12 | 0 | 20 | 35 | 3,411.53 | 5.66 |
 | Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 35 | 3,411.53 | 6.50 |
@@ -8151,6 +8157,8 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 1.71B, paired change | 0 | 0 | 0 | 10 | 0 | 6 |
 | 1.71B, pair average | 0 | 0 | 0 | 3 | 0 | 0 |
 | 1.71B, full residual | 0 | 0 | 0 | 3 | 0 | 0 |
+| 1.71B, weighted contrasts | 0 | 0 | 0 | 5 | 0 | 0 |
+| 1.71B, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
 | Intact, lifted | 0 | 5 | 0 | 17 | 11 | 12 |
 | Cut, weighted contrasts | 0 | 0 | 0 | 0 | 0 | 12 |
 | Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -8215,6 +8223,8 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | 1.71B, paired change | 4 / 19 / 6 | 3 / 17 / 7 | 3 / 12 / 3 |
 | 1.71B, pair average | 1 / 22 / 2 | 1 / 19 / 2 | 0 / 15 / 0 |
 | 1.71B, full residual | 1 / 22 / 2 | 1 / 19 / 2 | 0 / 15 / 0 |
+| 1.71B, weighted contrasts | 1 / 22 / 4 | 1 / 19 / 4 | 0 / 15 / 0 |
+| 1.71B, rotated contrasts | 0 / 23 / 0 | 0 / 20 / 0 | 0 / 15 / 0 |
 | Intact, lifted | 13 / 10 / 24 | 12 / 8 / 21 | 7 / 8 / 5 |
 | Cut, weighted contrasts | 0 / 23 / 0 | 0 / 20 / 0 | 10 / 5 / 2 |
 | Cut, rotated contrasts | 0 / 23 / 0 | 0 / 20 / 0 | 0 / 15 / 0 |
@@ -8279,6 +8289,8 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | 1.71B, paired change | 6 / 0 / 0 | 6 / 0 / 0 | 4 / 2 / 0 |
 | 1.71B, pair average | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
 | 1.71B, full residual | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
+| 1.71B, weighted contrasts | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
+| 1.71B, rotated contrasts | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
 | Intact, lifted | 5 / 0 / 1 | 4 / 0 / 2 | 3 / 1 / 2 |
 | Cut, weighted contrasts | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 1 / 2 |
 | Cut, rotated contrasts | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 |
@@ -8352,6 +8364,8 @@ Match three independent trials on the same exhibit and comparison direction. Wit
 | 1.71B, full residual | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, weighted contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cut, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, weighted contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B, rotated contrasts | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Did the same decisions change at both widths with 24 tokens?
 
@@ -8981,6 +8995,7 @@ The [weighted regression](ACTIVATIONS.md#does-emphasizing-changed-premises-prese
 | Recipient | Minimum scale | Mean | Maximum | At cap /26 | Adapter bytes |
 |---|---:|---:|---:|---:|---:|
 | 2.69B | 4.97 | 7.53 | 8.00 | 21 | 3,837,632 |
+| 1.71B | 5.96 | 7.67 | 8.00 | 21 | 2,133,696 |
 
 Use the direct prompt on 64 fresh pairs. Mean and Change show how much relative error remains at the end of the prompt across all layers. A value of one matches the unedited student's error. Margin compares the first differing answer tokens. Correct and Pairs require a win over the whole vocabulary. The final two columns repeat the earlier probe on 32 other pairs with checked calculations or an immediate closure. Each token probe supplies any shared initial answer tokens.
 
@@ -8991,6 +9006,11 @@ Use the direct prompt on 64 fresh pairs. Mean and Change show how much relative 
 | 2.69B | Full fit | 0.8146 | 1.0130 | +0.255 | 34 | 3 | 14 | 0 |
 | 2.69B | Weighted | 0.8240 | 0.9993 | +0.234 | 35 | 3 | 12 | 0 |
 | 2.69B | Rotated | 3.2679 | 1.4783 | -0.004 | 22 | 0 | 1 | 0 |
+| 1.71B | Intact reference | 0.0000 | 0.0000 | +0.308 | 29 | 4 | 13 | 0 |
+| 1.71B | Unedited | 1.0000 | 1.0000 | +0.022 | 20 | 0 | 0 | 0 |
+| 1.71B | Full fit | 0.9141 | 0.8759 | +0.006 | 29 | 0 | 1 | 0 |
+| 1.71B | Weighted | 0.9211 | 0.9053 | -0.026 | 30 | 0 | 0 | 0 |
+| 1.71B | Rotated | 11.7607 | 3.0913 | +0.001 | 0 | 0 | 0 | 0 |
 
 The independent 768-token trials supply no answer prefixes or calculations. Teacher kept and missed divide the 120B teacher's successful pairs. Gained counts teacher successes added over the unedited deployment at the same width. Lost counts all previously solved pairs the current file missed. Games are evaluated separately. GPU buffers and batched time cover the whole run, excluding startup. Rows appear as trials finish.
 
@@ -8999,6 +9019,8 @@ The independent 768-token trials supply no answer prefixes or calculations. Teac
 | 2.69B | Intact reference | 61 | 59 | 36 | 47 | 2 | 20 | 4 | 3,689.79 | 365.8 |
 | 2.69B | Unedited | 14 | 14 | 81 | 0 | 0 | 0 | 24 | 3,407.87 | 348.6 |
 | 2.69B | Full fit | 21 | 20 | 75 | 11 | 5 | 0 | 24 | 3,411.53 | 333.6 |
+| 1.71B | Intact reference | 61 | 59 | 36 | 59 | 0 | 20 | 4 | 3,689.79 | 365.8 |
+| 1.71B | Unedited | 0 | 0 | 95 | 0 | 0 | 0 | 24 | 2,914.75 | 268.7 |
 
 ### Does the pair-average fit transfer to distinct checkpoints?
 
@@ -9007,6 +9029,7 @@ Each BF16 model supplies its own reference. We [fixed two predictions](ACTIVATIO
 | Model | Text parameters | After cut | Added by fit | Mean cosine | Change cosine | Layers | Mean fit error | Change fit error | Both |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | 3B | 3,831,659,520 | 3,279,584,256 | 2,076,672 | 0.9539 | 0.0179 | 26/26 | 0.9995 | 1.0020 | Yes |
+| 8B | 8,489,553,920 | 6,992,187,392 | 4,038,656 | 0.8046 | 0.0240 | 34/34 | 0.9813 | 0.9975 | Yes |
 
 We physically removed a quarter of feed-forward channels per layer in memory. The selected cut kept the channels with the highest activation energy times squared output column norm. All three fits start from this cut. Errors are relative to the selected cut, so smaller is better. Work error measures changes at the open work position. Checked supplies calculations. Direct uses 64 other pairs. Both token checks supply any shared initial answer tokens and score the first distinguishing token against the entire vocabulary. The closed-form corrections were saved and reloaded. These checks measure a mechanism within one architecture family. They do not measure exported size or autonomous reasoning.
 
@@ -9018,6 +9041,31 @@ We physically removed a quarter of feed-forward channels per layer in memory. Th
 | 3B | Pair average | 0.9995 | 9 | 0.9217 | 0.9930 | 23 | 1 |
 | 3B | Change only | 1.0020 | 6 | 0.9969 | 1.0010 | 23 | 0 |
 | 3B | Full fit | 0.9928 | 9 | 0.9217 | 0.9932 | 23 | 1 |
+| 8B | Original | 0.0000 | 10 | 0.0000 | 0.0000 | 32 | 2 |
+| 8B | Random cut | 1.3097 | 1 | 1.3286 | 1.2436 | 29 | 3 |
+| 8B | Selected cut | 1.0000 | 13 | 1.0000 | 1.0000 | 7 | 0 |
+| 8B | Pair average | 0.9813 | 11 | 0.9421 | 1.0027 | 6 | 0 |
+| 8B | Change only | 0.9975 | 12 | 1.0120 | 1.0026 | 7 | 1 |
+| 8B | Full fit | 0.9872 | 11 | 0.9408 | 0.9983 | 5 | 0 |
+
+### Does the alignment survive removing dominant components?
+
+This [matrix comparison](ACTIVATIONS.md#does-one-component-explain-the-similarity-of-the-repairs) uses only saved factors. In each layer, remove the same leading rank-one directions of the full fit from all three matrices. Removed shows the fraction of the full fit's pooled squared norm accounted for by those directions. Cosines compare each remaining correction with the remainder of the full fit. Layers counts where the average fit is closer. No deployed weights changed and no behavior can be inferred from this comparison alone.
+
+| Model | Components removed per layer | Removed | Average cosine | Change cosine | Layers |
+|---|---:|---:|---:|---:|---:|
+| 2.69B file | 0 | 0.0% | 0.9264 | 0.0129 | 26/26 |
+| 2.69B file | 1 | 30.2% | 0.9076 | 0.0073 | 26/26 |
+| 2.69B file | 4 | 74.1% | 0.8137 | 0.0041 | 26/26 |
+| 1.71B file | 0 | 0.0% | 0.9253 | 0.0059 | 26/26 |
+| 1.71B file | 1 | 29.6% | 0.9067 | 0.0047 | 26/26 |
+| 1.71B file | 4 | 75.7% | 0.8078 | 0.0024 | 26/26 |
+| 3B BF16 | 0 | 0.0% | 0.9539 | 0.0179 | 26/26 |
+| 3B BF16 | 1 | 33.0% | 0.9346 | 0.0133 | 26/26 |
+| 3B BF16 | 4 | 81.6% | 0.8204 | 0.0081 | 26/26 |
+| 8B BF16 | 0 | 0.0% | 0.8046 | 0.0240 | 34/34 |
+| 8B BF16 | 1 | 36.3% | 0.7453 | 0.0153 | 34/34 |
+| 8B BF16 | 4 | 81.0% | 0.5867 | 0.0065 | 34/34 |
 
 ### Can a fixed-size weight edit recover the decision to search?
 
