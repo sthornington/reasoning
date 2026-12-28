@@ -59,6 +59,29 @@ def matrices(body):
 
 
 class Capacity(unittest.TestCase):
+    def test_lost_replies_match_by_pair_and_exclude_games(self):
+        doc = {
+            "rows": [
+                {"uid": key, "done": done, "correct": ok}
+                for key, done, ok in [
+                    ("case-a-1", True, True),
+                    ("other-0", True, True),
+                    ("case-a-0", False, False),
+                    ("other-1", True, True),
+                ]
+            ],
+            "calls": [
+                (1, [(34, "limit"), (5, "closed")]),
+                (1, [(5, "early"), (40, "limit"), (32, "limit")]),
+            ],
+        }
+        self.assertEqual(report.lost_answers(doc, {"case-a"}), (2, 1, 1, 1))
+        with self.assertRaises(ValueError):
+            report.lost_answers(doc, {"absent"})
+        doc["rows"][2]["uid"] = "case-a-1"
+        with self.assertRaises(ValueError):
+            report.lost_answers(doc, {"case-a"})
+
     def test_matched_successes_exclude_teacher_misses(self):
         files = {c.BEST: {1, 2, 9}, c.OPPOSITE: {1, 3, 10}}
         self.assertEqual(

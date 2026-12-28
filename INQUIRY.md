@@ -2,7 +2,9 @@
 
 At 2.69B, selecting individual channels and refitting the surviving weights kept 40 of 95 teacher reasoning successes on the broader test. The earlier block cut kept 16 at the same file size. The intact local student kept 59. Individual selection already kept 35 before refitting. Refitting only four layers kept 39 reasoning successes. At 24 tokens per turn it kept 10 of 20 teacher searches on the independent catalog and zero of 27 on the first. The full refit lost all 20 on the independent catalog.
 
-**Three [2.39B files](INQUIRY.md#did-layer-selection-help-at-239b) now run locally.** At the same size, selecting layers by premise changes reduced internal error by 11.1% relative to the opposite allocation. The simpler local ranking did better on reading. All three files and their two sources failed the short search test.
+**The [first uniform 2.39B file](INQUIRY.md#which-reasoning-decisions-survived-at-239b) kept eight of 48 teacher reasoning successes and won none of 12 games.** The same comparison at 2.69B kept 18 and won seven games. [Choosing widths using teacher replies](INQUIRY.md#did-teacher-replies-tell-us-which-layers-to-narrow) has yet to recover a short search.
+
+**[Direct edits to three-bit weights](INQUIRY.md#did-editing-the-layers-sensitive-to-missing-evidence-help) improved prediction of held-out teacher replies.** The edited file retained zero of the teacher's 47 short searches and lost ground on reading.
 
 **A single adapter [kept all 13 searches](INQUIRY.md#did-the-combined-file-finish-the-task) that the command edit solved.** It also matched the stronger puzzle response on a forced choice between tokens. In free generation under the short limit, the fit and the average both solved 17 of 96 puzzles. The starting model solved 19. Deliberation and games still need testing for the combined file.
 
@@ -340,6 +342,49 @@ Individual selection keeps the channels with the largest separate effects. Joint
 On 32 separate premise pairs, the joint file preserved the intact model's final response better than individual selection on 13 pairs and worse on 19. Aggregate error rose by 2.84%. The paired 95% interval ranged from 1.73% better to 7.83% worse. The development and fresh reasoning panels will test whether the choice actually preserves more teacher decisions.
 
 All three uniform files answered immediately on every episode at 24 tokens per turn. Each completed zero of 192 searches. When supplied with the evidence, Individual answered 14 of 24 correctly on the first catalog, versus 11 each for Joint and Scrambled. All three answered 11 of 24 correctly on the second catalog. The [next comparison](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses complete verified teacher replies to choose layer widths.
+
+### Which reasoning decisions survived at 2.39B?
+
+**The 2.39B file retained six grid pairs and two supplied-evidence pairs.** It retained none in arithmetic, ordering, logic, riddles or rule induction. On this [development panel](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) the 120B teacher solved 48 of 56 pairs and won all 12 games. Each pair requires two correct answers after changing a premise. The budget was 768 tokens per question or turn.
+
+| File | Teacher pairs kept /48 | Games won /12 | Server buffers in MiB | Seconds including games |
+|---|---:|---:|---:|---:|
+| Intact 3.22B | 32 | 10 | 3,689.8 | 188.0 |
+| Unfitted 2.69B | 18 | 7 | 3,407.9 | 162.0 |
+| Uniform individual 2.39B | 8 | 0 | 3,251.2 | 208.9 |
+
+Of the 18 teacher pairs the 2.69B file kept, the 2.39B file kept six and lost 12. It also gained two. The net change was −10 pairs with a descriptive 95% interval of −15 to −5. The losses comprised seven arithmetic pairs, two ordering pairs, one grid, one evidence pair and one rule. The smaller file finished all 24 replies on those lost pairs and got just one answer right. Sixteen replies used the full thinking allowance before the reserved answer step.
+
+Both cuts kept the original output columns. The smaller file saved 158,945,280 bytes on disk and 156.7 MiB of server buffers. It took longer on this single GB10 run. The loader and generated actions differed, so we cannot attribute the timing difference to width alone. These timings exclude loading. We have no Mac measurement for this comparison.
+
+### Did teacher replies tell us which layers to narrow?
+
+**The sequential cuts had slightly lower average loss on held-out replies, yet all three files still completed zero of 192 short searches.** To select the layout we used 60 verified replies from the 120B teacher and changed one layer at a time. Each pair of adjacent layers had to lose the same number of channels. Sequential selection evaluated each new cut with all later cuts in place. Independent selection scored each cut against the same wide model. The third layout scored only the first reply token.
+
+| 2.39B layout | Selection loss | Held-out loss | Teacher reads kept /18 on first catalog | Teacher reads kept /15 on second |
+|---|---:|---:|---:|---:|
+| Sequential, full replies | 1.618 | 1.689 | 7 | 11 |
+| Independent, full replies | 1.829 | 1.702 | 12 | 9 |
+| Independent, first token | 1.812 | 1.691 | 9 | 6 |
+
+The [loss measurement](reports/cognition.md#did-complete-teacher-replies-identify-which-layers-to-narrow) gives the student each preceding token of the correct reply. The two full-reply methods chose different widths in only three of the thirteen layer pairs. The sequential choices improved 25 of 60 held-out replies. The mean reduction was 0.0132 with an exploratory paired 95% interval from −0.1529 to +0.1945. Database requests improved the most. Web commands, logic and letters got worse.
+
+On the independent catalog the sequential model gained five teacher reading successes and lost three relative to the independent full-reply model. On the first catalog it gained one and lost six. All 24 cases with the correct card and a missing measurement needed a web call. The sequential file attempted ten immediate answers and gave fourteen unusable replies. The [next test](ACTIVATIONS.md#can-the-existing-three-bit-weights-carry-a-complete-teacher-command) changes code levels inside the uniform model while keeping its layout fixed.
+
+### Did editing the layers sensitive to missing evidence help?
+
+**We found layers that respond to missing evidence. Editing them failed the independent search test.** We asked which layers changed the likelihood of starting the right command when we substituted the activation from a question with complete evidence. The control changed the comparison direction while keeping the same evidence missing. We chose layers 5, 12, 16 and 24 using six exhibits. On six other exhibits, the average effect at those layers exceeded the control layers' effect on 23 of 24 requests. Each exhibit contributed four related requests.
+
+We changed 12,288 three-bit weights in the 2.39B file by one level each, using derivatives of the loss on 60 verified 120B replies. On 60 separate replies, the chosen edit reduced mean loss from 2.103 to 1.345. Editing the same number of weights in less responsive layers reduced it to 1.427. The [paired advantage](reports/cognition.md#can-direct-three-bit-edits-restore-missing-requests) was 0.082 with a descriptive 95% interval from 0.038 to 0.129. This test supplies every correct preceding token.
+
+| 24 tokens per turn, no answer prefix | Searches solved /192 | Teacher searches kept /47 | Reading solved /48 | Teacher reading kept /33 |
+|---|---:|---:|---:|---:|
+| Original | 0 | 0 | 25 | 24 |
+| Chosen layers | 1 | 0 | 12 | 12 |
+| Less responsive layers | 2 | 0 | 0 | 0 |
+| Opposite edit at chosen layers | 0 | 0 | 25 | 24 |
+
+The [one search the chosen edit solved](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) was one the teacher missed at this budget. With the correct card supplied and a measurement missing, the edited student issued no valid web calls on 24 opportunities. When all evidence was supplied on the same catalog, reading fell from 11 to one out of 24. This rules out the edit as a replacement at the short budget. The effect on longer reasoning and on other students remains open.
 
 ### Can we move the older student's search skill to the four-layer file?
 

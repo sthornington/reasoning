@@ -16,11 +16,14 @@ m, g = c.m, c.g
 REFS = {
     "teacher": "120B teacher",
     c.z.t.INTACT: "Intact 3.22B",
+    cross.HI: "Unfitted 2.69B",
+    cross.LO: "Unfitted 2.08B",
     m.WIDE: "Wide 2.69B",
     m.NARROW: "Narrow 2.08B",
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    joint.BASE: (cross.HI, cross.LO, c.z.t.INTACT),
     codes.CHOSEN: (codes.BASE, codes.QUIET, codes.REVERSE),
     joint.JOINT: (joint.BASE, joint.SIGN),
     lessons.SEQ: (lessons.ALONE, lessons.FIRST, cross.FULL),
@@ -320,11 +323,14 @@ def levels():
     data = codes.checked()
     count = data["count"]
     locations = []
+    held_effects = {}
     for k in (codes.CHOSEN, codes.QUIET):
+        held_effects[k] = []
         for i in data["sites"][k]:
             effects = [
                 codes.layer_effect(data[split][str(i)]) for split in ("fit", "check")
             ]
+            held_effects[k].append(effects[1])
             locations.append(
                 row(
                     LABELS[k],
@@ -336,6 +342,11 @@ def levels():
                     ),
                 )
             )
+    chosen, quiet = (
+        [mean(values) for values in zip(*held_effects[k], strict=True)]
+        for k in (codes.CHOSEN, codes.QUIET)
+    )
+    stronger = sum(a > b for a, b in zip(chosen, quiet, strict=True))
     costs = []
     for k in (codes.BASE, *m.LEVELS):
         fit, held = data["losses"][k]
@@ -359,7 +370,9 @@ def levels():
         "|---|---:|---:|---:|---:|---:|",
         *locations,
         "",
-        f"We changed {count} entries per output row in four layers, {count * m.f.HIDDEN * 4:,} entries in total. The opposite edit reverses each change at the same location. The quiet edit uses the same number of changes at the control sites. We verified all scales, unedited tensors, exported code levels, file size and rollback.",
+        f"Averaging the four single-layer effects within each held-out request gives {mean(chosen):+.4f} for the chosen sites and {mean(quiet):+.4f} for the quiet sites. The chosen average was larger on {stronger} of {len(chosen)} requests. These requests share six exhibits.",
+        "",
+        f"We changed {count} {'entry' if count == 1 else 'entries'} per output row in four layers, {count * m.f.HIDDEN * 4:,} entries in total. The opposite edit reverses each change at the same location. The quiet edit uses the same number of changes at the control sites. We verified all scales, unedited tensors, exported code levels, file size and rollback.",
         "",
         "| Entries per row | Training loss at chosen sites |",
         "|---:|---:|",
@@ -379,19 +392,56 @@ def levels():
     ]
 
 
+def lost_answers(doc, lost):
+    """Account for both replies on each lost teacher success, excluding game calls."""
+    records = [entry for _, batch in doc["calls"] for entry in batch][
+        : len(doc["rows"])
+    ]
+    answers = {key: set() for key in lost}
+    complete = correct = capped = 0
+    for reply, (_, state) in zip(doc["rows"], records, strict=True):
+        key = reply["uid"].rsplit("-", 1)[0]
+        if key in answers:
+            if reply["uid"] in answers[key]:
+                raise ValueError("Repeated answer on lost pair")
+            answers[key].add(reply["uid"])
+            complete += reply["done"]
+            correct += reply["correct"]
+            capped += state == "limit"
+    if any(len(group) != 2 for group in answers.values()):
+        raise ValueError("Expected two distinct answers per lost pair")
+    return 2 * len(lost), complete, correct, capped
+
+
 def reasoning():
     rows, compared, detail, games = [], [], [], []
+    losses = []
     for panel, bench in {**rec.ua.PANELS, "fresh": c.fresh}.items():
         if not any(c.marker(k, panel).exists() for k in m.ALL):
             continue
         results = {
             k: rec.get(bench, panel, k) for k in REFS if bench.marker(k).exists()
         }
+        documents = {}
         for k in m.ALL:
             if c.marker(k, panel).exists():
-                results[k] = c.checked(k, panel)[0]
+                results[k], documents[k] = c.checked(k, panel)
         t = results["teacher"]
         groups, kept = rec.matched(t, results)
+        for trial, references in CONTROLS.items():
+            if trial not in documents:
+                continue
+            for control in references:
+                if control in kept and (lost := kept[control] - kept[trial]):
+                    losses.append(
+                        row(
+                            panel.title(),
+                            LABELS[trial],
+                            LABELS[control],
+                            len(lost),
+                            *lost_answers(documents[trial], lost),
+                        )
+                    )
         games.extend(
             row(panel.title(), *counts)
             for counts in turnover(
@@ -424,8 +474,10 @@ def reasoning():
                         len(target - v["groups"][domain]),
                     )
                 )
-            for leader in (joint.JOINT, m.BEST, lessons.SEQ, codes.CHOSEN):
+            for leader in (joint.BASE, joint.JOINT, m.BEST, lessons.SEQ, codes.CHOSEN):
                 if k in ("teacher", leader) or leader not in results:
+                    continue
+                if leader == joint.BASE and k not in CONTROLS[leader]:
                     continue
                 compared.append(
                     row(
@@ -452,6 +504,18 @@ def reasoning():
         "|---|---|---|---:|---:|---:|---:|---:|---:|---|",
         *compared,
         "",
+        *(
+            [
+                "For each teacher pair that the reference solved and the candidate lost, we checked both candidate answers. Reaching the thinking limit still leaves space for a final answer. The last column can overlap with completed replies. Game turns are excluded.",
+                "",
+                "| Panel | Candidate | Reference | Lost pairs | Replies | Completed | Correct | Hit thinking limit |",
+                "|---|---|---|---:|---:|---:|---:|---:|",
+                *losses,
+                "",
+            ]
+            if losses
+            else []
+        ),
         *(
             [
                 "For games the last four columns partition the teacher's wins into those shared by both students, those gained or lost by the candidate and those missed by both.",

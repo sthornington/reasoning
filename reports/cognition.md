@@ -14259,6 +14259,153 @@ Joint wins a pair when its packed premise error is lower than that of the contro
 | Uniform individual | 13 | -2.84% | -7.83% to +1.73% |
 | Uniform scrambled | 16 | -2.80% | -6.08% to +0.30% |
 
+### Did complete teacher replies identify which layers to narrow?
+
+The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.
+
+Sequential replies scores each choice with later layers already narrowed. Independent replies measures each layer in isolation. Independent first token uses only the first target token to select layers. Premise allocation uses the earlier activation exchanges. All four files have the same channel budget. All six use the original down columns without a refit.
+
+| File | Selection | Check | Verdict | Database | Web | Logic | Letters |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Unfitted 2.69B | 1.4096 | 1.2963 | 0.0427 | 0.6719 | 0.3725 | 1.5874 | 3.8071 |
+| Unfitted 2.08B | 2.8332 | 2.6516 | 0.8166 | 3.0278 | 1.2311 | 2.2862 | 5.8965 |
+| Premise allocation | 1.8583 | 1.7971 | 0.0965 | 1.0921 | 1.0096 | 1.5251 | 5.2621 |
+| Sequential replies | 1.6178 | 1.6886 | 0.1105 | 0.8093 | 1.0364 | 2.0743 | 4.4124 |
+| Independent replies | 1.8293 | 1.7018 | 0.1298 | 1.8039 | 0.9217 | 1.7640 | 3.8894 |
+| Independent first token | 1.8116 | 1.6914 | 0.1372 | 1.2632 | 1.0854 | 1.6659 | 4.3053 |
+
+These comparisons count the check replies where Sequential replies had lower loss than the reference. Reduction is the mean decrease in loss across all 60 replies. The exploratory 95% interval uses 10,000 paired resamples of six exhibits, six logic families and six letter families. Both instructions and all three actions on an exhibit stay together.
+
+| Reference | Lower loss /60 | Reduction | 95% interval |
+|---|---:|---:|---:|
+| Unfitted 2.69B | 12 | -0.3923 | -0.6178 to -0.1921 |
+| Unfitted 2.08B | 54 | +0.9631 | +0.7424 to +1.1916 |
+| Premise allocation | 36 | +0.1085 | -0.0250 to +0.2243 |
+| Independent replies | 25 | +0.0132 | -0.1529 to +0.1945 |
+| Independent first token | 39 | +0.0028 | -0.1847 to +0.1969 |
+
+Each file below uses 6,144 channels in the listed layers and 3,584 in the other thirteen. The physical files were reloaded and their outputs checked against the interventions.
+
+| File | Wide layers | Parameters | File bytes |
+|---|---|---:|---:|
+| Sequential replies | 0, 3, 4, 6, 9, 10, 13, 14, 16, 18, 20, 22, 25 | 2,386,197,504 | 1,413,442,592 |
+| Independent replies | 0, 2, 5, 7, 9, 10, 13, 14, 16, 18, 20, 22, 25 | 2,386,197,504 | 1,413,442,592 |
+| Independent first token | 1, 3, 5, 6, 9, 10, 13, 14, 16, 18, 20, 22, 24 | 2,386,197,504 | 1,413,442,592 |
+
+### Can direct three-bit edits restore missing requests?
+
+The [code intervention](ACTIVATIONS.md#can-the-existing-three-bit-weights-carry-a-complete-teacher-command) starts from Uniform individual. We replace the last prompt position's feed-forward output with the one from the same task with complete evidence. The control keeps the evidence missing and reverses the inequality, which leaves the required command unchanged. Positive values mean that the supplied evidence reduced the probability of starting the correct command more than the control did. Values are differences in mean negative log probability. Each column uses 12 cases.
+
+| Selection | Layer | Fit database | Fit web | Check database | Check web |
+|---|---:|---:|---:|---:|---:|
+| Three-bit chosen | 5 | +0.0132 | +0.0295 | +0.0279 | +0.0068 |
+| Three-bit chosen | 12 | +0.0509 | +0.0472 | +0.0409 | +0.0564 |
+| Three-bit chosen | 16 | +0.6233 | +0.5355 | +0.7685 | +0.4522 |
+| Three-bit chosen | 24 | +0.4425 | +0.5718 | +0.4929 | +0.5336 |
+| Three-bit quiet | 0 | -0.0054 | +0.0062 | +0.0000 | -0.0067 |
+| Three-bit quiet | 7 | -0.0330 | +0.0314 | -0.0273 | +0.0272 |
+| Three-bit quiet | 13 | +0.0083 | -0.0857 | -0.0081 | -0.0899 |
+| Three-bit quiet | 22 | +0.0051 | +0.2341 | +0.0187 | +0.2247 |
+
+Averaging the four single-layer effects within each held-out request gives +0.2974 for the chosen sites and +0.0173 for the quiet sites. The chosen average was larger on 23 of 24 requests. These requests share six exhibits.
+
+We changed 1 entry per output row in four layers, 12,288 entries in total. The opposite edit reverses each change at the same location. The quiet edit uses the same number of changes at the control sites. We verified all scales, unedited tensors, exported code levels, file size and rollback.
+
+| Entries per row | Training loss at chosen sites |
+|---:|---:|
+| 1 | 1.1530 |
+| 4 | 1.3366 |
+| 16 | 2.3976 |
+| 64 | 3.7712 |
+
+Each score averages loss over complete verified teacher replies. Fit and Check use disjoint exhibits and puzzle families. The last five columns subdivide Check. Every token receives the correct preceding tokens. The autonomous trials below give no answer prefix.
+
+| File | Fit | Check | Verdict | Database | Web | Logic | Letters |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Uniform individual | 2.2252 | 2.1027 | 0.0733 | 1.5738 | 0.8291 | 2.0423 | 5.9950 |
+| Three-bit chosen | 1.1530 | 1.3447 | 0.2365 | 0.3364 | 0.4895 | 1.5656 | 4.0958 |
+| Three-bit quiet | 1.1911 | 1.4271 | 0.4606 | 0.1232 | 0.5632 | 1.7598 | 4.2285 |
+| Three-bit opposite | 4.5884 | 4.2636 | 0.0677 | 7.0157 | 2.4422 | 2.6618 | 9.1307 |
+
+These comparisons count the check replies where Three-bit chosen had lower loss than the reference. Reduction is the mean decrease in loss across all 60 replies. The exploratory 95% interval uses 10,000 paired resamples of six exhibits, six logic families and six letter families. Both instructions and all three actions on an exhibit stay together.
+
+| Reference | Lower loss /60 | Reduction | 95% interval |
+|---|---:|---:|---:|
+| Uniform individual | 43 | +0.7580 | +0.5975 to +0.9314 |
+| Three-bit quiet | 41 | +0.0823 | +0.0382 to +0.1285 |
+| Three-bit opposite | 43 | +2.9189 | +2.7028 to +3.1496 |
+
+### Did the smaller physical files retain reasoning and games?
+
+The development panels are Main with 112 question pairs and 24 games and Repeat with 56 pairs and 12 games. Fresh has 56 further pairs and 12 games held out from selection. Every model gets 768 tokens per question or turn. Kept counts solved teacher pairs with both answers correct. Retained wins count the teacher's games won by this deployment. Tokens cover questions. Batched time includes games and excludes model loading. Buffers are server allocations.
+
+| Panel | File | Pairs | Kept | Lost | Wins | Retained wins | Tokens | Seconds | MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Repeat | 120B teacher | 48 | 48 | 0 | 12 | 12 | 43,723 | 571.1 | – |
+| Repeat | Intact 3.22B | 33 | 32 | 16 | 10 | 10 | 73,410 | 188.0 | 3,689.8 |
+| Repeat | Unfitted 2.69B | 19 | 18 | 30 | 7 | 7 | 62,599 | 162.0 | 3,407.9 |
+| Repeat | Wide 2.69B | 20 | 19 | 29 | 2 | 2 | 60,588 | 167.0 | 3,407.9 |
+| Repeat | Uniform individual | 8 | 8 | 40 | 0 | 0 | 59,371 | 208.9 | 3,251.2 |
+
+Gains and losses compare each candidate with the named reference on the teacher's successes. The exploratory 95% interval resamples pairs within skill.
+
+| Panel | Candidate | Reference | Reference kept | Candidate kept | Both | Gained | Lost | Net | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| Repeat | Uniform individual | Intact 3.22B | 32 | 8 | 8 | 0 | 24 | -24 | -29 to -19 |
+| Repeat | Uniform individual | Unfitted 2.69B | 18 | 8 | 6 | 2 | 12 | -10 | -15 to -5 |
+
+For each teacher pair that the reference solved and the candidate lost, we checked both candidate answers. Reaching the thinking limit still leaves space for a final answer. The last column can overlap with completed replies. Game turns are excluded.
+
+| Panel | Candidate | Reference | Lost pairs | Replies | Completed | Correct | Hit thinking limit |
+|---|---|---|---:|---:|---:|---:|---:|
+| Repeat | Uniform individual | Unfitted 2.69B | 12 | 24 | 24 | 1 | 16 |
+| Repeat | Uniform individual | Intact 3.22B | 24 | 48 | 48 | 9 | 33 |
+
+For games the last four columns partition the teacher's wins into those shared by both students, those gained or lost by the candidate and those missed by both.
+
+| Panel | Candidate | Reference | Teacher wins | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|
+| Repeat | Uniform individual | Unfitted 2.69B | 12 | 0 | 0 | 7 | 5 |
+| Repeat | Uniform individual | Intact 3.22B | 12 | 0 | 0 | 10 | 2 |
+
+| Panel | File | Skill | Teacher | Kept | Lost |
+|---|---|---|---:|---:|---:|
+| Repeat | 120B teacher | balance | 8 | 8 | 0 |
+| Repeat | 120B teacher | order | 8 | 8 | 0 |
+| Repeat | 120B teacher | grid | 8 | 8 | 0 |
+| Repeat | 120B teacher | evidence | 8 | 8 | 0 |
+| Repeat | 120B teacher | logic | 7 | 7 | 0 |
+| Repeat | 120B teacher | riddle | 7 | 7 | 0 |
+| Repeat | 120B teacher | rule | 2 | 2 | 0 |
+| Repeat | Intact 3.22B | balance | 8 | 8 | 0 |
+| Repeat | Intact 3.22B | order | 8 | 7 | 1 |
+| Repeat | Intact 3.22B | grid | 8 | 8 | 0 |
+| Repeat | Intact 3.22B | evidence | 8 | 7 | 1 |
+| Repeat | Intact 3.22B | logic | 7 | 0 | 7 |
+| Repeat | Intact 3.22B | riddle | 7 | 1 | 6 |
+| Repeat | Intact 3.22B | rule | 2 | 1 | 1 |
+| Repeat | Unfitted 2.69B | balance | 8 | 7 | 1 |
+| Repeat | Unfitted 2.69B | order | 8 | 2 | 6 |
+| Repeat | Unfitted 2.69B | grid | 8 | 6 | 2 |
+| Repeat | Unfitted 2.69B | evidence | 8 | 2 | 6 |
+| Repeat | Unfitted 2.69B | logic | 7 | 0 | 7 |
+| Repeat | Unfitted 2.69B | riddle | 7 | 0 | 7 |
+| Repeat | Unfitted 2.69B | rule | 2 | 1 | 1 |
+| Repeat | Wide 2.69B | balance | 8 | 6 | 2 |
+| Repeat | Wide 2.69B | order | 8 | 3 | 5 |
+| Repeat | Wide 2.69B | grid | 8 | 6 | 2 |
+| Repeat | Wide 2.69B | evidence | 8 | 3 | 5 |
+| Repeat | Wide 2.69B | logic | 7 | 0 | 7 |
+| Repeat | Wide 2.69B | riddle | 7 | 0 | 7 |
+| Repeat | Wide 2.69B | rule | 2 | 1 | 1 |
+| Repeat | Uniform individual | balance | 8 | 0 | 8 |
+| Repeat | Uniform individual | order | 8 | 0 | 8 |
+| Repeat | Uniform individual | grid | 8 | 6 | 2 |
+| Repeat | Uniform individual | evidence | 8 | 2 | 6 |
+| Repeat | Uniform individual | logic | 7 | 0 | 7 |
+| Repeat | Uniform individual | riddle | 7 | 0 | 7 |
+| Repeat | Uniform individual | rule | 2 | 0 | 2 |
+
 ### Can the smaller physical files still use tools?
 
 Search requires a correct final decision and the shortest sufficient set of MCP requests. Read supplies the evidence. The first and second catalogs contain 72 and 120 searches, plus 24 reading cases each. The local server replays the same frozen evidence for all models. Batched time covers both types of question within a catalog and excludes loading. Resource columns here cover the new deployments.
@@ -14269,6 +14416,10 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | 120B teacher | Read | 18 | 18 | 18 | 0 | – | – |
 | 24 | First | Intact 3.22B | Search | 0 | 27 | 0 | 27 | – | – |
 | 24 | First | Intact 3.22B | Read | 16 | 18 | 16 | 2 | – | – |
+| 24 | First | Unfitted 2.69B | Search | 0 | 27 | 0 | 27 | – | – |
+| 24 | First | Unfitted 2.69B | Read | 11 | 18 | 11 | 7 | – | – |
+| 24 | First | Unfitted 2.08B | Search | 0 | 27 | 0 | 27 | – | – |
+| 24 | First | Unfitted 2.08B | Read | 0 | 18 | 0 | 18 | – | – |
 | 24 | First | Wide 2.69B | Search | 0 | 27 | 0 | 27 | – | – |
 | 24 | First | Wide 2.69B | Read | 17 | 18 | 17 | 1 | – | – |
 | 24 | First | Narrow 2.08B | Search | 0 | 27 | 0 | 27 | – | – |
@@ -14291,10 +14442,26 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Uniform joint | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
 | 24 | First | Uniform scrambled | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
 | 24 | First | Uniform scrambled | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
+| 24 | First | Sequential replies | Search | 0 | 27 | 0 | 27 | 4.1 | 3,256.3 |
+| 24 | First | Sequential replies | Read | 7 | 18 | 7 | 11 | 4.1 | 3,256.3 |
+| 24 | First | Independent replies | Search | 0 | 27 | 0 | 27 | 3.1 | 3,256.3 |
+| 24 | First | Independent replies | Read | 12 | 18 | 12 | 6 | 3.1 | 3,256.3 |
+| 24 | First | Independent first token | Search | 0 | 27 | 0 | 27 | 4.4 | 3,256.3 |
+| 24 | First | Independent first token | Read | 9 | 18 | 9 | 9 | 4.4 | 3,256.3 |
+| 24 | First | Three-bit chosen | Search | 0 | 27 | 0 | 27 | 4.6 | 3,251.2 |
+| 24 | First | Three-bit chosen | Read | 11 | 18 | 11 | 7 | 4.6 | 3,251.2 |
+| 24 | First | Three-bit quiet | Search | 1 | 27 | 0 | 27 | 6.0 | 3,251.2 |
+| 24 | First | Three-bit quiet | Read | 0 | 18 | 0 | 18 | 6.0 | 3,251.2 |
+| 24 | First | Three-bit opposite | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Three-bit opposite | Read | 14 | 18 | 14 | 4 | 3.2 | 3,251.2 |
 | 24 | Second | 120B teacher | Search | 20 | 20 | 20 | 0 | – | – |
 | 24 | Second | 120B teacher | Read | 15 | 15 | 15 | 0 | – | – |
 | 24 | Second | Intact 3.22B | Search | 28 | 20 | 10 | 10 | – | – |
 | 24 | Second | Intact 3.22B | Read | 20 | 15 | 12 | 3 | – | – |
+| 24 | Second | Unfitted 2.69B | Search | 15 | 20 | 12 | 8 | – | – |
+| 24 | Second | Unfitted 2.69B | Read | 17 | 15 | 15 | 0 | – | – |
+| 24 | Second | Unfitted 2.08B | Search | 0 | 20 | 0 | 20 | – | – |
+| 24 | Second | Unfitted 2.08B | Read | 0 | 15 | 0 | 15 | – | – |
 | 24 | Second | Wide 2.69B | Search | 0 | 20 | 0 | 20 | – | – |
 | 24 | Second | Wide 2.69B | Read | 15 | 15 | 12 | 3 | – | – |
 | 24 | Second | Narrow 2.08B | Search | 0 | 20 | 0 | 20 | – | – |
@@ -14317,6 +14484,18 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Uniform joint | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
 | 24 | Second | Uniform scrambled | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
 | 24 | Second | Uniform scrambled | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Sequential replies | Search | 0 | 20 | 0 | 20 | 4.9 | 3,256.3 |
+| 24 | Second | Sequential replies | Read | 12 | 15 | 11 | 4 | 4.9 | 3,256.3 |
+| 24 | Second | Independent replies | Search | 0 | 20 | 0 | 20 | 4.0 | 3,256.3 |
+| 24 | Second | Independent replies | Read | 10 | 15 | 9 | 6 | 4.0 | 3,256.3 |
+| 24 | Second | Independent first token | Search | 0 | 20 | 0 | 20 | 6.2 | 3,256.3 |
+| 24 | Second | Independent first token | Read | 7 | 15 | 6 | 9 | 6.2 | 3,256.3 |
+| 24 | Second | Three-bit chosen | Search | 1 | 20 | 0 | 20 | 5.8 | 3,251.2 |
+| 24 | Second | Three-bit chosen | Read | 1 | 15 | 1 | 14 | 5.8 | 3,251.2 |
+| 24 | Second | Three-bit quiet | Search | 1 | 20 | 0 | 20 | 6.2 | 3,251.2 |
+| 24 | Second | Three-bit quiet | Read | 0 | 15 | 0 | 15 | 6.2 | 3,251.2 |
+| 24 | Second | Three-bit opposite | Search | 0 | 20 | 0 | 20 | 4.1 | 3,251.2 |
+| 24 | Second | Three-bit opposite | Read | 11 | 15 | 10 | 5 | 4.1 | 3,251.2 |
 
 The first four action columns cover 24 second-catalog cases with the right card and a missing measurement. Right month is a subset of valid web calls. The last two columns count web calls on 24 cases each with the wrong card or with all evidence supplied.
 
@@ -14331,28 +14510,58 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Uniform individual | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Uniform joint | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Uniform scrambled | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Sequential replies | 0 | 0 | 10 | 14 | 0 | 0 |
+| 24 | Independent replies | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Independent first token | 0 | 0 | 0 | 24 | 0 | 0 |
+| 24 | Three-bit chosen | 0 | 0 | 0 | 24 | 0 | 0 |
+| 24 | Three-bit quiet | 0 | 0 | 0 | 24 | 0 | 0 |
+| 24 | Three-bit opposite | 0 | 0 | 24 | 0 | 0 | 0 |
 
 For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | Three-bit chosen | Uniform individual | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Three-bit chosen | Three-bit quiet | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Three-bit chosen | Three-bit opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Uniform joint | Uniform individual | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Uniform joint | Uniform scrambled | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Sequential replies | Independent replies | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Sequential replies | Independent first token | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Sequential replies | No refit | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | Three-bit chosen | Uniform individual | 18 | 9 | 2 | 5 | 2 |
+| 24 | First | Read | Three-bit chosen | Three-bit quiet | 18 | 0 | 11 | 0 | 7 |
+| 24 | First | Read | Three-bit chosen | Three-bit opposite | 18 | 9 | 2 | 5 | 2 |
 | 24 | First | Read | Uniform joint | Uniform individual | 18 | 11 | 0 | 3 | 4 |
 | 24 | First | Read | Uniform joint | Uniform scrambled | 18 | 11 | 0 | 0 | 7 |
+| 24 | First | Read | Sequential replies | Independent replies | 18 | 6 | 1 | 6 | 5 |
+| 24 | First | Read | Sequential replies | Independent first token | 18 | 6 | 1 | 3 | 8 |
+| 24 | First | Read | Sequential replies | No refit | 18 | 7 | 0 | 10 | 1 |
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | Three-bit chosen | Uniform individual | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Three-bit chosen | Three-bit quiet | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Three-bit chosen | Three-bit opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Uniform joint | Uniform individual | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Uniform joint | Uniform scrambled | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Sequential replies | Independent replies | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Sequential replies | Independent first token | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Sequential replies | No refit | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | Three-bit chosen | Uniform individual | 15 | 1 | 0 | 9 | 5 |
+| 24 | Second | Read | Three-bit chosen | Three-bit quiet | 15 | 0 | 1 | 0 | 14 |
+| 24 | Second | Read | Three-bit chosen | Three-bit opposite | 15 | 1 | 0 | 9 | 5 |
 | 24 | Second | Read | Uniform joint | Uniform individual | 15 | 10 | 0 | 0 | 5 |
 | 24 | Second | Read | Uniform joint | Uniform scrambled | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Sequential replies | Independent replies | 15 | 6 | 5 | 3 | 1 |
+| 24 | Second | Read | Sequential replies | Independent first token | 15 | 6 | 5 | 0 | 4 |
+| 24 | Second | Read | Sequential replies | No refit | 15 | 8 | 3 | 3 | 1 |
 | 24 | Second | Read | Selected | Opposite | 15 | 7 | 3 | 2 | 3 |
 | 24 | Second | Read | Selected | Local change | 15 | 10 | 0 | 3 | 2 |
 | 24 | Second | Read | No refit | Selected | 15 | 8 | 3 | 2 | 2 |
