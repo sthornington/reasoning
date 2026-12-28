@@ -6081,6 +6081,9 @@ Each run uses the same changed catalog and archived observations through MCP. Co
 | 2.69B, 14B writer | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.27 |
 | 2.69B, 14B other premise | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.26 |
 | 2.69B, 3B writer | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.27 |
+| 2.69B, response fit | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.30 |
+| 2.69B, suppress response | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.29 |
+| 2.69B, reverse response | 0 | 0 | 0 | 17 | 27 | 0 | 3,407.87 | 3.29 |
 | Cut | 0 | 0 | 0 | 4 | 27 | 0 | 3,407.87 | 3.35 |
 | Intact | 0 | 0 | 0 | 16 | 27 | 0 | 3,689.79 | 5.34 |
 | Worked, prefixed | 34 | 10 | 1 | 14 | 24 | 0 | 3,411.53 | 6.95 |
@@ -6195,6 +6198,9 @@ All 72 retrieval questions on this catalog require a card lookup first. Right an
 | 2.69B, 14B writer | 0 | 0 | 0 | 72 | 0 | 0 |
 | 2.69B, 14B other premise | 0 | 0 | 0 | 72 | 0 | 0 |
 | 2.69B, 3B writer | 0 | 0 | 0 | 72 | 0 | 0 |
+| 2.69B, response fit | 0 | 0 | 0 | 72 | 0 | 0 |
+| 2.69B, suppress response | 0 | 0 | 0 | 72 | 0 | 0 |
+| 2.69B, reverse response | 0 | 0 | 0 | 72 | 0 | 0 |
 | Cut | 0 | 0 | 0 | 67 | 5 | 0 |
 | Intact | 0 | 0 | 37 | 35 | 0 | 0 |
 | Worked, prefixed | 34 | 2 | 24 | 11 | 1 | 0 |
@@ -8219,6 +8225,9 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | 2.69B, 14B writer | 1 | 1 | 1 | 0 | 7 | 0 | 20 | 34 | 3,407.87 | 5.23 |
 | 2.69B, 14B other premise | 0 | 0 | 0 | 0 | 8 | 0 | 20 | 35 | 3,407.87 | 5.28 |
 | 2.69B, 3B writer | 1 | 1 | 1 | 0 | 8 | 0 | 20 | 34 | 3,407.87 | 5.53 |
+| 2.69B, response fit | 0 | 0 | 0 | 0 | 5 | 0 | 20 | 35 | 3,407.87 | 6.40 |
+| 2.69B, suppress response | 3 | 3 | 3 | 0 | 4 | 0 | 17 | 32 | 3,407.87 | 7.28 |
+| 2.69B, reverse response | 5 | 5 | 5 | 0 | 3 | 0 | 15 | 30 | 3,407.87 | 7.76 |
 
 Complete decisions by evidence supplied, out of 24 in each condition. Wrong and mismatched observations belong to another exhibit and reverse the correct verdict. Only the final column permits zero calls.
 
@@ -8296,6 +8305,9 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | 2.69B, 14B writer | 0 | 0 | 0 | 1 | 0 | 7 |
 | 2.69B, 14B other premise | 0 | 0 | 0 | 0 | 0 | 8 |
 | 2.69B, 3B writer | 0 | 0 | 0 | 1 | 0 | 8 |
+| 2.69B, response fit | 0 | 0 | 0 | 0 | 0 | 5 |
+| 2.69B, suppress response | 0 | 0 | 0 | 3 | 0 | 4 |
+| 2.69B, reverse response | 0 | 0 | 0 | 5 | 0 | 3 |
 
 ### Which independent teacher decisions survived at 24 tokens?
 
@@ -8374,6 +8386,9 @@ Each cell counts shared successes, teacher successes the student missed, then st
 | 2.69B, 14B writer | 0 / 23 / 1 | 0 / 20 / 1 | 7 / 8 / 0 |
 | 2.69B, 14B other premise | 0 / 23 / 0 | 0 / 20 / 0 | 8 / 7 / 0 |
 | 2.69B, 3B writer | 0 / 23 / 1 | 0 / 20 / 1 | 8 / 7 / 0 |
+| 2.69B, response fit | 0 / 23 / 0 | 0 / 20 / 0 | 5 / 10 / 0 |
+| 2.69B, suppress response | 3 / 20 / 0 | 3 / 17 / 0 | 4 / 11 / 0 |
+| 2.69B, reverse response | 5 / 18 / 0 | 5 / 15 / 0 | 3 / 12 / 0 |
 
 ### Which exhibit pairs improved at 24 tokens?
 
@@ -8452,6 +8467,9 @@ Group each exhibit with the partner that supplies its misleading observation. Co
 | 2.69B, 14B writer | 6 / 0 / 0 | 6 / 0 / 0 | 3 / 2 / 1 |
 | 2.69B, 14B other premise | 6 / 0 / 0 | 6 / 0 / 0 | 2 / 3 / 1 |
 | 2.69B, 3B writer | 6 / 0 / 0 | 6 / 0 / 0 | 2 / 3 / 1 |
+| 2.69B, response fit | 6 / 0 / 0 | 6 / 0 / 0 | 4 / 2 / 0 |
+| 2.69B, suppress response | 6 / 0 / 0 | 6 / 0 / 0 | 4 / 2 / 0 |
+| 2.69B, reverse response | 6 / 0 / 0 | 6 / 0 / 0 | 4 / 2 / 0 |
 
 ### Does the next action follow one changed record at 24 tokens?
 
@@ -9428,6 +9446,9 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, 14B writer | 22 | 21 | 74 | 0 | 3,407.9 | 311.8 | 1 | 1 | 7 |
 | 2.69B, 14B other premise | – | – | – | – | – | – | 0 | 0 | 8 |
 | 2.69B, 3B writer | – | – | – | – | – | – | 1 | 1 | 8 |
+| 2.69B, response fit | – | – | – | – | – | – | 0 | 0 | 5 |
+| 2.69B, suppress response | – | – | – | – | – | – | 3 | 3 | 4 |
+| 2.69B, reverse response | – | – | – | – | – | – | 5 | 5 | 3 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -9551,7 +9572,82 @@ Compare each effective down-projection edit with the aligned 14B edit after roun
 
 The [response experiment](ACTIVATIONS.md#does-fitting-the-response-to-a-changed-premise-help-the-writer) keeps ordinary 14B supervision on the original question. Three fits also see the other question with identical student work. Their targets for the change in token probabilities are the observed teacher change, zero and the opposite change. Each panel contains 16 pairs held out of fitting.
 
-The first response fits are pending.
+The first panel repeats the ordinary distillation test. The new one uses different questions. Lower values are better for both measures. Both use decoded weights from each exported file.
+
+| Panel | File | Mean KL in nats | Relative response error |
+|---|---|---:|---:|
+| First | 2.69B, local only | 0.5880 | 1.3071 |
+| First | 2.69B, 14B writer | 0.3265 | 1.2540 |
+| First | 2.69B, response fit | 0.3297 | 1.2197 |
+| First | 2.69B, suppress response | 0.3313 | 1.2249 |
+| First | 2.69B, reverse response | 0.3349 | 1.1904 |
+| New | 2.69B, local only | 0.5271 | 0.7555 |
+| New | 2.69B, 14B writer | 0.2946 | 0.7687 |
+| New | 2.69B, response fit | 0.3022 | 0.7974 |
+| New | 2.69B, suppress response | 0.3057 | 0.7730 |
+| New | 2.69B, reverse response | 0.3044 | 0.7607 |
+
+Positive reductions favor the response fit over each reference. The paired intervals resample questions within skill and difficulty.
+
+| Panel | Reference | KL reduction | 95% interval | Response error reduction | 95% interval |
+|---|---|---:|---:|---:|---:|
+| First | 2.69B, local only | +0.2583 | +0.2249 to +0.2949 | +0.0875 | +0.0079 to +0.1298 |
+| First | 2.69B, 14B writer | -0.0032 | -0.0051 to -0.0013 | +0.0344 | -0.0457 to +0.0719 |
+| First | 2.69B, suppress response | +0.0016 | -0.0006 to +0.0038 | +0.0053 | -0.0762 to +0.0481 |
+| First | 2.69B, reverse response | +0.0052 | +0.0008 to +0.0097 | -0.0293 | -0.0701 to +0.0111 |
+| New | 2.69B, local only | +0.2249 | +0.1684 to +0.2806 | -0.0419 | -0.1188 to +0.0495 |
+| New | 2.69B, 14B writer | -0.0076 | -0.0106 to -0.0046 | -0.0287 | -0.0507 to +0.0031 |
+| New | 2.69B, suppress response | +0.0035 | +0.0019 to +0.0051 | -0.0244 | -0.1148 to +0.0024 |
+| New | 2.69B, reverse response | +0.0022 | -0.0008 to +0.0051 | -0.0367 | -0.0978 to -0.0069 |
+
+Exploratory check after the 2.69B results. Wins and losses count pairs on which positive training has lower and higher response error. Largest share is the fraction of the teacher's squared change from the biggest pair. The range drops one pair at a time and recomputes the pooled error reduction. It measures sensitivity to individual questions.
+
+| Panel | Compared with | Wins /16 | Losses /16 | Largest share | Leave-one-out range |
+|---|---|---:|---:|---:|---:|
+| First | 2.69B, local only | 10 | 6 | 38.8% | +0.0438 to +0.0997 |
+| First | 2.69B, 14B writer | 8 | 8 | 38.8% | -0.0085 to +0.0458 |
+| First | 2.69B, suppress response | 9 | 7 | 38.8% | -0.0415 to +0.0284 |
+| First | 2.69B, reverse response | 5 | 11 | 38.8% | -0.0451 to -0.0167 |
+| New | 2.69B, local only | 10 | 6 | 51.9% | -0.0656 to +0.0003 |
+| New | 2.69B, 14B writer | 6 | 10 | 51.9% | -0.0374 to -0.0019 |
+| New | 2.69B, suppress response | 7 | 9 | 51.9% | -0.0417 to -0.0120 |
+| New | 2.69B, reverse response | 5 | 11 | 51.9% | -0.0497 to -0.0243 |
+
+The main deployment panel tests complete answers and games. Independent searches and reading allow 24 tokens per turn. Dashes mark tests still pending.
+
+| File | Pairs /112 | Teacher kept /95 | Games /24 | GPU MiB | Seconds | Tools /120 | Read /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 17 | 16 | 0 | 3,407.9 | 334.0 | 1 | 8 |
+| 2.69B, 14B writer | 22 | 21 | 0 | 3,407.9 | 311.8 | 1 | 7 |
+| 2.69B, response fit | – | – | – | – | – | 0 | 5 |
+| 2.69B, suppress response | – | – | – | – | – | 3 | 4 |
+| 2.69B, reverse response | – | – | – | – | – | 5 | 3 |
+
+### Does the writer procedure transfer to another teacher?
+
+The [teacher swap](ACTIVATIONS.md#does-the-writer-procedure-transfer-to-another-teacher) changes supervision between 14B and 8B while holding training questions, student work and fit budget fixed. Both teachers belong to the same family. Both widths come from one 3B checkpoint.
+
+On 64 additional pairs we change the premise while keeping the student's work identical. Projection measures how much of the teacher's change the student reproduces along the same direction. Magnitude includes changes in other directions. A perfect match has projection and magnitude one and error zero. Ignoring the question has projection and magnitude zero and error one.
+
+Scoring against both teachers is pending.
+
+The independent reference is the 120B model. The main panel gives each student its own work budget. The independent catalog allows 24 tokens per turn. Kept and lost refer to the exact successes of that reference. A dash means pending.
+
+| Export | Solved /112 | Kept /95 | Lost | Games kept /24 | GPU MiB | Seconds | Tools kept /20 | Lost | Reading kept /15 | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 17 | 16 | 79 | 0 | 3,407.9 | 334.0 | 0 | 20 | 8 | 7 |
+| 2.69B, 14B writer | 22 | 21 | 74 | 0 | 3,407.9 | 311.8 | 0 | 20 | 7 | 8 |
+| 2.69B, response fit | – | – | – | – | – | – | 0 | 20 | 5 | 10 |
+| 2.69B, suppress response | – | – | – | – | – | – | 3 | 17 | 4 | 11 |
+| 2.69B, reverse response | – | – | – | – | – | – | 5 | 15 | 3 | 12 |
+
+### Do opposite teaching signals push weights in opposite directions?
+
+We [compare the exported weights](ACTIVATIONS.md#do-opposite-teaching-signals-push-weights-in-opposite-directions) of the actual and reversed response fits. The first cosine measures changes from the same original cut. The second measures changes from the file trained to suppress the response. Sign counts cover 26 feed-forward layers. The last column compares the length of half the difference between the two updates to the length of their average. Behavioral effects require separate tests.
+
+| Width | Teacher | From cut | Positive layers | From zero target | Negative layers | Difference / average |
+|---|---|---:|---:|---:|---:|---:|
+| 2.69B | 14B | +0.9115 | 26 | -0.6298 | 26 | 21.5% |
 
 ### Does the prompt change which removal works best?
 

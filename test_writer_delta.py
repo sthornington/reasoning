@@ -10,6 +10,15 @@ import writer_delta as d
 
 
 class Response(unittest.TestCase):
+    def test_leave_one_pair_out(self):
+        a = [[0, 0, 0], [1, 1, 9], [1, 1, 2]]
+        b = [[0, 0, 0], [4, 1, 1], [1, 1, 2]]
+        wins, losses, share, low, high = d.sensitivity(a, b)
+        self.assertEqual((wins, losses, share), (1, 1, 0.5))
+        self.assertAlmostEqual(low, 1 - (5 / 2) ** 0.5)
+        self.assertAlmostEqual(high, (10 / 3) ** 0.5 - (2 / 3) ** 0.5)
+        self.assertRaises(ValueError, d.sensitivity, a, [b[0], b[1], [1, 1, 1]])
+
     def test_direction(self):
         true = torch.tensor([[[0.8, 0.2]], [[0.1, 0.9]]])
         other = true.flip(0)

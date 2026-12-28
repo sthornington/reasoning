@@ -6,6 +6,10 @@ We can find layers that affect the same decision in two related students. A new 
 
 **We can repeat the search for a mechanism. We cannot yet predict which weight changes will preserve intelligence.** The 3.22B and 2.69B students descend from the same Ministral checkpoint. We also [tested three distinct checkpoints](reports/cognition.md#do-the-search-and-weight-fit-repeat-on-separate-checkpoints). Changing teachers has been tested separately in answer training.
 
+**A practical lesson from all three checkpoints.** A small repair trained to reconstruct activations spends most of its capacity on what paired questions share. In [all 100 layers](reports/cognition.md#does-the-alignment-survive-removing-dominant-components), the fitted change was closer to a repair trained on the pair average than to one trained on the difference. Even removing the four dominant components from each comparison preserved the ordering. For future students, measure how a single changed premise moves the answer separately from how well the model predicts ordinary text. These observations are correlated within one model family.
+
+**We tried teaching that difference explicitly.** The [14B experiment](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) went against our prediction on two small panels. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) will test the same procedure on the same students. The success criterion for deployment is retaining the same decisions the reference solved, including complete tool sequences.
+
 **Can measurements from two students guide surgery on a third?** On each checkpoint we compared the weight correction fitted to what paired questions have in common with one fitted to what changes between them. The latter is more concentrated near the end of the model. The percentages measure the share of the squared size of each correction in roughly the last fifth of the layers.
 
 | Model | Last layers | Common part | Changed premise | Agreement with the other two students |
@@ -161,6 +165,28 @@ The [exported weight changes](reports/cognition.md#do-two-teachers-produce-the-s
 | Rule induction /3 | 1 | 0 | 0 | 1 |
 
 The gain on revised evidence accounts for the full net increase. The extra grid success offsets the lost rule pair. The intact local 3.22B file kept 59 teacher pairs and won 20 games. The earlier [row-scale fit](INQUIRY.md#can-a-better-fit-in-every-layer-still-make-the-whole-model-worse) kept 23 teacher pairs at the same size as the new file. A larger training teacher has yet to beat that baseline.
+
+## Did the student learn to follow a changed premise?
+
+We kept the 2.69B student's partial work fixed and gave the teacher two questions differing in one premise. We trained the student to match the 14B teacher on the original question. Three variants also asked for a specific change in prediction when the premise switched. The [prediction we recorded in advance](ACTIVATIONS.md#does-fitting-the-response-to-a-changed-premise-help-the-writer) was that training on the actual change would beat both controls and ordinary training on each panel.
+
+| Training target | Response error on first 16 pairs | Response error on new 16 pairs |
+|---|---:|---:|
+| Original cut | 1.3071 | 0.7555 |
+| Ordinary training | 1.2540 | 0.7687 |
+| Actual teacher change | 1.2197 | 0.7974 |
+| Zero change | 1.2249 | 0.7730 |
+| Reversed teacher change | 1.1904 | 0.7607 |
+
+**Training on the reversed change beat training on the actual change on 11 of 16 pairs in each panel.** Lower error means a closer match to the actual change. Ignoring the changed question entirely scores one. On the new panel, the original cut had the lowest pooled error. The 95% paired interval for the advantage of reversed over actual training ranged from −0.0111 to +0.0701 on the first panel and +0.0069 to +0.0978 on the second.
+
+**How much does a single pair matter?** One pair accounted for 51.9% of the teacher's squared change on the new panel. We [removed each pair in turn](reports/cognition.md#does-fitting-the-response-to-a-changed-premise-help-the-writer). The advantage of the reversed target over the actual target survived every omission on both panels. The comparison with the original cut could change sign on the new panel.
+
+This fails the proposed training rule. There is no evidence here that reversing the teacher improves autonomous reasoning. The [teacher swap](ACTIVATIONS.md#does-the-writer-procedure-transfer-to-another-teacher) separates how strongly the student reacts from how much of that reaction points in the teacher's direction on 64 additional pairs. It also measures the overlap in gains and losses on complete answers.
+
+**What changed in the weights?** The two updates [point in similar directions](reports/cognition.md#do-opposite-teaching-signals-push-weights-in-opposite-directions) when measured from the original cut. Cosine similarity was +0.9115. Measuring from the file trained to suppress the change gave −0.6298. Every one of the 26 layers switched sign. Half the difference between the two updates had 21.5% of the length of their average. This shows the signed target moved the stored weights measurably. We still need to check how those changes affect the model's decisions.
+
+**Tool use exposed a shortcut risk.** On the independent catalog the actual, zero and reversed targets completed zero, three and five of 120 searches respectively. All eight successes across the last two files involved a supplied card, a missing measurement and the same direction of comparison. No file solved the task in both directions. Reading with all evidence present fell from 8 of 24 in the original cut to five, four and three respectively. Each test used 24 tokens per turn.
 
 ## Can we reuse the larger student's layer numbers?
 

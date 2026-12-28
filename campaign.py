@@ -304,6 +304,7 @@ def order_followups(early_layouts, trimmed):
     import writer_effect
     import writer_geometry
     import writer_reference
+    import writer_sign
     import writer_teacher
 
     def reserve(roles):
@@ -713,6 +714,7 @@ def order_followups(early_layouts, trimmed):
                     def fit_response(n):
                         files = writer_delta.keys(n)
                         yield writer_delta.job(n)
+                        yield writer_sign.job(n, False)
                         yield from state_tools.jobs("direct", files)
                         for key in files:
                             yield independent.pop("independent-direct-" + key)
@@ -720,6 +722,7 @@ def order_followups(early_layouts, trimmed):
                     def swap_teacher(n):
                         files = writer_teacher.keys(n)
                         yield writer_teacher.job(n)
+                        yield writer_sign.job(n, True)
                         yield writer_effect.job(n)
                         yield from state_tools.jobs("direct", files)
                         for key in files:

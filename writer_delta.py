@@ -119,6 +119,26 @@ def section(values, panel):
     return [v[n * panel : n * (panel + 1)] for v in values]
 
 
+def sensitivity(ref, positive):
+    """Recompute pooled error dropping each whole pair in turn."""
+    if ref[2] != positive[2] or len(ref[2]) < 2 or min(ref[2]) <= 0:
+        raise ValueError("Different or incomplete panels")
+    _, a, signal = ref
+    _, b, _ = positive
+    error = []
+    for i in range(len(signal)):
+
+        def omit(v, i=i):
+            return sum(v[:i]) + sum(v[i + 1 :])
+
+        error.append(
+            (math.sqrt(omit(a)) - math.sqrt(omit(b))) / math.sqrt(omit(signal))
+        )
+    wins = sum(x > y for x, y in zip(a, b, strict=True))
+    losses = sum(x < y for x, y in zip(a, b, strict=True))
+    return wins, losses, max(signal) / sum(signal), min(error), max(error)
+
+
 def replay(n, cfg, data):
     before = w.verify(n, read(w.marker(n)), w.config(n))
     if (
@@ -204,7 +224,7 @@ def report():
     import gate_trial as gate
     import layer_reserve as z
 
-    rows, comparisons, deployed = [], [], []
+    rows, comparisons, deployed, influence = [], [], [], []
     for n in t.WIDTHS:
         if not marker(n).exists():
             continue
@@ -224,6 +244,17 @@ def report():
                 if k != keys(n)[0]:
                     comparisons.append(
                         row(label, t.FILES[k], *w.compare(sample, guide))
+                    )
+                    wins, losses, share, lo, hi = sensitivity(sample, guide)
+                    influence.append(
+                        row(
+                            label,
+                            t.FILES[k],
+                            wins,
+                            losses,
+                            f"{share:.1%}",
+                            f"{lo:+.4f} to {hi:+.4f}",
+                        )
                     )
         for k in variants:
             run = z.checked(k) if z.marker(k).exists() else None
@@ -274,6 +305,12 @@ def report():
         "| Panel | Reference | KL reduction | 95% interval | Response error reduction | 95% interval |",
         "|---|---|---:|---:|---:|---:|",
         *comparisons,
+        "",
+        "Exploratory check after the 2.69B results. Wins and losses count pairs on which positive training has lower and higher response error. Largest share is the fraction of the teacher's squared change from the biggest pair. The range drops one pair at a time and recomputes the pooled error reduction. It measures sensitivity to individual questions.",
+        "",
+        "| Panel | Compared with | Wins /16 | Losses /16 | Largest share | Leave-one-out range |",
+        "|---|---|---:|---:|---:|---:|",
+        *influence,
         "",
     ]
     if deployed:

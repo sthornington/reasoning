@@ -26,13 +26,13 @@ def gram(g, arr, kind):
 
     parts = [a.reshape(-1, 110) for a in arr]
     base = parts[0]
-    if len(parts) != 4 or any(
+    if len(parts) not in (4, 7) or any(
         not np.array_equal(base[:, :108], a[:, :108]) for a in parts[1:]
     ):
         raise ValueError("Different codes")
     scales = np.stack([a[:, 108:].view("<f2").flatten() for a in parts]).astype("f8")
     shifts = scales[1:] - scales[0]
-    result = np.zeros((3, 3), dtype="f8")
+    result = np.zeros((len(shifts), len(shifts)), dtype="f8")
     for i in range(0, len(base), 4096):
         raw = base[i : i + 4096].copy()
         raw[:, 108:].view("<f2")[:] = 1
@@ -83,11 +83,10 @@ def checked(n):
     return summarize(rows), sum(similarity(v, 0, 1) > similarity(v, 0, 2) for v in rows)
 
 
-def run(n):
+def measure(cfg):
     import bit_tensors
 
     g = bit_tensors.library()
-    cfg = config(n)
     books = []
     for key, sha in cfg["files"].items():
         path = w.t.path(key)
@@ -101,6 +100,12 @@ def run(n):
         if any(int(v.tensor_type) != w.t.b.f.Q3 for v in tensors):
             raise ValueError("Unexpected projection")
         layers.append(gram(g, [v.data for v in tensors], tensors[0].tensor_type))
+    return layers
+
+
+def run(n):
+    cfg = config(n)
+    layers = measure(cfg)
     write(marker(n), {"config": cfg, "layers": layers, "digest": digest(layers)})
     print(n, checked(n))
 
