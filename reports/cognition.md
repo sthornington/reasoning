@@ -12445,6 +12445,20 @@ Right and Wrong count valid web calls to the target month or another available m
 | 2.69B, Restore quiet layers | 144 | 24 | 0 | 4 | 0 | 0 | 0 | 20 | 0 | 0 | 0 |
 | 2.69B, Reverse search layers | 144 | 19 | 0 | 17 | 2 | 0 | 0 | 0 | 0 | 5 | 0 |
 | 2.69B, Continue after verb | 144 | 19 | 0 | 17 | 2 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Selected sites | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 1 |
+| Rank seven search | 144 | 24 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 22 | 0 |
+| Rank seven low sensitivity | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 1 |
+| Rank seven SVD | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+
+For the rule adapters and their recipient, count responses beginning with the two-token web verb. Joined counts replies consisting solely of WEB immediately followed by a calendar month without a space. Right month counts the subset with the requested argument. These replies remain invalid in all task scores.
+
+| File | Two-token verb /24 | Joined /24 | Joined with right month /24 |
+|---|---:|---:|---:|
+| 2.69B, Reverse search layers | 19 | 0 | 0 |
+| Selected sites | 1 | 0 | 0 |
+| Rank seven search | 24 | 20 | 18 |
+| Rank seven low sensitivity | 1 | 0 | 0 |
+| Rank seven SVD | 1 | 0 | 0 |
 
 ### Does refitting make the model stop before giving the month?
 
@@ -12766,6 +12780,12 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Balanced names | riddle | 48 | 4 | 0 | 0 | 2 | 0 | 0 |
 | 24 | Skewed names | logic | 48 | 19 | 0 | 0 | 16 | 0 | 8 |
 | 24 | Skewed names | riddle | 48 | 4 | 0 | 0 | 2 | 0 | 0 |
+| 24 | Rank seven search | logic | 48 | 16 | 0 | 1 | 12 | 0 | 7 |
+| 24 | Rank seven search | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 24 | Rank seven low sensitivity | logic | 48 | 20 | 0 | 0 | 17 | 0 | 10 |
+| 24 | Rank seven low sensitivity | riddle | 48 | 2 | 0 | 0 | 1 | 0 | 0 |
+| 24 | Rank seven SVD | logic | 48 | 20 | 0 | 0 | 17 | 0 | 10 |
+| 24 | Rank seven SVD | riddle | 48 | 2 | 0 | 0 | 1 | 0 | 0 |
 | 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
 | 24 | Gate for one | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 48 | 8 | 0 | 2 | 0 | 0 | 20 |
@@ -12784,6 +12804,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Four fitted projections | riddle | 48 | 21 | 3 | 6 | 4 | 0 | 7 |
 | 768 | Selected sites | logic | 48 | 13 | 2 | 2 | 3 | 0 | 9 |
 | 768 | Selected sites | riddle | 48 | 16 | 6 | 6 | 6 | 2 | 0 |
+| 768 | Quiet sites | logic | 48 | 13 | 1 | 3 | 4 | 0 | 12 |
+| 768 | Quiet sites | riddle | 48 | 12 | 2 | 3 | 5 | 1 | 1 |
+| 768 | Reversed teaching | logic | 48 | 15 | 1 | 0 | 9 | 0 | 9 |
+| 768 | Reversed teaching | riddle | 48 | 7 | 0 | 0 | 9 | 0 | 7 |
 
 Kept and missed refer to that budget's teacher successes. Gains and losses compare the student with the four-projection recipient on those same successes.
 
@@ -12809,6 +12833,12 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Balanced names | riddle | 4 | 1 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Skewed names | logic | 19 | 7 | 12 | 3 | 8 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Skewed names | riddle | 4 | 1 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank seven search | logic | 19 | 9 | 10 | 3 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank seven search | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank seven low sensitivity | logic | 19 | 9 | 10 | 4 | 7 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank seven low sensitivity | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank seven SVD | logic | 19 | 9 | 10 | 4 | 7 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rank seven SVD | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 19 | 5 | 14 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
@@ -12825,6 +12855,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Four fitted projections | riddle | 46 | 21 | 25 | 0 | 0 | 11 | 0 | 11 | 0 | 0 |
 | 768 | Selected sites | logic | 46 | 13 | 33 | 7 | 6 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Selected sites | riddle | 46 | 16 | 30 | 6 | 11 | 11 | 2 | 9 | 2 | 0 |
+| 768 | Quiet sites | logic | 46 | 11 | 35 | 5 | 6 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Quiet sites | riddle | 46 | 12 | 34 | 6 | 15 | 11 | 1 | 10 | 1 | 0 |
+| 768 | Reversed teaching | logic | 46 | 13 | 33 | 9 | 8 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Reversed teaching | riddle | 46 | 7 | 39 | 1 | 15 | 11 | 0 | 11 | 0 | 0 |
 
 ### Does each rule edit outperform its controls on the same teacher successes?
 
@@ -12862,8 +12896,20 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Balanced names | Selected sites | riddle | 1 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Balanced names | Skewed names | logic | 4 | 3 | 0 | 0 | 0 | 0 | – |
 | 24 | Balanced names | Skewed names | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank seven search | Four fitted projections | logic | 3 | 6 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank seven search | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank seven search | Selected sites | logic | 1 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank seven search | Selected sites | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank seven search | Rank seven low sensitivity | logic | 1 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank seven search | Rank seven low sensitivity | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank seven search | Rank seven SVD | logic | 1 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Rank seven search | Rank seven SVD | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 768 | Selected sites | Four fitted projections | logic | 7 | 6 | 10 | 0 | 0 | 0 | – |
 | 768 | Selected sites | Four fitted projections | riddle | 6 | 11 | 11 | 0 | 2 | 0 | 0.5000 |
+| 768 | Selected sites | Quiet sites | logic | 6 | 4 | 10 | 0 | 0 | 0 | – |
+| 768 | Selected sites | Quiet sites | riddle | 9 | 5 | 11 | 1 | 1 | 0 | 1.0000 |
+| 768 | Selected sites | Reversed teaching | logic | 6 | 6 | 10 | 0 | 0 | 0 | – |
+| 768 | Selected sites | Reversed teaching | riddle | 12 | 3 | 11 | 0 | 2 | 0 | 0.5000 |
 
 | Budget | File | Generated tokens | Batched seconds | Student buffers MiB |
 |---:|---|---:|---:|---:|
@@ -12878,6 +12924,9 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Rank four SVD | 259 | 1.4 | 3,408.2 |
 | 24 | Balanced names | 247 | 1.4 | 3,408.4 |
 | 24 | Skewed names | 251 | 1.4 | 3,408.4 |
+| 24 | Rank seven search | 269 | 1.3 | 3,408.4 |
+| 24 | Rank seven low sensitivity | 259 | 1.4 | 3,408.4 |
+| 24 | Rank seven SVD | 259 | 1.4 | 3,408.4 |
 | 24 | Gate for one | 237 | 1.4 | 3,407.9 |
 | 24 | Gate for three | 241 | 1.4 | 3,407.9 |
 | 24 | Sum of gates | 233 | 1.4 | 3,407.9 |
@@ -12887,6 +12936,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Intact | 60712 | 150.5 | 3,689.8 |
 | 768 | Four fitted projections | 66408 | 119.2 | 3,407.9 |
 | 768 | Selected sites | 57714 | 129.4 | 3,408.4 |
+| 768 | Quiet sites | 66869 | 115.8 | 3,408.4 |
+| 768 | Reversed teaching | 64533 | 120.2 | 3,408.4 |
 
 ### Does changing the instruction change both answers correctly?
 
@@ -12916,6 +12967,12 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Balanced names | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
 | 24 | Skewed names | logic | 0 | 0 | 8 | 8 | 5 | 3 | 0 | 9 |
 | 24 | Skewed names | riddle | 0 | 0 | 0 | 0 | 3 | 21 | 0 | 0 |
+| 24 | Rank seven search | logic | 0 | 0 | 7 | 8 | 7 | 2 | 0 | 9 |
+| 24 | Rank seven search | riddle | 0 | 0 | 0 | 0 | 3 | 21 | 0 | 0 |
+| 24 | Rank seven low sensitivity | logic | 0 | 0 | 9 | 9 | 3 | 3 | 0 | 8 |
+| 24 | Rank seven low sensitivity | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
+| 24 | Rank seven SVD | logic | 0 | 0 | 9 | 9 | 3 | 3 | 0 | 8 |
+| 24 | Rank seven SVD | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
 | 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
 | 24 | Gate for one | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 24 | Gate for three | logic | 0 | 1 | 7 | 0 | 2 | 14 | 0 | 0 |
@@ -12934,6 +12991,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Four fitted projections | riddle | 3 | 0 | 7 | 0 | 2 | 12 | 0 | 0 |
 | 768 | Selected sites | logic | 2 | 2 | 5 | 0 | 6 | 9 | 0 | 3 |
 | 768 | Selected sites | riddle | 6 | 0 | 0 | 0 | 1 | 17 | 0 | 0 |
+| 768 | Quiet sites | logic | 1 | 0 | 5 | 1 | 2 | 15 | 0 | 1 |
+| 768 | Quiet sites | riddle | 2 | 0 | 1 | 0 | 3 | 18 | 0 | 0 |
+| 768 | Reversed teaching | logic | 1 | 2 | 6 | 4 | 5 | 6 | 0 | 4 |
+| 768 | Reversed teaching | riddle | 0 | 3 | 2 | 3 | 3 | 13 | 0 | 2 |
 
 The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.
 
@@ -12947,6 +13008,10 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Four fitted projections | riddle | 30681 | 0 | – | 8/12 | 13/36 | – |
 | Selected sites | logic | 35696 | 0 | – | 1/1 | 12/47 | – |
 | Selected sites | riddle | 22018 | 0 | – | 13/27 | 3/21 | – |
+| Quiet sites | logic | 34920 | 0 | – | 1/3 | 12/45 | – |
+| Quiet sites | riddle | 31949 | 0 | – | 0/7 | 12/41 | – |
+| Reversed teaching | logic | 35833 | 0 | – | – | 15/48 | – |
+| Reversed teaching | riddle | 28700 | 0 | – | 4/15 | 3/33 | – |
 
 ### Can a direct answer recover what the teacher solved with deliberation?
 
@@ -13000,6 +13065,18 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Skewed names | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Skewed names | riddle | Answers | 46 | 4 | 42 | 0 | 1 | 42 | 3 | 3 | 0 |
 | Skewed names | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Rank seven search | logic | Answers | 46 | 16 | 30 | 0 | 9 | 28 | 7 | 6 | 6 |
+| Rank seven search | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Rank seven search | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Rank seven search | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Rank seven low sensitivity | logic | Answers | 46 | 19 | 27 | 1 | 9 | 28 | 10 | 6 | 3 |
+| Rank seven low sensitivity | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Rank seven low sensitivity | riddle | Answers | 46 | 2 | 44 | 0 | 0 | 42 | 2 | 2 | 0 |
+| Rank seven low sensitivity | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Rank seven SVD | logic | Answers | 46 | 19 | 27 | 1 | 9 | 28 | 10 | 6 | 3 |
+| Rank seven SVD | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Rank seven SVD | riddle | Answers | 46 | 2 | 44 | 0 | 0 | 42 | 2 | 2 | 0 |
+| Rank seven SVD | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 | Gate for one | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 6 | 1 |
 | Gate for one | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Gate for one | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
@@ -13243,6 +13320,15 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | First | Skewed names | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Skewed names | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Skewed names | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Rank seven search | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Rank seven search | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Rank seven search | Reading | 12 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Rank seven low sensitivity | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Rank seven low sensitivity | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Rank seven low sensitivity | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Rank seven SVD | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Rank seven SVD | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Rank seven SVD | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -13288,6 +13374,15 @@ Both catalogs require independent tool calls. Search requires the shortest corre
 | 24 | Independent | Skewed names | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
 | 24 | Independent | Skewed names | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Skewed names | Reading | 14 | 15 | 15 | 12 | 3 | 0 | 3 | 3 |
+| 24 | Independent | Rank seven search | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Rank seven search | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Rank seven search | Reading | 18 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Rank seven low sensitivity | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Rank seven low sensitivity | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Rank seven low sensitivity | Reading | 14 | 15 | 15 | 12 | 3 | 0 | 3 | 4 |
+| 24 | Independent | Rank seven SVD | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Rank seven SVD | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Rank seven SVD | Reading | 14 | 15 | 15 | 12 | 3 | 0 | 3 | 4 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -13319,6 +13414,9 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Rank four SVD | 0 | 0 | 21 | 3 | 0 | 0 |
 | Balanced names | 2 | 2 | 1 | 21 | 0 | 0 |
 | Skewed names | 0 | 0 | 12 | 12 | 0 | 0 |
+| Rank seven search | 2 | 0 | 0 | 22 | 0 | 0 |
+| Rank seven low sensitivity | 0 | 0 | 23 | 1 | 0 | 0 |
+| Rank seven SVD | 0 | 0 | 23 | 1 | 0 | 0 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
 | Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
@@ -13369,8 +13467,14 @@ All counts questions correct under every permutation. Role measures the fraction
 | Rank four complement | 433 | 0 | 7 | 79.60% | 35.50% | 31.77% | +2.08% | 8 | 1 |
 | Rank four SVD | 369 | 0 | 0 | 48.78% | 62.33% | 47.57% | +17.88% | 9 | 3 |
 | Gate for one | 438 | 5 | 0 | 49.57% | 52.60% | 31.51% | +1.82% | 6 | 6 |
+| Gate for three | 183 | 12 | 0 | 59.64% | 45.92% | 27.08% | -2.60% | 4 | 8 |
+| Sum of gates | 215 | 18 | 0 | 38.02% | 62.07% | 31.34% | +1.65% | 6 | 6 |
+| Remove 24 channels | 431 | 0 | 8 | 82.20% | 33.25% | 29.77% | +0.09% | 1 | 0 |
+| Re-encode one block | 431 | 0 | 8 | 82.12% | 33.33% | 29.69% | +0.00% | 0 | 0 |
 | Balanced names | 301 | 0 | 0 | 39.32% | 78.47% | 27.17% | -2.52% | 4 | 8 |
 | Skewed names | 383 | 0 | 0 | 45.23% | 66.49% | 53.39% | +23.70% | 11 | 1 |
+| Rank seven search | 317 | 0 | 0 | 38.45% | 79.51% | 42.45% | +12.76% | 7 | 5 |
+| Rank seven low sensitivity | 370 | 0 | 0 | 48.70% | 62.24% | 48.44% | +18.75% | 9 | 3 |
 
 Each name assignment also tests two ways to reverse the correct answer. Hold the clues fixed and change the required count, or hold the count fixed and negate the clues. A pair requires both correct answers. A complete set requires all four answers with the same name assignment. The 24 assignments per family share the same underlying puzzle.
 
@@ -13385,8 +13489,71 @@ Each name assignment also tests two ways to reverse the correct answer. Hold the
 | Rank four complement | 0 | 164 | 0 |
 | Rank four SVD | 19 | 26 | 0 |
 | Gate for one | 40 | 103 | 1 |
+| Gate for three | 0 | 29 | 0 |
+| Sum of gates | 0 | 16 | 0 |
+| Remove 24 channels | 0 | 160 | 0 |
+| Re-encode one block | 0 | 160 | 0 |
 | Balanced names | 4 | 8 | 0 |
 | Skewed names | 23 | 26 | 2 |
+| Rank seven search | 2 | 4 | 0 |
+| Rank seven low sensitivity | 17 | 22 | 0 |
+
+### Can removing a single direction per layer recover search?
+
+The [projection test](ACTIVATIONS.md#can-we-remove-the-part-of-an-adapter-that-suppresses-search) uses the original rank-eight adapter trained at four selected sites. Search removes the output direction predicted to increase the difference between missing and supplied measurements most. Low sensitivity removes the direction with the smallest absolute predicted change. SVD removes the least energetic singular component of the weight change. Each export uses the same 2.69B recipient.
+
+Missing and Supplied give changes from the parent in the logit margin for starting a web call over the strongest alternative. Contrast subtracts Supplied from Missing. Starts count the 24 cases of each type where a web prefix led on the first token in the reconstructed model. A prefix alone cannot complete a call. The [deployed tool results](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) measure complete responses.
+
+All three files were frozen before checking the separate catalog. The 95% intervals resample its twelve topics 2,000 times with both comparison directions kept together. Earlier results from this catalog motivated the intervention, so this is a development check.
+
+| Catalog | File | Missing | Supplied | Contrast | 95% interval | Starts missing /24 | Starts supplied /24 |
+|---|---|---:|---:|---:|---|---:|---:|
+| Selection | 2.69B recipient | +2.378 | +1.857 | +0.521 | – | 9 | 0 |
+| Selection | Rank eight parent | +0.000 | +0.000 | +0.000 | – | 0 | 0 |
+| Selection | Rank seven search | +2.922 | +0.169 | +2.753 | – | 20 | 0 |
+| Selection | Rank seven low sensitivity | +0.008 | -0.034 | +0.042 | – | 0 | 0 |
+| Selection | Rank seven SVD | -0.068 | -0.135 | +0.068 | – | 0 | 0 |
+| Independent | 2.69B recipient | +0.776 | +0.591 | +0.185 | -0.234 to +0.602 | 16 | 0 |
+| Independent | Rank eight parent | +0.000 | +0.000 | +0.000 | – | 3 | 0 |
+| Independent | Rank seven search | +1.747 | +0.128 | +1.620 | +1.195 to +2.055 | 24 | 0 |
+| Independent | Rank seven low sensitivity | -0.010 | +0.000 | -0.010 | -0.026 to +0.005 | 3 | 0 |
+| Independent | Rank seven SVD | -0.086 | -0.133 | +0.047 | +0.013 to +0.083 | 1 | 0 |
+
+On the same 24 missing measurements from the independent catalog, compare the predicted first token with direct generation from the deployed file. Overlap counts a predicted start and a valid call on the same request. Invalid counts predicted starts followed by an invalid first response. Solved requires the correct lookup and a grounded answer.
+
+| File | Starts | Calls | Overlap | Invalid | Correct month | Solved |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B recipient | 16 | 19 | 16 | 0 | 17 | 13 |
+| Rank eight parent | 3 | 0 | 0 | 0 | 0 | 0 |
+| Rank seven search | 24 | 2 | 2 | 22 | 0 | 0 |
+| Rank seven low sensitivity | 3 | 0 | 0 | 0 | 0 | 0 |
+| Rank seven SVD | 1 | 0 | 0 | 1 | 0 | 0 |
+
+Each row below changes only the named layer. Removed is the fraction of squared weight change discarded there. Predicted effects use the derivative on the selection prompts. The other columns use the actual export, keeping the parent active at the other three sites.
+
+| Layer | File | Removed | Predicted missing | Predicted supplied | Selection missing | Selection supplied | Independent missing | Independent supplied |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 4 | Rank seven search | 44.335% | +0.661 | -0.361 | +0.677 | -0.362 | +0.794 | -0.221 |
+| 4 | Rank seven low sensitivity | 2.032% | +0.014 | +0.014 | +0.008 | -0.042 | +0.008 | -0.018 |
+| 4 | Rank seven SVD | 1.043% | -0.006 | -0.011 | -0.039 | -0.128 | -0.070 | -0.083 |
+| 7 | Rank seven search | 48.592% | +1.671 | +0.357 | +1.750 | +0.133 | +0.984 | +0.104 |
+| 7 | Rank seven low sensitivity | 1.865% | -0.007 | -0.015 | -0.018 | -0.042 | -0.016 | -0.023 |
+| 7 | Rank seven SVD | 0.918% | +0.013 | -0.030 | +0.005 | -0.068 | +0.042 | -0.031 |
+| 17 | Rank seven search | 25.689% | -0.218 | -0.451 | -0.208 | -0.503 | +0.021 | -0.346 |
+| 17 | Rank seven low sensitivity | 1.675% | +0.004 | +0.007 | +0.023 | +0.052 | +0.000 | +0.031 |
+| 17 | Rank seven SVD | 0.181% | -0.000 | -0.003 | +0.031 | +0.031 | +0.013 | +0.023 |
+| 25 | Rank seven search | 53.525% | +0.508 | +0.452 | +0.534 | +0.474 | +0.536 | +0.539 |
+| 25 | Rank seven low sensitivity | 0.967% | +0.000 | -0.000 | +0.008 | +0.005 | +0.000 | +0.010 |
+| 25 | Rank seven SVD | 0.125% | +0.011 | +0.012 | +0.026 | +0.010 | +0.005 | +0.018 |
+
+These costs cover just the attached adapter. Error is the largest relative Frobenius error at any site when reconstructing the parent from the rounded retained and discarded factors. All four edits together had to reproduce their outputs after reload and restore the exact starting state on rollback.
+
+| File | Rank | Parameters | Bytes | Reconstruction error |
+|---|---:|---:|---:|---:|
+| Rank eight parent | 8 | 294,912 | 590,560 | – |
+| Rank seven search | 7 | 258,048 | 516,832 | 0.0294% |
+| Rank seven low sensitivity | 7 | 258,048 | 516,832 | 0.0294% |
+| Rank seven SVD | 7 | 258,048 | 516,832 | 0.0294% |
 
 ### Does the projection repair transfer to separate students?
 

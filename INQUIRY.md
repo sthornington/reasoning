@@ -513,13 +513,48 @@ Both-instruction successes increased from zero to two on logic and from three to
 
 The [paired comparisons](reports/cognition.md#does-the-answer-track-the-role-or-the-name) hold each name assignment fixed. One test changes how many statements must be true. The other negates the clues. Both require two correct answers. All four requires both changes to work together. Each family has 24 name assignments. The favored name always refers to the original training labels, including when evaluating a retrained file.
 
-The conditional gate gave at least one correct instruction pair in ten of twelve families. It lost correct clue pairs in eight. Its seven extra individual answers came from six families improving, five declining and one tying. Only one of 288 sets was entirely correct. This small gain warrants a comparison with the other gate and the channel removal and re-encoding controls.
+The conditional gate gave at least one correct instruction pair in ten of twelve families. It lost correct clue pairs in eight. Its seven extra individual answers came from six families improving, five declining and one tying. Only one of 288 sets was entirely correct.
+
+### Did programming the gate cause the change?
+
+**The gate for one raised accuracy on requests for one true statement from 1 to 97 correct while reducing accuracy on requests for three from 430 to 341.** The seven extra correct answers conceal 131 gains and 124 losses. The table counts correct answers under all permutations of names. A pair requires correct answers for both requested counts with the same clues and names.
+
+| Same-size 2.69B file | One /576 | Three /576 | Pairs /576 | Gained /1152 | Lost /1152 |
+|---|---:|---:|---:|---:|---:|
+| Recipient | 1 | 430 | 0 | 0 | 0 |
+| Re-encode same block | 1 | 430 | 0 | 0 | 0 |
+| Remove same channels | 1 | 430 | 0 | 0 | 0 |
+| Gate for one | 97 | 341 | 40 | 131 | 124 |
+| Gate for three | 2 | 181 | 0 | 37 | 285 |
+| Sum of gates | 103 | 112 | 0 | 147 | 363 |
+
+The [matched controls](ACTIVATIONS.md#does-the-programmed-gate-explain-the-correct-instruction-changes) show that simply overwriting or silencing the same channels cannot explain the correct instruction pairs. The gate for one also changed 186 of the 576 responses when asked for three, even though the intervention was designed for one. This edit fails the joint test of instruction changes, clue changes and whole sets. All observations come from the same twelve puzzle families.
+
+At 768 tokens the [quiet sites and reversed teaching controls](reports/cognition.md#does-changing-the-instruction-change-both-answers-correctly) retained 23 and 20 of the teacher's 92 successes, respectively. The selected adapter retained 29. It outperformed both controls and still missed four more teacher successes than the recipient. Across these three adapters, the largest net losses were on letter problems.
 
 ### When does the student stop looking for evidence?
 
 **The selected adapter answered immediately on 23 of 24 requests with a missing measurement.** The remaining request reached the limit. On the [same independent catalog](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) the recipient made 19 valid first web calls, 17 for the right month. The conditional gate matched those counts. Across all 120 requests requiring tools, both kept the same 13 successful searches, including ten of the teacher's 20. The balanced adapter completed just one and the skewed control completed none.
 
 The recipient already had a separate weakness. When the supplied measurement belonged to the wrong month, the intact 3.22B student made 24 web calls in 24 cases. The recipient made zero, as did every rule edit tested here. Calling the tool still requires choosing the right month and using the response correctly. These tests use a fixed catalog and a 24-token limit per reply.
+
+### Which part of searching did the weight edit restore?
+
+**A targeted edit restored the web verb on all 24 missing measurements. It completed zero searches.** We measured how changing the adapter outputs would shift the preference for a web call with missing versus supplied evidence. This identified one direction in each of four adapter layers. The [rank-seven export](reports/cognition.md#can-removing-a-single-direction-per-layer-recover-search) is 516,832 bytes, down from 590,560. These are adapter sizes on the same 2.69B recipient.
+
+On a separate catalog the change in the logit margin for starting a search was +1.747 with missing evidence and +0.128 with complete evidence. The contrast was +1.620 with a 95% interval from +1.195 to +2.055 across twelve topics. Layers 4 and 7 individually increased the margin on missing measurements by +0.794 and +0.984. At layer 25 the change was about +0.54 in both conditions. That layer had little effect on the difference.
+
+| File | Predicted starts /24 | Valid calls /24 | Correct month /24 | Searches solved /120 | Reading /24 | Direct rules /96 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B recipient | 16 | 19 | 17 | 13 | 17 | 19 |
+| Original adapter | 3 | 0 | 0 | 0 | 14 | 22 |
+| Search direction removed | 24 | 2 | 0 | 0 | 18 | 16 |
+| Low sensitivity removed | 3 | 0 | 0 | 0 | 14 | 22 |
+| Smallest singular component removed | 1 | 0 | 0 | 0 | 14 | 22 |
+
+The [first-action replay](reports/cognition.md#why-did-a-predicted-web-start-fail-to-produce-a-valid-command) reproduced all 144 parsed actions and lengths for each adapter. Of the 24 missing measurements with a supplied card, 20 responses joined the verb directly to a calendar month. Eighteen of these named the correct month. Two more had other formatting errors. Both valid calls requested the wrong month. A correct month embedded in an invalid command earns zero credit.
+
+This result identifies separate problems in starting a search and writing a usable request. It also exposes a confound. The search direction accounted for 25.7% to 53.5% of the squared adapter update at each layer, compared with at most 2.1% in either control. The [follow-up](ACTIVATIONS.md#can-a-complete-command-survive-the-weight-edit) matches the amount removed and tests whether supervision through the end of the command preserves the argument and format.
 
 ### What must the rule edits preserve?
 
