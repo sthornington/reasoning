@@ -5,6 +5,7 @@ from math import sqrt
 from statistics import mean
 
 import capacity_cross as cross
+import capacity_lessons as lessons
 import capacity_live as c
 import channel_joint as joint
 import reconstruction_report as rec
@@ -192,6 +193,58 @@ def interactions():
     ]
 
 
+def replies():
+    if not lessons.DONE.exists():
+        return []
+    data = lessons.checked()
+    names = {
+        cross.HI: "Unfitted 2.69B",
+        cross.LO: "Unfitted 2.08B",
+        cross.FULL: "Premise allocation",
+        **m.LESSON,
+    }
+    costs = []
+    for key, name in names.items():
+        fit, held = data["losses"][key]
+        costs.append(
+            row(
+                name,
+                f"{mean(fit['all']):.4f}",
+                f"{mean(held['all']):.4f}",
+                *(
+                    f"{mean(held['all'][i : i + lessons.PER]):.4f}"
+                    for i in range(0, lessons.COUNT, lessons.PER)
+                ),
+            )
+        )
+    return [
+        "### Did complete teacher replies identify which layers to narrow?",
+        "",
+        "The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.",
+        "",
+        "Sequential replies scores each choice with later layers already narrowed. Independent replies measures each layer in isolation. Independent first token uses only the first target token to select layers. Premise allocation uses the earlier activation exchanges. All four files have the same channel budget. All six use the original down columns without a refit.",
+        "",
+        "| File | Selection | Check | " + " | ".join(lessons.TASKS) + " |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *costs,
+        "",
+        "The final five columns break down the check set. Each file below uses 6,144 channels in the listed layers and 3,584 in the other thirteen. The physical files were reloaded and their outputs checked against the interventions.",
+        "",
+        "| File | Wide layers | Parameters | File bytes |",
+        "|---|---|---:|---:|",
+        *(
+            row(
+                name,
+                ", ".join(map(str, data["wide"][k])),
+                f"{data['files'][k]['parameters']:,}",
+                f"{data['files'][k]['bytes']:,}",
+            )
+            for k, name in m.LESSON.items()
+        ),
+        "",
+    ]
+
+
 def reasoning():
     rows, compared, detail = [], [], []
     for panel, bench in {**rec.ua.PANELS, "fresh": c.fresh}.items():
@@ -231,7 +284,7 @@ def reasoning():
                         len(target - v["groups"][domain]),
                     )
                 )
-            for leader in (joint.JOINT, m.BEST):
+            for leader in (joint.JOINT, m.BEST, lessons.SEQ):
                 if k in ("teacher", leader) or leader not in results:
                     continue
                 compared.append(
@@ -337,5 +390,10 @@ def report():
     if not m.DONE.exists():
         return []
     return (
-        internal(m.checked()) + projections() + interactions() + reasoning() + tools()
+        internal(m.checked())
+        + projections()
+        + interactions()
+        + replies()
+        + reasoning()
+        + tools()
     )

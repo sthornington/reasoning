@@ -32,7 +32,12 @@ UNIFORM = {
     "uniform-joint": "Uniform joint",
     "uniform-sign": "Uniform scrambled",
 }
-ALL = {**FILES, **RAW, **UNIFORM}
+LESSON = {
+    "lesson-sequence": "Sequential replies",
+    "lesson-independent": "Independent replies",
+    "lesson-first": "Independent first token",
+}
+ALL = {**FILES, **RAW, **UNIFORM, **LESSON}
 COUNT = 26
 
 

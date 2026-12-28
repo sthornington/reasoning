@@ -30,6 +30,10 @@ def config(k, task):
         import channel_joint
 
         info = channel_joint.checked()["files"][k]
+    elif k in m.LESSON:
+        import capacity_lessons
+
+        info = capacity_lessons.checked()["files"][k]
     elif k in m.RAW:
         import capacity_cross
 
@@ -175,6 +179,7 @@ def run(k, task):
 
 def jobs(task, files=m.FILES):
     import capacity_cross
+    import capacity_lessons
     import channel_joint
     from campaign import Work
 
@@ -184,6 +189,8 @@ def jobs(task, files=m.FILES):
             source = capacity_cross.DONE
         if k in m.UNIFORM:
             source = channel_joint.DONE
+        if k in m.LESSON:
+            source = capacity_lessons.DONE
         deps = [source, m.runtime.DONE]
         if task in TOOLS:
             deps.extend(

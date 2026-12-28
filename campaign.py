@@ -197,6 +197,7 @@ def order_followups(early_layouts, trimmed):
     import binding_routes
     import block_trade
     import capacity_cross
+    import capacity_lessons
     import capacity_live
     import capacity_mix
     import card_order_cut
@@ -1235,6 +1236,10 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "direct", capacity_mix.UNIFORM
                                             )
+                                            yield capacity_lessons.job()
+                                            yield from capacity_live.jobs(
+                                                "direct", capacity_mix.LESSON
+                                            )
                                             yield from capacity_live.jobs(
                                                 "repeat", capacity_mix.UNIFORM
                                             )
@@ -1242,10 +1247,19 @@ def order_followups(early_layouts, trimmed):
                                             yield from capacity_live.jobs(
                                                 "fresh", capacity_mix.UNIFORM
                                             )
+                                            yield from capacity_live.jobs(
+                                                "fresh", capacity_mix.LESSON
+                                            )
                                     yield from capacity_live.jobs("repeat")
+                                    yield from capacity_live.jobs(
+                                        "repeat", capacity_mix.LESSON
+                                    )
                                     yield from layer_reserve.jobs(early_rules[3:])
                                     yield from capacity_live.jobs(
                                         "main", capacity_mix.UNIFORM
+                                    )
+                                    yield from capacity_live.jobs(
+                                        "main", capacity_mix.LESSON
                                     )
                                     yield from capacity_live.jobs("main")
                                     for panel in ("repeat", "main"):
