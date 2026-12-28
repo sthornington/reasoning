@@ -12771,6 +12771,8 @@ The recipient has 2,692,905,984 parameters in 1,572,387,744 bytes. Each adapter 
 | Skewed names | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.2308 | 0.5393 |
 | Verified calculation | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 4.5086 | 0.0532 |
 | Rotated calculation | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 5.1720 | 0.5015 |
+| Empty calculation | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 11.5175 | 0.3326 |
+| Calculation at quiet sites | 0, 11, 15, 23 | 294,912 | 590,560 | 108 | 4.5439 | 0.0630 |
 | Prefixed pilot | 4, 7, 17, 25 | 294,912 | 590,560 | 108 | 3.2508 | 0.0483 |
 
 ### Can four directions carry the rule and clue interaction?
@@ -12845,6 +12847,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Verified calculation | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated calculation | logic | 48 | 22 | 4 | 4 | 11 | 0 | 9 |
 | 24 | Rotated calculation | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Empty calculation | logic | 48 | 19 | 2 | 6 | 2 | 0 | 11 |
+| 24 | Empty calculation | riddle | 48 | 2 | 0 | 0 | 1 | 0 | 0 |
+| 24 | Calculation at quiet sites | logic | 48 | 20 | 0 | 4 | 8 | 0 | 15 |
+| 24 | Calculation at quiet sites | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Prefixed pilot | logic | 48 | 14 | 1 | 2 | 8 | 0 | 10 |
 | 24 | Prefixed pilot | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
@@ -12889,6 +12895,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Verified calculation | riddle | 48 | 24 | 10 | 11 | 10 | 5 | 0 |
 | 768 | Rotated calculation | logic | 48 | 15 | 1 | 2 | 7 | 0 | 9 |
 | 768 | Rotated calculation | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | Empty calculation | logic | 48 | 25 | 5 | 6 | 10 | 0 | 10 |
+| 768 | Empty calculation | riddle | 48 | 2 | 0 | 0 | 2 | 0 | 1 |
+| 768 | Calculation at quiet sites | logic | 48 | 19 | 6 | 3 | 4 | 1 | 7 |
+| 768 | Calculation at quiet sites | riddle | 48 | 26 | 8 | 8 | 12 | 3 | 1 |
 | 768 | Prefixed pilot | logic | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | Prefixed pilot | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -12942,6 +12952,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Verified calculation | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated calculation | logic | 19 | 12 | 7 | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated calculation | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Empty calculation | logic | 19 | 12 | 7 | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Empty calculation | riddle | 4 | 1 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Calculation at quiet sites | logic | 19 | 12 | 7 | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Calculation at quiet sites | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Prefixed pilot | logic | 19 | 9 | 10 | 3 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Prefixed pilot | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
@@ -12984,6 +12998,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Verified calculation | riddle | 46 | 24 | 22 | 9 | 6 | 11 | 5 | 6 | 5 | 0 |
 | 768 | Rotated calculation | logic | 46 | 15 | 31 | 10 | 7 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Rotated calculation | riddle | 46 | 0 | 46 | 0 | 21 | 11 | 0 | 11 | 0 | 0 |
+| 768 | Empty calculation | logic | 46 | 24 | 22 | 15 | 3 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Empty calculation | riddle | 46 | 2 | 44 | 1 | 20 | 11 | 0 | 11 | 0 | 0 |
+| 768 | Calculation at quiet sites | logic | 46 | 19 | 27 | 14 | 7 | 10 | 1 | 9 | 1 | 0 |
+| 768 | Calculation at quiet sites | riddle | 46 | 25 | 21 | 14 | 10 | 11 | 3 | 8 | 3 | 0 |
 | 768 | Prefixed pilot | logic | 46 | 0 | 46 | 0 | 12 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Prefixed pilot | riddle | 46 | 0 | 46 | 0 | 21 | 11 | 0 | 11 | 0 | 0 |
 
@@ -13003,6 +13021,10 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Verified calculation | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Verified calculation | Rotated calculation | logic | 4 | 5 | 0 | 0 | 0 | 0 | – |
 | 24 | Verified calculation | Rotated calculation | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Verified calculation | Empty calculation | logic | 3 | 4 | 0 | 0 | 0 | 0 | – |
+| 24 | Verified calculation | Empty calculation | riddle | 0 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Verified calculation | Calculation at quiet sites | logic | 3 | 4 | 0 | 0 | 0 | 0 | – |
+| 24 | Verified calculation | Calculation at quiet sites | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Verified calculation | Prefixed pilot | logic | 3 | 1 | 0 | 0 | 0 | 0 | – |
 | 24 | Verified calculation | Prefixed pilot | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Verified calculation | Balanced names | logic | 5 | 2 | 0 | 0 | 0 | 0 | – |
@@ -13059,6 +13081,10 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Verified calculation | Four fitted projections | riddle | 9 | 6 | 11 | 0 | 5 | 0 | 0.0625 |
 | 768 | Verified calculation | Rotated calculation | logic | 10 | 9 | 10 | 0 | 0 | 0 | – |
 | 768 | Verified calculation | Rotated calculation | riddle | 24 | 0 | 11 | 0 | 5 | 0 | 0.0625 |
+| 768 | Verified calculation | Empty calculation | logic | 7 | 15 | 10 | 0 | 0 | 0 | – |
+| 768 | Verified calculation | Empty calculation | riddle | 24 | 2 | 11 | 0 | 5 | 0 | 0.0625 |
+| 768 | Verified calculation | Calculation at quiet sites | logic | 9 | 12 | 10 | 0 | 0 | 1 | 1.0000 |
+| 768 | Verified calculation | Calculation at quiet sites | riddle | 8 | 9 | 11 | 3 | 2 | 0 | 0.5000 |
 | 768 | Verified calculation | Prefixed pilot | logic | 16 | 0 | 10 | 0 | 0 | 0 | – |
 | 768 | Verified calculation | Prefixed pilot | riddle | 24 | 0 | 11 | 0 | 5 | 0 | 0.0625 |
 | 768 | Rank four interaction | Four fitted projections | logic | 10 | 4 | 10 | 0 | 0 | 0 | – |
@@ -13108,6 +13134,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Rank four mean | 251 | 1.4 | 3,408.2 |
 | 24 | Verified calculation | 267 | 1.5 | 3,408.4 |
 | 24 | Rotated calculation | 261 | 1.4 | 3,408.4 |
+| 24 | Empty calculation | 268 | 1.5 | 3,408.4 |
+| 24 | Calculation at quiet sites | 264 | 1.4 | 3,408.4 |
 | 24 | Prefixed pilot | 255 | 1.5 | 3,408.4 |
 | 24 | Gate for one | 237 | 1.4 | 3,407.9 |
 | 24 | Gate for three | 241 | 1.4 | 3,407.9 |
@@ -13130,6 +13158,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Mean response | 62254 | 140.0 | 3,408.4 |
 | 768 | Verified calculation | 2838 | 6.8 | 3,408.4 |
 | 768 | Rotated calculation | 2835 | 6.7 | 3,408.4 |
+| 768 | Empty calculation | 353 | 2.0 | 3,408.4 |
+| 768 | Calculation at quiet sites | 2830 | 6.8 | 3,408.4 |
 | 768 | Prefixed pilot | 3015 | 6.9 | 3,408.4 |
 
 ### Does changing the instruction change both answers correctly?
@@ -13186,6 +13216,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Verified calculation | riddle | 0 | 0 | 0 | 0 | 1 | 23 | 0 | 0 |
 | 24 | Rotated calculation | logic | 4 | 0 | 8 | 4 | 5 | 3 | 0 | 4 |
 | 24 | Rotated calculation | riddle | 0 | 0 | 0 | 0 | 13 | 11 | 0 | 1 |
+| 24 | Empty calculation | logic | 2 | 0 | 11 | 0 | 7 | 4 | 0 | 0 |
+| 24 | Empty calculation | riddle | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| 24 | Calculation at quiet sites | logic | 0 | 0 | 15 | 4 | 3 | 2 | 0 | 4 |
+| 24 | Calculation at quiet sites | riddle | 0 | 0 | 0 | 0 | 8 | 16 | 0 | 0 |
 | 24 | Prefixed pilot | logic | 1 | 0 | 8 | 2 | 7 | 6 | 0 | 5 |
 | 24 | Prefixed pilot | riddle | 0 | 0 | 0 | 0 | 1 | 23 | 0 | 0 |
 | 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
@@ -13230,6 +13264,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Verified calculation | riddle | 10 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
 | 768 | Rotated calculation | logic | 1 | 1 | 7 | 3 | 5 | 7 | 0 | 4 |
 | 768 | Rotated calculation | riddle | 0 | 0 | 0 | 0 | 5 | 19 | 0 | 1 |
+| 768 | Empty calculation | logic | 5 | 0 | 9 | 1 | 1 | 8 | 0 | 1 |
+| 768 | Empty calculation | riddle | 0 | 0 | 0 | 0 | 1 | 23 | 0 | 0 |
+| 768 | Calculation at quiet sites | logic | 6 | 1 | 1 | 0 | 2 | 14 | 0 | 0 |
+| 768 | Calculation at quiet sites | riddle | 8 | 0 | 1 | 1 | 0 | 14 | 0 | 1 |
 | 768 | Prefixed pilot | logic | 0 | 0 | 0 | 0 | 5 | 19 | 0 | 0 |
 | 768 | Prefixed pilot | riddle | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
 
@@ -13269,6 +13307,10 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Verified calculation | riddle | 615 | 0 | – | 24/48 | – | – |
 | Rotated calculation | logic | 2211 | 0 | – | 15/48 | – | – |
 | Rotated calculation | riddle | 624 | 0 | – | 0/48 | – | – |
+| Empty calculation | logic | 161 | 0 | – | 25/48 | – | – |
+| Empty calculation | riddle | 192 | 0 | – | 2/48 | – | – |
+| Calculation at quiet sites | logic | 2219 | 0 | – | 19/48 | – | – |
+| Calculation at quiet sites | riddle | 611 | 0 | – | 26/48 | – | – |
 | Prefixed pilot | logic | 2305 | 0 | – | 0/48 | – | – |
 | Prefixed pilot | riddle | 710 | 0 | – | 0/48 | – | – |
 
@@ -13376,6 +13418,14 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Rotated calculation | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Rotated calculation | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
 | Rotated calculation | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Empty calculation | logic | Answers | 46 | 18 | 28 | 1 | 11 | 28 | 7 | 2 | 2 |
+| Empty calculation | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Empty calculation | riddle | Answers | 46 | 2 | 44 | 0 | 1 | 42 | 1 | 1 | 0 |
+| Empty calculation | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Calculation at quiet sites | logic | Answers | 46 | 19 | 27 | 1 | 11 | 28 | 8 | 3 | 2 |
+| Calculation at quiet sites | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Calculation at quiet sites | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Calculation at quiet sites | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 | Prefixed pilot | logic | Answers | 46 | 13 | 33 | 1 | 8 | 28 | 5 | 4 | 6 |
 | Prefixed pilot | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Prefixed pilot | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
@@ -13421,6 +13471,8 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Mean response | Four fitted projections | 37 | 20 | 16 | 4 | 8 | 8 | -9 to +17 |
 | Verified calculation | Four fitted projections | 40 | 23 | 16 | 7 | 10 | 6 | -7 to +21 |
 | Rotated calculation | Four fitted projections | 15 | 10 | 28 | -18 | 6 | 14 | -29 to -7 |
+| Empty calculation | Four fitted projections | 26 | 16 | 23 | -7 | 10 | 12 | -19 to +4 |
+| Calculation at quiet sites | Four fitted projections | 44 | 28 | 17 | 11 | 11 | 7 | -4 to +27 |
 | Prefixed pilot | Four fitted projections | 0 | 0 | 33 | -33 | 0 | 19 | -41 to -25 |
 | Quiet sites | Selected sites | 23 | 9 | 15 | -6 | 5 | 8 | -19 to +6 |
 | Reversed teaching | Selected sites | 20 | 9 | 18 | -9 | 6 | 9 | -22 to +3 |
@@ -13434,6 +13486,8 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Mean response | Selected sites | 37 | 22 | 14 | 8 | 11 | 8 | -7 to +22 |
 | Verified calculation | Selected sites | 40 | 24 | 13 | 11 | 12 | 5 | -5 to +27 |
 | Rotated calculation | Selected sites | 15 | 11 | 25 | -14 | 6 | 10 | -29 to +0 |
+| Empty calculation | Selected sites | 26 | 16 | 19 | -3 | 7 | 8 | -16 to +9 |
+| Calculation at quiet sites | Selected sites | 44 | 30 | 15 | 15 | 12 | 6 | -1 to +31 |
 | Prefixed pilot | Selected sites | 0 | 0 | 29 | -29 | 0 | 15 | -42 to -17 |
 | Activation fit | Mean response | 34 | 13 | 16 | -3 | 6 | 7 | -16 to +10 |
 
@@ -13451,6 +13505,10 @@ The prefixed pilot mistakenly learned the literal text `Response:` after closing
 | Verified calculation | riddle | 48 | 0 | 0 | 23 | 0 | 25 | 24 | 0 | 0 | 24 |
 | Rotated calculation | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 15 |
 | Rotated calculation | riddle | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Empty calculation | logic | 48 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 25 |
+| Empty calculation | riddle | 48 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Calculation at quiet sites | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 19 |
+| Calculation at quiet sites | riddle | 48 | 0 | 0 | 18 | 0 | 30 | 26 | 0 | 0 | 26 |
 | Prefixed pilot | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 48 | 14 | 0 |
 | Prefixed pilot | riddle | 48 | 0 | 0 | 23 | 0 | 25 | 0 | 48 | 24 | 0 |
 
@@ -13715,6 +13773,12 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | First | Rotated calculation | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Rotated calculation | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Rotated calculation | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Empty calculation | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Empty calculation | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Empty calculation | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Calculation at quiet sites | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Calculation at quiet sites | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Calculation at quiet sites | Reading | 0 | 18 | 11 | 0 | 18 | 0 | 11 | 11 |
 | 24 | First | Prefixed pilot | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Prefixed pilot | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Prefixed pilot | Reading | 13 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -13802,6 +13866,12 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | Independent | Rotated calculation | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
 | 24 | Independent | Rotated calculation | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Rotated calculation | Reading | 14 | 15 | 15 | 12 | 3 | 0 | 3 | 3 |
+| 24 | Independent | Empty calculation | Search | 4 | 20 | 10 | 3 | 17 | 0 | 7 | 9 |
+| 24 | Independent | Empty calculation | Search pairs | 1 | 5 | 3 | 1 | 4 | 0 | 2 | 2 |
+| 24 | Independent | Empty calculation | Reading | 16 | 15 | 15 | 14 | 1 | 0 | 1 | 1 |
+| 24 | Independent | Calculation at quiet sites | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Calculation at quiet sites | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Calculation at quiet sites | Reading | 1 | 15 | 15 | 0 | 15 | 0 | 15 | 16 |
 | 24 | Independent | Prefixed pilot | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
 | 24 | Independent | Prefixed pilot | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Prefixed pilot | Reading | 19 | 15 | 15 | 14 | 1 | 0 | 1 | 1 |
@@ -13849,6 +13919,8 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Rank four mean | 20 | 16 | 1 | 3 | 0 | 0 |
 | Verified calculation | 0 | 0 | 13 | 11 | 0 | 0 |
 | Rotated calculation | 0 | 0 | 0 | 24 | 1 | 0 |
+| Empty calculation | 6 | 4 | 18 | 0 | 0 | 0 |
+| Calculation at quiet sites | 0 | 0 | 0 | 24 | 0 | 0 |
 | Prefixed pilot | 0 | 0 | 0 | 24 | 0 | 0 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |

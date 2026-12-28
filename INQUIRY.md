@@ -823,9 +823,30 @@ On the 48 letter puzzles, 25 generated calculations matched the expected tokens 
 |---|---:|---:|---:|---:|
 | 2.69B recipient | 12 | 21 | 0 | 0 |
 | Correct calculations | 16 | 24 | 0 | 5 |
+| Correct calculations at quiet layers | 19 | 25 | 1 | 3 |
 | Scrambled calculations | 15 | 0 | 0 | 0 |
+| Answer only, closing work immediately | 24 | 2 | 0 | 0 |
 
 On logic the correct assignments gained ten teacher answers and lost nine relative to the scrambled control. On letters they gained 24 and lost none. Resampling each skill’s 12 families gave exploratory 95% intervals of −7 to +8 on logic and +12 to +36 on letters. Part of the large letter difference may come from damage caused by teaching incorrect assignments. Compared with the starting student, the gain was only three letter answers, with an interval of −8 to +14. The full-family scores measure how often the model can follow all four versions of a rule.
+
+**Our [prediction for logic](ACTIVATIONS.md#can-intermediate-calculations-transfer-the-teachers-rule-following) failed.** With the same names, layer choices, final answers and training schedule, the answer-only control kept eight more teacher logic answers than the correct calculations. It solved no complete logic family. Compared with this control, correct calculations gained seven logic answers and lost fifteen. On letters they gained 24 and lost two. The exploratory 95% intervals for these differences were −18 to +2 on logic and +9 to +35 on letters.
+
+Answer-only training also shortened replies to 353 generated tokens across all 96 questions. It completed four searches correctly in 192 attempts, below the recipient’s 13. This control shows that some search performance disappeared even without teaching intermediate calculations.
+
+**The [activation ranking](INQUIRY.md#can-the-same-layers-tell-when-a-rule-should-change-the-answer) gave us no reliable advantage.** We repeated the same training at four layers with a weaker response to rule changes. Those layers kept 44 teacher answers, up from 40 at the selected layers. Changing the layers gained 21 teacher answers and lost 17. The 95% interval for the net difference of four spans −11 to +19 when resampling whole families within each skill. The intact 3.22B student kept 55.
+
+The two edits shared a more specific behavior. At the quieter layers the student [generated the exact calculation](reports/cognition.md#did-the-student-generate-the-correct-calculation-on-its-own) on 30 of 48 letter questions and answered 26 of those correctly. At the selected layers it did so on 25 and answered 24 correctly. In both runs every correct letter answer followed an exact calculation. Neither run produced an exact logic calculation. This association on one student and one set of problems cannot establish that the model used the calculation to decide its answer.
+
+**The layer choice mattered for reading with evidence supplied.** The [24-token tool tests](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) cover two catalogs. The quiet-layer edit solved just one reading question and missed all 33 the teacher solved. Both calculation edits lost all 13 successful searches. Neither meets the retention goal.
+
+| Deployment | Complete searches /192 | Reading correct /48 | Teacher reading successes kept /33 |
+|---|---:|---:|---:|
+| 120B teacher | 47 | 33 | 33 |
+| 2.69B recipient | 13 | 28 | 26 |
+| Correct calculations | 0 | 32 | 18 |
+| Correct calculations at quiet layers | 0 | 1 | 0 |
+| Scrambled calculations | 0 | 25 | 23 |
+| Answer only, closing work immediately | 4 | 27 | 25 |
 
 ### Did any weight edit recover complete rule families in direct mode?
 
