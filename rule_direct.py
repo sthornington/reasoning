@@ -87,7 +87,11 @@ def checked(k):
 
 
 def student(k, cfg, qs):
-    path = r.cp.t.b.o.path(r.cp.t.b.SOURCE) if k == r.INTACT else r.cp.t.path(r.BASE)
+    path = (
+        r.cp.t.b.o.path(r.cp.t.b.SOURCE)
+        if k == r.INTACT
+        else r.cp.t.path(k if k in r.PHYSICAL else r.BASE)
+    )
     adapter = None
     if k in r.FILES:
         import rule_fit
@@ -168,6 +172,8 @@ def job(k):
         deps.append(marker("teacher"))
         if k == r.BASE:
             deps.append(r.cp.w.DONE)
+        if k in r.PHYSICAL:
+            deps.extend([r.cp.t.receipt(k), marker(r.BASE)])
         if k in r.FILES:
             import rule_fit
 

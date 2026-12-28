@@ -29,6 +29,13 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+GATED_RULE = {
+    "gatedone": "Gate for one",
+    "gatedthree": "Gate for three",
+    "gatedboth": "Sum of gates",
+    "gatedzero": "Remove 24 channels",
+    "gatedpack": "Re-encode one block",
+}
 CONTINUE_WEB = {
     "keepwriting": "Continue after verb",
     "quietwriting": "Quiet continuation control",
@@ -184,6 +191,7 @@ FILES.update(
             | GUIDED_COMMANDS
             | RESTORE_WEB
             | CONTINUE_WEB
+            | GATED_RULE
         ).items()
     }
 )
@@ -209,6 +217,10 @@ def marker(n):
 
 def receipt(k):
     n, kind = role(k)
+    if kind in GATED_RULE:
+        import rule_product
+
+        return rule_product.DONE
     if kind in CONTINUE_WEB:
         import continue_command
 
@@ -656,6 +668,10 @@ def validate(cfg, n, records):
 
 def checked(k):
     n, kind = role(k)
+    if kind in GATED_RULE:
+        import rule_product
+
+        return rule_product.checked(k)
     if kind in CONTINUE_WEB:
         import continue_command
 

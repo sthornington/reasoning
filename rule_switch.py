@@ -43,11 +43,13 @@ TOKENS = {
     "train": "4072c96011fc169039229f120d8c961b643d79208fc9a7b186126ef9aaf2452e",
     "eval": "39dc0070a6b895e8c8bd71aac7b92a27fb4349a71004d0965b907b0ed9fbcb28",
 }
+PHYSICAL = {f"track-24-{key}": label for key, label in cp.t.GATED_RULE.items()}
 MODELS = {
     "teacher": "120B teacher",
     INTACT: "Intact",
     BASE: "Four fitted projections",
     **FILES,
+    **PHYSICAL,
 }
 
 
@@ -236,7 +238,7 @@ def run(k, split):
     if k == INTACT:
         kwargs["model_path"] = cp.t.b.o.path(cp.t.b.SOURCE)
     elif k != "teacher":
-        kwargs["model_path"] = cp.t.path(BASE)
+        kwargs["model_path"] = cp.t.path(k if k in PHYSICAL else BASE)
         if k in FILES:
             import rule_fit as f
 
@@ -273,6 +275,8 @@ def trial(k, split="eval"):
         deps.append(marker("teacher"))
         if k == BASE:
             deps.append(cp.w.DONE)
+        if k in PHYSICAL:
+            deps.extend([cp.t.receipt(k), marker(BASE)])
         if k in FILES:
             import rule_fit as f
 

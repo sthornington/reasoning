@@ -293,6 +293,7 @@ def order_followups(early_layouts, trimmed):
     import restore_web
     import rule_direct
     import rule_fit
+    import rule_product
     import rule_sites
     import rule_switch
     import selection_matched
@@ -1091,17 +1092,18 @@ def order_followups(early_layouts, trimmed):
                             # asking the reference any of the evaluation questions.
                             for name in rule_switch.FILES:
                                 yield rule_fit.job(name)
+                            yield rule_product.job()
                             yield rule_switch.trial("teacher")
                             yield rule_switch.trial(rule_switch.INTACT)
                             yield rule_switch.trial(rule_switch.BASE)
                             yield rule_direct.job("teacher")
                             for name in (rule_switch.INTACT, rule_switch.BASE):
                                 yield rule_direct.job(name)
-                            for name in rule_switch.FILES:
+                            for name in (*rule_switch.FILES, *rule_product.FILES):
                                 yield rule_direct.job(name)
                                 yield from state_tools.jobs("direct", (name,))
                                 yield independent.pop("independent-direct-" + name)
-                            for name in rule_switch.FILES:
+                            for name in (*rule_switch.FILES, *rule_product.FILES):
                                 yield rule_switch.trial(name)
                             for name in channel_policy.FILES:
                                 yield responses.pop("exchange-answer-" + name)
@@ -1119,6 +1121,10 @@ def order_followups(early_layouts, trimmed):
                             # controls with the two other channel rankings.
                             replication = list(fresh_rank.jobs())
                             yield from replication[:5]
+                            yield from layer_reserve.jobs(rule_product.FILES)
+                            yield from work_repeat.trials(rule_product.FILES)
+                            for name in rule_product.FILES:
+                                yield from ranked_tools(name)
                             yield from layer_reserve.jobs(rule_switch.FILES)
                             yield from work_repeat.trials(rule_switch.FILES)
                             for name in rule_switch.FILES:
@@ -1390,6 +1396,7 @@ def order_followups(early_layouts, trimmed):
                         and trajectory_cut.role(key)[1] not in trajectory_cut.INDIVIDUAL
                         and key not in restore_web.FILES
                         and key not in continue_command.FILES
+                        and key not in rule_product.FILES
                         and trajectory_cut.role(key)[1] not in trajectory_cut.TRADE
                     )
                     yield writer_cross.job(14, "14B")
@@ -1411,6 +1418,7 @@ def order_followups(early_layouts, trimmed):
                                 | trajectory_cut.INDIVIDUAL
                                 | trajectory_cut.RESTORE_WEB
                                 | trajectory_cut.CONTINUE_WEB
+                                | trajectory_cut.GATED_RULE
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24
