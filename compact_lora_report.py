@@ -11,7 +11,7 @@ def report():
     from followups import row
 
     if not c.DONE.exists():
-        return []
+        return t.position.report([])
     records = c.checked()
     base = p.budget(c.x.checked(p.SOURCE))
     rows = []
@@ -43,6 +43,7 @@ def report():
         *rows,
         "",
     ]
+    positions = []
     for mode, limit in c.e.pr.MODES.items():
         keys = [k for k in c.FILES if t.marker(k, mode).exists()]
         if not keys:
@@ -90,6 +91,13 @@ def report():
                 )
             )
             data = read(t.marker(k, mode))["data"]
+            if mode == t.MODE:
+                positions.append(
+                    (
+                        c.FILES[k],
+                        t.position.score(data["position"], read(c.x.h.SNAPSHOT)),
+                    )
+                )
             costs.append(
                 row(
                     c.FILES[k],
@@ -105,7 +113,7 @@ def report():
         output.extend(
             [
                 "",
-                "GPU buffers include any adapter. Time sums batched generation calls for both tool panels. At the short budget it also includes the unaided questions, games and rules.",
+                "GPU buffers include any adapter. Time sums batched generation calls for both tool panels. At the short budget it also includes the unaided questions, games, rules and 144 position probes.",
                 "",
             ]
         )
@@ -119,4 +127,4 @@ def report():
         else:
             output.extend(["| File | GPU MiB | Seconds |", "|---|---:|---:|"])
         output.extend([*costs, ""])
-    return output
+    return [*output, *t.position.report(positions)]

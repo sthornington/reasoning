@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 import compact_lora as c
+import position_choice as position
 import transfer_trial as u
 from binding_portable import checksum
 from inquiry import write
@@ -31,6 +32,7 @@ def config(k, records, mode=MODE):
         if mode == MODE
         else p.lookup.spec(r.SOURCE, mode),
         "transfer": u.config(r.SOURCE, mode),
+        "position": position.design() if mode == MODE else None,
     }
 
 
@@ -56,6 +58,8 @@ def score(k, data, mode=MODE):
         or not 0 < data["seconds"] < 1e5
     ):
         raise ValueError("Invalid runtime")
+    if mode == MODE:
+        position.score(data["position"], cat)
     return (
         p.quick.score(data["logic"]) if mode == MODE else None,
         p.rules.score(data["rules"], MODE) if mode == MODE else None,
@@ -119,6 +123,8 @@ async def deploy(k, mode=MODE):
             else {"tools": await p.lookup.evaluate(engine, mode)}
         )
         data["new"] = await u.evaluate(engine, mode)
+        if mode == MODE:
+            data["position"] = await position.evaluate(engine, mode)
         data["seconds"] = sum(v[-1] for v in engine.engine.calls)
     verify()
     data["buffers"] = budgets(log.read_text(errors="replace"), k)

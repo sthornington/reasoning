@@ -198,6 +198,7 @@ def order_followups(early_layouts, trimmed):
     import next_lookup
     import norm_transfer as gains
     import order_play
+    import position_choice
     import projection_fit
     import projection_fold
     import renamed_paths
@@ -231,7 +232,15 @@ def order_followups(early_layouts, trimmed):
     yield long_reference
     build_names, *name_trials = renamed_paths.jobs()
     yield build_names
+    # Evaluate the exact curriculum shared with LoRA before fitting its adapters.
+    fresh = next(job for job in name_trials if job.key == "trial-name-fresh")
+    yield fresh
+    name_trials.remove(fresh)
     yield from compact_lora.jobs()
+    controls = list(position_choice.jobs())
+    yield from controls[:2]
+    yield from compact_lora_trial.jobs()
+    yield from controls[2:]
     for job in long_students.copy():
         if job.key in (
             "continue-lookup-fit-all-deliberating",
@@ -239,7 +248,6 @@ def order_followups(early_layouts, trimmed):
         ):
             yield job
             long_students.remove(job)
-    yield from compact_lora_trial.jobs()
     yield from name_trials
     yield from transfer_trial.jobs()
     yield from compact_lora_trial.jobs("deliberating")

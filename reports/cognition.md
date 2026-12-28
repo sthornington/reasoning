@@ -5073,6 +5073,37 @@ Supply correct earlier calls and observations independently before each later re
 | Protected, refit | 26 | 4 | 10 | 57 | 43 | 42 | 27 | 5 | 16 |
 | Matched, refit | 25 | 15 | 11 | 66 | 35 | 35 | 22 | 17 | 8 |
 
+## Can changing names teach a smaller model to request the right record?
+
+All five edits use the same 1.71B file and [verified teacher paths](ACTIVATIONS.md#can-the-student-learn-which-name-to-use). Each full fit updates 52 scale vectors. Two additional files retain six attention and six feed-forward vectors from the new-name fit, selected by individual effects or sampled with a fixed seed.
+
+The two panels each have twelve prompts in six pairs. A pair requires preferring the correct name in both directions. Margin is the mean per-token log probability advantage over the other name. Exact requires every target token to rank first given the correct prefix. Only panel one selected the twelve vectors.
+
+| Scale edit | Exact /12 | Pairs /6 | Margin | New exact /12 | New pairs /6 | New margin |
+|---|---:|---:|---:|---:|---:|---:|
+| 1.71B protected | 2 | 6 | 1.835 | 3 | 6 | 2.734 |
+| Original names | 1 | 6 | 2.001 | 2 | 6 | 2.658 |
+| Reassigned names | 2 | 6 | 2.006 | 2 | 6 | 2.843 |
+| New names | 5 | 6 | 2.128 | 10 | 6 | 3.199 |
+| Selected twelve | 4 | 6 | 2.089 | 5 | 6 | 3.044 |
+| Random twelve | 4 | 6 | 1.987 | 5 | 6 | 2.971 |
+
+Each export has 1,711,438,848 parameters in 1,063,762,848 bytes. The table uses the independent runtime at 24 tokens per reply on the earlier tests. Lost and Added compare complete autonomous tool decisions against the 2.08B parent. Teacher lost counts the short-budget teacher's successes that this model missed. Time includes all three panels in the same student run.
+
+| File | Pairs /112 | Games /24 | Rules /288 | Maps /16 | Tools /72 | Lost | Added | Teacher lost | Reading /24 | GPU MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1.71B protected | 0 | 0 | 242 | 4 | 11 | 30 | 1 | 8 | 7 | 2,914.8 | 12.9 |
+| Earlier refit | 0 | 0 | 253 | 5 | 5 | 36 | 1 | 8 | 16 | 2,914.8 | 14.1 |
+| New names | 0 | 0 | 257 | 5 | 20 | 26 | 6 | 8 | 0 | 2,914.8 | 13.8 |
+
+First counts correct initial requests. Enough requires retrieval of all needed evidence. Grounded also requires the correct decision and citations. Tools excludes extra calls. Both counts two correct opposite comparisons for the same subject and condition. On reading controls all evidence is supplied. Answered counts direct answers and Called counts unnecessary lookups. Invalid responses can fall in neither group.
+
+| File | First /72 | Enough /72 | Grounded /72 | Tools /72 | Both /36 | Answered /24 | Called /24 | Grounded /24 | Read /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1.71B protected | 32 | 26 | 11 | 11 | 0 | 13 | 2 | 8 | 7 |
+| Earlier refit | 19 | 15 | 6 | 5 | 0 | 20 | 2 | 17 | 16 |
+| New names | 48 | 44 | 22 | 20 | 2 | 0 | 16 | 7 | 0 |
+
 ## Why do logic decisions still fail?
 
 In each fresh pair one changed claim changes who holds a key. Offered counts answers naming one of the four choices exactly. Legal pairs require two such answers. Changed counts legal pairs where the names differed. A change can still leave one or both decisions wrong.

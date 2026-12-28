@@ -42,13 +42,29 @@ def report():
     mode = p.quick.MODE
     teacher = tools_won(p.lookup.checked("teacher", mode))
     parent = tools_won(p.lookup.checked(p.SOURCE, mode))
-    rows = []
+    rows, actions = [], []
     for k in (r.SOURCE, "fold-fit-protect", *r.FILES):
         if not p.marker(k).exists():
             continue
         a, b, c = p.replay(k)
         costs = read(p.marker(k))["resources"]
         won = tools_won(c)
+        reading = c["reading"]
+        actions.append(
+            row(
+                u.FILES[k],
+                *(
+                    sum(c[v][metric] for v in r.x.CONDITIONS)
+                    for metric in ("first", "sufficient", "grounded")
+                ),
+                len(won),
+                sum((v, n, False) in won for v, n, t in won if t),
+                reading["immediate"],
+                reading["extra"],
+                reading["grounded"],
+                len(reading["wins"]),
+            )
+        )
         rows.append(
             row(
                 u.FILES[k],
@@ -72,6 +88,12 @@ def report():
             "| File | Pairs /112 | Games /24 | Rules /288 | Maps /16 | Tools /72 | Lost | Added | Teacher lost | Reading /24 | GPU MiB | Seconds |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             *rows,
+            "",
+            "First counts correct initial requests. Enough requires retrieval of all needed evidence. Grounded also requires the correct decision and citations. Tools excludes extra calls. Both counts two correct opposite comparisons for the same subject and condition. On reading controls all evidence is supplied. Answered counts direct answers and Called counts unnecessary lookups. Invalid responses can fall in neither group.",
+            "",
+            "| File | First /72 | Enough /72 | Grounded /72 | Tools /72 | Both /36 | Answered /24 | Called /24 | Grounded /24 | Read /24 |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *actions,
             "",
         ]
     )

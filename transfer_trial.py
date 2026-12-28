@@ -187,6 +187,11 @@ def save(k, mode, rows, resources):
 
 
 async def teacher(engine, k, meta):
+    import position_choice as position
+
+    if not position.marker(k).exists():
+        position.save(k, await position.evaluate(engine, position.MODE), {})
+    position.checked(k)
     for mode in e.pr.MODES:
         if not marker(k, mode).exists():
             save(k, mode, await evaluate(engine, mode), {})
