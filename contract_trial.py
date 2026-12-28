@@ -24,15 +24,14 @@ PROMPTS = (
 )
 
 
-class Session:
-    """Only the tools offered by the host determine the per-request adapter scale."""
+class AdapterRequests:
+    """Require per-request confirmation without mutating the shared server."""
 
-    def __init__(self, client, tools):
-        tools = frozenset(tools)
-        if tools and tools != TOOLS:
-            raise ValueError("Unknown tool contract")
+    def __init__(self, client, active):
+        if type(active) is not bool:
+            raise ValueError("Expected binary adapter state")
         self.client = client
-        self.scale = float(bool(tools))
+        self.scale = float(active)
         self.count = 0
 
     def tokens(self, system, question):
@@ -52,6 +51,16 @@ class Session:
             raise ValueError("Server did not confirm adapter scale")
         self.count += len(batch)
         return result
+
+
+class Session(AdapterRequests):
+    """Only the tools offered by the host determine the per-request adapter scale."""
+
+    def __init__(self, client, tools):
+        tools = frozenset(tools)
+        if tools and tools != TOOLS:
+            raise ValueError("Unknown tool contract")
+        super().__init__(client, bool(tools))
 
 
 def marker(kind, mode):

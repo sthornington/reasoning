@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from statistics import median
 
 import gate_trial as g
 from followups import row
@@ -105,6 +106,61 @@ def first(rows):
             groups[r["actions"][0][0]] += 1
     return [groups[name] for name in ("facts", "web", "answer")] + [
         sum(n for name, n in groups.items() if name not in ("facts", "web", "answer"))
+    ]
+
+
+def paired_failures(base, changed, questions):
+    initial = Counter()
+    before, after = [], []
+    for q, x, y in zip(questions, base, changed, strict=True):
+        if q["uid"] != x["uid"] or x["uid"] != y["uid"]:
+            raise ValueError("Decisions do not line up")
+        if q["need"] == "read":
+            continue
+        source, target = x["actions"][0], y["actions"][0]
+        initial[source[0], target[0]] += 1
+        before.append(source[2])
+        after.append(target[2])
+    return [
+        f"{median(before):.1f}",
+        f"{median(after):.1f}",
+        sum(n for (k, _), n in initial.items() if k == "cutoff"),
+        sum(n for (_, k), n in initial.items() if k == "cutoff"),
+        initial["cutoff", "answer"],
+    ]
+
+
+def failure_report():
+    lines = []
+    for mode, limit in g.t.MODE.items():
+        for k in FILES:
+            kind = g.t.order.family(k)
+            parent = g.t.order.MODELS[kind]
+            if not all(g.marker(name, mode).is_file() for name in (k, parent)):
+                continue
+            left, right = [g.checked(name, mode)[0]["minimal"] for name in (parent, k)]
+            rows = [read(g.marker(name, mode))["data"]["rows"] for name in (parent, k)]
+            lines.append(
+                row(
+                    kind.title(),
+                    limit,
+                    *paired_failures(*rows, g.panel()),
+                    len(left - right),
+                    len(left & right),
+                    len(right - left),
+                )
+            )
+    if not lines:
+        return []
+    return [
+        "### Does the tool adapter change the way the student fails?",
+        "",
+        "Compare each deployment with its own base on the same 120 tasks needing a lookup. Medians count all tokens in the first reply. Cutoff means an unfinished first turn. Early answer counts questions that went from cutoff to answering without a lookup. Lost, kept and gained count full strict decisions with all necessary evidence.",
+        "",
+        "| Width | Limit | Median base | Median adapted | Cutoffs base | Cutoffs adapted | Early answer | Lost | Kept | Gained |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
     ]
 
 

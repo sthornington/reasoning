@@ -74,6 +74,12 @@ The 3.22B student trained on both evidence orders [completed two of those 117 ta
 
 We held each response format and budget fixed while changing the extra system guidance. At 3.22B, adding the guidance to the direct prompt gained nine strict successes and lost seven. Removing it from the deliberating prompt lost both successes and produced 117 invalid first commands. At 2.69B, adding it to the direct prompt gained twelve and lost twelve. Removing it during deliberation yielded 120 invalid first commands. The guidance alone cannot explain the difference between the two policies.
 
+## Did the tool adapter introduce this failure?
+
+**At 3.22B the adapter changed the dominant failure from running out of tokens to answering too early.** On 120 lookup tasks with the same 768-token allowance, the original deployment ran out of tokens on 104 first replies. The adapted model answered immediately on 91 of those same questions. The [median first reply](reports/cognition.md#does-the-tool-adapter-change-the-way-the-student-fails) fell from 768 tokens to 43.5. The original solved six tasks. The adapter lost those six and solved two others.
+
+With the 24-token direct format the very same adapter lost three of the original 28 strict successes, kept 25 and gained 14. A useful improvement under one response format can disappear under another. Both comparisons use local catalog records and a frozen set of public measurements.
+
 ## Does the student stop searching because the answer label changed?
 
 **Both students lost most of their strict tool decisions after generating work, even with the same two-token response label.** We held the extra guidance and the 24-token command limit fixed. In the [four conditions](reports/cognition.md#do-the-students-still-search-after-generating-their-own-work) the student had to choose its own sources. Each row includes the same 120 lookup tasks and 24 reading controls.

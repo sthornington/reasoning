@@ -103,7 +103,17 @@ ACTION = {
         ("reverse", "reversed action fit"),
     )
 }
+REASONED = {
+    f"reasoned-{kind}-{arm}": f"{kind.title()}, {label}"
+    for kind in MODELS
+    for arm, label in (
+        ("fit", "work-conditioned fit"),
+        ("random", "random work sites"),
+        ("reverse", "reversed work fit"),
+    )
+}
 FILES = {
+    **REASONED,
     **ACTION,
     **FITS,
     **RETURNED,
@@ -144,6 +154,10 @@ def path(k):
 
 
 def receipt(k):
+    if k in REASONED:
+        import reasoned_action
+
+        return reasoned_action.marker(family(k))
     if k in ACTION:
         import action_bridge
 
@@ -482,6 +496,10 @@ def checked(kind):
 
 
 def info(k):
+    if k in REASONED:
+        import reasoned_action
+
+        return reasoned_action.checked(family(k))["edits"][k]
     if k in ACTION:
         import action_bridge
 

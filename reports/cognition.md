@@ -8273,6 +8273,7 @@ Losses use the same policy and the same 120 tool questions. A dash means an unfi
 | File | First /120 | Grounded /120 | Complete /120 | Both /60 | Reading /24 | Whole /12 | Teacher lost | Layer 0 parent lost | GPU MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 117 | 117 | 117 | 58 | 24 | 11 | 0 | – | – | – |
+| Intact | 12 | 6 | 6 | 0 | 10 | 0 | 111 | – | 3,689.79 | 278.09 |
 | Intact, both orders | 2 | 2 | 2 | 1 | 10 | 0 | 115 | – | 3,694.36 | 23.88 |
 | Cut, both orders | 2 | 2 | 2 | 1 | 16 | 0 | 115 | – | 3,411.53 | 19.73 |
 
@@ -8281,6 +8282,7 @@ Complete decisions by evidence supplied, out of 24 in each condition. Wrong and 
 | File | Neither | Wrong observation only | Right observation only | Right card only | Right card and wrong observation | Both right |
 |---|---:|---:|---:|---:|---:|---:|
 | 120B teacher | 24 | 23 | 22 | 24 | 24 | 24 |
+| Intact | 0 | 0 | 0 | 6 | 0 | 10 |
 | Intact, both orders | 0 | 0 | 0 | 0 | 2 | 10 |
 | Cut, both orders | 0 | 0 | 0 | 0 | 2 | 16 |
 
@@ -8290,6 +8292,7 @@ Each cell counts shared successes, teacher successes the student missed, then st
 
 | Student | Grounded shared / lost / added | Strict shared / lost / added | Reading shared / lost / added |
 |---|---:|---:|---:|
+| Intact | 6 / 111 / 0 | 6 / 111 / 0 | 10 / 14 / 0 |
 | Intact, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 10 / 14 / 0 |
 | Cut, both orders | 2 / 115 / 0 | 2 / 115 / 0 | 16 / 8 / 0 |
 
@@ -8318,10 +8321,21 @@ The [instruction test](ACTIVATIONS.md#which-part-of-the-deliberating-prompt-chan
 | Intact, both orders | 24 | Yes | 25 | 83 | 12 | 0 | 68 | 41 | 12 | 8 | 17 | 7 | 9 |
 | Cut, both orders | 24 | No | 29 | 86 | 5 | 0 | 71 | 44 | 12 | 8 | 17 | – | – |
 | Cut, both orders | 24 | Yes | 43 | 77 | 0 | 0 | 75 | 44 | 14 | 6 | 9 | 12 | 12 |
+| Intact | 768 | Yes | 1 | 14 | 1 | 104 | 12 | 6 | 6 | 111 | 10 | – | – |
 | Intact, both orders | 768 | Yes | 0 | 12 | 107 | 1 | 2 | 2 | 2 | 115 | 10 | – | – |
 | Intact, both orders | 768 | No | 0 | 0 | 3 | 117 | 0 | 0 | 0 | 117 | 0 | 2 | 0 |
 | Cut, both orders | 768 | Yes | 0 | 3 | 95 | 22 | 2 | 2 | 2 | 115 | 16 | – | – |
 | Cut, both orders | 768 | No | 0 | 0 | 0 | 120 | 0 | 0 | 0 | 117 | 1 | 2 | 0 |
+
+### Does the tool adapter change the way the student fails?
+
+Compare each deployment with its own base on the same 120 tasks needing a lookup. Medians count all tokens in the first reply. Cutoff means an unfinished first turn. Early answer counts questions that went from cutoff to answering without a lookup. Lost, kept and gained count full strict decisions with all necessary evidence.
+
+| Width | Limit | Median base | Median adapted | Cutoffs base | Cutoffs adapted | Early answer | Lost | Kept | Gained |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact | 24 | 11.0 | 11.0 | 0 | 0 | 0 | 3 | 25 | 14 |
+| Cut | 24 | 11.0 | 11.0 | 0 | 0 | 0 | 0 | 2 | 42 |
+| Intact | 768 | 768.0 | 43.5 | 104 | 0 | 91 | 6 | 0 | 2 |
 
 ### Do the students still search after generating their own work?
 

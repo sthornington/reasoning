@@ -220,6 +220,7 @@ def order_followups(early_layouts, trimmed):
     import gate_export
     import gate_factorial
     import gate_guidance
+    import gate_phase
     import gate_prefix
     import gate_trial
     import gate_width
@@ -250,6 +251,7 @@ def order_followups(early_layouts, trimmed):
     import projection_fit
     import projection_fold
     import rank_restore
+    import reasoned_action
     import register_trial
     import renamed_paths
     import residual_lora
@@ -583,18 +585,26 @@ def order_followups(early_layouts, trimmed):
                         yield next(depth)
                     yield from gate_boundary.jobs()
                     anchors = (layer_reserve.t.INTACT, layer_reserve.t.BASE)
-                    for key in anchors:
-                        yield independent.pop("independent-deliberating-" + key)
-                    for width, replay in zip(
-                        ("intact", "cut"), gate_prefix.jobs(), strict=True
-                    ):
+                    # Obtain both maps early, then interleave deployment checks and controls.
+                    yield independent.pop("independent-deliberating-" + anchors[0])
+                    for width in ("intact", "cut"):
                         yield action_bridge.job(width)
-                        yield replay
-                        action_keys = action_bridge.arms(width)
-                        yield from state_tools.jobs("direct", action_keys)
-                        for key in action_keys:
-                            yield independent.pop("independent-direct-" + key)
-                            yield independent.pop("independent-deliberating-" + key)
+                    yield from gate_prefix.jobs()
+                    yield independent.pop("independent-deliberating-" + anchors[1])
+                    for width in ("intact", "cut"):
+                        yield reasoned_action.job(width)
+                    for arm in range(3):
+                        if arm == 1:
+                            yield from gate_phase.jobs()
+                        for width in ("intact", "cut"):
+                            action_keys = [
+                                fit.arms(width)[arm]
+                                for fit in (action_bridge, reasoned_action)
+                            ]
+                            yield from state_tools.jobs("direct", action_keys)
+                            for key in action_keys:
+                                yield independent.pop("independent-direct-" + key)
+                                yield independent.pop("independent-deliberating-" + key)
                     # Compare a single resident adapter with both standalone controls.
                     for width, anchor in zip(("intact", "cut"), anchors, strict=True):
                         yield from work_repeat.trials((anchor,))
@@ -614,7 +624,9 @@ def order_followups(early_layouts, trimmed):
                         if k.endswith(("-pad", "-full"))
                     ]
                     yield from layer_reserve.jobs(swap_tests)
-                    yield from layer_reserve.jobs(card_order_fit.ACTION)
+                    yield from layer_reserve.jobs(
+                        (*card_order_fit.ACTION, *card_order_fit.REASONED)
+                    )
                     yield order_replay.job("teacher")
                     for key in order_replay.FILES:
                         if key != "teacher":

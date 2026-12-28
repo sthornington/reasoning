@@ -98,3 +98,148 @@ class Mapping(unittest.TestCase):
         self.assertEqual(s["weakest"], [-2.0] + [3.0] * 11)
         self.assertEqual(s["counts"], [11, 12, 11])
         self.assertEqual(s["all"], 10)
+
+
+class Pipeline(unittest.TestCase):
+    @torch.no_grad()
+    def test_tiny_model_selection_refit_and_restore(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        from transformers.models.ministral3.configuration_ministral3 import (
+            Ministral3Config,
+        )
+        from transformers.models.ministral3.modeling_ministral3 import (
+            Ministral3ForCausalLM,
+        )
+
+        cfg = Ministral3Config(
+            vocab_size=64,
+            hidden_size=16,
+            intermediate_size=48,
+            num_hidden_layers=26,
+            num_attention_heads=2,
+            num_key_value_heads=1,
+            head_dim=8,
+            pad_token_id=0,
+        )
+
+        def encode(text, **kwargs):
+            return [2 * a.LABELS.index(text.strip()) + 5 + int(text.startswith(" "))]
+
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(76319)
+            engine = SimpleNamespace(
+                model=Ministral3ForCausalLM(cfg).eval(),
+                tok=SimpleNamespace(encode=encode),
+            )
+            params = [
+                (torch.randn(8, 48).half() / 35, torch.randn(16, 8).half() / 35)
+                for _ in range(26)
+            ]
+            inputs = {k: torch.randint(1, 64, (36, 5)) for k in a.SETS}
+
+        def batch(model, name):
+            ids = inputs[name]
+            labelled = torch.cat([ids, torch.full((36, 2), 13)], 1)
+            return (
+                (ids, torch.full((36,), 4)),
+                (labelled, torch.full((36,), 6)),
+                ["FACT", "WEB", "YES"] * 12,
+            )
+
+        kind = "intact"
+        config = {"source": a.source(kind), "adapter": "test", "width": 48}
+        original = [p.clone() for p in engine.model.parameters()]
+        with TemporaryDirectory() as temp:
+
+            def file(k):
+                return Path(temp) / (k + ".pt")
+
+            def save(g, path, params):
+                mats = [tuple(t.clone() for t in pair) for pair in params]
+                path.write_bytes(
+                    b"".join(t.numpy().tobytes() for pair in mats for t in pair)
+                )
+                store[path] = mats
+                return mats
+
+            store = {}
+            save(None, file(a.source(kind)), params)
+            with (
+                patch.object(a, "batch", batch),
+                patch.object(a.f.h, "WEB", (7, 8)),
+                patch.object(a.f.h, "FACT", (5, 6)),
+                patch.object(a.f, "path", file),
+                patch.object(a.d, "export", save),
+                patch.object(a.f.r.b, "load_adapter", lambda g, p, *_: store[p]),
+            ):
+                data = a.experiment(engine, None, config)
+                a.validate(config, data)
+                self.assertEqual(len(a.intervals(kind, data, a.arms(kind))), 5)
+                self.assertEqual(len(data["single"]), 26)
+                self.assertEqual(len({m["sha256"] for m in data["edits"].values()}), 3)
+                for k in a.arms(kind):
+                    altered = store[file(k)]
+                    self.assertTrue(
+                        all(
+                            pair[1].equal(other[1])
+                            for pair, other in zip(params, altered, strict=True)
+                        )
+                    )
+                data["selected"]["best"].pop()
+                self.assertRaises(ValueError, a.validate, config, data)
+        self.assertTrue(
+            all(
+                p.equal(q)
+                for p, q in zip(original, engine.model.parameters(), strict=True)
+            )
+        )
+        self.assertFalse(
+            any(
+                m._forward_hooks or m._forward_pre_hooks for m in engine.model.modules()
+            )
+        )
+
+
+class GeneratedWork(unittest.TestCase):
+    def test_token_accounting_and_private_prefix(self):
+        import reasoned_action as r
+
+        work = [[[7, 9], 2, "closed"] for _ in range(36)]
+        work[0] = [[7] * r.LIMIT, r.policy.CAP, "limit"]
+        work[1] = [[], 0, "early"]
+        self.assertEqual(
+            r.stats(work), {"closed": 34, "early": 1, "capped": 1, "kept": 68 + r.LIMIT}
+        )
+        self.assertNotIn("output", r.stats(work))
+        for wrong in (
+            ([35], 1, "closed"),
+            ([2], 1, "early"),
+            ([7], 2, "closed"),
+            ([8], 1, "limit"),
+        ):
+            self.assertRaises(ValueError, r.check_work, [wrong, *work[1:]])
+
+    def test_missing_evidence_vs_reading(self):
+        from gate_guidance import paired_failures
+
+        def make(uid, action, n):
+            return {"uid": uid, "actions": [[action, "", n]]}
+
+        qs = [{"uid": i, "need": "read" if i == 2 else "both"} for i in range(4)]
+        xs = [
+            make(0, "cutoff", 768),
+            make(1, "facts", 6),
+            make(2, "cutoff", 768),
+            make(3, "cutoff", 768),
+        ]
+        ys = [
+            make(0, "answer", 13),
+            make(1, "answer", 11),
+            make(2, "answer", 9),
+            make(3, "facts", 19),
+        ]
+        self.assertEqual(paired_failures(xs, ys, qs), ["768.0", "13.0", 2, 0, 1])
+        self.assertRaises(ValueError, paired_failures, xs, ys[::-1], qs)

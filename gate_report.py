@@ -18,8 +18,10 @@ def report():
     import contract_trial
     import gate_boundary
     import gate_guidance
+    import gate_phase
     import gate_prefix
     import order_replay
+    import reasoned_action
 
     if not h.DONE.exists():
         return []
@@ -125,9 +127,12 @@ def report():
     return (
         lines
         + gate_guidance.report()
+        + gate_guidance.failure_report()
         + gate_boundary.report()
         + gate_prefix.report()
+        + gate_phase.report()
         + action_bridge.report()
+        + reasoned_action.report()
         + contract_trial.report()
     )
 
