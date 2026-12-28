@@ -10,6 +10,8 @@ We can find layers that affect the same decision in two related students. A new 
 
 **A second control worked with both teachers.** After training the same student to make opposite responses to a premise change, we found a [large common weight adjustment](INQUIRY.md#what-changed-when-we-switched-teachers). We could isolate the effect of reversing the instruction in all 26 layers with either teacher. Using the 14B teacher to choose six layers gave little advantage in locating that effect with the 8B teacher.
 
+**A repeatable failure on new questions.** On [64 new pairs](INQUIRY.md#what-did-the-64-new-pairs-show), the student trained to follow a teacher's response changed its predictions more strongly than the student trained to do the opposite. It changed them in nearly the same direction. The extra movement increased total error with both teachers. For future fits we will measure direction, size and successful decisions separately.
+
 **Which weights caused the tool failures?** We [separated losing adapter inputs from changing the main network](INQUIRY.md#which-weights-account-for-the-lost-searches). On the independent catalog, 32 of the 34 lost searches still worked when only the adapter inputs were removed. The next test exchanges nine feed-forward blocks between two equal-sized models.
 
 **The first improvement on complete answers failed to repeat.** The [14B response edit](INQUIRY.md#did-the-student-learn-to-follow-a-changed-premise) raised retention of the 120B reference's solutions from 16 to 26 of 95 on the first panel. On [different questions](INQUIRY.md#did-the-reasoning-gain-survive-a-repeat) retention fell from eight to five of 48. Both files won zero games on both panels. We cannot recommend the edit for deployment. A [second teacher](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) tests the same procedure on the same students.
@@ -224,6 +226,28 @@ Cosine similarity is one for parallel changes and minus one for opposing changes
 **Could we predict where to edit?** We picked six layers using only the 14B fit. They carried [22.6% of the squared change sensitive to sign](reports/cognition.md#do-opposite-teaching-signals-push-weights-in-opposite-directions) with the 8B teacher. The lowest six carried 21.2% and the last six 20.9%. The predicted ordering held. A uniformly random set of six out of 26 layers would average 23.1%, so this selection has little practical value so far.
 
 **Did the student follow the new premise better?** On the [two earlier panels of 16 pairs](reports/cognition.md#does-changing-teachers-reverse-the-result-on-the-earlier-panels), the 8B teacher's actual target gave errors of 1.6056 and 0.8002. The reversed target scored 1.5583 and 0.7988. Lower is better. Both intervals for the difference included zero. Omitting a single pair could reverse the ordering on the second panel. The [primary comparison](reports/cognition.md#does-the-writer-procedure-transfer-to-another-teacher) uses 64 additional pairs.
+
+## What did the 64 new pairs show?
+
+**The [prediction](ACTIVATIONS.md#does-the-writer-procedure-transfer-to-another-teacher) failed with both teachers.** We kept the student's partial work fixed while changing a premise. We measured how the predicted next words changed across multiple positions. A perfect match to the teacher scores zero error. A student that ignores the premise entirely scores one. Each value is for the reloaded 2.69B file compared with the teacher it trained on.
+
+| Teacher | Ordinary training | Actual change | Zero change | Reversed change | Extra error of actual over reversed, paired 95% interval |
+|---|---:|---:|---:|---:|---:|
+| 14B | 0.9317 | 0.9125 | 0.8914 | 0.8777 | +0.0047 to +0.0995 |
+| 8B | 0.8510 | 0.8399 | 0.8241 | 0.8189 | +0.0035 to +0.0502 |
+
+The actual target did beat ordinary training on average. The zero and reversed controls both did better still. The two teachers share a model family, a student and these questions. The descriptive intervals use paired resampling within skill and difficulty.
+
+**Was the error caused by moving in the wrong direction?** We broke down the [squared error](reports/cognition.md#why-can-following-the-teacher-more-closely-increase-error) after inspecting the results. The table subtracts reversed training from actual training. The last two components add to the change in squared error, up to rounding.
+
+| Teacher | Change in response length | Change in cosine similarity | Error along teacher | Error perpendicular to teacher | Total squared error change |
+|---|---:|---:|---:|---:|---:|
+| 14B | +0.0649 | −0.0047 | −0.0268 | +0.0891 | +0.0623 |
+| 8B | +0.0623 | +0.0001 | −0.0338 | +0.0687 | +0.0350 |
+
+The student made a larger change and got closer along the direction we wanted. It moved even farther away in other directions. The interval for the change in cosine included zero with each teacher. Reversing the training target can therefore reduce this error without teaching the student to reason better. Correct autonomous answers remain the deciding test.
+
+**Could we tell which teacher supervised each student?** For each reference we [compared its similarity to the two students](reports/cognition.md#can-we-identify-the-training-teacher-from-a-response-to-a-new-premise). With actual-change training, the student trained on that reference had slightly lower cosine similarity to it in both cases. The mean disadvantage was 0.00388. Omitting any one pair kept that disadvantage between 0.00273 and 0.00621. The effect is small and went against our prediction.
 
 ## Did the reasoning gain survive a repeat?
 

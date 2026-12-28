@@ -9462,6 +9462,8 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, response fit | 28 | 26 | 69 | 0 | 3,407.9 | 315.4 | 0 | 0 | 5 |
 | 2.69B, suppress response | – | – | – | – | – | – | 3 | 3 | 4 |
 | 2.69B, reverse response | – | – | – | – | – | – | 5 | 5 | 3 |
+| 2.69B, 8B writer | – | – | – | – | – | – | 1 | 1 | 9 |
+| 2.69B, 8B response fit | – | – | – | – | – | – | 1 | 1 | 9 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -9643,7 +9645,28 @@ The [teacher swap](ACTIVATIONS.md#does-the-writer-procedure-transfer-to-another-
 
 On 64 additional pairs we change the premise while keeping the student's work identical. Projection measures how much of the teacher's change the student reproduces along the same direction. Magnitude includes changes in other directions. A perfect match has projection and magnitude one and error zero. Ignoring the question has projection and magnitude zero and error one.
 
-Scoring against both teachers is pending.
+| Export | 14B projection | Magnitude | Error | 8B projection | Magnitude | Error |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B, local only | 0.6333 | 1.0790 | 0.9474 | 0.5630 | 0.9688 | 0.9014 |
+| 2.69B, 14B writer | 0.6292 | 1.0614 | 0.9317 | 0.5872 | 0.9529 | 0.8566 |
+| 2.69B, response fit | 0.6289 | 1.0443 | 0.9125 | 0.5887 | 0.9376 | 0.8376 |
+| 2.69B, suppress response | 0.6055 | 1.0029 | 0.8914 | 0.5598 | 0.9004 | 0.8313 |
+| 2.69B, reverse response | 0.5944 | 0.9794 | 0.8777 | 0.5463 | 0.8793 | 0.8250 |
+| 2.69B, 8B writer | 0.6288 | 1.0615 | 0.9323 | 0.5921 | 0.9530 | 0.8510 |
+| 2.69B, 8B response fit | 0.6367 | 1.0463 | 0.9062 | 0.5885 | 0.9394 | 0.8399 |
+| 2.69B, 8B suppress response | 0.6087 | 1.0016 | 0.8864 | 0.5647 | 0.8992 | 0.8241 |
+| 2.69B, 8B reverse response | 0.5959 | 0.9769 | 0.8731 | 0.5493 | 0.8770 | 0.8189 |
+
+Positive differences favor training on the response over the named control under its own teacher. Paired 95% intervals resample whole pairs by skill and difficulty.
+
+| Width | Teacher | Compared with | Projection gain | 95% interval | Error reduction | 95% interval |
+|---|---|---|---:|---:|---:|---:|
+| 2.69B | 14B | Ordinary | -0.0003 | -0.0078 to +0.0174 | +0.0192 | +0.0063 to +0.0441 |
+| 2.69B | 14B | Flat | +0.0234 | +0.0031 to +0.0600 | -0.0211 | -0.0688 to +0.0049 |
+| 2.69B | 14B | Reversed | +0.0345 | +0.0075 to +0.0885 | -0.0348 | -0.0995 to -0.0047 |
+| 2.69B | 8B | Ordinary | -0.0036 | -0.0178 to +0.0047 | +0.0111 | -0.0097 to +0.0294 |
+| 2.69B | 8B | Flat | +0.0237 | +0.0048 to +0.0539 | -0.0158 | -0.0382 to -0.0008 |
+| 2.69B | 8B | Reversed | +0.0391 | +0.0076 to +0.0800 | -0.0211 | -0.0502 to -0.0035 |
 
 ### Does changing teachers reverse the result on the earlier panels?
 
@@ -9665,6 +9688,8 @@ The independent reference is the 120B model. The main panel gives each student i
 | 2.69B, response fit | 28 | 26 | 69 | 0 | 3,407.9 | 315.4 | 0 | 20 | 5 | 10 |
 | 2.69B, suppress response | – | – | – | – | – | – | 3 | 17 | 4 | 11 |
 | 2.69B, reverse response | – | – | – | – | – | – | 5 | 15 | 3 | 12 |
+| 2.69B, 8B writer | – | – | – | – | – | – | 0 | 20 | 9 | 6 |
+| 2.69B, 8B response fit | – | – | – | – | – | – | 0 | 20 | 9 | 6 |
 
 These comparisons count gains and losses on reference successes when switching to positive training. Intervals resample pairs within skill.
 
@@ -9687,6 +9712,50 @@ Changes on the second set count the 120B successes gained and lost by positive t
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | 2.69B | 14B | 2.69B, local only | 2 | 5 | -3 | -7 to +2 | 0 | 0 |
 | 2.69B | 14B | 2.69B, 14B writer | 1 | 4 | -3 | -7 to +1 | 0 | 0 |
+
+### Can we identify the training teacher from a response to a new premise?
+
+On the [same 64 pairs](ACTIVATIONS.md#can-we-identify-the-training-teacher-from-a-response-to-a-new-premise), compare the direction of each teacher's response with the responses of two students trained identically except for their teacher. Each teacher column subtracts the cosine for the other teacher's student from that for its own. A positive number indicates an advantage from matching teachers. The mean gives both teachers equal weight. We resample the same pairs together across all conditions within skill and difficulty. The last column omits one pair at a time. A distinctive response can include a teacher's errors.
+
+| Width | Training | 14B | 8B | Mean advantage | 95% interval | Omit one |
+|---|---|---:|---:|---:|---:|---:|
+| 2.69B | Ordinary | +0.00042 | +0.00506 | +0.00274 | -0.00277 to +0.00955 | +0.00158 to +0.00404 |
+| 2.69B | Actual | -0.00631 | -0.00145 | -0.00388 | -0.01218 to -0.00002 | -0.00621 to -0.00273 |
+| 2.69B | Zero | -0.00392 | +0.00626 | +0.00117 | -0.00879 to +0.00731 | -0.00116 to +0.00267 |
+| 2.69B | Reversed | -0.00313 | +0.00509 | +0.00098 | -0.00602 to +0.00716 | -0.00122 to +0.00213 |
+| 2.69B | Actual minus ordinary | – | – | -0.00662 | -0.01703 to -0.00217 | -0.00977 to -0.00577 |
+| 2.69B | Actual minus zero | – | – | -0.00505 | -0.01324 to +0.00173 | -0.00631 to -0.00327 |
+| 2.69B | Actual minus reversed | – | – | -0.00486 | -0.01554 to +0.00130 | -0.00686 to -0.00320 |
+
+### Why can following the teacher more closely increase error?
+
+This exploratory calculation uses the same 64 pairs. The projection measures the response along the teacher direction relative to the teacher's own response. Cosine compares directions after removing length. We divide squared error into two parts. The first is the square of one minus the projection. The second measures the squared length perpendicular to the teacher, in the same units. Their sum is the square of the relative error reported above. A perpendicular change may still be useful for answering a question.
+
+| Width | Teacher | Training | Projection | Cosine | Along | Perpendicular | Squared error |
+|---|---|---|---:|---:|---:|---:|---:|
+| 2.69B | 14B | Ordinary | 0.62920 | 0.59282 | 0.13749 | 0.73063 | 0.86812 |
+| 2.69B | 14B | Actual | 0.62892 | 0.60226 | 0.13770 | 0.69497 | 0.83267 |
+| 2.69B | 14B | Zero | 0.60555 | 0.60382 | 0.15559 | 0.63905 | 0.79464 |
+| 2.69B | 14B | Reversed | 0.59442 | 0.60692 | 0.16450 | 0.60590 | 0.77040 |
+| 2.69B | 8B | Ordinary | 0.59206 | 0.62123 | 0.16642 | 0.55777 | 0.72418 |
+| 2.69B | 8B | Actual | 0.58848 | 0.62645 | 0.16935 | 0.53613 | 0.70548 |
+| 2.69B | 8B | Zero | 0.56474 | 0.62801 | 0.18946 | 0.48971 | 0.67917 |
+| 2.69B | 8B | Reversed | 0.54934 | 0.62635 | 0.20310 | 0.46743 | 0.67053 |
+
+Differences subtract reversed from actual training. Positive values favor actual training for projection and cosine. Negative values favor it for the three error measures. Descriptive 95% intervals resample the same pairs for both conditions within each skill and difficulty.
+
+| Width | Teacher | Measure | Difference | 95% interval |
+|---|---|---|---:|---:|
+| 2.69B | 14B | Projection | +0.03451 | +0.00753 to +0.08855 |
+| 2.69B | 14B | Cosine | -0.00466 | -0.02281 to +0.04436 |
+| 2.69B | 14B | Along | -0.02680 | -0.11434 to -0.00385 |
+| 2.69B | 14B | Perpendicular | +0.08907 | +0.02243 to +0.36290 |
+| 2.69B | 14B | Squared error | +0.06227 | +0.00678 to +0.27801 |
+| 2.69B | 8B | Projection | +0.03914 | +0.00763 to +0.07997 |
+| 2.69B | 8B | Cosine | +0.00010 | -0.01830 to +0.03968 |
+| 2.69B | 8B | Along | -0.03375 | -0.10227 to -0.00407 |
+| 2.69B | 8B | Perpendicular | +0.06870 | +0.02684 to +0.17378 |
+| 2.69B | 8B | Squared error | +0.03495 | +0.00577 to +0.11259 |
 
 ### Do opposite teaching signals push weights in opposite directions?
 
