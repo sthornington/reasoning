@@ -12853,6 +12853,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Calculation at quiet sites | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Prefixed pilot | logic | 48 | 14 | 1 | 2 | 8 | 0 | 10 |
 | 24 | Prefixed pilot | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Remeasured direction | logic | 48 | 16 | 0 | 2 | 8 | 0 | 15 |
+| 24 | Remeasured direction | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Transferred direction | logic | 48 | 17 | 0 | 3 | 6 | 0 | 12 |
+| 24 | Transferred direction | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
 | 24 | Gate for one | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 48 | 8 | 0 | 2 | 0 | 0 | 20 |
@@ -12901,6 +12905,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Calculation at quiet sites | riddle | 48 | 26 | 8 | 8 | 12 | 3 | 1 |
 | 768 | Prefixed pilot | logic | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | Prefixed pilot | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | Remeasured direction | logic | 48 | 15 | 2 | 3 | 3 | 0 | 5 |
+| 768 | Remeasured direction | riddle | 48 | 19 | 7 | 7 | 7 | 2 | 0 |
+| 768 | Transferred direction | logic | 48 | 15 | 2 | 4 | 3 | 0 | 7 |
+| 768 | Transferred direction | riddle | 48 | 2 | 0 | 0 | 0 | 0 | 5 |
 
 Kept and missed refer to that budget's teacher successes. Gains and losses compare the student with the four-projection recipient on those same successes.
 
@@ -12958,6 +12966,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Calculation at quiet sites | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Prefixed pilot | logic | 19 | 9 | 10 | 3 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Prefixed pilot | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Remeasured direction | logic | 19 | 11 | 8 | 4 | 5 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Remeasured direction | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Transferred direction | logic | 19 | 11 | 8 | 3 | 4 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Transferred direction | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 19 | 5 | 14 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
@@ -13004,6 +13016,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Calculation at quiet sites | riddle | 46 | 25 | 21 | 14 | 10 | 11 | 3 | 8 | 3 | 0 |
 | 768 | Prefixed pilot | logic | 46 | 0 | 46 | 0 | 12 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Prefixed pilot | riddle | 46 | 0 | 46 | 0 | 21 | 11 | 0 | 11 | 0 | 0 |
+| 768 | Remeasured direction | logic | 46 | 15 | 31 | 9 | 6 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Remeasured direction | riddle | 46 | 18 | 28 | 7 | 10 | 11 | 2 | 9 | 2 | 0 |
+| 768 | Transferred direction | logic | 46 | 15 | 31 | 9 | 6 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Transferred direction | riddle | 46 | 1 | 45 | 0 | 20 | 11 | 0 | 11 | 0 | 0 |
 
 ### Does each rule edit outperform its controls on the same teacher successes?
 
@@ -13029,6 +13045,16 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Verified calculation | Prefixed pilot | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Verified calculation | Balanced names | logic | 5 | 2 | 0 | 0 | 0 | 0 | – |
 | 24 | Verified calculation | Balanced names | riddle | 0 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Remeasured direction | Four fitted projections | logic | 4 | 5 | 0 | 0 | 0 | 0 | – |
+| 24 | Remeasured direction | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Remeasured direction | Verified calculation | logic | 3 | 3 | 0 | 0 | 0 | 0 | – |
+| 24 | Remeasured direction | Verified calculation | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Remeasured direction | Transferred direction | logic | 1 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Remeasured direction | Transferred direction | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Transferred direction | Four fitted projections | logic | 3 | 4 | 0 | 0 | 0 | 0 | – |
+| 24 | Transferred direction | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Transferred direction | Verified calculation | logic | 2 | 2 | 0 | 0 | 0 | 0 | – |
+| 24 | Transferred direction | Verified calculation | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Gate for one | Four fitted projections | logic | 1 | 6 | 0 | 0 | 0 | 0 | – |
 | 24 | Gate for one | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Gate for one | Gate for three | logic | 4 | 2 | 0 | 0 | 0 | 0 | – |
@@ -13087,6 +13113,16 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Verified calculation | Calculation at quiet sites | riddle | 8 | 9 | 11 | 3 | 2 | 0 | 0.5000 |
 | 768 | Verified calculation | Prefixed pilot | logic | 16 | 0 | 10 | 0 | 0 | 0 | – |
 | 768 | Verified calculation | Prefixed pilot | riddle | 24 | 0 | 11 | 0 | 5 | 0 | 0.0625 |
+| 768 | Remeasured direction | Four fitted projections | logic | 9 | 6 | 10 | 0 | 0 | 0 | – |
+| 768 | Remeasured direction | Four fitted projections | riddle | 7 | 10 | 11 | 0 | 2 | 0 | 0.5000 |
+| 768 | Remeasured direction | Verified calculation | logic | 11 | 12 | 10 | 0 | 0 | 0 | – |
+| 768 | Remeasured direction | Verified calculation | riddle | 1 | 7 | 11 | 2 | 0 | 3 | 0.2500 |
+| 768 | Remeasured direction | Transferred direction | logic | 7 | 7 | 10 | 0 | 0 | 0 | – |
+| 768 | Remeasured direction | Transferred direction | riddle | 17 | 0 | 11 | 0 | 2 | 0 | 0.5000 |
+| 768 | Transferred direction | Four fitted projections | logic | 9 | 6 | 10 | 0 | 0 | 0 | – |
+| 768 | Transferred direction | Four fitted projections | riddle | 0 | 20 | 11 | 0 | 0 | 0 | – |
+| 768 | Transferred direction | Verified calculation | logic | 8 | 9 | 10 | 0 | 0 | 0 | – |
+| 768 | Transferred direction | Verified calculation | riddle | 0 | 23 | 11 | 0 | 0 | 5 | 0.0625 |
 | 768 | Rank four interaction | Four fitted projections | logic | 10 | 4 | 10 | 0 | 0 | 0 | – |
 | 768 | Rank four interaction | Four fitted projections | riddle | 7 | 10 | 11 | 0 | 2 | 0 | 0.5000 |
 | 768 | Rank four interaction | Selected sites | logic | 7 | 2 | 10 | 0 | 0 | 0 | – |
@@ -13137,6 +13173,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Empty calculation | 268 | 1.5 | 3,408.4 |
 | 24 | Calculation at quiet sites | 264 | 1.4 | 3,408.4 |
 | 24 | Prefixed pilot | 255 | 1.5 | 3,408.4 |
+| 24 | Remeasured direction | 234 | 1.4 | 3,408.4 |
+| 24 | Transferred direction | 238 | 1.4 | 3,408.4 |
 | 24 | Gate for one | 237 | 1.4 | 3,407.9 |
 | 24 | Gate for three | 241 | 1.4 | 3,407.9 |
 | 24 | Sum of gates | 233 | 1.4 | 3,407.9 |
@@ -13161,6 +13199,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Empty calculation | 353 | 2.0 | 3,408.4 |
 | 768 | Calculation at quiet sites | 2830 | 6.8 | 3,408.4 |
 | 768 | Prefixed pilot | 3015 | 6.9 | 3,408.4 |
+| 768 | Remeasured direction | 22632 | 91.1 | 3,408.4 |
+| 768 | Transferred direction | 2526 | 7.1 | 3,408.4 |
 
 ### Does changing the instruction change both answers correctly?
 
@@ -13222,6 +13262,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Calculation at quiet sites | riddle | 0 | 0 | 0 | 0 | 8 | 16 | 0 | 0 |
 | 24 | Prefixed pilot | logic | 1 | 0 | 8 | 2 | 7 | 6 | 0 | 5 |
 | 24 | Prefixed pilot | riddle | 0 | 0 | 0 | 0 | 1 | 23 | 0 | 0 |
+| 24 | Remeasured direction | logic | 0 | 1 | 13 | 3 | 5 | 2 | 0 | 4 |
+| 24 | Remeasured direction | riddle | 0 | 0 | 0 | 0 | 3 | 21 | 0 | 0 |
+| 24 | Transferred direction | logic | 0 | 0 | 12 | 3 | 7 | 2 | 0 | 4 |
+| 24 | Transferred direction | riddle | 0 | 0 | 0 | 0 | 8 | 16 | 0 | 1 |
 | 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
 | 24 | Gate for one | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 24 | Gate for three | logic | 0 | 1 | 7 | 0 | 2 | 14 | 0 | 0 |
@@ -13270,6 +13314,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Calculation at quiet sites | riddle | 8 | 0 | 1 | 1 | 0 | 14 | 0 | 1 |
 | 768 | Prefixed pilot | logic | 0 | 0 | 0 | 0 | 5 | 19 | 0 | 0 |
 | 768 | Prefixed pilot | riddle | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| 768 | Remeasured direction | logic | 2 | 0 | 5 | 0 | 5 | 10 | 2 | 0 |
+| 768 | Remeasured direction | riddle | 7 | 0 | 0 | 0 | 0 | 17 | 0 | 0 |
+| 768 | Transferred direction | logic | 2 | 2 | 4 | 2 | 5 | 9 | 0 | 1 |
+| 768 | Transferred direction | riddle | 0 | 0 | 1 | 0 | 5 | 18 | 0 | 0 |
 
 The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.
 
@@ -13313,6 +13361,10 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Calculation at quiet sites | riddle | 611 | 0 | – | 26/48 | – | – |
 | Prefixed pilot | logic | 2305 | 0 | – | 0/48 | – | – |
 | Prefixed pilot | riddle | 710 | 0 | – | 0/48 | – | – |
+| Remeasured direction | logic | 21984 | 0 | – | 5/27 | 10/20 | 0/1 |
+| Remeasured direction | riddle | 648 | 0 | – | 19/48 | – | – |
+| Transferred direction | logic | 1899 | 0 | – | 15/48 | – | – |
+| Transferred direction | riddle | 627 | 0 | – | 2/48 | – | – |
 
 ### Can a direct answer recover what the teacher solved with deliberation?
 
@@ -13430,6 +13482,14 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Prefixed pilot | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Prefixed pilot | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
 | Prefixed pilot | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Remeasured direction | logic | Answers | 46 | 15 | 31 | 1 | 10 | 28 | 5 | 1 | 3 |
+| Remeasured direction | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Remeasured direction | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Remeasured direction | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Transferred direction | logic | Answers | 46 | 16 | 30 | 1 | 10 | 28 | 6 | 2 | 3 |
+| Transferred direction | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Transferred direction | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Transferred direction | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 | Gate for one | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 6 | 1 |
 | Gate for one | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Gate for one | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
@@ -13474,6 +13534,8 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Empty calculation | Four fitted projections | 26 | 16 | 23 | -7 | 10 | 12 | -19 to +4 |
 | Calculation at quiet sites | Four fitted projections | 44 | 28 | 17 | 11 | 11 | 7 | -4 to +27 |
 | Prefixed pilot | Four fitted projections | 0 | 0 | 33 | -33 | 0 | 19 | -41 to -25 |
+| Remeasured direction | Four fitted projections | 33 | 16 | 16 | 0 | 7 | 8 | -12 to +12 |
+| Transferred direction | Four fitted projections | 16 | 9 | 26 | -17 | 5 | 13 | -26 to -8 |
 | Quiet sites | Selected sites | 23 | 9 | 15 | -6 | 5 | 8 | -19 to +6 |
 | Reversed teaching | Selected sites | 20 | 9 | 18 | -9 | 6 | 9 | -22 to +3 |
 | Rank four interaction | Selected sites | 36 | 11 | 4 | 7 | 9 | 3 | +0 to +14 |
@@ -13489,6 +13551,10 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Empty calculation | Selected sites | 26 | 16 | 19 | -3 | 7 | 8 | -16 to +9 |
 | Calculation at quiet sites | Selected sites | 44 | 30 | 15 | 15 | 12 | 6 | -1 to +31 |
 | Prefixed pilot | Selected sites | 0 | 0 | 29 | -29 | 0 | 15 | -42 to -17 |
+| Remeasured direction | Selected sites | 33 | 18 | 14 | 4 | 8 | 8 | -9 to +17 |
+| Transferred direction | Selected sites | 16 | 11 | 24 | -13 | 7 | 9 | -29 to +2 |
+| Remeasured direction | Verified calculation | 33 | 12 | 19 | -7 | 3 | 12 | -18 to +5 |
+| Transferred direction | Verified calculation | 16 | 8 | 32 | -24 | 2 | 13 | -38 to -10 |
 | Activation fit | Mean response | 34 | 13 | 16 | -3 | 6 | 7 | -16 to +10 |
 
 ### Did the student generate the correct calculation on its own?
@@ -13511,6 +13577,69 @@ The prefixed pilot mistakenly learned the literal text `Response:` after closing
 | Calculation at quiet sites | riddle | 48 | 0 | 0 | 18 | 0 | 30 | 26 | 0 | 0 | 26 |
 | Prefixed pilot | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 48 | 14 | 0 |
 | Prefixed pilot | riddle | 48 | 0 | 0 | 23 | 0 | 25 | 0 | 48 | 24 | 0 |
+| Remeasured direction | logic | 48 | 21 | 0 | 27 | 0 | 0 | 0 | 0 | 0 | 15 |
+| Remeasured direction | riddle | 48 | 0 | 0 | 31 | 0 | 17 | 16 | 0 | 0 | 19 |
+| Transferred direction | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 15 |
+| Transferred direction | riddle | 48 | 0 | 0 | 46 | 0 | 2 | 2 | 0 | 0 | 2 |
+
+### Can search directions transfer between adapters?
+
+The [direction comparison](ACTIVATIONS.md#can-the-same-direction-restore-searches-after-calculation-training) starts with the Verified calculation adapter. Transferred recovers the omitted direction from the earlier Whole command file at each layer and projects it into the new adapter’s output space. Remeasured uses complete command and reading likelihoods from the original calibration catalog. Each reflection preserves the amount of weight removed before rounding. All files use the same 2.69B student.
+
+| File | Rank | Added parameters | Added bytes |
+|---|---:|---:|---:|
+| Verified calculation | 8 | 294,912 | 590,560 |
+| Remeasured direction | 7 | 258,048 | 516,832 |
+| Transferred direction | 7 | 258,048 | 516,832 |
+| Remeasured reflection | 7 | 258,048 | 516,832 |
+| Transferred reflection | 7 | 258,048 | 516,832 |
+
+Shared is the squared length of the original unit vector inside the calculation adapter’s output space. Alignment is the absolute cosine of the transferred and remeasured directions after projection. The final four columns report squared weight change relative to the squared calculation update after rounding.
+
+| Layer | Shared | Alignment | Remeasured | Transferred | Remeasured reflection | Transferred reflection |
+|---|---:|---:|---:|---:|---:|---:|
+| 4 | 4.50% | 0.4298 | 21.1396% | 29.0294% | 21.1397% | 29.0296% |
+| 7 | 3.04% | 0.2345 | 57.1178% | 25.6299% | 57.1177% | 25.6301% |
+| 17 | 5.52% | 0.7310 | 61.5670% | 41.6008% | 61.5672% | 41.6009% |
+| 25 | 22.95% | 0.7393 | 38.9043% | 36.6585% | 38.9042% | 36.6584% |
+
+The first two changes are predicted mean log probability gains per token for the complete responses on calibration pairs. The last two are observed first-token web margin changes on independent pairs, replacing one layer at a time. A positive margin change favors a web start even if a direct answer would be correct. These measures have different units.
+
+| Layer | File | Predicted command | Predicted reading | Missing margin | Supplied margin |
+|---|---|---:|---:|---:|---:|
+| 4 | Remeasured direction | +0.0986 | -0.0006 | +0.2552 | +0.4844 |
+| 4 | Transferred direction | +0.0023 | +0.0004 | -0.0833 | +0.0156 |
+| 4 | Remeasured reflection | +0.0043 | +0.0034 | -0.1302 | -0.2083 |
+| 4 | Transferred reflection | +0.0147 | -0.0044 | -0.0417 | +0.0443 |
+| 7 | Remeasured direction | +0.2532 | +0.0423 | +0.1875 | -0.7604 |
+| 7 | Transferred direction | +0.0198 | +0.0102 | +0.1172 | -0.2109 |
+| 7 | Remeasured reflection | +0.0958 | +0.0438 | +0.1771 | -1.2630 |
+| 7 | Transferred reflection | +0.0746 | +0.0135 | -0.3594 | +0.0547 |
+| 17 | Remeasured direction | +0.3264 | +0.0141 | +0.2266 | +0.0026 |
+| 17 | Transferred direction | +0.1688 | +0.0099 | -0.0417 | -0.1406 |
+| 17 | Remeasured reflection | -0.0983 | +0.0029 | +0.4479 | +0.8229 |
+| 17 | Transferred reflection | +0.0642 | +0.0004 | +0.6875 | +0.6276 |
+| 25 | Remeasured direction | +0.1798 | +0.0064 | +0.1068 | +0.0521 |
+| 25 | Transferred direction | +0.1010 | -0.0011 | +1.0755 | +0.9792 |
+| 25 | Remeasured reflection | -0.0871 | -0.0005 | -0.2344 | -0.2135 |
+| 25 | Transferred reflection | +0.0040 | +0.0047 | -0.8281 | -0.7161 |
+
+With all four layers edited, starts count first-token choices among 24 cases per condition. Changes are relative to Verified calculation. Contrast subtracts the supplied shift from the missing shift. The 95% interval resamples twelve independent catalog topics. [Search results](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) require complete correct tool use.
+
+| Catalog | File | Starts missing | Starts supplied | Missing shift | Supplied shift | Contrast | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---|
+| Selection | 2.69B recipient | 9 | 0 | +0.755 | -0.315 | +1.070 | – |
+| Selection | Verified calculation | 2 | 0 | +0.000 | +0.000 | +0.000 | – |
+| Selection | Remeasured direction | 10 | 0 | +0.839 | +0.083 | +0.755 | – |
+| Selection | Transferred direction | 12 | 0 | +0.990 | +1.172 | -0.182 | – |
+| Selection | Remeasured reflection | 1 | 0 | +0.031 | -1.315 | +1.346 | – |
+| Selection | Transferred reflection | 0 | 0 | -1.104 | -0.266 | -0.839 | – |
+| Independent | 2.69B recipient | 16 | 0 | +0.156 | -0.047 | +0.203 | -0.242 to +0.656 |
+| Independent | Verified calculation | 10 | 0 | +0.000 | +0.000 | +0.000 | – |
+| Independent | Remeasured direction | 20 | 0 | +0.177 | -0.276 | +0.453 | +0.156 to +0.755 |
+| Independent | Transferred direction | 24 | 0 | +1.250 | +0.677 | +0.573 | +0.336 to +0.810 |
+| Independent | Remeasured reflection | 17 | 0 | +0.109 | -0.583 | +0.693 | +0.315 to +1.047 |
+| Independent | Transferred reflection | 1 | 0 | -0.674 | -0.089 | -0.586 | -0.711 to -0.456 |
 
 ### Does the answer follow the requested rule or a shortcut?
 
@@ -13782,6 +13911,18 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | First | Prefixed pilot | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Prefixed pilot | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Prefixed pilot | Reading | 13 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Remeasured direction | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Remeasured direction | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Remeasured direction | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Transferred direction | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Transferred direction | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Transferred direction | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Remeasured reflection | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Remeasured reflection | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Remeasured reflection | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Transferred reflection | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Transferred reflection | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Transferred reflection | Reading | 16 | 18 | 11 | 10 | 8 | 0 | 1 | 1 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -13875,6 +14016,18 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | Independent | Prefixed pilot | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
 | 24 | Independent | Prefixed pilot | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
 | 24 | Independent | Prefixed pilot | Reading | 19 | 15 | 15 | 14 | 1 | 0 | 1 | 1 |
+| 24 | Independent | Remeasured direction | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Remeasured direction | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Remeasured direction | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Transferred direction | Search | 6 | 20 | 10 | 5 | 15 | 0 | 5 | 8 |
+| 24 | Independent | Transferred direction | Search pairs | 1 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Transferred direction | Reading | 17 | 15 | 15 | 11 | 4 | 0 | 4 | 4 |
+| 24 | Independent | Remeasured reflection | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Remeasured reflection | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Remeasured reflection | Reading | 15 | 15 | 15 | 12 | 3 | 0 | 3 | 3 |
+| 24 | Independent | Transferred reflection | Search | 0 | 20 | 10 | 0 | 20 | 0 | 10 | 13 |
+| 24 | Independent | Transferred reflection | Search pairs | 0 | 5 | 3 | 0 | 5 | 0 | 3 | 3 |
+| 24 | Independent | Transferred reflection | Reading | 18 | 15 | 15 | 11 | 4 | 0 | 4 | 4 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -13922,6 +14075,10 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Empty calculation | 6 | 4 | 18 | 0 | 0 | 0 |
 | Calculation at quiet sites | 0 | 0 | 0 | 24 | 0 | 0 |
 | Prefixed pilot | 0 | 0 | 0 | 24 | 0 | 0 |
+| Remeasured direction | 0 | 0 | 6 | 18 | 0 | 0 |
+| Transferred direction | 9 | 7 | 0 | 15 | 0 | 0 |
+| Remeasured reflection | 0 | 0 | 9 | 15 | 0 | 0 |
+| Transferred reflection | 0 | 0 | 23 | 1 | 0 | 0 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
 | Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
@@ -14493,6 +14650,8 @@ The first four errors average squared deletion error across layers relative to t
 | 6,144 | Joint | 6632 | 0.9490 | 1.0160 | 1.0129 | 1.0116 | 1.2946 | 1.3015 |
 | 6,144 | Paired | 6656 | 1.0091 | 0.6687 | 0.7120 | 0.5790 | 1.2174 | 1.2302 |
 | 6,144 | Rotated | 6656 | 1.0080 | 0.7067 | 0.8833 | 0.5766 | 1.2462 | 1.2653 |
+| 6,144 | Decision | 6656 | 1.0043 | 0.7743 | 0.9304 | 0.8820 | 1.2103 | 1.2171 |
+| 6,144 | Earlier | 6656 | 0.9976 | 1.0056 | 1.0013 | 1.0251 | 1.2604 | 1.2947 |
 
 A win means smaller packed premise error for Paired. Intervals resample pairs within each skill and difficulty. See the separate tests of [reasoning and games](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) and [tool use](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) for behavioral outcomes.
 
@@ -14514,6 +14673,11 @@ This comparison counts wins for Decision. Earlier is the primary timing control.
 | 4,864 | Paired | 23 | +4.27% | +1.61% to +7.31% |
 | 4,864 | Rotated | 21 | +3.10% | +0.61% to +5.70% |
 | 4,864 | Earlier | 28 | +12.03% | +8.62% to +15.45% |
+| 6,144 | Individual | 28 | +10.81% | +8.69% to +13.07% |
+| 6,144 | Joint | 24 | +6.49% | +4.33% to +8.71% |
+| 6,144 | Paired | 15 | +1.07% | -0.53% to +2.53% |
+| 6,144 | Rotated | 22 | +3.81% | +1.66% to +5.90% |
+| 6,144 | Earlier | 19 | +5.99% | +4.28% to +7.53% |
 
 ### Did complete teacher replies identify which layers to narrow?
 

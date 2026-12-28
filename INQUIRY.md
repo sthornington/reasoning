@@ -392,7 +392,9 @@ On 32 separate pairs we measured how faithfully each packed file preserved the i
 | Matched differences | 23 | 4.27% | +1.61% to +7.31% |
 | Mismatched differences | 21 | 3.10% | +0.61% to +5.70% |
 
-**The predicted reasoning gain failed to appear on Fresh.** The final 16 tokens can supply information unavailable at the earlier position. Protecting that later state lowered internal error but retained fewer of the 120B teacher’s successes. It gained two teacher pairs and lost five compared with the earlier positions. The exploratory interval for the net change ranges from −8 to +2 pairs. All five lost pairs received complete replies on both sides. The failures cannot be explained by missing final answers.
+We repeated this comparison at 2.69B. Protecting the decision positions reduced internal error by 5.99% against the earlier positions, with a 95% interval of +4.28% to +7.53%. Only 19 of the 32 individual pairs improved. Against the paired selection using differences between activations, the reduction was 1.07% with an interval of −0.53% to +2.53%. These measurements concern the packed weights on the internal test.
+
+**The predicted reasoning gain failed to appear on Fresh at 2.39B.** The final 16 tokens can supply information unavailable at the earlier position. Protecting that later state lowered internal error but retained fewer of the 120B teacher’s successes. It gained two teacher pairs and lost five compared with the earlier positions. The exploratory interval for the net change ranges from −8 to +2 pairs. All five lost pairs received complete replies on both sides. The failures cannot be explained by missing final answers.
 
 | 2.39B file | Teacher pairs kept /48 | Games won /12 | Short searches /192 | Reading /48 | Batched reasoning and games in seconds |
 |---|---:|---:|---:|---:|---:|
@@ -847,6 +849,37 @@ The two edits shared a more specific behavior. At the quieter layers the student
 | Correct calculations at quiet layers | 0 | 1 | 0 |
 | Scrambled calculations | 0 | 25 | 23 |
 | Answer only, closing work immediately | 4 | 27 | 25 |
+
+### Did a search direction transfer to calculation training?
+
+**One effect transferred across two adapters on the same student.** On an independent catalog the [transferred direction](reports/cognition.md#can-search-directions-transfer-between-adapters) increased predicted web starts from 10 to 24 of 24. Removing the same amount of weight along a reflected direction gave one start. These probes check the first token with a measurement missing. With the measurement supplied, every file gave zero starts.
+
+We recovered the direction removed in the earlier whole-command edit, then projected it into the space of possible outputs of the calculation adapter. Each new adapter keeps seven of eight directions in four layers. It adds 258,048 parameters in 516,832 bytes to the same base file, saving 73,728 bytes of adapter storage. We froze these files before checking the independent catalog.
+
+| Edit | Starts on calibration /24 | Starts on independent /24 | Independent change in preference, missing | Same change, supplied |
+|---|---:|---:|---:|---:|
+| Calculation parent | 2 | 10 | 0 | 0 |
+| Transferred direction | 12 | 24 | +1.250 | +0.677 |
+| Its reflection | 0 | 1 | −0.674 | −0.089 |
+| Newly measured direction | 10 | 20 | +0.177 | −0.276 |
+| Its reflection | 1 | 17 | +0.109 | −0.583 |
+
+Layer 25 retained 22.95% of the old direction’s squared length, compared with 3.04% to 5.52% in the other layers. Editing only layer 25 raised the web margin by 1.076 with missing evidence and 0.979 with supplied evidence. This raises the possibility of a general bias toward making calls. In the calibration catalog, the four-layer edit raised the margin more when evidence was supplied. The [deployment results](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) require the right arguments, a minimal sequence of calls and the correct final answer.
+
+**Only the transferred direction recovered any complete searches.** Its six successes spanned five topics, all with the correct exhibit card supplied and the measurement missing. Five were also teacher successes. It lost eight of the 13 searches the unadapted recipient had solved, gaining one different search. In five topic groups the transferred file beat its reflection and in none did it lose. The two-sided exact sign probability across these five differing topics is 0.0625. We have no evidence here of recovery on a second catalog.
+
+| Deployment | Valid web calls /24 | Right month /24 | Searches /192 | Teacher searches kept /47 | Teacher reading kept /33 |
+|---|---:|---:|---:|---:|---:|
+| 2.69B recipient | 19 | 17 | 13 | 10 | 26 |
+| Calculation parent | 0 | 0 | 0 | 0 | 18 |
+| Transferred direction | 9 | 7 | 6 | 5 | 22 |
+| Its reflection | 0 | 0 | 0 | 0 | 21 |
+| Newly measured direction | 0 | 0 | 0 | 0 | 26 |
+| Its reflection | 0 | 0 | 0 | 0 | 23 |
+
+All four edits used 24 tokens per reply on both catalogs. The first two columns cover only the 24 independent cases with the right card and no measurement. The newly measured direction also [lost three complete letter families](reports/cognition.md#how-sensitive-are-the-gains-to-which-puzzles-we-sampled). On the 768-token panel it gained 12 teacher answers and lost 19 relative to the calculation parent. It retained 33 of 92. The net change has an exploratory interval of −18 to +5. Generation rose from 2,838 tokens in 6.8 seconds to 22,632 in 91.1 seconds across 96 questions.
+
+**The transfer cost 24 teacher puzzle answers on balance.** At 768 tokens the transferred edit kept 16 of 92, gaining eight and losing 32 relative to the calculation parent. The exploratory 95% interval runs from 38 fewer to ten fewer. It lost all five complete letter families. [Exact letter calculations](reports/cognition.md#did-the-student-generate-the-correct-calculation-on-its-own) fell from 25 to two of 48. It finished all 96 replies, using 2,526 tokens in 7.1 seconds. The next [input projection test](ACTIVATIONS.md#can-we-keep-the-calculation-update-away-from-tool-inputs) asks whether we can protect the original tool behavior without deleting the same output direction across all contexts.
 
 ### Did any weight edit recover complete rule families in direct mode?
 
