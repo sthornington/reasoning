@@ -84,7 +84,7 @@ def calls(independent, labels=LABELS):
             continue
         scores, data = g.checked_run(k, "direct")
         trial = independent[tag]
-        if tag in p.r.PROTECT:
+        if tag in p.r.ALL:
             trial = trial["all"]
         values = outcomes(g.panel(), data["rows"], trial["start"])
         if values[-1] != sum(c == "card" for _, c, _ in scores["first"]):

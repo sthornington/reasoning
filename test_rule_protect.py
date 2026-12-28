@@ -48,6 +48,12 @@ class Protection(unittest.TestCase):
         ):
             results = list(report.calls({"base": {"start": [True] + [False] * 47}}))
             self.assertEqual(results, ["| Base | 1 | 1 | 1 | 0 | 1 | 0 |"])
+            for k in (*p.r.PROTECT, *p.r.MATCH):
+                scores_for_edit = {k: {"all": {"start": [True] + [False] * 47}}}
+                self.assertEqual(
+                    list(report.calls(scores_for_edit, {k: "Edit"})),
+                    ["| Edit | 1 | 1 | 1 | 0 | 1 | 0 |"],
+                )
             scores["first"].clear()
             with self.assertRaises(ValueError):
                 list(report.calls({"base": {"start": [True] + [False] * 47}}))
