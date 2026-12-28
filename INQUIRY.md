@@ -21,11 +21,24 @@ The sequential repair produced 39 correct individual answers out of 256 at both 
 | 3B | 3 | 0 | 3 | 0 | 31 of 39 |
 | 8B | 4 | 0 | 1 | 0 | 34 of 39 |
 
+**The 14B result was better on one set.** The original 13.51B text model solved 16 of 128 pairs. Removing a quarter of every feed-forward layer reduced it to 10.99B and four pairs. Fitting on intact inputs brought that to eleven. Only six of those eleven were original successes. Two had survived the cut. The repair recovered three grid pairs and one evidence pair, all on set 1. On set 2 it recovered none of the four original successes. The repaired model also lost two pairs solved by the cut, both of which the original had missed.
+
+| 14B source | Original /64 | Cut | Intact-input fit | Original pairs kept by fit | Recovered after cut | New successes beyond both |
+|---|---:|---:|---:|---:|---:|---:|
+| Set 1 | 12 | 3 | 9 | 6 | 4 | 3 |
+| Set 2 | 4 | 1 | 2 | 0 | 0 | 2 |
+
+**The 120B reference sets a separate bar.** With 24 direct tokens it solved 30 of the same 128 pairs. The [per-skill breakdown](reports/cognition.md#does-the-projection-repair-transfer-to-separate-students) shows 20 grid, five ordering and five supplied-evidence pairs. It solved no balance pairs under this limit. The 14B original kept ten of those 30. The cut kept three. Fitting on intact inputs kept five, gaining three and losing one against the cut. That leaves 25 teacher successes missing. None of the 3B repairs kept a teacher pair. The 8B sequential repair kept one. The [longer test](ACTIVATIONS.md#what-changes-with-a-longer-reasoning-budget) uses a balanced subset to check how much the short limit matters.
+
+**One prediction failed on all six comparisons.** We expected fitting on the sequentially repaired inputs to preserve changes in the final hidden state better. Fitting on intact inputs had lower aggregate error on both sets at all three sizes. Compared with the unmodified 14B cut, it reduced that error on 111 of 128 pairs. The advantage in internal reconstruction is consistent across the checkpoints. The recovery of complete answers is still inconsistent. These are BF16 comparisons in memory and use related checkpoints.
+
 **One channel ranking does repeat under a narrower test.** We [ranked channels independently](reports/cognition.md#does-the-pair-average-fit-transfer-to-distinct-checkpoints) using activation energy multiplied by the squared length of the channel’s output weights. At a fixed three-quarter width, the ranked cuts beat a random cut on pairs with a calculation supplied. Both first differing answer tokens had to be right. At 3B, 8B and 14B the scores were 9, 13 and 15 of 32 against 0, 1 and 4. On a separate panel without supplied work, the ranked cuts scored 0, 0 and 3 of 64 against 0, 3 and 1. We are [crossing the calculation with the question](ACTIVATIONS.md#does-the-ranked-cut-follow-the-question-or-the-supplied-calculation) to test full answers under matched conditions.
 
 **The standalone 2.08B file also failed with more time.** It solved zero of the 95 reasoning pairs the teacher solved, won zero of 24 games, and completed zero of 120 independent searches and zero of 24 reading controls with 768 tokens. The reference completed 117 searches and 24 reading controls. This [physical cut](reports/cognition.md#can-choosing-removals-on-the-current-residual-preserve-more-reasoning) came from the locally trained student. It is a different experiment from the in-memory refits above.
 
 **Reversing an edit exposed a trade-off.** In the [14B-guided 2.69B file](reports/cognition.md#can-reversing-the-late-exchange-restore-reading-without-giving-up-searches), restoring the original layer 25 group reduced web openings from 80 of 120 to zero. Reading rose from four of 24 to six. Successful searches fell from eight to zero. The group affects the tendency to search. We still need a way to preserve the decision about when to search.
+
+That trade-off repeated with 8B guidance. Reversing the layer 25 exchange lowered web openings from 118 to 39. Reading went from one to eight and completed searches fell from eight to two. The earlier layer 7 reversal left 102 openings, one reading success and five completed searches. The [conditional scale test](ACTIVATIONS.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) aims to change the search decision differently for sufficient and conflicting evidence.
 
 **A prediction about where compression breaks a decision held twice.** We [traced six saved checkpoints](INQUIRY.md#which-step-introduced-the-copying-error) on two versions of the same retrieval problem. The organized model chose the right month in 24 of 24 distracted cases twice. The physical cut reduced that to 12 and two. All 34 lost choices picked the precise distractor token. The same layer became much more sensitive to the distraction after cutting. This result helps locate the damage in one student.
 

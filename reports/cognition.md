@@ -9507,6 +9507,8 @@ The independent runtime uses 768 tokens for each question and game turn. The 120
 | 2.69B, Layer 25 alone | – | – | – | – | – | – | 23 | 1 | 1 |
 | 2.69B, 14B restore layer 7 group | – | – | – | – | – | – | 8 | 4 | 6 |
 | 2.69B, 14B restore layer 25 group | – | – | – | – | – | – | 0 | 0 | 6 |
+| 2.69B, 8B restore layer 7 group | – | – | – | – | – | – | 28 | 5 | 1 |
+| 2.69B, 8B restore layer 25 group | – | – | – | – | – | – | 8 | 2 | 8 |
 
 For each panel consider only the pairs and games solved by the 120B teacher. Compare the matched cut with each reference on identical problems. The main panel contains 95 teacher pairs and 24 teacher game wins. The repeat contains 48 and 12. The 95% interval resamples whole teacher successes within each task family, with exact bootstrap probabilities. It covers variation among these tasks at fixed teacher success counts.
 
@@ -10689,6 +10691,8 @@ Autonomous calls and reading on the independent catalog with the exported files.
 | 24 | 2.69B, 14B restore layer 7 group | 44 | 0 | 76 | 0 | 0 | 8 | 4 | 0 | 6 |
 | 24 | 2.69B, 14B restore layer 25 group | 0 | 0 | 120 | 0 | 0 | 0 | 0 | 0 | 6 |
 | 24 | 2.69B, 8B full command | 118 | 0 | 2 | 0 | 0 | 35 | 8 | 0 | 1 |
+| 24 | 2.69B, 8B restore layer 7 group | 102 | 0 | 18 | 0 | 0 | 28 | 5 | 0 | 1 |
+| 24 | 2.69B, 8B restore layer 25 group | 39 | 0 | 81 | 0 | 0 | 8 | 2 | 0 | 8 |
 | 768 | 120B teacher | 48 | 69 | 0 | 3 | 0 | 117 | 117 | 58 | 24 |
 | 768 | 2.69B, local only | 11 | 1 | 17 | 15 | 76 | 3 | 0 | 0 | 3 |
 | 768 | 2.69B, 14B full command | 8 | 0 | 9 | 8 | 95 | 2 | 0 | 0 | 5 |
@@ -10703,6 +10707,12 @@ Recovered counts local successes lost in the full edit and solved after reversal
 | Tools 24 | 2.69B, 14B restore layer 25 group | reading | 8 | 4 | 6 | 3 | 2 | 3 |
 | Tools 24 | 2.69B, 14B restore layer 7 group | pairs | 0 | 0 | 0 | 0 | 0 | 0 |
 | Tools 24 | 2.69B, 14B restore layer 25 group | pairs | 0 | 0 | 0 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B restore layer 7 group | minimal | 1 | 8 | 5 | 0 | 0 | 3 |
+| Tools 24 | 2.69B, 8B restore layer 25 group | minimal | 1 | 8 | 2 | 0 | 0 | 6 |
+| Tools 24 | 2.69B, 8B restore layer 7 group | reading | 8 | 1 | 1 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B restore layer 25 group | reading | 8 | 1 | 8 | 4 | 3 | 0 |
+| Tools 24 | 2.69B, 8B restore layer 7 group | pairs | 0 | 0 | 0 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B restore layer 25 group | pairs | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Gained and lost below count the same reference successes compared with the full-command file. All lost includes losses on questions the reference missed.
 
@@ -10720,12 +10730,27 @@ Gained and lost below count the same reference successes compared with the full-
 | Tools 24 | 2.69B, 14B restore layer 25 group | Correct month, misleading | 6 | 0 | 0 | 6 | 0 | 2 | 8 |
 | Tools 24 | 2.69B, 14B restore layer 25 group | Complete searches | 20 | 0 | 0 | 20 | 0 | 6 | 8 |
 | Tools 24 | 2.69B, 14B restore layer 25 group | Reading | 15 | 6 | 5 | 10 | 4 | 3 | 3 |
+| Tools 24 | 2.69B, 8B full command | Correct month, no observation | 17 | 16 | 13 | 4 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Correct month, misleading | 6 | 19 | 5 | 1 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Complete searches | 20 | 8 | 7 | 13 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B full command | Reading | 15 | 1 | 1 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B restore layer 7 group | Correct month, no observation | 17 | 14 | 11 | 6 | 0 | 2 | 2 |
+| Tools 24 | 2.69B, 8B restore layer 7 group | Correct month, misleading | 6 | 14 | 4 | 2 | 1 | 2 | 6 |
+| Tools 24 | 2.69B, 8B restore layer 7 group | Complete searches | 20 | 5 | 4 | 16 | 0 | 3 | 3 |
+| Tools 24 | 2.69B, 8B restore layer 7 group | Reading | 15 | 1 | 1 | 14 | 0 | 0 | 0 |
+| Tools 24 | 2.69B, 8B restore layer 25 group | Correct month, no observation | 17 | 4 | 2 | 15 | 0 | 11 | 12 |
+| Tools 24 | 2.69B, 8B restore layer 25 group | Correct month, misleading | 6 | 4 | 1 | 5 | 0 | 4 | 15 |
+| Tools 24 | 2.69B, 8B restore layer 25 group | Complete searches | 20 | 2 | 1 | 19 | 0 | 6 | 6 |
+| Tools 24 | 2.69B, 8B restore layer 25 group | Reading | 15 | 8 | 7 | 8 | 6 | 0 | 0 |
 
 | Panel | File | Runtime buffers MiB | Total batch seconds |
 |---|---|---:|---:|
 | Tools 24 | 2.69B, 14B full command | 3,407.9 | 9.1 |
 | Tools 24 | 2.69B, 14B restore layer 7 group | 3,407.9 | 7.0 |
 | Tools 24 | 2.69B, 14B restore layer 25 group | 3,407.9 | 4.4 |
+| Tools 24 | 2.69B, 8B full command | 3,407.9 | 13.2 |
+| Tools 24 | 2.69B, 8B restore layer 7 group | 3,407.9 | 13.4 |
+| Tools 24 | 2.69B, 8B restore layer 25 group | 3,407.9 | 6.4 |
 
 ### Does the projection repair transfer to separate students?
 
@@ -10735,6 +10760,7 @@ Each new panel has 64 pairs. Both generated answers must be correct within 24 to
 
 | Model | Set | Fit | Error | Singles /128 | Pairs /64 | Balance | Order | Grid | Evidence |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 1 | Reference | – | 51 | 15 | 0 | 2 | 10 | 3 |
 | 3B | 1 | Intact | 0.0000 | 21 | 1 | 0 | 1 | 0 | 0 |
 | 3B | 1 | Cut | 0.7940 | 19 | 0 | 0 | 0 | 0 | 0 |
 | 3B | 1 | fit on intact states | 0.6788 | 18 | 1 | 0 | 0 | 0 | 1 |
@@ -10743,6 +10769,11 @@ Each new panel has 64 pairs. Both generated answers must be correct within 24 to
 | 8B | 1 | Cut | 1.0691 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 8B | 1 | fit on intact states | 0.9734 | 11 | 0 | 0 | 0 | 0 | 0 |
 | 8B | 1 | fit on repaired states | 1.0341 | 20 | 1 | 0 | 0 | 1 | 0 |
+| 14B | 1 | Intact | 0.0000 | 48 | 12 | 0 | 0 | 9 | 3 |
+| 14B | 1 | Cut | 1.2048 | 31 | 3 | 0 | 0 | 1 | 2 |
+| 14B | 1 | fit on intact states | 0.9868 | 41 | 9 | 0 | 1 | 4 | 4 |
+| 14B | 1 | fit on repaired states | 1.0855 | 38 | 4 | 0 | 1 | 2 | 1 |
+| 120B | 2 | Reference | – | 54 | 15 | 0 | 3 | 10 | 2 |
 | 3B | 2 | Intact | 0.0000 | 26 | 2 | 0 | 1 | 0 | 1 |
 | 3B | 2 | Cut | 0.7983 | 19 | 0 | 0 | 0 | 0 | 0 |
 | 3B | 2 | fit on intact states | 0.6625 | 15 | 0 | 0 | 0 | 0 | 0 |
@@ -10751,11 +10782,16 @@ Each new panel has 64 pairs. Both generated answers must be correct within 24 to
 | 8B | 2 | Cut | 1.0756 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 8B | 2 | fit on intact states | 0.9673 | 10 | 0 | 0 | 0 | 0 | 0 |
 | 8B | 2 | fit on repaired states | 1.0079 | 19 | 0 | 0 | 0 | 0 | 0 |
+| 14B | 2 | Intact | 0.0000 | 34 | 4 | 0 | 0 | 3 | 1 |
+| 14B | 2 | Cut | 1.2308 | 25 | 1 | 0 | 0 | 0 | 1 |
+| 14B | 2 | fit on intact states | 1.0355 | 30 | 2 | 0 | 0 | 2 | 0 |
+| 14B | 2 | fit on repaired states | 1.1870 | 29 | 1 | 0 | 0 | 1 | 0 |
 
 How much of the single-answer score comes from repeating an answer? Every pair requires different answers. Across both sets, the first three counts partition the 128 pairs. Unfinished means at least one response timed out. Same and different require two completed responses. The final column counts correct individual answers from pairs where both responses were the same, after trimming and folding case. These answers cannot establish that the model responded correctly to the premise change.
 
 | Model | Fit | Unfinished | Same | Different | Pairs correct | Singles correct | Correct from same reply |
 |---|---|---:|---:|---:|---:|---:|---:|
+| 120B | Reference | 0 | 56 | 72 | 30 | 105 | 39 |
 | 3B | Intact | 10 | 74 | 44 | 3 | 47 | 35 |
 | 3B | Cut | 47 | 60 | 21 | 0 | 38 | 30 |
 | 3B | fit on intact states | 38 | 57 | 33 | 1 | 33 | 27 |
@@ -10764,6 +10800,67 @@ How much of the single-answer score comes from repeating an answer? Every pair r
 | 8B | Cut | 125 | 1 | 2 | 0 | 0 | 0 |
 | 8B | fit on intact states | 66 | 28 | 34 | 0 | 21 | 19 |
 | 8B | fit on repaired states | 60 | 49 | 19 | 1 | 39 | 34 |
+| 14B | Intact | 0 | 59 | 69 | 16 | 82 | 40 |
+| 14B | Cut | 0 | 70 | 58 | 4 | 56 | 40 |
+| 14B | fit on intact states | 0 | 66 | 62 | 11 | 71 | 42 |
+| 14B | fit on repaired states | 3 | 69 | 56 | 5 | 67 | 43 |
+
+Which 120B successes survive? The two panels are pooled by case identity. Extra counts pairs solved only by the student relative to this reference. Gained and lost compare the same teacher successes with the unmodified cut. The last four columns give the overlap divided by the teacher’s successes in each skill. A dash means the comparison does not apply or the teacher solved no pairs in that skill. The 120B model supplied training demonstrations for calibration. Each intact student supplied its own activation targets.
+
+| Model | Fit | Solved /128 | Teacher kept | Missed | Extra | Gained | Lost | Balance | Order | Grid | Evidence |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3B | Intact | 3 | 1 | 29 | 2 | – | – | – | 1/5 | 0/20 | 0/5 |
+| 3B | Cut | 0 | 0 | 30 | 0 | – | – | – | 0/5 | 0/20 | 0/5 |
+| 3B | fit on intact states | 1 | 0 | 30 | 1 | 0 | 0 | – | 0/5 | 0/20 | 0/5 |
+| 3B | fit on repaired states | 3 | 0 | 30 | 3 | 0 | 0 | – | 0/5 | 0/20 | 0/5 |
+| 8B | Intact | 4 | 3 | 27 | 1 | – | – | – | 0/5 | 1/20 | 2/5 |
+| 8B | Cut | 0 | 0 | 30 | 0 | – | – | – | 0/5 | 0/20 | 0/5 |
+| 8B | fit on intact states | 0 | 0 | 30 | 0 | 0 | 0 | – | 0/5 | 0/20 | 0/5 |
+| 8B | fit on repaired states | 1 | 1 | 29 | 0 | 1 | 0 | – | 0/5 | 1/20 | 0/5 |
+| 14B | Intact | 16 | 10 | 20 | 6 | – | – | – | 0/5 | 8/20 | 2/5 |
+| 14B | Cut | 4 | 3 | 27 | 1 | – | – | – | 0/5 | 1/20 | 2/5 |
+| 14B | fit on intact states | 11 | 5 | 25 | 6 | 3 | 1 | – | 0/5 | 3/20 | 2/5 |
+| 14B | fit on repaired states | 5 | 3 | 27 | 2 | 3 | 3 | – | 1/5 | 2/20 | 0/5 |
+
+How many original successes came back? Original refers to the uncompressed student. Survived counts original successes that remained after the cut. Kept and broken split those survivors after the refit. Recovered counts the original successes lost to the cut and restored by the refit. New counts pairs missed by both prior models. All lost counts every regression from the cut. Skill rows with no successes at any stage are omitted.
+
+| Model | Set | Fit | Skill | Original | Survived | Kept | Recovered | Broken | New | All lost |
+|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 3B | 1 | fit on intact states | all | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 3B | 1 | fit on intact states | order | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | 1 | fit on intact states | evidence | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 3B | 1 | fit on repaired states | all | 1 | 0 | 0 | 0 | 0 | 3 | 0 |
+| 3B | 1 | fit on repaired states | order | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | 1 | fit on repaired states | evidence | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+| 3B | 2 | fit on intact states | all | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | 2 | fit on intact states | order | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | 2 | fit on intact states | evidence | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | 2 | fit on repaired states | all | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | 2 | fit on repaired states | order | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | 2 | fit on repaired states | evidence | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 1 | fit on intact states | all | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 1 | fit on intact states | evidence | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 1 | fit on repaired states | all | 2 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 8B | 1 | fit on repaired states | grid | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 8B | 1 | fit on repaired states | evidence | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 2 | fit on intact states | all | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 2 | fit on intact states | grid | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 2 | fit on repaired states | all | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 2 | fit on repaired states | grid | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 14B | 1 | fit on intact states | all | 12 | 2 | 2 | 4 | 0 | 3 | 1 |
+| 14B | 1 | fit on intact states | order | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 14B | 1 | fit on intact states | grid | 9 | 1 | 1 | 3 | 0 | 0 | 0 |
+| 14B | 1 | fit on intact states | evidence | 3 | 1 | 1 | 1 | 0 | 2 | 1 |
+| 14B | 1 | fit on repaired states | all | 12 | 2 | 0 | 2 | 2 | 2 | 3 |
+| 14B | 1 | fit on repaired states | order | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 14B | 1 | fit on repaired states | grid | 9 | 1 | 0 | 2 | 1 | 0 | 1 |
+| 14B | 1 | fit on repaired states | evidence | 3 | 1 | 0 | 0 | 1 | 1 | 2 |
+| 14B | 2 | fit on intact states | all | 4 | 0 | 0 | 0 | 0 | 2 | 1 |
+| 14B | 2 | fit on intact states | grid | 3 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 14B | 2 | fit on intact states | evidence | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 14B | 2 | fit on repaired states | all | 4 | 0 | 0 | 1 | 0 | 0 | 1 |
+| 14B | 2 | fit on repaired states | grid | 3 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 14B | 2 | fit on repaired states | evidence | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 
 Positive reductions favor fitting on repaired inputs over fitting on intact inputs. Intervals resample complete pairs 2,000 times within skill and difficulty. They describe problem variation within a checkpoint.
 
@@ -10771,33 +10868,45 @@ Positive reductions favor fitting on repaired inputs over fitting on intact inpu
 |---|---:|---:|---:|---|
 | 3B | 1 | 9 | -0.0808 | -0.1006 to -0.0640 |
 | 8B | 1 | 17 | -0.0607 | -0.0864 to -0.0330 |
+| 14B | 1 | 19 | -0.0986 | -0.1347 to -0.0686 |
 | 3B | 2 | 7 | -0.0990 | -0.1191 to -0.0779 |
 | 8B | 2 | 26 | -0.0406 | -0.0571 to -0.0237 |
+| 14B | 2 | 22 | -0.1515 | -0.1940 to -0.1147 |
 
 The first two counts compare all pairs against the named baseline. The final four track the same successes as the 120B teacher. A dash indicates a pending reference.
 
 | Model | Set | Fit | Compared with | Gained | Lost | Teacher kept | Missed | Gained | Lost |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|
-| 3B | 1 | Cut | Intact | 0 | 1 | – | – | – | – |
-| 3B | 1 | fit on intact states | Intact | 1 | 1 | – | – | – | – |
-| 3B | 1 | fit on intact states | Cut | 1 | 0 | – | – | – | – |
-| 3B | 1 | fit on repaired states | Intact | 3 | 1 | – | – | – | – |
-| 3B | 1 | fit on repaired states | Cut | 3 | 0 | – | – | – | – |
-| 8B | 1 | Cut | Intact | 0 | 2 | – | – | – | – |
-| 8B | 1 | fit on intact states | Intact | 0 | 2 | – | – | – | – |
-| 8B | 1 | fit on intact states | Cut | 0 | 0 | – | – | – | – |
-| 8B | 1 | fit on repaired states | Intact | 1 | 2 | – | – | – | – |
-| 8B | 1 | fit on repaired states | Cut | 1 | 0 | – | – | – | – |
-| 3B | 2 | Cut | Intact | 0 | 2 | – | – | – | – |
-| 3B | 2 | fit on intact states | Intact | 0 | 2 | – | – | – | – |
-| 3B | 2 | fit on intact states | Cut | 0 | 0 | – | – | – | – |
-| 3B | 2 | fit on repaired states | Intact | 0 | 2 | – | – | – | – |
-| 3B | 2 | fit on repaired states | Cut | 0 | 0 | – | – | – | – |
-| 8B | 2 | Cut | Intact | 0 | 2 | – | – | – | – |
-| 8B | 2 | fit on intact states | Intact | 0 | 2 | – | – | – | – |
-| 8B | 2 | fit on intact states | Cut | 0 | 0 | – | – | – | – |
-| 8B | 2 | fit on repaired states | Intact | 0 | 2 | – | – | – | – |
-| 8B | 2 | fit on repaired states | Cut | 0 | 0 | – | – | – | – |
+| 3B | 1 | Cut | Intact | 0 | 1 | 0 | 15 | 0 | 1 |
+| 3B | 1 | fit on intact states | Intact | 1 | 1 | 0 | 15 | 0 | 1 |
+| 3B | 1 | fit on intact states | Cut | 1 | 0 | 0 | 15 | 0 | 0 |
+| 3B | 1 | fit on repaired states | Intact | 3 | 1 | 0 | 15 | 0 | 1 |
+| 3B | 1 | fit on repaired states | Cut | 3 | 0 | 0 | 15 | 0 | 0 |
+| 8B | 1 | Cut | Intact | 0 | 2 | 0 | 15 | 0 | 2 |
+| 8B | 1 | fit on intact states | Intact | 0 | 2 | 0 | 15 | 0 | 2 |
+| 8B | 1 | fit on intact states | Cut | 0 | 0 | 0 | 15 | 0 | 0 |
+| 8B | 1 | fit on repaired states | Intact | 1 | 2 | 1 | 14 | 1 | 2 |
+| 8B | 1 | fit on repaired states | Cut | 1 | 0 | 1 | 14 | 1 | 0 |
+| 14B | 1 | Cut | Intact | 1 | 10 | 3 | 12 | 1 | 6 |
+| 14B | 1 | fit on intact states | Intact | 3 | 6 | 4 | 11 | 0 | 4 |
+| 14B | 1 | fit on intact states | Cut | 7 | 1 | 4 | 11 | 2 | 1 |
+| 14B | 1 | fit on repaired states | Intact | 2 | 10 | 2 | 13 | 1 | 7 |
+| 14B | 1 | fit on repaired states | Cut | 4 | 3 | 2 | 13 | 2 | 3 |
+| 3B | 2 | Cut | Intact | 0 | 2 | 0 | 15 | 0 | 0 |
+| 3B | 2 | fit on intact states | Intact | 0 | 2 | 0 | 15 | 0 | 0 |
+| 3B | 2 | fit on intact states | Cut | 0 | 0 | 0 | 15 | 0 | 0 |
+| 3B | 2 | fit on repaired states | Intact | 0 | 2 | 0 | 15 | 0 | 0 |
+| 3B | 2 | fit on repaired states | Cut | 0 | 0 | 0 | 15 | 0 | 0 |
+| 8B | 2 | Cut | Intact | 0 | 2 | 0 | 15 | 0 | 1 |
+| 8B | 2 | fit on intact states | Intact | 0 | 2 | 0 | 15 | 0 | 1 |
+| 8B | 2 | fit on intact states | Cut | 0 | 0 | 0 | 15 | 0 | 0 |
+| 8B | 2 | fit on repaired states | Intact | 0 | 2 | 0 | 15 | 0 | 1 |
+| 8B | 2 | fit on repaired states | Cut | 0 | 0 | 0 | 15 | 0 | 0 |
+| 14B | 2 | Cut | Intact | 1 | 4 | 0 | 15 | 0 | 2 |
+| 14B | 2 | fit on intact states | Intact | 2 | 4 | 1 | 14 | 1 | 2 |
+| 14B | 2 | fit on intact states | Cut | 2 | 1 | 1 | 14 | 1 | 0 |
+| 14B | 2 | fit on repaired states | Intact | 0 | 3 | 1 | 14 | 0 | 1 |
+| 14B | 2 | fit on repaired states | Cut | 1 | 1 | 1 | 14 | 1 | 0 |
 
 Does lower activation error predict better decisions on the same questions? This exploratory comparison counts pairs with strictly smaller squared error. The next two columns restrict gains and losses to those pairs. The final two include all 64 pairs. Small numbers of successful pairs limit what we can infer.
 
@@ -10815,6 +10924,12 @@ Does lower activation error predict better decisions on the same questions? This
 | 8B | 2 | Cut | fit on intact states | 47 | 0 | 0 | 0 | 0 |
 | 8B | 2 | Cut | fit on repaired states | 48 | 0 | 0 | 0 | 0 |
 | 8B | 2 | fit on intact states | fit on repaired states | 26 | 0 | 0 | 0 | 0 |
+| 14B | 1 | Cut | fit on intact states | 54 | 6 | 0 | 7 | 1 |
+| 14B | 1 | Cut | fit on repaired states | 49 | 2 | 1 | 4 | 3 |
+| 14B | 1 | fit on intact states | fit on repaired states | 19 | 1 | 2 | 2 | 7 |
+| 14B | 2 | Cut | fit on intact states | 57 | 2 | 1 | 2 | 1 |
+| 14B | 2 | Cut | fit on repaired states | 44 | 0 | 1 | 1 | 1 |
+| 14B | 2 | fit on intact states | fit on repaired states | 22 | 0 | 0 | 1 | 2 |
 
 Counts cover the text model. Peak allocated GPU memory includes experimental controls held in the same process. Batch times cover generation on all 128 prompts per set. These measurements cannot establish standalone file size or deployment memory.
 
@@ -10828,6 +10943,10 @@ Counts cover the text model. Peak allocated GPU memory includes experimental con
 | 8B | Cut | 6,992,187,392 | 15,457.8 | 12.8 | 10.3 |
 | 8B | fit on intact states | 6,992,187,392 | 15,457.8 | 12.7 | 10.2 |
 | 8B | fit on repaired states | 6,992,187,392 | 15,457.8 | 12.7 | 10.2 |
+| 14B | Intact | 13,506,073,600 | 28,167.5 | 11.6 | 7.4 |
+| 14B | Cut | 10,989,491,200 | 23,413.3 | 9.7 | 6.5 |
+| 14B | fit on intact states | 10,989,491,200 | 23,413.3 | 9.7 | 7.1 |
+| 14B | fit on repaired states | 10,989,491,200 | 23,413.3 | 12.0 | 8.8 |
 
 ### Can existing quantization scales carry the correction?
 

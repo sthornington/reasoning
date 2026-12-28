@@ -222,6 +222,7 @@ def order_followups(early_layouts, trimmed):
     import digit_unaided
     import display_trial as display
     import down_lora
+    import evidence_live
     import evidence_scales
     import function_order
     import gate_boundary
@@ -941,6 +942,7 @@ def order_followups(early_layouts, trimmed):
                                 yield from state_tools.jobs("direct", repair_files)
                                 for name in repair_files:
                                     yield independent.pop("independent-direct-" + name)
+                            yield from evidence_live.jobs("direct")
                             for width in (14, 24):
                                 yield from layer_reserve.jobs(
                                     projection_refit.keys(width)
@@ -952,6 +954,7 @@ def order_followups(early_layouts, trimmed):
                             yield from refit_work.jobs()
 
                             yield from refit_deliberation.jobs()
+                            yield from evidence_live.jobs("deliberating")
                             for g in preserve_search.ARMS:
                                 yield from layer_reserve.jobs(preserve_search.keys(g))
                             yield from layer_reserve.jobs(sites)

@@ -2346,3 +2346,11 @@ Predict a larger increase in the gap between conflicting and matching observatio
 Require byte identity outside the scale fields, verify all changed scales against the intended FP16 values and replay after removing the edit. Compare complete commands and unaided reasoning on separate fit and check panels. Report autonomous searches, paired decisions, reading, teacher losses, games and reasoning separately as the standalone jobs finish. The two guides share a recipient family and tool demonstrations. A selective first token alone is insufficient.
 
 Run `./torch-run evidence_scales.py 14B` and repeat with `8B` after the reversal tests.
+
+## Can the model complete both sides of the same evidence decision?
+
+Repeat the exact 48 new prompt strings from the [final projection experiment](ACTIVATIONS.md#can-a-final-projection-distinguish-conflicting-evidence-from-sufficient-evidence) in autonomous deployments. These are new names for existing catalog entries. A local mapping translates each name back to its original MCP card and replaces only its name on return. The observations are unchanged. Verify each card and observation against the source snapshot and verify that all first-turn prompts match the activation experiment. Record the subsequent actions and their source identifiers locally.
+
+The same 120B teacher and both guided files with all three edits receive the same two-call limit. Assess 24-token direct and 768-token reasoning modes separately. In each of 24 matched pairs, one prompt requires looking up the correct month and the other requires answering without a call. Count the same cases that pass both versions, then require both comparison directions as well. A complete answer includes a correct verdict, card and magnitude. Compare the same teacher successes lost to each deployment. These trials use existing measurements and cannot by themselves establish transfer to another research domain.
+
+Check the catalog using `.local/research-tools/bin/python evidence_live.py check`. Use `teacher` in place of `check` for the reference or the deployment name and `direct` or `deliberating` for a student.

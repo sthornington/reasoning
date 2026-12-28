@@ -136,6 +136,61 @@ def recovery_rows(data):
                     )
 
 
+def teacher_rows(data):
+    if "teacher" not in data:
+        return []
+
+    def pooled(arm):
+        return {
+            (i, j)
+            for i, (sample, cases) in enumerate(
+                zip(arm["answers"], t.panels(), strict=True)
+            )
+            for j in t.outcome(sample, cases)[1]
+        }
+
+    def breakdown(pairs):
+        return [
+            sum(t.panels()[i][2 * j].domain == name for i, j in pairs)
+            for name in t.tr.bal.s.lessons.KINDS
+        ]
+
+    ref = pooled(data["teacher"]["teacher"])
+    rows = []
+    for role, entries in data.items():
+        if role == "teacher":
+            continue
+        base = pooled(entries["cut"])
+        for k, arm in entries.items():
+            success = pooled(arm)
+            keep, miss, gain, loss = transfers(ref, base, success)
+            rows.append(
+                row(
+                    t.LABELS[role],
+                    t.ARMS[k],
+                    len(success),
+                    keep,
+                    miss,
+                    len(success - ref),
+                    *([gain, loss] if k in t.FIT else ["–", "–"]),
+                    *(
+                        f"{n}/{total}" if total else "–"
+                        for n, total in zip(
+                            breakdown(ref & success), breakdown(ref), strict=True
+                        )
+                    ),
+                )
+            )
+    return [
+        "Which 120B successes survive? The two panels are pooled by case identity. Extra counts pairs solved only by the student relative to this reference. Gained and lost compare the same teacher successes with the unmodified cut. The last four columns give the overlap divided by the teacher’s successes in each skill. A dash means the comparison does not apply or the teacher solved no pairs in that skill. The 120B model supplied training demonstrations for calibration. Each intact student supplied its own activation targets.",
+        "",
+        "| Model | Fit | Solved /128 | Teacher kept | Missed | Extra | Gained | Lost | Balance | Order | Grid | Evidence |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     data = {r: t.checked(r) for r in t.LABELS if t.marker(r).exists()}
     if not data:
@@ -226,6 +281,7 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|",
         *repeated_rows(data),
         "",
+        *teacher_rows(data),
         "How many original successes came back? Original refers to the uncompressed student. Survived counts original successes that remained after the cut. Kept and broken split those survivors after the refit. Recovered counts the original successes lost to the cut and restored by the refit. New counts pairs missed by both prior models. All lost counts every regression from the cut. Skill rows with no successes at any stage are omitted.",
         "",
         "| Model | Set | Fit | Skill | Original | Survived | Kept | Recovered | Broken | New | All lost |",

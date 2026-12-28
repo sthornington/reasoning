@@ -52,12 +52,11 @@ def marker(guide):
 
 
 @lru_cache(maxsize=1)
-def fresh():
+def queries():
     """New names, wording, distractor cards and months on the fixed source snapshot."""
     g = w.g
     cat = read(g.h.x.h.SNAPSHOT)
     topics = g.book.TOPICS
-    names = dict(zip(topics, ALIASES, strict=True))
     result = []
     for i, name in enumerate(topics):
         month = g.book.MONTHS[name]
@@ -82,14 +81,23 @@ def fresh():
             q = f"For the month assigned to the {name} exhibit, did the maximum worldwide earthquake magnitude {op} 7.2?"
             cards = [spare, name] if i % 2 == 0 else [name, spare]
             for seen in (wrong, month):
-                system, user = g.render(
-                    {**row, "q": q, "others": cards, "observation": seen}, [], cat
-                )
-                for topic in cards:
-                    if topic not in user:
-                        raise ValueError("Expected named card")
-                    user = user.replace(topic, names[topic])
-                result.append((system, user))
+                result.append({**row, "q": q, "others": cards, "observation": seen})
+    return result
+
+
+@lru_cache(maxsize=1)
+def fresh():
+    g = w.g
+    cat = read(g.h.x.h.SNAPSHOT)
+    names = dict(zip(g.book.TOPICS, ALIASES, strict=True))
+    result = []
+    for row in queries():
+        system, user = g.render(row, [], cat)
+        for topic in row["others"]:
+            if topic not in user:
+                raise ValueError("Expected named card")
+            user = user.replace(topic, names[topic])
+        result.append((system, user))
     if len(set(result)) != 48 or set(result) & set(w.prompts(0) + w.prompts(1)):
         raise ValueError("Repeated evaluation prompts")
     return result
