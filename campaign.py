@@ -1045,8 +1045,12 @@ def order_followups(early_layouts, trimmed):
                             yield from ranked_file(deletion_cost.key(14, "impact"))
                             yield from crossed_controls(24)
                             yield from work_repeat.trials((energy,))
-                            yield transfer_exchange.job("middle")
+                            # The same channel identities kept 15 searches without
+                            # the refit and zero with it under the short limit.
+                            unfitted = deletion_cost.key(24, "rawindividual")
                             yield from ranked_tools(energy)
+                            yield from ranked_tools(unfitted)
+                            yield transfer_exchange.job("middle")
                             # Score frozen, unused instances before further searches.
                             # Run the primary contrast first and interleave secondary
                             # controls with the two other channel rankings.
@@ -1077,7 +1081,8 @@ def order_followups(early_layouts, trimmed):
                                 yield from layer_reserve.jobs(remaining)
                                 yield from work_repeat.trials(remaining)
                                 for name in remaining:
-                                    yield from ranked_tools(name)
+                                    if name != unfitted:
+                                        yield from ranked_tools(name)
                             for n in (24, 14):
                                 yield from layer_reserve.jobs(
                                     (

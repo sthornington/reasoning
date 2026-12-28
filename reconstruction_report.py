@@ -4,6 +4,7 @@ import deletion_cost as d
 import exchange_answers as e
 import fresh_rank
 import paired_stream as pairs
+import puzzle_errors
 import writer_unaided as ua
 from followups import row
 from fresh_rank import names
@@ -93,7 +94,7 @@ def get(bench, panel, k):
 
 def report():
     sizes, comparisons, effects, details = [], [], [], []
-    costs = []
+    costs, rules = [], []
     panel_names = {
         "premise": "Premise",
         "main": "Main",
@@ -103,6 +104,22 @@ def report():
     for panel, bench in {"premise": e, **ua.PANELS, "fresh": fresh_rank}.items():
         if not bench.marker("teacher").exists():
             continue
+        if panel != "premise":
+            questions = e.live.fresh() if panel == "main" else bench.panel()[0]
+            ref = get(bench, panel, "teacher")
+            for name, k in {"120B teacher": "teacher", **names(24)}.items():
+                if bench.marker(k).exists():
+                    if k != "teacher":
+                        get(bench, panel, k)
+                    rules.append(
+                        puzzle_errors.results(
+                            panel_names[panel],
+                            name,
+                            questions,
+                            read(bench.marker(k))["rows"],
+                            ref["pairs"],
+                        )
+                    )
         for n, label in d.t.WIDTHS.items():
             selected = names(n)
             if not bench.marker(selected["Individual fit"]).exists():
@@ -223,4 +240,4 @@ def report():
             *costs,
             "",
         ]
-    return output
+    return output + puzzle_errors.report(rules)
