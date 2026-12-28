@@ -199,12 +199,15 @@ def order_followups(early_layouts, trimmed):
     import lookup_trial
     import next_lookup
     import norm_transfer as gains
+    import omission_map
     import order_play
     import position_choice
     import projection_fit
     import projection_fold
     import renamed_paths
+    import residual_lora
     import transfer_trial
+    import venue_trial
     import verdict_fit
     import verdict_language
     import verdict_map
@@ -271,6 +274,10 @@ def order_followups(early_layouts, trimmed):
     yield from criterion_trial.jobs("direct")
     yield verdict_fit.job()
     yield from compact_lora_trial.jobs(crossed=True)
+    yield from criterion_trial.jobs("direct", ancestors=True)
+    yield residual_lora.job()
+    yield omission_map.job()
+    yield from venue_trial.jobs()
     yield from verdict_language.jobs()
     yield from transfer_jobs
     yield from criterion_trial.jobs("deliberating")

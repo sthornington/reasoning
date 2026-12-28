@@ -2,6 +2,34 @@
 
 Training 52 normalization vectors after compression raised the 1.25 GB model from 1 to 40 correct lookup decisions out of 72. It kept all five complete rule maps solved by the 2.69B donor, yet lost 16 of the donor's 49 lookup successes. In a separate test, sorting all 26 layers raised game wins from 16 to 20 of 24. The gain disappeared on 72 new games.
 
+## What survived sorting and a low-rank repair?
+
+**Sorting before cutting preserved more comparisons on two tests. The same cut wiped out recognition of missing evidence in all three layouts.** We tested the same 3.22B student in three channel orders before and after reducing it to 2.69B. The [measurement test](reports/cognition.md#which-measurement-decisions-survived-each-edit) led us to examine this earlier cut. We then froze a [new test with room capacities](reports/cognition.md#does-the-sorting-result-hold-with-a-new-register) in which even the questions with missing evidence show two records.
+
+Each test has 16 groups with eight answerable questions and two with missing evidence. The short policy allows 24 tokens. Kept counts the earlier successes that survived the cut. Both requires answering correctly when the comparison reverses on identical evidence. Missing counts correct abstentions before and after the cut.
+
+| Test | Layers sorted | Uncut /128 | Cut /128 | Kept | Both after cut /64 | Missing /32 |
+|---|---:|---:|---:|---:|---:|---:|
+| Measurements | 0 | 110 | 68 | 68 | 4 | 30 → 0 |
+| Measurements | 19 | 110 | 102 | 87 | 39 | 32 → 0 |
+| Measurements | 26 | 110 | 96 | 85 | 36 | 31 → 0 |
+| Rooms | 0 | 108 | 72 | 66 | 8 | 30 → 0 |
+| Rooms | 19 | 110 | 90 | 81 | 28 | 32 → 0 |
+| Rooms | 26 | 109 | 99 | 89 | 37 | 31 → 0 |
+
+With 19 layers sorted, the cut file beat the original-order cut on the answerable questions in all 16 measurement groups. On rooms it won 12, tied two and lost two. All 26 layers sorted won 12 room groups, tied three and lost one. The better layout depends on the questions. The ordering also changes which channels share a quantization block and which are removed. The uncut scores alone cannot tell us how much each mechanism contributed.
+
+**A rank-eight adapter predicted part of the removed signal. Its effect on decisions was small.** We used the 19-layer ordering and [learned from the intact student's activations](reports/cognition.md#can-a-low-rank-prediction-replace-discarded-outputs) without supplying answer targets. On 72 separate calibration prompts the average reduction in squared error within layers was 54.9%. The adapter added 3,837,632 bytes to the 1,572,387,744-byte cut file.
+
+| Test | Correction | Answerable /128 | Missing /32 | Restored from uncut | Further losses | New to both |
+|---|---|---:|---:|---:|---:|---:|
+| Measurements | Aligned | 102 | 0 | 9 | 9 | 0 |
+| Measurements | Shuffled | 102 | 0 | 4 | 4 | 0 |
+| Rooms | Aligned | 95 | 1 | 13 | 8 | 1 |
+| Rooms | Shuffled | 86 | 1 | 10 | 14 | 1 |
+
+The aligned adapter got six more answers right overall on rooms than the same cut without the adapter. Both adapters recognized only one missing room. Neither completed all ten answers in any group on either test. Even the best result here falls short of preserving the uncut student's judgment. These two small tests cannot establish equivalence with the 120B teacher.
+
 ## Can LoRA repair the 1.71B model?
 
 **A small adapter recovered useful tool decisions. The activation map did not beat random placement.** We trained [rank-eight updates to the down projections](reports/cognition.md#can-a-down-projection-adapter-repair-the-smaller-model) after physically cutting the model. We used verified 120B teacher actions with fresh training names. One adapter acted on the 256 channels in each layer selected for source decisions. The other acted on 256 randomly chosen channels. Both trained 692,224 values with the same initial factors and 44 updates.
@@ -44,6 +72,38 @@ The source placement lost one earlier tool success. Random lost three and gained
 In the protected 1.71B file we located 256 channels per layer using the 2024 records. We exchanged their final activations between the opposing questions. The resulting reduction in the interaction averaged 1.496 log-odds units on those records and 0.357 on the 2023 records with new names and wording. Swapping 256 random channels reduced it by 0.030 on the second set. The mapped effect was larger on all twelve records. The paired difference was 0.327, with a descriptive 95% interval of 0.212 to 0.482 across records. Only one random placement was tested.
 
 The unmodified 1.71B file got 25 of 48 first tokens on the second set and no complete four-question group. The activation result identifies a signal we can affect. We still need the edited model to use it consistently in autonomous decisions.
+
+### Can we train the signal we found?
+
+**The two fits that emphasized the verdict each solved seven complete pairs on the original catalog. Neither solved more than one on the changed catalog.** We [trained four more rank-eight adapters](reports/cognition.md#does-training-the-chosen-columns-change-the-comparison) on the protected 1.71B model. We changed the thresholds in the 120B demonstrations and recalculated the verdicts from their measurements. We compared the 256 channels per layer selected for the verdict with the same number selected at random. In two fits, half of the final-answer loss went to choosing YES or NO.
+
+| Fit and placement | Tools /72 | Both /36 | Reading /24 | Changed tools /72 | Changed both /36 | Changed reading /24 | Whole maps /16 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Thresholds, random | 26 | 4 | 10 | 8 | 1 | 11 | 8 |
+| Thresholds, mapped | 17 | 1 | 7 | 5 | 0 | 11 | 7 |
+| Verdict emphasis, random | 27 | 7 | 7 | 8 | 1 | 10 | 7 |
+| Verdict emphasis, mapped | 24 | 7 | 5 | 3 | 0 | 3 | 2 |
+
+The random and mapped fits with verdict emphasis lost 23 and 28 of the 2.08B parent's 40 tool successes, respectively. All four fits scored zero on 112 short unaided pairs and 24 games. This is one random placement and one training seed.
+
+With the right history supplied, the two fits with verdict emphasis got the first token right on all four questions for 12 and 11 of the 12 subjects used to select channels. **All four fits failed to complete even one group on the second set of twelve subjects.** The new set changed the observations, names and wording together. These probes and the [autonomous trials](reports/cognition.md#autonomous-decisions-after-the-edit-at-24-tokens) give us no reason to favor training the channels with the largest measured causal effect.
+
+### How much depended on two words?
+
+**Changing “less than” to “below” broke every complete group across all eight files.** We [varied the sentence, year and comparison phrase separately](reports/cognition.md#which-change-breaks-a-comparison). With the correct evidence history supplied, each group needs two thresholds crossed with opposite comparisons. The “at least” prompts stay identical across the two columns. The other prompts differ only in the strict comparison. Answers need both the right verdict and the right citations.
+
+The table uses the 2023 observations and the second sentence form.
+
+| File | Less than /48 | Complete /12 | Below /48 | Complete /12 |
+|---|---:|---:|---:|---:|
+| 2.08B | 44 | 10 | 31 | 0 |
+| 1.71B unedited | 25 | 0 | 24 | 0 |
+| Thresholds, random | 40 | 5 | 30 | 0 |
+| Thresholds, mapped | 26 | 0 | 24 | 0 |
+| Verdict emphasis, random | 46 | 10 | 30 | 0 |
+| Verdict emphasis, mapped | 36 | 2 | 29 | 0 |
+
+With “below”, no file completed a group on either year under either sentence form. This includes the 2.08B model before the final cut. Under “less than”, the 1.71B random adapter with verdict emphasis matched the larger model's ten complete groups in this comparison. Familiar phrasing can conceal losses in generalization. The supplied history removes any need to choose or call a tool.
 
 ### Why did the longer tool policy fail?
 

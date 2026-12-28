@@ -36,12 +36,12 @@ def config(k, records, mode=MODE):
     }
 
 
-def budgets(log, k):
+def budgets(log, k, *, adapter=None):
     buffers = e.buffers(log)
     extra = re.findall(r"CUDA0\s+LoRA buffer size\s*=\s*([0-9.]+) MiB", log)
     if (
         set(buffers) != {"model", "compute", "KV"}
-        or len(extra) != int(k in c.ADAPTERS)
+        or len(extra) != int(k in c.ADAPTERS if adapter is None else adapter)
         or (extra and not 0 < float(extra[0]) < 100)
     ):
         raise ValueError("Missing runtime costs")

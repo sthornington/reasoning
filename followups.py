@@ -93,6 +93,7 @@ def screen():
     from long_routes import report as route_budgets
     from lookup_report import report as second_lookup
     from name_report import report as renamed_lessons
+    from omission_map import report as missing_evidence
     from order_play import report as fresh_play
     from paired_evidence import report as compare_cards
     from portable_reasoning_report import results as standalone
@@ -112,6 +113,7 @@ def screen():
     from source_report import report as source_map_results
     from switch_report import results as buttons
     from trained_report import report as trained_results
+    from venue_trial import report as venue_results
     from verdict_language import report as comparison_transfer
     from verdict_report import report as swapped_verdicts
     from work_curve_report import report as readouts
@@ -322,6 +324,8 @@ def screen():
             *response_boundary(),
             *swapped_verdicts(),
             *independent_comparison(),
+            *venue_results(),
+            *missing_evidence(),
             *comparison_transfer(),
             *logic_checks(),
             *route_budgets(),

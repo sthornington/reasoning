@@ -6,6 +6,7 @@ import random
 from pathlib import Path
 
 import compact_lora_trial as t
+import residual_lora as residual
 import verdict_fit
 from binding_portable import checksum
 from inquiry import write
@@ -17,16 +18,40 @@ ROOT = verdict_fit.v.ROOT / "criteria"
 SEED = 416287
 SYSTEM = "Use only the supplied test results. Each unit is independent. Answer with one word. Use YES if the stated condition holds, NO if it does not, or UNKNOWN if the requested measurement is unavailable."
 MEASURES = (("thickness", "mm"), ("flow", "L/s"), ("mass", "kg"), ("duration", "s"))
+ANCESTORS = {
+    "distilled-plain": "3.22B Q3 original",
+    p.quick.f.h.LEAD: "3.22B Q3 nineteen sorted",
+    "distilled-energy": "3.22B Q3 all sorted",
+    "cut-before": "2.69B original",
+    "cut-joint": "2.69B nineteen sorted",
+    "cut-after": "2.69B all sorted",
+    "gain-before": "2.69B original, refit",
+    "gain-teacher": "2.69B nineteen sorted, refit",
+    "gain-after": "2.69B all sorted, refit",
+    p.x.DONOR: "2.69B donor",
+    p.x.SOURCE: "2.08B before scale fit",
+    "rank-energy": "2.08B energy sort",
+}
+REPAIRS = {k: "2.69B " + label for k, label in residual.ARMS.items()}
 FILES = {
     "teacher": "120B teacher",
-    e.TRAINED: "3.22B",
+    e.TRAINED: "3.22B Q4",
+    **ANCESTORS,
     p.SOURCE: "2.08B",
     r.SOURCE: "1.71B",
     **c.ARMS,
     **c.VARIED,
     **c.CROSSED,
+    **REPAIRS,
 }
 LONG_FILES = ("teacher", e.TRAINED, p.SOURCE, r.SOURCE, *c.CROSSED)
+PARENTS = {
+    **{k: v for k, v in p.quick.PARENTS.items() if k in FILES},
+    p.x.DONOR: p.quick.f.SOURCE,
+    r.SOURCE: p.SOURCE,
+    **dict.fromkeys(c.ADAPTERS, r.SOURCE),
+    **dict.fromkeys(REPAIRS, residual.SOURCE),
+}
 
 
 def panel():
@@ -100,6 +125,8 @@ def marker(k, mode):
 
 def spec(k, mode):
     base = r.SOURCE if k in c.ADAPTERS else k
+    if k in REPAIRS:
+        base = residual.SOURCE
     cfg = {
         "model": e.rev.fingerprint(base),
         "prompts": digest((SYSTEM, panel())),
@@ -110,15 +137,17 @@ def spec(k, mode):
     if k in c.ADAPTERS:
         records = verdict_fit.checked() if k in c.CROSSED else c.checked(k in c.VARIED)
         cfg["adapter"] = records[k]["sha256"]
+    if k in REPAIRS:
+        cfg["adapter"] = residual.checked()[k]["sha256"]
     return cfg
 
 
-def score(rows, mode):
+def score(rows, mode, *, questions=None):
     solved = set()
     correct = set()
     missing = set()
     inappropriate = invalid = cut = 0
-    for q, result in zip(panel(), rows, strict=True):
+    for q, result in zip(panel() if questions is None else questions, rows, strict=True):
         pred = result["answer"]
         if (
             result["uid"] != q["uid"]
@@ -161,11 +190,11 @@ def checked(k, mode):
     return score(result["rows"], mode)
 
 
-async def evaluate(engine, mode, items=None):
+async def evaluate(engine, mode, items=None, *, questions=None, system=SYSTEM):
     if items is not None:
         raise ValueError("Unexpected selection")
-    qs = panel()
-    responses = engine.generate([(SYSTEM, q["user"]) for q in qs], e.pr.MODES[mode])
+    qs = panel() if questions is None else questions
+    responses = engine.generate([(system, q["user"]) for q in qs], e.pr.MODES[mode])
     result = []
     for q, (text, length, done) in zip(qs, responses, strict=True):
         answer = text.strip().upper()
@@ -202,7 +231,10 @@ async def teacher(engine, k, meta):
 
 def adapter(k, mode, *, config=spec, path=marker, evaluator=evaluate):
     cfg = config(k, mode)
-    model, edit = p.path(r.SOURCE), c.path(k)
+    if k in REPAIRS:
+        model, edit = residual.b.path(residual.SOURCE), residual.path(k)
+    else:
+        model, edit = p.path(r.SOURCE), c.path(k)
     log = path(k, mode).with_suffix(".log")
     log.parent.mkdir(parents=True, exist_ok=True)
 
@@ -235,18 +267,26 @@ def adapter(k, mode, *, config=spec, path=marker, evaluator=evaluate):
         rows = asyncio.run(evaluator(engine, mode))
     verify()
     return rows, {
-        "buffers": t.budgets(log.read_text(errors="replace"), k),
+        "buffers": t.budgets(log.read_text(errors="replace"), k, adapter=True),
         "seconds": sum(v[-1] for v in engine.engine.calls),
     }
 
 
-def jobs(mode):
+def jobs(mode, *, ancestors=False):
     from campaign import Work
 
     for k in FILES:
-        if k == "teacher" or (mode == t.LONG and k not in LONG_FILES):
+        if (
+            (k in ANCESTORS) != ancestors
+            or k == "teacher"
+            or (mode == t.LONG and k not in LONG_FILES)
+        ):
             continue
         deps = [verdict_fit.v.DONE]
+        if k in ANCESTORS:
+            deps.append(p.quick.marker(k))
+        if k in REPAIRS:
+            deps.extend([residual.DONE, marker(residual.SOURCE, mode)])
         if k in c.ADAPTERS:
             deps.append(t.marker(k, t.MODE))
         if mode == t.LONG:
@@ -268,10 +308,20 @@ def jobs(mode):
         )
 
 
+def retention(before, after):
+    """Keep gains separate from losses for each kind of evidence."""
+    events = (before & after, before - after, after - before)
+    missing = {q["uid"] for q in panel() if q["hit"] is None}
+    return [len(event - missing) for event in events] + [
+        len(event & missing) for event in events
+    ]
+
+
 def report():
     from followups import row
 
     lines = []
+    changes = []
     for mode, limit in e.pr.MODES.items():
         keys = [k for k in FILES if marker(k, mode).exists()]
         if not keys:
@@ -291,6 +341,14 @@ def report():
             )
         for k, result in stats.items():
             wins = result["wins"]
+            if mode == t.MODE and (parent := PARENTS.get(k)) in stats:
+                changes.append(
+                    row(
+                        FILES[parent],
+                        FILES[k],
+                        *retention(stats[parent]["wins"], wins),
+                    )
+                )
             lines.append(
                 row(
                     limit,
@@ -313,6 +371,19 @@ def report():
                     len(wins - teacher_wins) if teacher_wins is not None else "–",
                 )
             )
+    if changes:
+        lines.extend(
+            [
+                "",
+                "### Which measurement decisions survived each edit?",
+                "",
+                "We added the intermediate files after observing losses in both smaller models. Compare the same 24-token questions before and after each step. Kept and Lost divide the earlier correct answers. Added counts new successes. The first three columns of counts cover 128 answerable questions and the last three cover 32 missing measurements. Each adapter is compared with its own unadapted file. The 16 groups reuse evidence across questions.",
+                "",
+                "| Before | After | Kept | Lost | Added | Unknown kept | Unknown lost | Unknown added |",
+                "|---|---|---:|---:|---:|---:|---:|---:|",
+                *changes,
+            ]
+        )
     return [*lines, ""] if lines else []
 
 
@@ -324,7 +395,7 @@ if __name__ == "__main__":
     k, mode = args.key, args.mode
     rows, cost = (
         adapter(k, mode)
-        if k in c.ADAPTERS
+        if k in c.ADAPTERS or k in REPAIRS
         else e.run_student(k, mode, marker(k, mode).parent, evaluate_panel=evaluate)
     )
     save(k, mode, rows, cost)

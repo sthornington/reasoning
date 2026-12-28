@@ -5141,6 +5141,27 @@ The name probes score a complete first request under supplied prefixes, the two-
 | Random merged | 1,711,438,848 | 1,063,762,848 | 5 | 6 | 2.054 | 6 | 6 | 3.067 |
 | Source, varied order | 1,712,503,808 | 1,065,896,544 | 6 | 6 | 2.237 | 10 | 6 | 3.325 |
 | Random, varied order | 1,712,503,808 | 1,065,896,544 | 6 | 6 | 2.219 | 10 | 6 | 3.291 |
+| Threshold, random | 1,712,503,808 | 1,065,896,544 | 6 | 6 | 2.232 | 10 | 6 | 3.279 |
+| Threshold, mapped | 1,712,503,808 | 1,065,896,544 | 7 | 4 | 2.040 | 8 | 6 | 3.316 |
+| Verdict loss, random | 1,712,503,808 | 1,065,896,544 | 5 | 6 | 2.231 | 10 | 6 | 3.230 |
+| Verdict loss, mapped | 1,712,503,808 | 1,065,896,544 | 5 | 6 | 2.168 | 8 | 6 | 3.340 |
+
+### Does training the chosen columns change the comparison?
+
+The [four fits](ACTIVATIONS.md#can-we-repair-the-comparison) use counterfactual thresholds on verified records. Verdict loss gives half the final-answer term to picking the correct verdict. Interaction subtracts the control from the relevant comparison. Change and the paired interval compare the reloaded adapter to the same unedited model. Preferred requires the correct direction within YES and NO for all four variants. Hits and Groups require a first token that outranks the full vocabulary. Control requires the correct verdict on all four questions when the direction changes only in the irrelevant note.
+
+| Panel | Fit | Interaction | Change | Interval | Preferred /12 | Hits /48 | Groups /12 | Control /12 |
+|---|---|---:|---:|---|---:|---:|---:|---:|
+| select | Unedited | +1.271 | +0.000 | +0.000 to +0.000 | 2 | 32 | 2 | 1 |
+| select | Threshold, random | +2.319 | +1.048 | +0.982 to +1.124 | 10 | 46 | 10 | 11 |
+| select | Threshold, mapped | +0.052 | -1.219 | -1.359 to -1.100 | 0 | 29 | 0 | 6 |
+| select | Verdict loss, random | +5.191 | +3.920 | +3.719 to +4.098 | 12 | 48 | 12 | 12 |
+| select | Verdict loss, mapped | +2.581 | +1.310 | +1.130 to +1.478 | 11 | 47 | 11 | 12 |
+| replicate | Unedited | +0.323 | +0.000 | +0.000 to +0.000 | 0 | 25 | 0 | 1 |
+| replicate | Threshold, random | +0.456 | +0.133 | +0.098 to +0.168 | 0 | 31 | 0 | 9 |
+| replicate | Threshold, mapped | +0.023 | -0.299 | -0.408 to -0.216 | 0 | 26 | 0 | 4 |
+| replicate | Verdict loss, random | +1.021 | +0.698 | +0.595 to +0.807 | 0 | 31 | 0 | 11 |
+| replicate | Verdict loss, mapped | +0.525 | +0.202 | +0.115 to +0.283 | 0 | 30 | 0 | 11 |
 
 ### Autonomous decisions after the edit at 24 tokens
 
@@ -5155,6 +5176,10 @@ Grounded requires the evidence, correct citations and verdict. Tools additionall
 | Random merged | 22 | 22 | 0 | 0 | 11 | 25 | 8 | 6 | 8 | 7 | – | 0 | 8 |
 | Source, varied order | 25 | 25 | 3 | 0 | 14 | 22 | 7 | 10 | 11 | 10 | – | 1 | 11 |
 | Random, varied order | 28 | 26 | 4 | 0 | 15 | 23 | 7 | 10 | 12 | 8 | – | 1 | 11 |
+| Threshold, random | 26 | 26 | 4 | 0 | 15 | 23 | 8 | 10 | 12 | 8 | – | 1 | 11 |
+| Threshold, mapped | 24 | 17 | 1 | 5 | 11 | 29 | 6 | 7 | 8 | 5 | – | 0 | 11 |
+| Verdict loss, random | 30 | 27 | 7 | 1 | 17 | 23 | 6 | 7 | 10 | 8 | – | 1 | 10 |
+| Verdict loss, mapped | 34 | 24 | 7 | 5 | 18 | 28 | 6 | 5 | 5 | 3 | – | 0 | 3 |
 
 For each original comparison pair, count cases where both runs made the required calls in order before the final turn. Count repeated YES or NO, missing verdicts and changed verdicts within that subset. A switch alone does not establish correctness. Each model reaches a different subset.
 
@@ -5170,6 +5195,10 @@ For each original comparison pair, count cases where both runs made the required
 | Random merged | 23 | 21 | 0 | 2 | 0 |
 | Source, varied order | 24 | 19 | 0 | 2 | 3 |
 | Random, varied order | 20 | 14 | 0 | 2 | 4 |
+| Threshold, random | 22 | 16 | 0 | 2 | 4 |
+| Threshold, mapped | 16 | 5 | 7 | 3 | 1 |
+| Verdict loss, random | 18 | 7 | 0 | 4 | 7 |
+| Verdict loss, mapped | 18 | 9 | 1 | 1 | 7 |
 
 GPU buffers include any adapter. Time sums batched generation calls for both tool panels. At the short budget it also includes the unaided questions, games, rules and 144 position probes.
 
@@ -5182,6 +5211,10 @@ GPU buffers include any adapter. Time sums batched generation calls for both too
 | Random merged | 0 | 0 | 242 | 4 | 2,914.75 | 22.8 |
 | Source, varied order | 0 | 0 | 257 | 6 | 2,916.78 | 23.9 |
 | Random, varied order | 0 | 0 | 259 | 6 | 2,916.78 | 23.9 |
+| Threshold, random | 0 | 0 | 264 | 8 | 2,916.78 | 24.5 |
+| Threshold, mapped | 0 | 0 | 249 | 7 | 2,916.78 | 24.9 |
+| Verdict loss, random | 0 | 0 | 256 | 7 | 2,916.78 | 24.5 |
+| Verdict loss, mapped | 0 | 0 | 232 | 2 | 2,916.78 | 23.8 |
 
 ## Does the position of the evidence change the first action?
 
@@ -5225,6 +5258,18 @@ Each [matched pair](ACTIVATIONS.md#does-the-student-expect-the-relevant-card-at-
 | Random, varied order | First | 18 | 18 | 2 | 10 | 8 |
 | Random, varied order | Middle | 18 | 19 | 1 | 10 | 8 |
 | Random, varied order | Last | 18 | 22 | 0 | 11 | 8 |
+| Threshold, random | First | 18 | 22 | 0 | 10 | 8 |
+| Threshold, random | Middle | 18 | 18 | 2 | 9 | 7 |
+| Threshold, random | Last | 18 | 22 | 0 | 11 | 8 |
+| Threshold, mapped | First | 18 | 14 | 6 | 7 | 5 |
+| Threshold, mapped | Middle | 16 | 16 | 4 | 9 | 5 |
+| Threshold, mapped | Last | 16 | 17 | 3 | 8 | 5 |
+| Verdict loss, random | First | 18 | 10 | 8 | 7 | 5 |
+| Verdict loss, random | Middle | 18 | 12 | 7 | 8 | 6 |
+| Verdict loss, random | Last | 18 | 21 | 0 | 13 | 10 |
+| Verdict loss, mapped | First | 18 | 6 | 12 | 5 | 3 |
+| Verdict loss, mapped | Middle | 18 | 12 | 6 | 9 | 7 |
+| Verdict loss, mapped | Last | 18 | 14 | 5 | 10 | 8 |
 
 ## Does the student reach the final action?
 
@@ -5257,6 +5302,147 @@ Effect is the reduction in relevant interaction less the reduction for the contr
 | replicate | verdict | -0.034 | -0.000 | +0.357 | +0.242 to +0.500 | 12 | 23 | 0 |
 | replicate | random | +0.303 | +0.010 | +0.030 | +0.009 to +0.051 | 8 | 25 | 0 |
 | replicate | quiet | +0.336 | -0.001 | -0.014 | -0.036 to +0.008 | 4 | 25 | 0 |
+
+Subtract the random exchange from the mapped exchange on the same subjects before resampling. A greater effect means both exchanges perturb the comparison by different amounts. This result is conditional on one random placement.
+
+| Panel | Difference | Interval | Mapped larger /12 |
+|---|---:|---|---:|
+| select | +1.329 | +1.206 to +1.471 | 12 |
+| replicate | +0.327 | +0.212 to +0.482 | 12 |
+
+## Can comparison training transfer to a new decision?
+
+In this [offline test](ACTIVATIONS.md#can-the-comparison-transfer-outside-the-catalog) the model has to identify the right unit and apply a threshold. The 128 answerable questions form 64 pairs along each axis. Direction flips the comparison, Value changes the target measurement and Decoy changes only an unrelated reading. Count pairs with both answers correct. Unknown requires abstention when the target is missing. Extra counts abstentions despite enough evidence. Full requires all ten answers in one group. Lost and Added compare individual successes against the 120B teacher under the same reply policy. A dash means pending.
+
+| Tokens | File | Known /128 | Direction /64 | Value /64 | Decoy /64 | Unknown /32 | Extra /128 | Full /16 | Invalid | Limit | Lost | Added |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 3.22B Q4 | 109 | 45 | 45 | 50 | 30 | 0 | 4 | 0 | 0 | – | – |
+| 24 | 3.22B Q3 original | 110 | 46 | 46 | 51 | 30 | 0 | 5 | 0 | 0 | – | – |
+| 24 | 3.22B Q3 nineteen sorted | 110 | 47 | 46 | 51 | 32 | 0 | 7 | 0 | 0 | – | – |
+| 24 | 3.22B Q3 all sorted | 110 | 46 | 46 | 50 | 31 | 0 | 5 | 0 | 0 | – | – |
+| 24 | 2.69B original | 68 | 4 | 4 | 33 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.69B nineteen sorted | 102 | 39 | 39 | 48 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.69B all sorted | 96 | 36 | 36 | 43 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.69B original, refit | 67 | 3 | 3 | 33 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.69B nineteen sorted, refit | 95 | 32 | 31 | 42 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.69B all sorted, refit | 79 | 15 | 15 | 39 | 1 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.69B donor | 66 | 2 | 2 | 32 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.08B before scale fit | 60 | 9 | 7 | 26 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.08B energy sort | 58 | 2 | 0 | 28 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.08B | 57 | 4 | 7 | 23 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 1.71B | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 14 | 0 | – | – |
+| 24 | Source LoRA | 63 | 0 | 0 | 31 | 0 | 0 | 0 | 16 | 0 | – | – |
+| 24 | Random LoRA | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 18 | 0 | – | – |
+| 24 | Source, varied order | 62 | 0 | 0 | 31 | 0 | 0 | 0 | 17 | 0 | – | – |
+| 24 | Random, varied order | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 15 | 0 | – | – |
+| 24 | Threshold, random | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 16 | 0 | – | – |
+| 24 | Threshold, mapped | 56 | 2 | 0 | 27 | 0 | 0 | 0 | 28 | 0 | – | – |
+| 24 | Verdict loss, random | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 10 | 0 | – | – |
+| 24 | Verdict loss, mapped | 65 | 3 | 1 | 32 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.69B Rank eight | 102 | 39 | 38 | 46 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 24 | 2.69B Output shuffle | 102 | 38 | 39 | 47 | 0 | 0 | 0 | 0 | 0 | – | – |
+
+### Which measurement decisions survived each edit?
+
+We added the intermediate files after observing losses in both smaller models. Compare the same 24-token questions before and after each step. Kept and Lost divide the earlier correct answers. Added counts new successes. The first three columns of counts cover 128 answerable questions and the last three cover 32 missing measurements. Each adapter is compared with its own unadapted file. The 16 groups reuse evidence across questions.
+
+| Before | After | Kept | Lost | Added | Unknown kept | Unknown lost | Unknown added |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 3.22B Q4 | 3.22B Q3 original | 108 | 1 | 2 | 30 | 0 | 0 |
+| 3.22B Q4 | 3.22B Q3 nineteen sorted | 106 | 3 | 4 | 30 | 0 | 2 |
+| 3.22B Q4 | 3.22B Q3 all sorted | 106 | 3 | 4 | 29 | 1 | 2 |
+| 3.22B Q3 original | 2.69B original | 68 | 42 | 0 | 0 | 30 | 0 |
+| 3.22B Q3 nineteen sorted | 2.69B nineteen sorted | 87 | 23 | 15 | 0 | 32 | 0 |
+| 3.22B Q3 all sorted | 2.69B all sorted | 85 | 25 | 11 | 0 | 31 | 0 |
+| 2.69B original | 2.69B original, refit | 67 | 1 | 0 | 0 | 0 | 0 |
+| 2.69B nineteen sorted | 2.69B nineteen sorted, refit | 87 | 15 | 8 | 0 | 0 | 0 |
+| 2.69B all sorted | 2.69B all sorted, refit | 67 | 29 | 12 | 0 | 0 | 1 |
+| 2.69B original, refit | 2.69B donor | 66 | 1 | 0 | 0 | 0 | 0 |
+| 2.69B original, refit | 2.08B before scale fit | 38 | 29 | 22 | 0 | 0 | 0 |
+| 2.69B original, refit | 2.08B energy sort | 56 | 11 | 2 | 0 | 0 | 0 |
+| 2.08B before scale fit | 2.08B | 51 | 9 | 6 | 0 | 0 | 0 |
+| 2.08B | 1.71B | 41 | 16 | 23 | 0 | 0 | 0 |
+| 1.71B | Source LoRA | 63 | 1 | 0 | 0 | 0 | 0 |
+| 1.71B | Random LoRA | 64 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B | Source, varied order | 62 | 2 | 0 | 0 | 0 | 0 |
+| 1.71B | Random, varied order | 64 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B | Threshold, random | 64 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B | Threshold, mapped | 54 | 10 | 2 | 0 | 0 | 0 |
+| 1.71B | Verdict loss, random | 64 | 0 | 0 | 0 | 0 | 0 |
+| 1.71B | Verdict loss, mapped | 62 | 2 | 3 | 0 | 0 | 0 |
+| 2.69B nineteen sorted | 2.69B Rank eight | 93 | 9 | 9 | 0 | 0 | 0 |
+| 2.69B nineteen sorted | 2.69B Output shuffle | 98 | 4 | 4 | 0 | 0 | 0 |
+
+## Does the sorting result hold with a new register?
+
+The [new seating test](ACTIVATIONS.md#does-the-sorting-result-hold-in-a-new-setting) always shows two records. Known requires answering a question with enough evidence. Both answers must be right after reversing the direction, changing the requested capacity or changing an unrelated one. Unknown requires recognizing a missing room. Extra counts unwarranted abstentions. Full requires all ten answers in a group. Lost and Added compare with the 120B teacher under the same 24-token policy. A dash means pending.
+
+| File | Known /128 | Direction /64 | Value /64 | Decoy /64 | Unknown /32 | Extra /128 | Full /16 | Invalid | Limit | Lost | Added |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.22B Q3 original | 108 | 49 | 44 | 48 | 30 | 0 | 4 | 0 | 0 | – | – |
+| 3.22B Q3 nineteen sorted | 110 | 51 | 46 | 51 | 32 | 0 | 8 | 0 | 0 | – | – |
+| 3.22B Q3 all sorted | 109 | 50 | 45 | 51 | 31 | 0 | 7 | 0 | 0 | – | – |
+| 2.69B original | 72 | 8 | 8 | 33 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 2.69B nineteen sorted | 90 | 28 | 31 | 39 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 2.69B all sorted | 99 | 37 | 35 | 45 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 2.69B Rank eight | 95 | 33 | 32 | 42 | 1 | 0 | 0 | 0 | 0 | – | – |
+| 2.69B Output shuffle | 86 | 25 | 22 | 38 | 1 | 0 | 0 | 0 | 0 | – | – |
+| 2.08B | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 | – | – |
+| 1.71B | 64 | 0 | 0 | 32 | 0 | 0 | 0 | 0 | 0 | – | – |
+
+## Can a low-rank prediction replace discarded outputs?
+
+Using [eight prompt positions](ACTIVATIONS.md#can-the-uncut-model-predict-what-the-first-cut-discarded) per example, we fit rank-eight adapters to predict the contribution of the channels removed after sorting 19 layers. On 72 separate calibration prompts, the aligned prediction reduced mean squared residual error by 54.9% relative to zero correction, averaged as a fraction within each layer. Shuffling its output coordinates gave a reduction of -54.5%. This diagnostic uses the intact inputs at each layer.
+
+Both deployments use the same 2.69B file. Lost in cut counts the 3.22B sorted parent's successes lost in the unadapted cut. Restored counts those recovered. Further losses count previously correct answers in the unadapted cut that became wrong. New counts successes neither original file achieved. Each panel has 160 questions. GPU buffers include the model, cache, computation and any adapter. Seconds cover one batched generation pass excluding startup.
+
+| Panel | Edit | Parameters | Bytes | GPU MiB | Seconds | Lost in cut | Restored | Further losses | New |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Measurements | Cut | 2,692,905,984 | 1,572,387,744 | 3,407.87 | 2.66 | 55 | 0 | 0 | 0 |
+| Measurements | Rank eight | 2,694,822,912 | 1,576,225,376 | 3,411.53 | 2.88 | 55 | 9 | 9 | 0 |
+| Measurements | Output shuffle | 2,694,822,912 | 1,576,225,376 | 3,411.53 | 2.87 | 55 | 4 | 4 | 0 |
+| Rooms | Cut | 2,692,905,984 | 1,572,387,744 | 3,407.87 | 2.01 | 61 | 0 | 0 | 0 |
+| Rooms | Rank eight | 2,694,822,912 | 1,576,225,376 | 3,411.53 | 2.15 | 61 | 13 | 8 | 1 |
+| Rooms | Output shuffle | 2,694,822,912 | 1,576,225,376 | 3,411.53 | 2.15 | 61 | 10 | 14 | 1 |
+
+## Which change breaks a comparison?
+
+Supply the correct evidence and independently change the records, [sentence and comparison phrase](ACTIVATIONS.md#does-the-model-recognize-an-equivalent-comparison). Each comparison uses the same two at-least prompts and two prompts for the opposite direction. Count the correct verdict with a parseable reply, then require correct citations too. Groups require all four complete answers for a subject. The two phrase columns share half their questions. The 2024 records overlap training.
+
+| File | Year | Sentence | Less than /48 | Cited /48 | Groups /12 | Below /48 | Cited /48 | Groups /12 |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| 2.08B | 2024 | A | 45 | 45 | 9 | 36 | 36 | 0 |
+| 2.08B | 2024 | B | 46 | 46 | 10 | 29 | 29 | 0 |
+| 2.08B | 2023 | A | 41 | 41 | 8 | 30 | 30 | 0 |
+| 2.08B | 2023 | B | 44 | 44 | 10 | 31 | 31 | 0 |
+| 1.71B | 2024 | A | 32 | 32 | 2 | 27 | 27 | 0 |
+| 1.71B | 2024 | B | 24 | 24 | 0 | 24 | 24 | 0 |
+| 1.71B | 2023 | A | 34 | 34 | 2 | 27 | 27 | 0 |
+| 1.71B | 2023 | B | 25 | 25 | 0 | 25 | 24 | 0 |
+| Source, varied order | 2024 | A | 46 | 46 | 10 | 36 | 36 | 0 |
+| Source, varied order | 2024 | B | 43 | 43 | 7 | 33 | 33 | 0 |
+| Source, varied order | 2023 | A | 40 | 40 | 5 | 33 | 33 | 0 |
+| Source, varied order | 2023 | B | 38 | 37 | 3 | 31 | 30 | 0 |
+| Random, varied order | 2024 | A | 47 | 47 | 11 | 36 | 36 | 0 |
+| Random, varied order | 2024 | B | 44 | 44 | 8 | 28 | 28 | 0 |
+| Random, varied order | 2023 | A | 42 | 42 | 7 | 34 | 34 | 0 |
+| Random, varied order | 2023 | B | 40 | 40 | 5 | 31 | 30 | 0 |
+| Threshold, random | 2024 | A | 46 | 46 | 10 | 34 | 34 | 0 |
+| Threshold, random | 2024 | B | 45 | 45 | 9 | 34 | 34 | 0 |
+| Threshold, random | 2023 | A | 45 | 45 | 10 | 33 | 33 | 0 |
+| Threshold, random | 2023 | B | 40 | 40 | 5 | 31 | 30 | 0 |
+| Threshold, mapped | 2024 | A | 27 | 27 | 0 | 27 | 27 | 0 |
+| Threshold, mapped | 2024 | B | 26 | 26 | 0 | 26 | 26 | 0 |
+| Threshold, mapped | 2023 | A | 30 | 30 | 0 | 30 | 30 | 0 |
+| Threshold, mapped | 2023 | B | 26 | 26 | 0 | 24 | 24 | 0 |
+| Verdict loss, random | 2024 | A | 48 | 48 | 12 | 36 | 36 | 0 |
+| Verdict loss, random | 2024 | B | 48 | 48 | 12 | 32 | 32 | 0 |
+| Verdict loss, random | 2023 | A | 44 | 44 | 9 | 34 | 34 | 0 |
+| Verdict loss, random | 2023 | B | 46 | 46 | 10 | 31 | 30 | 0 |
+| Verdict loss, mapped | 2024 | A | 47 | 47 | 11 | 31 | 31 | 0 |
+| Verdict loss, mapped | 2024 | B | 39 | 39 | 3 | 30 | 30 | 0 |
+| Verdict loss, mapped | 2023 | A | 39 | 39 | 5 | 32 | 32 | 0 |
+| Verdict loss, mapped | 2023 | B | 36 | 36 | 2 | 29 | 29 | 0 |
 
 ## Why do logic decisions still fail?
 
