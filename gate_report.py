@@ -43,6 +43,7 @@ def report():
     import work_cross
     import writer_delta
     import writer_distill
+    import writer_effect
     import writer_geometry
     import writer_reference
 
@@ -171,6 +172,7 @@ def report():
         + writer_distill.report()
         + writer_geometry.report()
         + writer_delta.report()
+        + writer_effect.report()
         + writer_reference.report()
         + trajectory_prompt.report()
         + parcel_report.report()
