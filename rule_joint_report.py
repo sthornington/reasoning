@@ -1,6 +1,5 @@
 """Compare joint decisions with a fixed ranking and verify deployed behavior."""
 
-
 import rule_joint_replay as replay
 import rule_joint_trial as trial
 from followups import row
@@ -264,4 +263,108 @@ def report():
         lines.extend(deployment(files))
         lines.extend(replay.report())
         lines.extend(behavior(files))
+        lines.extend(isolated(files))
+    return lines
+
+
+def damage(base, minus19, minus14, both):
+    a = base - minus19
+    b = base - minus14
+    lost = base - both
+    return (
+        len(base),
+        len(a - b),
+        len(b - a),
+        len(a & b),
+        len(lost - (a | b)),
+        len((a | b) - lost),
+        len(lost),
+    )
+
+
+def opening(arm, data):
+    from collections import Counter
+
+    seq = [
+        r["actions"][0][0] for panel in ("first", "second") for r in data[panel]["rows"]
+    ]
+    counts = Counter(seq)
+    if len(seq) != 240 or set(counts) - {"cutoff", "invalid", "facts", "web", "answer"}:
+        raise ValueError("Invalid opening categories")
+    return row(
+        arm, *(counts[k] for k in ("cutoff", "invalid", "facts", "web", "answer"))
+    )
+
+
+def isolated(files):
+    study = trial.isolate
+    if not study.DONE.exists() or not trial.marker("repeat", "direct").exists():
+        return []
+    records = {**files, **study.checked()}
+    records_by_arm = {}
+    actions = []
+    performance = []
+    for k in (*study.ARMS, "joint2"):
+        p = trial.marker(k, "direct")
+        if not p.exists():
+            continue
+        result, _ = trial.checked(k, "direct", records)
+        v = categories("direct", result)
+        records_by_arm[k] = v
+        actions.append(opening(k, trial.read(p)["data"]))
+        performance.append(
+            row(
+                k,
+                f"{records[k]['parameters']:,}",
+                f"{records[k]['bytes']:,}",
+                result["first"]["first"] + len(result["second"]["first"]),
+                result["first"]["grounded"] + len(result["second"]["correct"]),
+                len(v["All searches"][1]),
+                len(v["All readings"][1]),
+            )
+        )
+    old = categories("direct", trial.original("direct")[0])
+    diffs = [
+        len(before[1] ^ records_by_arm["repeat"][k][1])
+        for k, before in old.items()
+        if k.startswith("All ")
+    ]
+    lines = [
+        "### Can we isolate which deletion stopped the search?",
+        "",
+        f"The [two-block diagnostic](ACTIVATIONS.md#at-which-removal-does-the-first-action-fail) repeats the intact model through the same evaluator as the reduced files. The counts of outcomes that differed from the earlier intact run were {diffs[0]} for search and {diffs[1]} for reading. Minus19 and Minus14 each remove one of the two blocks missing in Joint2. We chose this comparison after observing the two-block failure.",
+        "",
+        "| File | Stored parameters | Bytes | First /192 | Grounded /192 | Minimal /192 | Reading /48 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *performance,
+        "",
+        "The 240 opening replies include both searches and reading controls. A syntactically valid tool request can still use the wrong source or argument.",
+        "",
+        "| File | At limit | Invalid | Facts request | Web request | Direct answer |",
+        "|---|---:|---:|---:|---:|---:|",
+        *actions,
+        "",
+    ]
+    if len(actions) == 4:
+        lines.extend(
+            [
+                "Restrict to cases the intact rerun solved. Lost at 19 alone means deleting 19 failed while deleting 14 succeeded, and conversely for 14 alone. Either means either single cut caused failure. Combined only means each single cut succeeded but removing both failed. Recovered counts cases the combined cut solved after at least one single failure.",
+                "",
+                "| Task | Intact | Lost at 19 alone | Lost at 14 alone | Either | Combined only | Recovered | Lost with both removed |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|",
+                *[
+                    row(
+                        label,
+                        *damage(
+                            *(
+                                records_by_arm[k][label][1]
+                                for k in ("repeat", "minus19", "minus14", "joint2")
+                            )
+                        ),
+                    )
+                    for label in ("All searches", "All readings")
+                ],
+                "",
+            ]
+        )
     return lines

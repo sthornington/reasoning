@@ -2,6 +2,8 @@
 
 **The 1.62B model recovered the ability to finish replies but lost most of the teacher’s successes.** Removing ten blocks saved 29.1% of the file. On 1,020 short prompts, plain removal yielded no correct answers. Repairing one projection restored 200. The 2.39B student got 419 right. On two extended logic panels the smaller file kept only four of 111 teacher successes. It completed none of 192 searches.
 
+[Removing block 14](INQUIRY.md#which-block-stopped-the-wider-student-from-calling-tools) eliminated every valid opening tool call in the wider student. Removing block 19 left 120 calls. The [combined intervention](INQUIRY.md#did-updating-the-ranking-help-at-the-same-file-size) predicted exactly which first tokens the exported files would produce on the calibration check.
+
 The 1.62B repair also lost all four pairs the 2.39B model solved in a [broader test of reasoning and games](INQUIRY.md#how-early-did-the-broader-reasoning-loss-appear). The effect of skipping a single block was fairly repeatable for tool requests and logic. The combined ranking was much less stable. [Did the rankings carry over to a wider model?](INQUIRY.md#does-the-ranking-carry-over-to-the-intact-student) · [How well did the block rankings repeat?](INQUIRY.md#how-well-did-the-block-rankings-repeat)
 
 [Could it still use tools?](INQUIRY.md#could-the-16-block-model-still-use-tools) · [Which answers survived?](INQUIRY.md#did-the-smaller-file-still-work) · [Did matching the rule change help?](INQUIRY.md#did-matching-the-rule-change-help) · [How did we remove ten blocks?](INQUIRY.md#what-happened-when-we-removed-ten-blocks) · [What did the average error miss?](INQUIRY.md#what-did-the-average-error-miss)
@@ -6572,3 +6574,43 @@ The first run failed a token agreement check for the optional adapter and was ex
 | 3.22B → 2.39B | 0.01 | 0.50 | 0.56 | 0.63 |
 
 The [full comparison](reports/cognition.md#do-the-same-blocks-matter-in-the-wider-student) uses different prompts on each side of every correlation. The same 22 selection prompts gave both models the same top choice out of 877 layouts. On the separate 22 check prompts, that layout fell to 198th in Project and 253rd in the wider model. The two students share architecture and training history. These data give us a way to identify sensitivity on particular tasks. They do not establish a general rule for removing weights or retaining reasoning.
+
+### Did the distributed repairs preserve reasoning?
+
+**The choice of layout mattered after repair.** Without repairs, neither layout got any of 1,020 short answers right. Both repaired files have the same 1,623,297,024 parameters, the same 1,001,504,864 bytes and seven edited projections. They used the same 44 fitting prompts and 24-token answer limit. The results below use standalone files without the optional adapter.
+
+| Layout | Short answers /1,020 | At limit | Extended pairs /144 | Kept /111 teacher successes |
+|---|---:|---:|---:|---:|
+| Least disruption | 225 | 4 | 6 | 4 |
+| Most disruption | 124 | 0 | 0 | 0 |
+| Earlier consecutive gap | 200 | 5 | 5 | 4 |
+
+The selected layout gained one teacher success over the earlier consecutive gap and lost another. Its four additional teacher successes over the opposite layout came from three of 24 groups of puzzles. The [grouped comparison](reports/cognition.md#did-the-change-to-the-down-projection-improve-complete-answers) gives a two-sided p-value of 0.25. Evidence of better reasoning remains weak. The single gap used a different batching policy.
+
+### Did updating the ranking help at the same file size?
+
+We returned to the intact 3.22B student. At each step we bypassed one further block while keeping the previous cuts active. We compared this with choosing from the original ranking, matching storage at each step. The first two choices agreed. [All 418 single-block comparisons](reports/cognition.md#what-changes-when-we-choose-each-removal-with-previous-cuts-active) reproduced the earlier score and change in leading token.
+
+| Blocks removed | Joint check cost | Frozen check cost | Joint token changes /22 | Frozen token changes /22 |
+|---|---:|---:|---:|---:|
+| 2 | 0.2771 | 0.2771 | 7 | 7 |
+| 4 | 0.6125 | 0.7878 | 16 | 13 |
+| 6 | 0.8353 | 0.9380 | 15 | 19 |
+| 8 | 0.9371 | 0.9871 | 21 | 22 |
+
+Lower cost means the distribution of next tokens stayed closer to the intact model. That prediction transferred to the check split after every step where the two paths differed. At four removals, the joint path still changed the most likely token on more prompts. Neither path completed a single search after four or eight removals.
+
+[All six physical files](reports/cognition.md#did-the-physical-files-reproduce-the-bypass-predictions) reproduced every predicted first token across the 44 diagnostic prompts, and the divergences agreed to the recorded precision. Each eight-block export stored 2,370,419,712 parameters in 1,392,326,112 bytes, down about 25% in bytes. Median time to first logits fell from 30.46 ms to 21.99 ms for the joint file. Both eight-block files exhausted the 24-token allowance on all 240 opening replies in the offline tool and reading tests.
+
+### Which block stopped the wider student from calling tools?
+
+**Block 14 was necessary for successful calls under these conditions.** We returned to the first two choices and removed each separately. All four runs used the same evaluator. The 240 opening replies include 192 searches and 48 reading controls. A valid call can still query the wrong source or month.
+
+| Removed blocks | Opening tool calls | At limit | Invalid | Minimal searches /192 | Readings /48 |
+|---|---:|---:|---:|---:|---:|
+| None | 146 | 0 | 0 | 29 | 36 |
+| 19 | 120 | 0 | 5 | 27 | 30 |
+| 14 | 0 | 114 | 105 | 0 | 10 |
+| 14 and 19 | 0 | 171 | 37 | 0 | 11 |
+
+The [paired outcomes](reports/cognition.md#can-we-isolate-which-deletion-stopped-the-search) show that removing block 19 lost three of the 29 searches the intact rerun solved and gained one. Removing block 14 lost all 29. The intact rerun changed one search outcome and two reading outcomes compared with the earlier intact run. The 120B teacher completed 47 minimal searches and 33 readings. These panels were reused to diagnose the failure, so the result needs independent replication.

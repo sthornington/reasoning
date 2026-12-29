@@ -5,6 +5,8 @@ import sys
 
 import rule_bridge_general as b
 import rule_joint_fit as fit
+import rule_joint_isolate as isolate
+import rule_joint_parts as parts
 from binding_portable import checksum
 from skills_probe import digest
 from width_study import read
@@ -15,8 +17,18 @@ ROOT = fit.ROOT
 TASKS = ("direct", "fresh")
 
 
+def study(arm):
+    if arm in fit.ARMS:
+        return fit
+    if arm in parts.ARMS:
+        return parts
+    if arm in isolate.ARMS:
+        return isolate
+    raise ValueError("Unknown study")
+
+
 def marker(arm, task):
-    if arm not in fit.ARMS or task not in TASKS:
+    if task not in TASKS or (study(arm) in (isolate, parts) and task != "direct"):
         raise ValueError("Unexpected deployment")
     return ROOT / f"{arm}-{task}.json"
 
@@ -29,7 +41,7 @@ def job(arm, task):
         f"rule-joint-{task}-{arm}",
         marker(arm, task),
         (*origin.command[:-3], "rule_joint_trial.py", arm, task),
-        (fit.DONE, c.marker(b.RAW, task)),
+        (study(arm).DONE, c.marker(b.RAW, task)),
     )
 
 
@@ -40,7 +52,7 @@ def config(arm, task, files):
         **old,
         "model": files[arm]["sha256"],
         "role": "joint-depth-" + arm,
-        "widths": [fit.WIDTH] * (26 - fit.ARMS[arm]),
+        "widths": [fit.WIDTH] * (26 - study(arm).ARMS[arm]),
     }
 
 
@@ -88,8 +100,8 @@ def checked(arm, task, files, file=None):
 
 
 def run(arm, task):
-    path = fit.path(arm)
-    files = fit.checked(arm)
+    path = study(arm).path(arm)
+    files = study(arm).checked(arm)
     cfg = config(arm, task, files)
     dest = marker(arm, task)
     tmp = dest.with_suffix(".partial.json")

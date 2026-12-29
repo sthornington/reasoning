@@ -17692,6 +17692,54 @@ Cut removes the blocks. Repack also requantizes the preceding down projection. R
 | least | conditional | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
 | least | conditional | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
 | least | conditional | First two extended | 144 | 39 | 0 | 0 | 39 | 111 | 0 | 111 | 0 | 33 |
+| leastfit | base | Brief | 216 | 28 | 7 | 6 | 27 | – | – | – | – | – |
+| leastfit | base | Extended | 216 | 33 | 6 | 5 | 32 | 170 | 4 | 166 | 3 | 26 |
+| leastfit | base | logic | 48 | 22 | 8 | 2 | 16 | – | – | – | – | – |
+| leastfit | base | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| leastfit | base | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| leastfit | base | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| leastfit | base | Other | 24 | 5 | 2 | 1 | 4 | – | – | – | – | – |
+| leastfit | base | First two extended | 144 | 18 | 6 | 5 | 17 | 111 | 4 | 107 | 3 | 14 |
+| leastfit | conditional | Brief | 216 | 28 | 7 | 6 | 27 | – | – | – | – | – |
+| leastfit | conditional | Extended | 216 | 58 | 17 | 7 | 48 | 170 | 13 | 157 | 5 | 40 |
+| leastfit | conditional | logic | 48 | 22 | 7 | 1 | 16 | – | – | – | – | – |
+| leastfit | conditional | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| leastfit | conditional | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| leastfit | conditional | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| leastfit | conditional | Other | 24 | 5 | 2 | 1 | 4 | – | – | – | – | – |
+| leastfit | conditional | First two extended | 144 | 39 | 15 | 5 | 29 | 111 | 12 | 99 | 4 | 25 |
+| most | base | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| most | base | Extended | 216 | 33 | 0 | 0 | 33 | 170 | 0 | 170 | 0 | 27 |
+| most | base | logic | 48 | 22 | 0 | 0 | 22 | – | – | – | – | – |
+| most | base | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| most | base | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| most | base | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| most | base | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| most | base | First two extended | 144 | 18 | 0 | 0 | 18 | 111 | 0 | 111 | 0 | 15 |
+| most | conditional | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| most | conditional | Extended | 216 | 58 | 0 | 0 | 58 | 170 | 0 | 170 | 0 | 48 |
+| most | conditional | logic | 48 | 22 | 0 | 0 | 22 | – | – | – | – | – |
+| most | conditional | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| most | conditional | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| most | conditional | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| most | conditional | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| most | conditional | First two extended | 144 | 39 | 0 | 0 | 39 | 111 | 0 | 111 | 0 | 33 |
+| mostfit | base | Brief | 216 | 28 | 1 | 1 | 28 | – | – | – | – | – |
+| mostfit | base | Extended | 216 | 33 | 0 | 0 | 33 | 170 | 0 | 170 | 0 | 27 |
+| mostfit | base | logic | 48 | 22 | 5 | 3 | 20 | – | – | – | – | – |
+| mostfit | base | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| mostfit | base | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| mostfit | base | Requests | 24 | 15 | 4 | 0 | 11 | – | – | – | – | – |
+| mostfit | base | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| mostfit | base | First two extended | 144 | 18 | 0 | 0 | 18 | 111 | 0 | 111 | 0 | 15 |
+| mostfit | conditional | Brief | 216 | 28 | 1 | 1 | 28 | – | – | – | – | – |
+| mostfit | conditional | Extended | 216 | 58 | 0 | 0 | 58 | 170 | 0 | 170 | 0 | 48 |
+| mostfit | conditional | logic | 48 | 22 | 3 | 1 | 20 | – | – | – | – | – |
+| mostfit | conditional | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| mostfit | conditional | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| mostfit | conditional | Requests | 24 | 15 | 4 | 0 | 11 | – | – | – | – | – |
+| mostfit | conditional | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| mostfit | conditional | First two extended | 144 | 39 | 0 | 0 | 39 | 111 | 0 | 111 | 0 | 33 |
 | project | tools | Search A | 72 | 9 | 9 | 0 | 0 | 27 | 4 | 23 | 0 | 0 |
 | project | tools | Read A | 24 | 10 | 10 | 0 | 0 | 18 | 7 | 11 | 0 | 0 |
 | project | tools | Search B | 120 | 13 | 13 | 0 | 0 | 20 | 4 | 16 | 0 | 0 |
@@ -17806,6 +17854,12 @@ Each mode has 1,020 individual prompts with a 24-token answer limit. Extra count
 | swapped | conditional | 231 | 784 | 0 | 5 | 947.59 | 768.00 | 268.03 | 46.44 |
 | least | base | 0 | 449 | 44 | 527 | 947.59 | 768.00 | 268.03 | 93.92 |
 | least | conditional | 0 | 419 | 44 | 557 | 947.59 | 768.00 | 268.03 | 93.92 |
+| leastfit | base | 225 | 786 | 5 | 4 | 947.59 | 768.00 | 268.03 | 94.17 |
+| leastfit | conditional | 267 | 739 | 7 | 7 | 947.59 | 768.00 | 268.03 | 94.17 |
+| most | base | 0 | 0 | 0 | 1020 | 947.59 | 768.00 | 268.03 | 93.06 |
+| most | conditional | 0 | 0 | 0 | 1020 | 947.59 | 768.00 | 268.03 | 93.06 |
+| mostfit | base | 124 | 896 | 0 | 0 | 947.59 | 768.00 | 268.03 | 93.10 |
+| mostfit | conditional | 178 | 840 | 2 | 0 | 947.59 | 768.00 | 268.03 | 93.10 |
 
 ### Did the change to the down projection improve complete answers?
 
@@ -17833,10 +17887,197 @@ The two earlier panels provide 144 instruction pairs from 24 groups of people. C
 | conditional | paired | repair | Teacher | 7 | 8 | 1 | 0 | 1 | 0 | 23 | 1.0000 |
 | conditional | paired | swapped | All | 5 | 12 | 7 | 0 | 5 | 0 | 19 | 0.0625 |
 | conditional | paired | swapped | Teacher | 4 | 8 | 4 | 0 | 3 | 0 | 21 | 0.2500 |
+| base | least | most | All | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| base | least | most | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
 | base | least | cut | All | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
 | base | least | cut | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| conditional | least | most | All | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| conditional | least | most | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
 | conditional | least | cut | All | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
 | conditional | least | cut | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| base | leastfit | least | All | 0 | 6 | 6 | 0 | 4 | 0 | 20 | 0.1250 |
+| base | leastfit | least | Teacher | 0 | 4 | 4 | 0 | 3 | 0 | 21 | 0.2500 |
+| base | leastfit | mostfit | All | 0 | 6 | 6 | 0 | 4 | 0 | 20 | 0.1250 |
+| base | leastfit | mostfit | Teacher | 0 | 4 | 4 | 0 | 3 | 0 | 21 | 0.2500 |
+| base | leastfit | repair | All | 5 | 6 | 3 | 2 | 2 | 1 | 21 | 1.0000 |
+| base | leastfit | repair | Teacher | 4 | 4 | 1 | 1 | 1 | 1 | 22 | 1.0000 |
+| conditional | leastfit | least | All | 0 | 15 | 15 | 0 | 8 | 0 | 16 | 0.0078 |
+| conditional | leastfit | least | Teacher | 0 | 12 | 12 | 0 | 7 | 0 | 17 | 0.0156 |
+| conditional | leastfit | mostfit | All | 0 | 15 | 15 | 0 | 8 | 0 | 16 | 0.0078 |
+| conditional | leastfit | mostfit | Teacher | 0 | 12 | 12 | 0 | 7 | 0 | 17 | 0.0156 |
+| conditional | leastfit | repair | All | 11 | 15 | 11 | 7 | 6 | 3 | 15 | 0.3984 |
+| conditional | leastfit | repair | Teacher | 7 | 12 | 9 | 4 | 5 | 1 | 18 | 0.1875 |
+| base | mostfit | most | All | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| base | mostfit | most | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| conditional | mostfit | most | All | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| conditional | mostfit | most | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+
+### What changes when we choose each removal with previous cuts active?
+
+The [wider student experiment](ACTIVATIONS.md#can-we-choose-each-cut-while-the-previous-cuts-are-active) started from the intact 26-block student. Each proposed cut replaced a block’s output with its current input at every position. The independent single-block run and this run shared 418 comparisons. The two measurements disagreed on whether the leading token changed in 0 comparisons. The maximum absolute difference in KL divergence was 0 nats. All 44 diagnostic prompts passed exact self substitution and replay.
+
+Joint tries every remaining candidate at each step with all earlier substitutions active. Frozen keeps the initial ranking and takes a block in the same precision class as the joint choice. Rank shows the position of that candidate among joint alternatives at this step. A dash means the joint path already removed it. Both paths accumulate their own cuts. The first step is identical by construction.
+
+Cost is one minus exp(−KL) per prompt, averaged first within each category and then across the three categories. Lower means closer to the intact next-token distribution. Each split has 22 prompts. Changes counts different top tokens. The last three columns split the check changes by category. These reused prompts guide the experiment. The model’s most probable token may be wrong.
+
+| Cuts | Path | Next block | Rank | Select cost | Check cost | Select changes | Check changes | General /4 | Tool /6 | Logic /12 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | joint | 19 | 1 | 0.0953 | 0.0480 | 1 | 3 | 0 | 2 | 1 |
+| 1 | frozen | 19 | 1 | 0.0953 | 0.0480 | 1 | 3 | 0 | 2 | 1 |
+| 2 | joint | 14 | 1 | 0.2015 | 0.2771 | 3 | 7 | 1 | 4 | 2 |
+| 2 | frozen | 14 | 1 | 0.2015 | 0.2771 | 3 | 7 | 1 | 4 | 2 |
+| 3 | joint | 8 | 1 | 0.3257 | 0.4488 | 6 | 12 | 4 | 5 | 3 |
+| 3 | frozen | 23 | 13 | 0.5537 | 0.5373 | 7 | 10 | 2 | 5 | 3 |
+| 4 | joint | 13 | 1 | 0.5173 | 0.6125 | 10 | 16 | 2 | 6 | 8 |
+| 4 | frozen | 6 | 9 | 0.7531 | 0.7878 | 14 | 13 | 4 | 4 | 5 |
+| 5 | joint | 9 | 1 | 0.6581 | 0.6796 | 12 | 15 | 4 | 6 | 5 |
+| 5 | frozen | 15 | 2 | 0.7983 | 0.8088 | 17 | 17 | 4 | 4 | 9 |
+| 6 | joint | 21 | 1 | 0.7271 | 0.8353 | 12 | 15 | 4 | 6 | 5 |
+| 6 | frozen | 9 | – | 0.8684 | 0.9380 | 17 | 19 | 4 | 6 | 9 |
+| 7 | joint | 7 | 1 | 0.8023 | 0.9283 | 14 | 16 | 4 | 6 | 6 |
+| 7 | frozen | 10 | 3 | 0.9009 | 0.9521 | 17 | 19 | 4 | 4 | 11 |
+| 8 | joint | 10 | 1 | 0.8882 | 0.9371 | 15 | 21 | 3 | 6 | 12 |
+| 8 | frozen | 13 | – | 0.9862 | 0.9871 | 22 | 22 | 4 | 6 | 12 |
+
+### How much storage does each depth reduction save?
+
+All files retain the embedding, first six blocks, last block and final normalization. Every surviving tensor was checked byte for byte after renumbering and reopening. Parameters include padding to a feed-forward width of 8,448. File savings are relative to the intact quantized export. The models run without intervention code.
+
+| File | Blocks | Removed | Stored parameters | Padding | Bytes | Saved |
+|---|---:|---|---:|---:|---:|---:|
+| Intact | 26 | – | 3,244,981,248 | 23,003,136 | 1,858,489,248 | 0.00% |
+| joint2 | 24 | 14, 19 | 3,026,340,864 | 21,233,664 | 1,741,542,976 | 6.29% |
+| joint4 | 22 | 8, 13, 14, 19 | 2,807,700,480 | 19,464,192 | 1,624,596,672 | 12.59% |
+| frozen4 | 22 | 6, 14, 19, 23 | 2,807,700,480 | 19,464,192 | 1,624,596,672 | 12.59% |
+| joint6 | 20 | 8, 9, 13, 14, 19, 21 | 2,589,060,096 | 17,694,720 | 1,508,461,376 | 18.83% |
+| joint8 | 18 | 7, 8, 9, 10, 13, 14, 19, 21 | 2,370,419,712 | 15,925,248 | 1,392,326,112 | 25.08% |
+| frozen8 | 18 | 6, 9, 10, 13, 14, 15, 19, 23 | 2,370,419,712 | 15,925,248 | 1,392,326,112 | 25.08% |
+
+### Did the physical files reproduce the bypass predictions?
+
+We [replayed the 44 diagnostic prompts](ACTIVATIONS.md#does-bypassing-a-block-predict-the-deployed-model) in the stock model with the activation callback disabled. Match counts top tokens identical to those predicted with cumulative bypasses. The intact row checks the effect of the callback itself. The error column compares each prompt’s divergence from the intact model in the two runs. Token agreement on this sample cannot establish equivalence of complete answers.
+
+The last two columns time a single request from the start of prompt processing with a cleared cache to logits copied to the host. The intact file ran first. One untimed pass preceded three timed passes with identical logits. The table gives the median and 90th percentile of the 44 per-prompt medians. Loading, tokenization, text generation beyond the first decision and tool execution are excluded.
+
+| File | Match /44 | Maximum absolute KL error in nats | Median ms | P90 ms |
+|---|---:|---:|---:|---:|
+| intact | 44 | 0 | 30.46 | 38.62 |
+| joint2 | 44 | 0 | 28.36 | 36.12 |
+| joint4 | 44 | 0 | 26.38 | 32.71 |
+| frozen4 | 44 | 0 | 26.61 | 32.49 |
+| joint6 | 44 | 0 | 24.05 | 29.80 |
+| joint8 | 44 | 0 | 21.99 | 27.43 |
+| frozen8 | 44 | 0 | 22.00 | 27.34 |
+
+### Does reconsidering each cut protect complete decisions?
+
+Compare each physical file with the intact student on the same problems. Kept and missed partition the 120B teacher’s successes. Teacher gains and losses restrict changes relative to the intact student to problems that the teacher solved. Search requires the designated minimal calls and a grounded answer. Read supplies all necessary evidence. These offline tasks allow 24 tokens per action. The separate reasoning panel allows 768 tokens per question or game turn and requires both members of each pair. These panels have been used before.
+
+| File | Capability | Cases | Intact | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| Intact | Read A | 24 | 16 | 16 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| Intact | Search B | 120 | 28 | 28 | 0 | 0 | 20 | 10 | 10 | 0 | 0 |
+| Intact | Read B | 24 | 20 | 20 | 0 | 0 | 15 | 12 | 3 | 0 | 0 |
+| Intact | All searches | 192 | 28 | 28 | 0 | 0 | 47 | 10 | 37 | 0 | 0 |
+| Intact | All readings | 48 | 36 | 36 | 0 | 0 | 33 | 28 | 5 | 0 | 0 |
+| joint2 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| joint2 | Read A | 24 | 16 | 10 | 4 | 10 | 18 | 6 | 12 | 0 | 10 |
+| joint2 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| joint2 | Read B | 24 | 20 | 1 | 0 | 19 | 15 | 1 | 14 | 0 | 11 |
+| joint2 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| joint2 | All readings | 48 | 36 | 11 | 4 | 29 | 33 | 7 | 26 | 0 | 21 |
+| joint4 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| joint4 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| joint4 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| joint4 | Read B | 24 | 20 | 2 | 0 | 18 | 15 | 0 | 15 | 0 | 12 |
+| joint4 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| joint4 | All readings | 48 | 36 | 2 | 0 | 34 | 33 | 0 | 33 | 0 | 28 |
+| frozen4 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| frozen4 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| frozen4 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| frozen4 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| frozen4 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| frozen4 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| joint6 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| joint6 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| joint6 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| joint6 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| joint6 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| joint6 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| joint8 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| joint8 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| joint8 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| joint8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| joint8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| joint8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| frozen8 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| frozen8 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| frozen8 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| frozen8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| frozen8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| frozen8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+
+These comparisons hold bytes and parameter counts fixed. Joint only and Frozen only count successes unique to that path. The last four columns restrict the comparison to cases the teacher solved.
+
+| Cuts | Capability | Joint | Frozen | Joint only | Frozen only | Teacher joint | Teacher frozen | Teacher joint only | Teacher frozen only |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | All searches | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | All readings | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 8 | All searches | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8 | All readings | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+First counts a correct first request and argument. Grounded requires the necessary evidence and the correct decision, record and measurement. Minimal also enforces the precise calls in order. Reading is scored separately.
+
+| Model | First A | Grounded A | Minimal A | Read A | First B | Grounded B | Minimal B | Read B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 54 | 39 | 27 | 18 | 29 | 23 | 20 | 15 |
+| Intact | 0 | 0 | 0 | 16 | 37 | 28 | 28 | 20 |
+| joint2 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 1 |
+| joint4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| frozen4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| frozen8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Time sums inference calls for the entire panel and excludes model loading. Query counts and reply lengths can differ. Buffers are server allocations in MiB and exclude host memory. These timings do not measure single-query latency.
+
+| Panel | File | Seconds | Model | KV | Compute | Total MiB |
+|---|---|---:|---:|---:|---:|---:|
+| direct | Intact | 14.30 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
+| direct | joint2 | 15.06 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| direct | joint4 | 10.64 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | frozen4 | 12.67 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | joint6 | 14.41 | 1,431.06 | 1,440.00 | 52.92 | 2,923.98 |
+| direct | joint8 | 9.51 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
+| direct | frozen8 | 9.56 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
+
+### Can we isolate which deletion stopped the search?
+
+The [two-block diagnostic](ACTIVATIONS.md#at-which-removal-does-the-first-action-fail) repeats the intact model through the same evaluator as the reduced files. The counts of outcomes that differed from the earlier intact run were 1 for search and 2 for reading. Minus19 and Minus14 each remove one of the two blocks missing in Joint2. We chose this comparison after observing the two-block failure.
+
+| File | Stored parameters | Bytes | First /192 | Grounded /192 | Minimal /192 | Reading /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| repeat | 3,244,981,248 | 1,858,489,248 | 38 | 29 | 29 | 36 |
+| minus19 | 3,135,661,056 | 1,800,421,600 | 35 | 27 | 27 | 30 |
+| minus14 | 3,135,661,056 | 1,799,610,592 | 0 | 0 | 0 | 10 |
+| joint2 | 3,026,340,864 | 1,741,542,976 | 0 | 0 | 0 | 11 |
+
+The 240 opening replies include both searches and reading controls. A syntactically valid tool request can still use the wrong source or argument.
+
+| File | At limit | Invalid | Facts request | Web request | Direct answer |
+|---|---:|---:|---:|---:|---:|
+| repeat | 0 | 0 | 0 | 146 | 94 |
+| minus19 | 0 | 5 | 0 | 120 | 115 |
+| minus14 | 114 | 105 | 0 | 0 | 21 |
+| joint2 | 171 | 37 | 0 | 0 | 32 |
+
+Restrict to cases the intact rerun solved. Lost at 19 alone means deleting 19 failed while deleting 14 succeeded, and conversely for 14 alone. Either means either single cut caused failure. Combined only means each single cut succeeded but removing both failed. Recovered counts cases the combined cut solved after at least one single failure.
+
+| Task | Intact | Lost at 19 alone | Lost at 14 alone | Either | Combined only | Recovered | Lost with both removed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| All searches | 29 | 0 | 26 | 3 | 0 | 0 | 29 |
+| All readings | 36 | 0 | 21 | 9 | 0 | 1 | 29 |
 
 ### Which stage of generation changed the decision?
 

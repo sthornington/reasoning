@@ -1848,8 +1848,14 @@ def order_followups(early_layouts, trimmed):
                                                     for layout in rule_joint_trial.fit.ARMS:
                                                         yield rule_joint_trial.job(layout, "direct")
                                                     yield rule_joint_replay.job()
+                                                    yield rule_joint_trial.isolate.job()
+                                                    for isolate in rule_joint_trial.isolate.ARMS:
+                                                        yield rule_joint_trial.job(isolate, "direct")
+                                                    for part in rule_joint_trial.parts.ARMS:
+                                                        yield rule_joint_trial.job(part, "direct")
                                                     for depth_arm in rule_depth_trial.ALL:
                                                         yield rule_depth_trial.job(depth_arm, "fresh")
+                                                    yield rule_joint_trial.parts.job()
                                                     for layout in rule_joint_trial.fit.ARMS:
                                                         yield rule_joint_trial.job(layout, "fresh")
                                                     for depth_model in rule_depth_patch.FILES:

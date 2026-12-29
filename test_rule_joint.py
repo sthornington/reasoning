@@ -117,3 +117,32 @@ class JointTests(TestCase):
             report.categories("fresh", puzzles)["All pairs"],
             (16, {("logic", 1), ("riddle", 1)}),
         )
+
+    def test_factorial(self):
+        import rule_joint_report as report
+
+        self.assertEqual(
+            report.damage({1, 2, 3, 4, 5}, {2, 4, 5}, {1, 4, 5}, {3, 5}),
+            (5, 1, 1, 1, 1, 1, 3),
+        )
+        for name in trial.isolate.ARMS:
+            self.assertIn(trial.isolate.DONE, trial.job(name, "direct").requires)
+            with self.assertRaises(ValueError):
+                trial.job(name, "fresh")
+        self.assertIn(fit.DONE, trial.isolate.job().requires)
+
+    def test_projected_ablations(self):
+        parts = trial.parts
+        self.assertEqual(len(parts.EDITS), 6)
+        for name, (block, fields) in parts.EDITS.items():
+            self.assertEqual(parts.ARMS[name], 0)
+            self.assertEqual(
+                set(parts.names(name)),
+                {f"blk.{block}.{parts.KEYS[field]}.weight" for field in fields},
+            )
+            self.assertIn(parts.DONE, trial.job(name, "direct").requires)
+            self.assertRaises(ValueError, trial.job, name, "fresh")
+        self.assertEqual(
+            set(parts.job().requires),
+            {trial.marker(k, "direct") for k in trial.isolate.ARMS},
+        )
