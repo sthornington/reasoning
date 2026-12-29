@@ -7874,6 +7874,10 @@ We then asked each file to produce answers from the question alone. Both new cop
 
 The equal-size exchange passed [53 of 192 searches](reports/cognition.md#did-ranking-complete-responses-preserve-independent-decisions). It gained three and lost four against Shield. Among the 47 searches the short-budget teacher solved, it kept all 18 Shield had passed and gained two. Reading held at 27 of 48 with one success changing each way. Four losses outside the teacher's successful set still matter. We need the corresponding search results for the earlier exchange to compare the rankings at fixed size. This file saves no bytes.
 
+The exchange performed worse on another catalog year. Requiring both phrasings to pass, it lost five of Shield's 27 successful searches and gained none. Reading kept the same ten successes. Only two of 60 paired searches passed in both directions, down from five.
+
+Deleting the selected groups alone saved 3,766,144 bytes, or 0.24% of the file. Across the two original catalogs it kept all 27 of Shield's two-source successes and all 27 readings. It gained one two-source search and lost three searches that needed a single source. Twice it requested a card already supplied. Once it made an extra request after gathering the evidence. The smaller file therefore passed 52 of 192 searches. It preserved all 18 that Shield and the short-budget teacher had solved together, leaving 29 teacher successes unrecovered.
+
 ### Why did an irrelevant measurement help?
 
 A local database card identifies which month to look up. When both the card and the measurement were missing, Free, Shield and Shuffle all went straight to the web on all 48 searches. Giving Shield a measurement from the wrong month restored 45 correct database requests and 27 complete searches. The question, other cards and required actions stayed fixed. With the correct card already present, adding an irrelevant measurement instead reduced correct first requests from 22 to eight out of 24.
