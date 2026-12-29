@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+We sorted the same 2.69B model weights to reduce the error caused by storing them at low precision. Packing error fell in all 26 layers, by 27.4% overall. Including the damage from removing channels, the improvement shrank to 1.7%. It retained 22 of 48 teacher reasoning pairs, up from 21, and completed 11 of 192 searches, down from 15.
+
+The [sorting comparison](INQUIRY.md#did-sorting-the-same-surviving-weights-protect-their-computation) isolates the contribution of keeping the original quantization scales. All four files used the same parameter count and file size. The one-pair increase is inconclusive.
+
 We can transfer part of a search skill between two 2.39B versions of the same student. Neither version conserved intelligence. The stronger reasoning model went from zero to 11 successful searches out of 192, but kept only 8 of the teacher’s 48 solved reasoning pairs, down from 12. The other gained 25 searches and lost seven reading successes on balance.
 
 The [transfer experiment](INQUIRY.md#can-we-move-a-search-skill-to-the-better-reasoning-file) used 24 tokens per search turn and 768 per reasoning question or game turn. The 120B teacher completed 47 searches at the short limit and 188 with deliberation. Longer searches for the two transfers are pending. In the [restoration test](INQUIRY.md#can-we-undo-just-the-changes-that-cause-unnecessary-searches), correct first requests rose from 45 to 57 on the first file, but finished searches fell to eight. The second file lost all 25 searches. We rejected both edits.
@@ -536,7 +540,42 @@ Check actions count correct first-token categories with a supplied history on si
 
 The [activation exchanges](reports/cognition.md#which-transferred-weights-help-the-student-stop-searching) showed a larger average effect for changing the observation than for reversing the comparison in both splits and both recipients at only one of seven layers, layer 5. The check differences were +0.0078 for Joint and +0.0156 for Intact decisions. The intervals were −0.0156 to +0.0365 and +0.0052 to +0.0260. Each uses six exhibits. The layers were inspected together and the two recipients share ancestry. These data do not establish a general stopping mechanism.
 
-The [next physical test](ACTIVATIONS.md#can-we-keep-the-scales-of-important-surviving-weights) keeps the selected channels fixed and measures whether putting active channels back into their original quantization groups protects the computation. Independent reasoning and games remain required for each file.
+The [physical sorting test](ACTIVATIONS.md#can-we-keep-the-scales-of-important-surviving-weights) keeps the selected channels fixed and measures whether putting active channels back into their original quantization groups protects the computation. Independent reasoning and games remain required for each file.
+
+### Did sorting the same surviving weights protect their computation?
+
+**Sorting reduced the packing error in all 26 layers, but changed the final response more than the original cut did.** We kept exactly the same 6,144 channels per layer in four 2.69B files. Each contains 2,692,905,984 parameters in 1,572,387,744 bytes, with 3,407.9 MiB of server buffers.
+
+The [scale experiment](ACTIVATIONS.md#can-we-keep-the-scales-of-important-surviving-weights) keeps channels in their old positions within the highest-energy blocks and fills the holes with the remaining survivors. We tried this order with fresh encoding, then let each group of weights keep its original scales when that reduced error. Of 159,744 retained channels, 124,147 stayed at the same position within their block. We reused the old scales for 48.44% of the groups. The random control chose the blocks to preserve at random and used the same rule for storing their scales.
+
+| File | Packing error | Error including removal | Final premise error | Searches /192 | Teacher searches /47 | Reading /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Individual, original order | 0.08058 | 0.28675 | 1.36456 | 15 | 12 | 28 |
+| Sorted, fresh encoding | 0.06454 | 0.28288 | 1.37777 | 7 | 7 | 28 |
+| Sorted, preserve scales | 0.05848 | 0.28192 | 1.40322 | 11 | 10 | 28 |
+| Random blocks, preserve scales | 0.07019 | 0.28437 | 1.38719 | 0 | 0 | 28 |
+
+On separate inputs, packing error fell 27.43% versus the original order, 9.39% versus fresh encoding of the same order and 16.68% versus the random control. Most local damage was already present before packing. Removing the same channels without encoding caused 0.27565 relative error. Including removal, the best local reduction versus the original was 1.68%. Across the whole network, only eight of 32 premise pairs had lower error than the original order. Normalized response error rose by 2.83% with an exploratory paired 95% interval from 0.76% to 5.45%.
+
+The error components barely cancelled. In the original order, channel removal contributed 92.41% of the combined squared error, packing contributed 7.90% and their interaction subtracted 0.30%. After sorting and preserving scales the corresponding contributions were 95.60%, 4.30% and +0.10%. These shares describe projected outputs on fixed inputs. They cannot identify the cause of an individual wrong answer.
+
+The [stand-alone trials](reports/cognition.md#does-keeping-the-original-scale-groups-help-a-physical-cut) used 24 tokens per turn for every file and the 120B teacher. Preserving scales kept all seven teacher searches completed by fresh encoding of the same order and added three. Against the original order it lost two and gained none. It retained exactly the same 26 of the teacher’s 33 readings as the original order. The four files took 9.7, 7.9, 8.4 and 7.5 seconds respectively in table order for both batches without loading. Different numbers of calls make those times unsuitable for estimating per-token speed.
+
+**On [reasoning and games](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) the sorted file gained four teacher pairs and lost three versus the original order.** The interval for the net gain of one was −4 to +6. Relative to the intact 3.22B parent, the sorted file gained one teacher pair and lost nine. The interval for the net loss of eight was −13 to −3. The 120B teacher solved 48 of 56 pairs, with 768 tokens per question or game turn.
+
+| Teacher successes | Teacher | Intact 3.22B | Original order 2.69B | Sorted 2.69B |
+|---|---:|---:|---:|---:|
+| Arithmetic | 7 | 7 | 6 | 6 |
+| Ordering | 8 | 7 | 2 | 3 |
+| Coordinates | 8 | 8 | 8 | 8 |
+| Supplied evidence | 8 | 6 | 4 | 4 |
+| Logic | 8 | 0 | 0 | 0 |
+| Riddles | 8 | 1 | 0 | 0 |
+| Rule induction | 1 | 1 | 1 | 1 |
+| Pairs retained | 48 | 30 | 21 | 22 |
+| Games won | 12 | 11 | 0 | 2 |
+
+The [game records](reports/cognition.md#which-game-actions-failed) distinguish understanding the order from submitting a valid move. The sorted file gave the right sequence with forbidden separators in eight additional games. It gave one wrong sequence and failed one second test. Those ten games remain losses. The sorted file used 61,175 question tokens and took 175.9 seconds for the batch including games, versus 62,246 tokens and 180.9 seconds before sorting. Load time is excluded. The reasoning comparisons with the same-order and random controls, and the 2.39B replication, are pending.
 
 ### Did optimizing channel interactions help at the same size?
 

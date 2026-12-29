@@ -16955,6 +16955,59 @@ The independent weight test restores one entry per quartet of similar changes. E
 | Intact decisions, reversed targets | 5734 | 1 | 2 | 0 | 6 | 0 | 7 | 8 | 24 |
 | Intact decisions, random undo | 5734 | 10 | 12 | 2 | 1 | 0 | 7 | 6 | 38 |
 
+### Does keeping the original scale groups help a physical cut?
+
+The [slot experiment](ACTIVATIONS.md#can-we-keep-the-scales-of-important-surviving-weights) starts with the same individual channel set at each width. Held counts channels in selected source blocks at their original position within the block. Old scales counts groups using the original scale bytes. Exact counts stationary coefficients that still match their decoded BF16 value. Reduction compares the weighted squared packing error against fresh encoding in that same order on the selection inputs.
+
+| File | Held | Share | Old scales | Exact | Reduction |
+|---|---:|---:|---:|---:|---:|
+| Preserve scales 2.69B | 124,147 | 77.72% | 48.44% | 68.22% | 32.16% |
+| Random blocks 2.69B | 116,579 | 72.98% | 25.47% | 53.89% | 10.59% |
+
+On separate prompts, Packing measures only the change in projected output due to encoding. Cut compares the unencoded retained columns with all columns. Combined compares the stored columns with all columns. Each divides the root summed squared difference by the intact output norm on the same inputs. The last two errors measure the change in the response to 32 premise reversals across the whole network before and after packing. Better counts pairs with lower final error than individual selection in original channel order. Small numerical errors do not establish preserved behavior.
+
+| File | Packing | Cut | Combined | Before packing | After packing | Better /32 | Parameters | Bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Individual 2.69B | 0.08058 | 0.27565 | 0.28675 | 1.39401 | 1.36456 | – | 2,692,905,984 | 1,572,387,744 |
+| Preserve scales 2.69B | 0.05848 | 0.27565 | 0.28192 | 1.36558 | 1.40322 | 8 | 2,692,905,984 | 1,572,387,744 |
+| Same order recoded 2.69B | 0.06454 | 0.27565 | 0.28288 | 1.36558 | 1.37777 | 16 | 2,692,905,984 | 1,572,387,744 |
+| Random blocks 2.69B | 0.07019 | 0.27565 | 0.28437 | 1.36852 | 1.38719 | 14 | 2,692,905,984 | 1,572,387,744 |
+
+The combined squared error equals the cut and packing squared errors plus twice their inner product. The three shares below divide these terms by the combined squared error on identical layer inputs. A negative interaction means partial cancellation. Cosine compares the two errors across all layers and examples. Negative layers counts individual layers with partial cancellation.
+
+| File | Cut | Packing | Interaction | Cosine | Negative layers /26 |
+|---|---:|---:|---:|---:|---:|
+| Individual 2.69B | 92.41% | 7.90% | -0.30% | -0.00562 | 11 |
+| Preserve scales 2.69B | 95.60% | 4.30% | +0.10% | +0.00249 | 10 |
+| Same order recoded 2.69B | 94.95% | 5.21% | -0.16% | -0.00359 | 11 |
+| Random blocks 2.69B | 93.96% | 6.09% | -0.05% | -0.00103 | 13 |
+
+Compare Preserve scales 2.69B with each reference on the same 32 premise pairs. Positive percentages mean lower error. Packing and Combined compare the same 26 layers. Final compares responses to altered premises. The descriptive 95% intervals use 10,000 paired resamples within task.
+
+| Candidate | Reference | Packing /26 | Reduction | Combined /26 | Reduction | Final /32 | Reduction | Interval |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.69B | Individual 2.69B | 26 | +27.43% | 23 | +1.68% | 8 | -2.83% | -5.45% to -0.76% |
+| Preserve scales 2.69B | Same order recoded 2.69B | 22 | +9.39% | 19 | +0.34% | 10 | -1.85% | -4.53% to +1.22% |
+| Preserve scales 2.69B | Random blocks 2.69B | 23 | +16.68% | 18 | +0.86% | 14 | -1.16% | -4.72% to +1.61% |
+
+At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 opposite-direction pairs and 33 of 48 readings. Retained and missed counts use those exact decisions across both catalogs. Time sums both batches without loading. Memory reports the larger buffer allocation.
+
+| File | Search | Retained | Missed | Pairs retained | Reading | Retained | Missed | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Individual 2.69B | 15 | 12 | 35 | 4 | 28 | 26 | 7 | 9.7 | 3,407.9 |
+| Preserve scales 2.69B | 11 | 10 | 37 | 3 | 28 | 26 | 7 | 8.4 | 3,407.9 |
+| Same order recoded 2.69B | 7 | 7 | 40 | 1 | 28 | 26 | 7 | 7.9 | 3,407.9 |
+| Random blocks 2.69B | 0 | 0 | 47 | 0 | 28 | 26 | 7 | 7.5 | 3,407.9 |
+
+| Candidate | Reference | Test | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| Preserve scales 2.69B | Individual 2.69B | Search | 10 | 0 | 2 | 35 |
+| Preserve scales 2.69B | Individual 2.69B | Reading | 26 | 0 | 0 | 7 |
+| Preserve scales 2.69B | Same order recoded 2.69B | Search | 7 | 3 | 0 | 37 |
+| Preserve scales 2.69B | Same order recoded 2.69B | Reading | 25 | 1 | 1 | 6 |
+| Preserve scales 2.69B | Random blocks 2.69B | Search | 0 | 10 | 0 | 37 |
+| Preserve scales 2.69B | Random blocks 2.69B | Reading | 25 | 1 | 1 | 6 |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.
@@ -17502,6 +17555,7 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Fresh | Rotated channel gains | 11 | 10 | 38 | 0 | 0 | 66,096 | 186.5 | 3,251.2 |
 | Fresh | Joint, physical signs | 8 | 8 | 40 | 0 | 0 | 70,196 | 167.0 | 3,251.2 |
 | Fresh | Intact decisions, physical signs | 5 | 5 | 43 | 1 | 1 | 77,138 | 167.7 | 3,251.2 |
+| Fresh | Preserve scales 2.69B | 23 | 22 | 26 | 2 | 2 | 61,175 | 175.9 | 3,407.9 |
 | Fresh | Uniform individual | 5 | 5 | 43 | 1 | 1 | 61,165 | 203.4 | 3,251.2 |
 | Fresh | Uniform joint | 13 | 12 | 36 | 1 | 1 | 71,124 | 171.4 | 3,251.2 |
 | Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
@@ -17530,9 +17584,11 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Paired channel gains | Intact 3.22B | 30 | 10 | 9 | 1 | 21 | -20 | -24 to -15 |
 | Fresh | Joint, physical signs | Intact 3.22B | 30 | 8 | 8 | 0 | 22 | -22 | -26 to -18 |
 | Fresh | Intact decisions, physical signs | Intact 3.22B | 30 | 5 | 5 | 0 | 25 | -25 | -29 to -21 |
+| Fresh | Preserve scales 2.69B | Intact 3.22B | 30 | 22 | 21 | 1 | 9 | -8 | -13 to -3 |
 | Fresh | Uniform individual | Unfitted 2.69B | 21 | 5 | 4 | 1 | 17 | -16 | -21 to -10 |
 | Fresh | Uniform joint | Unfitted 2.69B | 21 | 12 | 11 | 1 | 10 | -9 | -14 to -4 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 21 | 21 | 15 | 6 | 6 | 0 | -6 to +6 |
+| Fresh | Preserve scales 2.69B | Unfitted 2.69B | 21 | 22 | 18 | 4 | 3 | 1 | -4 to +6 |
 | Fresh | Uniform joint | Matched residual 2.39B | 4 | 12 | 2 | 10 | 2 | 8 | +4 to +12 |
 | Fresh | Uniform joint | Local residual 2.39B | 3 | 12 | 2 | 10 | 1 | 9 | +5 to +13 |
 | Fresh | Uniform joint | Rotated residual 2.39B | 4 | 12 | 3 | 9 | 1 | 8 | +4 to +11 |
@@ -17546,6 +17602,7 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Paired channel gains | Rotated channel gains | 10 | 10 | 7 | 3 | 3 | 0 | -4 to +4 |
 | Fresh | Uniform joint | Joint, physical signs | 8 | 12 | 8 | 4 | 0 | 4 | +1 to +8 |
 | Fresh | Uniform joint | Intact decisions, physical signs | 5 | 12 | 5 | 7 | 0 | 7 | +3 to +11 |
+| Fresh | Uniform joint | Preserve scales 2.69B | 22 | 12 | 10 | 2 | 12 | -10 | -16 to -4 |
 | Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
 | Fresh | Paired 2.39B | Uniform individual | 5 | 9 | 4 | 5 | 1 | 4 | +0 to +8 |
 | Fresh | Decision 2.39B | Uniform individual | 5 | 7 | 3 | 4 | 2 | 2 | -2 to +6 |
@@ -17571,6 +17628,8 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform individual | Intact 3.22B | 24 | 48 | 48 | 9 | 33 |
 | Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Preserve scales 2.69B | Unfitted 2.69B | 3 | 6 | 6 | 3 | 6 |
+| Fresh | Preserve scales 2.69B | Intact 3.22B | 9 | 18 | 18 | 7 | 13 |
 | Fresh | Joint, physical signs | Uniform joint | 4 | 8 | 8 | 4 | 3 |
 | Fresh | Joint, physical signs | Intact 3.22B | 22 | 44 | 44 | 11 | 36 |
 | Fresh | Intact decisions, physical signs | Intact decisions 2.39B | 2 | 4 | 4 | 2 | 4 |
@@ -17623,6 +17682,8 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform individual | Intact 3.22B | 12 | 0 | 0 | 10 | 2 |
 | Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
+| Fresh | Preserve scales 2.69B | Unfitted 2.69B | 12 | 0 | 2 | 0 | 10 |
+| Fresh | Preserve scales 2.69B | Intact 3.22B | 12 | 2 | 0 | 9 | 1 |
 | Fresh | Joint, physical signs | Uniform joint | 12 | 0 | 0 | 1 | 11 |
 | Fresh | Joint, physical signs | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
 | Fresh | Intact decisions, physical signs | Intact decisions 2.39B | 12 | 0 | 1 | 0 | 11 |
@@ -17715,6 +17776,8 @@ From No first to Wins, each game counts once. No second means the model complete
 | Fresh | Joint, physical signs | 2 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 |
 | Fresh | Intact decisions, physical signs | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 2 | 1 |
 | Fresh | Intact decisions, physical signs | 2 | 6 | 3 | 1 | 1 | 0 | 1 | 0 | 0 | 5 | 0 | 0 |
+| Fresh | Preserve scales 2.69B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 1 | 1 |
+| Fresh | Preserve scales 2.69B | 2 | 6 | 5 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 4 | 1 |
 | Fresh | Uniform individual | 1 | 6 | 4 | 3 | 1 | 0 | 3 | 0 | 0 | 1 | 1 | 1 |
 | Fresh | Uniform individual | 2 | 6 | 3 | 2 | 1 | 0 | 3 | 0 | 0 | 1 | 2 | 0 |
 | Fresh | Uniform joint | 1 | 6 | 3 | 3 | 2 | 0 | 4 | 0 | 0 | 1 | 0 | 1 |
@@ -17760,6 +17823,7 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Rotated channel gains | 16 | 0 | 14 | 6.00 | 10 | 9 | 12 | 5 | 2 | 1 | 0 | 0 |
 | Fresh | Joint, physical signs | 16 | 1 | 11 | 6.00 | 10 | 7 | 12 | 3 | 2 | 1 | 0 | 0 |
 | Fresh | Intact decisions, physical signs | 16 | 1 | 12 | 6.00 | 10 | 7 | 12 | 4 | 4 | 1 | 1 | 0 |
+| Fresh | Preserve scales 2.69B | 16 | 0 | 15 | 6.00 | 10 | 9 | 12 | 9 | 1 | 2 | 0 | 3 |
 | Fresh | Uniform individual | 16 | 0 | 14 | 6.00 | 10 | 10 | 12 | 5 | 3 | 1 | 1 | 0 |
 | Fresh | Uniform joint | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 2 | 0 | 1 | 0 | 0 |
 | Fresh | Uniform scrambled | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 0 | 1 | 0 | 0 | 0 |
@@ -17913,6 +17977,13 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Intact decisions, physical signs | logic | 8 | 0 | 8 |
 | Fresh | Intact decisions, physical signs | riddle | 8 | 0 | 8 |
 | Fresh | Intact decisions, physical signs | rule | 1 | 0 | 1 |
+| Fresh | Preserve scales 2.69B | balance | 7 | 6 | 1 |
+| Fresh | Preserve scales 2.69B | order | 8 | 3 | 5 |
+| Fresh | Preserve scales 2.69B | grid | 8 | 8 | 0 |
+| Fresh | Preserve scales 2.69B | evidence | 8 | 4 | 4 |
+| Fresh | Preserve scales 2.69B | logic | 8 | 0 | 8 |
+| Fresh | Preserve scales 2.69B | riddle | 8 | 0 | 8 |
+| Fresh | Preserve scales 2.69B | rule | 1 | 1 | 0 |
 | Fresh | Uniform individual | balance | 7 | 0 | 7 |
 | Fresh | Uniform individual | order | 8 | 0 | 8 |
 | Fresh | Uniform individual | grid | 8 | 4 | 4 |

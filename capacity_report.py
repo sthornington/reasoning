@@ -30,6 +30,7 @@ import puzzle_errors
 import reconstruction_report as rec
 import record_return as returned
 import record_transfer as trans
+import slot_report
 from followups import row
 
 m, g = c.m, c.g
@@ -1917,7 +1918,7 @@ def report():
         + channel_drift.report()
         + remap.report()
         + channel_phase.report()
-        + slots.report()
+        + slot_report.report()
         + replies()
         + levels()
         + prefixes()

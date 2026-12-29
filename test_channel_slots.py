@@ -65,6 +65,24 @@ class Slots(unittest.TestCase):
             ValueError, s.combine, original, fresh, target, torch.ones(512), ~fixed
         )
 
+    def test_local_comparison_pools_before_square_root(self):
+        from slot_report import local_change
+
+        candidate = [[1.0, 2.0, 9.0, 12.0]] * 26
+        ref = [[4.0, 2.0, 4.0, 12.0]] * 26
+        self.assertEqual(local_change(candidate, ref), [26, "+50.00%", 0, "-50.00%"])
+        self.assertRaises(ValueError, local_change, candidate[1:], ref)
+
+    def test_orthogonal_and_cancelling_errors(self):
+        from slot_report import error_geometry
+
+        self.assertEqual(
+            error_geometry([[1, 3, 4, 6]]),
+            ["75.00%", "25.00%", "+0.00%", "+0.00000", 0],
+        )
+        self.assertEqual(error_geometry([[1, 4, 1, 6]])[-2:], ["-1.00000", 1])
+        self.assertRaises(ValueError, error_geometry, [[1, 1, 5, 8]])
+
     def test_queue_follows_locked_inputs(self):
         work = list(campaign.plan())
         self.assertEqual(len(s.m.SLOTS), 6)
