@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-The 2.69B logic edit improved a narrow test on two separate groups of puzzles. On each group, the model preferred the correct name on all four versions of 4 of 12 puzzles. The previous edit managed 2 and 0. This measures preference between two names. Independent answers are the next test.
+The edited 2.69B student solved both instructions on 12 of 72 fresh logic pairs, up from one. It gained 17 individual answers and lost 19. Only one of those pairs stayed correct across all three ways of expressing the clues.
 
-The [logic comparison](INQUIRY.md#does-practicing-every-assignment-of-names-help) separates reading the instruction from interpreting the clues. It also counts which earlier successes the edit lost.
+The [new reasoning test](INQUIRY.md#what-survived-a-change-in-clue-structure) compares free answers with the same solutions under different wording and different lists of names. The [compression test](INQUIRY.md#can-later-cuts-correct-earlier-errors) found that a 12% reduction in internal error came with eight fewer shared teacher successes.
 
 The 2.39B student made fewer unnecessary searches after it found the evidence. It still gave only two correct answers in 24 checks. The targeted edit and a simpler control produced identical replies on all 24. Neither preserved the starting model’s tool performance.
 
@@ -377,7 +377,16 @@ On the [paired measurement](reports/cognition.md#can-the-next-cut-compensate-for
 
 All three files missed every one of the short-budget teacher's 47 searches. The [two catalogs](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) allowed 24 tokens per reply. The servers allocated 3,251.2 MiB per file. Batched evaluation of both catalogs took 7.3, 7.9 and 7.3 seconds respectively, summing reported times and excluding loading. These are models before tool-specific edits.
 
-The same-example file also solved five of 56 fresh reasoning pairs. Four were among the 48 pairs solved by the 120B teacher. We are checking the two matched controls separately.
+**The internal score led us toward the poorer file.** On [56 further reasoning pairs and twelve games](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games), the teacher solved 48 pairs and won all twelve games. Every model received 768 tokens per question or turn.
+
+| Selection at 2.39B | Pairs solved /56 | Teacher pairs kept /48 | Teacher pairs missed | Games won /12 |
+|---|---:|---:|---:|---:|
+| Earlier joint selection | 13 | 12 | 36 | 1 |
+| Same example | 5 | 4 | 44 | 0 |
+| Ignored | 3 | 3 | 45 | 0 |
+| Other example | 4 | 4 | 44 | 1 |
+
+The same-example file lost ten teacher pairs and gained two relative to joint selection. The eight-pair gap favored joint selection by four to twelve pairs in the descriptive 95% interval. Both files have the same deployment size. The earlier search selected channels from intact inputs at 2,176 positions. The three later searches saw the effect of earlier cuts at 200 decision positions. A [crossed comparison](ACTIVATIONS.md#do-later-cuts-need-intact-inputs-or-more-positions) separates input source from how we sample positions.
 
 ### Did optimizing channel interactions help at the same size?
 
@@ -1248,7 +1257,40 @@ Each test problem has two instructions and two versions of the clues. At the fir
 
 Changing the clue weights helped more than changing the instruction weights alone in both panels. The combined edit gained three complete problems and lost one on the first panel. On the second it gained four. On individual requests for one true statement it gained twelve correct preferences in that second panel. It lost two preferences on requests for three. The control that assigned the wrong names with the same frequencies still favored the three-statement answer on every variant of eleven problems per panel.
 
-The [diagnostics and free answers](reports/cognition.md#can-balanced-names-separate-the-instruction-from-the-clues) test different skills. A student that prefers the right name to one competitor can still generate a third name or an invalid reply. This edit has the same 1,572,387,744 bytes as the previous file. We need to check complete answers, losses on other skills and transfer to other puzzle structures before using it for compression.
+**Free answers improved on the old development puzzles.** The [full comparison](reports/cognition.md#can-balanced-names-separate-the-instruction-from-the-clues) uses all 24 assignments per problem. A pair requires both instructions. A set adds both versions of the clues. The final columns count underlying problems with more or fewer complete sets than the previous gate.
+
+| Same-size file | Both instructions /576 | Complete sets /288 | Better /12 | Worse /12 |
+|---|---:|---:|---:|---:|
+| Recipient | 0 | 0 | 0 | 1 |
+| Previous gate for one | 40 | 1 | 0 | 0 |
+| Refit instruction | 62 | 3 | 1 | 0 |
+| Refit clues | 79 | 11 | 5 | 1 |
+| Refit both | 98 | 10 | 7 | 1 |
+| Displace labels | 0 | 0 | 0 | 1 |
+
+On the original 48 logic questions, the 120B teacher answered 46 correctly with deliberation. At 24 tokens the combined edit kept 20, up from 19 for the recipient. It gained seven of those teacher successes and lost six. Each edited file still occupies 1,572,387,744 bytes.
+
+### What survived a change in clue structure?
+
+**The combined edit became better at switching between the two instructions. It remained sensitive to the way equivalent clues were written.** We froze the weights and generated [twelve other problems](ACTIVATIONS.md#will-the-logic-edit-survive-equivalent-and-structurally-different-clues). Each has three forms. We first used statements about pairs of people. We then expressed the same statements by switching each negation and naming the other two people. Finally we moved one name between statements to produce lists of different sizes while preserving the number of true statements for each person. Each problem still has the same two winners.
+
+| Model at 24 tokens | Answers /144 | Both instructions /72 | Four versions /36 | Pairs correct in all forms /24 |
+|---|---:|---:|---:|---:|
+| Intact 3.22B | 50 | 1 | 0 | 0 |
+| Recipient 2.69B | 63 | 1 | 0 | 0 |
+| Previous gate | 46 | 1 | 0 | 0 |
+| Refit instruction | 53 | 3 | 0 | 0 |
+| Refit clues | 52 | 7 | 2 | 0 |
+| Refit both | 61 | 12 | 2 | 1 |
+| Displace labels | 59 | 1 | 0 | 0 |
+
+Relative to the recipient, the combined edit gained twelve pairs and lost the one previous success. It gained 17 individual answers and lost 19. Six of 24 pairs were correct under familiar wording, three under the equivalent rewrite and three with different list sizes. Rewriting alone cost the combined edit eleven correct answers and added five. It solved all four questions on one original problem, zero under the equivalent rewrite and one with changed sizes. That misses the prediction of an advantage on every form. No student solved all twelve versions of any problem.
+
+**Which weight changes mattered?** Switching from the previous gate to the combined refit added eleven fresh instruction pairs while keeping the one that the previous gate had solved. Of those eleven gains, seven also appeared with the clue refit alone and one with the instruction refit alone. Three required the combination among the tested files. On the older name assignments the corresponding counts were 40, three and 29, with another seven gains that either refit achieved by itself. Of 21 pairs lost on the older assignments, 14 were lost with the clue refit alone and preserved with the instruction refit alone. Changing how the model interprets clues accounted for many improvements and many regressions.
+
+**The teacher comparison changes the interpretation.** At 24 tokens per answer the 120B teacher solved 59 questions and five pairs. The combined edit solved 61 questions, keeping 36 teacher answers and two teacher pairs. The recipient had kept 45 teacher answers and one teacher pair. The short limit hid much of the teacher's capability on the older puzzles. We score the longer budget separately.
+
+The [detailed scores](reports/cognition.md#does-the-same-decision-survive-a-change-in-clue-structure) count the same decisions before and after each change. The observations reuse twelve problems. They do not establish preservation of the teacher's reasoning.
 
 ### When does the student stop looking for evidence?
 

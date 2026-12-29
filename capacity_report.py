@@ -12,6 +12,7 @@ import capacity_prefix as prefix
 import channel_contrast as contrast
 import channel_feedback as feedback
 import channel_joint as joint
+import channel_source as source_input
 import channel_wide as wide
 import evidence_gain as eg
 import evidence_match_report
@@ -40,6 +41,8 @@ CONTROLS = {
     trans.MATCH: (trans.PARENT, trans.OFFSET, trans.REVERSE, joint.BASE),
     trans.OFFSET: (trans.PARENT,),
     trans.REVERSE: (trans.PARENT,),
+    source_input.FIXED: (feedback.LOCAL, joint.JOINT, joint.BASE),
+    source_input.STREAM: (feedback.LOCAL, joint.JOINT, joint.BASE),
     feedback.MATCH: (
         feedback.LOCAL,
         feedback.ROTATE,
@@ -1442,6 +1445,7 @@ def tools():
                     *m.CONTRAST,
                     *m.TIMING,
                     *m.FEEDBACK,
+                    *m.SOURCE_INPUTS,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1511,6 +1515,7 @@ def tools():
                     *m.CONTRAST,
                     *m.TIMING,
                     *m.FEEDBACK,
+                    *m.SOURCE_INPUTS,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1611,6 +1616,7 @@ def report():
         + interactions()
         + contrasts()
         + propagated()
+        + source_input.report()
         + replies()
         + levels()
         + prefixes()

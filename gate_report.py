@@ -64,6 +64,7 @@ def report():
     import rule_protect_report
     import rule_report
     import rule_retention
+    import rule_structure_report
     import rule_trace_report
     import selection_audit
     import selection_matched
@@ -258,6 +259,7 @@ def report():
         + rule_report.report()
         + rule_product_report.report()
         + rule_factor_report.report()
+        + rule_structure_report.report()
         + rule_trace_report.report()
         + rule_retention.report()
         + rule_names_report.report()

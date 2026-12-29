@@ -213,6 +213,7 @@ def order_followups(early_layouts, trimmed):
     import channel_feedback
     import channel_joint
     import channel_policy
+    import channel_source
     import channel_wide
     import choice_response
     import command_margin
@@ -330,6 +331,7 @@ def order_followups(early_layouts, trimmed):
     import rule_reuse
     import rule_sites
     import rule_split
+    import rule_structure
     import rule_subset
     import rule_switch
     import rule_trace
@@ -1457,6 +1459,7 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_direct.job(name)
                                                     for name in rule_switch.FACTORS:
                                                         yield later[name]
+                                                    yield from rule_structure.early()
                                                     yield rule_cross.job(
                                                         rule_cross.FOURTEEN
                                                     )
@@ -1467,6 +1470,13 @@ def order_followups(early_layouts, trimmed):
                                                         yield from work_repeat.trials(
                                                             (name,)
                                                         )
+                                                    yield channel_source.job()
+                                                    for check in ("direct", "fresh"):
+                                                        yield from capacity_live.jobs(
+                                                            check,
+                                                            capacity_mix.SOURCE_INPUTS,
+                                                        )
+                                                    yield from rule_structure.repeat()
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST
                                                 )
@@ -1494,7 +1504,11 @@ def order_followups(early_layouts, trimmed):
                                                     ),
                                                 )
                                                 yield from capacity_live.jobs(
-                                                    panel, capacity_mix.FEEDBACK
+                                                    panel,
+                                                    (
+                                                        *capacity_mix.FEEDBACK,
+                                                        *capacity_mix.SOURCE_INPUTS,
+                                                    ),
                                                 )
                                             # Test the complete edit history against the
                                             # deliberating teacher before more short screens.

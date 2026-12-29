@@ -37,6 +37,10 @@ def config(k, task):
         import record_transfer
 
         info = record_transfer.checked()["files"][k]
+    elif k in m.SOURCE_INPUTS:
+        import channel_source
+
+        info = channel_source.checked()["files"][k]
     elif k in m.FEEDBACK:
         import channel_feedback
 
@@ -243,6 +247,10 @@ def jobs(task, files=m.FILES):
             import record_transfer
 
             source = record_transfer.DONE
+        if k in m.SOURCE_INPUTS:
+            import channel_source
+
+            source = channel_source.DONE
         if k in m.FEEDBACK:
             import channel_feedback
 

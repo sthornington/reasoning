@@ -61,6 +61,10 @@ WIDE_JOINT = {
     "wide-joint": "Joint 2.69B",
     "wide-sign": "Scrambled 2.69B",
 }
+SOURCE_INPUTS = {
+    "source-fixed": "Intact decisions 2.39B",
+    "source-stream": "Propagated positions 2.39B",
+}
 FEEDBACK = {
     "feedback-match": "Matched residual 2.39B",
     "feedback-local": "Local residual 2.39B",
@@ -95,6 +99,7 @@ ALL = {
     **RETURN,
     **RECORD,
     **FEEDBACK,
+    **SOURCE_INPUTS,
     **ROUTES,
     **FILES,
     **RAW,

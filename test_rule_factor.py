@@ -52,6 +52,27 @@ class Factors(unittest.TestCase):
         )
         self.assertRaises(ValueError, report.changes, first, test[:-1])
 
+    def test_component_attribution(self):
+        old = [False] * 4 + [True] * 4
+        combined = [not a for a in old]
+        gate = [False, True, False, True, True, False, True, False]
+        clue = [False, False, True, True, True, True, False, False]
+        self.assertEqual(
+            report.components(old, gate, clue, combined, 1), [[1] * 4, [1] * 4]
+        )
+        self.assertEqual(
+            report.components(old, gate, clue, combined, 2),
+            [[1, 0, 1, 0], [0, 1, 0, 1]],
+        )
+        self.assertEqual(
+            report.components(old, gate, clue, combined, 4),
+            [[1, 0, 0, 0], [0, 0, 0, 1]],
+        )
+        self.assertRaises(
+            ValueError, report.components, old, gate[:-1], clue, combined, 1
+        )
+        self.assertRaises(ValueError, report.components, old, gate, clue, combined, 3)
+
     def test_prerequisites(self):
         for k in m.FILES:
             self.assertEqual(m.t.receipt(k), m.DONE)

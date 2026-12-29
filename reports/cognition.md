@@ -12889,6 +12889,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Input projection rank four | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Input reflection rank four | logic | 48 | 17 | 0 | 4 | 6 | 0 | 14 |
 | 24 | Input reflection rank four | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Two layers by premise response | logic | 48 | 18 | 0 | 6 | 0 | 0 | 17 |
+| 24 | Two layers by premise response | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Two layers by reversed score | logic | 48 | 18 | 0 | 6 | 0 | 0 | 15 |
+| 24 | Two layers by reversed score | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
 | 24 | Gate for one | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 48 | 8 | 0 | 2 | 0 | 0 | 20 |
@@ -12899,6 +12903,14 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Remove 24 channels | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Re-encode one block | logic | 48 | 19 | 0 | 8 | 0 | 0 | 20 |
 | 24 | Re-encode one block | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit both factors | logic | 48 | 21 | 5 | 5 | 5 | 1 | 2 |
+| 24 | Refit both factors | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit instruction | logic | 48 | 19 | 3 | 5 | 2 | 0 | 5 |
+| 24 | Refit instruction | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit clues | logic | 48 | 17 | 1 | 5 | 3 | 0 | 4 |
+| 24 | Refit clues | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Displace labels | logic | 48 | 20 | 0 | 9 | 0 | 0 | 20 |
+| 24 | Displace labels | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | logic | 46 | 46 | 22 | 22 | 22 | 10 | 0 |
 | 768 | 120B teacher | riddle | 46 | 46 | 23 | 22 | 22 | 11 | 0 |
 | 768 | Intact | logic | 48 | 23 | 1 | 9 | 2 | 0 | 11 |
@@ -12953,6 +12965,10 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Input projection rank four | riddle | 48 | 23 | 10 | 9 | 10 | 4 | 1 |
 | 768 | Input reflection rank four | logic | 48 | 19 | 4 | 1 | 6 | 0 | 5 |
 | 768 | Input reflection rank four | riddle | 48 | 24 | 10 | 10 | 11 | 5 | 0 |
+| 768 | Two layers by premise response | logic | 48 | 14 | 0 | 4 | 1 | 0 | 12 |
+| 768 | Two layers by premise response | riddle | 48 | 19 | 5 | 5 | 7 | 1 | 4 |
+| 768 | Two layers by reversed score | logic | 48 | 14 | 1 | 4 | 3 | 0 | 11 |
+| 768 | Two layers by reversed score | riddle | 48 | 18 | 3 | 5 | 4 | 0 | 8 |
 
 Kept and missed refer to that budget's teacher successes. Gains and losses compare the student with the four-projection recipient on those same successes.
 
@@ -13026,6 +13042,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Input projection rank four | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Input reflection rank four | logic | 19 | 9 | 10 | 3 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Input reflection rank four | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Two layers by premise response | logic | 19 | 12 | 7 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Two layers by premise response | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Two layers by reversed score | logic | 19 | 13 | 6 | 3 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Two layers by reversed score | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 19 | 5 | 14 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
@@ -13036,6 +13056,14 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Remove 24 channels | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Re-encode one block | logic | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Re-encode one block | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit both factors | logic | 19 | 9 | 10 | 2 | 5 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit both factors | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit instruction | logic | 19 | 8 | 11 | 1 | 5 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit instruction | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit clues | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit clues | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Displace labels | logic | 19 | 13 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Displace labels | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | Intact | logic | 46 | 22 | 24 | 11 | 1 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Intact | riddle | 46 | 33 | 13 | 14 | 2 | 11 | 3 | 8 | 3 | 0 |
 | 768 | Four fitted projections | logic | 46 | 12 | 34 | 0 | 0 | 10 | 0 | 10 | 0 | 0 |
@@ -13088,6 +13116,10 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Input projection rank four | riddle | 46 | 22 | 24 | 10 | 9 | 11 | 4 | 7 | 4 | 0 |
 | 768 | Input reflection rank four | logic | 46 | 18 | 28 | 13 | 7 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Input reflection rank four | riddle | 46 | 24 | 22 | 10 | 7 | 11 | 5 | 6 | 5 | 0 |
+| 768 | Two layers by premise response | logic | 46 | 13 | 33 | 4 | 3 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Two layers by premise response | riddle | 46 | 18 | 28 | 8 | 11 | 11 | 1 | 10 | 1 | 0 |
+| 768 | Two layers by reversed score | logic | 46 | 13 | 33 | 7 | 6 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Two layers by reversed score | riddle | 46 | 18 | 28 | 6 | 9 | 11 | 0 | 11 | 0 | 0 |
 
 ### Does each rule edit outperform its controls on the same teacher successes?
 
@@ -13137,6 +13169,20 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Gate for one | Remove 24 channels | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Gate for one | Re-encode one block | logic | 1 | 6 | 0 | 0 | 0 | 0 | – |
 | 24 | Gate for one | Re-encode one block | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit both factors | Four fitted projections | logic | 2 | 5 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit both factors | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit both factors | Gate for one | logic | 3 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit both factors | Gate for one | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit both factors | Refit instruction | logic | 2 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit both factors | Refit instruction | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit both factors | Refit clues | logic | 3 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit both factors | Refit clues | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit both factors | Displace labels | logic | 1 | 5 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit both factors | Displace labels | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit clues | Four fitted projections | logic | 1 | 6 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit clues | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit clues | Refit instruction | logic | 1 | 2 | 0 | 0 | 0 | 0 | – |
+| 24 | Refit clues | Refit instruction | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank four interaction | Four fitted projections | logic | 4 | 7 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank four interaction | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank four interaction | Selected sites | logic | 0 | 0 | 0 | 0 | 0 | 0 | – |
@@ -13257,11 +13303,17 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Input reflection rank eight | 265 | 1.6 | 3,408.4 |
 | 24 | Input projection rank four | 272 | 1.5 | 3,408.2 |
 | 24 | Input reflection rank four | 264 | 1.6 | 3,408.2 |
+| 24 | Two layers by premise response | 271 | 1.5 | 3,408.0 |
+| 24 | Two layers by reversed score | 261 | 1.5 | 3,408.0 |
 | 24 | Gate for one | 237 | 1.4 | 3,407.9 |
 | 24 | Gate for three | 241 | 1.4 | 3,407.9 |
 | 24 | Sum of gates | 233 | 1.4 | 3,407.9 |
 | 24 | Remove 24 channels | 242 | 1.4 | 3,407.9 |
 | 24 | Re-encode one block | 243 | 1.4 | 3,407.9 |
+| 24 | Refit both factors | 235 | 1.4 | 3,407.9 |
+| 24 | Refit instruction | 240 | 1.4 | 3,407.9 |
+| 24 | Refit clues | 234 | 1.4 | 3,407.9 |
+| 24 | Displace labels | 236 | 1.4 | 3,407.9 |
 | 768 | 120B teacher | 44508 | 472.4 | – |
 | 768 | Intact | 60712 | 150.5 | 3,689.8 |
 | 768 | Four fitted projections | 66408 | 119.2 | 3,407.9 |
@@ -13289,6 +13341,8 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Input reflection rank eight | 2836 | 6.7 | 3,408.4 |
 | 768 | Input projection rank four | 15678 | 87.5 | 3,408.2 |
 | 768 | Input reflection rank four | 2839 | 6.6 | 3,408.2 |
+| 768 | Two layers by premise response | 64014 | 134.3 | 3,408.0 |
+| 768 | Two layers by reversed score | 17007 | 100.3 | 3,408.0 |
 
 ### Does changing the instruction change both answers correctly?
 
@@ -13366,6 +13420,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Input projection rank four | riddle | 0 | 0 | 0 | 0 | 2 | 22 | 0 | 0 |
 | 24 | Input reflection rank four | logic | 0 | 1 | 12 | 2 | 4 | 5 | 0 | 2 |
 | 24 | Input reflection rank four | riddle | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| 24 | Two layers by premise response | logic | 0 | 0 | 16 | 1 | 5 | 2 | 0 | 0 |
+| 24 | Two layers by premise response | riddle | 0 | 0 | 0 | 0 | 11 | 13 | 0 | 2 |
+| 24 | Two layers by reversed score | logic | 0 | 0 | 15 | 1 | 6 | 2 | 0 | 0 |
+| 24 | Two layers by reversed score | riddle | 0 | 0 | 0 | 0 | 4 | 20 | 0 | 0 |
 | 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
 | 24 | Gate for one | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 24 | Gate for three | logic | 0 | 1 | 7 | 0 | 2 | 14 | 0 | 0 |
@@ -13376,6 +13434,14 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Remove 24 channels | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 24 | Re-encode one block | logic | 0 | 0 | 19 | 0 | 3 | 2 | 0 | 0 |
 | 24 | Re-encode one block | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
+| 24 | Refit both factors | logic | 5 | 0 | 1 | 1 | 4 | 13 | 0 | 0 |
+| 24 | Refit both factors | riddle | 0 | 0 | 0 | 0 | 11 | 13 | 0 | 2 |
+| 24 | Refit instruction | logic | 3 | 0 | 5 | 1 | 6 | 9 | 0 | 0 |
+| 24 | Refit instruction | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
+| 24 | Refit clues | logic | 1 | 0 | 3 | 1 | 4 | 15 | 0 | 0 |
+| 24 | Refit clues | riddle | 0 | 0 | 0 | 0 | 9 | 15 | 0 | 2 |
+| 24 | Displace labels | logic | 0 | 0 | 19 | 0 | 2 | 3 | 0 | 0 |
+| 24 | Displace labels | riddle | 0 | 0 | 0 | 0 | 9 | 15 | 0 | 2 |
 | 768 | 120B teacher | logic | 22 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 | 768 | 120B teacher | riddle | 23 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | 768 | Intact | logic | 1 | 0 | 11 | 0 | 0 | 12 | 0 | 0 |
@@ -13430,6 +13496,10 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Input projection rank four | riddle | 10 | 0 | 0 | 0 | 1 | 13 | 0 | 0 |
 | 768 | Input reflection rank four | logic | 4 | 1 | 3 | 2 | 1 | 13 | 0 | 0 |
 | 768 | Input reflection rank four | riddle | 10 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
+| 768 | Two layers by premise response | logic | 0 | 0 | 8 | 0 | 3 | 13 | 0 | 0 |
+| 768 | Two layers by premise response | riddle | 5 | 0 | 3 | 0 | 1 | 15 | 0 | 0 |
+| 768 | Two layers by reversed score | logic | 1 | 1 | 10 | 1 | 5 | 6 | 0 | 0 |
+| 768 | Two layers by reversed score | riddle | 3 | 0 | 6 | 0 | 3 | 12 | 0 | 0 |
 
 The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.
 
@@ -13489,6 +13559,10 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Input projection rank four | riddle | 618 | 0 | – | 23/48 | – | – |
 | Input reflection rank four | logic | 2223 | 0 | – | 19/48 | – | – |
 | Input reflection rank four | riddle | 616 | 0 | – | 24/48 | – | – |
+| Two layers by premise response | logic | 35608 | 0 | – | 1/1 | 13/47 | – |
+| Two layers by premise response | riddle | 28406 | 0 | – | 6/15 | 13/33 | – |
+| Two layers by reversed score | logic | 13116 | 0 | – | 12/29 | 0/11 | 2/8 |
+| Two layers by reversed score | riddle | 3891 | 0 | – | 14/38 | 1/3 | 3/7 |
 
 ### Can a direct answer recover what the teacher solved with deliberation?
 
@@ -13638,6 +13712,14 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Input reflection rank four | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Input reflection rank four | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
 | Input reflection rank four | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Two layers by premise response | logic | Answers | 46 | 18 | 28 | 0 | 12 | 28 | 6 | 0 | 1 |
+| Two layers by premise response | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Two layers by premise response | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Two layers by premise response | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Two layers by reversed score | logic | Answers | 46 | 18 | 28 | 0 | 13 | 28 | 5 | 1 | 3 |
+| Two layers by reversed score | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Two layers by reversed score | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Two layers by reversed score | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 | Gate for one | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 6 | 1 |
 | Gate for one | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Gate for one | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
@@ -13658,6 +13740,22 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Re-encode one block | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Re-encode one block | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
 | Re-encode one block | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Refit both factors | logic | Answers | 46 | 20 | 26 | 1 | 9 | 28 | 11 | 5 | 1 |
+| Refit both factors | logic | Families | 10 | 0 | 10 | 1 | 0 | 10 | 0 | 0 | 0 |
+| Refit both factors | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Refit both factors | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Refit instruction | logic | Answers | 46 | 19 | 27 | 0 | 8 | 28 | 11 | 5 | 1 |
+| Refit instruction | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Refit instruction | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Refit instruction | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Refit clues | logic | Answers | 46 | 16 | 30 | 1 | 7 | 28 | 9 | 5 | 3 |
+| Refit clues | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Refit clues | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Refit clues | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Displace labels | logic | Answers | 46 | 20 | 26 | 0 | 13 | 28 | 7 | 0 | 0 |
+| Displace labels | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Displace labels | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Displace labels | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 
 ### How sensitive are the gains to which puzzles we sampled?
 
@@ -13690,6 +13788,8 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Input reflection rank eight | Four fitted projections | 39 | 21 | 15 | 6 | 13 | 8 | -8 to +20 |
 | Input projection rank four | Four fitted projections | 36 | 19 | 16 | 3 | 9 | 7 | -10 to +15 |
 | Input reflection rank four | Four fitted projections | 42 | 23 | 14 | 9 | 12 | 6 | -4 to +22 |
+| Two layers by premise response | Four fitted projections | 31 | 12 | 14 | -2 | 7 | 8 | -14 to +10 |
+| Two layers by reversed score | Four fitted projections | 31 | 13 | 15 | -2 | 8 | 9 | -13 to +9 |
 | Quiet sites | Selected sites | 23 | 9 | 15 | -6 | 5 | 8 | -19 to +6 |
 | Reversed teaching | Selected sites | 20 | 9 | 18 | -9 | 6 | 9 | -22 to +3 |
 | Rank four interaction | Selected sites | 36 | 11 | 4 | 7 | 9 | 3 | +0 to +14 |
@@ -13713,6 +13813,8 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Input reflection rank eight | Selected sites | 39 | 22 | 12 | 10 | 11 | 7 | -6 to +26 |
 | Input projection rank four | Selected sites | 36 | 16 | 9 | 7 | 10 | 5 | -4 to +18 |
 | Input reflection rank four | Selected sites | 42 | 24 | 11 | 13 | 12 | 5 | -2 to +28 |
+| Two layers by premise response | Selected sites | 31 | 15 | 13 | 2 | 9 | 8 | -11 to +15 |
+| Two layers by reversed score | Selected sites | 31 | 16 | 14 | 2 | 9 | 9 | -10 to +14 |
 | Remeasured direction | Verified calculation | 33 | 12 | 19 | -7 | 3 | 12 | -18 to +5 |
 | Transferred direction | Verified calculation | 16 | 8 | 32 | -24 | 2 | 13 | -38 to -10 |
 | Remeasured reflection | Verified calculation | 36 | 14 | 18 | -4 | 6 | 8 | -14 to +6 |
@@ -13721,6 +13823,8 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Input reflection rank eight | Verified calculation | 39 | 3 | 4 | -1 | 3 | 4 | -6 to +4 |
 | Input projection rank four | Verified calculation | 36 | 11 | 15 | -4 | 5 | 8 | -13 to +5 |
 | Input reflection rank four | Verified calculation | 42 | 7 | 5 | 2 | 4 | 2 | -3 to +7 |
+| Two layers by premise response | Verified calculation | 31 | 17 | 26 | -9 | 6 | 13 | -24 to +7 |
+| Two layers by reversed score | Verified calculation | 31 | 14 | 23 | -9 | 7 | 13 | -20 to +2 |
 | Input projection rank eight | Input reflection rank eight | 36 | 10 | 13 | -3 | 5 | 8 | -13 to +7 |
 | Input projection rank four | Input reflection rank four | 36 | 9 | 15 | -6 | 2 | 8 | -13 to +2 |
 | Remeasured direction | Remeasured reflection | 33 | 10 | 13 | -3 | 6 | 8 | -12 to +6 |
@@ -13763,6 +13867,10 @@ The prefixed pilot mistakenly learned the literal text `Response:` after closing
 | Input projection rank four | riddle | 48 | 0 | 0 | 25 | 0 | 23 | 22 | 0 | 0 | 23 |
 | Input reflection rank four | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 19 |
 | Input reflection rank four | riddle | 48 | 0 | 0 | 23 | 0 | 25 | 24 | 0 | 0 | 24 |
+| Two layers by premise response | logic | 48 | 47 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 14 |
+| Two layers by premise response | riddle | 48 | 33 | 0 | 15 | 0 | 0 | 0 | 0 | 0 | 19 |
+| Two layers by reversed score | logic | 48 | 19 | 0 | 29 | 0 | 0 | 0 | 0 | 0 | 14 |
+| Two layers by reversed score | riddle | 48 | 10 | 0 | 38 | 0 | 0 | 0 | 0 | 0 | 18 |
 
 ### Can search directions transfer between adapters?
 
@@ -14119,6 +14227,128 @@ Free generation uses 24 tokens and no candidate restriction. Gains and losses co
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Four fitted projections | 1 | 0 | 96 | 430 | 124 | 35 | 0 | 0 | 0 | 1 |
 | Gate for one | 97 | 0 | 0 | 341 | 0 | 0 | 40 | 1 | 0 | 0 |
+| Refit both factors | 159 | 101 | 39 | 326 | 60 | 75 | 98 | 10 | 7 | 1 |
+| Refit instruction | 92 | 13 | 18 | 384 | 64 | 21 | 62 | 3 | 1 | 0 |
+| Refit clues | 168 | 105 | 34 | 290 | 23 | 74 | 79 | 11 | 5 | 1 |
+| Displace labels | 0 | 0 | 97 | 442 | 143 | 42 | 0 | 0 | 0 | 1 |
+
+For each change in correctness between Gate for one and the combined refit, check whether either single refit produces the same change on that item. Combination only means neither single refit does. Either means both single refits do independently. These counts describe the four tested files and include losses.
+
+| Unit | Change | Total | Combination only | Instruction alone | Clues alone | Either |
+|---|---|---:|---:|---:|---:|---:|
+| Answers | Gained | 161 | 17 | 34 | 94 | 16 |
+| Answers | Lost | 114 | 25 | 12 | 66 | 11 |
+| Pairs | Gained | 79 | 29 | 3 | 40 | 7 |
+| Pairs | Lost | 21 | 2 | 2 | 14 | 3 |
+| Sets | Gained | 10 | 6 | 0 | 4 | 0 |
+| Sets | Lost | 1 | 0 | 0 | 1 | 0 |
+
+### Does the same decision survive a change in clue structure?
+
+The first table compares free answers with the 2.69B recipient at the same budget. An instruction pair requires both answers with fixed clues. Each set requires both instruction pairs after reversing the clues. The final two columns require the same success in all three forms. Counts reuse the same twelve underlying problems.
+
+| Tokens | Model | Right /144 | Gain | Loss | Pairs /72 | Gain | Loss | Sets /36 | Gain | Loss | Shared pairs /24 | Shared sets /12 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Four fitted projections | 63 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Gate for one | 46 | 2 | 19 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit both factors | 61 | 17 | 19 | 12 | 12 | 1 | 2 | 2 | 0 | 1 | 0 |
+| 24 | Refit instruction | 53 | 3 | 13 | 3 | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit clues | 52 | 16 | 27 | 7 | 7 | 1 | 2 | 2 | 0 | 0 | 0 |
+| 24 | Displace labels | 59 | 0 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact | 50 | 6 | 19 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 120B teacher | 59 | 14 | 18 | 5 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each student answers without a shortlist on [twelve fresh problems](ACTIVATIONS.md#will-the-logic-edit-survive-equivalent-and-structurally-different-clues). Pairs uses the familiar two-name statements. Complement reverses negations and lists the other names. Mixed moves one name between two statements, keeping each candidate’s total fixed. One and Three count correct names for each instruction. Both requires both instructions on the same clues. Whole also requires both clue polarities. Changes are relative to Gate for one on the same questions. The descriptive 95% interval resamples twelve families for the difference in complete problems. It is unreliable for sparse outcomes, particularly when no changes occur.
+
+| Tokens | Model | Clues | One /24 | Three /24 | Both /24 | Whole /12 | Answers gained | Lost | Whole gained | Lost | Net whole 95% interval |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 24 | Four fitted projections | Pairs | 0 | 21 | 0 | 0 | 6 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Four fitted projections | Complement | 1 | 20 | 0 | 0 | 6 | 1 | 0 | 0 | +0 to +0 |
+| 24 | Four fitted projections | Mixed | 4 | 17 | 1 | 0 | 7 | 1 | 0 | 0 | +0 to +0 |
+| 24 | Gate for one | Pairs | 0 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Gate for one | Complement | 2 | 14 | 1 | 0 | 0 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Gate for one | Mixed | 1 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Refit both factors | Pairs | 9 | 16 | 6 | 1 | 13 | 3 | 1 | 0 | +0 to +3 |
+| 24 | Refit both factors | Complement | 5 | 14 | 3 | 0 | 5 | 2 | 0 | 0 | +0 to +0 |
+| 24 | Refit both factors | Mixed | 3 | 14 | 3 | 1 | 4 | 2 | 1 | 0 | +0 to +3 |
+| 24 | Refit instruction | Pairs | 0 | 19 | 0 | 0 | 4 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Refit instruction | Complement | 4 | 16 | 3 | 0 | 4 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Refit instruction | Mixed | 1 | 13 | 0 | 0 | 1 | 2 | 0 | 0 | +0 to +0 |
+| 24 | Refit clues | Pairs | 7 | 12 | 4 | 1 | 7 | 3 | 1 | 0 | +0 to +3 |
+| 24 | Refit clues | Complement | 6 | 12 | 1 | 0 | 5 | 3 | 0 | 0 | +0 to +0 |
+| 24 | Refit clues | Mixed | 3 | 12 | 2 | 1 | 3 | 3 | 1 | 0 | +0 to +3 |
+| 24 | Displace labels | Pairs | 0 | 21 | 0 | 0 | 6 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Displace labels | Complement | 0 | 19 | 0 | 0 | 6 | 3 | 0 | 0 | +0 to +0 |
+| 24 | Displace labels | Mixed | 3 | 16 | 1 | 0 | 7 | 3 | 0 | 0 | +0 to +0 |
+| 24 | Intact | Pairs | 0 | 18 | 0 | 0 | 6 | 3 | 0 | 0 | +0 to +0 |
+| 24 | Intact | Complement | 0 | 15 | 0 | 0 | 5 | 6 | 0 | 0 | +0 to +0 |
+| 24 | Intact | Mixed | 2 | 15 | 1 | 0 | 8 | 6 | 0 | 0 | +0 to +0 |
+| 24 | 120B teacher | Pairs | 2 | 17 | 1 | 0 | 10 | 6 | 0 | 0 | +0 to +0 |
+| 24 | 120B teacher | Complement | 2 | 20 | 1 | 0 | 8 | 2 | 0 | 0 | +0 to +0 |
+| 24 | 120B teacher | Mixed | 3 | 15 | 3 | 0 | 9 | 6 | 0 | 0 | +0 to +0 |
+
+Compare each rewrite to the original wording. Same requires the same valid name, including a repeated mistake. Right requires both answers correct. Lost and gained count changed correctness. All three counts correct answers shared by all versions. Complete requires all twelve answers to one underlying problem.
+
+| Tokens | Model | Same complement | Right | Lost | Gained | Same mixed | Right | Lost | Gained | All three /48 | Complete /12 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Four fitted projections | 36 | 18 | 3 | 3 | 33 | 16 | 5 | 5 | 14 | 0 |
+| 24 | Gate for one | 28 | 10 | 5 | 6 | 32 | 12 | 3 | 3 | 8 | 0 |
+| 24 | Refit both factors | 26 | 14 | 11 | 5 | 21 | 13 | 12 | 4 | 10 | 0 |
+| 24 | Refit instruction | 31 | 14 | 5 | 6 | 29 | 12 | 7 | 2 | 10 | 0 |
+| 24 | Refit clues | 30 | 13 | 6 | 5 | 29 | 11 | 8 | 4 | 8 | 0 |
+| 24 | Displace labels | 32 | 17 | 4 | 2 | 30 | 15 | 6 | 4 | 12 | 0 |
+| 24 | Intact | 29 | 13 | 5 | 2 | 24 | 11 | 7 | 6 | 8 | 0 |
+| 24 | 120B teacher | 34 | 17 | 2 | 5 | 36 | 15 | 4 | 3 | 14 | 0 |
+
+For each change in correctness between Gate for one and the combined refit, check whether either single refit produces the same change on that item. Combination only means neither single refit does. Either means both single refits do independently. These counts describe the four tested files and include losses.
+
+| Unit | Change | Total | Combination only | Instruction alone | Clues alone | Either |
+|---|---|---:|---:|---:|---:|---:|
+| Answers | Gained | 22 | 2 | 7 | 13 | 0 |
+| Answers | Lost | 7 | 2 | 0 | 4 | 1 |
+| Pairs | Gained | 11 | 3 | 1 | 7 | 0 |
+| Pairs | Lost | 0 | 0 | 0 | 0 | 0 |
+| Sets | Gained | 2 | 0 | 0 | 2 | 0 |
+| Sets | Lost | 0 | 0 | 0 | 0 | 0 |
+
+Compare teacher and student on identical questions. Extra counts student successes outside the teacher’s correct answers. The final columns compare the same teacher successes against Gate for one at the student’s budget. The 768-token teacher uses native deliberation and the longer student policy reserves room for a final answer.
+
+| Teacher tokens | Student tokens | Model | Clues | Teacher right | Kept | Lost | Extra | Teacher pairs | Kept | Teacher whole | Kept | Gained | Lost |
+|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 24 | Four fitted projections | Pairs | 19 | 14 | 5 | 7 | 1 | 0 | 0 | 0 | 5 | 0 |
+| 24 | 24 | Four fitted projections | Complement | 22 | 19 | 3 | 2 | 1 | 0 | 0 | 0 | 6 | 1 |
+| 24 | 24 | Four fitted projections | Mixed | 18 | 12 | 6 | 9 | 3 | 1 | 0 | 0 | 3 | 0 |
+| 24 | 24 | Gate for one | Pairs | 19 | 9 | 10 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 24 | Gate for one | Complement | 22 | 14 | 8 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 24 | 24 | Gate for one | Mixed | 18 | 9 | 9 | 6 | 3 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 24 | Refit both factors | Pairs | 19 | 12 | 7 | 13 | 1 | 0 | 0 | 0 | 4 | 1 |
+| 24 | 24 | Refit both factors | Complement | 22 | 14 | 8 | 5 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 24 | 24 | Refit both factors | Mixed | 18 | 10 | 8 | 7 | 3 | 1 | 0 | 0 | 1 | 0 |
+| 24 | 24 | Refit instruction | Pairs | 19 | 12 | 7 | 7 | 1 | 0 | 0 | 0 | 3 | 0 |
+| 24 | 24 | Refit instruction | Complement | 22 | 16 | 6 | 4 | 1 | 1 | 0 | 0 | 2 | 0 |
+| 24 | 24 | Refit instruction | Mixed | 18 | 8 | 10 | 6 | 3 | 0 | 0 | 0 | 0 | 1 |
+| 24 | 24 | Refit clues | Pairs | 19 | 9 | 10 | 10 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 24 | 24 | Refit clues | Complement | 22 | 12 | 10 | 6 | 1 | 0 | 0 | 0 | 0 | 2 |
+| 24 | 24 | Refit clues | Mixed | 18 | 9 | 9 | 6 | 3 | 1 | 0 | 0 | 1 | 1 |
+| 24 | 24 | Displace labels | Pairs | 19 | 14 | 5 | 7 | 1 | 0 | 0 | 0 | 5 | 0 |
+| 24 | 24 | Displace labels | Complement | 22 | 18 | 4 | 1 | 1 | 0 | 0 | 0 | 6 | 2 |
+| 24 | 24 | Displace labels | Mixed | 18 | 11 | 7 | 8 | 3 | 1 | 0 | 0 | 3 | 1 |
+| 24 | 24 | Intact | Pairs | 19 | 14 | 5 | 4 | 1 | 0 | 0 | 0 | 5 | 0 |
+| 24 | 24 | Intact | Complement | 22 | 13 | 9 | 2 | 1 | 0 | 0 | 0 | 4 | 5 |
+| 24 | 24 | Intact | Mixed | 18 | 9 | 9 | 8 | 3 | 0 | 0 | 0 | 5 | 5 |
+
+Generation time is batched across all 144 questions and excludes loading. Buffers are server allocations. Limits count responses without a completed answer.
+
+| Budget | Model | Generated tokens | Limits | Seconds | Buffers MiB |
+|---:|---|---:|---:|---:|---:|
+| 24 | Four fitted projections | 330 | 0 | 2.2 | 3,407.9 |
+| 24 | Gate for one | 329 | 0 | 2.3 | 3,407.9 |
+| 24 | Refit both factors | 332 | 0 | 2.3 | 3,407.9 |
+| 24 | Refit instruction | 327 | 0 | 2.2 | 3,407.9 |
+| 24 | Refit clues | 328 | 0 | 2.3 | 3,407.9 |
+| 24 | Displace labels | 331 | 0 | 2.2 | 3,407.9 |
+| 24 | Intact | 324 | 0 | 2.4 | 3,689.8 |
+| 24 | 120B teacher | 327 | 0 | 16.0 | – |
 
 ### Do the reduced adapters preserve the interaction on other prompts?
 
@@ -14706,6 +14936,10 @@ All counts questions correct under every permutation. Role measures the fraction
 | Sum of gates | 215 | 18 | 0 | 38.02% | 62.07% | 31.34% | +1.65% | 6 | 6 |
 | Remove 24 channels | 431 | 0 | 8 | 82.20% | 33.25% | 29.77% | +0.09% | 1 | 0 |
 | Re-encode one block | 431 | 0 | 8 | 82.12% | 33.33% | 29.69% | +0.00% | 0 | 0 |
+| Refit both factors | 485 | 2 | 4 | 58.25% | 48.70% | 31.25% | +1.56% | 8 | 4 |
+| Refit instruction | 476 | 3 | 2 | 54.17% | 52.78% | 30.30% | +0.61% | 6 | 6 |
+| Refit clues | 458 | 3 | 0 | 53.47% | 51.56% | 34.55% | +4.86% | 8 | 4 |
+| Displace labels | 442 | 0 | 9 | 81.42% | 34.72% | 29.60% | -0.09% | 8 | 2 |
 | Balanced names | 301 | 0 | 0 | 39.32% | 78.47% | 27.17% | -2.52% | 4 | 8 |
 | Skewed names | 383 | 0 | 0 | 45.23% | 66.49% | 53.39% | +23.70% | 11 | 1 |
 | Rank seven search | 317 | 0 | 0 | 38.45% | 79.51% | 42.45% | +12.76% | 7 | 5 |
@@ -14732,6 +14966,10 @@ Each name assignment also tests two ways to reverse the correct answer. Hold the
 | Sum of gates | 0 | 16 | 0 |
 | Remove 24 channels | 0 | 160 | 0 |
 | Re-encode one block | 0 | 160 | 0 |
+| Refit both factors | 98 | 126 | 10 |
+| Refit instruction | 62 | 139 | 3 |
+| Refit clues | 79 | 102 | 11 |
+| Displace labels | 0 | 167 | 0 |
 | Balanced names | 4 | 8 | 0 |
 | Skewed names | 23 | 26 | 2 |
 | Rank seven search | 2 | 4 | 0 |
@@ -15783,6 +16021,9 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Fresh | 120B teacher | 48 | 48 | 0 | 12 | 12 | 42,804 | 560.1 | – |
 | Fresh | Intact 3.22B | 32 | 30 | 18 | 11 | 11 | 72,920 | 192.2 | 3,689.8 |
 | Fresh | Unfitted 2.69B | 23 | 21 | 27 | 0 | 0 | 62,246 | 180.9 | 3,407.9 |
+| Fresh | Matched residual 2.39B | 5 | 4 | 44 | 0 | 0 | 77,770 | 205.3 | 3,251.2 |
+| Fresh | Local residual 2.39B | 3 | 3 | 45 | 0 | 0 | 72,290 | 171.7 | 3,251.2 |
+| Fresh | Rotated residual 2.39B | 4 | 4 | 44 | 1 | 1 | 71,374 | 204.2 | 3,251.2 |
 | Fresh | Uniform individual | 5 | 5 | 43 | 1 | 1 | 61,165 | 203.4 | 3,251.2 |
 | Fresh | Uniform joint | 13 | 12 | 36 | 1 | 1 | 71,124 | 171.4 | 3,251.2 |
 | Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
@@ -15811,6 +16052,9 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Uniform individual | Unfitted 2.69B | 21 | 5 | 4 | 1 | 17 | -16 | -21 to -10 |
 | Fresh | Uniform joint | Unfitted 2.69B | 21 | 12 | 11 | 1 | 10 | -9 | -14 to -4 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 21 | 21 | 15 | 6 | 6 | 0 | -6 to +6 |
+| Fresh | Uniform joint | Matched residual 2.39B | 4 | 12 | 2 | 10 | 2 | 8 | +4 to +12 |
+| Fresh | Uniform joint | Local residual 2.39B | 3 | 12 | 2 | 10 | 1 | 9 | +5 to +13 |
+| Fresh | Uniform joint | Rotated residual 2.39B | 4 | 12 | 3 | 9 | 1 | 8 | +4 to +11 |
 | Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
 | Fresh | Paired 2.39B | Uniform individual | 5 | 9 | 4 | 5 | 1 | 4 | +0 to +8 |
 | Fresh | Decision 2.39B | Uniform individual | 5 | 7 | 3 | 4 | 2 | 2 | -2 to +6 |
@@ -15834,6 +16078,15 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform individual | Intact 3.22B | 24 | 48 | 48 | 9 | 33 |
 | Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Matched residual 2.39B | Local residual 2.39B | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Matched residual 2.39B | Rotated residual 2.39B | 3 | 6 | 6 | 1 | 6 |
+| Fresh | Matched residual 2.39B | Uniform joint | 10 | 20 | 20 | 3 | 18 |
+| Fresh | Matched residual 2.39B | Uniform individual | 5 | 10 | 10 | 4 | 9 |
+| Fresh | Matched residual 2.39B | Intact 3.22B | 26 | 52 | 52 | 11 | 48 |
+| Fresh | Local residual 2.39B | Uniform joint | 10 | 20 | 20 | 4 | 7 |
+| Fresh | Local residual 2.39B | Uniform individual | 4 | 8 | 8 | 2 | 3 |
+| Fresh | Rotated residual 2.39B | Uniform joint | 9 | 18 | 18 | 4 | 9 |
+| Fresh | Rotated residual 2.39B | Uniform individual | 4 | 8 | 8 | 3 | 4 |
 | Fresh | Decision 2.39B | Earlier 2.39B | 5 | 10 | 10 | 4 | 6 |
 | Fresh | Decision 2.39B | Paired 2.39B | 5 | 10 | 10 | 2 | 3 |
 | Fresh | Decision 2.39B | Uniform joint | 8 | 16 | 16 | 4 | 7 |
@@ -15859,6 +16112,15 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform individual | Intact 3.22B | 12 | 0 | 0 | 10 | 2 |
 | Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
+| Fresh | Matched residual 2.39B | Local residual 2.39B | 12 | 0 | 0 | 0 | 12 |
+| Fresh | Matched residual 2.39B | Rotated residual 2.39B | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Matched residual 2.39B | Uniform joint | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Matched residual 2.39B | Uniform individual | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Matched residual 2.39B | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
+| Fresh | Local residual 2.39B | Uniform joint | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Local residual 2.39B | Uniform individual | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Rotated residual 2.39B | Uniform joint | 12 | 0 | 1 | 1 | 10 |
+| Fresh | Rotated residual 2.39B | Uniform individual | 12 | 0 | 1 | 1 | 10 |
 | Fresh | Decision 2.39B | Earlier 2.39B | 12 | 0 | 1 | 0 | 11 |
 | Fresh | Decision 2.39B | Paired 2.39B | 12 | 0 | 1 | 1 | 10 |
 | Fresh | Decision 2.39B | Uniform joint | 12 | 0 | 1 | 1 | 10 |
@@ -15904,6 +16166,12 @@ From No first to Wins, each game counts once. No second means the model complete
 | Fresh | Intact 3.22B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 |
 | Fresh | Unfitted 2.69B | 1 | 6 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 5 | 0 |
 | Fresh | Unfitted 2.69B | 2 | 6 | 4 | 3 | 0 | 0 | 5 | 0 | 0 | 0 | 1 | 0 |
+| Fresh | Matched residual 2.39B | 1 | 6 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 |
+| Fresh | Matched residual 2.39B | 2 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 4 | 0 |
+| Fresh | Local residual 2.39B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 4 | 0 | 0 |
+| Fresh | Local residual 2.39B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 1 | 0 |
+| Fresh | Rotated residual 2.39B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 1 | 1 |
+| Fresh | Rotated residual 2.39B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 3 | 1 | 0 |
 | Fresh | Uniform individual | 1 | 6 | 4 | 3 | 1 | 0 | 3 | 0 | 0 | 1 | 1 | 1 |
 | Fresh | Uniform individual | 2 | 6 | 3 | 2 | 1 | 0 | 3 | 0 | 0 | 1 | 2 | 0 |
 | Fresh | Uniform joint | 1 | 6 | 3 | 3 | 2 | 0 | 4 | 0 | 0 | 1 | 0 | 1 |
@@ -15939,6 +16207,9 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | 120B teacher | 16 | 16 | 0 | 6.00 | 10 | 0 | 12 | 12 | 12 | 12 | 12 | 0 |
 | Fresh | Intact 3.22B | 16 | 1 | 13 | 6.00 | 10 | 7 | 12 | 9 | 2 | 2 | 2 | 4 |
 | Fresh | Unfitted 2.69B | 16 | 0 | 14 | 6.00 | 10 | 10 | 12 | 9 | 3 | 1 | 0 | 3 |
+| Fresh | Matched residual 2.39B | 16 | 0 | 16 | 6.00 | 10 | 10 | 12 | 1 | 1 | 0 | 0 | 0 |
+| Fresh | Local residual 2.39B | 16 | 1 | 13 | 6.00 | 10 | 8 | 12 | 6 | 2 | 0 | 0 | 0 |
+| Fresh | Rotated residual 2.39B | 16 | 1 | 14 | 6.00 | 10 | 8 | 12 | 4 | 1 | 1 | 0 | 0 |
 | Fresh | Uniform individual | 16 | 0 | 14 | 6.00 | 10 | 10 | 12 | 5 | 3 | 1 | 1 | 0 |
 | Fresh | Uniform joint | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 2 | 0 | 1 | 0 | 0 |
 | Fresh | Uniform scrambled | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 0 | 1 | 0 | 0 | 0 |
@@ -16022,6 +16293,27 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Unfitted 2.69B | logic | 8 | 0 | 8 |
 | Fresh | Unfitted 2.69B | riddle | 8 | 0 | 8 |
 | Fresh | Unfitted 2.69B | rule | 1 | 1 | 0 |
+| Fresh | Matched residual 2.39B | balance | 7 | 0 | 7 |
+| Fresh | Matched residual 2.39B | order | 8 | 0 | 8 |
+| Fresh | Matched residual 2.39B | grid | 8 | 1 | 7 |
+| Fresh | Matched residual 2.39B | evidence | 8 | 2 | 6 |
+| Fresh | Matched residual 2.39B | logic | 8 | 0 | 8 |
+| Fresh | Matched residual 2.39B | riddle | 8 | 0 | 8 |
+| Fresh | Matched residual 2.39B | rule | 1 | 1 | 0 |
+| Fresh | Local residual 2.39B | balance | 7 | 0 | 7 |
+| Fresh | Local residual 2.39B | order | 8 | 0 | 8 |
+| Fresh | Local residual 2.39B | grid | 8 | 1 | 7 |
+| Fresh | Local residual 2.39B | evidence | 8 | 1 | 7 |
+| Fresh | Local residual 2.39B | logic | 8 | 0 | 8 |
+| Fresh | Local residual 2.39B | riddle | 8 | 0 | 8 |
+| Fresh | Local residual 2.39B | rule | 1 | 1 | 0 |
+| Fresh | Rotated residual 2.39B | balance | 7 | 0 | 7 |
+| Fresh | Rotated residual 2.39B | order | 8 | 0 | 8 |
+| Fresh | Rotated residual 2.39B | grid | 8 | 1 | 7 |
+| Fresh | Rotated residual 2.39B | evidence | 8 | 2 | 6 |
+| Fresh | Rotated residual 2.39B | logic | 8 | 0 | 8 |
+| Fresh | Rotated residual 2.39B | riddle | 8 | 0 | 8 |
+| Fresh | Rotated residual 2.39B | rule | 1 | 1 | 0 |
 | Fresh | Uniform individual | balance | 7 | 0 | 7 |
 | Fresh | Uniform individual | order | 8 | 0 | 8 |
 | Fresh | Uniform individual | grid | 8 | 4 | 4 |

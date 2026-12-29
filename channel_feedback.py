@@ -89,7 +89,9 @@ def packed(gg, original, ids):
     return gate.index_select(0, ids), up.index_select(0, ids), decoded
 
 
-def fit(engine, gg, batch, reference, initial, method, cfg):
+def fit(
+    engine, gg, batch, reference, initial, method, cfg, *, propagate=True, full=False
+):
     import torch
 
     _, points = batch
@@ -104,8 +106,10 @@ def fit(engine, gg, batch, reference, initial, method, cfg):
         i = len(keep)
         if len(pending) != 1 or module is not layers[i].mlp:
             raise ValueError("Unmatched input residual")
-        current = args[0][points]
+        current = args[0] if full else args[0][points]
         activations = module.act_fn(module.gate_proj(current)) * module.up_proj(current)
+        if full:
+            activations = activations[points]
         g, u, w = original[i]
         if (
             activations.shape != (cfg["decisions"], m.f.PAD)
@@ -126,8 +130,9 @@ def fit(engine, gg, batch, reference, initial, method, cfg):
             limit=cfg["limit"],
             shortlist=cfg["shortlist"],
         )
-        compact = packed(gg, (g, u, w), indices)
-        t.core.assign(layers[i], compact)
+        if propagate:
+            compact = packed(gg, (g, u, w), indices)
+            t.core.assign(layers[i], compact)
         keep.append(indices)
         info.append(stat)
         print(method, i, len(stat["steps"]), flush=True)
@@ -143,6 +148,13 @@ def fit(engine, gg, batch, reference, initial, method, cfg):
         states, _ = t.capture(engine, batch)
     if pending or len(keep) != m.COUNT or len(states) != len(reference):
         raise ValueError("Missing layer outputs")
+    if not propagate:
+        if any(not torch.equal(x, y) for x, y in zip(states, reference, strict=True)):
+            raise ValueError("Layer selection changed intact inputs")
+        with t.rollback(engine):
+            for layer, weights, ids in zip(layers, original, keep, strict=True):
+                t.core.assign(layer, packed(gg, weights, ids))
+            states, _ = t.capture(engine, batch)
     for stat, x, y in zip(info, states, reference, strict=True):
         stat["packed_loss"] = float((x.float() - y.float()).square().sum())
     return torch.stack(keep), info, states
@@ -175,8 +187,9 @@ def experiment(engine, gg, cfg, initial):
     return results
 
 
-def validate(cfg, data, initial):
-    if set(data["files"]) != set(m.FEEDBACK) or len(data["energy"]) != 32:
+def validate(cfg, data, initial, *, first_layers=None):
+    expected = m.FEEDBACK if first_layers is None else first_layers
+    if set(data["files"]) != set(expected) or len(data["energy"]) != 32:
         raise ValueError("Missing physical intervention")
     first = None
     for k, info in data["files"].items():
@@ -207,14 +220,19 @@ def validate(cfg, data, initial):
                     rel_tol=1e-4,
                     abs_tol=1e-7,
                 )
-                or ((i == 0 or k == LOCAL) and v["incoming"] != 0)
+                or (
+                    (i == 0 or k == LOCAL or first_layers is not None)
+                    and v["incoming"] != 0
+                )
             ):
                 raise ValueError("Changed exchange history")
-        if first is None:
+        if first_layers is not None:
+            first = first_layers[k]
+        elif first is None:
             first = info["indices"][0]
         if first != info["indices"][0]:
             raise ValueError("First layer must agree across interventions")
-    if len({v["sha256"] for v in data["files"].values()}) != len(m.FEEDBACK):
+    if len({v["sha256"] for v in data["files"].values()}) != len(expected):
         raise ValueError("Identical physical deployments")
 
 
