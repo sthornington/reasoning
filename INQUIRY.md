@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 2.39B student made fewer unnecessary searches after it found the evidence. It still gave only two correct answers in 24 checks. The targeted edit and a simpler control produced identical replies on all 24. Neither preserved the starting model’s tool performance.
+
+The [follow-up test](INQUIRY.md#did-the-student-stop-after-finding-the-observation) separates stopping a search from making a correct decision. The [logic experiment](ACTIVATIONS.md#can-teaching-every-name-assignment-repair-the-programmed-logic-gate) tests whether the model can apply the requested rule when the names change.
+
 The 2.39B model learned part of the 14B model’s response to stale evidence. It made 20 correct initial requests instead of 14 on 24 questions. Across both catalogs it completed only 12 of 192 searches, down from 26. We rejected this edit.
 
 The [transfer results](INQUIRY.md#did-the-239b-model-learn-when-to-refresh-a-record) distinguish a useful first call from a completed task. We found a similar response to activation swaps in both models.
@@ -1082,6 +1086,24 @@ The interaction edit kept ten of the original twelve current-record answers, los
 
 Across [both catalogs](reports/cognition.md#can-the-smaller-physical-files-still-use-tools), the interaction edit lost seven of the 11 searches the starting file shared with the short teacher and gained one. It retained five of 47 teacher searches overall and 14 of 33 teacher reading cases. The starting file retained 11 and 16 respectively. The edited file took 21.4 seconds in batches excluding loading and used 3,251.2 MiB of server buffers. The [follow-up](ACTIVATIONS.md#can-the-weight-edit-learn-when-to-stop-searching) tests the decision to stop after the right measurement arrives.
 
+### Did the student stop after finding the observation?
+
+**Often it stopped searching and copied the source name.** We gave the same student a stale record, a correct lookup and its result. The earlier 14B interaction edit asked for another lookup in 14 of 24 checks. The [new conditional edit](reports/cognition.md#can-an-edit-preserve-the-decision-to-stop-after-a-lookup) did so in four. Only four replies started with a verdict. Two gave the right decision, exhibit and measurement. Fifteen started with the source name and one with a number. All replies ended within the budget.
+
+The conditional edit reduced the preference for further calls according to the strength of the leading verdict. A control applied the average reduction everywhere after lookup. Both produced the same replies on all 24 checks after trimming whitespace. A third edit tried to preserve the original scores at those positions. Each file still has 2,386,197,504 parameters and occupies 1,413,442,464 bytes.
+
+**When we let the student choose its own actions, it lost more than it gained.** Each of the [24 questions](reports/cognition.md#can-the-same-student-refresh-a-stale-record-and-accept-the-current-one) came with a stale record in one trial and the right record in another. The first column counts correct initial requests in the stale condition. Another call counts the subset that kept searching immediately afterward. Both requires correct answers on the same question in both conditions. The final columns cover [two catalogs](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) with 24 tokens per reply.
+
+| 2.39B file | Right request /24 | Another call | Solved stale /24 | Solved current /24 | Both /24 | Searches /192 | Teacher searches kept /47 | Teacher readings kept /33 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Common gain | 14 | 8 | 1 | 12 | 1 | 26 | 11 | 16 |
+| 14B interaction | 20 | 13 | 2 | 11 | 2 | 12 | 5 | 14 |
+| Conditional | 19 | 4 | 4 | 6 | 1 | 14 | 6 | 9 |
+| Mean | 20 | 6 | 4 | 7 | 1 | 14 | 6 | 11 |
+| Preserve | 19 | 11 | 2 | 12 | 2 | 12 | 5 | 15 |
+
+Compared with Common gain, the conditional edit lost seven previously shared teacher searches and gained two. It lost seven shared readings and gained none. The 120B teacher solved both versions of five questions under the short limit and all 24 with the longer deliberation prompt. None of the three new edits met the [retention criteria](ACTIVATIONS.md#can-the-weight-edit-learn-when-to-stop-searching). The test exposes a specific failure to address next. When the model has the measurement it needs, it must use it to choose and support a verdict.
+
 ### Can we keep just two of the four layer updates?
 
 **The ranking repeated on new internal measurements. The lowest-ranked pair completed more searches.** We tested [all 16 combinations](reports/cognition.md#which-layer-updates-preserved-the-response-to-corrections) of the rank-four adapter's updates. We wanted the original student's response to a correction and the four-layer adapter's response to a changed rule. Lower scores indicate a closer match across both. The two selected exports each add 73,728 parameters and 147,936 bytes to the same 2.69B student.
@@ -1189,7 +1211,7 @@ The conditional gate gave at least one correct instruction pair in ten of twelve
 
 ### Did programming the gate cause the change?
 
-**The gate for one raised accuracy on requests for one true statement from 1 to 97 correct while reducing accuracy on requests for three from 430 to 341.** The seven extra correct answers conceal 131 gains and 124 losses. The table counts correct answers under all permutations of names. A pair requires correct answers for both requested counts with the same clues and names.
+**The gate for one raised accuracy on requests for one true statement from 1 to 97 correct while reducing accuracy on requests for three from 430 to 341.** On requests for one it gained 96 answers and lost none. On requests for three it gained 35 and lost 124. That leaves just seven extra correct answers across both instructions. The table counts correct answers under all permutations of names. A pair requires correct answers for both requested counts with the same clues and names.
 
 | Same-size 2.69B file | One /576 | Three /576 | Pairs /576 | Gained /1152 | Lost /1152 |
 |---|---:|---:|---:|---:|---:|

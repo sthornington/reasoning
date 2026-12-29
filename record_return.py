@@ -167,7 +167,7 @@ def score(records, groups):
     return result
 
 
-def results(k):
+def verified_rows(k):
     doc = read(marker(k))
     groups = examples()
     if (
@@ -176,7 +176,11 @@ def results(k):
         or doc["digest"] != digest(doc["rows"])
     ):
         raise ValueError("Wrong return test")
-    return score(doc["rows"], groups)
+    return doc["rows"], score(doc["rows"], groups)
+
+
+def results(k):
+    return verified_rows(k)[1]
 
 
 def trial(k):
@@ -244,10 +248,12 @@ def report():
         *rows,
         "",
     ]
-    post = []
+    post, replies = [], {}
     for k in FILES:
         if marker(k).exists():
-            for label, counts in zip(("Fit", "Check"), results(k), strict=True):
+            records, values = verified_rows(k)
+            replies[k] = [text.strip() for text, _, _ in records[N:]]
+            for label, counts in zip(("Fit", "Check"), values, strict=True):
                 post.append(row(m.ALL[k], label, *counts))
     if post:
         lines.extend(
@@ -257,6 +263,15 @@ def report():
                 "| Model | Group | WEB | FACT | Verdict | Other | Correct /24 |",
                 "|---|---|---:|---:|---:|---:|---:|",
                 *post,
+                "",
+            ]
+        )
+    if STOP in replies and FLAT in replies:
+        equal = sum(a == b for a, b in zip(replies[STOP], replies[FLAT], strict=True))
+        source = sum(text.split()[:1] == ["USGS"] for text in replies[STOP])
+        lines.extend(
+            [
+                f"On the check panel the conditional and mean edits gave identical replies after trimming whitespace on {equal} of {N} questions. The conditional edit began {source} replies with the source name, which is outside the allowed actions.",
                 "",
             ]
         )

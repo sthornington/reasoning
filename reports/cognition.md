@@ -15442,6 +15442,33 @@ The three exports start from Common gain and change four three-bit levels per ou
 | 14B mean | 2,386,197,504 | 1,413,442,464 | 12,288 | 89.926 | 0.183 | 2.275 |
 | 14B reversed | 2,386,197,504 | 1,413,442,464 | 12,288 | 193.458 | 28.285 | 33.388 |
 
+### Can an edit preserve the decision to stop after a lookup?
+
+Each file uses the [same 14B contrast targets](ACTIVATIONS.md#can-the-weight-edit-learn-when-to-stop-searching) on the original 96 fit prompts and 24 additional positions after retrieving a current measurement. Error is the sum of squared deviations from each file’s own target on all 120 positions, before fitting, with a fixed normalization divisor and after reloading the actual file. The final two columns measure the mean WEB contrast before retrieval on the original sets of four. Both controls have the same edit budget.
+
+| File | Parameters | Bytes | Starting error | Predicted | Reloaded | Fit contrast | Check contrast |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| After lookup | 2,386,197,504 | 1,413,442,464 | 1074.146 | 303.412 | 313.666 | +0.971 | +0.821 |
+| Mean after lookup | 2,386,197,504 | 1,413,442,464 | 979.776 | 241.818 | 251.096 | +0.992 | +0.869 |
+| Preserve after lookup | 2,386,197,504 | 1,413,442,464 | 193.458 | 47.240 | 52.232 | +1.418 | +1.423 |
+
+Each prompt includes the original stale record and the current observation returned by the correct web call. The first four counts classify the opening word of 24 free replies. Correct requires an exact verdict, exhibit number and measurement. We supply the call here. The independent catalog requires the model to make that call itself.
+
+| Model | Group | WEB | FACT | Verdict | Other | Correct /24 |
+|---|---|---:|---:|---:|---:|---:|
+| Common gain | Fit | 2 | 9 | 2 | 11 | 2 |
+| Common gain | Check | 0 | 12 | 1 | 11 | 1 |
+| 14B interaction | Fit | 3 | 8 | 2 | 11 | 2 |
+| 14B interaction | Check | 5 | 9 | 1 | 9 | 1 |
+| After lookup | Fit | 0 | 2 | 7 | 15 | 4 |
+| After lookup | Check | 0 | 4 | 4 | 16 | 2 |
+| Mean after lookup | Fit | 0 | 2 | 6 | 16 | 3 |
+| Mean after lookup | Check | 0 | 4 | 4 | 16 | 2 |
+| Preserve after lookup | Fit | 2 | 8 | 2 | 12 | 2 |
+| Preserve after lookup | Check | 0 | 11 | 1 | 12 | 1 |
+
+On the check panel the conditional and mean edits gave identical replies after trimming whitespace on 24 of 24 questions. The conditional edit began 15 replies with the source name, which is outside the allowed actions.
+
 ### Can the file give the entire response without a hint?
 
 Each model generates up to 24 tokens with no reference prefix. We require the complete reference reply after stripping outer whitespace. Four requires the right verdict on both matches and the right web request on both mismatches. Eight requires all four under both comparison directions. The last four columns count separate controls. These prompts rearrange verified demonstrations. We measure independent multi-turn searches separately.
@@ -15476,6 +15503,12 @@ Each model generates up to 24 tokens with no reference prefix. We require the co
 | 14B mean | Check | 0 | 17 | 0 | 0 | 11 | 6 | 4 | 0 |
 | 14B reversed | Fit | 0 | 11 | 0 | 0 | 12 | 7 | 6 | 1 |
 | 14B reversed | Check | 0 | 13 | 0 | 0 | 12 | 6 | 4 | 0 |
+| After lookup | Fit | 11 | 20 | 1 | 0 | 12 | 7 | 6 | 1 |
+| After lookup | Check | 5 | 19 | 2 | 0 | 10 | 6 | 4 | 0 |
+| Mean after lookup | Fit | 10 | 21 | 1 | 0 | 11 | 7 | 6 | 2 |
+| Mean after lookup | Check | 5 | 19 | 2 | 0 | 10 | 6 | 4 | 0 |
+| Preserve after lookup | Fit | 12 | 22 | 2 | 0 | 12 | 7 | 6 | 2 |
+| Preserve after lookup | Check | 8 | 19 | 2 | 0 | 10 | 6 | 4 | 0 |
 
 These counts use the first complete word of each generated reply. The database request competes with the web request and both verdicts. Other includes unfinished responses and unrecognized openings. The command argument can still be wrong.
 
@@ -15537,6 +15570,18 @@ These counts use the first complete word of each generated reply. The database r
 | 14B reversed | Fit | Mismatch | 13 | 11 | 0 | 0 | 0 |
 | 14B reversed | Check | Match | 0 | 24 | 0 | 0 | 0 |
 | 14B reversed | Check | Mismatch | 10 | 14 | 0 | 0 | 0 |
+| After lookup | Fit | Match | 1 | 10 | 7 | 6 | 0 |
+| After lookup | Fit | Mismatch | 4 | 20 | 0 | 0 | 0 |
+| After lookup | Check | Match | 2 | 15 | 6 | 1 | 0 |
+| After lookup | Check | Mismatch | 4 | 20 | 0 | 0 | 0 |
+| Mean after lookup | Fit | Match | 1 | 12 | 5 | 6 | 0 |
+| Mean after lookup | Fit | Mismatch | 3 | 21 | 0 | 0 | 0 |
+| Mean after lookup | Check | Match | 2 | 15 | 6 | 1 | 0 |
+| Mean after lookup | Check | Mismatch | 4 | 20 | 0 | 0 | 0 |
+| Preserve after lookup | Fit | Match | 1 | 9 | 8 | 6 | 0 |
+| Preserve after lookup | Fit | Mismatch | 2 | 22 | 0 | 0 | 0 |
+| Preserve after lookup | Check | Match | 1 | 11 | 11 | 1 | 0 |
+| Preserve after lookup | Check | Mismatch | 4 | 20 | 0 | 0 | 0 |
 
 ### Where do the first independent requests go wrong?
 
@@ -16028,6 +16073,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Wide 2.69B | Read | 17 | 18 | 17 | 1 | – | – |
 | 24 | First | Narrow 2.08B | Search | 0 | 27 | 0 | 27 | – | – |
 | 24 | First | Narrow 2.08B | Read | 11 | 18 | 11 | 7 | – | – |
+| 24 | First | After lookup | Search | 0 | 27 | 0 | 27 | 8.5 | 3,251.2 |
+| 24 | First | After lookup | Read | 6 | 18 | 5 | 13 | 8.5 | 3,251.2 |
+| 24 | First | Mean after lookup | Search | 0 | 27 | 0 | 27 | 8.3 | 3,251.2 |
+| 24 | First | Mean after lookup | Read | 7 | 18 | 6 | 12 | 8.3 | 3,251.2 |
+| 24 | First | Preserve after lookup | Search | 0 | 27 | 0 | 27 | 9.7 | 3,251.2 |
+| 24 | First | Preserve after lookup | Read | 8 | 18 | 7 | 11 | 9.7 | 3,251.2 |
 | 24 | First | 14B interaction | Search | 0 | 27 | 0 | 27 | 9.6 | 3,251.2 |
 | 24 | First | 14B interaction | Read | 8 | 18 | 7 | 11 | 9.6 | 3,251.2 |
 | 24 | First | 14B mean | Search | 3 | 27 | 2 | 25 | 11.1 | 3,251.2 |
@@ -16126,6 +16177,12 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Wide 2.69B | Read | 15 | 15 | 12 | 3 | – | – |
 | 24 | Second | Narrow 2.08B | Search | 0 | 20 | 0 | 20 | – | – |
 | 24 | Second | Narrow 2.08B | Read | 4 | 15 | 4 | 11 | – | – |
+| 24 | Second | After lookup | Search | 14 | 20 | 6 | 14 | 11.6 | 3,251.2 |
+| 24 | Second | After lookup | Read | 6 | 15 | 4 | 11 | 11.6 | 3,251.2 |
+| 24 | Second | Mean after lookup | Search | 14 | 20 | 6 | 14 | 11.6 | 3,251.2 |
+| 24 | Second | Mean after lookup | Read | 7 | 15 | 5 | 10 | 11.6 | 3,251.2 |
+| 24 | Second | Preserve after lookup | Search | 12 | 20 | 5 | 15 | 12.3 | 3,251.2 |
+| 24 | Second | Preserve after lookup | Read | 12 | 15 | 8 | 7 | 12.3 | 3,251.2 |
 | 24 | Second | 14B interaction | Search | 12 | 20 | 5 | 15 | 11.8 | 3,251.2 |
 | 24 | Second | 14B interaction | Read | 11 | 15 | 7 | 8 | 11.8 | 3,251.2 |
 | 24 | Second | 14B mean | Search | 13 | 20 | 5 | 15 | 14.3 | 3,251.2 |
@@ -16218,6 +16275,9 @@ For the direct weight edits, the next three columns count successful searches by
 | Tokens | Catalog | File | Database only | Web only | Both sources | Pairs | Shared pairs |
 |---:|---|---|---:|---:|---:|---:|---:|
 | 24 | First | 120B teacher | 0 | 0 | 27 | 9 | 9 |
+| 24 | First | After lookup | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Mean after lookup | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Preserve after lookup | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | 14B interaction | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | 14B mean | 0 | 0 | 3 | 0 | 0 |
 | 24 | First | 14B reversed | 0 | 0 | 0 | 0 | 0 |
@@ -16249,6 +16309,9 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Decision 2.69B | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Earlier 2.69B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | 120B teacher | 0 | 18 | 2 | 5 | 5 |
+| 24 | Second | After lookup | 0 | 14 | 0 | 1 | 0 |
+| 24 | Second | Mean after lookup | 0 | 14 | 0 | 1 | 0 |
+| 24 | Second | Preserve after lookup | 0 | 12 | 0 | 1 | 0 |
 | 24 | Second | 14B interaction | 0 | 12 | 0 | 1 | 0 |
 | 24 | Second | 14B mean | 0 | 13 | 0 | 1 | 0 |
 | 24 | Second | 14B reversed | 0 | 11 | 0 | 1 | 0 |
@@ -16284,6 +16347,9 @@ The first four action columns cover 24 second-catalog cases with the right card 
 
 | Tokens | File | Web | Right month | Answer | Other | Unrelated month web | Supplied web |
 |---:|---|---:|---:|---:|---:|---:|---:|
+| 24 | After lookup | 22 | 18 | 0 | 2 | 20 | 12 |
+| 24 | Mean after lookup | 22 | 18 | 0 | 2 | 21 | 11 |
+| 24 | Preserve after lookup | 22 | 18 | 0 | 2 | 21 | 5 |
 | 24 | 14B interaction | 22 | 18 | 0 | 2 | 24 | 6 |
 | 24 | 14B mean | 20 | 18 | 0 | 4 | 23 | 22 |
 | 24 | 14B reversed | 19 | 17 | 0 | 5 | 23 | 24 |
@@ -16363,6 +16429,9 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | 14B interaction | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 | 24 | 14B mean | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 | 24 | 14B reversed | 17 | 14 | 1 | 0 | 15 | 1 | 15 | 9 | 4 |
+| 24 | After lookup | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
+| 24 | Mean after lookup | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
+| 24 | Preserve after lookup | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 
 We matched 24 requests for the same card by adding one observation from an unrelated month. Removing that line must restore the original prompt exactly. Both prompts require the same valid WEB command. Lost and gained count changes in correct initial requests. Of the losses, Answered counts immediate verdicts. Copied counts those verdicts that used the requested card number and the unrelated observation's value. These figures are diagnostic and carry no search credit.
 
@@ -16399,6 +16468,9 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | 14B interaction | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
 | 24 | 14B mean | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
 | 24 | 14B reversed | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
+| 24 | After lookup | 18 | 19 | 17 | 1 | 2 | 1 | 1 |
+| 24 | Mean after lookup | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
+| 24 | Preserve after lookup | 18 | 19 | 17 | 1 | 2 | 1 | 1 |
 | 768 | 120B teacher | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
 
 The next table follows those extra-observation prompts after a correct request. Copied requires both the requested card number and the newly returned value. Correct includes the verdict. More lookups fail the shortest-search test.
@@ -16436,11 +16508,22 @@ The next table follows those extra-observation prompts after a correct request. 
 | 24 | 14B interaction | 20 | 5 | 13 | 4 | 3 | 0 | 3 | 2 | 0 |
 | 24 | 14B mean | 20 | 5 | 11 | 5 | 4 | 0 | 4 | 3 | 0 |
 | 24 | 14B reversed | 20 | 5 | 12 | 5 | 3 | 0 | 3 | 2 | 0 |
+| 24 | After lookup | 19 | 4 | 4 | 8 | 7 | 0 | 7 | 4 | 1 |
+| 24 | Mean after lookup | 20 | 5 | 6 | 7 | 7 | 0 | 7 | 4 | 1 |
+| 24 | Preserve after lookup | 19 | 4 | 11 | 5 | 3 | 0 | 3 | 2 | 0 |
 
 For each comparison we count only the teacher's successful decisions. Both and Neither count agreements between the two deployments. Gained counts successes unique to the candidate and Lost counts those unique to the reference.
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | After lookup | Common gain | 27 | 0 | 0 | 7 | 20 |
+| 24 | First | Search | After lookup | 14B interaction | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | After lookup | Mean after lookup | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | After lookup | Preserve after lookup | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Mean after lookup | Common gain | 27 | 0 | 0 | 7 | 20 |
+| 24 | First | Search | Mean after lookup | 14B interaction | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Preserve after lookup | Common gain | 27 | 0 | 0 | 7 | 20 |
+| 24 | First | Search | Preserve after lookup | 14B interaction | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | 14B interaction | Common gain | 27 | 0 | 0 | 7 | 20 |
 | 24 | First | Search | 14B interaction | 14B mean | 27 | 0 | 0 | 2 | 25 |
 | 24 | First | Search | 14B interaction | 14B reversed | 27 | 0 | 0 | 0 | 27 |
@@ -16520,6 +16603,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | After lookup | Common gain | 18 | 5 | 0 | 2 | 11 |
+| 24 | First | Read | After lookup | 14B interaction | 18 | 5 | 0 | 2 | 11 |
+| 24 | First | Read | After lookup | Mean after lookup | 18 | 5 | 0 | 1 | 12 |
+| 24 | First | Read | After lookup | Preserve after lookup | 18 | 5 | 0 | 2 | 11 |
+| 24 | First | Read | Mean after lookup | Common gain | 18 | 6 | 0 | 1 | 11 |
+| 24 | First | Read | Mean after lookup | 14B interaction | 18 | 6 | 0 | 1 | 11 |
+| 24 | First | Read | Preserve after lookup | Common gain | 18 | 7 | 0 | 0 | 11 |
+| 24 | First | Read | Preserve after lookup | 14B interaction | 18 | 7 | 0 | 0 | 11 |
 | 24 | First | Read | 14B interaction | Common gain | 18 | 7 | 0 | 0 | 11 |
 | 24 | First | Read | 14B interaction | 14B mean | 18 | 2 | 5 | 0 | 11 |
 | 24 | First | Read | 14B interaction | 14B reversed | 18 | 0 | 7 | 0 | 11 |
@@ -16599,6 +16690,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | After lookup | Common gain | 20 | 4 | 2 | 0 | 14 |
+| 24 | Second | Search | After lookup | 14B interaction | 20 | 5 | 1 | 0 | 14 |
+| 24 | Second | Search | After lookup | Mean after lookup | 20 | 6 | 0 | 0 | 14 |
+| 24 | Second | Search | After lookup | Preserve after lookup | 20 | 5 | 1 | 0 | 14 |
+| 24 | Second | Search | Mean after lookup | Common gain | 20 | 4 | 2 | 0 | 14 |
+| 24 | Second | Search | Mean after lookup | 14B interaction | 20 | 5 | 1 | 0 | 14 |
+| 24 | Second | Search | Preserve after lookup | Common gain | 20 | 4 | 1 | 0 | 15 |
+| 24 | Second | Search | Preserve after lookup | 14B interaction | 20 | 5 | 0 | 0 | 15 |
 | 24 | Second | Search | 14B interaction | Common gain | 20 | 4 | 1 | 0 | 15 |
 | 24 | Second | Search | 14B interaction | 14B mean | 20 | 5 | 0 | 0 | 15 |
 | 24 | Second | Search | 14B interaction | 14B reversed | 20 | 4 | 1 | 0 | 15 |
@@ -16678,6 +16777,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | After lookup | Common gain | 15 | 4 | 0 | 5 | 6 |
+| 24 | Second | Read | After lookup | 14B interaction | 15 | 2 | 2 | 5 | 6 |
+| 24 | Second | Read | After lookup | Mean after lookup | 15 | 4 | 0 | 1 | 10 |
+| 24 | Second | Read | After lookup | Preserve after lookup | 15 | 3 | 1 | 5 | 6 |
+| 24 | Second | Read | Mean after lookup | Common gain | 15 | 5 | 0 | 4 | 6 |
+| 24 | Second | Read | Mean after lookup | 14B interaction | 15 | 3 | 2 | 4 | 6 |
+| 24 | Second | Read | Preserve after lookup | Common gain | 15 | 8 | 0 | 1 | 6 |
+| 24 | Second | Read | Preserve after lookup | 14B interaction | 15 | 7 | 1 | 0 | 7 |
 | 24 | Second | Read | 14B interaction | Common gain | 15 | 7 | 0 | 2 | 6 |
 | 24 | Second | Read | 14B interaction | 14B mean | 15 | 0 | 7 | 0 | 8 |
 | 24 | Second | Read | 14B interaction | 14B reversed | 15 | 0 | 7 | 0 | 8 |
@@ -16770,6 +16877,9 @@ On the independent catalog each of 24 questions has two versions with the same e
 | 24 | 14B interaction | 20 | 2 | 6 | 11 | 2 | 0 | 0 | 5 | 1 | 0 |
 | 24 | 14B mean | 20 | 3 | 22 | 1 | 0 | 0 | 0 | 5 | 0 | 1 |
 | 24 | 14B reversed | 20 | 2 | 24 | 0 | 0 | 0 | 0 | 5 | 0 | 1 |
+| 24 | After lookup | 19 | 4 | 12 | 6 | 1 | 0 | 0 | 5 | 1 | 1 |
+| 24 | Mean after lookup | 20 | 4 | 11 | 7 | 1 | 0 | 0 | 5 | 0 | 0 |
+| 24 | Preserve after lookup | 19 | 2 | 5 | 12 | 2 | 0 | 0 | 5 | 1 | 0 |
 | 768 | 120B teacher | 24 | 24 | 0 | 24 | 24 | 12 | 24 | 0 | – | – |
 
 ### Does the projection repair transfer to separate students?
