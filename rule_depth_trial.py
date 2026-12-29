@@ -39,7 +39,8 @@ def marker(arm, task):
     fit.path(arm)
     if task not in TASKS:
         raise ValueError("Unknown task")
-    return ROOT / f"{task}-{arm}.json"
+    suffix = "-fixed" if task == "short" and arm in distributed.ARMS else ""
+    return ROOT / f"{task}-{arm}{suffix}.json"
 
 
 def job(arm, task):
@@ -58,7 +59,7 @@ def job(arm, task):
     )
 
 
-def sources(bounds):
+def sources(bounds, fixed=False):
     original = e.sources(bounds)
     text = "\n".join(original)
     edits = {
@@ -76,13 +77,27 @@ def sources(bounds):
             s = s.replace(key, value)
         return s
 
-    return tuple(retarget(s) for s in original)
+    result = tuple(retarget(s) for s in original)
+    if not fixed:
+        return result
+    # A different stop time in a neighboring reply must not resize the decode
+    # batch when we compare conditional output to an individual adapter mode.
+    short, long, main = result
+    replacements = {
+        "if(t>=v.remaining() || (t && result[i].back()==2)) continue;": 'require(v.remaining()==Budget,"Expected short answers"); if(t>=Budget) continue;',
+        "result[active[j]].push_back(next[j]);": "if(!t || result[active[j]].back()!=2) result[active[j]].push_back(next[j]);",
+    }
+    for old, new in replacements.items():
+        if long.count(old) != 1:
+            raise ValueError("Changed answer loop")
+        long = long.replace(old, new)
+    return short, long, main
 
 
-def build(bounds):
+def build(bounds, fixed=False):
     for name, source in zip(
         ("timed_rows.cpp", "timed_deliberation.cpp", "short.cpp"),
-        sources(bounds),
+        sources(bounds, fixed),
         strict=True,
     ):
         (ROOT / name).write_text(source)
@@ -99,7 +114,8 @@ def config(arm, task, files):
         return {
             **before,
             "model": sha,
-            "source": digest(sources(before["bounds"])),
+            "source": digest(sources(before["bounds"], arm in distributed.ARMS)),
+            **({"fixed": True} if arm in distributed.ARMS else {}),
         }, examples
     if task == "tools":
         cfg, _ = broad.trial.config("project", "tools")
@@ -156,7 +172,7 @@ def checked(arm, task, files, out=None):
 
 
 def immediate(path, cfg, examples, out):
-    build(cfg["bounds"])
+    build(cfg["bounds"], cfg.get("fixed", False))
     log = out.with_suffix(".log")
     with log.open("wb") as fp:
         start = time.monotonic()

@@ -113,3 +113,39 @@ class BypassTests(TestCase):
                 f.choose(rows, x)[k]["blocks"],
                 list(f.ranking(f.effects(rows, x, "select"))[j][1]),
             )
+
+    def test_fixed_slots(self):
+        unpadded = trial.sources([1, 2])
+        fixed = trial.sources([1, 2], fixed=True)
+        self.assertEqual(unpadded[0], fixed[0])
+        self.assertEqual(unpadded[2], fixed[2])
+        self.assertIn("Conditional tokens disagree", fixed[2])
+        self.assertIn("Rollback changed reply", fixed[2])
+        self.assertIn("result[i].back()==2)) continue;", unpadded[1])
+        self.assertNotIn("result[i].back()==2)) continue;", fixed[1])
+        self.assertIn("if(!t || result[active[j]].back()!=2)", fixed[1])
+        for k in f.ARMS:
+            self.assertEqual(trial.marker(k, "short").name, f"short-{k}-fixed.json")
+            self.assertEqual(trial.marker(k, "tools").name, f"tools-{k}.json")
+        self.assertEqual(trial.marker("repair", "short").name, "short-repair.json")
+
+    def test_transfer_ranks(self):
+        import rule_gaps_transfer as transfer
+
+        wide = "\n".join(transfer.sources())
+        self.assertNotIn("2386197504ULL", wide)
+        self.assertIn("3244981248ULL", wide)
+        self.assertIn("Width=8448", wide)
+        self.assertIn("Rollback failed", wide)
+        self.assertIn("Self replay failed", wide)
+        by_kind = {k: [(i + 1.0,) for i in range(37)] for k in f.base.KINDS}
+        flipped = {k: list(reversed(v)) for k, v in by_kind.items()}
+        for delta in (None, 0, 1):
+            np.testing.assert_allclose(
+                transfer.associations(by_kind, by_kind, delta), np.ones(4)
+            )
+            np.testing.assert_allclose(
+                transfer.associations(by_kind, flipped, delta), -np.ones(4)
+            )
+        with self.assertRaises(ValueError):
+            transfer.associations(by_kind, flipped, 2)

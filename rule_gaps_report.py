@@ -59,7 +59,7 @@ def report(cfg, data=None):
     if data is not None:
         lines.extend(
             [
-                f"The four reloaded exports each occupy {cfg['bytes']:,} bytes and have {f.base.PARAMETERS:,} parameters. Leastfit and Mostfit add seven corrections to the respective cuts. Each projection learns from the same {data['positions']:,} fitting positions in 44 prompts. The distributed fit uses GPU activations and the earlier single-gap fit uses CPU activations. Errors below divide the remaining error after quantization by the original size of the missing update. These are training errors. See the separate decision and search tables for behavior.",
+                f"The four reloaded exports each occupy {cfg['bytes']:,} bytes and have {f.base.PARAMETERS:,} parameters. Leastfit and Mostfit add seven corrections to the respective cuts. Each projection learns from the same {data['positions']:,} fitting positions in 44 prompts. The distributed fit uses GPU activations and the earlier single-gap fit uses CPU activations. Errors below divide the remaining error after quantization by the original size of the missing update. These are training errors. The [short tests](ACTIVATIONS.md#keep-short-replies-comparable-within-the-distributed-test) of these four files use fixed batch sizes after a token agreement check failed in an early run. Compare short-test times only within this group. See the separate decision and search tables for behavior.",
                 "",
                 "| File | Best gap | Mean gap error | Worst gap |",
                 "|---|---:|---:|---:|",
@@ -73,4 +73,7 @@ def report(cfg, data=None):
                 "",
             ]
         )
+    import rule_gaps_transfer
+
+    lines.extend(rule_gaps_transfer.report(cfg))
     return lines

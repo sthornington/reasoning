@@ -360,6 +360,7 @@ def order_followups(early_layouts, trimmed):
     import rule_forecast
     import rule_fresh
     import rule_gaps
+    import rule_gaps_transfer
     import rule_guidance
     import rule_invariant
     import rule_keys
@@ -1836,6 +1837,7 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_tool_general.job(transfer_file, "fresh")
                                                     yield rule_gaps.job()
                                                     yield rule_depth_trial.distributed.job()
+                                                    yield rule_gaps_transfer.job()
                                                     for depth_arm in rule_depth_trial.ALL:
                                                         yield rule_depth_trial.job(depth_arm, "fresh")
                                                         if depth_arm == "repair":
