@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+We found the same error in all 24 logic puzzle families across two panels. Swapping in clues for the wrong answer weakened the right choice when the rule asked for one true statement. It strengthened the right choice when the rule asked for three.
+
+With [768 tokens for each model](INQUIRY.md#did-the-edit-still-help-with-768-tokens), the 120B teacher solved 69 instruction pairs, the starting 2.69B student solved six and the refit solved three. We rejected the refit for deployment.
+
+The [activation swaps](INQUIRY.md#why-did-opposite-clues-help-under-one-instruction) exposed the problem in four related weight edits. The [next experiment](ACTIVATIONS.md#can-a-signed-gate-remove-the-interference-under-three-true-statements) changes just the 24 instruction rows and reserves a third panel of puzzles for confirmation.
+
 Choosing two adapter layers by their response to changed premises solved 16 of 24 correction pairs. Reversing that ranking solved five. On the other 119 reasoning pairs the teacher solved, the two edits each kept 37. The original student still did better overall.
 
 The [correction test](INQUIRY.md#did-the-layer-ranking-protect-corrected-decisions) shows how often the answer stayed fixed when the evidence required it to change.
@@ -1409,10 +1415,26 @@ The 120B teacher went from 59 correct direct answers to 141 correct answers with
 | Teacher, 768 | 141 | 69 | 33 | 9 |
 | Recipient 2.69B, 24 | 63 | 1 | 0 | 0 |
 | Refit both factors 2.69B, 24 | 61 | 12 | 2 | 0 |
+| Recipient 2.69B, 768 | 61 | 6 | 0 | 0 |
+| Refit both factors 2.69B, 768 | 43 | 3 | 0 | 0 |
 
-The refit kept 59 of the teacher's 141 long-budget successes and missed 82. The recipient kept 61. All twelve pairs solved by the refit were among the teacher's 69. Only one of the twelve survived all three ways of stating the clues. The existing edit helps the student switch instructions in specific settings. It has yet to preserve that skill across equivalent formulations.
+At 24 tokens the refit kept 59 of the teacher's 141 long-budget successes and missed 82. The recipient kept 61. All twelve pairs solved by the refit were among the teacher's 69. Only one of the twelve survived all three ways of stating the clues. The existing edit helps the student switch instructions in specific settings. It has yet to preserve that skill across equivalent formulations.
 
 The direct and deliberating modes differ in both prompt and allowance. These results establish a demanding reference for [the comparison at equal token limits](reports/cognition.md#does-the-same-decision-survive-a-change-in-clue-structure). They cannot isolate the effect of model size. We also test whether [changing only 24 rows of weights](ACTIVATIONS.md#can-the-clue-weights-ignore-a-rewrite-but-still-respond-to-a-reversal) makes the answer less sensitive to equivalent wording while keeping the response to a real change.
+
+### Did the edit still help with 768 tokens?
+
+**No.** With 24 tokens, changing 24 channels raised the number of complete instruction pairs from one to twelve. With 768 tokens the same change reduced the number from six to three. The edit gained two of the teacher’s pairs and lost five. Neither student solved both instructions under both clue polarities on even one of the twelve underlying problems at the longer limit.
+
+| File at 768 tokens | Correct /144 | Teacher answers kept /141 | Teacher pairs kept /69 | Generated tokens | Batched seconds |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 141 | 141 | 69 | 95,919 | 808 |
+| Starting 2.69B | 61 | 60 | 6 | 104,774 | 162.9 |
+| Refitted 2.69B | 43 | 43 | 3 | 107,048 | 146.3 |
+
+Both students returned a final reply to every question. The [stopping records](reports/cognition.md#did-longer-answers-preserve-the-same-teacher-decisions) show that 137 starting replies and 143 edited replies used the full 741-token work allowance. The controller then supplied the answer boundary, reserving up to 24 tokens. The starting file named a valid candidate 139 times and the refit did so 128 times. Each student allocated 3,407.9 MiB in server buffers. Timings exclude loading.
+
+The teacher used its own stopping policy. We matched the total allowance, so we can measure the gap under these policies. The comparison does not isolate the cause of the gap. The edited file changes every generated step, including the tokens the model uses to reason. We cannot yet tell how much damage it causes during deliberation and how much when choosing the final answer.
 
 ### Did more consistent clue weights improve reasoning?
 
@@ -1428,6 +1450,34 @@ The direct and deliberating modes differ in both prompt and allowance. These res
 The penalty reduced the squared difference between equivalent training signals by 92% relative to using the same examples alone. It also reduced the difference between opposite clues by 69%. On the development questions it gained one correct pair and lost six relative to the previous refit. It solved three pairs with familiar clues, three with equivalent clues and one with different list sizes. The deliberately wrong control repeated the same name most often after a rewrite. It lost all twelve previously correct pairs and gained three others.
 
 The [training and answer tables](reports/cognition.md#can-a-penalty-tie-equivalent-clues-without-tying-opposite-clues) separate internal changes from freely generated answers. These are twelve related problems we used to identify the failure. The [independent test](ACTIVATIONS.md#can-the-clue-weights-ignore-a-rewrite-but-still-respond-to-a-reversal) uses new name groups and rewrites only half the clues. The activation test swaps the 24 clue values while leaving the instruction fixed. It measures how much a harmless rewrite and a genuine reversal each change the preference between the two possible winners.
+
+### Why did opposite clues help under one instruction?
+
+**One branch of the edited network still appears to favor the answer to the first instruction when the student receives the second.** In each puzzle, the two instructions ask for the person who makes exactly one or exactly three statements true. Negating all four clues swaps those two winners. We copied the 24 clue activations from that opposite puzzle at the final prompt position, holding the instruction and every weight fixed.
+
+Each number below measures the average drop in the correct name’s first-token score relative to its rival. A negative number means that the wrong clues helped the correct name. These are changes in a two-name comparison. They do not measure how often the student answered correctly.
+
+| Clue weights in the 2.69B student | Development, one | Development, three | Replication, one | Replication, three |
+|---|---:|---:|---:|---:|
+| Combined refit | +15.594 | −3.962 | +14.554 | −3.168 |
+| Equivalent examples | +15.694 | −4.005 | +13.826 | −3.029 |
+| Tie equivalent clues | +8.623 | −2.198 | +7.558 | −1.595 |
+| Tie opposite clues | +3.508 | −0.928 | +2.992 | −0.637 |
+
+The [opposite signs](reports/cognition.md#did-the-two-pathways-respond-to-different-changes) appeared in the averages for every puzzle family, twelve per panel. We checked that pattern after seeing the instruction averages. All four edits share one gate, so this is one mechanism across related files. For the combined refit on the replication panel, copying the instruction signal from the opposite rule lowered the correct margin under **both** instructions, by 5.777 and 5.805. The [full swap table](reports/cognition.md#does-the-clue-signal-still-distinguish-an-equivalent-rewrite-from-a-reversal) includes equivalent rewrites, changes to the other branch and joint swaps.
+
+The fitted gate was trained to activate for one and stay quiet for three. The clue weights point toward the winner for one. Any residual positive gate response under three could therefore work against the right answer. We have [queued a test](ACTIVATIONS.md#can-a-signed-gate-remove-the-interference-under-three-true-statements) that subtracts the learned response to three and compares that with adding it. This explanation still needs a successful intervention.
+
+| Direct answers on the second panel | Correct /144 | Instruction pairs /72 | Both instructions and polarities /36 | Pairs across all three forms /24 |
+|---|---:|---:|---:|---:|
+| Starting 2.69B | 51 | 1 | 0 | 0 |
+| Combined refit | 63 | 13 | 2 | 0 |
+| Equivalent examples | 59 | 11 | 2 | 0 |
+| Tie equivalent clues | 58 | 8 | 1 | 0 |
+| Tie opposite clues | 49 | 2 | 0 | 0 |
+| Intact 3.22B | 51 | 0 | 0 | 0 |
+
+The combined refit gained 13 pairs and lost the one pair solved by the starting student. [Changing the wording and order](reports/cognition.md#do-the-new-weights-handle-partial-rewrites-and-reordered-clues) still broke every complete pair at least once. Each response had 24 tokens. The 144 questions reuse twelve underlying problems.
 
 ### When does the student stop looking for evidence?
 

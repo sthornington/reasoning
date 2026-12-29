@@ -12,6 +12,22 @@ import rule_structure_report as rep
 
 
 class Transfer(unittest.TestCase):
+    def test_budget_counts_match_the_teacher_and_keep_limits_separate(self):
+        def scores(a, b):
+            return {"first": {"answers": a, "pairs": b, "replies": a}}
+
+        base = scores({1, 2}, {1})
+        reference = scores({1, 3}, {1, 2})
+        trial = scores({2, 3, 4}, {1, 2, 3})
+        states = ["closed"] * 10 + ["limit"] * 132 + ["early"] * 2
+        self.assertEqual(
+            rep.budget_row("Test", trial, reference, base, states),
+            "| Test | 10 | 132 | 2 | 3 | 2 | 1 | 1 | 1 | 2 | 2 | 1 | 0 |",
+        )
+        self.assertRaises(
+            ValueError, rep.budget_row, "Test", trial, reference, base, states[:-1]
+        )
+
     def test_balanced_and_disjoint(self):
         qs = m.questions()
         self.assertEqual(len(qs), 144)
@@ -83,13 +99,14 @@ class Transfer(unittest.TestCase):
             *m.early(),
             *(m.job(k, m.SHORT) for k in m.r.INVARIANT),
             *m.matched(),
+            *(m.job(k, m.SHORT) for k in m.r.SIGNED),
             *m.repeat(),
-            *(m.job(k, m.LONG) for k in m.r.INVARIANT),
+            *(m.job(k, m.LONG) for k in m.r.REFITS),
         ]
-        self.assertEqual(len(subset), 22)
+        self.assertEqual(len(subset), 26)
         self.assertEqual([j for j in jobs if "rule-structure-" in j.key], subset)
         self.assertIn(m.f.DONE, m.prepare().requires)
-        for k in (*m.FILES[:-1], *m.r.INVARIANT):
+        for k in (*m.FILES[:-1], *m.r.REFITS):
             self.assertIn(m.direct.marker(k), m.job(k, m.SHORT).requires)
             long = m.job(k, m.LONG)
             self.assertIn(m.marker(k, m.SHORT), long.requires)

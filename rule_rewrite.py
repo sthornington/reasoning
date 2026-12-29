@@ -12,7 +12,7 @@ from inquiry import write
 from skills_probe import Case, digest
 
 r = s.r
-FILES = (r.BASE, s.f.BOTH, *r.INVARIANT, r.INTACT, "teacher")
+FILES = (r.BASE, s.f.BOTH, *r.REFITS, r.INTACT, "teacher")
 ROOT = r.ROOT / "rewrite"
 INPUTS = ROOT / "inputs.json"
 SEED = 821140
@@ -21,9 +21,10 @@ CASES = "c299aeb505d5fe0b607a973d5cc3b6ccecdfcebfe706f915877875bf126c50ea"
 TOKENS = "dbd9c381ac7c502090d981dd019bb2da170ead088cdb3f15a342a2dd1d00bb0d"
 
 
-def build():
-    rng = random.Random(SEED)
+def build(*, seed=SEED, exclude=(), prefix="rewrite"):
+    rng = random.Random(seed)
     forbidden = {frozenset(s.f.names.roles(q.prompt)) for q in s.questions()}
+    forbidden.update(frozenset(s.f.names.roles(q.prompt)) for q in exclude)
     for _ in range(100):
         groups = s.people_groups(rng)
         if not {frozenset(g) for g in groups} & forbidden:
@@ -65,7 +66,7 @@ def build():
                 ):
                     raise ValueError("Invalid alternate form")
                 tests.append(
-                    Case(f"rewrite-{i}-{kind}-{flip}-{three}", "logic", text, answer)
+                    Case(f"{prefix}-{i}-{kind}-{flip}-{three}", "logic", text, answer)
                 )
     if len({q.prompt for q in tests}) != s.N * 12 or any(
         Counter(q.answer for q in tests[j::12]) != Counter(r.NAMES) for j in range(12)

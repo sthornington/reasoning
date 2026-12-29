@@ -25,14 +25,54 @@ def effects(base, after):
     ]
 
 
+def pathways(v):
+    """Use one puzzle as the unit, keeping both directions in each contrast."""
+    if len(v["Base"]) != 96:
+        raise ValueError("Expected twelve complete puzzles")
+    families = []
+    for start in range(0, 96, 8):
+        index = slice(start, start + 8)
+        base = v["Base"][index]
+        selected = []
+        for branch, target, other in (
+            ("Instruction", "Reverse rule", "Reverse clues"),
+            ("Clues", "Reverse clues", "Reverse rule"),
+        ):
+            shifts = {
+                change: [
+                    x - y for x, y in zip(base, v[change][branch][index], strict=True)
+                ]
+                for change in t.MASKS
+            }
+            selected.append(
+                mean(shifts[target])
+                > max(
+                    mean(map(abs, shifts[other])), mean(map(abs, shifts["Equivalent"]))
+                )
+            )
+        clue = shifts["Reverse clues"]
+        asymmetric = mean(clue[::2]) > 0 > mean(clue[1::2])
+        families.append(
+            (
+                *selected,
+                all(selected),
+                min(base) > 0,
+                all(selected) and min(base) > 0,
+                asymmetric,
+            )
+        )
+    return [sum(values) for values in zip(*families, strict=True)]
+
+
 def transplant():
     if not t.DONE.exists():
         return []
     data = t.checked()
-    rows = []
+    rows, families = [], []
     for panel in t.PANELS:
         for k, measurements in data.items():
             v = measurements[panel]
+            families.append(row(panel, r.MODELS[k], *pathways(v)))
             for change in t.MASKS:
                 for path in t.PATHS:
                     rows.append(
@@ -52,6 +92,14 @@ def transplant():
         "| Panel | Model | Change | Copied | Absolute | Drop | One | Three | Gain /96 | Loss /96 |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "### Did the two pathways respond to different changes?",
+        "",
+        "Each puzzle contributes eight prompts. Count a pathway when its average signed drop on the intended reversal exceeds its average absolute change on both other interventions. The instruction pathway should respond to a change of rule, the clue pathway to a change of evidence. Both requires the two effects on the same puzzle. Perfect requires the right two-name preference on all eight prompts before any swap. After inspecting the signed means, we counted puzzles where swapping the clues for their opposite lowered the correct margin under one and raised it under three on average. These [family counts](ACTIVATIONS.md#can-the-clue-weights-ignore-a-rewrite-but-still-respond-to-a-reversal) describe sensitivity on twelve puzzles per panel. Free answers are measured separately.",
+        "",
+        "| Panel | Model | Instruction /12 | Clues /12 | Both /12 | Perfect /12 | Both and perfect /12 | Opposite signs /12 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *families,
         "",
     ]
 
@@ -159,6 +207,9 @@ def generalization():
 
 
 def report():
+    import rule_confirm
+    import rule_signed
+
     if not m.DONE.exists():
         return []
     cfg, files = m.verified()
@@ -184,4 +235,6 @@ def report():
         "",
         *transplant(),
         *generalization(),
+        *rule_signed.report(),
+        *rule_confirm.report(),
     ]

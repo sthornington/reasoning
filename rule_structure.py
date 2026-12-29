@@ -182,7 +182,7 @@ def verified(ids):
 
 
 def marker(k, budget):
-    if k not in (*FILES, *r.INVARIANT) or budget not in (SHORT, LONG):
+    if k not in (*FILES, *r.REFITS) or budget not in (SHORT, LONG):
         raise ValueError("Unknown transfer arm")
     return ROOT / str(budget) / (k + ".json")
 
@@ -310,7 +310,7 @@ def repeat():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("role", choices=("inputs", *FILES, *r.INVARIANT))
+    p.add_argument("role", choices=("inputs", *FILES, *r.REFITS))
     p.add_argument("budget", nargs="?", choices=(SHORT, LONG), type=int)
     args = p.parse_args()
     if args.role == "inputs":

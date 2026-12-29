@@ -319,6 +319,7 @@ def order_followups(early_layouts, trimmed):
     import rule_baseline
     import rule_blend
     import rule_choice
+    import rule_confirm
     import rule_cross
     import rule_direct
     import rule_factor
@@ -334,6 +335,7 @@ def order_followups(early_layouts, trimmed):
     import rule_repair
     import rule_reuse
     import rule_rewrite
+    import rule_signed
     import rule_sites
     import rule_split
     import rule_structure
@@ -1187,7 +1189,7 @@ def order_followups(early_layouts, trimmed):
                                 or model in rule_switch.MATCH
                                 or model in rule_switch.BLEND
                                 or model in rule_switch.FACTORS
-                                or model in rule_switch.INVARIANT
+                                or model in rule_switch.REFITS
                             }
                             yield from rotations[:3]
                             for name in rule_edits:
@@ -1486,7 +1488,8 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_rewrite.prepare()
                                                     yield rule_transplant.job()
                                                     for name in rule_rewrite.FILES[:-1]:
-                                                        yield rule_rewrite.job(name, 24)
+                                                        if name not in rule_switch.SIGNED:
+                                                            yield rule_rewrite.job(name, 24)
                                                     yield from rule_structure.matched()
                                                     yield rule_repair.job()
                                                     for name in rule_repair.RANKS:
@@ -1528,8 +1531,27 @@ def order_followups(early_layouts, trimmed):
                                                         )
                                                     for name in rule_repair.RANKS:
                                                         yield transfer_trials.pop(name)
+                                                    yield rule_signed.job()
+                                                    for name in rule_switch.SIGNED:
+                                                        yield rule_direct.job(name)
+                                                        yield rule_structure.job(name, 24)
+                                                        yield rule_rewrite.job(name, 24)
+                                                    for name in rule_switch.SIGNED:
+                                                        yield from state_tools.jobs(
+                                                            "direct", (name,)
+                                                        )
+                                                        yield independent.pop(
+                                                            "independent-direct-" + name
+                                                        )
+                                                        yield later[name]
+                                                    yield rule_confirm.prepare()
+                                                    for name in rule_confirm.FILES[:-1]:
+                                                        yield rule_confirm.job(name, 24)
+                                                    yield rule_confirm.job("teacher", 768)
+                                                    for name in rule_confirm.FILES[:-1]:
+                                                        yield rule_confirm.job(name, 768)
                                                     yield from rule_structure.repeat()
-                                                    for name in rule_switch.INVARIANT:
+                                                    for name in rule_switch.REFITS:
                                                         yield rule_structure.job(
                                                             name, 768
                                                         )
@@ -1695,7 +1717,7 @@ def order_followups(early_layouts, trimmed):
                                 "deliberating",
                                 [k for k in capacity_mix.ALL if k not in history],
                             )
-                            for name in (*rule_switch.FACTORS, *rule_switch.INVARIANT):
+                            for name in (*rule_switch.FACTORS, *rule_switch.REFITS):
                                 yield rule_switch.trial(name)
                             yield from layer_reserve.jobs(rule_switch.PHYSICAL)
                             yield from work_repeat.trials(rule_switch.PHYSICAL)
@@ -1999,6 +2021,7 @@ def order_followups(early_layouts, trimmed):
                                 | trajectory_cut.GATED_RULE
                                 | trajectory_cut.FACTOR_RULE
                                 | trajectory_cut.INVARIANT_RULE
+                                | trajectory_cut.SIGNED_RULE
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24

@@ -11,6 +11,26 @@ import rule_transplant as transplant
 
 
 class Invariance(unittest.TestCase):
+    def test_branch_selectivity_needs_both_effects_in_the_same_family(self):
+        base = [1.0] * 96
+        base[0] = -1.0
+        v = {
+            change: {branch: base[:] for branch in transplant.PATHS}
+            for change in transplant.MASKS
+        }
+        v["Base"] = base
+        v["Reverse rule"]["Instruction"] = [x - 2 for x in base]
+        v["Reverse clues"]["Clues"] = [x - 1 for x in base]
+        self.assertEqual(report.pathways(v), [12, 12, 12, 11, 11, 0])
+        v["Equivalent"]["Instruction"][8] += 16
+        v["Reverse rule"]["Clues"][16] += 9
+        v["Reverse clues"]["Clues"][24:32] = [2.0] * 8
+        self.assertEqual(report.pathways(v), [11, 10, 9, 11, 8, 0])
+        v["Reverse clues"]["Clues"][24:32] = [-1, 2] * 4
+        self.assertEqual(report.pathways(v)[-1], 1)
+        v["Base"].pop()
+        self.assertRaises(ValueError, report.pathways, v)
+
     def test_truth_and_role_reversal(self):
         for q in m.r.panels()["train"]:
             if q.domain != "logic":

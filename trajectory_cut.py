@@ -29,6 +29,10 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+SIGNED_RULE = {
+    "signedminus": "Subtract three gate",
+    "signedplus": "Add three gate",
+}
 INVARIANT_RULE = {
     "invarplain": "Equivalent examples",
     "invartied": "Tie equivalent clues",
@@ -205,6 +209,7 @@ FILES.update(
             | GATED_RULE
             | FACTOR_RULE
             | INVARIANT_RULE
+            | SIGNED_RULE
         ).items()
     }
 )
@@ -242,6 +247,10 @@ def receipt(k):
         import rule_invariant
 
         return rule_invariant.DONE
+    if kind in SIGNED_RULE:
+        import rule_signed
+
+        return rule_signed.DONE
     if kind in CONTINUE_WEB:
         import continue_command
 
@@ -701,6 +710,10 @@ def checked(k):
         import rule_invariant
 
         return rule_invariant.checked(k)
+    if kind in SIGNED_RULE:
+        import rule_signed
+
+        return rule_signed.checked(k)
     if kind in CONTINUE_WEB:
         import continue_command
 

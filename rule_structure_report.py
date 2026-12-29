@@ -118,7 +118,7 @@ def refit_comparison(panels):
     rows = []
     for (budget, name), panel in panels.items():
         base = panels.get((budget, m.f.BOTH))
-        if name not in m.r.INVARIANT or not base:
+        if name not in m.r.REFITS or not base:
             continue
         for form, item in panel.items():
             counts = []
@@ -130,7 +130,7 @@ def refit_comparison(panels):
     if not rows:
         return []
     return [
-        "Compare each new clue edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.",
+        "Compare each new edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.",
         "",
         "| Tokens | Model | Form | Prior /48 | Answers | Gain | Loss | Prior /24 | Pairs | Gain | Loss | Prior /12 | Sets | Gain | Loss |",
         "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -139,12 +139,36 @@ def refit_comparison(panels):
     ]
 
 
+def budget_row(label, panel, ref, original, states):
+    if len(states) != 144 or set(states) - {"limit", "closed", "early"}:
+        raise ValueError("Missing or invalid deliberation boundary")
+
+    def solved(values, field):
+        return {(form, k) for form, v in values.items() for k in v[field]}
+
+    fields = []
+    for task in ("answers", "pairs"):
+        teacher = solved(ref, task)
+        before = solved(original, task) & teacher
+        after = solved(panel, task) & teacher
+        fields += [len(teacher), len(after), len(after - before), len(before - after)]
+    return row(
+        label,
+        states.count("closed"),
+        states.count("limit"),
+        states.count("early"),
+        len(solved(panel, "replies")),
+        *fields,
+    )
+
+
 def report():
     scores = {}
     outcomes = {}
+    boundaries = {}
     results, rewrites, retained, costs = [], [], [], []
     for budget in (m.SHORT, m.LONG):
-        for k in (*m.FILES, *m.r.INVARIANT):
+        for k in (*m.FILES, *m.r.REFITS):
             if not m.marker(k, budget).exists():
                 continue
             data, _ = m.checked(k, budget)
@@ -152,6 +176,10 @@ def report():
             scores[budget, k] = panel
             if budget == m.SHORT:
                 outcomes[k] = [v["correct"] for v in data["rows"]]
+            elif k != "teacher":
+                boundaries[k] = [
+                    state for _, batch in data["calls"] for _, state in batch
+                ]
             label = m.r.MODELS[k]
             rewrites.append(row(budget, label, *transfer(panel)))
             secs = (
@@ -248,4 +276,26 @@ def report():
             "",
         ]
     )
+    if boundaries and (m.LONG, "teacher") in scores and (m.LONG, m.r.BASE) in scores:
+        lines.extend(
+            [
+                "### Did longer answers preserve the same teacher decisions?",
+                "",
+                "All runs allow 768 tokens. The teacher controls its own stopping. For students, Closed counts a voluntary end of deliberation. Limit counts using all 741 work tokens. Early counts stopping without closing the work field. The controller supplies the answer boundary in the last two cases. Valid counts replies naming one of the four candidates. Gains and losses compare the same teacher successes against the starting 2.69B student at this budget.",
+                "",
+                "| Student | Closed | Limit | Early | Valid /144 | Teacher answers | Kept | Gain | Loss | Teacher pairs | Kept | Gain | Loss |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *(
+                    budget_row(
+                        m.r.MODELS[k],
+                        scores[m.LONG, k],
+                        scores[m.LONG, "teacher"],
+                        scores[m.LONG, m.r.BASE],
+                        states,
+                    )
+                    for k, states in boundaries.items()
+                ),
+                "",
+            ]
+        )
     return lines

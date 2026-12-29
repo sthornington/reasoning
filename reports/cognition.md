@@ -14763,9 +14763,11 @@ The first table compares free answers with the 2.69B recipient at the same budge
 | 24 | Equivalent examples | 64 | 19 | 18 | 12 | 12 | 1 | 2 | 2 | 0 | 0 | 0 |
 | 24 | Tie equivalent clues | 63 | 7 | 7 | 7 | 7 | 1 | 1 | 1 | 0 | 0 | 0 |
 | 24 | Tie reversed clues | 65 | 3 | 1 | 3 | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
-| 768 | 120B teacher | 141 | – | – | 69 | – | – | 33 | – | – | 21 | 9 |
+| 768 | Four fitted projections | 61 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | Refit both factors | 43 | 10 | 28 | 3 | 2 | 5 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 120B teacher | 141 | 81 | 1 | 69 | 63 | 0 | 33 | 33 | 0 | 21 | 9 |
 
-Compare each new clue edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.
+Compare each new edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.
 
 | Tokens | Model | Form | Prior /48 | Answers | Gain | Loss | Prior /24 | Pairs | Gain | Loss | Prior /12 | Sets | Gain | Loss |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -14816,6 +14818,12 @@ Each student answers without a shortlist on [twelve fresh problems](ACTIVATIONS.
 | 24 | Tie reversed clues | Pairs | 2 | 21 | 2 | 0 | 8 | 0 | 0 | 0 | +0 to +0 |
 | 24 | Tie reversed clues | Complement | 2 | 20 | 1 | 0 | 7 | 1 | 0 | 0 | +0 to +0 |
 | 24 | Tie reversed clues | Mixed | 3 | 17 | 0 | 0 | 6 | 1 | 0 | 0 | +0 to +0 |
+| 768 | Four fitted projections | Pairs | 1 | 20 | 1 | 0 | – | – | – | – | – |
+| 768 | Four fitted projections | Complement | 3 | 16 | 2 | 0 | – | – | – | – | – |
+| 768 | Four fitted projections | Mixed | 4 | 17 | 3 | 0 | – | – | – | – | – |
+| 768 | Refit both factors | Pairs | 1 | 15 | 1 | 0 | – | – | – | – | – |
+| 768 | Refit both factors | Complement | 2 | 10 | 1 | 0 | – | – | – | – | – |
+| 768 | Refit both factors | Mixed | 2 | 13 | 1 | 0 | – | – | – | – | – |
 | 768 | 120B teacher | Pairs | 23 | 23 | 22 | 10 | – | – | – | – | – |
 | 768 | 120B teacher | Complement | 24 | 23 | 23 | 11 | – | – | – | – | – |
 | 768 | 120B teacher | Mixed | 24 | 24 | 24 | 12 | – | – | – | – | – |
@@ -14835,6 +14843,8 @@ Compare each rewrite to the original wording. Same requires the same valid name,
 | 24 | Equivalent examples | 21 | 13 | 11 | 9 | 27 | 14 | 10 | 4 | 9 | 0 |
 | 24 | Tie equivalent clues | 29 | 16 | 7 | 6 | 31 | 15 | 8 | 3 | 11 | 0 |
 | 24 | Tie reversed clues | 30 | 18 | 5 | 4 | 34 | 17 | 6 | 3 | 14 | 0 |
+| 768 | Four fitted projections | 21 | 15 | 6 | 4 | 26 | 16 | 5 | 5 | 10 | 0 |
+| 768 | Refit both factors | 17 | 6 | 10 | 6 | 18 | 6 | 10 | 9 | 1 | 0 |
 | 768 | 120B teacher | 45 | 45 | 1 | 2 | 46 | 46 | 0 | 2 | 45 | 9 |
 
 For each change in correctness between Gate for one and the combined refit, check whether either single refit produces the same change on that item. Combination only means neither single refit does. Either means both single refits do independently. These counts describe the four tested files and include losses.
@@ -14928,7 +14938,18 @@ Generation time is batched across all 144 questions and excludes loading. Buffer
 | 24 | Equivalent examples | 326 | 0 | 2.3 | 3,407.9 |
 | 24 | Tie equivalent clues | 330 | 0 | 2.3 | 3,407.9 |
 | 24 | Tie reversed clues | 329 | 0 | 2.2 | 3,407.9 |
+| 768 | Four fitted projections | 104774 | 0 | 162.9 | 3,407.9 |
+| 768 | Refit both factors | 107048 | 0 | 146.3 | 3,407.9 |
 | 768 | 120B teacher | 95919 | 3 | 808.5 | – |
+
+### Did longer answers preserve the same teacher decisions?
+
+All runs allow 768 tokens. The teacher controls its own stopping. For students, Closed counts a voluntary end of deliberation. Limit counts using all 741 work tokens. Early counts stopping without closing the work field. The controller supplies the answer boundary in the last two cases. Valid counts replies naming one of the four candidates. Gains and losses compare the same teacher successes against the starting 2.69B student at this budget.
+
+| Student | Closed | Limit | Early | Valid /144 | Teacher answers | Kept | Gain | Loss | Teacher pairs | Kept | Gain | Loss |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Four fitted projections | 7 | 137 | 0 | 139 | 141 | 60 | 0 | 0 | 69 | 6 | 0 | 0 |
+| Refit both factors | 1 | 143 | 0 | 128 | 141 | 43 | 10 | 27 | 69 | 3 | 2 | 5 |
 
 ### Can a penalty tie equivalent clues without tying opposite clues?
 
@@ -14939,6 +14960,138 @@ The [three physical edits](ACTIVATIONS.md#can-the-clue-weights-ignore-a-rewrite-
 | Equivalent examples | 2,692,905,984 | 1,572,387,744 | 1083 | 846.3 | 2176 | 16 | 20 |
 | Tie equivalent clues | 2,692,905,984 | 1,572,387,744 | 1542 | 66.54 | 678.8 | 10 | 21 |
 | Tie reversed clues | 2,692,905,984 | 1,572,387,744 | 2510 | 24.44 | 72.28 | 1 | 23 |
+
+### Does the clue signal still distinguish an equivalent rewrite from a reversal?
+
+At the last prompt token, copy just the 24 gate values, the 24 clue values or both from the matched question. Equivalent preserves every truth value. Reverse clues negates all statements. Reverse rule changes the requested count. Each row includes both directions on twelve problems. We measured the original correct name’s first-token margin over its competitor before and after the swap. Absolute measures the mean magnitude of the change. Drop is the signed mean reduction. One and Three split that reduction by the recipient’s instruction. Gains and losses count changes in which name had the higher score. The weights stay fixed during each intervention.
+
+| Panel | Model | Change | Copied | Absolute | Drop | One | Three | Gain /96 | Loss /96 |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| Development | Refit both factors | Equivalent | Instruction | 1.314 | -0.004 | +0.003 | -0.011 | 6 | 2 |
+| Development | Refit both factors | Equivalent | Clues | 1.557 | -0.001 | +0.014 | -0.015 | 2 | 4 |
+| Development | Refit both factors | Equivalent | Both | 2.127 | +0.024 | +0.046 | +0.002 | 6 | 8 |
+| Development | Refit both factors | Reverse clues | Instruction | 1.364 | +0.023 | +0.065 | -0.020 | 3 | 2 |
+| Development | Refit both factors | Reverse clues | Clues | 9.785 | +5.816 | +15.594 | -3.962 | 4 | 33 |
+| Development | Refit both factors | Reverse clues | Both | 9.783 | +5.823 | +15.606 | -3.960 | 4 | 33 |
+| Development | Refit both factors | Reverse rule | Instruction | 5.809 | +5.762 | +5.845 | +5.679 | 0 | 54 |
+| Development | Refit both factors | Reverse rule | Clues | 0.311 | +0.115 | +0.194 | +0.036 | 0 | 2 |
+| Development | Refit both factors | Reverse rule | Both | 5.870 | +5.870 | +5.879 | +5.861 | 0 | 56 |
+| Development | Equivalent examples | Equivalent | Instruction | 1.351 | -0.012 | -0.001 | -0.023 | 6 | 3 |
+| Development | Equivalent examples | Equivalent | Clues | 1.385 | -0.007 | +0.012 | -0.026 | 3 | 6 |
+| Development | Equivalent examples | Equivalent | Both | 1.993 | +0.020 | +0.046 | -0.007 | 6 | 8 |
+| Development | Equivalent examples | Reverse clues | Instruction | 1.403 | +0.013 | +0.014 | +0.012 | 3 | 2 |
+| Development | Equivalent examples | Reverse clues | Clues | 9.856 | +5.844 | +15.694 | -4.005 | 3 | 32 |
+| Development | Equivalent examples | Reverse clues | Both | 9.810 | +5.847 | +15.657 | -3.964 | 3 | 32 |
+| Development | Equivalent examples | Reverse rule | Instruction | 5.801 | +5.785 | +5.863 | +5.706 | 0 | 56 |
+| Development | Equivalent examples | Reverse rule | Clues | 0.307 | +0.089 | +0.165 | +0.014 | 1 | 2 |
+| Development | Equivalent examples | Reverse rule | Both | 5.883 | +5.883 | +5.896 | +5.870 | 0 | 56 |
+| Development | Tie equivalent clues | Equivalent | Instruction | 0.712 | -0.013 | +0.021 | -0.048 | 3 | 3 |
+| Development | Tie equivalent clues | Equivalent | Clues | 0.691 | -0.011 | +0.014 | -0.037 | 4 | 7 |
+| Development | Tie equivalent clues | Equivalent | Both | 1.137 | -0.006 | +0.010 | -0.022 | 6 | 7 |
+| Development | Tie equivalent clues | Reverse clues | Instruction | 0.738 | +0.004 | +0.055 | -0.047 | 4 | 5 |
+| Development | Tie equivalent clues | Reverse clues | Clues | 5.415 | +3.212 | +8.623 | -2.198 | 0 | 17 |
+| Development | Tie equivalent clues | Reverse clues | Both | 5.414 | +3.213 | +8.627 | -2.200 | 0 | 17 |
+| Development | Tie equivalent clues | Reverse rule | Instruction | 3.142 | +3.142 | +3.192 | +3.092 | 0 | 32 |
+| Development | Tie equivalent clues | Reverse rule | Clues | 0.184 | +0.056 | +0.100 | +0.012 | 0 | 4 |
+| Development | Tie equivalent clues | Reverse rule | Both | 3.205 | +3.205 | +3.213 | +3.197 | 0 | 31 |
+| Development | Tie reversed clues | Equivalent | Instruction | 0.316 | -0.003 | +0.007 | -0.012 | 0 | 1 |
+| Development | Tie reversed clues | Equivalent | Clues | 0.343 | -0.005 | -0.002 | -0.008 | 1 | 1 |
+| Development | Tie reversed clues | Equivalent | Both | 0.493 | +0.000 | +0.002 | -0.002 | 0 | 2 |
+| Development | Tie reversed clues | Reverse clues | Instruction | 0.326 | -0.005 | -0.006 | -0.005 | 0 | 0 |
+| Development | Tie reversed clues | Reverse clues | Clues | 2.221 | +1.290 | +3.508 | -0.928 | 0 | 5 |
+| Development | Tie reversed clues | Reverse clues | Both | 2.210 | +1.293 | +3.501 | -0.915 | 0 | 5 |
+| Development | Tie reversed clues | Reverse rule | Instruction | 1.277 | +1.276 | +1.276 | +1.276 | 0 | 6 |
+| Development | Tie reversed clues | Reverse rule | Clues | 0.065 | +0.006 | +0.010 | +0.002 | 0 | 0 |
+| Development | Tie reversed clues | Reverse rule | Both | 1.277 | +1.277 | +1.274 | +1.280 | 0 | 6 |
+| Replication | Refit both factors | Equivalent | Instruction | 1.580 | +0.003 | -0.023 | +0.029 | 8 | 4 |
+| Replication | Refit both factors | Equivalent | Clues | 1.690 | +0.001 | +0.003 | -0.001 | 6 | 5 |
+| Replication | Refit both factors | Equivalent | Both | 2.516 | -0.016 | -0.072 | +0.039 | 10 | 7 |
+| Replication | Refit both factors | Reverse clues | Instruction | 1.701 | +0.002 | -0.020 | +0.025 | 11 | 3 |
+| Replication | Refit both factors | Reverse clues | Clues | 8.903 | +5.693 | +14.554 | -3.168 | 10 | 32 |
+| Replication | Refit both factors | Reverse clues | Both | 8.969 | +5.709 | +14.668 | -3.250 | 10 | 33 |
+| Replication | Refit both factors | Reverse rule | Instruction | 5.924 | +5.791 | +5.777 | +5.805 | 2 | 52 |
+| Replication | Refit both factors | Reverse rule | Clues | 0.405 | -0.062 | -0.084 | -0.039 | 5 | 3 |
+| Replication | Refit both factors | Reverse rule | Both | 5.887 | +5.738 | +5.754 | +5.721 | 2 | 50 |
+| Replication | Equivalent examples | Equivalent | Instruction | 1.506 | -0.004 | -0.010 | +0.002 | 9 | 8 |
+| Replication | Equivalent examples | Equivalent | Clues | 1.526 | -0.015 | -0.001 | -0.029 | 5 | 8 |
+| Replication | Equivalent examples | Equivalent | Both | 2.425 | -0.028 | -0.100 | +0.044 | 10 | 12 |
+| Replication | Equivalent examples | Reverse clues | Instruction | 1.614 | +0.000 | -0.067 | +0.068 | 9 | 4 |
+| Replication | Equivalent examples | Reverse clues | Clues | 8.467 | +5.399 | +13.826 | -3.029 | 7 | 32 |
+| Replication | Equivalent examples | Reverse clues | Both | 8.502 | +5.427 | +13.918 | -3.065 | 7 | 32 |
+| Replication | Equivalent examples | Reverse rule | Instruction | 5.643 | +5.480 | +5.466 | +5.494 | 2 | 55 |
+| Replication | Equivalent examples | Reverse rule | Clues | 0.409 | -0.046 | -0.065 | -0.027 | 2 | 2 |
+| Replication | Equivalent examples | Reverse rule | Both | 5.613 | +5.436 | +5.434 | +5.438 | 2 | 54 |
+| Replication | Tie equivalent clues | Equivalent | Instruction | 0.823 | +0.012 | +0.028 | -0.005 | 5 | 2 |
+| Replication | Tie equivalent clues | Equivalent | Clues | 1.172 | +0.010 | +0.038 | -0.018 | 5 | 5 |
+| Replication | Tie equivalent clues | Equivalent | Both | 1.681 | -0.012 | -0.042 | +0.018 | 9 | 5 |
+| Replication | Tie equivalent clues | Reverse clues | Instruction | 0.880 | +0.021 | +0.025 | +0.018 | 4 | 2 |
+| Replication | Tie equivalent clues | Reverse clues | Clues | 4.596 | +2.982 | +7.558 | -1.595 | 2 | 18 |
+| Replication | Tie equivalent clues | Reverse clues | Both | 4.647 | +3.017 | +7.660 | -1.626 | 3 | 18 |
+| Replication | Tie equivalent clues | Reverse rule | Instruction | 3.067 | +2.994 | +3.016 | +2.973 | 2 | 34 |
+| Replication | Tie equivalent clues | Reverse rule | Clues | 0.223 | +0.026 | +0.052 | +0.000 | 1 | 1 |
+| Replication | Tie equivalent clues | Reverse rule | Both | 3.070 | +3.011 | +3.018 | +3.005 | 2 | 33 |
+| Replication | Tie reversed clues | Equivalent | Instruction | 0.348 | +0.007 | -0.005 | +0.020 | 3 | 1 |
+| Replication | Tie reversed clues | Equivalent | Clues | 0.388 | +0.001 | -0.004 | +0.007 | 5 | 1 |
+| Replication | Tie reversed clues | Equivalent | Both | 0.554 | -0.001 | -0.028 | +0.025 | 5 | 1 |
+| Replication | Tie reversed clues | Reverse clues | Instruction | 0.383 | -0.004 | -0.026 | +0.018 | 3 | 1 |
+| Replication | Tie reversed clues | Reverse clues | Clues | 1.829 | +1.177 | +2.992 | -0.637 | 1 | 4 |
+| Replication | Tie reversed clues | Reverse clues | Both | 1.841 | +1.186 | +3.019 | -0.646 | 2 | 4 |
+| Replication | Tie reversed clues | Reverse rule | Instruction | 1.242 | +1.171 | +1.161 | +1.181 | 1 | 4 |
+| Replication | Tie reversed clues | Reverse rule | Clues | 0.102 | +0.002 | -0.002 | +0.007 | 1 | 1 |
+| Replication | Tie reversed clues | Reverse rule | Both | 1.235 | +1.164 | +1.161 | +1.166 | 1 | 3 |
+
+### Did the two pathways respond to different changes?
+
+Each puzzle contributes eight prompts. Count a pathway when its average signed drop on the intended reversal exceeds its average absolute change on both other interventions. The instruction pathway should respond to a change of rule, the clue pathway to a change of evidence. Both requires the two effects on the same puzzle. Perfect requires the right two-name preference on all eight prompts before any swap. After inspecting the signed means, we counted puzzles where swapping the clues for their opposite lowered the correct margin under one and raised it under three on average. These [family counts](ACTIVATIONS.md#can-the-clue-weights-ignore-a-rewrite-but-still-respond-to-a-reversal) describe sensitivity on twelve puzzles per panel. Free answers are measured separately.
+
+| Panel | Model | Instruction /12 | Clues /12 | Both /12 | Perfect /12 | Both and perfect /12 | Opposite signs /12 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Development | Refit both factors | 12 | 12 | 12 | 1 | 1 | 12 |
+| Development | Equivalent examples | 12 | 12 | 12 | 1 | 1 | 12 |
+| Development | Tie equivalent clues | 12 | 12 | 12 | 1 | 1 | 12 |
+| Development | Tie reversed clues | 12 | 12 | 12 | 0 | 0 | 12 |
+| Replication | Refit both factors | 12 | 11 | 11 | 2 | 2 | 12 |
+| Replication | Equivalent examples | 12 | 12 | 12 | 0 | 0 | 12 |
+| Replication | Tie equivalent clues | 12 | 12 | 12 | 0 | 0 | 12 |
+| Replication | Tie reversed clues | 12 | 11 | 11 | 0 | 0 | 12 |
+
+### Do the new weights handle partial rewrites and reordered clues?
+
+These twelve problems use name groups absent from the original panels. The first version uses four mixed statements. The second rewrites two statements without changing their truth. The third changes only the order of those four statements. Count changes against the previous combined refit on identical questions. Pairs require both instructions. Sets require both clue polarities too. Shared successes require every form to be correct.
+
+| Tokens | Model | Right /144 | Gain | Loss | Pairs /72 | Gain | Loss | Sets /36 | Gain | Loss | Shared pairs /24 | Shared sets /12 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Four fitted projections | 51 | 16 | 28 | 1 | 1 | 13 | 0 | 0 | 2 | 0 | 0 |
+| 24 | Refit both factors | 63 | 0 | 0 | 13 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 24 | Equivalent examples | 59 | 4 | 8 | 11 | 3 | 5 | 2 | 1 | 1 | 0 | 0 |
+| 24 | Tie equivalent clues | 58 | 10 | 15 | 8 | 2 | 7 | 1 | 0 | 1 | 0 | 0 |
+| 24 | Tie reversed clues | 49 | 13 | 27 | 2 | 1 | 12 | 0 | 0 | 2 | 0 | 0 |
+| 24 | Intact | 51 | 24 | 36 | 0 | 0 | 13 | 0 | 0 | 2 | 0 | 0 |
+
+Compare each new edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.
+
+| Tokens | Model | Form | Prior /48 | Answers | Gain | Loss | Prior /24 | Pairs | Gain | Loss | Prior /12 | Sets | Gain | Loss |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Equivalent examples | Original | 25 | 25 | 2 | 2 | 7 | 7 | 2 | 2 | 2 | 2 | 1 | 1 |
+| 24 | Equivalent examples | Partial | 23 | 20 | 1 | 4 | 5 | 4 | 1 | 2 | 0 | 0 | 0 | 0 |
+| 24 | Equivalent examples | Reordered | 15 | 14 | 1 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 24 | Tie equivalent clues | Original | 25 | 26 | 5 | 4 | 7 | 7 | 2 | 2 | 2 | 1 | 0 | 1 |
+| 24 | Tie equivalent clues | Partial | 23 | 19 | 4 | 8 | 5 | 1 | 0 | 4 | 0 | 0 | 0 | 0 |
+| 24 | Tie equivalent clues | Reordered | 15 | 13 | 1 | 3 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 24 | Tie reversed clues | Original | 25 | 19 | 4 | 10 | 7 | 1 | 0 | 6 | 2 | 0 | 0 | 2 |
+| 24 | Tie reversed clues | Partial | 23 | 18 | 6 | 11 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| 24 | Tie reversed clues | Reordered | 15 | 12 | 3 | 6 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+
+Half the partial and reordered questions require the least-mentioned name and half require the most-mentioned. Opposite counts choosing the other extreme. Time covers all 144 questions in batches excluding loading. Memory counts allocated server buffers.
+
+| Tokens | Model | Least /48 | Opposite | Most /48 | Opposite | Incomplete /144 | Seconds | MiB |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Four fitted projections | 13 | 19 | 20 | 12 | 0 | 2.4 | 3,407.9 |
+| 24 | Refit both factors | 18 | 4 | 20 | 8 | 0 | 2.4 | 3,407.9 |
+| 24 | Equivalent examples | 18 | 5 | 16 | 9 | 0 | 2.4 | 3,407.9 |
+| 24 | Tie equivalent clues | 14 | 8 | 18 | 13 | 0 | 2.4 | 3,407.9 |
+| 24 | Tie reversed clues | 12 | 15 | 18 | 12 | 0 | 2.4 | 3,407.9 |
+| 24 | Intact | 16 | 16 | 15 | 16 | 0 | 2.6 | 3,689.8 |
 
 ### Do the reduced adapters preserve the interaction on other prompts?
 
