@@ -37,6 +37,7 @@ def sequence_jobs():
     import rule_balance_exchange
     import rule_budget_boundary
     import rule_budget_panel
+    import rule_final_channels
     import rule_handoff
     import rule_joint_trial as trial
     import rule_joint_year as year
@@ -218,6 +219,8 @@ def sequence_jobs():
                 for arm in (*study.ARMS, reset):
                     for panel in rule_anchor_trial.live.PANELS:
                         yield rule_anchor_trial.job(arm, panel)
+                if study is placement:
+                    yield rule_final_channels.job()
             for role in (*budgets[1].ARMS, *aligned[0].ARMS, *aligned[1].ARMS):
                 yield rule_budget_boundary.job(role)
             yield from rule_budget_panel.jobs()

@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-The [same six layers ranked highest](INQUIRY.md#where-did-the-ability-to-switch-tools-go) on three samples of tool decisions. Restoring the first 13 layers gave the reduced model ten correct switches on the check set. The wider student made eleven. They shared zero. The difference was whether the prompt included an unrelated measurement. On a [stricter test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one.
+At 1.57 GB, moving weights between layers raised multiplication from 8 to 22 of 32 pairs. The edit kept all eight previous successes. It still solved only eight of 192 searches, and its score when given the evidence fell from 25 to 20 of 48.
+
+We [tested the layer ranking in four standalone files](INQUIRY.md#did-the-layer-ranking-transfer-to-complete-tasks). The [same six layers ranked highest](INQUIRY.md#where-did-the-ability-to-switch-tools-go) on three samples of tool decisions. Restoring the first 13 layers gave the reduced model ten correct switches on the check set. The wider student made eleven. They shared zero. The difference was whether the prompt included an unrelated measurement. On a [stricter test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one.
 
 The [four-layer arithmetic repair](INQUIRY.md#what-did-the-arithmetic-repair-cost-in-tool-use) raised multiplication from 12 to 16 of 32 pairs. Staying under 1.60 GB cut searches from 54 to 22 of 192. Allowing the file to grow to 1.64 GB recovered the total to 55, but lost 19 of Shield's original successes. The 120B teacher solved all 32 multiplication pairs.
 
@@ -8082,6 +8084,22 @@ At depth 13 the earlier positions mattered. Providing just the last position rec
 **The layer ranking was stable.** At each layer we measured the gain in the required token's score over its strongest alternative. We averaged two orders of restoring the weights, starting from the front and starting from the back. Layers 5, 6, 10, 11, 12 and 17 were the six strongest in all three samples. Spearman correlation with the selection ranking was 0.959 on six other keys and 0.963 when reworded. The top-six observation is exploratory. These measurements cover a single model pair and reuse the same channel masks. They do not establish that the same sites would work in another architecture.
 
 The [weight test](ACTIVATIONS.md#can-two-restoration-orders-guide-the-placement-of-the-same-number-of-weights) compares opposite ends of the original ranking at two storage budgets. Its hardest test is whether a fixed-size file can preserve the successes of the wider student while handling the unrelated measurement.
+
+### Did the layer ranking transfer to complete tasks?
+
+**Changing where the weights went nearly tripled the number of multiplication pairs solved at the same file size.** The gain came from restoring layers ranked low for the opening tool token. Those rankings were specific to a decision. Ranking layers by that effect alone gives poor guidance about which layers to keep for arithmetic.
+
+The [two fixed-size edits](reports/cognition.md#which-weights-did-the-two-restoration-orders-select) each restored three layers and removed the same number of groups across six others. Each file, including its adapter, has 2,693,495,808 parameters and occupies 1,573,569,920 bytes. All three deployments allocated 3,418 MiB in the server. High and Low describe the relative effect on tool choice among layers with the same prior cut and adapter status. Neither ranking was chosen on these products.
+
+| File | Products /32 | Product gains | Product losses | Searches /192 | Readings /48 | Searches under both wordings /120 | Direct seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Reduced parent | 8 | — | — | 8 | 25 | 0 | 10.09 |
+| Depth High | 5 | 2 | 5 | 8 | 11 | 11 | 17.33 |
+| Depth Low | 22 | 14 | 0 | 8 | 20 | 5 | 13.99 |
+
+The [multiplication test](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit) requires both problems in a pair under both wordings. The 3.25B student solved 30 pairs and the 120B teacher solved 32. Depth Low still missed ten teacher successes. Restoring half of the removed groups increased the deployment to 2,969,616,384 parameters and 1,716,786,560 bytes. Low again did better on arithmetic, solving 26 pairs against 17 for High. These small samples have been reused for comparisons. We need fresh tasks for confirmation.
+
+The [search and reading scores](reports/cognition.md#did-the-two-restoration-orders-predict-independent-decisions) use 24 tokens per action. The last column sums generation time for both direct catalogs, including reading. Search totals hide substitutions. High gained two and lost two of the parent's cases. Low gained three and lost three. The wider student solved 105 searches and 37 readings. Both edits missed every paired opening on the separate 24-pair check. The 120B teacher solved only 47 of 192 searches with this short limit but 188 with room to think.
 
 ### Why did an irrelevant measurement help?
 

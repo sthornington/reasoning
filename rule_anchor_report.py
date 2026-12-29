@@ -640,6 +640,7 @@ def intact():
     import rule_choice_map_report
     import rule_conservation
     import rule_exchange_report
+    import rule_final_channels
     import rule_handoff_report
     import rule_kept_report
     import rule_local_fidelity
@@ -690,6 +691,7 @@ def intact():
         + behavior(trial.local, trial.local.reset)
         + rule_handoff_report.report()
         + behavior(trial.handoff, trial.handoff.reset)
+        + rule_final_channels.report()
         + rule_budget_boundary.report()
         + rule_budget_panel.report()
         + rule_narrow_report.openings()
