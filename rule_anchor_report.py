@@ -338,7 +338,7 @@ def behavior(study=anchor, reset=trial.RESET):
                     controls.append("toward")
             if study == trial.keep:
                 controls.append(study.SHIELD)
-            if study in (trial.card, trial.keep):
+            if study in (trial.card, trial.keep, trial.prefix):
                 controls.append(study.PARENT)
                 if method == study.ARMS[0]:
                     controls.extend(k for k in done if k != method)
@@ -392,6 +392,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.gain: "### Did projection help at equal weight strength?",
         trial.route: "### Did the restored updates recover whole decisions?",
         trial.narrow: "### Which teacher decisions survive the narrower deployment?",
+        trial.prefix: "### Did prefix distillation improve independent reasoning and tools?",
         trial.keep: "### Did protection recover lost searches after reloading?",
         trial.card: "### Does card-dependent editing restore complete searches?",
         trial.turn: "### Do changes to the calculation assignment affect independent decisions?",
@@ -590,8 +591,11 @@ def narrower():
 
 def intact():
     import rule_anchor_flip
+    import rule_conservation
+    import rule_exchange_report
     import rule_kept_report
     import rule_narrow_report
+    import rule_prefix_report
     import rule_stage_report
     import rule_station_report
 
@@ -611,6 +615,10 @@ def intact():
         + behavior(trial.keep, trial.KEEP_RESET)
         + rule_kept_report.losses()
         + rule_station_report.report()
+        + rule_conservation.report()
+        + rule_exchange_report.report()
+        + rule_prefix_report.report()
+        + behavior(trial.prefix, trial.PREFIX_RESET)
         + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()

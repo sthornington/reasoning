@@ -34,6 +34,7 @@ def ready(p):
 def sequence_jobs():
     import rule_anchor_flip
     import rule_anchor_trial
+    import rule_balance_exchange
     import rule_joint_trial as trial
     import rule_joint_year as year
     import rule_recover_fit as repair
@@ -138,13 +139,20 @@ def sequence_jobs():
             yield rule_anchor_trial.job(keep.PARENT, "fresh")
             yield rule_station.preparation()
             yield from rule_station.jobs("direct")
+            yield from rule_balance_exchange.jobs()
+            yield rule_anchor_trial.prefix.job()
+            yield from rule_station.jobs("deliberating")
+            yield from rule_anchor_trial.deployments(
+                rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET
+            )
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     yield rule_anchor_trial.job(keep.PARENT, "locked")
+    for method in rule_anchor_trial.prefix.ARMS:
+        yield rule_anchor_trial.job(method, "locked")
     for method in keep.ARMS:
         for panel in ("fresh", "locked"):
             yield rule_anchor_trial.job(method, panel)
-    yield from rule_station.jobs("deliberating")
     yield from staged
     yield from rule_recover_holdout.trials(rule_recover_holdout.STAGED)
     for method in rule_anchor_trial.card.ARMS:

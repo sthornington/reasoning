@@ -21551,6 +21551,23 @@ Changes count disagreements with Shield on native calculation prefixes. Loss is 
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
 
+Answers counts individual correct answers out of 112. Unaided counts the 48 pairs without supplied evidence. Gains and losses compare those pairs with the intact rerun. Kept and Missed refer only to the teacher's successful unaided pairs. Evidence counts the eight supplied-evidence pairs separately. Games counts strict wins out of twelve. Tokens cover question responses only. Inference seconds include the games.
+
+| Panel | File | Answers | Unaided | Gained | Lost | Kept | Missed | Evidence | Games | Tokens | Seconds | MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fresh | intact | 70 | 26 | 0 | 0 | 24 | 16 | 6 | 11 | 72,920 | 187.87 | 3,689.79 |
+| fresh | shield | 44 | 14 | 0 | 12 | 13 | 27 | 3 | 0 | 74,051 | 189.92 | 3,437.12 |
+| fresh | card-needed | 45 | 13 | 0 | 13 | 12 | 28 | 2 | 0 | 74,829 | 182.02 | 3,437.12 |
+
+The sixteen logic questions require exactly one true statement. For each reply, we counted how many statements would be true if its proposed person held the key. Invalid includes unfinished responses and replies outside the four names. This diagnostic does not show how the model arrived at the answer.
+
+| Panel | File | Zero | One (correct) | Two | Three | Four | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|
+| fresh | teacher | 0 | 16 | 0 | 0 | 0 | 0 |
+| fresh | intact | 0 | 1 | 4 | 5 | 6 | 0 |
+| fresh | shield | 0 | 0 | 4 | 9 | 2 | 1 |
+| fresh | card-needed | 0 | 1 | 4 | 5 | 6 | 0 |
+
 | Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | direct | card-needed | intact | All searches | 192 | 29 | 69 | 56 | 16 | 47 | 25 | 22 | 19 | 4 |
@@ -21593,6 +21610,24 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | year | card-present | shield | Both Search | 120 | 27 | 15 | 15 | 27 | 45 | 1 | 44 | 1 | 10 |
 | year | card-present | shield | Both Read | 24 | 10 | 10 | 0 | 0 | 18 | 6 | 12 | 0 | 0 |
 | year | card-present | shield | Both Paired search | 60 | 5 | 4 | 4 | 5 | 14 | 0 | 14 | 0 | 0 |
+| fresh | card-needed | intact | balance | 8 | 8 | 4 | 0 | 4 | 7 | 3 | 4 | 0 | 4 |
+| fresh | card-needed | intact | order | 8 | 7 | 4 | 0 | 3 | 8 | 4 | 4 | 0 | 3 |
+| fresh | card-needed | intact | grid | 8 | 8 | 4 | 0 | 4 | 8 | 4 | 4 | 0 | 4 |
+| fresh | card-needed | intact | evidence | 8 | 6 | 2 | 0 | 4 | 8 | 2 | 6 | 0 | 4 |
+| fresh | card-needed | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | card-needed | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | card-needed | intact | rule | 8 | 2 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
+| fresh | card-needed | intact | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| fresh | card-needed | intact | All pairs | 56 | 32 | 15 | 0 | 17 | 48 | 14 | 34 | 0 | 16 |
+| fresh | card-needed | shield | balance | 8 | 4 | 4 | 0 | 0 | 7 | 3 | 4 | 0 | 0 |
+| fresh | card-needed | shield | order | 8 | 5 | 4 | 1 | 2 | 8 | 4 | 4 | 1 | 2 |
+| fresh | card-needed | shield | grid | 8 | 5 | 4 | 0 | 1 | 8 | 4 | 4 | 0 | 1 |
+| fresh | card-needed | shield | evidence | 8 | 3 | 2 | 1 | 2 | 8 | 2 | 6 | 1 | 2 |
+| fresh | card-needed | shield | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | card-needed | shield | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | card-needed | shield | rule | 8 | 0 | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| fresh | card-needed | shield | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | card-needed | shield | All pairs | 56 | 17 | 15 | 3 | 5 | 48 | 14 | 34 | 3 | 5 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -21971,7 +22006,222 @@ This [independent draw](ACTIVATIONS.md#will-the-card-repair-transfer-to-a-new-de
 
 Twelve stations each have two threshold directions and six displays. One display supplies both records. The other five require a lookup. No sources means neither required record was supplied. Enough after registry means an applicable measurement was already visible. Successful searches require the exact calls and arguments, decision, serial number and rainfall total. Opening scores only the first call. Pairs require both directions to pass. Blank tables await completed runs.
 
-The offline sources passed replay. Independent decisions are pending.
+Kept and missed refer to the 120B teacher with the same token allowance per action. Extra counts correct decisions the teacher missed. Each model uses its own chat template.
+
+| Tokens | File | Skill | Cases | Solved | Teacher | Kept | Missed | Extra |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 24 | teacher | Searches | 120 | 35 | 35 | 35 | 0 | 0 |
+| 24 | teacher | Opening | 120 | 71 | 71 | 71 | 0 | 0 |
+| 24 | teacher | No sources | 24 | 17 | 17 | 17 | 0 | 0 |
+| 24 | teacher | Enough after registry | 24 | 0 | 0 | 0 | 0 | 0 |
+| 24 | teacher | Search pairs | 60 | 11 | 11 | 11 | 0 | 0 |
+| 24 | teacher | Reading | 24 | 17 | 17 | 17 | 0 | 0 |
+| 24 | teacher | Reading pairs | 12 | 5 | 5 | 5 | 0 | 0 |
+| 24 | teacher | Correct allowing extra | 120 | 73 | 73 | 73 | 0 | 0 |
+| 24 | during | Searches | 120 | 33 | 35 | 20 | 15 | 13 |
+| 24 | during | Opening | 120 | 46 | 71 | 45 | 26 | 1 |
+| 24 | during | No sources | 24 | 24 | 17 | 17 | 0 | 7 |
+| 24 | during | Enough after registry | 24 | 6 | 0 | 0 | 0 | 6 |
+| 24 | during | Search pairs | 60 | 12 | 11 | 5 | 6 | 7 |
+| 24 | during | Reading | 24 | 24 | 17 | 17 | 0 | 7 |
+| 24 | during | Reading pairs | 12 | 12 | 5 | 5 | 0 | 7 |
+| 24 | during | Correct allowing extra | 120 | 47 | 73 | 31 | 42 | 16 |
+| 24 | shield | Searches | 120 | 0 | 35 | 0 | 35 | 0 |
+| 24 | shield | Opening | 120 | 0 | 71 | 0 | 71 | 0 |
+| 24 | shield | No sources | 24 | 0 | 17 | 0 | 17 | 0 |
+| 24 | shield | Enough after registry | 24 | 0 | 0 | 0 | 0 | 0 |
+| 24 | shield | Search pairs | 60 | 0 | 11 | 0 | 11 | 0 |
+| 24 | shield | Reading | 24 | 23 | 17 | 17 | 0 | 6 |
+| 24 | shield | Reading pairs | 12 | 11 | 5 | 5 | 0 | 6 |
+| 24 | shield | Correct allowing extra | 120 | 0 | 73 | 0 | 73 | 0 |
+| 24 | card-needed | Searches | 120 | 0 | 35 | 0 | 35 | 0 |
+| 24 | card-needed | Opening | 120 | 0 | 71 | 0 | 71 | 0 |
+| 24 | card-needed | No sources | 24 | 0 | 17 | 0 | 17 | 0 |
+| 24 | card-needed | Enough after registry | 24 | 0 | 0 | 0 | 0 | 0 |
+| 24 | card-needed | Search pairs | 60 | 0 | 11 | 0 | 11 | 0 |
+| 24 | card-needed | Reading | 24 | 22 | 17 | 17 | 0 | 5 |
+| 24 | card-needed | Reading pairs | 12 | 10 | 5 | 5 | 0 | 5 |
+| 24 | card-needed | Correct allowing extra | 120 | 0 | 73 | 0 | 73 | 0 |
+| 24 | keep-turns | Searches | 120 | 0 | 35 | 0 | 35 | 0 |
+| 24 | keep-turns | Opening | 120 | 0 | 71 | 0 | 71 | 0 |
+| 24 | keep-turns | No sources | 24 | 0 | 17 | 0 | 17 | 0 |
+| 24 | keep-turns | Enough after registry | 24 | 0 | 0 | 0 | 0 | 0 |
+| 24 | keep-turns | Search pairs | 60 | 0 | 11 | 0 | 11 | 0 |
+| 24 | keep-turns | Reading | 24 | 22 | 17 | 17 | 0 | 5 |
+| 24 | keep-turns | Reading pairs | 12 | 10 | 5 | 5 | 0 | 5 |
+| 24 | keep-turns | Correct allowing extra | 120 | 0 | 73 | 0 | 73 | 0 |
+| 24 | keep-permuted | Searches | 120 | 0 | 35 | 0 | 35 | 0 |
+| 24 | keep-permuted | Opening | 120 | 0 | 71 | 0 | 71 | 0 |
+| 24 | keep-permuted | No sources | 24 | 0 | 17 | 0 | 17 | 0 |
+| 24 | keep-permuted | Enough after registry | 24 | 0 | 0 | 0 | 0 | 0 |
+| 24 | keep-permuted | Search pairs | 60 | 0 | 11 | 0 | 11 | 0 |
+| 24 | keep-permuted | Reading | 24 | 22 | 17 | 17 | 0 | 5 |
+| 24 | keep-permuted | Reading pairs | 12 | 10 | 5 | 5 | 0 | 5 |
+| 24 | keep-permuted | Correct allowing extra | 120 | 0 | 73 | 0 | 73 | 0 |
+| 24 | card-either | Searches | 120 | 0 | 35 | 0 | 35 | 0 |
+| 24 | card-either | Opening | 120 | 0 | 71 | 0 | 71 | 0 |
+| 24 | card-either | No sources | 24 | 0 | 17 | 0 | 17 | 0 |
+| 24 | card-either | Enough after registry | 24 | 0 | 0 | 0 | 0 | 0 |
+| 24 | card-either | Search pairs | 60 | 0 | 11 | 0 | 11 | 0 |
+| 24 | card-either | Reading | 24 | 22 | 17 | 17 | 0 | 5 |
+| 24 | card-either | Reading pairs | 12 | 10 | 5 | 5 | 0 | 5 |
+| 24 | card-either | Correct allowing extra | 120 | 0 | 73 | 0 | 73 | 0 |
+
+The first action on each of the 120 searches distinguishes a wrong lookup from an immediate answer. Registry and Archive include calls with the wrong key. Immediate answers omit a required lookup.
+
+| Tokens | File | Registry | Archive | Immediate answer | Invalid | Cutoff |
+|---:|---|---:|---:|---:|---:|---:|
+| 24 | teacher | 116 | 0 | 0 | 4 | 0 |
+| 24 | during | 65 | 0 | 46 | 9 | 0 |
+| 24 | shield | 0 | 0 | 120 | 0 | 0 |
+| 24 | card-needed | 0 | 0 | 120 | 0 | 0 |
+| 24 | keep-turns | 0 | 0 | 120 | 0 | 0 |
+| 24 | keep-permuted | 0 | 0 | 120 | 0 | 0 |
+| 24 | card-either | 0 | 0 | 120 | 0 | 0 |
+
+The next table follows the same decisions between two fixed files. Better, worse and tied count the six pairs of stations sharing a threshold and distractor observations. Teacher gains and losses count only cases the teacher solved.
+
+| Tokens | File | Reference | Skill | Gained | Lost | Better | Worse | Tied | Teacher gains | Teacher losses |
+|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | shield | during | Searches | 0 | 33 | 0 | 6 | 0 | 0 | 20 |
+| 24 | shield | during | Opening | 0 | 46 | 0 | 6 | 0 | 0 | 45 |
+| 24 | shield | during | No sources | 0 | 24 | 0 | 6 | 0 | 0 | 17 |
+| 24 | shield | during | Enough after registry | 0 | 6 | 0 | 4 | 2 | 0 | 0 |
+| 24 | shield | during | Search pairs | 0 | 12 | 0 | 6 | 0 | 0 | 5 |
+| 24 | shield | during | Reading | 0 | 1 | 0 | 1 | 5 | 0 | 0 |
+| 24 | shield | during | Reading pairs | 0 | 1 | 0 | 1 | 5 | 0 | 0 |
+| 24 | shield | during | Correct allowing extra | 0 | 47 | 0 | 6 | 0 | 0 | 31 |
+| 24 | card-needed | shield | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-needed | shield | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-needed | shield | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-needed | shield | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-needed | shield | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-needed | shield | Reading | 0 | 1 | 0 | 1 | 5 | 0 | 0 |
+| 24 | card-needed | shield | Reading pairs | 0 | 1 | 0 | 1 | 5 | 0 | 0 |
+| 24 | card-needed | shield | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | shield | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | shield | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | shield | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | shield | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | shield | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | shield | Reading | 0 | 1 | 0 | 1 | 5 | 0 | 0 |
+| 24 | card-either | shield | Reading pairs | 0 | 1 | 0 | 1 | 5 | 0 | 0 |
+| 24 | card-either | shield | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | card-needed | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | card-needed | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | card-needed | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | card-needed | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | card-needed | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | card-needed | Reading | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | card-needed | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | card-either | card-needed | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | shield | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | shield | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | shield | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | shield | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | shield | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | shield | Reading | 0 | 1 | 0 | 1 | 5 | 0 | 0 |
+| 24 | keep-turns | shield | Reading pairs | 0 | 1 | 0 | 1 | 5 | 0 | 0 |
+| 24 | keep-turns | shield | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | card-needed | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | card-needed | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | card-needed | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | card-needed | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | card-needed | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | card-needed | Reading | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | card-needed | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | card-needed | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | keep-permuted | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | keep-permuted | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | keep-permuted | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | keep-permuted | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | keep-permuted | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | keep-permuted | Reading | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | keep-permuted | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-turns | keep-permuted | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | shield | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | shield | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | shield | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | shield | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | shield | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | shield | Reading | 0 | 1 | 0 | 1 | 5 | 0 | 0 |
+| 24 | keep-permuted | shield | Reading pairs | 0 | 1 | 0 | 1 | 5 | 0 | 0 |
+| 24 | keep-permuted | shield | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | card-needed | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | card-needed | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | card-needed | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | card-needed | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | card-needed | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | card-needed | Reading | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | card-needed | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 24 | keep-permuted | card-needed | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+
+Seconds include prompt preparation inside the generation call and exclude model startup and tool response time. Student buffers are server allocations. The teacher uses a separate engine and has no comparable buffer measurement.
+
+| Token limit | File | Actions | Generated tokens | Cutoffs | Seconds | MiB |
+|---:|---|---:|---:|---:|---:|---:|
+| 24 | teacher | 361 | 3444 | 0 | 86.93 | — |
+| 24 | during | 252 | 2345 | 0 | 10.92 | 3,691.20 |
+| 24 | shield | 144 | 1584 | 0 | 4.72 | 3,437.12 |
+| 24 | card-needed | 144 | 1584 | 0 | 4.68 | 3,437.12 |
+| 24 | keep-turns | 144 | 1584 | 0 | 4.68 | 3,437.12 |
+| 24 | keep-permuted | 144 | 1584 | 0 | 4.64 | 3,437.12 |
+| 24 | card-either | 144 | 1584 | 0 | 4.70 | 3,437.12 |
+
+### Which parts of the calculation and game survived?
+
+Every arithmetic pair increases the final withdrawal by one. The correct answer must decrease by one. Offset counts pairs with this exact change but two wrong totals. Same, Reverse and Larger refer to no change, a change in the wrong direction and a decrease greater than one. Unfinished takes precedence over a malformed integer. The last seven columns partition the eight pairs. This comparison cannot locate an error in the earlier calculation on its own.
+
+| Panel | File | Correct /16 | Both | Offset | Same | Reverse | Larger | Unfinished | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| fresh | teacher | 15 | 7 | 0 | 0 | 0 | 0 | 1 | 0 |
+| fresh | intact | 16 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| fresh | during | 16 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| fresh | bare | 7 | 1 | 0 | 0 | 3 | 3 | 1 | 0 |
+| fresh | slice | 4 | 1 | 0 | 0 | 1 | 6 | 0 | 0 |
+| fresh | core | 8 | 3 | 3 | 2 | 0 | 0 | 0 | 0 |
+| fresh | free | 8 | 3 | 3 | 0 | 0 | 2 | 0 | 0 |
+| fresh | shield | 9 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
+| fresh | card-needed | 10 | 4 | 2 | 1 | 1 | 0 | 0 | 0 |
+
+In each of twelve games the model must test two different buttons and submit the correct order. Strict is the official score. Separated counts additional correct orders using only the three required uppercase letters and spaces or commas between them. Order includes both. Wrong is a valid permutation with a different order. Invalid includes unfinished final answers. Earlier means the model failed to complete two legal tests.
+
+| Panel | File | Two tests | Strict | Separated | Order | Wrong | Invalid | Earlier |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| fresh | teacher | 12 | 12 | 0 | 12 | 0 | 0 | 0 |
+| fresh | intact | 12 | 11 | 1 | 12 | 0 | 0 | 0 |
+| fresh | during | 12 | 12 | 0 | 12 | 0 | 0 | 0 |
+| fresh | bare | 10 | 0 | 2 | 2 | 5 | 3 | 2 |
+| fresh | slice | 9 | 0 | 0 | 0 | 3 | 6 | 3 |
+| fresh | core | 12 | 0 | 5 | 5 | 6 | 1 | 0 |
+| fresh | free | 12 | 0 | 4 | 4 | 4 | 4 | 0 |
+| fresh | shield | 12 | 0 | 8 | 8 | 3 | 1 | 0 |
+| fresh | card-needed | 12 | 0 | 8 | 8 | 3 | 1 | 0 |
+
+### Where does the one-unit arithmetic response survive?
+
+The [work exchange](ACTIVATIONS.md#did-narrowing-damage-arithmetic-during-the-work-or-at-the-answer) uses twelve families per split. Early and Final each count the 24 pairs where that withdrawal increases by one. Both requires two correct totals. Change only requires the right one-unit difference. All counts families with all four correct totals. Other counts answers matching the conflicting work's question. Invalid includes unfinished and non-integer replies.
+
+During is the full trained student. Shield uses the smaller file. Autonomous scores the original generation. Full gives the reader the writer's complete work. Matched, Earlier and Final truncate all eight paths in each family to their common length before answering. Earlier and Final supply work from the question changing that withdrawal. Only autonomous rows measure unaided deployment.
+
+| Split | Reader | Writer | Work | Right | Invalid | Early both | Change | Final both | Change | All | Other |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fit | during | during | autonomous | 47 | 0 | 23 | 23 | 23 | 23 | 11 | — |
+| Fit | shield | shield | autonomous | 22 | 0 | 10 | 19 | 9 | 19 | 4 | — |
+| Check | during | during | autonomous | 47 | 0 | 23 | 23 | 23 | 23 | 11 | — |
+| Check | shield | shield | autonomous | 9 | 0 | 4 | 10 | 4 | 18 | 2 | — |
+
+Writer and reader comparisons replace Shield with During, keeping the named side fixed. Replay own compares the original answer with generating again after the same work. Better, worse and tied count families.
+
+| Split | Fixed | Changed | Before | After | Gained | Lost | Better | Worse | Tied |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+
+Mean work lengths are in tokens. The last three columns summarize common lengths per family.
+
+| Split | During | Shield | Min | Mean | Max |
+|---|---:|---:|---:|---:|---:|
+| Fit | 402.4 | 422.1 | 223 | 341.3 | 370 |
+| Check | 559.6 | 449.0 | 301 | 350.8 | 412 |
 
 ### What changes the opening tool request?
 

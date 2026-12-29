@@ -2,6 +2,8 @@
 
 With 768 tokens per action, the protected student solved 52 of 192 offline searches, up from three before training. The 120B teacher solved 188. Keeping the longer instructions and requiring an immediate action raised the student's score to 97, but cost it four supplied-evidence readings overall.
 
+On [new weather records](INQUIRY.md#did-the-card-edit-transfer-beyond-exhibit-records) at 24 tokens per action, the 1.60 GB student answered immediately on every search. It made zero of 120 required first calls, yet read 23 of 24 complete records correctly. All four edits failed to restore search on this task. The [games and arithmetic breakdown](INQUIRY.md#which-parts-of-the-games-and-arithmetic-survived) shows where the small model still chose the right action or responded to a changed number.
+
 [What happened on the same searches?](INQUIRY.md#do-the-search-gains-survive-deliberation) · [Paired decisions and failures](reports/cognition.md#can-the-model-reverse-its-answer-with-the-same-evidence)
 
 The logic gain did not repeat. On new questions, the student with protection throughout training solved zero of eight logic pairs, down from three on development. It still solved 24 of 48 unaided pairs, compared with 23 before training and six with the unprotected update.
@@ -12,7 +14,7 @@ On a [separate draw of questions](INQUIRY.md#does-the-logic-gain-repeat-on-new-q
 
 The [smaller protected file](INQUIRY.md#did-protection-survive-the-physical-cut) now occupies 1.60 GB, down from 1.86 GB. At 24 tokens per action the smaller file solved 54 of 192 searches, down from 105 before the cut. It failed every time both the reference card and the measurement were absent. [Adding an irrelevant measurement](INQUIRY.md#why-did-an-irrelevant-measurement-help) restored the correct first request in 45 of 48 cases. A [four-layer edit](INQUIRY.md#did-the-card-edit-change-both-commands) raised completed searches from 54 to 69 at the same size. It gained 28 decisions and lost 13. In [seven of those losses](INQUIRY.md#what-did-the-first-card-edit-break) the edited model collected all the evidence, then searched again.
 
-[Protecting later actions](INQUIRY.md#could-we-keep-the-first-action-and-protect-what-came-next) raised the score to 75 of 192, but shuffling the protected channels scored 77. On unaided reasoning the smaller Shield model solved 14 of 48 pairs, half as many as the full student, and won none of twelve games. A [new offline test](ACTIVATIONS.md#will-the-card-repair-transfer-to-a-new-decision) changes the questions and sources for every model.
+[Protecting later actions](INQUIRY.md#could-we-keep-the-first-action-and-protect-what-came-next) raised the score to 75 of 192, but shuffling the protected channels scored 77. On unaided reasoning the smaller Shield model solved 14 of 48 pairs, half as many as the full student, and won none of twelve games. The [offline transfer test](ACTIVATIONS.md#will-the-card-repair-transfer-to-a-new-decision) changes the questions and sources for every model.
 
 The [earlier depth repairs](INQUIRY.md#did-better-completion-restore-thinking-after-removing-blocks) recovered the ability to finish replies while losing most of the reasoning. In a [new two-stage fit](INQUIRY.md#does-protection-work-on-rebuilt-calculations), the protected update changed 18 predictions on reserved calculations compared with 154 under shuffled protection. We supplied the preceding steps.
 
@@ -7694,6 +7696,18 @@ Server buffers fell from 3,691 to 3,437 MiB. Generation took 22.15 seconds for D
 
 On the development reasoning panel the 120B teacher solved 40 of 48 unaided pairs. During solved 28 and shared 26 with the teacher. The bare cut and the file with copied columns each solved eight, all shared with the teacher. Each won zero of twelve games. During and the teacher both won all twelve. Rebuilding calculations raised the smaller model to 14 unaided pairs and still zero wins. Adding the unrestricted tool repair yielded 15, including 14 that the teacher solved. Shield solved 14, including 13 of the teacher's 40. Both repairs solved three of eight pairs with supplied evidence and won zero games. Neither solved a logic, riddle or rule pair. The protected calculations on supplied prefixes did not translate to better independent reasoning on this panel.
 
+### Which parts of the games and arithmetic survived?
+
+Both the 120B teacher and During won all twelve games. Shield completed both legal tests in every game and lost every game under the exact output rule. It gave the right order eight times with extra spaces or commas. Three other orders were wrong and one response was invalid. With the same allowance for separators, rebuilding calculations alone recovered five orders and the unrestricted second repair recovered four. The deployment still needs to follow instructions exactly.
+
+On arithmetic, During answered all sixteen questions correctly. The teacher completed seven pairs and left one reply unfinished. Shield answered nine questions correctly and solved both sides of four pairs. When we increased the last withdrawal by one, its total fell by one on seven of eight pairs. On three it carried the same error through both answers. The eighth pair gave the same answer twice. This suggests a more specific question. Does the model still respond to a change made earlier in the calculation?
+
+The first four-layer lookup edit got ten individual totals right. It still solved four pairs and produced the expected change on only six. It solved 13 of 48 unaided pairs overall and kept 12 of the teacher's 40. It also gave eight correct game orders with separators and had zero strict wins. [Arithmetic and game counts](reports/cognition.md#which-parts-of-the-calculation-and-game-survived) leave the original scoring rules intact.
+
+The [work exchange](ACTIVATIONS.md#did-narrowing-damage-arithmetic-during-the-work-or-at-the-answer) varies early and late withdrawals independently. During and Shield first answer alone, then try reading each other's work. We separately test a [fixed-size weight edit](ACTIVATIONS.md#does-self-distillation-work-better-on-the-smaller-models-own-prefixes) learned from how During responds to Shield's own partial calculations. The deployed model must solve new questions by itself.
+
+Before any exchange, During solved 47 of 48 reserved questions and Shield solved nine. Each set of four questions changed just the first withdrawal, the last, both or neither. Shield got all four right in two of twelve families. During managed eleven. In the [paired comparisons](reports/cognition.md#where-does-the-one-unit-arithmetic-response-survive), Shield responded correctly to the early change on ten of 24 pairs and the final change on 18. The final change did better in six families, worse in one and the same in five. On the separate fitting draw, each change worked on 19 of 24 pairs. We need another draw to tell whether early changes generally suffer more.
+
 ### Why did an irrelevant measurement help?
 
 A local database card identifies which month to look up. When both the card and the measurement were missing, Free, Shield and Shuffle all went straight to the web on all 48 searches. Giving Shield a measurement from the wrong month restored 45 correct database requests and 27 complete searches. The question, other cards and required actions stayed fixed. With the correct card already present, adding an irrelevant measurement instead reduced correct first requests from 22 to eight out of 24.
@@ -7751,7 +7765,23 @@ Both changes restored the same two of seven searches lost to an unnecessary web 
 
 In the other year, protecting later turns raised the number solved under both wordings from 34 to 36 of 120. The count shared with the 120B teacher fell from 18 to 16 of 45. Supplied-evidence readings fell from eleven to ten of 24. Requiring both directions as well as both wordings yielded seven of 60 pairs, up from five. The protected model still missed every one of the teacher's 14 pairs. The shuffled control solved 37 searches, including 20 of the teacher's 45. It solved six pairs and shared just one with the teacher. [Decision and timing tables](reports/cognition.md#did-protection-recover-lost-searches-after-reloading) include the retained and lost cases by capability.
 
+### Did the card edit transfer beyond exhibit records?
+
 The [new test](reports/cognition.md#did-the-edit-transfer-to-weather-station-records) uses 144 decisions about fictional weather stations, with new records and the same two actions. We froze the edits before drawing the assignments. An answer key replay checked all 168 required lookups over local MCP. That replay verifies the evaluator. The models must choose their own actions.
+
+At the short limit the smaller models never called either tool. Every one of their 120 openings was an immediate answer. The failure happened before any evidence could come back. Reading remained much stronger when both records were in the prompt.
+
+| File at 24 tokens per action | Correct first call /120 | Strict searches /120 | Teacher searches kept /35 | Reading /24 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 71 | 35 | 35 | 17 |
+| During before the cut | 46 | 33 | 20 | 24 |
+| Shield | 0 | 0 | 0 | 23 |
+| Card needed | 0 | 0 | 0 | 22 |
+| Protect later actions | 0 | 0 | 0 | 22 |
+| Shuffled protection | 0 | 0 | 0 | 22 |
+| Always favor the registry | 0 | 0 | 0 | 22 |
+
+The teacher and During differed on 28 searches despite a gap of just two in their totals. During lost 15 of the teacher's successes and gained 13. Allowing extra calls raised the teacher to 73 and During to 47. The teacher solved zero of 24 searches requiring only the registry under the strict rule. These limits can distort comparisons. The [matched longer run](reports/cognition.md#did-the-edit-transfer-to-weather-station-records) gives both sides up to 768 tokens per action.
 
 ### Do the search gains survive deliberation?
 

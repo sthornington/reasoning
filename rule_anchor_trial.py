@@ -10,6 +10,7 @@ import rule_anchor_route as route
 import rule_anchor_turn as turn
 import rule_keep_turns as keep
 import rule_narrow_card as card
+import rule_prefix_edit as prefix
 import rule_rank_sort as rank
 import rule_recover_holdout as holdout
 import rule_recover_trial as prior
@@ -26,8 +27,9 @@ ROUTE_RESET = "route-restored"
 NARROW_RESET = "narrow-restored"
 CARD_RESET = "card-restored"
 KEEP_RESET = "turns-restored"
-NARROW_RESETS = (NARROW_RESET, CARD_RESET, KEEP_RESET)
-WIDTH_STUDIES = (narrow, card, keep)
+PREFIX_RESET = "prefix-restored"
+NARROW_RESETS = (NARROW_RESET, CARD_RESET, KEEP_RESET, PREFIX_RESET)
+WIDTH_STUDIES = (narrow, card, keep, prefix)
 TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
 PANELS = (*prior.PANELS, "locked")
@@ -48,6 +50,8 @@ def family(arm):
         return card, CARD_RESET
     if arm in (*keep.ARMS, KEEP_RESET):
         return keep, KEEP_RESET
+    if arm in (*prefix.ARMS, PREFIX_RESET):
+        return prefix, PREFIX_RESET
     if arm in (*turn.ARMS, TURN_RESET):
         return turn, TURN_RESET
     raise ValueError("Unknown edit")

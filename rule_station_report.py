@@ -1,5 +1,7 @@
 """Decision-level transfer and misses against each matched teacher budget."""
 
+from collections import Counter
+
 import rule_station as s
 from followups import row
 
@@ -44,7 +46,8 @@ def report():
         "Twelve stations each have two threshold directions and six displays. One display supplies both records. The other five require a lookup. No sources means neither required record was supplied. Enough after registry means an applicable measurement was already visible. Successful searches require the exact calls and arguments, decision, serial number and rainfall total. Opening scores only the first call. Pairs require both directions to pass. Blank tables await completed runs.",
         "",
     ]
-    summary, changes, cost = [], [], []
+    summary, changes, cost, openings = [], [], [], []
+    cases = s.d.panel(book)
     for mode in s.MODES:
         budget = s.e.pr.MODES[mode]
         if not s.marker(s.TEACHER, mode).exists():
@@ -70,6 +73,15 @@ def report():
                         len(hits - teacher),
                     )
                 )
+            first = Counter(
+                r["actions"][0][0]
+                for q, r in zip(cases, data["rows"], strict=True)
+                if q["need"] != "read"
+            )
+            kinds = ("facts", "web", "answer", "invalid", "cutoff")
+            if sum(first.values()) != 120 or set(first) - set(kinds):
+                raise ValueError("Unrecognized first action")
+            openings.append(row(budget, arm, *(first[k] for k in kinds)))
             actions = [a for item in data["rows"] for a in item["actions"]]
             cost.append(
                 row(
@@ -126,6 +138,12 @@ def report():
         "| Tokens | File | Skill | Cases | Solved | Teacher | Kept | Missed | Extra |",
         "|---:|---|---|---:|---:|---:|---:|---:|---:|",
         *summary,
+        "",
+        "The first action on each of the 120 searches distinguishes a wrong lookup from an immediate answer. Registry and Archive include calls with the wrong key. Immediate answers omit a required lookup.",
+        "",
+        "| Tokens | File | Registry | Archive | Immediate answer | Invalid | Cutoff |",
+        "|---:|---|---:|---:|---:|---:|---:|",
+        *openings,
         "",
         "The next table follows the same decisions between two fixed files. Better, worse and tied count the six pairs of stations sharing a threshold and distractor observations. Teacher gains and losses count only cases the teacher solved.",
         "",
