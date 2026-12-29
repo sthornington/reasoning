@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 120B teacher solved 56 of 72 logic pairs with time to think. The 2.69B student solved two and retained only one of the teacher’s successes. Amplifying 24 channels at the first answer token exchanged one success for another. The short-answer benefit disappeared.
+
+The [matched calculation test](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) compares different ways of answering after identical work. The student exhausted its work allowance on 143 of 144 questions.
+
 One loaded 2.69B model solved 22 of 72 new logic pairs, up from ten. We doubled the contribution of 24 channels while the model chose its first token and immediately restored them. On that panel it gained twelve pairs and lost none. It still failed all 24 tool requests and 48 riddles in separate short tests.
 
 The [single-model timing experiment](INQUIRY.md#can-one-loaded-model-reproduce-the-timing-gain) shows a specific gain in rule following. It does not establish that the student conserves the 120B teacher’s reasoning. The same timing rule applied to all 732 prompts.
@@ -702,6 +706,30 @@ The higher-ranked 2.39B edit kept all nine original pairs and all 27 original te
 On the 2.39B higher-ranked file, only two of the ten pairs that passed the token comparison produced both complete replies. One more pair passed only in free generation. At 2.69B the higher-ranked file kept five complete pairs, the same count as the sorted file.
 
 On a separate set of 144 initial actions, the 2.69B higher-ranked replay differed from the original multi-turn run on three parsed arguments. The lower-ranked replay differed on five arguments and four action types. None of these differences arose from reply length alone. We cannot assume a replay recreates the exact earlier trajectory.
+
+### Can the student request evidence and then stop?
+
+**Editing two vocabulary rows helped both students begin a request. Neither file preserved independent searches and reading.** The [matched update](reports/cognition.md#do-two-tied-verb-rows-work-after-the-student-rereads-the-question) used twelve training questions with three versions of the available evidence. Each version required a verdict, a database call or a web call. We changed only the first token row of each tool verb. Those same rows also read the instructions. Each packed file stayed the same size.
+
+On twelve separate questions we tested whether the correct first token beat every other token on both requests. The original files each scored zero of twelve pairs. The matched edit reached ten at both widths. Averaging the update across evidence conditions scored two at 2.69B and zero at 2.39B. Exchanging the two requests scored zero at both widths. This pattern repeated at two widths of one model family. These questions use familiar wording.
+
+| Student | Complete database commands /12 | Complete web commands /12 | Complete pairs /12 |
+|---|---:|---:|---:|
+| Sorted 2.69B | 0 | 0 | 0 |
+| Matched 2.69B | 12 | 2 | 2 |
+| Sorted 2.39B | 0 | 0 | 0 |
+| Matched 2.39B | 3 | 0 | 0 |
+
+We also [supplied the first token or the whole verb](reports/cognition.md#can-the-student-finish-a-request-after-the-verb) to the original files. Both interventions produced twelve correct database calls and three correct web calls at 2.69B. Neither produced any exact command at 2.39B. The signed logic model at 2.69B showed the same pattern as the sorted model. These trials ran one request at a time after concurrent attempts failed to reproduce the original tokens. The two sorted files have different retained channels as well as different sizes.
+
+| Independent MCP trials | Right first request /192 | Finished searches /192 | Teacher searches kept /47 | Teacher readings kept /33 |
+|---|---:|---:|---:|---:|
+| Sorted 2.69B | 15 | 11 | 10 | 26 |
+| Matched 2.69B | 41 | 6 | 5 | 25 |
+| Sorted 2.39B | 0 | 0 | 0 | 27 |
+| Matched 2.39B | 0 | 0 | 0 | 25 |
+
+The matched 2.69B file gained two teacher searches and lost seven. On 27 searches it retrieved all required evidence and asked again. These extra calls account for most failures after a correct start. The [turn experiment](ACTIVATIONS.md#does-restoring-the-old-rows-after-one-turn-prevent-repeated-searches) restores the original two rows after the first turn, including on cases where a second call is necessary.
 
 ### Did optimizing channel interactions help at the same size?
 
@@ -1970,6 +1998,31 @@ Across the four panels, first-token amplification raised the total from 44 to 79
 On other short prompts the timed student solved 29 of 48 logic questions, up from 25, and zero of 48 riddles. It matched ten of twelve reference verdicts and none of the 24 complete tool requests. Fifty of the new logic pairs still failed. The long-budget teacher comparisons are separate.
 
 The model has 2,692,905,984 parameters and occupies 1,572,387,744 bytes. The switch uses 83,072 bytes of host state. CUDA model, compute and cache buffers totaled 2,384.05 MiB. On the GB10 the first-only run took 11.698 seconds for 732 prompts including 17.12 milliseconds to switch the rows. The original took 11.548 seconds. The runs produced 1,964 and 1,972 tokens respectively. This single measurement excludes loading and detokenization. A final replay after restoring the weights reproduced every baseline token.
+
+### How much does the teacher gain from time to think?
+
+**The 120B teacher solved 184 of 216 pairs at 768 tokens, up from eleven at 24 tokens.** It kept all eleven short-budget successes. The longer run also lets the teacher write out its work. The comparison measures the combined effect of the budget and the reasoning mode. Each pair requires two correct replies under opposite instructions.
+
+| Panel | Pairs at 24 tokens | Pairs at 768 tokens | Gained | Lost | Correct individual replies at 768 | Unfinished |
+|---|---:|---:|---:|---:|---:|---:|
+| Development | 5 | 69 | 64 | 0 | 141 | 3 |
+| Second | 3 | 59 | 56 | 0 | 127 | 17 |
+| Third | 3 | 56 | 53 | 0 | 125 | 19 |
+
+All 393 finished replies at the longer limit were correct. Timeouts count as failures. On the [third panel](reports/cognition.md#does-the-signed-gate-help-on-previously-unseen-name-groups) the teacher solved 22 of 24 pairs under the original wording, 16 after partial rewrites and 18 after reordering. These are related puzzles built from twelve groups of names in each panel. This test covers only one kind of logic.
+
+**What did the student keep at that budget?** We tested the signed 2.69B file on the third panel. It generated its own calculation once for each prompt. We [reused the same work](reports/cognition.md#does-the-timing-gain-survive-a-longer-calculation) and changed the timing of the same 24 rows during its answer. Every comparison below gives the student a total of 768 tokens. First only applies to the first free token after the calculation.
+
+| Answer weights | Correct /144 | Pairs /72 | Teacher pairs retained /56 | Teacher pairs missed | Teacher gains / losses vs original |
+|---|---:|---:|---:|---:|---:|
+| Original | 50 | 2 | 1 | 55 | 0 / 0 |
+| Double throughout answer | 48 | 1 | 1 | 55 | 1 / 1 |
+| First only | 50 | 2 | 1 | 55 | 1 / 1 |
+| Later only | 48 | 1 | 1 | 55 | 0 / 0 |
+
+First only gained one pair and lost one against the original. The interval for its net change was −3 to +3 pairs, resampling groups of names. The student reached the 741-token work limit on 143 questions. Only one reply closed its own work, and that answer was wrong. The original and First only both finished every answer within budget. A finished answer could still be wrong.
+
+The student with First only solved 17 pairs under the direct template. With the longer template it lost sixteen of those and picked up one new pair. The [duration test](ACTIVATIONS.md#where-does-extra-work-start-to-cost-correct-answers) separates the change in system instruction from the amount of generated work.
 
 ### When does the student stop looking for evidence?
 

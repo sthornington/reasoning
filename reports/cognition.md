@@ -15814,6 +15814,7 @@ The [confirmation panel](ACTIVATIONS.md#can-a-signed-gate-remove-the-interferenc
 | 24 | Half clue signal | 64 | 19 | 17 | 6 | 3 | 9 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Intact | 57 | 20 | 25 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 120B teacher | 59 | 26 | 29 | 3 | 2 | 11 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 120B teacher | 125 | – | – | 56 | – | – | 20 | – | – | 12 | 1 |
 
 Compare students against the teacher on the same successful questions and pairs at the same token limit. Extra answers are student successes outside the teacher’s correct answers. Gains and losses count only teacher successes.
 
@@ -15853,6 +15854,7 @@ Batched inference excludes loading. Memory covers student server buffers.
 | 24 | Half clue signal | 323 | 0 | 2.3 | 3,407.9 |
 | 24 | Intact | 327 | 0 | 2.6 | 3,689.8 |
 | 24 | 120B teacher | 332 | 0 | 14.6 | – |
+| 768 | 120B teacher | 93149 | 19 | 818.1 | – |
 
 ### Can a single up projection recover the clue contrast?
 
@@ -15946,6 +15948,36 @@ Each timing covers 732 prompts after warmup in batches of twelve. Durations incl
 | Double | 2716 | 17.434 | 0.12 | 83072 |
 | First only | 1964 | 11.698 | 17.12 | 83072 |
 | Later only | 2661 | 16.965 | 17.05 | 83072 |
+
+### Does the timing gain survive a longer calculation?
+
+The [768-token experiment](ACTIVATIONS.md#does-first-token-amplification-survive-deliberation) gives the 2.69B student the same work for all four ways of writing its answer. We reuse each question from the short test. The model does its own work with the original signed weights. Double changes 24 rows for the entire answer. First only changes them for the first choice after the boundary. Later only changes them from the second choice onward. The original tokens must repeat exactly after restoring the weights.
+
+Each panel has 144 questions in 72 pairs. Right requires an exact reply. Extra counts completed answers with the expected beginning and additional text. Gains and losses compare with Original. The interval resamples the twelve name groups. The last four counts cover only pairs solved by the 120B teacher with its own 768-token allowance.
+
+| Panel | Answer timing | Right | Extra | Timeout | Pairs | Gained | Lost | Net 95% interval | Teacher kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| Confirmation | Original | 50 | 0 | 0 | 2 | 0 | 0 | +0 to +0 | 1 | 55 | 0 | 0 |
+| Confirmation | Double | 48 | 1 | 3 | 1 | 1 | 2 | -4 to +2 | 1 | 55 | 1 | 1 |
+| Confirmation | First only | 50 | 0 | 0 | 2 | 1 | 1 | -3 to +3 | 1 | 55 | 1 | 1 |
+| Confirmation | Later only | 48 | 1 | 2 | 1 | 0 | 1 | -3 to +0 | 1 | 55 | 0 | 0 |
+
+Natural means the student chose to end its work. It can spend the remaining tokens on its reply. A premature stop or the 741-token work limit triggers the same fixed boundary and 24-token answer allowance as the portable runner. These counts are individual correct replies. A gain after a forced stop alone would have limited relevance to natural replies.
+
+| Panel | Boundary | Prompts | Original | Double | First only | Later only |
+|---|---|---:|---:|---:|---:|---:|
+| Confirmation | Natural | 1 | 0 | 0 | 0 | 0 |
+| Confirmation | Early stop | 0 | 0 | 0 | 0 | 0 |
+| Confirmation | Limit | 143 | 50 | 48 | 50 | 48 |
+
+The single file has 2,692,905,984 parameters and occupies 1,572,387,744 bytes. Each schedule includes the same work charge, including sampled stops and any forced boundary. Work seconds include prompt processing and are repeated in each row for comparison. Answer seconds include switching and cache restoration. These are one run in fixed order with up to 24 concurrent prompts. CUDA buffers exclude the host copy of the changed rows.
+
+| Panel | Answer timing | Tokens | Work s | Answer s | Switch ms | CUDA MiB | Row state bytes |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Confirmation | Original | 106882 | 91.65 | 0.51 | 0.00 | 4,256.05 | 83072 |
+| Confirmation | Double | 106974 | 91.65 | 1.33 | 0.76 | 4,256.05 | 83072 |
+| Confirmation | First only | 106884 | 91.65 | 0.52 | 0.78 | 4,256.05 | 83072 |
+| Confirmation | Later only | 106948 | 91.65 | 1.09 | 0.78 | 4,256.05 | 83072 |
 
 ### Which stage of generation changed the decision?
 
@@ -17821,6 +17853,98 @@ The [matched replay](ACTIVATIONS.md#which-teacher-choices-survive-a-free-reply) 
 | Higher derivative 2.39B | 10 | 3 | 2 | 8 | 1 | 7 | 0 | 0 | 0 | 0 | 24 | 140 | 0 | 4 | 0 |
 | Lower derivative 2.39B | 6 | 0 | 0 | 6 | 0 | 5 | 0 | 0 | 0 | 0 | 24 | 143 | 0 | 1 | 0 |
 | Random derivative control 2.39B | 7 | 1 | 0 | 7 | 1 | 6 | 0 | 0 | 0 | 0 | 24 | 142 | 0 | 2 | 0 |
+
+### Can the student finish a request after the verb?
+
+The [prefix intervention](ACTIVATIONS.md#could-the-model-finish-a-request-if-it-began-one) uses twelve paired decisions about what evidence is missing. The two tokens of each tool verb count against the same 24-token budget when supplied. Only Free chooses every token. Exact means the full command including the argument and spacing. Pairs require both requests to match. Argument counts replies starting with the correct verb but with an incorrect remainder. The last four columns count failures among 24 prompts. The unassisted replay had to reproduce every original token.
+
+| Model | Supplied | FACT /12 | WEB /12 | Pairs /12 | Argument | Verdict | Other | Timeout |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Signed 2.69B | Free | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| Signed 2.69B | First token | 12 | 3 | 3 | 9 | 0 | 0 | 0 |
+| Signed 2.69B | Whole verb | 12 | 3 | 3 | 9 | 0 | 0 | 0 |
+| Sorted 2.69B | Free | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| Sorted 2.69B | First token | 12 | 3 | 3 | 9 | 0 | 0 | 0 |
+| Sorted 2.69B | Whole verb | 12 | 3 | 3 | 9 | 0 | 0 | 0 |
+| Sorted 2.39B | Free | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| Sorted 2.39B | First token | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
+| Sorted 2.39B | Whole verb | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
+
+### Do two tied verb rows work after the student rereads the question?
+
+The [matched fit](ACTIVATIONS.md#can-two-tied-rows-separate-requests-from-verdicts) uses twelve training questions with three evidence states. The two controls pool the increases within each question or exchange which request receives them. The tables use twelve other questions with the same three conditions. Each request verb takes two tokens. Only the first token row of each verb changes.
+
+Output changes the scores at a fixed final state. Tied also uses the same two packed rows to read the question. In this reconstruction each correct first token must beat every other vocabulary token. Changed counts different winning tokens after rereading the prompt on all 60 trials. Pairs require both requests. Triples also require the right verdict token given complete evidence.
+
+| File | Test | Verdict /12 | FACT /12 | WEB /12 | Logic /12 | Letters /12 | Pairs /12 | Triples /12 | Changed /60 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.69B | Original | 10 | 0 | 0 | 5 | 0 | 0 | 0 | – |
+| Matched verb 2.69B | Output | 10 | 12 | 10 | 5 | 0 | 10 | 8 | – |
+| Matched verb 2.69B | Tied | 10 | 12 | 10 | 5 | 0 | 10 | 8 | 0 |
+| Pooled verb 2.69B | Output | 10 | 7 | 3 | 5 | 0 | 3 | 3 | – |
+| Pooled verb 2.69B | Tied | 10 | 8 | 2 | 5 | 0 | 2 | 2 | 2 |
+| Reversed verb 2.69B | Output | 10 | 0 | 1 | 5 | 0 | 0 | 0 | – |
+| Reversed verb 2.69B | Tied | 10 | 0 | 1 | 5 | 0 | 0 | 0 | 2 |
+| Preserve scales 2.39B | Original | 8 | 0 | 0 | 4 | 1 | 0 | 0 | – |
+| Matched verb 2.39B | Output | 7 | 12 | 8 | 4 | 1 | 8 | 5 | – |
+| Matched verb 2.39B | Tied | 8 | 12 | 10 | 4 | 1 | 10 | 7 | 4 |
+| Pooled verb 2.39B | Output | 8 | 8 | 0 | 4 | 1 | 0 | 0 | – |
+| Pooled verb 2.39B | Tied | 8 | 7 | 0 | 4 | 1 | 0 | 0 | 1 |
+| Reversed verb 2.39B | Output | 8 | 0 | 4 | 4 | 1 | 0 | 0 | – |
+| Reversed verb 2.39B | Tied | 7 | 0 | 4 | 4 | 1 | 0 | 0 | 4 |
+
+These are complete exact replies from the reloaded file at 24 tokens. The model sees no prefix. Only finished replays appear here. The independent search and reading results follow as they become available.
+
+| File | Verdict /12 | FACT /12 | WEB /12 | Pairs /12 | Triples /12 | Logic /12 | Letters /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.69B | 11 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Matched verb 2.69B | 11 | 12 | 2 | 2 | 1 | 5 | 0 |
+| Preserve scales 2.39B | 6 | 0 | 0 | 0 | 0 | 4 | 0 |
+| Matched verb 2.39B | 6 | 3 | 0 | 0 | 0 | 4 | 0 |
+
+The two Q6 rows occupy 5,040 bytes together. Changed counts individual bytes that differ. Norm measures the change of the decoded rows.
+
+| File | Parameters | File bytes | Changed | Norm |
+|---|---:|---:|---:|---:|
+| Matched verb 2.69B | 2,692,905,984 | 1,572,387,744 | 4945 | 0.5714 |
+| Pooled verb 2.69B | 2,692,905,984 | 1,572,387,744 | 3747 | 0.0451 |
+| Reversed verb 2.69B | 2,692,905,984 | 1,572,387,744 | 4953 | 0.5596 |
+| Matched verb 2.39B | 2,386,197,504 | 1,413,442,464 | 4961 | 0.5973 |
+| Pooled verb 2.39B | 2,386,197,504 | 1,413,442,464 | 3983 | 0.0596 |
+| Reversed verb 2.39B | 2,386,197,504 | 1,413,442,464 | 4973 | 0.5311 |
+
+These independent direct runs allow 24 tokens per turn. Right start counts exact initial requests. The following seven columns assign each of 192 searches to one outcome. Extra means a call after the student had all necessary evidence. Last counts calls made unnecessarily on 48 readings.
+
+| File | Right start | First | Repeat | Second | Extra | Invalid | Wrong answer | Win | Last |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.69B | 15 | 177 | 0 | 0 | 0 | 0 | 4 | 11 | 0 |
+| Matched verb 2.69B | 41 | 151 | 0 | 0 | 27 | 2 | 6 | 6 | 0 |
+| Preserve scales 2.39B | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Matched verb 2.39B | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 opposite-direction pairs and 33 of 48 readings. Retained and missed counts use those exact decisions across both catalogs. Time sums both batches without loading. Memory reports the larger buffer allocation.
+
+| File | Search | Retained | Missed | Pairs retained | Reading | Retained | Missed | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.69B | 11 | 10 | 37 | 3 | 28 | 26 | 7 | 8.4 | 3,407.9 |
+| Matched verb 2.69B | 6 | 5 | 42 | 1 | 27 | 25 | 8 | 20.7 | 3,407.9 |
+
+| Candidate | Reference | Test | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| Matched verb 2.69B | Preserve scales 2.69B | Search | 3 | 2 | 7 | 35 |
+| Matched verb 2.69B | Preserve scales 2.69B | Reading | 25 | 0 | 1 | 7 |
+
+At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 opposite-direction pairs and 33 of 48 readings. Retained and missed counts use those exact decisions across both catalogs. Time sums both batches without loading. Memory reports the larger buffer allocation.
+
+| File | Search | Retained | Missed | Pairs retained | Reading | Retained | Missed | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.39B | 0 | 0 | 47 | 0 | 29 | 27 | 6 | 7.2 | 3,251.2 |
+| Matched verb 2.39B | 0 | 0 | 47 | 0 | 27 | 25 | 8 | 9.0 | 3,251.2 |
+
+| Candidate | Reference | Test | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| Matched verb 2.39B | Preserve scales 2.39B | Search | 0 | 0 | 0 | 47 |
+| Matched verb 2.39B | Preserve scales 2.39B | Reading | 25 | 0 | 2 | 6 |
 
 ### Did complete teacher replies identify which layers to narrow?
 

@@ -372,6 +372,9 @@ def report():
     import capacity_live as live
     import channel_finish
     import slot_report
+    import verb_boundary
+    import verb_report
+    import verb_switch_report
 
     rows, transfer, tools = [], [], []
     for n in slots.SIZES:
@@ -448,6 +451,9 @@ def report():
         "",
         *tools,
         *channel_finish.report(),
+        *verb_boundary.report(),
+        *verb_report.report(),
+        *verb_switch_report.report(),
     ]
 
 

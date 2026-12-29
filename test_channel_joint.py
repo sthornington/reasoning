@@ -119,7 +119,8 @@ class ChannelInteractions(unittest.TestCase):
         trials = list(live.jobs("fresh", j.m.ALL))
         self.assertEqual(len(j.m.CONSENSUS), 6)
         self.assertEqual(len(j.m.VOTE), 6)
-        self.assertEqual(len(trials), 87)
+        self.assertEqual(len(j.m.VERBS), 6)
+        self.assertEqual(len(trials), 93)
         self.assertEqual(
             {trial.marker for trial in trials},
             {live.marker(key, "fresh") for key in j.m.ALL},

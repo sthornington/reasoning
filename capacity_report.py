@@ -34,6 +34,7 @@ import reconstruction_report as rec
 import record_return as returned
 import record_transfer as trans
 import slot_report
+import verb_rows
 from followups import row
 
 m, g = c.m, c.g
@@ -47,6 +48,15 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    **{
+        verb_rows.key(n, "matched"): (
+            vote.sources(n)[0],
+            verb_rows.key(n, "pooled"),
+            verb_rows.key(n, "reversed"),
+            c.z.t.INTACT,
+        )
+        for n in slots.SIZES
+    },
     **{
         vote.key(n, "high"): (
             *vote.sources(n),
@@ -1758,6 +1768,7 @@ def tools():
                     *m.SLOTS,
                     *m.CONSENSUS,
                     *m.VOTE,
+                    *m.VERBS,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1836,6 +1847,7 @@ def tools():
                     *m.SLOTS,
                     *m.CONSENSUS,
                     *m.VOTE,
+                    *m.VERBS,
                     *m.RECORD,
                     *m.RETURN,
                 ):

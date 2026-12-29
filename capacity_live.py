@@ -61,6 +61,10 @@ def config(k, task):
         import channel_phase
 
         info = channel_phase.checked()["files"][k]
+    elif k in m.VERBS:
+        import verb_rows
+
+        info = verb_rows.checked(int(k.split("-")[1]))["files"][k]
     elif k in m.VOTE:
         import channel_vote
 
@@ -303,6 +307,10 @@ def jobs(task, files=m.FILES):
             import channel_phase
 
             source = channel_phase.DONE
+        if k in m.VERBS:
+            import verb_rows
+
+            source = verb_rows.marker(int(k.split("-")[1]))
         if k in m.VOTE:
             import channel_vote
 

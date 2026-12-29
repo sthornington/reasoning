@@ -97,6 +97,15 @@ PHASE = {
         ("random", "random undo"),
     )
 }
+VERBS = {
+    f"verb-{n}-{method}": f"{label} {size}"
+    for n, size in ((24, "2.69B"), (19, "2.39B"))
+    for method, label in (
+        ("matched", "Matched verb"),
+        ("pooled", "Pooled verb"),
+        ("reversed", "Reversed verb"),
+    )
+}
 VOTE = {
     f"vote-{n}-{method}": f"{label} {size}"
     for n, size in ((24, "2.69B"), (19, "2.39B"))
@@ -167,6 +176,7 @@ ALL = {
     **SLOTS,
     **CONSENSUS,
     **VOTE,
+    **VERBS,
     **ROUTES,
     **FILES,
     **RAW,

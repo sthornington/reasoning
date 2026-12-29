@@ -334,6 +334,7 @@ def order_followups(early_layouts, trimmed):
     import rule_cross
     import rule_deliberation
     import rule_direct
+    import rule_duration
     import rule_end
     import rule_factor
     import rule_fit
@@ -387,6 +388,9 @@ def order_followups(early_layouts, trimmed):
     import transfer_exchange
     import transfer_trial
     import venue_trial
+    import verb_boundary
+    import verb_rows
+    import verb_switch
     import verdict_fit
     import verdict_language
     import verdict_map
@@ -1662,8 +1666,24 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_timed.job()
                                                     yield rule_confirm.job("teacher", 768)
                                                     yield rule_deliberation.job("Confirmation")
+                                                    for key in verb_boundary.BASES:
+                                                        yield verb_boundary.job(key)
+                                                    for n in channel_slots.SIZES:
+                                                        yield verb_rows.job(n)
+                                                        matched = [verb_rows.key(n, "matched")]
+                                                        yield from capacity_live.jobs("direct", matched)
+                                                        yield from capacity_starts.jobs(matched)
+                                                    yield rule_duration.job("Confirmation")
+                                                    for n in channel_slots.SIZES:
+                                                        yield verb_switch.job(n)
+                                                    for method in ("pooled", "reversed"):
+                                                        for n in channel_slots.SIZES:
+                                                            control = [verb_rows.key(n, method)]
+                                                            yield from capacity_live.jobs("direct", control)
+                                                            yield from capacity_starts.jobs(control)
                                                     yield rule_quartet.job("teacher", 768)
                                                     yield rule_deliberation.job("Fourth")
+                                                    yield rule_duration.job("Fourth")
                                                     yield rule_deliberation.job("Replication")
                                                     yield rule_deliberation.job("Development")
                                                     for name in rule_confirm.FILES[:-1]:
@@ -1715,6 +1735,7 @@ def order_followups(early_layouts, trimmed):
                                                         yield later[name]
                                                     for name in rule_quartet.FILES[:-1]:
                                                         yield rule_quartet.job(name, 768)
+                                                    yield from capacity_live.jobs("fresh", capacity_mix.VERBS)
                                                     yield from rule_structure.repeat()
                                                     for name in rule_switch.REFITS:
                                                         yield rule_structure.job(
