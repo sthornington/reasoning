@@ -2,7 +2,7 @@
 
 **The 1.62B model recovered the ability to finish replies but lost most of the teacher’s successes.** Removing ten blocks saved 29.1% of the file. On 1,020 short prompts, plain removal yielded no correct answers. Repairing one projection restored 200. The 2.39B student got 419 right. On two extended logic panels the smaller file kept only four of 111 teacher successes. It completed none of 192 searches.
 
-The 1.62B repair also lost all four pairs the 2.39B model solved in a [broader test of reasoning and games](INQUIRY.md#how-early-did-the-broader-reasoning-loss-appear). The effect of skipping a single block was fairly repeatable for tool requests and logic. The combined ranking was much less stable. [How well did the block rankings repeat?](INQUIRY.md#how-well-did-the-block-rankings-repeat)
+The 1.62B repair also lost all four pairs the 2.39B model solved in a [broader test of reasoning and games](INQUIRY.md#how-early-did-the-broader-reasoning-loss-appear). The effect of skipping a single block was fairly repeatable for tool requests and logic. The combined ranking was much less stable. [Did the rankings carry over to a wider model?](INQUIRY.md#does-the-ranking-carry-over-to-the-intact-student) · [How well did the block rankings repeat?](INQUIRY.md#how-well-did-the-block-rankings-repeat)
 
 [Could it still use tools?](INQUIRY.md#could-the-16-block-model-still-use-tools) · [Which answers survived?](INQUIRY.md#did-the-smaller-file-still-work) · [Did matching the rule change help?](INQUIRY.md#did-matching-the-rule-change-help) · [How did we remove ten blocks?](INQUIRY.md#what-happened-when-we-removed-ten-blocks) · [What did the average error miss?](INQUIRY.md#what-did-the-average-error-miss)
 
@@ -6533,7 +6533,7 @@ Project already missed 39 of the teacher’s 47 minimal search successes and 18 
 | Logic answer | 12 | 0.86 | 0.78 | 0.90 |
 | Equal weight per category | 22 | 0.64 | 0.15 | 0.79 |
 
-This is evidence for a repeatable sensitivity map on two narrow tasks in one model. A few general prompts can change the combined ranking substantially. We still need to test whether the same blocks matter on new tasks and in other models.
+This is evidence for a repeatable sensitivity map on two narrow tasks in one model. A few general prompts can change the combined ranking substantially. The [wider student comparison](INQUIRY.md#does-the-ranking-carry-over-to-the-intact-student) tests transfer between two related models. Transfer to new problems and unrelated model families remains open.
 
 We used these measurements to [rank 877 ways to remove ten blocks](reports/cognition.md#do-independent-bypass-tests-agree-on-which-blocks-to-remove) at the same file size. Each layout has seven gaps. On the second split, the layout predicted to cause the least disruption ranked 198th. The layout predicted to cause the most ranked 462nd. Their individual bypasses changed the top token 81 and 79 times respectively in 154 comparisons. Small changes in average divergence do not guarantee more correct decisions.
 
@@ -6553,3 +6553,22 @@ We exported both layouts with and without a learned correction to the projection
 | 1.62B ordinary repair | 0 | 0 | 48 | 0 |
 
 The [earlier intact reference](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) and [new runs](reports/cognition.md#which-decisions-survive-the-ten-block-cut) use the same panel and allowance of 768 tokens per question or game turn. A pair requires both answers correct. Project solved one ordering pair, two grid pairs and one evidence pair. The intact and Project files differ in several ways, so the difference between them cannot isolate an individual edit. This panel has been used in prior research and is now a development check.
+
+### Did the least disruptive layout work without repairs?
+
+**The first distributed cut still gave zero correct answers on 1,020 short prompts.** In the standalone test, 527 replies hit the limit, 449 were wrong and 44 began with the expected answer but continued writing. Removing ten consecutive blocks had also scored zero. Finding single blocks that disturbed the model less did not make it safe to remove ten at once.
+
+The first run failed a token agreement check for the optional adapter and was excluded. We [kept the batch size fixed](ACTIVATIONS.md#keep-short-replies-comparable-within-the-distributed-test) throughout the rerun. Every reply passed the check and exact replay. The [short answer table](reports/cognition.md#do-the-shorter-files-finish-their-replies) separates standalone results from the optional adapter.
+
+### Does the ranking carry over to the intact student?
+
+**Partly.** We repeated all 37 interventions on the 3.22B student that won eleven games. The [prediction](ACTIVATIONS.md#does-a-sensitivity-ranking-transfer-to-a-wider-student) was that blocks important for the first tool token and logic answers in Project would also tend to matter in the wider model. Both associations stayed positive when we compared only single blocks or only adjacent pairs. The general instruction ranking did poorly.
+
+| Selection model → check model | General | Tool | Logic | Combined |
+|---|---:|---:|---:|---:|
+| 2.39B → 2.39B | −0.09 | 0.89 | 0.86 | 0.64 |
+| 3.22B → 3.22B | −0.04 | 0.97 | 0.53 | 0.55 |
+| 2.39B → 3.22B | −0.13 | 0.56 | 0.61 | 0.36 |
+| 3.22B → 2.39B | 0.01 | 0.50 | 0.56 | 0.63 |
+
+The [full comparison](reports/cognition.md#do-the-same-blocks-matter-in-the-wider-student) uses different prompts on each side of every correlation. The same 22 selection prompts gave both models the same top choice out of 877 layouts. On the separate 22 check prompts, that layout fell to 198th in Project and 253rd in the wider model. The two students share architecture and training history. These data give us a way to identify sensitivity on particular tasks. They do not establish a general rule for removing weights or retaining reasoning.

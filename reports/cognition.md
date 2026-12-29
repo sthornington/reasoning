@@ -17537,12 +17537,42 @@ Spearman rank correlation between selection and check across the 37 individual w
 | most | select | 6, 7, 10, 11, 13, 16, 19, 21, 22, 24 | 877 | 8.9708 | 1.5461 | 1.0795 | 4.2306 | 77/154 |
 | most | check | 6, 7, 10, 11, 13, 16, 19, 21, 22, 24 | 462 | 6.6429 | 1.1774 | 1.1697 | 3.2371 | 79/154 |
 
-The four reloaded exports each occupy 1,001,504,864 bytes and have 1,623,297,024 parameters. Leastfit and Mostfit add seven corrections to the respective cuts. Each projection learns from the same 1,023 fitting positions in 44 prompts. The distributed fit uses GPU activations and the earlier single-gap fit uses CPU activations. Errors below divide the remaining error after quantization by the original size of the missing update. These are training errors. See the separate decision and search tables for behavior.
+The four reloaded exports each occupy 1,001,504,864 bytes and have 1,623,297,024 parameters. Leastfit and Mostfit add seven corrections to the respective cuts. Each projection learns from the same 1,023 fitting positions in 44 prompts. The distributed fit uses GPU activations and the earlier single-gap fit uses CPU activations. Errors below divide the remaining error after quantization by the original size of the missing update. These are training errors. The [short tests](ACTIVATIONS.md#keep-short-replies-comparable-within-the-distributed-test) of these four files use fixed batch sizes after a token agreement check failed in an early run. Compare short-test times only within this group. See the separate decision and search tables for behavior.
 
 | File | Best gap | Mean gap error | Worst gap |
 |---|---:|---:|---:|
 | leastfit | 0.0972 | 0.1150 | 0.1344 |
 | mostfit | 0.0921 | 0.1153 | 0.1283 |
+
+### Do the same blocks matter in the wider student?
+
+We [repeated the bypasses](ACTIVATIONS.md#does-a-sensitivity-ranking-transfer-to-a-wider-student) on the intact student from the game comparison. Both models have 26 blocks. They differ in feed-forward width and previous weight edits. We kept the prompt tokens, decision boundary and evaluation code the same. Each model passed the self substitution and exact replay checks on all 44 prompts.
+
+Spearman correlations compare the rank order of individual windows on the 22 selection prompts from the first file with the order on the other 22 prompts from the second file. Higher values mean greater agreement. The last column uses the equally weighted normalized score. Single restricts the comparison to 19 single blocks. Pair uses 18 adjacent pairs.
+
+| Selection | Check | Windows | General | Tool | Logic | Combined |
+|---|---|---|---:|---:|---:|---:|
+| 2.39B | 2.39B | All | -0.088 | 0.893 | 0.859 | 0.639 |
+| 2.39B | 2.39B | Single | -0.307 | 0.832 | 0.784 | 0.146 |
+| 2.39B | 2.39B | Pair | -0.199 | 0.781 | 0.897 | 0.792 |
+| 3.22B | 3.22B | All | -0.035 | 0.967 | 0.534 | 0.553 |
+| 3.22B | 3.22B | Single | -0.460 | 0.925 | 0.493 | -0.009 |
+| 3.22B | 3.22B | Pair | -0.253 | 0.963 | 0.362 | 0.498 |
+| 2.39B | 3.22B | All | -0.135 | 0.561 | 0.614 | 0.355 |
+| 2.39B | 3.22B | Single | -0.423 | 0.519 | 0.439 | -0.186 |
+| 2.39B | 3.22B | Pair | -0.257 | 0.243 | 0.618 | 0.195 |
+| 3.22B | 2.39B | All | 0.015 | 0.497 | 0.556 | 0.629 |
+| 3.22B | 2.39B | Single | -0.256 | 0.323 | 0.246 | -0.121 |
+| 3.22B | 2.39B | Pair | -0.224 | 0.253 | 0.631 | 0.785 |
+
+The two layouts selected in Project remain fixed. Rank 1 predicts the least change among 877 candidates. File sizes were matched only in Project. This diagnostic uses one bypass at a time and leaves the intact file unchanged.
+
+| File | Split | Least layout rank | Most layout rank |
+|---|---|---:|---:|
+| 2.39B | select | 1 | 877 |
+| 2.39B | check | 198 | 462 |
+| 3.22B | select | 1 | 806 |
+| 3.22B | check | 253 | 708 |
 
 ### Which decisions survive the ten-block cut?
 
@@ -17646,6 +17676,22 @@ Cut removes the blocks. Repack also requantizes the preceding down projection. R
 | swapped | conditional | Requests | 24 | 15 | 2 | 0 | 13 | – | – | – | – | – |
 | swapped | conditional | Other | 24 | 5 | 4 | 2 | 3 | – | – | – | – | – |
 | swapped | conditional | First two extended | 144 | 39 | 5 | 2 | 36 | 111 | 4 | 107 | 1 | 30 |
+| least | base | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| least | base | Extended | 216 | 33 | 0 | 0 | 33 | 170 | 0 | 170 | 0 | 27 |
+| least | base | logic | 48 | 22 | 0 | 0 | 22 | – | – | – | – | – |
+| least | base | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| least | base | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| least | base | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| least | base | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| least | base | First two extended | 144 | 18 | 0 | 0 | 18 | 111 | 0 | 111 | 0 | 15 |
+| least | conditional | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| least | conditional | Extended | 216 | 58 | 0 | 0 | 58 | 170 | 0 | 170 | 0 | 48 |
+| least | conditional | logic | 48 | 22 | 0 | 0 | 22 | – | – | – | – | – |
+| least | conditional | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| least | conditional | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| least | conditional | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| least | conditional | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| least | conditional | First two extended | 144 | 39 | 0 | 0 | 39 | 111 | 0 | 111 | 0 | 33 |
 | project | tools | Search A | 72 | 9 | 9 | 0 | 0 | 27 | 4 | 23 | 0 | 0 |
 | project | tools | Read A | 24 | 10 | 10 | 0 | 0 | 18 | 7 | 11 | 0 | 0 |
 | project | tools | Search B | 120 | 13 | 13 | 0 | 0 | 20 | 4 | 16 | 0 | 0 |
@@ -17758,6 +17804,8 @@ Each mode has 1,020 individual prompts with a 24-token answer limit. Extra count
 | paired | conditional | 256 | 755 | 1 | 8 | 947.59 | 768.00 | 268.03 | 48.27 |
 | swapped | base | 201 | 814 | 0 | 5 | 947.59 | 768.00 | 268.03 | 46.44 |
 | swapped | conditional | 231 | 784 | 0 | 5 | 947.59 | 768.00 | 268.03 | 46.44 |
+| least | base | 0 | 449 | 44 | 527 | 947.59 | 768.00 | 268.03 | 93.92 |
+| least | conditional | 0 | 419 | 44 | 557 | 947.59 | 768.00 | 268.03 | 93.92 |
 
 ### Did the change to the down projection improve complete answers?
 
@@ -17785,6 +17833,10 @@ The two earlier panels provide 144 instruction pairs from 24 groups of people. C
 | conditional | paired | repair | Teacher | 7 | 8 | 1 | 0 | 1 | 0 | 23 | 1.0000 |
 | conditional | paired | swapped | All | 5 | 12 | 7 | 0 | 5 | 0 | 19 | 0.0625 |
 | conditional | paired | swapped | Teacher | 4 | 8 | 4 | 0 | 3 | 0 | 21 | 0.2500 |
+| base | least | cut | All | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| base | least | cut | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| conditional | least | cut | All | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| conditional | least | cut | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
 
 ### Which stage of generation changed the decision?
 
