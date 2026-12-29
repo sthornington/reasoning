@@ -17164,6 +17164,7 @@ The [sixth panel](ACTIVATIONS.md#does-the-timing-effect-repeat-across-new-logic-
 | unprotected | 60 | 10 | 7 | 8 | 3 | 2 | – | – | – | – | – | 144 | 85.08 | 4,104.47 |
 | opposite | 53 | 6 | 10 | 2 | 1 | 6 | – | – | – | – | – | 144 | 83.92 | 4,104.47 |
 | first-matched | 67 | 10 | 0 | 12 | 5 | 0 | – | – | – | – | – | 144 | 84.58 | 4,104.47 |
+| first-protected | 65 | 9 | 1 | 12 | 6 | 1 | – | – | – | – | – | 144 | 83.12 | 4,104.47 |
 
 ### Which Sixth gains were already within reach?
 
@@ -17420,6 +17421,27 @@ Active counts individual prompts. Gains counts complete pairs gained over Base b
 | Verdict | 12 | 0 | – | – | – |
 | Requests | 24 | 0 | – | – | – |
 | Other | 24 | 0 | – | – | – |
+
+### Which teacher answers did the immediate adapter recover?
+
+Here the student answers immediately with 24 tokens after the extended instruction. The teacher may use 768 tokens. The comparison measures how much of the deliberating teacher’s performance appears in the shorter reply. The matched comparison is between student variants. First two combines Confirmation and Fourth. These two panels used disjoint groups and did not enter the block choice. They have been used for other experiments. Fifth influenced the choice of block and is shown separately.
+
+Gains and losses compare with Base on the same prompts. The last four columns measure changes on teacher successes. The two-sided permutation test exchanges the file labels within each group of six related pairs. These comparisons were chosen after seeing the results and have no multiple-testing adjustment.
+
+| Panel | Signal | Pairs | Solved | Gains | Losses | Teacher | Kept | Missed | Teacher gains | Teacher losses | Better | Worse | Tied | Grouped p |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Confirmation | base | 72 | 6 | 0 | 0 | 56 | 6 | 50 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Confirmation | adapter | 72 | 27 | 22 | 1 | 56 | 22 | 34 | 17 | 1 | 8 | 0 | 4 | 0.0078 |
+| Confirmation | conditional | 72 | 22 | 16 | 0 | 56 | 19 | 37 | 13 | 0 | 7 | 0 | 5 | 0.0156 |
+| Fourth | base | 72 | 12 | 0 | 0 | 55 | 9 | 46 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Fourth | adapter | 72 | 20 | 13 | 5 | 55 | 16 | 39 | 10 | 3 | 6 | 2 | 4 | 0.2422 |
+| Fourth | conditional | 72 | 17 | 9 | 4 | 55 | 14 | 41 | 7 | 2 | 3 | 1 | 8 | 0.5000 |
+| First two | base | 144 | 18 | 0 | 0 | 111 | 15 | 96 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| First two | adapter | 144 | 47 | 35 | 6 | 111 | 38 | 73 | 27 | 4 | 14 | 2 | 8 | 0.0035 |
+| First two | conditional | 144 | 39 | 25 | 4 | 111 | 33 | 78 | 20 | 2 | 10 | 1 | 13 | 0.0127 |
+| Fifth | base | 72 | 15 | 0 | 0 | 59 | 12 | 47 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Fifth | adapter | 72 | 24 | 16 | 7 | 59 | 20 | 39 | 15 | 7 | 6 | 2 | 4 | 0.2109 |
+| Fifth | conditional | 72 | 19 | 7 | 3 | 59 | 15 | 44 | 6 | 3 | 2 | 2 | 8 | 0.7500 |
 
 ### Which stage of generation changed the decision?
 

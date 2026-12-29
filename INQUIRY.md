@@ -2,7 +2,7 @@
 
 On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 of 72 pairs after work. With immediate answers the score rose from 12 to 25. The new method lost six earlier successes after work and seven in the immediate comparison. All puzzles use one logic generator.
 
-[What repeated with the local adapter?](INQUIRY.md#what-repeated-with-the-local-adapter) · [Which prediction failed?](INQUIRY.md#did-the-recovery-prediction-hold) · [Can we protect tool requests?](INQUIRY.md#when-should-the-adapter-stay-off)
+[What repeated with the local adapter?](INQUIRY.md#what-repeated-with-the-local-adapter) · [Which prediction failed?](INQUIRY.md#did-the-recovery-prediction-hold) · [Can we protect tool requests?](INQUIRY.md#when-should-the-adapter-stay-off) · [How much of the teacher survives?](INQUIRY.md#which-teacher-successes-survived-the-filter)
 
 The 2.39B student solved 27 of 72 logic pairs when we supplied a learned clue signal and restored the gate from before work. Its original score was six. The 120B teacher solved 59. The intervention kept 23 of those successes and lost two that Project had solved. It uses saved activations on a familiar panel.
 
@@ -6343,7 +6343,7 @@ At the original scale, the gain on teacher successes had a grouped p-value of 0.
 
 **No.** Five of six gains on the fifth panel came from pairs Project could solve immediately. We predicted that more than half of the gains would be recoveries again. On the [fresh sixth panel](reports/cognition.md#which-sixth-gains-were-already-within-reach), only one of the five new pairs met that definition. Protected and Project solved exactly the same seven pairs immediately under the extended instruction. The four other gains came on pairs the original model missed both immediately and after work.
 
-The timing result also differed from the permanent edit. Using Matched only on the first answer token after working with Project raised the total from seven to twelve, gaining five and losing none. Matched throughout gained three and lost three. Only three groups improved with the timed intervention. The other nine tied and the two-sided grouped p-value was 0.25.
+The timing result also differed from the permanent edit. Using Matched only on the first answer token after working with Project raised the total from seven to twelve, gaining five and losing none. Matched throughout gained three and lost three. Only three groups improved with timed Matched. The other nine tied and the two-sided grouped p-value was 0.25. Timed Protected also solved twelve, gaining six and losing one. Four groups improved and one worsened, again giving p = 0.25.
 
 ### What repeated with the local adapter?
 
@@ -6379,3 +6379,15 @@ The adapter stores 39,936 coefficients, one scale and 24 row indices. Total weig
 The [unfiltered intervention](reports/cognition.md#what-does-the-unfiltered-adapter-cost-on-other-questions) gained 51 extended pairs and lost 13. The conditional version retained 32 of those gains and cut the losses to seven. It acted on 225 of 432 extended questions, 59 of 432 brief questions, ten of the other logic questions and none of the remaining controls. It gave up the improvements on other decisions too. These are 24-token command tests. Whether the model can complete more searches or make better research decisions remains open.
 
 These are reused test panels. For a matched baseline we separated reading the prompt from processing the answer boundary in every condition. This alone changed correctness on three extended pairs and one brief pair relative to the previous combined prompt run. That changed the earlier baselines of 34 and 27 to 33 and 28.
+
+### Which teacher successes survived the filter?
+
+On two reused panels that did not enter the block choice, the adapter recovered 27 of the teacher’s successes and lost four. The filter recovered 20 and lost two. The 120B teacher could use 768 tokens. The 2.39B student answered immediately with the extended instruction and a 24-token limit. This measures how many teacher successes the shorter replies preserved. For the comparison between student variants, all three used the same limit.
+
+| Method | Solved /144 | Kept /111 teacher successes | Missed | Teacher gains | Teacher losses |
+|---|---:|---:|---:|---:|---:|
+| Project | 18 | 15 | 96 | 0 | 0 |
+| Always on | 47 | 38 | 73 | 27 | 4 |
+| Conditional | 39 | 33 | 78 | 20 | 2 |
+
+The [panel breakdown](reports/cognition.md#which-teacher-answers-did-the-immediate-adapter-recover) shows how uneven the gains were. With the filter, the student kept 19 of the teacher’s 56 successes on Confirmation, up from six. It kept 14 of 55 on Fourth, up from nine. Across 24 groups, eleven were unchanged, ten improved and one worsened. The two-sided grouped p-value was 0.0127. This is a retrospective comparison with multiple variants. The separate seventh-panel test remains the primary comparison.

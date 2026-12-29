@@ -152,3 +152,21 @@ class ConditionalTests(unittest.TestCase):
         with patch("rule_energy.checked", return_value=(2, 3)):
             rows = report.filter_report({"chosen": masks, "scores": scores})
         self.assertIn("| Extended | 432 | 216 | 0 | 0 | 216 |", rows)
+
+    def test_panel_indices_do_not_collide(self):
+        from unittest.mock import patch
+
+        import rule_stream_report as report
+
+        scores = {
+            k: {p + " extended": ["wrong"] * 144 for p in live.r.b.TEST}
+            for k in ("base", "adapter", "conditional")
+        }
+        for p in live.r.b.TEST:
+            scores["conditional"][p + " extended"][:2] = ["correct"] * 2
+        with patch.object(live.r.transfer, "reference", return_value={0, 1}):
+            rows = report.overlapping(scores)
+        self.assertIn(
+            "| First two | conditional | 144 | 2 | 2 | 0 | 4 | 2 | 2 | 2 | 0 | 2 | 0 | 22 | 0.5000 |",
+            rows,
+        )

@@ -203,6 +203,51 @@ def immediate():
     if not guard.DONE.exists():
         return []
     with live.r.trial.mix.source_snapshot():
-        return short_results(
-            *guard.checked(), energy.checked() if energy.DONE.exists() else None
-        )
+        conditional = energy.checked() if energy.DONE.exists() else None
+        result = short_results(*guard.checked(), conditional)
+        if conditional is not None:
+            result.extend(overlapping(conditional["scores"]))
+        return result
+
+
+def overlapping(scores):
+    panels = live.r.b.TEST
+    teacher = {p: live.r.transfer.reference(p, m, 768) for p, m in panels.items()}
+    rows = []
+    for name, keys in (
+        ("Confirmation", ("Confirmation",)),
+        ("Fourth", ("Fourth",)),
+        ("First two", ("Confirmation", "Fourth")),
+        ("Fifth", ("Fifth",)),
+    ):
+        if any(teacher[p] is None for p in keys):
+            continue
+        known = {(p, i) for p in keys for i in teacher[p]}
+        groups = [{(p, i) for i in g} for p in keys for g in family.families(panels[p])]
+        for k in ("base", "adapter", "conditional"):
+            successes = {
+                (p, i) for p in keys for i in base.PAIRS(scores[k][p + " extended"])
+            }
+            if k == "base":
+                initial = successes
+            values = base.comparison(initial, successes, known)
+            _, _, up, down, tie, pvalue = family.grouped(
+                groups, initial & known, successes & known
+            )
+            rows.append(
+                row(
+                    name, k, 72 * len(keys), *values[1:], up, down, tie, f"{pvalue:.4f}"
+                )
+            )
+    return [
+        "### Which teacher answers did the immediate adapter recover?",
+        "",
+        "Here the student answers immediately with 24 tokens after the extended instruction. The teacher may use 768 tokens. The comparison measures how much of the deliberating teacher’s performance appears in the shorter reply. The matched comparison is between student variants. First two combines Confirmation and Fourth. These two panels used disjoint groups and did not enter the block choice. They have been used for other experiments. Fifth influenced the choice of block and is shown separately.",
+        "",
+        "Gains and losses compare with Base on the same prompts. The last four columns measure changes on teacher successes. The two-sided permutation test exchanges the file labels within each group of six related pairs. These comparisons were chosen after seeing the results and have no multiple-testing adjustment.",
+        "",
+        "| Panel | Signal | Pairs | Solved | Gains | Losses | Teacher | Kept | Missed | Teacher gains | Teacher losses | Better | Worse | Tied | Grouped p |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
