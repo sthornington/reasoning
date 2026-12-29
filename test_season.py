@@ -116,3 +116,19 @@ class Transfer(unittest.TestCase):
         replay = deepcopy(data)
         replay["trials"]["00"]["first"]["rows"][0]["actions"][0][2] += 1
         self.assertRaises(ValueError, p.compare_actions, data, replay)
+
+    def test_thinking_teacher_keeps_same_cases_but_has_longer_budget(self):
+        import season_report as p
+
+        doc = self.solved()
+        doc["first"]["rows"][0]["actions"][0][2] = 768
+        with patch.object(t.b, "load", return_value=self.book):
+            self.assertRaises(ValueError, t.validate, "teacher", doc)
+            sol = t.validate("teacher-work", doc)["teacher"]
+        scores = {k: sol for k in t.s.MODES}
+        lines = p.source_rows(self.book, sol, {(24, "matched"): (scores, {})}, sol)
+        self.assertTrue(
+            any("Card then web | 48 | 48 | 48 | 48 | 48 | 48 | 0 |" in v for v in lines)
+        )
+        self.assertNotEqual(t.job("teacher-work").marker, t.job("teacher").marker)
+        self.assertEqual(list(campaign.plan()).count(t.job("teacher-work")), 1)

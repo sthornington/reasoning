@@ -14,6 +14,7 @@ g = s.c.g
 e = g.e
 LABELS = {"first": "Familiar", "second": "Reworded"}
 READY = b.ROOT / "verified.json"
+TEACHERS = {"teacher": "direct", "teacher-work": "deliberating"}
 
 
 def panel(book, label):
@@ -126,7 +127,7 @@ async def evaluate(engine, mode, *, label):
 
 
 def marker(role):
-    if role != "teacher":
+    if role not in TEACHERS:
         width, method = role.split("-")
         s.marker(int(width), method)
     return b.ROOT / (role + ".json")
@@ -137,21 +138,22 @@ def config(role):
     signature = seal()
     if read(READY) != {"seal": signature}:
         raise ValueError("Unverified sources")
-    if role == "teacher":
+    if role in TEACHERS:
         model = {"model": e.rev.fingerprint("teacher")}
     else:
         width, method = role.split("-")
         model = s.config(int(width), method)
-    return {"seal": signature, "model": model, "limit": 24, "version": 1}
+    limit = g.t.MODE[TEACHERS.get(role, "direct")]
+    return {"seal": signature, "model": model, "limit": limit, "version": 1}
 
 
-def scores(doc, book):
+def scores(doc, book, mode="direct"):
     if set(doc) != set(LABELS):
         raise ValueError("Missing wording")
     return {
         label: g.score(
             doc[label]["rows"],
-            "direct",
+            mode,
             cases=panel(book, label),
             directory=book,
             catalog=book.catalog,
@@ -162,8 +164,8 @@ def scores(doc, book):
 
 def validate(role, data):
     book = b.load()
-    if role == "teacher":
-        return {"teacher": scores(data, book)}
+    if role in TEACHERS:
+        return {"teacher": scores(data, book, TEACHERS[role])}
     if (
         not 10080 <= data["state"] <= 10400
         or set(data["trials"]) != set(s.MODES)
@@ -207,7 +209,9 @@ def save(role, cfg, data):
 
 
 async def teacher(engine, role, cfg):
-    data = {k: {"rows": await evaluate(engine, "direct", label=k)} for k in LABELS}
+    data = {
+        k: {"rows": await evaluate(engine, TEACHERS[role], label=k)} for k in LABELS
+    }
     save(role, cfg, data)
 
 
@@ -215,7 +219,7 @@ def run(role):
     if role == "prepare":
         return asyncio.run(prepare())
     cfg = config(role)
-    if role == "teacher":
+    if role in TEACHERS:
         from tool_names import run_session
 
         run_session(
@@ -234,7 +238,7 @@ def job(role):
     from campaign import Work
 
     py = (".local/research-tools/bin/python", "-u")
-    if role in ("prepare", "teacher"):
+    if role == "prepare" or role in TEACHERS:
         return Work(
             "season-" + role,
             READY if role == "prepare" else marker(role),

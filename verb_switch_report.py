@@ -13,10 +13,10 @@ def routes(doc, score):
     return [calls[1], *stages, calls[3]]
 
 
-def reference():
+def reference(mode="direct"):
     g = s.c.g
-    a, _ = g.t.checked("teacher", "direct", keep_reading=True)
-    b, _ = g.checked("teacher", "direct")
+    a, _ = g.t.checked("teacher", mode, keep_reading=True)
+    b, _ = g.checked("teacher", mode)
     return s.r.vote.slots.transfer.combined({"first": a, "second": b})
 
 
@@ -116,6 +116,7 @@ def report():
         *cost,
         "",
         *control_rows(teacher, reading),
+        *source_report(),
     ]
 
 
@@ -167,6 +168,95 @@ def control_rows(teacher, reading):
         "",
         "| Size | Control | Timing | Task | Replay /240 | Matched | Control | Both | Gained | Lost |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *records,
+        "",
+    ]
+
+
+def by_source(queries, direct, thinking, data, scores):
+    e = s.c.g.e
+    totals = {k: [0] * 8 for k in e.NEEDS}
+    seen = set()
+    for label, qs in queries.items():
+        for q, r in zip(qs, data[label]["rows"], strict=True):
+            uid = (label, q["name"], q["condition"], q["above"])
+            if uid in seen or q["uid"] != r["uid"]:
+                raise ValueError("Changed search cohort")
+            seen.add(uid)
+            needed = e.NEEDS[q["need"]]
+            first = r["actions"][0][:2]
+            hit = (
+                (first == [needed[0], e.keys(q)[needed[0]]])
+                if needed
+                else first[0] == "answer"
+            )
+            solved = uid in scores
+            if solved and not hit:
+                raise ValueError("Successful search lacks required opening")
+            values = (
+                1,
+                hit,
+                solved,
+                uid in direct,
+                solved and uid in direct,
+                uid in thinking,
+                solved and uid in thinking,
+                not solved and uid in thinking,
+            )
+            totals[q["need"]] = [
+                a + b for a, b in zip(totals[q["need"]], values, strict=True)
+            ]
+    if not (direct | thinking | scores) <= seen:
+        raise ValueError("Unmatched task")
+    return totals
+
+
+def source_report():
+    g = s.c.g
+    if not (
+        s.marker(24).exists()
+        and g.t.task.marker("teacher", "deliberating").exists()
+        and g.marker("teacher", "deliberating").exists()
+    ):
+        return []
+    panels = {"first": g.t.task.panel(), "second": g.panel()}
+    a, _, b = reference()
+    x, _, y = reference("deliberating")
+    records = []
+    names = {
+        "both": "Card then web",
+        "catalog": "Card only",
+        "web": "Web only",
+        "read": "Reading",
+    }
+    for n, label in ((24, "2.69B"), (19, "2.39B")):
+        for method in s.r.METHODS:
+            if not s.marker(n, method).exists():
+                continue
+            scores, data = s.checked(n, method)
+            for mode in ("00", "10") if method == "matched" else ("10",):
+                wins, _, reads = scores[mode]
+                counts = by_source(
+                    panels, a | b, x | y, data["trials"][mode], wins | reads
+                )
+                for need, name in names.items():
+                    records.append(
+                        row(
+                            label,
+                            "Original" if mode == "00" else method.capitalize(),
+                            name,
+                            *counts[need],
+                        )
+                    )
+    return [
+        "### Can the model choose the right source when it needs two lookups?",
+        "",
+        "These are the two earlier catalogs. The student has 24 tokens per turn in every row. The edits run on its opening turn only. Start requires the exact first lookup or a well-formed answer on readings. Solved requires the exact result after only the necessary calls in order. Card only means that the needed web record was supplied. Web only means that the needed card was supplied.",
+        "",
+        "Teacher columns show the same 120B model under direct and deliberating settings. Only the direct test matches the student budget. Kept counts successes shared with that teacher. Missed counts the deliberating teacher’s successes lost by the short student.",
+        "",
+        "| Size | Edit | Needs | Cases | Start | Solved | Teacher 24 | Kept | Teacher 768 | Kept | Missed |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *records,
         "",
     ]

@@ -96,7 +96,7 @@ def solve(hidden, changes):
     return dict(zip(METHODS, rows.split(2), strict=True))
 
 
-def activations(body, head, panel):
+def activations(body, head, panel, *, count=60):
     import torch
 
     (ids, (batch, col)), tokens, lengths = panel
@@ -111,7 +111,7 @@ def activations(body, head, panel):
     starts = starts.new_tensor([0, *starts[:-1].tolist()])
     labels = tokens[starts]
     if (
-        len(labels) != 60
+        len(labels) != count
         or labels[12:36].tolist() != [SELECT[0]] * 12 + [SELECT[1]] * 12
         or set(labels[:12].tolist()) != {57445, 14089}
         or not torch.isfinite(x).all()

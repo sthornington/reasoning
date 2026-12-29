@@ -756,15 +756,41 @@ The two schedules using the edit at the start generated identical opening replie
 
 **How repeatable is the gain?** Against Original the first-turn schedule gained thirteen searches and lost none. Seven gains were on teacher successes, covering six target months. The exploratory 95% interval for that net change was +3 to +12 teacher searches, resampling the twelve months. Six of those seven came from the second catalog. Both catalogs have informed earlier experiments. The 2.39B student failed all 192 searches with every schedule.
 
-We have queued the [same schedules with both control edits](ACTIVATIONS.md#does-the-first-turn-benefit-require-the-evidence-contrast) to check how much the choice of training target contributed. Each edited token appears once in all 528 opening prompts across the old and new tests. The [separate input and output tests](ACTIVATIONS.md#did-reading-the-tool-names-or-writing-them-change-the-decision) will check whether the gain depends on how the model reads the instructions or how it writes its reply.
+**Which skill improved?** The [source breakdown](reports/cognition.md#can-the-model-choose-the-right-source-when-it-needs-two-lookups) shows that 22 of 23 successes needed only the web. The original action records reproduced exactly across the three files. The [control edits](reports/cognition.md#does-the-evidence-contrast-matter-on-the-first-turn) suggest why the overall score can mislead us.
 
-**Will it work on new evidence?** Both catalogs used the same twelve target months. The [next test](ACTIVATIONS.md#will-the-two-row-edit-work-on-unseen-records) uses a different year of USGS observations, twelve new exhibits and new card assignments. We verified the tools and scorer with scripted correct actions on all 120 searches and 24 readings, then repeated the check under different wording. The two versions measure sensitivity to wording on the same decisions. Model scores are pending.
+| Opening at 2.69B | Card then web /96 | Card only /48 | Web only /48 | Total /192 | Kept from direct teacher /47 | Reading /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 0 | 0 | 10 | 10 | 9 | 28 |
+| Matched | 1 | 0 | 22 | 23 | 16 | 27 |
+| Averaged targets | 0 | 0 | 19 | 19 | 13 | 25 |
+| Reversed targets | 10 | 0 | 3 | 13 | 6 | 28 |
+| 120B at 24 tokens | 29 | 0 | 18 | 47 | 47 | 33 |
+| 120B at 768 tokens | 94 | 46 | 48 | 188 | 47 | 48 |
+
+Averaging the teaching targets retained four of the seven extra teacher searches. Reversing the targets helped two-step searches but lost all nine of the original student’s shared successes. The direct teacher itself failed every card-only task. With 768 tokens and a work field it solved 46 of 48. The matched student with short replies missed 165 of the longer teacher’s 188 search successes.
+
+Each edited token appears once in all 528 opening prompts across the old and new tests. The [separate input and output tests](ACTIVATIONS.md#did-reading-the-tool-names-or-writing-them-change-the-decision) check whether the gain depends on how the model reads the instructions or how it writes its reply. A [one-row correction](ACTIVATIONS.md#can-we-add-the-missing-two-lookup-case-without-breaking-simpler-decisions) will test the evidence combination missing from the earlier fit.
 
 The 2.69B student still missed 31 teacher searches and eight teacher readings. It lost one teacher reading that the original got right. In that case the original gave a valid verdict and the edited first turn produced a malformed reply. Every schedule that opened with the edit made this error. We have no evidence yet that the search gain carries over to new domains or preserves reasoning.
 
 **How large is the switchable model?** The 2.69B file and its patch together occupy 1,572,392,784 bytes. The 2.39B file and patch occupy 1,413,447,504 bytes. These numbers include a single 5,040-byte patch per model and exclude the runner, tokenizer and evidence services. We exported the alternate rows separately for all six edits. For each we reproduced the exact hash of the entire edited file by streaming only the original and those two rows. The original deployments stay intact. The extra bytes preserve both settings without another model in memory.
 
 The host structure holding both versions occupies 10,128 bytes. The 2.69B run used 3,632.05 MiB of CUDA buffers. Across both catalogs, generation took 19.86 seconds with the first-turn edit and 10.81 seconds with original weights. The edited run made more calls. Row checks and changes took 1.97 milliseconds in total. These single measurements exclude loading and MCP wait time.
+
+### Did the search gain transfer to new evidence?
+
+**Only for questions that needed a web lookup alone.** We froze the 2.69B edit before this [new test](ACTIVATIONS.md#will-the-two-row-edit-work-on-unseen-records). We used a different year of USGS observations, twelve new exhibits and new card assignments. Both wordings cover the same 120 searches and 24 readings, so they count as repeated measurements. The teacher and student each had 24 tokens per turn. The edit applied only during the first reply.
+
+| Wording | Search /120 | Teacher /120 | Teacher searches kept | Missed | Reading /24 | Teacher readings kept /18 |
+|---|---:|---:|---:|---:|---:|---:|
+| Familiar, original | 16 | 51 | 16 | 35 | 18 | 18 |
+| Familiar, edited | 22 | 51 | 19 | 32 | 18 | 18 |
+| Reworded, original | 7 | 59 | 6 | 53 | 14 | 14 |
+| Reworded, edited | 16 | 59 | 13 | 46 | 10 | 10 |
+
+The edit added six searches under familiar wording and nine under changed wording. It lost no searches. Of those gains, three and seven were on teacher successes. The [descriptive 95% intervals](reports/cognition.md#does-the-first-turn-gain-survive-a-new-year-of-evidence) for net teacher gains ran from zero to seven and from two to thirteen, resampling six pairs of months. Rewording exposed four lost readings, all malformed replies on tasks the teacher solved. The interval for that change ran from eight lost to one lost. The edit fails our preservation test.
+
+The [source breakdown](reports/cognition.md#does-the-edit-generalize-across-the-required-sources) localizes the failure. Under each wording the edited student solved none of 48 two-step searches and none of 24 card-only searches. With familiar wording it opened four card-only searches correctly, then asked for web evidence it already had in all four. The other wording produced no correct card-only openings. A web-only improvement leaves both problems open.
 
 ### Did optimizing channel interactions help at the same size?
 

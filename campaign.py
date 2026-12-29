@@ -393,6 +393,8 @@ def order_followups(early_layouts, trimmed):
     import venue_trial
     import verb_boundary
     import verb_factor
+    import verb_four
+    import verb_four_trial
     import verb_rows
     import verb_switch
     import verdict_fit
@@ -1694,13 +1696,17 @@ def order_followups(early_layouts, trimmed):
                                                     yield season_trial.job("24-matched")
                                                     yield season_trial.job("teacher")
                                                     yield verb_factor.job(24, "prior")
+                                                    yield verb_four.job()
                                                     for method in ("pooled", "reversed"):
                                                         yield season_trial.job("24-" + method)
                                                     yield verb_factor.job(24, "season")
                                                     yield rule_deliberation.job("Fourth")
+                                                    yield verb_four_trial.job("protected")
                                                     yield rule_duration.job("Fourth")
                                                     yield rule_brief.job("Fourth")
                                                     yield early_reply.job("Fourth")
+                                                    for method in ("plain", "opposite"):
+                                                        yield verb_four_trial.job(method)
                                                     for method in ("pooled", "reversed"):
                                                         yield verb_switch.job(19, method)
                                                     for method in ("matched", "pooled", "reversed"):
@@ -1709,6 +1715,7 @@ def order_followups(early_layouts, trimmed):
                                                         yield verb_factor.job(19, panel)
                                                     yield rule_deliberation.job("Replication")
                                                     yield rule_deliberation.job("Development")
+                                                    yield season_trial.job("teacher-work")
                                                     for name in rule_confirm.FILES[:-1]:
                                                         yield rule_confirm.job(name, 768)
                                                     yield from capacity_live.jobs(

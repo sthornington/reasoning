@@ -72,3 +72,28 @@ class SwitchTest(unittest.TestCase):
                 self.assertNotIn(
                     s.c.marker(s.r.key(n, "matched"), "direct"), control.requires
                 )
+
+    def test_wrong_first_source_is_never_a_completed_two_call_search(self):
+        import verb_switch_report as r
+
+        cases = {
+            "first": [
+                {
+                    "uid": "a",
+                    "name": "x",
+                    "month": "m",
+                    "condition": "other",
+                    "above": True,
+                    "need": "both",
+                }
+            ]
+        }
+        uid = {("first", "x", "other", True)}
+        doc = {"first": {"rows": [{"uid": "a", "actions": [["web", "m", 3]]}]}}
+        result = r.by_source(cases, set(), uid, doc, set())
+        self.assertEqual(result["both"], [1, 0, 0, 0, 0, 1, 0, 1])
+        self.assertRaises(ValueError, r.by_source, cases, set(), uid, doc, uid)
+        doc["first"]["rows"][0]["actions"][0] = ["facts", "x", 3]
+        self.assertEqual(
+            r.by_source(cases, set(), uid, doc, uid)["both"], [1, 1, 1, 0, 0, 1, 1, 0]
+        )

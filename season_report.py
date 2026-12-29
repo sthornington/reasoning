@@ -142,4 +142,63 @@ def report():
                 "",
             ]
         )
+    long = (
+        t.checked("teacher-work")[0]["teacher"]
+        if t.marker("teacher-work").exists()
+        else None
+    )
+    lines.extend(source_rows(t.b.load(), ref, records, long))
     return lines
+
+
+def source_rows(book, teacher, records, long=None):
+    values = []
+    for label, wording in t.LABELS.items():
+        cohorts = {k: set() for k in t.e.NEEDS}
+        for q in t.panel(book, label):
+            cohorts[q["need"]].add((q["name"], q["condition"], q["above"]))
+        for (n, method), (scores, _) in records.items():
+            for mode in ("00", "10") if method == "matched" else ("10",):
+                model = scores[mode][label]
+                for need, cases in cohorts.items():
+                    metric = "reading" if need == "read" else "minimal"
+                    solved = model[metric] & cases
+                    ref = teacher[label][metric] & cases
+                    later = ["–"] * 3
+                    if long is not None:
+                        worked = long[label][metric] & cases
+                        later = [
+                            len(worked),
+                            len(worked & solved),
+                            len(worked - solved),
+                        ]
+                    values.append(
+                        row(
+                            WIDTHS[n],
+                            wording,
+                            "Original" if mode == "00" else method.capitalize(),
+                            {
+                                "both": "Card then web",
+                                "catalog": "Card only",
+                                "web": "Web only",
+                                "read": "Reading",
+                            }[need],
+                            len(cases),
+                            len(solved),
+                            len(ref),
+                            len(ref & solved),
+                            *later,
+                        )
+                    )
+    if not values:
+        return []
+    return [
+        "### Does the edit generalize across the required sources?",
+        "",
+        "The same student has 24 tokens per turn here. All edits are applied only on the first turn. Each wording covers 48 searches requiring two calls, 24 requiring just a card, 48 requiring only the web and 24 readings. Kept counts shared successes. Only Teacher 24 matches the student budget. The teacher with time to work is a separate reference. Dashes mean the comparison is pending.",
+        "",
+        "| Size | Wording | Edit | Needs | Cases | Solved | Teacher 24 | Kept | Teacher 768 | Kept | Missed |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *values,
+        "",
+    ]

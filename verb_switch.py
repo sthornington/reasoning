@@ -248,6 +248,16 @@ def execute(cfg, file, panels=None):
 def run_worker(cfg, file, executable, engine, experiment):
     n, method = cfg["width"], cfg.get("control", "matched")
     patch = payload(cfg)
+    data = run_packet(cfg, file, executable, engine, experiment, patch)
+    if config(n, method) != cfg or payload(cfg) != patch:
+        raise ValueError("Changed model or control")
+    return data
+
+
+def run_packet(cfg, file, executable, engine, experiment, patch):
+    n, method = cfg["width"], cfg.get("control", "matched")
+    if len(patch) != 4 * STRIDE:
+        raise ValueError("Incomplete row packet")
     log = file.with_suffix(".log")
     with (
         log.open("wb") as fp,
@@ -268,8 +278,6 @@ def run_worker(cfg, file, executable, engine, experiment):
         finally:
             if worker.poll() is None:
                 worker.kill()
-    if config(n, method) != cfg or payload(cfg) != patch:
-        raise ValueError("Changed model or control")
     return {
         "trials": trials,
         "state": model.state,

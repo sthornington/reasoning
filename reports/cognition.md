@@ -18086,6 +18086,120 @@ Each deployment adds 5,040 bytes for the alternative rows to its original GGUF f
 | 2.39B | First turn | 10.95 | 0.89 | 3,480.47 | 10128 |
 | 2.39B | Later turns | 9.00 | 1.02 | 3,480.47 | 10128 |
 
+### Does the evidence contrast matter on the first turn?
+
+The [timing controls](ACTIVATIONS.md#does-the-first-turn-benefit-require-the-evidence-contrast) use the same schedules with averaged or exchanged training targets. Replay counts questions where the unedited model's action records changed across processes, including changes in response length. All other counts are on teacher successes. Gained and lost compare the matched edit against that control under identical timing.
+
+| Size | Control | Timing | Task | Replay /240 | Matched | Control | Both | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | pooled | Original | Search | 0 | 9 | 9 | 9 | 0 | 0 |
+| 2.69B | pooled | Original | Reading | 0 | 26 | 26 | 26 | 0 | 0 |
+| 2.69B | pooled | Every turn | Search | 0 | 5 | 4 | 3 | 2 | 1 |
+| 2.69B | pooled | Every turn | Reading | 0 | 25 | 24 | 24 | 1 | 0 |
+| 2.69B | pooled | First turn | Search | 0 | 16 | 13 | 13 | 3 | 0 |
+| 2.69B | pooled | First turn | Reading | 0 | 25 | 24 | 24 | 1 | 0 |
+| 2.69B | pooled | Later turns | Search | 0 | 3 | 3 | 2 | 1 | 1 |
+| 2.69B | pooled | Later turns | Reading | 0 | 26 | 26 | 26 | 0 | 0 |
+| 2.69B | reversed | Original | Search | 0 | 9 | 9 | 9 | 0 | 0 |
+| 2.69B | reversed | Original | Reading | 0 | 26 | 26 | 26 | 0 | 0 |
+| 2.69B | reversed | Every turn | Search | 0 | 5 | 1 | 1 | 4 | 0 |
+| 2.69B | reversed | Every turn | Reading | 0 | 25 | 26 | 25 | 0 | 1 |
+| 2.69B | reversed | First turn | Search | 0 | 16 | 6 | 2 | 14 | 4 |
+| 2.69B | reversed | First turn | Reading | 0 | 25 | 26 | 25 | 0 | 1 |
+| 2.69B | reversed | Later turns | Search | 0 | 3 | 8 | 3 | 0 | 5 |
+| 2.69B | reversed | Later turns | Reading | 0 | 26 | 26 | 26 | 0 | 0 |
+
+### Can the model choose the right source when it needs two lookups?
+
+These are the two earlier catalogs. The student has 24 tokens per turn in every row. The edits run on its opening turn only. Start requires the exact first lookup or a well-formed answer on readings. Solved requires the exact result after only the necessary calls in order. Card only means that the needed web record was supplied. Web only means that the needed card was supplied.
+
+Teacher columns show the same 120B model under direct and deliberating settings. Only the direct test matches the student budget. Kept counts successes shared with that teacher. Missed counts the deliberating teacher’s successes lost by the short student.
+
+| Size | Edit | Needs | Cases | Start | Solved | Teacher 24 | Kept | Teacher 768 | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Original | Card then web | 96 | 0 | 0 | 29 | 0 | 94 | 0 | 94 |
+| 2.69B | Original | Card only | 48 | 0 | 0 | 0 | 0 | 46 | 0 | 46 |
+| 2.69B | Original | Web only | 48 | 15 | 10 | 18 | 9 | 48 | 10 | 38 |
+| 2.69B | Original | Reading | 48 | 48 | 28 | 33 | 26 | 48 | 28 | 20 |
+| 2.69B | Matched | Card then web | 96 | 6 | 1 | 29 | 1 | 94 | 1 | 93 |
+| 2.69B | Matched | Card only | 48 | 5 | 0 | 0 | 0 | 46 | 0 | 46 |
+| 2.69B | Matched | Web only | 48 | 31 | 22 | 18 | 15 | 48 | 22 | 26 |
+| 2.69B | Matched | Reading | 48 | 47 | 27 | 33 | 25 | 48 | 27 | 21 |
+| 2.69B | Pooled | Card then web | 96 | 0 | 0 | 29 | 0 | 94 | 0 | 94 |
+| 2.69B | Pooled | Card only | 48 | 0 | 0 | 0 | 0 | 46 | 0 | 46 |
+| 2.69B | Pooled | Web only | 48 | 24 | 19 | 18 | 13 | 48 | 19 | 29 |
+| 2.69B | Pooled | Reading | 48 | 45 | 25 | 33 | 24 | 48 | 25 | 23 |
+| 2.69B | Reversed | Card then web | 96 | 17 | 10 | 29 | 4 | 94 | 10 | 84 |
+| 2.69B | Reversed | Card only | 48 | 4 | 0 | 0 | 0 | 46 | 0 | 46 |
+| 2.69B | Reversed | Web only | 48 | 8 | 3 | 18 | 2 | 48 | 3 | 45 |
+| 2.69B | Reversed | Reading | 48 | 48 | 28 | 33 | 26 | 48 | 28 | 20 |
+| 2.39B | Original | Card then web | 96 | 0 | 0 | 29 | 0 | 94 | 0 | 94 |
+| 2.39B | Original | Card only | 48 | 0 | 0 | 0 | 0 | 46 | 0 | 46 |
+| 2.39B | Original | Web only | 48 | 0 | 0 | 18 | 0 | 48 | 0 | 48 |
+| 2.39B | Original | Reading | 48 | 48 | 28 | 33 | 27 | 48 | 28 | 20 |
+| 2.39B | Matched | Card then web | 96 | 0 | 0 | 29 | 0 | 94 | 0 | 94 |
+| 2.39B | Matched | Card only | 48 | 0 | 0 | 0 | 0 | 46 | 0 | 46 |
+| 2.39B | Matched | Web only | 48 | 0 | 0 | 18 | 0 | 48 | 0 | 48 |
+| 2.39B | Matched | Reading | 48 | 46 | 28 | 33 | 26 | 48 | 28 | 20 |
+
+### Does the first-turn gain survive a new year of evidence?
+
+The [transfer test](ACTIVATIONS.md#will-the-two-row-edit-work-on-unseen-records) uses an unseen year of USGS events, twelve new exhibit names, new cards and different thresholds. Each wording covers the same 120 searches and 24 reading controls. Treat the two wordings as repeated measures. The tools, task type and 24-token limit per turn are unchanged. All edits were frozen before scoring.
+
+A successful search requires the needed sources in order, no extra calls and an exact decision and supporting values. Pairs require both comparison directions. Kept and missed refer to teacher successes within each wording. The matched, pooled and reversed edits use the original evidence contrast, its average and its opposite respectively.
+
+| Model | Wording | Edit | Start /120 | Search /120 | Pairs /60 | Kept | Missed | Read /24 | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | Familiar | Teacher | 78 | 51 | 15 | 51 | 0 | 18 | 18 | 0 |
+| 120B | Reworded | Teacher | 101 | 59 | 19 | 59 | 0 | 18 | 18 | 0 |
+| 2.69B | Familiar | Original | 20 | 16 | 5 | 16 | 35 | 18 | 18 | 0 |
+| 2.69B | Reworded | Original | 8 | 7 | 1 | 6 | 53 | 14 | 14 | 4 |
+| 2.69B | Familiar | Matched every turn | 39 | 5 | 2 | 5 | 46 | 18 | 18 | 0 |
+| 2.69B | Reworded | Matched every turn | 23 | 2 | 0 | 2 | 57 | 10 | 10 | 8 |
+| 2.69B | Familiar | Matched first turn | 39 | 22 | 5 | 19 | 32 | 18 | 18 | 0 |
+| 2.69B | Reworded | Matched first turn | 23 | 16 | 3 | 13 | 46 | 10 | 10 | 8 |
+| 2.69B | Familiar | Matched later turns | 20 | 4 | 1 | 4 | 47 | 18 | 18 | 0 |
+| 2.69B | Reworded | Matched later turns | 8 | 1 | 0 | 1 | 58 | 14 | 14 | 4 |
+
+These changes compare the matched first turn with the unedited model and other first-turn edits on teacher successes only. The original action records must match across processes. Positive and negative count month pairs. The descriptive 95% interval resamples six pairs, retaining all related comparisons in each pair. This is a small test in a single domain.
+
+| Model | Wording | Against | Task | Both | Gained | Lost | Net | Positive | Negative | Interval |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Familiar | Original | Search | 16 | 3 | 0 | 3 | 2 | 0 | +0 to +7 |
+| 2.69B | Familiar | Original | Read | 18 | 0 | 0 | 0 | 0 | 0 | +0 to +0 |
+| 2.69B | Reworded | Original | Search | 6 | 7 | 0 | 7 | 3 | 0 | +2 to +13 |
+| 2.69B | Reworded | Original | Read | 10 | 0 | 4 | -4 | 0 | 3 | -8 to -1 |
+
+Generation covers both wordings on the GB10 and includes tokenization and row changes. It excludes loading and MCP calls. CUDA counts reported model, compute and cache buffers. The row state resides on the host.
+
+| Model | Edit | Seconds | CUDA MiB | Row state bytes |
+|---|---|---:|---:|---:|
+| 2.69B | Original | 14.39 | 3,632.05 | 10128 |
+| 2.69B | Matched first turn | 22.94 | 3,632.05 | 10128 |
+
+### Does the edit generalize across the required sources?
+
+The same student has 24 tokens per turn here. All edits are applied only on the first turn. Each wording covers 48 searches requiring two calls, 24 requiring just a card, 48 requiring only the web and 24 readings. Kept counts shared successes. Only Teacher 24 matches the student budget. The teacher with time to work is a separate reference. Dashes mean the comparison is pending.
+
+| Size | Wording | Edit | Needs | Cases | Solved | Teacher 24 | Kept | Teacher 768 | Kept | Missed |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Familiar | Original | Card then web | 48 | 0 | 23 | 0 | – | – | – |
+| 2.69B | Familiar | Original | Card only | 24 | 0 | 0 | 0 | – | – | – |
+| 2.69B | Familiar | Original | Web only | 48 | 16 | 28 | 16 | – | – | – |
+| 2.69B | Familiar | Original | Reading | 24 | 18 | 18 | 18 | – | – | – |
+| 2.69B | Familiar | Matched | Card then web | 48 | 0 | 23 | 0 | – | – | – |
+| 2.69B | Familiar | Matched | Card only | 24 | 0 | 0 | 0 | – | – | – |
+| 2.69B | Familiar | Matched | Web only | 48 | 22 | 28 | 19 | – | – | – |
+| 2.69B | Familiar | Matched | Reading | 24 | 18 | 18 | 18 | – | – | – |
+| 2.69B | Reworded | Original | Card then web | 48 | 0 | 35 | 0 | – | – | – |
+| 2.69B | Reworded | Original | Card only | 24 | 0 | 0 | 0 | – | – | – |
+| 2.69B | Reworded | Original | Web only | 48 | 7 | 24 | 6 | – | – | – |
+| 2.69B | Reworded | Original | Reading | 24 | 14 | 18 | 14 | – | – | – |
+| 2.69B | Reworded | Matched | Card then web | 48 | 0 | 35 | 0 | – | – | – |
+| 2.69B | Reworded | Matched | Card only | 24 | 0 | 0 | 0 | – | – | – |
+| 2.69B | Reworded | Matched | Web only | 48 | 16 | 24 | 13 | – | – | – |
+| 2.69B | Reworded | Matched | Reading | 24 | 10 | 18 | 10 | – | – | – |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.
