@@ -7853,6 +7853,27 @@ On the reused reasoning panel, the high copy with cuts solved 13 of 48 unaided p
 
 The [next ranking](ACTIVATIONS.md#can-a-direct-test-of-complete-decisions-rank-the-same-groups-better) measures broken products and tool actions before choosing groups. It uses the original 1.60 GB student and edits one layer.
 
+### Did ranking by broken answers help on separate examples?
+
+We tried to [choose the groups by the failures they cause](ACTIVATIONS.md#can-a-direct-test-of-complete-decisions-rank-the-same-groups-better). For each of 32 groups at layer 23, we removed it if present or added it if absent. We scored complete products and tool actions. For these internal tests the model saw the correct prefix before each next token. A single wrong prediction, including a missed stop, failed the response.
+
+On the selection sample, removing any one of six retained groups cost no successes. The same held for adding any one of five missing groups. We tested six exchanges and froze the choice after that sample. The chosen exchange removed groups 4, 8 and 18 and restored groups 26, 29 and 30. Reloading the files reproduced all the internal scores. Restoring the starting model also restored its predictions.
+
+| Check sample | Correct products /32 | Products gained | Products lost | Correct actions /32 | Actions gained | Actions lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Shield | 18 | 0 | 0 | 17 | 0 | 0 |
+| Earlier exchange from activation swaps | 18 | 2 | 2 | 16 | 0 | 1 |
+| First triples from individual ranking | 17 | 1 | 2 | 17 | 0 | 0 |
+| Selected joint exchange | 19 | 2 | 1 | 17 | 0 | 0 |
+| Earlier deletion alone | 17 | 2 | 3 | 16 | 0 | 1 |
+| New deletion alone | 17 | 0 | 1 | 17 | 0 | 0 |
+
+The selected exchange lost one of 35 previous successes on the second sample. The earlier exchange lost three. For deletion alone the corresponding counts were one and four. The [individual and combined interventions](reports/cognition.md#how-well-does-ranking-whole-decisions-predict-damage) show a small advantage for checking whole answers on this layer. These tool actions use known histories from training. They cannot establish that the model will find the right evidence by itself.
+
+We then asked each file to produce answers from the question alone. Both new copies passed 13 of 32 multiplication pairs under both wordings, against twelve for Shield and 32 for the teacher. At unchanged size, the exchange gained three and lost two. At 1,599,296,224 bytes, deletion alone gained two and lost one. Both copies got 77 of 128 individual products right, down from 79 for Shield. The apparent one-pair gain depends on which answers succeeded together. These operands were already used to evaluate earlier edits.
+
+The equal-size exchange passed [53 of 192 searches](reports/cognition.md#did-ranking-complete-responses-preserve-independent-decisions). It gained three and lost four against Shield. Among the 47 searches the short-budget teacher solved, it kept all 18 Shield had passed and gained two. Reading held at 27 of 48 with one success changing each way. Four losses outside the teacher's successful set still matter. We need the corresponding search results for the earlier exchange to compare the rankings at fixed size. This file saves no bytes.
+
 ### Why did an irrelevant measurement help?
 
 A local database card identifies which month to look up. When both the card and the measurement were missing, Free, Shield and Shuffle all went straight to the web on all 48 searches. Giving Shield a measurement from the wrong month restored 45 correct database requests and 27 complete searches. The question, other cards and required actions stayed fixed. With the correct card already present, adding an irrelevant measurement instead reduced correct first requests from 22 to eight out of 24.

@@ -22928,6 +22928,79 @@ The deployment engine must finish all four products in each pair across two phra
 | lose-low | shield | 13 | 15 | 1 | 3 |
 | trim-only | shield | 14 | 15 | 0 | 1 |
 
+### How well does ranking whole decisions predict damage?
+
+The [layer 23 study](ACTIVATIONS.md#can-a-direct-test-of-complete-decisions-rank-the-same-groups-better) changes groups throughout each forward pass. Each sample contains 32 products and 32 tool actions. A correct decision requires the top prediction to match every token through stop given the preceding correct text. These training diagnostics do not measure independent interactions. Gains and losses refer to Shield on that sample. Loss is mean cross entropy in nats per token, averaged equally over responses.
+
+The first sample chose r0-a1 from six exchanges. The r and a indices identify consecutive triples of removals and additions, with zero the best triple under individual ranking. Trim removes only the top removal triple. Swap and prior-trim use the earlier single-position ranking. Check uses a separate sample and leaves the choice fixed.
+
+| Sample | Plan | Remove | Restore | Products | Gains | Losses | Loss | Tools | Gains | Losses | Loss |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| selection | Shield | None | None | 15 | 0 | 0 | 0.5476 | 13 | 0 | 0 | 0.2569 |
+| selection | r0-a0 | 4, 8, 18 | 25, 27, 28 | 17 | 2 | 0 | 0.4471 | 13 | 0 | 0 | 0.2458 |
+| selection | r0-a1 | 4, 8, 18 | 26, 29, 30 | 17 | 2 | 0 | 0.4771 | 14 | 1 | 0 | 0.2570 |
+| selection | r1-a0 | 5, 15, 19 | 25, 27, 28 | 18 | 3 | 0 | 0.4970 | 13 | 0 | 0 | 0.2380 |
+| selection | r1-a1 | 5, 15, 19 | 26, 29, 30 | 16 | 3 | 2 | 0.5381 | 14 | 1 | 0 | 0.2490 |
+| selection | r2-a0 | 11, 12, 20 | 25, 27, 28 | 19 | 4 | 0 | 0.4406 | 12 | 0 | 1 | 0.2481 |
+| selection | r2-a1 | 11, 12, 20 | 26, 29, 30 | 17 | 4 | 2 | 0.4839 | 12 | 0 | 1 | 0.2589 |
+| selection | trim | 4, 8, 18 | None | 16 | 1 | 0 | 0.5521 | 13 | 0 | 0 | 0.2502 |
+| selection | swap | 11, 15, 21 | 25, 26, 27 | 19 | 4 | 0 | 0.5158 | 13 | 0 | 0 | 0.2585 |
+| selection | prior-trim | 11, 15, 21 | None | 15 | 1 | 1 | 0.5971 | 13 | 0 | 0 | 0.2581 |
+| check | Shield | None | None | 18 | 0 | 0 | 0.4556 | 17 | 0 | 0 | 0.1818 |
+| check | r0-a0 | 4, 8, 18 | 25, 27, 28 | 17 | 1 | 2 | 0.5046 | 17 | 0 | 0 | 0.1752 |
+| check | r0-a1 | 4, 8, 18 | 26, 29, 30 | 19 | 2 | 1 | 0.4718 | 17 | 0 | 0 | 0.1786 |
+| check | r1-a0 | 5, 15, 19 | 25, 27, 28 | 17 | 0 | 1 | 0.5225 | 17 | 1 | 1 | 0.1731 |
+| check | r1-a1 | 5, 15, 19 | 26, 29, 30 | 18 | 1 | 1 | 0.4593 | 17 | 1 | 1 | 0.1768 |
+| check | r2-a0 | 11, 12, 20 | 25, 27, 28 | 13 | 1 | 6 | 0.6664 | 15 | 0 | 2 | 0.1820 |
+| check | r2-a1 | 11, 12, 20 | 26, 29, 30 | 15 | 1 | 4 | 0.5748 | 14 | 0 | 3 | 0.1884 |
+| check | trim | 4, 8, 18 | None | 17 | 0 | 1 | 0.5037 | 17 | 0 | 0 | 0.1774 |
+| check | swap | 11, 15, 21 | 25, 26, 27 | 18 | 2 | 2 | 0.4777 | 16 | 0 | 1 | 0.1851 |
+| check | prior-trim | 11, 15, 21 | None | 17 | 2 | 3 | 0.4847 | 16 | 0 | 1 | 0.1864 |
+
+Reloading each packed file and its adapter reproduced the selected predictions on both samples. Width counts intermediate channels at layer 23. Parameters and bytes include the adapter.
+
+| File | Plan | Width | Parameters | Bytes |
+|---|---|---:|---:|---:|
+| choice-joint | r0-a1 | 6144 | 2,708,241,408 | 1,603,062,368 |
+| choice-trim | trim | 5376 | 2,701,114,368 | 1,599,296,224 |
+
+The individual interventions below use only the selection sample. Group indices refer to the original packed order. Each group contains 256 channels.
+
+| Group | Intervention | Products | Gains | Losses | Loss | Tools | Gains | Losses | Loss |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | Remove | 15 | 3 | 3 | 0.6632 | 13 | 1 | 1 | 0.2483 |
+| 1 | Remove | 14 | 0 | 1 | 0.5364 | 12 | 0 | 1 | 0.2518 |
+| 2 | Remove | 16 | 2 | 1 | 0.5677 | 11 | 0 | 2 | 0.2751 |
+| 3 | Remove | 15 | 0 | 0 | 0.5576 | 13 | 1 | 1 | 0.2367 |
+| 4 | Remove | 16 | 1 | 0 | 0.5528 | 13 | 0 | 0 | 0.2623 |
+| 5 | Remove | 15 | 0 | 0 | 0.5258 | 13 | 0 | 0 | 0.2488 |
+| 6 | Remove | 16 | 2 | 1 | 0.5477 | 12 | 0 | 1 | 0.2617 |
+| 7 | Remove | 15 | 1 | 1 | 0.5730 | 12 | 0 | 1 | 0.2419 |
+| 8 | Remove | 17 | 2 | 0 | 0.6046 | 14 | 1 | 0 | 0.2430 |
+| 9 | Remove | 16 | 2 | 1 | 0.5980 | 12 | 0 | 1 | 0.2578 |
+| 10 | Remove | 17 | 2 | 0 | 0.5554 | 12 | 0 | 1 | 0.2656 |
+| 11 | Remove | 16 | 2 | 1 | 0.5163 | 13 | 0 | 0 | 0.2587 |
+| 12 | Remove | 17 | 2 | 0 | 0.4852 | 12 | 0 | 1 | 0.2653 |
+| 13 | Remove | 14 | 1 | 2 | 0.6256 | 13 | 0 | 0 | 0.2534 |
+| 14 | Remove | 13 | 0 | 2 | 0.5716 | 13 | 0 | 0 | 0.2486 |
+| 15 | Remove | 15 | 0 | 0 | 0.5900 | 13 | 0 | 0 | 0.2534 |
+| 16 | Remove | 14 | 0 | 1 | 0.5777 | 13 | 0 | 0 | 0.2597 |
+| 17 | Remove | 14 | 1 | 2 | 0.6913 | 13 | 0 | 0 | 0.2656 |
+| 18 | Remove | 16 | 1 | 0 | 0.5117 | 13 | 0 | 0 | 0.2573 |
+| 19 | Remove | 16 | 1 | 0 | 0.5639 | 13 | 0 | 0 | 0.2562 |
+| 20 | Remove | 17 | 3 | 1 | 0.6009 | 13 | 0 | 0 | 0.2456 |
+| 21 | Remove | 15 | 1 | 1 | 0.5871 | 12 | 0 | 1 | 0.2622 |
+| 22 | Remove | 12 | 0 | 3 | 0.6735 | 13 | 0 | 0 | 0.2623 |
+| 23 | Restore | 14 | 1 | 2 | 0.5543 | 13 | 0 | 0 | 0.2560 |
+| 24 | Remove | 15 | 1 | 1 | 0.5837 | 13 | 0 | 0 | 0.2601 |
+| 25 | Restore | 16 | 1 | 0 | 0.5092 | 13 | 0 | 0 | 0.2544 |
+| 26 | Restore | 15 | 0 | 0 | 0.5288 | 13 | 0 | 0 | 0.2554 |
+| 27 | Restore | 16 | 1 | 0 | 0.5104 | 13 | 0 | 0 | 0.2602 |
+| 28 | Restore | 17 | 2 | 0 | 0.5284 | 14 | 1 | 0 | 0.2501 |
+| 29 | Restore | 15 | 0 | 0 | 0.5311 | 13 | 0 | 0 | 0.2620 |
+| 30 | Restore | 16 | 2 | 1 | 0.5146 | 13 | 0 | 0 | 0.2603 |
+| 31 | Restore | 14 | 0 | 1 | 0.5364 | 13 | 0 | 0 | 0.2602 |
+
 ### Can the model multiply without a supplied digit?
 
 The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a-supplied-digit) gives only the question. Replay reuses the checked products. New uses disjoint factor pairs and Wording repeats the new set with a paraphrase. Both wordings requires all four answers per pair. Direct allows 24 tokens with model-specific answer formatting. The 120B teacher also has a 768-token deliberating run. Kept, missed and added refer to each teacher setting separately.
@@ -23046,6 +23119,20 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | trim-only | direct | wording | 64 | 40 | 40 | 24 | 0 | 40 | 24 | 0 |
 | trim-only | direct | wording pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
 | trim-only | direct | both wordings | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| choice-joint | direct | replay | 64 | 42 | 42 | 22 | 0 | 42 | 22 | 0 |
+| choice-joint | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| choice-joint | direct | new | 64 | 38 | 38 | 26 | 0 | 38 | 26 | 0 |
+| choice-joint | direct | new pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| choice-joint | direct | wording | 64 | 39 | 39 | 25 | 0 | 39 | 25 | 0 |
+| choice-joint | direct | wording pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| choice-joint | direct | both wordings | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| choice-trim | direct | replay | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| choice-trim | direct | replay pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| choice-trim | direct | new | 64 | 39 | 39 | 25 | 0 | 39 | 25 | 0 |
+| choice-trim | direct | new pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| choice-trim | direct | wording | 64 | 38 | 38 | 26 | 0 | 38 | 26 | 0 |
+| choice-trim | direct | wording pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| choice-trim | direct | both wordings | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -23184,6 +23271,41 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | trim-only | shield | wording | 3 | 2 | 37 |
 | trim-only | shield | wording pairs | 2 | 1 | 13 |
 | trim-only | shield | both wordings | 2 | 3 | 9 |
+| choice-joint | shield | replay | 4 | 4 | 38 |
+| choice-joint | shield | replay pairs | 1 | 1 | 16 |
+| choice-joint | shield | new | 4 | 6 | 34 |
+| choice-joint | shield | new pairs | 3 | 3 | 12 |
+| choice-joint | shield | wording | 4 | 4 | 35 |
+| choice-joint | shield | wording pairs | 3 | 2 | 12 |
+| choice-joint | shield | both wordings | 3 | 2 | 10 |
+| choice-joint | trade-high | replay | 4 | 8 | 38 |
+| choice-joint | trade-high | replay pairs | 3 | 3 | 14 |
+| choice-joint | trade-high | new | 8 | 6 | 30 |
+| choice-joint | trade-high | new pairs | 5 | 2 | 10 |
+| choice-joint | trade-high | wording | 5 | 5 | 34 |
+| choice-joint | trade-high | wording pairs | 2 | 3 | 13 |
+| choice-joint | trade-high | both wordings | 3 | 2 | 10 |
+| choice-joint | choice-trim | replay | 6 | 5 | 36 |
+| choice-joint | choice-trim | replay pairs | 3 | 1 | 14 |
+| choice-joint | choice-trim | new | 1 | 2 | 37 |
+| choice-joint | choice-trim | new pairs | 1 | 2 | 14 |
+| choice-joint | choice-trim | wording | 2 | 1 | 37 |
+| choice-joint | choice-trim | wording pairs | 1 | 0 | 14 |
+| choice-joint | choice-trim | both wordings | 1 | 1 | 12 |
+| choice-trim | shield | replay | 1 | 2 | 40 |
+| choice-trim | shield | replay pairs | 0 | 2 | 15 |
+| choice-trim | shield | new | 3 | 4 | 36 |
+| choice-trim | shield | new pairs | 2 | 1 | 14 |
+| choice-trim | shield | wording | 3 | 4 | 35 |
+| choice-trim | shield | wording pairs | 2 | 2 | 12 |
+| choice-trim | shield | both wordings | 2 | 1 | 11 |
+| choice-trim | trim-only | replay | 2 | 3 | 39 |
+| choice-trim | trim-only | replay pairs | 1 | 2 | 14 |
+| choice-trim | trim-only | new | 7 | 3 | 32 |
+| choice-trim | trim-only | new pairs | 5 | 1 | 11 |
+| choice-trim | trim-only | wording | 3 | 5 | 35 |
+| choice-trim | trim-only | wording pairs | 1 | 2 | 13 |
+| choice-trim | trim-only | both wordings | 3 | 1 | 10 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -23232,6 +23354,8 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | lose-high | direct | 74 | 1 | 7 | 51 | 29 | 66 | 31 | 19 | 3 | 4 |
 | lose-low | direct | 70 | 0 | 6 | 57 | 32 | 66 | 30 | 24 | 3 | 2 |
 | trim-only | direct | 75 | 0 | 7 | 53 | 29 | 66 | 26 | 23 | 2 | 3 |
+| choice-joint | direct | 77 | 1 | 9 | 49 | 23 | 66 | 26 | 20 | 3 | 0 |
+| choice-trim | direct | 77 | 1 | 10 | 49 | 24 | 66 | 27 | 19 | 4 | 0 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -23253,6 +23377,8 @@ Seconds include request preparation and inference for all 192 questions after lo
 | lose-high | direct | 962 | 0 | 4.75 | 3,437.12 |
 | lose-low | direct | 961 | 0 | 4.81 | 3,437.12 |
 | trim-only | direct | 961 | 0 | 4.68 | 3,433.53 |
+| choice-joint | direct | 962 | 0 | 4.55 | 3,437.12 |
+| choice-trim | direct | 962 | 0 | 4.48 | 3,433.53 |
 
 ### Did restoring physical weights recover independent decisions?
 
@@ -23530,6 +23656,54 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | year | product-low | 15.33 | 3,440.92 |
 | year | grow-high | 21.86 | 3,484.02 |
 | year | grow-low | 25.72 | 3,484.02 |
+
+### Did ranking complete responses preserve independent decisions?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | choice-joint | intact | All searches | 192 | 29 | 53 | 39 | 15 | 47 | 20 | 27 | 14 | 4 |
+| direct | choice-joint | intact | All readings | 48 | 36 | 27 | 1 | 10 | 33 | 20 | 13 | 1 | 9 |
+| direct | choice-joint | shield | All searches | 192 | 54 | 53 | 3 | 4 | 47 | 20 | 27 | 2 | 0 |
+| direct | choice-joint | shield | All readings | 48 | 27 | 27 | 1 | 1 | 33 | 20 | 13 | 1 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | choice-joint | Database then web | 96 | 0 | 28 | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | choice-joint | Database | 48 | 0 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | choice-joint | Web | 48 | 29 | 18 | 4 | 15 | 8 | 4 | 0 | 0 | 0 | 3 | 0 |
+| direct | choice-joint | Read | 48 | 36 | 27 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 9 | 1 |
+
+The table below counts individual tool decisions against Shield. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Shield | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | choice-joint | Database then web | 96 | 27 | 28 | 3 | 2 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |
+| direct | choice-joint | Database | 48 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | choice-joint | Web | 48 | 20 | 18 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | choice-joint | Read | 48 | 27 | 27 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | choice-joint | intact | All searches | All | 39 | 15 | 14 | 4 | 6 | 0.0113373 |
+| direct | choice-joint | intact | All searches | Teacher | 14 | 4 | 9 | 4 | 11 | 0.0874023 |
+| direct | choice-joint | intact | All readings | All | 1 | 10 | 0 | 9 | 15 | 0.00390625 |
+| direct | choice-joint | intact | All readings | Teacher | 1 | 9 | 0 | 8 | 16 | 0.0078125 |
+| direct | choice-joint | shield | All searches | All | 3 | 4 | 3 | 4 | 17 | 1 |
+| direct | choice-joint | shield | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | choice-joint | shield | All readings | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | choice-joint | shield | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | choice-joint | 20.47 | 3,437.12 |
 
 ### What changes the opening tool request?
 
