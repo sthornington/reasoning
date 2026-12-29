@@ -90,11 +90,17 @@ def checked(name, file=None):
     return results
 
 
-def run(name):
-    cfg = config(name)
-    raw = read(f.INPUTS)
+def restore_inputs(data):
+    # JSON stores the (prompt, label) tuples produced by q.inputs as arrays.
+    raw = {k: [tuple(pair) for pair in rows] for k, rows in data.items()}
     if digest(raw) != f.TOKEN_PIN:
         raise ValueError("Changed prompts")
+    return raw
+
+
+def run(name):
+    cfg = config(name)
+    raw = restore_inputs(read(f.INPUTS))
     file = marker(name)
     paths = ex.files(name) if name in ex.ROLES else (f.model(name), f.path(name))
     data = {}

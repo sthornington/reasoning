@@ -605,6 +605,7 @@ def intact():
     import rule_kept_report
     import rule_narrow_report
     import rule_prefix_report
+    import rule_product_alone_report
     import rule_product_copy_report
     import rule_stage_report
     import rule_station_report
@@ -633,6 +634,7 @@ def intact():
         + rule_stride_report.report()
         + behavior(trial.stride, trial.STRIDE_RESET)
         + rule_product_copy_report.report()
+        + rule_product_alone_report.report()
         + behavior(trial.product, trial.PRODUCT_RESET)
         + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()

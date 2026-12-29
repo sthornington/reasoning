@@ -37,6 +37,7 @@ def sequence_jobs():
     import rule_balance_exchange
     import rule_joint_trial as trial
     import rule_joint_year as year
+    import rule_product_alone
     import rule_product_digits
     import rule_recover_fit as repair
     import rule_recover_holdout
@@ -154,6 +155,8 @@ def sequence_jobs():
                     yield from rule_product_digits.jobs()
                     for student in rule_station_time.ARMS:
                         yield rule_station_time.job(student, rule_station_time.CAPS[0])
+                if arm == keep.ARMS[0]:
+                    yield from rule_product_alone.jobs()
             for study, reset in (
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
                 (rule_anchor_trial.product, rule_anchor_trial.PRODUCT_RESET),

@@ -7754,6 +7754,31 @@ Reversing the one-eighth edit raised mean check divergence to 0.2363. Shuffling 
 
 Which work we trained on also mattered. At the one-eighth step the update learned from Shield's own histories had lower divergence than the update learned from During's histories on all twelve check questions. The latter had one fewer leading-token disagreement, 23 against 24. The identity of the most likely token and the quality of the probability distribution measure different things. Neither answers whether the exported model can finish its own calculation.
 
+Increasing the step to one quarter produced the lowest divergence on the selection sample, 0.0737, yet made ten of twelve check questions worse than Shield. Half a step hurt all twelve. The most promising scale on the questions used to choose the layers would have failed this preliminary check. We kept the original one-eighth setting for independent tests.
+
+### Which restored layers helped with multiplication?
+
+We changed one digit of one operand in each of 32 pairs of multiplication problems. Both products had the same hundreds digit. We supplied that digit and the expression, then tested whether the next digit followed the changed operand. On each layer we compared restoring the missing feed-forward response for that question with adding the response measured on its partner. The original prediction returned after removing the intervention.
+
+**Layer 23 had the clearest repeatable effect.** On 32 different pairs the matched change improved the correct digit's margin over the paired alternative by 1.76 logits relative to the swap. The descriptive 95% interval from resampling pairs was 0.84 to 2.86. Correct next digits rose from 37 to 42 of 64 with the matched change and fell to 36 with the swap. Rewording those questions gave 38, 42 and 35 respectively. Layer 18 also shifted the margin in the expected direction but left the number correct unchanged. The two earlier selected layers gave little evidence of a reproducible benefit.
+
+We made four real copies. The high group restored layers 3, 7, 18 and 23. A depth-matched comparison restored layers 0, 8, 13 and 20. The larger versions kept all other widths. To fit the smaller budget we removed 768 channels at each of twelve other layers, using the same cuts for both groups. Those cuts included layers 22 and 25, which had large effects during the initial screen. Low estimated average output distortion may still cost a specific capability. This comparison changes twelve sites together and cannot identify which removal mattered.
+
+The independent deployment engine reloaded all six files. Complete requires both remaining digits and a number boundary. The last column requires both products to pass under both phrasings. That last comparison is an additional diagnostic on the same 32 pairs.
+
+| File | Total bytes | Complete /64 | Reworded /64 | Both products and phrasings /32 |
+|---|---:|---:|---:|---:|
+| During | 1,859,966,208 | 64 | 64 | 32 |
+| Shield | 1,603,062,368 | 37 | 38 | 15 |
+| Restore high and trim elsewhere | 1,597,532,896 | 39 | 40 | 14 |
+| Restore low and trim elsewhere | 1,597,532,896 | 37 | 37 | 13 |
+| Restore high and allow growth | 1,642,728,160 | 45 | 48 | 19 |
+| Restore low and allow growth | 1,642,728,160 | 42 | 43 | 15 |
+
+The larger high copy kept all 15 of Shield's successes across both phrasings and added four. It gained five and lost one against the equally large low copy. With compensating cuts the high copy gained one and lost two against Shield. It gained two and lost one against the equally small low copy. We recovered part of a computation with roughly 40 MB of additional storage. The gain over Shield disappeared on this paired measure once we paid for the restoration elsewhere. The small number of changed pairs and supplied work both limit this result.
+
+The [unaided comparison](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a-supplied-digit) uses new operand pairs, two phrasings and the 120B teacher as the reference. A supplied first digit can conceal difficulty starting a calculation.
+
 ### Why did an irrelevant measurement help?
 
 A local database card identifies which month to look up. When both the card and the measurement were missing, Free, Shield and Shuffle all went straight to the web on all 48 searches. Giving Shield a measurement from the wrong month restored 45 correct database requests and 27 complete searches. The question, other cards and required actions stayed fixed. With the correct card already present, adding an irrelevant measurement instead reduced correct first requests from 22 to eight out of 24.
@@ -7854,6 +7879,16 @@ With identical guidance and 24 tokens per action, the four-layer edit took Shiel
 The two files made the same correct first call on 27 searches. Among those, the edit gained ten completions and lost two. Across the whole panel, correct openings rose only from 31 to 33. The edit changed what happened after a correct request as well as which source the model asked for first. The 18 completions included ten requiring both lookups, five requiring only the archive and three requiring only the registry. Neither condition with a distractor measurement yielded a single completion.
 
 The effect depended on the instruction. With the short instruction alone, neither file searched successfully. With the longer instruction and an open work field, the edited file ran out of time on all 120 searches and all 24 readings. The guidance comparison reuses a known panel. A [separate test](ACTIVATIONS.md#can-a-student-use-its-own-work-to-choose-the-missing-source) sets aside time for an action and checks whether the student's work distinguishes which source is missing.
+
+### Did the student use its work to choose a source?
+
+During used all 64 work tokens on every one of its 284 actions. We closed the work field and allowed 24 more tokens for the action. It passed 40 searches, up from zero with the work field left open and 34 with immediate guidance. It gained 22 and lost 16 of those immediate successes. Both directions passed on 12 pairs, down from 14. Reading fell from 24 to 20. It kept 39 of the deliberating teacher's 119 search successes and solved one the teacher missed. The student had a smaller total allowance in this comparison.
+
+We repeated 96 openings separately, changing only the 64 work tokens. With its own work During made 47 exact first requests. Work from the opposite threshold question left 45 correct. Work from the question where a different registry entry changed the required lookup left just 31. Exact requests for the alternate source rose from 31 to 40 under that swap. The drop in correct requests occurred in four of six station groups. The other two improved. This is evidence that the generated text sometimes carries information relevant to source selection. It could include a copied key. The exchange does not isolate an internal reasoning mechanism or count toward independent performance.
+
+Shield followed the same pattern on [the identical station records](reports/cognition.md#does-reserving-time-for-an-action-restore-search). With the 64-token work limit, correct first requests rose from 31 to 65 and completed searches from five to 23 relative to immediate guidance. It gained 21 and lost three. The change improved the outcome without changing any weights. All 251 actions required a forced boundary, and the student had more total tokens available than under immediate guidance. It kept 22 of the deliberating teacher's 119 successes, missed 97 and solved one the teacher missed. Only one of 60 search pairs passed in both directions. It read 23 of 24 supplied records correctly.
+
+On the 96 diagnostic openings Shield made 46 correct requests using its own work and 42 after reversing the threshold question in the work. With work from the other registry condition, the count dropped to 15. It lost 32 correct calls and gained one, with a net loss in all six station groups. Exact calls for the alternate source rose from 11 to 39. This gives us a specific comparison to reproduce inside the model. A candidate intervention should respond to a change in the required source while tolerating a change in the threshold question. In the full interaction the two widths made almost the same number of correct openings, 69 and 65, yet completed 40 and 23 searches. A repair targeting the first decision alone could leave a substantial gap.
 
 ### Do the search gains survive deliberation?
 

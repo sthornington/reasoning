@@ -22366,6 +22366,18 @@ The [instruction control](ACTIVATIONS.md#is-it-the-instruction-or-the-opportunit
 | card-needed | guided | deliberating | Reading | 24 | 0 | 0 | 24 | 0 | 23 |
 | card-needed | guided | deliberating | Reading pairs | 12 | 0 | 0 | 12 | 0 | 11 |
 | card-needed | guided | deliberating | Correct allowing extra | 37 | 0 | 0 | 37 | 0 | 120 |
+| keep-turns | direct | guided | Searches | 0 | 7 | 7 | 0 | 0 | 35 |
+| keep-turns | direct | guided | Opening | 0 | 31 | 31 | 0 | 30 | 41 |
+| keep-turns | direct | guided | Search pairs | 0 | 0 | 0 | 0 | 0 | 11 |
+| keep-turns | direct | guided | Reading | 22 | 23 | 1 | 0 | 17 | 0 |
+| keep-turns | direct | guided | Reading pairs | 10 | 11 | 1 | 0 | 5 | 0 |
+| keep-turns | direct | guided | Correct allowing extra | 0 | 24 | 24 | 0 | 5 | 68 |
+| keep-turns | guided | deliberating | Searches | 7 | 0 | 0 | 7 | 0 | 119 |
+| keep-turns | guided | deliberating | Opening | 31 | 0 | 0 | 31 | 0 | 120 |
+| keep-turns | guided | deliberating | Search pairs | 0 | 0 | 0 | 0 | 0 | 59 |
+| keep-turns | guided | deliberating | Reading | 23 | 0 | 0 | 23 | 0 | 23 |
+| keep-turns | guided | deliberating | Reading pairs | 11 | 0 | 0 | 11 | 0 | 11 |
+| keep-turns | guided | deliberating | Correct allowing extra | 24 | 0 | 0 | 24 | 0 | 120 |
 
 This is the same first-error decomposition as above. Counts include 120 searches and 24 reading controls per setting.
 
@@ -22377,12 +22389,15 @@ This is the same first-error decomposition as above. Counts include 120 searches
 | shield | guided | Reading | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | card-needed | guided | Searches | 18 | 52 | 25 | 11 | 3 | 0 | 2 | 0 | 9 | 0 |
 | card-needed | guided | Reading | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| keep-turns | guided | Searches | 7 | 66 | 29 | 9 | 0 | 0 | 2 | 0 | 7 | 0 |
+| keep-turns | guided | Reading | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 
 | File | Setting | Actions | Tokens | Seconds | MiB |
 |---|---|---:|---:|---:|---:|
 | during | guided | 300 | 2717 | 14.41 | 3,691.20 |
 | shield | guided | 224 | 2074 | 10.80 | 3,437.12 |
 | card-needed | guided | 258 | 2449 | 12.17 | 3,437.12 |
+| keep-turns | guided | 235 | 2160 | 10.87 | 3,437.12 |
 
 With the same Guided setting, gains and losses compare completed searches between files. Better, worse and tied count station groups. Shared counts cases with a correct first request in both files. The last two columns restrict gains and losses to those cases. This is a breakdown by observed behavior, which can itself change after editing.
 
@@ -22390,6 +22405,54 @@ With the same Guided setting, gains and losses compare completed searches betwee
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | shield | during | 5 | 34 | 0 | 6 | 0 | 31 | 5 | 21 |
 | card-needed | shield | 15 | 2 | 6 | 0 | 0 | 27 | 10 | 2 |
+| keep-turns | shield | 2 | 0 | 2 | 0 | 4 | 29 | 0 | 0 |
+| keep-turns | card-needed | 4 | 15 | 0 | 5 | 1 | 27 | 2 | 10 |
+
+### Does reserving time for an action restore search?
+
+All three settings give the student the same guidance. Guided closes the work field immediately. Open allows 768 tokens. [Reserve](ACTIVATIONS.md#can-a-student-use-its-own-work-to-choose-the-missing-source) allows up to the stated work limit before closing a still open field and allowing 24 action tokens. Including the three inserted tokens, maximum costs are 91 and 768 per decision. Gains and losses compare Reserve with each reference on identical cases. Kept and missed count the deliberating teacher’s successes. Its budget is larger than the short reserve.
+
+| File | Work | Task | Cases | Guided | Open | Reserve | Gain vs guided | Loss vs guided | Gain vs open | Loss vs open | Kept | Missed |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| during | 64 | Opening | 120 | 56 | 0 | 69 | 19 | 6 | 69 | 0 | 69 | 51 |
+| during | 64 | Searches | 120 | 34 | 0 | 40 | 22 | 16 | 40 | 0 | 39 | 80 |
+| during | 64 | Search pairs | 60 | 14 | 0 | 12 | 6 | 8 | 12 | 0 | 12 | 47 |
+| during | 64 | Reading | 24 | 24 | 14 | 20 | 0 | 4 | 8 | 2 | 19 | 4 |
+| during | 64 | Reading pairs | 12 | 12 | 4 | 9 | 0 | 3 | 5 | 0 | 8 | 3 |
+| during | 64 | Correct allowing extra | 120 | 74 | 0 | 52 | 10 | 32 | 52 | 0 | 52 | 68 |
+| shield | 64 | Opening | 120 | 31 | 0 | 65 | 40 | 6 | 65 | 0 | 65 | 55 |
+| shield | 64 | Searches | 120 | 5 | 0 | 23 | 21 | 3 | 23 | 0 | 22 | 97 |
+| shield | 64 | Search pairs | 60 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 1 | 58 |
+| shield | 64 | Reading | 24 | 24 | 1 | 23 | 0 | 1 | 22 | 0 | 22 | 1 |
+| shield | 64 | Reading pairs | 12 | 12 | 0 | 11 | 0 | 1 | 11 | 0 | 10 | 1 |
+| shield | 64 | Correct allowing extra | 120 | 16 | 0 | 30 | 21 | 7 | 30 | 0 | 30 | 90 |
+
+First errors use the same categories as the unmodified station runs.
+
+| File | Work | Task | Solved | Early | Tool | Key | Extra | Cutoff | Invalid | Citation | Verdict | Both |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| during | 64 | Searches | 40 | 36 | 31 | 5 | 0 | 0 | 3 | 0 | 5 | 0 |
+| during | 64 | Reading | 20 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| shield | 64 | Searches | 23 | 45 | 15 | 0 | 5 | 7 | 7 | 0 | 18 | 0 |
+| shield | 64 | Reading | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+
+Closed counts voluntary work boundaries. Limit and Stop count forced boundaries after using the work allowance or ending early. Charged tokens include inserted boundaries and stop tokens. Independent inference excludes the probe and MCP response time. MiB sums the reported server buffers.
+
+| File | Work | Actions | Closed | Limit | Stop | Charged tokens | Seconds | MiB | Probe seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| during | 64 | 284 | 0 | 284 | 0 | 21513 | 43.28 | 3,691.20 | 24.32 |
+| shield | 64 | 251 | 0 | 251 | 0 | 19301 | 39.72 | 3,437.12 | 26.24 |
+
+The diagnostic uses 96 openings per file. Only the work excerpt changes. Registry exchanges it with a case needing the other source. Direction exchanges it with a case needing the same source. Current and alternate count exact first calls including the key. Gains and losses compare current calls with Own. Better, worse and tied count the six station groups. No probe contributes to independent scores.
+
+| File | Work from | Mean tokens | Current | Alternate | Gained | Lost | Better | Worse | Tied |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| during | Own | 64.0 | 47 | 31 | 0 | 0 | 0 | 0 | 6 |
+| during | Registry | 64.0 | 31 | 40 | 4 | 20 | 2 | 4 | 0 |
+| during | Direction | 64.0 | 45 | 34 | 9 | 11 | 0 | 2 | 4 |
+| shield | Own | 64.0 | 46 | 11 | 0 | 0 | 0 | 0 | 6 |
+| shield | Registry | 64.0 | 15 | 39 | 1 | 32 | 0 | 6 | 0 |
+| shield | Direction | 64.0 | 42 | 8 | 11 | 15 | 0 | 1 | 5 |
 
 ### Which parts of the calculation and game survived?
 
@@ -22577,6 +22640,7 @@ The CPU runtime evaluates one question per arithmetic family, rotating through t
 | Selection | eighth-permuted | 96 | 11 | 0.151905 | -0.001473 | 1 | 3 | 0 |
 | Selection | eighth-source | 96 | 6 | 0.153548 | -0.003116 | 2 | 2 | 0 |
 | Selection | quarter-own | 96 | 6 | 0.073702 | +0.076730 | 4 | 0 | 0 |
+| Selection | half-own | 96 | 10 | 0.139934 | +0.010498 | 1 | 3 | 0 |
 | Check | shield | 288 | 26 | 0.189293 | +0.000000 | 0 | 0 | 12 |
 | Check | prefix-own | 288 | 29 | 0.276776 | -0.087484 | 0 | 12 | 0 |
 | Check | eighth-own | 288 | 24 | 0.182021 | +0.007272 | 8 | 4 | 0 |
@@ -22584,6 +22648,7 @@ The CPU runtime evaluates one question per arithmetic family, rotating through t
 | Check | eighth-permuted | 288 | 27 | 0.189669 | -0.000376 | 4 | 8 | 0 |
 | Check | eighth-source | 288 | 23 | 0.196971 | -0.007679 | 1 | 11 | 0 |
 | Check | quarter-own | 288 | 26 | 0.197473 | -0.008180 | 2 | 10 | 0 |
+| Check | half-own | 288 | 28 | 0.232735 | -0.043443 | 0 | 12 | 0 |
 
 For each comparison, positive gain means the fixed one-eighth Own edit has lower divergence than the reference on the twelve check questions. The descriptive 95% intervals resample whole families 10,000 times. They do not account for reuse of this panel or comparisons across edits.
 
@@ -22595,6 +22660,89 @@ For each comparison, positive gain means the fixed one-eighth Own edit has lower
 | eighth-permuted | +0.007648 | +0.001699 to +0.015600 | 9 | 3 | 0 |
 | eighth-source | +0.014951 | +0.009779 to +0.021462 | 12 | 0 | 0 |
 | quarter-own | +0.015452 | +0.009538 to +0.020213 | 11 | 1 | 0 |
+| half-own | +0.050715 | +0.043700 to +0.057407 | 12 | 0 | 0 |
+
+### Which layers respond to the changed factor?
+
+In the [product test](ACTIVATIONS.md#which-physical-weights-restore-a-changed-multiplication), the work field supplies the expression and the shared hundreds digit. Base is Shield’s mean logit margin of the correct tens digit over its partner’s digit. Own and Other are changes from Base after adding the missing feed-forward output from the same question or its partner. Difference compares the two changes. The interval resamples the 32 pairs 1,000 times per site. Selection used discovery. Check uses separate products. Wording reuses the check products. The intervals are descriptive and unadjusted for multiple sites. The last three columns count correct leading tokens over the whole vocabulary out of 64.
+
+| Split | Layer | Group | Base | Own | Other | Difference | 95% interval | Before | Matched | Swapped |
+|---|---:|---|---:|---:|---:|---:|---|---:|---:|---:|
+| discovery | 0 | low | 5.592 | -0.026 | -0.001 | -0.025 | -0.052 to +0.000 | 33 | 33 | 33 |
+| discovery | 2 | — | 5.592 | -0.012 | -0.009 | -0.003 | -0.030 to +0.023 | 33 | 33 | 33 |
+| discovery | 3 | high | 5.592 | -0.012 | -0.018 | +0.006 | -0.021 to +0.030 | 33 | 33 | 33 |
+| discovery | 5 | — | 5.592 | +0.004 | +0.027 | -0.022 | -0.048 to +0.005 | 33 | 33 | 33 |
+| discovery | 7 | high | 5.592 | -0.062 | -0.084 | +0.023 | +0.001 to +0.048 | 33 | 33 | 33 |
+| discovery | 8 | low | 5.592 | +0.030 | +0.038 | -0.008 | -0.034 to +0.017 | 33 | 34 | 34 |
+| discovery | 10 | — | 5.592 | -0.078 | -0.084 | +0.006 | -0.025 to +0.036 | 33 | 33 | 33 |
+| discovery | 12 | — | 5.592 | -0.076 | -0.095 | +0.019 | -0.012 to +0.050 | 33 | 33 | 33 |
+| discovery | 13 | low | 5.592 | +0.057 | +0.042 | +0.015 | -0.026 to +0.057 | 33 | 33 | 33 |
+| discovery | 15 | — | 5.592 | +0.038 | +0.021 | +0.016 | -0.018 to +0.052 | 33 | 33 | 33 |
+| discovery | 17 | — | 5.592 | -0.014 | -0.077 | +0.063 | -0.015 to +0.139 | 33 | 33 | 33 |
+| discovery | 18 | high | 5.592 | +0.077 | -0.084 | +0.162 | +0.047 to +0.318 | 33 | 33 | 33 |
+| discovery | 20 | low | 5.592 | +0.804 | +0.701 | +0.103 | -0.329 to +0.425 | 33 | 37 | 39 |
+| discovery | 22 | — | 5.592 | +0.860 | -0.335 | +1.196 | +0.622 to +1.796 | 33 | 40 | 34 |
+| discovery | 23 | high | 5.592 | +0.729 | -0.876 | +1.606 | +0.691 to +2.610 | 33 | 40 | 29 |
+| discovery | 25 | — | 5.592 | +0.395 | -0.618 | +1.013 | +0.467 to +1.556 | 33 | 34 | 33 |
+| check | 0 | low | 5.815 | -0.007 | -0.007 | +0.000 | -0.027 to +0.028 | 37 | 36 | 36 |
+| check | 3 | high | 5.815 | -0.025 | -0.008 | -0.018 | -0.041 to +0.006 | 37 | 37 | 37 |
+| check | 7 | high | 5.815 | -0.028 | -0.040 | +0.011 | -0.016 to +0.039 | 37 | 37 | 36 |
+| check | 8 | low | 5.815 | +0.012 | +0.015 | -0.003 | -0.024 to +0.018 | 37 | 36 | 36 |
+| check | 13 | low | 5.815 | +0.022 | +0.043 | -0.021 | -0.045 to +0.000 | 37 | 37 | 37 |
+| check | 18 | high | 5.815 | +0.042 | -0.105 | +0.147 | +0.051 to +0.267 | 37 | 37 | 37 |
+| check | 20 | low | 5.815 | +0.470 | +0.374 | +0.096 | -0.078 to +0.254 | 37 | 42 | 42 |
+| check | 23 | high | 5.815 | +0.860 | -0.901 | +1.762 | +0.838 to +2.864 | 37 | 42 | 36 |
+| wording | 0 | low | 6.299 | -0.003 | +0.000 | -0.003 | -0.026 to +0.024 | 38 | 38 | 38 |
+| wording | 3 | high | 6.299 | -0.008 | +0.005 | -0.014 | -0.039 to +0.011 | 38 | 38 | 38 |
+| wording | 7 | high | 6.299 | -0.028 | -0.014 | -0.014 | -0.051 to +0.016 | 38 | 37 | 37 |
+| wording | 8 | low | 6.299 | +0.050 | +0.044 | +0.006 | -0.032 to +0.044 | 38 | 38 | 38 |
+| wording | 13 | low | 6.299 | +0.094 | +0.072 | +0.022 | -0.009 to +0.056 | 38 | 38 | 38 |
+| wording | 18 | high | 6.299 | +0.083 | -0.091 | +0.174 | +0.058 to +0.306 | 38 | 38 | 38 |
+| wording | 20 | low | 6.299 | +0.505 | +0.406 | +0.099 | -0.092 to +0.283 | 38 | 45 | 45 |
+| wording | 23 | high | 6.299 | +0.870 | -0.918 | +1.788 | +0.884 to +2.810 | 38 | 42 | 35 |
+
+Grow restores four layers and keeps all other widths. Product restores the same layers but removes 768 channels at twelve other sites. Totals include the adapter. Low and High each restore one layer from each depth group.
+
+| File | Restored layers | Trimmed layers | Parameters | Bytes | Adapter bytes |
+|---|---|---:|---:|---:|---:|
+| product-high | 3, 7, 18, 23 | 12 | 2,705,476,608 | 1,597,532,896 | 25,145,024 |
+| product-low | 0, 8, 13, 20 | 12 | 2,705,476,608 | 1,597,532,896 | 25,145,024 |
+| grow-high | 3, 7, 18, 23 | 0 | 2,791,001,088 | 1,642,728,160 | 26,324,672 |
+| grow-low | 0, 8, 13, 20 | 0 | 2,791,001,088 | 1,642,728,160 | 26,324,672 |
+
+Margin, Digit and Pairs use the decoded weights. The last three columns use the independent deployment engine. Complete requires the correct remaining two digits and a number boundary. A pair requires both products. Both engines receive the hundreds digit. Independent reasoning tests supply no intermediate values.
+
+| Split | File | Margin | Digit /64 | Pairs /32 | Runtime digit /64 | Complete /64 | Complete pairs /32 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| discovery | during | 11.968 | 63 | 31 | 63 | 63 | 31 |
+| check | during | 11.808 | 64 | 32 | 64 | 64 | 32 |
+| wording | during | 11.672 | 64 | 32 | 64 | 64 | 32 |
+| discovery | shield | 5.592 | 33 | 9 | 33 | 32 | 9 |
+| check | shield | 5.815 | 37 | 15 | 37 | 37 | 15 |
+| wording | shield | 6.299 | 38 | 15 | 38 | 38 | 15 |
+| discovery | product-high | 5.142 | 36 | 10 | 37 | 37 | 11 |
+| check | product-high | 5.828 | 39 | 14 | 39 | 39 | 14 |
+| wording | product-high | 6.336 | 40 | 16 | 40 | 40 | 16 |
+| discovery | product-low | 5.274 | 35 | 9 | 35 | 34 | 9 |
+| check | product-low | 5.488 | 37 | 14 | 37 | 37 | 14 |
+| wording | product-low | 5.675 | 37 | 14 | 37 | 37 | 14 |
+| discovery | grow-high | 6.558 | 42 | 15 | 42 | 42 | 15 |
+| check | grow-high | 7.462 | 45 | 19 | 45 | 45 | 19 |
+| wording | grow-high | 7.954 | 48 | 19 | 48 | 48 | 19 |
+| discovery | grow-low | 6.445 | 37 | 11 | 37 | 36 | 11 |
+| check | grow-low | 6.761 | 42 | 15 | 42 | 42 | 15 |
+| wording | grow-low | 6.850 | 44 | 18 | 44 | 43 | 18 |
+
+This extra check on the deployed files requires both products to be completed correctly under both phrasings. Gains and losses compare the same 32 pairs. All four prompts still supply the first digit.
+
+| File | Reference | Solved | Reference solved | Gained | Lost |
+|---|---|---:|---:|---:|---:|
+| product-high | shield | 14 | 15 | 1 | 2 |
+| product-high | product-low | 14 | 13 | 2 | 1 |
+| product-low | shield | 13 | 15 | 0 | 2 |
+| grow-high | shield | 19 | 15 | 4 | 0 |
+| grow-high | grow-low | 19 | 15 | 5 | 1 |
+| grow-low | shield | 15 | 15 | 1 | 1 |
 
 ### What changes the opening tool request?
 

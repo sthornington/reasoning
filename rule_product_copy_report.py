@@ -9,6 +9,39 @@ from followups import row
 q = f.q
 
 
+def stable(data):
+    return {
+        j
+        for j in range(q.N)
+        if all(data[k][2 * j + i][1] for k in ("check", "wording") for i in (0, 1))
+    }
+
+
+def compare(results):
+    rows = []
+    for name in ("product-high", "product-low", "grow-high", "grow-low"):
+        refs = ["shield"]
+        if name.endswith("-high"):
+            refs.append(name.replace("-high", "-low"))
+        for ref in refs:
+            if name not in results or ref not in results:
+                continue
+            new, prior = results[name], results[ref]
+            rows.append(
+                row(name, ref, len(new), len(prior), len(new - prior), len(prior - new))
+            )
+    if not rows:
+        return []
+    return [
+        "This extra check on the deployed files requires both products to be completed correctly under both phrasings. Gains and losses compare the same 32 pairs. All four prompts still supply the first digit.",
+        "",
+        "| File | Reference | Solved | Reference solved | Gained | Lost |",
+        "|---|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def interval(values):
     rng = random.Random(q.SEED + 1)
     draws = sorted(mean(rng.choices(values, k=len(values))) for _ in range(1000))
@@ -53,8 +86,11 @@ def report():
                     *(sum(a[1]) for a in arms),
                 )
             )
+    robust = {}
     for name in d.ROLES:
         result = d.checked(name) if d.marker(name).exists() else {}
+        if result:
+            robust[name] = stable(d.read(d.marker(name))["data"])
         for split in q.SPLITS:
             val = (
                 data["during"][split]
@@ -94,4 +130,5 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|",
         *tests,
         "",
+        *compare(robust),
     ]
