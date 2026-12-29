@@ -94,11 +94,14 @@ def status(doc, questions):
     return needs, values
 
 
-def rows(panel, done):
+def rows(panel, done, reference=None):
     if panel not in trial.live.PANELS:
         return []
     questions = panels(panel)
-    needs, base = status(read(trial.reference(panel))["data"], questions)
+    source = (
+        trial.reference(panel) if reference is None else trial.marker(reference, panel)
+    )
+    needs, base = status(read(source)["data"], questions)
     lines = []
     for arm in done:
         current, now = status(read(trial.marker(arm, panel))["data"], questions)
@@ -109,13 +112,14 @@ def rows(panel, done):
     return lines
 
 
-def table(lines):
+def table(lines, reference=None):
     if not lines:
         return []
+    baseline = reference or "the intact rerun"
     return [
-        "The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.",
+        f"The table below counts individual tool decisions against {baseline}. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.",
         "",
-        "| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |",
+        f"| Panel | File | Required | Cases | {reference or 'Intact'} | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
         "",

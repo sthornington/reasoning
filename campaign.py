@@ -163,9 +163,17 @@ def sequence_jobs():
                     yield from rule_product_alone.jobs(trade.ARMS)
             # Check the first physical copies on reasoning and games as soon
             # as their paired tool evaluations and rollback have finished.
-            yield from rule_anchor_trial.deployments(
+            choice = rule_anchor_trial.choice
+            for task in rule_anchor_trial.deployments(
                 rule_anchor_trial.product, rule_anchor_trial.PRODUCT_RESET
-            )
+            ):
+                yield task
+                if task.marker == rule_anchor_trial.marker("product-high", "fresh"):
+                    yield choice.job()
+                    yield from rule_product_alone.jobs(choice.ARMS)
+                    for arm in (*choice.ARMS, rule_anchor_trial.CHOICE_RESET):
+                        for panel in rule_anchor_trial.live.PANELS:
+                            yield rule_anchor_trial.job(arm, panel)
             for study, reset in (
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
                 (rule_anchor_trial.stride, rule_anchor_trial.STRIDE_RESET),
@@ -175,6 +183,7 @@ def sequence_jobs():
                     for panel in rule_anchor_trial.live.PANELS:
                         yield rule_anchor_trial.job(arm, panel)
             for arm in (
+                *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
                 *rule_anchor_trial.stride.ARMS,
                 *rule_anchor_trial.trade.ARMS,
@@ -188,6 +197,7 @@ def sequence_jobs():
     for method in (
         *rule_anchor_trial.prefix.ARMS,
         *rule_anchor_trial.product.ARMS,
+        *rule_anchor_trial.choice.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

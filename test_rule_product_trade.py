@@ -22,6 +22,56 @@ def selection():
     return g.select(arms)
 
 
+def toy():
+    import torch
+    from torch import nn
+
+    torch.manual_seed(98)
+
+    class Mlp(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.gate_proj = nn.Linear(5, 8, bias=False)
+            self.up_proj = nn.Linear(5, 8, bias=False)
+            self.down_proj = nn.Linear(8, 5, bias=False)
+
+        def forward(self, x):
+            return self.down_proj(
+                nn.functional.silu(self.gate_proj(x)) * self.up_proj(x)
+            )
+
+    class Layer(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.mlp = Mlp()
+
+        def forward(self, x):
+            return x + self.mlp(x)
+
+    class Body(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.layers = nn.ModuleList([Layer(), Layer()])
+            self.norm = nn.LayerNorm(5)
+
+        def forward(self, input_ids, use_cache):
+            for layer in self.layers:
+                input_ids = layer(input_ids)
+            return SimpleNamespace(last_hidden_state=self.norm(input_ids))
+
+    body = Body()
+    e = SimpleNamespace(
+        model=SimpleNamespace(model=body, lm_head=nn.Linear(5, 11, bias=False))
+    )
+    batch = (
+        torch.randn(4, 4, 5),
+        torch.stack([torch.arange(4), torch.full((4,), 3), torch.arange(4)]),
+    )
+    wide = torch.randn(12, 5), torch.randn(12, 5), torch.randn(5, 12)
+    factors = torch.randn(2, 8), torch.randn(5, 2)
+    return e, batch, wide, factors
+
+
 class Trade(TestCase):
     def test_swapped_and_absent_are_distinct(self):
         def arm(value, flags):
@@ -109,51 +159,8 @@ class Trade(TestCase):
 
     def test_cached_contrast(self):
         import torch
-        from torch import nn
 
-        torch.manual_seed(98)
-
-        class Mlp(nn.Module):
-            def __init__(self):
-                super().__init__()
-                self.gate_proj = nn.Linear(5, 8, bias=False)
-                self.up_proj = nn.Linear(5, 8, bias=False)
-                self.down_proj = nn.Linear(8, 5, bias=False)
-
-            def forward(self, x):
-                return self.down_proj(
-                    nn.functional.silu(self.gate_proj(x)) * self.up_proj(x)
-                )
-
-        class Layer(nn.Module):
-            def __init__(self):
-                super().__init__()
-                self.mlp = Mlp()
-
-            def forward(self, x):
-                return x + self.mlp(x)
-
-        class Body(nn.Module):
-            def __init__(self):
-                super().__init__()
-                self.layers = nn.ModuleList([Layer(), Layer()])
-                self.norm = nn.LayerNorm(5)
-
-            def forward(self, input_ids, use_cache):
-                for layer in self.layers:
-                    input_ids = layer(input_ids)
-                return SimpleNamespace(last_hidden_state=self.norm(input_ids))
-
-        body = Body()
-        e = SimpleNamespace(
-            model=SimpleNamespace(model=body, lm_head=nn.Linear(5, 11, bias=False))
-        )
-        batch = (
-            torch.randn(4, 4, 5),
-            torch.stack([torch.arange(4), torch.full((4,), 3), torch.arange(4)]),
-        )
-        wide = torch.randn(12, 5), torch.randn(12, 5), torch.randn(5, 12)
-        factors = torch.randn(2, 8), torch.randn(5, 2)
+        e, batch, wide, factors = toy()
         with (
             torch.no_grad(),
             patch.object(g, "SITE", 0),

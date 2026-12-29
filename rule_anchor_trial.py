@@ -8,6 +8,7 @@ import rule_anchor_gain as gain
 import rule_anchor_narrow as narrow
 import rule_anchor_route as route
 import rule_anchor_turn as turn
+import rule_choice_files as choice
 import rule_keep_turns as keep
 import rule_narrow_card as card
 import rule_prefix_edit as prefix
@@ -33,6 +34,7 @@ KEEP_RESET = "turns-restored"
 PREFIX_RESET = "prefix-restored"
 PRODUCT_RESET = "product-restored"
 TRADE_RESET = "trade-restored"
+CHOICE_RESET = "choice-restored"
 STRIDE_RESET = "stride-restored"
 NARROW_RESETS = (
     NARROW_RESET,
@@ -41,9 +43,10 @@ NARROW_RESETS = (
     PREFIX_RESET,
     PRODUCT_RESET,
     TRADE_RESET,
+    CHOICE_RESET,
     STRIDE_RESET,
 )
-PACKED_STUDIES = (product, trade)
+PACKED_STUDIES = (product, trade, choice)
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
@@ -71,6 +74,8 @@ def family(arm):
         return product, PRODUCT_RESET
     if arm in (*trade.ARMS, TRADE_RESET):
         return trade, TRADE_RESET
+    if arm in (*choice.ARMS, CHOICE_RESET):
+        return choice, CHOICE_RESET
     if arm in (*stride.ARMS, STRIDE_RESET):
         return stride, STRIDE_RESET
     if arm in (*turn.ARMS, TURN_RESET):

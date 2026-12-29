@@ -251,6 +251,7 @@ def reasoning_table(lines):
 def behavior(study=anchor, reset=trial.RESET):
     rows, resources, topics, stages = [], [], [], []
     reasoning, profiles = [], []
+    losses = []
     for panel in trial.PANELS:
         done = [a for a in study.ARMS if trial.marker(a, panel).exists()]
         if not done:
@@ -328,6 +329,13 @@ def behavior(study=anchor, reset=trial.RESET):
                     )
                 )
         stages.extend(errors.rows(panel, done))
+        if study in trial.PACKED_STUDIES:
+            losses.extend(errors.rows(panel, done, study.PARENT))
+        if study == trial.choice:
+            for method in done:
+                for ref in study.CONTROLS[method]:
+                    if ref not in scores and trial.marker(ref, panel).is_file():
+                        scores[ref] = convert(trial.checked(ref, panel)[0])
         for method in done:
             controls = ["intact"]
             if study == trial.turn:
@@ -349,7 +357,7 @@ def behavior(study=anchor, reset=trial.RESET):
                     controls.append(other)
                 if method == "product-high" and "grow-high" in done:
                     controls.append("grow-high")
-            if study == trial.trade:
+            if study in (trial.trade, trial.choice):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
                 controls.append(study.PARENT)
@@ -403,6 +411,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.narrow: "### Which teacher decisions survive the narrower deployment?",
         trial.product: "### Did restoring physical weights recover independent decisions?",
         trial.trade: "### Did the group exchanges preserve independent decisions?",
+        trial.choice: "### Did ranking complete responses preserve independent decisions?",
         trial.stride: "### Do eighth-strength edits preserve independent decisions?",
         trial.prefix: "### Did prefix distillation improve independent reasoning and tools?",
         trial.keep: "### Did protection recover lost searches after reloading?",
@@ -418,6 +427,7 @@ def behavior(study=anchor, reset=trial.RESET):
         *logic.table(profiles),
         *table(rows),
         *errors.table(stages),
+        *errors.table(losses, "Shield"),
         *(
             [
                 "Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.",
@@ -603,6 +613,7 @@ def narrower():
 
 def intact():
     import rule_anchor_flip
+    import rule_choice_map_report
     import rule_conservation
     import rule_exchange_report
     import rule_kept_report
@@ -639,9 +650,11 @@ def intact():
         + behavior(trial.stride, trial.STRIDE_RESET)
         + rule_product_copy_report.report()
         + rule_product_trade_report.report()
+        + rule_choice_map_report.report()
         + rule_product_alone_report.report()
         + behavior(trial.product, trial.PRODUCT_RESET)
         + behavior(trial.trade, trial.TRADE_RESET)
+        + behavior(trial.choice, trial.CHOICE_RESET)
         + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()

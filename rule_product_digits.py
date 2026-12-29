@@ -2,6 +2,7 @@
 
 import sys
 
+import rule_choice_files as choice
 import rule_product_files as f
 import rule_product_trade as trade
 from binding_portable import checksum
@@ -22,6 +23,8 @@ def marker(name):
 
 
 def study(name):
+    if name in choice.ARMS:
+        return choice
     return trade if name in trade.ARMS else f
 
 

@@ -76,7 +76,24 @@ def remap(a, columns, block):
 
 
 def publish(gg, src, engine, base, weights, batches, name, selection):
-    plans, sizes, columns = plan(name, selection)
+    return publish_layout(
+        gg,
+        src,
+        engine,
+        base,
+        weights,
+        name,
+        plan(name, selection),
+        model(name),
+        path(name),
+        lambda: f.scores(engine, batches),
+    )
+
+
+def publish_layout(
+    gg, src, engine, base, weights, name, layout, base_file, adapter_file, measure
+):
+    plans, sizes, columns = layout
     cost = f.cost(base, sizes)
     sha = cut.export(
         gg,
@@ -85,14 +102,14 @@ def publish(gg, src, engine, base, weights, batches, name, selection):
         plans,
         name,
         keep=sizes if min(sizes) < cut.KEEP else cut.KEEP,
-        destination=model(name),
+        destination=base_file,
     )
-    book = m.base.decode(gg, model(name), sha)
+    book = m.base.decode(gg, base_file, sha)
     params = list(weights)
     a, b = params[g.SITE]
     params[g.SITE] = remap(a, columns, cut.BLOCK), b
     saved = q.fit.down_lora.export(
-        gg, path(name), params, layers=q.LAYERS, alpha=RANK * 2
+        gg, adapter_file, params, layers=q.LAYERS, alpha=RANK * 2
     )
     for i, ((a0, b0), (a1, b1)) in enumerate(zip(weights, saved, strict=True)):
         if not b0.equal(b1) or (i != g.SITE and not a0.equal(a1)):
@@ -107,15 +124,15 @@ def publish(gg, src, engine, base, weights, batches, name, selection):
                 ):
                     raise ValueError("Adapter failed to follow retained channel")
     with f.apply(engine, book, saved):
-        tests = f.scores(engine, batches)
+        tests = measure()
     record = {
-        "sha256": checksum(path(name)),
+        "sha256": checksum(adapter_file),
         "model": sha,
         "tests": tests,
         "parameters": cost["parameters"]
         + sum(v.numel() for pair in saved for v in pair),
-        "bytes": path(name).stat().st_size + model(name).stat().st_size,
-        "adapter": path(name).stat().st_size,
+        "bytes": adapter_file.stat().st_size + base_file.stat().st_size,
+        "adapter": adapter_file.stat().st_size,
         "widths": [n * cut.BLOCK for n in sizes],
     }
     print("Verified group file", name, record["bytes"], flush=True)

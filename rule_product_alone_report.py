@@ -144,6 +144,7 @@ def report():
         ("eighth-own", "eighth-permuted"),
         ("eighth-own", "eighth-source"),
         *((name, ref) for name, refs in a.d.trade.CONTROLS.items() for ref in refs),
+        *((name, ref) for name, refs in a.d.choice.CONTROLS.items() for ref in refs),
     ):
         if target in scores and control in scores:
             for skill, x in scores[target].items():
