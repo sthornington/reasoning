@@ -337,6 +337,7 @@ def order_followups(early_layouts, trimmed):
     import rule_bridge_trial
     import rule_brief
     import rule_center
+    import rule_chain_states
     import rule_choice
     import rule_clue_fit
     import rule_compose
@@ -366,6 +367,7 @@ def order_followups(early_layouts, trimmed):
     import rule_joint
     import rule_joint_replay
     import rule_joint_trial
+    import rule_joint_year
     import rule_keys
     import rule_match
     import rule_names
@@ -1851,13 +1853,30 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_joint_trial.isolate.job()
                                                     for isolate in rule_joint_trial.isolate.ARMS:
                                                         yield rule_joint_trial.job(isolate, "direct")
+                                                    yield rule_joint_trial.parts.job()
                                                     for part in rule_joint_trial.parts.ARMS:
                                                         yield rule_joint_trial.job(part, "direct")
+                                                    yield rule_joint_trial.protect.scan_job()
+                                                    yield rule_joint_trial.protect.job()
+                                                    for layout in rule_joint_trial.protect.ARMS:
+                                                        yield rule_joint_trial.job(layout, "direct")
+                                                    yield rule_chain_states.job()
+                                                    for layout in rule_joint_year.SPECIAL:
+                                                        yield rule_joint_year.job(layout)
+                                                    for removed in rule_joint_trial.protect.DEPTHS:
+                                                        yield rule_joint_trial.chain.job(removed)
+                                                        for method in ("local","chain"):
+                                                            yield rule_joint_trial.job(method+str(removed),"direct")
+                                                    for layout in rule_joint_year.ARMS[len(rule_joint_year.SPECIAL):]:
+                                                        yield rule_joint_year.job(layout)
                                                     for depth_arm in rule_depth_trial.ALL:
                                                         yield rule_depth_trial.job(depth_arm, "fresh")
-                                                    yield rule_joint_trial.parts.job()
                                                     for layout in rule_joint_trial.fit.ARMS:
                                                         yield rule_joint_trial.job(layout, "fresh")
+                                                    for layout in rule_joint_trial.protect.ARMS:
+                                                        yield rule_joint_trial.job(layout, "fresh")
+                                                    for layout in rule_joint_trial.chain.ARMS:
+                                                        yield rule_joint_trial.job(layout,"fresh")
                                                     for depth_model in rule_depth_patch.FILES:
                                                         yield rule_depth_patch.job(depth_model)
                                                     yield rule_depth_trial.mix.extra.job()

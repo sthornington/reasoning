@@ -4,9 +4,11 @@ import math
 import sys
 
 import rule_bridge_general as b
+import rule_chain_fit as chain
 import rule_joint_fit as fit
 import rule_joint_isolate as isolate
 import rule_joint_parts as parts
+import rule_keep14 as protect
 from binding_portable import checksum
 from skills_probe import digest
 from width_study import read
@@ -18,6 +20,10 @@ TASKS = ("direct", "fresh")
 
 
 def study(arm):
+    if arm in chain.ARMS:
+        return chain
+    if arm in protect.ARMS:
+        return protect
     if arm in fit.ARMS:
         return fit
     if arm in parts.ARMS:
@@ -37,11 +43,12 @@ def job(arm, task):
     from campaign import Work
 
     origin = b.job("matched", task)
+    fit_marker = chain.marker(chain.ARMS[arm]) if arm in chain.ARMS else study(arm).DONE
     return Work(
         f"rule-joint-{task}-{arm}",
         marker(arm, task),
         (*origin.command[:-3], "rule_joint_trial.py", arm, task),
-        (study(arm).DONE, c.marker(b.RAW, task)),
+        (fit_marker, c.marker(b.RAW, task)),
     )
 
 

@@ -17800,6 +17800,22 @@ Cut removes the blocks. Repack also requantizes the preceding down projection. R
 | repair | fresh | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
 | repair | fresh | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
 | repair | fresh | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| reverse | fresh | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| reverse | fresh | order | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| reverse | fresh | grid | 8 | 2 | 0 | 0 | 2 | 8 | 0 | 8 | 0 | 2 |
+| reverse | fresh | evidence | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| reverse | fresh | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| reverse | fresh | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| reverse | fresh | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| reverse | fresh | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| paired | fresh | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| paired | fresh | order | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| paired | fresh | grid | 8 | 2 | 0 | 0 | 2 | 8 | 0 | 8 | 0 | 2 |
+| paired | fresh | evidence | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| paired | fresh | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| paired | fresh | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| paired | fresh | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| paired | fresh | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
 
 Execution time sums measured inference calls across a whole panel. The models can make different numbers of calls or generate different answer lengths. GPU buffers include the weights, cache and compute storage. These figures exclude host memory and file loading.
 
@@ -17816,6 +17832,8 @@ Execution time sums measured inference calls across a whole panel. The models ca
 | fresh | cut | 91.181 | 2,138.40 |
 | fresh | repack | 90.782 | 2,138.40 |
 | fresh | repair | 103.470 | 2,138.40 |
+| fresh | reverse | 90.697 | 2,138.40 |
+| fresh | paired | 104.492 | 2,138.40 |
 
 ### Where does the smaller file lose the search?
 
@@ -17969,6 +17987,21 @@ The last two columns time a single request from the start of prompt processing w
 | joint8 | 44 | 0 | 21.99 | 27.43 |
 | frozen8 | 44 | 0 | 22.00 | 27.34 |
 
+### What happens when we protect block 14 at the same size?
+
+In the [replacement test](ACTIVATIONS.md#can-we-protect-block-14-without-spending-more-bytes) we put block 14 back and removed a different block at the same precision. Every other joint cut was fixed at each depth. Low and High use the smallest and largest costs on the 22 selection prompts. Check cost and changes use 22 other prompts. The file labels end with the total number of removed blocks. The same replacement need not be best at every depth.
+
+| File | Removed instead | All removed blocks | Select cost | Check cost | Check changes /22 |
+|---|---:|---|---:|---:|---:|
+| low2 | 8 | 8, 19 | 0.2459 | 0.2222 | 3 |
+| high2 | 20 | 19, 20 | 0.5728 | 0.4552 | 10 |
+| low4 | 17 | 8, 13, 17, 19 | 0.6848 | 0.6506 | 19 |
+| high4 | 20 | 8, 13, 19, 20 | 0.8503 | 0.9239 | 21 |
+| low8 | 23 | 7, 8, 9, 10, 13, 19, 21, 23 | 0.8954 | 0.9849 | 22 |
+| high8 | 20 | 7, 8, 9, 10, 13, 19, 20, 21 | 0.9849 | 0.9889 | 22 |
+
+The decisions table compares each file against the intact student. Compare Low and High against the Joint file of the same depth. All three have exactly the same file size and parameter count. The first tool panels motivated the choice to protect block 14 and remain diagnostic.
+
 ### Does reconsidering each cut protect complete decisions?
 
 Compare each physical file with the intact student on the same problems. Kept and missed partition the 120B teacher’s successes. Teacher gains and losses restrict changes relative to the intact student to problems that the teacher solved. Search requires the designated minimal calls and a grounded answer. Read supplies all necessary evidence. These offline tasks allow 24 tokens per action. The separate reasoning panel allows 768 tokens per question or game turn and requires both members of each pair. These panels have been used before.
@@ -18017,6 +18050,42 @@ Compare each physical file with the intact student on the same problems. Kept an
 | frozen8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
 | frozen8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
 | frozen8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| low2 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| low2 | Read A | 24 | 16 | 16 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| low2 | Search B | 120 | 28 | 7 | 0 | 21 | 20 | 4 | 16 | 0 | 6 |
+| low2 | Read B | 24 | 20 | 14 | 3 | 9 | 15 | 12 | 3 | 2 | 2 |
+| low2 | All searches | 192 | 28 | 7 | 0 | 21 | 47 | 4 | 43 | 0 | 6 |
+| low2 | All readings | 48 | 36 | 30 | 3 | 9 | 33 | 28 | 5 | 2 | 2 |
+| high2 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| high2 | Read A | 24 | 16 | 14 | 4 | 6 | 18 | 10 | 8 | 0 | 6 |
+| high2 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| high2 | Read B | 24 | 20 | 11 | 0 | 9 | 15 | 7 | 8 | 0 | 5 |
+| high2 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| high2 | All readings | 48 | 36 | 25 | 4 | 15 | 33 | 17 | 16 | 0 | 11 |
+| low4 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| low4 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| low4 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| low4 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| low4 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| low4 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| high4 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| high4 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| high4 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| high4 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| high4 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| high4 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| low8 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| low8 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| low8 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| low8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| low8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| low8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| high8 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| high8 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| high8 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| high8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| high8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| high8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
 
 These comparisons hold bytes and parameter counts fixed. Joint only and Frozen only count successes unique to that path. The last four columns restrict the comparison to cases the teacher solved.
 
@@ -18039,6 +18108,12 @@ First counts a correct first request and argument. Grounded requires the necessa
 | joint6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | joint8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | frozen8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| low2 | 0 | 0 | 0 | 16 | 8 | 7 | 7 | 14 |
+| high2 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 11 |
+| low4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| high4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| low8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| high8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Time sums inference calls for the entire panel and excludes model loading. Query counts and reply lengths can differ. Buffers are server allocations in MiB and exclude host memory. These timings do not measure single-query latency.
 
@@ -18051,6 +18126,12 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | direct | joint6 | 14.41 | 1,431.06 | 1,440.00 | 52.92 | 2,923.98 |
 | direct | joint8 | 9.51 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
 | direct | frozen8 | 9.56 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
+| direct | low2 | 9.29 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| direct | high2 | 8.51 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| direct | low4 | 6.43 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | high4 | 7.24 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | low8 | 9.48 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
+| direct | high8 | 9.47 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
 
 ### Can we isolate which deletion stopped the search?
 
@@ -18078,6 +18159,90 @@ Restrict to cases the intact rerun solved. Lost at 19 alone means deleting 19 fa
 |---|---:|---:|---:|---:|---:|---:|---:|
 | All searches | 29 | 0 | 26 | 3 | 0 | 0 | 29 |
 | All readings | 36 | 0 | 21 | 9 | 0 | 1 | 29 |
+
+### Does keeping just one output of a block protect search?
+
+These [weight edits](ACTIVATIONS.md#does-the-search-depend-on-attention-or-the-feed-forward-update-in-block-14) silence the attention output projection (attn), the feed-forward down projection (ffn) or both (both). The number identifies the original block. Each edited file retains every parameter. Minus14 and Minus19 are separate physical block deletions. Repeat is the intact rerun. All six edited files were reloaded and the targeted projections verified as zero. Other bytes remain unchanged.
+
+Calls counts opening requests in the 240 search and reading problems. At limit and invalid also refer to opening replies. Search requires a complete minimal sequence and a correct grounded decision. The two overlap columns restrict successful cases to those solved by the teacher. This diagnostic uses the same problems that identified the two blocks.
+
+| File | Calls | At limit | Invalid | Search /192 | Overlap /47 | Read /48 | Overlap /33 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| repeat | 146 | 0 | 0 | 29 | 10 | 36 | 28 |
+| minus14 | 0 | 114 | 105 | 0 | 0 | 10 | 6 |
+| minus19 | 120 | 0 | 5 | 27 | 10 | 30 | 20 |
+| attn14 | 79 | 71 | 53 | 13 | 6 | 12 | 6 |
+| attn19 | 25 | 0 | 49 | 4 | 2 | 36 | 30 |
+| ffn14 | 0 | 4 | 145 | 0 | 0 | 24 | 13 |
+| ffn19 | 156 | 0 | 0 | 23 | 8 | 25 | 17 |
+| both14 | 0 | 114 | 105 | 0 | 0 | 10 | 6 |
+| both19 | 120 | 0 | 5 | 27 | 10 | 30 | 20 |
+
+Among successes of the intact rerun, the first three retained columns count those kept by each intervention. Restored counts cases lost with only the named output silenced and regained with both silenced. Disagreements counts all cases for which silencing both and physically removing the block gave different success outcomes.
+
+| Block | Task | Intact | Kept attn off | Kept ffn off | Kept both off | Restored from attn off | Restored from ffn off | Disagreements |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 14 | All searches | 29 | 12 | 0 | 0 | 0 | 0 | 0 |
+| 14 | All readings | 36 | 8 | 19 | 6 | 2 | 0 | 0 |
+| 19 | All searches | 29 | 4 | 23 | 26 | 22 | 4 | 0 |
+| 19 | All readings | 36 | 34 | 24 | 27 | 2 | 3 | 0 |
+
+### Does the result repeat with a different evidence year?
+
+The [second catalog](ACTIVATIONS.md#do-the-single-block-findings-transfer-to-other-records) has new records, months, topics and card numbers relative to the initial comparison. Each wording covers the same 120 searches and 24 readings with a limit of 24 tokens per action. Both requires success on the same case under both wordings. The teacher uses these same rules. Kept and missed partition the teacher’s successes for that row.
+
+| Model | Wording | Minimal /120 | Kept | Missed | Reading /24 | Kept | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| teacher | Familiar | 51 | 51 | 0 | 18 | 18 | 0 |
+| teacher | Reworded | 59 | 59 | 0 | 18 | 18 | 0 |
+| teacher | Both | 45 | 45 | 0 | 18 | 18 | 0 |
+| repeat | Familiar | 32 | 19 | 32 | 20 | 15 | 3 |
+| repeat | Reworded | 25 | 17 | 42 | 14 | 13 | 5 |
+| repeat | Both | 24 | 15 | 30 | 11 | 11 | 7 |
+| minus14 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
+| minus14 | Reworded | 0 | 0 | 59 | 2 | 0 | 18 |
+| minus14 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
+| minus19 | Familiar | 21 | 12 | 39 | 18 | 13 | 5 |
+| minus19 | Reworded | 22 | 16 | 43 | 16 | 15 | 3 |
+| minus19 | Both | 15 | 10 | 35 | 13 | 13 | 5 |
+| ffn14 | Familiar | 0 | 0 | 51 | 17 | 12 | 6 |
+| ffn14 | Reworded | 0 | 0 | 59 | 18 | 12 | 6 |
+| ffn14 | Both | 0 | 0 | 45 | 17 | 12 | 6 |
+| ffn19 | Familiar | 29 | 15 | 36 | 17 | 12 | 6 |
+| ffn19 | Reworded | 24 | 14 | 45 | 11 | 10 | 8 |
+| ffn19 | Both | 21 | 11 | 34 | 9 | 9 | 9 |
+| attn14 | Familiar | 12 | 8 | 43 | 11 | 7 | 11 |
+| attn14 | Reworded | 0 | 0 | 59 | 1 | 1 | 17 |
+| attn14 | Both | 0 | 0 | 45 | 1 | 1 | 17 |
+| attn19 | Familiar | 1 | 1 | 50 | 21 | 17 | 1 |
+| attn19 | Reworded | 0 | 0 | 59 | 16 | 16 | 2 |
+| attn19 | Both | 0 | 0 | 45 | 15 | 15 | 3 |
+
+First counts the prescribed tool and argument. Gained, lost and retained refer to completed minimal searches relative to the intact rerun in the same wording.
+
+| Model | Wording | First /120 | Gained | Lost | Retained |
+|---|---|---:|---:|---:|---:|
+| repeat | Familiar | 40 | 0 | 0 | 32 |
+| repeat | Reworded | 43 | 0 | 0 | 25 |
+| repeat | Both | 38 | 0 | 0 | 24 |
+| minus14 | Familiar | 0 | 0 | 32 | 0 |
+| minus14 | Reworded | 0 | 0 | 25 | 0 |
+| minus14 | Both | 0 | 0 | 24 | 0 |
+| minus19 | Familiar | 28 | 0 | 11 | 21 |
+| minus19 | Reworded | 34 | 0 | 3 | 22 |
+| minus19 | Both | 24 | 0 | 9 | 15 |
+| ffn14 | Familiar | 0 | 0 | 32 | 0 |
+| ffn14 | Reworded | 0 | 0 | 25 | 0 |
+| ffn14 | Both | 0 | 0 | 24 | 0 |
+| ffn19 | Familiar | 40 | 3 | 6 | 26 |
+| ffn19 | Reworded | 37 | 4 | 5 | 20 |
+| ffn19 | Both | 36 | 5 | 8 | 16 |
+| attn14 | Familiar | 20 | 2 | 22 | 10 |
+| attn14 | Reworded | 0 | 0 | 25 | 0 |
+| attn14 | Both | 0 | 0 | 24 | 0 |
+| attn19 | Familiar | 1 | 0 | 31 | 1 |
+| attn19 | Reworded | 0 | 0 | 25 | 0 |
+| attn19 | Both | 0 | 0 | 24 | 0 |
 
 ### Which stage of generation changed the decision?
 

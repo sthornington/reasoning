@@ -105,6 +105,34 @@ def checked(k, task):
     return results, (elapsed, sum(doc["buffers"].values()))
 
 
+def collect_evidence(path, cfg, log):
+    e = c.g.e
+    slots = cfg["batch"]
+    data = {}
+    with (
+        log.open("w") as stream,
+        e.server(
+            path,
+            str(c.m.runtime.SERVER),
+            slots=slots,
+            log=stream,
+            show_buffers=True,
+            context_per_slot=e.pr.CONTEXT,
+        ) as client,
+    ):
+        e.pr.check_template(client)
+        for key in season.LABELS:
+            student = e.Student(client, "direct", slots)
+            rows = asyncio.run(season.evaluate(student, "direct", label=key))
+            data[key] = {
+                "rows": rows,
+                "seconds": sum(call[-1] for call in student.engine.calls),
+            }
+    season.scores(data, season.b.load())
+    data["buffers"] = e.buffers(log.read_text(errors="replace"))
+    return data
+
+
 def run(k, task):
     out = marker(k, task)
     ROOT.mkdir(exist_ok=True)
@@ -113,31 +141,7 @@ def run(k, task):
     if checksum(path) != cfg["model"]:
         raise ValueError("Unexpected inputs")
     if task == "season":
-        e = c.g.e
-        slots = cfg["batch"]
-        log = out.with_suffix(".log")
-        data = {}
-        with (
-            log.open("w") as stream,
-            e.server(
-                path,
-                str(c.m.runtime.SERVER),
-                slots=slots,
-                log=stream,
-                show_buffers=True,
-                context_per_slot=e.pr.CONTEXT,
-            ) as client,
-        ):
-            e.pr.check_template(client)
-            for key in season.LABELS:
-                student = e.Student(client, "direct", slots)
-                rows = asyncio.run(season.evaluate(student, "direct", label=key))
-                data[key] = {
-                    "rows": rows,
-                    "seconds": sum(call[-1] for call in student.engine.calls),
-                }
-        season.scores(data, season.b.load())
-        data["buffers"] = e.buffers(log.read_text(errors="replace"))
+        data = collect_evidence(path, cfg, out.with_suffix(".log"))
         if checksum(path) != cfg["model"] or cfg != config(k, task):
             raise ValueError("Changed test")
         write(out, {"config": cfg, "data": data, "digest": digest(data)})

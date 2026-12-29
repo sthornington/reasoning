@@ -2,6 +2,7 @@
 
 import rule_joint_replay as replay
 import rule_joint_trial as trial
+import rule_joint_year as year
 from followups import row
 
 fit = trial.fit
@@ -262,8 +263,14 @@ def report():
         files = fit.checked()
         lines.extend(deployment(files))
         lines.extend(replay.report())
+        lines.extend(protected())
+        if trial.protect.DONE.exists():
+            files = {**files, **trial.protect.checked()}
+        lines.extend(sequential(files))
         lines.extend(behavior(files))
         lines.extend(isolated(files))
+        lines.extend(components(files))
+        lines.extend(year.report())
     return lines
 
 
@@ -368,3 +375,163 @@ def isolated(files):
             ]
         )
     return lines
+
+
+def components(files):
+    study = trial.parts
+    if not study.DONE.exists():
+        return []
+    available = [k for k in study.ARMS if trial.marker(k, "direct").exists()]
+    if not available or not all(
+        trial.marker(k, "direct").exists() for k in trial.isolate.ARMS
+    ):
+        return []
+    models = {**files, **trial.isolate.checked("repeat"), **study.checked()}
+    records = {}
+
+    target = categories("direct", b.teacher("direct"))
+    values = []
+    for k in ("repeat", "minus14", "minus19", *available):
+        p = trial.marker(k, "direct")
+        raw = trial.read(p)["data"]
+        result, _ = trial.checked(k, "direct", models)
+        v = records[k] = categories("direct", result)
+        search = v["All searches"][1]
+        stop = [
+            r["actions"][0][0]
+            for part in ("first", "second")
+            for r in raw[part]["rows"]
+        ]
+        count = sum(t in ("web", "facts") for t in stop)
+        values.append(
+            row(
+                k,
+                count,
+                stop.count("cutoff"),
+                stop.count("invalid"),
+                len(search),
+                len(search & target["All searches"][1]),
+                len(v["All readings"][1]),
+                len(v["All readings"][1] & target["All readings"][1]),
+            )
+        )
+    lines = [
+        "### Does keeping just one output of a block protect search?",
+        "",
+        "These [weight edits](ACTIVATIONS.md#does-the-search-depend-on-attention-or-the-feed-forward-update-in-block-14) silence the attention output projection (attn), the feed-forward down projection (ffn) or both (both). The number identifies the original block. Each edited file retains every parameter. Minus14 and Minus19 are separate physical block deletions. Repeat is the intact rerun. All six edited files were reloaded and the targeted projections verified as zero. Other bytes remain unchanged.",
+        "",
+        "Calls counts opening requests in the 240 search and reading problems. At limit and invalid also refer to opening replies. Search requires a complete minimal sequence and a correct grounded decision. The two overlap columns restrict successful cases to those solved by the teacher. This diagnostic uses the same problems that identified the two blocks.",
+        "",
+        "| File | Calls | At limit | Invalid | Search /192 | Overlap /47 | Read /48 | Overlap /33 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *values,
+        "",
+    ]
+    comparisons = []
+    for i in (14, 19):
+        keys = [f"{name}{i}" for name in ("attn", "ffn", "both", "minus")]
+        if not set(keys) <= set(records):
+            continue
+        for task in ("All searches", "All readings"):
+            a, z, both, removed = [records[k][task][1] for k in keys]
+            base = records["repeat"][task][1]
+            comparisons.append(
+                row(
+                    i,
+                    task,
+                    len(base),
+                    len(base & a),
+                    len(base & z),
+                    len(base & both),
+                    len((base & both) - a),
+                    len((base & both) - z),
+                    len(both ^ removed),
+                )
+            )
+    if comparisons:
+        lines.extend(
+            [
+                "Among successes of the intact rerun, the first three retained columns count those kept by each intervention. Restored counts cases lost with only the named output silenced and regained with both silenced. Disagreements counts all cases for which silencing both and physically removing the block gave different success outcomes.",
+                "",
+                "| Block | Task | Intact | Kept attn off | Kept ffn off | Kept both off | Restored from attn off | Restored from ffn off | Disagreements |",
+                "|---:|---|---:|---:|---:|---:|---:|---:|---:|",
+                *comparisons,
+                "",
+            ]
+        )
+    return lines
+
+
+def protected():
+    p = trial.protect
+    if not p.SCORES.exists():
+        return []
+    groups = j.config()[1]
+    ref = j.checked()
+    table = []
+    data = p.scores()
+    for arm, n in p.ARMS.items():
+        item = data["choices"][arm]
+        block = item["block"]
+        a = data["selection"][str(n)][str(block)]
+        z = data["check"][arm]
+        count = sum(v != old for (v, _), old in zip(z, ref["source"][1], strict=True))
+        table.append(
+            row(
+                arm,
+                block,
+                ", ".join(map(str, item["layout"])),
+                f"{j.cost(groups[0], a):.4f}",
+                f"{j.cost(groups[1], z):.4f}",
+                count,
+            )
+        )
+    return [
+        "### What happens when we protect block 14 at the same size?",
+        "",
+        "In the [replacement test](ACTIVATIONS.md#can-we-protect-block-14-without-spending-more-bytes) we put block 14 back and removed a different block at the same precision. Every other joint cut was fixed at each depth. Low and High use the smallest and largest costs on the 22 selection prompts. Check cost and changes use 22 other prompts. The file labels end with the total number of removed blocks. The same replacement need not be best at every depth.",
+        "",
+        "| File | Removed instead | All removed blocks | Select cost | Check cost | Check changes /22 |",
+        "|---|---:|---|---:|---:|---:|",
+        *table,
+        "",
+        "The decisions table compares each file against the intact student. Compare Low and High against the Joint file of the same depth. All three have exactly the same file size and parameter count. The first tool panels motivated the choice to protect block 14 and remain diagnostic.",
+        "",
+    ]
+
+
+def sequential(files):
+    chain = trial.chain
+    details = []
+    for n in trial.protect.DEPTHS:
+        if not chain.marker(n).exists():
+            continue
+        repairs = chain.checked("chain" + str(n))
+        files.update(repairs)
+        doc = trial.read(chain.marker(n))
+        data = doc["data"]
+        for name, errors in data["errors"].items():
+            details.append(
+                row(
+                    name + str(n),
+                    len(errors),
+                    f"{repairs[name + str(n)]['bytes']:,}",
+                    f"{errors[0]:.4f}",
+                    f"{errors[-1]:.4f}",
+                    f"{data['replay'][name]:.4f}",
+                )
+            )
+    if not details:
+        return []
+    return [
+        "### What if each correction sees the errors from earlier cuts?",
+        "",
+        "The [sequential distillation study](ACTIVATIONS.md#can-each-repair-learn-from-the-errors-of-earlier-repairs) changes the down projection before each gap in the Low files. Each pair starts with the same first correction. Local uses clean features from the intact student at every gap. Chain uses current features from the reduced file after all earlier corrections. The intact student supplies the targets and the 120B model remains the behavioral reference.",
+        "",
+        "The first and last errors are relative to the target updates in each fit, so the last target can differ between methods. Final error compares each reloaded file with the same intact residual after the last gap and divides by its norm. These diagnostics cover 1,023 training positions from 44 prompts. All test answers are generated independently.",
+        "",
+        "| File | Edits | Bytes | First fit error | Last fit error | Final residual error |",
+        "|---|---:|---:|---:|---:|---:|",
+        *details,
+        "",
+    ]

@@ -146,3 +146,83 @@ class JointTests(TestCase):
             set(parts.job().requires),
             {trial.marker(k, "direct") for k in trial.isolate.ARMS},
         )
+
+    def test_protection(self):
+        import rule_keep14 as p
+
+        cfg = {
+            "original": {
+                "2": [14, 19],
+                "4": [8, 13, 14, 19],
+                "8": [7, 8, 9, 10, 13, 14, 19, 21],
+            }
+        }
+
+        def measure(part, layout):
+            return [[2, k * 0.01] for k in [sum(layout)] * 3]
+
+        result = p.experiment(cfg, self.groups, measure)
+        record = {
+            "records": [
+                {
+                    str(j.mask(layout)): measure(0, layout)
+                    for layout in p.options([14, 19]).values()
+                }
+            ]
+        }
+        p.verify(cfg, self.groups, record, result)
+        changed = p.experiment(
+            cfg, self.groups, lambda i, l: [[1, 8]] * 3 if i else measure(i, l)
+        )
+        self.assertEqual(changed["choices"], result["choices"])
+        for arm, n in p.ARMS.items():
+            layout = set(result["choices"][arm]["layout"])
+            base = set(cfg["original"][str(n)])
+            self.assertEqual(base - layout, {14})
+            self.assertEqual(len(layout & j.f.WIDE), len(base & j.f.WIDE))
+            self.assertEqual(len(layout), n)
+            self.assertIn(p.DONE, trial.job(arm, "direct").requires)
+            self.assertIn(p.DONE, trial.job(arm, "fresh").requires)
+        bad = copy.deepcopy(result)
+        bad["selection"]["2"]["8"][0] = [2, 0.81]
+        self.assertRaises(ValueError, p.verify, cfg, self.groups, record, bad)
+        self.assertRaises(ValueError, p.options, [19])
+
+    def test_replication(self):
+        import rule_joint_year as y
+
+        for arm in y.ARMS:
+            v = y.job(arm)
+            self.assertIn(trial.marker(arm, "direct"), v.requires)
+            self.assertEqual(v.command[-2:], ("rule_joint_year.py", arm))
+            self.assertIn(y.other.season.marker("teacher"), v.requires)
+        self.assertEqual(len(set(y.ARMS)), 16)
+
+    def test_sequential(self):
+        import numpy as np
+
+        import rule_chain_fit as chain
+        import rule_chain_states as t
+
+        self.assertEqual(
+            chain.sites([7, 8, 9, 10, 13, 19, 21, 23]),
+            [(6, 10, 6), (12, 13, 8), (18, 19, 13), (20, 21, 14), (22, 23, 15)],
+        )
+        self.assertRaises(ValueError, chain.sites, [14, 19])
+        for arm, n in chain.ARMS.items():
+            self.assertIn(chain.marker(n), trial.job(arm, "fresh").requires)
+            self.assertIn(t.DONE, chain.job(n).requires)
+        code = "\n".join(t.sources())
+        self.assertIn("3244981248ULL-drop*109320192ULL", code)
+        self.assertIn("Start+site", code)
+        seq = np.arange(t.STRIDE * 3, dtype="f4")
+        x, y = chain.arrays(seq, [2, 1])
+        self.assertEqual(x.shape, (3, 8448))
+        self.assertEqual(y.shape, (3, 3072))
+        self.assertEqual(y[0, 0], 8448 * 2)
+        self.assertEqual(x[2, 0], t.STRIDE * 2)
+        allstates = np.arange(t.STRIDE * 3 * 20, dtype="f4")
+        a, b = chain.arrays(allstates, [2, 1], 14)
+        self.assertEqual(a[0, 0], 18 * t.STRIDE)
+        self.assertEqual(b[2, 0], 49 * t.STRIDE + 8448)
+        self.assertRaises(ValueError, chain.arrays, allstates[:-1], [2, 1], 14)

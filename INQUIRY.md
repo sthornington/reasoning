@@ -2,6 +2,10 @@
 
 **The 1.62B model recovered the ability to finish replies but lost most of the teacher’s successes.** Removing ten blocks saved 29.1% of the file. On 1,020 short prompts, plain removal yielded no correct answers. Repairing one projection restored 200. The 2.39B student got 419 right. On two extended logic panels the smaller file kept only four of 111 teacher successes. It completed none of 192 searches.
 
+[Keeping block 14 at a fixed size](INQUIRY.md#did-keeping-block-14-improve-the-smaller-files) recovered seven of 192 searches in one layout. That gain disappeared in the larger cuts. The [second evidence catalog](INQUIRY.md#did-the-search-failure-repeat-in-another-year) tests whether the original diagnosis transfers.
+
+The [two parts of block 19](INQUIRY.md#can-a-smaller-edit-do-more-damage-than-a-larger-one) interact. Leaving only its feed-forward update eliminated many searches that the student could still complete without either update.
+
 [Removing block 14](INQUIRY.md#which-block-stopped-the-wider-student-from-calling-tools) eliminated every valid opening tool call in the wider student. Removing block 19 left 120 calls. The [combined intervention](INQUIRY.md#did-updating-the-ranking-help-at-the-same-file-size) predicted exactly which first tokens the exported files would produce on the calibration check.
 
 The 1.62B repair also lost all four pairs the 2.39B model solved in a [broader test of reasoning and games](INQUIRY.md#how-early-did-the-broader-reasoning-loss-appear). The effect of skipping a single block was fairly repeatable for tool requests and logic. The combined ranking was much less stable. [Did the rankings carry over to a wider model?](INQUIRY.md#does-the-ranking-carry-over-to-the-intact-student) · [How well did the block rankings repeat?](INQUIRY.md#how-well-did-the-block-rankings-repeat)
@@ -6614,3 +6618,52 @@ Lower cost means the distribution of next tokens stayed closer to the intact mod
 | 14 and 19 | 0 | 171 | 37 | 0 | 11 |
 
 The [paired outcomes](reports/cognition.md#can-we-isolate-which-deletion-stopped-the-search) show that removing block 19 lost three of the 29 searches the intact rerun solved and gained one. Removing block 14 lost all 29. The intact rerun changed one search outcome and two reading outcomes compared with the earlier intact run. The 120B teacher completed 47 minimal searches and 33 readings. These panels were reused to diagnose the failure, so the result needs independent replication.
+
+### Can a smaller edit do more damage than a larger one?
+
+**Yes, in block 19.** We silenced the two outputs of this block separately and together. Silencing attention left four successful searches out of 192. Silencing both outputs left 27. Among cases the intact rerun solved, 22 searches lost when attention was silenced came back after silencing the feed-forward output too.
+
+| Block | Output silenced | Valid opening calls /240 | Minimal searches /192 | Teacher searches kept /47 | Readings /48 |
+|---|---|---:|---:|---:|---:|
+| None | None | 146 | 29 | 10 | 36 |
+| 14 | Attention | 79 | 13 | 6 | 12 |
+| 14 | Feed-forward | 0 | 0 | 0 | 24 |
+| 14 | Both | 0 | 0 | 0 | 10 |
+| 19 | Attention | 25 | 4 | 2 | 36 |
+| 19 | Feed-forward | 156 | 23 | 8 | 25 |
+| 19 | Both | 120 | 27 | 10 | 30 |
+
+The [component comparison](reports/cognition.md#does-keeping-just-one-output-of-a-block-protect-search) confirms that silencing both outputs reproduced the search and reading outcomes of physically removing that block in every case. Silencing projections alone saves no space. In block 14 the feed-forward output was necessary for every valid opening tool call on these panels. In block 19 the effect of the feed-forward output depended on what attention had done. These are local findings from one student.
+
+### Did keeping block 14 improve the smaller files?
+
+**Only one of six replacements restored any searches.** We put block 14 back, held the rest of the cut fixed and removed another block with the same byte cost. We tried both the lowest and highest predicted disruption on the selection prompts. We tested each file without any further repair.
+
+| Removed | Stored parameters | File bytes | First requests /192 | Minimal searches /192 | Teacher searches kept /47 | Readings /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| 14 and 19 | 3,026,340,864 | 1,741,542,976 | 0 | 0 | 0 | 11 |
+| 8 and 19 | 3,026,340,864 | 1,741,542,976 | 8 | 7 | 4 | 30 |
+| 19 and 20 | 3,026,340,864 | 1,741,542,976 | 0 | 0 | 0 | 25 |
+| Four blocks, either replacement | 2,807,700,480 | 1,624,596,672 | 0 | 0 | 0 | 0 |
+| Eight blocks, either replacement | 2,370,419,712 | 1,392,326,112 | 0 | 0 | 0 | 0 |
+
+Removing 8 and 19 kept seven of the intact rerun’s 29 successful searches. It lost 22. In reading it kept 28 of 33 teacher successes, the same count as the intact rerun. Keeping the critical block did not guarantee that the remaining network could use it. See [the replacement choices](reports/cognition.md#what-happens-when-we-protect-block-14-at-the-same-size) and [the complete decisions](reports/cognition.md#does-reconsidering-each-cut-protect-complete-decisions).
+
+### Did the search failure repeat in another year?
+
+We tested the same files on a [second catalog](reports/cognition.md#does-the-result-repeat-with-a-different-evidence-year) with different records, card numbers, topics and months. There are 120 searches and 24 reading controls with the evidence supplied. The same case appears in two wordings. Both requires success under each wording and the teacher comparison counts the exact cases retained.
+
+| Model or edit | Familiar /120 | Reworded /120 | Both /120 | Teacher searches kept /45 | Both readings /24 | Teacher readings kept /18 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 51 | 59 | 45 | 45 | 18 | 18 |
+| Intact | 32 | 25 | 24 | 15 | 11 | 11 |
+| Remove 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Remove 19 | 21 | 22 | 15 | 10 | 13 | 13 |
+| Silence feed-forward 14 | 0 | 0 | 0 | 0 | 17 | 12 |
+| Silence feed-forward 19 | 29 | 24 | 21 | 11 | 9 | 9 |
+| Silence attention 14 | 12 | 0 | 0 | 0 | 1 | 1 |
+| Silence attention 19 | 1 | 0 | 0 | 0 | 15 | 15 |
+
+**Two effects repeated.** The intact model solved 24 searches under both wordings. Removing block 14 or silencing only its feed-forward output reduced that to zero. With the feed-forward output silenced the model still solved 17 readings under both wordings, including 12 of the teacher’s 18 successes. This separates a loss of search performance from a complete loss of reading ability.
+
+In block 19, silencing attention alone left no successful searches under both wordings. Removing the entire block left 15. The original ordering between the full deletion and the attention intervention held on both catalogs. The feed-forward intervention in block 19 now kept more searches than removing the whole block. The exact ordering of all edits depends on the test. Neither study establishes that a given numbered block will have the same role in other models.
