@@ -23,6 +23,7 @@ import rule_keep_turns as keep
 import rule_local_repair as local
 import rule_margin_trade as tradeoff
 import rule_narrow_card as card
+import rule_pair_distill as paired
 import rule_prefix_edit as prefix
 import rule_product_files as product
 import rule_product_trade as trade
@@ -72,6 +73,7 @@ NARROW_RESETS = (
     slope.reset,
     calc.reset,
     tradeoff.reset,
+    paired.reset,
     STRIDE_RESET,
 )
 PACKED_STUDIES = (
@@ -92,6 +94,7 @@ PACKED_STUDIES = (
     slope,
     calc,
     tradeoff,
+    paired,
 )
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
@@ -137,6 +140,7 @@ def family(arm):
         slope,
         calc,
         tradeoff,
+        paired,
     ):
         if arm in (*study.ARMS, study.reset):
             return study, study.reset

@@ -182,6 +182,7 @@ def report():
                 a.d.slope,
                 a.d.calc,
                 a.d.tradeoff,
+                a.d.paired,
             )
             for name, refs in s.CONTROLS.items()
             for ref in refs

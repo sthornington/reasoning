@@ -239,6 +239,7 @@ def sequence_jobs():
             slope = rule_anchor_trial.slope
             calc = rule_anchor_trial.calc
             tradeoff = rule_anchor_trial.tradeoff
+            paired = rule_anchor_trial.paired
             order = (
                 placement.PARENT,
                 *placement.ARMS,
@@ -251,6 +252,7 @@ def sequence_jobs():
                 *slope.ARMS,
                 *calc.ARMS,
                 *tradeoff.ARMS,
+                *paired.ARMS,
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS[1:],
@@ -261,7 +263,7 @@ def sequence_jobs():
             panel_jobs = list(rule_budget_panel.jobs(order))
             priority_panels = {
                 rule_budget_panel.marker(arm)
-                for study in (slope, tradeoff)
+                for study in (slope, tradeoff, paired)
                 for arm in study.ARMS
             }
             for job in panel_jobs:
@@ -317,6 +319,10 @@ def sequence_jobs():
                             yield from rule_product_alone.jobs(tradeoff.ARMS)
                             for arm in (*tradeoff.ARMS, tradeoff.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
+                            yield paired.job()
+                            yield from rule_product_alone.jobs(paired.ARMS)
+                            for arm in (*paired.ARMS, paired.reset):
+                                yield rule_anchor_trial.job(arm, "direct")
                             yield from rule_letter_roles.jobs()
                             yield calc.job()
                             yield from rule_product_alone.jobs(calc.ARMS)
@@ -325,7 +331,7 @@ def sequence_jobs():
                             yield rule_cold_room.prepare_job()
                             yield rule_cold_room.job(rule_cold_room.TEACHER)
                             yield rule_cold_room.job("during")
-                            for study in (slope, tradeoff):
+                            for study in (slope, tradeoff, paired):
                                 for arm in (*study.ARMS, study.reset):
                                     yield rule_anchor_trial.job(arm, "year")
                             yield from (
@@ -349,7 +355,7 @@ def sequence_jobs():
                         for panel in rule_anchor_trial.live.PANELS:
                             for arm in (*study.ARMS, study.reset):
                                 yield rule_anchor_trial.job(arm, panel)
-                    for arm in (*pull.ARMS, *sites.ARMS, *slope.ARMS, *calc.ARMS, *tradeoff.ARMS):
+                    for arm in (*pull.ARMS, *sites.ARMS, *slope.ARMS, *calc.ARMS, *tradeoff.ARMS, *paired.ARMS):
                         yield rule_transfer_work.job(arm)
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
@@ -395,6 +401,7 @@ def sequence_jobs():
                 *slope.ARMS,
                 *calc.ARMS,
                 *tradeoff.ARMS,
+                *paired.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -425,6 +432,7 @@ def sequence_jobs():
         *rule_anchor_trial.slope.ARMS,
         *rule_anchor_trial.calc.ARMS,
         *rule_anchor_trial.tradeoff.ARMS,
+        *rule_anchor_trial.paired.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

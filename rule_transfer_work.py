@@ -30,6 +30,7 @@ PACKED = (
     *trial.slope.ARMS,
     *trial.calc.ARMS,
     *trial.tradeoff.ARMS,
+    *trial.paired.ARMS,
 )
 ARMS = (*SMALL, *FULL, *NARROW, *PACKED, RESET)
 UNEDITED = (CUT, RESET, "bare", trial.NARROW_RESET)
@@ -64,6 +65,7 @@ COMPARE = {
     **trial.slope.CONTROLS,
     **trial.calc.CONTROLS,
     **trial.tradeoff.CONTROLS,
+    **trial.paired.CONTROLS,
 }
 
 
@@ -107,6 +109,8 @@ def job(arm):
         deps.extend(marker(k) for k in (trial.calc.PARENT, "during"))
     if arm in trial.tradeoff.ARMS:
         deps.extend(marker(k) for k in (trial.tradeoff.PARENT, "during"))
+    if arm in trial.paired.ARMS:
+        deps.extend(marker(k) for k in (trial.paired.PARENT, "during"))
     if arm in trial.sites.ARMS:
         deps.extend(marker(k) for k in (trial.sites.PARENT, "during", *trial.pull.ARMS))
     if arm in PROJECTION:

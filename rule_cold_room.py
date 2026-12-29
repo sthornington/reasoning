@@ -17,7 +17,7 @@ from width_study import read
 
 e, t, w = station.e, station.t, fork.w
 TEACHER = "teacher"
-EARLY = ("during", "half-high", t.slope.ARMS[0], t.tradeoff.ARMS[2])
+EARLY = ("during", "half-high", t.slope.ARMS[0], t.tradeoff.ARMS[2], *t.paired.ARMS[:2])
 LATER = (
     t.tradeoff.ARMS[0],
     t.tradeoff.ARMS[1],
@@ -25,6 +25,7 @@ LATER = (
     t.slope.ARMS[1],
     t.contrast.ARMS[0],
     "plain",
+    *t.paired.ARMS[2:],
 )
 STUDENTS = (*EARLY, *LATER)
 ROLES = (TEACHER, *STUDENTS)

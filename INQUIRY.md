@@ -8624,6 +8624,8 @@ Keeping the token and competitor fixed reduced mean absolute prediction error fo
 
 The [next weight exchange](ACTIVATIONS.md#which-four-restorations-should-we-pay-for) compares 60 ways to place the same number of channels at 1.62 GB. It asks whether measuring the effects of restoring weights to the smaller file predicts useful placements better than measuring removals from the larger file. Each candidate gets the score of its least preserved skill first.
 
+A [separate distillation experiment](ACTIVATIONS.md#can-the-smaller-file-learn-which-internal-change-goes-with-a-new-answer) keeps every Path cut and trains the existing adapter. It asks whether matching how the wider student's internal state changes between two related problems helps beyond learning the same verified answers. Two controls reverse the target direction or move the training signal to different layers. The exported model needs no wider reference at runtime.
+
 ### What did reserving time for a tool call change?
 
 **The same 3.25B file solved 68 more searches when it had room to finish a tool call.** The original and reserved runs both allowed up to 768 tokens per reply. If the student was still working at token 741, the reserved run used three tokens to close the work field and left 24 for the action. Immediate used the same instruction and closed the field before generation.

@@ -125,6 +125,10 @@ def report():
             )
     for new, old in (
         (("during", "first"), ("during", "deliberating")),
+        *(
+            ((c.t.paired.ARMS[0], "deliberating"), (ref, "deliberating"))
+            for ref in (c.t.paired.PARENT, *c.t.paired.ARMS[1:])
+        ),
         ((c.t.tradeoff.ARMS[2], "deliberating"), (c.t.slope.ARMS[0], "deliberating")),
         (
             (c.t.tradeoff.ARMS[0], "deliberating"),

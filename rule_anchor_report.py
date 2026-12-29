@@ -347,6 +347,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.slope,
             trial.calc,
             trial.tradeoff,
+            trial.paired,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -390,6 +391,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.slope,
                 trial.calc,
                 trial.tradeoff,
+                trial.paired,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -472,6 +474,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.slope: "### Did cutting three more groups per layer preserve independent decisions?",
         trial.calc: "### Did the arithmetic exchanges preserve independent decisions?",
         trial.tradeoff: "### Did the four restorations preserve independent decisions at the same cost?",
+        trial.paired: "### Did paired distillation improve autonomous decisions?",
         trial.mix: "### Did predicted combinations preserve independent decisions?",
         trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
@@ -508,6 +511,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.slope,
                 trial.calc,
                 trial.tradeoff,
+                trial.paired,
             )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
@@ -723,6 +727,7 @@ def intact():
     import rule_margin_trace_report
     import rule_margin_trade_report
     import rule_narrow_report
+    import rule_pair_distill_report
     import rule_prefix_report
     import rule_product_alone_report
     import rule_product_copy_report
@@ -823,6 +828,9 @@ def intact():
         + behavior(trial.calc, trial.calc.reset)
         + rule_card_contrast_report.deployment(trial.calc)
         + rule_cold_room_report.report()
+        + rule_pair_distill_report.report()
+        + behavior(trial.paired, trial.paired.reset)
+        + rule_card_contrast_report.deployment(trial.paired)
         + rule_width_mix_report.report()
         + rule_width_repeat.report()
         + behavior(trial.mix, trial.mix.reset)
