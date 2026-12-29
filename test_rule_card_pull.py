@@ -11,6 +11,23 @@ except ImportError:
 
 
 class Pull(TestCase):
+    def test_margin_subset_is_selected_before_the_edit(self):
+        import rule_card_pull_report as r
+
+        base = {k: [[1, -2, 0] for _ in range(48)] for k in p.e.PANELS}
+        changed = {k: [[1, -2, 0] for _ in range(48)] for k in p.e.PANELS}
+        for k in p.e.PANELS:
+            base[k][1] = [-1, 1, 1]
+            changed[k][3] = [2, -3, 0]
+            changed[k][5] = [-1, 1, 1]
+            changed[k][7] = [1, -1, 0]
+        self.assertEqual(
+            r.gaps(base, changed, True), [4, "-2.0000", "-3.0000", 0, 4, 0]
+        )
+        self.assertEqual(
+            r.gaps(base, changed, False), [48, "-2.0000", "-2.0000", 4, 4, 40]
+        )
+
     @skipIf(torch is None, "requires torch")
     def test_target_difference_and_protected_positions(self):
         rng = torch.Generator().manual_seed(313)

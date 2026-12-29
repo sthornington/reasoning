@@ -6,6 +6,8 @@ The [1.38 GB replication](INQUIRY.md#did-the-pairing-advantage-repeat-at-138-gb)
 
 [One failure appeared before compression](INQUIRY.md#why-did-the-student-request-a-card-it-already-had). With a card supplied, adding an irrelevant reading switched the full trained student from the right archive request to asking for that card again in 22 of 24 decisions. Removing its training adapter eliminated those redundant requests but also lost useful searches.
 
+[Copying the adapter response](INQUIRY.md#could-the-student-ignore-an-irrelevant-reading-by-copying-its-own-response) from the same question without the irrelevant reading made the correct tool less competitive. Reversing that change often helped the score. Neither direction recovered a single correct opening on the targeted examples.
+
 Choosing [new channel groups at fixed size](INQUIRY.md#did-the-new-channel-groups-preserve-reasoning) reduced the error in the model's internal responses by 11.3%. On independent multiplication the best new layout solved 16 of 32 pairs, ahead of the mismatched control at 11 and behind the original layout at 17. The 120B teacher solved all 32.
 
 The edit was [sensitive to the instructions](INQUIRY.md#what-changed-at-the-same-24-token-limit). At the same 24-token action limit it gained 29 searches under one instruction and lost five under the other. Only four searches succeeded in every setting tested, compared with six before the edit.
@@ -8230,6 +8232,25 @@ The larger prediction error already appeared on the examples used to choose the 
 The [paired and broader checks](reports/cognition.md#which-channel-groups-can-replace-the-original-cuts-in-aligned18-alone) supply the correct preceding tokens. Eight successes were shared across all five layouts. They were four arithmetic and four ordering pairs with the preceding work supplied. Only the mismatched control added a multiplication pair. The full student passed 42 of 56.
 
 The [independent test](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit) requires four correct replies per pair. Across all five layouts, no rejected reply contained the correct product even as a separate run of digits among other text. Just one reply hit the limit. The full student got 125 individual answers and 30 pairs right. The 120B teacher got all 128 answers and all 32 pairs right at the same 24-token limit. These responses give no evidence that relaxing output format alone would recover the lost ability.
+
+### Could the student ignore an irrelevant reading by copying its own response?
+
+**No. Even the direct activation change moved the model away from the correct action.** We tested a [self-distillation method](ACTIVATIONS.md#can-the-student-reuse-its-own-adapter-response-when-a-measurement-is-irrelevant) on the 1.72 GB student. The same card was supplied in both versions of the question. One version also displayed an unrelated measurement. The right first move in both was to ask the archive for the missing record.
+
+At sixteen layers we measured the change in the adapter's four coefficients when the unrelated measurement disappeared. We added those changes at the first decision position, then independently tested whether an edit of the existing input factors could learn that adjustment. Only the activation experiment had access to the paired question at test time. The reloaded files had the same size and passed rollback checks.
+
+**All three edits missed all 48 target openings**, including the 24 where the original student chose the right tool without the unrelated measurement. These 48 observations cover four wordings of twelve decisions across six topics. The [exploratory score comparison](reports/cognition.md#could-the-same-adapter-reuse-the-response-without-a-distractor) below isolates those 24. The score is the correct archive token's logit minus its strongest competitor. The original mean was −1.500. Larger values favor the archive.
+
+| Change | Where applied | Mean after | Improved | Worse | Tied |
+|---|---|---:|---:|---:|---:|
+| Matched question | Activation | −1.706 | 1 | 23 | 0 |
+| Other topic | Activation | −1.732 | 0 | 24 | 0 |
+| Reversed | Activation | −1.260 | 23 | 0 | 1 |
+| Matched question | Weights | −1.654 | 0 | 24 | 0 |
+| Other topic | Weights | −1.526 | 6 | 11 | 7 |
+| Reversed | Weights | −1.401 | 20 | 1 | 3 |
+
+The matched and reversed changes moved the score in opposite directions even before fitting the weights. This rules out fitting error as the sole explanation for the failure. The test combines all sixteen layers. Some may compensate for errors introduced earlier. A layer-by-layer test is needed to separate those effects. Complete searches are scored independently.
 
 ### Why did the student request a card it already had?
 

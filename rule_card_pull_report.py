@@ -17,6 +17,27 @@ def counts(base, rows):
     )
 
 
+def gaps(before, changed, clean):
+    """Always select on the unedited decision without the measurement."""
+    values = []
+    for key in p.e.PANELS:
+        base, current = before[key], changed[key]
+        p.c.check_rows(base)
+        p.c.check_rows(current)
+        for j in range(3, 48, 4):
+            if not clean or base[j - 2][2]:
+                values.append((base[j][1], current[j][1]))
+    if not values:
+        return [0, "—", "—", 0, 0, 0]
+    return [
+        len(values),
+        *(f"{fmean(col):.4f}" for col in zip(*values, strict=True)),
+        sum(y > x for x, y in values),
+        sum(y < x for x, y in values),
+        sum(y == x for x, y in values),
+    ]
+
+
 def report():
     if not p.DONE.is_file():
         return []
@@ -25,6 +46,7 @@ def report():
     one = data["files"][p.ARMS[0]]
     fit = []
     rows = []
+    scores = []
     for key in p.e.PANELS:
         rows.append(row("Original", "Original", key, *counts(before[key], before[key])))
     for arm, rec in data["files"].items():
@@ -38,6 +60,8 @@ def report():
             )
         )
         for kind in ("activation", "weight"):
+            for label, clean in (("All", False), ("Clean correct", True)):
+                scores.append(row(arm, kind, label, *gaps(before, rec[kind], clean)))
             for key in p.e.PANELS:
                 rows.append(row(arm, kind, key, *counts(before[key], rec[kind][key])))
     return [
@@ -50,6 +74,12 @@ def report():
         "| File | Intervention | Wording | Missing | Card | Missing with distractor | Card with distractor | Gained | Lost elsewhere | All /12 |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "These exploratory margins subtract the strongest competing logit from the score of the correct archive token with the distractor. Higher is better. Clean correct selects the subset where the original model chose the right token without the distractor. All four wordings of the same decisions contribute, so rows within a topic are related.",
+        "",
+        "| File | Intervention | Subset | Cases | Original | Changed | Improved | Worsened | Tied |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *scores,
         "",
         "These means over sixteen layers use the rounded input factors on the selection sample. Change is the requested coefficient displacement norm. Error and leakage are squared errors relative to its square on the 48 openings and 392 protected positions, respectively.",
         "",

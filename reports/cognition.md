@@ -28412,6 +28412,68 @@ At each narrowed layer the two masks see exactly the same incoming state, includ
 | group-small-rotated | 24 | 6 | 0.685376 | 0.977120 | 0.684638 | 0.967773 | 4 | 2 |
 | group-small-rotated | 25 | 8 | 0.781914 | 1.099853 | 0.786979 | 1.015698 | 5 | 1 |
 
+### Could the same adapter reuse the response without a distractor?
+
+The [adapter intervention](ACTIVATIONS.md#can-the-student-reuse-its-own-adapter-response-when-a-measurement-is-irrelevant) kept all 2,969,616,384 parameters in 1,716,786,560 bytes including the adapter. Reload and rollback checks passed. Activation uses the matching prompts during testing. Weight uses only the edited model.
+
+Each display has twelve cases. Missing needs the database and Card needs the archive. The next two columns repeat those displays with an unrelated measurement. Gained counts recovered archive openings on Card with a distractor. Lost elsewhere counts newly incorrect actions across the other three displays. All requires the correct first token in all four. Finished commands and supported decisions are separate tests.
+
+| File | Intervention | Wording | Missing | Card | Missing with distractor | Card with distractor | Gained | Lost elsewhere | All /12 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | Original | Check | 12 | 0 | 9 | 0 | 0 | 0 | 0 |
+| Original | Original | Reworded | 12 | 3 | 6 | 0 | 0 | 0 | 0 |
+| Original | Original | Third | 10 | 10 | 9 | 0 | 0 | 0 | 0 |
+| Original | Original | Fourth | 6 | 11 | 6 | 0 | 0 | 0 | 0 |
+| pull-matched | activation | Check | 12 | 0 | 9 | 0 | 0 | 0 | 0 |
+| pull-matched | activation | Reworded | 12 | 3 | 6 | 0 | 0 | 0 | 0 |
+| pull-matched | activation | Third | 10 | 10 | 9 | 0 | 0 | 0 | 0 |
+| pull-matched | activation | Fourth | 6 | 11 | 6 | 0 | 0 | 0 | 0 |
+| pull-matched | weight | Check | 12 | 0 | 9 | 0 | 0 | 0 | 0 |
+| pull-matched | weight | Reworded | 12 | 3 | 7 | 0 | 0 | 0 | 0 |
+| pull-matched | weight | Third | 10 | 10 | 9 | 0 | 0 | 0 | 0 |
+| pull-matched | weight | Fourth | 7 | 12 | 6 | 0 | 0 | 0 | 0 |
+| pull-rotated | activation | Check | 12 | 0 | 9 | 0 | 0 | 0 | 0 |
+| pull-rotated | activation | Reworded | 12 | 3 | 6 | 0 | 0 | 0 | 0 |
+| pull-rotated | activation | Third | 10 | 10 | 9 | 0 | 0 | 0 | 0 |
+| pull-rotated | activation | Fourth | 6 | 11 | 6 | 0 | 0 | 0 | 0 |
+| pull-rotated | weight | Check | 12 | 0 | 9 | 0 | 0 | 0 | 0 |
+| pull-rotated | weight | Reworded | 12 | 3 | 7 | 0 | 0 | 0 | 0 |
+| pull-rotated | weight | Third | 10 | 10 | 9 | 0 | 0 | 1 | 0 |
+| pull-rotated | weight | Fourth | 5 | 12 | 6 | 0 | 0 | 1 | 0 |
+| pull-reverse | activation | Check | 12 | 0 | 9 | 0 | 0 | 0 | 0 |
+| pull-reverse | activation | Reworded | 12 | 3 | 6 | 0 | 0 | 0 | 0 |
+| pull-reverse | activation | Third | 10 | 10 | 9 | 0 | 0 | 0 | 0 |
+| pull-reverse | activation | Fourth | 6 | 11 | 6 | 0 | 0 | 0 | 0 |
+| pull-reverse | weight | Check | 12 | 0 | 9 | 0 | 0 | 0 | 0 |
+| pull-reverse | weight | Reworded | 12 | 1 | 7 | 0 | 0 | 2 | 0 |
+| pull-reverse | weight | Third | 10 | 9 | 9 | 0 | 0 | 1 | 0 |
+| pull-reverse | weight | Fourth | 7 | 11 | 5 | 0 | 0 | 1 | 0 |
+
+These exploratory margins subtract the strongest competing logit from the score of the correct archive token with the distractor. Higher is better. Clean correct selects the subset where the original model chose the right token without the distractor. All four wordings of the same decisions contribute, so rows within a topic are related.
+
+| File | Intervention | Subset | Cases | Original | Changed | Improved | Worsened | Tied |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| pull-matched | activation | All | 48 | -1.9896 | -2.1497 | 2 | 43 | 3 |
+| pull-matched | activation | Clean correct | 24 | -1.5000 | -1.7057 | 1 | 23 | 0 |
+| pull-matched | weight | All | 48 | -1.9896 | -2.1211 | 2 | 45 | 1 |
+| pull-matched | weight | Clean correct | 24 | -1.5000 | -1.6536 | 0 | 24 | 0 |
+| pull-rotated | activation | All | 48 | -1.9896 | -2.1706 | 2 | 44 | 2 |
+| pull-rotated | activation | Clean correct | 24 | -1.5000 | -1.7318 | 0 | 24 | 0 |
+| pull-rotated | weight | All | 48 | -1.9896 | -2.0130 | 16 | 22 | 10 |
+| pull-rotated | weight | Clean correct | 24 | -1.5000 | -1.5260 | 6 | 11 | 7 |
+| pull-reverse | activation | All | 48 | -1.9896 | -1.8112 | 42 | 1 | 5 |
+| pull-reverse | activation | Clean correct | 24 | -1.5000 | -1.2604 | 23 | 0 | 1 |
+| pull-reverse | weight | All | 48 | -1.9896 | -1.9062 | 35 | 3 | 10 |
+| pull-reverse | weight | Clean correct | 24 | -1.5000 | -1.4010 | 20 | 1 | 3 |
+
+These means over sixteen layers use the rounded input factors on the selection sample. Change is the requested coefficient displacement norm. Error and leakage are squared errors relative to its square on the 48 openings and 392 protected positions, respectively.
+
+| File | Change | Error | Leakage |
+|---|---:|---:|---:|
+| pull-matched | 0.140676 | 0.219589 | 0.048807 |
+| pull-rotated | 0.140676 | 0.223806 | 0.048418 |
+| pull-reverse | 0.140676 | 0.219726 | 0.048674 |
+
 ### Which width combinations did the individual interventions predict?
 
 The [two-endpoint study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) changes the output of one feed-forward layer at a time. The other projection receives the same input. The first product and first missing-card batches also check each activation against a direct change of weights.
