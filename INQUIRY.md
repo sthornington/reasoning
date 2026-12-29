@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+The first Match edit broke 161 of 240 opening commands. Protecting the opening choice while suppressing the edit on later tokens cut that to one. Compared with the unedited 3.22B student, the revised edit gained six teacher searches on the first test and one on the other year. It lost one teacher reading. The adapter adds 23,360 bytes.
+
+[Did the edit transfer across model sizes?](INQUIRY.md#did-the-edit-transfer-across-model-sizes) · [Can the edit leave the rest of a command alone?](INQUIRY.md#can-the-edit-leave-the-rest-of-a-command-alone)
+
+The earlier Plain fit raised completed searches from 29 to 46 on the first test. The intact 3.22B student kept only 15 of the teacher’s 47 successes. The other year brought no net search gain and one lost reading. The edit also cost two game wins.
+
 The four-cut student solved two of 56 reasoning pairs and won no games. One new edit recovered five teacher searches across two tests without losing earlier teacher searches. It still lost two teacher readings. This file fails the reasoning requirement.
 
 [How much reasoning survived?](INQUIRY.md#did-the-tool-edit-preserve-reasoning-and-play) · [What transferred across catalogs?](INQUIRY.md#did-crossing-the-questions-and-cards-help) · [What did the wording change?](INQUIRY.md#why-did-rewording-trigger-extra-requests)
@@ -6883,6 +6889,37 @@ Match places extra weight on the interaction between the question and card. Plai
 
 **The primary comparison failed to beat plain fitting on teacher overlap.** Match cut unnecessary database requests on the full reworded panel from 23 to one relative to the earlier edit. It raised them from one to 13 under familiar wording. It completed zero database-first searches under both wordings even though it named the correct exhibit 40 times in both. The eleven successes were all web-first searches.
 
-**The simpler Lift comparison deserves replication.** It kept all previously shared teacher searches and gained three on the first test and two on the other year. It lost one other search on the first test. Reading stayed at eleven because two teacher successes replaced two others. Lift missed 33 and 35 teacher searches respectively. It kept only 11 of 33 teacher readings on the first test and one of 18 on the other year. Both unedited runs reproduced all original actions after adapter removal. The intact student is the next test of whether the fitting rule transfers.
+**The simpler Lift comparison showed a small gain on this file.** It kept all previously shared teacher searches and gained three on the first test and two on the other year. It lost one other search on the first test. Reading stayed at eleven because two teacher successes replaced two others. Lift missed 33 and 35 teacher searches respectively. It kept only 11 of 33 teacher readings on the first test and one of 18 on the other year. Both unedited runs reproduced all original actions after adapter removal. We [repeated the procedure on the intact student](INQUIRY.md#did-the-edit-transfer-across-model-sizes).
 
 **Where did the searches fail?** On the first test Match requested the right exhibit on 65 of 144 cases that needed it. The [remaining decisions](reports/cognition.md#what-happened-after-a-correctly-addressed-database-request) split into 32 wrong or absent second requests, 25 unnecessary follow-ups, five wrong verdicts with correct supporting values and three complete successes. Lift had 16 correct initial commands. Nine added an unnecessary request, three gave a wrong verdict and four finished correctly. The [follow-up experiment](ACTIVATIONS.md#can-an-edit-learn-to-finish-a-search-without-changing-the-opening) targets these later decisions.
+
+### Did the edit transfer across model sizes?
+
+**Lift’s gains did not transfer.** We refitted each edit on the 26-block student’s own final feed-forward activations. This tests the [same fitting rules](ACTIVATIONS.md#does-the-matching-rule-transfer-to-the-intact-student) at two depths of one student family. The 480 training displays and both development tests stayed fixed. The second year again requires success under both wordings. Kept counts searches the teacher also solved.
+
+| Intact file | Searches /192 | Kept /47 | Read /48 | Other year /120 | Kept /45 | Read /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Unedited | 29 | 10 | 36 | 24 | 15 | 11 |
+| Match | 10 | 2 | 10 | 9 | 6 | 3 |
+| Plain | 46 | 15 | 36 | 24 | 15 | 10 |
+| Lift | 30 | 10 | 36 | 22 | 14 | 11 |
+| Sign | 0 | 0 | 20 | 0 | 0 | 7 |
+| Mid | 32 | 14 | 35 | 20 | 14 | 11 |
+
+**Plain recovered 17 searches without losing any on the first test.** Sixteen began with a database command and one with a web request. Five of the gains were teacher successes. Plain still missed 32 teacher searches and five teacher readings. On the second year it exchanged one teacher search for another and lost one teacher reading. Removing the adapters reproduced the original actions on both tests.
+
+The [direct comparison](reports/cognition.md#can-a-rank-one-edit-recover-the-database-command) allows only 24 tokens per action. The teacher completed 188 of 192 searches under the [longer deliberation setting](reports/cognition.md#which-searches-survive-when-the-teacher-can-deliberate). The direct scores say little about that stronger target. The adapter adds 11,520 parameters and 23,360 bytes. For Plain the first panel took 17.24 seconds of inference against 14.08 unedited. Device allocation including context rose from 3,689.79 to 3,689.81 MiB. The number and length of calls changed. These edits save no space.
+
+**Plain fails the preservation test.** With 768 tokens per turn, the student answered 74 of 112 unaided questions correctly, up from 70. It solved 33 of 56 pairs, up from 32. The [individual comparisons](reports/cognition.md#did-the-final-block-edits-also-preserve-reasoning-and-play) show three newly solved pairs and two losses, one evidence pair and one riddle. Both losses were teacher successes. Plain retained 31 of the teacher’s 48 pairs and solved zero of eight logic pairs. Wins fell from 11 to nine on the 12 games the teacher won. Rerunning the unedited file through the same loader reproduced all 112 original answer records and all 12 game records exactly.
+
+### Can the edit leave the rest of a command alone?
+
+Match produced 161 invalid or unfinished opening actions out of 240 on the intact student. Plain produced one. To test whether the database preference was interfering with later tokens, we supplied correct command prefixes and refitted only the input side of each adapter. We constrained it to preserve its response on 480 training openings while suppressing its response later in the command.
+
+On 1,560 [held-out positions](reports/cognition.md#can-the-database-edit-leave-the-remaining-tokens-alone) from the same training exhibits, both protected edits retained about 2% of their original activity. On [480 other openings](reports/cognition.md#how-well-did-the-opening-constraint-transfer), the relative root mean square change ranged from 3% to 14% with protection and 109% to 179% without it.
+
+**The distinction survived live generation.** On the first test, protected Match fixed all 161 malformed or unfinished openings and introduced one new failure. Of those 161 cases, 27 became complete searches. Dropping the protection also fixed the formatting but lost all 22 correct initial database requests. The protected edit retained 18 of those and gained seven. On the [same 18 cases](reports/cognition.md#what-changed-on-the-same-commands-after-suppression) it finished ten searches, up from seven. The unedited file had zero malformed openings and zero correct database requests.
+
+**The gain in correct decisions was smaller.** Protected Match solved 44 searches compared with 29 unedited. It kept all ten previously shared teacher successes and added six. It still missed 31 of the teacher’s 47 successes. The 36 reading successes stayed identical. On the other year, invalid openings fell from 89 to zero with familiar wording and from 77 to 13 after rewording. Requiring success under both wordings, it gained one teacher search, lost one teacher reading and missed 29 of 45 teacher searches.
+
+**The benefit depends on the starting edit.** Plain already produced only one invalid opening on the first test. Protecting Plain kept that count at one. On the other year it raised invalid openings from seven to nine under rewording. Compared with the unedited student, protected Plain gained seven teacher searches on the first test. It traded one teacher search for another on the other year and lost one teacher reading. These are repeated development tests within one model family. The [paired outcomes and inference costs](reports/cognition.md#can-a-rank-one-edit-recover-the-database-command) include both unconstrained comparisons and the unedited replays.

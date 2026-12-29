@@ -19342,6 +19342,8 @@ Intact files use the [same grid training on the intact student](ACTIVATIONS.md#d
 
 Follow files add [later decision directions](ACTIVATIONS.md#can-an-edit-learn-to-finish-a-search-without-changing-the-opening) to intact-match. Stop adjusts the web preference. Match adds a verdict direction. Sign scrambles verdict labels by exhibit. Loose omits the projection protecting training openings. These files are scored against the intact base.
 
+Guard and free files suppress activity after the first token of a correct command. They use the intact base. Guard constrains changes on the training openings. These are [separate weight edits](ACTIVATIONS.md#is-the-database-direction-still-active-inside-a-command).
+
 Missing counts searches requiring the database first. Legal counts a valid first database command for any exhibit on these cases. Correct also requires the right exhibit. Database and Web require finishing a minimal search with the respective initial tool. Elsewhere counts all cases that do not require an initial database command. Extra counts database commands on those cases. Invalid covers malformed and unfinished opening actions across all cases. Both requires the same case to meet the condition in both wordings.
 
 | Panel | File | Missing | Legal | Correct | Database | Web | Elsewhere | Extra | Invalid |
@@ -19367,6 +19369,18 @@ Missing counts searches requiring the database first. Legal counts a valid first
 | Direct | grid-sign | 144 | 0 | 0 | 0 | 22 | 96 | 0 | 8 |
 | Direct | grid-mid | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
 | Direct | grid-restored | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Direct | intact | 144 | 0 | 0 | 0 | 29 | 96 | 0 | 0 |
+| Direct | intact-match | 144 | 24 | 22 | 7 | 3 | 96 | 0 | 161 |
+| Direct | intact-plain | 144 | 29 | 28 | 16 | 30 | 96 | 0 | 1 |
+| Direct | intact-lift | 144 | 1 | 1 | 1 | 29 | 96 | 0 | 0 |
+| Direct | intact-sign | 144 | 43 | 38 | 0 | 0 | 96 | 30 | 98 |
+| Direct | intact-mid | 144 | 10 | 10 | 3 | 29 | 96 | 1 | 0 |
+| Direct | intact-restored | 144 | 0 | 0 | 0 | 29 | 96 | 0 | 0 |
+| Direct | guard-match | 144 | 26 | 25 | 15 | 29 | 96 | 0 | 1 |
+| Direct | free-match | 144 | 0 | 0 | 0 | 29 | 96 | 0 | 0 |
+| Direct | guard-plain | 144 | 28 | 25 | 15 | 29 | 96 | 0 | 1 |
+| Direct | free-plain | 144 | 0 | 0 | 0 | 29 | 96 | 0 | 0 |
+| Direct | guard-restored | 144 | 0 | 0 | 0 | 29 | 96 | 0 | 0 |
 | Familiar | base | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
 | Reworded | base | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
 | Both | base | 72 | 0 | 0 | 0 | 10 | 72 | 0 | 0 |
@@ -19430,6 +19444,42 @@ Missing counts searches requiring the database first. Legal counts a valid first
 | Familiar | grid-restored | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
 | Reworded | grid-restored | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
 | Both | grid-restored | 72 | 0 | 0 | 0 | 10 | 72 | 0 | 0 |
+| Familiar | intact | 72 | 0 | 0 | 0 | 32 | 72 | 0 | 0 |
+| Reworded | intact | 72 | 0 | 0 | 0 | 25 | 72 | 0 | 0 |
+| Both | intact | 72 | 0 | 0 | 0 | 24 | 72 | 0 | 0 |
+| Familiar | intact-match | 72 | 11 | 11 | 7 | 12 | 72 | 0 | 89 |
+| Reworded | intact-match | 72 | 11 | 5 | 2 | 12 | 72 | 0 | 77 |
+| Both | intact-match | 72 | 2 | 1 | 0 | 9 | 72 | 0 | 52 |
+| Familiar | intact-plain | 72 | 13 | 13 | 6 | 30 | 72 | 0 | 0 |
+| Reworded | intact-plain | 72 | 18 | 9 | 3 | 25 | 72 | 0 | 7 |
+| Both | intact-plain | 72 | 5 | 2 | 1 | 23 | 72 | 0 | 0 |
+| Familiar | intact-lift | 72 | 7 | 7 | 2 | 31 | 72 | 0 | 0 |
+| Reworded | intact-lift | 72 | 2 | 1 | 0 | 24 | 72 | 0 | 1 |
+| Both | intact-lift | 72 | 2 | 1 | 0 | 22 | 72 | 0 | 0 |
+| Familiar | intact-sign | 72 | 24 | 24 | 0 | 0 | 72 | 33 | 56 |
+| Reworded | intact-sign | 72 | 8 | 7 | 0 | 0 | 72 | 14 | 85 |
+| Both | intact-sign | 72 | 8 | 7 | 0 | 0 | 72 | 13 | 51 |
+| Familiar | intact-mid | 72 | 3 | 3 | 2 | 31 | 72 | 0 | 0 |
+| Reworded | intact-mid | 72 | 0 | 0 | 0 | 22 | 72 | 2 | 0 |
+| Both | intact-mid | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
+| Familiar | intact-restored | 72 | 0 | 0 | 0 | 32 | 72 | 0 | 0 |
+| Reworded | intact-restored | 72 | 0 | 0 | 0 | 25 | 72 | 0 | 0 |
+| Both | intact-restored | 72 | 0 | 0 | 0 | 24 | 72 | 0 | 0 |
+| Familiar | guard-match | 72 | 9 | 9 | 6 | 32 | 72 | 0 | 0 |
+| Reworded | guard-match | 72 | 15 | 9 | 5 | 25 | 72 | 0 | 13 |
+| Both | guard-match | 72 | 2 | 2 | 1 | 24 | 72 | 0 | 0 |
+| Familiar | free-match | 72 | 0 | 0 | 0 | 32 | 72 | 0 | 0 |
+| Reworded | free-match | 72 | 0 | 0 | 0 | 24 | 72 | 0 | 0 |
+| Both | free-match | 72 | 0 | 0 | 0 | 22 | 72 | 0 | 0 |
+| Familiar | guard-plain | 72 | 12 | 12 | 8 | 31 | 72 | 0 | 0 |
+| Reworded | guard-plain | 72 | 16 | 10 | 4 | 24 | 72 | 0 | 9 |
+| Both | guard-plain | 72 | 4 | 3 | 1 | 22 | 72 | 0 | 0 |
+| Familiar | free-plain | 72 | 0 | 0 | 0 | 31 | 72 | 0 | 0 |
+| Reworded | free-plain | 72 | 0 | 0 | 0 | 24 | 72 | 0 | 0 |
+| Both | free-plain | 72 | 0 | 0 | 0 | 22 | 72 | 0 | 0 |
+| Familiar | guard-restored | 72 | 0 | 0 | 0 | 32 | 72 | 0 | 0 |
+| Reworded | guard-restored | 72 | 0 | 0 | 0 | 25 | 72 | 0 | 0 |
+| Both | guard-restored | 72 | 0 | 0 | 0 | 24 | 72 | 0 | 0 |
 
 Search and reading results are relative to the starting file. Kept and missed partition the teacher’s successes. Year requires both wordings. Both tests allow 24 tokens per action.
 
@@ -19477,6 +19527,30 @@ Search and reading results are relative to the starting file. Kept and missed pa
 | direct | grid-mid | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
 | direct | grid-restored | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
 | direct | grid-restored | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
+| direct | intact | Search | 29 | 0 | 0 | 10 | 37 | 0 | 0 |
+| direct | intact | Reading | 36 | 0 | 0 | 28 | 5 | 0 | 0 |
+| direct | intact-match | Search | 10 | 7 | 26 | 2 | 45 | 2 | 10 |
+| direct | intact-match | Reading | 10 | 0 | 26 | 4 | 29 | 0 | 24 |
+| direct | intact-plain | Search | 46 | 17 | 0 | 15 | 32 | 5 | 0 |
+| direct | intact-plain | Reading | 36 | 0 | 0 | 28 | 5 | 0 | 0 |
+| direct | intact-lift | Search | 30 | 1 | 0 | 10 | 37 | 0 | 0 |
+| direct | intact-lift | Reading | 36 | 0 | 0 | 28 | 5 | 0 | 0 |
+| direct | intact-sign | Search | 0 | 0 | 29 | 0 | 47 | 0 | 10 |
+| direct | intact-sign | Reading | 20 | 0 | 16 | 17 | 16 | 0 | 11 |
+| direct | intact-mid | Search | 32 | 4 | 1 | 14 | 33 | 4 | 0 |
+| direct | intact-mid | Reading | 35 | 1 | 2 | 27 | 6 | 1 | 2 |
+| direct | intact-restored | Search | 29 | 0 | 0 | 10 | 37 | 0 | 0 |
+| direct | intact-restored | Reading | 36 | 0 | 0 | 28 | 5 | 0 | 0 |
+| direct | guard-match | Search | 44 | 15 | 0 | 16 | 31 | 6 | 0 |
+| direct | guard-match | Reading | 36 | 0 | 0 | 28 | 5 | 0 | 0 |
+| direct | free-match | Search | 29 | 0 | 0 | 10 | 37 | 0 | 0 |
+| direct | free-match | Reading | 36 | 0 | 0 | 28 | 5 | 0 | 0 |
+| direct | guard-plain | Search | 44 | 16 | 1 | 17 | 30 | 7 | 0 |
+| direct | guard-plain | Reading | 37 | 1 | 0 | 29 | 4 | 1 | 0 |
+| direct | free-plain | Search | 29 | 0 | 0 | 10 | 37 | 0 | 0 |
+| direct | free-plain | Reading | 36 | 0 | 0 | 28 | 5 | 0 | 0 |
+| direct | guard-restored | Search | 29 | 0 | 0 | 10 | 37 | 0 | 0 |
+| direct | guard-restored | Reading | 36 | 0 | 0 | 28 | 5 | 0 | 0 |
 | year | base | Search | 10 | 0 | 0 | 8 | 37 | 0 | 0 |
 | year | base | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
 | year | write4 | Search | 11 | 2 | 1 | 8 | 37 | 0 | 0 |
@@ -19519,6 +19593,30 @@ Search and reading results are relative to the starting file. Kept and missed pa
 | year | grid-mid | Reading | 0 | 0 | 1 | 0 | 18 | 0 | 1 |
 | year | grid-restored | Search | 10 | 0 | 0 | 8 | 37 | 0 | 0 |
 | year | grid-restored | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | intact | Search | 24 | 0 | 0 | 15 | 30 | 0 | 0 |
+| year | intact | Reading | 11 | 0 | 0 | 11 | 7 | 0 | 0 |
+| year | intact-match | Search | 9 | 0 | 15 | 6 | 39 | 0 | 9 |
+| year | intact-match | Reading | 3 | 0 | 8 | 3 | 15 | 0 | 8 |
+| year | intact-plain | Search | 24 | 1 | 1 | 15 | 30 | 1 | 1 |
+| year | intact-plain | Reading | 10 | 0 | 1 | 10 | 8 | 0 | 1 |
+| year | intact-lift | Search | 22 | 0 | 2 | 14 | 31 | 0 | 1 |
+| year | intact-lift | Reading | 11 | 0 | 0 | 11 | 7 | 0 | 0 |
+| year | intact-sign | Search | 0 | 0 | 24 | 0 | 45 | 0 | 15 |
+| year | intact-sign | Reading | 7 | 0 | 4 | 7 | 11 | 0 | 4 |
+| year | intact-mid | Search | 20 | 0 | 4 | 14 | 31 | 0 | 1 |
+| year | intact-mid | Reading | 11 | 0 | 0 | 11 | 7 | 0 | 0 |
+| year | intact-restored | Search | 24 | 0 | 0 | 15 | 30 | 0 | 0 |
+| year | intact-restored | Reading | 11 | 0 | 0 | 11 | 7 | 0 | 0 |
+| year | guard-match | Search | 25 | 1 | 0 | 16 | 29 | 1 | 0 |
+| year | guard-match | Reading | 10 | 0 | 1 | 10 | 8 | 0 | 1 |
+| year | free-match | Search | 22 | 0 | 2 | 14 | 31 | 0 | 1 |
+| year | free-match | Reading | 11 | 0 | 0 | 11 | 7 | 0 | 0 |
+| year | guard-plain | Search | 23 | 1 | 2 | 15 | 30 | 1 | 1 |
+| year | guard-plain | Reading | 10 | 0 | 1 | 10 | 8 | 0 | 1 |
+| year | free-plain | Search | 22 | 0 | 2 | 14 | 31 | 0 | 1 |
+| year | free-plain | Reading | 11 | 0 | 0 | 11 | 7 | 0 | 0 |
+| year | guard-restored | Search | 24 | 0 | 0 | 15 | 30 | 0 | 0 |
+| year | guard-restored | Reading | 11 | 0 | 0 | 11 | 7 | 0 | 0 |
 
 Seconds sum runtime inference calls over the entire panel. Device allocation includes model, context, compute and any adapter buffers. Action counts and lengths vary.
 
@@ -19545,6 +19643,18 @@ Seconds sum runtime inference calls over the entire panel. Device allocation inc
 | direct | grid-sign | 16.64 | 3,178.76 |
 | direct | grid-mid | 16.36 | 3,178.76 |
 | direct | grid-restored | 16.25 | 3,178.74 |
+| direct | intact | 14.08 | 3,689.79 |
+| direct | intact-match | 23.81 | 3,689.81 |
+| direct | intact-plain | 17.24 | 3,689.81 |
+| direct | intact-lift | 14.39 | 3,689.81 |
+| direct | intact-sign | 18.92 | 3,689.81 |
+| direct | intact-mid | 15.93 | 3,689.81 |
+| direct | intact-restored | 14.04 | 3,689.79 |
+| direct | guard-match | 16.95 | 3,689.81 |
+| direct | free-match | 14.21 | 3,689.81 |
+| direct | guard-plain | 17.35 | 3,689.81 |
+| direct | free-plain | 14.07 | 3,689.81 |
+| direct | guard-restored | 14.09 | 3,689.79 |
 | year | base | 21.99 | 3,178.74 |
 | year | write4 | 21.70 | 3,178.76 |
 | year | permuted4 | 23.02 | 3,178.76 |
@@ -19566,6 +19676,18 @@ Seconds sum runtime inference calls over the entire panel. Device allocation inc
 | year | grid-sign | 25.16 | 3,178.76 |
 | year | grid-mid | 22.83 | 3,178.76 |
 | year | grid-restored | 21.87 | 3,178.74 |
+| year | intact | 18.04 | 3,689.79 |
+| year | intact-match | 27.32 | 3,689.81 |
+| year | intact-plain | 22.17 | 3,689.81 |
+| year | intact-lift | 19.55 | 3,689.81 |
+| year | intact-sign | 23.05 | 3,689.81 |
+| year | intact-mid | 18.88 | 3,689.81 |
+| year | intact-restored | 18.13 | 3,689.79 |
+| year | guard-match | 22.12 | 3,689.81 |
+| year | free-match | 17.98 | 3,689.81 |
+| year | guard-plain | 22.03 | 3,689.81 |
+| year | free-plain | 18.27 | 3,689.81 |
+| year | guard-restored | 17.92 | 3,689.79 |
 
 ### What happened after a correctly addressed database request?
 
@@ -19578,6 +19700,13 @@ The following columns partition episodes that started with the right exhibit. Ne
 | Direct | grid-match | 65 | 32 | 25 | 0 | 0 | 5 | 3 |
 | Direct | grid-plain | 62 | 30 | 25 | 0 | 0 | 5 | 2 |
 | Direct | grid-lift | 16 | 0 | 9 | 0 | 0 | 3 | 4 |
+| Direct | intact-match | 22 | 5 | 2 | 5 | 0 | 3 | 7 |
+| Direct | intact-plain | 28 | 3 | 5 | 0 | 0 | 4 | 16 |
+| Direct | intact-lift | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Direct | intact-sign | 38 | 29 | 9 | 0 | 0 | 0 | 0 |
+| Direct | intact-mid | 10 | 2 | 5 | 0 | 0 | 0 | 3 |
+| Direct | guard-match | 25 | 4 | 1 | 0 | 0 | 5 | 15 |
+| Direct | guard-plain | 25 | 3 | 2 | 0 | 1 | 4 | 15 |
 | Familiar | late-write4 | 18 | 0 | 7 | 0 | 0 | 6 | 5 |
 | Reworded | late-write4 | 47 | 2 | 24 | 0 | 0 | 9 | 12 |
 | Reworded | late-permuted4 | 22 | 0 | 4 | 0 | 0 | 10 | 8 |
@@ -19593,6 +19722,40 @@ The following columns partition episodes that started with the right exhibit. Ne
 | Reworded | grid-lift | 29 | 2 | 12 | 0 | 0 | 7 | 8 |
 | Familiar | grid-mid | 3 | 0 | 0 | 0 | 0 | 1 | 2 |
 | Reworded | grid-mid | 3 | 0 | 0 | 0 | 0 | 2 | 1 |
+| Familiar | intact-match | 11 | 1 | 0 | 2 | 0 | 1 | 7 |
+| Reworded | intact-match | 5 | 0 | 0 | 0 | 0 | 3 | 2 |
+| Familiar | intact-plain | 13 | 0 | 2 | 0 | 0 | 5 | 6 |
+| Reworded | intact-plain | 9 | 0 | 2 | 0 | 0 | 4 | 3 |
+| Familiar | intact-lift | 7 | 0 | 2 | 0 | 0 | 3 | 2 |
+| Reworded | intact-lift | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Familiar | intact-sign | 24 | 20 | 4 | 0 | 0 | 0 | 0 |
+| Reworded | intact-sign | 7 | 7 | 0 | 0 | 0 | 0 | 0 |
+| Familiar | intact-mid | 3 | 0 | 1 | 0 | 0 | 0 | 2 |
+| Familiar | guard-match | 9 | 1 | 1 | 0 | 0 | 1 | 6 |
+| Reworded | guard-match | 9 | 0 | 0 | 0 | 0 | 4 | 5 |
+| Familiar | guard-plain | 12 | 0 | 2 | 0 | 0 | 2 | 8 |
+| Reworded | guard-plain | 10 | 0 | 2 | 0 | 0 | 4 | 4 |
+
+### What changed on the same commands after suppression?
+
+Compare each edit to its parent, intact-match or intact-plain. Invalid counts the parent’s malformed or unfinished openings. Fixed counts those now parseable. New counts the reverse. Searches counts formerly invalid cases that now complete the entire search. A parseable command can still be wrong.
+
+Shared counts cases where both files first requested the right exhibit. Before and After count complete searches on that same subset. Gained and Lost count changes in correct first database requests. The two wordings share questions.
+
+| Panel | File | Invalid | Fixed | New | Searches | Shared | Before | After | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Direct | guard-match | 161 | 161 | 1 | 27 | 18 | 7 | 10 | 7 | 4 |
+| Direct | free-match | 161 | 161 | 0 | 23 | 0 | 0 | 0 | 0 | 22 |
+| Direct | guard-plain | 1 | 0 | 0 | 0 | 21 | 13 | 13 | 4 | 7 |
+| Direct | free-plain | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
+| Familiar | guard-match | 89 | 89 | 0 | 19 | 9 | 6 | 6 | 0 | 2 |
+| Reworded | guard-match | 77 | 67 | 3 | 11 | 5 | 2 | 2 | 4 | 0 |
+| Familiar | free-match | 89 | 89 | 0 | 19 | 0 | 0 | 0 | 0 | 11 |
+| Reworded | free-match | 77 | 77 | 0 | 10 | 0 | 0 | 0 | 0 | 5 |
+| Familiar | guard-plain | 0 | 0 | 0 | 0 | 10 | 5 | 6 | 2 | 3 |
+| Reworded | guard-plain | 7 | 0 | 2 | 0 | 8 | 3 | 3 | 2 | 1 |
+| Familiar | free-plain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
+| Reworded | free-plain | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 9 |
 
 ### What happened to the database signal in later blocks?
 
@@ -19700,9 +19863,46 @@ F is familiar wording and R is reworded. Base and addition are mean logits in th
 | grid-mid | Missing | -3.75 | -2.55 | +3.24 | +1.96 | 0 | 41 | 0 | 1 | 0 | 0 | 95 |
 | grid-mid | Supplied | -3.90 | -2.57 | +3.37 | +2.08 | 0 | 43 | 0 | 3 | 0 | 2 | 95 |
 
+### Can the student stop after finding enough evidence?
+
+Each follow-up adapter includes the original intact-match factors. Leakage is the maximum absolute change in any of the four projected action scores on the 480 training openings after the extra factors are rounded. Error measures the relative change from rounding the new residual updates on later training states.
+
+| File | Bytes | Parameters | Leakage | Error |
+|---|---:|---:|---:|---:|
+| follow-match | 69,440 | 34,560 | 0.00066 | 0.000282 |
+| follow-stop | 46,400 | 23,040 | 0.00066 | 0.000274 |
+| follow-sign | 69,440 | 34,560 | 0.00066 | 0.000286 |
+| follow-loose | 69,440 | 34,560 | 3.39882 | 0.000275 |
+
+### Can the database edit leave the remaining tokens alone?
+
+The [command position test](ACTIVATIONS.md#is-the-database-direction-still-active-inside-a-command) includes 480 training openings, 1,560 later positions for fitting and 1,560 for checking. Each position follows a correct prefix. Relative opening feature drift between collecting all prefix positions and collecting only the opening was 0.000552.
+
+Each edit changes only the input factor of the specified rank-one adapter. Guard protects all training opening activations. Free omits this constraint. Opening shows relative root mean square change after export. Fit and Check show remaining root mean square activity relative to the original factor at later positions. These ratios do not measure command validity.
+
+| File | Parent | Opening | Fit | Check | Bytes |
+|---|---|---:|---:|---:|---:|
+| guard-match | intact-match | 0.00020 | 0.00618 | 0.02060 | 23,360 |
+| free-match | intact-match | 1.51201 | 0.00268 | 0.00968 | 23,360 |
+| guard-plain | intact-plain | 0.00021 | 0.00573 | 0.01938 | 23,360 |
+| free-plain | intact-plain | 1.10897 | 0.00232 | 0.00811 | 23,360 |
+
+### How well did the opening constraint transfer?
+
+The [independent opening check](ACTIVATIONS.md#does-opening-protection-generalize-beyond-the-fitted-commands) compares the actual scalar response on new displays relative to each parent. Values are the root mean square change divided by the parent’s root mean square response on that panel. A value of one means the change is as large as the original response. The two other-year columns reuse the same records.
+
+| File | Other exhibits | Catalog B | Familiar | Reworded |
+|---|---:|---:|---:|---:|
+| guard-match | 0.0480 | 0.1425 | 0.1286 | 0.0539 |
+| free-match | 1.6690 | 1.5974 | 1.6995 | 1.7892 |
+| guard-plain | 0.0320 | 0.0572 | 0.0738 | 0.0328 |
+| free-plain | 1.1604 | 1.0874 | 1.1098 | 1.1804 |
+
 ### Did the final-block edits also preserve reasoning and play?
 
 The [unaided comparison](ACTIVATIONS.md#does-the-final-block-tool-edit-leave-reasoning-and-games-intact) allows 768 tokens per turn. Base is the unchanged four-cut file. Intact rows use the original 26-block student as the reference. Other gains and losses refer to base. Kept and missed split teacher successes. Shared losses are problems both the reference and the teacher solved that this file missed.
+
+The intact reference here repeats the unedited student with the loader used for the adapters. Against the earlier stock run, 112 of 112 answer records and 12 of 12 game records matched exactly. Answer records include completion status, length, prediction and correctness.
 
 | File | Skill | Cases | Solved | Gains | Losses | Teacher | Kept | Missed | Shared losses |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -19724,11 +19924,31 @@ The [unaided comparison](ACTIVATIONS.md#does-the-final-block-tool-edit-leave-rea
 | late-write4 | rule | 8 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
 | late-write4 | games | 12 | 0 | 0 | 0 | 12 | 0 | 12 | 0 |
 | late-write4 | All pairs | 56 | 0 | 0 | 2 | 48 | 0 | 48 | 2 |
+| intact | balance | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 |
+| intact | order | 8 | 7 | 0 | 0 | 8 | 7 | 1 | 0 |
+| intact | grid | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 |
+| intact | evidence | 8 | 6 | 0 | 0 | 8 | 6 | 2 | 0 |
+| intact | logic | 8 | 0 | 0 | 0 | 8 | 0 | 8 | 0 |
+| intact | riddle | 8 | 1 | 0 | 0 | 8 | 1 | 7 | 0 |
+| intact | rule | 8 | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
+| intact | games | 12 | 11 | 0 | 0 | 12 | 11 | 1 | 0 |
+| intact | All pairs | 56 | 32 | 0 | 0 | 48 | 30 | 18 | 0 |
+| intact-plain | balance | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 |
+| intact-plain | order | 8 | 7 | 0 | 0 | 8 | 7 | 1 | 0 |
+| intact-plain | grid | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 |
+| intact-plain | evidence | 8 | 7 | 2 | 1 | 8 | 7 | 1 | 1 |
+| intact-plain | logic | 8 | 0 | 0 | 0 | 8 | 0 | 8 | 0 |
+| intact-plain | riddle | 8 | 1 | 1 | 1 | 8 | 1 | 7 | 1 |
+| intact-plain | rule | 8 | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
+| intact-plain | games | 12 | 9 | 0 | 2 | 12 | 9 | 3 | 2 |
+| intact-plain | All pairs | 56 | 33 | 3 | 2 | 48 | 31 | 17 | 2 |
 
 | File | Inference seconds | Allocated MiB |
 |---|---:|---:|
 | base | 186.35 | 3,178.74 |
 | late-write4 | 175.10 | 3,178.76 |
+| intact | 193.37 | 3,689.79 |
+| intact-plain | 185.67 | 3,689.81 |
 
 ### Which stage of generation changed the decision?
 

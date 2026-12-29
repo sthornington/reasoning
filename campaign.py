@@ -338,11 +338,13 @@ def order_followups(early_layouts, trimmed):
     import rule_bridge_general
     import rule_bridge_trial
     import rule_brief
+    import rule_card_external
     import rule_card_fresh
     import rule_card_grid
     import rule_card_interaction
     import rule_card_live
     import rule_card_path
+    import rule_card_prefix
     import rule_card_probe
     import rule_card_shift
     import rule_card_trace
@@ -1927,7 +1929,15 @@ def order_followups(early_layouts, trimmed):
                                                                     for evidence_panel in rule_card_live.PANELS:
                                                                         for edit_key in rule_card_live.INTACT:
                                                                             yield rule_card_live.job(edit_key, evidence_panel)
+                                                                    yield rule_card_prefix.job()
+                                                                    yield rule_card_live.guard.job()
+                                                                    yield rule_card_external.job()
                                                                     yield rule_card_fresh.job("intact-plain")
+                                                                    yield rule_card_fresh.job(rule_card_fresh.RERUN)
+                                                                    for evidence_panel in rule_card_live.PANELS:
+                                                                        for edit_key in rule_card_live.GUARD:
+                                                                            yield rule_card_live.job(edit_key,evidence_panel)
+                                                                    yield rule_card_fresh.job("guard-match")
                                                                     yield rule_joint_trial.factor.job()
                                                                     yield rule_joint_trial.factor.test_job()
                                                                     for option in rule_joint_trial.factor.ARMS:
@@ -1941,7 +1951,7 @@ def order_followups(early_layouts, trimmed):
                                                                         yield rule_joint_trial.job(option,"fresh")
                                                                     yield rule_joint_trial.job("local4","fresh")
                                                                     yield rule_joint_trial.job("chain4","fresh")
-                                                                    for follow_regression in rule_card_fresh.FOLLOW:
+                                                                    for follow_regression in (*rule_card_fresh.FOLLOW,"guard-plain"):
                                                                         yield rule_card_fresh.job(follow_regression)
                                                                     for intact_regression in rule_card_fresh.INTACT[2:]:
                                                                         yield rule_card_fresh.job(intact_regression)

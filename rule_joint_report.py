@@ -2,8 +2,10 @@
 
 import rule_band_report
 import rule_band_work
+import rule_card_external
 import rule_card_follow
 import rule_card_fresh
+import rule_card_guard
 import rule_card_live_report
 import rule_card_path
 import rule_card_report
@@ -296,6 +298,8 @@ def report():
         lines.extend(rule_card_path.report())
         lines.extend(rule_card_shift.report())
         lines.extend(rule_card_follow.report())
+        lines.extend(rule_card_guard.report())
+        lines.extend(rule_card_external.report())
         lines.extend(rule_card_fresh.report())
     return lines
 

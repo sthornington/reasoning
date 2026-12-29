@@ -128,13 +128,38 @@ def evaluate(task, k):
     return grouped, performance, seconds, sum(data["buffers"].values())
 
 
-def tables(task, breakdown=None):
+def transition(before, after):
+    if any(before[k] != after[k] for k in ("missing", "absent")):
+        raise ValueError("Different evaluation panels")
+    old, new = before["malformed"], after["malformed"]
+    common = before["correct"] & after["correct"]
+    completed = after["database"] | after["web"]
+    if (completed | after["correct"]) & new:
+        raise ValueError("Invalid opening scored as correct")
+    return (
+        len(old),
+        len(old - new),
+        len(new - old),
+        len(old & completed),
+        len(common),
+        len(before["database"] & common),
+        len(after["database"] & common),
+        len(after["correct"] - before["correct"]),
+        len(before["correct"] - after["correct"]),
+    )
+
+
+def tables(task, breakdown=None, paired=None):
     import rule_joint_report as r
 
     files = [
         k for k in (*live.ARMS, *live.LATE, *live.GRID) if live.marker(k, task).exists()
     ]
-    intact = [k for k in (*live.INTACT, *live.FOLLOW) if live.marker(k, task).exists()]
+    intact = [
+        k
+        for k in (*live.INTACT, *live.FOLLOW, *live.GUARD)
+        if live.marker(k, task).exists()
+    ]
     if intact:
         files.extend(["intact", *intact])
     if not files:
@@ -150,6 +175,7 @@ def tables(task, breakdown=None):
     rows = []
     stages = []
     costs = []
+    parents = {}
     for k in ("base", *files):
         counts_by_panel, results, seconds, mem = evaluate(task, k)
         if k in ("base", "intact"):
@@ -175,6 +201,11 @@ def tables(task, breakdown=None):
                 for key in counts_by_panel["first"]
             }
         for panel, ids in parts.items():
+            if k in live.guard.PARENTS:
+                parents[panel, k] = ids
+            if paired is not None and panel != "Both" and k in live.guard.POLICIES:
+                parent = live.guard.PARENTS[live.guard.POLICIES[k][0]]
+                paired.append(row(panel, k, *transition(parents[panel, parent], ids)))
             if breakdown is not None and panel != "Both" and ids["correct"]:
                 breakdown.append(
                     row(
@@ -233,8 +264,9 @@ def report():
     stages = []
     costs = []
     breakdown = []
+    paired = []
     for task in live.PANELS:
-        a, z, c = tables(task, breakdown)
+        a, z, c = tables(task, breakdown, paired)
         outcomes += a
         stages += z
         costs += c
@@ -242,48 +274,69 @@ def report():
         return []
     first = files["write4"]
     src = w.trace.inventory(w.BASE)[w.BASE]
-    return [
-        "### Can a rank-one edit recover the database command?",
-        "",
-        f"The [write experiment](ACTIVATIONS.md#can-a-rank-one-write-turn-the-readout-into-a-database-request) attaches one adapter to the down projection in original block 15 of cross010. The unchanged base has {src['parameters']:,} stored parameters and {src['bytes']:,} bytes. Each rank-one adapter adds {first['parameters']:,} parameters and {first['bytes']:,} bytes. It operates at every position. Write4 is the primary matched fit. Write2 and write8 halve and double its strength. Permuted4 scrambles the training signal, constant4 fits a half-strength target everywhere, and opposite4 reverses the matched write. Restored reloads the original file without an adapter and must reproduce every recorded action.",
-        "",
-        "Files beginning with late use the [same training rule at the final block](ACTIVATIONS.md#can-the-final-block-use-its-own-activations-to-request-a-card). They read from and write to original block 25. Each run has at most one adapter. Late-restored repeats the unedited file after this second set.",
-        "",
-        "Files beginning with grid fit [crossed questions and cards](ACTIVATIONS.md#can-crossed-questions-and-cards-isolate-the-evidence-match). Match weights the interaction between the question and displayed card. Plain fits the same target margins without reweighting. Lift fits a fixed increase for a missing card. Sign reverses the labels on half the grids. Mid targets the same margin on every prompt. Grid-restored checks the unedited file again.",
-        "",
-        "Intact files use the [same grid training on the intact student](ACTIVATIONS.md#does-the-matching-rule-transfer-to-the-intact-student). Gains and losses for this group use the unedited intact student as their reference. Other files use the four-cut base.",
-        "",
-        "Follow files add [later decision directions](ACTIVATIONS.md#can-an-edit-learn-to-finish-a-search-without-changing-the-opening) to intact-match. Stop adjusts the web preference. Match adds a verdict direction. Sign scrambles verdict labels by exhibit. Loose omits the projection protecting training openings. These files are scored against the intact base.",
-        "",
-        "Missing counts searches requiring the database first. Legal counts a valid first database command for any exhibit on these cases. Correct also requires the right exhibit. Database and Web require finishing a minimal search with the respective initial tool. Elsewhere counts all cases that do not require an initial database command. Extra counts database commands on those cases. Invalid covers malformed and unfinished opening actions across all cases. Both requires the same case to meet the condition in both wordings.",
-        "",
-        "| Panel | File | Missing | Legal | Correct | Database | Web | Elsewhere | Extra | Invalid |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
-        *stages,
-        "",
-        "Search and reading results are relative to the starting file. Kept and missed partition the teacher’s successes. Year requires both wordings. Both tests allow 24 tokens per action.",
-        "",
-        "| Panel | File | Task | Solved | Gains | Losses | Kept | Missed | Teacher gains | Teacher losses |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
-        *outcomes,
-        "",
-        "Seconds sum runtime inference calls over the entire panel. Device allocation includes model, context, compute and any adapter buffers. Action counts and lengths vary.",
-        "",
-        "| Panel | File | Seconds | Allocated MiB |",
-        "|---|---|---:|---:|",
-        *costs,
-        "",
-    ] + (
+    return (
         [
-            "### What happened after a correctly addressed database request?",
+            "### Can a rank-one edit recover the database command?",
             "",
-            "The following columns partition episodes that started with the right exhibit. Next means a required second request was absent or wrong. Extra means the model requested another source after obtaining the required evidence. Invalid means the final response was unfinished or malformed. Citation marks a wrong card or measurement. Verdict counts a wrong decision with both references correct. Complete requires the exact evidence and decision with minimal calls. Files with no correct opening are omitted. Different edits reach different subsets.",
+            f"The [write experiment](ACTIVATIONS.md#can-a-rank-one-write-turn-the-readout-into-a-database-request) attaches one adapter to the down projection in original block 15 of cross010. The unchanged base has {src['parameters']:,} stored parameters and {src['bytes']:,} bytes. Each rank-one adapter adds {first['parameters']:,} parameters and {first['bytes']:,} bytes. It operates at every position. Write4 is the primary matched fit. Write2 and write8 halve and double its strength. Permuted4 scrambles the training signal, constant4 fits a half-strength target everywhere, and opposite4 reverses the matched write. Restored reloads the original file without an adapter and must reproduce every recorded action.",
             "",
-            "| Panel | File | Correct opening | Next | Extra | Invalid | Citation | Verdict | Complete |",
-            "|---|---|---:|---:|---:|---:|---:|---:|---:|",
-            *breakdown,
+            "Files beginning with late use the [same training rule at the final block](ACTIVATIONS.md#can-the-final-block-use-its-own-activations-to-request-a-card). They read from and write to original block 25. Each run has at most one adapter. Late-restored repeats the unedited file after this second set.",
+            "",
+            "Files beginning with grid fit [crossed questions and cards](ACTIVATIONS.md#can-crossed-questions-and-cards-isolate-the-evidence-match). Match weights the interaction between the question and displayed card. Plain fits the same target margins without reweighting. Lift fits a fixed increase for a missing card. Sign reverses the labels on half the grids. Mid targets the same margin on every prompt. Grid-restored checks the unedited file again.",
+            "",
+            "Intact files use the [same grid training on the intact student](ACTIVATIONS.md#does-the-matching-rule-transfer-to-the-intact-student). Gains and losses for this group use the unedited intact student as their reference. Other files use the four-cut base.",
+            "",
+            "Follow files add [later decision directions](ACTIVATIONS.md#can-an-edit-learn-to-finish-a-search-without-changing-the-opening) to intact-match. Stop adjusts the web preference. Match adds a verdict direction. Sign scrambles verdict labels by exhibit. Loose omits the projection protecting training openings. These files are scored against the intact base.",
+            "",
+            "Guard and free files suppress activity after the first token of a correct command. They use the intact base. Guard constrains changes on the training openings. These are [separate weight edits](ACTIVATIONS.md#is-the-database-direction-still-active-inside-a-command).",
+            "",
+            "Missing counts searches requiring the database first. Legal counts a valid first database command for any exhibit on these cases. Correct also requires the right exhibit. Database and Web require finishing a minimal search with the respective initial tool. Elsewhere counts all cases that do not require an initial database command. Extra counts database commands on those cases. Invalid covers malformed and unfinished opening actions across all cases. Both requires the same case to meet the condition in both wordings.",
+            "",
+            "| Panel | File | Missing | Legal | Correct | Database | Web | Elsewhere | Extra | Invalid |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *stages,
+            "",
+            "Search and reading results are relative to the starting file. Kept and missed partition the teacher’s successes. Year requires both wordings. Both tests allow 24 tokens per action.",
+            "",
+            "| Panel | File | Task | Solved | Gains | Losses | Kept | Missed | Teacher gains | Teacher losses |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *outcomes,
+            "",
+            "Seconds sum runtime inference calls over the entire panel. Device allocation includes model, context, compute and any adapter buffers. Action counts and lengths vary.",
+            "",
+            "| Panel | File | Seconds | Allocated MiB |",
+            "|---|---|---:|---:|",
+            *costs,
             "",
         ]
-        if breakdown
-        else []
+        + (
+            [
+                "### What happened after a correctly addressed database request?",
+                "",
+                "The following columns partition episodes that started with the right exhibit. Next means a required second request was absent or wrong. Extra means the model requested another source after obtaining the required evidence. Invalid means the final response was unfinished or malformed. Citation marks a wrong card or measurement. Verdict counts a wrong decision with both references correct. Complete requires the exact evidence and decision with minimal calls. Files with no correct opening are omitted. Different edits reach different subsets.",
+                "",
+                "| Panel | File | Correct opening | Next | Extra | Invalid | Citation | Verdict | Complete |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+                *breakdown,
+                "",
+            ]
+            if breakdown
+            else []
+        )
+        + (
+            [
+                "### What changed on the same commands after suppression?",
+                "",
+                "Compare each edit to its parent, intact-match or intact-plain. Invalid counts the parent’s malformed or unfinished openings. Fixed counts those now parseable. New counts the reverse. Searches counts formerly invalid cases that now complete the entire search. A parseable command can still be wrong.",
+                "",
+                "Shared counts cases where both files first requested the right exhibit. Before and After count complete searches on that same subset. Gained and Lost count changes in correct first database requests. The two wordings share questions.",
+                "",
+                "| Panel | File | Invalid | Fixed | New | Searches | Shared | Before | After | Gained | Lost |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *paired,
+                "",
+            ]
+            if paired
+            else []
+        )
     )

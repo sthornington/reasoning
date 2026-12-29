@@ -21,8 +21,12 @@ INTACT = tuple(k.replace("grid-", "intact-") for k in GRID)
 FOLLOW = ("follow-match", "follow-stop", "follow-sign")
 
 
+GUARD = ("guard-match", "guard-plain")
+RERUN = "intact-rerun"
+
+
 def marker(k):
-    if k not in (*ARMS, *GRID, *INTACT, *FOLLOW):
+    if k not in (*ARMS, *GRID, *INTACT, *FOLLOW, *GUARD, RERUN):
         raise ValueError("Unexpected final-block comparison")
     return w.ROOT / (k + "-fresh.json")
 
@@ -31,8 +35,17 @@ def job(k):
     from campaign import Work
 
     baseline = t.job(w.BASE, "fresh")
+    if k == RERUN:
+        return Work(
+            "rule-card-fresh-" + k,
+            marker(k),
+            (*baseline.command[:-3], "rule_card_fresh.py", k),
+            (marker("intact-plain"), c.fresh.marker(t.j.wide.MODEL)),
+        )
     restored = "grid-restored" if k in GRID else "late-restored"
-    if k in FOLLOW:
+    if k in GUARD:
+        restored = "guard-restored"
+    elif k in FOLLOW:
         restored = "follow-restored"
     elif k in INTACT:
         restored = "intact-restored"
@@ -42,7 +55,7 @@ def job(k):
         (*baseline.command[:-3], "rule_card_fresh.py", k),
         (
             c.fresh.marker(t.j.wide.MODEL)
-            if k in (*INTACT, *FOLLOW)
+            if k in (*INTACT, *FOLLOW, *GUARD)
             else baseline.marker,
             live.marker(restored, "direct"),
             live.marker(restored, "year"),
@@ -54,11 +67,13 @@ def job(k):
 def config(k):
     marker(k)
     cfg = t.config(w.BASE, "fresh", w.trace.inventory(w.BASE))
-    if k in (*INTACT, *FOLLOW):
+    if live.base(k) == "repeat":
         meta = w.trace.inventory("repeat")["repeat"]
         cfg = {**cfg, "model": meta["sha256"], "widths": [t.fit.WIDTH] * 26}
         if read(c.fresh.marker(t.j.wide.MODEL))["plan"]["model"] != cfg["model"]:
             raise ValueError("Wrong intact reference")
+    if k == RERUN:
+        return {**cfg, "role": "card-" + k}
     return {
         **cfg,
         "adapter": live.provider(k).checked(k)[k]["sha256"],
@@ -91,7 +106,7 @@ def run(k):
         cfg,
         model_path=model,
         executable=c.m.runtime.SERVER,
-        adapter=live.provider(k).path(k),
+        adapter=None if k == RERUN else live.provider(k).path(k),
         panel_inputs=(*c.fresh.panel(), tokens),
     )
     if checksum(model) != cfg["model"] or cfg != config(k):
@@ -101,10 +116,19 @@ def run(k):
     print("Verified unaided comparison", k)
 
 
+def agreement(previous, current, key):
+    left, right = previous[key], current[key]
+    uids = [case["uid"] for case in left]
+    if len(set(uids)) != len(uids) or uids != [case["uid"] for case in right]:
+        raise ValueError("Unmatched reference cases")
+    same = sum(a == b for a, b in zip(left, right, strict=True))
+    return f"{same} of {len(left)}"
+
+
 def report():
     import rule_joint_report as r
 
-    files = [k for k in (*ARMS, *GRID, *INTACT, *FOLLOW) if marker(k).exists()]
+    files = [k for k in (*ARMS, *GRID, *INTACT, *FOLLOW, *GUARD) if marker(k).exists()]
     if not files:
         return []
     teacher = r.categories("fresh", t.b.teacher("fresh"))
@@ -112,13 +136,23 @@ def report():
     base = r.categories("fresh", raw)
     lines = []
     costs = []
-    if any(k in (*INTACT, *FOLLOW) for k in files):
+    comparison = []
+    if any(k in (*INTACT, *FOLLOW, *GUARD) for k in files):
         files.insert(
-            next(i for i, k in enumerate(files) if k in (*INTACT, *FOLLOW)), "intact"
+            next(i for i, k in enumerate(files) if k in (*INTACT, *FOLLOW, *GUARD)),
+            "intact",
         )
     for k in ("base", *files):
         if k == "intact":
             raw = t.original("fresh")[0]
+            if marker(RERUN).exists():
+                raw = checked(RERUN)
+                previous = read(c.fresh.marker(t.j.wide.MODEL))
+                current = read(marker(RERUN))
+                comparison = [
+                    f"The intact reference here repeats the unedited student with the loader used for the adapters. Against the earlier stock run, {agreement(previous, current, 'rows')} answer records and {agreement(previous, current, 'games')} game records matched exactly. Answer records include completion status, length, prediction and correctness.",
+                    "",
+                ]
             base = r.categories("fresh", raw)
         scores = raw if k in ("base", "intact") else checked(k)
         observed = r.categories("fresh", scores)
@@ -145,6 +179,7 @@ def report():
         "",
         "The [unaided comparison](ACTIVATIONS.md#does-the-final-block-tool-edit-leave-reasoning-and-games-intact) allows 768 tokens per turn. Base is the unchanged four-cut file. Intact rows use the original 26-block student as the reference. Other gains and losses refer to base. Kept and missed split teacher successes. Shared losses are problems both the reference and the teacher solved that this file missed.",
         "",
+        *comparison,
         "| File | Skill | Cases | Solved | Gains | Losses | Teacher | Kept | Missed | Shared losses |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,

@@ -9,6 +9,38 @@ g = i.grid
 
 
 class GridTests(TestCase):
+    def test_command_transitions(self):
+        import rule_card_live_report as report
+
+        before = {
+            "missing": {1, 2, 3, 4},
+            "absent": {5, 6},
+            "malformed": {4, 5},
+            "correct": {1, 2, 3},
+            "database": {1},
+            "web": set(),
+        }
+        after = dict(
+            before, malformed={3}, correct={1, 2, 4}, database={1, 2, 4}, web={5}
+        )
+        self.assertEqual(report.transition(before, after), (2, 2, 1, 2, 2, 1, 2, 1, 1))
+        for wrong in (dict(after, missing={1}), dict(after, malformed={1})):
+            self.assertRaises(ValueError, report.transition, before, wrong)
+
+    def test_unedited_reference(self):
+        self.assertEqual(live.base(fresh.RERUN), "repeat")
+        work = fresh.job(fresh.RERUN)
+        self.assertIn(fresh.marker("intact-plain"), work.requires)
+        self.assertIn(fresh.c.fresh.marker(fresh.t.j.wide.MODEL), work.requires)
+        a, b = {"uid": 1, "length": 2}, {"uid": 2, "length": 3}
+        previous = {"rows": [a, b]}
+        current = {"rows": [a, dict(b, length=4)]}
+        self.assertEqual(fresh.agreement(previous, current, "rows"), "1 of 2")
+        for wrong in ([a], [a, a], [b, a]):
+            self.assertRaises(
+                ValueError, fresh.agreement, previous, {"rows": wrong}, "rows"
+            )
+
     def test_design(self):
         data = list(g.design())
         self.assertEqual(len(data), g.N)
@@ -211,3 +243,53 @@ class GridTests(TestCase):
         self.assertEqual(a["follow-stop"].shape, (25, 1))
         self.assertGreater(np.linalg.norm(prompts @ a["follow-loose"]), 0.01)
         self.assertRaises(ValueError, f.solve, history, prompts, goals[:5])
+
+    def test_suffix(self):
+        import rule_card_guard as guard
+
+        rows = [[0, 16, 2, 1], [1, 18, 1, 9], [2, 23, 3, 4]]
+        flags = [("x", 0), ("y", 1), ("z", 0)]
+        self.assertEqual(guard.indices(rows, flags), ([0, 3, 5], [1, 2, 6, 7, 8], [4]))
+        self.assertRaises(ValueError, guard.indices, rows[::-1], flags)
+        self.assertRaises(ValueError, guard.indices, rows, flags[:2])
+        self.assertIn(guard.p.DONE, guard.job().requires)
+        for name in guard.ARMS:
+            self.assertEqual(live.base(name), "repeat")
+            self.assertIn(guard.DONE, live.job(name, "year").requires)
+            self.assertIn(
+                live.marker(name, "direct"),
+                live.job("guard-restored", "direct").requires,
+            )
+
+    def test_suffix_projection(self):
+        import numpy as np
+
+        import rule_card_guard as guard
+
+        rng = np.random.default_rng(2034)
+        opening = rng.normal(size=(4, 19))
+        suffix = rng.normal(size=(8, 19))
+        a = rng.normal(size=(19, 2))
+        protected, free = guard.project(opening, suffix, a)
+        self.assertTrue(np.allclose(opening @ protected, opening @ a))
+        self.assertGreater(np.linalg.norm(opening @ (a - free)), 1e-3)
+        for fitted in (protected, free):
+            self.assertLess(np.linalg.norm(suffix @ fitted), np.linalg.norm(suffix @ a))
+        self.assertRaises(ValueError, guard.project, opening, suffix, a[1:])
+
+    def test_unseen_positions(self):
+        import numpy as np
+
+        import rule_card_external as e
+
+        self.assertIn(e.guard.DONE, e.job().requires)
+        self.assertIn(g.trace.marker("repeat"), e.job().requires)
+        x = np.ones((576, 3))
+        x[:96] = 1e9
+        x[96:, 0] = 0
+        before = np.array([[0, 1.0, 0]])
+        after = np.array([[10.0, 1.2, 0.0]])
+        ratios = e.ratios(x, before, after)
+        self.assertEqual(len(ratios), 4)
+        self.assertTrue(np.allclose(list(ratios.values()), 0.2))
+        self.assertRaises(ValueError, e.ratios, x[:-1], before, after)

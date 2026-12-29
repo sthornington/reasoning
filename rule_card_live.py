@@ -6,6 +6,7 @@ import sys
 
 import criterion_trial as criterion
 import rule_card_follow as follow
+import rule_card_guard as guard
 import rule_card_interaction as interaction
 import rule_card_write as w
 from binding_portable import checksum
@@ -22,20 +23,29 @@ LATE = (*w.LATE, "late-restored")
 GRID = (*interaction.ARMS, "grid-restored")
 INTACT = (*interaction.INTACT, "intact-restored")
 FOLLOW = (*follow.ARMS, "follow-restored")
+GUARD = (*guard.ARMS, "guard-restored")
 PANELS = ("direct", "year")
 
 
 def base(k):
-    return "repeat" if k in (*INTACT, *FOLLOW) or k == "intact" else w.BASE
+    return (
+        "repeat"
+        if k in (*INTACT, *FOLLOW, *GUARD) or k in ("intact", "intact-rerun")
+        else w.BASE
+    )
 
 
 def provider(k):
+    if k in GUARD:
+        return guard
     if k in FOLLOW:
         return follow
     return interaction if k in (*GRID, *INTACT) else w
 
 
 def manifest(k):
+    if k in GUARD:
+        return guard.DONE
     if k in FOLLOW:
         return follow.DONE
     if k in (*GRID, *INTACT):
@@ -44,7 +54,7 @@ def manifest(k):
 
 
 def marker(k, task):
-    if k not in (*ARMS, *LATE, *GRID, *INTACT, *FOLLOW) or task not in PANELS:
+    if k not in (*ARMS, *LATE, *GRID, *INTACT, *FOLLOW, *GUARD) or task not in PANELS:
         raise ValueError("Unexpected deployment")
     return w.ROOT / (k + "-" + task + ".json")
 
@@ -57,6 +67,8 @@ def job(k, task):
     from campaign import Work
 
     deps = [manifest(k), original(task, k)]
+    if k == "guard-restored":
+        deps.extend(marker(name, task) for name in guard.ARMS)
     if k == "follow-restored":
         deps.extend(marker(name, task) for name in follow.ARMS)
     if k == "intact-restored":
@@ -93,6 +105,7 @@ def config(k, task):
             "grid-restored",
             "intact-restored",
             "follow-restored",
+            "guard-restored",
         )
         else provider(k).checked(k)[k]["sha256"],
         "reference": digest(read(original(task, k))),
