@@ -226,6 +226,7 @@ def report():
     import rule_signed
     import rule_stage
     import rule_strength_report
+    import rule_tool_gate_report
     import rule_width_report
     import timed_report
 
@@ -272,6 +273,7 @@ def report():
         *rule_bridge_report.report(),
         *rule_bridge_general.report(),
         *rule_compose_report.report(),
+        *rule_tool_gate_report.report(),
         *rule_stage.report(),
         *rule_pool.report(),
     ]

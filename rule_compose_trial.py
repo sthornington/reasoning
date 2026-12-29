@@ -5,6 +5,7 @@ import sys
 import rule_bridge_general as general
 import rule_compose as mix
 import rule_compose_mute as mute
+import rule_tool_gate as gate
 from binding_portable import checksum
 from inquiry import write
 from skills_probe import digest
@@ -15,7 +16,11 @@ TRIALS = ((mix.BOTH, "tools"), (mix.TOOL, "logic"), (mix.BOTH, "logic"))
 
 
 def marker(k, task):
-    if (k, task) not in TRIALS and not (task == "tools" and k in mute.FIELDS):
+    if (
+        (k, task) not in TRIALS
+        and not (task == "tools" and k in mute.FIELDS)
+        and not (k in gate.METHODS and task in ("tools", "logic"))
+    ):
         raise ValueError("Invalid composition trial")
     return mix.ROOT / f"{task}-{k}.json"
 
@@ -30,6 +35,8 @@ def job(k, task):
     deps = [mix.DONE, origin.marker, c.marker(mix.e.COMMON, "direct")]
     if k in mute.FIELDS:
         deps.extend((mute.DONE, marker(mix.BOTH, "tools")))
+    if k in gate.METHODS:
+        deps.extend((gate.DONE, marker(mix.BOTH, task)))
     return Work(
         f"rule-compose-{task}-{k}",
         out,
@@ -40,7 +47,9 @@ def job(k, task):
 
 def config(k, task):
     marker(k, task)
-    if k in mute.FIELDS:
+    if k in gate.METHODS:
+        sha = gate.checked()["files"][k]
+    elif k in mute.FIELDS:
         sha = mute.checked()[k]
     else:
         combined = mix.checked()
@@ -84,7 +93,10 @@ def checked(k, task):
 
 def run(k, task):
     cfg, groups = config(k, task)
-    file = mute.path(k) if k in mute.FIELDS else mix.PATHS[k]
+    if k in gate.METHODS:
+        file = gate.path(k)
+    else:
+        file = mute.path(k) if k in mute.FIELDS else mix.PATHS[k]
     out = marker(k, task)
     if checksum(file) != cfg["model"]:
         raise ValueError("Wrong physical file")

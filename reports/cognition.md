@@ -16269,12 +16269,16 @@ Each teacher comparison uses the same total token budget. The 24-token teacher u
 |---|---:|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---|
 | Calculation | 768 | original | 5 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
 | Calculation | 768 | same | 8 | 7 | 4 | -6 to +14 | – | – | – | – | – | – |
-| brief | 24 | original | 14 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
-| extended | 24 | original | 5 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
-| brief | 24 | same | 13 | 2 | 3 | -5 to +3 | – | – | – | – | – | – |
-| extended | 24 | same | 15 | 12 | 2 | +4 to +17 | – | – | – | – | – | – |
-| brief | 24 | pooled | 16 | 4 | 2 | -3 to +7 | – | – | – | – | – | – |
-| extended | 24 | pooled | 3 | 2 | 4 | -6 to +2 | – | – | – | – | – | – |
+| brief | 24 | original | 14 | 0 | 0 | +0 to +0 | 3 | 0 | 3 | 0 | 0 | +0 to +0 |
+| extended | 24 | original | 5 | 0 | 0 | +0 to +0 | 3 | 1 | 2 | 0 | 0 | +0 to +0 |
+| brief | 24 | same | 13 | 2 | 3 | -5 to +3 | 3 | 0 | 3 | 0 | 0 | +0 to +0 |
+| extended | 24 | same | 15 | 12 | 2 | +4 to +17 | 3 | 0 | 3 | 0 | 1 | -3 to +0 |
+| brief | 24 | pooled | 16 | 4 | 2 | -3 to +7 | 3 | 0 | 3 | 0 | 0 | +0 to +0 |
+| extended | 24 | pooled | 3 | 2 | 4 | -6 to +2 | 3 | 0 | 3 | 0 | 1 | -3 to +0 |
+| brief | 24 | opposite | 7 | 2 | 9 | -12 to -3 | 3 | 0 | 3 | 0 | 0 | +0 to +0 |
+| extended | 24 | opposite | 1 | 0 | 4 | -9 to +0 | 3 | 1 | 2 | 0 | 0 | +0 to +0 |
+| brief | 24 | restore | 14 | 0 | 0 | +0 to +0 | 3 | 0 | 3 | 0 | 0 | +0 to +0 |
+| extended | 24 | restore | 5 | 0 | 0 | +0 to +0 | 3 | 1 | 2 | 0 | 0 | +0 to +0 |
 
 Timings exclude loading and include calculations where applicable. Short runs combine two presentations of 144 questions. The 768-token runs use one presentation.
 
@@ -16285,6 +16289,8 @@ Timings exclude loading and include calculations where applicable. Short runs co
 | original | 24 | 649 | 5.96 | 2,384.05 |
 | same | 24 | 652 | 6.01 | 2,384.05 |
 | pooled | 24 | 648 | 5.86 | 2,384.05 |
+| opposite | 24 | 759 | 6.84 | 2,384.05 |
+| restore | 24 | 649 | 5.91 | 2,384.05 |
 
 ### How much of the reasoning gap came before the cut?
 
@@ -16342,32 +16348,32 @@ Each pair requires two correct free replies. Gains and losses compare with the r
 | Confirmation | Extended | raw static | 0 | 0 | 0 | +0 to +0 | 10 | 10 | 3 | 0 | 3 | 0 | 0 |
 | Fourth | Brief | raw static | 0 | 0 | 0 | +0 to +0 | 23 | 23 | 2 | 0 | 2 | 0 | 0 |
 | Fourth | Extended | raw static | 0 | 0 | 0 | +0 to +0 | 15 | 15 | 2 | 0 | 2 | 0 | 0 |
-| Fifth | Brief | raw static | 0 | 0 | 0 | +0 to +0 | 13 | 13 | – | – | – | – | – |
-| Fifth | Extended | raw static | 1 | 0 | 0 | +0 to +0 | 15 | 15 | – | – | – | – | – |
+| Fifth | Brief | raw static | 0 | 0 | 0 | +0 to +0 | 13 | 13 | 3 | 0 | 3 | 0 | 0 |
+| Fifth | Extended | raw static | 1 | 0 | 0 | +0 to +0 | 15 | 15 | 3 | 1 | 2 | 0 | 0 |
 | Confirmation | Brief | matched static | 6 | 6 | 0 | +2 to +11 | 15 | 11 | 3 | 1 | 2 | 1 | 0 |
 | Confirmation | Extended | matched static | 4 | 4 | 0 | +0 to +9 | 10 | 9 | 3 | 0 | 3 | 0 | 0 |
 | Fourth | Brief | matched static | 7 | 7 | 0 | +1 to +14 | 23 | 17 | 2 | 0 | 2 | 0 | 0 |
 | Fourth | Extended | matched static | 7 | 7 | 0 | +1 to +14 | 15 | 11 | 2 | 0 | 2 | 0 | 0 |
-| Fifth | Brief | matched static | 5 | 5 | 0 | +1 to +10 | 13 | 9 | – | – | – | – | – |
-| Fifth | Extended | matched static | 9 | 9 | 1 | +2 to +15 | 15 | 10 | – | – | – | – | – |
+| Fifth | Brief | matched static | 5 | 5 | 0 | +1 to +10 | 13 | 9 | 3 | 0 | 3 | 0 | 0 |
+| Fifth | Extended | matched static | 9 | 9 | 1 | +2 to +15 | 15 | 10 | 3 | 0 | 3 | 0 | 1 |
 | Confirmation | Brief | matched first | 9 | 9 | 0 | +4 to +15 | 15 | 8 | 3 | 1 | 2 | 1 | 0 |
 | Confirmation | Extended | matched first | 8 | 8 | 0 | +3 to +13 | 10 | 8 | 3 | 0 | 3 | 0 | 0 |
 | Fourth | Brief | matched first | 9 | 9 | 0 | +3 to +16 | 23 | 17 | 2 | 0 | 2 | 0 | 0 |
 | Fourth | Extended | matched first | 13 | 13 | 0 | +2 to +27 | 15 | 8 | 2 | 0 | 2 | 0 | 0 |
-| Fifth | Brief | matched first | 11 | 11 | 0 | +4 to +20 | 13 | 10 | – | – | – | – | – |
-| Fifth | Extended | matched first | 9 | 9 | 1 | +1 to +17 | 15 | 10 | – | – | – | – | – |
+| Fifth | Brief | matched first | 11 | 11 | 0 | +4 to +20 | 13 | 10 | 3 | 0 | 3 | 0 | 0 |
+| Fifth | Extended | matched first | 9 | 9 | 1 | +1 to +17 | 15 | 10 | 3 | 0 | 3 | 0 | 1 |
 | Confirmation | Brief | copy static | 3 | 3 | 0 | +0 to +8 | 15 | 13 | 3 | 0 | 3 | 0 | 0 |
 | Confirmation | Extended | copy static | 1 | 1 | 0 | +0 to +3 | 10 | 10 | 3 | 0 | 3 | 0 | 0 |
 | Fourth | Brief | copy static | 4 | 4 | 0 | +0 to +9 | 23 | 19 | 2 | 0 | 2 | 0 | 0 |
 | Fourth | Extended | copy static | 4 | 4 | 0 | +1 to +7 | 15 | 12 | 2 | 0 | 2 | 0 | 0 |
-| Fifth | Brief | copy static | 4 | 4 | 0 | +0 to +11 | 13 | 10 | – | – | – | – | – |
-| Fifth | Extended | copy static | 5 | 4 | 0 | +1 to +7 | 15 | 13 | – | – | – | – | – |
+| Fifth | Brief | copy static | 4 | 4 | 0 | +0 to +11 | 13 | 10 | 3 | 0 | 3 | 0 | 0 |
+| Fifth | Extended | copy static | 5 | 4 | 0 | +1 to +7 | 15 | 13 | 3 | 1 | 2 | 0 | 0 |
 | Confirmation | Brief | copy first | 6 | 6 | 0 | +0 to +13 | 15 | 10 | 3 | 0 | 3 | 0 | 0 |
 | Confirmation | Extended | copy first | 1 | 1 | 0 | +0 to +3 | 10 | 10 | 3 | 0 | 3 | 0 | 0 |
 | Fourth | Brief | copy first | 6 | 6 | 0 | +2 to +11 | 23 | 18 | 2 | 0 | 2 | 0 | 0 |
 | Fourth | Extended | copy first | 5 | 5 | 0 | +0 to +11 | 15 | 12 | 2 | 0 | 2 | 0 | 0 |
-| Fifth | Brief | copy first | 9 | 9 | 0 | +4 to +15 | 13 | 9 | – | – | – | – | – |
-| Fifth | Extended | copy first | 8 | 7 | 0 | +2 to +12 | 15 | 12 | – | – | – | – | – |
+| Fifth | Brief | copy first | 9 | 9 | 0 | +4 to +15 | 13 | 9 | 3 | 0 | 3 | 0 | 0 |
+| Fifth | Extended | copy first | 8 | 7 | 0 | +2 to +12 | 15 | 12 | 3 | 1 | 2 | 0 | 0 |
 
 This exploratory comparison uses the control in the first column as the reference and the matched fit as the candidate. Gains and losses count pairs out of 216. Improved and worsened count groups of names with a net change across their six pairs. The descriptive intervals use the entire bootstrap distribution from sampling twelve groups with replacement separately in each of the three panels. These panels share a generator and a model family.
 
@@ -16465,8 +16471,8 @@ Catalog rows count complete minimal searches or reading controls. Brief and Exte
 | Confirmation | Extended | 72 | 0 | 4 | 0 | 4 | 6 | 3 | 0 | 3 | 5 | 3 | 1 | 2 | 0 |
 | Fourth | Brief | 72 | 0 | 7 | 1 | 7 | 8 | 3 | 0 | 3 | 4 | 2 | 0 | 2 | 0 |
 | Fourth | Extended | 72 | 0 | 7 | 0 | 7 | 13 | 1 | 0 | 1 | 7 | 2 | 0 | 2 | 0 |
-| Fifth | Brief | 72 | 0 | 5 | 1 | 6 | 11 | 2 | 1 | 3 | 8 | – | – | – | – |
-| Fifth | Extended | 72 | 1 | 9 | 0 | 9 | 15 | 2 | 0 | 2 | 8 | – | – | – | – |
+| Fifth | Brief | 72 | 0 | 5 | 1 | 6 | 11 | 2 | 1 | 3 | 8 | 3 | 0 | 3 | 0 |
+| Fifth | Extended | 72 | 1 | 9 | 0 | 9 | 15 | 2 | 0 | 2 | 8 | 3 | 0 | 3 | 0 |
 | Guard | logic | 48 | 19 | 21 | 18 | 24 | 22 | 3 | 4 | 5 | 3 | – | – | – | – |
 | Guard | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – | – | – |
 | Guard | Verdict | 12 | 5 | 5 | 8 | 10 | 8 | 2 | 0 | 2 | 0 | – | – | – | – |
@@ -16481,10 +16487,31 @@ Inference times exclude loading. Catalog totals cover both catalogs. Short repli
 | Catalog | matched | 7.16 | 3,251.25 |
 | Catalog | search | 22.93 | 3,251.25 |
 | Catalog | combined | 21.70 | 3,251.25 |
+| Catalog | removed | 22.78 | 3,251.25 |
+| Catalog | repacked | 22.64 | 3,251.25 |
 | Short replies | raw | 19.18 | 2,232.47 |
 | Short replies | matched | 19.40 | 2,232.47 |
 | Short replies | search | 19.06 | 2,232.47 |
 | Short replies | combined | 19.64 | 2,232.47 |
+
+### Does the damage come from removing or activating the rows?
+
+The [ordered ablation](ACTIVATIONS.md#which-part-of-the-transfer-cost-successful-searches) begins with Search. Removed silences its original 24 up rows. Repacked keeps them silent and installs the new gate and output group. Combined reactivates the fitted rows. Gains and losses compare adjacent steps. Original losses are cases solved by Search that Combined misses. Recovered counts how many of those same cases the current step solves. The last column restricts recoveries to teacher successes.
+
+| Task | Step | Correct | Gained | Lost | Teacher kept | Teacher missed | Original losses | Recovered | Teacher recoveries |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Search A | removed | 13 | 0 | 0 | 7 | 20 | 6 | 6 | 4 |
+| Search A | repacked | 13 | 0 | 0 | 7 | 20 | 6 | 6 | 4 |
+| Search A | combined | 7 | 0 | 6 | 3 | 24 | 6 | 0 | 0 |
+| Read A | removed | 10 | 0 | 0 | 7 | 11 | 1 | 1 | 0 |
+| Read A | repacked | 10 | 0 | 0 | 7 | 11 | 1 | 1 | 0 |
+| Read A | combined | 9 | 0 | 1 | 7 | 11 | 1 | 0 | 0 |
+| Search B | removed | 13 | 0 | 0 | 4 | 16 | 3 | 3 | 0 |
+| Search B | repacked | 14 | 1 | 0 | 4 | 16 | 3 | 3 | 0 |
+| Search B | combined | 11 | 1 | 4 | 4 | 16 | 3 | 0 | 0 |
+| Read B | removed | 12 | 0 | 0 | 9 | 6 | 4 | 4 | 4 |
+| Read B | repacked | 12 | 0 | 0 | 9 | 6 | 4 | 4 | 4 |
+| Read B | combined | 8 | 0 | 4 | 5 | 10 | 4 | 0 | 0 |
 
 ### Which stage of generation changed the decision?
 

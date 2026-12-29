@@ -676,6 +676,7 @@ def overview():
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
 <a href="inquiry.html#can-we-keep-both-logic-and-search">Combining search and logic in one file →</a> &nbsp;
+<a href="inquiry.html#which-change-disrupted-the-tool-decisions">Which channels disrupted search? →</a> &nbsp;
 <a href="inquiry.html#did-transferring-the-gate-recover-the-same-answers">Which answers survived transfer →</a> &nbsp;
 <a href="inquiry.html#do-the-same-channels-work-at-a-smaller-width">Moving a gate into the 2.39B model →</a> &nbsp;
 <a href="inquiry.html#which-short-answer-gains-survived-calculation">Allowing time to think →</a> &nbsp;

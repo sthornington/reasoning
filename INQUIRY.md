@@ -5984,7 +5984,9 @@ On the fifth panel, the signed 2.69B student solved five of 72 pairs when allowe
 | Before gate fit | 52 | 5 | 143 | 107,118 | 90.71 |
 | After gate fit | 60 | 8 | 143 | 106,980 | 91.45 |
 
-The fit gained seven pairs and lost four, with a 95% interval of −6 to +14 for the net change. The [paired evaluation](reports/cognition.md#did-the-same-gate-help-on-new-name-sets) compares against the 120B teacher when its run is available. The two rejected runs with misordered prompts are excluded.
+The fit gained seven pairs and lost four, with a 95% interval of −6 to +14 for the net change. The two rejected runs with misordered prompts are excluded.
+
+With just 24 tokens and the brief instruction, the 120B teacher answered 55 of 144 questions correctly and solved both sides of only three pairs. The fitted 2.69B student solved 13 pairs with the brief instruction and 15 with the extended instruction. Neither set included any of the teacher’s three pairs. The [paired evaluation](reports/cognition.md#did-the-same-gate-help-on-new-name-sets) uses the 768-token teacher comparison as its primary test.
 
 ### Do the same channels work at a smaller width?
 
@@ -6034,3 +6036,16 @@ On the extended instruction the combination solved 34 pairs, gaining 20 and losi
 | Brief | 0 | 18 | 2 | 27 | −4 to +24 |
 
 Only 14 of the 40 extended-instruction successes of the 2.69B donor survived in the combined 2.39B file. Its other 20 successes were different pairs. The comparison uses the larger student’s first-token schedule and the smaller file’s static weights. The exploratory intervals resample whole groups of names within each panel. All three panels use a single puzzle family.
+
+### Which change disrupted the tool decisions?
+
+The [four-file ablation](reports/cognition.md#does-the-damage-come-from-removing-or-activating-the-rows) located the losses in **the contribution of the active replacement channels** in this order of edits. Muting them in the repacked file recovered all nine searches and all five readings that the combined file had lost, including all four lost teacher searches.
+
+| Deployment | Complete searches /192 | Readings /48 | Teacher searches kept /47 |
+|---|---:|---:|---:|
+| Earlier search edit | 26 | 22 | 11 |
+| Original 24 rows muted | 26 | 22 | 11 |
+| Transferred group, 24 rows still muted | 27 | 22 | 11 |
+| Transferred rows active | 18 | 17 | 7 |
+
+Muted means those 24 up rows decode to exact zeros. Removing the original contributions preserved every previous success. Repacking the group with the rows still muted added one success. Reactivation then lost ten and added one relative to the repacked control. This identifies a specific intervention that changes the decisions. A muted file alone cannot establish that the transferred logic survived.
