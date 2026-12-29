@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-In the [2.69B allocation study](INQUIRY.md#can-small-losses-predict-the-damage-from-a-large-cut), twelve of fourteen lost responses had survived every individual cut. Choosing cuts together improved a second internal score but hurt unaided multiplication. At the same 1.57 GB, the joint and isolated rankings solved eight and fourteen pairs respectively. The wider student solved 30 and the 120B teacher solved 32.
+In the [2.69B allocation study](INQUIRY.md#can-small-losses-predict-the-damage-from-a-large-cut), twelve of fourteen lost responses had survived every individual cut. Choosing cuts together improved a second internal score but hurt unaided multiplication. At the same 1.57 GB, the joint and isolated rankings solved eight and fourteen pairs respectively. The wider student solved 30 and the 120B teacher solved 32. Both cuts [lost most or all searches](INQUIRY.md#which-decisions-did-the-large-cut-break). A [scoring error](INQUIRY.md#did-the-allocation-rule-miss-correct-answers) also hid 32 correct answers in the internal tests.
 
 The [four-layer arithmetic repair](INQUIRY.md#what-did-the-arithmetic-repair-cost-in-tool-use) raised multiplication from 12 to 16 of 32 pairs. Staying under 1.60 GB cut searches from 54 to 22 of 192. Allowing the file to grow to 1.64 GB recovered the total to 55, but lost 19 of Shield's original successes. The 120B teacher solved all 32 multiplication pairs.
 
@@ -7857,6 +7857,8 @@ At exactly the same file size the low-ranked restoration solved nine of 48 unaid
 
 The larger high copy restored some of the arithmetic performance. It passed 17 of 48 unaided pairs, with eight gains and five losses relative to Shield. It kept 15 of the teacher's 40 unaided pairs. It passed two of eight supplied-evidence pairs. On games it completed both legal probes in all twelve and returned eight correct orders with extra spaces or commas. None passed strict scoring. During had twelve strict wins. The [game breakdown](reports/cognition.md#which-parts-of-the-calculation-and-game-survived) also shows four failures to finish the two legal tests when the compensating cuts were present.
 
+At the same larger size the low-ranked copy solved 19 of 48 unaided pairs. It gained six and lost four relative to the high-ranked copy. It did worse on arithmetic and better on ordering and grids. It passed all eight grid pairs. Neither larger copy solved a single pair of logic questions or riddles. A ranking based on multiplication does not identify the best layers for all reasoning skills.
+
 The [next ranking](ACTIVATIONS.md#can-a-direct-test-of-complete-decisions-rank-the-same-groups-better) measures broken products and tool actions before choosing groups. It uses the original 1.60 GB student and edits one layer.
 
 ### Did ranking by broken answers help on separate examples?
@@ -7922,6 +7924,26 @@ For both files we applied each of the thirteen selected changes separately to th
 The 120B teacher passed all 32 unaided pairs. The isolated file lost eighteen teacher successes and the joint file lost 24. Times cover all 192 multiplication responses including the earlier replay, excluding model loading. Each timing is a single observation. The server allocation is a separate measure from total system memory.
 
 There is a weakness in the selection criterion. Neither sample contained a single prior success for arithmetic or ordering after supplying the native calculation. Those skills could affect the loss tie-breaker but offered no successful cases to protect. The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of-supplied-work) tests whether exact token scoring hid correct replies. A [new draw](ACTIVATIONS.md#do-the-two-allocation-rules-transfer-to-another-draw) tests the files with no supplied work.
+
+### Which decisions did the large cut break?
+
+Across the two original catalogs, During completed 105 of 192 searches. The isolated allocation lost all 105 on the first request. The joint allocation kept nine and gained none. All nine required only the archive. It lost every previous success that required the database, including all 61 that needed both sources. Of 96 lost searches, 87 failed at the first request and nine failed at judgment. It kept seven of the 47 search successes of the 120B teacher at this short allowance. The [deployment comparisons](reports/cognition.md#did-accounting-for-later-cuts-help-with-24-groups-per-layer-on-average) use 24 tokens per action.
+
+| File | Searches /192 | Supplied readings /48 | Other year under both phrasings /120 |
+|---|---:|---:|---:|
+| During | 105 | 37 | 58 |
+| Uniform cut with sliced adapter | 6 | 15 | 0 |
+| Shield with larger repair | 54 | 27 | 27 |
+| Isolated allocation | 0 | 18 | 0 |
+| Joint allocation | 9 | 23 | 4 |
+
+The two new files failed on different capabilities. Joint allocation preserved more searches at the expense of arithmetic. Neither file preserved the parent's behavior. In the other year, neither retained a single one of the twenty search pairs During solved in both directions under both phrasings.
+
+### Did the allocation rule miss correct answers?
+
+**The uncut student gave 32 correct answers that the selection rule scored as failures.** We [replayed the same supplied work](reports/cognition.md#how-much-did-the-answer-boundary-change-the-score) in the deployment engine. On arithmetic and ordering, all 32 replies across both samples matched the answer text after trimming outer whitespace. None matched the target token sequence with only the work-close token. Adding the two answer tokens used by the controller raised the sequence count to 32. The number of correct texts stayed at 32. On logic and riddles the two settings agreed on 31 correct texts out of 32.
+
+This identifies an error in how we counted successes to protect. It cannot explain by itself why the files failed in independent generation. The original files and scores remain available. The [corrected comparison](ACTIVATIONS.md#does-aligning-the-work-boundary-change-the-physical-cuts) repeats both rankings with the original candidate weights and changes only the boundary on arithmetic and ordering. The independent tests remain unchanged.
 
 ### Why did an irrelevant measurement help?
 

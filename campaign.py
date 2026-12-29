@@ -166,7 +166,8 @@ def sequence_jobs():
             # Check the first physical copies on reasoning and games as soon
             # as their paired tool evaluations and rollback have finished.
             choice = rule_anchor_trial.choice
-            budgets = rule_anchor_trial.budget.STUDIES
+            budgets = rule_anchor_trial.budget.ORIGINALS
+            aligned = rule_anchor_trial.budget.ALIGNED
             for task in rule_anchor_trial.deployments(
                 rule_anchor_trial.product, rule_anchor_trial.PRODUCT_RESET
             ):
@@ -186,10 +187,18 @@ def sequence_jobs():
                     yield rule_anchor_trial.job(arm, panel)
             for role in ("shield", *budgets[0].ARMS):
                 yield rule_budget_boundary.job(role)
+            yield aligned[0].job()
+            yield from rule_product_alone.jobs(aligned[0].ARMS)
+            for arm in (*aligned[0].ARMS, aligned[0].reset):
+                for panel in rule_anchor_trial.live.PANELS:
+                    yield rule_anchor_trial.job(arm, panel)
             yield budgets[1].job()
             yield from rule_product_alone.jobs(budgets[1].ARMS)
+            yield aligned[1].job()
+            yield from rule_product_alone.jobs(aligned[1].ARMS)
             for study, reset in (
                 (budgets[1], budgets[1].reset),
+                (aligned[1], aligned[1].reset),
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
                 (rule_anchor_trial.stride, rule_anchor_trial.STRIDE_RESET),
                 (rule_anchor_trial.trade, rule_anchor_trial.TRADE_RESET),
@@ -197,7 +206,7 @@ def sequence_jobs():
                 for arm in (*study.ARMS, reset):
                     for panel in rule_anchor_trial.live.PANELS:
                         yield rule_anchor_trial.job(arm, panel)
-            for role in budgets[1].ARMS:
+            for role in (*budgets[1].ARMS, *aligned[0].ARMS, *aligned[1].ARMS):
                 yield rule_budget_boundary.job(role)
             yield from rule_budget_panel.jobs()
             for arm in (

@@ -413,7 +413,11 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.trade: "### Did the group exchanges preserve independent decisions?",
         trial.choice: "### Did ranking complete responses preserve independent decisions?",
         **{
-            s: f"### Did accounting for later cuts help with {s.budget} groups per layer on average?"
+            s: (
+                f"### Did boundary alignment help with {s.budget} groups per layer on average?"
+                if s.prior
+                else f"### Did accounting for later cuts help with {s.budget} groups per layer on average?"
+            )
             for s in trial.budget.STUDIES
         },
         trial.stride: "### Do eighth-strength edits preserve independent decisions?",

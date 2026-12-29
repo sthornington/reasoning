@@ -22534,6 +22534,7 @@ Every arithmetic pair increases the final withdrawal by one. The correct answer 
 | fresh | product-high | 10 | 5 | 3 | 0 | 0 | 0 | 0 | 0 |
 | fresh | product-low | 8 | 3 | 3 | 0 | 2 | 0 | 0 | 0 |
 | fresh | grow-high | 12 | 6 | 2 | 0 | 0 | 0 | 0 | 0 |
+| fresh | grow-low | 10 | 4 | 1 | 0 | 2 | 1 | 0 | 0 |
 
 In each of twelve games the model must test two different buttons and submit the correct order. Strict is the official score. Separated counts additional correct orders using only the three required uppercase letters and spaces or commas between them. Order includes both. Wrong is a valid permutation with a different order. Invalid includes unfinished final answers. Earlier means the model failed to complete two legal tests.
 
@@ -22551,6 +22552,7 @@ In each of twelve games the model must test two different buttons and submit the
 | fresh | product-high | 8 | 0 | 4 | 4 | 4 | 0 | 4 |
 | fresh | product-low | 12 | 0 | 2 | 2 | 2 | 8 | 0 |
 | fresh | grow-high | 12 | 0 | 8 | 8 | 3 | 1 | 0 |
+| fresh | grow-low | 12 | 0 | 7 | 7 | 2 | 3 | 0 |
 
 ### Where does the one-unit arithmetic response survive?
 
@@ -23009,7 +23011,7 @@ The individual interventions below use only the selection sample. Group indices 
 
 ### Where can the wider student afford to lose channels?
 
-The [allocation test](ACTIVATIONS.md#does-the-placement-of-a-large-cut-depend-on-which-layers-have-already-changed) starts with During. Alone picks cuts for each pair of layers independently. Joint repeats the choices with the later cuts in place. Both keep the original precision and slice the same rank-four adapters. Budget gives the average groups left per layer. Each group contains 256 feed-forward channels. File totals include the adapter.
+The [allocation test](ACTIVATIONS.md#does-the-placement-of-a-large-cut-depend-on-which-layers-have-already-changed) starts with During. Alone picks cuts for each pair of layers independently. Joint repeats the choices with the later cuts in place. Both keep the original precision and slice the same rank-four adapters. Budget gives the average groups left per layer. Each group contains 256 feed-forward channels. File totals include the adapter. The [aligned repeat](ACTIVATIONS.md#does-aligning-the-work-boundary-change-the-physical-cuts) keeps the same candidates and appends the controller tokens to the arithmetic and ordering prefixes.
 
 | Deployment | Parameters | Bytes | Adapter bytes | Groups retained from layer 0 to 25 |
 |---|---:|---:|---:|---|
@@ -23538,6 +23540,7 @@ Answers counts individual correct answers out of 112. Unaided counts the 48 pair
 | fresh | product-high | 42 | 13 | 0 | 13 | 12 | 28 | 3 | 0 | 70,421 | 212.28 | 3,440.92 |
 | fresh | product-low | 41 | 9 | 0 | 17 | 8 | 32 | 4 | 0 | 75,715 | 186.48 | 3,440.92 |
 | fresh | grow-high | 50 | 17 | 0 | 9 | 15 | 25 | 2 | 0 | 72,906 | 172.51 | 3,484.02 |
+| fresh | grow-low | 53 | 19 | 0 | 7 | 17 | 23 | 3 | 0 | 77,742 | 184.57 | 3,484.02 |
 
 The sixteen logic questions require exactly one true statement. For each reply, we counted how many statements would be true if its proposed person held the key. Invalid includes unfinished responses and replies outside the four names. This diagnostic does not show how the model arrived at the answer.
 
@@ -23549,6 +23552,7 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | fresh | product-high | 0 | 2 | 5 | 6 | 3 | 0 |
 | fresh | product-low | 0 | 2 | 3 | 6 | 5 | 0 |
 | fresh | grow-high | 0 | 1 | 4 | 7 | 4 | 0 |
+| fresh | grow-low | 0 | 1 | 4 | 6 | 5 | 0 |
 
 | Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -23679,6 +23683,33 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | fresh | grow-high | shield | rule | 8 | 0 | 2 | 2 | 0 | 1 | 1 | 0 | 1 | 0 |
 | fresh | grow-high | shield | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
 | fresh | grow-high | shield | All pairs | 56 | 17 | 19 | 8 | 6 | 48 | 17 | 31 | 7 | 6 |
+| fresh | grow-high | grow-low | balance | 8 | 4 | 6 | 3 | 1 | 7 | 5 | 2 | 3 | 1 |
+| fresh | grow-high | grow-low | order | 8 | 6 | 3 | 0 | 3 | 8 | 3 | 5 | 0 | 3 |
+| fresh | grow-high | grow-low | grid | 8 | 8 | 6 | 0 | 2 | 8 | 6 | 2 | 0 | 2 |
+| fresh | grow-high | grow-low | evidence | 8 | 3 | 2 | 0 | 1 | 8 | 2 | 6 | 0 | 1 |
+| fresh | grow-high | grow-low | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | grow-high | grow-low | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | grow-high | grow-low | rule | 8 | 1 | 2 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| fresh | grow-high | grow-low | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | grow-high | grow-low | All pairs | 56 | 22 | 19 | 4 | 7 | 48 | 17 | 31 | 4 | 7 |
+| fresh | grow-low | intact | balance | 8 | 8 | 4 | 0 | 4 | 7 | 3 | 4 | 0 | 4 |
+| fresh | grow-low | intact | order | 8 | 7 | 6 | 0 | 1 | 8 | 6 | 2 | 0 | 1 |
+| fresh | grow-low | intact | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| fresh | grow-low | intact | evidence | 8 | 6 | 3 | 1 | 4 | 8 | 3 | 5 | 1 | 4 |
+| fresh | grow-low | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | grow-low | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | grow-low | intact | rule | 8 | 2 | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 1 |
+| fresh | grow-low | intact | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| fresh | grow-low | intact | All pairs | 56 | 32 | 22 | 1 | 11 | 48 | 20 | 28 | 1 | 11 |
+| fresh | grow-low | shield | balance | 8 | 4 | 4 | 1 | 1 | 7 | 3 | 4 | 1 | 1 |
+| fresh | grow-low | shield | order | 8 | 5 | 6 | 1 | 0 | 8 | 6 | 2 | 1 | 0 |
+| fresh | grow-low | shield | grid | 8 | 5 | 8 | 3 | 0 | 8 | 8 | 0 | 3 | 0 |
+| fresh | grow-low | shield | evidence | 8 | 3 | 3 | 1 | 1 | 8 | 3 | 5 | 1 | 1 |
+| fresh | grow-low | shield | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | grow-low | shield | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | grow-low | shield | rule | 8 | 0 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 |
+| fresh | grow-low | shield | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | grow-low | shield | All pairs | 56 | 17 | 22 | 7 | 2 | 48 | 20 | 28 | 6 | 2 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -23987,6 +24018,201 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | direct | choice-trim | 20.72 | 3,433.53 |
 | year | choice-joint | 25.48 | 3,437.12 |
 | year | choice-trim | 25.43 | 3,433.53 |
+
+### Did accounting for later cuts help with 24 groups per layer on average?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | budget24-alone | intact | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | budget24-alone | intact | All readings | 48 | 36 | 18 | 3 | 21 | 33 | 16 | 17 | 2 | 14 |
+| direct | budget24-alone | during | All searches | 192 | 105 | 0 | 0 | 105 | 47 | 0 | 47 | 0 | 37 |
+| direct | budget24-alone | during | All readings | 48 | 37 | 18 | 4 | 23 | 33 | 16 | 17 | 3 | 14 |
+| direct | budget24-alone | shield | All searches | 192 | 54 | 0 | 0 | 54 | 47 | 0 | 47 | 0 | 18 |
+| direct | budget24-alone | shield | All readings | 48 | 27 | 18 | 12 | 21 | 33 | 16 | 17 | 11 | 14 |
+| direct | budget24-alone | slice | All searches | 192 | 6 | 0 | 0 | 6 | 47 | 0 | 47 | 0 | 2 |
+| direct | budget24-alone | slice | All readings | 48 | 15 | 18 | 18 | 15 | 33 | 16 | 17 | 16 | 9 |
+| direct | budget24-joint | intact | All searches | 192 | 29 | 9 | 4 | 24 | 47 | 7 | 40 | 3 | 6 |
+| direct | budget24-joint | intact | All readings | 48 | 36 | 23 | 2 | 15 | 33 | 20 | 13 | 1 | 9 |
+| direct | budget24-joint | during | All searches | 192 | 105 | 9 | 0 | 96 | 47 | 7 | 40 | 0 | 30 |
+| direct | budget24-joint | during | All readings | 48 | 37 | 23 | 5 | 19 | 33 | 20 | 13 | 4 | 11 |
+| direct | budget24-joint | shield | All searches | 192 | 54 | 9 | 4 | 49 | 47 | 7 | 40 | 4 | 15 |
+| direct | budget24-joint | shield | All readings | 48 | 27 | 23 | 9 | 13 | 33 | 20 | 13 | 8 | 7 |
+| direct | budget24-joint | slice | All searches | 192 | 6 | 9 | 8 | 5 | 47 | 7 | 40 | 7 | 2 |
+| direct | budget24-joint | slice | All readings | 48 | 15 | 23 | 18 | 10 | 33 | 20 | 13 | 16 | 5 |
+| direct | budget24-joint | budget24-alone | All searches | 192 | 0 | 9 | 9 | 0 | 47 | 7 | 40 | 7 | 0 |
+| direct | budget24-joint | budget24-alone | All readings | 48 | 18 | 23 | 9 | 4 | 33 | 20 | 13 | 8 | 4 |
+| year | budget24-alone | intact | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | budget24-alone | intact | Both Read | 24 | 11 | 8 | 4 | 7 | 18 | 8 | 10 | 4 | 7 |
+| year | budget24-alone | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | budget24-alone | during | Both Search | 120 | 58 | 0 | 0 | 58 | 45 | 0 | 45 | 0 | 30 |
+| year | budget24-alone | during | Both Read | 24 | 13 | 8 | 3 | 8 | 18 | 8 | 10 | 3 | 8 |
+| year | budget24-alone | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | budget24-alone | shield | Both Search | 120 | 27 | 0 | 0 | 27 | 45 | 0 | 45 | 0 | 10 |
+| year | budget24-alone | shield | Both Read | 24 | 10 | 8 | 6 | 8 | 18 | 8 | 10 | 6 | 4 |
+| year | budget24-alone | shield | Both Paired search | 60 | 5 | 0 | 0 | 5 | 14 | 0 | 14 | 0 | 0 |
+| year | budget24-alone | slice | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | budget24-alone | slice | Both Read | 24 | 5 | 8 | 8 | 5 | 18 | 8 | 10 | 8 | 2 |
+| year | budget24-alone | slice | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | budget24-joint | intact | Both Search | 120 | 24 | 4 | 1 | 21 | 45 | 4 | 41 | 1 | 12 |
+| year | budget24-joint | intact | Both Read | 24 | 11 | 8 | 5 | 8 | 18 | 8 | 10 | 5 | 8 |
+| year | budget24-joint | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | budget24-joint | during | Both Search | 120 | 58 | 4 | 0 | 54 | 45 | 4 | 41 | 0 | 26 |
+| year | budget24-joint | during | Both Read | 24 | 13 | 8 | 1 | 6 | 18 | 8 | 10 | 1 | 6 |
+| year | budget24-joint | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | budget24-joint | shield | Both Search | 120 | 27 | 4 | 2 | 25 | 45 | 4 | 41 | 2 | 8 |
+| year | budget24-joint | shield | Both Read | 24 | 10 | 8 | 6 | 8 | 18 | 8 | 10 | 6 | 4 |
+| year | budget24-joint | shield | Both Paired search | 60 | 5 | 0 | 0 | 5 | 14 | 0 | 14 | 0 | 0 |
+| year | budget24-joint | slice | Both Search | 120 | 0 | 4 | 4 | 0 | 45 | 4 | 41 | 4 | 0 |
+| year | budget24-joint | slice | Both Read | 24 | 5 | 8 | 8 | 5 | 18 | 8 | 10 | 8 | 2 |
+| year | budget24-joint | slice | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | budget24-joint | budget24-alone | Both Search | 120 | 0 | 4 | 4 | 0 | 45 | 4 | 41 | 4 | 0 |
+| year | budget24-joint | budget24-alone | Both Read | 24 | 8 | 8 | 3 | 3 | 18 | 8 | 10 | 3 | 3 |
+| year | budget24-joint | budget24-alone | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | budget24-alone | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | budget24-alone | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | budget24-alone | Web | 48 | 29 | 0 | 0 | 29 | 0 | 29 | 0 | 0 | 0 | 0 | 0 |
+| direct | budget24-alone | Read | 48 | 36 | 18 | 3 | 21 | 0 | 0 | 0 | 0 | 5 | 13 | 3 |
+| direct | budget24-joint | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | budget24-joint | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | budget24-joint | Web | 48 | 29 | 9 | 4 | 24 | 0 | 16 | 0 | 0 | 0 | 8 | 0 |
+| direct | budget24-joint | Read | 48 | 36 | 23 | 2 | 15 | 0 | 0 | 0 | 1 | 3 | 8 | 3 |
+| year | budget24-alone | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | budget24-alone | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | budget24-alone | Web | 96 | 57 | 0 | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |
+| year | budget24-alone | Read | 48 | 34 | 18 | 5 | 21 | 0 | 0 | 0 | 0 | 5 | 14 | 2 |
+| year | budget24-joint | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | budget24-joint | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | budget24-joint | Web | 96 | 57 | 17 | 6 | 46 | 0 | 34 | 0 | 0 | 0 | 12 | 0 |
+| year | budget24-joint | Read | 48 | 34 | 21 | 7 | 20 | 0 | 0 | 0 | 3 | 3 | 11 | 3 |
+
+The table below counts individual tool decisions against During. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | During | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | budget24-alone | Database then web | 96 | 61 | 0 | 0 | 61 | 0 | 61 | 0 | 0 | 0 | 0 | 0 |
+| direct | budget24-alone | Database | 48 | 21 | 0 | 0 | 21 | 0 | 21 | 0 | 0 | 0 | 0 | 0 |
+| direct | budget24-alone | Web | 48 | 23 | 0 | 0 | 23 | 0 | 23 | 0 | 0 | 0 | 0 | 0 |
+| direct | budget24-alone | Read | 48 | 37 | 18 | 4 | 23 | 0 | 0 | 0 | 0 | 4 | 16 | 3 |
+| direct | budget24-joint | Database then web | 96 | 61 | 0 | 0 | 61 | 0 | 61 | 0 | 0 | 0 | 0 | 0 |
+| direct | budget24-joint | Database | 48 | 21 | 0 | 0 | 21 | 0 | 21 | 0 | 0 | 0 | 0 | 0 |
+| direct | budget24-joint | Web | 48 | 23 | 9 | 0 | 14 | 0 | 5 | 0 | 0 | 0 | 9 | 0 |
+| direct | budget24-joint | Read | 48 | 37 | 23 | 5 | 19 | 0 | 0 | 0 | 2 | 3 | 11 | 3 |
+| year | budget24-alone | Database then web | 96 | 78 | 0 | 0 | 78 | 0 | 78 | 0 | 0 | 0 | 0 | 0 |
+| year | budget24-alone | Database | 48 | 24 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| year | budget24-alone | Web | 96 | 45 | 0 | 0 | 45 | 0 | 45 | 0 | 0 | 0 | 0 | 0 |
+| year | budget24-alone | Read | 48 | 36 | 18 | 4 | 22 | 0 | 0 | 0 | 0 | 6 | 13 | 3 |
+| year | budget24-joint | Database then web | 96 | 78 | 0 | 0 | 78 | 0 | 78 | 0 | 0 | 0 | 0 | 0 |
+| year | budget24-joint | Database | 48 | 24 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| year | budget24-joint | Web | 96 | 45 | 17 | 1 | 29 | 0 | 15 | 0 | 0 | 0 | 14 | 0 |
+| year | budget24-joint | Read | 48 | 36 | 21 | 3 | 18 | 0 | 0 | 0 | 3 | 3 | 10 | 2 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | budget24-alone | intact | All searches | All | 0 | 29 | 0 | 10 | 14 | 0.00195312 |
+| direct | budget24-alone | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | budget24-alone | intact | All readings | All | 3 | 21 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | budget24-alone | intact | All readings | Teacher | 2 | 14 | 1 | 12 | 11 | 0.00317383 |
+| direct | budget24-alone | during | All searches | All | 0 | 105 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | budget24-alone | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | budget24-alone | during | All readings | All | 4 | 23 | 1 | 17 | 6 | 0.00012207 |
+| direct | budget24-alone | during | All readings | Teacher | 3 | 14 | 1 | 12 | 11 | 0.00341797 |
+| direct | budget24-alone | shield | All searches | All | 0 | 54 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | budget24-alone | shield | All searches | Teacher | 0 | 18 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | budget24-alone | shield | All readings | All | 12 | 21 | 1 | 8 | 15 | 0.03125 |
+| direct | budget24-alone | shield | All readings | Teacher | 11 | 14 | 2 | 5 | 17 | 0.453125 |
+| direct | budget24-alone | slice | All searches | All | 0 | 6 | 0 | 5 | 19 | 0.0625 |
+| direct | budget24-alone | slice | All searches | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | budget24-alone | slice | All readings | All | 18 | 15 | 5 | 2 | 17 | 0.453125 |
+| direct | budget24-alone | slice | All readings | Teacher | 16 | 9 | 8 | 1 | 15 | 0.0390625 |
+| direct | budget24-joint | intact | All searches | All | 4 | 24 | 1 | 9 | 14 | 0.0078125 |
+| direct | budget24-joint | intact | All searches | Teacher | 3 | 6 | 1 | 4 | 19 | 0.375 |
+| direct | budget24-joint | intact | All readings | All | 2 | 15 | 1 | 10 | 13 | 0.0078125 |
+| direct | budget24-joint | intact | All readings | Teacher | 1 | 9 | 1 | 7 | 16 | 0.0546875 |
+| direct | budget24-joint | during | All searches | All | 0 | 96 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | budget24-joint | during | All searches | Teacher | 0 | 30 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | budget24-joint | during | All readings | All | 5 | 19 | 4 | 14 | 6 | 0.0145035 |
+| direct | budget24-joint | during | All readings | Teacher | 4 | 11 | 3 | 8 | 13 | 0.146484 |
+| direct | budget24-joint | shield | All searches | All | 4 | 49 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | budget24-joint | shield | All searches | Teacher | 4 | 15 | 0 | 8 | 16 | 0.0078125 |
+| direct | budget24-joint | shield | All readings | All | 9 | 13 | 5 | 8 | 11 | 0.460205 |
+| direct | budget24-joint | shield | All readings | Teacher | 8 | 7 | 4 | 3 | 17 | 1 |
+| direct | budget24-joint | slice | All searches | All | 8 | 5 | 4 | 1 | 19 | 0.375 |
+| direct | budget24-joint | slice | All searches | Teacher | 7 | 2 | 5 | 0 | 19 | 0.0625 |
+| direct | budget24-joint | slice | All readings | All | 18 | 10 | 9 | 1 | 14 | 0.0214844 |
+| direct | budget24-joint | slice | All readings | Teacher | 16 | 5 | 12 | 1 | 11 | 0.00341797 |
+| direct | budget24-joint | budget24-alone | All searches | All | 9 | 0 | 9 | 0 | 15 | 0.00390625 |
+| direct | budget24-joint | budget24-alone | All searches | Teacher | 7 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | budget24-joint | budget24-alone | All readings | All | 9 | 4 | 7 | 3 | 14 | 0.273438 |
+| direct | budget24-joint | budget24-alone | All readings | Teacher | 8 | 4 | 6 | 3 | 15 | 0.398438 |
+| year | budget24-alone | intact | Both Search | All | 0 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | budget24-alone | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | budget24-alone | intact | Both Read | All | 4 | 7 | 1 | 4 | 7 | 0.375 |
+| year | budget24-alone | intact | Both Read | Teacher | 4 | 7 | 1 | 4 | 7 | 0.375 |
+| year | budget24-alone | during | Both Search | All | 0 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | budget24-alone | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | budget24-alone | during | Both Read | All | 3 | 8 | 3 | 6 | 3 | 0.3125 |
+| year | budget24-alone | during | Both Read | Teacher | 3 | 8 | 3 | 6 | 3 | 0.3125 |
+| year | budget24-alone | shield | Both Search | All | 0 | 27 | 0 | 12 | 0 | 0.000488281 |
+| year | budget24-alone | shield | Both Search | Teacher | 0 | 10 | 0 | 9 | 3 | 0.00390625 |
+| year | budget24-alone | shield | Both Read | All | 6 | 8 | 2 | 4 | 6 | 0.6875 |
+| year | budget24-alone | shield | Both Read | Teacher | 6 | 4 | 4 | 2 | 6 | 0.6875 |
+| year | budget24-alone | slice | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | budget24-alone | slice | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | budget24-alone | slice | Both Read | All | 8 | 5 | 5 | 2 | 5 | 0.453125 |
+| year | budget24-alone | slice | Both Read | Teacher | 8 | 2 | 6 | 0 | 6 | 0.03125 |
+| year | budget24-joint | intact | Both Search | All | 1 | 21 | 0 | 11 | 1 | 0.000976562 |
+| year | budget24-joint | intact | Both Search | Teacher | 1 | 12 | 0 | 7 | 5 | 0.015625 |
+| year | budget24-joint | intact | Both Read | All | 5 | 8 | 1 | 4 | 7 | 0.375 |
+| year | budget24-joint | intact | Both Read | Teacher | 5 | 8 | 1 | 4 | 7 | 0.375 |
+| year | budget24-joint | during | Both Search | All | 0 | 54 | 0 | 12 | 0 | 0.000488281 |
+| year | budget24-joint | during | Both Search | Teacher | 0 | 26 | 0 | 11 | 1 | 0.000976562 |
+| year | budget24-joint | during | Both Read | All | 1 | 6 | 1 | 5 | 6 | 0.1875 |
+| year | budget24-joint | during | Both Read | Teacher | 1 | 6 | 1 | 5 | 6 | 0.1875 |
+| year | budget24-joint | shield | Both Search | All | 2 | 25 | 0 | 12 | 0 | 0.000488281 |
+| year | budget24-joint | shield | Both Search | Teacher | 2 | 8 | 0 | 6 | 6 | 0.03125 |
+| year | budget24-joint | shield | Both Read | All | 6 | 8 | 2 | 4 | 6 | 0.6875 |
+| year | budget24-joint | shield | Both Read | Teacher | 6 | 4 | 3 | 1 | 8 | 0.625 |
+| year | budget24-joint | slice | Both Search | All | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | budget24-joint | slice | Both Search | Teacher | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | budget24-joint | slice | Both Read | All | 8 | 5 | 5 | 2 | 5 | 0.453125 |
+| year | budget24-joint | slice | Both Read | Teacher | 8 | 2 | 6 | 0 | 6 | 0.03125 |
+| year | budget24-joint | budget24-alone | Both Search | All | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | budget24-joint | budget24-alone | Both Search | Teacher | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | budget24-joint | budget24-alone | Both Read | All | 3 | 3 | 3 | 3 | 6 | 1 |
+| year | budget24-joint | budget24-alone | Both Read | Teacher | 3 | 3 | 3 | 3 | 6 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | budget24-alone | 9.65 | 3,418.06 |
+| direct | budget24-joint | 13.87 | 3,418.06 |
+| year | budget24-alone | 11.09 | 3,418.06 |
+| year | budget24-joint | 16.20 | 3,418.06 |
+
+### How much did the answer boundary change the score?
+
+The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of-supplied-work) replays eight questions per row with the same supplied work in the deployment engine. Close ends only the work field. Reserved appends the two additional controller tokens. Exact requires every target token through stop. Text requires a finished reply equal to the target after stripping outer whitespace. Unfinished means no stop. Gains and losses compare text successes. The diagnostic gives prior work that can contain the answer.
+
+| File | Sample | Skill | Close exact | Text | Unfinished | Reserved exact | Text | Unfinished | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| during | selection | logic | 8 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| during | selection | riddle | 7 | 7 | 0 | 7 | 7 | 0 | 0 | 0 |
+| during | selection | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| during | selection | ordering | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| during | check | logic | 8 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| during | check | riddle | 8 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| during | check | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| during | check | ordering | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
 
 ### What changes the opening tool request?
 

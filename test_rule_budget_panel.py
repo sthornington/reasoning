@@ -14,7 +14,7 @@ class Evaluation(TestCase):
 
     def test_schedule(self):
         start, teacher, during, *rest = p.jobs()
-        self.assertEqual(len(rest), 6)
+        self.assertEqual(len(rest), 2 + len(p.t.budget.ARMS))
         self.assertEqual(teacher.marker, p.marker(p.TEACHER))
         self.assertIn(start.marker, teacher.requires)
         for s in p.t.budget.STUDIES:

@@ -15,6 +15,43 @@ def results(n=5):
 
 
 class Budget(TestCase):
+    def test_only_native_boundaries(self):
+        data = {"check": {k: [([8, 35], [6, 2])] for k in b.SKILLS}}
+        new = f.aligned(data)
+        for k in b.SKILLS:
+            x, y = new["check"][k][0]
+            self.assertEqual(y, [6, 2])
+            self.assertEqual(
+                x, [8, 35, 6566, 1058] if k in ("arithmetic", "ordering") else [8, 35]
+            )
+            self.assertEqual(data["check"][k][0][0], [8, 35])
+
+    def test_alignment_audit(self):
+        from copy import deepcopy
+
+        study = f.ALIGNED[0]
+
+        def setup(s):
+            return {
+                "plans": [0],
+                "files": {
+                    a: {"parameters": 12, "bytes": 50, "adapter": 4} for a in s.ARMS
+                },
+                "baseline": {k: results() for k in b.STAGES},
+                "trials": [{"alone": [results() for _ in range(3)]}],
+            }
+
+        initial = setup(study.prior)
+        new = setup(study)
+        new["trials"][0]["alone"][1]["ordering"] = results(8)["ordering"]
+        f.verify_alignment(study, new, initial)
+        copy = deepcopy(new)
+        copy["plans"][0] = 1
+        self.assertRaises(ValueError, f.verify_alignment, study, copy, initial)
+        new["trials"][0]["alone"][1]["tool"] = results(8)["tool"]
+        self.assertRaises(ValueError, f.verify_alignment, study, new, initial)
+        self.assertIn(study.prior.DONE, study.job().requires)
+
     def test_equal_cost(self):
         self.assertEqual(len(b.pairs()), 13)
         self.assertEqual(sorted(x for pair in b.pairs() for x in pair), b.q.LAYERS)

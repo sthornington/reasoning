@@ -48,13 +48,13 @@ def report():
         if not study.DONE.is_file():
             continue
         data = study.checked()
-        n = study.budget
+        n = study.budget if not study.prior else f"{study.budget} aligned"
         for pair, step in zip(b.pairs(), data["trials"], strict=True):
             cells = []
             for mode, pick in zip(f.MODES, step["choice"], strict=True):
                 cells.extend(
                     [
-                        allocation(n, pick),
+                        allocation(study.budget, pick),
                         *[
                             summary(v, data["baseline"]["selection"])[2]
                             for v in step[mode]
@@ -107,7 +107,7 @@ def report():
     return [
         "### Where can the wider student afford to lose channels?",
         "",
-        "The [allocation test](ACTIVATIONS.md#does-the-placement-of-a-large-cut-depend-on-which-layers-have-already-changed) starts with During. Alone picks cuts for each pair of layers independently. Joint repeats the choices with the later cuts in place. Both keep the original precision and slice the same rank-four adapters. Budget gives the average groups left per layer. Each group contains 256 feed-forward channels. File totals include the adapter.",
+        "The [allocation test](ACTIVATIONS.md#does-the-placement-of-a-large-cut-depend-on-which-layers-have-already-changed) starts with During. Alone picks cuts for each pair of layers independently. Joint repeats the choices with the later cuts in place. Both keep the original precision and slice the same rank-four adapters. Budget gives the average groups left per layer. Each group contains 256 feed-forward channels. File totals include the adapter. The [aligned repeat](ACTIVATIONS.md#does-aligning-the-work-boundary-change-the-physical-cuts) keeps the same candidates and appends the controller tokens to the arithmetic and ordering prefixes.",
         "",
         "| Deployment | Parameters | Bytes | Adapter bytes | Groups retained from layer 0 to 25 |",
         "|---|---:|---:|---:|---|",

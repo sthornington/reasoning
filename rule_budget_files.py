@@ -11,6 +11,7 @@ from width_study import read
 
 cut, q, narrow, anchor = b.cut, b.q, b.narrow, b.anchor
 PIN = "492a0339427848def880569ada11860edf7650c13a8f3c547e6d5b86a8ef8895"
+ALIGNED_PIN = "f9aaf9bc4f0361245fb08cd9f847d754d36be6e148fdcb77e53e3e89c17d9aee"
 MODES = ("alone", "joint")
 RANK = 4
 
@@ -18,16 +19,25 @@ RANK = 4
 class Study:
     PARENT = "during"
 
-    def __init__(self, budget):
+    def __init__(self, budget, prior=None):
         if budget not in b.BUDGETS:
             raise ValueError("Unknown budget")
         self.budget = budget
-        self.ROOT = narrow.ROOT / f"budget{budget}"
+        self.prior = prior
+        if prior and (prior.budget != budget or prior.prior):
+            raise ValueError("Expected original allocation")
+        self.pin = ALIGNED_PIN if prior else PIN
+        self.key = ("aligned" if prior else "budget") + str(budget)
+        self.ROOT = narrow.ROOT / self.key
         self.DONE = self.ROOT / "allocations.json"
-        self.ARMS = tuple(f"budget{budget}-{k}" for k in MODES)
-        self.reset = f"budget{budget}-restored"
+        self.ARMS = tuple(f"{self.key}-{k}" for k in MODES)
+        self.reset = f"{self.key}-restored"
         common = (self.PARENT, "shield", "slice")
         self.CONTROLS = {self.ARMS[0]: common, self.ARMS[1]: (*common, self.ARMS[0])}
+
+        if prior:
+            for name, ref in zip(self.ARMS, prior.ARMS, strict=True):
+                self.CONTROLS[name] += (ref,)
 
     def path(self, name):
         if name not in self.ARMS:
@@ -40,6 +50,15 @@ class Study:
     def job(self):
         from campaign import Work
 
+        if self.prior:
+            import rule_budget_boundary
+
+            return Work(
+                "rule-" + self.key,
+                self.DONE,
+                ("./torch-run", "rule_budget_files.py", self.key),
+                (self.prior.DONE, rule_budget_boundary.marker(self.PARENT)),
+            )
         return Work(
             f"rule-budget-{self.budget}",
             self.DONE,
@@ -52,7 +71,8 @@ class Study:
             "version": 1,
             "source": narrow.config(),
             "training": digest([b.supplements(), b.choice.examples()]),
-            "inputs": PIN,
+            "inputs": self.pin,
+            **({"candidates": read(self.prior.DONE)["digest"]} if self.prior else {}),
             "sites": anchor.SITES,
             "pairs": list(map(list, b.pairs())),
             "budget": self.budget,
@@ -67,6 +87,8 @@ class Study:
         if cfg != doc["config"] or digest(data) != doc["digest"]:
             raise ValueError("Changed allocation record")
         validate(self, data, cfg["source"])
+        if self.prior:
+            verify_alignment(self, data, self.prior.records())
         for name, record in data["files"].items():
             if (
                 self.path(name).stat().st_size != record["adapter"]
@@ -87,7 +109,9 @@ class Study:
         return data
 
 
-STUDIES = tuple(map(Study, b.BUDGETS))
+ORIGINALS = tuple(map(Study, b.BUDGETS))
+ALIGNED = tuple(Study(s.budget, s) for s in ORIGINALS)
+STUDIES = (*ORIGINALS, *ALIGNED)
 ARMS = tuple(a for s in STUDIES for a in s.ARMS)
 
 
@@ -188,10 +212,50 @@ def publish(study, gg, src, engine, source, copies, plans, name, drops, measure)
     }
 
 
+def verify_alignment(study, data, old):
+    if data["plans"] != old["plans"]:
+        raise ValueError("Candidate weights changed")
+    for name, ref in zip(study.ARMS, study.prior.ARMS, strict=True):
+        if any(
+            data["files"][name][k] != old["files"][ref][k]
+            for k in ("parameters", "bytes", "adapter")
+        ):
+            raise ValueError("Allocation size changed")
+
+    def stable(now, prior):
+        if any(now[k] != prior[k] for k in b.SKILLS[:4]):
+            raise ValueError("Unchanged prompts gave different decisions")
+
+    for stage in b.STAGES:
+        stable(data["baseline"][stage], old["baseline"][stage])
+    for current, previous in zip(data["trials"], old["trials"], strict=True):
+        for now, prior in zip(current["alone"], previous["alone"], strict=True):
+            stable(now, prior)
+
+
+def aligned(tokens):
+    end = anchor.native.live.reserve.END
+    if end != [35, 6566, 1058]:
+        raise ValueError("Changed controller")
+    return {
+        stage: {
+            k: [(p + end[1:], y) for p, y in pairs]
+            if k in ("arithmetic", "ordering")
+            else pairs
+            for k, pairs in split.items()
+        }
+        for stage, split in tokens.items()
+    }
+
+
 def experiment(study, gg, engine, src, source):
     tokens = b.inputs(engine.tok)
     if digest(tokens) != PIN:
         raise ValueError("Unexpected calibration data")
+    if study.prior:
+        tokens = aligned(tokens)
+        if digest(tokens) != study.pin:
+            raise ValueError("Modified controller inputs")
     batches = {k: b.batches(engine, v) for k, v in tokens.items()}
     train = batches["selection"]
 
@@ -202,7 +266,11 @@ def experiment(study, gg, engine, src, source):
     parent = narrow.rank.original(gg, "cuda", study.PARENT)
     weights = dict(zip(anchor.SITES, parent, strict=True))
     with q.fit.attach(engine, anchor.SITES, parent):
-        plans = b.group_map(engine, wide, weights, train)
+        plans = (
+            study.prior.records()["plans"]
+            if study.prior
+            else b.group_map(engine, wide, weights, train)
+        )
         base, replay = b.cache(engine, train)
         baseline = measure()
         if base != baseline["selection"]:
@@ -262,4 +330,10 @@ def run(study):
 
 
 if __name__ == "__main__":
-    run(next(s for s in STUDIES if s.budget == int(sys.argv[1])))
+    run(
+        next(
+            s
+            for s in STUDIES
+            if s.key == sys.argv[1] or (not s.prior and str(s.budget) == sys.argv[1])
+        )
+    )
