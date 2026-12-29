@@ -6,6 +6,13 @@ import rule_teacher_gaps as g
 
 
 class TeacherGaps(TestCase):
+    def test_recovery_tracks_gains_losses_and_shared_timeouts_separately(self):
+        traces = {i: ("missing", i == 1, i == 1, False) for i in range(7)}
+        args = ({0, 1, 2, 3, 4}, {0, 4}, {1, 2, 4, 5}, {1, 2, 3}, traces, [{1}, {3}])
+        self.assertEqual(g.recovered(*args), [2, 3, 2, 1, 1, 1, 2, 1, 1, 1])
+        self.assertRaises(ValueError, g.recovered, *args[:3], {0}, *args[4:])
+        self.assertRaises(ValueError, g.recovered, *args[:4], {}, args[5])
+
     def test_shorter_conditions_ignore_cases_outside_shared_misses(self):
         self.assertEqual(g.shorter({1, 2, 3, 4}, {1, 3, 5}, {2, 3, 5}), [4, 1, 1, 1, 1])
 

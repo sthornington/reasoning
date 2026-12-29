@@ -55,6 +55,29 @@ def shorter(misses, direct, immediate):
     return [len(misses), len(a - b), len(b - a), len(a & b), len(misses - (a | b))]
 
 
+def recovered(target, original, new, misses, traces, short):
+    if (
+        not misses <= target - original
+        or not (target | original | new) <= traces.keys()
+    ):
+        raise ValueError("Invalid search populations")
+    early = {k for k in misses if traces[k][2]}
+    other = misses - early
+    unseen = misses.difference(*short)
+    return [
+        len(target & original),
+        len(target & new),
+        len((new - original) & target),
+        len((original - new) & target),
+        len(early),
+        len(early & new),
+        len(other),
+        len(other & new),
+        len(unseen),
+        len(unseen & new),
+    ]
+
+
 def report(scores=None):
     import rule_budget_panel as panel
     import rule_transfer_stop as stop
@@ -95,6 +118,8 @@ def report(scores=None):
     traces = {}
     short = {}
     responses = []
+    reserved = {}
+    recoveries = []
     for k in TRIO:
         tables = categories("direct", work.checked(k)[0])
         doc = read(work.marker(k))
@@ -107,6 +132,10 @@ def report(scores=None):
                 categories("direct", work.direct(k)),
                 categories("direct", stop.checked(k, "immediate")[0]),
             ]
+            if stop.marker(k, "reserve").exists():
+                result, data = stop.checked(k, "reserve")
+                reserved[k] = categories("direct", result)
+                pairs.audit(data, catalog, 768, reserved[k])
     for field in pairs.FIELDS:
         goal = target[field][1]
         trio = [tools[k][field][1] for k in TRIO]
@@ -114,6 +143,21 @@ def report(scores=None):
         misses = common_misses(goal, trio)
         for k in TRIO:
             errors.append(row(field, k, *attribution(misses, traces[k])))
+            if k in reserved:
+                recoveries.append(
+                    row(
+                        field,
+                        k,
+                        *recovered(
+                            goal,
+                            tools[k][field][1],
+                            reserved[k][field][1],
+                            misses,
+                            traces[k],
+                            [v[field][1] for v in short[k]],
+                        ),
+                    )
+                )
         if set(short) == set(TRIO):
             for k in TRIO:
                 responses.append(
@@ -150,4 +194,16 @@ def report(scores=None):
         "|---|---|---:|---:|---:|---:|---:|",
         *responses,
         "",
+        *(
+            [
+                "The [reserved action test](ACTIVATIONS.md#can-reserving-time-for-a-tool-action-recover-the-missing-decisions) keeps the 768-token limit. Prior, Now, Gained and Lost track all teacher successes. The remaining columns cover shared misses only. Early marks a first-request timeout in the original run and Other covers the remaining misses. Neither short overlaps those two groups and counts cases that this file failed under both shorter instructions. Each adjacent Recovered counts complete successes after reserving room for the action.",
+                "",
+                "| Skill | File | Prior | Now | Gained | Lost | Early | Recovered | Other | Recovered | Neither short | Recovered |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *recoveries,
+                "",
+            ]
+            if recoveries
+            else []
+        ),
     ]

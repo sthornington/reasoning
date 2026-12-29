@@ -291,11 +291,15 @@ def sequence_jobs():
                             yield from rule_product_alone.jobs(slope.ARMS)
                             for arm in (*slope.ARMS, slope.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
+                            # Check the 91 first-call timeouts on the wider student.
+                            yield rule_transfer_stop.job("during", "reserve")
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "year")
                     yield from rule_product_alone.jobs(sites.ARMS)
                     for arm in (*slope.ARMS, slope.reset):
                         yield rule_anchor_trial.job(arm, "year")
+                    for role in rule_transfer_stop.EXTRA:
+                        yield rule_transfer_stop.job(role, "reserve")
                     for study in gates.STUDIES:
                         yield study.job()
                         yield from rule_product_alone.jobs(study.ARMS)
@@ -313,8 +317,6 @@ def sequence_jobs():
                         for panel in rule_anchor_trial.live.PANELS:
                             yield rule_anchor_trial.job(arm, panel)
                 if job.marker == rule_budget_panel.marker(mix.ARMS[-1]):
-                    for role in rule_transfer_stop.EXTRA:
-                        yield rule_transfer_stop.job(role, "reserve")
                     for recipient in port.STUDIES:
                         yield recipient.job()
                         for arm in (*recipient.ARMS, recipient.reset):
@@ -392,7 +394,8 @@ def sequence_jobs():
             for panel in ("fresh", "locked"):
                 yield rule_anchor_trial.job(method, panel)
     for method in rule_transfer_stop.ORIGINAL:
-        yield rule_transfer_stop.job(method, "reserve")
+        if method != "during":
+            yield rule_transfer_stop.job(method, "reserve")
     yield rule_anchor_trial.turn.job()
     for method in rule_anchor_flip.ARMS:
         yield rule_anchor_flip.job(method)
