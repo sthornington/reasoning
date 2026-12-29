@@ -30440,6 +30440,13 @@ On the same shared misses, Direct used the short instruction and Immediate close
 | All readings | contrast-site | 4 | 0 | 0 | 3 | 1 |
 | All readings | Any | 4 | 0 | 0 | 3 | 1 |
 
+The [reserved action test](ACTIVATIONS.md#can-reserving-time-for-a-tool-action-recover-the-missing-decisions) keeps the 768-token limit. Prior, Now, Gained and Lost track all teacher successes. The remaining columns cover shared misses only. Early marks a first-request timeout in the original run and Other covers the remaining misses. Neither short overlaps those two groups and counts cases that this file failed under both shorter instructions. Each adjacent Recovered counts complete successes after reserving room for the action.
+
+| Skill | File | Prior | Now | Gained | Lost | Early | Recovered | Other | Recovered | Neither short | Recovered |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| All searches | during | 51 | 118 | 71 | 4 | 91 | 44 | 22 | 11 | 42 | 22 |
+| All readings | during | 35 | 41 | 7 | 1 | 0 | 0 | 4 | 1 | 2 | 1 |
+
 ### Which part of the calculation depends on the missing weights?
 
 The [arithmetic controls](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance) reuse 16 new histories four ways. Each pass requires both sides of a one-unit change. Full gives neither intermediate result. Product gives the starting quantity directly. Sum combines the earlier withdrawals. Both makes both changes. Only both counts histories rescued exclusively in that condition. All requires eight correct answers for the same history.
@@ -31100,6 +31107,8 @@ Solved and Cutoff count individual decisions. Pairs require both directions. Gai
 | during | original | All readings | 35 | 6 | 14 | 0 | 0 | 14 | 10 | 620.98 | 3,691.20 |
 | during | immediate | All searches | 97 | 0 | 42 | 34 | 7 | 41 | 52 | 29.10 | 3,691.20 |
 | during | immediate | All readings | 31 | 0 | 9 | 2 | 7 | 9 | 15 | 29.10 | 3,691.20 |
+| during | reserve | All searches | 120 | 0 | 38 | 25 | 2 | 38 | 55 | 866.71 | 3,691.20 |
+| during | reserve | All readings | 41 | 0 | 17 | 4 | 1 | 17 | 7 | 866.71 | 3,691.20 |
 | half-high | original | All searches | 32 | 47 | 8 | 0 | 0 | 8 | 85 | 431.48 | 3,554.65 |
 | half-high | original | All readings | 23 | 4 | 7 | 0 | 0 | 7 | 17 | 431.48 | 3,554.65 |
 | half-high | immediate | All searches | 59 | 0 | 20 | 18 | 6 | 19 | 74 | 26.91 | 3,554.65 |
@@ -31108,6 +31117,13 @@ Solved and Cutoff count individual decisions. Pairs require both directions. Gai
 | contrast-site | original | All readings | 25 | 2 | 5 | 0 | 0 | 5 | 19 | 452.27 | 3,554.68 |
 | contrast-site | immediate | All searches | 54 | 0 | 19 | 19 | 8 | 18 | 75 | 27.45 | 3,554.68 |
 | contrast-site | immediate | All readings | 28 | 0 | 5 | 3 | 3 | 5 | 19 | 27.45 | 3,554.68 |
+
+The following eight columns partition the pairs the 120B teacher solved. O, I and R mean Original, Immediate and Reserve. For example, R only counts teacher pairs recovered exclusively by reserving time. The union across schedules is a retrospective diagnostic. A deployed student has to choose how to spend its time before it knows the answer.
+
+| File | Task | Teacher | All three | O + I only | O + R only | O only | I + R only | I only | R only | None |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| during | All searches | 93 | 7 | 1 | 6 | 1 | 10 | 23 | 15 | 30 |
+| during | All readings | 24 | 6 | 1 | 7 | 0 | 0 | 2 | 4 | 4 |
 
 ### Does closing the work field restore the correct source?
 

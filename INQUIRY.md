@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+[Saving room for a tool call](INQUIRY.md#what-did-reserving-time-for-a-tool-call-change) raised the wider student's completed searches from 52 to 120 of 192 at the same limit per action. It kept 118 of the teacher's 188 successful searches. Asking for an immediate decision still won more pairs requiring opposite decisions on the same evidence.
+
 A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
 
 The [1.38 GB replication](INQUIRY.md#did-the-pairing-advantage-repeat-at-138-gb) reduced the error in internal differences by just 1.1%. Every new layout scored zero of 32 independent multiplication pairs and zero of 192 searches. The exported files saved 25.7% of the full student's bytes and 12.6% of its server buffer memory.
@@ -8573,6 +8575,22 @@ The [case comparison](reports/cognition.md#which-teacher-successes-did-all-three
 On the 113 shared search misses, W lacked sufficient evidence on 107, H on 107 and E on 106. The first request exhausted the token allowance on 91, 20 and 31 respectively. Across [two short ways of requesting an action](INQUIRY.md#what-changed-at-the-same-24-token-limit), at least one file solved 81 of those 113 searches. W alone solved 71 in at least one short setting. That leaves an opportunity to learn when to issue a call. These are retrospective counts across settings selected after seeing the errors. We cannot choose the successful setting at deployment from these counts.
 
 Across the three earlier riddle draws the wider student gave 46 valid three-letter replies. On 24 of the 29 wrong middle letters, the reply matched the second character of the intended word instead of the requested third. Every wrong middle letter occurred more than once in the clues. A [new position test](ACTIVATIONS.md#does-the-student-use-the-ordinal-or-the-output-position) uses twelve different letters per puzzle to distinguish positions.
+
+### What did reserving time for a tool call change?
+
+**The same 3.25B file solved 68 more searches when it had room to finish a tool call.** The original and reserved runs both allowed up to 768 tokens per reply. If the student was still working at token 741, the reserved run used three tokens to close the work field and left 24 for the action. Immediate used the same instruction and closed the field before generation.
+
+| Schedule | Searches /192 | Teacher searches kept /188 | Search pairs /96 | Readings /48 | Reading pairs /24 | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 52 | 51 | 15 | 35 | 14 | 620.98 |
+| Immediate | 97 | 95 | 42 | 31 | 9 | 29.10 |
+| Reserved | 120 | 118 | 38 | 41 | 17 | 866.71 |
+
+Time covers generation for both tasks. Reserving time eliminated 123 search cutoffs but took 40% longer overall. It gained 73 searches and lost five. Of the gains, 68 had previously hit a cutoff. Across the [113 teacher successes missed by all three deployments](reports/cognition.md#which-teacher-successes-did-all-three-deployments-miss), the wider student recovered 44 of the 91 first-request timeouts and eleven of the other 22 misses.
+
+In a pair, the student has to answer both sides of a threshold question and cite the evidence correctly. The teacher solved 93 search pairs. The student kept 38 with reserved time and 41 with immediate answers. [Only seven teacher pairs](reports/cognition.md#can-the-student-finish-more-tool-decisions-with-a-reserved-action) survived all three schedules. Fifteen survived only with reserved time, 23 only with immediate answers. These differences matter even when the aggregate scores look close.
+
+All five lost searches had originally finished every reply within 223 tokens. Separate generation runs can diverge before the boundary. The comparison measures the whole decoding procedure. Isolating the effect of closing a long reply requires sharing the exact generated prefix. Neither run changed the weights.
 
 ### What did the smaller student lose in arithmetic?
 

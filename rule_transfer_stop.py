@@ -220,6 +220,24 @@ def stability(routes):
     ]
 
 
+def by_schedule(teacher, original, immediate, reserved):
+    """Disjoint teacher successes, preserving the identities of the two decisions."""
+    groups = (
+        original & immediate,
+        original - immediate,
+        immediate - original,
+        teacher - (original | immediate),
+    )
+    totals = [
+        len(cases)
+        for group in groups
+        for cases in (teacher & group & reserved, (teacher & group) - reserved)
+    ]
+    if sum(totals) != len(teacher):
+        raise ValueError("Lost teacher successes across schedules")
+    return totals
+
+
 def report():
     import rule_transfer_pairs as pairs
     from rule_joint_report import categories
@@ -233,12 +251,14 @@ def report():
     matched = []
     goal_routes = pairs.routes(pairs.teacher(MODE), panels, 768, goal)
     routes = {}
+    coverage = []
     for arm in ARMS:
         if not parent(arm).exists():
             continue
         full = categories("direct", reference(arm))
         data = read(parent(arm))["data"]
         _, base = pairs.audit(data, panels, 768, full)
+        immediate = None
         for policy in ("original", *POLICIES):
             if policy == "original":
                 scores = full
@@ -249,6 +269,22 @@ def report():
                 continue
             cap = 24 if policy == "immediate" else 768
             totals, won = pairs.audit(data, panels, cap, scores)
+            if policy == "immediate":
+                immediate = won
+            if policy == "reserve":
+                if immediate is None:
+                    raise ValueError("Missing immediate comparison")
+                for key in pairs.FIELDS:
+                    coverage.append(
+                        row(
+                            arm,
+                            key,
+                            len(teacher[key]),
+                            *by_schedule(
+                                teacher[key], base[key], immediate[key], won[key]
+                            ),
+                        )
+                    )
             if arm in EXTRA:
                 routes[arm, policy] = pairs.routes(data, panels, cap, scores)
                 if policy == "original":
@@ -328,6 +364,18 @@ def report():
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
         "",
+        *(
+            [
+                "The following eight columns partition the pairs the 120B teacher solved. O, I and R mean Original, Immediate and Reserve. For example, R only counts teacher pairs recovered exclusively by reserving time. The union across schedules is a retrospective diagnostic. A deployed student has to choose how to spend its time before it knows the answer.",
+                "",
+                "| File | Task | Teacher | All three | O + I only | O + R only | O only | I + R only | I only | R only | None |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *coverage,
+                "",
+            ]
+            if coverage
+            else []
+        ),
         *(
             [
                 "### Does closing the work field restore the correct source?",

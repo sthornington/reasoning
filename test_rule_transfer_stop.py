@@ -71,6 +71,18 @@ class Stop(TestCase):
             27,
         )
 
+    def test_schedule_partitions_only_teacher_successes(self):
+        original = {0, 1, 2, 3, 9}
+        immediate = {0, 1, 4, 5, 9}
+        reserve = {0, 2, 4, 6, 9}
+        self.assertEqual(
+            s.by_schedule(set(range(8)), original, immediate, reserve), [1] * 8
+        )
+        for k in range(8):
+            counts = s.by_schedule({k}, original, immediate, reserve)
+            self.assertEqual(sum(counts), 1)
+            self.assertEqual(counts[k], 1)
+
     def test_registry(self):
         jobs = list(s.jobs())
         self.assertEqual(len({j.marker for j in jobs}), 8)
