@@ -37,9 +37,7 @@ def study(arm):
 
 
 def marker(arm, task):
-    if task not in TASKS or (
-        study(arm) in (isolate, parts, crossed) and task != "direct"
-    ):
+    if task not in TASKS or (study(arm) in (isolate, parts) and task != "direct"):
         raise ValueError("Unexpected deployment")
     return ROOT / f"{arm}-{task}.json"
 

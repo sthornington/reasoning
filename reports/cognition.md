@@ -18137,6 +18137,42 @@ Compare each physical file with the intact student on the same problems. Kept an
 | chain8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
 | chain8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
 | chain8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| cross001 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| cross001 | Read A | 24 | 16 | 9 | 0 | 7 | 18 | 9 | 9 | 0 | 7 |
+| cross001 | Search B | 120 | 28 | 17 | 2 | 13 | 20 | 9 | 11 | 0 | 1 |
+| cross001 | Read B | 24 | 20 | 11 | 2 | 11 | 15 | 10 | 5 | 2 | 4 |
+| cross001 | All searches | 192 | 28 | 17 | 2 | 13 | 47 | 9 | 38 | 0 | 1 |
+| cross001 | All readings | 48 | 36 | 20 | 2 | 18 | 33 | 19 | 14 | 2 | 11 |
+| cross010 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| cross010 | Read A | 24 | 16 | 8 | 0 | 8 | 18 | 8 | 10 | 0 | 8 |
+| cross010 | Search B | 120 | 28 | 25 | 7 | 10 | 20 | 11 | 9 | 2 | 1 |
+| cross010 | Read B | 24 | 20 | 3 | 0 | 17 | 15 | 3 | 12 | 0 | 9 |
+| cross010 | All searches | 192 | 28 | 25 | 7 | 10 | 47 | 11 | 36 | 2 | 1 |
+| cross010 | All readings | 48 | 36 | 11 | 0 | 25 | 33 | 11 | 22 | 0 | 17 |
+| cross011 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| cross011 | Read A | 24 | 16 | 9 | 2 | 9 | 18 | 7 | 11 | 0 | 9 |
+| cross011 | Search B | 120 | 28 | 21 | 1 | 8 | 20 | 10 | 10 | 1 | 1 |
+| cross011 | Read B | 24 | 20 | 5 | 1 | 16 | 15 | 4 | 11 | 1 | 9 |
+| cross011 | All searches | 192 | 28 | 21 | 1 | 8 | 47 | 10 | 37 | 1 | 1 |
+| cross011 | All readings | 48 | 36 | 14 | 3 | 25 | 33 | 11 | 22 | 1 | 18 |
+| cross100 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| cross100 | Read A | 24 | 16 | 17 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
+| cross100 | Search B | 120 | 28 | 2 | 0 | 26 | 20 | 2 | 18 | 0 | 8 |
+| cross100 | Read B | 24 | 20 | 12 | 3 | 11 | 15 | 10 | 5 | 2 | 4 |
+| cross100 | All searches | 192 | 28 | 2 | 0 | 26 | 47 | 2 | 45 | 0 | 8 |
+| cross100 | All readings | 48 | 36 | 29 | 4 | 11 | 33 | 27 | 6 | 3 | 4 |
+| cross101 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| cross101 | Read A | 24 | 16 | 16 | 1 | 1 | 18 | 16 | 2 | 1 | 1 |
+| cross101 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| cross101 | Read B | 24 | 20 | 12 | 2 | 10 | 15 | 11 | 4 | 2 | 3 |
+| cross101 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| cross101 | All readings | 48 | 36 | 28 | 3 | 11 | 33 | 27 | 6 | 3 | 4 |
+| cross110 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| cross110 | Read A | 24 | 16 | 15 | 1 | 2 | 18 | 15 | 3 | 1 | 2 |
+| cross110 | Search B | 120 | 28 | 8 | 0 | 20 | 20 | 5 | 15 | 0 | 5 |
+| cross110 | Read B | 24 | 20 | 12 | 3 | 11 | 15 | 10 | 5 | 2 | 4 |
+| cross110 | All searches | 192 | 28 | 8 | 0 | 20 | 47 | 5 | 42 | 0 | 5 |
+| cross110 | All readings | 48 | 36 | 27 | 4 | 13 | 33 | 25 | 8 | 3 | 6 |
 
 These comparisons hold bytes and parameter counts fixed. Joint only and Frozen only count successes unique to that path. The last four columns restrict the comparison to cases the teacher solved.
 
@@ -18171,6 +18207,12 @@ First counts a correct first request and argument. Grounded requires the necessa
 | chain4 | 0 | 0 | 0 | 14 | 4 | 4 | 4 | 13 |
 | local8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | chain8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cross001 | 0 | 0 | 0 | 9 | 23 | 17 | 17 | 11 |
+| cross010 | 0 | 0 | 0 | 8 | 32 | 26 | 25 | 3 |
+| cross011 | 0 | 0 | 0 | 9 | 29 | 22 | 21 | 5 |
+| cross100 | 0 | 0 | 0 | 17 | 2 | 2 | 2 | 12 |
+| cross101 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 12 |
+| cross110 | 0 | 0 | 0 | 15 | 9 | 8 | 8 | 12 |
 
 Time sums inference calls for the entire panel and excludes model loading. Query counts and reply lengths can differ. Buffers are server allocations in MiB and exclude host memory. These timings do not measure single-query latency.
 
@@ -18195,6 +18237,12 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | direct | chain4 | 8.68 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 | direct | local8 | 6.40 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
 | direct | chain8 | 6.73 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
+| direct | cross001 | 14.66 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | cross010 | 16.36 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | cross011 | 17.07 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | cross100 | 7.97 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | cross101 | 7.46 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | cross110 | 10.00 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 
 ### Can we isolate which deletion stopped the search?
 
@@ -18325,6 +18373,24 @@ The [second catalog](ACTIVATIONS.md#do-the-single-block-findings-transfer-to-oth
 | high8 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
 | high8 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
 | high8 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
+| cross001 | Familiar | 15 | 12 | 39 | 14 | 14 | 4 |
+| cross001 | Reworded | 8 | 6 | 53 | 6 | 5 | 13 |
+| cross001 | Both | 8 | 6 | 39 | 5 | 5 | 13 |
+| cross010 | Familiar | 20 | 14 | 37 | 9 | 9 | 9 |
+| cross010 | Reworded | 13 | 10 | 49 | 3 | 2 | 16 |
+| cross010 | Both | 10 | 8 | 37 | 1 | 1 | 17 |
+| cross011 | Familiar | 25 | 16 | 35 | 11 | 10 | 8 |
+| cross011 | Reworded | 11 | 7 | 52 | 5 | 2 | 16 |
+| cross011 | Both | 10 | 6 | 39 | 1 | 1 | 17 |
+| cross100 | Familiar | 0 | 0 | 51 | 15 | 15 | 3 |
+| cross100 | Reworded | 0 | 0 | 59 | 18 | 18 | 0 |
+| cross100 | Both | 0 | 0 | 45 | 15 | 15 | 3 |
+| cross101 | Familiar | 0 | 0 | 51 | 15 | 15 | 3 |
+| cross101 | Reworded | 0 | 0 | 59 | 19 | 18 | 0 |
+| cross101 | Both | 0 | 0 | 45 | 15 | 15 | 3 |
+| cross110 | Familiar | 2 | 1 | 50 | 13 | 13 | 5 |
+| cross110 | Reworded | 3 | 3 | 56 | 17 | 17 | 1 |
+| cross110 | Both | 0 | 0 | 45 | 13 | 13 | 5 |
 
 First counts the prescribed tool and argument. Gained, lost and retained refer to completed minimal searches relative to the intact rerun in the same wording.
 
@@ -18396,6 +18462,24 @@ First counts the prescribed tool and argument. Gained, lost and retained refer t
 | high8 | Familiar | 0 | 0 | 32 | 0 |
 | high8 | Reworded | 0 | 0 | 25 | 0 |
 | high8 | Both | 0 | 0 | 24 | 0 |
+| cross001 | Familiar | 24 | 2 | 19 | 13 |
+| cross001 | Reworded | 21 | 0 | 17 | 8 |
+| cross001 | Both | 19 | 0 | 16 | 8 |
+| cross010 | Familiar | 36 | 4 | 16 | 16 |
+| cross010 | Reworded | 26 | 2 | 14 | 11 |
+| cross010 | Both | 25 | 2 | 16 | 8 |
+| cross011 | Familiar | 40 | 4 | 11 | 21 |
+| cross011 | Reworded | 26 | 3 | 17 | 8 |
+| cross011 | Both | 26 | 3 | 17 | 7 |
+| cross100 | Familiar | 0 | 0 | 32 | 0 |
+| cross100 | Reworded | 0 | 0 | 25 | 0 |
+| cross100 | Both | 0 | 0 | 24 | 0 |
+| cross101 | Familiar | 0 | 0 | 32 | 0 |
+| cross101 | Reworded | 0 | 0 | 25 | 0 |
+| cross101 | Both | 0 | 0 | 24 | 0 |
+| cross110 | Familiar | 2 | 0 | 30 | 2 |
+| cross110 | Reworded | 3 | 0 | 22 | 3 |
+| cross110 | Both | 0 | 0 | 24 | 0 |
 
 ### Do more topics benefit when we fit the actual residuals?
 
@@ -18415,6 +18499,108 @@ Each row compares Chain with Local at equal deployment size. Direct pools 192 se
 | year | 4 | Teacher | 6 | 0 | 0 | 6 | 0 | 5 | 7 | 0.0625 |
 | year | 8 | All | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
 | year | 8 | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+
+### Which projection changed the four-block result?
+
+The [projection switches](ACTIVATIONS.md#which-correction-changed-the-four-block-trade-off) hold the file size and all other weights fixed. Bits refer to the original blocks 12, 16 and 18 in that order. A zero uses the independent fit and a one uses the sequential fit. Replacing all three matrices reproduced the sequential file byte for byte. The direct panel has 192 searches and 48 readings. The other year requires both wordings on 120 searches and 24 readings. Kept counts the teacher’s successes that the file also solved.
+
+| Panel | Bits | File | Search | Kept | Read | Kept |
+|---|---|---|---:|---:|---:|---:|
+| direct | 000 | local4 | 14 | 8 | 19 | 18 |
+| direct | 001 | cross001 | 17 | 9 | 20 | 19 |
+| direct | 010 | cross010 | 25 | 11 | 11 | 11 |
+| direct | 011 | cross011 | 21 | 10 | 14 | 11 |
+| direct | 100 | cross100 | 2 | 2 | 29 | 27 |
+| direct | 101 | cross101 | 0 | 0 | 28 | 27 |
+| direct | 110 | cross110 | 8 | 5 | 27 | 25 |
+| direct | 111 | chain4 | 4 | 3 | 27 | 24 |
+| year | 000 | local4 | 7 | 6 | 3 | 3 |
+| year | 001 | cross001 | 8 | 6 | 5 | 5 |
+| year | 010 | cross010 | 10 | 8 | 1 | 1 |
+| year | 011 | cross011 | 10 | 6 | 1 | 1 |
+| year | 100 | cross100 | 0 | 0 | 15 | 15 |
+| year | 101 | cross101 | 0 | 0 | 15 | 15 |
+| year | 110 | cross110 | 0 | 0 | 13 | 13 |
+| year | 111 | chain4 | 0 | 0 | 13 | 13 |
+
+Each mean is the change in successful cases when one matrix switches from independent to sequential, averaged over all four settings of the other matrices. Reversal means that at least one setting gained cases and another lost cases. The four settings share data and weights.
+
+| Panel | Block | Search | Reversal | Kept | Reversal | Read | Reversal | Kept | Reversal |
+|---|---:|---:|---|---:|---|---:|---|---:|---|
+| direct | 12 | -15.75 | no | -7.00 | no | +11.75 | no | +11.00 | no |
+| direct | 16 | +6.25 | no | +2.50 | no | -4.25 | no | -5.00 | no |
+| direct | 18 | -1.75 | yes | -1.00 | yes | +0.75 | yes | +0.00 | yes |
+| year | 12 | -8.75 | no | -6.50 | no | +11.50 | no | +11.50 | no |
+| year | 16 | +1.25 | no | +0.50 | no | -2.50 | no | -2.50 | no |
+| year | 18 | +0.25 | no | -0.50 | no | +0.50 | no | +0.50 | no |
+
+Each comparison below changes one matrix. Gains and losses are paired on individual cases. Kept shows the net change among teacher successes.
+
+| Panel | Block | From | To | Search gains | Losses | Net | Kept | Read gains | Losses | Net | Kept |
+|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | 12 | local4 | cross100 | 0 | 12 | -12 | -6 | 10 | 0 | 10 | 9 |
+| direct | 12 | cross001 | cross101 | 0 | 17 | -17 | -9 | 8 | 0 | 8 | 8 |
+| direct | 12 | cross010 | cross110 | 0 | 17 | -17 | -6 | 16 | 0 | 16 | 14 |
+| direct | 12 | cross011 | chain4 | 0 | 17 | -17 | -7 | 16 | 3 | 13 | 13 |
+| direct | 16 | local4 | cross010 | 12 | 1 | 11 | 3 | 0 | 8 | -8 | -7 |
+| direct | 16 | cross001 | cross011 | 7 | 3 | 4 | 1 | 3 | 9 | -6 | -8 |
+| direct | 16 | cross100 | cross110 | 6 | 0 | 6 | 3 | 0 | 2 | -2 | -2 |
+| direct | 16 | cross101 | chain4 | 4 | 0 | 4 | 3 | 3 | 4 | -1 | -3 |
+| direct | 18 | local4 | cross001 | 3 | 0 | 3 | 1 | 4 | 3 | 1 | 1 |
+| direct | 18 | cross010 | cross011 | 3 | 7 | -4 | -1 | 6 | 3 | 3 | 0 |
+| direct | 18 | cross100 | cross101 | 0 | 2 | -2 | -2 | 1 | 2 | -1 | 0 |
+| direct | 18 | cross110 | chain4 | 0 | 4 | -4 | -2 | 2 | 2 | 0 | -1 |
+| year | 12 | local4 | cross100 | 0 | 7 | -7 | -6 | 12 | 0 | 12 | 12 |
+| year | 12 | cross001 | cross101 | 0 | 8 | -8 | -6 | 11 | 1 | 10 | 10 |
+| year | 12 | cross010 | cross110 | 0 | 10 | -10 | -8 | 12 | 0 | 12 | 12 |
+| year | 12 | cross011 | chain4 | 0 | 10 | -10 | -6 | 13 | 1 | 12 | 12 |
+| year | 16 | local4 | cross010 | 4 | 1 | 3 | 2 | 1 | 3 | -2 | -2 |
+| year | 16 | cross001 | cross011 | 4 | 2 | 2 | 0 | 0 | 4 | -4 | -4 |
+| year | 16 | cross100 | cross110 | 0 | 0 | 0 | 0 | 1 | 3 | -2 | -2 |
+| year | 16 | cross101 | chain4 | 0 | 0 | 0 | 0 | 1 | 3 | -2 | -2 |
+| year | 18 | local4 | cross001 | 1 | 0 | 1 | 0 | 3 | 1 | 2 | 2 |
+| year | 18 | cross010 | cross011 | 3 | 3 | 0 | -2 | 1 | 1 | 0 | 0 |
+| year | 18 | cross100 | cross101 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | 18 | cross110 | chain4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Did the swaps change when the model called a tool?
+
+The [opening action test](ACTIVATIONS.md#does-the-correction-change-when-the-model-searches) counts either tool as a call. The first two call columns separate questions that require retrieval from questions with all evidence supplied. Gap is the first call rate minus the second in percentage points. It measures sensitivity to the need for evidence. Both an always-call policy and a never-call policy have zero gap. A correct first call also requires the right tool and argument. The last two columns require full success.
+
+| Panel | File | Needs lookup | Calls | Supplied | Calls | Gap | Correct first | Search | Read |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | local4 | 72 | 72 | 24 | 12 | +50.0 | 0 | 0 | 9 |
+| A | cross001 | 72 | 66 | 24 | 8 | +58.3 | 0 | 0 | 9 |
+| A | cross010 | 72 | 72 | 24 | 12 | +50.0 | 0 | 0 | 8 |
+| A | cross011 | 72 | 72 | 24 | 11 | +54.2 | 0 | 0 | 9 |
+| A | cross100 | 72 | 5 | 24 | 0 | +6.9 | 0 | 0 | 17 |
+| A | cross101 | 72 | 2 | 24 | 0 | +2.8 | 0 | 0 | 16 |
+| A | cross110 | 72 | 21 | 24 | 0 | +29.2 | 0 | 0 | 15 |
+| A | chain4 | 72 | 13 | 24 | 0 | +18.1 | 0 | 0 | 14 |
+| B | local4 | 120 | 94 | 24 | 7 | +49.2 | 22 | 14 | 10 |
+| B | cross001 | 120 | 75 | 24 | 5 | +41.7 | 23 | 17 | 11 |
+| B | cross010 | 120 | 118 | 24 | 18 | +23.3 | 32 | 25 | 3 |
+| B | cross011 | 120 | 117 | 24 | 19 | +18.3 | 29 | 21 | 5 |
+| B | cross100 | 120 | 3 | 24 | 0 | +2.5 | 2 | 2 | 12 |
+| B | cross101 | 120 | 0 | 24 | 0 | +0.0 | 0 | 0 | 12 |
+| B | cross110 | 120 | 26 | 24 | 0 | +21.7 | 9 | 8 | 12 |
+| B | chain4 | 120 | 12 | 24 | 0 | +10.0 | 4 | 4 | 13 |
+| Familiar | local4 | 120 | 90 | 24 | 6 | +50.0 | 27 | 12 | 11 |
+| Familiar | cross001 | 120 | 74 | 24 | 2 | +53.3 | 24 | 15 | 14 |
+| Familiar | cross010 | 120 | 113 | 24 | 10 | +52.5 | 36 | 20 | 9 |
+| Familiar | cross011 | 120 | 114 | 24 | 9 | +57.5 | 40 | 25 | 11 |
+| Familiar | cross100 | 120 | 0 | 24 | 0 | +0.0 | 0 | 0 | 15 |
+| Familiar | cross101 | 120 | 0 | 24 | 0 | +0.0 | 0 | 0 | 15 |
+| Familiar | cross110 | 120 | 22 | 24 | 0 | +18.3 | 2 | 2 | 13 |
+| Familiar | chain4 | 120 | 10 | 24 | 0 | +8.3 | 1 | 1 | 13 |
+| Reworded | local4 | 120 | 101 | 24 | 14 | +25.8 | 22 | 9 | 4 |
+| Reworded | cross001 | 120 | 92 | 24 | 10 | +35.0 | 21 | 8 | 6 |
+| Reworded | cross010 | 120 | 110 | 24 | 14 | +33.3 | 26 | 13 | 3 |
+| Reworded | cross011 | 120 | 110 | 24 | 11 | +45.8 | 26 | 11 | 5 |
+| Reworded | cross100 | 120 | 5 | 24 | 0 | +4.2 | 0 | 0 | 18 |
+| Reworded | cross101 | 120 | 0 | 24 | 0 | +0.0 | 0 | 0 | 19 |
+| Reworded | cross110 | 120 | 18 | 24 | 0 | +15.0 | 3 | 3 | 17 |
+| Reworded | chain4 | 120 | 7 | 24 | 0 | +5.8 | 1 | 1 | 17 |
 
 ### Which stage of generation changed the decision?
 

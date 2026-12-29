@@ -267,6 +267,8 @@ def report():
         if trial.protect.DONE.exists():
             files = {**files, **trial.protect.checked()}
         lines.extend(sequential(files))
+        if trial.crossed.DONE.exists():
+            files.update(trial.crossed.checked())
         lines.extend(behavior(files))
         lines.extend(isolated(files))
         lines.extend(components(files))
@@ -663,15 +665,13 @@ def crossings(files):
         trial.marker(k, "direct").exists() for k in x.ALL
     ):
         return []
-    files = {**files, **x.checked()}
-    details, effects, summary = [], [], []
+    details, effects, summary, routes = [], [], [], []
     for panel in ("direct", "year"):
         if panel == "direct":
             labels = ("All searches", "All readings")
             teacher = categories(panel, b.teacher(panel))
-            observed = {
-                k: categories(panel, trial.checked(k, panel, files)[0]) for k in x.ALL
-            }
+            scores = {k: trial.checked(k, panel, files)[0] for k in x.ALL}
+            observed = {k: categories(panel, raw) for k, raw in scores.items()}
         else:
             if not all(year.marker(k).exists() for k in x.ALL):
                 continue
@@ -679,7 +679,9 @@ def crossings(files):
             teacher = year.other.categories(
                 year.other.season.checked("teacher")[0]["teacher"]
             )
-            observed = {k: year.other.categories(year.checked(k, files)) for k in x.ALL}
+            scores = {k: year.checked(k, files) for k in x.ALL}
+            observed = {k: year.other.categories(raw) for k, raw in scores.items()}
+        routes.extend(call_rows(panel, scores))
         target = [teacher[key][1] for key in labels]
         results = {
             k: [values[key][1] for key in labels] for k, values in observed.items()
@@ -730,4 +732,101 @@ def crossings(files):
         "|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *effects,
         "",
+        "### Did the swaps change when the model called a tool?",
+        "",
+        "The [opening action test](ACTIVATIONS.md#does-the-correction-change-when-the-model-searches) counts either tool as a call. The first two call columns separate questions that require retrieval from questions with all evidence supplied. Gap is the first call rate minus the second in percentage points. It measures sensitivity to the need for evidence. Both an always-call policy and a never-call policy have zero gap. A correct first call also requires the right tool and argument. The last two columns require full success.",
+        "",
+        "| Panel | File | Needs lookup | Calls | Supplied | Calls | Gap | Correct first | Search | Read |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *routes,
+        "",
+        *unaided_switches(files),
     ]
+
+
+def unaided_switches(files):
+    x = trial.crossed
+    if not all(trial.marker(k, "fresh").exists() for k in x.ALL):
+        return []
+    teacher = categories("fresh", b.teacher("fresh"))
+    observed = {
+        k: categories("fresh", trial.checked(k, "fresh", files)[0]) for k in x.ALL
+    }
+    rows = []
+    for index, site in enumerate(x.ORIGINAL):
+        for a, z in x.edges(index):
+            for label, (_, target) in teacher.items():
+                before, after = observed[a][label][1], observed[z][label][1]
+                gains, losses = after - before, before - after
+                rows.append(
+                    row(
+                        site,
+                        a,
+                        z,
+                        label,
+                        len(gains),
+                        len(losses),
+                        len(gains & target),
+                        len(losses & target),
+                    )
+                )
+    return [
+        "### Which projection changed unaided decisions?",
+        "",
+        "Each [unaided comparison](ACTIVATIONS.md#do-the-projection-effects-extend-to-unaided-decisions) replaces one independent fit with its sequential counterpart. The other two matrices stay fixed. Each of seven categories contains eight pairs. Games count wins in 12 interactive trials. The last two columns restrict gains and losses to cases the 120B teacher solved.",
+        "",
+        "| Block | From | To | Task | Gains | Losses | Teacher gains | Teacher losses |",
+        "|---:|---|---|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def call_counts(questions, actions):
+    totals, calls = [0, 0], [0, 0]
+    for q, r in zip(questions, actions, strict=True):
+        if q["uid"] != r["uid"]:
+            raise ValueError("Misaligned openings")
+        action = r["actions"][0][0]
+        if action not in {"cutoff", "invalid", "answer", "web", "facts"}:
+            raise ValueError("Unexpected opening")
+        group = int(q["need"] == "read")
+        totals[group] += 1
+        calls[group] += int(action in {"facts", "web"})
+    if not all(totals):
+        raise ValueError("Need both kinds of question")
+    gap = 100 * (calls[0] / totals[0] - calls[1] / totals[1])
+    return totals[0], calls[0], totals[1], calls[1], f"{gap:+.1f}"
+
+
+def call_rows(panel, scores):
+    season = year.other.season
+    direct = panel == "direct"
+    if direct:
+        cases = {
+            "first": ("A", trial.c.g.t.task.panel()),
+            "second": ("B", trial.c.g.panel()),
+        }
+    else:
+        book = season.b.load()
+        cases = {
+            key: (label, season.panel(book, key))
+            for key, label in season.LABELS.items()
+        }
+    rows = []
+    for key, (label, questions) in cases.items():
+        for k, raw in scores.items():
+            doc = trial.read(trial.marker(k, "direct") if direct else year.marker(k))
+            if trial.digest(doc["data"]) != doc["digest"]:
+                raise ValueError("Opening records changed")
+            counts = call_counts(questions, doc["data"][key]["rows"])
+            v = raw[key]
+            first, n = (
+                (v["first"], len(v["tools"]))
+                if direct and key == "first"
+                else (len(v["first"]), len(v["minimal"]))
+            )
+            if not 0 <= n <= first <= counts[1]:
+                raise ValueError("Inconsistent opening calls")
+            rows.append(row(label, k, *counts, first, n, len(v["reading"])))
+    return rows

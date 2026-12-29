@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Changing one matrix in the four-block reduction consistently suppressed search and improved reading. A different matrix helped search in some settings at a cost to reading. These effects repeated on a second set of records. No version retained all the teacher’s successes.
+
+[Which weight changes caused the trade-off?](INQUIRY.md#which-weight-changes-caused-the-trade-off)
+
 A repair that helped search after two block removals hurt it after four. The reversal repeated on a second evidence test. After two cuts the smaller model kept eight of 47 successful teacher searches on the first test. The intact student kept ten. The larger gap to the 120B teacher remains.
 
 [How closely did the repairs match the intact model, and which searches survived?](INQUIRY.md#does-a-closer-activation-match-restore-search)
@@ -6697,3 +6701,21 @@ Search requires the correct tool calls in order and a decision grounded in the r
 **Four cuts saved 12.6%.** Sequential repair reduced the final training activation error from 2.42% to 0.65%. It also lost a net ten searches on the first test and seven on the second. Reading improved in both tests. With eight cuts and a 25.1% saving, the error again fell, from 5.93% to 1.31%. Neither repair solved a search or reading case on either test.
 
 The prediction that sequential repair would retain more teacher searches held only at two cuts. These are development tests in one student. The two wordings share evidence, and the other year has appeared in previous experiments. A better match on the training activations alone cannot select a safe edit.
+
+### Which weight changes caused the trade-off?
+
+**Changing the fitted matrix in block 12 lost searches in every comparison.** After removing four blocks, we had two repairs of exactly the same size. They differed only in the down projections of original blocks 12, 16 and 18. We [tested all eight combinations](reports/cognition.md#which-projection-changed-the-four-block-result). Switching all three from the independent fit to the sequential fit exactly reproduced the sequential file. Each file held 2,807,700,480 stored parameters in 1,624,596,672 bytes.
+
+These are mean changes in solved cases when we switched one matrix from independent to sequential while holding the other two fixed. Each average gives equal weight to the four possible settings of the other two. The same cases recur in every comparison. The second year requires success under both wordings.
+
+| Matrix | Search /192 | Teacher searches /47 | Read /48 | Other year search /120 | Teacher searches /45 | Read /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Block 12 | −15.75 | −7.00 | +11.75 | −8.75 | −6.50 | +11.50 |
+| Block 16 | +6.25 | +2.50 | −4.25 | +1.25 | +0.50 | −2.50 |
+| Block 18 | −1.75 | −1.00 | +0.75 | +0.25 | −0.50 | +0.50 |
+
+Block 12 produced the largest average search loss on both tests, as predicted. Across all four settings it lost 12 to 17 searches per setting on the first test and seven to ten on the other year. It gained no new successful searches in any setting. It improved total reading in all eight comparisons. Changing block 16 increased the search total in six comparisons and tied in two. It hurt reading in all eight. The direction of the block 18 effect depended on the surrounding weights.
+
+**What changed in the first action?** Starting from the independent fit and switching only block 12, the number of initial tool calls on 120 questions requiring retrieval fell from 90 to zero in the familiar wording and from 101 to five after rewording. The [opening action records](reports/cognition.md#did-the-swaps-change-when-the-model-called-a-tool) support the prediction that the model would search less in both wordings. Switching only block 16 raised unnecessary calls on the 24 supplied readings from six to ten under familiar wording. After rewording the count stayed at 14, missing the prediction of an increase.
+
+With only block 16 switched, the first search total rose from 14 to 25. This file kept 11 of 47 teacher searches while keeping just 11 of 33 teacher readings. The intact rerun kept ten searches and 28 readings. The entire search gain came from one of the two initial catalogs. On the other year the file kept eight of 45 teacher searches and just one of 18 teacher readings. These edits change how often the student acts on missing information. We still need a way to improve that decision without sacrificing the ability to use evidence already in hand.

@@ -214,9 +214,28 @@ class JointTests(TestCase):
         self.assertRaises(ValueError, x.edges, 3)
         for arm in x.ARMS:
             self.assertIn(x.DONE, trial.job(arm, "direct").requires)
-            self.assertRaises(ValueError, trial.marker, arm, "fresh")
+            self.assertIn(x.DONE, trial.job(arm, "fresh").requires)
         for arm in ("local4", "chain4"):
             self.assertIn(trial.marker(arm, "direct"), x.job().requires)
+
+    def test_conditioned_openings(self):
+        from rule_joint_report import call_counts
+
+        cases = [
+            {"uid": i, "need": k}
+            for i, k in enumerate(["web", "both", "catalog", "read", "read"])
+        ]
+        records = [
+            {"uid": i, "actions": [(a,)]}
+            for i, a in enumerate(["facts", "web", "invalid", "answer", "web"])
+        ]
+        self.assertEqual(call_counts(cases, records), (3, 2, 2, 1, "+16.7"))
+        for action in ("cutoff", "web", "answer"):
+            for record in records:
+                record["actions"] = [(action,)]
+            self.assertEqual(call_counts(cases, records)[-1], "+0.0")
+        self.assertRaises(ValueError, call_counts, cases, records[::-1])
+        self.assertRaises(ValueError, call_counts, cases[:3], records[:3])
 
     def test_paired_switches(self):
         import rule_joint_report as r

@@ -1878,6 +1878,8 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_depth_trial.job(depth_arm, "fresh")
                                                     for layout in rule_joint_year.REPAIRS:
                                                         yield rule_joint_trial.job(layout, "fresh")
+                                                    for mixed in rule_joint_trial.crossed.ARMS:
+                                                        yield rule_joint_trial.job(mixed, "fresh")
                                                     for layout in rule_joint_trial.fit.ARMS:
                                                         if layout not in rule_joint_year.REPAIRS:
                                                             yield rule_joint_trial.job(layout, "fresh")
