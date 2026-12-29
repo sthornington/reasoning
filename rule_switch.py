@@ -53,7 +53,8 @@ TOKENS = {
 }
 PRODUCT = {f"track-24-{key}": label for key, label in cp.t.GATED_RULE.items()}
 FACTORS = {f"track-24-{key}": label for key, label in cp.t.FACTOR_RULE.items()}
-PHYSICAL = {**PRODUCT, **FACTORS}
+INVARIANT = {f"track-24-{key}": label for key, label in cp.t.INVARIANT_RULE.items()}
+PHYSICAL = {**PRODUCT, **FACTORS, **INVARIANT}
 MODELS = {
     "teacher": "120B teacher",
     INTACT: "Intact",

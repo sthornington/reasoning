@@ -14257,6 +14257,24 @@ The first table compares free answers with the 2.69B recipient at the same budge
 | 24 | Displace labels | 59 | 0 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Intact | 50 | 6 | 19 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 120B teacher | 59 | 14 | 18 | 5 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Equivalent examples | 64 | 19 | 18 | 12 | 12 | 1 | 2 | 2 | 0 | 0 | 0 |
+| 24 | Tie equivalent clues | 63 | 7 | 7 | 7 | 7 | 1 | 1 | 1 | 0 | 0 | 0 |
+| 24 | Tie reversed clues | 65 | 3 | 1 | 3 | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 120B teacher | 141 | – | – | 69 | – | – | 33 | – | – | 21 | 9 |
+
+Compare each new clue edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.
+
+| Tokens | Model | Form | Prior /48 | Answers | Gain | Loss | Prior /24 | Pairs | Gain | Loss | Prior /12 | Sets | Gain | Loss |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Equivalent examples | Pairs | 25 | 24 | 2 | 3 | 6 | 6 | 1 | 1 | 1 | 2 | 1 | 0 |
+| 24 | Equivalent examples | Complement | 19 | 22 | 3 | 0 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Equivalent examples | Mixed | 17 | 18 | 2 | 1 | 3 | 3 | 1 | 1 | 1 | 0 | 0 | 1 |
+| 24 | Tie equivalent clues | Pairs | 25 | 23 | 4 | 6 | 6 | 3 | 0 | 3 | 1 | 1 | 0 | 0 |
+| 24 | Tie equivalent clues | Complement | 19 | 22 | 6 | 3 | 3 | 3 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 24 | Tie equivalent clues | Mixed | 17 | 18 | 3 | 2 | 3 | 1 | 0 | 2 | 1 | 0 | 0 | 1 |
+| 24 | Tie reversed clues | Pairs | 25 | 23 | 7 | 9 | 6 | 2 | 2 | 6 | 1 | 0 | 0 | 1 |
+| 24 | Tie reversed clues | Complement | 19 | 22 | 8 | 5 | 3 | 1 | 1 | 3 | 0 | 0 | 0 | 0 |
+| 24 | Tie reversed clues | Mixed | 17 | 20 | 6 | 3 | 3 | 0 | 0 | 3 | 1 | 0 | 0 | 1 |
 
 Each student answers without a shortlist on [twelve fresh problems](ACTIVATIONS.md#will-the-logic-edit-survive-equivalent-and-structurally-different-clues). Pairs uses the familiar two-name statements. Complement reverses negations and lists the other names. Mixed moves one name between two statements, keeping each candidate’s total fixed. One and Three count correct names for each instruction. Both requires both instructions on the same clues. Whole also requires both clue polarities. Changes are relative to Gate for one on the same questions. The descriptive 95% interval resamples twelve families for the difference in complete problems. It is unreliable for sparse outcomes, particularly when no changes occur.
 
@@ -14286,6 +14304,18 @@ Each student answers without a shortlist on [twelve fresh problems](ACTIVATIONS.
 | 24 | 120B teacher | Pairs | 2 | 17 | 1 | 0 | 10 | 6 | 0 | 0 | +0 to +0 |
 | 24 | 120B teacher | Complement | 2 | 20 | 1 | 0 | 8 | 2 | 0 | 0 | +0 to +0 |
 | 24 | 120B teacher | Mixed | 3 | 15 | 3 | 0 | 9 | 6 | 0 | 0 | +0 to +0 |
+| 24 | Equivalent examples | Pairs | 9 | 15 | 6 | 2 | 11 | 2 | 2 | 0 | +0 to +5 |
+| 24 | Equivalent examples | Complement | 7 | 15 | 3 | 0 | 7 | 1 | 0 | 0 | +0 to +0 |
+| 24 | Equivalent examples | Mixed | 3 | 15 | 3 | 0 | 5 | 2 | 0 | 0 | +0 to +0 |
+| 24 | Tie equivalent clues | Pairs | 3 | 20 | 3 | 1 | 8 | 0 | 1 | 0 | +0 to +3 |
+| 24 | Tie equivalent clues | Complement | 4 | 18 | 3 | 0 | 6 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Tie equivalent clues | Mixed | 2 | 16 | 1 | 0 | 5 | 2 | 0 | 0 | +0 to +0 |
+| 24 | Tie reversed clues | Pairs | 2 | 21 | 2 | 0 | 8 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Tie reversed clues | Complement | 2 | 20 | 1 | 0 | 7 | 1 | 0 | 0 | +0 to +0 |
+| 24 | Tie reversed clues | Mixed | 3 | 17 | 0 | 0 | 6 | 1 | 0 | 0 | +0 to +0 |
+| 768 | 120B teacher | Pairs | 23 | 23 | 22 | 10 | – | – | – | – | – |
+| 768 | 120B teacher | Complement | 24 | 23 | 23 | 11 | – | – | – | – | – |
+| 768 | 120B teacher | Mixed | 24 | 24 | 24 | 12 | – | – | – | – | – |
 
 Compare each rewrite to the original wording. Same requires the same valid name, including a repeated mistake. Right requires both answers correct. Lost and gained count changed correctness. All three counts correct answers shared by all versions. Complete requires all twelve answers to one underlying problem.
 
@@ -14299,6 +14329,10 @@ Compare each rewrite to the original wording. Same requires the same valid name,
 | 24 | Displace labels | 32 | 17 | 4 | 2 | 30 | 15 | 6 | 4 | 12 | 0 |
 | 24 | Intact | 29 | 13 | 5 | 2 | 24 | 11 | 7 | 6 | 8 | 0 |
 | 24 | 120B teacher | 34 | 17 | 2 | 5 | 36 | 15 | 4 | 3 | 14 | 0 |
+| 24 | Equivalent examples | 21 | 13 | 11 | 9 | 27 | 14 | 10 | 4 | 9 | 0 |
+| 24 | Tie equivalent clues | 29 | 16 | 7 | 6 | 31 | 15 | 8 | 3 | 11 | 0 |
+| 24 | Tie reversed clues | 30 | 18 | 5 | 4 | 34 | 17 | 6 | 3 | 14 | 0 |
+| 768 | 120B teacher | 45 | 45 | 1 | 2 | 46 | 46 | 0 | 2 | 45 | 9 |
 
 For each change in correctness between Gate for one and the combined refit, check whether either single refit produces the same change on that item. Combination only means neither single refit does. Either means both single refits do independently. These counts describe the four tested files and include losses.
 
@@ -14316,26 +14350,65 @@ Compare teacher and student on identical questions. Extra counts student success
 | Teacher tokens | Student tokens | Model | Clues | Teacher right | Kept | Lost | Extra | Teacher pairs | Kept | Teacher whole | Kept | Gained | Lost |
 |---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 24 | 24 | Four fitted projections | Pairs | 19 | 14 | 5 | 7 | 1 | 0 | 0 | 0 | 5 | 0 |
+| 768 | 24 | Four fitted projections | Pairs | 46 | 20 | 26 | 1 | 22 | 0 | 10 | 0 | 5 | 0 |
 | 24 | 24 | Four fitted projections | Complement | 22 | 19 | 3 | 2 | 1 | 0 | 0 | 0 | 6 | 1 |
+| 768 | 24 | Four fitted projections | Complement | 47 | 20 | 27 | 1 | 23 | 0 | 11 | 0 | 6 | 1 |
 | 24 | 24 | Four fitted projections | Mixed | 18 | 12 | 6 | 9 | 3 | 1 | 0 | 0 | 3 | 0 |
+| 768 | 24 | Four fitted projections | Mixed | 48 | 21 | 27 | 0 | 24 | 1 | 12 | 0 | 7 | 1 |
 | 24 | 24 | Gate for one | Pairs | 19 | 9 | 10 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 24 | Gate for one | Pairs | 46 | 15 | 31 | 0 | 22 | 0 | 10 | 0 | 0 | 0 |
 | 24 | 24 | Gate for one | Complement | 22 | 14 | 8 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 768 | 24 | Gate for one | Complement | 47 | 15 | 32 | 1 | 23 | 1 | 11 | 0 | 0 | 0 |
 | 24 | 24 | Gate for one | Mixed | 18 | 9 | 9 | 6 | 3 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 24 | Gate for one | Mixed | 48 | 15 | 33 | 0 | 24 | 0 | 12 | 0 | 0 | 0 |
 | 24 | 24 | Refit both factors | Pairs | 19 | 12 | 7 | 13 | 1 | 0 | 0 | 0 | 4 | 1 |
+| 768 | 24 | Refit both factors | Pairs | 46 | 24 | 22 | 1 | 22 | 6 | 10 | 1 | 12 | 3 |
 | 24 | 24 | Refit both factors | Complement | 22 | 14 | 8 | 5 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 768 | 24 | Refit both factors | Complement | 47 | 18 | 29 | 1 | 23 | 3 | 11 | 0 | 5 | 2 |
 | 24 | 24 | Refit both factors | Mixed | 18 | 10 | 8 | 7 | 3 | 1 | 0 | 0 | 1 | 0 |
+| 768 | 24 | Refit both factors | Mixed | 48 | 17 | 31 | 0 | 24 | 3 | 12 | 1 | 4 | 2 |
 | 24 | 24 | Refit instruction | Pairs | 19 | 12 | 7 | 7 | 1 | 0 | 0 | 0 | 3 | 0 |
+| 768 | 24 | Refit instruction | Pairs | 46 | 18 | 28 | 1 | 22 | 0 | 10 | 0 | 3 | 0 |
 | 24 | 24 | Refit instruction | Complement | 22 | 16 | 6 | 4 | 1 | 1 | 0 | 0 | 2 | 0 |
+| 768 | 24 | Refit instruction | Complement | 47 | 19 | 28 | 1 | 23 | 3 | 11 | 0 | 4 | 0 |
 | 24 | 24 | Refit instruction | Mixed | 18 | 8 | 10 | 6 | 3 | 0 | 0 | 0 | 0 | 1 |
+| 768 | 24 | Refit instruction | Mixed | 48 | 14 | 34 | 0 | 24 | 0 | 12 | 0 | 1 | 2 |
 | 24 | 24 | Refit clues | Pairs | 19 | 9 | 10 | 10 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 768 | 24 | Refit clues | Pairs | 46 | 19 | 27 | 0 | 22 | 4 | 10 | 1 | 7 | 3 |
 | 24 | 24 | Refit clues | Complement | 22 | 12 | 10 | 6 | 1 | 0 | 0 | 0 | 0 | 2 |
+| 768 | 24 | Refit clues | Complement | 47 | 18 | 29 | 0 | 23 | 1 | 11 | 0 | 5 | 2 |
 | 24 | 24 | Refit clues | Mixed | 18 | 9 | 9 | 6 | 3 | 1 | 0 | 0 | 1 | 1 |
+| 768 | 24 | Refit clues | Mixed | 48 | 15 | 33 | 0 | 24 | 2 | 12 | 1 | 3 | 3 |
 | 24 | 24 | Displace labels | Pairs | 19 | 14 | 5 | 7 | 1 | 0 | 0 | 0 | 5 | 0 |
+| 768 | 24 | Displace labels | Pairs | 46 | 20 | 26 | 1 | 22 | 0 | 10 | 0 | 5 | 0 |
 | 24 | 24 | Displace labels | Complement | 22 | 18 | 4 | 1 | 1 | 0 | 0 | 0 | 6 | 2 |
+| 768 | 24 | Displace labels | Complement | 47 | 18 | 29 | 1 | 23 | 0 | 11 | 0 | 6 | 3 |
 | 24 | 24 | Displace labels | Mixed | 18 | 11 | 7 | 8 | 3 | 1 | 0 | 0 | 3 | 1 |
+| 768 | 24 | Displace labels | Mixed | 48 | 19 | 29 | 0 | 24 | 1 | 12 | 0 | 7 | 3 |
 | 24 | 24 | Intact | Pairs | 19 | 14 | 5 | 4 | 1 | 0 | 0 | 0 | 5 | 0 |
+| 768 | 24 | Intact | Pairs | 46 | 17 | 29 | 1 | 22 | 0 | 10 | 0 | 5 | 3 |
 | 24 | 24 | Intact | Complement | 22 | 13 | 9 | 2 | 1 | 0 | 0 | 0 | 4 | 5 |
+| 768 | 24 | Intact | Complement | 47 | 15 | 32 | 0 | 23 | 0 | 11 | 0 | 5 | 5 |
 | 24 | 24 | Intact | Mixed | 18 | 9 | 9 | 8 | 3 | 0 | 0 | 0 | 5 | 5 |
+| 768 | 24 | Intact | Mixed | 48 | 17 | 31 | 0 | 24 | 1 | 12 | 0 | 8 | 6 |
+| 24 | 24 | Equivalent examples | Pairs | 19 | 11 | 8 | 13 | 1 | 0 | 0 | 0 | 3 | 1 |
+| 768 | 24 | Equivalent examples | Pairs | 46 | 23 | 23 | 1 | 22 | 6 | 10 | 2 | 10 | 2 |
+| 24 | 24 | Equivalent examples | Complement | 22 | 15 | 7 | 7 | 1 | 1 | 0 | 0 | 2 | 1 |
+| 768 | 24 | Equivalent examples | Complement | 47 | 21 | 26 | 1 | 23 | 3 | 11 | 0 | 7 | 1 |
+| 24 | 24 | Equivalent examples | Mixed | 18 | 10 | 8 | 8 | 3 | 0 | 0 | 0 | 1 | 0 |
+| 768 | 24 | Equivalent examples | Mixed | 48 | 18 | 30 | 0 | 24 | 3 | 12 | 0 | 5 | 2 |
+| 24 | 24 | Tie equivalent clues | Pairs | 19 | 13 | 6 | 10 | 1 | 0 | 0 | 0 | 4 | 0 |
+| 768 | 24 | Tie equivalent clues | Pairs | 46 | 22 | 24 | 1 | 22 | 3 | 10 | 1 | 7 | 0 |
+| 24 | 24 | Tie equivalent clues | Complement | 22 | 18 | 4 | 4 | 1 | 1 | 0 | 0 | 4 | 0 |
+| 768 | 24 | Tie equivalent clues | Complement | 47 | 21 | 26 | 1 | 23 | 3 | 11 | 0 | 6 | 0 |
+| 24 | 24 | Tie equivalent clues | Mixed | 18 | 10 | 8 | 8 | 3 | 0 | 0 | 0 | 1 | 0 |
+| 768 | 24 | Tie equivalent clues | Mixed | 48 | 18 | 30 | 0 | 24 | 1 | 12 | 0 | 5 | 2 |
+| 24 | 24 | Tie reversed clues | Pairs | 19 | 14 | 5 | 9 | 1 | 0 | 0 | 0 | 5 | 0 |
+| 768 | 24 | Tie reversed clues | Pairs | 46 | 22 | 24 | 1 | 22 | 2 | 10 | 0 | 7 | 0 |
+| 24 | 24 | Tie reversed clues | Complement | 22 | 19 | 3 | 3 | 1 | 0 | 0 | 0 | 6 | 1 |
+| 768 | 24 | Tie reversed clues | Complement | 47 | 21 | 26 | 1 | 23 | 1 | 11 | 0 | 7 | 1 |
+| 24 | 24 | Tie reversed clues | Mixed | 18 | 11 | 7 | 9 | 3 | 0 | 0 | 0 | 2 | 0 |
+| 768 | 24 | Tie reversed clues | Mixed | 48 | 20 | 28 | 0 | 24 | 0 | 12 | 0 | 6 | 1 |
 
 Generation time is batched across all 144 questions and excludes loading. Buffers are server allocations. Limits count responses without a completed answer.
 
@@ -14349,6 +14422,20 @@ Generation time is batched across all 144 questions and excludes loading. Buffer
 | 24 | Displace labels | 331 | 0 | 2.2 | 3,407.9 |
 | 24 | Intact | 324 | 0 | 2.4 | 3,689.8 |
 | 24 | 120B teacher | 327 | 0 | 16.0 | – |
+| 24 | Equivalent examples | 326 | 0 | 2.3 | 3,407.9 |
+| 24 | Tie equivalent clues | 330 | 0 | 2.3 | 3,407.9 |
+| 24 | Tie reversed clues | 329 | 0 | 2.2 | 3,407.9 |
+| 768 | 120B teacher | 95919 | 3 | 808.5 | – |
+
+### Can a penalty tie equivalent clues without tying opposite clues?
+
+The [three physical edits](ACTIVATIONS.md#can-the-clue-weights-ignore-a-rewrite-but-still-respond-to-a-reversal) use identical training examples and change only 24 rows of the last up projection. Fit is squared training error. The next two columns measure the normalized differences between equivalent and opposite clues before packing. Smaller equivalent differences are desirable only if sensitivity to actual changes survives. The final columns count correct two-name preferences on a separate diagnostic panel after reloading. [Unrestricted answers](reports/cognition.md#does-the-same-decision-survive-a-change-in-clue-structure) can differ.
+
+| File | Parameters | Bytes | Fit | Equivalent | Opposite | One /24 | Three /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Equivalent examples | 2,692,905,984 | 1,572,387,744 | 1083 | 846.3 | 2176 | 16 | 20 |
+| Tie equivalent clues | 2,692,905,984 | 1,572,387,744 | 1542 | 66.54 | 678.8 | 10 | 21 |
+| Tie reversed clues | 2,692,905,984 | 1,572,387,744 | 2510 | 24.44 | 72.28 | 1 | 23 |
 
 ### Do the reduced adapters preserve the interaction on other prompts?
 

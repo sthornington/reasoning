@@ -184,6 +184,7 @@ def head_to_head(budget, results):
         ("track-24-gatedone", r.PRODUCT),
         ("track-24-factorboth", ("track-24-gatedone", *r.FACTORS)),
         ("track-24-factorclue", ("track-24-factorgate",)),
+        ("track-24-invartied", ("track-24-factorboth", *r.INVARIANT)),
         (reduced.KEEP, (reduced.PARENT, reduced.REST, reduced.SVD)),
         ("rule-balanced", (reduced.PARENT, "rule-skewed")),
         (

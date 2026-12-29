@@ -323,18 +323,21 @@ def order_followups(early_layouts, trimmed):
     import rule_factor
     import rule_fit
     import rule_fresh
+    import rule_invariant
     import rule_match
     import rule_names
     import rule_null
     import rule_product
     import rule_protect
     import rule_reuse
+    import rule_rewrite
     import rule_sites
     import rule_split
     import rule_structure
     import rule_subset
     import rule_switch
     import rule_trace
+    import rule_transplant
     import rule_work
     import selection_matched
     import state_bridge
@@ -1181,6 +1184,7 @@ def order_followups(early_layouts, trimmed):
                                 or model in rule_switch.MATCH
                                 or model in rule_switch.BLEND
                                 or model in rule_switch.FACTORS
+                                or model in rule_switch.INVARIANT
                             }
                             yield from rotations[:3]
                             for name in rule_edits:
@@ -1460,6 +1464,12 @@ def order_followups(early_layouts, trimmed):
                                                     for name in rule_switch.FACTORS:
                                                         yield later[name]
                                                     yield from rule_structure.early()
+                                                    yield rule_invariant.job()
+                                                    for name in rule_switch.INVARIANT:
+                                                        yield rule_direct.job(name)
+                                                        yield rule_structure.job(
+                                                            name, 24
+                                                        )
                                                     yield rule_cross.job(
                                                         rule_cross.FOURTEEN
                                                     )
@@ -1470,13 +1480,41 @@ def order_followups(early_layouts, trimmed):
                                                         yield from work_repeat.trials(
                                                             (name,)
                                                         )
+                                                    yield rule_rewrite.prepare()
+                                                    yield rule_transplant.job()
+                                                    for name in rule_rewrite.FILES[:-1]:
+                                                        yield rule_rewrite.job(name, 24)
+                                                    yield from rule_structure.matched()
+                                                    for name in rule_switch.INVARIANT:
+                                                        yield later[name]
+                                                    for name in (
+                                                        *rule_switch.FACTORS,
+                                                        *rule_switch.INVARIANT,
+                                                    ):
+                                                        yield from state_tools.jobs(
+                                                            "direct", (name,)
+                                                        )
+                                                        yield independent.pop(
+                                                            "independent-direct-" + name
+                                                        )
                                                     yield channel_source.job()
                                                     for check in ("direct", "fresh"):
                                                         yield from capacity_live.jobs(
                                                             check,
                                                             capacity_mix.SOURCE_INPUTS,
                                                         )
+                                                    yield rule_rewrite.job(
+                                                        "teacher", 768
+                                                    )
                                                     yield from rule_structure.repeat()
+                                                    for name in rule_switch.INVARIANT:
+                                                        yield rule_structure.job(
+                                                            name, 768
+                                                        )
+                                                    for name in rule_rewrite.FILES[:-1]:
+                                                        yield rule_rewrite.job(
+                                                            name, 768
+                                                        )
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST
                                                 )
@@ -1634,9 +1672,7 @@ def order_followups(early_layouts, trimmed):
                                 "deliberating",
                                 [k for k in capacity_mix.ALL if k not in history],
                             )
-                            for name in rule_switch.FACTORS:
-                                yield from state_tools.jobs("direct", (name,))
-                                yield independent.pop("independent-direct-" + name)
+                            for name in (*rule_switch.FACTORS, *rule_switch.INVARIANT):
                                 yield rule_switch.trial(name)
                             yield from layer_reserve.jobs(rule_switch.PHYSICAL)
                             yield from work_repeat.trials(rule_switch.PHYSICAL)
@@ -1939,6 +1975,7 @@ def order_followups(early_layouts, trimmed):
                                 | trajectory_cut.CONTINUE_WEB
                                 | trajectory_cut.GATED_RULE
                                 | trajectory_cut.FACTOR_RULE
+                                | trajectory_cut.INVARIANT_RULE
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24

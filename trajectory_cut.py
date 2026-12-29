@@ -29,6 +29,11 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+INVARIANT_RULE = {
+    "invarplain": "Equivalent examples",
+    "invartied": "Tie equivalent clues",
+    "invarreverse": "Tie reversed clues",
+}
 FACTOR_RULE = {
     "factorboth": "Refit both factors",
     "factorgate": "Refit instruction",
@@ -199,6 +204,7 @@ FILES.update(
             | CONTINUE_WEB
             | GATED_RULE
             | FACTOR_RULE
+            | INVARIANT_RULE
         ).items()
     }
 )
@@ -232,6 +238,10 @@ def receipt(k):
         import rule_factor
 
         return rule_factor.DONE
+    if kind in INVARIANT_RULE:
+        import rule_invariant
+
+        return rule_invariant.DONE
     if kind in CONTINUE_WEB:
         import continue_command
 
@@ -687,6 +697,10 @@ def checked(k):
         import rule_factor
 
         return rule_factor.checked(k)
+    if kind in INVARIANT_RULE:
+        import rule_invariant
+
+        return rule_invariant.checked(k)
     if kind in CONTINUE_WEB:
         import continue_command
 

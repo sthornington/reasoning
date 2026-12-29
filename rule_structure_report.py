@@ -8,13 +8,13 @@ import rule_structure as m
 from followups import row
 
 
-def analyze(rows):
+def analyze(rows, panel=m):
     # One family contains four prompts in each form. Preserve that order.
     result = {
         form: {"answers": set(), "pairs": set(), "sets": set(), "replies": {}}
-        for form in m.FORMS
+        for form in panel.FORMS
     }
-    for q, v in zip(m.questions(), rows, strict=True):
+    for q, v in zip(panel.questions(), rows, strict=True):
         if q.uid != v["uid"]:
             raise ValueError("Misaligned prompt")
         _, index, form, flip, three = q.uid.split("-")
@@ -114,12 +114,37 @@ def totals(panel, base):
     return [*values, len(common(panel, "pairs")), len(common(panel, "sets"))]
 
 
+def refit_comparison(panels):
+    rows = []
+    for (budget, name), panel in panels.items():
+        base = panels.get((budget, m.f.BOTH))
+        if name not in m.r.INVARIANT or not base:
+            continue
+        for form, item in panel.items():
+            counts = []
+            for field in ("answers", "pairs", "sets"):
+                old = base[form][field]
+                new = item[field]
+                counts.extend([len(old), len(new), len(new - old), len(old - new)])
+            rows.append(row(budget, m.r.MODELS[name], form, *counts))
+    if not rows:
+        return []
+    return [
+        "Compare each new clue edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.",
+        "",
+        "| Tokens | Model | Form | Prior /48 | Answers | Gain | Loss | Prior /24 | Pairs | Gain | Loss | Prior /12 | Sets | Gain | Loss |",
+        "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     scores = {}
     outcomes = {}
     results, rewrites, retained, costs = [], [], [], []
     for budget in (m.SHORT, m.LONG):
-        for k in m.FILES:
+        for k in (*m.FILES, *m.r.INVARIANT):
             if not m.marker(k, budget).exists():
                 continue
             data, _ = m.checked(k, budget)
@@ -187,6 +212,7 @@ def report():
         "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *overall,
         "",
+        *refit_comparison(scores),
         "Each student answers without a shortlist on [twelve fresh problems](ACTIVATIONS.md#will-the-logic-edit-survive-equivalent-and-structurally-different-clues). Pairs uses the familiar two-name statements. Complement reverses negations and lists the other names. Mixed moves one name between two statements, keeping each candidate’s total fixed. One and Three count correct names for each instruction. Both requires both instructions on the same clues. Whole also requires both clue polarities. Changes are relative to Gate for one on the same questions. The descriptive 95% interval resamples twelve families for the difference in complete problems. It is unreliable for sparse outcomes, particularly when no changes occur.",
         "",
         "| Tokens | Model | Clues | One /24 | Three /24 | Both /24 | Whole /12 | Answers gained | Lost | Whole gained | Lost | Net whole 95% interval |",

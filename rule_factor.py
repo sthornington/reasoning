@@ -121,17 +121,20 @@ def cross(old, new):
     }
 
 
-def refit(engine, body, rows):
+def capture_prompts(engine, body, rows, *, replay=True):
     import torch
 
     tok = engine.tok
     prompts = [(r.live.DIRECT, q) for q, _, _ in rows]
     seqs = r.live.pr.tokenize(tok, prompts)["direct"]
     cached = r.cached("train", "direct")
-    if len(seqs) != len(rows) or any(
-        cached[prompts[i]] != seqs[i]
-        for start in range(0, len(rows), 2 * COPIES)
-        for i in (start, start + 1)
+    if len(seqs) != len(rows) or (
+        replay
+        and any(
+            cached[prompts[i]] != seqs[i]
+            for start in range(0, len(rows), 2 * COPIES)
+            for i in (start, start + 1)
+        )
     ):
         raise ValueError("Original prompt tokenization changed")
     features, scales = [], []
@@ -149,10 +152,13 @@ def refit(engine, body, rows):
         x, _, raw, _ = g.capture(body, (ids, pos))
         features.append(x)
         scales.append(g.rms(body, raw))
-    norm = torch.cat(scales)
-    targets = torch.tensor([v[1:] for v in rows], device="cuda")
-    request, signal = g.targets(targets[:, 0], norm, len(r.NAMES))
-    _, displaced = g.targets(targets[:, 1], norm, len(r.NAMES))
+    return torch.cat(features), torch.cat(scales)
+
+
+def protected(engine, body):
+    import torch
+
+    tok = engine.tok
     riddles = [q for q in r.panels()["train"] if q.domain == "riddle"]
     untouched = g.capture(body, g.payload(tok, riddles, "train"))[0]
     ids, pts = t.calibration(tok, "cuda")
@@ -160,10 +166,25 @@ def refit(engine, body, rows):
     anchors = g.capture(body, (ids, pos))[0]
     if (len(untouched), len(anchors)) != (80, 136):
         raise ValueError("Wrong protected positions")
-    x = torch.cat((torch.cat(features) / math.sqrt(COPIES), untouched, anchors))
+    return torch.cat((untouched, anchors))
+
+
+def original_fit(rows, features, norm, anchors):
+    import torch
+
+    targets = torch.tensor([v[1:] for v in rows], device="cuda")
+    request, signal = g.targets(targets[:, 0], norm, len(r.NAMES))
+    _, displaced = g.targets(targets[:, 1], norm, len(r.NAMES))
+    x = torch.cat((features / math.sqrt(COPIES), anchors))
     y = torch.cat((request, signal, displaced), dim=1) / math.sqrt(COPIES)
-    y = torch.cat((y, y.new_zeros(len(untouched) + len(anchors), y.size(1))))
+    y = torch.cat((y, y.new_zeros(len(anchors), y.size(1))))
     return r.cp.d.r.fit(x, x.new_zeros(y.size(1), x.size(1)), y)
+
+
+def refit(engine, body, rows):
+    return original_fit(
+        rows, *capture_prompts(engine, body, rows), protected(engine, body)
+    )
 
 
 def experiment(engine, gg, body, cfg, pairs, rows, previous):

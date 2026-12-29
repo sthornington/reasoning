@@ -59,6 +59,7 @@ def report():
     import restore_web_report
     import rule_choice_report
     import rule_factor_report
+    import rule_invariant_report
     import rule_names_report
     import rule_product_report
     import rule_protect_report
@@ -260,6 +261,7 @@ def report():
         + rule_product_report.report()
         + rule_factor_report.report()
         + rule_structure_report.report()
+        + rule_invariant_report.report()
         + rule_trace_report.report()
         + rule_retention.report()
         + rule_names_report.report()

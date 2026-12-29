@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+The 120B teacher solved 141 of 144 logic questions with room to deliberate. Every completed answer was correct. In direct answers, the 2.69B student became more consistent under rewrites but less able to switch rules. Correct pairs fell from twelve to seven. We rejected this edit.
+
+The [three new weight edits](INQUIRY.md#did-more-consistent-clue-weights-improve-reasoning) change only 24 rows in the last layer. The strongest control by individual score solved the fewest pairs.
+
+The [teacher comparison](INQUIRY.md#what-does-the-teacher-gain-from-deliberation) counts complete solutions across changes to the instruction, the evidence and the wording. Twelve underlying puzzles generate all 144 questions.
+
 The edited 2.69B student solved both instructions on 12 of 72 fresh logic pairs, up from one. It gained 17 individual answers and lost 19. Only one of those pairs stayed correct across all three ways of expressing the clues.
 
 The [new reasoning test](INQUIRY.md#what-survived-a-change-in-clue-structure) compares free answers with the same solutions under different wording and different lists of names. The [compression test](INQUIRY.md#can-later-cuts-correct-earlier-errors) found that a 12% reduction in internal error came with eight fewer shared teacher successes.
@@ -1291,6 +1297,36 @@ Relative to the recipient, the combined edit gained twelve pairs and lost the on
 **The teacher comparison changes the interpretation.** At 24 tokens per answer the 120B teacher solved 59 questions and five pairs. The combined edit solved 61 questions, keeping 36 teacher answers and two teacher pairs. The recipient had kept 45 teacher answers and one teacher pair. The short limit hid much of the teacher's capability on the older puzzles. We score the longer budget separately.
 
 The [detailed scores](reports/cognition.md#does-the-same-decision-survive-a-change-in-clue-structure) count the same decisions before and after each change. The observations reuse twelve problems. They do not establish preservation of the teacher's reasoning.
+
+### What does the teacher gain from deliberation?
+
+The 120B teacher went from 59 correct direct answers to 141 correct answers with deliberation enabled. It gained 84 and lost two. All three misses hit the 768-token limit. Every completed answer was correct. The teacher generated 95,919 tokens in 808 seconds across the 144 questions, compared with 327 tokens in 16 seconds in direct mode. Both timings exclude loading.
+
+| Model and response limit | Correct /144 | Both instructions /72 | Both instructions and both clue polarities /36 | All twelve versions /12 |
+|---|---:|---:|---:|---:|
+| Teacher, 24 | 59 | 5 | 0 | 0 |
+| Teacher, 768 | 141 | 69 | 33 | 9 |
+| Recipient 2.69B, 24 | 63 | 1 | 0 | 0 |
+| Refit both factors 2.69B, 24 | 61 | 12 | 2 | 0 |
+
+The refit kept 59 of the teacher's 141 long-budget successes and missed 82. The recipient kept 61. All twelve pairs solved by the refit were among the teacher's 69. Only one of the twelve survived all three ways of stating the clues. The existing edit helps the student switch instructions in specific settings. It has yet to preserve that skill across equivalent formulations.
+
+The direct and deliberating modes differ in both prompt and allowance. These results establish a demanding reference for [the comparison at equal token limits](reports/cognition.md#does-the-same-decision-survive-a-change-in-clue-structure). They cannot isolate the effect of model size. We also test whether [changing only 24 rows of weights](ACTIVATIONS.md#can-the-clue-weights-ignore-a-rewrite-but-still-respond-to-a-reversal) makes the answer less sensitive to equivalent wording while keeping the response to a real change.
+
+### Did more consistent clue weights improve reasoning?
+
+**We rejected the edit.** We used the same training examples for three new versions of the 2.69B file. One learned from equivalent examples alone. The second also penalized the model for representing equivalent clues differently. A control applied the same pressure to clues with opposite meanings. We verified that only 24 rows in the last feed-forward layer changed. All files stayed at 2,692,905,984 parameters and 1,572,387,744 bytes.
+
+| Student at 24 tokens | Same name after rewrite /48 | Correct /144 | Both instructions /72 | Both instructions in all forms /24 | Kept from the deliberating teacher /141 |
+|---|---:|---:|---:|---:|---:|
+| Previous combined refit | 26 | 61 | 12 | 1 | 59 |
+| Equivalent examples alone | 21 | 64 | 12 | 0 | 62 |
+| Tie equivalent clues | 29 | 63 | 7 | 0 | 61 |
+| Tie opposite clues | 30 | 65 | 3 | 0 | 63 |
+
+The penalty reduced the squared difference between equivalent training signals by 92% relative to using the same examples alone. It also reduced the difference between opposite clues by 69%. On the development questions it gained one correct pair and lost six relative to the previous refit. It solved three pairs with familiar clues, three with equivalent clues and one with different list sizes. The deliberately wrong control repeated the same name most often after a rewrite. It lost all twelve previously correct pairs and gained three others.
+
+The [training and answer tables](reports/cognition.md#can-a-penalty-tie-equivalent-clues-without-tying-opposite-clues) separate internal changes from freely generated answers. These are twelve related problems we used to identify the failure. The [independent test](ACTIVATIONS.md#can-the-clue-weights-ignore-a-rewrite-but-still-respond-to-a-reversal) uses new name groups and rewrites only half the clues. The activation test swaps the 24 clue values while leaving the instruction fixed. It measures how much a harmless rewrite and a genuine reversal each change the preference between the two possible winners.
 
 ### When does the student stop looking for evidence?
 

@@ -79,6 +79,12 @@ class Report(unittest.TestCase):
         comparisons = {
             (labels[edit], labels[control], skill)
             for edit, controls in {
+                "track-24-invartied": (
+                    rep.r.BASE,
+                    "track-24-factorboth",
+                    "track-24-invarplain",
+                    "track-24-invarreverse",
+                ),
                 "track-24-factorboth": (
                     rep.r.BASE,
                     "track-24-gatedone",
@@ -91,7 +97,7 @@ class Report(unittest.TestCase):
             for control in controls
             for skill in rep.r.DOMAINS
         }
-        for k in rep.r.FACTORS:
+        for k in (*rep.r.FACTORS, *rep.r.INVARIANT):
             del results[k]
         earlier = list(rep.head_to_head(24, results))
         self.assertEqual(len(rows), len(earlier) + len(comparisons))

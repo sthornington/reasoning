@@ -79,11 +79,17 @@ class Transfer(unittest.TestCase):
 
     def test_dependency_order_and_teacher(self):
         jobs = list(campaign.plan())
-        subset = [*m.early(), *m.repeat()]
-        self.assertEqual(len(subset), 16)
+        subset = [
+            *m.early(),
+            *(m.job(k, m.SHORT) for k in m.r.INVARIANT),
+            *m.matched(),
+            *m.repeat(),
+            *(m.job(k, m.LONG) for k in m.r.INVARIANT),
+        ]
+        self.assertEqual(len(subset), 22)
         self.assertEqual([j for j in jobs if "rule-structure-" in j.key], subset)
         self.assertIn(m.f.DONE, m.prepare().requires)
-        for k in m.FILES[:-1]:
+        for k in (*m.FILES[:-1], *m.r.INVARIANT):
             self.assertIn(m.direct.marker(k), m.job(k, m.SHORT).requires)
             long = m.job(k, m.LONG)
             self.assertIn(m.marker(k, m.SHORT), long.requires)

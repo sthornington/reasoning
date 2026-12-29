@@ -4,6 +4,7 @@ import argparse
 import itertools
 import random
 import re
+import sys
 from collections import Counter
 from functools import lru_cache
 
@@ -159,7 +160,7 @@ def requests():
     return r.live.pr.prompts(questions(), [])
 
 
-def tokenize():
+def tokenize(prompts=None):
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(
@@ -167,7 +168,7 @@ def tokenize():
         fix_mistral_regex=True,
         local_files_only=True,
     )
-    return r.live.pr.tokenize(tok, requests())
+    return r.live.pr.tokenize(tok, requests() if prompts is None else prompts)
 
 
 def verified(ids):
@@ -181,14 +182,15 @@ def verified(ids):
 
 
 def marker(k, budget):
-    if k not in FILES or budget not in (SHORT, LONG):
+    if k not in (*FILES, *r.INVARIANT) or budget not in (SHORT, LONG):
         raise ValueError("Unknown transfer arm")
     return ROOT / str(budget) / (k + ".json")
 
 
-def plan(k, budget):
-    marker(k, budget)
-    inputs = verified(read(INPUTS))[budget]
+def plan(k, budget, panel=None):
+    panel = panel or sys.modules[__name__]
+    panel.marker(k, budget)
+    inputs = panel.verified(read(panel.INPUTS))[budget]
     cfg = r.z.spec(k)
     if budget == SHORT:
         cfg.update(mode="direct", budget=SHORT, controller=[])
@@ -196,25 +198,27 @@ def plan(k, budget):
         raise ValueError("Unexpected decode budget")
     return {
         **cfg,
-        "cases": CASES,
+        "cases": panel.CASES,
         "layouts": digest((r.live.GAME, [])),
-        "inputs": digest((requests(), [inputs[p] for p in requests()])),
+        "inputs": digest((panel.requests(), [inputs[p] for p in panel.requests()])),
         "structure": 1,
     }
 
 
-def checked(k, budget):
-    data = read(marker(k, budget))
-    cfg = plan(k, budget)
+def checked(k, budget, panel=None):
+    panel = panel or sys.modules[__name__]
+    data = read(panel.marker(k, budget))
+    cfg = plan(k, budget, panel)
     if budget == SHORT:
-        return direct.validate(data, cfg, questions())
-    hits, _, _ = r.live.check_panel(data, cfg, questions(), [])
+        return direct.validate(data, cfg, panel.questions())
+    hits, _, _ = r.live.check_panel(data, cfg, panel.questions(), [])
     return data, hits
 
 
-def run(k, budget):
-    ids = verified(read(INPUTS))
-    path = marker(k, budget)
+def run(k, budget, panel=None):
+    panel = panel or sys.modules[__name__]
+    ids = panel.verified(read(panel.INPUTS))
+    path = panel.marker(k, budget)
     path.parent.mkdir(parents=True, exist_ok=True)
     ref = k == "teacher"
     if ref:
@@ -224,21 +228,21 @@ def run(k, budget):
             raise ValueError("Use one teacher load for both budgets")
         teacher = LargeTeacher(context=1536, memory_fraction=0.695)
     if budget == SHORT or ref:
-        out = marker(k, SHORT)
+        out = panel.marker(k, SHORT)
         if not out.exists():
-            cfg = plan(k, SHORT)
+            cfg = plan(k, SHORT, panel)
             if ref:
                 teacher.thinking = False
-                data = direct.collect(k, teacher, questions(), cfg["batch"])
+                data = direct.collect(k, teacher, panel.questions(), cfg["batch"])
             else:
                 data = direct.student(
-                    k, cfg, questions(), token_ids=ids[SHORT], output=out
+                    k, cfg, panel.questions(), token_ids=ids[SHORT], output=out
                 )
             data["plan"] = cfg
             data["checksum"] = digest(data)
-            direct.validate(data, plan(k, SHORT), questions())
+            direct.validate(data, plan(k, SHORT, panel), panel.questions())
             write(out, data)
-        print(k, SHORT, sum(checked(k, SHORT)[1].values()), flush=True)
+        print(k, SHORT, sum(checked(k, SHORT, panel)[1].values()), flush=True)
     if budget == LONG:
         args = {}
         if ref:
@@ -248,9 +252,9 @@ def run(k, budget):
                 f.t.b.o.path(f.t.b.SOURCE) if k == r.INTACT else f.t.path(k)
             )
         r.live.run_plan(
-            path, plan(k, LONG), panel_inputs=(questions(), [], ids[LONG]), **args
+            path, plan(k, LONG), panel_inputs=(panel.questions(), [], ids[LONG]), **args
         )
-        checked(k, LONG)
+        checked(k, LONG, panel)
 
 
 def prepare():
@@ -293,15 +297,20 @@ def early():
     yield job("teacher", LONG)
 
 
+def matched():
+    for k in (r.BASE, f.BOTH):
+        yield job(k, LONG)
+
+
 def repeat():
     for k in FILES:
-        if k != "teacher":
+        if k not in ("teacher", r.BASE, f.BOTH):
             yield job(k, LONG)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("role", choices=("inputs", *FILES))
+    p.add_argument("role", choices=("inputs", *FILES, *r.INVARIANT))
     p.add_argument("budget", nargs="?", choices=(SHORT, LONG), type=int)
     args = p.parse_args()
     if args.role == "inputs":
