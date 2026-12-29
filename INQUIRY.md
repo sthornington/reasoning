@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+On 72 games the student missing blocks 18 and 24 won 21. Another 39 answers had the right letters separated by spaces. Ten turns ran out of tokens. At the same file size, removing 15 and 24 instead produced eight wrong orders and just two wins.
+
+[Which part of play failed?](INQUIRY.md#what-did-the-72-games-reveal) · [Which surviving blocks helped after four cuts?](INQUIRY.md#where-can-a-surviving-block-still-help)
+
 The student that removed blocks 18 and 24 gave the right switch order in all twelve games. Spaces cost it ten official wins. The arithmetic loss was real. It gave a valid integer every time, but correct answers fell from 16 to three.
 
 [What did the smaller files lose?](INQUIRY.md#did-the-smaller-files-lose-the-game-or-miss-the-format) · [What happened at larger cuts?](INQUIRY.md#how-well-did-the-map-predict-larger-cuts)
@@ -7256,3 +7260,26 @@ The last column requires every token of twelve database calls, six web requests 
 After export both files matched their respective simulated cuts at all 1,070 positions, including the top token, divergence and target loss. The simulation accurately predicted what the files would do on those prefixes.
 
 In the [independent tool test](reports/cognition.md#does-reconsidering-each-cut-protect-complete-decisions), the intact student completed 28 of 192 searches and the teacher completed 47. Both new files scored zero. With evidence supplied, the four-block file kept ten of the teacher’s 33 successful readings. The eight-block file kept none. The earlier files at the same two sizes, Low4 and Low8, scored zero on both tasks. We recovered some reading ability at four cuts and failed the search prediction at both sizes. These tests use an offline catalog and a 24-token limit per action.
+
+### What did the 72 games reveal?
+
+The [larger game panel](reports/cognition.md#which-missed-game-wins-were-caused-by-spaces) asks for two different orders under each of 36 hidden button assignments. Each turn allows 768 tokens. The student gets up to 741 tokens to work, with a three-token boundary and 24 reply tokens reserved if it reaches that limit. Strict is the official score. Spaces allows only ordinary spaces between the three letters. Both requires success on both goals for the same assignment.
+
+| File | Strict /72 | Spaces /72 | Both strict /36 | Both spaces /36 | Tokens used |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 72 | 72 | 36 | 36 | 38,054 |
+| Intact rerun | 60 | 72 | 24 | 36 | 157,154 |
+| Remove 18 and 24 | 21 | 60 | 3 | 25 | 154,991 |
+| Remove 15 and 24 | 2 | 31 | 0 | 8 | 161,835 |
+
+The first cut returned 60 valid permutations when spaces and commas were allowed. All 60 were correct. Six second tests and four final answers ran out of tokens. One second test and one final answer were invalid. We cannot tell what order the student would have chosen in those twelve unfinished or invalid cases.
+
+The second cut completed both tests in every game. It ran out of tokens on 27 final answers, gave six invalid replies and got eight valid permutations wrong. The [shorter work test](ACTIVATIONS.md#does-changing-the-work-allowance-recover-switch-decisions) keeps the same reply reserve and reduces the maximum to 283 tokens per turn.
+
+### Where can a surviving block still help?
+
+In the four-block cut, we [replaced one feed-forward output at a time](reports/cognition.md#can-intact-activations-rescue-a-reduced-models-next-decision) with the intact student’s activation on the same problem. At each step the model saw the verified preceding tokens. We compared the target loss with the unassisted smaller model and with a size-matched change from a different problem of the same kind. For each skill we took the smaller of the two improvements, then averaged the five skills equally.
+
+Only original blocks 20, 22 and 25 scored above zero on both panels. The four sites selected in separate depth bands were 10, 13, 20 and 22. Their score rose from 0.0135 nats on the first panel to 0.0287 on the second. The four controls scored −0.1024 and −0.1142. Riddles contributed most of the gain. Replacing activations at the selected sites gave a negative average score on the second panel’s database requests. The result varied by skill.
+
+All seven blocks before the first deletion retained identical activations. The BF16 reconstruction and the native smaller file agreed on the leading token at 1,051 of 1,070 positions. The independent deployment test trains small adapters and uses the actual files, with no donor activations during generation.

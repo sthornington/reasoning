@@ -184,6 +184,18 @@ def run(k, task):
     log = marker(k, task).with_suffix(".log")
     if checksum(file) != cfg["model"]:
         raise ValueError("Wrong file")
+    data = collect(k, task, file, cfg, edit, log)
+    if checksum(file) != cfg["model"] or cfg != config(k, task):
+        raise ValueError("Changed deployment")
+    results(task, data, cfg)
+    write(marker(k, task), {"config": cfg, "data": data, "digest": digest(data)})
+    checked(k, task)
+    print("Verified", task, k)
+
+
+def collect(k, task, file, cfg, edit, log):
+    if task not in PANELS or (checksum(edit) if edit else None) != cfg["adapter"]:
+        raise ValueError("Invalid adapter or panel")
     e = c.g.e
     slots = cfg["batch"]
     data = {}
@@ -217,12 +229,7 @@ def run(k, task):
     data["buffers"] = criterion.t.budgets(
         log.read_text(errors="replace"), k, adapter=bool(edit)
     )
-    if checksum(file) != cfg["model"] or cfg != config(k, task):
-        raise ValueError("Changed deployment")
-    results(task, data, cfg)
-    write(marker(k, task), {"config": cfg, "data": data, "digest": digest(data)})
-    checked(k, task)
-    print("Verified", task, k)
+    return data
 
 
 if __name__ == "__main__":

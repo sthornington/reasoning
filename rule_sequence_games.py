@@ -16,12 +16,14 @@ ROOT = f.ROOT / "games"
 INTACT = "layout-q3-other"
 ARCHIVE = ("teacher", INTACT)
 ARMS = ("rerun", "seq-sparse", "seq-regret")
+SHORT = {"brief-" + k: k for k in ARMS}
+CAP = 256
 
 
 def marker(k):
     if k in ARCHIVE:
         return games.marker(k)
-    if k not in ARMS:
+    if k not in (*ARMS, *SHORT):
         raise ValueError("Unknown player")
     return ROOT / (k + ".json")
 
@@ -30,18 +32,29 @@ def job(k):
     import rule_joint_trial as trial
     from campaign import Work
 
-    prior = trial.job("seq-sparse" if k == "rerun" else k, "fresh")
+    source = SHORT.get(k, k)
+    prior = trial.job("seq-sparse" if source == "rerun" else source, "fresh")
+    deps = (marker(source),) if k in SHORT else ()
     return Work(
         "rule-sequence-games-" + k,
         marker(k),
         (*prior.command[:-3], "rule_sequence_games.py", k),
-        (prior.marker, games.INPUTS, *(marker(a) for a in ARCHIVE)),
+        (prior.marker, games.INPUTS, *(marker(a) for a in ARCHIVE), *deps),
     )
 
 
 def plan(k):
     if k in ARCHIVE:
         return games.spec(k)
+    if k in SHORT:
+        cfg = plan(SHORT[k])
+        _, end, limit = cfg["controller"]
+        return {
+            **cfg,
+            "role": "paired-" + k,
+            "controller": [CAP, end, limit],
+            "reference": digest(read(marker(SHORT[k]))),
+        }
     marker(k)
     cfg = games.spec(INTACT)
     if cfg["model"] != read(f.seq.SCAN)["config"]["source"] or cfg["mode"] != "reserve":
@@ -87,8 +100,32 @@ def paired(hits, count):
     return {i for i in range(count // 2) if {2 * i, 2 * i + 1} <= hits}
 
 
+def partition(records, layouts):
+    """Find the first failure, starting with the model's exploratory actions."""
+    total, strict, valid, correct, rescued, wrong = separators(records, layouts)
+    counts = [strict, rescued, wrong]
+    for steps in (0, 1, 2):
+        subset = [r for r in records if len(r["moves"]) == steps]
+        completed = sum(r["done"] for r in subset)
+        counts.extend(
+            [len(subset) - completed, completed - (valid if steps == 2 else 0)]
+        )
+    if min(counts) < 0 or sum(counts) != total or correct != strict + rescued:
+        raise ValueError("Invalid game partition")
+    return counts
+
+
 def verified(doc, cfg):
     wins, both, _ = games.replay(doc, cfg)
+    if cfg["mode"] == "reserve":
+        cap, end, limit = cfg["controller"]
+        if any(
+            not 0 < n <= cap + len(end) + limit
+            or (state == "limit" and n <= cap + len(end))
+            for _, outputs in doc["run"]["calls"]
+            for n, state in outputs
+        ):
+            raise ValueError("Turn exceeded its allowance or lacks a final call")
     actor = games.q.Recorded(None, games.live.BUDGET)
     actor.moves = list(doc["run"]["moves"])
     layouts = games.layouts()
@@ -102,17 +139,19 @@ def verified(doc, cfg):
 
 
 def run(k):
-    if k not in ARMS:
+    if k not in (*ARMS, *SHORT):
         raise ValueError("Cannot overwrite archived games")
     ROOT.mkdir(exist_ok=True, parents=True)
     cfg = plan(k)
-    path = f.seq.j.config()[2] if k == "rerun" else f.path(k)
+    source = SHORT.get(k, k)
+    path = f.seq.j.config()[2] if source == "rerun" else f.path(source)
     calls = []
     with games.live.runner(
         cfg,
         prompt_ids=games.cached(),
         run_log=marker(k).with_suffix(".log"),
         model_path=path,
+        work_cap=CAP if k in SHORT else None,
     ) as batch:
         actor = games.q.Recorded(
             games.live.Timed(batch, cfg["batch"], calls), games.live.BUDGET
@@ -188,13 +227,34 @@ def report():
         "",
     ]
     later = []
+    stages = []
     base = None
-    for k in (*ARCHIVE, *ARMS):
+    costs = []
+    results = {}
+    for k in (*ARCHIVE, *ARMS, *SHORT):
         if not marker(k).exists():
             continue
-        data, a, b = verified(read(marker(k)), plan(k))
+        doc = read(marker(k))
+        data, a, b = verified(doc, plan(k))
+        calls = doc["run"]["calls"]
+        results[k] = a, b
+        old = results.get(SHORT.get(k))
+        costs.append(
+            row(
+                k,
+                sum(n for _, items in calls for n, _ in items),
+                f"{sum(sec for sec, _ in calls):.1f}",
+                *(
+                    [len(now - then) for now, then in zip((a, b), old, strict=True)]
+                    + [len(then - now) for now, then in zip((a, b), old, strict=True)]
+                    if old
+                    else ["–"] * 4
+                ),
+            )
+        )
+        stages.append(row(k, *partition(data, games.layouts())))
         strict, spaces = paired(a, len(data)), paired(b, len(data))
-        if k == "rerun":
+        if k in ("rerun", "brief-rerun"):
             base = strict, spaces
         later.append(
             row(
@@ -214,6 +274,18 @@ def report():
             "| File | Strict /72 | Spaces /72 | Both strict /36 | Both spaces /36 | Strict losses | Spaces losses |",
             "|---|---:|---:|---:|---:|---:|---:|",
             *later,
+            "",
+            "Each game appears once below. Extra separators are correct orders with spaces or commas. Wrong order requires the three valid buttons in an incorrect order. Unfinished marks a turn without a completed answer. Invalid marks a completed response that failed the move or permutation check even after allowing separators. All scores above still use the original exploration rules.",
+            "",
+            "| File | Strict | Extra separators | Wrong order | First unfinished | First invalid | Second unfinished | Second invalid | Final unfinished | Final invalid |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *stages,
+            "",
+            "The brief policy reduces the work allowance from 741 to 256 tokens per turn. A forced close still uses three boundary tokens and allows 24 for a final reply. The maximum falls from 768 to 283. Gains and losses compare the same file with the longer allowance. The first table measures losses against the intact rerun with the matching allowance. Seconds cover inference calls and exclude model loading. Total token counts include the closing policy and can fall if games end before all moves.",
+            "",
+            "| File | Tokens | Seconds | Strict gained | Spaces gained | Strict lost | Spaces lost |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+            *costs,
             "",
         ]
     )

@@ -14,6 +14,7 @@ import rule_eleven_report
 import rule_joint_replay as replay
 import rule_joint_trial as trial
 import rule_joint_year as year
+import rule_recover_report
 import rule_restore_report
 import rule_sequence_report
 import rule_span_read
@@ -303,6 +304,7 @@ def report():
         lines.extend(rule_eleven_report.report(files))
         lines.extend(rule_sequence_report.report())
         lines.extend(trial.larger.report())
+        lines.extend(rule_recover_report.report())
         if trial.factor.TEST.exists():
             lines.extend(rule_span_report.comparisons(files))
         lines.extend(isolated(files))

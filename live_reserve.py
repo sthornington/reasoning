@@ -236,7 +236,15 @@ def runner(
     profile=None,
     teacher_engine=None,
     work_signatures=None,
+    work_cap=None,
 ):
+    if work_cap is not None and (
+        plan["mode"] != "reserve"
+        or plan["role"] == "teacher"
+        or plan["controller"] != [work_cap, reserve.END, reserve.LIMIT]
+        or work_signatures is not None
+    ):
+        raise ValueError("Incompatible work allowance")
     if profile is not None and adapter is None:
         raise ValueError("A request profile requires a resident adapter")
     role = plan["role"]
@@ -302,6 +310,8 @@ def runner(
             def batch(qs):
                 if plan["mode"] == "reserve":
                     inputs = [engine.ids[p] for p in qs]
+                    if work_cap is not None:
+                        return reserve.generate(engine, direct, inputs, cap=work_cap)
                     if work_signatures is None:
                         return reserve.generate(engine, direct, inputs)
                     traces = []

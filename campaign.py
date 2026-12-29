@@ -34,6 +34,9 @@ def ready(p):
 def sequence_jobs():
     import rule_joint_trial as trial
     import rule_joint_year as year
+    import rule_recover_fit as repair
+    import rule_recover_map as recovery
+    import rule_recover_trial
     import rule_sequence_games as play
     import rule_sequence_transfer as transfer
     from skills_probe import digest
@@ -68,10 +71,17 @@ def sequence_jobs():
     for arm in trial.larger.ARMS:
         yield trial.job(arm, "direct")
         yield year.job(arm)
+    yield repair.lessons.job()
     for player in play.ARMS:
         yield play.job(player)
     for arm in trial.larger.ARMS:
+        yield recovery.job(arm)
         yield trial.job(arm, "fresh")
+        if arm == "sequence4":
+            for player in play.SHORT:
+                yield play.job(player)
+        yield repair.job(arm)
+        yield from rule_recover_trial.jobs(arm)
 
 
 def calibrate(seed):

@@ -19274,6 +19274,29 @@ The alternate games change the button labels and require two different orders wi
 |---|---:|---:|---:|---:|---:|---:|
 | teacher | 72 | 72 | 36 | 36 | – | – |
 | layout-q3-other | 60 | 72 | 24 | 36 | – | – |
+| rerun | 60 | 72 | 24 | 36 | 0 | 0 |
+| seq-sparse | 21 | 60 | 3 | 25 | 22 | 11 |
+| seq-regret | 2 | 31 | 0 | 8 | 24 | 28 |
+
+Each game appears once below. Extra separators are correct orders with spaces or commas. Wrong order requires the three valid buttons in an incorrect order. Unfinished marks a turn without a completed answer. Invalid marks a completed response that failed the move or permutation check even after allowing separators. All scores above still use the original exploration rules.
+
+| File | Strict | Extra separators | Wrong order | First unfinished | First invalid | Second unfinished | Second invalid | Final unfinished | Final invalid |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 72 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| layout-q3-other | 60 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| rerun | 60 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| seq-sparse | 21 | 39 | 0 | 0 | 0 | 6 | 1 | 4 | 1 |
+| seq-regret | 2 | 29 | 8 | 0 | 0 | 0 | 0 | 27 | 6 |
+
+The brief policy reduces the work allowance from 741 to 256 tokens per turn. A forced close still uses three boundary tokens and allows 24 for a final reply. The maximum falls from 768 to 283. Gains and losses compare the same file with the longer allowance. The first table measures losses against the intact rerun with the matching allowance. Seconds cover inference calls and exclude model loading. Total token counts include the closing policy and can fall if games end before all moves.
+
+| File | Tokens | Seconds | Strict gained | Spaces gained | Strict lost | Spaces lost |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 38054 | 321.5 | – | – | – | – |
+| layout-q3-other | 157154 | 244.1 | – | – | – | – |
+| rerun | 157154 | 238.2 | – | – | – | – |
+| seq-sparse | 154991 | 234.8 | – | – | – | – |
+| seq-regret | 161835 | 214.9 | – | – | – | – |
 
 ### Can pair rankings guide four and eight simultaneous cuts?
 
@@ -19302,6 +19325,54 @@ The independent files omit complete blocks and run without callbacks. Bytes incl
 | intact | 3,244,981,248 | 1,858,489,248 | 0.00% | 1070 | 1070 | 0 | 0 | 33.72 |
 | sequence4 | 2,807,700,480 | 1,624,596,672 | 12.59% | 1070 | 1070 | 0 | 0 | 27.98 |
 | sequence8 | 2,370,419,712 | 1,392,326,112 | 25.08% | 1070 | 1070 | 0 | 0 | 23.25 |
+
+### Can intact activations rescue a reduced model’s next decision?
+
+The [intervention](ACTIVATIONS.md#can-repairing-the-surviving-blocks-recover-whole-decisions) supplies a single retained feed-forward output at response prediction positions. It measures the change in correct token loss, in nats. Each site is tested on its own. Positive values mean the matching intact activation helped. Baseline compares with the unedited reduced file. Other compares with a different example of the same skill at the same perturbation size before rounding. Selection uses the smaller of the two gains within each skill, averaged equally across skills. The second panel reuses the locked sites.
+
+| File | Split | Placement | Original blocks | Baseline | Other | Selection score |
+|---|---|---|---|---:|---:|---:|
+| sequence4 | Select | mapped | 10, 13, 20, 22 | 0.0894 | 0.0500 | 0.0135 |
+| sequence4 | Select | random | 8, 14, 16, 23 | -0.0775 | 0.0257 | -0.1024 |
+| sequence4 | Select | spread | 0, 1, 3, 4, 6, 8, 9, 11, 12, 14, 15, 16, 20, 21, 23, 25 | -0.0166 | 0.0267 | -0.0470 |
+| sequence4 | Check | mapped | 10, 13, 20, 22 | 0.1196 | 0.0520 | 0.0287 |
+| sequence4 | Check | random | 8, 14, 16, 23 | -0.0767 | 0.0104 | -0.1142 |
+| sequence4 | Check | spread | 0, 1, 3, 4, 6, 8, 9, 11, 12, 14, 15, 16, 20, 21, 23, 25 | -0.0216 | 0.0234 | -0.0526 |
+
+The first seven blocks have identical activations in both models. The table lists every remaining survivor by its original number. The score averages the smaller gain within each skill. It can be negative even if both overall gains are positive.
+
+| File | Block | Select baseline | Select other | Select score | Check baseline | Check other | Check score |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| sequence4 | 8 | -0.1385 | -0.0066 | -0.1385 | -0.0925 | -0.0118 | -0.1010 |
+| sequence4 | 9 | -0.0460 | -0.0063 | -0.1022 | -0.1463 | 0.0114 | -0.1556 |
+| sequence4 | 10 | -0.0044 | -0.0038 | -0.0334 | 0.0063 | -0.0067 | -0.0312 |
+| sequence4 | 11 | -0.0950 | 0.0111 | -0.1072 | -0.0910 | -0.0178 | -0.1290 |
+| sequence4 | 12 | -0.1356 | -0.0068 | -0.1357 | -0.0782 | -0.0055 | -0.0912 |
+| sequence4 | 13 | -0.0652 | 0.0134 | -0.0782 | 0.0255 | 0.0309 | -0.0275 |
+| sequence4 | 14 | -0.0486 | 0.0161 | -0.0932 | -0.0546 | 0.0019 | -0.1277 |
+| sequence4 | 15 | -0.0255 | -0.0069 | -0.0485 | -0.0408 | 0.0046 | -0.0689 |
+| sequence4 | 16 | -0.0773 | 0.0038 | -0.0796 | -0.0530 | 0.0083 | -0.0662 |
+| sequence4 | 19 | -0.0352 | -0.0104 | -0.1217 | 0.0386 | 0.0570 | -0.0269 |
+| sequence4 | 20 | 0.1779 | 0.0675 | 0.0453 | 0.1804 | 0.0938 | 0.0834 |
+| sequence4 | 21 | 0.0949 | 0.0009 | -0.0579 | 0.0714 | 0.0178 | -0.0794 |
+| sequence4 | 22 | 0.2493 | 0.1229 | 0.1204 | 0.2665 | 0.0900 | 0.0900 |
+| sequence4 | 23 | -0.0456 | 0.0897 | -0.0984 | -0.1067 | 0.0432 | -0.1619 |
+| sequence4 | 25 | 0.0736 | 0.2646 | 0.0635 | 0.0650 | 0.2283 | 0.0551 |
+
+The BF16 reconstruction reads the deployed tensors. Native agreement counts equal leading tokens with the actual reduced GGUF on the same verified prefixes. Error is the mean absolute difference in target loss from native inference. Parent and Reduced are unedited losses in BF16. The three gains average the individual baseline comparisons for the sites in each placement.
+
+| File | Split | Skill | Tokens | Native agreement | Error | Parent | Reduced | Mapped | Random | Spread |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| sequence4 | Select | database | 56 | 55 | 0.0521 | 0.6338 | 1.7389 | 0.1932 | -0.1499 | -0.0177 |
+| sequence4 | Select | web | 66 | 66 | 0.0162 | 0.1184 | 0.4843 | 0.0863 | -0.0176 | 0.0027 |
+| sequence4 | Select | verdict | 60 | 60 | 0.0129 | 0.0413 | 0.2129 | 0.0025 | 0.0231 | -0.0085 |
+| sequence4 | Select | logic | 276 | 275 | 0.0345 | 2.2666 | 2.2093 | -0.0114 | -0.0629 | -0.0467 |
+| sequence4 | Select | riddle | 77 | 76 | 0.0655 | 5.2723 | 4.9968 | 0.1764 | -0.1803 | -0.0129 |
+| sequence4 | Check | database | 56 | 55 | 0.0687 | 1.2130 | 1.6129 | 0.1682 | -0.2715 | -0.0926 |
+| sequence4 | Check | web | 66 | 65 | 0.0179 | 0.0365 | 0.3961 | 0.0875 | 0.0300 | 0.0289 |
+| sequence4 | Check | verdict | 60 | 59 | 0.0149 | 0.0591 | 0.3266 | 0.0380 | 0.0525 | -0.0054 |
+| sequence4 | Check | logic | 276 | 266 | 0.0396 | 2.2710 | 2.2527 | 0.0441 | -0.0646 | -0.0181 |
+| sequence4 | Check | riddle | 77 | 74 | 0.0665 | 5.3066 | 5.0779 | 0.2605 | -0.1298 | -0.0209 |
 
 ### Which successes changed with each additional cut or repair?
 

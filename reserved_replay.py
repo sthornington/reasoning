@@ -31,13 +31,15 @@ def variants():
     }
 
 
-def split(tokens):
-    first = tokens[:CAP]
+def split(tokens, cap=CAP):
+    if type(cap) is not int or not 1 <= cap <= CAP:
+        raise ValueError("Invalid work allowance")
+    first = tokens[:cap]
     if 35 in first:
         return "closed", []
     if first[-1:] == [2]:
         return "early", first[:-1]
-    if len(first) != CAP:
+    if len(first) != cap:
         raise ValueError("Unexpected short reply without EOS")
     return "limit", first
 
