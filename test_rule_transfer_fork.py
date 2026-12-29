@@ -6,6 +6,21 @@ from test_rule_transfer_stop import FakeClient
 
 
 class Fork(TestCase):
+    def test_follow_eligible_searches_only(self):
+        a = {
+            1: ("facts", "cutoff"),
+            2: ("facts", "cutoff"),
+            3: ("facts", "solved"),
+            4: ("web", "cutoff"),
+            5: ("facts", "solved"),
+        }
+        b = {**a, 1: ("facts", "solved"), 2: ("facts", "later"), 3: ("facts", "source")}
+        self.assertEqual(
+            f.route_counts(a, b, {1, 2, 3, 4}, {1, 2, 4, 5}, "facts"),
+            [3, 2, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1],
+        )
+        self.assertRaises(ValueError, f.route_counts, a, b, {2, 3, 4}, {1}, "facts")
+
     def test_treatment_and_reuse(self):
         prompts = [
             ("rules", q)

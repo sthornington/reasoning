@@ -31530,6 +31530,22 @@ Effect means additional searches completed after the layer 22 edit. Change subtr
 | direct | immediate | 29 | -5 | -34 | 2 | 13 | 9 | 0.00183105 |
 | immediate | original | -5 | 4 | 9 | 11 | 5 | 8 | 0.190918 |
 
+### What changed when only the first tool decision could branch?
+
+The [shared prefix experiment](ACTIVATIONS.md#can-we-isolate-the-effect-of-closing-the-first-reply) uses the wider student. Eligible means the work field was still open at token 741 of the first request. Each row compares the same cases before and after the intervention. Pairs require both opposite decisions. Kept and missed refer to the deliberating teacher. This replay shares work across branches and cannot estimate independent latency.
+
+| Task | Eligible | Original | First only | Gained | Lost | Kept | Missed | Prior pairs | New pairs | Gained pairs | Lost pairs | Kept pairs | Missed pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| All searches | 106 | 52 | 93 | 41 | 0 | 90 | 98 | 15 | 26 | 11 | 0 | 25 | 68 |
+| All readings | 6 | 35 | 40 | 5 | 0 | 40 | 8 | 14 | 17 | 3 | 0 | 17 | 7 |
+
+Only eligible searches appear below. Each tool is the required first request. Prior cutoff counts original first-request timeouts. The six columns after Lost partition remaining failures. Later means the first request and its argument were correct, but the remaining actions failed. Kept and Missed count the eligible searches that the teacher solved.
+
+| First tool | Eligible | Prior cutoff | Original | First only | Gained | Lost | Cutoff | Invalid | Premature answer | Wrong tool | Wrong argument | Later | Kept | Missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| facts | 100 | 100 | 0 | 40 | 40 | 0 | 0 | 4 | 1 | 28 | 0 | 27 | 38 | 60 |
+| web | 6 | 6 | 0 | 1 | 1 | 0 | 0 | 1 | 4 | 0 | 0 | 0 | 1 | 5 |
+
 ### Which successes changed with each additional cut or repair?
 
 Low2 already removes blocks 8 and 19. Plus13 and Plus17 each add one removal, and Low4 adds both. Local4, Chain4 and Cross010 repair that same four-cut file. Open and Span compare the two ranking methods at the same size. Gains and losses use the first named file as the baseline. Kept and missed refer to the teacher’s successes. Teacher gains and losses count changes restricted to those successes. A pair requires both answers.

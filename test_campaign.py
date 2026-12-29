@@ -98,6 +98,9 @@ class QueueTests(unittest.TestCase):
                     MIN_FREE=0,
                 ),
                 patch.object(campaign, "plan", return_value=[bad, good]),
+                # Synthetic jobs have no shared model files. Keep the queue
+                # test independent of any real local deployment receipts.
+                patch("identical_trials.distinct", side_effect=lambda jobs: jobs),
             ):
                 self.assertEqual(campaign.step(), 0)
                 with patch("campaign.subprocess.run") as launch:

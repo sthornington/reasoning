@@ -4,6 +4,8 @@
 
 A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
 
+A [paired replay](INQUIRY.md#what-did-closing-only-the-first-reply-recover) reproduced all 240 original action histories. Intervening only on long first replies recovered 41 complete searches and five readings. All treated cases had originally timed out. The student still missed 98 of the teacher's 188 successful searches.
+
 The [1.38 GB replication](INQUIRY.md#did-the-pairing-advantage-repeat-at-138-gb) reduced the error in internal differences by just 1.1%. Every new layout scored zero of 32 independent multiplication pairs and zero of 192 searches. The exported files saved 25.7% of the full student's bytes and 12.6% of its server buffer memory.
 
 [One failure appeared before compression](INQUIRY.md#why-did-the-student-request-a-card-it-already-had). With a card supplied, adding an irrelevant reading switched the full trained student from the right archive request to asking for that card again in 22 of 24 decisions. Removing its training adapter eliminated those redundant requests but also lost useful searches.
@@ -8620,6 +8622,24 @@ Time covers generation for both tasks. Reserving time eliminated 123 search cuto
 In a pair, the student has to answer both sides of a threshold question and cite the evidence correctly. The teacher solved 93 search pairs. The student kept 38 with reserved time and 41 with immediate answers. [Only seven teacher pairs](reports/cognition.md#can-the-student-finish-more-tool-decisions-with-a-reserved-action) survived all three schedules. Fifteen survived only with reserved time, 23 only with immediate answers. These differences matter even when the aggregate scores look close.
 
 All five lost searches had originally finished every reply within 223 tokens. Separate generation runs can diverge before the boundary. The comparison measures the whole decoding procedure. A [paired replay](ACTIVATIONS.md#can-we-isolate-the-effect-of-closing-the-first-reply) shares the exact generated prefix and changes only the first reply. Neither run changed the weights.
+
+### What did closing only the first reply recover?
+
+**The first-reply intervention recovered 41 searches, including 39 that the teacher solved.** A [paired experiment](reports/cognition.md#what-changed-when-only-the-first-tool-decision-could-branch) reproduced all 240 original action histories, including their token counts. The two branches shared exactly the same generated work through token 741 of the first reply. If that reply was still open, the second branch closed the work field and reserved 24 tokens for the first action. Subsequent replies used the ordinary schedule. Identical histories reused identical answers.
+
+| Outcome | Original | First reply only | 120B teacher |
+|---|---:|---:|---:|
+| Searches /192 | 52 | 93 | 188 |
+| Teacher searches retained /188 | 51 | 90 | 188 |
+| Both directions of a search /96 | 15 | 26 | 93 |
+| Readings /48 | 35 | 40 | 48 |
+| Both directions of a reading /24 | 14 | 17 | 24 |
+
+Every eligible case had timed out on the original first request. Those 106 searches and six readings included no original successes to put at risk. The absence of losses here cannot establish that intervening earlier or on a different model would be harmless. Both catalogs improved. The first rose from six to 32 successful searches and the second from 46 to 61. Across 24 topics, 19 improved and five tied.
+
+Of 100 eligible searches that needed the database first, the intervention made the correct opening call on 67 and finished 40. Of the other 33, it chose the wrong tool 28 times, gave four invalid replies and answered once without looking. Only one of six eligible archive-first searches succeeded. The stronger result on database requests deserves a fresh test.
+
+The per-action cap stayed at 768 tokens. Reaching more follow-up actions raised the total charged across both tasks from 136,180 to 182,282 tokens, including closing tokens. Shared generation precludes a deployment timing comparison. The earlier run that reserved time on every action finished 120 searches. That run generated its own prefixes, so the difference of 27 cannot be attributed solely to the later intervention. No weights changed in this experiment.
 
 ### What did the smaller student lose in arithmetic?
 

@@ -192,6 +192,39 @@ def run():
     print("Verified first-request experiment", flush=True)
 
 
+def route_counts(prior, current, eligible, teacher, tool):
+    """Follow exactly the same search from a possible opening change to its verdict."""
+    from collections import Counter
+
+    import rule_transfer_pairs as p
+
+    if (
+        not eligible <= prior.keys()
+        or {k: v[0] for k, v in prior.items()} != {k: v[0] for k, v in current.items()}
+        or not teacher <= prior.keys()
+    ):
+        raise ValueError("Mismatched search records")
+    if any(current[k] != prior[k] for k in prior.keys() - eligible):
+        raise ValueError("Untreated search changed")
+    cases = {k for k in eligible if prior[k][0] == tool}
+    old = {k for k in cases if prior[k][1] == "solved"}
+    new = {k for k in cases if current[k][1] == "solved"}
+    count = Counter(current[k][1] for k in cases)
+    if set(count) - {*p.FAILURES, "solved"}:
+        raise ValueError("Unknown search failure")
+    return [
+        len(cases),
+        sum(prior[k][1] == "cutoff" for k in cases),
+        len(old),
+        len(new),
+        len(new - old),
+        len(old - new),
+        *(count[k] for k in p.FAILURES),
+        len(teacher & new),
+        len((teacher & cases) - new),
+    ]
+
+
 def report():
     if not DONE.exists():
         return []
@@ -203,6 +236,22 @@ def report():
     target = categories("direct", w.work.target(s.MODE))
     _, goal = p.audit(p.teacher(s.MODE), panels, r.BUDGET, target)
     cases = [categories("direct", v) for v in scores]
+    routes = [
+        p.routes(data[name], panels, r.BUDGET, v)
+        for name, v in zip(POLICIES, cases, strict=True)
+    ]
+    eligible = {
+        (part, (q["name"], q["condition"], q["above"]))
+        for part, label, (questions, _, _) in zip(
+            ("Search A", "Search B"), CATALOGS, panels, strict=True
+        )
+        for q, flag in zip(questions, data["flags"][label], strict=True)
+        if flag and q["need"] != "read"
+    }
+    flows = [
+        row(tool, *route_counts(*routes, eligible, target[p.FIELDS[0]][1], tool))
+        for tool in ("facts", "web")
+    ]
     wins = [
         p.audit(data[name], panels, r.BUDGET, v)[1]
         for name, v in zip(POLICIES, cases, strict=True)
@@ -241,6 +290,12 @@ def report():
         "| Task | Eligible | Original | First only | Gained | Lost | Kept | Missed | Prior pairs | New pairs | Gained pairs | Lost pairs | Kept pairs | Missed pairs |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
+        "",
+        "Only eligible searches appear below. Each tool is the required first request. Prior cutoff counts original first-request timeouts. The six columns after Lost partition remaining failures. Later means the first request and its argument were correct, but the remaining actions failed. Kept and Missed count the eligible searches that the teacher solved.",
+        "",
+        "| First tool | Eligible | Prior cutoff | Original | First only | Gained | Lost | Cutoff | Invalid | Premature answer | Wrong tool | Wrong argument | Later | Kept | Missed |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *flows,
         "",
     ]
 

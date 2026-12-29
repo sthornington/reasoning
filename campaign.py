@@ -255,7 +255,17 @@ def sequence_jobs():
                 *contrast.ARMS[1:],
                 *port.ARMS,
             )
-            for job in rule_budget_panel.jobs(order):
+            # Evaluate the equal-cost layouts on unaided tasks before the
+            # longer backlog of unrelated repairs and generation controls.
+            panel_jobs = list(rule_budget_panel.jobs(order))
+            priority_panels = {
+                rule_budget_panel.marker(arm)
+                for study in (slope, tradeoff)
+                for arm in study.ARMS
+            }
+            for job in panel_jobs:
+                if job.marker in priority_panels:
+                    continue
                 yield job
                 if job.marker == rule_budget_panel.marker(placement.ARMS[-1]):
                     yield center.job()
@@ -311,14 +321,17 @@ def sequence_jobs():
                             yield from rule_product_alone.jobs(calc.ARMS)
                             for arm in (*calc.ARMS, calc.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
+                            for study in (slope, tradeoff):
+                                for arm in (*study.ARMS, study.reset):
+                                    yield rule_anchor_trial.job(arm, "year")
+                            yield from (
+                                trial for trial in panel_jobs
+                                if trial.marker in priority_panels
+                            )
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "year")
                     yield from rule_product_alone.jobs(sites.ARMS)
-                    for arm in (*slope.ARMS, slope.reset):
-                        yield rule_anchor_trial.job(arm, "year")
                     for arm in (*calc.ARMS, calc.reset):
-                        yield rule_anchor_trial.job(arm, "year")
-                    for arm in (*tradeoff.ARMS, tradeoff.reset):
                         yield rule_anchor_trial.job(arm, "year")
                     for role in rule_transfer_stop.EXTRA:
                         yield rule_transfer_stop.job(role, "reserve")
