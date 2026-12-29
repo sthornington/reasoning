@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Training the smaller student on its own correct arithmetic work raised searches from 66 to 77. It lost six readings and one of the teacher’s successful searches. Together the six training variants solved 92 different searches. They recovered none of the 120B teacher’s successes missed by the earlier distributed repair on that panel.
+
+[What changed across all six variants?](INQUIRY.md#did-training-on-calculations-help-the-student-research) · [Which decisions changed?](reports/cognition.md#did-the-training-changes-recover-the-same-teacher-decisions) · [Sorting the transferred weights](ACTIVATIONS.md#can-we-separate-the-transferred-update-by-its-activations)
+
 Cutting eight blocks saved a quarter of the file. All three repairs lost every one of the 48 reasoning pairs solved by the 120B teacher. The most successful repair recovered 40 searches, but only nine coincided with the teacher’s 47 successes.
 
 [Eight-block results](INQUIRY.md#what-survived-the-eight-block-repairs) · [Full comparisons](reports/cognition.md#what-can-the-smaller-files-recover-from-teacher-demonstrations) · [Protecting the intact student](ACTIVATIONS.md#can-we-protect-native-calculations-while-learning-from-the-120b-teacher)
@@ -7436,3 +7440,23 @@ The intact student solved 32 reasoning pairs, including 30 the teacher solved, a
 The search test uses two offline catalogs with a 24-token limit per action. None of the repairs solved any of the intact student's 28 successful searches. On another evidence year, the repairs solved 11, 17 and 21 of 120 searches under both phrasings. They solved zero of 24 supplied readings under both phrasings.
 
 Restoring activations at mapped sites helped next-token prediction more than restoring them at random sites on supplied examples. Training at those same sites kept two more of the teacher’s searches but six fewer of its readings than the random placement, with no advantage on reasoning. This test gives us no reason to prefer the mapped sites for this repair. Our [next transfer experiment](ACTIVATIONS.md#can-we-protect-native-calculations-while-learning-from-the-120b-teacher) keeps all the student’s blocks and tests whether preserving its calculation pathways during training can prevent losses.
+
+### Did training on calculations help the student research?
+
+The [six variants](ACTIVATIONS.md#can-a-smaller-file-perform-the-whole-calculation-on-its-own) used the same four-block reduction, tool lessons and 44 updates. Each deployment has 2,808,437,760 stored parameters including padding, occupies 1,626,073,632 bytes and uses 3,180.15 MiB of server buffers. Inference on the first offline tool panel took 18.49 to 19.46 seconds. Short repeats the earlier distributed fit in smaller batches. Its four-search drop shows why we need the new control.
+
+| Training | Searches /192 | Teacher searches kept /47 | Readings /48 | Teacher readings kept /33 | Other year, both wordings /120 | Teacher searches kept /45 |
+|---|---:|---:|---:|---:|---:|---:|
+| Earlier distributed fit | 70 | 18 | 25 | 20 | 31 | 17 |
+| Short calculation | 66 | 17 | 25 | 19 | 29 | 16 |
+| Step-by-step calculation | 71 | 17 | 22 | 19 | 34 | 15 |
+| Intact arithmetic work | 77 | 16 | 19 | 16 | 38 | 15 |
+| Intact arithmetic and ordering | 65 | 17 | 14 | 12 | 33 | 13 |
+| Both with protection during work | 68 | 17 | 12 | 10 | 35 | 14 |
+| Both with protection during input | 67 | 16 | 15 | 15 | 37 | 14 |
+
+Compared with Short, learning the intact student's arithmetic work [gained 17 searches and lost six](reports/cognition.md#did-the-training-changes-recover-the-same-teacher-decisions). All 17 gains were on cases the direct teacher also missed. Those are real successes under the scoring rules. The same change lost six readings and gained none. On the other year, it gained eleven searches and lost two. One gain and both losses were on cases the teacher solved.
+
+Across the six new files, 49 searches were solved by every file and 92 by at least one. Only 17 of the latter were among the teacher's 47. The earlier distributed fit solved all 17 plus one more. On the other year, the union of the six files contained one teacher success the earlier file missed and missed one it had solved. These are retrospective counts across files. There is no deployed selector.
+
+The 24-token direct teacher is a weak search reference. It solved [188 of 192 when allowed to deliberate](INQUIRY.md#what-happens-with-more-time-to-reason). The present overlap numbers apply only to matched direct actions. The tools use offline evidence snapshots.

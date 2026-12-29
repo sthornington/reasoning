@@ -1,0 +1,69 @@
+"""Refresh the live recovery tables without scanning every unrelated historical run."""
+
+import sys
+import time
+from pathlib import Path
+
+import rule_recover_report as recovery
+
+START = "### Can intact activations rescue a reduced model’s next decision?"
+END = "### Which successes changed with each additional cut or repair?"
+
+
+def recent(folder, now):
+    # Only completed records count. Running decodes can update temporary files
+    # many times before a single new decision is ready to be checked.
+    times = [
+        p.stat().st_mtime_ns
+        for p in folder.rglob("*.json")
+        if "." not in p.stem and p.is_file()
+    ]
+    if times and now - max(times) < 900 * 10**9:
+        return f"{len(times)}-{max(times)}"
+    return ""
+
+
+def replace_section(previous, lines):
+    if not lines or lines[0] != START or END in lines:
+        raise ValueError("Unexpected recovery section")
+    old = previous.splitlines()
+    if old.count(START) != 1 or old.count(END) != 1:
+        raise ValueError("Ambiguous recovery boundaries")
+    i, j = old.index(START), old.index(END)
+    if i >= j:
+        raise ValueError("Reversed boundaries")
+    prior = old[i:j]
+    if any(lines.count(h) != 1 for h in prior if h.startswith("### ")):
+        raise ValueError("Missing or repeated results")
+    if sum(x.startswith("|") for x in prior) > sum(x.startswith("|") for x in lines):
+        raise ValueError("Incomplete recovery tables")
+    return (
+        "".join(previous.splitlines(keepends=True)[:i])
+        + "\n".join(lines).rstrip()
+        + "\n\n"
+        + "".join(previous.splitlines(keepends=True)[j:])
+    )
+
+
+def refresh(root):
+    import inquiry_report
+    from route_revision import report_identifiers
+
+    initial = inquiry_report.versions(root)
+    path = root / "reports" / "cognition.md"
+    previous = path.read_text()
+    with report_identifiers():
+        lines = recovery.report()
+    updated = replace_section(previous, lines)
+    changed = {"cognition": updated} if updated != previous else {}
+    inquiry_report.save_refresh(root, initial, changed)
+    print("Validated recovery tables", len(lines), "lines", flush=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--recent"]:
+        print(recent(recovery.m.ROOT, time.time_ns()))
+    elif not sys.argv[1:]:
+        refresh(Path.cwd())
+    else:
+        raise SystemExit("Unsupported arguments")

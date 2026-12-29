@@ -19444,6 +19444,12 @@ Each placement gets the same 44 updates and 737,280 trainable parameters. Mapped
 | sequence4 | open-mapped | 737,280 | 1,475,296 | 2,808,437,760 | 1,626,071,968 | 12.51% | 0.558 | 3.636 | 0.045 | 0.349 |
 | sequence4 | open-random | 737,280 | 1,475,296 | 2,808,437,760 | 1,626,071,968 | 12.51% | 0.565 | 3.663 | 0.043 | 0.340 |
 | sequence4 | open-spread | 737,280 | 1,476,960 | 2,808,437,760 | 1,626,073,632 | 12.51% | 0.574 | 3.675 | 0.047 | 0.232 |
+| sequence4 | self-short | 737,280 | 1,476,960 | 2,808,437,760 | 1,626,073,632 | 12.51% | 0.560 | 3.675 | 0.037 | 0.224 |
+| sequence4 | self-chain | 737,280 | 1,476,960 | 2,808,437,760 | 1,626,073,632 | 12.51% | 0.559 | 3.614 | 0.039 | 0.206 |
+| sequence4 | self-math | 737,280 | 1,476,960 | 2,808,437,760 | 1,626,073,632 | 12.51% | 0.553 | 3.498 | 0.035 | 0.226 |
+| sequence4 | self-both | 737,280 | 1,476,960 | 2,808,437,760 | 1,626,073,632 | 12.51% | 0.555 | 3.434 | 0.036 | 0.231 |
+| sequence4 | self-best | 737,280 | 1,476,960 | 2,808,437,760 | 1,626,073,632 | 12.51% | 0.550 | 3.432 | 0.037 | 0.224 |
+| sequence4 | self-other | 737,280 | 1,476,960 | 2,808,437,760 | 1,626,073,632 | 12.51% | 0.552 | 3.435 | 0.036 | 0.225 |
 | sequence8 | mapped | 737,280 | 1,475,296 | 2,371,156,992 | 1,393,801,408 | 25.00% | 2.457 | 4.997 | 0.075 | 0.566 |
 | sequence8 | random | 737,280 | 1,475,296 | 2,371,156,992 | 1,393,801,408 | 25.00% | 2.546 | 5.084 | 0.075 | 0.649 |
 | sequence8 | spread | 737,280 | 1,476,960 | 2,371,156,992 | 1,393,803,072 | 25.00% | 2.369 | 4.980 | 0.063 | 0.514 |
@@ -19464,6 +19470,18 @@ The models act independently without interventions. Direct uses the two offline 
 | sequence4 | direct | open-random | All readings | 48 | 36 | 10 | 23 | 14 | 1 | 33 | 22 | 11 | 13 | 1 |
 | sequence4 | direct | open-spread | All searches | 192 | 28 | 0 | 80 | 80 | 0 | 47 | 16 | 31 | 16 | 0 |
 | sequence4 | direct | open-spread | All readings | 48 | 36 | 10 | 22 | 19 | 7 | 33 | 14 | 19 | 11 | 7 |
+| sequence4 | direct | self-short | All searches | 192 | 28 | 0 | 66 | 66 | 0 | 47 | 17 | 30 | 17 | 0 |
+| sequence4 | direct | self-short | All readings | 48 | 36 | 10 | 25 | 20 | 5 | 33 | 19 | 14 | 14 | 5 |
+| sequence4 | direct | self-chain | All searches | 192 | 28 | 0 | 71 | 71 | 0 | 47 | 17 | 30 | 17 | 0 |
+| sequence4 | direct | self-chain | All readings | 48 | 36 | 10 | 22 | 18 | 6 | 33 | 19 | 14 | 15 | 6 |
+| sequence4 | direct | self-math | All searches | 192 | 28 | 0 | 77 | 77 | 0 | 47 | 16 | 31 | 16 | 0 |
+| sequence4 | direct | self-math | All readings | 48 | 36 | 10 | 19 | 17 | 8 | 33 | 16 | 17 | 14 | 8 |
+| sequence4 | direct | self-both | All searches | 192 | 28 | 0 | 65 | 65 | 0 | 47 | 17 | 30 | 17 | 0 |
+| sequence4 | direct | self-both | All readings | 48 | 36 | 10 | 14 | 14 | 10 | 33 | 12 | 21 | 12 | 10 |
+| sequence4 | direct | self-best | All searches | 192 | 28 | 0 | 68 | 68 | 0 | 47 | 17 | 30 | 17 | 0 |
+| sequence4 | direct | self-best | All readings | 48 | 36 | 10 | 12 | 12 | 10 | 33 | 10 | 23 | 10 | 10 |
+| sequence4 | direct | self-other | All searches | 192 | 28 | 0 | 67 | 67 | 0 | 47 | 16 | 31 | 16 | 0 |
+| sequence4 | direct | self-other | All readings | 48 | 36 | 10 | 15 | 13 | 8 | 33 | 15 | 18 | 13 | 8 |
 | sequence4 | year | mapped | Both Search | 120 | 24 | 0 | 31 | 31 | 0 | 45 | 12 | 33 | 12 | 0 |
 | sequence4 | year | mapped | Both Read | 24 | 11 | 5 | 0 | 0 | 5 | 18 | 0 | 18 | 0 | 5 |
 | sequence4 | year | random | Both Search | 120 | 24 | 0 | 30 | 30 | 0 | 45 | 14 | 31 | 14 | 0 |
@@ -19476,6 +19494,18 @@ The models act independently without interventions. Direct uses the two offline 
 | sequence4 | year | open-random | Both Read | 24 | 11 | 5 | 3 | 2 | 4 | 18 | 3 | 15 | 2 | 4 |
 | sequence4 | year | open-spread | Both Search | 120 | 24 | 0 | 34 | 34 | 0 | 45 | 14 | 31 | 14 | 0 |
 | sequence4 | year | open-spread | Both Read | 24 | 11 | 5 | 1 | 1 | 5 | 18 | 1 | 17 | 1 | 5 |
+| sequence4 | year | self-short | Both Search | 120 | 24 | 0 | 29 | 29 | 0 | 45 | 16 | 29 | 16 | 0 |
+| sequence4 | year | self-short | Both Read | 24 | 11 | 5 | 2 | 1 | 4 | 18 | 2 | 16 | 1 | 4 |
+| sequence4 | year | self-chain | Both Search | 120 | 24 | 0 | 34 | 34 | 0 | 45 | 15 | 30 | 15 | 0 |
+| sequence4 | year | self-chain | Both Read | 24 | 11 | 5 | 2 | 1 | 4 | 18 | 2 | 16 | 1 | 4 |
+| sequence4 | year | self-math | Both Search | 120 | 24 | 0 | 38 | 38 | 0 | 45 | 15 | 30 | 15 | 0 |
+| sequence4 | year | self-math | Both Read | 24 | 11 | 5 | 1 | 0 | 4 | 18 | 1 | 17 | 0 | 4 |
+| sequence4 | year | self-both | Both Search | 120 | 24 | 0 | 33 | 33 | 0 | 45 | 13 | 32 | 13 | 0 |
+| sequence4 | year | self-both | Both Read | 24 | 11 | 5 | 0 | 0 | 5 | 18 | 0 | 18 | 0 | 5 |
+| sequence4 | year | self-best | Both Search | 120 | 24 | 0 | 35 | 35 | 0 | 45 | 14 | 31 | 14 | 0 |
+| sequence4 | year | self-best | Both Read | 24 | 11 | 5 | 0 | 0 | 5 | 18 | 0 | 18 | 0 | 5 |
+| sequence4 | year | self-other | Both Search | 120 | 24 | 0 | 37 | 37 | 0 | 45 | 14 | 31 | 14 | 0 |
+| sequence4 | year | self-other | Both Read | 24 | 11 | 5 | 0 | 0 | 5 | 18 | 0 | 18 | 0 | 5 |
 | sequence4 | fresh | mapped | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
 | sequence4 | fresh | mapped | order | 8 | 7 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
 | sequence4 | fresh | mapped | grid | 8 | 8 | 7 | 2 | 0 | 5 | 8 | 2 | 6 | 0 | 5 |
@@ -19530,6 +19560,15 @@ The models act independently without interventions. Direct uses the two offline 
 | sequence4 | fresh | open-spread | rule | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
 | sequence4 | fresh | open-spread | games | 12 | 11 | 0 | 6 | 6 | 0 | 12 | 6 | 6 | 6 | 0 |
 | sequence4 | fresh | open-spread | All pairs | 56 | 32 | 8 | 9 | 4 | 3 | 48 | 9 | 39 | 4 | 3 |
+| sequence4 | fresh | self-short | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4 | fresh | self-short | order | 8 | 7 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence4 | fresh | self-short | grid | 8 | 8 | 7 | 6 | 1 | 2 | 8 | 6 | 2 | 1 | 2 |
+| sequence4 | fresh | self-short | evidence | 8 | 6 | 1 | 3 | 3 | 1 | 8 | 3 | 5 | 3 | 1 |
+| sequence4 | fresh | self-short | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | self-short | riddle | 8 | 1 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | self-short | rule | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| sequence4 | fresh | self-short | games | 12 | 11 | 0 | 2 | 2 | 0 | 12 | 2 | 10 | 2 | 0 |
+| sequence4 | fresh | self-short | All pairs | 56 | 32 | 8 | 10 | 5 | 3 | 48 | 10 | 38 | 5 | 3 |
 | sequence8 | direct | mapped | All searches | 192 | 28 | 0 | 34 | 34 | 0 | 47 | 9 | 38 | 9 | 0 |
 | sequence8 | direct | mapped | All readings | 48 | 36 | 0 | 8 | 8 | 0 | 33 | 4 | 29 | 4 | 0 |
 | sequence8 | direct | random | All searches | 192 | 28 | 0 | 30 | 30 | 0 | 47 | 7 | 40 | 7 | 0 |
@@ -19580,18 +19619,31 @@ Seconds sum inference calls across each workload, excluding loading. Buffers inc
 | sequence4 | open-mapped | direct | 17.40 | 1.41 | 3,180.15 |
 | sequence4 | open-random | direct | 18.24 | 1.41 | 3,180.15 |
 | sequence4 | open-spread | direct | 19.29 | 1.41 | 3,180.15 |
+| sequence4 | self-short | direct | 19.46 | 1.41 | 3,180.15 |
+| sequence4 | self-chain | direct | 18.69 | 1.41 | 3,180.15 |
+| sequence4 | self-math | direct | 18.59 | 1.41 | 3,180.15 |
+| sequence4 | self-both | direct | 18.81 | 1.41 | 3,180.15 |
+| sequence4 | self-best | direct | 19.18 | 1.41 | 3,180.15 |
+| sequence4 | self-other | direct | 18.49 | 1.41 | 3,180.15 |
 | sequence4 | mapped | year | 23.44 | 1.41 | 3,180.15 |
 | sequence4 | random | year | 23.62 | 1.41 | 3,180.15 |
 | sequence4 | spread | year | 25.04 | 1.41 | 3,180.15 |
 | sequence4 | open-mapped | year | 23.81 | 1.41 | 3,180.15 |
 | sequence4 | open-random | year | 24.24 | 1.41 | 3,180.15 |
 | sequence4 | open-spread | year | 24.55 | 1.41 | 3,180.15 |
+| sequence4 | self-short | year | 25.22 | 1.41 | 3,180.15 |
+| sequence4 | self-chain | year | 24.41 | 1.41 | 3,180.15 |
+| sequence4 | self-math | year | 24.48 | 1.41 | 3,180.15 |
+| sequence4 | self-both | year | 24.44 | 1.41 | 3,180.15 |
+| sequence4 | self-best | year | 24.11 | 1.41 | 3,180.15 |
+| sequence4 | self-other | year | 24.55 | 1.41 | 3,180.15 |
 | sequence4 | mapped | fresh | 18.54 | 1.41 | 3,180.15 |
 | sequence4 | random | fresh | 55.56 | 1.41 | 3,180.15 |
 | sequence4 | spread | fresh | 35.72 | 1.41 | 3,180.15 |
 | sequence4 | open-mapped | fresh | 30.01 | 1.41 | 3,180.15 |
 | sequence4 | open-random | fresh | 47.79 | 1.41 | 3,180.15 |
 | sequence4 | open-spread | fresh | 30.49 | 1.41 | 3,180.15 |
+| sequence4 | self-short | fresh | 42.29 | 1.41 | 3,180.15 |
 | sequence8 | mapped | direct | 14.45 | 1.41 | 2,670.64 |
 | sequence8 | random | direct | 13.45 | 1.41 | 2,670.64 |
 | sequence8 | spread | direct | 15.50 | 1.41 | 2,670.64 |
@@ -19613,6 +19665,7 @@ The game diagnostic requires two valid tests before inspecting the order. Spaces
 | sequence4 open-mapped | 5 | 0 | 0 | 0 | 16 | 16 | 0 |
 | sequence4 open-random | 8 | 0 | 0 | 0 | 16 | 16 | 0 |
 | sequence4 open-spread | 12 | 6 | 6 | 6 | 16 | 16 | 0 |
+| sequence4 self-short | 12 | 2 | 2 | 2 | 16 | 16 | 0 |
 | sequence8 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
 | sequence8 mapped | 6 | 0 | 0 | 0 | 16 | 16 | 0 |
 | sequence8 random | 0 | 0 | 0 | 0 | 16 | 16 | 0 |
@@ -19631,6 +19684,7 @@ Each of the 112 unaided questions counts individually. Work limit counts student
 | sequence4 open-mapped | 112 | 22 | 3 | 4,937 | 23 | 5,359 |
 | sequence4 open-random | 111 | 18 | 4 | 5,798 | 32 | 7,581 |
 | sequence4 open-spread | 112 | 33 | 4 | 5,949 | 36 | 6,717 |
+| sequence4 self-short | 112 | 31 | 3 | 4,954 | 36 | 7,891 |
 | sequence8 | 16 | 0 | 111 | 85,173 | 12 | 94,325 |
 | sequence8 mapped | 112 | 14 | 6 | 7,555 | 30 | 7,803 |
 | sequence8 random | 112 | 14 | 3 | 4,891 | 12 | 5,053 |
@@ -19652,6 +19706,18 @@ The first four action counts cover all initial responses. Correct database and C
 | sequence4 | direct | B | open-random | 144 | 105 | 14 | 21 | 4 | 68 | 14 | 48 | 19 |
 | sequence4 | direct | A | open-spread | 96 | 73 | 0 | 23 | 0 | 69 | 0 | 0 | 23 |
 | sequence4 | direct | B | open-spread | 144 | 117 | 7 | 15 | 5 | 68 | 7 | 48 | 15 |
+| sequence4 | direct | A | self-short | 96 | 72 | 0 | 24 | 0 | 70 | 0 | 0 | 24 |
+| sequence4 | direct | B | self-short | 144 | 121 | 2 | 13 | 8 | 65 | 2 | 48 | 13 |
+| sequence4 | direct | A | self-chain | 96 | 72 | 0 | 24 | 0 | 72 | 0 | 0 | 24 |
+| sequence4 | direct | B | self-chain | 144 | 123 | 1 | 12 | 8 | 64 | 1 | 48 | 12 |
+| sequence4 | direct | A | self-math | 96 | 72 | 0 | 24 | 0 | 70 | 0 | 0 | 24 |
+| sequence4 | direct | B | self-math | 144 | 126 | 2 | 8 | 8 | 64 | 2 | 48 | 8 |
+| sequence4 | direct | A | self-both | 96 | 74 | 0 | 22 | 0 | 72 | 0 | 0 | 22 |
+| sequence4 | direct | B | self-both | 144 | 136 | 0 | 0 | 8 | 64 | 0 | 48 | 0 |
+| sequence4 | direct | A | self-best | 96 | 76 | 0 | 20 | 0 | 72 | 0 | 0 | 20 |
+| sequence4 | direct | B | self-best | 144 | 136 | 0 | 0 | 8 | 64 | 0 | 48 | 0 |
+| sequence4 | direct | A | self-other | 96 | 72 | 0 | 24 | 0 | 72 | 0 | 0 | 24 |
+| sequence4 | direct | B | self-other | 144 | 133 | 1 | 2 | 8 | 64 | 1 | 48 | 2 |
 | sequence4 | year | A | mapped | 144 | 144 | 0 | 0 | 0 | 72 | 0 | 48 | 0 |
 | sequence4 | year | B | mapped | 144 | 144 | 0 | 0 | 0 | 72 | 0 | 48 | 0 |
 | sequence4 | year | A | random | 144 | 126 | 2 | 16 | 0 | 72 | 2 | 48 | 16 |
@@ -19664,6 +19730,18 @@ The first four action counts cover all initial responses. Correct database and C
 | sequence4 | year | B | open-random | 144 | 127 | 13 | 4 | 0 | 71 | 13 | 48 | 4 |
 | sequence4 | year | A | open-spread | 144 | 118 | 10 | 16 | 0 | 72 | 10 | 48 | 16 |
 | sequence4 | year | B | open-spread | 144 | 141 | 2 | 1 | 0 | 70 | 2 | 48 | 1 |
+| sequence4 | year | A | self-short | 144 | 124 | 4 | 16 | 0 | 72 | 4 | 48 | 16 |
+| sequence4 | year | B | self-short | 144 | 142 | 0 | 2 | 0 | 72 | 0 | 48 | 2 |
+| sequence4 | year | A | self-chain | 144 | 129 | 0 | 15 | 0 | 72 | 0 | 48 | 15 |
+| sequence4 | year | B | self-chain | 144 | 142 | 0 | 2 | 0 | 72 | 0 | 48 | 2 |
+| sequence4 | year | A | self-math | 144 | 130 | 2 | 12 | 0 | 72 | 2 | 48 | 12 |
+| sequence4 | year | B | self-math | 144 | 143 | 0 | 1 | 0 | 72 | 0 | 48 | 1 |
+| sequence4 | year | A | self-both | 144 | 140 | 0 | 4 | 0 | 72 | 0 | 48 | 4 |
+| sequence4 | year | B | self-both | 144 | 144 | 0 | 0 | 0 | 72 | 0 | 48 | 0 |
+| sequence4 | year | A | self-best | 144 | 143 | 0 | 1 | 0 | 72 | 0 | 48 | 1 |
+| sequence4 | year | B | self-best | 144 | 144 | 0 | 0 | 0 | 72 | 0 | 48 | 0 |
+| sequence4 | year | A | self-other | 144 | 140 | 0 | 4 | 0 | 72 | 0 | 48 | 4 |
+| sequence4 | year | B | self-other | 144 | 144 | 0 | 0 | 0 | 72 | 0 | 48 | 0 |
 | sequence8 | direct | A | mapped | 96 | 70 | 0 | 21 | 5 | 66 | 0 | 0 | 21 |
 | sequence8 | direct | B | mapped | 144 | 84 | 0 | 0 | 60 | 46 | 0 | 48 | 0 |
 | sequence8 | direct | A | random | 96 | 66 | 0 | 24 | 6 | 66 | 0 | 0 | 24 |
@@ -19691,6 +19769,12 @@ These comparisons restrict attention to the teacher’s successful decisions. Ga
 | sequence4 | direct | All searches | random | open-random | 14 | 25 | 15 | 4 | 9 | 0 | 15 | 0.0039 |
 | sequence4 | direct | All searches | intact | open-spread | 10 | 16 | 16 | 10 | 10 | 6 | 8 | 0.4668 |
 | sequence4 | direct | All searches | spread | open-spread | 18 | 16 | 0 | 2 | 0 | 2 | 22 | 0.5000 |
+| sequence4 | direct | All searches | intact | self-short | 10 | 17 | 17 | 10 | 10 | 6 | 8 | 0.3968 |
+| sequence4 | direct | All searches | intact | self-chain | 10 | 17 | 17 | 10 | 10 | 6 | 8 | 0.3968 |
+| sequence4 | direct | All searches | intact | self-math | 10 | 16 | 16 | 10 | 10 | 6 | 8 | 0.4668 |
+| sequence4 | direct | All searches | intact | self-both | 10 | 17 | 17 | 10 | 10 | 6 | 8 | 0.3968 |
+| sequence4 | direct | All searches | intact | self-best | 10 | 17 | 17 | 10 | 10 | 6 | 8 | 0.3968 |
+| sequence4 | direct | All searches | intact | self-other | 10 | 16 | 16 | 10 | 10 | 6 | 8 | 0.4668 |
 | sequence4 | direct | All readings | intact | mapped | 28 | 12 | 1 | 17 | 0 | 12 | 12 | 0.0005 |
 | sequence4 | direct | All readings | random | mapped | 21 | 12 | 2 | 11 | 1 | 8 | 15 | 0.0312 |
 | sequence4 | direct | All readings | intact | random | 28 | 21 | 3 | 10 | 2 | 6 | 16 | 0.1484 |
@@ -19701,6 +19785,12 @@ These comparisons restrict attention to the teacher’s successful decisions. Ga
 | sequence4 | direct | All readings | random | open-random | 21 | 22 | 3 | 2 | 3 | 2 | 19 | 1.0000 |
 | sequence4 | direct | All readings | intact | open-spread | 28 | 14 | 0 | 14 | 0 | 13 | 11 | 0.0002 |
 | sequence4 | direct | All readings | spread | open-spread | 20 | 14 | 2 | 8 | 2 | 7 | 15 | 0.1484 |
+| sequence4 | direct | All readings | intact | self-short | 28 | 19 | 1 | 10 | 1 | 8 | 15 | 0.0312 |
+| sequence4 | direct | All readings | intact | self-chain | 28 | 19 | 1 | 10 | 1 | 8 | 15 | 0.0312 |
+| sequence4 | direct | All readings | intact | self-math | 28 | 16 | 0 | 12 | 0 | 10 | 14 | 0.0020 |
+| sequence4 | direct | All readings | intact | self-both | 28 | 12 | 1 | 17 | 1 | 13 | 10 | 0.0013 |
+| sequence4 | direct | All readings | intact | self-best | 28 | 10 | 0 | 18 | 0 | 14 | 10 | 0.0001 |
+| sequence4 | direct | All readings | intact | self-other | 28 | 15 | 1 | 14 | 1 | 11 | 12 | 0.0049 |
 | sequence4 | year | Both Search | intact | mapped | 15 | 12 | 12 | 15 | 3 | 5 | 4 | 0.5625 |
 | sequence4 | year | Both Search | random | mapped | 14 | 12 | 2 | 4 | 2 | 4 | 6 | 0.6875 |
 | sequence4 | year | Both Search | intact | random | 15 | 14 | 14 | 15 | 5 | 4 | 3 | 1.0000 |
@@ -19711,6 +19801,12 @@ These comparisons restrict attention to the teacher’s successful decisions. Ga
 | sequence4 | year | Both Search | random | open-random | 14 | 20 | 9 | 3 | 6 | 0 | 6 | 0.0312 |
 | sequence4 | year | Both Search | intact | open-spread | 15 | 14 | 14 | 15 | 2 | 3 | 7 | 1.0000 |
 | sequence4 | year | Both Search | spread | open-spread | 17 | 14 | 0 | 3 | 0 | 3 | 9 | 0.2500 |
+| sequence4 | year | Both Search | intact | self-short | 15 | 16 | 16 | 15 | 3 | 3 | 6 | 1.0000 |
+| sequence4 | year | Both Search | intact | self-chain | 15 | 15 | 15 | 15 | 3 | 4 | 5 | 1.0000 |
+| sequence4 | year | Both Search | intact | self-math | 15 | 15 | 15 | 15 | 3 | 3 | 6 | 1.0000 |
+| sequence4 | year | Both Search | intact | self-both | 15 | 13 | 13 | 15 | 2 | 4 | 6 | 0.7812 |
+| sequence4 | year | Both Search | intact | self-best | 15 | 14 | 14 | 15 | 2 | 4 | 6 | 1.0000 |
+| sequence4 | year | Both Search | intact | self-other | 15 | 14 | 14 | 15 | 2 | 3 | 7 | 1.0000 |
 | sequence4 | year | Both Read | intact | mapped | 11 | 0 | 0 | 11 | 0 | 11 | 1 | 0.0010 |
 | sequence4 | year | Both Read | random | mapped | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
 | sequence4 | year | Both Read | intact | random | 11 | 0 | 0 | 11 | 0 | 11 | 1 | 0.0010 |
@@ -19721,6 +19817,12 @@ These comparisons restrict attention to the teacher’s successful decisions. Ga
 | sequence4 | year | Both Read | random | open-random | 0 | 3 | 3 | 0 | 3 | 0 | 9 | 0.2500 |
 | sequence4 | year | Both Read | intact | open-spread | 11 | 1 | 1 | 11 | 0 | 10 | 2 | 0.0020 |
 | sequence4 | year | Both Read | spread | open-spread | 1 | 1 | 1 | 1 | 1 | 1 | 10 | 1.0000 |
+| sequence4 | year | Both Read | intact | self-short | 11 | 2 | 2 | 11 | 0 | 9 | 3 | 0.0039 |
+| sequence4 | year | Both Read | intact | self-chain | 11 | 2 | 2 | 11 | 0 | 9 | 3 | 0.0039 |
+| sequence4 | year | Both Read | intact | self-math | 11 | 1 | 1 | 11 | 0 | 10 | 2 | 0.0020 |
+| sequence4 | year | Both Read | intact | self-both | 11 | 0 | 0 | 11 | 0 | 11 | 1 | 0.0010 |
+| sequence4 | year | Both Read | intact | self-best | 11 | 0 | 0 | 11 | 0 | 11 | 1 | 0.0010 |
+| sequence4 | year | Both Read | intact | self-other | 11 | 0 | 0 | 11 | 0 | 11 | 1 | 0.0010 |
 | sequence8 | direct | All searches | intact | mapped | 10 | 9 | 9 | 10 | 5 | 6 | 13 | 1.0000 |
 | sequence8 | direct | All searches | random | mapped | 7 | 9 | 7 | 5 | 5 | 4 | 15 | 0.8203 |
 | sequence8 | direct | All searches | intact | random | 10 | 7 | 7 | 10 | 6 | 6 | 12 | 0.7070 |
@@ -19753,6 +19855,7 @@ Each arithmetic pair raises just the last withdrawal by one. A decrease of one i
 | open-mapped | 8 | 4 | 0 | 0 | 391 |
 | open-random | 8 | 5 | 0 | 0 | 447 |
 | open-spread | 8 | 7 | 0 | 0 | 430 |
+| self-short | 8 | 7 | 0 | 0 | 462 |
 
 ### Which intermediate balance restores the final answer?
 
@@ -19855,6 +19958,57 @@ This [residual intervention](ACTIVATIONS.md#where-do-missing-blocks-change-the-n
 | Check | 16 | 2053 | 8 | work | 0.0075 | 0.1283 | 0.1071 | 3.6435 | 0.0212 |  |
 | Check | 16 | 2053 | 19 | work | 0.0075 | 0.1283 | 0.0274 | 14.9344 | 0.1009 |  |
 | Check | 16 | 2053 | 25 | work | 0.0075 | 0.1283 | 0.0075 | 11.9220 | 0.1208 | Yes |
+
+### Did the training changes recover the same teacher decisions?
+
+These [four-block comparisons](ACTIVATIONS.md#can-a-smaller-file-perform-the-whole-calculation-on-its-own) use identical deployed sizes. Short repeats Spread with smaller batches. Chain expands the subtraction steps. Math and Both use the intact student's verified work on arithmetic alone or with ordering. Best and Other add a residual penalty to Both on different positions. Gained and Lost are paired changes against the listed reference. Teacher gains and losses restrict the same comparison to teacher successes.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | self-short | spread | All searches | 192 | 70 | 66 | 3 | 7 | 47 | 17 | 30 | 0 | 1 |
+| direct | self-short | spread | All readings | 48 | 25 | 25 | 2 | 2 | 33 | 19 | 14 | 1 | 2 |
+| direct | self-chain | self-short | All searches | 192 | 66 | 71 | 14 | 9 | 47 | 17 | 30 | 0 | 0 |
+| direct | self-chain | self-short | All readings | 48 | 25 | 22 | 2 | 5 | 33 | 19 | 14 | 2 | 2 |
+| direct | self-math | self-short | All searches | 192 | 66 | 77 | 17 | 6 | 47 | 16 | 31 | 0 | 1 |
+| direct | self-math | self-short | All readings | 48 | 25 | 19 | 0 | 6 | 33 | 16 | 17 | 0 | 3 |
+| direct | self-both | self-math | All searches | 192 | 77 | 65 | 6 | 18 | 47 | 17 | 30 | 1 | 0 |
+| direct | self-both | self-math | All readings | 48 | 19 | 14 | 2 | 7 | 33 | 12 | 21 | 1 | 5 |
+| direct | self-best | self-both | All searches | 192 | 65 | 68 | 5 | 2 | 47 | 17 | 30 | 0 | 0 |
+| direct | self-best | self-both | All readings | 48 | 14 | 12 | 0 | 2 | 33 | 10 | 23 | 0 | 2 |
+| direct | self-other | self-both | All searches | 192 | 65 | 67 | 7 | 5 | 47 | 16 | 31 | 0 | 1 |
+| direct | self-other | self-both | All readings | 48 | 14 | 15 | 3 | 2 | 33 | 15 | 18 | 3 | 0 |
+| direct | self-best | self-other | All searches | 192 | 67 | 68 | 6 | 5 | 47 | 17 | 30 | 1 | 0 |
+| direct | self-best | self-other | All readings | 48 | 15 | 12 | 2 | 5 | 33 | 10 | 23 | 0 | 5 |
+| year | self-short | spread | Both Search | 120 | 31 | 29 | 0 | 2 | 45 | 16 | 29 | 0 | 1 |
+| year | self-short | spread | Both Read | 24 | 1 | 2 | 1 | 0 | 18 | 2 | 16 | 1 | 0 |
+| year | self-short | spread | Both Paired search | 60 | 3 | 3 | 0 | 0 | 14 | 3 | 11 | 0 | 0 |
+| year | self-chain | self-short | Both Search | 120 | 29 | 34 | 7 | 2 | 45 | 15 | 30 | 0 | 1 |
+| year | self-chain | self-short | Both Read | 24 | 2 | 2 | 0 | 0 | 18 | 2 | 16 | 0 | 0 |
+| year | self-chain | self-short | Both Paired search | 60 | 3 | 2 | 0 | 1 | 14 | 2 | 12 | 0 | 1 |
+| year | self-math | self-short | Both Search | 120 | 29 | 38 | 11 | 2 | 45 | 15 | 30 | 1 | 2 |
+| year | self-math | self-short | Both Read | 24 | 2 | 1 | 0 | 1 | 18 | 1 | 17 | 0 | 1 |
+| year | self-math | self-short | Both Paired search | 60 | 3 | 5 | 4 | 2 | 14 | 1 | 13 | 0 | 2 |
+| year | self-both | self-math | Both Search | 120 | 38 | 33 | 2 | 7 | 45 | 13 | 32 | 0 | 2 |
+| year | self-both | self-math | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 1 |
+| year | self-both | self-math | Both Paired search | 60 | 5 | 1 | 0 | 4 | 14 | 0 | 14 | 0 | 1 |
+| year | self-best | self-both | Both Search | 120 | 33 | 35 | 3 | 1 | 45 | 14 | 31 | 1 | 0 |
+| year | self-best | self-both | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | self-best | self-both | Both Paired search | 60 | 1 | 2 | 2 | 1 | 14 | 1 | 13 | 1 | 0 |
+| year | self-other | self-both | Both Search | 120 | 33 | 37 | 5 | 1 | 45 | 14 | 31 | 1 | 0 |
+| year | self-other | self-both | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | self-other | self-both | Both Paired search | 60 | 1 | 4 | 3 | 0 | 14 | 1 | 13 | 1 | 0 |
+| year | self-best | self-other | Both Search | 120 | 37 | 35 | 3 | 5 | 45 | 14 | 31 | 1 | 1 |
+| year | self-best | self-other | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | self-best | self-other | Both Paired search | 60 | 4 | 2 | 2 | 4 | 14 | 1 | 13 | 1 | 1 |
+| fresh | self-short | spread | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| fresh | self-short | spread | order | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| fresh | self-short | spread | grid | 8 | 7 | 6 | 0 | 1 | 8 | 6 | 2 | 0 | 1 |
+| fresh | self-short | spread | evidence | 8 | 4 | 3 | 0 | 1 | 8 | 3 | 5 | 0 | 1 |
+| fresh | self-short | spread | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | self-short | spread | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | self-short | spread | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| fresh | self-short | spread | games | 12 | 1 | 2 | 1 | 0 | 12 | 2 | 10 | 1 | 0 |
+| fresh | self-short | spread | All pairs | 56 | 11 | 10 | 1 | 2 | 48 | 10 | 38 | 1 | 2 |
 
 ### Which successes changed with each additional cut or repair?
 

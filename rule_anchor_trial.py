@@ -4,6 +4,7 @@ import math
 import sys
 
 import rule_anchor as anchor
+import rule_rank_sort as rank
 import rule_recover_holdout as holdout
 import rule_recover_trial as prior
 from binding_portable import checksum
@@ -13,18 +14,24 @@ from width_study import read
 
 t, live, c, year = prior.t, prior.live, prior.c, prior.year
 RESET = "restored"
+RANK_RESET = "rank-restored"
 ARMS = anchor.ARMS
 PANELS = (*prior.PANELS, "locked")
 
 
+def family(arm):
+    if arm in (*ARMS, RESET):
+        return anchor, RESET
+    if arm in (*rank.ARMS, RANK_RESET):
+        return rank, RANK_RESET
+    raise ValueError("Unknown edit")
+
+
 def marker(arm, panel):
-    if (
-        arm not in (*ARMS, RESET)
-        or panel not in PANELS
-        or (panel == "locked" and arm == RESET)
-    ):
+    experiment, reset = family(arm)
+    if panel not in PANELS or (panel == "locked" and arm == reset):
         raise ValueError("Unregistered trial")
-    return anchor.ROOT / (arm + "-" + panel + ".json")
+    return experiment.ROOT / (arm + "-" + panel + ".json")
 
 
 def reference(panel):
@@ -38,14 +45,17 @@ def reference(panel):
 def job(arm, panel):
     from campaign import Work
 
-    deps = [anchor.DONE, reference(panel)]
+    experiment, reset = family(arm)
+    deps = [experiment.DONE, reference(panel)]
+    if experiment == rank:
+        deps.append(marker("plain", panel))
     if panel in live.PANELS:
-        if arm == RESET:
-            deps.extend(marker(key, panel) for key in ARMS)
+        if arm == reset:
+            deps.extend(marker(key, panel) for key in experiment.ARMS)
     elif panel == "fresh":
-        deps.extend(marker(RESET, task) for task in live.PANELS)
-        if arm != RESET:
-            deps.append(marker(RESET, panel))
+        deps.extend(marker(reset, task) for task in live.PANELS)
+        if arm != reset:
+            deps.append(marker(reset, panel))
     else:
         deps.extend(
             [marker(arm, "fresh"), holdout.marker(holdout.TEACHER), holdout.INPUTS]
@@ -58,18 +68,23 @@ def job(arm, panel):
     )
 
 
-def jobs():
-    yield anchor.job()
-    for arm in (*ARMS, RESET):
+def deployments(study, reset):
+    for arm in (*study.ARMS, reset):
         for panel in live.PANELS:
             yield job(arm, panel)
-    for arm in (RESET, *ARMS):
+    for arm in (reset, *study.ARMS):
         yield job(arm, "fresh")
+
+
+def jobs():
+    yield anchor.job()
+    yield from deployments(anchor, RESET)
 
 
 def config(arm, panel):
     marker(arm, panel)
-    records = anchor.checked()
+    experiment, reset = family(arm)
+    records = experiment.checked()
     prev = read(reference(panel))
     if panel == "locked":
         holdout.checked(holdout.INTACT)
@@ -92,7 +107,7 @@ def config(arm, panel):
         "control_record": digest(prev),
         "runtime": c.m.runtime.checked(),
     }
-    if arm != RESET:
+    if arm != reset:
         cfg["adapter"] = records[arm]["sha256"]
     elif panel in live.PANELS:
         cfg.update(adapter=None, method="intact-restored")
@@ -129,7 +144,8 @@ def run(arm, panel):
     dest = marker(arm, panel)
     tmp = dest.with_suffix(".pending.json")
     model = anchor.m.layer_trial.file_info(anchor.MODEL)[0]
-    edit = None if arm == RESET else anchor.path(arm)
+    experiment, reset = family(arm)
+    edit = None if arm == reset else experiment.path(arm)
     if checksum(model) != cfg["model"]:
         raise ValueError("Changed base")
     if panel in live.PANELS:
@@ -139,7 +155,7 @@ def run(arm, panel):
         write(tmp, {"config": cfg, "data": data, "digest": digest(data)})
     else:
         for key in live.PANELS:
-            checked(RESET, key)
+            checked(reset, key)
         inputs = holdout if panel == "locked" else c.fresh
         tokens = inputs.validate(read(inputs.INPUTS))
         c.live.run_plan(

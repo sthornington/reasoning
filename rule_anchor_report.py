@@ -101,17 +101,72 @@ def table(rows):
     ]
 
 
-def behavior():
+def sorting():
+    rank = trial.rank
+    if not rank.DONE.exists():
+        return []
+    files = rank.checked()
+    _, parent = anchor.m.layer_trial.file_info(anchor.MODEL)
+    data = read(rank.DONE)["data"]
+    adds = files["sorted"]["bytes"]
+    worst = max(rec["error"] for rec in data["sites"])
+    rows = []
+    for record in data["sites"]:
+        for method in rank.ARMS:
+            rows.append(
+                row(
+                    record["site"],
+                    method,
+                    f"{record['share'][method]:.5f}",
+                    *(f"{record[part][method]:+.5f}" for part in ("fit", "check")),
+                )
+            )
+    trials = []
+    for method in rank.PROBES:
+        for skill in rank.SKILLS:
+            n, flips, base, loss = data["tests"][method][skill]
+            trials.append(
+                row(
+                    method,
+                    skill,
+                    n,
+                    flips,
+                    f"{100 * flips / n:.2f}%",
+                    f"{base:.5f}",
+                    f"{loss:.5f}",
+                )
+            )
+    return [
+        "### Do the same weight directions separate transfer from native skills?",
+        "",
+        f"The [sorting experiment](ACTIVATIONS.md#can-we-separate-the-transferred-update-by-its-activations) retains two of four output directions per site in Plain. Each adapter adds {rank.PARAMETERS:,} parameters and {adds:,} bytes. Each whole deployment has {parent['parameters'] + rank.PARAMETERS:,} stored parameters and occupies {parent['bytes'] + adds:,} bytes. Only the adapter shrank. The maximum relative error when reconstructing the update from the two complementary halves was {worst:.2g}.",
+        "",
+        "Share measures the fraction of the original squared weight change. Fit and Check measure the fraction of the original output energy retained on tool and puzzle examples minus the fraction retained on arithmetic and ordering. These contrasts use the activations with Plain attached throughout. Each split contains 36 tool and puzzle examples and four native calculations. Matched controls the weight change at each site. Magnitude keeps the largest singular directions.",
+        "",
+        "| Block | Method | Share | Fit | Check |",
+        "|---:|---|---:|---:|---:|",
+        *rows,
+        "",
+        "Here the edit runs through the model on the check examples. Prompt and Response substitute Sorted for Plain only before the work begins or only at positions predicting the response. Changed counts differences in leading predictions from the intact student, using the same supplied token histories. Loss is in nats per response token.",
+        "",
+        "| Method | Skill | Positions | Changed | Fraction | Intact loss | Edited loss |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *trials,
+        "",
+    ]
+
+
+def behavior(study=anchor, reset=trial.RESET):
     rows, resources = [], []
     for panel in trial.PANELS:
-        done = [a for a in trial.ARMS if trial.marker(a, panel).exists()]
+        done = [a for a in study.ARMS if trial.marker(a, panel).exists()]
         if not done:
             continue
         convert, goal, labels = headings(panel)
         if panel == "locked":
             raw = holdout.checked(holdout.INTACT)[0]
         elif panel == "fresh":
-            raw = trial.checked(trial.RESET, panel)[0]
+            raw = trial.checked(reset, panel)[0]
         else:
             files = read(trial.t.isolate.DONE)["files"]
             raw = (
@@ -119,22 +174,26 @@ def behavior():
                 if panel == "direct"
                 else trial.year.checked("repeat", files)
             )
-            if trial.marker(trial.RESET, panel).exists():
-                trial.checked(trial.RESET, panel)
+            if trial.marker(reset, panel).exists():
+                trial.checked(reset, panel)
         scores = {"intact": convert(raw)}
+        if study == trial.rank:
+            scores["plain"] = convert(trial.checked("plain", panel)[0])
         for method in done:
             result, (seconds, buffers) = trial.checked(method, panel)
             scores[method] = convert(result)
             resources.append(
                 row(panel, method, f"{seconds:.2f}", f"{sum(buffers.values()):,.2f}")
             )
-            for control in ("intact", "plain"):
-                if (
-                    control == method
-                    or (control != "intact" and method != "during")
-                    or control not in scores
-                ):
-                    continue
+        for method in done:
+            controls = ["intact"]
+            if study == trial.rank:
+                controls.append("plain")
+                if method == "sorted":
+                    controls.extend(k for k in done if k != method)
+            elif method == "during":
+                controls.extend(k for k in ("plain", "shuffled") if k in scores)
+            for control in controls:
                 rows.extend(
                     contrasts(
                         panel,
@@ -146,22 +205,12 @@ def behavior():
                         labels,
                     )
                 )
-        if "during" in done and "shuffled" in done:
-            rows.extend(
-                contrasts(
-                    panel,
-                    "during",
-                    "shuffled",
-                    goal,
-                    scores["shuffled"],
-                    scores["during"],
-                    labels,
-                )
-            )
     if not rows:
         return []
     return [
-        "### Did native protection survive independent generation?",
+        "### Did native protection survive independent generation?"
+        if study == anchor
+        else "### Did sorting preserve decisions with half the adapter?",
         "",
         "The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.",
         "",
@@ -224,4 +273,10 @@ def curricula():
 
 
 def report():
-    return curricula() + study() + behavior()
+    return (
+        curricula()
+        + study()
+        + behavior()
+        + sorting()
+        + behavior(trial.rank, trial.RANK_RESET)
+    )
