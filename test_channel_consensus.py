@@ -12,6 +12,18 @@ import channel_consensus as m
 
 
 class Consensus(unittest.TestCase):
+    def test_change_is_lower_error_on_the_same_layer_or_premise(self):
+        doc = {"local": [[5, 2, 7, 20]] * 26, "losses": list(range(32))}
+        a, b = m.changes(doc, [8] * 32)
+        self.assertEqual(a, [3] * 26)
+        self.assertEqual(b, list(range(8, -24, -1)))
+        self.assertRaises(ValueError, m.changes, doc, [1] * 31)
+
+    def test_swap_cost_uses_unedited_error_and_counts_strict_wins(self):
+        layers = [[250000, 10, 13, 1], [750000, 10, 9, 2], [0, 8, 8, 2]]
+        self.assertEqual(m.swap_effect(layers), ["+2.00", 1])
+        self.assertRaises(ValueError, m.swap_effect, [[0, 10, 11, 2]])
+
     def test_keep_common_part_only_match_energy_and_rotate_within_row(self):
         a = 1 + torch.tensor(
             [[0.1, 0.5, 0.4, -0.3], [0.0, 0.2, -0.2, -0.1], [0.3, 0.0, -0.5, 0.0]]

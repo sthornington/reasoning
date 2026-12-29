@@ -17212,6 +17212,81 @@ Compare the scale-preserving layout with each reference within each width. Lower
 | Random blocks | Including deletion | 26 | 12 | 6 | 6 | 2 | 0 |
 | Random blocks | Final response | 32 | 4 | 6 | 10 | 12 | 0 |
 
+### Does agreement across tasks protect a sorted model?
+
+The [two calibration fits](ACTIVATIONS.md#can-agreement-across-tasks-repair-a-sorted-file) use separate reasoning and tool prompts. The agreed change keeps only the smaller movement in a common direction. The mean has the same change norm per output row before rounding. The rotation keeps the same changes but moves them to different groups. Changes count two-byte scale fields that differ after reload. All other bytes stay fixed.
+
+Before and After give relative output error at the original layer inputs on 32 separate premise pairs. Swapped moves the correction to the opposite premise. Swap cost gives the increase in squared error in parts per million of the unedited squared error. Own wins counts layers where the original correction beat the swapped one. Improved counts layers with lower error than before. Final measures the response to the change in premise through the full compressed model.
+
+| File | Parameters | Bytes | Changes | Before | After | Swapped | Swap cost ppm | Own wins /26 | Improved /26 | Final |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Agreed scales 2.69B | 2,692,905,984 | 1,572,387,744 | 989,945 | 0.28192 | 0.27717 | 0.27717 | +0.87 | 25 | 11 | 1.35521 |
+| Norm-matched mean 2.69B | 2,692,905,984 | 1,572,387,744 | 1,907,205 | 0.28192 | 0.27666 | 0.27666 | +1.08 | 25 | 14 | 1.36467 |
+| Rotated scales 2.69B | 2,692,905,984 | 1,572,387,744 | 989,931 | 0.28192 | 0.28657 | 0.28657 | +0.81 | 18 | 1 | 1.37276 |
+| Agreed scales 2.39B | 2,386,197,504 | 1,413,442,464 | 792,943 | 0.38147 | 0.37016 | 0.37016 | +1.07 | 25 | 17 | 1.35681 |
+| Norm-matched mean 2.39B | 2,386,197,504 | 1,413,442,464 | 1,511,608 | 0.38147 | 0.36914 | 0.36914 | +1.02 | 25 | 21 | 1.36755 |
+| Rotated scales 2.39B | 2,386,197,504 | 1,413,442,464 | 792,922 | 0.38147 | 0.38534 | 0.38534 | +0.53 | 22 | 2 | 1.33008 |
+
+Positive reductions mean lower final response error. Paired intervals resample within task. These are activation checks. See the independent reasoning and tool tables for complete decisions.
+
+| File | Reference | Lower /32 | Reduction | 95% interval |
+|---|---|---:|---:|---:|
+| Agreed scales 2.69B | Preserve scales 2.69B | 22 | +3.42% | +1.50% to +5.54% |
+| Agreed scales 2.69B | Unfitted 2.69B | 16 | +0.68% | -0.71% to +2.10% |
+| Agreed scales 2.69B | Norm-matched mean 2.69B | 17 | +0.69% | -0.79% to +2.29% |
+| Agreed scales 2.69B | Rotated scales 2.69B | 15 | +1.28% | -0.86% to +3.24% |
+| Agreed scales 2.39B | Preserve scales 2.39B | 20 | +1.26% | -0.27% to +2.77% |
+| Agreed scales 2.39B | Uniform individual | 15 | +2.23% | -0.26% to +4.82% |
+| Agreed scales 2.39B | Norm-matched mean 2.39B | 19 | +0.79% | -0.43% to +1.96% |
+| Agreed scales 2.39B | Rotated scales 2.39B | 12 | -2.01% | -3.43% to -0.66% |
+
+The original-order comparison includes both sorting and repair. To isolate just the repair, compare each method with the sorted baseline at its own width on the same layers and premise pairs. The two split columns count changes of opposite sign, labeled by the width that improved. Both files share a parent and calibration set.
+
+| Change | Error | Lower at both | Higher at both | Lower at 2.69B only | Lower at 2.39B only | Ties |
+|---|---|---:|---:|---:|---:|---:|
+| Agreed | Local /26 | 9 | 7 | 2 | 8 | 0 |
+| Agreed | Final /32 | 14 | 4 | 8 | 6 | 0 |
+| Matched mean | Local /26 | 13 | 4 | 1 | 8 | 0 |
+| Matched mean | Final /32 | 11 | 8 | 9 | 4 | 0 |
+| Rotated | Local /26 | 1 | 24 | 0 | 1 | 0 |
+| Rotated | Final /32 | 16 | 2 | 5 | 9 | 0 |
+
+At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 opposite-direction pairs and 33 of 48 readings. Retained and missed counts use those exact decisions across both catalogs. Time sums both batches without loading. Memory reports the larger buffer allocation.
+
+| File | Search | Retained | Missed | Pairs retained | Reading | Retained | Missed | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.69B | 11 | 10 | 37 | 3 | 28 | 26 | 7 | 8.4 | 3,407.9 |
+| Agreed scales 2.69B | 6 | 6 | 41 | 0 | 31 | 29 | 4 | 8.0 | 3,407.9 |
+| Norm-matched mean 2.69B | 7 | 6 | 41 | 0 | 30 | 28 | 5 | 8.3 | 3,407.9 |
+| Rotated scales 2.69B | 6 | 6 | 41 | 0 | 29 | 27 | 6 | 8.4 | 3,407.9 |
+
+| Candidate | Reference | Test | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| Agreed scales 2.69B | Preserve scales 2.69B | Search | 6 | 0 | 4 | 37 |
+| Agreed scales 2.69B | Preserve scales 2.69B | Reading | 26 | 3 | 0 | 4 |
+| Agreed scales 2.69B | Norm-matched mean 2.69B | Search | 6 | 0 | 0 | 41 |
+| Agreed scales 2.69B | Norm-matched mean 2.69B | Reading | 28 | 1 | 0 | 4 |
+| Agreed scales 2.69B | Rotated scales 2.69B | Search | 5 | 1 | 1 | 40 |
+| Agreed scales 2.69B | Rotated scales 2.69B | Reading | 27 | 2 | 0 | 4 |
+
+At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 opposite-direction pairs and 33 of 48 readings. Retained and missed counts use those exact decisions across both catalogs. Time sums both batches without loading. Memory reports the larger buffer allocation.
+
+| File | Search | Retained | Missed | Pairs retained | Reading | Retained | Missed | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.39B | 0 | 0 | 47 | 0 | 29 | 27 | 6 | 7.2 | 3,251.2 |
+| Agreed scales 2.39B | 0 | 0 | 47 | 0 | 26 | 24 | 9 | 7.3 | 3,251.2 |
+| Norm-matched mean 2.39B | 0 | 0 | 47 | 0 | 31 | 29 | 4 | 7.3 | 3,251.2 |
+| Rotated scales 2.39B | 0 | 0 | 47 | 0 | 22 | 21 | 12 | 7.4 | 3,251.2 |
+
+| Candidate | Reference | Test | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| Agreed scales 2.39B | Preserve scales 2.39B | Search | 0 | 0 | 0 | 47 |
+| Agreed scales 2.39B | Preserve scales 2.39B | Reading | 24 | 0 | 3 | 6 |
+| Agreed scales 2.39B | Norm-matched mean 2.39B | Search | 0 | 0 | 0 | 47 |
+| Agreed scales 2.39B | Norm-matched mean 2.39B | Reading | 24 | 0 | 5 | 4 |
+| Agreed scales 2.39B | Rotated scales 2.39B | Search | 0 | 0 | 0 | 47 |
+| Agreed scales 2.39B | Rotated scales 2.39B | Reading | 21 | 3 | 0 | 9 |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.

@@ -342,16 +342,40 @@ def run(n):
     checked(n)
 
 
+def swap_effect(layers):
+    """Report small paired effects relative to the unedited squared error."""
+    before, own, other, _ = map(sum, zip(*layers, strict=True))
+    if before <= 0 or not all(math.isfinite(x) for x in (before, own, other)):
+        raise ValueError("Missing error reference")
+    return [
+        f"{1e6 * (other - own) / before:+.2f}",
+        sum(v[1] < v[2] for v in layers),
+    ]
+
+
+def changes(doc, before):
+    local = [v[0] - v[1] for v in doc["local"]]
+    final = [x - y for x, y in zip(before, doc["losses"], strict=True)]
+    if len(local) != m.COUNT or len(final) != 32:
+        raise ValueError("Incomplete layer or premise comparison")
+    return local, final
+
+
 def report():
     import capacity_report as c
     import slot_report
 
     rows, compare, tools = [], [], []
+    studies, repeated = {}, []
     for n in slots.SIZES:
         if not done(n).exists():
             continue
         files = checked(n)["files"]
         _, _, base, energy = config(n)
+        studies[n] = (
+            energy,
+            {k: changes(files[key(n, k)], base["losses"]) for k in METHODS},
+        )
         target = key(n, "agree")
         for mode in c.c.TOOLS:
             tools.extend(
@@ -368,31 +392,60 @@ def report():
                     f"{math.sqrt(old / full):.5f}",
                     f"{math.sqrt(new / full):.5f}",
                     f"{math.sqrt(swapped / full):.5f}",
+                    *swap_effect(doc["local"]),
                     sum(v[1] < v[0] for v in doc["local"]),
                     f"{math.sqrt(sum(doc['losses']) / sum(energy)):.5f}",
                 )
             )
-        for k, control in {slots.key(n, "anchor"): base, **files}.items():
+        unsorted = slots.SIZES[n]
+        controls = {
+            slots.key(n, "anchor"): base,
+            unsorted: slots.checked(n)["files"][unsorted],
+            **files,
+        }
+        for k, control in controls.items():
             if k == target:
                 continue
             compare.append(
                 row(
                     m.ALL[target],
-                    m.ALL[k],
+                    c.LABELS[k],
                     *c.compare_errors(files[target]["losses"], control["losses"]),
                 )
             )
     if not rows:
         return []
+    if set(studies) == {19, 24}:
+        if studies[24][0] != studies[19][0]:
+            raise ValueError("Changed reference between widths")
+        repeated = [
+            "The original-order comparison includes both sorting and repair. To isolate just the repair, compare each method with the sorted baseline at its own width on the same layers and premise pairs. The two split columns count changes of opposite sign, labeled by the width that improved. Both files share a parent and calibration set.",
+            "",
+            "| Change | Error | Lower at both | Higher at both | Lower at 2.69B only | Lower at 2.39B only | Ties |",
+            "|---|---|---:|---:|---:|---:|---:|",
+            *(
+                row(title, field, *slot_report.repeat_counts(a, b))
+                for method, title in zip(
+                    METHODS, ("Agreed", "Matched mean", "Rotated"), strict=True
+                )
+                for field, a, b in zip(
+                    ("Local /26", "Final /32"),
+                    studies[24][1][method],
+                    studies[19][1][method],
+                    strict=True,
+                )
+            ),
+            "",
+        ]
     return [
         "### Does agreement across tasks protect a sorted model?",
         "",
         "The [two calibration fits](ACTIVATIONS.md#can-agreement-across-tasks-repair-a-sorted-file) use separate reasoning and tool prompts. The agreed change keeps only the smaller movement in a common direction. The mean has the same change norm per output row before rounding. The rotation keeps the same changes but moves them to different groups. Changes count two-byte scale fields that differ after reload. All other bytes stay fixed.",
         "",
-        "Before and After give relative output error at the original layer inputs on 32 separate premise pairs. Swapped moves the correction to the opposite premise. Improved counts layers with lower error than before. Final measures the response to the change in premise through the full compressed model.",
+        "Before and After give relative output error at the original layer inputs on 32 separate premise pairs. Swapped moves the correction to the opposite premise. Swap cost gives the increase in squared error in parts per million of the unedited squared error. Own wins counts layers where the original correction beat the swapped one. Improved counts layers with lower error than before. Final measures the response to the change in premise through the full compressed model.",
         "",
-        "| File | Parameters | Bytes | Changes | Before | After | Swapped | Improved /26 | Final |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| File | Parameters | Bytes | Changes | Before | After | Swapped | Swap cost ppm | Own wins /26 | Improved /26 | Final |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
         "Positive reductions mean lower final response error. Paired intervals resample within task. These are activation checks. See the independent reasoning and tool tables for complete decisions.",
@@ -401,6 +454,7 @@ def report():
         "|---|---|---:|---:|---:|",
         *compare,
         "",
+        *repeated,
         *tools,
     ]
 

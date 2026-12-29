@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+A scale repair gained three teacher-solved readings at 2.69B and lost three at 2.39B. The larger file also lost four teacher-solved searches. Neither repair meets the conservation goal. At 2.39B the control with the lowest final activation error retained the fewest correct readings.
+
+The [scale repair study](INQUIRY.md#did-the-scale-repair-save-the-same-teacher-decisions) compared three choices of weights while matching the size of the scale change in each output row before rounding. All three edits lost searches at 2.69B. The 2.39B files started and ended with no successful searches at the short limit.
+
 Sorting reduced packing error by 27.4% at 2.69B and 16.6% at 2.39B. Including the damage from removing channels, the gains shrank to 1.7% and 0.4%. The 2.69B file completed 11 of 192 searches, down from 15. All four 2.39B files completed zero searches at the same 24-token limit.
 
 The [comparison across widths](INQUIRY.md#did-the-sorting-result-repeat-at-239b) found a consistent improvement in how accurately the files store the remaining weights. The final hidden activations tracked the original model more closely on only three of the same 32 premise pairs at both widths. Reasoning tests on the sorted 2.69B model gave an inconclusive change. It retained 22 of 48 teacher reasoning pairs, up from 21.
@@ -597,6 +601,40 @@ In the sorted 2.39B file, removing channels accounted for 96.88% of combined squ
 All four 2.39B files completed zero of 192 searches at 24 tokens per turn. The 120B teacher completed 47. With the evidence supplied, the sorted file retained 27 of the teacher’s 33 correct readings. It kept all 24 teacher successes of the original order and added three. The random block control retained 28. This result gives no reason to prefer the sorting rule for reading.
 
 Each 2.39B file used 3,251.2 MiB in reported server buffers. The combined search and reading batches took 7.2 to 7.3 seconds per file, excluding loading. The 2.69B files used 3,407.9 MiB. These are local GB10 measurements. Peak memory and timing on a Mac remain open.
+
+### Did the scale repair save the same teacher decisions?
+
+**The repair kept all 26 teacher-solved readings that the sorted 2.69B model got right and added three. It also lost four of that model’s ten successful teacher searches and gained none.** These were independent runs of verified files at 24 tokens per turn. The 120B teacher completed 47 of 192 searches and 33 of 48 supplied readings at the same limit.
+
+We fitted the missing signal twice, once on 64 reasoning prompts and once on 72 tool prompts. When the fits agreed on which direction to adjust a scale, we used the smaller change. We edited 989,945 two-byte scales across 26 layers. For controls we used a mean correction with the same change norm per output row and a rotation that moved each agreed correction to another block. No other bytes changed. Each file contains 2,692,905,984 parameters in 1,572,387,744 bytes.
+
+| File | Local error | Final error | Searches /192 | Teacher searches /47 | Reading /48 | Teacher readings /33 |
+|---|---:|---:|---:|---:|---:|---:|
+| Sorted baseline | 0.28192 | 1.40322 | 11 | 10 | 28 | 26 |
+| Agreed changes | 0.27717 | 1.35521 | 6 | 6 | 31 | 29 |
+| Matched mean | 0.27666 | 1.36467 | 7 | 6 | 30 | 28 |
+| Rotated | 0.28657 | 1.37276 | 6 | 6 | 29 | 27 |
+
+The [activation check](reports/cognition.md#does-agreement-across-tasks-protect-a-sorted-model) measured projected output error at fixed inputs, then the change in final hidden activations when a premise changed. The agreed edit reduced final error on 22 of 32 pairs versus the sorted file. The reduction was 3.42% with a paired 95% interval from 1.50% to 5.54%. Against the matched mean and rotation the reductions were 0.69% and 1.28%. Both intervals included zero. The mean achieved lower local error than the agreed edit.
+
+Sorting itself had increased final error. Starting the comparison before sorting, the combined change reduced final error on 16 of 32 pairs and increased it on the other sixteen. The overall reduction of 0.68% had an interval from −0.71% to +2.10%. Most of the apparent 3.42% improvement reversed the earlier damage.
+
+Exchanging the correction with the opposite premise increased local squared error in 25 of 26 layers. The total effect was tiny, just 0.87 parts per million of the unedited squared error. This comparison gives little evidence that the local repair depends on the changed premise. The files used 3,407.9 MiB of reported buffers, and the tool and reading batches took between 8.0 and 8.4 seconds excluding loading. The longer reasoning and game evaluations are pending.
+
+### Did the same repair help at 2.39B?
+
+**The reading gain reversed.** At 24 tokens per turn, the agreed edit kept 24 of the sorted file’s 27 correct teacher readings, lost three and gained none. The 120B teacher solved 33. All four files completed zero of 192 searches. Each uses 2,386,197,504 parameters, 1,413,442,464 bytes and 3,251.2 MiB of reported buffers. The tool and reading batches took 7.2 to 7.4 seconds excluding loading.
+
+| File | Local error | Final error | Readings /48 | Teacher readings /33 |
+|---|---:|---:|---:|---:|
+| Sorted baseline | 0.38147 | 1.37408 | 29 | 27 |
+| Agreed changes | 0.37016 | 1.35681 | 26 | 24 |
+| Matched mean | 0.36914 | 1.36755 | 31 | 29 |
+| Rotated | 0.38534 | 1.33008 | 22 | 21 |
+
+The agreed correction improved final activation error by 1.26% against the sorted file and by 2.23% against the original order. Both intervals included zero. It had 2.01% higher error than the rotation, with a paired 95% interval from 0.66% to 3.43% higher. That rotation had the worst local error, the lowest final error and the weakest reading performance. The mean retained all 24 teacher readings kept by the agreed edit and five more.
+
+The [cross-width comparison](reports/cognition.md#does-agreement-across-tasks-protect-a-sorted-model) found that rotating changes to the wrong groups increased local error in the same 24 of 26 layers at both widths. Yet it lowered final activation error on 16 of the same 32 premise pairs. A smaller distance to the intact model can arise either from moving in the correct direction or from shrinking a response that points in the wrong direction. The current distances alone cannot distinguish these possibilities.
 
 ### Did optimizing channel interactions help at the same size?
 
