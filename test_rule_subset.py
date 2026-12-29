@@ -10,6 +10,22 @@ import rule_subset_report as report
 
 
 class Subsets(unittest.TestCase):
+    def test_lost_corrections_distinguish_constant_from_invalid_answers(self):
+        values = {
+            1: ("right", False),
+            2: ("constant", True),
+            3: ("constant", False),
+            4: ("invalid", True),
+            5: ("right", True),
+            6: ("constant", True),
+        }
+        prior = {1, 2, 3, 4}
+        self.assertEqual(
+            report.correction_counts(values, {1, 5}, prior), [6, 2, 1, 1, 3, 2, 1]
+        )
+        self.assertRaises(ValueError, report.correction_counts, values, {1, 2}, prior)
+        self.assertRaises(ValueError, report.correction_counts, values, {1, 5}, {7})
+
     def test_overlap_counts_only_identical_teacher_successes(self):
         self.assertEqual(
             report.shared({1, 2, 3, 4}, {1, 2, 5}, {1, 3, 6}),
@@ -41,7 +57,16 @@ class Subsets(unittest.TestCase):
         self.assertRaises(ValueError, s.select, cases)
 
     def test_no_overlap_with_transfer_questions(self):
-        used = {q.prompt for q in rule_fresh.fresh.panel()[0]}
+        import work_repeat
+
+        used = set()
+        for qs in (
+            rule_fresh.fresh.panel()[0],
+            s.r.live.fresh(),
+            work_repeat.panel()[0],
+        ):
+            self.assertEqual(len({q.prompt for q in qs} - used), len(qs))
+            used.update(q.prompt for q in qs)
         for split, (_, count) in s.SPLITS.items():
             qs = s.examples(split)
             self.assertEqual(len(qs), 2 * count + 96)

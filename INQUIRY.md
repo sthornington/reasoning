@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Choosing two adapter layers by their response to changed premises solved 16 of 24 correction pairs. Reversing that ranking solved five. On the other 119 reasoning pairs the teacher solved, the two edits each kept 37. The original student still did better overall.
+
+The [correction test](INQUIRY.md#did-the-layer-ranking-protect-corrected-decisions) shows how often the answer stayed fixed when the evidence required it to change.
+
 Halving the calculation adapter kept the same successful searches and readings on the 2.69B and 14B students. Both lost a logic answer the teacher solved. The 8B student also lost one of the teacher’s answers, the same one as the 14B.
 
 The [three-student comparison](INQUIRY.md#does-halving-the-adapter-preserve-the-same-skills) separates weight magnitude from preserved decisions. The [14B replication](INQUIRY.md#did-the-input-projection-protect-the-14b-model) checked search, reading and puzzles after the same four-layer procedure.
@@ -1208,6 +1212,36 @@ Only six of the original fourteen wins survived. The edit added ten and lost eig
 | Repeat | 48 | 17 | 15 | 10 | 5 | 7 |
 
 On these separate questions the edit kept 42 of 143 teacher successes. The recipient kept 56. These losses disqualify the two-layer file despite its two extra game wins. The [paired results](reports/cognition.md#did-the-layer-choice-help-infer-the-button-order) also track the other layer selection and the four-layer projection as their tests finish.
+
+### Did the layer ranking protect corrected decisions?
+
+**The selected layers beat the opposite choice on corrections on both panels. The advantage did not extend to the other reasoning tasks in aggregate.** We ranked the six possible two-layer subsets of a calculation adapter by how the model’s internal response changed when we altered one premise. The two files have the same size and use the same 2.69B base. Each test gives the model a maximum of 768 tokens per question or game turn. We checked that the three evaluation panels and the two panels used to measure activations have no questions in common by exact text.
+
+| Both follow-up panels | Corrections /24 | Other teacher pairs /119 | All teacher pairs /143 | Games won /36 |
+|---|---:|---:|---:|---:|
+| Unadapted student | 17 | 39 | 56 | 14 |
+| Selected layers 4 and 25 | 16 | 37 | 53 | 6 |
+| Opposite choice 7 and 17 | 5 | 37 | 42 | 16 |
+
+Across the two panels the selected layers solved 12 corrections missed by the opposite choice and missed one the opposite choice solved. That accounts for the entire net difference of eleven teacher pairs. The two edits solved only 26 of the same 37 other pairs. Relative to the unadapted student, the selected edit gained 13 teacher pairs and lost 16. We reject both edits as replacements.
+
+| Main panel | Teacher pairs kept /95 | Gains | Losses | Corrections solved /16 | Games won /24 |
+|---|---:|---:|---:|---:|---:|
+| Unadapted student | 39 | – | – | 12 | 8 |
+| Selected layers 4 and 25 | 35 | 7 | 11 | 9 | 5 |
+| Opposite choice 7 and 17 | 27 | 4 | 16 | 4 | 8 |
+
+The 16 correction pairs are part of the 95. They account for five of the eight extra pairs solved by the selected layers over the opposite choice. We inspected this breakdown after seeing the scores. Each edit repeated the same valid answer on every correction the student previously solved and then lost. In those cases both prompts exhausted the deliberation allowance five times out of five for the selected layers and once out of nine for the other layers. This timing alone cannot tell us whether more time would help.
+
+| Repeat panel | Teacher pairs kept /48 | Gains | Losses | Corrections solved /8 | Games won /12 |
+|---|---:|---:|---:|---:|---:|
+| Unadapted student | 17 | – | – | 5 | 6 |
+| Selected layers 4 and 25 | 18 | 6 | 5 | 7 | 1 |
+| Opposite choice 7 and 17 | 15 | 5 | 7 | 1 | 8 |
+
+On Repeat the selected edit kept all five corrections solved by the unadapted student and added two. We could not reproduce the timing pattern because this edit lost no corrections here. Both panels use the same model family and type of problem. These results suggest the ranking can distinguish which of two edits will better preserve a specific response. They leave transfer to another model open.
+
+The [individual loss counts](reports/cognition.md#which-corrections-did-the-layer-choices-lose) separate repeated choices from unrecognized replies. The [game comparison](reports/cognition.md#did-the-layer-choice-help-infer-the-button-order) checks the same files with and without strict formatting.
 
 ### Did any weight edit recover complete rule families in direct mode?
 

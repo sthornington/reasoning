@@ -106,11 +106,29 @@ def shared(ref, recipient, trial):
     ]
 
 
+def correction_counts(values, scored, prior):
+    """Audit the free answers against scored pairs before examining losses."""
+    solved = {key for key, (status, _) in values.items() if status == "right"}
+    if solved != set(scored) or not prior <= values.keys():
+        raise ValueError("Mismatched correction pairs")
+    lost = prior - solved
+    repeated = [values[key] for key in lost if values[key][0] == "constant"]
+    return [
+        len(values),
+        len(solved),
+        len(prior & solved),
+        len(solved - prior),
+        len(lost),
+        len(repeated),
+        sum(limit for _, limit in repeated),
+    ]
+
+
 def game_results():
     import rule_retention as retention
     from parcel_report import separators, stages
 
-    rows, overlap = [], []
+    rows, overlap, corrections = [], [], []
     for panel, bench in {"fresh": fresh, **retention.rec.ua.PANELS}.items():
         if not bench.marker(s.CONTROL).exists():
             continue
@@ -126,7 +144,8 @@ def game_results():
                 continue
             summary = retention.rec.get(bench, panel, k)
             cases[k] = summary
-            games = read(bench.marker(k))["games"]
+            data = read(bench.marker(k))
+            games = data["games"]
             total, _, two, _, _, won = stages(games, layouts)
             if won != len(summary["wins"]):
                 raise ValueError("Game totals changed")
@@ -137,6 +156,14 @@ def game_results():
             label = "120B teacher" if k == "teacher" else retention.NAMES[k]
             rows.append(row(panel.capitalize(), label, total, two, won, order, extra))
             if k not in ("teacher", r.BASE) and {"teacher", r.BASE} <= cases.keys():
+                if panel != "fresh":
+                    qs = r.live.fresh() if panel == "main" else bench.panel()[0]
+                    prior = cases[r.BASE]["groups"]["evidence"]
+                    scores = summary["groups"]["evidence"]
+                    if not (prior | scores) <= cases["teacher"]["groups"]["evidence"]:
+                        raise ValueError("Unverified teacher correction")
+                    counts = correction_counts(decisions(qs, data), scores, prior)
+                    corrections.append(row(panel.capitalize(), label, *counts))
                 for task, field in (
                     ("Game wins", "wins"),
                     ("Reasoning pairs", "pairs"),
@@ -155,7 +182,7 @@ def game_results():
                     )
     if not rows:
         return []
-    return [
+    lines = [
         "### Did the layer choice help infer the button order?",
         "",
         "Strict wins require two distinct tests and the right three letters together. The diagnostic allows only additional spaces and commas. Extra counts correct orders that failed the format requirement. A dash means the original teacher run did not store final replies. We [scheduled two other panels](ACTIVATIONS.md#does-the-game-difference-replicate-on-other-buttons) after seeing Fresh.",
@@ -171,6 +198,18 @@ def game_results():
         *overlap,
         "",
     ]
+    if corrections:
+        lines += [
+            "### Which corrections did the layer choices lose?",
+            "",
+            "Each pair changes one reading and requires the opposite choice. The teacher solved every pair counted as a success here. Shared, gained and lost compare the edit with the same unadapted student. Repeated counts losses where the edit made the same valid choice twice. The last column counts those repeats where both prompts reached the deliberation limit before the final answer. This breakdown followed inspection of the Main scores.",
+            "",
+            "| Panel | File | Pairs | Solved | Shared | Gained | Lost | Repeated on losses | Both at limit |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *corrections,
+            "",
+        ]
+    return lines
 
 
 def report():

@@ -14562,9 +14562,11 @@ Strict wins require two distinct tests and the right three letters together. The
 | Fresh | Two layers by reversed score | 12 | 10 | 8 | 9 | 1 |
 | Main | 120B teacher | 24 | 24 | 24 | – | – |
 | Main | Recipient | 24 | 24 | 8 | 20 | 12 |
+| Main | Two layers by premise response | 24 | 24 | 5 | 17 | 12 |
 | Main | Two layers by reversed score | 24 | 17 | 8 | 13 | 5 |
 | Repeat | 120B teacher | 12 | 12 | 12 | – | – |
 | Repeat | Recipient | 12 | 12 | 6 | 11 | 5 |
+| Repeat | Two layers by premise response | 12 | 12 | 1 | 9 | 8 |
 | Repeat | Two layers by reversed score | 12 | 11 | 8 | 8 | 0 |
 
 Use the same teacher successes in each comparison. Shared counts decisions kept by both the recipient and the edit. Gains and losses count the teacher successes kept by just one. Reasoning pairs require two correct answers and exclude interactive games.
@@ -14577,10 +14579,25 @@ Use the same teacher successes in each comparison. Shared counts decisions kept 
 | Fresh | Two layers by premise response | Reasoning pairs | 48 | 22 | 19 | 15 | 4 | 7 |
 | Fresh | Two layers by reversed score | Game wins | 12 | 2 | 8 | 1 | 7 | 1 |
 | Fresh | Two layers by reversed score | Reasoning pairs | 48 | 22 | 19 | 18 | 1 | 4 |
+| Main | Two layers by premise response | Game wins | 24 | 8 | 5 | 3 | 2 | 5 |
+| Main | Two layers by premise response | Reasoning pairs | 95 | 39 | 35 | 28 | 7 | 11 |
 | Main | Two layers by reversed score | Game wins | 24 | 8 | 8 | 2 | 6 | 6 |
 | Main | Two layers by reversed score | Reasoning pairs | 95 | 39 | 27 | 23 | 4 | 16 |
+| Repeat | Two layers by premise response | Game wins | 12 | 6 | 1 | 1 | 0 | 5 |
+| Repeat | Two layers by premise response | Reasoning pairs | 48 | 17 | 18 | 12 | 6 | 5 |
 | Repeat | Two layers by reversed score | Game wins | 12 | 6 | 8 | 4 | 4 | 2 |
 | Repeat | Two layers by reversed score | Reasoning pairs | 48 | 17 | 15 | 10 | 5 | 7 |
+
+### Which corrections did the layer choices lose?
+
+Each pair changes one reading and requires the opposite choice. The teacher solved every pair counted as a success here. Shared, gained and lost compare the edit with the same unadapted student. Repeated counts losses where the edit made the same valid choice twice. The last column counts those repeats where both prompts reached the deliberation limit before the final answer. This breakdown followed inspection of the Main scores.
+
+| Panel | File | Pairs | Solved | Shared | Gained | Lost | Repeated on losses | Both at limit |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Main | Two layers by premise response | 16 | 9 | 7 | 2 | 5 | 5 | 5 |
+| Main | Two layers by reversed score | 16 | 4 | 3 | 1 | 9 | 9 | 1 |
+| Repeat | Two layers by premise response | 8 | 7 | 5 | 2 | 0 | 0 | 0 |
+| Repeat | Two layers by reversed score | 8 | 1 | 1 | 0 | 4 | 3 | 1 |
 
 ### Which layer updates preserved the response to corrections?
 
