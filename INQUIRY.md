@@ -2,7 +2,7 @@
 
 A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
 
-Choosing [new channel groups at fixed size](INQUIRY.md#did-the-new-channel-groups-preserve-reasoning) made internal responses more like those of the wider model. The method with the smallest average error lost two of the original 26 paired successes and recovered none. These tests supplied the preceding tokens.
+Choosing [new channel groups at fixed size](INQUIRY.md#did-the-new-channel-groups-preserve-reasoning) reduced the error in the model's internal responses by 11.3%. On independent multiplication the best new layout solved 16 of 32 pairs, ahead of the mismatched control at 11 and behind the original layout at 17. The 120B teacher solved all 32.
 
 The edit was [sensitive to the instructions](INQUIRY.md#what-changed-at-the-same-24-token-limit). At the same 24-token action limit it gained 29 searches under one instruction and lost five under the other. Only four searches succeeded in every setting tested, compared with six before the edit.
 
@@ -8231,6 +8231,18 @@ The [measurements by layer and skill](reports/cognition.md#which-channel-groups-
 **Why the full responses matter.** On the broader checks Paired gained ten passes and lost eleven. It improved from nine to twelve when both sources were missing and from four to ten with an unrelated measurement. It fell from nine to two when a relevant measurement was available. None of the compressed layouts completed a paired tool problem under both source conditions. Paired and Rotated agreed on 85 of 108 discretionary group removals. Their aggregate error difference was small, and the control actually had less error on the tool states.
 
 The evaluator supplies the correct preceding tokens at each prediction, including earlier work on arithmetic and ordering. The full student is the internal reference. These scores cannot establish performance against the 120B teacher or tell us whether the smaller systems can generate that work independently. The [unaided arithmetic test](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance) removes that assistance.
+
+**Could the models multiply on their own?** The [independent multiplication test](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit) gives each model 24 tokens to answer each question. A pair counts only if the model gets both products right under both phrasings. The 120B teacher solved 32 of 32 pairs and the full student solved 30. The table compares each new layout with the original 1.72 GB file on the same 32 pairs.
+
+| Layout | Solved | Kept from Half High | Gained | Lost |
+|---|---:|---:|---:|---:|
+| Half High | 17 | 17 | 0 | 0 |
+| Local | 11 | 9 | 2 | 8 |
+| Path | 11 | 9 | 2 | 8 |
+| Paired | 16 | 13 | 3 | 4 |
+| Rotated | 11 | 10 | 1 | 7 |
+
+Paired solved every pair Rotated solved and five more. That makes the pairing worth testing again at the smaller size. Relative to the file we would actually replace, Paired lost four successes and recovered three. Lower internal error alone would have led us to replace a model that solved more pairs.
 
 ### Which restoration effects repeated?
 

@@ -23509,6 +23509,34 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | half-low | direct | wording | 64 | 59 | 59 | 5 | 0 | 59 | 5 | 0 |
 | half-low | direct | wording pairs | 32 | 27 | 27 | 5 | 0 | 27 | 5 | 0 |
 | half-low | direct | both wordings | 32 | 26 | 26 | 6 | 0 | 26 | 6 | 0 |
+| group-half-local | direct | replay | 64 | 49 | 49 | 15 | 0 | 49 | 15 | 0 |
+| group-half-local | direct | replay pairs | 32 | 20 | 20 | 12 | 0 | 20 | 12 | 0 |
+| group-half-local | direct | new | 64 | 38 | 38 | 26 | 0 | 38 | 26 | 0 |
+| group-half-local | direct | new pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| group-half-local | direct | wording | 64 | 46 | 46 | 18 | 0 | 46 | 18 | 0 |
+| group-half-local | direct | wording pairs | 32 | 18 | 18 | 14 | 0 | 18 | 14 | 0 |
+| group-half-local | direct | both wordings | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| group-half-path | direct | replay | 64 | 46 | 46 | 18 | 0 | 46 | 18 | 0 |
+| group-half-path | direct | replay pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| group-half-path | direct | new | 64 | 37 | 37 | 27 | 0 | 37 | 27 | 0 |
+| group-half-path | direct | new pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| group-half-path | direct | wording | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
+| group-half-path | direct | wording pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| group-half-path | direct | both wordings | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| group-half-paired | direct | replay | 64 | 52 | 52 | 12 | 0 | 52 | 12 | 0 |
+| group-half-paired | direct | replay pairs | 32 | 21 | 21 | 11 | 0 | 21 | 11 | 0 |
+| group-half-paired | direct | new | 64 | 47 | 47 | 17 | 0 | 47 | 17 | 0 |
+| group-half-paired | direct | new pairs | 32 | 18 | 18 | 14 | 0 | 18 | 14 | 0 |
+| group-half-paired | direct | wording | 64 | 48 | 48 | 16 | 0 | 48 | 16 | 0 |
+| group-half-paired | direct | wording pairs | 32 | 19 | 19 | 13 | 0 | 19 | 13 | 0 |
+| group-half-paired | direct | both wordings | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| group-half-rotated | direct | replay | 64 | 46 | 46 | 18 | 0 | 46 | 18 | 0 |
+| group-half-rotated | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| group-half-rotated | direct | new | 64 | 34 | 34 | 30 | 0 | 34 | 30 | 0 |
+| group-half-rotated | direct | new pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| group-half-rotated | direct | wording | 64 | 40 | 40 | 24 | 0 | 40 | 24 | 0 |
+| group-half-rotated | direct | wording pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| group-half-rotated | direct | both wordings | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -24095,6 +24123,146 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | half-low | half-high | wording | 15 | 1 | 44 |
 | half-low | half-high | wording pairs | 10 | 1 | 17 |
 | half-low | half-high | both wordings | 11 | 2 | 15 |
+| group-half-local | half-high | replay | 7 | 7 | 42 |
+| group-half-local | half-high | replay pairs | 4 | 3 | 16 |
+| group-half-local | half-high | new | 4 | 13 | 34 |
+| group-half-local | half-high | new pairs | 2 | 8 | 11 |
+| group-half-local | half-high | wording | 10 | 9 | 36 |
+| group-half-local | half-high | wording pairs | 5 | 5 | 13 |
+| group-half-local | half-high | both wordings | 2 | 8 | 9 |
+| group-half-local | during | replay | 0 | 15 | 49 |
+| group-half-local | during | replay pairs | 0 | 12 | 20 |
+| group-half-local | during | new | 1 | 26 | 37 |
+| group-half-local | during | new pairs | 1 | 19 | 12 |
+| group-half-local | during | wording | 0 | 16 | 46 |
+| group-half-local | during | wording pairs | 0 | 12 | 18 |
+| group-half-local | during | both wordings | 0 | 19 | 11 |
+| group-half-local | group-half-path | replay | 6 | 3 | 43 |
+| group-half-local | group-half-path | replay pairs | 5 | 1 | 15 |
+| group-half-local | group-half-path | new | 8 | 7 | 30 |
+| group-half-local | group-half-path | new pairs | 4 | 4 | 9 |
+| group-half-local | group-half-path | wording | 12 | 2 | 34 |
+| group-half-local | group-half-path | wording pairs | 5 | 1 | 13 |
+| group-half-local | group-half-path | both wordings | 3 | 3 | 8 |
+| group-half-local | group-half-paired | replay | 4 | 7 | 45 |
+| group-half-local | group-half-paired | replay pairs | 3 | 4 | 17 |
+| group-half-local | group-half-paired | new | 4 | 13 | 34 |
+| group-half-local | group-half-paired | new pairs | 2 | 7 | 11 |
+| group-half-local | group-half-paired | wording | 6 | 8 | 40 |
+| group-half-local | group-half-paired | wording pairs | 3 | 4 | 15 |
+| group-half-local | group-half-paired | both wordings | 1 | 6 | 10 |
+| group-half-local | group-half-rotated | replay | 8 | 5 | 41 |
+| group-half-local | group-half-rotated | replay pairs | 6 | 3 | 14 |
+| group-half-local | group-half-rotated | new | 9 | 5 | 29 |
+| group-half-local | group-half-rotated | new pairs | 3 | 2 | 10 |
+| group-half-local | group-half-rotated | wording | 9 | 3 | 37 |
+| group-half-local | group-half-rotated | wording pairs | 5 | 2 | 13 |
+| group-half-local | group-half-rotated | both wordings | 2 | 2 | 9 |
+| group-half-path | half-high | replay | 5 | 8 | 41 |
+| group-half-path | half-high | replay pairs | 1 | 4 | 15 |
+| group-half-path | half-high | new | 5 | 15 | 32 |
+| group-half-path | half-high | new pairs | 1 | 7 | 12 |
+| group-half-path | half-high | wording | 5 | 14 | 31 |
+| group-half-path | half-high | wording pairs | 3 | 7 | 11 |
+| group-half-path | half-high | both wordings | 2 | 8 | 9 |
+| group-half-path | during | replay | 0 | 18 | 46 |
+| group-half-path | during | replay pairs | 0 | 16 | 16 |
+| group-half-path | during | new | 0 | 26 | 37 |
+| group-half-path | during | new pairs | 0 | 18 | 13 |
+| group-half-path | during | wording | 0 | 26 | 36 |
+| group-half-path | during | wording pairs | 0 | 16 | 14 |
+| group-half-path | during | both wordings | 0 | 19 | 11 |
+| group-half-path | group-half-local | replay | 3 | 6 | 43 |
+| group-half-path | group-half-local | replay pairs | 1 | 5 | 15 |
+| group-half-path | group-half-local | new | 7 | 8 | 30 |
+| group-half-path | group-half-local | new pairs | 4 | 4 | 9 |
+| group-half-path | group-half-local | wording | 2 | 12 | 34 |
+| group-half-path | group-half-local | wording pairs | 1 | 5 | 13 |
+| group-half-path | group-half-local | both wordings | 3 | 3 | 8 |
+| group-half-path | group-half-paired | replay | 3 | 9 | 43 |
+| group-half-path | group-half-paired | replay pairs | 2 | 7 | 14 |
+| group-half-path | group-half-paired | new | 2 | 12 | 35 |
+| group-half-path | group-half-paired | new pairs | 0 | 5 | 13 |
+| group-half-path | group-half-paired | wording | 2 | 14 | 34 |
+| group-half-path | group-half-paired | wording pairs | 2 | 7 | 12 |
+| group-half-path | group-half-paired | both wordings | 1 | 6 | 10 |
+| group-half-path | group-half-rotated | replay | 3 | 3 | 43 |
+| group-half-path | group-half-rotated | replay pairs | 2 | 3 | 14 |
+| group-half-path | group-half-rotated | new | 7 | 4 | 30 |
+| group-half-path | group-half-rotated | new pairs | 2 | 1 | 11 |
+| group-half-path | group-half-rotated | wording | 2 | 6 | 34 |
+| group-half-path | group-half-rotated | wording pairs | 2 | 3 | 12 |
+| group-half-path | group-half-rotated | both wordings | 2 | 2 | 9 |
+| group-half-paired | half-high | replay | 9 | 6 | 43 |
+| group-half-paired | half-high | replay pairs | 7 | 5 | 14 |
+| group-half-paired | half-high | new | 8 | 8 | 39 |
+| group-half-paired | half-high | new pairs | 4 | 5 | 14 |
+| group-half-paired | half-high | wording | 12 | 9 | 36 |
+| group-half-paired | half-high | wording pairs | 5 | 4 | 14 |
+| group-half-paired | half-high | both wordings | 3 | 4 | 13 |
+| group-half-paired | during | replay | 0 | 12 | 52 |
+| group-half-paired | during | replay pairs | 0 | 11 | 21 |
+| group-half-paired | during | new | 0 | 16 | 47 |
+| group-half-paired | during | new pairs | 0 | 13 | 18 |
+| group-half-paired | during | wording | 0 | 14 | 48 |
+| group-half-paired | during | wording pairs | 0 | 11 | 19 |
+| group-half-paired | during | both wordings | 0 | 14 | 16 |
+| group-half-paired | group-half-local | replay | 7 | 4 | 45 |
+| group-half-paired | group-half-local | replay pairs | 4 | 3 | 17 |
+| group-half-paired | group-half-local | new | 13 | 4 | 34 |
+| group-half-paired | group-half-local | new pairs | 7 | 2 | 11 |
+| group-half-paired | group-half-local | wording | 8 | 6 | 40 |
+| group-half-paired | group-half-local | wording pairs | 4 | 3 | 15 |
+| group-half-paired | group-half-local | both wordings | 6 | 1 | 10 |
+| group-half-paired | group-half-path | replay | 9 | 3 | 43 |
+| group-half-paired | group-half-path | replay pairs | 7 | 2 | 14 |
+| group-half-paired | group-half-path | new | 12 | 2 | 35 |
+| group-half-paired | group-half-path | new pairs | 5 | 0 | 13 |
+| group-half-paired | group-half-path | wording | 14 | 2 | 34 |
+| group-half-paired | group-half-path | wording pairs | 7 | 2 | 12 |
+| group-half-paired | group-half-path | both wordings | 6 | 1 | 10 |
+| group-half-paired | group-half-rotated | replay | 10 | 4 | 42 |
+| group-half-paired | group-half-rotated | replay pairs | 7 | 3 | 14 |
+| group-half-paired | group-half-rotated | new | 14 | 1 | 33 |
+| group-half-paired | group-half-rotated | new pairs | 6 | 0 | 12 |
+| group-half-paired | group-half-rotated | wording | 10 | 2 | 38 |
+| group-half-paired | group-half-rotated | wording pairs | 5 | 1 | 14 |
+| group-half-paired | group-half-rotated | both wordings | 5 | 0 | 11 |
+| group-half-rotated | half-high | replay | 7 | 10 | 39 |
+| group-half-rotated | half-high | replay pairs | 3 | 5 | 14 |
+| group-half-rotated | half-high | new | 4 | 17 | 30 |
+| group-half-rotated | half-high | new pairs | 1 | 8 | 11 |
+| group-half-rotated | half-high | wording | 5 | 10 | 35 |
+| group-half-rotated | half-high | wording pairs | 2 | 5 | 13 |
+| group-half-rotated | half-high | both wordings | 1 | 7 | 10 |
+| group-half-rotated | during | replay | 0 | 18 | 46 |
+| group-half-rotated | during | replay pairs | 0 | 15 | 17 |
+| group-half-rotated | during | new | 0 | 29 | 34 |
+| group-half-rotated | during | new pairs | 0 | 19 | 12 |
+| group-half-rotated | during | wording | 0 | 22 | 40 |
+| group-half-rotated | during | wording pairs | 0 | 15 | 15 |
+| group-half-rotated | during | both wordings | 0 | 19 | 11 |
+| group-half-rotated | group-half-local | replay | 5 | 8 | 41 |
+| group-half-rotated | group-half-local | replay pairs | 3 | 6 | 14 |
+| group-half-rotated | group-half-local | new | 5 | 9 | 29 |
+| group-half-rotated | group-half-local | new pairs | 2 | 3 | 10 |
+| group-half-rotated | group-half-local | wording | 3 | 9 | 37 |
+| group-half-rotated | group-half-local | wording pairs | 2 | 5 | 13 |
+| group-half-rotated | group-half-local | both wordings | 2 | 2 | 9 |
+| group-half-rotated | group-half-path | replay | 3 | 3 | 43 |
+| group-half-rotated | group-half-path | replay pairs | 3 | 2 | 14 |
+| group-half-rotated | group-half-path | new | 4 | 7 | 30 |
+| group-half-rotated | group-half-path | new pairs | 1 | 2 | 11 |
+| group-half-rotated | group-half-path | wording | 6 | 2 | 34 |
+| group-half-rotated | group-half-path | wording pairs | 3 | 2 | 12 |
+| group-half-rotated | group-half-path | both wordings | 2 | 2 | 9 |
+| group-half-rotated | group-half-paired | replay | 4 | 10 | 42 |
+| group-half-rotated | group-half-paired | replay pairs | 3 | 7 | 14 |
+| group-half-rotated | group-half-paired | new | 1 | 14 | 33 |
+| group-half-rotated | group-half-paired | new pairs | 0 | 6 | 12 |
+| group-half-rotated | group-half-paired | wording | 2 | 10 | 38 |
+| group-half-rotated | group-half-paired | wording pairs | 1 | 5 | 14 |
+| group-half-rotated | group-half-paired | both wordings | 0 | 5 | 11 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -24160,6 +24328,10 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | depth-low | direct | 106 | 2 | 4 | 20 | 8 | 66 | 12 | 7 | 1 | 1 |
 | half-high | direct | 92 | 1 | 6 | 32 | 15 | 66 | 19 | 14 | 1 | 1 |
 | half-low | direct | 120 | 1 | 4 | 6 | 4 | 66 | 5 | 2 | 0 | 0 |
+| group-half-local | direct | 84 | 1 | 14 | 36 | 17 | 66 | 26 | 13 | 2 | 1 |
+| group-half-path | direct | 73 | 0 | 22 | 49 | 27 | 66 | 31 | 20 | 4 | 5 |
+| group-half-paired | direct | 95 | 1 | 14 | 28 | 13 | 66 | 12 | 18 | 3 | 3 |
+| group-half-rotated | direct | 74 | 2 | 18 | 47 | 30 | 66 | 27 | 21 | 2 | 4 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -24198,6 +24370,10 @@ Seconds include request preparation and inference for all 192 questions after lo
 | depth-low | direct | 957 | 0 | 4.68 | 3,418.06 |
 | half-high | direct | 961 | 0 | 4.95 | 3,554.65 |
 | half-low | direct | 961 | 0 | 4.64 | 3,554.65 |
+| group-half-local | direct | 963 | 0 | 4.67 | 3,554.65 |
+| group-half-path | direct | 960 | 0 | 4.71 | 3,554.65 |
+| group-half-paired | direct | 961 | 0 | 4.75 | 3,554.65 |
+| group-half-rotated | direct | 963 | 0 | 4.24 | 3,554.65 |
 
 ### Did restoring physical weights recover independent decisions?
 
