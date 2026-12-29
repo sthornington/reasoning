@@ -14,15 +14,20 @@ t, year, c, m = live.t, live.year, live.c, fit.m
 PANELS = (*live.PANELS, "fresh")
 RESET = "reset"
 REPEAT = "open-reset"
-BACK = (RESET, REPEAT)
+SELF_RESET = "self-reset"
+ROLLBACK = {"original": RESET, "open": REPEAT, "self": SELF_RESET}
+BACK = tuple(ROLLBACK.values())
+
+
+def family_of(method):
+    if method in BACK:
+        return next(f for f, v in ROLLBACK.items() if v == method)
+    return fit.family_of(method)
 
 
 def marker(k, method, panel):
-    if (
-        panel not in PANELS
-        or method not in (*m.METHODS, *fit.opening.PLACEMENTS, *BACK)
-        or (panel == "fresh" and method in BACK)
-    ):
+    fit.marker(k, family_of(method))
+    if panel not in PANELS or (panel == "fresh" and method in BACK):
         raise ValueError("Unregistered deployment")
     return m.folder(k) / (method + "-" + panel + ".json")
 
@@ -34,15 +39,12 @@ def reference(k, panel):
 def job(k, method, panel):
     from campaign import Work
 
-    first = method in fit.opening.PLACEMENTS or method == REPEAT
-    deps = [fit.marker(k, first), reference(k, panel)]
+    family = family_of(method)
+    deps = [fit.marker(k, family), reference(k, panel)]
     if method in BACK:
-        deps.extend(
-            marker(k, key, panel)
-            for key in (fit.opening.PLACEMENTS if first else m.METHODS)
-        )
+        deps.extend(marker(k, key, panel) for key in fit.FAMILIES[family])
     if panel == "fresh":
-        deps.extend(marker(k, REPEAT if first else RESET, key) for key in live.PANELS)
+        deps.extend(marker(k, ROLLBACK[family], key) for key in live.PANELS)
     return Work(
         f"rule-recover-{k}-{method}-{panel}",
         marker(k, method, panel),
@@ -61,11 +63,15 @@ def jobs(k):
 
 def openings(k):
     yield fit.opening.job()
-    yield fit.job(k, True)
-    for method in (*fit.opening.PLACEMENTS, REPEAT):
+    yield from followup(k, "open")
+
+
+def followup(k, family):
+    yield fit.job(k, family)
+    for method in (*fit.FAMILIES[family], ROLLBACK[family]):
         for panel in live.PANELS:
             yield job(k, method, panel)
-    for method in fit.opening.PLACEMENTS:
+    for method in fit.FAMILIES[family]:
         yield job(k, method, "fresh")
 
 
@@ -132,7 +138,7 @@ def run(k, method, panel):
         raise ValueError("Mismatched model")
     if panel == "fresh":
         for task in live.PANELS:
-            checked(k, REPEAT if method in fit.opening.PLACEMENTS else RESET, task)
+            checked(k, ROLLBACK[family_of(method)], task)
         tokens = c.fresh.validate(read(c.fresh.INPUTS))
         c.live.run_plan(
             tmp,

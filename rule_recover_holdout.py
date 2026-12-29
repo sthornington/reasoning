@@ -24,6 +24,21 @@ INTACT = "intact"
 TEACHER = "teacher"
 EDITED = {k + "-" + method: (k, method) for k in m.BASES for method in m.METHODS}
 FILES = (TEACHER, INTACT, *m.BASES, *EDITED)
+FOLLOWUPS = {
+    method: ("sequence4", method)
+    for family in ("open", "self")
+    for method in fit.FAMILIES[family]
+}
+ADAPTERS = {**EDITED, **FOLLOWUPS}
+REFERENCES = {
+    **{k: "sequence4-" + v for k, v in fit.opening.PLACEMENTS.items()},
+    "self-short": "sequence4-spread",
+    "self-chain": "self-short",
+    "self-math": "self-short",
+    "self-both": "self-math",
+    "self-best": "self-both",
+    "self-other": "self-both",
+}
 
 
 @lru_cache(maxsize=1)
@@ -74,7 +89,7 @@ def inputs():
 
 
 def marker(key):
-    if key not in FILES:
+    if key not in FILES and key not in FOLLOWUPS:
         raise ValueError("Unknown deployment")
     return ROOT / (key + ".json")
 
@@ -94,13 +109,13 @@ def plan(key):
         return cfg
     cfg.update(role="holdout-" + key, runtime=m.layer_trial.runtime.checked())
     if key != INTACT:
-        k = key if key in m.BASES else EDITED[key][0]
+        k = key if key in m.BASES else ADAPTERS[key][0]
         spec = m.config(k)
         if cfg["model"] != spec["parent"]:
             raise ValueError("Unexpected student")
         cfg["model"] = spec["model"]
-        if key in EDITED:
-            _, method = EDITED[key]
+        if key in ADAPTERS:
+            _, method = ADAPTERS[key]
             cfg["adapter"] = fit.checked(k, method)[method]["sha256"]
     return cfg
 
@@ -114,7 +129,13 @@ def jobs():
         ("./torch-run", "rule_recover_holdout.py", "inputs"),
         (fit.lessons.DONE, previous.INPUTS),
     )
-    for key in FILES:
+    yield from trials(FILES)
+
+
+def trials(keys):
+    from campaign import Work
+
+    for key in keys:
         deps = [INPUTS]
         if key == TEACHER:
             start = ("./vllm-run", "memory_watch.py")
@@ -124,9 +145,11 @@ def jobs():
             start = trial.t.job(m.BASES[0], "fresh").command[:-3]
             if key in m.BASES:
                 deps.extend([marker(INTACT), m.large.TEST])
-            elif key in EDITED:
-                k, method = EDITED[key]
+            elif key in ADAPTERS:
+                k, method = ADAPTERS[key]
                 deps.extend([marker(k), trial.marker(k, method, "fresh")])
+                if key in FOLLOWUPS:
+                    deps.extend([marker(REFERENCES[key]), marker(FILES[-1])])
         yield Work(
             "rule-recover-holdout-" + key,
             marker(key),
@@ -153,13 +176,13 @@ def run(key):
         if key == INTACT:
             file, _ = m.layer_trial.file_info(m.layer_trial.INTACT)
         else:
-            k = key if key in m.BASES else EDITED[key][0]
+            k = key if key in m.BASES else ADAPTERS[key][0]
             file = m.large.path(k)
         if checksum(file) != cfg["model"]:
             raise ValueError("Different deployment")
         opts = {"model_path": file, "executable": m.layer_trial.runtime.SERVER}
-        if key in EDITED:
-            opts["adapter"] = fit.path(*EDITED[key])
+        if key in ADAPTERS:
+            opts["adapter"] = fit.path(*ADAPTERS[key])
     dest = marker(key)
     tmp = dest.with_suffix(".trial.json")
     live.run_plan(tmp, cfg, panel_inputs=(*panel(), validate(read(INPUTS))), **opts)
@@ -173,9 +196,10 @@ def report():
         return []
     from rule_joint_report import categories
 
-    rows, detail = [], []
+    primary, extra = ([], []), ([], [])
     results = {}
-    for key in FILES:
+    for key in (*FILES, *FOLLOWUPS):
+        rows, detail = extra if key in FOLLOWUPS else primary
         if not marker(key).exists():
             continue
         scores, tokens = checked(key)
@@ -196,7 +220,9 @@ def report():
                 "–" if key == TEACHER else f"{scores['buffers']:,.2f}",
             )
         )
-        if key in EDITED:
+        if key in FOLLOWUPS:
+            origin = results[REFERENCES[key]]
+        elif key in EDITED:
             origin = results[EDITED[key][0]]
         elif key in m.BASES:
             origin = results[INTACT]
@@ -206,22 +232,39 @@ def report():
             detail.append(
                 row(key, label, *trial.t.b.compare(teacher[label], origin[label], now))
             )
-    return [
+    lines = [
         "### Do the repairs preserve reasoning on unseen instances?",
         "",
         "These [locked problems](ACTIVATIONS.md#can-the-repairs-transfer-to-unused-questions) use unseen instances in familiar formats. Each pair requires both answers. Games require two distinct tests and the exact final order. Every model can use up to 768 tokens per turn. The teacher uses native deliberation and the students reserve their last 27 tokens. Times sum inference calls. Tokens include game moves. Buffers cover the server allocations including the adapter.",
         "",
         "| File | Pairs /56 | Kept | Missed | Games /12 | Kept | Missed | Tokens | Seconds | MiB |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-        *rows,
+        *primary[0],
         "",
         "Reference is the teacher for the intact student, the intact student for a reduced file, and the corresponding reduced file before training for each adapter. Kept and Missed always refer to the 120B teacher.",
         "",
         "| File | Skill | Cases | Reference | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-        *detail,
+        *primary[1],
         "",
     ]
+
+    if extra[0]:
+        lines += [
+            "### Do the opening and calculation changes transfer to the locked questions?",
+            "",
+            "These are [separate follow-ups](ACTIVATIONS.md#can-the-opening-and-calculation-changes-transfer) on the same unseen instances. Each opening variant is compared to its original placement. Short compares with the original distributed adapter. Chain and Math compare with Short, Both with Math, and Best and Other with Both. Teacher retention always uses the original 120B result above.",
+            "",
+            "| File | Pairs /56 | Kept | Missed | Games /12 | Kept | Missed | Tokens | Seconds | MiB |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *extra[0],
+            "",
+            "| File | Skill | Cases | Reference | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *extra[1],
+            "",
+        ]
+    return lines
 
 
 if __name__ == "__main__":

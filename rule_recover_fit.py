@@ -18,41 +18,82 @@ TOTAL = 64
 PARAMETERS = TOTAL * (m.WIDTH + m.HIDDEN)
 
 
-def marker(k, first=False):
-    return m.folder(k) / ("open-trained.json" if first else "trained.json")
+FAMILIES = {
+    "original": m.METHODS,
+    "open": tuple(opening.PLACEMENTS),
+    "self": (
+        "self-short",
+        "self-chain",
+        "self-math",
+        "self-both",
+        "self-best",
+        "self-other",
+    ),
+}
+
+
+def family_of(method):
+    for name, methods in FAMILIES.items():
+        if method in methods:
+            return name
+    raise ValueError("Unregistered arm")
+
+
+def marker(k, family="original"):
+    if family not in FAMILIES or (family == "self" and k != "sequence4"):
+        raise ValueError("Unregistered family")
+    prefix = "" if family == "original" else family + "-"
+    return m.folder(k) / (prefix + "trained.json")
 
 
 def path(k, method):
-    if method not in (*m.METHODS, *opening.PLACEMENTS):
-        raise ValueError("Unregistered arm")
+    marker(k, family_of(method))
     return m.folder(k) / (method + ".gguf")
 
 
-def job(k, first=False):
+def job(k, family="original"):
     from campaign import Work
 
-    if first:
+    if family == "self":
+        import rule_recover_residual as residual
+
+        return Work(
+            "rule-recover-self-fit-" + k,
+            marker(k, family),
+            ("./torch-run", "rule_recover_fit.py", k, "self"),
+            (residual.DONE, marker(k)),
+        )
+    if family == "open":
         return Work(
             "rule-recover-open-fit-" + k,
-            marker(k, True),
+            marker(k, family),
             ("./torch-run", "rule_recover_fit.py", k, "open"),
             (opening.DONE, marker(k)),
         )
     return Work(
         "rule-recover-fit-" + k,
-        marker(k),
+        marker(k, family),
         ("./torch-run", "rule_recover_fit.py", k),
         (lessons.DONE, m.marker(k)),
     )
 
 
-def config(k, first=False):
+def config(k, family="original"):
+    marker(k, family)
     data, _ = m.checked(k)
     sites = data["sites"]
-    if first:
+    extra = {}
+    if family == "open":
         sites = {
             method: sites[original] for method, original in opening.PLACEMENTS.items()
         }
+    elif family == "self":
+        import rule_recover_self as study
+
+        if tuple(study.SKILLS) != FAMILIES[family]:
+            raise ValueError("Inconsistent curricula")
+        sites = dict.fromkeys(FAMILIES[family], sites["spread"])
+        extra["study"] = study.spec()
     return {
         "version": 1,
         "seed": m.SEED,
@@ -61,7 +102,8 @@ def config(k, first=False):
         "map": digest(data),
         "sites": sites,
         "model": m.config(k)["model"],
-        "training": digest(read(opening.DONE if first else lessons.DONE)),
+        "training": digest(read(opening.DONE if family == "open" else lessons.DONE)),
+        **extra,
     }
 
 
@@ -128,7 +170,7 @@ def group_loss(engine, group, reason):
     return (token * w).sum() / len(group)
 
 
-def train(engine, sites, schedule):
+def train(engine, sites, schedule, study=None, method=None):
     import torch
 
     torch.manual_seed(m.SEED)
@@ -148,11 +190,14 @@ def train(engine, sites, schedule):
                 * (0.55 + 0.45 * math.cos(math.pi * j / len(schedule)))
             )
             opt.zero_grad(set_to_none=True)
-            measures = []
-            for i, group in enumerate(step):
-                loss = group_loss(engine, group, bool(i))
-                (loss / 2).backward()
-                measures.append(float(loss.detach()))
+            if study is not None:
+                measures = study.update(engine, method, j - 1, step)
+            else:
+                measures = []
+                for i, group in enumerate(step):
+                    loss = group_loss(engine, group, bool(i))
+                    (loss / 2).backward()
+                    measures.append(float(loss.detach()))
             torch.nn.utils.clip_grad_norm_(flat, 1, error_if_nonfinite=True)
             opt.step()
             losses.append(measures)
@@ -161,11 +206,12 @@ def train(engine, sites, schedule):
     return [(a.detach().half(), b.detach().half()) for a, b in params], losses
 
 
-def checked(k, method=None, *, first=False):
-    first = first or method in opening.PLACEMENTS
-    doc = read(marker(k, first))
+def checked(k, method=None, *, family="original"):
+    if method is not None:
+        family = family_of(method)
+    doc = read(marker(k, family))
     files = doc["files"]
-    cfg = config(k, first)
+    cfg = config(k, family)
     if (
         doc["config"] != cfg
         or doc["digest"] != digest(files)
@@ -191,16 +237,21 @@ def checked(k, method=None, *, first=False):
     return files
 
 
-def run(k, first=False):
+def run(k, family="original"):
     import torch
 
     torch.set_num_threads(3)
-    cfg = config(k, first)
+    cfg = config(k, family)
     spec = m.config(k)
-    samples = (opening if first else lessons).checked(True)
+    samples = (opening if family == "open" else lessons).checked(True)
     engine, gg = m.rebuild(k, spec)
     fp = m.base.fingerprint(engine.model)
     files = {}
+    study = None
+    if family == "self":
+        from rule_recover_self import Study
+
+        study = Study(engine, spec["keep"], samples)
     with m.reduced(engine, spec["keep"]):
         controls = [q for pair in samples[0] for q in pair[:2]]
         batch = m.nt.transfer.batch(controls, engine.tok.pad_token_id, "cuda")
@@ -213,7 +264,8 @@ def run(k, first=False):
         for method in cfg["sites"]:
             sites = cfg["sites"][method]
             print("Fitting", k, method, sites, flush=True)
-            factors, losses = train(engine, sites, samples)
+            schedule = samples if study is None else study.schedule(method)
+            factors, losses = train(engine, sites, schedule, study, method)
             if not torch.equal(probe(), baseline):
                 raise ValueError("Training changed the base")
             with attach(engine, sites, factors):
@@ -238,15 +290,13 @@ def run(k, first=False):
             print("Reloaded", method, files[method]["bytes"], flush=True)
     if (
         fp != m.base.fingerprint(engine.model)
-        or cfg != config(k, first)
+        or cfg != config(k, family)
         or checksum(m.large.path(k)) != cfg["model"]
     ):
         raise ValueError("Changed student")
-    write(marker(k, first), {"config": cfg, "files": files, "digest": digest(files)})
-    checked(k, first=first)
+    write(marker(k, family), {"config": cfg, "files": files, "digest": digest(files)})
+    checked(k, family=family)
 
 
 if __name__ == "__main__":
-    if sys.argv[2:] not in ([], ["open"]):
-        raise ValueError("Unknown lesson type")
-    run(sys.argv[1], sys.argv[2:] == ["open"])
+    run(*sys.argv[1:])

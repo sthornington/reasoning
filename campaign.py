@@ -37,6 +37,11 @@ def sequence_jobs():
     import rule_recover_fit as repair
     import rule_recover_holdout
     import rule_recover_map as recovery
+    import rule_recover_native
+    import rule_recover_prefix
+    import rule_recover_repeat
+    import rule_recover_residual
+    import rule_recover_steps
     import rule_recover_trial
     import rule_sequence_games as play
     import rule_sequence_transfer as transfer
@@ -85,7 +90,15 @@ def sequence_jobs():
         yield from rule_recover_trial.jobs(arm)
         if arm == "sequence4":
             yield from rule_recover_trial.openings(arm)
+            yield from rule_recover_steps.jobs()
+            yield rule_recover_native.job()
+            yield rule_recover_residual.job()
+            yield from rule_recover_prefix.jobs()
+            yield from rule_recover_repeat.jobs()
+    yield from rule_recover_trial.followup("sequence4", "self")
+    yield from rule_recover_repeat.jobs(True)
     yield from rule_recover_holdout.jobs()
+    yield from rule_recover_holdout.trials(rule_recover_holdout.FOLLOWUPS)
 
 
 def calibrate(seed):

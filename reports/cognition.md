@@ -18437,6 +18437,15 @@ Compare each physical file with the intact student on the same problems. Kept an
 | sequence4 | rule | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
 | sequence4 | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
 | sequence4 | All pairs | 56 | 32 | 8 | 1 | 25 | 48 | 8 | 40 | 1 | 23 |
+| sequence8 | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| sequence8 | order | 8 | 7 | 0 | 0 | 7 | 8 | 0 | 8 | 0 | 7 |
+| sequence8 | grid | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 8 | 0 | 8 |
+| sequence8 | evidence | 8 | 6 | 0 | 0 | 6 | 8 | 0 | 8 | 0 | 6 |
+| sequence8 | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| sequence8 | rule | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
+| sequence8 | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| sequence8 | All pairs | 56 | 32 | 0 | 0 | 32 | 48 | 0 | 48 | 0 | 30 |
 
 These comparisons hold bytes and parameter counts fixed. Joint only and Frozen only count successes unique to that path. The last four columns restrict the comparison to cases the teacher solved.
 
@@ -18574,6 +18583,7 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | fresh | plus13 | 207.70 | 1,597.97 | 1,656.00 | 52.92 | 3,306.89 |
 | fresh | plus17 | 181.80 | 1,597.19 | 1,656.00 | 52.92 | 3,306.11 |
 | fresh | sequence4 | 168.84 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| fresh | sequence8 | 117.06 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
 
 ### What did each additional cut cost before repair?
 
@@ -19278,6 +19288,7 @@ The [format check](ACTIVATIONS.md#did-reduced-files-infer-the-switch-order-but-f
 | seq-sparse | 12 | 2 | 12 | 12 | 16 | 16 | 3 |
 | seq-regret | 12 | 0 | 7 | 7 | 16 | 16 | 7 |
 | sequence4 | 5 | 0 | 0 | 0 | 16 | 16 | 0 |
+| sequence8 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
 
 The alternate games change the button labels and require two different orders with the same hidden assignment. Both requires success on the two goals. Losses count assignments the intact rerun solved and the candidate missed under each scoring rule. The existing teacher and earlier intact records are replayed from their actions.
 
@@ -19358,6 +19369,12 @@ The [intervention](ACTIVATIONS.md#can-repairing-the-surviving-blocks-recover-who
 | sequence4 | Check | mapped | 10, 13, 20, 22 | 0.1196 | 0.0520 | 0.0287 |
 | sequence4 | Check | random | 8, 14, 16, 23 | -0.0767 | 0.0104 | -0.1142 |
 | sequence4 | Check | spread | 0, 1, 3, 4, 6, 8, 9, 11, 12, 14, 15, 16, 20, 21, 23, 25 | -0.0216 | 0.0234 | -0.0526 |
+| sequence8 | Select | mapped | 12, 13, 20, 25 | 0.4512 | 0.1723 | 0.1154 |
+| sequence8 | Select | random | 11, 16, 21, 22 | 0.1870 | 0.0959 | 0.0016 |
+| sequence8 | Select | spread | 0, 1, 2, 3, 5, 6, 11, 12, 13, 14, 16, 17, 21, 22, 23, 25 | 0.1313 | 0.0847 | 0.0272 |
+| sequence8 | Check | mapped | 12, 13, 20, 25 | 0.5285 | 0.1858 | 0.1179 |
+| sequence8 | Check | random | 11, 16, 21, 22 | 0.2796 | 0.0860 | 0.0204 |
+| sequence8 | Check | spread | 0, 1, 2, 3, 5, 6, 11, 12, 13, 14, 16, 17, 21, 22, 23, 25 | 0.1806 | 0.0796 | 0.0283 |
 
 The first seven blocks have identical activations in both models. The table lists every remaining survivor by its original number. The score averages the smaller gain within each skill. It can be negative even if both overall gains are positive.
 
@@ -19378,6 +19395,17 @@ The first seven blocks have identical activations in both models. The table list
 | sequence4 | 22 | 0.2493 | 0.1229 | 0.1204 | 0.2665 | 0.0900 | 0.0900 |
 | sequence4 | 23 | -0.0456 | 0.0897 | -0.0984 | -0.1067 | 0.0432 | -0.1619 |
 | sequence4 | 25 | 0.0736 | 0.2646 | 0.0635 | 0.0650 | 0.2283 | 0.0551 |
+| sequence8 | 11 | -0.1054 | 0.0148 | -0.1562 | 0.0009 | -0.0137 | -0.0876 |
+| sequence8 | 12 | 0.0725 | 0.0236 | -0.0217 | 0.0154 | 0.0078 | -0.0472 |
+| sequence8 | 13 | 0.0242 | -0.0186 | -0.1047 | 0.0443 | 0.0237 | -0.0999 |
+| sequence8 | 14 | -0.1195 | 0.0049 | -0.1601 | -0.0571 | 0.0122 | -0.1741 |
+| sequence8 | 16 | -0.1433 | -0.0043 | -0.1896 | 0.0438 | 0.0560 | -0.1081 |
+| sequence8 | 17 | -0.0183 | 0.0114 | -0.0605 | -0.0489 | -0.0019 | -0.0745 |
+| sequence8 | 20 | 0.8073 | 0.1520 | 0.1366 | 0.9048 | 0.1695 | 0.1474 |
+| sequence8 | 21 | 0.2960 | 0.0611 | 0.0404 | 0.3036 | 0.0171 | -0.0073 |
+| sequence8 | 22 | 0.7006 | 0.3118 | 0.3118 | 0.7703 | 0.2845 | 0.2845 |
+| sequence8 | 23 | 0.4928 | 0.4185 | 0.3240 | 0.6687 | 0.3460 | 0.2965 |
+| sequence8 | 25 | 0.9009 | 0.5322 | 0.4514 | 1.1496 | 0.5421 | 0.4712 |
 
 The BF16 reconstruction reads the deployed tensors. Native agreement counts equal leading tokens with the actual reduced GGUF on the same verified prefixes. Error is the mean absolute difference in target loss from native inference. Parent and Reduced are unedited losses in BF16. The three gains average the individual baseline comparisons for the sites in each placement.
 
@@ -19393,6 +19421,16 @@ The BF16 reconstruction reads the deployed tensors. Native agreement counts equa
 | sequence4 | Check | verdict | 60 | 59 | 0.0149 | 0.0591 | 0.3266 | 0.0380 | 0.0525 | -0.0054 |
 | sequence4 | Check | logic | 276 | 266 | 0.0396 | 2.2710 | 2.2527 | 0.0441 | -0.0646 | -0.0181 |
 | sequence4 | Check | riddle | 77 | 74 | 0.0665 | 5.3066 | 5.0779 | 0.2605 | -0.1298 | -0.0209 |
+| sequence8 | Select | database | 56 | 55 | 0.0706 | 0.6338 | 5.2674 | 1.0047 | 0.2370 | 0.2232 |
+| sequence8 | Select | web | 66 | 64 | 0.0253 | 0.1184 | 1.7578 | 0.3297 | 0.0404 | 0.0720 |
+| sequence8 | Select | verdict | 60 | 60 | 0.0492 | 0.0413 | 2.1344 | 0.3215 | 0.2751 | 0.1579 |
+| sequence8 | Select | logic | 276 | 269 | 0.0349 | 2.2666 | 2.5131 | -0.1030 | -0.1131 | -0.0805 |
+| sequence8 | Select | riddle | 77 | 74 | 0.0660 | 5.2723 | 6.8960 | 0.7033 | 0.4956 | 0.2837 |
+| sequence8 | Check | database | 56 | 55 | 0.0849 | 1.2130 | 7.0077 | 1.3942 | 0.5197 | 0.4099 |
+| sequence8 | Check | web | 66 | 65 | 0.0319 | 0.0365 | 1.8581 | 0.2911 | 0.1562 | 0.0963 |
+| sequence8 | Check | verdict | 60 | 59 | 0.0549 | 0.0591 | 2.1302 | 0.2177 | 0.1830 | 0.0831 |
+| sequence8 | Check | logic | 276 | 270 | 0.0366 | 2.2710 | 2.5469 | -0.0553 | -0.0823 | -0.0585 |
+| sequence8 | Check | riddle | 77 | 73 | 0.0650 | 5.3066 | 7.0485 | 0.7948 | 0.6215 | 0.3725 |
 
 ### What can the smaller files recover from teacher demonstrations?
 
@@ -19403,6 +19441,12 @@ Each placement gets the same 44 updates and 737,280 trainable parameters. Mapped
 | sequence4 | mapped | 737,280 | 1,475,296 | 2,808,437,760 | 1,626,071,968 | 12.51% | 0.544 | 3.630 | 0.044 | 0.342 |
 | sequence4 | random | 737,280 | 1,475,296 | 2,808,437,760 | 1,626,071,968 | 12.51% | 0.550 | 3.654 | 0.040 | 0.335 |
 | sequence4 | spread | 737,280 | 1,476,960 | 2,808,437,760 | 1,626,073,632 | 12.51% | 0.562 | 3.676 | 0.037 | 0.225 |
+| sequence4 | open-mapped | 737,280 | 1,475,296 | 2,808,437,760 | 1,626,071,968 | 12.51% | 0.558 | 3.636 | 0.045 | 0.349 |
+| sequence4 | open-random | 737,280 | 1,475,296 | 2,808,437,760 | 1,626,071,968 | 12.51% | 0.565 | 3.663 | 0.043 | 0.340 |
+| sequence4 | open-spread | 737,280 | 1,476,960 | 2,808,437,760 | 1,626,073,632 | 12.51% | 0.574 | 3.675 | 0.047 | 0.232 |
+| sequence8 | mapped | 737,280 | 1,475,296 | 2,371,156,992 | 1,393,801,408 | 25.00% | 2.457 | 4.997 | 0.075 | 0.566 |
+| sequence8 | random | 737,280 | 1,475,296 | 2,371,156,992 | 1,393,801,408 | 25.00% | 2.546 | 5.084 | 0.075 | 0.649 |
+| sequence8 | spread | 737,280 | 1,476,960 | 2,371,156,992 | 1,393,803,072 | 25.00% | 2.369 | 4.980 | 0.063 | 0.514 |
 
 The models act independently without interventions. Direct uses the two offline catalogs, Year requires success under both phrasings on alternate records, and Fresh is the reused paired reasoning and game panel. Gained and Lost refer to the unedited smaller file. Kept and Missed divide the 120B teacher’s successes. The final columns restrict changes to those successes.
 
@@ -19414,12 +19458,24 @@ The models act independently without interventions. Direct uses the two offline 
 | sequence4 | direct | random | All readings | 48 | 36 | 10 | 22 | 15 | 3 | 33 | 21 | 12 | 14 | 3 |
 | sequence4 | direct | spread | All searches | 192 | 28 | 0 | 70 | 70 | 0 | 47 | 18 | 29 | 18 | 0 |
 | sequence4 | direct | spread | All readings | 48 | 36 | 10 | 25 | 19 | 4 | 33 | 20 | 13 | 14 | 4 |
+| sequence4 | direct | open-mapped | All searches | 192 | 28 | 0 | 56 | 56 | 0 | 47 | 12 | 35 | 12 | 0 |
+| sequence4 | direct | open-mapped | All readings | 48 | 36 | 10 | 18 | 16 | 8 | 33 | 12 | 21 | 10 | 8 |
+| sequence4 | direct | open-random | All searches | 192 | 28 | 0 | 83 | 83 | 0 | 47 | 25 | 22 | 25 | 0 |
+| sequence4 | direct | open-random | All readings | 48 | 36 | 10 | 23 | 14 | 1 | 33 | 22 | 11 | 13 | 1 |
+| sequence4 | direct | open-spread | All searches | 192 | 28 | 0 | 80 | 80 | 0 | 47 | 16 | 31 | 16 | 0 |
+| sequence4 | direct | open-spread | All readings | 48 | 36 | 10 | 22 | 19 | 7 | 33 | 14 | 19 | 11 | 7 |
 | sequence4 | year | mapped | Both Search | 120 | 24 | 0 | 31 | 31 | 0 | 45 | 12 | 33 | 12 | 0 |
 | sequence4 | year | mapped | Both Read | 24 | 11 | 5 | 0 | 0 | 5 | 18 | 0 | 18 | 0 | 5 |
 | sequence4 | year | random | Both Search | 120 | 24 | 0 | 30 | 30 | 0 | 45 | 14 | 31 | 14 | 0 |
 | sequence4 | year | random | Both Read | 24 | 11 | 5 | 0 | 0 | 5 | 18 | 0 | 18 | 0 | 5 |
 | sequence4 | year | spread | Both Search | 120 | 24 | 0 | 31 | 31 | 0 | 45 | 17 | 28 | 17 | 0 |
 | sequence4 | year | spread | Both Read | 24 | 11 | 5 | 1 | 0 | 4 | 18 | 1 | 17 | 0 | 4 |
+| sequence4 | year | open-mapped | Both Search | 120 | 24 | 0 | 21 | 21 | 0 | 45 | 3 | 42 | 3 | 0 |
+| sequence4 | year | open-mapped | Both Read | 24 | 11 | 5 | 1 | 1 | 5 | 18 | 1 | 17 | 1 | 5 |
+| sequence4 | year | open-random | Both Search | 120 | 24 | 0 | 34 | 34 | 0 | 45 | 20 | 25 | 20 | 0 |
+| sequence4 | year | open-random | Both Read | 24 | 11 | 5 | 3 | 2 | 4 | 18 | 3 | 15 | 2 | 4 |
+| sequence4 | year | open-spread | Both Search | 120 | 24 | 0 | 34 | 34 | 0 | 45 | 14 | 31 | 14 | 0 |
+| sequence4 | year | open-spread | Both Read | 24 | 11 | 5 | 1 | 1 | 5 | 18 | 1 | 17 | 1 | 5 |
 | sequence4 | fresh | mapped | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
 | sequence4 | fresh | mapped | order | 8 | 7 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
 | sequence4 | fresh | mapped | grid | 8 | 8 | 7 | 2 | 0 | 5 | 8 | 2 | 6 | 0 | 5 |
@@ -19447,6 +19503,33 @@ The models act independently without interventions. Direct uses the two offline 
 | sequence4 | fresh | spread | rule | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
 | sequence4 | fresh | spread | games | 12 | 11 | 0 | 1 | 1 | 0 | 12 | 1 | 11 | 1 | 0 |
 | sequence4 | fresh | spread | All pairs | 56 | 32 | 8 | 11 | 5 | 2 | 48 | 11 | 37 | 5 | 2 |
+| sequence4 | fresh | open-mapped | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4 | fresh | open-mapped | order | 8 | 7 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | open-mapped | grid | 8 | 8 | 7 | 2 | 0 | 5 | 8 | 2 | 6 | 0 | 5 |
+| sequence4 | fresh | open-mapped | evidence | 8 | 6 | 1 | 1 | 1 | 1 | 8 | 1 | 7 | 1 | 1 |
+| sequence4 | fresh | open-mapped | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | open-mapped | riddle | 8 | 1 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | open-mapped | rule | 8 | 2 | 0 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 |
+| sequence4 | fresh | open-mapped | games | 12 | 11 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| sequence4 | fresh | open-mapped | All pairs | 56 | 32 | 8 | 4 | 2 | 6 | 48 | 3 | 45 | 1 | 6 |
+| sequence4 | fresh | open-random | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4 | fresh | open-random | order | 8 | 7 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | open-random | grid | 8 | 8 | 7 | 1 | 0 | 6 | 8 | 1 | 7 | 0 | 6 |
+| sequence4 | fresh | open-random | evidence | 8 | 6 | 1 | 1 | 1 | 1 | 8 | 1 | 7 | 1 | 1 |
+| sequence4 | fresh | open-random | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | open-random | riddle | 8 | 1 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | open-random | rule | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| sequence4 | fresh | open-random | games | 12 | 11 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| sequence4 | fresh | open-random | All pairs | 56 | 32 | 8 | 2 | 1 | 7 | 48 | 2 | 46 | 1 | 7 |
+| sequence4 | fresh | open-spread | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4 | fresh | open-spread | order | 8 | 7 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | open-spread | grid | 8 | 8 | 7 | 5 | 0 | 2 | 8 | 5 | 3 | 0 | 2 |
+| sequence4 | fresh | open-spread | evidence | 8 | 6 | 1 | 4 | 4 | 1 | 8 | 4 | 4 | 4 | 1 |
+| sequence4 | fresh | open-spread | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | open-spread | riddle | 8 | 1 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | open-spread | rule | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| sequence4 | fresh | open-spread | games | 12 | 11 | 0 | 6 | 6 | 0 | 12 | 6 | 6 | 6 | 0 |
+| sequence4 | fresh | open-spread | All pairs | 56 | 32 | 8 | 9 | 4 | 3 | 48 | 9 | 39 | 4 | 3 |
 
 Seconds sum inference calls across each workload, excluding loading. Buffers include model, adapter, compute and KV allocations on the server.
 
@@ -19455,12 +19538,21 @@ Seconds sum inference calls across each workload, excluding loading. Buffers inc
 | sequence4 | mapped | direct | 18.00 | 1.41 | 3,180.15 |
 | sequence4 | random | direct | 18.15 | 1.41 | 3,180.15 |
 | sequence4 | spread | direct | 19.42 | 1.41 | 3,180.15 |
+| sequence4 | open-mapped | direct | 17.40 | 1.41 | 3,180.15 |
+| sequence4 | open-random | direct | 18.24 | 1.41 | 3,180.15 |
+| sequence4 | open-spread | direct | 19.29 | 1.41 | 3,180.15 |
 | sequence4 | mapped | year | 23.44 | 1.41 | 3,180.15 |
 | sequence4 | random | year | 23.62 | 1.41 | 3,180.15 |
 | sequence4 | spread | year | 25.04 | 1.41 | 3,180.15 |
+| sequence4 | open-mapped | year | 23.81 | 1.41 | 3,180.15 |
+| sequence4 | open-random | year | 24.24 | 1.41 | 3,180.15 |
+| sequence4 | open-spread | year | 24.55 | 1.41 | 3,180.15 |
 | sequence4 | mapped | fresh | 18.54 | 1.41 | 3,180.15 |
 | sequence4 | random | fresh | 55.56 | 1.41 | 3,180.15 |
 | sequence4 | spread | fresh | 35.72 | 1.41 | 3,180.15 |
+| sequence4 | open-mapped | fresh | 30.01 | 1.41 | 3,180.15 |
+| sequence4 | open-random | fresh | 47.79 | 1.41 | 3,180.15 |
+| sequence4 | open-spread | fresh | 30.49 | 1.41 | 3,180.15 |
 
 The game diagnostic requires two valid tests before inspecting the order. Spaces and Separators are the same checks used for the smaller cuts above. The arithmetic columns score single questions before pairing.
 
@@ -19470,6 +19562,9 @@ The game diagnostic requires two valid tests before inspecting the order. Spaces
 | sequence4 mapped | 6 | 0 | 0 | 0 | 16 | 16 | 0 |
 | sequence4 random | 11 | 0 | 0 | 0 | 16 | 16 | 0 |
 | sequence4 spread | 12 | 1 | 1 | 1 | 16 | 16 | 0 |
+| sequence4 open-mapped | 5 | 0 | 0 | 0 | 16 | 16 | 0 |
+| sequence4 open-random | 8 | 0 | 0 | 0 | 16 | 16 | 0 |
+| sequence4 open-spread | 12 | 6 | 6 | 6 | 16 | 16 | 0 |
 
 Each of the 112 unaided questions counts individually. Work limit counts student replies that reached the 741-token boundary. The teacher uses native generation. Game turns can fall below 36 after a failed move. All tokens includes game turns.
 
@@ -19481,6 +19576,9 @@ Each of the 112 unaided questions counts individually. Work limit counts student
 | sequence4 mapped | 112 | 23 | 1 | 3,646 | 24 | 3,936 |
 | sequence4 random | 112 | 22 | 5 | 7,633 | 35 | 11,659 |
 | sequence4 spread | 112 | 32 | 4 | 5,664 | 36 | 7,179 |
+| sequence4 open-mapped | 112 | 22 | 3 | 4,937 | 23 | 5,359 |
+| sequence4 open-random | 111 | 18 | 4 | 5,798 | 32 | 7,581 |
+| sequence4 open-spread | 112 | 33 | 4 | 5,949 | 36 | 6,717 |
 
 The first four action counts cover all initial responses. Correct database and Correct web require the missing source and its correct argument. Needs web counts cases where the web call must come first. Answers on readings counts an immediate decision when all evidence was supplied, before checking that decision. A and B denote different catalogs in Direct and two wordings of the same cases in Year. The [opening comparison](ACTIVATIONS.md#does-the-order-of-teacher-actions-teach-the-wrong-first-move) changes the history of 44 training requests. Those follow-up placements carry the open prefix.
 
@@ -19492,12 +19590,24 @@ The first four action counts cover all initial responses. Correct database and C
 | sequence4 | direct | B | random | 144 | 126 | 0 | 14 | 4 | 66 | 0 | 48 | 12 |
 | sequence4 | direct | A | spread | 96 | 72 | 0 | 24 | 0 | 70 | 0 | 0 | 24 |
 | sequence4 | direct | B | spread | 144 | 126 | 3 | 9 | 6 | 66 | 3 | 48 | 9 |
+| sequence4 | direct | A | open-mapped | 96 | 66 | 4 | 24 | 2 | 61 | 0 | 0 | 24 |
+| sequence4 | direct | B | open-mapped | 144 | 104 | 8 | 16 | 16 | 54 | 8 | 48 | 10 |
+| sequence4 | direct | A | open-random | 96 | 72 | 0 | 24 | 0 | 72 | 0 | 0 | 24 |
+| sequence4 | direct | B | open-random | 144 | 105 | 14 | 21 | 4 | 68 | 14 | 48 | 19 |
+| sequence4 | direct | A | open-spread | 96 | 73 | 0 | 23 | 0 | 69 | 0 | 0 | 23 |
+| sequence4 | direct | B | open-spread | 144 | 117 | 7 | 15 | 5 | 68 | 7 | 48 | 15 |
 | sequence4 | year | A | mapped | 144 | 144 | 0 | 0 | 0 | 72 | 0 | 48 | 0 |
 | sequence4 | year | B | mapped | 144 | 144 | 0 | 0 | 0 | 72 | 0 | 48 | 0 |
 | sequence4 | year | A | random | 144 | 126 | 2 | 16 | 0 | 72 | 2 | 48 | 16 |
 | sequence4 | year | B | random | 144 | 144 | 0 | 0 | 0 | 70 | 0 | 48 | 0 |
 | sequence4 | year | A | spread | 144 | 125 | 8 | 11 | 0 | 72 | 7 | 48 | 11 |
 | sequence4 | year | B | spread | 144 | 142 | 1 | 1 | 0 | 72 | 1 | 48 | 1 |
+| sequence4 | year | A | open-mapped | 144 | 92 | 31 | 21 | 0 | 52 | 15 | 48 | 15 |
+| sequence4 | year | B | open-mapped | 144 | 136 | 5 | 3 | 0 | 68 | 4 | 48 | 3 |
+| sequence4 | year | A | open-random | 144 | 102 | 20 | 22 | 0 | 72 | 20 | 48 | 22 |
+| sequence4 | year | B | open-random | 144 | 127 | 13 | 4 | 0 | 71 | 13 | 48 | 4 |
+| sequence4 | year | A | open-spread | 144 | 118 | 10 | 16 | 0 | 72 | 10 | 48 | 16 |
+| sequence4 | year | B | open-spread | 144 | 141 | 2 | 1 | 0 | 70 | 2 | 48 | 1 |
 
 These comparisons restrict attention to the teacher’s successful decisions. Gains and losses count questions. Better, worse and tied count topics by net change. The exploratory two-sided p-value exchanges the two file labels within whole topics. It assumes exchangeability and has no correction for multiple comparisons.
 
@@ -19507,18 +19617,160 @@ These comparisons restrict attention to the teacher’s successful decisions. Ga
 | sequence4 | direct | All searches | random | mapped | 14 | 16 | 4 | 2 | 3 | 2 | 19 | 0.7500 |
 | sequence4 | direct | All searches | intact | random | 10 | 14 | 14 | 10 | 9 | 6 | 9 | 0.6488 |
 | sequence4 | direct | All searches | intact | spread | 10 | 18 | 17 | 9 | 10 | 6 | 8 | 0.3067 |
+| sequence4 | direct | All searches | intact | open-mapped | 10 | 12 | 11 | 9 | 7 | 6 | 11 | 0.8667 |
+| sequence4 | direct | All searches | mapped | open-mapped | 16 | 12 | 2 | 6 | 2 | 5 | 17 | 0.3594 |
+| sequence4 | direct | All searches | intact | open-random | 10 | 25 | 24 | 9 | 12 | 6 | 6 | 0.0915 |
+| sequence4 | direct | All searches | random | open-random | 14 | 25 | 15 | 4 | 9 | 0 | 15 | 0.0039 |
+| sequence4 | direct | All searches | intact | open-spread | 10 | 16 | 16 | 10 | 10 | 6 | 8 | 0.4668 |
+| sequence4 | direct | All searches | spread | open-spread | 18 | 16 | 0 | 2 | 0 | 2 | 22 | 0.5000 |
 | sequence4 | direct | All readings | intact | mapped | 28 | 12 | 1 | 17 | 0 | 12 | 12 | 0.0005 |
 | sequence4 | direct | All readings | random | mapped | 21 | 12 | 2 | 11 | 1 | 8 | 15 | 0.0312 |
 | sequence4 | direct | All readings | intact | random | 28 | 21 | 3 | 10 | 2 | 6 | 16 | 0.1484 |
 | sequence4 | direct | All readings | intact | spread | 28 | 20 | 1 | 9 | 1 | 7 | 16 | 0.0547 |
+| sequence4 | direct | All readings | intact | open-mapped | 28 | 12 | 1 | 17 | 1 | 16 | 7 | 0.0003 |
+| sequence4 | direct | All readings | mapped | open-mapped | 12 | 12 | 8 | 8 | 5 | 6 | 13 | 1.0000 |
+| sequence4 | direct | All readings | intact | open-random | 28 | 22 | 3 | 9 | 2 | 7 | 15 | 0.1484 |
+| sequence4 | direct | All readings | random | open-random | 21 | 22 | 3 | 2 | 3 | 2 | 19 | 1.0000 |
+| sequence4 | direct | All readings | intact | open-spread | 28 | 14 | 0 | 14 | 0 | 13 | 11 | 0.0002 |
+| sequence4 | direct | All readings | spread | open-spread | 20 | 14 | 2 | 8 | 2 | 7 | 15 | 0.1484 |
 | sequence4 | year | Both Search | intact | mapped | 15 | 12 | 12 | 15 | 3 | 5 | 4 | 0.5625 |
 | sequence4 | year | Both Search | random | mapped | 14 | 12 | 2 | 4 | 2 | 4 | 6 | 0.6875 |
 | sequence4 | year | Both Search | intact | random | 15 | 14 | 14 | 15 | 5 | 4 | 3 | 1.0000 |
 | sequence4 | year | Both Search | intact | spread | 15 | 17 | 16 | 14 | 4 | 3 | 5 | 0.7656 |
+| sequence4 | year | Both Search | intact | open-mapped | 15 | 3 | 2 | 14 | 0 | 7 | 5 | 0.0156 |
+| sequence4 | year | Both Search | mapped | open-mapped | 12 | 3 | 1 | 10 | 0 | 8 | 4 | 0.0078 |
+| sequence4 | year | Both Search | intact | open-random | 15 | 20 | 18 | 13 | 5 | 2 | 5 | 0.2812 |
+| sequence4 | year | Both Search | random | open-random | 14 | 20 | 9 | 3 | 6 | 0 | 6 | 0.0312 |
+| sequence4 | year | Both Search | intact | open-spread | 15 | 14 | 14 | 15 | 2 | 3 | 7 | 1.0000 |
+| sequence4 | year | Both Search | spread | open-spread | 17 | 14 | 0 | 3 | 0 | 3 | 9 | 0.2500 |
 | sequence4 | year | Both Read | intact | mapped | 11 | 0 | 0 | 11 | 0 | 11 | 1 | 0.0010 |
 | sequence4 | year | Both Read | random | mapped | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
 | sequence4 | year | Both Read | intact | random | 11 | 0 | 0 | 11 | 0 | 11 | 1 | 0.0010 |
 | sequence4 | year | Both Read | intact | spread | 11 | 1 | 1 | 11 | 0 | 10 | 2 | 0.0020 |
+| sequence4 | year | Both Read | intact | open-mapped | 11 | 1 | 0 | 10 | 0 | 10 | 2 | 0.0020 |
+| sequence4 | year | Both Read | mapped | open-mapped | 0 | 1 | 1 | 0 | 1 | 0 | 11 | 1.0000 |
+| sequence4 | year | Both Read | intact | open-random | 11 | 3 | 2 | 10 | 0 | 8 | 4 | 0.0078 |
+| sequence4 | year | Both Read | random | open-random | 0 | 3 | 3 | 0 | 3 | 0 | 9 | 0.2500 |
+| sequence4 | year | Both Read | intact | open-spread | 11 | 1 | 1 | 11 | 0 | 10 | 2 | 0.0020 |
+| sequence4 | year | Both Read | spread | open-spread | 1 | 1 | 1 | 1 | 1 | 1 | 10 | 1.0000 |
+
+### Can a wrong total still move in the right direction?
+
+Each arithmetic pair raises just the last withdrawal by one. A decrease of one is necessary for both answers to be correct. It does not show that the starting total was right. These are the original 768-token unaided responses. The token count covers all sixteen questions.
+
+| File | Integer pairs /8 | Decreased by one | Correct pairs | Individual /16 | Tokens |
+|---|---:|---:|---:|---:|---:|
+| teacher | 7 | 7 | 7 | 15 | 4670 |
+| layout-q3-other | 8 | 8 | 8 | 16 | 8530 |
+| sequence4 | 8 | 1 | 0 | 0 | 8007 |
+| mapped | 8 | 3 | 0 | 0 | 412 |
+| random | 8 | 5 | 0 | 0 | 468 |
+| spread | 8 | 7 | 0 | 0 | 462 |
+| open-mapped | 8 | 4 | 0 | 0 | 391 |
+| open-random | 8 | 5 | 0 | 0 | 447 |
+| open-spread | 8 | 7 | 0 | 0 | 430 |
+
+### Which intermediate balance restores the final answer?
+
+This [diagnostic](ACTIVATIONS.md#where-does-the-short-calculation-first-fail) lets each repair continue a partially supplied calculation on sixteen development problems. Free starts with no calculation. Multiply supplies the initial factors and equals sign. Withdraw also gives the product, the list of earlier withdrawals and the next equals sign. Finish also supplies the correct subtotal and last subtraction. Changed shifts the subtotal by three units while keeping the width fixed. The model has 128 tokens to complete its own answer without a forced closing marker.
+
+Closed counts finished work and a terminated response. The next five columns require the exact compact training prefix through each step, including any supplied part. A mismatch can reflect formatting. Correct checks the actual final answer independently. Follows counts answers implied by the changed subtotal. Switched also requires a correct answer on that same problem with the true subtotal.
+
+| File | Supplied | Closed | Factors | Product | List | Subtotal | Last expression | Correct /16 | Pairs /8 | Follows | Switched |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| mapped | free | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – |
+| mapped | multiply | 16 | 16 | 8 | 0 | 0 | 0 | 0 | 0 | – | – |
+| mapped | withdraw | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | – | – |
+| mapped | finish | 16 | 16 | 16 | 16 | 16 | 16 | 14 | 6 | – | – |
+| mapped | changed | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 13 | 12 |
+| random | free | 16 | 14 | 10 | 0 | 0 | 0 | 0 | 0 | – | – |
+| random | multiply | 16 | 16 | 10 | 0 | 0 | 0 | 0 | 0 | – | – |
+| random | withdraw | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | – | – |
+| random | finish | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 8 | – | – |
+| random | changed | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 15 | 15 |
+| spread | free | 16 | 16 | 12 | 4 | 0 | 0 | 0 | 0 | – | – |
+| spread | multiply | 16 | 16 | 12 | 4 | 0 | 0 | 0 | 0 | – | – |
+| spread | withdraw | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | – | – |
+| spread | finish | 16 | 16 | 16 | 16 | 16 | 16 | 15 | 7 | – | – |
+| spread | changed | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 15 | 14 |
+| open-spread | free | 16 | 16 | 12 | 2 | 0 | 0 | 0 | 0 | – | – |
+| open-spread | multiply | 16 | 16 | 12 | 2 | 0 | 0 | 0 | 0 | – | – |
+| open-spread | withdraw | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | – | – |
+| open-spread | finish | 16 | 16 | 16 | 16 | 16 | 16 | 15 | 7 | – | – |
+| open-spread | changed | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 15 | 14 |
+
+### How far can the repair carry the running balance?
+
+Each column checks the next number after one of four withdrawals. List presents all withdrawals up to that point. Single gives the true previous balance and one subtraction. Chain adds the earlier worked calculations. [The probes](ACTIVATIONS.md#how-many-withdrawals-can-the-model-combine) share the same opening calculation. Invalid means no leading integer terminated within eight tokens. Each column counts sixteen questions covering eight different histories. The two questions in a pair differ only in a later withdrawal.
+
+| File | Format | Step 1 | Step 2 | Step 3 | Step 4 | Invalid 1 | Invalid 2 | Invalid 3 | Invalid 4 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| spread | list | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| spread | single | 6 | 4 | 8 | 12 | 0 | 0 | 0 | 0 |
+| spread | chain | 6 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| random | list | 7 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| random | single | 7 | 6 | 7 | 2 | 0 | 0 | 0 | 0 |
+| random | chain | 7 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| open-spread | list | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| open-spread | single | 5 | 5 | 7 | 9 | 0 | 0 | 0 | 0 |
+| open-spread | chain | 5 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+
+### Does the running balance result repeat on new histories?
+
+Each file faced [48 new histories](ACTIVATIONS.md#does-a-correct-example-have-to-come-from-the-same-problem). First and Fourth measure a single new subtotal with its operands given. Example inserts three unrelated worked subtractions. List combines four subtractions. Chain gives the three preceding steps from the same calculation. Changed modifies just the last operand in the supplied expression. Both requires the original and changed subtotals. For these probes, invalid means no integer at the start ending within eight tokens.
+
+Unaided and Demo instead require the entire final answer within 128 generated tokens. Demo adds only an unrelated calculation before generation. These short completions are separate from standard 768-token scores. Here invalid means an unfinished reply or a response that is not an integer.
+
+| File | Count | First | Example first | List | Fourth | Example fourth | Chain | Changed | Unaided | Demo | Both |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| spread | correct | 29 | 19 | 2 | 26 | 19 | 46 | 40 | 1 | 0 | 40 |
+| spread | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | – |
+| random | correct | 26 | 12 | 1 | 15 | 18 | 46 | 39 | 1 | 0 | 39 |
+| random | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 16 | – |
+| open-spread | correct | 29 | 20 | 2 | 22 | 16 | 46 | 39 | 0 | 0 | 39 |
+| open-spread | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 26 | – |
+
+The paired comparison below uses the same fourth operation in each version. The Chain only column counts problems recovered when the preceding calculations belong to the current problem. Other only counts the reverse.
+
+| File | Other context | Both correct | Chain only | Other only | Neither |
+|---|---|---:|---:|---:|---:|
+| spread | list | 2 | 44 | 0 | 2 |
+| spread | single | 25 | 21 | 1 | 1 |
+| spread | example-last | 19 | 27 | 0 | 2 |
+| random | list | 1 | 45 | 0 | 2 |
+| random | single | 15 | 31 | 0 | 2 |
+| random | example-last | 18 | 28 | 0 | 2 |
+| open-spread | list | 2 | 44 | 0 | 2 |
+| open-spread | single | 21 | 25 | 1 | 1 |
+| open-spread | example-last | 16 | 30 | 0 | 2 |
+
+### How much work could the intact student supply?
+
+The intact 3.22B student generated its own work on the same training questions. Only pairs with two voluntarily completed, correct answers were accepted. All six [training variants](ACTIVATIONS.md#can-a-smaller-file-perform-the-whole-calculation-on-its-own) retain the same final answer tokens and tool lessons. The totals below count work tokens on accepted pairs, excluding the closing marker. The intact student's answers were checked against the solver. The intermediate work can contain errors.
+
+| Skill | Accepted /44 | Original work tokens | Native work tokens |
+|---|---:|---:|---:|
+| arithmetic | 39 | 2790 | 30010 |
+| ordering | 8 | 216 | 9099 |
+
+### At which gap does the next digit change?
+
+This [residual intervention](ACTIVATIONS.md#where-do-missing-blocks-change-the-next-digit) uses the intact student's prefixes from accepted arithmetic training pairs. Input covers the prompt before the work marker. Work covers the marker and all subsequent positions that predict a response token. The loss averages negative log probability in nats over digits within each question and then over questions. Gain is the reduction relative to the better of the unedited file and the displacement toward a different problem. A positive gain supports the intervention on these supplied prefixes. All groups are training examples.
+
+| Split | Questions | Digits | Block | Segment | Intact | Reduced | Same question | Different question | Gain | Selected |
+|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---|
+| Select | 16 | 2054 | 8 | input | 0.0097 | 0.1459 | 0.1239 | 0.6226 | 0.0220 |  |
+| Select | 16 | 2054 | 19 | input | 0.0097 | 0.1459 | 0.1457 | 0.8090 | 0.0002 |  |
+| Select | 16 | 2054 | 25 | input | 0.0097 | 0.1459 | 0.1479 | 0.1475 | -0.0020 |  |
+| Select | 16 | 2054 | 8 | work | 0.0097 | 0.1459 | 0.1211 | 3.5406 | 0.0248 |  |
+| Select | 16 | 2054 | 19 | work | 0.0097 | 0.1459 | 0.0270 | 14.0478 | 0.1189 |  |
+| Select | 16 | 2054 | 25 | work | 0.0097 | 0.1459 | 0.0097 | 11.6026 | 0.1362 | Yes |
+| Check | 16 | 2053 | 8 | input | 0.0075 | 0.1283 | 0.1125 | 0.5542 | 0.0158 |  |
+| Check | 16 | 2053 | 19 | input | 0.0075 | 0.1283 | 0.1298 | 0.6582 | -0.0015 |  |
+| Check | 16 | 2053 | 25 | input | 0.0075 | 0.1283 | 0.1297 | 0.1301 | -0.0014 |  |
+| Check | 16 | 2053 | 8 | work | 0.0075 | 0.1283 | 0.1071 | 3.6435 | 0.0212 |  |
+| Check | 16 | 2053 | 19 | work | 0.0075 | 0.1283 | 0.0274 | 14.9344 | 0.1009 |  |
+| Check | 16 | 2053 | 25 | work | 0.0075 | 0.1283 | 0.0075 | 11.9220 | 0.1208 | Yes |
 
 ### Which successes changed with each additional cut or repair?
 

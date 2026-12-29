@@ -3791,3 +3791,46 @@ The first three training arms used the same 528 tool lessons. All 88 web request
 In each batch supply the exhibit card up front in one of the two web lessons. Remove the action that retrieved it and restore the two available calls. Keep the card text and all other evidence, including irrelevant measurements. Alternate the changed comparison direction across batches. Verify that the resulting prompt requires a web request and independently check the minimal path through the verdict. Leave the other 484 tool examples and every reasoning example alone. Preserve target tokens, example order, initialization, optimizer, rank and placement. Fit all three placements on the four-block file.
 
 Predict more correct initial web requests on the 48 direct cases requiring that first action, plus more complete teacher searches without fewer teacher readings. Check the alternate records under both wordings, unaided reasoning and games. Report changes for each placement against its own earlier fit. Keep this exploratory follow-up separate from the frozen evaluation of the original six adapters.
+
+### Where does the short calculation first fail?
+
+The distributed repair decreased its arithmetic answer by one on seven of eight paired questions after the final withdrawal increased by one. All sixteen totals were wrong. For each of the original three adapters and the distributed opening variant, reproduce the task with 128 generated tokens and no forced answer. Measure exact matches to the compact training format through operand copying, multiplication, the earlier withdrawal expression, its result and the final expression. A formatting difference can break this test. Score the final answer independently.
+
+Intervene by supplying the true multiplication expression, then in a separate test supply the correct product and the earlier withdrawal expression. In the third intervention provide all operations and intermediate results up to the last subtraction, without its answer. In a control add or subtract three to both copies of the penultimate balance. Keep the supplied prefix length the same and the shift fixed within each pair. Predict that the distributed repair gets more final answers right with the last operation supplied, and follows at least half the changed balances on the same questions it solved with the real balance. These supplied calculations are diagnostics on reused examples. They cannot earn credit for unaided performance.
+
+### Can the compressed student learn the intact student's way of working?
+
+The intact model used 8,530 tokens on the sixteen arithmetic questions, compared with 462 for the distributed repair. On the original training questions only, let the intact 3.22B deployment generate its own work for 44 arithmetic and 44 ordering pairs. Use the same 768-token ceiling. Keep a pair only if both answers match the independent solver, the model ends work voluntarily and the format passes validation. Keep the original short calculations for all other pairs. Correct answers do not certify every intermediate step. Preserve the exact final answer tokens and every teacher tool example. Keep all generated training work private.
+
+### Where do missing blocks change the next digit?
+
+In the four-block cut, original blocks 8, 19 and 25 follow gaps. At each entrance replace the entire residual stream with the intact one for the same tokens. Change either the input before the work marker or all positions predicting the response, starting with that marker. This measures the cumulative difference at each interface. It cannot isolate the preceding block alone. Compare against the unassisted file and a perturbation of matching length toward the intact state from a different problem. Align control positions by offset in each segment, clamping at the other sequence's last available position. Verify unchanged states before the first gap and exact recovery of baseline losses on rollback.
+
+Use the first sixteen qualifying arithmetic training pairs, in groups of two pairs. Average negative log probability over every digit in the native work and final answer, then equally over questions. Select the interface and segment with the greatest improvement over the stronger control in alternating groups. Check the other groups without changing that choice. All prefixes are supplied. The experiment tests a possible training signal. Only unsupplied evaluation after a real weight change counts toward the goal.
+
+### Can a smaller file perform the whole calculation on its own?
+
+Keep the distributed adapter at sixteen sites with 737,280 learned parameters and repeat the original 44 updates with the original tool lessons. Split reasoning into identical batches of eight, two and two to fit longer work. Maintain equal weight per lesson. Fit six versions.
+
+1. **Short** repeats the compact arithmetic curriculum with the new batching.
+2. **Chain** expands the string of subtractions into one independently checked subtraction at a time. The last subtraction and answer field stay unchanged.
+3. **Math** uses the intact student's verified arithmetic work.
+4. **Both** also uses the intact student's verified ordering work.
+5. **Best** follows Both and adds a penalty on the selected residuals for each accepted arithmetic pair. Normalize each vector to unit length, average the squared distances and divide by the starting error for this pair and segment. Add one tenth of this ratio to the loss.
+6. **Other** uses the identical penalty at the same block on the other segment.
+
+The first prediction is that Chain recovers more arithmetic pairs than Short. The second is that Best recovers more of the teacher's reasoning pairs than both Other and Both without losing any teacher game wins or successful tool decisions. These comparisons use the same development panels. Repeat the entire tool suite after adapter removal. Keep this test separate from the previously locked comparison across sizes.
+
+### How many withdrawals can the model combine?
+
+On all sixteen arithmetic problems use the same question and true multiplication. At each of the first four withdrawals present either the list so far, the right starting balance with just the latest subtraction, or the sequence of previous completed calculations followed by that subtraction. End each prefix at the equals sign. Require the very next tokens to give the exact new balance followed by a non-digit within eight tokens. Count invalid replies separately. The three versions are identical at the first step. Both members of each pair have the same four early withdrawals, so these are eight distinct calculations per step. The final withdrawal still differs in the question. Compare the original distributed and random placements and the distributed opening variant. Predict that shortening the fourth calculation to a single subtraction improves its answer.
+
+### Does a correct example have to come from the same problem?
+
+Use the first member of each pair from three new evaluation draws starting with seed 369171. Check for duplicate histories and overlap with the previous panel and the locked comparison. Keep all 48 histories. At the fourth withdrawal contrast the compact list, the single operation with the true balance, the same operation following its three worked steps and the same operation following three unrelated worked examples of matched width. The unrelated calculations use other balances, with none equal to the current subtotals or final result. Change the fourth withdrawal in the supplied work by one while keeping the user question fixed. Require both the original and changed results. Keep questions in the same batch slots across conditions.
+
+Predict more correct subtotals following the true history than the compact list. Compare the unrelated example with no example on both the first and fourth withdrawals to test whether format alone helps. Also ask for the entire final answer with no hints and with only the unrelated calculations. The model must generate a finished answer within 128 new tokens. These two tests supply no part of the target calculation. Keep them separate from the eight-token next-number diagnostics. Evaluate all three original probe files and all six fixed training variants.
+
+### Can the opening and calculation changes transfer?
+
+Before scoring any of the locked 56 pairs or twelve games, register a secondary comparison of the three opening changes and all six arithmetic variants. Preserve the original placements and both depth reductions in the primary comparison. Use the same teacher scores and scoring rules, then publish the extension separately. Compare each opening change with the same placement. Compare Short with the original distributed fit, Chain and Math with Short, Both with Math and the two residual penalties with Both. Expect the distributed opening change to gain strict game wins and the Chain variant to solve more arithmetic pairs. Require the selected penalty to preserve more teacher pairs than the other segment and the unpenalized fit without losing teacher game successes. Keep zero differences inconclusive. Do not refit on this draw.

@@ -217,8 +217,10 @@ def deployment():
         files = read(m.large.DONE)["files"]
         parent = files[k]
         adapters = fit.checked(k)
-        if fit.marker(k, True).exists():
-            adapters.update(fit.checked(k, first=True))
+        if fit.marker(k, "open").exists():
+            adapters.update(fit.checked(k, family="open"))
+        if k == "sequence4" and fit.marker(k, "self").exists():
+            adapters.update(fit.checked(k, family="self"))
         for method, rec in adapters.items():
             size = rec["bytes"] + parent["bytes"]
             losses = rec["losses"]
@@ -241,6 +243,8 @@ def deployment():
         for panel in trial.PANELS:
             if panel in trial.live.PANELS:
                 for reset in trial.BACK:
+                    if reset == trial.SELF_RESET and k != "sequence4":
+                        continue
                     if trial.marker(k, reset, panel).exists():
                         trial.checked(k, reset, panel)
             methods = [a for a in adapters if trial.marker(k, a, panel).exists()]
@@ -382,5 +386,133 @@ def deployment():
     return lines
 
 
+def arithmetic():
+    import rule_recover_prefix as prefix
+    import rule_recover_repeat as repeat
+    import rule_recover_residual as residual
+    import rule_recover_self as study
+    from rule_recover_steps import BASE
+
+    rows = []
+    names = [
+        "teacher",
+        trial.t.j.wide.MODEL,
+        BASE,
+        *m.METHODS,
+        *fit.opening.PLACEMENTS,
+        *study.SKILLS,
+    ]
+    for name in names:
+        if name in names[:2]:
+            path = trial.c.fresh.marker(name)
+            if not path.exists():
+                continue
+            trial.c.fresh.checked(name)
+        elif name == BASE:
+            path = trial.reference(BASE, "fresh")
+            if not path.exists():
+                continue
+            trial.t.checked(BASE, "fresh", read(m.large.DONE)["files"])
+        else:
+            path = trial.marker(BASE, name, "fresh")
+            if not path.exists():
+                continue
+            trial.checked(BASE, name, "fresh")
+        qs = [q for q in trial.c.fresh.panel()[0] if q.domain == "balance"]
+        before = [r for r in read(path)["rows"] if r["domain"] == "balance"]
+        if (
+            len(qs) != 16
+            or [q.uid for q in qs] != [r["uid"] for r in before]
+            or any(
+                int(a.answer) - int(b.answer) != 1
+                for a, b in zip(qs[::2], qs[1::2], strict=True)
+            )
+        ):
+            raise ValueError("Misaligned arithmetic")
+        valid = delta = solved = 0
+        for a, b in zip(before[::2], before[1::2], strict=True):
+            solved += a["correct"] and b["correct"]
+            if all(x["done"] and str(x["pred"]).lstrip("-").isdigit() for x in (a, b)):
+                valid += 1
+                delta += int(a["pred"]) - int(b["pred"]) == 1
+        rows.append(
+            row(
+                name,
+                valid,
+                delta,
+                solved,
+                sum(v["correct"] for v in before),
+                sum(v["length"] for v in before),
+            )
+        )
+    lines = []
+    if rows:
+        lines = [
+            "### Can a wrong total still move in the right direction?",
+            "",
+            "Each arithmetic pair raises just the last withdrawal by one. A decrease of one is necessary for both answers to be correct. It does not show that the starting total was right. These are the original 768-token unaided responses. The token count covers all sixteen questions.",
+            "",
+            "| File | Integer pairs /8 | Decreased by one | Correct pairs | Individual /16 | Tokens |",
+            "|---|---:|---:|---:|---:|---:|",
+            *rows,
+            "",
+        ]
+    lines += prefix.steps.report() + prefix.report() + repeat.report()
+
+    native = residual.native
+    if not native.DONE.exists():
+        return lines
+    groups = native.checked()
+    lines += [
+        "### How much work could the intact student supply?",
+        "",
+        "The intact 3.22B student generated its own work on the same training questions. Only pairs with two voluntarily completed, correct answers were accepted. All six [training variants](ACTIVATIONS.md#can-a-smaller-file-perform-the-whole-calculation-on-its-own) retain the same final answer tokens and tool lessons. The totals below count work tokens on accepted pairs, excluding the closing marker. The intact student's answers were checked against the solver. The intermediate work can contain errors.",
+        "",
+        "| Skill | Accepted /44 | Original work tokens | Native work tokens |",
+        "|---|---:|---:|---:|",
+    ]
+    lessons = fit.lessons.checked()
+    for name, pairs in groups.items():
+        idx = native.SKILLS[name]
+        short = sum(t.index(35) for j in pairs for _, t in lessons[j][1][idx : idx + 2])
+        lines.append(
+            row(
+                name,
+                len(pairs),
+                short,
+                sum(len(v) for pair in pairs.values() for v in pair),
+            )
+        )
+    lines.append("")
+    if not residual.DONE.exists():
+        return lines
+    pick, splits = residual.checked()
+    data = read(residual.DONE)["data"]
+    lines += [
+        "### At which gap does the next digit change?",
+        "",
+        "This [residual intervention](ACTIVATIONS.md#where-do-missing-blocks-change-the-next-digit) uses the intact student's prefixes from accepted arithmetic training pairs. Input covers the prompt before the work marker. Work covers the marker and all subsequent positions that predict a response token. The loss averages negative log probability in nats over digits within each question and then over questions. Gain is the reduction relative to the better of the unedited file and the displacement toward a different problem. A positive gain supports the intervention on these supplied prefixes. All groups are training examples.",
+        "",
+        "| Split | Questions | Digits | Block | Segment | Intact | Reduced | Same question | Different question | Gain | Selected |",
+        "|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for i, split in enumerate(splits):
+        part = data[i::2]
+        parent = mean(x for group in part for x in group["parent"])
+        for (phase, site), (gain, base, same, other) in split.items():
+            lines.append(
+                row(
+                    ["Select", "Check"][i],
+                    len(part) * 4,
+                    sum(g["digits"] for g in part),
+                    site,
+                    phase,
+                    *(f"{x:.4f}" for x in (parent, base, same, other, gain)),
+                    "Yes" if [phase, site] == pick else "",
+                )
+            )
+    return [*lines, ""]
+
+
 def report():
-    return mapping() + deployment() + holdout.report()
+    return mapping() + deployment() + arithmetic() + holdout.report()

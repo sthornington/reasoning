@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The compressed student can use a running balance when earlier steps are supplied. With 48 new problems, the distributed repair got 46 fourth balances right with the correct steps and two with a list. It solved one whole problem unaided in 128 tokens.
+
+[Fresh calculations](INQUIRY.md#did-the-arithmetic-pattern-repeat-on-new-problems) · [Where did the calculation break?](INQUIRY.md#could-the-smaller-files-still-do-the-last-subtraction) · [Which activations helped?](INQUIRY.md#which-internal-states-helped-the-next-digit) · [Did better first moves help?](INQUIRY.md#did-learning-when-to-search-improve-whole-decisions)
+
 After removing four blocks, an adapter spread across sixteen sites recovered 70 of 192 searches. It shared only two of those successes with the intact student. It solved eleven of 56 reasoning pairs and missed every arithmetic question. The 120B teacher solved 48 pairs.
 
 [Where did the search gains come from?](INQUIRY.md#did-the-student-recover-the-same-decisions) · [Which sites best preserved reasoning?](INQUIRY.md#what-did-the-adapters-do-to-unaided-thinking) · [Deployment results](reports/cognition.md#what-can-the-smaller-files-recover-from-teacher-demonstrations)
@@ -7343,3 +7347,74 @@ The same exported files faced 56 pairs of questions and twelve games with 768 to
 At sixteen sites the student gained five teacher pairs and lost two relative to the untrained cut. Its eleven successes comprised seven grid pairs and four evidence pairs. It won one game. All three adapters returned valid integers on all sixteen arithmetic questions and answered all sixteen incorrectly. Faster completion leaves a substantial reasoning gap.
 
 The sixteen-site file plus adapter occupies 1,626,073,632 bytes, 12.51% below the intact student. It has 2,808,437,760 stored parameters including padding. The server allocated 3,180.15 MiB. The whole question and game panel took 35.72 seconds in inference calls. Shorter answers explain part of that reduction. This timing does not measure single-token latency.
+
+### Did learning when to search improve whole decisions?
+
+Changing the history shown before 44 web requests improved the first move at all three placements. Every target token, including every final answer, stayed fixed. Correct opening web requests count the 48 problems where the web source must come first. The two teacher columns count the teacher's successes that the edited student also solves.
+
+| Placement | Web first /48 | Search /192 | Teacher search /47 | Read /48 | Teacher read /33 | Reasoning /56 | Games /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Four mapped sites | 0 → 8 | 62 → 56 | 16 → 12 | 12 → 18 | 12 → 12 | 5 → 4 | 0 → 0 |
+| Four random sites | 0 → 14 | 67 → 83 | 14 → 25 | 22 → 23 | 21 → 22 | 5 → 2 | 0 → 0 |
+| Sixteen sites | 3 → 7 | 70 → 80 | 18 → 16 | 25 → 22 | 20 → 14 | 11 → 9 | 1 → 6 |
+
+Only the four random sites met the [prediction for tool use](ACTIVATIONS.md#does-the-order-of-teacher-actions-teach-the-wrong-first-move). That file gained fifteen searches the teacher had solved and lost four. Across the 24 topics, nine improved on balance, none worsened and fifteen tied. On a different year under two wordings, teacher search overlap rose from 14 to 20 of 45. Six topics improved, none worsened and six tied. These reused panels and this single placement seed support a follow-up. They do not establish that random sites are generally better.
+
+**The largest search gain came with the weakest reasoning score.** That file still missed 22 teacher searches and eleven teacher readings. It kept only three of the intact student's 28 searches. The distributed file gained five strict game wins and lost none. All six wins were games that both the teacher and intact student won. No placement solved any of the sixteen arithmetic questions. Removing the new adapters restored both tool panels exactly.
+
+### Could the smaller files still do the last subtraction?
+
+The distributed repair returned sixteen wrong totals but [lowered its answer by exactly one](reports/cognition.md#can-a-wrong-total-still-move-in-the-right-direction) on seven of eight pairs after the last withdrawal increased by one. The untrained smaller file did this once.
+
+We tested [how much work the model needed](reports/cognition.md#which-intermediate-balance-restores-the-final-answer) on the same questions. All 64 unaided answers across four files matched their earlier answers at the longer budget. We then supplied different amounts of correct work. The final column counts cases in which the model answered correctly with the true balance and then followed a three-unit error inserted in that balance.
+
+| Placement | True factors and multiplication sign | Product and earlier withdrawals | Balance and final subtraction | Switched with wrong balance |
+|---|---:|---:|---:|---:|
+| Four mapped sites | 0/16 | 0/16 | 14/16 | 12/16 |
+| Four random sites | 0/16 | 0/16 | 16/16 | 15/16 |
+| Sixteen sites | 0/16 | 0/16 | 15/16 | 14/16 |
+| Sixteen sites with opening change | 0/16 | 0/16 | 15/16 | 14/16 |
+
+The distributed adapter copied the multiplication expression exactly all sixteen times without help. It wrote the correct product twelve times and reproduced the complete earlier withdrawal list after it four times. Even with the expression supplied through the equals sign after the earlier withdrawals, it never produced the correct subtotal in the taught format. The controls show that a wrong intermediate result can govern an otherwise correct final subtraction. This is a way to locate the failure. The supplied balance is unavailable on the unaided test.
+
+### Which internal states helped the next digit?
+
+The intact student [supplied its own work](reports/cognition.md#how-much-work-could-the-intact-student-supply) for 39 of 44 training pairs in arithmetic and eight of 44 in ordering. We accepted a pair only when it voluntarily finished and got both answers right. Sixteen accepted arithmetic pairs provided the inputs for a [controlled activation test](reports/cognition.md#at-which-gap-does-the-next-digit-change).
+
+At the entrance to the final block, restoring the intact student's state while predicting the response reduced digit loss from 0.1459 to 0.0097 nats on the selection split. The same change took loss from 0.1283 to 0.0075 on the check split. Restoring the input segment alone at that block slightly worsened both scores. At block 19, restoring response states also helped on both splits.
+
+This intervention supplies the intact model's correct working prefix and its internal state close to the output. The result cannot identify a single arithmetic circuit or establish that the smaller file can produce the work on its own. The [next weight test](ACTIVATIONS.md#can-a-smaller-file-perform-the-whole-calculation-on-its-own) compares short scripts, single-step subtraction, the intact student's own work and two ways of matching its internal states at fixed deployment size.
+
+### Was a single subtraction enough?
+
+We tested the [next balance after each withdrawal](reports/cognition.md#how-far-can-the-repair-carry-the-running-balance) using the distributed repair, its revised opening version and the random placement. The fourth step gave a particularly clear result.
+
+| Context before predicting the fourth balance | Distributed | Revised opening | Random |
+|---|---:|---:|---:|
+| Multiplication and four subtractions as one list | 0/16 | 0/16 | 0/16 |
+| Multiplication and just the fourth subtraction with its true inputs | 12/16 | 9/16 | 2/16 |
+| Multiplication, three completed steps and the fourth subtraction | 16/16 | 16/16 | 16/16 |
+
+All three got the second and third steps right every time with completed earlier steps. The sixteen questions cover just eight distinct early histories. With identical first-step input in different batch slots one score varied by one question. The [next check](ACTIVATIONS.md#does-a-correct-example-have-to-come-from-the-same-problem) fixes the batch slot and varies whether the earlier steps belong to the same problem. This could distinguish the value of carrying the right state from the value of seeing an example of the format.
+
+### What did the eight-block removal cost?
+
+The eight-block file retained 2,370,419,712 stored parameters and occupied 1,392,326,112 bytes, 25.08% less than the intact student. It [solved no reasoning pairs and won no games](reports/cognition.md#does-reconsidering-each-cut-protect-complete-decisions). It also scored zero on 192 searches and 48 readings. It reached the work limit on 111 of 112 reasoning questions and finished just sixteen answers, all wrong. The server allocated 2,669.23 MiB and spent 117.06 seconds in inference on the questions and games.
+
+Before training, restoring feed-forward outputs at the [four selected sites](reports/cognition.md#can-intact-activations-rescue-a-reduced-models-next-decision) improved the mean token loss by 0.1179 nats on the check split, compared with 0.0204 at the random sites. These measurements use supplied responses. Despite this difference, the file alone was unusable across all measured capabilities.
+
+The first eight-block repair with four mapped sites occupies 1,393,801,408 bytes including its adapter. It recovered 34 of 192 searches and eight of 48 readings. It kept nine of the teacher's 47 successful searches and four of its 33 readings. None of the intact student's 28 successful searches survived. This is an early tool result, separate from the unassisted reasoning and game evaluation.
+
+### Did the arithmetic pattern repeat on new problems?
+
+With the same four-block reduction, we tested [48 new histories](reports/cognition.md#does-the-running-balance-result-repeat-on-new-histories). Each history appeared in the same batch slot across all conditions. All four middle-step probes ask for the balance after the fourth withdrawal. The teacher and intact student were not re-scored on this diagnostic.
+
+| Placement | List | Single | Unrelated steps | Correct steps | Both withdrawals | Unaided total |
+|---|---:|---:|---:|---:|---:|---:|
+| Sixteen sites | 2 | 26 | 19 | 46 | 40 | 1 |
+| Four random sites | 1 | 15 | 18 | 46 | 39 | 1 |
+| Sixteen sites with opening change | 2 | 22 | 16 | 46 | 39 | 0 |
+
+List combines the subtractions in one expression. Single supplies only the next subtraction and its true operands after the initial product. Unrelated steps precede the same subtraction with three correct calculations of equal width from a different history. Correct steps use the actual three calculations. Both withdrawals requires the right answer under the original and changed fourth withdrawal with that history supplied. Unaided total measures the whole problem including a fifth withdrawal, with up to 128 tokens and no supplied work.
+
+Across the three files, correct steps rescued 27, 28 and 30 balances respectively compared with unrelated steps. None moved in the other direction. All three solved the same 45 of the 48 cases, plus one more each. The effect depends on the relationship between the context and the pending operation. It could reflect local continuity between adjacent numbers. The experiment does not establish that the model understands the whole problem or that it can create that useful history.
