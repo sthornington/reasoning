@@ -1963,7 +1963,11 @@ The fitted contrast gained eleven pairs and lost two against the signed file. It
 
 Every cell counts pairs out of 72 requiring two exact replies at 24 tokens each. On the fourth panel the 95% interval for the net gain against the original was +5 to +19 pairs, resampling the twelve underlying families. Against constant doubling the switch gained five and lost none, with an interval of zero to +14. Different batching can change the exact answers. All comparisons in this table use the same runner and batch size. The earlier static fits used the server.
 
-Across the first three panels the switch also lost two original successes. On other short prompts it solved 29 of 48 logic questions, up from 25, and zero of 48 riddles. It matched ten of twelve reference verdicts and none of the 24 complete tool requests. Fifty of the new logic pairs still failed. The long-budget teacher comparisons are separate.
+Across the four panels, first-token amplification raised the total from 44 to 79 correct pairs out of 288, gaining 37 and losing two. Only the fourth panel was new. The three earlier panels influenced the choice of intervention.
+
+**How many of the teacher’s successes did we keep?** At the same 24-token limit the 120B teacher solved only eleven pairs across the first three panels. The original student solved three of those eleven and the timed student solved five, keeping the original three. On the third panel alone the timed student went from twelve to seventeen correct pairs while still solving only one of the teacher’s three. This is why the [longer comparison](ACTIVATIONS.md#does-first-token-amplification-survive-deliberation) gives each model 768 tokens.
+
+On other short prompts the timed student solved 29 of 48 logic questions, up from 25, and zero of 48 riddles. It matched ten of twelve reference verdicts and none of the 24 complete tool requests. Fifty of the new logic pairs still failed. The long-budget teacher comparisons are separate.
 
 The model has 2,692,905,984 parameters and occupies 1,572,387,744 bytes. The switch uses 83,072 bytes of host state. CUDA model, compute and cache buffers totaled 2,384.05 MiB. On the GB10 the first-only run took 11.698 seconds for 732 prompts including 17.12 milliseconds to switch the rows. The original took 11.548 seconds. The runs produced 1,964 and 1,972 tokens respectively. This single measurement excludes loading and detokenization. A final replay after restoring the weights reproduced every baseline token.
 

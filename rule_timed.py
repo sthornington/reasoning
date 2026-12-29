@@ -118,8 +118,8 @@ def config():
     }, examples
 
 
-def build():
-    ROOT.mkdir(parents=True, exist_ok=True)
+def build(source=CPP, executable=EXE):
+    executable.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
             "g++",
@@ -129,12 +129,12 @@ def build():
             *[f"-I{LIB / x}" for x in ("include", "src", "ggml/include")],
             f"-L{BIN}",
             f"-Wl,-rpath,{BIN}",
-            str(CPP),
+            str(source),
             "-lllama",
             "-lggml",
             "-lggml-base",
             "-o",
-            str(EXE),
+            str(executable),
         ],
         check=True,
     )

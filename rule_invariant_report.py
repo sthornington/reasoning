@@ -208,6 +208,7 @@ def generalization():
 
 
 def report():
+    import deliberation_report
     import rule_confirm
     import rule_end
     import rule_persistence
@@ -250,6 +251,7 @@ def report():
         *rule_confirm.report(),
         *rule_quartet.report(),
         *timed_report.report(),
+        *deliberation_report.report(),
         *rule_stage.report(),
         *rule_pool.report(),
     ]

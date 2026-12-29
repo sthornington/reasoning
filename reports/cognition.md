@@ -15813,11 +15813,33 @@ The [confirmation panel](ACTIVATIONS.md#can-a-signed-gate-remove-the-interferenc
 | 24 | Double clue signal | 74 | 23 | 11 | 15 | 6 | 3 | 2 | 2 | 0 | 1 | 0 |
 | 24 | Half clue signal | 64 | 19 | 17 | 6 | 3 | 9 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Intact | 57 | 20 | 25 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 120B teacher | 59 | 26 | 29 | 3 | 2 | 11 | 0 | 0 | 0 | 0 | 0 |
 
 Compare students against the teacher on the same successful questions and pairs at the same token limit. Extra answers are student successes outside the teacher’s correct answers. Gains and losses count only teacher successes.
 
 | Tokens | Model | Form | Teacher answers | Kept | Lost | Extra | Teacher pairs | Kept | Teacher sets | Kept | Answer gain | Answer loss | Pair gain | Pair loss |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Four fitted projections | Original | 18 | 13 | 5 | 6 | 0 | 0 | 0 | 0 | 5 | 1 | 0 | 0 |
+| 24 | Four fitted projections | Partial | 19 | 12 | 7 | 6 | 1 | 0 | 0 | 0 | 4 | 1 | 0 | 1 |
+| 24 | Four fitted projections | Reordered | 22 | 15 | 7 | 6 | 2 | 0 | 0 | 0 | 3 | 3 | 0 | 0 |
+| 24 | Refit both factors | Original | 18 | 9 | 9 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit both factors | Partial | 19 | 9 | 10 | 9 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit both factors | Reordered | 22 | 15 | 7 | 10 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Subtract three gate | Original | 18 | 14 | 4 | 9 | 0 | 0 | 0 | 0 | 6 | 1 | 0 | 0 |
+| 24 | Subtract three gate | Partial | 19 | 13 | 6 | 11 | 1 | 1 | 0 | 0 | 5 | 1 | 0 | 0 |
+| 24 | Subtract three gate | Reordered | 22 | 16 | 6 | 10 | 2 | 0 | 0 | 0 | 3 | 2 | 0 | 0 |
+| 24 | Add three gate | Original | 18 | 3 | 15 | 5 | 0 | 0 | 0 | 0 | 1 | 7 | 0 | 0 |
+| 24 | Add three gate | Partial | 19 | 5 | 14 | 6 | 1 | 0 | 0 | 0 | 2 | 6 | 0 | 1 |
+| 24 | Add three gate | Reordered | 22 | 3 | 19 | 6 | 2 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
+| 24 | Double clue signal | Original | 18 | 12 | 6 | 11 | 0 | 0 | 0 | 0 | 6 | 3 | 0 | 0 |
+| 24 | Double clue signal | Partial | 19 | 11 | 8 | 13 | 1 | 1 | 0 | 0 | 5 | 3 | 0 | 0 |
+| 24 | Double clue signal | Reordered | 22 | 16 | 6 | 11 | 2 | 0 | 0 | 0 | 4 | 3 | 0 | 0 |
+| 24 | Half clue signal | Original | 18 | 14 | 4 | 6 | 0 | 0 | 0 | 0 | 6 | 1 | 0 | 0 |
+| 24 | Half clue signal | Partial | 19 | 12 | 7 | 9 | 1 | 0 | 0 | 0 | 5 | 2 | 0 | 1 |
+| 24 | Half clue signal | Reordered | 22 | 15 | 7 | 8 | 2 | 0 | 0 | 0 | 3 | 3 | 0 | 0 |
+| 24 | Intact | Original | 18 | 16 | 2 | 5 | 0 | 0 | 0 | 0 | 8 | 1 | 0 | 0 |
+| 24 | Intact | Partial | 19 | 15 | 4 | 3 | 1 | 0 | 0 | 0 | 7 | 1 | 0 | 1 |
+| 24 | Intact | Reordered | 22 | 13 | 9 | 5 | 2 | 0 | 0 | 0 | 3 | 5 | 0 | 0 |
 
 Batched inference excludes loading. Memory covers student server buffers.
 
@@ -15830,6 +15852,7 @@ Batched inference excludes loading. Memory covers student server buffers.
 | 24 | Double clue signal | 402 | 1 | 3.0 | 3,407.9 |
 | 24 | Half clue signal | 323 | 0 | 2.3 | 3,407.9 |
 | 24 | Intact | 327 | 0 | 2.6 | 3,689.8 |
+| 24 | 120B teacher | 332 | 0 | 14.6 | – |
 
 ### Can a single up projection recover the clue contrast?
 
@@ -15880,10 +15903,10 @@ Each of the four panels has 144 questions in 72 pairs. The fourth panel was rese
 | Replication | Double | 71 | 11 | 8 | 15 | 1 | 2 |
 | Replication | First only | 88 | 0 | 0 | 24 | 2 | 1 |
 | Replication | Later only | 58 | 11 | 9 | 8 | 1 | 2 |
-| Confirmation | Original | 72 | 0 | 0 | 12 | – | – |
-| Confirmation | Double | 73 | 7 | 0 | 14 | – | – |
-| Confirmation | First only | 81 | 0 | 0 | 17 | – | – |
-| Confirmation | Later only | 64 | 7 | 1 | 10 | – | – |
+| Confirmation | Original | 72 | 0 | 0 | 12 | 1 | 2 |
+| Confirmation | Double | 73 | 7 | 0 | 14 | 1 | 2 |
+| Confirmation | First only | 81 | 0 | 0 | 17 | 1 | 2 |
+| Confirmation | Later only | 64 | 7 | 1 | 10 | 1 | 2 |
 | Fourth | Original | 70 | 0 | 0 | 10 | – | – |
 | Fourth | Double | 75 | 6 | 6 | 17 | – | – |
 | Fourth | First only | 84 | 0 | 0 | 22 | – | – |

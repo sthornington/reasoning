@@ -332,6 +332,7 @@ def order_followups(early_layouts, trimmed):
     import rule_choice
     import rule_confirm
     import rule_cross
+    import rule_deliberation
     import rule_direct
     import rule_end
     import rule_factor
@@ -1660,6 +1661,11 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_timed.prepare()
                                                     yield rule_timed.job()
                                                     yield rule_confirm.job("teacher", 768)
+                                                    yield rule_deliberation.job("Confirmation")
+                                                    yield rule_quartet.job("teacher", 768)
+                                                    yield rule_deliberation.job("Fourth")
+                                                    yield rule_deliberation.job("Replication")
+                                                    yield rule_deliberation.job("Development")
                                                     for name in rule_confirm.FILES[:-1]:
                                                         yield rule_confirm.job(name, 768)
                                                     yield from capacity_live.jobs(
@@ -1707,7 +1713,6 @@ def order_followups(early_layouts, trimmed):
                                                         yield from state_tools.jobs("direct", (name,))
                                                         yield independent.pop("independent-direct-" + name)
                                                         yield later[name]
-                                                    yield rule_quartet.job("teacher", 768)
                                                     for name in rule_quartet.FILES[:-1]:
                                                         yield rule_quartet.job(name, 768)
                                                     yield from rule_structure.repeat()
