@@ -22,7 +22,7 @@ The teacher and wider student answered all 128 [new arithmetic questions](INQUIR
 
 [Seven student files missed the same 13 reasoning pairs](INQUIRY.md#where-did-the-teacher-successes-disappear) that the teacher solved. Six were logic problems and seven were letter riddles. Those losses were already present in the wider student.
 
-The [next physical cut](ACTIVATIONS.md#can-the-weakest-token-guide-another-physical-cut) removes three groups of channels per layer. We will compare estimates based on the whole prefix with estimates from just the position predicting the weakest token and a random selection at the same size.
+[Predicting the effect of a cut](INQUIRY.md#did-predicting-smaller-changes-protect-the-smaller-file) worked better when we traced the whole prefix. But after removing another 95.5 MB, searches fell from 62 to seven of 192. The two guided cuts solved ten and eleven multiplication pairs under both wordings. The random cut retained none.
 
 The [longer search trial](INQUIRY.md#which-searches-did-half-high-lose-when-it-could-deliberate) exposed different errors in the two student sizes. The wider student often ran out of time. The compressed student repeatedly went straight to the archive when it needed a database record first.
 
@@ -8575,6 +8575,29 @@ The [case comparison](reports/cognition.md#which-teacher-successes-did-all-three
 On the 113 shared search misses, W lacked sufficient evidence on 107, H on 107 and E on 106. The first request exhausted the token allowance on 91, 20 and 31 respectively. Across [two short ways of requesting an action](INQUIRY.md#what-changed-at-the-same-24-token-limit), at least one file solved 81 of those 113 searches. W alone solved 71 in at least one short setting. That leaves an opportunity to learn when to issue a call. These are retrospective counts across settings selected after seeing the errors. We cannot choose the successful setting at deployment from these counts.
 
 Across the three earlier riddle draws the wider student gave 46 valid three-letter replies. On 24 of the 29 wrong middle letters, the reply matched the second character of the intended word instead of the requested third. Every wrong middle letter occurred more than once in the clues. A [new position test](ACTIVATIONS.md#does-the-student-use-the-ordinal-or-the-output-position) uses twelve different letters per puzzle to distinguish positions.
+
+### Did predicting smaller changes protect the smaller file?
+
+**We predicted the local effects more accurately. Both guided files still lost most of the searches Half High could finish.** We [removed another three groups of channels per layer](ACTIVATIONS.md#can-the-weakest-token-guide-another-physical-cut) from Half High. Path uses the effect of each group across all positions leading to the weakest answer token. Point uses just the position predicting that token. Random is a single draw at the same layer widths.
+
+Across 18 individual layer changes on the selection cases, Path's mean absolute error was 0.149 logits. Point's was 0.236. Predicting no change gave 0.281. On the [separate check cases](reports/cognition.md#can-response-margins-guide-a-smaller-physical-export), Path produced a smaller shift than Point at five of the six layers, averaging 0.255 against 0.302. Random averaged 0.328. Both predictions held on these panels. The selected sites and examples had appeared in earlier experiments.
+
+With all 26 layers changed and correct preceding tokens supplied, both guided files retained 18 of the original 26 successful pairs on Check. Random retained zero. The table below uses independent generation at 24 tokens per action. The [multiplication test](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit) requires all four answers per pair across two phrasings. Kept counts the same cases solved by the teacher at this short limit.
+
+| File | Products /32 | Searches /192 | Teacher searches kept /47 | Readings /48 | Teacher readings kept /33 |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 32 | 47 | 47 | 33 | 33 |
+| Wider student | 30 | 105 | 37 | 37 | 27 |
+| Half High | 17 | 62 | 30 | 38 | 30 |
+| Path | 10 | 7 | 4 | 26 | 22 |
+| Point | 11 | 3 | 0 | 31 | 18 |
+| Random | 0 | 0 | 0 | 0 | 0 |
+
+Each guided file gained one multiplication pair over Half High. Path lost eight and Point lost seven. The three files shared the same cost including the adapter. Stored parameters fell from 2,969,616,384 to 2,785,542,144, down 6.2%. Storage fell from 1,716,786,560 to 1,621,321,088 bytes, down 5.6%. Server buffers fell from 3,554.65 to 3,460.58 MiB, down 2.6%. The multiplication run took 4.95 seconds before the cut, 4.63 for Path, 4.58 for Point and 7.25 for Random. These are single timing measurements.
+
+The [independent tool comparison](reports/cognition.md#did-cutting-three-more-groups-per-layer-preserve-independent-decisions) identified a failure on the very first request. Half High chose the right archive and argument in 22 of 48 searches that needed the archive first. Seventeen led to complete successes. All three smaller files lost all 22 openings. When the database came first, correct openings fell from 92 of 144 to eleven for Path, 48 for Point and zero for Random.
+
+Half High already scored zero complete tool pairs on the internal check. That check could not tell us whether we were about to lose a working search procedure. The 120B teacher solved 188 searches at its longer allowance. Its 47 short successes are a limited comparison.
 
 ### What did reserving time for a tool call change?
 

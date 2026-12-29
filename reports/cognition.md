@@ -23586,6 +23586,27 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | pull-reverse | direct | wording | 64 | 45 | 45 | 19 | 0 | 45 | 19 | 0 |
 | pull-reverse | direct | wording pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
 | pull-reverse | direct | both wordings | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| slope-path | direct | replay | 64 | 38 | 38 | 26 | 0 | 38 | 26 | 0 |
+| slope-path | direct | replay pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| slope-path | direct | new | 64 | 30 | 30 | 34 | 0 | 30 | 34 | 0 |
+| slope-path | direct | new pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| slope-path | direct | wording | 64 | 33 | 33 | 31 | 0 | 33 | 31 | 0 |
+| slope-path | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| slope-path | direct | both wordings | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| slope-point | direct | replay | 64 | 47 | 47 | 17 | 0 | 47 | 17 | 0 |
+| slope-point | direct | replay pairs | 32 | 18 | 18 | 14 | 0 | 18 | 14 | 0 |
+| slope-point | direct | new | 64 | 33 | 33 | 31 | 0 | 33 | 31 | 0 |
+| slope-point | direct | new pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| slope-point | direct | wording | 64 | 33 | 33 | 31 | 0 | 33 | 31 | 0 |
+| slope-point | direct | wording pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| slope-point | direct | both wordings | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| slope-random | direct | replay | 64 | 8 | 8 | 56 | 0 | 8 | 56 | 0 |
+| slope-random | direct | replay pairs | 32 | 2 | 2 | 30 | 0 | 2 | 30 | 0 |
+| slope-random | direct | new | 64 | 8 | 8 | 56 | 0 | 8 | 56 | 0 |
+| slope-random | direct | new pairs | 32 | 3 | 3 | 29 | 0 | 3 | 29 | 0 |
+| slope-random | direct | wording | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| slope-random | direct | wording pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| slope-random | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -24536,6 +24557,90 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | pull-reverse | pull-rotated | wording | 1 | 0 | 44 |
 | pull-reverse | pull-rotated | wording pairs | 0 | 0 | 17 |
 | pull-reverse | pull-rotated | both wordings | 0 | 0 | 16 |
+| slope-path | half-high | replay | 1 | 12 | 37 |
+| slope-path | half-high | replay pairs | 0 | 5 | 14 |
+| slope-path | half-high | new | 2 | 19 | 28 |
+| slope-path | half-high | new pairs | 1 | 9 | 10 |
+| slope-path | half-high | wording | 2 | 14 | 31 |
+| slope-path | half-high | wording pairs | 0 | 6 | 12 |
+| slope-path | half-high | both wordings | 1 | 8 | 9 |
+| slope-path | during | replay | 0 | 26 | 38 |
+| slope-path | during | replay pairs | 0 | 18 | 14 |
+| slope-path | during | new | 1 | 34 | 29 |
+| slope-path | during | new pairs | 1 | 21 | 10 |
+| slope-path | during | wording | 1 | 30 | 32 |
+| slope-path | during | wording pairs | 1 | 19 | 11 |
+| slope-path | during | both wordings | 1 | 21 | 9 |
+| slope-path | slope-point | replay | 2 | 11 | 36 |
+| slope-path | slope-point | replay pairs | 2 | 6 | 12 |
+| slope-path | slope-point | new | 4 | 7 | 26 |
+| slope-path | slope-point | new pairs | 2 | 2 | 9 |
+| slope-path | slope-point | wording | 4 | 4 | 29 |
+| slope-path | slope-point | wording pairs | 1 | 2 | 11 |
+| slope-path | slope-point | both wordings | 2 | 3 | 8 |
+| slope-path | slope-random | replay | 30 | 0 | 8 |
+| slope-path | slope-random | replay pairs | 12 | 0 | 2 |
+| slope-path | slope-random | new | 22 | 0 | 8 |
+| slope-path | slope-random | new pairs | 8 | 0 | 3 |
+| slope-path | slope-random | wording | 33 | 0 | 0 |
+| slope-path | slope-random | wording pairs | 12 | 0 | 0 |
+| slope-path | slope-random | both wordings | 10 | 0 | 0 |
+| slope-point | half-high | replay | 5 | 7 | 42 |
+| slope-point | half-high | replay pairs | 3 | 4 | 15 |
+| slope-point | half-high | new | 2 | 16 | 31 |
+| slope-point | half-high | new pairs | 1 | 9 | 10 |
+| slope-point | half-high | wording | 3 | 15 | 30 |
+| slope-point | half-high | wording pairs | 1 | 6 | 12 |
+| slope-point | half-high | both wordings | 1 | 7 | 10 |
+| slope-point | during | replay | 0 | 17 | 47 |
+| slope-point | during | replay pairs | 0 | 14 | 18 |
+| slope-point | during | new | 1 | 31 | 32 |
+| slope-point | during | new pairs | 1 | 21 | 10 |
+| slope-point | during | wording | 1 | 30 | 32 |
+| slope-point | during | wording pairs | 1 | 18 | 12 |
+| slope-point | during | both wordings | 1 | 20 | 10 |
+| slope-point | slope-path | replay | 11 | 2 | 36 |
+| slope-point | slope-path | replay pairs | 6 | 2 | 12 |
+| slope-point | slope-path | new | 7 | 4 | 26 |
+| slope-point | slope-path | new pairs | 2 | 2 | 9 |
+| slope-point | slope-path | wording | 4 | 4 | 29 |
+| slope-point | slope-path | wording pairs | 2 | 1 | 11 |
+| slope-point | slope-path | both wordings | 3 | 2 | 8 |
+| slope-point | slope-random | replay | 39 | 0 | 8 |
+| slope-point | slope-random | replay pairs | 16 | 0 | 2 |
+| slope-point | slope-random | new | 25 | 0 | 8 |
+| slope-point | slope-random | new pairs | 8 | 0 | 3 |
+| slope-point | slope-random | wording | 33 | 0 | 0 |
+| slope-point | slope-random | wording pairs | 13 | 0 | 0 |
+| slope-point | slope-random | both wordings | 11 | 0 | 0 |
+| slope-random | half-high | replay | 0 | 41 | 8 |
+| slope-random | half-high | replay pairs | 0 | 17 | 2 |
+| slope-random | half-high | new | 0 | 39 | 8 |
+| slope-random | half-high | new pairs | 0 | 16 | 3 |
+| slope-random | half-high | wording | 0 | 45 | 0 |
+| slope-random | half-high | wording pairs | 0 | 18 | 0 |
+| slope-random | half-high | both wordings | 0 | 17 | 0 |
+| slope-random | during | replay | 0 | 56 | 8 |
+| slope-random | during | replay pairs | 0 | 30 | 2 |
+| slope-random | during | new | 0 | 55 | 8 |
+| slope-random | during | new pairs | 0 | 28 | 3 |
+| slope-random | during | wording | 0 | 62 | 0 |
+| slope-random | during | wording pairs | 0 | 30 | 0 |
+| slope-random | during | both wordings | 0 | 30 | 0 |
+| slope-random | slope-path | replay | 0 | 30 | 8 |
+| slope-random | slope-path | replay pairs | 0 | 12 | 2 |
+| slope-random | slope-path | new | 0 | 22 | 8 |
+| slope-random | slope-path | new pairs | 0 | 8 | 3 |
+| slope-random | slope-path | wording | 0 | 33 | 0 |
+| slope-random | slope-path | wording pairs | 0 | 12 | 0 |
+| slope-random | slope-path | both wordings | 0 | 10 | 0 |
+| slope-random | slope-point | replay | 0 | 39 | 8 |
+| slope-random | slope-point | replay pairs | 0 | 16 | 2 |
+| slope-random | slope-point | new | 0 | 25 | 8 |
+| slope-random | slope-point | new pairs | 0 | 8 | 3 |
+| slope-random | slope-point | wording | 0 | 33 | 0 |
+| slope-random | slope-point | wording pairs | 0 | 13 | 0 |
+| slope-random | slope-point | both wordings | 0 | 11 | 0 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -24612,6 +24717,9 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | pull-matched | direct | 92 | 1 | 6 | 32 | 14 | 66 | 20 | 13 | 1 | 1 |
 | pull-rotated | direct | 92 | 1 | 6 | 32 | 16 | 66 | 20 | 13 | 1 | 1 |
 | pull-reverse | direct | 93 | 1 | 6 | 31 | 16 | 66 | 20 | 12 | 1 | 1 |
+| slope-path | direct | 63 | 2 | 20 | 56 | 32 | 66 | 30 | 34 | 3 | 4 |
+| slope-point | direct | 66 | 1 | 10 | 53 | 39 | 66 | 26 | 34 | 6 | 4 |
+| slope-random | direct | 8 | 74 | 27 | 40 | 37 | 66 | 58 | 24 | 3 | 3 |
 
 Across the same 128 replies, Contains counts any occurrence of the correct product as a whole run of ASCII digits. Extra counts occurrences in replies that failed the strict test. This permissive check can credit guesses or several numbers. The deployment score still requires a finished answer with only the requested integer. Empty includes blank space and is also counted in No digits.
 
@@ -24661,6 +24769,9 @@ Across the same 128 replies, Contains counts any occurrence of the correct produ
 | pull-matched | direct | 0 | 0 | 0 | 92 | 0 |
 | pull-rotated | direct | 0 | 0 | 0 | 92 | 0 |
 | pull-reverse | direct | 0 | 0 | 0 | 93 | 0 |
+| slope-path | direct | 0 | 0 | 0 | 63 | 0 |
+| slope-point | direct | 0 | 0 | 0 | 66 | 0 |
+| slope-random | direct | 7 | 7 | 7 | 10 | 2 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -24710,6 +24821,9 @@ Seconds include request preparation and inference for all 192 questions after lo
 | pull-matched | direct | 961 | 0 | 4.65 | 3,554.65 |
 | pull-rotated | direct | 961 | 0 | 4.57 | 3,554.65 |
 | pull-reverse | direct | 961 | 0 | 4.64 | 3,554.65 |
+| slope-path | direct | 961 | 0 | 4.63 | 3,460.58 |
+| slope-point | direct | 961 | 0 | 4.58 | 3,460.58 |
+| slope-random | direct | 1447 | 7 | 7.25 | 3,460.58 |
 
 ### Did restoring physical weights recover independent decisions?
 
@@ -29635,6 +29749,228 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | sites-mixed | facts | 144 | 92 | 83 | 0 | 9 | 0 | 4 | 60 | 46 | 14 |
 | direct | sites-mixed | web | 48 | 22 | 22 | 2 | 2 | 2 | 2 | 23 | 17 | 6 |
 
+### Can response margins guide a smaller physical export?
+
+The [derivative test](ACTIVATIONS.md#can-the-weakest-token-guide-another-physical-cut) removed another 78 groups from Half High. Each export has 2,785,542,144 parameters and occupies 1,621,321,088 bytes including the adapter, saving 184,074,240 parameters and 95,465,472 bytes. All reload and rollback tests passed.
+
+Path accounts for the whole prefix. Point uses only the position predicting the weakest token. Random drops the same number of groups per layer. Pairs require both responses to be correct with correct prefixes supplied, including all required tool actions. Kept, gained and lost refer to Half High. These tests do not measure autonomous generation.
+
+| Split | File | Products /16 | Tools /24 | Logic /4 | Riddles /4 | Arithmetic /4 | Ordering /4 | Total /56 | Kept | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| selection | half-high | 7 | 1 | 4 | 2 | 4 | 4 | 22 | 22 | 0 | 0 |
+| selection | slope-path | 5 | 0 | 4 | 1 | 4 | 4 | 18 | 18 | 0 | 4 |
+| selection | slope-point | 6 | 0 | 3 | 0 | 4 | 4 | 17 | 17 | 0 | 5 |
+| selection | slope-random | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 |
+| check | half-high | 11 | 0 | 4 | 3 | 4 | 4 | 26 | 26 | 0 | 0 |
+| check | slope-path | 4 | 0 | 3 | 3 | 4 | 4 | 18 | 18 | 0 | 8 |
+| check | slope-point | 5 | 0 | 3 | 2 | 4 | 4 | 18 | 18 | 0 | 8 |
+| check | slope-random | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 |
+
+We separately changed one layer at a time. The summary totals gains and losses across six interventions, so a pair can contribute six times. Mean shift is the mean absolute change in the weakest token margin. This is also the error of predicting no change. Path and Point errors compare predictions for each method's actual cuts against measured changes, using mean absolute error in logits. We estimated derivatives only on Selection.
+
+| Split | Choice | Layer | Pair gains | Pair losses | Mean shift | Path error | Point error |
+|---|---|---|---:|---:|---:|---:|---:|
+| selection | path | Six | 4 | 2 | 0.2352 | 0.1342 | 0.1889 |
+| selection | point | Six | 6 | 0 | 0.2831 | 0.1468 | 0.2503 |
+| selection | random | Six | 5 | 2 | 0.3250 | 0.1648 | 0.2681 |
+| check | path | Six | 0 | 1 | 0.2547 | – | – |
+| check | point | Six | 2 | 3 | 0.3015 | – | – |
+| check | random | Six | 5 | 0 | 0.3281 | – | – |
+
+| Split | Choice | Layer | Pair gains | Pair losses | Mean shift | Path error | Point error |
+|---|---|---|---:|---:|---:|---:|---:|
+| selection | path | 2 | 0 | 0 | 0.2727 | 0.2029 | 0.2722 |
+| selection | path | 7 | 1 | 1 | 0.3798 | 0.2311 | 0.3580 |
+| selection | path | 13 | 0 | 1 | 0.2216 | 0.1327 | 0.2039 |
+| selection | path | 18 | 1 | 0 | 0.2523 | 0.1004 | 0.1390 |
+| selection | path | 23 | 1 | 0 | 0.1787 | 0.0816 | 0.1037 |
+| selection | path | 25 | 1 | 0 | 0.1060 | 0.0563 | 0.0563 |
+| selection | point | 2 | 1 | 0 | 0.3560 | 0.2332 | 0.3593 |
+| selection | point | 7 | 1 | 0 | 0.4631 | 0.2354 | 0.4621 |
+| selection | point | 13 | 1 | 0 | 0.3688 | 0.1745 | 0.3381 |
+| selection | point | 18 | 1 | 0 | 0.2509 | 0.0988 | 0.1900 |
+| selection | point | 23 | 1 | 0 | 0.1543 | 0.0825 | 0.0958 |
+| selection | point | 25 | 1 | 0 | 0.1060 | 0.0563 | 0.0563 |
+| selection | random | 2 | 0 | 0 | 0.4111 | 0.3016 | 0.4111 |
+| selection | random | 7 | 1 | 1 | 0.5884 | 0.2775 | 0.5552 |
+| selection | random | 13 | 0 | 0 | 0.3202 | 0.1258 | 0.2914 |
+| selection | random | 18 | 2 | 0 | 0.2162 | 0.0850 | 0.1379 |
+| selection | random | 23 | 1 | 1 | 0.1889 | 0.0955 | 0.1098 |
+| selection | random | 25 | 1 | 0 | 0.2250 | 0.1031 | 0.1031 |
+| check | path | 2 | 0 | 0 | 0.2915 | – | – |
+| check | path | 7 | 0 | 0 | 0.4145 | – | – |
+| check | path | 13 | 0 | 0 | 0.2469 | – | – |
+| check | path | 18 | 0 | 0 | 0.2580 | – | – |
+| check | path | 23 | 0 | 0 | 0.2114 | – | – |
+| check | path | 25 | 0 | 1 | 0.1062 | – | – |
+| check | point | 2 | 0 | 0 | 0.3531 | – | – |
+| check | point | 7 | 1 | 0 | 0.4511 | – | – |
+| check | point | 13 | 0 | 1 | 0.3722 | – | – |
+| check | point | 18 | 0 | 0 | 0.2980 | – | – |
+| check | point | 23 | 1 | 1 | 0.2284 | – | – |
+| check | point | 25 | 0 | 1 | 0.1062 | – | – |
+| check | random | 2 | 1 | 0 | 0.4355 | – | – |
+| check | random | 7 | 1 | 0 | 0.5591 | – | – |
+| check | random | 13 | 1 | 0 | 0.3020 | – | – |
+| check | random | 18 | 1 | 0 | 0.2423 | – | – |
+| check | random | 23 | 1 | 0 | 0.2571 | – | – |
+| check | random | 25 | 0 | 0 | 0.1724 | – | – |
+
+### Did cutting three more groups per layer preserve independent decisions?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | slope-path | intact | All searches | 192 | 29 | 7 | 7 | 29 | 47 | 4 | 43 | 4 | 10 |
+| direct | slope-path | intact | All readings | 48 | 36 | 26 | 3 | 13 | 33 | 22 | 11 | 2 | 8 |
+| direct | slope-path | half-high | All searches | 192 | 62 | 7 | 0 | 55 | 47 | 4 | 43 | 0 | 26 |
+| direct | slope-path | half-high | All readings | 48 | 38 | 26 | 1 | 13 | 33 | 22 | 11 | 0 | 8 |
+| direct | slope-path | during | All searches | 192 | 105 | 7 | 2 | 100 | 47 | 4 | 43 | 2 | 35 |
+| direct | slope-path | during | All readings | 48 | 37 | 26 | 2 | 13 | 33 | 22 | 11 | 1 | 6 |
+| direct | slope-path | slope-point | All searches | 192 | 3 | 7 | 7 | 3 | 47 | 4 | 43 | 4 | 0 |
+| direct | slope-path | slope-point | All readings | 48 | 31 | 26 | 6 | 11 | 33 | 22 | 11 | 5 | 1 |
+| direct | slope-path | slope-random | All searches | 192 | 0 | 7 | 7 | 0 | 47 | 4 | 43 | 4 | 0 |
+| direct | slope-path | slope-random | All readings | 48 | 0 | 26 | 26 | 0 | 33 | 22 | 11 | 22 | 0 |
+| direct | slope-point | intact | All searches | 192 | 29 | 3 | 3 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | slope-point | intact | All readings | 48 | 36 | 31 | 5 | 10 | 33 | 18 | 15 | 0 | 10 |
+| direct | slope-point | half-high | All searches | 192 | 62 | 3 | 3 | 62 | 47 | 0 | 47 | 0 | 30 |
+| direct | slope-point | half-high | All readings | 48 | 38 | 31 | 5 | 12 | 33 | 18 | 15 | 0 | 12 |
+| direct | slope-point | during | All searches | 192 | 105 | 3 | 1 | 103 | 47 | 0 | 47 | 0 | 37 |
+| direct | slope-point | during | All readings | 48 | 37 | 31 | 4 | 10 | 33 | 18 | 15 | 0 | 9 |
+| direct | slope-point | slope-path | All searches | 192 | 7 | 3 | 3 | 7 | 47 | 0 | 47 | 0 | 4 |
+| direct | slope-point | slope-path | All readings | 48 | 26 | 31 | 11 | 6 | 33 | 18 | 15 | 1 | 5 |
+| direct | slope-point | slope-random | All searches | 192 | 0 | 3 | 3 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | slope-point | slope-random | All readings | 48 | 0 | 31 | 31 | 0 | 33 | 18 | 15 | 18 | 0 |
+| direct | slope-random | intact | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | slope-random | intact | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| direct | slope-random | half-high | All searches | 192 | 62 | 0 | 0 | 62 | 47 | 0 | 47 | 0 | 30 |
+| direct | slope-random | half-high | All readings | 48 | 38 | 0 | 0 | 38 | 33 | 0 | 33 | 0 | 30 |
+| direct | slope-random | during | All searches | 192 | 105 | 0 | 0 | 105 | 47 | 0 | 47 | 0 | 37 |
+| direct | slope-random | during | All readings | 48 | 37 | 0 | 0 | 37 | 33 | 0 | 33 | 0 | 27 |
+| direct | slope-random | slope-path | All searches | 192 | 7 | 0 | 0 | 7 | 47 | 0 | 47 | 0 | 4 |
+| direct | slope-random | slope-path | All readings | 48 | 26 | 0 | 0 | 26 | 33 | 0 | 33 | 0 | 22 |
+| direct | slope-random | slope-point | All searches | 192 | 3 | 0 | 0 | 3 | 47 | 0 | 47 | 0 | 0 |
+| direct | slope-random | slope-point | All readings | 48 | 31 | 0 | 0 | 31 | 33 | 0 | 33 | 0 | 18 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | slope-path | Database then web | 96 | 0 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-path | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-path | Web | 48 | 29 | 0 | 0 | 29 | 2 | 27 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-path | Read | 48 | 36 | 26 | 3 | 13 | 0 | 0 | 0 | 1 | 3 | 9 | 0 |
+| direct | slope-point | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-point | Database | 48 | 0 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-point | Web | 48 | 29 | 0 | 0 | 29 | 11 | 18 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-point | Read | 48 | 36 | 31 | 5 | 10 | 0 | 0 | 0 | 2 | 0 | 8 | 0 |
+| direct | slope-random | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-random | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-random | Web | 48 | 29 | 0 | 0 | 29 | 0 | 29 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-random | Read | 48 | 36 | 0 | 0 | 36 | 0 | 0 | 0 | 0 | 36 | 0 | 0 |
+
+The table below counts individual tool decisions against half-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | half-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | slope-path | Database then web | 96 | 29 | 7 | 0 | 22 | 0 | 21 | 0 | 0 | 0 | 1 | 0 |
+| direct | slope-path | Database | 48 | 16 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-path | Web | 48 | 17 | 0 | 0 | 17 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-path | Read | 48 | 38 | 26 | 1 | 13 | 0 | 0 | 0 | 1 | 3 | 9 | 0 |
+| direct | slope-point | Database then web | 96 | 29 | 0 | 0 | 29 | 0 | 14 | 15 | 0 | 0 | 0 | 0 |
+| direct | slope-point | Database | 48 | 16 | 3 | 3 | 16 | 0 | 9 | 0 | 2 | 0 | 5 | 0 |
+| direct | slope-point | Web | 48 | 17 | 0 | 0 | 17 | 2 | 15 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-point | Read | 48 | 38 | 31 | 5 | 12 | 0 | 0 | 0 | 3 | 0 | 9 | 0 |
+| direct | slope-random | Database then web | 96 | 29 | 0 | 0 | 29 | 0 | 29 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-random | Database | 48 | 16 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-random | Web | 48 | 17 | 0 | 0 | 17 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
+| direct | slope-random | Read | 48 | 38 | 0 | 0 | 38 | 0 | 0 | 0 | 0 | 38 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | slope-path | intact | All searches | All | 7 | 29 | 2 | 9 | 13 | 0.0332031 |
+| direct | slope-path | intact | All searches | Teacher | 4 | 10 | 2 | 6 | 16 | 0.335938 |
+| direct | slope-path | intact | All readings | All | 3 | 13 | 2 | 11 | 11 | 0.0195312 |
+| direct | slope-path | intact | All readings | Teacher | 2 | 8 | 1 | 6 | 17 | 0.109375 |
+| direct | slope-path | half-high | All searches | All | 0 | 55 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | slope-path | half-high | All searches | Teacher | 0 | 26 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | slope-path | half-high | All readings | All | 1 | 13 | 1 | 12 | 11 | 0.00317383 |
+| direct | slope-path | half-high | All readings | Teacher | 0 | 8 | 0 | 7 | 17 | 0.015625 |
+| direct | slope-path | during | All searches | All | 2 | 100 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | slope-path | during | All searches | Teacher | 2 | 35 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | slope-path | during | All readings | All | 2 | 13 | 2 | 12 | 10 | 0.0113525 |
+| direct | slope-path | during | All readings | Teacher | 1 | 6 | 1 | 5 | 18 | 0.1875 |
+| direct | slope-path | slope-point | All searches | All | 7 | 3 | 3 | 3 | 18 | 0.625 |
+| direct | slope-path | slope-point | All searches | Teacher | 4 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | slope-path | slope-point | All readings | All | 6 | 11 | 5 | 10 | 9 | 0.301758 |
+| direct | slope-path | slope-point | All readings | Teacher | 5 | 1 | 5 | 1 | 18 | 0.21875 |
+| direct | slope-path | slope-random | All searches | All | 7 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | slope-path | slope-random | All searches | Teacher | 4 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | slope-path | slope-random | All readings | All | 26 | 0 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | slope-path | slope-random | All readings | Teacher | 22 | 0 | 19 | 0 | 5 | 3.8147e-06 |
+| direct | slope-point | intact | All searches | All | 3 | 29 | 1 | 10 | 13 | 0.00488281 |
+| direct | slope-point | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | slope-point | intact | All readings | All | 5 | 10 | 5 | 10 | 9 | 0.301758 |
+| direct | slope-point | intact | All readings | Teacher | 0 | 10 | 0 | 10 | 14 | 0.00195312 |
+| direct | slope-point | half-high | All searches | All | 3 | 62 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | slope-point | half-high | All searches | Teacher | 0 | 30 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | slope-point | half-high | All readings | All | 5 | 12 | 5 | 11 | 8 | 0.168457 |
+| direct | slope-point | half-high | All readings | Teacher | 0 | 12 | 0 | 11 | 13 | 0.000976562 |
+| direct | slope-point | during | All searches | All | 1 | 103 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | slope-point | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | slope-point | during | All readings | All | 4 | 10 | 4 | 9 | 11 | 0.213135 |
+| direct | slope-point | during | All readings | Teacher | 0 | 9 | 0 | 8 | 16 | 0.0078125 |
+| direct | slope-point | slope-path | All searches | All | 3 | 7 | 3 | 3 | 18 | 0.625 |
+| direct | slope-point | slope-path | All searches | Teacher | 0 | 4 | 0 | 2 | 22 | 0.5 |
+| direct | slope-point | slope-path | All readings | All | 11 | 6 | 10 | 5 | 9 | 0.301758 |
+| direct | slope-point | slope-path | All readings | Teacher | 1 | 5 | 1 | 5 | 18 | 0.21875 |
+| direct | slope-point | slope-random | All searches | All | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | slope-point | slope-random | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | slope-point | slope-random | All readings | All | 31 | 0 | 22 | 0 | 2 | 4.76837e-07 |
+| direct | slope-point | slope-random | All readings | Teacher | 18 | 0 | 18 | 0 | 6 | 7.62939e-06 |
+| direct | slope-random | intact | All searches | All | 0 | 29 | 0 | 10 | 14 | 0.00195312 |
+| direct | slope-random | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | slope-random | intact | All readings | All | 0 | 36 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | slope-random | intact | All readings | Teacher | 0 | 28 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | slope-random | half-high | All searches | All | 0 | 62 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | slope-random | half-high | All searches | Teacher | 0 | 30 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | slope-random | half-high | All readings | All | 0 | 38 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | slope-random | half-high | All readings | Teacher | 0 | 30 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | slope-random | during | All searches | All | 0 | 105 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | slope-random | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | slope-random | during | All readings | All | 0 | 37 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | slope-random | during | All readings | Teacher | 0 | 27 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | slope-random | slope-path | All searches | All | 0 | 7 | 0 | 3 | 21 | 0.25 |
+| direct | slope-random | slope-path | All searches | Teacher | 0 | 4 | 0 | 2 | 22 | 0.5 |
+| direct | slope-random | slope-path | All readings | All | 0 | 26 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | slope-random | slope-path | All readings | Teacher | 0 | 22 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | slope-random | slope-point | All searches | All | 0 | 3 | 0 | 3 | 21 | 0.25 |
+| direct | slope-random | slope-point | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | slope-random | slope-point | All readings | All | 0 | 31 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | slope-random | slope-point | All readings | Teacher | 0 | 18 | 0 | 18 | 6 | 7.62939e-06 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | slope-path | 11.59 | 3,460.58 |
+| direct | slope-point | 13.95 | 3,460.58 |
+| direct | slope-random | 16.76 | 3,460.58 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is half-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | slope-path | facts | 144 | 92 | 11 | 2 | 83 | 0 | 37 | 60 | 6 | 54 |
+| direct | slope-path | web | 48 | 22 | 0 | 0 | 22 | 0 | 17 | 23 | 0 | 23 |
+| direct | slope-point | facts | 144 | 92 | 48 | 7 | 51 | 0 | 23 | 60 | 19 | 41 |
+| direct | slope-point | web | 48 | 22 | 0 | 0 | 22 | 0 | 17 | 23 | 0 | 23 |
+| direct | slope-random | facts | 144 | 92 | 0 | 0 | 92 | 0 | 45 | 60 | 0 | 60 |
+| direct | slope-random | web | 48 | 22 | 0 | 0 | 22 | 0 | 17 | 23 | 0 | 23 |
+
 ### Which width combinations did the individual interventions predict?
 
 The [two-endpoint study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) changes the output of one feed-forward layer at a time. The other projection receives the same input. The first product and first missing-card batches also check each activation against a direct change of weights.
@@ -30554,6 +30890,9 @@ Each row covers 144 cases requiring the database first, with 24 tokens per actio
 | direct | sites-signed | 94 | 16 | 17 | 17 | 0 | 0 | 43 |
 | direct | sites-reverse | 91 | 22 | 18 | 13 | 0 | 0 | 43 |
 | direct | sites-mixed | 83 | 21 | 24 | 16 | 0 | 0 | 43 |
+| direct | slope-path | 11 | 0 | 0 | 99 | 33 | 1 | 7 |
+| direct | slope-point | 48 | 27 | 0 | 69 | 0 | 0 | 3 |
+| direct | slope-random | 0 | 0 | 0 | 0 | 58 | 86 | 0 |
 | year | teacher | 114 | 0 | 0 | 3 | 27 | 0 | 58 |
 | year | during | 138 | 0 | 6 | 0 | 0 | 0 | 102 |
 | year | slice | 0 | 0 | 44 | 100 | 0 | 0 | 0 |
@@ -30633,6 +30972,9 @@ Direct uses the second catalog, which has all four displays. Year requires each 
 | direct | 24 | sites-signed | 6 | 0 | 0 | 2 | 0 | 0 |
 | direct | 24 | sites-reverse | 4 | 0 | 0 | 1 | 0 | 0 |
 | direct | 24 | sites-mixed | 2 | 0 | 0 | 1 | 0 | 0 |
+| direct | 24 | slope-path | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | slope-point | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | slope-random | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 768 | teacher | 24 | 23 | 23 | 24 | 23 | 23 |
 | direct | 768 | during | 10 | 4 | 3 | 4 | 2 | 1 |
 | direct | 768 | half-high | 0 | 1 | 0 | 0 | 1 | 0 |
@@ -30714,6 +31056,9 @@ Direct uses the second catalog. Year lists the two wordings separately. The two 
 | direct | second | 24 | sites-signed | 22 | 1 | 0 | 23 | 21 | 0 | 17 | 6 |
 | direct | second | 24 | sites-reverse | 20 | 0 | 0 | 21 | 17 | 0 | 12 | 9 |
 | direct | second | 24 | sites-mixed | 20 | 2 | 0 | 20 | 16 | 0 | 12 | 6 |
+| direct | second | 24 | slope-path | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| direct | second | 24 | slope-point | 0 | 0 | 4 | 11 | 0 | 0 | 0 | 5 |
+| direct | second | 24 | slope-random | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | 768 | teacher | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | 768 | during | 24 | 11 | 0 | 3 | 3 | 0 | 1 | 1 |
 | direct | second | 768 | half-high | 24 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
