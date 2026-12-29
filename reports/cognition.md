@@ -20129,6 +20129,168 @@ These [four-block comparisons](ACTIVATIONS.md#can-a-smaller-file-perform-the-who
 | fresh | self-best | self-other | games | 12 | 4 | 4 | 1 | 1 | 12 | 4 | 8 | 1 | 1 |
 | fresh | self-best | self-other | All pairs | 56 | 12 | 14 | 3 | 1 | 48 | 13 | 35 | 3 | 1 |
 
+### Can we add teacher skills without changing native calculations?
+
+These [intact-student adapters](ACTIVATIONS.md#can-we-protect-native-calculations-while-learning-from-the-120b-teacher) add 737,280 parameters and 1,476,960 bytes to the 1,858,489,248-byte model. Each deployment contains 3,245,718,528 stored parameters and occupies 1,859,966,208 bytes in total. Training uses only teacher-derived tool actions, logic and riddles. The protection uses the inputs to sixteen down projections at 2,464 distinct token prefixes. The maximum basis check error before adapter rounding was 2.1e-05.
+
+Plain is unconstrained. After projects the input rows once after learning. During projects them throughout training. Shuffled permutes the channel coordinates of the same basis at each site. The table compares leading-token changes on the intact student's own prefixes after reloading the adapter. Loss is in nats per response token. Each row covers only one pair. Reserved uses a separate training pair with no role in the projection. None of these supplied prefixes is used in independent evaluation.
+
+The [strength controls](ACTIVATIONS.md#does-the-direction-of-the-protection-matter-at-equal-strength) match the Frobenius norm of each layer's change. Scaled weakens Plain to match After. Restored-strength amplifies After to match Plain. The largest relative norm mismatch after rounding was 0.0015%. These exploratory controls use the same examples.
+
+| Method | Split | Skill | Positions | Changed | Fraction | Base loss | Edited loss |
+|---|---|---|---:|---:|---:|---:|---:|
+| plain | protected | arithmetic | 1096 | 54 | 4.93% | 0.15926 | 0.19133 |
+| plain | protected | ordering | 1103 | 77 | 6.98% | 0.18862 | 0.26881 |
+| plain | reserved | arithmetic | 609 | 31 | 5.09% | 0.15819 | 0.19039 |
+| plain | reserved | ordering | 1295 | 110 | 8.49% | 0.22297 | 0.30103 |
+| after | protected | arithmetic | 1096 | 3 | 0.27% | 0.15926 | 0.15918 |
+| after | protected | ordering | 1103 | 5 | 0.45% | 0.18862 | 0.18854 |
+| after | reserved | arithmetic | 609 | 1 | 0.16% | 0.15819 | 0.15816 |
+| after | reserved | ordering | 1295 | 6 | 0.46% | 0.22297 | 0.22260 |
+| during | protected | arithmetic | 1096 | 2 | 0.18% | 0.15926 | 0.15951 |
+| during | protected | ordering | 1103 | 3 | 0.27% | 0.18862 | 0.18895 |
+| during | reserved | arithmetic | 609 | 2 | 0.33% | 0.15819 | 0.15591 |
+| during | reserved | ordering | 1295 | 10 | 0.77% | 0.22297 | 0.22215 |
+| shuffled | protected | arithmetic | 1096 | 53 | 4.84% | 0.15926 | 0.18714 |
+| shuffled | protected | ordering | 1103 | 73 | 6.62% | 0.18862 | 0.26288 |
+| shuffled | reserved | arithmetic | 609 | 35 | 5.75% | 0.15819 | 0.18241 |
+| shuffled | reserved | ordering | 1295 | 111 | 8.57% | 0.22297 | 0.30428 |
+| scaled | protected | arithmetic | 1096 | 46 | 4.20% | 0.15926 | 0.17126 |
+| scaled | protected | ordering | 1103 | 69 | 6.26% | 0.18862 | 0.23789 |
+| scaled | reserved | arithmetic | 609 | 29 | 4.76% | 0.15819 | 0.16558 |
+| scaled | reserved | ordering | 1295 | 91 | 7.03% | 0.22297 | 0.27055 |
+| restored-strength | protected | arithmetic | 1096 | 4 | 0.36% | 0.15926 | 0.15930 |
+| restored-strength | protected | ordering | 1103 | 3 | 0.27% | 0.18862 | 0.18892 |
+| restored-strength | reserved | arithmetic | 609 | 1 | 0.16% | 0.15819 | 0.15796 |
+| restored-strength | reserved | ordering | 1295 | 9 | 0.69% | 0.22297 | 0.22286 |
+
+### Do the same weight directions separate transfer from native skills?
+
+The [sorting experiment](ACTIVATIONS.md#can-we-separate-the-transferred-update-by-its-activations) retains two of four output directions per site in Plain. Each adapter adds 368,640 parameters and 739,680 bytes. Each whole deployment has 3,245,349,888 stored parameters and occupies 1,859,228,928 bytes. Only the adapter shrank. The maximum relative error when reconstructing the update from the two complementary halves was 0.0003.
+
+Share measures the fraction of the original squared weight change. Fit and Check measure the fraction of the original output energy retained on tool and puzzle examples minus the fraction retained on arithmetic and ordering. These contrasts use the activations with Plain attached throughout. Each split contains 36 tool and puzzle examples and four native calculations. Matched controls the weight change at each site. Magnitude keeps the largest singular directions.
+
+| Block | Method | Share | Fit | Check |
+|---:|---|---:|---:|---:|
+| 0 | sorted | 0.50739 | +0.11919 | +0.11191 |
+| 0 | opposite | 0.49262 | -0.11919 | -0.11191 |
+| 0 | magnitude | 0.79347 | +0.03044 | +0.01768 |
+| 0 | matched | 0.50737 | -0.01244 | -0.03893 |
+| 2 | sorted | 0.61279 | +0.00226 | +0.00301 |
+| 2 | opposite | 0.38720 | -0.00226 | -0.00301 |
+| 2 | magnitude | 0.99849 | +0.00023 | +0.00026 |
+| 2 | matched | 0.61279 | +0.00095 | -0.00002 |
+| 3 | sorted | 0.53411 | +0.30257 | +0.30540 |
+| 3 | opposite | 0.46588 | -0.30257 | -0.30540 |
+| 3 | magnitude | 0.75861 | -0.08689 | -0.08548 |
+| 3 | matched | 0.53411 | +0.10194 | +0.11092 |
+| 5 | sorted | 0.58680 | +0.17598 | +0.21034 |
+| 5 | opposite | 0.41321 | -0.17598 | -0.21034 |
+| 5 | magnitude | 0.70850 | +0.11033 | +0.12925 |
+| 5 | matched | 0.58679 | +0.11414 | +0.14275 |
+| 7 | sorted | 0.48513 | +0.01785 | +0.01876 |
+| 7 | opposite | 0.51488 | -0.01785 | -0.01876 |
+| 7 | magnitude | 0.91319 | +0.00011 | -0.00013 |
+| 7 | matched | 0.48512 | -0.01348 | -0.01386 |
+| 8 | sorted | 0.49364 | +0.21607 | +0.20707 |
+| 8 | opposite | 0.50637 | -0.21607 | -0.20707 |
+| 8 | magnitude | 0.80337 | -0.09232 | -0.08339 |
+| 8 | matched | 0.49363 | +0.09741 | +0.09392 |
+| 10 | sorted | 0.73993 | +0.12701 | +0.12120 |
+| 10 | opposite | 0.26005 | -0.12701 | -0.12120 |
+| 10 | magnitude | 0.89007 | +0.01509 | +0.01476 |
+| 10 | matched | 0.73996 | -0.02492 | -0.02103 |
+| 12 | sorted | 0.40110 | +0.26263 | +0.26108 |
+| 12 | opposite | 0.59889 | -0.26263 | -0.26108 |
+| 12 | magnitude | 0.71439 | -0.01495 | -0.01088 |
+| 12 | matched | 0.40110 | -0.02978 | -0.02973 |
+| 13 | sorted | 0.40435 | +0.08907 | +0.08670 |
+| 13 | opposite | 0.59564 | -0.08907 | -0.08670 |
+| 13 | magnitude | 0.92173 | -0.00674 | -0.00660 |
+| 13 | matched | 0.40435 | -0.05110 | -0.04732 |
+| 15 | sorted | 0.70173 | +0.11454 | +0.14989 |
+| 15 | opposite | 0.29828 | -0.11454 | -0.14989 |
+| 15 | magnitude | 0.96800 | +0.00017 | +0.00077 |
+| 15 | matched | 0.70172 | +0.00238 | -0.00322 |
+| 17 | sorted | 0.47869 | +0.17155 | +0.16484 |
+| 17 | opposite | 0.52131 | -0.17155 | -0.16484 |
+| 17 | magnitude | 0.89419 | +0.01157 | +0.01317 |
+| 17 | matched | 0.47869 | -0.12208 | -0.12125 |
+| 18 | sorted | 0.72222 | +0.20001 | +0.23498 |
+| 18 | opposite | 0.27777 | -0.20001 | -0.23498 |
+| 18 | magnitude | 0.95290 | -0.00396 | -0.00442 |
+| 18 | matched | 0.72223 | -0.04391 | -0.04625 |
+| 20 | sorted | 0.36989 | +0.14817 | +0.13887 |
+| 20 | opposite | 0.63011 | -0.14817 | -0.13887 |
+| 20 | magnitude | 0.96478 | -0.04069 | -0.03259 |
+| 20 | matched | 0.36991 | -0.08341 | -0.08087 |
+| 22 | sorted | 0.60420 | +0.25822 | +0.24485 |
+| 22 | opposite | 0.39579 | -0.25822 | -0.24485 |
+| 22 | magnitude | 0.92546 | +0.07344 | +0.06437 |
+| 22 | matched | 0.60421 | -0.02405 | -0.01446 |
+| 23 | sorted | 0.36749 | +0.18389 | +0.19965 |
+| 23 | opposite | 0.63251 | -0.18389 | -0.19965 |
+| 23 | magnitude | 0.95478 | -0.00546 | -0.00509 |
+| 23 | matched | 0.36750 | -0.01524 | -0.01441 |
+| 25 | sorted | 0.45008 | +0.00983 | +0.01069 |
+| 25 | opposite | 0.54993 | -0.00983 | -0.01069 |
+| 25 | magnitude | 0.94617 | -0.00114 | -0.00133 |
+| 25 | matched | 0.45009 | +0.00475 | +0.00545 |
+
+Here the edit runs through the model on the check examples. Prompt and Response substitute Sorted for Plain only before the work begins or only at positions predicting the response. Changed counts differences in leading predictions from the intact student, using the same supplied token histories. Loss is in nats per response token.
+
+| Method | Skill | Positions | Changed | Fraction | Intact loss | Edited loss |
+|---|---|---:|---:|---:|---:|---:|
+| plain | database | 56 | 12 | 21.43% | 1.19451 | 0.00105 |
+| plain | web | 66 | 7 | 10.61% | 0.03649 | 0.26593 |
+| plain | verdict | 60 | 1 | 1.67% | 0.05911 | 0.00088 |
+| plain | logic | 276 | 103 | 37.32% | 2.27066 | 0.14103 |
+| plain | riddle | 77 | 41 | 53.25% | 5.30435 | 0.06942 |
+| plain | arithmetic | 807 | 58 | 7.19% | 0.15142 | 0.19945 |
+| plain | ordering | 923 | 68 | 7.37% | 0.17894 | 0.25477 |
+| sorted | database | 56 | 12 | 21.43% | 1.19451 | 0.00185 |
+| sorted | web | 66 | 7 | 10.61% | 0.03649 | 0.19290 |
+| sorted | verdict | 60 | 1 | 1.67% | 0.05911 | 0.00228 |
+| sorted | logic | 276 | 80 | 28.99% | 2.27066 | 0.55215 |
+| sorted | riddle | 77 | 37 | 48.05% | 5.30435 | 1.54532 |
+| sorted | arithmetic | 807 | 50 | 6.20% | 0.15142 | 0.14960 |
+| sorted | ordering | 923 | 54 | 5.85% | 0.17894 | 0.19146 |
+| opposite | database | 56 | 12 | 21.43% | 1.19451 | 0.02890 |
+| opposite | web | 66 | 1 | 1.52% | 0.03649 | 0.04608 |
+| opposite | verdict | 60 | 3 | 5.00% | 0.05911 | 0.07149 |
+| opposite | logic | 276 | 89 | 32.25% | 2.27066 | 0.29814 |
+| opposite | riddle | 77 | 40 | 51.95% | 5.30435 | 0.13028 |
+| opposite | arithmetic | 807 | 38 | 4.71% | 0.15142 | 0.15944 |
+| opposite | ordering | 923 | 39 | 4.23% | 0.17894 | 0.20427 |
+| magnitude | database | 56 | 12 | 21.43% | 1.19451 | 0.00130 |
+| magnitude | web | 66 | 7 | 10.61% | 0.03649 | 0.20042 |
+| magnitude | verdict | 60 | 1 | 1.67% | 0.05911 | 0.00089 |
+| magnitude | logic | 276 | 105 | 38.04% | 2.27066 | 0.14757 |
+| magnitude | riddle | 77 | 41 | 53.25% | 5.30435 | 0.06785 |
+| magnitude | arithmetic | 807 | 57 | 7.06% | 0.15142 | 0.19457 |
+| magnitude | ordering | 923 | 68 | 7.37% | 0.17894 | 0.24833 |
+| matched | database | 56 | 12 | 21.43% | 1.19451 | 0.00456 |
+| matched | web | 66 | 5 | 7.58% | 0.03649 | 0.10338 |
+| matched | verdict | 60 | 2 | 3.33% | 0.05911 | 0.05329 |
+| matched | logic | 276 | 93 | 33.70% | 2.27066 | 0.29046 |
+| matched | riddle | 77 | 41 | 53.25% | 5.30435 | 0.15141 |
+| matched | arithmetic | 807 | 52 | 6.44% | 0.15142 | 0.16079 |
+| matched | ordering | 923 | 51 | 5.53% | 0.17894 | 0.20572 |
+| prompt | database | 56 | 12 | 21.43% | 1.19451 | 0.00175 |
+| prompt | web | 66 | 7 | 10.61% | 0.03649 | 0.13501 |
+| prompt | verdict | 60 | 1 | 1.67% | 0.05911 | 0.00291 |
+| prompt | logic | 276 | 100 | 36.23% | 2.27066 | 0.17955 |
+| prompt | riddle | 77 | 41 | 53.25% | 5.30435 | 0.08312 |
+| prompt | arithmetic | 807 | 55 | 6.82% | 0.15142 | 0.18774 |
+| prompt | ordering | 923 | 64 | 6.93% | 0.17894 | 0.23585 |
+| response | database | 56 | 12 | 21.43% | 1.19451 | 0.00115 |
+| response | web | 66 | 7 | 10.61% | 0.03649 | 0.35880 |
+| response | verdict | 60 | 1 | 1.67% | 0.05911 | 0.00067 |
+| response | logic | 276 | 92 | 33.33% | 2.27066 | 0.28657 |
+| response | riddle | 77 | 39 | 50.65% | 5.30435 | 0.47000 |
+| response | arithmetic | 807 | 58 | 7.19% | 0.15142 | 0.16283 |
+| response | ordering | 923 | 57 | 6.18% | 0.17894 | 0.20481 |
+
 ### Which successes changed with each additional cut or repair?
 
 Low2 already removes blocks 8 and 19. Plus13 and Plus17 each add one removal, and Low4 adds both. Local4, Chain4 and Cross010 repair that same four-cut file. Open and Span compare the two ranking methods at the same size. Gains and losses use the first named file as the baseline. Kept and missed refer to the teacher’s successes. Teacher gains and losses count changes restricted to those successes. A pair requires both answers.

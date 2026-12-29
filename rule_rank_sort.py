@@ -186,10 +186,10 @@ def compress(q, w, axes):
     return factors, share, delta
 
 
-def original(gg, device):
+def original(gg, device, name="plain"):
     import torch
 
-    f = gg.GGUFReader(str(anchor.path("plain")))
+    f = gg.GGUFReader(str(anchor.path(name)))
     book = {t.name: t.data for t in f.tensors}
     if (
         len(book) != 2 * len(SITES)

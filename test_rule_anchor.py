@@ -27,10 +27,12 @@ class Anchors(TestCase):
         base = {"parameters": 3000000000, "bytes": 1900000000}
         with (
             patch.object(a, "DONE"),
+            patch.object(t.gain, "DONE") as gain_done,
             patch.object(a, "checked", return_value=dict.fromkeys(a.ARMS, rec)),
             patch.object(report, "read", return_value=meta),
             patch.object(a.m.layer_trial, "file_info", return_value=(None, base)),
         ):
+            gain_done.exists.return_value = False
             rows = report.study()
         self.assertIn(
             "| during | protected | arithmetic | 200 | 1 | 0.50% | 0.10000 | 0.20000 |",

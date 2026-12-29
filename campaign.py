@@ -100,6 +100,7 @@ def sequence_jobs():
     yield from rule_recover_trial.followup("sequence4", "self")
     yield rule_anchor_trial.anchor.job()
     yield rule_anchor_trial.rank.job()
+    yield rule_anchor_trial.gain.job()
     yield from rule_anchor_trial.deployments(rule_anchor_trial.anchor, rule_anchor_trial.RESET)
     yield from rule_recover_repeat.jobs(True)
     yield from rule_recover_holdout.jobs()
@@ -108,6 +109,9 @@ def sequence_jobs():
         yield rule_anchor_trial.job(method, "locked")
     yield from rule_anchor_trial.deployments(rule_anchor_trial.rank, rule_anchor_trial.RANK_RESET)
     for method in rule_anchor_trial.rank.ARMS:
+        yield rule_anchor_trial.job(method, "locked")
+    yield from rule_anchor_trial.deployments(rule_anchor_trial.gain, rule_anchor_trial.GAIN_RESET)
+    for method in rule_anchor_trial.gain.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     for method in rule_transfer_work.ARMS:
         yield rule_transfer_work.job(method)

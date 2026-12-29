@@ -12,6 +12,17 @@ def study():
     if not anchor.DONE.exists():
         return []
     adapters = anchor.checked()
+    note = []
+    if trial.gain.DONE.exists():
+        controls = trial.gain.checked()
+        adapters.update(controls)
+        worst_match = max(
+            abs(z / y - 1) for rec in controls.values() for x, y, z in rec["sizes"]
+        )
+        note = [
+            f"The [strength controls](ACTIVATIONS.md#does-the-direction-of-the-protection-matter-at-equal-strength) match the Frobenius norm of each layer's change. Scaled weakens Plain to match After. Restored-strength amplifies After to match Plain. The largest relative norm mismatch after rounding was {100 * worst_match:.4f}%. These exploratory controls use the same examples.",
+            "",
+        ]
     meta = read(anchor.DONE)["data"]
     _, parent = anchor.m.layer_trial.file_info(anchor.MODEL)
     rows = []
@@ -45,6 +56,7 @@ def study():
         "",
         "Plain is unconstrained. After projects the input rows once after learning. During projects them throughout training. Shuffled permutes the channel coordinates of the same basis at each site. The table compares leading-token changes on the intact student's own prefixes after reloading the adapter. Loss is in nats per response token. Each row covers only one pair. Reserved uses a separate training pair with no role in the projection. None of these supplied prefixes is used in independent evaluation.",
         "",
+        *note,
         "| Method | Split | Skill | Positions | Changed | Fraction | Base loss | Edited loss |",
         "|---|---|---|---:|---:|---:|---:|---:|",
         *rows,
@@ -179,6 +191,9 @@ def behavior(study=anchor, reset=trial.RESET):
         scores = {"intact": convert(raw)}
         if study == trial.rank:
             scores["plain"] = convert(trial.checked("plain", panel)[0])
+        if study == trial.gain:
+            for key in ("plain", "after"):
+                scores[key] = convert(trial.checked(key, panel)[0])
         for method in done:
             result, (seconds, buffers) = trial.checked(method, panel)
             scores[method] = convert(result)
@@ -187,6 +202,8 @@ def behavior(study=anchor, reset=trial.RESET):
             )
         for method in done:
             controls = ["intact"]
+            if study == trial.gain:
+                controls.extend(["plain", "after"])
             if study == trial.rank:
                 controls.append("plain")
                 if method == "sorted":
@@ -207,10 +224,13 @@ def behavior(study=anchor, reset=trial.RESET):
                 )
     if not rows:
         return []
+    title = {
+        anchor: "### Did native protection survive independent generation?",
+        trial.rank: "### Did sorting preserve decisions with half the adapter?",
+        trial.gain: "### Did projection help at equal weight strength?",
+    }
     return [
-        "### Did native protection survive independent generation?"
-        if study == anchor
-        else "### Did sorting preserve decisions with half the adapter?",
+        title[study],
         "",
         "The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.",
         "",
@@ -279,4 +299,5 @@ def report():
         + behavior()
         + sorting()
         + behavior(trial.rank, trial.RANK_RESET)
+        + behavior(trial.gain, trial.GAIN_RESET)
     )

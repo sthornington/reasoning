@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Projecting a teacher update away from the intact student’s calculation pathways reduced changes to its next-token predictions from 141 to ten at matched weight strength. The check covered four reserved examples with the earlier steps supplied. Sorting also separated the two groups of tasks at all sixteen measured layers. These findings concern internal activity. Independent decisions remain the test of intelligence conservation.
+
+[Equal-strength test](INQUIRY.md#did-protecting-native-calculations-reduce-interference) · [What did sorting isolate?](INQUIRY.md#did-sorting-separate-any-part-of-the-teacher-update) · [Measured activations and edits](reports/cognition.md#can-we-add-teacher-skills-without-changing-native-calculations)
+
 All six ways of training the four-block reduction failed every arithmetic question. Training on the intact student's own successful calculations did help elsewhere on this panel. The resulting file retained 13 of the teacher's 48 reasoning pairs and won five of twelve games. Its size-matched control retained ten pairs and won two games.
 
 [Reasoning and games](INQUIRY.md#which-teacher-skills-survived-self-distillation) · [How much did each file cost?](reports/cognition.md#what-can-the-smaller-files-recover-from-teacher-demonstrations) · [Longer tool test](ACTIVATIONS.md#do-the-transfer-gains-survive-a-stronger-teacher-comparison)
@@ -7488,3 +7492,39 @@ Compared with Short, the arithmetic lessons gained five teacher pairs and lost t
 Matching internal states while writing retained two more teacher pairs than matching them while reading the prompt. Each won four games, with one win unique to each version. Compared with training without the penalty, the writing constraint lost one game without picking up a new win. The proposed safeguard failed its game condition.
 
 Only seven teacher pairs survived in every variant. Five tested grids and two used supplied evidence. The six files together solved 18 distinct teacher pairs and won seven different games. No game survived in all six. We need independent replication before attributing these small gains to a general mechanism.
+
+### Did sorting separate any part of the teacher update?
+
+Yes, for the measured activations on this student. We used 40 examples to identify two directions in each of sixteen rank-four updates to feed-forward weights. We then checked 40 different examples. Each set included 36 examples of tool actions and puzzles, plus four of the intact student's own successful calculations.
+
+We measured how much of the update's output energy each half retained when the student worked on the two groups. A positive difference means the selected half was more active on tool actions and puzzles relative to the other half. An equal contribution on both groups gives zero. Each skill receives equal weight within its group.
+
+| How we chose two directions | Difference on first set | Difference on second set | Positive on second set |
+|---|---:|---:|---:|
+| Activation contrast | +14.99 points | +15.43 points | 16/16 layers |
+| Other half | −14.99 points | −15.43 points | 0/16 |
+| Largest singular values | −0.07 points | +0.07 points | 7/16 |
+| Same weight change magnitude as the selected half | −0.62 points | −0.49 points | 4/16 |
+
+The [activation-based selection](reports/cognition.md#do-the-same-weight-directions-separate-transfer-from-native-skills) beat both controls in all sixteen layers on the second set. The sixteen layers share a model and examples. They are correlated measurements. We have yet to demonstrate transfer across models.
+
+The behavior on supplied examples was mixed. Relative to the intact student, the sorted update reduced loss on logic by 1.72 nats per token and on riddles by 3.76. The opposite half did better on both, reducing loss by 1.97 and 5.17. The sorted half was less disruptive on arithmetic and ordering by this measure. Activity and usefulness can differ. We still need free generation to evaluate reasoning and tool use.
+
+Each half adds 368,640 parameters and 739,680 bytes. This halves the adapter's parameter count. The full deployment still occupies 1,859,228,928 bytes. The largest error in reconstructing the original update from the two halves was 0.03% of its norm after rounding.
+
+### Did protecting native calculations reduce interference?
+
+We used one successful pair of arithmetic problems and one pair of ordering puzzles to measure which inputs to protect. We then counted how often the edit changed the intact student's most likely next token on a separate pair of each type. The four reserved examples have 1,904 response positions in total. These positions include many tokens from the same response.
+
+| How we modified the update | Arithmetic changes /609 | Ordering changes /1,295 | Total changes /1,904 |
+|---|---:|---:|---:|
+| Plain teacher update | 31 | 110 | 141 |
+| Projected after training, restored to full strength | 1 | 9 | 10 |
+| Plain weakened to the projected strength | 29 | 91 | 120 |
+| Projected after training | 1 | 6 | 7 |
+| Protected throughout training | 2 | 10 | 12 |
+| Protected throughout with shuffled coordinates | 35 | 111 | 146 |
+
+The [measured projection](reports/cognition.md#can-we-add-teacher-skills-without-changing-native-calculations) retained 77.61% of the weight change’s original Frobenius norm. We added the [two strength controls](ACTIVATIONS.md#does-the-direction-of-the-protection-matter-at-equal-strength) after seeing the first two runs. The largest difference in matched norms at any layer was below 0.002% after rounding. At either strength the projected update changed far fewer predictions than its matched control. Simply making the update smaller does not account for most of this effect.
+
+The comparison with shuffled coordinates was specified before training. It supports the idea that specific input directions carry the effect on these prefixes. A projection might also suppress useful parts of the teacher's update. The full test must measure unaided decisions and gains on teacher tasks in the deployed files.

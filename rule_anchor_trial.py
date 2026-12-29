@@ -4,6 +4,7 @@ import math
 import sys
 
 import rule_anchor as anchor
+import rule_anchor_gain as gain
 import rule_rank_sort as rank
 import rule_recover_holdout as holdout
 import rule_recover_trial as prior
@@ -15,6 +16,7 @@ from width_study import read
 t, live, c, year = prior.t, prior.live, prior.c, prior.year
 RESET = "restored"
 RANK_RESET = "rank-restored"
+GAIN_RESET = "gain-restored"
 ARMS = anchor.ARMS
 PANELS = (*prior.PANELS, "locked")
 
@@ -24,6 +26,8 @@ def family(arm):
         return anchor, RESET
     if arm in (*rank.ARMS, RANK_RESET):
         return rank, RANK_RESET
+    if arm in (*gain.ARMS, GAIN_RESET):
+        return gain, GAIN_RESET
     raise ValueError("Unknown edit")
 
 
@@ -49,6 +53,8 @@ def job(arm, panel):
     deps = [experiment.DONE, reference(panel)]
     if experiment == rank:
         deps.append(marker("plain", panel))
+    if experiment == gain:
+        deps.extend(marker(key, panel) for key in ("plain", "after"))
     if panel in live.PANELS:
         if arm == reset:
             deps.extend(marker(key, panel) for key in experiment.ARMS)
