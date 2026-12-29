@@ -139,14 +139,16 @@ def checked(k, panel="direct"):
     return doc["data"]
 
 
-def direct(path, cfg, examples, log):
-    t.build()
+def direct(path, cfg, examples, log, *, runner=None):
+    if runner is None:
+        t.build()
+        runner = t.EXE
     seqs = [seq for block in examples.values() for seq, _ in block]
     payload = " ".join(map(str, cfg["rows"])) + "\n" + str(len(seqs)) + "\n"
     payload += "".join(str(len(v)) + " " + " ".join(map(str, v)) + "\n" for v in seqs)
     with log.open("wb") as fp:
         proc = subprocess.run(
-            [str(t.EXE), str(path)],
+            [str(runner), str(path)],
             input=payload.encode(),
             stdout=subprocess.PIPE,
             stderr=fp,

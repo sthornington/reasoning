@@ -32,12 +32,12 @@ def values(book):
     return layers
 
 
-def pack(gg, source, path, block, ids, weights, cfg):
+def pack(gg, source, path, block, ids, weights, cfg, *, base_path=None, width=WIDTH):
     import numpy as np
 
     from ffn_residual import pack as quantize
 
-    span = spans(block, ids)
+    span = spans(block, ids, width)
     hidden = t.b.f.HIDDEN
     gate, up, down = values(source)
 
@@ -57,7 +57,7 @@ def pack(gg, source, path, block, ids, weights, cfg):
     if tuple(weights[2].shape) != (hidden, BLOCK):
         raise ValueError("Bad replacement columns")
     cols = encoded(weights[2], 11)
-    stride = WIDTH // BLOCK * t.b.f.BLOCK_BYTES
+    stride = width // BLOCK * t.b.f.BLOCK_BYTES
     for i, row in enumerate(cols):
         patches.append(
             (
@@ -68,7 +68,7 @@ def pack(gg, source, path, block, ids, weights, cfg):
             )
         )
     temp = path.with_suffix(".partial")
-    shutil.copyfile(t.path(r.BASE), temp)
+    shutil.copyfile(t.path(r.BASE) if base_path is None else base_path, temp)
     with temp.open("r+b") as out:
         for start, chunk in patches:
             out.seek(start)

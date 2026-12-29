@@ -331,6 +331,8 @@ def order_followups(early_layouts, trimmed):
     import rule_align_trial
     import rule_baseline
     import rule_blend
+    import rule_bridge
+    import rule_bridge_trial
     import rule_brief
     import rule_center
     import rule_choice
@@ -1731,13 +1733,20 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_fifth.job(method, 24)
                                                     for method in rule_fifth.LONG:
                                                         yield rule_fifth.job(method, 768)
+                                                    yield rule_bridge.job()
+                                                    for method in rule_bridge_trial.FILES[:3]:
+                                                        yield rule_bridge_trial.job(method)
                                                     for method in rule_fifth.SHORT[2:]:
                                                         yield rule_fifth.job(method, 24)
+                                                    for method in rule_bridge_trial.FILES[3:]:
+                                                        yield rule_bridge_trial.job(method)
+                                                    yield rule_fifth.job("teacher", 768)
                                                     yield rule_quartet.job(rule_quartet.r.BASE, 768)
                                                     yield rule_align_trial.job("same", "Confirmation")
-                                                    yield rule_fifth.job("teacher", 768)
                                                     yield rule_confirm.job(rule_confirm.r.INTACT, 768)
                                                     yield rule_width.job("Confirmation", "raw24")
+                                                    for method in rule_bridge_trial.LONG:
+                                                        yield rule_bridge_trial.job(method, "Fifth")
                                                     yield verb_format.job("season", "reverse")
                                                     yield rule_brief.job("Fourth")
                                                     yield early_reply.job("Fourth")
@@ -1745,6 +1754,9 @@ def order_followups(early_layouts, trimmed):
                                                     for method in ("anchor24", "raw19", "anchor19"):
                                                         for panel in rule_width.PANELS:
                                                             yield rule_width.job(panel, method)
+                                                    for panel in rule_align.TEST:
+                                                        for method in rule_bridge_trial.LONG:
+                                                            yield rule_bridge_trial.job(method, panel)
                                                     for method in ("ridge", "shuffled"):
                                                         yield verb_style_trial.job(method)
                                                     for layout in verb_format.LAYOUTS:

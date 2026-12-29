@@ -213,6 +213,7 @@ def report():
     import early_reply
     import guidance_report
     import rule_align_report
+    import rule_bridge_report
     import rule_brief
     import rule_confirm
     import rule_end
@@ -266,6 +267,7 @@ def report():
         *rule_align_report.report(),
         *rule_fifth_report.report(),
         *rule_width_report.report(),
+        *rule_bridge_report.report(),
         *rule_stage.report(),
         *rule_pool.report(),
     ]

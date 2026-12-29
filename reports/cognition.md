@@ -16267,17 +16267,24 @@ Each teacher comparison uses the same total token budget. The 24-token teacher u
 
 | Prompt | Budget | Gate | Correct | Gains | Losses | Interval | Teacher | Kept | Missed | Gains | Losses | Interval |
 |---|---:|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---|
+| Calculation | 768 | original | 5 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
+| Calculation | 768 | same | 8 | 7 | 4 | -6 to +14 | – | – | – | – | – | – |
 | brief | 24 | original | 14 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
 | extended | 24 | original | 5 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
 | brief | 24 | same | 13 | 2 | 3 | -5 to +3 | – | – | – | – | – | – |
 | extended | 24 | same | 15 | 12 | 2 | +4 to +17 | – | – | – | – | – | – |
+| brief | 24 | pooled | 16 | 4 | 2 | -3 to +7 | – | – | – | – | – | – |
+| extended | 24 | pooled | 3 | 2 | 4 | -6 to +2 | – | – | – | – | – | – |
 
 Timings exclude loading and include calculations where applicable. Short runs combine two presentations of 144 questions. The 768-token runs use one presentation.
 
 | File | Budget | Tokens | Seconds | GPU buffers MiB |
 |---|---:|---:|---:|---:|
+| original | 768 | 107118 | 90.71 | 4,256.05 |
+| same | 768 | 106980 | 91.45 | 4,256.05 |
 | original | 24 | 649 | 5.96 | 2,384.05 |
 | same | 24 | 652 | 6.01 | 2,384.05 |
+| pooled | 24 | 648 | 5.86 | 2,384.05 |
 
 ### How much of the reasoning gap came before the cut?
 
@@ -16301,6 +16308,31 @@ Parameters exclude zero padding. Bytes cover the deployed file. Limit counts que
 |---|---|---:|---:|---:|---:|---:|---:|
 | Fourth | 3.22B intact | 3,221,978,112 | 1,858,489,248 | 137 | 107136 | 159.5 | 3,689.8 |
 | Fourth | 2.69B cut | 2,692,905,984 | 1,572,387,744 | 134 | 104135 | 166.1 | 3,407.9 |
+
+### Can a fitted gate move into a narrower file?
+
+The [transfer test](ACTIVATIONS.md#can-an-identified-gate-survive-a-second-physical-cut) moves 24 channels from the 2.69B student into a separate cut of the same parent. Every recipient has 2,386,197,504 parameters and 1,413,442,464 bytes. The selected channels accounted for 0.00496% of the measured output energy on the training and protection cases.
+
+Copy repacks the donor rows. Matched fits their responses using 128 pairs solved by the teacher. Reversed swaps only the rule targets within those pairs. Silent zeros the transferred clue rows. All four use identical packed output columns. Errors compare the reloaded rows with the donor on the same inputs under both instructions. They are root mean squares for gate and clue before activation, and for their product after applying SiLU to the gate. Output quantization and subsequent generation can change the answer independently.
+
+| Panel | File | Gate error | Clue error | Product error |
+|---|---|---:|---:|---:|
+| fit | copy | 0.60144 | 2.685 | 1.4966 |
+| fit | matched | 0.11929 | 0.65441 | 0.34141 |
+| fit | reversed | 1.2223 | 0.65441 | 2.2728 |
+| fit | silent | 0.60144 | 4.0574 | 1.4507 |
+| Confirmation | copy | 0.65898 | 2.7779 | 1.7494 |
+| Confirmation | matched | 0.3637 | 2.7295 | 1.3535 |
+| Confirmation | reversed | 1.3012 | 2.7295 | 2.4441 |
+| Confirmation | silent | 0.65898 | 4.2105 | 1.7875 |
+| Fourth | copy | 0.59312 | 3.0486 | 1.6027 |
+| Fourth | matched | 0.43533 | 2.7106 | 1.3729 |
+| Fourth | reversed | 1.335 | 2.7106 | 2.4209 |
+| Fourth | silent | 0.59312 | 4.2068 | 1.596 |
+| Fifth | copy | 0.69119 | 2.8746 | 1.7629 |
+| Fifth | matched | 0.38357 | 2.6772 | 1.3497 |
+| Fifth | reversed | 1.3176 | 2.6772 | 2.4748 |
+| Fifth | silent | 0.69119 | 4.1108 | 1.7121 |
 
 ### Which stage of generation changed the decision?
 

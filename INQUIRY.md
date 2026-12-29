@@ -5966,3 +5966,26 @@ The cut removed 16.4% of active parameters. It saved 15.4% of the file and 7.6% 
 | Brief instruction | 14 | 13 | 2 | 3 | −1 | −5 to +3 |
 
 The intervals resample twelve groups of names. The [case comparison](reports/cognition.md#did-the-swaps-identify-the-exact-pairs-that-changed) tests a single student on a familiar kind of puzzle. The [full evaluation](reports/cognition.md#did-the-same-gate-help-on-new-name-sets) scores both answers independently of the probe. The brief condition lost three original successes. The edit therefore fails our conservation requirement even on this small test. It changes 24 gate rows and leaves the file size unchanged.
+
+### Which short-answer gains survived calculation?
+
+On the fifth panel, the signed 2.69B student solved five of 72 pairs when allowed 768 tokens. The fitted gate solved eight. **Only three of the twelve gains with immediate replies appeared among the seven gains after calculation.** Of the ten predictions made for immediate replies, just two identified gains after calculation. This second comparison is exploratory. Giving the model time to think changed which answers the edit helped.
+
+| 768-token run | Correct replies /144 | Complete pairs /72 | Work limit reached /144 | Generated tokens | Seconds |
+|---|---:|---:|---:|---:|---:|
+| Before gate fit | 52 | 5 | 143 | 107,118 | 90.71 |
+| After gate fit | 60 | 8 | 143 | 106,980 | 91.45 |
+
+The fit gained seven pairs and lost four, with a 95% interval of −6 to +14 for the net change. The [paired evaluation](reports/cognition.md#did-the-same-gate-help-on-new-name-sets) compares against the 120B teacher when its run is available. The two rejected runs with misordered prompts are excluded.
+
+### Do the same channels work at a smaller width?
+
+We moved the gate and clue weights to an independently compressed 2.39B student. Both widths share a parent. On 128 pairs solved by the teacher, we fitted a correction that makes the narrower model produce the responses of the 2.69B gate and clue projections. The correction changes only 24 rows of each input projection. We also copied the 24 output columns and repacked their shared quantization group. The resulting file occupies 1,413,442,464 bytes, 10.1% less than the donor.
+
+| Previously studied panel | Gate error reduction | Clue error reduction | Product error reduction |
+|---|---:|---:|---:|
+| Third | 44.8% | 1.7% | 22.6% |
+| Fourth | 26.6% | 11.1% | 14.3% |
+| Fifth | 44.5% | 6.9% | 23.4% |
+
+The [transfer comparison](reports/cognition.md#can-a-fitted-gate-move-into-a-narrower-file) measures each reduction against directly copying and repacking the donor weights. Smaller errors show that part of the internal response transferred. The [test protocol](ACTIVATIONS.md#can-an-identified-gate-survive-a-second-physical-cut) requires independently generated answers and tracks losses on tool decisions and other questions.

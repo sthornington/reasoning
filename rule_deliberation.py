@@ -187,19 +187,21 @@ def checked(panel):
     return doc["data"]
 
 
-def execute(cfg, examples, log, *, path=None):
+def execute(cfg, examples, log, *, path=None, runner=None):
     if path is None:
         path = t.m.t.path(t.m.BASE)
     if checksum(path) != cfg["model"]:
         raise ValueError("Wrong starting model")
-    t.build(CPP, EXE)
+    if runner is None:
+        t.build(CPP, EXE)
+        runner = EXE
     text = " ".join(map(str, cfg["rows"])) + "\n" + str(len(examples)) + "\n"
     text += "".join(
         str(len(p)) + " " + " ".join(map(str, p)) + "\n" for p, _ in examples
     )
     with log.open("wb") as fp:
         proc = subprocess.run(
-            [str(EXE), str(path)],
+            [str(runner), str(path)],
             input=text.encode(),
             stdout=subprocess.PIPE,
             stderr=fp,
