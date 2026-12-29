@@ -11,6 +11,7 @@ import rule_anchor_turn as turn
 import rule_keep_turns as keep
 import rule_narrow_card as card
 import rule_prefix_edit as prefix
+import rule_product_files as product
 import rule_rank_sort as rank
 import rule_recover_holdout as holdout
 import rule_recover_trial as prior
@@ -28,8 +29,9 @@ NARROW_RESET = "narrow-restored"
 CARD_RESET = "card-restored"
 KEEP_RESET = "turns-restored"
 PREFIX_RESET = "prefix-restored"
-NARROW_RESETS = (NARROW_RESET, CARD_RESET, KEEP_RESET, PREFIX_RESET)
-WIDTH_STUDIES = (narrow, card, keep, prefix)
+PRODUCT_RESET = "product-restored"
+NARROW_RESETS = (NARROW_RESET, CARD_RESET, KEEP_RESET, PREFIX_RESET, PRODUCT_RESET)
+WIDTH_STUDIES = (narrow, card, keep, prefix, product)
 TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
 PANELS = (*prior.PANELS, "locked")
@@ -52,6 +54,8 @@ def family(arm):
         return keep, KEEP_RESET
     if arm in (*prefix.ARMS, PREFIX_RESET):
         return prefix, PREFIX_RESET
+    if arm in (*product.ARMS, PRODUCT_RESET):
+        return product, PRODUCT_RESET
     if arm in (*turn.ARMS, TURN_RESET):
         return turn, TURN_RESET
     raise ValueError("Unknown edit")
@@ -130,7 +134,7 @@ def jobs():
 def config(arm, panel):
     marker(arm, panel)
     experiment, reset = family(arm)
-    records = experiment.checked()
+    records = product.records() if experiment == product else experiment.checked()
     prev = read(reference(panel))
     if panel == "locked":
         holdout.checked(holdout.INTACT)
@@ -159,6 +163,11 @@ def config(arm, panel):
             cfg["widths"] = [narrow.cut.WIDTH] * len(narrow.LAYERS)
         if arm not in ("bare", reset):
             cfg["adapter"] = records["files"][arm]["sha256"]
+            if experiment == product:
+                rec = records["files"][arm]
+                cfg["model"] = rec["model"]
+                if "widths" in cfg:
+                    cfg["widths"] = rec["widths"]
         elif panel in live.PANELS:
             cfg["adapter"] = None
     elif arm != reset:
@@ -211,6 +220,8 @@ def run(arm, panel):
         if experiment in WIDTH_STUDIES
         else anchor.m.layer_trial.file_info(anchor.MODEL)[0]
     )
+    if experiment == product and arm != reset:
+        model = product.model(arm)
     edit = None if arm in (reset, "bare") else experiment.path(arm)
     if checksum(model) != cfg["model"]:
         raise ValueError("Changed base")

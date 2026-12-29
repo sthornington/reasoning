@@ -84,6 +84,7 @@ def report():
             *t.card.ARMS,
             *t.keep.ARMS,
             *t.prefix.ARMS,
+            *t.product.ARMS,
         )
         for k in names:
             if k == "teacher":

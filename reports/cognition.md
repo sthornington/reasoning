@@ -22207,14 +22207,70 @@ During is the full trained student. Shield uses the smaller file. Autonomous sco
 | Split | Reader | Writer | Work | Right | Invalid | Early both | Change | Final both | Change | All | Other |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Fit | during | during | autonomous | 47 | 0 | 23 | 23 | 23 | 23 | 11 | — |
+| Fit | during | — | empty | 0 | 0 | 0 | 1 | 0 | 4 | 0 | — |
+| Fit | during | during | full | 47 | 0 | 23 | 23 | 23 | 23 | 11 | — |
+| Fit | during | during | matched | 43 | 0 | 21 | 23 | 20 | 20 | 10 | — |
+| Fit | during | during | earlier | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 43 |
+| Fit | during | during | final | 0 | 0 | 0 | 22 | 0 | 0 | 0 | 46 |
+| Fit | during | shield | full | 22 | 0 | 10 | 19 | 9 | 19 | 4 | — |
+| Fit | during | shield | matched | 22 | 0 | 10 | 19 | 9 | 18 | 4 | — |
+| Fit | during | shield | earlier | 0 | 0 | 0 | 0 | 0 | 18 | 0 | 22 |
+| Fit | during | shield | final | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 23 |
 | Fit | shield | shield | autonomous | 22 | 0 | 10 | 19 | 9 | 19 | 4 | — |
+| Fit | shield | — | empty | 0 | 0 | 0 | 0 | 0 | 3 | 0 | — |
+| Fit | shield | during | full | 47 | 0 | 23 | 23 | 23 | 23 | 11 | — |
+| Fit | shield | during | matched | 43 | 0 | 21 | 23 | 20 | 20 | 10 | — |
+| Fit | shield | during | earlier | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 43 |
+| Fit | shield | during | final | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 43 |
+| Fit | shield | shield | full | 22 | 0 | 10 | 19 | 9 | 19 | 4 | — |
+| Fit | shield | shield | matched | 22 | 0 | 10 | 18 | 9 | 18 | 4 | — |
+| Fit | shield | shield | earlier | 0 | 0 | 0 | 0 | 0 | 18 | 0 | 22 |
+| Fit | shield | shield | final | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 22 |
 | Check | during | during | autonomous | 47 | 0 | 23 | 23 | 23 | 23 | 11 | — |
+| Check | during | — | empty | 0 | 3 | 0 | 0 | 0 | 0 | 0 | — |
+| Check | during | during | full | 47 | 0 | 23 | 23 | 23 | 23 | 11 | — |
+| Check | during | during | matched | 35 | 0 | 14 | 14 | 15 | 16 | 6 | — |
+| Check | during | during | earlier | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 35 |
+| Check | during | during | final | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 35 |
+| Check | during | shield | full | 9 | 0 | 4 | 10 | 4 | 18 | 2 | — |
+| Check | during | shield | matched | 9 | 0 | 4 | 9 | 4 | 18 | 2 | — |
+| Check | during | shield | earlier | 2 | 0 | 0 | 2 | 1 | 18 | 0 | 9 |
+| Check | during | shield | final | 2 | 0 | 0 | 9 | 0 | 0 | 0 | 9 |
 | Check | shield | shield | autonomous | 9 | 0 | 4 | 10 | 4 | 18 | 2 | — |
+| Check | shield | — | empty | 0 | 0 | 0 | 1 | 0 | 1 | 0 | — |
+| Check | shield | during | full | 47 | 0 | 23 | 23 | 23 | 23 | 11 | — |
+| Check | shield | during | matched | 28 | 3 | 10 | 11 | 12 | 12 | 4 | — |
+| Check | shield | during | earlier | 0 | 4 | 0 | 0 | 0 | 11 | 0 | 27 |
+| Check | shield | during | final | 0 | 3 | 0 | 11 | 0 | 0 | 0 | 29 |
+| Check | shield | shield | full | 9 | 0 | 4 | 10 | 4 | 18 | 2 | — |
+| Check | shield | shield | matched | 9 | 0 | 4 | 9 | 4 | 18 | 2 | — |
+| Check | shield | shield | earlier | 2 | 0 | 0 | 2 | 1 | 18 | 0 | 9 |
+| Check | shield | shield | final | 2 | 0 | 0 | 9 | 0 | 0 | 0 | 9 |
 
 Writer and reader comparisons replace Shield with During, keeping the named side fixed. Replay own compares the original answer with generating again after the same work. Better, worse and tied count families.
 
 | Split | Fixed | Changed | Before | After | Gained | Lost | Better | Worse | Tied |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Fit | during | Replay own | 47 | 47 | 0 | 0 | 0 | 0 | 12 |
+| Fit | during | full writer | 22 | 47 | 26 | 1 | 7 | 0 | 5 |
+| Fit | during | matched writer | 22 | 43 | 23 | 2 | 6 | 1 | 5 |
+| Fit | shield | Replay own | 22 | 22 | 0 | 0 | 0 | 0 | 12 |
+| Fit | shield | full writer | 22 | 47 | 26 | 1 | 7 | 0 | 5 |
+| Fit | shield | matched writer | 22 | 43 | 23 | 2 | 6 | 1 | 5 |
+| Fit | during | full reader | 47 | 47 | 0 | 0 | 0 | 0 | 12 |
+| Fit | during | matched reader | 43 | 43 | 0 | 0 | 0 | 0 | 12 |
+| Fit | shield | full reader | 22 | 22 | 0 | 0 | 0 | 0 | 12 |
+| Fit | shield | matched reader | 22 | 22 | 0 | 0 | 0 | 0 | 12 |
+| Check | during | Replay own | 47 | 47 | 0 | 0 | 0 | 0 | 12 |
+| Check | during | full writer | 9 | 47 | 38 | 0 | 10 | 0 | 2 |
+| Check | during | matched writer | 9 | 35 | 27 | 1 | 9 | 0 | 3 |
+| Check | shield | Replay own | 9 | 9 | 0 | 0 | 0 | 0 | 12 |
+| Check | shield | full writer | 9 | 47 | 38 | 0 | 10 | 0 | 2 |
+| Check | shield | matched writer | 9 | 28 | 21 | 2 | 7 | 1 | 4 |
+| Check | during | full reader | 47 | 47 | 0 | 0 | 0 | 0 | 12 |
+| Check | during | matched reader | 28 | 35 | 7 | 0 | 4 | 0 | 8 |
+| Check | shield | full reader | 9 | 9 | 0 | 0 | 0 | 0 | 12 |
+| Check | shield | matched reader | 9 | 9 | 0 | 0 | 0 | 0 | 12 |
 
 Mean work lengths are in tokens. The last three columns summarize common lengths per family.
 
@@ -22222,6 +22278,57 @@ Mean work lengths are in tokens. The last three columns summarize common lengths
 |---|---:|---:|---:|---:|---:|
 | Fit | 402.4 | 422.1 | 223 | 341.3 | 370 |
 | Check | 559.6 | 449.0 | 301 | 350.8 | 412 |
+
+### Did the work already contain the answer?
+
+This follow-up checks complete runs of decimal digits anywhere in the supplied work. Product counts appearances of the correct initial multiplication. Total counts appearances of the correct final answer. Right shown counts correct answers when that number appeared. Neither restricts both writers to the same questions where neither work excerpt contained the right total. Right unseen and Families count successes there and distinct groups with at least one success. A number can appear by coincidence. Its absence still allows intermediate hints. This subset was identified after the exchange.
+
+| Split | Work | Reader | Writer | Product | Total | Right shown | Neither | Right unseen | Families |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| Fit | full | during | during | 48 | 47 | 47 | 0 | 0 | 0 |
+| Fit | full | during | shield | 28 | 24 | 22 | 0 | 0 | 0 |
+| Fit | full | shield | during | 48 | 47 | 47 | 0 | 0 | 0 |
+| Fit | full | shield | shield | 28 | 24 | 22 | 0 | 0 | 0 |
+| Fit | matched | during | during | 48 | 43 | 43 | 3 | 0 | 0 |
+| Fit | matched | during | shield | 28 | 23 | 22 | 3 | 0 | 0 |
+| Fit | matched | shield | during | 48 | 43 | 43 | 3 | 0 | 0 |
+| Fit | matched | shield | shield | 28 | 23 | 22 | 3 | 0 | 0 |
+| Check | full | during | during | 48 | 47 | 47 | 1 | 0 | 0 |
+| Check | full | during | shield | 17 | 9 | 9 | 1 | 0 | 0 |
+| Check | full | shield | during | 48 | 47 | 47 | 1 | 0 | 0 |
+| Check | full | shield | shield | 17 | 9 | 9 | 1 | 0 | 0 |
+| Check | matched | during | during | 48 | 19 | 19 | 26 | 14 | 7 |
+| Check | matched | during | shield | 17 | 9 | 9 | 26 | 0 | 0 |
+| Check | matched | shield | during | 48 | 19 | 19 | 26 | 8 | 5 |
+| Check | matched | shield | shield | 17 | 9 | 9 | 26 | 0 | 0 |
+
+### Did the new weights follow the full student on arithmetic?
+
+The [prefix comparison](ACTIVATIONS.md#does-self-distillation-work-better-on-the-smaller-models-own-prefixes) uses During as an intermediate teacher and Shield as the starting file. Each layer's estimate comes from eight training families. Plus and minus measure reductions in divergence when the activation moves along or against the proposed change. Half is half their difference. Four other families select four layers. Check repeats the intervention on twelve unseen families. Norm shows the range of effective weight changes across the three exported edits.
+
+| Layer | Estimate | Plus | Minus | Half | Check plus | Check minus | Check half | Norm |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 18 | 0.233394 | 0.002143 | -0.099895 | 0.051019 | — | — | — | — |
+| 19 | 0.260696 | 0.018526 | -0.150156 | 0.084341 | — | — | — | — |
+| 20 | 0.331534 | 0.065057 | -0.139024 | 0.102041 | -0.004884 | -0.069112 | 0.032114 | 0.99998 to 1.00000 |
+| 21 | 0.343769 | 0.015269 | -0.162476 | 0.088873 | -0.022200 | -0.062132 | 0.019966 | 0.99999 to 1.00000 |
+| 22 | 0.386173 | 0.056804 | -0.186867 | 0.121835 | -0.024712 | -0.073015 | 0.024151 | 0.99999 to 1.00000 |
+| 23 | 0.333664 | 0.008185 | -0.165414 | 0.086800 | — | — | — | — |
+| 24 | 0.288477 | 0.036548 | -0.167522 | 0.102035 | -0.030792 | -0.113272 | 0.041240 | 0.99999 to 1.00000 |
+| 25 | 0.365385 | -0.617640 | -0.412130 | -0.102755 | — | — | — | — |
+
+Each file now acts at all positions on the twelve check families. Own uses gradients on Shield's work. Source uses During's work. Permuted shuffles Own's input channels. Disagree counts different leading tokens from During on the same history. KL is the family mean divergence from During in nats per token. Gain is the reduction from Shield. Better, worse and tied count families by that reduction. These are supplied histories. Only independent answers test whether the model solves more problems.
+
+| Writer | File | Positions | Disagree | KL | Gain | Better | Worse | Tied |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| during | shield | 1152 | 172 | 0.309291 | +0.000000 | 0 | 0 | 12 |
+| during | prefix-own | 1152 | 177 | 0.352271 | -0.042980 | 2 | 10 | 0 |
+| during | prefix-source | 1152 | 148 | 0.349767 | -0.040475 | 0 | 12 | 0 |
+| during | prefix-permuted | 1152 | 168 | 0.310229 | -0.000938 | 5 | 7 | 0 |
+| shield | shield | 1152 | 114 | 0.182472 | +0.000000 | 0 | 0 | 12 |
+| shield | prefix-own | 1152 | 132 | 0.266529 | -0.084058 | 1 | 11 | 0 |
+| shield | prefix-source | 1152 | 104 | 0.293103 | -0.110631 | 0 | 12 | 0 |
+| shield | prefix-permuted | 1152 | 113 | 0.182265 | +0.000207 | 6 | 6 | 0 |
 
 ### What changes the opening tool request?
 

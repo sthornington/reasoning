@@ -1,5 +1,7 @@
 """Contrast correct totals, sensitivity to the early and late change and work exchanges."""
 
+import re
+
 import rule_balance_exchange as ex
 from followups import row
 
@@ -52,6 +54,65 @@ def compare(qs, before, after):
         sum(x > 0 for x in net),
         sum(x < 0 for x in net),
         net.count(0),
+    ]
+
+
+def numbers(ids):
+    text = "".join(chr(x - 1000) if 1048 <= x <= 1057 else " " for x in ids)
+    return set(re.findall("[0-9]+", text))
+
+
+def overlap(drafts, readers):
+    if len(drafts) != 2 or not readers:
+        return []
+    qs = ex.cases()
+    widths = ex.lengths({k: v["work"] for k, v in drafts.items()})
+    counts = []
+    for start, label in ((0, "Fit"), (ex.SIZE, "Check")):
+        indices = set(range(start, start + ex.SIZE))
+        for mode in ("full", "matched"):
+            totals, products = {}, {}
+            for w, d in drafts.items():
+                seen = {
+                    i: numbers(
+                        d["work"][i][: None if mode == "full" else widths[i // 4]]
+                    )
+                    for i in indices
+                }
+                totals[w] = {i for i in indices if qs[i].answer in seen[i]}
+
+                def product(i):
+                    x, y, *_ = map(int, re.findall(r"[0-9]+", qs[i].prompt))
+                    return str(x * y)
+
+                products[w] = {i for i in indices if product(i) in seen[i]}
+            absent = indices - set.union(*totals.values())
+            for reader, d in readers.items():
+                for w in ex.ROLES:
+                    right = {i for i in indices if d[w + "-" + mode][i] == qs[i].answer}
+                    counts.append(
+                        row(
+                            label,
+                            mode,
+                            reader,
+                            w,
+                            len(products[w]),
+                            len(totals[w]),
+                            len(right & totals[w]),
+                            len(absent),
+                            len(right & absent),
+                            len({i // 4 for i in right & absent}),
+                        )
+                    )
+    return [
+        "### Did the work already contain the answer?",
+        "",
+        "This follow-up checks complete runs of decimal digits anywhere in the supplied work. Product counts appearances of the correct initial multiplication. Total counts appearances of the correct final answer. Right shown counts correct answers when that number appeared. Neither restricts both writers to the same questions where neither work excerpt contained the right total. Right unseen and Families count successes there and distinct groups with at least one success. A number can appear by coincidence. Its absence still allows intermediate hints. This subset was identified after the exchange.",
+        "",
+        "| Split | Work | Reader | Writer | Product | Total | Right shown | Neither | Right unseen | Families |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *counts,
+        "",
     ]
 
 
@@ -164,4 +225,5 @@ def report():
         "|---|---:|---:|---:|---:|---:|",
         *lengths,
         "",
+        *overlap(drafts, readers),
     ]

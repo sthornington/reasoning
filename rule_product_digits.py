@@ -1,0 +1,126 @@
+"""Run each standalone physical copy on supplied expression prefixes."""
+
+import sys
+
+import rule_product_files as f
+from binding_portable import checksum
+from inquiry import write
+from skills_probe import digest
+from width_study import read
+
+q = f.q
+ex = q.ex
+ROLES = (*ex.ROLES, *f.ARMS)
+LIMIT = 8
+
+
+def marker(name):
+    if name not in ROLES:
+        raise ValueError("Unknown product probe")
+    return f.ROOT / ("complete-" + name + ".json")
+
+
+def jobs():
+    import rule_anchor_trial as t
+    from campaign import Work
+
+    for name in ROLES:
+        yield Work(
+            "rule-product-digits-" + name,
+            marker(name),
+            (*t.job(name, "direct").command[:-3], "rule_product_digits.py", name),
+            (f.DONE,),
+        )
+
+
+def config(name):
+    files = f.records()["files"]
+    if name in ex.ROLES:
+        plan = ex.config(name, "draft")
+    else:
+        rec = files[name]
+        plan = {"model": rec["model"], "adapter": rec["sha256"]}
+    return {
+        "version": 1,
+        "name": name,
+        "model": plan["model"],
+        "adapter": plan["adapter"],
+        "engine": checksum(ex.steps.m.layer_trial.runtime.SERVER),
+        "inputs": f.TOKEN_PIN,
+        "batch": ex.live.BATCH,
+        "limit": LIMIT,
+    }
+
+
+def answers(split):
+    pairs = q.examples()[: q.N] if split == "discovery" else q.examples()[q.N :]
+    return [ex.steps.tokens(str(x * (y + j))[1:]) for x, y in pairs for j in (0, 1)]
+
+
+def flags(tokens, target):
+    if not 1 <= len(tokens) <= LIMIT or 2 in tokens[:-1] or len(target) != 2:
+        raise ValueError("Bad token count")
+    return [
+        tokens[0] == target[0],
+        len(tokens) > 2 and tokens[:2] == target and not 1048 <= tokens[2] <= 1057,
+    ]
+
+
+def checked(name, file=None):
+    doc = read(file or marker(name))
+    data = doc["data"]
+    if (
+        set(data) != set(q.SPLITS)
+        or doc["config"] != config(name)
+        or doc["digest"] != digest(data)
+    ):
+        raise ValueError("Changed digit replay")
+    results = {}
+    for k, rows in data.items():
+        if len(rows) != 2 * q.N or any(
+            type(a) is not bool or type(b) is not bool or b > a for a, b in rows
+        ):
+            raise ValueError("Bad product counts")
+        correct = [b for a, b in rows]
+        results[k] = [
+            sum(a for a, b in rows),
+            sum(correct),
+            sum(x and y for x, y in zip(correct[::2], correct[1::2], strict=True)),
+        ]
+    return results
+
+
+def run(name):
+    cfg = config(name)
+    raw = read(f.INPUTS)
+    if digest(raw) != f.TOKEN_PIN:
+        raise ValueError("Changed prompts")
+    file = marker(name)
+    paths = ex.files(name) if name in ex.ROLES else (f.model(name), f.path(name))
+    data = {}
+    n = ex.live.BATCH
+    with ex.steps.server(*paths, file.with_suffix(".log"), cfg) as engine:
+        for k in q.SPLITS:
+            targets = answers(k)
+            rows = []
+            for i in range(0, len(targets), n):
+                group = raw[k][i : i + n]
+                result = engine.complete(
+                    [v[0] for v in group], LIMIT, cache_prompt=False
+                )
+                for (_, label), r, expected in zip(
+                    group, result, targets[i : i + n], strict=True
+                ):
+                    if label != expected[:1]:
+                        raise ValueError("Changed digit target")
+                    engine.decode(r, LIMIT)
+                    rows.append(flags(r["tokens"], expected))
+            data[k] = rows
+    tmp = file.with_suffix(".pending.json")
+    write(tmp, {"config": cfg, "data": data, "digest": digest(data)})
+    print("Verified deployed products", name, checked(name, tmp), flush=True)
+    tmp.replace(file)
+
+
+if __name__ == "__main__":
+    run(sys.argv[1])

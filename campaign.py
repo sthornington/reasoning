@@ -37,6 +37,7 @@ def sequence_jobs():
     import rule_balance_exchange
     import rule_joint_trial as trial
     import rule_joint_year as year
+    import rule_product_digits
     import rule_recover_fit as repair
     import rule_recover_holdout
     import rule_recover_map as recovery
@@ -142,13 +143,24 @@ def sequence_jobs():
             yield from rule_balance_exchange.jobs()
             yield rule_anchor_trial.prefix.job()
             yield from rule_station.jobs("deliberating")
-            yield from rule_anchor_trial.deployments(
-                rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET
-            )
+            yield rule_anchor_trial.product.job()
+            yield from rule_product_digits.jobs()
+            for study, reset in (
+                (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
+                (rule_anchor_trial.product, rule_anchor_trial.PRODUCT_RESET),
+            ):
+                for arm in (*study.ARMS, reset):
+                    for panel in rule_anchor_trial.live.PANELS:
+                        yield rule_anchor_trial.job(arm, panel)
+            for arm in (
+                *rule_anchor_trial.prefix.ARMS,
+                *rule_anchor_trial.product.ARMS,
+            ):
+                yield rule_anchor_trial.job(arm, "fresh")
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     yield rule_anchor_trial.job(keep.PARENT, "locked")
-    for method in rule_anchor_trial.prefix.ARMS:
+    for method in (*rule_anchor_trial.prefix.ARMS, *rule_anchor_trial.product.ARMS):
         yield rule_anchor_trial.job(method, "locked")
     for method in keep.ARMS:
         for panel in ("fresh", "locked"):

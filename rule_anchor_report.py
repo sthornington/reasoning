@@ -342,6 +342,13 @@ def behavior(study=anchor, reset=trial.RESET):
                 controls.append(study.PARENT)
                 if method == study.ARMS[0]:
                     controls.extend(k for k in done if k != method)
+            if study == trial.product:
+                controls.append(study.PARENT)
+                other = method.replace("-high", "-low")
+                if other != method and other in done:
+                    controls.append(other)
+                if method == "product-high" and "grow-high" in done:
+                    controls.append("grow-high")
             if study == trial.narrow:
                 controls.append(study.PARENT)
                 if method != "bare":
@@ -392,6 +399,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.gain: "### Did projection help at equal weight strength?",
         trial.route: "### Did the restored updates recover whole decisions?",
         trial.narrow: "### Which teacher decisions survive the narrower deployment?",
+        trial.product: "### Did restoring physical weights recover independent decisions?",
         trial.prefix: "### Did prefix distillation improve independent reasoning and tools?",
         trial.keep: "### Did protection recover lost searches after reloading?",
         trial.card: "### Does card-dependent editing restore complete searches?",
@@ -596,6 +604,7 @@ def intact():
     import rule_kept_report
     import rule_narrow_report
     import rule_prefix_report
+    import rule_product_copy_report
     import rule_stage_report
     import rule_station_report
 
@@ -619,6 +628,8 @@ def intact():
         + rule_exchange_report.report()
         + rule_prefix_report.report()
         + behavior(trial.prefix, trial.PREFIX_RESET)
+        + rule_product_copy_report.report()
+        + behavior(trial.product, trial.PRODUCT_RESET)
         + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()

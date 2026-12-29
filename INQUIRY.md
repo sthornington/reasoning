@@ -2,6 +2,8 @@
 
 With 768 tokens per action, the protected student solved 52 of 192 offline searches, up from three before training. The 120B teacher solved 188. Keeping the longer instructions and requiring an immediate action raised the student's score to 97, but cost it four supplied-evidence readings overall.
 
+The 1.60 GB student got nine of 48 new arithmetic problems right. Giving it the full student's work raised that to 47, but every correct total already appeared in the supplied text. With [equal-length excerpts missing the answer](INQUIRY.md#could-shield-use-durings-work-without-seeing-the-answer), the smaller model solved eight of 26 with the full student's work and zero with its own. The [first weight edit](INQUIRY.md#did-the-weight-edit-reproduce-the-activation-effect) increased prediction errors.
+
 On [new weather records](INQUIRY.md#did-the-card-edit-transfer-beyond-exhibit-records) at 24 tokens per action, the 1.60 GB student answered immediately on every search. It made zero of 120 required first calls, yet read 23 of 24 complete records correctly. All four edits failed to restore search on this task. The [games and arithmetic breakdown](INQUIRY.md#which-parts-of-the-games-and-arithmetic-survived) shows where the small model still chose the right action or responded to a changed number.
 
 [What happened on the same searches?](INQUIRY.md#do-the-search-gains-survive-deliberation) · [Paired decisions and failures](reports/cognition.md#can-the-model-reverse-its-answer-with-the-same-evidence)
@@ -7707,6 +7709,38 @@ The first four-layer lookup edit got ten individual totals right. It still solve
 The [work exchange](ACTIVATIONS.md#did-narrowing-damage-arithmetic-during-the-work-or-at-the-answer) varies early and late withdrawals independently. During and Shield first answer alone, then try reading each other's work. We separately test a [fixed-size weight edit](ACTIVATIONS.md#does-self-distillation-work-better-on-the-smaller-models-own-prefixes) learned from how During responds to Shield's own partial calculations. The deployed model must solve new questions by itself.
 
 Before any exchange, During solved 47 of 48 reserved questions and Shield solved nine. Each set of four questions changed just the first withdrawal, the last, both or neither. Shield got all four right in two of twelve families. During managed eleven. In the [paired comparisons](reports/cognition.md#where-does-the-one-unit-arithmetic-response-survive), Shield responded correctly to the early change on ten of 24 pairs and the final change on 18. The final change did better in six families, worse in one and the same in five. On the separate fitting draw, each change worked on 19 of 24 pairs. We need another draw to tell whether early changes generally suffer more.
+
+### Could Shield use During's work without seeing the answer?
+
+We switched the work in the response just before asking for a final answer. Both students started from the same question. On all 48 check questions both scored 47 when they read During's finished work and nine when they read Shield's. Returning each model's work to itself restored the original set of successes. Neither got a single correct answer when asked to respond immediately with no work.
+
+Every correct total already appeared as a complete number in the corresponding finished work. Finishing a reply in this setting can be as simple as copying a number. That motivated a closer look at the [equal-length exchanges](reports/cognition.md#where-does-the-one-unit-arithmetic-response-survive). In each family we shortened all eight histories to the length of the shortest one. The resulting histories averaged about 351 tokens.
+
+| Reader on 48 check questions | Reading Shield | Reading During | Gained | Lost |
+|---|---:|---:|---:|---:|
+| Shield | 9 | 28 | 21 | 2 |
+| During | 9 | 35 | 27 | 1 |
+
+In 26 cases neither excerpt contained the correct total as a complete digit sequence. Given During's work, Shield still solved eight of those questions across five families. During solved 14 across seven families. Both scored zero with Shield's work. We checked the digit runs against the local tokenizer. This [subset](reports/cognition.md#did-the-work-already-contain-the-answer) was chosen after looking at the results. The work can still contain enough information to finish with little calculation. The same filter left only three examples on the fitting split.
+
+A changed question exposed a weakness. We kept the question and substituted During’s equal-length work for a version with one withdrawal changed. Shield answered zero of 48 original questions correctly, whether we changed the first or the last withdrawal in the work. It gave the answer to the other question 27 and 29 times respectively. A model using supplied evidence must also check that it applies.
+
+The initial product appeared somewhere in all 48 of During's calculations and just 17 of Shield's. That observation motivated a [controlled test of which weights matter when an operand changes](ACTIVATIONS.md#which-physical-weights-restore-a-changed-multiplication). A number can occur by coincidence. The appearance counts alone cannot identify a multiplication circuit.
+
+### Did the weight edit reproduce the activation effect?
+
+We used the full student During as an intermediate teacher. The four sites selected on arithmetic were layers 20, 21, 22 and 24. For each layer, adding the proposed activation change improved agreement on the selection examples. All four changes worsened agreement on separate examples. The positive half-difference on the check split means only that reversing the intervention made things worse still. A useful selection rule has to show an advantage over leaving the model untouched.
+
+The [saved adapters](reports/cognition.md#did-the-new-weights-follow-the-full-student-on-arithmetic) changed the same four layers by the same effective weight norm. All cost the same as Shield. We compared their next-token distributions with During at 1,152 positions on Shield's own work. Lower is better in both columns.
+
+| Edit | Different leading tokens | Mean divergence in nats |
+|---|---:|---:|
+| Shield unchanged | 114 | 0.1825 |
+| Learned on Shield's work | 132 | 0.2665 |
+| Learned on During's work | 104 | 0.2931 |
+| Shuffled input channels | 113 | 0.1823 |
+
+The update learned on Shield's work increased divergence in eleven of the twelve families. Learning on During's work reduced leading-token disagreements and increased divergence in all twelve. These measures can disagree when probability changes across many alternatives. Neither result demonstrates preserved reasoning. We score independent answers, games and tool use separately.
 
 ### Why did an irrelevant measurement help?
 
