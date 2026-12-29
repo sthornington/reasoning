@@ -2,6 +2,8 @@
 
 Restoring half the removed weights brought the best of four layouts to 14 of 48 reasoning pairs, up from six. It kept 13 of the 120B teacher’s 41 successes. The full student solved 28 pairs.
 
+The [new layer combinations](INQUIRY.md#did-the-activation-ranking-beat-both-earlier-layouts) passed 39 and 71 of 120 cases with correct prefixes. Random controls passed 30 and 53, while the strongest earlier layouts passed 42 and 73 at the same sizes.
+
 In a [four-layout comparison](INQUIRY.md#does-the-same-weight-change-help-in-different-model-layouts), restoring the same channels repeatedly recovered six readings in layer 7 and five multiplication pairs in layer 20. Most changes to complete responses occurred in only one layout.
 
 A [rank-one edit](INQUIRY.md#did-the-weight-edit-work-without-a-hint) brought the full student from zero to eight of twelve tool choices correct across four evidence conditions. Three held up when reworded. The 1.72 GB version recovered three and lost all three when reworded. In complete searches its score fell from 62 to 45 of 192.
@@ -8168,6 +8170,28 @@ We also checked the same 3.25B file on the earlier Fresh and Locked draws. Acros
 **All twelve of the teacher's missed individual questions ran out of tokens.** Eleven were rule questions and one was logic. The student finished all 112 answers, with 76 correct. The teacher got 100 correct. Both had a ceiling of 768 tokens per question or game turn. The teacher chose when to stop. The student reserved the final 27 tokens for ending its work and answering. The [longer comparison](ACTIVATIONS.md#did-the-reasoning-limit-hide-the-teachers-performance) uses native stopping for both systems on all 32 rule and logic questions. It was designed after observing the teacher's timeouts.
 
 Including game turns, the student used 87,931 tokens and 184.75 seconds in generation. The teacher used 48,904 tokens and 559.40 seconds. The engines differ. The student allocated 3,691 MiB in model, adapter, compute and cache buffers. These timings exclude startup.
+
+### Did the activation ranking beat both earlier layouts?
+
+**At each size the ranked combination beat one random control but fell short of the stronger original layout on the reserved cases.** We used [one-layer interventions](reports/cognition.md#which-width-combinations-did-the-individual-interventions-predict) to predict how groups of restorations would combine. Each control changed as many layers as its ranked counterpart. All four files reproduced the in-memory results on reload and the wider student's results returned after rollback.
+
+The [Check results](reports/cognition.md#did-the-reloaded-combinations-match-the-predictions) require every token of a response to win given the correct preceding tokens. Each multiplication case includes two products. Each lookup includes all required actions and the final verdict. These are 120 diagnostic cases, including reasoning questions with supplied work. The full 3.25B student passed 104. Counts here give each case one vote, whereas selection weighted skills equally. These tests do not measure independent generation or 120B teacher equivalence.
+
+| Layout | GB | Products /16 | Database first /36 | Web first /24 | Reading /12 | Reasoning /32 | Total /120 | Kept from full student /104 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full student | 1.86 | 15 | 34 | 11 | 12 | 32 | 104 | 104 |
+| Depth High | 1.57 | 5 | 0 | 2 | 0 | 19 | 26 | 26 |
+| Depth Low | 1.57 | 12 | 0 | 2 | 7 | 21 | 42 | 42 |
+| Depth ranked | 1.57 | 9 | 0 | 4 | 5 | 21 | 39 | 39 |
+| Depth random | 1.57 | 9 | 0 | 0 | 1 | 20 | 30 | 30 |
+| Half High | 1.72 | 11 | 22 | 0 | 9 | 31 | 73 | 71 |
+| Half Low | 1.72 | 15 | 0 | 0 | 8 | 30 | 53 | 53 |
+| Half ranked | 1.72 | 9 | 20 | 0 | 10 | 32 | 71 | 70 |
+| Half random | 1.72 | 12 | 5 | 0 | 8 | 28 | 53 | 52 |
+
+Depth ranked gained 13 cases over its random control and lost four. Against Depth Low it gained four and lost seven. Half ranked gained 24 and lost six against its random control. Against Half High it gained five and lost seven. No ranked file retained every skill. At 1.57 GB both new files failed every database-first case. At 1.72 GB both failed every web-first case.
+
+The larger prediction error already appeared on the examples used to choose the layout. The model of layer effects predicted 85 passes for Half ranked. It passed 71, missing 18 predicted successes and adding four. The worst retained fraction across skills was predicted to be 45.5% but fell to zero. Depth ranked matched the 43 predicted passes in total while exchanging three cases in each direction. This limits how much we can trust a sum of individual effects when several layers change together.
 
 ### Does the same weight change help in different model layouts?
 

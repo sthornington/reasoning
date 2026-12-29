@@ -62,6 +62,7 @@ def sequence_jobs():
     import rule_transfer_stop
     import rule_transfer_work
     import rule_width_mix
+    import rule_width_repeat
     from skills_probe import digest
     from width_study import read
 
@@ -243,6 +244,7 @@ def sequence_jobs():
                     yield contrast.job()
                     for arm in (*contrast.ARMS, contrast.reset):
                         yield rule_anchor_trial.job(arm, "direct")
+                    yield rule_width_repeat.job()
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
                         yield rule_anchor_trial.job(arm, "year")

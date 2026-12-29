@@ -94,7 +94,7 @@ def reversals(gaps, decisions):
     ]
 
 
-def restoration(study, plans):
+def restoration(study, plans, replication=False):
     """At shared sites orient both directions as full width minus the same cut."""
     common = set.intersection(
         *(set(mix.different(plans[x], plans[y])) for x, y in mix.ENDS.values())
@@ -131,12 +131,22 @@ def restoration(study, plans):
             cells.append(
                 row(i, k, *stability(values), *reversals(values, decisions[k]))
             )
+    heading = (
+        "### Did the six restoration effects repeat on Check?"
+        if replication
+        else "### Does restoring the same channels help in all four layouts?"
+    )
+    sample = (
+        "The [replication](ACTIVATIONS.md#does-restoring-a-particular-layer-help-on-the-next-set-of-problems) tests the earlier layer 7 reading and layer 20 multiplication predictions on Check."
+        if replication
+        else "The sample is Selection."
+    )
     return [
-        "### Does restoring the same channels help in all four layouts?",
+        heading,
         "",
         "Six layers permit the same intervention everywhere. At each, compare the full projection with the one missing 18 channel groups, holding every other layer fixed. The four signed means give the change in the weakest required token margin in logits, always full minus cut. Positive values favor restoration. The single interventions can change storage. Only the combined files control total bytes.",
         "",
-        "For each case compare the signs across the four backgrounds. Helps and Hurts require the same strict direction all four times. Flips requires both directions on that case. Ties covers the remaining cases with at least one zero. Database combines the three paths starting with a database request and Web combines two starting with an archive request. Reasoning uses supplied prefixes. These are repeated measurements on the selection examples within one student.",
+        f"{sample} For each case compare the signs across the four backgrounds. Helps and Hurts require the same strict direction all four times. Flips requires both directions on that case. Ties covers the remaining cases with at least one zero. Database combines the three paths starting with a database request and Web combines two starting with an archive request. Reasoning uses supplied prefixes. These are repeated measurements within one student.",
         "",
         "Large flips require a change of at least 0.5 logits in each direction, an exploratory sensitivity check. Changed requires the entire response to pass with one width and fail with the other in at least one background. Repeated requires a change in at least two backgrounds. Gains and Losses partition the repeated changes that share a direction. Both ways requires restoration to turn failure into success in one background and success into failure in another. All responses use the correct preceding tokens.",
         "",

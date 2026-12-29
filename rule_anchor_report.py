@@ -674,6 +674,7 @@ def intact():
     import rule_switch_gap
     import rule_tool_center_report
     import rule_width_mix_report
+    import rule_width_repeat
 
     return (
         study()
@@ -718,6 +719,7 @@ def intact():
         + rule_card_contrast_report.report()
         + behavior(trial.contrast, trial.contrast.reset)
         + rule_width_mix_report.report()
+        + rule_width_repeat.report()
         + behavior(trial.mix, trial.mix.reset)
         + rule_budget_boundary.report()
         + rule_budget_panel.report()

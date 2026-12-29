@@ -26835,7 +26835,7 @@ High and Low give groups removed from the layer. Each effect is the mean change 
 
 Six layers permit the same intervention everywhere. At each, compare the full projection with the one missing 18 channel groups, holding every other layer fixed. The four signed means give the change in the weakest required token margin in logits, always full minus cut. Positive values favor restoration. The single interventions can change storage. Only the combined files control total bytes.
 
-For each case compare the signs across the four backgrounds. Helps and Hurts require the same strict direction all four times. Flips requires both directions on that case. Ties covers the remaining cases with at least one zero. Database combines the three paths starting with a database request and Web combines two starting with an archive request. Reasoning uses supplied prefixes. These are repeated measurements on the selection examples within one student.
+The sample is Selection. For each case compare the signs across the four backgrounds. Helps and Hurts require the same strict direction all four times. Flips requires both directions on that case. Ties covers the remaining cases with at least one zero. Database combines the three paths starting with a database request and Web combines two starting with an archive request. Reasoning uses supplied prefixes. These are repeated measurements within one student.
 
 Large flips require a change of at least 0.5 logits in each direction, an exploratory sensitivity check. Changed requires the entire response to pass with one width and fail with the other in at least one background. Repeated requires a change in at least two backgrounds. Gains and Losses partition the repeated changes that share a direction. Both ways requires restoration to turn failure into success in one background and success into failure in another. All responses use the correct preceding tokens.
 
@@ -26871,6 +26871,243 @@ Large flips require a change of at least 0.5 logits in each direction, an explor
 | 20 | Web | 24 | +0.357 | -0.057 | +0.039 | -0.083 | 1 | 0 | 21 | 2 | 3 | 1 | 0 | 0 | 0 | 0 |
 | 20 | Reading | 12 | -0.245 | +0.172 | +0.286 | +0.042 | 2 | 0 | 8 | 2 | 2 | 4 | 0 | 0 | 0 | 0 |
 | 20 | Reasoning | 32 | +0.641 | +0.230 | +0.150 | -0.139 | 2 | 3 | 26 | 1 | 10 | 4 | 0 | 0 | 0 | 0 |
+
+### Did the reloaded combinations match the predictions?
+
+Each file matched a new assembly at every measured response. Parameters and total bytes include the adapter. The independent trials below measure generation and runtime costs separately.
+
+| File | Parameters | Total bytes | Adapter bytes |
+|---|---:|---:|---:|
+| mix-depth-ranked | 2,693,495,808 | 1,573,569,920 | 1,182,048 |
+| mix-depth-random | 2,693,495,808 | 1,573,569,920 | 1,182,048 |
+| mix-half-ranked | 2,969,616,384 | 1,716,786,560 | 1,347,936 |
+| mix-half-random | 2,969,616,384 | 1,716,786,560 | 1,347,936 |
+
+The columns use the same retention and success measures as the predictions above. Check was withheld from choice. Both splits are diagnostics on familiar task families.
+
+| Split | File | Minimum | Mean | Solved | Gap |
+|---|---|---:|---:|---:|---:|
+| selection | during | 1.000 | 1.000 | 0.877 | 3.355 |
+| selection | depth-high | 0.000 | 0.304 | 0.271 | -1.596 |
+| selection | depth-low | 0.000 | 0.433 | 0.386 | -0.523 |
+| selection | half-high | 0.091 | 0.707 | 0.623 | 1.701 |
+| selection | half-low | 0.000 | 0.552 | 0.492 | 0.615 |
+| selection | mix-depth-ranked | 0.000 | 0.449 | 0.398 | -0.330 |
+| selection | mix-depth-random | 0.000 | 0.303 | 0.273 | -1.779 |
+| selection | mix-half-ranked | 0.000 | 0.711 | 0.634 | 1.748 |
+| selection | mix-half-random | 0.000 | 0.589 | 0.515 | 1.441 |
+| check | during | 1.000 | 1.000 | 0.881 | 3.322 |
+| check | depth-high | 0.000 | 0.289 | 0.259 | -1.681 |
+| check | depth-low | 0.000 | 0.419 | 0.375 | -0.133 |
+| check | half-high | 0.000 | 0.714 | 0.650 | 1.741 |
+| check | half-low | 0.000 | 0.542 | 0.487 | 0.786 |
+| check | mix-depth-ranked | 0.000 | 0.401 | 0.358 | -0.193 |
+| check | mix-depth-random | 0.000 | 0.318 | 0.286 | -1.846 |
+| check | mix-half-ranked | 0.000 | 0.715 | 0.642 | 1.681 |
+| check | mix-half-random | 0.000 | 0.537 | 0.485 | 1.425 |
+
+Every required token must win given the correct prefix, including stop. Products require both answers. Card and Other start with a database request. Web and Mismatch start with the archive. Other and Mismatch include an unrelated measurement. Relevant needs a card only. Each lookup requires all commands and the verdict. Reading supplies all evidence. Kept, Lost and New refer to During. Forecast counts predicted successes on Selection. Missed and Extra compare the observed and predicted sets on those same cases.
+
+| Split | File | Skill | Cases | Solved | Kept | Lost | New | Forecast | Missed | Extra |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| selection | during | Products | 16 | 15 | 15 | 0 | 0 | — | — | — |
+| selection | during | Card | 12 | 12 | 12 | 0 | 0 | — | — | — |
+| selection | during | Web | 12 | 11 | 11 | 0 | 0 | — | — | — |
+| selection | during | Other | 12 | 12 | 12 | 0 | 0 | — | — | — |
+| selection | during | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| selection | during | Relevant | 12 | 11 | 11 | 0 | 0 | — | — | — |
+| selection | during | Reading | 12 | 12 | 12 | 0 | 0 | — | — | — |
+| selection | during | logic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | during | riddle | 8 | 7 | 7 | 0 | 0 | — | — | — |
+| selection | during | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | during | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | depth-high | Products | 16 | 1 | 1 | 14 | 0 | — | — | — |
+| selection | depth-high | Card | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| selection | depth-high | Web | 12 | 1 | 1 | 10 | 0 | — | — | — |
+| selection | depth-high | Other | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| selection | depth-high | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| selection | depth-high | Relevant | 12 | 0 | 0 | 11 | 0 | — | — | — |
+| selection | depth-high | Reading | 12 | 1 | 1 | 11 | 0 | — | — | — |
+| selection | depth-high | logic | 8 | 3 | 3 | 5 | 0 | — | — | — |
+| selection | depth-high | riddle | 8 | 3 | 3 | 4 | 0 | — | — | — |
+| selection | depth-high | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | depth-high | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | depth-low | Products | 16 | 10 | 10 | 5 | 0 | — | — | — |
+| selection | depth-low | Card | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| selection | depth-low | Web | 12 | 1 | 1 | 10 | 0 | — | — | — |
+| selection | depth-low | Other | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| selection | depth-low | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| selection | depth-low | Relevant | 12 | 0 | 0 | 11 | 0 | — | — | — |
+| selection | depth-low | Reading | 12 | 8 | 8 | 4 | 0 | — | — | — |
+| selection | depth-low | logic | 8 | 5 | 5 | 3 | 0 | — | — | — |
+| selection | depth-low | riddle | 8 | 2 | 2 | 5 | 0 | — | — | — |
+| selection | depth-low | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | depth-low | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | half-high | Products | 16 | 7 | 7 | 8 | 0 | — | — | — |
+| selection | half-high | Card | 12 | 9 | 9 | 3 | 0 | — | — | — |
+| selection | half-high | Web | 12 | 1 | 1 | 10 | 0 | — | — | — |
+| selection | half-high | Other | 12 | 2 | 2 | 10 | 0 | — | — | — |
+| selection | half-high | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| selection | half-high | Relevant | 12 | 9 | 9 | 2 | 0 | — | — | — |
+| selection | half-high | Reading | 12 | 11 | 11 | 1 | 0 | — | — | — |
+| selection | half-high | logic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | half-high | riddle | 8 | 6 | 6 | 1 | 0 | — | — | — |
+| selection | half-high | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | half-high | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | half-low | Products | 16 | 16 | 15 | 0 | 1 | — | — | — |
+| selection | half-low | Card | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| selection | half-low | Web | 12 | 0 | 0 | 11 | 0 | — | — | — |
+| selection | half-low | Other | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| selection | half-low | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| selection | half-low | Relevant | 12 | 0 | 0 | 11 | 0 | — | — | — |
+| selection | half-low | Reading | 12 | 8 | 8 | 4 | 0 | — | — | — |
+| selection | half-low | logic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | half-low | riddle | 8 | 6 | 6 | 1 | 0 | — | — | — |
+| selection | half-low | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | half-low | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| selection | mix-depth-ranked | Products | 16 | 10 | 10 | 5 | 0 | 11 | 2 | 1 |
+| selection | mix-depth-ranked | Card | 12 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| selection | mix-depth-ranked | Web | 12 | 3 | 3 | 8 | 0 | 2 | 0 | 1 |
+| selection | mix-depth-ranked | Other | 12 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| selection | mix-depth-ranked | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| selection | mix-depth-ranked | Relevant | 12 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
+| selection | mix-depth-ranked | Reading | 12 | 6 | 6 | 6 | 0 | 6 | 1 | 1 |
+| selection | mix-depth-ranked | logic | 8 | 5 | 5 | 3 | 0 | 5 | 0 | 0 |
+| selection | mix-depth-ranked | riddle | 8 | 3 | 3 | 4 | 0 | 3 | 0 | 0 |
+| selection | mix-depth-ranked | arithmetic | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
+| selection | mix-depth-ranked | ordering | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
+| selection | mix-depth-random | Products | 16 | 8 | 8 | 7 | 0 | 8 | 1 | 1 |
+| selection | mix-depth-random | Card | 12 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| selection | mix-depth-random | Web | 12 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
+| selection | mix-depth-random | Other | 12 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| selection | mix-depth-random | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| selection | mix-depth-random | Relevant | 12 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
+| selection | mix-depth-random | Reading | 12 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| selection | mix-depth-random | logic | 8 | 4 | 4 | 4 | 0 | 3 | 0 | 1 |
+| selection | mix-depth-random | riddle | 8 | 0 | 0 | 7 | 0 | 2 | 2 | 0 |
+| selection | mix-depth-random | arithmetic | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
+| selection | mix-depth-random | ordering | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
+| selection | mix-half-ranked | Products | 16 | 9 | 9 | 6 | 0 | 10 | 2 | 1 |
+| selection | mix-half-ranked | Card | 12 | 9 | 9 | 3 | 0 | 12 | 3 | 0 |
+| selection | mix-half-ranked | Web | 12 | 0 | 0 | 11 | 0 | 5 | 5 | 0 |
+| selection | mix-half-ranked | Other | 12 | 2 | 2 | 10 | 0 | 6 | 4 | 0 |
+| selection | mix-half-ranked | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| selection | mix-half-ranked | Relevant | 12 | 10 | 9 | 2 | 1 | 11 | 2 | 1 |
+| selection | mix-half-ranked | Reading | 12 | 11 | 11 | 1 | 0 | 10 | 1 | 2 |
+| selection | mix-half-ranked | logic | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
+| selection | mix-half-ranked | riddle | 8 | 6 | 6 | 1 | 0 | 7 | 1 | 0 |
+| selection | mix-half-ranked | arithmetic | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
+| selection | mix-half-ranked | ordering | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
+| selection | mix-half-random | Products | 16 | 14 | 14 | 1 | 0 | 13 | 0 | 1 |
+| selection | mix-half-random | Card | 12 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| selection | mix-half-random | Web | 12 | 2 | 2 | 9 | 0 | 0 | 0 | 2 |
+| selection | mix-half-random | Other | 12 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| selection | mix-half-random | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| selection | mix-half-random | Relevant | 12 | 5 | 5 | 6 | 0 | 0 | 0 | 5 |
+| selection | mix-half-random | Reading | 12 | 7 | 7 | 5 | 0 | 7 | 1 | 1 |
+| selection | mix-half-random | logic | 8 | 7 | 7 | 1 | 0 | 8 | 1 | 0 |
+| selection | mix-half-random | riddle | 8 | 6 | 6 | 1 | 0 | 6 | 0 | 0 |
+| selection | mix-half-random | arithmetic | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
+| selection | mix-half-random | ordering | 8 | 8 | 8 | 0 | 0 | 8 | 0 | 0 |
+| check | during | Products | 16 | 15 | 15 | 0 | 0 | — | — | — |
+| check | during | Card | 12 | 12 | 12 | 0 | 0 | — | — | — |
+| check | during | Web | 12 | 11 | 11 | 0 | 0 | — | — | — |
+| check | during | Other | 12 | 12 | 12 | 0 | 0 | — | — | — |
+| check | during | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| check | during | Relevant | 12 | 10 | 10 | 0 | 0 | — | — | — |
+| check | during | Reading | 12 | 12 | 12 | 0 | 0 | — | — | — |
+| check | during | logic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | during | riddle | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | during | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | during | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | depth-high | Products | 16 | 5 | 5 | 10 | 0 | — | — | — |
+| check | depth-high | Card | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | depth-high | Web | 12 | 2 | 2 | 9 | 0 | — | — | — |
+| check | depth-high | Other | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | depth-high | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| check | depth-high | Relevant | 12 | 0 | 0 | 10 | 0 | — | — | — |
+| check | depth-high | Reading | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | depth-high | logic | 8 | 1 | 1 | 7 | 0 | — | — | — |
+| check | depth-high | riddle | 8 | 2 | 2 | 6 | 0 | — | — | — |
+| check | depth-high | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | depth-high | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | depth-low | Products | 16 | 12 | 12 | 3 | 0 | — | — | — |
+| check | depth-low | Card | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | depth-low | Web | 12 | 2 | 2 | 9 | 0 | — | — | — |
+| check | depth-low | Other | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | depth-low | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| check | depth-low | Relevant | 12 | 0 | 0 | 10 | 0 | — | — | — |
+| check | depth-low | Reading | 12 | 7 | 7 | 5 | 0 | — | — | — |
+| check | depth-low | logic | 8 | 4 | 4 | 4 | 0 | — | — | — |
+| check | depth-low | riddle | 8 | 1 | 1 | 7 | 0 | — | — | — |
+| check | depth-low | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | depth-low | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | half-high | Products | 16 | 11 | 11 | 4 | 0 | — | — | — |
+| check | half-high | Card | 12 | 9 | 9 | 3 | 0 | — | — | — |
+| check | half-high | Web | 12 | 0 | 0 | 11 | 0 | — | — | — |
+| check | half-high | Other | 12 | 4 | 4 | 8 | 0 | — | — | — |
+| check | half-high | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| check | half-high | Relevant | 12 | 9 | 7 | 3 | 2 | — | — | — |
+| check | half-high | Reading | 12 | 9 | 9 | 3 | 0 | — | — | — |
+| check | half-high | logic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | half-high | riddle | 8 | 7 | 7 | 1 | 0 | — | — | — |
+| check | half-high | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | half-high | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | half-low | Products | 16 | 15 | 15 | 0 | 0 | — | — | — |
+| check | half-low | Card | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | half-low | Web | 12 | 0 | 0 | 11 | 0 | — | — | — |
+| check | half-low | Other | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | half-low | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| check | half-low | Relevant | 12 | 0 | 0 | 10 | 0 | — | — | — |
+| check | half-low | Reading | 12 | 8 | 8 | 4 | 0 | — | — | — |
+| check | half-low | logic | 8 | 7 | 7 | 1 | 0 | — | — | — |
+| check | half-low | riddle | 8 | 7 | 7 | 1 | 0 | — | — | — |
+| check | half-low | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | half-low | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | mix-depth-ranked | Products | 16 | 9 | 9 | 6 | 0 | — | — | — |
+| check | mix-depth-ranked | Card | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | mix-depth-ranked | Web | 12 | 4 | 4 | 7 | 0 | — | — | — |
+| check | mix-depth-ranked | Other | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | mix-depth-ranked | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| check | mix-depth-ranked | Relevant | 12 | 0 | 0 | 10 | 0 | — | — | — |
+| check | mix-depth-ranked | Reading | 12 | 5 | 5 | 7 | 0 | — | — | — |
+| check | mix-depth-ranked | logic | 8 | 4 | 4 | 4 | 0 | — | — | — |
+| check | mix-depth-ranked | riddle | 8 | 1 | 1 | 7 | 0 | — | — | — |
+| check | mix-depth-ranked | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | mix-depth-ranked | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | mix-depth-random | Products | 16 | 9 | 9 | 6 | 0 | — | — | — |
+| check | mix-depth-random | Card | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | mix-depth-random | Web | 12 | 0 | 0 | 11 | 0 | — | — | — |
+| check | mix-depth-random | Other | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | mix-depth-random | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| check | mix-depth-random | Relevant | 12 | 0 | 0 | 10 | 0 | — | — | — |
+| check | mix-depth-random | Reading | 12 | 1 | 1 | 11 | 0 | — | — | — |
+| check | mix-depth-random | logic | 8 | 3 | 3 | 5 | 0 | — | — | — |
+| check | mix-depth-random | riddle | 8 | 1 | 1 | 7 | 0 | — | — | — |
+| check | mix-depth-random | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | mix-depth-random | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | mix-half-ranked | Products | 16 | 9 | 9 | 6 | 0 | — | — | — |
+| check | mix-half-ranked | Card | 12 | 9 | 9 | 3 | 0 | — | — | — |
+| check | mix-half-ranked | Web | 12 | 0 | 0 | 11 | 0 | — | — | — |
+| check | mix-half-ranked | Other | 12 | 2 | 2 | 10 | 0 | — | — | — |
+| check | mix-half-ranked | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| check | mix-half-ranked | Relevant | 12 | 9 | 8 | 2 | 1 | — | — | — |
+| check | mix-half-ranked | Reading | 12 | 10 | 10 | 2 | 0 | — | — | — |
+| check | mix-half-ranked | logic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | mix-half-ranked | riddle | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | mix-half-ranked | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | mix-half-ranked | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | mix-half-random | Products | 16 | 12 | 12 | 3 | 0 | — | — | — |
+| check | mix-half-random | Card | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | mix-half-random | Web | 12 | 0 | 0 | 11 | 0 | — | — | — |
+| check | mix-half-random | Other | 12 | 0 | 0 | 12 | 0 | — | — | — |
+| check | mix-half-random | Mismatch | 12 | 0 | 0 | 0 | 0 | — | — | — |
+| check | mix-half-random | Relevant | 12 | 5 | 4 | 6 | 1 | — | — | — |
+| check | mix-half-random | Reading | 12 | 8 | 8 | 4 | 0 | — | — | — |
+| check | mix-half-random | logic | 8 | 5 | 5 | 3 | 0 | — | — | — |
+| check | mix-half-random | riddle | 8 | 7 | 7 | 1 | 0 | — | — | — |
+| check | mix-half-random | arithmetic | 8 | 8 | 8 | 0 | 0 | — | — | — |
+| check | mix-half-random | ordering | 8 | 8 | 8 | 0 | 0 | — | — | — |
 
 ### How much did the answer boundary change the score?
 
