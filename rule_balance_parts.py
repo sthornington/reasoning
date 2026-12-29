@@ -236,11 +236,44 @@ def compare(hits, reference):
     ]
 
 
+OUTCOMES = ("exact", "offset", "flat", "other", "format", "unfinished")
+
+
+def classify(left, right):
+    """Diagnostic only. Keep the original strict scoring for complete pairs."""
+    if not left["done"] or not right["done"]:
+        return "unfinished"
+    a, b = (r["pred"].strip() for r in (left, right))
+    if not all(re.fullmatch(r"0|-?[1-9][0-9]*", s) for s in (a, b)):
+        return "format"
+    if left["correct"] and right["correct"]:
+        return "exact"
+    if int(a) - int(b) == 1:
+        return "offset"
+    return "flat" if a == b else "other"
+
+
+def outcomes(doc, hits):
+    groups = {k: {name: set() for name in OUTCOMES} for k in PARTS}
+    rows = doc["rows"]
+    for j, (a, b) in enumerate(zip(rows[::2], rows[1::2], strict=True)):
+        i, part = divmod(j, len(PARTS))
+        key = PARTS[part]
+        if (a["uid"], b["uid"]) != (f"parts-{key}-{i}-0", f"parts-{key}-{i}-1"):
+            raise ValueError("Expected paired withdrawals in order")
+        groups[key][classify(a, b)].add(i)
+    if len(rows) != 8 * N or any(groups[k]["exact"] != hits[k] for k in PARTS):
+        raise ValueError("Outcome counts disagree with verified pairs")
+    return groups
+
+
 def report():
     if not marker(TEACHER).is_file():
         return []
     counts = []
     switches = []
+    differences = []
+    rescues = []
     costs = []
     for role in ROLES:
         if not marker(role).is_file():
@@ -249,6 +282,23 @@ def report():
         if role == TEACHER:
             teacher = hits
         counts.append(row(role, *compare(hits, teacher["full"])))
+        groups = outcomes(doc, hits)
+        for key, bins in groups.items():
+            differences.append(row(role, key, *(len(bins[k]) for k in OUTCOMES)))
+        offset = groups["full"]["offset"]
+        product = offset & hits["product"]
+        summed = offset & hits["sum"]
+        rescues.append(
+            row(
+                role,
+                len(offset),
+                len(product - summed),
+                len(summed - product),
+                len(product & summed),
+                len(offset - (product | summed)),
+                len(offset & hits["both"]),
+            )
+        )
         for x, y in (
             ("full", "product"),
             ("full", "sum"),
@@ -293,6 +343,18 @@ def report():
         "| File | From | To | Prior | Now | Gained | Lost | Teacher | Kept | Missed |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
         *switches,
+        "",
+        "Offset means two wrong integers with the right one-unit decrease. Flat repeats the same integer. Other covers every other change between two integers. Unfinished takes priority if either response failed to finish. Format requires two finished responses with at least one answer outside standard integer notation. Only Exact earns credit.",
+        "",
+        "| File | Wording | Exact | Offset | Flat | Other | Format | Unfinished |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *differences,
+        "",
+        "Of the Full pairs with a common offset, which became exactly correct? The middle four columns compare the two single hints on the same histories. The final column separately measures performance with both hints.",
+        "",
+        "| File | Offset | Product alone helped | Sum alone helped | Either helped | Neither helped | Correct with both |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *rescues,
         "",
         "All files have up to 768 tokens per answer. Students reserve room for a final answer. Times cover generation on all 128 questions. The 120B teacher uses a different engine.",
         "",

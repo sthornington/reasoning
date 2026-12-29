@@ -19,6 +19,16 @@ def panel(gap):
 
 
 class Sites(TestCase):
+    def test_higher_margin_can_leave_every_target_wrong(self):
+        import rule_card_sites_report as report
+
+        base = panel(-2)
+        after = panel(-1)
+        after[3] = base[3]
+        after[0] = [0, -1, 0]
+        result = report.opening("test", "check", base, after)
+        self.assertEqual(result.split(" | ")[6:10], ["0", "1", "0", "11"])
+
     def test_ranking_uses_the_difference_both_ways(self):
         responses = {
             str(i): {"add": panel(-2), "subtract": panel(-2)} for i in s.p.SITES

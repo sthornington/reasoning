@@ -8,6 +8,21 @@ import rule_balance_parts as p
 
 
 class Parts(TestCase):
+    def test_pair_outcomes_use_complete_integers(self):
+        def response(s, correct=False, done=True):
+            return {"pred": s, "correct": correct, "done": done}
+
+        self.assertEqual(p.classify(response("8", True), response("7", True)), "exact")
+        self.assertEqual(p.classify(response(" 23 "), response("22")), "offset")
+        self.assertEqual(p.classify(response("0"), response("-1")), "offset")
+        self.assertEqual(p.classify(response("8", True), response("8")), "flat")
+        self.assertEqual(p.classify(response("7"), response("8")), "other")
+        for malformed in ("007", "+7", "7.0", "7 screws", "7\n8", "", "-0"):
+            self.assertEqual(p.classify(response("8"), response(malformed)), "format")
+        self.assertEqual(
+            p.classify(response("bad"), response("", done=False)), "unfinished"
+        )
+
     def test_answers_are_invariant(self):
         cases = p.cases()
         self.assertEqual(p.digest(cases), p.TASKS)
@@ -80,5 +95,11 @@ class Parts(TestCase):
             result, _ = p.checked(p.TEACHER)
             self.assertEqual(result["full"], set(range(1, p.N)))
             self.assertEqual(result["both"], set(range(p.N)))
+            groups = p.outcomes(doc, result)
+            self.assertEqual(groups["full"]["other"], {0})
+            self.assertEqual(groups["product"]["exact"], set(range(p.N)))
+            self.assertRaises(ValueError, p.outcomes, doc, {**result, "full": set()})
+            self.assertRaises(ValueError, p.outcomes, {"rows": rows[::-1]}, result)
+            self.assertRaises(ValueError, p.outcomes, {"rows": rows[:-2]}, result)
             rows[1]["length"] = 8
             self.assertRaises(ValueError, p.checked, p.TEACHER)

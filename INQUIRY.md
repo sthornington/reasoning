@@ -6,6 +6,8 @@ The [1.38 GB replication](INQUIRY.md#did-the-pairing-advantage-repeat-at-138-gb)
 
 [One failure appeared before compression](INQUIRY.md#why-did-the-student-request-a-card-it-already-had). With a card supplied, adding an irrelevant reading switched the full trained student from the right archive request to asking for that card again in 22 of 24 decisions. Removing its training adapter eliminated those redundant requests but also lost useful searches.
 
+The [four-layer edit](INQUIRY.md#could-four-layers-repair-the-first-tool-choice) made the right tool more competitive on 47 of 48 prompts. It recovered one opening and broke six others. The control that reversed two of the four changes recovered the very same opening.
+
 [Copying the adapter response](INQUIRY.md#could-the-student-ignore-an-irrelevant-reading-by-copying-its-own-response) from the same question without the irrelevant reading made the correct tool less competitive. Reversing that change often helped the score. Neither direction recovered a single correct opening on the targeted examples.
 
 Choosing [new channel groups at fixed size](INQUIRY.md#did-the-new-channel-groups-preserve-reasoning) reduced the error in the model's internal responses by 11.3%. On independent multiplication the best new layout solved 16 of 32 pairs, ahead of the mismatched control at 11 and behind the original layout at 17. The 120B teacher solved all 32.
@@ -8248,6 +8250,33 @@ The [independent test](reports/cognition.md#can-the-model-multiply-without-a-sup
 Path made 18 correct database requests but often jumped straight to an answer. Rotated made 23 correct archive requests but sent 100 of the 144 [database-first questions](reports/cognition.md#what-replaced-the-first-database-call) to the archive instead. The full student has 3,245,718,528 stored parameters and occupies 1,859,966,208 bytes. The time column sums generation calls on the 240 cases. Early failures can eliminate later calls, so a shorter run cannot establish a speed gain at equivalent performance.
 
 The second year of records repeated the failure. Each new file finished zero of 120 searches in each of the two wordings. With the sources supplied, Local and Paired each passed one of 24 readings under both phrasings. Path passed three and Rotated passed none.
+
+### Could four layers repair the first tool choice?
+
+**We could predict the direction of a score change more reliably than we could repair the decision.** Half High needed to consult the archive because it already had the database card. An unrelated measurement prompted it to request the card again. We [tested sixteen layers separately](reports/cognition.md#which-layers-changed-the-preferred-tool) and used the four strongest effects to choose which adapter weights to change and in which direction.
+
+Three of the four directions repeated on different topics. Only two repeated when we rephrased the original questions. Layer 25 had the strongest effect in all three samples. At that layer, moving away from the response to the clean question improved the score. Removing any one layer's adapter output at the opening position recovered zero of twelve targeted decisions on the new topics.
+
+The [weight test](ACTIVATIONS.md#which-adapter-layers-resist-a-redundant-lookup) changed four input factors in the 1.72 GB export. All four updates reached the size limit of half the original factor norm. The three files reloaded successfully and restoring the original weights reproduced the original decisions. The 48 targets below are twelve decisions with four phrasings each. Each target has three companion prompts that vary whether the card and the irrelevant measurement are present.
+
+| Weight change | Mean change in correct tool margin | Improved /48 | Openings recovered /48 | Previously correct companion openings lost | Correct on all four displays /48 |
+|---|---:|---:|---:|---:|---:|
+| Chosen directions | +0.573 | 47 | 1 | 6 | 0 |
+| Reverse all four | −0.586 | 2 | 0 | 1 | 0 |
+| Reverse layers 8 and 20 | +0.589 | 47 | 1 | 6 | 0 |
+
+Changing the directions at layers 8 and 20 left the same single target correct. Both successful edits on that prompt shared the changes at layers 23 and 25. The experiment cannot separate the two layers' contributions to the exported model's behavior.
+
+The [completed search comparison](reports/cognition.md#did-selecting-four-adapter-layers-preserve-completed-decisions) allowed 24 tokens per action. The chosen edit gained five searches and lost six. It lost two of the teacher's successes and recovered one. The two edits that recovered the same opening differed on thirteen complete searches. They gained the same single reading with the evidence supplied.
+
+| Export | Searches /192 | Teacher searches kept /47 | Readings /48 |
+|---|---:|---:|---:|
+| Half High | 62 | 30 | 38 |
+| Chosen directions | 61 | 29 | 39 |
+| Reverse all four | 58 | 28 | 38 |
+| Reverse layers 8 and 20 | 60 | 30 | 39 |
+
+The chosen edit still used 2,969,616,384 stored parameters, 1,716,786,560 bytes on disk and 3,554.65 MiB in server buffers. Generation on the 240 cases took 19.62 seconds. The 120B teacher itself completed only 47 searches at this short limit and [188 when allowed to deliberate](INQUIRY.md#did-the-layer-22-edit-help-when-the-model-could-deliberate). We have yet to measure the new edits at that longer limit.
 
 ### Could the student ignore an irrelevant reading by copying its own response?
 

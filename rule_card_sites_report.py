@@ -27,7 +27,10 @@ def layers(data):
 
 
 def opening(name, key, base, rows):
-    return row(name, key, *previous.counts(base, rows), f"{s.margin(rows):+.4f}")
+    improved = sum(rows[i][1] > base[i][1] for i in s.TARGET)
+    return row(
+        name, key, *previous.counts(base, rows), improved, f"{s.margin(rows):+.4f}"
+    )
 
 
 def report():
@@ -61,10 +64,10 @@ def report():
         "|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *layers(data),
         "",
-        "These are first-token results from complete prompt passes. Each display covers twelve decisions. Gained counts new target openings. Lost elsewhere counts previously correct openings lost across the other three displays. All requires the right opening on all four displays. Margin is the mean target logit minus the strongest competitor. Check and the three other test wordings share topics.",
+        "These are first-token results from complete prompt passes. Each display covers twelve decisions. Gained counts new target openings. Lost elsewhere counts previously correct openings lost across the other three displays. All requires the right opening on all four displays. Margin averages the difference between the target logit and its strongest competitor. Improved counts target margins strictly higher than in the original. Check and the three other test wordings share topics.",
         "",
-        "| File | Wording | Missing | Card | Missing with distractor | Card with distractor | Gained | Lost elsewhere | All /12 | Margin |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| File | Wording | Missing | Card | Missing with distractor | Card with distractor | Gained | Lost elsewhere | All /12 | Improved /12 | Margin |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
         "The step is the norm of the rounded input factor change as a fraction of the original factor norm. The output factors and the packed base stayed fixed.",
