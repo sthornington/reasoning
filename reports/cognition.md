@@ -17110,6 +17110,8 @@ The [slot experiment](ACTIVATIONS.md#can-we-keep-the-scales-of-important-survivi
 |---|---:|---:|---:|---:|---:|
 | Preserve scales 2.69B | 124,147 | 77.72% | 48.44% | 68.22% | 32.16% |
 | Random blocks 2.69B | 116,579 | 72.98% | 25.47% | 53.89% | 10.59% |
+| Preserve scales 2.39B | 84,537 | 66.85% | 32.06% | 55.05% | 23.40% |
+| Random blocks 2.39B | 73,399 | 58.04% | 12.02% | 41.02% | 7.92% |
 
 On separate prompts, Packing measures only the change in projected output due to encoding. Cut compares the unencoded retained columns with all columns. Combined compares the stored columns with all columns. Each divides the root summed squared difference by the intact output norm on the same inputs. The last two errors measure the change in the response to 32 premise reversals across the whole network before and after packing. Better counts pairs with lower final error than individual selection in original channel order. Small numerical errors do not establish preserved behavior.
 
@@ -17119,6 +17121,10 @@ On separate prompts, Packing measures only the change in projected output due to
 | Preserve scales 2.69B | 0.05848 | 0.27565 | 0.28192 | 1.36558 | 1.40322 | 8 | 2,692,905,984 | 1,572,387,744 |
 | Same order recoded 2.69B | 0.06454 | 0.27565 | 0.28288 | 1.36558 | 1.37777 | 16 | 2,692,905,984 | 1,572,387,744 |
 | Random blocks 2.69B | 0.07019 | 0.27565 | 0.28437 | 1.36852 | 1.38719 | 14 | 2,692,905,984 | 1,572,387,744 |
+| Uniform individual | 0.07806 | 0.37547 | 0.38294 | 1.41385 | 1.38775 | – | 2,386,197,504 | 1,413,442,464 |
+| Preserve scales 2.39B | 0.06509 | 0.37547 | 0.38147 | 1.42226 | 1.37408 | 14 | 2,386,197,504 | 1,413,442,464 |
+| Same order recoded 2.39B | 0.06975 | 0.37547 | 0.38226 | 1.42226 | 1.37872 | 12 | 2,386,197,504 | 1,413,442,464 |
+| Random blocks 2.39B | 0.07385 | 0.37547 | 0.38293 | 1.41424 | 1.38975 | 14 | 2,386,197,504 | 1,413,442,464 |
 
 The combined squared error equals the cut and packing squared errors plus twice their inner product. The three shares below divide these terms by the combined squared error on identical layer inputs. A negative interaction means partial cancellation. Cosine compares the two errors across all layers and examples. Negative layers counts individual layers with partial cancellation.
 
@@ -17154,6 +17160,57 @@ At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 o
 | Preserve scales 2.69B | Same order recoded 2.69B | Reading | 25 | 1 | 1 | 6 |
 | Preserve scales 2.69B | Random blocks 2.69B | Search | 0 | 10 | 0 | 37 |
 | Preserve scales 2.69B | Random blocks 2.69B | Reading | 25 | 1 | 1 | 6 |
+
+The combined squared error equals the cut and packing squared errors plus twice their inner product. The three shares below divide these terms by the combined squared error on identical layer inputs. A negative interaction means partial cancellation. Cosine compares the two errors across all layers and examples. Negative layers counts individual layers with partial cancellation.
+
+| File | Cut | Packing | Interaction | Cosine | Negative layers /26 |
+|---|---:|---:|---:|---:|---:|
+| Uniform individual | 96.14% | 4.16% | -0.29% | -0.00736 | 8 |
+| Preserve scales 2.39B | 96.88% | 2.91% | +0.21% | +0.00618 | 11 |
+| Same order recoded 2.39B | 96.48% | 3.33% | +0.19% | +0.00527 | 13 |
+| Random blocks 2.39B | 96.14% | 3.72% | +0.14% | +0.00368 | 9 |
+
+Compare Preserve scales 2.39B with each reference on the same 32 premise pairs. Positive percentages mean lower error. Packing and Combined compare the same 26 layers. Final compares responses to altered premises. The descriptive 95% intervals use 10,000 paired resamples within task.
+
+| Candidate | Reference | Packing /26 | Reduction | Combined /26 | Reduction | Final /32 | Reduction | Interval |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.39B | Uniform individual | 23 | +16.62% | 16 | +0.38% | 14 | +0.99% | -0.93% to +3.16% |
+| Preserve scales 2.39B | Same order recoded 2.39B | 20 | +6.69% | 14 | +0.21% | 19 | +0.34% | -0.97% to +1.63% |
+| Preserve scales 2.39B | Random blocks 2.39B | 20 | +11.87% | 14 | +0.38% | 16 | +1.13% | -0.97% to +3.17% |
+
+At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 opposite-direction pairs and 33 of 48 readings. Retained and missed counts use those exact decisions across both catalogs. Time sums both batches without loading. Memory reports the larger buffer allocation.
+
+| File | Search | Retained | Missed | Pairs retained | Reading | Retained | Missed | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Uniform individual | 0 | 0 | 47 | 0 | 25 | 24 | 9 | 7.2 | 3,251.2 |
+| Preserve scales 2.39B | 0 | 0 | 47 | 0 | 29 | 27 | 6 | 7.2 | 3,251.2 |
+| Same order recoded 2.39B | 0 | 0 | 47 | 0 | 25 | 24 | 9 | 7.2 | 3,251.2 |
+| Random blocks 2.39B | 0 | 0 | 47 | 0 | 30 | 28 | 5 | 7.3 | 3,251.2 |
+
+| Candidate | Reference | Test | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| Preserve scales 2.39B | Uniform individual | Search | 0 | 0 | 0 | 47 |
+| Preserve scales 2.39B | Uniform individual | Reading | 24 | 3 | 0 | 6 |
+| Preserve scales 2.39B | Same order recoded 2.39B | Search | 0 | 0 | 0 | 47 |
+| Preserve scales 2.39B | Same order recoded 2.39B | Reading | 24 | 3 | 0 | 6 |
+| Preserve scales 2.39B | Random blocks 2.39B | Search | 0 | 0 | 0 | 47 |
+| Preserve scales 2.39B | Random blocks 2.39B | Reading | 26 | 1 | 2 | 4 |
+
+### Did sorting help on the same layers and premise pairs at both widths?
+
+Compare the scale-preserving layout with each reference within each width. Lower and Higher count errors that moved in the same direction at both widths. The two split columns name the width with lower error when the direction differed. Ties include equality at either width. Packing and deletion use layers. Final response uses individual premise pairs. The models share a parent and the prompts are repeated, so this tests transfer across widths within one model family.
+
+| Reference | Error | Cases | Lower at both | Higher at both | Lower at 2.69B only | Lower at 2.39B only | Ties |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Original | Packing | 26 | 23 | 0 | 3 | 0 | 0 |
+| Original | Including deletion | 26 | 16 | 3 | 7 | 0 | 0 |
+| Original | Final response | 32 | 3 | 13 | 5 | 11 | 0 |
+| Same order recoded | Packing | 26 | 18 | 2 | 4 | 2 | 0 |
+| Same order recoded | Including deletion | 26 | 12 | 5 | 7 | 2 | 0 |
+| Same order recoded | Final response | 32 | 6 | 9 | 4 | 13 | 0 |
+| Random blocks | Packing | 26 | 19 | 2 | 4 | 1 | 0 |
+| Random blocks | Including deletion | 26 | 12 | 6 | 6 | 2 | 0 |
+| Random blocks | Final response | 32 | 4 | 6 | 10 | 12 | 0 |
 
 ### Did complete teacher replies identify which layers to narrow?
 

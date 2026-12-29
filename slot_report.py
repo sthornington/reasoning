@@ -128,16 +128,81 @@ def tool_comparison(control, candidates, treatment, mode):
     ]
 
 
+def repeat_counts(a, b):
+    """Preserve position across widths, including exact ties."""
+    if not a or len(a) != len(b):
+        raise ValueError("Unmatched observations")
+    pairs = list(zip(a, b, strict=True))
+    return [
+        sum(x > 0 and y > 0 for x, y in pairs),
+        sum(x < 0 and y < 0 for x, y in pairs),
+        sum(x > 0 and y < 0 for x, y in pairs),
+        sum(x < 0 and y > 0 for x, y in pairs),
+        sum(x == 0 or y == 0 for x, y in pairs),
+    ]
+
+
+def repeatability(studies):
+    if set(studies) != {19, 24}:
+        return []
+    if studies[19]["energy"] != studies[24]["energy"]:
+        raise ValueError("Different premise pairs or reference")
+    rows = []
+    for method, label in (
+        (None, "Original"),
+        ("fresh", "Same order recoded"),
+        ("random", "Random blocks"),
+    ):
+        changes = []
+        for n in (24, 19):
+            files = studies[n]["files"]
+            control = files[s.key(n, method) if method else s.SIZES[n]]
+            trial = files[s.key(n, "anchor")]
+            changes.append(
+                [
+                    [
+                        a[i] - b[i]
+                        for a, b in zip(control["local"], trial["local"], strict=True)
+                    ]
+                    for i in (0, 2)
+                ]
+                + [
+                    [
+                        a - b
+                        for a, b in zip(control["losses"], trial["losses"], strict=True)
+                    ]
+                ]
+            )
+        for field, a, b in zip(
+            ("Packing", "Including deletion", "Final response"),
+            *changes,
+            strict=True,
+        ):
+            rows.append(row(label, field, len(a), *repeat_counts(a, b)))
+    return [
+        "### Did sorting help on the same layers and premise pairs at both widths?",
+        "",
+        "Compare the scale-preserving layout with each reference within each width. Lower and Higher count errors that moved in the same direction at both widths. The two split columns name the width with lower error when the direction differed. Ties include equality at either width. Packing and deletion use layers. Final response uses individual premise pairs. The models share a parent and the prompts are repeated, so this tests transfer across widths within one model family.",
+        "",
+        "| Reference | Error | Cases | Lower at both | Higher at both | Lower at 2.69B only | Lower at 2.39B only | Ties |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     import capacity_report as c
 
     result = s.report()
     if not result:
         return []
+    studies = {}
     for n, base in s.SIZES.items():
         if not s.done(n).exists():
             continue
         data = s.checked(n)
+        studies[n] = data
         files = data["files"]
         target = s.key(n, "anchor")
         result.extend(
@@ -169,4 +234,4 @@ def report():
         )
         for mode in c.c.TOOLS:
             result.extend(tools(n, mode))
-    return result
+    return [*result, *repeatability(studies)]

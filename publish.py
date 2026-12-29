@@ -675,6 +675,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#did-the-sorting-result-repeat-at-239b">Sorting at 2.39B and 2.69B →</a> &nbsp;
 <a href="inquiry.html#can-we-read-the-instruction-and-the-clues-separately">Separating instructions from clues →</a> &nbsp;
 <a href="inquiry.html#did-the-original-work-recover-the-lost-answers">Swapping the intermediate work →</a> &nbsp;
 <a href="inquiry.html#did-sorting-the-same-surviving-weights-protect-their-computation">Sorting and packing results →</a> &nbsp;

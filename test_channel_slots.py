@@ -8,9 +8,22 @@ import campaign
 import capacity_live
 import channel_slots as s
 import code_fit as codec
+import slot_report
 
 
 class Slots(unittest.TestCase):
+    def test_repetition_keeps_identity_sign_and_ties(self):
+        a = [1, -1, 2, -4, 3, 0, 0]
+        b = [2, -5, -3, 2, 0, 4, 0]
+        self.assertEqual(slot_report.repeat_counts(a, b), [1, 1, 1, 1, 3])
+        self.assertRaises(ValueError, slot_report.repeat_counts, a, b[:-1])
+        self.assertEqual(slot_report.repeatability({24: {}}), [])
+        self.assertRaises(
+            ValueError,
+            slot_report.repeatability,
+            {24: {"energy": [1]}, 19: {"energy": [2]}},
+        )
+
     def test_slot_identity_survives_unfilled_blocks(self):
         ids = torch.tensor([0, 1, 2, 4, 7, 9, 10, 11])
         energy = torch.tensor(

@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-We sorted the same 2.69B model weights to reduce the error caused by storing them at low precision. Packing error fell in all 26 layers, by 27.4% overall. Including the damage from removing channels, the improvement shrank to 1.7%. It retained 22 of 48 teacher reasoning pairs, up from 21, and completed 11 of 192 searches, down from 15.
+Sorting reduced packing error by 27.4% at 2.69B and 16.6% at 2.39B. Including the damage from removing channels, the gains shrank to 1.7% and 0.4%. The 2.69B file completed 11 of 192 searches, down from 15. All four 2.39B files completed zero searches at the same 24-token limit.
+
+The [comparison across widths](INQUIRY.md#did-the-sorting-result-repeat-at-239b) found a consistent improvement in how accurately the files store the remaining weights. The final hidden activations tracked the original model more closely on only three of the same 32 premise pairs at both widths. Reasoning tests on the sorted 2.69B model gave an inconclusive change. It retained 22 of 48 teacher reasoning pairs, up from 21.
 
 The [logic replay](INQUIRY.md#did-the-original-work-recover-the-lost-answers) reversed on replication. Restoring the original weights for the intermediate work beat restoring them at answer time by four teacher pairs on one panel and trailed by four on another. With at most 96 tokens of work, both panels favored restoring the writer. Neither mixed run approaches the 120B teacher.
 
@@ -577,7 +579,24 @@ The [stand-alone trials](reports/cognition.md#does-keeping-the-original-scale-gr
 | Pairs retained | 48 | 30 | 21 | 22 |
 | Games won | 12 | 11 | 0 | 2 |
 
-The [game records](reports/cognition.md#which-game-actions-failed) distinguish understanding the order from submitting a valid move. The sorted file gave the right sequence with forbidden separators in eight additional games. It gave one wrong sequence and failed one second test. Those ten games remain losses. The sorted file used 61,175 question tokens and took 175.9 seconds for the batch including games, versus 62,246 tokens and 180.9 seconds before sorting. Load time is excluded. The reasoning comparisons with the same-order and random controls, and the 2.39B replication, are pending.
+The [game records](reports/cognition.md#which-game-actions-failed) distinguish understanding the order from submitting a valid move. The sorted file gave the right sequence with forbidden separators in eight additional games. It gave one wrong sequence and failed one second test. Those ten games remain losses. The sorted file used 61,175 question tokens and took 175.9 seconds for the batch including games, versus 62,246 tokens and 180.9 seconds before sorting. Load time is excluded. The reasoning comparisons with the same-order and random controls are pending.
+
+### Did the sorting result repeat at 2.39B?
+
+**The reduction in packing error repeated. The benefit to final responses did not transfer reliably.** The narrower files have 4,864 feed-forward channels per layer, 2,386,197,504 parameters and 1,413,442,464 bytes. We used the same sorting rule and calibration prompts as at 2.69B. The [paired check](reports/cognition.md#did-sorting-help-on-the-same-layers-and-premise-pairs-at-both-widths) compares exact layer and prompt identities. Positive numbers below mean less error than the original channel order. Final error measures the distance from the intact model’s change in hidden activations when a premise changes. It does not score generated answers.
+
+| File | Lower packing error | Packing reduction | Reduction including deletion | Lower final error | Final reduction | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 26/26 | 27.43% | 1.68% | 8/32 | −2.83% | −5.45% to −0.76% |
+| 2.39B | 23/26 | 16.62% | 0.38% | 14/32 | +0.99% | −0.93% to +3.16% |
+
+Across widths, packing error fell in the same 23 layers. Including deletion, only 16 layers improved at both widths. The final response to a changed premise improved on three of the same 32 pairs and worsened on thirteen. On the other sixteen the direction depended on width. These models share a parent and prompts. A transfer claim across independent model families requires another test.
+
+In the sorted 2.39B file, removing channels accounted for 96.88% of combined squared error, packing accounted for 2.91% and their interaction added 0.21%. The [scale repair](ACTIVATIONS.md#can-agreement-across-tasks-repair-a-sorted-file) tests whether surviving channels can replace part of the deleted signal using the scales already stored in each file.
+
+All four 2.39B files completed zero of 192 searches at 24 tokens per turn. The 120B teacher completed 47. With the evidence supplied, the sorted file retained 27 of the teacher’s 33 correct readings. It kept all 24 teacher successes of the original order and added three. The random block control retained 28. This result gives no reason to prefer the sorting rule for reading.
+
+Each 2.39B file used 3,251.2 MiB in reported server buffers. The combined search and reading batches took 7.2 to 7.3 seconds per file, excluding loading. The 2.69B files used 3,407.9 MiB. These are local GB10 measurements. Peak memory and timing on a Mac remain open.
 
 ### Did optimizing channel interactions help at the same size?
 
