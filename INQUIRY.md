@@ -8237,7 +8237,16 @@ Only Half High was exported. The new weights added 23,040 bytes. Reloading the m
 | Web only | 48 | 17 | 25 | 9 | 1 | 1 |
 | Supplied evidence | 48 | 38 | 39 | 1 | 0 | — |
 
-Nine of the ten search gains came when only the web was needed. Twenty-five of the 27 losses occurred at the first required call. The signal to protect in a follow-up is the distinction between the missing card and an already supplied card. The next comparison should test whether a change preserves each previously correct database call while recovering web calls.
+Nine of the ten search gains came when only the web was needed. Twenty-five of the 27 losses occurred at the first required call. Among the 144 searches requiring a database request first, the [actual first calls](reports/cognition.md#what-replaced-the-first-database-call) show where the lost requests went.
+
+| Correction | Correct database call | Web first | Searches /192 | Teacher successes kept /47 | Readings /48 |
+|---|---:|---:|---:|---:|---:|
+| None | 92 | 16 | 62 | 30 | 38 |
+| Matched | 47 | 71 | 45 | 19 | 39 |
+| Common | 49 | 67 | 45 | 19 | 39 |
+| Reversed | 51 | 62 | 44 | 19 | 39 |
+
+The matched and common corrections traded three searches in each direction. The reversed control finished just one search behind them. All three lost the six previously correct switches on the displays without a measurement. This evidence argues against deploying the correction. The [next test](ACTIVATIONS.md#where-can-one-rank-distinguish-a-missing-card-from-a-supplied-card) fits the response to the card directly and tests the cost to previously correct calls.
 
 ### Why did the tool choice flip?
 

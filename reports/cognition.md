@@ -26659,6 +26659,30 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | direct | center-matched | half-high | All readings | 48 | 38 | 39 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
 | direct | center-matched | during | All searches | 192 | 105 | 45 | 12 | 72 | 47 | 19 | 28 | 2 | 20 |
 | direct | center-matched | during | All readings | 48 | 37 | 39 | 4 | 2 | 33 | 30 | 3 | 3 | 0 |
+| direct | center-matched | center-common | All searches | 192 | 45 | 45 | 3 | 3 | 47 | 19 | 28 | 1 | 1 |
+| direct | center-matched | center-common | All readings | 48 | 39 | 39 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | center-matched | center-reversed | All searches | 192 | 44 | 45 | 4 | 3 | 47 | 19 | 28 | 1 | 1 |
+| direct | center-matched | center-reversed | All readings | 48 | 39 | 39 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | center-common | intact | All searches | 192 | 29 | 45 | 30 | 14 | 47 | 19 | 28 | 12 | 3 |
+| direct | center-common | intact | All readings | 48 | 36 | 39 | 5 | 2 | 33 | 30 | 3 | 4 | 2 |
+| direct | center-common | half-high | All searches | 192 | 62 | 45 | 9 | 26 | 47 | 19 | 28 | 0 | 11 |
+| direct | center-common | half-high | All readings | 48 | 38 | 39 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | center-common | during | All searches | 192 | 105 | 45 | 11 | 71 | 47 | 19 | 28 | 2 | 20 |
+| direct | center-common | during | All readings | 48 | 37 | 39 | 4 | 2 | 33 | 30 | 3 | 3 | 0 |
+| direct | center-common | center-matched | All searches | 192 | 45 | 45 | 3 | 3 | 47 | 19 | 28 | 1 | 1 |
+| direct | center-common | center-matched | All readings | 48 | 39 | 39 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | center-common | center-reversed | All searches | 192 | 44 | 45 | 1 | 0 | 47 | 19 | 28 | 0 | 0 |
+| direct | center-common | center-reversed | All readings | 48 | 39 | 39 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | center-reversed | intact | All searches | 192 | 29 | 44 | 30 | 15 | 47 | 19 | 28 | 12 | 3 |
+| direct | center-reversed | intact | All readings | 48 | 36 | 39 | 5 | 2 | 33 | 30 | 3 | 4 | 2 |
+| direct | center-reversed | half-high | All searches | 192 | 62 | 44 | 8 | 26 | 47 | 19 | 28 | 0 | 11 |
+| direct | center-reversed | half-high | All readings | 48 | 38 | 39 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | center-reversed | during | All searches | 192 | 105 | 44 | 10 | 71 | 47 | 19 | 28 | 2 | 20 |
+| direct | center-reversed | during | All readings | 48 | 37 | 39 | 4 | 2 | 33 | 30 | 3 | 3 | 0 |
+| direct | center-reversed | center-matched | All searches | 192 | 45 | 44 | 3 | 4 | 47 | 19 | 28 | 1 | 1 |
+| direct | center-reversed | center-matched | All readings | 48 | 39 | 39 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | center-reversed | center-common | All searches | 192 | 45 | 44 | 0 | 1 | 47 | 19 | 28 | 0 | 0 |
+| direct | center-reversed | center-common | All readings | 48 | 39 | 39 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -26668,6 +26692,14 @@ The table below counts individual tool decisions against the intact rerun. Each 
 | direct | center-matched | Database | 48 | 0 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | center-matched | Web | 48 | 29 | 25 | 10 | 14 | 6 | 1 | 0 | 0 | 0 | 7 | 0 |
 | direct | center-matched | Read | 48 | 36 | 39 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | center-common | Database then web | 96 | 0 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-common | Database | 48 | 0 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-common | Web | 48 | 29 | 24 | 9 | 14 | 6 | 1 | 0 | 0 | 0 | 7 | 0 |
+| direct | center-common | Read | 48 | 36 | 39 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | center-reversed | Database then web | 96 | 0 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-reversed | Database | 48 | 0 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-reversed | Web | 48 | 29 | 23 | 9 | 15 | 7 | 1 | 0 | 0 | 0 | 7 | 0 |
+| direct | center-reversed | Read | 48 | 36 | 39 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 
 The table below counts individual tool decisions against half-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -26677,6 +26709,14 @@ The table below counts individual tool decisions against half-high. Each wording
 | direct | center-matched | Database | 48 | 16 | 10 | 1 | 7 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | direct | center-matched | Web | 48 | 17 | 25 | 9 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | direct | center-matched | Read | 48 | 38 | 39 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-common | Database then web | 96 | 29 | 10 | 0 | 19 | 0 | 18 | 1 | 0 | 0 | 0 | 0 |
+| direct | center-common | Database | 48 | 16 | 11 | 1 | 6 | 0 | 4 | 0 | 2 | 0 | 0 | 0 |
+| direct | center-common | Web | 48 | 17 | 24 | 8 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-common | Read | 48 | 38 | 39 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-reversed | Database then web | 96 | 29 | 10 | 0 | 19 | 0 | 18 | 1 | 0 | 0 | 0 | 0 |
+| direct | center-reversed | Database | 48 | 16 | 11 | 1 | 6 | 0 | 3 | 0 | 3 | 0 | 0 | 0 |
+| direct | center-reversed | Web | 48 | 17 | 23 | 7 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-reversed | Read | 48 | 38 | 39 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
 
@@ -26694,12 +26734,62 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | direct | center-matched | during | All searches | Teacher | 2 | 20 | 1 | 11 | 12 | 0.00390625 |
 | direct | center-matched | during | All readings | All | 4 | 2 | 4 | 2 | 18 | 0.6875 |
 | direct | center-matched | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | center-matched | center-common | All searches | All | 3 | 3 | 3 | 3 | 18 | 1 |
+| direct | center-matched | center-common | All searches | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | center-matched | center-common | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-matched | center-common | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-matched | center-reversed | All searches | All | 4 | 3 | 4 | 3 | 17 | 1 |
+| direct | center-matched | center-reversed | All searches | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | center-matched | center-reversed | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-matched | center-reversed | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-common | intact | All searches | All | 30 | 14 | 10 | 5 | 9 | 0.0883789 |
+| direct | center-common | intact | All searches | Teacher | 12 | 3 | 8 | 2 | 14 | 0.0742188 |
+| direct | center-common | intact | All readings | All | 5 | 2 | 5 | 2 | 17 | 0.453125 |
+| direct | center-common | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | center-common | half-high | All searches | All | 9 | 26 | 4 | 13 | 7 | 0.0159912 |
+| direct | center-common | half-high | All searches | Teacher | 0 | 11 | 0 | 7 | 17 | 0.015625 |
+| direct | center-common | half-high | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | center-common | half-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-common | during | All searches | All | 11 | 71 | 1 | 21 | 2 | 1.43051e-06 |
+| direct | center-common | during | All searches | Teacher | 2 | 20 | 1 | 11 | 12 | 0.00390625 |
+| direct | center-common | during | All readings | All | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | center-common | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | center-common | center-matched | All searches | All | 3 | 3 | 3 | 3 | 18 | 1 |
+| direct | center-common | center-matched | All searches | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | center-common | center-matched | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-common | center-matched | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-common | center-reversed | All searches | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | center-common | center-reversed | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-common | center-reversed | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-common | center-reversed | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-reversed | intact | All searches | All | 30 | 15 | 10 | 5 | 9 | 0.121399 |
+| direct | center-reversed | intact | All searches | Teacher | 12 | 3 | 8 | 2 | 14 | 0.0742188 |
+| direct | center-reversed | intact | All readings | All | 5 | 2 | 5 | 2 | 17 | 0.453125 |
+| direct | center-reversed | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | center-reversed | half-high | All searches | All | 8 | 26 | 3 | 13 | 8 | 0.00820923 |
+| direct | center-reversed | half-high | All searches | Teacher | 0 | 11 | 0 | 7 | 17 | 0.015625 |
+| direct | center-reversed | half-high | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | center-reversed | half-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-reversed | during | All searches | All | 10 | 71 | 1 | 21 | 2 | 1.43051e-06 |
+| direct | center-reversed | during | All searches | Teacher | 2 | 20 | 1 | 11 | 12 | 0.00390625 |
+| direct | center-reversed | during | All readings | All | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | center-reversed | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | center-reversed | center-matched | All searches | All | 3 | 4 | 3 | 4 | 17 | 1 |
+| direct | center-reversed | center-matched | All searches | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | center-reversed | center-matched | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-reversed | center-matched | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-reversed | center-common | All searches | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | center-reversed | center-common | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-reversed | center-common | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-reversed | center-common | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
 
 Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
 
 | Panel | Method | Seconds | MiB |
 |---|---|---:|---:|
 | direct | center-matched | 18.44 | 3,554.68 |
+| direct | center-common | 18.47 | 3,554.68 |
+| direct | center-reversed | 18.74 | 3,554.68 |
 
 ### How much did the answer boundary change the score?
 
@@ -27012,6 +27102,9 @@ Each row covers 144 cases requiring the database first, with 24 tokens per actio
 | direct | depth-low | 0 | 0 | 62 | 77 | 5 | 0 | 0 |
 | direct | half-high | 92 | 20 | 16 | 16 | 0 | 0 | 45 |
 | direct | half-low | 0 | 0 | 0 | 130 | 14 | 0 | 0 |
+| direct | center-matched | 47 | 13 | 71 | 13 | 0 | 0 | 20 |
+| direct | center-common | 49 | 12 | 67 | 16 | 0 | 0 | 21 |
+| direct | center-reversed | 51 | 13 | 62 | 18 | 0 | 0 | 21 |
 | year | teacher | 114 | 0 | 0 | 3 | 27 | 0 | 58 |
 | year | during | 138 | 0 | 6 | 0 | 0 | 0 | 102 |
 | year | slice | 0 | 0 | 44 | 100 | 0 | 0 | 0 |
@@ -27052,6 +27145,9 @@ Direct uses the second catalog, which has all four displays. Year requires each 
 | direct | 24 | depth-low | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 24 | half-high | 6 | 0 | 0 | 3 | 0 | 0 |
 | direct | 24 | half-low | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | center-matched | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | center-common | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | center-reversed | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 768 | teacher | 24 | 23 | 23 | 24 | 23 | 23 |
 | direct | 768 | during | 10 | 4 | 3 | 4 | 2 | 1 |
 | year | 24 | teacher | 17 | 5 | 5 | 14 | 4 | 4 |
