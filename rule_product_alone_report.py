@@ -180,6 +180,7 @@ def report():
                 a.d.pull,
                 a.d.sites,
                 a.d.slope,
+                a.d.calc,
             )
             for name, refs in s.CONTROLS.items()
             for ref in refs

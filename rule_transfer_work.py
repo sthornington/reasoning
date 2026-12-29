@@ -22,7 +22,14 @@ LOCAL = (trial.local.PARENT, *trial.local.ARMS, REPLAY)
 RESET = "back"
 PROJECTION_BACK = "contrast-back"
 PROJECTION = (trial.contrast.PARENT, *trial.contrast.ARMS, PROJECTION_BACK)
-PACKED = (*LOCAL, *PROJECTION, *trial.pull.ARMS, *trial.sites.ARMS, *trial.slope.ARMS)
+PACKED = (
+    *LOCAL,
+    *PROJECTION,
+    *trial.pull.ARMS,
+    *trial.sites.ARMS,
+    *trial.slope.ARMS,
+    *trial.calc.ARMS,
+)
 ARMS = (*SMALL, *FULL, *NARROW, *PACKED, RESET)
 UNEDITED = (CUT, RESET, "bare", trial.NARROW_RESET)
 COMPARE = {
@@ -54,6 +61,7 @@ COMPARE = {
     **trial.pull.CONTROLS,
     **trial.sites.CONTROLS,
     **trial.slope.CONTROLS,
+    **trial.calc.CONTROLS,
 }
 
 
@@ -93,6 +101,8 @@ def job(arm):
         )
     if arm in trial.slope.ARMS:
         deps.extend(marker(k) for k in (trial.slope.PARENT, "during"))
+    if arm in trial.calc.ARMS:
+        deps.extend(marker(k) for k in (trial.calc.PARENT, "during"))
     if arm in trial.sites.ARMS:
         deps.extend(marker(k) for k in (trial.sites.PARENT, "during", *trial.pull.ARMS))
     if arm in PROJECTION:

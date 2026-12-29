@@ -25,7 +25,7 @@ TEACHER = panel.TEACHER
 WIDE = panel.PARENT
 HALF, SMALL = t.groups.STUDIES
 BASES = (WIDE, HALF.PARENT, t.handoff.HALF[1], t.contrast.ARMS[0], SMALL.PARENT)
-ROLES = (TEACHER, *BASES, *HALF.ARMS[2:], *SMALL.ARMS[2:])
+ROLES = (TEACHER, *BASES[:2], *t.calc.ARMS, *BASES[2:], *HALF.ARMS[2:], *SMALL.ARMS[2:])
 
 
 def values(q):

@@ -345,6 +345,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.pull,
             trial.sites,
             trial.slope,
+            trial.calc,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -386,6 +387,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.pull,
                 trial.sites,
                 trial.slope,
+                trial.calc,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -466,6 +468,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.pull: "### Did the adapter repair survive complete decisions?",
         trial.sites: "### Did selecting four adapter layers preserve completed decisions?",
         trial.slope: "### Did cutting three more groups per layer preserve independent decisions?",
+        trial.calc: "### Did the arithmetic exchanges preserve independent decisions?",
         trial.mix: "### Did predicted combinations preserve independent decisions?",
         trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
@@ -500,6 +503,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.pull,
                 trial.sites,
                 trial.slope,
+                trial.calc,
             )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
@@ -689,6 +693,7 @@ def narrower():
 def intact():
     import rule_anchor_flip
     import rule_balance_parts
+    import rule_balance_path_report
     import rule_budget_boundary
     import rule_budget_panel
     import rule_budget_report
@@ -803,6 +808,9 @@ def intact():
         + rule_group_slope_report.report()
         + behavior(trial.slope, trial.slope.reset)
         + rule_card_contrast_report.deployment(trial.slope)
+        + rule_balance_path_report.report()
+        + behavior(trial.calc, trial.calc.reset)
+        + rule_card_contrast_report.deployment(trial.calc)
         + rule_width_mix_report.report()
         + rule_width_repeat.report()
         + behavior(trial.mix, trial.mix.reset)

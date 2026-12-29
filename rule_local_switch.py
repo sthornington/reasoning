@@ -136,6 +136,7 @@ def outcomes():
                 *t.pull.ARMS,
                 *t.sites.ARMS,
                 *t.slope.ARMS,
+                *t.calc.ARMS,
             )
             if t.marker(n, panel).is_file()
         ]

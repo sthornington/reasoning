@@ -8,6 +8,7 @@ import rule_anchor_gain as gain
 import rule_anchor_narrow as narrow
 import rule_anchor_route as route
 import rule_anchor_turn as turn
+import rule_balance_path as calc
 import rule_budget_files as budget
 import rule_card_contrast as contrast
 import rule_card_port as port
@@ -68,6 +69,7 @@ NARROW_RESETS = (
     pull.reset,
     sites.reset,
     slope.reset,
+    calc.reset,
     STRIDE_RESET,
 )
 PACKED_STUDIES = (
@@ -86,6 +88,7 @@ PACKED_STUDIES = (
     pull,
     sites,
     slope,
+    calc,
 )
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
@@ -129,6 +132,7 @@ def family(arm):
         pull,
         sites,
         slope,
+        calc,
     ):
         if arm in (*study.ARMS, study.reset):
             return study, study.reset

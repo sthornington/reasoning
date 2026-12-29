@@ -109,6 +109,7 @@ def openings():
                 *trial.pull.ARMS,
                 *trial.sites.ARMS,
                 *trial.slope.ARMS,
+                *trial.calc.ARMS,
             )
             if trial.marker(a, panel).is_file()
         ]

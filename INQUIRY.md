@@ -8589,6 +8589,8 @@ The [prediction](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdr
 
 Only six histories passed all eight answers in Half High. Every reply finished, and all replies were integers. These [controls](reports/cognition.md#which-part-of-the-calculation-depends-on-the-missing-weights) also change the wording and prompt length. They locate a sensitivity to the earlier calculation without identifying which internal operation failed. Supplied intermediate results earn no credit for unaided reasoning.
 
+The [next arithmetic test](ACTIVATIONS.md#can-the-response-to-an-operand-guide-a-weight-exchange) asks whether changing one number changes the smaller student's answer in the same way it changes the wider student's answer. We use that difference to choose which channels to bring back and which to remove at fixed size. Two controls use mismatched targets and random exchanges. The decisive comparison is how many complete calculations each exported model solves on its own.
+
 ### Did the tool edit preserve unaided reasoning?
 
 **The 1.72 GB student gained three reasoning pairs and lost one. It missed 26 of the teacher's 41 successes.** On the [same independent sample](reports/cognition.md#did-the-allocation-choices-work-on-a-new-draw) the edit recovered two ordering pairs and one letter riddle. It broke one ordering pair. Both versions answered 47 of the 112 individual questions correctly, including those with evidence supplied. More of the right answers occurred together on both sides of a changed premise. This small difference on one draw offers weak evidence of a general improvement.

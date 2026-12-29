@@ -2,6 +2,7 @@
 
 import sys
 
+import rule_balance_path as calc
 import rule_budget_files as budget
 import rule_card_contrast as contrast
 import rule_card_port as port
@@ -48,6 +49,7 @@ def study(name):
         pull,
         sites,
         slope,
+        calc,
     ):
         if name in experiment.ARMS:
             return experiment
