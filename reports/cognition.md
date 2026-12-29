@@ -17036,6 +17036,58 @@ Each file generates its own work and answers without activation replacement. Fif
 | Search B pairs | opposite | 60 | 1 | 1 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
 | Read B | opposite | 24 | 11 | 11 | 0 | 0 | 15 | 8 | 7 | 0 | 0 |
 | Read B pairs | opposite | 12 | 1 | 1 | 0 | 0 | 5 | 1 | 4 | 0 | 0 |
+| Confirmation | project | 72 | 8 | 8 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | project | 72 | 8 | 8 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | project | 72 | 11 | 11 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Brief replies | project | 432 | 181 | 181 | 0 | 0 | – | – | – | – | – |
+| Confirmation extended | project | 72 | 6 | 6 | 0 | 0 | 3 | 1 | 2 | 0 | 0 |
+| Fourth extended | project | 72 | 13 | 13 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Fifth extended | project | 72 | 15 | 15 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Extended replies | project | 432 | 189 | 189 | 0 | 0 | – | – | – | – | – |
+| logic | project | 48 | 22 | 22 | 0 | 0 | – | – | – | – | – |
+| riddle | project | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | project | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | project | 24 | 15 | 15 | 0 | 0 | – | – | – | – | – |
+| Other | project | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
+| Confirmation | protected | 72 | 8 | 10 | 2 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | protected | 72 | 8 | 7 | 0 | 1 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | protected | 72 | 11 | 11 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Brief replies | protected | 432 | 181 | 178 | 6 | 9 | – | – | – | – | – |
+| Confirmation extended | protected | 72 | 6 | 6 | 0 | 0 | 3 | 1 | 2 | 0 | 0 |
+| Fourth extended | protected | 72 | 13 | 13 | 1 | 1 | 2 | 0 | 2 | 0 | 0 |
+| Fifth extended | protected | 72 | 15 | 15 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Extended replies | protected | 432 | 189 | 193 | 6 | 2 | – | – | – | – | – |
+| logic | protected | 48 | 22 | 22 | 1 | 1 | – | – | – | – | – |
+| riddle | protected | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | protected | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | protected | 24 | 15 | 15 | 0 | 0 | – | – | – | – | – |
+| Other | protected | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
+| Confirmation | unprotected | 72 | 8 | 10 | 2 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | unprotected | 72 | 8 | 7 | 0 | 1 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | unprotected | 72 | 11 | 11 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Brief replies | unprotected | 432 | 181 | 178 | 6 | 9 | – | – | – | – | – |
+| Confirmation extended | unprotected | 72 | 6 | 6 | 0 | 0 | 3 | 1 | 2 | 0 | 0 |
+| Fourth extended | unprotected | 72 | 13 | 12 | 0 | 1 | 2 | 0 | 2 | 0 | 0 |
+| Fifth extended | unprotected | 72 | 15 | 15 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Extended replies | unprotected | 432 | 189 | 190 | 4 | 3 | – | – | – | – | – |
+| logic | unprotected | 48 | 22 | 22 | 2 | 2 | – | – | – | – | – |
+| riddle | unprotected | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | unprotected | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | unprotected | 24 | 15 | 15 | 0 | 0 | – | – | – | – | – |
+| Other | unprotected | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
+| Confirmation | opposite | 72 | 8 | 8 | 1 | 1 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | opposite | 72 | 8 | 7 | 0 | 1 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | opposite | 72 | 11 | 11 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Brief replies | opposite | 432 | 181 | 184 | 7 | 4 | – | – | – | – | – |
+| Confirmation extended | opposite | 72 | 6 | 7 | 1 | 0 | 3 | 1 | 2 | 0 | 0 |
+| Fourth extended | opposite | 72 | 13 | 12 | 0 | 1 | 2 | 0 | 2 | 0 | 0 |
+| Fifth extended | opposite | 72 | 15 | 14 | 0 | 1 | 3 | 0 | 3 | 0 | 0 |
+| Extended replies | opposite | 432 | 189 | 186 | 2 | 5 | – | – | – | – | – |
+| logic | opposite | 48 | 22 | 23 | 1 | 0 | – | – | – | – | – |
+| riddle | opposite | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | opposite | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | opposite | 24 | 15 | 15 | 0 | 0 | – | – | – | – | – |
+| Other | opposite | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
 
 Times exclude model loading and depend on output lengths. GPU buffers describe the runner allocations. At cap counts questions that used all 741 working tokens.
 
@@ -17049,6 +17101,10 @@ Times exclude model loading and depend on output lengths. GPU buffers describe t
 | tools | protected | – | 21.48 | 3,251.25 |
 | tools | unprotected | – | 20.87 | 3,251.25 |
 | tools | opposite | – | 21.33 | 3,251.25 |
+| logic | project | – | 19.63 | 2,232.47 |
+| logic | protected | – | 19.54 | 2,232.47 |
+| logic | unprotected | – | 19.45 | 2,232.47 |
+| logic | opposite | – | 19.53 | 2,232.47 |
 
 First different parsed action or argument on every complete search or reading lost relative to Project. Invalid means the reply failed the tool grammar.
 
@@ -17070,6 +17126,31 @@ Each group contains six related pairs using the same four people. Better, Worse 
 | unprotected | Teacher | 0 | 2 | 0 | 2 | 10 | 0.5000 |
 | opposite | All | 0 | 2 | 0 | 2 | 10 | 0.5000 |
 | opposite | Teacher | 0 | 2 | 0 | 2 | 10 | 0.5000 |
+
+### Which Fifth gains were already within reach?
+
+The [recovery test](ACTIVATIONS.md#did-the-edit-recover-answers-the-student-already-gave) compares each standalone file with Project on the same pairs. Immediate uses 24 tokens. Work uses 768 tokens and the extended instruction throughout. Each prompt section uses the same Work results. Only the extended instruction keeps the prefix identical up to the start of work. Teacher rows restrict both budgets to the pairs the 120B teacher solved with 768 tokens.
+
+Immediate gains and losses compare immediate replies. The last four columns split gains and losses after work according to whether Project solved the pair immediately. A recovered pair was correct immediately in Project, wrong in Project after work and correct after work in the edited file. Other gains were wrong on both Project attempts with that prompt comparison. They do not establish a new reasoning skill.
+
+| Prompt | File | Subset | Pairs | Immediate | Gained | Lost | Work | Recovered | Other gains | Lost from immediate successes | Other losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| extended | project | All | 72 | 15 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| extended | project | Teacher | 59 | 12 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| extended | protected | All | 72 | 15 | 0 | 0 | 11 | 5 | 1 | 1 | 0 |
+| extended | protected | Teacher | 59 | 12 | 0 | 0 | 9 | 4 | 1 | 1 | 0 |
+| extended | unprotected | All | 72 | 15 | 0 | 0 | 4 | 0 | 1 | 3 | 0 |
+| extended | unprotected | Teacher | 59 | 12 | 0 | 0 | 3 | 0 | 0 | 2 | 0 |
+| extended | opposite | All | 72 | 14 | 0 | 1 | 4 | 0 | 0 | 2 | 0 |
+| extended | opposite | Teacher | 59 | 11 | 0 | 1 | 3 | 0 | 0 | 2 | 0 |
+| brief | project | All | 72 | 11 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| brief | project | Teacher | 59 | 8 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| brief | protected | All | 72 | 11 | 0 | 0 | 11 | 3 | 3 | 0 | 1 |
+| brief | protected | Teacher | 59 | 8 | 0 | 0 | 9 | 2 | 3 | 0 | 1 |
+| brief | unprotected | All | 72 | 11 | 0 | 0 | 4 | 0 | 1 | 1 | 2 |
+| brief | unprotected | Teacher | 59 | 8 | 0 | 0 | 3 | 0 | 0 | 0 | 2 |
+| brief | opposite | All | 72 | 11 | 0 | 0 | 4 | 0 | 0 | 0 | 2 |
+| brief | opposite | Teacher | 59 | 8 | 0 | 0 | 3 | 0 | 0 | 0 | 2 |
 
 ### Which people can the model identify in its final layer?
 

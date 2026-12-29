@@ -88,6 +88,29 @@ class ProtectionTests(unittest.TestCase):
 
 
 class RepeatTests(unittest.TestCase):
+    def test_recoveries_use_original_immediate_successes(self):
+        from rule_shield_report import split
+
+        arms = ({0, 1, 2}, {1, 2, 3}, {1, 2, 4}, {0, 1, 4})
+        self.assertEqual(split(*arms, set(range(5))), [3, 1, 1, 3, 1, 1, 1, 1])
+        self.assertEqual(split(*arms, {0, 1, 3}), [1, 0, 1, 2, 1, 0, 0, 1])
+        with self.assertRaises(ValueError):
+            split(*arms, {72})
+
+    def test_recovery_uses_frozen_deployments(self):
+        import rule_recovery as now
+        import rule_sixth as later
+
+        for k in later.STATIC:
+            full, brief = later.job(k), now.job(k)
+            self.assertIn(full.marker, brief.requires)
+            self.assertEqual(full.command[:-2], brief.command[:-2])
+            self.assertNotIn(later.marker("teacher"), brief.requires)
+            self.assertNotEqual(full.marker, brief.marker)
+        for k in (*later.SWAP, "teacher"):
+            with self.assertRaises(ValueError):
+                now.job(k)
+
     def test_family_exchange_keeps_variations_together(self):
         from rule_family_stats import grouped
 

@@ -114,7 +114,7 @@ def report():
     return [*lines, *results, *exchange.report(study, static)]
 
 
-def comparisons(methods, study, title):
+def comparisons(methods, study, title, *, immediate=None):
     lines, losses = [], []
     results, costs = [], []
     static = {}
@@ -130,6 +130,14 @@ def comparisons(methods, study, title):
                 else test.checked(k, task, study)
             )
             now, seconds, doc = groups(task, record)
+            if task == "logic" and immediate is not None:
+                immediate[k] = {
+                    prompt: now[label][1]
+                    for prompt, label in (
+                        ("brief", "Fifth"),
+                        ("extended", "Fifth extended"),
+                    )
+                }
             if task == "tools":
                 if k == "project":
                     initial = doc

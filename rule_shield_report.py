@@ -1,6 +1,7 @@
 """Aggregate the protected code-step study and repeat on a new teacher panel."""
 
 import rule_family_stats as families
+import rule_recovery as recovery
 import rule_shield as fit
 import rule_sixth as sixth
 import rule_time_gate_report as basis
@@ -10,9 +11,59 @@ from width_study import read
 r = fit.r
 
 
+def split(direct, work, initial, current, mask):
+    """Split long-budget gains by success on the original immediate response."""
+    if not (direct | work | initial | current | mask) <= set(range(72)):
+        raise ValueError("Wrong pair identifiers")
+    gain = (current - work) & mask
+    loss = (work - current) & mask
+    return [
+        len(initial & mask),
+        len((initial - direct) & mask),
+        len((direct - initial) & mask),
+        len(current & mask),
+        len(gain & direct),
+        len(gain - direct),
+        len(loss & direct),
+        len(loss - direct),
+    ]
+
+
+def recovery_table(panel, teacher, static, direct):
+    if "project" not in direct or "project" not in static:
+        return []
+    rows = []
+    masks = {"All": set(range(72))}
+    if teacher is not None:
+        masks["Teacher"] = teacher
+    for prompt in ("extended", "brief"):
+        baseline = direct["project"][prompt]
+        for k, responses in direct.items():
+            if k not in static:
+                continue
+            for subset, mask in masks.items():
+                counts = split(
+                    baseline, static["project"], responses[prompt], static[k], mask
+                )
+                rows.append(row(prompt, k, subset, len(mask), *counts))
+    return [
+        f"### Which {panel} gains were already within reach?",
+        "",
+        "The [recovery test](ACTIVATIONS.md#did-the-edit-recover-answers-the-student-already-gave) compares each standalone file with Project on the same pairs. Immediate uses 24 tokens. Work uses 768 tokens and the extended instruction throughout. Each prompt section uses the same Work results. Only the extended instruction keeps the prefix identical up to the start of work. Teacher rows restrict both budgets to the pairs the 120B teacher solved with 768 tokens.",
+        "",
+        "Immediate gains and losses compare immediate replies. The last four columns split gains and losses after work according to whether Project solved the pair immediately. A recovered pair was correct immediately in Project, wrong in Project after work and correct after work in the edited file. Other gains were wrong on both Project attempts with that prompt comparison. They do not establish a new reasoning skill.",
+        "",
+        "| Prompt | File | Subset | Pairs | Immediate | Gained | Lost | Work | Recovered | Other gains | Lost from immediate successes | Other losses |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def repeat(study):
     teacher = None
     scores = {}
+    immediate = {}
     rows = []
     if sixth.marker("teacher").exists():
         teacher = r.transfer.reference("Sixth", sixth, 768)
@@ -25,6 +76,9 @@ def repeat(study):
         arm = doc["modes"]["10" if k in sixth.SWAP else "00"]
         hits = basis.PAIRS(arm["scores"])
         scores[k] = hits
+        if k in sixth.STATIC and recovery.marker(k).exists():
+            direct = recovery.checked(k, study)["modes"]["00"]["scores"]
+            immediate[k] = {p: basis.PAIRS(flags) for p, flags in direct.items()}
         if k == "project":
             base = hits
             original = basis.correct(arm["scores"])
@@ -58,6 +112,7 @@ def repeat(study):
             if teacher is not None and len(scores) > 1
             else []
         ),
+        *recovery_table("Sixth", teacher, scores, immediate),
     ]
 
 
@@ -74,8 +129,12 @@ def report():
         rows.append(
             row(k, f"{n:,}", f"{norm:.4f}", *(f"{v:.4f}" for v in study["scores"][k]))
         )
+    immediate = {}
     results, static = basis.comparisons(
-        fit.METHODS, study, "Which successes did the protected files retain?"
+        fit.METHODS,
+        study,
+        "Which successes did the protected files retain?",
+        immediate=immediate,
     )
     return [
         "### Does protecting work and tool calls reduce interference?",
@@ -92,6 +151,13 @@ def report():
         *(
             families.table(r.b.fifth, basis.targets("Fifth")["Fifth pairs"], static)
             if static
+            else []
+        ),
+        *(
+            recovery_table(
+                "Fifth", basis.targets("Fifth")["Fifth pairs"], static, immediate
+            )
+            if immediate
             else []
         ),
         *repeat(study),

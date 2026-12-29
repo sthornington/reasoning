@@ -2,7 +2,7 @@
 
 The 2.39B model solved 11 of 72 logic pairs after protecting work and tool requests during editing. The starting file solved six. The edit kept nine of the 120B teacher’s 59 successes, lost one of the original five and missed 50. Three of twelve puzzle groups improved and nine tied.
 
-[Which gains survived the controls?](INQUIRY.md#did-the-smaller-edit-also-help-reasoning) · [Where does the student lose track of the answer?](INQUIRY.md#can-the-model-tell-who-is-in-the-puzzle) · [Which channels matter at answer time?](INQUIRY.md#which-channels-could-we-silence-during-a-decision)
+[Which gains survived the controls?](INQUIRY.md#did-the-smaller-edit-also-help-reasoning) · [How many answers did it already have?](INQUIRY.md#how-many-gains-were-recoveries) · [Where does the student lose track of the answer?](INQUIRY.md#can-the-model-tell-who-is-in-the-puzzle) · [Which channels matter at answer time?](INQUIRY.md#which-channels-could-we-silence-during-a-decision)
 
 The smaller 3,072-code edit kept all 22 searches the 2.39B file previously solved. It lost one reading. An equal-count edit without explicit protection kept 20 searches and all 21 readings. Neither file preserved every success.
 
@@ -6252,6 +6252,21 @@ On [complete tool trials](reports/cognition.md#which-successes-did-the-protected
 | Opposite | 38 | 4 | 3 | 0 | 2 | 20 | 21 |
 
 The [standalone comparisons](reports/cognition.md#which-successes-did-the-protected-files-retain) use Project as the reference. Opposite reverses the exact 3,072 code changes in Protected. Unprotected uses the same number of steps without penalizing changes during work and tool requests. The protected file also kept all three teacher successes of Unprotected. Across the twelve groups, the two-sided permutation test for Protected versus Project gives p = 0.25 both overall and on teacher successes. The result is inconclusive. The fifth panel has been used to compare earlier edits. A [sixth panel](ACTIVATIONS.md#does-the-timing-effect-repeat-across-new-logic-problems) tests the frozen files on fresh groups.
+
+### How many gains were recoveries?
+
+**Five of six gains came on pairs the original student could already solve immediately.** On the same fifth panel, we closed the work section immediately after the extended instruction and gave each file 24 tokens to answer. Project and Protected solved exactly the same 15 pairs. After work, Project retained six of those pairs and added none. Protected retained ten and added one. Both files used all 741 working tokens on every question.
+
+| Fifth panel | Immediate | Still correct after work | Lost after work | Newly correct after work | Total after work |
+|---|---:|---:|---:|---:|---:|
+| Project | 15 | 6 | 9 | 0 | 6 |
+| Protected | 15 | 10 | 5 | 1 | 11 |
+| Project on teacher successes | 12 | 5 | 7 | 0 | 5 |
+| Protected on teacher successes | 12 | 8 | 4 | 1 | 9 |
+
+The last two rows restrict the comparison to the 59 pairs the 120B teacher solved at 768 tokens. Protected recovered four of those teacher successes, lost one other and gained one that Project missed both immediately and after work. The [individual comparisons](reports/cognition.md#which-fifth-gains-were-already-within-reach) also show results with the brief instruction. This is an exploratory finding. We [recorded a prediction](ACTIVATIONS.md#did-the-edit-recover-answers-the-student-already-gave) for the sixth panel before any file answered those questions.
+
+Across three panels, the immediate result depended on the instruction. With the brief instruction, Protected gained two complete pairs and lost one, moving from 27 to 28 of 216. With the extended instruction it gained one and lost one, staying at 34 of 216. The separate logic check stayed at 22 of 48 with one loss and one gain. Neither file solved any of the 48 riddles. The edit still falls short of the conservation goal.
 
 ### Can the model tell who is in the puzzle?
 

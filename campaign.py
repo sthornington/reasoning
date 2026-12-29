@@ -367,6 +367,7 @@ def order_followups(early_layouts, trimmed):
     import rule_quartet
     import rule_rank
     import rule_readout
+    import rule_recovery
     import rule_repair
     import rule_reuse
     import rule_rewrite
@@ -1795,7 +1796,11 @@ def order_followups(early_layouts, trimmed):
                                                             for people_panel in ("Fifth", *rule_boundary.TRAIN):
                                                                 yield rule_people_trial.job(people_panel)
                                                     yield rule_sixth.prepare()
-                                                    for sixth_file in (*rule_sixth.STATIC, *rule_sixth.SWAP, "teacher"):
+                                                    for sixth_file in rule_sixth.STATIC:
+                                                        yield rule_sixth.job(sixth_file)
+                                                    for sixth_file in rule_sixth.STATIC:
+                                                        yield rule_recovery.job(sixth_file)
+                                                    for sixth_file in (*rule_sixth.SWAP, "teacher"):
                                                         yield rule_sixth.job(sixth_file)
                                                     yield rule_clue_fit.job()
                                                     for clue_task in ("Fifth","tools","logic"):
