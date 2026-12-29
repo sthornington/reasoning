@@ -16820,6 +16820,8 @@ Each file generates its own work and answers without activation replacement. Fif
 | Fifth answers | matched | 144 | 43 | 49 | 16 | 10 | – | – | – | – | – |
 | Fifth pairs | reverse | 72 | 6 | 6 | 3 | 3 | 59 | 4 | 55 | 2 | 3 |
 | Fifth answers | reverse | 144 | 43 | 49 | 13 | 7 | – | – | – | – | – |
+| Fifth pairs | flip | 72 | 6 | 2 | 1 | 5 | 59 | 2 | 57 | 1 | 4 |
+| Fifth answers | flip | 144 | 43 | 34 | 8 | 17 | – | – | – | – | – |
 
 Times exclude model loading and depend on output lengths. GPU buffers describe the runner allocations. At cap counts questions that used all 741 working tokens.
 
@@ -16828,6 +16830,7 @@ Times exclude model loading and depend on output lengths. GPU buffers describe t
 | Fifth | project | 144 | 83.72 | 4,104.47 |
 | Fifth | matched | 143 | 88.46 | 4,104.47 |
 | Fifth | reverse | 144 | 83.28 | 4,104.47 |
+| Fifth | flip | 144 | 83.57 | 4,104.47 |
 
 ### Which gains did the earlier gate predict?
 
@@ -16838,6 +16841,7 @@ Predicted counts pairs restored by substituting the earlier gate on the fifth pa
 | project | 6 | 0 | 0 | 7 | 0 | 0 | 5 | 54 | 0 | 0 |
 | matched | 8 | 5 | 3 | 7 | 3 | 2 | 7 | 52 | 4 | 2 |
 | reverse | 6 | 3 | 3 | 7 | 0 | 3 | 4 | 55 | 2 | 3 |
+| flip | 2 | 1 | 5 | 7 | 1 | 0 | 2 | 57 | 1 | 4 |
 
 ### Which stage of generation changed the decision?
 

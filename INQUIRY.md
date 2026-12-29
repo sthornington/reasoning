@@ -6177,3 +6177,14 @@ On the separate fifth panel, Project solved six of 72 pairs after calculation, i
 The [recorded inputs](reports/cognition.md#can-a-static-gate-restore-the-earlier-response) show that the response moved toward its target. The root mean squared error fell by 49% on the fit data and 23% on the separate fifth panel. The [independent answers](reports/cognition.md#does-the-saved-gate-improve-independent-answers) show that a closer match leaves considerable room for errors. Across the 144 individual answers we gained 16 and lost ten. The 1,413,442,464-byte file and the runner’s 4,104 MiB of GPU buffers stayed the same size. This step tested whether an intervention could be made permanent. It saved no space.
 
 Reversing exactly the same changes also produced 49 correct answers out of 144. Reverse solved six complete pairs, gaining three and losing three compared with Project. The [two directions](reports/cognition.md#which-gains-did-the-earlier-gate-predict) both solved just one pair in common. Reverse recovered none of the seven gains from the gate intervention. Treating each pair as one independent observation, the exact two-sided sign test on five gains and three losses against Project gives p = 0.73. Among teacher successes it gives p = 0.69 for four gains and two losses. These exploratory comparisons do not establish an improvement.
+
+The second control fit the opposite rule on the same clues. That required a larger weight change and solved only two pairs. Each row below uses the same 72 questions with two versions apiece. Teacher gains and losses use Project as the reference. Seven predicted gains came from the two-pass diagnostic.
+
+| Static file | Answers /144 | Pairs /72 | Teacher successes /59 | Teacher gains | Teacher losses | Predicted gains recovered /7 |
+|---|---:|---:|---:|---:|---:|---:|
+| Project | 43 | 6 | 5 | 0 | 0 | 0 |
+| Matched | 49 | 8 | 7 | 4 | 2 | 3 |
+| Reverse | 49 | 6 | 4 | 2 | 3 | 0 |
+| Opposite rule | 34 | 2 | 2 | 1 | 4 | 1 |
+
+The strongest evidence concerns the direction of the rule signal. Matched retained more teacher successes than either control, while missing 52. Restoring the earlier signal still leaves most of the reasoning gap.
