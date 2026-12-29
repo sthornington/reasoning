@@ -47,6 +47,7 @@ def sequence_jobs():
     import rule_recover_trial
     import rule_sequence_games as play
     import rule_sequence_transfer as transfer
+    import rule_transfer_stop
     import rule_transfer_work
     from skills_probe import digest
     from width_study import read
@@ -112,9 +113,13 @@ def sequence_jobs():
                 yield rule_anchor_trial.job(method, "locked")
             yield rule_anchor_trial.narrow.job()
             yield rule_transfer_work.job("during")
+            for method in rule_transfer_stop.ARMS:
+                yield rule_transfer_stop.job(method, "immediate")
     yield from rule_anchor_trial.deployments(rule_anchor_trial.narrow, rule_anchor_trial.NARROW_RESET)
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "locked")
+    for method in rule_transfer_stop.ARMS:
+        yield rule_transfer_stop.job(method, "reserve")
     yield rule_anchor_trial.turn.job()
     for method in rule_anchor_flip.ARMS:
         yield rule_anchor_flip.job(method)

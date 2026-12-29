@@ -211,6 +211,7 @@ def run(arm):
 
 def report():
     import rule_transfer_pairs as pairs
+    import rule_transfer_stop
     from rule_anchor_report import contrasts, table
     from rule_joint_report import categories, opening
 
@@ -301,6 +302,7 @@ def report():
         "",
         *notes,
         *pairs.report(records),
+        *rule_transfer_stop.report(),
     ]
 
 

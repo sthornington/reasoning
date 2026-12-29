@@ -193,7 +193,7 @@ def run(k, task):
     print("Verified", task, k)
 
 
-def collect(k, task, file, cfg, edit, log, *, mode="direct"):
+def collect(k, task, file, cfg, edit, log, *, mode="direct", student_factory=None):
     if task not in PANELS or (checksum(edit) if edit else None) != cfg["adapter"]:
         raise ValueError("Invalid adapter or panel")
     if mode != "direct" and (
@@ -222,7 +222,7 @@ def collect(k, task, file, cfg, edit, log, *, mode="direct"):
         if edit:
             criterion.verify_adapter(client, edit)
         for key, bench in (("first", c.g.t.task), ("second", c.g)):
-            student = e.Student(client, mode, slots)
+            student = (student_factory or e.Student)(client, mode, slots)
             calls = (
                 bench.evaluate(student, mode)
                 if task == "direct"

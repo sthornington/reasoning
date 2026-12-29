@@ -29,7 +29,7 @@ def outcome(question, actions, directory, catalog, limit):
     return stage, grade["cut"], actions[0][0] == "cutoff", kind == "invalid"
 
 
-def audit(doc, panels, limit, expected):
+def audit(doc, panels, limit, expected, *, cutoffs=None):
     totals = {k: Counter() for k in FIELDS}
     strict = {k: set() for k in FIELDS}
     complete = {k: set() for k in FIELDS}
@@ -51,6 +51,8 @@ def audit(doc, panels, limit, expected):
             counts["cutoff"] += int(cutoff)
             counts["early"] += int(early)
             counts["invalid"] += int(invalid)
+            if cutoffs is not None and cutoff:
+                cutoffs[key] = early
             if stage == "minimal":
                 strict[field].add(key)
             seen[key] = (
@@ -82,12 +84,33 @@ def report(records):
     panels = errors.panels("direct")
     stages, pairs = [], []
     reference = {}
+    short = {}
+    losses = []
     for name, budget, doc, scores in records:
-        counts, wins = audit(doc, panels, budget, scores)
+        cutoffs = {}
+        counts, wins = audit(doc, panels, budget, scores, cutoffs=cutoffs)
+        if budget == 24:
+            short[name] = scores
         if name == "120B":
             reference[budget] = wins
         for field in FIELDS:
             label = field.split()[1].capitalize()
+            if budget == 768:
+                old = short[name][field][1]
+                lost = old - scores[field][1]
+                timed = lost & cutoffs.keys()
+                losses.append(
+                    row(
+                        name,
+                        label,
+                        len(old),
+                        len(old) - len(lost),
+                        len(lost),
+                        len(timed),
+                        sum(cutoffs[k] for k in timed),
+                        len(lost - timed),
+                    )
+                )
             c = counts[field]
             stages.append(
                 row(
@@ -118,7 +141,7 @@ def report(records):
     return [
         "### Can the model reverse its answer with the same evidence?",
         "",
-        "Each pair holds the topic, threshold, available evidence and lookup requirements fixed. One question asks whether a measurement reaches the threshold and the other asks whether it falls below. Both answers must cite the correct sources and values using the required calls. Teacher comparisons use the same budget and prompt for each row. Several pairs share a topic.",
+        "Each pair holds the topic, threshold, available evidence and lookup requirements fixed. One question asks whether a measurement reaches the threshold and the other asks whether it falls below. Both answers must cite the correct sources and values using the required calls. Teacher comparisons match the budget and task instructions, with each model using its own chat template. Several pairs share a topic.",
         "",
         "| Model | Tokens | Task | Pairs | Solved | Teacher | Kept | Missed | Student only |",
         "|---|---:|---|---:|---:|---:|---:|---:|---:|",
@@ -131,5 +154,11 @@ def report(records):
         "| Model | Tokens | Task | Strict | Detour | Missing | Unfinished | Judgment | Citation | Cutoff | On first | Invalid |",
         "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *stages,
+        "",
+        "Of the individual successes at 24 tokens, how many survived the switch to deliberation? Cutoff counts losses that reached the token limit. On first counts the subset that never finished the first action. Other losses ended without a cutoff.",
+        "",
+        "| Model | Task | Solved at 24 | Kept at 768 | Lost | Cutoff | On first | Other losses |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *losses,
         "",
     ]
