@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Changing 24 rows of the 2.69B model made it respond more strongly to a real change in clues than to a rewrite on 84 of 87 teacher-solved puzzle pairs, up from four. It still answered both questions correctly on just 19 pairs, exactly as many as before. These were short answers on two panels used to design the edit.
+
+The [controlled edit](INQUIRY.md#did-changing-24-rows-fix-the-rule-switch) corrected the direction of the clue response under two opposite instructions. Adding the same signal instead made the error worse.
+
 We reproduced a failure of activation matching on three panels. In the 2.39B control, the response to a changed premise got smaller. That lowered squared error even when the response pointed further from the intact model’s direction. This happened on 53 of the 110 pairs where error fell.
 
 The [size and direction comparison](INQUIRY.md#when-does-a-weaker-response-look-like-a-better-one) explains why we are testing scale changes ranked by the 120B teacher’s decisions. The internal reference is the intact 3.22B model. The teacher sets the standard for performance.
@@ -32,7 +36,7 @@ With [768 tokens for each model](INQUIRY.md#did-the-edit-still-help-with-768-tok
 
 On a second panel, [only one direct success survived deliberation](INQUIRY.md#which-direct-logic-gains-survived-deliberation) again. The refit kept ten teacher pairs directly and four with room to reason.
 
-The [activation swaps](INQUIRY.md#why-did-opposite-clues-help-under-one-instruction) exposed the problem in four related weight edits. The [next experiment](ACTIVATIONS.md#can-a-signed-gate-remove-the-interference-under-three-true-statements) changes just the 24 instruction rows and reserves a third panel of puzzles for confirmation.
+The [activation swaps](INQUIRY.md#why-did-opposite-clues-help-under-one-instruction) exposed the problem in four related weight edits. We then [changed only 24 rows](INQUIRY.md#did-changing-24-rows-fix-the-rule-switch) and kept a third panel of puzzles separate for confirmation.
 
 Choosing two adapter layers by their response to changed premises solved 16 of 24 correction pairs. Reversing that ranking solved five. On the other 119 reasoning pairs the teacher solved, the two edits each kept 37. The original student still did better overall.
 
@@ -639,6 +643,8 @@ Exchanging the correction with the opposite premise increased local squared erro
 | Rotated | 0.38534 | 1.33008 | 22 | 21 |
 
 The agreed correction improved final activation error by 1.26% against the sorted file and by 2.23% against the original order. Both intervals included zero. It had 2.01% higher error than the rotation, with a paired 95% interval from 0.66% to 3.43% higher. That rotation had the worst local error, the lowest final error and the weakest reading performance. The mean retained all 24 teacher readings kept by the agreed edit and five more.
+
+On [fresh reasoning tasks](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games), the 2.39B repair kept six of the teacher’s 48 pairs. The sorted file also kept six. Only four were the same. Each file solved five coordinate pairs and one arithmetic pair and won zero of twelve games. The net difference had a paired 95% interval from −4 to +4 pairs. With the same 768-token allowance per question or turn, the repaired file used 63,543 question tokens and took 190.5 seconds for the batch including games, excluding loading. The intact 3.22B student retained 30 teacher pairs and won eleven games.
 
 The [cross-width comparison](reports/cognition.md#does-agreement-across-tasks-protect-a-sorted-model) found that rotating changes to the wrong groups increased local error in the same 24 of 26 layers at both widths. Yet it lowered final activation error on 16 of the same 32 premise pairs. A smaller distance to the intact model can arise either from moving in the correct direction or from shrinking a response that points in the wrong direction. The current distances alone cannot distinguish these possibilities.
 
@@ -1810,7 +1816,7 @@ Each number below measures the average drop in the correct name’s first-token 
 
 The [opposite signs](reports/cognition.md#did-the-two-pathways-respond-to-different-changes) appeared in the averages for every puzzle family, twelve per panel. We checked that pattern after seeing the instruction averages. All four edits share one gate, so this is one mechanism across related files. For the combined refit on the replication panel, copying the instruction signal from the opposite rule lowered the correct margin under **both** instructions, by 5.777 and 5.805. The [full swap table](reports/cognition.md#does-the-clue-signal-still-distinguish-an-equivalent-rewrite-from-a-reversal) includes equivalent rewrites, changes to the other branch and joint swaps.
 
-The fitted gate was trained to activate for one and stay quiet for three. The clue weights point toward the winner for one. Any residual positive gate response under three could therefore work against the right answer. We have [queued a test](ACTIVATIONS.md#can-a-signed-gate-remove-the-interference-under-three-true-statements) that subtracts the learned response to three and compares that with adding it. This explanation still needs a successful intervention.
+The fitted gate was trained to activate for one and stay quiet for three. The clue weights point toward the winner for one. Any residual positive gate response under three could therefore work against the right answer. This led to the [test of subtracting the learned response to three](ACTIVATIONS.md#can-a-signed-gate-remove-the-interference-under-three-true-statements).
 
 | Direct answers on the second panel | Correct /144 | Instruction pairs /72 | Both instructions and polarities /36 | Pairs across all three forms /24 |
 |---|---:|---:|---:|---:|
@@ -1827,6 +1833,38 @@ The combined refit gained 13 pairs and lost the one pair solved by the starting 
 **With deliberation the 120B teacher solved 59 of 72 instruction pairs.** It solved 16 of 24 across every form. All 127 finished answers were correct. Of the 17 replies that ran out of tokens, one used original clues, seven used partially rewritten clues and nine reordered them. The runs allowed 768 tokens per question.
 
 The teacher gained 56 pairs beyond its three direct successes. The refitted student at 24 tokens solved nine of those 56 and one of the other three. Its remaining three successes were on pairs where the teacher timed out. Of the ten shared pairs, seven used original clues, three used partial rewrites and none used reordered clues. These comparisons use different budgets. A matched test requires giving the student the same allowance.
+
+### Did changing 24 rows fix the rule switch?
+
+**The wrong clues now weaken the correct answer under both instructions in all 24 puzzle families, averaged within each family.** We changed only 24 rows in the last feedforward gate of the 2.69B model. We subtracted the learned signal for three true statements from the signal for one. Adding the same signal made the original error worse. The files passed byte checks, reload and rollback. Each still has 2,692,905,984 parameters and occupies 1,572,387,744 bytes.
+
+The [activation swaps](reports/cognition.md#does-subtracting-the-second-instruction-repair-the-clue-response) measure the drop in preference for the correct name over the opposite winner when we inject the wrong clues. The table shows the instruction that previously failed. The other instruction kept a positive average in every case.
+
+| Test | Original refit | Subtraction | Addition |
+|---|---:|---:|---:|
+| Development, drop for three | −3.962 | +9.842 | −16.929 |
+| Second panel, drop for three | −3.168 | +11.080 | −16.770 |
+| Families with positive drops under both instructions /24 | 0 | 24 | 0 |
+| Families preferring the right name on all eight prompts /24 | 3 | 2 | 0 |
+
+The two panels helped us choose this edit. They establish that we can control the direction of a specific response in this model. Even with the corrected direction, the right name beat its opposite on every prompt in only two families. A separate panel is reserved for confirmation.
+
+We then [matched the same pairs](ACTIVATIONS.md#do-repaired-clue-effects-identify-the-decisions-that-survive) to complete generated answers. Of the 48 pairs probed on each panel, the teacher solved 45 and 42 with a 768-token allowance. For both instructions we required opposite clues to reduce the preference for the right name by more than the absolute change from equivalent clues. This compares what the model does with a change in meaning and a change in wording.
+
+| Test on both questions in a pair | Development before → after /45 | Second panel before → after /42 |
+|---|---:|---:|
+| Responded more to changed meaning | 1 → 44 | 3 → 40 |
+| Preferred the correct name to its opposite | 25 → 23 | 21 → 25 |
+| Generated both correct answers in 24 tokens each | 9 → 8 | 10 → 11 |
+
+The edit gained seven teacher pairs and lost seven across these matched prompts. The counts reuse wordings of the same underlying puzzles. They show why a response to changed clues alone is a poor test of whether the student can solve the problem.
+
+Including the third wording expands each panel to 72 instruction pairs. The table counts pairs solved by the teacher at 768 tokens that the student solved with 24 tokens per question. The intervals resample the twelve families on each panel. The opposite edit lost every pair on both panels. Subtraction produced mixed results against the original refit.
+
+| Panel | Teacher | Original refit | Subtraction | Gained | Lost | Net change, 95% interval | Addition |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Development | 69 | 12 | 8 | 2 | 6 | −12 to +2 | 0 |
+| Second panel | 59 | 10 | 12 | 6 | 4 | −5 to +9 | 0 |
 
 ### When does the student stop looking for evidence?
 

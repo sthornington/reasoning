@@ -15102,6 +15102,8 @@ The first table compares free answers with the 2.69B recipient at the same budge
 | 24 | Equivalent examples | 64 | 19 | 18 | 12 | 12 | 1 | 2 | 2 | 0 | 0 | 0 |
 | 24 | Tie equivalent clues | 63 | 7 | 7 | 7 | 7 | 1 | 1 | 1 | 0 | 0 | 0 |
 | 24 | Tie reversed clues | 65 | 3 | 1 | 3 | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Subtract three gate | 68 | 8 | 3 | 8 | 8 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Add three gate | 26 | 24 | 61 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 768 | Four fitted projections | 61 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | Refit both factors | 43 | 10 | 28 | 3 | 2 | 5 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 141 | 81 | 1 | 69 | 63 | 0 | 33 | 33 | 0 | 21 | 9 |
@@ -15121,6 +15123,8 @@ Which pairs did the teacher solve only with more time? Group each pair by the te
 | 24 | Equivalent examples | 12 | 1 | 11 | 0 | 0 | 57 |
 | 24 | Tie equivalent clues | 7 | 1 | 6 | 0 | 0 | 62 |
 | 24 | Tie reversed clues | 3 | 0 | 3 | 0 | 0 | 66 |
+| 24 | Subtract three gate | 8 | 1 | 7 | 0 | 0 | 61 |
+| 24 | Add three gate | 0 | 0 | 0 | 0 | 0 | 69 |
 | 768 | Four fitted projections | 6 | 1 | 5 | 0 | 0 | 63 |
 | 768 | Refit both factors | 3 | 0 | 3 | 0 | 0 | 66 |
 | 768 | 120B teacher | 69 | 5 | 64 | 0 | 0 | 0 |
@@ -15138,6 +15142,12 @@ Compare each new edit directly with the previous combined refit on the same ques
 | 24 | Tie reversed clues | Pairs | 25 | 23 | 7 | 9 | 6 | 2 | 2 | 6 | 1 | 0 | 0 | 1 |
 | 24 | Tie reversed clues | Complement | 19 | 22 | 8 | 5 | 3 | 1 | 1 | 3 | 0 | 0 | 0 | 0 |
 | 24 | Tie reversed clues | Mixed | 17 | 20 | 6 | 3 | 3 | 0 | 0 | 3 | 1 | 0 | 0 | 1 |
+| 24 | Subtract three gate | Pairs | 25 | 25 | 5 | 5 | 6 | 4 | 1 | 3 | 1 | 0 | 0 | 1 |
+| 24 | Subtract three gate | Complement | 19 | 25 | 7 | 1 | 3 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Subtract three gate | Mixed | 17 | 18 | 6 | 5 | 3 | 0 | 0 | 3 | 1 | 0 | 0 | 1 |
+| 24 | Add three gate | Pairs | 25 | 11 | 2 | 16 | 6 | 0 | 0 | 6 | 1 | 0 | 0 | 1 |
+| 24 | Add three gate | Complement | 19 | 6 | 2 | 15 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| 24 | Add three gate | Mixed | 17 | 9 | 4 | 12 | 3 | 0 | 0 | 3 | 1 | 0 | 0 | 1 |
 
 Each student answers without a shortlist on [twelve fresh problems](ACTIVATIONS.md#will-the-logic-edit-survive-equivalent-and-structurally-different-clues). Pairs uses the familiar two-name statements. Complement reverses negations and lists the other names. Mixed moves one name between two statements, keeping each candidate’s total fixed. One and Three count correct names for each instruction. Both requires both instructions on the same clues. Whole also requires both clue polarities. Changes are relative to Gate for one on the same questions. The descriptive 95% interval resamples twelve families for the difference in complete problems. It is unreliable for sparse outcomes, particularly when no changes occur.
 
@@ -15176,6 +15186,12 @@ Each student answers without a shortlist on [twelve fresh problems](ACTIVATIONS.
 | 24 | Tie reversed clues | Pairs | 2 | 21 | 2 | 0 | 8 | 0 | 0 | 0 | +0 to +0 |
 | 24 | Tie reversed clues | Complement | 2 | 20 | 1 | 0 | 7 | 1 | 0 | 0 | +0 to +0 |
 | 24 | Tie reversed clues | Mixed | 3 | 17 | 0 | 0 | 6 | 1 | 0 | 0 | +0 to +0 |
+| 24 | Subtract three gate | Pairs | 4 | 21 | 4 | 0 | 10 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Subtract three gate | Complement | 5 | 20 | 4 | 0 | 9 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Subtract three gate | Mixed | 3 | 15 | 0 | 0 | 6 | 3 | 0 | 0 | +0 to +0 |
+| 24 | Add three gate | Pairs | 10 | 1 | 0 | 0 | 11 | 15 | 0 | 0 | +0 to +0 |
+| 24 | Add three gate | Complement | 6 | 0 | 0 | 0 | 5 | 15 | 0 | 0 | +0 to +0 |
+| 24 | Add three gate | Mixed | 4 | 5 | 0 | 0 | 7 | 13 | 0 | 0 | +0 to +0 |
 | 768 | Four fitted projections | Pairs | 1 | 20 | 1 | 0 | – | – | – | – | – |
 | 768 | Four fitted projections | Complement | 3 | 16 | 2 | 0 | – | – | – | – | – |
 | 768 | Four fitted projections | Mixed | 4 | 17 | 3 | 0 | – | – | – | – | – |
@@ -15201,6 +15217,8 @@ Compare each rewrite to the original wording. Same requires the same valid name,
 | 24 | Equivalent examples | 21 | 13 | 11 | 9 | 27 | 14 | 10 | 4 | 9 | 0 |
 | 24 | Tie equivalent clues | 29 | 16 | 7 | 6 | 31 | 15 | 8 | 3 | 11 | 0 |
 | 24 | Tie reversed clues | 30 | 18 | 5 | 4 | 34 | 17 | 6 | 3 | 14 | 0 |
+| 24 | Subtract three gate | 32 | 21 | 4 | 4 | 24 | 15 | 10 | 3 | 13 | 0 |
+| 24 | Add three gate | 29 | 5 | 6 | 1 | 22 | 5 | 6 | 4 | 3 | 0 |
 | 768 | Four fitted projections | 21 | 15 | 6 | 4 | 26 | 16 | 5 | 5 | 10 | 0 |
 | 768 | Refit both factors | 17 | 6 | 10 | 6 | 18 | 6 | 10 | 9 | 1 | 0 |
 | 768 | 120B teacher | 45 | 45 | 1 | 2 | 46 | 46 | 0 | 2 | 45 | 9 |
@@ -15280,6 +15298,18 @@ Compare teacher and student on identical questions. Extra counts student success
 | 768 | 24 | Tie reversed clues | Complement | 47 | 21 | 26 | 1 | 23 | 1 | 11 | 0 | 7 | 1 |
 | 24 | 24 | Tie reversed clues | Mixed | 18 | 11 | 7 | 9 | 3 | 0 | 0 | 0 | 2 | 0 |
 | 768 | 24 | Tie reversed clues | Mixed | 48 | 20 | 28 | 0 | 24 | 0 | 12 | 0 | 6 | 1 |
+| 24 | 24 | Subtract three gate | Pairs | 19 | 14 | 5 | 11 | 1 | 0 | 0 | 0 | 5 | 0 |
+| 768 | 24 | Subtract three gate | Pairs | 46 | 24 | 22 | 1 | 22 | 4 | 10 | 0 | 9 | 0 |
+| 24 | 24 | Subtract three gate | Complement | 22 | 20 | 2 | 5 | 1 | 1 | 0 | 0 | 6 | 0 |
+| 768 | 24 | Subtract three gate | Complement | 47 | 24 | 23 | 1 | 23 | 4 | 11 | 0 | 9 | 0 |
+| 24 | 24 | Subtract three gate | Mixed | 18 | 9 | 9 | 9 | 3 | 0 | 0 | 0 | 2 | 2 |
+| 768 | 24 | Subtract three gate | Mixed | 48 | 18 | 30 | 0 | 24 | 0 | 12 | 0 | 6 | 3 |
+| 24 | 24 | Add three gate | Pairs | 19 | 2 | 17 | 9 | 1 | 0 | 0 | 0 | 2 | 9 |
+| 768 | 24 | Add three gate | Pairs | 46 | 11 | 35 | 0 | 22 | 0 | 10 | 0 | 11 | 15 |
+| 24 | 24 | Add three gate | Complement | 22 | 1 | 21 | 5 | 1 | 0 | 0 | 0 | 0 | 13 |
+| 768 | 24 | Add three gate | Complement | 47 | 6 | 41 | 0 | 23 | 0 | 11 | 0 | 5 | 14 |
+| 24 | 24 | Add three gate | Mixed | 18 | 4 | 14 | 5 | 3 | 0 | 0 | 0 | 2 | 7 |
+| 768 | 24 | Add three gate | Mixed | 48 | 9 | 39 | 0 | 24 | 0 | 12 | 0 | 7 | 13 |
 
 Generation time is batched across all 144 questions and excludes loading. Buffers are server allocations. Limits count responses without a completed answer.
 
@@ -15296,6 +15326,8 @@ Generation time is batched across all 144 questions and excludes loading. Buffer
 | 24 | Equivalent examples | 326 | 0 | 2.3 | 3,407.9 |
 | 24 | Tie equivalent clues | 330 | 0 | 2.3 | 3,407.9 |
 | 24 | Tie reversed clues | 329 | 0 | 2.2 | 3,407.9 |
+| 24 | Subtract three gate | 329 | 0 | 2.3 | 3,407.9 |
+| 24 | Add three gate | 329 | 0 | 2.2 | 3,407.9 |
 | 768 | Four fitted projections | 104774 | 0 | 162.9 | 3,407.9 |
 | 768 | Refit both factors | 107048 | 0 | 146.3 | 3,407.9 |
 | 768 | 120B teacher | 95919 | 3 | 808.5 | – |
@@ -15424,6 +15456,8 @@ These twelve problems use name groups absent from the original panels. The first
 | 24 | Equivalent examples | 59 | 4 | 8 | 11 | 3 | 5 | 2 | 1 | 1 | 0 | 0 |
 | 24 | Tie equivalent clues | 58 | 10 | 15 | 8 | 2 | 7 | 1 | 0 | 1 | 0 | 0 |
 | 24 | Tie reversed clues | 49 | 13 | 27 | 2 | 1 | 12 | 0 | 0 | 2 | 0 | 0 |
+| 24 | Subtract three gate | 72 | 22 | 13 | 13 | 7 | 7 | 2 | 1 | 1 | 1 | 0 |
+| 24 | Add three gate | 36 | 5 | 32 | 0 | 0 | 13 | 0 | 0 | 2 | 0 | 0 |
 | 24 | Intact | 51 | 24 | 36 | 0 | 0 | 13 | 0 | 0 | 2 | 0 | 0 |
 | 24 | 120B teacher | 58 | 32 | 37 | 3 | 2 | 12 | 0 | 0 | 2 | 0 | 0 |
 | 768 | Four fitted projections | 52 | 32 | 25 | 3 | 3 | 7 | 0 | 0 | 1 | 0 | 0 |
@@ -15439,6 +15473,8 @@ Which pairs did the teacher solve only with more time? Group each pair by the te
 | 24 | Equivalent examples | 11 | 2 | 8 | 0 | 1 | 49 |
 | 24 | Tie equivalent clues | 8 | 1 | 7 | 0 | 0 | 51 |
 | 24 | Tie reversed clues | 2 | 1 | 1 | 0 | 0 | 57 |
+| 24 | Subtract three gate | 13 | 1 | 11 | 0 | 1 | 47 |
+| 24 | Add three gate | 0 | 0 | 0 | 0 | 0 | 59 |
 | 24 | Intact | 0 | 0 | 0 | 0 | 0 | 59 |
 | 24 | 120B teacher | 3 | 3 | 0 | 0 | 0 | 56 |
 | 768 | Four fitted projections | 3 | 0 | 3 | 0 | 0 | 56 |
@@ -15458,6 +15494,12 @@ Compare each new edit directly with the previous combined refit on the same ques
 | 24 | Tie reversed clues | Original | 25 | 19 | 4 | 10 | 7 | 1 | 0 | 6 | 2 | 0 | 0 | 2 |
 | 24 | Tie reversed clues | Partial | 23 | 18 | 6 | 11 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | 24 | Tie reversed clues | Reordered | 15 | 12 | 3 | 6 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 24 | Subtract three gate | Original | 25 | 28 | 6 | 3 | 7 | 7 | 2 | 2 | 2 | 1 | 0 | 1 |
+| 24 | Subtract three gate | Partial | 23 | 26 | 9 | 6 | 5 | 5 | 4 | 4 | 0 | 1 | 1 | 0 |
+| 24 | Subtract three gate | Reordered | 15 | 18 | 7 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 24 | Add three gate | Original | 25 | 11 | 0 | 14 | 7 | 0 | 0 | 7 | 2 | 0 | 0 | 2 |
+| 24 | Add three gate | Partial | 23 | 14 | 2 | 11 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| 24 | Add three gate | Reordered | 15 | 11 | 3 | 7 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 
 Half the partial and reordered questions require the least-mentioned name and half require the most-mentioned. Opposite counts choosing the other extreme. Time covers all 144 questions in batches excluding loading. Memory counts allocated server buffers.
 
@@ -15468,6 +15510,8 @@ Half the partial and reordered questions require the least-mentioned name and ha
 | 24 | Equivalent examples | 18 | 5 | 16 | 9 | 0 | 2.4 | 3,407.9 |
 | 24 | Tie equivalent clues | 14 | 8 | 18 | 13 | 0 | 2.4 | 3,407.9 |
 | 24 | Tie reversed clues | 12 | 15 | 18 | 12 | 0 | 2.4 | 3,407.9 |
+| 24 | Subtract three gate | 20 | 5 | 24 | 10 | 0 | 2.4 | 3,407.9 |
+| 24 | Add three gate | 11 | 14 | 14 | 10 | 0 | 2.3 | 3,407.9 |
 | 24 | Intact | 16 | 16 | 15 | 16 | 0 | 2.6 | 3,689.8 |
 | 24 | 120B teacher | 20 | 12 | 19 | 16 | 0 | 14.5 | – |
 | 768 | Four fitted projections | 22 | 10 | 11 | 18 | 0 | 156.7 | 3,407.9 |
@@ -15508,6 +15552,18 @@ Shared answers refer to the teacher at the indicated budget. Extra counts studen
 | 768 | 24 | Tie reversed clues | Original | 47 | 19 | 28 | 0 | 23 | 1 | 11 | 0 | 4 | 10 |
 | 768 | 24 | Tie reversed clues | Partial | 41 | 15 | 26 | 3 | 19 | 0 | 7 | 0 | 6 | 9 |
 | 768 | 24 | Tie reversed clues | Reordered | 39 | 10 | 29 | 2 | 17 | 1 | 5 | 0 | 3 | 5 |
+| 24 | 24 | Subtract three gate | Original | 19 | 16 | 3 | 12 | 2 | 1 | 0 | 0 | 3 | 0 |
+| 24 | 24 | Subtract three gate | Partial | 20 | 17 | 3 | 9 | 1 | 0 | 0 | 0 | 7 | 0 |
+| 24 | 24 | Subtract three gate | Reordered | 19 | 10 | 9 | 8 | 0 | 0 | 0 | 0 | 7 | 0 |
+| 768 | 24 | Subtract three gate | Original | 47 | 28 | 19 | 0 | 23 | 7 | 11 | 1 | 6 | 3 |
+| 768 | 24 | Subtract three gate | Partial | 41 | 22 | 19 | 4 | 19 | 4 | 7 | 1 | 8 | 4 |
+| 768 | 24 | Subtract three gate | Reordered | 39 | 14 | 25 | 4 | 17 | 1 | 5 | 0 | 5 | 3 |
+| 24 | 24 | Add three gate | Original | 19 | 2 | 17 | 9 | 2 | 0 | 0 | 0 | 0 | 11 |
+| 24 | 24 | Add three gate | Partial | 20 | 1 | 19 | 13 | 1 | 0 | 0 | 0 | 0 | 9 |
+| 24 | 24 | Add three gate | Reordered | 19 | 2 | 17 | 9 | 0 | 0 | 0 | 0 | 2 | 3 |
+| 768 | 24 | Add three gate | Original | 47 | 11 | 36 | 0 | 23 | 0 | 11 | 0 | 0 | 14 |
+| 768 | 24 | Add three gate | Partial | 41 | 11 | 30 | 3 | 19 | 0 | 7 | 0 | 2 | 9 |
+| 768 | 24 | Add three gate | Reordered | 39 | 8 | 31 | 3 | 17 | 0 | 5 | 0 | 1 | 5 |
 | 24 | 24 | Intact | Original | 19 | 16 | 3 | 4 | 2 | 0 | 0 | 0 | 5 | 2 |
 | 24 | 24 | Intact | Partial | 20 | 14 | 6 | 4 | 1 | 0 | 0 | 0 | 6 | 2 |
 | 24 | 24 | Intact | Reordered | 19 | 11 | 8 | 2 | 0 | 0 | 0 | 0 | 8 | 0 |
@@ -15553,6 +15609,34 @@ For the pairs solved only at 24 tokens, how did the answer fail at 768? The cate
 | Structure | Refit | 11 | 0 | 3 | 1 | 0 | 4 | 3 |
 | Rewrites | Starting | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Rewrites | Refit | 9 | 2 | 2 | 2 | 1 | 2 | 0 |
+
+### Does subtracting the second instruction repair the clue response?
+
+The [signed gate test](ACTIVATIONS.md#can-a-signed-gate-remove-the-interference-under-three-true-statements) changes only 24 gate rows. Each file contains 2,692,905,984 parameters in 1,572,387,744 bytes. Gate reports the mean signed input to the paired activation channels. Drop measures how much replacing the clues with their opposite lowers the original winner’s margin. Both positive counts puzzles with positive mean drops under each instruction. Perfect requires the correct preference on all eight prompts before any swaps.
+
+| Panel | Model | Gate one | Gate three | Drop one | Drop three | Both positive /12 | Perfect /12 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Development | Refit both factors | +0.867 | +0.217 | +15.594 | -3.962 | 0 | 1 |
+| Development | Subtract three gate | +0.684 | -0.617 | +11.582 | +9.842 | 12 | 1 |
+| Development | Add three gate | +0.999 | +1.000 | +17.369 | -16.929 | 0 | 0 |
+| Replication | Refit both factors | +0.847 | +0.182 | +14.554 | -3.168 | 0 | 2 |
+| Replication | Subtract three gate | +0.646 | -0.687 | +10.438 | +11.080 | 12 | 1 |
+| Replication | Add three gate | +0.989 | +0.991 | +16.639 | -16.770 | 0 | 0 |
+
+The [matched comparison](ACTIVATIONS.md#do-repaired-clue-effects-identify-the-decisions-that-survive) uses 48 pairs per panel from the first two wordings. The 120B teacher must solve both questions with 768 tokens. Sensitive requires reversing the clues to reduce the correct margin more than the absolute change under an equivalent rewrite, for each instruction. Preferred requires two correct first-token preferences against the opposite answer. Both requires both diagnostics.
+
+Kept counts teacher pairs with both complete answers generated correctly. The next three columns count kept pairs meeting each diagnostic. Gains and losses compare the edited file with the original refit at the same budget. Diagnostics always use the direct prompt, including when judging whether the effect survives longer generation.
+
+| Panel | Tokens | File | Teacher | Sensitive | Preferred | Both | Kept | Sensitive kept | Preferred kept | Both kept | Gains | Sensitive gains | Losses | Sensitive losses |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Development | 24 | Refit both factors | 45 | 1 | 25 | 0 | 9 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
+| Development | 24 | Subtract three gate | 45 | 44 | 23 | 23 | 8 | 8 | 8 | 8 | 2 | 2 | 3 | 3 |
+| Development | 24 | Add three gate | 45 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
+| Development | 768 | Refit both factors | 45 | 1 | 25 | 0 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Replication | 24 | Refit both factors | 42 | 3 | 21 | 2 | 10 | 2 | 9 | 2 | 0 | 0 | 0 | 0 |
+| Replication | 24 | Subtract three gate | 42 | 40 | 25 | 24 | 11 | 11 | 11 | 11 | 5 | 5 | 4 | 4 |
+| Replication | 24 | Add three gate | 42 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 |
+| Replication | 768 | Refit both factors | 42 | 3 | 21 | 2 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 
 ### Which stage of generation changed the decision?
 
@@ -17348,6 +17432,7 @@ For completed evaluations at 768 tokens, compare only the pairs where the 120B t
 | Panel | File | Teacher | Before | After | Gained | Lower | Aligned | Lost | Lower | Aligned |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Fresh | Agreed scales 2.69B | 48 | 22 | 20 | 2 | 2 | 1 | 4 | 1 | 2 |
+| Fresh | Agreed scales 2.39B | 48 | 6 | 6 | 2 | 0 | 1 | 2 | 1 | 2 |
 
 ### Did complete teacher replies identify which layers to narrow?
 
@@ -17899,6 +17984,7 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Fresh | Preserve scales 2.69B | 23 | 22 | 26 | 2 | 2 | 61,175 | 175.9 | 3,407.9 |
 | Fresh | Preserve scales 2.39B | 6 | 6 | 42 | 0 | 0 | 63,516 | 203.5 | 3,251.2 |
 | Fresh | Agreed scales 2.69B | 22 | 20 | 28 | 2 | 2 | 60,547 | 172.9 | 3,407.9 |
+| Fresh | Agreed scales 2.39B | 6 | 6 | 42 | 0 | 0 | 63,543 | 190.5 | 3,251.2 |
 | Fresh | Uniform individual | 5 | 5 | 43 | 1 | 1 | 61,165 | 203.4 | 3,251.2 |
 | Fresh | Uniform joint | 13 | 12 | 36 | 1 | 1 | 71,124 | 171.4 | 3,251.2 |
 | Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
@@ -17930,6 +18016,7 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Preserve scales 2.69B | Intact 3.22B | 30 | 22 | 21 | 1 | 9 | -8 | -13 to -3 |
 | Fresh | Preserve scales 2.39B | Intact 3.22B | 30 | 6 | 6 | 0 | 24 | -24 | -29 to -19 |
 | Fresh | Agreed scales 2.69B | Intact 3.22B | 30 | 20 | 19 | 1 | 11 | -10 | -15 to -4 |
+| Fresh | Agreed scales 2.39B | Intact 3.22B | 30 | 6 | 6 | 0 | 24 | -24 | -29 to -19 |
 | Fresh | Uniform individual | Unfitted 2.69B | 21 | 5 | 4 | 1 | 17 | -16 | -21 to -10 |
 | Fresh | Uniform joint | Unfitted 2.69B | 21 | 12 | 11 | 1 | 10 | -9 | -14 to -4 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 21 | 21 | 15 | 6 | 6 | 0 | -6 to +6 |
@@ -17950,7 +18037,9 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Uniform joint | Preserve scales 2.69B | 22 | 12 | 10 | 2 | 12 | -10 | -16 to -4 |
 | Fresh | Agreed scales 2.69B | Preserve scales 2.69B | 22 | 20 | 18 | 2 | 4 | -2 | -6 to +3 |
 | Fresh | Uniform joint | Preserve scales 2.39B | 6 | 12 | 6 | 6 | 0 | 6 | +3 to +10 |
+| Fresh | Agreed scales 2.39B | Preserve scales 2.39B | 6 | 6 | 4 | 2 | 2 | 0 | -4 to +4 |
 | Fresh | Uniform joint | Agreed scales 2.69B | 20 | 12 | 9 | 3 | 11 | -8 | -14 to -1 |
+| Fresh | Uniform joint | Agreed scales 2.39B | 6 | 12 | 5 | 7 | 1 | 6 | +1 to +11 |
 | Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
 | Fresh | Paired 2.39B | Uniform individual | 5 | 9 | 4 | 5 | 1 | 4 | +0 to +8 |
 | Fresh | Decision 2.39B | Uniform individual | 5 | 7 | 3 | 4 | 2 | 2 | -2 to +6 |
@@ -17979,6 +18068,8 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
 | Fresh | Agreed scales 2.69B | Preserve scales 2.69B | 4 | 8 | 8 | 4 | 6 |
 | Fresh | Agreed scales 2.69B | Intact 3.22B | 11 | 22 | 22 | 8 | 15 |
+| Fresh | Agreed scales 2.39B | Preserve scales 2.39B | 2 | 4 | 4 | 1 | 0 |
+| Fresh | Agreed scales 2.39B | Intact 3.22B | 24 | 48 | 48 | 10 | 30 |
 | Fresh | Preserve scales 2.69B | Unfitted 2.69B | 3 | 6 | 6 | 3 | 6 |
 | Fresh | Preserve scales 2.69B | Intact 3.22B | 9 | 18 | 18 | 7 | 13 |
 | Fresh | Preserve scales 2.39B | Uniform individual | 2 | 4 | 4 | 2 | 2 |
@@ -18037,6 +18128,8 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
 | Fresh | Agreed scales 2.69B | Preserve scales 2.69B | 12 | 1 | 1 | 1 | 9 |
 | Fresh | Agreed scales 2.69B | Intact 3.22B | 12 | 1 | 1 | 10 | 0 |
+| Fresh | Agreed scales 2.39B | Preserve scales 2.39B | 12 | 0 | 0 | 0 | 12 |
+| Fresh | Agreed scales 2.39B | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
 | Fresh | Preserve scales 2.69B | Unfitted 2.69B | 12 | 0 | 2 | 0 | 10 |
 | Fresh | Preserve scales 2.69B | Intact 3.22B | 12 | 2 | 0 | 9 | 1 |
 | Fresh | Preserve scales 2.39B | Uniform individual | 12 | 0 | 0 | 1 | 11 |
@@ -18139,6 +18232,8 @@ From No first to Wins, each game counts once. No second means the model complete
 | Fresh | Preserve scales 2.39B | 2 | 6 | 3 | 3 | 1 | 0 | 5 | 0 | 0 | 1 | 0 | 0 |
 | Fresh | Agreed scales 2.69B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 2 | 1 |
 | Fresh | Agreed scales 2.69B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 2 | 1 |
+| Fresh | Agreed scales 2.39B | 1 | 6 | 4 | 1 | 0 | 0 | 1 | 0 | 0 | 3 | 2 | 0 |
+| Fresh | Agreed scales 2.39B | 2 | 6 | 4 | 3 | 0 | 0 | 4 | 0 | 0 | 2 | 0 | 0 |
 | Fresh | Uniform individual | 1 | 6 | 4 | 3 | 1 | 0 | 3 | 0 | 0 | 1 | 1 | 1 |
 | Fresh | Uniform individual | 2 | 6 | 3 | 2 | 1 | 0 | 3 | 0 | 0 | 1 | 2 | 0 |
 | Fresh | Uniform joint | 1 | 6 | 3 | 3 | 2 | 0 | 4 | 0 | 0 | 1 | 0 | 1 |
@@ -18187,6 +18282,7 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Preserve scales 2.69B | 16 | 0 | 15 | 6.00 | 10 | 9 | 12 | 9 | 1 | 2 | 0 | 3 |
 | Fresh | Preserve scales 2.39B | 16 | 0 | 14 | 6.00 | 10 | 9 | 12 | 6 | 1 | 1 | 0 | 0 |
 | Fresh | Agreed scales 2.69B | 16 | 1 | 15 | 6.00 | 10 | 10 | 12 | 7 | 1 | 1 | 0 | 2 |
+| Fresh | Agreed scales 2.39B | 16 | 0 | 16 | 6.00 | 10 | 10 | 12 | 10 | 1 | 2 | 0 | 2 |
 | Fresh | Uniform individual | 16 | 0 | 14 | 6.00 | 10 | 10 | 12 | 5 | 3 | 1 | 1 | 0 |
 | Fresh | Uniform joint | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 2 | 0 | 1 | 0 | 0 |
 | Fresh | Uniform scrambled | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 0 | 1 | 0 | 0 | 0 |
@@ -18361,6 +18457,13 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Agreed scales 2.69B | logic | 8 | 0 | 8 |
 | Fresh | Agreed scales 2.69B | riddle | 8 | 0 | 8 |
 | Fresh | Agreed scales 2.69B | rule | 1 | 1 | 0 |
+| Fresh | Agreed scales 2.39B | balance | 7 | 1 | 6 |
+| Fresh | Agreed scales 2.39B | order | 8 | 0 | 8 |
+| Fresh | Agreed scales 2.39B | grid | 8 | 5 | 3 |
+| Fresh | Agreed scales 2.39B | evidence | 8 | 0 | 8 |
+| Fresh | Agreed scales 2.39B | logic | 8 | 0 | 8 |
+| Fresh | Agreed scales 2.39B | riddle | 8 | 0 | 8 |
+| Fresh | Agreed scales 2.39B | rule | 1 | 0 | 1 |
 | Fresh | Uniform individual | balance | 7 | 0 | 7 |
 | Fresh | Uniform individual | order | 8 | 0 | 8 |
 | Fresh | Uniform individual | grid | 8 | 4 | 4 |

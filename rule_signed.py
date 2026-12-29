@@ -237,6 +237,8 @@ def diagnostics(v):
 def report():
     if not DONE.exists():
         return []
+    import signed_transfer
+
     cfg, data = verified()
     ref = swaps.checked()[f.BOTH]
     rows = []
@@ -262,6 +264,7 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        *signed_transfer.matched(data, ref),
     ]
 
 
