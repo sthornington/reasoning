@@ -22066,6 +22066,22 @@ Kept and missed refer to the 120B teacher with the same token allowance per acti
 | 24 | card-either | Reading | 24 | 22 | 17 | 17 | 0 | 5 |
 | 24 | card-either | Reading pairs | 12 | 10 | 5 | 5 | 0 | 5 |
 | 24 | card-either | Correct allowing extra | 120 | 0 | 73 | 0 | 73 | 0 |
+| 768 | teacher | Searches | 120 | 119 | 119 | 119 | 0 | 0 |
+| 768 | teacher | Opening | 120 | 120 | 120 | 120 | 0 | 0 |
+| 768 | teacher | No sources | 24 | 24 | 24 | 24 | 0 | 0 |
+| 768 | teacher | Enough after registry | 24 | 23 | 23 | 23 | 0 | 0 |
+| 768 | teacher | Search pairs | 60 | 59 | 59 | 59 | 0 | 0 |
+| 768 | teacher | Reading | 24 | 23 | 23 | 23 | 0 | 0 |
+| 768 | teacher | Reading pairs | 12 | 11 | 11 | 11 | 0 | 0 |
+| 768 | teacher | Correct allowing extra | 120 | 120 | 120 | 120 | 0 | 0 |
+| 768 | during | Searches | 120 | 0 | 119 | 0 | 119 | 0 |
+| 768 | during | Opening | 120 | 0 | 120 | 0 | 120 | 0 |
+| 768 | during | No sources | 24 | 0 | 24 | 0 | 24 | 0 |
+| 768 | during | Enough after registry | 24 | 0 | 23 | 0 | 23 | 0 |
+| 768 | during | Search pairs | 60 | 0 | 59 | 0 | 59 | 0 |
+| 768 | during | Reading | 24 | 14 | 23 | 13 | 10 | 1 |
+| 768 | during | Reading pairs | 12 | 4 | 11 | 3 | 8 | 1 |
+| 768 | during | Correct allowing extra | 120 | 0 | 120 | 0 | 120 | 0 |
 
 The first action on each of the 120 searches distinguishes a wrong lookup from an immediate answer. Registry and Archive include calls with the wrong key. Immediate answers omit a required lookup.
 
@@ -22078,6 +22094,52 @@ The first action on each of the 120 searches distinguishes a wrong lookup from a
 | 24 | keep-turns | 0 | 0 | 120 | 0 | 0 |
 | 24 | keep-permuted | 0 | 0 | 120 | 0 | 0 |
 | 24 | card-either | 0 | 0 | 120 | 0 | 0 |
+| 768 | teacher | 72 | 48 | 0 | 0 | 0 |
+| 768 | during | 0 | 0 | 0 | 0 | 120 |
+
+Each row partitions the cases by their first departure from the required sequence. Early submits an answer too soon. Tool chooses the other source. Key requests a wrong record from the right source. Extra attempts a lookup after sufficient evidence. Citation and Verdict refer to errors in the supporting numbers and the decision respectively. Both means both kinds of error. A later correction cannot change the first departure.
+
+| Tokens | File | Task | Solved | Early | Tool | Key | Extra | Cutoff | Invalid | Citation | Verdict | Both |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | teacher | Searches | 35 | 0 | 45 | 0 | 19 | 0 | 9 | 0 | 12 | 0 |
+| 24 | teacher | Reading | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
+| 24 | during | Searches | 33 | 46 | 19 | 0 | 5 | 0 | 9 | 0 | 8 | 0 |
+| 24 | during | Reading | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | shield | Searches | 0 | 120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | shield | Reading | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 24 | card-needed | Searches | 0 | 120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | card-needed | Reading | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 24 | keep-turns | Searches | 0 | 120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | keep-turns | Reading | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 24 | keep-permuted | Searches | 0 | 120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | keep-permuted | Reading | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 24 | card-either | Searches | 0 | 120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | card-either | Reading | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 768 | teacher | Searches | 119 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 768 | teacher | Reading | 23 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 768 | during | Searches | 0 | 0 | 0 | 0 | 0 | 120 | 0 | 0 | 0 | 0 |
+| 768 | during | Reading | 14 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
+
+The same cases are scored at 24 and 768 tokens per action. The longer setting enables teacher thinking. It also adds the student’s reasoning guidance and opens its work field. This comparison cannot isolate the effect of extra tokens alone.
+
+| File | Task | Cases | Both | Short only | Long only | Neither |
+|---|---|---:|---:|---:|---:|---:|
+| teacher | Searches | 120 | 35 | 0 | 84 | 1 |
+| teacher | Opening | 120 | 71 | 0 | 49 | 0 |
+| teacher | No sources | 24 | 17 | 0 | 7 | 0 |
+| teacher | Enough after registry | 24 | 0 | 0 | 23 | 1 |
+| teacher | Search pairs | 60 | 11 | 0 | 48 | 1 |
+| teacher | Reading | 24 | 16 | 1 | 7 | 0 |
+| teacher | Reading pairs | 12 | 4 | 1 | 7 | 0 |
+| teacher | Correct allowing extra | 120 | 73 | 0 | 47 | 0 |
+| during | Searches | 120 | 0 | 33 | 0 | 87 |
+| during | Opening | 120 | 0 | 46 | 0 | 74 |
+| during | No sources | 24 | 0 | 24 | 0 | 0 |
+| during | Enough after registry | 24 | 0 | 6 | 0 | 18 |
+| during | Search pairs | 60 | 0 | 12 | 0 | 48 |
+| during | Reading | 24 | 14 | 10 | 0 | 0 |
+| during | Reading pairs | 12 | 4 | 8 | 0 | 0 |
+| during | Correct allowing extra | 120 | 0 | 47 | 0 | 73 |
 
 The next table follows the same decisions between two fixed files. Better, worse and tied count the six pairs of stations sharing a threshold and distractor observations. Teacher gains and losses count only cases the teacher solved.
 
@@ -22167,6 +22229,38 @@ Seconds include prompt preparation inside the generation call and exclude model 
 | 24 | keep-turns | 144 | 1584 | 0 | 4.68 | 3,437.12 |
 | 24 | keep-permuted | 144 | 1584 | 0 | 4.64 | 3,437.12 |
 | 24 | card-either | 144 | 1584 | 0 | 4.70 | 3,437.12 |
+| 768 | teacher | 314 | 54406 | 0 | 575.00 | — |
+| 768 | during | 144 | 105142 | 130 | 204.08 | 3,691.20 |
+
+### Does extra guidance change when the model searches?
+
+The [instruction control](ACTIVATIONS.md#is-it-the-instruction-or-the-opportunity-to-work-that-changes-station-searches) changes the same files on the same station records. Direct and Guided both allow 24 tokens with the work field closed. Unguided and Deliberating both allow 768 with the field open. Only Guided and Deliberating include the extra student guidance. Kept and missed compare the second setting with the 120B teacher at its token limit.
+
+| File | From | To | Task | Before | After | Gained | Lost | Kept | Missed |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| during | direct | guided | Searches | 33 | 34 | 6 | 5 | 23 | 12 |
+| during | direct | guided | Opening | 46 | 56 | 10 | 0 | 55 | 16 |
+| during | direct | guided | Search pairs | 12 | 14 | 2 | 0 | 6 | 5 |
+| during | direct | guided | Reading | 24 | 24 | 0 | 0 | 17 | 0 |
+| during | direct | guided | Reading pairs | 12 | 12 | 0 | 0 | 5 | 0 |
+| during | direct | guided | Correct allowing extra | 47 | 74 | 30 | 3 | 46 | 27 |
+| during | guided | deliberating | Searches | 34 | 0 | 0 | 34 | 0 | 119 |
+| during | guided | deliberating | Opening | 56 | 0 | 0 | 56 | 0 | 120 |
+| during | guided | deliberating | Search pairs | 14 | 0 | 0 | 14 | 0 | 59 |
+| during | guided | deliberating | Reading | 24 | 14 | 0 | 10 | 13 | 10 |
+| during | guided | deliberating | Reading pairs | 12 | 4 | 0 | 8 | 3 | 8 |
+| during | guided | deliberating | Correct allowing extra | 74 | 0 | 0 | 74 | 0 | 120 |
+
+This is the same first-error decomposition as above. Counts include 120 searches and 24 reading controls per setting.
+
+| File | Setting | Task | Solved | Early | Tool | Key | Extra | Cutoff | Invalid | Citation | Verdict | Both |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| during | guided | Searches | 34 | 17 | 26 | 0 | 22 | 0 | 21 | 0 | 0 | 0 |
+| during | guided | Reading | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| File | Setting | Actions | Tokens | Seconds | MiB |
+|---|---|---:|---:|---:|---:|
+| during | guided | 300 | 2717 | 14.41 | 3,691.20 |
 
 ### Which parts of the calculation and game survived?
 
@@ -22329,6 +22423,28 @@ Each file now acts at all positions on the twelve check families. Own uses gradi
 | shield | prefix-own | 1152 | 132 | 0.266529 | -0.084058 | 1 | 11 | 0 |
 | shield | prefix-source | 1152 | 104 | 0.293103 | -0.110631 | 0 | 12 | 0 |
 | shield | prefix-permuted | 1152 | 113 | 0.182265 | +0.000207 | 6 | 6 | 0 |
+
+### Did a smaller weight change help on the same arithmetic histories?
+
+The [strength comparison](ACTIVATIONS.md#did-the-four-layer-step-overshoot) changes only the second input factor at layers 20, 21, 22 and 24. Min and Max are the smallest and largest effective changes in Frobenius norm after saving. Error is the largest rounding error relative to the target change. The shared base uses 1,572,387,744 bytes.
+
+| File | Fraction | Min | Max | Error | Adapter bytes |
+|---|---:|---:|---:|---:|---:|
+| eighth-own | +0.125 | 0.124998 | 0.125001 | 0.397% | 30,674,624 |
+| eighth-reverse | -0.125 | 0.124999 | 0.125002 | 0.397% | 30,674,624 |
+| eighth-permuted | +0.125 | 0.124999 | 0.125003 | 0.397% | 30,674,624 |
+| eighth-source | +0.125 | 0.124998 | 0.125002 | 0.397% | 30,674,624 |
+| quarter-own | +0.250 | 0.249991 | 0.250000 | 0.207% | 30,674,624 |
+| half-own | +0.500 | 0.499992 | 0.500006 | 0.119% | 30,674,624 |
+
+The CPU runtime evaluates one question per arithmetic family, rotating through the four variants. Each model predicts at 24 positions on the same supplied history from Shield. Disagree counts different leading tokens from During. KL is mean divergence from During in nats per token. Gain is the reduction from Shield. Better, worse and tied count families. The question subset and inference engine differ from the earlier full panel. This is a follow-up on the same families. Independent problem solving is evaluated separately.
+
+| Split | File | Positions | Disagree | KL | Gain | Better | Worse | Tied |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Selection | shield | 96 | 11 | 0.150432 | +0.000000 | 0 | 0 | 4 |
+| Selection | prefix-own | 96 | 12 | 0.386989 | -0.236557 | 0 | 4 | 0 |
+| Check | shield | 288 | 26 | 0.189293 | +0.000000 | 0 | 0 | 12 |
+| Check | prefix-own | 288 | 29 | 0.276776 | -0.087484 | 0 | 12 | 0 |
 
 ### What changes the opening tool request?
 

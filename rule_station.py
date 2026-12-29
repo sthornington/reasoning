@@ -180,6 +180,15 @@ def score(data, mode, book):
     return groups
 
 
+def validate_buffers(buf):
+    if (
+        set(buf) != {"KV", "compute", "model", "adapter"}
+        or any(not 0 < v < 1e5 for v in buf.values())
+        or not math.isfinite(sum(buf.values()))
+    ):
+        raise ValueError("Missing runtime costs")
+
+
 def checked(arm, mode, file=None):
     doc = read(file or marker(arm, mode))
     cfg = config(arm, mode)
@@ -187,13 +196,7 @@ def checked(arm, mode, file=None):
     if cfg != doc["config"] or digest(data) != doc["digest"]:
         raise ValueError("Changed deployment or evidence")
     if arm != TEACHER:
-        buf = data["buffers"]
-        if (
-            set(buf) != {"KV", "compute", "model", "adapter"}
-            or any(not 0 < v < 1e5 for v in buf.values())
-            or not math.isfinite(sum(buf.values()))
-        ):
-            raise ValueError("Missing runtime costs")
+        validate_buffers(data["buffers"])
     return score(data, mode, d.load()), data
 
 

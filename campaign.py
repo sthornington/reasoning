@@ -50,6 +50,7 @@ def sequence_jobs():
     import rule_sequence_games as play
     import rule_sequence_transfer as transfer
     import rule_station
+    import rule_station_cue
     import rule_transfer_stop
     import rule_transfer_work
     from skills_probe import digest
@@ -142,12 +143,17 @@ def sequence_jobs():
             yield from rule_station.jobs("direct")
             yield from rule_balance_exchange.jobs()
             yield rule_anchor_trial.prefix.job()
-            yield from rule_station.jobs("deliberating")
+            yield rule_anchor_trial.stride.job()
+            for arm in rule_station.roles("deliberating"):
+                yield rule_station.job(arm, "deliberating")
+                if arm in rule_station_cue.ROLES[rule_station_cue.ADDED]:
+                    yield rule_station_cue.job(arm, rule_station_cue.ADDED)
             yield rule_anchor_trial.product.job()
             yield from rule_product_digits.jobs()
             for study, reset in (
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
                 (rule_anchor_trial.product, rule_anchor_trial.PRODUCT_RESET),
+                (rule_anchor_trial.stride, rule_anchor_trial.STRIDE_RESET),
             ):
                 for arm in (*study.ARMS, reset):
                     for panel in rule_anchor_trial.live.PANELS:
@@ -155,16 +161,23 @@ def sequence_jobs():
             for arm in (
                 *rule_anchor_trial.prefix.ARMS,
                 *rule_anchor_trial.product.ARMS,
+                *rule_anchor_trial.stride.ARMS,
             ):
                 yield rule_anchor_trial.job(arm, "fresh")
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     yield rule_anchor_trial.job(keep.PARENT, "locked")
-    for method in (*rule_anchor_trial.prefix.ARMS, *rule_anchor_trial.product.ARMS):
+    for method in (
+        *rule_anchor_trial.prefix.ARMS,
+        *rule_anchor_trial.product.ARMS,
+        *rule_anchor_trial.stride.ARMS,
+    ):
         yield rule_anchor_trial.job(method, "locked")
     for method in keep.ARMS:
         for panel in ("fresh", "locked"):
             yield rule_anchor_trial.job(method, panel)
+    for arm in rule_station_cue.ROLES[rule_station_cue.REMOVED]:
+        yield rule_station_cue.job(arm, rule_station_cue.REMOVED)
     yield from staged
     yield from rule_recover_holdout.trials(rule_recover_holdout.STAGED)
     for method in rule_anchor_trial.card.ARMS:

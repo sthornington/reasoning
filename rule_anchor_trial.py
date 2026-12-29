@@ -15,6 +15,7 @@ import rule_product_files as product
 import rule_rank_sort as rank
 import rule_recover_holdout as holdout
 import rule_recover_trial as prior
+import rule_stride as stride
 from binding_portable import checksum
 from inquiry import write
 from skills_probe import digest
@@ -30,8 +31,16 @@ CARD_RESET = "card-restored"
 KEEP_RESET = "turns-restored"
 PREFIX_RESET = "prefix-restored"
 PRODUCT_RESET = "product-restored"
-NARROW_RESETS = (NARROW_RESET, CARD_RESET, KEEP_RESET, PREFIX_RESET, PRODUCT_RESET)
-WIDTH_STUDIES = (narrow, card, keep, prefix, product)
+STRIDE_RESET = "stride-restored"
+NARROW_RESETS = (
+    NARROW_RESET,
+    CARD_RESET,
+    KEEP_RESET,
+    PREFIX_RESET,
+    PRODUCT_RESET,
+    STRIDE_RESET,
+)
+WIDTH_STUDIES = (narrow, card, keep, prefix, product, stride)
 TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
 PANELS = (*prior.PANELS, "locked")
@@ -56,6 +65,8 @@ def family(arm):
         return prefix, PREFIX_RESET
     if arm in (*product.ARMS, PRODUCT_RESET):
         return product, PRODUCT_RESET
+    if arm in (*stride.ARMS, STRIDE_RESET):
+        return stride, STRIDE_RESET
     if arm in (*turn.ARMS, TURN_RESET):
         return turn, TURN_RESET
     raise ValueError("Unknown edit")

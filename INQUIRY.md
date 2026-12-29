@@ -2,6 +2,8 @@
 
 With 768 tokens per action, the protected student solved 52 of 192 offline searches, up from three before training. The 120B teacher solved 188. Keeping the longer instructions and requiring an immediate action raised the student's score to 97, but cost it four supplied-evidence readings overall.
 
+On the [weather-station searches](INQUIRY.md#what-changed-when-the-teacher-had-time-to-think), the 120B teacher solved 119 of 120 with room to think. The full student used all 768 tokens on every search without completing its first call. Keeping the student guidance and requiring an immediate action recovered 34 searches. Only 14 of 60 pairs passed in both directions, compared with 59 for the deliberating teacher.
+
 The 1.60 GB student got nine of 48 new arithmetic problems right. Giving it the full student's work raised that to 47, but every correct total already appeared in the supplied text. With [equal-length excerpts missing the answer](INQUIRY.md#could-shield-use-durings-work-without-seeing-the-answer), the smaller model solved eight of 26 with the full student's work and zero with its own. The [first weight edit](INQUIRY.md#did-the-weight-edit-reproduce-the-activation-effect) increased prediction errors.
 
 On [new weather records](INQUIRY.md#did-the-card-edit-transfer-beyond-exhibit-records) at 24 tokens per action, the 1.60 GB student answered immediately on every search. It made zero of 120 required first calls, yet read 23 of 24 complete records correctly. All four edits failed to restore search on this task. The [games and arithmetic breakdown](INQUIRY.md#which-parts-of-the-games-and-arithmetic-survived) shows where the small model still chose the right action or responded to a changed number.
@@ -7742,6 +7744,10 @@ The [saved adapters](reports/cognition.md#did-the-new-weights-follow-the-full-st
 
 The update learned on Shield's work increased divergence in eleven of the twelve families. Learning on During's work reduced leading-token disagreements and increased divergence in all twelve. These measures can disagree when probability changes across many alternatives. Neither result demonstrates preserved reasoning. We score independent answers, games and tool use separately.
 
+The [smaller-step comparison](ACTIVATIONS.md#did-the-four-layer-step-overshoot) keeps these four layers and tries fractions of the previous weight change. A [CPU replay](reports/cognition.md#did-a-smaller-weight-change-help-on-the-same-arithmetic-histories) evaluates the exported files in a separate engine. We fixed the one-eighth step for independent answers and tool trials before examining the replay.
+
+The independent CPU replay found an earlier warning sign. With all four changes active at every position, the original unit step increased mean divergence from 0.1504 to 0.3870 nats on the four sampled selection questions. Every one got worse. On the twelve sampled check questions divergence increased from 0.1893 to 0.2768, again with all twelve worse. The temporary layer tests measured one change at selected positions. This check combines four changes at every position in the exported file. The sample and engine also differ. We cannot assign the difference to just one of those factors. Screening the combined export on selection questions could have rejected this version before examining the check questions.
+
 ### Why did an irrelevant measurement help?
 
 A local database card identifies which month to look up. When both the card and the measurement were missing, Free, Shield and Shuffle all went straight to the web on all 48 searches. Giving Shield a measurement from the wrong month restored 45 correct database requests and 27 complete searches. The question, other cards and required actions stayed fixed. With the correct card already present, adding an irrelevant measurement instead reduced correct first requests from 22 to eight out of 24.
@@ -7816,6 +7822,22 @@ At the short limit the smaller models never called either tool. Every one of the
 | Always favor the registry | 0 | 0 | 0 | 22 |
 
 The teacher and During differed on 28 searches despite a gap of just two in their totals. During lost 15 of the teacher's successes and gained 13. Allowing extra calls raised the teacher to 73 and During to 47. The teacher solved zero of 24 searches requiring only the registry under the strict rule. These limits can distort comparisons. The [matched longer run](reports/cognition.md#did-the-edit-transfer-to-weather-station-records) gives both sides up to 768 tokens per action.
+
+### What changed when the teacher had time to think?
+
+At 768 tokens per action with thinking enabled, the 120B teacher chose all 120 first lookups correctly. It kept all 35 of its earlier strict search successes and added 84. In the one remaining case it asked for a measurement it already had, then gave the correct answer with both supporting numbers. It passed both directions in 59 of 60 search pairs. Given all evidence up front, it solved 23 of 24 readings. The single failure also involved an unnecessary lookup.
+
+During, the full trained student, used all 768 tokens without completing an action on each of the 120 searches and ten readings. It solved the other 14 readings. Its failure occurred before we could test what it would do with a tool result. The longer setting both opens a work field and adds model-specific reasoning guidance. We therefore replayed the short condition with exactly that extra guidance.
+
+| Student setting | Right first call /120 | Strict searches /120 | Correct with extra calls allowed /120 | Both directions /60 | Reading /24 |
+|---|---:|---:|---:|---:|---:|
+| Immediate | 46 | 33 | 47 | 12 | 24 |
+| Immediate with guidance | 56 | 34 | 74 | 14 | 24 |
+| Work allowed with guidance | 0 | 0 | 0 | 0 | 14 |
+
+At the same 24-token limit, guidance gained ten correct openings without losing any. Six new strict searches passed and five previous successes failed. All 40 extra successes under the relaxed rule followed the same sequence. The student looked up the registry and then the archive. In 20 it could have skipped the registry and in 20 it could have skipped the archive. Some of the improvement came from doing both lookups routinely, which can waste calls and fail when a redundant source conflicts with supplied evidence.
+
+The 34 guided successes include 23 of the short teacher’s 35 and 34 of the deliberating teacher’s 119. Comparing the totals 34 and 35 hides 12 of the short teacher’s successful decisions that the student lost. [Paired results and first errors](reports/cognition.md#did-the-edit-transfer-to-weather-station-records) keep the budgets separate. The [instruction controls](reports/cognition.md#does-extra-guidance-change-when-the-model-searches) vary the guidance without changing the weights or the supplied records.
 
 ### Do the search gains survive deliberation?
 

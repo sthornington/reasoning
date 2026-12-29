@@ -338,7 +338,7 @@ def behavior(study=anchor, reset=trial.RESET):
                     controls.append("toward")
             if study == trial.keep:
                 controls.append(study.SHIELD)
-            if study in (trial.card, trial.keep, trial.prefix):
+            if study in (trial.card, trial.keep, trial.prefix, trial.stride):
                 controls.append(study.PARENT)
                 if method == study.ARMS[0]:
                     controls.extend(k for k in done if k != method)
@@ -400,6 +400,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.route: "### Did the restored updates recover whole decisions?",
         trial.narrow: "### Which teacher decisions survive the narrower deployment?",
         trial.product: "### Did restoring physical weights recover independent decisions?",
+        trial.stride: "### Do eighth-strength edits preserve independent decisions?",
         trial.prefix: "### Did prefix distillation improve independent reasoning and tools?",
         trial.keep: "### Did protection recover lost searches after reloading?",
         trial.card: "### Does card-dependent editing restore complete searches?",
@@ -607,6 +608,7 @@ def intact():
     import rule_product_copy_report
     import rule_stage_report
     import rule_station_report
+    import rule_stride_report
 
     return (
         study()
@@ -628,6 +630,8 @@ def intact():
         + rule_exchange_report.report()
         + rule_prefix_report.report()
         + behavior(trial.prefix, trial.PREFIX_RESET)
+        + rule_stride_report.report()
+        + behavior(trial.stride, trial.STRIDE_RESET)
         + rule_product_copy_report.report()
         + behavior(trial.product, trial.PRODUCT_RESET)
         + rule_narrow_report.outcomes()
