@@ -20828,6 +20828,54 @@ Loss averages nats per token within each response and then averages over example
 | check | response | logic | 6 | 6 | 0 | 0.2256 |
 | check | response | riddle | 6 | 6 | 0 | 0.1712 |
 
+### How much of the protected model fits in the smaller file?
+
+The [two-pass repair](ACTIVATIONS.md#can-protection-survive-a-real-reduction-to-269b) starts from the same physical 6,144-channel cut in each layer. Bare removes the channels. Slice copies only the surviving columns of During. Core fits the narrow model to During on native calculations. Free, Shield and Shuffle add a second correction on tools and puzzles with unrestricted, protected and permuted input directions respectively. Each total includes the exported adapter.
+
+Error averages the ratio of residual mismatch after and before the last fitted correction at each layer on that pass's inputs. Leakage is the maximum fraction of the rounded second input factor's norm in Core's measured activation space. These ratios do not measure independent problem solving.
+
+| File | Stored parameters | Bytes | Error | Leakage |
+|---|---:|---:|---:|---:|
+| bare | 2,692,905,984 | 1,572,387,744 | — | — |
+| slice | 2,693,495,808 | 1,573,569,792 | — | — |
+| core | 2,700,573,696 | 1,587,726,944 | 0.91222 | — |
+| free | 2,708,241,408 | 1,603,062,368 | 0.90471 | 0.89821 |
+| shield | 2,708,241,408 | 1,603,062,368 | 0.90927 | 0.00013 |
+| shuffle | 2,708,241,408 | 1,603,062,368 | 0.90675 | 0.79758 |
+
+Changes count disagreements in leading predictions given the same correct token prefixes. Loss is in nats per response token. Check examples were excluded from the repair but the intermediate model During has seen the transfer lessons.
+
+| Split | Model | Positions | Changes from During | Changes from Core | Loss |
+|---|---|---:|---:|---:|---:|
+| native-fit | during | 2199 | 0 | 156 | 0.17428 |
+| native-fit | bare | 2199 | 326 | 248 | 0.50487 |
+| native-fit | slice | 2199 | 329 | 253 | 0.50475 |
+| native-fit | core | 2199 | 156 | 0 | 0.24339 |
+| native-fit | free | 2199 | 166 | 43 | 0.22335 |
+| native-fit | shield | 2199 | 157 | 3 | 0.24363 |
+| native-fit | shuffle | 2199 | 168 | 53 | 0.22319 |
+| native-check | during | 1904 | 0 | 207 | 0.20096 |
+| native-check | bare | 1904 | 330 | 223 | 0.59690 |
+| native-check | slice | 1904 | 328 | 222 | 0.59425 |
+| native-check | core | 1904 | 207 | 0 | 0.33289 |
+| native-check | free | 1904 | 213 | 57 | 0.31464 |
+| native-check | shield | 1904 | 198 | 11 | 0.33156 |
+| native-check | shuffle | 1904 | 213 | 58 | 0.31519 |
+| transfer-fit | during | 216 | 0 | 68 | 0.42595 |
+| transfer-fit | bare | 216 | 65 | 20 | 1.86057 |
+| transfer-fit | slice | 216 | 37 | 54 | 0.90406 |
+| transfer-fit | core | 216 | 68 | 0 | 1.93105 |
+| transfer-fit | free | 216 | 15 | 68 | 0.54332 |
+| transfer-fit | shield | 216 | 16 | 67 | 0.56534 |
+| transfer-fit | shuffle | 216 | 14 | 67 | 0.54973 |
+| transfer-check | during | 220 | 0 | 54 | 0.46031 |
+| transfer-check | bare | 220 | 59 | 26 | 1.84218 |
+| transfer-check | slice | 220 | 42 | 44 | 0.99761 |
+| transfer-check | core | 220 | 54 | 0 | 1.91022 |
+| transfer-check | free | 220 | 23 | 54 | 0.67043 |
+| transfer-check | shield | 220 | 22 | 55 | 0.68551 |
+| transfer-check | shuffle | 220 | 23 | 54 | 0.66521 |
+
 ### Which successes changed with each additional cut or repair?
 
 Low2 already removes blocks 8 and 19. Plus13 and Plus17 each add one removal, and Low4 adds both. Local4, Chain4 and Cross010 repair that same four-cut file. Open and Span compare the two ranking methods at the same size. Gains and losses use the first named file as the baseline. Kept and missed refer to the teacher’s successes. Teacher gains and losses count changes restricted to those successes. A pair requires both answers.
