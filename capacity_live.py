@@ -53,6 +53,10 @@ def config(k, task):
         import channel_amplitude
 
         info = channel_amplitude.checked()["files"][k]
+    elif k in m.TRANSFER:
+        import channel_transfer
+
+        info = channel_transfer.checked()["files"][k]
     elif k in m.FEEDBACK:
         import channel_feedback
 
@@ -275,6 +279,10 @@ def jobs(task, files=m.FILES):
             import channel_amplitude
 
             source = channel_amplitude.DONE
+        if k in m.TRANSFER:
+            import channel_transfer
+
+            source = channel_transfer.DONE
         if k in m.FEEDBACK:
             import channel_feedback
 

@@ -18,6 +18,7 @@ import channel_feedback as feedback
 import channel_joint as joint
 import channel_rounding
 import channel_source as source_input
+import channel_transfer as remap
 import channel_wide as wide
 import evidence_gain as eg
 import evidence_match_report
@@ -40,6 +41,15 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    **{
+        remap.key(layout, "aligned"): (
+            source,
+            remap.DONOR,
+            *(remap.key(layout, method) for method in remap.METHODS[1:]),
+            c.z.t.INTACT,
+        )
+        for layout, source in remap.TARGETS.items()
+    },
     returned.STOP: (trans.PARENT, trans.MATCH, returned.FLAT, returned.STAY),
     returned.FLAT: (trans.PARENT, trans.MATCH),
     returned.STAY: (trans.PARENT, trans.MATCH),
@@ -356,6 +366,54 @@ def source_skills(groups, kept):
             )
 
 
+def coordinate_diagnostics(questions, records):
+    """Separate matching the last step from tracking the preceding route."""
+    import re
+
+    from reasoning_guard_report import shaped
+
+    pairs = [q for q in questions if q.domain == "grid"]
+    rows = [r for r in records if r["domain"] == "grid"]
+    if not pairs or [q.uid for q in pairs] != [r["uid"] for r in rows]:
+        raise ValueError("Misaligned coordinate questions")
+    nonzero = valid = plus_one = correct = only_last = 0
+    for i in range(0, len(pairs), 2):
+        a, b = pairs[i : i + 2]
+        first, last = rows[i : i + 2]
+        stem, end = a.prompt.split("Finally go ")
+        other, second = b.prompt.split("Finally go ")
+        position = re.search(r"\(x,y\)=\((\d+),(\d+)\)", stem)
+        match = re.fullmatch(
+            r"(right|up) (\d+)\. What is the final ([xy]) coordinate\? Return an integer\.",
+            end,
+        )
+        if not match or not position:
+            raise ValueError("Changed coordinate template")
+        direction, step, axis = match.groups()
+        start = int(position[1 if axis == "x" else 2])
+        directions = {"right": 1, "left": -1} if axis == "x" else {"up": 1, "down": -1}
+        moves = re.findall(r"(left|right|up|down) (\d+)", stem)
+        delta = sum(directions.get(d, 0) * int(n) for d, n in moves)
+        if (
+            a.uid[:-1] != b.uid[:-1]
+            or stem != other
+            or not moves
+            or directions.get(direction) != 1
+            or second != end.replace(f" {step}.", f" {int(step) + 1}.", 1)
+            or int(a.answer) != start + delta + int(step)
+            or int(b.answer) != int(a.answer) + 1
+        ):
+            raise ValueError("Unexpected coordinate change")
+        nonzero += delta != 0
+        if all(r["done"] and shaped(q, r["pred"]) for q, r in ((a, first), (b, last))):
+            valid += 1
+            left, right = int(first["pred"]), int(last["pred"])
+            plus_one += right == left + 1
+            only_last += delta != 0 and left == start + int(step) and right == left + 1
+        correct += first["correct"] and last["correct"]
+    return [len(pairs) // 2, nonzero, valid, plus_one, only_last, correct]
+
+
 def crossed_inputs():
     if not source_input.DONE.exists():
         return []
@@ -432,7 +490,8 @@ def crossed_inputs():
         if not all(c.marker(k, panel).exists() for k in keys):
             continue
         teacher = rec.get(bench, panel, "teacher")
-        outcomes = {k: c.checked(k, panel)[0] for k in keys}
+        measured = {k: c.checked(k, panel) for k in keys}
+        outcomes = {k: v[0] for k, v in measured.items()}
         groups, kept = rec.matched(teacher, outcomes)
         rows, interaction = source_comparisons(groups, kept)
         lines += [
@@ -455,6 +514,19 @@ def crossed_inputs():
             *source_skills(groups, kept),
             "",
         ]
+        if panel == "fresh":
+            questions = bench.panel()[0]
+            lines += [
+                "Grid here means following a route to a coordinate. The paired routes differ by one unit in the final move. Earlier moves matter when their net effect on the requested axis is nonzero. Integer requires two valid numbers. Step counts two integers rising by one, even if both are wrong. Last only counts wrong pairs that match adding only the final move to the start. These are output checks and cannot identify the internal calculation.",
+                "",
+                "| File | Pairs | Earlier moves matter | Integer | Step | Last only | Both right |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+                *(
+                    row(LABELS[k], *coordinate_diagnostics(questions, doc["rows"]))
+                    for k, (_, doc) in measured.items()
+                ),
+                "",
+            ]
     return lines
 
 
@@ -1382,6 +1454,7 @@ def reasoning():
                 *contrast.DECISIONS,
                 amplitude.PAIRED,
                 *m.COVERAGE,
+                *remap.ALIGNED,
                 routes.TARGET,
             ):
                 if k in ("teacher", leader) or leader not in results:
@@ -1399,6 +1472,7 @@ def reasoning():
                         *contrast.DECISIONS,
                         amplitude.PAIRED,
                         *m.COVERAGE,
+                        *remap.ALIGNED,
                         routes.TARGET,
                     )
                     and k not in CONTROLS[leader]
@@ -1580,6 +1654,7 @@ def tools():
     rows, actions, compared, paired = [], [], [], []
     next_turn, unrelated, distracted = [], [], []
     records = []
+    transfer_rows = []
     for mode, limit in c.TOOLS.items():
         present = any(c.marker(k, mode).exists() for k in m.ALL)
         if not present and not g.marker("teacher", mode).exists():
@@ -1602,6 +1677,7 @@ def tools():
         deployments = {
             k: c.checked(k, mode) for k in m.ALL if c.marker(k, mode).exists()
         }
+        transfer_rows.extend(remap.tool_table(deployments, mode))
         records.extend(
             record_pairs.compare(mode, limit, panel, (target, log["rows"]), deployments)
         )
@@ -1624,6 +1700,7 @@ def tools():
                     *m.COVERAGE,
                     *m.DECISION,
                     *m.AMPLITUDE,
+                    *m.TRANSFER,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1697,6 +1774,7 @@ def tools():
                     *m.COVERAGE,
                     *m.DECISION,
                     *m.AMPLITUDE,
+                    *m.TRANSFER,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1742,6 +1820,7 @@ def tools():
         "|---:|---|---|---|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        *transfer_rows,
         "For the direct weight edits, the next three columns count successful searches by the evidence that had to be retrieved. Both sources requires a database request followed by a web request. A pair requires correct searches for both comparison directions with the same exhibit and evidence. Shared pairs also succeeded in both directions for the teacher.",
         "",
         "| Tokens | Catalog | File | Database only | Web only | Both sources | Pairs | Shared pairs |",
@@ -1805,6 +1884,7 @@ def report():
         + gain_comparisons()
         + channel_rounding.report()
         + channel_drift.report()
+        + remap.report()
         + replies()
         + levels()
         + prefixes()

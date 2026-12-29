@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-At the same 2.39B model size, spreading calibration samples through the prompts preserved more of the teacher’s grid reasoning. On the other 40 reasoning pairs the teacher solved, it gained two in one comparison and none in the other. All four files failed every short search.
+We transferred a search skill between two different selections of weights in a 2.39B model. On two recipients, correcting the signs of the transferred edits raised short searches from zero to 11 and 25 out of 192. Copying the stored integers gave 5 and 4. One recipient lost seven reading successes on balance.
+
+The [transfer experiment](INQUIRY.md#can-we-move-a-search-skill-to-the-better-reasoning-file) tested related models on the same two catalogs. We still need to check reasoning, games and longer searches. The 120B teacher solved 188 of the 192 searches with deliberation.
 
 The [four-file comparison](INQUIRY.md#does-the-best-internal-score-identify-the-best-cut) shows why we cannot choose weights by their activation error alone. A [follow-up at the same sample count](ACTIVATIONS.md#does-it-matter-where-we-sample-the-same-200-positions) separates position from coverage.
 
@@ -84,6 +86,7 @@ On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-
 
 | What changed | What repeated | What limits the result |
 |---|---|---|
+| [Transferring a sparse weight edit](INQUIRY.md#can-we-move-a-search-skill-to-the-better-reasoning-file) | Correcting the direction of each physical update beat literal copying on short searches in both recipients. | Shared ancestry and catalogs. The advantage over literal copying was uncertain for one recipient. Reading fell relative to literal copying in both. |
 | [Tool protection at two ranks](INQUIRY.md#does-halving-the-adapter-preserve-the-same-skills) | The projected update had a smaller response than its reflection at every measured layer and tool position group in all three students. | Rank four lost at least one previously correct logic answer on each student. The 8B baseline had no successful searches to protect. |
 | [Which channels can compensate for each other](INQUIRY.md#does-changing-the-width-change-the-ranking-result) | Accounting for interactions reduced squared calibration error by 13.00% at 2.39B and 10.92% at 2.69B. | Fresh reasoning improved by seven teacher pairs at 2.39B. At 2.69B joint selection gained six and lost six. The wider edit lost two previous teacher searches. |
 | [How many actions compete](INQUIRY.md#can-we-recover-reading-without-giving-up-search) | Replaying the same prompts with and without a competing action exposes cases where the first-token test predicts the wrong behavior. | Comparing WEB against just the two verdicts overlooked 18 database calls on 24 mismatches. Measuring all first tokens still leaves command arguments, follow-up searches and verdicts untested. |
@@ -440,6 +443,8 @@ The [paired reasoning comparison](reports/cognition.md#do-internal-errors-and-au
 
 We separated the grid tasks after seeing the results. Grid problems accounted for six of the eight additional pairs with intact inputs and all five with earlier cuts. On the other skills the changes were +2 (−1 to +5) and 0 (−3 to +3). All four files lost every teacher success in ordering, logic and riddles. The intact student kept 30 teacher pairs and won 11 games. Even the best cut lost 18 of those 30 pairs.
 
+These eight pairs ask for a final coordinate after a sequence of moves. The separate rule-induction task asks for a transformation of a grid of digits. The [coordinate check](reports/cognition.md#do-internal-errors-and-autonomous-behavior-favor-the-same-cuts) found that every earlier route contributed a nonzero change on the requested axis. Adding the final move to the starting coordinate would have failed all eight pairs. All four cuts produced two valid integers on every pair. The final move increased by one between questions. The output increased by one on precisely the pairs each cut got right. This rules out a difference in integer formatting and leaves open how the models computed the route.
+
 **None of the four files made a valid tool call in 240 episodes each.** The [short tool tests](reports/cognition.md#do-internal-errors-and-autonomous-behavior-favor-the-same-cuts) allowed 24 tokens per turn. With the evidence supplied, the files kept 20, 21, 22 and 25 of the teacher’s 33 reading successes in table order. No file qualifies for deployment.
 
 The [location test](ACTIVATIONS.md#does-it-matter-where-we-sample-the-same-200-positions) changes the sample positions while holding the count at 200. Only 12 positions overlap with the original decision sample. The [channel gain test](ACTIVATIONS.md#can-each-surviving-channel-restore-part-of-the-deleted-signal) keeps the best cut’s channel identities fixed and changes how strongly those channels contribute.
@@ -457,9 +462,36 @@ The [location test](ACTIVATIONS.md#does-it-matter-where-we-sample-the-same-200-p
 
 The [measurement by layer](reports/cognition.md#can-we-restore-a-channels-contribution-at-the-same-size) uses the same matched changes for all fits. The percentages compare squared local error to the untreated cut. On 32 separate premise pairs the matched fit had lower final response error on only seven pairs against the ordinary fit and ten against the mismatched fit. The matched fit increased overall error by 2.58% and 1.40% respectively. Each file answered immediately on all 240 short tool and reading requests.
 
-The [first longer run](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) used the ordinary fit. It retained eight of 48 teacher pairs, including seven grids. Against the untreated cut, it gained one and lost five. It lost the one game the untreated cut had won. This is one panel and one fit. The other two files still need independent reasoning tests.
+In [longer runs](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games), the ordinary fit retained eight of 48 teacher pairs, including seven coordinates. Against the untreated cut, it gained one and lost five. The matched fit retained ten, eight coordinates and two supplied-evidence pairs. It gained two and lost four relative to the untreated cut, for a net change of −2 with a descriptive 95% interval from −6 to +2. Both fits lost the only game the untreated cut had won.
 
 **Did the file accurately represent the intended edit?** The [audit of all 126,464 up rows per file](reports/cognition.md#how-closely-did-the-packed-rows-follow-a-common-multiplier) bounds relative error at about 0.12% on decoded weights and 0.26% in the BF16 activation experiment. For the matched fit, disagreement between the activation intervention and the reloaded file reached 0.8251 times the intact model’s response to changed premises. These quantities measure different things. A [layer replay](ACTIVATIONS.md#where-do-the-scaled-activations-and-stored-weights-diverge) tests the separate effects of moving the multiplier and storing it.
+
+### Can we move a search skill to the better reasoning file?
+
+**A literal copy would send about one in seven weight changes in the wrong direction.** The [common gain file](INQUIRY.md#can-we-recover-reading-without-giving-up-search) completed 26 of 192 short searches. The joint cut completed none, but kept twelve reasoning pairs on Fresh. Both descend from the same 3.22B checkpoint. We traced the 24,013 sparse changes in seven output projections back to their parent channel IDs and mapped them into two independently packed 2.39B files.
+
+| Recipient | Edits on shared channels | Fit in both directions | Moved columns among those edits | Reversed by copying codes | Corrected cosine | Literal cosine |
+|---|---:|---:|---:|---:|---:|---:|
+| Joint | 23,874 | 23,039 | 15,501 | 3,447 | 0.9824 | 0.7467 |
+| Intact decisions | 23,659 | 22,947 | 16,458 | 3,177 | 0.9809 | 0.7622 |
+
+The stored three-bit integer is multiplied by a signed step. Repacking changes both the channel’s position and sometimes the sign of its step. The [corrected transfer](reports/cognition.md#can-the-same-search-edits-move-to-different-channel-selections) accounts for both. Cosine measures alignment of the decoded edits on the retained entries, with one indicating the same direction. Random signs gave −0.0157 and −0.0120. We verified all eight physical files at 2,386,197,504 parameters and 1,413,442,464 bytes each, including controls with only the donor’s final normalization. The [search results](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) and [reasoning tests](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) are separate checks of whether that alignment preserves behavior.
+
+**The corrected edit brought back some searches in both files.** The two unedited recipients completed zero. Both controls using random signs and both using the final normalization alone also completed zero. The models had 24 tokens per turn and made their own calls against two frozen catalogs. A search requires the shortest correct sequence of requests followed by a decision supported by the right card number and measurement.
+
+| Recipient and edit | Correct first request /192 | Searches /192 | Also solved by donor /26 | Teacher 24 kept /47 | Teacher 768 kept /188 | Reading /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Donor | 108 | 26 | 26 | 11 | 26 | 22 |
+| Joint before transfer | 0 | 0 | 0 | 0 | 0 | 22 |
+| Joint, literal | 12 | 5 | 1 | 3 | 5 | 28 |
+| Joint, corrected | 45 | 11 | 6 | 9 | 11 | 24 |
+| Intact decisions before transfer | 0 | 0 | 0 | 0 | 0 | 21 |
+| Intact decisions, literal | 40 | 4 | 2 | 1 | 3 | 25 |
+| Intact decisions, corrected | 107 | 25 | 11 | 6 | 24 | 14 |
+
+The corrected edit kept six more of the deliberating teacher’s searches than literal copying in Joint and 21 more in Intact decisions. Exploratory 95% intervals grouped by the twelve target months were −1 to +15 and +14 to +28. Both recipients share ancestry and questions. Reading fell by four and eleven relative to literal copying. Only one and two of the teacher’s 93 successful pairs survived both comparison directions.
+
+**Where did the 107 correct starts go?** On Intact decisions, 21 repeated the first request when a different second lookup was necessary. Five missed that second lookup in another way. Of the 81 that obtained all required evidence in order, 34 requested more, 21 gave a wrong decision or supporting detail, one gave an invalid or incomplete response and 25 finished correctly. On the 48 reading controls, the same file made nine unnecessary initial requests. This is a reason to measure starting, continuing and stopping separately in the next intervention.
 
 ### Did optimizing channel interactions help at the same size?
 
@@ -1569,6 +1601,10 @@ The fitted gate was trained to activate for one and stay quiet for three. The cl
 | 120B teacher | 58 | 3 | 0 | 0 |
 
 The combined refit gained 13 pairs and lost the one pair solved by the starting student. It shared one of the teacher’s three successes at this limit. [Changing the wording and order](reports/cognition.md#do-the-new-weights-handle-partial-rewrites-and-reordered-clues) still broke every complete pair at least once. Each response had 24 tokens. The 144 questions reuse twelve underlying problems.
+
+**With deliberation the 120B teacher solved 59 of 72 instruction pairs.** It solved 16 of 24 across every form. All 127 finished answers were correct. Of the 17 replies that ran out of tokens, one used original clues, seven used partially rewritten clues and nine reordered them. The runs allowed 768 tokens per question.
+
+The teacher gained 56 pairs beyond its three direct successes. The refitted student at 24 tokens solved nine of those 56 and one of the other three. Its remaining three successes were on pairs where the teacher timed out. Of the ten shared pairs, seven used original clues, three used partial rewrites and none used reordered clues. These comparisons use different budgets. A matched test requires giving the student the same allowance.
 
 ### When does the student stop looking for evidence?
 

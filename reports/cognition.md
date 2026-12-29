@@ -15426,6 +15426,20 @@ These twelve problems use name groups absent from the original panels. The first
 | 24 | Tie reversed clues | 49 | 13 | 27 | 2 | 1 | 12 | 0 | 0 | 2 | 0 | 0 |
 | 24 | Intact | 51 | 24 | 36 | 0 | 0 | 13 | 0 | 0 | 2 | 0 | 0 |
 | 24 | 120B teacher | 58 | 32 | 37 | 3 | 2 | 12 | 0 | 0 | 2 | 0 | 0 |
+| 768 | 120B teacher | 127 | – | – | 59 | – | – | 23 | – | – | 16 | 5 |
+
+Which pairs did the teacher solve only with more time? Group each pair by the teacher’s two observed outcomes, then count how many pairs each model solved in each group. Match the exact problem, clue form and polarity. The two teacher runs also differ in deliberation policy. The groups describe these runs and reuse the same twelve problems.
+
+| Tokens | Model | Pairs /72 | Both /3 | 768 only /56 | 24 only /0 | Neither /13 | Missed from 768 /59 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 24 | Four fitted projections | 1 | 0 | 1 | 0 | 0 | 58 |
+| 24 | Refit both factors | 13 | 1 | 9 | 0 | 3 | 49 |
+| 24 | Equivalent examples | 11 | 2 | 8 | 0 | 1 | 49 |
+| 24 | Tie equivalent clues | 8 | 1 | 7 | 0 | 0 | 51 |
+| 24 | Tie reversed clues | 2 | 1 | 1 | 0 | 0 | 57 |
+| 24 | Intact | 0 | 0 | 0 | 0 | 0 | 59 |
+| 24 | 120B teacher | 3 | 3 | 0 | 0 | 0 | 56 |
+| 768 | 120B teacher | 59 | 3 | 56 | 0 | 0 | 0 |
 
 Compare each new edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.
 
@@ -15452,6 +15466,7 @@ Half the partial and reordered questions require the least-mentioned name and ha
 | 24 | Tie reversed clues | 12 | 15 | 18 | 12 | 0 | 2.4 | 3,407.9 |
 | 24 | Intact | 16 | 16 | 15 | 16 | 0 | 2.6 | 3,689.8 |
 | 24 | 120B teacher | 20 | 12 | 19 | 16 | 0 | 14.5 | – |
+| 768 | 120B teacher | 38 | 0 | 42 | 0 | 17 | 813.7 | – |
 
 Shared answers refer to the teacher at the indicated budget. Extra counts student successes outside the teacher’s correct answers. Gains and losses are relative to the previous combined refit.
 
@@ -15460,21 +15475,39 @@ Shared answers refer to the teacher at the indicated budget. Extra counts studen
 | 24 | 24 | Four fitted projections | Original | 19 | 14 | 5 | 4 | 2 | 0 | 0 | 0 | 3 | 2 |
 | 24 | 24 | Four fitted projections | Partial | 20 | 14 | 6 | 6 | 1 | 0 | 0 | 0 | 5 | 1 |
 | 24 | 24 | Four fitted projections | Reordered | 19 | 6 | 13 | 7 | 0 | 0 | 0 | 0 | 3 | 0 |
+| 768 | 24 | Four fitted projections | Original | 47 | 18 | 29 | 0 | 23 | 0 | 11 | 0 | 4 | 11 |
+| 768 | 24 | Four fitted projections | Partial | 41 | 17 | 24 | 3 | 19 | 1 | 7 | 0 | 8 | 9 |
+| 768 | 24 | Four fitted projections | Reordered | 39 | 10 | 29 | 3 | 17 | 0 | 5 | 0 | 3 | 5 |
 | 24 | 24 | Refit both factors | Original | 19 | 13 | 6 | 12 | 2 | 1 | 0 | 0 | 0 | 0 |
 | 24 | 24 | Refit both factors | Partial | 20 | 10 | 10 | 13 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 24 | Refit both factors | Reordered | 19 | 3 | 16 | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 24 | Refit both factors | Original | 47 | 25 | 22 | 0 | 23 | 7 | 11 | 2 | 0 | 0 |
+| 768 | 24 | Refit both factors | Partial | 41 | 18 | 23 | 5 | 19 | 3 | 7 | 0 | 0 | 0 |
+| 768 | 24 | Refit both factors | Reordered | 39 | 12 | 27 | 3 | 17 | 0 | 5 | 0 | 0 | 0 |
 | 24 | 24 | Equivalent examples | Original | 19 | 14 | 5 | 11 | 2 | 2 | 0 | 0 | 1 | 0 |
 | 24 | 24 | Equivalent examples | Partial | 20 | 11 | 9 | 9 | 1 | 0 | 0 | 0 | 1 | 0 |
 | 24 | 24 | Equivalent examples | Reordered | 19 | 3 | 16 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 24 | Equivalent examples | Original | 47 | 25 | 22 | 0 | 23 | 7 | 11 | 2 | 2 | 2 |
+| 768 | 24 | Equivalent examples | Partial | 41 | 16 | 25 | 4 | 19 | 3 | 7 | 0 | 1 | 3 |
+| 768 | 24 | Equivalent examples | Reordered | 39 | 11 | 28 | 3 | 17 | 0 | 5 | 0 | 1 | 2 |
 | 24 | 24 | Tie equivalent clues | Original | 19 | 16 | 3 | 10 | 2 | 1 | 0 | 0 | 3 | 0 |
 | 24 | 24 | Tie equivalent clues | Partial | 20 | 11 | 9 | 8 | 1 | 0 | 0 | 0 | 2 | 1 |
 | 24 | 24 | Tie equivalent clues | Reordered | 19 | 4 | 15 | 9 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 768 | 24 | Tie equivalent clues | Original | 47 | 26 | 21 | 0 | 23 | 7 | 11 | 1 | 5 | 4 |
+| 768 | 24 | Tie equivalent clues | Partial | 41 | 16 | 25 | 3 | 19 | 1 | 7 | 0 | 4 | 6 |
+| 768 | 24 | Tie equivalent clues | Reordered | 39 | 10 | 29 | 3 | 17 | 0 | 5 | 0 | 1 | 3 |
 | 24 | 24 | Tie reversed clues | Original | 19 | 15 | 4 | 4 | 2 | 1 | 0 | 0 | 3 | 1 |
 | 24 | 24 | Tie reversed clues | Partial | 20 | 13 | 7 | 5 | 1 | 0 | 0 | 0 | 4 | 1 |
 | 24 | 24 | Tie reversed clues | Reordered | 19 | 5 | 14 | 7 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 768 | 24 | Tie reversed clues | Original | 47 | 19 | 28 | 0 | 23 | 1 | 11 | 0 | 4 | 10 |
+| 768 | 24 | Tie reversed clues | Partial | 41 | 15 | 26 | 3 | 19 | 0 | 7 | 0 | 6 | 9 |
+| 768 | 24 | Tie reversed clues | Reordered | 39 | 10 | 29 | 2 | 17 | 1 | 5 | 0 | 3 | 5 |
 | 24 | 24 | Intact | Original | 19 | 16 | 3 | 4 | 2 | 0 | 0 | 0 | 5 | 2 |
 | 24 | 24 | Intact | Partial | 20 | 14 | 6 | 4 | 1 | 0 | 0 | 0 | 6 | 2 |
 | 24 | 24 | Intact | Reordered | 19 | 11 | 8 | 2 | 0 | 0 | 0 | 0 | 8 | 0 |
+| 768 | 24 | Intact | Original | 47 | 20 | 27 | 0 | 23 | 0 | 11 | 0 | 7 | 12 |
+| 768 | 24 | Intact | Partial | 41 | 15 | 26 | 3 | 19 | 0 | 7 | 0 | 7 | 10 |
+| 768 | 24 | Intact | Reordered | 39 | 10 | 29 | 3 | 17 | 0 | 5 | 0 | 7 | 9 |
 
 ### Do the reduced adapters preserve the interaction on other prompts?
 
@@ -16747,6 +16780,15 @@ After reviewing Fresh, we separated grid tasks from the other skills. Each row c
 | Intact | Other skills | 40 | 2 | 4 | 1 | 3 | 1 | 2 | -1 to +5 |
 | Earlier cuts | Other skills | 40 | 2 | 2 | 1 | 1 | 1 | 0 | -3 to +3 |
 
+Grid here means following a route to a coordinate. The paired routes differ by one unit in the final move. Earlier moves matter when their net effect on the requested axis is nonzero. Integer requires two valid numbers. Step counts two integers rising by one, even if both are wrong. Last only counts wrong pairs that match adding only the final move to the start. These are output checks and cannot identify the internal calculation.
+
+| File | Pairs | Earlier moves matter | Integer | Step | Last only | Both right |
+|---|---:|---:|---:|---:|---:|---:|
+| Intact decisions 2.39B | 8 | 8 | 8 | 2 | 0 | 2 |
+| Local residual 2.39B | 8 | 8 | 8 | 1 | 0 | 1 |
+| Uniform joint | 8 | 8 | 8 | 8 | 0 | 8 |
+| Propagated positions 2.39B | 8 | 8 | 8 | 6 | 0 | 6 |
+
 ### Can we restore a channel’s contribution at the same size?
 
 The [gain experiment](ACTIVATIONS.md#can-each-surviving-channel-restore-part-of-the-deleted-signal) changes existing FP16 coefficients in the 2.39B joint cut. Fields counts coefficients changed. RMS averages the per-layer root mean square adjustment. The last four columns show mean local squared error relative to the untreated cut on calibration positions and three kinds of matched change. The controls use the same comparison even when fitted on other contrasts.
@@ -16784,6 +16826,17 @@ The [audit](ACTIVATIONS.md#how-much-distortion-enters-when-a-gain-is-stored) bou
 | Ordinary channel gains | 126,464 | 0.000727 | 0.11804% to 0.11881% | 0.26231% to 0.26273% |
 | Paired channel gains | 126,464 | 0.000745 | 0.11778% to 0.11853% | 0.26226% to 0.26267% |
 | Rotated channel gains | 126,464 | 0.000808 | 0.11789% to 0.11864% | 0.26225% to 0.26266% |
+
+### Can the same search edits move to different channel selections?
+
+The [transfer](ACTIVATIONS.md#can-a-search-edit-follow-a-channel-after-repacking) uses the common 2.39B donor and two 2.39B recipients. Shared counts nonzero donor changes whose channel survives. Kept also requires both signs to fit the new quantizer. Of those, Moved counts different column indices and Reversed counts changes whose physical sign would flip with the literal code. Cosines compare actual decoded changes with the donor in the shared, editable coordinates. The final normalization is identical for all interventions and excluded from these cosines.
+
+| Recipient | Donor | Shared | Kept | Moved | Reversed | Corrected cosine | Literal cosine | Random cosine |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Uniform joint | 24013 | 23874 | 23039 | 15501 | 3447 | 0.9824 | 0.7467 | -0.0157 |
+| Intact decisions 2.39B | 24013 | 23659 | 22947 | 16458 | 3177 | 0.9809 | 0.7622 | -0.0120 |
+
+For each recipient the three sign treatments modify the same entries by the same absolute amount. Norm only leaves every projection untouched. The [search and reading tests](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) and [reasoning and games](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) evaluate the exported files independently.
 
 ### Did complete teacher replies identify which layers to narrow?
 
@@ -17328,6 +17381,7 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Fresh | Intact decisions 2.39B | 4 | 4 | 44 | 0 | 0 | 73,432 | 173.2 | 3,251.2 |
 | Fresh | Propagated positions 2.39B | 9 | 8 | 40 | 1 | 1 | 61,512 | 192.8 | 3,251.2 |
 | Fresh | Ordinary channel gains | 9 | 8 | 40 | 0 | 0 | 66,447 | 186.8 | 3,251.2 |
+| Fresh | Paired channel gains | 11 | 10 | 38 | 0 | 0 | 68,410 | 181.9 | 3,251.2 |
 | Fresh | Uniform individual | 5 | 5 | 43 | 1 | 1 | 61,165 | 203.4 | 3,251.2 |
 | Fresh | Uniform joint | 13 | 12 | 36 | 1 | 1 | 71,124 | 171.4 | 3,251.2 |
 | Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
@@ -17353,6 +17407,7 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Joint 2.69B | Intact 3.22B | 30 | 21 | 20 | 1 | 10 | -9 | -14 to -4 |
 | Fresh | Paired 2.39B | Intact 3.22B | 30 | 9 | 9 | 0 | 21 | -21 | -26 to -16 |
 | Fresh | Decision 2.39B | Intact 3.22B | 30 | 7 | 7 | 0 | 23 | -23 | -28 to -18 |
+| Fresh | Paired channel gains | Intact 3.22B | 30 | 10 | 9 | 1 | 21 | -20 | -24 to -15 |
 | Fresh | Uniform individual | Unfitted 2.69B | 21 | 5 | 4 | 1 | 17 | -16 | -21 to -10 |
 | Fresh | Uniform joint | Unfitted 2.69B | 21 | 12 | 11 | 1 | 10 | -9 | -14 to -4 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 21 | 21 | 15 | 6 | 6 | 0 | -6 to +6 |
@@ -17362,11 +17417,14 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Uniform joint | Intact decisions 2.39B | 4 | 12 | 3 | 9 | 1 | 8 | +4 to +12 |
 | Fresh | Uniform joint | Propagated positions 2.39B | 8 | 12 | 7 | 5 | 1 | 4 | +0 to +9 |
 | Fresh | Uniform joint | Ordinary channel gains | 8 | 12 | 7 | 5 | 1 | 4 | +0 to +8 |
+| Fresh | Paired channel gains | Ordinary channel gains | 8 | 10 | 7 | 3 | 1 | 2 | -1 to +6 |
+| Fresh | Uniform joint | Paired channel gains | 10 | 12 | 8 | 4 | 2 | 2 | -2 to +6 |
 | Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
 | Fresh | Paired 2.39B | Uniform individual | 5 | 9 | 4 | 5 | 1 | 4 | +0 to +8 |
 | Fresh | Decision 2.39B | Uniform individual | 5 | 7 | 3 | 4 | 2 | 2 | -2 to +6 |
 | Fresh | Paired 2.39B | Uniform joint | 12 | 9 | 6 | 3 | 6 | -3 | -8 to +2 |
 | Fresh | Decision 2.39B | Uniform joint | 12 | 7 | 4 | 3 | 8 | -5 | -11 to +0 |
+| Fresh | Paired channel gains | Uniform joint | 12 | 10 | 8 | 2 | 4 | -2 | -6 to +2 |
 | Fresh | Uniform joint | Uniform scrambled | 9 | 12 | 7 | 5 | 2 | 3 | -1 to +7 |
 | Fresh | Uniform joint | Joint 2.69B | 21 | 12 | 10 | 2 | 11 | -9 | -14 to -4 |
 | Fresh | Uniform joint | Scrambled 2.69B | 20 | 12 | 11 | 1 | 9 | -8 | -13 to -3 |
@@ -17391,6 +17449,9 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Fresh | Propagated positions 2.39B | Local residual 2.39B | 1 | 2 | 2 | 1 | 2 |
 | Fresh | Propagated positions 2.39B | Uniform joint | 5 | 10 | 10 | 3 | 3 |
 | Fresh | Propagated positions 2.39B | Uniform individual | 2 | 4 | 4 | 2 | 2 |
+| Fresh | Paired channel gains | Ordinary channel gains | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Paired channel gains | Uniform joint | 4 | 8 | 8 | 2 | 6 |
+| Fresh | Paired channel gains | Intact 3.22B | 21 | 42 | 42 | 9 | 35 |
 | Fresh | Ordinary channel gains | Uniform joint | 5 | 10 | 10 | 4 | 4 |
 | Fresh | Ordinary channel gains | Intact 3.22B | 22 | 44 | 44 | 13 | 32 |
 | Fresh | Matched residual 2.39B | Local residual 2.39B | 1 | 2 | 2 | 0 | 2 |
@@ -17433,6 +17494,9 @@ For games the last four columns partition the teacher's wins into those shared b
 | Fresh | Propagated positions 2.39B | Local residual 2.39B | 12 | 0 | 1 | 0 | 11 |
 | Fresh | Propagated positions 2.39B | Uniform joint | 12 | 0 | 1 | 1 | 10 |
 | Fresh | Propagated positions 2.39B | Uniform individual | 12 | 0 | 1 | 1 | 10 |
+| Fresh | Paired channel gains | Ordinary channel gains | 12 | 0 | 0 | 0 | 12 |
+| Fresh | Paired channel gains | Uniform joint | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Paired channel gains | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
 | Fresh | Ordinary channel gains | Uniform joint | 12 | 0 | 0 | 1 | 11 |
 | Fresh | Ordinary channel gains | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
 | Fresh | Matched residual 2.39B | Local residual 2.39B | 12 | 0 | 0 | 0 | 12 |
@@ -17501,6 +17565,8 @@ From No first to Wins, each game counts once. No second means the model complete
 | Fresh | Propagated positions 2.39B | 2 | 6 | 4 | 1 | 1 | 0 | 1 | 0 | 2 | 3 | 0 | 0 |
 | Fresh | Ordinary channel gains | 1 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 |
 | Fresh | Ordinary channel gains | 2 | 6 | 3 | 2 | 0 | 0 | 4 | 0 | 0 | 0 | 2 | 0 |
+| Fresh | Paired channel gains | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 |
+| Fresh | Paired channel gains | 2 | 6 | 5 | 1 | 0 | 0 | 1 | 0 | 0 | 3 | 2 | 0 |
 | Fresh | Uniform individual | 1 | 6 | 4 | 3 | 1 | 0 | 3 | 0 | 0 | 1 | 1 | 1 |
 | Fresh | Uniform individual | 2 | 6 | 3 | 2 | 1 | 0 | 3 | 0 | 0 | 1 | 2 | 0 |
 | Fresh | Uniform joint | 1 | 6 | 3 | 3 | 2 | 0 | 4 | 0 | 0 | 1 | 0 | 1 |
@@ -17542,6 +17608,7 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Intact decisions 2.39B | 16 | 0 | 15 | 6.00 | 10 | 10 | 12 | 4 | 2 | 0 | 0 | 1 |
 | Fresh | Propagated positions 2.39B | 16 | 0 | 14 | 6.00 | 10 | 9 | 12 | 8 | 3 | 1 | 1 | 4 |
 | Fresh | Ordinary channel gains | 16 | 0 | 12 | 6.00 | 10 | 7 | 12 | 5 | 1 | 0 | 0 | 0 |
+| Fresh | Paired channel gains | 16 | 1 | 12 | 6.00 | 10 | 8 | 12 | 6 | 2 | 1 | 0 | 0 |
 | Fresh | Uniform individual | 16 | 0 | 14 | 6.00 | 10 | 10 | 12 | 5 | 3 | 1 | 1 | 0 |
 | Fresh | Uniform joint | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 2 | 0 | 1 | 0 | 0 |
 | Fresh | Uniform scrambled | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 0 | 1 | 0 | 0 | 0 |
@@ -17667,6 +17734,13 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Ordinary channel gains | logic | 8 | 0 | 8 |
 | Fresh | Ordinary channel gains | riddle | 8 | 0 | 8 |
 | Fresh | Ordinary channel gains | rule | 1 | 0 | 1 |
+| Fresh | Paired channel gains | balance | 7 | 0 | 7 |
+| Fresh | Paired channel gains | order | 8 | 0 | 8 |
+| Fresh | Paired channel gains | grid | 8 | 8 | 0 |
+| Fresh | Paired channel gains | evidence | 8 | 2 | 6 |
+| Fresh | Paired channel gains | logic | 8 | 0 | 8 |
+| Fresh | Paired channel gains | riddle | 8 | 0 | 8 |
+| Fresh | Paired channel gains | rule | 1 | 0 | 1 |
 | Fresh | Uniform individual | balance | 7 | 0 | 7 |
 | Fresh | Uniform individual | order | 8 | 0 | 8 |
 | Fresh | Uniform individual | grid | 8 | 4 | 4 |
@@ -17770,6 +17844,22 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Paired channel gains | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
 | 24 | First | Rotated channel gains | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
 | 24 | First | Rotated channel gains | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
+| 24 | First | Joint, physical signs | Search | 3 | 27 | 2 | 25 | 6.8 | 3,251.2 |
+| 24 | First | Joint, physical signs | Read | 10 | 18 | 10 | 8 | 6.8 | 3,251.2 |
+| 24 | First | Joint, code signs | Search | 0 | 27 | 0 | 27 | 4.5 | 3,251.2 |
+| 24 | First | Joint, code signs | Read | 15 | 18 | 15 | 3 | 4.5 | 3,251.2 |
+| 24 | First | Joint, random signs | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Joint, random signs | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
+| 24 | First | Joint, norm only | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Joint, norm only | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
+| 24 | First | Intact decisions, physical signs | Search | 8 | 27 | 4 | 23 | 8.8 | 3,251.2 |
+| 24 | First | Intact decisions, physical signs | Read | 8 | 18 | 5 | 13 | 8.8 | 3,251.2 |
+| 24 | First | Intact decisions, code signs | Search | 1 | 27 | 1 | 26 | 5.6 | 3,251.2 |
+| 24 | First | Intact decisions, code signs | Read | 14 | 18 | 9 | 9 | 5.6 | 3,251.2 |
+| 24 | First | Intact decisions, random signs | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Intact decisions, random signs | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
+| 24 | First | Intact decisions, norm only | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Intact decisions, norm only | Read | 8 | 18 | 8 | 10 | 3.2 | 3,251.2 |
 | 24 | First | Card conditional | Search | 10 | 27 | 5 | 22 | 9.8 | 3,251.2 |
 | 24 | First | Card conditional | Read | 11 | 18 | 8 | 10 | 9.8 | 3,251.2 |
 | 24 | First | Card common | Search | 0 | 27 | 0 | 27 | 8.7 | 3,251.2 |
@@ -17884,6 +17974,22 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Paired channel gains | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
 | 24 | Second | Rotated channel gains | Search | 0 | 20 | 0 | 20 | 4.1 | 3,251.2 |
 | 24 | Second | Rotated channel gains | Read | 11 | 15 | 10 | 5 | 4.1 | 3,251.2 |
+| 24 | Second | Joint, physical signs | Search | 8 | 20 | 7 | 13 | 9.5 | 3,251.2 |
+| 24 | Second | Joint, physical signs | Read | 14 | 15 | 12 | 3 | 9.5 | 3,251.2 |
+| 24 | Second | Joint, code signs | Search | 5 | 20 | 3 | 17 | 5.9 | 3,251.2 |
+| 24 | Second | Joint, code signs | Read | 13 | 15 | 11 | 4 | 5.9 | 3,251.2 |
+| 24 | Second | Joint, random signs | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Joint, random signs | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Joint, norm only | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Joint, norm only | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Intact decisions, physical signs | Search | 17 | 20 | 2 | 18 | 13.7 | 3,251.2 |
+| 24 | Second | Intact decisions, physical signs | Read | 6 | 15 | 3 | 12 | 13.7 | 3,251.2 |
+| 24 | Second | Intact decisions, code signs | Search | 3 | 20 | 0 | 20 | 8.5 | 3,251.2 |
+| 24 | Second | Intact decisions, code signs | Read | 11 | 15 | 8 | 7 | 8.5 | 3,251.2 |
+| 24 | Second | Intact decisions, random signs | Search | 0 | 20 | 0 | 20 | 4.8 | 3,251.2 |
+| 24 | Second | Intact decisions, random signs | Read | 11 | 15 | 10 | 5 | 4.8 | 3,251.2 |
+| 24 | Second | Intact decisions, norm only | Search | 0 | 20 | 0 | 20 | 4.9 | 3,251.2 |
+| 24 | Second | Intact decisions, norm only | Read | 10 | 15 | 9 | 6 | 4.9 | 3,251.2 |
 | 24 | Second | Card conditional | Search | 13 | 20 | 3 | 17 | 13.6 | 3,251.2 |
 | 24 | Second | Card conditional | Read | 12 | 15 | 9 | 6 | 13.6 | 3,251.2 |
 | 24 | Second | Card common | Search | 12 | 20 | 5 | 15 | 10.9 | 3,251.2 |
@@ -17959,6 +18065,55 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Earlier 2.69B | Search | 3 | 20 | 3 | 17 | 4.5 | 3,407.9 |
 | 24 | Second | Earlier 2.69B | Read | 16 | 15 | 14 | 1 | 4.5 | 3,407.9 |
 
+The [channel transfer](reports/cognition.md#can-the-same-search-edits-move-to-different-channel-selections) uses Common gain as the donor. Across 192 search cases, Calls counts valid first requests, Right requires the correct tool and argument, and Repeat counts the same request immediately after a correct one. Extra counts unnecessary initial calls on 48 reading controls. Search requires a minimal, grounded decision. Donor overlap uses the student’s token budget. The teacher columns follow the exact searches it completed at each budget. Missed, pairs and reading compare with the deliberating teacher. Each pair requires both inequalities. Short student rows show the gap between policies and models together.
+
+| Student tokens | File | Calls | Right | Repeat | Extra | Search /192 | Donor /26 | Teacher 24 /47 | Teacher 768 /188 | Missed | Pairs /93 | Reading /48 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Uniform individual | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 25 |
+| 24 | Common gain | 173 | 108 | 21 | 13 | 26 | 26 | 11 | 26 | 162 | 1 | 22 |
+| 24 | Uniform joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 22 |
+| 24 | Intact decisions 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 21 |
+| 24 | Joint, physical signs | 91 | 45 | 11 | 4 | 11 | 6 | 9 | 11 | 177 | 1 | 24 |
+| 24 | Joint, code signs | 47 | 12 | 2 | 0 | 5 | 1 | 3 | 5 | 183 | 0 | 28 |
+| 24 | Joint, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 22 |
+| 24 | Joint, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 22 |
+| 24 | Intact decisions, physical signs | 145 | 107 | 38 | 9 | 25 | 11 | 6 | 24 | 164 | 2 | 14 |
+| 24 | Intact decisions, code signs | 52 | 40 | 22 | 3 | 4 | 2 | 1 | 3 | 185 | 0 | 25 |
+| 24 | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 22 |
+| 24 | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 18 |
+
+Each row partitions the 192 search episodes at 24 tokens per turn by the first departure from the shortest successful sequence. First includes immediate answers, timeouts and wrong calls. Repeated and Other second count failures when a second lookup was necessary. Excess counts another request after obtaining all required records in order. Invalid and Wrong answer require all the correct lookups first.
+
+| File | First | Repeated | Other second | Excess | Invalid | Wrong answer | Solved |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Uniform individual | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Common gain | 84 | 18 | 3 | 36 | 5 | 20 | 26 |
+| Uniform joint | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Intact decisions 2.39B | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, physical signs | 147 | 7 | 2 | 14 | 0 | 11 | 11 |
+| Joint, code signs | 180 | 2 | 0 | 2 | 0 | 3 | 5 |
+| Joint, random signs | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, norm only | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Intact decisions, physical signs | 85 | 21 | 5 | 34 | 1 | 21 | 25 |
+| Intact decisions, code signs | 152 | 11 | 2 | 20 | 2 | 1 | 4 |
+| Intact decisions, random signs | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Intact decisions, norm only | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+At 24 student tokens, compare the same successes of the deliberating teacher. Positive and negative count target months with a net gain or loss across both catalogs. The exploratory 95% interval resamples twelve target months as groups. The tasks share wording and distractors, limiting the interpretation of the interval.
+
+| Corrected file | Reference | Both | Gain | Loss | Net | Positive | Negative | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| Joint, physical signs | Uniform joint | 0 | 11 | 0 | 11 | 7 | 0 | +5 to +19 |
+| Joint, physical signs | Common gain | 6 | 5 | 20 | -15 | 1 | 7 | -24 to -5 |
+| Joint, physical signs | Joint, code signs | 4 | 7 | 1 | 6 | 4 | 1 | -1 to +15 |
+| Joint, physical signs | Joint, random signs | 0 | 11 | 0 | 11 | 7 | 0 | +5 to +19 |
+| Joint, physical signs | Joint, norm only | 0 | 11 | 0 | 11 | 7 | 0 | +5 to +19 |
+| Intact decisions, physical signs | Intact decisions 2.39B | 0 | 24 | 0 | 24 | 11 | 0 | +17 to +31 |
+| Intact decisions, physical signs | Common gain | 11 | 13 | 15 | -2 | 4 | 5 | -13 to +9 |
+| Intact decisions, physical signs | Intact decisions, code signs | 2 | 22 | 1 | 21 | 11 | 0 | +14 to +28 |
+| Intact decisions, physical signs | Intact decisions, random signs | 0 | 24 | 0 | 24 | 11 | 0 | +17 to +31 |
+| Intact decisions, physical signs | Intact decisions, norm only | 0 | 24 | 0 | 24 | 11 | 0 | +17 to +31 |
+
 For the direct weight edits, the next three columns count successful searches by the evidence that had to be retrieved. Both sources requires a database request followed by a web request. A pair requires correct searches for both comparison directions with the same exhibit and evidence. Shared pairs also succeeded in both directions for the teacher.
 
 | Tokens | Catalog | File | Database only | Web only | Both sources | Pairs | Shared pairs |
@@ -17978,6 +18133,14 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Ordinary channel gains | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Paired channel gains | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Rotated channel gains | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Joint, physical signs | 0 | 0 | 3 | 0 | 0 |
+| 24 | First | Joint, code signs | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Joint, random signs | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Joint, norm only | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Intact decisions, physical signs | 0 | 0 | 8 | 1 | 0 |
+| 24 | First | Intact decisions, code signs | 0 | 0 | 1 | 0 | 0 |
+| 24 | First | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Card conditional | 0 | 0 | 10 | 0 | 0 |
 | 24 | First | Card common | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Card shuffled | 0 | 0 | 8 | 0 | 0 |
@@ -18017,6 +18180,14 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | Second | Ordinary channel gains | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Paired channel gains | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Rotated channel gains | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Joint, physical signs | 0 | 8 | 0 | 1 | 1 |
+| 24 | Second | Joint, code signs | 0 | 4 | 1 | 0 | 0 |
+| 24 | Second | Joint, random signs | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Joint, norm only | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Intact decisions, physical signs | 0 | 6 | 11 | 1 | 0 |
+| 24 | Second | Intact decisions, code signs | 1 | 0 | 2 | 0 | 0 |
+| 24 | Second | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Card conditional | 0 | 10 | 3 | 1 | 0 |
 | 24 | Second | Card common | 0 | 12 | 0 | 1 | 0 |
 | 24 | Second | Card shuffled | 0 | 10 | 3 | 1 | 0 |
@@ -18060,6 +18231,14 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Ordinary channel gains | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Paired channel gains | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Rotated channel gains | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Joint, physical signs | 21 | 15 | 0 | 3 | 1 | 1 |
+| 24 | Joint, code signs | 13 | 6 | 8 | 3 | 0 | 0 |
+| 24 | Joint, random signs | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Joint, norm only | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Intact decisions, physical signs | 12 | 10 | 0 | 12 | 1 | 1 |
+| 24 | Intact decisions, code signs | 0 | 0 | 8 | 16 | 0 | 0 |
+| 24 | Intact decisions, random signs | 0 | 0 | 21 | 3 | 0 | 0 |
+| 24 | Intact decisions, norm only | 0 | 0 | 19 | 5 | 0 | 0 |
 | 24 | Card conditional | 14 | 13 | 0 | 10 | 15 | 5 |
 | 24 | Card common | 24 | 18 | 0 | 0 | 19 | 6 |
 | 24 | Card shuffled | 20 | 17 | 0 | 4 | 14 | 5 |
@@ -18135,6 +18314,14 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | Ordinary channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Paired channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, physical signs | 15 | 12 | 0 | 0 | 4 | 11 | 15 | 8 | 7 |
+| 24 | Joint, code signs | 6 | 3 | 0 | 0 | 1 | 5 | 6 | 4 | 3 |
+| 24 | Joint, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, physical signs | 10 | 9 | 2 | 0 | 7 | 1 | 8 | 5 | 2 |
+| 24 | Intact decisions, code signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 14B interaction | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 | 24 | 14B mean | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 | 24 | 14B reversed | 17 | 14 | 1 | 0 | 15 | 1 | 15 | 9 | 4 |
@@ -18179,6 +18366,14 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | Ordinary channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Paired channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, physical signs | 15 | 1 | 1 | 14 | 0 | 10 | 10 |
+| 24 | Joint, code signs | 6 | 0 | 0 | 6 | 0 | 5 | 5 |
+| 24 | Joint, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, physical signs | 10 | 1 | 1 | 9 | 0 | 1 | 1 |
+| 24 | Intact decisions, code signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 14B interaction | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
 | 24 | 14B mean | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
 | 24 | 14B reversed | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
@@ -18224,6 +18419,14 @@ The next table follows those extra-observation prompts after a correct request. 
 | 24 | Ordinary channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Paired channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, physical signs | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| 24 | Joint, code signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, physical signs | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
+| 24 | Intact decisions, code signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 14B interaction | 20 | 5 | 13 | 4 | 3 | 0 | 3 | 2 | 0 |
 | 24 | 14B mean | 20 | 5 | 11 | 5 | 4 | 0 | 4 | 3 | 0 |
 | 24 | 14B reversed | 20 | 5 | 12 | 5 | 3 | 0 | 3 | 2 | 0 |
@@ -18235,6 +18438,16 @@ For each comparison we count only the teacher's successful decisions. Both and N
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | Joint, physical signs | Uniform joint | 27 | 0 | 2 | 0 | 25 |
+| 24 | First | Search | Joint, physical signs | Common gain | 27 | 2 | 0 | 5 | 20 |
+| 24 | First | Search | Joint, physical signs | Joint, code signs | 27 | 0 | 2 | 0 | 25 |
+| 24 | First | Search | Joint, physical signs | Joint, random signs | 27 | 0 | 2 | 0 | 25 |
+| 24 | First | Search | Joint, physical signs | Joint, norm only | 27 | 0 | 2 | 0 | 25 |
+| 24 | First | Search | Intact decisions, physical signs | Intact decisions 2.39B | 27 | 0 | 4 | 0 | 23 |
+| 24 | First | Search | Intact decisions, physical signs | Common gain | 27 | 3 | 1 | 4 | 19 |
+| 24 | First | Search | Intact decisions, physical signs | Intact decisions, code signs | 27 | 1 | 3 | 0 | 23 |
+| 24 | First | Search | Intact decisions, physical signs | Intact decisions, random signs | 27 | 0 | 4 | 0 | 23 |
+| 24 | First | Search | Intact decisions, physical signs | Intact decisions, norm only | 27 | 0 | 4 | 0 | 23 |
 | 24 | First | Search | After lookup | Common gain | 27 | 0 | 0 | 7 | 20 |
 | 24 | First | Search | After lookup | 14B interaction | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | After lookup | Mean after lookup | 27 | 0 | 0 | 0 | 27 |
@@ -18333,6 +18546,16 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | Joint, physical signs | Uniform joint | 18 | 4 | 6 | 7 | 1 |
+| 24 | First | Read | Joint, physical signs | Common gain | 18 | 7 | 3 | 0 | 8 |
+| 24 | First | Read | Joint, physical signs | Joint, code signs | 18 | 10 | 0 | 5 | 3 |
+| 24 | First | Read | Joint, physical signs | Joint, random signs | 18 | 4 | 6 | 7 | 1 |
+| 24 | First | Read | Joint, physical signs | Joint, norm only | 18 | 4 | 6 | 7 | 1 |
+| 24 | First | Read | Intact decisions, physical signs | Intact decisions 2.39B | 18 | 4 | 1 | 7 | 6 |
+| 24 | First | Read | Intact decisions, physical signs | Common gain | 18 | 5 | 0 | 2 | 11 |
+| 24 | First | Read | Intact decisions, physical signs | Intact decisions, code signs | 18 | 5 | 0 | 4 | 9 |
+| 24 | First | Read | Intact decisions, physical signs | Intact decisions, random signs | 18 | 3 | 2 | 8 | 5 |
+| 24 | First | Read | Intact decisions, physical signs | Intact decisions, norm only | 18 | 3 | 2 | 5 | 8 |
 | 24 | First | Read | After lookup | Common gain | 18 | 5 | 0 | 2 | 11 |
 | 24 | First | Read | After lookup | 14B interaction | 18 | 5 | 0 | 2 | 11 |
 | 24 | First | Read | After lookup | Mean after lookup | 18 | 5 | 0 | 1 | 12 |
@@ -18431,6 +18654,16 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | Joint, physical signs | Uniform joint | 20 | 0 | 7 | 0 | 13 |
+| 24 | Second | Search | Joint, physical signs | Common gain | 20 | 3 | 4 | 1 | 12 |
+| 24 | Second | Search | Joint, physical signs | Joint, code signs | 20 | 3 | 4 | 0 | 13 |
+| 24 | Second | Search | Joint, physical signs | Joint, random signs | 20 | 0 | 7 | 0 | 13 |
+| 24 | Second | Search | Joint, physical signs | Joint, norm only | 20 | 0 | 7 | 0 | 13 |
+| 24 | Second | Search | Intact decisions, physical signs | Intact decisions 2.39B | 20 | 0 | 2 | 0 | 18 |
+| 24 | Second | Search | Intact decisions, physical signs | Common gain | 20 | 1 | 1 | 3 | 15 |
+| 24 | Second | Search | Intact decisions, physical signs | Intact decisions, code signs | 20 | 0 | 2 | 0 | 18 |
+| 24 | Second | Search | Intact decisions, physical signs | Intact decisions, random signs | 20 | 0 | 2 | 0 | 18 |
+| 24 | Second | Search | Intact decisions, physical signs | Intact decisions, norm only | 20 | 0 | 2 | 0 | 18 |
 | 24 | Second | Search | After lookup | Common gain | 20 | 4 | 2 | 0 | 14 |
 | 24 | Second | Search | After lookup | 14B interaction | 20 | 5 | 1 | 0 | 14 |
 | 24 | Second | Search | After lookup | Mean after lookup | 20 | 6 | 0 | 0 | 14 |
@@ -18529,6 +18762,16 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | Joint, physical signs | Uniform joint | 15 | 8 | 4 | 2 | 1 |
+| 24 | Second | Read | Joint, physical signs | Common gain | 15 | 8 | 4 | 1 | 2 |
+| 24 | Second | Read | Joint, physical signs | Joint, code signs | 15 | 9 | 3 | 2 | 1 |
+| 24 | Second | Read | Joint, physical signs | Joint, random signs | 15 | 8 | 4 | 2 | 1 |
+| 24 | Second | Read | Joint, physical signs | Joint, norm only | 15 | 8 | 4 | 2 | 1 |
+| 24 | Second | Read | Intact decisions, physical signs | Intact decisions 2.39B | 15 | 0 | 3 | 9 | 3 |
+| 24 | Second | Read | Intact decisions, physical signs | Common gain | 15 | 3 | 0 | 6 | 6 |
+| 24 | Second | Read | Intact decisions, physical signs | Intact decisions, code signs | 15 | 3 | 0 | 5 | 7 |
+| 24 | Second | Read | Intact decisions, physical signs | Intact decisions, random signs | 15 | 0 | 3 | 10 | 2 |
+| 24 | Second | Read | Intact decisions, physical signs | Intact decisions, norm only | 15 | 0 | 3 | 9 | 3 |
 | 24 | Second | Read | After lookup | Common gain | 15 | 4 | 0 | 5 | 6 |
 | 24 | Second | Read | After lookup | 14B interaction | 15 | 2 | 2 | 5 | 6 |
 | 24 | Second | Read | After lookup | Mean after lookup | 15 | 4 | 0 | 1 | 10 |

@@ -218,6 +218,7 @@ def order_followups(early_layouts, trimmed):
     import channel_joint
     import channel_policy
     import channel_source
+    import channel_transfer
     import channel_wide
     import choice_response
     import command_margin
@@ -1536,9 +1537,29 @@ def order_followups(early_layouts, trimmed):
                                                         "teacher", 768
                                                     )
                                                     yield from capacity_live.jobs(
-                                                        "fresh", capacity_mix.AMPLITUDE
+                                                        "fresh",
+                                                        (
+                                                            channel_amplitude.PLAIN,
+                                                            channel_amplitude.PAIRED,
+                                                        ),
+                                                    )
+                                                    yield channel_transfer.job()
+                                                    yield from capacity_live.jobs(
+                                                        "direct", capacity_mix.TRANSFER
+                                                    )
+                                                    yield from capacity_live.jobs(
+                                                        "fresh", (channel_amplitude.ROTATE,)
                                                     )
                                                     yield channel_drift.job()
+                                                    yield from capacity_live.jobs(
+                                                        "fresh", channel_transfer.ALIGNED
+                                                    )
+                                                    # Compare the same two students at
+                                                    # both budgets before further edits.
+                                                    for name in rule_stage.FILES:
+                                                        yield rule_rewrite.job(name, 768)
+                                                    yield rule_stage.job("structure")
+                                                    yield rule_stage.job("rewrite")
                                                     for student in rule_rank.STUDENTS.values():
                                                         yield rule_rank.job(student)
                                                     yield channel_decision.job()
@@ -1548,7 +1569,13 @@ def order_followups(early_layouts, trimmed):
                                                         )
                                                     for name in rule_repair.RANKS:
                                                         yield transfer_trials.pop(name)
-                                                    yield rule_stage.job("structure")
+                                                    yield from capacity_live.jobs(
+                                                        "fresh",
+                                                        [
+                                                            k for k in capacity_mix.TRANSFER
+                                                            if k not in channel_transfer.ALIGNED
+                                                        ],
+                                                    )
                                                     yield channel_coverage.job()
                                                     for check in ("direct", "fresh"):
                                                         yield from capacity_live.jobs(
@@ -1579,10 +1606,11 @@ def order_followups(early_layouts, trimmed):
                                                             name, 768
                                                         )
                                                     for name in rule_rewrite.FILES[:-1]:
+                                                        if name in rule_stage.FILES:
+                                                            continue
                                                         yield rule_rewrite.job(
                                                             name, 768
                                                         )
-                                                    yield rule_stage.job("rewrite")
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST
                                                 )
@@ -1617,6 +1645,7 @@ def order_followups(early_layouts, trimmed):
                                                         *capacity_mix.COVERAGE,
                                                         *capacity_mix.DECISION,
                                                         *capacity_mix.AMPLITUDE,
+                                                        *capacity_mix.TRANSFER,
                                                     ),
                                                 )
                                             # Test the complete edit history against the

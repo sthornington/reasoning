@@ -78,6 +78,16 @@ AMPLITUDE = {
     "amplitude-paired": "Paired channel gains",
     "amplitude-rotate": "Rotated channel gains",
 }
+TRANSFER = {
+    f"remap-{layout}-{method}": f"{title}, {label}"
+    for layout, title in (("joint", "Joint"), ("fixed", "Intact decisions"))
+    for method, label in (
+        ("aligned", "physical signs"),
+        ("codes", "code signs"),
+        ("shuffle", "random signs"),
+        ("norm", "norm only"),
+    )
+}
 FEEDBACK = {
     "feedback-match": "Matched residual 2.39B",
     "feedback-local": "Local residual 2.39B",
@@ -116,6 +126,7 @@ ALL = {
     **COVERAGE,
     **DECISION,
     **AMPLITUDE,
+    **TRANSFER,
     **ROUTES,
     **FILES,
     **RAW,
