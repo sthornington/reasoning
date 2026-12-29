@@ -258,7 +258,9 @@ def behavior(study=anchor, reset=trial.RESET):
         if panel == "locked":
             raw = holdout.checked(holdout.INTACT)[0]
         elif panel == "fresh":
-            raw = trial.checked(reset, panel)[0]
+            raw = trial.checked(trial.RESET if study == trial.narrow else reset, panel)[
+                0
+            ]
         else:
             files = read(trial.t.isolate.DONE)["files"]
             raw = (
@@ -273,6 +275,11 @@ def behavior(study=anchor, reset=trial.RESET):
             reasoning.append(reasoning_row(panel, "intact", raw, raw, goal))
         if study == trial.rank:
             scores["plain"] = convert(trial.checked("plain", panel)[0])
+        if study == trial.narrow:
+            parent = trial.checked(study.PARENT, panel)[0]
+            scores[study.PARENT] = convert(parent)
+            if panel in ("fresh", "locked"):
+                reasoning.append(reasoning_row(panel, study.PARENT, parent, raw, goal))
         if study in (trial.gain, trial.route):
             for key in ("plain", "after"):
                 scores[key] = convert(trial.checked(key, panel)[0])
@@ -290,6 +297,12 @@ def behavior(study=anchor, reset=trial.RESET):
         stages.extend(errors.rows(panel, done))
         for method in done:
             controls = ["intact"]
+            if study == trial.narrow:
+                controls.append(study.PARENT)
+                if method != "bare":
+                    controls.append("bare")
+                if method == "shield":
+                    controls.extend(k for k in done if k not in (method, "bare"))
             if study in (trial.gain, trial.route):
                 controls.extend(["plain", "after"])
             if study == trial.route and method == "selective":
@@ -333,6 +346,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.rank: "### Did sorting preserve decisions with half the adapter?",
         trial.gain: "### Did projection help at equal weight strength?",
         trial.route: "### Did the restored updates recover whole decisions?",
+        trial.narrow: "### Which teacher decisions survive the narrower deployment?",
     }
     return [
         title[study],
@@ -482,6 +496,49 @@ def reconstruction():
     ]
 
 
+def narrower():
+    n = trial.narrow
+    if not n.DONE.exists():
+        return []
+    cfg = n.config()
+    result = n.checked()
+    storage, tests = [], []
+    for name in n.ARMS:
+        rec = result["files"].get(name)
+        layers = rec["layers"] if rec else []
+        storage.append(
+            row(
+                name,
+                f"{cfg['parameters'] + (n.parameters(name) if rec else 0):,}",
+                f"{cfg['bytes'] + (rec['bytes'] if rec else 0):,}",
+                f"{sum(v for v, _ in layers) / len(layers):.5f}" if layers else "—",
+                f"{max(v for _, v in layers):.5f}" if name in n.DOUBLE else "—",
+            )
+        )
+    for group in n.GROUPS:
+        for name in n.ROLES:
+            count, parent, core, loss = result["predictions"][name][group]
+            tests.append(row(group, name, count, parent, core, f"{loss:.5f}"))
+    return [
+        "### How much of the protected model fits in the smaller file?",
+        "",
+        "The [two-pass repair](ACTIVATIONS.md#can-protection-survive-a-real-reduction-to-269b) starts from the same physical 6,144-channel cut in each layer. Bare removes the channels. Slice copies only the surviving columns of During. Core fits the narrow model to During on native calculations. Free, Shield and Shuffle add a second correction on tools and puzzles with unrestricted, protected and permuted input directions respectively. Each total includes the exported adapter.",
+        "",
+        "Error averages the ratio of residual mismatch after and before the last fitted correction at each layer on that pass's inputs. Leakage is the maximum fraction of the rounded second input factor's norm in Core's measured activation space. These ratios do not measure independent problem solving.",
+        "",
+        "| File | Stored parameters | Bytes | Error | Leakage |",
+        "|---|---:|---:|---:|---:|",
+        *storage,
+        "",
+        "Changes count disagreements in leading predictions given the same correct token prefixes. Loss is in nats per response token. Check examples were excluded from the repair but the intermediate model During has seen the transfer lessons.",
+        "",
+        "| Split | Model | Positions | Changes from During | Changes from Core | Loss |",
+        "|---|---|---:|---:|---:|---:|",
+        *tests,
+        "",
+    ]
+
+
 def intact():
     return (
         study()
@@ -491,6 +548,8 @@ def intact():
         + behavior(trial.gain, trial.GAIN_RESET)
         + reconstruction()
         + behavior(trial.route, trial.ROUTE_RESET)
+        + narrower()
+        + behavior(trial.narrow, trial.NARROW_RESET)
     )
 
 

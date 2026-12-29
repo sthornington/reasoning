@@ -1,10 +1,11 @@
-"""Score independently loaded intact-student edits against the same frozen teacher."""
+"""Score independently loaded full and narrowed students against a frozen teacher."""
 
 import math
 import sys
 
 import rule_anchor as anchor
 import rule_anchor_gain as gain
+import rule_anchor_narrow as narrow
 import rule_anchor_route as route
 import rule_rank_sort as rank
 import rule_recover_holdout as holdout
@@ -19,6 +20,7 @@ RESET = "restored"
 RANK_RESET = "rank-restored"
 GAIN_RESET = "gain-restored"
 ROUTE_RESET = "route-restored"
+NARROW_RESET = "narrow-restored"
 ARMS = anchor.ARMS
 PANELS = (*prior.PANELS, "locked")
 
@@ -32,12 +34,18 @@ def family(arm):
         return gain, GAIN_RESET
     if arm in (*route.ARMS, ROUTE_RESET):
         return route, ROUTE_RESET
+    if arm in (*narrow.ARMS, NARROW_RESET):
+        return narrow, NARROW_RESET
     raise ValueError("Unknown edit")
 
 
 def marker(arm, panel):
     experiment, reset = family(arm)
-    if panel not in PANELS or (panel == "locked" and arm == reset):
+    if (
+        panel not in PANELS
+        or (panel == "locked" and arm == reset)
+        or (arm == NARROW_RESET and panel not in live.PANELS)
+    ):
         raise ValueError("Unregistered trial")
     return experiment.ROOT / (arm + "-" + panel + ".json")
 
@@ -59,12 +67,18 @@ def job(arm, panel):
         deps.append(marker("plain", panel))
     if experiment in (gain, route):
         deps.extend(marker(key, panel) for key in ("plain", "after"))
+    if experiment == narrow:
+        deps.append(marker(narrow.PARENT, panel))
+        if arm not in ("bare", reset):
+            deps.append(marker("bare", panel))
     if panel in live.PANELS:
         if arm == reset:
             deps.extend(marker(key, panel) for key in experiment.ARMS)
     elif panel == "fresh":
         deps.extend(marker(reset, task) for task in live.PANELS)
-        if arm != reset:
+        if experiment == narrow:
+            deps.append(marker(RESET, panel))
+        elif arm != reset:
             deps.append(marker(reset, panel))
     else:
         deps.extend(
@@ -83,6 +97,8 @@ def deployments(study, reset):
         for panel in live.PANELS:
             yield job(arm, panel)
     for arm in (reset, *study.ARMS):
+        if arm == NARROW_RESET:
+            continue
         yield job(arm, "fresh")
 
 
@@ -117,7 +133,15 @@ def config(arm, panel):
         "control_record": digest(prev),
         "runtime": c.m.runtime.checked(),
     }
-    if arm != reset:
+    if experiment == narrow:
+        cfg["model"] = narrow.cut.checked(narrow.BASE)["sha256"]
+        if "widths" in cfg:
+            cfg["widths"] = [narrow.cut.WIDTH] * len(narrow.LAYERS)
+        if arm not in ("bare", reset):
+            cfg["adapter"] = records["files"][arm]["sha256"]
+        elif panel in live.PANELS:
+            cfg["adapter"] = None
+    elif arm != reset:
         cfg["adapter"] = records[arm]["sha256"]
     elif panel in live.PANELS:
         cfg.update(adapter=None, method="intact-restored")
@@ -131,7 +155,15 @@ def checked(arm, panel, path=None):
         data = doc["data"]
         if doc["config"] != cfg or digest(data) != doc["digest"]:
             raise ValueError("Changed catalog")
-        result = live.results(panel, data, cfg)
+        if arm in ("bare", NARROW_RESET):
+            if arm == NARROW_RESET:
+                checked("bare", panel)
+                old = read(marker("bare", panel))["data"]
+                if any(old[k]["rows"] != data[k]["rows"] for k in ("first", "second")):
+                    raise ValueError("The narrow base did not replay")
+            result = c.score(data, cfg) if panel == "direct" else year.values(data)
+        else:
+            result = live.results(panel, data, cfg)
         elapsed = sum(data[key]["seconds"] for key in ("first", "second"))
     else:
         data = doc
@@ -153,9 +185,13 @@ def run(arm, panel):
     cfg = config(arm, panel)
     dest = marker(arm, panel)
     tmp = dest.with_suffix(".pending.json")
-    model = anchor.m.layer_trial.file_info(anchor.MODEL)[0]
     experiment, reset = family(arm)
-    edit = None if arm == reset else experiment.path(arm)
+    model = (
+        narrow.MODEL
+        if experiment == narrow
+        else anchor.m.layer_trial.file_info(anchor.MODEL)[0]
+    )
+    edit = None if arm in (reset, "bare") else experiment.path(arm)
     if checksum(model) != cfg["model"]:
         raise ValueError("Changed base")
     if panel in live.PANELS:

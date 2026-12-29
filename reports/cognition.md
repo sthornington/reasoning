@@ -19981,6 +19981,18 @@ Unaided and Demo instead require the entire final answer within 128 generated to
 | random | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 16 | – |
 | open-spread | correct | 29 | 20 | 2 | 22 | 16 | 46 | 39 | 0 | 0 | 39 |
 | open-spread | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 26 | – |
+| self-short | correct | 29 | 18 | 2 | 26 | 19 | 46 | 39 | 1 | 0 | 39 |
+| self-short | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | – |
+| self-chain | correct | 32 | 30 | 1 | 31 | 21 | 46 | 41 | 2 | 0 | 40 |
+| self-chain | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 21 | – |
+| self-math | correct | 28 | 17 | 1 | 26 | 10 | 46 | 39 | 0 | 0 | 38 |
+| self-math | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 42 | – |
+| self-both | correct | 27 | 17 | 1 | 24 | 9 | 45 | 38 | 0 | 0 | 37 |
+| self-both | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 47 | – |
+| self-best | correct | 29 | 20 | 0 | 25 | 15 | 46 | 41 | 1 | 0 | 40 |
+| self-best | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 45 | – |
+| self-other | correct | 27 | 20 | 0 | 22 | 12 | 46 | 39 | 0 | 0 | 38 |
+| self-other | invalid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 36 | – |
 
 The paired comparison below uses the same fourth operation in each version. The Chain only column counts problems recovered when the preceding calculations belong to the current problem. Other only counts the reverse.
 
@@ -19995,6 +20007,24 @@ The paired comparison below uses the same fourth operation in each version. The 
 | open-spread | list | 2 | 44 | 0 | 2 |
 | open-spread | single | 21 | 25 | 1 | 1 |
 | open-spread | example-last | 16 | 30 | 0 | 2 |
+| self-short | list | 2 | 44 | 0 | 2 |
+| self-short | single | 25 | 21 | 1 | 1 |
+| self-short | example-last | 19 | 27 | 0 | 2 |
+| self-chain | list | 1 | 45 | 0 | 2 |
+| self-chain | single | 30 | 16 | 1 | 1 |
+| self-chain | example-last | 21 | 25 | 0 | 2 |
+| self-math | list | 1 | 45 | 0 | 2 |
+| self-math | single | 25 | 21 | 1 | 1 |
+| self-math | example-last | 9 | 37 | 1 | 1 |
+| self-both | list | 1 | 44 | 0 | 3 |
+| self-both | single | 22 | 23 | 2 | 1 |
+| self-both | example-last | 8 | 37 | 1 | 2 |
+| self-best | list | 0 | 46 | 0 | 2 |
+| self-best | single | 23 | 23 | 2 | 0 |
+| self-best | example-last | 14 | 32 | 1 | 1 |
+| self-other | list | 0 | 46 | 0 | 2 |
+| self-other | single | 21 | 25 | 1 | 1 |
+| self-other | example-last | 11 | 35 | 1 | 1 |
 
 ### How much work could the intact student supply?
 

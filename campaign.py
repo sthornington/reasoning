@@ -109,6 +109,10 @@ def sequence_jobs():
         if task.marker == rule_recover_holdout.marker(rule_recover_holdout.INTACT):
             for method in rule_anchor_trial.ARMS:
                 yield rule_anchor_trial.job(method, "locked")
+            yield rule_anchor_trial.narrow.job()
+    yield from rule_anchor_trial.deployments(rule_anchor_trial.narrow, rule_anchor_trial.NARROW_RESET)
+    for method in rule_anchor_trial.narrow.ARMS:
+        yield rule_anchor_trial.job(method, "locked")
     yield from rule_recover_holdout.trials(rule_recover_holdout.FOLLOWUPS)
     yield from rule_anchor_trial.deployments(rule_anchor_trial.rank, rule_anchor_trial.RANK_RESET)
     for method in rule_anchor_trial.rank.ARMS:

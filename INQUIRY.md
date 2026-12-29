@@ -4,6 +4,8 @@ Protecting calculation pathways throughout training raised unaided reasoning fro
 
 [What changed in unaided reasoning?](INQUIRY.md#what-changed-in-unaided-reasoning) · [Per-skill counts and losses](reports/cognition.md#did-native-protection-survive-independent-generation) · [Why we are testing the card display](ACTIVATIONS.md#can-a-protected-update-learn-when-to-ask-for-the-missing-card)
 
+The [next physical reduction](ACTIVATIONS.md#can-protection-survive-a-real-reduction-to-269b) keeps 6,144 feed-forward channels per layer in a 1,572,387,744-byte base. With both repairs, the planned deployment has 2,708,241,408 stored parameters and about 1.60 GB including the adapter. These are design figures. The deployed size and behavior still need verification.
+
 The intact 3.22B student improved from 29 to 147 successful searches out of 192 after training on 120B teacher lessons. On a different evidence year, searches solved under both wordings rose from 24 to 89 out of 120. These gains use short offline actions. The update still lost some of the original student’s decisions.
 
 [Which tool decisions changed?](INQUIRY.md#did-the-intact-student-learn-to-use-the-tools) · [Full transfer tables](reports/cognition.md#did-native-protection-survive-independent-generation) · [Why the teacher budget matters](INQUIRY.md#what-happens-with-more-time-to-reason)
@@ -7440,6 +7442,19 @@ With the same four-block reduction, we tested [48 new histories](reports/cogniti
 List combines the subtractions in one expression. Single supplies only the next subtraction and its true operands after the initial product. Unrelated steps precede the same subtraction with three correct calculations of equal width from a different history. Correct steps use the actual three calculations. Both withdrawals requires the right answer under the original and changed fourth withdrawal with that history supplied. Unaided total measures the whole problem including a fifth withdrawal, with up to 128 tokens and no supplied work.
 
 Across the three files, correct steps rescued 27, 28 and 30 balances respectively compared with unrelated steps. None moved in the other direction. All three solved the same 45 of the 48 cases, plus one more each. The effect depends on the relationship between the context and the pending operation. It could reflect local continuity between adjacent numbers. The experiment does not establish that the model understands the whole problem or that it can create that useful history.
+
+We repeated the comparison on the same cases with six additional training variants, including the short and expanded calculation controls. They all use the same four-block cut. With the correct preceding steps, all six got the same 45 subtotals right. With three unrelated steps, they shared only six successes. On 33 cases all six handled both the original and changed fourth withdrawal. Across the six files combined, only three distinct problems were solved unaided by any file within 128 tokens. These are repeated measurements on the same histories.
+
+| Training variant | Fourth with correct steps /48 | Gained over unrelated | Lost to unrelated | Both withdrawals /48 | Whole problem unaided /48 |
+|---|---:|---:|---:|---:|---:|
+| Short | 46 | 27 | 0 | 39 | 1 |
+| Expanded calculation | 46 | 25 | 0 | 40 | 2 |
+| Native arithmetic | 46 | 37 | 1 | 38 | 0 |
+| Native arithmetic and ordering | 45 | 37 | 1 | 37 | 0 |
+| Selected phase | 46 | 32 | 1 | 40 | 1 |
+| Other phase | 46 | 35 | 1 | 38 | 0 |
+
+Expanding the calculation gave the best unaided score, two correct totals. Every variant scored zero with an unrelated demonstration. The [full table](reports/cognition.md#does-the-running-balance-result-repeat-on-new-histories) separates invalid answers from wrong integers. The 128-token test does not establish the limit at a longer reasoning budget.
 
 ### What survived the eight-block repairs?
 
