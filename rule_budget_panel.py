@@ -28,6 +28,7 @@ ROLES = (
     *t.local.ARMS,
     *t.handoff.ARMS,
     *t.mix.ARMS,
+    *t.center.ARMS,
 )
 
 

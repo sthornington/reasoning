@@ -337,6 +337,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.local,
             trial.handoff,
             trial.mix,
+            trial.center,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -370,6 +371,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.local,
                 trial.handoff,
                 trial.mix,
+                trial.center,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -433,6 +435,7 @@ def behavior(study=anchor, reset=trial.RESET):
             )
             for s in trial.budget.STUDIES
         },
+        trial.center: "### Did the projection correct independent searches?",
         trial.mix: "### Did predicted combinations preserve independent decisions?",
         trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
@@ -454,7 +457,7 @@ def behavior(study=anchor, reset=trial.RESET):
         *errors.table(
             losses,
             study.PARENT
-            if study in (trial.local, trial.handoff, trial.mix)
+            if study in (trial.local, trial.handoff, trial.mix, trial.center)
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
         *(
@@ -664,6 +667,7 @@ def intact():
     import rule_station_report
     import rule_stride_report
     import rule_switch_gap
+    import rule_tool_center_report
     import rule_width_mix_report
 
     return (
@@ -704,6 +708,8 @@ def intact():
         + behavior(trial.handoff, trial.handoff.reset)
         + rule_final_channels.report()
         + rule_switch_gap.report()
+        + rule_tool_center_report.report()
+        + behavior(trial.center, trial.center.reset)
         + rule_width_mix_report.report()
         + behavior(trial.mix, trial.mix.reset)
         + rule_budget_boundary.report()

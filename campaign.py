@@ -223,11 +223,19 @@ def sequence_jobs():
             # Score the same new reasoning questions and games across both
             # storage budgets before returning to older deployment controls.
             mix = rule_anchor_trial.mix
-            for job in rule_budget_panel.jobs((placement.PARENT, *placement.ARMS, *mix.ARMS)):
+            center = rule_anchor_trial.center
+            order = (placement.PARENT, *placement.ARMS, *mix.ARMS, *center.ARMS)
+            for job in rule_budget_panel.jobs(order):
                 yield job
                 if job.marker == rule_budget_panel.marker(placement.ARMS[-1]):
+                    yield center.job()
+                    for arm in (*center.ARMS, center.reset):
+                        yield rule_anchor_trial.job(arm, "direct")
                     yield rule_width_mix.job()
                     yield mix.job()
+                    yield from rule_product_alone.jobs(center.ARMS)
+                    for arm in (*center.ARMS, center.reset):
+                        yield rule_anchor_trial.job(arm, "year")
                     yield from rule_product_alone.jobs(mix.ARMS)
                     for arm in (*mix.ARMS, mix.reset):
                         for panel in rule_anchor_trial.live.PANELS:
@@ -249,6 +257,7 @@ def sequence_jobs():
                 *rule_anchor_trial.budget.ARMS,
                 *placement.ARMS,
                 *mix.ARMS,
+                *center.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -269,6 +278,7 @@ def sequence_jobs():
         *rule_anchor_trial.local.ARMS,
         *rule_anchor_trial.handoff.ARMS,
         *rule_anchor_trial.mix.ARMS,
+        *rule_anchor_trial.center.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

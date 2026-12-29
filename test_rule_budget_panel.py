@@ -72,10 +72,16 @@ class Evaluation(TestCase):
             *p.t.local.ARMS,
             *p.t.handoff.ARMS,
             *p.t.mix.ARMS,
+            *p.t.center.ARMS,
         )
         self.assertEqual([j.marker for j in rest], list(map(p.marker, expected)))
         for role, job in zip(expected, rest, strict=True):
-            if role in (*p.t.local.ARMS, *p.t.handoff.ARMS, *p.t.mix.ARMS):
+            if role in (
+                *p.t.local.ARMS,
+                *p.t.handoff.ARMS,
+                *p.t.mix.ARMS,
+                *p.t.center.ARMS,
+            ):
                 study, reset = p.t.family(role)
                 self.assertIn(study.DONE, job.requires)
                 for panel in p.t.live.PANELS:

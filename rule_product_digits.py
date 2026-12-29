@@ -8,6 +8,7 @@ import rule_handoff_files as handoff
 import rule_local_repair as local
 import rule_product_files as f
 import rule_product_trade as trade
+import rule_tool_center as center
 import rule_width_files as mix
 from binding_portable import checksum
 from inquiry import write
@@ -27,7 +28,7 @@ def marker(name):
 
 
 def study(name):
-    for experiment in (*budget.STUDIES, local, handoff, mix):
+    for experiment in (*budget.STUDIES, local, handoff, mix, center):
         if name in experiment.ARMS:
             return experiment
     if name in choice.ARMS:

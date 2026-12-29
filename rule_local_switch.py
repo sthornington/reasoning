@@ -64,7 +64,7 @@ def outcomes():
     for panel in t.live.PANELS:
         done = [
             n
-            for n in (*t.local.ARMS, *t.handoff.ARMS, *t.mix.ARMS)
+            for n in (*t.local.ARMS, *t.handoff.ARMS, *t.mix.ARMS, *t.center.ARMS)
             if t.marker(n, panel).is_file()
         ]
         if not done:
