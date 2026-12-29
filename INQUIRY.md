@@ -769,7 +769,7 @@ The two schedules using the edit at the start generated identical opening replie
 
 Averaging the teaching targets retained four of the seven extra teacher searches. Reversing the targets helped two-step searches but lost all nine of the original student’s shared successes. The direct teacher itself failed every card-only task. With 768 tokens and a work field it solved 46 of 48. The matched student with short replies missed 165 of the longer teacher’s 188 search successes.
 
-Each edited token appears once in all 528 opening prompts across the old and new tests. The [separate input and output tests](ACTIVATIONS.md#did-reading-the-tool-names-or-writing-them-change-the-decision) check whether the gain depends on how the model reads the instructions or how it writes its reply. A [one-row correction](ACTIVATIONS.md#can-we-add-the-missing-two-lookup-case-without-breaking-simpler-decisions) will test the evidence combination missing from the earlier fit.
+Each edited token appears once in all 528 opening prompts across the old and new tests. The [separate input and output tests](INQUIRY.md#did-the-model-read-the-tool-names-differently-or-choose-different-output-tokens) check whether the gain depends on how the model reads the instructions or how it writes its reply. A [one-row correction](INQUIRY.md#did-protecting-the-old-activations-protect-the-decisions) tests the evidence combination missing from the earlier fit.
 
 The 2.69B student still missed 31 teacher searches and eight teacher readings. It lost one teacher reading that the original got right. In that case the original gave a valid verdict and the edited first turn produced a malformed reply. Every schedule that opened with the edit made this error. We have no evidence yet that the search gain carries over to new domains or preserves reasoning.
 
@@ -791,6 +791,37 @@ The host structure holding both versions occupies 10,128 bytes. The 2.69B run us
 The edit added six searches under familiar wording and nine under changed wording. It lost no searches. Of those gains, three and seven were on teacher successes. The [descriptive 95% intervals](reports/cognition.md#does-the-first-turn-gain-survive-a-new-year-of-evidence) for net teacher gains ran from zero to seven and from two to thirteen, resampling six pairs of months. Rewording exposed four lost readings, all malformed replies on tasks the teacher solved. The interval for that change ran from eight lost to one lost. The edit fails our preservation test.
 
 The [source breakdown](reports/cognition.md#does-the-edit-generalize-across-the-required-sources) localizes the failure. Under each wording the edited student solved none of 48 two-step searches and none of 24 card-only searches. With familiar wording it opened four card-only searches correctly, then asked for web evidence it already had in all four. The other wording produced no correct card-only openings. A web-only improvement leaves both problems open.
+
+### Did the model read the tool names differently or choose different output tokens?
+
+**Both effects matter, and they interact.** The single model has separate runtime copies of two rows. One reads the instructions. The other scores possible replies. On the two earlier catalogs, we changed each copy separately and together, then restored the original rows. We [checked every other token score](reports/cognition.md#which-copy-of-the-tool-rows-changes-behavior) at the first prediction. Changing only the output copy left them bit-identical.
+
+| 2.69B intervention | Correct starts /192 | Searches /192 | Teacher searches kept /47 | Teacher readings kept /33 |
+|---|---:|---:|---:|---:|
+| Original | 15 | 10 | 9 | 26 |
+| Input only, first turn | 8 | 6 | 6 | 26 |
+| Output only, first token | 43 | 21 | 14 | 23 |
+| Both, first token | 41 | 19 | 15 | 25 |
+| Both, first turn | 42 | 23 | 16 | 25 |
+
+We predicted that changing the output alone on the first token would recover at least three quarters of the gain on teacher searches. It recovered five of seven, narrowly missing that threshold. Changing only the input lost three teacher searches. Adding the input change to the output edit for the whole first turn gained two teacher searches and two teacher readings over output alone, with no further losses. Even the best combination still lost one reading relative to the original.
+
+Restoring just the output edit after a token or after a turn produced identical action records in all 240 cases. When both copies changed, the first tokens still agreed, but 28 action records differed between the two durations. This includes changes in reply length. The whole-turn edit gained one teacher search over the one-token edit. These results concern the earlier catalogs. The separate-copy test on the new records is queued.
+
+### Did protecting the old activations protect the decisions?
+
+**No.** We added the combination missing from the first fit, a missing card and a measurement from the wrong month. We changed one database token row using twelve verified examples. We projected the update away from 408 hidden vectors where we wanted the existing score to stay fixed. On those vectors the largest database score change was below 0.000001 before packing. After quantization it was 0.12 logits, compared with 3.96 for the unconstrained update. The protected update needed about ten times the weight change.
+
+On twelve other questions, we [scored the first token again](reports/cognition.md#does-adding-the-missing-evidence-state-recover-two-step-decisions) after loading the packed rows and rereading the prompts. A complete set requires the correct opening token under all four evidence conditions.
+
+| 2.69B model | Both sources missing /12 | Complete sets /12 |
+|---|---:|---:|
+| Previous matched edit | 11 | 7 |
+| Protected correction | 11 | 3 |
+| Opposite correction | 3 | 0 |
+| Unconstrained correction | 12 | 4 |
+
+The protected correction already fell to three complete sets with the old input activations held fixed. The loss therefore survives removing the effect of rereading the prompt with changed weights. The earlier edit was already strong at choosing the first token on these examples, yet it finished no two-step searches on the unseen year. These examples share the training format. The full trajectory tests of the new corrections are queued.
 
 ### Did optimizing channel interactions help at the same size?
 

@@ -18200,6 +18200,61 @@ The same student has 24 tokens per turn here. All edits are applied only on the 
 | 2.69B | Reworded | Matched | Web only | 48 | 16 | 24 | 13 | – | – | – |
 | 2.69B | Reworded | Matched | Reading | 24 | 10 | 18 | 10 | – | – | – |
 
+### Which copy of the tool rows changes behavior?
+
+The [copy experiment](ACTIVATIONS.md#did-reading-the-tool-names-or-writing-them-change-the-decision) changes the prompt embedding, the output scores or both. Turn keeps the change through the first reply. Token restores the original after the first prediction, before the generated token enters the model. Later replies always use the original rows. Each opening contains each target token once. The runner compares every other opening logit bit for bit across output edits, verifies restoration and replays original and both-copy trajectories.
+
+Previous combines 192 searches and 48 readings. Familiar and Reworded use identical decisions on a different year with 120 searches and 24 readings each. Start requires the precise opening request. Gains and losses are relative to Original on 120B successes at 24 tokens per turn. The exploratory 95% interval for net teacher searches resamples twelve target months on Previous and six pairs on the new year.
+
+| Model | Records | Edit | Start | Searches | Kept | Missed | Gain | Loss | Interval | Reads | Kept | Missed | Gain | Loss |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| 2.69B | Previous | Original | 15 | 10 | 9 | 38 | 0 | 0 | +0 to +0 | 28 | 26 | 7 | 0 | 0 |
+| 2.69B | Previous | Input, turn | 8 | 6 | 6 | 41 | 0 | 3 | -6 to +0 | 28 | 26 | 7 | 0 | 0 |
+| 2.69B | Previous | Output, turn | 43 | 21 | 14 | 33 | 5 | 0 | +1 to +10 | 24 | 23 | 10 | 0 | 3 |
+| 2.69B | Previous | Both, turn | 42 | 23 | 16 | 31 | 7 | 0 | +3 to +12 | 27 | 25 | 8 | 0 | 1 |
+| 2.69B | Previous | Input, token | 8 | 6 | 6 | 41 | 0 | 3 | -6 to +0 | 28 | 26 | 7 | 0 | 0 |
+| 2.69B | Previous | Output, token | 43 | 21 | 14 | 33 | 5 | 0 | +1 to +10 | 24 | 23 | 10 | 0 | 3 |
+| 2.69B | Previous | Both, token | 41 | 19 | 15 | 32 | 6 | 0 | +2 to +11 | 27 | 25 | 8 | 0 | 1 |
+
+For each of 24 matched questions, change only which source is missing. Previous uses only its second catalog here because the first lacks a web-only condition. Quiet requires neither tool token when both sources are given. Both and Triple require the correct first tokens across the two searches and then all three states. They do not require complete answers. Turn and Token must have identical opening logits.
+
+Gap is the average database score minus web score when the database is needed, minus the same difference when the web is needed. A constant preference for a tool cancels. The last three columns compare the desired tool with the best other non-tool token, or the stronger tool with that alternative on readings. Positive reading margins indicate unwanted tool use.
+
+| Model | Records | Edit | Database | Web | Quiet | Both | Triple | Gap | Database margin | Web margin | Reading margin |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Previous | Original | 0 | 15 | 24 | 0 | 0 | +2.69 | -3.83 | +0.13 | -2.84 |
+| 2.69B | Previous | Input, turn | 0 | 8 | 24 | 0 | 0 | +2.69 | -4.33 | -0.21 | -3.19 |
+| 2.69B | Previous | Output, turn | 4 | 24 | 22 | 4 | 4 | +8.64 | -0.53 | +9.09 | -1.63 |
+| 2.69B | Previous | Both, turn | 4 | 24 | 23 | 4 | 4 | +8.03 | -1.30 | +8.18 | -2.29 |
+
+Effects on the gap in logit units. Interaction measures how much more the input edit changes the gap when the output edit is also present.
+
+| Model | Records | Input alone | Output alone | Input after output | Output after input | Interaction |
+|---|---|---:|---:|---:|---:|---:|
+| 2.69B | Previous | +0.00 | +5.95 | -0.60 | +5.34 | -0.61 |
+
+### Does adding the missing evidence state recover two-step decisions?
+
+The [four-state fit](ACTIVATIONS.md#can-we-add-the-missing-two-lookup-case-without-breaking-simpler-decisions) changes one database row in the existing 2.69B patch. It uses twelve demonstrations from the same training cases. The protected fit removes directions spanned by 408 earlier and continuation positions of rank 408. Opposite reverses this correction. Plain omits the projection. Norms are lengths of the correction before and after Q6 packing. Drift measures the largest absolute change in the database logit on the fixed protected states.
+
+| Edit | Norm | Packed norm | Drift | Packed drift |
+|---|---:|---:|---:|---:|
+| protected | 0.68282 | 0.6827 | 1.2643e-11 | 0.11824 |
+| opposite | 0.68282 | 0.68354 | 1.2643e-11 | 0.15469 |
+| plain | 0.068195 | 0.068751 | 3.95 | 3.9564 |
+
+These are exact first tokens across twelve held-out questions, each with four evidence conditions. Both means both sources are missing and the database must be queried first. Fixed input scores the old hidden vectors. Input and output reads the prompts again with the changed rows. A correct first token does not ensure a complete call.
+
+| Edit | Evaluation | Verdict | Card | Web | Both | All four |
+|---|---|---:|---:|---:|---:|---:|
+| Matched | Input and output | 10 | 12 | 10 | 11 | 7 |
+| protected | Fixed input | 8 | 10 | 8 | 11 | 3 |
+| protected | Input and output | 8 | 11 | 7 | 11 | 3 |
+| opposite | Fixed input | 10 | 12 | 10 | 6 | 4 |
+| opposite | Input and output | 11 | 10 | 7 | 3 | 0 |
+| plain | Fixed input | 7 | 12 | 8 | 12 | 4 |
+| plain | Input and output | 7 | 12 | 8 | 12 | 4 |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.

@@ -677,6 +677,8 @@ def overview():
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
 <a href="cognition.html#which-of-the-thinking-teachers-successes-fit-in-a-short-student-reply">What the short answer preserves →</a> &nbsp;
 <a href="inquiry.html#did-the-search-gain-transfer-to-new-evidence">Searching unfamiliar records →</a> &nbsp;
+<a href="inquiry.html#did-the-model-read-the-tool-names-differently-or-choose-different-output-tokens">Reading a tool name and choosing a reply →</a> &nbsp;
+<a href="inquiry.html#did-protecting-the-old-activations-protect-the-decisions">Testing one protected weight row →</a> &nbsp;
 <a href="inquiry.html#does-restoring-two-rows-after-the-first-turn-help">Turning off the edit after one request →</a> &nbsp;
 <a href="inquiry.html#can-the-student-request-evidence-and-then-stop">Choosing a tool and knowing when to stop →</a> &nbsp;
 <a href="inquiry.html#did-the-longer-instruction-or-the-extra-work-hurt">What happened before the first work token →</a> &nbsp;
