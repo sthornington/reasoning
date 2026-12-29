@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The intact 3.22B student improved from 29 to 147 successful searches out of 192 after training on 120B teacher lessons. On a different evidence year, searches solved under both wordings rose from 24 to 89 out of 120. These gains use short offline actions. The update still lost some of the original student’s decisions.
+
+[Which tool decisions changed?](INQUIRY.md#did-the-intact-student-learn-to-use-the-tools) · [Full transfer tables](reports/cognition.md#did-native-protection-survive-independent-generation) · [Why the teacher budget matters](INQUIRY.md#what-happens-with-more-time-to-reason)
+
 Projecting a teacher update away from the intact student’s calculation pathways reduced changes to its next-token predictions from 141 to ten at matched weight strength. The check covered four reserved examples with the earlier steps supplied. Sorting also separated the two groups of tasks at all sixteen measured layers. These findings concern internal activity. Independent decisions remain the test of intelligence conservation.
 
 [Equal-strength test](INQUIRY.md#did-protecting-native-calculations-reduce-interference) · [What did sorting isolate?](INQUIRY.md#did-sorting-separate-any-part-of-the-teacher-update) · [Measured activations and edits](reports/cognition.md#can-we-add-teacher-skills-without-changing-native-calculations)
@@ -7528,3 +7532,32 @@ We used one successful pair of arithmetic problems and one pair of ordering puzz
 The [measured projection](reports/cognition.md#can-we-add-teacher-skills-without-changing-native-calculations) retained 77.61% of the weight change’s original Frobenius norm. We added the [two strength controls](ACTIVATIONS.md#does-the-direction-of-the-protection-matter-at-equal-strength) after seeing the first two runs. The largest difference in matched norms at any layer was below 0.002% after rounding. At either strength the projected update changed far fewer predictions than its matched control. Simply making the update smaller does not account for most of this effect.
 
 The comparison with shuffled coordinates was specified before training. It supports the idea that specific input directions carry the effect on these prefixes. A projection might also suppress useful parts of the teacher's update. The full test must measure unaided decisions and gains on teacher tasks in the deployed files.
+
+### Did the intact student learn to use the tools?
+
+We trained a small update on the intact student's sixteen selected feed-forward outputs. The 44 steps used teacher-derived tool demonstrations with relabeled subjects and modified starting evidence, plus logic and riddle lessons. No arithmetic or ordering answers entered the training loss. The deployed model occupies 1,859,966,208 bytes including the 1,476,960-byte adapter. The reported number of stored parameters includes padding. The native server allocated 3,691.20 MiB of buffers.
+
+Each search requires finding the right records and reaching the grounded decision within the allowed actions. Each reading supplies the evidence. The second catalog year changes the topics, dates and records. We count its decisions only when both phrasings succeed. All rows below use the direct instruction and 24 tokens per action.
+
+| Model | Search /192 | Shared with teacher /47 | Read /48 | Other year search /120 | Shared with teacher /45 | Other year read /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 47 | 47 | 33 | 45 | 45 | 18 |
+| Intact, matched rerun | 29 | 10 | 36 | 24 | 15 | 11 |
+| Plain transfer | 147 | 37 | 41 | 89 | 36 | 23 |
+| Protected after training | 60 | 26 | 38 | 37 | 20 | 18 |
+| Protected during training | 105 | 37 | 37 | 58 | 30 | 13 |
+| Shuffled protection | 95 | 24 | 42 | 61 | 18 | 22 |
+
+The [matched rerun and full comparisons](reports/cognition.md#did-native-protection-survive-independent-generation) show that the plain update gained 134 searches but lost sixteen the original student solved. It improved the number solved on 23 of 24 topics. On the other year it gained 78, lost thirteen and improved totals on twelve of twelve topics. It preserved all 18 of the teacher’s successful readings on that year. Comparisons within topics are exploratory. We have repeatedly used these panels.
+
+Projecting the fitted update after training preserved 28 of 29 original search successes and picked up 32 new ones. Protecting the same directions throughout training solved 105 searches and shared 37 successes with the teacher, a tie in teacher overlap with the plain update. Each of those two files solved four teacher cases the other missed. The tie disappeared on the alternate year, when protection during training kept six fewer teacher searches than the plain update.
+
+The lessons come from successful teacher actions in deliberation mode. Direct-mode scores cannot establish that the student equals the deliberating teacher. The teacher completed 188 searches and 48 readings on the first panel with a 768-token allowance. These catalogs test a specific research workflow with offline tools. They do not cover arbitrary internet research.
+
+**What repeated across years?** With the same training schedule, protecting the measured directions during training instead of shuffled coordinates gained fourteen teacher searches and lost one on the direct panel. On the other year it gained thirteen and lost one. In both comparisons, ten topics gained teacher successes and one lost them. This pattern is exploratory. We ran many related comparisons and the two years share the same task protocol.
+
+The total search score tells a different story. Compared with shuffled protection, the measured directions gained ten searches overall on the first panel and lost three on the other year. Teacher readings fell from 32 to 27 on the first panel and from 17 to 13 on the other. The effect on teacher overlap could reflect which kinds of cases are solved. We cannot infer an overall increase in intelligence.
+
+The four adapters each add 737,280 parameters, for 3,245,718,528 stored parameters including padding. Direct inference took 19.97 to 22.15 seconds across the first two catalogs. Both wordings on the other year took 25.72 to 28.01 seconds. We report the exact counts, resource costs and exploratory comparisons by topic in the tables.
+
+After removing the adapters, all 240 action sequences on the first panel and all 288 sequences on the other year exactly matched the original rerun.

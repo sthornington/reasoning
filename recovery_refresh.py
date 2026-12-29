@@ -49,6 +49,25 @@ def replace_section(previous, lines):
     )
 
 
+def generate(previous, records, published):
+    # During the intact-student trials, a decode can finish more quickly than
+    # rechecking both reduced models. Keep their previously verified prefix.
+    active = recovery.rule_anchor_report
+    changed = [p for p, stamp in records.items() if stamp > published]
+    if (
+        changed
+        and all(p.is_relative_to(active.anchor.ROOT) for p in changed)
+        and active.anchor.DONE.exists()
+    ):
+        part = active.intact()
+        if part and part[0] in previous:
+            old = previous.splitlines()
+            i, j = old.index(START), old.index(part[0])
+            if i < j < old.index(END):
+                return old[i:j] + part + recovery.rule_transfer_work.report()
+    return recovery.report()
+
+
 def refresh(root):
     import inquiry_report
     from route_revision import report_identifiers
@@ -58,7 +77,7 @@ def refresh(root):
     path = root / "reports" / "cognition.md"
     previous = path.read_text()
     with report_identifiers():
-        lines = recovery.report()
+        lines = generate(previous, records, initial[path])
     # The same run contributes to deployment, skill and comparison tables.
     # If it finished midway through, render all three from the next snapshot.
     if records != completed(recovery.m.ROOT):

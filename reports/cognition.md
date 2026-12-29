@@ -20164,6 +20164,135 @@ The [strength controls](ACTIVATIONS.md#does-the-direction-of-the-protection-matt
 | restored-strength | reserved | arithmetic | 609 | 1 | 0.16% | 0.15819 | 0.15796 |
 | restored-strength | reserved | ordering | 1295 | 9 | 0.69% | 0.22297 | 0.22286 |
 
+### Did native protection survive independent generation?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | plain | intact | All searches | 192 | 29 | 147 | 134 | 16 | 47 | 37 | 10 | 30 | 3 |
+| direct | plain | intact | All readings | 48 | 36 | 41 | 7 | 2 | 33 | 31 | 2 | 4 | 1 |
+| direct | after | intact | All searches | 192 | 29 | 60 | 32 | 1 | 47 | 26 | 21 | 16 | 0 |
+| direct | after | intact | All readings | 48 | 36 | 38 | 7 | 5 | 33 | 25 | 8 | 2 | 5 |
+| direct | after | plain | All searches | 192 | 147 | 60 | 23 | 110 | 47 | 26 | 21 | 6 | 17 |
+| direct | after | plain | All readings | 48 | 41 | 38 | 3 | 6 | 33 | 25 | 8 | 0 | 6 |
+| direct | during | intact | All searches | 192 | 29 | 105 | 90 | 14 | 47 | 37 | 10 | 29 | 2 |
+| direct | during | intact | All readings | 48 | 36 | 37 | 5 | 4 | 33 | 27 | 6 | 2 | 3 |
+| direct | during | plain | All searches | 192 | 147 | 105 | 7 | 49 | 47 | 37 | 10 | 4 | 4 |
+| direct | during | plain | All readings | 48 | 41 | 37 | 0 | 4 | 33 | 27 | 6 | 0 | 4 |
+| direct | during | after | All searches | 192 | 60 | 105 | 63 | 18 | 47 | 37 | 10 | 14 | 3 |
+| direct | during | after | All readings | 48 | 38 | 37 | 3 | 4 | 33 | 27 | 6 | 3 | 1 |
+| direct | during | shuffled | All searches | 192 | 95 | 105 | 32 | 22 | 47 | 37 | 10 | 14 | 1 |
+| direct | during | shuffled | All readings | 48 | 42 | 37 | 1 | 6 | 33 | 27 | 6 | 0 | 5 |
+| direct | shuffled | intact | All searches | 192 | 29 | 95 | 82 | 16 | 47 | 24 | 23 | 17 | 3 |
+| direct | shuffled | intact | All readings | 48 | 36 | 42 | 7 | 1 | 33 | 32 | 1 | 4 | 0 |
+| year | plain | intact | Both Search | 120 | 24 | 89 | 78 | 13 | 45 | 36 | 9 | 27 | 6 |
+| year | plain | intact | Both Read | 24 | 11 | 23 | 12 | 0 | 18 | 18 | 0 | 7 | 0 |
+| year | plain | intact | Both Paired search | 60 | 4 | 41 | 39 | 2 | 14 | 12 | 2 | 10 | 0 |
+| year | after | intact | Both Search | 120 | 24 | 37 | 19 | 6 | 45 | 20 | 25 | 7 | 2 |
+| year | after | intact | Both Read | 24 | 11 | 18 | 7 | 0 | 18 | 13 | 5 | 2 | 0 |
+| year | after | intact | Both Paired search | 60 | 4 | 12 | 9 | 1 | 14 | 4 | 10 | 2 | 0 |
+| year | after | plain | Both Search | 120 | 89 | 37 | 8 | 60 | 45 | 20 | 25 | 4 | 20 |
+| year | after | plain | Both Read | 24 | 23 | 18 | 1 | 6 | 18 | 13 | 5 | 0 | 5 |
+| year | after | plain | Both Paired search | 60 | 41 | 12 | 2 | 31 | 14 | 4 | 10 | 0 | 8 |
+| year | during | intact | Both Search | 120 | 24 | 58 | 47 | 13 | 45 | 30 | 15 | 21 | 6 |
+| year | during | intact | Both Read | 24 | 11 | 13 | 5 | 3 | 18 | 13 | 5 | 5 | 3 |
+| year | during | intact | Both Paired search | 60 | 4 | 20 | 18 | 2 | 14 | 7 | 7 | 5 | 0 |
+| year | during | plain | Both Search | 120 | 89 | 58 | 1 | 32 | 45 | 30 | 15 | 1 | 7 |
+| year | during | plain | Both Read | 24 | 23 | 13 | 0 | 10 | 18 | 13 | 5 | 0 | 5 |
+| year | during | plain | Both Paired search | 60 | 41 | 20 | 0 | 21 | 14 | 7 | 7 | 0 | 5 |
+| year | during | after | Both Search | 120 | 37 | 58 | 29 | 8 | 45 | 30 | 15 | 14 | 4 |
+| year | during | after | Both Read | 24 | 18 | 13 | 3 | 8 | 18 | 13 | 5 | 3 | 3 |
+| year | during | after | Both Paired search | 60 | 12 | 20 | 10 | 2 | 14 | 7 | 7 | 3 | 0 |
+| year | during | shuffled | Both Search | 120 | 61 | 58 | 14 | 17 | 45 | 30 | 15 | 13 | 1 |
+| year | during | shuffled | Both Read | 24 | 22 | 13 | 1 | 10 | 18 | 13 | 5 | 1 | 5 |
+| year | during | shuffled | Both Paired search | 60 | 25 | 20 | 4 | 9 | 14 | 7 | 7 | 2 | 1 |
+| year | shuffled | intact | Both Search | 120 | 24 | 61 | 50 | 13 | 45 | 18 | 27 | 9 | 6 |
+| year | shuffled | intact | Both Read | 24 | 11 | 22 | 12 | 1 | 18 | 17 | 1 | 7 | 1 |
+| year | shuffled | intact | Both Paired search | 60 | 4 | 25 | 23 | 2 | 14 | 6 | 8 | 4 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | plain | intact | All searches | All | 134 | 16 | 23 | 1 | 0 | 3.57628e-07 |
+| direct | plain | intact | All searches | Teacher | 30 | 3 | 14 | 2 | 8 | 0.0012207 |
+| direct | plain | intact | All readings | All | 7 | 2 | 7 | 2 | 15 | 0.179688 |
+| direct | plain | intact | All readings | Teacher | 4 | 1 | 4 | 1 | 19 | 0.375 |
+| direct | after | intact | All searches | All | 32 | 1 | 20 | 0 | 4 | 1.90735e-06 |
+| direct | after | intact | All searches | Teacher | 16 | 0 | 12 | 0 | 12 | 0.000488281 |
+| direct | after | intact | All readings | All | 7 | 5 | 6 | 4 | 14 | 0.753906 |
+| direct | after | intact | All readings | Teacher | 2 | 5 | 1 | 4 | 19 | 0.375 |
+| direct | after | plain | All searches | All | 23 | 110 | 1 | 23 | 0 | 3.57628e-07 |
+| direct | after | plain | All searches | Teacher | 6 | 17 | 3 | 10 | 11 | 0.048584 |
+| direct | after | plain | All readings | All | 3 | 6 | 3 | 6 | 15 | 0.507812 |
+| direct | after | plain | All readings | Teacher | 0 | 6 | 0 | 6 | 18 | 0.03125 |
+| direct | during | intact | All searches | All | 90 | 14 | 22 | 1 | 1 | 2.14577e-06 |
+| direct | during | intact | All searches | Teacher | 29 | 2 | 13 | 1 | 10 | 0.000854492 |
+| direct | during | intact | All readings | All | 5 | 4 | 5 | 4 | 15 | 1 |
+| direct | during | intact | All readings | Teacher | 2 | 3 | 2 | 3 | 19 | 1 |
+| direct | during | plain | All searches | All | 7 | 49 | 2 | 19 | 3 | 4.57764e-05 |
+| direct | during | plain | All searches | Teacher | 4 | 4 | 4 | 4 | 16 | 1 |
+| direct | during | plain | All readings | All | 0 | 4 | 0 | 4 | 20 | 0.125 |
+| direct | during | plain | All readings | Teacher | 0 | 4 | 0 | 4 | 20 | 0.125 |
+| direct | during | after | All searches | All | 63 | 18 | 18 | 1 | 5 | 4.57764e-05 |
+| direct | during | after | All searches | Teacher | 14 | 3 | 9 | 2 | 13 | 0.0380859 |
+| direct | during | after | All readings | All | 3 | 4 | 3 | 4 | 17 | 1 |
+| direct | during | after | All readings | Teacher | 3 | 1 | 3 | 1 | 20 | 0.625 |
+| direct | during | shuffled | All searches | All | 32 | 22 | 10 | 8 | 6 | 0.226173 |
+| direct | during | shuffled | All searches | Teacher | 14 | 1 | 10 | 1 | 13 | 0.0078125 |
+| direct | during | shuffled | All readings | All | 1 | 6 | 1 | 6 | 17 | 0.125 |
+| direct | during | shuffled | All readings | Teacher | 0 | 5 | 0 | 5 | 19 | 0.0625 |
+| direct | shuffled | intact | All searches | All | 82 | 16 | 21 | 1 | 2 | 7.15256e-06 |
+| direct | shuffled | intact | All searches | Teacher | 17 | 3 | 10 | 2 | 12 | 0.0161133 |
+| direct | shuffled | intact | All readings | All | 7 | 1 | 7 | 1 | 16 | 0.0703125 |
+| direct | shuffled | intact | All readings | Teacher | 4 | 0 | 4 | 0 | 20 | 0.125 |
+| year | plain | intact | Both Search | All | 78 | 13 | 12 | 0 | 0 | 0.000488281 |
+| year | plain | intact | Both Search | Teacher | 27 | 6 | 9 | 0 | 3 | 0.00390625 |
+| year | plain | intact | Both Read | All | 12 | 0 | 11 | 0 | 1 | 0.000976562 |
+| year | plain | intact | Both Read | Teacher | 7 | 0 | 6 | 0 | 6 | 0.03125 |
+| year | after | intact | Both Search | All | 19 | 6 | 9 | 0 | 3 | 0.00390625 |
+| year | after | intact | Both Search | Teacher | 7 | 2 | 4 | 0 | 8 | 0.125 |
+| year | after | intact | Both Read | All | 7 | 0 | 7 | 0 | 5 | 0.015625 |
+| year | after | intact | Both Read | Teacher | 2 | 0 | 2 | 0 | 10 | 0.5 |
+| year | after | plain | Both Search | All | 8 | 60 | 0 | 12 | 0 | 0.000488281 |
+| year | after | plain | Both Search | Teacher | 4 | 20 | 0 | 9 | 3 | 0.00390625 |
+| year | after | plain | Both Read | All | 1 | 6 | 1 | 5 | 6 | 0.1875 |
+| year | after | plain | Both Read | Teacher | 0 | 5 | 0 | 4 | 8 | 0.125 |
+| year | during | intact | Both Search | All | 47 | 13 | 11 | 0 | 1 | 0.000976562 |
+| year | during | intact | Both Search | Teacher | 21 | 6 | 8 | 0 | 4 | 0.0078125 |
+| year | during | intact | Both Read | All | 5 | 3 | 4 | 2 | 6 | 0.6875 |
+| year | during | intact | Both Read | Teacher | 5 | 3 | 4 | 2 | 6 | 0.6875 |
+| year | during | plain | Both Search | All | 1 | 32 | 0 | 12 | 0 | 0.000488281 |
+| year | during | plain | Both Search | Teacher | 1 | 7 | 0 | 4 | 8 | 0.125 |
+| year | during | plain | Both Read | All | 0 | 10 | 0 | 7 | 5 | 0.015625 |
+| year | during | plain | Both Read | Teacher | 0 | 5 | 0 | 4 | 8 | 0.125 |
+| year | during | after | Both Search | All | 29 | 8 | 10 | 2 | 0 | 0.0112305 |
+| year | during | after | Both Search | Teacher | 14 | 4 | 7 | 0 | 5 | 0.015625 |
+| year | during | after | Both Read | All | 3 | 8 | 2 | 5 | 5 | 0.28125 |
+| year | during | after | Both Read | Teacher | 3 | 3 | 2 | 2 | 8 | 1 |
+| year | during | shuffled | Both Search | All | 14 | 17 | 3 | 4 | 5 | 0.59375 |
+| year | during | shuffled | Both Search | Teacher | 13 | 1 | 10 | 1 | 1 | 0.00878906 |
+| year | during | shuffled | Both Read | All | 1 | 10 | 0 | 6 | 6 | 0.03125 |
+| year | during | shuffled | Both Read | Teacher | 1 | 5 | 1 | 4 | 7 | 0.3125 |
+| year | shuffled | intact | Both Search | All | 50 | 13 | 12 | 0 | 0 | 0.000488281 |
+| year | shuffled | intact | Both Search | Teacher | 9 | 6 | 5 | 3 | 4 | 0.5625 |
+| year | shuffled | intact | Both Read | All | 12 | 1 | 10 | 0 | 2 | 0.00195312 |
+| year | shuffled | intact | Both Read | Teacher | 7 | 1 | 6 | 1 | 5 | 0.109375 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | plain | 21.17 | 3,691.20 |
+| direct | after | 21.65 | 3,691.20 |
+| direct | during | 22.15 | 3,691.20 |
+| direct | shuffled | 19.97 | 3,691.20 |
+| year | plain | 26.45 | 3,691.20 |
+| year | after | 26.55 | 3,691.20 |
+| year | during | 28.01 | 3,691.20 |
+| year | shuffled | 25.72 | 3,691.20 |
+
 ### Do the same weight directions separate transfer from native skills?
 
 The [sorting experiment](ACTIVATIONS.md#can-we-separate-the-transferred-update-by-its-activations) retains two of four output directions per site in Plain. Each adapter adds 368,640 parameters and 739,680 bytes. Each whole deployment has 3,245,349,888 stored parameters and occupies 1,859,228,928 bytes. Only the adapter shrank. The maximum relative error when reconstructing the update from the two complementary halves was 0.0003.

@@ -8,6 +8,24 @@ import recovery_refresh as r
 
 
 class Incremental(TestCase):
+    def test_intact_trials_preserve_prior_section_unless_an_earlier_run_changed(self):
+        active = r.recovery.rule_anchor_report
+        title = "### Later section"
+        prefix = [r.START, "| verified |"]
+        previous = "\n".join([*prefix, title, r.END])
+        with (
+            patch.object(active.anchor, "DONE"),
+            patch.object(active, "intact", return_value=[title, "| new |"]),
+            patch.object(r.recovery.rule_transfer_work, "report", return_value=[]),
+            patch.object(r.recovery, "report", return_value=["full"]),
+        ):
+            records = {active.anchor.ROOT / "new.json": 2}
+            self.assertEqual(
+                r.generate(previous, records, 1), [*prefix, title, "| new |"]
+            )
+            records[Path("old.json")] = 2
+            self.assertEqual(r.generate(previous, records, 1), ["full"])
+
     def test_late_arrival_cannot_update_only_some_tables(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

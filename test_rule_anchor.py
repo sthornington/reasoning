@@ -7,6 +7,28 @@ import rule_anchor_trial as t
 
 
 class Anchors(TestCase):
+    def test_different_phrasings_share_a_topic(self):
+        import rule_joint_report
+
+        groups = [{1, 2}, {3, 4}]
+        goal = {"Search": (4, {1, 2, 3})}
+        prior = {"Search": (4, {3})}
+        edited = {"Search": (4, {1, 2, 4})}
+        with patch.object(rule_joint_report, "families", return_value=groups):
+            rows = report.by_topic(
+                "direct", "plain", "intact", goal, prior, edited, ["Search"]
+            )
+        self.assertEqual(
+            rows,
+            [
+                "| direct | plain | intact | Search | All | 3 | 1 | 1 | 0 | 1 | 1 |",
+                "| direct | plain | intact | Search | Teacher | 2 | 1 | 1 | 1 | 0 | 1 |",
+            ],
+        )
+        self.assertFalse(
+            report.by_topic("fresh", "x", "y", goal, prior, edited, ["Search"])
+        )
+
     def test_kept_requires_same_teacher_decision(self):
         goal = {"games": (5, {0, 1, 2})}
         prior = {"games": (5, {1, 2, 3})}

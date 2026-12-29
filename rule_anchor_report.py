@@ -168,8 +168,42 @@ def sorting():
     ]
 
 
+def by_topic(panel, method, control, goal, prior, current, labels):
+    from rule_family_stats import grouped
+    from rule_joint_report import families
+
+    if panel not in trial.live.PANELS:
+        return []
+    rows = []
+    for i, label in enumerate(labels[:2]):
+        groups = families(panel, reading=bool(i))
+        for subset, mask in (
+            ("All", set().union(*groups)),
+            ("Teacher", goal[label][1]),
+        ):
+            won, lost, better, worse, tied, p = grouped(
+                groups, prior[label][1] & mask, current[label][1] & mask
+            )
+            rows.append(
+                row(
+                    panel,
+                    method,
+                    control,
+                    label,
+                    subset,
+                    won,
+                    lost,
+                    better,
+                    worse,
+                    tied,
+                    f"{p:.6g}",
+                )
+            )
+    return rows
+
+
 def behavior(study=anchor, reset=trial.RESET):
-    rows, resources = [], []
+    rows, resources, topics = [], [], []
     for panel in trial.PANELS:
         done = [a for a in study.ARMS if trial.marker(a, panel).exists()]
         if not done:
@@ -208,9 +242,23 @@ def behavior(study=anchor, reset=trial.RESET):
                 controls.append("plain")
                 if method == "sorted":
                     controls.extend(k for k in done if k != method)
-            elif method == "during":
-                controls.extend(k for k in ("plain", "shuffled") if k in scores)
+            elif method in ("after", "during"):
+                names = (
+                    ("plain",) if method == "after" else ("plain", "after", "shuffled")
+                )
+                controls.extend(k for k in names if k in scores)
             for control in controls:
+                topics.extend(
+                    by_topic(
+                        panel,
+                        method,
+                        control,
+                        goal,
+                        scores[control],
+                        scores[method],
+                        labels,
+                    )
+                )
                 rows.extend(
                     contrasts(
                         panel,
@@ -235,6 +283,18 @@ def behavior(study=anchor, reset=trial.RESET):
         "The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.",
         "",
         *table(rows),
+        *(
+            [
+                "Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.",
+                "",
+                "| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |",
+                "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+                *topics,
+                "",
+            ]
+            if topics
+            else []
+        ),
         "Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.",
         "",
         "| Panel | Method | Seconds | MiB |",
@@ -292,12 +352,15 @@ def curricula():
     ]
 
 
-def report():
+def intact():
     return (
-        curricula()
-        + study()
+        study()
         + behavior()
         + sorting()
         + behavior(trial.rank, trial.RANK_RESET)
         + behavior(trial.gain, trial.GAIN_RESET)
     )
+
+
+def report():
+    return curricula() + intact()
