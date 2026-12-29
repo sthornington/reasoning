@@ -47,6 +47,13 @@ def guards(k, before, after):
     return result
 
 
+def matched(panel, label, k, target, baseline, aligned):
+    a, b = t.e.pairs(baseline), t.e.pairs(aligned)
+    return row(
+        panel, label, k, len(a), len(b), *change(a, b), *change(a & target, b & target)
+    )
+
+
 def report():
     if not a.DONE.exists():
         return []
@@ -81,6 +88,8 @@ def report():
     }
     values = []
     control = []
+    comparisons = []
+    same = {}
     runtime = []
     doc = trial.checked("original")
     baseline = doc["modes"]["10"]["scores"]
@@ -109,6 +118,12 @@ def report():
         for panel, teacher in teachers.items():
             for suffix, label in (("", "Brief"), (" extended", "Extended")):
                 tag = panel + suffix
+                if k == "same":
+                    same[tag] = new[tag]
+                elif k in ("opposite", "pooled"):
+                    comparisons.append(
+                        matched(panel, label, k, teacher, new[tag], same[tag])
+                    )
                 values.append(
                     decisions(panel, label, k, baseline[tag], new[tag], teacher)
                 )
@@ -147,6 +162,17 @@ def report():
             "",
         ]
     )
+    if comparisons:
+        result.extend(
+            [
+                "The following comparisons take the control fit as the reference and the aligned gate as the candidate. The last three columns restrict changes to pairs the teacher solved at 768 tokens.",
+                "",
+                "| Panel | Prompt | Control | Control pairs | Aligned pairs | Gained | Lost | Net 95% interval | Teacher gains | Teacher losses | Net 95% interval |",
+                "|---|---|---|---:|---:|---:|---:|---|---:|---:|---|",
+                *comparisons,
+                "",
+            ]
+        )
     if control:
         result.extend(
             [
@@ -158,17 +184,23 @@ def report():
                 "",
             ]
         )
+    import rule_forecast_report
+
     restore = (
         "A new load of the signed file reproduced all response records after testing the three edits."
         if restored
         else "The final independent reload of the signed file is pending."
     )
-    return result + [
-        "Each short run uses all 732 prompts. Long runs use 144 prompts each. Timings exclude loading and include only the first-token schedule and any calculation. State counts the host bytes for switching up rows. Each process verifies restored rows and repeats its initial tokens. "
-        + restore,
-        "",
-        "| File | Run | Tokens | Seconds | GPU buffers MiB | State bytes |",
-        "|---|---|---:|---:|---:|---:|",
-        *runtime,
-        "",
-    ]
+    return (
+        result
+        + [
+            "Each short run uses all 732 prompts. Long runs use 144 prompts each. Timings exclude loading and include only the first-token schedule and any calculation. State counts the host bytes for switching up rows. Each process verifies restored rows and repeats its initial tokens. "
+            + restore,
+            "",
+            "| File | Run | Tokens | Seconds | GPU buffers MiB | State bytes |",
+            "|---|---|---:|---:|---:|---:|",
+            *runtime,
+            "",
+        ]
+        + (rule_forecast_report.report(baseline, same) if same else [])
+    )

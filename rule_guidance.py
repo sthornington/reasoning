@@ -36,7 +36,10 @@ def job():
 
 
 def prompts(panel):
-    bench = t.PANELS[panel]
+    return panel_prompts(t.PANELS[panel])
+
+
+def panel_prompts(bench):
     groups = bench.verified(read(bench.INPUTS))
     qs = bench.questions()
     names = m.identities(qs)
@@ -225,8 +228,8 @@ def model():
     check()
 
 
-def validate(data):
-    if set(data) != set(t.PANELS):
+def validate(data, panels=t.PANELS):
+    if set(data) != set(panels):
         raise ValueError("Incomplete panels")
     for panel in data.values():
         if set(panel) != set(FORMS):

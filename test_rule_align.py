@@ -64,6 +64,14 @@ class Alignment(unittest.TestCase):
         self.assertEqual(cells[3:7], ["1", "2", "2", "1"])
         self.assertEqual(cells[-5:], ["1", "0", "1", "0", "1"])
 
+    def test_control_contrast_tracks_disjoint_successes(self):
+        control = ["correct"] * 2 + ["timeout"] * 142
+        same = ["timeout"] * 2 + ["correct"] * 4 + ["timeout"] * 138
+        text = r.matched("P", "Brief", "pooled", {0, 2}, control, same)
+        cells = [v.strip() for v in text.split("|")[1:-1]]
+        self.assertEqual(cells[3:7], ["1", "2", "2", "1"])
+        self.assertEqual(cells[8:10], ["1", "1"])
+
     def test_fingerprint_omits_timing_only(self):
         x = t.fingerprints("MODE 1 54 6 1\n1 2 1 -\n")
         self.assertEqual(x, t.fingerprints("MODE 1 111 7 1\n1 2 1 -\n"))

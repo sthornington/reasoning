@@ -341,7 +341,9 @@ def order_followups(early_layouts, trimmed):
     import rule_duration
     import rule_end
     import rule_factor
+    import rule_fifth
     import rule_fit
+    import rule_forecast
     import rule_fresh
     import rule_guidance
     import rule_invariant
@@ -1717,16 +1719,23 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_guidance.job()
                                                     yield verb_style_copies.job("paired", "season")
                                                     yield rule_align.job()
+                                                    yield rule_fifth.prepare()
+                                                    yield rule_forecast.job()
                                                     for method in rule_align_trial.FILES:
                                                         yield rule_align_trial.job(method)
                                                     yield rule_quartet.job(rule_quartet.r.INTACT, 768)
                                                     yield rule_align_trial.job("same", "Fourth")
+                                                    for method in rule_fifth.LONG:
+                                                        yield rule_fifth.job(method, 768)
                                                     yield verb_format.job("season", "reverse")
                                                     yield rule_brief.job("Fourth")
                                                     yield early_reply.job("Fourth")
                                                     yield rule_quartet.job(rule_quartet.r.BASE, 768)
                                                     yield rule_align_trial.job("same", "Confirmation")
+                                                    yield rule_fifth.job("teacher", 768)
                                                     yield verb_style_copies.job("paired", "prior")
+                                                    for method in rule_fifth.SHORT:
+                                                        yield rule_fifth.job(method, 24)
                                                     yield rule_confirm.job(rule_confirm.r.INTACT, 768)
                                                     for method in ("ridge", "shuffled"):
                                                         yield verb_style_trial.job(method)

@@ -16169,6 +16169,89 @@ Each file contains 2,692,905,984 parameters in 1,572,387,744 bytes. We verify al
 | Fourth | pooled | 0.6078 | 0.2194 | 0.1319 |
 | Fourth | opposite | 1.2315 | 0.5770 | 0.1254 |
 
+Complete pairs out of 72, requiring both replies to match in full. The student doubles the same 24 up responses at the first answer token in every comparison. Brief and Extended both use 24 tokens without a calculation. The separate 768-token trials include independent calculations. Original is the signed student with the same schedule. Intervals resample twelve groups of names. The last five columns compare with the teacher at 768 tokens. The two short conditions measure overlap at unequal budgets.
+
+| Panel | Prompt | Gate | Original | Edited | Gained | Lost | Net 95% interval | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| Confirmation | Brief | original | 17 | 17 | 0 | 0 | +0 to +0 | 56 | 15 | 41 | 0 | 0 |
+| Confirmation | Extended | original | 4 | 4 | 0 | 0 | +0 to +0 | 56 | 4 | 52 | 0 | 0 |
+| Fourth | Brief | original | 22 | 22 | 0 | 0 | +0 to +0 | 55 | 19 | 36 | 0 | 0 |
+| Fourth | Extended | original | 6 | 6 | 0 | 0 | +0 to +0 | 55 | 6 | 49 | 0 | 0 |
+| Confirmation | Brief | same | 17 | 15 | 1 | 3 | -6 to +2 | 56 | 13 | 43 | 1 | 3 |
+| Confirmation | Extended | same | 4 | 10 | 8 | 2 | +3 to +9 | 56 | 7 | 49 | 5 | 2 |
+| Fourth | Brief | same | 22 | 23 | 3 | 2 | -5 to +6 | 55 | 20 | 35 | 2 | 1 |
+| Fourth | Extended | same | 6 | 15 | 11 | 2 | +2 to +17 | 55 | 13 | 42 | 9 | 2 |
+| Confirmation | Brief | pooled | 17 | 16 | 0 | 1 | -3 to +0 | 56 | 15 | 41 | 0 | 0 |
+| Confirmation | Extended | pooled | 4 | 2 | 0 | 2 | -5 to +0 | 56 | 2 | 54 | 0 | 2 |
+| Fourth | Brief | pooled | 22 | 19 | 2 | 5 | -7 to +1 | 55 | 16 | 39 | 1 | 4 |
+| Fourth | Extended | pooled | 6 | 2 | 0 | 4 | -9 to +0 | 55 | 2 | 53 | 0 | 4 |
+| Confirmation | Brief | opposite | 17 | 6 | 0 | 11 | -20 to -4 | 56 | 6 | 50 | 0 | 9 |
+| Confirmation | Extended | opposite | 4 | 0 | 0 | 4 | -9 to +0 | 56 | 0 | 56 | 0 | 4 |
+| Fourth | Brief | opposite | 22 | 7 | 1 | 16 | -23 to -6 | 55 | 6 | 49 | 1 | 14 |
+| Fourth | Extended | opposite | 6 | 0 | 0 | 6 | -11 to -2 | 55 | 0 | 55 | 0 | 6 |
+
+The following comparisons take the control fit as the reference and the aligned gate as the candidate. The last three columns restrict changes to pairs the teacher solved at 768 tokens.
+
+| Panel | Prompt | Control | Control pairs | Aligned pairs | Gained | Lost | Net 95% interval | Teacher gains | Teacher losses | Net 95% interval |
+|---|---|---|---:|---:|---:|---:|---|---:|---:|---|
+| Confirmation | Brief | pooled | 16 | 15 | 2 | 3 | -6 to +5 | 1 | 3 | -6 to +2 |
+| Confirmation | Extended | pooled | 2 | 10 | 8 | 0 | +4 to +12 | 5 | 0 | +2 to +8 |
+| Fourth | Brief | pooled | 19 | 23 | 5 | 1 | -1 to +9 | 5 | 1 | -1 to +9 |
+| Fourth | Extended | pooled | 2 | 15 | 15 | 2 | +5 to +22 | 13 | 2 | +4 to +18 |
+| Confirmation | Brief | opposite | 6 | 15 | 10 | 1 | +2 to +18 | 8 | 1 | +1 to +14 |
+| Confirmation | Extended | opposite | 0 | 10 | 10 | 0 | +5 to +15 | 7 | 0 | +3 to +12 |
+| Fourth | Brief | opposite | 7 | 23 | 16 | 0 | +8 to +24 | 14 | 0 | +7 to +21 |
+| Fourth | Extended | opposite | 0 | 15 | 15 | 0 | +7 to +24 | 13 | 0 | +7 to +20 |
+
+The short controls count independent replies, including one-turn requests. They cannot establish complete search performance.
+
+| Gate | Task | Cases | Original | Edited | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| same | logic | 48 | 29 | 30 | 2 | 1 |
+| same | riddle | 48 | 0 | 0 | 0 | 0 |
+| same | Verdict | 12 | 10 | 10 | 0 | 0 |
+| same | Requests | 24 | 0 | 0 | 0 | 0 |
+| same | Other | 24 | 9 | 10 | 1 | 0 |
+| pooled | logic | 48 | 29 | 29 | 2 | 2 |
+| pooled | riddle | 48 | 0 | 0 | 0 | 0 |
+| pooled | Verdict | 12 | 10 | 10 | 0 | 0 |
+| pooled | Requests | 24 | 0 | 0 | 0 | 0 |
+| pooled | Other | 24 | 9 | 8 | 0 | 1 |
+| opposite | logic | 48 | 29 | 25 | 2 | 6 |
+| opposite | riddle | 48 | 0 | 0 | 0 | 0 |
+| opposite | Verdict | 12 | 10 | 11 | 1 | 0 |
+| opposite | Requests | 24 | 0 | 0 | 0 | 0 |
+| opposite | Other | 24 | 9 | 6 | 0 | 3 |
+
+Each short run uses all 732 prompts. Long runs use 144 prompts each. Timings exclude loading and include only the first-token schedule and any calculation. State counts the host bytes for switching up rows. Each process verifies restored rows and repeats its initial tokens. A new load of the signed file reproduced all response records after testing the three edits.
+
+| File | Run | Tokens | Seconds | GPU buffers MiB | State bytes |
+|---|---|---:|---:|---:|---:|
+| original | Short replies | 1938 | 15.11 | 2,384.05 | 83072 |
+| same | Short replies | 1957 | 15.20 | 2,384.05 | 83072 |
+| pooled | Short replies | 1941 | 15.03 | 2,384.05 | 83072 |
+| opposite | Short replies | 2184 | 16.57 | 2,384.05 | 83072 |
+| restore | Short replies | 1938 | 15.10 | 2,384.05 | 83072 |
+
+### Did the swaps identify the exact pairs that changed?
+
+The [case-level check](ACTIVATIONS.md#can-gate-swaps-predict-exactly-which-complete-replies-the-edit-will-recover) compares a first-token change in the activation test with the change in complete answers after reloading the packed files. In both experiments, amplification applies to the first answer choice under the extended instruction with no work tokens. Each gain requires a previously unsuccessful pair to pass. A loss reverses that comparison. Overlap counts the same pair changing in the same direction. Each panel contains 72 pairs.
+
+The first two panels shown are retrospective. The fifth panel records the swap measurements before any free responses. Dashes mean the independent answer test is pending. All predictions are scored offline and kept out of generation.
+
+| Panel | Swap | Predicted gains | Actual gains | Overlap | Predicted losses | Actual losses | Overlap |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Confirmation | Gate, same | 6 | 8 | 5 | 1 | 2 | 0 |
+| Confirmation | Up, same | 4 | 8 | 0 | 3 | 2 | 0 |
+| Confirmation | Both, same | 12 | 8 | 2 | 0 | 2 | 0 |
+| Confirmation | Gate, opposite | 0 | 8 | 0 | 4 | 2 | 1 |
+| Confirmation | Nearby | 0 | 8 | 0 | 0 | 2 | 0 |
+| Fourth | Gate, same | 13 | 11 | 11 | 1 | 2 | 1 |
+| Fourth | Up, same | 0 | 11 | 0 | 1 | 2 | 0 |
+| Fourth | Both, same | 13 | 11 | 10 | 1 | 2 | 0 |
+| Fourth | Gate, opposite | 0 | 11 | 0 | 6 | 2 | 2 |
+| Fourth | Nearby | 0 | 11 | 0 | 0 | 2 | 0 |
+
 ### Which stage of generation changed the decision?
 
 The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) uses the two 2.69B weight files. Each writer generates work once. For each instruction pair both writers and both prompts share the shortest available length. Full counts pairs where every sequence reached 741 tokens. Original and New count correct pairs on the two live runs. Replay gives the same file its own matched work with a fixed answer boundary. Changed counts pairs solved on only one side of each comparison.

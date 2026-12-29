@@ -216,6 +216,7 @@ def report():
     import rule_brief
     import rule_confirm
     import rule_end
+    import rule_fifth_report
     import rule_persistence
     import rule_pool
     import rule_quartet
@@ -262,6 +263,7 @@ def report():
         *early_reply.report(),
         *guidance_report.report(),
         *rule_align_report.report(),
+        *rule_fifth_report.report(),
         *rule_stage.report(),
         *rule_pool.report(),
     ]

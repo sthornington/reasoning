@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+A change to 24 gate rows raised complete logic pairs from 10 to 25 out of 144 when the student answered immediately after a long instruction. With the brief instruction it slipped from 39 to 38. Both files are the same size. The 768-token test of this change is separate.
+
+The [gate experiment](INQUIRY.md#did-the-stored-gate-improve-complete-answers) follows a specific activation change into the packed file. The [budget comparison](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) below describes the earlier timing edit.
+
 The 120B teacher solved 55 of 72 new logic pairs with 768 tokens. The edited 2.69B student matched 19 of those successes in short replies, up from nine. Given 768 tokens too, it kept only five, down from six. The short-answer gain disappeared on both panels we tested with longer calculations.
 
 The [tool-use tests](INQUIRY.md#what-changed-when-we-added-one-irrelevant-card) show how a third irrelevant record disrupted a previously successful request. The [budget comparison](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) separates what fits in a short reply from what each model can do with time to work.
@@ -2200,6 +2204,47 @@ Each number counts pairs out of 72 where the first token matched both correct na
 **Can the smaller model do this by itself?** We [changed 24 gate rows](reports/cognition.md#can-we-store-the-gate-correction-in-the-smaller-model) in layer 25 of the 2.69B file. The 120B teacher selected 128 solved pairs from the first two panels. We trained the student to reproduce its own short-instruction gate response on the same question under the extended instruction. One common direction was added to twelve rows and subtracted from the other twelve, then packed to four bits. All other bytes stayed fixed. The files still have 2,692,905,984 parameters and occupy 1,572,387,744 bytes each.
 
 On the two check panels, the root mean square error of the gate response fell from 0.800 to 0.293 and from 0.809 to 0.304. Averaging the target over the two opposite rules gave errors of 0.642 and 0.608. Exchanging them made errors worse than the original. The new weights also disturbed the short-instruction responses by 0.198 and 0.176. This is a prediction about an internal signal. We score complete answers separately and count lost teacher successes.
+
+### Did the stored gate improve complete answers?
+
+**Yes, under the extended instruction with the work field closed immediately.** On two check panels the gate edit gained nineteen correct pairs and lost four. The net gain repeated across both panels. The original and edited files used the same first-token amplification, with no second prompt or answer prefix. Both had 24 tokens for the answer.
+
+| Instruction | Panel | Original /72 | Edited /72 | Gained | Lost | Teacher successes kept | Teacher successes missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Extended | Third | 4 | 10 | 8 | 2 | 7 of 56 | 49 |
+| Extended | Fourth | 6 | 15 | 11 | 2 | 13 of 55 | 42 |
+| Brief | Third | 17 | 15 | 1 | 3 | 13 of 56 | 43 |
+| Brief | Fourth | 22 | 23 | 3 | 2 | 20 of 55 | 35 |
+
+The 120B teacher had 768 tokens. Under the extended instruction, the edited student kept twenty of the teacher’s 111 successes, up from ten. That change includes fourteen gains and four losses. The [paired measurements](reports/cognition.md#can-we-store-the-gate-correction-in-the-smaller-model) give descriptive 95% intervals of three to nine and two to seventeen for the net gains on all pairs, resampling the twelve groups in each panel. The student still solved fewer pairs than the unmodified gate with the brief instruction. With that shorter instruction the edit gained four pairs and lost five, so it fails strict preservation.
+
+**Did the distinction between the two rules matter?** A control used the average of the two short targets for each pair. It solved just two pairs in each panel under the extended instruction. Relative to that control, matching each rule to its own target gained eight pairs and lost none on the third panel. On the fourth it gained fifteen and lost two. Across both panels, eighteen of the 23 gains and both losses were on teacher successes.
+
+Exchanging the two rule targets in training dropped the score to zero under the extended instruction. All three fits used the same prompts, positions, number of parameters and storage. The intervention is sensitive to which rule the example calls for. It still operates within a single puzzle family.
+
+| Gate fit across both panels | Extended pairs /144 | Brief pairs /144 | Extended teacher overlap /111 |
+|---|---:|---:|---:|
+| Original | 10 | 39 | 10 |
+| Matched rule | 25 | 38 | 20 |
+| Average of opposite rules | 4 | 35 | 4 |
+| Exchanged rules | 0 | 13 | 0 |
+
+On separate short controls, the gate edit raised the score from 29 to 30 of 48 one-question logic problems, gaining two and losing one. Neither file solved any of 48 riddles or completed any of 24 tool requests. The same twelve verdicts yielded ten correct in each file. Both runs used 2,384.05 MiB of GPU buffers and 83,072 bytes of host switching state. On this mix of 732 prompts the original took 15.11 seconds and the edit took 15.20 seconds, excluding loading. Each timing is one measurement.
+
+After all three fits, a fresh load of the original model reproduced the initial reply records on all 732 prompts in every scheduling condition.
+
+### Which individual recoveries could we predict?
+
+On the two check panels, the gate exchange identified **sixteen of the nineteen pairs the weight edit recovered** under the extended instruction. It also predicted three gains that did not happen. We counted the same question under both rules and required both first tokens for the swap and both complete answers for the stored edit.
+
+| Panel | Predicted gains | Actual gains | Same gains | Predicted losses | Actual losses | Same losses |
+|---|---:|---:|---:|---:|---:|---:|
+| Third | 6 | 8 | 5 | 1 | 2 | 0 |
+| Fourth | 13 | 11 | 11 | 1 | 2 | 1 |
+
+This [comparison](reports/cognition.md#did-the-swaps-identify-the-exact-pairs-that-changed) came after the replies. It provided little warning about damage, missing three of four losses. On the same panels, exchanging only clue responses identified none of the nineteen recoveries. The [prospective test](ACTIVATIONS.md#can-gate-swaps-predict-exactly-which-complete-replies-the-edit-will-recover) records the activation predictions before generating full replies on the fifth panel.
+
+The teacher supplied the training filter. The student's own short responses supplied the internal targets. The [fifth panel](ACTIVATIONS.md#will-the-frozen-gate-transfer-to-a-fifth-logic-panel) tests the frozen files on new name sets. The main comparison gives both teacher and student 768 tokens for independent work. A gain from answering immediately after a longer instruction cannot establish that the student can perform that work.
 
 ### When does the student stop looking for evidence?
 
