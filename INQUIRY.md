@@ -2,6 +2,8 @@
 
 A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
 
+Choosing [new channel groups at fixed size](INQUIRY.md#did-the-new-channel-groups-preserve-reasoning) made internal responses more like those of the wider model. The method with the smallest average error lost two of the original 26 paired successes and recovered none. These tests supplied the preceding tokens.
+
 The edit was [sensitive to the instructions](INQUIRY.md#what-changed-at-the-same-24-token-limit). At the same 24-token action limit it gained 29 searches under one instruction and lost five under the other. Only four searches succeeded in every setting tested, compared with six before the edit.
 
 The [search gain shrank under deliberation](INQUIRY.md#did-the-layer-22-edit-help-when-the-model-could-deliberate). The edit gained 18 searches and lost 14. It kept just 34 of the teacher's 188 successful searches. The two model sizes will also face [a controlled arithmetic comparison](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance).
@@ -8208,6 +8210,27 @@ The [Check results](reports/cognition.md#did-the-reloaded-combinations-match-the
 Depth ranked gained 13 cases over its random control and lost four. Against Depth Low it gained four and lost seven. Half ranked gained 24 and lost six against its random control. Against Half High it gained five and lost seven. No ranked file retained every skill. At 1.57 GB both new files failed every database-first case. At 1.72 GB both failed every web-first case.
 
 The larger prediction error already appeared on the examples used to choose the layout. The model of layer effects predicted 85 passes for Half ranked. It passed 71, missing 18 predicted successes and adding four. The worst retained fraction across skills was predicted to be 45.5% but fell to zero. Depth ranked matched the 43 predicted passes in total while exchanging three cases in each direction. This limits how much we can trust a sum of individual effects when several layers change together.
+
+### Did the new channel groups preserve reasoning?
+
+**Matching the wider student's internal response more closely did not preserve more complete decisions.** We reopened the choice of [which channels to retain](ACTIVATIONS.md#can-the-remaining-channels-correct-an-earlier-cut) at all nine narrowed layers in Half High. We used 56 matched pairs to select the weights and 56 separate pairs to test them. The same deployment budget allowed 2,969,616,384 parameters in 1,716,786,560 bytes, including a 1,347,936-byte adapter. All four exports reproduced the assembled scores after reload. Rollback reproduced both original layouts.
+
+Each pair changes one part of a problem. At the position before the answers diverge, compare the difference between the two internal states with the same difference in the wider student. The error below is the relative squared error averaged equally across six tasks. Lower is closer. Local protects a single layer's output. Path tries to correct errors left by earlier cuts. Paired also protects differences within matching problems. Rotated deliberately mismatches the two sides during selection.
+
+| Method | Groups exchanged | Difference error | Product pairs /16 | Tool pairs /24 | Other pairs /16 | Total /56 | Broader checks /120 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full student | — | 0 | 15 | 11 | 16 | 42 | 104 |
+| Half High | 0 | 0.4645 | 11 | 0 | 15 | 26 | 73 |
+| Local | 29 | 0.4642 | 8 | 0 | 16 | 24 | 72 |
+| Path | 30 | 0.4370 | 5 | 0 | 15 | 20 | 61 |
+| Paired | 33 | 0.4121 | 9 | 0 | 15 | 24 | 72 |
+| Rotated | 29 | 0.4204 | 5 | 0 | 16 | 21 | 68 |
+
+The [measurements by layer and skill](reports/cognition.md#which-channel-groups-can-replace-the-original-cuts-in-half-high) support the prediction about average internal error. Paired reduced it by 11.3% relative to Half High and 2.0% relative to Rotated. Replacing just the original groups on the same incoming state reduced average difference error immediately at eight of nine layers. The narrower prediction about behavior failed. Paired lost two multiplication pairs, gained none and retained all four already solved arithmetic pairs.
+
+**Why the full responses matter.** On the broader checks Paired gained ten passes and lost eleven. It improved from nine to twelve when both sources were missing and from four to ten with an unrelated measurement. It fell from nine to two when a relevant measurement was available. None of the compressed layouts completed a paired tool problem under both source conditions. Paired and Rotated agreed on 85 of 108 discretionary group removals. Their aggregate error difference was small, and the control actually had less error on the tool states.
+
+The evaluator supplies the correct preceding tokens at each prediction, including earlier work on arithmetic and ordering. The full student is the internal reference. These scores cannot establish performance against the 120B teacher or tell us whether the smaller systems can generate that work independently. The [unaided arithmetic test](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance) removes that assistance.
 
 ### Which restoration effects repeated?
 

@@ -155,3 +155,41 @@ class Groups(TestCase):
                     final = g.final_states(engine, split)
                 self.assertEqual(g.errors(final, ref[2][-1]), held["final"])
                 g.check_replay(engine, book, ref)
+
+
+class PairedReport(TestCase):
+    def test_later_action_excludes_only_its_own_pair(self):
+        import rule_group_report as report
+
+        rows = {key: [[1, True] for _ in range(n)] for key, n in f.mix.SIZES.items()}
+        complete = report.paired(rows)
+        self.assertEqual(len(complete), 56)
+        for key, idx in (
+            ("product", 5),
+            ("measured", 3),
+            ("unrelated", 4),
+            ("replaced", 4),
+            ("ordering", 7),
+        ):
+            rows[key][idx] = [-1, False]
+        self.assertEqual(
+            complete - report.paired(rows),
+            {("product", 2), ("tools", 3), ("tools", 16), ("ordering", 3)},
+        )
+
+    def test_mask_agreement_excludes_padding(self):
+        import rule_group_report as report
+
+        end = f.b.cut.COUNT - 1
+        data = {
+            "original": [[0, 1, end], [], [end]],
+            "files": {"new": {"mask": [[0, 2, end], [], [end]]}},
+        }
+        self.assertEqual(
+            list(report.mask_lines(data, SimpleNamespace(PARENT="old"))),
+            ["| old | new | 1 | 1 | 1 | 0.12 |"],
+        )
+        data["files"]["new"]["mask"][2] = []
+        self.assertRaises(
+            ValueError, list, report.mask_lines(data, SimpleNamespace(PARENT="old"))
+        )

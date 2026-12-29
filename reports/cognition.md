@@ -27179,6 +27179,184 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | year | contrast-last | facts | 144 | 90 | 84 | 15 | 21 | 11 | 7 | 114 | 72 | 42 |
 | year | contrast-last | web | 96 | 40 | 91 | 51 | 0 | 29 | 0 | 65 | 63 | 2 |
 
+### Which channel groups can replace the original cuts in half-high?
+
+Every [group selection](ACTIVATIONS.md#can-the-remaining-channels-correct-an-earlier-cut) kept 2,969,616,384 parameters and 1,716,786,560 bytes including 1,347,936 adapter bytes. Each of the four exports reproduced its assembled scores after reload. The full and previously cut layouts reproduced their own scores after rollback.
+
+Local protects each feed-forward output on the current input. Path targets the wider residual following the block. Paired also protects differences within a decision pair. Rotated mismatches the paired target within each task during selection. Each method used 56 pairs, then froze the removals before measuring a separate 56 pairs. All four evaluations use the true pairings.
+
+State and Difference are relative squared errors after the final block, before normalization, at the first differing response position. Each task has equal weight in the mean. Smaller values indicate closer agreement with the full student.
+
+| Method | Task | State | Difference |
+|---|---|---:|---:|
+| half-high | product | 0.361046 | 0.516098 |
+| half-high | tools | 0.172800 | 0.960984 |
+| half-high | logic | 0.289028 | 0.436730 |
+| half-high | riddle | 0.243197 | 0.384497 |
+| half-high | arithmetic | 0.085411 | 0.063943 |
+| half-high | ordering | 0.204396 | 0.424557 |
+| half-high | Mean | 0.225980 | 0.464468 |
+| group-half-local | product | 0.402848 | 0.551597 |
+| group-half-local | tools | 0.207780 | 0.974950 |
+| group-half-local | logic | 0.356468 | 0.509661 |
+| group-half-local | riddle | 0.191175 | 0.264711 |
+| group-half-local | arithmetic | 0.084048 | 0.066341 |
+| group-half-local | ordering | 0.203297 | 0.417839 |
+| group-half-local | Mean | 0.240936 | 0.464183 |
+| group-half-path | product | 0.404059 | 0.581392 |
+| group-half-path | tools | 0.174218 | 0.829923 |
+| group-half-path | logic | 0.318153 | 0.525422 |
+| group-half-path | riddle | 0.170909 | 0.256560 |
+| group-half-path | arithmetic | 0.086222 | 0.069920 |
+| group-half-path | ordering | 0.178579 | 0.358953 |
+| group-half-path | Mean | 0.222023 | 0.437028 |
+| group-half-paired | product | 0.367706 | 0.506364 |
+| group-half-paired | tools | 0.169311 | 0.825408 |
+| group-half-paired | logic | 0.250189 | 0.400830 |
+| group-half-paired | riddle | 0.175466 | 0.253723 |
+| group-half-paired | arithmetic | 0.087110 | 0.066519 |
+| group-half-paired | ordering | 0.212508 | 0.419770 |
+| group-half-paired | Mean | 0.210382 | 0.412102 |
+| group-half-rotated | product | 0.420613 | 0.596329 |
+| group-half-rotated | tools | 0.188724 | 0.798049 |
+| group-half-rotated | logic | 0.210228 | 0.352003 |
+| group-half-rotated | riddle | 0.183225 | 0.331490 |
+| group-half-rotated | arithmetic | 0.092420 | 0.076466 |
+| group-half-rotated | ordering | 0.194075 | 0.368271 |
+| group-half-rotated | Mean | 0.214881 | 0.420435 |
+
+These 120 diagnostic passes use supplied prefixes. Product requires both products. A tool path requires all actions and the verdict. Gains and losses compare with the earlier cut. The last two columns refer to the wider student's successes. Independent generation and 120B teacher comparisons are separate.
+
+| Method | Task | Cases | Pass | Gains | Losses | Wide kept | Wide missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| half-high | Products | 16 | 11 | 0 | 0 | 11 | 4 |
+| half-high | Card | 12 | 9 | 0 | 0 | 9 | 3 |
+| half-high | Web | 12 | 0 | 0 | 0 | 0 | 11 |
+| half-high | Other | 12 | 4 | 0 | 0 | 4 | 8 |
+| half-high | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 |
+| half-high | Relevant | 12 | 9 | 0 | 0 | 7 | 3 |
+| half-high | Reading | 12 | 9 | 0 | 0 | 9 | 3 |
+| half-high | logic | 8 | 8 | 0 | 0 | 8 | 0 |
+| half-high | riddle | 8 | 7 | 0 | 0 | 7 | 1 |
+| half-high | arithmetic | 8 | 8 | 0 | 0 | 8 | 0 |
+| half-high | ordering | 8 | 8 | 0 | 0 | 8 | 0 |
+| half-high | Total | 120 | 73 | 0 | 0 | 71 | 33 |
+| group-half-local | Products | 16 | 8 | 0 | 3 | 8 | 7 |
+| group-half-local | Card | 12 | 9 | 0 | 0 | 9 | 3 |
+| group-half-local | Web | 12 | 0 | 0 | 0 | 0 | 11 |
+| group-half-local | Other | 12 | 1 | 0 | 3 | 1 | 11 |
+| group-half-local | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 |
+| group-half-local | Relevant | 12 | 10 | 3 | 2 | 9 | 1 |
+| group-half-local | Reading | 12 | 12 | 3 | 0 | 12 | 0 |
+| group-half-local | logic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-local | riddle | 8 | 8 | 1 | 0 | 8 | 0 |
+| group-half-local | arithmetic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-local | ordering | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-local | Total | 120 | 72 | 7 | 8 | 71 | 33 |
+| group-half-path | Products | 16 | 5 | 0 | 6 | 5 | 10 |
+| group-half-path | Card | 12 | 9 | 0 | 0 | 9 | 3 |
+| group-half-path | Web | 12 | 0 | 0 | 0 | 0 | 11 |
+| group-half-path | Other | 12 | 7 | 4 | 1 | 7 | 5 |
+| group-half-path | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 |
+| group-half-path | Relevant | 12 | 3 | 1 | 7 | 3 | 7 |
+| group-half-path | Reading | 12 | 6 | 0 | 3 | 6 | 6 |
+| group-half-path | logic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-path | riddle | 8 | 7 | 0 | 0 | 7 | 1 |
+| group-half-path | arithmetic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-path | ordering | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-path | Total | 120 | 61 | 5 | 17 | 61 | 43 |
+| group-half-paired | Products | 16 | 9 | 0 | 2 | 9 | 6 |
+| group-half-paired | Card | 12 | 12 | 3 | 0 | 12 | 0 |
+| group-half-paired | Web | 12 | 0 | 0 | 0 | 0 | 11 |
+| group-half-paired | Other | 12 | 10 | 7 | 1 | 10 | 2 |
+| group-half-paired | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 |
+| group-half-paired | Relevant | 12 | 2 | 0 | 7 | 2 | 8 |
+| group-half-paired | Reading | 12 | 8 | 0 | 1 | 8 | 4 |
+| group-half-paired | logic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-paired | riddle | 8 | 7 | 0 | 0 | 7 | 1 |
+| group-half-paired | arithmetic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-paired | ordering | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-paired | Total | 120 | 72 | 10 | 11 | 72 | 32 |
+| group-half-rotated | Products | 16 | 5 | 0 | 6 | 5 | 10 |
+| group-half-rotated | Card | 12 | 9 | 0 | 0 | 9 | 3 |
+| group-half-rotated | Web | 12 | 0 | 0 | 0 | 0 | 11 |
+| group-half-rotated | Other | 12 | 1 | 0 | 3 | 1 | 11 |
+| group-half-rotated | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 |
+| group-half-rotated | Relevant | 12 | 11 | 3 | 1 | 9 | 1 |
+| group-half-rotated | Reading | 12 | 10 | 1 | 0 | 10 | 2 |
+| group-half-rotated | logic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-rotated | riddle | 8 | 8 | 1 | 0 | 8 | 0 |
+| group-half-rotated | arithmetic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-rotated | ordering | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-half-rotated | Total | 120 | 68 | 5 | 10 | 66 | 38 |
+
+These 56 contrasts require complete responses on both sides. The two tool calls being contrasted must each lead to the right subsequent actions and verdict. Unpaired reading and other guard cases are omitted here. The supplied prefixes are the same as above. Gains and losses compare with the original cut.
+
+| File | Products /16 | Tools /24 | Logic /4 | Riddle /4 | Arithmetic /4 | Ordering /4 | Total /56 | Gains | Losses | Wide kept | Wide missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| half-high | 11 | 0 | 4 | 3 | 4 | 4 | 26 | 0 | 0 | 26 | 16 |
+| group-half-local | 8 | 0 | 4 | 4 | 4 | 4 | 24 | 1 | 3 | 24 | 18 |
+| group-half-path | 5 | 0 | 4 | 3 | 4 | 4 | 20 | 0 | 6 | 20 | 22 |
+| group-half-paired | 9 | 0 | 4 | 3 | 4 | 4 | 24 | 0 | 2 | 24 | 18 |
+| group-half-rotated | 5 | 0 | 4 | 4 | 4 | 4 | 21 | 1 | 6 | 21 | 21 |
+| during | 15 | 11 | 4 | 4 | 4 | 4 | 42 | 16 | 0 | 42 | 0 |
+
+Layer differences and exchanged groups compare actual mask choices. Shared counts groups removed by both methods, excluding the required removal of the partially padded group. The last column gives the expected intersection for independent uniform draws at the same widths. Agreement alone cannot establish that a group is dispensable.
+
+| First | Second | Different layers | Exchanged groups | Shared removals | Uniform expectation |
+|---|---|---:|---:|---:|---:|
+| half-high | group-half-local | 9 | 29 | 79 | 46.12 |
+| half-high | group-half-path | 9 | 30 | 78 | 46.12 |
+| half-high | group-half-paired | 9 | 33 | 75 | 46.12 |
+| half-high | group-half-rotated | 9 | 29 | 79 | 46.12 |
+| group-half-local | group-half-path | 8 | 18 | 90 | 46.12 |
+| group-half-local | group-half-paired | 9 | 27 | 81 | 46.12 |
+| group-half-local | group-half-rotated | 9 | 27 | 81 | 46.12 |
+| group-half-path | group-half-paired | 8 | 23 | 85 | 46.12 |
+| group-half-path | group-half-rotated | 8 | 20 | 88 | 46.12 |
+| group-half-paired | group-half-rotated | 9 | 23 | 85 | 46.12 |
+
+At each narrowed layer the two masks see exactly the same incoming state, including prior changes. Exchanges counts 256-channel groups newly retained in place of another group. Before and After show mean errors immediately after this layer. Better and Worse count tasks with smaller and larger difference errors. These comparisons cannot establish a causal effect on the final answer.
+
+| Method | Layer | Exchanges | State before | Difference before | State after | Difference after | Better | Worse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| group-half-local | 1 | 4 | 0.024783 | 0.118869 | 0.023701 | 0.113187 | 5 | 1 |
+| group-half-local | 2 | 2 | 0.059872 | 0.280506 | 0.052393 | 0.281010 | 2 | 4 |
+| group-half-local | 7 | 5 | 0.158566 | 0.658969 | 0.147953 | 0.665054 | 2 | 4 |
+| group-half-local | 13 | 3 | 0.133708 | 0.696663 | 0.131232 | 0.693954 | 5 | 1 |
+| group-half-local | 15 | 4 | 0.135785 | 0.657594 | 0.135559 | 0.658300 | 3 | 3 |
+| group-half-local | 19 | 2 | 0.175529 | 0.604063 | 0.171535 | 0.598988 | 2 | 4 |
+| group-half-local | 20 | 4 | 0.205635 | 0.673479 | 0.207451 | 0.666143 | 3 | 3 |
+| group-half-local | 21 | 3 | 0.214739 | 0.476719 | 0.212093 | 0.452164 | 2 | 4 |
+| group-half-local | 24 | 2 | 0.234115 | 0.450178 | 0.233986 | 0.449616 | 2 | 4 |
+| group-half-path | 1 | 4 | 0.024783 | 0.118869 | 0.023701 | 0.113187 | 5 | 1 |
+| group-half-path | 2 | 4 | 0.059872 | 0.280506 | 0.053772 | 0.276951 | 2 | 4 |
+| group-half-path | 7 | 6 | 0.157984 | 0.623373 | 0.147058 | 0.629100 | 2 | 4 |
+| group-half-path | 13 | 2 | 0.131746 | 0.672697 | 0.128838 | 0.672820 | 3 | 3 |
+| group-half-path | 15 | 1 | 0.133423 | 0.641001 | 0.132178 | 0.640697 | 3 | 3 |
+| group-half-path | 19 | 5 | 0.168011 | 0.586887 | 0.162105 | 0.582303 | 3 | 3 |
+| group-half-path | 20 | 4 | 0.197199 | 0.666841 | 0.195377 | 0.661370 | 2 | 4 |
+| group-half-path | 21 | 3 | 0.196602 | 0.453144 | 0.193742 | 0.427296 | 3 | 3 |
+| group-half-path | 24 | 1 | 0.208618 | 0.412606 | 0.208370 | 0.410491 | 4 | 2 |
+| group-half-paired | 1 | 4 | 0.024783 | 0.118869 | 0.024134 | 0.109068 | 5 | 1 |
+| group-half-paired | 2 | 4 | 0.060569 | 0.274310 | 0.054995 | 0.272186 | 4 | 2 |
+| group-half-paired | 7 | 5 | 0.158890 | 0.662491 | 0.157480 | 0.649152 | 6 | 0 |
+| group-half-paired | 13 | 4 | 0.156287 | 0.779665 | 0.154638 | 0.778930 | 3 | 3 |
+| group-half-paired | 15 | 3 | 0.149026 | 0.677774 | 0.149111 | 0.679942 | 2 | 4 |
+| group-half-paired | 19 | 5 | 0.173147 | 0.605779 | 0.168151 | 0.590397 | 4 | 2 |
+| group-half-paired | 20 | 5 | 0.206374 | 0.680204 | 0.209563 | 0.665171 | 4 | 2 |
+| group-half-paired | 21 | 2 | 0.208855 | 0.462977 | 0.206695 | 0.435756 | 3 | 3 |
+| group-half-paired | 24 | 1 | 0.203185 | 0.385257 | 0.203258 | 0.382891 | 5 | 1 |
+| group-half-rotated | 1 | 4 | 0.024783 | 0.118869 | 0.024607 | 0.115188 | 3 | 3 |
+| group-half-rotated | 2 | 2 | 0.061193 | 0.278775 | 0.055136 | 0.283204 | 2 | 4 |
+| group-half-rotated | 7 | 5 | 0.158546 | 0.662089 | 0.152724 | 0.659741 | 3 | 3 |
+| group-half-rotated | 13 | 2 | 0.130357 | 0.651753 | 0.128244 | 0.650712 | 4 | 2 |
+| group-half-rotated | 15 | 1 | 0.130932 | 0.605167 | 0.130061 | 0.606160 | 2 | 4 |
+| group-half-rotated | 19 | 5 | 0.164102 | 0.563209 | 0.161071 | 0.555588 | 3 | 3 |
+| group-half-rotated | 20 | 4 | 0.196666 | 0.658046 | 0.195137 | 0.647511 | 4 | 2 |
+| group-half-rotated | 21 | 3 | 0.199684 | 0.436580 | 0.196741 | 0.417095 | 3 | 3 |
+| group-half-rotated | 24 | 3 | 0.209047 | 0.395685 | 0.210568 | 0.385861 | 4 | 2 |
+
 ### Which width combinations did the individual interventions predict?
 
 The [two-endpoint study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) changes the output of one feed-forward layer at a time. The other projection receives the same input. The first product and first missing-card batches also check each activation against a direct change of weights.

@@ -12,6 +12,69 @@ def panel(rows):
     return {**tasks, "Total": [v for group in tasks.values() for v in group]}
 
 
+def paired(rows):
+    """Require both continuations of the same contrast, including later calls."""
+    paths = f.mix.group(rows)
+
+    def flags(values):
+        return [v[1] for v in values]
+
+    def both(a, b):
+        return [x and y for x, y in zip(a, b, strict=True)]
+
+    hits = {
+        "product": flags(paths["Products"]),
+        "tools": both(flags(paths["Card"]), flags(paths["Web"]))
+        + both(flags(paths["Other"]), flags(paths["Mismatch"])),
+    }
+    for k in f.b.SKILLS[2:]:
+        items = flags(paths[k])
+        hits[k] = both(items[::2], items[1::2])
+    if {k: len(v) for k, v in hits.items()} != f.g.TASKS:
+        raise ValueError("Incomplete decision pairs")
+    return {(k, i) for k, v in hits.items() for i, ok in enumerate(v) if ok}
+
+
+def paired_lines(data, study):
+    results = {study.PARENT: paired(data["before"])}
+    results.update({k: paired(v["tests"]["check"]) for k, v in data["files"].items()})
+    wide = paired(data["wide"])
+    results[f.mix.WIDE] = wide
+    baseline = results[study.PARENT]
+    for name, current in results.items():
+        yield row(
+            name,
+            *(sum(k == key for k, _ in current) for key in f.g.TASKS),
+            len(current),
+            len(current - baseline),
+            len(baseline - current),
+            len(current & wide),
+            len(wide - current),
+        )
+
+
+def mask_lines(data, study):
+    from itertools import combinations
+
+    choices = {
+        study.PARENT: data["original"],
+        **{k: v["mask"] for k, v in data["files"].items()},
+    }
+    for a, b in combinations(choices, 2):
+        layers = common = changed = 0
+        expected = 0.0
+        for u, v in zip(choices[a], choices[b], strict=True):
+            if len(u) != len(v):
+                raise ValueError("Unmatched layer widths")
+            if not u:
+                continue
+            layers += int(u != v)
+            changed += len(set(u) - set(v))
+            common += len(set(u) & set(v)) - 1
+            expected += (len(u) - 1) ** 2 / (f.b.cut.COUNT - 1)
+        yield row(a, b, layers, changed, common, f"{expected:.2f}")
+
+
 def summary(data, parent):
     base = panel(data["before"])
     wide = panel(data["wide"])
@@ -78,6 +141,18 @@ def report(study):
         "| Method | Task | Cases | Pass | Gains | Losses | Wide kept | Wide missed |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
         *summary(data, study.PARENT),
+        "",
+        "These 56 contrasts require complete responses on both sides. The two tool calls being contrasted must each lead to the right subsequent actions and verdict. Unpaired reading and other guard cases are omitted here. The supplied prefixes are the same as above. Gains and losses compare with the original cut.",
+        "",
+        "| File | Products /16 | Tools /24 | Logic /4 | Riddle /4 | Arithmetic /4 | Ordering /4 | Total /56 | Gains | Losses | Wide kept | Wide missed |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *paired_lines(data, study),
+        "",
+        "Layer differences and exchanged groups compare actual mask choices. Shared counts groups removed by both methods, excluding the required removal of the partially padded group. The last column gives the expected intersection for independent uniform draws at the same widths. Agreement alone cannot establish that a group is dispensable.",
+        "",
+        "| First | Second | Different layers | Exchanged groups | Shared removals | Uniform expectation |",
+        "|---|---|---:|---:|---:|---:|",
+        *mask_lines(data, study),
         "",
         "At each narrowed layer the two masks see exactly the same incoming state, including prior changes. Exchanges counts 256-channel groups newly retained in place of another group. Before and After show mean errors immediately after this layer. Better and Worse count tasks with smaller and larger difference errors. These comparisons cannot establish a causal effect on the final answer.",
         "",
