@@ -706,6 +706,7 @@ def intact():
     import rule_group_slope_report
     import rule_handoff_report
     import rule_kept_report
+    import rule_letter_roles
     import rule_local_fidelity
     import rule_local_report
     import rule_local_switch
@@ -809,6 +810,7 @@ def intact():
         + rule_budget_panel.report()
         + rule_budget_time.report()
         + rule_balance_parts.report()
+        + rule_letter_roles.report()
         + rule_narrow_report.openings()
         + rule_local_switch.outcomes()
         + rule_narrow_report.outcomes()

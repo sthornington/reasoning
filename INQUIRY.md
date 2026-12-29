@@ -8572,6 +8572,8 @@ The [case comparison](reports/cognition.md#which-teacher-successes-did-all-three
 
 On the 113 shared search misses, W lacked sufficient evidence on 107, H on 107 and E on 106. The first request exhausted the token allowance on 91, 20 and 31 respectively. Across [two short ways of requesting an action](INQUIRY.md#what-changed-at-the-same-24-token-limit), at least one file solved 81 of those 113 searches. W alone solved 71 in at least one short setting. That leaves an opportunity to learn when to issue a call. These are retrospective counts across settings selected after seeing the errors. We cannot choose the successful setting at deployment from these counts.
 
+Across the three earlier riddle draws the wider student gave 46 valid three-letter replies. On 24 of the 29 wrong middle letters, the reply matched the second character of the intended word instead of the requested third. Every wrong middle letter occurred more than once in the clues. A [new position test](ACTIVATIONS.md#does-the-student-use-the-ordinal-or-the-output-position) uses twelve different letters per puzzle to distinguish positions.
+
 ### What did the smaller student lose in arithmetic?
 
 **Half High kept nine of 16 teacher successes on new calculations. Supplying two intermediate results recovered six of the seven misses without losing any of the nine.** The 120B teacher and the full student each solved all 16 in every condition. Each history has two versions that differ in one withdrawal. Taking one more item must reduce the final count by one. We required both answers to be exactly correct.

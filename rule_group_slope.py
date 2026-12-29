@@ -45,7 +45,7 @@ def model(name):
     return path(name).with_suffix(".base.gguf")
 
 
-def config():
+def signal_config():
     return {
         "version": 1,
         "source": read(SOURCE.DONE)["digest"],
@@ -56,6 +56,10 @@ def config():
         "probes": list(PROBES),
         "batch": m.BATCH,
     }
+
+
+def config():
+    return {**signal_config(), "version": 2, "padded_group": b.cut.COUNT - 1}
 
 
 def bottleneck(logits, batch):
@@ -149,7 +153,7 @@ def weights():
     ]
 
 
-def minimum(values, mass):
+def minimum(values, mass, *, padded=False):
     """Search all triples using their Gram matrix, including cancellation."""
     if len(mass) != len(values) or not mass or len(values[0]) <= DROP:
         raise ValueError("Invalid score matrix")
@@ -175,7 +179,10 @@ def minimum(values, mass):
             + 2 * (gram[j][i] + gram[k][i] + gram[k][j])
         )
 
-    return list(min(itertools.combinations(range(len(cols)), DROP), key=score))
+    pool = itertools.combinations(range(len(cols)), DROP)
+    if padded:
+        pool = (ids for ids in pool if ids[-1] == len(cols) - 1)
+    return list(min(pool, key=score))
 
 
 def select(original, signals):
@@ -188,11 +195,19 @@ def select(original, signals):
             len(v) != 2 or any(len(row) != len(kept) for row in v) for v in vals
         ):
             raise ValueError("Lost response or channel")
-        choices = [minimum([v[j] for v in vals], mass) for j in range(2)] + [
-            sorted(rng.sample(range(len(kept)), DROP))
-        ]
+        # The last physical block contains 96 padding channels. Keep the
+        # entire block in the objective even when the choice is mandatory.
+        padded = (b.cut.COUNT - 1) in kept
+        other = sorted(rng.sample(range(len(kept) - int(padded)), DROP - int(padded)))
+        if padded:
+            other.append(len(kept) - 1)
+        choices = [
+            minimum([v[j] for v in vals], mass, padded=padded) for j in range(2)
+        ] + [other]
         for k, ids in zip(METHODS, choices, strict=True):
             masks[k].append(sorted(removed + [kept[i] for i in ids]))
+    for mask in masks.values():
+        f.validate_mask(mask, [len(v) + DROP for v in original])
     return masks
 
 
@@ -321,7 +336,7 @@ def probes(engine, split, old, books, cuts, reduced, base):
     return result
 
 
-def experiment(gg, src, engine, source, cfg):
+def experiment(gg, src, engine, source):
     original = source["original"]
     cuts = [len(mask) for mask in original]
     reduced = [n + DROP for n in cuts]
@@ -333,6 +348,7 @@ def experiment(gg, src, engine, source, cfg):
     panels = mix.prepare(engine)
     train = panels["selection"]
     checkpoint = ROOT / "selection.json"
+    cfg = signal_config()
     if checkpoint.is_file():
         frozen = read(checkpoint)
         if frozen["config"] != cfg or digest(frozen["data"]) != frozen["digest"]:
@@ -401,7 +417,7 @@ def run():
     gg, src, sha, engine = mix.load_model()
     fingerprint = q.m.base.fingerprint(engine.model)
     with torch.no_grad():
-        data = experiment(gg, src, engine, source, cfg)
+        data = experiment(gg, src, engine, source)
     if (
         cfg != config()
         or checksum(src) != sha

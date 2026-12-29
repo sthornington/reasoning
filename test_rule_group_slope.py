@@ -36,18 +36,28 @@ class Slope(TestCase):
     def test_masks_remain_nested(self):
         w = s.weights()
         self.assertAlmostEqual(sum(w), 6.0)
-        old = [[1]]
+        old = [[4]]
         rows = [[[1, -1, 0, 8], [9, 1, -1, 0]] for _ in w]
         with patch.object(s.b.cut, "COUNT", 5):
             masks = s.select(old, [rows])
-            self.assertEqual(masks["path"], [[0, 1, 2, 3]])
+            self.assertEqual(masks["path"], [[0, 1, 2, 4]])
             self.assertEqual(masks["point"], [[1, 2, 3, 4]])
             self.assertEqual(masks, s.select(old, [rows]))
             self.assertRaises(ValueError, s.select, old, [rows[1:]])
             self.assertEqual(
-                s.prediction([1], masks["path"][0], rows), [[0] * len(w), [9] * len(w)]
+                s.prediction([4], masks["path"][0], rows), [[0] * len(w), [9] * len(w)]
             )
             self.assertRaises(ValueError, s.prediction, [1], [0, 2, 3], rows)
+
+    def test_padding_is_mandatory_and_contributes_to_score(self):
+        rows = [[[0, 0, 0, -5, 5], [0, 0, 0, 0, 5]] for _ in s.weights()]
+        with patch.object(s.b.cut, "COUNT", 5):
+            masks = s.select([[]], [rows])
+            self.assertEqual(masks["path"], [[0, 3, 4]])
+            self.assertEqual(masks["point"], [[0, 1, 4]])
+            for mask in masks.values():
+                self.assertEqual(len(mask[0]), 3)
+                self.assertEqual(mask[0][-1], 4)
 
     @skipIf(torch is None, "requires torch")
     def test_bottleneck_ties_and_rival(self):

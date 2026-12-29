@@ -43,6 +43,7 @@ def sequence_jobs():
     import rule_handoff
     import rule_joint_trial as trial
     import rule_joint_year as year
+    import rule_letter_roles
     import rule_local_fidelity
     import rule_product_alone
     import rule_product_digits
@@ -293,6 +294,7 @@ def sequence_jobs():
                                 yield rule_anchor_trial.job(arm, "direct")
                             # Check the 91 first-call timeouts on the wider student.
                             yield rule_transfer_stop.job("during", "reserve")
+                            yield from rule_letter_roles.jobs()
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "year")
                     yield from rule_product_alone.jobs(sites.ARMS)
