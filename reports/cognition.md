@@ -16251,6 +16251,11 @@ The first two panels shown are retrospective. The fifth panel records the swap m
 | Fourth | Both, same | 13 | 11 | 10 | 1 | 2 | 0 |
 | Fourth | Gate, opposite | 0 | 11 | 0 | 6 | 2 | 2 |
 | Fourth | Nearby | 0 | 11 | 0 | 0 | 2 | 0 |
+| Fifth | Gate, same | 10 | – | – | 2 | – | – |
+| Fifth | Up, same | 1 | – | – | 2 | – | – |
+| Fifth | Both, same | 10 | – | – | 3 | – | – |
+| Fifth | Gate, opposite | 0 | – | – | 5 | – | – |
+| Fifth | Nearby | 0 | – | – | 0 | – | – |
 
 ### Which stage of generation changed the decision?
 

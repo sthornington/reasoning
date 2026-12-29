@@ -2244,6 +2244,8 @@ On the two check panels, the gate exchange identified **sixteen of the nineteen 
 
 This [comparison](reports/cognition.md#did-the-swaps-identify-the-exact-pairs-that-changed) came after the replies. It provided little warning about damage, missing three of four losses. On the same panels, exchanging only clue responses identified none of the nineteen recoveries. The [prospective test](ACTIVATIONS.md#can-gate-swaps-predict-exactly-which-complete-replies-the-edit-will-recover) records the activation predictions before generating full replies on the fifth panel.
 
+**Fifth-panel forecast recorded before decoding.** The gate swap predicts ten specific gains and two losses among 72 pairs. The clue-only control predicts one gain and the nearby control predicts none. These are predictions. To pass, at least five of the ten predicted gains must occur, and the gate swap must identify at least half of all actual gains and more than either control.
+
 The teacher supplied the training filter. The student's own short responses supplied the internal targets. The [fifth panel](ACTIVATIONS.md#will-the-frozen-gate-transfer-to-a-fifth-logic-panel) tests the frozen files on new name sets. The main comparison gives both teacher and student 768 tokens for independent work. A gain from answering immediately after a longer instruction cannot establish that the student can perform that work.
 
 ### When does the student stop looking for evidence?
