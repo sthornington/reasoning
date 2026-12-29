@@ -213,6 +213,8 @@ def sequence_jobs():
             for role in (*budgets[1].ARMS, *aligned[0].ARMS, *aligned[1].ARMS):
                 yield rule_budget_boundary.job(role)
             yield from rule_budget_panel.jobs()
+            for role in rule_transfer_work.LOCAL:
+                yield rule_transfer_work.job(role)
             for arm in (
                 *rule_anchor_trial.budget.ARMS,
                 *local_repair.ARMS,
@@ -271,7 +273,7 @@ def sequence_jobs():
     for method in rule_anchor_trial.route.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     for method in rule_transfer_work.ARMS:
-        if method not in (*rule_anchor_trial.ARMS, *rule_transfer_work.NARROW):
+        if method not in (*rule_anchor_trial.ARMS, *rule_transfer_work.NARROW, *rule_transfer_work.LOCAL):
             yield rule_transfer_work.job(method)
 
 

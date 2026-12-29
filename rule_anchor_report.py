@@ -635,6 +635,7 @@ def intact():
     import rule_exchange_report
     import rule_kept_report
     import rule_local_report
+    import rule_local_switch
     import rule_narrow_report
     import rule_prefix_report
     import rule_product_alone_report
@@ -680,6 +681,7 @@ def intact():
         + rule_budget_boundary.report()
         + rule_budget_panel.report()
         + rule_narrow_report.openings()
+        + rule_local_switch.outcomes()
         + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()

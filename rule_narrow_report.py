@@ -21,7 +21,7 @@ def teacher(panel):
     }
 
 
-def comparisons(qs, rows, book, cat):
+def comparisons(qs, rows, book, cat, limit=24):
     groups = {}
     for q, rec in zip(qs, rows, strict=True):
         if rec["uid"] != q["uid"]:
@@ -31,7 +31,7 @@ def comparisons(qs, rows, book, cat):
         group = groups.setdefault(key, {})
         if condition in group:
             raise ValueError("Repeated decision")
-        score = errors.e.score(q, rec["actions"], cat, 24, book)
+        score = errors.e.score(q, rec["actions"], cat, limit, book)
         group[condition] = (q, rec["actions"][0][0], score["first"], score["minimal"])
 
     def compare(left, right, switch):

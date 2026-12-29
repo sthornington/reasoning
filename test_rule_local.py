@@ -6,6 +6,28 @@ m = r.m
 
 
 class Local(TestCase):
+    def test_card_switch_must_follow_the_same_decision_under_both_wordings(self):
+        import rule_local_switch as s
+
+        def panel(wording):
+            return {
+                key: {
+                    name: ({"q": wording, "topic": key}, True, True)
+                    for name in s.CONDITIONS
+                }
+                for key in range(3)
+            }
+
+        first, second = panel("first"), panel("second")
+        for part, key, name in ((first, 0, "card"), (second, 1, "wrong")):
+            part[key][name] = (part[key][name][0], False, False)
+        second[2]["card"] = (second[2]["card"][0], True, False)
+        self.assertEqual(s.joint([first, second]), [2, 2, 1, 1, 2, 0])
+        second[0]["mismatch"][0]["topic"] = 5
+        self.assertRaises(ValueError, s.joint, [first, second])
+        second.pop(0)
+        self.assertRaises(ValueError, s.joint, [first, second])
+
     def test_swaps_cancel_uniform_push_and_require_both_directions(self):
         self.assertEqual(m.contrast([[9, 7], [5, 7], [5, 4], [8, 9]]), [2, 1])
         self.assertEqual(m.contrast([[2, 1], [2, 1]]), [0])

@@ -23460,6 +23460,27 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | aligned18-joint | direct | wording | 64 | 2 | 2 | 62 | 0 | 2 | 62 | 0 |
 | aligned18-joint | direct | wording pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
 | aligned18-joint | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| local-high | direct | replay | 64 | 42 | 42 | 22 | 0 | 42 | 22 | 0 |
+| local-high | direct | replay pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| local-high | direct | new | 64 | 37 | 37 | 27 | 0 | 37 | 27 | 0 |
+| local-high | direct | new pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| local-high | direct | wording | 64 | 37 | 37 | 27 | 0 | 37 | 27 | 0 |
+| local-high | direct | wording pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| local-high | direct | both wordings | 32 | 8 | 8 | 24 | 0 | 8 | 24 | 0 |
+| local-even | direct | replay | 64 | 42 | 42 | 22 | 0 | 42 | 22 | 0 |
+| local-even | direct | replay pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| local-even | direct | new | 64 | 32 | 32 | 32 | 0 | 32 | 32 | 0 |
+| local-even | direct | new pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| local-even | direct | wording | 64 | 34 | 34 | 30 | 0 | 34 | 30 | 0 |
+| local-even | direct | wording pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| local-even | direct | both wordings | 32 | 9 | 9 | 23 | 0 | 9 | 23 | 0 |
+| local-low | direct | replay | 64 | 44 | 44 | 20 | 0 | 44 | 20 | 0 |
+| local-low | direct | replay pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| local-low | direct | new | 64 | 27 | 27 | 37 | 0 | 27 | 37 | 0 |
+| local-low | direct | new pairs | 32 | 9 | 9 | 23 | 0 | 9 | 23 | 0 |
+| local-low | direct | wording | 64 | 35 | 35 | 29 | 0 | 35 | 29 | 0 |
+| local-low | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| local-low | direct | both wordings | 32 | 8 | 8 | 24 | 0 | 8 | 24 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -23801,6 +23822,111 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | aligned18-joint | budget18-joint | wording | 0 | 0 | 2 |
 | aligned18-joint | budget18-joint | wording pairs | 0 | 0 | 0 |
 | aligned18-joint | budget18-joint | both wordings | 0 | 0 | 0 |
+| local-high | aligned24-alone | replay | 4 | 9 | 38 |
+| local-high | aligned24-alone | replay pairs | 3 | 5 | 12 |
+| local-high | aligned24-alone | new | 12 | 11 | 25 |
+| local-high | aligned24-alone | new pairs | 7 | 8 | 4 |
+| local-high | aligned24-alone | wording | 4 | 8 | 33 |
+| local-high | aligned24-alone | wording pairs | 1 | 6 | 10 |
+| local-high | aligned24-alone | both wordings | 6 | 6 | 2 |
+| local-high | during | replay | 0 | 22 | 42 |
+| local-high | during | replay pairs | 0 | 17 | 15 |
+| local-high | during | new | 0 | 26 | 37 |
+| local-high | during | new pairs | 0 | 20 | 11 |
+| local-high | during | wording | 0 | 25 | 37 |
+| local-high | during | wording pairs | 0 | 19 | 11 |
+| local-high | during | both wordings | 0 | 22 | 8 |
+| local-high | shield | replay | 9 | 9 | 33 |
+| local-high | shield | replay pairs | 5 | 7 | 10 |
+| local-high | shield | new | 8 | 11 | 29 |
+| local-high | shield | new pairs | 4 | 8 | 7 |
+| local-high | shield | wording | 4 | 6 | 33 |
+| local-high | shield | wording pairs | 1 | 4 | 10 |
+| local-high | shield | both wordings | 1 | 5 | 7 |
+| local-high | local-even | replay | 4 | 4 | 38 |
+| local-high | local-even | replay pairs | 3 | 2 | 12 |
+| local-high | local-even | new | 8 | 3 | 29 |
+| local-high | local-even | new pairs | 2 | 2 | 9 |
+| local-high | local-even | wording | 6 | 3 | 31 |
+| local-high | local-even | wording pairs | 1 | 3 | 10 |
+| local-high | local-even | both wordings | 0 | 1 | 8 |
+| local-high | local-low | replay | 2 | 4 | 40 |
+| local-high | local-low | replay pairs | 1 | 2 | 14 |
+| local-high | local-low | new | 11 | 1 | 26 |
+| local-high | local-low | new pairs | 3 | 1 | 8 |
+| local-high | local-low | wording | 5 | 3 | 32 |
+| local-high | local-low | wording pairs | 1 | 2 | 10 |
+| local-high | local-low | both wordings | 1 | 1 | 7 |
+| local-even | aligned24-alone | replay | 4 | 9 | 38 |
+| local-even | aligned24-alone | replay pairs | 2 | 5 | 12 |
+| local-even | aligned24-alone | new | 10 | 14 | 22 |
+| local-even | aligned24-alone | new pairs | 7 | 8 | 4 |
+| local-even | aligned24-alone | wording | 3 | 10 | 31 |
+| local-even | aligned24-alone | wording pairs | 2 | 5 | 11 |
+| local-even | aligned24-alone | both wordings | 7 | 6 | 2 |
+| local-even | during | replay | 0 | 22 | 42 |
+| local-even | during | replay pairs | 0 | 18 | 14 |
+| local-even | during | new | 1 | 32 | 31 |
+| local-even | during | new pairs | 1 | 21 | 10 |
+| local-even | during | wording | 0 | 28 | 34 |
+| local-even | during | wording pairs | 0 | 17 | 13 |
+| local-even | during | both wordings | 0 | 21 | 9 |
+| local-even | shield | replay | 8 | 8 | 34 |
+| local-even | shield | replay pairs | 2 | 5 | 12 |
+| local-even | shield | new | 5 | 13 | 27 |
+| local-even | shield | new pairs | 3 | 7 | 8 |
+| local-even | shield | wording | 4 | 9 | 30 |
+| local-even | shield | wording pairs | 3 | 4 | 10 |
+| local-even | shield | both wordings | 2 | 5 | 7 |
+| local-even | local-high | replay | 4 | 4 | 38 |
+| local-even | local-high | replay pairs | 2 | 3 | 12 |
+| local-even | local-high | new | 3 | 8 | 29 |
+| local-even | local-high | new pairs | 2 | 2 | 9 |
+| local-even | local-high | wording | 3 | 6 | 31 |
+| local-even | local-high | wording pairs | 3 | 1 | 10 |
+| local-even | local-high | both wordings | 1 | 0 | 8 |
+| local-even | local-low | replay | 2 | 4 | 40 |
+| local-even | local-low | replay pairs | 0 | 2 | 14 |
+| local-even | local-low | new | 6 | 1 | 26 |
+| local-even | local-low | new pairs | 2 | 0 | 9 |
+| local-even | local-low | wording | 4 | 5 | 30 |
+| local-even | local-low | wording pairs | 2 | 1 | 11 |
+| local-even | local-low | both wordings | 1 | 0 | 8 |
+| local-low | aligned24-alone | replay | 4 | 7 | 40 |
+| local-low | aligned24-alone | replay pairs | 2 | 3 | 14 |
+| local-low | aligned24-alone | new | 8 | 17 | 19 |
+| local-low | aligned24-alone | new pairs | 5 | 8 | 4 |
+| local-low | aligned24-alone | wording | 5 | 11 | 30 |
+| local-low | aligned24-alone | wording pairs | 3 | 7 | 9 |
+| local-low | aligned24-alone | both wordings | 6 | 6 | 2 |
+| local-low | during | replay | 0 | 20 | 44 |
+| local-low | during | replay pairs | 0 | 16 | 16 |
+| local-low | during | new | 1 | 37 | 26 |
+| local-low | during | new pairs | 1 | 23 | 8 |
+| local-low | during | wording | 0 | 27 | 35 |
+| local-low | during | wording pairs | 0 | 18 | 12 |
+| local-low | during | both wordings | 0 | 22 | 8 |
+| local-low | shield | replay | 10 | 8 | 34 |
+| local-low | shield | replay pairs | 4 | 5 | 12 |
+| local-low | shield | new | 5 | 18 | 22 |
+| local-low | shield | new pairs | 2 | 8 | 7 |
+| local-low | shield | wording | 5 | 9 | 30 |
+| local-low | shield | wording pairs | 2 | 4 | 10 |
+| local-low | shield | both wordings | 2 | 6 | 6 |
+| local-low | local-high | replay | 4 | 2 | 40 |
+| local-low | local-high | replay pairs | 2 | 1 | 14 |
+| local-low | local-high | new | 1 | 11 | 26 |
+| local-low | local-high | new pairs | 1 | 3 | 8 |
+| local-low | local-high | wording | 3 | 5 | 32 |
+| local-low | local-high | wording pairs | 2 | 1 | 10 |
+| local-low | local-high | both wordings | 1 | 1 | 7 |
+| local-low | local-even | replay | 4 | 2 | 40 |
+| local-low | local-even | replay pairs | 2 | 0 | 14 |
+| local-low | local-even | new | 1 | 6 | 26 |
+| local-low | local-even | new pairs | 0 | 2 | 9 |
+| local-low | local-even | wording | 5 | 4 | 30 |
+| local-low | local-even | wording pairs | 1 | 2 | 11 |
+| local-low | local-even | both wordings | 0 | 1 | 8 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -23859,6 +23985,9 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | aligned24-joint | direct | 71 | 3 | 6 | 51 | 27 | 66 | 26 | 25 | 5 | 5 |
 | aligned18-alone | direct | 0 | 127 | 1 | 1 | 0 | 66 | 66 | 0 | 0 | 0 |
 | aligned18-joint | direct | 4 | 92 | 22 | 31 | 24 | 66 | 63 | 17 | 3 | 0 |
+| local-high | direct | 74 | 0 | 8 | 52 | 23 | 66 | 26 | 24 | 4 | 4 |
+| local-even | direct | 66 | 0 | 8 | 58 | 31 | 66 | 33 | 25 | 4 | 4 |
+| local-low | direct | 62 | 3 | 9 | 61 | 30 | 66 | 33 | 28 | 5 | 5 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -23890,6 +24019,9 @@ Seconds include request preparation and inference for all 192 questions after lo
 | aligned24-joint | direct | 961 | 0 | 4.70 | 3,418.06 |
 | aligned18-alone | direct | 727 | 0 | 4.42 | 3,226.91 |
 | aligned18-joint | direct | 824 | 0 | 4.53 | 3,226.91 |
+| local-high | direct | 960 | 0 | 4.78 | 3,428.63 |
+| local-even | direct | 960 | 0 | 4.77 | 3,428.63 |
+| local-low | direct | 963 | 0 | 4.97 | 3,428.63 |
 
 ### Did restoring physical weights recover independent decisions?
 
@@ -24769,6 +24901,387 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | year | aligned24-alone | 11.64 | 3,418.06 |
 | year | aligned24-joint | 16.08 | 3,418.06 |
 
+### Can the reduced layers predict their missing output?
+
+The [intervention](ACTIVATIONS.md#can-surviving-channels-reconstruct-the-missing-database-decision) compares giving each prompt its own missing response with exchanging responses across matched displays. A positive value favors the correct tool relative to the other tool. The score averages both directions in each of 24 pairs. Check uses six different database keys. In Check, the preferred nine layers averaged +0.0580 logits and the other nine averaged -0.0041. The pairs share topics and cannot be counted as independent replications.
+
+| Layer | Groups kept | High rank | Selection | Check | Positive on check /24 |
+|---:|---:|---:|---:|---:|---:|
+| 25 | 15 | 64 | 0.3789 | 0.3021 | 15 |
+| 20 | 15 | 64 | 0.0156 | 0.0299 | 15 |
+| 1 | 15 | 64 | 0.0104 | 0.0104 | 11 |
+| 19 | 15 | 64 | 0.0026 | 0.0091 | 12 |
+| 7 | 15 | 16 | 0.0013 | 0.0013 | 8 |
+| 5 | 15 | 16 | 0.0000 | 0.0000 | 8 |
+| 11 | 15 | 16 | 0.0000 | -0.0013 | 10 |
+| 17 | 15 | 16 | -0.0911 | -0.0833 | 4 |
+| 24 | 24 | 64 | 0.0729 | 0.1224 | 17 |
+| 15 | 24 | 64 | 0.0391 | 0.0755 | 17 |
+| 13 | 24 | 64 | 0.0143 | 0.0104 | 8 |
+| 21 | 24 | 64 | 0.0104 | -0.0260 | 5 |
+| 9 | 24 | 64 | 0.0013 | -0.0117 | 4 |
+| 10 | 24 | 16 | 0.0013 | 0.0130 | 9 |
+| 6 | 24 | 16 | -0.0013 | -0.0104 | 7 |
+| 0 | 24 | 16 | -0.0026 | 0.0104 | 11 |
+| 2 | 24 | 16 | -0.0104 | 0.0104 | 10 |
+| 12 | 24 | 16 | -0.0143 | 0.0234 | 15 |
+
+High allocates rank 64 to the preferred layers within each width and 16 to the rest. Low reverses those choices. Even uses 40 throughout the 18 narrowed layers. All three use the same packed base and leave eight full-width layers unchanged. Each cost below is for one deployment.
+
+| File | Parameters | Bytes | Adapter bytes |
+|---|---:|---:|---:|
+| aligned24-alone | 2,693,495,808 | 1,573,569,920 | 1,182,048 |
+| local-high | 2,699,034,624 | 1,584,648,512 | 12,260,640 |
+| local-even | 2,699,034,624 | 1,584,648,512 | 12,260,640 |
+| local-low | 2,699,034,624 | 1,584,648,512 | 12,260,640 |
+
+A correct response requires every prediction through stop to match, given the preceding correct tokens. The last four skills also supply the prior work. Gains and losses compare to the corrected isolated parent on the same responses. Missing counts During successes lost by the repair. These controls do not measure autonomous searches or unaided reasoning.
+
+| Task | File | Cases | During | Parent | Solved | Gained | Lost | Missing |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Database first | local-high | 36 | 36 | 0 | 2 | 2 | 0 | 34 |
+| Database first | local-even | 36 | 36 | 0 | 0 | 0 | 0 | 36 |
+| Database first | local-low | 36 | 36 | 0 | 0 | 0 | 0 | 36 |
+| Web first | local-high | 24 | 11 | 0 | 1 | 1 | 0 | 10 |
+| Web first | local-even | 24 | 11 | 0 | 0 | 0 | 0 | 11 |
+| Web first | local-low | 24 | 11 | 0 | 0 | 0 | 0 | 11 |
+| Read | local-high | 12 | 12 | 7 | 3 | 1 | 5 | 9 |
+| Read | local-even | 12 | 12 | 7 | 6 | 3 | 4 | 6 |
+| Read | local-low | 12 | 12 | 7 | 6 | 4 | 5 | 6 |
+| Follow-up | local-high | 84 | 82 | 33 | 27 | 12 | 18 | 55 |
+| Follow-up | local-even | 84 | 82 | 33 | 33 | 11 | 11 | 49 |
+| Follow-up | local-low | 84 | 82 | 33 | 34 | 15 | 14 | 48 |
+| Multiply | local-high | 32 | 31 | 18 | 17 | 4 | 5 | 14 |
+| Multiply | local-even | 32 | 31 | 18 | 14 | 2 | 6 | 17 |
+| Multiply | local-low | 32 | 31 | 18 | 14 | 3 | 7 | 17 |
+| logic | local-high | 8 | 8 | 5 | 4 | 0 | 1 | 4 |
+| logic | local-even | 8 | 8 | 5 | 3 | 0 | 2 | 5 |
+| logic | local-low | 8 | 8 | 5 | 3 | 0 | 2 | 5 |
+| riddle | local-high | 8 | 8 | 5 | 4 | 0 | 1 | 4 |
+| riddle | local-even | 8 | 8 | 5 | 4 | 1 | 2 | 4 |
+| riddle | local-low | 8 | 8 | 5 | 3 | 0 | 2 | 5 |
+| arithmetic | local-high | 8 | 8 | 8 | 8 | 0 | 0 | 0 |
+| arithmetic | local-even | 8 | 8 | 8 | 8 | 0 | 0 | 0 |
+| arithmetic | local-low | 8 | 8 | 8 | 8 | 0 | 0 | 0 |
+| ordering | local-high | 8 | 8 | 8 | 8 | 0 | 0 | 0 |
+| ordering | local-even | 8 | 8 | 8 | 8 | 0 | 0 | 0 |
+| ordering | local-low | 8 | 8 | 8 | 8 | 0 | 0 | 0 |
+
+### Did local reconstruction restore independent decisions?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | local-high | intact | All searches | 192 | 29 | 7 | 0 | 22 | 47 | 1 | 46 | 0 | 9 |
+| direct | local-high | intact | All readings | 48 | 36 | 9 | 2 | 29 | 33 | 7 | 26 | 0 | 21 |
+| direct | local-high | aligned24-alone | All searches | 192 | 8 | 7 | 7 | 8 | 47 | 1 | 46 | 1 | 8 |
+| direct | local-high | aligned24-alone | All readings | 48 | 25 | 9 | 3 | 19 | 33 | 7 | 26 | 1 | 17 |
+| direct | local-high | during | All searches | 192 | 105 | 7 | 3 | 101 | 47 | 1 | 46 | 0 | 36 |
+| direct | local-high | during | All readings | 48 | 37 | 9 | 2 | 30 | 33 | 7 | 26 | 0 | 20 |
+| direct | local-high | shield | All searches | 192 | 54 | 7 | 2 | 49 | 47 | 1 | 46 | 0 | 17 |
+| direct | local-high | shield | All readings | 48 | 27 | 9 | 2 | 20 | 33 | 7 | 26 | 0 | 12 |
+| direct | local-high | local-even | All searches | 192 | 0 | 7 | 7 | 0 | 47 | 1 | 46 | 1 | 0 |
+| direct | local-high | local-even | All readings | 48 | 22 | 9 | 2 | 15 | 33 | 7 | 26 | 0 | 13 |
+| direct | local-high | local-low | All searches | 192 | 1 | 7 | 7 | 1 | 47 | 1 | 46 | 1 | 0 |
+| direct | local-high | local-low | All readings | 48 | 24 | 9 | 0 | 15 | 33 | 7 | 26 | 0 | 8 |
+| direct | local-even | intact | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | local-even | intact | All readings | 48 | 36 | 22 | 3 | 17 | 33 | 20 | 13 | 3 | 11 |
+| direct | local-even | aligned24-alone | All searches | 192 | 8 | 0 | 0 | 8 | 47 | 0 | 47 | 0 | 8 |
+| direct | local-even | aligned24-alone | All readings | 48 | 25 | 22 | 3 | 6 | 33 | 20 | 13 | 3 | 6 |
+| direct | local-even | during | All searches | 192 | 105 | 0 | 0 | 105 | 47 | 0 | 47 | 0 | 37 |
+| direct | local-even | during | All readings | 48 | 37 | 22 | 2 | 17 | 33 | 20 | 13 | 2 | 9 |
+| direct | local-even | shield | All searches | 192 | 54 | 0 | 0 | 54 | 47 | 0 | 47 | 0 | 18 |
+| direct | local-even | shield | All readings | 48 | 27 | 22 | 7 | 12 | 33 | 20 | 13 | 7 | 6 |
+| direct | local-even | local-high | All searches | 192 | 7 | 0 | 0 | 7 | 47 | 0 | 47 | 0 | 1 |
+| direct | local-even | local-high | All readings | 48 | 9 | 22 | 15 | 2 | 33 | 20 | 13 | 13 | 0 |
+| direct | local-even | local-low | All searches | 192 | 1 | 0 | 0 | 1 | 47 | 0 | 47 | 0 | 0 |
+| direct | local-even | local-low | All readings | 48 | 24 | 22 | 10 | 12 | 33 | 20 | 13 | 9 | 4 |
+| direct | local-low | intact | All searches | 192 | 29 | 1 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| direct | local-low | intact | All readings | 48 | 36 | 24 | 5 | 17 | 33 | 15 | 18 | 1 | 14 |
+| direct | local-low | aligned24-alone | All searches | 192 | 8 | 1 | 1 | 8 | 47 | 0 | 47 | 0 | 8 |
+| direct | local-low | aligned24-alone | All readings | 48 | 25 | 24 | 15 | 16 | 33 | 15 | 18 | 7 | 15 |
+| direct | local-low | during | All searches | 192 | 105 | 1 | 0 | 104 | 47 | 0 | 47 | 0 | 37 |
+| direct | local-low | during | All readings | 48 | 37 | 24 | 3 | 16 | 33 | 15 | 18 | 0 | 12 |
+| direct | local-low | shield | All searches | 192 | 54 | 1 | 1 | 54 | 47 | 0 | 47 | 0 | 18 |
+| direct | local-low | shield | All readings | 48 | 27 | 24 | 4 | 7 | 33 | 15 | 18 | 1 | 5 |
+| direct | local-low | local-high | All searches | 192 | 7 | 1 | 1 | 7 | 47 | 0 | 47 | 0 | 1 |
+| direct | local-low | local-high | All readings | 48 | 9 | 24 | 15 | 0 | 33 | 15 | 18 | 8 | 0 |
+| direct | local-low | local-even | All searches | 192 | 0 | 1 | 1 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | local-low | local-even | All readings | 48 | 22 | 24 | 12 | 10 | 33 | 15 | 18 | 4 | 9 |
+| year | local-high | intact | Both Search | 120 | 24 | 2 | 2 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | local-high | intact | Both Read | 24 | 11 | 3 | 0 | 8 | 18 | 3 | 15 | 0 | 8 |
+| year | local-high | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | local-high | aligned24-alone | Both Search | 120 | 0 | 2 | 2 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | local-high | aligned24-alone | Both Read | 24 | 12 | 3 | 1 | 10 | 18 | 3 | 15 | 1 | 10 |
+| year | local-high | aligned24-alone | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | local-high | during | Both Search | 120 | 58 | 2 | 0 | 56 | 45 | 0 | 45 | 0 | 30 |
+| year | local-high | during | Both Read | 24 | 13 | 3 | 0 | 10 | 18 | 3 | 15 | 0 | 10 |
+| year | local-high | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | local-high | shield | Both Search | 120 | 27 | 2 | 0 | 25 | 45 | 0 | 45 | 0 | 10 |
+| year | local-high | shield | Both Read | 24 | 10 | 3 | 0 | 7 | 18 | 3 | 15 | 0 | 3 |
+| year | local-high | shield | Both Paired search | 60 | 5 | 0 | 0 | 5 | 14 | 0 | 14 | 0 | 0 |
+| year | local-high | local-even | Both Search | 120 | 1 | 2 | 2 | 1 | 45 | 0 | 45 | 0 | 1 |
+| year | local-high | local-even | Both Read | 24 | 12 | 3 | 0 | 9 | 18 | 3 | 15 | 0 | 9 |
+| year | local-high | local-even | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | local-high | local-low | Both Search | 120 | 0 | 2 | 2 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | local-high | local-low | Both Read | 24 | 12 | 3 | 1 | 10 | 18 | 3 | 15 | 1 | 4 |
+| year | local-high | local-low | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | local-even | intact | Both Search | 120 | 24 | 1 | 1 | 24 | 45 | 1 | 44 | 1 | 15 |
+| year | local-even | intact | Both Read | 24 | 11 | 12 | 4 | 3 | 18 | 12 | 6 | 4 | 3 |
+| year | local-even | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | local-even | aligned24-alone | Both Search | 120 | 0 | 1 | 1 | 0 | 45 | 1 | 44 | 1 | 0 |
+| year | local-even | aligned24-alone | Both Read | 24 | 12 | 12 | 3 | 3 | 18 | 12 | 6 | 3 | 3 |
+| year | local-even | aligned24-alone | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | local-even | during | Both Search | 120 | 58 | 1 | 0 | 57 | 45 | 1 | 44 | 0 | 29 |
+| year | local-even | during | Both Read | 24 | 13 | 12 | 3 | 4 | 18 | 12 | 6 | 3 | 4 |
+| year | local-even | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | local-even | shield | Both Search | 120 | 27 | 1 | 1 | 27 | 45 | 1 | 44 | 1 | 10 |
+| year | local-even | shield | Both Read | 24 | 10 | 12 | 7 | 5 | 18 | 12 | 6 | 7 | 1 |
+| year | local-even | shield | Both Paired search | 60 | 5 | 0 | 0 | 5 | 14 | 0 | 14 | 0 | 0 |
+| year | local-even | local-high | Both Search | 120 | 2 | 1 | 1 | 2 | 45 | 1 | 44 | 1 | 0 |
+| year | local-even | local-high | Both Read | 24 | 3 | 12 | 9 | 0 | 18 | 12 | 6 | 9 | 0 |
+| year | local-even | local-high | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | local-even | local-low | Both Search | 120 | 0 | 1 | 1 | 0 | 45 | 1 | 44 | 1 | 0 |
+| year | local-even | local-low | Both Read | 24 | 12 | 12 | 7 | 7 | 18 | 12 | 6 | 7 | 1 |
+| year | local-even | local-low | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | local-low | intact | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | local-low | intact | Both Read | 24 | 11 | 12 | 7 | 6 | 18 | 6 | 12 | 1 | 6 |
+| year | local-low | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | local-low | aligned24-alone | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | local-low | aligned24-alone | Both Read | 24 | 12 | 12 | 9 | 9 | 18 | 6 | 12 | 3 | 9 |
+| year | local-low | aligned24-alone | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | local-low | during | Both Search | 120 | 58 | 0 | 0 | 58 | 45 | 0 | 45 | 0 | 30 |
+| year | local-low | during | Both Read | 24 | 13 | 12 | 8 | 9 | 18 | 6 | 12 | 2 | 9 |
+| year | local-low | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | local-low | shield | Both Search | 120 | 27 | 0 | 0 | 27 | 45 | 0 | 45 | 0 | 10 |
+| year | local-low | shield | Both Read | 24 | 10 | 12 | 4 | 2 | 18 | 6 | 12 | 2 | 2 |
+| year | local-low | shield | Both Paired search | 60 | 5 | 0 | 0 | 5 | 14 | 0 | 14 | 0 | 0 |
+| year | local-low | local-high | Both Search | 120 | 2 | 0 | 0 | 2 | 45 | 0 | 45 | 0 | 0 |
+| year | local-low | local-high | Both Read | 24 | 3 | 12 | 10 | 1 | 18 | 6 | 12 | 4 | 1 |
+| year | local-low | local-high | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | local-low | local-even | Both Search | 120 | 1 | 0 | 0 | 1 | 45 | 0 | 45 | 0 | 1 |
+| year | local-low | local-even | Both Read | 24 | 12 | 12 | 7 | 7 | 18 | 6 | 12 | 1 | 7 |
+| year | local-low | local-even | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | local-high | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-high | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-high | Web | 48 | 29 | 7 | 0 | 22 | 0 | 21 | 0 | 0 | 0 | 1 | 0 |
+| direct | local-high | Read | 48 | 36 | 9 | 2 | 29 | 0 | 0 | 0 | 7 | 15 | 4 | 3 |
+| direct | local-even | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-even | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-even | Web | 48 | 29 | 0 | 0 | 29 | 0 | 28 | 0 | 0 | 0 | 1 | 0 |
+| direct | local-even | Read | 48 | 36 | 22 | 3 | 17 | 0 | 0 | 0 | 0 | 0 | 11 | 6 |
+| direct | local-low | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-low | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-low | Web | 48 | 29 | 1 | 0 | 28 | 0 | 28 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-low | Read | 48 | 36 | 24 | 5 | 17 | 0 | 0 | 0 | 0 | 0 | 16 | 1 |
+| year | local-high | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-high | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-high | Web | 96 | 57 | 9 | 3 | 51 | 5 | 42 | 0 | 0 | 0 | 3 | 1 |
+| year | local-high | Read | 48 | 34 | 16 | 4 | 22 | 0 | 0 | 0 | 2 | 10 | 10 | 0 |
+| year | local-even | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-even | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-even | Web | 96 | 57 | 5 | 2 | 54 | 0 | 53 | 0 | 0 | 0 | 1 | 0 |
+| year | local-even | Read | 48 | 34 | 29 | 5 | 10 | 0 | 0 | 0 | 0 | 0 | 7 | 3 |
+| year | local-low | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-low | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-low | Web | 96 | 57 | 2 | 0 | 55 | 0 | 55 | 0 | 0 | 0 | 0 | 0 |
+| year | local-low | Read | 48 | 34 | 29 | 8 | 13 | 0 | 0 | 0 | 0 | 0 | 12 | 1 |
+
+The table below counts individual tool decisions against aligned24-alone. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | aligned24-alone | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | local-high | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-high | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-high | Web | 48 | 8 | 7 | 7 | 8 | 0 | 5 | 0 | 0 | 0 | 3 | 0 |
+| direct | local-high | Read | 48 | 25 | 9 | 3 | 19 | 0 | 0 | 0 | 5 | 9 | 5 | 0 |
+| direct | local-even | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-even | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-even | Web | 48 | 8 | 0 | 0 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-even | Read | 48 | 25 | 22 | 3 | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 0 |
+| direct | local-low | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-low | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-low | Web | 48 | 8 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
+| direct | local-low | Read | 48 | 25 | 24 | 15 | 16 | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| year | local-high | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-high | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-high | Web | 96 | 5 | 9 | 7 | 3 | 0 | 1 | 0 | 0 | 0 | 1 | 1 |
+| year | local-high | Read | 48 | 29 | 16 | 7 | 20 | 0 | 0 | 0 | 1 | 10 | 9 | 0 |
+| year | local-even | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-even | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-even | Web | 96 | 5 | 5 | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| year | local-even | Read | 48 | 29 | 29 | 6 | 6 | 0 | 0 | 0 | 0 | 2 | 2 | 2 |
+| year | local-low | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-low | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | local-low | Web | 96 | 5 | 2 | 1 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| year | local-low | Read | 48 | 29 | 29 | 16 | 16 | 0 | 0 | 0 | 0 | 1 | 14 | 1 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | local-high | intact | All searches | All | 0 | 22 | 0 | 10 | 14 | 0.00195312 |
+| direct | local-high | intact | All searches | Teacher | 0 | 9 | 0 | 5 | 19 | 0.0625 |
+| direct | local-high | intact | All readings | All | 2 | 29 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | local-high | intact | All readings | Teacher | 0 | 21 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | local-high | aligned24-alone | All searches | All | 7 | 8 | 3 | 4 | 17 | 1 |
+| direct | local-high | aligned24-alone | All searches | Teacher | 1 | 8 | 1 | 4 | 19 | 0.125 |
+| direct | local-high | aligned24-alone | All readings | All | 3 | 19 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | local-high | aligned24-alone | All readings | Teacher | 1 | 17 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | local-high | during | All searches | All | 3 | 101 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | local-high | during | All searches | Teacher | 0 | 36 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | local-high | during | All readings | All | 2 | 30 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | local-high | during | All readings | Teacher | 0 | 20 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | local-high | shield | All searches | All | 2 | 49 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | local-high | shield | All searches | Teacher | 0 | 17 | 0 | 14 | 10 | 0.00012207 |
+| direct | local-high | shield | All readings | All | 2 | 20 | 0 | 13 | 11 | 0.000244141 |
+| direct | local-high | shield | All readings | Teacher | 0 | 12 | 0 | 12 | 12 | 0.000488281 |
+| direct | local-high | local-even | All searches | All | 7 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | local-high | local-even | All searches | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | local-high | local-even | All readings | All | 2 | 15 | 0 | 11 | 13 | 0.000976562 |
+| direct | local-high | local-even | All readings | Teacher | 0 | 13 | 0 | 12 | 12 | 0.000488281 |
+| direct | local-high | local-low | All searches | All | 7 | 1 | 3 | 0 | 21 | 0.25 |
+| direct | local-high | local-low | All searches | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | local-high | local-low | All readings | All | 0 | 15 | 0 | 13 | 11 | 0.000244141 |
+| direct | local-high | local-low | All readings | Teacher | 0 | 8 | 0 | 7 | 17 | 0.015625 |
+| direct | local-even | intact | All searches | All | 0 | 29 | 0 | 10 | 14 | 0.00195312 |
+| direct | local-even | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | local-even | intact | All readings | All | 3 | 17 | 2 | 14 | 8 | 0.0032959 |
+| direct | local-even | intact | All readings | Teacher | 3 | 11 | 2 | 10 | 12 | 0.0385742 |
+| direct | local-even | aligned24-alone | All searches | All | 0 | 8 | 0 | 4 | 20 | 0.125 |
+| direct | local-even | aligned24-alone | All searches | Teacher | 0 | 8 | 0 | 4 | 20 | 0.125 |
+| direct | local-even | aligned24-alone | All readings | All | 3 | 6 | 2 | 5 | 17 | 0.453125 |
+| direct | local-even | aligned24-alone | All readings | Teacher | 3 | 6 | 2 | 5 | 17 | 0.453125 |
+| direct | local-even | during | All searches | All | 0 | 105 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | local-even | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | local-even | during | All readings | All | 2 | 17 | 1 | 12 | 11 | 0.00244141 |
+| direct | local-even | during | All readings | Teacher | 2 | 9 | 1 | 8 | 15 | 0.0390625 |
+| direct | local-even | shield | All searches | All | 0 | 54 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | local-even | shield | All searches | Teacher | 0 | 18 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | local-even | shield | All readings | All | 7 | 12 | 4 | 6 | 14 | 0.369141 |
+| direct | local-even | shield | All readings | Teacher | 7 | 6 | 5 | 4 | 15 | 1 |
+| direct | local-even | local-high | All searches | All | 0 | 7 | 0 | 4 | 20 | 0.125 |
+| direct | local-even | local-high | All searches | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | local-even | local-high | All readings | All | 15 | 2 | 11 | 0 | 13 | 0.000976562 |
+| direct | local-even | local-high | All readings | Teacher | 13 | 0 | 12 | 0 | 12 | 0.000488281 |
+| direct | local-even | local-low | All searches | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | local-even | local-low | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | local-even | local-low | All readings | All | 10 | 12 | 3 | 4 | 17 | 0.765625 |
+| direct | local-even | local-low | All readings | Teacher | 9 | 4 | 7 | 2 | 15 | 0.179688 |
+| direct | local-low | intact | All searches | All | 0 | 28 | 0 | 10 | 14 | 0.00195312 |
+| direct | local-low | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | local-low | intact | All readings | All | 5 | 17 | 3 | 14 | 7 | 0.0108948 |
+| direct | local-low | intact | All readings | Teacher | 1 | 14 | 1 | 14 | 9 | 0.000976562 |
+| direct | local-low | aligned24-alone | All searches | All | 1 | 8 | 0 | 4 | 20 | 0.125 |
+| direct | local-low | aligned24-alone | All searches | Teacher | 0 | 8 | 0 | 4 | 20 | 0.125 |
+| direct | local-low | aligned24-alone | All readings | All | 15 | 16 | 5 | 7 | 12 | 1 |
+| direct | local-low | aligned24-alone | All readings | Teacher | 7 | 15 | 3 | 11 | 10 | 0.057373 |
+| direct | local-low | during | All searches | All | 0 | 104 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | local-low | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | local-low | during | All readings | All | 3 | 16 | 1 | 13 | 10 | 0.00170898 |
+| direct | local-low | during | All readings | Teacher | 0 | 12 | 0 | 12 | 12 | 0.000488281 |
+| direct | local-low | shield | All searches | All | 1 | 54 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | local-low | shield | All searches | Teacher | 0 | 18 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | local-low | shield | All readings | All | 4 | 7 | 2 | 4 | 18 | 0.53125 |
+| direct | local-low | shield | All readings | Teacher | 1 | 5 | 1 | 5 | 18 | 0.21875 |
+| direct | local-low | local-high | All searches | All | 1 | 7 | 0 | 3 | 21 | 0.25 |
+| direct | local-low | local-high | All searches | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | local-low | local-high | All readings | All | 15 | 0 | 13 | 0 | 11 | 0.000244141 |
+| direct | local-low | local-high | All readings | Teacher | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | local-low | local-even | All searches | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | local-low | local-even | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | local-low | local-even | All readings | All | 12 | 10 | 4 | 3 | 17 | 0.765625 |
+| direct | local-low | local-even | All readings | Teacher | 4 | 9 | 2 | 7 | 15 | 0.179688 |
+| year | local-high | intact | Both Search | All | 2 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | local-high | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | local-high | intact | Both Read | All | 0 | 8 | 0 | 8 | 4 | 0.0078125 |
+| year | local-high | intact | Both Read | Teacher | 0 | 8 | 0 | 8 | 4 | 0.0078125 |
+| year | local-high | aligned24-alone | Both Search | All | 2 | 0 | 2 | 0 | 10 | 0.5 |
+| year | local-high | aligned24-alone | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | local-high | aligned24-alone | Both Read | All | 1 | 10 | 0 | 8 | 4 | 0.0078125 |
+| year | local-high | aligned24-alone | Both Read | Teacher | 1 | 10 | 0 | 8 | 4 | 0.0078125 |
+| year | local-high | during | Both Search | All | 0 | 56 | 0 | 12 | 0 | 0.000488281 |
+| year | local-high | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | local-high | during | Both Read | All | 0 | 10 | 0 | 9 | 3 | 0.00390625 |
+| year | local-high | during | Both Read | Teacher | 0 | 10 | 0 | 9 | 3 | 0.00390625 |
+| year | local-high | shield | Both Search | All | 0 | 25 | 0 | 12 | 0 | 0.000488281 |
+| year | local-high | shield | Both Search | Teacher | 0 | 10 | 0 | 9 | 3 | 0.00390625 |
+| year | local-high | shield | Both Read | All | 0 | 7 | 0 | 6 | 6 | 0.03125 |
+| year | local-high | shield | Both Read | Teacher | 0 | 3 | 0 | 3 | 9 | 0.25 |
+| year | local-high | local-even | Both Search | All | 2 | 1 | 2 | 1 | 9 | 1 |
+| year | local-high | local-even | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | local-high | local-even | Both Read | All | 0 | 9 | 0 | 9 | 3 | 0.00390625 |
+| year | local-high | local-even | Both Read | Teacher | 0 | 9 | 0 | 9 | 3 | 0.00390625 |
+| year | local-high | local-low | Both Search | All | 2 | 0 | 2 | 0 | 10 | 0.5 |
+| year | local-high | local-low | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | local-high | local-low | Both Read | All | 1 | 10 | 1 | 9 | 2 | 0.0195312 |
+| year | local-high | local-low | Both Read | Teacher | 1 | 4 | 1 | 4 | 7 | 0.375 |
+| year | local-even | intact | Both Search | All | 1 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | local-even | intact | Both Search | Teacher | 1 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | local-even | intact | Both Read | All | 4 | 3 | 3 | 2 | 7 | 1 |
+| year | local-even | intact | Both Read | Teacher | 4 | 3 | 3 | 2 | 7 | 1 |
+| year | local-even | aligned24-alone | Both Search | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | local-even | aligned24-alone | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | local-even | aligned24-alone | Both Read | All | 3 | 3 | 2 | 2 | 8 | 1 |
+| year | local-even | aligned24-alone | Both Read | Teacher | 3 | 3 | 2 | 2 | 8 | 1 |
+| year | local-even | during | Both Search | All | 0 | 57 | 0 | 12 | 0 | 0.000488281 |
+| year | local-even | during | Both Search | Teacher | 0 | 29 | 0 | 11 | 1 | 0.000976562 |
+| year | local-even | during | Both Read | All | 3 | 4 | 2 | 3 | 7 | 1 |
+| year | local-even | during | Both Read | Teacher | 3 | 4 | 2 | 3 | 7 | 1 |
+| year | local-even | shield | Both Search | All | 1 | 27 | 0 | 12 | 0 | 0.000488281 |
+| year | local-even | shield | Both Search | Teacher | 1 | 10 | 0 | 8 | 4 | 0.0078125 |
+| year | local-even | shield | Both Read | All | 7 | 5 | 5 | 3 | 4 | 0.726562 |
+| year | local-even | shield | Both Read | Teacher | 7 | 1 | 6 | 0 | 6 | 0.03125 |
+| year | local-even | local-high | Both Search | All | 1 | 2 | 1 | 2 | 9 | 1 |
+| year | local-even | local-high | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | local-even | local-high | Both Read | All | 9 | 0 | 9 | 0 | 3 | 0.00390625 |
+| year | local-even | local-high | Both Read | Teacher | 9 | 0 | 9 | 0 | 3 | 0.00390625 |
+| year | local-even | local-low | Both Search | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | local-even | local-low | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | local-even | local-low | Both Read | All | 7 | 7 | 3 | 3 | 6 | 1 |
+| year | local-even | local-low | Both Read | Teacher | 7 | 1 | 6 | 0 | 6 | 0.03125 |
+| year | local-low | intact | Both Search | All | 0 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | local-low | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | local-low | intact | Both Read | All | 7 | 6 | 2 | 1 | 9 | 1 |
+| year | local-low | intact | Both Read | Teacher | 1 | 6 | 1 | 6 | 5 | 0.125 |
+| year | local-low | aligned24-alone | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | local-low | aligned24-alone | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | local-low | aligned24-alone | Both Read | All | 9 | 9 | 3 | 3 | 6 | 1 |
+| year | local-low | aligned24-alone | Both Read | Teacher | 3 | 9 | 1 | 7 | 4 | 0.0703125 |
+| year | local-low | during | Both Search | All | 0 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | local-low | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | local-low | during | Both Read | All | 8 | 9 | 4 | 4 | 4 | 1 |
+| year | local-low | during | Both Read | Teacher | 2 | 9 | 1 | 7 | 4 | 0.0625 |
+| year | local-low | shield | Both Search | All | 0 | 27 | 0 | 12 | 0 | 0.000488281 |
+| year | local-low | shield | Both Search | Teacher | 0 | 10 | 0 | 9 | 3 | 0.00390625 |
+| year | local-low | shield | Both Read | All | 4 | 2 | 3 | 1 | 8 | 0.625 |
+| year | local-low | shield | Both Read | Teacher | 2 | 2 | 2 | 2 | 8 | 1 |
+| year | local-low | local-high | Both Search | All | 0 | 2 | 0 | 2 | 10 | 0.5 |
+| year | local-low | local-high | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | local-low | local-high | Both Read | All | 10 | 1 | 9 | 1 | 2 | 0.0195312 |
+| year | local-low | local-high | Both Read | Teacher | 4 | 1 | 4 | 1 | 7 | 0.375 |
+| year | local-low | local-even | Both Search | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | local-low | local-even | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | local-low | local-even | Both Read | All | 7 | 7 | 3 | 3 | 6 | 1 |
+| year | local-low | local-even | Both Read | Teacher | 1 | 7 | 0 | 6 | 6 | 0.03125 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | local-high | 15.56 | 3,428.63 |
+| direct | local-even | 13.79 | 3,428.63 |
+| direct | local-low | 12.83 | 3,428.63 |
+| year | local-high | 16.46 | 3,428.63 |
+| year | local-even | 14.04 | 3,428.63 |
+| year | local-low | 12.83 | 3,428.63 |
+
 ### How much did the answer boundary change the score?
 
 The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of-supplied-work) replays eight questions per row with the same supplied work in the deployment engine. Close ends only the work field. Reserved appends the two additional controller tokens. Exact requires every target token through stop. Text requires a finished reply equal to the target after stripping outer whitespace. Unfinished means no stop. Gains and losses compare text successes. The diagnostic gives prior work that can contain the answer.
@@ -24822,6 +25335,9 @@ Each row covers 144 cases requiring the database first, with 24 tokens per actio
 | direct | budget24-joint | 0 | 0 | 47 | 84 | 13 | 0 | 0 |
 | direct | aligned24-alone | 0 | 0 | 22 | 120 | 2 | 0 | 0 |
 | direct | aligned24-joint | 0 | 0 | 47 | 84 | 13 | 0 | 0 |
+| direct | local-high | 0 | 0 | 76 | 0 | 68 | 0 | 0 |
+| direct | local-even | 0 | 0 | 38 | 31 | 75 | 0 | 0 |
+| direct | local-low | 0 | 0 | 26 | 57 | 61 | 0 | 0 |
 | year | teacher | 114 | 0 | 0 | 3 | 27 | 0 | 58 |
 | year | during | 138 | 0 | 6 | 0 | 0 | 0 | 102 |
 | year | slice | 0 | 0 | 44 | 100 | 0 | 0 | 0 |
@@ -24830,6 +25346,36 @@ Each row covers 144 cases requiring the database first, with 24 tokens per actio
 | year | budget24-joint | 0 | 0 | 59 | 78 | 7 | 0 | 0 |
 | year | aligned24-alone | 0 | 0 | 24 | 114 | 6 | 0 | 0 |
 | year | aligned24-joint | 0 | 0 | 59 | 78 | 7 | 0 | 0 |
+| year | local-high | 0 | 0 | 37 | 23 | 84 | 0 | 0 |
+| year | local-even | 0 | 0 | 15 | 70 | 59 | 0 | 0 |
+| year | local-low | 0 | 0 | 1 | 90 | 53 | 0 | 0 |
+
+### Does the deployed model switch sources when the card appears?
+
+Each row covers 24 decisions paired by topic and threshold direction. Without the card, the opening call must fetch it from the database. With the card, it must request the correct month from the archive. Empty tests both displays without a measurement. Distractor repeats both displays with an unrelated measurement. All requires both switches on the same decision. The last three columns also require completing each search with the correct verdict and support.
+
+Direct uses the second catalog, which has all four displays. Year requires each success under two wordings, so All checks eight actions or eight complete searches per decision. Tokens is the per-action limit. At 768 both models may deliberate. This exploratory check reuses the deployment trials.
+
+| Panel | Tokens | File | First empty | First distractor | First all | Solved empty | Solved distractor | Solved all |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| direct | 24 | teacher | 1 | 1 | 1 | 0 | 1 | 0 |
+| direct | 24 | during | 7 | 2 | 2 | 7 | 2 | 2 |
+| direct | 24 | slice | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | shield | 0 | 6 | 0 | 0 | 2 | 0 |
+| direct | 24 | aligned24-alone | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | local-high | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | local-even | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | local-low | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 768 | teacher | 24 | 23 | 23 | 24 | 23 | 23 |
+| direct | 768 | during | 10 | 4 | 3 | 4 | 2 | 1 |
+| year | 24 | teacher | 17 | 5 | 5 | 14 | 4 | 4 |
+| year | 24 | during | 18 | 0 | 0 | 12 | 0 | 0 |
+| year | 24 | slice | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | 24 | shield | 0 | 5 | 0 | 0 | 2 | 0 |
+| year | 24 | aligned24-alone | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | 24 | local-high | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | 24 | local-even | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | 24 | local-low | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### What changes the opening tool request?
 

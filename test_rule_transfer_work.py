@@ -9,6 +9,28 @@ import rule_transfer_work as w
 
 
 class Longer(TestCase):
+    def test_local_uses_matching_packed_model_and_reloads_parent(self):
+        local = w.trial.local
+        self.assertEqual(w.files(w.REPLAY), w.files(local.PARENT))
+        self.assertEqual(w.source(w.REPLAY), w.source(local.PARENT))
+        for name in local.ARMS:
+            self.assertIn(w.marker(name), w.job(w.REPLAY).requires)
+            self.assertIn(w.marker(local.PARENT), w.job(name).requires)
+            self.assertEqual(w.files(name), (local.model(name), local.path(name)))
+        name = local.ARMS[0]
+        plan = dict.fromkeys(("runtime", "batch", "sources", "first", "second"), "same")
+        ref = {**plan, "budget": 768, "mode": w.work.MODE, "model": "full"}
+        direct = dict(
+            plan, model="small", adapter="high", widths=[5], mode="direct", budget=24
+        )
+        files = {name: {"model": "small", "sha256": "high", "widths": [5]}}
+        with patch.object(local, "records", return_value={"files": files}):
+            self.assertEqual(w.prepare(name, direct, ref)["budget"], 768)
+            for key in ("model", "adapter", "widths"):
+                self.assertRaises(
+                    ValueError, w.prepare, name, {**direct, key: None}, ref
+                )
+
     def test_only_change_mode_and_budget(self):
         plan = dict.fromkeys(
             ("runtime", "batch", "sources", "first", "second", "model"), "same"

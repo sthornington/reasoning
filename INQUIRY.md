@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-In the [2.69B allocation study](INQUIRY.md#can-small-losses-predict-the-damage-from-a-large-cut), twelve of fourteen lost responses had survived every individual cut. [Correcting the scoring error](INQUIRY.md#what-changed-after-correcting-the-score) changed two layer pairs in one file. It recovered eight web searches but reduced unaided multiplication from fourteen to eight pairs out of 32. The wider student solved 30 and the 120B teacher solved 32. The corrected file still made zero correct opening database requests in 144 cases.
+After the [2.69B allocation study](INQUIRY.md#can-small-losses-predict-the-damage-from-a-large-cut), we found a [repeatable tool signal in the final layer](INQUIRY.md#can-we-reconstruct-the-lost-tool-decision). Three repairs failed to restore the first database request. On a harder [test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one. The [2.33B files](INQUIRY.md#did-the-smaller-allocation-repeat-the-combined-losses) lost all 32 unaided multiplication pairs.
 
 The [four-layer arithmetic repair](INQUIRY.md#what-did-the-arithmetic-repair-cost-in-tool-use) raised multiplication from 12 to 16 of 32 pairs. Staying under 1.60 GB cut searches from 54 to 22 of 192. Allowing the file to grow to 1.64 GB recovered the total to 55, but lost 19 of Shield's original successes. The 120B teacher solved all 32 multiplication pairs.
 
@@ -7993,6 +7993,53 @@ Each [smaller file](reports/cognition.md#where-can-the-wider-student-afford-to-l
 All four runs lost all 32 teacher successes. The two corrected files still matched 16 of 16 check responses on arithmetic and ordering when given the prior work. That score tells us little about their ability to derive the answer. The single timing for each file includes the 64 replay questions alongside the 128 products. It excludes model loading.
 
 The [local reconstruction test](ACTIVATIONS.md#can-surviving-channels-reconstruct-the-missing-database-decision) starts with the 2.69B file that still solved eight pairs. It measures whether the remaining channels can reconstruct the effect of those removed when the correct action changes with the available evidence.
+
+### Can we reconstruct the lost tool decision?
+
+**The final layer carried a measurable signal about which source to use. Giving the strongest layers more capacity did not recover reliable database use.** We took the corrected isolated 2.69B file and asked how much of the discarded computation its surviving channels could predict. The [experiment](ACTIVATIONS.md#can-surviving-channels-reconstruct-the-missing-database-decision) keeps the packed base and learns a separate low-rank correction at each of the eighteen narrowed layers.
+
+For one example, hide the card that identifies which month to look up. The model should ask the database for the card. Show it the card and the model should instead consult the archive. We measured the effect of supplying each layer's missing output at the first decision, then exchanged the missing outputs between these two displays. The [layer measurements](reports/cognition.md#can-the-reduced-layers-predict-their-missing-output) ask whether giving each display its own output moved the relative scores toward the right tool.
+
+On six other database keys the nine preferred layers averaged a shift of +0.058 logits. The other nine averaged −0.004. Layer 25 was strongest on both samples. Its check effect was +0.302. Omitting that layer left a mean of +0.028 for the other eight preferred layers. Among the eight layers with 15 groups retained, all eight landed in the same half of the ranking again. Among the ten layers retaining 24 groups only four did. The ordering is partly reproducible on these tasks. A database advantage over the web command alone cannot tell us whether either command beats an immediate verdict.
+
+We compared three ways to distribute the same adapter capacity. High gave more capacity to the preferred layers within each width. Low reversed that choice and Even divided it equally. Each exported file had 2,699,034,624 parameters in 1,584,648,512 bytes with the adapter. This adds 11.08 MB to the reduced parent. Server buffers for multiplication rose from 3,418.06 to 3,428.63 MiB.
+
+In the internal check, High recovered two of 36 database commands. Neither control recovered any. On 84 follow-up actions High gained twelve but lost eighteen. The [independent tests](reports/cognition.md#did-local-reconstruction-restore-independent-decisions) let the files choose the whole sequence themselves.
+
+| File | Products /128 | Pairs /32 | Pairs gained | Pairs lost | Seconds |
+|---|---:|---:|---:|---:|---:|
+| Isolated parent | 77 | 8 | — | — | 4.76 |
+| High | 74 | 8 | 6 | 6 | 4.78 |
+| Even | 66 | 9 | 7 | 6 | 4.77 |
+| Low | 62 | 8 | 6 | 6 | 4.97 |
+
+Each repair kept only two of the eight pairs the parent solved under both wordings. The teacher solved all 32. Each single timing includes 64 replay questions and excludes model loading.
+
+**All three repairs lost every one of the parent's eight completed searches.** High solved seven different searches, one of them shared with the 24-token teacher. None of the repaired files called the database first on any of the 144 cases that required it. This repeated on the other year. High replaced many premature answers with requests to the wrong source and invalid outputs.
+
+| File | Searches /192 | Readings /48 | Web instead of database /144 | Premature answers /144 | Invalid /144 | Other year searches under both wordings /120 |
+|---|---:|---:|---:|---:|---:|---:|
+| Isolated parent | 8 | 25 | 22 | 120 | 2 | 0 |
+| High | 7 | 9 | 76 | 0 | 68 | 2 |
+| Even | 0 | 22 | 38 | 31 | 75 | 1 |
+| Low | 1 | 24 | 26 | 57 | 61 | 0 |
+
+These [opening action counts](reports/cognition.md#what-replaced-the-first-database-call) use 24 tokens per action. The provisional layer ranking predicted a small change in a two-token comparison. It did not identify a successful correction to the full decision. We have yet to establish whether the fitted projections preserved the original signal at the edited sites.
+
+### How large is the gap on switching sources?
+
+The second catalog gives us a [stricter test](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears). The same decision appears with and without a necessary card. Repeat both displays with an unrelated measurement. Credit a group only if the model uses the right tools and arguments in order, reaches the correct verdict and cites its support on all four displays. There are 24 groups across twelve topics.
+
+| File | Tokens per action | All four openings /24 | All four searches /24 |
+|---|---:|---:|---:|
+| 120B teacher | 24 | 1 | 0 |
+| During | 24 | 2 | 2 |
+| 120B teacher | 768 | 23 | 23 |
+| During | 768 | 3 | 1 |
+
+The short test obscured the size of the teacher advantage. With deliberation the teacher solved all 24 groups without the unrelated measurement and 23 with it. During solved four without and two with it. Only one passed both. Even the wider student therefore has a large gap to close before reducing its size further. The prompts allow a work phase in the longer setting. We cannot attribute the difference to the token limit alone.
+
+The parent and all three local repairs scored zero on the four-opening test at 24 tokens. Their [longer runs](ACTIVATIONS.md#do-local-repairs-conserve-the-decision-to-switch-tools) use the same evidence and allowance as the deliberating teacher. These are new comparisons on familiar records. The teacher and During numbers above are a fresh analysis of existing histories.
 
 ### Why did an irrelevant measurement help?
 

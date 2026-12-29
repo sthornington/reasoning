@@ -17,8 +17,10 @@ CUT = "sequence4"
 SMALL = (CUT, "self-short", "self-math")
 FULL = ("plain", "after", "during", "shuffled", "sorted", "matched", "magnitude")
 NARROW = (*trial.narrow.ARMS, trial.NARROW_RESET)
+REPLAY = "local-replay"
+LOCAL = (trial.local.PARENT, *trial.local.ARMS, REPLAY)
 RESET = "back"
-ARMS = (*SMALL, *FULL, *NARROW, RESET)
+ARMS = (*SMALL, *FULL, *NARROW, *LOCAL, RESET)
 UNEDITED = (CUT, RESET, "bare", trial.NARROW_RESET)
 COMPARE = {
     "self-short": (CUT,),
@@ -33,6 +35,9 @@ COMPARE = {
     "shuffle": ("during", "bare", "core"),
     "shield": ("during", "bare", "slice", "core", "free", "shuffle"),
     trial.NARROW_RESET: ("bare",),
+    trial.local.PARENT: ("during",),
+    **trial.local.CONTROLS,
+    REPLAY: (trial.local.PARENT,),
 }
 
 
@@ -44,6 +49,8 @@ def marker(arm):
 
 def source(arm):
     marker(arm)
+    if arm == REPLAY:
+        return trial.marker(trial.local.PARENT, "direct")
     if arm == RESET:
         return t.marker("repeat", "direct")
     if arm == CUT:
@@ -58,6 +65,12 @@ def job(arm):
 
     ref = work.job("repeat")
     deps = [source(arm), ref.marker, *ref.requires]
+    if arm in LOCAL:
+        deps.append(marker("during"))
+        if arm != trial.local.PARENT:
+            deps.append(marker(trial.local.PARENT))
+        if arm == REPLAY:
+            deps.extend(marker(k) for k in trial.local.ARMS)
     if arm in NARROW:
         deps.append(marker(trial.narrow.PARENT))
         if arm == trial.NARROW_RESET:
@@ -76,6 +89,10 @@ def job(arm):
 
 def files(arm):
     marker(arm)
+    if arm in LOCAL:
+        name = trial.local.PARENT if arm == REPLAY else arm
+        study, _ = trial.family(name)
+        return study.model(name), study.path(name)
     if arm in SMALL:
         return m.large.path(CUT), None if arm == CUT else short.fit.path(CUT, arm)
     if arm in NARROW:
@@ -89,6 +106,8 @@ def original():
 
 
 def direct(arm):
+    if arm == REPLAY:
+        return trial.checked(trial.local.PARENT, "direct")[0]
     if arm in (CUT, RESET):
         return t.checked(
             CUT if arm == CUT else "repeat",
@@ -102,6 +121,19 @@ def direct(arm):
 
 def prepare(arm, plan, reference):
     marker(arm)
+    if arm in LOCAL:
+        name = trial.local.PARENT if arm == REPLAY else arm
+        owner, _ = trial.family(name)
+        record = owner.records()["files"][name]
+        if any(
+            plan[k] != record[j]
+            for k, j in (
+                ("widths", "widths"),
+                ("model", "model"),
+                ("adapter", "sha256"),
+            )
+        ):
+            raise ValueError("Wrong local deployment")
     if arm in NARROW:
         cut = trial.narrow
         if plan["model"] != cut.cut.checked(cut.BASE)["sha256"] or plan["widths"] != [
@@ -117,7 +149,9 @@ def prepare(arm, plan, reference):
             plan[k] != reference[k]
             for k in ("runtime", "batch", "sources", "first", "second")
         )
-        or (arm not in (*SMALL, *NARROW) and plan["model"] != reference["model"])
+        or (
+            arm not in (*SMALL, *NARROW, *LOCAL) and plan["model"] != reference["model"]
+        )
         or bool(plan.get("adapter")) != (arm not in UNEDITED)
     ):
         raise ValueError("Unmatched tool evaluation")
@@ -150,6 +184,10 @@ def checked(arm, path=None):
     if doc["config"] != cfg or digest(data) != doc["digest"]:
         raise ValueError("Changed long-budget result")
     result = score(data, cfg)
+    if arm == REPLAY:
+        checked(trial.local.PARENT)
+        if replay_count(read(marker(trial.local.PARENT))["data"], data):
+            raise ValueError("Changed parent after local reconstruction")
     if arm == trial.NARROW_RESET:
         checked("bare")
         if replay_count(read(marker("bare"))["data"], data):
@@ -255,6 +293,11 @@ def report():
         if name == trial.NARROW_RESET:
             notes += [
                 "The narrower model replayed all 240 action sequences after removing the repairs.",
+                "",
+            ]
+        if name == REPLAY:
+            notes += [
+                "Reloading the original isolated allocation after the three local repairs reproduced all 240 long-budget action histories.",
                 "",
             ]
         actions.append(opening(name, data))
