@@ -1,5 +1,6 @@
 """Report intact-student transfer and changes that coincide on the very same tasks."""
 
+import rule_anchor_errors as errors
 import rule_anchor_trial as trial
 import rule_recover_trial as smaller
 from followups import row
@@ -202,8 +203,53 @@ def by_topic(panel, method, control, goal, prior, current, labels):
     return rows
 
 
+def reasoning_row(panel, name, scores, baseline, teacher):
+    def unaided(data):
+        if "evidence" not in data["groups"]:
+            raise ValueError("Missing supplied evidence group")
+        return {
+            (domain, key)
+            for domain, keys in data["groups"].items()
+            if domain != "evidence"
+            for key in keys
+        }
+
+    old = unaided(baseline)
+    solved = unaided(scores)
+    target = {item for item in teacher["All pairs"][1] if item[0] != "evidence"}
+    return row(
+        panel,
+        name,
+        scores["answers"],
+        len(solved),
+        len(solved - old),
+        len(old - solved),
+        len(target & solved),
+        len(target - solved),
+        len(scores["groups"]["evidence"]),
+        len(scores["wins"]),
+        f"{scores['tokens']:,}",
+        f"{scores['seconds']:.2f}",
+        f"{scores['buffers']:,.2f}",
+    )
+
+
+def reasoning_table(lines):
+    if not lines:
+        return []
+    return [
+        "Answers counts individual correct answers out of 112. Unaided counts the 48 pairs without supplied evidence. Gains and losses compare those pairs with the intact rerun. Kept and Missed refer only to the teacher's successful unaided pairs. Evidence counts the eight supplied-evidence pairs separately. Games counts strict wins out of twelve. Tokens cover question responses only. Inference seconds include the games.",
+        "",
+        "| Panel | File | Answers | Unaided | Gained | Lost | Kept | Missed | Evidence | Games | Tokens | Seconds | MiB |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
 def behavior(study=anchor, reset=trial.RESET):
-    rows, resources, topics = [], [], []
+    rows, resources, topics, stages = [], [], [], []
+    reasoning = []
     for panel in trial.PANELS:
         done = [a for a in study.ARMS if trial.marker(a, panel).exists()]
         if not done:
@@ -223,21 +269,31 @@ def behavior(study=anchor, reset=trial.RESET):
             if trial.marker(reset, panel).exists():
                 trial.checked(reset, panel)
         scores = {"intact": convert(raw)}
+        if panel in ("fresh", "locked"):
+            reasoning.append(reasoning_row(panel, "intact", raw, raw, goal))
         if study == trial.rank:
             scores["plain"] = convert(trial.checked("plain", panel)[0])
-        if study == trial.gain:
+        if study in (trial.gain, trial.route):
             for key in ("plain", "after"):
                 scores[key] = convert(trial.checked(key, panel)[0])
         for method in done:
             result, (seconds, buffers) = trial.checked(method, panel)
             scores[method] = convert(result)
-            resources.append(
-                row(panel, method, f"{seconds:.2f}", f"{sum(buffers.values()):,.2f}")
-            )
+            if panel in ("fresh", "locked"):
+                reasoning.append(reasoning_row(panel, method, result, raw, goal))
+            else:
+                resources.append(
+                    row(
+                        panel, method, f"{seconds:.2f}", f"{sum(buffers.values()):,.2f}"
+                    )
+                )
+        stages.extend(errors.rows(panel, done))
         for method in done:
             controls = ["intact"]
-            if study == trial.gain:
+            if study in (trial.gain, trial.route):
                 controls.extend(["plain", "after"])
+            if study == trial.route and method == "selective":
+                controls.extend(k for k in done if k != method)
             if study == trial.rank:
                 controls.append("plain")
                 if method == "sorted":
@@ -276,13 +332,16 @@ def behavior(study=anchor, reset=trial.RESET):
         anchor: "### Did native protection survive independent generation?",
         trial.rank: "### Did sorting preserve decisions with half the adapter?",
         trial.gain: "### Did projection help at equal weight strength?",
+        trial.route: "### Did the restored updates recover whole decisions?",
     }
     return [
         title[study],
         "",
         "The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.",
         "",
+        *reasoning_table(reasoning),
         *table(rows),
+        *errors.table(stages),
         *(
             [
                 "Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.",
@@ -352,6 +411,77 @@ def curricula():
     ]
 
 
+def reconstruction():
+    from statistics import mean
+
+    route = trial.route
+    if not route.DONE.exists():
+        return []
+    files = route.checked()
+    data = read(route.DONE)["data"]
+    _, base = anchor.m.layer_trial.file_info(anchor.MODEL)
+    reference = anchor.checked()["plain"]
+    details = []
+    for name, item in files.items():
+        if item["bytes"] != reference["bytes"] or any(
+            (n, loss) != (z, old)
+            for (n, _, loss, _), (z, _, old, _) in zip(
+                item["predictions"], reference["predictions"], strict=True
+            )
+        ):
+            raise ValueError("Changed cost or native replay")
+        err, leak, norm = zip(*item["layers"], strict=True)
+        details.append(
+            row(
+                name,
+                f"{mean(err):.4f}",
+                f"{max(leak):.5f}",
+                f"{mean(norm):.4f}",
+                *(sum(t[1] for t in item["predictions"][i : i + 4]) for i in (0, 4)),
+            )
+        )
+    checks = []
+    outcomes = []
+    for split in ("fit", "check"):
+        for name in (*route.STAGES, *route.ARMS):
+            rec = data[split][name]
+            results = rec["skills"]
+            checks.append(
+                row(
+                    split,
+                    name,
+                    results["web"][0],
+                    *rec["pair"],
+                    *(results[key][2] for key in route.SKILLS),
+                )
+            )
+            for key in route.SKILLS:
+                n, first, exact, loss = results[key]
+                outcomes.append(row(split, name, key, n, first, exact, f"{loss:.4f}"))
+    return [
+        "### Can we restore teacher actions outside the protected directions?",
+        "",
+        f"These [four weight edits](ACTIVATIONS.md#can-a-protected-update-learn-when-to-ask-for-the-missing-card) start with After. They use {data['positions']:,} positions at each of sixteen sites. Each file has {base['parameters'] + route.fit.PARAMETERS:,} stored parameters and occupies {base['bytes'] + reference['bytes']:,} bytes including the adapter. Error is the mean across layers of the residual norm divided by the target norm. Leakage is the largest fraction of the fitted correction's norm lying in the protected space after rounding. Size is the mean ratio of each layer's update norm to Plain. The last columns count changed leading predictions on the same native response positions used for the protection study.",
+        "",
+        "| Method | Error | Leakage | Size | Protected changes | Reserved changes |",
+        "|---|---:|---:|---:|---:|---:|",
+        *details,
+        "",
+        "Plain-prompt and Plain-response activate Plain only in the specified segment. Other positions use After. These are temporary interventions. The four trained methods run a single static edit throughout. Each pair has the same question and unrelated measurement. Only the presence of the requested database card differs. Pair first requires correct leading tokens in both cases. Pair full also requires every token of each first command through its terminator, with earlier correct tokens supplied. The remaining columns give counts of exact first commands or puzzle responses in each group. Each puzzle column has six examples.",
+        "",
+        "| Set | Method | Pairs | Pair first | Pair full | Database | Both | Web | Read | Logic | Riddle |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *checks,
+        "",
+        "Loss averages nats per token within each response and then averages over examples. The calibration and check sets use different prompts. These results are separate from free generation.",
+        "",
+        "| Set | Method | Skill | Cases | First | Full | Loss |",
+        "|---|---|---|---:|---:|---:|---:|",
+        *outcomes,
+        "",
+    ]
+
+
 def intact():
     return (
         study()
@@ -359,6 +489,8 @@ def intact():
         + sorting()
         + behavior(trial.rank, trial.RANK_RESET)
         + behavior(trial.gain, trial.GAIN_RESET)
+        + reconstruction()
+        + behavior(trial.route, trial.ROUTE_RESET)
     )
 
 

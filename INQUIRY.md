@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Protecting calculation pathways throughout training raised unaided reasoning from 26 to 28 of 48 pairs and successful offline searches from 29 to 105 of 192. Shuffling the protected coordinates cut reasoning to five pairs. The student still missed 14 of the teacher’s 40 unaided pairs. This preliminary result uses the full 3.22B student plus a small adapter.
+
+[What changed in unaided reasoning?](INQUIRY.md#what-changed-in-unaided-reasoning) · [Per-skill counts and losses](reports/cognition.md#did-native-protection-survive-independent-generation) · [Why we are testing the card display](ACTIVATIONS.md#can-a-protected-update-learn-when-to-ask-for-the-missing-card)
+
 The intact 3.22B student improved from 29 to 147 successful searches out of 192 after training on 120B teacher lessons. On a different evidence year, searches solved under both wordings rose from 24 to 89 out of 120. These gains use short offline actions. The update still lost some of the original student’s decisions.
 
 [Which tool decisions changed?](INQUIRY.md#did-the-intact-student-learn-to-use-the-tools) · [Full transfer tables](reports/cognition.md#did-native-protection-survive-independent-generation) · [Why the teacher budget matters](INQUIRY.md#what-happens-with-more-time-to-reason)
@@ -7561,3 +7565,33 @@ The total search score tells a different story. Compared with shuffled protectio
 The four adapters each add 737,280 parameters, for 3,245,718,528 stored parameters including padding. Direct inference took 19.97 to 22.15 seconds across the first two catalogs. Both wordings on the other year took 25.72 to 28.01 seconds. We report the exact counts, resource costs and exploratory comparisons by topic in the tables.
 
 After removing the adapters, all 240 action sequences on the first panel and all 288 sequences on the other year exactly matched the original rerun.
+
+### What did the tool update displace?
+
+The intact student before training scored 70 of 112 individual answers and 32 of 56 pairs. With the plain adapter the same model answered 26 individual questions and four pairs correctly. Every surviving pair and both surviving games were already solved before training. The edit lost 27 previously shared teacher pairs and kept three. On the questions it generated 10,857 tokens compared with 72,920 before training, with the same 768-token allowance per answer. The model changed how much work it produced. These observations alone cannot determine why it stopped early.
+
+The unedited student solved no search requiring a database request. Its 29 successes all needed only the web tool. Plain solved 81 of the 96 searches needing both tools and 44 of the 48 needing only the database. But it lost sixteen of the original 29 successes, in fifteen cases requesting the very card that was already present. The other loss was a wrong verdict.
+
+Counting both wordings separately on the second year, Plain lost 27 of the original 57 web-only successes. All 27 made that redundant database request. These are 27 individual attempts. The earlier comparison requiring both wordings counts thirteen lost cases. The [next experiment](ACTIVATIONS.md#can-a-protected-update-learn-when-to-ask-for-the-missing-card) changes the card while keeping the question and measurement fixed.
+
+### What changed in unaided reasoning?
+
+We recorded which combinations of inputs the student used during successful calculations and ordering tasks. We restricted teacher training updates at sixteen sites to directions outside that space. After applies the restriction once at the end. During applies it at every training step. All four edits use the same lessons and have the same deployment cost.
+
+| Student | Unaided /48 | Shared with teacher /40 | Evidence /8 | Games /12 | Searches /192 | Readings /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 26 | 24 | 6 | 11 | 29 | 36 |
+| Plain | 4 | 3 | 0 | 2 | 147 | 41 |
+| After | 26 | 24 | 7 | 11 | 60 | 38 |
+| During | 28 | 26 | 6 | 12 | 105 | 37 |
+| Shuffled | 5 | 4 | 0 | 0 | 95 | 42 |
+
+Shuffled uses the same training procedure as During, with the same number of directions protected at each site. We randomly permuted which input channels those directions refer to. Shuffled solved only five unaided pairs, got one arithmetic answer right and won no games. It did better on readings. This comparison suggests that the choice of directions matters for preserving the student's existing skills. It leaves open how much of the effect comes from changing the strength of the learned update.
+
+Each pair requires both answers. After gained one riddle and lost one. Its extra pair came from supplied evidence. During gained three logic pairs and one ordering pair, but lost a different ordering pair and a riddle. It also swapped one success for one loss with evidence supplied. Both protected edits got all sixteen arithmetic answers right. Plain got one right.
+
+During won all twelve games. The original student and After both gave the correct underlying order in all twelve, each losing a different game to spacing. During also lost fourteen original searches and four readings. We cannot claim conservation on these results.
+
+All sixteen logic questions reached the reasoning limit before the reserved final answer, both originally and with During. Correct individual logic answers rose from one to seven. On riddles, During generated just 207 tokens across all sixteen questions, down from 10,813. The loss of the original riddle pair warrants a separate check of when the model stops working.
+
+These comparisons reuse development cases. The [detailed table](reports/cognition.md#did-native-protection-survive-independent-generation) tracks each overlap and includes runtime costs. The complete deployment occupies 1,859,966,208 bytes, an increase of 1,476,960 bytes. The next checks use a new draw of questions and the [longer tool test](ACTIVATIONS.md#does-projection-after-training-also-help-when-the-student-deliberates).

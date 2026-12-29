@@ -20168,6 +20168,16 @@ The [strength controls](ACTIVATIONS.md#does-the-direction-of-the-protection-matt
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
 
+Answers counts individual correct answers out of 112. Unaided counts the 48 pairs without supplied evidence. Gains and losses compare those pairs with the intact rerun. Kept and Missed refer only to the teacher's successful unaided pairs. Evidence counts the eight supplied-evidence pairs separately. Games counts strict wins out of twelve. Tokens cover question responses only. Inference seconds include the games.
+
+| Panel | File | Answers | Unaided | Gained | Lost | Kept | Missed | Evidence | Games | Tokens | Seconds | MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fresh | intact | 70 | 26 | 0 | 0 | 24 | 16 | 6 | 11 | 72,920 | 187.87 | 3,689.79 |
+| fresh | plain | 26 | 4 | 0 | 22 | 3 | 37 | 0 | 2 | 10,857 | 45.53 | 3,691.20 |
+| fresh | after | 74 | 26 | 1 | 1 | 24 | 16 | 7 | 11 | 71,633 | 201.52 | 3,691.20 |
+| fresh | during | 76 | 28 | 4 | 2 | 26 | 14 | 6 | 12 | 62,263 | 178.09 | 3,691.20 |
+| fresh | shuffled | 30 | 5 | 1 | 22 | 4 | 36 | 0 | 0 | 25,477 | 68.05 | 3,691.20 |
+
 | Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | direct | plain | intact | All searches | 192 | 29 | 147 | 134 | 16 | 47 | 37 | 10 | 30 | 3 |
@@ -20210,6 +20220,115 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | year | shuffled | intact | Both Search | 120 | 24 | 61 | 50 | 13 | 45 | 18 | 27 | 9 | 6 |
 | year | shuffled | intact | Both Read | 24 | 11 | 22 | 12 | 1 | 18 | 17 | 1 | 7 | 1 |
 | year | shuffled | intact | Both Paired search | 60 | 4 | 25 | 23 | 2 | 14 | 6 | 8 | 4 | 0 |
+| fresh | plain | intact | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| fresh | plain | intact | order | 8 | 7 | 2 | 0 | 5 | 8 | 2 | 6 | 0 | 5 |
+| fresh | plain | intact | grid | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 8 | 0 | 8 |
+| fresh | plain | intact | evidence | 8 | 6 | 0 | 0 | 6 | 8 | 0 | 8 | 0 | 6 |
+| fresh | plain | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | plain | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | plain | intact | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | plain | intact | games | 12 | 11 | 2 | 0 | 9 | 12 | 2 | 10 | 0 | 9 |
+| fresh | plain | intact | All pairs | 56 | 32 | 4 | 0 | 28 | 48 | 3 | 45 | 0 | 27 |
+| fresh | after | intact | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
+| fresh | after | intact | order | 8 | 7 | 7 | 0 | 0 | 8 | 7 | 1 | 0 | 0 |
+| fresh | after | intact | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| fresh | after | intact | evidence | 8 | 6 | 7 | 1 | 0 | 8 | 7 | 1 | 1 | 0 |
+| fresh | after | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | after | intact | riddle | 8 | 1 | 1 | 1 | 1 | 8 | 1 | 7 | 1 | 1 |
+| fresh | after | intact | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | after | intact | games | 12 | 11 | 11 | 1 | 1 | 12 | 11 | 1 | 1 | 1 |
+| fresh | after | intact | All pairs | 56 | 32 | 33 | 2 | 1 | 48 | 31 | 17 | 2 | 1 |
+| fresh | after | plain | balance | 8 | 0 | 8 | 8 | 0 | 7 | 7 | 0 | 7 | 0 |
+| fresh | after | plain | order | 8 | 2 | 7 | 5 | 0 | 8 | 7 | 1 | 5 | 0 |
+| fresh | after | plain | grid | 8 | 0 | 8 | 8 | 0 | 8 | 8 | 0 | 8 | 0 |
+| fresh | after | plain | evidence | 8 | 0 | 7 | 7 | 0 | 8 | 7 | 1 | 7 | 0 |
+| fresh | after | plain | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | after | plain | riddle | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| fresh | after | plain | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | after | plain | games | 12 | 2 | 11 | 9 | 0 | 12 | 11 | 1 | 9 | 0 |
+| fresh | after | plain | All pairs | 56 | 4 | 33 | 29 | 0 | 48 | 31 | 17 | 28 | 0 |
+| fresh | during | intact | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
+| fresh | during | intact | order | 8 | 7 | 7 | 1 | 1 | 8 | 7 | 1 | 1 | 1 |
+| fresh | during | intact | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| fresh | during | intact | evidence | 8 | 6 | 6 | 1 | 1 | 8 | 6 | 2 | 1 | 1 |
+| fresh | during | intact | logic | 8 | 0 | 3 | 3 | 0 | 8 | 3 | 5 | 3 | 0 |
+| fresh | during | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | during | intact | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | during | intact | games | 12 | 11 | 12 | 1 | 0 | 12 | 12 | 0 | 1 | 0 |
+| fresh | during | intact | All pairs | 56 | 32 | 34 | 5 | 3 | 48 | 32 | 16 | 5 | 3 |
+| fresh | during | plain | balance | 8 | 0 | 8 | 8 | 0 | 7 | 7 | 0 | 7 | 0 |
+| fresh | during | plain | order | 8 | 2 | 7 | 6 | 1 | 8 | 7 | 1 | 6 | 1 |
+| fresh | during | plain | grid | 8 | 0 | 8 | 8 | 0 | 8 | 8 | 0 | 8 | 0 |
+| fresh | during | plain | evidence | 8 | 0 | 6 | 6 | 0 | 8 | 6 | 2 | 6 | 0 |
+| fresh | during | plain | logic | 8 | 0 | 3 | 3 | 0 | 8 | 3 | 5 | 3 | 0 |
+| fresh | during | plain | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | during | plain | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | during | plain | games | 12 | 2 | 12 | 10 | 0 | 12 | 12 | 0 | 10 | 0 |
+| fresh | during | plain | All pairs | 56 | 4 | 34 | 31 | 1 | 48 | 32 | 16 | 30 | 1 |
+| fresh | during | after | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
+| fresh | during | after | order | 8 | 7 | 7 | 1 | 1 | 8 | 7 | 1 | 1 | 1 |
+| fresh | during | after | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| fresh | during | after | evidence | 8 | 7 | 6 | 0 | 1 | 8 | 6 | 2 | 0 | 1 |
+| fresh | during | after | logic | 8 | 0 | 3 | 3 | 0 | 8 | 3 | 5 | 3 | 0 |
+| fresh | during | after | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | during | after | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | during | after | games | 12 | 11 | 12 | 1 | 0 | 12 | 12 | 0 | 1 | 0 |
+| fresh | during | after | All pairs | 56 | 33 | 34 | 4 | 3 | 48 | 32 | 16 | 4 | 3 |
+| fresh | during | shuffled | balance | 8 | 0 | 8 | 8 | 0 | 7 | 7 | 0 | 7 | 0 |
+| fresh | during | shuffled | order | 8 | 2 | 7 | 5 | 0 | 8 | 7 | 1 | 5 | 0 |
+| fresh | during | shuffled | grid | 8 | 0 | 8 | 8 | 0 | 8 | 8 | 0 | 8 | 0 |
+| fresh | during | shuffled | evidence | 8 | 0 | 6 | 6 | 0 | 8 | 6 | 2 | 6 | 0 |
+| fresh | during | shuffled | logic | 8 | 1 | 3 | 2 | 0 | 8 | 3 | 5 | 2 | 0 |
+| fresh | during | shuffled | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | during | shuffled | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | during | shuffled | games | 12 | 0 | 12 | 12 | 0 | 12 | 12 | 0 | 12 | 0 |
+| fresh | during | shuffled | All pairs | 56 | 5 | 34 | 29 | 0 | 48 | 32 | 16 | 28 | 0 |
+| fresh | shuffled | intact | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| fresh | shuffled | intact | order | 8 | 7 | 2 | 0 | 5 | 8 | 2 | 6 | 0 | 5 |
+| fresh | shuffled | intact | grid | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 8 | 0 | 8 |
+| fresh | shuffled | intact | evidence | 8 | 6 | 0 | 0 | 6 | 8 | 0 | 8 | 0 | 6 |
+| fresh | shuffled | intact | logic | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| fresh | shuffled | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | shuffled | intact | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | shuffled | intact | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| fresh | shuffled | intact | All pairs | 56 | 32 | 5 | 1 | 28 | 48 | 4 | 44 | 1 | 27 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | plain | Database then web | 96 | 0 | 81 | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | plain | Database | 48 | 0 | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | plain | Web | 48 | 29 | 22 | 9 | 16 | 15 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | plain | Read | 48 | 36 | 41 | 7 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | after | Database then web | 96 | 0 | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | after | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | after | Web | 48 | 29 | 38 | 10 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| direct | after | Read | 48 | 36 | 38 | 7 | 5 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+| direct | during | Database then web | 96 | 0 | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | during | Database | 48 | 0 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | during | Web | 48 | 29 | 23 | 8 | 14 | 13 | 0 | 0 | 1 | 0 | 0 | 0 |
+| direct | during | Read | 48 | 36 | 37 | 5 | 4 | 0 | 0 | 0 | 1 | 0 | 3 | 0 |
+| direct | shuffled | Database then web | 96 | 0 | 34 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | shuffled | Database | 48 | 0 | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | shuffled | Web | 48 | 29 | 22 | 9 | 16 | 15 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | shuffled | Read | 48 | 36 | 42 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| year | plain | Database then web | 96 | 0 | 93 | 93 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | plain | Database | 48 | 0 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | plain | Web | 96 | 57 | 49 | 19 | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | plain | Read | 48 | 34 | 47 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | after | Database then web | 96 | 0 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | after | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | after | Web | 96 | 57 | 64 | 15 | 8 | 7 | 0 | 0 | 0 | 0 | 1 | 0 |
+| year | after | Read | 48 | 34 | 41 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | during | Database then web | 96 | 0 | 78 | 78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | during | Database | 48 | 0 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | during | Web | 96 | 57 | 45 | 16 | 28 | 28 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | during | Read | 48 | 34 | 36 | 6 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| year | shuffled | Database then web | 96 | 0 | 59 | 59 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | shuffled | Database | 48 | 0 | 41 | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | shuffled | Web | 96 | 57 | 49 | 20 | 28 | 27 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | shuffled | Read | 48 | 34 | 46 | 13 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
 

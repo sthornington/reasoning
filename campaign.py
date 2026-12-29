@@ -102,16 +102,22 @@ def sequence_jobs():
     yield rule_anchor_trial.rank.job()
     yield rule_anchor_trial.gain.job()
     yield from rule_anchor_trial.deployments(rule_anchor_trial.anchor, rule_anchor_trial.RESET)
+    yield rule_anchor_trial.route.job()
     yield from rule_recover_repeat.jobs(True)
-    yield from rule_recover_holdout.jobs()
+    for task in rule_recover_holdout.jobs():
+        yield task
+        if task.marker == rule_recover_holdout.marker(rule_recover_holdout.INTACT):
+            for method in rule_anchor_trial.ARMS:
+                yield rule_anchor_trial.job(method, "locked")
     yield from rule_recover_holdout.trials(rule_recover_holdout.FOLLOWUPS)
-    for method in rule_anchor_trial.ARMS:
-        yield rule_anchor_trial.job(method, "locked")
     yield from rule_anchor_trial.deployments(rule_anchor_trial.rank, rule_anchor_trial.RANK_RESET)
     for method in rule_anchor_trial.rank.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     yield from rule_anchor_trial.deployments(rule_anchor_trial.gain, rule_anchor_trial.GAIN_RESET)
     for method in rule_anchor_trial.gain.ARMS:
+        yield rule_anchor_trial.job(method, "locked")
+    yield from rule_anchor_trial.deployments(rule_anchor_trial.route, rule_anchor_trial.ROUTE_RESET)
+    for method in rule_anchor_trial.route.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     for method in rule_transfer_work.ARMS:
         yield rule_transfer_work.job(method)

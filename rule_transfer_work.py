@@ -15,12 +15,13 @@ short, m, t = trial.prior, trial.anchor.m, work.t
 ROOT = m.ROOT / "deliberating"
 CUT = "sequence4"
 SMALL = (CUT, "self-short", "self-math")
-FULL = ("plain", "during", "shuffled", "sorted", "matched", "magnitude")
+FULL = ("plain", "after", "during", "shuffled", "sorted", "matched", "magnitude")
 RESET = "back"
 ARMS = (*SMALL, *FULL, RESET)
 COMPARE = {
     "self-short": (CUT,),
     "self-math": ("self-short", CUT),
+    "after": ("plain",),
     "during": ("plain", "shuffled"),
     "sorted": ("plain", "matched", "magnitude"),
 }
