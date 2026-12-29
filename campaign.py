@@ -164,6 +164,7 @@ def sequence_jobs():
             # Check the first physical copies on reasoning and games as soon
             # as their paired tool evaluations and rollback have finished.
             choice = rule_anchor_trial.choice
+            budgets = rule_anchor_trial.budget.STUDIES
             for task in rule_anchor_trial.deployments(
                 rule_anchor_trial.product, rule_anchor_trial.PRODUCT_RESET
             ):
@@ -174,7 +175,16 @@ def sequence_jobs():
                     for arm in (*choice.ARMS, rule_anchor_trial.CHOICE_RESET):
                         for panel in rule_anchor_trial.live.PANELS:
                             yield rule_anchor_trial.job(arm, panel)
+                if task.marker == rule_anchor_trial.marker("grow-high", "fresh"):
+                    yield budgets[0].job()
+                    yield from rule_product_alone.jobs(budgets[0].ARMS)
+            for arm in (*budgets[0].ARMS, budgets[0].reset):
+                for panel in rule_anchor_trial.live.PANELS:
+                    yield rule_anchor_trial.job(arm, panel)
+            yield budgets[1].job()
+            yield from rule_product_alone.jobs(budgets[1].ARMS)
             for study, reset in (
+                (budgets[1], budgets[1].reset),
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
                 (rule_anchor_trial.stride, rule_anchor_trial.STRIDE_RESET),
                 (rule_anchor_trial.trade, rule_anchor_trial.TRADE_RESET),
@@ -183,6 +193,7 @@ def sequence_jobs():
                     for panel in rule_anchor_trial.live.PANELS:
                         yield rule_anchor_trial.job(arm, panel)
             for arm in (
+                *rule_anchor_trial.budget.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
                 *rule_anchor_trial.stride.ARMS,
@@ -198,6 +209,7 @@ def sequence_jobs():
         *rule_anchor_trial.prefix.ARMS,
         *rule_anchor_trial.product.ARMS,
         *rule_anchor_trial.choice.ARMS,
+        *rule_anchor_trial.budget.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

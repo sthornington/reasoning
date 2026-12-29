@@ -23391,6 +23391,7 @@ Answers counts individual correct answers out of 112. Unaided counts the 48 pair
 | fresh | intact | 70 | 26 | 0 | 0 | 24 | 16 | 6 | 11 | 72,920 | 187.87 | 3,689.79 |
 | fresh | shield | 44 | 14 | 0 | 12 | 13 | 27 | 3 | 0 | 74,051 | 189.92 | 3,437.12 |
 | fresh | product-high | 42 | 13 | 0 | 13 | 12 | 28 | 3 | 0 | 70,421 | 212.28 | 3,440.92 |
+| fresh | product-low | 41 | 9 | 0 | 17 | 8 | 32 | 4 | 0 | 75,715 | 186.48 | 3,440.92 |
 
 The sixteen logic questions require exactly one true statement. For each reply, we counted how many statements would be true if its proposed person held the key. Invalid includes unfinished responses and replies outside the four names. This diagnostic does not show how the model arrived at the answer.
 
@@ -23400,6 +23401,7 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | fresh | intact | 0 | 1 | 4 | 5 | 6 | 0 |
 | fresh | shield | 0 | 0 | 4 | 9 | 2 | 1 |
 | fresh | product-high | 0 | 2 | 5 | 6 | 3 | 0 |
+| fresh | product-low | 0 | 2 | 3 | 6 | 5 | 0 |
 
 | Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -23476,6 +23478,33 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | fresh | product-high | shield | rule | 8 | 0 | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
 | fresh | product-high | shield | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
 | fresh | product-high | shield | All pairs | 56 | 17 | 16 | 7 | 8 | 48 | 15 | 33 | 7 | 8 |
+| fresh | product-high | product-low | balance | 8 | 3 | 5 | 3 | 1 | 7 | 4 | 3 | 3 | 1 |
+| fresh | product-high | product-low | order | 8 | 2 | 3 | 1 | 0 | 8 | 3 | 5 | 1 | 0 |
+| fresh | product-high | product-low | grid | 8 | 3 | 4 | 3 | 2 | 8 | 4 | 4 | 3 | 2 |
+| fresh | product-high | product-low | evidence | 8 | 4 | 3 | 1 | 2 | 8 | 3 | 5 | 1 | 2 |
+| fresh | product-high | product-low | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | product-high | product-low | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | product-high | product-low | rule | 8 | 1 | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | product-high | product-low | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | product-high | product-low | All pairs | 56 | 13 | 16 | 8 | 5 | 48 | 15 | 33 | 8 | 5 |
+| fresh | product-low | intact | balance | 8 | 8 | 3 | 0 | 5 | 7 | 2 | 5 | 0 | 5 |
+| fresh | product-low | intact | order | 8 | 7 | 2 | 0 | 5 | 8 | 2 | 6 | 0 | 5 |
+| fresh | product-low | intact | grid | 8 | 8 | 3 | 0 | 5 | 8 | 3 | 5 | 0 | 5 |
+| fresh | product-low | intact | evidence | 8 | 6 | 4 | 0 | 2 | 8 | 4 | 4 | 0 | 2 |
+| fresh | product-low | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | product-low | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | product-low | intact | rule | 8 | 2 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
+| fresh | product-low | intact | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| fresh | product-low | intact | All pairs | 56 | 32 | 13 | 0 | 19 | 48 | 12 | 36 | 0 | 18 |
+| fresh | product-low | shield | balance | 8 | 4 | 3 | 1 | 2 | 7 | 2 | 5 | 1 | 2 |
+| fresh | product-low | shield | order | 8 | 5 | 2 | 0 | 3 | 8 | 2 | 6 | 0 | 3 |
+| fresh | product-low | shield | grid | 8 | 5 | 3 | 2 | 4 | 8 | 3 | 5 | 2 | 4 |
+| fresh | product-low | shield | evidence | 8 | 3 | 4 | 2 | 1 | 8 | 4 | 4 | 2 | 1 |
+| fresh | product-low | shield | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | product-low | shield | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | product-low | shield | rule | 8 | 0 | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| fresh | product-low | shield | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | product-low | shield | All pairs | 56 | 17 | 13 | 6 | 10 | 48 | 12 | 36 | 6 | 10 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -23679,6 +23708,15 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | year | choice-joint | shield | Both Search | 120 | 27 | 22 | 0 | 5 | 45 | 10 | 35 | 0 | 0 |
 | year | choice-joint | shield | Both Read | 24 | 10 | 10 | 0 | 0 | 18 | 6 | 12 | 0 | 0 |
 | year | choice-joint | shield | Both Paired search | 60 | 5 | 2 | 0 | 3 | 14 | 0 | 14 | 0 | 0 |
+| year | choice-joint | choice-trim | Both Search | 120 | 26 | 22 | 0 | 4 | 45 | 10 | 35 | 0 | 0 |
+| year | choice-joint | choice-trim | Both Read | 24 | 10 | 10 | 0 | 0 | 18 | 6 | 12 | 0 | 0 |
+| year | choice-joint | choice-trim | Both Paired search | 60 | 5 | 2 | 0 | 3 | 14 | 0 | 14 | 0 | 0 |
+| year | choice-trim | intact | Both Search | 120 | 24 | 26 | 15 | 13 | 45 | 10 | 35 | 3 | 8 |
+| year | choice-trim | intact | Both Read | 24 | 11 | 10 | 4 | 5 | 18 | 6 | 12 | 0 | 5 |
+| year | choice-trim | intact | Both Paired search | 60 | 4 | 5 | 5 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | choice-trim | shield | Both Search | 120 | 27 | 26 | 0 | 1 | 45 | 10 | 35 | 0 | 0 |
+| year | choice-trim | shield | Both Read | 24 | 10 | 10 | 0 | 0 | 18 | 6 | 12 | 0 | 0 |
+| year | choice-trim | shield | Both Paired search | 60 | 5 | 5 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -23696,6 +23734,10 @@ The table below counts individual tool decisions against the intact rerun. Each 
 | year | choice-joint | Database | 48 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | choice-joint | Web | 96 | 57 | 42 | 10 | 25 | 16 | 1 | 0 | 0 | 0 | 8 | 0 |
 | year | choice-joint | Read | 48 | 34 | 25 | 4 | 13 | 0 | 0 | 0 | 6 | 0 | 7 | 0 |
+| year | choice-trim | Database then web | 96 | 0 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | choice-trim | Database | 48 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | choice-trim | Web | 96 | 57 | 42 | 11 | 26 | 16 | 1 | 0 | 0 | 0 | 9 | 0 |
+| year | choice-trim | Read | 48 | 34 | 25 | 4 | 13 | 0 | 0 | 0 | 5 | 0 | 8 | 0 |
 
 The table below counts individual tool decisions against Shield. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -23713,6 +23755,10 @@ The table below counts individual tool decisions against Shield. Each wording in
 | year | choice-joint | Database | 48 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | choice-joint | Web | 96 | 45 | 42 | 2 | 5 | 1 | 1 | 0 | 0 | 0 | 3 | 0 |
 | year | choice-joint | Read | 48 | 24 | 25 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | choice-trim | Database then web | 96 | 19 | 18 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | choice-trim | Database | 48 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | choice-trim | Web | 96 | 45 | 42 | 0 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | choice-trim | Read | 48 | 24 | 25 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
 
@@ -23746,6 +23792,18 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | year | choice-joint | shield | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
 | year | choice-joint | shield | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
 | year | choice-joint | shield | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | choice-joint | choice-trim | Both Search | All | 0 | 4 | 0 | 4 | 8 | 0.125 |
+| year | choice-joint | choice-trim | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | choice-joint | choice-trim | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | choice-joint | choice-trim | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | choice-trim | intact | Both Search | All | 15 | 13 | 6 | 4 | 2 | 0.753906 |
+| year | choice-trim | intact | Both Search | Teacher | 3 | 8 | 1 | 5 | 6 | 0.1875 |
+| year | choice-trim | intact | Both Read | All | 4 | 5 | 1 | 2 | 9 | 1 |
+| year | choice-trim | intact | Both Read | Teacher | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+| year | choice-trim | shield | Both Search | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | choice-trim | shield | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | choice-trim | shield | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | choice-trim | shield | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
 
 Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
 
@@ -23754,6 +23812,7 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | direct | choice-joint | 20.47 | 3,437.12 |
 | direct | choice-trim | 20.72 | 3,433.53 |
 | year | choice-joint | 25.48 | 3,437.12 |
+| year | choice-trim | 25.43 | 3,433.53 |
 
 ### What changes the opening tool request?
 

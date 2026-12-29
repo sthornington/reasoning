@@ -2,6 +2,7 @@
 
 import sys
 
+import rule_budget_files as budget
 import rule_choice_files as choice
 import rule_product_files as f
 import rule_product_trade as trade
@@ -23,6 +24,9 @@ def marker(name):
 
 
 def study(name):
+    for experiment in budget.STUDIES:
+        if name in experiment.ARMS:
+            return experiment
     if name in choice.ARMS:
         return choice
     return trade if name in trade.ARMS else f

@@ -145,6 +145,13 @@ def report():
         ("eighth-own", "eighth-source"),
         *((name, ref) for name, refs in a.d.trade.CONTROLS.items() for ref in refs),
         *((name, ref) for name, refs in a.d.choice.CONTROLS.items() for ref in refs),
+        *(
+            (name, ref)
+            for s in a.d.budget.STUDIES
+            for name, refs in s.CONTROLS.items()
+            for ref in refs
+            if ref != "slice"
+        ),
     ):
         if target in scores and control in scores:
             for skill, x in scores[target].items():

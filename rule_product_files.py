@@ -115,7 +115,7 @@ def factors(weights, original, sizes, columns):
 
 
 @contextmanager
-def apply(engine, book, params):
+def apply(engine, book, params, sites=q.LAYERS):
     before = core.remember(engine)
     try:
         for i, layer in enumerate(core.layers_of(engine)):
@@ -123,7 +123,7 @@ def apply(engine, book, params):
                 m.base.tensors.decode(book[key], "cuda") for key in cut.f.o.names(i)
             )
             core.assign(layer, tensors)
-        with q.fit.attach(engine, q.LAYERS, params):
+        with q.fit.attach(engine, sites, params):
             yield
     finally:
         core.restore(engine, before)

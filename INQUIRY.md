@@ -7851,6 +7851,8 @@ The larger high copy gained one search overall. It lost five of Shield's success
 
 On the reused reasoning panel, the high copy with cuts solved 13 of 48 unaided pairs. Shield solved 14. The edit gained five and lost six. It gained one pair overall in arithmetic and one in rule induction while losing two in ordering and one on grids. Neither file passed any logic or riddle pairs, and neither won a game. Of 40 unaided pairs the teacher solved, the edited file kept twelve. The teacher won all twelve games. Both students passed three of eight supplied-evidence pairs, with two gains and two losses.
 
+At exactly the same file size the low-ranked restoration solved nine of 48 unaided pairs, keeping eight teacher successes and missing 32. The high-ranked restoration gained seven and lost three relative to the low one. It passed two more arithmetic pairs, one more ordering pair and one more grid pair on net. On supplied evidence it fell from four pairs to three. Both copies won zero games. The arithmetic ranking showed a possible advantage over the matched control while leaving every broader target out of reach.
+
 The [next ranking](ACTIVATIONS.md#can-a-direct-test-of-complete-decisions-rank-the-same-groups-better) measures broken products and tool actions before choosing groups. It uses the original 1.60 GB student and edits one layer.
 
 ### Did ranking by broken answers help on separate examples?
@@ -7877,6 +7879,10 @@ The equal-size exchange passed [53 of 192 searches](reports/cognition.md#did-ran
 The exchange performed worse on another catalog year. Requiring both phrasings to pass, it lost five of Shield's 27 successful searches and gained none. Reading kept the same ten successes. Only two of 60 paired searches passed in both directions, down from five.
 
 Deleting the selected groups alone saved 3,766,144 bytes, or 0.24% of the file. Across the two original catalogs it kept all 27 of Shield's two-source successes and all 27 readings. It gained one two-source search and lost three searches that needed a single source. Twice it requested a card already supplied. Once it made an extra request after gathering the evidence. The smaller file therefore passed 52 of 192 searches. It preserved all 18 that Shield and the short-budget teacher had solved together, leaving 29 teacher successes unrecovered.
+
+On the other year the deletion passed 26 of 120 searches under both phrasings, down from 27 with no new gains. It retained the same five search pairs in both directions and all ten prior reading successes. It still missed 35 of 45 teacher search successes.
+
+The [larger allocation experiment](ACTIVATIONS.md#does-the-placement-of-a-large-cut-depend-on-which-layers-have-already-changed) returns to the stronger 3.25B student. It tests two deployment budgets and measures how often a decision about where to remove weights changes after other layers have already been cut.
 
 ### Why did an irrelevant measurement help?
 
