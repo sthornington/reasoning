@@ -21,6 +21,7 @@ import rule_rank_sort as rank
 import rule_recover_holdout as holdout
 import rule_recover_trial as prior
 import rule_stride as stride
+import rule_width_files as mix
 from binding_portable import checksum
 from inquiry import write
 from skills_probe import digest
@@ -50,9 +51,10 @@ NARROW_RESETS = (
     *(s.reset for s in budget.STUDIES),
     local.reset,
     handoff.reset,
+    mix.reset,
     STRIDE_RESET,
 )
-PACKED_STUDIES = (product, trade, choice, *budget.STUDIES, local, handoff)
+PACKED_STUDIES = (product, trade, choice, *budget.STUDIES, local, handoff, mix)
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
@@ -82,7 +84,7 @@ def family(arm):
         return trade, TRADE_RESET
     if arm in (*choice.ARMS, CHOICE_RESET):
         return choice, CHOICE_RESET
-    for study in (*budget.STUDIES, local, handoff):
+    for study in (*budget.STUDIES, local, handoff, mix):
         if arm in (*study.ARMS, study.reset):
             return study, study.reset
     if arm in (*stride.ARMS, STRIDE_RESET):

@@ -26527,6 +26527,73 @@ For each unchanged and edited layout, Empty and Other count paired tool switches
 | Check | 25 | 0 | 5 | 0 | 12 | 0 | 0 | 12 | 5 | 11 | 0 |
 | Reworded | 25 | 0 | 10 | 0 | 6 | 0 | 0 | 6 | 10 | 6 | 4 |
 
+### Does the unrelated measurement move the tool decision more than the card?
+
+This exploratory calculation reuses the [boundary interventions](ACTIVATIONS.md#at-which-depth-can-the-reduced-model-still-use-the-wider-computation) and [final channel exchanges](ACTIVATIONS.md#can-a-different-set-of-final-channels-preserve-both-evidence-conditions). We compare just the two opening tokens for the database and web. The diagnostic assumes a tool is needed. It cannot check other tokens, complete calls or verdicts.
+
+For each display take the database score minus the web score. Empty and Other measure how much the missing card raises that difference without and with the unrelated measurement. Shift gives the change due to the measurement averaged over the two card states. Gap is the smaller missing-card score minus the larger supplied-card score. All four columns are averages in logits.
+
+The six counts are out of 12 decisions. Ordered means both card effects are positive. Possible requires a positive Gap, so one cutoff could solve all four displays of that decision, even allowing the best cutoff for each decision separately. Zero is the original two-token comparison. Common fits one shared cutoff per model on Select. Tagged fits separate cutoffs using the known presence of the unrelated measurement. Reversed swaps the two tags. All fitted cutoffs are means of the relevant scores, fixed across the other samples. Reworded uses the Check decisions.
+
+| Sample | Layout | Empty | Other | Shift | Gap | Ordered | Possible | Zero | Common | Tagged | Reversed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Select | During | +2.234 | +0.964 | +2.922 | -1.323 | 11 | 0 | 0 | 0 | 8 | 0 |
+| Select | Reduced | -0.542 | -0.406 | +0.818 | -1.333 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Select | depth-high | -0.333 | +0.641 | +2.174 | -2.021 | 5 | 0 | 0 | 0 | 0 | 0 |
+| Select | depth-low | +0.156 | +0.880 | +0.742 | -0.578 | 5 | 2 | 0 | 0 | 0 | 0 |
+| Select | half-high | +0.833 | +0.542 | +1.000 | -0.312 | 9 | 4 | 0 | 4 | 5 | 0 |
+| Select | half-low | +0.641 | -0.151 | -0.359 | -0.474 | 8 | 5 | 0 | 1 | 1 | 1 |
+| Select | Prefix 13 | +0.943 | +1.474 | +4.125 | -2.917 | 10 | 0 | 0 | 0 | 8 | 0 |
+| Select | Prefix 25 | +3.047 | +1.802 | +4.518 | -2.094 | 11 | 0 | 0 | 0 | 10 | 0 |
+| Select | Edit 0 | +0.125 | -0.672 | -0.409 | -1.047 | 2 | 2 | 0 | 0 | 0 | 0 |
+| Select | Edit 13 | +1.479 | +0.729 | +2.984 | -1.880 | 12 | 0 | 0 | 0 | 8 | 0 |
+| Select | Edit 25 | +2.651 | +1.031 | +3.258 | -1.417 | 11 | 0 | 0 | 0 | 9 | 0 |
+| Check | During | +2.297 | +1.068 | +2.688 | -1.005 | 12 | 0 | 0 | 0 | 9 | 0 |
+| Check | Reduced | -0.411 | -0.005 | +0.833 | -1.047 | 3 | 0 | 0 | 0 | 0 | 0 |
+| Check | depth-high | -0.083 | +0.651 | +1.893 | -1.609 | 5 | 0 | 0 | 0 | 1 | 0 |
+| Check | depth-low | +0.161 | +1.083 | +0.586 | -0.146 | 6 | 5 | 0 | 1 | 4 | 0 |
+| Check | half-high | +0.922 | +0.495 | +1.016 | -0.307 | 7 | 3 | 0 | 2 | 7 | 0 |
+| Check | half-low | +0.745 | +0.062 | -0.029 | -0.073 | 7 | 6 | 2 | 1 | 0 | 1 |
+| Check | Prefix 13 | +1.036 | +1.823 | +3.638 | -2.208 | 11 | 0 | 0 | 0 | 9 | 0 |
+| Check | Prefix 25 | +3.167 | +1.828 | +4.195 | -1.698 | 12 | 0 | 0 | 0 | 12 | 0 |
+| Check | Edit 0 | +0.375 | -0.292 | -0.167 | -0.422 | 2 | 1 | 1 | 0 | 0 | 0 |
+| Check | Edit 13 | +1.573 | +0.823 | +2.839 | -1.641 | 12 | 0 | 0 | 0 | 10 | 0 |
+| Check | Edit 25 | +2.771 | +1.198 | +3.026 | -1.042 | 12 | 0 | 0 | 0 | 11 | 0 |
+| Reworded | During | +2.182 | +1.698 | +3.357 | -1.417 | 12 | 0 | 0 | 0 | 10 | 0 |
+| Reworded | Reduced | -0.240 | -0.641 | +0.951 | -1.479 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Reworded | depth-high | -0.339 | +0.146 | +2.638 | -2.734 | 5 | 0 | 0 | 0 | 0 | 0 |
+| Reworded | depth-low | -0.115 | +0.188 | +0.641 | -0.641 | 2 | 2 | 0 | 0 | 0 | 0 |
+| Reworded | half-high | +0.500 | +0.021 | +1.438 | -1.177 | 3 | 0 | 0 | 0 | 1 | 0 |
+| Reworded | half-low | -0.026 | -0.760 | -0.237 | -0.974 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Reworded | Prefix 13 | +0.828 | +2.583 | +4.247 | -2.542 | 12 | 0 | 0 | 0 | 4 | 0 |
+| Reworded | Prefix 25 | +2.333 | +2.656 | +5.016 | -2.521 | 12 | 0 | 0 | 0 | 6 | 0 |
+| Reworded | Edit 0 | +0.146 | -1.167 | -0.578 | -1.323 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Reworded | Edit 13 | +1.344 | +1.021 | +3.667 | -2.484 | 12 | 0 | 0 | 0 | 5 | 0 |
+| Reworded | Edit 25 | +2.281 | +1.740 | +3.719 | -1.708 | 12 | 0 | 0 | 0 | 9 | 0 |
+
+Each row below restores one layer to full width in two orders, averaging the change in each quantity above. Positive Gap changes improve separation. The layer effects sum to the difference between the wider and reduced models. They need not persist in other combinations.
+
+| Layer | Select empty | Other | Shift | Gap | Check empty | Other | Shift | Gap | Reworded empty | Other | Shift | Gap |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | +0.401 | +0.359 | +0.706 | -0.310 | +0.151 | +0.258 | +0.665 | -0.458 | +0.341 | +0.607 | +0.609 | -0.091 |
+| 1 | +0.279 | -0.008 | +0.185 | -0.036 | +0.375 | -0.104 | +0.193 | -0.057 | +0.164 | +0.461 | +0.378 | -0.065 |
+| 2 | -0.138 | +0.081 | +0.130 | -0.125 | -0.281 | -0.122 | +0.108 | -0.307 | -0.266 | -0.042 | -0.195 | +0.042 |
+| 5 | -0.083 | +0.547 | +0.513 | -0.305 | +0.112 | +0.711 | +0.422 | -0.008 | +0.102 | +0.370 | +0.467 | -0.232 |
+| 6 | +0.219 | +0.232 | +0.423 | -0.099 | +0.143 | +0.263 | +0.276 | -0.018 | +0.294 | +0.323 | +0.374 | -0.065 |
+| 7 | +0.143 | +0.029 | +0.099 | -0.089 | +0.357 | -0.023 | +0.102 | +0.031 | +0.424 | +0.201 | +0.891 | -0.487 |
+| 9 | +0.216 | -0.195 | +0.372 | -0.336 | +0.076 | -0.333 | +0.368 | -0.482 | -0.047 | -0.281 | +0.219 | -0.359 |
+| 10 | +0.060 | +0.357 | +0.445 | -0.013 | +0.062 | +0.563 | +0.393 | +0.039 | +0.333 | +0.635 | +0.112 | +0.333 |
+| 11 | +0.154 | -0.167 | +0.173 | -0.130 | +0.190 | -0.039 | +0.104 | +0.063 | +0.164 | +0.039 | +0.544 | -0.240 |
+| 12 | +0.417 | +0.341 | +0.053 | +0.216 | +0.495 | +0.469 | +0.073 | +0.323 | +0.102 | +0.419 | +0.099 | +0.258 |
+| 13 | +0.122 | +0.044 | -0.404 | +0.578 | +0.005 | -0.247 | -0.316 | +0.214 | +0.026 | -0.104 | -0.370 | +0.289 |
+| 15 | +0.208 | +0.208 | +0.292 | +0.214 | +0.203 | +0.247 | +0.277 | +0.247 | +0.099 | +0.099 | +0.133 | +0.203 |
+| 17 | +0.219 | +0.005 | -0.161 | +0.026 | +0.336 | -0.198 | -0.223 | +0.076 | +0.219 | +0.122 | -0.064 | -0.021 |
+| 19 | +0.203 | -0.023 | +0.129 | -0.104 | +0.206 | +0.057 | +0.142 | -0.104 | +0.161 | -0.143 | +0.142 | -0.250 |
+| 20 | +0.018 | +0.076 | +0.326 | -0.128 | +0.023 | +0.060 | +0.271 | -0.141 | +0.049 | +0.253 | +0.258 | +0.070 |
+| 21 | +0.031 | +0.005 | +0.013 | +0.008 | +0.023 | +0.016 | -0.009 | +0.029 | -0.008 | -0.034 | +0.018 | -0.018 |
+| 24 | +0.297 | -0.086 | +0.194 | -0.112 | +0.271 | -0.031 | +0.294 | -0.143 | +0.182 | -0.047 | +0.276 | -0.161 |
+| 25 | +0.010 | -0.435 | -1.384 | +0.755 | -0.039 | -0.471 | -1.286 | +0.740 | +0.081 | -0.539 | -1.484 | +0.857 |
+
 ### How much did the answer boundary change the score?
 
 The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of-supplied-work) replays eight questions per row with the same supplied work in the deployment engine. Close ends only the work field. Reserved appends the two additional controller tokens. Exact requires every target token through stop. Text requires a finished reply equal to the target after stripping outer whitespace. Unfinished means no stop. Gains and losses compare text successes. The diagnostic gives prior work that can contain the answer.

@@ -331,7 +331,13 @@ def behavior(study=anchor, reset=trial.RESET):
         stages.extend(errors.rows(panel, done))
         if study in trial.PACKED_STUDIES:
             losses.extend(errors.rows(panel, done, study.PARENT))
-        if study in (trial.choice, *trial.budget.STUDIES, trial.local, trial.handoff):
+        if study in (
+            trial.choice,
+            *trial.budget.STUDIES,
+            trial.local,
+            trial.handoff,
+            trial.mix,
+        ):
             for method in done:
                 for ref in study.CONTROLS[method]:
                     if ref not in scores and trial.marker(ref, panel).is_file():
@@ -363,6 +369,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 *trial.budget.STUDIES,
                 trial.local,
                 trial.handoff,
+                trial.mix,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -426,6 +433,7 @@ def behavior(study=anchor, reset=trial.RESET):
             )
             for s in trial.budget.STUDIES
         },
+        trial.mix: "### Did predicted combinations preserve independent decisions?",
         trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
         trial.stride: "### Do eighth-strength edits preserve independent decisions?",
@@ -446,7 +454,7 @@ def behavior(study=anchor, reset=trial.RESET):
         *errors.table(
             losses,
             study.PARENT
-            if study in (trial.local, trial.handoff)
+            if study in (trial.local, trial.handoff, trial.mix)
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
         *(
@@ -654,6 +662,8 @@ def intact():
     import rule_stage_report
     import rule_station_report
     import rule_stride_report
+    import rule_switch_gap
+    import rule_width_mix_report
 
     return (
         study()
@@ -692,6 +702,9 @@ def intact():
         + rule_handoff_report.report()
         + behavior(trial.handoff, trial.handoff.reset)
         + rule_final_channels.report()
+        + rule_switch_gap.report()
+        + rule_width_mix_report.report()
+        + behavior(trial.mix, trial.mix.reset)
         + rule_budget_boundary.report()
         + rule_budget_panel.report()
         + rule_narrow_report.openings()

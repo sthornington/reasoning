@@ -26,6 +26,7 @@ ROLES = (
     *t.budget.ARMS,
     *t.local.ARMS,
     *t.handoff.ARMS,
+    *t.mix.ARMS,
 )
 
 
@@ -133,7 +134,7 @@ def jobs(prioritize=()):
             deps.extend((marker(TEACHER), study.DONE))
             if role != PARENT:
                 deps.append(marker(PARENT))
-            if role in (*t.budget.ARMS, *t.local.ARMS, *t.handoff.ARMS):
+            if study in t.PACKED_STUDIES:
                 deps.extend(t.marker(reset, key) for key in t.live.PANELS)
         yield Work(
             "budget-panel-" + role,
@@ -179,7 +180,7 @@ def run(role):
         model = t.narrow.MODEL
         if role == PARENT:
             model = t.anchor.m.layer_trial.file_info(t.anchor.MODEL)[0]
-        if role in (*t.budget.ARMS, *t.local.ARMS, *t.handoff.ARMS):
+        if owned in t.PACKED_STUDIES:
             model = owned.model(role)
         adapter = owned.path(role)
         if checksum(model) != cfg["model"] or checksum(adapter) != cfg["adapter"]:
@@ -240,7 +241,7 @@ def report():
         if role == TEACHER:
             continue
         refs = [TEACHER] if role == PARENT else [PARENT]
-        if role in (*t.budget.ARMS, *t.local.ARMS, *t.handoff.ARMS):
+        if t.family(role)[0] in t.PACKED_STUDIES:
             refs.extend(
                 k
                 for k in t.family(role)[0].CONTROLS[role]

@@ -96,7 +96,12 @@ def openings():
     for panel in trial.live.PANELS:
         done = [
             a
-            for a in (*trial.budget.ARMS, *trial.local.ARMS, *trial.handoff.ARMS)
+            for a in (
+                *trial.budget.ARMS,
+                *trial.local.ARMS,
+                *trial.handoff.ARMS,
+                *trial.mix.ARMS,
+            )
             if trial.marker(a, panel).is_file()
         ]
         if not done:

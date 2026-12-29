@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-At 1.57 GB, moving weights between layers raised multiplication from 8 to 22 of 32 pairs. The edit kept all eight previous successes but still solved only eight of 192 searches. At 1.72 GB the two equally sized files split sharply. One solved 26 multiplication pairs and zero searches. The other solved 17 pairs and 62 searches.
+The wider student reacted to the missing card in the right direction on all 24 check pairs. An unrelated measurement moved its tool preference so far that no fixed cutoff worked in both conditions for any of the twelve decisions. The reduced student often lost the response to the card itself.
+
+The [tool diagnostic](INQUIRY.md#why-did-the-tool-choice-flip) separates these failures. At 1.57 GB, moving weights between layers raised multiplication from 8 to 22 of 32 pairs. The edit kept all eight previous successes but still solved only eight of 192 searches. At 1.72 GB the two equally sized files split sharply. One solved 26 multiplication pairs and zero searches. The other solved 17 pairs and 62 searches.
 
 [Exchanging three channel groups](INQUIRY.md#did-three-channel-exchanges-recover-both-switches) traded ten correct decisions for ten different ones. We [tested the layer ranking in four standalone files](INQUIRY.md#did-the-layer-ranking-transfer-to-complete-tasks). The [same six layers ranked highest](INQUIRY.md#where-did-the-ability-to-switch-tools-go) on three samples of tool decisions. Restoring the first 13 layers gave the reduced model ten correct switches on the check set. The wider student made eleven. They shared zero. The difference was whether the prompt included an unrelated measurement. On a [stricter test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one.
 
@@ -8129,6 +8131,27 @@ We held the last layer at 15 groups of 256 channels. For each layout we [screene
 | 25 | 0 and 5 | 12 and 0 | 0 and 10 | 6 and 0 |
 
 The edited reduced model recovered five switches on Check and lost the benefit under paraphrase. Reworded uses the same decisions. These first-token results show that final-layer channels can control the preference in this model. They do not establish that every arrangement fails or that the model can complete a search. The [independent comparison](ACTIVATIONS.md#do-the-two-allocation-rules-transfer-to-another-draw) uses the four earlier standalone files.
+
+### Why did the tool choice flip?
+
+**The wider student could tell when the card was missing. An unrelated measurement moved its starting preference even more.** We measured the score for opening a database request minus the score for opening a web request. A missing card should increase that difference. The unrelated measurement should leave the choice unchanged.
+
+Take the two scores when the card is missing and the two when it is present. To handle all four displays with one cutoff, both missing-card scores must exceed both supplied-card scores. This condition failed on every Check decision for the 3.25B student, even if we could choose the best cutoff separately for each decision. Yet removing the card moved the score the right way on all 24 pairs. Removing the card raised the database preference by 2.30 logits when the measurement was absent and 1.07 when it was present. Adding the unrelated measurement shifted the preference by 2.69 logits on average.
+
+We then [tested a diagnostic with extra information](reports/cognition.md#does-the-unrelated-measurement-move-the-tool-decision-more-than-the-card). We fit two cutoffs on Select, one per measurement condition. We explicitly told the calculation which cutoff to use for each display. Ordered counts decisions where both card effects had the correct sign. Tagged counts decisions with all four tool choices correct. Each column is out of twelve. The alternative wording uses the same Check decisions.
+
+| Layout | Check ordered | Tagged | Reworded ordered | Tagged |
+|---|---:|---:|---:|---:|
+| Wider student | 12 | 9 | 12 | 10 |
+| Reduced parent | 3 | 0 | 0 | 0 |
+| First 13 layers wide | 11 | 9 | 12 | 4 |
+| First 13 wide with final exchange | 12 | 10 | 12 | 5 |
+| Half High | 7 | 7 | 3 | 1 |
+| Half Low | 7 | 0 | 0 | 0 |
+
+A shared cutoff or reversing the two tags gave zero complete decisions for the wider student on both samples. The tagged test considers only two tokens and assumes a lookup is needed. It supplies information a deployed model would have to infer. None of these numbers earns credit for an independent search.
+
+**Changing the final layer affected both signals.** Averaging the two orders of restoring layers, restoring layer 25 reduced the shift from the unrelated measurement by 1.38, 1.29 and 1.48 logits on Select, Check and Reworded. It also weakened the card effect in the presence of that measurement by 0.44, 0.47 and 0.54 logits. The separation between missing and supplied scores improved by 0.76, 0.74 and 0.86 logits. These are descriptive changes within the same pair of models. The [next weight study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) protects complete paths, arithmetic and reading when ranking combinations.
 
 ### Why did an irrelevant measurement help?
 
