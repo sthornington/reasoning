@@ -80,3 +80,73 @@ class DepthTests(TestCase):
             j = trial.job("cut", task)
             self.assertIn(f.DONE, j.requires)
             self.assertEqual(j.command[-3:], ("rule_depth_trial.py", "cut", task))
+
+
+class ContrastTests(TestCase):
+    def test_decomposition(self):
+        import rule_depth_pair as pair
+
+        v = np.array([[1.0, 1.0], [1.0, -1.0]])
+        z = pair.measure(v, v[::-1])
+        self.assertEqual((z["gain"], z["error"], z["better"]), (-1, 2, 0))
+        self.assertEqual(pair.measure(v, v + 9)["error"], 0)
+        perp = pair.measure(v, v[:, ::-1])
+        self.assertEqual((perp["gain"], perp["other"]), (0, 1))
+        with self.assertRaises(ValueError):
+            pair.measure(v[:1], v[:1])
+        with self.assertRaises(ValueError):
+            pair.measure(v * 0, v)
+
+    def test_fit_sign(self):
+        import rule_depth_pair as pair
+
+        x = np.eye(24)
+        p = np.ones(24, dtype=bool)
+        for sign in (-1, 1):
+            w = pair.update(x, x, p, p, sign)
+            stats = pair.measure(x, x @ w.T)
+            self.assertGreater(stats["gain"] * sign, 0.9)
+        self.assertIn(pair.DONE, trial.job("paired", "tools").requires)
+        self.assertNotIn(pair.DONE, trial.job("repair", "tools").requires)
+
+
+class PositionTests(TestCase):
+    def test_control_validation_and_scoring(self):
+        import rule_depth_patch as probe
+        import rule_depth_report as report
+
+        cases = [
+            ("Fourth", [([2, 3], 101), ([3, 2], 102)]),
+            ("Verdict", [([4, 5], None)]),
+        ]
+        self.assertEqual(probe.payload(cases), b"2 2 2 2 3 2 3 2 1 2 4 5\n")
+        lines = []
+        for label, rows in cases:
+            for _, gold in rows:
+                for key in probe.methods(label):
+                    first = 103 if key == "native" else gold or 104
+                    lines.append(f"{key} {first} 0")
+                lines.append("RESTORED")
+        raw = "\n".join(lines)
+        data = probe.parse(raw, cases)
+        counts = {"Fourth": 2, "Verdict": 1}
+        probe.validate(data, counts)
+        results = report.patch_rows("Fourth", data["Fourth"], cases, {0}, "repair")
+        self.assertIn("| 2 | 1 | 0 | 0 | 1 |", results[0])
+        self.assertIn("| 0 | 0 | 1 | 0 | 0 |", results[1])
+        self.assertEqual(
+            len(report.patch_rows("Verdict", data["Verdict"], cases, None, "paired")), 5
+        )
+        with self.assertRaises(ValueError):
+            probe.parse(raw.replace("RESTORED", ""), cases)
+        data["Fourth"]["full"][0][0] = 4
+        with self.assertRaises(ValueError):
+            probe.validate(data, counts)
+
+    def test_patch_dependencies(self):
+        import rule_depth_patch as probe
+
+        for arm in probe.FILES:
+            j = probe.job(arm)
+            self.assertIn(trial.marker(arm, "short"), j.requires)
+            self.assertEqual(j.command[-2:], ("rule_depth_patch.py", arm))

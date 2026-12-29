@@ -17488,6 +17488,24 @@ The target is the update made by the missing blocks in the 26-block student. The
 | 15–24 | repair | 0.1420 | 0.6645 | 0.6259 | 0.8226 | 0.4268 | 0.6282 |
 | 15–24 | reverse | 1.9503 | 1.7372 | 1.7388 | 1.5470 | 1.9157 | 1.7536 |
 
+### Does a small average error hide the effect of a changed rule?
+
+Each [pair](ACTIVATIONS.md#does-the-down-projection-preserve-the-effect-of-changing-the-rule) has the same clues and two changes to the instruction tokens. The correct answer switches. Repair uses the original regression. Paired adds the differences in both the input and the desired update between the two prompts, scaled by eight. Swapped reverses only the desired difference. Both new files use the same fitting prompts, cut, precision, parameter count and storage as Repair.
+
+Measure the decoded weight change on the recorded final prompt position. Whole error divides the size of the prediction error by that of the missing update. Difference error takes the difference within each pair first. A zero correction has error one. Gain is the signed projection of the predicted differences onto the actual differences, with one indicating full amplitude in that direction. Other error measures the remaining perpendicular component relative to the actual differences. Improved counts pairs with difference error below one. Fit and selection were used for development. Check uses separate pairs but its original whole error was known.
+
+| Split | Repair | Pairs | Whole error | Difference error | Gain | Other error | Improved |
+|---|---|---:|---:|---:|---:|---:|---:|
+| fit | repair | 12 | 0.1145 | 0.8096 | 0.2359 | 0.2678 | 12 |
+| fit | paired | 12 | 0.1088 | 0.0742 | 0.9530 | 0.0574 | 12 |
+| fit | swapped | 12 | 0.1392 | 1.9370 | -0.9361 | 0.0573 | 0 |
+| select | repair | 6 | 0.1514 | 0.8527 | 0.1979 | 0.2894 | 6 |
+| select | paired | 6 | 0.1478 | 0.6378 | 0.6228 | 0.5144 | 6 |
+| select | swapped | 6 | 0.1638 | 1.6589 | -0.5785 | 0.5100 | 0 |
+| check | repair | 6 | 0.1460 | 0.8746 | 0.1732 | 0.2852 | 6 |
+| check | paired | 6 | 0.1437 | 0.6300 | 0.5803 | 0.4698 | 6 |
+| check | swapped | 6 | 0.1592 | 1.6295 | -0.5610 | 0.4672 | 0 |
+
 ### Which stage of generation changed the decision?
 
 The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) uses the two 2.69B weight files. Each writer generates work once. For each instruction pair both writers and both prompts share the shortest available length. Full counts pairs where every sequence reached 741 tokens. Original and New count correct pairs on the two live runs. Replay gives the same file its own matched work with a fixed answer boundary. Changed counts pairs solved on only one side of each comparison.

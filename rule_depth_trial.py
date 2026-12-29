@@ -6,6 +6,7 @@ import sys
 import time
 
 import rule_depth_fit as fit
+import rule_depth_pair as pair
 import rule_energy_trial as e
 import rule_tool_general as broad
 from binding_portable import checksum
@@ -17,6 +18,7 @@ r = e.g.r
 c = broad.c
 ROOT = fit.ROOT
 TASKS = ("short", "tools", "fresh")
+ALL = (*fit.ARMS, *pair.ARMS)
 
 
 def marker(arm, task):
@@ -38,7 +40,7 @@ def job(arm, task):
         f"rule-depth-{task}-{arm}",
         marker(arm, task),
         (*prior.command[:5], "rule_depth_trial.py", arm, task),
-        (fit.DONE, prior.marker),
+        (pair.DONE if arm in pair.ARMS else fit.DONE, prior.marker),
     )
 
 
@@ -171,7 +173,7 @@ def immediate(path, cfg, examples, out):
 
 def run(arm, task):
     with r.trial.mix.source_snapshot():
-        files = fit.checked()["files"]
+        files = (pair if arm in pair.ARMS else fit).checked()["files"]
         cfg, examples = config(arm, task, files)
         path = fit.path(arm)
         target = marker(arm, task)

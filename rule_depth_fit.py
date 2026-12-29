@@ -14,6 +14,7 @@ from width_study import read
 ROOT = t.ROOT
 DONE = ROOT / "export.json"
 ARMS = ("cut", "repack", "repair", "reverse")
+CONTRAST = ("paired", "swapped")
 KINDS = ("general", "tools", "logic")
 SPLITS = ("fit", "select", "check")
 PARAMETERS = 2386197504 - t.DROP * 76290048
@@ -27,7 +28,7 @@ def job():
 
 
 def path(arm):
-    if arm not in ARMS:
+    if arm not in (*ARMS, *CONTRAST):
         raise ValueError("Unknown repair")
     return ROOT / (arm + ".gguf")
 

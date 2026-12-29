@@ -2,7 +2,7 @@
 
 On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 of 72 pairs after work. With immediate answers the score rose from 12 to 25. The new method lost six earlier successes after work and seven in the immediate comparison. All puzzles use one logic generator.
 
-**We exported a 1.62B student.** Removing ten blocks cut file size by 29.1%. The [one-matrix repair](INQUIRY.md#what-happened-when-we-removed-ten-blocks) reduced the average error in the missing activation update by 67% on 22 held-out calibration prompts. Generated answers, tool use, memory and speed still need separate tests.
+**We exported a 1.62B student.** Removing ten blocks cut file size by 29.1%. The [one-matrix repair](INQUIRY.md#what-happened-when-we-removed-ten-blocks) reduced the average error in the missing activation update by 67% on 22 held-out calibration prompts. On six logic pairs, the error on the change between instructions was much larger. A [second repair](INQUIRY.md#what-did-the-average-error-miss) brought that error down from 87.5% to 63.0%. Generated answers, tool use, memory and speed still need separate tests.
 
 [What repeated with the local adapter?](INQUIRY.md#what-repeated-with-the-local-adapter) · [Which prediction failed?](INQUIRY.md#did-the-recovery-prediction-hold) · [Can we protect tool requests?](INQUIRY.md#when-should-the-adapter-stay-off) · [How much of the teacher survives?](INQUIRY.md#which-teacher-successes-survived-the-filter)
 
@@ -6429,3 +6429,19 @@ We compared four ways of writing the smaller model. The table uses 22 prompts he
 We also loaded all four files into the native decoder on the CPU and checked the last position on one held-out prompt from each category. Each model produced finite logits. After plain removal the block 5 outputs matched the original exactly. With the repair, relative error was 0.5723 for general text, 0.5351 for the tool example and 0.1596 for logic. These three spot checks use a single position per prompt. The table uses all sampled output positions on the 22 prompts.
 
 The fit recovered the logic signal most closely and left the largest error on general text. This test measures just one point in the forward pass. It cannot tell us whether later blocks use the predicted signal correctly. The behavioral comparison covers actual replies, complete searches, reading, other kinds of reasoning and interactive games. File bytes exclude the optional clue adapter and runtime.
+
+### What did the average error miss?
+
+**The model could approximate a typical prompt activation while losing most of what changed the decision.** We compared six pairs of prompts where the clues stay the same, two instruction tokens change and the correct answer switches. For each prompt we measured the update computed by the ten removed blocks at the final position. We then subtracted the two updates in each pair. This isolates how much the missing blocks respond to the changed rule.
+
+The [paired repair](reports/cognition.md#does-a-small-average-error-hide-the-effect-of-a-changed-rule) uses the same 44 fitting prompts as the ordinary repair. We added twelve training differences with a multiplier of eight on both sides of the regression. The control reversed only the target differences. Each file still has 1,623,297,024 parameters and occupies 1,001,504,864 bytes. All measurements use decoded values from the saved files.
+
+| Check on six separate pairs | Whole error | Difference error | Gain along the true difference | Perpendicular error |
+|---|---:|---:|---:|---:|
+| Ordinary repair | 0.1460 | 0.8746 | 0.1732 | 0.2852 |
+| Paired repair | 0.1437 | 0.6300 | 0.5803 | 0.4698 |
+| Reversed differences | 0.1592 | 1.6295 | −0.5610 | 0.4672 |
+
+An exact reconstruction would have zero error and a gain of one. The paired repair recovered more of the change along the correct direction. It also introduced more error in perpendicular directions. Training difference error was 0.0742, compared with 0.6300 on these six pairs. This gap limits confidence in transfer. The six pairs were held out of this fit, although we knew their overall reconstruction error for the ordinary repair. The experiment is exploratory.
+
+The next [position test](ACTIVATIONS.md#is-the-error-at-the-answer-boundary-or-in-the-preceding-context) restores what the original student computed at different points in the prompt. We can then see whether the smaller student lacks the earlier context, the change at the final position or both. Complete generated replies and tool execution are separate checks.

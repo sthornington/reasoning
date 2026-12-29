@@ -347,6 +347,7 @@ def order_followups(early_layouts, trimmed):
     import rule_covary_trial
     import rule_cross
     import rule_deliberation
+    import rule_depth_patch
     import rule_depth_trial
     import rule_direct
     import rule_duration
@@ -1826,13 +1827,16 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_seventh.job("teacher")
                                                     yield rule_depth_trial.fit.t.job()
                                                     yield rule_depth_trial.fit.job()
+                                                    yield rule_depth_trial.pair.job()
                                                     for depth_task in ("short", "tools"):
-                                                        for depth_arm in rule_depth_trial.fit.ARMS:
+                                                        for depth_arm in rule_depth_trial.ALL:
                                                             yield rule_depth_trial.job(depth_arm, depth_task)
                                                     for transfer_file in (rule_compose.BOTH, "project"):
                                                         yield rule_tool_general.job(transfer_file, "fresh")
-                                                    for depth_arm in rule_depth_trial.fit.ARMS:
+                                                    for depth_arm in rule_depth_trial.ALL:
                                                         yield rule_depth_trial.job(depth_arm, "fresh")
+                                                    for depth_model in rule_depth_patch.FILES:
+                                                        yield rule_depth_patch.job(depth_model)
                                                     yield rule_clue_fit.job()
                                                     for clue_task in ("Fifth","tools","logic"):
                                                         for clue_file in rule_clue_fit.METHODS:

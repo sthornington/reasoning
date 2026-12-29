@@ -40,6 +40,34 @@ def diagnostic(data):
     ]
 
 
+def differences(data):
+    rows = []
+    for split in fit.SPLITS:
+        for arm in trial.pair.COMPARE:
+            v = data["metrics"][arm][split]
+            rows.append(
+                row(
+                    split,
+                    arm,
+                    v["count"],
+                    *(f"{v[k]:.4f}" for k in ("whole", "error", "gain", "other")),
+                    v["better"],
+                )
+            )
+    return [
+        "### Does a small average error hide the effect of a changed rule?",
+        "",
+        "Each [pair](ACTIVATIONS.md#does-the-down-projection-preserve-the-effect-of-changing-the-rule) has the same clues and two changes to the instruction tokens. The correct answer switches. Repair uses the original regression. Paired adds the differences in both the input and the desired update between the two prompts, scaled by eight. Swapped reverses only the desired difference. Both new files use the same fitting prompts, cut, precision, parameter count and storage as Repair.",
+        "",
+        "Measure the decoded weight change on the recorded final prompt position. Whole error divides the size of the prediction error by that of the missing update. Difference error takes the difference within each pair first. A zero correction has error one. Gain is the signed projection of the predicted differences onto the actual differences, with one indicating full amplitude in that direction. Other error measures the remaining perpendicular component relative to the actual differences. Improved counts pairs with difference error below one. Fit and selection were used for development. Check uses separate pairs but its original whole error was known.",
+        "",
+        "| Split | Repair | Pairs | Whole error | Difference error | Gain | Other error | Improved |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def immediate_sets(flags):
     groups = trial.r.b.TEST
     result = {}
@@ -50,6 +78,14 @@ def immediate_sets(flags):
         )
     for k in trial.r.test.trial.GUARDS:
         result[k] = (len(flags[k]), scores.correct(flags[k]))
+    result["First two extended"] = (
+        144,
+        {
+            (p, i)
+            for p in ("Confirmation", "Fourth")
+            for i in scores.PAIRS(flags[p + " extended"])
+        },
+    )
     return result
 
 
@@ -82,7 +118,13 @@ def short(files, arms):
     known = {
         (p, i) for p, m in panels.items() for i in trial.r.transfer.reference(p, m, 768)
     }
-    teacher = {"Extended": (72 * len(panels), known)}
+    teacher = {
+        "Extended": (72 * len(panels), known),
+        "First two extended": (
+            144,
+            {(p, i) for p, i in known if p in ("Confirmation", "Fourth")},
+        ),
+    }
     rows = []
     for arm in arms:
         data = trial.checked(arm, "short", files)
@@ -123,9 +165,13 @@ def report():
     data = fit.checked()
     files = data["files"]
     lines = diagnostic(data)
+    if trial.pair.DONE.exists():
+        paired = trial.pair.checked()
+        files = {**files, **paired["files"]}
+        lines.extend(differences(paired))
     rows, costs = [], []
     for task in trial.TASKS:
-        arms = [k for k in fit.ARMS if trial.marker(k, task).exists()]
+        arms = [k for k in files if trial.marker(k, task).exists()]
         if not arms:
             continue
         if task == "short":
@@ -139,7 +185,7 @@ def report():
             [
                 "### Which decisions survive the ten-block cut?",
                 "",
-                "Cut removes the blocks. Repack also requantizes the preceding down projection. Repair adds the predicted update before quantization and reverse subtracts it. Compare each file to the original Project student in the same mode. Base and conditional use a 24-token answer limit without and with the conditional clue signal. Brief and Extended require both members of each logic pair. Teacher overlap there refers to the 768-token teacher on the extended instruction. Tools and fresh run the standalone files without that signal. They measure complete searches and reading, and separate unaided problems and games. Each row counts successes gained and lost individually. Teacher gains and losses restrict those changes to problems the teacher solved.",
+                "Cut removes the blocks. Repack also requantizes the preceding down projection. Repair adds the predicted update before quantization and reverse subtracts it. Compare each file to the original Project student in the same mode. Base and conditional use a 24-token answer limit without and with the conditional clue signal. Brief and Extended require both members of each logic pair. First two extended limits this comparison to Confirmation and Fourth. Teacher overlap there refers to the 768-token teacher on the extended instruction. Tools and fresh run the standalone files without that signal. They measure complete searches and reading, and separate unaided problems and games. Each row counts successes gained and lost individually. Teacher gains and losses restrict those changes to problems the teacher solved.",
                 "",
                 "| File | Mode | Test | Cases | Original | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |",
                 "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -158,4 +204,67 @@ def report():
                 "",
             ]
         )
+    lines.extend(patches(files))
     return lines
+
+
+def patch_rows(name, group, cases, teacher, file):
+    from statistics import mean
+
+    import rule_depth_patch as probe
+
+    keys = [gold for label, rows in cases if label == name for _, gold in rows]
+    ref = [i for i, _ in group["source"]]
+    rows = []
+    for k in probe.methods(name):
+        predictions, kl = zip(*group[k], strict=True)
+        matched = sum(x == y for x, y in zip(predictions, ref, strict=True))
+        if teacher is not None:
+            hits = {
+                i
+                for i, (x, y) in enumerate(zip(predictions, keys, strict=True))
+                if x == y
+            }
+            pairs = {i // 2 for i in hits if i % 2 == 0 and i + 1 in hits}
+            if k == "source":
+                original = pairs
+            stats = (
+                len(hits),
+                len(pairs),
+                len(original - pairs),
+                len(pairs - original),
+                len(pairs & teacher),
+            )
+        else:
+            stats = ("–",) * 5
+        rows.append(row(file, name, k, len(ref), matched, f"{mean(kl):.6f}", *stats))
+    return rows
+
+
+def patches(files):
+    import rule_depth_patch as probe
+
+    rows = []
+    for k in probe.FILES:
+        if k not in files or not probe.marker(k).exists():
+            continue
+        results, cases = probe.checked(k)
+        for name in probe.COUNTS:
+            teacher = None
+            if name in probe.LOGIC:
+                teacher = trial.r.transfer.reference(name, trial.r.b.TEST[name], 768)
+            rows.extend(patch_rows(name, results[name], cases, teacher, k))
+    if not rows:
+        return []
+    return [
+        "### Does the compressed file need a better prefix or a better final position?",
+        "",
+        "This [diagnostic replay](ACTIVATIONS.md#is-the-error-at-the-answer-boundary-or-in-the-preceding-context) compares the first token in one prompt at a time. Source uses Project, the original 26-block student. Native uses the smaller file with no patch. For each prompt, copy residual states from Project after block 15 to the smaller file after block 5. Last replaces only the final position. Prefix replaces all earlier positions. Full replaces both and must recover the original top token. Every comparison must reproduce the smaller file’s logits exactly after switching off the intervention.",
+        "",
+        "For logic pairs, Mean corrects only the average of the two last positions. Contrast corrects only their difference. Other uses the opposite rule’s final state. Matches counts identical first tokens with Project. KL measures mean divergence from Project across the full first-token distribution in nats. Lower is better. Names counts correct first tokens. Pairs requires two correct name tokens. Lost and gained compare with Source. Overlap counts those pairs the 120B teacher solved with full replies at 768 tokens. These are partial decisions. Full answers and completed actions are scored separately.",
+        "",
+        "| File | Panel | Patch | Prompts | Matches | KL | Names | Pairs | Lost | Gained | Overlap |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
