@@ -1,5 +1,13 @@
 # Can the student conserve reasoning and tool use?
 
+The student that removed blocks 18 and 24 gave the right switch order in all twelve games. Spaces cost it ten official wins. The arithmetic loss was real. It gave a valid integer every time, but correct answers fell from 16 to three.
+
+[What did the smaller files lose?](INQUIRY.md#did-the-smaller-files-lose-the-game-or-miss-the-format) · [What happened at larger cuts?](INQUIRY.md#how-well-did-the-map-predict-larger-cuts)
+
+Changing the examples preserved 48 of 53 reversals in which block was safer to cut. Changing the student preserved only 21. Measuring the narrower student directly recovered a repeatable ranking. These scores predict activation effects. The full decision tests still show substantial losses.
+
+[Can we reuse the map on another student?](INQUIRY.md#can-we-reuse-the-map-on-another-student) · [How did we lock the comparisons?](reports/cognition.md#which-block-interactions-repeated-on-the-same-two-partners)
+
 Testing all 88 ways to remove two blocks at the same cost found a file that completed 20 searches under both wordings on a second evidence year. The previous repair got 10 and the intact student got 24. The new file lost five of the repair’s successful readings.
 
 [Which cuts protected more searches?](INQUIRY.md#which-cuts-protected-more-searches) · [Can the student finish the request?](INQUIRY.md#can-the-student-finish-the-request) · [Did the ranking depend on the other cut?](reports/cognition.md#how-often-did-the-preferred-block-depend-on-the-other-cut)
@@ -7196,3 +7204,55 @@ Four of 88 cuts reproduced at least one complete database request on the selecti
 The first three columns require every target token including stop to rank first. The other columns score independent decisions. With block 21 absent, deleting either 20 or 24 preserved the opening of all six changed web requests. Deleting 20 broke the argument all six times. Deleting 24 preserved all six requests. The advantage for web requests and the opposite effect on supplied readings repeated in both decision panels.
 
 The database result was weaker. With block 6 absent, changing the other cut from 24 to 20 recovered all 12 database requests during selection. Only three survived on the changed topics. The model failed all supplied readings. A file that can finish both kinds of command can still fail to decide when it has enough information.
+
+### Can we reuse the map on another student?
+
+The [partner test](reports/cognition.md#which-block-interactions-repeated-on-the-same-two-partners) asks whether the safer of two blocks to remove depends on which other block is already missing. We compared predictions at every position of a verified response. For each pair of alternatives we fixed the two partners that gave the clearest opposite preferences. We required both differences to reach 0.02 on the bounded divergence score. That cutoff was chosen after the initial scan. We kept it fixed for replication.
+
+We then measured the same alternatives with the same two partners. Both directions had to agree to count as a repeat. Strong repeats also had to clear both original gaps. The reassigned column gives the expected count of direction repeats if each comparison gets two randomly assigned, distinct partners from the same precision class. Cases and blocks overlap. The columns count related tests, with no claim of independent replication.
+
+| Map used | Test | Locked | Repeat | Strong | Reassigned | Rank correlation | Winner rank /88 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 3.22B | 3.22B, new examples | 53 | 48 | 32 | 10.26 | 0.908 | 1 |
+| 3.22B | 2.39B, original examples | 53 | 21 | 12 | 8.15 | 0.523 | 51 |
+| 3.22B | 2.39B, new examples | 53 | 21 | 11 | 8.01 | 0.516 | 38 |
+| 2.39B | 2.39B, new examples | 38 | 34 | 25 | 8.29 | 0.936 | 1 |
+
+**Measure again after changing the student.** In the 3.22B file, deleting blocks 18 and 24 caused the smallest average change in the complete predicted distributions. On the narrower student, blocks 8 and 9 ranked first. Each choice stayed first on the other set of prompts for that student. The locked comparisons differ across the two maps. The rank correlations use exactly the same 88 alternatives throughout. The wider student’s map carried some information across widths, but using it directly would have missed the narrower student’s best cuts.
+
+The two students share ancestry. The second set changes topics, wording and puzzle families within the same formats. This demonstrates repeatability of an activation measurement on these two files. The narrower parent already scored only four of 56 unaided pairs and zero of 12 games. A low divergence from that parent says little about preservation of the 120B teacher’s capabilities.
+
+The [next size test](ACTIVATIONS.md#can-pair-measurements-guide-larger-reductions) compares two ways of choosing larger cuts in the stronger student. One ignores interactions by averaging over partners. The other uses measurements for the pairs actually being removed. Both face the same physical file limits and separate tests for reasoning, games, tools and reading.
+
+### Did the smaller files lose the game or miss the format?
+
+We replayed the [complete decisions](reports/cognition.md#did-the-selected-cuts-preserve-full-decisions) with a budget of 768 tokens per turn. Each reasoning pair requires two correct answers after a controlled change to the problem. The arithmetic column counts individual answers. The last column asks how many games would have succeeded if the interface accepted ordinary spaces between the three letters. It leaves the two exploratory moves and every letter unchanged.
+
+| File | Reasoning pairs /56 | Teacher pairs kept /48 | Arithmetic /16 | Official wins /12 | Allow spaces /12 |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 48 | 48 | 15 | 12 | 12 |
+| Intact 3.22B | 32 | 30 | 16 | 11 | 12 |
+| Earlier two-block repair | 24 | 22 | 12 | 4 | 9 |
+| Remove 18 and 24 | 21 | 20 | 3 | 2 | 12 |
+| Remove 15 and 24 | 16 | 15 | 7 | 0 | 7 |
+
+The 18 and 24 cut kept two teacher successes that the intact file missed and lost twelve the intact file solved. Seven of the eight arithmetic pairs broke. The model returned sixteen finished integers. A more forgiving parser would leave those errors untouched. Both cuts missed all eight logic pairs, as did the intact student.
+
+The [game check](reports/cognition.md#which-missed-game-wins-were-caused-by-spaces) separates following the interface from giving the right order. We retain the official wins for all performance comparisons. A 72-game follow-up changes the labels and requires two different orders for each hidden assignment. These are development panels that we have used before.
+
+The [supplied calculation check](reports/cognition.md#did-a-correct-calculation-suffice-for-the-scripted-answer) also illustrates the limits of exact matching. Even the intact file missed the first scripted answer token on every puzzle in that check. An alternative continuation can still lead to a correct answer. We use free generation to measure that ability.
+
+### How well did the map predict larger cuts?
+
+We scored 1,540 possible four-block cuts and 12,936 eight-block cuts using the original 88 measurements. For each size we [tested twelve proposals per rule](reports/cognition.md#can-pair-rankings-guide-four-and-eight-simultaneous-cuts) with all the chosen blocks removed together. Both rules picked the same winner at each size. The winners moved the predicted distributions less than any of sixteen randomly chosen alternatives per size on the selection examples.
+
+| Blocks removed | Parameters including padding | File bytes | Bytes saved | Complete actions on changed examples /24 |
+|---|---:|---:|---:|---:|
+| 7, 17, 18, 24 | 2,807,700,480 | 1,624,596,672 | 12.59% | 0 |
+| 7, 8, 9, 10, 15, 18, 19, 24 | 2,370,419,712 | 1,392,326,112 | 25.08% | 0 |
+
+The last column requires every token of twelve database calls, six web requests and six reading decisions to rank first given the verified prefix, including termination. Neither winner passed a single case. The pair measurements gave us no advantage over the simpler rule in the final choice of files.
+
+After export both files matched their respective simulated cuts at all 1,070 positions, including the top token, divergence and target loss. The simulation accurately predicted what the files would do on those prefixes.
+
+In the [independent tool test](reports/cognition.md#does-reconsidering-each-cut-protect-complete-decisions), the intact student completed 28 of 192 searches and the teacher completed 47. Both new files scored zero. With evidence supplied, the four-block file kept ten of the teacher’s 33 successful readings. The eight-block file kept none. The earlier files at the same two sizes, Low4 and Low8, scored zero on both tasks. We recovered some reading ability at four cuts and failed the search prediction at both sizes. These tests use an offline catalog and a 24-token limit per action.

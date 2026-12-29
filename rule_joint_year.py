@@ -30,6 +30,7 @@ ARMS = (
     *trial.steps.ARMS,
     *trial.sequence.ARMS,
     *trial.requests.ARMS,
+    *trial.larger.ARMS,
 )
 
 

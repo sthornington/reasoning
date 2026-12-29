@@ -15,6 +15,7 @@ import rule_joint_parts as parts
 import rule_keep14 as protect
 import rule_sequence_cross as requests
 import rule_sequence_files as sequence
+import rule_sequence_larger as larger
 import rule_span_cross as cube
 import rule_span_files as span
 import rule_substeps as steps
@@ -29,6 +30,8 @@ TASKS = ("direct", "fresh")
 
 
 def study(arm):
+    if arm in larger.ARMS:
+        return larger
     if arm in requests.ARMS:
         return requests
     if arm in sequence.ARMS:
@@ -71,6 +74,8 @@ def job(arm, task):
 
     origin = b.job("matched", task)
     fit_marker = chain.marker(chain.ARMS[arm]) if arm in chain.ARMS else study(arm).DONE
+    if arm in larger.ARMS:
+        fit_marker = larger.TEST
     if arm in requests.ARMS:
         fit_marker = requests.TEST
     if arm in sequence.ARMS:

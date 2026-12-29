@@ -292,7 +292,7 @@ def report():
             files.update(trial.span.checked())
         if trial.cube.DONE.exists():
             files.update(trial.cube.checked())
-        for module in (trial.eleven, trial.steps):
+        for module in (trial.eleven, trial.steps, trial.larger):
             if module.DONE.exists():
                 files.update(module.checked())
         lines.extend(behavior(files))
@@ -302,6 +302,7 @@ def report():
         lines.extend(trial.cube.report(files))
         lines.extend(rule_eleven_report.report(files))
         lines.extend(rule_sequence_report.report())
+        lines.extend(trial.larger.report())
         if trial.factor.TEST.exists():
             lines.extend(rule_span_report.comparisons(files))
         lines.extend(isolated(files))

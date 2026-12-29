@@ -123,6 +123,8 @@ class TransferTests(TestCase):
         costs[7, 11] = 1.0
         locks = transfer.contrasts(costs, True, 0.5)
         self.assertEqual(len(locks), 7)
+        self.assertAlmostEqual(transfer.reassigned(costs, locks, 0.5)[0], 7 / 110)
+        self.assertEqual(transfer.reassigned(costs, locks, 1.5)[1], 0)
         self.assertIn((11, 24, 6, 7), locks)
         self.assertEqual(transfer.transfer(costs, locks, 0.5), (7, 7, 7))
         self.assertEqual(
@@ -163,6 +165,18 @@ class TransferTests(TestCase):
         self.assertRaises(ValueError, transfer.check_replay, "wide-check", d, ref)
         self.assertRaises(ValueError, transfer.marker, "bad")
 
+    def test_supplied_work(self):
+        import rule_sequence_report as report
+
+        panel = [["logic", [1], [4, 35, 7, 8, 2]]] * 3
+        values = [
+            [[v, 0.0, 1.0] for v in seq]
+            for seq in ([4, 35, 7, 8, 2], [4, 35, 7, 8, 9], [4, 22, 11, 8, 2])
+        ]
+        self.assertEqual(report.after_work(panel, values, "logic"), [2, 2, 2, 2, 1])
+        self.assertRaises(ValueError, report.after_work, panel, values, "riddle")
+        self.assertRaises(ValueError, report.after_work, panel, values, "web")
+
     def test_reuse(self):
         import rule_sequence_cross as cross
 
@@ -171,3 +185,29 @@ class TransferTests(TestCase):
         self.assertTrue(all(tuple(p) in s.PAIRS for p in cross.PAIRS.values()))
         self.assertFalse(set(files.ARMS) & set(cross.ARMS))
         self.assertRaises(ValueError, cross.path, "unselected")
+
+    def test_order_format_diagnostic(self):
+        import rule_sequence_games as games
+
+        layout = ("ABC", "231", "123")
+        answers = ["CAB", "C A  B", "C,AB", "C AB ", "C\tAB", "cAB", "A B C"]
+        records = [
+            {"moves": ["A", "B"], "done": True, "final": a, "correct": i == 0}
+            for i, a in enumerate(answers)
+        ]
+        layouts = [layout] * len(records)
+        self.assertEqual(games.match(records, layouts), ({0}, {0, 1}))
+        records[1]["done"] = False
+        self.assertEqual(games.match(records, layouts), ({0}, {0}))
+        self.assertRaises(ValueError, games.match, records, layouts[:-1])
+        records[0]["moves"] = ["B"]
+        self.assertRaises(ValueError, games.match, records, layouts)
+        records[0]["correct"] = False
+        records[2]["correct"] = True
+        self.assertRaises(ValueError, games.match, records, layouts)
+
+    def test_order_requires_both_goals(self):
+        import rule_sequence_games as games
+
+        self.assertEqual(games.paired({0, 1, 2, 5, 6, 7}, 8), {0, 3})
+        self.assertEqual(games.paired({1, 2}, 4), set())

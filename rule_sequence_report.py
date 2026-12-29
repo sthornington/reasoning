@@ -5,6 +5,7 @@ from statistics import mean
 
 import rule_sequence as seq
 import rule_sequence_files as files
+import rule_sequence_games as games
 import rule_sequence_transfer as transfer
 from followups import row
 from width_study import read
@@ -138,6 +139,73 @@ def mismatches(panel, values, kind):
     return counts
 
 
+def after_work(panel, values, skill):
+    seq.validate(panel, values)
+    if skill not in ("logic", "riddle"):
+        raise ValueError("Expected calculation")
+    outcomes = []
+    for (kind, _, target), scores in zip(panel, values, strict=True):
+        if kind != skill:
+            continue
+        end, answer = seq.inputs.spans.fresh.work.split(target)
+        top = [p[0] for p in scores]
+        outcomes.append(
+            (
+                top[end - 1] == 35,
+                top[end] == answer[0],
+                top[end:-1] == answer[:-1],
+                top[-1] == answer[-1],
+                top[end:] == answer,
+            )
+        )
+    if not outcomes:
+        raise ValueError("No calculations")
+    return list(map(sum, zip(*outcomes, strict=True)))
+
+
+def endings(data, panels):
+    if not transfer.marker("wide-check").exists():
+        return []
+    # transfer.report already authenticates this panel during selection.
+    doc = read(transfer.marker("wide-check"))
+    if seq.digest(doc["data"]) != doc["digest"]:
+        raise ValueError("Changed panel")
+    rows = []
+    for part, panel in enumerate(panels):
+        records = doc["data"]["scores"] if part else data["rows"][0]
+        ref = data["reference"][part * len(panel) : (part + 1) * len(panel)]
+        for skill in ("logic", "riddle"):
+            for layout in ((), *sorted({tuple(p) for p in data["winners"].values()})):
+                obs = records[seq.key_for(layout)] if layout else ref
+                rows.append(
+                    row(
+                        "Check" if part else "Select",
+                        skill,
+                        ", ".join(map(str, layout)) or "Intact",
+                        *after_work(panel, obs, skill),
+                    )
+                )
+            totals = [after_work(panel, v, skill) for v in records.values()]
+            rows.append(
+                row(
+                    "Check" if part else "Select",
+                    skill,
+                    "Any hits, files /88",
+                    *(sum(x > 0 for x in col) for col in zip(*totals, strict=True)),
+                )
+            )
+    return [
+        "### Did a correct calculation suffice for the scripted answer?",
+        "",
+        "This supplemental test gives the correct preceding tokens at every step. Close counts exact work boundaries. First and Text check the answer after a supplied boundary. Stop checks termination after the supplied answer. Complete requires the full answer and stop with the boundary given. File rows count examples out of six. The last row in each group counts layouts with at least one success. An alternative response format could miss all these targets.",
+        "",
+        "| Split | Skill | Removed | Close | First | Text | Stop | Complete |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def selection(data, panels):
     from rule_sequence_cross import PAIRS
 
@@ -207,6 +275,7 @@ def selection(data, panels):
         *conditional_rows(table),
         "",
         *transfer.report(table),
+        *endings(data, panels),
     ]
 
 
@@ -401,4 +470,5 @@ def report():
         lines.extend(timing(files.tested(), doc))
         lines.extend(crossed(panels, data))
         lines.extend(deployed(names))
+        lines.extend(games.report())
     return lines

@@ -18344,6 +18344,18 @@ Compare each physical file with the intact student on the same problems. Kept an
 | offset8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
 | offset8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
 | offset8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| sequence4 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| sequence4 | Read A | 24 | 16 | 3 | 0 | 13 | 18 | 3 | 15 | 0 | 13 |
+| sequence4 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| sequence4 | Read B | 24 | 20 | 7 | 1 | 14 | 15 | 7 | 8 | 1 | 6 |
+| sequence4 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| sequence4 | All readings | 48 | 36 | 10 | 1 | 27 | 33 | 10 | 23 | 1 | 19 |
+| sequence8 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| sequence8 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| sequence8 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| sequence8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| sequence8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| sequence8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
 | Intact | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
 | Intact | order | 8 | 7 | 7 | 0 | 0 | 8 | 7 | 1 | 0 | 0 |
 | Intact | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
@@ -18483,6 +18495,8 @@ First counts a correct first request and argument. Grounded requires the necessa
 | offset2 | 23 | 9 | 4 | 6 | 36 | 11 | 1 | 7 |
 | offset4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | offset8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| sequence4 | 0 | 0 | 0 | 3 | 1 | 0 | 0 | 7 |
+| sequence8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Time sums inference calls for the entire panel and excludes model loading. Query counts and reply lengths can differ. Buffers are server allocations in MiB and exclude host memory. These timings do not measure single-query latency.
 
@@ -18540,6 +18554,8 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | direct | offset2 | 22.56 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | direct | offset4 | 12.09 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 | direct | offset8 | 9.12 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
+| direct | sequence4 | 10.28 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | sequence8 | 12.74 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
 | fresh | Intact | 192.16 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
 | fresh | low2 | 178.47 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | low4 | 169.31 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
@@ -18928,6 +18944,77 @@ The [partner comparison](ACTIVATIONS.md#does-a-candidate-block-keep-its-rank-wit
 | regret | Wide | 11 | 28 | 28 | 26 | 5 | 8, 14, 17, 23, 24 | 10 |
 | regret | Regular | 8 | 55 | 47 | 38 | 3 | 6, 9, 15 | – |
 
+### Which block interactions repeated on the same two partners?
+
+The [replication](ACTIVATIONS.md#do-the-partner-reversals-predict-other-examples-or-a-narrower-student) locks both extreme partners for every large reversal on the wider student’s selection split. Sign requires both original orderings on exactly those partners. Large requires both gaps to clear the original thresholds. Wide-check changes topics and wording on the same student. Narrow-select changes the student to the related 2.39B model. Narrow-check changes both. Recalibrated instead locks the partners and best cuts on the narrower student’s own selection split and evaluates them on its check split. Reassigned gives the expected counts if the same candidate pairs received two partners sampled uniformly without replacement from the full opposite class. This exploratory comparison includes the original partners as possible draws. The counts share cases and blocks. The final columns report the rank of the original choice among all 88 removals under the same criterion.
+
+| Test | Rule | Class | Locked | Sign | Large | Reassigned sign | Reassigned large | Original cut | New rank | New winner |
+|---|---|---|---:|---:|---:|---:|---:|---|---:|---|
+| wide-check | sparse | Wide | 16 | 13 | 13 | 3.42 | 2.15 | 18, 24 | 2 | 9, 24 |
+| wide-check | sparse | Regular | 38 | 32 | 28 | 7.57 | 4.88 | 18, 24 | 2 | 9, 24 |
+| wide-check | dense | Wide | 22 | 21 | 17 | 4.56 | 1.45 | 18, 24 | 1 | 18, 24 |
+| wide-check | dense | Regular | 31 | 27 | 15 | 5.70 | 2.23 | 18, 24 | 1 | 18, 24 |
+| wide-check | regret | Wide | 26 | 22 | 20 | 5.80 | 3.21 | 15, 24 | 7 | 6, 22 |
+| wide-check | regret | Regular | 38 | 32 | 28 | 7.93 | 5.41 | 15, 24 | 7 | 6, 22 |
+| narrow-select | sparse | Wide | 16 | 5 | 4 | 2.47 | 1.52 | 18, 24 | 30 | 6, 17 |
+| narrow-select | sparse | Regular | 38 | 10 | 8 | 6.05 | 3.89 | 18, 24 | 30 | 6, 17 |
+| narrow-select | dense | Wide | 22 | 7 | 5 | 2.45 | 0.99 | 18, 24 | 51 | 8, 9 |
+| narrow-select | dense | Regular | 31 | 14 | 7 | 5.70 | 2.27 | 18, 24 | 51 | 8, 9 |
+| narrow-select | regret | Wide | 26 | 7 | 7 | 4.73 | 4.01 | 15, 24 | 47 | 15, 17 |
+| narrow-select | regret | Regular | 38 | 4 | 3 | 6.05 | 5.43 | 15, 24 | 47 | 15, 17 |
+| narrow-check | sparse | Wide | 16 | 7 | 6 | 2.42 | 1.46 | 18, 24 | 32 | 11, 15 |
+| narrow-check | sparse | Regular | 38 | 8 | 3 | 7.09 | 4.04 | 18, 24 | 32 | 11, 15 |
+| narrow-check | dense | Wide | 22 | 9 | 3 | 2.76 | 1.00 | 18, 24 | 38 | 8, 9 |
+| narrow-check | dense | Regular | 31 | 12 | 8 | 5.25 | 2.14 | 18, 24 | 38 | 8, 9 |
+| narrow-check | regret | Wide | 26 | 9 | 8 | 5.13 | 4.01 | 15, 24 | 20 | 8, 15 |
+| narrow-check | regret | Regular | 38 | 8 | 6 | 6.23 | 5.68 | 15, 24 | 20 | 8, 15 |
+| recalibrated | sparse | Wide | 13 | 10 | 8 | 2.89 | 1.84 | 6, 17 | 4 | 11, 15 |
+| recalibrated | sparse | Regular | 33 | 25 | 22 | 6.79 | 3.68 | 6, 17 | 4 | 11, 15 |
+| recalibrated | dense | Wide | 12 | 11 | 8 | 2.33 | 1.00 | 8, 9 | 1 | 8, 9 |
+| recalibrated | dense | Regular | 26 | 23 | 17 | 5.96 | 2.14 | 8, 9 | 1 | 8, 9 |
+| recalibrated | regret | Wide | 23 | 19 | 19 | 5.04 | 4.15 | 15, 17 | 9 | 8, 15 |
+| recalibrated | regret | Regular | 39 | 18 | 17 | 6.46 | 5.82 | 15, 17 | 9 | 8, 15 |
+
+The number of locked comparisons changes after recalibration. This supplemental check uses all 88 alternatives in every row. The Spearman correlation uses the primary scores. Overlap counts layouts ranked in the best ten on both panels. All of these rank comparisons describe distributions under correct prefixes.
+
+| Test | Rule | Rank correlation | Overlap /10 | Original winner’s rank /88 |
+|---|---|---:|---:|---:|
+| wide-check | sparse | 0.922 | 8 | 2 |
+| wide-check | dense | 0.908 | 8 | 1 |
+| wide-check | regret | 0.866 | 3 | 7 |
+| narrow-select | sparse | 0.655 | 4 | 30 |
+| narrow-select | dense | 0.523 | 4 | 51 |
+| narrow-select | regret | 0.338 | 3 | 47 |
+| narrow-check | sparse | 0.642 | 3 | 32 |
+| narrow-check | dense | 0.516 | 4 | 38 |
+| narrow-check | regret | 0.440 | 3 | 20 |
+| recalibrated | sparse | 0.902 | 4 | 4 |
+| recalibrated | dense | 0.936 | 7 | 1 |
+| recalibrated | regret | 0.807 | 8 | 9 |
+
+### Did a correct calculation suffice for the scripted answer?
+
+This supplemental test gives the correct preceding tokens at every step. Close counts exact work boundaries. First and Text check the answer after a supplied boundary. Stop checks termination after the supplied answer. Complete requires the full answer and stop with the boundary given. File rows count examples out of six. The last row in each group counts layouts with at least one success. An alternative response format could miss all these targets.
+
+| Split | Skill | Removed | Close | First | Text | Stop | Complete |
+|---|---|---|---:|---:|---:|---:|---:|
+| Select | logic | Intact | 0 | 0 | 0 | 6 | 0 |
+| Select | logic | 15, 24 | 0 | 0 | 0 | 6 | 0 |
+| Select | logic | 18, 24 | 0 | 0 | 0 | 6 | 0 |
+| Select | logic | Any hits, files /88 | 0 | 0 | 0 | 86 | 0 |
+| Select | riddle | Intact | 0 | 0 | 0 | 6 | 0 |
+| Select | riddle | 15, 24 | 0 | 0 | 0 | 6 | 0 |
+| Select | riddle | 18, 24 | 0 | 0 | 0 | 6 | 0 |
+| Select | riddle | Any hits, files /88 | 0 | 0 | 0 | 82 | 0 |
+| Check | logic | Intact | 0 | 0 | 0 | 6 | 0 |
+| Check | logic | 15, 24 | 0 | 0 | 0 | 6 | 0 |
+| Check | logic | 18, 24 | 0 | 0 | 0 | 6 | 0 |
+| Check | logic | Any hits, files /88 | 0 | 0 | 0 | 86 | 0 |
+| Check | riddle | Intact | 0 | 0 | 0 | 6 | 0 |
+| Check | riddle | 15, 24 | 0 | 0 | 0 | 6 | 0 |
+| Check | riddle | 18, 24 | 0 | 0 | 0 | 6 | 0 |
+| Check | riddle | Any hits, files /88 | 0 | 0 | 0 | 81 | 0 |
+
 The selected files are sparse → seq-sparse, dense → seq-sparse, regret → seq-regret. Identical choices share one deployment.
 
 ### Did full response measurements predict the physical files?
@@ -19050,6 +19137,24 @@ The five earlier cuts are Open2, Span2, Joint2, Low2 and High2. Chain2 is an ear
 | fresh | low2 | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 | fresh | low2 | games | 12 | 11 | 6 | 1 | 6 | 12 | 6 | 6 | 1 | 6 |
 | fresh | low2 | All pairs | 56 | 32 | 21 | 0 | 11 | 48 | 19 | 29 | 0 | 11 |
+| fresh | seq-regret | balance | 8 | 8 | 3 | 0 | 5 | 7 | 3 | 4 | 0 | 4 |
+| fresh | seq-regret | order | 8 | 7 | 3 | 0 | 4 | 8 | 3 | 5 | 0 | 4 |
+| fresh | seq-regret | grid | 8 | 8 | 6 | 0 | 2 | 8 | 6 | 2 | 0 | 2 |
+| fresh | seq-regret | evidence | 8 | 6 | 1 | 1 | 6 | 8 | 1 | 7 | 1 | 6 |
+| fresh | seq-regret | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | seq-regret | riddle | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| fresh | seq-regret | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | seq-regret | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| fresh | seq-regret | All pairs | 56 | 32 | 16 | 1 | 17 | 48 | 15 | 33 | 1 | 16 |
+| fresh | seq-sparse | balance | 8 | 8 | 1 | 0 | 7 | 7 | 1 | 6 | 0 | 6 |
+| fresh | seq-sparse | order | 8 | 7 | 5 | 0 | 2 | 8 | 5 | 3 | 0 | 2 |
+| fresh | seq-sparse | grid | 8 | 8 | 6 | 0 | 2 | 8 | 6 | 2 | 0 | 2 |
+| fresh | seq-sparse | evidence | 8 | 6 | 7 | 2 | 1 | 8 | 7 | 1 | 2 | 1 |
+| fresh | seq-sparse | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | seq-sparse | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | seq-sparse | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | seq-sparse | games | 12 | 11 | 2 | 0 | 9 | 12 | 2 | 10 | 0 | 9 |
+| fresh | seq-sparse | All pairs | 56 | 32 | 21 | 2 | 13 | 48 | 20 | 28 | 2 | 12 |
 
 Each row below compares two files on exactly the same questions. A gain and a loss can cancel in the total.
 
@@ -19075,6 +19180,33 @@ Each row below compares two files on exactly the same questions. A gain and a lo
 | year | open2 | ask6-20 | Both Read | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | ask21-24 | ask21-20 | Both Search | 3 | 0 | 0 | 3 | 0 | 3 |
 | year | ask21-24 | ask21-20 | Both Read | 1 | 13 | 12 | 0 | 7 | 0 |
+| fresh | chain2 | seq-sparse | balance | 6 | 1 | 1 | 6 | 1 | 5 |
+| fresh | chain2 | seq-sparse | order | 4 | 5 | 1 | 0 | 1 | 0 |
+| fresh | chain2 | seq-sparse | grid | 8 | 6 | 0 | 2 | 0 | 2 |
+| fresh | chain2 | seq-sparse | evidence | 4 | 7 | 4 | 1 | 4 | 1 |
+| fresh | chain2 | seq-sparse | logic | 0 | 0 | 0 | 0 | 0 | 0 |
+| fresh | chain2 | seq-sparse | riddle | 0 | 0 | 0 | 0 | 0 | 0 |
+| fresh | chain2 | seq-sparse | rule | 2 | 2 | 0 | 0 | 0 | 0 |
+| fresh | chain2 | seq-sparse | games | 4 | 2 | 0 | 2 | 0 | 2 |
+| fresh | chain2 | seq-sparse | All pairs | 24 | 21 | 6 | 9 | 6 | 8 |
+| fresh | chain2 | seq-regret | balance | 6 | 3 | 1 | 4 | 1 | 3 |
+| fresh | chain2 | seq-regret | order | 4 | 3 | 0 | 1 | 0 | 1 |
+| fresh | chain2 | seq-regret | grid | 8 | 6 | 0 | 2 | 0 | 2 |
+| fresh | chain2 | seq-regret | evidence | 4 | 1 | 1 | 4 | 1 | 4 |
+| fresh | chain2 | seq-regret | logic | 0 | 0 | 0 | 0 | 0 | 0 |
+| fresh | chain2 | seq-regret | riddle | 0 | 1 | 1 | 0 | 1 | 0 |
+| fresh | chain2 | seq-regret | rule | 2 | 2 | 0 | 0 | 0 | 0 |
+| fresh | chain2 | seq-regret | games | 4 | 0 | 0 | 4 | 0 | 4 |
+| fresh | chain2 | seq-regret | All pairs | 24 | 16 | 3 | 11 | 3 | 10 |
+| fresh | seq-sparse | seq-regret | balance | 1 | 3 | 3 | 1 | 3 | 1 |
+| fresh | seq-sparse | seq-regret | order | 5 | 3 | 0 | 2 | 0 | 2 |
+| fresh | seq-sparse | seq-regret | grid | 6 | 6 | 1 | 1 | 1 | 1 |
+| fresh | seq-sparse | seq-regret | evidence | 7 | 1 | 0 | 6 | 0 | 6 |
+| fresh | seq-sparse | seq-regret | logic | 0 | 0 | 0 | 0 | 0 | 0 |
+| fresh | seq-sparse | seq-regret | riddle | 0 | 1 | 1 | 0 | 1 | 0 |
+| fresh | seq-sparse | seq-regret | rule | 2 | 2 | 0 | 0 | 0 | 0 |
+| fresh | seq-sparse | seq-regret | games | 2 | 0 | 0 | 2 | 0 | 2 |
+| fresh | seq-sparse | seq-regret | All pairs | 21 | 16 | 5 | 10 | 5 | 10 |
 
 First actions cover all 240 initial cases or all 288 presentations across the two alternate wordings. Opening a tool does not establish that the argument or subsequent decision was correct.
 
@@ -19120,6 +19252,56 @@ Inference time excludes model loading. Buffers are runtime allocations in MiB. T
 | direct | span2 | 7.63 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | chain2 | 176.34 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | low2 | 178.47 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| fresh | seq-regret | 167.50 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| fresh | seq-sparse | 157.19 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+
+### Which missed game wins were caused by spaces?
+
+The [format check](ACTIVATIONS.md#did-reduced-files-infer-the-switch-order-but-fail-to-express-it) leaves official scores unchanged. Spaces allows only ordinary spaces between the three requested letters. Separators also allows commas. Both require two valid distinct tests and a completed final answer. The last columns check individual arithmetic answers before pairing them. Integer counts a signed or unsigned integer without any extra explanation.
+
+| File | Two tests /12 | Strict /12 | Spaces /12 | Separators /12 | Finished /16 | Integer /16 | Correct /16 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 12 | 12 | 12 | 12 | 15 | 15 | 15 |
+| intact | 12 | 11 | 12 | 12 | 16 | 16 | 16 |
+| chain2 | 12 | 4 | 9 | 10 | 16 | 16 | 12 |
+| low2 | 12 | 6 | 10 | 10 | 16 | 16 | 14 |
+| seq-sparse | 12 | 2 | 12 | 12 | 16 | 16 | 3 |
+| seq-regret | 12 | 0 | 7 | 7 | 16 | 16 | 7 |
+
+The alternate games change the button labels and require two different orders with the same hidden assignment. Both requires success on the two goals. Losses count assignments the intact rerun solved and the candidate missed under each scoring rule. The existing teacher and earlier intact records are replayed from their actions.
+
+| File | Strict /72 | Spaces /72 | Both strict /36 | Both spaces /36 | Strict losses | Spaces losses |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 72 | 72 | 36 | 36 | – | – |
+| layout-q3-other | 60 | 72 | 24 | 36 | – | – |
+
+### Can pair rankings guide four and eight simultaneous cuts?
+
+The [larger layout test](ACTIVATIONS.md#can-pair-measurements-guide-larger-reductions) uses the initial 88 measurements only. Additive scores each block against its average partner. Paired averages the measured costs of the cross-class block pairs inside the proposed layout. Each method proposes twelve layouts. A shared layout uses the same measurement. Select and Median give the best and median measured Dense costs in that list. Check scores the selected layout on the other families. The last three columns require complete verified actions including termination. Export marks the lower measured training cost across both lists, with one file for identical choices.
+
+| Cuts | Rule | Possible | Tested | Best cuts | Export | Select | Median | Check | Database /12 | Web /6 | Read /6 |
+|---:|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 4 | additive | 1540 | 12 | 7, 17, 18, 24 | yes | 0.3116 | 0.3528 | 0.3419 | 0 | 0 | 0 |
+| 4 | paired | 1540 | 12 | 7, 17, 18, 24 | yes | 0.3116 | 0.3580 | 0.3419 | 0 | 0 | 0 |
+| 8 | additive | 12936 | 12 | 7, 8, 9, 10, 15, 18, 19, 24 | yes | 0.5938 | 0.6522 | 0.6109 | 0 | 0 | 0 |
+| 8 | paired | 12936 | 12 | 7, 8, 9, 10, 15, 18, 19, 24 | yes | 0.5938 | 0.6553 | 0.6109 | 0 | 0 | 0 |
+
+The random sample excludes both proposal lists. The rank correlations compare predictions and measured Dense costs on these same sixteen other layouts. A dash indicates no variation. Random scores did not select any file.
+
+| Cuts | Rule | Random layouts | Best | Median | Rank correlation |
+|---:|---|---:|---:|---:|---:|
+| 4 | additive | 16 | 0.3855 | 0.4743 | 0.509 |
+| 4 | paired | 16 | 0.3855 | 0.4743 | 0.659 |
+| 8 | additive | 16 | 0.6452 | 0.7937 | 0.426 |
+| 8 | paired | 16 | 0.6452 | 0.7937 | 0.362 |
+
+The independent files omit complete blocks and run without callbacks. Bytes include the export metadata and parameters include padding. Time measures median processing of a prompt with its entire verified response in one pass. The full deployment panels above report free generation and runtime buffers.
+
+| File | Parameters | Bytes | Saved | Positions | Same leader | Max KL error | Max loss error | ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | 3,244,981,248 | 1,858,489,248 | 0.00% | 1070 | 1070 | 0 | 0 | 33.72 |
+| sequence4 | 2,807,700,480 | 1,624,596,672 | 12.59% | 1070 | 1070 | 0 | 0 | 27.98 |
+| sequence8 | 2,370,419,712 | 1,392,326,112 | 25.08% | 1070 | 1070 | 0 | 0 | 23.25 |
 
 ### Which successes changed with each additional cut or repair?
 
@@ -19425,6 +19607,12 @@ The [second catalog](ACTIVATIONS.md#do-the-single-block-findings-transfer-to-oth
 | ask21-24 | Familiar | 6 | 5 | 46 | 1 | 1 | 17 |
 | ask21-24 | Reworded | 5 | 4 | 55 | 1 | 1 | 17 |
 | ask21-24 | Both | 3 | 3 | 42 | 1 | 1 | 17 |
+| sequence4 | Familiar | 0 | 0 | 51 | 6 | 6 | 12 |
+| sequence4 | Reworded | 1 | 1 | 58 | 6 | 6 | 12 |
+| sequence4 | Both | 0 | 0 | 45 | 5 | 5 | 13 |
+| sequence8 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
+| sequence8 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
+| sequence8 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
 
 First counts the prescribed tool and argument. Gained, lost and retained refer to completed minimal searches relative to the intact rerun in the same wording.
 
@@ -19598,6 +19786,12 @@ First counts the prescribed tool and argument. Gained, lost and retained refer t
 | ask21-24 | Familiar | 40 | 2 | 28 | 4 |
 | ask21-24 | Reworded | 41 | 1 | 21 | 4 |
 | ask21-24 | Both | 37 | 0 | 21 | 3 |
+| sequence4 | Familiar | 1 | 0 | 32 | 0 |
+| sequence4 | Reworded | 3 | 0 | 24 | 1 |
+| sequence4 | Both | 1 | 0 | 24 | 0 |
+| sequence8 | Familiar | 0 | 0 | 32 | 0 |
+| sequence8 | Reworded | 0 | 0 | 25 | 0 |
+| sequence8 | Both | 0 | 0 | 24 | 0 |
 
 ### Do more topics benefit when we fit the actual residuals?
 

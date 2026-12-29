@@ -34,6 +34,7 @@ def ready(p):
 def sequence_jobs():
     import rule_joint_trial as trial
     import rule_joint_year as year
+    import rule_sequence_games as play
     import rule_sequence_transfer as transfer
     from skills_probe import digest
     from width_study import read
@@ -60,6 +61,16 @@ def sequence_jobs():
     for condition in transfer.CONDITIONS:
         yield transfer.job(condition)
     for arm in selected:
+        yield trial.job(arm, "fresh")
+    yield trial.larger.depth.job()
+    yield trial.larger.job()
+    yield trial.larger.job(True)
+    for arm in trial.larger.ARMS:
+        yield trial.job(arm, "direct")
+        yield year.job(arm)
+    for player in play.ARMS:
+        yield play.job(player)
+    for arm in trial.larger.ARMS:
         yield trial.job(arm, "fresh")
 
 

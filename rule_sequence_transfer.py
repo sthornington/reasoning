@@ -2,7 +2,7 @@
 
 import sys
 from itertools import combinations
-from statistics import mean
+from statistics import correlation, mean
 
 import rule_sequence as s
 from binding_portable import checksum
@@ -135,17 +135,51 @@ def transfer(target, locked, gap):
     return len(locked), signs, strong
 
 
+def reassigned(target, locked, gap):
+    """Expected repeats with two distinct partners assigned uniformly at random."""
+    signs = strong = 0.0
+    for a, b, _, _ in locked:
+        values = [
+            difference(target, a, b, k)
+            for k in s.j.BLOCKS
+            if (a in s.j.f.WIDE) != (k in s.j.f.WIDE)
+        ]
+        denominator = len(values) * (len(values) - 1)
+        signs += sum(v < 0 for v in values) * sum(v > 0 for v in values) / denominator
+        strong += (
+            sum(v <= -gap for v in values) * sum(v >= gap for v in values) / denominator
+        )
+    return signs, strong
+
+
 def report(table):
     rows = []
-    for k in CONDITIONS:
-        if not marker(k).exists():
-            continue
-        observed = checked(k)
+    ranks = []
+    panels = {k: checked(k) for k in CONDITIONS if marker(k).exists()}
+    trials = [(k, table, v) for k, v in panels.items()]
+    if "narrow-select" in panels and "narrow-check" in panels:
+        trials.append(("recalibrated", panels["narrow-select"], panels["narrow-check"]))
+    for k, training, observed in trials:
         for m, gap in GAPS.items():
-            source = primary(table, m)
+            source = primary(training, m)
             target = primary(observed, m)
-            original = s.rank(table, m)[0]
+            original = s.rank(training, m)[0]
             ranking = s.rank(observed, m)
+            before = s.rank(training, m)
+            rho = correlation(
+                [source[p] for p in s.PAIRS],
+                [target[p] for p in s.PAIRS],
+                method="ranked",
+            )
+            ranks.append(
+                row(
+                    k,
+                    m,
+                    f"{rho:.3f}",
+                    len(set(before[:10]) & set(ranking[:10])),
+                    ranking.index(original) + 1,
+                )
+            )
             for wide in (True, False):
                 locked = contrasts(source, wide, gap)
                 rows.append(
@@ -154,6 +188,7 @@ def report(table):
                         m,
                         "Wide" if wide else "Regular",
                         *transfer(target, locked, gap),
+                        *(f"{x:.2f}" for x in reassigned(target, locked, gap)),
                         ", ".join(map(str, original)),
                         ranking.index(original) + 1,
                         ", ".join(map(str, ranking[0])),
@@ -164,11 +199,17 @@ def report(table):
     return [
         "### Which block interactions repeated on the same two partners?",
         "",
-        "The [replication](ACTIVATIONS.md#do-the-partner-reversals-predict-other-examples-or-a-narrower-student) locks both extreme partners for every large reversal on the wider student’s selection split. Sign requires both original orderings on exactly those partners. Large requires both gaps to clear the original thresholds. Wide-check changes topics and wording on the same student. Narrow-select changes the student to the related 2.39B model. Narrow-check changes both. The final columns report the rank of the original choice among all 88 removals under the same criterion.",
+        "The [replication](ACTIVATIONS.md#do-the-partner-reversals-predict-other-examples-or-a-narrower-student) locks both extreme partners for every large reversal on the wider student’s selection split. Sign requires both original orderings on exactly those partners. Large requires both gaps to clear the original thresholds. Wide-check changes topics and wording on the same student. Narrow-select changes the student to the related 2.39B model. Narrow-check changes both. Recalibrated instead locks the partners and best cuts on the narrower student’s own selection split and evaluates them on its check split. Reassigned gives the expected counts if the same candidate pairs received two partners sampled uniformly without replacement from the full opposite class. This exploratory comparison includes the original partners as possible draws. The counts share cases and blocks. The final columns report the rank of the original choice among all 88 removals under the same criterion.",
         "",
-        "| Test | Rule | Class | Locked | Sign | Large | Original cut | New rank | New winner |",
-        "|---|---|---|---:|---:|---:|---|---:|---|",
+        "| Test | Rule | Class | Locked | Sign | Large | Reassigned sign | Reassigned large | Original cut | New rank | New winner |",
+        "|---|---|---|---:|---:|---:|---:|---:|---|---:|---|",
         *rows,
+        "",
+        "The number of locked comparisons changes after recalibration. This supplemental check uses all 88 alternatives in every row. The Spearman correlation uses the primary scores. Overlap counts layouts ranked in the best ten on both panels. All of these rank comparisons describe distributions under correct prefixes.",
+        "",
+        "| Test | Rule | Rank correlation | Overlap /10 | Original winner’s rank /88 |",
+        "|---|---|---:|---:|---:|",
+        *ranks,
         "",
     ]
 
