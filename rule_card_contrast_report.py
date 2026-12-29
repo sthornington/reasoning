@@ -156,7 +156,7 @@ def deployment(study):
     if not lines:
         return []
     return [
-        "These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is Half High. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.",
+        f"These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is {study.PARENT}. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.",
         "",
         "| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",

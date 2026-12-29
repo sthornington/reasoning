@@ -93,6 +93,7 @@ def report():
             *t.mix.ARMS,
             *t.center.ARMS,
             *t.contrast.ARMS,
+            *t.port.ARMS,
             *t.stride.ARMS,
         )
         for k in names:

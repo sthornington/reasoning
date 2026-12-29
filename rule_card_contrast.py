@@ -307,6 +307,36 @@ def checked(file=None):
     return data
 
 
+def deploy(engine, gg, book, layout, base, panels, hold, i, a, w, adapter, file):
+    """Measure an activation edit and compare the assembled and reloaded weights."""
+    params = [book[j][layout[j]][1] for j in old.r.a.SITES]
+    with b.change(engine, book, layout):
+        act = {k: intervention(engine, rows, i, a, w) for k, rows in panels.items()}
+    stored = c.extend(params, a, w, site=i)
+    with b.change(engine, c.assemble(book, layout, stored), layout):
+        weight = c.measure(engine, panels)
+    saved = q.fit.down_lora.export(gg, adapter, stored, layers=old.r.a.SITES, alpha=0)
+    packed = q.m.base.decode(gg, file, base["model"])
+    with b.f.apply(engine, packed, c.effective(saved), sites=old.r.a.SITES):
+        if c.measure(engine, panels) != weight:
+            raise ValueError("Reload changed decisions")
+    with b.change(engine, book, layout):
+        if c.measure(engine, panels) != hold:
+            raise ValueError("Rollback failed")
+    size = adapter.stat().st_size
+    return {
+        "site": i,
+        "parameters": base["parameters"] + a.numel() + w.numel(),
+        "model": base["model"],
+        "widths": base["widths"],
+        "adapter": size,
+        "bytes": base["bytes"] - base["adapter"] + size,
+        "sha256": checksum(adapter),
+        "activation": act,
+        "weight": weight,
+    }
+
+
 def study(engine, gg, parent, source):
     groups = inputs(engine.tok)
     train = c.mix.prepare(engine)["selection"]
@@ -315,7 +345,6 @@ def study(engine, gg, parent, source):
     layout = parent["layouts"][PARENT]
     sites = candidates(layout)
     book = c.h.copies(engine, gg, source, all_masks=True)
-    params = [book[i][layout[i]][1] for i in old.r.a.SITES]
     with b.change(engine, book, layout):
         fit = fit_rows(engine, train, sites)
         dirs = directions(engine, groups["Select"], sites)
@@ -346,33 +375,20 @@ def study(engine, gg, parent, source):
         a, w = fit[i], dirs[i][0]
         if name == ARMS[1]:
             w = -w
-        with b.change(engine, book, layout):
-            act = {k: intervention(engine, rows, i, a, w) for k, rows in panels.items()}
-        stored = c.extend(params, a, w, site=i)
-        with b.change(engine, c.assemble(book, layout, stored), layout):
-            weight = c.measure(engine, panels)
-        saved = q.fit.down_lora.export(
-            gg, path(name), stored, layers=old.r.a.SITES, alpha=0
+        data["files"][name] = deploy(
+            engine,
+            gg,
+            book,
+            layout,
+            base,
+            panels,
+            hold,
+            i,
+            a,
+            w,
+            path(name),
+            model(name),
         )
-        packed = q.m.base.decode(gg, model(name), base["model"])
-        with b.f.apply(engine, packed, c.effective(saved), sites=old.r.a.SITES):
-            if c.measure(engine, panels) != weight:
-                raise ValueError("Reload changed decisions")
-        with b.change(engine, book, layout):
-            if c.measure(engine, panels) != hold:
-                raise ValueError("Rollback failed")
-        size = path(name).stat().st_size
-        data["files"][name] = {
-            "site": i,
-            "parameters": base["parameters"] + a.numel() + w.numel(),
-            "model": base["model"],
-            "widths": base["widths"],
-            "adapter": size,
-            "bytes": base["bytes"] - base["adapter"] + size,
-            "sha256": checksum(path(name)),
-            "activation": act,
-            "weight": weight,
-        }
         print("Verified deployment and rollback", name, flush=True)
     return data
 

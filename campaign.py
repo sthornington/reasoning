@@ -226,6 +226,7 @@ def sequence_jobs():
             mix = rule_anchor_trial.mix
             center = rule_anchor_trial.center
             contrast = rule_anchor_trial.contrast
+            port = rule_anchor_trial.port
             order = (
                 placement.PARENT,
                 *placement.ARMS,
@@ -233,6 +234,7 @@ def sequence_jobs():
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS[1:],
+                *port.ARMS,
             )
             for job in rule_budget_panel.jobs(order):
                 yield job
@@ -259,6 +261,15 @@ def sequence_jobs():
                     for arm in (*mix.ARMS, mix.reset):
                         for panel in rule_anchor_trial.live.PANELS:
                             yield rule_anchor_trial.job(arm, panel)
+                if job.marker == rule_budget_panel.marker(mix.ARMS[-1]):
+                    for recipient in port.STUDIES:
+                        yield recipient.job()
+                        for arm in (*recipient.ARMS, recipient.reset):
+                            yield rule_anchor_trial.job(arm, "direct")
+                        yield from rule_product_alone.jobs(recipient.ARMS)
+                    for recipient in port.STUDIES:
+                        for arm in (*recipient.ARMS, recipient.reset):
+                            yield rule_anchor_trial.job(arm, "year")
             for role in (*rule_transfer_work.PROJECTION[2:], *rule_transfer_work.LOCAL):
                 yield rule_transfer_work.job(role)
             yield from rule_budget_time.jobs()
@@ -278,6 +289,7 @@ def sequence_jobs():
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS,
+                *port.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -300,6 +312,7 @@ def sequence_jobs():
         *rule_anchor_trial.mix.ARMS,
         *rule_anchor_trial.center.ARMS,
         *rule_anchor_trial.contrast.ARMS,
+        *rule_anchor_trial.port.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

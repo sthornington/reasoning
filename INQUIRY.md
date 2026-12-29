@@ -2,6 +2,10 @@
 
 A layer 22 edit raised completed searches from 62 to 91 of 192 in the 1.72 GB student. It gained 36 cases and lost seven. It still missed 45 of the full student's 105 successes. At the short budget it kept 27 of the 120B teacher's 47 successes, down from 30 before the edit.
 
+On [another year of records](INQUIRY.md#did-the-search-gain-hold-under-both-wordings), the same edit raised searches completed under both phrasings from 21 to 52 of 120. It kept 32 of the teacher's 45 successes, up from 15. All twelve topics improved. No decision survived every change of display and wording with the correct final evidence.
+
+Two [predictions about restoring weights](INQUIRY.md#which-restoration-effects-repeated) held across all four layouts of the student. The same two exchanges improved overall performance at 1.57 GB and reduced it at 1.72 GB with correct preceding tokens.
+
 The [independent search results](INQUIRY.md#did-the-layer-22-edit-complete-more-independent-searches) compare three edits at identical cost. The [layer selection test](INQUIRY.md#did-an-earlier-layer-distinguish-a-missing-card-from-a-supplied-one) separates changes to activations from changes to weights.
 
 Restoring half the removed weights brought the best of four layouts to 14 of 48 reasoning pairs, up from six. It kept 13 of the 120B teacher’s 41 successes. The full student solved 28 pairs.
@@ -8197,6 +8201,26 @@ Depth ranked gained 13 cases over its random control and lost four. Against Dept
 
 The larger prediction error already appeared on the examples used to choose the layout. The model of layer effects predicted 85 passes for Half ranked. It passed 71, missing 18 predicted successes and adding four. The worst retained fraction across skills was predicted to be 45.5% but fell to zero. Depth ranked matched the 43 predicted passes in total while exchanging three cases in each direction. This limits how much we can trust a sum of individual effects when several layers change together.
 
+### Which restoration effects repeated?
+
+**Restoring layer 7 helped reading on average and restoring layer 20 helped multiplication on average in all four layouts.** We [specified both predictions](ACTIVATIONS.md#does-restoring-a-particular-layer-help-on-the-next-set-of-problems) before measuring these interventions on reserved cases. We restored the same 4,608 channels per layer and compared each response's weakest required token against its strongest alternative. Each step had the correct preceding tokens. These results concern one family of students and familiar task formats.
+
+| Restored layer and task | Depth High | Depth Low | Half High | Half Low | Cases helped repeatedly without a reversal |
+|---|---:|---:|---:|---:|---:|
+| 7, reading | +2.203 | +1.510 | +0.823 | +0.167 | 6 of 12 |
+| 20, multiplication | +1.109 | +2.082 | +0.469 | +1.914 | 2 of 16 |
+
+The first four columns are mean changes in logits. The last column requires a complete failure to become a pass in at least two layouts without a pass becoming a failure in another. In [each task](reports/cognition.md#did-the-six-restoration-effects-repeat-on-check), one additional case changed in both directions.
+
+**What happens at fixed size?** Starting from High, we paid for restoring layer 7 by cutting the same width from layer 5. We paid for layer 20 by cutting layer 17. Each cell shows complete passes out of 120 across the same diagnostic tasks. These interventions were measured in memory. The smaller combined result also reproduced the exported Depth ranked file.
+
+| Budget | High | 5 to 7 only | 17 to 20 only | Both | Gained vs High | Lost vs High |
+|---|---:|---:|---:|---:|---:|---:|
+| 1.57 GB | 26 | 33 | 25 | 39 | 15 | 2 |
+| 1.72 GB | 73 | 70 | 73 | 71 | 11 | 13 |
+
+At 1.57 GB each exchange by itself reduced multiplication passes from five to four. Together they raised the count to nine, keeping all five original successes. [Two pairs passed only with both exchanges](reports/cognition.md#were-the-two-exchanges-additive). The model still failed all 36 database-first cases. At 1.72 GB one multiplication pair and one reading failed only when we combined the exchanges. The [individual task counts](reports/cognition.md#did-paying-for-the-restorations-preserve-the-gain) show why we need to measure the cost of cutting the donor layer and test the proposed changes together.
+
 ### Does the same weight change help in different model layouts?
 
 **A score moving in the right direction in one model gives weak evidence for keeping a weight in another.** We compared six layers where we could restore exactly the same 4,608 feed-forward channels in four different layouts. For each layer and case, compare the score of the weakest required token against its strongest alternative. Then ask whether the entire response passes. The model sees each correct prefix, including the work before an answer. These are selection diagnostics on one student.
@@ -8278,6 +8302,26 @@ The [paired comparison](reports/cognition.md#did-the-signed-edits-preserve-the-d
 On the [four-display switch test](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears) in the second catalog, layer 22 made the right requests in all displays on eight of 24 decisions. Half High and the final layer edit each scored zero. Only one of those eight decisions also passed every subsequent step in all four displays.
 
 Compared directly with the full student, the edited model kept 60 of 105 searches, missed 45 and added 31 others. The 120B teacher itself solved only 47 searches at 24 tokens per action but solved 188 at 768. The [deliberation comparison](ACTIVATIONS.md#does-the-signed-projection-survive-deliberation) therefore needs a matching longer run on each file. This short trial gives evidence for changing the site of a weight edit. It cannot establish conservation of teacher performance.
+
+### Did the search gain hold under both wordings?
+
+**Yes. The layer 22 edit gained 33 searches and lost two on another year of records.** Every success required the correct tool calls, arguments, verdict and evidence under both phrasings. Pairs also required both directions of the decision. Each action had 24 tokens. These are offline catalogs used in earlier experiments. The edit was frozen before testing.
+
+| Deployment | Searches /120 | Shared with teacher /45 | Missed /45 | Pairs /60 | Shared pairs /14 | Readings /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Full student | 58 | 30 | 15 | 20 | 7 | 13 |
+| Half High | 21 | 15 | 30 | 4 | 4 | 17 |
+| Layer 22 | 52 | 32 | 13 | 12 | 9 | 16 |
+| Layer 22 reversed | 4 | 1 | 44 | 0 | 0 | 14 |
+| Layer 25 | 43 | 28 | 17 | 9 | 8 | 14 |
+
+Layer 22 recovered 17 teacher successes without losing any that Half High already shared with the teacher. This contrasts with the first catalog test, where it lost four and gained one. On supplied readings it gained one case and lost two overall. Compared directly with the full student it added 27 searches and lost 33.
+
+The [topic comparison](reports/cognition.md#did-the-signed-edits-preserve-the-database-calls) favored layer 22 over Half High on all twelve topics. Against the final layer control it improved six topics, lost three and tied three. The corresponding two-sided label swaps within topics give exploratory p values of 0.00049 and 0.156. There is still substantial uncertainty about which layer works best.
+
+**The remaining failure is downstream of some correct requests.** With each wording counted separately, correct first calls rose from 90 to 130 of 144 for the database and from 40 to 80 of 96 for the archive. On the [source switching check](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears), the edit made all eight opening requests correctly for eight of 24 decisions. Half High did so for zero and the final layer control for one. No student in the table completed all eight searches on any one decision. The short-budget teacher managed four. This check includes four displays under each wording.
+
+The change adds 11,520 parameters and 23,040 bytes to Half High, bringing it to 2,969,627,904 parameters and 1,716,809,600 bytes. The server reported 3,554.68 MiB of buffers. The two wordings took 25.45 seconds together in one run. The [transfer experiment](ACTIVATIONS.md#can-one-signed-edit-travel-between-compressed-students) tests each factor of this edit in two other layouts with stronger multiplication results.
 
 ### Did an earlier layer distinguish a missing card from a supplied one?
 

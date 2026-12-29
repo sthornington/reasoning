@@ -174,6 +174,41 @@ def changed(before, after, wide):
     ]
 
 
+def interaction(base, reading, product, both):
+    """Compare paid swaps on matched cases, including opposite changes that cancel."""
+    effects = []
+    new = lost = too_high = too_low = ties = 0
+    for (h, h_ok), (a, a_ok), (b, b_ok), (ab, ab_ok) in zip(
+        base, reading, product, both, strict=True
+    ):
+        predicted = a + b - h
+        effects.append(ab - predicted)
+        new += ab_ok and not (a_ok or b_ok or h_ok)
+        lost += h_ok and a_ok and b_ok and not ab_ok
+        too_high += predicted > 0 and not ab_ok
+        too_low += predicted < 0 and ab_ok
+        ties += predicted == 0
+    return [
+        len(effects),
+        new,
+        lost,
+        too_high,
+        too_low,
+        ties,
+        f"{fmean(effects):+.3f}",
+        f"{fmean(map(abs, effects)):.3f}",
+    ]
+
+
+def interaction_lines(study):
+    for size in m.ENDS:
+        data = study[size]
+        base = panels(data["scans"][0]["base"])
+        swaps = [panels(data["swaps"][k]) for k in ("Read", "Product", "Both")]
+        for skill, cases in base.items():
+            yield row(size, skill, *interaction(cases, *(s[skill] for s in swaps)))
+
+
 def swap_lines(study, original):
     wide = panels(original["controls"][m.WIDE]["check"])
     table = []
@@ -220,6 +255,14 @@ def report():
         "| Size | From | To | Task | Cases | Prior | After | Gains | Losses | Wide | Kept | Lost wide | Gap |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *swap_lines(data, files.records()),
+        "",
+        "### Were the two exchanges additive?",
+        "",
+        "Only both counts cases that passed solely when the exchanges were combined. Only failure counts the reverse. Predict the combined margin from the two individual margins minus the unchanged margin on the same case. False passes and false failures compare positive and negative predictions with actual outcomes. Zero predictions are listed separately. Error is observed minus predicted, averaged with and without taking absolute values. The weakest token can change between layouts, so disagreement alone cannot identify an interaction between neurons.",
+        "",
+        "| Size | Task | Cases | Only both | Only failure | False passes | False failures | Zero | Mean error | Mean absolute error |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *interaction_lines(data),
         "",
     ]
 

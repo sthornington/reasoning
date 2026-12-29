@@ -4,6 +4,16 @@ import rule_width_repeat as e
 
 
 class Repeat(TestCase):
+    def test_joint_wins_and_losses_are_distinct_from_score_predictions(self):
+        base = [(-3, False), (1, True), (-2, False), (2, True)]
+        single = [(-2, False), (1, True), (-1, False), (1, True)]
+        both = [(1, True), (-1, False), (1, True), (1, True)]
+        self.assertEqual(
+            e.interaction(base, single, single, both),
+            [4, 2, 1, 1, 1, 2, "+0.500", "1.500"],
+        )
+        self.assertRaises(ValueError, e.interaction, base, single, single, both[:2])
+
     def test_swaps_pay_for_the_same_channels(self):
         x = [0] * 26
         y = x.copy()

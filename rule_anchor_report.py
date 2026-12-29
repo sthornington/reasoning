@@ -339,6 +339,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.mix,
             trial.center,
             trial.contrast,
+            *trial.port.STUDIES,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -374,6 +375,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.mix,
                 trial.center,
                 trial.contrast,
+                *trial.port.STUDIES,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -439,6 +441,10 @@ def behavior(study=anchor, reset=trial.RESET):
         },
         trial.center: "### Did the projection correct independent searches?",
         trial.contrast: "### Did the signed edits preserve the database calls?",
+        **{
+            s: f"### Did the copied edit preserve {s.PARENT} decisions?"
+            for s in trial.port.STUDIES
+        },
         trial.mix: "### Did predicted combinations preserve independent decisions?",
         trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
@@ -461,7 +467,14 @@ def behavior(study=anchor, reset=trial.RESET):
             losses,
             study.PARENT
             if study
-            in (trial.local, trial.handoff, trial.mix, trial.center, trial.contrast)
+            in (
+                trial.local,
+                trial.handoff,
+                trial.mix,
+                trial.center,
+                trial.contrast,
+                *trial.port.STUDIES,
+            )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
         *(
@@ -654,6 +667,7 @@ def intact():
     import rule_budget_report
     import rule_budget_time
     import rule_card_contrast_report
+    import rule_card_port_report
     import rule_choice_map_report
     import rule_conservation
     import rule_exchange_report
@@ -720,6 +734,15 @@ def intact():
         + rule_card_contrast_report.report()
         + behavior(trial.contrast, trial.contrast.reset)
         + rule_card_contrast_report.deployment(trial.contrast)
+        + [
+            line
+            for s in trial.port.STUDIES
+            for line in (
+                rule_card_port_report.report(s)
+                + behavior(s, s.reset)
+                + rule_card_contrast_report.deployment(s)
+            )
+        ]
         + rule_width_mix_report.report()
         + rule_width_repeat.report()
         + behavior(trial.mix, trial.mix.reset)

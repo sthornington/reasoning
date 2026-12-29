@@ -4,6 +4,7 @@ import sys
 
 import rule_budget_files as budget
 import rule_card_contrast as contrast
+import rule_card_port as port
 import rule_choice_files as choice
 import rule_handoff_files as handoff
 import rule_local_repair as local
@@ -29,7 +30,15 @@ def marker(name):
 
 
 def study(name):
-    for experiment in (*budget.STUDIES, local, handoff, mix, center, contrast):
+    for experiment in (
+        *budget.STUDIES,
+        local,
+        handoff,
+        mix,
+        center,
+        contrast,
+        *port.STUDIES,
+    ):
         if name in experiment.ARMS:
             return experiment
     if name in choice.ARMS:

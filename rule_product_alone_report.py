@@ -147,7 +147,15 @@ def report():
         *((name, ref) for name, refs in a.d.choice.CONTROLS.items() for ref in refs),
         *(
             (name, ref)
-            for s in (*a.d.budget.STUDIES, a.d.local, a.d.handoff)
+            for s in (
+                *a.d.budget.STUDIES,
+                a.d.local,
+                a.d.handoff,
+                a.d.mix,
+                a.d.center,
+                a.d.contrast,
+                *a.d.port.STUDIES,
+            )
             for name, refs in s.CONTROLS.items()
             for ref in refs
             if ref != "slice"
