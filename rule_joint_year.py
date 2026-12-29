@@ -18,7 +18,14 @@ REPAIRS = tuple(
     for n in trial.protect.DEPTHS
     for kind in ("low", "local", "chain", "joint", "high")
 )
-ARMS = (*SPECIAL, *REPAIRS, *trial.crossed.ARMS, *trial.bands.ARMS)
+ARMS = (
+    *SPECIAL,
+    *REPAIRS,
+    *trial.crossed.ARMS,
+    *trial.bands.ARMS,
+    *trial.factor.ARMS,
+    *trial.span.ARMS,
+)
 
 
 def marker(arm):

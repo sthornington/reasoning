@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Removing either of two additional blocks erased every completed search. After removing both, the student solved zero reasoning pairs. Repairing the weights recovered two of 56 pairs and no game wins. The four-cut file saves 12.6% on disk.
+
+[Which additional removal stopped search?](INQUIRY.md#which-additional-removal-stopped-search) · [Did protecting the opening also protect reasoning?](INQUIRY.md#did-protecting-the-opening-also-protect-reasoning) · [Can later calculations guide layer removal?](ACTIVATIONS.md#can-the-student-lose-layers-without-losing-the-calculation)
+
 The first Match edit broke 161 of 240 opening commands. Protecting the opening choice while suppressing the edit on later tokens cut that to one. Compared with the unedited 3.22B student, the revised edit gained six teacher searches on the first test and one on the other year. It lost one teacher reading. The adapter adds 23,360 bytes.
 
 [Did the edit transfer across model sizes?](INQUIRY.md#did-the-edit-transfer-across-model-sizes) · [Can the edit leave the rest of a command alone?](INQUIRY.md#can-the-edit-leave-the-rest-of-a-command-alone)
@@ -6923,3 +6927,26 @@ On 1,560 [held-out positions](reports/cognition.md#can-the-database-edit-leave-t
 **The gain in correct decisions was smaller.** Protected Match solved 44 searches compared with 29 unedited. It kept all ten previously shared teacher successes and added six. It still missed 31 of the teacher’s 47 successes. The 36 reading successes stayed identical. On the other year, invalid openings fell from 89 to zero with familiar wording and from 77 to 13 after rewording. Requiring success under both wordings, it gained one teacher search, lost one teacher reading and missed 29 of 45 teacher searches.
 
 **The benefit depends on the starting edit.** Plain already produced only one invalid opening on the first test. Protecting Plain kept that count at one. On the other year it raised invalid openings from seven to nine under rewording. Compared with the unedited student, protected Plain gained seven teacher searches on the first test. It traded one teacher search for another on the other year and lost one teacher reading. These are repeated development tests within one model family. The [paired outcomes and inference costs](reports/cognition.md#can-a-rank-one-edit-recover-the-database-command) include both unconstrained comparisons and the unedited replays.
+
+### Did protecting the opening also protect reasoning?
+
+No. Protected Match got 70 of 112 questions and 32 of 56 pairs right, exactly the unedited totals. The [case comparison](reports/cognition.md#did-the-final-block-edits-also-preserve-reasoning-and-play) reveals two gains and two losses. It lost one evidence pair and one riddle that the teacher also solved. Both students kept 30 of the teacher’s 48 pairs and missed every logic pair. The edit lost two previously won games and gained one, leaving ten wins against the teacher’s twelve. Correcting the command failure left a measurable cost elsewhere.
+
+### Which additional removal stopped search?
+
+**Either one was enough.** Starting with blocks 8 and 19 removed, the student completed seven searches. Removing either 13 or 17 lost all seven. Four of those were teacher successes. The paths to failure differed. The [first-action counts](reports/cognition.md#which-successes-changed-with-each-additional-cut-or-repair) cover 192 searches and 48 supplied readings. The 120B teacher solved 47 searches and 33 readings with the same 24-token action limit.
+
+| Removed blocks | Invalid or unfinished | Database calls | Web calls | Correct first requests | Searches | Readings |
+|---|---:|---:|---:|---:|---:|---:|
+| 8 and 19 | 4 | 0 | 27 | 8 | 7 | 30 |
+| Also 13 | 123 | 0 | 0 | 0 | 0 | 2 |
+| Also 17 | 171 | 0 | 65 | 11 | 0 | 1 |
+| Also 13 and 17 | 240 | 0 | 0 | 0 | 0 | 0 |
+
+The [bypass replay](reports/cognition.md#what-did-each-additional-cut-cost-before-repair) reproduced the top token of each exported file on all 44 prompts. As predicted, dropping 13 changed the next-token distribution more than dropping 17 on the 22 check prompts. Both three-cut files have 2,917,020,672 stored parameters. They differ by 811,008 bytes because the removed attention matrices have different precision. The file missing 17 had lower distribution cost but produced 48 more invalid or unfinished openings.
+
+After all four removals, refitting the down projections restored valid first replies on all 240 cases in three separate repairs. The independent fit completed 14 searches, the sequential fit four and a mix of the two 25. They solved 19, 27 and 11 readings respectively. All three use the same 1,624,596,672 bytes as the unrepaired file. Repairing command syntax alone leaves the student unable to choose and apply evidence reliably.
+
+**The collapse preceded the repair.** With 768 tokens per turn, the uncorrected four-cut file finished 107 of 112 replies, answered nine questions correctly and solved zero pairs. It won zero games. The mixed repair finished all 112, answered 17 correctly, restored two teacher pairs and won zero games. The [two-cut baseline](reports/cognition.md#does-reconsidering-each-cut-protect-complete-decisions) had solved 21 pairs and won six games. The 120B teacher solved 48 pairs and won all twelve.
+
+The four-cut file has 2,807,700,480 stored parameters including padding. During the direct tool panel its server allocated 3,178.74 MiB against 3,689.79 MiB for the unedited model. On the 44 diagnostic prompts median time to first logits fell from 30.50 to 25.84 milliseconds, excluding tokenization and model loading. These savings came with large losses on every capability measured here.

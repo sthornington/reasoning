@@ -12,6 +12,7 @@ import rule_joint_fit as fit
 import rule_joint_isolate as isolate
 import rule_joint_parts as parts
 import rule_keep14 as protect
+import rule_span_files as span
 from binding_portable import checksum
 from skills_probe import digest
 from width_study import read
@@ -23,6 +24,8 @@ TASKS = ("direct", "fresh")
 
 
 def study(arm):
+    if arm in span.ARMS:
+        return span
     if arm in factor.ARMS:
         return factor
     if arm in bands.ARMS:
@@ -53,6 +56,8 @@ def job(arm, task):
 
     origin = b.job("matched", task)
     fit_marker = chain.marker(chain.ARMS[arm]) if arm in chain.ARMS else study(arm).DONE
+    if arm in span.ARMS:
+        fit_marker = span.TEST
     return Work(
         f"rule-joint-{task}-{arm}",
         marker(arm, task),

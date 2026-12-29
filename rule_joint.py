@@ -126,11 +126,11 @@ def decode(fp, groups, requests):
     return output
 
 
-def interact(path, groups, requests, device="gpu", *, logs=ROOT):
+def interact(path, groups, requests, device="gpu", *, logs=ROOT, executable=EXE):
     with (
         (logs / f"{device}.log").open("wb") as log,
         subprocess.Popen(
-            [str(EXE), str(path), device],
+            [str(executable), str(path), device],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=log,

@@ -18206,6 +18206,18 @@ Compare each physical file with the intact student on the same problems. Kept an
 | random12 | Read B | 24 | 20 | 9 | 2 | 13 | 15 | 9 | 6 | 2 | 5 |
 | random12 | All searches | 192 | 28 | 24 | 3 | 7 | 47 | 10 | 37 | 0 | 0 |
 | random12 | All readings | 48 | 36 | 23 | 3 | 16 | 33 | 23 | 10 | 3 | 8 |
+| plus13 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| plus13 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| plus13 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| plus13 | Read B | 24 | 20 | 2 | 0 | 18 | 15 | 2 | 13 | 0 | 10 |
+| plus13 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| plus13 | All readings | 48 | 36 | 2 | 0 | 34 | 33 | 2 | 31 | 0 | 26 |
+| plus17 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| plus17 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| plus17 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| plus17 | Read B | 24 | 20 | 1 | 0 | 19 | 15 | 1 | 14 | 0 | 11 |
+| plus17 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| plus17 | All readings | 48 | 36 | 1 | 0 | 35 | 33 | 1 | 32 | 0 | 27 |
 | Intact | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
 | Intact | order | 8 | 7 | 7 | 0 | 0 | 8 | 7 | 1 | 0 | 0 |
 | Intact | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
@@ -18224,6 +18236,15 @@ Compare each physical file with the intact student on the same problems. Kept an
 | low2 | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 | low2 | games | 12 | 11 | 6 | 1 | 6 | 12 | 6 | 6 | 1 | 6 |
 | low2 | All pairs | 56 | 32 | 21 | 0 | 11 | 48 | 19 | 29 | 0 | 11 |
+| low4 | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| low4 | order | 8 | 7 | 0 | 0 | 7 | 8 | 0 | 8 | 0 | 7 |
+| low4 | grid | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 8 | 0 | 8 |
+| low4 | evidence | 8 | 6 | 0 | 0 | 6 | 8 | 0 | 8 | 0 | 6 |
+| low4 | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| low4 | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| low4 | rule | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
+| low4 | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| low4 | All pairs | 56 | 32 | 0 | 0 | 32 | 48 | 0 | 48 | 0 | 30 |
 | local2 | balance | 8 | 8 | 5 | 0 | 3 | 7 | 4 | 3 | 0 | 3 |
 | local2 | order | 8 | 7 | 3 | 0 | 4 | 8 | 3 | 5 | 0 | 4 |
 | local2 | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
@@ -18295,6 +18316,8 @@ First counts a correct first request and argument. Grounded requires the necessa
 | loss12 | 0 | 0 | 0 | 14 | 28 | 24 | 23 | 9 |
 | reverse12 | 0 | 0 | 0 | 10 | 28 | 24 | 23 | 7 |
 | random12 | 0 | 0 | 0 | 14 | 28 | 24 | 24 | 9 |
+| plus13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| plus17 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 1 |
 
 Time sums inference calls for the entire panel and excludes model loading. Query counts and reply lengths can differ. Buffers are server allocations in MiB and exclude host memory. These timings do not measure single-query latency.
 
@@ -18329,11 +18352,61 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | direct | loss12 | 14.93 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 | direct | reverse12 | 16.14 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 | direct | random12 | 14.35 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | plus13 | 8.65 | 1,597.97 | 1,656.00 | 52.92 | 3,306.89 |
+| direct | plus17 | 11.26 | 1,597.19 | 1,656.00 | 52.92 | 3,306.11 |
 | fresh | Intact | 192.16 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
 | fresh | low2 | 178.47 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| fresh | low4 | 169.31 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 | fresh | local2 | 171.67 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | chain2 | 176.34 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | cross010 | 186.35 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+
+### What did each additional cut cost before repair?
+
+The [crossed depth test](ACTIVATIONS.md#which-of-the-additional-cuts-damaged-reasoning) bypasses the listed original blocks without correction. Cost measures next-token distribution change on 22 selection and 22 check prompts. Lower is closer to the intact student. Agreement counts top tokens predicted by the bypass and reproduced by the physical file. The maximum difference compares the two divergences from the intact student. Prefill shows the median of three runs per prompt, then the median across prompts in milliseconds. Full decisions appear in the depth comparison above.
+
+| File | Removed | Bytes | Select | Check | Agree /44 | Max difference | Prefill ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+| intact | None | 1,858,489,248 | 0.0000 | 0.0000 | 44 | 0 | 30.50 |
+| low2 | 8, 19 | 1,741,542,976 | 0.2459 | 0.2222 | 44 | 0 | 28.55 |
+| plus13 | 8, 13, 19 | 1,683,475,328 | 0.5528 | 0.5033 | 44 | 0 | 27.56 |
+| plus17 | 8, 17, 19 | 1,682,664,320 | 0.5011 | 0.4560 | 44 | 0 | 27.08 |
+| low4 | 8, 13, 17, 19 | 1,624,596,672 | 0.6848 | 0.6506 | 44 | 0 | 25.84 |
+
+### Which successes changed with each additional cut or repair?
+
+Low2 already removes blocks 8 and 19. Plus13 and Plus17 each add one removal, and Low4 adds both. Local4, Chain4 and Cross010 repair that same four-cut file. Open and Span compare the two ranking methods at the same size. Gains and losses use the first named file as the baseline. Kept and missed refer to the teacher’s successes. Teacher gains and losses count changes restricted to those successes. A pair requires both answers.
+
+| From | To | Skill | Before | After | Gained | Lost | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| low2 | plus13 | All searches | 7 | 0 | 0 | 7 | 0 | 47 | 0 | 4 |
+| low2 | plus13 | All readings | 30 | 2 | 0 | 28 | 2 | 31 | 0 | 26 |
+| low2 | plus17 | All searches | 7 | 0 | 0 | 7 | 0 | 47 | 0 | 4 |
+| low2 | plus17 | All readings | 30 | 1 | 1 | 30 | 1 | 32 | 1 | 28 |
+| plus13 | low4 | All searches | 0 | 0 | 0 | 0 | 0 | 47 | 0 | 0 |
+| plus13 | low4 | All readings | 2 | 0 | 0 | 2 | 0 | 33 | 0 | 2 |
+| plus17 | low4 | All searches | 0 | 0 | 0 | 0 | 0 | 47 | 0 | 0 |
+| plus17 | low4 | All readings | 1 | 0 | 0 | 1 | 0 | 33 | 0 | 1 |
+| low4 | local4 | All searches | 0 | 14 | 14 | 0 | 8 | 39 | 8 | 0 |
+| low4 | local4 | All readings | 0 | 19 | 19 | 0 | 18 | 15 | 18 | 0 |
+| low4 | chain4 | All searches | 0 | 4 | 4 | 0 | 3 | 44 | 3 | 0 |
+| low4 | chain4 | All readings | 0 | 27 | 27 | 0 | 24 | 9 | 24 | 0 |
+| low4 | cross010 | All searches | 0 | 25 | 25 | 0 | 11 | 36 | 11 | 0 |
+| low4 | cross010 | All readings | 0 | 11 | 11 | 0 | 11 | 22 | 11 | 0 |
+| low4 | cross010 | All pairs | 0 | 2 | 2 | 0 | 2 | 46 | 2 | 0 |
+| low4 | cross010 | games | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
+
+The first action on each of 192 searches and 48 supplied readings is classified separately. A request counts even if it names the wrong source.
+
+| File | At limit | Invalid | Database | Web | Direct answer |
+|---|---:|---:|---:|---:|---:|
+| low2 | 0 | 4 | 0 | 27 | 209 |
+| plus13 | 0 | 123 | 0 | 0 | 117 |
+| plus17 | 0 | 171 | 0 | 65 | 4 |
+| low4 | 1 | 239 | 0 | 0 | 0 |
+| local4 | 0 | 0 | 0 | 185 | 55 |
+| chain4 | 0 | 0 | 0 | 25 | 215 |
+| cross010 | 0 | 0 | 0 | 220 | 20 |
 
 ### Can we isolate which deletion stopped the search?
 
@@ -19942,6 +20015,15 @@ The intact reference here repeats the unedited student with the loader used for 
 | intact-plain | rule | 8 | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
 | intact-plain | games | 12 | 9 | 0 | 2 | 12 | 9 | 3 | 2 |
 | intact-plain | All pairs | 56 | 33 | 3 | 2 | 48 | 31 | 17 | 2 |
+| guard-match | balance | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 |
+| guard-match | order | 8 | 7 | 0 | 0 | 8 | 7 | 1 | 0 |
+| guard-match | grid | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 |
+| guard-match | evidence | 8 | 6 | 1 | 1 | 8 | 6 | 2 | 1 |
+| guard-match | logic | 8 | 0 | 0 | 0 | 8 | 0 | 8 | 0 |
+| guard-match | riddle | 8 | 1 | 1 | 1 | 8 | 1 | 7 | 1 |
+| guard-match | rule | 8 | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
+| guard-match | games | 12 | 10 | 1 | 2 | 12 | 10 | 2 | 2 |
+| guard-match | All pairs | 56 | 32 | 2 | 2 | 48 | 30 | 18 | 2 |
 
 | File | Inference seconds | Allocated MiB |
 |---|---:|---:|
@@ -19949,6 +20031,7 @@ The intact reference here repeats the unedited student with the loader used for 
 | late-write4 | 175.10 | 3,178.76 |
 | intact | 193.37 | 3,689.79 |
 | intact-plain | 185.67 | 3,689.81 |
+| guard-match | 180.73 | 3,689.81 |
 
 ### Which stage of generation changed the decision?
 

@@ -13,6 +13,7 @@ import rule_card_shift
 import rule_joint_replay as replay
 import rule_joint_trial as trial
 import rule_joint_year as year
+import rule_span_report
 from followups import row
 
 fit = trial.fit
@@ -283,8 +284,13 @@ def report():
             files.update(trial.bands.checked())
         if trial.factor.DONE.exists():
             files.update(trial.factor.checked())
+        if trial.span.DONE.exists():
+            files.update(trial.span.checked())
         lines.extend(behavior(files))
         lines.extend(trial.factor.report())
+        lines.extend(rule_span_report.selection())
+        if trial.factor.TEST.exists():
+            lines.extend(rule_span_report.comparisons(files))
         lines.extend(isolated(files))
         lines.extend(components(files))
         lines.extend(year.report())

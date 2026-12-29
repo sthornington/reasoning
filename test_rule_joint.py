@@ -196,7 +196,12 @@ class JointTests(TestCase):
             self.assertIn(trial.marker(arm, "direct"), v.requires)
             self.assertEqual(v.command[-2:], ("rule_joint_year.py", arm))
             self.assertIn(y.other.season.marker("teacher"), v.requires)
-        self.assertEqual(len(set(y.ARMS)), 32)
+        self.assertEqual(len(set(y.ARMS)), len(y.ARMS))
+        self.assertEqual(len(set(y.ARMS[:32])), 32)
+        self.assertEqual(
+            set(y.ARMS[32:]),
+            {"plus13", "plus17", "open2", "span2", "open4", "span4", "open8", "span8"},
+        )
 
     def test_projection_switches(self):
         x = trial.crossed

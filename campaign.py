@@ -404,6 +404,7 @@ def order_followups(early_layouts, trimmed):
     import rule_signed
     import rule_sites
     import rule_sixth
+    import rule_span
     import rule_split
     import rule_stage
     import rule_stream
@@ -1942,13 +1943,26 @@ def order_followups(early_layouts, trimmed):
                                                                     yield rule_joint_trial.factor.test_job()
                                                                     for option in rule_joint_trial.factor.ARMS:
                                                                         yield rule_joint_trial.job(option,"direct")
+                                                                    yield rule_span.inputs.job()
+                                                                    yield rule_joint_trial.job("low4", "fresh")
+                                                                    yield rule_span.scan_job()
+                                                                    yield rule_joint_trial.span.job()
+                                                                    yield rule_joint_trial.span.job(test=True)
+                                                                    for span_layout in rule_span.ARMS:
+                                                                        yield rule_joint_trial.job(span_layout,"direct")
+                                                                    for option in rule_joint_trial.factor.ARMS:
+                                                                        yield rule_joint_trial.job(option,"fresh")
+                                                                    for option in rule_joint_trial.factor.ARMS:
+                                                                        yield rule_joint_year.job(option)
+                                                                    for span_depth in (4,2,8):
+                                                                        for span_method in rule_span.METHODS:
+                                                                            yield rule_joint_trial.job(span_method+str(span_depth),"fresh")
+                                                                        for span_method in rule_span.METHODS:
+                                                                            yield rule_joint_year.job(span_method+str(span_depth))
                                                                     for evidence_panel in rule_card_live.PANELS:
                                                                         for edit_key in rule_card_live.FOLLOW:
                                                                             yield rule_card_live.job(edit_key,evidence_panel)
-                                                                    yield rule_joint_trial.job("low4", "fresh")
                                                                     yield rule_card_fresh.job("intact-match")
-                                                                    for option in rule_joint_trial.factor.ARMS:
-                                                                        yield rule_joint_trial.job(option,"fresh")
                                                                     yield rule_joint_trial.job("local4","fresh")
                                                                     yield rule_joint_trial.job("chain4","fresh")
                                                                     for follow_regression in (*rule_card_fresh.FOLLOW,"guard-plain"):
