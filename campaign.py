@@ -216,6 +216,7 @@ def order_followups(early_layouts, trimmed):
     import channel_drift
     import channel_feedback
     import channel_joint
+    import channel_phase
     import channel_policy
     import channel_source
     import channel_transfer
@@ -1554,12 +1555,19 @@ def order_followups(early_layouts, trimmed):
                                                     yield from capacity_live.jobs(
                                                         "fresh", channel_transfer.ALIGNED
                                                     )
+                                                    yield channel_phase.job()
+                                                    yield from capacity_live.jobs(
+                                                        "direct", capacity_mix.PHASE
+                                                    )
                                                     # Compare the same two students at
                                                     # both budgets before further edits.
                                                     for name in rule_stage.FILES:
                                                         yield rule_rewrite.job(name, 768)
                                                     yield rule_stage.job("structure")
                                                     yield rule_stage.job("rewrite")
+                                                    yield from capacity_live.jobs(
+                                                        "fresh", capacity_mix.PHASE
+                                                    )
                                                     for student in rule_rank.STUDENTS.values():
                                                         yield rule_rank.job(student)
                                                     yield channel_decision.job()
@@ -1646,6 +1654,7 @@ def order_followups(early_layouts, trimmed):
                                                         *capacity_mix.DECISION,
                                                         *capacity_mix.AMPLITUDE,
                                                         *capacity_mix.TRANSFER,
+                                                        *capacity_mix.PHASE,
                                                     ),
                                                 )
                                             # Test the complete edit history against the

@@ -16,6 +16,7 @@ import channel_decision as decision
 import channel_drift
 import channel_feedback as feedback
 import channel_joint as joint
+import channel_phase
 import channel_rounding
 import channel_source as source_input
 import channel_transfer as remap
@@ -41,6 +42,15 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    **{
+        channel_phase.key(layout, "paired"): (
+            remap.key(layout, "aligned"),
+            channel_phase.key(layout, "reverse"),
+            channel_phase.key(layout, "random"),
+            source,
+        )
+        for layout, source in remap.TARGETS.items()
+    },
     **{
         remap.key(layout, "aligned"): (
             source,
@@ -1455,6 +1465,7 @@ def reasoning():
                 amplitude.PAIRED,
                 *m.COVERAGE,
                 *remap.ALIGNED,
+                *(channel_phase.key(layout, "paired") for layout in remap.TARGETS),
                 routes.TARGET,
             ):
                 if k in ("teacher", leader) or leader not in results:
@@ -1473,6 +1484,10 @@ def reasoning():
                         amplitude.PAIRED,
                         *m.COVERAGE,
                         *remap.ALIGNED,
+                        *(
+                            channel_phase.key(layout, "paired")
+                            for layout in remap.TARGETS
+                        ),
                         routes.TARGET,
                     )
                     and k not in CONTROLS[leader]
@@ -1701,6 +1716,7 @@ def tools():
                     *m.DECISION,
                     *m.AMPLITUDE,
                     *m.TRANSFER,
+                    *m.PHASE,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1775,6 +1791,7 @@ def tools():
                     *m.DECISION,
                     *m.AMPLITUDE,
                     *m.TRANSFER,
+                    *m.PHASE,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1885,6 +1902,7 @@ def report():
         + channel_rounding.report()
         + channel_drift.report()
         + remap.report()
+        + channel_phase.report()
         + replies()
         + levels()
         + prefixes()

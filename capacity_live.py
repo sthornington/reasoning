@@ -57,6 +57,10 @@ def config(k, task):
         import channel_transfer
 
         info = channel_transfer.checked()["files"][k]
+    elif k in m.PHASE:
+        import channel_phase
+
+        info = channel_phase.checked()["files"][k]
     elif k in m.FEEDBACK:
         import channel_feedback
 
@@ -283,6 +287,10 @@ def jobs(task, files=m.FILES):
             import channel_transfer
 
             source = channel_transfer.DONE
+        if k in m.PHASE:
+            import channel_phase
+
+            source = channel_phase.DONE
         if k in m.FEEDBACK:
             import channel_feedback
 

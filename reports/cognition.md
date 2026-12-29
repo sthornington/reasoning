@@ -16827,6 +16827,25 @@ The [audit](ACTIVATIONS.md#how-much-distortion-enters-when-a-gain-is-stored) bou
 | Paired channel gains | 126,464 | 0.000745 | 0.11778% to 0.11853% | 0.26226% to 0.26267% |
 | Rotated channel gains | 126,464 | 0.000808 | 0.11789% to 0.11864% | 0.26225% to 0.26266% |
 
+### Where does the response start to diverge?
+
+The [stage replay](ACTIVATIONS.md#where-do-the-scaled-activations-and-stored-weights-diverge) moves the gain from the down input to the up output, then into the BF16 matrix and finally into the packed GGUF. Full difference compares the first and last stages. Each value divides disagreement on 32 premise changes by the intact change at that depth. Final includes normalization. Stage differences can cancel or compound.
+
+| File | Operation | 0 | 4 | 7 | 12 | 17 | 21 | 25 | Final |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ordinary channel gains | Across gate | 0.74502 | 1.04855 | 1.12897 | 1.00969 | 0.92169 | 0.77162 | 0.85882 | 0.83912 |
+| Ordinary channel gains | Across multiplication | 0.78507 | 1.05557 | 1.13286 | 0.99812 | 0.89642 | 0.75657 | 0.85398 | 0.83027 |
+| Ordinary channel gains | Stored scales | 0.72021 | 1.03144 | 1.11570 | 1.01018 | 0.90281 | 0.76060 | 0.84989 | 0.83210 |
+| Ordinary channel gains | Full difference | 0.87133 | 1.05191 | 1.13295 | 1.02393 | 0.91963 | 0.76556 | 0.85559 | 0.83892 |
+| Paired channel gains | Across gate | 0.73310 | 0.99735 | 1.12400 | 1.01802 | 0.89572 | 0.74432 | 0.84756 | 0.82611 |
+| Paired channel gains | Across multiplication | 0.87775 | 1.02177 | 1.13111 | 1.00340 | 0.89308 | 0.74483 | 0.83846 | 0.82037 |
+| Paired channel gains | Stored scales | 0.83900 | 1.00101 | 1.11570 | 0.98579 | 0.88230 | 0.74336 | 0.83301 | 0.81658 |
+| Paired channel gains | Full difference | 0.82524 | 1.01323 | 1.11965 | 0.99834 | 0.88294 | 0.75079 | 0.84599 | 0.82508 |
+| Rotated channel gains | Across gate | 0.78864 | 1.04534 | 1.12597 | 1.01776 | 0.91445 | 0.77095 | 0.84777 | 0.84301 |
+| Rotated channel gains | Across multiplication | 0.80073 | 1.02663 | 1.12004 | 1.00152 | 0.89842 | 0.76256 | 0.84212 | 0.83486 |
+| Rotated channel gains | Stored scales | 0.77344 | 1.02597 | 1.13556 | 1.00831 | 0.90696 | 0.75905 | 0.83395 | 0.82592 |
+| Rotated channel gains | Full difference | 0.88137 | 1.05888 | 1.16015 | 1.02221 | 0.91125 | 0.75915 | 0.83756 | 0.82928 |
+
 ### Can the same search edits move to different channel selections?
 
 The [transfer](ACTIVATIONS.md#can-a-search-edit-follow-a-channel-after-repacking) uses the common 2.39B donor and two 2.39B recipients. Shared counts nonzero donor changes whose channel survives. Kept also requires both signs to fit the new quantizer. Of those, Moved counts different column indices and Reversed counts changes whose physical sign would flip with the literal code. Cosines compare actual decoded changes with the donor in the shared, editable coordinates. The final normalization is identical for all interventions and excluded from these cosines.
@@ -17382,6 +17401,9 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Fresh | Propagated positions 2.39B | 9 | 8 | 40 | 1 | 1 | 61,512 | 192.8 | 3,251.2 |
 | Fresh | Ordinary channel gains | 9 | 8 | 40 | 0 | 0 | 66,447 | 186.8 | 3,251.2 |
 | Fresh | Paired channel gains | 11 | 10 | 38 | 0 | 0 | 68,410 | 181.9 | 3,251.2 |
+| Fresh | Rotated channel gains | 11 | 10 | 38 | 0 | 0 | 66,096 | 186.5 | 3,251.2 |
+| Fresh | Joint, physical signs | 8 | 8 | 40 | 0 | 0 | 70,196 | 167.0 | 3,251.2 |
+| Fresh | Intact decisions, physical signs | 5 | 5 | 43 | 1 | 1 | 77,138 | 167.7 | 3,251.2 |
 | Fresh | Uniform individual | 5 | 5 | 43 | 1 | 1 | 61,165 | 203.4 | 3,251.2 |
 | Fresh | Uniform joint | 13 | 12 | 36 | 1 | 1 | 71,124 | 171.4 | 3,251.2 |
 | Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
@@ -17408,6 +17430,8 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Paired 2.39B | Intact 3.22B | 30 | 9 | 9 | 0 | 21 | -21 | -26 to -16 |
 | Fresh | Decision 2.39B | Intact 3.22B | 30 | 7 | 7 | 0 | 23 | -23 | -28 to -18 |
 | Fresh | Paired channel gains | Intact 3.22B | 30 | 10 | 9 | 1 | 21 | -20 | -24 to -15 |
+| Fresh | Joint, physical signs | Intact 3.22B | 30 | 8 | 8 | 0 | 22 | -22 | -26 to -18 |
+| Fresh | Intact decisions, physical signs | Intact 3.22B | 30 | 5 | 5 | 0 | 25 | -25 | -29 to -21 |
 | Fresh | Uniform individual | Unfitted 2.69B | 21 | 5 | 4 | 1 | 17 | -16 | -21 to -10 |
 | Fresh | Uniform joint | Unfitted 2.69B | 21 | 12 | 11 | 1 | 10 | -9 | -14 to -4 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 21 | 21 | 15 | 6 | 6 | 0 | -6 to +6 |
@@ -17415,16 +17439,22 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Uniform joint | Local residual 2.39B | 3 | 12 | 2 | 10 | 1 | 9 | +5 to +13 |
 | Fresh | Uniform joint | Rotated residual 2.39B | 4 | 12 | 3 | 9 | 1 | 8 | +4 to +11 |
 | Fresh | Uniform joint | Intact decisions 2.39B | 4 | 12 | 3 | 9 | 1 | 8 | +4 to +12 |
+| Fresh | Intact decisions, physical signs | Intact decisions 2.39B | 4 | 5 | 2 | 3 | 2 | 1 | -3 to +5 |
 | Fresh | Uniform joint | Propagated positions 2.39B | 8 | 12 | 7 | 5 | 1 | 4 | +0 to +9 |
 | Fresh | Uniform joint | Ordinary channel gains | 8 | 12 | 7 | 5 | 1 | 4 | +0 to +8 |
 | Fresh | Paired channel gains | Ordinary channel gains | 8 | 10 | 7 | 3 | 1 | 2 | -1 to +6 |
 | Fresh | Uniform joint | Paired channel gains | 10 | 12 | 8 | 4 | 2 | 2 | -2 to +6 |
+| Fresh | Uniform joint | Rotated channel gains | 10 | 12 | 8 | 4 | 2 | 2 | -3 to +7 |
+| Fresh | Paired channel gains | Rotated channel gains | 10 | 10 | 7 | 3 | 3 | 0 | -4 to +4 |
+| Fresh | Uniform joint | Joint, physical signs | 8 | 12 | 8 | 4 | 0 | 4 | +1 to +8 |
+| Fresh | Uniform joint | Intact decisions, physical signs | 5 | 12 | 5 | 7 | 0 | 7 | +3 to +11 |
 | Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
 | Fresh | Paired 2.39B | Uniform individual | 5 | 9 | 4 | 5 | 1 | 4 | +0 to +8 |
 | Fresh | Decision 2.39B | Uniform individual | 5 | 7 | 3 | 4 | 2 | 2 | -2 to +6 |
 | Fresh | Paired 2.39B | Uniform joint | 12 | 9 | 6 | 3 | 6 | -3 | -8 to +2 |
 | Fresh | Decision 2.39B | Uniform joint | 12 | 7 | 4 | 3 | 8 | -5 | -11 to +0 |
 | Fresh | Paired channel gains | Uniform joint | 12 | 10 | 8 | 2 | 4 | -2 | -6 to +2 |
+| Fresh | Joint, physical signs | Uniform joint | 12 | 8 | 8 | 0 | 4 | -4 | -8 to -1 |
 | Fresh | Uniform joint | Uniform scrambled | 9 | 12 | 7 | 5 | 2 | 3 | -1 to +7 |
 | Fresh | Uniform joint | Joint 2.69B | 21 | 12 | 10 | 2 | 11 | -9 | -14 to -4 |
 | Fresh | Uniform joint | Scrambled 2.69B | 20 | 12 | 11 | 1 | 9 | -8 | -13 to -3 |
@@ -17443,6 +17473,10 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform individual | Intact 3.22B | 24 | 48 | 48 | 9 | 33 |
 | Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Joint, physical signs | Uniform joint | 4 | 8 | 8 | 4 | 3 |
+| Fresh | Joint, physical signs | Intact 3.22B | 22 | 44 | 44 | 11 | 36 |
+| Fresh | Intact decisions, physical signs | Intact decisions 2.39B | 2 | 4 | 4 | 2 | 4 |
+| Fresh | Intact decisions, physical signs | Intact 3.22B | 25 | 50 | 50 | 9 | 45 |
 | Fresh | Intact decisions 2.39B | Local residual 2.39B | 3 | 6 | 6 | 1 | 3 |
 | Fresh | Intact decisions 2.39B | Uniform joint | 9 | 18 | 18 | 4 | 8 |
 | Fresh | Intact decisions 2.39B | Uniform individual | 2 | 4 | 4 | 1 | 0 |
@@ -17450,10 +17484,13 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Fresh | Propagated positions 2.39B | Uniform joint | 5 | 10 | 10 | 3 | 3 |
 | Fresh | Propagated positions 2.39B | Uniform individual | 2 | 4 | 4 | 2 | 2 |
 | Fresh | Paired channel gains | Ordinary channel gains | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Paired channel gains | Rotated channel gains | 3 | 6 | 6 | 2 | 4 |
 | Fresh | Paired channel gains | Uniform joint | 4 | 8 | 8 | 2 | 6 |
 | Fresh | Paired channel gains | Intact 3.22B | 21 | 42 | 42 | 9 | 35 |
 | Fresh | Ordinary channel gains | Uniform joint | 5 | 10 | 10 | 4 | 4 |
 | Fresh | Ordinary channel gains | Intact 3.22B | 22 | 44 | 44 | 13 | 32 |
+| Fresh | Rotated channel gains | Uniform joint | 4 | 8 | 8 | 4 | 3 |
+| Fresh | Rotated channel gains | Intact 3.22B | 20 | 40 | 40 | 11 | 28 |
 | Fresh | Matched residual 2.39B | Local residual 2.39B | 1 | 2 | 2 | 0 | 2 |
 | Fresh | Matched residual 2.39B | Rotated residual 2.39B | 3 | 6 | 6 | 1 | 6 |
 | Fresh | Matched residual 2.39B | Uniform joint | 10 | 20 | 20 | 3 | 18 |
@@ -17488,6 +17525,10 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform individual | Intact 3.22B | 12 | 0 | 0 | 10 | 2 |
 | Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
+| Fresh | Joint, physical signs | Uniform joint | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Joint, physical signs | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
+| Fresh | Intact decisions, physical signs | Intact decisions 2.39B | 12 | 0 | 1 | 0 | 11 |
+| Fresh | Intact decisions, physical signs | Intact 3.22B | 12 | 1 | 0 | 10 | 1 |
 | Fresh | Intact decisions 2.39B | Local residual 2.39B | 12 | 0 | 0 | 0 | 12 |
 | Fresh | Intact decisions 2.39B | Uniform joint | 12 | 0 | 0 | 1 | 11 |
 | Fresh | Intact decisions 2.39B | Uniform individual | 12 | 0 | 0 | 1 | 11 |
@@ -17495,10 +17536,13 @@ For games the last four columns partition the teacher's wins into those shared b
 | Fresh | Propagated positions 2.39B | Uniform joint | 12 | 0 | 1 | 1 | 10 |
 | Fresh | Propagated positions 2.39B | Uniform individual | 12 | 0 | 1 | 1 | 10 |
 | Fresh | Paired channel gains | Ordinary channel gains | 12 | 0 | 0 | 0 | 12 |
+| Fresh | Paired channel gains | Rotated channel gains | 12 | 0 | 0 | 0 | 12 |
 | Fresh | Paired channel gains | Uniform joint | 12 | 0 | 0 | 1 | 11 |
 | Fresh | Paired channel gains | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
 | Fresh | Ordinary channel gains | Uniform joint | 12 | 0 | 0 | 1 | 11 |
 | Fresh | Ordinary channel gains | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
+| Fresh | Rotated channel gains | Uniform joint | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Rotated channel gains | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
 | Fresh | Matched residual 2.39B | Local residual 2.39B | 12 | 0 | 0 | 0 | 12 |
 | Fresh | Matched residual 2.39B | Rotated residual 2.39B | 12 | 0 | 0 | 1 | 11 |
 | Fresh | Matched residual 2.39B | Uniform joint | 12 | 0 | 0 | 1 | 11 |
@@ -17567,6 +17611,12 @@ From No first to Wins, each game counts once. No second means the model complete
 | Fresh | Ordinary channel gains | 2 | 6 | 3 | 2 | 0 | 0 | 4 | 0 | 0 | 0 | 2 | 0 |
 | Fresh | Paired channel gains | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 |
 | Fresh | Paired channel gains | 2 | 6 | 5 | 1 | 0 | 0 | 1 | 0 | 0 | 3 | 2 | 0 |
+| Fresh | Rotated channel gains | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 2 | 0 |
+| Fresh | Rotated channel gains | 2 | 6 | 3 | 2 | 1 | 0 | 3 | 0 | 0 | 2 | 1 | 0 |
+| Fresh | Joint, physical signs | 1 | 6 | 5 | 1 | 0 | 0 | 1 | 0 | 0 | 4 | 1 | 0 |
+| Fresh | Joint, physical signs | 2 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 |
+| Fresh | Intact decisions, physical signs | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 2 | 1 |
+| Fresh | Intact decisions, physical signs | 2 | 6 | 3 | 1 | 1 | 0 | 1 | 0 | 0 | 5 | 0 | 0 |
 | Fresh | Uniform individual | 1 | 6 | 4 | 3 | 1 | 0 | 3 | 0 | 0 | 1 | 1 | 1 |
 | Fresh | Uniform individual | 2 | 6 | 3 | 2 | 1 | 0 | 3 | 0 | 0 | 1 | 2 | 0 |
 | Fresh | Uniform joint | 1 | 6 | 3 | 3 | 2 | 0 | 4 | 0 | 0 | 1 | 0 | 1 |
@@ -17609,6 +17659,9 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Propagated positions 2.39B | 16 | 0 | 14 | 6.00 | 10 | 9 | 12 | 8 | 3 | 1 | 1 | 4 |
 | Fresh | Ordinary channel gains | 16 | 0 | 12 | 6.00 | 10 | 7 | 12 | 5 | 1 | 0 | 0 | 0 |
 | Fresh | Paired channel gains | 16 | 1 | 12 | 6.00 | 10 | 8 | 12 | 6 | 2 | 1 | 0 | 0 |
+| Fresh | Rotated channel gains | 16 | 0 | 14 | 6.00 | 10 | 9 | 12 | 5 | 2 | 1 | 0 | 0 |
+| Fresh | Joint, physical signs | 16 | 1 | 11 | 6.00 | 10 | 7 | 12 | 3 | 2 | 1 | 0 | 0 |
+| Fresh | Intact decisions, physical signs | 16 | 1 | 12 | 6.00 | 10 | 7 | 12 | 4 | 4 | 1 | 1 | 0 |
 | Fresh | Uniform individual | 16 | 0 | 14 | 6.00 | 10 | 10 | 12 | 5 | 3 | 1 | 1 | 0 |
 | Fresh | Uniform joint | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 2 | 0 | 1 | 0 | 0 |
 | Fresh | Uniform scrambled | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 0 | 1 | 0 | 0 | 0 |
@@ -17741,6 +17794,27 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Paired channel gains | logic | 8 | 0 | 8 |
 | Fresh | Paired channel gains | riddle | 8 | 0 | 8 |
 | Fresh | Paired channel gains | rule | 1 | 0 | 1 |
+| Fresh | Rotated channel gains | balance | 7 | 2 | 5 |
+| Fresh | Rotated channel gains | order | 8 | 0 | 8 |
+| Fresh | Rotated channel gains | grid | 8 | 7 | 1 |
+| Fresh | Rotated channel gains | evidence | 8 | 0 | 8 |
+| Fresh | Rotated channel gains | logic | 8 | 0 | 8 |
+| Fresh | Rotated channel gains | riddle | 8 | 0 | 8 |
+| Fresh | Rotated channel gains | rule | 1 | 1 | 0 |
+| Fresh | Joint, physical signs | balance | 7 | 0 | 7 |
+| Fresh | Joint, physical signs | order | 8 | 0 | 8 |
+| Fresh | Joint, physical signs | grid | 8 | 7 | 1 |
+| Fresh | Joint, physical signs | evidence | 8 | 0 | 8 |
+| Fresh | Joint, physical signs | logic | 8 | 0 | 8 |
+| Fresh | Joint, physical signs | riddle | 8 | 0 | 8 |
+| Fresh | Joint, physical signs | rule | 1 | 1 | 0 |
+| Fresh | Intact decisions, physical signs | balance | 7 | 0 | 7 |
+| Fresh | Intact decisions, physical signs | order | 8 | 0 | 8 |
+| Fresh | Intact decisions, physical signs | grid | 8 | 5 | 3 |
+| Fresh | Intact decisions, physical signs | evidence | 8 | 0 | 8 |
+| Fresh | Intact decisions, physical signs | logic | 8 | 0 | 8 |
+| Fresh | Intact decisions, physical signs | riddle | 8 | 0 | 8 |
+| Fresh | Intact decisions, physical signs | rule | 1 | 0 | 1 |
 | Fresh | Uniform individual | balance | 7 | 0 | 7 |
 | Fresh | Uniform individual | order | 8 | 0 | 8 |
 | Fresh | Uniform individual | grid | 8 | 4 | 4 |

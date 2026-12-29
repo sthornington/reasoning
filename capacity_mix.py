@@ -88,6 +88,15 @@ TRANSFER = {
         ("norm", "norm only"),
     )
 }
+PHASE = {
+    f"phase-{layout}-{method}": f"{title}, {label}"
+    for layout, title in (("joint", "Joint"), ("fixed", "Intact decisions"))
+    for method, label in (
+        ("paired", "selective undo"),
+        ("reverse", "reversed targets"),
+        ("random", "random undo"),
+    )
+}
 FEEDBACK = {
     "feedback-match": "Matched residual 2.39B",
     "feedback-local": "Local residual 2.39B",
@@ -127,6 +136,7 @@ ALL = {
     **DECISION,
     **AMPLITUDE,
     **TRANSFER,
+    **PHASE,
     **ROUTES,
     **FILES,
     **RAW,

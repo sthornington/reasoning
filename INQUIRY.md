@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-We transferred a search skill between two different selections of weights in a 2.39B model. On two recipients, correcting the signs of the transferred edits raised short searches from zero to 11 and 25 out of 192. Copying the stored integers gave 5 and 4. One recipient lost seven reading successes on balance.
+We can transfer part of a search skill between two 2.39B versions of the same student. Neither version conserved intelligence. The stronger reasoning model went from zero to 11 successful searches out of 192, but kept only 8 of the teacher’s 48 solved reasoning pairs, down from 12. The other gained 25 searches and lost seven reading successes on balance.
 
-The [transfer experiment](INQUIRY.md#can-we-move-a-search-skill-to-the-better-reasoning-file) tested related models on the same two catalogs. We still need to check reasoning, games and longer searches. The 120B teacher solved 188 of the 192 searches with deliberation.
+The [transfer experiment](INQUIRY.md#can-we-move-a-search-skill-to-the-better-reasoning-file) used 24 tokens per search turn and 768 per reasoning question or game turn. The 120B teacher completed 47 searches at the short limit and 188 with deliberation. Longer searches for the two transfers are pending. The [next experiment](ACTIVATIONS.md#when-should-the-model-stop-searching) tests whether we can keep the useful requests and stop when the evidence is complete.
 
 The [four-file comparison](INQUIRY.md#does-the-best-internal-score-identify-the-best-cut) shows why we cannot choose weights by their activation error alone. A [follow-up at the same sample count](ACTIVATIONS.md#does-it-matter-where-we-sample-the-same-200-positions) separates position from coverage.
 
@@ -462,9 +462,17 @@ The [location test](ACTIVATIONS.md#does-it-matter-where-we-sample-the-same-200-p
 
 The [measurement by layer](reports/cognition.md#can-we-restore-a-channels-contribution-at-the-same-size) uses the same matched changes for all fits. The percentages compare squared local error to the untreated cut. On 32 separate premise pairs the matched fit had lower final response error on only seven pairs against the ordinary fit and ten against the mismatched fit. The matched fit increased overall error by 2.58% and 1.40% respectively. Each file answered immediately on all 240 short tool and reading requests.
 
-In [longer runs](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games), the ordinary fit retained eight of 48 teacher pairs, including seven coordinates. Against the untreated cut, it gained one and lost five. The matched fit retained ten, eight coordinates and two supplied-evidence pairs. It gained two and lost four relative to the untreated cut, for a net change of −2 with a descriptive 95% interval from −6 to +2. Both fits lost the only game the untreated cut had won.
+In [longer runs](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games), the ordinary fit retained eight of 48 teacher pairs, including seven coordinates. Against the untreated cut, it gained one and lost five. The matched fit retained ten, eight coordinates and two supplied-evidence pairs. It gained two and lost four relative to the untreated cut, for a net change of −2 with a descriptive 95% interval from −6 to +2. The mismatched control also kept ten, including seven coordinates, two arithmetic pairs and one rule. It gained two and lost four, with an interval from −7 to +3. All three fits lost the only game the untreated cut had won. Matching the premise changes showed no overall advantage over mismatching them.
 
-**Did the file accurately represent the intended edit?** The [audit of all 126,464 up rows per file](reports/cognition.md#how-closely-did-the-packed-rows-follow-a-common-multiplier) bounds relative error at about 0.12% on decoded weights and 0.26% in the BF16 activation experiment. For the matched fit, disagreement between the activation intervention and the reloaded file reached 0.8251 times the intact model’s response to changed premises. These quantities measure different things. A [layer replay](ACTIVATIONS.md#where-do-the-scaled-activations-and-stored-weights-diverge) tests the separate effects of moving the multiplier and storing it.
+**Did the file accurately represent the intended edit?** The [audit of all 126,464 up rows per file](reports/cognition.md#how-closely-did-the-packed-rows-follow-a-common-multiplier) bounds relative error at about 0.12% on decoded weights and 0.26% in the BF16 activation experiment. For the matched fit, disagreement between the activation intervention and the reloaded file reached 0.8251 times the intact model’s response to changed premises. These quantities measure different things. We predicted that storing the gains in packed weights would introduce more disagreement at the output than moving the multiplier across the gate. The [layer replay](reports/cognition.md#where-does-the-response-start-to-diverge) contradicted that prediction for every fit.
+
+| Fit | Move across gate | Fold into BF16 weights | Store scales in GGUF | Entire change |
+|---|---:|---:|---:|---:|
+| Ordinary | 0.8391 | 0.8303 | 0.8321 | 0.8389 |
+| Matched | 0.8261 | 0.8204 | 0.8166 | 0.8251 |
+| Mismatched | 0.8430 | 0.8349 | 0.8259 | 0.8293 |
+
+Each entry divides the disagreement between two implementations by the size of the intact response to changed premises. The first three columns compare consecutive implementations. Their effects can cancel. Even the change in multiplication order, which needs no file conversion, produced a substantial difference. We cannot use a precise match in the stored coefficients to infer that the deployment will reproduce the activation experiment.
 
 ### Can we move a search skill to the better reasoning file?
 
@@ -492,6 +500,17 @@ The stored three-bit integer is multiplied by a signed step. Repacking changes b
 The corrected edit kept six more of the deliberating teacher’s searches than literal copying in Joint and 21 more in Intact decisions. Exploratory 95% intervals grouped by the twelve target months were −1 to +15 and +14 to +28. Both recipients share ancestry and questions. Reading fell by four and eleven relative to literal copying. Only one and two of the teacher’s 93 successful pairs survived both comparison directions.
 
 **Where did the 107 correct starts go?** On Intact decisions, 21 repeated the first request when a different second lookup was necessary. Five missed that second lookup in another way. Of the 81 that obtained all required evidence in order, 34 requested more, 21 gave a wrong decision or supporting detail, one gave an invalid or incomplete response and 25 finished correctly. On the 48 reading controls, the same file made nine unnecessary initial requests. This is a reason to measure starting, continuing and stopping separately in the next intervention.
+
+**What did the searches cost in reasoning?** At 768 tokens, the teacher solved both versions of 48 of 56 fresh problems and won 12 games. The original 3.22B student retained 30 of those pairs and 11 games. All four files below share the same 1.41 GB budget. Each row tracks the same teacher successes. The intervals are exploratory paired 95% intervals within skills.
+
+| Version | Pairs before | Pairs after | Gained | Lost | Net change and interval | Games before | Games after |
+|---|---:|---:|---:|---:|---|---:|---:|
+| Joint | 12 | 8 | 0 | 4 | −4 (−8 to −1) | 1 | 0 |
+| Intact decisions | 4 | 5 | 3 | 2 | +1 (−3 to +5) | 0 | 1 |
+
+Joint lost both arithmetic pairs, one coordinate pair and its only supplied-evidence pair. It kept seven coordinate pairs and one rule. Intact decisions lost its arithmetic and supplied-evidence successes. All five remaining pairs were coordinates. Neither file kept a teacher success in logic, ordering or word riddles. The one-pair increase in Intact decisions is inconclusive.
+
+The unedited 3.22B file uses 1.86 GB and 3,689.8 MiB of server buffers. These 2.39B files save 24% on disk and use 3,251.2 MiB of buffers. Joint took 171.4 seconds before and 167.0 after the transfer for the batched evaluation. Intact decisions took 173.2 and 167.7 seconds. Run times include games, exclude loading and depend on the number of generated tokens. They do not establish a latency gain. The [next test](ACTIVATIONS.md#when-should-the-model-stop-searching) restores 5,757 changes in Joint and 5,734 in Intact decisions, comparing teacher guidance with reversed answers and random choices.
 
 ### Did optimizing channel interactions help at the same size?
 
