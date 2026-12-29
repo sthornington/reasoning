@@ -12,7 +12,7 @@ On a [separate draw of questions](INQUIRY.md#does-the-logic-gain-repeat-on-new-q
 
 The [smaller protected file](INQUIRY.md#did-protection-survive-the-physical-cut) now occupies 1.60 GB, down from 1.86 GB. Protection reduced the interference between the two repairs on supplied calculation prefixes. Independent answers and searches are still pending.
 
-A separate [four-block cut](INQUIRY.md#what-did-the-unrepaired-four-block-cut-cost) saved 12.6% of the original file but lost all twelve game wins on the new draw.
+The [earlier depth repairs](INQUIRY.md#did-better-completion-restore-thinking-after-removing-blocks) recovered the ability to finish replies while losing most of the reasoning. In a [new two-stage fit](INQUIRY.md#does-protection-work-on-rebuilt-calculations), the protected update changed 18 predictions on reserved calculations compared with 154 under shuffled protection. We supplied the preceding steps.
 
 The intact 3.22B student improved from 29 to 147 successful searches out of 192 after training on 120B teacher lessons. On a different evidence year, searches solved under both wordings rose from 24 to 89 out of 120. These gains use short offline actions. The update still lost some of the original student’s decisions.
 
@@ -7714,3 +7714,48 @@ With immediate actions, During gained 34 complete search pairs and lost seven re
 Sequence4 removes four entire transformer blocks from the original student. The resulting file contains 2,807,700,480 stored parameters and occupies 1,624,596,672 bytes. On the [new draw](reports/cognition.md#do-the-repairs-preserve-reasoning-on-unseen-instances), server buffers fell from 3,690 to 3,179 MiB. Total inference time fell from 181 to 165.5 seconds, with 5,816 fewer tokens generated. These are measurements on the local GB10.
 
 The original student solved 23 of 48 unaided pairs, four of eight supplied-evidence pairs and all twelve games. The cut solved seven unaided pairs, no supplied-evidence pairs and no games. Its seven successes were five grids, one ordering problem and one rule problem. All seven were also solved by the teacher. This is the baseline for testing repairs after removing blocks. The 1.60 GB file in the width experiment keeps every block and removes channels inside them.
+
+### Did better completion restore thinking after removing blocks?
+
+**The repairs taught the smaller files to finish, but most answers were wrong.** The eight-block cut occupies 1,392,326,112 bytes before repair, a 25.08% saving. On the new draw it answered zero of 112 questions correctly. It ran out of tokens on 91 questions despite having 24 tokens reserved for a final answer. The repair distributed across sixteen surviving layers finished all 112 replies. It got 15 individual questions right and solved one pair.
+
+We compared three ways of placing the same 737,280 trainable parameters. Mapped uses four sites where a matched substitution of the intact model's activations improved token loss on calibration examples. Random uses four other sites. Spread uses sixteen evenly spaced sites at a lower rank. All six fits received the same lessons.
+
+| Blocks removed | Repair | Unfinished, first draw /112 | Unfinished, new draw /112 | Unaided pairs, first draw /48 | Unaided pairs, new draw /48 | Teacher pairs kept, new draw /41 | Games, new draw /12 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| None | Original | 0 | 0 | 26 | 23 | 21 | 12 |
+| Four | None | 40 | 52 | 7 | 7 | 7 | 0 |
+| Four | Mapped | 0 | 0 | 4 | 0 | 0 | 1 |
+| Four | Random | 0 | 0 | 3 | 1 | 1 | 1 |
+| Four | Spread | 0 | 0 | 7 | 2 | 1 | 2 |
+| Eight | None | 96 | 91 | 0 | 0 | 0 | 0 |
+| Eight | Mapped | 0 | 6 | 0 | 0 | 0 | 0 |
+| Eight | Random | 0 | 2 | 0 | 0 | 0 | 0 |
+| Eight | Spread | 0 | 0 | 1 | 1 | 1 | 0 |
+
+The teacher solved 40 unaided pairs on the first draw and 41 on the second. Both panels use the same generators. Counting unfinished replies as potentially recoverable gives an optimistic bound. If every missing answer became correct while all completed replies stayed fixed, the bare four-block cut could retain at most 23 of the 41 teacher pairs on the new draw. It already gave a wrong answer on at least one side of 18 pairs. The eight-block cut could retain at most 28. This higher bound reflects more missing answers and gives no evidence it would actually perform better.
+
+None of the six repairs answered even one of the sixteen arithmetic questions correctly on either draw. The intact 3.22B student got all sixteen right on both. The [per-skill comparisons](reports/cognition.md#do-the-repairs-preserve-reasoning-on-unseen-instances) count supplied evidence separately.
+
+**Game failures moved to a later step.** On both draws the eight-block cut failed at the first move in all twelve games. With the mapped repair it made a valid first move in every game but failed at the second move in six and at the final order in six, on both draws. Random failed at the first move in all twelve on the first draw and at the second in all twelve on the next. The [failure audit](reports/cognition.md#how-many-lost-pairs-could-finishing-an-answer-recover) gives each loss a single cause at the first failed step. The more consistent first move with Mapped never yielded a win.
+
+The [next experiment](ACTIVATIONS.md#can-we-rebuild-calculation-pathways-before-adding-teacher-skills) separates learning to calculate from learning tools and puzzles. It uses only training questions for both stages.
+
+### Does protection work on rebuilt calculations?
+
+The [four-block cut](INQUIRY.md#what-did-the-unrepaired-four-block-cut-cost) lost every arithmetic pair. We trained two repairs on 37 arithmetic pairs and six ordering pairs. The original 3.22B model had solved both versions of every training pair. Hard learned the exact 35,494 response tokens. Soft also learned the original model's probability distribution over possible next tokens.
+
+**Our prediction about Soft failed on the reserved prefixes.** Hard disagreed with the original student at 204 of 1,904 positions, compared with 223 for Soft. Hard had fewer disagreements on both arithmetic and ordering, and lower average loss on the verified tokens for both. Each skill is represented by only one pair in this check.
+
+We kept Soft as the starting point for the second stage as [specified in advance](ACTIVATIONS.md#can-we-rebuild-calculation-pathways-before-adding-teacher-skills). We froze its factors and trained a second update on the same 44 batches of teacher-derived tool actions and puzzles in all three runs. Guard protected the directions active in four separate calculation examples. Sham protected the same number of directions after shuffling the coordinates. Free placed no restriction on the update.
+
+| Second update | Changes to Soft on arithmetic /609 | Changes to Soft on ordering /1,295 | Changes to Soft overall /1,904 | Disagreements with the original 3.22B /1,904 |
+|---|---:|---:|---:|---:|
+| None | 0 | 0 | 0 | 223 |
+| Free | 39 | 127 | 166 | 262 |
+| Guard | 3 | 15 | 18 | 224 |
+| Sham | 37 | 117 | 154 | 251 |
+
+We checked all sixteen exported layers. The first-stage factors were identical across the three files. Measured by the combined Frobenius norm of the second weight changes, Guard was 14.9% larger than Free and 25.7% larger than Sham. The effect cannot be attributed to a smaller overall update. Individual layers were not matched for strength.
+
+The [reloaded two-stage files](reports/cognition.md#can-the-four-block-cut-relearn-calculations-before-tool-training) each contain 2,809,175,040 stored parameters and occupy 1,627,548,192 bytes including the adapter. The protected edit interfered less with a calculation in progress, consistent with the earlier [width experiment](INQUIRY.md#did-protection-survive-the-physical-cut). Both use the same few reserved examples. The model still needs to start and finish the calculation independently, and to acquire the intended tool and puzzle skills.

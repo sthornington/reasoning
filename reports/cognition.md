@@ -20063,6 +20063,13 @@ These [locked problems](ACTIVATIONS.md#can-the-repairs-transfer-to-unused-questi
 | teacher | 49 | 49 | 0 | 12 | 12 | 0 | 48,125 | 563.2 | – |
 | intact | 27 | 25 | 24 | 12 | 12 | 0 | 98,835 | 181.0 | 3,689.79 |
 | sequence4 | 7 | 7 | 42 | 0 | 0 | 12 | 93,019 | 165.5 | 3,178.74 |
+| sequence8 | 0 | 0 | 49 | 0 | 0 | 12 | 94,895 | 110.4 | 2,669.23 |
+| sequence4-mapped | 2 | 2 | 47 | 1 | 1 | 11 | 3,814 | 15.4 | 3,180.15 |
+| sequence4-random | 2 | 2 | 47 | 1 | 1 | 11 | 12,533 | 62.5 | 3,180.15 |
+| sequence4-spread | 4 | 3 | 46 | 2 | 2 | 10 | 13,519 | 72.0 | 3,180.15 |
+| sequence8-mapped | 0 | 0 | 49 | 0 | 0 | 12 | 11,391 | 43.1 | 2,670.64 |
+| sequence8-random | 0 | 0 | 49 | 0 | 0 | 12 | 7,549 | 36.8 | 2,670.64 |
+| sequence8-spread | 1 | 1 | 48 | 0 | 0 | 12 | 3,533 | 15.5 | 2,670.64 |
 
 Reference is the teacher for the intact student, the intact student for a reduced file, and the corresponding reduced file before training for each adapter. Kept and Missed always refer to the 120B teacher.
 
@@ -20095,6 +20102,88 @@ Reference is the teacher for the intact student, the intact student for a reduce
 | sequence4 | rule | 8 | 2 | 1 | 0 | 1 | 2 | 1 | 1 | 0 | 0 |
 | sequence4 | games | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 12 | 0 | 12 |
 | sequence4 | All pairs | 56 | 27 | 7 | 2 | 22 | 49 | 7 | 42 | 2 | 20 |
+| sequence8 | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| sequence8 | order | 8 | 5 | 0 | 0 | 5 | 8 | 0 | 8 | 0 | 5 |
+| sequence8 | grid | 8 | 7 | 0 | 0 | 7 | 8 | 0 | 8 | 0 | 7 |
+| sequence8 | evidence | 8 | 4 | 0 | 0 | 4 | 8 | 0 | 8 | 0 | 4 |
+| sequence8 | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| sequence8 | rule | 8 | 2 | 0 | 0 | 2 | 2 | 0 | 2 | 0 | 1 |
+| sequence8 | games | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 12 | 0 | 12 |
+| sequence8 | All pairs | 56 | 27 | 0 | 0 | 27 | 49 | 0 | 49 | 0 | 25 |
+| sequence4-mapped | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4-mapped | order | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| sequence4-mapped | grid | 8 | 5 | 0 | 0 | 5 | 8 | 0 | 8 | 0 | 5 |
+| sequence4-mapped | evidence | 8 | 0 | 2 | 2 | 0 | 8 | 2 | 6 | 2 | 0 |
+| sequence4-mapped | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4-mapped | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4-mapped | rule | 8 | 1 | 0 | 0 | 1 | 2 | 0 | 2 | 0 | 1 |
+| sequence4-mapped | games | 12 | 0 | 1 | 1 | 0 | 12 | 1 | 11 | 1 | 0 |
+| sequence4-mapped | All pairs | 56 | 7 | 2 | 2 | 7 | 49 | 2 | 47 | 2 | 7 |
+| sequence4-random | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4-random | order | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| sequence4-random | grid | 8 | 5 | 1 | 0 | 4 | 8 | 1 | 7 | 0 | 4 |
+| sequence4-random | evidence | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence4-random | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4-random | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4-random | rule | 8 | 1 | 0 | 0 | 1 | 2 | 0 | 2 | 0 | 1 |
+| sequence4-random | games | 12 | 0 | 1 | 1 | 0 | 12 | 1 | 11 | 1 | 0 |
+| sequence4-random | All pairs | 56 | 7 | 2 | 1 | 6 | 49 | 2 | 47 | 1 | 6 |
+| sequence4-spread | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4-spread | order | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| sequence4-spread | grid | 8 | 5 | 0 | 0 | 5 | 8 | 0 | 8 | 0 | 5 |
+| sequence4-spread | evidence | 8 | 0 | 2 | 2 | 0 | 8 | 2 | 6 | 2 | 0 |
+| sequence4-spread | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4-spread | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4-spread | rule | 8 | 1 | 1 | 1 | 1 | 2 | 0 | 2 | 0 | 1 |
+| sequence4-spread | games | 12 | 0 | 2 | 2 | 0 | 12 | 2 | 10 | 2 | 0 |
+| sequence4-spread | All pairs | 56 | 7 | 4 | 3 | 6 | 49 | 3 | 46 | 2 | 6 |
+| sequence8-mapped | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence8-mapped | order | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-mapped | grid | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-mapped | evidence | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-mapped | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-mapped | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-mapped | rule | 8 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| sequence8-mapped | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| sequence8-mapped | All pairs | 56 | 0 | 0 | 0 | 0 | 49 | 0 | 49 | 0 | 0 |
+| sequence8-random | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence8-random | order | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-random | grid | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-random | evidence | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-random | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-random | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-random | rule | 8 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| sequence8-random | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| sequence8-random | All pairs | 56 | 0 | 0 | 0 | 0 | 49 | 0 | 49 | 0 | 0 |
+| sequence8-spread | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence8-spread | order | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-spread | grid | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-spread | evidence | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-spread | logic | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence8-spread | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8-spread | rule | 8 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| sequence8-spread | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| sequence8-spread | All pairs | 56 | 0 | 1 | 1 | 0 | 49 | 1 | 48 | 1 | 0 |
+
+### How many lost pairs could finishing an answer recover?
+
+The first three counts cover 112 individual questions. After limit counts unfinished replies where the student had already used all 741 work tokens and was given a separate answer field. The teacher has no such intervention. Unaided counts solved pairs out of 48. Of the teacher's 41 successes, Kept counts those retained. Unfinished only counts lost pairs that would be recovered if every missing reply became correct and all completed replies stayed fixed. Wrong counts pairs where at least one finished answer was incorrect. This is a bound on recovering missing answers alone.
+
+The last four counts partition the twelve games by the first failure. Test one and Test two count a missing or invalid move. Final counts a failure to give the exact required order after two valid tests. A finished reply can still be invalid.
+
+| File | Correct | Unfinished | After limit | Unaided | Kept | Unfinished only | Wrong | Test one | Test two | Final | Won |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 101 | 11 | 0 | 41 | 41 | 0 | 0 | 0 | 0 | 0 | 12 |
+| intact | 63 | 0 | 0 | 23 | 21 | 0 | 20 | 0 | 0 | 0 | 12 |
+| sequence4 | 23 | 52 | 52 | 7 | 7 | 16 | 18 | 4 | 5 | 3 | 0 |
+| sequence8 | 0 | 91 | 91 | 0 | 0 | 28 | 13 | 12 | 0 | 0 | 0 |
+| sequence4-mapped | 14 | 0 | 0 | 0 | 0 | 0 | 41 | 0 | 0 | 11 | 1 |
+| sequence4-random | 16 | 0 | 0 | 1 | 1 | 0 | 40 | 0 | 0 | 11 | 1 |
+| sequence4-spread | 16 | 0 | 0 | 2 | 1 | 0 | 40 | 0 | 0 | 10 | 2 |
+| sequence8-mapped | 15 | 6 | 6 | 0 | 0 | 0 | 41 | 0 | 6 | 6 | 0 |
+| sequence8-random | 13 | 2 | 2 | 0 | 0 | 0 | 41 | 0 | 12 | 0 | 0 |
+| sequence8-spread | 15 | 0 | 0 | 1 | 1 | 0 | 40 | 0 | 7 | 5 | 0 |
 
 ### Did the training changes recover the same teacher decisions?
 
@@ -20885,6 +20974,201 @@ Changes count disagreements in leading predictions given the same correct token 
 | transfer-check | free | 220 | 23 | 54 | 0.67043 |
 | transfer-check | shield | 220 | 22 | 55 | 0.68551 |
 | transfer-check | shuffle | 220 | 23 | 54 | 0.66521 |
+
+### Which teacher decisions survive the narrower deployment?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | bare | intact | All searches | 192 | 29 | 1 | 0 | 28 | 47 | 1 | 46 | 0 | 9 |
+| direct | bare | intact | All readings | 48 | 36 | 7 | 1 | 30 | 33 | 7 | 26 | 1 | 22 |
+| direct | bare | during | All searches | 192 | 105 | 1 | 0 | 104 | 47 | 1 | 46 | 0 | 36 |
+| direct | bare | during | All readings | 48 | 37 | 7 | 1 | 31 | 33 | 7 | 26 | 1 | 21 |
+| direct | slice | intact | All searches | 192 | 29 | 6 | 0 | 23 | 47 | 2 | 45 | 0 | 8 |
+| direct | slice | intact | All readings | 48 | 36 | 15 | 6 | 27 | 33 | 9 | 24 | 1 | 20 |
+| direct | slice | during | All searches | 192 | 105 | 6 | 1 | 100 | 47 | 2 | 45 | 0 | 35 |
+| direct | slice | during | All readings | 48 | 37 | 15 | 3 | 25 | 33 | 9 | 24 | 0 | 18 |
+| direct | slice | bare | All searches | 192 | 1 | 6 | 5 | 0 | 47 | 2 | 45 | 1 | 0 |
+| direct | slice | bare | All readings | 48 | 7 | 15 | 11 | 3 | 33 | 9 | 24 | 5 | 3 |
+| direct | core | intact | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | core | intact | All readings | 48 | 36 | 20 | 3 | 19 | 33 | 18 | 15 | 3 | 13 |
+| direct | core | during | All searches | 192 | 105 | 0 | 0 | 105 | 47 | 0 | 47 | 0 | 37 |
+| direct | core | during | All readings | 48 | 37 | 20 | 3 | 20 | 33 | 18 | 15 | 3 | 12 |
+| direct | core | bare | All searches | 192 | 1 | 0 | 0 | 1 | 47 | 0 | 47 | 0 | 1 |
+| direct | core | bare | All readings | 48 | 7 | 20 | 14 | 1 | 33 | 18 | 15 | 12 | 1 |
+| year | bare | intact | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | bare | intact | Both Read | 24 | 11 | 1 | 1 | 11 | 18 | 1 | 17 | 1 | 11 |
+| year | bare | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | bare | during | Both Search | 120 | 58 | 0 | 0 | 58 | 45 | 0 | 45 | 0 | 30 |
+| year | bare | during | Both Read | 24 | 13 | 1 | 1 | 13 | 18 | 1 | 17 | 1 | 13 |
+| year | bare | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | slice | intact | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | slice | intact | Both Read | 24 | 11 | 5 | 4 | 10 | 18 | 2 | 16 | 1 | 10 |
+| year | slice | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | slice | during | Both Search | 120 | 58 | 0 | 0 | 58 | 45 | 0 | 45 | 0 | 30 |
+| year | slice | during | Both Read | 24 | 13 | 5 | 5 | 13 | 18 | 2 | 16 | 2 | 13 |
+| year | slice | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | slice | bare | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | slice | bare | Both Read | 24 | 1 | 5 | 5 | 1 | 18 | 2 | 16 | 2 | 1 |
+| year | slice | bare | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | core | intact | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | core | intact | Both Read | 24 | 11 | 4 | 0 | 7 | 18 | 4 | 14 | 0 | 7 |
+| year | core | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | core | during | Both Search | 120 | 58 | 0 | 0 | 58 | 45 | 0 | 45 | 0 | 30 |
+| year | core | during | Both Read | 24 | 13 | 4 | 2 | 11 | 18 | 4 | 14 | 2 | 11 |
+| year | core | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | core | bare | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | core | bare | Both Read | 24 | 1 | 4 | 4 | 1 | 18 | 4 | 14 | 4 | 1 |
+| year | core | bare | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | bare | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | bare | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | bare | Web | 48 | 29 | 1 | 0 | 28 | 0 | 21 | 0 | 0 | 0 | 0 | 7 |
+| direct | bare | Read | 48 | 36 | 7 | 1 | 30 | 0 | 0 | 0 | 9 | 2 | 8 | 11 |
+| direct | slice | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | slice | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | slice | Web | 48 | 29 | 6 | 0 | 23 | 0 | 12 | 0 | 0 | 0 | 6 | 5 |
+| direct | slice | Read | 48 | 36 | 15 | 6 | 27 | 0 | 0 | 0 | 4 | 0 | 18 | 5 |
+| direct | core | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | core | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | core | Web | 48 | 29 | 0 | 0 | 29 | 0 | 29 | 0 | 0 | 0 | 0 | 0 |
+| direct | core | Read | 48 | 36 | 20 | 3 | 19 | 0 | 0 | 0 | 0 | 0 | 12 | 7 |
+| year | bare | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | bare | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | bare | Web | 96 | 57 | 3 | 2 | 56 | 0 | 43 | 0 | 0 | 0 | 3 | 10 |
+| year | bare | Read | 48 | 34 | 7 | 2 | 29 | 0 | 0 | 0 | 15 | 1 | 5 | 8 |
+| year | slice | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | slice | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | slice | Web | 96 | 57 | 9 | 1 | 49 | 0 | 36 | 0 | 0 | 3 | 5 | 5 |
+| year | slice | Read | 48 | 34 | 15 | 5 | 24 | 0 | 0 | 0 | 2 | 0 | 15 | 7 |
+| year | core | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | core | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | core | Web | 96 | 57 | 0 | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |
+| year | core | Read | 48 | 34 | 14 | 1 | 21 | 0 | 0 | 0 | 0 | 1 | 6 | 14 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | bare | intact | All searches | All | 0 | 28 | 0 | 10 | 14 | 0.00195312 |
+| direct | bare | intact | All searches | Teacher | 0 | 9 | 0 | 6 | 18 | 0.03125 |
+| direct | bare | intact | All readings | All | 1 | 30 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | bare | intact | All readings | Teacher | 1 | 22 | 1 | 18 | 5 | 6.10352e-05 |
+| direct | bare | during | All searches | All | 0 | 104 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | bare | during | All searches | Teacher | 0 | 36 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | bare | during | All readings | All | 1 | 31 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | bare | during | All readings | Teacher | 1 | 21 | 1 | 16 | 7 | 0.000198364 |
+| direct | slice | intact | All searches | All | 0 | 23 | 0 | 10 | 14 | 0.00195312 |
+| direct | slice | intact | All searches | Teacher | 0 | 8 | 0 | 6 | 18 | 0.03125 |
+| direct | slice | intact | All readings | All | 6 | 27 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | slice | intact | All readings | Teacher | 1 | 20 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | slice | during | All searches | All | 1 | 100 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | slice | during | All searches | Teacher | 0 | 35 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | slice | during | All readings | All | 3 | 25 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | slice | during | All readings | Teacher | 0 | 18 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | slice | bare | All searches | All | 5 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | slice | bare | All searches | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | slice | bare | All readings | All | 11 | 3 | 9 | 1 | 14 | 0.0214844 |
+| direct | slice | bare | All readings | Teacher | 5 | 3 | 4 | 2 | 18 | 0.6875 |
+| direct | core | intact | All searches | All | 0 | 29 | 0 | 10 | 14 | 0.00195312 |
+| direct | core | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | core | intact | All readings | All | 3 | 19 | 3 | 15 | 6 | 0.00404358 |
+| direct | core | intact | All readings | Teacher | 3 | 13 | 3 | 13 | 8 | 0.0212708 |
+| direct | core | during | All searches | All | 0 | 105 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | core | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | core | during | All readings | All | 3 | 20 | 3 | 14 | 7 | 0.00463867 |
+| direct | core | during | All readings | Teacher | 3 | 12 | 3 | 12 | 9 | 0.0351562 |
+| direct | core | bare | All searches | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | core | bare | All searches | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | core | bare | All readings | All | 14 | 1 | 11 | 1 | 12 | 0.00488281 |
+| direct | core | bare | All readings | Teacher | 12 | 1 | 9 | 1 | 14 | 0.015625 |
+| year | bare | intact | Both Search | All | 0 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | bare | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | bare | intact | Both Read | All | 1 | 11 | 1 | 11 | 0 | 0.00634766 |
+| year | bare | intact | Both Read | Teacher | 1 | 11 | 1 | 11 | 0 | 0.00634766 |
+| year | bare | during | Both Search | All | 0 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | bare | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | bare | during | Both Read | All | 1 | 13 | 1 | 9 | 2 | 0.0136719 |
+| year | bare | during | Both Read | Teacher | 1 | 13 | 1 | 9 | 2 | 0.0136719 |
+| year | slice | intact | Both Search | All | 0 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | slice | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | slice | intact | Both Read | All | 4 | 10 | 1 | 7 | 4 | 0.0703125 |
+| year | slice | intact | Both Read | Teacher | 1 | 10 | 1 | 10 | 1 | 0.0117188 |
+| year | slice | during | Both Search | All | 0 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | slice | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | slice | during | Both Read | All | 5 | 13 | 2 | 6 | 4 | 0.117188 |
+| year | slice | during | Both Read | Teacher | 2 | 13 | 1 | 8 | 3 | 0.0234375 |
+| year | slice | bare | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | slice | bare | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | slice | bare | Both Read | All | 5 | 1 | 4 | 0 | 8 | 0.125 |
+| year | slice | bare | Both Read | Teacher | 2 | 1 | 1 | 0 | 11 | 1 |
+| year | core | intact | Both Search | All | 0 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | core | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | core | intact | Both Read | All | 0 | 7 | 0 | 7 | 5 | 0.015625 |
+| year | core | intact | Both Read | Teacher | 0 | 7 | 0 | 7 | 5 | 0.015625 |
+| year | core | during | Both Search | All | 0 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | core | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | core | during | Both Read | All | 2 | 11 | 1 | 8 | 3 | 0.03125 |
+| year | core | during | Both Read | Teacher | 2 | 11 | 1 | 8 | 3 | 0.03125 |
+| year | core | bare | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | core | bare | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | core | bare | Both Read | All | 4 | 1 | 4 | 1 | 7 | 0.375 |
+| year | core | bare | Both Read | Teacher | 4 | 1 | 4 | 1 | 7 | 0.375 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | bare | 12.45 | 3,407.87 |
+| direct | slice | 12.55 | 3,408.99 |
+| direct | core | 8.45 | 3,422.49 |
+| year | bare | 14.81 | 3,407.87 |
+| year | slice | 13.56 | 3,408.99 |
+| year | core | 10.08 | 3,422.49 |
+
+### Can the four-block cut relearn calculations before tool training?
+
+The [two-stage experiment](ACTIVATIONS.md#can-we-rebuild-calculation-pathways-before-adding-teacher-skills) uses the same sixteen down projections in every fit. Hard follows 35,494 verified response tokens generated by the intact 3.22B student on 43 pairs. Soft also learns its full next-token distribution on the same prefixes. Each gets 43 updates. Free, Guard and Sham freeze Soft and learn the same 44 batches of tool and puzzle lessons. Guard protects measured activations throughout that second stage. Sham permutes the protected coordinates. Free has no constraint.
+
+All adapters were reloaded and removed to verify restoration. Totals include the physical cut and the complete adapter. Each two-stage file stores both updates in a single rank-eight adapter.
+
+| File | Stored parameters | Adapter bytes | Total bytes |
+|---|---:|---:|---:|
+| stage-hard | 2,808,437,760 | 1,476,960 | 1,626,073,632 |
+| stage-soft | 2,808,437,760 | 1,476,960 | 1,626,073,632 |
+| stage-free | 2,809,175,040 | 2,951,520 | 1,627,548,192 |
+| stage-guard | 2,809,175,040 | 2,951,520 | 1,627,548,192 |
+| stage-sham | 2,809,175,040 | 2,951,520 | 1,627,548,192 |
+
+Each row uses one reserved pair. Protected contributed activations to the projection. Check contributed none. The two disagreement columns count leading tokens differing from the intact student and from Soft. Loss is in nats per response token. The preceding correct work was supplied at every step.
+
+| File | Split | Skill | Tokens | vs intact | vs Soft | Intact loss | Soft loss | File loss |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| stage-hard | Protected | arithmetic | 1096 | 75 | 37 | 0.15926 | 0.22956 | 0.20367 |
+| stage-hard | Protected | ordering | 1103 | 165 | 67 | 0.18862 | 0.42270 | 0.36859 |
+| stage-hard | Check | arithmetic | 609 | 20 | 15 | 0.15819 | 0.12593 | 0.08086 |
+| stage-hard | Check | ordering | 1295 | 184 | 68 | 0.22297 | 0.45600 | 0.40156 |
+| stage-soft | Protected | arithmetic | 1096 | 86 | 0 | 0.15926 | 0.22956 | 0.22956 |
+| stage-soft | Protected | ordering | 1103 | 169 | 0 | 0.18862 | 0.42270 | 0.42270 |
+| stage-soft | Check | arithmetic | 609 | 28 | 0 | 0.15819 | 0.12593 | 0.12593 |
+| stage-soft | Check | ordering | 1295 | 195 | 0 | 0.22297 | 0.45600 | 0.45600 |
+| stage-free | Protected | arithmetic | 1096 | 105 | 71 | 0.15926 | 0.22956 | 0.30451 |
+| stage-free | Protected | ordering | 1103 | 189 | 136 | 0.18862 | 0.42270 | 0.52818 |
+| stage-free | Check | arithmetic | 609 | 45 | 39 | 0.15819 | 0.12593 | 0.25330 |
+| stage-free | Check | ordering | 1295 | 217 | 127 | 0.22297 | 0.45600 | 0.53805 |
+| stage-guard | Protected | arithmetic | 1096 | 86 | 2 | 0.15926 | 0.22956 | 0.22895 |
+| stage-guard | Protected | ordering | 1103 | 170 | 3 | 0.18862 | 0.42270 | 0.42184 |
+| stage-guard | Check | arithmetic | 609 | 28 | 3 | 0.15819 | 0.12593 | 0.12713 |
+| stage-guard | Check | ordering | 1295 | 196 | 15 | 0.22297 | 0.45600 | 0.45593 |
+| stage-sham | Protected | arithmetic | 1096 | 103 | 64 | 0.15926 | 0.22956 | 0.28782 |
+| stage-sham | Protected | ordering | 1103 | 181 | 123 | 0.18862 | 0.42270 | 0.51649 |
+| stage-sham | Check | arithmetic | 609 | 44 | 37 | 0.15819 | 0.12593 | 0.23056 |
+| stage-sham | Check | ordering | 1295 | 207 | 117 | 0.22297 | 0.45600 | 0.52246 |
 
 ### Can the transferred student deliberate through complete searches?
 
