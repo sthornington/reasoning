@@ -340,6 +340,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.center,
             trial.contrast,
             *trial.port.STUDIES,
+            *trial.groups.STUDIES,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -376,6 +377,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.center,
                 trial.contrast,
                 *trial.port.STUDIES,
+                *trial.groups.STUDIES,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -445,6 +447,10 @@ def behavior(study=anchor, reset=trial.RESET):
             s: f"### Did the copied edit preserve {s.PARENT} decisions?"
             for s in trial.port.STUDIES
         },
+        **{
+            s: f"### Did new channel groups preserve {s.PARENT} decisions?"
+            for s in trial.groups.STUDIES
+        },
         trial.mix: "### Did predicted combinations preserve independent decisions?",
         trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
@@ -474,6 +480,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.center,
                 trial.contrast,
                 *trial.port.STUDIES,
+                *trial.groups.STUDIES,
             )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
@@ -672,6 +679,7 @@ def intact():
     import rule_conservation
     import rule_exchange_report
     import rule_final_channels
+    import rule_group_report
     import rule_handoff_report
     import rule_kept_report
     import rule_local_fidelity
@@ -742,6 +750,11 @@ def intact():
                 + behavior(s, s.reset)
                 + rule_card_contrast_report.deployment(s)
             )
+        ]
+        + [
+            line
+            for s in trial.groups.STUDIES
+            for line in (rule_group_report.report(s) + behavior(s, s.reset))
         ]
         + rule_width_mix_report.report()
         + rule_width_repeat.report()

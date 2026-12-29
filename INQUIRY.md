@@ -2,6 +2,8 @@
 
 A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
 
+The [longer search trial](INQUIRY.md#which-searches-did-half-high-lose-when-it-could-deliberate) exposed different errors in the two student sizes. The wider student often ran out of time. The compressed student repeatedly went straight to the archive when it needed a database record first.
+
 The [reasoning comparison](INQUIRY.md#did-the-tool-edit-preserve-unaided-reasoning) allowed 768 tokens per question or game turn. On the separate 24-token search test, completed searches rose from 62 to 91 of 192. The edit gained 36 cases and lost seven. It still missed 45 of the full student's 105 successes. At the short budget it kept 27 of the 120B teacher's 47 successes, down from 30 before the edit.
 
 On [another year of records](INQUIRY.md#did-the-search-gain-hold-under-both-wordings), the same edit raised searches completed under both phrasings from 21 to 52 of 120. It kept 32 of the teacher's 45 successes, up from 15. All twelve topics improved. No decision survived every change of display and wording with the correct final evidence.
@@ -8304,6 +8306,25 @@ The [paired comparison](reports/cognition.md#did-the-signed-edits-preserve-the-d
 On the [four-display switch test](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears) in the second catalog, layer 22 made the right requests in all displays on eight of 24 decisions. Half High and the final layer edit each scored zero. Only one of those eight decisions also passed every subsequent step in all four displays.
 
 Compared directly with the full student, the edited model kept 60 of 105 searches, missed 45 and added 31 others. The 120B teacher itself solved only 47 searches at 24 tokens per action but solved 188 at 768. The [deliberation comparison](ACTIVATIONS.md#does-the-signed-projection-survive-deliberation) therefore needs a matching longer run on each file. This short trial gives evidence for changing the site of a weight edit. It cannot establish conservation of teacher performance.
+
+### Which searches did Half High lose when it could deliberate?
+
+**The unedited 1.72 GB model lost 50 searches it could solve under short instructions. On 42 it failed at the very first request.** The failure depended on which source the model needed. The [same offline cases](reports/cognition.md#which-lost-searches-failed-on-the-first-request) had two different instructions and token allowances. Each success requires all necessary calls and the correct verdict and evidence.
+
+| System | Needed first | Cases | Short /24 tokens | Deliberating /768 tokens | Gained | Lost | Lost at opening | Lost later |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | Database | 144 | 29 | 140 | 111 | 0 | 0 | 0 |
+| 120B teacher | Archive | 48 | 18 | 48 | 30 | 0 | 0 | 0 |
+| Full student | Database | 144 | 82 | 26 | 10 | 66 | 59 | 7 |
+| Full student | Archive | 48 | 23 | 26 | 11 | 8 | 1 | 7 |
+| Half High | Database | 144 | 45 | 3 | 1 | 43 | 42 | 1 |
+| Half High | Archive | 48 | 17 | 29 | 19 | 7 | 0 | 7 |
+
+Among those 42 opening failures, Half High chose the archive 22 times, answered without a lookup seven times, issued seven invalid replies and exhausted the budget six times. The full student exhausted the budget on 56 of its 59 lost database openings. Counts refer only to losses from previously successful cases.
+
+At 768 tokens per action, Half High solved 32 of 192 searches, all shared with the teacher. It missed 156 teacher successes. The full student solved 52, sharing 51 with the teacher. Half High kept 16 of the 52 and added 16 others. On [opposite threshold directions](reports/cognition.md#can-the-model-reverse-its-answer-with-the-same-evidence), Half High solved both sides in eight of 96 pairs. The full student solved 15 pairs and the teacher 93.
+
+On supplied readings, Half High fell from 38 to 23 of 48, gaining three and losing 18. The deliberating teacher solved all 48. Half High used 3,554.65 MiB of server buffers and 431.48 seconds of generation across the searches and readings. The [matched controls](ACTIVATIONS.md#did-the-extra-work-change-which-source-the-student-chose) keep the longer instructions and vary when the model has to act.
 
 ### Did the tool edit preserve unaided reasoning?
 

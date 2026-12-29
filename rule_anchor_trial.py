@@ -12,6 +12,7 @@ import rule_budget_files as budget
 import rule_card_contrast as contrast
 import rule_card_port as port
 import rule_choice_files as choice
+import rule_group_files as groups
 import rule_handoff_files as handoff
 import rule_keep_turns as keep
 import rule_local_repair as local
@@ -58,6 +59,7 @@ NARROW_RESETS = (
     center.reset,
     contrast.reset,
     *(s.reset for s in port.STUDIES),
+    *(s.reset for s in groups.STUDIES),
     STRIDE_RESET,
 )
 PACKED_STUDIES = (
@@ -71,6 +73,7 @@ PACKED_STUDIES = (
     center,
     contrast,
     *port.STUDIES,
+    *groups.STUDIES,
 )
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
@@ -109,6 +112,7 @@ def family(arm):
         center,
         contrast,
         *port.STUDIES,
+        *groups.STUDIES,
     ):
         if arm in (*study.ARMS, study.reset):
             return study, study.reset

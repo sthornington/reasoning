@@ -162,3 +162,105 @@ def report(records):
         *losses,
         "",
     ]
+
+
+FAILURES = ("cutoff", "invalid", "answer", "source", "argument", "later")
+
+
+def route(q, actions, book, cat, limit):
+    tool = e.NEEDS[q["need"]][0]
+    score = e.score(q, actions, cat, limit, book)
+    if score["minimal"]:
+        if not score["first"]:
+            raise ValueError("Incorrect first action counted as solved")
+        return tool, "solved"
+    if score["first"]:
+        return tool, "later"
+    first = actions[0][0]
+    if first in ("facts", "web"):
+        return tool, ("argument" if first == tool else "source")
+    if first not in ("cutoff", "invalid", "answer"):
+        raise ValueError("Invalid first action")
+    return tool, first
+
+
+def routes(doc, panels, limit, expected):
+    found = {}
+    for prefix, (qs, book, cat), label in zip(
+        ("Search A", "Search B"), panels, ("first", "second"), strict=True
+    ):
+        for q, r in zip(qs, doc[label]["rows"], strict=True):
+            if q["uid"] != r["uid"]:
+                raise ValueError("Changed action sequence")
+            if q["need"] == "read":
+                continue
+            k = prefix, (q["name"], q["condition"], q["above"])
+            if k in found:
+                raise ValueError("Duplicate search")
+            found[k] = route(q, r["actions"], book, cat, limit)
+    if (len(found), {k for k, v in found.items() if v[1] == "solved"}) != expected[
+        "All searches"
+    ]:
+        raise ValueError("Changed search scores")
+    return found
+
+
+def changes(before, after, teacher, tool):
+    for other in (after, teacher):
+        if {k: v[0] for k, v in before.items()} != {k: v[0] for k, v in other.items()}:
+            raise ValueError("Inconsistent tool requirements")
+    keys = {k for k, v in before.items() if v[0] == tool}
+    prior, now, goal = (
+        {k for k in keys if values[k][1] == "solved"}
+        for values in (before, after, teacher)
+    )
+    lost = prior - now
+    gained = now - prior
+    failures = Counter(after[k][1] for k in lost)
+    if set(failures) - set(FAILURES):
+        raise ValueError("Unaccounted loss")
+    return [
+        len(keys),
+        len(prior),
+        len(now),
+        len(gained),
+        sum(before[k][1] == "later" for k in gained),
+        len(lost),
+        *(failures[k] for k in FAILURES),
+        len(goal),
+        len(goal & now),
+        len(goal - now),
+    ]
+
+
+def route_report(records, projection):
+    panels = errors.panels("direct")
+    cases = {
+        (name, limit): routes(doc, panels, limit, scores)
+        for name, limit, doc, scores in records
+        if name in ("120B", "during", *projection)
+    }
+    controls = []
+    for name in ("120B", "during", *projection):
+        if (name, 768) not in cases:
+            continue
+        controls.append(((name, 24), (name, 768)))
+        if name in projection[1:]:
+            controls.append(((projection[0], 768), (name, 768)))
+    lines = [
+        row(*a, *b, tool, *changes(cases[a], cases[b], cases["120B", 768], tool))
+        for a, b in controls
+        for tool in ("facts", "web")
+    ]
+    return [
+        "### Which lost searches failed on the first request?",
+        "",
+        "Each row compares the same cases grouped by the first required tool. A database call uses facts and a monthly archive request uses web. Changing from 24 to 768 tokens also changes the instructions. The rows with 768 on both sides isolate a change of deployment.",
+        "",
+        "Later gains count the gains where the earlier system had already made the correct first call. The six columns after Lost partition those losses by the new system's first failure. Answer means a verdict before any lookup. Source means the wrong tool. Argument means the right tool with the wrong input. Later means a correct first request followed by a failure. The final columns compare completed searches to the 120B teacher at 768 tokens.",
+        "",
+        "| From | Tokens | To | Tokens | Tool | Cases | Prior | Now | Gains | Later gains | Lost | Cutoff | Invalid | Answer | Source | Argument | Later | Teacher | Kept | Missed |",
+        "|---|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]

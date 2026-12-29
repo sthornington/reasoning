@@ -14,7 +14,9 @@ from width_study import read
 
 e = w.trial.live.c.g.e
 ROOT = w.ROOT / "boundary"
-ARMS = ("intact", "during")
+ORIGINAL = ("intact", "during")
+EXTRA = w.PROJECTION[:2]
+ARMS = (*ORIGINAL, *EXTRA)
 POLICIES = ("immediate", "reserve")
 MODE = w.work.MODE
 
@@ -35,6 +37,8 @@ def job(arm, policy):
     depends = [parent(arm), w.marker("during")]
     if policy == "reserve":
         depends.append(marker(arm, "immediate"))
+    if arm == EXTRA[1]:
+        depends.append(marker(EXTRA[0], policy))
     return Work(
         f"rule-transfer-stop-{arm}-{policy}",
         marker(arm, policy),
@@ -170,7 +174,12 @@ def report():
     goal = categories("direct", w.work.target(MODE))
     _, teacher = pairs.audit(pairs.teacher(MODE), panels, 768, goal)
     lines = []
+    matched = []
+    goal_routes = pairs.routes(pairs.teacher(MODE), panels, 768, goal)
+    routes = {}
     for arm in ARMS:
+        if not parent(arm).exists():
+            continue
         full = categories("direct", reference(arm))
         data = read(parent(arm))["data"]
         _, base = pairs.audit(data, panels, 768, full)
@@ -184,6 +193,55 @@ def report():
                 continue
             cap = 24 if policy == "immediate" else 768
             totals, won = pairs.audit(data, panels, cap, scores)
+            if arm in EXTRA:
+                routes[arm, policy] = pairs.routes(data, panels, cap, scores)
+                if policy == "original":
+                    routes[arm, "direct"] = pairs.routes(
+                        read(w.source(arm))["data"],
+                        panels,
+                        24,
+                        categories("direct", w.direct(arm)),
+                    )
+                else:
+                    refs = [(arm, "original")]
+                    if policy == "immediate":
+                        refs.append((arm, "direct"))
+                    if arm == EXTRA[1]:
+                        refs.append((EXTRA[0], policy))
+                    for ref in refs:
+                        for tool in ("facts", "web"):
+                            (
+                                n,
+                                a,
+                                z,
+                                added,
+                                _,
+                                lost,
+                                *failures,
+                                teacher,
+                                kept,
+                                missed,
+                            ) = pairs.changes(
+                                routes[ref], routes[arm, policy], goal_routes, tool
+                            )
+                            matched.append(
+                                row(
+                                    *ref,
+                                    arm,
+                                    policy,
+                                    tool,
+                                    n,
+                                    a,
+                                    z,
+                                    added,
+                                    lost,
+                                    sum(failures[:-1]),
+                                    failures[-1],
+                                    teacher,
+                                    kept,
+                                    missed,
+                                )
+                            )
             elapsed = sum(data[k]["seconds"] for k in ("first", "second"))
             for key in pairs.FIELDS:
                 new, old, ref = won[key], base[key], teacher[key]
@@ -214,6 +272,20 @@ def report():
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *lines,
         "",
+        *(
+            [
+                "### Does closing the work field restore the correct source?",
+                "",
+                "The [matched comparisons](ACTIVATIONS.md#did-the-extra-work-change-which-source-the-student-chose) compare complete searches by first required tool. Direct and Immediate both close the work field and use 24 tokens. Only Direct omits the deliberation guidance. First and Later partition losses by whether the new system failed at the opening call or after a correct opening. The teacher used the full deliberation allowance.",
+                "",
+                "| From | Policy | To | Policy | Tool | Cases | Prior | Now | Gained | Lost | First | Later | Teacher | Kept | Missed |",
+                "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *matched,
+                "",
+            ]
+            if matched
+            else []
+        ),
     ]
 
 

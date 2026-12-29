@@ -40,6 +40,31 @@ class Counterfactual(TestCase):
             )
         self.assertRaises(ValueError, p.outcome, self.q, [cut], self.book, self.cat, 24)
 
+    def test_search_losses_separate_opening_from_later_steps(self):
+        self.book.MONTHS["y"] = "z"
+        histories = [
+            [["cutoff", "", 768]],
+            [["invalid", "", 10]],
+            [self.good],
+            [self.facts, self.good],
+            [["web", "z", 3], self.good],
+            [self.web, ["cutoff", "", 768]],
+            [self.web, self.good],
+        ]
+        after = {
+            i: p.route(self.q, turns, self.book, self.cat, 768)
+            for i, turns in enumerate(histories)
+        }
+        self.assertEqual([v[1] for v in after.values()], [*p.FAILURES, "solved"])
+        goal = dict.fromkeys(after, ("web", "solved"))
+        before = {**goal, 6: ("web", "later")}
+        self.assertEqual(
+            p.changes(before, after, goal, "web"),
+            [7, 6, 1, 1, 1, 6, 1, 1, 1, 1, 1, 1, 7, 1, 6],
+        )
+        after[0] = ("facts", "cutoff")
+        self.assertRaises(ValueError, p.changes, before, after, goal, "web")
+
     def test_opposite_verdict_same_evidence_kept_separate_by_catalog(self):
         q2 = {**self.q, "uid": "b", "above": False}
         panel = ([self.q, q2], self.book, self.cat)

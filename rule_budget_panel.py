@@ -31,6 +31,7 @@ ROLES = (
     *t.center.ARMS,
     *t.contrast.ARMS,
     *t.port.ARMS,
+    *t.groups.ARMS,
 )
 
 

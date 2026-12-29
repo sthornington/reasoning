@@ -1,0 +1,88 @@
+"""Aggregate measured channel changes and held-out matched decisions."""
+
+from statistics import fmean
+
+import rule_group_files as f
+import rule_width_mix_report as mr
+from followups import row
+
+
+def panel(rows):
+    tasks = f.mix.group(rows)
+    return {**tasks, "Total": [v for group in tasks.values() for v in group]}
+
+
+def summary(data, parent):
+    base = panel(data["before"])
+    wide = panel(data["wide"])
+    output = {
+        parent: base,
+        **{name: panel(v["tests"]["check"]) for name, v in data["files"].items()},
+    }
+    for name, tasks in output.items():
+        for key, current in tasks.items():
+            solved, kept, missed, _ = mr.matched(current, wide[key])
+            _, _, lost, gained = mr.matched(current, base[key])
+            yield row(name, key, len(current), solved, gained, lost, kept, missed)
+
+
+def scores(data, parent):
+    for name, rec in [
+        (parent, data["reference"]),
+        *((name, v["check"]) for name, v in data["files"].items()),
+    ]:
+        for key, (single, pair) in zip(f.g.TASKS, rec["final"], strict=True):
+            yield row(name, key, f"{single:.6f}", f"{pair:.6f}")
+        a, b = map(fmean, zip(*rec["final"], strict=True))
+        yield row(name, "Mean", f"{a:.6f}", f"{b:.6f}")
+
+
+def changes(data):
+    for name, rec in data["files"].items():
+        for i, values in rec["check"]["cuts"].items():
+            idx = int(i)
+            delta = len(set(data["original"][idx]) - set(rec["mask"][idx]))
+            before, after = values
+            paired = [a[1] - b[1] for a, b in zip(after, before, strict=True)]
+            yield row(
+                name,
+                idx,
+                delta,
+                *(f"{v:.6f}" for v in map(fmean, zip(*before, strict=True))),
+                *(f"{v:.6f}" for v in map(fmean, zip(*after, strict=True))),
+                sum(x < 0 for x in paired),
+                sum(x > 0 for x in paired),
+            )
+
+
+def report(study):
+    if not study.DONE.exists():
+        return []
+    data = study.records()
+    first = data["files"][study.ARMS[0]]
+    return [
+        f"### Which channel groups can replace the original cuts in {study.PARENT}?",
+        "",
+        f"Every [group selection](ACTIVATIONS.md#can-the-remaining-channels-correct-an-earlier-cut) kept {first['parameters']:,} parameters and {first['bytes']:,} bytes including {first['adapter']:,} adapter bytes. Each of the four exports reproduced its assembled scores after reload. The full and previously cut layouts reproduced their own scores after rollback.",
+        "",
+        "Local protects each feed-forward output on the current input. Path targets the wider residual following the block. Paired also protects differences within a decision pair. Rotated mismatches the paired target within each task during selection. Each method used 56 pairs, then froze the removals before measuring a separate 56 pairs. All four evaluations use the true pairings.",
+        "",
+        "State and Difference are relative squared errors after the final block, before normalization, at the first differing response position. Each task has equal weight in the mean. Smaller values indicate closer agreement with the full student.",
+        "",
+        "| Method | Task | State | Difference |",
+        "|---|---|---:|---:|",
+        *scores(data, study.PARENT),
+        "",
+        "These 120 diagnostic passes use supplied prefixes. Product requires both products. A tool path requires all actions and the verdict. Gains and losses compare with the earlier cut. The last two columns refer to the wider student's successes. Independent generation and 120B teacher comparisons are separate.",
+        "",
+        "| Method | Task | Cases | Pass | Gains | Losses | Wide kept | Wide missed |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *summary(data, study.PARENT),
+        "",
+        "At each narrowed layer the two masks see exactly the same incoming state, including prior changes. Exchanges counts 256-channel groups newly retained in place of another group. Before and After show mean errors immediately after this layer. Better and Worse count tasks with smaller and larger difference errors. These comparisons cannot establish a causal effect on the final answer.",
+        "",
+        "| Method | Layer | Exchanges | State before | Difference before | State after | Difference after | Better | Worse |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *changes(data),
+        "",
+    ]

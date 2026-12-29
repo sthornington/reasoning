@@ -71,6 +71,7 @@ def outcomes():
                 *t.center.ARMS,
                 *t.contrast.ARMS,
                 *t.port.ARMS,
+                *t.groups.ARMS,
             )
             if t.marker(n, panel).is_file()
         ]

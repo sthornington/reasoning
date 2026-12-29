@@ -28010,6 +28010,7 @@ Direct uses the second catalog, which has all four displays. Year requires each 
 | direct | 24 | contrast-last | 15 | 1 | 0 | 10 | 0 | 0 |
 | direct | 768 | teacher | 24 | 23 | 23 | 24 | 23 | 23 |
 | direct | 768 | during | 10 | 4 | 3 | 4 | 2 | 1 |
+| direct | 768 | half-high | 0 | 1 | 0 | 0 | 1 | 0 |
 | year | 24 | teacher | 17 | 5 | 5 | 14 | 4 | 4 |
 | year | 24 | during | 18 | 0 | 0 | 12 | 0 | 0 |
 | year | 24 | slice | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -28180,10 +28181,16 @@ The [longer tool test](ACTIVATIONS.md#do-the-transfer-gains-survive-a-stronger-t
 
 The [width comparison](ACTIVATIONS.md#does-the-narrower-model-follow-the-evidence-when-allowed-to-deliberate) uses 6,144 channels in each layer. Bare has no repair. Slice restricts During to surviving channels. Core repairs native calculations. Free, Shield and Shuffle add the transfer repair with different protection.
 
+The [signed projections](ACTIVATIONS.md#does-the-signed-projection-survive-deliberation) use Half High as their common starting file. Compare the same teacher successes at the longer budget and count losses separately.
+
 | Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 768 | during | intact | All searches | 192 | 3 | 52 | 50 | 1 | 188 | 51 | 137 | 49 | 1 |
 | 768 | during | intact | All readings | 48 | 14 | 35 | 26 | 5 | 48 | 35 | 13 | 26 | 5 |
+| 768 | half-high | intact | All searches | 192 | 3 | 32 | 30 | 1 | 188 | 32 | 156 | 30 | 1 |
+| 768 | half-high | intact | All readings | 48 | 14 | 23 | 16 | 7 | 48 | 23 | 25 | 16 | 7 |
+| 768 | half-high | during | All searches | 192 | 52 | 32 | 16 | 36 | 188 | 32 | 156 | 16 | 35 |
+| 768 | half-high | during | All readings | 48 | 35 | 23 | 6 | 18 | 48 | 23 | 25 | 6 | 18 |
 
 Each row below compares the student's own 24-token direct and 768-token deliberation results. Gains and losses count changes on the very same questions. The prompt and the budget both change. Elapsed inference time and server buffers cover the longer run.
 
@@ -28191,6 +28198,7 @@ Each row below compares the student's own 24-token direct and 768-token delibera
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | intact | 29 | 3 | 1 | 27 | 36 | 14 | 3 | 25 | 420.09 | 3,689.79 |
 | during | 105 | 52 | 21 | 74 | 37 | 35 | 8 | 10 | 620.98 | 3,691.20 |
+| half-high | 62 | 32 | 20 | 50 | 38 | 23 | 3 | 18 | 431.48 | 3,554.65 |
 
 The first attempted action across all 240 prompts can reveal whether the model exhausts the budget before calling a tool.
 
@@ -28198,6 +28206,7 @@ The first attempted action across all 240 prompts can reveal whether the model e
 |---|---:|---:|---:|---:|---:|
 | intact | 209 | 0 | 1 | 14 | 16 |
 | during | 112 | 2 | 42 | 40 | 44 |
+| half-high | 33 | 45 | 12 | 109 | 41 |
 
 ### Can the model reverse its answer with the same evidence?
 
@@ -28217,6 +28226,10 @@ Each pair holds the topic, threshold, available evidence and lookup requirements
 | during | 24 | Readings | 24 | 14 | 11 | 7 | 4 | 7 |
 | during | 768 | Searches | 96 | 15 | 93 | 15 | 78 | 0 |
 | during | 768 | Readings | 24 | 14 | 24 | 14 | 10 | 0 |
+| half-high | 24 | Searches | 96 | 15 | 14 | 8 | 6 | 7 |
+| half-high | 24 | Readings | 24 | 15 | 11 | 9 | 2 | 6 |
+| half-high | 768 | Searches | 96 | 8 | 93 | 8 | 85 | 0 |
+| half-high | 768 | Readings | 24 | 7 | 24 | 7 | 17 | 0 |
 | plain | 24 | Searches | 96 | 69 | 14 | 10 | 4 | 59 |
 | plain | 24 | Readings | 24 | 18 | 11 | 10 | 1 | 8 |
 | after | 24 | Searches | 96 | 20 | 14 | 6 | 8 | 14 |
@@ -28242,6 +28255,10 @@ The last three counts overlap those outcomes. Cutoff means a reply exhausted the
 | during | 24 | Readings | 37 | 2 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
 | during | 768 | Searches | 52 | 3 | 125 | 9 | 3 | 0 | 123 | 106 | 4 |
 | during | 768 | Readings | 35 | 2 | 0 | 6 | 5 | 0 | 6 | 6 | 0 |
+| half-high | 24 | Searches | 62 | 14 | 84 | 0 | 30 | 2 | 0 | 0 | 0 |
+| half-high | 24 | Readings | 38 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
+| half-high | 768 | Searches | 32 | 0 | 143 | 8 | 9 | 0 | 47 | 30 | 38 |
+| half-high | 768 | Readings | 23 | 1 | 0 | 23 | 1 | 0 | 4 | 3 | 19 |
 | plain | 24 | Searches | 147 | 6 | 20 | 0 | 19 | 0 | 0 | 0 | 0 |
 | plain | 24 | Readings | 41 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
 | after | 24 | Searches | 60 | 29 | 75 | 0 | 26 | 2 | 0 | 0 | 0 |
@@ -28259,6 +28276,23 @@ Of the individual successes at 24 tokens, how many survived the switch to delibe
 | intact | Readings | 36 | 11 | 25 | 25 | 25 | 0 |
 | during | Searches | 105 | 31 | 74 | 65 | 56 | 9 |
 | during | Readings | 37 | 27 | 10 | 5 | 5 | 5 |
+| half-high | Searches | 62 | 12 | 50 | 12 | 6 | 38 |
+| half-high | Readings | 38 | 20 | 18 | 4 | 3 | 14 |
+
+### Which lost searches failed on the first request?
+
+Each row compares the same cases grouped by the first required tool. A database call uses facts and a monthly archive request uses web. Changing from 24 to 768 tokens also changes the instructions. The rows with 768 on both sides isolate a change of deployment.
+
+Later gains count the gains where the earlier system had already made the correct first call. The six columns after Lost partition those losses by the new system's first failure. Answer means a verdict before any lookup. Source means the wrong tool. Argument means the right tool with the wrong input. Later means a correct first request followed by a failure. The final columns compare completed searches to the 120B teacher at 768 tokens.
+
+| From | Tokens | To | Tokens | Tool | Cases | Prior | Now | Gains | Later gains | Lost | Cutoff | Invalid | Answer | Source | Argument | Later | Teacher | Kept | Missed |
+|---|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 24 | 120B | 768 | facts | 144 | 29 | 140 | 111 | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 140 | 140 | 0 |
+| 120B | 24 | 120B | 768 | web | 48 | 18 | 48 | 30 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 48 | 48 | 0 |
+| during | 24 | during | 768 | facts | 144 | 82 | 26 | 10 | 5 | 66 | 56 | 0 | 0 | 2 | 1 | 7 | 140 | 25 | 115 |
+| during | 24 | during | 768 | web | 48 | 23 | 26 | 11 | 2 | 8 | 0 | 0 | 0 | 1 | 0 | 7 | 48 | 26 | 22 |
+| half-high | 24 | half-high | 768 | facts | 144 | 45 | 3 | 1 | 0 | 43 | 6 | 7 | 7 | 22 | 0 | 1 | 140 | 3 | 137 |
+| half-high | 24 | half-high | 768 | web | 48 | 17 | 29 | 19 | 4 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 48 | 29 | 19 |
 
 ### Can the student finish more tool decisions with a reserved action?
 
@@ -28276,6 +28310,8 @@ Solved and Cutoff count individual decisions. Pairs require both directions. Gai
 | during | original | All readings | 35 | 6 | 14 | 0 | 0 | 14 | 10 | 620.98 | 3,691.20 |
 | during | immediate | All searches | 97 | 0 | 42 | 34 | 7 | 41 | 52 | 29.10 | 3,691.20 |
 | during | immediate | All readings | 31 | 0 | 9 | 2 | 7 | 9 | 15 | 29.10 | 3,691.20 |
+| half-high | original | All searches | 32 | 47 | 8 | 0 | 0 | 8 | 85 | 431.48 | 3,554.65 |
+| half-high | original | All readings | 23 | 4 | 7 | 0 | 0 | 7 | 17 | 431.48 | 3,554.65 |
 
 ### Which successes changed with each additional cut or repair?
 

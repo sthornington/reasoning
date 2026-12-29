@@ -73,10 +73,14 @@ class Stop(TestCase):
 
     def test_registry(self):
         jobs = list(s.jobs())
-        self.assertEqual(len({j.marker for j in jobs}), 4)
+        self.assertEqual(len({j.marker for j in jobs}), 8)
         for job in jobs:
             self.assertIn(s.w.marker("during"), job.requires)
         for arm in s.ARMS:
             self.assertIn(s.marker(arm, "immediate"), s.job(arm, "reserve").requires)
+        for policy in s.POLICIES:
+            baseline, edit = s.EXTRA
+            self.assertIn(s.marker(baseline, policy), s.job(edit, policy).requires)
+            self.assertIn(s.parent(edit), s.job(edit, policy).requires)
         self.assertRaises(ValueError, s.job, "teacher", "immediate")
         self.assertRaises(ValueError, s.job, "during", "unknown")

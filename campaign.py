@@ -127,7 +127,7 @@ def sequence_jobs():
                 yield rule_anchor_trial.job(method, "locked")
             yield rule_anchor_trial.narrow.job()
             yield rule_transfer_work.job("during")
-            for method in rule_transfer_stop.ARMS:
+            for method in rule_transfer_stop.ORIGINAL:
                 yield rule_transfer_stop.job(method, "immediate")
     staged = rule_recover_trial.followup("sequence4", "stage")
     yield next(staged)
@@ -227,10 +227,13 @@ def sequence_jobs():
             center = rule_anchor_trial.center
             contrast = rule_anchor_trial.contrast
             port = rule_anchor_trial.port
+            groups = rule_anchor_trial.groups
             order = (
                 placement.PARENT,
                 *placement.ARMS,
                 contrast.ARMS[0],
+                groups.STUDIES[1].PARENT,
+                *groups.ARMS,
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS[1:],
@@ -253,6 +256,14 @@ def sequence_jobs():
                 if job.marker == rule_budget_panel.marker(contrast.ARMS[0]):
                     for role in rule_transfer_work.PROJECTION[:2]:
                         yield rule_transfer_work.job(role)
+                    for role in rule_transfer_stop.EXTRA:
+                        yield rule_transfer_stop.job(role, "immediate")
+                    for study in groups.STUDIES:
+                        yield study.job()
+                        yield from rule_product_alone.jobs(study.ARMS)
+                        for panel in rule_anchor_trial.live.PANELS:
+                            for arm in (*study.ARMS, study.reset):
+                                yield rule_anchor_trial.job(arm, panel)
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
                         yield rule_anchor_trial.job(arm, "year")
@@ -262,6 +273,8 @@ def sequence_jobs():
                         for panel in rule_anchor_trial.live.PANELS:
                             yield rule_anchor_trial.job(arm, panel)
                 if job.marker == rule_budget_panel.marker(mix.ARMS[-1]):
+                    for role in rule_transfer_stop.EXTRA:
+                        yield rule_transfer_stop.job(role, "reserve")
                     for recipient in port.STUDIES:
                         yield recipient.job()
                         for arm in (*recipient.ARMS, recipient.reset):
@@ -290,6 +303,7 @@ def sequence_jobs():
                 *center.ARMS,
                 *contrast.ARMS,
                 *port.ARMS,
+                *groups.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -313,6 +327,7 @@ def sequence_jobs():
         *rule_anchor_trial.center.ARMS,
         *rule_anchor_trial.contrast.ARMS,
         *rule_anchor_trial.port.ARMS,
+        *rule_anchor_trial.groups.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):
@@ -328,7 +343,7 @@ def sequence_jobs():
         if method != keep.PARENT:
             for panel in ("fresh", "locked"):
                 yield rule_anchor_trial.job(method, panel)
-    for method in rule_transfer_stop.ARMS:
+    for method in rule_transfer_stop.ORIGINAL:
         yield rule_transfer_stop.job(method, "reserve")
     yield rule_anchor_trial.turn.job()
     for method in rule_anchor_flip.ARMS:
