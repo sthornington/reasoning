@@ -7943,6 +7943,17 @@ The two new files failed on different capabilities. Joint allocation preserved m
 
 **The uncut student gave 32 correct answers that the selection rule scored as failures.** We [replayed the same supplied work](reports/cognition.md#how-much-did-the-answer-boundary-change-the-score) in the deployment engine. On arithmetic and ordering, all 32 replies across both samples matched the answer text after trimming outer whitespace. None matched the target token sequence with only the work-close token. Adding the two answer tokens used by the controller raised the sequence count to 32. The number of correct texts stayed at 32. On logic and riddles the two settings agreed on 31 correct texts out of 32.
 
+The same change had different effects by skill on the smaller files. Each cell below counts correct answer texts out of 32, combining both samples. All questions supplied the prior work.
+
+| File | Arithmetic and ordering, close | With controller | Logic and riddles, close | With controller |
+|---|---:|---:|---:|---:|
+| During | 32 | 32 | 31 | 31 |
+| Shield | 32 | 32 | 22 | 19 |
+| Isolated allocation | 28 | 32 | 16 | 11 |
+| Joint allocation | 25 | 32 | 20 | 19 |
+
+The controller brought all four files to the same ceiling on arithmetic and ordering. It worsened logic and riddles on all three smaller files. This is why the repeat changes the arithmetic and ordering boundary only. At the ceiling those two tasks cannot distinguish how well a model can construct the missing work itself.
+
 This identifies an error in how we counted successes to protect. It cannot explain by itself why the files failed in independent generation. The original files and scores remain available. The [corrected comparison](ACTIVATIONS.md#does-aligning-the-work-boundary-change-the-physical-cuts) repeats both rankings with the original candidate weights and changes only the boundary on arithmetic and ordering. The independent tests remain unchanged.
 
 ### Why did an irrelevant measurement help?

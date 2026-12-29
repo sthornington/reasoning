@@ -24213,6 +24213,30 @@ The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of
 | during | check | riddle | 8 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
 | during | check | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
 | during | check | ordering | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| shield | selection | logic | 8 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| shield | selection | riddle | 3 | 5 | 0 | 3 | 4 | 0 | 0 | 1 |
+| shield | selection | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| shield | selection | ordering | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| shield | check | logic | 7 | 7 | 0 | 5 | 5 | 0 | 0 | 2 |
+| shield | check | riddle | 2 | 2 | 0 | 1 | 2 | 0 | 0 | 0 |
+| shield | check | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| shield | check | ordering | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| budget24-alone | selection | logic | 4 | 4 | 0 | 4 | 4 | 0 | 1 | 1 |
+| budget24-alone | selection | riddle | 3 | 3 | 0 | 2 | 2 | 0 | 0 | 1 |
+| budget24-alone | selection | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| budget24-alone | selection | ordering | 0 | 5 | 0 | 8 | 8 | 0 | 3 | 0 |
+| budget24-alone | check | logic | 5 | 5 | 0 | 3 | 3 | 0 | 0 | 2 |
+| budget24-alone | check | riddle | 4 | 4 | 0 | 2 | 2 | 0 | 0 | 2 |
+| budget24-alone | check | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| budget24-alone | check | ordering | 0 | 7 | 0 | 8 | 8 | 0 | 1 | 0 |
+| budget24-joint | selection | logic | 6 | 6 | 0 | 6 | 6 | 0 | 0 | 0 |
+| budget24-joint | selection | riddle | 5 | 6 | 0 | 4 | 5 | 0 | 0 | 1 |
+| budget24-joint | selection | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| budget24-joint | selection | ordering | 0 | 5 | 1 | 8 | 8 | 0 | 3 | 0 |
+| budget24-joint | check | logic | 5 | 5 | 0 | 4 | 4 | 0 | 0 | 1 |
+| budget24-joint | check | riddle | 3 | 3 | 0 | 4 | 4 | 0 | 1 | 0 |
+| budget24-joint | check | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
+| budget24-joint | check | ordering | 0 | 4 | 1 | 8 | 8 | 0 | 4 | 0 |
 
 ### What changes the opening tool request?
 
