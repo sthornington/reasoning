@@ -6,6 +6,7 @@ import sys
 import time
 
 import rule_depth_fit as fit
+import rule_depth_mix as mix
 import rule_depth_pair as pair
 import rule_energy_trial as e
 import rule_tool_general as broad
@@ -19,6 +20,16 @@ c = broad.c
 ROOT = fit.ROOT
 TASKS = ("short", "tools", "fresh")
 ALL = (*fit.ARMS, *pair.ARMS)
+
+
+def study(arm):
+    if arm in mix.ARMS:
+        return mix
+    if arm in pair.ARMS:
+        return pair
+    if arm in fit.ARMS:
+        return fit
+    raise ValueError("Unknown depth study")
 
 
 def marker(arm, task):
@@ -40,7 +51,7 @@ def job(arm, task):
         f"rule-depth-{task}-{arm}",
         marker(arm, task),
         (*prior.command[:5], "rule_depth_trial.py", arm, task),
-        (pair.DONE if arm in pair.ARMS else fit.DONE, prior.marker),
+        (study(arm).DONE, prior.marker),
     )
 
 
@@ -173,7 +184,7 @@ def immediate(path, cfg, examples, out):
 
 def run(arm, task):
     with r.trial.mix.source_snapshot():
-        files = (pair if arm in pair.ARMS else fit).checked()["files"]
+        files = study(arm).checked()["files"]
         cfg, examples = config(arm, task, files)
         path = fit.path(arm)
         target = marker(arm, task)

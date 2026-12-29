@@ -5,6 +5,7 @@ import struct
 
 import bit_tensors
 import ffn_residual as packer
+import rule_depth_coverage as coverage
 import rule_depth_trace as t
 from binding_portable import checksum
 from inquiry import write
@@ -28,7 +29,7 @@ def job():
 
 
 def path(arm):
-    if arm not in (*ARMS, *CONTRAST):
+    if arm not in (*ARMS, *CONTRAST, *coverage.ARMS):
         raise ValueError("Unknown repair")
     return ROOT / (arm + ".gguf")
 
@@ -152,12 +153,12 @@ def export(gg, q, plan, target, replacement, arm):
     return {"bytes": int(size), "sha256": checksum(dest)}
 
 
-def arrays(positions, site):
+def arrays(positions, site, states=None):
     import numpy as np
 
     if site not in range(len(t.STARTS)):
         raise ValueError("Unknown cut")
-    rows = np.memmap(t.STATES, mode="r", dtype="<f4")
+    rows = np.memmap(t.STATES if states is None else states, mode="r", dtype="<f4")
     cursor = 0
     xs, ys, kinds, parts, output = [], [], [], [], []
     for k, split, n, m in positions:

@@ -17511,6 +17511,17 @@ Measure the decoded weight change on the recorded final prompt position. Whole e
 | check | paired | 6 | 0.1437 | 0.6300 | 0.5803 | 0.4698 | 6 |
 | check | swapped | 6 | 0.1592 | 1.6295 | -0.5610 | 0.4672 | 0 |
 
+### Did fitting both instructions and both decisions help?
+
+The [coverage test](ACTIVATIONS.md#does-calibration-need-both-instructions-and-both-decisions) keeps the original 44 fitting prompts. It adds twelve new rule pairs drawn from the same teacher-solved training groups, changing only the instruction format between the two logic conditions. The action conditions either repeat all twelve original training sequences or use their matched counterparts. In each matched case the missing observations and first two requests are unchanged, while the final judgment flips. Every variant fits 1,870 positions and changes only the same down projection. Errors below use the original 22 calibration check prompts. Logic check prompts have the extended instruction. Generated replies are evaluated separately.
+
+| File | Additional rule prompts | Added actions | General error | Action error | Logic error |
+|---|---|---|---:|---:|---:|
+| longone | Extended | Repeated | 0.5836 | 0.2781 | 0.1480 |
+| mixedone | Brief | Repeated | 0.6512 | 0.2804 | 0.1554 |
+| longboth | Extended | Changed | 0.5840 | 0.2753 | 0.1505 |
+| mixedboth | Brief | Changed | 0.6475 | 0.2769 | 0.1552 |
+
 ### Which decisions survive the ten-block cut?
 
 Cut removes the blocks. Repack also requantizes the preceding down projection. Repair adds the predicted update before quantization and reverse subtracts it. Compare each file to the original Project student in the same mode. Base and conditional use a 24-token answer limit without and with the conditional clue signal. Brief and Extended require both members of each logic pair. First two extended limits this comparison to Confirmation and Fourth. Teacher overlap there refers to the 768-token teacher on the extended instruction. Tools and fresh run the standalone files without that signal. They measure complete searches and reading, and separate unaided problems and games. Each row counts successes gained and lost individually. Teacher gains and losses restrict those changes to problems the teacher solved.
@@ -17565,6 +17576,109 @@ Cut removes the blocks. Repack also requantizes the preceding down projection. R
 | repair | conditional | Requests | 24 | 15 | 2 | 0 | 13 | – | – | – | – | – |
 | repair | conditional | Other | 24 | 5 | 3 | 1 | 3 | – | – | – | – | – |
 | repair | conditional | First two extended | 144 | 39 | 11 | 6 | 34 | 111 | 7 | 104 | 3 | 29 |
+| reverse | base | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| reverse | base | Extended | 216 | 33 | 0 | 0 | 33 | 170 | 0 | 170 | 0 | 27 |
+| reverse | base | logic | 48 | 22 | 0 | 0 | 22 | – | – | – | – | – |
+| reverse | base | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| reverse | base | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| reverse | base | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| reverse | base | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| reverse | base | First two extended | 144 | 18 | 0 | 0 | 18 | 111 | 0 | 111 | 0 | 15 |
+| reverse | conditional | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| reverse | conditional | Extended | 216 | 58 | 0 | 0 | 58 | 170 | 0 | 170 | 0 | 48 |
+| reverse | conditional | logic | 48 | 22 | 0 | 0 | 22 | – | – | – | – | – |
+| reverse | conditional | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| reverse | conditional | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| reverse | conditional | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| reverse | conditional | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| reverse | conditional | First two extended | 144 | 39 | 0 | 0 | 39 | 111 | 0 | 111 | 0 | 33 |
+| paired | base | Brief | 216 | 28 | 1 | 1 | 28 | – | – | – | – | – |
+| paired | base | Extended | 216 | 33 | 9 | 5 | 29 | 170 | 7 | 163 | 4 | 24 |
+| paired | base | logic | 48 | 22 | 15 | 6 | 13 | – | – | – | – | – |
+| paired | base | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| paired | base | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| paired | base | Requests | 24 | 15 | 2 | 0 | 13 | – | – | – | – | – |
+| paired | base | Other | 24 | 5 | 4 | 2 | 3 | – | – | – | – | – |
+| paired | base | First two extended | 144 | 18 | 5 | 2 | 15 | 111 | 3 | 108 | 1 | 13 |
+| paired | conditional | Brief | 216 | 28 | 2 | 1 | 27 | – | – | – | – | – |
+| paired | conditional | Extended | 216 | 58 | 17 | 11 | 52 | 170 | 13 | 157 | 7 | 42 |
+| paired | conditional | logic | 48 | 22 | 14 | 5 | 13 | – | – | – | – | – |
+| paired | conditional | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| paired | conditional | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| paired | conditional | Requests | 24 | 15 | 2 | 0 | 13 | – | – | – | – | – |
+| paired | conditional | Other | 24 | 5 | 4 | 2 | 3 | – | – | – | – | – |
+| paired | conditional | First two extended | 144 | 39 | 12 | 8 | 35 | 111 | 8 | 103 | 4 | 29 |
+| swapped | base | Brief | 216 | 28 | 2 | 0 | 26 | – | – | – | – | – |
+| swapped | base | Extended | 216 | 33 | 3 | 3 | 33 | 170 | 3 | 167 | 3 | 27 |
+| swapped | base | logic | 48 | 22 | 16 | 7 | 13 | – | – | – | – | – |
+| swapped | base | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| swapped | base | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| swapped | base | Requests | 24 | 15 | 2 | 0 | 13 | – | – | – | – | – |
+| swapped | base | Other | 24 | 5 | 4 | 2 | 3 | – | – | – | – | – |
+| swapped | base | First two extended | 144 | 18 | 1 | 1 | 18 | 111 | 1 | 110 | 1 | 15 |
+| swapped | conditional | Brief | 216 | 28 | 2 | 0 | 26 | – | – | – | – | – |
+| swapped | conditional | Extended | 216 | 58 | 5 | 2 | 55 | 170 | 4 | 166 | 1 | 45 |
+| swapped | conditional | logic | 48 | 22 | 14 | 5 | 13 | – | – | – | – | – |
+| swapped | conditional | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| swapped | conditional | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| swapped | conditional | Requests | 24 | 15 | 2 | 0 | 13 | – | – | – | – | – |
+| swapped | conditional | Other | 24 | 5 | 4 | 2 | 3 | – | – | – | – | – |
+| swapped | conditional | First two extended | 144 | 39 | 5 | 2 | 36 | 111 | 4 | 107 | 1 | 30 |
+| project | tools | Search A | 72 | 9 | 9 | 0 | 0 | 27 | 4 | 23 | 0 | 0 |
+| project | tools | Read A | 24 | 10 | 10 | 0 | 0 | 18 | 7 | 11 | 0 | 0 |
+| project | tools | Search B | 120 | 13 | 13 | 0 | 0 | 20 | 4 | 16 | 0 | 0 |
+| project | tools | Read B | 24 | 11 | 11 | 0 | 0 | 15 | 8 | 7 | 0 | 0 |
+| cut | tools | Search A | 72 | 9 | 0 | 0 | 9 | 27 | 0 | 27 | 0 | 4 |
+| cut | tools | Read A | 24 | 10 | 0 | 0 | 10 | 18 | 0 | 18 | 0 | 7 |
+| cut | tools | Search B | 120 | 13 | 0 | 0 | 13 | 20 | 0 | 20 | 0 | 4 |
+| cut | tools | Read B | 24 | 11 | 0 | 0 | 11 | 15 | 0 | 15 | 0 | 8 |
+| repack | tools | Search A | 72 | 9 | 0 | 0 | 9 | 27 | 0 | 27 | 0 | 4 |
+| repack | tools | Read A | 24 | 10 | 0 | 0 | 10 | 18 | 0 | 18 | 0 | 7 |
+| repack | tools | Search B | 120 | 13 | 0 | 0 | 13 | 20 | 0 | 20 | 0 | 4 |
+| repack | tools | Read B | 24 | 11 | 0 | 0 | 11 | 15 | 0 | 15 | 0 | 8 |
+| repair | tools | Search A | 72 | 9 | 0 | 0 | 9 | 27 | 0 | 27 | 0 | 4 |
+| repair | tools | Read A | 24 | 10 | 0 | 0 | 10 | 18 | 0 | 18 | 0 | 7 |
+| repair | tools | Search B | 120 | 13 | 0 | 0 | 13 | 20 | 0 | 20 | 0 | 4 |
+| repair | tools | Read B | 24 | 11 | 0 | 0 | 11 | 15 | 0 | 15 | 0 | 8 |
+| reverse | tools | Search A | 72 | 9 | 0 | 0 | 9 | 27 | 0 | 27 | 0 | 4 |
+| reverse | tools | Read A | 24 | 10 | 0 | 0 | 10 | 18 | 0 | 18 | 0 | 7 |
+| reverse | tools | Search B | 120 | 13 | 0 | 0 | 13 | 20 | 0 | 20 | 0 | 4 |
+| reverse | tools | Read B | 24 | 11 | 0 | 0 | 11 | 15 | 0 | 15 | 0 | 8 |
+| paired | tools | Search A | 72 | 9 | 0 | 0 | 9 | 27 | 0 | 27 | 0 | 4 |
+| paired | tools | Read A | 24 | 10 | 0 | 0 | 10 | 18 | 0 | 18 | 0 | 7 |
+| paired | tools | Search B | 120 | 13 | 0 | 0 | 13 | 20 | 0 | 20 | 0 | 4 |
+| paired | tools | Read B | 24 | 11 | 0 | 0 | 11 | 15 | 0 | 15 | 0 | 8 |
+| swapped | tools | Search A | 72 | 9 | 0 | 0 | 9 | 27 | 0 | 27 | 0 | 4 |
+| swapped | tools | Read A | 24 | 10 | 0 | 0 | 10 | 18 | 0 | 18 | 0 | 7 |
+| swapped | tools | Search B | 120 | 13 | 0 | 0 | 13 | 20 | 0 | 20 | 0 | 4 |
+| swapped | tools | Read B | 24 | 11 | 0 | 0 | 11 | 15 | 0 | 15 | 0 | 8 |
+
+Execution time sums measured inference calls across a whole panel. The models can make different numbers of calls or generate different answer lengths. GPU buffers include the weights, cache and compute storage. These figures exclude host memory and file loading.
+
+| Panel | File | Inference seconds | GPU MiB |
+|---|---|---:|---:|
+| tools | project | 20.801 | 3,251.25 |
+| tools | cut | 7.725 | 2,138.40 |
+| tools | repack | 7.760 | 2,138.40 |
+| tools | repair | 7.325 | 2,138.40 |
+| tools | reverse | 7.716 | 2,138.40 |
+| tools | paired | 7.807 | 2,138.40 |
+| tools | swapped | 7.332 | 2,138.40 |
+
+### Where does the smaller file lose the search?
+
+Each model has the same offline evidence tools and 24 tokens per action. Search A has 72 problems and Search B has 120. Each has a separate 24-case reading control with the evidence supplied. First requires the designated initial tool and argument. Grounded requires retrieving the necessary evidence and returning the correct decision, record and measurement. Minimal additionally requires just the specified queries in the specified order. The main comparison above uses Minimal. Read requires a correct direct decision with no queries. Stages are counted independently.
+
+| Model | First A | Grounded A | Minimal A | Read A | First B | Grounded B | Minimal B | Read B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 54 | 39 | 27 | 18 | 29 | 23 | 20 | 15 |
+| project | 32 | 13 | 9 | 10 | 44 | 14 | 13 | 11 |
+| cut | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| repack | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| repair | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| swapped | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Do the shorter files finish their replies?
 
@@ -17580,6 +17694,12 @@ Each mode has 1,020 individual prompts with a 24-token answer limit. Extra count
 | repack | conditional | 0 | 0 | 0 | 1020 | 947.59 | 768.00 | 268.03 | 93.64 |
 | repair | base | 200 | 815 | 0 | 5 | 947.59 | 768.00 | 268.03 | 45.19 |
 | repair | conditional | 241 | 773 | 0 | 6 | 947.59 | 768.00 | 268.03 | 45.19 |
+| reverse | base | 0 | 0 | 0 | 1020 | 947.59 | 768.00 | 268.03 | 93.29 |
+| reverse | conditional | 0 | 0 | 0 | 1020 | 947.59 | 768.00 | 268.03 | 93.29 |
+| paired | base | 209 | 802 | 1 | 8 | 947.59 | 768.00 | 268.03 | 48.27 |
+| paired | conditional | 256 | 755 | 1 | 8 | 947.59 | 768.00 | 268.03 | 48.27 |
+| swapped | base | 201 | 814 | 0 | 5 | 947.59 | 768.00 | 268.03 | 46.44 |
+| swapped | conditional | 231 | 784 | 0 | 5 | 947.59 | 768.00 | 268.03 | 46.44 |
 
 ### Did the change to the down projection improve complete answers?
 
@@ -17591,10 +17711,22 @@ The two earlier panels provide 144 instruction pairs from 24 groups of people. C
 | base | repair | cut | Teacher | 0 | 4 | 4 | 0 | 3 | 0 | 21 | 0.2500 |
 | base | repair | repack | All | 0 | 5 | 5 | 0 | 3 | 0 | 21 | 0.2500 |
 | base | repair | repack | Teacher | 0 | 4 | 4 | 0 | 3 | 0 | 21 | 0.2500 |
+| base | repair | reverse | All | 0 | 5 | 5 | 0 | 3 | 0 | 21 | 0.2500 |
+| base | repair | reverse | Teacher | 0 | 4 | 4 | 0 | 3 | 0 | 21 | 0.2500 |
 | conditional | repair | cut | All | 0 | 11 | 11 | 0 | 7 | 0 | 17 | 0.0156 |
 | conditional | repair | cut | Teacher | 0 | 7 | 7 | 0 | 5 | 0 | 19 | 0.0625 |
 | conditional | repair | repack | All | 0 | 11 | 11 | 0 | 7 | 0 | 17 | 0.0156 |
 | conditional | repair | repack | Teacher | 0 | 7 | 7 | 0 | 5 | 0 | 19 | 0.0625 |
+| conditional | repair | reverse | All | 0 | 11 | 11 | 0 | 7 | 0 | 17 | 0.0156 |
+| conditional | repair | reverse | Teacher | 0 | 7 | 7 | 0 | 5 | 0 | 19 | 0.0625 |
+| base | paired | repair | All | 5 | 5 | 1 | 1 | 1 | 1 | 22 | 1.0000 |
+| base | paired | repair | Teacher | 4 | 3 | 0 | 1 | 0 | 1 | 23 | 1.0000 |
+| base | paired | swapped | All | 1 | 5 | 4 | 0 | 2 | 0 | 22 | 0.5000 |
+| base | paired | swapped | Teacher | 1 | 3 | 2 | 0 | 2 | 0 | 22 | 0.5000 |
+| conditional | paired | repair | All | 11 | 12 | 2 | 1 | 2 | 1 | 21 | 1.0000 |
+| conditional | paired | repair | Teacher | 7 | 8 | 1 | 0 | 1 | 0 | 23 | 1.0000 |
+| conditional | paired | swapped | All | 5 | 12 | 7 | 0 | 5 | 0 | 19 | 0.0625 |
+| conditional | paired | swapped | Teacher | 4 | 8 | 4 | 0 | 3 | 0 | 21 | 0.2500 |
 
 ### Which stage of generation changed the decision?
 

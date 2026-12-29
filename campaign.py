@@ -1837,6 +1837,11 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_depth_trial.job(depth_arm, "fresh")
                                                     for depth_model in rule_depth_patch.FILES:
                                                         yield rule_depth_patch.job(depth_model)
+                                                    yield rule_depth_trial.mix.extra.job()
+                                                    yield rule_depth_trial.mix.job()
+                                                    for depth_task in rule_depth_trial.TASKS:
+                                                        for depth_arm in rule_depth_trial.mix.ARMS:
+                                                            yield rule_depth_trial.job(depth_arm, depth_task)
                                                     yield rule_clue_fit.job()
                                                     for clue_task in ("Fifth","tools","logic"):
                                                         for clue_file in rule_clue_fit.METHODS:

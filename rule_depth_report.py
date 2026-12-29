@@ -69,6 +69,30 @@ def differences(data):
     ]
 
 
+def coverage(data):
+    out = []
+    for arm, (brief, twins) in trial.mix.ARMS.items():
+        values = data["errors"][arm]
+        out.append(
+            row(
+                arm,
+                "Brief" if brief else "Extended",
+                "Changed" if twins else "Repeated",
+                *(f"{values[k]:.4f}" for k in fit.KINDS),
+            )
+        )
+    return [
+        "### Did fitting both instructions and both decisions help?",
+        "",
+        "The [coverage test](ACTIVATIONS.md#does-calibration-need-both-instructions-and-both-decisions) keeps the original 44 fitting prompts. It adds twelve new rule pairs drawn from the same teacher-solved training groups, changing only the instruction format between the two logic conditions. The action conditions either repeat all twelve original training sequences or use their matched counterparts. In each matched case the missing observations and first two requests are unchanged, while the final judgment flips. Every variant fits 1,870 positions and changes only the same down projection. Errors below use the original 22 calibration check prompts. Logic check prompts have the extended instruction. Generated replies are evaluated separately.",
+        "",
+        "| File | Additional rule prompts | Added actions | General error | Action error | Logic error |",
+        "|---|---|---|---:|---:|---:|",
+        *out,
+        "",
+    ]
+
+
 def immediate_sets(flags):
     groups = trial.r.b.TEST
     result = {}
@@ -228,6 +252,45 @@ def short(files, arms):
     ]
 
 
+def stages(models):
+    b = trial.broad
+
+    def values(k, s):
+        a = s["first"]
+        z = s["second"]
+        return row(
+            k,
+            a["first"],
+            a["grounded"],
+            len(a["tools"]),
+            len(a["reading"]),
+            len(z["first"]),
+            len(z["correct"]),
+            len(z["minimal"]),
+            len(z["reading"]),
+        )
+
+    rows = [values("120B teacher", b.g.teacher("direct"))]
+    for k in ("project", *models):
+        path = (
+            b.trial.marker(k, "tools") if k == "project" else trial.marker(k, "tools")
+        )
+        rec = trial.read(path)
+        if trial.digest(rec["data"]) != rec["digest"]:
+            raise ValueError("Changed tool actions")
+        rows.append(values(k, b.c.score(rec["data"], rec["config"])))
+    return [
+        "### Where does the smaller file lose the search?",
+        "",
+        "Each model has the same offline evidence tools and 24 tokens per action. Search A has 72 problems and Search B has 120. Each has a separate 24-case reading control with the evidence supplied. First requires the designated initial tool and argument. Grounded requires retrieving the necessary evidence and returning the correct decision, record and measurement. Minimal additionally requires just the specified queries in the specified order. The main comparison above uses Minimal. Read requires a correct direct decision with no queries. Stages are counted independently.",
+        "",
+        "| Model | First A | Grounded A | Minimal A | Read A | First B | Grounded B | Minimal B | Read B |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def external(task, files, arms):
     b = trial.broad
     mode = "direct" if task == "tools" else task
@@ -262,7 +325,11 @@ def report():
         paired = trial.pair.checked()
         files = {**files, **paired["files"]}
         lines.extend(differences(paired))
-    rows, costs, comparisons = [], [], []
+    if trial.mix.DONE.exists():
+        mixed = trial.mix.checked()
+        files = {**files, **mixed["files"]}
+        lines.extend(coverage(mixed))
+    rows, costs, comparisons, actions = [], [], [], []
     for task in trial.TASKS:
         arms = [k for k in files if trial.marker(k, task).exists()]
         if not arms:
@@ -274,6 +341,8 @@ def report():
             values, resources = external(task, files, arms)
             rows.extend(values)
             costs.extend(resources)
+            if task == "tools":
+                actions = stages(arms)
     if rows:
         lines.extend(
             [
@@ -298,6 +367,7 @@ def report():
                 "",
             ]
         )
+    lines.extend(actions)
     lines.extend(comparisons)
     lines.extend(patches(files))
     return lines

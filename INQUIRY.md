@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**The 1.62B model recovered the ability to finish replies but lost most of the teacher’s successes.** Removing ten blocks saved 29.1% of the file. On 1,020 short prompts, plain removal yielded no correct answers. Repairing one projection restored 200. The 2.39B student got 419 right. On two extended logic panels the smaller file kept only four of 111 teacher successes.
+**The 1.62B model recovered the ability to finish replies but lost most of the teacher’s successes.** Removing ten blocks saved 29.1% of the file. On 1,020 short prompts, plain removal yielded no correct answers. Repairing one projection restored 200. The 2.39B student got 419 right. On two extended logic panels the smaller file kept only four of 111 teacher successes. It completed none of 192 searches.
 
-[Which answers survived?](INQUIRY.md#did-the-smaller-file-still-work) · [How did we remove ten blocks?](INQUIRY.md#what-happened-when-we-removed-ten-blocks) · [What did the average error miss?](INQUIRY.md#what-did-the-average-error-miss)
+[Could it still use tools?](INQUIRY.md#could-the-16-block-model-still-use-tools) · [Which answers survived?](INQUIRY.md#did-the-smaller-file-still-work) · [Did matching the rule change help?](INQUIRY.md#did-matching-the-rule-change-help) · [How did we remove ten blocks?](INQUIRY.md#what-happened-when-we-removed-ten-blocks) · [What did the average error miss?](INQUIRY.md#what-did-the-average-error-miss)
 
 On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 of 72 pairs after work. With immediate answers the score rose from 12 to 25. The new method lost six earlier successes after work and seven in the immediate comparison. On this one puzzle generator, the 120B teacher solved 58 of 72 after work. The adapter kept 19 of those 58, up from eight. It missed 39.
 
@@ -6485,3 +6485,37 @@ The next [position test](ACTIVATIONS.md#is-the-error-at-the-answer-boundary-or-i
 Each logic pair requires two answers to be correct. The other rows count individual responses. On Confirmation and Fourth, Project solved 15 of the 111 pairs the 120B teacher solved under its longer budget. The repair retained two of those 15 and added two. With the same conditional clue adapter on each file, the count fell from 33 to seven. The short tool requests measure the next action. They cannot establish success on a complete search.
 
 For this batch and context the [GPU buffers](reports/cognition.md#do-the-shorter-files-finish-their-replies) fell from 2,856.47 to 1,983.62 MiB. The entire short trial took 66.38 seconds for Project, 93.05 for plain removal and 45.19 for the ordinary repair. These timings include multiple modes, rollback and loading. Generation length depends on when each model stops, so this comparison cannot establish single-request latency.
+
+### Did matching the rule change help?
+
+**The smaller activation error did not improve the primary result.** On Confirmation and Fourth, both standalone repairs solved five of 144 extended pairs. Switching to the paired repair gained one pair and lost one. Its new success was outside the 111 the 120B teacher solved. It lost one of the four teacher successes kept by the ordinary repair.
+
+| File at 1.62B | Correct replies /1,020 | Tool requests /24 | Extended pairs /144 | Kept /111 teacher successes |
+|---|---:|---:|---:|---:|
+| Ordinary repair | 200 | 2 | 5 | 4 |
+| Paired repair | 209 | 2 | 5 | 3 |
+| Reversed differences | 201 | 2 | 1 | 1 |
+| Ordinary with conditional adapter | 241 | 2 | 11 | 7 |
+| Paired with conditional adapter | 256 | 2 | 12 | 8 |
+| Reversed differences with conditional adapter | 231 | 2 | 5 | 4 |
+
+The [same-size comparison](reports/cognition.md#did-the-change-to-the-down-projection-improve-complete-answers) showed that the paired repair gained four pairs over reversing the differences. Only two of 24 groups improved and 22 tied. The grouped p-value was 0.5. The small advantage with the conditional adapter over the ordinary repair came from two gains and one loss. Both results leave substantial uncertainty.
+
+The other reversal control subtracts the entire fitted update, including its shared component. All 1,020 replies then hit the answer limit. Changing just the paired component left 1,015 completed replies. These results separate the ability to finish an answer from the ability to respond correctly when a rule changes.
+
+The [next calibration test](ACTIVATIONS.md#does-calibration-need-both-instructions-and-both-decisions) changes the instruction format and whether both sides of a decision are shown in training. Both factors are tested at a fixed number of fitting positions. This is a follow-up on known weaknesses. Independent replication would be needed before claiming transfer.
+
+### Could the 16-block model still use tools?
+
+**Neither positive repair completed a single search.** We tested the standalone files with the same offline tools, sources and limit of 24 tokens per action. Across two panels, each repaired model made six correct first requests and reached no correct final decision. The reading control supplied all necessary evidence. Both repairs failed there as well. Improving the choice of search query alone cannot recover these losses.
+
+| Model | First request /192 | Grounded decision /192 | Minimal search /192 | Reading /48 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 83 | 62 | 47 | 33 |
+| 2.39B Project | 76 | 27 | 22 | 21 |
+| 1.62B ordinary repair | 6 | 0 | 0 | 0 |
+| 1.62B paired repair | 6 | 0 | 0 | 0 |
+
+The [stage breakdown](reports/cognition.md#where-does-the-smaller-file-lose-the-search) checks the first tool and argument. A grounded decision requires obtaining the necessary records and returning the correct decision, record and measurement. Minimal search additionally requires exactly the designated calls in order. The reading controls require no searches.
+
+Project already missed 39 of the teacher’s 47 minimal search successes and 18 of its 33 correct readings. The ordinary and paired repairs lost the remaining eight searches and 15 readings. GPU buffers fell from 3,251.25 to 2,138.40 MiB at this context and batch size. Fewer valid calls also shorten a run. Shorter total time on failed searches cannot establish a usable speedup.

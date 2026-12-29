@@ -194,3 +194,50 @@ class MatchedFileTests(TestCase):
         scores["logic"].pop()
         with self.assertRaises(ValueError):
             report.completion("cut", data)
+
+
+class CoverageTests(TestCase):
+    def test_position_budget_and_holdout(self):
+        def layout(rows):
+            kind = np.concatenate([np.repeat(k, n) for k, _, n in rows])
+            part = np.concatenate([np.repeat(s, n) for _, s, n in rows])
+            return None, None, kind, part, np.zeros(len(kind), dtype=bool)
+
+        old = layout(
+            [
+                ("logic", "check", 264),
+                ("logic", "fit", 528),
+                ("general", "fit", 176),
+                ("tools", "fit", 319),
+                ("tools", "select", 120),
+            ]
+        )
+        new = layout(
+            [("long", "fit", 528), ("mixed", "fit", 528), ("twin", "fit", 319)]
+        )
+        choices = trial.mix.indices(old, new)
+        self.assertEqual(set(choices), set(trial.mix.ARMS))
+        for arm, idx in choices.items():
+            brief, twin = trial.mix.ARMS[arm]
+            self.assertEqual(len(idx), 1870)
+            self.assertEqual(len(set(idx)), 1870 if twin else 1551)
+            self.assertFalse(set(idx) & set(np.flatnonzero(old[3] != "fit")))
+            selected = idx[idx >= len(old[2])] - len(old[2])
+            self.assertEqual(int((new[2][selected] == "mixed").sum()), 528 * brief)
+            self.assertEqual(int((new[2][selected] == "twin").sum()), 319 * twin)
+            for task in trial.TASKS:
+                self.assertIn(trial.mix.DONE, trial.job(arm, task).requires)
+        new[3][0] = "bad"
+        with self.assertRaises(ValueError):
+            trial.mix.indices(old, new)
+
+    def test_matched_action(self):
+        check = trial.mix.extra.check_tool
+        x = ([1, 2, 3, 7, 8, 9], 3)
+        y = ([2, 1, 3, 7, 8, 9], 3)
+        z = ([2, 1, 3, 7, 5, 9], 3)
+        check(x, y, False)
+        check(x, z, True)
+        for b, change in ((y, True), (z, False), (x, False)):
+            with self.assertRaises(ValueError):
+                check(x, b, change)
