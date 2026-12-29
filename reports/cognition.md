@@ -26594,6 +26594,113 @@ Each row below restores one layer to full width in two orders, averaging the cha
 | 24 | +0.297 | -0.086 | +0.194 | -0.112 | +0.271 | -0.031 | +0.294 | -0.143 | +0.182 | -0.047 | +0.276 | -0.161 |
 | 25 | +0.010 | -0.435 | -1.384 | +0.755 | -0.039 | -0.471 | -1.286 | +0.740 | +0.081 | -0.539 | -1.484 | +0.857 |
 
+### Can a single rank correct the opening tool choice?
+
+The [projection experiment](ACTIVATIONS.md#can-the-final-projection-remove-the-measurement-shift-without-a-tag) uses 48 Select openings and 392 protected positions in each model. Empty and Other give the mean database minus web score with no measurement and with an unrelated measurement. Matched subtracts the appropriate mean, Common subtracts their average and Reversed exchanges them. The last three columns give the Frobenius norm of the added weight matrix.
+
+| Model | Empty | Other | Matched | Common | Reversed |
+|---|---:|---:|---:|---:|---:|
+| during | +0.195 | +3.117 | 0.4864 | 0.2506 | 0.1766 |
+| aligned24-alone | -0.896 | -0.078 | 0.0806 | 0.1581 | 0.2938 |
+| half-high | +1.766 | +2.766 | 0.6720 | 0.5572 | 0.4504 |
+
+Tagged applies the shift directly at the final residual using the known measurement condition. The edit must infer the correction from the model’s own activations. Both compete against the full vocabulary. Empty and Other require both card states correct. Four requires all four openings for one decision. Each count is out of 12. Kept counts previously correct pairs retained by the edit out of the 24 possible pairs. Shift is the remaining mean effect of the unrelated measurement. Error is the mean absolute difference between requested and achieved shifts in logits. Reworded uses the same decisions as Check.
+
+| Model | Sample | Edit | Tagged empty | Tagged other | Tagged four | Edit empty | Edit other | Edit four | Kept | Shift | Error |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| during | Select | before | – | – | – | 11 | 0 | 0 | 11 | +2.922 | – |
+| during | Select | matched | 11 | 8 | 8 | 11 | 9 | 9 | 11 | +0.138 | 0.146 |
+| during | Select | common | 2 | 0 | 0 | 2 | 0 | 0 | 2 | +2.997 | 0.091 |
+| during | Select | reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +5.818 | 0.063 |
+| during | Check | before | – | – | – | 11 | 0 | 0 | 11 | +2.688 | – |
+| during | Check | matched | 12 | 9 | 9 | 12 | 8 | 8 | 11 | +0.221 | 0.557 |
+| during | Check | common | 3 | 1 | 0 | 7 | 2 | 1 | 7 | +2.878 | 0.293 |
+| during | Check | reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +5.516 | 0.173 |
+| during | Reworded | before | – | – | – | 10 | 0 | 0 | 10 | +3.357 | – |
+| during | Reworded | matched | 10 | 11 | 9 | 9 | 3 | 3 | 7 | +0.667 | 1.354 |
+| during | Reworded | common | 0 | 4 | 0 | 1 | 1 | 0 | 1 | +3.354 | 0.527 |
+| during | Reworded | reversed | 0 | 0 | 0 | 0 | 1 | 0 | 0 | +6.018 | 0.359 |
+| aligned24-alone | Select | before | – | – | – | 0 | 0 | 0 | 0 | +0.818 | – |
+| aligned24-alone | Select | matched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -0.003 | 0.041 |
+| aligned24-alone | Select | common | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0.740 | 0.054 |
+| aligned24-alone | Select | reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +1.487 | 0.095 |
+| aligned24-alone | Check | before | – | – | – | 0 | 0 | 0 | 0 | +0.833 | – |
+| aligned24-alone | Check | matched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0.055 | 0.104 |
+| aligned24-alone | Check | common | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0.682 | 0.229 |
+| aligned24-alone | Check | reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +1.310 | 0.395 |
+| aligned24-alone | Reworded | before | – | – | – | 0 | 0 | 0 | 0 | +0.951 | – |
+| aligned24-alone | Reworded | matched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0.029 | 0.141 |
+| aligned24-alone | Reworded | common | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0.609 | 0.233 |
+| aligned24-alone | Reworded | reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +1.190 | 0.380 |
+| half-high | Select | before | – | – | – | 1 | 0 | 0 | 1 | +1.000 | – |
+| half-high | Select | matched | 6 | 2 | 2 | 7 | 3 | 3 | 1 | +0.266 | 0.215 |
+| half-high | Select | common | 5 | 2 | 2 | 6 | 1 | 1 | 0 | +1.221 | 0.176 |
+| half-high | Select | reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +2.198 | 0.152 |
+| half-high | Check | before | – | – | – | 0 | 0 | 0 | 0 | +1.016 | – |
+| half-high | Check | matched | 10 | 4 | 4 | 8 | 3 | 3 | 0 | +0.799 | 0.600 |
+| half-high | Check | common | 4 | 2 | 0 | 2 | 0 | 0 | 0 | +1.620 | 0.476 |
+| half-high | Check | reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +2.451 | 0.373 |
+| half-high | Reworded | before | – | – | – | 3 | 0 | 0 | 3 | +1.438 | – |
+| half-high | Reworded | matched | 1 | 0 | 0 | 1 | 0 | 0 | 0 | +1.508 | 0.704 |
+| half-high | Reworded | common | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +2.211 | 0.574 |
+| half-high | Reworded | reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +2.982 | 0.468 |
+
+Only half-high was exported. Each variant adds 11,520 parameters and 23,040 bytes for a total of 2,969,627,904 parameters in 1,716,809,600 bytes. Reloading each adapter and its base reproduced every measured opening score and choice. Removing the edit restored the original measurements in all three models. A correct opening alone cannot establish successful research or reasoning.
+
+### Did the projection correct independent searches?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | center-matched | intact | All searches | 192 | 29 | 45 | 30 | 14 | 47 | 19 | 28 | 12 | 3 |
+| direct | center-matched | intact | All readings | 48 | 36 | 39 | 5 | 2 | 33 | 30 | 3 | 4 | 2 |
+| direct | center-matched | half-high | All searches | 192 | 62 | 45 | 10 | 27 | 47 | 19 | 28 | 0 | 11 |
+| direct | center-matched | half-high | All readings | 48 | 38 | 39 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | center-matched | during | All searches | 192 | 105 | 45 | 12 | 72 | 47 | 19 | 28 | 2 | 20 |
+| direct | center-matched | during | All readings | 48 | 37 | 39 | 4 | 2 | 33 | 30 | 3 | 3 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | center-matched | Database then web | 96 | 0 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-matched | Database | 48 | 0 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-matched | Web | 48 | 29 | 25 | 10 | 14 | 6 | 1 | 0 | 0 | 0 | 7 | 0 |
+| direct | center-matched | Read | 48 | 36 | 39 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+
+The table below counts individual tool decisions against half-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | half-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | center-matched | Database then web | 96 | 29 | 10 | 0 | 19 | 0 | 17 | 1 | 0 | 0 | 1 | 0 |
+| direct | center-matched | Database | 48 | 16 | 10 | 1 | 7 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-matched | Web | 48 | 17 | 25 | 9 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| direct | center-matched | Read | 48 | 38 | 39 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | center-matched | intact | All searches | All | 30 | 14 | 10 | 6 | 8 | 0.0802612 |
+| direct | center-matched | intact | All searches | Teacher | 12 | 3 | 9 | 2 | 13 | 0.046875 |
+| direct | center-matched | intact | All readings | All | 5 | 2 | 5 | 2 | 17 | 0.453125 |
+| direct | center-matched | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | center-matched | half-high | All searches | All | 10 | 27 | 5 | 12 | 7 | 0.0259399 |
+| direct | center-matched | half-high | All searches | Teacher | 0 | 11 | 0 | 7 | 17 | 0.015625 |
+| direct | center-matched | half-high | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | center-matched | half-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | center-matched | during | All searches | All | 12 | 72 | 1 | 22 | 1 | 1.43051e-06 |
+| direct | center-matched | during | All searches | Teacher | 2 | 20 | 1 | 11 | 12 | 0.00390625 |
+| direct | center-matched | during | All readings | All | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | center-matched | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | center-matched | 18.44 | 3,554.68 |
+
 ### How much did the answer boundary change the score?
 
 The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of-supplied-work) replays eight questions per row with the same supplied work in the deployment engine. Close ends only the work field. Reserved appends the two additional controller tokens. Exact requires every target token through stop. Text requires a finished reply equal to the target after stripping outer whitespace. Unfinished means no stop. Gains and losses compare text successes. The diagnostic gives prior work that can contain the answer.

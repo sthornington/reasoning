@@ -2,6 +2,8 @@
 
 Restoring half the removed weights brought the best of four layouts to 14 of 48 reasoning pairs, up from six. It kept 13 of the 120B teacher’s 41 successes. The full student solved 28 pairs.
 
+A [rank-one edit](INQUIRY.md#did-the-weight-edit-work-without-a-hint) brought the full student from zero to eight of twelve tool choices correct across four evidence conditions. Three held up when reworded. The 1.72 GB version recovered three and lost all three when reworded. In complete searches its score fell from 62 to 45 of 192.
+
 The [case comparison](INQUIRY.md#which-decisions-came-back-after-restoring-weights) tracks teacher successes across two file sizes. In games, Half High produced the right order in eleven of twelve trials but followed the required format in only two. We keep the exact score for deployment.
 
 Cutting 17% of the parameters in the first reduced file saved 7.4% of server buffer memory but dropped unaided reasoning from 28 to 6 of 48 pairs. Both students took about 184 seconds to generate their answers. The 120B teacher solved 41 pairs.
@@ -8207,6 +8209,35 @@ Half Low kept four arithmetic pairs compared with one for Half High. They shared
 The games separate choosing what to test from reporting what happened. Depth High made both legal probes in six games but gave no correct orders. Half High made both probes in all twelve and gave eleven correct orders. Nine of those contained spaces or commas that broke the required answer format. We have no evidence here that a more forgiving reader would repair the reasoning losses.
 
 Half High used 3,554.65 MiB in server buffers compared with 3,691.20 MiB for the full student. It generated 98,278 tokens in 199.50 seconds against 87,931 in 184.75 seconds. The outputs differ in length and each timing is a single run. The [next experiment](ACTIVATIONS.md#can-the-final-projection-remove-the-measurement-shift-without-a-tag) asks whether a rank-one change to Half High can rescue the tool choice without a hint.
+
+### Did the weight edit work without a hint?
+
+**A single extra rank changed which tool the full student chose. Only three of twelve decisions survived both phrasings.** In each decision we change whether the model already has a reference card and independently vary an unrelated measurement. The model has to choose the right first token for all four combinations, including switching between a database and the web. Any other answer or action counts as a failure.
+
+We took the [measured shift in preference](INQUIRY.md#why-did-the-tool-choice-flip) and fitted one row of weights on 48 separate openings. Its direction in the last feed-forward layer comes from the difference between the two tool outputs. The model receives no condition label at inference. Common uses one correction for both displays. Reversed exchanges the target corrections. Each uses the same rank and protected positions.
+
+| Model | Before | Matched | Common | Reversed | Matched reworded | Matched under both wordings |
+|---|---:|---:|---:|---:|---:|---:|
+| Full student | 0 | 8 | 1 | 0 | 3 | 3 |
+| Reduced parent | 0 | 0 | 0 | 0 | 0 | 0 |
+| Half High | 0 | 3 | 0 | 0 | 0 | 0 |
+
+These [opening tests](reports/cognition.md#can-a-single-rank-correct-the-opening-tool-choice) reuse diagnostic examples. The first four scores use the Check wording. Each column is out of twelve. The full student's average preference shift from the irrelevant measurement fell from 2.688 to 0.221 logits. On the reduced parent the shift also fell, from 0.833 to 0.055, yet every decision still failed. Correcting this one bias cannot restore a missing response to the card.
+
+We also tried supplying the true measurement condition directly at the last activation as a diagnostic. This raised the full student's reworded score to nine. Half High still scored zero on that wording, even with the condition supplied. Improving the estimate of that condition alone has limited scope here.
+
+Only Half High was exported. The new weights added 23,040 bytes. Reloading the model and adapter reproduced every tested opening, and removing the edit restored the original scores.
+
+**The exported edit failed the [complete search test](reports/cognition.md#did-the-projection-correct-independent-searches).** With 24 tokens per action on two offline catalogs, it gained ten searches and lost 27. Of the 47 cases the teacher solved on this budget, the parent kept 30 and the edit kept 19. All eleven lost teacher successes were previously solved by the parent. No new teacher success was recovered.
+
+| Required actions | Cases | Half High | Matched edit | Gained | Lost | Losses at first call |
+|---|---:|---:|---:|---:|---:|---:|
+| Database then web | 96 | 29 | 10 | 0 | 19 | 17 |
+| Database only | 48 | 16 | 10 | 1 | 7 | 7 |
+| Web only | 48 | 17 | 25 | 9 | 1 | 1 |
+| Supplied evidence | 48 | 38 | 39 | 1 | 0 | — |
+
+Nine of the ten search gains came when only the web was needed. Twenty-five of the 27 losses occurred at the first required call. The signal to protect in a follow-up is the distinction between the missing card and an already supplied card. The next comparison should test whether a change preserves each previously correct database call while recovering web calls.
 
 ### Why did the tool choice flip?
 
