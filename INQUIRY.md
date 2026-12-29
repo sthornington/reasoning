@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-A layer 22 edit raised completed searches from 62 to 91 of 192 in the 1.72 GB student. It gained 36 cases and lost seven. It still missed 45 of the full student's 105 successes. At the short budget it kept 27 of the 120B teacher's 47 successes, down from 30 before the edit.
+A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
+
+The [reasoning comparison](INQUIRY.md#did-the-tool-edit-preserve-unaided-reasoning) allowed 768 tokens per question or game turn. On the separate 24-token search test, completed searches rose from 62 to 91 of 192. The edit gained 36 cases and lost seven. It still missed 45 of the full student's 105 successes. At the short budget it kept 27 of the 120B teacher's 47 successes, down from 30 before the edit.
 
 On [another year of records](INQUIRY.md#did-the-search-gain-hold-under-both-wordings), the same edit raised searches completed under both phrasings from 21 to 52 of 120. It kept 32 of the teacher's 45 successes, up from 15. All twelve topics improved. No decision survived every change of display and wording with the correct final evidence.
 
@@ -8302,6 +8304,27 @@ The [paired comparison](reports/cognition.md#did-the-signed-edits-preserve-the-d
 On the [four-display switch test](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears) in the second catalog, layer 22 made the right requests in all displays on eight of 24 decisions. Half High and the final layer edit each scored zero. Only one of those eight decisions also passed every subsequent step in all four displays.
 
 Compared directly with the full student, the edited model kept 60 of 105 searches, missed 45 and added 31 others. The 120B teacher itself solved only 47 searches at 24 tokens per action but solved 188 at 768. The [deliberation comparison](ACTIVATIONS.md#does-the-signed-projection-survive-deliberation) therefore needs a matching longer run on each file. This short trial gives evidence for changing the site of a weight edit. It cannot establish conservation of teacher performance.
+
+### Did the tool edit preserve unaided reasoning?
+
+**The 1.72 GB student gained three reasoning pairs and lost one. It missed 26 of the teacher's 41 successes.** On the [same independent sample](reports/cognition.md#did-the-allocation-choices-work-on-a-new-draw) the edit recovered two ordering pairs and one letter riddle. It broke one ordering pair. Both versions answered 47 of the 112 individual questions correctly, including those with evidence supplied. More of the right answers occurred together on both sides of a changed premise. This small difference on one draw offers weak evidence of a general improvement.
+
+| Capability | 120B teacher | Full student | Half High | Layer 22 | Teacher successes missed by layer 22 |
+|---|---:|---:|---:|---:|---:|
+| Arithmetic /8 | 8 | 8 | 1 | 1 | 7 |
+| Ordering /8 | 8 | 8 | 4 | 5 | 3 |
+| Grid transformations /8 | 8 | 8 | 7 | 7 | 1 |
+| Exactly one true statement /8 | 7 | 1 | 0 | 0 | 7 |
+| Letter riddles /8 | 8 | 0 | 0 | 1 | 7 |
+| Rule induction /8 | 2 | 3 | 2 | 2 | 1 |
+| Unaided pairs /48 | 41 | 28 | 14 | 16 | 26 |
+| Evidence supplied /8 | 8 | 6 | 3 | 3 | 5 |
+| Games with exact replies /12 | 12 | 9 | 2 | 2 | 10 |
+| Correct game orders including separators /12 | 12 | 12 | 11 | 12 | 0 |
+
+Both compressed files solved one rule pair missed by the teacher. Equal totals also hid changes on the evidence questions and games. The edit gained one and lost one in each. All four models completed both legal probes in every game. Ten of the edited student's final answers contained extra spaces or commas between the correct three letters. The last row isolates that formatting error. The strict score remains two.
+
+The [layer selection](INQUIRY.md#did-an-earlier-layer-distinguish-a-missing-card-from-a-supplied-one) used the opening tool decision. This comparison checks collateral effects on familiar task families that were excluded from that selection. Both systems had up to 768 tokens per question or turn. The students reserved 27 tokens to finish. The edited file used 94,962 tokens and 216.89 seconds in generation, compared with 98,278 tokens and 199.50 seconds before the edit. Server buffers rose from 3,554.65 to 3,554.68 MiB. Each timing is a single run.
 
 ### Did the search gain hold under both wordings?
 

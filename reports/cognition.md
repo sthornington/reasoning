@@ -27666,6 +27666,7 @@ The [independent sample](ACTIVATIONS.md#do-the-two-allocation-rules-transfer-to-
 | depth-low | 13 | 3 | 38 | 0 | 0 | 0 | 0 | 0 | 94036 | 186.57 | 3,418.06 |
 | half-high | 47 | 14 | 28 | 3 | 12 | 2 | 9 | 11 | 98278 | 199.50 | 3,554.65 |
 | half-low | 46 | 13 | 28 | 3 | 11 | 1 | 4 | 5 | 84898 | 180.07 | 3,554.65 |
+| contrast-site | 47 | 16 | 26 | 3 | 12 | 2 | 10 | 12 | 94962 | 216.89 | 3,554.68 |
 
 Both sides have up to 768 tokens per question or game turn. The teacher chooses when to stop. Students reserve the last 27 tokens for ending their work and giving an answer. These are comparisons of the configured systems.
 
@@ -27722,6 +27723,13 @@ Each row below covers 16 individual questions. Wrong includes completed replies 
 | half-low | logic | 1 | 15 | 0 | 0 | 1 | 14 | 0 | 0 | 11632 |
 | half-low | riddle | 0 | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 1799 |
 | half-low | rule | 1 | 15 | 0 | 0 | 0 | 5 | 0 | 1 | 12108 |
+| contrast-site | balance | 3 | 13 | 0 | 0 | 3 | 13 | 0 | 0 | 9106 |
+| contrast-site | order | 11 | 5 | 0 | 0 | 11 | 5 | 0 | 0 | 11629 |
+| contrast-site | grid | 14 | 2 | 0 | 0 | 14 | 2 | 0 | 0 | 6806 |
+| contrast-site | evidence | 11 | 5 | 0 | 0 | 11 | 5 | 0 | 0 | 10484 |
+| contrast-site | logic | 2 | 14 | 0 | 0 | 2 | 13 | 0 | 0 | 11940 |
+| contrast-site | riddle | 2 | 14 | 0 | 0 | 2 | 14 | 0 | 0 | 7914 |
+| contrast-site | rule | 4 | 12 | 0 | 0 | 2 | 3 | 0 | 2 | 12112 |
 
 Each word riddle asks for three letters from invented strings. First, Middle and Last count matches to the correct output positions among all 16 questions. Only replies with three letters earn any position credit here. Exact requires all three. Draw is the new sample. Fresh and Locked are the earlier comparisons on separate questions from the same generators.
 
@@ -27738,6 +27746,7 @@ Each word riddle asks for three letters from invented strings. First, Middle and
 | draw | depth-low | 3 | 2 | 1 | 0 | 0 |
 | draw | half-high | 11 | 11 | 2 | 5 | 2 |
 | draw | half-low | 13 | 13 | 0 | 2 | 0 |
+| draw | contrast-site | 8 | 7 | 2 | 6 | 2 |
 
 The sixteen logic questions require exactly one true statement. For each reply, we counted how many statements would be true if its proposed person held the key. Invalid includes unfinished responses and replies outside the four names. This diagnostic does not show how the model arrived at the answer.
 
@@ -27754,6 +27763,7 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | draw | depth-low | 0 | 1 | 6 | 9 | 0 | 0 |
 | draw | half-high | 0 | 1 | 9 | 4 | 1 | 1 |
 | draw | half-low | 1 | 1 | 5 | 7 | 1 | 1 |
+| draw | contrast-site | 0 | 2 | 8 | 6 | 0 | 0 |
 
 | Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -27883,6 +27893,24 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | draw | half-low | half-high | rule | 8 | 2 | 0 | 0 | 2 | 2 | 0 | 2 | 0 | 1 |
 | draw | half-low | half-high | games | 12 | 2 | 1 | 1 | 2 | 12 | 1 | 11 | 1 | 2 |
 | draw | half-low | half-high | All pairs | 56 | 17 | 16 | 9 | 10 | 49 | 16 | 33 | 9 | 9 |
+| draw | contrast-site | during | balance | 8 | 8 | 1 | 0 | 7 | 8 | 1 | 7 | 0 | 7 |
+| draw | contrast-site | during | order | 8 | 8 | 5 | 0 | 3 | 8 | 5 | 3 | 0 | 3 |
+| draw | contrast-site | during | grid | 8 | 8 | 7 | 0 | 1 | 8 | 7 | 1 | 0 | 1 |
+| draw | contrast-site | during | evidence | 8 | 6 | 3 | 0 | 3 | 8 | 3 | 5 | 0 | 3 |
+| draw | contrast-site | during | logic | 8 | 1 | 0 | 0 | 1 | 7 | 0 | 7 | 0 | 1 |
+| draw | contrast-site | during | riddle | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| draw | contrast-site | during | rule | 8 | 3 | 2 | 0 | 1 | 2 | 1 | 1 | 0 | 1 |
+| draw | contrast-site | during | games | 12 | 9 | 2 | 1 | 8 | 12 | 2 | 10 | 1 | 8 |
+| draw | contrast-site | during | All pairs | 56 | 34 | 19 | 1 | 16 | 49 | 18 | 31 | 1 | 16 |
+| draw | contrast-site | half-high | balance | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| draw | contrast-site | half-high | order | 8 | 4 | 5 | 2 | 1 | 8 | 5 | 3 | 2 | 1 |
+| draw | contrast-site | half-high | grid | 8 | 7 | 7 | 0 | 0 | 8 | 7 | 1 | 0 | 0 |
+| draw | contrast-site | half-high | evidence | 8 | 3 | 3 | 1 | 1 | 8 | 3 | 5 | 1 | 1 |
+| draw | contrast-site | half-high | logic | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| draw | contrast-site | half-high | riddle | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| draw | contrast-site | half-high | rule | 8 | 2 | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 0 |
+| draw | contrast-site | half-high | games | 12 | 2 | 2 | 1 | 1 | 12 | 2 | 10 | 1 | 1 |
+| draw | contrast-site | half-high | All pairs | 56 | 17 | 19 | 4 | 2 | 49 | 18 | 31 | 4 | 2 |
 
 ### Did the same teacher successes survive at both sizes?
 
