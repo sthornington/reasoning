@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 2.39B student distinguished the two rules internally on all 144 logic pairs after working, yet solved only 14 pairs. Restoring 24 earlier gate activations raised that to 23. The 120B teacher solved 128. The restoration requires a second pass.
+
+[Which part of the answer breaks?](INQUIRY.md#what-survives-the-students-own-calculation) · [Does search transfer to new records?](INQUIRY.md#did-the-search-repair-transfer-to-another-year)
+
 Changing 2,654 three-bit values in a 2.39B model added four complete searches and four readings. All previously solved logic pairs survived, but one individual answer was lost. The model still missed 39 of the teacher’s 47 successful searches.
 
 [Did the logic survive the repair?](INQUIRY.md#did-the-logic-survive-the-repair) · [What changed during search?](INQUIRY.md#did-the-projected-edit-recover-complete-searches)
@@ -6128,3 +6132,34 @@ The [individual and paired comparisons](reports/cognition.md#which-successes-sur
 | Catalog trials, seconds | 21.70 | 20.80 |
 
 The two runners use different batch and cache settings. Timings exclude loading and include different generated token counts. A single run cannot establish a speedup. This edit reused existing weight positions and left deployment size unchanged. The [long-budget teacher result](INQUIRY.md#which-short-answer-gains-survived-calculation) shows why these short trials alone cannot establish reasoning transfer.
+
+### Did the search repair transfer to another year?
+
+**The apparent gain depended on the wording.** On a separate year of records, projecting the output weights added two complete searches under the familiar wording and lost two under a paraphrase. Neither gain recovered a search the teacher solved. All models received the same local tools, evidence and 24-token reply limit. These records have been used in earlier studies. This tests whether the fixed files generalize within the benchmark.
+
+| File | Familiar searches /120 | Reworded searches /120 | Same search solved both ways /120 | Opposing decisions both ways /60 | Same reading both ways /24 |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 51 | 59 | 45 | 14 | 18 |
+| Combined | 11 | 3 | 2 | 0 | 1 |
+| Projected outputs | 13 | 1 | 1 | 0 | 1 |
+| Quiet input gate | 13 | 2 | 2 | 0 | 1 |
+
+The [per-condition results](reports/cognition.md#do-the-same-files-work-on-other-records-and-games) also show a reading problem. All three students fell from 12 to one correct answer out of 24 when the question was reworded with the evidence already supplied. Improving the opening search request alone would leave this gap.
+
+### What survives the student’s own calculation?
+
+We asked the projected model to solve two questions about the same clues under opposite rules. All 288 attempts reached the 741-token work limit. On every pair the signed gate signal was larger under the first rule. That comparison uses both questions. A model answering a single question does not have access to the difference. Only 117 of 144 pairs had the correct sign on both questions.
+
+| Condition | Development /72 | Replication /72 | Teacher successes retained /128 |
+|---|---:|---:|---:|
+| 120B teacher with work | 69 | 59 | 128 |
+| 2.39B without work | 13 | 15 | 24 |
+| 2.39B with work | 8 | 6 | 14 |
+| Restore earlier gate | 14 | 9 | 21 |
+| Restore opposite gate | 1 | 3 | 4 |
+| Restore earlier clues | 9 | 11 | 17 |
+| Restore both | 11 | 13 | 22 |
+| Restore both from opposite rule | 1 | 0 | 1 |
+| Restore neighboring channels | 8 | 6 | 14 |
+
+**We can repeatedly influence which rule the model applies.** The gate alone recovered more teacher successes than the clue intervention on Development, but fewer on Replication. The [first-token and complete-answer checks](reports/cognition.md#can-an-earlier-activation-restore-the-decision-after-calculation) agree. Every intervention used the original work cache. Replacing the activations with themselves and removing the intervention both reproduced the original answer tokens exactly. The student still did better skipping calculation on these panels. A separate test must establish whether changing the weights gives a standalone gain.

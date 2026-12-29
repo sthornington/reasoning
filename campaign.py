@@ -331,6 +331,7 @@ def order_followups(early_layouts, trimmed):
     import rule_align_trial
     import rule_baseline
     import rule_blend
+    import rule_boundary
     import rule_bridge
     import rule_bridge_general
     import rule_bridge_trial
@@ -1764,7 +1765,10 @@ def order_followups(early_layouts, trimmed):
                                                                 yield rule_compose_trial.job(gate_method, gate_test)
                                                     for transfer_file in rule_tool_general.PRIMARY:
                                                         yield rule_tool_general.job(transfer_file, "season")
-                                                    for long_method in rule_compose_trial.LONG:
+                                                    for boundary_panel in rule_boundary.TRAIN:
+                                                        yield rule_boundary.job(boundary_panel)
+                                                    yield rule_boundary.job("Fifth")
+                                                    for long_method in (rule_compose.BOTH, "project", "quiet", "louder", "reflect"):
                                                         yield rule_compose_trial.job(long_method, "Fifth")
                                                     for transfer_panel, transfer_files in rule_tool_general.FILES.items():
                                                         for transfer_file in transfer_files:

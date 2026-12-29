@@ -16630,6 +16630,19 @@ Gains and losses compare the same cases against Combined. Missing counts earlier
 | Verdict | quiet | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
 | Requests | quiet | 24 | 15 | 16 | 1 | 0 | – | – | – | – | – |
 | Other | quiet | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
+| Confirmation | louder | 72 | 8 | 8 | 1 | 1 | – | – | 0 | 3 | 0 |
+| Confirmation extended | louder | 72 | 6 | 5 | 0 | 1 | – | – | 1 | 2 | 0 |
+| Fourth | louder | 72 | 8 | 7 | 0 | 1 | – | – | 0 | 2 | 0 |
+| Fourth extended | louder | 72 | 13 | 12 | 0 | 1 | – | – | 0 | 2 | 0 |
+| Fifth | louder | 72 | 11 | 11 | 0 | 0 | – | – | 0 | 3 | 0 |
+| Fifth extended | louder | 72 | 15 | 16 | 2 | 1 | – | – | 0 | 3 | 0 |
+| Brief replies | louder | 432 | 182 | 178 | 2 | 6 | – | – | – | – | – |
+| Extended replies | louder | 432 | 189 | 186 | 5 | 8 | – | – | – | – | – |
+| logic | louder | 48 | 22 | 22 | 2 | 2 | – | – | – | – | – |
+| riddle | louder | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | louder | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | louder | 24 | 15 | 12 | 0 | 3 | – | – | – | – | – |
+| Other | louder | 24 | 5 | 4 | 0 | 1 | – | – | – | – | – |
 | Confirmation | project | 72 | 8 | 8 | 0 | 0 | – | – | 0 | 3 | 0 |
 | Confirmation extended | project | 72 | 6 | 6 | 0 | 0 | – | – | 1 | 2 | 0 |
 | Fourth | project | 72 | 8 | 8 | 0 | 0 | – | – | 0 | 2 | 0 |
@@ -16643,6 +16656,19 @@ Gains and losses compare the same cases against Combined. Missing counts earlier
 | Verdict | project | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
 | Requests | project | 24 | 15 | 15 | 0 | 0 | – | – | – | – | – |
 | Other | project | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
+| Confirmation | reflect | 72 | 8 | 8 | 0 | 0 | – | – | 0 | 3 | 0 |
+| Confirmation extended | reflect | 72 | 6 | 6 | 0 | 0 | – | – | 1 | 2 | 0 |
+| Fourth | reflect | 72 | 8 | 8 | 0 | 0 | – | – | 0 | 2 | 0 |
+| Fourth extended | reflect | 72 | 13 | 13 | 0 | 0 | – | – | 0 | 2 | 0 |
+| Fifth | reflect | 72 | 11 | 11 | 0 | 0 | – | – | 0 | 3 | 0 |
+| Fifth extended | reflect | 72 | 15 | 15 | 0 | 0 | – | – | 0 | 3 | 0 |
+| Brief replies | reflect | 432 | 182 | 182 | 0 | 0 | – | – | – | – | – |
+| Extended replies | reflect | 432 | 189 | 189 | 0 | 0 | – | – | – | – | – |
+| logic | reflect | 48 | 22 | 22 | 0 | 0 | – | – | – | – | – |
+| riddle | reflect | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | reflect | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | reflect | 24 | 15 | 15 | 0 | 0 | – | – | – | – | – |
+| Other | reflect | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
 
 | Trial | File | Seconds excluding load | GPU buffers MiB |
 |---|---|---:|---:|
@@ -16653,7 +16679,94 @@ Gains and losses compare the same cases against Combined. Missing counts earlier
 | Tools | reflect | 21.28 | 3,251.25 |
 | Logic and controls | combined | 19.64 | 2,232.47 |
 | Logic and controls | quiet | 19.32 | 2,232.47 |
+| Logic and controls | louder | 19.65 | 2,232.47 |
 | Logic and controls | project | 19.63 | 2,232.47 |
+| Logic and controls | reflect | 19.58 | 2,232.47 |
+
+### Do the same files work on other records and games?
+
+The [transfer tests](ACTIVATIONS.md#do-the-output-changes-generalize-beyond-the-original-catalogs) compare complete searches and readings on another year of local evidence. Both requires the same success on both wordings. Paired search requires both directions of the inequality. These are 24-token trials. Fresh and Repeat are separate unaided reasoning panels with 768 tokens per question or move. They count correct pairs and complete game wins.
+
+Changes compare with Combined. Teacher gains and losses restrict those changes to teacher successes. Raw losses count the teacher successes solved by the unmodified cut and missed by this file, where available.
+
+| Panel | File | Ability | Cases | Combined | Current | Gains | Losses | Teacher | Kept | Missed | Teacher gains | Teacher losses | Raw losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| season | combined | Familiar Search | 120 | 11 | 11 | 0 | 0 | 51 | 7 | 44 | 0 | 0 | – |
+| season | combined | Reworded Search | 120 | 3 | 3 | 0 | 0 | 59 | 1 | 58 | 0 | 0 | – |
+| season | combined | Both Search | 120 | 2 | 2 | 0 | 0 | 45 | 1 | 44 | 0 | 0 | – |
+| season | combined | Familiar Read | 24 | 12 | 12 | 0 | 0 | 18 | 10 | 8 | 0 | 0 | – |
+| season | combined | Reworded Read | 24 | 1 | 1 | 0 | 0 | 18 | 1 | 17 | 0 | 0 | – |
+| season | combined | Both Read | 24 | 1 | 1 | 0 | 0 | 18 | 1 | 17 | 0 | 0 | – |
+| season | combined | Familiar Paired search | 60 | 0 | 0 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | – |
+| season | combined | Reworded Paired search | 60 | 0 | 0 | 0 | 0 | 19 | 0 | 19 | 0 | 0 | – |
+| season | combined | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 | – |
+| season | project | Familiar Search | 120 | 11 | 13 | 2 | 0 | 51 | 7 | 44 | 0 | 0 | – |
+| season | project | Reworded Search | 120 | 3 | 1 | 0 | 2 | 59 | 1 | 58 | 0 | 0 | – |
+| season | project | Both Search | 120 | 2 | 1 | 0 | 1 | 45 | 1 | 44 | 0 | 0 | – |
+| season | project | Familiar Read | 24 | 12 | 12 | 0 | 0 | 18 | 10 | 8 | 0 | 0 | – |
+| season | project | Reworded Read | 24 | 1 | 1 | 0 | 0 | 18 | 1 | 17 | 0 | 0 | – |
+| season | project | Both Read | 24 | 1 | 1 | 0 | 0 | 18 | 1 | 17 | 0 | 0 | – |
+| season | project | Familiar Paired search | 60 | 0 | 0 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | – |
+| season | project | Reworded Paired search | 60 | 0 | 0 | 0 | 0 | 19 | 0 | 19 | 0 | 0 | – |
+| season | project | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 | – |
+| season | quiet | Familiar Search | 120 | 11 | 13 | 2 | 0 | 51 | 7 | 44 | 0 | 0 | – |
+| season | quiet | Reworded Search | 120 | 3 | 2 | 0 | 1 | 59 | 1 | 58 | 0 | 0 | – |
+| season | quiet | Both Search | 120 | 2 | 2 | 0 | 0 | 45 | 1 | 44 | 0 | 0 | – |
+| season | quiet | Familiar Read | 24 | 12 | 12 | 0 | 0 | 18 | 10 | 8 | 0 | 0 | – |
+| season | quiet | Reworded Read | 24 | 1 | 1 | 0 | 0 | 18 | 1 | 17 | 0 | 0 | – |
+| season | quiet | Both Read | 24 | 1 | 1 | 0 | 0 | 18 | 1 | 17 | 0 | 0 | – |
+| season | quiet | Familiar Paired search | 60 | 0 | 0 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | – |
+| season | quiet | Reworded Paired search | 60 | 0 | 0 | 0 | 0 | 19 | 0 | 19 | 0 | 0 | – |
+| season | quiet | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 | – |
+
+| Panel | File | Seconds excluding load | GPU buffers MiB |
+|---|---|---:|---:|
+| season | combined | 23.95 | 3,251.25 |
+| season | project | 23.17 | 3,251.25 |
+| season | quiet | 23.62 | 3,251.25 |
+
+### Can an earlier activation restore the decision after calculation?
+
+The [boundary test](ACTIVATIONS.md#what-changes-between-reading-the-question-and-giving-the-answer) uses the projected 2.39B file. Empty skips the work while keeping the long instruction. After lets the model use its work allowance. Gate, up and both replace the corresponding 24 responses for the first answer token using the empty condition on the same question. Flip uses the opposite rule with identical clues. Nearby substitutes both projections on 24 neighboring channels. Self replacement and rollback recovered the original answer tokens exactly in every reported batch. Swaps require a second input and earn no deployment credit.
+
+The first two columns of measurements average the signed gate response under each rule. Gap is the first minus the second. Offset is the mean absolute midpoint. Ordered counts pairs where the first gate exceeds the second. Signs requires positive and negative values respectively. Clues checks that the up projection prefers the one-true name over the three-true name on both questions. Each panel contains 72 pairs.
+
+| Panel | Stage | One | Three | Gap | Offset | Ordered | Signs | Clues |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Development | empty | 0.737 | -0.365 | 1.102 | 0.266 | 72 | 65 | 65 |
+| Development | after | 0.432 | -0.502 | 0.934 | 0.242 | 72 | 61 | 56 |
+| Replication | empty | 0.891 | -0.288 | 1.179 | 0.326 | 72 | 61 | 61 |
+| Replication | after | 0.545 | -0.398 | 0.943 | 0.272 | 72 | 56 | 45 |
+
+First counts full-vocabulary decisions that select the initial token of the correct name. Exact requires the complete reply. First only and Exact only count pairs meeting just one criterion. Gains and losses compare with After on the same problems. The final two columns restrict changes to the 120B teacher’s successes at 768 tokens.
+
+| Panel | Source | First /144 | Exact /144 | First pairs | Exact pairs | First only | Exact only | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Development | empty | 67 | 67 | 13 | 13 | 0 | 0 | 8 | 3 | 69 | 13 | 56 | 8 | 3 |
+| Development | after | 58 | 58 | 8 | 8 | 0 | 0 | 0 | 0 | 69 | 8 | 61 | 0 | 0 |
+| Development | gate | 62 | 62 | 14 | 14 | 0 | 0 | 7 | 1 | 69 | 14 | 55 | 7 | 1 |
+| Development | gate-flip | 20 | 20 | 1 | 1 | 0 | 0 | 1 | 8 | 69 | 1 | 68 | 1 | 8 |
+| Development | up | 61 | 61 | 9 | 9 | 0 | 0 | 3 | 2 | 69 | 9 | 60 | 3 | 2 |
+| Development | up-flip | 61 | 61 | 9 | 9 | 0 | 0 | 3 | 2 | 69 | 9 | 60 | 3 | 2 |
+| Development | both | 61 | 61 | 11 | 11 | 0 | 0 | 7 | 4 | 69 | 11 | 58 | 7 | 4 |
+| Development | both-flip | 16 | 16 | 1 | 1 | 0 | 0 | 1 | 8 | 69 | 1 | 68 | 1 | 8 |
+| Development | nearby | 58 | 58 | 8 | 8 | 0 | 0 | 0 | 0 | 69 | 8 | 61 | 0 | 0 |
+| Replication | empty | 72 | 72 | 15 | 15 | 0 | 0 | 11 | 2 | 59 | 11 | 48 | 7 | 2 |
+| Replication | after | 44 | 44 | 6 | 6 | 0 | 0 | 0 | 0 | 59 | 6 | 53 | 0 | 0 |
+| Replication | gate | 49 | 49 | 9 | 9 | 0 | 0 | 5 | 2 | 59 | 7 | 52 | 3 | 2 |
+| Replication | gate-flip | 16 | 16 | 3 | 3 | 0 | 0 | 3 | 6 | 59 | 3 | 56 | 3 | 6 |
+| Replication | up | 63 | 63 | 11 | 11 | 0 | 0 | 5 | 0 | 59 | 8 | 51 | 2 | 0 |
+| Replication | up-flip | 61 | 61 | 13 | 13 | 0 | 0 | 7 | 0 | 59 | 9 | 50 | 3 | 0 |
+| Replication | both | 69 | 69 | 13 | 13 | 0 | 0 | 8 | 1 | 59 | 11 | 48 | 6 | 1 |
+| Replication | both-flip | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 6 | 59 | 0 | 59 | 0 | 6 |
+| Replication | nearby | 44 | 44 | 6 | 6 | 0 | 0 | 0 | 0 | 59 | 6 | 53 | 0 | 0 |
+
+Time includes loading and all diagnostic passes. The work cap is 741 tokens with room reserved for the reply.
+
+| Panel | At cap /144 | Seconds | GPU buffers MiB |
+|---|---:|---:|---:|
+| Development | 144 | 93.13 | 4,104.47 |
+| Replication | 144 | 94.36 | 4,104.47 |
 
 ### Which stage of generation changed the decision?
 
