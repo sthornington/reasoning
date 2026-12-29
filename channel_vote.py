@@ -374,6 +374,7 @@ def report():
     import season_report
     import slot_report
     import verb_boundary
+    import verb_factor_report
     import verb_report
     import verb_switch_report
 
@@ -456,6 +457,7 @@ def report():
         *verb_report.report(),
         *verb_switch_report.report(),
         *season_report.report(),
+        *verb_factor_report.report(),
     ]
 
 

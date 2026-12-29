@@ -241,23 +241,27 @@ def checked(n, method="matched"):
 
 
 def execute(cfg, file, panels=None):
+    t.build(CPP, EXE)
+    return run_worker(cfg, file, EXE, Process, lambda model: compare(model, panels))
+
+
+def run_worker(cfg, file, executable, engine, experiment):
     n, method = cfg["width"], cfg.get("control", "matched")
     patch = payload(cfg)
-    t.build(CPP, EXE)
     log = file.with_suffix(".log")
     with (
         log.open("wb") as fp,
         subprocess.Popen(
-            [str(EXE), str(c.m.path(keys(n, method)[0]))],
+            [str(executable), str(c.m.path(keys(n, method)[0]))],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=fp,
         ) as worker,
     ):
         try:
-            model = Process(worker, cfg, patch)
+            model = engine(worker, cfg, patch)
             c.g.e.pr.check_template(model)
-            trials = compare(model, panels)
+            trials = experiment(model)
             model.send(b"-1\n")
             if model.line() != "RESTORED" or worker.wait(timeout=60) != 0:
                 raise ValueError("Did not restore tied rows")

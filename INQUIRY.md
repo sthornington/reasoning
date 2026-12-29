@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+On the new logic panel, the 120B teacher solved 55 of 72 pairs with time to think. At 24 tokens, the edited 2.69B student matched 19 of those successes, up from nine. It still missed 36.
+
+The [budget comparison](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) separates what fits in a short reply from what each model can do with time to work.
+
 Changing two rows only on the first turn raised the 2.69B student from 10 to 23 complete searches out of 192. It kept all nine of its earlier teacher-solved searches and added seven. It still missed 31 of the teacher’s 47 successes and lost one reading. The same method completed no searches at 2.39B.
 
 The [one-model search test](INQUIRY.md#does-restoring-two-rows-after-the-first-turn-help) compares opening and follow-up decisions separately. The [logic test](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) has a much larger remaining gap.
@@ -752,7 +756,7 @@ The two schedules using the edit at the start generated identical opening replie
 
 **How repeatable is the gain?** Against Original the first-turn schedule gained thirteen searches and lost none. Seven gains were on teacher successes, covering six target months. The exploratory 95% interval for that net change was +3 to +12 teacher searches, resampling the twelve months. Six of those seven came from the second catalog. Both catalogs have informed earlier experiments. The 2.39B student failed all 192 searches with every schedule.
 
-We have queued the [same schedules with both control edits](ACTIVATIONS.md#does-the-first-turn-benefit-require-the-evidence-contrast) to check how much the choice of training target contributed.
+We have queued the [same schedules with both control edits](ACTIVATIONS.md#does-the-first-turn-benefit-require-the-evidence-contrast) to check how much the choice of training target contributed. Each edited token appears once in all 528 opening prompts across the old and new tests. The [separate input and output tests](ACTIVATIONS.md#did-reading-the-tool-names-or-writing-them-change-the-decision) will check whether the gain depends on how the model reads the instructions or how it writes its reply.
 
 **Will it work on new evidence?** Both catalogs used the same twelve target months. The [next test](ACTIVATIONS.md#will-the-two-row-edit-work-on-unseen-records) uses a different year of USGS observations, twelve new exhibits and new card assignments. We verified the tools and scorer with scripted correct actions on all 120 searches and 24 readings, then repeated the check under different wording. The two versions measure sensitivity to wording on the same decisions. Model scores are pending.
 
@@ -2032,15 +2036,18 @@ The model has 2,692,905,984 parameters and occupies 1,572,387,744 bytes. The swi
 
 ### How much does the teacher gain from time to think?
 
-**The 120B teacher solved 184 of 216 pairs at 768 tokens, up from eleven at 24 tokens.** It kept all eleven short-budget successes. The longer run also lets the teacher write out its work. The comparison measures the combined effect of the budget and the reasoning mode. Each pair requires two correct replies under opposite instructions.
+**The 120B teacher solved 239 of 288 pairs at 768 tokens, up from thirteen at 24 tokens.** It gained 227 pairs and lost one. The longer run also lets the teacher write out its work. The comparison measures the combined effect of the budget and the reasoning mode. Each pair requires two correct replies under opposite instructions.
 
 | Panel | Pairs at 24 tokens | Pairs at 768 tokens | Gained | Lost | Correct individual replies at 768 | Unfinished |
 |---|---:|---:|---:|---:|---:|---:|
 | Development | 5 | 69 | 64 | 0 | 141 | 3 |
 | Second | 3 | 59 | 56 | 0 | 127 | 17 |
 | Third | 3 | 56 | 53 | 0 | 125 | 19 |
+| Fourth | 2 | 55 | 54 | 1 | 123 | 21 |
 
-All 393 finished replies at the longer limit were correct. Timeouts count as failures. On the [third panel](reports/cognition.md#does-the-signed-gate-help-on-previously-unseen-name-groups) the teacher solved 22 of 24 pairs under the original wording, 16 after partial rewrites and 18 after reordering. These are related puzzles built from twelve groups of names in each panel. This test covers only one kind of logic.
+All 516 finished replies at the longer limit were correct. The other 60 reached the limit and count as failures. On the fourth panel the teacher solved 22 of 24 pairs under the original wording, 16 after partial rewrites and 17 after reordering. These are related puzzles built from twelve groups of names in each panel. This test covers only one kind of logic.
+
+**Which of those 239 successes fit in a short student reply?** At 24 tokens, the original student matched 41. Amplifying 24 channels on its first token increased this to 72, gaining 33 and losing two. The edited model missed 167. Its seven additional successes on pairs the teacher missed do not offset those losses. On the fourth panel alone the edit gained ten teacher pairs and lost none. Only this last panel was fresh for the edit. The [unequal-budget comparison](reports/cognition.md#which-of-the-thinking-teachers-successes-fit-in-a-short-student-reply) measures answer overlap. It cannot tell us whether the student used the same reasoning.
 
 **What did the student keep at that budget?** We tested the signed 2.69B file on the third panel. It generated its own calculation once for each prompt. We [reused the same work](reports/cognition.md#does-the-timing-gain-survive-a-longer-calculation) and changed the timing of the same 24 rows during its answer. Every comparison below gives the student a total of 768 tokens. First only applies to the first free token after the calculation.
 

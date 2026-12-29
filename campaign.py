@@ -392,6 +392,7 @@ def order_followups(early_layouts, trimmed):
     import transfer_trial
     import venue_trial
     import verb_boundary
+    import verb_factor
     import verb_rows
     import verb_switch
     import verdict_fit
@@ -1692,8 +1693,10 @@ def order_followups(early_layouts, trimmed):
                                                         yield verb_switch.job(24, method)
                                                     yield season_trial.job("24-matched")
                                                     yield season_trial.job("teacher")
+                                                    yield verb_factor.job(24, "prior")
                                                     for method in ("pooled", "reversed"):
                                                         yield season_trial.job("24-" + method)
+                                                    yield verb_factor.job(24, "season")
                                                     yield rule_deliberation.job("Fourth")
                                                     yield rule_duration.job("Fourth")
                                                     yield rule_brief.job("Fourth")
@@ -1702,6 +1705,8 @@ def order_followups(early_layouts, trimmed):
                                                         yield verb_switch.job(19, method)
                                                     for method in ("matched", "pooled", "reversed"):
                                                         yield season_trial.job("19-" + method)
+                                                    for panel in ("prior", "season"):
+                                                        yield verb_factor.job(19, panel)
                                                     yield rule_deliberation.job("Replication")
                                                     yield rule_deliberation.job("Development")
                                                     for name in rule_confirm.FILES[:-1]:

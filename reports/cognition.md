@@ -15950,6 +15950,19 @@ Each timing covers 732 prompts after warmup in batches of twelve. Durations incl
 | First only | 1964 | 11.698 | 17.12 | 83072 |
 | Later only | 2661 | 16.965 | 17.05 | 83072 |
 
+### Which of the thinking teacher’s successes fit in a short student reply?
+
+This diagnostic compares unequal budgets. The 120B teacher can write out its work at 768 tokens. Both student runs use 24 tokens without a work field. Each pair needs two correct replies under opposite instructions. The first four numbers compare the teacher with itself. Original and Edited count its long-budget successes that the short student also solved. Gains, losses and the 95% interval use only those teacher successes, resampling twelve name groups per panel.
+
+Long only kept counts successes where the teacher failed at 24 tokens and the edited student succeeded. Outside counts edited successes the teacher missed at 768. Right, unfinished and tokens cover the teacher’s 144 individual long-budget replies. Only the fourth panel was new for the student edit. Shared successes do not establish a shared reasoning process.
+
+| Panel | Teacher 24 | Teacher 768 | Long only | Short only | Original | Edited | Missed | Gained | Lost | Net interval | Long only kept | Outside | Right | Unfinished | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| Development | 5 | 69 | 64 | 0 | 8 | 16 | 53 | 9 | 1 | +0 to +19 | 14 | 0 | 141 | 3 | 95919 |
+| Replication | 3 | 59 | 56 | 0 | 13 | 22 | 37 | 9 | 0 | +3 to +16 | 20 | 2 | 127 | 17 | 93048 |
+| Confirmation | 3 | 56 | 53 | 0 | 11 | 15 | 41 | 5 | 1 | +0 to +10 | 14 | 2 | 125 | 19 | 93149 |
+| Fourth | 2 | 55 | 54 | 1 | 9 | 19 | 36 | 10 | 0 | +4 to +16 | 18 | 3 | 123 | 21 | 93888 |
+
 ### Does the timing gain survive a longer calculation?
 
 The [768-token experiment](ACTIVATIONS.md#does-first-token-amplification-survive-deliberation) gives the 2.69B student the same work for all four ways of writing its answer. We reuse each question from the short test. The model does its own work with the original signed weights. Double changes 24 rows for the entire answer. First only changes them for the first choice after the boundary. Later only changes them from the second choice onward. The original tokens must repeat exactly after restoring the weights.

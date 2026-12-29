@@ -49,3 +49,11 @@ class Timed(unittest.TestCase):
         self.assertIn(t.e.DONE, batch.requires)
         self.assertIn(t.q.INPUTS, batch.requires)
         self.assertTrue(all(t.q.marker(k, 24) not in batch.requires for k in t.q.FILES))
+
+    def test_student_short_overlap_excludes_teacher_timeouts(self):
+        from timed_report import overlap
+
+        values = overlap({0, 1}, {0, 2, 3}, {0, 2, 4}, {0, 3, 4, 5})
+        self.assertEqual(values[:9], [2, 3, 2, 1, 2, 2, 1, 1, 1])
+        self.assertEqual(values[-2:], [1, 2])
+        self.assertRaises(ValueError, overlap, {72}, set(), set(), set())

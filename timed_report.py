@@ -13,6 +13,23 @@ def change(before, after):
     return len(after - before), len(before - after), interval(delta)
 
 
+def overlap(brief, long, original, edited):
+    if not (brief | long | original | edited) <= set(range(72)):
+        raise ValueError("Unknown pair")
+    return [
+        len(brief),
+        len(long),
+        len(long - brief),
+        len(brief - long),
+        len(original & long),
+        len(edited & long),
+        len(long - edited),
+        *change(original & long, edited & long),
+        len(edited & (long - brief)),
+        len(edited - long),
+    ]
+
+
 def report():
     if not t.DONE.exists():
         return []
@@ -21,7 +38,7 @@ def report():
     data = t.checked()
     files = data["modes"]
     cfg = t.read(t.DONE)["config"]
-    timing, results, control, paired = [], [], [], []
+    timing, results, control, paired, longer = [], [], [], [], []
     for k, name in t.MODES.items():
         v = files[k]
         timing.append(
@@ -48,6 +65,19 @@ def report():
         if b.marker("teacher", 24).exists():
             teacher = answers(b.questions(), b.checked("teacher", 24)[0]["rows"])
         target = t.e.pairs(files["10"]["scores"][panel])
+        if teacher is not None and b.marker("teacher", 768).exists():
+            records = b.checked("teacher", 768)[0]["rows"]
+            long = answers(b.questions(), records)
+            original = t.e.pairs(files["00"]["scores"][panel])
+            longer.append(
+                row(
+                    panel,
+                    *overlap(teacher, long, original, target),
+                    sum(v["correct"] for v in records),
+                    sum(not v["done"] for v in records),
+                    sum(v["length"] for v in records),
+                )
+            )
         for k, name in t.MODES.items():
             flags = files[k]["scores"][panel]
             current = t.e.pairs(flags)
@@ -97,5 +127,23 @@ def report():
         "| Timing | Tokens | Seconds | Switching ms | Extra bytes |",
         "|---|---:|---:|---:|---:|",
         *timing,
+        "",
+        *long_reference(longer),
+    ]
+
+
+def long_reference(rows):
+    if not rows:
+        return []
+    return [
+        "### Which of the thinking teacher’s successes fit in a short student reply?",
+        "",
+        "This diagnostic compares unequal budgets. The 120B teacher can write out its work at 768 tokens. Both student runs use 24 tokens without a work field. Each pair needs two correct replies under opposite instructions. The first four numbers compare the teacher with itself. Original and Edited count its long-budget successes that the short student also solved. Gains, losses and the 95% interval use only those teacher successes, resampling twelve name groups per panel.",
+        "",
+        "Long only kept counts successes where the teacher failed at 24 tokens and the edited student succeeded. Outside counts edited successes the teacher missed at 768. Right, unfinished and tokens cover the teacher’s 144 individual long-budget replies. Only the fourth panel was new for the student edit. Shared successes do not establish a shared reasoning process.",
+        "",
+        "| Panel | Teacher 24 | Teacher 768 | Long only | Short only | Original | Edited | Missed | Gained | Lost | Net interval | Long only kept | Outside | Right | Unfinished | Tokens |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|",
+        *rows,
         "",
     ]
