@@ -580,6 +580,7 @@ def narrower():
 
 def intact():
     import rule_anchor_flip
+    import rule_stage_report
 
     return (
         study()
@@ -594,6 +595,7 @@ def intact():
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()
         + behavior(trial.turn, trial.TURN_RESET)
+        + rule_stage_report.report()
     )
 
 

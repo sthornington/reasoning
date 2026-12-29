@@ -128,7 +128,7 @@ def basis(x):
     return q, [residual, orth]
 
 
-def collect(engine, batch, group):
+def collect(engine, batch, group, *, sites=SITES):
     import torch
 
     layers = m.base.core.layers_of(engine)
@@ -142,15 +142,15 @@ def collect(engine, batch, group):
         return hook
 
     with torch.no_grad(), ExitStack() as stack:
-        for i in SITES:
+        for i in sites:
             stack.enter_context(
                 layers[i].mlp.down_proj.register_forward_pre_hook(record(i))
             )
         m.base.core.backbone_of(engine)(input_ids=batch[0], use_cache=False)
-    if set(states) != set(SITES):
+    if set(states) != set(sites):
         raise ValueError("Missing activations")
     space, errors = [], []
-    for i in SITES:
+    for i in sites:
         q, measure = basis(states.pop(i))
         errors.append(measure)
         space.append(q)

@@ -245,7 +245,7 @@ def deployment():
         for panel in trial.PANELS:
             if panel in trial.live.PANELS:
                 for reset in trial.BACK:
-                    if reset == trial.SELF_RESET and k != "sequence4":
+                    if reset in (trial.SELF_RESET, trial.ROLLBACK["stage"]) and k != "sequence4":
                         continue
                     if trial.marker(k, reset, panel).exists():
                         trial.checked(k, reset, panel)

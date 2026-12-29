@@ -15,7 +15,7 @@ PANELS = (*live.PANELS, "fresh")
 RESET = "reset"
 REPEAT = "open-reset"
 SELF_RESET = "self-reset"
-ROLLBACK = {"original": RESET, "open": REPEAT, "self": SELF_RESET}
+ROLLBACK = {"original": RESET, "open": REPEAT, "self": SELF_RESET, "stage": "stage-reset"}
 BACK = tuple(ROLLBACK.values())
 
 

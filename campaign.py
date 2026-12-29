@@ -115,9 +115,13 @@ def sequence_jobs():
             yield rule_transfer_work.job("during")
             for method in rule_transfer_stop.ARMS:
                 yield rule_transfer_stop.job(method, "immediate")
+    staged = rule_recover_trial.followup("sequence4", "stage")
+    yield next(staged)
     yield from rule_anchor_trial.deployments(rule_anchor_trial.narrow, rule_anchor_trial.NARROW_RESET)
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "locked")
+    yield from staged
+    yield from rule_recover_holdout.trials(rule_recover_holdout.STAGED)
     for method in rule_transfer_stop.ARMS:
         yield rule_transfer_stop.job(method, "reserve")
     yield rule_anchor_trial.turn.job()

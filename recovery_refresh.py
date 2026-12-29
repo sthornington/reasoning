@@ -55,10 +55,26 @@ def generate(previous, records, published):
     # Rebuild every changing table, keeping only the verified earlier material.
     active = recovery.rule_anchor_report
     changed = [p for p, stamp in records.items() if stamp > published]
-    roots = (active.anchor.ROOT, recovery.holdout.ROOT, recovery.rule_transfer_work.ROOT)
+    roots = (
+        active.anchor.ROOT,
+        recovery.holdout.ROOT,
+        recovery.rule_transfer_work.ROOT,
+    )
+    # Staged adapters live alongside the older depth studies. Only these
+    # specific records are rebuilt by the tail of the report.
+    stage = recovery.trial
+    staged = {stage.fit.marker("sequence4", "stage")}
+    staged.update(
+        stage.marker("sequence4", name, panel)
+        for name in (*stage.fit.FAMILIES["stage"], stage.ROLLBACK["stage"])
+        for panel in (stage.live.PANELS if name in stage.BACK else stage.PANELS)
+    )
     if (
         changed
-        and all(any(p.is_relative_to(root) for root in roots) for p in changed)
+        and all(
+            p in staged or any(p.is_relative_to(root) for root in roots)
+            for p in changed
+        )
         and active.anchor.DONE.exists()
     ):
         part = active.intact()

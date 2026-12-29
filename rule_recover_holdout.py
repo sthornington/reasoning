@@ -29,7 +29,8 @@ FOLLOWUPS = {
     for family in ("open", "self")
     for method in fit.FAMILIES[family]
 }
-ADAPTERS = {**EDITED, **FOLLOWUPS}
+STAGED = {method: ("sequence4", method) for method in fit.FAMILIES["stage"]}
+ADAPTERS = {**EDITED, **FOLLOWUPS, **STAGED}
 REFERENCES = {
     **{k: "sequence4-" + v for k, v in fit.opening.PLACEMENTS.items()},
     "self-short": "sequence4-spread",
@@ -89,7 +90,7 @@ def inputs():
 
 
 def marker(key):
-    if key not in FILES and key not in FOLLOWUPS:
+    if key not in FILES and key not in ADAPTERS:
         raise ValueError("Unknown deployment")
     return ROOT / (key + ".json")
 
@@ -191,6 +192,40 @@ def run(key):
     print("Held out", key, len(scores["pairs"]), len(scores["wins"]), tokens)
 
 
+def completion_row(key, doc, scores, teacher, cases, layouts):
+    from rule_sequence_games import partition
+
+    actual = live.scores(doc, cases)
+    best = {r["uid"]: r["correct"] or not r["done"] for r in doc["rows"]}
+    ceiling = {k for k, v in live.paired_questions(cases, best)[0].items() if v}
+    target = teacher["pairs"] - teacher["groups"]["evidence"]
+    solved = scores["pairs"] - scores["groups"]["evidence"]
+    if not solved <= ceiling or sum(actual.values()) != scores["answers"]:
+        raise ValueError("Wrong decision ledger")
+    kept = target & solved
+    cutoff = (target & ceiling) - kept
+    wrong = target - ceiling
+    if len(kept) + len(cutoff) + len(wrong) != len(target):
+        raise ValueError("Unaccounted teacher pair")
+    states = [s for _, batch in doc["calls"] for _, s in batch][: len(cases)]
+    failed = [s for s, r in zip(states, doc["rows"], strict=True) if not r["done"]]
+    games = partition(doc["games"], layouts)
+    return row(
+        key,
+        scores["answers"],
+        len(failed),
+        failed.count("limit"),
+        len(solved),
+        len(kept),
+        len(cutoff),
+        len(wrong),
+        games[3] + games[4],
+        games[5] + games[6],
+        games[7] + games[8] + games[1] + games[2],
+        games[0],
+    )
+
+
 def report():
     if not marker(TEACHER).exists():
         return []
@@ -198,11 +233,17 @@ def report():
 
     primary, extra = ([], []), ([], [])
     results = {}
+    failures = []
     for key in (*FILES, *FOLLOWUPS):
         rows, detail = extra if key in FOLLOWUPS else primary
         if not marker(key).exists():
             continue
         scores, tokens = checked(key)
+        if key == TEACHER:
+            reference_scores = scores
+        failures.append(
+            completion_row(key, read(marker(key)), scores, reference_scores, *panel())
+        )
         results[key] = categories("fresh", scores)
         teacher = results[TEACHER]
         views = results[key]
@@ -264,6 +305,27 @@ def report():
             *extra[1],
             "",
         ]
+    for key in STAGED:
+        if marker(key).exists():
+            failures.append(
+                completion_row(
+                    key, read(marker(key)), checked(key)[0], reference_scores, *panel()
+                )
+            )
+    lines.extend(
+        [
+            "### How many lost pairs could finishing an answer recover?",
+            "",
+            "The first three counts cover 112 individual questions. After limit counts unfinished replies where the student had already used all 741 work tokens and was given a separate answer field. The teacher has no such intervention. Unaided counts solved pairs out of 48. Of the teacher's 41 successes, Kept counts those retained. Unfinished only counts lost pairs that would be recovered if every missing reply became correct and all completed replies stayed fixed. Wrong counts pairs where at least one finished answer was incorrect. This is a bound on recovering missing answers alone.",
+            "",
+            "The last four counts partition the twelve games by the first failure. Test one and Test two count a missing or invalid move. Final counts a failure to give the exact required order after two valid tests. A finished reply can still be invalid.",
+            "",
+            "| File | Correct | Unfinished | After limit | Unaided | Kept | Unfinished only | Wrong | Test one | Test two | Final | Won |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *failures,
+            "",
+        ]
+    )
     return lines
 
 

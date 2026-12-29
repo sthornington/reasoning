@@ -19,6 +19,7 @@ PARAMETERS = TOTAL * (m.WIDTH + m.HIDDEN)
 
 
 FAMILIES = {
+    "stage": ("stage-hard", "stage-soft", "stage-free", "stage-guard", "stage-sham"),
     "original": m.METHODS,
     "open": tuple(opening.PLACEMENTS),
     "self": (
@@ -40,7 +41,7 @@ def family_of(method):
 
 
 def marker(k, family="original"):
-    if family not in FAMILIES or (family == "self" and k != "sequence4"):
+    if family not in FAMILIES or (family in ("self", "stage") and k != "sequence4"):
         raise ValueError("Unregistered family")
     prefix = "" if family == "original" else family + "-"
     return m.folder(k) / (prefix + "trained.json")
@@ -54,6 +55,15 @@ def path(k, method):
 def job(k, family="original"):
     from campaign import Work
 
+    if family == "stage":
+        import rule_recover_native as native
+
+        return Work(
+            "rule-recover-stage-fit-" + k,
+            marker(k, family),
+            ("./torch-run", "rule_recover_stage.py"),
+            (native.DONE, opening.DONE, marker(k)),
+        )
     if family == "self":
         import rule_recover_residual as residual
 
@@ -80,6 +90,10 @@ def job(k, family="original"):
 
 def config(k, family="original"):
     marker(k, family)
+    if family == "stage":
+        import rule_recover_stage
+
+        return rule_recover_stage.config()
     data, _ = m.checked(k)
     sites = data["sites"]
     extra = {}
@@ -213,6 +227,10 @@ def train(engine, sites, schedule, study=None, method=None, *, constrain=None):
 def checked(k, method=None, *, family="original"):
     if method is not None:
         family = family_of(method)
+    if family == "stage":
+        import rule_recover_stage
+
+        return rule_recover_stage.checked(marker(k, family))
     doc = read(marker(k, family))
     files = doc["files"]
     cfg = config(k, family)
@@ -243,6 +261,12 @@ def checked(k, method=None, *, family="original"):
 
 def run(k, family="original"):
     import torch
+
+    if family == "stage":
+        import rule_recover_stage
+
+        marker(k, family)
+        return rule_recover_stage.run()
 
     torch.set_num_threads(3)
     cfg = config(k, family)
