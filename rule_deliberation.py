@@ -187,7 +187,7 @@ def checked(panel):
     return doc["data"]
 
 
-def execute(cfg, examples, log, *, path=None, runner=None):
+def execute(cfg, examples, log, *, path=None, runner=None, extra_paths=()):
     if path is None:
         path = t.m.t.path(t.m.BASE)
     if checksum(path) != cfg["model"]:
@@ -201,7 +201,7 @@ def execute(cfg, examples, log, *, path=None, runner=None):
     )
     with log.open("wb") as fp:
         proc = subprocess.run(
-            [str(runner), str(path)],
+            [str(runner), str(path), *map(str, extra_paths)],
             input=text.encode(),
             stdout=subprocess.PIPE,
             stderr=fp,

@@ -374,6 +374,10 @@ def order_followups(early_layouts, trimmed):
     import rule_structure
     import rule_subset
     import rule_switch
+    import rule_time_exchange
+    import rule_time_gate
+    import rule_time_gate_trial
+    import rule_time_replay
     import rule_timed
     import rule_tool_codes
     import rule_tool_gate
@@ -1768,6 +1772,14 @@ def order_followups(early_layouts, trimmed):
                                                     for boundary_panel in rule_boundary.TRAIN:
                                                         yield rule_boundary.job(boundary_panel)
                                                     yield rule_boundary.job("Fifth")
+                                                    yield rule_time_gate.job()
+                                                    yield rule_time_replay.job()
+                                                    for timing_task in rule_time_gate_trial.TASKS:
+                                                        for timing_file in rule_time_gate.METHODS:
+                                                            yield rule_time_gate_trial.job(timing_file, timing_task)
+                                                        if timing_task == "Fifth":
+                                                            for exchange_file in rule_time_exchange.FILES:
+                                                                yield rule_time_exchange.job(exchange_file)
                                                     for long_method in (rule_compose.BOTH, "project", "quiet", "louder", "reflect"):
                                                         yield rule_compose_trial.job(long_method, "Fifth")
                                                     for transfer_panel, transfer_files in rule_tool_general.FILES.items():

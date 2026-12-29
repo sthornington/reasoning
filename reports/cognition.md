@@ -16683,6 +16683,15 @@ Gains and losses compare the same cases against Combined. Missing counts earlier
 | Logic and controls | project | 19.63 | 2,232.47 |
 | Logic and controls | reflect | 19.58 | 2,232.47 |
 
+### Do the combined edits survive a longer calculation?
+
+The fifth panel gives the 120B teacher and each 2.39B deployment 768 tokens per question. Only static weights are active. Both answers must be correct on each of the 72 pairs. Changes compare with Combined. Teacher lost counts the teacher successes that Combined also solved but the edited file misses. Timing excludes loading.
+
+| File | Pairs | Gained | Lost | Teacher kept | Teacher missed | Teacher lost | Tokens | Seconds | GPU buffers MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| combined | 4 | 0 | 0 | 3 | 56 | 0 | 107452 | 85.47 | 4,104.47 |
+| project | 6 | 2 | 0 | 5 | 54 | 0 | 107452 | 83.72 | 4,104.47 |
+
 ### Do the same files work on other records and games?
 
 The [transfer tests](ACTIVATIONS.md#do-the-output-changes-generalize-beyond-the-original-catalogs) compare complete searches and readings on another year of local evidence. Both requires the same success on both wordings. Paired search requires both directions of the inequality. These are 24-token trials. Fresh and Repeat are separate unaided reasoning panels with 768 tokens per question or move. They count correct pairs and complete game wins.
@@ -16737,6 +16746,8 @@ The first two columns of measurements average the signed gate response under eac
 | Development | after | 0.432 | -0.502 | 0.934 | 0.242 | 72 | 61 | 56 |
 | Replication | empty | 0.891 | -0.288 | 1.179 | 0.326 | 72 | 61 | 61 |
 | Replication | after | 0.545 | -0.398 | 0.943 | 0.272 | 72 | 56 | 45 |
+| Fifth | empty | 0.917 | -0.265 | 1.182 | 0.381 | 72 | 56 | 59 |
+| Fifth | after | 0.486 | -0.376 | 0.862 | 0.286 | 71 | 56 | 54 |
 
 First counts full-vocabulary decisions that select the initial token of the correct name. Exact requires the complete reply. First only and Exact only count pairs meeting just one criterion. Gains and losses compare with After on the same problems. The final two columns restrict changes to the 120B teacher’s successes at 768 tokens.
 
@@ -16760,6 +16771,15 @@ First counts full-vocabulary decisions that select the initial token of the corr
 | Replication | both | 69 | 69 | 13 | 13 | 0 | 0 | 8 | 1 | 59 | 11 | 48 | 6 | 1 |
 | Replication | both-flip | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 6 | 59 | 0 | 59 | 0 | 6 |
 | Replication | nearby | 44 | 44 | 6 | 6 | 0 | 0 | 0 | 0 | 59 | 6 | 53 | 0 | 0 |
+| Fifth | empty | 65 | 65 | 15 | 15 | 0 | 0 | 9 | 0 | 59 | 12 | 47 | 7 | 0 |
+| Fifth | after | 43 | 43 | 6 | 6 | 0 | 0 | 0 | 0 | 59 | 5 | 54 | 0 | 0 |
+| Fifth | gate | 53 | 53 | 13 | 13 | 0 | 0 | 7 | 0 | 59 | 11 | 48 | 6 | 0 |
+| Fifth | gate-flip | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 6 | 59 | 0 | 59 | 0 | 5 |
+| Fifth | up | 48 | 48 | 5 | 5 | 0 | 0 | 2 | 3 | 59 | 4 | 55 | 1 | 2 |
+| Fifth | up-flip | 49 | 49 | 5 | 5 | 0 | 0 | 2 | 3 | 59 | 4 | 55 | 1 | 2 |
+| Fifth | both | 63 | 63 | 16 | 16 | 0 | 0 | 11 | 1 | 59 | 13 | 46 | 9 | 1 |
+| Fifth | both-flip | 15 | 15 | 2 | 2 | 0 | 0 | 2 | 6 | 59 | 2 | 57 | 2 | 5 |
+| Fifth | nearby | 43 | 43 | 6 | 6 | 0 | 0 | 0 | 0 | 59 | 5 | 54 | 0 | 0 |
 
 Time includes loading and all diagnostic passes. The work cap is 741 tokens with room reserved for the reply.
 
@@ -16767,6 +16787,57 @@ Time includes loading and all diagnostic passes. The work cap is 741 tokens with
 |---|---:|---:|---:|
 | Development | 144 | 93.13 | 4,104.47 |
 | Replication | 144 | 94.36 | 4,104.47 |
+| Fifth | 144 | 94.33 | 4,104.47 |
+
+Compared with the uninstrumented fifth-panel run, 0 work records differed, 0 answer classifications differed and 0 answer lengths differed out of 144.
+
+### Can a static gate restore the earlier response?
+
+The [static edit](ACTIVATIONS.md#can-one-static-gate-reproduce-the-earlier-rule-response) keeps all 2,386,197,504 parameters and 1,413,442,464 bytes. Fit uses 256 answer positions from teacher-solved pairs. Fifth uses all 144 questions outside the fit. Matched targets the response before work. Reverse takes the same code steps in the opposite direction. Flip targets the earlier response to the opposite rule. All changes are reversible within the original four-bit grid.
+
+Norm measures the Euclidean length of the decoded weight change. Same and Opposite are root mean squared errors relative to the two targets. Drift measures the change on the earlier positions. These estimates use the original file’s frozen states plus the decoded weight difference. Actual generation can change the entire work history.
+
+| Inputs | File | Changed codes | Norm | Same | Opposite | Drift |
+|---|---|---:|---:|---:|---:|---:|
+| Fit | project | 0 | 0.0000 | 0.4037 | 1.1029 | 0.0000 |
+| Fit | matched | 41,165 | 1.1157 | 0.2063 | 1.1131 | 0.0987 |
+| Fit | reverse | 41,165 | 1.1157 | 0.6359 | 1.1468 | 0.0987 |
+| Fit | flip | 59,238 | 1.3554 | 0.4903 | 0.9203 | 0.1655 |
+| Fifth | project | 0 | 0.0000 | 0.4873 | 1.1230 | 0.0000 |
+| Fifth | matched | 41,165 | 1.1157 | 0.3737 | 1.1496 | 0.1686 |
+| Fifth | reverse | 41,165 | 1.1157 | 0.6839 | 1.1546 | 0.1686 |
+| Fifth | flip | 59,238 | 1.3554 | 0.5793 | 0.9946 | 0.2202 |
+
+### Does the saved gate improve independent answers?
+
+Each file generates its own work and answers without activation replacement. Fifth pairs and Fifth answers allow 768 tokens. The remaining tests allow 24 per reply. A pair requires both answers. Gains and losses compare with Project. The last two columns restrict changes to the teacher’s successes. A dash indicates an unavailable or inapplicable comparison.
+
+| Test | File | Cases | Project | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fifth pairs | project | 72 | 6 | 6 | 0 | 0 | 59 | 5 | 54 | 0 | 0 |
+| Fifth answers | project | 144 | 43 | 43 | 0 | 0 | – | – | – | – | – |
+| Fifth pairs | matched | 72 | 6 | 8 | 5 | 3 | 59 | 7 | 52 | 4 | 2 |
+| Fifth answers | matched | 144 | 43 | 49 | 16 | 10 | – | – | – | – | – |
+| Fifth pairs | reverse | 72 | 6 | 6 | 3 | 3 | 59 | 4 | 55 | 2 | 3 |
+| Fifth answers | reverse | 144 | 43 | 49 | 13 | 7 | – | – | – | – | – |
+
+Times exclude model loading and depend on output lengths. GPU buffers describe the runner allocations. At cap counts questions that used all 741 working tokens.
+
+| Task | File | At cap | Seconds | GPU buffers MiB |
+|---|---|---:|---:|---:|
+| Fifth | project | 144 | 83.72 | 4,104.47 |
+| Fifth | matched | 143 | 88.46 | 4,104.47 |
+| Fifth | reverse | 144 | 83.28 | 4,104.47 |
+
+### Which gains did the earlier gate predict?
+
+Predicted counts pairs restored by substituting the earlier gate on the fifth panel. Shared gains counts those same pairs newly solved by the saved file. The activation experiment used this panel, so this overlap is a diagnostic comparison. All changes use Project as the reference.
+
+| File | Pairs | Gained | Lost | Predicted | Shared gains | Other gains | Teacher kept | Missed | Teacher gains | Teacher losses |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| project | 6 | 0 | 0 | 7 | 0 | 0 | 5 | 54 | 0 | 0 |
+| matched | 8 | 5 | 3 | 7 | 3 | 2 | 7 | 52 | 4 | 2 |
+| reverse | 6 | 3 | 3 | 7 | 0 | 3 | 4 | 55 | 2 | 3 |
 
 ### Which stage of generation changed the decision?
 

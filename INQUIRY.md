@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+A fixed edit to 24 gate rows raised the 2.39B model from six to eight complete logic pairs out of 72. It gained five and lost three. The 120B teacher solved 59. The edited file kept seven of those successes.
+
+[Did the static gate recover the same answers?](INQUIRY.md#did-the-static-gate-recover-the-same-answers)
+
 The 2.39B student distinguished the two rules internally on all 144 logic pairs after working, yet solved only 14 pairs. Restoring 24 earlier gate activations raised that to 23. The 120B teacher solved 128. The restoration requires a second pass.
 
 [Which part of the answer breaks?](INQUIRY.md#what-survives-the-students-own-calculation) · [Does search transfer to new records?](INQUIRY.md#did-the-search-repair-transfer-to-another-year)
@@ -6163,3 +6167,13 @@ We asked the projected model to solve two questions about the same clues under o
 | Restore neighboring channels | 8 | 6 | 14 |
 
 **We can repeatedly influence which rule the model applies.** The gate alone recovered more teacher successes than the clue intervention on Development, but fewer on Replication. The [first-token and complete-answer checks](reports/cognition.md#can-an-earlier-activation-restore-the-decision-after-calculation) agree. Every intervention used the original work cache. Replacing the activations with themselves and removing the intervention both reproduced the original answer tokens exactly. The student still did better skipping calculation on these panels. A separate test must establish whether changing the weights gives a standalone gain.
+
+On the separate fifth panel, Project solved six of 72 pairs after calculation, including five of the 59 pairs solved by the teacher. Restoring the gate alone raised this to 13, including 11 teacher successes. All six previous pairs survived. The opposite gate solved zero and neighboring channels left all six unchanged. Restoring both gate and clues solved 16, gaining eleven and losing one. Skipping work entirely solved 15. Work records, answer classifications and lengths matched the uninstrumented run on all 144 questions.
+
+### Did the static gate recover the same answers?
+
+**Three of seven gains carried over.** The two-pass test regained seven previously missed pairs without losing any. We fit a single change to the last block on two other panels and wrote it into 41,165 existing four-bit weight positions. The model then ran by itself with the same 768-token budget. It solved three of the seven predicted gains and two other new pairs. It lost three pairs it previously solved, including two the 120B teacher solved.
+
+The [recorded inputs](reports/cognition.md#can-a-static-gate-restore-the-earlier-response) show that the response moved toward its target. The root mean squared error fell by 49% on the fit data and 23% on the separate fifth panel. The [independent answers](reports/cognition.md#does-the-saved-gate-improve-independent-answers) show that a closer match leaves considerable room for errors. Across the 144 individual answers we gained 16 and lost ten. The 1,413,442,464-byte file and the runner’s 4,104 MiB of GPU buffers stayed the same size. This step tested whether an intervention could be made permanent. It saved no space.
+
+Reversing exactly the same changes also produced 49 correct answers out of 144. Reverse solved six complete pairs, gaining three and losing three compared with Project. The [two directions](reports/cognition.md#which-gains-did-the-earlier-gate-predict) both solved just one pair in common. Reverse recovered none of the seven gains from the gate intervention. Treating each pair as one independent observation, the exact two-sided sign test on five gains and three losses against Project gives p = 0.73. Among teacher successes it gives p = 0.69 for four gains and two losses. These exploratory comparisons do not establish an improvement.

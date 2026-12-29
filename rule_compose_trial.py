@@ -95,7 +95,11 @@ def config(k, task):
 
 def checked(k, task):
     cfg, groups = config(k, task)
-    doc = read(marker(k, task))
+    return verify(k, task, cfg, groups, marker(k, task))
+
+
+def verify(k, task, cfg, groups, out):
+    doc = read(out)
     if cfg != doc["config"] or digest(doc["data"]) != doc["digest"]:
         raise ValueError("Study changed")
     if task == "tools":
@@ -110,7 +114,12 @@ def run(k, task):
         file = STUDIES[k].path(k)
     else:
         file = mute.path(k) if k in mute.FIELDS else mix.PATHS[k]
-    out = marker(k, task)
+    evaluate(k, task, cfg, groups, file, marker(k, task))
+    checked(k, task)
+    print(k, task, "verified")
+
+
+def evaluate(k, task, cfg, groups, file, out):
     if checksum(file) != cfg["model"]:
         raise ValueError("Wrong physical file")
     if task == "tools":
@@ -134,8 +143,6 @@ def run(k, task):
         write(out, {"config": cfg, "data": data, "digest": digest(data)})
     if checksum(file) != cfg["model"]:
         raise ValueError("Changed deployment")
-    checked(k, task)
-    print(k, task, "verified")
 
 
 if __name__ == "__main__":
