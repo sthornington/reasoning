@@ -9,6 +9,18 @@ import rule_pool as m
 
 
 class Pool(unittest.TestCase):
+    def test_family_turnover_keeps_related_wordings_together(self):
+        for panel, n in m.SIZES.items():
+            if panel == "discovery":
+                self.assertRaises(ValueError, m.comparison, panel, {})
+                continue
+            hits = {k: [False] * n for k in m.ARMS}
+            hits["Mean"][:4] = [True] * 4
+            hits["Last"][-2:] = [True] * 2
+            result = m.comparison(panel, hits)
+            self.assertEqual(result["Refit"][:5], (2, 0, 2, 1, 0))
+            self.assertEqual(result["Last"][:5], (2, 1, 1, 1, 1))
+
     def test_mean_matches_uniform_attention_without_padding(self):
         x = torch.arange(24).reshape(2, 4, 3).float()
         x[1, 2:] = torch.nan

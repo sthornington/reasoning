@@ -362,11 +362,41 @@ def pairs(hits):
     return {i // 2 for i in range(0, len(hits), 2) if hits[i] and hits[i + 1]}
 
 
+def comparison(split, hits):
+    """Each independent family keeps both clue directions and all its wordings."""
+    from rule_structure_report import interval
+
+    if split == "discovery" or split not in SIZES:
+        raise ValueError("Only compare on held panels")
+    n = SIZES[split]
+    if set(hits) != set(ARMS) or any(len(v) != n for v in hits.values()):
+        raise ValueError("Incomplete comparison")
+    per_family = n // 24
+    mean = pairs(hits["Mean"])
+    result = {}
+    for control in ("Refit", "Last", "Displaced", "Other clues", "Other rule"):
+        other = pairs(hits[control])
+        delta = [
+            sum((i in mean) - (i in other) for i in range(j, j + per_family))
+            for j in range(0, n // 2, per_family)
+        ]
+        result[control] = (
+            len(mean - other),
+            len(other - mean),
+            sum(delta),
+            sum(v > 0 for v in delta),
+            sum(v < 0 for v in delta),
+            interval(delta),
+        )
+    return result
+
+
 def report():
     if not DONE.exists():
         return []
     data = checked()
-    scan, arms = [], []
+    scan, arms, effects = [], [], []
+    passes = []
     selection = data["selected"]
     for k, n in SIZES.items():
         panel = data["panels"][k]
@@ -375,6 +405,12 @@ def report():
         if k == "discovery":
             continue
         hits = panel["correct"]
+        compared = comparison(k, hits)
+        effects.extend(
+            row(k.capitalize(), ref, *values) for ref, values in compared.items()
+        )
+        if k in stage.PANELS:
+            passes.append(all(compared[ref][2] > 0 for ref in ("Refit", "Last")))
         ref = pairs(hits["Refit"])
         for label in ARMS:
             now = pairs(hits[label])
@@ -403,6 +439,18 @@ def report():
         "| Panel | Source | Tokens correct | Pairs | Shared | Gain | Loss |",
         "|---|---|---:|---:|---:|---:|---:|",
         *arms,
+        "",
+        "The selected mean must improve on both the refit and the selected last position in Structure and Rewrite. "
+        + (
+            "It passed that directional screen."
+            if all(passes)
+            else "It failed that directional screen."
+        )
+        + " The table compares the mean with each reference directly. Families count those with a net gain or loss. The descriptive 95% intervals resample twelve whole families 4,000 times.",
+        "",
+        "| Panel | Reference | Gained | Lost | Net | Families up | Families down | 95% interval |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *effects,
         "",
     ]
 

@@ -15562,6 +15562,8 @@ The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or
 |---|---|---:|---:|---:|---:|---:|---:|
 | Structure | Starting | 64 | 6 | 6 | 7 | 0 | 1 |
 | Structure | Refit | 64 | 3 | 3 | 4 | 0 | 1 |
+| Rewrites | Starting | 60 | 3 | 3 | 3 | 0 | 0 |
+| Rewrites | Refit | 60 | 7 | 7 | 8 | 0 | 1 |
 
 Restricting the comparison to pairs solved by the teacher, each file first writes and reads its own work. Repeated losses count the original starting-only successes that still distinguish the files in the same direction.
 
@@ -15571,6 +15573,10 @@ Restricting the comparison to pairs solved by the teacher, each file first write
 | Structure | New | 6 | 3 | 5 | 2 | 5 |
 | Structure | Matched | 7 | 4 | 6 | 3 | 5 |
 | Structure | Up to 96 | 0 | 9 | 0 | 9 | 0 |
+| Rewrites | Original | 3 | 4 | 3 | 4 | 3 |
+| Rewrites | New | 3 | 4 | 3 | 4 | 3 |
+| Rewrites | Matched | 3 | 5 | 3 | 5 | 3 |
+| Rewrites | Up to 96 | 1 | 5 | 1 | 5 | 0 |
 
 Aligned requires the same nonzero direction in the original run, the new run and the matched replay. If this check fails, the replay cannot explain the live difference. Each restoration uses the starting weights at just one stage. Gains and losses compare with the refit at both stages at the same length. Recovered counts gains among the original losses. The final columns compare restoring the writer with restoring the reader directly, with a 95% interval from 4,000 resamples of twelve families.
 
@@ -15578,6 +15584,17 @@ Aligned requires the same nonzero direction in the original run, the new run and
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Structure | Yes | Matched | 5 | 4 | 3 | 4 | 1 | 1 | 4 | 0 | +4 | +0 to +8 |
 | Structure | Yes | Up to 96 | 7 | 3 | 5 | 1 | 1 | 0 | 8 | 0 | +6 | -1 to +15 |
+| Rewrites | Yes | Matched | 1 | 1 | 5 | 1 | 5 | 3 | 3 | 1 | -4 | -9 to +0 |
+| Rewrites | Yes | Up to 96 | 8 | 4 | 1 | 0 | 0 | 0 | 5 | 0 | +8 | +3 to +13 |
+
+As a sensitivity check, keep only teacher pairs where all four work sequences hit the 741-token cap. No work is shortened here. Starting and Refit use one file throughout. Writer and Reader restore just that stage. The final columns compare the two restorations on individual pairs.
+
+| Panel | Work | Teacher | Starting | Writer | Reader | Refit | Writer only | Reader only |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Structure | Matched | 61 | 6 | 5 | 1 | 3 | 5 | 1 |
+| Structure | Other instruction | 61 | 0 | 0 | 2 | 3 | 0 | 2 |
+| Rewrites | Matched | 48 | 2 | 1 | 4 | 5 | 0 | 3 |
+| Rewrites | Other instruction | 48 | 0 | 1 | 3 | 1 | 1 | 3 |
 
 The reader sees a fixed work prefix, the same closing sequence and up to 24 answer tokens. Other instruction gives the work on the opposite rule with the same clues. Partner counts naming that rule’s correct answer. Invalid counts failures to name any of the four people. Whole requires all twelve versions. Shared, gain and loss compare teacher successes to using the refit for both stages under the same work condition. These diagnostic runs reuse work in memory and do not count as standalone compression results.
 
@@ -15597,6 +15614,92 @@ The reader sees a fixed work prefix, the same closing sequence and up to 24 answ
 | Structure | Matched | Refit | Refit | 45 | 34 | 17 | 4 | 0 | 69 | 4 | 4 | 0 | 0 |
 | Structure | Other instruction | Starting | Refit | 36 | 56 | 6 | 0 | 0 | 69 | 0 | 0 | 0 | 3 |
 | Structure | Other instruction | Refit | Refit | 37 | 40 | 19 | 3 | 0 | 69 | 3 | 3 | 0 | 0 |
+| Rewrites | Empty | – | Starting | 48 | 47 | 0 | 1 | 0 | 59 | 1 | 0 | 1 | 8 |
+| Rewrites | Up to 96 | Starting | Starting | 50 | 42 | 4 | 1 | 0 | 59 | 1 | 0 | 1 | 5 |
+| Rewrites | Up to 96 | Refit | Starting | 42 | 40 | 12 | 0 | 0 | 59 | 0 | 0 | 0 | 5 |
+| Rewrites | Matched | Starting | Starting | 52 | 40 | 9 | 3 | 0 | 59 | 3 | 0 | 3 | 5 |
+| Rewrites | Matched | Refit | Starting | 37 | 29 | 16 | 5 | 0 | 59 | 5 | 2 | 3 | 3 |
+| Rewrites | Other instruction | Starting | Starting | 43 | 52 | 9 | 0 | 0 | 59 | 0 | 0 | 0 | 1 |
+| Rewrites | Other instruction | Refit | Starting | 34 | 35 | 14 | 3 | 0 | 59 | 3 | 1 | 2 | 0 |
+| Rewrites | Empty | – | Refit | 56 | 29 | 0 | 8 | 0 | 59 | 8 | 8 | 0 | 0 |
+| Rewrites | Up to 96 | Starting | Refit | 59 | 35 | 3 | 8 | 0 | 59 | 8 | 4 | 4 | 1 |
+| Rewrites | Up to 96 | Refit | Refit | 51 | 28 | 12 | 5 | 0 | 59 | 5 | 5 | 0 | 0 |
+| Rewrites | Matched | Starting | Refit | 50 | 31 | 10 | 1 | 0 | 59 | 1 | 0 | 1 | 5 |
+| Rewrites | Matched | Refit | Refit | 44 | 19 | 17 | 8 | 0 | 59 | 5 | 5 | 0 | 0 |
+| Rewrites | Other instruction | Starting | Refit | 42 | 46 | 9 | 3 | 0 | 59 | 1 | 0 | 1 | 1 |
+| Rewrites | Other instruction | Refit | Refit | 34 | 34 | 19 | 2 | 0 | 59 | 1 | 1 | 0 | 0 |
+
+### Can attention recover the clues from across the prompt?
+
+The [readout study](ACTIVATIONS.md#does-uniform-attention-expose-more-of-the-clues-than-the-last-token) fits separate instruction and clue signals to inputs of all 26 attention layers. We select one prompt mean and one final position on Discovery. One and Three count correct maximum and minimum among all twelve names on every prompt. A pair needs both extremes correct under both instructions. The last feed-forward input is the MLP reference.
+
+| Panel | Prompts | Site | Instruction | One | Three | Pairs |
+|---|---:|---|---:|---:|---:|---:|
+| Discovery | 48 | mean-22 | 48 | 15 | 30 | 5 |
+| Discovery | 48 | last-18 | 48 | 28 | 33 | 8 |
+| Discovery | 48 | mean-25 | 48 | 15 | 29 | 3 |
+| Discovery | 48 | mlp | 48 | 15 | 31 | 4 |
+| Replication | 48 | mean-22 | 48 | 10 | 33 | 4 |
+| Replication | 48 | last-18 | 48 | 20 | 32 | 5 |
+| Replication | 48 | mean-25 | 48 | 13 | 32 | 4 |
+| Replication | 48 | mlp | 47 | 15 | 36 | 3 |
+| Structure | 144 | mean-22 | 144 | 23 | 115 | 8 |
+| Structure | 144 | last-18 | 144 | 60 | 100 | 23 |
+| Structure | 144 | mean-25 | 144 | 41 | 113 | 12 |
+| Structure | 144 | mlp | 140 | 35 | 111 | 13 |
+| Rewrite | 144 | mean-22 | 144 | 45 | 87 | 13 |
+| Rewrite | 144 | last-18 | 144 | 40 | 79 | 8 |
+| Rewrite | 144 | mean-25 | 144 | 47 | 96 | 13 |
+| Rewrite | 144 | mlp | 140 | 66 | 109 | 23 |
+
+Each intervention supplies only 24 clue activations to the existing refit. We leave its instruction gate in place and compare the top first token of the full vocabulary with the correct name prefix. Other clues and Other rule use the selected mean on a counterfactual prompt. Displaced uses the control fit. Shared, gain and loss compare pairs with the unmodified refit. These counts measure first tokens under an intervention. No standalone model or full answers are scored here.
+
+| Panel | Source | Tokens correct | Pairs | Shared | Gain | Loss |
+|---|---|---:|---:|---:|---:|---:|
+| Replication | Refit | 16 | 4 | 4 | 0 | 0 |
+| Replication | Mean | 16 | 1 | 0 | 1 | 4 |
+| Replication | Last | 16 | 1 | 0 | 1 | 4 |
+| Replication | Final mean | 17 | 2 | 0 | 2 | 4 |
+| Replication | MLP | 16 | 4 | 4 | 0 | 0 |
+| Replication | Displaced | 13 | 0 | 0 | 0 | 4 |
+| Replication | Other clues | 15 | 0 | 0 | 0 | 4 |
+| Replication | Other rule | 17 | 2 | 0 | 2 | 4 |
+| Structure | Refit | 58 | 11 | 11 | 0 | 0 |
+| Structure | Mean | 68 | 9 | 5 | 4 | 6 |
+| Structure | Last | 61 | 5 | 2 | 3 | 9 |
+| Structure | Final mean | 72 | 13 | 7 | 6 | 4 |
+| Structure | MLP | 57 | 11 | 11 | 0 | 0 |
+| Structure | Displaced | 60 | 0 | 0 | 0 | 11 |
+| Structure | Other clues | 60 | 1 | 0 | 1 | 11 |
+| Structure | Other rule | 68 | 9 | 4 | 5 | 7 |
+| Rewrite | Refit | 63 | 14 | 14 | 0 | 0 |
+| Rewrite | Mean | 68 | 14 | 7 | 7 | 7 |
+| Rewrite | Last | 54 | 9 | 3 | 6 | 11 |
+| Rewrite | Final mean | 55 | 6 | 4 | 2 | 10 |
+| Rewrite | MLP | 64 | 14 | 14 | 0 | 0 |
+| Rewrite | Displaced | 52 | 1 | 0 | 1 | 14 |
+| Rewrite | Other clues | 50 | 0 | 0 | 0 | 14 |
+| Rewrite | Other rule | 66 | 12 | 7 | 5 | 7 |
+
+The selected mean must improve on both the refit and the selected last position in Structure and Rewrite. It failed that directional screen. The table compares the mean with each reference directly. Families count those with a net gain or loss. The descriptive 95% intervals resample twelve whole families 4,000 times.
+
+| Panel | Reference | Gained | Lost | Net | Families up | Families down | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Replication | Refit | 1 | 4 | -3 | 1 | 4 | -7 to +1 |
+| Replication | Last | 1 | 1 | 0 | 1 | 1 | -3 to +3 |
+| Replication | Displaced | 1 | 0 | 1 | 1 | 0 | +0 to +3 |
+| Replication | Other clues | 1 | 0 | 1 | 1 | 0 | +0 to +3 |
+| Replication | Other rule | 0 | 1 | -1 | 0 | 1 | -3 to +0 |
+| Structure | Refit | 4 | 6 | -2 | 1 | 2 | -7 to +2 |
+| Structure | Last | 6 | 2 | 4 | 3 | 1 | -1 to +10 |
+| Structure | Displaced | 9 | 0 | 9 | 5 | 0 | +3 to +16 |
+| Structure | Other clues | 8 | 0 | 8 | 5 | 0 | +2 to +15 |
+| Structure | Other rule | 1 | 1 | 0 | 1 | 1 | -3 to +3 |
+| Rewrite | Refit | 7 | 7 | 0 | 5 | 3 | -8 to +7 |
+| Rewrite | Last | 9 | 4 | 5 | 5 | 1 | +0 to +10 |
+| Rewrite | Displaced | 14 | 1 | 13 | 8 | 0 | +6 to +22 |
+| Rewrite | Other clues | 14 | 0 | 14 | 9 | 0 | +7 to +22 |
+| Rewrite | Other rule | 3 | 1 | 2 | 2 | 0 | +0 to +5 |
 
 ### Do the reduced adapters preserve the interaction on other prompts?
 

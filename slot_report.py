@@ -38,13 +38,18 @@ def error_geometry(layers):
 
 
 def tools(n, mode):
+    return tool_comparison(
+        s.SIZES[n], [s.key(n, t) for t in s.METHODS], s.key(n, "anchor"), mode
+    )
+
+
+def tool_comparison(control, candidates, treatment, mode):
     import capacity_live as c
 
     g = c.g
-    trials = [s.key(n, t) for t in s.METHODS if c.marker(s.key(n, t), mode).exists()]
+    trials = [k for k in candidates if c.marker(k, mode).exists()]
     if not trials:
         return []
-    control = s.SIZES[n]
 
     def reference(k):
         if k in s.m.ALL:
@@ -85,7 +90,6 @@ def tools(n, mode):
                 f"{buffers:,.1f}",
             )
         )
-    treatment = s.key(n, "anchor")
     if treatment in values:
         for k in values:
             if k == treatment:

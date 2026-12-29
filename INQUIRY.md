@@ -2,7 +2,7 @@
 
 We sorted the same 2.69B model weights to reduce the error caused by storing them at low precision. Packing error fell in all 26 layers, by 27.4% overall. Including the damage from removing channels, the improvement shrank to 1.7%. It retained 22 of 48 teacher reasoning pairs, up from 21, and completed 11 of 192 searches, down from 15.
 
-On a separate [logic test](INQUIRY.md#did-the-original-work-recover-the-lost-answers), restoring the original model for the intermediate work recovered four of five lost pairs and cost three other successes. Restoring it only at answer time recovered none of the five. The first comparison is too small to identify where to intervene reliably.
+The [logic replay](INQUIRY.md#did-the-original-work-recover-the-lost-answers) reversed on replication. Restoring the original weights for the intermediate work beat restoring them at answer time by four teacher pairs on one panel and trailed by four on another. With at most 96 tokens of work, both panels favored restoring the writer. Neither mixed run approaches the 120B teacher.
 
 The [sorting comparison](INQUIRY.md#did-sorting-the-same-surviving-weights-protect-their-computation) isolates the contribution of keeping the original quantization scales. All four files used the same parameter count and file size. The one-pair increase is inconclusive.
 
@@ -1659,7 +1659,7 @@ The 120B reference used 768 tokens. The 24-token student answered directly and t
 
 ### Did the original work recover the lost answers?
 
-**Four of the five losses returned when we restored the starting model for the work. Three other successes disappeared.** On the first panel the 120B teacher solved 69 instruction pairs. The starting 2.69B model kept six and the refit kept three. They shared only one. A fresh run reproduced exactly which pairs each model kept.
+**The result reversed on the second panel.** On the first panel the 120B teacher solved 69 instruction pairs. The starting 2.69B model kept six and the refit kept three. They shared only one. A fresh run reproduced exactly which pairs each model kept on both panels.
 
 In the [crossed test](reports/cognition.md#which-stage-of-generation-changed-the-decision), each model wrote its own intermediate work. We matched the number of work tokens across both models and both instructions in each pair, then let each model answer from each version. Both models kept one additional pair under replay. All five original losses remained.
 
@@ -1670,9 +1670,34 @@ In the [crossed test](reports/cognition.md#which-stage-of-generation-changed-the
 | Refit | Starting | 1 | 1 | 4 | 0 |
 | Starting | Starting | 7 | 6 | 3 | 5 |
 
-Restoring the writer kept four more pairs than restoring the reader. The 95% interval from resampling twelve problem families ran from zero to eight. With at most 96 tokens of work, the starting model alone kept zero pairs and the refit kept nine. The direction reversed with the budget. This limits what we can infer about which weights to change. Mixing two files for diagnosis earns no deployment credit.
+On the second panel the teacher solved 59 pairs. The starting model kept three and the refit kept four. They had no successes in common. Under matched replay the refit kept five. Restoring only the writer recovered one of the three original losses but lost all five refit successes. Restoring the reader also recovered one original loss and kept five pairs overall.
 
-The [next activation test](ACTIVATIONS.md#does-uniform-attention-expose-more-of-the-clues-than-the-last-token) compares evidence spread across the prompt with the signal at the last token. It checks whether changing just the clue inputs to the edited channels changes the first token the model selects.
+| Panel | Work length | Starting only | Refit only | Restore writer | Restore reader | Writer minus reader | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Structure | Matched | 7 | 4 | 5 | 1 | +4 | 0 to +8 |
+| Rewrites | Matched | 3 | 5 | 1 | 5 | −4 | −9 to 0 |
+| Structure | Up to 96 | 0 | 9 | 7 | 1 | +6 | −1 to +15 |
+| Rewrites | Up to 96 | 1 | 5 | 8 | 0 | +8 | +3 to +13 |
+
+The reversal remains when we exclude all pairs where a writer stopped before the 741-token cap. The two mixed settings then scored five versus one on Structure and one versus four on Rewrites. The 95% intervals in the table resample the twelve underlying problems per panel.
+
+Shorter work favored restoring the writer over restoring the reader on both panels. That comparison alone is insufficient. On Structure the unmodified refit with short work still beat both mixed settings. These are replays of prefixes with a fixed answer boundary. Mixing two files for diagnosis earns no deployment credit.
+
+### Can we read the instruction and the clues separately?
+
+**We found a clue signal that changes decisions on both panels. Replacing the model’s own signal with it failed to improve the model.** We fitted [linear readouts](reports/cognition.md#can-attention-recover-the-clues-from-across-the-prompt) at all 26 layers using training examples. The discovery set selected the mean across prompt positions at layer 22 and the final prompt position at layer 18. Both readouts identified the requested instruction on all 336 held-out prompts. Decoding the two names from the clues was much harder.
+
+| Test | Pairs | Layer 22 mean, decoded | Layer 18 last, decoded | Refit | Insert mean | Insert last | Insert mean from opposite clues |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Replication | 24 | 4 | 5 | 4 | 1 | 1 | 0 |
+| Structure | 72 | 8 | 23 | 11 | 9 | 5 | 1 |
+| Rewrites | 72 | 13 | 8 | 14 | 14 | 9 | 0 |
+
+Decoded requires recovering both names from twelve possibilities under both instructions. In the intervention we replaced just the 24 clue activations at the last token, with the refitted instruction gate unchanged. The four rightmost columns require the correct first token for both prompts, chosen from the full vocabulary. These are different tests. A high decoding score did not predict which intervention would help.
+
+Changing only the clues in the source of the mean cost eight pairs on Structure and fourteen on Rewrites. The respective paired 95% intervals were two to fifteen and seven to twenty-two. Changing only the instruction in that source cost zero and two pairs. This is evidence that the mean carries specific information about the clues. Against the refit, substituting the mean lost two pairs on balance on Structure and broke even on Rewrites, where it traded seven gains for seven losses. It also lost three pairs on Replication.
+
+We rejected using an attention group for uniform averaging under the [predeclared test](ACTIVATIONS.md#does-uniform-attention-expose-more-of-the-clues-than-the-last-token). No complete answers, searches or deployment savings are credited for these interventions.
 
 ### Did more consistent clue weights improve reasoning?
 

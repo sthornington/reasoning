@@ -1602,6 +1602,12 @@ def order_followups(early_layouts, trimmed):
                                                             channel_consensus.key(19, "agree"),
                                                         ),
                                                     )
+                                                    # Compare physical instruction gates with the clue readout test.
+                                                    yield rule_signed.job()
+                                                    for name in rule_switch.SIGNED:
+                                                        yield rule_direct.job(name)
+                                                        yield rule_structure.job(name, 24)
+                                                        yield rule_rewrite.job(name, 24)
                                                     yield from capacity_live.jobs(
                                                         "fresh",
                                                         [
@@ -1640,11 +1646,6 @@ def order_followups(early_layouts, trimmed):
                                                         yield from capacity_live.jobs(
                                                             check, capacity_mix.COVERAGE
                                                         )
-                                                    yield rule_signed.job()
-                                                    for name in rule_switch.SIGNED:
-                                                        yield rule_direct.job(name)
-                                                        yield rule_structure.job(name, 24)
-                                                        yield rule_rewrite.job(name, 24)
                                                     for name in rule_switch.SIGNED:
                                                         yield from state_tools.jobs(
                                                             "direct", (name,)

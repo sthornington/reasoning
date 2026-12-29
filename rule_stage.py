@@ -284,9 +284,38 @@ def attribution(old, data):
     return aligned, diagonal, effects
 
 
+def full_work(teacher, data):
+    """Exclude every pair in which the replay shortened even one sequence."""
+    lengths = cross.counts(data["lengths"])
+    ref = complete(teacher, 2) & {
+        i for i, n in enumerate(lengths) if n == r.live.reserve.CAP
+    }
+    rows = []
+    for kind in ("matched", "partner"):
+        outcomes = [
+            complete(data["readers"][reader][kind][writer], 2) & ref
+            for writer in FILES
+            for reader in FILES
+        ]
+        first, writer, reader, both = outcomes
+        rows.append(
+            (
+                KINDS[kind],
+                len(ref),
+                len(first),
+                len(writer),
+                len(reader),
+                len(both),
+                len(writer - reader),
+                len(reader - writer),
+            )
+        )
+    return rows
+
+
 def report():
     rows, checks = [], []
-    diagonals, effects = [], []
+    diagonals, effects, full = [], [], []
     for panel, label in LABELS.items():
         if not marker(panel).exists():
             continue
@@ -308,6 +337,7 @@ def report():
             )
         keep = cross.counts(data["lengths"])
         teacher = old["teacher"]
+        full.extend(row(label, *counts) for counts in full_work(teacher, data))
         readers = data["readers"]
         control = readers[EDIT]["empty"]
         for reader, v in readers.items():
@@ -364,6 +394,12 @@ def report():
         "| Panel | Aligned | Work | Writer | Gain | Loss | Recovered | Reader | Gain | Loss | Recovered | Writer minus reader | 95% interval |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *effects,
+        "",
+        "As a sensitivity check, keep only teacher pairs where all four work sequences hit the 741-token cap. No work is shortened here. Starting and Refit use one file throughout. Writer and Reader restore just that stage. The final columns compare the two restorations on individual pairs.",
+        "",
+        "| Panel | Work | Teacher | Starting | Writer | Reader | Refit | Writer only | Reader only |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *full,
         "",
         "The reader sees a fixed work prefix, the same closing sequence and up to 24 answer tokens. Other instruction gives the work on the opposite rule with the same clues. Partner counts naming that rule’s correct answer. Invalid counts failures to name any of the four people. Whole requires all twelve versions. Shared, gain and loss compare teacher successes to using the refit for both stages under the same work condition. These diagnostic runs reuse work in memory and do not count as standalone compression results.",
         "",

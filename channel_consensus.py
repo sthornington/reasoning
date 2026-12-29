@@ -344,14 +344,19 @@ def run(n):
 
 def report():
     import capacity_report as c
+    import slot_report
 
-    rows, compare = [], []
+    rows, compare, tools = [], [], []
     for n in slots.SIZES:
         if not done(n).exists():
             continue
         files = checked(n)["files"]
         _, _, base, energy = config(n)
         target = key(n, "agree")
+        for mode in c.c.TOOLS:
+            tools.extend(
+                slot_report.tool_comparison(slots.key(n, "anchor"), files, target, mode)
+            )
         for k, doc in files.items():
             old, new, swapped, full = map(sum, zip(*doc["local"], strict=True))
             rows.append(
@@ -396,6 +401,7 @@ def report():
         "|---|---|---:|---:|---:|",
         *compare,
         "",
+        *tools,
     ]
 
 

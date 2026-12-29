@@ -139,3 +139,21 @@ class Stages(unittest.TestCase):
         readers[b]["matched"][b] = hits(1)
         new[b] = hits(0, 1, 2, 3)
         self.assertFalse(m.attribution(old, data)[0])
+
+    def test_full_work_excludes_pair_if_either_writer_finishes_early(self):
+        cap = m.r.live.reserve.CAP
+        lengths = [[cap] * 8 for _ in m.FILES]
+        lengths[0][0] -= 1
+        lengths[1][3] -= 1
+        teacher = ["right"] * 7 + ["other"]
+        readers = {
+            reader: {
+                kind: {writer: ["right"] * 8 for writer in m.FILES}
+                for kind in ("partner", "matched")
+            }
+            for reader in m.FILES
+        }
+        readers[m.BASE]["matched"][m.EDIT][4] = "other"
+        result = m.full_work(teacher, {"lengths": lengths, "readers": readers})
+        self.assertEqual(result[0][1:], (1, 1, 1, 0, 1, 1, 0))
+        self.assertEqual(result[1][1:], (1, 1, 1, 1, 1, 0, 0))
