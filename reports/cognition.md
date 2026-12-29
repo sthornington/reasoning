@@ -17152,6 +17152,18 @@ Immediate gains and losses compare immediate replies. The last four columns spli
 | brief | opposite | All | 72 | 11 | 0 | 0 | 4 | 0 | 0 | 0 | 2 |
 | brief | opposite | Teacher | 59 | 8 | 0 | 0 | 3 | 0 | 0 | 0 | 2 |
 
+### Does the effect repeat on twelve new groups?
+
+The [sixth panel](ACTIVATIONS.md#does-the-timing-effect-repeat-across-new-logic-problems) uses twelve new sets of people and the same puzzle generator. Each group contains six pairs. Both answers must be correct. All changes compare with Project at 768 tokens. Rows starting with first use the specified gate rows for one answer token after working with Project. They are timing interventions. The other files run independently. Teacher overlaps appear once the 120B run is verified. Time excludes loading. Buffers are runtime allocations.
+
+| Method | Answers /144 | Added | Lost | Pairs /72 | Pairs gained | Pairs lost | Teacher | Kept | Missed | Teacher gains | Teacher losses | At cap | Seconds | GPU MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| project | 57 | 0 | 0 | 7 | 0 | 0 | – | – | – | – | – | 144 | 83.09 | 4,104.47 |
+| matched | 55 | 9 | 11 | 7 | 3 | 3 | – | – | – | – | – | 144 | 83.57 | 4,104.47 |
+| protected | 61 | 9 | 5 | 9 | 5 | 3 | – | – | – | – | – | 144 | 83.31 | 4,104.47 |
+| unprotected | 60 | 10 | 7 | 8 | 3 | 2 | – | – | – | – | – | 144 | 85.08 | 4,104.47 |
+| opposite | 53 | 6 | 10 | 2 | 1 | 6 | – | – | – | – | – | 144 | 83.92 | 4,104.47 |
+
 ### Which people can the model identify in its final layer?
 
 Three [linear probes](ACTIVATIONS.md#which-candidates-compete-in-the-last-block) use separate training groups and the original Project activations. Empty closes the work field immediately. After uses the model’s calculation. Mentions counts how many of the four people in each prompt are among the four highest membership scores. Exact requires all four, regardless of order. A person’s presence does not indicate the correct answer.
@@ -17235,6 +17247,59 @@ The first error column compares the later response with its target. The remainin
 | clue | 3,072 | 1.1261 | 2.0285 | 0.4469 | 0.2109 | 0.0704 | 0.1249 | 0.0982 |
 | joint | 3,072 | 1.1261 | 2.0285 | 0.4469 | 0.2109 | 0.0704 | 0.1249 | 0.0982 |
 | counter | 3,072 | 1.1261 | 3.2803 | 0.4469 | 0.2109 | 0.0704 | 0.1249 | 0.0982 |
+
+### What do the attention inputs reveal about each clue?
+
+The [two-head test](ACTIVATIONS.md#can-two-attention-heads-read-the-clues-together) uses only prompt tokens before the student starts work. We learned twelve value directions from training mentions and one common key from 128 pairs the teacher solved on two separate training panels. At inference the probe receives all token activations and no person labels. Heads subtracts two attention averages with opposite queries. Covariance is the first-order approximation. This idealized computation omits rotary position and native quantization. Mean and Last learn from the same role targets without the mention labels.
+
+All twelve names compete. One and Three count questions on which the highest and lowest scores identify the two respective roles. Both requires both roles on one question. Pairs requires both roles for both instructions. Other rule exchanges the two instructions within the same pair. Other clues takes the scores from the reversed clues with the same instruction. No scores in this table are generated answers.
+
+Teacher overlap counts successes among the 59 pairs the 120B teacher solved at 768 tokens. Changes compare all pairs with Mean at the same block. Better, Worse and Tied count groups of six. Grouped p exchanges the two labels within each group under the null, using all 4,096 assignments and a two-sided test. These exploratory comparisons have no adjustment for multiple testing.
+
+| Block | Method | One /144 | Three /144 | Both /144 | Pairs /72 | Teacher overlap | Gains | Losses | Better | Worse | Tied | Grouped p |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | mean | 11 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| 5 | last | 13 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| 5 | covariance | 88 | 81 | 53 | 25 | 22 | 25 | 0 | 9 | 0 | 3 | 0.0039 |
+| 5 | heads | 88 | 81 | 53 | 25 | 23 | 25 | 0 | 10 | 0 | 2 | 0.0020 |
+| 5 | other rule | 88 | 81 | 53 | 25 | 23 | 25 | 0 | 10 | 0 | 2 | 0.0020 |
+| 5 | other clues | 10 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| 13 | mean | 15 | 14 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| 13 | last | 12 | 10 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 11 | 1.0000 |
+| 13 | covariance | 95 | 72 | 52 | 22 | 18 | 22 | 1 | 11 | 0 | 1 | 0.0010 |
+| 13 | heads | 95 | 71 | 51 | 22 | 18 | 22 | 1 | 11 | 0 | 1 | 0.0010 |
+| 13 | other rule | 95 | 71 | 51 | 22 | 18 | 22 | 1 | 11 | 0 | 1 | 0.0010 |
+| 13 | other clues | 7 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 10 | 1.0000 |
+| 25 | mean | 15 | 23 | 3 | 1 | 1 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| 25 | last | 5 | 17 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 11 | 1.0000 |
+| 25 | covariance | 60 | 74 | 34 | 14 | 12 | 14 | 1 | 9 | 0 | 3 | 0.0039 |
+| 25 | heads | 60 | 73 | 34 | 14 | 12 | 14 | 1 | 9 | 0 | 3 | 0.0039 |
+| 25 | other rule | 60 | 73 | 34 | 14 | 12 | 14 | 1 | 9 | 0 | 3 | 0.0039 |
+| 25 | other clues | 12 | 9 | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 11 | 1.0000 |
+
+### Does the token signal change full answers?
+
+On the same fifth panel, [replace the 24 clue responses](ACTIVATIONS.md#do-opposed-attention-heads-improve-the-generated-answer) at the first answer token. The original model finishes the reply. After is Project with work. Empty closes the work section immediately. Five, Middle and Late supply the two-head scores at blocks 5, 13 and 25 respectively, at a scale of ten. Mean and Last use the two simpler block 5 readouts at the same scale.
+
+Rule and Clues use block 5 scores from the other instruction or opposite clues. Reverse negates the scores. Double uses a scale of twenty. Early and Early-double also replace the gate with the same model’s gate from before work. Original responses, work and captured activations must match the earlier run. The decoder checks self replacement and exact token rollback. These comparisons use saved prompt activations and an externally timed intervention.
+
+Gains and losses compare with After. The final eight columns restrict the comparison to teacher successes. Better, Worse and Tied compare the total retained per group. The two-sided p-value exchanges the two result labels within each of twelve groups, enumerating 4,096 assignments. No correction for multiple comparisons. All results are exploratory.
+
+| Source | Answers /144 | Pairs /72 | Gained | Lost | Kept | Missed | Teacher gains | Teacher losses | Better | Worse | Tied | Grouped p |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| empty | 65 | 15 | 9 | 0 | 12 | 47 | 7 | 0 | 5 | 0 | 7 | 0.0625 |
+| after | 43 | 6 | 0 | 0 | 5 | 54 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| five | 65 | 15 | 11 | 2 | 12 | 47 | 9 | 2 | 6 | 1 | 5 | 0.1094 |
+| middle | 61 | 14 | 10 | 2 | 10 | 49 | 7 | 2 | 6 | 2 | 4 | 0.2344 |
+| late | 52 | 8 | 4 | 2 | 7 | 52 | 4 | 2 | 3 | 1 | 8 | 0.6250 |
+| mean | 31 | 0 | 0 | 6 | 0 | 59 | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+| last | 43 | 6 | 4 | 4 | 5 | 54 | 3 | 3 | 1 | 1 | 10 | 1.0000 |
+| rule | 66 | 15 | 11 | 2 | 11 | 48 | 8 | 2 | 6 | 1 | 5 | 0.1094 |
+| clues | 18 | 0 | 0 | 6 | 0 | 59 | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+| reverse | 23 | 0 | 0 | 6 | 0 | 59 | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+| double | 74 | 21 | 17 | 2 | 18 | 41 | 15 | 2 | 8 | 1 | 3 | 0.0234 |
+| early | 77 | 23 | 19 | 2 | 19 | 40 | 16 | 2 | 8 | 1 | 3 | 0.0234 |
+| early-double | 80 | 27 | 23 | 2 | 23 | 36 | 20 | 2 | 9 | 0 | 3 | 0.0039 |
 
 ### Which stage of generation changed the decision?
 

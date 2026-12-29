@@ -343,6 +343,8 @@ def order_followups(early_layouts, trimmed):
     import rule_compose_mute
     import rule_compose_trial
     import rule_confirm
+    import rule_covary
+    import rule_covary_trial
     import rule_cross
     import rule_deliberation
     import rule_direct
@@ -355,6 +357,7 @@ def order_followups(early_layouts, trimmed):
     import rule_fresh
     import rule_guidance
     import rule_invariant
+    import rule_keys
     import rule_match
     import rule_names
     import rule_null
@@ -1796,6 +1799,10 @@ def order_followups(early_layouts, trimmed):
                                                             for people_panel in ("Fifth", *rule_boundary.TRAIN):
                                                                 yield rule_people_trial.job(people_panel)
                                                     yield rule_sixth.prepare()
+                                                    for key_panel in rule_keys.PANELS:
+                                                        yield rule_keys.job(key_panel)
+                                                    yield rule_covary.job()
+                                                    yield rule_covary_trial.job()
                                                     for sixth_file in rule_sixth.STATIC:
                                                         yield rule_sixth.job(sixth_file)
                                                     for sixth_file in rule_sixth.STATIC:

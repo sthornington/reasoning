@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 2.39B student solved 27 of 72 logic pairs when we supplied a learned clue signal and restored the gate from before work. Its original score was six. The 120B teacher solved 59. The intervention kept 23 of those successes and lost two that Project had solved. It uses saved activations on a familiar panel.
+
+[What changed in the actual answers?](INQUIRY.md#did-the-clue-signal-reach-the-answer) · [Did the earlier static edit repeat?](INQUIRY.md#did-protecting-the-gate-help-on-a-fresh-panel)
+
 The 2.39B model solved 11 of 72 logic pairs after protecting work and tool requests during editing. The starting file solved six. The edit kept nine of the 120B teacher’s 59 successes, lost one of the original five and missed 50. Three of twelve puzzle groups improved and nine tied.
 
 [Which gains survived the controls?](INQUIRY.md#did-the-smaller-edit-also-help-reasoning) · [How many answers did it already have?](INQUIRY.md#how-many-gains-were-recoveries) · [Where does the student lose track of the answer?](INQUIRY.md#can-the-model-tell-who-is-in-the-puzzle) · [Which channels matter at answer time?](INQUIRY.md#which-channels-could-we-silence-during-a-decision)
@@ -6298,3 +6302,35 @@ On all three panels the student solved exactly the same pairs when we silenced t
 | Silence all 24 channels | 2 | 1 | 0 | 3 | 2 |
 
 The [matched interventions](reports/cognition.md#does-selecting-participants-change-generated-answers) preserved the work history for each question. The predicted selection retained more teacher successes than rotating it by one name on each panel. Doubling the selected channels beat doubling all channels on one panel, tied on another and lost on the third. The extra selector has no demonstrated advantage over a uniform increase. These are diagnostic results on a single puzzle family. The interventions use the Project weights.
+
+### Did protecting the gate help on a fresh panel?
+
+**The gain shrank from five pairs to two.** On the [sixth panel](reports/cognition.md#does-the-effect-repeat-on-twelve-new-groups), all five frozen files saw the same new 72 pairs with a 768-token limit. The protected file gained five and lost three. Two groups improved, two worsened and eight tied. The two-sided label exchange across groups gave p = 0.75. This offers little evidence for a repeatable gain.
+
+| Standalone file | Answers /144 | Complete pairs /72 | Gained | Lost |
+|---|---:|---:|---:|---:|
+| Project | 57 | 7 | 0 | 0 |
+| Matched | 55 | 7 | 3 | 3 |
+| Protected | 61 | 9 | 5 | 3 |
+| Unprotected | 60 | 8 | 3 | 2 |
+| Opposite | 53 | 2 | 1 | 6 |
+
+### Did the clue signal reach the answer?
+
+**Seventeen teacher successes appeared on pairs the unmodified student missed both immediately and after working.** On the fifth panel we read each token at block 5, learned how strongly it represents each of twelve possible names, and combined two attention averages that give opposite emphasis to the same evidence. We used the teacher's answers on other training pairs and supplied the locations of name mentions during training. All twelve names compete at evaluation. This uses additional supervision, so the comparison with simpler probes cannot isolate the contribution of the two-head design alone.
+
+The [internal test](reports/cognition.md#what-do-the-attention-inputs-reveal-about-each-clue) required both roles to be identified correctly under both instructions. The prespecified final block recovered 14 of 72 pairs against one for the mean and zero for the last position. Block 5 recovered 25 against zero for either simpler readout. Its results depended on the wording. It recovered 15 of 24 pairs with two negations, six of 24 with four negations and four of 24 with none.
+
+We then [supplied these signals](reports/cognition.md#does-the-token-signal-change-full-answers) to the model’s 24 clue channels for one token. The table counts complete replies. Gains and losses compare with the original file after work. The last column counts teacher successes the model missed both immediately and after work.
+
+| Method | Pairs /72 | Gained | Lost | Teacher successes /59 | Previously missed |
+|---|---:|---:|---:|---:|---:|
+| Original after work | 6 | 0 | 0 | 5 | 0 |
+| Original immediate | 15 | 9 | 0 | 12 | 0 |
+| Block 5 | 15 | 11 | 2 | 12 | 9 |
+| Block 5 with opposite clues | 0 | 0 | 6 | 0 | 0 |
+| Block 5 doubled | 21 | 17 | 2 | 18 | 14 |
+| Block 5 with earlier gate | 23 | 19 | 2 | 19 | 14 |
+| Block 5 doubled with earlier gate | 27 | 23 | 2 | 23 | 17 |
+
+At the original scale, the gain on teacher successes had a grouped p-value of 0.1094. At double strength with the earlier gate, nine groups improved and three tied, giving p = 0.0039 before adjusting for multiple comparisons. We chose block 5 after seeing the internal rankings and tried multiple variants on these puzzles. A [fresh replication](ACTIVATIONS.md#can-a-local-two-head-adapter-reproduce-the-clue-effect) will recompute the signal from the current question. The results above use saved prompt activations and a separate pass before work. They establish no reduction in model size.
