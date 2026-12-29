@@ -61,6 +61,10 @@ def config(k, task):
         import channel_phase
 
         info = channel_phase.checked()["files"][k]
+    elif k in m.SLOTS:
+        import channel_slots
+
+        info = channel_slots.checked(int(k.split("-")[1]))["files"][k]
     elif k in m.FEEDBACK:
         import channel_feedback
 
@@ -291,6 +295,10 @@ def jobs(task, files=m.FILES):
             import channel_phase
 
             source = channel_phase.DONE
+        if k in m.SLOTS:
+            import channel_slots
+
+            source = channel_slots.done(int(k.split("-")[1]))
         if k in m.FEEDBACK:
             import channel_feedback
 

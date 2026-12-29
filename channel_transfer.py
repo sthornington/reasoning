@@ -437,6 +437,7 @@ def compare_paths(treatment, control, months):
 
 
 def tool_table(deployments, mode):
+    import channel_phase as phase
     import gate_trial as g
 
     if not DONE.exists() or DONOR not in deployments:
@@ -457,7 +458,7 @@ def tool_table(deployments, mode):
     if len({q["month"] for group in panels.values() for q in group}) != 12:
         raise ValueError("Changed target months")
     retained = {}
-    for k in (BASE, DONOR, *TARGETS.values(), *m.TRANSFER):
+    for k in (BASE, DONOR, *TARGETS.values(), *m.TRANSFER, *m.PHASE):
         if k not in deployments:
             continue
         wins, both, reads = combined(deployments[k][0])
@@ -497,6 +498,21 @@ def tool_table(deployments, mode):
                         *compare_paths(retained[aligned], retained[k], months),
                     )
                 )
+        chosen = phase.key(layout, "paired")
+        if chosen in retained:
+            for k in (
+                aligned,
+                phase.key(layout, "reverse"),
+                phase.key(layout, "random"),
+            ):
+                if k in retained:
+                    comparison.append(
+                        row(
+                            m.ALL[chosen],
+                            m.ALL[k],
+                            *compare_paths(retained[chosen], retained[k], months),
+                        )
+                    )
     return [
         "The [channel transfer](reports/cognition.md#can-the-same-search-edits-move-to-different-channel-selections) uses Common gain as the donor. Across 192 search cases, Calls counts valid first requests, Right requires the correct tool and argument, and Repeat counts the same request immediately after a correct one. Extra counts unnecessary initial calls on 48 reading controls. Search requires a minimal, grounded decision. Donor overlap uses the student’s token budget. The teacher columns follow the exact searches it completed at each budget. Missed, pairs and reading compare with the deliberating teacher. Each pair requires both inequalities. Short student rows show the gap between policies and models together.",
         "",
@@ -524,6 +540,7 @@ def tool_table(deployments, mode):
         "|---|---:|---:|---:|---:|---:|---:|---:|",
         *phases,
         "",
+        *phase.path_report(panels, deployments, g.t.MODE[mode]),
         *(
             [
                 f"At {g.t.MODE[mode]} student tokens, compare the same successes of the deliberating teacher. Positive and negative count target months with a net gain or loss across both catalogs. The exploratory 95% interval resamples twelve target months as groups. The tasks share wording and distractors, limiting the interpretation of the interval.",

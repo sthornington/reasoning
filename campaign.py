@@ -218,6 +218,7 @@ def order_followups(early_layouts, trimmed):
     import channel_joint
     import channel_phase
     import channel_policy
+    import channel_slots
     import channel_source
     import channel_transfer
     import channel_wide
@@ -1563,8 +1564,31 @@ def order_followups(early_layouts, trimmed):
                                                     # both budgets before further edits.
                                                     for name in rule_stage.FILES:
                                                         yield rule_rewrite.job(name, 768)
-                                                    yield rule_stage.job("structure")
-                                                    yield rule_stage.job("rewrite")
+                                                    # Check the physical 2.69B file before the longer
+                                                    # diagnostic runs that exchange entire work histories.
+                                                    for n in channel_slots.SIZES:
+                                                        yield channel_slots.job(n)
+                                                        yield from capacity_live.jobs(
+                                                            "direct",
+                                                            [
+                                                                channel_slots.key(n, method)
+                                                                for method in channel_slots.METHODS
+                                                            ],
+                                                        )
+                                                        if n == 24:
+                                                            yield from capacity_live.jobs(
+                                                                "fresh",
+                                                                (channel_slots.key(n, "anchor"),),
+                                                            )
+                                                            yield rule_stage.job("structure")
+                                                            yield rule_stage.job("rewrite")
+                                                    yield from capacity_live.jobs(
+                                                        "fresh",
+                                                        [
+                                                            k for k in capacity_mix.SLOTS
+                                                            if k != channel_slots.key(24, "anchor")
+                                                        ],
+                                                    )
                                                     yield from capacity_live.jobs(
                                                         "fresh", capacity_mix.PHASE
                                                     )
@@ -1655,6 +1679,7 @@ def order_followups(early_layouts, trimmed):
                                                         *capacity_mix.AMPLITUDE,
                                                         *capacity_mix.TRANSFER,
                                                         *capacity_mix.PHASE,
+                                                        *capacity_mix.SLOTS,
                                                     ),
                                                 )
                                             # Test the complete edit history against the

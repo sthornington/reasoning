@@ -51,6 +51,30 @@ class Phase(unittest.TestCase):
             self.assertTrue(torch.equal(new, F.linear(x, after)))
         self.assertRaises(ValueError, p.transplant, pos, before, 3)
 
+    def test_opposite_comparisons_stay_together(self):
+        pair = ([1.0, -1.0] * 6, [0.0, 0.0] * 6)
+        self.assertEqual(p.uncertainty(pair), ["+0.0000", "+0.0000 to +0.0000"])
+        self.assertRaises(ValueError, p.uncertainty, ([1] * 6, [1] * 6))
+
+    def test_shared_evidence_excludes_lost_retrievals(self):
+        old = {
+            "needs_more": {1, 2, 3},
+            "next_ok": {1, 2},
+            "enough": {1, 2, 5},
+            "stop": {1, 2, 5},
+            "win": {1, 5},
+        }
+        new = {
+            "needs_more": {1, 3, 4},
+            "next_ok": {1, 3, 4},
+            "enough": {1, 3, 4, 5},
+            "stop": {3, 4, 5},
+            "win": {4, 5},
+        }
+        self.assertEqual(
+            p.matched_transitions(old, new), [2, 1, 2, 2, 2, 1, 2, 1, 1, 0]
+        )
+
     def test_panels_follow_preparation(self):
         work = list(campaign.plan())
         self.assertEqual(work.count(p.job()), 1)

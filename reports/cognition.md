@@ -16857,6 +16857,59 @@ The [transfer](ACTIVATIONS.md#can-a-search-edit-follow-a-channel-after-repacking
 
 For each recipient the three sign treatments modify the same entries by the same absolute amount. Norm only leaves every projection untouched. The [search and reading tests](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) and [reasoning and games](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) evaluate the exported files independently.
 
+### Which transferred weights help the student stop searching?
+
+The [exchange test](ACTIVATIONS.md#when-should-the-model-stop-searching) swaps just the contribution of transferred weights after a database response. Each entry is the drop in half the difference in WEB margin between wrong-month and correct-month evidence. Evidence swaps the month observation. Control swaps the comparison direction. Each split has six exhibits with two questions per exhibit.
+
+| Recipient | Layer | Fit evidence | Fit control | Check evidence | Check control |
+|---|---:|---:|---:|---:|---:|
+| Uniform joint | 3 | +0.0130 | -0.0078 | -0.0052 | -0.0104 |
+| Uniform joint | 5 | -0.0078 | -0.0182 | -0.0026 | -0.0104 |
+| Uniform joint | 12 | +0.0026 | +0.0078 | -0.0078 | -0.0104 |
+| Uniform joint | 16 | +0.0052 | +0.0104 | -0.0078 | -0.0104 |
+| Uniform joint | 18 | -0.0104 | -0.0026 | -0.0156 | -0.0078 |
+| Uniform joint | 20 | +0.0026 | +0.0052 | -0.0156 | -0.0104 |
+| Uniform joint | 24 | -0.0104 | +0.0052 | -0.0104 | -0.0026 |
+| Intact decisions 2.39B | 3 | -0.0026 | -0.0026 | -0.0339 | -0.0130 |
+| Intact decisions 2.39B | 5 | +0.0156 | +0.0026 | +0.0000 | -0.0156 |
+| Intact decisions 2.39B | 12 | -0.0234 | -0.0104 | -0.0078 | -0.0182 |
+| Intact decisions 2.39B | 16 | +0.0026 | -0.0026 | +0.0026 | -0.0156 |
+| Intact decisions 2.39B | 18 | +0.0000 | +0.0156 | +0.0000 | -0.0260 |
+| Intact decisions 2.39B | 20 | +0.0000 | -0.0052 | -0.0104 | -0.0052 |
+| Intact decisions 2.39B | 24 | +0.0130 | +0.0000 | +0.0078 | -0.0026 |
+
+Subtract the control drop from the evidence drop within each case. Positive values indicate greater sensitivity to the observation. Each exploratory 95% interval resamples six exhibits 4,000 times, keeping both comparisons together. Scores are rounded after subtraction. These intervals do not correct for searching across layers.
+
+| Recipient | Layer | Fit difference | Fit interval | Check difference | Check interval |
+|---|---:|---:|---|---:|---|
+| Uniform joint | 3 | +0.0208 | +0.0052 to +0.0391 | +0.0052 | -0.0130 to +0.0234 |
+| Uniform joint | 5 | +0.0104 | +0.0000 to +0.0208 | +0.0078 | -0.0156 to +0.0365 |
+| Uniform joint | 12 | -0.0052 | -0.0182 to +0.0052 | +0.0026 | -0.0156 to +0.0208 |
+| Uniform joint | 16 | -0.0052 | -0.0234 to +0.0182 | +0.0026 | -0.0156 to +0.0286 |
+| Uniform joint | 18 | -0.0078 | -0.0286 to +0.0130 | -0.0078 | -0.0286 to +0.0130 |
+| Uniform joint | 20 | -0.0026 | -0.0156 to +0.0078 | -0.0052 | -0.0234 to +0.0182 |
+| Uniform joint | 24 | -0.0156 | -0.0312 to -0.0026 | -0.0078 | -0.0182 to +0.0000 |
+| Intact decisions 2.39B | 3 | +0.0000 | -0.0182 to +0.0208 | -0.0208 | -0.0286 to -0.0104 |
+| Intact decisions 2.39B | 5 | +0.0130 | -0.0078 to +0.0312 | +0.0156 | +0.0052 to +0.0260 |
+| Intact decisions 2.39B | 12 | -0.0130 | -0.0312 to +0.0026 | +0.0104 | -0.0130 to +0.0391 |
+| Intact decisions 2.39B | 16 | +0.0052 | -0.0156 to +0.0312 | +0.0182 | -0.0052 to +0.0469 |
+| Intact decisions 2.39B | 18 | -0.0156 | -0.0234 to -0.0078 | +0.0260 | +0.0052 to +0.0547 |
+| Intact decisions 2.39B | 20 | +0.0052 | -0.0156 to +0.0234 | -0.0052 | -0.0130 to +0.0052 |
+| Intact decisions 2.39B | 24 | +0.0130 | +0.0000 to +0.0260 | +0.0104 | +0.0000 to +0.0208 |
+
+The independent weight test restores one entry per quartet of similar changes. Each column counts correct first-token action classes on the check exhibits. Columns in each pair use the wrong month and correct month respectively. The required actions are FACT twice, WEB then a verdict after the database lookup, WEB then a verdict with the card supplied, and a verdict after both requests. These counts omit arguments and citations. Autonomous tests score complete replies separately.
+
+| File | Restored | Start /12 | Start /12 | Continue /12 | Stop /12 | Continue /12 | Stop /12 | Both /12 | Total /84 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Joint, physical signs | 0 | 8 | 12 | 6 | 0 | 7 | 8 | 5 | 46 |
+| Joint, selective undo | 5757 | 11 | 12 | 8 | 0 | 0 | 8 | 6 | 45 |
+| Joint, reversed targets | 5757 | 11 | 12 | 8 | 0 | 0 | 9 | 6 | 46 |
+| Joint, random undo | 5757 | 4 | 5 | 8 | 0 | 0 | 9 | 6 | 32 |
+| Intact decisions, physical signs | 0 | 12 | 12 | 6 | 0 | 1 | 1 | 6 | 38 |
+| Intact decisions, selective undo | 5734 | 2 | 2 | 0 | 6 | 0 | 7 | 7 | 24 |
+| Intact decisions, reversed targets | 5734 | 1 | 2 | 0 | 6 | 0 | 7 | 8 | 24 |
+| Intact decisions, random undo | 5734 | 10 | 12 | 2 | 1 | 0 | 7 | 6 | 38 |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.
@@ -17934,6 +17987,18 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Intact decisions, random signs | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
 | 24 | First | Intact decisions, norm only | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
 | 24 | First | Intact decisions, norm only | Read | 8 | 18 | 8 | 10 | 3.2 | 3,251.2 |
+| 24 | First | Joint, selective undo | Search | 3 | 27 | 2 | 25 | 7.6 | 3,251.2 |
+| 24 | First | Joint, selective undo | Read | 14 | 18 | 14 | 4 | 7.6 | 3,251.2 |
+| 24 | First | Joint, reversed targets | Search | 3 | 27 | 2 | 25 | 7.5 | 3,251.2 |
+| 24 | First | Joint, reversed targets | Read | 15 | 18 | 15 | 3 | 7.5 | 3,251.2 |
+| 24 | First | Joint, random undo | Search | 1 | 27 | 1 | 26 | 4.3 | 3,251.2 |
+| 24 | First | Joint, random undo | Read | 16 | 18 | 16 | 2 | 4.3 | 3,251.2 |
+| 24 | First | Intact decisions, selective undo | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Intact decisions, selective undo | Read | 12 | 18 | 12 | 6 | 3.2 | 3,251.2 |
+| 24 | First | Intact decisions, reversed targets | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Intact decisions, reversed targets | Read | 12 | 18 | 12 | 6 | 3.2 | 3,251.2 |
+| 24 | First | Intact decisions, random undo | Search | 1 | 27 | 1 | 26 | 5.2 | 3,251.2 |
+| 24 | First | Intact decisions, random undo | Read | 15 | 18 | 9 | 9 | 5.2 | 3,251.2 |
 | 24 | First | Card conditional | Search | 10 | 27 | 5 | 22 | 9.8 | 3,251.2 |
 | 24 | First | Card conditional | Read | 11 | 18 | 8 | 10 | 9.8 | 3,251.2 |
 | 24 | First | Card common | Search | 0 | 27 | 0 | 27 | 8.7 | 3,251.2 |
@@ -18064,6 +18129,18 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Intact decisions, random signs | Read | 11 | 15 | 10 | 5 | 4.8 | 3,251.2 |
 | 24 | Second | Intact decisions, norm only | Search | 0 | 20 | 0 | 20 | 4.9 | 3,251.2 |
 | 24 | Second | Intact decisions, norm only | Read | 10 | 15 | 9 | 6 | 4.9 | 3,251.2 |
+| 24 | Second | Joint, selective undo | Search | 5 | 20 | 4 | 16 | 10.9 | 3,251.2 |
+| 24 | Second | Joint, selective undo | Read | 10 | 15 | 9 | 6 | 10.9 | 3,251.2 |
+| 24 | Second | Joint, reversed targets | Search | 4 | 20 | 3 | 17 | 9.4 | 3,251.2 |
+| 24 | Second | Joint, reversed targets | Read | 11 | 15 | 10 | 5 | 9.4 | 3,251.2 |
+| 24 | Second | Joint, random undo | Search | 3 | 20 | 1 | 19 | 5.7 | 3,251.2 |
+| 24 | Second | Joint, random undo | Read | 13 | 15 | 11 | 4 | 5.7 | 3,251.2 |
+| 24 | Second | Intact decisions, selective undo | Search | 0 | 20 | 0 | 20 | 6.2 | 3,251.2 |
+| 24 | Second | Intact decisions, selective undo | Read | 11 | 15 | 10 | 5 | 6.2 | 3,251.2 |
+| 24 | Second | Intact decisions, reversed targets | Search | 0 | 20 | 0 | 20 | 5.9 | 3,251.2 |
+| 24 | Second | Intact decisions, reversed targets | Read | 10 | 15 | 9 | 6 | 5.9 | 3,251.2 |
+| 24 | Second | Intact decisions, random undo | Search | 3 | 20 | 0 | 20 | 8.6 | 3,251.2 |
+| 24 | Second | Intact decisions, random undo | Read | 11 | 15 | 9 | 6 | 8.6 | 3,251.2 |
 | 24 | Second | Card conditional | Search | 13 | 20 | 3 | 17 | 13.6 | 3,251.2 |
 | 24 | Second | Card conditional | Read | 12 | 15 | 9 | 6 | 13.6 | 3,251.2 |
 | 24 | Second | Card common | Search | 12 | 20 | 5 | 15 | 10.9 | 3,251.2 |
@@ -18155,6 +18232,12 @@ The [channel transfer](reports/cognition.md#can-the-same-search-edits-move-to-di
 | 24 | Intact decisions, code signs | 52 | 40 | 22 | 3 | 4 | 2 | 1 | 3 | 185 | 0 | 25 |
 | 24 | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 22 |
 | 24 | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 18 |
+| 24 | Joint, selective undo | 104 | 57 | 12 | 6 | 8 | 5 | 6 | 8 | 180 | 0 | 24 |
+| 24 | Joint, reversed targets | 85 | 46 | 10 | 4 | 7 | 3 | 5 | 7 | 181 | 0 | 26 |
+| 24 | Joint, random undo | 40 | 10 | 1 | 0 | 4 | 1 | 2 | 4 | 184 | 0 | 29 |
+| 24 | Intact decisions, selective undo | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 23 |
+| 24 | Intact decisions, reversed targets | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 0 | 22 |
+| 24 | Intact decisions, random undo | 43 | 34 | 17 | 1 | 4 | 1 | 1 | 2 | 186 | 0 | 26 |
 
 Each row partitions the 192 search episodes at 24 tokens per turn by the first departure from the shortest successful sequence. First includes immediate answers, timeouts and wrong calls. Repeated and Other second count failures when a second lookup was necessary. Excess counts another request after obtaining all required records in order. Invalid and Wrong answer require all the correct lookups first.
 
@@ -18172,6 +18255,23 @@ Each row partitions the 192 search episodes at 24 tokens per turn by the first d
 | Intact decisions, code signs | 152 | 11 | 2 | 20 | 2 | 1 | 4 |
 | Intact decisions, random signs | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Intact decisions, norm only | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Joint, selective undo | 135 | 9 | 6 | 25 | 0 | 9 | 8 |
+| Joint, reversed targets | 146 | 7 | 4 | 19 | 0 | 9 | 7 |
+| Joint, random undo | 182 | 1 | 0 | 2 | 0 | 3 | 4 |
+| Intact decisions, selective undo | 190 | 0 | 1 | 0 | 0 | 1 | 0 |
+| Intact decisions, reversed targets | 191 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Intact decisions, random undo | 158 | 9 | 2 | 16 | 1 | 2 | 4 |
+
+Each [restoration](reports/cognition.md#which-transferred-weights-help-the-student-stop-searching) is compared with its full transfer at 24 tokens. More counts episodes where both obtained the same first record and needed a second. Next counts correct second calls. Enough counts episodes where both obtained all required evidence in order. Stop counts immediate answer attempts and Solved requires a correct supported answer. The last two columns count gains and losses outside Enough. The shared subsets depend on both models, so compare the unconditional totals too.
+
+| File | More | Next before | Next after | Enough | Stop before | Stop after | Solved before | Solved after | Other gains | Other losses |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Joint, selective undo | 15 | 6 | 9 | 34 | 20 | 14 | 10 | 8 | 0 | 1 |
+| Joint, reversed targets | 13 | 6 | 9 | 30 | 16 | 13 | 7 | 7 | 0 | 4 |
+| Joint, random undo | 3 | 2 | 2 | 9 | 7 | 7 | 4 | 4 | 0 | 7 |
+| Intact decisions, selective undo | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 25 |
+| Intact decisions, reversed targets | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 |
+| Intact decisions, random undo | 14 | 3 | 3 | 21 | 3 | 6 | 2 | 4 | 0 | 23 |
 
 At 24 student tokens, compare the same successes of the deliberating teacher. Positive and negative count target months with a net gain or loss across both catalogs. The exploratory 95% interval resamples twelve target months as groups. The tasks share wording and distractors, limiting the interpretation of the interval.
 
@@ -18182,11 +18282,17 @@ At 24 student tokens, compare the same successes of the deliberating teacher. Po
 | Joint, physical signs | Joint, code signs | 4 | 7 | 1 | 6 | 4 | 1 | -1 to +15 |
 | Joint, physical signs | Joint, random signs | 0 | 11 | 0 | 11 | 7 | 0 | +5 to +19 |
 | Joint, physical signs | Joint, norm only | 0 | 11 | 0 | 11 | 7 | 0 | +5 to +19 |
+| Joint, selective undo | Joint, physical signs | 7 | 1 | 4 | -3 | 0 | 3 | -6 to +0 |
+| Joint, selective undo | Joint, reversed targets | 6 | 2 | 1 | 1 | 2 | 1 | -2 to +4 |
+| Joint, selective undo | Joint, random undo | 2 | 6 | 2 | 4 | 4 | 1 | -1 to +9 |
 | Intact decisions, physical signs | Intact decisions 2.39B | 0 | 24 | 0 | 24 | 11 | 0 | +17 to +31 |
 | Intact decisions, physical signs | Common gain | 11 | 13 | 15 | -2 | 4 | 5 | -13 to +9 |
 | Intact decisions, physical signs | Intact decisions, code signs | 2 | 22 | 1 | 21 | 11 | 0 | +14 to +28 |
 | Intact decisions, physical signs | Intact decisions, random signs | 0 | 24 | 0 | 24 | 11 | 0 | +17 to +31 |
 | Intact decisions, physical signs | Intact decisions, norm only | 0 | 24 | 0 | 24 | 11 | 0 | +17 to +31 |
+| Intact decisions, selective undo | Intact decisions, physical signs | 0 | 0 | 24 | -24 | 0 | 11 | -31 to -17 |
+| Intact decisions, selective undo | Intact decisions, reversed targets | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 |
+| Intact decisions, selective undo | Intact decisions, random undo | 0 | 0 | 2 | -2 | 0 | 2 | -5 to +0 |
 
 For the direct weight edits, the next three columns count successful searches by the evidence that had to be retrieved. Both sources requires a database request followed by a web request. A pair requires correct searches for both comparison directions with the same exhibit and evidence. Shared pairs also succeeded in both directions for the teacher.
 
@@ -18215,6 +18321,12 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Intact decisions, code signs | 0 | 0 | 1 | 0 | 0 |
 | 24 | First | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Joint, selective undo | 0 | 0 | 3 | 0 | 0 |
+| 24 | First | Joint, reversed targets | 0 | 0 | 3 | 0 | 0 |
+| 24 | First | Joint, random undo | 0 | 0 | 1 | 0 | 0 |
+| 24 | First | Intact decisions, selective undo | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Intact decisions, reversed targets | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Intact decisions, random undo | 0 | 0 | 1 | 0 | 0 |
 | 24 | First | Card conditional | 0 | 0 | 10 | 0 | 0 |
 | 24 | First | Card common | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Card shuffled | 0 | 0 | 8 | 0 | 0 |
@@ -18262,6 +18374,12 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | Second | Intact decisions, code signs | 1 | 0 | 2 | 0 | 0 |
 | 24 | Second | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Joint, selective undo | 0 | 4 | 1 | 0 | 0 |
+| 24 | Second | Joint, reversed targets | 0 | 3 | 1 | 0 | 0 |
+| 24 | Second | Joint, random undo | 0 | 2 | 1 | 0 | 0 |
+| 24 | Second | Intact decisions, selective undo | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Intact decisions, reversed targets | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Intact decisions, random undo | 2 | 0 | 1 | 0 | 0 |
 | 24 | Second | Card conditional | 0 | 10 | 3 | 1 | 0 |
 | 24 | Second | Card common | 0 | 12 | 0 | 1 | 0 |
 | 24 | Second | Card shuffled | 0 | 10 | 3 | 1 | 0 |
@@ -18313,6 +18431,12 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Intact decisions, code signs | 0 | 0 | 8 | 16 | 0 | 0 |
 | 24 | Intact decisions, random signs | 0 | 0 | 21 | 3 | 0 | 0 |
 | 24 | Intact decisions, norm only | 0 | 0 | 19 | 5 | 0 | 0 |
+| 24 | Joint, selective undo | 21 | 14 | 0 | 3 | 0 | 0 |
+| 24 | Joint, reversed targets | 16 | 10 | 0 | 8 | 0 | 0 |
+| 24 | Joint, random undo | 11 | 5 | 9 | 4 | 0 | 0 |
+| 24 | Intact decisions, selective undo | 0 | 0 | 13 | 11 | 0 | 0 |
+| 24 | Intact decisions, reversed targets | 0 | 0 | 17 | 7 | 0 | 0 |
+| 24 | Intact decisions, random undo | 0 | 0 | 8 | 16 | 0 | 0 |
 | 24 | Card conditional | 14 | 13 | 0 | 10 | 15 | 5 |
 | 24 | Card common | 24 | 18 | 0 | 0 | 19 | 6 |
 | 24 | Card shuffled | 20 | 17 | 0 | 4 | 14 | 5 |
@@ -18396,6 +18520,12 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | Intact decisions, code signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, selective undo | 14 | 11 | 6 | 0 | 3 | 5 | 8 | 4 | 4 |
+| 24 | Joint, reversed targets | 10 | 7 | 3 | 0 | 1 | 6 | 7 | 3 | 3 |
+| 24 | Joint, random undo | 5 | 2 | 0 | 0 | 0 | 5 | 5 | 2 | 1 |
+| 24 | Intact decisions, selective undo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, reversed targets | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, random undo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 14B interaction | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 | 24 | 14B mean | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 | 24 | 14B reversed | 17 | 14 | 1 | 0 | 15 | 1 | 15 | 9 | 4 |
@@ -18448,6 +18578,12 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | Intact decisions, code signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, selective undo | 14 | 0 | 0 | 14 | 0 | 6 | 5 |
+| 24 | Joint, reversed targets | 10 | 0 | 0 | 10 | 0 | 5 | 5 |
+| 24 | Joint, random undo | 5 | 0 | 0 | 5 | 0 | 5 | 5 |
+| 24 | Intact decisions, selective undo | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, reversed targets | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, random undo | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 14B interaction | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
 | 24 | 14B mean | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
 | 24 | 14B reversed | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
@@ -18501,6 +18637,12 @@ The next table follows those extra-observation prompts after a correct request. 
 | 24 | Intact decisions, code signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Intact decisions, random signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Intact decisions, norm only | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, selective undo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, reversed targets | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Joint, random undo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, selective undo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, reversed targets | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions, random undo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 14B interaction | 20 | 5 | 13 | 4 | 3 | 0 | 3 | 2 | 0 |
 | 24 | 14B mean | 20 | 5 | 11 | 5 | 4 | 0 | 4 | 3 | 0 |
 | 24 | 14B reversed | 20 | 5 | 12 | 5 | 3 | 0 | 3 | 2 | 0 |
@@ -18512,6 +18654,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 
 | Tokens | Catalog | Task | Candidate | Reference | Teacher | Both | Gained | Lost | Neither |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|
+| 24 | First | Search | Joint, selective undo | Joint, physical signs | 27 | 2 | 0 | 0 | 25 |
+| 24 | First | Search | Joint, selective undo | Joint, reversed targets | 27 | 2 | 0 | 0 | 25 |
+| 24 | First | Search | Joint, selective undo | Joint, random undo | 27 | 1 | 1 | 0 | 25 |
+| 24 | First | Search | Joint, selective undo | Uniform joint | 27 | 0 | 2 | 0 | 25 |
+| 24 | First | Search | Intact decisions, selective undo | Intact decisions, physical signs | 27 | 0 | 0 | 4 | 23 |
+| 24 | First | Search | Intact decisions, selective undo | Intact decisions, reversed targets | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Intact decisions, selective undo | Intact decisions, random undo | 27 | 0 | 0 | 1 | 26 |
+| 24 | First | Search | Intact decisions, selective undo | Intact decisions 2.39B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Joint, physical signs | Uniform joint | 27 | 0 | 2 | 0 | 25 |
 | 24 | First | Search | Joint, physical signs | Common gain | 27 | 2 | 0 | 5 | 20 |
 | 24 | First | Search | Joint, physical signs | Joint, code signs | 27 | 0 | 2 | 0 | 25 |
@@ -18620,6 +18770,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | Selected | Opposite | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Selected | Local change | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | No refit | Selected | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Read | Joint, selective undo | Joint, physical signs | 18 | 10 | 4 | 0 | 4 |
+| 24 | First | Read | Joint, selective undo | Joint, reversed targets | 18 | 14 | 0 | 1 | 3 |
+| 24 | First | Read | Joint, selective undo | Joint, random undo | 18 | 14 | 0 | 2 | 2 |
+| 24 | First | Read | Joint, selective undo | Uniform joint | 18 | 8 | 6 | 3 | 1 |
+| 24 | First | Read | Intact decisions, selective undo | Intact decisions, physical signs | 18 | 4 | 8 | 1 | 5 |
+| 24 | First | Read | Intact decisions, selective undo | Intact decisions, reversed targets | 18 | 11 | 1 | 1 | 5 |
+| 24 | First | Read | Intact decisions, selective undo | Intact decisions, random undo | 18 | 8 | 4 | 1 | 5 |
+| 24 | First | Read | Intact decisions, selective undo | Intact decisions 2.39B | 18 | 10 | 2 | 1 | 5 |
 | 24 | First | Read | Joint, physical signs | Uniform joint | 18 | 4 | 6 | 7 | 1 |
 | 24 | First | Read | Joint, physical signs | Common gain | 18 | 7 | 3 | 0 | 8 |
 | 24 | First | Read | Joint, physical signs | Joint, code signs | 18 | 10 | 0 | 5 | 3 |
@@ -18728,6 +18886,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | Selected | Opposite | 18 | 11 | 1 | 0 | 6 |
 | 24 | First | Read | Selected | Local change | 18 | 12 | 0 | 5 | 1 |
 | 24 | First | Read | No refit | Selected | 18 | 12 | 5 | 0 | 1 |
+| 24 | Second | Search | Joint, selective undo | Joint, physical signs | 20 | 4 | 0 | 3 | 13 |
+| 24 | Second | Search | Joint, selective undo | Joint, reversed targets | 20 | 2 | 2 | 1 | 15 |
+| 24 | Second | Search | Joint, selective undo | Joint, random undo | 20 | 0 | 4 | 1 | 15 |
+| 24 | Second | Search | Joint, selective undo | Uniform joint | 20 | 0 | 4 | 0 | 16 |
+| 24 | Second | Search | Intact decisions, selective undo | Intact decisions, physical signs | 20 | 0 | 0 | 2 | 18 |
+| 24 | Second | Search | Intact decisions, selective undo | Intact decisions, reversed targets | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Intact decisions, selective undo | Intact decisions, random undo | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Intact decisions, selective undo | Intact decisions 2.39B | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Joint, physical signs | Uniform joint | 20 | 0 | 7 | 0 | 13 |
 | 24 | Second | Search | Joint, physical signs | Common gain | 20 | 3 | 4 | 1 | 12 |
 | 24 | Second | Search | Joint, physical signs | Joint, code signs | 20 | 3 | 4 | 0 | 13 |
@@ -18836,6 +19002,14 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | Selected | Opposite | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Selected | Local change | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | No refit | Selected | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Read | Joint, selective undo | Joint, physical signs | 15 | 9 | 0 | 3 | 3 |
+| 24 | Second | Read | Joint, selective undo | Joint, reversed targets | 15 | 9 | 0 | 1 | 5 |
+| 24 | Second | Read | Joint, selective undo | Joint, random undo | 15 | 8 | 1 | 3 | 3 |
+| 24 | Second | Read | Joint, selective undo | Uniform joint | 15 | 7 | 2 | 3 | 3 |
+| 24 | Second | Read | Intact decisions, selective undo | Intact decisions, physical signs | 15 | 0 | 10 | 3 | 2 |
+| 24 | Second | Read | Intact decisions, selective undo | Intact decisions, reversed targets | 15 | 9 | 1 | 0 | 5 |
+| 24 | Second | Read | Intact decisions, selective undo | Intact decisions, random undo | 15 | 5 | 5 | 4 | 1 |
+| 24 | Second | Read | Intact decisions, selective undo | Intact decisions 2.39B | 15 | 9 | 1 | 0 | 5 |
 | 24 | Second | Read | Joint, physical signs | Uniform joint | 15 | 8 | 4 | 2 | 1 |
 | 24 | Second | Read | Joint, physical signs | Common gain | 15 | 8 | 4 | 1 | 2 |
 | 24 | Second | Read | Joint, physical signs | Joint, code signs | 15 | 9 | 3 | 2 | 1 |

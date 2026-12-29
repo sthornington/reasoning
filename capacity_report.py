@@ -18,6 +18,7 @@ import channel_feedback as feedback
 import channel_joint as joint
 import channel_phase
 import channel_rounding
+import channel_slots as slots
 import channel_source as source_input
 import channel_transfer as remap
 import channel_wide as wide
@@ -42,6 +43,15 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    **{
+        slots.key(n, "anchor"): (
+            source,
+            slots.key(n, "fresh"),
+            slots.key(n, "random"),
+            c.z.t.INTACT,
+        )
+        for n, source in slots.SIZES.items()
+    },
     **{
         channel_phase.key(layout, "paired"): (
             remap.key(layout, "aligned"),
@@ -1465,6 +1475,7 @@ def reasoning():
                 amplitude.PAIRED,
                 *m.COVERAGE,
                 *remap.ALIGNED,
+                *(slots.key(n, "anchor") for n in slots.SIZES),
                 *(channel_phase.key(layout, "paired") for layout in remap.TARGETS),
                 routes.TARGET,
             ):
@@ -1484,6 +1495,7 @@ def reasoning():
                         amplitude.PAIRED,
                         *m.COVERAGE,
                         *remap.ALIGNED,
+                        *(slots.key(n, "anchor") for n in slots.SIZES),
                         *(
                             channel_phase.key(layout, "paired")
                             for layout in remap.TARGETS
@@ -1717,6 +1729,7 @@ def tools():
                     *m.AMPLITUDE,
                     *m.TRANSFER,
                     *m.PHASE,
+                    *m.SLOTS,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1792,6 +1805,7 @@ def tools():
                     *m.AMPLITUDE,
                     *m.TRANSFER,
                     *m.PHASE,
+                    *m.SLOTS,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1903,6 +1917,7 @@ def report():
         + channel_drift.report()
         + remap.report()
         + channel_phase.report()
+        + slots.report()
         + replies()
         + levels()
         + prefixes()

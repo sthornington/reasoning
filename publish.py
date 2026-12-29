@@ -675,6 +675,8 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#can-we-undo-just-the-changes-that-cause-unnecessary-searches">What happened after undoing selected edits →</a> &nbsp;
+<a href="interventions.html#can-we-keep-the-scales-of-important-surviving-weights">Sorting at two widths →</a> &nbsp;
 <a href="interventions.html#when-should-the-model-stop-searching">When to stop searching →</a> &nbsp;
 <a href="inquiry.html#can-we-move-a-search-skill-to-the-better-reasoning-file">Transferring a search skill →</a> &nbsp;
 <a href="inquiry.html#does-the-best-internal-score-identify-the-best-cut">Four cuts at 2.39B →</a> &nbsp;

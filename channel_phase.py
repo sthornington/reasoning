@@ -413,15 +413,109 @@ def job():
     return Work("channel-phase", DONE, ("./torch-run", "channel_phase.py"), (t.DONE,))
 
 
+def transitions(panels, doc, wins):
+    """Compare identical evidence histories reached without any intervention."""
+    import evidence_choice as evidence
+
+    paths = {name: set() for name in ("needs_more", "next_ok", "enough", "stop", "win")}
+    for catalog, panel in panels.items():
+        for q, rec in zip(panel, doc[catalog]["rows"], strict=True):
+            if q["uid"] != rec["uid"]:
+                raise ValueError("Changed episode order")
+            if q["need"] == "read":
+                continue
+            required = [[k, evidence.keys(q)[k]] for k in evidence.NEEDS[q["need"]]]
+            actual = [a[:2] for a in rec["actions"]]
+            uid = catalog, q["name"], q["condition"], q["above"]
+            if len(required) == 2 and actual[:1] == required[:1]:
+                paths["needs_more"].add(uid)
+                if actual[:2] == required:
+                    paths["next_ok"].add(uid)
+            if actual[: len(required)] == required:
+                paths["enough"].add(uid)
+                if len(actual) <= len(required):
+                    raise ValueError("No response to evidence")
+                if actual[len(required)][0] == "answer":
+                    paths["stop"].add(uid)
+                    if uid in wins:
+                        paths["win"].add(uid)
+    if paths["win"] != wins:
+        raise ValueError("Success without the correct sequence")
+    return paths
+
+
+def matched_transitions(ref, trial):
+    more = ref["needs_more"] & trial["needs_more"]
+    enough = ref["enough"] & trial["enough"]
+    return [
+        len(more),
+        *(len(more & d["next_ok"]) for d in (ref, trial)),
+        len(enough),
+        *(len(enough & d["stop"]) for d in (ref, trial)),
+        *(len(enough & d["win"]) for d in (ref, trial)),
+        len(trial["win"] - ref["win"] - enough),
+        len(ref["win"] - trial["win"] - enough),
+    ]
+
+
+def path_report(panels, deployments, limit):
+    rows = []
+    for layout in t.TARGETS:
+        ref = t.key(layout, "aligned")
+        if ref not in deployments:
+            continue
+
+        def load(k):
+            scores, doc = deployments[k]
+            return transitions(panels, doc, t.combined(scores)[0])
+
+        base = load(ref)
+        for method in METHODS:
+            k = key(layout, method)
+            if k in deployments:
+                rows.append(row(m.ALL[k], *matched_transitions(base, load(k))))
+    if not rows:
+        return []
+    return [
+        f"Each [restoration](reports/cognition.md#which-transferred-weights-help-the-student-stop-searching) is compared with its full transfer at {limit} tokens. More counts episodes where both obtained the same first record and needed a second. Next counts correct second calls. Enough counts episodes where both obtained all required evidence in order. Stop counts immediate answer attempts and Solved requires a correct supported answer. The last two columns count gains and losses outside Enough. The shared subsets depend on both models, so compare the unconditional totals too.",
+        "",
+        "| File | More | Next before | Next after | Enough | Stop before | Stop after | Solved before | Solved after | Other gains | Other losses |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def uncertainty(pair):
+    """One exhibit supplies both comparisons. Keep its two differences together."""
+    import random
+
+    evidence, control = pair
+    if len(evidence) != 12 or len(control) != 12:
+        raise ValueError("Expected six exhibits with two comparisons each")
+    changes = [a - b for a, b in zip(evidence, control, strict=True)]
+    groups = [mean(changes[i : i + 2]) for i in range(0, len(changes), 2)]
+    rng = random.Random(1211)
+    simulated = sorted(sum(rng.choices(groups, k=6)) / 6 for _ in range(4000))
+    return [f"{mean(groups):+.4f}", f"{simulated[100]:+.4f} to {simulated[-101]:+.4f}"]
+
+
 def report():
     if not DONE.exists():
         return []
-    scans, counts = [], []
+    scans, counts, estimates = [], [], []
     for layout, trial in checked()["layouts"].items():
         for i in sorted(trial["stats"], key=int):
             margins = [mean(v) for test in trial["scans"] for v in test[i]]
             scans.append(
                 row(m.ALL[t.TARGETS[layout]], i, *(f"{v:+.4f}" for v in margins))
+            )
+            estimates.append(
+                row(
+                    m.ALL[t.TARGETS[layout]],
+                    i,
+                    *(z for test in trial["scans"] for z in uncertainty(test[i])),
+                )
             )
         for k, v in trial["counts"].items():
             restored = (
@@ -436,6 +530,12 @@ def report():
         "| Recipient | Layer | Fit evidence | Fit control | Check evidence | Check control |",
         "|---|---:|---:|---:|---:|---:|",
         *scans,
+        "",
+        "Subtract the control drop from the evidence drop within each case. Positive values indicate greater sensitivity to the observation. Each exploratory 95% interval resamples six exhibits 4,000 times, keeping both comparisons together. Scores are rounded after subtraction. These intervals do not correct for searching across layers.",
+        "",
+        "| Recipient | Layer | Fit difference | Fit interval | Check difference | Check interval |",
+        "|---|---:|---:|---|---:|---|",
+        *estimates,
         "",
         "The independent weight test restores one entry per quartet of similar changes. Each column counts correct first-token action classes on the check exhibits. Columns in each pair use the wrong month and correct month respectively. The required actions are FACT twice, WEB then a verdict after the database lookup, WEB then a verdict with the card supplied, and a verdict after both requests. These counts omit arguments and citations. Autonomous tests score complete replies separately.",
         "",

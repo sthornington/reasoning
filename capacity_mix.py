@@ -97,6 +97,15 @@ PHASE = {
         ("random", "random undo"),
     )
 }
+SLOTS = {
+    f"slot-{n}-{method}": f"{label} {size}"
+    for n, size in ((24, "2.69B"), (19, "2.39B"))
+    for method, label in (
+        ("anchor", "Preserve scales"),
+        ("fresh", "Same order recoded"),
+        ("random", "Random blocks"),
+    )
+}
 FEEDBACK = {
     "feedback-match": "Matched residual 2.39B",
     "feedback-local": "Local residual 2.39B",
@@ -137,6 +146,7 @@ ALL = {
     **AMPLITUDE,
     **TRANSFER,
     **PHASE,
+    **SLOTS,
     **ROUTES,
     **FILES,
     **RAW,

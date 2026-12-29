@@ -2,7 +2,7 @@
 
 We can transfer part of a search skill between two 2.39B versions of the same student. Neither version conserved intelligence. The stronger reasoning model went from zero to 11 successful searches out of 192, but kept only 8 of the teacher’s 48 solved reasoning pairs, down from 12. The other gained 25 searches and lost seven reading successes on balance.
 
-The [transfer experiment](INQUIRY.md#can-we-move-a-search-skill-to-the-better-reasoning-file) used 24 tokens per search turn and 768 per reasoning question or game turn. The 120B teacher completed 47 searches at the short limit and 188 with deliberation. Longer searches for the two transfers are pending. The [next experiment](ACTIVATIONS.md#when-should-the-model-stop-searching) tests whether we can keep the useful requests and stop when the evidence is complete.
+The [transfer experiment](INQUIRY.md#can-we-move-a-search-skill-to-the-better-reasoning-file) used 24 tokens per search turn and 768 per reasoning question or game turn. The 120B teacher completed 47 searches at the short limit and 188 with deliberation. Longer searches for the two transfers are pending. In the [restoration test](INQUIRY.md#can-we-undo-just-the-changes-that-cause-unnecessary-searches), correct first requests rose from 45 to 57 on the first file, but finished searches fell to eight. The second file lost all 25 searches. We rejected both edits.
 
 The [four-file comparison](INQUIRY.md#does-the-best-internal-score-identify-the-best-cut) shows why we cannot choose weights by their activation error alone. A [follow-up at the same sample count](ACTIVATIONS.md#does-it-matter-where-we-sample-the-same-200-positions) separates position from coverage.
 
@@ -510,7 +510,30 @@ The corrected edit kept six more of the deliberating teacher’s searches than l
 
 Joint lost both arithmetic pairs, one coordinate pair and its only supplied-evidence pair. It kept seven coordinate pairs and one rule. Intact decisions lost its arithmetic and supplied-evidence successes. All five remaining pairs were coordinates. Neither file kept a teacher success in logic, ordering or word riddles. The one-pair increase in Intact decisions is inconclusive.
 
-The unedited 3.22B file uses 1.86 GB and 3,689.8 MiB of server buffers. These 2.39B files save 24% on disk and use 3,251.2 MiB of buffers. Joint took 171.4 seconds before and 167.0 after the transfer for the batched evaluation. Intact decisions took 173.2 and 167.7 seconds. Run times include games, exclude loading and depend on the number of generated tokens. They do not establish a latency gain. The [next test](ACTIVATIONS.md#when-should-the-model-stop-searching) restores 5,757 changes in Joint and 5,734 in Intact decisions, comparing teacher guidance with reversed answers and random choices.
+The unedited 3.22B file uses 1.86 GB and 3,689.8 MiB of server buffers. These 2.39B files save 24% on disk and use 3,251.2 MiB of buffers. Joint took 171.4 seconds before and 167.0 after the transfer for the batched evaluation. Intact decisions took 173.2 and 167.7 seconds. Run times include games, exclude loading and depend on the number of generated tokens. They do not establish a latency gain. The [restoration test](ACTIVATIONS.md#when-should-the-model-stop-searching) restores 5,757 changes in Joint and 5,734 in Intact decisions, comparing teacher guidance with reversed answers and random choices.
+
+### Can we undo just the changes that cause unnecessary searches?
+
+**The proposed rule failed in both 2.39B recipients.** We restored a quarter of the transferred weight changes without changing either model's size. We chose entries using the sensitivity of verified 120B replies to those weights. For the reversed control we kept the same replies but exchanged the targets for continuing and stopping. The random control restored the same number of similarly sized changes within each layer.
+
+| File | Check actions /84 | Correct first request /192 | Searches /192 | Both directions /96 | Teacher 24 retained /47 | Teacher 768 retained /188 | Reading /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Joint before | 46 | 45 | 11 | 1 | 9 | 11 | 24 |
+| Joint selective | 45 | 57 | 8 | 0 | 6 | 8 | 24 |
+| Joint reversed | 46 | 46 | 7 | 0 | 5 | 7 | 26 |
+| Joint random | 32 | 10 | 4 | 0 | 2 | 4 | 29 |
+| Intact decisions before | 38 | 107 | 25 | 2 | 6 | 24 | 14 |
+| Intact decisions selective | 24 | 2 | 0 | 0 | 0 | 0 | 23 |
+| Intact decisions reversed | 24 | 1 | 0 | 0 | 0 | 0 | 22 |
+| Intact decisions random | 38 | 34 | 4 | 0 | 1 | 2 | 26 |
+
+Check actions count correct first-token categories with a supplied history on six development exhibits. The other columns score [autonomous trials](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) with 24 tokens per turn on two different catalogs. Both directions requires a correct search for each inequality. The selective Joint edit gained one and lost four of the longer-budget teacher’s successes. Its net change against reversed targets was +1 with a descriptive 95% interval from −2 to +4 over twelve target months. Intact decisions lost all 24 shared successes and the one additional search the longer-budget teacher had missed. More correct readings accompanied a collapse in requesting evidence.
+
+**Matching the histories exposed two different problems.** On 15 Joint cases where both versions retrieved the same first record and needed another, correct second requests rose from six to nine. On 34 where both versions obtained all required evidence, immediate answer attempts fell from 20 to 14 and correct answers from ten to eight. Only one Intact decisions case reached complete evidence in both versions. The first request failed on 190 of 192 trials after selective restoration. We cannot attribute its search decline to a stopping rule.
+
+The [activation exchanges](reports/cognition.md#which-transferred-weights-help-the-student-stop-searching) showed a larger average effect for changing the observation than for reversing the comparison in both splits and both recipients at only one of seven layers, layer 5. The check differences were +0.0078 for Joint and +0.0156 for Intact decisions. The intervals were −0.0156 to +0.0365 and +0.0052 to +0.0260. Each uses six exhibits. The layers were inspected together and the two recipients share ancestry. These data do not establish a general stopping mechanism.
+
+The [next physical test](ACTIVATIONS.md#can-we-keep-the-scales-of-important-surviving-weights) keeps the selected channels fixed and measures whether putting active channels back into their original quantization groups protects the computation. Independent reasoning and games remain required for each file.
 
 ### Did optimizing channel interactions help at the same size?
 
