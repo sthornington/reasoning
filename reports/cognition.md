@@ -26501,6 +26501,32 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | year | half-high | 24.02 | 3,554.65 |
 | year | half-low | 9.41 | 3,554.65 |
 
+### Can final channel exchanges preserve both switches?
+
+The [selection protocol](ACTIVATIONS.md#can-a-different-set-of-final-channels-preserve-both-evidence-conditions) considered 323,936 arrangements including the starting layout. Each kept 15 groups. Depth counts the wider layers at the start of the model. The 25-layer case serves as a control.
+
+Predicted counts decisions correct in four displays for the leading estimate. Rank gives the position of the eventual winner in the shortlist. We measured the best of 16 shortlisted edits and the best of 16 seeded controls on Select with the complete vocabulary. Four, Pairs and Openings have denominators of 12, 24 and 48.
+
+| Depth | Exchanged | Predicted | Rank | Four | Pairs | Openings | Control four | Control pairs | Control openings |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 3 | 0 | 1 | 0 | 2 | 18 | 0 | 2 | 10 |
+| 13 | 3 | 0 | 2 | 0 | 11 | 35 | 0 | 8 | 32 |
+| 25 | 3 | 0 | 3 | 0 | 12 | 36 | 0 | 11 | 35 |
+
+For each unchanged and edited layout, Empty and Other count paired tool switches without and with an unrelated measurement. Four requires both switches on the same decision. Gained and Lost count pairs relative to the unchanged layout. Shared and Missing refer to the wider student's correct pairs. Check and Reworded use the same decisions. All measurements use first tokens. These prompts contributed to the earlier boundary analysis.
+
+| Sample | Depth | Original empty | Other | Four | Edited empty | Other | Four | Gained | Lost | Shared | Missing |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Select | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 2 | 9 |
+| Check | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 5 | 0 | 5 | 6 |
+| Reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| Select | 13 | 0 | 3 | 0 | 11 | 0 | 0 | 11 | 3 | 11 | 0 |
+| Check | 13 | 0 | 10 | 0 | 10 | 0 | 0 | 10 | 10 | 10 | 1 |
+| Reworded | 13 | 0 | 10 | 0 | 6 | 0 | 0 | 6 | 10 | 6 | 4 |
+| Select | 25 | 0 | 4 | 0 | 12 | 0 | 0 | 12 | 4 | 11 | 0 |
+| Check | 25 | 0 | 5 | 0 | 12 | 0 | 0 | 12 | 5 | 11 | 0 |
+| Reworded | 25 | 0 | 10 | 0 | 6 | 0 | 0 | 6 | 10 | 6 | 4 |
+
 ### How much did the answer boundary change the score?
 
 The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of-supplied-work) replays eight questions per row with the same supplied work in the deployment engine. Close ends only the work field. Reserved appends the two additional controller tokens. Exact requires every target token through stop. Text requires a finished reply equal to the target after stripping outer whitespace. Unfinished means no stop. Gains and losses compare text successes. The diagnostic gives prior work that can contain the answer.

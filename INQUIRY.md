@@ -2,7 +2,7 @@
 
 At 1.57 GB, moving weights between layers raised multiplication from 8 to 22 of 32 pairs. The edit kept all eight previous successes but still solved only eight of 192 searches. At 1.72 GB the two equally sized files split sharply. One solved 26 multiplication pairs and zero searches. The other solved 17 pairs and 62 searches.
 
-We [tested the layer ranking in four standalone files](INQUIRY.md#did-the-layer-ranking-transfer-to-complete-tasks). The [same six layers ranked highest](INQUIRY.md#where-did-the-ability-to-switch-tools-go) on three samples of tool decisions. Restoring the first 13 layers gave the reduced model ten correct switches on the check set. The wider student made eleven. They shared zero. The difference was whether the prompt included an unrelated measurement. On a [stricter test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one.
+[Exchanging three channel groups](INQUIRY.md#did-three-channel-exchanges-recover-both-switches) traded ten correct decisions for ten different ones. We [tested the layer ranking in four standalone files](INQUIRY.md#did-the-layer-ranking-transfer-to-complete-tasks). The [same six layers ranked highest](INQUIRY.md#where-did-the-ability-to-switch-tools-go) on three samples of tool decisions. Restoring the first 13 layers gave the reduced model ten correct switches on the check set. The wider student made eleven. They shared zero. The difference was whether the prompt included an unrelated measurement. On a [stricter test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one.
 
 The [four-layer arithmetic repair](INQUIRY.md#what-did-the-arithmetic-repair-cost-in-tool-use) raised multiplication from 12 to 16 of 32 pairs. Staying under 1.60 GB cut searches from 54 to 22 of 192. Allowing the file to grow to 1.64 GB recovered the total to 55, but lost 19 of Shield's original successes. The 120B teacher solved all 32 multiplication pairs.
 
@@ -8115,6 +8115,20 @@ Half Low solved 11 multiplication pairs that Half High missed and lost two in th
 **The first call explains much of the search gap.** In the [144 cases requiring a database request](reports/cognition.md#what-replaced-the-first-database-call), Half High asked for the correct card 92 times and completed 45 of those searches. Half Low went straight to a verdict 130 times and gave an invalid opening 14 times. Giving Half Low the evidence directly allowed 30 supported readings out of 48. Its shorter search time reflects early termination.
 
 Half High retained 30 of the short-budget teacher's 47 successful searches and missed 17. It completed 21 searches under both phrasings, compared with 58 for the wider student. Neither larger file [switched correctly in both evidence conditions](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears) on any of 24 decisions. Even the better search file falls well short of the goal.
+
+### Did three channel exchanges recover both switches?
+
+**The edits changed which evidence condition the model could handle.** With the first 13 layers at full width, the starting model switched tools correctly on ten check decisions when an unrelated measurement was present. After exchanging three groups of channels in the final layer, it lost all ten successes and gained ten when the measurement was absent. The total stayed at ten. No selected model switched correctly in both conditions for any one decision.
+
+We held the last layer at 15 groups of 256 channels. For each layout we [screened 323,936 arrangements](reports/cognition.md#can-final-channel-exchanges-preserve-both-switches) including the original using an approximation to the competing token scores. We recomputed 16 leading edits, 16 random edits and the starting layout against the full vocabulary. The winner for each layout was fixed using Select alone. The original layout reproduced its earlier predictions after every rollback. Each cell counts 12 possible paired switches, first without and then with an unrelated measurement.
+
+| Full-width layers at start | Check before | Check after | Reworded before | Reworded after |
+|---|---:|---:|---:|---:|
+| 0 | 0 and 0 | 5 and 0 | 0 and 0 | 0 and 0 |
+| 13 | 0 and 10 | 10 and 0 | 0 and 10 | 6 and 0 |
+| 25 | 0 and 5 | 12 and 0 | 0 and 10 | 6 and 0 |
+
+The edited reduced model recovered five switches on Check and lost the benefit under paraphrase. Reworded uses the same decisions. These first-token results show that final-layer channels can control the preference in this model. They do not establish that every arrangement fails or that the model can complete a search. The [independent comparison](ACTIVATIONS.md#do-the-two-allocation-rules-transfer-to-another-draw) uses the four earlier standalone files.
 
 ### Why did an irrelevant measurement help?
 
