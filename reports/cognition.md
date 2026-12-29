@@ -29979,9 +29979,12 @@ Predicted and observed are signed mean changes. The last three columns show mean
 
 | Split | Layout | Predicted | Observed | Zero error | Full error | Fixed error |
 |---|---|---:|---:|---:|---:|---:|
-| selection | slope-path | -0.1003 | -1.3148 | 1.6341 | 1.8372 | – |
-| selection | slope-point | -0.6194 | -1.7134 | 2.2230 | 2.1950 | – |
-| selection | slope-random | -0.2990 | -6.7121 | 6.8166 | 6.9223 | – |
+| selection | slope-path | -0.1003 | -1.3148 | 1.6341 | 1.8372 | 1.5017 |
+| selection | slope-point | -0.6194 | -1.7134 | 2.2230 | 2.1950 | 1.8578 |
+| selection | slope-random | -0.2990 | -6.7121 | 6.8166 | 6.9223 | 4.0521 |
+| check | slope-path | +0.0526 | -1.5455 | 1.8170 | 2.2071 | 1.7170 |
+| check | slope-point | -0.5760 | -1.9659 | 2.4557 | 2.5049 | 2.0595 |
+| check | slope-random | -0.6836 | -6.8508 | 6.8741 | 6.4905 | 3.6725 |
 
 The paired tool test can reach zero while individual actions still work. Actions include intermediate requests, verdicts and supplied readings. Each search requires every action through the verdict for one evidence condition, excluding reading controls. Correct preceding tokens and tool histories are supplied. Kept, gained and lost compare the same cases with Half High. Independent deployment uses real generated histories.
 
@@ -29996,7 +29999,87 @@ The paired tool test can reach zero while individual actions still work. Actions
 | check | slope-point | 56 | 47 | 9 | 62 | 1 | 0 | 1 | 22 |
 | check | slope-random | 0 | 0 | 0 | 109 | 0 | 0 | 0 | 22 |
 
-The fixed comparisons, Check derivatives and individual restoration tests are pending.
+For Path the five signed components add up to the observed change before rounding. Local error compares the sum of 26 isolated physical effects with the derivative forecast. Interaction is the remaining change when all layers change together. Both use the original position and rival. Rival lets the competitor change at that position. Position allows the weakest token to move anywhere in the response.
+
+| Split | Forecast | Local error | Interaction | Rival | Position | Observed |
+|---|---:|---:|---:|---:|---:|---:|
+| selection | -0.1003 | -0.8406 | +0.1017 | -0.3287 | -0.1469 | -1.3148 |
+| check | +0.0526 | -0.9878 | +0.1146 | -0.3195 | -0.4054 | -1.5455 |
+
+Lost counts previously correct responses. Attribute each loss to the first comparison with a strictly negative margin. Tie counts the remaining losses decided by argmax on zero margin.
+
+| Split | Layout | Lost | Original rival | New rival | Other position | Tie |
+|---|---|---:|---:|---:|---:|---:|
+| selection | slope-path | 45 | 34 | 9 | 1 | 1 |
+| selection | slope-point | 71 | 55 | 10 | 6 | 0 |
+| selection | slope-random | 155 | 72 | 70 | 13 | 0 |
+| check | slope-path | 44 | 30 | 6 | 5 | 3 |
+| check | slope-point | 74 | 54 | 14 | 5 | 1 |
+| check | slope-random | 165 | 75 | 76 | 14 | 0 |
+
+For Path the first three columns count distinct responses lost, recovered by at least one restoration and recovered in a layer whose isolated removal also caused a loss. The next two count all such recoveries and matches across layers, allowing the same response to recur. The exploratory comparison in the final column gives the expected matches if layer labels were shuffled within each response, keeping its counts of removals that hurt and restorations that helped. This descriptive reference ignores differences between layers.
+
+| Split | Lost | Recovered | Shared | Recoveries | Matches | Expected matches |
+|---|---:|---:|---:|---:|---:|---:|
+| selection | 45 | 32 | 9 | 144 | 12 | 4.58 |
+| check | 44 | 30 | 6 | 160 | 7 | 3.08 |
+
+Drop removes a layer's three groups from Half High. Restore reinstates the same groups in Path. Recovered counts original successes lost by Path and recovered by this restoration. Shared counts recoveries also lost by Drop. Broken counts Path successes lost on restoration. The last three columns compare the effect of deletion in the original and reduced surroundings at the fixed position against the fixed rival. Difference is the mean absolute discrepancy across responses.
+
+| Split | Layer | Lost on drop | Recovered | Shared | Broken | Original | Reduced | Difference |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| selection | 0 | 5 | 5 | 0 | 0 | -0.0685 | -0.0517 | 0.1923 |
+| selection | 1 | 2 | 7 | 0 | 4 | +0.0003 | -0.0543 | 0.3091 |
+| selection | 2 | 2 | 2 | 0 | 1 | -0.0560 | -0.0884 | 0.2642 |
+| selection | 3 | 4 | 5 | 0 | 7 | -0.0210 | +0.0253 | 0.3685 |
+| selection | 4 | 7 | 10 | 0 | 7 | -0.1020 | -0.0993 | 0.4541 |
+| selection | 5 | 10 | 8 | 3 | 3 | -0.0315 | -0.0555 | 0.2692 |
+| selection | 6 | 4 | 7 | 0 | 5 | -0.0378 | -0.0334 | 0.2533 |
+| selection | 7 | 5 | 8 | 0 | 2 | -0.2088 | -0.1165 | 0.3713 |
+| selection | 8 | 2 | 10 | 1 | 6 | -0.0511 | -0.0401 | 0.2815 |
+| selection | 9 | 7 | 12 | 3 | 12 | +0.0068 | -0.0118 | 0.2996 |
+| selection | 10 | 5 | 11 | 1 | 3 | -0.0665 | -0.0122 | 0.3094 |
+| selection | 11 | 4 | 5 | 0 | 6 | -0.0494 | -0.0619 | 0.3011 |
+| selection | 12 | 4 | 7 | 1 | 6 | -0.0469 | +0.0526 | 0.3080 |
+| selection | 13 | 5 | 2 | 0 | 6 | -0.0142 | +0.0253 | 0.2827 |
+| selection | 14 | 9 | 6 | 3 | 3 | -0.0926 | -0.0205 | 0.2136 |
+| selection | 15 | 3 | 7 | 0 | 4 | -0.0156 | -0.0571 | 0.2369 |
+| selection | 16 | 3 | 3 | 0 | 6 | -0.0244 | +0.0182 | 0.1886 |
+| selection | 17 | 0 | 2 | 0 | 5 | +0.0378 | +0.0287 | 0.2375 |
+| selection | 18 | 3 | 7 | 0 | 0 | -0.0557 | -0.1124 | 0.2496 |
+| selection | 19 | 0 | 3 | 0 | 1 | -0.0423 | -0.0065 | 0.2017 |
+| selection | 20 | 0 | 3 | 0 | 1 | +0.0332 | -0.0554 | 0.2534 |
+| selection | 21 | 1 | 3 | 0 | 0 | +0.0398 | -0.0355 | 0.2020 |
+| selection | 22 | 0 | 1 | 0 | 1 | -0.0591 | -0.0063 | 0.1256 |
+| selection | 23 | 1 | 2 | 0 | 4 | +0.0060 | -0.0128 | 0.1131 |
+| selection | 24 | 1 | 5 | 0 | 1 | -0.0023 | +0.0173 | 0.1781 |
+| selection | 25 | 0 | 3 | 0 | 3 | -0.0190 | +0.0038 | 0.0879 |
+| check | 0 | 5 | 6 | 0 | 6 | -0.0935 | -0.0395 | 0.1770 |
+| check | 1 | 4 | 7 | 0 | 8 | -0.0142 | -0.0489 | 0.3256 |
+| check | 2 | 4 | 5 | 0 | 4 | -0.0145 | -0.0928 | 0.3016 |
+| check | 3 | 6 | 7 | 0 | 13 | -0.0261 | +0.0404 | 0.3823 |
+| check | 4 | 11 | 10 | 2 | 15 | -0.1148 | -0.1026 | 0.4588 |
+| check | 5 | 7 | 5 | 1 | 11 | -0.0503 | -0.0003 | 0.3057 |
+| check | 6 | 4 | 8 | 0 | 6 | -0.0247 | -0.0138 | 0.2609 |
+| check | 7 | 9 | 6 | 1 | 7 | -0.1804 | -0.0648 | 0.4219 |
+| check | 8 | 4 | 9 | 0 | 10 | -0.0335 | -0.0223 | 0.3075 |
+| check | 9 | 4 | 12 | 0 | 18 | +0.0466 | -0.0031 | 0.3195 |
+| check | 10 | 2 | 9 | 0 | 12 | -0.0233 | -0.0009 | 0.3252 |
+| check | 11 | 4 | 9 | 0 | 6 | -0.0500 | -0.0703 | 0.3067 |
+| check | 12 | 3 | 6 | 0 | 13 | -0.0060 | +0.0760 | 0.3061 |
+| check | 13 | 4 | 2 | 0 | 17 | -0.0043 | +0.0076 | 0.3131 |
+| check | 14 | 4 | 4 | 0 | 11 | -0.1023 | -0.0061 | 0.2473 |
+| check | 15 | 4 | 8 | 1 | 9 | -0.0179 | -0.0555 | 0.2678 |
+| check | 16 | 4 | 4 | 0 | 8 | -0.0131 | +0.0082 | 0.1964 |
+| check | 17 | 4 | 3 | 0 | 8 | +0.0085 | +0.0053 | 0.2686 |
+| check | 18 | 4 | 8 | 0 | 7 | -0.0418 | -0.1241 | 0.2523 |
+| check | 19 | 3 | 3 | 0 | 4 | -0.0165 | +0.0016 | 0.1870 |
+| check | 20 | 3 | 8 | 0 | 3 | -0.0625 | -0.0915 | 0.2153 |
+| check | 21 | 4 | 7 | 2 | 3 | -0.0389 | -0.0678 | 0.2319 |
+| check | 22 | 1 | 1 | 0 | 5 | -0.0131 | -0.0143 | 0.1421 |
+| check | 23 | 2 | 4 | 0 | 5 | -0.0375 | -0.0256 | 0.1904 |
+| check | 24 | 0 | 7 | 0 | 5 | -0.0028 | +0.0071 | 0.2156 |
+| check | 25 | 1 | 2 | 0 | 7 | -0.0085 | +0.0032 | 0.0844 |
 
 ### Which width combinations did the individual interventions predict?
 

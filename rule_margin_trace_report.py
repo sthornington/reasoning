@@ -75,6 +75,28 @@ def site_table(base, cut, forward, reverse):
     ]
 
 
+def overlap(base, cut, drops, restores):
+    """Count each lost response once and keep its layer counts fixed for chance."""
+    lost = recovered = shared = events = matches = 0
+    expected = 0.0
+    if not drops or len(drops) != len(restores):
+        raise ValueError("Unmatched layer interventions")
+    before = zip(*drops, strict=True)
+    after = zip(*restores, strict=True)
+    for prior, now, removed, replaced in zip(base, cut, before, after, strict=True):
+        if not prior[-1] or now[-1]:
+            continue
+        lost += 1
+        fails = {i for i, r in enumerate(removed) if not r[-1]}
+        saves = {i for i, r in enumerate(replaced) if r[-1]}
+        recovered += bool(saves)
+        shared += bool(fails & saves)
+        events += len(saves)
+        matches += len(fails & saves)
+        expected += len(fails) * len(saves) / len(drops)
+    return [lost, recovered, shared, events, matches, f"{expected:.2f}"]
+
+
 def successes(rows):
     actions = {
         (key, j) for key in t.m.turns.KINDS for j, (_, ok) in enumerate(rows[key]) if ok
@@ -124,6 +146,7 @@ def summary(parent, original, trace):
     decomposition = []
     missed = []
     effects = []
+    unique = []
     stages = s.m.STAGES if trace else ("selection",)
     for split in stages:
         base = flat(parent[split]["base"])
@@ -145,8 +168,13 @@ def summary(parent, original, trace):
                     singles = [flat(survey["drop"][k]) for k in layers]
                     parts = breakdown(base, estimate, endpoint, singles)
                     decomposition.append(row(split, *(f"{x:+.4f}" for x in parts)))
-                    for k, alone in zip(layers, singles, strict=True):
-                        restore = flat(survey["restore"][k])
+                    restores = [flat(survey["restore"][k]) for k in layers]
+                    unique.append(
+                        row(split, *overlap(base, endpoint, singles, restores))
+                    )
+                    for k, alone, restore in zip(
+                        layers, singles, restores, strict=True
+                    ):
                         effects.append(
                             row(split, k, *site_table(base, endpoint, alone, restore))
                         )
@@ -191,6 +219,12 @@ def summary(parent, original, trace):
         "| Split | Layout | Lost | Original rival | New rival | Other position | Tie |",
         "|---|---|---:|---:|---:|---:|---:|",
         *missed,
+        "",
+        "For Path the first three columns count distinct responses lost, recovered by at least one restoration and recovered in a layer whose isolated removal also caused a loss. The next two count all such recoveries and matches across layers, allowing the same response to recur. The exploratory comparison in the final column gives the expected matches if layer labels were shuffled within each response, keeping its counts of removals that hurt and restorations that helped. This descriptive reference ignores differences between layers.",
+        "",
+        "| Split | Lost | Recovered | Shared | Recoveries | Matches | Expected matches |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *unique,
         "",
         "Drop removes a layer's three groups from Half High. Restore reinstates the same groups in Path. Recovered counts original successes lost by Path and recovered by this restoration. Shared counts recoveries also lost by Drop. Broken counts Path successes lost on restoration. The last three columns compare the effect of deletion in the original and reduced surroundings at the fixed position against the fixed rival. Difference is the mean absolute discrepancy across responses.",
         "",

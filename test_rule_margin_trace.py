@@ -69,6 +69,11 @@ class Trace(TestCase):
         self.assertEqual(
             r.site_table(base, reduced, dropped, restored)[:4], [1, 2, 1, 1]
         )
+        self.assertEqual(
+            r.overlap(base, reduced, [dropped, restored], [restored, dropped]),
+            [2, 2, 1, 3, 1, "0.50"],
+        )
+        self.assertRaises(ValueError, r.overlap, base, reduced, [dropped], [])
 
     def test_arms_locked(self):
         self.assertEqual(t.job().requires, (t.s.DONE,))

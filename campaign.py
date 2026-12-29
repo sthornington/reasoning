@@ -39,6 +39,7 @@ def sequence_jobs():
     import rule_budget_boundary
     import rule_budget_panel
     import rule_budget_time
+    import rule_cold_room
     import rule_final_channels
     import rule_handoff
     import rule_joint_trial as trial
@@ -321,6 +322,9 @@ def sequence_jobs():
                             yield from rule_product_alone.jobs(calc.ARMS)
                             for arm in (*calc.ARMS, calc.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
+                            yield rule_cold_room.prepare_job()
+                            yield rule_cold_room.job(rule_cold_room.TEACHER)
+                            yield rule_cold_room.job("during")
                             for study in (slope, tradeoff):
                                 for arm in (*study.ARMS, study.reset):
                                     yield rule_anchor_trial.job(arm, "year")
@@ -328,6 +332,8 @@ def sequence_jobs():
                                 trial for trial in panel_jobs
                                 if trial.marker in priority_panels
                             )
+                            for role in rule_cold_room.EARLY[1:]:
+                                yield rule_cold_room.job(role)
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "year")
                     yield from rule_product_alone.jobs(sites.ARMS)
@@ -335,6 +341,8 @@ def sequence_jobs():
                         yield rule_anchor_trial.job(arm, "year")
                     for role in rule_transfer_stop.EXTRA:
                         yield rule_transfer_stop.job(role, "reserve")
+                    for role in rule_cold_room.LATER:
+                        yield rule_cold_room.job(role)
                     for study in gates.STUDIES:
                         yield study.job()
                         yield from rule_product_alone.jobs(study.ARMS)

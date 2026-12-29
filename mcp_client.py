@@ -11,8 +11,12 @@ from mcp.client.stdio import stdio_client
 
 
 @asynccontextmanager
-async def connect(*, python=None, stations=False):
+async def connect(*, python=None, stations=False, sensors=False):
+    if sensors and stations:
+        raise ValueError("Select a single offline collection")
     host = "rule_station_data.py" if stations else "research_mcp.py"
+    if sensors:
+        host = "rule_cold_room_data.py"
     params = StdioServerParameters(
         command=python or sys.executable, args=[str(Path(host).resolve())]
     )

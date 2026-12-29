@@ -6,6 +6,8 @@ A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoni
 
 A [paired replay](INQUIRY.md#what-did-closing-only-the-first-reply-recover) reproduced all 240 original action histories. Intervening only on long first replies recovered 41 complete searches and five readings. All treated cases had originally timed out. The student still missed 98 of the teacher's 188 successful searches.
 
+[Restoring weights one layer at a time](INQUIRY.md#did-removing-weights-in-isolation-predict-where-to-repair-the-smaller-file) rescued 30 of 44 lost responses across the different trials. A test that removed weights in isolation flagged a successful repair for only six of those 30. The most productive layer also broke more answers than it rescued on the second panel.
+
 The [1.38 GB replication](INQUIRY.md#did-the-pairing-advantage-repeat-at-138-gb) reduced the error in internal differences by just 1.1%. Every new layout scored zero of 32 independent multiplication pairs and zero of 192 searches. The exported files saved 25.7% of the full student's bytes and 12.6% of its server buffer memory.
 
 [One failure appeared before compression](INQUIRY.md#why-did-the-student-request-a-card-it-already-had). With a card supplied, adding an irrelevant reading switched the full trained student from the right archive request to asking for that card again in 22 of 24 decisions. Removing its training adapter eliminated those redundant requests but also lost useful searches.
@@ -8605,6 +8607,21 @@ Half High already scored zero complete tool pairs on the internal check. That ch
 
 The local prediction broke down when we combined the cuts. On the 220 selection responses, adding the Path estimates predicted a mean drop of 0.10 logits. The measured drop was 1.31. Mean absolute prediction error reached 1.84 logits, worse than predicting no change at 1.63. A [new intervention](ACTIVATIONS.md#why-did-the-sum-of-layer-predictions-miss-the-damage) separates interactions between layers from changes to which token or competing answer determines the outcome.
 
+### Did removing weights in isolation predict where to repair the smaller file?
+
+**Only six of the 30 recoverable responses on Check had a successful repair identified by the same removal in isolation.** Starting from the smaller Path file, we put back three channel groups in one layer at a time, testing each of 26 layers separately. Starting from Half High, we removed the same groups one layer at a time. A match means that removal broke a response and restoration at that very layer recovered it.
+
+| Panel | Responses lost in Path | Recovered by any one layer | With a matching removal | Recovery events | Matching events |
+|---|---:|---:|---:|---:|---:|
+| Selection | 45 | 32 | 9 | 144 | 12 |
+| Check | 44 | 30 | 6 | 160 | 7 |
+
+The [layer records](reports/cognition.md#do-local-predictions-add-up-after-removing-weights-across-the-model) show some information in the removal tests. Shuffling the layer labels within each response would give about 4.6 and 3.1 matching events on average. Still, a removal screen would miss most available repairs. Layer 9 recovered the most responses on both panels, twelve each time. Restoring it also broke twelve Path successes on Selection and eighteen on Check. These trials share responses. No single file achieved all the recoveries.
+
+**Why did adding the predicted effects fail?** On Check the forecast was a gain of 0.05 logits. Even at the original token and competitor, the sum of measured single-layer changes came in 0.99 logits below that forecast. Combining the cuts offset 0.11 logits on average. Allowing the strongest competitor and weakest token to change cost a further 0.32 and 0.41 logits respectively. The final mean change was −1.55. The signed average can hide large interactions on individual responses.
+
+Keeping the token and competitor fixed reduced mean absolute prediction error for all three Check layouts. It fell from 2.21 to 1.72 logits for Path, 2.50 to 2.06 for Point and 6.49 to 3.67 for Random. Both [advance predictions](ACTIVATIONS.md#why-did-the-sum-of-layer-predictions-miss-the-damage) held on these previously used panels. Both rollbacks passed. These measurements supply the correct history and preceding tokens. They do not show that the student can recover the same answers independently.
+
 The [next weight exchange](ACTIVATIONS.md#which-four-restorations-should-we-pay-for) compares 60 ways to place the same number of channels at 1.62 GB. It asks whether measuring the effects of restoring weights to the smaller file predicts useful placements better than measuring removals from the larger file. Each candidate gets the score of its least preserved skill first.
 
 ### What did reserving time for a tool call change?
@@ -8640,6 +8657,8 @@ Every eligible case had timed out on the original first request. Those 106 searc
 Of 100 eligible searches that needed the database first, the intervention made the correct opening call on 67 and finished 40. Of the other 33, it chose the wrong tool 28 times, gave four invalid replies and answered once without looking. Only one of six eligible archive-first searches succeeded. The stronger result on database requests deserves a fresh test.
 
 The per-action cap stayed at 768 tokens. Reaching more follow-up actions raised the total charged across both tasks from 136,180 to 182,282 tokens, including closing tokens. Shared generation precludes a deployment timing comparison. The earlier run that reserved time on every action finished 120 searches. That run generated its own prefixes, so the difference of 27 cannot be attributed solely to the later intervention. No weights changed in this experiment.
+
+The next [sealed decision test](ACTIVATIONS.md#can-a-fresh-correction-change-which-sensor-the-model-buys) asks whether a model can find two records, reverse a purchase after a one-digit correction and abstain after a withdrawal. Providing one or both records separately helps locate failures in search or interpretation.
 
 ### What did the smaller student lose in arithmetic?
 

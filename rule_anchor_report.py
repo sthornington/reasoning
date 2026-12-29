@@ -707,6 +707,7 @@ def intact():
     import rule_card_pull_report
     import rule_card_sites_report
     import rule_choice_map_report
+    import rule_cold_room_report
     import rule_conservation
     import rule_exchange_report
     import rule_final_channels
@@ -821,6 +822,7 @@ def intact():
         + rule_balance_path_report.report()
         + behavior(trial.calc, trial.calc.reset)
         + rule_card_contrast_report.deployment(trial.calc)
+        + rule_cold_room_report.report()
         + rule_width_mix_report.report()
         + rule_width_repeat.report()
         + behavior(trial.mix, trial.mix.reset)
