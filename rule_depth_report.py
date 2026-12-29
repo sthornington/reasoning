@@ -157,8 +157,35 @@ def grouped_comparisons(records, known, groups):
     ]
 
 
+def completion(arm, record):
+    result = []
+    for mode in ("base", "conditional"):
+        flags = record["scores"][mode]
+        counts = [outcome for values in flags.values() for outcome in values]
+        if len(counts) != 1020 or set(counts) - set(trial.r.test.t.e.KINDS):
+            raise ValueError("Missing short answers")
+        result.append(
+            row(
+                arm,
+                mode,
+                *(counts.count(v) for v in ("correct", "wrong", "extra", "timeout")),
+                *(f"{record['buffers'][k]:,.2f}" for k in ("model", "KV", "compute")),
+                f"{record['seconds']:.2f}",
+            )
+        )
+    return result
+
+
 def short(files, arms):
     before = trial.e.checked()
+    log = trial.e.DONE.with_suffix(".log")
+    if log.exists():
+        buffers = trial.r.test.d.budgets(
+            log.read_text(errors="replace"), trial.r.test.d.t.m.BASE, adapter=False
+        )
+        completion_rows = completion("project", {**before, "buffers": buffers})
+    else:
+        completion_rows = []
     panels = trial.r.b.TEST
     known = {
         (p, i) for p, m in panels.items() for i in trial.r.transfer.reference(p, m, 768)
@@ -179,12 +206,26 @@ def short(files, arms):
     ]
     for arm in arms:
         data = trial.checked(arm, "short", files)
+        completion_rows.extend(completion(arm, data))
         for mode in ("base", "conditional"):
             baseline = immediate_sets(before["scores"][mode])
             now = immediate_sets(data["scores"][mode])
             rows.extend(compare(arm, mode, baseline, now, teacher))
             records[arm, mode] = now["First two extended"][1]
-    return rows, grouped_comparisons(records, teacher["First two extended"][1], groups)
+    diagnostics = [
+        "### Do the shorter files finish their replies?",
+        "",
+        "Each mode has 1,020 individual prompts with a 24-token answer limit. Extra counts a reply that starts with the expected string but includes more text on a non-tool prompt. At limit counts replies that never emitted a stop token. GPU storage is in MiB for this batch and context. Wall time is for the entire test of a file, including loading, reading the prompts, all intervention modes and rollback. Both rows of each file share the same run. See the searches and games for inference times on standalone files.",
+        "",
+        "| File | Policy | Correct | Wrong | Extra | At limit | Weights | KV | Compute | Test seconds |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *completion_rows,
+        "",
+    ]
+    return rows, [
+        *diagnostics,
+        *grouped_comparisons(records, teacher["First two extended"][1], groups),
+    ]
 
 
 def external(task, files, arms):

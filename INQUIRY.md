@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 of 72 pairs after work. With immediate answers the score rose from 12 to 25. The new method lost six earlier successes after work and seven in the immediate comparison. On this one puzzle generator, the 120B teacher solved 58 of 72 after work. The adapter kept 19 of those 58, up from eight. It missed 39.
+**The 1.62B model recovered the ability to finish replies but lost most of the teacher’s successes.** Removing ten blocks saved 29.1% of the file. On 1,020 short prompts, plain removal yielded no correct answers. Repairing one projection restored 200. The 2.39B student got 419 right. On two extended logic panels the smaller file kept only four of 111 teacher successes.
 
-**We exported a 1.62B student.** Removing ten blocks cut file size by 29.1%. The [one-matrix repair](INQUIRY.md#what-happened-when-we-removed-ten-blocks) reduced the average error in the missing activation update by 67% on 22 held-out calibration prompts. On six logic pairs, the error on the change between instructions was much larger. A [second repair](INQUIRY.md#what-did-the-average-error-miss) brought that error down from 87.5% to 63.0%. Generated answers, tool use, memory and speed still need separate tests.
+[Which answers survived?](INQUIRY.md#did-the-smaller-file-still-work) · [How did we remove ten blocks?](INQUIRY.md#what-happened-when-we-removed-ten-blocks) · [What did the average error miss?](INQUIRY.md#what-did-the-average-error-miss)
+
+On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 of 72 pairs after work. With immediate answers the score rose from 12 to 25. The new method lost six earlier successes after work and seven in the immediate comparison. On this one puzzle generator, the 120B teacher solved 58 of 72 after work. The adapter kept 19 of those 58, up from eight. It missed 39.
 
 [What repeated with the local adapter?](INQUIRY.md#what-repeated-with-the-local-adapter) · [Which prediction failed?](INQUIRY.md#did-the-recovery-prediction-hold) · [Can we protect tool requests?](INQUIRY.md#when-should-the-adapter-stay-off) · [How much of the teacher survives?](INQUIRY.md#which-teacher-successes-survived-the-filter)
 
@@ -6465,3 +6467,21 @@ The [paired repair](reports/cognition.md#does-a-small-average-error-hide-the-eff
 An exact reconstruction would have zero error and a gain of one. The paired repair recovered more of the change along the correct direction. It also introduced more error in perpendicular directions. Training difference error was 0.0742, compared with 0.6300 on these six pairs. This gap limits confidence in transfer. The six pairs were held out of this fit, although we knew their overall reconstruction error for the ordinary repair. The experiment is exploratory.
 
 The next [position test](ACTIVATIONS.md#is-the-error-at-the-answer-boundary-or-in-the-preceding-context) restores what the original student computed at different points in the prompt. We can then see whether the smaller student lacks the earlier context, the change at the final position or both. Complete generated replies and tool execution are separate checks.
+
+### Did the smaller file still work?
+
+**The ordinary repair restored completion on 1,015 prompts out of 1,020. It answered 200 correctly.** The [native trials](reports/cognition.md#which-decisions-survive-the-ten-block-cut) used the same 24-token answer limit for every model. Plain removal hit the limit on 1,019 prompts and gave one wrong answer. Requantizing the surviving projection without repair hit the limit every time. Each row below compares a complete standalone file without the optional clue adapter.
+
+| Task | Cases | Original 2.39B | Repaired 1.62B | Gained | Lost |
+|---|---:|---:|---:|---:|---:|
+| Brief logic pairs | 216 | 28 | 0 | 0 | 28 |
+| Extended logic pairs | 216 | 33 | 10 | 6 | 29 |
+| Other logic | 48 | 22 | 16 | 6 | 12 |
+| Riddles | 48 | 0 | 0 | 0 | 0 |
+| Evidence verdicts | 12 | 8 | 0 | 0 | 8 |
+| Tool requests | 24 | 15 | 2 | 0 | 13 |
+| Other decisions | 24 | 5 | 3 | 1 | 3 |
+
+Each logic pair requires two answers to be correct. The other rows count individual responses. On Confirmation and Fourth, Project solved 15 of the 111 pairs the 120B teacher solved under its longer budget. The repair retained two of those 15 and added two. With the same conditional clue adapter on each file, the count fell from 33 to seven. The short tool requests measure the next action. They cannot establish success on a complete search.
+
+For this batch and context the [GPU buffers](reports/cognition.md#do-the-shorter-files-finish-their-replies) fell from 2,856.47 to 1,983.62 MiB. The entire short trial took 66.38 seconds for Project, 93.05 for plain removal and 45.19 for the ordinary repair. These timings include multiple modes, rollback and loading. Generation length depends on when each model stops, so this comparison cannot establish single-request latency.

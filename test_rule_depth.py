@@ -176,3 +176,21 @@ class MatchedFileTests(TestCase):
         self.assertEqual(
             report.grouped_comparisons({("paired", "base"): {1}}, set(), groups), []
         )
+
+    def test_completion_categories(self):
+        import rule_depth_report as report
+
+        scores = {
+            "logic": ["extra"] + ["correct"] * 2 + ["wrong"] * 3 + ["timeout"] * 1014
+        }
+        data = {
+            "scores": {"base": scores, "conditional": scores},
+            "buffers": {"model": 11, "KV": 10, "compute": 1},
+            "seconds": 5,
+        }
+        lines = report.completion("cut", data)
+        self.assertIn("| cut | base | 2 | 3 | 1 | 1014 |", lines[0])
+        self.assertEqual(len(lines), 2)
+        scores["logic"].pop()
+        with self.assertRaises(ValueError):
+            report.completion("cut", data)

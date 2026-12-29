@@ -17511,6 +17511,91 @@ Measure the decoded weight change on the recorded final prompt position. Whole e
 | check | paired | 6 | 0.1437 | 0.6300 | 0.5803 | 0.4698 | 6 |
 | check | swapped | 6 | 0.1592 | 1.6295 | -0.5610 | 0.4672 | 0 |
 
+### Which decisions survive the ten-block cut?
+
+Cut removes the blocks. Repack also requantizes the preceding down projection. Repair adds the predicted update before quantization and reverse subtracts it. Compare each file to the original Project student in the same mode. Base and conditional use a 24-token answer limit without and with the conditional clue signal. Brief and Extended require both members of each logic pair. First two extended limits this comparison to Confirmation and Fourth. Teacher overlap there refers to the 768-token teacher on the extended instruction. Tools and fresh run the standalone files without that signal. They measure complete searches and reading, and separate unaided problems and games. Each row counts successes gained and lost individually. Teacher gains and losses restrict those changes to problems the teacher solved.
+
+| File | Mode | Test | Cases | Original | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| cut | base | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| cut | base | Extended | 216 | 33 | 0 | 0 | 33 | 170 | 0 | 170 | 0 | 27 |
+| cut | base | logic | 48 | 22 | 0 | 0 | 22 | – | – | – | – | – |
+| cut | base | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| cut | base | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| cut | base | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| cut | base | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| cut | base | First two extended | 144 | 18 | 0 | 0 | 18 | 111 | 0 | 111 | 0 | 15 |
+| cut | conditional | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| cut | conditional | Extended | 216 | 58 | 0 | 0 | 58 | 170 | 0 | 170 | 0 | 48 |
+| cut | conditional | logic | 48 | 22 | 0 | 0 | 22 | – | – | – | – | – |
+| cut | conditional | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| cut | conditional | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| cut | conditional | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| cut | conditional | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| cut | conditional | First two extended | 144 | 39 | 0 | 0 | 39 | 111 | 0 | 111 | 0 | 33 |
+| repack | base | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| repack | base | Extended | 216 | 33 | 0 | 0 | 33 | 170 | 0 | 170 | 0 | 27 |
+| repack | base | logic | 48 | 22 | 0 | 0 | 22 | – | – | – | – | – |
+| repack | base | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| repack | base | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| repack | base | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| repack | base | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| repack | base | First two extended | 144 | 18 | 0 | 0 | 18 | 111 | 0 | 111 | 0 | 15 |
+| repack | conditional | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| repack | conditional | Extended | 216 | 58 | 0 | 0 | 58 | 170 | 0 | 170 | 0 | 48 |
+| repack | conditional | logic | 48 | 22 | 0 | 0 | 22 | – | – | – | – | – |
+| repack | conditional | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| repack | conditional | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| repack | conditional | Requests | 24 | 15 | 0 | 0 | 15 | – | – | – | – | – |
+| repack | conditional | Other | 24 | 5 | 0 | 0 | 5 | – | – | – | – | – |
+| repack | conditional | First two extended | 144 | 39 | 0 | 0 | 39 | 111 | 0 | 111 | 0 | 33 |
+| repair | base | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| repair | base | Extended | 216 | 33 | 10 | 6 | 29 | 170 | 9 | 161 | 6 | 24 |
+| repair | base | logic | 48 | 22 | 16 | 6 | 12 | – | – | – | – | – |
+| repair | base | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| repair | base | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| repair | base | Requests | 24 | 15 | 2 | 0 | 13 | – | – | – | – | – |
+| repair | base | Other | 24 | 5 | 3 | 1 | 3 | – | – | – | – | – |
+| repair | base | First two extended | 144 | 18 | 5 | 2 | 15 | 111 | 4 | 107 | 2 | 13 |
+| repair | conditional | Brief | 216 | 28 | 0 | 0 | 28 | – | – | – | – | – |
+| repair | conditional | Extended | 216 | 58 | 14 | 7 | 51 | 170 | 10 | 160 | 4 | 42 |
+| repair | conditional | logic | 48 | 22 | 14 | 4 | 12 | – | – | – | – | – |
+| repair | conditional | riddle | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| repair | conditional | Verdict | 12 | 8 | 0 | 0 | 8 | – | – | – | – | – |
+| repair | conditional | Requests | 24 | 15 | 2 | 0 | 13 | – | – | – | – | – |
+| repair | conditional | Other | 24 | 5 | 3 | 1 | 3 | – | – | – | – | – |
+| repair | conditional | First two extended | 144 | 39 | 11 | 6 | 34 | 111 | 7 | 104 | 3 | 29 |
+
+### Do the shorter files finish their replies?
+
+Each mode has 1,020 individual prompts with a 24-token answer limit. Extra counts a reply that starts with the expected string but includes more text on a non-tool prompt. At limit counts replies that never emitted a stop token. GPU storage is in MiB for this batch and context. Wall time is for the entire test of a file, including loading, reading the prompts, all intervention modes and rollback. Both rows of each file share the same run. See the searches and games for inference times on standalone files.
+
+| File | Policy | Correct | Wrong | Extra | At limit | Weights | KV | Compute | Test seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| project | base | 419 | 601 | 0 | 0 | 1,340.44 | 1,248.00 | 268.03 | 66.38 |
+| project | conditional | 444 | 576 | 0 | 0 | 1,340.44 | 1,248.00 | 268.03 | 66.38 |
+| cut | base | 0 | 1 | 0 | 1019 | 947.59 | 768.00 | 268.03 | 93.05 |
+| cut | conditional | 0 | 1 | 0 | 1019 | 947.59 | 768.00 | 268.03 | 93.05 |
+| repack | base | 0 | 0 | 0 | 1020 | 947.59 | 768.00 | 268.03 | 93.64 |
+| repack | conditional | 0 | 0 | 0 | 1020 | 947.59 | 768.00 | 268.03 | 93.64 |
+| repair | base | 200 | 815 | 0 | 5 | 947.59 | 768.00 | 268.03 | 45.19 |
+| repair | conditional | 241 | 773 | 0 | 6 | 947.59 | 768.00 | 268.03 | 45.19 |
+
+### Did the change to the down projection improve complete answers?
+
+The two earlier panels provide 144 instruction pairs from 24 groups of people. Compare the physical files at the same size. Require two complete correct replies under the extended instruction with a 24-token limit. Each row compares the tested repair to a control, with both files using the indicated adapter policy. Teacher restricts the count to pairs the 120B model solved with up to 768 tokens. Better and worse count groups by net change in solved pairs. The two-sided p-value exchanges the labels of both models within each group. These comparisons reuse evaluation panels and have no adjustment for multiple tests.
+
+| Policy | Tested | Control | Subset | Control solved | Tested solved | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | repair | cut | All | 0 | 5 | 5 | 0 | 3 | 0 | 21 | 0.2500 |
+| base | repair | cut | Teacher | 0 | 4 | 4 | 0 | 3 | 0 | 21 | 0.2500 |
+| base | repair | repack | All | 0 | 5 | 5 | 0 | 3 | 0 | 21 | 0.2500 |
+| base | repair | repack | Teacher | 0 | 4 | 4 | 0 | 3 | 0 | 21 | 0.2500 |
+| conditional | repair | cut | All | 0 | 11 | 11 | 0 | 7 | 0 | 17 | 0.0156 |
+| conditional | repair | cut | Teacher | 0 | 7 | 7 | 0 | 5 | 0 | 19 | 0.0625 |
+| conditional | repair | repack | All | 0 | 11 | 11 | 0 | 7 | 0 | 17 | 0.0156 |
+| conditional | repair | repack | Teacher | 0 | 7 | 7 | 0 | 5 | 0 | 19 | 0.0625 |
+
 ### Which stage of generation changed the decision?
 
 The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) uses the two 2.69B weight files. Each writer generates work once. For each instruction pair both writers and both prompts share the shortest available length. Full counts pairs where every sequence reached 741 tokens. Original and New count correct pairs on the two live runs. Replay gives the same file its own matched work with a fixed answer boundary. Changed counts pairs solved on only one side of each comparison.
