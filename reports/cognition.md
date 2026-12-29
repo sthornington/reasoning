@@ -21394,6 +21394,152 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | year | shield | 25.45 | 3,437.12 |
 | year | shuffle | 24.62 | 3,437.12 |
 
+### Can an activation change become a selective weight edit?
+
+The [card lookup test](ACTIVATIONS.md#can-the-narrower-student-tell-when-it-needs-the-exhibit-card) changes four layers within Shield's existing adapter. Eight finalists are shown. Cap is the predicted increase in the database minus web logit at the maximum displacement. The actual step targets at most two logits. Plus and minus report the measured changes in that margin at opposite displacements. Half their difference ranked sites on Fit. Check repeats the intervention only on the selected four. The final columns are the norms of the resulting weight changes after rounding.
+
+| Layer | Cap | Fit + | Fit − | Fit half | Check + | Check − | Check half | Needed | Either | Present |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 13 | 0.854 | 0.859 | -0.806 | 0.833 | — | — | — | — | — | — |
+| 15 | 0.954 | 0.951 | -0.938 | 0.944 | — | — | — | — | — | — |
+| 16 | 1.155 | 1.146 | -1.135 | 1.141 | 1.152 | -1.209 | 1.180 | 2.12569 | 2.12569 | 2.12568 |
+| 17 | 1.352 | 1.266 | -1.358 | 1.312 | 1.273 | -1.395 | 1.334 | 2.33011 | 2.33012 | 2.33011 |
+| 18 | 0.862 | 0.779 | -0.922 | 0.850 | — | — | — | — | — | — |
+| 19 | 0.856 | 0.865 | -0.857 | 0.861 | — | — | — | — | — | — |
+| 20 | 1.230 | 1.201 | -1.212 | 1.206 | 1.210 | -1.245 | 1.227 | 2.62885 | 2.62885 | 2.62885 |
+| 25 | 3.627 | 1.958 | -2.020 | 1.989 | 1.968 | -2.012 | 1.990 | 3.53057 | 3.53057 | 3.53059 |
+
+Each group shows the same question with and without a database card. Needed targets a missing card, Either ignores the card and Present targets a supplied card. All three request a change only when no measurement is visible. The first two counts test complete responses with no measurement. Each remaining pair requires both card states to pass, first on the opening token and then on the complete response including stop. An applicable measurement with a card requires a verdict. The preceding correct tokens are supplied throughout. These are six fit topics and six separate check topics.
+
+| Split | File | Groups | No card | Card | Empty start | Full | Unrelated start | Full | Applicable start | Full |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fit | shield | 24 | 1 | 24 | 1 | 1 | 0 | 0 | 14 | 9 |
+| Check | shield | 48 | 1 | 38 | 1 | 1 | 7 | 7 | 27 | 27 |
+| Fit | card-needed | 24 | 14 | 24 | 24 | 14 | 0 | 0 | 14 | 10 |
+| Check | card-needed | 48 | 47 | 37 | 46 | 36 | 12 | 12 | 28 | 28 |
+| Fit | card-either | 24 | 14 | 0 | 0 | 0 | 0 | 0 | 14 | 10 |
+| Check | card-either | 48 | 48 | 0 | 0 | 0 | 0 | 0 | 25 | 25 |
+| Fit | card-present | 24 | 3 | 0 | 0 | 0 | 0 | 0 | 13 | 9 |
+| Check | card-present | 48 | 16 | 0 | 0 | 0 | 0 | 0 | 25 | 25 |
+
+Changes count disagreements with Shield on native calculation prefixes. Loss is in nats per response token. Each split uses four calculations.
+
+| Split | File | Positions | Changes | Shield loss | Edited loss |
+|---|---|---:|---:|---:|---:|
+| Fit | card-needed | 2199 | 2 | 0.243632 | 0.243137 |
+| Check | card-needed | 1904 | 9 | 0.331563 | 0.331144 |
+| Fit | card-either | 2199 | 4 | 0.243632 | 0.243192 |
+| Check | card-either | 1904 | 12 | 0.331563 | 0.331399 |
+| Fit | card-present | 2199 | 4 | 0.243632 | 0.243642 |
+| Check | card-present | 1904 | 6 | 0.331563 | 0.332294 |
+
+### Does card-dependent editing restore complete searches?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | card-needed | intact | All searches | 192 | 29 | 69 | 56 | 16 | 47 | 25 | 22 | 19 | 4 |
+| direct | card-needed | intact | All readings | 48 | 36 | 27 | 2 | 11 | 33 | 19 | 14 | 1 | 10 |
+| direct | card-needed | shield | All searches | 192 | 54 | 69 | 28 | 13 | 47 | 25 | 22 | 8 | 1 |
+| direct | card-needed | shield | All readings | 48 | 27 | 27 | 0 | 0 | 33 | 19 | 14 | 0 | 0 |
+| direct | card-needed | card-either | All searches | 192 | 27 | 69 | 69 | 27 | 47 | 25 | 22 | 25 | 0 |
+| direct | card-needed | card-either | All readings | 48 | 26 | 27 | 1 | 0 | 33 | 19 | 14 | 0 | 0 |
+| direct | card-either | intact | All searches | 192 | 29 | 27 | 27 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | card-either | intact | All readings | 48 | 36 | 26 | 2 | 12 | 33 | 19 | 14 | 1 | 10 |
+| direct | card-either | shield | All searches | 192 | 54 | 27 | 21 | 48 | 47 | 0 | 47 | 0 | 18 |
+| direct | card-either | shield | All readings | 48 | 27 | 26 | 0 | 1 | 33 | 19 | 14 | 0 | 0 |
+| year | card-needed | intact | Both Search | 120 | 24 | 34 | 23 | 13 | 45 | 18 | 27 | 11 | 8 |
+| year | card-needed | intact | Both Read | 24 | 11 | 11 | 4 | 4 | 18 | 7 | 11 | 0 | 4 |
+| year | card-needed | intact | Both Paired search | 60 | 4 | 5 | 5 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | card-needed | shield | Both Search | 120 | 27 | 34 | 10 | 3 | 45 | 18 | 27 | 8 | 0 |
+| year | card-needed | shield | Both Read | 24 | 10 | 11 | 1 | 0 | 18 | 7 | 11 | 1 | 0 |
+| year | card-needed | shield | Both Paired search | 60 | 5 | 5 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | card-needed | card-either | Both Search | 120 | 14 | 34 | 34 | 14 | 45 | 18 | 27 | 18 | 0 |
+| year | card-needed | card-either | Both Read | 24 | 10 | 11 | 1 | 0 | 18 | 7 | 11 | 1 | 0 |
+| year | card-needed | card-either | Both Paired search | 60 | 4 | 5 | 5 | 4 | 14 | 0 | 14 | 0 | 0 |
+| year | card-either | intact | Both Search | 120 | 24 | 14 | 14 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | card-either | intact | Both Read | 24 | 11 | 10 | 4 | 5 | 18 | 6 | 12 | 0 | 5 |
+| year | card-either | intact | Both Paired search | 60 | 4 | 4 | 4 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | card-either | shield | Both Search | 120 | 27 | 14 | 14 | 27 | 45 | 0 | 45 | 0 | 10 |
+| year | card-either | shield | Both Read | 24 | 10 | 10 | 0 | 0 | 18 | 6 | 12 | 0 | 0 |
+| year | card-either | shield | Both Paired search | 60 | 5 | 4 | 4 | 5 | 14 | 0 | 14 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | card-needed | Database then web | 96 | 0 | 52 | 52 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | card-needed | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | card-needed | Web | 48 | 29 | 17 | 4 | 16 | 13 | 2 | 0 | 0 | 0 | 1 | 0 |
+| direct | card-needed | Read | 48 | 36 | 27 | 2 | 11 | 0 | 0 | 0 | 0 | 0 | 10 | 1 |
+| direct | card-either | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | card-either | Database | 48 | 0 | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | card-either | Web | 48 | 29 | 0 | 0 | 29 | 24 | 5 | 0 | 0 | 0 | 0 | 0 |
+| direct | card-either | Read | 48 | 36 | 26 | 2 | 12 | 0 | 0 | 0 | 4 | 0 | 8 | 0 |
+| year | card-needed | Database then web | 96 | 0 | 38 | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | card-needed | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | card-needed | Web | 96 | 57 | 46 | 15 | 26 | 14 | 1 | 0 | 0 | 0 | 11 | 0 |
+| year | card-needed | Read | 48 | 34 | 25 | 4 | 13 | 0 | 0 | 0 | 4 | 0 | 9 | 0 |
+| year | card-either | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | card-either | Database | 48 | 0 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | card-either | Web | 96 | 57 | 0 | 0 | 57 | 48 | 9 | 0 | 0 | 0 | 0 | 0 |
+| year | card-either | Read | 48 | 34 | 23 | 4 | 15 | 0 | 0 | 0 | 6 | 0 | 9 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | card-needed | intact | All searches | All | 56 | 16 | 17 | 2 | 5 | 9.15527e-05 |
+| direct | card-needed | intact | All searches | Teacher | 19 | 4 | 11 | 4 | 9 | 0.034729 |
+| direct | card-needed | intact | All readings | All | 2 | 11 | 1 | 10 | 13 | 0.0117188 |
+| direct | card-needed | intact | All readings | Teacher | 1 | 10 | 0 | 9 | 15 | 0.00390625 |
+| direct | card-needed | shield | All searches | All | 28 | 13 | 12 | 1 | 11 | 0.00268555 |
+| direct | card-needed | shield | All searches | Teacher | 8 | 1 | 6 | 0 | 18 | 0.03125 |
+| direct | card-needed | shield | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | card-needed | shield | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | card-needed | card-either | All searches | All | 69 | 27 | 18 | 0 | 6 | 7.62939e-06 |
+| direct | card-needed | card-either | All searches | Teacher | 25 | 0 | 17 | 0 | 7 | 1.52588e-05 |
+| direct | card-needed | card-either | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | card-needed | card-either | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | card-either | intact | All searches | All | 27 | 29 | 12 | 6 | 6 | 0.918205 |
+| direct | card-either | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | card-either | intact | All readings | All | 2 | 12 | 1 | 11 | 12 | 0.00634766 |
+| direct | card-either | intact | All readings | Teacher | 1 | 10 | 0 | 9 | 15 | 0.00390625 |
+| direct | card-either | shield | All searches | All | 21 | 48 | 2 | 13 | 9 | 0.00189209 |
+| direct | card-either | shield | All searches | Teacher | 0 | 18 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | card-either | shield | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | card-either | shield | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| year | card-needed | intact | Both Search | All | 23 | 13 | 7 | 1 | 4 | 0.0859375 |
+| year | card-needed | intact | Both Search | Teacher | 11 | 8 | 5 | 2 | 5 | 0.59375 |
+| year | card-needed | intact | Both Read | All | 4 | 4 | 1 | 1 | 10 | 1 |
+| year | card-needed | intact | Both Read | Teacher | 0 | 4 | 0 | 4 | 8 | 0.125 |
+| year | card-needed | shield | Both Search | All | 10 | 3 | 7 | 1 | 4 | 0.0625 |
+| year | card-needed | shield | Both Search | Teacher | 8 | 0 | 8 | 0 | 4 | 0.0078125 |
+| year | card-needed | shield | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | card-needed | shield | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | card-needed | card-either | Both Search | All | 34 | 14 | 11 | 1 | 0 | 0.00292969 |
+| year | card-needed | card-either | Both Search | Teacher | 18 | 0 | 11 | 0 | 1 | 0.000976562 |
+| year | card-needed | card-either | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | card-needed | card-either | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | card-either | intact | Both Search | All | 14 | 24 | 1 | 7 | 4 | 0.0390625 |
+| year | card-either | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | card-either | intact | Both Read | All | 4 | 5 | 1 | 2 | 9 | 1 |
+| year | card-either | intact | Both Read | Teacher | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+| year | card-either | shield | Both Search | All | 14 | 27 | 0 | 9 | 3 | 0.00390625 |
+| year | card-either | shield | Both Search | Teacher | 0 | 10 | 0 | 9 | 3 | 0.00390625 |
+| year | card-either | shield | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | card-either | shield | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | card-needed | 22.22 | 3,437.12 |
+| direct | card-either | 15.61 | 3,437.12 |
+| year | card-needed | 27.11 | 3,437.12 |
+| year | card-either | 19.56 | 3,437.12 |
+
 ### What changes the opening tool request?
 
 Each row pairs 24 decisions by topic and threshold direction at 24 tokens per action. For No card and Given card, A has no measurement and B adds an unrelated one. The required first request stays the same, database without the card and web with it. For Add card, neither side has a measurement. B provides the card, so the required request switches from database to web. Direct uses two different catalogs. Year tests two wordings on the same topics.
@@ -21422,6 +21568,14 @@ Web A counts initial web calls regardless of argument. First requires both the c
 | direct | second | shuffle | No card | 24 | 0 | 18 | 0 | 0 | 11 | 0 | 18 |
 | direct | second | shuffle | Given card | 24 | 22 | 4 | 4 | 16 | 2 | 2 | 0 |
 | direct | second | shuffle | Add card | 24 | 0 | 22 | 0 | 0 | 16 | 0 | 22 |
+| direct | first | card-needed | No card | 10 | 14 | 18 | 12 | 11 | 13 | 9 | 6 |
+| direct | second | card-needed | No card | 2 | 22 | 21 | 19 | 15 | 13 | 10 | 2 |
+| direct | second | card-needed | Given card | 24 | 22 | 2 | 2 | 16 | 1 | 1 | 0 |
+| direct | second | card-needed | Add card | 2 | 22 | 22 | 20 | 15 | 16 | 10 | 2 |
+| direct | first | card-either | No card | 0 | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
+| direct | second | card-either | No card | 0 | 24 | 23 | 23 | 0 | 0 | 0 | 0 |
+| direct | second | card-either | Given card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | second | card-either | Add card | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | first | teacher | No card | 0 | 21 | 9 | 9 | 17 | 6 | 6 | 0 |
 | year | first | teacher | Given card | 22 | 22 | 13 | 13 | 17 | 11 | 11 | 0 |
 | year | first | teacher | Add card | 0 | 21 | 22 | 20 | 17 | 17 | 16 | 2 |
@@ -21452,6 +21606,18 @@ Web A counts initial web calls regardless of argument. First requires both the c
 | year | second | shuffle | No card | 24 | 0 | 18 | 0 | 0 | 9 | 0 | 18 |
 | year | second | shuffle | Given card | 24 | 22 | 4 | 4 | 16 | 2 | 2 | 0 |
 | year | second | shuffle | Add card | 24 | 0 | 22 | 0 | 0 | 16 | 0 | 22 |
+| year | first | card-needed | No card | 6 | 18 | 17 | 13 | 11 | 8 | 5 | 4 |
+| year | first | card-needed | Given card | 24 | 24 | 14 | 14 | 18 | 7 | 7 | 0 |
+| year | first | card-needed | Add card | 6 | 18 | 24 | 18 | 11 | 18 | 9 | 6 |
+| year | second | card-needed | No card | 5 | 19 | 19 | 18 | 11 | 8 | 6 | 1 |
+| year | second | card-needed | Given card | 24 | 22 | 12 | 10 | 16 | 5 | 4 | 2 |
+| year | second | card-needed | Add card | 5 | 19 | 22 | 17 | 11 | 16 | 9 | 5 |
+| year | first | card-either | No card | 0 | 24 | 18 | 18 | 0 | 0 | 0 | 0 |
+| year | first | card-either | Given card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | first | card-either | Add card | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | second | card-either | No card | 0 | 24 | 22 | 22 | 0 | 0 | 0 | 0 |
+| year | second | card-either | Given card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | second | card-either | Add card | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Can the four-block cut relearn calculations before tool training?
 

@@ -10,7 +10,7 @@ The logic gain did not repeat. On new questions, the student with protection thr
 
 On a [separate draw of questions](INQUIRY.md#does-the-logic-gain-repeat-on-new-questions), the 120B teacher solved 41 of 48 unaided pairs, all eight supplied-evidence pairs and all twelve games. All eleven individual questions it missed were unfinished at the 768-token limit.
 
-The [smaller protected file](INQUIRY.md#did-protection-survive-the-physical-cut) now occupies 1.60 GB, down from 1.86 GB. At 24 tokens per action the smaller file solved 54 of 192 searches, down from 105 before the cut. It failed every time both the reference card and the measurement were absent. [Adding an irrelevant measurement](INQUIRY.md#why-did-an-irrelevant-measurement-help) restored the correct first request in 45 of 48 cases.
+The [smaller protected file](INQUIRY.md#did-protection-survive-the-physical-cut) now occupies 1.60 GB, down from 1.86 GB. At 24 tokens per action the smaller file solved 54 of 192 searches, down from 105 before the cut. It failed every time both the reference card and the measurement were absent. [Adding an irrelevant measurement](INQUIRY.md#why-did-an-irrelevant-measurement-help) restored the correct first request in 45 of 48 cases. A [four-layer edit](INQUIRY.md#did-the-card-edit-change-both-commands) raised completed searches from 54 to 69 at the same size. It gained 28 decisions and lost 13.
 
 The [earlier depth repairs](INQUIRY.md#did-better-completion-restore-thinking-after-removing-blocks) recovered the ability to finish replies while losing most of the reasoning. In a [new two-stage fit](INQUIRY.md#does-protection-work-on-rebuilt-calculations), the protected update changed 18 predictions on reserved calculations compared with 154 under shuffled protection. We supplied the preceding steps.
 
@@ -7698,7 +7698,30 @@ A local database card identifies which month to look up. When both the card and 
 
 The same failure with both pieces missing appeared on all 24 cases in each wording of another year. With the irrelevant measurement, Shield made the correct opening request on 17 and 22 respectively. The [matched cases](reports/cognition.md#what-changes-the-opening-tool-request) reuse topics and directions. Each wording is a repeat on the same decisions.
 
-This suggests the smaller model relies on the presence of a measurement to choose a tool. The [next edit](ACTIVATIONS.md#can-the-narrower-student-tell-when-it-needs-the-exhibit-card) tests whether the actual need for the card can control that choice. It changes four layers within the existing adapter. Two equal-strength controls separate a change specific to the missing card from a general preference for the database.
+This suggests the smaller model relies on the presence of a measurement to choose a tool. The [card edit](ACTIVATIONS.md#can-the-narrower-student-tell-when-it-needs-the-exhibit-card) tests whether the actual need for the card can control that choice. It changes four layers within the existing adapter. Two equal-strength controls separate a change specific to the missing card from a general preference for the database.
+
+### Did the card edit change both commands?
+
+**The narrower student went from one to 36 correct pairs out of 48 on six reserved topics with the preceding correct tokens supplied.** In each pair the measurement was absent. With no card the student had to request it from the database. Given the card it had to query the web for the right month. Each command had to include the correct argument and stop. The questions use both directions of the comparison and four wordings, so these are repeated tests of six topics.
+
+| File | No card /48 | Card given /48 | Both first tokens /48 | Both commands /48 |
+|---|---:|---:|---:|---:|
+| Shield | 1 | 38 | 1 | 1 |
+| Target missing card | 47 | 37 | 46 | 36 |
+| Target either display | 48 | 0 | 0 | 0 |
+| Target supplied card | 16 | 0 | 0 | 0 |
+
+We intervened at one layer at a time. The four selected layers, numbered 16, 17, 20 and 25 from zero, all reproduced their effect on the preference for the database over the web. The largest effect was at layer 25, with a 1.99 logit shift on both sets of topics, measured as half the difference between opposing interventions. Removing the interventions restored the original margins exactly.
+
+The [three exported changes](reports/cognition.md#can-an-activation-change-become-a-selective-weight-edit) matched in size at each layer. Each reused the 30,674,624-byte adapter. The selective edit still scored one fewer command with the card supplied. Nine of 1,904 predictions changed on separate calculation prefixes. Across the same 48 groups with an unrelated measurement, only 12 pairs of commands passed, up from seven. Even on this limited test we have yet to preserve every success.
+
+**The effect survived independent generation.** After reloading the file, the model chose the right tool and argument on 36 of the 48 searches missing both pieces of evidence. It finished 26 with the right decision, calls and citations, up from zero. Elsewhere it slipped from 54 of 144 to 43. The net change across all searches was 54 to 69, with 28 gains and 13 losses. It kept exactly the same 27 of 48 supplied-evidence readings.
+
+The equal-strength control targeting either display made the correct first request on all 48 searches missing both pieces of evidence. It finished none of them. Across the 192 searches it solved 27, sharing zero with the teacher. On the other year it solved 14 of 120 under both wordings. Selecting the opening verb alone is a poor guide to a useful edit.
+
+On the 47 searches solved by the 120B teacher at this limit, the edit gained eight and lost one, raising the overlap from 18 to 25. The [paired comparison](reports/cognition.md#does-card-dependent-editing-restore-complete-searches) improved on twelve topics, worsened on one and tied on eleven when counting all searches. Buffers stayed at 3,437 MiB and generation time rose from 20.85 to 22.22 seconds. We chose the problem after observing the failure on these catalogs. Testing new topics remains essential.
+
+On the other year the edited model solved 34 of 120 searches under both phrasings, up from 27. It gained ten and lost three. It kept 18 of 45 teacher searches, up from ten with no teacher losses. Requiring both threshold directions as well as both phrasings exposed the limit. It still solved exactly the same five of 60 pairs and missed all 14 pairs the teacher solved. We have evidence of a better first choice, with no improvement yet on this test of changing the verdict when the question changes.
 
 ### Do the search gains survive deliberation?
 
