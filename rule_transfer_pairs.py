@@ -29,7 +29,7 @@ def outcome(question, actions, directory, catalog, limit):
     return stage, grade["cut"], actions[0][0] == "cutoff", kind == "invalid"
 
 
-def audit(doc, panels, limit, expected, *, cutoffs=None):
+def audit(doc, panels, limit, expected, *, cutoffs=None, outcomes=None):
     totals = {k: Counter() for k in FIELDS}
     strict = {k: set() for k in FIELDS}
     complete = {k: set() for k in FIELDS}
@@ -46,6 +46,8 @@ def audit(doc, panels, limit, expected, *, cutoffs=None):
             if rec["uid"] != q["uid"] or key in seen or type(q["above"]) is not bool:
                 raise ValueError("Mismatched catalog decision")
             stage, cutoff, early, invalid = outcome(q, rec["actions"], book, cat, limit)
+            if outcomes is not None:
+                outcomes[key] = (stage, cutoff, early, invalid)
             counts = totals[field]
             counts[stage] += 1
             counts["cutoff"] += int(cutoff)

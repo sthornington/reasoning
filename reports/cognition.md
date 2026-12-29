@@ -30384,6 +30384,62 @@ Each count is restricted to cases the teacher solved. Both High requires success
 | evidence | 8 | 1 | 0 | 1 | 0 | 0 | 2 |
 | games | 12 | 0 | 0 | 0 | 0 | 0 | 9 |
 
+### Which teacher successes did all three deployments miss?
+
+Each row partitions the same 120B successes at 768 tokens per question or turn. W is the wider student, H is Half High and E is its layer 22 edit. The column W + E counts successes of those two alone. None means all three missed the case. The first six skills make up Unaided. Games require the exact final order and format. We checked that the same base and adapter files produced each system's reasoning and tool answers.
+
+| Skill | Teacher | All three | W + H | W + E | W only | H + E | H only | E only | None |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Unaided | 41 | 12 | 1 | 2 | 12 | 0 | 0 | 1 | 13 |
+| balance | 8 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| order | 8 | 3 | 1 | 2 | 2 | 0 | 0 | 0 | 0 |
+| grid | 8 | 7 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| logic | 7 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 6 |
+| riddle | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 7 |
+| rule | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| evidence | 8 | 2 | 1 | 1 | 2 | 0 | 0 | 0 | 2 |
+| games | 12 | 1 | 1 | 0 | 7 | 0 | 0 | 1 | 2 |
+| All searches | 188 | 10 | 6 | 8 | 27 | 8 | 8 | 8 | 113 |
+| All readings | 48 | 11 | 6 | 6 | 12 | 5 | 1 | 3 | 4 |
+
+The wider coverage check adds Aligned 24 Alone, Depth High, Depth Low and Half Low. It counts only teacher successes missed by every indicated file. None of these counts represents a deployed ensemble. Different answers to the same question do not supply a rule for choosing the right answer.
+
+| Skill | Teacher | Missed by W | Missed by all three | Missed by all seven |
+|---|---:|---:|---:|---:|
+| Unaided | 41 | 14 | 13 | 13 |
+| balance | 8 | 0 | 0 | 0 |
+| order | 8 | 0 | 0 | 0 |
+| grid | 8 | 0 | 0 | 0 |
+| logic | 7 | 6 | 6 | 6 |
+| riddle | 8 | 8 | 7 | 7 |
+| rule | 2 | 0 | 0 | 0 |
+| evidence | 8 | 2 | 2 | 1 |
+| games | 12 | 3 | 2 | 2 |
+
+For searches and readings missed by all three, we rescored the recorded actions. Detour reached a supported answer by a longer route. Missing lacks sufficient evidence. Unfinished, Judgment and Citation distinguish failures after sufficient evidence was available. The last three counts overlap those outcomes. Early means the first request exhausted its token allowance.
+
+| Skill | File | Shared misses | Detour | Missing | Unfinished | Judgment | Citation | Cutoff | Early | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| All searches | during | 113 | 2 | 107 | 4 | 0 | 0 | 104 | 91 | 3 |
+| All searches | half-high | 113 | 0 | 107 | 2 | 4 | 0 | 30 | 20 | 28 |
+| All searches | contrast-site | 113 | 0 | 106 | 3 | 4 | 0 | 50 | 31 | 27 |
+| All readings | during | 4 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| All readings | half-high | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 4 |
+| All readings | contrast-site | 4 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 3 |
+
+On the same shared misses, Direct used the short instruction and Immediate closed the work field under the longer instruction. Both allowed 24 tokens per action. Any counts each case once per condition if any of the three files solved it. This retrospective comparison selects cases on long-budget failure and cannot estimate the overall benefit of changing the instruction.
+
+| Skill | File | Shared misses | Direct only | Immediate only | Both | Neither |
+|---|---|---:|---:|---:|---:|---:|
+| All searches | during | 113 | 19 | 13 | 39 | 42 |
+| All searches | half-high | 113 | 14 | 13 | 21 | 65 |
+| All searches | contrast-site | 113 | 25 | 9 | 26 | 53 |
+| All searches | Any | 113 | 26 | 2 | 53 | 32 |
+| All readings | during | 4 | 2 | 0 | 0 | 2 |
+| All readings | half-high | 4 | 0 | 0 | 3 | 1 |
+| All readings | contrast-site | 4 | 0 | 0 | 3 | 1 |
+| All readings | Any | 4 | 0 | 0 | 3 | 1 |
+
 ### Which part of the calculation depends on the missing weights?
 
 The [arithmetic controls](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance) reuse 16 new histories four ways. Each pass requires both sides of a one-unit change. Full gives neither intermediate result. Product gives the starting quantity directly. Sum combines the earlier withdrawals. Both makes both changes. Only both counts histories rescued exclusively in that condition. All requires eight correct answers for the same history.
@@ -30393,6 +30449,8 @@ Teacher overlap in the first table refers to Full alone. Only Full measures unai
 | File | Full | Teacher kept | Missed | Added | Product | Sum | Both | Only both | All |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | teacher | 16 | 16 | 0 | 0 | 16 | 16 | 16 | 0 | 16 |
+| during | 16 | 16 | 0 | 0 | 16 | 16 | 16 | 0 | 16 |
+| half-high | 9 | 9 | 7 | 0 | 12 | 11 | 15 | 0 | 6 |
 
 Each row changes one part of the calculation. The last three columns compare with the teacher on the destination wording.
 
@@ -30402,6 +30460,14 @@ Each row changes one part of the calculation. The last three columns compare wit
 | teacher | full | sum | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
 | teacher | product | both | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
 | teacher | sum | both | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| during | full | product | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| during | full | sum | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| during | product | both | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| during | sum | both | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| half-high | full | product | 9 | 12 | 5 | 2 | 16 | 12 | 4 |
+| half-high | full | sum | 9 | 11 | 4 | 2 | 16 | 11 | 5 |
+| half-high | product | both | 12 | 15 | 3 | 0 | 16 | 15 | 1 |
+| half-high | sum | both | 11 | 15 | 4 | 0 | 16 | 15 | 1 |
 
 Offset means two wrong integers with the right one-unit decrease. Flat repeats the same integer. Other covers every other change between two integers. Unfinished takes priority if either response failed to finish. Format requires two finished responses with at least one answer outside standard integer notation. Only Exact earns credit.
 
@@ -30411,18 +30477,30 @@ Offset means two wrong integers with the right one-unit decrease. Flat repeats t
 | teacher | product | 16 | 0 | 0 | 0 | 0 | 0 |
 | teacher | sum | 16 | 0 | 0 | 0 | 0 | 0 |
 | teacher | both | 16 | 0 | 0 | 0 | 0 | 0 |
+| during | full | 16 | 0 | 0 | 0 | 0 | 0 |
+| during | product | 16 | 0 | 0 | 0 | 0 | 0 |
+| during | sum | 16 | 0 | 0 | 0 | 0 | 0 |
+| during | both | 16 | 0 | 0 | 0 | 0 | 0 |
+| half-high | full | 9 | 4 | 0 | 3 | 0 | 0 |
+| half-high | product | 12 | 1 | 0 | 3 | 0 | 0 |
+| half-high | sum | 11 | 4 | 0 | 1 | 0 | 0 |
+| half-high | both | 15 | 0 | 0 | 1 | 0 | 0 |
 
 Of the Full pairs with a common offset, which became exactly correct? The middle four columns compare the two single hints on the same histories. The final column separately measures performance with both hints.
 
 | File | Offset | Product alone helped | Sum alone helped | Either helped | Neither helped | Correct with both |
 |---|---:|---:|---:|---:|---:|---:|
 | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| during | 0 | 0 | 0 | 0 | 0 | 0 |
+| half-high | 4 | 2 | 1 | 1 | 0 | 4 |
 
 All files have up to 768 tokens per answer. Students reserve room for a final answer. Times cover generation on all 128 questions. The 120B teacher uses a different engine.
 
 | File | Tokens | Seconds | Server buffers in MiB |
 |---|---:|---:|---:|
 | teacher | 20110 | 234.51 | – |
+| during | 54102 | 145.58 | 3,691.20 |
+| half-high | 45311 | 129.86 | 3,554.65 |
 
 ### What replaced the first database call?
 

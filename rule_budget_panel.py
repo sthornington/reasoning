@@ -337,6 +337,7 @@ def report():
         return []
     import rule_anchor_report as compare
     import rule_conservation
+    import rule_teacher_gaps
     from rule_joint_report import categories
 
     counts = []
@@ -437,6 +438,7 @@ def report():
         *compare.logic.table(logic),
         *compare.table(rows),
         *transfer(scores),
+        *rule_teacher_gaps.report(scores),
     ]
 
 

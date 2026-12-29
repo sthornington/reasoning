@@ -16,7 +16,9 @@ The edit was [sensitive to the instructions](INQUIRY.md#what-changed-at-the-same
 
 The [search gain shrank under deliberation](INQUIRY.md#did-the-layer-22-edit-help-when-the-model-could-deliberate). The edit gained 18 searches and lost 14. It kept just 34 of the teacher's 188 successful searches.
 
-On a [new arithmetic comparison](reports/cognition.md#which-part-of-the-calculation-depends-on-the-missing-weights), the teacher solved all 16 pairs unaided. It also solved all 16 with the product supplied, the earlier withdrawals summed, or both. The [one-unit change](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance) lets us check whether wrong answers still track the last withdrawal.
+The teacher and wider student answered all 128 [new arithmetic questions](INQUIRY.md#what-did-the-smaller-student-lose-in-arithmetic) correctly. Half High solved nine of 16 pairs unaided and 15 with two intermediate quantities supplied. Four of the seven unaided misses still tracked a one-unit change correctly.
+
+[Seven student files missed the same 13 reasoning pairs](INQUIRY.md#where-did-the-teacher-successes-disappear) that the teacher solved. Six were logic problems and seven were letter riddles. Those losses were already present in the wider student.
 
 The [next physical cut](ACTIVATIONS.md#can-the-weakest-token-guide-another-physical-cut) removes three groups of channels per layer. We will compare estimates based on the whole prefix with estimates from just the position predicting the weakest token and a random selection at the same size.
 
@@ -8553,6 +8555,37 @@ Among those 42 opening failures, Half High chose the archive 22 times, answered 
 At 768 tokens per action, Half High solved 32 of 192 searches, all shared with the teacher. It missed 156 teacher successes. The full student solved 52, sharing 51 with the teacher. Half High kept 16 of the 52 and added 16 others. On [opposite threshold directions](reports/cognition.md#can-the-model-reverse-its-answer-with-the-same-evidence), Half High solved both sides in eight of 96 pairs. The full student solved 15 pairs and the teacher 93.
 
 On supplied readings, Half High fell from 38 to 23 of 48, gaining three and losing 18. The deliberating teacher solved all 48. Half High used 3,554.65 MiB of server buffers and 431.48 seconds of generation across the searches and readings. The [matched controls](ACTIVATIONS.md#did-the-extra-work-change-which-source-the-student-chose) keep the longer instructions and vary when the model has to act.
+
+### Where did the teacher successes disappear?
+
+**The wider 3.25B student missed 14 of the teacher's 41 unaided successes. Thirteen of those misses persisted across all seven students tested.** They were six exactly-one-true-statement problems and seven word riddles. The layer 22 edit was the only file among the wider student, Half High and that edit to recover the remaining riddle. Restoring the wider student's exact behavior would still leave a large gap on those two skills.
+
+The [case comparison](reports/cognition.md#which-teacher-successes-did-all-three-deployments-miss) follows each success at 768 tokens. W is the wider student. H is Half High. E is H with the layer 22 edit. Each column counts the teacher's successes that the indicated files also solved.
+
+| Task | Teacher | W | H | E | All three | Missed by all three |
+|---|---:|---:|---:|---:|---:|---:|
+| Unaided pairs | 41 | 27 | 13 | 15 | 12 | 13 |
+| Evidence pairs | 8 | 6 | 3 | 3 | 2 | 2 |
+| Games with exact output | 12 | 9 | 2 | 2 | 1 | 2 |
+| Searches | 188 | 51 | 32 | 34 | 10 | 113 |
+| Readings | 48 | 35 | 23 | 25 | 11 | 4 |
+
+On the 113 shared search misses, W lacked sufficient evidence on 107, H on 107 and E on 106. The first request exhausted the token allowance on 91, 20 and 31 respectively. Across [two short ways of requesting an action](INQUIRY.md#what-changed-at-the-same-24-token-limit), at least one file solved 81 of those 113 searches. W alone solved 71 in at least one short setting. That leaves an opportunity to learn when to issue a call. These are retrospective counts across settings selected after seeing the errors. We cannot choose the successful setting at deployment from these counts.
+
+### What did the smaller student lose in arithmetic?
+
+**Half High kept nine of 16 teacher successes on new calculations. Supplying two intermediate results recovered six of the seven misses without losing any of the nine.** The 120B teacher and the full student each solved all 16 in every condition. Each history has two versions that differ in one withdrawal. Taking one more item must reduce the final count by one. We required both answers to be exactly correct.
+
+| Half High input | Correct pairs /16 | Gained over unaided | Lost from unaided | Both wrong by the same amount |
+|---|---:|---:|---:|---:|
+| Original calculation | 9 | 0 | 0 | 4 |
+| Starting product supplied | 12 | 5 | 2 | 1 |
+| Earlier withdrawals summed | 11 | 4 | 2 | 4 |
+| Both values supplied | 15 | 6 | 0 | 0 |
+
+The [prediction](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance) favored supplying the product. The net difference was just one pair. Of the four original misses that still tracked the final change, two recovered only with the product among the two single hints, one only with the sum, and one with either. All four recovered with both. One history failed in every condition.
+
+Only six histories passed all eight answers in Half High. Every reply finished, and all replies were integers. These [controls](reports/cognition.md#which-part-of-the-calculation-depends-on-the-missing-weights) also change the wording and prompt length. They locate a sensitivity to the earlier calculation without identifying which internal operation failed. Supplied intermediate results earn no credit for unaided reasoning.
 
 ### Did the tool edit preserve unaided reasoning?
 
