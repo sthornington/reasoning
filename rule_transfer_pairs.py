@@ -264,3 +264,73 @@ def route_report(records, projection):
         *lines,
         "",
     ]
+
+
+def interaction(groups, short, long):
+    """Sign flip each topic's change in edit effect between settings.
+
+    Stack both observations per case in one family, reversing the short
+    comparison so the difference of the two paired effects is the net.
+    """
+    from rule_family_stats import grouped
+
+    first, second = (grouped(groups, *pair) for pair in (short, long))
+    paired = [{(k, i) for k in topic for i in (0, 1)} for topic in groups]
+    reference = {(k, 0) for k in short[1]} | {(k, 1) for k in long[0]}
+    tested = {(k, 0) for k in short[0]} | {(k, 1) for k in long[1]}
+    change = grouped(paired, reference, tested)
+    return [[x[0] - x[1], *x[2:]] for x in (first, second, change)]
+
+
+def settings(records, projection):
+    from rule_joint_report import families
+
+    scores = {(k, limit): s for k, limit, _, s in records}
+    parent = projection[0]
+    lines = []
+    for arm in projection[1:-1]:
+        if (arm, 768) not in scores:
+            continue
+        for i, field in enumerate(FIELDS):
+            groups = families("direct", reading=bool(i))
+            for label, mask in (
+                ("All", set().union(*groups)),
+                ("Teacher 768", scores["120B", 768][field][1]),
+            ):
+                values = interaction(
+                    groups,
+                    *[
+                        tuple(scores[k, n][field][1] & mask for k in (parent, arm))
+                        for n in (24, 768)
+                    ],
+                )
+                for setting, (net, better, worse, tied, p) in zip(
+                    ("Short", "Long", "Change"), values, strict=True
+                ):
+                    lines.append(
+                        row(
+                            arm,
+                            field,
+                            label,
+                            setting,
+                            net,
+                            better,
+                            worse,
+                            tied,
+                            f"{p:.6g}",
+                        )
+                    )
+    if not lines:
+        return []
+    return [
+        "### Does the signed edit help the same topics under deliberation?",
+        "",
+        "Each edit is compared with Half High on the same two catalogs. Net is the change in completed decisions. Short uses 24 tokens and Long uses the deliberation prompt with 768 tokens. Change subtracts the Short effect from the Long effect within each topic. Teacher 768 restricts both settings to the same cases solved by the deliberating teacher.",
+        "",
+        "Better, Worse and Tied count the signs of the 24 topic totals. The exploratory two-sided p value flips the sign of each topic total as a unit, keeping both response settings paired for Change. The tests assume symmetric effects under the null. The catalogs have been reused and these comparisons have no adjustment for multiple testing.",
+        "",
+        "| File | Task | Subset | Setting | Net | Better | Worse | Tied | Grouped p |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]

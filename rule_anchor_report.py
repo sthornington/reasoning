@@ -669,6 +669,7 @@ def narrower():
 
 def intact():
     import rule_anchor_flip
+    import rule_balance_parts
     import rule_budget_boundary
     import rule_budget_panel
     import rule_budget_report
@@ -762,6 +763,7 @@ def intact():
         + rule_budget_boundary.report()
         + rule_budget_panel.report()
         + rule_budget_time.report()
+        + rule_balance_parts.report()
         + rule_narrow_report.openings()
         + rule_local_switch.outcomes()
         + rule_narrow_report.outcomes()

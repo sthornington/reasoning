@@ -84,3 +84,73 @@ class Stop(TestCase):
             self.assertIn(s.parent(edit), s.job(edit, policy).requires)
         self.assertRaises(ValueError, s.job, "teacher", "immediate")
         self.assertRaises(ValueError, s.job, "during", "unknown")
+
+    def test_report_keeps_teacher_pair_ids_after_tool_counts(self):
+        from types import SimpleNamespace
+
+        import rule_joint_report as report
+        import rule_transfer_pairs as pairs
+
+        data = {"first": {"seconds": 1}, "second": {"seconds": 1}, "buffers": {"m": 1}}
+        present = SimpleNamespace(exists=lambda: True)
+        counts = {k: {"minimal": 1, "cutoff": 0} for k in pairs.FIELDS}
+        solved = {k: {7} for k in pairs.FIELDS}
+        with (
+            patch.object(s, "ARMS", s.EXTRA),
+            patch.object(s, "jobs", return_value=[SimpleNamespace(marker=present)]),
+            patch.object(s, "parent", return_value=present),
+            patch.object(s, "marker", return_value=present),
+            patch.object(s, "read", return_value={"data": data}),
+            patch.object(s, "reference"),
+            patch.object(s, "checked", return_value=({}, data)),
+            patch.object(s.w, "direct"),
+            patch.object(s.w.work, "target"),
+            patch.object(report, "categories"),
+            patch.object(pairs.errors, "panels"),
+            patch.object(pairs, "teacher"),
+            patch.object(pairs, "audit", return_value=(counts, solved)),
+            patch.object(
+                pairs,
+                "routes",
+                return_value={
+                    ("A", ("x", "c", True)): ("facts", "solved"),
+                    ("A", ("y", "c", True)): ("web", "later"),
+                },
+            ),
+        ):
+            rows = s.report()
+        self.assertTrue(
+            any(
+                f"| {s.EXTRA[1]} | immediate | All searches | 1 | 0 | 1 | 0 | 0 | 1 | 0 |"
+                in line
+                for line in rows
+            )
+        )
+        self.assertTrue(
+            any(
+                f"| {s.EXTRA[0]} | immediate | {s.EXTRA[1]} | immediate | facts |"
+                in line
+                for line in rows
+            )
+        )
+
+    def test_search_intersection_keeps_case_identity(self):
+        routes = {}
+        modes = ("direct", "immediate", "original")
+        for arm, passes in zip(
+            s.EXTRA, (({0, 1}, {1, 2}, {0, 1}), ({0, 1, 2}, {0}, {1, 2})), strict=True
+        ):
+            for mode, success in zip(modes, passes, strict=True):
+                routes[arm, mode] = {
+                    ("A", (f"q{i}", "c", True)): (
+                        "facts",
+                        "solved" if i in success else "later",
+                    )
+                    for i in range(3)
+                }
+        rows = s.stability(routes)
+        self.assertIn(f"| {s.EXTRA[0]} | 3 | 2 | 2 | 2 | 3 | 1 |", rows)
+        self.assertIn(f"| {s.EXTRA[1]} | 3 | 3 | 1 | 2 | 3 | 0 |", rows)
+        self.assertTrue(any("| direct | immediate | 1 | -1 | -2 |" in r for r in rows))
+        routes[s.EXTRA[1], "direct"].clear()
+        self.assertRaises(ValueError, s.stability, routes)

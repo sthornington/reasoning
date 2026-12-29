@@ -3,6 +3,7 @@
 import sys
 import time
 from functools import partial
+from itertools import pairwise
 
 import answer_reserve as reserve
 import rule_transfer_work as w
@@ -164,6 +165,61 @@ def run(arm, policy):
     print("Verified action schedule", arm, policy, flush=True)
 
 
+def stability(routes):
+    from rule_transfer_pairs import interaction
+
+    modes = ("direct", "immediate", "original")
+    if not all((name, mode) in routes for name in EXTRA for mode in modes):
+        return []
+    family = {}
+    keys = routes[EXTRA[0], modes[0]]
+    for key in keys:
+        family.setdefault((key[0], key[1][0]), set()).add(key)
+    solved = {}
+    retained = []
+    for name in EXTRA:
+        for mode in modes:
+            seen = routes[name, mode]
+            if {k: x[0] for k, x in seen.items()} != {k: x[0] for k, x in keys.items()}:
+                raise ValueError("Mismatched response conditions")
+            solved[name, mode] = {k for k, v in seen.items() if v[1] == "solved"}
+        first, other, free = [solved[name, mode] for mode in modes]
+        retained.append(
+            row(
+                name,
+                len(keys),
+                len(first),
+                len(other),
+                len(free),
+                len(first | other | free),
+                len(first & other & free),
+            )
+        )
+    results = []
+    for a, b in pairwise(modes):
+        left, right, delta = interaction(
+            list(family.values()),
+            *[tuple(solved[name, m] for name in EXTRA) for m in (a, b)],
+        )
+        results.append(row(a, b, left[0], right[0], *delta[:4], f"{delta[4]:.6g}"))
+    return [
+        "### How many searches survived all three response settings?",
+        "",
+        "Both files face the same searches. Direct and Immediate allow 24 tokens to act, with different instructions. Immediate and Original share the deliberation instructions, but only Original allows up to 768 tokens of work and action. Any and All count the union and intersection of successes on the same cases.",
+        "",
+        "| File | Cases | Direct | Immediate | Original | Any | All |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *retained,
+        "",
+        "Effect means additional searches completed after the layer 22 edit. Change subtracts the earlier effect from the later one. The final columns give changes by topic and an exploratory two-sided sign flip over whole topics, keeping each case and its settings together. Repeated use of the same catalogs limits generalization.",
+        "",
+        "| From | To | Earlier effect | Later effect | Change | Larger | Smaller | Tied | Grouped p |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *results,
+        "",
+    ]
+
+
 def report():
     import rule_transfer_pairs as pairs
     from rule_joint_report import categories
@@ -218,7 +274,7 @@ def report():
                                 _,
                                 lost,
                                 *failures,
-                                teacher,
+                                teacher_count,
                                 kept,
                                 missed,
                             ) = pairs.changes(
@@ -237,7 +293,7 @@ def report():
                                     lost,
                                     sum(failures[:-1]),
                                     failures[-1],
-                                    teacher,
+                                    teacher_count,
                                     kept,
                                     missed,
                                 )
@@ -286,6 +342,7 @@ def report():
             if matched
             else []
         ),
+        *stability(routes),
     ]
 
 

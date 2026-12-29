@@ -1,0 +1,84 @@
+"""Check the paired arithmetic intervention, scoring and teacher dependencies."""
+
+import re
+from unittest import TestCase
+from unittest.mock import patch
+
+import rule_balance_parts as p
+
+
+class Parts(TestCase):
+    def test_answers_are_invariant(self):
+        cases = p.cases()
+        self.assertEqual(p.digest(cases), p.TASKS)
+        self.assertEqual(len({q.prompt for q in cases}), 8 * p.N)
+        factors = set()
+        for i in range(p.N):
+            group = cases[8 * i : 8 * i + 8]
+            answers = [q.answer for q in group[:2]]
+            self.assertEqual(int(answers[0]), 1 + int(answers[1]))
+            self.assertEqual([q.answer for q in group], answers * 4)
+            self.assertEqual([q.domain for q in group[::2]], list(p.PARTS))
+            for q in group:
+                numbers = list(map(int, re.findall(r"[0-9]+", q.prompt)))
+                if q.domain in ("full", "sum"):
+                    start = numbers[0] * numbers[1]
+                    factors.add(tuple(sorted(numbers[:2])))
+                    used = numbers[2:]
+                else:
+                    start = numbers[0]
+                    used = numbers[1:]
+                self.assertEqual(len(used), 5 if q.domain in ("full", "product") else 2)
+                self.assertEqual(start - sum(used), int(q.answer))
+        self.assertEqual(len(factors), p.N)
+        self.assertRaises(ValueError, p.validate, {"digest": p.PIN, "ids": []})
+
+    def test_both_is_not_union(self):
+        hits = {"full": {0, 1}, "product": {1, 2}, "sum": {1, 3}, "both": {0, 1, 2, 4}}
+        self.assertEqual(p.compare(hits, {0, 3}), [2, 1, 1, 1, 2, 2, 4, 1, 1])
+        self.assertRaises(ValueError, p.compare, hits, {p.N})
+
+    def test_schedule_and_pair_validation(self):
+        first, teacher, wide, *others = p.jobs()
+        self.assertEqual(first.marker, p.INPUTS)
+        self.assertEqual(
+            len({j.marker for j in (teacher, wide, *others)}), len(p.ROLES)
+        )
+        for job in others:
+            self.assertTrue(
+                {p.INPUTS, teacher.marker, wide.marker} <= set(job.requires)
+            )
+        cases = p.cases()
+        rows = [
+            {
+                "uid": q.uid,
+                "domain": q.domain,
+                "pred": q.answer,
+                "correct": True,
+                "done": True,
+                "length": 7,
+            }
+            for q in cases
+        ]
+        rows[0].update(pred="-1", correct=False)
+        cfg = {"role": p.TEACHER, "mode": "ordinary", "batch": 16}
+        doc = {
+            "rows": rows,
+            "digest": p.digest(cases),
+            "plan": cfg,
+            "calls": [[1, [[7, "native"]] * 16] for _ in range(8)],
+            "games": [],
+            "buffers": {},
+        }
+        doc["checksum"] = p.digest(doc)
+        with (
+            patch.object(p, "plan", return_value=cfg),
+            patch.object(p, "read", return_value=doc),
+            patch.object(p, "validate"),
+            patch.object(p.live, "verify_panel_inputs"),
+        ):
+            result, _ = p.checked(p.TEACHER)
+            self.assertEqual(result["full"], set(range(1, p.N)))
+            self.assertEqual(result["both"], set(range(p.N)))
+            rows[1]["length"] = 8
+            self.assertRaises(ValueError, p.checked, p.TEACHER)

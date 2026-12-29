@@ -101,3 +101,13 @@ class Counterfactual(TestCase):
         self.assertRaisesRegex(ValueError, "disagrees", calculate)
         q2["above"] = True
         self.assertRaisesRegex(ValueError, "Mismatched", calculate)
+
+    def test_difference_of_effects_keeps_both_settings_in_the_same_topic(self):
+        groups = [{1, 2, 3}, {4}, {5}, {6}]
+        short = ({4}, {1, 2, 3, 4, 6})
+        long = ({5}, {2, 4, 6})
+        earlier, later, change = p.interaction(groups, short, long)
+        self.assertEqual(earlier[:4], [4, 2, 0, 2])
+        self.assertEqual(later[:4], [2, 3, 1, 0])
+        self.assertEqual(change, [-2, 1, 2, 1, 0.75])
+        self.assertRaises(ValueError, p.interaction, groups, short, ({7}, set()))

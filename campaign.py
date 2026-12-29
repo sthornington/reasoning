@@ -35,6 +35,7 @@ def sequence_jobs():
     import rule_anchor_flip
     import rule_anchor_trial
     import rule_balance_exchange
+    import rule_balance_parts
     import rule_budget_boundary
     import rule_budget_panel
     import rule_budget_time
@@ -264,6 +265,7 @@ def sequence_jobs():
                         for panel in rule_anchor_trial.live.PANELS:
                             for arm in (*study.ARMS, study.reset):
                                 yield rule_anchor_trial.job(arm, panel)
+                    yield from rule_balance_parts.jobs()
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
                         yield rule_anchor_trial.job(arm, "year")

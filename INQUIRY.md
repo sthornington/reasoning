@@ -2,6 +2,10 @@
 
 A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
 
+The edit was [sensitive to the instructions](INQUIRY.md#what-changed-at-the-same-24-token-limit). At the same 24-token action limit it gained 29 searches under one instruction and lost five under the other. Only four searches succeeded in every setting tested, compared with six before the edit.
+
+The [search gain shrank under deliberation](INQUIRY.md#did-the-layer-22-edit-help-when-the-model-could-deliberate). The edit gained 18 searches and lost 14. It kept just 34 of the teacher's 188 successful searches. The two model sizes will also face [a controlled arithmetic comparison](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance).
+
 The [longer search trial](INQUIRY.md#which-searches-did-half-high-lose-when-it-could-deliberate) exposed different errors in the two student sizes. The wider student often ran out of time. The compressed student repeatedly went straight to the archive when it needed a database record first.
 
 The [reasoning comparison](INQUIRY.md#did-the-tool-edit-preserve-unaided-reasoning) allowed 768 tokens per question or game turn. On the separate 24-token search test, completed searches rose from 62 to 91 of 192. The edit gained 36 cases and lost seven. It still missed 45 of the full student's 105 successes. At the short budget it kept 27 of the 120B teacher's 47 successes, down from 30 before the edit.
@@ -8306,6 +8310,44 @@ The [paired comparison](reports/cognition.md#did-the-signed-edits-preserve-the-d
 On the [four-display switch test](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears) in the second catalog, layer 22 made the right requests in all displays on eight of 24 decisions. Half High and the final layer edit each scored zero. Only one of those eight decisions also passed every subsequent step in all four displays.
 
 Compared directly with the full student, the edited model kept 60 of 105 searches, missed 45 and added 31 others. The 120B teacher itself solved only 47 searches at 24 tokens per action but solved 188 at 768. The [deliberation comparison](ACTIVATIONS.md#does-the-signed-projection-survive-deliberation) therefore needs a matching longer run on each file. This short trial gives evidence for changing the site of a weight edit. It cannot establish conservation of teacher performance.
+
+### What changed at the same 24-token limit?
+
+**Changing the instructions reversed the observed search gain.** We kept both models, questions, sources, tools, scoring and 24-token action limit fixed. Direct uses the short instruction. Immediate adds the deliberation guidance but still closes the work field before generation. The final two rows keep the guidance and let the model deliberate. [The protocol](ACTIVATIONS.md#did-the-extra-work-change-which-source-the-student-chose) was set after observing Half High's deliberation failures.
+
+| Setting | File | Database first /144 | Archive first /48 | Searches /192 | Readings /48 | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| Direct | Half High | 45 | 17 | 62 | 38 | 19.32 |
+| Direct | Layer 22 | 68 | 23 | 91 | 39 | 20.25 |
+| Immediate | Half High | 50 | 9 | 59 | 33 | 26.91 |
+| Immediate | Layer 22 | 54 | 0 | 54 | 28 | 27.45 |
+| Deliberation | Half High | 3 | 29 | 32 | 23 | 431.48 |
+| Deliberation | Layer 22 | 9 | 27 | 36 | 25 | 452.27 |
+
+**The trade-off was in choosing a source.** With Immediate, the edit gained five database-first searches and lost one. All nine archive-first successes were lost at the first call. Of the 48 archive-first questions, the edited model requested the wrong source 44 times and gave four invalid replies. On readings it gained four and lost nine. Its completed searches included 53 of the deliberating teacher's 188 successes, down from 58.
+
+The [instruction comparison across 24 topics](reports/cognition.md#how-many-searches-survived-all-three-response-settings) put the change in the edit's effect at −34 searches. Its benefit shrank on thirteen topics, grew on two and tied on nine. A two-sided sign flip on the topic changes gave p = 0.00183. Allowing deliberation under the longer guidance changed the effect by +9 searches with p = 0.191. Both are exploratory comparisons on reused topics.
+
+The edited model solved 120 distinct searches at least once across the three settings. Only four passed all three times. Half High solved 105 distinct searches and kept six across settings. This is a reason to [test the same decisions across settings](reports/cognition.md#does-closing-the-work-field-restore-the-correct-source) before treating a gain as a preserved capability. The best setting cannot be selected separately for each question without additional evidence.
+
+### Did the layer 22 edit help when the model could deliberate?
+
+**The estimated gain fell from 29 searches with the short instruction to four with deliberation.** At up to 768 tokens per action the edit gained 18 searches and lost 14. It gained 16 and lost 14 among teacher successes. The edited model missed 154 of the teacher's 188 successes. The two student files used the same local tools and differed by one rank in layer 22.
+
+| System at 768 tokens | Database first /144 | Archive first /48 | Total /192 | Teacher searches kept /188 | Both directions /96 | Readings /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 140 | 48 | 188 | 188 | 93 | 48 |
+| Full student | 26 | 26 | 52 | 51 | 15 | 35 |
+| Half High | 3 | 29 | 32 | 32 | 8 | 23 |
+| Layer 22 | 9 | 27 | 36 | 34 | 8 | 25 |
+
+The edit lost all three original database successes and added nine others. On archive-first searches it gained nine and lost eleven. Eleven of these fourteen losses occurred at the first request. The other three came after a correct opening. [The first failure counts](reports/cognition.md#which-lost-searches-failed-on-the-first-request) distinguish tool choice, argument, syntax, time and early verdicts.
+
+On supplied readings, the edit gained nine and lost seven. The number of reading pairs correct under both opposing instructions fell from seven to five of 24. Neither compressed version [switched sources correctly in all displays](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears) for any of 24 decisions. The teacher did so and completed all searches on 23.
+
+**How much of the short gain repeated?** Under deliberation the edit improved ten topics, hurt six and tied eight. Its advantage shrank in twelve topics and grew in five. A two-sided sign flip of the [paired topic changes](reports/cognition.md#does-the-signed-edit-help-the-same-topics-under-deliberation) gives p = 0.028 for the decrease and p = 0.577 for the four-search gain alone. These are exploratory tests on reused catalogs. Instructions and time allowances both changed.
+
+Only 19 of the edited model's 91 successful short searches succeeded again. It solved 17 others. Generation time in the long setting rose from 431.48 to 452.27 seconds with the edit. Server buffers rose from 3,554.65 to 3,554.68 MiB. Times cover both catalogs and include readings.
 
 ### Which searches did Half High lose when it could deliberate?
 

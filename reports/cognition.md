@@ -28011,6 +28011,7 @@ Direct uses the second catalog, which has all four displays. Year requires each 
 | direct | 768 | teacher | 24 | 23 | 23 | 24 | 23 | 23 |
 | direct | 768 | during | 10 | 4 | 3 | 4 | 2 | 1 |
 | direct | 768 | half-high | 0 | 1 | 0 | 0 | 1 | 0 |
+| direct | 768 | contrast-site | 0 | 1 | 0 | 0 | 1 | 0 |
 | year | 24 | teacher | 17 | 5 | 5 | 14 | 4 | 4 |
 | year | 24 | during | 18 | 0 | 0 | 12 | 0 | 0 |
 | year | 24 | slice | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -28191,6 +28192,12 @@ The [signed projections](ACTIVATIONS.md#does-the-signed-projection-survive-delib
 | 768 | half-high | intact | All readings | 48 | 14 | 23 | 16 | 7 | 48 | 23 | 25 | 16 | 7 |
 | 768 | half-high | during | All searches | 192 | 52 | 32 | 16 | 36 | 188 | 32 | 156 | 16 | 35 |
 | 768 | half-high | during | All readings | 48 | 35 | 23 | 6 | 18 | 48 | 23 | 25 | 6 | 18 |
+| 768 | contrast-site | intact | All searches | 192 | 3 | 36 | 34 | 1 | 188 | 34 | 154 | 32 | 1 |
+| 768 | contrast-site | intact | All readings | 48 | 14 | 25 | 18 | 7 | 48 | 25 | 23 | 18 | 7 |
+| 768 | contrast-site | half-high | All searches | 192 | 32 | 36 | 18 | 14 | 188 | 34 | 154 | 16 | 14 |
+| 768 | contrast-site | half-high | All readings | 48 | 23 | 25 | 9 | 7 | 48 | 25 | 23 | 9 | 7 |
+| 768 | contrast-site | during | All searches | 192 | 52 | 36 | 18 | 34 | 188 | 34 | 154 | 16 | 33 |
+| 768 | contrast-site | during | All readings | 48 | 35 | 25 | 8 | 18 | 48 | 25 | 23 | 8 | 18 |
 
 Each row below compares the student's own 24-token direct and 768-token deliberation results. Gains and losses count changes on the very same questions. The prompt and the budget both change. Elapsed inference time and server buffers cover the longer run.
 
@@ -28199,6 +28206,7 @@ Each row below compares the student's own 24-token direct and 768-token delibera
 | intact | 29 | 3 | 1 | 27 | 36 | 14 | 3 | 25 | 420.09 | 3,689.79 |
 | during | 105 | 52 | 21 | 74 | 37 | 35 | 8 | 10 | 620.98 | 3,691.20 |
 | half-high | 62 | 32 | 20 | 50 | 38 | 23 | 3 | 18 | 431.48 | 3,554.65 |
+| contrast-site | 91 | 36 | 17 | 72 | 39 | 25 | 4 | 18 | 452.27 | 3,554.68 |
 
 The first attempted action across all 240 prompts can reveal whether the model exhausts the budget before calling a tool.
 
@@ -28207,6 +28215,7 @@ The first attempted action across all 240 prompts can reveal whether the model e
 | intact | 209 | 0 | 1 | 14 | 16 |
 | during | 112 | 2 | 42 | 40 | 44 |
 | half-high | 33 | 45 | 12 | 109 | 41 |
+| contrast-site | 35 | 46 | 27 | 89 | 43 |
 
 ### Can the model reverse its answer with the same evidence?
 
@@ -28230,6 +28239,10 @@ Each pair holds the topic, threshold, available evidence and lookup requirements
 | half-high | 24 | Readings | 24 | 15 | 11 | 9 | 2 | 6 |
 | half-high | 768 | Searches | 96 | 8 | 93 | 8 | 85 | 0 |
 | half-high | 768 | Readings | 24 | 7 | 24 | 7 | 17 | 0 |
+| contrast-site | 24 | Searches | 96 | 27 | 14 | 7 | 7 | 20 |
+| contrast-site | 24 | Readings | 24 | 15 | 11 | 9 | 2 | 6 |
+| contrast-site | 768 | Searches | 96 | 8 | 93 | 8 | 85 | 0 |
+| contrast-site | 768 | Readings | 24 | 5 | 24 | 5 | 19 | 0 |
 | plain | 24 | Searches | 96 | 69 | 14 | 10 | 4 | 59 |
 | plain | 24 | Readings | 24 | 18 | 11 | 10 | 1 | 8 |
 | after | 24 | Searches | 96 | 20 | 14 | 6 | 8 | 14 |
@@ -28259,6 +28272,10 @@ The last three counts overlap those outcomes. Cutoff means a reply exhausted the
 | half-high | 24 | Readings | 38 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
 | half-high | 768 | Searches | 32 | 0 | 143 | 8 | 9 | 0 | 47 | 30 | 38 |
 | half-high | 768 | Readings | 23 | 1 | 0 | 23 | 1 | 0 | 4 | 3 | 19 |
+| contrast-site | 24 | Searches | 91 | 12 | 47 | 0 | 41 | 1 | 0 | 0 | 0 |
+| contrast-site | 24 | Readings | 39 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| contrast-site | 768 | Searches | 36 | 1 | 142 | 8 | 5 | 0 | 60 | 33 | 43 |
+| contrast-site | 768 | Readings | 25 | 2 | 0 | 18 | 3 | 0 | 2 | 2 | 16 |
 | plain | 24 | Searches | 147 | 6 | 20 | 0 | 19 | 0 | 0 | 0 | 0 |
 | plain | 24 | Readings | 41 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
 | after | 24 | Searches | 60 | 29 | 75 | 0 | 26 | 2 | 0 | 0 | 0 |
@@ -28278,6 +28295,8 @@ Of the individual successes at 24 tokens, how many survived the switch to delibe
 | during | Readings | 37 | 27 | 10 | 5 | 5 | 5 |
 | half-high | Searches | 62 | 12 | 50 | 12 | 6 | 38 |
 | half-high | Readings | 38 | 20 | 18 | 4 | 3 | 14 |
+| contrast-site | Searches | 91 | 19 | 72 | 23 | 11 | 49 |
+| contrast-site | Readings | 39 | 21 | 18 | 2 | 2 | 16 |
 
 ### Which lost searches failed on the first request?
 
@@ -28293,6 +28312,31 @@ Later gains count the gains where the earlier system had already made the correc
 | during | 24 | during | 768 | web | 48 | 23 | 26 | 11 | 2 | 8 | 0 | 0 | 0 | 1 | 0 | 7 | 48 | 26 | 22 |
 | half-high | 24 | half-high | 768 | facts | 144 | 45 | 3 | 1 | 0 | 43 | 6 | 7 | 7 | 22 | 0 | 1 | 140 | 3 | 137 |
 | half-high | 24 | half-high | 768 | web | 48 | 17 | 29 | 19 | 4 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 48 | 29 | 19 |
+| contrast-site | 24 | contrast-site | 768 | facts | 144 | 68 | 9 | 4 | 2 | 63 | 9 | 16 | 9 | 23 | 2 | 4 | 140 | 7 | 133 |
+| contrast-site | 24 | contrast-site | 768 | web | 48 | 23 | 27 | 13 | 8 | 9 | 2 | 3 | 1 | 0 | 0 | 3 | 48 | 27 | 21 |
+| half-high | 768 | contrast-site | 768 | facts | 144 | 3 | 9 | 9 | 2 | 3 | 0 | 2 | 0 | 0 | 0 | 1 | 140 | 7 | 133 |
+| half-high | 768 | contrast-site | 768 | web | 48 | 29 | 27 | 9 | 6 | 11 | 0 | 3 | 2 | 4 | 0 | 2 | 48 | 27 | 21 |
+
+### Does the signed edit help the same topics under deliberation?
+
+Each edit is compared with Half High on the same two catalogs. Net is the change in completed decisions. Short uses 24 tokens and Long uses the deliberation prompt with 768 tokens. Change subtracts the Short effect from the Long effect within each topic. Teacher 768 restricts both settings to the same cases solved by the deliberating teacher.
+
+Better, Worse and Tied count the signs of the 24 topic totals. The exploratory two-sided p value flips the sign of each topic total as a unit, keeping both response settings paired for Change. The tests assume symmetric effects under the null. The catalogs have been reused and these comparisons have no adjustment for multiple testing.
+
+| File | Task | Subset | Setting | Net | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| contrast-site | All searches | All | Short | 29 | 12 | 2 | 10 | 0.00231934 |
+| contrast-site | All searches | All | Long | 4 | 10 | 6 | 8 | 0.577332 |
+| contrast-site | All searches | All | Change | -25 | 5 | 12 | 7 | 0.028244 |
+| contrast-site | All searches | Teacher 768 | Short | 27 | 12 | 2 | 10 | 0.00305176 |
+| contrast-site | All searches | Teacher 768 | Long | 2 | 9 | 7 | 8 | 0.852966 |
+| contrast-site | All searches | Teacher 768 | Change | -25 | 4 | 12 | 8 | 0.023468 |
+| contrast-site | All readings | All | Short | 1 | 1 | 0 | 23 | 1 |
+| contrast-site | All readings | All | Long | 2 | 7 | 5 | 12 | 0.818359 |
+| contrast-site | All readings | All | Change | 1 | 7 | 5 | 12 | 1 |
+| contrast-site | All readings | Teacher 768 | Short | 1 | 1 | 0 | 23 | 1 |
+| contrast-site | All readings | Teacher 768 | Long | 2 | 7 | 5 | 12 | 0.818359 |
+| contrast-site | All readings | Teacher 768 | Change | 1 | 7 | 5 | 12 | 1 |
 
 ### Can the student finish more tool decisions with a reserved action?
 
@@ -28312,6 +28356,45 @@ Solved and Cutoff count individual decisions. Pairs require both directions. Gai
 | during | immediate | All readings | 31 | 0 | 9 | 2 | 7 | 9 | 15 | 29.10 | 3,691.20 |
 | half-high | original | All searches | 32 | 47 | 8 | 0 | 0 | 8 | 85 | 431.48 | 3,554.65 |
 | half-high | original | All readings | 23 | 4 | 7 | 0 | 0 | 7 | 17 | 431.48 | 3,554.65 |
+| half-high | immediate | All searches | 59 | 0 | 20 | 18 | 6 | 19 | 74 | 26.91 | 3,554.65 |
+| half-high | immediate | All readings | 33 | 0 | 13 | 9 | 3 | 13 | 11 | 26.91 | 3,554.65 |
+| contrast-site | original | All searches | 36 | 60 | 8 | 0 | 0 | 8 | 85 | 452.27 | 3,554.68 |
+| contrast-site | original | All readings | 25 | 2 | 5 | 0 | 0 | 5 | 19 | 452.27 | 3,554.68 |
+| contrast-site | immediate | All searches | 54 | 0 | 19 | 19 | 8 | 18 | 75 | 27.45 | 3,554.68 |
+| contrast-site | immediate | All readings | 28 | 0 | 5 | 3 | 3 | 5 | 19 | 27.45 | 3,554.68 |
+
+### Does closing the work field restore the correct source?
+
+The [matched comparisons](ACTIVATIONS.md#did-the-extra-work-change-which-source-the-student-chose) compare complete searches by first required tool. Direct and Immediate both close the work field and use 24 tokens. Only Direct omits the deliberation guidance. First and Later partition losses by whether the new system failed at the opening call or after a correct opening. The teacher used the full deliberation allowance.
+
+| From | Policy | To | Policy | Tool | Cases | Prior | Now | Gained | Lost | First | Later | Teacher | Kept | Missed |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| half-high | original | half-high | immediate | facts | 144 | 3 | 50 | 48 | 1 | 1 | 0 | 140 | 49 | 91 |
+| half-high | original | half-high | immediate | web | 48 | 29 | 9 | 3 | 23 | 23 | 0 | 48 | 9 | 39 |
+| half-high | direct | half-high | immediate | facts | 144 | 45 | 50 | 23 | 18 | 5 | 13 | 140 | 49 | 91 |
+| half-high | direct | half-high | immediate | web | 48 | 17 | 9 | 2 | 10 | 10 | 0 | 48 | 9 | 39 |
+| contrast-site | original | contrast-site | immediate | facts | 144 | 9 | 54 | 49 | 4 | 1 | 3 | 140 | 53 | 87 |
+| contrast-site | original | contrast-site | immediate | web | 48 | 27 | 0 | 0 | 27 | 27 | 0 | 48 | 0 | 48 |
+| contrast-site | direct | contrast-site | immediate | facts | 144 | 68 | 54 | 13 | 27 | 8 | 19 | 140 | 53 | 87 |
+| contrast-site | direct | contrast-site | immediate | web | 48 | 23 | 0 | 0 | 23 | 23 | 0 | 48 | 0 | 48 |
+| half-high | immediate | contrast-site | immediate | facts | 144 | 50 | 54 | 5 | 1 | 0 | 1 | 140 | 53 | 87 |
+| half-high | immediate | contrast-site | immediate | web | 48 | 9 | 0 | 0 | 9 | 9 | 0 | 48 | 0 | 48 |
+
+### How many searches survived all three response settings?
+
+Both files face the same searches. Direct and Immediate allow 24 tokens to act, with different instructions. Immediate and Original share the deliberation instructions, but only Original allows up to 768 tokens of work and action. Any and All count the union and intersection of successes on the same cases.
+
+| File | Cases | Direct | Immediate | Original | Any | All |
+|---|---:|---:|---:|---:|---:|---:|
+| half-high | 192 | 62 | 59 | 32 | 105 | 6 |
+| contrast-site | 192 | 91 | 54 | 36 | 120 | 4 |
+
+Effect means additional searches completed after the layer 22 edit. Change subtracts the earlier effect from the later one. The final columns give changes by topic and an exploratory two-sided sign flip over whole topics, keeping each case and its settings together. Repeated use of the same catalogs limits generalization.
+
+| From | To | Earlier effect | Later effect | Change | Larger | Smaller | Tied | Grouped p |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | immediate | 29 | -5 | -34 | 2 | 13 | 9 | 0.00183105 |
+| immediate | original | -5 | 4 | 9 | 11 | 5 | 8 | 0.190918 |
 
 ### Which successes changed with each additional cut or repair?
 

@@ -385,6 +385,7 @@ def report():
         *notes,
         *pairs.report(records),
         *pairs.route_report(records, PROJECTION),
+        *pairs.settings(records, PROJECTION),
         *rule_transfer_stop.report(),
     ]
 
