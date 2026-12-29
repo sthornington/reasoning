@@ -46,6 +46,15 @@ class Evaluation(TestCase):
         self.assertRaises(ValueError, p.completion, student[1:], teacher, 8)
         self.assertRaises(ValueError, p.completion, student, teacher, 7)
 
+    def test_overlap_requires_the_same_teacher_success(self):
+        self.assertEqual(
+            p.overlap(
+                {1, 2, 3, 4, 5, 6}, {1, 2, 5, 7}, {2, 3, 4}, {1, 2, 4, 7}, {2, 3, 5}
+            ),
+            [6, 2, 2, 1, 1, 1, 1],
+        )
+        self.assertEqual(p.transfer({}), [])
+
     def test_priority_preserves_panel_and_dependencies(self):
         compare = (p.t.handoff.PARENT, *p.t.handoff.ARMS)
         original = list(p.jobs())

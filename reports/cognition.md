@@ -26642,6 +26642,10 @@ The [independent sample](ACTIVATIONS.md#do-the-two-allocation-rules-transfer-to-
 | teacher | 100 | 41 | 0 | 8 | 12 | 12 | 0 | 12 | 48904 | 559.40 | — |
 | during | 76 | 28 | 14 | 6 | 12 | 9 | 3 | 12 | 87931 | 184.75 | 3,691.20 |
 | aligned24-alone | 24 | 6 | 35 | 1 | 1 | 0 | 0 | 0 | 88736 | 184.10 | 3,418.06 |
+| depth-high | 29 | 8 | 33 | 1 | 6 | 0 | 0 | 0 | 92343 | 182.19 | 3,418.06 |
+| depth-low | 13 | 3 | 38 | 0 | 0 | 0 | 0 | 0 | 94036 | 186.57 | 3,418.06 |
+| half-high | 47 | 14 | 28 | 3 | 12 | 2 | 9 | 11 | 98278 | 199.50 | 3,554.65 |
+| half-low | 46 | 13 | 28 | 3 | 11 | 1 | 4 | 5 | 84898 | 180.07 | 3,554.65 |
 
 Both sides have up to 768 tokens per question or game turn. The teacher chooses when to stop. Students reserve the last 27 tokens for ending their work and giving an answer. These are comparisons of the configured systems.
 
@@ -26670,6 +26674,34 @@ Each row below covers 16 individual questions. Wrong includes completed replies 
 | aligned24-alone | logic | 1 | 15 | 0 | 0 | 1 | 14 | 0 | 0 | 11938 |
 | aligned24-alone | riddle | 0 | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 11967 |
 | aligned24-alone | rule | 0 | 16 | 0 | 0 | 0 | 5 | 0 | 0 | 12112 |
+| depth-high | balance | 3 | 13 | 0 | 0 | 3 | 13 | 0 | 0 | 10907 |
+| depth-high | order | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 11936 |
+| depth-high | grid | 11 | 5 | 0 | 0 | 11 | 5 | 0 | 0 | 8326 |
+| depth-high | evidence | 6 | 10 | 0 | 0 | 6 | 10 | 0 | 0 | 9735 |
+| depth-high | logic | 1 | 15 | 0 | 0 | 1 | 14 | 0 | 0 | 11942 |
+| depth-high | riddle | 0 | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 11448 |
+| depth-high | rule | 0 | 16 | 0 | 0 | 0 | 5 | 0 | 0 | 11886 |
+| depth-low | balance | 3 | 13 | 0 | 0 | 3 | 13 | 0 | 0 | 11184 |
+| depth-low | order | 3 | 13 | 0 | 0 | 3 | 13 | 0 | 0 | 11936 |
+| depth-low | grid | 6 | 10 | 0 | 0 | 6 | 10 | 0 | 0 | 9443 |
+| depth-low | evidence | 0 | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 9299 |
+| depth-low | logic | 1 | 15 | 0 | 0 | 1 | 14 | 0 | 0 | 11940 |
+| depth-low | riddle | 0 | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 10256 |
+| depth-low | rule | 0 | 16 | 0 | 0 | 0 | 5 | 0 | 0 | 12074 |
+| half-high | balance | 3 | 13 | 0 | 0 | 3 | 13 | 0 | 0 | 7681 |
+| half-high | order | 11 | 5 | 0 | 0 | 11 | 5 | 0 | 0 | 11638 |
+| half-high | grid | 15 | 1 | 0 | 0 | 15 | 1 | 0 | 0 | 7872 |
+| half-high | evidence | 11 | 5 | 0 | 0 | 11 | 5 | 0 | 0 | 11457 |
+| half-high | logic | 1 | 14 | 1 | 0 | 1 | 14 | 0 | 0 | 11962 |
+| half-high | riddle | 2 | 14 | 0 | 0 | 2 | 14 | 0 | 0 | 9003 |
+| half-high | rule | 4 | 12 | 0 | 0 | 2 | 3 | 0 | 2 | 12113 |
+| half-low | balance | 10 | 6 | 0 | 0 | 10 | 6 | 0 | 0 | 8804 |
+| half-low | order | 9 | 7 | 0 | 0 | 9 | 7 | 0 | 0 | 9541 |
+| half-low | grid | 15 | 1 | 0 | 0 | 15 | 1 | 0 | 0 | 5653 |
+| half-low | evidence | 10 | 6 | 0 | 0 | 10 | 6 | 0 | 0 | 11940 |
+| half-low | logic | 1 | 15 | 0 | 0 | 1 | 14 | 0 | 0 | 11632 |
+| half-low | riddle | 0 | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 1799 |
+| half-low | rule | 1 | 15 | 0 | 0 | 0 | 5 | 0 | 1 | 12108 |
 
 Each word riddle asks for three letters from invented strings. First, Middle and Last count matches to the correct output positions among all 16 questions. Only replies with three letters earn any position credit here. Exact requires all three. Draw is the new sample. Fresh and Locked are the earlier comparisons on separate questions from the same generators.
 
@@ -26682,6 +26714,10 @@ Each word riddle asks for three letters from invented strings. First, Middle and
 | draw | teacher | 16 | 16 | 16 | 16 | 16 |
 | draw | during | 16 | 15 | 5 | 11 | 3 |
 | draw | aligned24-alone | 0 | 0 | 0 | 0 | 0 |
+| draw | depth-high | 3 | 2 | 1 | 0 | 0 |
+| draw | depth-low | 3 | 2 | 1 | 0 | 0 |
+| draw | half-high | 11 | 11 | 2 | 5 | 2 |
+| draw | half-low | 13 | 13 | 0 | 2 | 0 |
 
 The sixteen logic questions require exactly one true statement. For each reply, we counted how many statements would be true if its proposed person held the key. Invalid includes unfinished responses and replies outside the four names. This diagnostic does not show how the model arrived at the answer.
 
@@ -26694,6 +26730,10 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | draw | teacher | 0 | 15 | 0 | 0 | 0 | 1 |
 | draw | during | 0 | 5 | 5 | 6 | 0 | 0 |
 | draw | aligned24-alone | 0 | 1 | 7 | 7 | 1 | 0 |
+| draw | depth-high | 0 | 1 | 8 | 4 | 1 | 2 |
+| draw | depth-low | 0 | 1 | 6 | 9 | 0 | 0 |
+| draw | half-high | 0 | 1 | 9 | 4 | 1 | 1 |
+| draw | half-low | 1 | 1 | 5 | 7 | 1 | 1 |
 
 | Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -26715,6 +26755,130 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | draw | aligned24-alone | during | rule | 8 | 3 | 0 | 0 | 3 | 2 | 0 | 2 | 0 | 2 |
 | draw | aligned24-alone | during | games | 12 | 9 | 0 | 0 | 9 | 12 | 0 | 12 | 0 | 9 |
 | draw | aligned24-alone | during | All pairs | 56 | 34 | 7 | 0 | 27 | 49 | 7 | 42 | 0 | 26 |
+| draw | depth-high | during | balance | 8 | 8 | 1 | 0 | 7 | 8 | 1 | 7 | 0 | 7 |
+| draw | depth-high | during | order | 8 | 8 | 2 | 0 | 6 | 8 | 2 | 6 | 0 | 6 |
+| draw | depth-high | during | grid | 8 | 8 | 5 | 0 | 3 | 8 | 5 | 3 | 0 | 3 |
+| draw | depth-high | during | evidence | 8 | 6 | 1 | 0 | 5 | 8 | 1 | 7 | 0 | 5 |
+| draw | depth-high | during | logic | 8 | 1 | 0 | 0 | 1 | 7 | 0 | 7 | 0 | 1 |
+| draw | depth-high | during | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | depth-high | during | rule | 8 | 3 | 0 | 0 | 3 | 2 | 0 | 2 | 0 | 2 |
+| draw | depth-high | during | games | 12 | 9 | 0 | 0 | 9 | 12 | 0 | 12 | 0 | 9 |
+| draw | depth-high | during | All pairs | 56 | 34 | 9 | 0 | 25 | 49 | 9 | 40 | 0 | 24 |
+| draw | depth-high | aligned24-alone | balance | 8 | 1 | 1 | 1 | 1 | 8 | 1 | 7 | 1 | 1 |
+| draw | depth-high | aligned24-alone | order | 8 | 1 | 2 | 1 | 0 | 8 | 2 | 6 | 1 | 0 |
+| draw | depth-high | aligned24-alone | grid | 8 | 4 | 5 | 2 | 1 | 8 | 5 | 3 | 2 | 1 |
+| draw | depth-high | aligned24-alone | evidence | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| draw | depth-high | aligned24-alone | logic | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| draw | depth-high | aligned24-alone | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | depth-high | aligned24-alone | rule | 8 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| draw | depth-high | aligned24-alone | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| draw | depth-high | aligned24-alone | All pairs | 56 | 7 | 9 | 4 | 2 | 49 | 9 | 40 | 4 | 2 |
+| draw | depth-low | during | balance | 8 | 8 | 1 | 0 | 7 | 8 | 1 | 7 | 0 | 7 |
+| draw | depth-low | during | order | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 8 | 0 | 8 |
+| draw | depth-low | during | grid | 8 | 8 | 2 | 0 | 6 | 8 | 2 | 6 | 0 | 6 |
+| draw | depth-low | during | evidence | 8 | 6 | 0 | 0 | 6 | 8 | 0 | 8 | 0 | 6 |
+| draw | depth-low | during | logic | 8 | 1 | 0 | 0 | 1 | 7 | 0 | 7 | 0 | 1 |
+| draw | depth-low | during | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | depth-low | during | rule | 8 | 3 | 0 | 0 | 3 | 2 | 0 | 2 | 0 | 2 |
+| draw | depth-low | during | games | 12 | 9 | 0 | 0 | 9 | 12 | 0 | 12 | 0 | 9 |
+| draw | depth-low | during | All pairs | 56 | 34 | 3 | 0 | 31 | 49 | 3 | 46 | 0 | 30 |
+| draw | depth-low | aligned24-alone | balance | 8 | 1 | 1 | 1 | 1 | 8 | 1 | 7 | 1 | 1 |
+| draw | depth-low | aligned24-alone | order | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| draw | depth-low | aligned24-alone | grid | 8 | 4 | 2 | 0 | 2 | 8 | 2 | 6 | 0 | 2 |
+| draw | depth-low | aligned24-alone | evidence | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| draw | depth-low | aligned24-alone | logic | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| draw | depth-low | aligned24-alone | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | depth-low | aligned24-alone | rule | 8 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| draw | depth-low | aligned24-alone | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| draw | depth-low | aligned24-alone | All pairs | 56 | 7 | 3 | 1 | 5 | 49 | 3 | 46 | 1 | 5 |
+| draw | depth-low | depth-high | balance | 8 | 1 | 1 | 1 | 1 | 8 | 1 | 7 | 1 | 1 |
+| draw | depth-low | depth-high | order | 8 | 2 | 0 | 0 | 2 | 8 | 0 | 8 | 0 | 2 |
+| draw | depth-low | depth-high | grid | 8 | 5 | 2 | 1 | 4 | 8 | 2 | 6 | 1 | 4 |
+| draw | depth-low | depth-high | evidence | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| draw | depth-low | depth-high | logic | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| draw | depth-low | depth-high | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | depth-low | depth-high | rule | 8 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| draw | depth-low | depth-high | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| draw | depth-low | depth-high | All pairs | 56 | 9 | 3 | 2 | 8 | 49 | 3 | 46 | 2 | 8 |
+| draw | half-high | during | balance | 8 | 8 | 1 | 0 | 7 | 8 | 1 | 7 | 0 | 7 |
+| draw | half-high | during | order | 8 | 8 | 4 | 0 | 4 | 8 | 4 | 4 | 0 | 4 |
+| draw | half-high | during | grid | 8 | 8 | 7 | 0 | 1 | 8 | 7 | 1 | 0 | 1 |
+| draw | half-high | during | evidence | 8 | 6 | 3 | 0 | 3 | 8 | 3 | 5 | 0 | 3 |
+| draw | half-high | during | logic | 8 | 1 | 0 | 0 | 1 | 7 | 0 | 7 | 0 | 1 |
+| draw | half-high | during | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | half-high | during | rule | 8 | 3 | 2 | 0 | 1 | 2 | 1 | 1 | 0 | 1 |
+| draw | half-high | during | games | 12 | 9 | 2 | 0 | 7 | 12 | 2 | 10 | 0 | 7 |
+| draw | half-high | during | All pairs | 56 | 34 | 17 | 0 | 17 | 49 | 16 | 33 | 0 | 17 |
+| draw | half-high | aligned24-alone | balance | 8 | 1 | 1 | 1 | 1 | 8 | 1 | 7 | 1 | 1 |
+| draw | half-high | aligned24-alone | order | 8 | 1 | 4 | 3 | 0 | 8 | 4 | 4 | 3 | 0 |
+| draw | half-high | aligned24-alone | grid | 8 | 4 | 7 | 3 | 0 | 8 | 7 | 1 | 3 | 0 |
+| draw | half-high | aligned24-alone | evidence | 8 | 1 | 3 | 2 | 0 | 8 | 3 | 5 | 2 | 0 |
+| draw | half-high | aligned24-alone | logic | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| draw | half-high | aligned24-alone | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | half-high | aligned24-alone | rule | 8 | 0 | 2 | 2 | 0 | 2 | 1 | 1 | 1 | 0 |
+| draw | half-high | aligned24-alone | games | 12 | 0 | 2 | 2 | 0 | 12 | 2 | 10 | 2 | 0 |
+| draw | half-high | aligned24-alone | All pairs | 56 | 7 | 17 | 11 | 1 | 49 | 16 | 33 | 10 | 1 |
+| draw | half-high | depth-high | balance | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| draw | half-high | depth-high | order | 8 | 2 | 4 | 2 | 0 | 8 | 4 | 4 | 2 | 0 |
+| draw | half-high | depth-high | grid | 8 | 5 | 7 | 3 | 1 | 8 | 7 | 1 | 3 | 1 |
+| draw | half-high | depth-high | evidence | 8 | 1 | 3 | 2 | 0 | 8 | 3 | 5 | 2 | 0 |
+| draw | half-high | depth-high | logic | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| draw | half-high | depth-high | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | half-high | depth-high | rule | 8 | 0 | 2 | 2 | 0 | 2 | 1 | 1 | 1 | 0 |
+| draw | half-high | depth-high | games | 12 | 0 | 2 | 2 | 0 | 12 | 2 | 10 | 2 | 0 |
+| draw | half-high | depth-high | All pairs | 56 | 9 | 17 | 9 | 1 | 49 | 16 | 33 | 8 | 1 |
+| draw | half-low | during | balance | 8 | 8 | 4 | 0 | 4 | 8 | 4 | 4 | 0 | 4 |
+| draw | half-low | during | order | 8 | 8 | 2 | 0 | 6 | 8 | 2 | 6 | 0 | 6 |
+| draw | half-low | during | grid | 8 | 8 | 7 | 0 | 1 | 8 | 7 | 1 | 0 | 1 |
+| draw | half-low | during | evidence | 8 | 6 | 3 | 1 | 4 | 8 | 3 | 5 | 1 | 4 |
+| draw | half-low | during | logic | 8 | 1 | 0 | 0 | 1 | 7 | 0 | 7 | 0 | 1 |
+| draw | half-low | during | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | half-low | during | rule | 8 | 3 | 0 | 0 | 3 | 2 | 0 | 2 | 0 | 2 |
+| draw | half-low | during | games | 12 | 9 | 1 | 0 | 8 | 12 | 1 | 11 | 0 | 8 |
+| draw | half-low | during | All pairs | 56 | 34 | 16 | 1 | 19 | 49 | 16 | 33 | 1 | 18 |
+| draw | half-low | aligned24-alone | balance | 8 | 1 | 4 | 3 | 0 | 8 | 4 | 4 | 3 | 0 |
+| draw | half-low | aligned24-alone | order | 8 | 1 | 2 | 2 | 1 | 8 | 2 | 6 | 2 | 1 |
+| draw | half-low | aligned24-alone | grid | 8 | 4 | 7 | 3 | 0 | 8 | 7 | 1 | 3 | 0 |
+| draw | half-low | aligned24-alone | evidence | 8 | 1 | 3 | 3 | 1 | 8 | 3 | 5 | 3 | 1 |
+| draw | half-low | aligned24-alone | logic | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| draw | half-low | aligned24-alone | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | half-low | aligned24-alone | rule | 8 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| draw | half-low | aligned24-alone | games | 12 | 0 | 1 | 1 | 0 | 12 | 1 | 11 | 1 | 0 |
+| draw | half-low | aligned24-alone | All pairs | 56 | 7 | 16 | 11 | 2 | 49 | 16 | 33 | 11 | 2 |
+| draw | half-low | depth-low | balance | 8 | 1 | 4 | 4 | 1 | 8 | 4 | 4 | 4 | 1 |
+| draw | half-low | depth-low | order | 8 | 0 | 2 | 2 | 0 | 8 | 2 | 6 | 2 | 0 |
+| draw | half-low | depth-low | grid | 8 | 2 | 7 | 5 | 0 | 8 | 7 | 1 | 5 | 0 |
+| draw | half-low | depth-low | evidence | 8 | 0 | 3 | 3 | 0 | 8 | 3 | 5 | 3 | 0 |
+| draw | half-low | depth-low | logic | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| draw | half-low | depth-low | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | half-low | depth-low | rule | 8 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| draw | half-low | depth-low | games | 12 | 0 | 1 | 1 | 0 | 12 | 1 | 11 | 1 | 0 |
+| draw | half-low | depth-low | All pairs | 56 | 3 | 16 | 14 | 1 | 49 | 16 | 33 | 14 | 1 |
+| draw | half-low | half-high | balance | 8 | 1 | 4 | 4 | 1 | 8 | 4 | 4 | 4 | 1 |
+| draw | half-low | half-high | order | 8 | 4 | 2 | 1 | 3 | 8 | 2 | 6 | 1 | 3 |
+| draw | half-low | half-high | grid | 8 | 7 | 7 | 1 | 1 | 8 | 7 | 1 | 1 | 1 |
+| draw | half-low | half-high | evidence | 8 | 3 | 3 | 3 | 3 | 8 | 3 | 5 | 3 | 3 |
+| draw | half-low | half-high | logic | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| draw | half-low | half-high | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | half-low | half-high | rule | 8 | 2 | 0 | 0 | 2 | 2 | 0 | 2 | 0 | 1 |
+| draw | half-low | half-high | games | 12 | 2 | 1 | 1 | 2 | 12 | 1 | 11 | 1 | 2 |
+| draw | half-low | half-high | All pairs | 56 | 17 | 16 | 9 | 10 | 49 | 16 | 33 | 9 | 9 |
+
+### Did the same teacher successes survive at both sizes?
+
+Each count is restricted to cases the teacher solved. Both High requires success in Depth High and Half High on the same case. High only also requires both Low files to fail that case. The Low columns use the reverse comparison. All and None count cases solved by all four or missed by all four. Games use exact scoring. These columns overlap. The files share a student and the same draw, so a recurring difference is a lead for replication on another model.
+
+| Skill | Teacher | Both High | Both Low | High only | Low only | All | None |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Unaided | 41 | 7 | 2 | 3 | 0 | 1 | 21 |
+| balance | 8 | 1 | 0 | 1 | 0 | 0 | 2 |
+| order | 8 | 2 | 0 | 2 | 0 | 0 | 3 |
+| grid | 8 | 4 | 2 | 0 | 0 | 1 | 0 |
+| logic | 7 | 0 | 0 | 0 | 0 | 0 | 7 |
+| riddle | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| rule | 2 | 0 | 0 | 0 | 0 | 0 | 1 |
+| evidence | 8 | 1 | 0 | 1 | 0 | 0 | 2 |
+| games | 12 | 0 | 0 | 0 | 0 | 0 | 9 |
 
 ### What replaced the first database call?
 

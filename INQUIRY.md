@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Restoring half the removed weights brought the best of four layouts to 14 of 48 reasoning pairs, up from six. It kept 13 of the 120B teacher’s 41 successes. The full student solved 28 pairs.
+
+The [case comparison](INQUIRY.md#which-decisions-came-back-after-restoring-weights) tracks teacher successes across two file sizes. In games, Half High produced the right order in eleven of twelve trials but followed the required format in only two. We keep the exact score for deployment.
+
 Cutting 17% of the parameters in the first reduced file saved 7.4% of server buffer memory but dropped unaided reasoning from 28 to 6 of 48 pairs. Both students took about 184 seconds to generate their answers. The 120B teacher solved 41 pairs.
 
 [See the costs and lost decisions](INQUIRY.md#what-did-the-smaller-file-save). On a new draw the 3.25B student kept 27 of the 120B teacher's 41 successful unaided pairs. It matched all 24 arithmetic, ordering and grid pairs. The biggest losses were six logic pairs and all eight pairs of word riddles.
@@ -8179,6 +8183,30 @@ Both sizes include the adapter. The reduction saved 17.0% of parameters, 15.4% o
 | Reduced parent | 6 | 35 | 1 | 1 | 0 | 0 |
 
 The reduced parent completed all 112 individual replies but got only 24 correct. None of its 16 riddle replies had the required three-letter form. Only one game had two legal tests. The failures therefore extend beyond the final answer format. This is the parent for the [equal-size changes](INQUIRY.md#did-the-layer-ranking-transfer-to-complete-tasks) and [larger restorations](INQUIRY.md#what-changed-when-we-returned-half-the-removed-groups). Their fresh trials are scored separately.
+
+### Which decisions came back after restoring weights?
+
+**At 1.72 GB, each file kept 13 of the teacher’s 41 unaided successes. They shared only seven.** We compared four exports on the same [fresh questions and interactive games](reports/cognition.md#did-the-allocation-choices-work-on-a-new-draw). High and Low refer to a ranking of layers by their effect on the first tool choice. Depth moves a fixed weight budget between layers. Half returns half of the removed weights. Every reasoning pair requires both answers to be right.
+
+| File | GB | Unaided /48 | Kept from teacher /41 | Gained vs cut | Lost vs cut | Evidence /8 | Two valid probes /12 | Exact games /12 | Correct order /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | — | 41 | 41 | — | — | 8 | 12 | 12 | 12 |
+| Full student | 1.86 | 28 | 27 | — | — | 6 | 12 | 9 | 12 |
+| Reduced parent | 1.57 | 6 | 6 | — | — | 1 | 1 | 0 | 0 |
+| Depth High | 1.57 | 8 | 8 | 4 | 2 | 1 | 6 | 0 | 0 |
+| Depth Low | 1.57 | 3 | 3 | 1 | 4 | 0 | 0 | 0 | 0 |
+| Half High | 1.72 | 14 | 13 | 9 | 1 | 3 | 12 | 2 | 11 |
+| Half Low | 1.72 | 13 | 13 | 8 | 1 | 3 | 11 | 1 | 5 |
+
+Gains and losses compare individual unaided pairs against the reduced parent. In Half High, seven grid pairs, four ordering pairs, two rule pairs and one arithmetic pair passed. One of the 14 was a teacher miss. Half High recovered nine pairs that the full student solved and the cut had lost while giving up one the reduced parent had solved. It missed all logic pairs and word riddles. The teacher and students had 768 tokens per turn. Students reserved the last 27 for closing and answering.
+
+Half Low kept four arithmetic pairs compared with one for Half High. They shared no arithmetic successes. On supplied evidence they each solved three pairs, again with no overlap. At both sizes the Low layout had done better on [multiplication](INQUIRY.md#did-the-layer-ranking-transfer-to-complete-tasks). On this new arithmetic task the smaller files tied at one pair apiece.
+
+[Comparing all four files case by case](reports/cognition.md#did-the-same-teacher-successes-survive-at-both-sizes), only one teacher success survived every layout. Three pairs succeeded in both High layouts and failed in both Low layouts. None showed the reverse pattern. Even a selector that knew the correct answer and could pick any one of these four files for each pair would recover only 20 of 41 teacher successes. The 21 shared misses include all seven teacher logic pairs and all eight teacher riddle pairs. This bound applies to selecting entire pairs from the four existing runs. A new combination of weights could behave differently.
+
+The games separate choosing what to test from reporting what happened. Depth High made both legal probes in six games but gave no correct orders. Half High made both probes in all twelve and gave eleven correct orders. Nine of those contained spaces or commas that broke the required answer format. We have no evidence here that a more forgiving reader would repair the reasoning losses.
+
+Half High used 3,554.65 MiB in server buffers compared with 3,691.20 MiB for the full student. It generated 98,278 tokens in 199.50 seconds against 87,931 in 184.75 seconds. The outputs differ in length and each timing is a single run. The [next experiment](ACTIVATIONS.md#can-the-final-projection-remove-the-measurement-shift-without-a-tag) asks whether a rank-one change to Half High can rescue the tool choice without a hint.
 
 ### Why did the tool choice flip?
 

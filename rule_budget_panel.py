@@ -275,6 +275,56 @@ def riddle_counts(cases, records):
     return [valid, *letters, exact]
 
 
+def overlap(teacher, high, low, half_high, half_low):
+    """Count shared successes using case identities within a single skill."""
+    keep = high | low | half_high | half_low
+    return [
+        len(teacher),
+        len(teacher & high & half_high),
+        len(teacher & low & half_low),
+        len((teacher & high & half_high) - (low | half_low)),
+        len((teacher & low & half_low) - (high | half_high)),
+        len(teacher & high & low & half_high & half_low),
+        len(teacher - keep),
+    ]
+
+
+def transfer(scores):
+    keys = (TEACHER, *t.handoff.FIXED, *t.handoff.HALF)
+    if not set(keys) <= scores.keys():
+        return []
+
+    def cases(key, skill):
+        values = scores[key]
+        if skill == "Unaided":
+            return {v for v in values["All pairs"][1] if v[0] != "evidence"}
+        return values[skill][1]
+
+    rows = []
+    for skill in (
+        "Unaided",
+        "balance",
+        "order",
+        "grid",
+        "logic",
+        "riddle",
+        "rule",
+        "evidence",
+        "games",
+    ):
+        rows.append(row(skill, *overlap(*(cases(k, skill) for k in keys))))
+    return [
+        "### Did the same teacher successes survive at both sizes?",
+        "",
+        "Each count is restricted to cases the teacher solved. Both High requires success in Depth High and Half High on the same case. High only also requires both Low files to fail that case. The Low columns use the reverse comparison. All and None count cases solved by all four or missed by all four. Games use exact scoring. These columns overlap. The files share a student and the same draw, so a recurring difference is a lead for replication on another model.",
+        "",
+        "| Skill | Teacher | Both High | Both Low | High only | Low only | All | None |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     if not marker(TEACHER).is_file():
         return []
@@ -379,6 +429,7 @@ def report():
         "",
         *compare.logic.table(logic),
         *compare.table(rows),
+        *transfer(scores),
     ]
 
 
