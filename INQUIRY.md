@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Two equal-size files made 197 and zero initial tool requests on the same 240 cases. One finished ten searches and one reading. The other finished zero searches and 23 readings. Neither preserved the intact student’s decisions.
+
+[How did the two layer rankings compare?](INQUIRY.md#did-measuring-the-calculation-help-us-choose-layers) · [Could the files use correct work?](INQUIRY.md#what-could-the-students-do-with-a-correct-calculation)
+
 Removing either of two additional blocks erased every completed search. After removing both, the student solved zero reasoning pairs. Repairing the weights recovered two of 56 pairs and no game wins. The four-cut file saves 12.6% on disk.
 
 [Which additional removal stopped search?](INQUIRY.md#which-additional-removal-stopped-search) · [Did protecting the opening also protect reasoning?](INQUIRY.md#did-protecting-the-opening-also-protect-reasoning) · [Can later calculations guide layer removal?](ACTIVATIONS.md#can-the-student-lose-layers-without-losing-the-calculation)
@@ -6950,3 +6954,31 @@ After all four removals, refitting the down projections restored valid first rep
 **The collapse preceded the repair.** With 768 tokens per turn, the uncorrected four-cut file finished 107 of 112 replies, answered nine questions correctly and solved zero pairs. It won zero games. The mixed repair finished all 112, answered 17 correctly, restored two teacher pairs and won zero games. The [two-cut baseline](reports/cognition.md#does-reconsidering-each-cut-protect-complete-decisions) had solved 21 pairs and won six games. The 120B teacher solved 48 pairs and won all twelve.
 
 The four-cut file has 2,807,700,480 stored parameters including padding. During the direct tool panel its server allocated 3,178.74 MiB against 3,689.79 MiB for the unedited model. On the 44 diagnostic prompts median time to first logits fell from 30.50 to 25.84 milliseconds, excluding tokenization and model loading. These savings came with large losses on every capability measured here.
+
+### Did measuring the calculation help us choose layers?
+
+**The primary comparison tied.** We ranked removals using the [change to the student’s next-token distribution](reports/cognition.md#does-measuring-the-calculation-change-which-blocks-survive). Open scores the start of a response. Span also scores the middle of a calculation and its conclusion, or the middle and end of a tool command. Those extra steps came from training examples. We protected the same blocks and held deployment size fixed within each comparison.
+
+Both paths dropped block 6 first. Open next dropped 24, while Span dropped 11. At four and eight removals the paths converged. We verified that each of those two pairs of files was byte identical and produced identical actions. For these ties one copy under the Open name suffices for the longer tests. Each deployment reproduced the corresponding bypass prediction on all 58 check positions with callbacks disabled.
+
+At two removals, Span had a small advantage in combined distribution cost on the selection examples, 0.255 versus 0.266. On the check examples Open was closer at all three positions. Its combined cost was 0.314 versus 0.431 for Span. Lower is closer to the intact student, which itself misses many teacher successes.
+
+| File | Stored parameters | File bytes | Allocated MiB | Initial calls /240 | Searches /192 | Teacher searches kept /47 | Readings /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Intact | 3,244,981,248 | 1,858,489,248 | 3,689.79 | 146 | 29 | 10 | 36 |
+| Open2 | 3,026,340,864 | 1,741,542,976 | 3,434.26 | 197 | 10 | 5 | 1 |
+| Span2 | 3,026,340,864 | 1,741,542,976 | 3,434.26 | 0 | 0 | 0 | 23 |
+| Both four-cut files | 2,807,700,480 | 1,624,596,672 | 3,178.74 | 0 | 0 | 0 | 17 |
+| Both eight-cut files | 2,370,419,712 | 1,392,326,112 | 2,669.23 | 0 | 0 | 0 | 0 |
+
+**Where the 197 calls went.** Open2 began 115 times with a database request and 82 times with a web request. It made unnecessary calls on 37 of 48 supplied readings. Only 63 searches began with the required tool and argument. Of these, 16 failed to make a necessary second request correctly, 21 made an extra request, one failed to finish a valid reply, four cited incorrect evidence and eleven gave the wrong verdict. Ten completed the [entire search](reports/cognition.md#which-successes-changed-with-each-additional-cut-or-repair). Open2 gained two teacher searches and lost seven relative to the intact student.
+
+The eight-cut file saved 25.1% on disk. Median prefill fell from 32.53 milliseconds to about 23 on these prefixes. It produced 201 invalid and 39 unfinished first replies. The speedup has little practical value at that level of damage. The [next test](ACTIVATIONS.md#why-did-two-equally-small-files-differ-by-197-requests) isolates all combinations of blocks 6, 11 and 24.
+
+### What could the students do with a correct calculation?
+
+We used [50 training pairs from separate families](reports/cognition.md#can-the-smaller-files-use-a-supplied-calculation) and supplied a correct calculation, the same values reassigned to different labels, or no work. We counted a pair only if the correct distinguishing token ranked first in the vocabulary for both answers. This probes a particular answer format. It allows no claim of unaided success.
+
+On 25 riddle pairs, Span2 kept all four intact successes with correct work and added one. Open2 kept one, lost three and gained two. All three scored zero pairs with rotated or missing work. Both four-cut files scored zero pairs even with correct work, although the correct token beat the opposite answer on 33 of 50 individual questions. Neither answer won against the whole vocabulary on any question.
+
+On the 25 logic pairs, even the intact model scored zero. With the correct calculations it favored the correct token over the opposite answer on 26 of 50 questions but on both sides of only one pair. This format has too little baseline performance to measure further losses in logic. The separate unaided tests remain necessary.

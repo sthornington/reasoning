@@ -152,3 +152,98 @@ class SpanTests(TestCase):
         self.assertEqual(files.stats(scan, obs)["open2"][0], 57)
         obs["intact"]["measurements"][2] = [7, 0.0]
         self.assertRaises(ValueError, files.stats, scan, obs)
+
+    def test_histories(self):
+        import rule_span_read as r
+
+        groups = [
+            [([1, 3, 34], work + [35, 20, a, 2]) for a in (11, 12)]
+            for work in ([4, 5, 6, 7], [7, 6, 5, 4], [])
+        ]
+        got = list(r.targets(groups))
+        self.assertEqual(got[0], [11, 12, [1, 3, 34, 4, 5, 6, 7, 35, 20]])
+        self.assertEqual(got[-1], [12, 11, [1, 3, 34, 35, 20]])
+        self.assertRaises(
+            ValueError, list, r.targets([groups[0], groups[0], groups[2]])
+        )
+        groups[1][0][1][0] = 900
+        self.assertRaises(ValueError, list, r.targets(groups))
+
+    def test_readout(self):
+        import rule_span_read as r
+
+        scores = [[1, 0, 3.0], [0, 1, -2.0], [0, 0, 0.0]] * 100
+        r.validate(dict.fromkeys(r.ARMS, scores))
+        scores[3] = [0, 0, 1.0]
+        (correct, rotated, empty), delta = r.outcome(scores, "logic")
+        self.assertEqual(correct, set(range(1, 25)))
+        self.assertEqual(rotated | empty, set())
+        self.assertAlmostEqual(delta, 4.96)
+        self.assertEqual(r.outcome(scores, "riddle")[0][0], set(range(25)))
+        self.assertEqual(r.ranks(scores, "logic"), (50, 25, 49, 0))
+        self.assertIn(r.files.TEST, r.job().requires)
+        self.assertIn(r.job(True).marker, r.job().requires)
+        scores[0] = [1, 0, -1.0]
+        self.assertRaises(ValueError, r.validate, dict.fromkeys(r.ARMS, scores))
+
+    def test_evaluation_aliases(self):
+        import identical_trials as same
+        import rule_joint_year as y
+        from campaign import Work
+
+        a, b = "open4", "span4"
+        first = [y.trial.job(a, "fresh"), y.job(a)]
+        second = [y.trial.job(b, "fresh"), y.job(b)]
+        mapping = {
+            other.key: main.key for main, other in zip(first, second, strict=True)
+        }
+        self.assertEqual(same.filter_pair(first + second, mapping), first)
+        self.assertEqual(same.filter_pair(second, mapping), second)
+        consumed = (
+            first
+            + second
+            + [Work("more", s.ROOT / "other", ("read",), (second[1].marker,))]
+        )
+        self.assertEqual(same.filter_pair(consumed, mapping), consumed)
+
+    def test_three_block_comparisons(self):
+        import rule_joint_year as y
+
+        c = y.trial.cube
+        for block in c.BLOCKS:
+            edges = c.edges(block)
+            self.assertEqual(len(edges), 4)
+            self.assertEqual({k for pair in edges for k in pair}, set(c.CELLS))
+            for a, b in edges:
+                self.assertEqual(set(c.CELLS[a]) | {block}, set(c.CELLS[b]))
+        self.assertEqual(
+            len(c.transitions("test", {key: set() for key in c.CELLS})), 12
+        )
+        self.assertRaises(ValueError, c.edges, 10)
+        self.assertEqual(set(c.CELLS), {k for group in c.SETS for k in group})
+        for k in c.ARMS:
+            self.assertIn(c.TEST, y.trial.job(k, "direct").requires)
+            self.assertIn(y.trial.marker(k, "direct"), y.job(k).requires)
+            self.assertIn(c.TEST, y.trial.job(k, "fresh").requires)
+        inventory = {
+            k: {"sha256": k, "bytes": 400 - n, "parameters": s.fit.expected(n)}
+            for k, n in c.ARMS.items()
+        }
+        c.validate(inventory)
+        inventory["omit11"]["bytes"] += 1
+        self.assertRaises(ValueError, c.validate, inventory)
+
+    def test_request_identities(self):
+        import rule_span_cross as c
+
+        def sample(a):
+            return {
+                "rows": [{"uid": i, "actions": [[v, "", 3]]} for i, v in enumerate(a)]
+            }
+
+        data = {"a": sample(["facts", "answer"]), "b": sample(["web", "invalid"])}
+        self.assertEqual(c.actions(data, ("a", "b")), {("a", 0), ("b", 0)})
+        self.assertEqual(
+            c.transitions("test", {"repeat": {1, 3}, "omit11": {2, 3, 4}}),
+            ["| test | 11 | repeat | omit11 | 2 | 3 | 2 | 1 | 1 |"],
+        )

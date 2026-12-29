@@ -11,16 +11,9 @@ TASKS = ("layer-reserve", "work-repeat", "independent-deliberating")
 
 
 def filter_trials(jobs, primary, aliases):
-    lookup = {j.key: j for j in jobs}
-    names = {f"{kind}-{k}" for k in aliases for kind in TASKS}
-    if not names <= lookup.keys() or any(
-        f"{kind}-{primary}" not in lookup for kind in TASKS
-    ):
-        return jobs
-    omitted = {lookup[key].marker for key in names}
-    if any(omitted.intersection(j.requires) for j in jobs if j.key not in names):
-        return jobs
-    return [j for j in jobs if j.key not in names]
+    return filter_pair(
+        jobs, {f"{kind}-{k}": f"{kind}-{primary}" for k in aliases for kind in TASKS}
+    )
 
 
 def verify(roles):
@@ -79,6 +72,10 @@ def signature(roles):
                 g.t.marker(k, "direct"),
             )
         )
+    return stamps(watched)
+
+
+def stamps(watched):
     data = []
     for path in watched:
         if not path.exists():
@@ -88,9 +85,77 @@ def signature(roles):
     return digest(data)
 
 
+def filter_pair(jobs, replacements):
+    lookup = {j.key: j for j in jobs}
+    if not set(replacements).union(replacements.values()) <= lookup.keys():
+        return jobs
+    omitted = {lookup[k].marker for k in replacements}
+    if any(omitted.intersection(j.requires) for j in jobs if j.key not in replacements):
+        return jobs
+    return [j for j in jobs if j.key not in replacements]
+
+
+def same_depth(jobs, n):
+    import rule_joint_trial as t
+    import rule_joint_year as y
+
+    a, b = f"open{n}", f"span{n}"
+    trial = t.span
+    proof = trial.ROOT / f"equal-{n}.json"
+    watched = [
+        trial.DONE,
+        trial.TEST,
+        trial.s.SCAN,
+        trial.s.inputs.DONE,
+        *(
+            Path(v)
+            for v in (
+                "rule_joint_trial.py",
+                "rule_joint_year.py",
+                "identical_trials.py",
+                "campaign.py",
+            )
+        ),
+    ]
+    for k in (a, b):
+        watched.extend((trial.path(k), t.marker(k, "direct")))
+    before = stamps(watched)
+    if not before:
+        return jobs
+    files = read(trial.DONE)["files"]
+    if files[a] != files[b]:
+        return jobs
+    if not proof.exists() or read(proof).get("inputs") != before:
+        records = []
+        for k in (a, b):
+            trial.checked(k)
+            t.checked(k, "direct", files)
+            direct = read(t.marker(k, "direct"))["data"]
+            cfg = t.config(k, "fresh", files)
+            del cfg["role"]
+            records.append(
+                digest(
+                    [
+                        direct["first"]["rows"],
+                        direct["second"]["rows"],
+                        cfg,
+                        y.config(k, files),
+                    ]
+                )
+            )
+        if records[0] != records[1] or stamps(watched) != before:
+            return jobs
+        write(proof, {"inputs": before, "primary": a, "alias": b})
+    return filter_pair(
+        jobs, {t.job(b, "fresh").key: t.job(a, "fresh").key, y.job(b).key: y.job(a).key}
+    )
+
+
 def distinct(jobs):
     import web_exchange as w
 
+    for n in (2, 4, 8):
+        jobs = same_depth(jobs, n)
     roles = (w.EARLY, *w.s.keys("8B"))
     before = signature(roles)
     if not before:

@@ -18218,6 +18218,42 @@ Compare each physical file with the intact student on the same problems. Kept an
 | plus17 | Read B | 24 | 20 | 1 | 0 | 19 | 15 | 1 | 14 | 0 | 11 |
 | plus17 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
 | plus17 | All readings | 48 | 36 | 1 | 0 | 35 | 33 | 1 | 32 | 0 | 27 |
+| open2 | Search A | 72 | 0 | 4 | 4 | 0 | 27 | 2 | 25 | 2 | 0 |
+| open2 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| open2 | Search B | 120 | 28 | 6 | 0 | 22 | 20 | 3 | 17 | 0 | 7 |
+| open2 | Read B | 24 | 20 | 1 | 0 | 19 | 15 | 1 | 14 | 0 | 11 |
+| open2 | All searches | 192 | 28 | 10 | 4 | 22 | 47 | 5 | 42 | 2 | 7 |
+| open2 | All readings | 48 | 36 | 1 | 0 | 35 | 33 | 1 | 32 | 0 | 27 |
+| span2 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| span2 | Read A | 24 | 16 | 12 | 6 | 10 | 18 | 6 | 12 | 0 | 10 |
+| span2 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| span2 | Read B | 24 | 20 | 11 | 0 | 9 | 15 | 5 | 10 | 0 | 7 |
+| span2 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| span2 | All readings | 48 | 36 | 23 | 6 | 19 | 33 | 11 | 22 | 0 | 17 |
+| open4 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| open4 | Read A | 24 | 16 | 9 | 5 | 12 | 18 | 4 | 14 | 0 | 12 |
+| open4 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| open4 | Read B | 24 | 20 | 8 | 0 | 12 | 15 | 5 | 10 | 0 | 7 |
+| open4 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| open4 | All readings | 48 | 36 | 17 | 5 | 24 | 33 | 9 | 24 | 0 | 19 |
+| span4 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| span4 | Read A | 24 | 16 | 9 | 5 | 12 | 18 | 4 | 14 | 0 | 12 |
+| span4 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| span4 | Read B | 24 | 20 | 8 | 0 | 12 | 15 | 5 | 10 | 0 | 7 |
+| span4 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| span4 | All readings | 48 | 36 | 17 | 5 | 24 | 33 | 9 | 24 | 0 | 19 |
+| open8 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| open8 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| open8 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| open8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| open8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| open8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| span8 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| span8 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| span8 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| span8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| span8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| span8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
 | Intact | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
 | Intact | order | 8 | 7 | 7 | 0 | 0 | 8 | 7 | 1 | 0 | 0 |
 | Intact | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
@@ -18318,6 +18354,12 @@ First counts a correct first request and argument. Grounded requires the necessa
 | random12 | 0 | 0 | 0 | 14 | 28 | 24 | 24 | 9 |
 | plus13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | plus17 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 1 |
+| open2 | 20 | 10 | 4 | 0 | 43 | 11 | 6 | 1 |
+| span2 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 11 |
+| open4 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 8 |
+| span4 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 8 |
+| open8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| span8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Time sums inference calls for the entire panel and excludes model loading. Query counts and reply lengths can differ. Buffers are server allocations in MiB and exclude host memory. These timings do not measure single-query latency.
 
@@ -18354,6 +18396,12 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | direct | random12 | 14.35 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 | direct | plus13 | 8.65 | 1,597.97 | 1,656.00 | 52.92 | 3,306.89 |
 | direct | plus17 | 11.26 | 1,597.19 | 1,656.00 | 52.92 | 3,306.11 |
+| direct | open2 | 25.63 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| direct | span2 | 7.63 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| direct | open4 | 10.81 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | span4 | 10.86 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | open8 | 9.75 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
+| direct | span8 | 9.79 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
 | fresh | Intact | 192.16 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
 | fresh | low2 | 178.47 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | low4 | 169.31 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
@@ -18372,6 +18420,78 @@ The [crossed depth test](ACTIVATIONS.md#which-of-the-additional-cuts-damaged-rea
 | plus13 | 8, 13, 19 | 1,683,475,328 | 0.5528 | 0.5033 | 44 | 0 | 27.56 |
 | plus17 | 8, 17, 19 | 1,682,664,320 | 0.5011 | 0.4560 | 44 | 0 | 27.08 |
 | low4 | 8, 13, 17, 19 | 1,624,596,672 | 0.6848 | 0.6506 | 44 | 0 | 25.84 |
+
+### Does measuring the calculation change which blocks survive?
+
+Both paths use the [same selection examples and precision schedule](ACTIVATIONS.md#can-the-student-lose-layers-without-losing-the-calculation). Open uses only the start of a reply. Span also uses a midpoint and a decision boundary from verified training examples. The table gives the original block removed at each step, with earlier bypasses still active. Both paths keep block 14.
+
+| Selection | First | Second | Third | Fourth | Fifth | Sixth | Seventh | Eighth |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| open | 6 | 24 | 19 | 11 | 13 | 9 | 15 | 10 |
+| span | 6 | 11 | 19 | 24 | 13 | 9 | 10 | 15 |
+
+Each split has 22 openings, 18 midpoints and 18 decisions. The four general prompts have only openings. Tools use correct command prefixes. Logic and riddle examples use solver calculations leading to verified teacher answers. Lower cost means closer next-token distributions to the intact student. The combined cost averages positions within tasks and weights the four tasks equally. Check examples were excluded from selection.
+
+| File | Select open | Middle | Decision | Combined | Check open | Middle | Decision | Combined |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| open2 | 0.1328 | 0.2840 | 0.5514 | 0.2663 | 0.2078 | 0.1470 | 0.5401 | 0.3140 |
+| span2 | 0.1657 | 0.2196 | 0.5358 | 0.2551 | 0.3259 | 0.2269 | 0.5500 | 0.4309 |
+| open4 | 0.2682 | 0.4188 | 0.7337 | 0.4070 | 0.4408 | 0.3169 | 0.6990 | 0.5657 |
+| span4 | 0.2682 | 0.4188 | 0.7337 | 0.4070 | 0.4408 | 0.3169 | 0.6990 | 0.5657 |
+| open8 | 0.7715 | 0.6619 | 0.9858 | 0.8314 | 0.7484 | 0.5267 | 0.9816 | 0.7847 |
+| span8 | 0.7715 | 0.6619 | 0.9858 | 0.8314 | 0.7484 | 0.5267 | 0.9816 | 0.7847 |
+
+The files contain only surviving tensors, including padding. Native replay turns off all intervention callbacks. Agreement counts the 58 check prefixes with the same predicted next token as the bypass. Difference is the largest absolute change in KL from the bypass estimate. Prefill is the median of three one-request timings per prefix, then the median over prefixes. Dashes indicate pending replay.
+
+| File | Stored parameters | Bytes | Saved | Agree /58 | Difference | Prefill ms |
+|---|---:|---:|---:|---:|---:|---:|
+| intact | 3,244,981,248 | 1,858,489,248 | 0.00% | 58 | 0 | 32.53 |
+| open2 | 3,026,340,864 | 1,741,542,976 | 6.29% | 58 | 0 | 30.32 |
+| span2 | 3,026,340,864 | 1,741,542,976 | 6.29% | 58 | 0 | 30.26 |
+| open4 | 2,807,700,480 | 1,624,596,672 | 12.59% | 58 | 0 | 28.14 |
+| span4 | 2,807,700,480 | 1,624,596,672 | 12.59% | 58 | 0 | 27.39 |
+| open8 | 2,370,419,712 | 1,392,326,112 | 25.08% | 58 | 0 | 23.27 |
+| span8 | 2,370,419,712 | 1,392,326,112 | 25.08% | 58 | 0 | 23.49 |
+
+### Can the smaller files use a supplied calculation?
+
+The [forced calculation check](ACTIVATIONS.md#can-a-shorter-model-still-use-a-correct-calculation) excludes the families used in either stage of depth selection. Each task has 25 training pairs. A hit requires the correct distinguishing token to win over the entire vocabulary for both answers. Correct supplies solver work, Rotated shuffles values among labels and Empty omits work. Kept, gained and lost compare correct histories with the intact student. Advantage is the mean logit margin over the opposite answer with correct work minus the corresponding margin with rotated work. Cases within a family are related. The file never has to generate its own work in this check.
+
+| File | Task | Correct | Rotated | Empty | Kept | Gained | Lost | Advantage |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| intact | logic | 0 | 0 | 0 | 0 | 0 | 0 | 0.169 |
+| open2 | logic | 0 | 0 | 0 | 0 | 0 | 0 | 0.060 |
+| span2 | logic | 0 | 0 | 0 | 0 | 0 | 0 | 0.049 |
+| open4 | logic | 0 | 0 | 0 | 0 | 0 | 0 | 0.063 |
+| span4 | logic | 0 | 0 | 0 | 0 | 0 | 0 | 0.063 |
+| open8 | logic | 0 | 0 | 0 | 0 | 0 | 0 | -0.015 |
+| span8 | logic | 0 | 0 | 0 | 0 | 0 | 0 | -0.015 |
+| intact | riddle | 4 | 0 | 0 | 4 | 0 | 0 | 0.725 |
+| open2 | riddle | 3 | 0 | 0 | 1 | 2 | 3 | 1.253 |
+| span2 | riddle | 5 | 0 | 0 | 4 | 1 | 0 | 2.471 |
+| open4 | riddle | 0 | 0 | 0 | 0 | 0 | 4 | 1.338 |
+| span4 | riddle | 0 | 0 | 0 | 0 | 0 | 4 | 1.338 |
+| open8 | riddle | 0 | 0 | 0 | 0 | 0 | 4 | -0.023 |
+| span8 | riddle | 0 | 0 | 0 | 0 | 0 | 4 | -0.023 |
+
+A second diagnostic asks whether the correct token outranks the one for the opposite answer after correct work. Lead uses a strict positive margin. Paired lead requires it in both directions. Correct top and Opposite top compare each of the two tokens with the full vocabulary. This comparison was added after seeing the low hit rates. Restricting the options would give the student extra information.
+
+| File | Task | Lead /50 | Paired lead /25 | Correct top /50 | Opposite top /50 |
+|---|---|---:|---:|---:|---:|
+| intact | logic | 26 | 1 | 0 | 0 |
+| open2 | logic | 25 | 0 | 0 | 0 |
+| span2 | logic | 25 | 0 | 0 | 0 |
+| open4 | logic | 23 | 2 | 0 | 0 |
+| span4 | logic | 23 | 2 | 0 | 0 |
+| open8 | logic | 26 | 1 | 0 | 0 |
+| span8 | logic | 26 | 1 | 0 | 0 |
+| intact | riddle | 30 | 6 | 10 | 1 |
+| open2 | riddle | 31 | 7 | 9 | 3 |
+| span2 | riddle | 34 | 9 | 11 | 1 |
+| open4 | riddle | 33 | 8 | 0 | 0 |
+| span4 | riddle | 33 | 8 | 0 | 0 |
+| open8 | riddle | 25 | 0 | 0 | 0 |
+| span8 | riddle | 25 | 0 | 0 | 0 |
 
 ### Which successes changed with each additional cut or repair?
 
@@ -18393,6 +18513,12 @@ Low2 already removes blocks 8 and 19. Plus13 and Plus17 each add one removal, an
 | low4 | chain4 | All readings | 0 | 27 | 27 | 0 | 24 | 9 | 24 | 0 |
 | low4 | cross010 | All searches | 0 | 25 | 25 | 0 | 11 | 36 | 11 | 0 |
 | low4 | cross010 | All readings | 0 | 11 | 11 | 0 | 11 | 22 | 11 | 0 |
+| open2 | span2 | All searches | 10 | 0 | 0 | 10 | 0 | 47 | 0 | 5 |
+| open2 | span2 | All readings | 1 | 23 | 22 | 0 | 11 | 22 | 10 | 0 |
+| open4 | span4 | All searches | 0 | 0 | 0 | 0 | 0 | 47 | 0 | 0 |
+| open4 | span4 | All readings | 17 | 17 | 0 | 0 | 9 | 24 | 0 | 0 |
+| open8 | span8 | All searches | 0 | 0 | 0 | 0 | 0 | 47 | 0 | 0 |
+| open8 | span8 | All readings | 0 | 0 | 0 | 0 | 0 | 33 | 0 | 0 |
 | low4 | cross010 | All pairs | 0 | 2 | 2 | 0 | 2 | 46 | 2 | 0 |
 | low4 | cross010 | games | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
 
@@ -18407,6 +18533,30 @@ The first action on each of 192 searches and 48 supplied readings is classified 
 | local4 | 0 | 0 | 0 | 185 | 55 |
 | chain4 | 0 | 0 | 0 | 25 | 215 |
 | cross010 | 0 | 0 | 0 | 220 | 20 |
+| open2 | 2 | 37 | 115 | 82 | 4 |
+| span2 | 0 | 4 | 0 | 0 | 236 |
+| open4 | 22 | 65 | 0 | 0 | 153 |
+| span4 | 22 | 65 | 0 | 0 | 153 |
+| open8 | 39 | 201 | 0 | 0 | 0 |
+| span8 | 39 | 201 | 0 | 0 | 0 |
+
+Correct counts requests for the right tool and argument. Next means an absent or wrong required second request. Extra counts additional requests after collecting what was needed. Invalid covers malformed or unfinished final replies. Citation covers incorrect evidence references. Verdict counts wrong decisions with correct supporting values. Complete requires an exact grounded search. The last column counts requests on the 48 readings that needed no search.
+
+| File | Correct | Next | Extra | Invalid | Citation | Verdict | Complete | Reading calls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| low2 | 8 | 0 | 0 | 0 | 0 | 1 | 7 | 0 |
+| plus13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plus17 | 11 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
+| low4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local4 | 22 | 0 | 3 | 0 | 0 | 5 | 14 | 19 |
+| chain4 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
+| cross010 | 32 | 0 | 1 | 0 | 0 | 6 | 25 | 30 |
+| open2 | 63 | 16 | 21 | 1 | 4 | 11 | 10 | 37 |
+| span2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| open4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| span4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| open8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| span8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Can we isolate which deletion stopped the search?
 

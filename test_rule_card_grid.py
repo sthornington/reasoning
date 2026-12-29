@@ -180,6 +180,10 @@ class GridTests(TestCase):
         self.assertEqual(
             r.classify({**q, "need": "catalog"}, [ask, web, end], cat), "extra"
         )
+        self.assertEqual(
+            r.classify({**q, "need": "web"}, [web, end], cat, "web"), "web"
+        )
+        self.assertRaises(ValueError, r.classify, {**q, "need": "web"}, [web, end], cat)
         self.assertRaises(ValueError, r.classify, q, [web, end], cat)
         found = {("x", "wrong", True)}
         hits = {"correct": found, "database": found}

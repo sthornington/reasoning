@@ -405,6 +405,7 @@ def order_followups(early_layouts, trimmed):
     import rule_sites
     import rule_sixth
     import rule_span
+    import rule_span_read
     import rule_split
     import rule_stage
     import rule_stream
@@ -1948,17 +1949,30 @@ def order_followups(early_layouts, trimmed):
                                                                     yield rule_span.scan_job()
                                                                     yield rule_joint_trial.span.job()
                                                                     yield rule_joint_trial.span.job(test=True)
+                                                                    yield rule_span_read.job(make=True)
                                                                     for span_layout in rule_span.ARMS:
                                                                         yield rule_joint_trial.job(span_layout,"direct")
+                                                                    yield rule_span_read.job()
                                                                     for option in rule_joint_trial.factor.ARMS:
                                                                         yield rule_joint_trial.job(option,"fresh")
                                                                     for option in rule_joint_trial.factor.ARMS:
                                                                         yield rule_joint_year.job(option)
-                                                                    for span_depth in (4,2,8):
+                                                                    yield rule_joint_trial.cube.job()
+                                                                    yield rule_joint_trial.cube.job(test=True)
+                                                                    for combination in rule_joint_trial.cube.ARMS:
+                                                                        yield rule_joint_trial.job(combination,"direct")
+                                                                    for span_method in rule_span.METHODS:
+                                                                        yield rule_joint_year.job(span_method+"2")
+                                                                    for combination in rule_joint_trial.cube.ARMS:
+                                                                        yield rule_joint_year.job(combination)
+                                                                    for span_depth in (2,4,8):
                                                                         for span_method in rule_span.METHODS:
                                                                             yield rule_joint_trial.job(span_method+str(span_depth),"fresh")
-                                                                        for span_method in rule_span.METHODS:
-                                                                            yield rule_joint_year.job(span_method+str(span_depth))
+                                                                        if span_depth != 2:
+                                                                            for span_method in rule_span.METHODS:
+                                                                                yield rule_joint_year.job(span_method+str(span_depth))
+                                                                    for combination in rule_joint_trial.cube.ARMS:
+                                                                        yield rule_joint_trial.job(combination,"fresh")
                                                                     for evidence_panel in rule_card_live.PANELS:
                                                                         for edit_key in rule_card_live.FOLLOW:
                                                                             yield rule_card_live.job(edit_key,evidence_panel)

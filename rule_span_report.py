@@ -1,5 +1,6 @@
 """Count changes to the same teacher successes across depth choices and interventions."""
 
+from collections import Counter
 from statistics import mean
 
 import rule_joint_trial as t
@@ -80,6 +81,33 @@ def selection():
     return lines
 
 
+def errors(data, scores):
+    import rule_card_live_report as action
+
+    e = action.live.c.g.e
+    cat = read(action.live.c.g.h.x.h.SNAPSHOT)
+    counts = Counter()
+    for part, questions in action.panels("direct").items():
+        for q, rec in zip(questions, data[part]["rows"], strict=True):
+            if q["uid"] != rec["uid"]:
+                raise ValueError("Unmatched choice")
+            calls = rec["actions"]
+            first, arg = calls[0][:2]
+            need = e.NEEDS[q["need"]]
+            if not need:
+                counts["reading"] += first in ("facts", "web")
+            elif first == need[0] and arg == e.keys(q)[first]:
+                counts[action.classify(q, calls, cat, first)] += 1
+    total = counts["database"] + counts["web"]
+    choices = sum(counts.values()) - counts["reading"]
+    a, b = scores["first"], scores["second"]
+    if total != len(a["tools"]) + len(b["minimal"]) or choices != a["first"] + len(
+        b["first"]
+    ):
+        raise ValueError("Unmatched calls")
+    return choices, *(counts[k] for k in action.ERRORS), total, counts["reading"]
+
+
 def comparisons(files):
     import rule_joint_report as report
 
@@ -94,6 +122,7 @@ def comparisons(files):
         *(("open" + str(n), "span" + str(n)) for n in span.DEPTHS),
     ]
     actions = []
+    stages = []
     rows = []
     for task, labels in (
         ("direct", ("All searches", "All readings")),
@@ -110,6 +139,9 @@ def comparisons(files):
             arms[name] = report.categories(task, scores)
             if task == "direct":
                 actions.append(report.opening(name, read(t.marker(name, task))["data"]))
+                stages.append(
+                    row(name, *errors(read(t.marker(name, task))["data"], scores))
+                )
         for a, b in edges:
             if a not in arms or b not in arms:
                 continue
@@ -146,5 +178,11 @@ def comparisons(files):
         "| File | At limit | Invalid | Database | Web | Direct answer |",
         "|---|---:|---:|---:|---:|---:|",
         *actions,
+        "",
+        "Correct counts requests for the right tool and argument. Next means an absent or wrong required second request. Extra counts additional requests after collecting what was needed. Invalid covers malformed or unfinished final replies. Citation covers incorrect evidence references. Verdict counts wrong decisions with correct supporting values. Complete requires an exact grounded search. The last column counts requests on the 48 readings that needed no search.",
+        "",
+        "| File | Correct | Next | Extra | Invalid | Citation | Verdict | Complete | Reading calls |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *stages,
         "",
     ]

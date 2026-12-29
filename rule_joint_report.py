@@ -13,6 +13,7 @@ import rule_card_shift
 import rule_joint_replay as replay
 import rule_joint_trial as trial
 import rule_joint_year as year
+import rule_span_read
 import rule_span_report
 from followups import row
 
@@ -286,9 +287,13 @@ def report():
             files.update(trial.factor.checked())
         if trial.span.DONE.exists():
             files.update(trial.span.checked())
+        if trial.cube.DONE.exists():
+            files.update(trial.cube.checked())
         lines.extend(behavior(files))
         lines.extend(trial.factor.report())
         lines.extend(rule_span_report.selection())
+        lines.extend(rule_span_read.report())
+        lines.extend(trial.cube.report(files))
         if trial.factor.TEST.exists():
             lines.extend(rule_span_report.comparisons(files))
         lines.extend(isolated(files))

@@ -64,12 +64,12 @@ def counts(questions, actions, wins):
 ERRORS = ("next", "extra", "invalid_end", "citation", "verdict")
 
 
-def classify(q, actions, cat):
+def classify(q, actions, cat, initial="facts"):
     e = live.c.g.e
     required = [(a, e.keys(q)[a]) for a in e.NEEDS[q["need"]]]
     parsed = [tuple(a[:2]) for a in actions]
-    if not required or required[0][0] != "facts" or parsed[0] != required[0]:
-        raise ValueError("Expected a correct database opening")
+    if not required or required[0][0] != initial or parsed[0] != required[0]:
+        raise ValueError("Expected a correct initial request")
     if parsed[: len(required)] != required:
         return "next"
     if len(parsed) > len(required) + 1 or parsed[-1][0] in ("web", "facts"):
@@ -79,7 +79,9 @@ def classify(q, actions, cat):
     verdict, card, number = parsed[-1][1].split()
     if card != q["card"] or float(number) != cat[q["month"]]["magnitude"]:
         return "citation"
-    return "database" if verdict == e.target(q, cat) else "verdict"
+    if verdict != e.target(q, cat):
+        return "verdict"
+    return "database" if initial == "facts" else "web"
 
 
 def failures(qs, rows, cat, hits):

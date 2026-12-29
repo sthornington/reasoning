@@ -25,6 +25,7 @@ ARMS = (
     *trial.bands.ARMS,
     *trial.factor.ARMS,
     *trial.span.ARMS,
+    *trial.cube.ARMS,
 )
 
 
