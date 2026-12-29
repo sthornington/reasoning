@@ -16843,6 +16843,34 @@ Predicted counts pairs restored by substituting the earlier gate on the fifth pa
 | reverse | 6 | 3 | 3 | 7 | 0 | 3 | 4 | 55 | 2 | 3 |
 | flip | 2 | 1 | 5 | 7 | 1 | 0 | 2 | 57 | 1 | 4 |
 
+### Did the edit change the work or the reply?
+
+The [weight exchange](ACTIVATIONS.md#does-the-static-edit-change-the-work-or-the-answer) uses the two files’ actual gate rows. Each block of four conditions shares one work cache. First and Rest select the weights for the initial answer token and subsequent tokens. Unchanged runs match the static work records, classifications and answer lengths. Reverting the rows restored the original answer tokens exactly. Hybrid schedules are diagnostics.
+
+| Work | First | Rest | Pairs | Gained | Lost | Predicted | Shared gains | Other gains | Teacher kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| project | project | project | 6 | 0 | 0 | 7 | 0 | 0 | 5 | 54 | 0 | 0 |
+| project | matched | matched | 8 | 3 | 1 | 7 | 3 | 0 | 8 | 51 | 3 | 0 |
+| project | matched | project | 8 | 3 | 1 | 7 | 3 | 0 | 8 | 51 | 3 | 0 |
+| project | project | matched | 6 | 0 | 0 | 7 | 0 | 0 | 5 | 54 | 0 | 0 |
+| matched | matched | matched | 8 | 5 | 3 | 7 | 3 | 2 | 7 | 52 | 4 | 2 |
+| matched | project | project | 3 | 2 | 5 | 7 | 2 | 0 | 3 | 56 | 2 | 4 |
+| matched | project | matched | 3 | 2 | 5 | 7 | 2 | 0 | 3 | 56 | 2 | 4 |
+| matched | matched | project | 8 | 5 | 3 | 7 | 3 | 2 | 7 | 52 | 4 | 2 |
+
+Answer gains and losses compare individual questions with Project. Later changes counts classifications that changed compared with leaving the work weights active after the first answer token. The last four columns follow exactly the five pairs gained and three lost under the full static edit. A schedule may also affect other pairs.
+
+| Work | First | Rest | Answers /144 | Gained | Lost | Later changes | Five gains kept | Gains missing | Three losses recovered | Still lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| project | project | project | 43 | 0 | 0 | 0 | 0 | 5 | 3 | 0 |
+| project | matched | matched | 42 | 5 | 6 | 0 | 3 | 2 | 2 | 1 |
+| project | matched | project | 42 | 5 | 6 | 0 | 3 | 2 | 2 | 1 |
+| project | project | matched | 43 | 0 | 0 | 0 | 0 | 5 | 3 | 0 |
+| matched | matched | matched | 49 | 16 | 10 | 0 | 5 | 0 | 0 | 3 |
+| matched | project | project | 44 | 12 | 11 | 0 | 2 | 3 | 0 | 3 |
+| matched | project | matched | 44 | 12 | 11 | 0 | 2 | 3 | 0 | 3 |
+| matched | matched | project | 49 | 16 | 10 | 0 | 5 | 0 | 0 | 3 |
+
 ### Which stage of generation changed the decision?
 
 The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) uses the two 2.69B weight files. Each writer generates work once. For each instruction pair both writers and both prompts share the shortest available length. Full counts pairs where every sequence reached 741 tokens. Original and New count correct pairs on the two live runs. Replay gives the same file its own matched work with a fixed answer boundary. Changed counts pairs solved on only one side of each comparison.

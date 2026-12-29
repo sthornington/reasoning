@@ -101,3 +101,9 @@ class TimeGateTests(unittest.TestCase):
             overlap({1, 2}, {2, 3, 4}, {2, 4, 5}, {1, 3, 4}),
             [3, 2, 1, 2, 1, 1, 1, 2, 1, 1],
         )
+
+    def test_same_totals_can_hide_replaced_successes(self):
+        from rule_time_exchange_report import attribution
+
+        self.assertEqual(attribution({1, 2, 3}, {1, 4, 5}, {2, 4, 6}), [1, 1, 1, 1])
+        self.assertEqual(attribution({1, 2, 3}, {1, 4, 5}, {1, 2, 3}), [0, 2, 2, 0])

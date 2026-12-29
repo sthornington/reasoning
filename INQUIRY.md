@@ -2,7 +2,7 @@
 
 A fixed edit to 24 gate rows raised the 2.39B model from six to eight complete logic pairs out of 72. It gained five and lost three. The 120B teacher solved 59. The edited file kept seven of those successes.
 
-[Did the static gate recover the same answers?](INQUIRY.md#did-the-static-gate-recover-the-same-answers)
+[Did the static gate recover the same answers?](INQUIRY.md#did-the-static-gate-recover-the-same-answers) · [When do the lost answers disappear?](INQUIRY.md#when-do-the-lost-answers-disappear)
 
 The 2.39B student distinguished the two rules internally on all 144 logic pairs after working, yet solved only 14 pairs. Restoring 24 earlier gate activations raised that to 23. The 120B teacher solved 128. The restoration requires a second pass.
 
@@ -6188,3 +6188,20 @@ The second control fit the opposite rule on the same clues. That required a larg
 | Opposite rule | 34 | 2 | 2 | 1 | 4 | 1 |
 
 The strongest evidence concerns the direction of the rule signal. Matched retained more teacher successes than either control, while missing 52. Restoring the earlier signal still leaves most of the reasoning gap.
+
+### When do the lost answers disappear?
+
+**Editing the weights only for the first answer token preserved two teacher successes that the full edit lost.** We generated the work once with Project, then exchanged the actual 24 rows for the first answer token only. This recovered three of seven gains predicted by the activation test. All five original teacher successes survived. The remaining loss was on a pair the student originally solved and the teacher missed.
+
+The total of eight pairs hides a trade-off. Editing only that first token produced 42 correct individual answers, down from 43. The static Matched file solved eight pairs with 49 correct individual answers. It retained two additional new pairs but lost two additional old pairs. On the Project work, exchanging rows only after the first token changed no answer classifications. The [timing comparison](reports/cognition.md#did-the-edit-change-the-work-or-the-reply) includes exact rollback and the overlap with each of the five gains and three losses from permanent editing. This is a diagnostic in one puzzle family.
+
+In the reverse test the model worked with Matched and answered with Project. It solved only three pairs. All three losses from the full edit persisted, while two of the original six successes also disappeared. Switching weights only after the first answer token changed zero classifications on either work history.
+
+| Weights during work | Weights for the first answer token | Answers /144 | Pairs /72 | Teacher successes /59 | Original teacher successes lost /5 |
+|---|---|---:|---:|---:|---:|
+| Project | Project | 43 | 6 | 5 | 0 |
+| Project | Matched | 42 | 8 | 8 | 0 |
+| Matched | Project | 44 | 3 | 3 | 4 |
+| Matched | Matched | 49 | 8 | 7 | 2 |
+
+With either set of answer weights, using Matched while working reduced the number of teacher successes retained. With either work history, using Matched for the first answer token increased that count. This suggests protecting the original computation during work when fitting a decision edit. We still need to replicate this effect on new problems.

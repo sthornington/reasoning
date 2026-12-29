@@ -32,6 +32,15 @@ def order(k, mode):
     return k, *(alt if m == "1" else k for m in mode)
 
 
+def attribution(base, edited, hits):
+    return [
+        len((edited - base) & hits),
+        len((edited - base) - hits),
+        len((base - edited) & hits),
+        len((base - edited) - hits),
+    ]
+
+
 def report(study, static):
     if "project" not in static or not r.marker("Fifth").exists():
         return []
@@ -54,13 +63,32 @@ def report(study, static):
         *rows,
         "",
     ]
-    swaps = []
+    swaps, details = [], []
+    old = baseline["results"]["after"]["scores"]
     for k in e.FILES:
         if not e.marker(k).exists():
             continue
         doc = e.checked(k, study)
         for mode in ("00", "11", "10", "01"):
-            now = pairs(doc["modes"][mode]["scores"])
+            scores = doc["modes"][mode]["scores"]
+            now = pairs(scores)
+            same_first = doc["modes"][mode[0] + "0"]["scores"]
+            details.append(
+                row(
+                    *order(k, mode),
+                    scores.count("correct"),
+                    sum(
+                        i != "correct" and j == "correct"
+                        for i, j in zip(old, scores, strict=True)
+                    ),
+                    sum(
+                        i == "correct" and j != "correct"
+                        for i, j in zip(old, scores, strict=True)
+                    ),
+                    sum(i != j for i, j in zip(same_first, scores, strict=True)),
+                    *attribution(base, static["matched"], now),
+                )
+            )
             if mode == "00" and now != static[k]:
                 raise ValueError("Different work baseline")
             swaps.append(row(*order(k, mode), *overlap(base, gate, now, teacher)))
@@ -73,6 +101,12 @@ def report(study, static):
             "| Work | First | Rest " + header,
             "|---|---|---|" + align,
             *swaps,
+            "",
+            "Answer gains and losses compare individual questions with Project. Later changes counts classifications that changed compared with leaving the work weights active after the first answer token. The last four columns follow exactly the five pairs gained and three lost under the full static edit. A schedule may also affect other pairs.",
+            "",
+            "| Work | First | Rest | Answers /144 | Gained | Lost | Later changes | Five gains kept | Gains missing | Three losses recovered | Still lost |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *details,
             "",
         ]
     return lines
