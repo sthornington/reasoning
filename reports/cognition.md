@@ -21703,6 +21703,233 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | year | card-either | 19.56 | 3,437.12 |
 | year | card-present | 20.52 | 3,437.12 |
 
+### Can we protect later actions in the same adapter?
+
+The [follow-up intervention](ACTIVATIONS.md#can-we-preserve-later-decisions-while-repairing-the-first-tool-request) uses Shield's activation at the input to each edited weight on each of 312 training prompts. Size is the Frobenius norm of the correction to the first card edit. Leakage measures the fraction of the correction to the input rows in the protected calculation space. Opening measures the relative change to the card edit's output on the intended opening. Remainder is the fraction of its output norm left elsewhere. All measurements use the rounded factors on the same inputs.
+
+| Layer | File | Size | Leakage | Opening | Remainder |
+|---|---|---:|---:|---:|---:|
+| 16 | keep-turns | 1.260792 | 0.000355 | 0.000095 | 0.000450 |
+| 16 | keep-permuted | 1.260793 | 0.000322 | 0.000076 | 0.977620 |
+| 17 | keep-turns | 1.210656 | 0.000379 | 0.000074 | 0.000440 |
+| 17 | keep-permuted | 1.210655 | 0.000347 | 0.000077 | 1.154989 |
+| 20 | keep-turns | 1.626675 | 0.000300 | 0.000101 | 0.000396 |
+| 20 | keep-permuted | 1.626675 | 0.000262 | 0.000065 | 0.748772 |
+| 25 | keep-turns | 4.079703 | 0.000201 | 0.000325 | 0.001365 |
+| 25 | keep-permuted | 4.079710 | 0.000152 | 0.000195 | 2.068788 |
+
+On the separate six topics each display has 48 checks. The first six displays begin without a lookup. Card and Web denote the last lookup. Both denotes two calls. Last temporarily substitutes Shield's contribution only at the final prompt token in the four edited layers. The two saved variants change the weights at all positions. Changed counts different leading predictions from Shield. Full requires the entire expected response through stop with correct preceding tokens supplied. Gains and losses compare full responses against Shield. Loss is mean per-response token loss in nats.
+
+| Display | File | Checks | Changed | Start | Full | Gains | Losses | Loss |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Needed | shield | 48 | 0 | 1 | 1 | 0 | 0 | 0.4947 |
+| Needed | card-needed | 48 | 46 | 47 | 47 | 46 | 0 | 0.0802 |
+| Needed | last | 48 | 0 | 1 | 1 | 0 | 0 | 0.4774 |
+| Needed | keep-turns | 48 | 45 | 46 | 46 | 45 | 0 | 0.0766 |
+| Needed | keep-permuted | 48 | 47 | 48 | 48 | 47 | 0 | 0.0590 |
+| Given | shield | 48 | 0 | 48 | 38 | 0 | 0 | 0.0561 |
+| Given | card-needed | 48 | 2 | 46 | 36 | 0 | 2 | 0.0543 |
+| Given | last | 48 | 0 | 48 | 38 | 0 | 0 | 0.0507 |
+| Given | keep-turns | 48 | 0 | 48 | 39 | 1 | 0 | 0.0514 |
+| Given | keep-permuted | 48 | 5 | 43 | 33 | 0 | 5 | 0.0757 |
+| Other | shield | 48 | 0 | 47 | 47 | 0 | 0 | 0.0700 |
+| Other | card-needed | 48 | 0 | 47 | 47 | 0 | 0 | 0.0691 |
+| Other | last | 48 | 0 | 47 | 47 | 0 | 0 | 0.0753 |
+| Other | keep-turns | 48 | 1 | 46 | 46 | 0 | 1 | 0.0754 |
+| Other | keep-permuted | 48 | 1 | 48 | 48 | 1 | 0 | 0.0492 |
+| Mismatch | shield | 48 | 0 | 9 | 9 | 0 | 0 | 0.1132 |
+| Mismatch | card-needed | 48 | 4 | 13 | 13 | 4 | 0 | 0.1065 |
+| Mismatch | last | 48 | 0 | 9 | 9 | 0 | 0 | 0.1099 |
+| Mismatch | keep-turns | 48 | 8 | 15 | 15 | 7 | 1 | 0.1053 |
+| Mismatch | keep-permuted | 48 | 7 | 2 | 2 | 0 | 7 | 0.1662 |
+| Relevant | shield | 48 | 0 | 47 | 47 | 0 | 0 | 0.0792 |
+| Relevant | card-needed | 48 | 1 | 48 | 48 | 1 | 0 | 0.0615 |
+| Relevant | last | 48 | 0 | 47 | 47 | 0 | 0 | 0.0814 |
+| Relevant | keep-turns | 48 | 1 | 48 | 48 | 1 | 0 | 0.0673 |
+| Relevant | keep-permuted | 48 | 1 | 48 | 48 | 1 | 0 | 0.0445 |
+| Read | shield | 48 | 0 | 28 | 28 | 0 | 0 | 0.1138 |
+| Read | card-needed | 48 | 0 | 28 | 28 | 0 | 0 | 0.1098 |
+| Read | last | 48 | 0 | 28 | 28 | 0 | 0 | 0.1107 |
+| Read | keep-turns | 48 | 0 | 28 | 28 | 0 | 0 | 0.1143 |
+| Read | keep-permuted | 48 | 6 | 23 | 23 | 0 | 5 | 0.1240 |
+| Card | shield | 48 | 0 | 48 | 48 | 0 | 0 | 0.0036 |
+| Card | card-needed | 48 | 0 | 48 | 48 | 0 | 0 | 0.0036 |
+| Card | last | 48 | 0 | 48 | 48 | 0 | 0 | 0.0036 |
+| Card | keep-turns | 48 | 0 | 48 | 48 | 0 | 0 | 0.0028 |
+| Card | keep-permuted | 48 | 0 | 48 | 48 | 0 | 0 | 0.0034 |
+| Card plus unrelated | shield | 48 | 0 | 48 | 48 | 0 | 0 | 0.0046 |
+| Card plus unrelated | card-needed | 48 | 0 | 48 | 48 | 0 | 0 | 0.0006 |
+| Card plus unrelated | last | 48 | 0 | 48 | 48 | 0 | 0 | 0.0032 |
+| Card plus unrelated | keep-turns | 48 | 0 | 48 | 48 | 0 | 0 | 0.0034 |
+| Card plus unrelated | keep-permuted | 48 | 0 | 48 | 48 | 0 | 0 | 0.0012 |
+| Card plus relevant | shield | 48 | 0 | 7 | 7 | 0 | 0 | 0.2546 |
+| Card plus relevant | card-needed | 48 | 6 | 1 | 1 | 0 | 6 | 0.4869 |
+| Card plus relevant | last | 48 | 1 | 6 | 6 | 0 | 1 | 0.3002 |
+| Card plus relevant | keep-turns | 48 | 2 | 5 | 5 | 0 | 2 | 0.3306 |
+| Card plus relevant | keep-permuted | 48 | 4 | 3 | 3 | 0 | 4 | 0.3609 |
+| Web | shield | 48 | 0 | 36 | 36 | 0 | 0 | 0.0655 |
+| Web | card-needed | 48 | 0 | 36 | 36 | 0 | 0 | 0.0670 |
+| Web | last | 48 | 0 | 36 | 36 | 0 | 0 | 0.0659 |
+| Web | keep-turns | 48 | 0 | 36 | 36 | 0 | 0 | 0.0678 |
+| Web | keep-permuted | 48 | 0 | 36 | 36 | 0 | 0 | 0.0684 |
+| Web corrects | shield | 48 | 0 | 29 | 29 | 0 | 0 | 0.0986 |
+| Web corrects | card-needed | 48 | 0 | 29 | 29 | 0 | 0 | 0.0942 |
+| Web corrects | last | 48 | 0 | 29 | 29 | 0 | 0 | 0.0957 |
+| Web corrects | keep-turns | 48 | 0 | 29 | 29 | 0 | 0 | 0.0973 |
+| Web corrects | keep-permuted | 48 | 0 | 29 | 29 | 0 | 0 | 0.0935 |
+| Both | shield | 48 | 0 | 35 | 35 | 0 | 0 | 0.0599 |
+| Both | card-needed | 48 | 1 | 34 | 34 | 0 | 1 | 0.0636 |
+| Both | last | 48 | 1 | 34 | 34 | 0 | 1 | 0.0608 |
+| Both | keep-turns | 48 | 1 | 34 | 34 | 0 | 1 | 0.0607 |
+| Both | keep-permuted | 48 | 2 | 35 | 35 | 1 | 1 | 0.0626 |
+| Both correct | shield | 48 | 0 | 37 | 37 | 0 | 0 | 0.0476 |
+| Both correct | card-needed | 48 | 0 | 37 | 37 | 0 | 0 | 0.0502 |
+| Both correct | last | 48 | 0 | 37 | 37 | 0 | 0 | 0.0482 |
+| Both correct | keep-turns | 48 | 0 | 37 | 37 | 0 | 0 | 0.0480 |
+| Both correct | keep-permuted | 48 | 2 | 37 | 37 | 1 | 1 | 0.0489 |
+
+These four calculations per split compare the saved weights against the first card edit. Counts refer to predictions on correct prefixes.
+
+| Split | File | Positions | Changes | Previous loss | Edited loss |
+|---|---|---:|---:|---:|---:|
+| Fit | keep-turns | 2199 | 4 | 0.243137 | 0.243340 |
+| Check | keep-turns | 1904 | 8 | 0.331144 | 0.332137 |
+| Fit | keep-permuted | 2199 | 1 | 0.243137 | 0.243159 |
+| Check | keep-permuted | 1904 | 14 | 0.331144 | 0.331640 |
+
+### Did protection recover lost searches after reloading?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | keep-turns | intact | All searches | 192 | 29 | 75 | 59 | 13 | 47 | 28 | 19 | 21 | 3 |
+| direct | keep-turns | intact | All readings | 48 | 36 | 27 | 2 | 11 | 33 | 19 | 14 | 1 | 10 |
+| direct | keep-turns | shield | All searches | 192 | 54 | 75 | 30 | 9 | 47 | 28 | 19 | 12 | 2 |
+| direct | keep-turns | shield | All readings | 48 | 27 | 27 | 0 | 0 | 33 | 19 | 14 | 0 | 0 |
+| direct | keep-turns | card-needed | All searches | 192 | 69 | 75 | 11 | 5 | 47 | 28 | 19 | 5 | 2 |
+| direct | keep-turns | card-needed | All readings | 48 | 27 | 27 | 0 | 0 | 33 | 19 | 14 | 0 | 0 |
+| direct | keep-turns | keep-permuted | All searches | 192 | 77 | 75 | 5 | 7 | 47 | 28 | 19 | 1 | 3 |
+| direct | keep-turns | keep-permuted | All readings | 48 | 27 | 27 | 0 | 0 | 33 | 19 | 14 | 0 | 0 |
+| direct | keep-permuted | intact | All searches | 192 | 29 | 77 | 64 | 16 | 47 | 30 | 17 | 24 | 4 |
+| direct | keep-permuted | intact | All readings | 48 | 36 | 27 | 2 | 11 | 33 | 19 | 14 | 1 | 10 |
+| direct | keep-permuted | shield | All searches | 192 | 54 | 77 | 33 | 10 | 47 | 30 | 17 | 12 | 0 |
+| direct | keep-permuted | shield | All readings | 48 | 27 | 27 | 0 | 0 | 33 | 19 | 14 | 0 | 0 |
+| direct | keep-permuted | card-needed | All searches | 192 | 69 | 77 | 10 | 2 | 47 | 30 | 17 | 5 | 0 |
+| direct | keep-permuted | card-needed | All readings | 48 | 27 | 27 | 0 | 0 | 33 | 19 | 14 | 0 | 0 |
+| year | keep-turns | intact | Both Search | 120 | 24 | 36 | 25 | 13 | 45 | 16 | 29 | 9 | 8 |
+| year | keep-turns | intact | Both Read | 24 | 11 | 10 | 4 | 5 | 18 | 6 | 12 | 0 | 5 |
+| year | keep-turns | intact | Both Paired search | 60 | 4 | 7 | 7 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | keep-turns | shield | Both Search | 120 | 27 | 36 | 10 | 1 | 45 | 16 | 29 | 6 | 0 |
+| year | keep-turns | shield | Both Read | 24 | 10 | 10 | 0 | 0 | 18 | 6 | 12 | 0 | 0 |
+| year | keep-turns | shield | Both Paired search | 60 | 5 | 7 | 2 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | keep-turns | card-needed | Both Search | 120 | 34 | 36 | 5 | 3 | 45 | 16 | 29 | 0 | 2 |
+| year | keep-turns | card-needed | Both Read | 24 | 11 | 10 | 0 | 1 | 18 | 6 | 12 | 0 | 1 |
+| year | keep-turns | card-needed | Both Paired search | 60 | 5 | 7 | 2 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | keep-turns | keep-permuted | Both Search | 120 | 37 | 36 | 5 | 6 | 45 | 16 | 29 | 0 | 4 |
+| year | keep-turns | keep-permuted | Both Read | 24 | 10 | 10 | 0 | 0 | 18 | 6 | 12 | 0 | 0 |
+| year | keep-turns | keep-permuted | Both Paired search | 60 | 6 | 7 | 2 | 1 | 14 | 0 | 14 | 0 | 1 |
+| year | keep-permuted | intact | Both Search | 120 | 24 | 37 | 27 | 14 | 45 | 20 | 25 | 13 | 8 |
+| year | keep-permuted | intact | Both Read | 24 | 11 | 10 | 4 | 5 | 18 | 6 | 12 | 0 | 5 |
+| year | keep-permuted | intact | Both Paired search | 60 | 4 | 6 | 6 | 4 | 14 | 1 | 13 | 1 | 2 |
+| year | keep-permuted | shield | Both Search | 120 | 27 | 37 | 13 | 3 | 45 | 20 | 25 | 10 | 0 |
+| year | keep-permuted | shield | Both Read | 24 | 10 | 10 | 0 | 0 | 18 | 6 | 12 | 0 | 0 |
+| year | keep-permuted | shield | Both Paired search | 60 | 5 | 6 | 1 | 0 | 14 | 1 | 13 | 1 | 0 |
+| year | keep-permuted | card-needed | Both Search | 120 | 34 | 37 | 6 | 3 | 45 | 20 | 25 | 2 | 0 |
+| year | keep-permuted | card-needed | Both Read | 24 | 11 | 10 | 0 | 1 | 18 | 6 | 12 | 0 | 1 |
+| year | keep-permuted | card-needed | Both Paired search | 60 | 5 | 6 | 1 | 0 | 14 | 1 | 13 | 1 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | keep-turns | Database then web | 96 | 0 | 53 | 53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | keep-turns | Database | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | keep-turns | Web | 48 | 29 | 20 | 4 | 13 | 11 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | keep-turns | Read | 48 | 36 | 27 | 2 | 11 | 0 | 0 | 0 | 0 | 0 | 10 | 1 |
+| direct | keep-permuted | Database then web | 96 | 0 | 59 | 59 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | keep-permuted | Database | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | keep-permuted | Web | 48 | 29 | 16 | 3 | 16 | 13 | 2 | 0 | 0 | 0 | 1 | 0 |
+| direct | keep-permuted | Read | 48 | 36 | 27 | 2 | 11 | 0 | 0 | 0 | 4 | 0 | 7 | 0 |
+| year | keep-turns | Database then web | 96 | 0 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | keep-turns | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | keep-turns | Web | 96 | 57 | 45 | 15 | 27 | 16 | 1 | 0 | 0 | 0 | 10 | 0 |
+| year | keep-turns | Read | 48 | 34 | 23 | 4 | 15 | 0 | 0 | 0 | 5 | 0 | 10 | 0 |
+| year | keep-permuted | Database then web | 96 | 0 | 48 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | keep-permuted | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | keep-permuted | Web | 96 | 57 | 38 | 12 | 31 | 23 | 3 | 0 | 0 | 0 | 5 | 0 |
+| year | keep-permuted | Read | 48 | 34 | 24 | 4 | 14 | 0 | 0 | 0 | 6 | 0 | 8 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | keep-turns | intact | All searches | All | 59 | 13 | 18 | 1 | 5 | 2.28882e-05 |
+| direct | keep-turns | intact | All searches | Teacher | 21 | 3 | 9 | 3 | 12 | 0.0283203 |
+| direct | keep-turns | intact | All readings | All | 2 | 11 | 1 | 10 | 13 | 0.0117188 |
+| direct | keep-turns | intact | All readings | Teacher | 1 | 10 | 0 | 9 | 15 | 0.00390625 |
+| direct | keep-turns | shield | All searches | All | 30 | 9 | 18 | 2 | 4 | 0.001194 |
+| direct | keep-turns | shield | All searches | Teacher | 12 | 2 | 9 | 2 | 13 | 0.0458984 |
+| direct | keep-turns | shield | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | keep-turns | shield | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | keep-turns | card-needed | All searches | All | 11 | 5 | 9 | 3 | 12 | 0.243652 |
+| direct | keep-turns | card-needed | All searches | Teacher | 5 | 2 | 4 | 2 | 18 | 0.53125 |
+| direct | keep-turns | card-needed | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | keep-turns | card-needed | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | keep-turns | keep-permuted | All searches | All | 5 | 7 | 4 | 3 | 17 | 0.828125 |
+| direct | keep-turns | keep-permuted | All searches | Teacher | 1 | 3 | 1 | 2 | 21 | 0.75 |
+| direct | keep-turns | keep-permuted | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | keep-turns | keep-permuted | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | keep-permuted | intact | All searches | All | 64 | 16 | 20 | 2 | 2 | 1.38283e-05 |
+| direct | keep-permuted | intact | All searches | Teacher | 24 | 4 | 11 | 4 | 9 | 0.0181274 |
+| direct | keep-permuted | intact | All readings | All | 2 | 11 | 1 | 10 | 13 | 0.0117188 |
+| direct | keep-permuted | intact | All readings | Teacher | 1 | 10 | 0 | 9 | 15 | 0.00390625 |
+| direct | keep-permuted | shield | All searches | All | 33 | 10 | 19 | 0 | 5 | 3.8147e-06 |
+| direct | keep-permuted | shield | All searches | Teacher | 12 | 0 | 9 | 0 | 15 | 0.00390625 |
+| direct | keep-permuted | shield | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | keep-permuted | shield | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | keep-permuted | card-needed | All searches | All | 10 | 2 | 9 | 1 | 14 | 0.0761719 |
+| direct | keep-permuted | card-needed | All searches | Teacher | 5 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | keep-permuted | card-needed | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | keep-permuted | card-needed | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| year | keep-turns | intact | Both Search | All | 25 | 13 | 7 | 1 | 4 | 0.109375 |
+| year | keep-turns | intact | Both Search | Teacher | 9 | 8 | 4 | 2 | 6 | 1 |
+| year | keep-turns | intact | Both Read | All | 4 | 5 | 1 | 2 | 9 | 1 |
+| year | keep-turns | intact | Both Read | Teacher | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+| year | keep-turns | shield | Both Search | All | 10 | 1 | 7 | 1 | 4 | 0.0625 |
+| year | keep-turns | shield | Both Search | Teacher | 6 | 0 | 6 | 0 | 6 | 0.03125 |
+| year | keep-turns | shield | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | keep-turns | shield | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | keep-turns | card-needed | Both Search | All | 5 | 3 | 2 | 2 | 8 | 0.875 |
+| year | keep-turns | card-needed | Both Search | Teacher | 0 | 2 | 0 | 2 | 10 | 0.5 |
+| year | keep-turns | card-needed | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | keep-turns | card-needed | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | keep-turns | keep-permuted | Both Search | All | 5 | 6 | 2 | 4 | 6 | 1 |
+| year | keep-turns | keep-permuted | Both Search | Teacher | 0 | 4 | 0 | 3 | 9 | 0.25 |
+| year | keep-turns | keep-permuted | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | keep-turns | keep-permuted | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | keep-permuted | intact | Both Search | All | 27 | 14 | 8 | 0 | 4 | 0.0078125 |
+| year | keep-permuted | intact | Both Search | Teacher | 13 | 8 | 5 | 2 | 5 | 0.28125 |
+| year | keep-permuted | intact | Both Read | All | 4 | 5 | 1 | 2 | 9 | 1 |
+| year | keep-permuted | intact | Both Read | Teacher | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+| year | keep-permuted | shield | Both Search | All | 13 | 3 | 9 | 0 | 3 | 0.00390625 |
+| year | keep-permuted | shield | Both Search | Teacher | 10 | 0 | 9 | 0 | 3 | 0.00390625 |
+| year | keep-permuted | shield | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | keep-permuted | shield | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | keep-permuted | card-needed | Both Search | All | 6 | 3 | 3 | 1 | 8 | 0.5 |
+| year | keep-permuted | card-needed | Both Search | Teacher | 2 | 0 | 2 | 0 | 10 | 0.5 |
+| year | keep-permuted | card-needed | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | keep-permuted | card-needed | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | keep-turns | 21.59 | 3,437.12 |
+| direct | keep-permuted | 22.60 | 3,437.12 |
+| year | keep-turns | 26.59 | 3,437.12 |
+| year | keep-permuted | 27.63 | 3,437.12 |
+
 ### Where did the four-layer edit first go wrong?
 
 Each changed search counts once at the first different tool, argument or answer. The comparison follows the successful run on each task. For a loss the success belongs to Shield. For a gain it belongs to the card edit. Direct combines two offline catalogs. Year counts the two wordings separately. Each action has a 24-token budget.
@@ -21731,8 +21958,20 @@ The next table tracks the same searches across files. Shared counts searches sol
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | direct | shield | 41 | 41 | 28 | 0 | 13 | 13 | 0 | 54 |
 | direct | card-needed | 41 | 41 | 28 | 28 | 13 | 0 | 0 | 69 |
+| direct | keep-turns | 41 | 39 | 28 | 25 | 13 | 6 | 5 | 75 |
+| direct | keep-permuted | 41 | 40 | 28 | 27 | 13 | 4 | 6 | 77 |
 | year | shield | 59 | 59 | 25 | 0 | 6 | 6 | 0 | 65 |
 | year | card-needed | 59 | 59 | 25 | 25 | 6 | 0 | 0 | 84 |
+| year | keep-turns | 59 | 58 | 25 | 20 | 6 | 2 | 5 | 85 |
+| year | keep-permuted | 59 | 53 | 25 | 22 | 6 | 2 | 9 | 86 |
+
+### Did the edit transfer to weather station records?
+
+This [independent draw](ACTIVATIONS.md#will-the-card-repair-transfer-to-a-new-decision) uses fictional stations and a sealed rainfall archive on the local machine. Each model can request registry records and measurements over the same two read-only MCP tools. This checks a change of subject within a familiar tool protocol. It does not measure live internet research. No station data went into the weights.
+
+Twelve stations each have two threshold directions and six displays. One display supplies both records. The other five require a lookup. No sources means neither required record was supplied. Enough after registry means an applicable measurement was already visible. Successful searches require the exact calls and arguments, decision, serial number and rainfall total. Opening scores only the first call. Pairs require both directions to pass. Blank tables await completed runs.
+
+The offline sources passed replay. Independent decisions are pending.
 
 ### What changes the opening tool request?
 
@@ -21774,6 +22013,14 @@ Web A counts initial web calls regardless of argument. First requires both the c
 | direct | second | card-present | No card | 24 | 0 | 23 | 0 | 0 | 0 | 0 | 23 |
 | direct | second | card-present | Given card | 1 | 1 | 4 | 0 | 1 | 2 | 0 | 4 |
 | direct | second | card-present | Add card | 24 | 0 | 1 | 0 | 0 | 1 | 0 | 1 |
+| direct | first | keep-turns | No card | 7 | 17 | 17 | 16 | 12 | 13 | 11 | 1 |
+| direct | second | keep-turns | No card | 4 | 20 | 23 | 19 | 14 | 14 | 9 | 4 |
+| direct | second | keep-turns | Given card | 24 | 22 | 6 | 6 | 16 | 4 | 4 | 0 |
+| direct | second | keep-turns | Add card | 4 | 20 | 22 | 18 | 14 | 16 | 9 | 4 |
+| direct | first | keep-permuted | No card | 0 | 24 | 24 | 24 | 15 | 15 | 13 | 0 |
+| direct | second | keep-permuted | No card | 0 | 24 | 23 | 23 | 16 | 13 | 11 | 0 |
+| direct | second | keep-permuted | Given card | 24 | 22 | 0 | 0 | 16 | 0 | 0 | 0 |
+| direct | second | keep-permuted | Add card | 0 | 24 | 22 | 22 | 16 | 16 | 11 | 0 |
 | year | first | teacher | No card | 0 | 21 | 9 | 9 | 17 | 6 | 6 | 0 |
 | year | first | teacher | Given card | 22 | 22 | 13 | 13 | 17 | 11 | 11 | 0 |
 | year | first | teacher | Add card | 0 | 21 | 22 | 20 | 17 | 17 | 16 | 2 |
@@ -21822,6 +22069,18 @@ Web A counts initial web calls regardless of argument. First requires both the c
 | year | second | card-present | No card | 10 | 14 | 22 | 13 | 6 | 0 | 0 | 9 |
 | year | second | card-present | Given card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | second | card-present | Add card | 10 | 14 | 0 | 0 | 6 | 0 | 0 | 0 |
+| year | first | keep-turns | No card | 6 | 18 | 17 | 13 | 11 | 9 | 5 | 4 |
+| year | first | keep-turns | Given card | 24 | 24 | 13 | 13 | 18 | 6 | 6 | 0 |
+| year | first | keep-turns | Add card | 6 | 18 | 24 | 18 | 11 | 18 | 10 | 6 |
+| year | second | keep-turns | No card | 5 | 19 | 19 | 17 | 11 | 9 | 7 | 2 |
+| year | second | keep-turns | Given card | 24 | 24 | 9 | 9 | 18 | 3 | 3 | 0 |
+| year | second | keep-turns | Add card | 5 | 19 | 24 | 19 | 11 | 18 | 11 | 5 |
+| year | first | keep-permuted | No card | 4 | 20 | 19 | 17 | 12 | 9 | 5 | 2 |
+| year | first | keep-permuted | Given card | 24 | 24 | 4 | 4 | 18 | 2 | 2 | 0 |
+| year | first | keep-permuted | Add card | 4 | 20 | 24 | 20 | 12 | 18 | 10 | 4 |
+| year | second | keep-permuted | No card | 0 | 24 | 23 | 23 | 16 | 11 | 8 | 0 |
+| year | second | keep-permuted | Given card | 24 | 23 | 1 | 1 | 17 | 1 | 1 | 0 |
+| year | second | keep-permuted | Add card | 0 | 24 | 23 | 23 | 16 | 17 | 13 | 0 |
 
 ### Can the four-block cut relearn calculations before tool training?
 

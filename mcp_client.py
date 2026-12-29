@@ -11,9 +11,10 @@ from mcp.client.stdio import stdio_client
 
 
 @asynccontextmanager
-async def connect(*, python=None):
+async def connect(*, python=None, stations=False):
+    host = "rule_station_data.py" if stations else "research_mcp.py"
     params = StdioServerParameters(
-        command=python or sys.executable, args=[str(Path("research_mcp.py").resolve())]
+        command=python or sys.executable, args=[str(Path(host).resolve())]
     )
     async with stdio_client(params) as (rx, tx), ClientSession(rx, tx) as session:
         await session.initialize()

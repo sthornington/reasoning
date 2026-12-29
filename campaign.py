@@ -47,6 +47,7 @@ def sequence_jobs():
     import rule_recover_trial
     import rule_sequence_games as play
     import rule_sequence_transfer as transfer
+    import rule_station
     import rule_transfer_stop
     import rule_transfer_work
     from skills_probe import digest
@@ -135,12 +136,15 @@ def sequence_jobs():
                 for panel in rule_anchor_trial.live.PANELS:
                     yield rule_anchor_trial.job(arm, panel)
             yield rule_anchor_trial.job(keep.PARENT, "fresh")
+            yield rule_station.preparation()
+            yield from rule_station.jobs("direct")
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     yield rule_anchor_trial.job(keep.PARENT, "locked")
     for method in keep.ARMS:
         for panel in ("fresh", "locked"):
             yield rule_anchor_trial.job(method, panel)
+    yield from rule_station.jobs("deliberating")
     yield from staged
     yield from rule_recover_holdout.trials(rule_recover_holdout.STAGED)
     for method in rule_anchor_trial.card.ARMS:

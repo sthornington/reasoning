@@ -593,6 +593,7 @@ def intact():
     import rule_kept_report
     import rule_narrow_report
     import rule_stage_report
+    import rule_station_report
 
     return (
         study()
@@ -609,6 +610,7 @@ def intact():
         + rule_kept_report.diagnostics()
         + behavior(trial.keep, trial.KEEP_RESET)
         + rule_kept_report.losses()
+        + rule_station_report.report()
         + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()

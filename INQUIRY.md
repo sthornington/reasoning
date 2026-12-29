@@ -12,6 +12,8 @@ On a [separate draw of questions](INQUIRY.md#does-the-logic-gain-repeat-on-new-q
 
 The [smaller protected file](INQUIRY.md#did-protection-survive-the-physical-cut) now occupies 1.60 GB, down from 1.86 GB. At 24 tokens per action the smaller file solved 54 of 192 searches, down from 105 before the cut. It failed every time both the reference card and the measurement were absent. [Adding an irrelevant measurement](INQUIRY.md#why-did-an-irrelevant-measurement-help) restored the correct first request in 45 of 48 cases. A [four-layer edit](INQUIRY.md#did-the-card-edit-change-both-commands) raised completed searches from 54 to 69 at the same size. It gained 28 decisions and lost 13. In [seven of those losses](INQUIRY.md#what-did-the-first-card-edit-break) the edited model collected all the evidence, then searched again.
 
+[Protecting later actions](INQUIRY.md#could-we-keep-the-first-action-and-protect-what-came-next) raised the score to 75 of 192, but shuffling the protected channels scored 77. On unaided reasoning the smaller Shield model solved 14 of 48 pairs, half as many as the full student, and won none of twelve games. A [new offline test](ACTIVATIONS.md#will-the-card-repair-transfer-to-a-new-decision) changes the questions and sources for every model.
+
 The [earlier depth repairs](INQUIRY.md#did-better-completion-restore-thinking-after-removing-blocks) recovered the ability to finish replies while losing most of the reasoning. In a [new two-stage fit](INQUIRY.md#does-protection-work-on-rebuilt-calculations), the protected update changed 18 predictions on reserved calculations compared with 154 under shuffled protection. We supplied the preceding steps.
 
 The intact 3.22B student improved from 29 to 147 successful searches out of 192 after training on 120B teacher lessons. On a different evidence year, searches solved under both wordings rose from 24 to 89 out of 120. These gains use short offline actions. The update still lost some of the original student’s decisions.
@@ -7730,6 +7732,26 @@ On the original two catalogs the edited model kept 41 of Shield's 54 searches. O
 Of 28 gains, 26 fixed the initial choice between the database and the web. In the other two cases the edit replaced a premature answer with a database request or corrected a final verdict. Both equal-strength controls solved only 27 of the 192 searches. Removing the adapters restored the bare model's actions on both catalogs and both wordings of the other year.
 
 The [follow-up experiment](ACTIVATIONS.md#can-we-preserve-later-decisions-while-repairing-the-first-tool-request) tries to keep the new ability to request a missing card while restoring the model's behavior on later turns. The [comparison by decision](reports/cognition.md#where-did-the-four-layer-edit-first-go-wrong) counts all 41 shared wins, 28 gains and 13 losses separately.
+
+### Could we keep the first action and protect what came next?
+
+We took the four-layer card edit and substituted the earlier model's contribution only at the final prompt position of those layers. On 48 checks requiring a card before a web lookup, correct complete card requests fell from 47 to one. On 48 checks requiring a verdict immediately after the card, correct complete verdicts rose from one to six. That puts much of the gain and some of the damage at the same position in the network. Removing this temporary intervention reproduced the edited predictions.
+
+We then corrected the four weight updates to leave the intended opening unchanged while canceling the added signal on twelve other displays and follow-ups per training group. On these fixed inputs, at most 0.14% of the update's output norm remained on the protected states at any site. On the six reserved topics the [saved weights](reports/cognition.md#can-we-protect-later-actions-in-the-same-adapter) produced 46 complete card requests and five complete verdicts on the two checks above. Across 336 follow-ups, the first card edit lost seven complete responses relative to Shield. The protected variant lost three and the shuffled control lost six. These tests supplied preceding correct tokens. Changing how we batched the new prompts also changed one earlier count from 37 to 36 on supplied cards. Single-response differences need caution.
+
+**The protection did not win the independent comparison.** Each file below occupied 1,603,062,368 bytes, with 3,437 MiB in server buffers. These are 24-token actions on the original two catalogs. Kept and restored refer to the same decisions.
+
+| File | Searches /192 | Teacher searches /47 | Shared wins kept /41 | First edit gains kept /28 | First edit losses restored /13 | New wins |
+|---|---:|---:|---:|---:|---:|---:|
+| First card edit | 69 | 25 | 41 | 28 | 0 | 0 |
+| Protect later turns | 75 | 28 | 39 | 25 | 6 | 5 |
+| Shuffled control | 77 | 30 | 40 | 27 | 4 | 6 |
+
+Both changes restored the same two of seven searches lost to an unnecessary web lookup. Removing the adapters reproduced every action of the bare file on both tests. Protecting the actual states restored two more of the original losses overall, yet dropped five of the first edit's successes. The shuffled control dropped only two. It also solved 31 of the 48 two-step searches with neither source visible, versus 26 for both the first edit and the protected one. A single shuffle cannot establish a general advantage for random changes.
+
+In the other year, protecting later turns raised the number solved under both wordings from 34 to 36 of 120. The count shared with the 120B teacher fell from 18 to 16 of 45. Supplied-evidence readings fell from eleven to ten of 24. Requiring both directions as well as both wordings yielded seven of 60 pairs, up from five. The protected model still missed every one of the teacher's 14 pairs. The shuffled control solved 37 searches, including 20 of the teacher's 45. It solved six pairs and shared just one with the teacher. [Decision and timing tables](reports/cognition.md#did-protection-recover-lost-searches-after-reloading) include the retained and lost cases by capability.
+
+The [new test](reports/cognition.md#did-the-edit-transfer-to-weather-station-records) uses 144 decisions about fictional weather stations, with new records and the same two actions. We froze the edits before drawing the assignments. An answer key replay checked all 168 required lookups over local MCP. That replay verifies the evaluator. The models must choose their own actions.
 
 ### Do the search gains survive deliberation?
 
