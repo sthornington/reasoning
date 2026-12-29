@@ -106,3 +106,36 @@ class Stages(unittest.TestCase):
                     jobs.index(job),
                 )
         self.assertRaises(ValueError, m.marker, "confirm")
+
+    def test_recovery_requires_the_same_teacher_pair_and_same_work_length(self):
+        def hits(*indices):
+            return ["right" if i // 2 in indices else "other" for i in range(144)]
+
+        a, b = m.FILES
+        old = {"teacher": hits(0, 1, 2, 3), a: hits(0, 1, 2, 4), b: hits(1, 3)}
+        readers = {
+            a: {
+                "matched": {a: hits(0, 2), b: hits(1)},
+                "short": {a: hits(0, 2), b: hits(0)},
+            },
+            b: {
+                "matched": {a: hits(0, 1, 2, 4), b: hits(1)},
+                "short": {a: hits(0, 1), b: hits(0)},
+            },
+        }
+        new = {a: hits(0, 1, 3), b: hits(2)}
+        data = {"native": new, "readers": readers}
+        aligned, diag, effects = m.attribution(old, data)
+        self.assertTrue(aligned)
+        self.assertEqual(diag["Original"], (3, 2, 2, 1, 2))
+        self.assertEqual(diag["New"], (3, 1, 3, 1, 1))
+        self.assertEqual(effects["matched"]["arms"], [(3, 2, 0, 2), (1, 0, 0, 0)])
+        self.assertEqual(effects["matched"]["net"], 2)
+        self.assertEqual(effects["short"]["arms"], [(2, 1, 0, 0), (1, 0, 0, 0)])
+        readers[b]["matched"][b] = hits(0, 1)
+        self.assertFalse(m.attribution(old, data)[0])
+        readers[b]["matched"][b] = hits(0, 1, 2)
+        self.assertFalse(m.attribution(old, data)[0])
+        readers[b]["matched"][b] = hits(1)
+        new[b] = hits(0, 1, 2, 3)
+        self.assertFalse(m.attribution(old, data)[0])

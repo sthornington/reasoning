@@ -210,6 +210,7 @@ def generalization():
 def report():
     import rule_confirm
     import rule_persistence
+    import rule_pool
     import rule_signed
     import rule_stage
 
@@ -242,4 +243,5 @@ def report():
         *rule_signed.report(),
         *rule_confirm.report(),
         *rule_stage.report(),
+        *rule_pool.report(),
     ]

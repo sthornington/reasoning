@@ -239,16 +239,77 @@ def results(teacher, control, trial):
     ]
 
 
+def attribution(old, data):
+    """Check the original deficit before assigning it to either stage."""
+    from rule_structure_report import interval
+
+    ref = complete(old["teacher"], 2)
+    readers = data["readers"]
+
+    def kept(values):
+        return ref & complete(values, 2)
+
+    def compare(a, b):
+        return (len(a), len(b), len(a - b), len(b - a))
+
+    live = {k: kept(old[k]) for k in FILES}
+    new = {k: kept(data["native"][k]) for k in FILES}
+    lost = live[BASE] - live[EDIT]
+    stages = {"Original": live, "New": new}
+    for kind in ("matched", "short"):
+        stages[KINDS[kind]] = {k: kept(readers[k][kind][k]) for k in FILES}
+    diagonal = {
+        name: (*compare(v[BASE], v[EDIT]), len(lost & (v[BASE] - v[EDIT])))
+        for name, v in stages.items()
+    }
+    gaps = [a - b for a, b, *_ in list(diagonal.values())[:3]]
+    aligned = all(g > 0 for g in gaps) or all(g < 0 for g in gaps)
+    effects = {}
+    for kind in ("matched", "short"):
+        control = kept(readers[EDIT][kind][EDIT])
+        writer = kept(readers[EDIT][kind][BASE])
+        reader = kept(readers[BASE][kind][EDIT])
+        delta = [
+            sum((i in writer) - (i in reader) for i in range(j, j + 6))
+            for j in range(0, 72, 6)
+        ]
+        effects[kind] = {
+            "arms": [
+                (len(v), len(v - control), len(control - v), len((v - control) & lost))
+                for v in (writer, reader)
+            ],
+            "net": sum(delta),
+            "interval": interval(delta),
+        }
+    return aligned, diagonal, effects
+
+
 def report():
     rows, checks = [], []
+    diagonals, effects = [], []
     for panel, label in LABELS.items():
         if not marker(panel).exists():
             continue
         old, data = checked(panel)
+        aligned, diag, arms = attribution(old, data)
+        for title, counts in diag.items():
+            diagonals.append(row(label, title, *counts))
+        for kind, item in arms.items():
+            effects.append(
+                row(
+                    label,
+                    "Yes" if aligned else "No",
+                    KINDS[kind],
+                    *item["arms"][0],
+                    *item["arms"][1],
+                    f"{item['net']:+d}",
+                    item["interval"],
+                )
+            )
         keep = cross.counts(data["lengths"])
         teacher = old["teacher"]
         readers = data["readers"]
-        control = readers[EDIT]["matched"][EDIT]
+        control = readers[EDIT]["empty"]
         for reader, v in readers.items():
             name = NAMES[reader]
             native = data["native"][reader]
@@ -276,7 +337,9 @@ def report():
                             title,
                             NAMES[writer],
                             name,
-                            *results(teacher, control, v[kind][writer]),
+                            *results(
+                                teacher, readers[EDIT][kind][EDIT], v[kind][writer]
+                            ),
                         )
                     )
     if not rows:
@@ -290,7 +353,19 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|",
         *checks,
         "",
-        "The reader sees a fixed work prefix, the same closing sequence and up to 24 answer tokens. Other instruction gives the work on the opposite rule with the same clues. Partner counts naming that rule’s correct answer. Invalid counts failures to name any of the four people. Whole requires all twelve versions. Shared, gain and loss compare teacher successes to using the refit for both stages with matched work. These diagnostic runs reuse work in memory and do not count as standalone compression results.",
+        "Restricting the comparison to pairs solved by the teacher, each file first writes and reads its own work. Repeated losses count the original starting-only successes that still distinguish the files in the same direction.",
+        "",
+        "| Panel | Work | Starting | Refit | Starting only | Refit only | Repeated losses |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *diagonals,
+        "",
+        "Aligned requires the same nonzero direction in the original run, the new run and the matched replay. If this check fails, the replay cannot explain the live difference. Each restoration uses the starting weights at just one stage. Gains and losses compare with the refit at both stages at the same length. Recovered counts gains among the original losses. The final columns compare restoring the writer with restoring the reader directly, with a 95% interval from 4,000 resamples of twelve families.",
+        "",
+        "| Panel | Aligned | Work | Writer | Gain | Loss | Recovered | Reader | Gain | Loss | Recovered | Writer minus reader | 95% interval |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *effects,
+        "",
+        "The reader sees a fixed work prefix, the same closing sequence and up to 24 answer tokens. Other instruction gives the work on the opposite rule with the same clues. Partner counts naming that rule’s correct answer. Invalid counts failures to name any of the four people. Whole requires all twelve versions. Shared, gain and loss compare teacher successes to using the refit for both stages under the same work condition. These diagnostic runs reuse work in memory and do not count as standalone compression results.",
         "",
         "| Panel | Work | Writer | Reader | Right /144 | Partner | Invalid | Pairs /72 | Whole /12 | Teacher pairs | Kept | Shared | Gain | Loss |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",

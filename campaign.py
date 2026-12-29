@@ -336,6 +336,7 @@ def order_followups(early_layouts, trimmed):
     import rule_match
     import rule_names
     import rule_null
+    import rule_pool
     import rule_product
     import rule_protect
     import rule_rank
@@ -1582,6 +1583,7 @@ def order_followups(early_layouts, trimmed):
                                                             )
                                                             yield rule_stage.job("structure")
                                                             yield rule_stage.job("rewrite")
+                                                            yield rule_pool.job()
                                                     yield from capacity_live.jobs(
                                                         "fresh",
                                                         [

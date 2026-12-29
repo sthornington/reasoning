@@ -2,6 +2,8 @@
 
 We sorted the same 2.69B model weights to reduce the error caused by storing them at low precision. Packing error fell in all 26 layers, by 27.4% overall. Including the damage from removing channels, the improvement shrank to 1.7%. It retained 22 of 48 teacher reasoning pairs, up from 21, and completed 11 of 192 searches, down from 15.
 
+On a separate [logic test](INQUIRY.md#did-the-original-work-recover-the-lost-answers), restoring the original model for the intermediate work recovered four of five lost pairs and cost three other successes. Restoring it only at answer time recovered none of the five. The first comparison is too small to identify where to intervene reliably.
+
 The [sorting comparison](INQUIRY.md#did-sorting-the-same-surviving-weights-protect-their-computation) isolates the contribution of keeping the original quantization scales. All four files used the same parameter count and file size. The one-pair increase is inconclusive.
 
 We can transfer part of a search skill between two 2.39B versions of the same student. Neither version conserved intelligence. The stronger reasoning model went from zero to 11 successful searches out of 192, but kept only 8 of the teacher’s 48 solved reasoning pairs, down from 12. The other gained 25 searches and lost seven reading successes on balance.
@@ -1655,7 +1657,22 @@ The teacher used its own stopping policy. We matched the total allowance, so we 
 
 The 120B reference used 768 tokens. The 24-token student answered directly and the 768-token student could deliberate. Of the 20 paired successes the refit lost when switching policies, ten repeated the same name for both instructions, one reversed the answers, six gave other incorrect combinations of valid names and three had an invalid or missing answer. On Rewrites all nine losses contained two valid names. Simply enforcing valid output could not recover these losses.
 
-The [crossed test](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) uses each model to generate the work and lets each version answer from that same work. It checks whether the edit damages the intermediate reasoning, the use of that reasoning at answer time or both. We will keep those interventions separate from stand-alone scores.
+### Did the original work recover the lost answers?
+
+**Four of the five losses returned when we restored the starting model for the work. Three other successes disappeared.** On the first panel the 120B teacher solved 69 instruction pairs. The starting 2.69B model kept six and the refit kept three. They shared only one. A fresh run reproduced exactly which pairs each model kept.
+
+In the [crossed test](reports/cognition.md#which-stage-of-generation-changed-the-decision), each model wrote its own intermediate work. We matched the number of work tokens across both models and both instructions in each pair, then let each model answer from each version. Both models kept one additional pair under replay. All five original losses remained.
+
+| Work from | Answer from | Teacher pairs kept /69 | Gained vs refit | Lost vs refit | Original losses recovered /5 |
+|---|---|---:|---:|---:|---:|
+| Refit | Refit | 4 | 0 | 0 | 0 |
+| Starting | Refit | 5 | 4 | 3 | 4 |
+| Refit | Starting | 1 | 1 | 4 | 0 |
+| Starting | Starting | 7 | 6 | 3 | 5 |
+
+Restoring the writer kept four more pairs than restoring the reader. The 95% interval from resampling twelve problem families ran from zero to eight. With at most 96 tokens of work, the starting model alone kept zero pairs and the refit kept nine. The direction reversed with the budget. This limits what we can infer about which weights to change. Mixing two files for diagnosis earns no deployment credit.
+
+The [next activation test](ACTIVATIONS.md#does-uniform-attention-expose-more-of-the-clues-than-the-last-token) compares evidence spread across the prompt with the signal at the last token. It checks whether changing just the clue inputs to the edited channels changes the first token the model selects.
 
 ### Did more consistent clue weights improve reasoning?
 

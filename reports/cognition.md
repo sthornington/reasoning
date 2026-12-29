@@ -15554,6 +15554,50 @@ For the pairs solved only at 24 tokens, how did the answer fail at 768? The cate
 | Rewrites | Starting | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Rewrites | Refit | 9 | 2 | 2 | 2 | 1 | 2 | 0 |
 
+### Which stage of generation changed the decision?
+
+The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) uses the two 2.69B weight files. Each writer generates work once. For each instruction pair both writers and both prompts share the shortest available length. Full counts pairs where every sequence reached 741 tokens. Original and New count correct pairs on the two live runs. Replay gives the same file its own matched work with a fixed answer boundary. Changed counts pairs solved on only one side of each comparison.
+
+| Panel | File | Full /72 | Original | New | Replay | Changed live | Changed on replay |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Structure | Starting | 64 | 6 | 6 | 7 | 0 | 1 |
+| Structure | Refit | 64 | 3 | 3 | 4 | 0 | 1 |
+
+Restricting the comparison to pairs solved by the teacher, each file first writes and reads its own work. Repeated losses count the original starting-only successes that still distinguish the files in the same direction.
+
+| Panel | Work | Starting | Refit | Starting only | Refit only | Repeated losses |
+|---|---|---:|---:|---:|---:|---:|
+| Structure | Original | 6 | 3 | 5 | 2 | 5 |
+| Structure | New | 6 | 3 | 5 | 2 | 5 |
+| Structure | Matched | 7 | 4 | 6 | 3 | 5 |
+| Structure | Up to 96 | 0 | 9 | 0 | 9 | 0 |
+
+Aligned requires the same nonzero direction in the original run, the new run and the matched replay. If this check fails, the replay cannot explain the live difference. Each restoration uses the starting weights at just one stage. Gains and losses compare with the refit at both stages at the same length. Recovered counts gains among the original losses. The final columns compare restoring the writer with restoring the reader directly, with a 95% interval from 4,000 resamples of twelve families.
+
+| Panel | Aligned | Work | Writer | Gain | Loss | Recovered | Reader | Gain | Loss | Recovered | Writer minus reader | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Structure | Yes | Matched | 5 | 4 | 3 | 4 | 1 | 1 | 4 | 0 | +4 | +0 to +8 |
+| Structure | Yes | Up to 96 | 7 | 3 | 5 | 1 | 1 | 0 | 8 | 0 | +6 | -1 to +15 |
+
+The reader sees a fixed work prefix, the same closing sequence and up to 24 answer tokens. Other instruction gives the work on the opposite rule with the same clues. Partner counts naming that rule’s correct answer. Invalid counts failures to name any of the four people. Whole requires all twelve versions. Shared, gain and loss compare teacher successes to using the refit for both stages under the same work condition. These diagnostic runs reuse work in memory and do not count as standalone compression results.
+
+| Panel | Work | Writer | Reader | Right /144 | Partner | Invalid | Pairs /72 | Whole /12 | Teacher pairs | Kept | Shared | Gain | Loss |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Structure | Empty | – | Starting | 60 | 60 | 0 | 1 | 0 | 69 | 1 | 0 | 1 | 2 |
+| Structure | Up to 96 | Starting | Starting | 51 | 51 | 4 | 0 | 0 | 69 | 0 | 0 | 0 | 9 |
+| Structure | Up to 96 | Refit | Starting | 45 | 50 | 12 | 1 | 0 | 69 | 1 | 1 | 0 | 8 |
+| Structure | Matched | Starting | Starting | 62 | 35 | 5 | 7 | 0 | 69 | 7 | 1 | 6 | 3 |
+| Structure | Matched | Refit | Starting | 42 | 43 | 17 | 1 | 0 | 69 | 1 | 0 | 1 | 4 |
+| Structure | Other instruction | Starting | Starting | 37 | 61 | 5 | 0 | 0 | 69 | 0 | 0 | 0 | 3 |
+| Structure | Other instruction | Refit | Starting | 41 | 45 | 18 | 2 | 0 | 69 | 2 | 2 | 0 | 1 |
+| Structure | Empty | – | Refit | 59 | 38 | 1 | 2 | 0 | 69 | 2 | 2 | 0 | 0 |
+| Structure | Up to 96 | Starting | Refit | 57 | 37 | 5 | 7 | 0 | 69 | 7 | 4 | 3 | 5 |
+| Structure | Up to 96 | Refit | Refit | 54 | 34 | 15 | 9 | 0 | 69 | 9 | 9 | 0 | 0 |
+| Structure | Matched | Starting | Refit | 61 | 29 | 8 | 5 | 0 | 69 | 5 | 1 | 4 | 3 |
+| Structure | Matched | Refit | Refit | 45 | 34 | 17 | 4 | 0 | 69 | 4 | 4 | 0 | 0 |
+| Structure | Other instruction | Starting | Refit | 36 | 56 | 6 | 0 | 0 | 69 | 0 | 0 | 0 | 3 |
+| Structure | Other instruction | Refit | Refit | 37 | 40 | 19 | 3 | 0 | 69 | 3 | 3 | 0 | 0 |
+
 ### Do the reduced adapters preserve the interaction on other prompts?
 
 At each layer we apply all three rounded projections to the same inputs from the original adapter. The percentage is one minus the squared interaction error divided by the original squared interaction, pooling the 12 families within each task. Zero matches the error from omitting the adapter. Lower and higher count families where the interaction projection has lower or higher error than SVD. These measurements exclude changes at earlier layers.
