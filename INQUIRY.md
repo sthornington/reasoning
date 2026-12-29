@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+On fresh logic puzzles, a gate activation test predicted eight of twelve gains and both losses before we ran the edited model. It improved immediate replies under a long instruction from 5 to 15 complete pairs out of 72. The edit saved no space.
+
+The [prospective result](INQUIRY.md#did-the-predicted-recoveries-happen) separates predicting a repair from preserving the teacher’s reasoning.
+
 The 3.22B student solved 6 of 72 logic pairs with 768 tokens. The 2.69B cut solved 4 different pairs, losing all 6 original successes. The 120B teacher solved 55. The smaller file saved 15.4% in storage and showed no speedup in this run.
 
 The [width comparison](reports/cognition.md#how-much-of-the-reasoning-gap-came-before-the-cut) tracks exactly which teacher successes survived the physical cut.
@@ -2248,7 +2252,7 @@ On the two check panels, the gate exchange identified **sixteen of the nineteen 
 
 This [comparison](reports/cognition.md#did-the-swaps-identify-the-exact-pairs-that-changed) came after the replies. It provided little warning about damage, missing three of four losses. On the same panels, exchanging only clue responses identified none of the nineteen recoveries. The [prospective test](ACTIVATIONS.md#can-gate-swaps-predict-exactly-which-complete-replies-the-edit-will-recover) records the activation predictions before generating full replies on the fifth panel.
 
-**Fifth-panel forecast recorded before decoding.** The gate swap predicts ten specific gains and two losses among 72 pairs. The clue-only control predicts one gain and the nearby control predicts none. These are predictions. To pass, at least five of the ten predicted gains must occur, and the gate swap must identify at least half of all actual gains and more than either control.
+**Fifth-panel forecast recorded before decoding.** The gate swap predicts ten specific gains and two losses among 72 pairs. The clue-only control predicts one gain and the nearby control predicts none. The test was set in advance. To pass, at least five of the ten predicted gains must occur, and the gate swap must identify at least half of all actual gains and more than either control.
 
 The teacher supplied the training filter. The student's own short responses supplied the internal targets. The [fifth panel](ACTIVATIONS.md#will-the-frozen-gate-transfer-to-a-fifth-logic-panel) tests the frozen files on new name sets. The main comparison gives both teacher and student 768 tokens for independent work. A gain from answering immediately after a longer instruction cannot establish that the student can perform that work.
 
@@ -5951,3 +5955,14 @@ The unedited 2.69B cut answered 48 of 144 individual questions correctly. It ret
 | Seconds excluding load | 159.5 | 166.1 |
 
 The cut removed 16.4% of active parameters. It saved 15.4% of the file and 7.6% of server buffers. These single runs used different numbers of tokens and do not establish a latency difference.
+
+### Did the predicted recoveries happen?
+
+**Yes, for immediate replies under the extended instruction.** We recorded ten predicted recoveries on previously unseen name groups before running the edited file. Eight of the ten happened. They accounted for eight of twelve actual gains across five distinct name groups. The gate test also identified both losses. The clue-only and nearby controls identified zero gains. The [frozen forecast](ACTIVATIONS.md#can-gate-swaps-predict-exactly-which-complete-replies-the-edit-will-recover) passed all three conditions. The activation test used the answer key offline to score predictions. The student never saw it.
+
+| 24-token reply | Original /72 | Edited /72 | Gained | Lost | Net change | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|
+| Extended instruction | 5 | 15 | 12 | 2 | +10 | +4 to +17 |
+| Brief instruction | 14 | 13 | 2 | 3 | −1 | −5 to +3 |
+
+The intervals resample twelve groups of names. The [case comparison](reports/cognition.md#did-the-swaps-identify-the-exact-pairs-that-changed) tests a single student on a familiar kind of puzzle. The [full evaluation](reports/cognition.md#did-the-same-gate-help-on-new-name-sets) scores both answers independently of the probe. The brief condition lost three original successes. The edit therefore fails our conservation requirement even on this small test. It changes 24 gate rows and leaves the file size unchanged.

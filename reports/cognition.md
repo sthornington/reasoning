@@ -16253,11 +16253,11 @@ The first two panels shown are retrospective. The fifth panel records the swap m
 | Fourth | Both, same | 13 | 11 | 10 | 1 | 2 | 0 |
 | Fourth | Gate, opposite | 0 | 11 | 0 | 6 | 2 | 2 |
 | Fourth | Nearby | 0 | 11 | 0 | 0 | 2 | 0 |
-| Fifth | Gate, same | 10 | – | – | 2 | – | – |
-| Fifth | Up, same | 1 | – | – | 2 | – | – |
-| Fifth | Both, same | 10 | – | – | 3 | – | – |
-| Fifth | Gate, opposite | 0 | – | – | 5 | – | – |
-| Fifth | Nearby | 0 | – | – | 0 | – | – |
+| Fifth | Gate, same | 10 | 12 | 8 | 2 | 2 | 2 |
+| Fifth | Up, same | 1 | 12 | 0 | 2 | 2 | 0 |
+| Fifth | Both, same | 10 | 12 | 7 | 3 | 2 | 2 |
+| Fifth | Gate, opposite | 0 | 12 | 0 | 5 | 2 | 2 |
+| Fifth | Nearby | 0 | 12 | 0 | 0 | 2 | 0 |
 
 ### Did the same gate help on new name sets?
 
@@ -16269,12 +16269,15 @@ Each teacher comparison uses the same total token budget. The 24-token teacher u
 |---|---:|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---|
 | brief | 24 | original | 14 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
 | extended | 24 | original | 5 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
+| brief | 24 | same | 13 | 2 | 3 | -5 to +3 | – | – | – | – | – | – |
+| extended | 24 | same | 15 | 12 | 2 | +4 to +17 | – | – | – | – | – | – |
 
 Timings exclude loading and include calculations where applicable. Short runs combine two presentations of 144 questions. The 768-token runs use one presentation.
 
 | File | Budget | Tokens | Seconds | GPU buffers MiB |
 |---|---:|---:|---:|---:|
 | original | 24 | 649 | 5.96 | 2,384.05 |
+| same | 24 | 652 | 6.01 | 2,384.05 |
 
 ### How much of the reasoning gap came before the cut?
 
